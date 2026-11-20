@@ -1,0 +1,33 @@
+team,name,division,gp,w,l,otl,pts,rw,so_w,so_l,ot_w,ot_l
+TBL,Tampa Bay,Atlantic,22,15,5,2,32,13,0,1,2,1
+MTL,Montreal,Atlantic,23,14,5,4,32,9,2,0,3,4
+OTT,Ottawa,Atlantic,23,14,6,3,31,11,2,0,1,3
+BOS,Boston,Atlantic,22,14,7,1,29,11,1,0,2,1
+FLA,Florida,Atlantic,23,12,8,3,27,10,0,0,2,3
+BUF,Buffalo,Atlantic,22,9,9,4,22,7,0,1,2,3
+DET,Detroit,Atlantic,22,8,11,3,19,6,2,2,0,1
+TOR,Toronto,Atlantic,24,8,13,3,19,7,0,2,1,1
+CAR,Carolina,Metropolitan,22,16,3,3,35,15,0,1,1,2
+NJD,New Jersey,Metropolitan,22,15,7,0,30,10,1,0,4,0
+NYR,NY Rangers,Metropolitan,22,13,8,1,27,13,0,0,0,1
+NYI,NY Islanders,Metropolitan,21,10,6,5,25,8,1,2,1,3
+PHI,Philadelphia,Metropolitan,25,8,11,6,22,7,0,1,1,5
+WSH,Washington,Metropolitan,20,10,10,0,20,8,0,0,2,0
+CBJ,Columbus,Metropolitan,20,8,12,0,16,3,2,0,3,0
+PIT,Pittsburgh,Metropolitan,21,7,12,2,16,3,2,1,2,1
+MIN,Minnesota,Central,24,17,3,4,38,16,0,0,1,4
+DAL,Dallas,Central,22,14,6,2,30,8,2,2,4,0
+COL,Colorado,Central,23,13,7,3,29,13,0,1,0,2
+NSH,Nashville,Central,22,11,6,5,27,8,2,3,1,2
+UTA,Utah,Central,23,11,9,3,25,9,0,2,2,1
+WPG,Winnipeg,Central,23,11,9,3,25,8,1,0,2,3
+STL,St. Louis,Central,22,11,9,2,24,10,1,0,0,2
+CHI,Chicago,Central,22,6,14,2,14,4,0,1,2,1
+EDM,Edmonton,Pacific,24,17,4,3,37,14,1,2,2,1
+VGK,Vegas,Pacific,24,13,6,5,31,11,1,3,1,2
+ANA,Anaheim,Pacific,23,11,11,1,23,10,0,0,1,1
+SJS,San Jose,Pacific,24,10,12,2,22,3,3,2,4,0
+SEA,Seattle,Pacific,19,10,8,1,21,7,2,0,1,1
+CGY,Calgary,Pacific,23,10,12,1,21,9,0,0,1,1
+LAK,Los Angeles,Pacific,20,7,11,2,16,4,1,0,2,2
+VAN,Vancouver,Pacific,24,5,18,1,11,3,0,0,2,1

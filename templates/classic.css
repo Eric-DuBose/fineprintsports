@@ -1,0 +1,41 @@
+/* CLASSIC — closest to the original: white sheet, bold condensed title, blue bars */
+:root{--bg:#FFFFFF;--panel:#FFFFFF;--line:#CBD5E1;--ink:#0B1220;--mute:#475569;
+  --ice:#0B4FA8;--gold:#0B1220;--up:#15803D;--dn:#DC2626;--blue:#0B4FA8}
+.card{background:#fff;padding:30px 30px 22px}
+.top{display:block;text-align:center;border:none;padding-bottom:14px;margin-bottom:16px}
+.top h1{font-family:"TeX Gyre Heros Cn","Inter";font-weight:700;font-size:92px;letter-spacing:-.01em;line-height:.95;margin:0;color:#000}
+.banner{display:inline-block;margin-top:10px;background:linear-gradient(180deg,#1561C9,#0A3F8A);color:#fff;
+  font-family:"TeX Gyre Heros Cn";font-weight:700;font-size:38px;padding:3px 28px;letter-spacing:.01em}
+.banner span,.subline span{opacity:.6;margin:0 8px}
+.subline{margin-top:8px;font-size:18px;font-weight:500;color:#111}
+.subline em{display:block;font-size:14px;color:var(--mute);margin-top:4px;font-style:italic}
+.grid{gap:16px}
+.panel{border:2px solid #0B1220;border-radius:8px}
+.panel::before{display:none}
+.ph{background:linear-gradient(180deg,#1561C9,#0A3F8A);padding:12px 18px 10px}
+.big{font-family:"TeX Gyre Heros Cn";font-weight:700;font-size:38px;letter-spacing:.02em;color:#fff;text-transform:uppercase}
+.big.lname{color:#fff!important;font-style:normal;text-transform:none;font-size:30px}
+.eyebrow.gold{color:#CFE0FF;letter-spacing:.14em;font-size:12px}
+.eyebrow i{color:#9DBBEA}
+th{color:#0B1220;font-weight:800;border:1px solid var(--line);background:#F1F5F9;font-size:11px}
+td{border:1px solid #E2E8F0;height:50px;color:#0B1220;font-weight:600}
+td.rk{color:#0B1220;font-weight:800}
+td.tm .city{color:#0B1220!important;font-weight:800;font-family:"Inter"}
+tbody tr:first-child td.tm .city{font-style:normal}
+td.rec,td.num{color:#0B1220}
+td.sub{color:#334155}
+th.pts,td.pts{background:#DCEBFF;color:var(--blue)}
+th.p321,td.p321{background:none;color:#0B1220}
+td.adj .adjn{color:#0B1220}
+.mv.eq{color:#CBD5E1}
+tr.out td{background-color:#F8FAFC;color:#64748B}
+tr.out td.pts{background:#E8F1FF}
+tr.out td:first-child{box-shadow:inset 4px 0 0 #DC2626AA}
+.outkey{background:#F1F5F9;box-shadow:inset 4px 0 0 #DC2626AA}
+.flip,.flipkey{color:#E3A008}
+.movers{margin-top:14px}
+.movers>div{background:#EAF2FF;border:none;border-radius:10px}
+.mvr{color:#0B1220}
+.mvr b{font-style:normal;color:#0B1220!important}
+footer{background:#EAF2FF;border-radius:10px;padding:10px 16px;color:#1E293B;margin-top:12px}
+footer b{color:#0B1220}

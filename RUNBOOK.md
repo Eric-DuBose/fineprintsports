@@ -1,0 +1,31 @@
+# Daily NHL graphics — runbook
+
+Run every morning (ET). Deliver both PNGs to the chat with SendUserFile (status: proactive) and a short summary.
+Design rules: DESIGN.md (Press Box). Work in /home/claude/nhl321. Today = D, yesterday = D-1.
+
+## 1. Last night's results → morning recap
+1. `fetch_sports_data scores nhl` → every game with start date D-1 (ET) and status closed.
+   - If there were no games on D-1: skip the recap (standings unchanged); say so.
+2. Decision for each game: margin ≥2 → REG. One-goal games → `game_stats`:
+   overtime_goals=1 → OT; tied team goals + shootout entries → SO; else REG.
+3. Write `data/games_D-1.csv` (abbrevs: TB→TBL, NJ→NJD, SJ→SJS, LA→LAK).
+4. `python3 build.py --csv data/standings_<last>.csv --games data/games_D-1.csv --through D-1 --out out/nhl_321_D.png`
+   then save `data/standings_D-1.csv` from out/nhl_321_D.json (same columns), assert W/L/OTL/PTS identities.
+5. `python3 history.py` — must print "Validated". If it fails, STOP and report; do not post.
+6. Read the PNG; check ★ flags and layout.
+
+## 2. Tonight's preview (skip if no games on D)
+1. Games on D from the scores feed: away, home, ET start, home win %.
+2. TV: NHL.com "nationally televised games for week of …" (US national). Anything else → ESPN+.
+3. `python3 scenarios.py data/standings_D-1.csv AWAY@HOME ...` (exhaustive). Check flips with an
+   exhaustive per-conference run; a ★ 3-2-1 line appears only where a flip is possible, with its exact condition.
+4. Streaks/form from data/history (games.csv); milestones only from sourced previews (NHL On Tap, team sites).
+5. Edit the config block in tonight.py (dates, SNAP, HEADLINE, GOTN, GAMES, STATS, BUZZ) and render
+   `out/tonight_D.png`. Cards: 1–2 outcome bullets → watch bullet → reason-to-watch note; buzzword tag;
+   start-time order; GOTN marked in place. Every claim must match the scenario output or a source.
+6. Read the PNG; fix overlaps; verify every IF/WATCH line against scenarios output.
+
+## 3. Archive & deliver
+Copy the PNGs to graphics/standings/ and graphics/tonight/. If the folder is a git repo with a remote, commit
+("Daily graphics D") and push.
+SendUserFile both PNGs (proactive) + 3–5 line summary of storylines; list sources used.

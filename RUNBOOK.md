@@ -25,7 +25,11 @@ Design rules: DESIGN.md (Press Box). Work in /home/claude/nhl321. Today = D, yes
    start-time order; GOTN marked in place. Every claim must match the scenario output or a source.
 6. Read the PNG; fix overlaps; verify every IF/WATCH line against scenarios output.
 
-## 3. Archive & deliver
+## 3. Daily log
+`cp tonight.py configs/tonight_D.py` (archive the night's config), then
+`python3 daylog.py D configs/tonight_D.py` (or `python3 daylog.py D` when there are no games) → logs/D.md.
+
+## 4. Archive & deliver
 Copy the PNGs to graphics/standings/ and graphics/tonight/. If the folder is a git repo with a remote, commit
 ("Daily graphics D") and push.
-SendUserFile both PNGs (proactive) + 3–5 line summary of storylines; list sources used.
+SendUserFile both PNGs and logs/D.md (proactive) + 3–5 line summary of storylines; list sources used.

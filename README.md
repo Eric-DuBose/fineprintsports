@@ -16,6 +16,8 @@ Daily NHL graphics and a validated season database, built around one question:
 | `templates/` | Press Box house style (CSS) |
 | `DESIGN.md` | Visual rules every graphic follows |
 | `RUNBOOK.md` | The daily procedure |
+| `daylog.py`, `logs/` | Daily schedule log: results, leaders, flips, and the full slate with every storyline |
+| `configs/` | Each night's preview config, archived |
 
 ## Daily run
 See `RUNBOOK.md`. Short version:

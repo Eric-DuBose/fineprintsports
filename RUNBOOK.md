@@ -24,6 +24,9 @@ Design rules: DESIGN.md (Press Box). Work in /home/claude/nhl321. Today = D, yes
    `out/tonight_D.png`. Cards: 1–2 outcome bullets → watch bullet → reason-to-watch note; buzzword tag;
    start-time order; GOTN marked in place. Every claim must match the scenario output or a source.
 6. Read the PNG; fix overlaps; verify every IF/WATCH line against scenarios output.
+7. Game of the Night: favor a cross-conference matchup (East vs West), especially between strong or
+   first-place teams, even when the standings stakes are low. Fall back to the biggest-stakes game only
+   when there is no notable cross-conference game.
 
 ## 3. Daily log
 `cp tonight.py configs/tonight_D.py` (archive the night's config), then

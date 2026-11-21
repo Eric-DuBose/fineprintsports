@@ -22,7 +22,7 @@ ORD = {1: "1st", 2: "2nd", 3: "3rd"}
 
 # away, home, time ET, national TV, home win %, IF, WATCH, NOTE, ★ (or None)
 HERO = None  # big slate: GOTN marked in place, order stays by start time
-GOTN = {"ANA@UTA"}
+GOTN = {"EDM@CAR"}
 GAMES = [
     ("EDM", "CAR", "1:00", "NHLN", 62.9,
      "<b>Either result</b> → both stay 1st in their divisions",

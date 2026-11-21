@@ -82,6 +82,15 @@ def slate(cfg):
         out.append("")
         for n, t in stats:
             out.append(f"- **{n}** — {strip(t)}")
+    scen = ROOT / f"data/scenarios/{getattr(cfg, '_DAY', '')}.json"
+    if scen.exists():
+        import gotn as gotn_mod
+        rows = gotn_mod.main(str(cfg.__dict__["_PATH"]), str(scen), quiet=True)
+        out.append("\n**Game of the Night score** (gotn.py; quality/stakes/cross-conf/closeness/narrative/TV):")
+        for k, s_ in rows[:3]:
+            a_, h_ = k.split("@")
+            out.append(f"- {NAMES[a_]} at {NAMES[h_]}: **{s_['total']:.1f}** "
+                       f"({s_['quality']:.0f}/{s_['stakes']:.0f}/{s_['crossconf']:.0f}/{s_['closeness']:.0f}/{s_['narrative']:.0f}/{s_['showcase']:.0f})")
     out.append("\n| Time ET | Matchup | TV | Win % (away–home) | Tag |\n|---|---|---|---|---|")
     for g in games:
         a, h, tm, tv, hp = g[0], g[1], g[2], g[3], g[4]
@@ -114,7 +123,9 @@ def main(d, cfg_path=None):
     lines += recap(d)
     lines.append("")
     if cfg_path:
-        lines += slate(load_cfg(cfg_path))
+        cfg = load_cfg(cfg_path)
+        cfg._DAY, cfg._PATH = d, pathlib.Path(cfg_path)
+        lines += slate(cfg)
     else:
         lines.append("### Tonight\n- No games scheduled.")
     pngs = [p for p in (f"graphics/standings/nhl_321_{d}.png", f"graphics/tonight/tonight_{d}.png") if (ROOT / p).exists()]

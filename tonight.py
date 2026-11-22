@@ -12,89 +12,49 @@ sys.path.insert(0, str(pathlib.Path(__file__).parent))
 import build
 
 ROOT = pathlib.Path(__file__).parent
-DATE_LABEL, DATE_LONG, THROUGH = "SATURDAY, NOV 21", "Nov 21, 2026", "Nov 19"
-SNAP = "data/standings_2026-11-19.csv"
-HEADLINE = "Musical Chairs, <em>14 Games Deep</em>"
+DATE_LABEL, DATE_LONG, THROUGH = "SUNDAY, NOV 22", "Nov 22, 2026", "Nov 21"
+SNAP = "data/standings_2026-11-21.csv"
+HEADLINE = "Two Seats, <em>One Crown</em>"
 build.PANEL_BG = "#F4EFE6"
 teams = {t["team"]: t for ts in build.compute(build.load_csv(ROOT / SNAP)).values() for t in ts}
 DIV = {"Atlantic": "ATLANTIC", "Metropolitan": "METROPOLITAN", "Central": "CENTRAL", "Pacific": "PACIFIC"}
 ORD = {1: "1st", 2: "2nd", 3: "3rd"}
 
 # away, home, time ET, national TV, home win %, IF, WATCH, NOTE, ★ (or None)
-HERO = None  # big slate: GOTN marked in place, order stays by start time
-GOTN = {"EDM@CAR"}
+HERO = None
+GOTN = {"CAR@NYR"}
 GAMES = [
-    ("EDM", "CAR", "1:00", "NHLN", 62.9,
-     "<b>Either result</b> → both stay 1st in their divisions",
+    ("CAR", "NYR", "12:30", "NHLN", 41.3,
+     ["<b>Carolina regulation win</b> → Rangers fall out of 3rd in the Metro; the idle Islanders move in",
+      "<b>Rangers earn a point</b> → keep 3rd"],
+     "Carolina stays 1st in the Metro either way",
+     "<b>Rested vs. rolling.</b> The Rangers haven't played since Nov 16. Carolina has a 6-game point streak and scored 7 on Edmonton",
+     "A Carolina regulation win drops the Rangers out officially; under 3-2-1 they'd still be 2nd"),
+    ("BUF", "TBL", "5:00", "NHLN", 64.0,
+     "<b>Tampa Bay earns a point</b> → back to 1st in the Atlantic, past idle Ottawa",
+     "Ottawa and Montreal are idle. Buffalo stays 6th either way",
+     "<b>Tampa Bay</b> is 7-2-1 in its last 10. Buffalo has won 2 of its last 8", None),
+    ("PIT", "DAL", "7:00", "ESPN+", 66.9,
+     "<b>Either result</b> → Dallas stays 2nd in the Central, Pittsburgh last in the Metro",
      "No other game today can move either team",
-     "<b>Matinee of leaders.</b> Carolina has a 5-game point streak; Edmonton's 6-game win streak ended Thursday", None),
-    ("CHI", "CGY", "3:30", "ESPN+", 58.7,
-     "<b>Calgary win</b> → 5th in the Pacific",
-     "Chicago stays last in the Central either way",
-     "<b>Calgary needs a reset</b>: 4-5-1 in its last 10. Chicago is 2-6-2", None),
-    ("PIT", "NSH", "6:00", "ESPN+", 55.7,
-     "<b>Nashville</b> keeps the West's first wild card, whatever happens",
-     "<b>Pittsburgh win</b> → out of last in the Metro, unless Columbus (at TOR) wins",
-     "<b>Both skidding</b>: two straight regulation losses each",
-     "Any Nashville win keeps it in under 3-2-1; a loss can drop it out, depending on Utah, St. Louis and Winnipeg"),
-    ("BUF", "FLA", "6:00", "ESPN+", 57.9,
-     "<b>Florida earns a point</b> → keeps the East's last wild card",
-     "<b>Islanders</b> (at DET): a Florida regulation loss plus an Islanders win takes the spot",
-     "<b>Florida</b> lost 5-2 to Edmonton on Tuesday. Buffalo snapped a 5-game winless run Thursday", None),
-    ("NYI", "DET", "7:00", "ESPN+", 47.0,
-     "<b>Islanders win</b> → into the East's last wild card, if Florida loses in regulation",
-     "<b>Florida</b> (vs BUF) decides it. Detroit stays out either way",
-     "<b>Islanders</b> are 5-2-3 in their last 10; Detroit is 3-7-0",
-     "Islanders win + Florida regulation loss: Islanders in officially, Florida still in under 3-2-1"),
-    ("CBJ", "TOR", "7:00", "ESPN+", 51.4,
-     "<b>Toronto win</b> → out of last in the Atlantic, unless Detroit also wins",
-     "<b>Pittsburgh</b> (at NSH): a Columbus loss plus a Pittsburgh win drops Columbus to last in the Metro",
-     "<b>Toronto</b> is 1-8-1 in its last 10 but got a point Thursday", None),
-    ("WSH", "BOS", "7:00", "ESPN+", 53.2,
-     "<b>Boston win</b> → 3rd in the Atlantic, if Ottawa loses in regulation",
-     "<b>Washington win</b> → 5th in the Metro, if Philadelphia loses in regulation",
-     "<b>Washington</b> has lost 4 straight, all in regulation", None),
-    ("PHI", "MTL", "7:00", "NHLN", 58.8,
-     "<b>Montreal win</b> → 1st in the Atlantic, guaranteed",
-     "<b>Ottawa</b> (vs LAK): a Montreal loss plus an Ottawa win puts Ottawa 1st",
-     "<b>Montreal</b> beat New Jersey and Carolina on back-to-back nights", None),
-    ("VGK", "WPG", "7:00", "ESPN+", 45.1,
-     "<b>Winnipeg win</b> → into the West's last wild card, if Utah loses",
-     "<b>Utah</b> (vs ANA) decides it. Vegas stays 2nd in the Pacific either way",
-     "<b>Vegas</b> has gone to OT/shootout in each of its last 2 (both losses). Winnipeg is 7-3-0", None),
-    ("LAK", "OTT", "7:00", "ESPN+", 60.9,
-     "<b>Ottawa win</b> → 1st in the Atlantic, unless Montreal also wins (then 2nd)",
-     "<b>Boston</b> (vs WSH): an Ottawa regulation loss plus a Boston win drops Ottawa to a wild card",
-     "<b>Ottawa</b> has a 7-game point streak, its best of the season", None),
-    ("NJD", "STL", "7:00", "ESPN+", None,
-     "<b>St. Louis win</b> → into the West's last wild card, if Utah and Winnipeg both lose",
-     "<b>Utah</b> (vs ANA), <b>Winnipeg</b> (vs VGK). New Jersey stays 2nd in the Metro",
-     "<b>St. Louis</b> has won 2 straight, scoring 13 goals",
-     "A St. Louis regulation win puts it in under 3-2-1, whatever else happens"),
-    ("ANA", "UTA", "9:00", "ESPN+", None,
-     ["<b>Utah win</b> → keeps the West's last wild card, guaranteed",
-      "<b>Anaheim regulation loss</b> → out of 3rd in the Pacific"],
-     "<b>Winnipeg, St. Louis</b> pounce if Utah loses. <b>Seattle/San Jose</b> pounce if Anaheim does",
-     "<b>Anaheim</b> has lost 2 straight, outscored 12-6",
-     "A Utah regulation win drops Anaheim out officially; it stays 3rd under 3-2-1"),
-    ("MIN", "VAN", "10:00", "ESPN+", None,
-     "<b>Either result</b> → Minnesota stays 1st in the Central, Vancouver last in the Pacific",
-     "No other game tonight can move either team",
-     "<b>Streak watch.</b> Minnesota has a 13-game point streak and has won 5 straight", None),
-    ("SEA", "SJS", "10:00", "ESPN+", None,
-     "<b>Winner</b> → 3rd in the Pacific, if Anaheim loses in regulation",
-     "<b>Anaheim</b> (at UTA, 9:00) decides it. <b>Calgary</b> can pass the loser",
-     "<b>Seattle</b> has 5 games in hand on San Jose",
-     "The winner can take 3rd officially but would still be out under 3-2-1"),
+     "<b>Dallas</b> has won 4 straight. Pittsburgh has lost 3 straight in regulation", None),
+    ("EDM", "STL", "7:00", "ESPN+", 49.9,
+     ["<b>St. Louis earns a point</b> → into the West's last wild card, past idle Utah",
+      "<b>Edmonton</b> stays 1st in the Pacific either way"],
+     "Utah is idle, so this game alone decides the seat",
+     "<b>Edmonton</b> has lost 2 straight after a 6-game win streak. St. Louis has won 3 straight, scoring 22 goals",
+     "A St. Louis regulation loss keeps it out officially but in under 3-2-1; any St. Louis point ends the flip"),
+    ("CHI", "VAN", "8:00", "ESPN+", 49.4,
+     "<b>Either result</b> → both stay last in their divisions",
+     "No other game today can move either team",
+     "<b>Spoilers.</b> Vancouver beat Minnesota in a shootout Saturday; Chicago won in OT at Calgary", None),
 ]
-STATS = [("14", "<strong>Games today</strong>, from a 1 PM matinee to a pair of 10 PM finishes."),
-         ("3", "<strong>Playoff spots can change hands</strong>: the East's last wild card, the West's last, and Pacific 3rd."),
-         ("13", "<strong>Minnesota's point streak</strong>, tonight at Vancouver, last in the NHL.")]
-BUZZ = {"EDM@CAR": "Matinee", "CHI@CGY": "Reset Button", "PIT@NSH": "Skid Stop", "BUF@FLA": "Hold the Line",
-        "NYI@DET": "Wild Card Push", "CBJ@TOR": "Basement Brawl", "WSH@BOS": "Ladder Climb", "PHI@MTL": "Throne Grab",
-        "VGK@WPG": "Door Opener", "LAK@OTT": "Throne Grab", "NJD@STL": "Long Shot", "ANA@UTA": "Double Jeopardy",
-        "MIN@VAN": "Streak Watch", "SEA@SJS": "Pacific Pounce"}
-_t = lambda g: tuple(map(int, g[2].split(":")))
+STATS = [("2", "<strong>Playoff spots on the line</strong>: the Metro's 3rd and the West's last wild card. Both holders are idle."),
+         ("1", "<strong>Point Tampa Bay needs</strong> to take back 1st in the Atlantic from idle Ottawa."),
+         ("6", "<strong>Days since the Rangers played.</strong> They host Carolina, 8-1-1 in its last 10.")]
+BUZZ = {"CAR@NYR": "Seat Swap", "BUF@TBL": "Crown Return", "PIT@DAL": "Heat Check", "EDM@STL": "Wild Card Swing",
+        "CHI@VAN": "Spoilers"}
+_t = lambda g: (lambda h, m: ((h + 12) if h < 11 else h, m))(*map(int, g[2].split(":")))  # "12:30" is noon; 1:00-10:59 are PM
 GAMES.sort(key=_t)  # start-time order, filled left to right, row by row
 
 
@@ -218,6 +178,12 @@ h1 em{color:var(--red)}
 .roomy .card.gotn .tn{font-style:italic;font-size:58px}
 .stat b{white-space:nowrap}
 .compact .card .bar{height:5px;margin-top:6px}
+/* snug: 5-6 games, single column with tighter type so it still fits */
+.snug .card{padding:9px 0 8px}.snug .bl{margin-top:6px}
+.snug .bl li{font-size:16px;line-height:1.32;padding:2px 0 2px 20px}.snug .bl li::before{top:9px;width:8px;height:8px}
+.snug .match .tn{font-size:38px}.snug .roomy .card.gotn .tn,.snug .card.gotn .tn{font-size:42px}
+.snug .card .bar{height:8px;margin-top:8px}.snug .pct{font-size:14px}
+.snug .time{font-size:20px}.snug .bl li.starline{padding:4px 10px;margin-top:4px}
 .compact .bl li{line-height:1.26;padding:1px 0 1px 14px}.compact .bl li::before{top:6px}
 .compact .bl{margin-top:4px}.compact .card{padding:5px 0 4px}.compact .bl li.starline{padding:2px 6px;margin-top:2px}
 .compact .stat{padding:7px 16px 7px 0}.compact .top{padding-bottom:8px}
@@ -228,7 +194,7 @@ footer b{color:var(--ink)}
 
 def render(out):
     n = len(GAMES) + (1 if HERO else 0)
-    density = "roomy" if n <= 6 else ("standard" if n <= 9 else "compact")
+    density = ("roomy" if n <= 4 else "roomy snug") if n <= 6 else ("standard" if n <= 9 else "compact")
     page = f"""<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body><div class="page {density}">
     <header class="top">
       <div><div class="kicker">TONIGHT · {DATE_LABEL} · {n} GAMES</div><h1>{HEADLINE}</h1></div>
@@ -250,4 +216,4 @@ def render(out):
 
 
 if __name__ == "__main__":
-    render(ROOT / "out/tonight_2026-11-21.png")
+    render(ROOT / "out/tonight_2026-11-22.png")

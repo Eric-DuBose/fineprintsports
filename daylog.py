@@ -74,7 +74,7 @@ def slate(cfg):
         a, h = hero[0], hero[1]
         games = [hero] + games
         gotn.add(f"{a}@{h}")
-    games.sort(key=lambda g: tuple(map(int, g[2].split(":"))))
+    games.sort(key=lambda g: (lambda h, m: ((h + 12) if h < 11 else h, m))(*map(int, g[2].split(":"))))
     buzz = getattr(cfg, "BUZZ", {})
     out = [f"### Tonight — {len(games)} games · headline: “{strip(cfg.HEADLINE)}”"]
     stats = getattr(cfg, "STATS", None)

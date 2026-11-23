@@ -33,3 +33,4 @@ tr.out td:first-child{box-shadow:inset 3px 0 0 #1A161299}
 .mvr b{font-family:"Lora";color:var(--ink)}
 footer{color:var(--mute)} footer b{color:var(--ink)}
 td.tm .city,.big{word-spacing:-.08em}
+td,th{white-space:nowrap}

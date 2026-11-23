@@ -12,9 +12,9 @@ sys.path.insert(0, str(pathlib.Path(__file__).parent))
 import build
 
 ROOT = pathlib.Path(__file__).parent
-DATE_LABEL, DATE_LONG, THROUGH = "SUNDAY, NOV 22", "Nov 22, 2026", "Nov 21"
-SNAP = "data/standings_2026-11-21.csv"
-HEADLINE = "Two Seats, <em>One Crown</em>"
+DATE_LABEL, DATE_LONG, THROUGH = "MONDAY, NOV 23", "Nov 23, 2026", "Nov 22"
+SNAP = "data/standings_2026-11-22.csv"
+HEADLINE = "Hot Seats, <em>Cold Monday</em>"
 build.PANEL_BG = "#F4EFE6"
 teams = {t["team"]: t for ts in build.compute(build.load_csv(ROOT / SNAP)).values() for t in ts}
 DIV = {"Atlantic": "ATLANTIC", "Metropolitan": "METROPOLITAN", "Central": "CENTRAL", "Pacific": "PACIFIC"}
@@ -22,38 +22,49 @@ ORD = {1: "1st", 2: "2nd", 3: "3rd"}
 
 # away, home, time ET, national TV, home win %, IF, WATCH, NOTE, ★ (or None)
 HERO = None
-GOTN = {"CAR@NYR"}
+GOTN = {"MIN@SJS"}
 GAMES = [
-    ("CAR", "NYR", "12:30", "NHLN", 41.3,
-     ["<b>Carolina regulation win</b> → Rangers fall out of 3rd in the Metro; the idle Islanders move in",
-      "<b>Rangers earn a point</b> → keep 3rd"],
-     "Carolina stays 1st in the Metro either way",
-     "<b>Rested vs. rolling.</b> The Rangers haven't played since Nov 16. Carolina has a 6-game point streak and scored 7 on Edmonton",
-     "A Carolina regulation win drops the Rangers out officially; under 3-2-1 they'd still be 2nd"),
-    ("BUF", "TBL", "5:00", "NHLN", 64.0,
-     "<b>Tampa Bay earns a point</b> → back to 1st in the Atlantic, past idle Ottawa",
-     "Ottawa and Montreal are idle. Buffalo stays 6th either way",
-     "<b>Tampa Bay</b> is 7-2-1 in its last 10. Buffalo has won 2 of its last 8", None),
-    ("PIT", "DAL", "7:00", "ESPN+", 66.9,
-     "<b>Either result</b> → Dallas stays 2nd in the Central, Pittsburgh last in the Metro",
-     "No other game today can move either team",
-     "<b>Dallas</b> has won 4 straight. Pittsburgh has lost 3 straight in regulation", None),
-    ("EDM", "STL", "7:00", "ESPN+", 49.9,
-     ["<b>St. Louis earns a point</b> → into the West's last wild card, past idle Utah",
-      "<b>Edmonton</b> stays 1st in the Pacific either way"],
-     "Utah is idle, so this game alone decides the seat",
-     "<b>Edmonton</b> has lost 2 straight after a 6-game win streak. St. Louis has won 3 straight, scoring 22 goals",
-     "A St. Louis regulation loss keeps it out officially but in under 3-2-1; any St. Louis point ends the flip"),
-    ("CHI", "VAN", "8:00", "ESPN+", 49.4,
-     "<b>Either result</b> → both stay last in their divisions",
-     "No other game today can move either team",
-     "<b>Spoilers.</b> Vancouver beat Minnesota in a shootout Saturday; Chicago won in OT at Calgary", None),
+    ("CBJ", "NJD", "7:00", "ESPN+", 64.4,
+     "<b>Either result</b> → New Jersey stays 2nd in the Metro, Columbus 7th",
+     "No other game tonight can move either team",
+     "<b>New Jersey</b> has lost 2 straight in regulation. Columbus has won 2 straight", None),
+    ("UTA", "WPG", "7:30", "ESPN+", 48.8,
+     ["<b>Utah win</b> → back into the West's last wild card, past idle St. Louis",
+      "<b>Winnipeg regulation win</b> → passes Utah for 6th in the Central"],
+     "St. Louis is idle; this game alone decides the seat",
+     "<b>Winnipeg</b> is 7-2-1 in its last 10. Utah has won 2 straight", None),
+    ("LAK", "MTL", "7:30", "ESPN+", 58.0,
+     "<b>Montreal win</b> → 1st in the Atlantic, if Ottawa loses in regulation (otherwise 2nd)",
+     "<b>Ottawa</b> (vs CGY) holds the key. Los Angeles stays 7th in the Pacific either way",
+     "<b>Montreal</b> lost to Philadelphia Saturday. Los Angeles is 4-6-0 in its last 10", None),
+    ("TOR", "NYI", "7:30", "ESPN+", 58.6,
+     ["<b>Islanders earn a point</b> → keep 3rd in the Metro",
+      "<b>Toronto earns a point</b> → out of last in the Atlantic, past idle Detroit"],
+     "<b>Rangers</b> are idle: an Islanders regulation loss puts them back in 3rd",
+     "<b>Islanders</b> have a 7-game point streak. Toronto is 0-8-1 in its last 9",
+     "An Islanders point keeps them in officially but still out under 3-2-1; a regulation loss ends the flip"),
+    ("CGY", "OTT", "7:30", "ESPN+", 67.0,
+     "<b>Ottawa earns a point</b> → stays 1st in the Atlantic",
+     "<b>Montreal</b> (vs LAK): an Ottawa regulation loss plus a Montreal win flips 1st",
+     "<b>Ottawa</b> has an 8-game point streak, its longest of the season", None),
+    ("ANA", "SEA", "9:40", "ESPN+", 50.9,
+     ["<b>Anaheim win</b> → back to 3rd in the Pacific, if San Jose loses",
+      "<b>Seattle regulation win</b> → Anaheim falls to 5th or 6th"],
+     "<b>San Jose</b> (vs MIN, 10:00) decides it. <b>Calgary</b> can take 3rd with a win if Anaheim and San Jose both lose in regulation",
+     "<b>Anaheim</b> has lost 3 straight in regulation",
+     "An Anaheim win plus a San Jose loss puts Anaheim 3rd under both systems, ending the flip"),
+    ("MIN", "SJS", "10:00", "ESPN+", 36.3,
+     ["<b>San Jose win</b> → keeps 3rd in the Pacific, guaranteed",
+      "<b>Minnesota</b> stays 1st in the Central either way"],
+     "<b>Anaheim</b> (at SEA) and <b>Calgary</b> (at OTT) are waiting if San Jose loses",
+     "<b>Streak watch.</b> Minnesota has a 14-game point streak",
+     "A San Jose win keeps it 3rd officially but still out under 3-2-1"),
 ]
-STATS = [("2", "<strong>Playoff spots on the line</strong>: the Metro's 3rd and the West's last wild card. Both holders are idle."),
-         ("1", "<strong>Point Tampa Bay needs</strong> to take back 1st in the Atlantic from idle Ottawa."),
-         ("6", "<strong>Days since the Rangers played.</strong> They host Carolina, 8-1-1 in its last 10.")]
-BUZZ = {"CAR@NYR": "Seat Swap", "BUF@TBL": "Crown Return", "PIT@DAL": "Heat Check", "EDM@STL": "Wild Card Swing",
-        "CHI@VAN": "Spoilers"}
+STATS = [("3", "<strong>Playoff spots can change hands</strong>: Metro 3rd, the West's last wild card, and Pacific 3rd."),
+         ("14", "<strong>Minnesota's point streak</strong>, tonight at San Jose."),
+         ("9", "<strong>Straight games without a win</strong> for Toronto (0-8-1), tonight at the Islanders.")]
+BUZZ = {"CBJ@NJD": "Bounce Back", "UTA@WPG": "Seat Grab", "LAK@MTL": "Throne Watch", "TOR@NYI": "Hold the Line",
+        "CGY@OTT": "Streak Watch", "ANA@SEA": "Pacific Pounce", "MIN@SJS": "Last Stand"}
 _t = lambda g: (lambda h, m: ((h + 12) if h < 11 else h, m))(*map(int, g[2].split(":")))  # "12:30" is noon; 1:00-10:59 are PM
 GAMES.sort(key=_t)  # start-time order, filled left to right, row by row
 
@@ -216,4 +227,4 @@ def render(out):
 
 
 if __name__ == "__main__":
-    render(ROOT / "out/tonight_2026-11-22.png")
+    render(ROOT / "out/tonight_2026-11-23.png")

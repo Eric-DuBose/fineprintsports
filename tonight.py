@@ -12,9 +12,9 @@ sys.path.insert(0, str(pathlib.Path(__file__).parent))
 import build
 
 ROOT = pathlib.Path(__file__).parent
-DATE_LABEL, DATE_LONG, THROUGH = "MONDAY, NOV 23", "Nov 23, 2026", "Nov 22"
-SNAP = "data/standings_2026-11-22.csv"
-HEADLINE = "Hot Seats, <em>Cold Monday</em>"
+DATE_LABEL, DATE_LONG, THROUGH = "TUESDAY, NOV 24", "Nov 24, 2026", "Nov 23"
+SNAP = "data/standings_2026-11-23.csv"
+HEADLINE = "One Game, <em>Top of the Pacific</em>"
 build.PANEL_BG = "#F4EFE6"
 teams = {t["team"]: t for ts in build.compute(build.load_csv(ROOT / SNAP)).values() for t in ts}
 DIV = {"Atlantic": "ATLANTIC", "Metropolitan": "METROPOLITAN", "Central": "CENTRAL", "Pacific": "PACIFIC"}
@@ -22,49 +22,18 @@ ORD = {1: "1st", 2: "2nd", 3: "3rd"}
 
 # away, home, time ET, national TV, home win %, IF, WATCH, NOTE, ★ (or None)
 HERO = None
-GOTN = {"MIN@SJS"}
+GOTN = {"VGK@EDM"}
 GAMES = [
-    ("CBJ", "NJD", "7:00", "ESPN+", 64.4,
-     "<b>Either result</b> → New Jersey stays 2nd in the Metro, Columbus 7th",
-     "No other game tonight can move either team",
-     "<b>New Jersey</b> has lost 2 straight in regulation. Columbus has won 2 straight", None),
-    ("UTA", "WPG", "7:30", "ESPN+", 48.8,
-     ["<b>Utah win</b> → back into the West's last wild card, past idle St. Louis",
-      "<b>Winnipeg regulation win</b> → passes Utah for 6th in the Central"],
-     "St. Louis is idle; this game alone decides the seat",
-     "<b>Winnipeg</b> is 7-2-1 in its last 10. Utah has won 2 straight", None),
-    ("LAK", "MTL", "7:30", "ESPN+", 58.0,
-     "<b>Montreal win</b> → 1st in the Atlantic, if Ottawa loses in regulation (otherwise 2nd)",
-     "<b>Ottawa</b> (vs CGY) holds the key. Los Angeles stays 7th in the Pacific either way",
-     "<b>Montreal</b> lost to Philadelphia Saturday. Los Angeles is 4-6-0 in its last 10", None),
-    ("TOR", "NYI", "7:30", "ESPN+", 58.6,
-     ["<b>Islanders earn a point</b> → keep 3rd in the Metro",
-      "<b>Toronto earns a point</b> → out of last in the Atlantic, past idle Detroit"],
-     "<b>Rangers</b> are idle: an Islanders regulation loss puts them back in 3rd",
-     "<b>Islanders</b> have a 7-game point streak. Toronto is 0-8-1 in its last 9",
-     "An Islanders point keeps them in officially but still out under 3-2-1; a regulation loss ends the flip"),
-    ("CGY", "OTT", "7:30", "ESPN+", 67.0,
-     "<b>Ottawa earns a point</b> → stays 1st in the Atlantic",
-     "<b>Montreal</b> (vs LAK): an Ottawa regulation loss plus a Montreal win flips 1st",
-     "<b>Ottawa</b> has an 8-game point streak, its longest of the season", None),
-    ("ANA", "SEA", "9:40", "ESPN+", 50.9,
-     ["<b>Anaheim win</b> → back to 3rd in the Pacific, if San Jose loses",
-      "<b>Seattle regulation win</b> → Anaheim falls to 5th or 6th"],
-     "<b>San Jose</b> (vs MIN, 10:00) decides it. <b>Calgary</b> can take 3rd with a win if Anaheim and San Jose both lose in regulation",
-     "<b>Anaheim</b> has lost 3 straight in regulation",
-     "An Anaheim win plus a San Jose loss puts Anaheim 3rd under both systems, ending the flip"),
-    ("MIN", "SJS", "10:00", "ESPN+", 36.3,
-     ["<b>San Jose win</b> → keeps 3rd in the Pacific, guaranteed",
-      "<b>Minnesota</b> stays 1st in the Central either way"],
-     "<b>Anaheim</b> (at SEA) and <b>Calgary</b> (at OTT) are waiting if San Jose loses",
-     "<b>Streak watch.</b> Minnesota has a 14-game point streak",
-     "A San Jose win keeps it 3rd officially but still out under 3-2-1"),
+    ("VGK", "EDM", "8:00", "ESPN+", 48.5,
+     ["<b>Vegas win</b> → Edmonton's Pacific lead shrinks to 3 points (4 if it goes past regulation)",
+      "<b>Edmonton win</b> → lead grows to 7 (6 past regulation). Both stay 1st and 2nd either way"],
+     "The only game tonight, so nothing else moves",
+     "<b>First meeting this season.</b> Vegas's last 3 games all went past regulation. Edmonton is 0-2-1 in its last 3", None),
 ]
-STATS = [("3", "<strong>Playoff spots can change hands</strong>: Metro 3rd, the West's last wild card, and Pacific 3rd."),
-         ("14", "<strong>Minnesota's point streak</strong>, tonight at San Jose."),
-         ("9", "<strong>Straight games without a win</strong> for Toronto (0-8-1), tonight at the Islanders.")]
-BUZZ = {"CBJ@NJD": "Bounce Back", "UTA@WPG": "Seat Grab", "LAK@MTL": "Throne Watch", "TOR@NYI": "Hold the Line",
-        "CGY@OTT": "Streak Watch", "ANA@SEA": "Pacific Pounce", "MIN@SJS": "Last Stand"}
+STATS = [("1", "<strong>Game tonight</strong>: the Pacific's top two, in Edmonton."),
+         ("5", "<strong>Points separate</strong> Edmonton (38) and Vegas (33) atop the Pacific."),
+         ("3", "<strong>Straight Vegas games</strong> decided in overtime or a shootout.")]
+BUZZ = {"VGK@EDM": "Heavyweights"}
 _t = lambda g: (lambda h, m: ((h + 12) if h < 11 else h, m))(*map(int, g[2].split(":")))  # "12:30" is noon; 1:00-10:59 are PM
 GAMES.sort(key=_t)  # start-time order, filled left to right, row by row
 
@@ -188,6 +157,12 @@ h1 em{color:var(--red)}
 .card.gotn{border-top:5px solid var(--ink);background:linear-gradient(180deg,#B4361B0D,transparent 60%)}
 .roomy .card.gotn .tn{font-style:italic;font-size:58px}
 .stat b{white-space:nowrap}
+/* solo: a one- or two-game night gets poster-size type */
+.solo .grid{align-content:center}.solo .card{padding:36px 0 30px}
+.solo .match .tn,.solo .card.gotn .tn{font-size:96px}.solo .match .ts{font-size:22px}.solo .match .at{font-size:40px}
+.solo .card .bar{height:16px;margin-top:22px}.solo .pct{font-size:24px;margin-top:8px}.solo .pct .lab{font-size:14px}
+.solo .bl{margin-top:26px}.solo .bl li{font-size:30px;line-height:1.4;padding:8px 0 8px 34px}.solo .bl li::before{top:24px;width:13px;height:13px}
+.solo .time{font-size:36px}.solo .tv{font-size:17px;padding:5px 11px}.solo .tag{font-size:17px;padding:6px 12px}
 .compact .card .bar{height:5px;margin-top:6px}
 /* snug: 5-6 games, single column with tighter type so it still fits */
 .snug .card{padding:9px 0 8px}.snug .bl{margin-top:6px}
@@ -205,10 +180,10 @@ footer b{color:var(--ink)}
 
 def render(out):
     n = len(GAMES) + (1 if HERO else 0)
-    density = ("roomy" if n <= 4 else "roomy snug") if n <= 6 else ("standard" if n <= 9 else "compact")
+    density = ("roomy solo" if n <= 2 else "roomy" if n <= 4 else "roomy snug") if n <= 6 else ("standard" if n <= 9 else "compact")
     page = f"""<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body><div class="page {density}">
     <header class="top">
-      <div><div class="kicker">TONIGHT · {DATE_LABEL} · {n} GAMES</div><h1>{HEADLINE}</h1></div>
+      <div><div class="kicker">TONIGHT · {DATE_LABEL} · {n} GAME{'' if n == 1 else 'S'}</div><h1>{HEADLINE}</h1></div>
       <div class="meta"><div class="d">{DATE_LONG}</div><div class="s">Standings through {THROUGH}</div></div>
     </header>
     <div class="stats">{''.join(f'<div class="stat"><b>{n_}</b><span>{t_}</span></div>' for n_, t_ in STATS)}</div>
@@ -227,4 +202,4 @@ def render(out):
 
 
 if __name__ == "__main__":
-    render(ROOT / "out/tonight_2026-11-23.png")
+    render(ROOT / "out/tonight_2026-11-24.png")

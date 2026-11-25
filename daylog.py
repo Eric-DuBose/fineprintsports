@@ -86,11 +86,11 @@ def slate(cfg):
     if scen.exists():
         import gotn as gotn_mod
         rows = gotn_mod.main(str(cfg.__dict__["_PATH"]), str(scen), quiet=True)
-        out.append("\n**Game of the Night score** (gotn.py; quality/stakes/cross-conf/closeness/narrative/TV):")
+        out.append("\n**Game of the Night score** (gotn.py; quality/marquee/stakes/cross-conf/closeness/narrative/TV):")
         for k, s_ in rows[:3]:
             a_, h_ = k.split("@")
             out.append(f"- {NAMES[a_]} at {NAMES[h_]}: **{s_['total']:.1f}** "
-                       f"({s_['quality']:.0f}/{s_['stakes']:.0f}/{s_['crossconf']:.0f}/{s_['closeness']:.0f}/{s_['narrative']:.0f}/{s_['showcase']:.0f})")
+                       f"({s_['quality']:.0f}/{s_['marquee']:.0f}/{s_['stakes']:.0f}/{s_['crossconf']:.0f}/{s_['closeness']:.0f}/{s_['narrative']:.0f}/{s_['showcase']:.0f})")
     out.append("\n| Time ET | Matchup | TV | Win % (away–home) | Tag |\n|---|---|---|---|---|")
     for g in games:
         a, h, tm, tv, hp = g[0], g[1], g[2], g[3], g[4]

@@ -22,7 +22,7 @@ ORD = {1: "1st", 2: "2nd", 3: "3rd"}
 
 # away, home, time ET, national TV, home win %, IF, WATCH, NOTE, ★ (or None)
 HERO = None
-GOTN = {"STL@NYI"}
+GOTN = {"CAR@TBL"}
 GAMES = [
     ("NYR", "BUF", "7:00", "ESPN+", 54.9,
      "<b>Rangers win</b> → keep 3rd in the Metro, guaranteed",

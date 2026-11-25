@@ -7,9 +7,10 @@ Prints every game's total and breakdown, best first. The top game is the default
 an override is allowed but should be noted in the log with a reason.
 
 Components (max points; see GOTN.md for the reasoning):
-  quality     30  how good both teams are: average points %, scaled .400 -> 0 to .800 -> full
-  stakes      30  what tonight can change: playoff status, 1st place, division rank, for either team
-  crossconf   15  East vs West: rare (each pair meets twice a year), scaled by the weaker team's quality
+  marquee     25  heavyweight matchup: league points-% rank of the weaker team (top 4 = full, 16th+ = 0)
+  quality     20  how good both teams are: half average, half weaker team points %, .400 -> 0 to .800 -> full
+  stakes      20  what tonight can change: playoff status, 1st place, division rank, for either team
+  crossconf   10  East vs West: rare (each pair meets twice a year), scaled by the weaker team's quality
   closeness   10  pregame win prob near 50/50 (no line -> half credit)
   narrative   10  3-2-1 flip possible (+4), hot or cold streaks (up to +3 per team)
   showcase     5  US national TV (anything but ESPN+)
@@ -19,7 +20,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).parent))
 import build, daylog
 
 ROOT = pathlib.Path(__file__).parent
-W = dict(quality=30, stakes=30, crossconf=15, closeness=10, narrative=10, showcase=5)  # tune here
+W = dict(quality=20, marquee=25, stakes=20, crossconf=10, closeness=10, narrative=10, showcase=5)  # tune here (v2)
 CONF = {"Atlantic": "E", "Metropolitan": "E", "Central": "W", "Pacific": "W"}
 
 
@@ -63,13 +64,20 @@ def stakes(outs):
     return clamp(s)
 
 
+LRANK = {}
+
+
 def score(g, teams, scen, through):
     a, h, tm, tv, hp, *_rest = g
     star = g[8]
     A, H = teams[a], teams[h]
     qa, qh = pct(A), pct(H)
     out = {}
-    out["quality"] = W["quality"] * clamp(((qa + qh) / 2 - 0.40) / 0.40)
+    # quality leans on the weaker team, so a mismatch can't ride one great team
+    out["quality"] = W["quality"] * clamp((0.5 * (qa + qh) / 2 + 0.5 * min(qa, qh) - 0.40) / 0.40)
+    # marquee: both teams among the league's elite (by points %), judged by the lower-ranked one
+    worst = max(LRANK[a], LRANK[h])
+    out["marquee"] = W["marquee"] * clamp((16 - worst) / 12)  # worse team top-4 = full, 16th or lower = 0
     sa = stakes(scen[f"{a}@{h}"][a]) if a in scen.get(f"{a}@{h}", {}) else 0
     sh = stakes(scen[f"{a}@{h}"][h]) if h in scen.get(f"{a}@{h}", {}) else 0
     out["stakes"] = W["stakes"] * clamp(max(sa, sh) * 0.75 + min(sa, sh) * 0.5)
@@ -89,6 +97,8 @@ def score(g, teams, scen, through):
 def main(cfg_path="tonight.py", scen_path="out/scenarios.json", quiet=False):
     cfg = daylog.load_cfg(ROOT / cfg_path)
     teams = {t["team"]: t for t in build.load_csv(ROOT / cfg.SNAP)}
+    LRANK.clear()
+    LRANK.update({t: i + 1 for i, t in enumerate(sorted(teams, key=lambda t: -pct(teams[t])))})
     scen = json.load(open(ROOT / scen_path))
     through = pathlib.Path(cfg.SNAP).stem.split("_")[-1]
     games = list(cfg.GAMES) + ([cfg.HERO] if getattr(cfg, "HERO", None) else [])

@@ -52,35 +52,33 @@ def main(snapshot, games):
     report = {}
     for conf in CONF:
         cg = [g for g in games if conf in (conf_of[g[0]], conf_of[g[1]])]
-        # tally[(game, winner_side, dec, team)] -> list of (official, 321, combo)
-        tally = defaultdict(list)
+        # streaming aggregation (no per-combo storage, so 10+ game conferences fit in memory)
+        agg = {}   # (gi, side, dec, team) -> dict(ranks=set, plays=set, n, flip, piv={j: {outcome_j: set}})
         for combo in itertools.product(OUTCOMES, repeat=len(cg)):
             res = list(zip(cg, combo))
             off, r321 = run(base, res)
-            for (g, (side, dec)) in res:
+            for gi, (g, (side, dec)) in enumerate(res):
                 for team in g:
                     if conf_of[team] != conf:
                         continue
-                    tally[(g, side, dec, team)].append((off[team], r321[team], combo))
-        for (g, side, dec, team), rows in tally.items():
-            gi = cg.index(g)
-            o_ranks = sorted({r[0]["div_rank"] for r in rows})
-            o_play = sorted({r[0]["playoff"] or "OUT" for r in rows})
-            flip = sum(1 for r in rows if (r[0]["playoff"] is None) != (r[1]["playoff"] is None))
-            # pivotal games: another game whose result changes this team's official div rank or playoff status
-            piv = []
-            for j, og in enumerate(cg):
-                if j == gi:
-                    continue
-                by_out = defaultdict(set)
-                for r in rows:
-                    by_out[r[2][j]].add((r[0]["div_rank"], r[0]["playoff"] or "OUT"))
-                if len({frozenset(v) for v in by_out.values()}) > 1:
-                    piv.append(f"{og[0]}@{og[1]}")
+                    o, r = off[team], r321[team]
+                    a = agg.get((gi, side, dec, team))
+                    if a is None:
+                        a = agg[(gi, side, dec, team)] = dict(ranks=set(), plays=set(), n=0, flip=0, piv={})
+                    st = (o["div_rank"], o["playoff"] or "OUT")
+                    a["ranks"].add(st[0]); a["plays"].add(st[1]); a["n"] += 1
+                    a["flip"] += (o["playoff"] is None) != (r["playoff"] is None)
+                    for j, cj in enumerate(combo):
+                        if j != gi:
+                            a["piv"].setdefault(j, {}).setdefault(cj, set()).add(st)
+        for (gi, side, dec, team), a in agg.items():
+            g = cg[gi]
+            piv = [f"{cg[j][0]}@{cg[j][1]}" for j, by in sorted(a["piv"].items())
+                   if len({frozenset(v) for v in by.values()}) > 1 or len(by) < len(OUTCOMES)]
             report.setdefault(f"{g[0]}@{g[1]}", {}).setdefault(team, {})[f"{'away' if side == 'A' else 'home'} {dec}"] = dict(
                 now=dict(div_rank=off0[team]["div_rank"], playoff=off0[team]["playoff"] or "OUT",
                          div_rank_321=r0[team]["div_rank"], playoff_321=r0[team]["playoff"] or "OUT"),
-                div_ranks=o_ranks, playoff=o_play, flip_share=round(flip / len(rows), 3), pivotal=piv)
+                div_ranks=sorted(a["ranks"]), playoff=sorted(a["plays"]), flip_share=round(a["flip"] / a["n"], 3), pivotal=piv)
     return report
 
 

@@ -12,9 +12,9 @@ sys.path.insert(0, str(pathlib.Path(__file__).parent))
 import build
 
 ROOT = pathlib.Path(__file__).parent
-DATE_LABEL, DATE_LONG, THROUGH = "WEDNESDAY, NOV 25", "Nov 25, 2026", "Nov 24"
-SNAP = "data/standings_2026-11-24.csv"
-HEADLINE = "Thanksgiving Eve <em>Feast</em>"
+DATE_LABEL, DATE_LONG, THROUGH = "FRIDAY, NOV 27", "Nov 27, 2026", "Nov 25"
+SNAP = "data/standings_2026-11-25.csv"
+HEADLINE = "Black Friday <em>Doorbusters</em>"
 build.PANEL_BG = "#F4EFE6"
 teams = {t["team"]: t for ts in build.compute(build.load_csv(ROOT / SNAP)).values() for t in ts}
 DIV = {"Atlantic": "ATLANTIC", "Metropolitan": "METROPOLITAN", "Central": "CENTRAL", "Pacific": "PACIFIC"}
@@ -22,84 +22,86 @@ ORD = {1: "1st", 2: "2nd", 3: "3rd"}
 
 # away, home, time ET, national TV, home win %, IF, WATCH, NOTE, ★ (or None)
 HERO = None
-GOTN = {"CAR@TBL"}
+GOTN = {"OTT@TBL"}
 GAMES = [
-    ("NYR", "BUF", "7:00", "ESPN+", 54.9,
-     "<b>Rangers win</b> → keep 3rd in the Metro, guaranteed",
-     "<b>Islanders</b> (vs STL): a Rangers loss plus an Islanders win flips 3rd",
-     "<b>Rangers</b> lost 5-2 to Carolina Sunday. Buffalo has won 2 of its last 3",
-     "Rangers loss + Islanders win: Islanders 3rd officially, Rangers still 3rd under 3-2-1"),
-    ("STL", "NYI", "7:00", "ESPN+", 52.4,
-     ["<b>St. Louis win</b> → stays in a West playoff spot, guaranteed",
-      "<b>Islanders win</b> → in, if the Rangers lose or Florida loses in regulation"],
-     "<b>Winnipeg</b> (at BOS) takes St. Louis's spot with a win if St. Louis loses",
-     "<b>St. Louis</b> has won 4 straight. The Islanders' 7-game point streak ended Monday",
-     "Any St. Louis point keeps it in under 3-2-1; officially an OT loss isn't enough if Winnipeg wins"),
-    ("PHI", "WSH", "7:00", "ESPN+", 58.2,
-     "<b>Either result</b> → Philadelphia stays 5th in the Metro, Washington 6th",
-     "No other game tonight can move either team",
-     "<b>Washington</b> has lost 5 straight in regulation. Philadelphia has won 3 straight", None),
-    ("WPG", "BOS", "7:00", "ESPN+", 58.9,
-     ["<b>Winnipeg win</b> → into a playoff spot, unless St. Louis wins and Nashville and Colorado both earn points",
-      "<b>Boston win</b> → into the Atlantic's top 3, if Montreal loses"],
-     "<b>St. Louis</b> (at NYI), <b>Montreal</b> (at COL)",
-     "<b>Winnipeg</b> is 8-1-1 in its last 10. Boston has won 2 straight", None),
-    ("CAR", "TBL", "7:00", "ESPN+", 46.4,
-     ["<b>Tampa Bay win</b> → stays 2nd in the Atlantic, guaranteed",
-      "<b>Carolina</b> stays 1st in the Metro either way"],
-     "<b>Montreal</b> (at COL) and <b>Boston</b> (vs WPG) can pass Tampa Bay if it loses",
-     "<b>Carolina</b> has a 7-game point streak. Tampa Bay lost 6-2 to Buffalo Sunday", None),
-    ("OTT", "FLA", "7:00", "ESPN+", 53.8,
-     ["<b>Florida earns a point</b> → keeps the East's last wild card",
-      "<b>Ottawa</b> stays 1st in the Atlantic either way"],
-     "<b>Islanders</b>: a Florida regulation loss opens the door if the Islanders and Rangers both win",
-     "<b>Ottawa</b> has a 9-game point streak, its longest of the season", None),
-    ("NJD", "CBJ", "7:00", "ESPN+", 42.2,
-     "<b>Either result</b> → New Jersey stays 2nd in the Metro, Columbus 7th",
-     "No other game tonight can move either team",
-     "<b>Rematch.</b> New Jersey beat Columbus 3-2 on Monday", None),
-    ("CGY", "PIT", "7:00", "ESPN+", 59.1,
-     "<b>Calgary win</b> → can climb as high as 4th in the Pacific",
-     "<b>Seattle</b> (vs CHI) and <b>San Jose–Anaheim</b> decide how far. Pittsburgh stays last in the Metro",
-     "<b>Pittsburgh</b> has lost 4 straight in regulation. Calgary is 0-2-1 in its last 3", None),
-    ("VAN", "DET", "7:30", "ESPN+", 66.7,
-     "<b>Either result</b> → both stay last in their divisions",
-     "No other game tonight can move either team",
-     "<b>Detroit</b> is 2-8-0 in its last 10; Vancouver is 3-7-0", None),
-    ("UTA", "MIN", "8:00", "ESPN+", 57.1,
-     ["<b>Utah win</b> → into the last wild card only if St. Louis loses in regulation and Winnipeg doesn't win",
-      "<b>Minnesota</b> stays 1st in the Central either way"],
-     "<b>St. Louis</b> (at NYI), <b>Winnipeg</b> (at BOS)",
-     "<b>Streak watch.</b> Minnesota has a 15-game point streak", None),
-    ("NSH", "DAL", "8:00", "ESPN+", None,
-     ["<b>Nashville earns a point</b> → stays in a playoff spot, guaranteed",
-      "<b>Nashville regulation loss</b> → out, if St. Louis and Winnipeg both win"],
-     "Dallas stays 2nd in the Central either way",
-     "<b>Dallas</b> has won 5 straight. Nashville is 8-2-0 in its last 10", None),
-    ("MTL", "COL", "9:30", "ESPN+", None,
-     ["<b>Montreal win</b> → 2nd in the Atlantic if Tampa Bay loses; 3rd otherwise",
-      "<b>Colorado earns a point</b> → keeps 3rd in the Central"],
-     "<b>Boston</b> (vs WPG): a Montreal regulation loss plus any Boston point drops Montreal to a wild card",
-     "<b>Montreal</b> has lost 2 straight in regulation. Colorado is 6-2-2 in its last 10", None),
-    ("CHI", "SEA", "9:40", "ESPN+", None,
-     "<b>Seattle win</b> → 3rd in the Pacific, if San Jose loses",
-     "<b>San Jose</b> (at ANA, 10:00) decides it. Chicago stays last in the Central",
-     "<b>Chicago</b> has won 2 straight. Seattle has 5 games in hand on San Jose",
-     "Seattle win + San Jose loss: Seattle 3rd officially, but Anaheim holds it under 3-2-1"),
-    ("SJS", "ANA", "10:00", "ESPN+", None,
-     ["<b>San Jose win</b> → keeps 3rd in the Pacific, guaranteed",
-      "<b>Anaheim win</b> → 3rd, unless Seattle also wins"],
-     "<b>Seattle</b> (vs CHI, 9:40) is the third team in the hunt",
-     "<b>Anaheim</b> has lost 4 straight in regulation",
-     "A San Jose win keeps it 3rd officially but still out under 3-2-1"),
+    ("TOR", "BOS", "1:00", "ESPN+", 59.3,
+     ["<b>Boston win</b> → 3rd in the Atlantic, guaranteed (2nd if Tampa Bay loses in regulation)",
+      "<b>Boston regulation loss</b> → drops to the last wild card if Florida earns a point"],
+     "<b>Toronto win</b> → out of last in the Atlantic, unless Detroit (at CBJ) also wins",
+     "<b>Toronto</b> won Monday for the first time in 10 games", None),
+    ("CGY", "NJD", "1:00", "ESPN+", 72.6,
+     "<b>Calgary win</b> → 3rd in the Pacific, if Anaheim loses in regulation",
+     "<b>Anaheim</b> (vs LAK, 4:00) holds the key. New Jersey stays 2nd in the Metro either way",
+     "<b>New Jersey</b> is 7-3-0 in its last 10. Calgary won 6-3 at Pittsburgh Wednesday", None),
+    ("UTA", "NSH", "1:00", "ESPN+", 48.9,
+     ["<b>Utah win</b> → into the West's last wild card, if Winnipeg and St. Louis both fail to win",
+      "<b>Nashville</b> stays in a playoff spot no matter what"],
+     "<b>Winnipeg</b> (at NYI) and <b>St. Louis</b> (vs DAL) decide Utah's fate",
+     "<b>Utah</b> ended Minnesota's 15-game point streak Wednesday", None),
+    ("DAL", "STL", "2:00", "ESPN+", 44.0,
+     ["<b>St. Louis win</b> → into the West's last wild card, unless Winnipeg also wins",
+      "<b>Dallas win</b> → stays 2nd in the Central, guaranteed"],
+     "<b>Winnipeg</b> (at NYI, 7:30) plays last and can take it back",
+     "<b>Dallas</b>'s 5-game win streak ended Wednesday. St. Louis has a 5-game point streak", None),
+    ("DET", "CBJ", "3:00", "ESPN+", 54.5,
+     "<b>Either result</b> → Columbus stays 7th in the Metro; Detroit stays out",
+     "<b>Toronto</b> (at BOS): a Detroit loss plus a Toronto win drops Detroit to last in the Atlantic",
+     "<b>Detroit</b> beat Vancouver 5-1 Wednesday. Columbus lost in a shootout", None),
+    ("VAN", "PHI", "3:00", "ESPN+", 68.7,
+     "<b>Philadelphia regulation loss</b> → falls to 6th in the Metro if Washington wins",
+     "<b>Washington</b> (vs FLA). Vancouver stays last in the Pacific either way",
+     "<b>Vancouver</b> has the NHL's fewest points (13)", None),
+    ("FLA", "WSH", "3:00", "ESPN+", 48.6,
+     "<b>Florida win</b> → 3rd in the Atlantic if Boston loses (2nd if Tampa Bay also loses in regulation)",
+     "<b>Washington win</b> → 5th in the Metro, if Philadelphia loses in regulation",
+     "<b>Florida</b> has won 2 straight, including 5-3 over Ottawa", None),
+    ("OTT", "TBL", "3:00", "ESPN+", 56.1,
+     ["<b>Tampa Bay earns a point</b> → stays 2nd in the Atlantic, guaranteed",
+      "<b>Ottawa</b> stays 1st either way"],
+     "<b>Boston</b> (vs TOR) and <b>Florida</b> (at WSH) can pass Tampa Bay on a regulation loss",
+     "<b>Ottawa</b>'s 9-game point streak ended at Florida. Tampa Bay has lost 2 straight", None),
+    ("COL", "MIN", "4:00", "ESPN+", 53.5,
+     ["<b>Colorado win</b> → 2nd in the Central, if Dallas loses",
+      "<b>Minnesota</b> stays 1st either way"],
+     "<b>Dallas</b> (at STL). Nashville and Utah (1:00) set the floor for Colorado",
+     "<b>Minnesota</b> is coming off its first regulation loss in 16 games", None),
+    ("VGK", "SJS", "4:00", "ESPN+", 34.4,
+     ["<b>San Jose win</b> → 3rd in the Pacific, if Anaheim loses in regulation and Calgary doesn't win",
+      "<b>Vegas</b> stays 2nd either way"],
+     "<b>Anaheim</b> (vs LAK) and <b>Calgary</b> (at NJD)",
+     "<b>Vegas</b> has a 4-game point streak. San Jose has been outscored 12-2 in its last 2", None),
+    ("LAK", "ANA", "4:00", "ESPN+", None,
+     ["<b>Anaheim earns a point</b> → keeps 3rd in the Pacific, guaranteed",
+      "<b>Anaheim regulation loss</b> → Calgary, San Jose or Seattle can take 3rd"],
+     "<b>Calgary</b> (at NJD), <b>San Jose</b> (vs VGK), <b>Seattle</b> (at EDM, 8:00)",
+     "<b>Anaheim</b> won 7-0 Wednesday, snapping a 4-game skid", None),
+    ("NYR", "CHI", "5:30", "TNT", None,
+     "<b>Rangers win</b> → back to 3rd in the Metro, if the Islanders lose in regulation",
+     "<b>Islanders</b> (vs WPG, 7:30) play later and decide it",
+     "<b>Chicago</b> has won 3 straight. The Rangers have been outscored 10-3 in their last 2",
+     "The Rangers stay 3rd under 3-2-1 unless they lose in regulation and the Islanders win in regulation"),
+    ("WPG", "NYI", "7:30", "ESPN+", None,
+     ["<b>Islanders earn a point</b> → keep 3rd in the Metro",
+      "<b>Winnipeg win</b> → keeps its playoff spot; a loss opens the door"],
+     "<b>Rangers</b> (at CHI) need an Islanders regulation loss",
+     "<b>Winnipeg</b> is 8-1-1 in its last 10 with a 4-game point streak",
+     "An Islanders regulation win puts them in under 3-2-1 too; an OT or shootout result doesn't"),
+    ("PIT", "BUF", "8:00", "TNT", None,
+     "<b>Either result</b> → Buffalo stays 6th in the Atlantic, Pittsburgh last in the Metro",
+     "No other game today can move either team",
+     "<b>Pittsburgh</b> has lost 5 straight in regulation. Buffalo has won 2 straight", None),
+    ("SEA", "EDM", "8:00", "ESPN+", None,
+     "<b>Seattle win</b> → 3rd in the Pacific, if Anaheim loses in regulation and Calgary and San Jose don't win",
+     "<b>Edmonton</b> stays 1st either way",
+     "<b>Edmonton</b> is 0-3-1 in its last 4. Seattle has 4-5 games in hand on the Pacific pack", None),
 ]
-STATS = [("14", "<strong>Games on Thanksgiving Eve</strong>, all starting at 7 PM or later."),
-         ("5", "<strong>Central teams for 3 spots</strong>: Central 3rd plus both West wild cards."),
-         ("15", "<strong>Minnesota's point streak</strong>, at home against Utah.")]
-BUZZ = {"NYR@BUF": "Seat Check", "STL@NYI": "Double Stakes", "PHI@WSH": "Skid Stop", "WPG@BOS": "Wild Card Push",
-        "CAR@TBL": "Heavyweights", "OTT@FLA": "Streak Watch", "NJD@CBJ": "Rematch", "CGY@PIT": "Reset Button",
-        "VAN@DET": "Basement Bout", "UTA@MIN": "Long Shot", "NSH@DAL": "Hold the Line", "MTL@COL": "Ladder Climb",
-        "CHI@SEA": "Pacific Pounce", "SJS@ANA": "Last Stand"}
+STATS = [("15", "<strong>Games on Black Friday</strong>, from 1 PM to 8 PM puck drops."),
+         ("3", "<strong>Playoff spots can change hands</strong>: Metro 3rd, the West's last wild card, Pacific 3rd."),
+         ("5", "<strong>Straight regulation losses</strong> for Pittsburgh, at Buffalo on TNT.")]
+BUZZ = {"TOR@BOS": "Matinee", "CGY@NJD": "Pacific Pounce", "UTA@NSH": "Long Shot", "DAL@STL": "Seat Grab",
+        "DET@CBJ": "Basement Bout", "VAN@PHI": "Ladder Watch", "FLA@WSH": "Ladder Climb", "OTT@TBL": "Hold the Line",
+        "COL@MIN": "Heavyweights", "VGK@SJS": "Long Shot", "LAK@ANA": "Hold the Line", "NYR@CHI": "Seat Chase",
+        "WPG@NYI": "Double Stakes", "PIT@BUF": "Skid Stop", "SEA@EDM": "Last Call"}
 _t = lambda g: (lambda h, m: ((h + 12) if h < 11 else h, m))(*map(int, g[2].split(":")))  # "12:30" is noon; 1:00-10:59 are PM
 GAMES.sort(key=_t)  # start-time order, filled left to right, row by row
 
@@ -239,6 +241,12 @@ h1 em{color:var(--red)}
 .compact .bl li{line-height:1.26;padding:1px 0 1px 14px}.compact .bl li::before{top:6px}
 .compact .bl{margin-top:4px}.compact .card{padding:5px 0 4px}.compact .bl li.starline{padding:2px 6px;margin-top:2px}
 .compact .stat{padding:7px 16px 7px 0}.compact .top{padding-bottom:8px}
+/* dense: 13+ games, smaller type and no per-card win-prob label row */
+.dense .bl li{font-size:12.5px;line-height:1.22;padding:0 0 0 13px}.dense .bl li::before{top:5px;width:6px;height:6px}
+.dense .card{padding:3px 0 3px}.dense .bl{margin-top:3px}.dense .match .tn{font-size:22px}.dense .card.gotn .tn{font-size:24px}
+.dense .match .ts{font-size:10.5px}.dense .card .bar{height:4px;margin-top:4px}.dense .pct{font-size:11px;margin-top:1px}
+.dense .time{font-size:17px}.dense .tag,.dense .tv{font-size:10px;padding:2px 6px}.dense .noline{font-size:9.5px;margin-top:4px;padding-top:2px}
+.dense .stat .n{font-size:44px}.dense .stat{padding:5px 14px 5px 0}.dense .bl li.starline{padding:1px 6px;margin-top:2px;font-size:12px}
 footer{display:flex;justify-content:space-between;gap:24px;border-top:1px solid var(--ink);padding-top:8px;margin-top:8px;font-size:11px;color:var(--mute);line-height:1.5}
 footer b{color:var(--ink)}
 """
@@ -246,7 +254,7 @@ footer b{color:var(--ink)}
 
 def render(out):
     n = len(GAMES) + (1 if HERO else 0)
-    density = ("roomy solo" if n <= 2 else "roomy" if n <= 4 else "roomy snug") if n <= 6 else ("standard" if n <= 9 else "compact")
+    density = ("roomy solo" if n <= 2 else "roomy" if n <= 4 else "roomy snug") if n <= 6 else ("standard" if n <= 9 else "compact" if n <= 12 else "compact dense")
     page = f"""<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body><div class="page {density}">
     <header class="top">
       <div><div class="kicker">TONIGHT · {DATE_LABEL} · {n} GAME{'' if n == 1 else 'S'}</div><h1>{HEADLINE}</h1></div>
@@ -268,4 +276,4 @@ def render(out):
 
 
 if __name__ == "__main__":
-    render(ROOT / "out/tonight_2026-11-25.png")
+    render(ROOT / "out/tonight_2026-11-27.png")

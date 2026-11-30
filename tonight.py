@@ -12,9 +12,9 @@ sys.path.insert(0, str(pathlib.Path(__file__).parent))
 import build
 
 ROOT = pathlib.Path(__file__).parent
-DATE_LABEL, DATE_LONG, THROUGH = "SUNDAY, NOV 29", "Nov 29, 2026", "Nov 28"
-SNAP = "data/standings_2026-11-28.csv"
-HEADLINE = "Sunday <em>Doubleheader</em>"
+DATE_LABEL, DATE_LONG, THROUGH = "MONDAY, NOV 30", "Nov 30, 2026", "Nov 29"
+SNAP = "data/standings_2026-11-29.csv"
+HEADLINE = "One Seat, <em>Six Games</em>"
 build.PANEL_BG = "#F4EFE6"
 teams = {t["team"]: t for ts in build.compute(build.load_csv(ROOT / SNAP)).values() for t in ts}
 DIV = {"Atlantic": "ATLANTIC", "Metropolitan": "METROPOLITAN", "Central": "CENTRAL", "Pacific": "PACIFIC"}
@@ -22,22 +22,41 @@ ORD = {1: "1st", 2: "2nd", 3: "3rd"}
 
 # away, home, time ET, national TV, home win %, IF, WATCH, NOTE, ★ (or None)
 HERO = None
-GOTN = {"MIN@CHI"}
+GOTN = {"OTT@NSH"}
 GAMES = [
-    ("MIN", "CHI", "2:00", "ESPN+", 31.4,
-     "<b>Either result</b> → Minnesota stays 1st in the Central, Chicago last",
+    ("OTT", "NSH", "1:00", "ESPN+", 43.7,
+     "<b>Either result</b> → Ottawa stays 1st in the Atlantic, Nashville 3rd in the Central",
      "No other game today can move either team",
-     "<b>Upset alert.</b> Chicago has won 4 straight. Minnesota is 0-1-1 in its last 2", None),
-    ("VAN", "BOS", "5:00", "ESPN+", 74.1,
-     ["<b>Boston win</b> → passes Florida for 3rd in the Atlantic",
-      "<b>Boston OT/shootout loss</b> → passes Montreal for the first wild card"],
-     "Florida and Montreal are idle. Vancouver stays last in the Pacific",
-     "<b>Boston</b> has lost 2 straight. Vancouver has lost 3 straight", None),
+     "<b>Matinee.</b> Ottawa lost 3-2 at Carolina Saturday. Nashville has a 4-game point streak", None),
+    ("CAR", "NYR", "7:00", "ESPN+", 34.9,
+     "<b>Either result</b> → Carolina stays 1st in the Metro; the Rangers stay 4th",
+     "No other game tonight can move either team",
+     "<b>Rematch.</b> Carolina won 5-2 at the Rangers Nov 22 and has a 9-game point streak",
+     "Whatever happens, the Rangers stay 3rd under 3-2-1 and out officially"),
+    ("CBJ", "PIT", "7:00", "ESPN+", 51.9,
+     "<b>Either result</b> → Pittsburgh stays 7th in the Metro, Columbus last",
+     "No other game tonight can move either team",
+     "<b>Pittsburgh</b> has won 2 straight. Columbus is winless in 3", None),
+    ("CHI", "WPG", "7:30", "ESPN+", 71.1,
+     "<b>Winnipeg win</b> → keeps the West's last wild card, guaranteed",
+     "<b>Utah</b> (vs MTL, 9:30) takes it with a win if Winnipeg loses in regulation",
+     "<b>Chicago</b> has won 5 straight. Both earlier meetings went past regulation", None),
+    ("PHI", "TOR", "7:30", "ESPN+", 55.0,
+     "<b>Either result</b> → Philadelphia stays 5th in the Metro; Toronto stays 7th in the Atlantic",
+     "No other game tonight can move either team",
+     "<b>Toronto</b> has a 3-game point streak", None),
+    ("MTL", "UTA", "9:30", "ESPN+", 50.0,
+     ["<b>Utah win</b> → into the West's last wild card, if Winnipeg loses in regulation",
+      "<b>Montreal</b> keeps the East's last wild card no matter what"],
+     "<b>Winnipeg</b> (vs CHI) plays first",
+     "<b>Montreal</b> has lost 4 straight in regulation. It won the first meeting in OT",
+     "Any Montreal point puts it in under 3-2-1 too; a regulation loss keeps it out under 3-2-1"),
 ]
-STATS = [("2", "<strong>Games today</strong>: a 2 PM matinee in Chicago, then 5 PM in Boston."),
-         ("4", "<strong>Straight wins</strong> for Chicago, hosting the Central-leading Wild."),
-         ("13", "<strong>Points for Vancouver</strong>, fewest in the NHL, at Boston.")]
-BUZZ = {"MIN@CHI": "Hot Hands", "VAN@BOS": "Ladder Climb"}
+STATS = [("6", "<strong>Games today</strong>, starting with a 1 PM matinee in Nashville."),
+         ("1", "<strong>Playoff spot can change hands</strong>: the West's last wild card, Winnipeg vs. Utah."),
+         ("5", "<strong>Straight wins</strong> for Chicago, now at Winnipeg.")]
+BUZZ = {"OTT@NSH": "Matinee", "CAR@NYR": "Rematch", "CBJ@PIT": "Basement Bout", "CHI@WPG": "Hot Hands",
+        "PHI@TOR": "Ladder Watch", "MTL@UTA": "Seat Grab"}
 _t = lambda g: (lambda h, m: ((h + 12) if h < 11 else h, m))(*map(int, g[2].split(":")))  # "12:30" is noon; 1:00-10:59 are PM
 GAMES.sort(key=_t)  # start-time order, filled left to right, row by row
 
@@ -168,6 +187,9 @@ h1 em{color:var(--red)}
 .solo .bl{margin-top:26px}.solo .bl li{font-size:30px;line-height:1.4;padding:8px 0 8px 34px}.solo .bl li::before{top:24px;width:13px;height:13px}
 .solo .time{font-size:36px}.solo .tv{font-size:17px;padding:5px 11px}.solo .tag{font-size:17px;padding:6px 12px}
 .compact .card .bar{height:5px;margin-top:6px}
+/* snug6: six games in one column */
+.snug.snug6 .card{padding:5px 0 4px}.snug.snug6 .bl{margin-top:4px}.snug.snug6 .bl li{font-size:15px;line-height:1.26;padding:1px 0 1px 18px}
+.snug.snug6 .match .tn,.snug.snug6 .card.gotn .tn{font-size:34px}.snug.snug6 .card .bar{height:6px;margin-top:6px}.snug.snug6 .pct{font-size:13px}
 /* snug: 5-6 games, single column with tighter type so it still fits */
 .snug .card{padding:9px 0 8px}.snug .bl{margin-top:6px}
 .snug .bl li{font-size:16px;line-height:1.32;padding:2px 0 2px 20px}.snug .bl li::before{top:9px;width:8px;height:8px}
@@ -190,7 +212,7 @@ footer b{color:var(--ink)}
 
 def render(out):
     n = len(GAMES) + (1 if HERO else 0)
-    density = ("roomy solo" if n <= 2 else "roomy" if n <= 4 else "roomy snug") if n <= 6 else ("standard" if n <= 9 else "compact" if n <= 12 else "compact dense")
+    density = ("roomy solo" if n <= 2 else "roomy" if n <= 4 else "roomy snug" if n == 5 else "roomy snug snug6") if n <= 6 else ("standard" if n <= 9 else "compact" if n <= 12 else "compact dense")
     page = f"""<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body><div class="page {density}">
     <header class="top">
       <div><div class="kicker">TONIGHT · {DATE_LABEL} · {n} GAME{'' if n == 1 else 'S'}</div><h1>{HEADLINE}</h1></div>
@@ -212,4 +234,4 @@ def render(out):
 
 
 if __name__ == "__main__":
-    render(ROOT / "out/tonight_2026-11-29.png")
+    render(ROOT / "out/tonight_2026-11-30.png")

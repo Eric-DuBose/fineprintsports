@@ -1,0 +1,174 @@
+"""Post one day's graphic to X and Bluesky. Runs inside GitHub Actions (see .github/workflows/post.yml).
+
+Usage: python social/post.py --kind standings|tonight --date YYYY-MM-DD --mode dry|live
+
+Reads:
+  graphics/standings/nhl_321_D.png   or  graphics/tonight/tonight_D.png
+  graphics/captions/D.json           (post text + alt text, written by captions.py)
+  graphics/posted/D-KIND.json        (if present, this graphic already went out: skip)
+Environment (all optional; a platform without its secrets is skipped):
+  X_CLIENT_ID, X_CLIENT_SECRET, X_REFRESH_TOKEN   X (OAuth 2.0, confidential client)
+  BSKY_HANDLE, BSKY_APP_PASSWORD                  Bluesky
+  NEW_REFRESH_FILE   where to write X's rotated refresh token so the workflow can save it
+  CAN_SAVE_TOKEN     "1" when the workflow can save that token (GH_PAT is set)
+
+dry mode: checks the image and caption, signs in to each platform that has secrets
+          (proves the keys work) and prints exactly what would be posted. Posts nothing.
+live mode: posts, then writes graphics/posted/D-KIND.json so it never posts twice.
+"""
+import argparse, base64, datetime as dt, io, json, os, pathlib, sys
+import requests
+from PIL import Image
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+X_API = "https://api.x.com/2"
+BSKY = "https://bsky.social/xrpc"
+BSKY_MAX = 950_000  # Bluesky rejects images over ~976 KB
+
+
+def log(*a):
+    print(*a, flush=True)
+
+
+# ---------- X ----------
+def x_token():
+    """Trade the stored refresh token for an access token. X rotates refresh tokens on every use,
+    so the new one is written to NEW_REFRESH_FILE for the workflow to save as the repo secret."""
+    cid, sec, rt = (os.environ.get(k) for k in ("X_CLIENT_ID", "X_CLIENT_SECRET", "X_REFRESH_TOKEN"))
+    if not (cid and sec and rt):
+        return None, "missing X_CLIENT_ID / X_CLIENT_SECRET / X_REFRESH_TOKEN"
+    if os.environ.get("CAN_SAVE_TOKEN") != "1":
+        return None, "GH_PAT secret not set, so a rotated X token could not be saved; not touching X"
+    r = requests.post(f"{X_API}/oauth2/token", auth=(cid, sec),
+                      data={"grant_type": "refresh_token", "refresh_token": rt}, timeout=30)
+    if r.status_code != 200:
+        return None, f"token refresh failed {r.status_code}: {r.text[:300]}"
+    tok = r.json()
+    new_rt = tok.get("refresh_token")
+    if new_rt and os.environ.get("NEW_REFRESH_FILE"):
+        pathlib.Path(os.environ["NEW_REFRESH_FILE"]).write_text(new_rt)
+    return tok["access_token"], None
+
+
+def x_post(png, text, alt, live):
+    at, err = x_token()
+    if err:
+        log(f"[X] skipped: {err}")
+        return None
+    h = {"Authorization": f"Bearer {at}"}
+    me = requests.get(f"{X_API}/users/me", headers=h, timeout=30)
+    who = me.json().get("data", {}).get("username", "?") if me.ok else f"(users/me {me.status_code})"
+    log(f"[X] signed in as @{who}")
+    if not live:
+        log(f"[X] DRY RUN, would post {png.name} with:\n{text}\n[alt] {alt[:200]}...")
+        return None
+    up = requests.post(f"{X_API}/media/upload", headers=h, timeout=120,
+                       files={"media": (png.name, png.read_bytes(), "image/png")},
+                       data={"media_category": "tweet_image"})
+    up.raise_for_status()
+    mid = up.json()["data"]["id"]
+    meta = requests.post(f"{X_API}/media/metadata", headers=h, timeout=30,
+                         json={"id": mid, "metadata": {"alt_text": {"text": alt[:1000]}}})
+    if not meta.ok:  # alt text is nice to have; never block the post on it
+        log(f"[X] alt text not set ({meta.status_code}): {meta.text[:200]}")
+    tw = requests.post(f"{X_API}/tweets", headers=h, timeout=30,
+                       json={"text": text, "media": {"media_ids": [mid]}})
+    tw.raise_for_status()
+    tid = tw.json()["data"]["id"]
+    url = f"https://x.com/{who}/status/{tid}"
+    log(f"[X] posted {url}")
+    return url
+
+
+# ---------- Bluesky ----------
+def bsky_image(png):
+    """PNG -> JPEG under Bluesky's size cap; returns (bytes, width, height)."""
+    im = Image.open(png).convert("RGB")
+    w, h = im.size
+    for scale in (1.0, 0.8, 0.65, 0.5):
+        img = im if scale == 1 else im.resize((int(w * scale), int(h * scale)), Image.LANCZOS)
+        for q in (92, 85, 78, 70):
+            buf = io.BytesIO()
+            img.save(buf, "JPEG", quality=q, optimize=True, progressive=True)
+            if buf.tell() <= BSKY_MAX:
+                return buf.getvalue(), img.size[0], img.size[1]
+    raise RuntimeError("could not get the image under Bluesky's size limit")
+
+
+def bsky_facets(text):
+    """Make #hashtags clickable (Bluesky needs byte offsets)."""
+    import re
+    b = text.encode()
+    out = []
+    for m in re.finditer(rb"#(\w+)", b):
+        out.append({"index": {"byteStart": m.start(), "byteEnd": m.end()},
+                    "features": [{"$type": "app.bsky.richtext.facet#tag", "tag": m.group(1).decode()}]})
+    return out
+
+
+def bsky_post(png, text, alt, live):
+    handle, pw = os.environ.get("BSKY_HANDLE"), os.environ.get("BSKY_APP_PASSWORD")
+    if not (handle and pw):
+        log("[Bluesky] skipped: missing BSKY_HANDLE / BSKY_APP_PASSWORD")
+        return None
+    s = requests.post(f"{BSKY}/com.atproto.server.createSession",
+                      json={"identifier": handle, "password": pw}, timeout=30)
+    if not s.ok:
+        log(f"[Bluesky] sign-in failed {s.status_code}: {s.text[:300]}")
+        return None
+    s = s.json()
+    h = {"Authorization": f"Bearer {s['accessJwt']}"}
+    data, w, hgt = bsky_image(png)
+    log(f"[Bluesky] signed in as @{s['handle']}; image {len(data)//1024} KB, {w}x{hgt}")
+    if not live:
+        log(f"[Bluesky] DRY RUN, would post with:\n{text}")
+        return None
+    blob = requests.post(f"{BSKY}/com.atproto.repo.uploadBlob", data=data, timeout=60,
+                         headers={**h, "Content-Type": "image/jpeg"})
+    blob.raise_for_status()
+    rec = {"$type": "app.bsky.feed.post", "text": text, "facets": bsky_facets(text),
+           "createdAt": dt.datetime.now(dt.timezone.utc).isoformat().replace("+00:00", "Z"),
+           "embed": {"$type": "app.bsky.embed.images", "images": [
+               {"alt": alt, "image": blob.json()["blob"], "aspectRatio": {"width": w, "height": hgt}}]}}
+    r = requests.post(f"{BSKY}/com.atproto.repo.createRecord", headers=h, timeout=30,
+                      json={"repo": s["did"], "collection": "app.bsky.feed.post", "record": rec})
+    r.raise_for_status()
+    url = f"https://bsky.app/profile/{s['handle']}/post/{r.json()['uri'].rsplit('/', 1)[-1]}"
+    log(f"[Bluesky] posted {url}")
+    return url
+
+
+# ---------- main ----------
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--kind", choices=["standings", "tonight"], required=True)
+    ap.add_argument("--date", required=True)
+    ap.add_argument("--mode", choices=["dry", "live"], default="dry")
+    a = ap.parse_args()
+    live = a.mode == "live"
+    png = ROOT / (f"graphics/standings/nhl_321_{a.date}.png" if a.kind == "standings"
+                  else f"graphics/tonight/tonight_{a.date}.png")
+    cap_path = ROOT / f"graphics/captions/{a.date}.json"
+    mark = ROOT / f"graphics/posted/{a.date}-{a.kind}.json"
+    log(f"== {a.kind} {a.date} mode={a.mode}")
+    if not png.exists():
+        log(f"no graphic at {png.relative_to(ROOT)} (no games, or not built yet): nothing to post")
+        return
+    if not cap_path.exists() or a.kind not in json.load(open(cap_path)):
+        sys.exit(f"missing caption for {a.kind} in {cap_path.relative_to(ROOT)}: run captions.py")
+    if mark.exists():
+        log(f"already posted ({mark.relative_to(ROOT)}): skipping")
+        return
+    cap = json.load(open(cap_path))[a.kind]
+    text, alt = cap["text"], cap["alt"]
+    if len(text) > 280:
+        sys.exit(f"caption is {len(text)} chars; X allows 280")
+    results = {"x": x_post(png, text, alt, live), "bluesky": bsky_post(png, text, alt, live)}
+    if live and any(results.values()):
+        mark.parent.mkdir(parents=True, exist_ok=True)
+        mark.write_text(json.dumps({"posted_at": dt.datetime.now(dt.timezone.utc).isoformat(), **results}, indent=2) + "\n")
+        log(f"wrote {mark.relative_to(ROOT)}")
+
+
+if __name__ == "__main__":
+    main()

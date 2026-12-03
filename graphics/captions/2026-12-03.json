@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-03",
+  "standings": {
+    "text": "NHL standings through Dec 2, next to 3-2-1: a regulation win worth 3 points, OT/SO wins 2, OT/SO losses 1.\n\nIn under 3-2-1: NY Rangers, Anaheim\nOut under 3-2-1: NY Islanders, Seattle\n\n#NHL",
+    "alt": "Newspaper-style table of NHL standings through Dec 2, 2026, in four division panels (Atlantic, Metropolitan, Central, Pacific). Each row lists the team's record, regulation wins, points, 3-2-1 points (3 for a regulation win, 2 for an overtime or shootout win, 1 for an overtime or shootout loss) and its rank under 3-2-1. Shaded rows are outside a playoff spot. Division leaders: Ottawa (39 pts), Carolina (45 pts), Minnesota (44 pts), Edmonton (42 pts). A star marks teams whose playoff status would flip under 3-2-1. In under 3-2-1: NY Rangers, Anaheim. Out under 3-2-1: NY Islanders, Seattle."
+  },
+  "tonight": {
+    "text": "Tonight in the NHL: Two Spots on the Line. 12 games.\n\nGame of the Night: New Jersey at Ottawa, 7:00 ET (ESPN+)\n\n2 playoff spots can change hands: the Metro's 3rd and the Pacific's 3rd.\n\n#NHL",
+    "alt": "Preview card for 12 NHL games on Dec 3, 2026, in start-time order, each with TV, pregame win probability and what each result does to the standings. San Jose at NY Rangers 7:00 ET; Florida at Toronto 7:00 ET; Columbus at Carolina 7:00 ET; Colorado at Detroit 7:00 ET; New Jersey at Ottawa 7:00 ET (Game of the Night); NY Islanders at Philadelphia 7:30 ET; Washington at Edmonton 8:00 ET; Chicago at Nashville 8:00 ET; Buffalo at Calgary 8:00 ET; Utah at Vegas 10:00 ET; Minnesota at Los Angeles 10:00 ET; Dallas at Seattle 10:00 ET.",
+    "early": false
+  }
+}

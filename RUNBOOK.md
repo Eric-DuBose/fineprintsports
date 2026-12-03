@@ -32,7 +32,12 @@ Design rules: DESIGN.md (Press Box). Work in /home/claude/nhl321. Today = D, yes
 `cp tonight.py configs/tonight_D.py` (archive the night's config), then
 `python3 daylog.py D configs/tonight_D.py` (or `python3 daylog.py D` when there are no games) → logs/D.md.
 
-## 4. Archive & deliver
-Copy the PNGs to graphics/standings/ and graphics/tonight/. If the folder is a git repo with a remote, commit
-("Daily graphics D") and push.
+## 4. Captions, archive & deliver
+1. Copy the PNGs to graphics/standings/ and graphics/tonight/.
+2. `python3 captions.py D configs/tonight_D.py` (or `python3 captions.py D` with no games) → graphics/captions/D.json.
+   Read both texts: each must be true, under 280 characters, and match the graphic. Hand-edit the JSON for a
+   better line if the day has one (the posting job uses it as-is).
+3. Commit ("Daily graphics D"), then `git pull --rebase origin main` (the posting job commits
+   graphics/posted/ markers) and `git push origin main`. The push is what makes GitHub post the standings
+   graphic; the preview posts itself at 4:30 PM ET (or ~10:30 AM on early-slate days). See social/README.md.
 SendUserFile both PNGs and logs/D.md (proactive) + 3–5 line summary of storylines; list sources used.

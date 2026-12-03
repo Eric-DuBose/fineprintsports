@@ -1,0 +1,100 @@
+"""Write graphics/captions/D.json: post text + alt text for the day's two graphics.
+
+Usage: python3 captions.py D [configs/tonight_D.py]
+  - standings caption comes from out/nhl_321_D.json (built by build.py)
+  - tonight caption comes from the archived preview config (skipped when there are no games)
+Each text is kept under 280 characters so the same words work on X and Bluesky.
+Edit the JSON by hand afterwards if a day deserves a better line; the posting job reads it as-is.
+"""
+import datetime as dt, json, pathlib, re, sys
+
+ROOT = pathlib.Path(__file__).parent
+LIMIT = 280
+TAGS = "#NHL"
+
+
+def plain(s):
+    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", s or "")).strip()
+
+
+def fit(lines):
+    """Join lines, dropping optional middle lines until the text fits LIMIT."""
+    lines = [l for l in lines if l is not None]
+    while len("\n\n".join(lines)) > LIMIT and len(lines) > 2:
+        lines.pop(-2)
+    text = "\n\n".join(lines)
+    assert len(text) <= LIMIT, text
+    return text
+
+
+def nice(d):
+    return f"{d:%b} {d.day}"
+
+
+def standings(day):
+    data = json.load(open(ROOT / f"out/nhl_321_{day}.json"))
+    through = dt.date.fromisoformat(day) - dt.timedelta(days=1)
+    teams = [t for ts in data.values() for t in ts]
+    out_ = [t["name"] for t in teams if t["in_off"] and not t["in_321"]]
+    in_ = [t["name"] for t in teams if t["in_321"] and not t["in_off"]]
+    flips = []
+    if in_:
+        flips.append("In under 3-2-1: " + ", ".join(in_))
+    if out_:
+        flips.append("Out under 3-2-1: " + ", ".join(out_))
+    text = fit([f"NHL standings through {nice(through)}, next to 3-2-1: a regulation win worth 3 points, "
+                f"OT/SO wins 2, OT/SO losses 1.",
+                "\n".join(flips) if flips else "No playoff spot changes hands under 3-2-1 today.",
+                TAGS])
+    leaders = ", ".join(f"{ts[0]['name']} ({ts[0]['pts']} pts)" for ts in data.values())
+    alt = (f"Newspaper-style table of NHL standings through {nice(through)}, {through.year}, in four division panels "
+           f"(Atlantic, Metropolitan, Central, Pacific). Each row lists the team's record, regulation wins, points, "
+           f"3-2-1 points (3 for a regulation win, 2 for an overtime or shootout win, 1 for an overtime or shootout "
+           f"loss) and its rank under 3-2-1. Shaded rows are outside a playoff spot. Division leaders: {leaders}. ")
+    if flips:
+        alt += "A star marks teams whose playoff status would flip under 3-2-1. " + ". ".join(flips) + "."
+    return {"text": text, "alt": alt[:1000]}
+
+
+def tonight(day, cfg_path):
+    sys.path.insert(0, str(ROOT))
+    import daylog
+    cfg = daylog.load_cfg(ROOT / cfg_path)
+    games = sorted(cfg.GAMES, key=lambda g: (lambda h, m: ((h + 12) if h < 11 else h, m))(*map(int, g[2].split(":"))))
+    teams = cfg.teams  # abbr -> team row (has "name")
+    nm = lambda a: teams[a]["name"]
+    g0 = next((g for g in games if f"{g[0]}@{g[1]}" in cfg.GOTN), None)
+    n = len(games)
+    lines = [f"Tonight in the NHL: {plain(cfg.HEADLINE)}. {n} game{'s' if n != 1 else ''}."]
+    if g0:
+        lines.append(f"Game of the Night: {nm(g0[0])} at {nm(g0[1])}, {g0[2]} ET ({g0[3]})")
+    if len(cfg.STATS) > 1:
+        rest = plain(cfg.STATS[1][1])
+        lines.append(f"{plain(cfg.STATS[1][0])} {rest[:1].lower()}{rest[1:]}")
+    lines.append(TAGS)
+    text = fit(lines)
+    slate = "; ".join(f"{nm(g[0])} at {nm(g[1])} {g[2]} ET" + (" (Game of the Night)" if g is g0 else "")
+                      for g in games)
+    alt = (f"Preview card for {n} NHL game{'s' if n != 1 else ''} on {plain(cfg.DATE_LONG)}, in start-time order, "
+           f"each with TV, pregame win probability and what each result does to the standings. {slate}.")
+    # early slate (first puck drop before 5 PM ET): post the preview in the morning instead of 4:30 PM
+    h, m = map(int, games[0][2].split(":"))
+    early = ((h + 12) if h < 11 else h) < 17
+    return {"text": text, "alt": alt[:1000], "early": early}
+
+
+def main(day, cfg_path=None):
+    out = {"date": day, "standings": standings(day)}
+    if cfg_path:
+        out["tonight"] = tonight(day, cfg_path)
+    p = ROOT / f"graphics/captions/{day}.json"
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n")
+    for k in ("standings", "tonight"):
+        if k in out:
+            print(f"--- {k} ({len(out[k]['text'])} chars)\n{out[k]['text']}\n")
+    print("wrote", p)
+
+
+if __name__ == "__main__":
+    main(*sys.argv[1:3])

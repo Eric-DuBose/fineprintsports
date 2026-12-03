@@ -57,9 +57,7 @@ def x_post(png, text, alt, live):
         log(f"[X] skipped: {err}")
         return None
     h = {"Authorization": f"Bearer {at}"}
-    me = requests.get(f"{X_API}/users/me", headers=h, timeout=30)
-    who = me.json().get("data", {}).get("username", "?") if me.ok else f"(users/me {me.status_code})"
-    log(f"[X] signed in as @{who}")
+    log("[X] signed in (token refreshed)")  # no users/me lookup: X bills it per call
     if not live:
         log(f"[X] DRY RUN, would post {png.name} with:\n{text}\n[alt] {alt[:200]}...")
         return None
@@ -76,7 +74,7 @@ def x_post(png, text, alt, live):
                        json={"text": text, "media": {"media_ids": [mid]}})
     tw.raise_for_status()
     tid = tw.json()["data"]["id"]
-    url = f"https://x.com/{who}/status/{tid}"
+    url = f"https://x.com/i/status/{tid}"
     log(f"[X] posted {url}")
     return url
 

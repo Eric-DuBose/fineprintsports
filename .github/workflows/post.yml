@@ -23,10 +23,10 @@ on:
         description: "Date (YYYY-MM-DD, ET). Blank = today"
         required: false
       mode:
-        description: "dry = sign in and show the post; live = actually post"
+        description: "auto = follow the POST_MODE setting; dry = sign in and show the post; live = actually post"
         type: choice
-        options: [dry, live]
-        default: dry
+        options: [auto, dry, live]
+        default: auto
 
 permissions:
   contents: write
@@ -51,7 +51,8 @@ jobs:
         id: plan
         run: |
           D="${{ inputs.date }}"; [ -z "$D" ] && D=$(TZ=America/New_York date +%F)
-          MODE="${{ inputs.mode || vars.POST_MODE || 'dry' }}"
+          MODE="${{ inputs.mode }}"
+          if [ -z "$MODE" ] || [ "$MODE" = auto ]; then MODE="${{ vars.POST_MODE || 'dry' }}"; fi
           case "${{ github.event_name }}" in
             workflow_dispatch) KIND="${{ inputs.kind }}" ;;
             push)              KIND=standings ;;

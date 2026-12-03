@@ -157,18 +157,39 @@ def main():
         return
     if not cap_path.exists() or a.kind not in json.load(open(cap_path)):
         sys.exit(f"missing caption for {a.kind} in {cap_path.relative_to(ROOT)}: run captions.py")
-    if mark.exists():
-        log(f"already posted ({mark.relative_to(ROOT)}): skipping")
-        return
+    done = json.load(open(mark)) if mark.exists() else {}
     cap = json.load(open(cap_path))[a.kind]
     text, alt = cap["text"], cap["alt"]
-    if len(text) > 280:
+    if len(text) + text.count("⬇") > 280:  # X counts most emoji as 2
         sys.exit(f"caption is {len(text)} chars; X allows 280")
-    results = {"x": x_post(png, text, alt, live), "bluesky": bsky_post(png, text, alt, live)}
-    if live and any(results.values()):
+    # each platform on its own: one failing never blocks the other, and a platform already
+    # recorded in the marker file is never posted twice
+    failed = []
+    for name, fn in (("x", x_post), ("bluesky", bsky_post)):
+        if done.get(name):
+            log(f"[{name}] already posted: {done[name]}")
+            continue
+        try:
+            url = fn(png, text, alt, live)
+            if url:
+                done[name] = url
+        except requests.HTTPError as e:
+            r = e.response
+            if r is not None and r.status_code == 402:
+                log(f"[{name}] not posted: X API credits are used up. Add credits at https://console.x.com")
+            else:
+                log(f"[{name}] FAILED: {e} {r.text[:300] if r is not None else ''}")
+                failed.append(name)
+        except Exception as e:
+            log(f"[{name}] FAILED: {e!r}")
+            failed.append(name)
+    if live and any(v for k, v in done.items() if k in ("x", "bluesky")):
+        done["updated_at"] = dt.datetime.now(dt.timezone.utc).isoformat()
         mark.parent.mkdir(parents=True, exist_ok=True)
-        mark.write_text(json.dumps({"posted_at": dt.datetime.now(dt.timezone.utc).isoformat(), **results}, indent=2) + "\n")
+        mark.write_text(json.dumps(done, indent=2) + "\n")
         log(f"wrote {mark.relative_to(ROOT)}")
+    if failed:
+        sys.exit(f"failed: {', '.join(failed)}")
 
 
 if __name__ == "__main__":

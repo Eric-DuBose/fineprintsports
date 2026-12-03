@@ -35,8 +35,9 @@ def x_token():
     """Trade the stored refresh token for an access token. X rotates refresh tokens on every use,
     so the new one is written to NEW_REFRESH_FILE for the workflow to save as the repo secret."""
     cid, sec, rt = (os.environ.get(k) for k in ("X_CLIENT_ID", "X_CLIENT_SECRET", "X_REFRESH_TOKEN"))
-    if not (cid and sec and rt):
-        return None, "missing X_CLIENT_ID / X_CLIENT_SECRET / X_REFRESH_TOKEN"
+    missing = [k for k, v in zip(("X_CLIENT_ID", "X_CLIENT_SECRET", "X_REFRESH_TOKEN"), (cid, sec, rt)) if not v]
+    if missing:
+        return None, "missing secret(s): " + ", ".join(missing)
     if os.environ.get("CAN_SAVE_TOKEN") != "1":
         return None, "GH_PAT secret not set, so a rotated X token could not be saved; not touching X"
     r = requests.post(f"{X_API}/oauth2/token", auth=(cid, sec),

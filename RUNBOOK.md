@@ -3,6 +3,11 @@
 Run every morning (ET). Deliver both PNGs to the chat with SendUserFile (status: proactive) and a short summary.
 Design rules: DESIGN.md (Press Box). Work in /home/claude/nhl321. Today = D, yesterday = D-1.
 
+## 0. Workspace
+The repo of record is GitHub `Eric-DuBose/nhlnewspaper`. If /home/claude/nhl321 is missing (the cloud workspace
+was reset), attach the repo (add_repo, push access), clone it to /home/claude/nhlnewspaper, and
+`ln -s /home/claude/nhlnewspaper /home/claude/nhl321`. Always `git pull --rebase origin main` before starting.
+
 ## 1. Last night's results → morning recap
 1. `fetch_sports_data scores nhl` → every game with start date D-1 (ET) and status closed.
    - If there were no games on D-1: skip the recap (standings unchanged); say so.

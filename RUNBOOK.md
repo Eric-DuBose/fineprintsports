@@ -28,6 +28,14 @@ Design rules: DESIGN.md (Press Box). Work in /home/claude/nhl321. Today = D, yes
    the top score (formula in GOTN.md: quality, stakes, cross-conference, closeness, narrative, TV).
    Override only if the top two are within 3 points or something the formula can't see matters; note why in the log.
 
+## Framing playoff spots (Eric's rule: preview cards, captions, summaries)
+Playoff spots aren't earned early in the season. Track position daily, but frame it as positioning,
+and scale the language with the calendar:
+- **Oct–Dec:** "playoff position", "holds a wild-card spot for now", "would be in if the season ended today".
+  Never "takes/loses the spot" as if it's decided.
+- **Jan–Feb:** "the race": gaps, games in hand, who's gaining.
+- **Mar–Apr:** full stakes: "the last spot", magic numbers, clinch and elimination.
+
 ## 3. Daily log
 `cp tonight.py configs/tonight_D.py` (archive the night's config), then
 `python3 daylog.py D configs/tonight_D.py` (or `python3 daylog.py D` when there are no games) → logs/D.md.

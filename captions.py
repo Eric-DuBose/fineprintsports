@@ -10,7 +10,48 @@ import datetime as dt, json, pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).parent
 LIMIT = 280
-TAGS = "#NHL"
+TAGS = "#NHLNewsPaper #NHL"
+# official team hashtags (2025-26 list; update if a team changes its tag)
+TEAM_TAGS = {
+    "Anaheim": "#FlyTogether", "Boston": "#NHLBruins", "Buffalo": "#Sabrehood", "Calgary": "#Flames",
+    "Carolina": "#CarolinaCulture", "Chicago": "#Blackhawks", "Colorado": "#GoAvsGo", "Columbus": "#CBJ",
+    "Dallas": "#TexasHockey", "Detroit": "#LGRW", "Edmonton": "#LetsGoOilers", "Florida": "#TimeToHunt",
+    "Los Angeles": "#GoKingsGo", "Minnesota": "#MNWild", "Montreal": "#GoHabsGo", "Nashville": "#Smashville",
+    "New Jersey": "#NJDevils", "Islanders": "#Isles", "Rangers": "#NYR", "Ottawa": "#GoSensGo",
+    "Philadelphia": "#LetsGoFlyers", "Pittsburgh": "#LetsGoPens", "San Jose": "#TheFutureIsTeal",
+    "Seattle": "#SeaKraken", "St. Louis": "#STLBlues", "Tampa Bay": "#GoBolts", "Toronto": "#LeafsForever",
+    "Utah": "#TusksUp", "Vancouver": "#Canucks", "Vegas": "#VegasBorn", "Washington": "#ALLCAPS",
+    "Winnipeg": "#GoJetsGo"}
+
+
+def xlen(text):
+    """Length as X counts it (the arrow and newspaper emoji count double)."""
+    return len(text) + text.count("\u2b07")
+
+
+def check(day):
+    """Every caption: fits 280 on X, has #NHLNewsPaper #NHL, and tags every team it names (and no others)."""
+    import re
+    caps = json.load(open(ROOT / f"graphics/captions/{day}.json"))
+    ok = True
+    for k in ("standings", "tonight"):
+        if k not in caps:
+            continue
+        t = caps[k]["text"]
+        body = t.split("#NHLNewsPaper")[0]
+        named = {n for n in TEAM_TAGS if re.search(rf"\b{re.escape(n)}\b", body)}
+        have = set(re.findall(r"#\w+", t))
+        want = {TEAM_TAGS[n] for n in named} | {"#NHLNewsPaper", "#NHL"}
+        probs = []
+        if xlen(t) > LIMIT:
+            probs.append(f"{xlen(t)} chars")
+        if want - have:
+            probs.append("missing " + " ".join(sorted(want - have)))
+        if have - want:
+            probs.append("extra " + " ".join(sorted(have - want)))
+        print(f"{k}: {xlen(t)} chars, " + ("OK" if not probs else "PROBLEM: " + "; ".join(probs)))
+        ok &= not probs
+    sys.exit(0 if ok else 1)
 
 
 def plain(s):
@@ -97,4 +138,7 @@ def main(day, cfg_path=None):
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:3])
+    if sys.argv[1] == "--check":
+        check(sys.argv[2])
+    else:
+        main(*sys.argv[1:3])

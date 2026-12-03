@@ -42,9 +42,18 @@ and scale the language with the calendar:
 
 ## 4. Captions, archive & deliver
 1. Copy the PNGs to graphics/standings/ and graphics/tonight/.
-2. `python3 captions.py D configs/tonight_D.py` (or `python3 captions.py D` with no games) → graphics/captions/D.json.
-   Read both texts: each must be true, under 280 characters, and match the graphic. Hand-edit the JSON for a
-   better line if the day has one (the posting job uses it as-is).
+2. `python3 captions.py D configs/tonight_D.py` (or `python3 captions.py D` with no games) → graphics/captions/D.json
+   (alt text + a fallback text). Then rewrite each "text" by hand in the house voice:
+   - **Morning:** line 1 = last night's biggest story with the real numbers (priority: playoff position change,
+     late comeback/OT drama, upset where the winner's pregame win prob was <35%, streak hitting 5+, shutout or
+     milestone). Optional line = one news item confirmed by NHL.com or a team site (trade, injury, milestone);
+     skip if unconfirmed. Then the 3-2-1 beat ("Under 3-2-1: Rangers in, Islanders out.").
+   - **Evening:** Game of the Night with its hook and time, then what's at stake tonight.
+   - Sign-off line `🗞️ Today's NHL Newspaper ⬇️` (evening: `Tonight's`), then `#NHLNewsPaper #NHL` + the official tag
+     of every team named (TEAM_TAGS in captions.py).
+   - Engaging, not corny: plain verbs, real numbers, no puns or newspaper slang, no exclamation points.
+     Playoff language follows "Framing playoff spots" above.
+   - `python3 captions.py --check D` must print OK (≤280 on X, tags exactly match the teams named).
 3. Commit ("Daily graphics D"), then `git pull --rebase origin main` (the posting job commits
    graphics/posted/ markers) and `git push origin main`. The push is what makes GitHub post the standings
    graphic; the preview posts itself at 4:30 PM ET (or ~10:30 AM on early-slate days). See social/README.md.

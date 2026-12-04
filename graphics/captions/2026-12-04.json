@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-04",
+  "standings": {
+    "text": "The Rangers had scored 3 goals in their last 4 games. Then they put 10 on San Jose.\n\nUnder 3-2-1, they'd sit 3rd in the Metro, one spot ahead of the Islanders.\n\n🗞️ Today's NHL Newspaper ⬇️\n#NHLNewsPaper #NHL #NYR #TheFutureIsTeal #Isles",
+    "alt": "Newspaper-style table of NHL standings through Dec 3, 2026, in four division panels (Atlantic, Metropolitan, Central, Pacific). Each row lists the team's record, regulation wins, points, 3-2-1 points (3 for a regulation win, 2 for an overtime or shootout win, 1 for an overtime or shootout loss) and its rank under 3-2-1. Shaded rows are outside a playoff spot. Division leaders: Ottawa (39 pts), Carolina (45 pts), Minnesota (46 pts), Edmonton (44 pts). A star marks teams whose playoff status would flip under 3-2-1. In under 3-2-1: NY Rangers. Out under 3-2-1: Montreal."
+  },
+  "tonight": {
+    "text": "Seattle plays its second game in two nights, at Anaheim at 10 ET. The Kraken hold 3rd in the Pacific either way, but an Anaheim regulation win would swap the two under 3-2-1.\n\n🗞️ Tonight's NHL Newspaper ⬇️\n#NHLNewsPaper #NHL #SeaKraken #FlyTogether",
+    "alt": "Preview card for 4 NHL games on Dec 4, 2026, in start-time order, each with TV, pregame win probability and what each result does to the standings. San Jose at NY Islanders 7:00 ET; Chicago at St. Louis 8:00 ET; Buffalo at Vancouver 9:00 ET; Seattle at Anaheim 10:00 ET (Game of the Night).",
+    "early": false
+  }
+}

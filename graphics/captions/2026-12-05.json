@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-05",
+  "standings": {
+    "text": "Anaheim put 7 on Seattle, and now three Pacific teams sit on 28 points: Seattle, Anaheim and San Jose. Seattle holds 3rd for now on games played.\n\nUnder 3-2-1, Anaheim would have it.\n\n🗞️ Today's NHL Newspaper ⬇️\n#NHLNewsPaper #NHL #FlyTogether #SeaKraken #TheFutureIsTeal",
+    "alt": "Newspaper-style table of NHL standings through Dec 4, 2026, in four division panels (Atlantic, Metropolitan, Central, Pacific). Each row lists the team's record, regulation wins, points, 3-2-1 points (3 for a regulation win, 2 for an overtime or shootout win, 1 for an overtime or shootout loss) and its rank under 3-2-1. Shaded rows are outside a playoff spot. Division leaders: Ottawa (39 pts), Carolina (45 pts), Minnesota (46 pts), Edmonton (44 pts). A star marks teams whose playoff status would flip under 3-2-1. In under 3-2-1: NY Rangers, St. Louis, Anaheim. Out under 3-2-1: Montreal, Utah, Seattle."
+  },
+  "tonight": {
+    "text": "Twelve games, starting at 1:00. Ottawa leads the Atlantic and hosts Tampa Bay at 7 ET, eight days after winning 6-2 in Tampa.\n\nMontreal and Utah could slip out of wild-card positions today.\n\n🗞️ Today's NHL Newspaper ⬇️\n#NHLNewsPaper #NHL #GoSensGo #GoBolts #GoHabsGo #TusksUp",
+    "alt": "Preview card for 12 NHL games on Dec 5, 2026, in start-time order, each with TV, pregame win probability and what each result does to the standings. Detroit at Boston 1:00 ET; Florida at Montreal 1:00 ET; Columbus at Nashville 2:00 ET; New Jersey at Pittsburgh 3:00 ET; Washington at Calgary 3:30 ET; Colorado at NY Rangers 7:00 ET; Winnipeg at Vegas 7:00 ET; Tampa Bay at Ottawa 7:00 ET (Game of the Night); Toronto at Carolina 7:00 ET; Philadelphia at Minnesota 8:00 ET; Utah at Los Angeles 10:00 ET; Dallas at Vancouver 10:00 ET.",
+    "early": true
+  }
+}

@@ -162,7 +162,7 @@ def main():
         sys.exit(f"caption is {len(text)} chars; X allows 280")
     # each platform on its own: one failing never blocks the other, and a platform already
     # recorded in the marker file is never posted twice
-    failed = []
+    failed, new = [], False
     for name, fn in (("x", x_post), ("bluesky", bsky_post)):
         if done.get(name):
             log(f"[{name}] already posted: {done[name]}")
@@ -171,6 +171,7 @@ def main():
             url = fn(png, text, alt, live)
             if url:
                 done[name] = url
+                new = True
         except requests.HTTPError as e:
             r = e.response
             if r is not None and r.status_code == 402:
@@ -181,7 +182,7 @@ def main():
         except Exception as e:
             log(f"[{name}] FAILED: {e!r}")
             failed.append(name)
-    if live and any(v for k, v in done.items() if k in ("x", "bluesky")):
+    if live and new:
         done["updated_at"] = dt.datetime.now(dt.timezone.utc).isoformat()
         mark.parent.mkdir(parents=True, exist_ok=True)
         mark.write_text(json.dumps(done, indent=2) + "\n")

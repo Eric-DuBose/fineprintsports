@@ -293,8 +293,8 @@ h1 .v{font-style:italic;color:var(--mute);font-weight:400;font-size:36px}
 .zone{font-size:13px;font-weight:600;line-height:1.45;margin-top:4px;text-align:left;padding:0 4px}.zone b{font-weight:800}
 .ssplit{display:grid;grid-template-columns:auto 1fr 1fr 1fr 1fr 1fr;gap:2px 14px;font-size:13.5px;font-weight:600;margin-top:4px}
 .ssplit .h{font-size:11px;font-weight:800;letter-spacing:.12em;color:#3B342C}.ssplit b{font-weight:800}.ssplit .lead{font-weight:800;text-decoration:underline;text-underline-offset:3px}
-.fpband{background:#1A1612;color:#F4EFE6;padding:11px 16px;margin:10px 0 0;display:flex;gap:16px;align-items:baseline}
-.fpband h3{font-size:12px;letter-spacing:.2em;font-weight:800;color:#F2B8A8;white-space:nowrap}.fpband p{font-family:Lora,serif;font-size:18.5px;line-height:1.35}
+.fpband{border-bottom:1px solid #1A1612;padding:10px 0 10px;margin:0;display:flex;gap:18px;align-items:baseline}
+.fpband h3{font-size:12px;letter-spacing:.2em;font-weight:800;color:#B4361B;white-space:nowrap}.fpband p{font-family:Lora,serif;font-size:19px;line-height:1.35;color:#1A1612}
 .calls{margin-top:10px}
 .pen{font-style:italic;font-weight:700;color:#1A1612}
 .fo{display:grid;grid-template-columns:1fr;gap:3px;padding:6px 0;border-bottom:1px solid #1A161226}
@@ -357,8 +357,9 @@ def page():
       <tr><td class="t" style="color:{AC}">CAR</td><td>2</td><td>0</td><td>1</td><td>0</td><td class="f">3</td><td>{len(SA)}</td><td>{XGA:.2f}</td></tr>
       <tr><td class="t" style="color:{HC}">TBL</td><td>0</td><td>1</td><td>2</td><td>1</td><td class="f">4</td><td>{len(SH)}</td><td>{XGH:.2f}</td></tr></table>
   </header>
-  <div class="fpband"><h3>THE FINE PRINT</h3><p>Carolina's 3-1 lead was built on {sum(x for t,*_,x in SA if t<=41):.2f} expected goals.
-    Tampa Bay's comeback came on {sum(x for t,*_,x in SH if t>41):.2f}. Vasilevskiy made up the difference, and Point finished it 2:23 into overtime.</p></div>
+  <div class="fpband"><h3>THE FINE PRINT</h3><p>Carolina built its 3-1 lead on {sum(x for t,*_,x in SA if t<=41):.2f} expected goals.
+    Tampa Bay came all the way back on just {sum(x for t,*_,x in SH if t>41):.2f}, because Vasilevskiy stopped 2.6 more than an average goalie would.
+    Point ended it 2:23 into overtime.</p></div>
   <div class="calls">
     <div class="call"><b>{LOW:.0f}%</b><span>Tampa Bay's win chance at its low point, down two with 12:00 left</span></div>
     <div class="call"><b>+2.6</b><span>Goals Vasilevskiy saved above expected, his best night this season</span></div>

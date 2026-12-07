@@ -158,10 +158,13 @@ def ft_pct_season():
     return ((s.ftm + 20 * lg) / (s.fta + 20)), lg      # shrunk toward league average
 
 
+_FTP = None
 def fine_print_margin(gid):
     """Actual points with every 3PA valued at league 3P% and every FTA at the shooter's season FT%."""
+    global _FTP
     t = tg(); lg3 = t.tpm.sum() / t.tpa.sum()
-    ftp, lgft = ft_pct_season()
+    if _FTP is None: _FTP = ft_pct_season()
+    ftp, lgft = _FTP
     x = PB[(PB.game_id == str(gid)) & PB.FT.notna()].copy()
     x[["ftm", "fta"]] = x.FT.apply(lambda s: pd.Series(mk(s)))
     x["xft"] = x.fta * x.player_id.map(ftp).fillna(lgft)
@@ -170,6 +173,15 @@ def fine_print_margin(gid):
         xs = x[x.team == r.team]
         out[r.team] = r.pts - 3 * r.tpm + 3 * lg3 * r.tpa - xs.ftm.sum() + xs.xft.sum()
     return out, lg3
+
+
+def season_luck():
+    """Home-side shooting luck (actual margin minus Fine Print Margin) for every final."""
+    rows = []
+    for r in GAMES.itertuples():
+        f, _ = fine_print_margin(r.game_id)
+        rows.append((r.game_id, (r.home_score - r.away_score) - (f[r.home] - f[r.away])))
+    return pd.DataFrame(rows, columns=["game_id", "luck"])
 
 
 FF = ["efg", "tovr", "orbr", "ftr"]
@@ -199,6 +211,47 @@ def comeback(gid):
     g = GAMES.set_index("game_id").loc[str(gid)]
     m = (p.home_score - p.away_score).values
     return int(max(0, -m.min())) if g.home_score > g.away_score else int(max(0, m.max()))
+
+
+# ---------------------------------------------------------------- deployment: who was on the floor
+def elapsed(period, t):
+    """Game minutes elapsed at a play (overtimes are 5 minutes)."""
+    return 48 - t / 60 if period <= 4 else 48 + 5 * (period - 4) - t / 60
+
+
+def stints(gid, pre_margin=0.0):
+    """One row per player stint: on/off minute, points for/against and team-signed win probability while on court.
+    Lineups start from the box score's starters and follow every substitution (between-period subs are logged at 12:00)."""
+    gid = str(gid); g = GAMES.set_index("game_id").loc[gid]
+    p = ingame(gid, pre_margin)
+    box = PB[(PB.game_id == gid)]
+    on = {t: set(box[(box.team == t) & (box.starter == True)].player_id) for t in (g.home, g.away)}
+    start = {pid: 0.0 for t in on for pid in on[t]}
+    acc = {pid: [0.0, 0, 0] for pid in start}             # wp, pts for, pts against
+    out, prev_h, prev_a = [], 0, 0
+    team_of = dict(zip(box.player_id, box.team))
+    for r in p.itertuples():
+        m = elapsed(r.period, r.t)
+        dh, da = r.home_score - prev_h, r.away_score - prev_a; prev_h, prev_a = r.home_score, r.away_score
+        for t in on:
+            sgn = 1 if t == g.home else -1
+            for pid in on[t]:
+                a = acc.setdefault(pid, [0.0, 0, 0])
+                a[0] += sgn * r.dwp; a[1] += dh if t == g.home else da; a[2] += da if t == g.home else dh
+        if r.type == "Substitution" and isinstance(r.p1, str) and isinstance(r.p2, str):
+            t = team_of.get(r.p1) or team_of.get(r.p2)
+            if t in on and r.p2 in on[t]:
+                on[t].discard(r.p2); a = acc.pop(r.p2, [0.0, 0, 0])
+                out.append((t, r.p2, start.pop(r.p2, 0.0), m, *a))
+            if t in on:
+                on[t].add(r.p1); start[r.p1] = m; acc[r.p1] = [0.0, 0, 0]
+    end = elapsed(int(p.period.max()), 0)
+    for t in on:
+        for pid in on[t]:
+            out.append((t, pid, start.get(pid, 0.0), end, *acc.get(pid, [0.0, 0, 0])))
+    d = pd.DataFrame(out, columns=["team", "player_id", "on", "off", "wp", "pf", "pa"])
+    d["starter"] = d.player_id.map(dict(zip(box.player_id, box.starter))).fillna(False).astype(bool)
+    return d
 
 
 # ---------------------------------------------------------------- how swingy each game was (for rarity, game by game)

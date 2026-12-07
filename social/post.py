@@ -53,6 +53,29 @@ def x_token():
     return tok["access_token"], None
 
 
+def x_upload_chunked(h, data, mime):
+    """X's three-step upload (initialize / append / finalize). Returns the media id or raises."""
+    import time
+    i = requests.post(f"{X_API}/media/upload/initialize", headers=h, timeout=60,
+                      json={"media_type": mime, "total_bytes": len(data), "media_category": "tweet_image"})
+    i.raise_for_status()
+    mid = i.json()["data"]["id"]
+    a = requests.post(f"{X_API}/media/upload/{mid}/append", headers=h, timeout=120,
+                      files={"media": ("chunk", data, "application/octet-stream")}, data={"segment_index": "0"})
+    a.raise_for_status()
+    f = requests.post(f"{X_API}/media/upload/{mid}/finalize", headers=h, timeout=60)
+    f.raise_for_status()
+    info = f.json().get("data", {}).get("processing_info")
+    while info and info.get("state") in ("pending", "in_progress"):
+        time.sleep(info.get("check_after_secs", 2))
+        s = requests.get(f"{X_API}/media/upload", headers=h, timeout=30, params={"command": "STATUS", "media_id": mid})
+        s.raise_for_status()
+        info = s.json().get("data", {}).get("processing_info")
+    if info and info.get("state") == "failed":
+        raise RuntimeError(f"X media processing failed: {info}")
+    return mid
+
+
 def x_upload(h, png):
     """Upload the image. X's upload endpoint has thrown intermittent 500s, so: two tries as multipart,
     then two as the base64 JSON body (both formats are in X's docs). Never post without the image."""
@@ -64,6 +87,12 @@ def x_upload(h, png):
             [("json", lambda: requests.post(f"{X_API}/media/upload", headers=h, timeout=120,
                                             json={"media": base64.b64encode(raw).decode(),
                                                   "media_category": "tweet_image", "media_type": "image/png"}))] * 2
+    try:
+        mid = x_upload_chunked(h, raw, "image/png")
+        log(f"[X] image uploaded (chunked): id {mid}")
+        return mid
+    except Exception as e:
+        log(f"[X] chunked upload failed: {e} {getattr(getattr(e, 'response', None), 'text', '')[:150]}")
     last = None
     for i, (kind, call) in enumerate(tries):
         last = call()

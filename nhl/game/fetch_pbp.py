@@ -13,7 +13,8 @@ API = "https://api-web.nhle.com/v1"
 OUT = pathlib.Path(__file__).parent / "data"
 TEAMS = ["ANA", "BOS", "BUF", "CGY", "CAR", "CHI", "COL", "CBJ", "DAL", "DET", "EDM", "FLA", "LAK", "MIN", "MTL", "NSH",
          "NJD", "NYI", "NYR", "OTT", "PHI", "PIT", "SJS", "SEA", "STL", "TBL", "TOR", "UTA", "VAN", "VGK", "WSH", "WPG"]
-SEASONS = os.environ.get("SEASONS", "20252026,20262027").split(",")
+SEASONS = os.environ.get("SEASONS", "20212022,20222023,20232024,20242025,20252026,20262027").split(",")
+SKIP_EXISTING = os.environ.get("SKIP_EXISTING", "1") == "1"   # finished seasons are pulled once
 TARGET_TEAM = os.environ.get("TARGET_TEAM", "NYR")
 COLS = ["game_id", "season", "home_id", "away_id", "idx", "period", "period_type", "sec", "situation", "home_def_side",
         "type", "x", "y", "zone", "shot_type", "team_id", "p1", "p2", "goalie_id", "pen_min", "pen_desc", "reason"]
@@ -62,6 +63,9 @@ def main():
     players, latest = {}, None
     for season in SEASONS:
         ids, sched = game_ids(season)
+        out = OUT / f"events_{season}.csv.gz"
+        if SKIP_EXISTING and out.exists() and season != SEASONS[-1]:
+            print(season, "already pulled"); continue
         print(season, len(ids), "finished games")
         done = [(gid, d) for gid, d in sched.items() if d.get("gameType") == 2 and d.get("gameState") in ("OFF", "FINAL")]
         if done:
@@ -78,8 +82,21 @@ def main():
                 for r in pbp.get("rosterSpots", []):
                     players[r["playerId"]] = [r["playerId"], f'{r["firstName"]["default"]} {r["lastName"]["default"]}',
                                               r["teamId"], r.get("positionCode", "")]
-    with open(OUT / "players.csv", "w", newline="") as f:
-        w = csv.writer(f); w.writerow(["player_id", "name", "team_id", "pos"]); w.writerows(players.values())
+    # merge with players already on file, then add handedness (shoots/catches) from each player's page
+    pf = OUT / "players.csv"
+    known = {}
+    if pf.exists():
+        for r in csv.DictReader(open(pf)):
+            known[int(r["player_id"])] = r
+    need = [pid for pid in players if not (known.get(pid) or {}).get("hand")]
+    with ThreadPoolExecutor(8) as ex:
+        bios = dict(zip(need, ex.map(lambda pid: get(f"{API}/player/{pid}/landing") or {}, need)))
+    with open(pf, "w", newline="") as f:
+        w = csv.writer(f); w.writerow(["player_id", "name", "team_id", "pos", "hand"])
+        for pid in sorted(set(players) | set(known)):
+            base = players.get(pid) or [pid, known[pid]["name"], known[pid]["team_id"], known[pid]["pos"]]
+            hand = (known.get(pid) or {}).get("hand") or (bios.get(pid) or {}).get("shootsCatches", "")
+            w.writerow(base + [hand])
     if latest:
         gid = latest[0]
         (OUT / "target").mkdir(exist_ok=True)

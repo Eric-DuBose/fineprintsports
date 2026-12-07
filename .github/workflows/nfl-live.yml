@@ -65,12 +65,12 @@ jobs:
         if: steps.c.outputs.ids != ''
         with:
           path: ${{ env.R_LIBS_USER }}
-          key: r-nflfastr-${{ runner.os }}-v1
+          key: r-nflfastr-${{ runner.os }}-v2
 
       - name: Build play-by-play from the NFL feed
         if: steps.c.outputs.ids != ''
         run: |
-          Rscript -e 'for (p in c("nflfastR", "data.table")) if (!requireNamespace(p, quietly = TRUE)) install.packages(p)'
+          Rscript -e 'for (p in c("nflfastR", "gsisdecoder", "data.table")) if (!requireNamespace(p, quietly = TRUE)) install.packages(p)'
           Rscript nfl/build_pbp.R ${{ steps.c.outputs.ids }} 2>&1 | tee build.log
           echo "::notice title=pbp build::$(grep -E 'built|not' build.log | tr '\n' ' ' | cut -c1-900)"
           if [ ! -s nfl/raw/live_pbp.csv ] && [ "${{ github.event_name }}" = pull_request ]; then

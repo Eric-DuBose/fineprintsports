@@ -99,7 +99,9 @@ jobs:
           fi
 
       - name: Record what went out
-        if: steps.plan.outputs.mode == 'live' && steps.plan.outputs.kind != 'skip'
+        # always(): a run where one platform failed must still record the platform that posted,
+        # or a retry would post there twice
+        if: always() && steps.plan.outputs.mode == 'live' && steps.plan.outputs.kind != 'skip'
         run: |
           if [ -n "$(git status --porcelain graphics/posted)" ]; then
             git config user.name "fineprint-bot"

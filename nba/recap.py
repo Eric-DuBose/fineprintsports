@@ -145,9 +145,10 @@ if cur: runs.append((pts_, cur, st_, prev))
 runs = sorted(runs, key=lambda x: -x[0])[:3]
 def _sc(r, t): return (r.home_score, r.away_score) if t == H else (r.away_score, r.home_score)
 def run_row(n, t, a, b):
-    m0, o0 = _sc(a, t); m0 -= int(a.value); m1, _ = _sc(b, t)
+    m0, o0 = _sc(a, t); m0 -= int(a.value); m1, _ = _sc(b, t); o = A if t == H else H
+    sc = lambda m: f'<b style="color:{COL[t]}">{m}</b>–<b style="color:{COL[o]}">{o0}</b>'
     return (f'<div class="rw"><span class="rn" style="background:{COL[t]}">{n}–0</span><div><b style="color:{COL[t]}">{NICK[t]}</b> · '
-            f'{clock(a)}–{_ck(b.clock) if b.period == a.period else clock(b)} · {m0}–{o0} → {m1}–{o0}</div></div>')
+            f'{clock(a)}–{_ck(b.clock) if b.period == a.period else clock(b)}</div><div class="rs">{sc(m0)} → {sc(m1)}</div></div>')
 run_rows = "".join(run_row(*x) for x in runs)
 
 # ---------------------------------------------------------------- where it was won: more shots vs better shots
@@ -383,7 +384,7 @@ svg text.ax{{font:700 10.5px Inter;fill:{MUTED};letter-spacing:.06em}} svg text.
 svg text.num{{font:800 11px Inter;fill:{PAPER}}} svg text.lowl{{font:800 12px Inter;paint-order:stroke;stroke:{PAPER};stroke-width:4px}}
 .sw{{display:grid;grid-template-columns:26px 1fr auto;gap:8px;align-items:center;padding:5px 0;border-bottom:1px solid {INK}25;font-size:14px;line-height:1.3}}
 .sw .n{{width:22px;height:22px;border-radius:50%;background:{INK};color:{PAPER};font-weight:800;font-size:11.5px;display:flex;align-items:center;justify-content:center}}
-.sw .sv{{white-space:nowrap;font-size:14px}} .rw{{display:grid;grid-template-columns:52px 1fr;gap:8px;align-items:center;padding:5px 0;border-bottom:1px solid {INK}25;font-size:13.5px;white-space:nowrap}} .fpbox{{margin-top:10px;border-left:4px solid {ACCENT};padding:4px 0 4px 12px;font-size:14px;line-height:1.4}} .rn{{color:{PAPER};font-weight:800;font-size:13px;padding:2px 6px;min-width:44px;text-align:center}} .pre{{font-size:13.5px;line-height:1.4;margin-top:10px}}
+.sw .sv{{white-space:nowrap;font-size:14px}} .rw{{display:grid;grid-template-columns:52px 1fr auto;gap:8px;align-items:center;padding:5px 0;border-bottom:1px solid {INK}25;font-size:13.5px;white-space:nowrap}} .fpbox{{margin-top:10px;border-left:4px solid {ACCENT};padding:4px 0 4px 12px;font-size:14px;line-height:1.4}} .rn{{color:{PAPER};font-weight:800;font-size:13px;padding:2px 6px;min-width:44px;text-align:center}} .pre{{font-size:13.5px;line-height:1.4;margin-top:10px}}
 .ff{{padding:4px 0;border-bottom:1px solid {INK}20}} .fn{{font-weight:800;font-size:14px;display:flex;justify-content:space-between;align-items:baseline;white-space:nowrap}} .fn span{{font-weight:500;font-size:12.5px}}
 .ft{{position:relative;height:18px;margin-top:5px}} .bar{{position:absolute;top:2px;height:14px}} .mid{{position:absolute;left:50%;top:-2px;bottom:-2px;border-left:1.5px solid {INK}}}
 .fv{{position:absolute;top:0;font-weight:800;font-size:13.5px;white-space:nowrap}}
@@ -392,7 +393,7 @@ svg text.num{{font:800 11px Inter;fill:{PAPER}}} svg text.lowl{{font:800 12px In
 .fp td{{padding:6px 6px;border-bottom:1px solid {INK}20}}
 .meter{{display:flex;height:34px;margin:12px 0 6px;font-weight:800;color:{PAPER};font-size:15px}} .meter div{{display:flex;align-items:center;padding:0 10px}}
 .note{{font-size:13.5px;line-height:1.4}}
-.rare{{margin-top:6px;border-top:1.5px solid {INK};padding-top:6px}} .rg{{grid-template-columns:repeat(4,1fr)!important}}
+.rare{{margin-top:6px;border-top:1.5px solid {INK};padding-top:6px;flex:1;display:flex;flex-direction:column}} .rare .rg{{margin:auto 0}} .two>.sec:first-child{{display:flex;flex-direction:column}} .rs{{font-size:14px;font-variant-numeric:tabular-nums;text-align:right}} .rg{{grid-template-columns:repeat(4,1fr)!important}}
 .sd{{margin-top:6px}} .sqh{{display:flex;justify-content:space-between;font-size:12.5px;margin:2px 0 6px}} svg text.ql2{{font:800 12px Inter;fill:{INK}}} svg text.qs{{font:800 12px Inter}} svg text.rl{{font:800 9px Inter}} .zt{{width:100%;border-collapse:collapse;margin-top:8px;font-size:14px}} .zt th{{font-size:11px;font-weight:800;letter-spacing:.06em;text-align:left;padding:3px 6px;border-bottom:1.5px solid {INK}}} .zt td{{padding:4px 6px;border-bottom:1px solid {INK}20}} .sdh{{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;margin-bottom:3px}} .sdh b{{font-size:15px}}
 .bds{{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:2px 0 8px}} .bd{{border:1.5px solid {INK};padding:6px 10px}} .bl{{font-size:11px;font-weight:800;letter-spacing:.08em}}
 .bs{{display:flex;justify-content:space-between;font-size:14px;font-weight:800}} .bs b{{font-family:Lora,serif;font-size:22px;margin-left:6px}} .rh{{font-weight:800;font-size:12.5px;letter-spacing:.1em}} .rh span{{font-weight:500;letter-spacing:0;font-size:12px;margin-left:4px}}
@@ -410,9 +411,9 @@ svg text.num{{font:800 11px Inter;fill:{PAPER}}} svg text.lowl{{font:800 12px In
 .rt .pn{{font-size:16px;overflow:hidden;text-overflow:ellipsis}} .rt .pn span{{display:inline;font-family:Inter;font-size:12px;font-weight:500}} .mn{{text-align:right;font-weight:700;font-size:14px}} .rt .wv{{font-size:14px;text-align:right}} .rt tr.bn td{{border-top:1.5px solid {INK}60;background:{INK}06}}
 .foot{{position:absolute;left:48px;right:48px;bottom:16px;border-top:1px solid {INK};padding-top:7px;display:flex;justify-content:space-between;gap:30px;font-size:11.5px;line-height:1.4}}
 </style></head><body>
-{masthead_html("basketball", right=None)}
+{masthead_html("basketball", right=None, center=when)}
 <div class="hdr"><div><div class="kick">{kicker}</div><h1>{head}</h1>
-<div class="sub"><b>Fine Print pregame:</b> {NICK[H]} {pct(pre_h)} · {NICK[A]} {pct(1-pre_h)} · {when}</div></div>
+<div class="sub"><b>Pregame win chance</b> (Fine Print model): {NICK[H]} {pct(pre_h)} · {NICK[A]} {pct(1-pre_h)}</div></div>
 <div>{lsc}<div class="rec">{A} {g.away_record} · {H} {g.home_record}</div></div></div>
 <div class="dbl"></div>
 <div class="deck">{deck}</div>
@@ -427,7 +428,7 @@ svg text.num{{font:800 11px Inter;fill:{PAPER}}} svg text.lowl{{font:800 12px In
   <div><b>Seesaw</b>{rare(RR['p_swing'])}<span>Swing over all 48 minutes</span></div>
  </div></div></div>
  <div class="sec"><div class="sh"><h2>THE SWINGS</h2><span>{NICK[WIN]} win chance: before → after</span></div>{"".join(swing_rows)}
- <div class="rh" style="margin-top:12px">BIGGEST RUNS <span>unanswered points</span></div>{run_rows}</div>
+ <div class="rh" style="margin-top:12px">BIGGEST RUNS</div>{run_rows}</div>
 </div>
 <div class="two" style="grid-template-columns:1fr 1fr">
  <div class="sec"><div class="sh"><h2>WHERE IT WAS WON</h2><span>In order · ● 2 · ■ 3 · ◆ FT · filled = made</span></div>

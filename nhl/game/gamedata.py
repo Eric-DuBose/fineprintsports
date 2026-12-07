@@ -2,7 +2,7 @@
 
 Everything the recap draws comes from here; nothing is typed in by hand except the copy lines in recap.py.
 """
-import json, math, pathlib, sys
+import json, math, os, pathlib, sys
 import numpy as np, pandas as pd
 from sklearn.linear_model import LogisticRegression
 
@@ -78,7 +78,12 @@ def build(game_id):
     box = json.load(open(DATA / "target" / f"{game_id}_box.json"))
     ev_all = xg.load()
     shots_all = xg.features(ev_all)
-    model = xg.fit(shots_all[shots_all.game_id != game_id])
+    cached = os.environ.get("NHL_XG_MODEL")   # live.py fits once per run on games before tonight's, then shares it
+    if cached and pathlib.Path(cached).exists():
+        import pickle
+        model = pickle.load(open(cached, "rb"))
+    else:
+        model = xg.fit(shots_all[shots_all.game_id != game_id])
     shots_all["xg"] = xg.predict(model, shots_all)  # season context (goalie percentiles); this game is scored out-of-sample below
     gs = shots_all[shots_all.game_id == game_id].copy()
     gs["xg"] = xg.predict(model, gs)

@@ -1,11 +1,17 @@
-# NBA data pull. Posts nothing. Downloads the season from cdn.nba.com and saves it as a build artifact
-# named nba-raw for the NBA desk. Runs on a push that changes nba/refresh.py or this file, or by hand:
+# NBA data pull. Posts nothing. Downloads the season (ESPN's public API; cdn.nba.com refuses runners),
+# flattens it with nba/parse.py and commits the season tables in nba/data/ back to the branch it ran on.
+# Raw files are kept as a 30-day artifact named nba-raw. Runs on a push that changes nba/refresh.py,
+# nba/parse.py or this file, or by hand:
 # Actions > "NBA data" > Run workflow.
 name: NBA data
 on:
   push:
-    paths: ["nba/refresh.py", ".github/workflows/nba-data.yml"]
+    paths: ["nba/refresh.py", "nba/parse.py", ".github/workflows/nba-data.yml"]
   workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: nba-data
 jobs:
   pull:
     runs-on: ubuntu-latest
@@ -15,7 +21,15 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - run: pip install pandas==2.2.3
       - run: python nba/refresh.py
+      - run: python nba/parse.py
+      - name: Commit season tables
+        run: |
+          cp "$(ls nba/raw/espn/summary_*.json.gz | tail -1)" nba/data/sample_summary.json.gz
+          git config user.name "fineprint-bot"; git config user.email "actions@users.noreply.github.com"
+          git add nba/data
+          git diff --cached --quiet || { git commit -m "NBA data $(date -u +%F) [skip ci]"; git pull --rebase -q; git push; }
       - uses: actions/upload-artifact@v4
         with:
           name: nba-raw

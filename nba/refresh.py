@@ -36,7 +36,7 @@ def main():
     ap.add_argument("--days", type=int, default=0)
     a = ap.parse_args()
     RAW.mkdir(parents=True, exist_ok=True)
-    s = fetch(f"{CDN}/staticData/scheduleLeagueV2.json", tries=2)
+    s = fetch(f"{CDN}/staticData/scheduleLeagueV2.json", tries=1)
     if not s:
         print("cdn.nba.com unavailable; using ESPN")
         return espn(a.days)

@@ -4,7 +4,7 @@ Run every morning (ET). Deliver both PNGs to the chat with SendUserFile (status:
 Design rules: DESIGN.md (Press Box). Work in /home/claude/nhl321. Today = D, yesterday = D-1.
 
 ## 0. Workspace
-The repo of record is GitHub `Eric-DuBose/nhlnewspaper`. If /home/claude/nhl321 is missing (the cloud workspace
+The repo of record is GitHub `Eric-DuBose/fineprintsports` (renamed from nhlnewspaper; the old URL redirects). If /home/claude/nhl321 is missing (the cloud workspace
 was reset), attach the repo (add_repo, push access), clone it to /home/claude/nhlnewspaper, and
 `ln -s /home/claude/nhlnewspaper /home/claude/nhl321`. Always `git pull --rebase origin main` before starting.
 

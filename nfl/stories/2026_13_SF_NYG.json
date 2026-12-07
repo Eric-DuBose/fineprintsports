@@ -1,0 +1,37 @@
+{
+ "kicker": "HOW DID SAN FRANCISCO PULL AWAY?",
+ "deck": "The Giants led 16–13 with two minutes left in the first half. Brock Purdy threw four touchdowns, three from 4 yards or closer, and San Francisco’s defense forced three turnovers to move to 11–1.",
+ "hero": [
+  [
+   "4",
+   "PURDY TD PASSES",
+   "25 of 34, 308 yds",
+   "SF"
+  ],
+  [
+   "11–1",
+   "49ERS RECORD",
+   "5 straight wins",
+   "SF"
+  ],
+  [
+   "+13",
+   "QB EDGE",
+   "Purdy +17.9 vs. McCarthy +5.1 EPA",
+   "SF"
+  ],
+  [
+   "83%",
+   "DESERVE-TO-WIN",
+   "49ers win this game 83 times in 100",
+   "SF"
+  ]
+ ],
+ "turning_title": "THE PULL-AWAY",
+ "turning_caption": "<b>No knockout punch, just steady pressure:</b> the Giants never got above a 40% win chance, but they kept it close into the fourth quarter. Kittle’s touchdown 12 seconds before halftime and a fourth-down stop in the third quarter put San Francisco in control. Keenan Allen’s TD with 3:46 left finished it.",
+ "verdict": "The better offense, by a wide margin.",
+ "phase": {
+  "OFFENSE": "+0.30 EPA per play to New York’s +0.10. Purdy alone added +17.9.",
+  "DEFENSE": "Two INTs, a fumble recovery and a fourth-down stop. The Giants scored 7 points after halftime."
+ }
+}

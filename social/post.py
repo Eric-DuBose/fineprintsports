@@ -1,6 +1,8 @@
 """Post one day's graphic to X and Bluesky. Runs inside GitHub Actions (see .github/workflows/post.yml).
 
 Usage: python social/post.py --kind standings|tonight --date YYYY-MM-DD --mode dry|live
+       python social/post.py --kind nfl --date YYYY-MM-DD [--game GAME_ID] --mode dry|live
+         (nfl: every drafted recap for that game day, or just one game; see nfl/run.py)
 
 Reads:
   graphics/standings/nhl_321_D.png   or  graphics/tonight/tonight_D.png
@@ -140,11 +142,14 @@ def bsky_post(png, text, alt, live):
 # ---------- main ----------
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--kind", choices=["standings", "tonight"], required=True)
+    ap.add_argument("--kind", choices=["standings", "tonight", "nfl"], required=True)
+    ap.add_argument("--game", default="")
     ap.add_argument("--date", required=True)
     ap.add_argument("--mode", choices=["dry", "live"], default="dry")
     a = ap.parse_args()
     live = a.mode == "live"
+    if a.kind == "nfl":
+        return post_nfl(a, live)
     png = ROOT / (f"graphics/standings/nhl_321_{a.date}.png" if a.kind == "standings"
                   else f"graphics/tonight/tonight_{a.date}.png")
     cap_path = ROOT / f"graphics/captions/{a.date}.json"
@@ -187,6 +192,57 @@ def main():
         mark.parent.mkdir(parents=True, exist_ok=True)
         mark.write_text(json.dumps(done, indent=2) + "\n")
         log(f"wrote {mark.relative_to(ROOT)}")
+    if failed:
+        sys.exit(f"failed: {', '.join(failed)}")
+
+
+def post_one(png, text, alt, mark, live):
+    """Post one graphic to each platform, skipping any platform already recorded in `mark`. Returns failed platforms."""
+    done = json.load(open(mark)) if mark.exists() else {}
+    if len(text) + text.count("⬇") > 280:  # X counts most emoji as 2
+        sys.exit(f"caption is {len(text)} chars; X allows 280")
+    failed, new = [], False
+    for name, fn in (("x", x_post), ("bluesky", bsky_post)):
+        if done.get(name):
+            log(f"[{name}] already posted: {done[name]}")
+            continue
+        try:
+            url = fn(png, text, alt, live)
+            if url:
+                done[name] = url; new = True
+        except requests.HTTPError as e:
+            r = e.response
+            if r is not None and r.status_code == 402:
+                log(f"[{name}] not posted: X API credits are used up. Add credits at https://console.x.com")
+            else:
+                log(f"[{name}] FAILED: {e} {r.text[:300] if r is not None else ''}"); failed.append(name)
+        except Exception as e:
+            log(f"[{name}] FAILED: {e!r}"); failed.append(name)
+    if live and new:
+        done["updated_at"] = dt.datetime.now(dt.timezone.utc).isoformat()
+        mark.parent.mkdir(parents=True, exist_ok=True)
+        mark.write_text(json.dumps(done, indent=2) + "\n")
+        log(f"wrote {mark.relative_to(ROOT)}")
+    return failed
+
+
+def post_nfl(a, live):
+    """NFL recaps: graphics/nfl/<date>/<game_id>.json (caption) + its PNG. Posts the drafts for that day,
+    oldest kickoff first, or only --game. A recap goes out once per platform (graphics/posted/nfl-<game_id>.json)."""
+    day = ROOT / f"graphics/nfl/{a.date}"
+    caps = sorted(day.glob("*.json")) if day.exists() else []
+    if a.game:
+        caps = [c for c in caps if c.stem == a.game]
+    if not caps:
+        log(f"no NFL drafts in graphics/nfl/{a.date}" + (f" for {a.game}" if a.game else "")); return
+    failed = []
+    for c in caps:
+        cap = json.load(open(c))
+        png = day / cap["png"]
+        log(f"== nfl {c.stem} mode={a.mode}")
+        if not png.exists():
+            log(f"missing {png.relative_to(ROOT)}"); failed.append(c.stem); continue
+        failed += [f"{c.stem}:{p}" for p in post_one(png, cap["text"], cap["alt"], ROOT / f"graphics/posted/nfl-{c.stem}.json", live)]
     if failed:
         sys.exit(f"failed: {', '.join(failed)}")
 

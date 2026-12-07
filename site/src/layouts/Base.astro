@@ -1,0 +1,126 @@
+---
+import "../styles/global.css";
+import { SITE } from "../data/site";
+import { SPORTS } from "../data/sports";
+import { X_ICON, BSKY_ICON, MAIL_ICON } from "../components/Icons";
+import raw from "../data/feed.json";
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string; // absolute path on this site, e.g. /g/<id>.png
+  imageAlt?: string;
+  active?: string; // sport slug or "posts" / "about"
+  type?: "website" | "article";
+}
+const { title, description = SITE.description, image = "/og-default.png", imageAlt = SITE.name, active, type = "website" } = Astro.props;
+const fullTitle = title ? `${title} · ${SITE.name}` : `${SITE.name} · ${SITE.tagline}`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL(image, Astro.site);
+const today = new Date().toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric", timeZone: "America/New_York" });
+const previewDrafts = (raw as { previewDrafts?: boolean }).previewDrafts;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title={SITE.name} href="/rss.xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="theme-color" content="#1A1612" />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={title ?? SITE.name} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:alt" content={imageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content={SITE.x.handle} />
+    {previewDrafts && <meta name="robots" content="noindex" />}
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    {previewDrafts && <div class="draft-banner">Local preview: unposted drafts are shown with a Draft badge and never appear on the public site.</div>}
+    <div class="topbar">
+      <div class="wrap">
+        <span class="date">{today}</span>
+        <span class="social">
+          <a href={SITE.x.url} rel="me"><Fragment set:html={X_ICON} />{SITE.x.handle}</a>
+          <a href={SITE.bluesky.url} rel="me"><Fragment set:html={BSKY_ICON} />{SITE.bluesky.handle}</a>
+        </span>
+      </div>
+    </div>
+    <header class="masthead">
+      <a class="brand" href="/" aria-label={`${SITE.name} home`}>
+        <img src="/brand/lens.svg" alt="" width="84" height="70" />
+        <span>
+          <span class="word">{SITE.name}</span>
+          <div class="tag">{SITE.tagline}</div>
+        </span>
+      </a>
+      <div class="double-rule"></div>
+    </header>
+    <nav class="sportnav" aria-label="Sports">
+      <ul>
+        {SPORTS.map((s) => (
+          <li>
+            {s.status === "live" ? (
+              <a href={`/${s.slug}/`} aria-current={active === s.slug ? "page" : undefined}>
+                <img src={`/brand/${s.mark}.svg`} alt="" width="26" height="22" />{s.name}
+              </a>
+            ) : (
+              <a class="soon" href={`/${s.slug}/`} aria-current={active === s.slug ? "page" : undefined}>
+                <img src={`/brand/${s.mark}.svg`} alt="" width="26" height="22" />{s.name} <small>Soon</small>
+              </a>
+            )}
+          </li>
+        ))}
+        <li class="sep" aria-hidden="true"></li>
+        <li><a href="/posts/" aria-current={active === "posts" ? "page" : undefined}>Stories</a></li>
+        <li><a href="/archive/" aria-current={active === "archive" ? "page" : undefined}>Archive</a></li>
+        <li><a href="/about/" aria-current={active === "about" ? "page" : undefined}>About</a></li>
+      </ul>
+    </nav>
+    <main id="main">
+      <slot />
+    </main>
+    <footer class="site">
+      <div class="wrap">
+        <div class="cols">
+          <div>
+            <div class="brand"><img src="/brand/lens.svg" alt="" width="46" height="38" />{SITE.name}</div>
+            <p>{SITE.tagline}. Sports graphics that show what the box score leaves out.</p>
+          </div>
+          <div>
+            <h4>Sports</h4>
+            <ul>{SPORTS.map((s) => <li><a href={`/${s.slug}/`}>{s.name}</a>{s.status === "soon" && " (soon)"}</li>)}</ul>
+          </div>
+          <div>
+            <h4>Follow</h4>
+            <ul>
+              <li><a href={SITE.x.url}>X {SITE.x.handle}</a></li>
+              <li><a href={SITE.bluesky.url}>Bluesky</a></li>
+              <li><a href="/rss.xml">RSS feed</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Contact</h4>
+            <ul>
+              <li><a href={`mailto:${SITE.email}`}><Fragment set:html={MAIL_ICON} /> {SITE.email}</a></li>
+              <li><a href="/about/">About The Fine Print</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="fine">
+          Data: {SITE.credits.map((c) => c.label).join(" · ")}. No league or team logos are used; team names and scores are facts.
+          © {new Date().getFullYear()} {SITE.name}.
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

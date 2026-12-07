@@ -1,0 +1,66 @@
+---
+import Base from "../../layouts/Base.astro";
+import Card from "../../components/Card.astro";
+import Slot from "../../components/Slot.astro";
+import Signup from "../../components/Signup.astro";
+import { bySport, groupByDate, fmtDate } from "../../data/feed";
+import { SPORTS, type Sport } from "../../data/sports";
+import { SITE } from "../../data/site";
+
+export function getStaticPaths() {
+  return SPORTS.map((s) => ({ params: { sport: s.slug }, props: { s } }));
+}
+const { s } = Astro.props as { s: Sport };
+const items = bySport(s.slug);
+const days = groupByDate(items);
+const lead = items.find((g) => g.status === "published") ?? items[0];
+---
+<Base title={`${s.name}: ${s.desk}`} description={s.blurb} active={s.slug} image={lead?.image.full}>
+  <div class="wrap" style={`--accent:${s.accent}`}>
+    <header class="hub-head">
+      <img src={`/brand/${s.mark}.svg`} alt="" width="130" height="109" />
+      <div>
+        <div class="kicker">{s.desk}</div>
+        <h1>{s.name}</h1>
+        <p>{s.blurb}</p>
+      </div>
+    </header>
+
+    {s.status === "soon" ? (
+      <section class="section">
+        <p class="blurb" style="font:400 20px/1.55 var(--serif)">
+          The {s.name} desk isn't open yet. Follow <a href={SITE.x.url}>{SITE.x.handle}</a> or
+          <a href={SITE.bluesky.url}> {SITE.bluesky.handle}</a> to catch its first graphics.
+        </p>
+      </section>
+    ) : (
+      <>
+        {s.kinds.length > 1 && (
+          <div class="filters" role="group" aria-label="Show">
+            <button type="button" aria-pressed="true" data-filter="all">Everything</button>
+            {s.kinds.map((k) => <button type="button" aria-pressed="false" data-filter={k.kind}>{k.label}</button>)}
+          </div>
+        )}
+        {days.map(([date, list], i) => (
+          <section class="day" data-day>
+            <h2>{fmtDate(date)} <span>{list.length} {list.length === 1 ? "graphic" : "graphics"}</span></h2>
+            <div class="grid four">{list.map((g) => <Card g={g} showSport={false} eager={i === 0} />)}</div>
+            {i === 0 && <Slot size="leaderboard" />}
+          </section>
+        ))}
+      </>
+    )}
+  </div>
+  <Signup />
+</Base>
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>("[data-filter]");
+  buttons.forEach((b) =>
+    b.addEventListener("click", () => {
+      const f = b.dataset.filter;
+      buttons.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      document.querySelectorAll<HTMLElement>(".card[data-kind]").forEach((c) => (c.hidden = f !== "all" && c.dataset.kind !== f));
+      document.querySelectorAll<HTMLElement>("[data-day]").forEach((d) => (d.hidden = !d.querySelector(".card:not([hidden])")));
+    }),
+  );
+</script>

@@ -355,7 +355,15 @@ lines_h, lines_a = g.home_lines.split("|"), g.away_lines.split("|")
 qh = "".join(f"<th>{i+1 if i < 4 else 'OT'}</th>" for i in range(len(lines_h)))
 lsc = (f'<table class="ls"><tr><th></th>{qh}<th>T</th></tr>'
        + "".join(f'<tr><td style="color:{COL[t]}">{t}</td>' + "".join(f"<td>{x}</td>" for x in L) + f'<td class="t">{SC[t]}</td></tr>'
-                 for t, L in ((A, lines_a), (H, lines_h))) + "</table>")
+                 for t, L in sorted(((A, lines_a), (H, lines_h)), key=lambda x: x[0] != WIN)) + "</table>")
+REC = {H: g.home_record, A: g.away_record}
+def odds(t):
+    p = pre_h if t == H else 1 - pre_h
+    r_ = (1 - p) / p                     # odds against
+    f = lambda x: f"{x:.1f}".rstrip("0").rstrip(".")
+    frac = f"{f(r_)}:1" if r_ >= 1 else f"1:{f(1 / r_)}"
+    ml = f"+{100 * r_:.0f}" if r_ >= 1 else f"−{100 / r_:.0f}"
+    return f'<b style="color:{COL[t]}">{NICK[t]}</b> {100 * p:.1f}% ({frac}, {ml})'
 when = pd.Timestamp(DATE).strftime("%A, %B %-d, %Y")
 kicker = STORY.get("kicker", f"{NICK[WIN]} win").upper()
 deck = STORY.get("deck", "")
@@ -369,9 +377,9 @@ body{{width:1200px;height:1500px;background:{PAPER};color:{INK};font-family:Inte
 .kick{{font-weight:800;letter-spacing:.14em;font-size:14px;color:{ACCENT};margin-bottom:6px}}
 h1{{font-family:Lora,serif;font-weight:700;font-size:58px;line-height:1}}
 .sub{{font-size:15px;margin-top:8px}} .sub b{{font-weight:700}}
-.ls{{border-collapse:collapse;font-size:21px;line-height:1.2}} .ls th{{font-size:12px;font-weight:700;padding:0 9px}} .ls td{{padding:0 9px;text-align:center}}
+.ls{{border-collapse:collapse;font-size:18px;line-height:1.25;margin-left:auto}} .ls th{{font-size:11px;font-weight:700;padding:0 8px}} .ls td{{padding:0 8px;text-align:center}} .hbox{{display:flex;flex-direction:column;justify-content:space-between;align-self:stretch}}
 .ls td:first-child{{font-weight:800;text-align:left;padding-left:0}} .ls .t{{font-weight:800;border-left:1.5px solid {INK}}}
-.rec{{font-size:13.5px;text-align:right;margin-top:4px;font-weight:600}}
+.rec{{font-size:19px;text-align:right;margin-top:6px;font-weight:700;letter-spacing:.02em}}
 .dbl{{border-top:3px solid {INK};border-bottom:1px solid {INK};height:6px;margin:14px 0 12px}}
 .deck{{font-family:Lora,serif;font-style:italic;font-size:19.5px;line-height:1.38}}
 .chips{{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid {INK}40;border-bottom:1px solid {INK}40;margin-top:14px}}
@@ -393,7 +401,7 @@ svg text.num{{font:800 11px Inter;fill:{PAPER}}} svg text.lowl{{font:800 12px In
 .fp td{{padding:6px 6px;border-bottom:1px solid {INK}20}}
 .meter{{display:flex;height:34px;margin:12px 0 6px;font-weight:800;color:{PAPER};font-size:15px}} .meter div{{display:flex;align-items:center;padding:0 10px}}
 .note{{font-size:13.5px;line-height:1.4}}
-.rare{{margin-top:6px;border-top:1.5px solid {INK};padding-top:6px;flex:1;display:flex;flex-direction:column}} .rare .rg{{margin:auto 0}} .two>.sec:first-child{{display:flex;flex-direction:column}} .rs{{font-size:14px;font-variant-numeric:tabular-nums;text-align:right}} .rg{{grid-template-columns:repeat(4,1fr)!important}}
+.rare{{margin-top:6px;border-top:1.5px solid {INK};padding-top:6px;flex:1;display:flex;flex-direction:column}} .rare .rg{{flex:1;margin-top:8px;margin-bottom:0}} .rare .rg>div{{align-content:center}} .two>.sec:first-child{{display:flex;flex-direction:column}} .rs{{font-size:14px;font-variant-numeric:tabular-nums;text-align:right}} .rg{{grid-template-columns:repeat(4,1fr)!important}}
 .sd{{margin-top:6px}} .sqh{{display:flex;justify-content:space-between;font-size:12.5px;margin:2px 0 6px}} svg text.ql2{{font:800 12px Inter;fill:{INK}}} svg text.qs{{font:800 12px Inter}} svg text.rl{{font:800 9px Inter}} .zt{{width:100%;border-collapse:collapse;margin-top:8px;font-size:14px}} .zt th{{font-size:11px;font-weight:800;letter-spacing:.06em;text-align:left;padding:3px 6px;border-bottom:1.5px solid {INK}}} .zt td{{padding:4px 6px;border-bottom:1px solid {INK}20}} .sdh{{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;margin-bottom:3px}} .sdh b{{font-size:15px}}
 .bds{{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:2px 0 8px}} .bd{{border:1.5px solid {INK};padding:6px 10px}} .bl{{font-size:11px;font-weight:800;letter-spacing:.08em}}
 .bs{{display:flex;justify-content:space-between;font-size:14px;font-weight:800}} .bs b{{font-family:Lora,serif;font-size:22px;margin-left:6px}} .rh{{font-weight:800;font-size:12.5px;letter-spacing:.1em}} .rh span{{font-weight:500;letter-spacing:0;font-size:12px;margin-left:4px}}
@@ -413,8 +421,8 @@ svg text.num{{font:800 11px Inter;fill:{PAPER}}} svg text.lowl{{font:800 12px In
 </style></head><body>
 {masthead_html("basketball", right=None, center=when)}
 <div class="hdr"><div><div class="kick">{kicker}</div><h1>{head}</h1>
-<div class="sub"><b>Pregame win chance</b> (Fine Print model): {NICK[H]} {pct(pre_h)} · {NICK[A]} {pct(1-pre_h)}</div></div>
-<div>{lsc}<div class="rec">{A} {g.away_record} · {H} {g.home_record}</div></div></div>
+<div class="sub"><b>Pregame win chance:</b> {odds(WIN)} · {odds(LOSE)}</div></div>
+<div class="hbox">{lsc}<div class="rec"><span style="color:{COL[WIN]}">{WIN}</span> {REC[WIN]} · <span style="color:{COL[LOSE]}">{LOSE}</span> {REC[LOSE]}</div></div></div>
 <div class="dbl"></div>
 <div class="deck">{deck}</div>
 <div class="chips">{chip_html}</div>

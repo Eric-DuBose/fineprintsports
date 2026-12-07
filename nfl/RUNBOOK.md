@@ -38,3 +38,8 @@ git add nfl/stories graphics/nfl && git commit -m "NFL drafts <date>" && git pus
 Send every new PNG to Eric with SendUserFile (status: proactive) and one line each: score + hook.
 Then tell him: **approve = GitHub → Actions → "Post graphics" → Run workflow → kind `nfl`, date `<gameday>`**
 (game blank posts every draft that day; posting stays a dry run until the repo variable POST_MODE is `live`).
+
+## 5. Release approved recaps, spaced out
+Claude can't run workflows from its sandbox, so a release is a file: merging a PR that adds
+`graphics/nfl/release/<game_id>.json` containing `{"date": "<gameday>"}` posts that one game to X and Bluesky.
+Add one file per PR, 15 to 20 minutes apart, then check `graphics/posted/nfl-<game_id>.json` for the post links.

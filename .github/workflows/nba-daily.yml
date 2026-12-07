@@ -1,0 +1,83 @@
+# NBA desk: morning data refresh + standings and tonight-preview graphics. POSTS NOTHING.
+#   Schedule: ~6:30 AM ET. Pulls ESPN standings through last night's games and tonight's slate,
+#   renders both graphics, and commits data to nba/data/ and PNGs to graphics/nba/ (not watched by post.yml).
+#   Pull requests that touch nba/ run the same steps as a check and attach the PNGs as an artifact, committing nothing.
+name: NBA daily
+
+on:
+  schedule:
+    - cron: "30 11 * * *"
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "Date (YYYY-MM-DD, ET). Blank = today"
+        required: false
+  pull_request:
+    paths: ["nba/**", ".github/workflows/nba-daily.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nba-daily-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fonts (Lora, Inter)
+        run: |
+          mkdir -p ~/.local/share/fonts
+          cd ~/.local/share/fonts
+          for f in "Lora%5Bwght%5D.ttf" "Lora-Italic%5Bwght%5D.ttf"; do
+            curl -fsSL -o "${f//%5B/[}" "https://github.com/google/fonts/raw/main/ofl/lora/$f"
+          done
+          curl -fsSL -o inter.zip https://github.com/rsms/inter/releases/download/v4.1/Inter-4.1.zip
+          unzip -qo inter.zip -d inter && find inter -name "*.ttf" -path "*extras/ttf*" -exec cp {} . \; ; rm -rf inter inter.zip
+          fc-cache -f >/dev/null && fc-list | grep -ciE "lora|inter"
+
+      - name: Refresh data from ESPN
+        id: d
+        run: |
+          D="${{ inputs.date }}"; [ -z "$D" ] && D=$(TZ=America/New_York date +%F)
+          echo "date=$D" >> "$GITHUB_OUTPUT"
+          echo "last=$(date -d "$D -1 day" +%F)" >> "$GITHUB_OUTPUT"
+          python nba/refresh.py --date "$D"
+
+      - name: Render graphics
+        run: |
+          D=${{ steps.d.outputs.date }}; L=${{ steps.d.outputs.last }}
+          mkdir -p graphics/nba/standings graphics/nba/tonight
+          python nba/standings.py --csv nba/data/standings_$L.csv --through $L --out graphics/nba/standings/nba_standings_$D.png
+          if [ "$(wc -l < nba/data/slate_$D.csv)" -gt 1 ]; then
+            python nba/tonight.py --date $D --out graphics/nba/tonight/nba_tonight_$D.png
+          else
+            echo "No NBA games on $D"
+          fi
+          rm -f graphics/nba/*/*.html graphics/nba/*/*.json
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nba-graphics-${{ steps.d.outputs.date }}
+          path: |
+            graphics/nba/standings/nba_standings_${{ steps.d.outputs.date }}.png
+            graphics/nba/tonight/nba_tonight_${{ steps.d.outputs.date }}.png
+            nba/data/*_${{ steps.d.outputs.last }}.csv
+            nba/data/slate_${{ steps.d.outputs.date }}.csv
+
+      - name: Commit
+        if: github.event_name != 'pull_request'
+        run: |
+          git config user.name "fineprint-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add nba/data graphics/nba
+          git diff --cached --quiet && { echo "nothing new"; exit 0; }
+          git commit -m "NBA ${{ steps.d.outputs.date }}: data through ${{ steps.d.outputs.last }} + graphics [skip ci]"
+          git pull --rebase origin main && git push origin HEAD:main

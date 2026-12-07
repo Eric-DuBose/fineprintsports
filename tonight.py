@@ -130,11 +130,11 @@ CSS = """
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:1200px;height:1500px;background:var(--paper)}
 body{font-family:Inter,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
-.page{width:1200px;height:1500px;padding:38px 46px 24px;display:flex;flex-direction:column}
+.page{width:1200px;height:1500px;padding:16px 46px 10px;display:flex;flex-direction:column}
 .lora,h1,.tn,.time,.at,.meta .d,.stat b{font-family:Lora,serif;word-spacing:-.14em}
 .top{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px double var(--ink);padding-bottom:12px}
 .kicker{font-size:13px;font-weight:800;letter-spacing:.22em;color:var(--red)}
-h1{font-weight:700;font-size:56px;line-height:1.02;margin-top:6px;white-space:nowrap}
+h1{font-weight:700;font-size:48px;line-height:1.02;margin-top:4px;white-space:nowrap}
 h1 em{color:var(--red)}
 .meta{text-align:right;white-space:nowrap}.meta .d{font-weight:700;font-size:26px}.meta .s{color:var(--mute);font-size:14px;margin-top:3px}
 .stats{display:grid;grid-template-columns:1fr 1fr 1fr;border-bottom:1px solid var(--ink)}
@@ -194,7 +194,7 @@ h1 em{color:var(--red)}
 .solo .time{font-size:36px}.solo .tv{font-size:17px;padding:5px 11px}.solo .tag{font-size:17px;padding:6px 12px}
 .compact .card .bar{height:5px;margin-top:6px}
 /* snug6: six games in one column */
-.snug.snug6 .card{padding:5px 0 4px}.snug.snug6 .bl{margin-top:4px}.snug.snug6 .bl li{font-size:15px;line-height:1.26;padding:1px 0 1px 18px}
+.snug.snug6 .card{padding:4px 0 3px}.snug.snug6 .bl{margin-top:4px}.snug.snug6 .bl li{font-size:15px;line-height:1.26;padding:1px 0 1px 18px}
 .snug.snug6 .match .tn,.snug.snug6 .card.gotn .tn{font-size:34px}.snug.snug6 .card .bar{height:6px;margin-top:6px}.snug.snug6 .pct{font-size:13px}
 /* snug: 5-6 games, single column with tighter type so it still fits */
 .snug .card{padding:9px 0 8px}.snug .bl{margin-top:6px}
@@ -231,6 +231,7 @@ def render(out):
       <div><b>Standings impact</b> comes from every regulation and OT result of tonight's games run through the standings (NHL tiebreaks).
         <b>★ 3-2-1</b> appears only where a hypothetical playoff flip is possible.</div>
       <div style="text-align:right;white-space:nowrap"><b>Win prob</b> pregame, Sportradar · <b>TV</b> US national<br>Standings: NHL via Hockey-Reference</div>
+      {build._bh(34, sport="hockey", word=19)}
     </footer></div></body></html>"""
     h = out.with_suffix(".html"); h.write_text(page)
     subprocess.run(["google-chrome", "--headless=new", "--no-sandbox", "--disable-gpu", "--hide-scrollbars",

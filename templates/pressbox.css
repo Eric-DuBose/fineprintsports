@@ -4,7 +4,7 @@
 .card{background:var(--bg);padding:46px 46px 30px}
 .top{border-bottom:3px double var(--ink);padding-bottom:18px}
 .kicker{font-family:"Inter";color:var(--gold);letter-spacing:.22em;font-size:13px}
-h1{font-family:"Lora",serif;font-weight:700;font-size:66px;letter-spacing:-.01em}
+h1{font-family:"Lora",serif;font-weight:700;font-size:58px;letter-spacing:-.01em}
 h1 .vs{font-family:"Lora";font-style:italic;font-weight:400;color:var(--mute);font-size:46px}
 h1 .hl{color:var(--gold);font-style:italic}
 .meta .date{font-family:"Lora";font-size:28px}

@@ -1,3 +1,4 @@
+from brand import brand_html as _bh, masthead_html as _mh
 """NHL Official vs 3-2-1 standings graphic.
 
 Usage:
@@ -261,7 +262,7 @@ def render(divs, through, out_png, theme="midnight"):
         </div>
       </header>"""
     body = f"""<!doctype html><html><head><meta charset="utf-8"><style>{css}</style></head><body>
-    <div class="card theme-{theme}">{header}
+    <div class="card theme-{theme}">{_mh("hockey")}{header}
       <div class="grid">
         {''.join(panel(d, divs[d]) for d in DIV_ORDER)}
       </div>
@@ -272,7 +273,7 @@ def render(divs, through, out_png, theme="midnight"):
       <footer>
         <div><b>3-2-1:</b> Regulation W = 3 · OT/SO W = 2 · OT/SO L = 1 · Regulation L = 0<br>
           <span class="outkey"></span>Outside a playoff spot (official) · <span class="flipkey">★</span>Playoff status flips under 3-2-1 ({n_out})</div>
-        <div><b>RW</b> regulation wins · <b>REG/OT/SO</b> W-L in each game state · Data: NHL via Hockey-Reference</div>
+        <div style="text-align:right"><b>RW</b> regulation wins · <b>REG/OT/SO</b> W-L in each game state<br>Data: NHL via Hockey-Reference</div>
       </footer>
     </div></body></html>"""
     html_path = out_png.with_suffix(".html")

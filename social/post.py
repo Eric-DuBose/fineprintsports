@@ -190,14 +190,14 @@ def bsky_post(png, text, alt, live):
 # ---------- main ----------
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--kind", choices=["standings", "tonight", "nfl"], required=True)
+    ap.add_argument("--kind", choices=["standings", "tonight", "nfl", "nba"], required=True)
     ap.add_argument("--game", default="")
     ap.add_argument("--date", required=True)
     ap.add_argument("--mode", choices=["dry", "live"], default="dry")
     a = ap.parse_args()
     live = a.mode == "live"
-    if a.kind == "nfl":
-        return post_nfl(a, live)
+    if a.kind in ("nfl", "nba"):
+        return post_nfl(a, live, a.kind)
     png = ROOT / (f"graphics/standings/nhl_321_{a.date}.png" if a.kind == "standings"
                   else f"graphics/tonight/tonight_{a.date}.png")
     cap_path = ROOT / f"graphics/captions/{a.date}.json"
@@ -274,23 +274,25 @@ def post_one(png, text, alt, mark, live):
     return failed
 
 
-def post_nfl(a, live):
+def post_nfl(a, live, sport="nfl"):
     """NFL recaps: graphics/nfl/<date>/<game_id>.json (caption) + its PNG. Posts the drafts for that day,
     oldest kickoff first, or only --game. A recap goes out once per platform (graphics/posted/nfl-<game_id>.json)."""
-    day = ROOT / f"graphics/nfl/{a.date}"
+    day = ROOT / f"graphics/{sport}/{a.date}"
     caps = sorted(day.glob("*.json")) if day.exists() else []
     if a.game:
         caps = [c for c in caps if c.stem == a.game]
     if not caps:
-        log(f"no NFL drafts in graphics/nfl/{a.date}" + (f" for {a.game}" if a.game else "")); return
+        log(f"no {sport.upper()} drafts in graphics/{sport}/{a.date}" + (f" for {a.game}" if a.game else "")); return
     failed = []
     for c in caps:
         cap = json.load(open(c))
         png = day / cap["png"]
-        log(f"== nfl {c.stem} mode={a.mode}")
+        log(f"== {sport} {c.stem} mode={a.mode}")
+        if sport == "nba" and cap.get("status") != "auto":
+            log(f"{c.stem}: status {cap.get('status')!r}, not posting"); continue
         if not png.exists():
             log(f"missing {png.relative_to(ROOT)}"); failed.append(c.stem); continue
-        failed += [f"{c.stem}:{p}" for p in post_one(png, cap["text"], cap["alt"], ROOT / f"graphics/posted/nfl-{c.stem}.json", live)]
+        failed += [f"{c.stem}:{p}" for p in post_one(png, cap["text"], cap["alt"], ROOT / f"graphics/posted/{sport}-{c.stem}.json", live)]
     if failed:
         sys.exit(f"failed: {', '.join(failed)}")
 

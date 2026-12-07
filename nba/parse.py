@@ -13,11 +13,12 @@ ROOT = pathlib.Path(__file__).resolve().parent
 RAW, OUT = ROOT / "raw/espn", ROOT / "data"
 
 
-def main():
+def main(files=None):
+    """Rebuild every table from raw/espn, or with `files`, add just those games to the existing tables."""
     OUT.mkdir(exist_ok=True)
     G, T, P, PL = [], [], [], []
-    for f in sorted(RAW.glob("summary_*.json.gz")):
-        s = json.loads(gzip.decompress(f.read_bytes()))
+    for f in (files if files is not None else sorted(RAW.glob("summary_*.json.gz"))):
+        s = json.loads(gzip.decompress(pathlib.Path(f).read_bytes()))
         comp = s["header"]["competitions"][0]
         gid = s["header"]["id"]
         row = {"game_id": gid, "date": comp.get("date", "")[:16]}
@@ -57,10 +58,14 @@ def main():
                        "pts_att": p.get("pointsAttempted"), "p1": parts[0] if parts else "", "p2": parts[1] if len(parts) > 1 else "",
                        "x": (p.get("coordinate") or {}).get("x"), "y": (p.get("coordinate") or {}).get("y"),
                        "wallclock": p.get("wallclock", "")})
-    pd.DataFrame(G).to_csv(OUT / "games.csv", index=False)
-    pd.DataFrame(T).to_csv(OUT / "team_box.csv", index=False)
-    pd.DataFrame(P).to_csv(OUT / "player_box.csv", index=False)
-    pd.DataFrame(PL).to_csv(OUT / "plays.csv.gz", index=False, compression="gzip")
+    new = {"games.csv": G, "team_box.csv": T, "player_box.csv": P, "plays.csv.gz": PL}
+    for name, rows in new.items():
+        df = pd.DataFrame(rows)
+        if files is not None and (OUT / name).exists():
+            old = pd.read_csv(OUT / name, dtype=str, keep_default_na=False)
+            ids = set(df.game_id.astype(str)) if len(df) else set()
+            df = pd.concat([old[~old.game_id.isin(ids)], df], ignore_index=True)
+        df.to_csv(OUT / name, index=False, **({"compression": "gzip"} if name.endswith(".gz") else {}))
     print(f"{len(G)} games, {len(T)} team rows, {len(P)} player rows, {len(PL)} plays")
 
 

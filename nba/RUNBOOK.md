@@ -35,3 +35,20 @@ Checks before sharing: league W == L (the script asserts it), W-L matches a seco
 
 Needs: Python 3 with pandas and numpy, Node with Playwright (for the screenshot), fonts Lora and Inter.
 See `CONTENT.md` for the formats and `RESEARCH.md` for why.
+
+## Postgame auto-posting (`nba/live.py`, workflow "NBA live recaps")
+Approved by Eric on Dec 7 2026: every NBA game's recap posts to X and Bluesky after it ends.
+- Every 10 minutes, 2 PM to 3 AM ET, the workflow finds finals (ESPN scoreboard) that tipped off 2h08m to 7h ago
+  and have no caption in `graphics/nba/<date>/<id>.json`, adds them to the season tables for that run only,
+  renders `nba/recap.py`, has Claude write `nba/stories/<id>.json` (kicker, deck, post; `nba/write_story.py`,
+  needs the ANTHROPIC_API_KEY secret, else automatic copy), re-renders and checks it.
+- Checks before a post: graphic exists, fits the page, caption fits X, final score in the caption. A failed check
+  writes `status: "held: ..."` and nothing posts; fix it and set the status to "auto" to release it.
+- One post per run, Game of the Night first within a day. `graphics/posted/nba-<id>.json` stops double posts.
+  Posting follows the repo variable POST_MODE (shared with NHL and NFL).
+- Game of the Night: `nba/tonight.py` writes `nba/data/gotn_<date>.json` each morning; that recap gets the label
+  and its post leads with "Game of the Night".
+- Post text: "<Winner> <pts>, <Loser> <pts>", the hook, "The Fine Print ⬇️", then
+  #FinePrintSports #NBA #<Winner> #<Loser>. No @mentions: X's automation rules ban automated mentions of
+  accounts that haven't opted in.
+- Hand-written `nba/stories/<id>.json` always wins over Claude's copy.

@@ -366,6 +366,12 @@ def odds(t):
     return f'<b style="color:{COL[t]}">{NICK[t]}</b> {100 * p:.1f}% ({frac}, {ml})'
 when = pd.Timestamp(DATE).strftime("%A, %B %-d, %Y")
 kicker = STORY.get("kicker", f"{NICK[WIN]} win").upper()
+_gf = ROOT / "data" / f"gotn_{DATE}.json"
+_gd = json.loads(_gf.read_text()) if _gf.exists() else {}
+_nm = {"GSW": "GS", "NOP": "NO", "NYK": "NY", "SAS": "SA", "UTA": "UTAH", "WAS": "WSH", "PHO": "PHX", "BRK": "BKN"}
+GOTN = {_nm.get(_gd.get("away"), _gd.get("away")), _nm.get(_gd.get("home"), _gd.get("home"))} == {H, A}
+if GOTN: kicker = f'<span style="background:{ACCENT};color:{PAPER};padding:2px 8px;margin-right:10px">GAME OF THE NIGHT</span>{kicker}'
+
 deck = STORY.get("deck", "")
 r_, hca_, pace_ = RT
 head = f'<span style="color:{COL[WIN]}"><i>{NICK[WIN]} {SC[WIN]}</i></span>, <span style="color:{COL[LOSE]}">{NICK[LOSE]} {SC[LOSE]}</span>'
@@ -472,7 +478,12 @@ console.log('overlap px',ov.toFixed(1));await p.screenshot({{path:{json.dumps(st
 subprocess.run(["node", "-e", js], check=True)
 facts = {"game": GID, "date": DATE, "score": SC, "pregame_home": pre_h, "low": [low_w, clock(LOW), int(LOW.margin)],
          "swings": [(clock(r), r.text, round(r.dwp, 3)) for _, r in swings.iterrows()], "four_factors": ff,
-         "fpm": FPM, "luck3": luck3, "luckft": luckft, "players": pb[["name", "team", "line", "gs", "wpa"]].round(3).values.tolist()}
+         "fpm": FPM, "luck3": luck3, "luckft": luckft, "win": WIN, "lose": LOSE, "nick": NICK, "gotn": GOTN,
+         "records": {H: g.home_record, A: g.away_record}, "line_scores": {H: g.home_lines, A: g.away_lines},
+         "biggest_runs": [f"{n}-0 {t} {clock(a)} to {clock(b)}" for n, t, a, b in runs],
+         "cold_spells": {t: [COLD[t][0], clock(COLD[t][1][0]), clock(COLD[t][1][1])] for t in (H, A) if COLD[t][1]},
+         "expected_points": {t: round(float(EXP[t]["xpts"]), 1) for t in (H, A)},
+         "rarity_top_pct": {k: round(100 * float(RR[k]), 1) for k in ("p_low", "p_late", "p_big", "p_swing")}, "players": pb[["name", "team", "line", "gs", "wpa"]].round(3).values.tolist()}
 (ROOT / "raw/facts").mkdir(parents=True, exist_ok=True)
 json.dump(facts, open(ROOT / f"raw/facts/{GID}.json", "w"), indent=1, default=float)
 print(OUT)

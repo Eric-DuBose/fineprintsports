@@ -16,8 +16,9 @@ import pandas as pd
 ROOT = pathlib.Path(__file__).resolve().parent
 OUT = ROOT.parent / "graphics/nfl"
 
-# official / most-used team hashtags
-TAG = {"ARI": "BirdCityFootball", "ATL": "DirtyBirds", "BAL": "RavensFlock", "BUF": "BillsMafia", "CAR": "KeepPounding",
+# official team slogan hashtags (Eric, Dec 7 2026: use the official slogan tag whenever possible, all sports).
+# Checked Dec 7 2026: ARI changed to #RiseUpRedSea (seen on @AZCardinals). Re-check each offseason.
+TAG = {"ARI": "RiseUpRedSea", "ATL": "DirtyBirds", "BAL": "RavensFlock", "BUF": "BillsMafia", "CAR": "KeepPounding",
        "CHI": "DaBears", "CIN": "RuleTheJungle", "CLE": "DawgPound", "DAL": "DallasCowboys", "DEN": "BroncosCountry",
        "DET": "OnePride", "GB": "GoPackGo", "HOU": "HTownMade", "IND": "ForTheShoe", "JAX": "DUUUVAL", "KC": "ChiefsKingdom",
        "LA": "RamsHouse", "LAC": "BoltUp", "LV": "RaiderNation", "MIA": "FinsUp", "MIN": "Skol", "NE": "ForeverNE",

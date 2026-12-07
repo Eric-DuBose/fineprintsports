@@ -88,6 +88,7 @@ BSKY = '<svg width="16" height="15" viewBox="0 0 64 57" style="vertical-align:-2
 def handles_html(ink=INK, size=15):
     return (f'<div style="font:700 {size}px Inter,sans-serif;color:{ink};text-align:right;line-height:1.55;white-space:nowrap">'
             f'<div>{XICON}&nbsp; @FinePrintSports</div><div>{BSKY}&nbsp; @fineprintsports.bsky.social</div></div>')
-def masthead_html(sport="lens", ink=INK, paper=PAPER, size=50, word=30, right=None):
+def masthead_html(sport="lens", ink=INK, paper=PAPER, size=50, word=30, right=None, center=None):
+    mid = (f'<div style="flex:1;text-align:center;font:700 17px Inter,sans-serif;letter-spacing:.04em;color:{ink}">{center}</div>') if center else ""
     return (f'<div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:8px;margin-bottom:10px;border-bottom:2px solid {ink}">'
-            f'{brand_html(size, sport, ink=ink, paper=paper, tagline=True, word=word)}{handles_html(ink)}</div>')
+            f'{brand_html(size, sport, ink=ink, paper=paper, tagline=True, word=word)}{mid}{handles_html(ink)}</div>')

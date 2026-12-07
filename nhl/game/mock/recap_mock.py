@@ -17,7 +17,8 @@ AC, HC = build.team_ink(A), build.team_ink(H)
 # ---------- SAMPLE game ----------
 # goals: (minute of game, team)
 GOALS = [(8.2, A), (19.1, A), (27.5, H), (41.0, A), (48.3, H), (54.0, H), (62.4, H)]
-PPS = [(14.0, H), (33.0, A), (51.0, H)]  # power-play starts (team on the PP)
+SCORERS = ["Aho", "Svechnikov", "Kucherov", "Aho", "Point (PP)", "Guentzel", "Point"]
+PPS = [(14.0, H), (33.0, A), (47.5, H)]  # power-play starts (team on the PP)
 random.seed(7)
 
 
@@ -32,7 +33,25 @@ def shots(team, n, bias):
     return sorted(out)
 
 
-SA, SH = shots(A, 41, 1.3), shots(H, 29, 0.85)
+SA, SH = shots(A, 38, 1.3), shots(H, 21, 0.75)
+for _m, _tm in PPS:  # sample power-play pressure: a few closer shots for the team with the extra skater
+    for k in range(3 if _tm == A else 4):
+        _d = 12 + 5 * k
+        (SA if _tm == A else SH).append((_m + 0.3 + 0.45 * k, _d, (-1) ** k * 15, round(0.55 * math.exp(-_d / 13) * 1.1, 3)))
+SA.sort(); SH.sort()
+
+
+def state(t, team):
+    for m, tm in PPS:
+        if m <= t < m + 2:
+            return "PP" if tm == team else "PK"
+    return "5v5"
+
+
+def split(sh, team):
+    d = {"5v5": 0.0, "PP": 0.0, "PK": 0.0}
+    for t, *_, xg in sh: d[state(t, team)] += xg
+    return d
 GOAL_SHOT = {A: [8.2, 19.1, 41.0], H: [27.5, 48.3, 54.0, 62.4]}
 XGA, XGH = sum(s[3] for s in SA), sum(s[3] for s in SH)
 DTW_A = 71  # deserve-to-win %, away (sample)
@@ -59,67 +78,95 @@ LOW = min(p for m, p in wp_series()) * 100
 
 
 # ---------- SVG pieces ----------
-def wp_svg(w=700, h=330):
-    pl, pr, pt, pb = 40, 12, 14, 26
-    X = lambda m: pl + (w - pl - pr) * m / 63
-    Y = lambda p: pt + (h - pt - pb) * (1 - p)
+
+def wp_at(m):
     s = wp_series()
-    line = " ".join(f"{X(m):.1f},{Y(p):.1f}" for m, p in s)
-    fill_h = f"M{X(0)},{Y(.5)} " + " ".join(f"L{X(m):.1f},{Y(max(p,.5)):.1f}" for m, p in s) + f" L{X(62.4)},{Y(.5)} Z"
-    fill_a = f"M{X(0)},{Y(.5)} " + " ".join(f"L{X(m):.1f},{Y(min(p,.5)):.1f}" for m, p in s) + f" L{X(62.4)},{Y(.5)} Z"
-    grid = "".join(f'<line x1="{X(m)}" x2="{X(m)}" y1="{pt}" y2="{h-pb}" stroke="#1A1612" stroke-opacity=".25" stroke-dasharray="{"" if m==60 else "3 3"}"/>'
-                   f'<text x="{X(m)-(0 if m < 60 else 0)}" y="{h-8}" font-size="12" font-weight="700" text-anchor="middle" fill="#3B342C">{lab}</text>'
-                   for m, lab in ((0, "1st"), (20, "2nd"), (40, "3rd"), (60, "OT")))
-    pp = "".join(f'<rect x="{X(m)}" y="{pt}" width="{X(m+2)-X(m)}" height="{h-pt-pb}" fill="{HC if t==H else AC}" fill-opacity=".10"/>' for m, t in PPS)
-    marks = ""
-    for gm, tm in GOALS:
-        p = dict((round(m, 1), q) for m, q in s).get(round(gm + .2, 1), .5)
-        c = HC if tm == H else AC
-        marks += f'<circle cx="{X(gm)}" cy="{Y(p)}" r="6.5" fill="{c}" stroke="#F4EFE6" stroke-width="2"/>'
-    lbl = (f'<text x="{pl+4}" y="{pt+14}" font-size="12.5" font-weight="800" fill="{HC}">{HN.upper()}</text>'
-           f'<text x="{pl+4}" y="{h-pb-6}" font-size="12.5" font-weight="800" fill="{AC}">{AN.upper()}</text>')
-    axis = "".join(f'<text x="{pl-6}" y="{Y(p)+4}" font-size="11.5" font-weight="700" text-anchor="end" fill="#3B342C">{v}</text>'
-                   for p, v in ((1, "100"), (.5, "50"), (0, "100")))
-    lm, lp = min(s, key=lambda q: q[1])
-    note = (f'<text x="{X(lm)-10}" y="{Y(lp)+4}" font-size="12.5" font-weight="800" text-anchor="end" fill="#1A1612">Low point: {HN} {lp*100:.0f}%,</text>'
-            f'<text x="{X(lm)-10}" y="{Y(lp)+19}" font-size="12.5" font-weight="700" text-anchor="end" fill="#1A1612">down two with {60-lm:.0f}:00 left</text>')
-    return (f'<svg width="{w}" height="{h}" viewBox="0 0 {w} {h}">{pp}{grid}'
-            f'<path d="{fill_h}" fill="{HC}" fill-opacity=".16"/><path d="{fill_a}" fill="{AC}" fill-opacity=".16"/>'
-            f'<line x1="{pl}" x2="{w-pr}" y1="{Y(.5)}" y2="{Y(.5)}" stroke="#1A1612" stroke-width="1"/>'
-            f'<polyline points="{line}" fill="none" stroke="#1A1612" stroke-width="2.4"/>{marks}{lbl}{axis}{note}</svg>')
+    return min(s, key=lambda q: abs(q[0] - m))[1]
 
 
-def xg_svg(w=520, h=340):
-    pl, pr, pt, pb = 34, 64, 12, 26
+def clock(m):
+    if m >= 60: return f"OT {int(m-60)}:{int((m-60)%1*60):02d}"
+    per = ["1st", "2nd", "3rd"][int(m // 20)]
+    r = m % 20
+    return f"{per} {int(r)}:{int(r%1*60):02d}"
+
+
+def swing_html():
+    """Goal-by-goal win chance: one row per goal, a bar that leans toward the favored team."""
+    rows, ga, gh, prev = [], 0, 0, wp_at(0)
+    rows.append(("Puck drop", "", "0-0", prev, None, None))
+    for (gm, tm), who in zip(GOALS, SCORERS):
+        ga += tm == A; gh += tm == H
+        p = wp_at(gm + 0.15) if gm < 62 else 1.0
+        rows.append((clock(gm), who, f"{ga}-{gh}", p, tm, (p - prev) * 100))
+        prev = p
+    out = (f'<div class="sw-axis"><span style="color:{AC}">◀ {AN.upper()} FAVORED</span><span>EVEN</span>'
+           f'<span style="color:{HC}">{HN.upper()} FAVORED ▶</span></div>')
+    for when, who, sc, p, tm, d in rows:
+        lean = (p - .5) * 100            # + = home favored
+        c = HC if lean >= 0 else AC
+        fav = max(p, 1 - p) * 100
+        w = abs(lean)
+        left = 50 if lean >= 0 else 50 - w
+        who_c = HC if tm == H else AC if tm == A else "#1A1612"
+        chg = "" if d is None else f'<em style="color:{who_c}">{"+" if (d > 0) == (tm == H) else "+"}{abs(d):.0f}</em>'
+        lab = f'{fav:.0f}%' if w >= 1 else "50%"
+        if w > 38:
+            pos = f"right:calc({50 - w}% + 6px)" if lean >= 0 else f"left:calc({50 - w}% + 6px)"
+            pc = "#fff"
+        else:
+            pos = f"left:calc({50 + w}% + 6px)" if lean >= 0 else f"right:calc({50 + w}% + 6px)"
+            pc = c
+        out += (f'<div class="sw-row"><span class="sw-t">{when}</span>'
+                f'<span class="sw-e"><b style="color:{who_c}">{who}</b></span>'
+                f'<span class="sw-s">{sc}</span>'
+                f'<span class="sw-bar"><i class="mid"></i><i style="left:{left}%;width:{max(w,.6)}%;background:{c}"></i>'
+                f'<span class="sw-p" style="{pos};color:{pc}">{lab}</span></span>'
+                f'<span class="sw-d">{chg}</span></div>')
+    return out
+
+
+def xg_svg(w=520, h=350):
+    pl, pr, pt, pb = 34, 118, 12, 26
     X = lambda m: pl + (w - pl - pr) * m / 63
     top = max(XGA, XGH) * 1.08
     Y = lambda v: pt + (h - pt - pb) * (1 - v / top)
-    out = ""
-    for sh, c, team, nm in ((SA, AC, A, AN), (SH, HC, H, HN)):
-        acc, pts = 0, [(0, 0)]
-        for t, *_ , xg in sh:
-            pts.append((t, acc)); acc += xg; pts.append((t, acc))
-        pts.append((62.4, acc))
-        out += f'<polyline points="{" ".join(f"{X(m):.1f},{Y(v):.1f}" for m, v in pts)}" fill="none" stroke="{c}" stroke-width="3"/>'
-        for g in GOAL_SHOT[team]:
-            v = max(v for m, v in pts if m <= g + .01)
-            out += f'<circle cx="{X(g)}" cy="{Y(v)}" r="5.5" fill="{c}" stroke="#F4EFE6" stroke-width="2"/>'
-        out += f'<text x="{X(62.4)+6}" y="{Y(acc)+4}" font-size="13" font-weight="800" fill="{c}">{acc:.2f}</text>'
+    out, labels = "", []
+    for sh, c, team in ((SA, AC, A), (SH, HC, H)):
+        for mode in ("all", "5v5"):
+            acc, pts = 0, [(0, 0)]
+            for t, *_, xg in sh:
+                if mode == "5v5" and state(t, team) != "5v5": continue
+                pts.append((t, acc)); acc += xg; pts.append((t, acc))
+            pts.append((62.4, acc))
+            dash = "" if mode == "all" else ' stroke-dasharray="6 4"'
+            out += f'<polyline points="{" ".join(f"{X(m):.1f},{Y(v):.1f}" for m, v in pts)}" fill="none" stroke="{c}" stroke-width="{3 if mode == "all" else 2}"{dash}/>'
+            if mode == "all":
+                for g in GOAL_SHOT[team]:
+                    v = max(v for m, v in pts if m <= g + .01)
+                    out += f'<circle cx="{X(g)}" cy="{Y(v)}" r="5.5" fill="{c}" stroke="#F4EFE6" stroke-width="2"/>'
+            labels.append((Y(acc), c, f'{acc:.2f} {"all" if mode == "all" else "5v5"}', mode))
+    labels.sort()
+    last = -99
+    for y, c, t, mode in labels:
+        y = max(y, last + 16); last = y
+        out += f'<text x="{X(62.4)+8}" y="{y+4}" font-size="13" font-weight="{800 if mode == "all" else 700}" fill="{c}">{t}</text>'
+    pp = "".join(f'<rect x="{X(m)}" y="{pt}" width="{X(m+2)-X(m)}" height="{h-pt-pb}" fill="{HC if t==H else AC}" fill-opacity=".10"/>' for m, t in PPS)
     grid = "".join(f'<line x1="{X(m)}" x2="{X(m)}" y1="{pt}" y2="{h-pb}" stroke="#1A1612" stroke-opacity=".25" stroke-dasharray="3 3"/>'
                    f'<text x="{X(m)}" y="{h-8}" font-size="12" font-weight="700" text-anchor="middle" fill="#3B342C">{lab}</text>'
                    for m, lab in ((0, "1st"), (20, "2nd"), (40, "3rd"), (60, "OT")))
     yax = "".join(f'<text x="{pl-6}" y="{Y(v)+4}" font-size="11.5" font-weight="700" text-anchor="end" fill="#3B342C">{v}</text>'
                   f'<line x1="{pl}" x2="{w-pr}" y1="{Y(v)}" y2="{Y(v)}" stroke="#1A1612" stroke-opacity=".12"/>' for v in (0, 1, 2, 3, 4) if v < top)
-    return f'<svg width="{w}" height="{h}" viewBox="0 0 {w} {h}">{yax}{grid}{out}</svg>'
+    return f'<svg width="{w}" height="{h}" viewBox="0 0 {w} {h}">{pp}{yax}{grid}{out}</svg>'
 
 
-def rink_svg(sh, team, c, w=260, h=340):
+def rink_svg(sh, team, c, w=260, h=290):
     """Half rink, net at top. Dot area ~ xG, filled = goal."""
     cx, ny, sc = w / 2, 26, 5.2
     s = (f'<rect x="4" y="4" width="{w-8}" height="{h-8}" rx="46" fill="#FBF8F2" stroke="#1A1612" stroke-width="2.5"/>'
          f'<line x1="4" x2="{w-4}" y1="{ny}" y2="{ny}" stroke="#B4361B" stroke-width="1.5"/>'
          f'<path d="M{cx-18},{ny} A18 18 0 0 0 {cx+18},{ny}" fill="#9CC3F5" fill-opacity=".45" stroke="#B4361B" stroke-width="1.2"/>'
-         f'<line x1="4" x2="{w-4}" y1="{ny+64*sc*.6}" y2="{ny+64*sc*.6}" stroke="#7FA6D9" stroke-width="3"/>'
+         f'<line x1="4" x2="{w-4}" y1="{ny+64*4.3*.6}" y2="{ny+64*4.3*.6}" stroke="#7FA6D9" stroke-width="3"/>'
          + "".join(f'<circle cx="{cx+dx}" cy="{ny+20*sc*.6+14}" r="34" fill="none" stroke="#B4361B" stroke-opacity=".55"/>' for dx in (-68, 68)))
     goal_idx = {min(range(len(sh)), key=lambda i: abs(sh[i][0] - g)) for g in GOAL_SHOT[team]}
     for i, (t, d, ang, xg) in enumerate(sh):
@@ -174,8 +221,8 @@ h1 .v{font-style:italic;color:var(--mute);font-weight:400;font-size:36px}
 .kv{display:grid;grid-template-columns:1fr auto auto;gap:4px 14px;font-size:14px;margin-top:10px;font-weight:600}
 .kv .h{font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--mute)}
 .kv b{font-weight:800;text-align:right}
-.rinks{display:flex;gap:12px}.rinks .cap{font-size:12.5px;font-weight:800;letter-spacing:.1em;text-align:center;margin-top:2px}
-.star{display:grid;grid-template-columns:30px 1fr auto;align-items:center;gap:3px 10px;padding:11px 0;border-bottom:1px solid #1A161230}
+.rinks{display:flex;gap:12px}.rinks .cap{font-size:12.5px;font-weight:800;letter-spacing:.1em;text-align:center;margin:0 0 3px}
+.star{display:grid;grid-template-columns:30px 1fr auto;align-items:center;gap:3px 10px;padding:13px 0;border-bottom:1px solid #1A161230}
 .star .n{font-family:Lora,serif;font-size:26px;font-weight:700;color:var(--red)}
 .star .cn{font-size:20px;font-weight:700}.star .gs{font-family:Lora,serif;font-size:26px;font-weight:700}
 .star .why{grid-column:2/4;font-size:14.5px;font-weight:600}
@@ -185,9 +232,26 @@ h1 .v{font-style:italic;color:var(--mute);font-weight:400;font-size:36px}
 .st th{font-size:11px;letter-spacing:.12em;color:var(--mute);text-align:left;padding:0 6px 3px}
 .fp{background:#1A1612;color:#F4EFE6;padding:12px 16px;margin-top:10px}
 .fp h3{font-size:12px;letter-spacing:.2em;font-weight:800;color:#F2B8A8}.fp p{font-family:Lora,serif;font-size:18px;line-height:1.35;margin-top:5px}
+.sw-axis{display:grid;grid-template-columns:1fr auto 1fr;font-size:11px;font-weight:800;letter-spacing:.12em;margin:2px 0 4px 300px}
+.sw-axis span:nth-child(3){text-align:right}.sw-axis span:nth-child(2){color:#3B342C}
+.sw-row{display:grid;grid-template-columns:78px 150px 46px 1fr 40px;align-items:center;height:34.5px;border-bottom:1px solid #1A16121F;font-size:14px;font-weight:600}
+.sw-t{font-size:12.5px;font-weight:700;color:#3B342C}.sw-s{font-family:Lora,serif;font-weight:700;font-size:17px;text-align:center}
+.sw-bar{position:relative;height:16px;margin:0 6px}.sw-bar i{position:absolute;top:0;height:100%}.sw-bar i.mid{left:50%;width:1.5px;background:#1A1612;top:-9px;height:34px}
+.sw-p{position:absolute;top:-1px;font-size:13.5px;font-weight:800}
+.sw-d{font-size:13px;font-weight:800;text-align:right}.sw-d em{font-style:normal}
+.zone{font-size:13px;font-weight:600;line-height:1.45;margin-top:4px;text-align:left;padding:0 4px}.zone b{font-weight:800}
+.ssplit{display:grid;grid-template-columns:auto 1fr 1fr 1fr;gap:2px 14px;font-size:13.5px;font-weight:600;margin-top:4px}
+.ssplit .h{font-size:11px;font-weight:800;letter-spacing:.12em;color:#3B342C}.ssplit b{font-weight:800}
 footer{display:flex;justify-content:space-between;gap:24px;border-top:1px solid var(--ink);padding-top:7px;margin-top:auto;font-size:11px;color:#3B342C;line-height:1.5}
 footer b{color:var(--ink)}
 """
+
+
+def zone_line(sh, team):
+    slot = sum(x for t, d, a, x in sh if d < 25 and abs(a) < 35)
+    n = len(sh); tot = sum(x for *_, x in sh)
+    return (f'<b>{n}</b> shots · <b>{tot/n:.3f}</b> xG per shot<br>'
+            f'From the slot: <b>{slot:.2f}</b> xG ({slot/tot*100:.0f}%)')
 
 
 def page():
@@ -196,10 +260,14 @@ def page():
              ("3", "Brayden Point", H, "1.97", "OT winner, PP goal, 0.9 individual xG")]
     stars_html = "".join(f'<div class="star"><span class="n">{n}</span><span class="cn" style="color:{build.team_ink(t)}">{nm}</span>'
                          f'<span class="gs">{gs}</span><span class="why">{why}</span></div>' for n, nm, t, gs, why in stars)
+    sa, shh = split(SA, A), split(SH, H)
+    ssplit = (f'<div class="ssplit"><span class="h"></span><span class="h">5V5</span><span class="h">POWER PLAY</span><span class="h">SHORTHANDED</span>'
+              f'<span style="color:{AC}"><b>CAR</b></span><span>{sa["5v5"]:.2f}</span><span>{sa["PP"]:.2f}</span><span>{sa["PK"]:.2f}</span>'
+              f'<span style="color:{HC}"><b>TBL</b></span><span>{shh["5v5"]:.2f}</span><span>{shh["PP"]:.2f}</span><span>{shh["PK"]:.2f}</span></div>')
     return f"""<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body><div class="page">
   {build._mh("hockey", size=40, word=24)}
   <header class="top">
-    <div><div class="kicker">DID THE RIGHT TEAM WIN? <span class="mock">LAYOUT MOCK · SAMPLE NUMBERS</span></div>
+    <div><div class="kicker">THE SCORE VS. THE SHOTS <span class="mock">LAYOUT MOCK · SAMPLE NUMBERS</span></div>
       <h1><span style="color:{HC}">{HN} 4</span> <span class="v">over</span> <span style="color:{AC}">{AN} 3</span></h1>
       <div class="sub">Overtime · Tampa · Game of the Night · Tampa Bay 17-9-2 · Carolina 20-6-3</div></div>
     <table class="ls"><tr><th></th><th>1</th><th>2</th><th>3</th><th>OT</th><th>F</th><th>SOG</th><th>xG</th></tr>
@@ -211,40 +279,41 @@ def page():
   <div class="calls">
     <div class="call"><b>{LOW:.0f}%</b><span>Tampa Bay's win chance at its low point, down two with 12:00 left</span></div>
     <div class="call"><b>+2.6</b><span>Goals Vasilevskiy saved above expected, his best night this season</span></div>
-    <div class="call"><b>41-29</b><span>Shots for Carolina. They lost anyway</span></div>
+    <div class="call"><b>41-29</b><span>Shots for Carolina. Tampa Bay won anyway</span></div>
     <div class="call"><b>3rd</b><span>Comeback from two down for Tampa Bay this season</span></div>
   </div>
   <div class="row">
-    <div class="panel" style="flex:0 0 700px"><div class="ph"><h2>HOW IT SWUNG</h2><em>Win chance · dots = goals · shading = power plays</em></div>{wp_svg()}</div>
+    <div class="panel" style="flex:0 0 700px"><div class="ph"><h2>HOW IT SWUNG</h2><em>Win chance after every goal</em></div>{swing_html()}</div>
     <div class="panel" style="flex:1"><div class="ph"><h2>DESERVE TO WIN</h2><em>10,000 replays</em></div>
       {meter(DTW_A)}
-      <div class="verdict">Carolina deserved this one about 7 times in 10.</div>
-      <div class="vt">Replaying every shot at league-average goaltending, Carolina wins 71% of the time. The difference was in goal.</div>
+      <div class="verdict">On these shots, Carolina wins about 7 times in 10.</div>
+      <div class="vt">Replaying every shot at league-average goaltending, Carolina wins 71% of the time. Tampa Bay found the other 29%, and most of it was in goal.</div>
       <div class="kv"><span class="h"></span><span class="h" style="color:{AC}">CAR</span><span class="h" style="color:{HC}">TBL</span>
-        <span>5-on-5 xG share</span><b>63%</b><b>37%</b><span>High-danger chances</span><b>14</b><b>8</b>
+        <span>5-on-5 xG share</span><b>{sa["5v5"]/(sa["5v5"]+shh["5v5"])*100:.0f}%</b><b>{shh["5v5"]/(sa["5v5"]+shh["5v5"])*100:.0f}%</b><span>High-danger chances</span><b>14</b><b>8</b>
         <span>Power plays (goals)</span><b>1 (0)</b><b>2 (1)</b></div>
     </div>
   </div>
   <div class="row">
-    <div class="panel" style="flex:0 0 520px"><div class="ph"><h2>THE SHOTS SAID</h2><em>Cumulative expected goals · dots = goals</em></div>{xg_svg()}</div>
-    <div class="panel" style="flex:1"><div class="ph"><h2>WHERE THEY CAME FROM</h2><em>Circle size = xG · filled = goal</em></div>
-      <div class="rinks"><div>{rink_svg(SA, A, AC)}<div class="cap" style="color:{AC}">CAROLINA · {len(SA)} shots on goal</div></div>
-      <div>{rink_svg(SH, H, HC)}<div class="cap" style="color:{HC}">TAMPA BAY · {len(SH)} shots on goal</div></div></div></div>
-  </div>
-  <div class="row">
-    <div class="panel" style="flex:0 0 520px"><div class="ph"><h2>FINE PRINT STARS</h2><em>FP Game Score</em></div>{stars_html}</div>
-    <div class="panel" style="flex:1"><div class="ph"><h2>IN GOAL</h2><em>Percentile vs. all starts this season</em></div>
-      <table class="st"><tr><th>Goalie</th><th>Saves</th><th>GSAx</th><th>Percentile</th></tr>
-        <tr><td style="color:{HC}"><b>Vasilevskiy</b></td><td>38/41</td><td><b>+2.6</b></td><td>{bar(97, HC)}</td></tr>
-        <tr><td style="color:{AC}"><b>Andersen</b></td><td>25/29</td><td><b>−0.9</b></td><td>{bar(24, AC)}</td></tr></table>
+    <div style="flex:0 0 520px">
+      <div class="panel"><div class="ph"><h2>THE SHOTS SAID</h2><em>Expected goals · solid = all situations · dashed = 5v5</em></div>{xg_svg()}{ssplit}</div>
+      <div class="panel" style="margin-top:14px"><div class="ph"><h2>MODELED THREE STARS</h2><em>By Game Score, not the arena's picks</em></div>{stars_html}</div>
+    </div>
+    <div style="flex:1">
+      <div class="panel"><div class="ph"><h2>WHERE THEY CAME FROM</h2><em>Circle size = xG · filled = goal</em></div>
+        <div class="rinks"><div><div class="cap" style="color:{AC}">CAROLINA</div>{rink_svg(SA, A, AC)}<div class="zone">{zone_line(SA, A)}</div></div>
+        <div><div class="cap" style="color:{HC}">TAMPA BAY</div>{rink_svg(SH, H, HC)}<div class="zone">{zone_line(SH, H)}</div></div></div></div>
+      <div class="panel" style="margin-top:14px"><div class="ph"><h2>IN GOAL</h2><em>Percentile vs. all starts this season</em></div>
+        <table class="st"><tr><th>Goalie</th><th>Saves</th><th>GSAx</th><th>Percentile</th></tr>
+          <tr><td style="color:{HC}"><b>Vasilevskiy</b></td><td>38/41</td><td><b>+2.6</b></td><td>{bar(97, HC)}</td></tr>
+          <tr><td style="color:{AC}"><b>Andersen</b></td><td>25/29</td><td><b>−0.9</b></td><td>{bar(24, AC)}</td></tr></table></div>
       <div class="fp"><h3>THE FINE PRINT</h3><p>Tampa Bay's comeback came on {sum(x for t,*_,x in SH if t>41):.2f} expected goals after Aho's second.
-        Carolina's 3-1 lead was built on {sum(x for t,*_,x in SA if t<=41):.2f}.</p></div></div>
+        Carolina's 3-1 lead was built on {sum(x for t,*_,x in SA if t<=41):.2f}.</p></div>
+    </div>
   </div>
-  <footer><div><b>Expected goals (xG)</b>: chance a shot scores, from The Fine Print's shot model. <b>Deserve to win</b>: every shot replayed 10,000 times at average goaltending.
-    <b>FP Game Score</b>: box score plus individual xG; goalies by goals saved above expected.</div>
+  <footer><div><b>Expected goals (xG)</b>: chance a shot scores, from The Fine Print's own shot model. <b>Deserve to win</b>: every shot replayed 10,000 times at average goaltending.
+    <b>Game Score</b>: box score plus individual xG; goalies by goals saved above expected.</div>
     <div style="text-align:right;white-space:nowrap"><b>SAMPLE DATA</b> · layout mock<br>Play-by-play: TBD</div></footer>
 </div></body></html>"""
-
 
 if __name__ == "__main__":
     h = OUT.with_suffix(".html"); h.write_text(page())

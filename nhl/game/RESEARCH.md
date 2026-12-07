@@ -20,7 +20,7 @@ Nothing here is copied; it's a map of the field so our version is clearly differ
 | **"Rono"** | Not found under that name. Eric to confirm the handle and it gets added | | | | | |
 
 ## What nobody does well (our opening)
-1. **One graphic that answers "did the right team win, and why?"** MoneyPuck has the meter, NST has the flow, the
+1. **One graphic that answers "what did the shots say, and why did the score differ?"** MoneyPuck has the meter, NST has the flow, the
    Athletic has Game Score, the bot has speed. Nobody puts verdict + why + who in one neutral, readable page.
 2. **The whole slate judged at once.** Every account covers single games. Nobody posts a morning table of every
    game: score, what the shots said, and whether the result was earned.

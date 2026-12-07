@@ -287,4 +287,4 @@ if __name__ == "__main__":
     ap.add_argument("--out")
     a = ap.parse_args()
     d = dt.date.fromisoformat(a.date)
-    render(d, a.headline, pathlib.Path(a.out) if a.out else REPO / "out" / f"nba_tonight_{d}.png", a.source)
+    render(d, a.headline, (pathlib.Path(a.out) if a.out else REPO / "out" / f"nba_tonight_{d}.png").resolve(), a.source)

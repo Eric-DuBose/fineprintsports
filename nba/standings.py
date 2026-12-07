@@ -246,7 +246,7 @@ if __name__ == "__main__":
     assert sum(r["w"] for r in rows) == sum(r["l"] for r in rows), "league wins != losses"
     confs = compute(rows)
     pub = dt.date.fromisoformat(a.through) + dt.timedelta(days=1)
-    out = pathlib.Path(a.out) if a.out else REPO / "out" / f"nba_standings_{pub}.png"
+    out = (pathlib.Path(a.out) if a.out else REPO / "out" / f"nba_standings_{pub}.png").resolve()
     out.parent.mkdir(parents=True, exist_ok=True)
     json.dump(confs, open(out.with_suffix(".json"), "w"), indent=1, default=str)
     render(confs, a.through, out, a.source)

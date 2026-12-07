@@ -1,12 +1,12 @@
 # NBA data pull. Posts nothing. Downloads the season (ESPN's public API; cdn.nba.com refuses runners),
 # flattens it with nba/parse.py and commits the season tables in nba/data/ back to the branch it ran on.
-# Raw files are kept as a 30-day artifact named nba-raw. Runs on a push that changes nba/refresh.py,
+# Raw files are kept as a 30-day artifact named nba-raw. Runs on a push that changes nba/refresh_games.py,
 # nba/parse.py or this file, or by hand:
 # Actions > "NBA data" > Run workflow.
 name: NBA data
 on:
   push:
-    paths: ["nba/refresh.py", "nba/parse.py", ".github/workflows/nba-data.yml"]
+    paths: ["nba/refresh_games.py", "nba/parse.py", ".github/workflows/nba-data.yml"]
   workflow_dispatch:
 permissions:
   contents: write
@@ -22,7 +22,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install pandas==2.2.3
-      - run: python nba/refresh.py
+      - run: python nba/refresh_games.py
       - run: python nba/parse.py
       - name: Commit season tables
         run: |

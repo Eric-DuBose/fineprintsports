@@ -1,6 +1,6 @@
 """Pull the NBA season into nba/raw/: the NBA's own feeds (cdn.nba.com) when they answer, else ESPN's public API.
 
-Usage: python nba/refresh.py [--days N]   (N = also re-pull games from the last N days; default: only missing games)
+Usage: python nba/refresh_games.py [--days N]   (N = also re-pull games from the last N days; default: only missing games)
 
 Writes (nba/raw/ is git-ignored):
   raw/schedule.json             full league schedule with scores and records

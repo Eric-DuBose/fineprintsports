@@ -1,0 +1,80 @@
+"""Draft recaps for every NFL game that has gone final and doesn't have one yet.
+
+Usage: python nfl/run.py                 refresh data, draft every new final from the last 4 days
+       python nfl/run.py --game 2026_13_BUF_NE [--force]
+       python nfl/run.py --no-download   reuse the data already in nfl/raw
+
+For each game it writes, under graphics/nfl/<gameday>/:
+  NFL Recap <AWAY> at <HOME>.png    the graphic
+  <game_id>.json                    post text + alt text (see captions below), status "draft"
+Hand-written copy in nfl/stories/<game_id>.json is used when present (kicker, deck, verdict, ...);
+otherwise the recap falls back to its automatic copy. Nothing here posts: social/post.py --kind nfl does.
+"""
+import argparse, datetime as dt, json, pathlib, subprocess, sys
+import pandas as pd
+
+ROOT = pathlib.Path(__file__).resolve().parent
+OUT = ROOT.parent / "graphics/nfl"
+
+# official / most-used team hashtags
+TAG = {"ARI": "BirdCityFootball", "ATL": "DirtyBirds", "BAL": "RavensFlock", "BUF": "BillsMafia", "CAR": "KeepPounding",
+       "CHI": "DaBears", "CIN": "RuleTheJungle", "CLE": "DawgPound", "DAL": "DallasCowboys", "DEN": "BroncosCountry",
+       "DET": "OnePride", "GB": "GoPackGo", "HOU": "HTownMade", "IND": "ForTheShoe", "JAX": "DUUUVAL", "KC": "ChiefsKingdom",
+       "LA": "RamsHouse", "LAC": "BoltUp", "LV": "RaiderNation", "MIA": "FinsUp", "MIN": "Skol", "NE": "ForeverNE",
+       "NO": "Saints", "NYG": "TogetherBlue", "NYJ": "JetUp", "PHI": "FlyEaglesFly", "PIT": "HereWeGo", "SEA": "Seahawks",
+       "SF": "FTTB", "TB": "GoBucs", "TEN": "Titans", "WAS": "RaiseHail"}
+
+
+def caption(gid):
+    f = json.loads((ROOT / f"raw/facts/{gid}.json").read_text())
+    st = json.loads((ROOT / f"stories/{gid}.json").read_text()) if (ROOT / f"stories/{gid}.json").exists() else {}
+    g = pd.read_csv(ROOT / "raw/games.csv").set_index("game_id").loc[gid]
+    T = pd.read_csv(ROOT / "ref/teams.csv").sort_values("season").drop_duplicates("team", keep="last").set_index("team")
+    NICK = {t: T.nickname.get(t, t) for t in T.index}
+    w, l = f["win"], f["lose"]
+    line1 = f"{NICK[w]} {f['score'][w]}, {NICK[l]} {f['score'][l]}"
+    deck = st.get("deck", "")
+    hook = st.get("post") or (deck.split(". ")[0].rstrip(".") + "." if deck else "")
+    if len(hook) > 170: hook = hook[:167].rsplit(" ", 1)[0] + "…"
+    tags = f"#FinePrintSports #NFL #{TAG.get(w, w)} #{TAG.get(l, l)}"
+    text = "\n\n".join(x for x in [line1, hook, "Today's Fine Print ⬇️", tags] if x)
+    alt = (f"The Fine Print NFL recap: {line1}, Week {int(g.week)}. Win-probability chart, key plays, rarity meter, "
+           f"position-by-position matchups, unit-by-unit stats, and the verdict. "
+           + (st.get("deck") or ""))
+    return {"text": text, "alt": alt[:1000]}
+
+
+def finals(days=4):
+    p = pd.read_csv(ROOT / "raw/pbp_2026.csv.gz", low_memory=False, usecols=["game_id", "desc", "game_date"])
+    done = p[p.desc.astype(str).str.contains("END GAME")].groupby("game_id").game_date.first()
+    cut = (dt.date.today() - dt.timedelta(days=days)).isoformat()
+    return sorted(done[done >= cut].index)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--game"); ap.add_argument("--force", action="store_true"); ap.add_argument("--no-download", action="store_true")
+    ap.add_argument("--days", type=int, default=4)
+    a = ap.parse_args()
+    subprocess.run([sys.executable, str(ROOT / "refresh.py")] + (["--no-download"] if a.no_download else []), check=True)
+    games = pd.read_csv(ROOT / "raw/games.csv").set_index("game_id")
+    todo = [a.game] if a.game else finals(a.days)
+    made = []
+    for gid in todo:
+        day = games.loc[gid, "gameday"]
+        cap_f = OUT / day / f"{gid}.json"
+        if cap_f.exists() and not a.force:
+            continue
+        r = subprocess.run([sys.executable, str(ROOT / "recap.py"), gid], cwd=ROOT, capture_output=True, text=True)
+        print(r.stdout.strip().splitlines()[-1] if r.stdout.strip() else r.stderr[-800:])
+        if r.returncode:
+            continue
+        c = caption(gid)
+        c.update({"game_id": gid, "status": "draft", "png": f"NFL Recap {games.loc[gid, 'away_team']} at {games.loc[gid, 'home_team']}.png"})
+        cap_f.write_text(json.dumps(c, indent=1, ensure_ascii=False) + "\n")
+        made.append(str(cap_f.relative_to(ROOT.parent)))
+    print("drafted:", *made, sep="\n  ") if made else print("no new finals")
+
+
+if __name__ == "__main__":
+    main()

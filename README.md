@@ -1,4 +1,13 @@
-# NHL 3-2-1
+# The Fine Print
+*The story behind the score.* Sports graphics for @FinePrintSports (X) and @fineprintsports.bsky.social.
+
+| Desk | Status | Start here |
+|---|---|---|
+| NHL | live, auto-posts | `RUNBOOK.md` |
+| NFL | draft-and-approve | `nfl/RUNBOOK.md` |
+| NBA, MLB, MLS | planned | `.claude/agents/` |
+
+## NHL 3-2-1
 
 Daily NHL graphics and a validated season database, built around one question:
 **what if regulation wins were worth 3 points?** (3 = regulation win, 2 = OT/SO win, 1 = OT/SO loss, 0 = regulation loss)

@@ -2,6 +2,8 @@
 #   Standings: when the morning run pushes a new standings graphic or caption file.
 #   Tonight preview: 4:30 PM ET (or ~10:30 AM ET when captions mark an early slate).
 #   Manual: Actions tab > "Post graphics" > Run workflow (pick kind, date, mode).
+#   NFL recaps are draft-and-approve: the NFL desk commits drafts to graphics/nfl/<date>/ and nothing
+#   posts until you run this workflow with kind = nfl (game blank = every draft that day; already-posted ones are skipped).
 # Nothing goes live until the repo variable POST_MODE is set to "live"; until then every run is a dry run.
 name: Post graphics
 
@@ -17,10 +19,13 @@ on:
       kind:
         description: "Which graphic"
         type: choice
-        options: [standings, tonight]
+        options: [standings, tonight, nfl]
         default: standings
       date:
         description: "Date (YYYY-MM-DD, ET). Blank = today"
+        required: false
+      game:
+        description: "NFL only: one game id (e.g. 2026_14_HOU_PIT). Blank = every draft that day"
         required: false
       mode:
         description: "auto = follow the POST_MODE setting; dry = sign in and show the post; live = actually post"
@@ -78,7 +83,7 @@ jobs:
           BSKY_APP_PASSWORD: ${{ secrets.BSKY_APP_PASSWORD }}
           CAN_SAVE_TOKEN: ${{ secrets.GH_PAT != '' && '1' || '0' }}
           NEW_REFRESH_FILE: ${{ runner.temp }}/x_refresh
-        run: python social/post.py --kind ${{ steps.plan.outputs.kind }} --date ${{ steps.plan.outputs.date }} --mode ${{ steps.plan.outputs.mode }}
+        run: python social/post.py --kind ${{ steps.plan.outputs.kind }} --date ${{ steps.plan.outputs.date }} --mode ${{ steps.plan.outputs.mode }} ${{ inputs.game && format('--game {0}', inputs.game) || '' }}
 
       - name: Save X's new refresh token
         if: always() && steps.plan.outputs.kind != 'skip'
@@ -97,7 +102,7 @@ jobs:
         if: steps.plan.outputs.mode == 'live' && steps.plan.outputs.kind != 'skip'
         run: |
           if [ -n "$(git status --porcelain graphics/posted)" ]; then
-            git config user.name "nhlnewspaper-bot"
+            git config user.name "fineprint-bot"
             git config user.email "actions@users.noreply.github.com"
             git add graphics/posted
             git commit -m "Posted ${{ steps.plan.outputs.kind }} ${{ steps.plan.outputs.date }}"

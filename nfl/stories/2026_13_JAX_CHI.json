@@ -1,0 +1,39 @@
+{
+ "kicker": "HOW DID CHICAGO SCORE 27 STRAIGHT?",
+ "deck": "Jacksonville led 9–0 with under a minute left in the first half. Then Rome Odunze caught a 49-yard touchdown, the Jaguars fumbled the kickoff, and Chicago’s defense took the ball away three more times. The Bears have won seven straight.",
+ "hero": [
+  [
+   "27–0",
+   "BEARS RUN TO FINISH IT",
+   "From 9–0 down with 0:46 left in the half",
+   "CHI"
+  ],
+  [
+   "4",
+   "BEARS TAKEAWAYS",
+   "3 Lawrence INTs and a kickoff fumble",
+   "CHI"
+  ],
+  [
+   "34%",
+   "BEARS’ LOW POINT",
+   "Win chance before Odunze’s TD",
+   "CHI"
+  ],
+  [
+   "7",
+   "STRAIGHT BEARS WINS",
+   "Chicago is 10–2",
+   "CHI"
+  ]
+ ],
+ "turning_title": "THE TAKEAWAYS",
+ "turning_caption": "<b>Two swings in 12 seconds:</b> down 9–0, Chicago went from 34% to 63% before halftime, with Odunze’s 49-yard TD (+15) and then a fumbled kickoff (+14). Phillips’s interception to open the second half added 15 more, and Chicago scored on the next play.",
+ "verdict": "Chicago’s defense won this game.",
+ "phase": {
+  "OFFENSE": "Chicago broke even (−0.00 EPA per play), but Jacksonville’s offense cratered at −0.33.",
+  "DEFENSE": "Four takeaways and a 27% run stuff rate, one of the best this season.",
+  "SPECIAL TEAMS": "Santos missed from 48. Chicago’s short fields came from takeaways, not returns."
+ },
+ "potg_line": "Picked off Lawrence on the first series of the second half, and Chicago scored on the next play."
+}

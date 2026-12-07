@@ -1,0 +1,38 @@
+{
+ "kicker": "WHY CAN’T BUFFALO BEAT NEW ENGLAND?",
+ "deck": "Sacked six times as an 8.5-point underdog, New England won anyway. Its tight ends gave it the biggest edge on the field, and the defense stopped Josh Allen twice at the 1-yard line to sweep the 10–2 Bills.",
+ "hero": [
+  [
+   "3rd",
+   "BIGGEST UPSET OF 2026",
+   "NE had a 22% pregame chance",
+   "NE"
+  ],
+  [
+   "0–2",
+   "BILLS VS. PATRIOTS",
+   "10–0 against everyone else",
+   "BUF"
+  ],
+  [
+   "41%",
+   "SWING ON ONE SNAP",
+   "The 4th-&amp;-goal stop",
+   "NE"
+  ],
+  [
+   "+16",
+   "TIGHT-END EDGE",
+   "Biggest gap at any position",
+   "NE"
+  ]
+ ],
+ "turning_caption": "<b>The play nobody will remember:</b> right after the stand, DeVito hit Hollins for 13 yards off his own goal line. Win chance went from 69% to 93% (+24 points). Stevenson’s 52-yard run added just 7 more, so the short catch counted about three times as much. Why: the first down meant no punt from the end zone, and Buffalo had to burn a timeout.",
+ "verdict": "New England won all three units, none by much.",
+ "phase": {
+  "OFFENSE": "NE averaged +0.10 EPA per play to Buffalo’s +0.04, led by its tight ends (+10.8).",
+  "DEFENSE": "Buffalo had 6 sacks, but NE had the pick, two fourth-down stops and the goal-line stand.",
+  "SPECIAL TEAMS": "Borregales went 4 for 4 (+1.7 vs. expected), and NE drives started 4 yards farther upfield."
+ },
+ "turning_title": "THE STAND"
+}

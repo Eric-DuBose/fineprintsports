@@ -25,7 +25,7 @@ Settings → Secrets and variables → Actions → **Secrets** → New repositor
 | `X_CLIENT_SECRET` | Same page → Client Secret |
 | `X_REFRESH_TOKEN` | Run `python3 social/x_auth.py` once on your own computer (below) |
 | `GH_PAT` | A GitHub fine-grained token that can update this repo's secrets (below) |
-| `BSKY_HANDLE` | Your Bluesky handle, e.g. `nhlnewspaper.bsky.social` |
+| `BSKY_HANDLE` | Your Bluesky handle, e.g. `fineprintsports.bsky.social` |
 | `BSKY_APP_PASSWORD` | Bluesky → Settings → Privacy and security → App passwords → Add |
 
 A platform whose secrets are missing is simply skipped.
@@ -35,7 +35,7 @@ X portal settings: **Read and write**; type **Web app, automated app or bot**; C
 `http://127.0.0.1:8080/callback`. Then on your computer:
 
 ```
-git clone https://github.com/Eric-DuBose/nhlnewspaper && cd nhlnewspaper
+git clone https://github.com/Eric-DuBose/fineprintsports && cd fineprintsports
 python3 social/x_auth.py
 ```
 
@@ -45,5 +45,5 @@ is for). If X posting ever says the token is invalid, run `x_auth.py` again.
 
 ### GH_PAT (lets the workflow save X's rotating token)
 GitHub → Settings → Developer settings → Personal access tokens → **Fine-grained tokens** → Generate new token.
-Repository access: **Only select repositories** → `nhlnewspaper`. Permissions → Repository → **Secrets: Read and
+Repository access: **Only select repositories** → `fineprintsports`. Permissions → Repository → **Secrets: Read and
 write**. Expiration: up to 1 year (set a reminder to renew). Save it as the `GH_PAT` secret.

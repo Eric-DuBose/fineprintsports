@@ -17,7 +17,7 @@ import urllib.parse, urllib.request, webbrowser
 
 REDIRECT = "http://127.0.0.1:8080/callback"
 SCOPES = "tweet.read tweet.write users.read media.write offline.access"
-REPO = "Eric-DuBose/nhlnewspaper"
+REPO = "Eric-DuBose/fineprintsports"
 
 
 def main():

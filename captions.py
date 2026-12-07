@@ -10,7 +10,8 @@ import datetime as dt, json, pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).parent
 LIMIT = 280
-TAGS = "#NHLNewsPaper #NHL"
+BRAND_TAG = "#FinePrintSports"
+TAGS = f"{BRAND_TAG} #NHL"
 # official team hashtags (2025-26 list; update if a team changes its tag)
 TEAM_TAGS = {
     "Anaheim": "#FlyTogether", "Boston": "#NHLBruins", "Buffalo": "#Sabrehood", "Calgary": "#Flames",
@@ -30,7 +31,7 @@ def xlen(text):
 
 
 def check(day):
-    """Every caption: fits 280 on X, has #NHLNewsPaper #NHL, and tags every team it names (and no others)."""
+    """Every caption: fits 280 on X, has #FinePrintSports #NHL, and tags every team it names (and no others)."""
     import re
     caps = json.load(open(ROOT / f"graphics/captions/{day}.json"))
     ok = True
@@ -38,10 +39,10 @@ def check(day):
         if k not in caps:
             continue
         t = caps[k]["text"]
-        body = t.split("#NHLNewsPaper")[0]
+        body = t.split(BRAND_TAG)[0]
         named = {n for n in TEAM_TAGS if re.search(rf"\b{re.escape(n)}\b", body)}
         have = set(re.findall(r"#\w+", t))
-        want = {TEAM_TAGS[n] for n in named} | {"#NHLNewsPaper", "#NHL"}
+        want = {TEAM_TAGS[n] for n in named} | {BRAND_TAG, "#NHL"}
         probs = []
         if xlen(t) > LIMIT:
             probs.append(f"{xlen(t)} chars")

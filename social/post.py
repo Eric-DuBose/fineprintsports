@@ -53,6 +53,29 @@ def x_token():
     return tok["access_token"], None
 
 
+def x_upload(h, png):
+    """Upload the image. X's upload endpoint has thrown intermittent 500s, so: two tries as multipart,
+    then two as the base64 JSON body (both formats are in X's docs). Never post without the image."""
+    import time
+    raw = png.read_bytes()
+    tries = [("multipart", lambda: requests.post(f"{X_API}/media/upload", headers=h, timeout=120,
+                                                 files={"media": (png.name, raw, "image/png")},
+                                                 data={"media_category": "tweet_image"}))] * 2 + \
+            [("json", lambda: requests.post(f"{X_API}/media/upload", headers=h, timeout=120,
+                                            json={"media": base64.b64encode(raw).decode(),
+                                                  "media_category": "tweet_image", "media_type": "image/png"}))] * 2
+    last = None
+    for i, (kind, call) in enumerate(tries):
+        last = call()
+        if last.ok:
+            d = last.json()["data"]
+            log(f"[X] image uploaded ({kind}, try {i + 1}): id {d['id']}, {d.get('image', {})}")
+            return d["id"]
+        log(f"[X] upload {kind} try {i + 1} failed {last.status_code}: {last.text[:150]}")
+        time.sleep(5 * (i + 1))
+    last.raise_for_status()
+
+
 def x_post(png, text, alt, live):
     at, err = x_token()
     if err:
@@ -63,11 +86,7 @@ def x_post(png, text, alt, live):
     if not live:
         log(f"[X] DRY RUN, would post {png.name} with:\n{text}\n[alt] {alt[:200]}...")
         return None
-    up = requests.post(f"{X_API}/media/upload", headers=h, timeout=120,
-                       files={"media": (png.name, png.read_bytes(), "image/png")},
-                       data={"media_category": "tweet_image"})
-    up.raise_for_status()
-    mid = up.json()["data"]["id"]
+    mid = x_upload(h, png)
     meta = requests.post(f"{X_API}/media/metadata", headers=h, timeout=30,
                          json={"id": mid, "metadata": {"alt_text": {"text": alt[:1000]}}})
     if not meta.ok:  # alt text is nice to have; never block the post on it

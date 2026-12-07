@@ -1,0 +1,23 @@
+---
+import Base from "../layouts/Base.astro";
+import Card from "../components/Card.astro";
+import { graphics, groupByDate, fmtDate } from "../data/feed";
+const days = groupByDate(graphics);
+---
+<Base title="Archive" description="Every graphic The Fine Print has published, newest first." active="archive">
+  <div class="wrap">
+    <header class="hub-head" style="grid-template-columns:1fr">
+      <div>
+        <div class="kicker">Every graphic, every sport</div>
+        <h1>Archive</h1>
+        <p>{graphics.length} graphics since {fmtDate(graphics.at(-1)?.date ?? "", { month: "long", day: "numeric", year: "numeric" })}.</p>
+      </div>
+    </header>
+    {days.map(([date, list]) => (
+      <section class="day">
+        <h2>{fmtDate(date)} <span>{list.length}</span></h2>
+        <div class="grid">{list.map((g) => <Card g={g} />)}</div>
+      </section>
+    ))}
+  </div>
+</Base>

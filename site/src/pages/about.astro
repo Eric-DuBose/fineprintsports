@@ -1,0 +1,22 @@
+---
+import Base from "../layouts/Base.astro";
+import { SITE } from "../data/site";
+import { SPORTS } from "../data/sports";
+---
+<Base title="About" active="about">
+  <article class="prose wrap">
+    <div class="kicker">About</div>
+    <h1>{SITE.name}</h1>
+    <p class="dek">{SITE.tagline}.</p>
+    <div class="body">
+      <p>The Fine Print makes sports graphics that show what the box score leaves out: the standings as they would look under a different rule, what tonight's games mean for the race, and how a game was actually won.</p>
+      <h2>The desks</h2>
+      <ul>{SPORTS.map((s) => <li><strong>{s.name}</strong>: {s.status === "live" ? s.blurb : "coming soon."}</li>)}</ul>
+      <h2>How we work</h2>
+      <p>Every number comes from a real data source and is checked against the official record before a graphic is made. We use team names and scores, never league or team logos.</p>
+      <ul>{SITE.credits.map((c) => <li>{c.label}</li>)}</ul>
+      <h2>Contact</h2>
+      <p>Corrections, ideas and partnership questions: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. Or find us on <a href={SITE.x.url}>X</a> and <a href={SITE.bluesky.url}>Bluesky</a>.</p>
+    </div>
+  </article>
+</Base>

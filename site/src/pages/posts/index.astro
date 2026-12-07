@@ -1,0 +1,25 @@
+---
+import { PREVIEW } from "../../data/site";
+import Base from "../../layouts/Base.astro";
+import { getCollection } from "astro:content";
+import { sport } from "../../data/sports";
+const posts = (await getCollection("posts", (p) => PREVIEW.drafts || !p.data.draft)).sort((a, b) => +b.data.date - +a.data.date);
+---
+<Base title="Stories" description="Written pieces and videos from The Fine Print." active="posts">
+  <div class="wrap" style="max-width:820px">
+    <header class="hub-head" style="grid-template-columns:1fr">
+      <div><div class="kicker">Reading and watching</div><h1>Stories</h1>
+      <p>The longer version: explainers, weekly notes and video, when a graphic isn't enough.</p></div>
+    </header>
+    <div class="post-list">
+      {posts.length === 0 && <p style="font:400 19px/1.5 var(--serif)">The first stories are on the way.</p>}
+      {posts.map((p) => (
+        <a href={`/posts/${p.id}/`}>
+          <span class="kicker">{p.data.sport === "all" ? "The Fine Print" : sport(p.data.sport).name}{p.data.draft && " · Draft"}</span>
+          <h3>{p.data.title}</h3>
+          <p>{p.data.dek}</p>
+        </a>
+      ))}
+    </div>
+  </div>
+</Base>

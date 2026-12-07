@@ -1,0 +1,67 @@
+---
+import Base from "../../layouts/Base.astro";
+import Card from "../../components/Card.astro";
+import Share from "../../components/Share.astro";
+import Slot from "../../components/Slot.astro";
+import { graphics, fmtDate, type Graphic } from "../../data/feed";
+import { sport } from "../../data/sports";
+import { X_ICON, BSKY_ICON } from "../../components/Icons";
+
+export function getStaticPaths() {
+  return graphics.map((g) => ({ params: { id: g.id }, props: { g } }));
+}
+const { g } = Astro.props as { g: Graphic };
+const s = sport(g.sport);
+// Same sport and kind, newest first: "newer" and "older" neighbours.
+const series = graphics.filter((x) => x.sport === g.sport && x.kind === g.kind);
+const idx = series.findIndex((x) => x.id === g.id);
+const newer = idx > 0 ? series[idx - 1] : null;
+const older = idx < series.length - 1 ? series[idx + 1] : null;
+const sameDay = graphics.filter((x) => x.date === g.date && x.id !== g.id).slice(0, 4);
+---
+<Base title={`${g.title} · ${s.name}`} description={g.summary || g.alt} image={g.image.full} imageAlt={g.alt} active={g.sport} type="article">
+  <div class="wrap" style={`--accent:${s.accent}`}>
+    <article class="graphic-page">
+      <figure>
+        <img id="full" src={g.image.web} srcset={`${g.image.thumb} 560w, ${g.image.web} 1200w`} sizes="(max-width: 960px) 100vw, 680px"
+             alt={g.alt} width={g.image.width} height={g.image.height} fetchpriority="high" />
+      </figure>
+      <aside>
+        <div class="kicker"><a href={`/${s.slug}/`} style="text-decoration:none">{s.name}</a><span class="dot">·</span>{g.label}</div>
+        {g.status === "draft" && <p><span class="badge">Draft, not posted yet</span></p>}
+        {g.headline !== g.title && <div class="lead-title">{g.title}</div>}
+        <h1 class:list={[{ long: g.headline.length > 60 }]}>{g.headline}</h1>
+        <div class="summary">{g.body.split("\n\n").filter(Boolean).map((p) => <p>{p}</p>)}</div>
+        <div class="date">{fmtDate(g.date)}</div>
+        <Share g={g} />
+        {(g.links.x || g.links.bluesky) && (
+          <div class="posted-on">
+            Join the conversation:
+            {g.links.x && <> <a href={g.links.x}><Fragment set:html={X_ICON} /> on X</a></>}
+            {g.links.x && g.links.bluesky && " · "}
+            {g.links.bluesky && <a href={g.links.bluesky}><Fragment set:html={BSKY_ICON} /> on Bluesky</a>}
+          </div>
+        )}
+        <details class="alt"><summary>Describe this graphic</summary><p>{g.alt}</p></details>
+        <Slot size="rectangle" />
+      </aside>
+    </article>
+    <nav class="pager" aria-label={`More ${g.label.toLowerCase()}`}>
+      {newer ? <a href={`/g/${newer.id}/`}><small>← Newer</small>{newer.title}</a> : <span></span>}
+      {older ? <a href={`/g/${older.id}/`} style="text-align:right"><small>Older →</small>{older.title}</a> : <span></span>}
+    </nav>
+    {sameDay.length > 0 && (
+      <section class="section">
+        <div class="section-head"><h2>Also on {fmtDate(g.date, { month: "long", day: "numeric" })}</h2></div>
+        <div class="grid four">{sameDay.map((x) => <Card g={x} />)}</div>
+      </section>
+    )}
+  </div>
+  <div class="lightbox" id="lightbox" role="dialog" aria-label="Full-size graphic"><img src={g.image.full} alt={g.alt} loading="lazy" /></div>
+</Base>
+<script>
+  const lb = document.getElementById("lightbox")!;
+  document.getElementById("full")?.addEventListener("click", () => lb.classList.add("open"));
+  lb.addEventListener("click", () => lb.classList.remove("open"));
+  document.addEventListener("keydown", (e) => e.key === "Escape" && lb.classList.remove("open"));
+</script>

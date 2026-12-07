@@ -1,0 +1,31 @@
+---
+import { PREVIEW } from "../../data/site";
+import Base from "../../layouts/Base.astro";
+import Signup from "../../components/Signup.astro";
+import { getCollection, render, type CollectionEntry } from "astro:content";
+import { graphics, fmtDate } from "../../data/feed";
+import { sport } from "../../data/sports";
+
+export async function getStaticPaths() {
+  const posts = await getCollection("posts", (p) => PREVIEW.drafts || !p.data.draft);
+  return posts.map((p) => ({ params: { slug: p.id }, props: { p } }));
+}
+const { p } = Astro.props as { p: CollectionEntry<"posts"> };
+const { Content } = await render(p);
+const g = p.data.graphic ? graphics.find((x) => x.id === p.data.graphic) : undefined;
+const iso = p.data.date.toISOString().slice(0, 10);
+// YouTube watch/short links -> embeddable URL.
+const embed = p.data.video?.replace(/youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/shorts\//, "youtube-nocookie.com/embed/");
+---
+<Base title={p.data.title} description={p.data.dek} image={g?.image.full} type="article" active="posts">
+  <article class="prose wrap">
+    <div class="kicker">{p.data.sport === "all" ? "The Fine Print" : sport(p.data.sport).name}{p.data.draft && " · Draft"}</div>
+    <h1>{p.data.title}</h1>
+    <p class="dek">{p.data.dek}</p>
+    <div class="byline">By {p.data.author} · <time datetime={iso}>{fmtDate(iso)}</time></div>
+    {embed && <iframe class="video" src={embed} title={p.data.title} loading="lazy" allowfullscreen></iframe>}
+    {g && <a href={`/g/${g.id}/`}><img src={g.image.web} alt={g.alt} width={g.image.width} height={g.image.height} /></a>}
+    <div class="body"><Content /></div>
+  </article>
+  <Signup />
+</Base>

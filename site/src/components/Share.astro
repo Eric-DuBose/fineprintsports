@@ -1,0 +1,26 @@
+---
+import type { Graphic } from "../data/feed";
+import { X_ICON, BSKY_ICON, LINK_ICON, DOWNLOAD_ICON } from "./Icons";
+import { SITE } from "../data/site";
+interface Props { g: Graphic }
+const { g } = Astro.props;
+const url = new URL(`/g/${g.id}/`, Astro.site).toString();
+const text = `${g.title} · ${SITE.name}`;
+const xShare = `https://x.com/intent/post?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}&via=FinePrintSports`;
+const bskyShare = `https://bsky.app/intent/compose?text=${encodeURIComponent(`${text} ${url}`)}`;
+---
+<div class="actions">
+  <a class="btn primary" href={xShare} target="_blank" rel="noopener"><Fragment set:html={X_ICON} /> Share on X</a>
+  <a class="btn" href={bskyShare} target="_blank" rel="noopener"><Fragment set:html={BSKY_ICON} /> Bluesky</a>
+  <button class="btn" type="button" data-copy={url}><Fragment set:html={LINK_ICON} /> <span>Copy link</span></button>
+  <a class="btn" href={g.image.full} download><Fragment set:html={DOWNLOAD_ICON} /> Full size</a>
+</div>
+<script>
+  for (const b of document.querySelectorAll<HTMLButtonElement>("[data-copy]")) {
+    b.addEventListener("click", async () => {
+      await navigator.clipboard.writeText(b.dataset.copy!);
+      const s = b.querySelector("span");
+      if (s) { s.textContent = "Copied"; setTimeout(() => (s.textContent = "Copy link"), 1600); }
+    });
+  }
+</script>

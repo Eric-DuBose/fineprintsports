@@ -1,0 +1,8 @@
+---
+// Ad or sponsor space with a fixed size, so nothing on the page jumps when an ad loads.
+// Renders nothing until ads are switched on in src/data/site.ts (or PREVIEW_SLOTS=1 for a local look).
+import { SITE } from "../data/site";
+interface Props { size?: "leaderboard" | "rectangle"; label?: string }
+const { size = "leaderboard", label = "Sponsor space" } = Astro.props;
+---
+{SITE.ads.enabled ? <div class={`slot ${size}`} data-ad-slot={size}></div> : SITE.ads.preview ? <div class={`slot ${size}`} aria-hidden="true">{label} (off until approved)</div> : null}

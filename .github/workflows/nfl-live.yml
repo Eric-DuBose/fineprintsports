@@ -71,7 +71,11 @@ jobs:
         if: steps.c.outputs.ids != ''
         run: |
           Rscript -e 'for (p in c("nflfastR", "data.table")) if (!requireNamespace(p, quietly = TRUE)) install.packages(p)'
-          Rscript nfl/build_pbp.R ${{ steps.c.outputs.ids }}
+          Rscript nfl/build_pbp.R ${{ steps.c.outputs.ids }} 2>&1 | tee build.log
+          echo "::notice title=pbp build::$(grep -E 'built|not' build.log | tr '\n' ' ' | cut -c1-900)"
+          if [ ! -s nfl/raw/live_pbp.csv ] && [ "${{ github.event_name }}" = pull_request ]; then
+            echo "::error title=pbp build::nothing built: $(tail -c 900 build.log | tr '\n' ' ')"; exit 1
+          fi
 
       - name: Fonts (Lora, Inter) and browser
         if: steps.c.outputs.ids != ''
@@ -92,7 +96,11 @@ jobs:
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |
-          python nfl/live.py publish
+          python nfl/live.py publish 2>&1 | tee publish.log
+          echo "::notice title=publish::$(grep -E 'ready|HELD|wrote|overlap|no Claude|failed|retrying' publish.log | tr '\n' ' ' | cut -c1-900)"
+          if [ "${{ github.event_name }}" = pull_request ] && ! grep -q "^  2026_13_HOU_PIT" publish.log; then
+            echo "::error title=publish::check game not ready: $(tail -c 900 publish.log | tr '\n' ' ')"; exit 1
+          fi
           git checkout -- nfl/data
 
       - uses: actions/upload-artifact@v4

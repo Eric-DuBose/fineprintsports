@@ -43,3 +43,11 @@ Then tell him: **approve = GitHub → Actions → "Post graphics" → Run workfl
 Claude can't run workflows from its sandbox, so a release is a file: merging a PR that adds
 `graphics/nfl/release/<game_id>.json` containing `{"date": "<gameday>"}` posts that one game to X and Bluesky.
 Add one file per PR, 15 to 20 minutes apart, then check `graphics/posted/nfl-<game_id>.json` for the post links.
+
+## 6. Fully automatic from Week 14
+`.github/workflows/nfl-live.yml` runs every 10 minutes in game windows: it finds games that kicked off 2h40m+ ago
+with no recap, builds their play-by-play from the NFL feed (`nfl/build_pbp.R`, nflfastR), drafts the recap, has
+Claude write the copy (`nfl/write_story.py`, secret `ANTHROPIC_API_KEY`; without it the automatic copy is used),
+checks it (`nfl/live.py`), commits it, and posts the oldest unposted one per run. A recap that fails a check gets
+status `held: <why>` in its caption file and is not posted; fix it and set status to `auto` to release it.
+Weeks before `AUTO_FROM_WEEK` in `nfl/live.py` are never auto-posted.

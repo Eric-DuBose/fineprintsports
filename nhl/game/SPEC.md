@@ -1,4 +1,4 @@
-# NHL game content: The Fine Print version (proposal v0.3)
+# NHL game content: The Fine Print version (proposal v0.4)
 
 Status: **proposal, nothing built or scheduled yet.** Research is in [RESEARCH.md](RESEARCH.md); a layout mock with
 sample numbers is in [mock/](mock/). Brand rules from DESIGN.md apply to everything here (masthead with the rink lens
@@ -45,11 +45,12 @@ Mirror of the NFL recap so the brand reads as one product. See the mock.
 - **How it swung:** one row per goal (time, scorer, score), a bar showing who was favored after it and by how much,
   and the swing in win chance. Replaced the line chart (v0.2): easier to read at a glance.
 - **Deserve-to-Win meter** with a neutral one-line verdict ("On these shots, Carolina wins about 7 times in 10").
-- **The shots said:** cumulative xG by team, solid = all situations, dashed = 5v5, power plays shaded; under it a
-  5v5 / power play / shorthanded xG split.
-- **Where they came from:** half-rink shot map per team, circle size = xG, filled = goal; under each, volume
-  (shots, xG per shot) and quality from the slot. Goalies (saves, GSAx, percentile) sit directly below the rinks.
-- **Modeled three stars:** top 3 by Game Score (not the arena's picks), with what drove each.
+- **The shots said:** cumulative xG by team, solid = all situations, dashed = 5v5, power plays shaded (in the color
+  of the team with the extra skater); under it xG by period (1st, 2nd, 3rd, OT, total), period leader underlined.
+- **Where they came from:** offensive-zone heat map per team (blurred xG density), split into five zones (inner slot,
+  high slot, left and right circles, point). Each zone is shaded by its share of the team's xG and labeled with total
+  xG, shots and xG per shot, so volume and quality read together. Under each: shots, xG per shot, xG from the slot. Goalies (saves, GSAx, percentile) sit directly below the rinks.
+- **Fine Print Three Stars:** top 3 by Game Score, with what drove each.
 - **The fine print** band sits right under the score as the hook (v0.3): one or two sentences on what the box score hides.
 - **How it swung** also lists non-goal moments that move win chance 4+ points: penalties (especially majors and late
   calls), disallowed goals, penalty shots. Max 3 non-goal rows so goals stay the spine. Fights move the model's win
@@ -119,3 +120,4 @@ leads directly to a deciding goal.
 ## Change log
 - v0.2 (Dec 7, Eric's notes): neutral "Score vs. the Shots" name, goal-by-goal swing chart, all-situations vs 5v5 xG, goalies under the shot maps, "Modeled three stars" by Game Score.
 - v0.3 (Dec 7): The fine print moved to the top as the hook; faceoff panel; penalties and other big moments in the swing chart; data-source table and trust plan.
+- v0.4 (Dec 7): Fine Print Three Stars; xG by period; zone heat map replaces the circle shot map.

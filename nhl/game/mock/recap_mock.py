@@ -165,22 +165,68 @@ def xg_svg(w=520, h=350):
     return f'<svg width="{w}" height="{h}" viewBox="0 0 {w} {h}">{pp}{yax}{grid}{out}</svg>'
 
 
-def rink_svg(sh, team, c, w=260, h=262):
-    """Half rink, net at top. Dot area ~ xG, filled = goal."""
-    cx, ny, sc = w / 2, 26, 5.2
-    s = (f'<rect x="4" y="4" width="{w-8}" height="{h-8}" rx="46" fill="#FBF8F2" stroke="#1A1612" stroke-width="2.5"/>'
-         f'<line x1="4" x2="{w-4}" y1="{ny}" y2="{ny}" stroke="#B4361B" stroke-width="1.5"/>'
-         f'<path d="M{cx-18},{ny} A18 18 0 0 0 {cx+18},{ny}" fill="#9CC3F5" fill-opacity=".45" stroke="#B4361B" stroke-width="1.2"/>'
-         f'<line x1="4" x2="{w-4}" y1="{ny+64*4.3*.6}" y2="{ny+64*4.3*.6}" stroke="#7FA6D9" stroke-width="3"/>'
-         + "".join(f'<circle cx="{cx+dx}" cy="{ny+20*sc*.6+14}" r="34" fill="none" stroke="#B4361B" stroke-opacity=".55"/>' for dx in (-68, 68)))
-    goal_idx = {min(range(len(sh)), key=lambda i: abs(sh[i][0] - g)) for g in GOAL_SHOT[team]}
-    for i, (t, d, ang, xg) in enumerate(sh):
-        x = cx + d * math.sin(math.radians(ang)) * sc * .8
-        y = ny + d * math.cos(math.radians(ang)) * sc * .55 + 4
-        if not (8 < x < w - 8 and ny < y < h - 8): continue
-        r = 3 + 26 * math.sqrt(xg / math.pi)
-        g = i in goal_idx
-        s += f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r:.1f}" fill="{c if g else "none"}" fill-opacity="{.95 if g else 0}" stroke="{c}" stroke-width="1.8"/>'
+ZONES = [  # (name, label anchor ft (x, y), test(x_ft, y_ft)) — y = feet out from the goal line, x = feet from center
+    ("Inner slot", (0, 13), lambda x, y: y < 20 and abs(x) < 9 + y * 0.1),
+    ("High slot", (0, 29), lambda x, y: 20 <= y < 38 and abs(x) < 14),
+    ("Left circle", (-27, 17), lambda x, y: y < 38 and x < 0),
+    ("Right circle", (27, 17), lambda x, y: y < 38 and x >= 0),
+    ("Point", (0, 52), lambda x, y: True),
+]
+
+
+def zone_of(x, y):
+    return next(n for n, _, f in ZONES if f(x, y))
+
+
+def rink_svg(sh, team, c, w=276, h=240):
+    """Offensive half: blurred xG heat, five zones shaded by xG per shot, each labeled with total xG and shots."""
+    k, cx, gy = 3.2, w / 2, 22                    # 3 px per foot, goal line at y=22
+    P = lambda x, y: (cx + x * k, gy + y * k)
+    pts = [(d * math.sin(math.radians(a)), d * math.cos(math.radians(a)), xg) for t, d, a, xg in sh]
+    pts = [(max(-41, min(41, x)), max(0, min(62, y)), xg) for x, y, xg in pts]
+    agg = {n: [0, 0.0] for n, *_ in ZONES}
+    for x, y, xg in pts:
+        z = agg[zone_of(x, y)]; z[0] += 1; z[1] += xg
+    tot = sum(v[1] for v in agg.values()) or 1
+    fid, cid = f"blur{team}", f"clip{team}"
+    shapes = {
+        "Inner slot": f"M{P(-9,0)[0]},{P(-9,0)[1]} L{P(9,0)[0]},{P(9,0)[1]} L{P(11,20)[0]},{P(11,20)[1]} L{P(-11,20)[0]},{P(-11,20)[1]} Z",
+        "High slot": f"M{P(-11,20)[0]},{P(-11,20)[1]} L{P(11,20)[0]},{P(11,20)[1]} L{P(14,38)[0]},{P(14,38)[1]} L{P(-14,38)[0]},{P(-14,38)[1]} Z",
+        "Left circle": f"M{P(-42.5,0)[0]},{P(-42.5,0)[1]} L{P(-9,0)[0]},{P(-9,0)[1]} L{P(-11,20)[0]},{P(-11,20)[1]} L{P(-14,38)[0]},{P(-14,38)[1]} L{P(-42.5,38)[0]},{P(-42.5,38)[1]} Z",
+        "Right circle": f"M{P(42.5,0)[0]},{P(42.5,0)[1]} L{P(9,0)[0]},{P(9,0)[1]} L{P(11,20)[0]},{P(11,20)[1]} L{P(14,38)[0]},{P(14,38)[1]} L{P(42.5,38)[0]},{P(42.5,38)[1]} Z",
+        "Point": f"M{P(-42.5,38)[0]},{P(-42.5,38)[1]} L{P(42.5,38)[0]},{P(42.5,38)[1]} L{P(42.5,64)[0]},{P(42.5,64)[1]} L{P(-42.5,64)[0]},{P(-42.5,64)[1]} Z",
+    }
+    s = (f'<defs><filter id="{fid}" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="9"/></filter>'
+         f'<clipPath id="{cid}"><rect x="2" y="2" width="{w-4}" height="{h-4}" rx="40"/></clipPath></defs>'
+         f'<rect x="2" y="2" width="{w-4}" height="{h-4}" rx="40" fill="#FBF8F2"/>')
+    # zone fill: share of the team's xG from that zone
+    s += f'<g clip-path="url(#{cid})">'
+    for n, poly in shapes.items():
+        share = agg[n][1] / tot
+        s += f'<path d="{poly}" fill="{c}" fill-opacity="{0.06 + share * 0.55:.2f}"/>'
+    # heat: blurred dots weighted by xG
+    s += f'<g filter="url(#{fid})">' + "".join(
+        f'<circle cx="{P(x, y)[0]:.1f}" cy="{P(x, y)[1]:.1f}" r="{6 + 40 * xg:.1f}" fill="{c}" fill-opacity="{min(.9, .25 + xg * 2.2):.2f}"/>' for x, y, xg in pts) + '</g>'
+    for n, poly in shapes.items():
+        s += f'<path d="{poly}" fill="none" stroke="#1A1612" stroke-width="1.1" stroke-dasharray="4 3" stroke-opacity=".55"/>'
+    s += (f'<line x1="2" x2="{w-2}" y1="{gy}" y2="{gy}" stroke="#B4361B" stroke-width="1.5"/>'
+          f'<path d="M{cx-18},{gy} A18 18 0 0 0 {cx+18},{gy}" fill="#9CC3F5" fill-opacity=".5" stroke="#B4361B" stroke-width="1.2"/>'
+          f'<rect x="{cx-9}" y="{gy-8}" width="18" height="8" fill="none" stroke="#1A1612" stroke-width="1.5"/>'
+          f'<line x1="2" x2="{w-2}" y1="{P(0,64)[1]}" y2="{P(0,64)[1]}" stroke="#7FA6D9" stroke-width="3"/></g>')
+    s += f'<rect x="2" y="2" width="{w-4}" height="{h-4}" rx="40" fill="none" stroke="#1A1612" stroke-width="2.5"/>'
+    # labels: total xG big, shots and per-shot small
+    top_zone = max(agg, key=lambda n: agg[n][1])
+    for n, (lx, ly), _ in ZONES:
+        cnt, xg = agg[n]
+        if not cnt: continue
+        X, Y = P(lx, ly)
+        big = 19 if n == top_zone else 15
+        s += (f'<text x="{X}" y="{Y}" text-anchor="middle" font-family="Lora,serif" font-weight="700" font-size="{big}" fill="#1A1612" '
+              f'paint-order="stroke" stroke="#FBF8F2" stroke-width="4">{xg:.2f}</text>'
+              f'<text x="{X}" y="{Y+13}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1A1612" '
+              f'paint-order="stroke" stroke="#FBF8F2" stroke-width="3">{cnt} shot{"s" if cnt != 1 else ""}</text>'
+              f'<text x="{X}" y="{Y+25}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1A1612" '
+              f'paint-order="stroke" stroke="#FBF8F2" stroke-width="3">{xg/cnt:.2f} per shot</text>')
     return f'<svg width="{w}" height="{h}" viewBox="0 0 {w} {h}">{s}</svg>'
 
 
@@ -226,7 +272,7 @@ h1 .v{font-style:italic;color:var(--mute);font-weight:400;font-size:36px}
 .kv{display:grid;grid-template-columns:1fr auto auto;gap:4px 14px;font-size:14px;margin-top:10px;font-weight:600}
 .kv .h{font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--mute)}
 .kv b{font-weight:800;text-align:right}
-.rinks{display:flex;gap:12px}.rinks .cap{font-size:12.5px;font-weight:800;letter-spacing:.1em;text-align:center;margin:0 0 3px}
+.rinks{display:flex;gap:14px}.rinks .cap{font-size:12.5px;font-weight:800;letter-spacing:.1em;text-align:center;margin:0 0 3px}
 .star{display:grid;grid-template-columns:30px 1fr auto;align-items:center;gap:3px 10px;padding:13px 0;border-bottom:1px solid #1A161230}
 .star .n{font-family:Lora,serif;font-size:26px;font-weight:700;color:var(--red)}
 .star .cn{font-size:20px;font-weight:700}.star .gs{font-family:Lora,serif;font-size:26px;font-weight:700}
@@ -245,8 +291,8 @@ h1 .v{font-style:italic;color:var(--mute);font-weight:400;font-size:36px}
 .sw-p{position:absolute;top:-1px;font-size:13.5px;font-weight:800}
 .sw-d{font-size:13px;font-weight:800;text-align:right}.sw-d em{font-style:normal}
 .zone{font-size:13px;font-weight:600;line-height:1.45;margin-top:4px;text-align:left;padding:0 4px}.zone b{font-weight:800}
-.ssplit{display:grid;grid-template-columns:auto 1fr 1fr 1fr;gap:2px 14px;font-size:13.5px;font-weight:600;margin-top:4px}
-.ssplit .h{font-size:11px;font-weight:800;letter-spacing:.12em;color:#3B342C}.ssplit b{font-weight:800}
+.ssplit{display:grid;grid-template-columns:auto 1fr 1fr 1fr 1fr 1fr;gap:2px 14px;font-size:13.5px;font-weight:600;margin-top:4px}
+.ssplit .h{font-size:11px;font-weight:800;letter-spacing:.12em;color:#3B342C}.ssplit b{font-weight:800}.ssplit .lead{font-weight:800;text-decoration:underline;text-underline-offset:3px}
 .fpband{background:#1A1612;color:#F4EFE6;padding:11px 16px;margin:10px 0 0;display:flex;gap:16px;align-items:baseline}
 .fpband h3{font-size:12px;letter-spacing:.2em;font-weight:800;color:#F2B8A8;white-space:nowrap}.fpband p{font-family:Lora,serif;font-size:18.5px;line-height:1.35}
 .calls{margin-top:10px}
@@ -279,10 +325,10 @@ def faceoffs():
 
 
 def zone_line(sh, team):
-    slot = sum(x for t, d, a, x in sh if d < 25 and abs(a) < 35)
     n = len(sh); tot = sum(x for *_, x in sh)
+    slot = sum(x for t, d, a, x in sh if zone_of(d * math.sin(math.radians(a)), d * math.cos(math.radians(a))) in ("Inner slot", "High slot"))
     return (f'<b>{n}</b> shots · <b>{tot/n:.3f}</b> xG per shot<br>'
-            f'From the slot: <b>{slot:.2f}</b> xG ({slot/tot*100:.0f}%)')
+            f'From the slot: <b>{slot:.2f}</b> xG (<b>{slot/tot*100:.0f}%</b>)')
 
 
 def page():
@@ -292,9 +338,15 @@ def page():
     stars_html = "".join(f'<div class="star"><span class="n">{n}</span><span class="cn" style="color:{build.team_ink(t)}">{nm}</span>'
                          f'<span class="gs">{gs}</span><span class="why">{why}</span></div>' for n, nm, t, gs, why in stars)
     sa, shh = split(SA, A), split(SH, H)
-    ssplit = (f'<div class="ssplit"><span class="h"></span><span class="h">5V5</span><span class="h">POWER PLAY</span><span class="h">SHORTHANDED</span>'
-              f'<span style="color:{AC}"><b>CAR</b></span><span>{sa["5v5"]:.2f}</span><span>{sa["PP"]:.2f}</span><span>{sa["PK"]:.2f}</span>'
-              f'<span style="color:{HC}"><b>TBL</b></span><span>{shh["5v5"]:.2f}</span><span>{shh["PP"]:.2f}</span><span>{shh["PK"]:.2f}</span></div>')
+    def per(sh):
+        b = [0.0] * 4
+        for t, *_, x in sh: b[min(3, int(t // 20))] += x
+        return b
+    pa, ph_ = per(SA), per(SH)
+    cell = lambda v, o: f'<span class="{"lead" if v > o else ""}">{v:.2f}</span>'
+    ssplit = (f'<div class="ssplit"><span class="h">XG BY PERIOD</span><span class="h">1ST</span><span class="h">2ND</span><span class="h">3RD</span><span class="h">OT</span><span class="h">TOTAL</span>'
+              f'<span style="color:{AC}"><b>CAR</b></span>' + "".join(cell(v, o) for v, o in zip(pa, ph_)) + f'<b>{XGA:.2f}</b>'
+              f'<span style="color:{HC}"><b>TBL</b></span>' + "".join(cell(v, o) for v, o in zip(ph_, pa)) + f'<b>{XGH:.2f}</b></div>')
     return f"""<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body><div class="page">
   {build._mh("hockey", size=40, word=24)}
   <header class="top">
@@ -326,11 +378,11 @@ def page():
   </div>
   <div class="row">
     <div style="flex:0 0 520px">
-      <div class="panel"><div class="ph"><h2>THE SHOTS SAID</h2><em>Expected goals · solid = all situations · dashed = 5v5</em></div>{xg_svg()}{ssplit}</div>
-      <div class="panel" style="margin-top:14px"><div class="ph"><h2>MODELED THREE STARS</h2><em>By Game Score, not the arena's picks</em></div>{stars_html}</div>
+      <div class="panel"><div class="ph"><h2>THE SHOTS SAID</h2><em>Cumulative xG · dashed = 5v5 · shaded = power plays</em></div>{xg_svg()}{ssplit}</div>
+      <div class="panel" style="margin-top:14px"><div class="ph"><h2>FINE PRINT THREE STARS</h2></div>{stars_html}</div>
     </div>
     <div style="flex:1">
-      <div class="panel"><div class="ph"><h2>WHERE THEY CAME FROM</h2><em>Circle size = xG · filled = goal</em></div>
+      <div class="panel"><div class="ph"><h2>WHERE THEY CAME FROM</h2><em>Heat = xG · each zone: total xG, shots, xG per shot</em></div>
         <div class="rinks"><div><div class="cap" style="color:{AC}">CAROLINA</div>{rink_svg(SA, A, AC)}<div class="zone">{zone_line(SA, A)}</div></div>
         <div><div class="cap" style="color:{HC}">TAMPA BAY</div>{rink_svg(SH, H, HC)}<div class="zone">{zone_line(SH, H)}</div></div></div></div>
       <div class="panel" style="margin-top:14px"><div class="ph"><h2>IN GOAL</h2><em>Percentile vs. all starts this season</em></div>

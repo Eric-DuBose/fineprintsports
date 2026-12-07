@@ -165,6 +165,58 @@ def dots(t):
             out.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r_}" fill="{c if z.made else PAPER}" stroke="{c}" stroke-width="1.6"/>')
     rows = (len(s_) - 1) // per + 1
     return f'<svg width="{per*gap+2:.0f}" height="{rows*gap+2:.0f}">{"".join(out)}</svg>'
+# shot sequence: every try in order, quarter by quarter (circle = 2, square = 3, small diamond = free throw; filled = made)
+SEQ = M.plays(); SEQ = SEQ[(SEQ.game_id == GID) & ((SEQ.shooting == True) & (SEQ.pts_att >= 1))].copy()
+SEQ["kind"] = np.where(SEQ.pts_att == 3, 3, np.where(SEQ.pts_att == 2, 2, 1)); SEQ["made"] = SEQ.scoring.astype(bool)
+def cold(t):
+    """Longest run of straight missed field goals (free throws don't break or extend it)."""
+    best, cur, start, out = 0, 0, None, None
+    for r in SEQ[(SEQ.team == t) & (SEQ.kind > 1)].itertuples():
+        if r.made: cur = 0; continue
+        if cur == 0: start = r
+        cur += 1
+        if cur > best: best, out = cur, (start, r)
+    return best, out
+COLD = {t: cold(t) for t in (H, A)}
+def sequence():
+    STEP, R = 11.2, 4.3; LBL, SCW = 34, 52; W5 = 552
+    nper = int(P.period.max()); rows = []
+    qs = [(q, ("Q%d" % q) if q <= 4 else ("OT" if nper == 5 else f"OT{q-4}")) for q in range(1, nper + 1)]
+    lines = {H: g.home_lines.split("|"), A: g.away_lines.split("|")}
+    y = 4; out = []
+    cold_ids = {t: set() for t in (H, A)}
+    for t in (H, A):
+        n, se = COLD[t]
+        if se:
+            ix = SEQ[(SEQ.team == t) & (SEQ.kind > 1)].index
+            a_, b_ = list(ix).index(se[0].Index), list(ix).index(se[1].Index)
+            cold_ids[t] = set(ix[a_:b_ + 1])
+    for q, lab in qs:
+        out.append(f'<text x="0" y="{y+17}" class="ql2">{lab}</text>')
+        for t in (WIN, LOSE):
+            c = COL[t]; x = LBL
+            for r in SEQ[(SEQ.team == t) & (SEQ.period == q)].itertuples():
+                f = c if r.made else PAPER
+                if r.Index in cold_ids[t]:
+                    out.append(f'<line x1="{x-5.5:.1f}" x2="{x+5.5:.1f}" y1="{y+R+4:.1f}" y2="{y+R+4:.1f}" stroke="{ACCENT}" stroke-width="2.2"/>')
+                if r.kind == 3: out.append(f'<rect x="{x-R:.1f}" y="{y-R:.1f}" width="{2*R:.1f}" height="{2*R:.1f}" fill="{f}" stroke="{c}" stroke-width="1.5"/>')
+                elif r.kind == 2: out.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{R}" fill="{f}" stroke="{c}" stroke-width="1.5"/>')
+                else: out.append(f'<path d="M{x:.1f},{y-3.3:.1f} L{x+3.3:.1f},{y:.1f} L{x:.1f},{y+3.3:.1f} L{x-3.3:.1f},{y:.1f}Z" fill="{f}" stroke="{c}" stroke-width="1.3"/>')
+                x += STEP
+            q_pts = lines[t][q - 1] if q - 1 < len(lines[t]) else ""
+            out.append(f'<text x="{W5}" y="{y+4}" text-anchor="end" class="qs" fill="{c}">{t} {q_pts}</text>')
+            y += 15
+        y += 7
+        out.append(f'<line x1="0" x2="{W5}" y1="{y-5}" y2="{y-5}" stroke="{INK}" stroke-opacity=".18"/>')
+    return f'<svg width="{W5}" height="{y}" viewBox="0 0 {W5} {y}">{"".join(out)}</svg>'
+def cold_line():
+    parts = []
+    for t in (WIN, LOSE):
+        n, se = COLD[t]
+        if se and n >= 5:
+            parts.append(f'<b style="color:{COL[t]}">{NICK[t]}</b> missed {n} straight ({clock(se[0])} to {clock(se[1]) if se[1].period != se[0].period else se[1].clock})')
+    return ("Longest cold spells, underlined in red: " + "; ".join(parts) + ".") if parts else ""
+
 def side(t):
     n3 = int(tw.loc[t, "tpa"]); m = int(tw.loc[t, "fgm"])
     return (f'<div class="sd"><div class="sdh"><b style="color:{COL[t]}">{NICK[t]}</b><span>{int(tw.loc[t,"fga"])} shots · made {m} · '
@@ -326,7 +378,7 @@ svg text.num{{font:800 11px Inter;fill:{PAPER}}} svg text.lowl{{font:800 12px In
 .meter{{display:flex;height:34px;margin:12px 0 6px;font-weight:800;color:{PAPER};font-size:15px}} .meter div{{display:flex;align-items:center;padding:0 10px}}
 .note{{font-size:13.5px;line-height:1.4}}
 .rare{{margin-top:6px;border-top:1.5px solid {INK};padding-top:6px}} .rg{{grid-template-columns:repeat(4,1fr)!important}}
-.sd{{margin-top:6px}} .zt{{width:100%;border-collapse:collapse;margin-top:8px;font-size:14px}} .zt th{{font-size:11px;font-weight:800;letter-spacing:.06em;text-align:left;padding:3px 6px;border-bottom:1.5px solid {INK}}} .zt td{{padding:4px 6px;border-bottom:1px solid {INK}20}} .sdh{{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;margin-bottom:3px}} .sdh b{{font-size:15px}}
+.sd{{margin-top:6px}} .sqh{{display:flex;justify-content:space-between;font-size:12.5px;margin:2px 0 6px}} svg text.ql2{{font:800 12px Inter;fill:{INK}}} svg text.qs{{font:800 12px Inter}} .zt{{width:100%;border-collapse:collapse;margin-top:8px;font-size:14px}} .zt th{{font-size:11px;font-weight:800;letter-spacing:.06em;text-align:left;padding:3px 6px;border-bottom:1.5px solid {INK}}} .zt td{{padding:4px 6px;border-bottom:1px solid {INK}20}} .sdh{{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;margin-bottom:3px}} .sdh b{{font-size:15px}}
 .bds{{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:2px 0 8px}} .bd{{border:1.5px solid {INK};padding:6px 10px}} .bl{{font-size:11px;font-weight:800;letter-spacing:.08em}}
 .bs{{display:flex;justify-content:space-between;font-size:14px;font-weight:800}} .bs b{{font-family:Lora,serif;font-size:22px;margin-left:6px}} .rh{{font-weight:800;font-size:12.5px;letter-spacing:.1em}} .rh span{{font-weight:500;letter-spacing:0;font-size:12px;margin-left:4px}}
 .rg{{display:grid;grid-template-columns:1fr 1fr;gap:6px 16px;margin-top:6px}} .rg div{{display:grid;grid-template-columns:1fr auto;align-items:baseline;border-top:1px solid {INK}30;padding-top:3px}}
@@ -363,9 +415,11 @@ svg text.num{{font:800 11px Inter;fill:{PAPER}}} svg text.lowl{{font:800 12px In
  <div class="rh" style="margin-top:12px">BIGGEST RUNS <span>unanswered points</span></div>{run_rows}</div>
 </div>
 <div class="two" style="grid-template-columns:1fr 1fr">
- <div class="sec"><div class="sh"><h2>WHERE IT WAS WON</h2><span>Every shot · ● two · ■ three · filled = made</span></div>
-  <div class="verdict">{where_head}</div>{side(WIN)}{side(LOSE)}
-  <div class="note" style="margin-top:6px">{where_note}</div>{zone_html}</div>
+ <div class="sec"><div class="sh"><h2>WHERE IT WAS WON</h2><span>In order · ● 2 · ■ 3 · ◆ FT · filled = made</span></div>
+  <div class="verdict">{where_head}</div>
+  <div class="sqh"><span><b style="color:{COL[WIN]}">{NICK[WIN]}</b> {int(tw.loc[WIN,"fga"])} shots, {int(tw.loc[WIN,"fta"])} FT · {PPC[WIN]:.2f} per chance</span><span><b style="color:{COL[LOSE]}">{NICK[LOSE]}</b> {int(tw.loc[LOSE,"fga"])} shots, {int(tw.loc[LOSE,"fta"])} FT · {PPC[LOSE]:.2f} per chance</span></div>
+  {sequence()}
+  <div class="note" style="margin-top:4px">{where_note} {cold_line()}</div></div>
  <div class="sec"><div class="sh"><h2>DESERVED TO WIN?</h2><span>House shot-quality model</span></div>
   <div class="verdict">{verdict}</div>
   <div class="bds">{board()}</div>

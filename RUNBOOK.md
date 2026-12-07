@@ -63,3 +63,11 @@ and scale the language with the calendar:
    graphics/posted/ markers) and `git push origin main`. The push is what makes GitHub post the standings
    graphic; the preview posts itself at 4:30 PM ET (or ~10:30 AM on early-slate days). See social/README.md.
 SendUserFile both PNGs and logs/D.md (proactive) + 3–5 line summary of storylines; list sources used.
+
+## Known issue: X posts with a broken image (recurring)
+Eric has seen an X post go out with a broken or missing image 3 or 4 times (most recently Dec 7 2026, 8:52 AM ET;
+he deleted it by hand). On Dec 7, X's media upload also returned server errors (500) for about 20 minutes.
+- After every X post, open the link from graphics/posted/ and confirm the image shows. If it's broken, tell Eric
+  right away (he deletes it), then re-post only to X once uploads work (Actions > "X diagnostics" posts nothing and
+  tests uploads). Never post twice to Bluesky.
+- Never publish an X post without a confirmed image upload. If X's upload is down, report it and wait; don't post text only.

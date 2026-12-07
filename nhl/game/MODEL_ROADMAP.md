@@ -11,7 +11,7 @@ Ranked by gain per dollar. Free items first.
 | 5 | NHL season-rank rarity for swings | "Comeback" claims need a season reference set like NFL/NBA | Run WP over all games (have it) | Free | Consistent rarity language across sports |
 | 6 | Re-test rink bias every season | Arena scorers record shots closer/farther | Have it | Free | Tested Dec 7: no out-of-sample gain yet |
 | 7 | MoneyPuck shot file as a benchmark | An outside check of our xG | MoneyPuck public CSVs | Free, but non-commercial terms: internal check only, Rights & Compliance before we cite it publicly | Trust ("within X of MoneyPuck") |
-| 8 | Pre-shot passing (cross-seam, royal road) | Biggest gap in every public xG model | All Three Zones (Corey Sznajder, hand-tracked, paid subscription; sample of games) | Low hundreds per year (check current price) | Validation and a pass feature on tracked games |
+| 8 | Pre-shot passing (cross-seam, royal road) | Biggest gap in every public xG model | All Three Zones (Corey Sznajder, hand-tracked, paid subscription; sample of games) | About $7/month on Patreon (~$84/yr), raw data via Dropbox; commercial-use terms not stated, ask Corey for a license | Validation and a pass feature on tracked games |
 | 9 | Official licensed feed | Licensing for a commercial site, faster post-game data | Sportradar NHL (already used for standings) | Enterprise pricing | Rights cover, not accuracy |
 | 10 | Puck and player tracking | Screens, passes, speed, true rush | NHL EDGE (not licensed publicly), Sportlogiq / Stathletes (enterprise) | Enterprise | Large, but not available to us today |
 

@@ -14,6 +14,7 @@ import gamedata  # noqa: E402
 
 GAME_ID = int(sys.argv[1]) if len(sys.argv) > 1 else 2026020470
 F = gamedata.build(GAME_ID)
+FINAL_TAG = {"OT": "OT", "SO": "SO"}.get(F["outcome"], "")   # shown after the score
 OUT = HERE / "drafts" / f"recap_{GAME_ID}.png"
 hid, aid = F["hid"], F["aid"]
 A, H = F["ab"][aid], F["ab"][hid]
@@ -206,7 +207,8 @@ h1,.lora,.ls td.t,.cn{font-family:Lora,serif}
 .top{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px double var(--ink);padding-bottom:10px;margin-top:4px}
 .kicker{font-size:13px;font-weight:800;letter-spacing:.22em;color:var(--red)}
 h1{font-weight:700;font-size:50px;line-height:1.04;margin-top:4px}
-h1 .v{font-style:italic;color:var(--mute);font-weight:400;font-size:36px}
+h1 .v{color:var(--ink)}
+h1 .ot{font-family:Inter,sans-serif;font-weight:800;font-size:26px;letter-spacing:.06em;color:var(--mute);vertical-align:middle;margin-left:6px}
 .sub{font-size:14.5px;font-weight:600;margin-top:4px;color:#2A241E}
 .ls{border-collapse:collapse;font-size:15px;font-weight:700}
 .ls th{font-size:11px;letter-spacing:.14em;color:var(--mute);padding:0 9px 3px;text-align:center}
@@ -389,8 +391,8 @@ def page():
   {build._mh("hockey", size=40, word=24)}
   <header class="top">
     <div><div class="kicker">THE SCORE VS. THE SHOTS <span class="mock">DRAFT · FP-xG v1</span></div>
-      <h1><span style="color:{W[1]}">{W[0]} {W[2]}</span> <span class="v">over</span> <span style="color:{L[1]}">{L[0]} {L[2]}</span></h1>
-      <div class="sub">{"Overtime · " if F["outcome"] == "OT" else "Shootout · " if F["outcome"] == "SO" else ""}{F["H"]["placeName"]["default"]} · Dec 5, 2026 · {AP} {record(A)} · {HP} {record(H)}</div></div>
+      <h1><span style="color:{W[1]}">{W[0]} {W[2]}</span><span class="v">,</span> <span style="color:{L[1]}">{L[0]} {L[2]}</span>{f' <span class="ot">{FINAL_TAG}</span>' if FINAL_TAG else ''}</h1>
+      <div class="sub">{F["H"]["placeName"]["default"]} · Dec 5, 2026 · {AP} {record(A)} · {HP} {record(H)}</div></div>
     <table class="ls"><tr><th></th><th>1</th><th>2</th><th>3</th>{"<th>OT</th>" if F["ot"] else ""}<th>F</th><th>SOG</th><th>xG</th></tr>
       <tr><td class="t" style="color:{AC}">{A}</td>{"".join(f"<td>{v}</td>" for v in ls[aid][:4 if F["ot"] else 3])}<td class="f">{F["A"]["score"]}</td><td>{F["A"]["sog"]}</td><td>{XGA:.2f}</td></tr>
       <tr><td class="t" style="color:{HC}">{H}</td>{"".join(f"<td>{v}</td>" for v in ls[hid][:4 if F["ot"] else 3])}<td class="f">{F["H"]["score"]}</td><td>{F["H"]["sog"]}</td><td>{XGH:.2f}</td></tr></table>

@@ -88,7 +88,7 @@ def main():
     if pf.exists():
         for r in csv.DictReader(open(pf)):
             known[int(r["player_id"])] = r
-    need = [pid for pid in players if not (known.get(pid) or {}).get("hand")]
+    need = [pid for pid in set(players) | set(known) if not (known.get(pid) or {}).get("hand")]
     with ThreadPoolExecutor(8) as ex:
         bios = dict(zip(need, ex.map(lambda pid: get(f"{API}/player/{pid}/landing") or {}, need)))
     with open(pf, "w", newline="") as f:

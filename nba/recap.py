@@ -78,6 +78,7 @@ fpm_w = FPM[WIN] - FPM[LOSE]; act_w = SC[WIN] - SC[LOSE]
 comeback = M.comeback(GID)
 RR = M.rarity(GID)
 top = lambda q: f"Top {max(1, round(100 * q))}%"
+rare = lambda q: f'<em style="color:{ACCENT if q <= .10 else INK}">{top(q)}</em>'
 # season context for the chips
 def season_rank(col, team, val):
     s = TG[TG.team == team][col]; return int((s > val).sum()) + 1, len(s)
@@ -85,7 +86,7 @@ def season_rank(col, team, val):
 # ---------------------------------------------------------------- chart: win probability river
 # one point per moment: plays at the same clock (a miss and its rebound, free-throw pairs) collapse to where they ended
 CH = P.groupby(P.period.astype(str) + "|" + P.clock.astype(str), sort=False).last().sort_values("mins")
-W_, H_, PADL, PADR, PADT, PADB = 700, 262, 44, 12, 16, 26
+W_, H_, PADL, PADR, PADT, PADB = 700, 236, 44, 12, 16, 26
 tmax = max(48, float(P.mins.max()))
 X = lambda m: PADL + (W_ - PADL - PADR) * m / tmax
 Y = lambda w: PADT + (H_ - PADT - PADB) * (1 - w)
@@ -108,18 +109,21 @@ svg.append(f'<path d="{area_top}" fill="{COL[H]}" fill-opacity=".22"/><path d="{
 svg.append(f'<polyline points="{pts}" fill="none" stroke="{INK}" stroke-width="1.6" stroke-linejoin="round"/>')
 lx, ly = X(LOW.mins), Y(LOW.hwp)
 svg.append(f'<circle cx="{lx}" cy="{ly}" r="5" fill="none" stroke="{ACCENT}" stroke-width="2"/>')
-svg.append(f'<text x="{lx-8}" y="{ly + (16 if LOW.hwp > .5 else -9)}" text-anchor="end" class="lowl" fill="{ACCENT}">{NICK[WIN]} low: {pct(low_w)}</text>')
+svg.append(f'<text x="{lx-8 if lx > 220 else lx+8}" y="{ly + (16 if LOW.hwp > .5 else -9)}" text-anchor="{'end' if lx > 220 else 'start'}" class="lowl" fill="{ACCENT}">{NICK[WIN]} low: {pct(low_w)}</text>')
 # numbered swings, nudged apart
 placed = []
 for k, (_, r) in enumerate(swings.iterrows(), 1):
     x, y = X(r.mins), Y(r.hwp)
     while any(abs(x - px) < 22 and abs(y - py) < 22 for px, py in placed): y += 22 if r.hwp > .5 else -22
     placed.append((x, y))
+    if abs(y - Y(r.hwp)) > 1: svg.append(f'<line x1="{x}" x2="{x}" y1="{Y(r.hwp)}" y2="{y}" stroke="{INK}" stroke-width="1.2"/><circle cx="{x}" cy="{Y(r.hwp)}" r="2.5" fill="{INK}"/>')
     svg.append(f'<circle cx="{x}" cy="{y}" r="10" fill="{INK}"/><text x="{x}" y="{y+4}" text-anchor="middle" class="num">{k}</text>')
 svg.append("</svg>")
 CHART = "".join(svg)
 
-def clock(r): return f"Q{r.period} {r.clock}" if r.period <= 4 else f"OT{r.period-4 if r.period > 5 else ''} {r.clock}"
+def _ck(c): c = str(c); return c if ":" in c else f"0:{int(float(c)):02d}"
+def _pl(p): return f"Q{p}" if p <= 4 else f"OT{p-4 if p > 5 else ''}"
+def clock(r): return f"{_pl(r.period)} {_ck(r.clock)}"
 def short(t): t = str(t).replace("\n", " "); return t if len(t) < 52 else t[:50].rsplit(" ", 1)[0] + "…"
 swing_rows = []
 for k, (_, r) in enumerate(swings.iterrows(), 1):
@@ -143,7 +147,7 @@ def _sc(r, t): return (r.home_score, r.away_score) if t == H else (r.away_score,
 def run_row(n, t, a, b):
     m0, o0 = _sc(a, t); m0 -= int(a.value); m1, _ = _sc(b, t)
     return (f'<div class="rw"><span class="rn" style="background:{COL[t]}">{n}–0</span><div><b style="color:{COL[t]}">{NICK[t]}</b> · '
-            f'{clock(a)}–{b.clock} · {m0}–{o0} → {m1}–{o0}</div></div>')
+            f'{clock(a)}–{_ck(b.clock) if b.period == a.period else clock(b)} · {m0}–{o0} → {m1}–{o0}</div></div>')
 run_rows = "".join(run_row(*x) for x in runs)
 
 # ---------------------------------------------------------------- where it was won: more shots vs better shots
@@ -165,6 +169,69 @@ def dots(t):
             out.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r_}" fill="{c if z.made else PAPER}" stroke="{c}" stroke-width="1.6"/>')
     rows = (len(s_) - 1) // per + 1
     return f'<svg width="{per*gap+2:.0f}" height="{rows*gap+2:.0f}">{"".join(out)}</svg>'
+# shot sequence: every try in order, quarter by quarter (circle = 2, square = 3, small diamond = free throw; filled = made)
+SEQ = M.plays(); SEQ = SEQ[(SEQ.game_id == GID) & ((SEQ.shooting == True) & (SEQ.pts_att >= 1))].copy()
+SEQ["mins"] = [M.elapsed(a, M.secs_left(a, b)) for a, b in zip(SEQ.period, SEQ.clock)]
+SEQ["kind"] = np.where(SEQ.pts_att == 3, 3, np.where(SEQ.pts_att == 2, 2, 1)); SEQ["made"] = SEQ.scoring.astype(bool)
+def cold(t):
+    """Longest run of straight missed field goals (free throws don't break or extend it)."""
+    best, cur, start, out = 0, 0, None, None
+    for r in SEQ[(SEQ.team == t) & (SEQ.kind > 1)].itertuples():
+        if r.made: cur = 0; continue
+        if cur == 0: start = r
+        cur += 1
+        if cur > best: best, out = cur, (start, r)
+    return best, out
+COLD = {t: cold(t) for t in (H, A)}
+def sequence():
+    LBL, W5 = 34, 552
+    maxn = int(SEQ.groupby(["team", "period"]).size().max())
+    STEP = min(11.2, (W5 - LBL - 70) / max(maxn, 1)); R = min(4.3, STEP * .4)
+    nper = int(P.period.max()); rows = []
+    qs = [(q, ("Q%d" % q) if q <= 4 else ("OT" if nper == 5 else f"OT{q-4}")) for q in range(1, nper + 1)]
+    lines = {H: g.home_lines.split("|"), A: g.away_lines.split("|")}
+    y = 10; out = []
+    cold_ids = {t: set() for t in (H, A)}
+    for t in (H, A):
+        n, se = COLD[t]
+        if se and n >= 5:
+            ix = SEQ[(SEQ.team == t) & (SEQ.kind > 1)].index
+            a_, b_ = list(ix).index(se[0].Index), list(ix).index(se[1].Index)
+            cold_ids[t] = set(ix[a_:b_ + 1])
+    for q, lab in qs:
+        out.append(f'<text x="0" y="{y+14}" class="ql2">{lab}</text>')
+        for t in (WIN, LOSE):
+            c = COL[t]; x = LBL
+            lane = SEQ[(SEQ.team == t) & (SEQ.period == q)]
+            # shade the biggest runs (key moments): from the run's first basket to its last
+            for n_, rt, ra, rb in runs:
+                if rt != t: continue
+                ids = list(lane.index); inr = [i for i in ids if ra.mins - 1e-6 <= lane.mins[i] <= rb.mins + 1e-6]
+                if inr:
+                    x0 = LBL + ids.index(inr[0]) * STEP - STEP / 2; x1 = LBL + ids.index(inr[-1]) * STEP + STEP / 2
+                    out.append(f'<rect x="{x0:.1f}" y="{y-8:.1f}" width="{x1-x0:.1f}" height="16" fill="{c}" fill-opacity=".16"/>')
+            for r in lane.itertuples():
+                f = c if r.made else PAPER
+                if r.Index in cold_ids[t]:
+                    out.append(f'<line x1="{x-5.5:.1f}" x2="{x+5.5:.1f}" y1="{y+R+2.5:.1f}" y2="{y+R+2.5:.1f}" stroke="{ACCENT}" stroke-width="2.2"/>')
+                if r.kind == 3: out.append(f'<rect x="{x-R:.1f}" y="{y-R:.1f}" width="{2*R:.1f}" height="{2*R:.1f}" fill="{f}" stroke="{c}" stroke-width="1.5"/>')
+                elif r.kind == 2: out.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{R}" fill="{f}" stroke="{c}" stroke-width="1.5"/>')
+                else: out.append(f'<path d="M{x:.1f},{y-3.3:.1f} L{x+3.3:.1f},{y:.1f} L{x:.1f},{y+3.3:.1f} L{x-3.3:.1f},{y:.1f}Z" fill="{f}" stroke="{c}" stroke-width="1.3"/>')
+                x += STEP
+            q_pts = lines[t][q - 1] if q - 1 < len(lines[t]) else ""
+            out.append(f'<text x="{W5}" y="{y+4}" text-anchor="end" class="qs" fill="{c}">{t} {q_pts}</text>')
+            y += 20
+        y += 10
+        out.append(f'<line x1="0" x2="{W5}" y1="{y-5}" y2="{y-5}" stroke="{INK}" stroke-opacity=".18"/>')
+    return f'<svg width="{W5}" height="{y}" viewBox="0 0 {W5} {y}">{"".join(out)}</svg>'
+def cold_line():
+    parts = []
+    for t in (WIN, LOSE):
+        n, se = COLD[t]
+        if se and n >= 5:
+            parts.append(f'<b style="color:{COL[t]}">{NICK[t]}</b> {n} straight, {clock(se[0])} to {clock(se[1]) if se[1].period != se[0].period else _ck(se[1].clock)}')
+    return ("Shaded: biggest runs. Red underline: longest cold spell (" + "; ".join(parts) + ").") if parts else "Shaded: biggest runs."
+
 def side(t):
     n3 = int(tw.loc[t, "tpa"]); m = int(tw.loc[t, "fgm"])
     return (f'<div class="sd"><div class="sdh"><b style="color:{COL[t]}">{NICK[t]}</b><span>{int(tw.loc[t,"fga"])} shots · made {m} · '
@@ -277,9 +344,9 @@ rot_note = (f"{NICK[ext_rot[0]]}' starters played {100*ext_rot[1]:.0f}% of minut
 to_rank, to_n = season_rank("tov", LOSE, tw.loc[LOSE, "tov"])
 late_to = P[(P.period >= 4) & (P.t <= 90) & P.type.str.contains("Turnover", na=False) & (P.team == LOSE)]
 late_by = late_to.p1.value_counts()
-chips = [(pct(low_w), f"{NICK[WIN].upper()}' LOW POINT", f"Down {int(abs(LOW.margin))}, {LOW.clock} left. {RR['n_low']} of {RR['n']} winners got this low"),
+chips = [(pct(low_w), "WINNER'S LOW POINT", f"Down {int(abs(LOW.margin))}, {LOW.clock} left. {RR['n_low']} of {RR['n']} winners got this low"),
          (f"{int(tw.loc[WIN,'orb'])}–{int(tw.loc[LOSE,'orb'])}", "OFFENSIVE REBOUNDS", f"{NICK[WIN]} won the glass, worth {sg(ff['orbr'])} points"),
-         (f"{int(tw.loc[LOSE,'tov'])}", f"{NICK[LOSE].upper()} TURNOVERS", f"Their {'most' if to_rank == 1 else str(to_rank) + ('nd' if to_rank == 2 else 'rd' if to_rank == 3 else 'th') + ' most'} in {to_n} games; {len(late_to)} in the last 90 seconds"),
+         (f"{int(tw.loc[LOSE,'tov'])}", f"{NICK[LOSE].upper()} TURNOVERS", f"Their {'most' if to_rank == 1 else str(to_rank) + ('nd' if to_rank == 2 else 'rd' if to_rank == 3 else 'th') + ' most'} in {to_n} games{f"; {len(late_to)} in the last 90 seconds" if len(late_to) else ""}"),
          (f"{'+' if fpm_w >= 0 else '−'}{abs(fpm_w):.1f}", "FINE PRINT MARGIN", f"{NICK[fpm_lead]}, from the shots both teams took")]
 chip_html = "".join(f'<div class="chip"><div class="cv" style="color:{ACCENT if i in (0, 3) else INK}">{v}</div><div><div class="ck">{k}</div><div class="cs">{s}</div></div></div>' for i, (v, k, s) in enumerate(chips))
 
@@ -308,7 +375,7 @@ h1{{font-family:Lora,serif;font-weight:700;font-size:58px;line-height:1}}
 .deck{{font-family:Lora,serif;font-style:italic;font-size:19.5px;line-height:1.38}}
 .chips{{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid {INK}40;border-bottom:1px solid {INK}40;margin-top:14px}}
 .chip{{display:flex;gap:12px;align-items:center;padding:12px 14px;border-left:1px solid {INK}30}} .chip:first-child{{border-left:none;padding-left:4px}}
-.cv{{font-family:Lora,serif;font-weight:700;font-size:38px;white-space:nowrap}} .ck{{font-weight:800;font-size:12.5px;letter-spacing:.08em}} .cs{{font-size:13px;line-height:1.3;margin-top:2px}}
+.cv{{font-family:Lora,serif;font-weight:700;font-size:38px;white-space:nowrap}} .ck{{font-weight:800;font-size:12.5px;letter-spacing:.06em;white-space:nowrap}} .cs{{font-size:13px;line-height:1.3;margin-top:2px}}
 .sec{{border-top:4px solid {INK};padding:9px 0 0;margin-top:14px}}
 .sh{{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}} .sh h2{{font-weight:800;letter-spacing:.12em;font-size:14px}} .sh span{{font-size:12.5px}}
 .two{{display:grid;grid-template-columns:700px 1fr;gap:28px}}
@@ -316,7 +383,7 @@ svg text.ax{{font:700 10.5px Inter;fill:{MUTED};letter-spacing:.06em}} svg text.
 svg text.num{{font:800 11px Inter;fill:{PAPER}}} svg text.lowl{{font:800 12px Inter;paint-order:stroke;stroke:{PAPER};stroke-width:4px}}
 .sw{{display:grid;grid-template-columns:26px 1fr auto;gap:8px;align-items:center;padding:5px 0;border-bottom:1px solid {INK}25;font-size:14px;line-height:1.3}}
 .sw .n{{width:22px;height:22px;border-radius:50%;background:{INK};color:{PAPER};font-weight:800;font-size:11.5px;display:flex;align-items:center;justify-content:center}}
-.sw .sv{{white-space:nowrap;font-size:14px}} .rw{{display:grid;grid-template-columns:52px 1fr;gap:8px;align-items:center;padding:5px 0;border-bottom:1px solid {INK}25;font-size:14px}} .rn{{color:{PAPER};font-weight:800;font-size:13px;padding:2px 6px;min-width:44px;text-align:center}} .pre{{font-size:13.5px;line-height:1.4;margin-top:10px}}
+.sw .sv{{white-space:nowrap;font-size:14px}} .rw{{display:grid;grid-template-columns:52px 1fr;gap:8px;align-items:center;padding:5px 0;border-bottom:1px solid {INK}25;font-size:13.5px;white-space:nowrap}} .fpbox{{margin-top:10px;border-left:4px solid {ACCENT};padding:4px 0 4px 12px;font-size:14px;line-height:1.4}} .rn{{color:{PAPER};font-weight:800;font-size:13px;padding:2px 6px;min-width:44px;text-align:center}} .pre{{font-size:13.5px;line-height:1.4;margin-top:10px}}
 .ff{{padding:4px 0;border-bottom:1px solid {INK}20}} .fn{{font-weight:800;font-size:14px;display:flex;justify-content:space-between;align-items:baseline;white-space:nowrap}} .fn span{{font-weight:500;font-size:12.5px}}
 .ft{{position:relative;height:18px;margin-top:5px}} .bar{{position:absolute;top:2px;height:14px}} .mid{{position:absolute;left:50%;top:-2px;bottom:-2px;border-left:1.5px solid {INK}}}
 .fv{{position:absolute;top:0;font-weight:800;font-size:13.5px;white-space:nowrap}}
@@ -326,7 +393,7 @@ svg text.num{{font:800 11px Inter;fill:{PAPER}}} svg text.lowl{{font:800 12px In
 .meter{{display:flex;height:34px;margin:12px 0 6px;font-weight:800;color:{PAPER};font-size:15px}} .meter div{{display:flex;align-items:center;padding:0 10px}}
 .note{{font-size:13.5px;line-height:1.4}}
 .rare{{margin-top:6px;border-top:1.5px solid {INK};padding-top:6px}} .rg{{grid-template-columns:repeat(4,1fr)!important}}
-.sd{{margin-top:6px}} .zt{{width:100%;border-collapse:collapse;margin-top:8px;font-size:14px}} .zt th{{font-size:11px;font-weight:800;letter-spacing:.06em;text-align:left;padding:3px 6px;border-bottom:1.5px solid {INK}}} .zt td{{padding:4px 6px;border-bottom:1px solid {INK}20}} .sdh{{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;margin-bottom:3px}} .sdh b{{font-size:15px}}
+.sd{{margin-top:6px}} .sqh{{display:flex;justify-content:space-between;font-size:12.5px;margin:2px 0 6px}} svg text.ql2{{font:800 12px Inter;fill:{INK}}} svg text.qs{{font:800 12px Inter}} svg text.rl{{font:800 9px Inter}} .zt{{width:100%;border-collapse:collapse;margin-top:8px;font-size:14px}} .zt th{{font-size:11px;font-weight:800;letter-spacing:.06em;text-align:left;padding:3px 6px;border-bottom:1.5px solid {INK}}} .zt td{{padding:4px 6px;border-bottom:1px solid {INK}20}} .sdh{{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;margin-bottom:3px}} .sdh b{{font-size:15px}}
 .bds{{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:2px 0 8px}} .bd{{border:1.5px solid {INK};padding:6px 10px}} .bl{{font-size:11px;font-weight:800;letter-spacing:.08em}}
 .bs{{display:flex;justify-content:space-between;font-size:14px;font-weight:800}} .bs b{{font-family:Lora,serif;font-size:22px;margin-left:6px}} .rh{{font-weight:800;font-size:12.5px;letter-spacing:.1em}} .rh span{{font-weight:500;letter-spacing:0;font-size:12px;margin-left:4px}}
 .rg{{display:grid;grid-template-columns:1fr 1fr;gap:6px 16px;margin-top:6px}} .rg div{{display:grid;grid-template-columns:1fr auto;align-items:baseline;border-top:1px solid {INK}30;padding-top:3px}}
@@ -338,7 +405,7 @@ svg text.num{{font:800 11px Inter;fill:{PAPER}}} svg text.lowl{{font:800 12px In
 .potg .k{{font-size:12px;font-weight:800;letter-spacing:.1em;color:{ACCENT}}} .potg .nm{{font-family:Lora,serif;font-style:italic;font-weight:700;font-size:26px;color:{COL[best.team]}}}
 .potg .v{{font-weight:800;font-size:28px;color:{COL[best.team]};text-align:right;line-height:1}} .potg .v small{{display:block;font-size:11px;letter-spacing:.08em;color:{INK}}}
 .ffr{{padding:4px 0 3px;border-bottom:1px solid {INK}20}} .fq{{font-size:12.5px;margin-top:1px}} svg text.sl{{font:800 11.5px Inter}} svg text.nl{{font:800 13px Inter;fill:{INK}}} svg text.axl{{font:800 10.5px Inter;letter-spacing:.08em}}
-.rt{{width:100%;border-collapse:collapse;table-layout:fixed}} .rt th{{font-size:11px;font-weight:800;letter-spacing:.05em;text-align:right;padding:2px 4px 4px;border-bottom:1.5px solid {INK};white-space:nowrap}} .rt th:first-child{{text-align:left}}
+.rt{{width:100%;border-collapse:collapse;table-layout:fixed}} .rt td{{padding-top:2px!important;padding-bottom:2px!important}} .rt th{{font-size:11px;font-weight:800;letter-spacing:.05em;text-align:right;padding:2px 4px 4px;border-bottom:1.5px solid {INK};white-space:nowrap}} .rt th:first-child{{text-align:left}}
 .rt th.tl span{{display:inline-block;width:25%;text-align:center;color:{MUTED}}} .rt td{{padding:2px 4px;border-bottom:1px solid {INK}20;vertical-align:middle}}
 .rt .pn{{font-size:16px;overflow:hidden;text-overflow:ellipsis}} .rt .pn span{{display:inline;font-family:Inter;font-size:12px;font-weight:500}} .mn{{text-align:right;font-weight:700;font-size:14px}} .rt .wv{{font-size:14px;text-align:right}} .rt tr.bn td{{border-top:1.5px solid {INK}60;background:{INK}06}}
 .foot{{position:absolute;left:48px;right:48px;bottom:16px;border-top:1px solid {INK};padding-top:7px;display:flex;justify-content:space-between;gap:30px;font-size:11.5px;line-height:1.4}}
@@ -354,28 +421,30 @@ svg text.num{{font:800 11px Inter;fill:{PAPER}}} svg text.lowl{{font:800 12px In
  <div class="sec"><div class="sh"><h2>HOW IT SWUNG</h2><span>{NICK[H]} win chance after every play · numbered plays at right</span></div>{CHART}
  <div class="rare"><div class="rh">HOW RARE <span>vs. all {RR['n']} games this season · basketball swings a lot, so we rank it</span></div>
  <div class="rg">
-  <div><b>Comeback</b><em>{top(RR['p_low'])}</em><span>Low point {pct(RR['low'])}</span></div>
-  <div><b>Late drama</b><em>{top(RR['p_late'])}</em><span>Swing in the last 5 minutes</span></div>
-  <div><b>Biggest play</b><em>{top(RR['p_big'])}</em><span>One play moved it {100*RR['big']:.0f} pts</span></div>
-  <div><b>Seesaw</b><em>{top(RR['p_swing'])}</em><span>Swing over all 48 minutes</span></div>
+  <div><b>Comeback</b>{rare(RR['p_low'])}<span>Low point {pct(RR['low'])}</span></div>
+  <div><b>Late drama</b>{rare(RR['p_late'])}<span>Swing in the last 5 minutes</span></div>
+  <div><b>Biggest play</b>{rare(RR['p_big'])}<span>One play moved it {100*RR['big']:.0f} pts</span></div>
+  <div><b>Seesaw</b>{rare(RR['p_swing'])}<span>Swing over all 48 minutes</span></div>
  </div></div></div>
  <div class="sec"><div class="sh"><h2>THE SWINGS</h2><span>{NICK[WIN]} win chance: before → after</span></div>{"".join(swing_rows)}
  <div class="rh" style="margin-top:12px">BIGGEST RUNS <span>unanswered points</span></div>{run_rows}</div>
 </div>
 <div class="two" style="grid-template-columns:1fr 1fr">
- <div class="sec"><div class="sh"><h2>WHERE IT WAS WON</h2><span>Every shot · ● two · ■ three · filled = made</span></div>
-  <div class="verdict">{where_head}</div>{side(WIN)}{side(LOSE)}
-  <div class="note" style="margin-top:6px">{where_note}</div>{zone_html}</div>
+ <div class="sec"><div class="sh"><h2>WHERE IT WAS WON</h2><span>In order · ● 2 · ■ 3 · ◆ FT · filled = made</span></div>
+  <div class="verdict">{where_head}</div>
+  <div class="sqh"><span><b style="color:{COL[WIN]}">{NICK[WIN]}</b> {int(tw.loc[WIN,"fga"])} shots, {int(tw.loc[WIN,"fta"])} FT · {PPC[WIN]:.2f} per chance</span><span><b style="color:{COL[LOSE]}">{NICK[LOSE]}</b> {int(tw.loc[LOSE,"fga"])} shots, {int(tw.loc[LOSE,"fta"])} FT · {PPC[LOSE]:.2f} per chance</span></div>
+  {sequence()}
+  <div class="note" style="margin-top:4px">{where_note} {cold_line()}</div></div>
  <div class="sec"><div class="sh"><h2>DESERVED TO WIN?</h2><span>House shot-quality model</span></div>
   <div class="verdict">{verdict}</div>
   <div class="bds">{board()}</div>
   <table class="fp"><tr><th></th><th>xFG%</th><th>FG%</th><th>SHOTS +/−</th><th>FT +/−</th><th>xPTS</th><th>PTS</th></tr>{xrow(WIN)}{xrow(LOSE)}</table>
   <div class="rh" style="margin-top:10px">SHOT-MAKING SWING IN EVERY GAME THIS SEASON <span>one dot per game</span></div>{luckstrip()}
-  <div class="note">{"Bigger than in " + str(round(100*(1-p_luck))) + "% of games" if p_luck < .5 else "Smaller than in " + str(round(100*p_luck)) + "% of games"}. Expected points would flip {100*flips:.0f}% of this season's winners.</div></div>
+  <div class="note">{"Bigger than in " + str(round(100*(1-p_luck))) + "% of games" if p_luck < .5 else "Smaller than in " + str(round(100*p_luck)) + "% of games"}; shot-making flipped {100*flips:.0f}% of results this season.</div>
+  <div class="fpbox">{twist} {rot_note}</div></div>
 </div>
 <div class="sec"><div class="sh"><h2>THE ROTATION</h2><span>Bars = time on the floor · solid = outscored the other team in that stint, faded = outscored by them · bench area = how many bench players were on</span></div>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:28px">{ROT_W}{ROT_L}</div>
-<div class="note" style="margin-top:8px">{twist} {rot_note}</div>
 </div>
 <div class="foot"><div><b>Win probability</b>: house model (score, time, possession, pregame ratings). <b>WPA</b>: win chance each player's own plays added.
 <b>xPTS</b>: each shot at this season's make rate for its type and distance, free throws at the shooter's rate. <b>Chances</b> = shots + 0.44 × FTA.</div>
@@ -386,6 +455,9 @@ OUT = ROOT.parent / f"graphics/nba/{DATE}/NBA Recap {A} at {H}.png"; OUT.parent.
 HT = ROOT / "raw/html" / f"{GID}.html"; HT.parent.mkdir(parents=True, exist_ok=True); HT.write_text(html)
 js = f'''const {{chromium}}=require('playwright');(async()=>{{const b=await chromium.launch();const p=await b.newPage({{viewport:{{width:1200,height:1500}},deviceScaleFactor:2}});
 await p.goto('file://{HT.resolve()}');await p.waitForTimeout(300);
+await p.evaluate(()=>{{const ft=document.querySelector('.foot').getBoundingClientRect().top;const s=[...document.querySelectorAll('.sec')];
+const gap=ft-6-Math.max(...s.map(e=>e.getBoundingClientRect().bottom));const top=[...document.body.querySelectorAll(':scope > .two, :scope > .sec, :scope > div > .two, :scope > div > .sec')].slice(1);
+if(gap>8&&top.length){{const add=Math.min(gap/top.length,30);top.forEach(e=>{{e.style.marginTop=(parseFloat(getComputedStyle(e).marginTop)+add)+'px';}});}}}});
 const ov=await p.evaluate(()=>Math.max(...[...document.querySelectorAll('.sec')].map(e=>e.getBoundingClientRect().bottom))-document.querySelector('.foot').getBoundingClientRect().top);
 console.log('overlap px',ov.toFixed(1));await p.screenshot({{path:{json.dumps(str(OUT))}}});await b.close();}})();'''
 subprocess.run(["node", "-e", js], check=True)

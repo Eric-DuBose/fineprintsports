@@ -113,6 +113,8 @@ def ingame(gid, pre_margin=0.0):
     g = GAMES.set_index("game_id").loc[str(gid)]
     H, A = g.home, g.away
     p["t"] = [secs_left(a, b) for a, b in zip(p.period, p.clock)]
+    p["_o"] = range(len(p))   # keep file order within the same clock, but fix rows filed out of time order
+    p = p.sort_values(["period", "t", "_o"], ascending=[True, False, True], kind="stable").drop(columns="_o")
     p["margin"] = p.home_score - p.away_score
     poss, out = 0, []   # +1 home ball, -1 away ball, 0 loose / dead
     for r in p.itertuples():

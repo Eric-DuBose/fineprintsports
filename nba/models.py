@@ -201,6 +201,41 @@ def comeback(gid):
     return int(max(0, -m.min())) if g.home_score > g.away_score else int(max(0, m.max()))
 
 
+# ---------------------------------------------------------------- how swingy each game was (for rarity, game by game)
+def swing_profile(gid, pre_margin=0.0):
+    """Comeback depth, total swing, last-5-minute swing and biggest single play, from the winner's side.
+    Plays at the same clock (a miss and its rebound, two free throws) are netted into one moment."""
+    g = GAMES.set_index("game_id").loc[str(gid)]
+    p = ingame(gid, pre_margin); p = p[p.type != "Substitution"]
+    w = p.hwp if g.home_score > g.away_score else 1 - p.hwp
+    key = p.period.astype(str) + "|" + p.clock.astype(str)
+    mom = p.groupby(key, sort=False).dwp.sum().abs()
+    late = p[(p.period >= 4) & (p.t <= 300)]
+    return {"game_id": str(gid), "low": float(w[p.t > 0].min()), "swing": float(mom.sum()),
+            "late": float(late.groupby(key[late.index], sort=False).dwp.sum().abs().sum()), "big": float(mom.max())}
+
+
+def season_swings(refresh=False):
+    """Every final's swing profile with walk-forward pregame odds; cached in raw/swings.csv."""
+    f = ROOT / "raw/swings.csv"
+    if f.exists() and not refresh:
+        d = pd.read_csv(f, dtype={"game_id": str})
+        if set(d.game_id) >= set(GAMES.game_id): return d
+    rows = []
+    for gid, g in GAMES.set_index("game_id").iterrows():
+        pre = pregame_wp(g.home, g.away, power(g.date_et))[1] if g.date_et > "2026-10-27" else 0.0
+        rows.append(swing_profile(gid, pre))
+    d = pd.DataFrame(rows); f.parent.mkdir(exist_ok=True); d.to_csv(f, index=False); return d
+
+
+def rarity(gid):
+    """Share of this season's games that were at least this extreme, per swing measure (lower = rarer)."""
+    d = season_swings(); x = d[d.game_id == str(gid)].iloc[0]
+    return {**x.to_dict(), "n": len(d), "p_low": float((d.low <= x.low).mean()), "p_swing": float((d.swing >= x.swing).mean()),
+            "p_late": float((d.late >= x.late).mean()), "p_big": float((d.big >= x.big).mean()),
+            "n_low": int((d.low <= x.low).sum())}
+
+
 # ---------------------------------------------------------------- validation report
 if __name__ == "__main__":
     t = tg(); print(f"{t.game_id.nunique()} games: every box score matches its final")

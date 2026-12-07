@@ -76,18 +76,22 @@ luck3 = {t: 3 * (tw.loc[t, "tpm"] - LG3 * tw.loc[t, "tpa"]) for t in (H, A)}
 luckft = {t: float(pb[pb.team == t].ftm.sum() - pb[pb.team == t].xft.sum()) for t in (H, A)}
 fpm_w = FPM[WIN] - FPM[LOSE]; act_w = SC[WIN] - SC[LOSE]
 comeback = M.comeback(GID)
+RR = M.rarity(GID)
+top = lambda q: f"Top {max(1, round(100 * q))}%"
 # season context for the chips
 def season_rank(col, team, val):
     s = TG[TG.team == team][col]; return int((s > val).sum()) + 1, len(s)
 
 # ---------------------------------------------------------------- chart: win probability river
+# one point per moment: plays at the same clock (a miss and its rebound, free-throw pairs) collapse to where they ended
+CH = P.groupby(P.period.astype(str) + "|" + P.clock.astype(str), sort=False).last().sort_values("mins")
 W_, H_, PADL, PADR, PADT, PADB = 700, 300, 44, 12, 16, 26
 tmax = max(48, float(P.mins.max()))
 X = lambda m: PADL + (W_ - PADL - PADR) * m / tmax
 Y = lambda w: PADT + (H_ - PADT - PADB) * (1 - w)
-pts = " ".join(f"{X(m):.1f},{Y(w):.1f}" for m, w in zip(P.mins, P.hwp))
-area_top = f"M {X(0):.1f},{Y(.5):.1f} L " + " L ".join(f"{X(m):.1f},{Y(max(w, .5)):.1f}" for m, w in zip(P.mins, P.hwp)) + f" L {X(P.mins.iloc[-1]):.1f},{Y(.5):.1f} Z"
-area_bot = f"M {X(0):.1f},{Y(.5):.1f} L " + " L ".join(f"{X(m):.1f},{Y(min(w, .5)):.1f}" for m, w in zip(P.mins, P.hwp)) + f" L {X(P.mins.iloc[-1]):.1f},{Y(.5):.1f} Z"
+pts = " ".join(f"{X(m):.1f},{Y(w):.1f}" for m, w in zip(CH.mins, CH.hwp))
+area_top = f"M {X(0):.1f},{Y(.5):.1f} L " + " L ".join(f"{X(m):.1f},{Y(max(w, .5)):.1f}" for m, w in zip(CH.mins, CH.hwp)) + f" L {X(CH.mins.iloc[-1]):.1f},{Y(.5):.1f} Z"
+area_bot = f"M {X(0):.1f},{Y(.5):.1f} L " + " L ".join(f"{X(m):.1f},{Y(min(w, .5)):.1f}" for m, w in zip(CH.mins, CH.hwp)) + f" L {X(CH.mins.iloc[-1]):.1f},{Y(.5):.1f} Z"
 svg = [f'<svg width="{W_}" height="{H_}" viewBox="0 0 {W_} {H_}">']
 for q in range(0, int(tmax) + 1, 12 if tmax <= 48 else 1):
     if q in (0, 12, 24, 36, 48) or (q > 48 and (q - 48) % 5 == 0):
@@ -181,7 +185,7 @@ if gsl["name"] != best["name"]:
 to_rank, to_n = season_rank("tov", LOSE, tw.loc[LOSE, "tov"])
 late_to = P[(P.period >= 4) & (P.t <= 90) & P.type.str.contains("Turnover", na=False) & (P.team == LOSE)]
 late_by = late_to.p1.value_counts()
-chips = [(pct(low_w), f"{NICK[WIN].upper()}' LOW POINT", f"Down {int(abs(LOW.margin))}, {LOW.clock} left in Q{LOW.period}, " + (f"{NICK[LOSE]}' ball" if LOW.poss != 0 else "loose ball")),
+chips = [(pct(low_w), f"{NICK[WIN].upper()}' LOW POINT", f"Down {int(abs(LOW.margin))}, {LOW.clock} left. {RR['n_low']} of {RR['n']} winners got this low"),
          (f"{int(tw.loc[WIN,'orb'])}–{int(tw.loc[LOSE,'orb'])}", "OFFENSIVE REBOUNDS", f"{NICK[WIN]} won the glass, worth {sg(ff['orbr'])} points"),
          (f"{int(tw.loc[LOSE,'tov'])}", f"{NICK[LOSE].upper()} TURNOVERS", f"Their {'most' if to_rank == 1 else str(to_rank) + ('nd' if to_rank == 2 else 'rd' if to_rank == 3 else 'th') + ' most'} in {to_n} games; {len(late_to)} in the last 90 seconds"),
          (f"{'+' if fpm_w >= 0 else '−'}{abs(fpm_w):.1f}", "FINE PRINT MARGIN", f"{NICK[fpm_lead]} on normal 3PT and FT shooting")]
@@ -218,10 +222,10 @@ h1{{font-family:Lora,serif;font-weight:700;font-size:58px;line-height:1}}
 .two{{display:grid;grid-template-columns:700px 1fr;gap:28px}}
 svg text.ax{{font:700 10.5px Inter;fill:{MUTED};letter-spacing:.06em}} svg text.side{{font:800 11px Inter;letter-spacing:.12em}}
 svg text.num{{font:800 11px Inter;fill:{PAPER}}} svg text.lowl{{font:800 12px Inter;paint-order:stroke;stroke:{PAPER};stroke-width:4px}}
-.sw{{display:grid;grid-template-columns:26px 1fr auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid {INK}25;font-size:14px;line-height:1.3}}
+.sw{{display:grid;grid-template-columns:26px 1fr auto;gap:8px;align-items:center;padding:5px 0;border-bottom:1px solid {INK}25;font-size:14px;line-height:1.3}}
 .sw .n{{width:22px;height:22px;border-radius:50%;background:{INK};color:{PAPER};font-weight:800;font-size:11.5px;display:flex;align-items:center;justify-content:center}}
 .sw .sv{{white-space:nowrap;font-size:14px}} .pre{{font-size:13.5px;line-height:1.4;margin-top:10px}}
-.ff{{padding:7px 0;border-bottom:1px solid {INK}20}} .fn{{font-weight:800;font-size:14.5px;display:flex;justify-content:space-between;align-items:baseline}} .fn span{{font-weight:500;font-size:13px}}
+.ff{{padding:4px 0;border-bottom:1px solid {INK}20}} .fn{{font-weight:800;font-size:14.5px;display:flex;justify-content:space-between;align-items:baseline}} .fn span{{font-weight:500;font-size:13px}}
 .ft{{position:relative;height:18px;margin-top:5px}} .bar{{position:absolute;top:2px;height:14px}} .mid{{position:absolute;left:50%;top:-2px;bottom:-2px;border-left:1.5px solid {INK}}}
 .fv{{position:absolute;top:0;font-weight:800;font-size:13.5px;white-space:nowrap}}
 .verdict{{font-family:Lora,serif;font-weight:700;font-size:25px;line-height:1.2;margin:2px 0 10px}}
@@ -229,6 +233,9 @@ svg text.num{{font:800 11px Inter;fill:{PAPER}}} svg text.lowl{{font:800 12px In
 .fp td{{padding:6px 6px;border-bottom:1px solid {INK}20}}
 .meter{{display:flex;height:34px;margin:12px 0 6px;font-weight:800;color:{PAPER};font-size:15px}} .meter div{{display:flex;align-items:center;padding:0 10px}}
 .note{{font-size:13.5px;line-height:1.4}}
+.rare{{margin-top:8px}} .rh{{font-weight:800;font-size:12.5px;letter-spacing:.1em}} .rh span{{font-weight:500;letter-spacing:0;font-size:12px;margin-left:4px}}
+.rg{{display:grid;grid-template-columns:1fr 1fr;gap:6px 16px;margin-top:6px}} .rg div{{display:grid;grid-template-columns:1fr auto;align-items:baseline;border-top:1px solid {INK}30;padding-top:3px}}
+.rg b{{font-size:13px;font-weight:800}} .rg em{{font-style:normal;font-family:Lora,serif;font-weight:700;font-size:18px;color:{ACCENT}}} .rg span{{grid-column:1/3;font-size:12px;line-height:1.25}}
 .pt{{width:100%;border-collapse:collapse}} .pt th{{font-size:11.5px;font-weight:800;letter-spacing:.06em;text-align:left;padding:2px 6px 5px;border-bottom:1.5px solid {INK}}}
 .pt td{{padding:6px 6px;border-bottom:1px solid {INK}20;vertical-align:middle}} .pn{{font-family:Lora,serif;font-weight:700;font-size:18px;white-space:nowrap}} .pn span{{display:block;font-family:Inter;font-weight:500;font-size:12.5px;color:{INK}}}
 .gs{{font-weight:700;font-size:16px;text-align:right;width:70px}} .wb{{width:150px}} .wv{{font-weight:800;font-size:16px;text-align:right;width:56px}}
@@ -247,7 +254,13 @@ svg text.num{{font:800 11px Inter;fill:{PAPER}}} svg text.lowl{{font:800 12px In
 <div class="two">
  <div class="sec"><div class="sh"><h2>HOW IT SWUNG</h2><span>{NICK[H]} win chance after every play · numbered plays at right</span></div>{CHART}</div>
  <div class="sec"><div class="sh"><h2>THE SWINGS</h2><span>{NICK[WIN]} win chance: before → after</span></div>{"".join(swing_rows)}
- <div class="pre"><b>Before tip:</b> house ratings had {NICK[H]} {sg(r_[H])} and {NICK[A]} {sg(r_[A])} points per 100 possessions vs. an average team, so {NICK[H]} {pct(pre_h)}. {NICK[WIN]} trailed by as many as {comeback}.</div></div>
+ <div class="rare"><div class="rh">HOW RARE <span>vs. all {RR['n']} games this season</span></div>
+ <div class="rg">
+  <div><b>Comeback</b><em>{top(RR['p_low'])}</em><span>Low point {pct(RR['low'])}</span></div>
+  <div><b>Late drama</b><em>{top(RR['p_late'])}</em><span>Swing in the last 5 minutes</span></div>
+  <div><b>Biggest play</b><em>{top(RR['p_big'])}</em><span>One play moved it {100*RR['big']:.0f} pts</span></div>
+  <div><b>Back and forth</b><em>{top(RR['p_swing'])}</em><span>Swing over all 48 minutes</span></div>
+ </div></div></div>
 </div>
 <div class="two" style="grid-template-columns:1fr 1fr">
  <div class="sec"><div class="sh"><h2>WHERE IT WAS WON</h2><span>Four Factors in points of margin</span></div>{"".join(ff_rows)}</div>

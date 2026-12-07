@@ -1,4 +1,6 @@
 out/
 __pycache__/
 *.pyc
+nhl/game/data/xg_model.pkl
+nhl/game/drafts/*.html
 nba/raw/

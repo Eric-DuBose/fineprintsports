@@ -1,0 +1,24 @@
+---
+import "katex/dist/katex.min.css";
+import Base from "../../layouts/Base.astro";
+import { getCollection, render, type CollectionEntry } from "astro:content";
+import { fmtDate } from "../../data/feed";
+import { sport } from "../../data/sports";
+
+export async function getStaticPaths() {
+  const ms = await getCollection("methods");
+  return ms.map((m) => ({ params: { slug: m.id }, props: { m } }));
+}
+const { m } = Astro.props as { m: CollectionEntry<"methods"> };
+const { Content } = await render(m);
+const iso = m.data.updated.toISOString().slice(0, 10);
+---
+<Base title={m.data.title} description={m.data.dek} type="article" active="methods">
+  <article class="prose wrap method">
+    <div class="kicker"><a href="/methods/">Methods</a> · {m.data.sport === "all" ? "All sports" : sport(m.data.sport).name}</div>
+    <h1>{m.data.title}</h1>
+    <p class="dek">{m.data.dek}</p>
+    <div class="byline">Version {m.data.version} · Updated <time datetime={iso}>{fmtDate(iso)}</time></div>
+    <div class="body"><Content /></div>
+  </article>
+</Base>

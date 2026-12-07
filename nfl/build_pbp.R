@@ -11,4 +11,5 @@ for (id in ids) {
     message(id, ": built ", nrow(pbp), " plays")
   } else if (!is.null(pbp)) message(id, ": feed not final yet")
 }
+dir.create("nfl/raw", showWarnings = FALSE, recursive = TRUE)
 if (length(out)) data.table::fwrite(data.table::rbindlist(out, fill = TRUE), "nfl/raw/live_pbp.csv")

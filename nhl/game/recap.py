@@ -32,8 +32,15 @@ SH = [(t, d, a, x) for t, d, a, x, st, g in F["SH"]]
 _STR = {(A, s[0]): s[4] for s in F["SA"]} | {(H, s[0]): s[4] for s in F["SH"]}
 GOAL_SHOT = {A: [g[0] for g in GOALS if g[1] == A], H: [g[0] for g in GOALS if g[1] == H]}
 XGA, XGH = sum(s[3] for s in SA), sum(s[3] for s in SH)
-DTW_A = round((1 - F["dtw_home"]) * 100)
+DTW_A = round((1 - F["dtw_home"]) * 100, 1)
+import datetime as _dt, brand  # noqa: E402
+_start = _dt.datetime.fromisoformat(F["start_utc"].replace("Z", "+00:00")) - _dt.timedelta(hours=5)
+START_ET = _start.strftime("%-I:%M %p ET")
+DATELINE = _start.strftime("%A, %B %-d, %Y").upper()
+OZ_A = F["oz"][aid] / (F["oz"][aid] + F["oz"][hid]) * 100
+FO_IMP_A = -F["fo_impact_home"] * 100   # win-chance points the away team gained from chances off won draws (net)
 wp_at = F["wp_at"]
+FOP_A = F["fo_wins"][aid] / (F["fo_wins"][aid] + F["fo_wins"][hid]) * 100
 FO_DOTS = [(x, y, v[0], v[1], v[2], v[3]) for (x, y), v in F["fo_dots"].items()]
 DECIDER = F["decider"]
 
@@ -189,7 +196,33 @@ def rink_svg(sh, team, c, w=276, h=240):
 
 def meter(pct_a):
     return (f'<div class="meter"><div class="mbar"><i style="width:{pct_a}%;background:{AC}"></i><i style="width:{100-pct_a}%;background:{HC}"></i></div>'
-            f'<div class="mlab"><span style="color:{AC}">{AN} <b>{pct_a}%</b></span><span style="color:{HC}"><b>{100-pct_a}%</b> {HN}</span></div></div>')
+            f'<div class="mlab"><span style="color:{AC}">{AN} <b>{pct_a:.1f}%</b></span><span style="color:{HC}"><b>{100-pct_a:.1f}%</b> {HN}</span></div></div>')
+
+
+def ordinal(n):
+    return f"{n}{'th' if 10 <= n % 100 <= 20 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')}"
+
+
+def ridge(g, c, w=210, h=40, lo=-4.0, hi=4.0):
+    """League distribution of single-start GSAx (gray), the goalie's own starts (dots), tonight (line)."""
+    import numpy as np
+    L = np.clip(np.array(F["league_gsax"]), lo, hi)
+    xs = np.linspace(lo, hi, 120); bw = 0.45
+    dens = np.exp(-0.5 * ((xs[:, None] - L[None, :]) / bw) ** 2).sum(1); dens /= dens.max()
+    X = lambda v: 4 + (min(max(v, lo), hi) - lo) / (hi - lo) * (w - 8)
+    base = h - 9
+    path = f"M{X(lo)},{base} " + " ".join(f"L{X(x):.1f},{base - d * (base - 4):.1f}" for x, d in zip(xs, dens)) + f" L{X(hi)},{base} Z"
+    s = f'<path d="{path}" fill="#1A1612" fill-opacity=".13" stroke="#1A1612" stroke-opacity=".35" stroke-width="1"/>'
+    s += f'<line x1="{X(0)}" x2="{X(0)}" y1="3" y2="{base}" stroke="#1A1612" stroke-opacity=".35" stroke-dasharray="2 2"/>'
+    s += "".join(f'<circle cx="{X(v):.1f}" cy="{base + 4}" r="3" fill="{c}" fill-opacity=".45"/>' for v in g["mine"])
+    tx = X(g["gsax"])
+    s += f'<line x1="{tx:.1f}" x2="{tx:.1f}" y1="2" y2="{base + 6}" stroke="{c}" stroke-width="2.5"/><circle cx="{tx:.1f}" cy="{base + 4}" r="4.5" fill="{c}" stroke="#F4EFE6" stroke-width="1.5"/>'
+    s += (f'<text x="4" y="{h}" font-size="9" font-weight="700" fill="#3B342C">{lo:+.0f}</text>'
+          f'<text x="{w-4}" y="{h}" font-size="9" font-weight="700" fill="#3B342C" text-anchor="end">{hi:+.0f}</text>')
+    return f'<svg width="{w}" height="{h+2}" viewBox="0 0 {w} {h+2}">{s}</svg>'
+
+
+STAR = '<svg width="30" height="30" viewBox="0 0 24 24"><path fill="{c}" d="M12 1.8l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.9l-6.4 3.5 1.4-7.1-5.3-5 7.2-.9z"/></svg>'
 
 
 def bar(v, c):  # percentile bar 0-100
@@ -199,11 +232,15 @@ def bar(v, c):  # percentile bar 0-100
 CSS = """
 :root{--paper:#F4EFE6;--ink:#1A1612;--mute:#4A4238;--red:#B4361B}
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{width:1200px;height:1500px;background:var(--paper)}
+html,body{width:1200px;height:1640px;background:var(--paper)}
 body{font-family:Inter,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
-.page{width:1200px;height:1500px;padding:14px 44px 10px;display:flex;flex-direction:column;position:relative}
+.page{width:1200px;height:1640px;padding:14px 44px 10px;display:flex;flex-direction:column;position:relative}
 .mock{background:var(--red);color:#fff;font-weight:800;font-size:11px;letter-spacing:.14em;padding:3px 8px;border-radius:3px;margin-left:10px}
 h1,.lora,.ls td.t,.cn{font-family:Lora,serif}
+.mast{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding-bottom:8px;margin-bottom:10px;border-bottom:2px solid var(--ink)}
+.mast>div:last-child{justify-self:end}
+.dateline{font-size:12.5px;font-weight:800;letter-spacing:.24em;color:var(--ink);border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:5px 14px}
+.recs{display:flex;gap:22px;font-size:15px;font-weight:700;margin-top:6px}.recs span b{font-family:Lora,serif;font-size:17px}.recs em{font-style:normal;font-weight:600;color:#2A241E}
 .top{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px double var(--ink);padding-bottom:10px;margin-top:4px}
 .kicker{font-size:13px;font-weight:800;letter-spacing:.22em;color:var(--red)}
 h1{font-weight:700;font-size:50px;line-height:1.04;margin-top:4px}
@@ -215,7 +252,7 @@ h1 .ot b{font-weight:900;font-size:30px;letter-spacing:.04em;margin-top:2px}
 .ls{border-collapse:collapse;font-size:15px;font-weight:700}
 .ls th{font-size:11px;letter-spacing:.14em;color:var(--mute);padding:0 9px 3px;text-align:center}
 .ls td{padding:3px 9px;text-align:center;border-top:1px solid #1A161230}.ls td.t{text-align:left;font-size:17px}
-.ls td.f{font-size:20px;font-weight:800}
+.ls td.f{font-size:20px;font-weight:800}.ls th small{display:block;font-size:9px;letter-spacing:.1em;margin-top:1px}
 .deck{font-family:Lora,serif;font-size:19px;line-height:1.35;padding:10px 0 8px}
 .calls{display:grid;grid-template-columns:repeat(4,1fr);border-top:4px solid var(--ink);border-bottom:1px solid var(--ink)}
 .call{padding:9px 14px 10px 0}.call+.call{border-left:1px solid #1A161230;padding-left:14px}
@@ -233,13 +270,16 @@ h1 .ot b{font-weight:900;font-size:30px;letter-spacing:.04em;margin-top:2px}
 .kv .h{font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--mute)}
 .kv b{font-weight:800;text-align:right}
 .rinks{display:flex;gap:14px}.rinks .cap{font-size:12.5px;font-weight:800;letter-spacing:.1em;text-align:center;margin:0 0 3px}
-.star{display:grid;grid-template-columns:30px 1fr auto;align-items:center;gap:3px 10px;padding:13px 0;border-bottom:1px solid #1A161230}
+.star{display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:3px 10px;padding:13px 0;border-bottom:1px solid #1A161230}
 .star .n{font-family:Lora,serif;font-size:26px;font-weight:700;color:var(--red)}
 .star .cn{font-size:20px;font-weight:700}.star .gs{font-family:Lora,serif;font-size:26px;font-weight:700}
 .star .why{grid-column:2/4;font-size:14.5px;font-weight:600}
 .pbar{display:inline-block;width:90px;height:9px;background:#1A161214;vertical-align:middle;margin-right:6px}.pbar i{display:block;height:100%}
 .pv{font-size:13px}
-.st td{padding:8px 6px;font-size:15px;font-weight:600;border-bottom:1px solid #1A161230}.st{border-collapse:collapse;width:100%}
+.st td{padding:6px 6px;font-size:15px;font-weight:600;border-bottom:1px solid #1A161230;vertical-align:middle}
+.st td small{display:block;font-size:12px;font-weight:600;color:#3B342C;margin-top:2px}
+.st td.gx{font-family:Lora,serif;font-size:24px;font-weight:700}.st td.gp{font-family:Lora,serif;font-size:22px;font-weight:700;text-align:center}
+.gnote{font-size:11px;line-height:1.35;font-weight:600;color:#3B342C;margin-top:5px}.st{border-collapse:collapse;width:100%}
 .st th{font-size:11px;letter-spacing:.12em;color:var(--mute);text-align:left;padding:0 6px 3px}
 .fp{background:#1A1612;color:#F4EFE6;padding:12px 16px;margin-top:10px}
 .fp h3{font-size:12px;letter-spacing:.2em;font-weight:800;color:#F2B8A8}.fp p{font-family:Lora,serif;font-size:18px;line-height:1.35;margin-top:5px}
@@ -252,7 +292,7 @@ h1 .ot b{font-weight:900;font-size:30px;letter-spacing:.04em;margin-top:2px}
 .sw-d{font-size:13px;font-weight:800;text-align:right}.sw-d em{font-style:normal}
 .zone{font-size:13px;font-weight:600;line-height:1.45;margin-top:4px;text-align:left;padding:0 4px}.zone b{font-weight:800}
 .ssplit{display:grid;grid-template-columns:auto 1fr 1fr 1fr 1fr 1fr;gap:2px 14px;font-size:13.5px;font-weight:600;margin-top:4px}
-.ssplit .h{font-size:11px;font-weight:800;letter-spacing:.12em;color:#3B342C}.ssplit b{font-weight:800}.ssplit .lead{font-weight:800;text-decoration:underline;text-underline-offset:3px}
+.ssplit .h{font-size:11px;font-weight:800;letter-spacing:.12em;color:#3B342C}.ssplit b{font-weight:800}.ssplit span{font-weight:500}.ssplit .lead{font-weight:900}
 .fpband{border-bottom:1px solid #1A1612;padding:10px 0 10px;margin:0;display:flex;gap:18px;align-items:baseline}
 .fpband h3{font-size:12px;letter-spacing:.2em;font-weight:800;color:#B4361B;white-space:nowrap}.fpband p{font-family:Lora,serif;font-size:19px;line-height:1.35;color:#1A1612}
 .calls{margin-top:10px}
@@ -267,6 +307,9 @@ h1 .ot b{font-weight:900;font-size:30px;letter-spacing:.04em;margin-top:2px}
 .fo-lab{font-size:11.5px;font-weight:700;line-height:1.3;margin-top:2px}
 .fo-side .fo-note{font-size:12.5px;margin-top:8px}
 .fo-head{display:flex;justify-content:space-between;font-size:13px;font-weight:600;margin:2px 0 0}.fo-head b{font-weight:800}
+.fo-bottom{display:flex;gap:12px;align-items:center;border-top:1px solid var(--ink);margin-top:6px;padding-top:7px;font-size:13px;line-height:1.35;font-weight:600}
+.fo-bottom>b{font-size:11px;letter-spacing:.16em;color:var(--red);white-space:nowrap}.fo-bottom b{font-weight:800}
+.fo-score{font-family:Lora,serif;font-size:30px;font-weight:700;line-height:1}
 .fo-note{font-size:13.5px;line-height:1.4;font-weight:600;margin-top:7px}.fo-note b{font-weight:800}
 footer{display:flex;justify-content:space-between;gap:24px;border-top:1px solid var(--ink);padding-top:7px;margin-top:auto;font-size:11px;color:#3B342C;line-height:1.5}
 footer b{color:var(--ink)}
@@ -318,8 +361,14 @@ def faceoffs(w=392, h=188):
             f'<div class="fo-lab">draws won</div>'
             f'<div class="fo-big2"><b style="color:{AC}">{cx_t:.2f}</b><span>–</span><b style="color:{HC}">{tx_t:.2f}</b></div>'
             f'<div class="fo-lab">xG off won draws ({cx_t/XGA*100:.0f}% and {tx_t/XGH*100:.0f}% of each team\'s total)</div>'
-            f'<div class="fo-note">{AN if d > 0 else HN} won {abs(d)} more draws, an edge worth about <b>{abs(d)/75:.2f} goals</b>.{DECIDER}</div></div>')
-    return f'<div class="fo-wrap"><svg width="{w}" height="{h}" viewBox="0 0 {w} {h}">{s}</svg>{side}</div>'
+            f'<div class="fo-note">{AN if d > 0 else HN} won {abs(d)} more draws, an edge worth about <b>{abs(d)/73:.2f} goals</b>.{DECIDER}</div></div>')
+    imp = FO_IMP_A; lead = AN if imp >= 0 else HN
+    grade = "barely mattered" if abs(imp) < 2 else "a minor factor" if abs(imp) < 5 else "a real factor" if abs(imp) < 10 else "swung it"
+    dtw_nofo = (1 - F["dtw_home_nofo"]) * 100
+    bottom = (f'<div class="fo-bottom"><b>BOTTOM LINE</b><span class="fo-score" style="color:{AC if imp >= 0 else HC}">{abs(imp):.1f}</span>'
+              f'<span>win-chance points to the {lead}: draws were <b>{grade}</b>. Take away every chance created off a won draw and '
+              f'{AP}\'s Deserve to Win goes from {DTW_A:.1f}% to {dtw_nofo:.1f}%.</span></div>')
+    return f'<div class="fo-wrap"><svg width="{w}" height="{h}" viewBox="0 0 {w} {h}">{s}</svg>{side}</div>{bottom}'
 
 
 def zone_line(sh, team):
@@ -339,6 +388,13 @@ def record(abbr):
     return ""
 
 
+def points(abbr):
+    import csv
+    for r in csv.DictReader(open(ROOT / f"data/standings_{F['date']}.csv")):
+        if r["team"] == abbr: return 2 * int(r["w"]) + int(r["otl"])
+    return ""
+
+
 def hd(sh):  # inner-slot unblocked shots
     return sum(1 for t, d, a, x in sh if zone_of(d * math.sin(math.radians(a)), d * math.cos(math.radians(a))) == "Inner slot")
 
@@ -346,6 +402,13 @@ def hd(sh):  # inner-slot unblocked shots
 # ---------- copy (Reporter), every number below is printed by gamedata.py and checked ----------
 peak_m, peak = max(((m / 10, wp_at(m / 10)) for m in range(0, int(END * 10))), key=lambda q: q[1])
 hughes_left = 60 - GOALS[-2][0]
+def verdict_line():
+    lead, p = (AP, DTW_A) if DTW_A >= 50 else (HP, 100 - DTW_A)
+    if p >= 70: return f"{lead} carried the play."
+    if p >= 57: return f"{lead} had the better of it."
+    return "A coin flip on the shots."
+
+
 COPY = dict(
     fine_print=(f"{AP} outshot the {HN} {F['A']['sog']}-{F['H']['sog']} and won the expected-goals battle {XGA:.2f} to {XGH:.2f}. "
                 f"New York turned its {XGH:.2f} into three goals and led with {int(hughes_left)}:{round(hughes_left % 1 * 60):02d} left, "
@@ -354,7 +417,7 @@ COPY = dict(
            (f"{F['A']['sog']}-{F['H']['sog']}", "Shots on goal for Colorado"),
            (f"{len(SA)}-{len(SH)}", "Unblocked shot attempts, Colorado more than doubling New York"),
            ("2", f"Goals for Will Cuylle, on {[s for s in F['stars'] if s['name'] == 'Will Cuylle'][0]['ixg']:.2f} expected")],
-    verdict=f"On these shots, Colorado wins about {round(DTW_A / 10)} times in 10.",
+    verdict=verdict_line(),
     vt=f"Replaying every shot at league-average goaltending, Colorado wins {DTW_A}% of the time. The Rangers' finishing kept them in it: three goals on {XGH:.2f} expected.",
 )
 
@@ -372,7 +435,7 @@ def star_note(s):
 
 def page():
     top3 = F["stars"][:3]
-    stars_html = "".join(f'<div class="star"><span class="n">{i+1}</span><span class="cn" style="color:{build.team_ink(F["ab"][s["team"]])}">{s["name"]}</span>'
+    stars_html = "".join(f'<div class="star"><span class="n">{STAR.format(c=build.team_ink(F["ab"][s["team"]]))}</span><span class="cn" style="color:{build.team_ink(F["ab"][s["team"]])}">{s["name"]}</span>'
                          f'<span class="gs">{s["gs"]:.2f}</span><span class="why">{star_note(s)}</span></div>' for i, s in enumerate(top3))
     def per(sh):
         b = [0.0] * 4
@@ -385,19 +448,22 @@ def page():
               f'<span style="color:{HC}"><b>{H}</b></span>' + "".join(cell(v, o) for v, o in zip(ph_, pa)) + f'<b>{XGH:.2f}</b></div>')
     ls = F["linescore"]
     a5 = sum(s[3] for s in F["SA"] if s[4] == "5v5"); h5 = sum(s[3] for s in F["SH"] if s[4] == "5v5")
-    gl = lambda t, c: "".join(f'<tr><td style="color:{c}"><b>{g["name"]}</b></td><td>{g["saves"]}/{g["sa"]}</td><td><b>{(g["gsax"] if abs(g["gsax"]) >= .05 else 0):+.1f}</b></td><td>{bar(g["pct"], c)}</td></tr>' for g in F["goalies"][t])
+    gl = lambda t, c: "".join(f'<tr><td style="color:{c}"><b>{g["name"]}</b><small>{g["saves"]} saves on {g["sa"]}</small></td>'
+                              f'<td class="gx" style="color:{c}">{(g["gsax"] if abs(g["gsax"]) >= .05 else 0):+.1f}</td><td>{ridge(g, c)}</td>'
+                              f'<td class="gp" style="color:{c}">{ordinal(g["pct"])}</td><td class="gp" style="color:{c}">{ordinal(g["own_pct"])}</td></tr>' for g in F["goalies"][t])
     winner_home = F["H"]["score"] > F["A"]["score"]
     W, L = ((HN, HC, F["H"]["score"]), (AN, AC, F["A"]["score"])) if winner_home else ((AN, AC, F["A"]["score"]), (HN, HC, F["H"]["score"]))
     calls = "".join(f'<div class="call"><b>{n}</b><span>{t}</span></div>' for n, t in COPY["calls"])
     return f"""<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body><div class="page">
-  {build._mh("hockey", size=40, word=24)}
+  <div class="mast">{brand.brand_html(40, "hockey", tagline=True, word=24)}<div class="dateline">{DATELINE}</div>{brand.handles_html()}</div>
   <header class="top">
     <div><div class="kicker">THE SCORE VS. THE SHOTS <span class="mock">DRAFT · FP-xG v1</span></div>
       <h1><span style="color:{W[1]}">{W[0]} {W[2]}</span><span class="v">,</span> <span style="color:{L[1]}">{L[0]} {L[2]}</span>{f'<span class="ot"><i>FINAL</i><b>{FINAL_TAG}</b></span>' if FINAL_TAG else ''}</h1>
-      <div class="sub">{F["H"]["placeName"]["default"]} · Dec 5, 2026 · {AP} {record(A)} · {HP} {record(H)}</div></div>
-    <table class="ls"><tr><th></th><th>1</th><th>2</th><th>3</th>{"<th>OT</th>" if F["ot"] else ""}<th>F</th><th>SOG</th><th>xG</th></tr>
-      <tr><td class="t" style="color:{AC}">{A}</td>{"".join(f"<td>{v}</td>" for v in ls[aid][:4 if F["ot"] else 3])}<td class="f">{F["A"]["score"]}</td><td>{F["A"]["sog"]}</td><td>{XGA:.2f}</td></tr>
-      <tr><td class="t" style="color:{HC}">{H}</td>{"".join(f"<td>{v}</td>" for v in ls[hid][:4 if F["ot"] else 3])}<td class="f">{F["H"]["score"]}</td><td>{F["H"]["sog"]}</td><td>{XGH:.2f}</td></tr></table>
+      <div class="recs"><span style="color:{AC}">{AP} <b>{record(A)}</b> <em>· {points(A)} pts</em></span><span style="color:{HC}">{HP} <b>{record(H)}</b> <em>· {points(H)} pts</em></span></div>
+      <div class="sub">{F["H"]["placeName"]["default"]} · {START_ET}</div></div>
+    <table class="ls"><tr><th></th><th>1</th><th>2</th><th>3</th>{"<th>OT</th>" if F["ot"] else ""}<th>F</th><th>SOG</th><th>FO%</th><th>xG<small>ALL</small></th><th>xG<small>5v5</small></th></tr>
+      <tr><td class="t" style="color:{AC}">{A}</td>{"".join(f"<td>{v}</td>" for v in ls[aid][:4 if F["ot"] else 3])}<td class="f">{F["A"]["score"]}</td><td>{F["A"]["sog"]}</td><td>{FOP_A:.0f}%</td><td>{XGA:.2f}</td><td>{a5:.2f}</td></tr>
+      <tr><td class="t" style="color:{HC}">{H}</td>{"".join(f"<td>{v}</td>" for v in ls[hid][:4 if F["ot"] else 3])}<td class="f">{F["H"]["score"]}</td><td>{F["H"]["sog"]}</td><td>{100-FOP_A:.0f}%</td><td>{XGH:.2f}</td><td>{h5:.2f}</td></tr></table>
   </header>
   <div class="fpband"><h3>THE FINE PRINT</h3><p>{COPY["fine_print"]}</p></div>
   <div class="calls">{calls}</div>
@@ -408,26 +474,27 @@ def page():
       <div class="verdict">{COPY["verdict"]}</div>
       <div class="vt">{COPY["vt"]}</div>
       <div class="kv"><span class="h"></span><span class="h" style="color:{AC}">{A}</span><span class="h" style="color:{HC}">{H}</span>
-        <span>5-on-5 xG share</span><b>{a5/(a5+h5)*100:.0f}%</b><b>{h5/(a5+h5)*100:.0f}%</b><span>Inner-slot chances</span><b>{hd(SA)}</b><b>{hd(SH)}</b>
+        <span>5-on-5 xG share</span><b>{a5/(a5+h5)*100:.0f}%</b><b>{h5/(a5+h5)*100:.0f}%</b><span>Offensive-zone time<sup>*</sup></span><b>{OZ_A:.0f}%</b><b>{100-OZ_A:.0f}%</b><span>Inner-slot chances</span><b>{hd(SA)}</b><b>{hd(SH)}</b>
         <span>Power plays (goals)</span><b>{F["ppo"][aid]} ({F["ppg"][aid]})</b><b>{F["ppo"][hid]} ({F["ppg"][hid]})</b></div>
     </div>
   </div>
   <div class="row">
     <div style="flex:0 0 520px">
-      <div class="panel"><div class="ph"><h2>THE SHOTS SAID</h2><em>Cumulative xG · dashed = 5v5 · shaded = power plays</em></div>{xg_svg()}{ssplit}</div>
+      <div class="panel"><div class="ph"><h2>TILTING THE ICE</h2><em>Cumulative xG · dashed = 5v5 · shaded = power plays</em></div>{xg_svg()}{ssplit}</div>
       <div class="panel" style="margin-top:14px"><div class="ph"><h2>FINE PRINT THREE STARS</h2></div>{stars_html}</div>
     </div>
     <div style="flex:1">
       <div class="panel"><div class="ph"><h2>WHERE THEY CAME FROM</h2><em>Heat = xG · each zone: total xG, shots, xG per shot</em></div>
         <div class="rinks"><div><div class="cap" style="color:{AC}">{AP.upper()}</div>{rink_svg(SA, A, AC)}<div class="zone">{zone_line(SA, A)}</div></div>
         <div><div class="cap" style="color:{HC}">{HN.upper()}</div>{rink_svg(SH, H, HC)}<div class="zone">{zone_line(SH, H)}</div></div></div></div>
-      <div class="panel" style="margin-top:14px"><div class="ph"><h2>IN GOAL</h2><em>Percentile vs. all starts this season</em></div>
-        <table class="st"><tr><th>Goalie</th><th>Saves</th><th>GSAx</th><th>Percentile</th></tr>{gl(hid, HC)}{gl(aid, AC)}</table></div>
+      <div class="panel" style="margin-top:14px"><div class="ph"><h2>IN GOAL: GOALS SAVED ABOVE EXPECTED</h2><em>Percentile of tonight's start</em></div>
+        <table class="st"><tr><th>Goalie</th><th>GSAx</th><th>Tonight vs. this season</th><th>vs. NHL</th><th>vs. own</th></tr>{gl(hid, HC)}{gl(aid, AC)}</table>
+        <div class="gnote">GSAx = goals saved above expected: the FP-xG of shots faced minus goals allowed. Gray: every NHL start this season (15+ shots). Dots: his own starts. Line: tonight.</div></div>
       <div class="panel" style="margin-top:14px"><div class="ph"><h2>FACEOFFS: DID THE DRAW DRIVE IT?</h2><em>Dot = draws won · xG within 20 sec</em></div>{faceoffs()}</div>
     </div>
   </div>
   <footer><div><b>Expected goals (xG)</b>: chance an unblocked shot scores, from FP-xG v1, The Fine Print's own shot model (trained on the last three seasons, validated on seasons it never saw). <b>Deserve to win</b>: every shot replayed 10,000 times at average goaltending.
-    <b>Game Score</b>: published weights (Luszczyszyn), on-ice goals via +/-; goalies by saves and goals against.</div>
+    <b>*Offensive-zone time</b>: estimated from the gaps between play-by-play events, credited to the zone of the earlier event. <b>Game Score</b>: published weights (Luszczyszyn), on-ice goals via +/-; goalies by saves and goals against.</div>
     <div style="text-align:right;white-space:nowrap"><b>Data</b>: NHL play-by-play<br>Models: The Fine Print</div></footer>
 </div></body></html>"""
 
@@ -436,6 +503,6 @@ if __name__ == "__main__":
     OUT.parent.mkdir(exist_ok=True)
     h = OUT.with_suffix(".html"); h.write_text(page())
     subprocess.run(["google-chrome", "--headless=new", "--no-sandbox", "--disable-gpu", "--hide-scrollbars",
-                    "--force-device-scale-factor=2", "--window-size=1200,1500", f"--screenshot={OUT}", h.as_uri()],
+                    "--force-device-scale-factor=2", "--window-size=1200,1640", f"--screenshot={OUT}", h.as_uri()],
                    check=True, capture_output=True)
     print("wrote", OUT)

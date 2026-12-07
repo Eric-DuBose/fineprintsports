@@ -161,11 +161,12 @@ def build(game_id):
     SH, SA = shot_tuples(hid), shot_tuples(aid)
 
     # deserve to win: replay unblocked non-empty-net shots
-    rng = np.random.default_rng(7)
-    ph = np.array([s[3] for s in SH if s[4] != "EN"]); pa = np.array([s[3] for s in SA if s[4] != "EN"])
-    n = 10000
-    gh = (rng.random((n, len(ph))) < ph).sum(1); ga = (rng.random((n, len(pa))) < pa).sum(1)
-    dtw_home = float(((gh > ga).sum() + (gh == ga).sum() * ot_home) / n)
+    def replay(sh_h, sh_a, n=10000):
+        rng = np.random.default_rng(7)
+        ph = np.array([s[3] for s in sh_h if s[4] != "EN"]); pa = np.array([s[3] for s in sh_a if s[4] != "EN"])
+        gh = (rng.random((n, len(ph))) < ph).sum(1); ga = (rng.random((n, len(pa))) < pa).sum(1)
+        return float(((gh > ga).sum() + (gh == ga).sum() * ot_home) / n)
+    dtw_home = replay(SH, SA)
 
     # goalies
     def goalie_line(team):
@@ -196,6 +197,8 @@ def build(game_id):
             mine = (gg.xga - gg.ga)[gg.index.get_level_values(1) == g["pid"]]
             g["season_rank"] = int((mine > g["gsax"] + 1e-9).sum()) + 1
             g["season_starts"] = int(len(mine))
+            g["mine"] = [float(v) for v in mine.values]
+            g["own_pct"] = int(round((mine.values < g["gsax"] - 1e-9).mean() * 100)) if len(mine) else 50
 
     # Game Score (Luszczyszyn weights; on-ice GF/GA approximated by +/-)
     a1 = {}; a2 = {}
@@ -249,6 +252,28 @@ def build(game_id):
         nxt = fo_times[i + 1] if i + 1 < len(fo_times) else 999
         win = gs[(gs.team_id == w) & (gs.minute > m) & (gs.minute <= min(m + 20 / 60, nxt))]
         fo_dots[dot][2 if w == aid else 3] += float(win.xg.sum())
+    # faceoff impact: deserve-to-win with every chance created off a won draw removed
+    def off_draw(team, m_):
+        for i, (m, w, dot, per) in enumerate(fo_log):
+            nxt = fo_times[i + 1] if i + 1 < len(fo_times) else 999
+            if w == team and m < m_ <= min(m + 20 / 60, nxt): return True
+        return False
+    dtw_home_nofo = replay([s_ for s_ in SH if not off_draw(hid, s_[0])], [s_ for s_ in SA if not off_draw(aid, s_[0])])
+    fo_impact_home = dtw_home - dtw_home_nofo   # win-chance points home gained from chances off its own won draws, net of the away team's
+
+    # offensive-zone time (estimate): time between consecutive live events, credited to the zone the earlier event happened in
+    oz = {hid: 0.0, aid: 0.0, "N": 0.0}
+    live = [p for p in plays if p["periodDescriptor"].get("periodType") != "SO"]
+    for p, q in zip(live, live[1:]):
+        if p["typeDescKey"] in ("stoppage", "period-end", "goal", "game-end", "penalty", "delayed-penalty"): continue
+        if q["periodDescriptor"]["number"] != p["periodDescriptor"]["number"]: continue
+        d = p.get("details", {}); z, own = d.get("zoneCode"), d.get("eventOwnerTeamId")
+        if z is None or own is None: continue
+        dt = (minute(q) - minute(p)) * 60
+        if dt <= 0 or dt > 60: continue
+        if z == "N": oz["N"] += dt
+        else: oz[own if z == "O" else (aid if own == hid else hid)] += dt
+
     # winning goal off a draw?
     if goals:
         wg = goals[-1]
@@ -280,7 +305,8 @@ def build(game_id):
     return dict(game_id=game_id, date=pbp["gameDate"], hid=hid, aid=aid, H=H, A=A, ab=ab, names=names, goals=goals, pens=pens, pps=pps,
                 SH=SH, SA=SA, end_m=end_m, wp_at=wp_at, dtw_home=dtw_home, goalies=goalies, stars=stars, fo_dots=fo_dots,
                 fo_wins=fo_wins, decider=decider, ppo=ppo, ppg=ppg, linescore=linescore, big=big, ot=end_m > 60,
-                outcome=pbp.get("gameOutcome", {}).get("lastPeriodType", "REG"), gs=gs, last=last, full=full, ot_home=ot_home)
+                outcome=pbp.get("gameOutcome", {}).get("lastPeriodType", "REG"), gs=gs, start_utc=pbp.get("startTimeUTC"),
+                league_gsax=[float(v) for v in gg_gsax], dtw_home_nofo=dtw_home_nofo, fo_impact_home=fo_impact_home, oz=oz, last=last, full=full, ot_home=ot_home)
 
 
 if __name__ == "__main__":

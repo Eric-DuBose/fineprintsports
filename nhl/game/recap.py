@@ -1,7 +1,7 @@
 """NHL post-game recap, built from real play-by-play and The Fine Print's house models (nhl/game/SPEC.md, item 2).
 
 python3 nhl/game/recap.py GAME_ID   ->  nhl/game/drafts/recap_GAME_ID.png
-Data: NHL play-by-play (nhl/game/fetch_pbp.py). xG: FP-xG v0 (nhl/game/xg.py). Not for posting until approved.
+Data: NHL play-by-play (nhl/game/fetch_pbp.py). xG: FP-xG v1 (nhl/game/xg.py). Not for posting until approved.
 Copy lines (fine print, callouts, verdict, star notes) live in COPY below and are checked against the facts printed by gamedata.py.
 """
 import math, pathlib, subprocess, sys
@@ -350,7 +350,7 @@ COPY = dict(
            (f"{F['A']['sog']}-{F['H']['sog']}", "Shots on goal for Colorado"),
            (f"{len(SA)}-{len(SH)}", "Unblocked shot attempts, Colorado more than doubling New York"),
            ("2", f"Goals for Will Cuylle, on {[s for s in F['stars'] if s['name'] == 'Will Cuylle'][0]['ixg']:.2f} expected")],
-    verdict=f"On these shots, Colorado wins about 7 times in 10.",
+    verdict=f"On these shots, Colorado wins about {round(DTW_A / 10)} times in 10.",
     vt=f"Replaying every shot at league-average goaltending, Colorado wins {DTW_A}% of the time. The Rangers' finishing kept them in it: three goals on {XGH:.2f} expected.",
 )
 
@@ -388,7 +388,7 @@ def page():
     return f"""<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body><div class="page">
   {build._mh("hockey", size=40, word=24)}
   <header class="top">
-    <div><div class="kicker">THE SCORE VS. THE SHOTS <span class="mock">DRAFT · FP-xG v0</span></div>
+    <div><div class="kicker">THE SCORE VS. THE SHOTS <span class="mock">DRAFT · FP-xG v1</span></div>
       <h1><span style="color:{W[1]}">{W[0]} {W[2]}</span> <span class="v">over</span> <span style="color:{L[1]}">{L[0]} {L[2]}</span></h1>
       <div class="sub">{"Overtime · " if F["outcome"] == "OT" else "Shootout · " if F["outcome"] == "SO" else ""}{F["H"]["placeName"]["default"]} · Dec 5, 2026 · {AP} {record(A)} · {HP} {record(H)}</div></div>
     <table class="ls"><tr><th></th><th>1</th><th>2</th><th>3</th>{"<th>OT</th>" if F["ot"] else ""}<th>F</th><th>SOG</th><th>xG</th></tr>
@@ -422,7 +422,7 @@ def page():
       <div class="panel" style="margin-top:14px"><div class="ph"><h2>FACEOFFS: DID THE DRAW DRIVE IT?</h2><em>Dot = draws won · xG within 20 sec</em></div>{faceoffs()}</div>
     </div>
   </div>
-  <footer><div><b>Expected goals (xG)</b>: chance an unblocked shot scores, from FP-xG v0, The Fine Print's own shot model (trained on 2025-26, tested on this season). <b>Deserve to win</b>: every shot replayed 10,000 times at average goaltending.
+  <footer><div><b>Expected goals (xG)</b>: chance an unblocked shot scores, from FP-xG v1, The Fine Print's own shot model (trained on the last three seasons, validated on seasons it never saw). <b>Deserve to win</b>: every shot replayed 10,000 times at average goaltending.
     <b>Game Score</b>: published weights (Luszczyszyn), on-ice goals via +/-; goalies by saves and goals against.</div>
     <div style="text-align:right;white-space:nowrap"><b>Data</b>: NHL play-by-play<br>Models: The Fine Print</div></footer>
 </div></body></html>"""

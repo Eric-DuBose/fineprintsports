@@ -49,7 +49,8 @@ def fit_wp(ev_all):
     isg = reg.type == "goal"
     reg = reg.assign(hg=(isg & (reg.team_id == reg.home_id)).groupby(reg.game_id).cumsum(),
                      ag=(isg & (reg.team_id != reg.home_id)).groupby(reg.game_id).cumsum())
-    sit = reg.situation.astype(str).str.zfill(4)
+    reg = reg[pd.to_numeric(reg.situation, errors="coerce").notna()]
+    sit = pd.to_numeric(reg.situation).astype(int).astype(str).str.zfill(4)
     sk = sit.str[2].astype(int) - sit.str[1].astype(int)
     rem = (3600 - ((reg.period - 1) * 1200 + reg.sec)).clip(lower=0) / 3600
     X = _wp_X((reg.hg - reg.ag).values, rem.values, sk.values)

@@ -1,0 +1,183 @@
+"""Automatic NHL game-end recaps (Eric, Dec 7 2026): every final gets The Score vs. the Shots recap, posted to X and
+Bluesky. Run by .github/workflows/nhl-live.yml every 15 minutes while NHL games are on.
+
+  python nhl/game/live.py candidates        game ids that went final (today or yesterday, ET) and have no recap yet
+  python nhl/game/live.py fetch <ids>       pull their play-by-play, box score and post-game standings (NHL API)
+  python nhl/game/live.py publish <ids>     render each recap, have Claude write the copy (automatic copy if not),
+                                            re-render, check it, and queue it: graphics/nhl/recaps/<date>/<id>.json
+  python nhl/game/live.py next-post         "<id> <date>" for the oldest queued recap not yet posted (one per run)
+
+Data: NHL public API (api-web.nhle.com). Nothing here posts; nhl-live.yml hands the queued recap to social/post.py.
+"""
+import csv, datetime as dt, gzip, json, os, pathlib, pickle, re, shutil, subprocess, sys, tempfile
+from zoneinfo import ZoneInfo
+
+HERE = pathlib.Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+DATA = HERE / "data"
+GFX = ROOT / "graphics/nhl/recaps"
+ET = ZoneInfo("America/New_York")
+AUTO_FROM = dt.date(2026, 12, 7)   # Eric approved automatic posting on Dec 7, 2026; nothing earlier is posted
+sys.path.insert(0, str(HERE)); sys.path.insert(0, str(ROOT))
+import fetch_pbp  # noqa: E402
+
+# Tagging. X's automation rules ban automated @mentions of accounts that have not opted in, so posts use the teams'
+# official hashtags (captions.TEAM_TAGS). Set the repo variable NHL_TAG_STYLE=handles to add @handles on X too.
+HANDLES = {"ANA": "@AnaheimDucks", "BOS": "@NHLBruins", "BUF": "@BuffaloSabres", "CGY": "@NHLFlames", "CAR": "@Canes",
+           "CHI": "@NHLBlackhawks", "COL": "@Avalanche", "CBJ": "@BlueJacketsNHL", "DAL": "@DallasStars",
+           "DET": "@DetroitRedWings", "EDM": "@EdmontonOilers", "FLA": "@FlaPanthers", "LAK": "@LAKings",
+           "MIN": "@mnwild", "MTL": "@CanadiensMTL", "NSH": "@PredsNHL", "NJD": "@NJDevils", "NYI": "@NYIslanders",
+           "NYR": "@NYRangers", "OTT": "@Senators", "PHI": "@NHLFlyers", "PIT": "@penguins", "SJS": "@SanJoseSharks",
+           "SEA": "@SeattleKraken", "STL": "@StLouisBlues", "TBL": "@TBLightning", "TOR": "@MapleLeafs",
+           "UTA": "@UtahMammoth", "VAN": "@Canucks", "VGK": "@GoldenKnights", "WSH": "@Capitals", "WPG": "@NHLJets"}
+TAG_KEY = {"NYR": "Rangers", "NYI": "Islanders"}   # captions.TEAM_TAGS is keyed by place name except New York
+
+
+def run(cmd, env=None):
+    r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, env={**os.environ, **(env or {})})
+    print(r.stdout[-1200:], r.stderr[-1200:], sep="\n")
+    return r
+
+
+def candidates():
+    today = dt.datetime.now(ET).date()
+    ids = []
+    for d in (today - dt.timedelta(days=1), today):
+        if d < AUTO_FROM: continue
+        sc = fetch_pbp.get(f"{fetch_pbp.API}/score/{d}") or {}
+        for g in sc.get("games", []):
+            if g.get("gameType") in (2, 3) and g.get("gameState") in ("OFF", "FINAL") and not (GFX / str(d) / f"{g['id']}.json").exists():
+                ids.append(str(g["id"]))
+    print(" ".join(ids))
+
+
+def fetch(ids):
+    (DATA / "target").mkdir(exist_ok=True); (DATA / "live").mkdir(exist_ok=True)
+    standings = fetch_pbp.get(f"{fetch_pbp.API}/standings/now")
+    known = {r["player_id"] for r in csv.DictReader(open(DATA / "players.csv"))}
+    new_players = {}
+    for gid in ids:
+        pbp = fetch_pbp.get(f"{fetch_pbp.API}/gamecenter/{gid}/play-by-play")
+        box = fetch_pbp.get(f"{fetch_pbp.API}/gamecenter/{gid}/boxscore")
+        if not (pbp and box):
+            print(f"{gid}: NHL API had no data yet"); continue
+        for kind, d in (("pbp", pbp), ("box", box), ("standings", standings)):
+            (DATA / "target" / f"{gid}_{kind}.json").write_text(json.dumps(d))
+        season = str(pbp.get("season"))
+        with gzip.open(DATA / "live" / f"{gid}.csv.gz", "wt", newline="") as f:
+            w = csv.writer(f); w.writerow(fetch_pbp.COLS); w.writerows(fetch_pbp.rows(int(gid), season, pbp))
+        for r in pbp.get("rosterSpots", []):
+            if str(r["playerId"]) not in known:
+                new_players[r["playerId"]] = [r["playerId"], f'{r["firstName"]["default"]} {r["lastName"]["default"]}',
+                                              r["teamId"], r.get("positionCode", "")]
+        print(f"{gid}: fetched ({len(pbp.get('plays', []))} events)")
+    if new_players:
+        with open(DATA / "players.csv", "a", newline="") as f:
+            w = csv.writer(f)
+            for pid, row in new_players.items():
+                bio = fetch_pbp.get(f"{fetch_pbp.API}/player/{pid}/landing") or {}
+                w.writerow(row + [bio.get("shootsCatches", "")])
+        print(f"added {len(new_players)} players")
+
+
+def gotn_today(date):
+    """Game of the Night pick from that day's tonight-preview config, e.g. {"COL@NYI"}."""
+    for f in (ROOT / f"configs/tonight_{date}.py", ROOT / "tonight.py"):
+        if f.exists():
+            txt = f.read_text()
+            if f.name == "tonight.py" and f'"{date}"' not in txt and f"'{date}'" not in txt:
+                continue
+            m = re.search(r"^GOTN\s*=\s*\{([^}]*)\}", txt, re.M)
+            if m: return set(re.findall(r"[A-Z]{2,3}@[A-Z]{2,3}", m.group(1)))
+    return set()
+
+
+def caption(facts, story, pbp, gotn, style):
+    import captions
+    A, H = pbp["awayTeam"], pbp["homeTeam"]
+    a_ab, h_ab = A["abbrev"], H["abbrev"]
+    win, lose = (H, A) if H["score"] > A["score"] else (A, H)
+    tag_ot = {"OT": " (OT)", "SO": " (SO)"}.get(pbp.get("gameOutcome", {}).get("lastPeriodType"), "")
+    line = f'{win["commonName"]["default"]} {win["score"]}, {lose["commonName"]["default"]} {lose["score"]}{tag_ot}'
+    if gotn: line = "Game of the Night: " + line
+    hook = story.get("post") or facts["automatic_copy"]["fine_print"].split(". ")[0].rstrip(".") + "."
+    tags = " ".join(captions.TEAM_TAGS.get(TAG_KEY.get(t, p["placeName"]["default"]), "") for t, p in ((a_ab, A), (h_ab, H))).strip()
+    foot = f"Today's Fine Print ⬇️\n{captions.TAGS} {tags}"
+    bsky = f"{line}\n\n{hook}\n\n{foot}"
+    x = f"{line}\n\n{hook}\n\n{HANDLES[a_ab]} {HANDLES[h_ab]}\n{foot}" if style == "handles" else bsky
+    return x, bsky
+
+
+def publish(ids):
+    style = os.environ.get("NHL_TAG_STYLE", "hashtags")
+    # one xG model for the whole run, fit on every game before these (so tonight's shots are scored out of sample)
+    import xg
+    sh = xg.features(xg.load())
+    model_f = pathlib.Path(tempfile.gettempdir()) / "nhl_xg_live.pkl"
+    pickle.dump(xg.fit(sh[~sh.game_id.isin([int(i) for i in ids])]), open(model_f, "wb"))
+    env = {"NHL_XG_MODEL": str(model_f)}
+    ready = []
+    for gid in ids:
+        pbp_f = DATA / "target" / f"{gid}_pbp.json"
+        if not pbp_f.exists():
+            print(f"{gid}: not fetched"); continue
+        pbp = json.loads(pbp_f.read_text())
+        date = pbp["gameDate"]
+        gotn = f'{pbp["awayTeam"]["abbrev"]}@{pbp["homeTeam"]["abbrev"]}' in gotn_today(date)
+        flag = ["--gotn"] if gotn else []
+        r = run([sys.executable, "nhl/game/write_story.py", gid] + flag, env)
+        if r.returncode: print(f"{gid}: no Claude copy, using the automatic copy")
+        r = run([sys.executable, "nhl/game/recap.py", gid] + flag, env)
+        png = HERE / "drafts" / f"recap_{gid}.png"
+        if r.returncode or not png.exists():
+            print(f"{gid}: render failed"); continue
+        fr = run([sys.executable, "nhl/game/recap.py", gid, "--facts"] + flag, env)
+        facts = json.loads(fr.stdout.strip().splitlines()[-1])
+        sf = HERE / "stories" / f"{gid}.json"
+        story = json.loads(sf.read_text()) if sf.exists() else {}
+        x_text, bsky_text = caption(facts, story, pbp, gotn, style)
+        alt = story.get("alt") or (f"The Fine Print NHL recap: {facts['final']}. Win-chance swings, Deserve to Win "
+                                   f"({', '.join(f'{k} {v}%' for k, v in facts['deserve_to_win_pct'].items())}), cumulative expected goals, "
+                                   f"shot heat maps, goalies' goals saved above expected, three stars and faceoffs.")
+        out = GFX / date
+        out.mkdir(parents=True, exist_ok=True)
+        shutil.copy(png, out / f"{gid}.png")
+        from PIL import Image
+        w, h = Image.open(out / f"{gid}.png").size
+        scores = (str(pbp["homeTeam"]["score"]), str(pbp["awayTeam"]["score"]))
+        checks = {
+            "graphic exists": (out / f"{gid}.png").stat().st_size > 200_000 and w == 2400,
+            "caption fits X": len(x_text) + x_text.count("⬇") <= 280,
+            "final score in caption": all(s in x_text.split("\n")[0] for s in scores),
+        }
+        bad = [k for k, ok in checks.items() if not ok]
+        cap = {"text": x_text, "text_bsky": bsky_text, "alt": alt[:1000], "game_id": gid, "png": f"{gid}.png",
+               "gotn": gotn, "status": ("held: " + ", ".join(bad)) if bad else "auto",
+               "copy": "claude" if story.get("written_by", "").startswith("claude") else "automatic"}
+        (out / f"{gid}.json").write_text(json.dumps(cap, indent=1, ensure_ascii=False) + "\n")
+        if bad:
+            print(f"{gid}: HELD, failed checks: {', '.join(bad)}"); continue
+        ready.append(f"{gid} {date}")
+    print("ready:", *ready, sep="\n  ") if ready else print("nothing ready")
+
+
+def next_post():
+    """Oldest queued recap not yet posted. Game of the Night goes first within a day. One per run spaces posts out."""
+    due = []
+    for c in sorted(GFX.glob("*/*.json")):
+        cap = json.loads(c.read_text())
+        if cap.get("status") != "auto" or (ROOT / f"graphics/posted/nhl-game-{c.stem}.json").exists():
+            continue
+        if dt.date.fromisoformat(c.parent.name) < dt.datetime.now(ET).date() - dt.timedelta(days=2):
+            continue
+        due.append((c.parent.name, not cap.get("gotn"), c.stem))
+    if due:
+        d, _, gid = min(due); print(f"{gid} {d}")
+    else:
+        print("")
+
+
+if __name__ == "__main__":
+    cmd, args = sys.argv[1], sys.argv[2:]
+    {"candidates": lambda: candidates(), "fetch": lambda: fetch(args), "publish": lambda: publish(args),
+     "next-post": lambda: next_post()}[cmd]()

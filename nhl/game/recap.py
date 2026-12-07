@@ -4,7 +4,7 @@ python3 nhl/game/recap.py GAME_ID   ->  nhl/game/drafts/recap_GAME_ID.png
 Data: NHL play-by-play (nhl/game/fetch_pbp.py). xG: FP-xG v1 (nhl/game/xg.py). Not for posting until approved.
 Copy lines (fine print, callouts, verdict, star notes) live in COPY below and are checked against the facts printed by gamedata.py.
 """
-import math, pathlib, subprocess, sys
+import json, math, pathlib, subprocess, sys
 
 HERE = pathlib.Path(__file__).parent
 ROOT = HERE.parents[1]
@@ -12,7 +12,7 @@ sys.path.insert(0, str(ROOT)); sys.path.insert(0, str(HERE))
 import build  # noqa: E402
 import gamedata  # noqa: E402
 
-GAME_ID = int(sys.argv[1]) if len(sys.argv) > 1 else 2026020470
+GAME_ID = int(next((x for x in sys.argv[1:] if x.isdigit()), 2026020470))
 F = gamedata.build(GAME_ID)
 FINAL_TAG = {"OT": "OT", "SO": "SO"}.get(F["outcome"], "")   # shown after the score
 OUT = HERE / "drafts" / f"recap_{GAME_ID}.png"
@@ -20,6 +20,7 @@ hid, aid = F["hid"], F["aid"]
 A, H = F["ab"][aid], F["ab"][hid]
 AN, HN = F["A"]["commonName"]["default"], F["H"]["commonName"]["default"]
 AP, HP = F["A"]["placeName"]["default"], F["H"]["placeName"]["default"]
+if AP == HP: AP, HP = AN, HN   # Rangers vs. Islanders: both "New York"
 AC, HC = build.team_ink(A), build.team_ink(H)
 END = F["end_m"]
 TMAX = 65 if F["ot"] else 60
@@ -382,8 +383,16 @@ def zone_line(sh, team):
 
 
 
+def _post_game_standings():
+    f = HERE / "data" / "target" / f"{GAME_ID}_standings.json"   # written by live.py right after the final
+    if not f.exists(): return None
+    return {t["teamAbbrev"]["default"]: (t["wins"], t["losses"], t["otLosses"], t["points"]) for t in json.loads(f.read_text()).get("standings", [])}
+
+
 def record(abbr):
     import csv
+    pg = _post_game_standings()
+    if pg and abbr in pg: return "{}-{}-{}".format(*pg[abbr][:3])
     snap = ROOT / f"data/standings_{F['date']}.csv"
     for r in csv.DictReader(open(snap)):
         if r["team"] == abbr: return f'{r["w"]}-{r["l"]}-{r["otl"]}'
@@ -392,6 +401,8 @@ def record(abbr):
 
 def points(abbr):
     import csv
+    pg = _post_game_standings()
+    if pg and abbr in pg: return pg[abbr][3]
     for r in csv.DictReader(open(ROOT / f"data/standings_{F['date']}.csv")):
         if r["team"] == abbr: return 2 * int(r["w"]) + int(r["otl"])
     return ""
@@ -401,9 +412,49 @@ def hd(sh):  # inner-slot unblocked shots
     return sum(1 for t, d, a, x in sh if zone_of(d * math.sin(math.radians(a)), d * math.cos(math.radians(a))) == "Inner slot")
 
 
-# ---------- copy (Reporter), every number below is printed by gamedata.py and checked ----------
-peak_m, peak = max(((m / 10, wp_at(m / 10)) for m in range(0, int(END * 10))), key=lambda q: q[1])
-hughes_left = 60 - GOALS[-2][0]
+# ---------- copy (Reporter) ----------
+# Automatic copy below is built only from numbers in F. nhl/game/stories/<game_id>.json (Claude, via write_story.py,
+# or a hand edit) overrides any field: fine_print, calls [[big, text] x4], vt, kicker, post, alt.
+WIN_HOME = F["H"]["score"] > F["A"]["score"]
+WT, LT = (H, A) if WIN_HOME else (A, H)                     # abbreviations
+WP_, LP_ = (HP, AP) if WIN_HOME else (AP, HP)               # places
+WN_, LN_ = (HN, AN) if WIN_HOME else (AN, HN)               # nicknames
+XGW, XGL = (XGH, XGA) if WIN_HOME else (XGA, XGH)
+GW, GL = (F["H"]["score"], F["A"]["score"]) if WIN_HOME else (F["A"]["score"], F["H"]["score"])
+SOGW, SOGL = (F["H"]["sog"], F["A"]["sog"]) if WIN_HOME else (F["A"]["sog"], F["H"]["sog"])
+_lw = (lambda m: 1 - wp_at(m)) if WIN_HOME else wp_at      # loser's win chance
+peak_m, peak = max(((m / 10, _lw(m / 10)) for m in range(0, max(1, int(min(END, 65) * 10) - 1))), key=lambda q: q[1])
+NUM = {0: "zero", 1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight", 9: "nine"}
+GSTAR = F["stars"][0]
+WHEN = {"OT": " in overtime", "SO": " in a shootout"}.get(F["outcome"], "")
+
+
+def left_txt(m):
+    if m >= 60: return f"{int(m - 60)}:{round((m - 60) % 1 * 60):02d} into overtime"
+    r = (20 - m % 20); per = ["first", "second", "third"][int(m // 20)]
+    return f"{int(r)}:{round(r % 1 * 60):02d} left in the {per}" if per != "third" else f"{int(r)}:{round(r % 1 * 60):02d} left"
+
+
+def auto_copy():
+    xg_lead = WP_ if XGW >= XGL else LP_
+    s1 = (f"{WP_} beat {LP_} {GW}-{GL}{WHEN}" + (f" and won the expected-goals battle {XGW:.2f} to {XGL:.2f}." if XGW >= XGL
+          else f", even though {LP_} won the expected-goals battle {XGL:.2f} to {XGW:.2f}."))
+    fin = []
+    for pl, g, x in ((WP_, GW, XGW), (LP_, GL, XGL)):
+        if g - x >= 1.0: fin.append(f"{pl} turned {x:.2f} expected goals into {NUM.get(g, g)}")
+    s2 = (" and ".join(fin) + ". ") if fin else ""
+    s3 = f"{LP_}'s win chance peaked at {peak * 100:.0f}% with {left_txt(peak_m)}." if peak >= .5 else ""
+    calls = [(f"{peak * 100:.0f}%", f"{LP_}'s best win chance, with {left_txt(peak_m)}"),
+             (f"{SOGW}-{SOGL}" if SOGW >= SOGL else f"{SOGL}-{SOGW}", f"Shots on goal for {WP_ if SOGW >= SOGL else LP_}"),
+             (f"{max(XGW, XGL):.2f}", f"Expected goals for {xg_lead}, to {min(XGW, XGL):.2f}"),
+             (f"{GSTAR['gs']:.2f}", f"Game Score for {GSTAR['name']}, the first star")]
+    lucky = max(((pl, g, x) for pl, g, x in ((WP_, GW, XGW), (LP_, GL, XGL))), key=lambda t: t[1] - t[2])
+    vt = f"Replaying every shot at league-average goaltending, {AP} wins {DTW_A:.1f}% of the time."
+    if lucky[1] - lucky[2] >= 0.75:
+        vt += f" {lucky[0]}'s finishing made the difference: {NUM.get(lucky[1], lucky[1])} goals on {lucky[2]:.2f} expected."
+    return dict(fine_print=s1 + " " + s2 + s3, calls=calls, vt=vt)
+
+
 def verdict_line():
     lead, p = (AP, DTW_A) if DTW_A >= 50 else (HP, 100 - DTW_A)
     if p >= 70: return f"{lead} carried the play."
@@ -411,17 +462,12 @@ def verdict_line():
     return "A coin flip on the shots."
 
 
-COPY = dict(
-    fine_print=(f"{AP} outshot the {HN} {F['A']['sog']}-{F['H']['sog']} and won the expected-goals battle {XGA:.2f} to {XGH:.2f}. "
-                f"New York turned its {XGH:.2f} into three goals and led with {int(hughes_left)}:{round(hughes_left % 1 * 60):02d} left, "
-                f"until T.J. Hughes tied it and Nazem Kadri won it 3:43 into overtime."),
-    calls=[(f"{peak*100:.0f}%", f"Rangers' win chance with {int(hughes_left)}:{round(hughes_left % 1 * 60):02d} left, before Hughes tied it"),
-           (f"{F['A']['sog']}-{F['H']['sog']}", "Shots on goal for Colorado"),
-           (f"{len(SA)}-{len(SH)}", "Unblocked shot attempts, Colorado more than doubling New York"),
-           ("2", f"Goals for Will Cuylle, on {[s for s in F['stars'] if s['name'] == 'Will Cuylle'][0]['ixg']:.2f} expected")],
-    verdict=verdict_line(),
-    vt=f"Replaying every shot at league-average goaltending, Colorado wins {DTW_A}% of the time. The Rangers' finishing kept them in it: three goals on {XGH:.2f} expected.",
-)
+import json as _json  # noqa: E402
+STORY_F = HERE / "stories" / f"{GAME_ID}.json"
+STORY = _json.loads(STORY_F.read_text()) if STORY_F.exists() else {}
+COPY = {**auto_copy(), "verdict": verdict_line(), **{k: v for k, v in STORY.items() if k in ("fine_print", "calls", "vt", "verdict")}}
+GOTN = "--gotn" in sys.argv
+KICKER = STORY.get("kicker") or ("GAME OF THE NIGHT · THE SCORE VS. THE SHOTS" if GOTN else "THE SCORE VS. THE SHOTS")
 
 
 def star_note(s):
@@ -470,7 +516,7 @@ def page():
     return f"""<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body><div class="page">
   <div class="mast">{brand.brand_html(40, "hockey", tagline=True, word=24)}<div class="dateline">{DATELINE}</div>{brand.handles_html()}</div>
   <header class="top">
-    <div><div class="kicker">THE SCORE VS. THE SHOTS</div>
+    <div><div class="kicker">{KICKER}</div>
       <h1><span style="color:{W[1]}">{W[0]} {W[2]}</span><span class="v">,</span> <span style="color:{L[1]}">{L[0]} {L[2]}</span>{f' <span style="color:{L[1]}">({FINAL_TAG})</span>' if FINAL_TAG else ''}</h1>
       <div class="recs"><span style="color:{AC}">{AP} <b>{record(A)}</b> <em>· {points(A)} pts</em></span><span style="color:{HC}">{HP} <b>{record(H)}</b> <em>· {points(H)} pts</em></span></div>
       <div class="sub">{F["H"]["placeName"]["default"]} · {START_ET}</div></div>
@@ -512,7 +558,33 @@ def page():
 </div></body></html>"""
 
 
+def facts():
+    """Everything the copy writer may use, in plain units."""
+    return {"game_id": GAME_ID, "final": f"{AN} {F['A']['score']}, {HN} {F['H']['score']}" + (f" ({FINAL_TAG})" if FINAL_TAG else ""),
+            "winner": WP_, "loser": LP_, "home": HP, "away": AP, "game_of_the_night": GOTN,
+            "records_after": {AP: f"{record(A)}, {points(A)} pts", HP: f"{record(H)}, {points(H)} pts"},
+            "goals": [{"time": clock(m), "team": F["ab"][g["team"]], "scorer": F["full"](g["scorer"]), "tag": g["tag"].strip()}
+                      for (m, _), g in zip(GOALS, F["goals"])],
+            "shots_on_goal": {AP: F["A"]["sog"], HP: F["H"]["sog"]}, "unblocked_shots": {AP: len(SA), HP: len(SH)},
+            "xg_all": {AP: round(XGA, 2), HP: round(XGH, 2)},
+            "xg_5v5": {AP: round(sum(x[3] for x in F["SA"] if x[4] == "5v5"), 2), HP: round(sum(x[3] for x in F["SH"] if x[4] == "5v5"), 2)},
+            "deserve_to_win_pct": {AP: DTW_A, HP: round(100 - DTW_A, 1)},
+            "loser_peak_win_chance": {"pct": round(peak * 100), "when": left_txt(peak_m)},
+            "win_chance_after_each_goal_home_pct": [round(wp_at(m + .02) * 100) for m, _ in GOALS],
+            "offensive_zone_time_pct": {AP: round(OZ_A), HP: round(100 - OZ_A)},
+            "faceoffs_won": {AP: F["fo_wins"][aid], HP: F["fo_wins"][hid]},
+            "faceoff_impact_win_chance_points_to_away": round(FO_IMP_A, 1),
+            "power_plays_goals": {AP: f"{F['ppo'][aid]} ({F['ppg'][aid]})", HP: f"{F['ppo'][hid]} ({F['ppg'][hid]})"},
+            "goalies": {F["ab"][t]: [{"name": g["name"], "saves": g["saves"], "shots": g["sa"], "gsax": round(g["gsax"], 2),
+                                       "pctile_vs_nhl_starts": g["pct"]} for g in F["goalies"][t]] for t in F["goalies"]},
+            "three_stars_by_game_score": [{"name": s_["name"], "team": F["ab"][s_["team"]], "game_score": round(s_["gs"], 2),
+                                           "line": star_note(s_)} for s_ in F["stars"][:3]],
+            "automatic_copy": {k: COPY[k] for k in ("fine_print", "calls", "vt", "verdict")}}
+
+
 if __name__ == "__main__":
+    if "--facts" in sys.argv:
+        print(json.dumps(facts(), ensure_ascii=False, default=str)); sys.exit()
     OUT.parent.mkdir(exist_ok=True)
     h = OUT.with_suffix(".html"); h.write_text(page())
     subprocess.run(["google-chrome", "--headless=new", "--no-sandbox", "--disable-gpu", "--hide-scrollbars",

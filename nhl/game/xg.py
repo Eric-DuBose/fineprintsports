@@ -20,6 +20,11 @@ PREV = ["faceoff", "shot-on-goal", "missed-shot", "blocked-shot", "goal", "hit",
 def load(seasons=None):
     fs = sorted(DATA.glob("events_*.csv.gz"))
     ev = pd.concat([pd.read_csv(f, low_memory=False) for f in fs if not seasons or any(s in f.name for s in seasons)])
+    live = sorted((DATA / "live").glob("*.csv.gz"))   # games added after the last full pull (nhl/game/live.py), one file each
+    if live:
+        lv = pd.concat([pd.read_csv(f, low_memory=False) for f in live])
+        if seasons: lv = lv[lv.season.astype(str).isin(seasons)]
+        ev = pd.concat([ev[~ev.game_id.isin(lv.game_id.unique())], lv])
     return ev
 
 

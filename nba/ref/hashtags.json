@@ -1,0 +1,9 @@
+{
+ "_note": "Each team's official slogan hashtag, used in post text (Eric, Dec 7 2026: official slogan tags whenever possible, all sports). Keys are ESPN abbreviations. Source: the 2025-26 team hashtag lists (NBA Uniform Tracker / RotoBaller, Oct 2025) for all but ORL, PHI, TOR, WSH, which are from the 2024-25 list. Teams change these most seasons: update a value when a team changes its tag. A team missing here falls back to its nickname.",
+ "ATL": "TrueToAtlanta", "BOS": "DifferentHere", "BKN": "NetsWorld", "CHA": "HiveMentality", "CHI": "SeeRed",
+ "CLE": "LetEmKnow", "DAL": "MFFL", "DEN": "MileHighBasketball", "DET": "DetroitBasketball", "GS": "DubNation",
+ "HOU": "AllFire", "IND": "YesCers", "LAC": "ClipperNation", "LAL": "LakeShow", "MEM": "GrindCity",
+ "MIA": "HeatNation", "MIL": "FearTheDeer", "MIN": "TakeRoot", "NO": "Pelicans", "NY": "NewYorkForever",
+ "OKC": "ThunderUp", "ORL": "MakeItMagic", "PHI": "MadeForThis", "PHX": "SunsUp", "POR": "RipCity",
+ "SAC": "LightTheBeam", "SA": "PorVida", "TOR": "WeTheNorth", "UTAH": "TakeNote", "WSH": "ForTheDistrict"
+}

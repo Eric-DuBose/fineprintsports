@@ -49,6 +49,7 @@ Approved by Eric on Dec 7 2026: every NBA game's recap posts to X and Bluesky af
 - Game of the Night: `nba/tonight.py` writes `nba/data/gotn_<date>.json` each morning; that recap gets the label
   and its post leads with "Game of the Night".
 - Post text: "<Winner> <pts>, <Loser> <pts>", the hook, "The Fine Print ⬇️", then
-  #FinePrintSports #NBA #<Winner> #<Loser>. No @mentions: X's automation rules ban automated mentions of
+  #FinePrintSports #NBA plus each team's official slogan hashtag from `nba/ref/hashtags.json` (update it when a team
+  changes its tag; a missing team falls back to its nickname). No @mentions: X's automation rules ban automated mentions of
   accounts that haven't opted in.
 - Hand-written `nba/stories/<id>.json` always wins over Claude's copy.

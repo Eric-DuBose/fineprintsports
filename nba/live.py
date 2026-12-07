@@ -95,8 +95,11 @@ def gotn(day):
     return {NORM.get(d["away"], d["away"]), NORM.get(d["home"], d["home"])}
 
 
-def tag(nick):
-    return "#" + re.sub(r"[^A-Za-z0-9]", "", nick)
+def tag(team, nick):
+    """The team's official slogan hashtag (nba/ref/hashtags.json), else its nickname."""
+    f = ROOT / "ref/hashtags.json"
+    official = json.loads(f.read_text()).get(team) if f.exists() else None
+    return "#" + (official or re.sub(r"[^A-Za-z0-9]", "", nick))
 
 
 def caption(gid):
@@ -106,13 +109,14 @@ def caption(gid):
     st = json.loads((ROOT / f"stories/{gid}.json").read_text()) if (ROOT / f"stories/{gid}.json").exists() else {}
     hw = g.home_score > g.away_score
     W, L = (g.home_nick, g.away_nick) if hw else (g.away_nick, g.home_nick)
+    WT, LT = (g.home, g.away) if hw else (g.away, g.home)
     ws, ls = (g.home_score, g.away_score) if hw else (g.away_score, g.home_score)
     line1 = f"{W} {int(ws)}, {L} {int(ls)}"
     hook = st.get("post") or (st.get("deck", "").split(". ")[0].rstrip(".") + "." if st.get("deck") else "")
     if len(hook) > 170:
         hook = hook[:167].rsplit(" ", 1)[0] + "…"
     feat = gotn(day) == {g.home, g.away}
-    tags = f"#FinePrintSports #NBA {tag(W)} {tag(L)}"
+    tags = f"#FinePrintSports #NBA {tag(WT, W)} {tag(LT, L)}"
     text = "\n\n".join(x for x in ["Game of the Night" if feat else "", line1, hook, "The Fine Print ⬇️", tags] if x)
     alt = (f"The Fine Print NBA recap: {line1}. Win-chance chart with the biggest swings, how rare the game was this season, "
            f"every shot in order by quarter, deserved-to-win from shot quality, and each team's rotation. " + st.get("deck", ""))

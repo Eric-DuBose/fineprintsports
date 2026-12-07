@@ -104,7 +104,7 @@ def secs_left(period, clock):
     return (max(0, 4 - period) * 720 + s) if period <= 4 else s
 
 
-POSS_VAL = 1.1   # points a possession is worth on average
+POSS_VAL = 0.55  # edge of having the ball vs a neutral spot: half of the ~1.1 points a possession yields (log-loss fit, Dec 2026)
 
 
 def ingame(gid, pre_margin=0.0):
@@ -116,24 +116,44 @@ def ingame(gid, pre_margin=0.0):
     p["_o"] = range(len(p))   # keep file order within the same clock, but fix rows filed out of time order
     p = p.sort_values(["period", "t", "_o"], ascending=[True, False, True], kind="stable").drop(columns="_o")
     p["margin"] = p.home_score - p.away_score
-    poss, out = 0, []   # +1 home ball, -1 away ball, 0 loose / dead
-    for r in p.itertuples():
+    poss, out, ftx = 0, [], []   # +1 home ball, -1 away ball, 0 loose / dead; ftx = free-throw points still to come (home +)
+    FT_PTS = 0.77
+    rows = list(p.itertuples())
+    def ft_trip(i):   # (shooting team sign, n) if row i starts a free-throw trip before any live play
+        for r2 in rows[i + 1:i + 8]:
+            t2 = str(r2.type)
+            if t2.startswith("Free Throw") and "Technical" not in t2:
+                m2 = re.search(r"(\d) of (\d)", t2)
+                if m2 and m2.group(1) == "1": return (1 if r2.team == H else -1, int(m2.group(2)))
+                return None
+            if "Substitution" in t2 or "Timeout" in t2 or "Foul" in t2 or "Review" in t2 or "Challenge" in t2: continue
+            return None
+        return None
+    pend = 0.0
+    for i, r in enumerate(rows):
         ty = str(r.type); team = r.team
         s = 1 if team == H else -1 if team == A else 0
         made = bool(r.scoring)
         if "Jumpball" in ty: poss = 0
         elif "Turnover" in ty or ty == "Offensive Foul": poss = -s
         elif ty == "Defensive Rebound" or ty == "Offensive Rebound": poss = s
-        elif ty.startswith("Free Throw"):
-            last = re.search(r"(\d) of (\d)", ty); fin = (not last) or last.group(1) == last.group(2)
-            poss = (-s if made else 0) if fin and "Technical" not in ty else poss
+        elif ty.startswith("Free Throw") and "Technical" not in ty:
+            m_ = re.search(r"(\d) of (\d)", ty)
+            left = int(m_.group(2)) - int(m_.group(1)) if m_ else 0
+            poss = s if "Flagrant" in ty else -s   # after the trip the other side usually has the ball; an offensive rebound flips it back
+            pend = s * FT_PTS * left
         elif r.shooting and (r.pts_att or 0) >= 2: poss = -s if made else 0
         elif "End Period" in ty: poss = 0
-        out.append(poss)
-    p["poss"] = out
+        if not ty.startswith("Free Throw") and "Foul" in ty:
+            trip = ft_trip(i)
+            if trip: poss, pend = -trip[0], trip[0] * FT_PTS * trip[1]
+        elif not ty.startswith("Free Throw") and not ("Substitution" in ty or "Timeout" in ty):
+            pend = 0.0
+        out.append(poss); ftx.append(pend)
+    p["poss"] = out; p["ftx"] = ftx
     tau = np.maximum(p.t.values, 1) / 2880                       # fraction of regulation left
     pv = POSS_VAL * np.sqrt(np.clip(p.t.values / 24, 0, 1))      # a possession is worth less as the clock dies
-    mu = p.margin.values + p.poss.values * pv + pre_margin * tau
+    mu = p.margin.values + p.ftx.values + p.poss.values * pv + pre_margin * tau
     sd = SIGMA_LIVE * tau ** TAU_EXP
     hw = 0.5 * (1 + np.vectorize(math.erf)(mu / (sd * math.sqrt(2))))
     end = p.t.values <= 0

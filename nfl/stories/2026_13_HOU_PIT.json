@@ -1,0 +1,44 @@
+{
+ "kicker": "PINNED AT THE 1, HOUSTON NEVER GOT OUT",
+ "deck": "Houston intercepted Mason Rudolph at its own 1 with 4:51 left, then went three-and-out. Rudolph’s 3rd-and-7 throw to Michael Pittman later let Pittsburgh kneel and kick the winner with 3 seconds left.",
+ "hero": [
+  [
+   "HOU 35",
+   "WHERE PIT TOOK OVER",
+   "After the punt, 3:41 left",
+   "PIT"
+  ],
+  [
+   "3 sec",
+   "LEFT ON THE WINNING KICK",
+   "Boswell from 32 after three kneels",
+   "PIT"
+  ],
+  [
+   "+9",
+   "WR2 EDGE",
+   "Biggest gap at any position",
+   "PIT"
+  ],
+  [
+   "41st",
+   "BIGGEST UPSET OF 2026",
+   "PIT had a 40% pregame chance",
+   "PIT"
+  ]
+ ],
+ "step_text": {
+  "3632": "Steelers stop: 3rd-&-9 incompletion at the HOU 2",
+  "3655": "Steelers stop: Houston punts from its end zone",
+  "3873": "Rudolph kneels; Houston is out of timeouts"
+ },
+ "turning_title": "THE TURN",
+ "turning_caption": "<b>The biggest swing:</b> on 3rd-and-7 with Houston down to its last timeout, Rudolph hit Pittman for 10 yards to the Houston 11. Win chance went from 76% to 87%, and the first down let Pittsburgh run the clock to 3 seconds before Boswell’s 32-yard kick.",
+ "verdict": "Pittsburgh won on field position and the clock.",
+ "phase": {
+  "OFFENSE": "Houston averaged +0.01 EPA per play to Pittsburgh’s −0.03, but Rudolph got 9.9 net yards per pass.",
+  "DEFENSE": "Houston stuffed 28% of runs; each side had one interception, and T.J. Watt had the game’s only sack.",
+  "SPECIAL TEAMS": "Fairbairn missed from 56; Boswell went 2 for 2. Pittsburgh drives started 11 yards farther upfield."
+ },
+ "post": "Houston intercepted Mason Rudolph at its own 1, then never got out. Pittsburgh kicked the winner with 3 seconds left."
+}

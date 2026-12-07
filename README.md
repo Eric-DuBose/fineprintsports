@@ -5,7 +5,8 @@
 |---|---|---|
 | NHL | live, auto-posts | `RUNBOOK.md` |
 | NFL | draft-and-approve | `nfl/RUNBOOK.md` |
-| NBA, MLB, MLS | planned | `.claude/agents/` |
+| NBA | prototype (recap), nothing posts | `nba/RUNBOOK.md` |
+| MLB, MLS | planned | `.claude/agents/` |
 
 ## NHL 3-2-1
 

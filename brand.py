@@ -12,12 +12,31 @@ def shape(sport, ink=INK, paper=PAPER, blue=BLUE, red=RED):
         out = "M -58 0 C -32 -46 32 -46 58 0 C 32 46 -32 46 -58 0 Z"
         inner = "M -48 0 C -26 -36 26 -36 48 0 C 26 36 -26 36 -48 0 Z"
         stripes = "".join(f'<path d="M {x} {-y} Q {x+d} 0 {x} {y}" stroke="{ink}" stroke-width="3.5" fill="none"/>' for x, d, y in ((-38, 4, 22), (38, -4, 22)))
+        stripes += (f'<line x1="-16" x2="12" y1="-25" y2="-25" stroke="{ink}" stroke-width="3" stroke-linecap="round"/>' +
+                    "".join(f'<line x1="{x}" x2="{x}" y1="-30" y2="-20" stroke="{ink}" stroke-width="2.6" stroke-linecap="round"/>' for x in (-12, -6, 0, 6)))
         return (f'<path d="{out}" fill="{paper}" stroke="{ink}" stroke-width="8"/>' + stripes +
                 _line(f'<path d="{inner}"/>', ink, blue).replace('x1="-60" x2="60"', 'x1="-34" x2="34"'))
     if sport == "hockey":
-        return (f'<path d="M -54 -6 L -54 12 A 54 22 0 0 0 54 12 L 54 -6" fill="{ink}"/>'
-                f'<ellipse cy="-6" rx="54" ry="22" fill="{paper}" stroke="{ink}" stroke-width="6"/>'
-                + _line('<ellipse cy="-6" rx="48" ry="17"/>', ink, blue).replace('points="', 'transform="translate(0 -6) scale(1 .62)" points="'))
+        _n[0] += 1; rid = f"rk{_n[0]}"
+        W, H, R = 58, 40, 24
+        gl = 49            # goal lines
+        def ends(f):
+            return "".join(f(sx) for sx in (-1, 1))
+        trap = ends(lambda sx: f'<polygon points="{sx*gl},-11 {sx*W},-15 {sx*W},15 {sx*gl},11" fill="none" stroke="{red}" stroke-width="1.4"/>')
+        net = ends(lambda sx: f'<path d="M {sx*gl} -6 A 6 6 0 0 {0 if sx>0 else 1} {sx*gl} 6 Z" fill="#9CC3F5" fill-opacity=".5" stroke="{red}" stroke-width="1.2"/>'
+                              f'<rect x="{min(sx*gl, sx*(gl+5))}" y="-4.5" width="5" height="9" rx="1.5" fill="{ink}"/>')
+        goal = ends(lambda sx: f'<line x1="{sx*gl}" x2="{sx*gl}" y1="-{H}" y2="{H}" stroke="{red}" stroke-width="1.6"/>')
+        blue_ = ends(lambda sx: f'<line x1="{sx*17}" x2="{sx*17}" y1="-{H}" y2="{H}" stroke="#7FA6D9" stroke-width="2.6"/>')
+        dots = "".join(f'<circle cx="{x}" cy="{y}" r="1.6" fill="{red}"/>' for x in (-35, 35) for y in (-20, 20))
+        circ = (f'<circle r="10" fill="none" stroke="#7FA6D9" stroke-width="1.2"/>' +
+                "".join(f'<circle cx="{x}" cy="{y}" r="8" fill="none" stroke="{red}" stroke-width="1" stroke-opacity=".7"/>' for x in (-35, 35) for y in (-20, 20)))
+        inner = (f'<clipPath id="{rid}"><rect x="-{W}" y="-{H}" width="{2*W}" height="{2*H}" rx="{R}"/></clipPath>'
+                 f'<g clip-path="url(#{rid})">{trap}{goal}{blue_}<line x1="0" x2="0" y1="-{H}" y2="{H}" stroke="{red}" stroke-width="2.6"/>'
+                 f'<line x1="0" x2="0" y1="-{H}" y2="{H}" stroke="{paper}" stroke-width="1" stroke-dasharray="2 3"/>{circ}{dots}{net}</g>')
+        line = f'<polyline points="{LINE}" fill="none" stroke="{blue}" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>'
+        halo = f'<polyline points="{LINE}" fill="none" stroke="{paper}" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>'
+        return (f'<rect x="-{W}" y="-{H}" width="{2*W}" height="{2*H}" rx="{R}" fill="{paper}"/>{inner}{halo}{line}'
+                f'<rect x="-{W}" y="-{H}" width="{2*W}" height="{2*H}" rx="{R}" fill="none" stroke="{ink}" stroke-width="6"/>')
     if sport == "baseball":
         seams = "".join(f'<path d="M {sx*30} -38 Q {sx*14} 0 {sx*30} 38" stroke="{red}" stroke-width="2.5" fill="none" stroke-dasharray="3 3"/>' for sx in (-1, 1))
         return f'<circle r="44" fill="{paper}" stroke="{ink}" stroke-width="7"/>{seams}' + _line('<circle r="40"/>', ink, blue)
@@ -42,8 +61,24 @@ def shape(sport, ink=INK, paper=PAPER, blue=BLUE, red=RED):
         holes = "".join(f'<circle cx="{x}" cy="{y}" r="5" fill="{ink}"/>' for x, y in ((-10, -26), (4, -30), (-2, -16)))
         return f'<circle r="44" fill="{paper}" stroke="{ink}" stroke-width="7"/>{holes}' + _line('<circle r="40"/>', ink, blue)
     return f'<circle r="44" fill="{paper}" stroke="{ink}" stroke-width="9"/>' + _line('<circle r="38"/>', ink, blue)
+
+def _hockey_alt(style, ink=INK, paper=PAPER, blue=BLUE, red=RED):
+    if style == "knurl":
+        ridges = "".join(f'<line x1="0" y1="-45" x2="0" y2="-50" stroke="{paper}" stroke-width="2.2" transform="rotate({i*10})"/>' for i in range(36))
+        return f'<circle r="50" fill="{ink}"/>{ridges}<circle r="40" fill="{paper}"/>' + _line('<circle r="36"/>', ink, blue)
+    if style == "rink":
+        return (f'<rect x="-58" y="-40" width="116" height="80" rx="30" fill="{paper}" stroke="{ink}" stroke-width="7"/>'
+                f'<line x1="0" x2="0" y1="-37" y2="37" stroke="{red}" stroke-width="3"/>'
+                f'<line x1="-20" x2="-20" y1="-37" y2="37" stroke="{blue}" stroke-width="2" stroke-opacity=".35"/>'
+                f'<line x1="20" x2="20" y1="-37" y2="37" stroke="{blue}" stroke-width="2" stroke-opacity=".35"/>'
+                + _line('<rect x="-52" y="-34" width="104" height="68" rx="25"/>', ink, blue))
+    if style == "stick":
+        return (f'<path d="M 18 34 L 52 34 Q 60 34 60 26 L 60 22" stroke="{ink}" stroke-width="9" fill="none" stroke-linecap="round" transform="rotate(-20)"/>'
+                f'<circle r="40" fill="{paper}" stroke="{ink}" stroke-width="8"/>' + _line('<circle r="35"/>', ink, blue))
+    return shape("hockey", ink, paper, blue, red)
 def mark(size=40, sport="lens", **kw):
-    return f'<svg width="{size*1.25:.0f}" height="{size}" viewBox="-62 -50 124 100" style="flex:none">{shape(sport, **kw)}</svg>'
+    body = _hockey_alt(sport.split(":")[1], **kw) if sport.startswith("hockey:") else shape(sport, **kw)
+    return f'<svg width="{size*1.25:.0f}" height="{size}" viewBox="-62 -52 124 104" style="flex:none">{body}</svg>'
 def brand_html(size=36, sport="lens", ink=INK, paper=PAPER, tagline=True, word=21):
     tl = (f'<div style="font:italic 400 {word*0.55:.1f}px Lora,serif;color:{ink};line-height:1.15;white-space:nowrap">The story behind the score</div>' if tagline else "")
     return (f'<div style="display:flex;align-items:center;gap:8px;flex:none">{mark(size, sport, ink=ink, paper=paper)}'

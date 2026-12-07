@@ -2,6 +2,7 @@
 
 Usage: python social/post.py --kind standings|tonight --date YYYY-MM-DD --mode dry|live
        python social/post.py --kind nfl --date YYYY-MM-DD [--game GAME_ID] --mode dry|live
+       python social/post.py --kind nhl-game --date YYYY-MM-DD --game GAME_ID --mode dry|live   (nhl/game/live.py)
          (nfl: every drafted recap for that game day, or just one game; see nfl/run.py)
 
 Reads:
@@ -190,7 +191,7 @@ def bsky_post(png, text, alt, live):
 # ---------- main ----------
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--kind", choices=["standings", "tonight", "nfl"], required=True)
+    ap.add_argument("--kind", choices=["standings", "tonight", "nfl", "nhl-game"], required=True)
     ap.add_argument("--game", default="")
     ap.add_argument("--date", required=True)
     ap.add_argument("--mode", choices=["dry", "live"], default="dry")
@@ -198,6 +199,8 @@ def main():
     live = a.mode == "live"
     if a.kind == "nfl":
         return post_nfl(a, live)
+    if a.kind == "nhl-game":
+        return post_nhl_game(a, live)
     png = ROOT / (f"graphics/standings/nhl_321_{a.date}.png" if a.kind == "standings"
                   else f"graphics/tonight/tonight_{a.date}.png")
     cap_path = ROOT / f"graphics/captions/{a.date}.json"
@@ -221,7 +224,7 @@ def main():
             log(f"[{name}] already posted: {done[name]}")
             continue
         try:
-            url = fn(png, text, alt, live)
+            url = fn(png, text if name == "x" else (text_bsky or text), alt, live)
             if url:
                 done[name] = url
                 new = True
@@ -244,7 +247,7 @@ def main():
         sys.exit(f"failed: {', '.join(failed)}")
 
 
-def post_one(png, text, alt, mark, live):
+def post_one(png, text, alt, mark, live, text_bsky=None):
     """Post one graphic to each platform, skipping any platform already recorded in `mark`. Returns failed platforms."""
     done = json.load(open(mark)) if mark.exists() else {}
     if len(text) + text.count("⬇") > 280:  # X counts most emoji as 2
@@ -255,7 +258,7 @@ def post_one(png, text, alt, mark, live):
             log(f"[{name}] already posted: {done[name]}")
             continue
         try:
-            url = fn(png, text, alt, live)
+            url = fn(png, text if name == "x" else (text_bsky or text), alt, live)
             if url:
                 done[name] = url; new = True
         except requests.HTTPError as e:
@@ -291,6 +294,22 @@ def post_nfl(a, live):
         if not png.exists():
             log(f"missing {png.relative_to(ROOT)}"); failed.append(c.stem); continue
         failed += [f"{c.stem}:{p}" for p in post_one(png, cap["text"], cap["alt"], ROOT / f"graphics/posted/nfl-{c.stem}.json", live)]
+    if failed:
+        sys.exit(f"failed: {', '.join(failed)}")
+
+
+def post_nhl_game(a, live):
+    """NHL game recaps (nhl/game/live.py): graphics/nhl/recaps/<date>/<game_id>.json + .png, one game per call.
+    X gets "text", Bluesky "text_bsky". Posted once per platform (graphics/posted/nhl-game-<game_id>.json)."""
+    c = ROOT / f"graphics/nhl/recaps/{a.date}/{a.game}.json"
+    if not c.exists():
+        sys.exit(f"no NHL recap queued at {c.relative_to(ROOT)}")
+    cap = json.load(open(c))
+    png = c.parent / cap["png"]
+    log(f"== nhl-game {a.game} mode={a.mode}")
+    if cap.get("status") != "auto":
+        sys.exit(f"{a.game} is not cleared to post: status {cap.get('status')}")
+    failed = post_one(png, cap["text"], cap["alt"], ROOT / f"graphics/posted/nhl-game-{a.game}.json", live, cap.get("text_bsky"))
     if failed:
         sys.exit(f"failed: {', '.join(failed)}")
 

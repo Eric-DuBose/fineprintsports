@@ -1,0 +1,166 @@
+# NBA postgame recaps, fully automatic (Eric, Dec 7 2026: "post at the conclusion of each NBA game everyday").
+#   Every 10 minutes from 2 PM to 3 AM ET:
+#   1. find games that ended a few minutes ago and have no recap yet (nba/live.py candidates, ESPN scoreboard)
+#   2. download them and add them to the season tables for this run (nba/live.py ingest)
+#   3. render the recap, have Claude write the kicker, deck and post (needs the ANTHROPIC_API_KEY secret; without
+#      it the recap uses its automatic copy), re-render, check it, commit the graphic and caption
+#   4. post the oldest checked recap not yet posted, one per run, to X and Bluesky (live only if POST_MODE is live)
+#   The Game of the Night (nba/data/gotn_<date>.json, written each morning by nba/tonight.py) gets a label on the
+#   graphic and leads its post. post.py never posts to X without a confirmed image upload, and graphics/posted/
+#   stops double posts. Pull requests that touch these files run steps 3 for a past game as a check and post nothing.
+name: NBA live recaps
+
+on:
+  schedule:
+    - cron: "*/10 19-23 * * *"   # 2-7 PM ET (UTC-5): afternoon and early-evening finals
+    - cron: "*/10 0-8 * * *"     # 7 PM-3 AM ET: the night slate
+  workflow_dispatch:
+  pull_request:
+    paths: ["nba/live.py", "nba/write_story.py", "nba/recap.py", "nba/parse.py", ".github/workflows/nba-live.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nba-live-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    outputs:
+      next: ${{ steps.next.outputs.next }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install pandas==2.2.3 numpy anthropic==2.17.0
+
+      - name: Games that just ended
+        id: c
+        run: |
+          if [ "${{ github.event_name }}" = pull_request ]; then
+            IDS=401937099   # check run: Wizards at Knicks, Dec 6 (already in the season tables)
+          else
+            IDS=$(python nba/live.py candidates)
+          fi
+          echo "ids=$IDS" >> "$GITHUB_OUTPUT"
+          echo "Candidates: ${IDS:-none}"
+
+      - name: Add them to the season tables
+        if: steps.c.outputs.ids != '' && github.event_name != 'pull_request'
+        run: python nba/live.py ingest ${{ steps.c.outputs.ids }}
+
+      - name: Fonts (Lora, Inter) and browser
+        if: steps.c.outputs.ids != ''
+        run: |
+          mkdir -p ~/.local/share/fonts
+          cd ~/.local/share/fonts
+          for f in "Lora%5Bwght%5D.ttf" "Lora-Italic%5Bwght%5D.ttf"; do
+            curl -fsSL -o "${f//%5B/[}" "https://github.com/google/fonts/raw/main/ofl/lora/$f"
+          done
+          curl -fsSL -o inter.zip https://github.com/rsms/inter/releases/download/v4.1/Inter-4.1.zip
+          unzip -qo inter.zip -d inter && find inter -name "*.ttf" -path "*extras/ttf*" -exec cp {} . \; ; rm -rf inter inter.zip
+          sudo apt-get install -y -qq fonts-liberation >/dev/null
+          fc-cache -f >/dev/null
+          npm install -g playwright@1.49.1 >/dev/null
+          npx -y playwright@1.49.1 install --with-deps chromium >/dev/null
+          echo "NODE_PATH=$(npm root -g)" >> "$GITHUB_ENV"
+
+      - name: Render, write copy, check
+        if: steps.c.outputs.ids != ''
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          python nba/live.py publish ${{ steps.c.outputs.ids }} 2>&1 | tee publish.log
+          echo "::notice title=publish::$(grep -E 'ready|HELD|wrote|overlap|no Claude|failed|retrying' publish.log | tr '\n' ' ' | cut -c1-900)"
+          if [ "${{ github.event_name }}" = pull_request ] && ! grep -q "^  401937099" publish.log; then
+            echo "::error title=publish::check game not ready: $(tail -c 900 publish.log | tr '\n' ' ')"; exit 1
+          fi
+          git checkout -- nba/data
+
+      - uses: actions/upload-artifact@v4
+        if: steps.c.outputs.ids != ''
+        with:
+          name: nba-live-${{ github.run_id }}
+          path: |
+            graphics/nba/20*/*.png
+            graphics/nba/20*/*.json
+            nba/stories/*.json
+          if-no-files-found: ignore
+
+      - name: Commit
+        if: github.event_name != 'pull_request' && steps.c.outputs.ids != ''
+        run: |
+          git config user.name "fineprint-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add graphics/nba/20* nba/stories
+          if ! git diff --cached --quiet; then
+            git commit -m "NBA live recaps $(TZ=America/New_York date +%F)"
+            for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && break; sleep 5; done
+          fi
+
+      - name: Anything waiting to post?
+        id: next
+        if: github.event_name != 'pull_request'
+        run: echo "next=$(python nba/live.py next-post)" >> "$GITHUB_OUTPUT"
+
+  post:
+    needs: build
+    if: needs.build.outputs.next != ''
+    runs-on: ubuntu-latest
+    concurrency:
+      group: social-post        # shared with post.yml and nfl-live.yml: X refresh tokens are single-use
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install requests==2.32.3 pillow==11.0.0
+
+      - name: Pick the next recap
+        id: n
+        run: |
+          N=$(python nba/live.py next-post)
+          echo "game=${N% *}" >> "$GITHUB_OUTPUT"; echo "date=${N#* }" >> "$GITHUB_OUTPUT"
+          echo "Next: ${N:-nothing to post}"
+
+      - name: Post
+        if: steps.n.outputs.game != ''
+        env:
+          X_CLIENT_ID: ${{ secrets.X_CLIENT_ID }}
+          X_CLIENT_SECRET: ${{ secrets.X_CLIENT_SECRET }}
+          X_REFRESH_TOKEN: ${{ secrets.X_REFRESH_TOKEN }}
+          BSKY_HANDLE: ${{ secrets.BSKY_HANDLE }}
+          BSKY_APP_PASSWORD: ${{ secrets.BSKY_APP_PASSWORD }}
+          CAN_SAVE_TOKEN: ${{ secrets.GH_PAT != '' && '1' || '0' }}
+          NEW_REFRESH_FILE: ${{ runner.temp }}/x_refresh
+        run: python social/post.py --kind nba --date ${{ steps.n.outputs.date }} --game ${{ steps.n.outputs.game }} --mode ${{ vars.POST_MODE || 'dry' }}
+
+      - name: Save X's new refresh token
+        if: always() && steps.n.outputs.game != ''
+        env:
+          GH_TOKEN: ${{ secrets.GH_PAT }}
+          F: ${{ runner.temp }}/x_refresh
+        run: |
+          if [ -s "$F" ]; then gh secret set X_REFRESH_TOKEN --repo "$GITHUB_REPOSITORY" < "$F"; echo "X token rotated and saved."; fi
+
+      - name: Record what went out
+        if: always() && steps.n.outputs.game != '' && vars.POST_MODE == 'live'
+        run: |
+          if [ -n "$(git status --porcelain graphics/posted)" ]; then
+            git config user.name "fineprint-bot"
+            git config user.email "actions@users.noreply.github.com"
+            git add graphics/posted
+            git commit -m "Posted nba ${{ steps.n.outputs.game }}"
+            for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && break; sleep 5; done
+          fi

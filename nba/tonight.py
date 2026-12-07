@@ -11,7 +11,7 @@ Each card: tag, tip time and TV, both teams (record and seed), the Fine Print wi
 Game of the Night: the highest score for quality + closeness + seeding stakes (see gotn_score).
 Wording follows Eric's rule: positioning, not verdicts, early in the season.
 """
-import argparse, csv, datetime as dt, html, itertools, pathlib, subprocess, sys
+import argparse, json, csv, datetime as dt, html, itertools, pathlib, subprocess, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent
 REPO = ROOT.parent
@@ -281,6 +281,8 @@ def render(date, headline, out, source):
     sc = scenarios(rows, games)
     best = max(games, key=lambda g: gotn_score(g, T[g["away"]], T[g["home"]], sc))
     best["gotn"] = True
+    gf = ROOT / "data" / f"gotn_{date}.json"   # read by nba/live.py: that game's recap gets the Game of the Night treatment
+    gf.write_text(json.dumps({"date": str(date), "away": best["away"], "home": best["home"]}) + "\n")
     games.sort(key=lambda g: (not g.get("gotn"),))  # GOTN first, then tip-off order (slate is in tip order)
     stats = build_stats(sorted(games, key=lambda g: g.get("start", "")), T, sc)
     if not headline:

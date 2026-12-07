@@ -366,6 +366,12 @@ def odds(t):
     return f'<b style="color:{COL[t]}">{NICK[t]}</b> {100 * p:.1f}% ({frac}, {ml})'
 when = pd.Timestamp(DATE).strftime("%A, %B %-d, %Y")
 kicker = STORY.get("kicker", f"{NICK[WIN]} win").upper()
+_gf = ROOT / "data" / f"gotn_{DATE}.json"
+_gd = json.loads(_gf.read_text()) if _gf.exists() else {}
+_nm = {"GSW": "GS", "NOP": "NO", "NYK": "NY", "SAS": "SA", "UTA": "UTAH", "WAS": "WSH", "PHO": "PHX", "BRK": "BKN"}
+GOTN = {_nm.get(_gd.get("away"), _gd.get("away")), _nm.get(_gd.get("home"), _gd.get("home"))} == {H, A}
+if GOTN: kicker = f'<span style="background:{ACCENT};color:{PAPER};padding:2px 8px;margin-right:10px">GAME OF THE NIGHT</span>{kicker}'
+
 deck = STORY.get("deck", "")
 r_, hca_, pace_ = RT
 head = f'<span style="color:{COL[WIN]}"><i>{NICK[WIN]} {SC[WIN]}</i></span>, <span style="color:{COL[LOSE]}">{NICK[LOSE]} {SC[LOSE]}</span>'
@@ -375,16 +381,16 @@ html = f'''<!doctype html><html><head><meta charset="utf-8"><style>
 body{{width:1200px;height:1500px;background:{PAPER};color:{INK};font-family:Inter,sans-serif;padding:20px 48px 0;position:relative;font-variant-numeric:tabular-nums}}
 .hdr{{display:flex;justify-content:space-between;align-items:flex-end;margin-top:14px}}
 .kick{{font-weight:800;letter-spacing:.14em;font-size:14px;color:{ACCENT};margin-bottom:6px}}
-h1{{font-family:Lora,serif;font-weight:700;font-size:58px;line-height:1}}
+h1{{font-family:'Liberation Serif',serif;font-weight:700;font-size:58px;line-height:1}}
 .sub{{font-size:15px;margin-top:8px}} .sub b{{font-weight:700}}
 .ls{{border-collapse:collapse;font-size:18px;line-height:1.25;margin-left:auto}} .ls th{{font-size:11px;font-weight:700;padding:0 8px}} .ls td{{padding:0 8px;text-align:center}} .hbox{{display:flex;flex-direction:column;justify-content:space-between;align-self:stretch}}
 .ls td:first-child{{font-weight:800;text-align:left;padding-left:0}} .ls .t{{font-weight:800;border-left:1.5px solid {INK}}}
 .rec{{font-size:19px;text-align:right;margin-top:6px;font-weight:700;letter-spacing:.02em}}
 .dbl{{border-top:3px solid {INK};border-bottom:1px solid {INK};height:6px;margin:14px 0 12px}}
-.deck{{font-family:Lora,serif;font-style:italic;font-size:19.5px;line-height:1.38}}
+.deck{{font-family:'Liberation Serif',serif;font-style:italic;font-size:19.5px;line-height:1.38}}
 .chips{{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid {INK}40;border-bottom:1px solid {INK}40;margin-top:14px}}
 .chip{{display:flex;gap:12px;align-items:center;padding:12px 14px;border-left:1px solid {INK}30}} .chip:first-child{{border-left:none;padding-left:4px}}
-.cv{{font-family:Lora,serif;font-weight:700;font-size:38px;white-space:nowrap}} .ck{{font-weight:800;font-size:12.5px;letter-spacing:.06em;white-space:nowrap}} .cs{{font-size:13px;line-height:1.3;margin-top:2px}}
+.cv{{font-family:'Liberation Serif',serif;font-weight:700;font-size:38px;white-space:nowrap}} .ck{{font-weight:800;font-size:12.5px;letter-spacing:.06em;white-space:nowrap}} .cs{{font-size:13px;line-height:1.3;margin-top:2px}}
 .sec{{border-top:4px solid {INK};padding:9px 0 0;margin-top:14px}}
 .sh{{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}} .sh h2{{font-weight:800;letter-spacing:.12em;font-size:14px}} .sh span{{font-size:12.5px}}
 .two{{display:grid;grid-template-columns:700px 1fr;gap:28px}}
@@ -396,7 +402,7 @@ svg text.num{{font:800 11px Inter;fill:{PAPER}}} svg text.lowl{{font:800 12px In
 .ff{{padding:4px 0;border-bottom:1px solid {INK}20}} .fn{{font-weight:800;font-size:14px;display:flex;justify-content:space-between;align-items:baseline;white-space:nowrap}} .fn span{{font-weight:500;font-size:12.5px}}
 .ft{{position:relative;height:18px;margin-top:5px}} .bar{{position:absolute;top:2px;height:14px}} .mid{{position:absolute;left:50%;top:-2px;bottom:-2px;border-left:1.5px solid {INK}}}
 .fv{{position:absolute;top:0;font-weight:800;font-size:13.5px;white-space:nowrap}}
-.verdict{{font-family:Lora,serif;font-weight:700;font-size:25px;line-height:1.2;margin:2px 0 10px}}
+.verdict{{font-family:'Liberation Serif',serif;font-weight:700;font-size:25px;line-height:1.2;margin:2px 0 10px}}
 .fp{{width:100%;border-collapse:collapse;font-size:14.5px}} .fp th{{font-size:11.5px;font-weight:800;letter-spacing:.06em;text-align:left;padding:4px 6px;border-bottom:1.5px solid {INK}}}
 .fp td{{padding:6px 6px;border-bottom:1px solid {INK}20}}
 .meter{{display:flex;height:34px;margin:12px 0 6px;font-weight:800;color:{PAPER};font-size:15px}} .meter div{{display:flex;align-items:center;padding:0 10px}}
@@ -404,14 +410,14 @@ svg text.num{{font:800 11px Inter;fill:{PAPER}}} svg text.lowl{{font:800 12px In
 .rare{{margin-top:6px;border-top:1.5px solid {INK};padding-top:6px;flex:1;display:flex;flex-direction:column}} .rare .rg{{flex:1;margin-top:8px;margin-bottom:0}} .rare .rg>div{{align-content:center}} .two>.sec:first-child{{display:flex;flex-direction:column}} .rs{{font-size:14px;font-variant-numeric:tabular-nums;text-align:right}} .rg{{grid-template-columns:repeat(4,1fr)!important}}
 .sd{{margin-top:6px}} .sqh{{display:flex;justify-content:space-between;font-size:12.5px;margin:2px 0 6px}} svg text.ql2{{font:800 12px Inter;fill:{INK}}} svg text.qs{{font:800 12px Inter}} svg text.rl{{font:800 9px Inter}} .zt{{width:100%;border-collapse:collapse;margin-top:8px;font-size:14px}} .zt th{{font-size:11px;font-weight:800;letter-spacing:.06em;text-align:left;padding:3px 6px;border-bottom:1.5px solid {INK}}} .zt td{{padding:4px 6px;border-bottom:1px solid {INK}20}} .sdh{{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;margin-bottom:3px}} .sdh b{{font-size:15px}}
 .bds{{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:2px 0 8px}} .bd{{border:1.5px solid {INK};padding:6px 10px}} .bl{{font-size:11px;font-weight:800;letter-spacing:.08em}}
-.bs{{display:flex;justify-content:space-between;font-size:14px;font-weight:800}} .bs b{{font-family:Lora,serif;font-size:22px;margin-left:6px}} .rh{{font-weight:800;font-size:12.5px;letter-spacing:.1em}} .rh span{{font-weight:500;letter-spacing:0;font-size:12px;margin-left:4px}}
+.bs{{display:flex;justify-content:space-between;font-size:14px;font-weight:800}} .bs b{{font-family:'Liberation Serif',serif;font-size:22px;margin-left:6px}} .rh{{font-weight:800;font-size:12.5px;letter-spacing:.1em}} .rh span{{font-weight:500;letter-spacing:0;font-size:12px;margin-left:4px}}
 .rg{{display:grid;grid-template-columns:1fr 1fr;gap:6px 16px;margin-top:6px}} .rg div{{display:grid;grid-template-columns:1fr auto;align-items:baseline;border-top:1px solid {INK}30;padding-top:3px}}
-.rg b{{font-size:13px;font-weight:800}} .rg em{{font-style:normal;font-family:Lora,serif;font-weight:700;font-size:18px;color:{ACCENT}}} .rg span{{grid-column:1/3;font-size:12px;line-height:1.25}}
+.rg b{{font-size:13px;font-weight:800}} .rg em{{font-style:normal;font-family:'Liberation Serif',serif;font-weight:700;font-size:18px;color:{ACCENT}}} .rg span{{grid-column:1/3;font-size:12px;line-height:1.25}}
 .pt{{width:100%;border-collapse:collapse}} .pt th{{font-size:11.5px;font-weight:800;letter-spacing:.06em;text-align:left;padding:2px 6px 5px;border-bottom:1.5px solid {INK}}}
-.pt td{{padding:6px 6px;border-bottom:1px solid {INK}20;vertical-align:middle}} .pn{{font-family:Lora,serif;font-weight:700;font-size:18px;white-space:nowrap}} .pn span{{display:block;font-family:Inter;font-weight:500;font-size:12.5px;color:{INK}}}
+.pt td{{padding:6px 6px;border-bottom:1px solid {INK}20;vertical-align:middle}} .pn{{font-family:'Liberation Serif',serif;font-weight:700;font-size:18px;white-space:nowrap}} .pn span{{display:block;font-family:Inter;font-weight:500;font-size:12.5px;color:{INK}}}
 .gs{{font-weight:700;font-size:16px;text-align:right;width:70px}} .wb{{width:150px}} .wv{{font-weight:800;font-size:16px;text-align:right;width:56px}}
 .potg{{display:flex;justify-content:space-between;align-items:center;border-left:5px solid {COL[best.team]};padding:8px 14px;margin-top:12px;background:{INK}08}}
-.potg .k{{font-size:12px;font-weight:800;letter-spacing:.1em;color:{ACCENT}}} .potg .nm{{font-family:Lora,serif;font-style:italic;font-weight:700;font-size:26px;color:{COL[best.team]}}}
+.potg .k{{font-size:12px;font-weight:800;letter-spacing:.1em;color:{ACCENT}}} .potg .nm{{font-family:'Liberation Serif',serif;font-style:italic;font-weight:700;font-size:26px;color:{COL[best.team]}}}
 .potg .v{{font-weight:800;font-size:28px;color:{COL[best.team]};text-align:right;line-height:1}} .potg .v small{{display:block;font-size:11px;letter-spacing:.08em;color:{INK}}}
 .ffr{{padding:4px 0 3px;border-bottom:1px solid {INK}20}} .fq{{font-size:12.5px;margin-top:1px}} svg text.sl{{font:800 11.5px Inter}} svg text.nl{{font:800 13px Inter;fill:{INK}}} svg text.axl{{font:800 10.5px Inter;letter-spacing:.08em}}
 .rt{{width:100%;border-collapse:collapse;table-layout:fixed}} .rt td{{padding-top:2px!important;padding-bottom:2px!important}} .rt th{{font-size:11px;font-weight:800;letter-spacing:.05em;text-align:right;padding:2px 4px 4px;border-bottom:1.5px solid {INK};white-space:nowrap}} .rt th:first-child{{text-align:left}}
@@ -472,7 +478,12 @@ console.log('overlap px',ov.toFixed(1));await p.screenshot({{path:{json.dumps(st
 subprocess.run(["node", "-e", js], check=True)
 facts = {"game": GID, "date": DATE, "score": SC, "pregame_home": pre_h, "low": [low_w, clock(LOW), int(LOW.margin)],
          "swings": [(clock(r), r.text, round(r.dwp, 3)) for _, r in swings.iterrows()], "four_factors": ff,
-         "fpm": FPM, "luck3": luck3, "luckft": luckft, "players": pb[["name", "team", "line", "gs", "wpa"]].round(3).values.tolist()}
+         "fpm": FPM, "luck3": luck3, "luckft": luckft, "win": WIN, "lose": LOSE, "nick": NICK, "gotn": GOTN,
+         "records": {H: g.home_record, A: g.away_record}, "line_scores": {H: g.home_lines, A: g.away_lines},
+         "biggest_runs": [f"{n}-0 {t} {clock(a)} to {clock(b)}" for n, t, a, b in runs],
+         "cold_spells": {t: [COLD[t][0], clock(COLD[t][1][0]), clock(COLD[t][1][1])] for t in (H, A) if COLD[t][1]},
+         "expected_points": {t: round(float(EXP[t]["xpts"]), 1) for t in (H, A)},
+         "rarity_top_pct": {k: round(100 * float(RR[k]), 1) for k in ("p_low", "p_late", "p_big", "p_swing")}, "players": pb[["name", "team", "line", "gs", "wpa"]].round(3).values.tolist()}
 (ROOT / "raw/facts").mkdir(parents=True, exist_ok=True)
 json.dump(facts, open(ROOT / f"raw/facts/{GID}.json", "w"), indent=1, default=float)
 print(OUT)

@@ -208,7 +208,9 @@ h1,.lora,.ls td.t,.cn{font-family:Lora,serif}
 .kicker{font-size:13px;font-weight:800;letter-spacing:.22em;color:var(--red)}
 h1{font-weight:700;font-size:50px;line-height:1.04;margin-top:4px}
 h1 .v{color:var(--ink)}
-h1 .ot{font-family:Inter,sans-serif;font-weight:800;font-size:26px;letter-spacing:.06em;color:var(--mute);vertical-align:middle;margin-left:6px}
+h1 .ot{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;vertical-align:middle;margin-left:18px;padding:5px 12px 4px;border:3px solid var(--red);border-radius:4px;color:var(--red);font-family:Inter,sans-serif;line-height:1;transform:rotate(-4deg) translateY(-2px);box-shadow:inset 0 0 0 1.5px var(--paper),inset 0 0 0 3px var(--red)}
+h1 .ot i{font-style:normal;font-weight:800;font-size:11px;letter-spacing:.28em;margin-right:-.28em}
+h1 .ot b{font-weight:900;font-size:30px;letter-spacing:.04em;margin-top:2px}
 .sub{font-size:14.5px;font-weight:600;margin-top:4px;color:#2A241E}
 .ls{border-collapse:collapse;font-size:15px;font-weight:700}
 .ls th{font-size:11px;letter-spacing:.14em;color:var(--mute);padding:0 9px 3px;text-align:center}
@@ -391,7 +393,7 @@ def page():
   {build._mh("hockey", size=40, word=24)}
   <header class="top">
     <div><div class="kicker">THE SCORE VS. THE SHOTS <span class="mock">DRAFT · FP-xG v1</span></div>
-      <h1><span style="color:{W[1]}">{W[0]} {W[2]}</span><span class="v">,</span> <span style="color:{L[1]}">{L[0]} {L[2]}</span>{f' <span class="ot">{FINAL_TAG}</span>' if FINAL_TAG else ''}</h1>
+      <h1><span style="color:{W[1]}">{W[0]} {W[2]}</span><span class="v">,</span> <span style="color:{L[1]}">{L[0]} {L[2]}</span>{f'<span class="ot"><i>FINAL</i><b>{FINAL_TAG}</b></span>' if FINAL_TAG else ''}</h1>
       <div class="sub">{F["H"]["placeName"]["default"]} · Dec 5, 2026 · {AP} {record(A)} · {HP} {record(H)}</div></div>
     <table class="ls"><tr><th></th><th>1</th><th>2</th><th>3</th>{"<th>OT</th>" if F["ot"] else ""}<th>F</th><th>SOG</th><th>xG</th></tr>
       <tr><td class="t" style="color:{AC}">{A}</td>{"".join(f"<td>{v}</td>" for v in ls[aid][:4 if F["ot"] else 3])}<td class="f">{F["A"]["score"]}</td><td>{F["A"]["sog"]}</td><td>{XGA:.2f}</td></tr>

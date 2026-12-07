@@ -20,6 +20,35 @@ sys.path.insert(0, str(ROOT))
 from brand import masthead_html  # noqa: E402
 from teams import team_ink  # noqa: E402
 from model import home_win_prob, home_margin, SEASON_GAMES  # noqa: E402
+from teams import ESPN_ABBR  # noqa: E402
+
+TO_ESPN = {v: k for k, v in ESPN_ABBR.items() if k not in ("PHO", "BRK", "CHO")}
+
+
+def win_probs(games, T, date):
+    """Shared calibrated model (nba/models.py pregame_wp: ridge power ratings, fitted home court,
+    back-to-back adjustment). Falls back to nba/model.py's margin model if the season tables are missing."""
+    last = date - dt.timedelta(days=1)
+    played = set()
+    gl = ROOT / "data" / f"games_{last}.csv"
+    if gl.exists():
+        played = {t for g in csv.DictReader(open(gl)) for t in (g["away"], g["home"])}
+    try:
+        import models as M
+        ratings = M.power(date.isoformat())
+        for g in games:
+            h, a = TO_ESPN.get(g["home"], g["home"]), TO_ESPN.get(g["away"], g["away"])
+            g["p_home"], g["margin"] = M.pregame_wp(h, a, ratings=ratings,
+                                                    b2b_home=g["home"] in played, b2b_away=g["away"] in played)
+            g["b2b"] = [t for t in (g["away"], g["home"]) if t in played]
+        return "Fine Print power ratings (fitted home court, back-to-backs)"
+    except Exception as e:  # noqa: BLE001
+        print("models.pregame_wp unavailable, using model.py:", e)
+        for g in games:
+            g["p_home"] = home_win_prob(T[g["home"]]["fpr"], T[g["away"]]["fpr"])
+            g["margin"] = home_margin(T[g["home"]]["fpr"], T[g["away"]]["fpr"])
+            g["b2b"] = []
+        return "Fine Print margin model (home court)"
 import standings as S  # noqa: E402
 
 ORD = lambda n: f"{n}{'th' if 10 <= n % 100 <= 20 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')}"
@@ -107,7 +136,7 @@ def luck_note(t):
 
 
 def line_note(g, A, H):
-    m = home_margin(H["fpr"], A["fpr"])
+    m = g["margin"]
     fav, by = (H, m) if m >= 0 else (A, -m)
     by = round(by * 2) / 2
     ours = "<b>Our line:</b> pick'em" if by < 1 else f"<b>Our line:</b> {html.escape(fav['name'])} by {by:g}"
@@ -156,11 +185,14 @@ def bar(A, H, p):
 
 
 def card(g, A, H, sc):
+    T_ = {A["team"]: A, H["team"]: H}
     sub = lambda t: f'{t["w"]}-{t["l"]} · {ORD(t["seed"])} {t["conf"]}'
     tag = tag_for(g, A, H, sc)
     tags = ('<span class="tag big">GAME OF THE NIGHT</span>' if g.get("gotn") else "") + (f'<span class="tag">{tag}</span>' if tag else "")
     bl = [seed_bullet(A, sc, A["conf"]), seed_bullet(H, sc, H["conf"]), line_note(g, A, H)]
     bl += [n for n in (form_note(A), form_note(H)) if n][:2]
+    for t in g.get("b2b", []):
+        bl.append(f"<b>{html.escape(T_[t]['name'])}</b> is on the second night of a back-to-back")
     ln = luck_note(A) or luck_note(H)
     if ln:
         bl.append(ln)
@@ -245,8 +277,7 @@ def render(date, headline, out, source):
     games = list(csv.DictReader(open(ROOT / "data" / f"slate_{date}.csv")))
     if not games:
         raise SystemExit(f"no games on {date}")
-    for g in games:
-        g["p_home"] = home_win_prob(T[g["home"]]["fpr"], T[g["away"]]["fpr"])
+    wp_src = win_probs(games, T, date)
     sc = scenarios(rows, games)
     best = max(games, key=lambda g: gotn_score(g, T[g["away"]], T[g["home"]], sc))
     best["gotn"] = True
@@ -268,7 +299,7 @@ def render(date, headline, out, source):
     <footer>
       <div><b>Seeding</b> comes from every win/loss combination of tonight's games run through the conference table; ties are
         held in today's order. Seeds this early are positioning, not verdicts.</div>
-      <div style="text-align:right;white-space:nowrap"><b>Win prob, our line</b> Fine Print model (margin, home court)<br>Data: {html.escape(source)}</div>
+      <div style="text-align:right;white-space:nowrap"><b>Win prob, our line</b> {wp_src}<br>Data: {html.escape(source)}</div>
     </footer></div></body></html>"""
     out.parent.mkdir(parents=True, exist_ok=True)
     h = out.with_suffix(".html")

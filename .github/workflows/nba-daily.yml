@@ -1,6 +1,6 @@
 # NBA desk: morning data refresh + standings and tonight-preview graphics. POSTS NOTHING.
 #   Schedule: ~6:30 AM ET. Pulls ESPN standings through last night's games and tonight's slate,
-#   renders both graphics, and commits data to nba/data/ and PNGs to graphics/nba/ (not watched by post.yml).
+#   updates the season tables the shared power ratings read (refresh_games.py + parse.py), renders both graphics, and commits data to nba/data/ and PNGs to graphics/nba/ (not watched by post.yml).
 #   Pull requests that touch nba/ run the same steps as a check and attach the PNGs as an artifact, committing nothing.
 name: NBA daily
 
@@ -43,7 +43,14 @@ jobs:
           unzip -qo inter.zip -d inter && find inter -name "*.ttf" -path "*extras/ttf*" -exec cp {} . \; ; rm -rf inter inter.zip
           fc-cache -f >/dev/null && fc-list | grep -ciE "lora|inter"
 
-      - name: Refresh data from ESPN
+      - run: pip install pandas==2.2.3 numpy
+
+      - name: Season tables for the power ratings (nba/models.py)
+        run: |
+          python nba/refresh_games.py
+          python nba/parse.py
+
+      - name: Refresh standings and slate from ESPN
         id: d
         run: |
           D="${{ inputs.date }}"; [ -z "$D" ] && D=$(TZ=America/New_York date +%F)

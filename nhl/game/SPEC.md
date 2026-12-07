@@ -57,7 +57,7 @@ Mirror of the NFL recap so the brand reads as one product. See the mock.
   chance very little; mention one in the copy only if it's part of the story.
 - **Faceoffs: did the draw drive it?** A mini rink with the nine faceoff dots; each dot is a split circle (sized by
   draws taken) showing wins per team, with the xG created within 20 seconds of a win where it's meaningful. Beside it:
-  draws won, xG off won draws (and share of each team's total), and the edge in goals at ~75 wins per goal.
+  draws won, xG off won draws (and share of each team's total), and the edge in plain goals ("an edge worth about 0.09 goals"; the ~75-wins-per-goal rate stays out of the copy). Add a line only when a won draw led directly to a deciding goal.
 Start with Game of the Night only; every game is the same code, so scaling to the full slate is a schedule change, not new work.
 
 ### 3. Pre-game: "The Fine Print on tonight's game" (Game of the Night, 1 post)

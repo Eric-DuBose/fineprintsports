@@ -314,6 +314,7 @@ footer b{color:var(--ink)}
 
 
 # sample faceoffs by dot: (x ft, y ft, CAR wins, TBL wins, CAR xG within 20s of its wins, TBL xG ...). Carolina attacks right.
+DECIDER = ""  # filled only when a won draw led directly to a deciding goal, e.g. ' The OT winner came 6 seconds after a won draw.'
 FO_DOTS = [(69, -22, 7, 3, .21, .00), (69, 22, 5, 4, .14, .01), (-69, -22, 4, 6, .02, .11), (-69, 22, 3, 5, .00, .08),
            (20, -22, 3, 2, .04, .01), (20, 22, 3, 2, .03, .01), (-20, -22, 2, 2, .02, .01), (-20, 22, 2, 1, .02, .01),
            (0, 0, 5, 2, .04, .01)]
@@ -324,9 +325,11 @@ def faceoffs(w=392, h=188):
     rh = 85 * k
     top = 3
     P = lambda x, y: (w / 2 + x * k, top + rh / 2 + y * k)
-    s = (f'<rect x="4" y="{top}" width="{w-8}" height="{rh}" rx="{28*k}" fill="#FBF8F2" stroke="#1A1612" stroke-width="2.5"/>'
+    s = (f'<clipPath id="forink"><rect x="4" y="{top}" width="{w-8}" height="{rh}" rx="{28*k}"/></clipPath>'
+         f'<rect x="4" y="{top}" width="{w-8}" height="{rh}" rx="{28*k}" fill="#FBF8F2"/><g clip-path="url(#forink)">'
          + "".join(f'<line x1="{P(x,0)[0]}" x2="{P(x,0)[0]}" y1="{top}" y2="{top+rh}" stroke="{col}" stroke-width="{sw}"/>'
                    for x, col, sw in ((-89, "#B4361B", 1.2), (89, "#B4361B", 1.2), (-25, "#7FA6D9", 3), (25, "#7FA6D9", 3), (0, "#B4361B", 2.5)))
+         + f'</g><rect x="4" y="{top}" width="{w-8}" height="{rh}" rx="{28*k}" fill="none" stroke="#1A1612" stroke-width="2.5"/>'
          + f'<text x="{P(-57,0)[0]}" y="{top+rh+14}" text-anchor="middle" font-size="10.5" font-weight="800" letter-spacing="1" fill="{HC}">TBL O-ZONE</text>'
          + f'<text x="{P(57,0)[0]}" y="{top+rh+14}" text-anchor="middle" font-size="10.5" font-weight="800" letter-spacing="1" fill="{AC}">CAR O-ZONE</text>')
     for x, y, cw, tw, cx_, tx_ in FO_DOTS:
@@ -355,8 +358,7 @@ def faceoffs(w=392, h=188):
             f'<div class="fo-lab">draws won</div>'
             f'<div class="fo-big2"><b style="color:{AC}">{cx_t:.2f}</b><span>–</span><b style="color:{HC}">{tx_t:.2f}</b></div>'
             f'<div class="fo-lab">xG off won draws ({cx_t/XGA*100:.0f}% and {tx_t/XGH*100:.0f}% of each team\'s total)</div>'
-            f'<div class="fo-note">{d} more wins for Carolina, worth about <b>{d/75:.2f} goals</b> at roughly 75 wins per goal. '
-            f'The draws didn\'t decide this one.</div></div>')
+            f'<div class="fo-note">Carolina won {d} more draws, an edge worth about <b>{d/75:.2f} goals</b>.{DECIDER}</div></div>')
     return f'<div class="fo-wrap"><svg width="{w}" height="{h}" viewBox="0 0 {w} {h}">{s}</svg>{side}</div>'
 
 

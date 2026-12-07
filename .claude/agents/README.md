@@ -2,14 +2,17 @@
 
 Every role from The Fine Print Operating Plan is a Claude agent defined here. Eric is the Publisher.
 Agents don't run on their own: a scheduled task or a desk chat calls them, and work moves up the chain below.
+Every piece follows: Statistician → Analyst → Reporter / Storyteller → Art Director → Desk Editor → Copy Editor → Editor-in-Chief → Eric.
 
 | Agent | File | Reports to | Runs |
 |---|---|---|---|
-| Editor-in-Chief | editor-in-chief.md | Publisher | daily check-in, Monday planning |
+| Editor-in-Chief | editor-in-chief.md | Publisher | daily content check ~8 AM ET, Tuesday staff meeting ~9 AM ET |
 | NHL Desk Editor | nhl-desk.md | Editor-in-Chief | daily (morning recap, tonight preview) |
 | NFL Desk Editor | nfl-desk.md | Editor-in-Chief | each game window, Tue, Wed |
 | NBA / MLB / MLS Desk Editors | nba-desk.md, mlb-desk.md, mls-desk.md | Editor-in-Chief | when each desk launches |
 | Reporter | reporter.md | Desk Editor | per game |
+| Storyteller (one per desk) | storyteller.md | Desk Editor | per post, daily reply triage, weekly engagement and video plan |
+| Copy Editor | copy-editor.md | Editor-in-Chief | every piece, last read before Eric or the public |
 | Statistician | statistician.md | Desk Editor | before every render; off-season retrain |
 | Analyst | analyst.md | Desk Editor | Tue summary, Wed preview, weekly |
 | Art Director | art-director.md | Desk Editor | per render |
@@ -21,3 +24,12 @@ Agents don't run on their own: a scheduled task or a desk chat calls them, and w
 | Growth and Partnerships | growth-partnerships.md | Publisher | weekly |
 
 Outside help Eric pays for, not agents: a CPA (taxes, entity election) and a trademark attorney (clearance and filing).
+
+## Schedules (Eastern time)
+| Scheduled task | When | Who |
+|---|---|---|
+| Daily content check | every day, ~8 AM | Editor-in-Chief (with Data Engineer on failures) |
+| Tuesday staff meeting | Tuesdays, ~9 AM | Desk reports per desk, teamwork scorecard, Editor-in-Chief plan, Social Producer, Growth, Accountant |
+| Monthly close | 1st of the month, 2:23 PM | Finance Manager, Data Engineer |
+| Quarterly review | 1st of Jan, Apr, Jun, Sep, 3:07 PM | Accountant, Rights and Compliance |
+Desk Editors, Reporter, Storyteller, Statistician, Analyst, Art Director and Copy Editor work inside each desk's own runs.

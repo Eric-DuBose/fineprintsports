@@ -175,12 +175,77 @@ def fine_print_margin(gid):
     return out, lg3
 
 
+# ---------------------------------------------------------------- shot quality (house expected FG%)
+FAMILIES = [("dunk", "Dunk"), ("tip", "Tip|Putback"), ("layup", "Layup|Finger Roll"), ("hook", "Hook"),
+            ("float", "Float"), ("step", "Step Back"), ("fade", "Fade|Turnaround"), ("pull", "Pullup|Pull-up"), ("jump", "Jump|Shot")]
+_SH = None
+def shots():
+    """Every field-goal try with distance, family, corner-three flag and made flag."""
+    global _SH
+    if _SH is not None: return _SH
+    p = plays(); sh = p[(p.shooting == True) & (p.pts_att >= 2)].copy()
+    d_txt = sh.text.str.extract(r"(\d+)-foot", expand=False).astype(float)
+    if "x" in sh and sh.x.notna().any():
+        xx, yy = pd.to_numeric(sh.x, errors="coerce"), pd.to_numeric(sh.y, errors="coerce")
+        ok = xx.between(0, 50) & yy.between(-5, 94)
+        d_xy = np.sqrt((xx - 25) ** 2 + yy.clip(lower=0) ** 2).where(ok)
+        sh["corner"] = ((sh.pts_att == 3) & (yy < 9) & ok)
+    else:
+        d_xy = pd.Series(np.nan, index=sh.index); sh["corner"] = False
+    sh["dist"] = d_txt.fillna(d_xy)
+    sh.loc[sh.dist.isna(), "dist"] = np.where(sh.pts_att[sh.dist.isna()] == 3, 25, 2)
+    ty = sh.type.astype(str) + " " + sh.text.astype(str)
+    sh["fam"] = "other"
+    for name, pat in reversed(FAMILIES):
+        sh.loc[ty.str.contains(pat, case=False, regex=True), "fam"] = name
+    sh["made"] = sh.scoring.astype(bool)
+    sh["is3"] = sh.pts_att == 3
+    sh["db"] = np.select([sh.dist < 4, sh.dist < 10, sh.dist < 16, sh.is3 == False, sh.corner, sh.dist < 27, sh.dist < 35],
+                         ["0-3", "4-9", "10-15", "16-3pt", "corner3", "above3", "deep3"], "heave")
+    _SH = sh
+    return sh
+
+
+_XFG = None
+def xfg_table(k=40):
+    """Expected FG% by shot family and distance band, shrunk toward the distance band's rate (k shots of prior)."""
+    global _XFG
+    if _XFG is None:
+        sh = shots(); band = sh.groupby("db").made.mean()
+        c = sh.groupby(["db", "fam"]).made.agg(["sum", "count"]).reset_index()
+        c["xfg"] = (c["sum"] + k * c.db.map(band)) / (c["count"] + k)
+        _XFG = (c.set_index(["db", "fam"]).xfg, band)
+    return _XFG
+
+
+def expected_points(gid):
+    """Points each team 'should' have scored from the shots it took (house xFG) and its free throws (shooters' season FT%)."""
+    tab, band = xfg_table()
+    sh = shots(); sh = sh[sh.game_id == str(gid)].copy()
+    sh["xfg"] = [tab.get((d, f), band[d]) for d, f in zip(sh.db, sh.fam)]
+    sh["xpts"] = sh.xfg * sh.pts_att
+    global _FTP
+    if _FTP is None: _FTP = ft_pct_season()
+    ftp, lgft = _FTP
+    pb = PB[(PB.game_id == str(gid)) & PB.FT.notna()].copy()
+    pb[["ftm", "fta"]] = pb.FT.apply(lambda s_: pd.Series(mk(s_)))
+    pb["xft"] = pb.fta * pb.player_id.map(ftp).fillna(lgft)
+    out = {}
+    for t in sh.team.unique():
+        if not t: continue
+        s_ = sh[sh.team == t]; f_ = pb[pb.team == t]
+        out[t] = {"xpts": float(s_.xpts.sum() + f_.xft.sum()), "shot_x": float(s_.xpts.sum()),
+                  "shot_pts": float((s_.made * s_.pts_att).sum()), "fga": int(len(s_)), "xfg": float(s_.xfg.mean()),
+                  "fg": float(s_.made.mean()), "ft_x": float(f_.xft.sum()), "ftm": int(f_.ftm.sum()), "fta": int(f_.fta.sum())}
+    return out
+
+
 def season_luck():
-    """Home-side shooting luck (actual margin minus Fine Print Margin) for every final."""
+    """Home-side shot-making luck (actual margin minus expected margin from shots taken) for every final."""
     rows = []
     for r in GAMES.itertuples():
-        f, _ = fine_print_margin(r.game_id)
-        rows.append((r.game_id, (r.home_score - r.away_score) - (f[r.home] - f[r.away])))
+        e = expected_points(r.game_id)
+        rows.append((r.game_id, (r.home_score - r.away_score) - (e[r.home]["xpts"] - e[r.away]["xpts"])))
     return pd.DataFrame(rows, columns=["game_id", "luck"])
 
 

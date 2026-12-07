@@ -55,8 +55,9 @@ Mirror of the NFL recap so the brand reads as one product. See the mock.
 - **How it swung** also lists non-goal moments that move win chance 4+ points: penalties (especially majors and late
   calls), disallowed goals, penalty shots. Max 3 non-goal rows so goals stay the spine. Fights move the model's win
   chance very little; mention one in the copy only if it's part of the story.
-- **Faceoffs: did the draw drive it?** Draws won, o-zone wins, xG within 20 seconds of a won draw vs total, and the
-  edge in goals at ~75 wins per goal.
+- **Faceoffs: did the draw drive it?** A mini rink with the nine faceoff dots; each dot is a split circle (sized by
+  draws taken) showing wins per team, with the xG created within 20 seconds of a win where it's meaningful. Beside it:
+  draws won, xG off won draws (and share of each team's total), and the edge in goals at ~75 wins per goal.
 Start with Game of the Night only; every game is the same code, so scaling to the full slate is a schedule change, not new work.
 
 ### 3. Pre-game: "The Fine Print on tonight's game" (Game of the Night, 1 post)

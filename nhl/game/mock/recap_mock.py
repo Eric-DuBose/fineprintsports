@@ -301,27 +301,63 @@ h1 .v{font-style:italic;color:var(--mute);font-weight:400;font-size:36px}
 .fo-t{font-size:13.5px;font-weight:600}.fo-t b{font-weight:800}
 .fo-bar{display:flex;height:12px;background:#1A161210}.fo-bar i{display:block;height:100%}
 .fo-v{font-size:13px;font-weight:600}.fo-v b{font-weight:800}
+.fo-wrap{display:flex;gap:14px;align-items:center;margin-top:2px}
+.fo-side{flex:1}.fo-big,.fo-big2{font-family:Lora,serif;font-weight:700;font-size:30px;line-height:1;display:flex;gap:6px;align-items:baseline}
+.fo-big2{font-size:24px;margin-top:8px}.fo-big span,.fo-big2 span{color:#1A1612;font-size:.7em}
+.fo-lab{font-size:11.5px;font-weight:700;line-height:1.3;margin-top:2px}
+.fo-side .fo-note{font-size:12.5px;margin-top:8px}
+.fo-head{display:flex;justify-content:space-between;font-size:13px;font-weight:600;margin:2px 0 0}.fo-head b{font-weight:800}
 .fo-note{font-size:13.5px;line-height:1.4;font-weight:600;margin-top:7px}.fo-note b{font-weight:800}
 footer{display:flex;justify-content:space-between;gap:24px;border-top:1px solid var(--ink);padding-top:7px;margin-top:auto;font-size:11px;color:#3B342C;line-height:1.5}
 footer b{color:var(--ink)}
 """
 
 
-FO = {A: (34, 12), H: (27, 9)}  # sample: draws won, offensive-zone draws won
+# sample faceoffs by dot: (x ft, y ft, CAR wins, TBL wins, CAR xG within 20s of its wins, TBL xG ...). Carolina attacks right.
+FO_DOTS = [(69, -22, 7, 3, .21, .00), (69, 22, 5, 4, .14, .01), (-69, -22, 4, 6, .02, .11), (-69, 22, 3, 5, .00, .08),
+           (20, -22, 3, 2, .04, .01), (20, 22, 3, 2, .03, .01), (-20, -22, 2, 2, .02, .01), (-20, 22, 2, 1, .02, .01),
+           (0, 0, 5, 2, .04, .01)]
 
 
-def faceoffs():
-    out, tot = "", max(XGA, XGH)
-    for sh, team, c, nm in ((SA, A, AC, "CAR"), (SH, H, HC, "TBL")):
-        xg = sum(x for *_, x in sh); off = sum(x for i, (*_, x) in enumerate(sh) if i % 9 == 4)
-        won, oz = FO[team]
-        out += (f'<div class="fo"><span class="fo-t" style="color:{c}"><b>{nm}</b> won {won} ({won/(sum(v[0] for v in FO.values()))*100:.0f}%) · {oz} in the o-zone</span>'
-                f'<span class="fo-bar"><i style="width:{off/tot*100:.1f}%;background:{c}"></i><i style="width:{(xg-off)/tot*100:.1f}%;background:{c};opacity:.28"></i></span>'
-                f'<span class="fo-v"><b>{off:.2f}</b> of {xg:.2f} xG ({off/xg*100:.0f}%)</span></div>')
-    d = FO[A][0] - FO[H][0]
-    out += (f'<div class="fo-note">Carolina won {d} more draws. At roughly 75 faceoff wins per goal, that edge was worth about '
-            f'<b>{d/75:.2f} goals</b>. The draws didn\'t decide this one.</div>')
-    return out
+def faceoffs(w=392, h=188):
+    k = (w - 8) / 200
+    rh = 85 * k
+    top = 3
+    P = lambda x, y: (w / 2 + x * k, top + rh / 2 + y * k)
+    s = (f'<rect x="4" y="{top}" width="{w-8}" height="{rh}" rx="{28*k}" fill="#FBF8F2" stroke="#1A1612" stroke-width="2.5"/>'
+         + "".join(f'<line x1="{P(x,0)[0]}" x2="{P(x,0)[0]}" y1="{top}" y2="{top+rh}" stroke="{col}" stroke-width="{sw}"/>'
+                   for x, col, sw in ((-89, "#B4361B", 1.2), (89, "#B4361B", 1.2), (-25, "#7FA6D9", 3), (25, "#7FA6D9", 3), (0, "#B4361B", 2.5)))
+         + f'<text x="{P(-57,0)[0]}" y="{top+rh+14}" text-anchor="middle" font-size="10.5" font-weight="800" letter-spacing="1" fill="{HC}">TBL O-ZONE</text>'
+         + f'<text x="{P(57,0)[0]}" y="{top+rh+14}" text-anchor="middle" font-size="10.5" font-weight="800" letter-spacing="1" fill="{AC}">CAR O-ZONE</text>')
+    for x, y, cw, tw, cx_, tx_ in FO_DOTS:
+        X, Y = P(x, y); n = cw + tw
+        r = 5 + 2.4 * math.sqrt(n)
+        if abs(x) > 50:
+            s += f'<circle cx="{X}" cy="{Y}" r="{15*k}" fill="none" stroke="#B4361B" stroke-opacity=".45"/>'
+        a = 2 * math.pi * cw / n
+        x1, y1 = X + r * math.sin(a), Y - r * math.cos(a)
+        large = 1 if cw / n > .5 else 0
+        s += (f'<circle cx="{X}" cy="{Y}" r="{r:.1f}" fill="{HC}"/>'
+              f'<path d="M{X},{Y} L{X},{Y-r} A{r},{r} 0 {large} 1 {x1:.1f},{y1:.1f} Z" fill="{AC}"/>'
+              f'<circle cx="{X}" cy="{Y}" r="{r:.1f}" fill="none" stroke="#FBF8F2" stroke-width="1.5"/>')
+        lab_y = Y + r + 11 if y >= 0 else Y - r - 4
+        s += (f'<text x="{X}" y="{lab_y}" text-anchor="middle" font-size="10.5" font-weight="800" paint-order="stroke" stroke="#FBF8F2" stroke-width="3">'
+              f'<tspan fill="{AC}">{cw}</tspan><tspan fill="#1A1612">-</tspan><tspan fill="{HC}">{tw}</tspan></text>')
+        big = max(cx_, tx_)
+        if big >= .08:
+            team_c = AC if cx_ >= tx_ else HC
+            s += (f'<text x="{X + (r + 6) * (-1 if x > 0 else 1)}" y="{Y+4}" text-anchor="{"end" if x > 0 else "start"}" font-family="Lora,serif" font-size="12" font-weight="700" '
+                  f'fill="{team_c}" paint-order="stroke" stroke="#FBF8F2" stroke-width="3">{big:.2f} xG</text>')
+    cw_, tw_ = sum(d[2] for d in FO_DOTS), sum(d[3] for d in FO_DOTS)
+    cx_t, tx_t = sum(d[4] for d in FO_DOTS), sum(d[5] for d in FO_DOTS)
+    d = cw_ - tw_
+    side = (f'<div class="fo-side"><div class="fo-big"><b style="color:{AC}">{cw_}</b><span>–</span><b style="color:{HC}">{tw_}</b></div>'
+            f'<div class="fo-lab">draws won</div>'
+            f'<div class="fo-big2"><b style="color:{AC}">{cx_t:.2f}</b><span>–</span><b style="color:{HC}">{tx_t:.2f}</b></div>'
+            f'<div class="fo-lab">xG off won draws ({cx_t/XGA*100:.0f}% and {tx_t/XGH*100:.0f}% of each team\'s total)</div>'
+            f'<div class="fo-note">{d} more wins for Carolina, worth about <b>{d/75:.2f} goals</b> at roughly 75 wins per goal. '
+            f'The draws didn\'t decide this one.</div></div>')
+    return f'<div class="fo-wrap"><svg width="{w}" height="{h}" viewBox="0 0 {w} {h}">{s}</svg>{side}</div>'
 
 
 def zone_line(sh, team):
@@ -390,7 +426,7 @@ def page():
         <table class="st"><tr><th>Goalie</th><th>Saves</th><th>GSAx</th><th>Percentile</th></tr>
           <tr><td style="color:{HC}"><b>Vasilevskiy</b></td><td>38/41</td><td><b>+2.6</b></td><td>{bar(97, HC)}</td></tr>
           <tr><td style="color:{AC}"><b>Andersen</b></td><td>25/29</td><td><b>−0.9</b></td><td>{bar(24, AC)}</td></tr></table></div>
-      <div class="panel" style="margin-top:14px"><div class="ph"><h2>FACEOFFS: DID THE DRAW DRIVE IT?</h2><em>xG within 20 sec of a won draw</em></div>{faceoffs()}</div>
+      <div class="panel" style="margin-top:14px"><div class="ph"><h2>FACEOFFS: DID THE DRAW DRIVE IT?</h2><em>Dot = draws won · xG within 20 sec</em></div>{faceoffs()}</div>
     </div>
   </div>
   <footer><div><b>Expected goals (xG)</b>: chance a shot scores, from The Fine Print's own shot model. <b>Deserve to win</b>: every shot replayed 10,000 times at average goaltending.

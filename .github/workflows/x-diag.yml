@@ -1,0 +1,34 @@
+# Manual X diagnostics: posts nothing. Actions > "X diagnostics" > Run workflow.
+name: X diagnostics
+on:
+  workflow_dispatch:
+    inputs:
+      image:
+        description: "Image to test with"
+        default: graphics/standings/nhl_321_2026-12-07.png
+concurrency:
+  group: social-post        # shares the lock with posting: X refresh tokens are single-use
+  cancel-in-progress: false
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests==2.32.3 pillow==11.0.0
+      - name: Diagnose
+        env:
+          X_CLIENT_ID: ${{ secrets.X_CLIENT_ID }}
+          X_CLIENT_SECRET: ${{ secrets.X_CLIENT_SECRET }}
+          X_REFRESH_TOKEN: ${{ secrets.X_REFRESH_TOKEN }}
+          NEW_REFRESH_FILE: ${{ runner.temp }}/x_refresh
+        run: python social/x_diag.py "${{ inputs.image }}"
+      - name: Save X's new refresh token
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GH_PAT }}
+          F: ${{ runner.temp }}/x_refresh
+        run: |
+          if [ -s "$F" ]; then gh secret set X_REFRESH_TOKEN --repo "$GITHUB_REPOSITORY" < "$F"; echo saved; fi

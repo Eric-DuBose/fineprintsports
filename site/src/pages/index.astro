@@ -1,0 +1,98 @@
+---
+import { PREVIEW } from "../data/site";
+import Base from "../layouts/Base.astro";
+import Card from "../components/Card.astro";
+import Slot from "../components/Slot.astro";
+import Signup from "../components/Signup.astro";
+import Share from "../components/Share.astro";
+import { graphics, bySport, fmtDate, shortDate } from "../data/feed";
+import { SPORTS, liveSports, sport } from "../data/sports";
+import { getCollection } from "astro:content";
+
+const showDrafts = PREVIEW.drafts;
+const posts = (await getCollection("posts", (p) => showDrafts || !p.data.draft)).sort((a, b) => +b.data.date - +a.data.date).slice(0, 3);
+
+// Lead: the newest posted graphic (falls back to the newest of anything in a draft preview).
+const lead = graphics.find((g) => g.status === "published") ?? graphics[0];
+const alsoToday = lead ? graphics.filter((g) => g.date === lead.date && g.id !== lead.id).slice(0, 5) : [];
+const soon = SPORTS.filter((s) => s.status === "soon");
+const ls = lead ? sport(lead.sport) : null;
+---
+<Base image={lead?.image.full} imageAlt={lead?.alt}>
+  <div class="wrap">
+    {lead && ls && (
+      <section class="lead" aria-labelledby="lead-h">
+        <figure style={`--accent:${ls.accent}`}>
+          <a href={`/g/${lead.id}/`}>
+            <img src={lead.image.web} alt={lead.alt} width={lead.image.width} height={lead.image.height} fetchpriority="high" />
+          </a>
+        </figure>
+        <div class="copy">
+          <div class="kicker">Today's Fine Print<span class="dot">·</span>{ls.name} {lead.label}</div>
+          {lead.headline !== lead.title && <div class="lead-title">{lead.title}</div>}
+          <h1 id="lead-h" class:list={[{ long: lead.headline.length > 60 }]}><a href={`/g/${lead.id}/`}>{lead.headline}</a></h1>
+          <div class="summary">{lead.body.split("\n\n").filter(Boolean).map((p) => <p>{p}</p>)}</div>
+          <div class="date">{fmtDate(lead.date)}</div>
+          <Share g={lead} />
+          {alsoToday.length > 0 && (
+            <div class="today-list">
+              {alsoToday.map((g) => (
+                <a href={`/g/${g.id}/`}>
+                  <img src={g.image.thumb} alt="" width="64" height="80" loading="lazy" />
+                  <span>
+                    <span class="kicker">{sport(g.sport).name}<span class="dot">·</span>{g.label}{g.status === "draft" && " · Draft"}</span>
+                    <strong>{g.title}</strong>
+                  </span>
+                </a>
+              ))}
+            </div>
+          )}
+        </div>
+      </section>
+    )}
+
+    <Slot size="leaderboard" />
+
+    {liveSports.map((s) => {
+      const latest = bySport(s.slug).slice(0, 4);
+      return (
+        <section class="section sport-band" style={`--accent:${s.accent}`} aria-labelledby={`h-${s.slug}`}>
+          <div class="section-head">
+            <h2 id={`h-${s.slug}`}><img src={`/brand/${s.mark}.svg`} alt="" width="48" height="40" />{s.name} <span class="kicker" style="font-size:13px">{s.desk}</span></h2>
+            <a class="more" href={`/${s.slug}/`}>All {s.name}</a>
+          </div>
+          <p class="blurb">{s.blurb}</p>
+          <div class="grid four">{latest.map((g) => <Card g={g} showSport={false} />)}</div>
+        </section>
+      );
+    })}
+
+    {posts.length > 0 && (
+      <section class="section" aria-labelledby="h-stories">
+        <div class="section-head"><h2 id="h-stories">Stories</h2><a class="more" href="/posts/">All stories</a></div>
+        <div class="post-list">
+          {posts.map((p) => (
+            <a href={`/posts/${p.id}/`}>
+              <span class="kicker">{p.data.sport === "all" ? "The Fine Print" : sport(p.data.sport).name}{p.data.draft && " · Draft"}</span>
+              <h3>{p.data.title}</h3>
+              <p>{p.data.dek}</p>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <section class="section" aria-labelledby="h-soon">
+      <div class="section-head"><h2 id="h-soon">More desks on the way</h2></div>
+      <div class="soon-row">
+        {soon.map((s) => (
+          <div>
+            <img src={`/brand/${s.mark}.svg`} alt="" width="62" height="52" />
+            <div><h3>{s.name}</h3><p>{s.desk}</p></div>
+          </div>
+        ))}
+      </div>
+    </section>
+  </div>
+  <Signup />
+</Base>

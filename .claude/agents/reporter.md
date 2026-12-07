@@ -19,7 +19,7 @@ Neutral, never one team's side. Numbers over adjectives. Say "units", not "phase
 Per game or per graphic, when a Desk Editor calls you.
 
 ## Hands to
-The Desk Editor, with every claim traceable to a field in the facts file. Flag any number you could not trace instead of writing around it.
+The Desk Editor, then the Copy Editor, with every claim traceable to a field in the facts file. Flag any number you could not trace instead of writing around it.
 
 ## Ground rules (every role)
 - Neutral voice, plain words, real numbers only. Never invent or estimate a stat and present it as fact.

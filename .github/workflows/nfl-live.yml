@@ -1,0 +1,186 @@
+# NFL game-end recaps, fully automatic from Week 14 (Eric, Dec 7 2026).
+#   Every 10 minutes during NFL game windows:
+#   1. find games that kicked off 2h40m+ ago and have no recap yet (nfl/live.py candidates)
+#   2. build their play-by-play from the NFL feed (nfl/build_pbp.R; usually out ~15 min after the final)
+#   3. draft the recap, have Claude write the copy (needs the ANTHROPIC_API_KEY secret; without it the
+#      recap uses its automatic copy), re-render, check it, commit it
+#   4. post the oldest built recap not yet posted, one per run, to X and Bluesky (live only if POST_MODE is live)
+#   post.py never posts to X without a confirmed image upload, and graphics/posted/ stops double posts.
+#   Pull requests that touch these files run steps 1-3 for a past game as a check and post nothing.
+name: NFL live recaps
+
+on:
+  schedule:
+    # Times are UTC (ET + 5). Thu night, Sat and Sun afternoons/evenings, and Mon night.
+    - cron: "*/10 4-6 * * 5"      # Thu night games (ends ~11:30 PM ET)
+    - cron: "*/10 17-23 * * 0,6"  # Sat/Sun afternoon (incl. London 9:30 AM ET kickoffs)
+    - cron: "*/10 0-1 * * 0,1"    # Sat/Sun late afternoon
+    - cron: "*/10 4-6 * * 0,1,2"  # Sat/Sun/Mon night games
+    - cron: "*/10 17-23 25 12 *"  # Christmas Day games
+  workflow_dispatch:
+  pull_request:
+    paths: ["nfl/live.py", "nfl/build_pbp.R", "nfl/write_story.py", ".github/workflows/nfl-live.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nfl-live-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    outputs:
+      next: ${{ steps.next.outputs.next }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: nfl/requirements.txt
+
+      - run: pip install -r nfl/requirements.txt anthropic==2.17.0
+
+      - name: Games that just ended
+        id: c
+        run: |
+          if [ "${{ github.event_name }}" = pull_request ]; then
+            IDS=2026_13_HOU_PIT   # check run: rebuild a past game end to end
+          else
+            IDS=$(python nfl/live.py candidates)
+          fi
+          echo "ids=$IDS" >> "$GITHUB_OUTPUT"
+          echo "Candidates: ${IDS:-none}"
+
+      - uses: r-lib/actions/setup-r@v2
+        if: steps.c.outputs.ids != ''
+        with:
+          use-public-rspm: true
+
+      - uses: actions/cache@v4
+        if: steps.c.outputs.ids != ''
+        with:
+          path: ${{ env.R_LIBS_USER }}
+          key: r-nflfastr-${{ runner.os }}-v2
+
+      - name: Build play-by-play from the NFL feed
+        if: steps.c.outputs.ids != ''
+        run: |
+          Rscript -e 'for (p in c("nflfastR", "gsisdecoder", "data.table")) if (!requireNamespace(p, quietly = TRUE)) install.packages(p)'
+          Rscript nfl/build_pbp.R ${{ steps.c.outputs.ids }} 2>&1 | tee build.log
+          echo "::notice title=pbp build::$(grep -E 'built|not' build.log | tr '\n' ' ' | cut -c1-900)"
+          if [ ! -s nfl/raw/live_pbp.csv ] && [ "${{ github.event_name }}" = pull_request ]; then
+            echo "::error title=pbp build::nothing built: $(tail -c 900 build.log | tr '\n' ' ')"; exit 1
+          fi
+
+      - name: Fonts (Lora, Inter) and browser
+        if: steps.c.outputs.ids != ''
+        run: |
+          mkdir -p ~/.local/share/fonts
+          cd ~/.local/share/fonts
+          for f in "Lora%5Bwght%5D.ttf" "Lora-Italic%5Bwght%5D.ttf"; do
+            curl -fsSL -o "${f//%5B/[}" "https://github.com/google/fonts/raw/main/ofl/lora/$f"
+          done
+          curl -fsSL -o inter.zip https://github.com/rsms/inter/releases/download/v4.1/Inter-4.1.zip
+          unzip -qo inter.zip -d inter && find inter -name "*.ttf" -path "*extras/ttf*" -exec cp {} . \; ; rm -rf inter inter.zip
+          fc-cache -f >/dev/null
+          python -m playwright install --with-deps chromium
+
+      - name: Draft, write copy, check
+        id: pub
+        if: steps.c.outputs.ids != ''
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          python nfl/live.py publish 2>&1 | tee publish.log
+          echo "::notice title=publish::$(grep -E 'ready|HELD|wrote|overlap|no Claude|failed|retrying' publish.log | tr '\n' ' ' | cut -c1-900)"
+          if [ "${{ github.event_name }}" = pull_request ] && ! grep -q "^  2026_13_HOU_PIT" publish.log; then
+            echo "::error title=publish::check game not ready: $(tail -c 900 publish.log | tr '\n' ' ')"; exit 1
+          fi
+          git checkout -- nfl/data
+
+      - uses: actions/upload-artifact@v4
+        if: steps.c.outputs.ids != ''
+        with:
+          name: nfl-live-${{ github.run_id }}
+          path: |
+            graphics/nfl/**/*.png
+            graphics/nfl/**/*.json
+            nfl/stories/*.json
+          if-no-files-found: ignore
+
+      - name: Commit
+        if: github.event_name != 'pull_request' && steps.c.outputs.ids != ''
+        run: |
+          git config user.name "fineprint-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add graphics/nfl nfl/stories
+          if ! git diff --cached --quiet; then
+            git commit -m "NFL live recaps $(TZ=America/New_York date +%F)"
+            git pull --rebase origin main && git push origin HEAD:main
+          fi
+
+      - name: Anything waiting to post?
+        id: next
+        if: github.event_name != 'pull_request'
+        run: echo "next=$(python nfl/live.py next-post)" >> "$GITHUB_OUTPUT"
+
+  post:
+    needs: build
+    if: needs.build.outputs.next != ''
+    runs-on: ubuntu-latest
+    concurrency:
+      group: social-post        # shared with post.yml: X refresh tokens are single-use
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install requests==2.32.3 pillow==11.0.0
+
+      - name: Pick the next recap
+        id: n
+        run: |
+          N=$(python nfl/live.py next-post)
+          echo "game=${N% *}" >> "$GITHUB_OUTPUT"; echo "date=${N#* }" >> "$GITHUB_OUTPUT"
+          echo "Next: ${N:-nothing to post}"
+
+      - name: Post
+        if: steps.n.outputs.game != ''
+        env:
+          X_CLIENT_ID: ${{ secrets.X_CLIENT_ID }}
+          X_CLIENT_SECRET: ${{ secrets.X_CLIENT_SECRET }}
+          X_REFRESH_TOKEN: ${{ secrets.X_REFRESH_TOKEN }}
+          BSKY_HANDLE: ${{ secrets.BSKY_HANDLE }}
+          BSKY_APP_PASSWORD: ${{ secrets.BSKY_APP_PASSWORD }}
+          CAN_SAVE_TOKEN: ${{ secrets.GH_PAT != '' && '1' || '0' }}
+          NEW_REFRESH_FILE: ${{ runner.temp }}/x_refresh
+        run: python social/post.py --kind nfl --date ${{ steps.n.outputs.date }} --game ${{ steps.n.outputs.game }} --mode ${{ vars.POST_MODE || 'dry' }}
+
+      - name: Save X's new refresh token
+        if: always() && steps.n.outputs.game != ''
+        env:
+          GH_TOKEN: ${{ secrets.GH_PAT }}
+          F: ${{ runner.temp }}/x_refresh
+        run: |
+          if [ -s "$F" ]; then gh secret set X_REFRESH_TOKEN --repo "$GITHUB_REPOSITORY" < "$F"; echo "X token rotated and saved."; fi
+
+      - name: Record what went out
+        if: always() && steps.n.outputs.game != '' && vars.POST_MODE == 'live'
+        run: |
+          if [ -n "$(git status --porcelain graphics/posted)" ]; then
+            git config user.name "fineprint-bot"
+            git config user.email "actions@users.noreply.github.com"
+            git add graphics/posted
+            git commit -m "Posted nfl ${{ steps.n.outputs.game }}"
+            git pull --rebase origin main && git push origin HEAD:main
+          fi

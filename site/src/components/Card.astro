@@ -1,0 +1,19 @@
+---
+import type { Graphic } from "../data/feed";
+import { shortDate } from "../data/feed";
+import { sport } from "../data/sports";
+interface Props { g: Graphic; showSport?: boolean; eager?: boolean }
+const { g, showSport = true, eager = false } = Astro.props;
+const s = sport(g.sport);
+---
+<a class="card" href={`/g/${g.id}/`} style={`--accent:${s.accent}`} data-kind={g.kind}>
+  <div class="thumb">
+    <img src={g.image.thumb} alt={g.alt} width="560" height="700" loading={eager ? "eager" : "lazy"} decoding="async" />
+    {g.status === "draft" && <span class="badge">Draft</span>}
+  </div>
+  <div class="meta">
+    <div class="kicker">{showSport && <>{s.name}<span class="dot">·</span></>}{g.label}</div>
+    <h3>{g.title}</h3>
+    <div class="when">{shortDate(g.date)}</div>
+  </div>
+</a>

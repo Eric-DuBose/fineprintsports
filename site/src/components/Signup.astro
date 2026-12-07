@@ -1,0 +1,29 @@
+---
+import { SITE } from "../data/site";
+import { X_ICON, BSKY_ICON } from "./Icons";
+const hasNewsletter = Boolean(SITE.newsletter.action);
+---
+<section class="signup" aria-labelledby="signup-h">
+  <div class="wrap">
+    <div>
+      <h2 id="signup-h">Get <em>The Fine Print</em> every morning.</h2>
+      <p>The standings, the previews and the recaps, the moment they're out. No spam, no hot takes.</p>
+    </div>
+    <div>
+      {hasNewsletter ? (
+        <form action={SITE.newsletter.action} method="post" target="_blank">
+          <label class="sr-only" for="email">Email address</label>
+          <input id="email" type="email" name="email" placeholder="you@example.com" required autocomplete="email" />
+          <button type="submit">Subscribe</button>
+        </form>
+      ) : (
+        <div class="follow">
+          <a class="btn" href={SITE.x.url}><Fragment set:html={X_ICON} /> Follow on X</a>
+          <a class="btn" href={SITE.bluesky.url}><Fragment set:html={BSKY_ICON} /> Follow on Bluesky</a>
+          <a class="btn" href="/rss.xml">RSS</a>
+        </div>
+      )}
+      {!hasNewsletter && <small>Email newsletter coming soon. Until then, follow along where we post.</small>}
+    </div>
+  </div>
+</section>

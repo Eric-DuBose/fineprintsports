@@ -2,6 +2,8 @@
 #   Standings: when the morning run pushes a new standings graphic or caption file.
 #   Tonight preview: 4:30 PM ET (or ~10:30 AM ET when captions mark an early slate).
 #   Manual: Actions tab > "Post graphics" > Run workflow (pick kind, date, mode).
+#   NFL release: a push that adds graphics/nfl/release/<game_id>.json ({"date": "YYYY-MM-DD"}) posts that one
+#   game (live only if POST_MODE is live). Claude adds these one at a time, on Eric's approval, to space out posts.
 #   NFL recaps are draft-and-approve: the NFL desk commits drafts to graphics/nfl/<date>/ and nothing
 #   posts until you run this workflow with kind = nfl (game blank = every draft that day; already-posted ones are skipped).
 # Nothing goes live until the repo variable POST_MODE is set to "live"; until then every run is a dry run.
@@ -10,7 +12,7 @@ name: Post graphics
 on:
   push:
     branches: [main]
-    paths: ["graphics/standings/**", "graphics/captions/**"]
+    paths: ["graphics/standings/**", "graphics/captions/**", "graphics/nfl/release/**"]
   schedule:
     - cron: "30 15 * * *"   # ~10:30 AM ET (EST): early-slate previews only
     - cron: "30 21 * * *"   # ~4:30 PM ET (EST): tonight preview
@@ -45,6 +47,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
 
       - uses: actions/setup-python@v5
         with:
@@ -60,7 +64,13 @@ jobs:
           if [ -z "$MODE" ] || [ "$MODE" = auto ]; then MODE="${{ vars.POST_MODE || 'dry' }}"; fi
           case "${{ github.event_name }}" in
             workflow_dispatch) KIND="${{ inputs.kind }}" ;;
-            push)              KIND=standings ;;
+            push)
+              KIND=standings
+              REL=$(git diff --name-only --diff-filter=A HEAD^ HEAD -- graphics/nfl/release/ | head -1)
+              if [ -n "$REL" ]; then
+                KIND=nfl; GAME=$(basename "$REL" .json)
+                D=$(python -c "import json;print(json.load(open('$REL'))['date'])")
+              fi ;;
             schedule)
               KIND=tonight
               if [ "${{ github.event.schedule }}" = "30 15 * * *" ]; then
@@ -71,6 +81,7 @@ jobs:
           echo "date=$D"  >> "$GITHUB_OUTPUT"
           echo "kind=$KIND" >> "$GITHUB_OUTPUT"
           echo "mode=$MODE" >> "$GITHUB_OUTPUT"
+          echo "game=${GAME:-${{ inputs.game }}}" >> "$GITHUB_OUTPUT"
           echo "Plan: $KIND for $D in $MODE mode"
 
       - name: Post
@@ -83,7 +94,7 @@ jobs:
           BSKY_APP_PASSWORD: ${{ secrets.BSKY_APP_PASSWORD }}
           CAN_SAVE_TOKEN: ${{ secrets.GH_PAT != '' && '1' || '0' }}
           NEW_REFRESH_FILE: ${{ runner.temp }}/x_refresh
-        run: python social/post.py --kind ${{ steps.plan.outputs.kind }} --date ${{ steps.plan.outputs.date }} --mode ${{ steps.plan.outputs.mode }} ${{ inputs.game && format('--game {0}', inputs.game) || '' }}
+        run: python social/post.py --kind ${{ steps.plan.outputs.kind }} --date ${{ steps.plan.outputs.date }} --mode ${{ steps.plan.outputs.mode }} ${{ steps.plan.outputs.game && format('--game {0}', steps.plan.outputs.game) || '' }}
 
       - name: Save X's new refresh token
         if: always() && steps.plan.outputs.kind != 'skip'

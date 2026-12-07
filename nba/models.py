@@ -1,0 +1,383 @@
+"""The Fine Print's NBA house models. Built from the season tables in nba/data/ (see parse.py).
+
+  team_games()        one row per team-game: possessions, Four Factors, ratings
+  power(asof)         ridge power ratings (points per 100 vs average, with home court) from games before `asof`
+  pregame_wp(h, a)    house pregame win probability from the rating gap
+  ingame(gid)         every play with house win probability (home) and WPA credited to a player
+  fine_print_margin   margin with normal 3PT and FT shooting (the "deserved" margin)
+  four_factor_points  the margin split into shooting / turnovers / offensive boards / free throws, in points
+  game_score          Hollinger Game Score
+Run `python nba/models.py` to print the validation report (rating accuracy walk-forward, WP calibration, box checks).
+"""
+import re, math, pathlib
+import numpy as np, pandas as pd
+
+ROOT = pathlib.Path(__file__).resolve().parent
+DATA = ROOT / "data"
+GAMES = pd.read_csv(DATA / "games.csv", dtype={"game_id": str})
+GAMES["date_et"] = (pd.to_datetime(GAMES.date) - pd.Timedelta(hours=5)).dt.date.astype(str)
+TB = pd.read_csv(DATA / "team_box.csv", dtype={"game_id": str})
+PB = pd.read_csv(DATA / "player_box.csv", dtype={"game_id": str, "player_id": str})
+_PL = None
+SIGMA = 13.3        # pregame: sd of final margin around the rating forecast (walk-forward residuals, Dec 2026)
+SIGMA_LIVE, TAU_EXP = 16.0, 0.45   # in-game: fit by log-loss on every 2026-27 play (Dec 2026)
+HCA_PRIOR = 2.0
+
+
+def plays():
+    global _PL
+    if _PL is None:
+        _PL = pd.read_csv(DATA / "plays.csv.gz", dtype={"game_id": str, "p1": str, "p2": str})
+        for c in ("p1", "p2"):
+            _PL[c] = _PL[c].str.replace(r"\.0$", "", regex=True)
+    return _PL
+
+
+def mk(s):
+    m, a = str(s).split("-"); return int(m), int(a)
+
+
+# ---------------------------------------------------------------- team box -> possessions, Four Factors
+def team_games():
+    t = TB.copy()
+    t[["fgm", "fga"]] = t["fieldGoalsMade-fieldGoalsAttempted"].apply(lambda s: pd.Series(mk(s)))
+    t[["tpm", "tpa"]] = t["threePointFieldGoalsMade-threePointFieldGoalsAttempted"].apply(lambda s: pd.Series(mk(s)))
+    t[["ftm", "fta"]] = t["freeThrowsMade-freeThrowsAttempted"].apply(lambda s: pd.Series(mk(s)))
+    t["orb"], t["drb"] = t.offensiveRebounds.astype(int), t.defensiveRebounds.astype(int)
+    t["tov"] = t.totalTurnovers.astype(int)
+    t["pts"] = 2 * t.fgm + t.tpm + t.ftm
+    g = GAMES.set_index("game_id")
+    t["home"] = t.apply(lambda r: g.loc[r.game_id, "home"] == r.team, axis=1)
+    t["date"] = t.game_id.map(g.date_et)
+    o = t.merge(t[["game_id", "team", "pts", "orb", "drb", "fga", "fgm", "tpm", "fta", "ftm", "tov"]], on="game_id", suffixes=("", "_o"))
+    o = o[o.team != o.team_o].rename(columns={"team_o": "opp"})
+    o["poss"] = 0.5 * ((o.fga - o.orb + o.tov + 0.44 * o.fta) + (o.fga_o - o.orb_o + o.tov_o + 0.44 * o.fta_o))
+    o["efg"] = (o.fgm + 0.5 * o.tpm) / o.fga
+    o["tovr"] = o.tov / (o.fga + 0.44 * o.fta + o.tov)
+    o["orbr"] = o.orb / (o.orb + o.drb_o)
+    o["ftr"] = o.ftm / o.fga
+    o["ortg"], o["drtg"] = 100 * o.pts / o.poss, 100 * o.pts_o / o.poss
+    o["net"] = o.ortg - o.drtg
+    # validate: box score points must equal the final
+    fin = o.apply(lambda r: g.loc[r.game_id, "home_score" if r.home else "away_score"], axis=1)
+    bad = o[o.pts != fin]
+    if len(bad):
+        raise SystemExit(f"box/final mismatch: {bad[['game_id', 'team', 'pts']].values.tolist()[:5]}")
+    return o.reset_index(drop=True)
+
+
+TG = None
+def tg():
+    global TG
+    if TG is None: TG = team_games()
+    return TG
+
+
+# ---------------------------------------------------------------- power ratings
+def power(asof=None, lam=8.0, half_life=40):
+    """Ridge on per-100 margin: net_home = HCA + r_home - r_away. Recency-weighted (half-life in days)."""
+    x = tg()[tg().home]
+    if asof: x = x[x.date < asof]
+    teams = sorted(set(GAMES.home) | set(GAMES.away)); ix = {t: i for i, t in enumerate(teams)}
+    n = len(teams); X = np.zeros((len(x), n + 1)); y = x.net.values
+    for k, r in enumerate(x.itertuples()):
+        X[k, ix[r.team]] = 1; X[k, ix[r.opp]] = -1; X[k, n] = 1
+    end = pd.to_datetime(asof or x.date.max()); age = (end - pd.to_datetime(x.date)).dt.days.values
+    w = 0.5 ** (age / half_life)
+    P = np.eye(n + 1) * lam; P[n, n] = 0.1
+    beta = np.linalg.solve(X.T @ (X * w[:, None]) + P, X.T @ (w * y) + P[:, n] * 0)
+    r = pd.Series(beta[:n], index=teams); r -= r.mean()
+    pace = tg()[tg().date < asof].poss.mean() if asof else tg().poss.mean()
+    return r, float(beta[n]), float(pace)
+
+
+def pregame_wp(home, away, ratings=None, asof=None, b2b_home=False, b2b_away=False):
+    r, hca, pace = ratings or power(asof)
+    margin = (r[home] - r[away] + hca) * pace / 100 - 1.5 * b2b_home + 1.5 * b2b_away
+    return float(0.5 * (1 + math.erf(margin / (SIGMA * math.sqrt(2))))), margin
+
+
+# ---------------------------------------------------------------- in-game win probability (Stern-style random walk)
+def secs_left(period, clock):
+    c = str(clock)
+    s = float(c.split(":")[0]) * 60 + float(c.split(":")[1]) if ":" in c else float(c)
+    return (max(0, 4 - period) * 720 + s) if period <= 4 else s
+
+
+POSS_VAL = 1.1   # points a possession is worth on average
+
+
+def ingame(gid, pre_margin=0.0):
+    """Plays of one game with home WP after each play, possession, and WPA credited to p1."""
+    p = plays()[plays().game_id == str(gid)].copy()   # file order: ESPN's sequenceNumber has late inserts
+    g = GAMES.set_index("game_id").loc[str(gid)]
+    H, A = g.home, g.away
+    p["t"] = [secs_left(a, b) for a, b in zip(p.period, p.clock)]
+    p["margin"] = p.home_score - p.away_score
+    poss, out = 0, []   # +1 home ball, -1 away ball, 0 loose / dead
+    for r in p.itertuples():
+        ty = str(r.type); team = r.team
+        s = 1 if team == H else -1 if team == A else 0
+        made = bool(r.scoring)
+        if "Jumpball" in ty: poss = 0
+        elif "Turnover" in ty or ty == "Offensive Foul": poss = -s
+        elif ty == "Defensive Rebound" or ty == "Offensive Rebound": poss = s
+        elif ty.startswith("Free Throw"):
+            last = re.search(r"(\d) of (\d)", ty); fin = (not last) or last.group(1) == last.group(2)
+            poss = (-s if made else 0) if fin and "Technical" not in ty else poss
+        elif r.shooting and (r.pts_att or 0) >= 2: poss = -s if made else 0
+        elif "End Period" in ty: poss = 0
+        out.append(poss)
+    p["poss"] = out
+    tau = np.maximum(p.t.values, 1) / 2880                       # fraction of regulation left
+    pv = POSS_VAL * np.sqrt(np.clip(p.t.values / 24, 0, 1))      # a possession is worth less as the clock dies
+    mu = p.margin.values + p.poss.values * pv + pre_margin * tau
+    sd = SIGMA_LIVE * tau ** TAU_EXP
+    hw = 0.5 * (1 + np.vectorize(math.erf)(mu / (sd * math.sqrt(2))))
+    end = p.t.values <= 0
+    hw[end] = np.where(p.margin.values[end] > 0, 1.0, np.where(p.margin.values[end] < 0, 0.0, 0.5))
+    p["hwp"] = hw
+    p["dwp"] = np.diff(np.r_[0.5 * (1 + math.erf(pre_margin / (SIGMA_LIVE * math.sqrt(2)))), hw])
+    # credit: the play's actor gets the change, signed for their team
+    p["wpa"] = np.where(p.team == H, p.dwp, np.where(p.team == A, -p.dwp, 0.0))
+    return p
+
+
+def player_wpa(gid, pre_margin=0.0):
+    p = ingame(gid, pre_margin)
+    w = p[p.p1.notna() & (p.p1 != "") & (p.type != "Substitution")].groupby(["p1", "team"]).wpa.sum().reset_index()
+    return w.rename(columns={"p1": "player_id"})
+
+
+# ---------------------------------------------------------------- Fine Print Margin and Four Factor points
+def ft_pct_season():
+    x = PB.dropna(subset=["FT"]).copy()
+    x[["ftm", "fta"]] = x.FT.apply(lambda s: pd.Series(mk(s)))
+    s = x.groupby("player_id")[["ftm", "fta"]].sum()
+    lg = s.ftm.sum() / s.fta.sum()
+    return ((s.ftm + 20 * lg) / (s.fta + 20)), lg      # shrunk toward league average
+
+
+_FTP = None
+def fine_print_margin(gid):
+    """Actual points with every 3PA valued at league 3P% and every FTA at the shooter's season FT%."""
+    global _FTP
+    t = tg(); lg3 = t.tpm.sum() / t.tpa.sum()
+    if _FTP is None: _FTP = ft_pct_season()
+    ftp, lgft = _FTP
+    x = PB[(PB.game_id == str(gid)) & PB.FT.notna()].copy()
+    x[["ftm", "fta"]] = x.FT.apply(lambda s: pd.Series(mk(s)))
+    x["xft"] = x.fta * x.player_id.map(ftp).fillna(lgft)
+    out = {}
+    for r in t[t.game_id == str(gid)].itertuples():
+        xs = x[x.team == r.team]
+        out[r.team] = r.pts - 3 * r.tpm + 3 * lg3 * r.tpa - xs.ftm.sum() + xs.xft.sum()
+    return out, lg3
+
+
+# ---------------------------------------------------------------- shot quality (house expected FG%)
+FAMILIES = [("dunk", "Dunk"), ("tip", "Tip|Putback"), ("layup", "Layup|Finger Roll"), ("hook", "Hook"),
+            ("float", "Float"), ("step", "Step Back"), ("fade", "Fade|Turnaround"), ("pull", "Pullup|Pull-up"), ("jump", "Jump|Shot")]
+_SH = None
+def shots():
+    """Every field-goal try with distance, family, corner-three flag and made flag."""
+    global _SH
+    if _SH is not None: return _SH
+    p = plays(); sh = p[(p.shooting == True) & (p.pts_att >= 2)].copy()
+    d_txt = sh.text.str.extract(r"(\d+)-foot", expand=False).astype(float)
+    if "x" in sh and sh.x.notna().any():
+        xx, yy = pd.to_numeric(sh.x, errors="coerce"), pd.to_numeric(sh.y, errors="coerce")
+        ok = xx.between(0, 50) & yy.between(-5, 94)
+        d_xy = np.sqrt((xx - 25) ** 2 + yy.clip(lower=0) ** 2).where(ok)
+        sh["corner"] = ((sh.pts_att == 3) & (yy < 9) & ok)
+    else:
+        d_xy = pd.Series(np.nan, index=sh.index); sh["corner"] = False
+    sh["dist"] = d_txt.fillna(d_xy)
+    sh.loc[sh.dist.isna(), "dist"] = np.where(sh.pts_att[sh.dist.isna()] == 3, 25, 2)
+    ty = sh.type.astype(str) + " " + sh.text.astype(str)
+    sh["fam"] = "other"
+    for name, pat in reversed(FAMILIES):
+        sh.loc[ty.str.contains(pat, case=False, regex=True), "fam"] = name
+    sh["made"] = sh.scoring.astype(bool)
+    sh["is3"] = sh.pts_att == 3
+    sh["db"] = np.select([sh.dist < 4, sh.dist < 10, sh.dist < 16, sh.is3 == False, sh.corner, sh.dist < 27, sh.dist < 35],
+                         ["0-3", "4-9", "10-15", "16-3pt", "corner3", "above3", "deep3"], "heave")
+    _SH = sh
+    return sh
+
+
+_XFG = None
+def xfg_table(k=40):
+    """Expected FG% by shot family and distance band, shrunk toward the distance band's rate (k shots of prior)."""
+    global _XFG
+    if _XFG is None:
+        sh = shots(); band = sh.groupby("db").made.mean()
+        c = sh.groupby(["db", "fam"]).made.agg(["sum", "count"]).reset_index()
+        c["xfg"] = (c["sum"] + k * c.db.map(band)) / (c["count"] + k)
+        _XFG = (c.set_index(["db", "fam"]).xfg, band)
+    return _XFG
+
+
+def expected_points(gid):
+    """Points each team 'should' have scored from the shots it took (house xFG) and its free throws (shooters' season FT%)."""
+    tab, band = xfg_table()
+    sh = shots(); sh = sh[sh.game_id == str(gid)].copy()
+    sh["xfg"] = [tab.get((d, f), band[d]) for d, f in zip(sh.db, sh.fam)]
+    sh["xpts"] = sh.xfg * sh.pts_att
+    global _FTP
+    if _FTP is None: _FTP = ft_pct_season()
+    ftp, lgft = _FTP
+    pb = PB[(PB.game_id == str(gid)) & PB.FT.notna()].copy()
+    pb[["ftm", "fta"]] = pb.FT.apply(lambda s_: pd.Series(mk(s_)))
+    pb["xft"] = pb.fta * pb.player_id.map(ftp).fillna(lgft)
+    out = {}
+    for t in sh.team.unique():
+        if not t: continue
+        s_ = sh[sh.team == t]; f_ = pb[pb.team == t]
+        out[t] = {"xpts": float(s_.xpts.sum() + f_.xft.sum()), "shot_x": float(s_.xpts.sum()),
+                  "shot_pts": float((s_.made * s_.pts_att).sum()), "fga": int(len(s_)), "xfg": float(s_.xfg.mean()),
+                  "fg": float(s_.made.mean()), "ft_x": float(f_.xft.sum()), "ftm": int(f_.ftm.sum()), "fta": int(f_.fta.sum())}
+    return out
+
+
+def season_luck():
+    """Home-side shot-making luck (actual margin minus expected margin from shots taken) for every final."""
+    rows = []
+    for r in GAMES.itertuples():
+        e = expected_points(r.game_id)
+        rows.append((r.game_id, (r.home_score - r.away_score) - (e[r.home]["xpts"] - e[r.away]["xpts"])))
+    return pd.DataFrame(rows, columns=["game_id", "luck"])
+
+
+FF = ["efg", "tovr", "orbr", "ftr"]
+def ff_weights():
+    h = tg()[tg().home].merge(tg()[~tg().home][["game_id"] + FF], on="game_id", suffixes=("", "_a"))
+    X = np.c_[[h[f] - h[f + "_a"] for f in FF]].T; X = np.c_[X, np.ones(len(h))]
+    b, *_ = np.linalg.lstsq(X, h.net.values, rcond=None)
+    return dict(zip(FF, b[:4]))
+
+
+def four_factor_points(gid, team):
+    """Points of the margin each factor explains, from `team`'s side (season-fit weights)."""
+    w = ff_weights(); t = tg()
+    me = t[(t.game_id == str(gid)) & (t.team == team)].iloc[0]; op = t[(t.game_id == str(gid)) & (t.team != team)].iloc[0]
+    return {f: float(w[f] * (me[f] - op[f]) * me.poss / 100) for f in FF}
+
+
+def game_score(row):
+    fgm, fga = mk(row.FG); ftm, fta = mk(row.FT)
+    return (row.PTS + 0.4 * fgm - 0.7 * fga - 0.4 * (fta - ftm) + 0.7 * row.OREB + 0.3 * row.DREB + row.STL
+            + 0.7 * row.AST + 0.7 * row.BLK - 0.4 * row.PF - row.TO)
+
+
+def comeback(gid):
+    """Largest deficit the winner overcame."""
+    p = plays()[plays().game_id == str(gid)]
+    g = GAMES.set_index("game_id").loc[str(gid)]
+    m = (p.home_score - p.away_score).values
+    return int(max(0, -m.min())) if g.home_score > g.away_score else int(max(0, m.max()))
+
+
+# ---------------------------------------------------------------- deployment: who was on the floor
+def elapsed(period, t):
+    """Game minutes elapsed at a play (overtimes are 5 minutes)."""
+    return 48 - t / 60 if period <= 4 else 48 + 5 * (period - 4) - t / 60
+
+
+def stints(gid, pre_margin=0.0):
+    """One row per player stint: on/off minute, points for/against and team-signed win probability while on court.
+    Lineups start from the box score's starters and follow every substitution (between-period subs are logged at 12:00)."""
+    gid = str(gid); g = GAMES.set_index("game_id").loc[gid]
+    p = ingame(gid, pre_margin)
+    box = PB[(PB.game_id == gid)]
+    on = {t: set(box[(box.team == t) & (box.starter == True)].player_id) for t in (g.home, g.away)}
+    start = {pid: 0.0 for t in on for pid in on[t]}
+    acc = {pid: [0.0, 0, 0] for pid in start}             # wp, pts for, pts against
+    out, prev_h, prev_a = [], 0, 0
+    team_of = dict(zip(box.player_id, box.team))
+    for r in p.itertuples():
+        m = elapsed(r.period, r.t)
+        dh, da = r.home_score - prev_h, r.away_score - prev_a; prev_h, prev_a = r.home_score, r.away_score
+        for t in on:
+            sgn = 1 if t == g.home else -1
+            for pid in on[t]:
+                a = acc.setdefault(pid, [0.0, 0, 0])
+                a[0] += sgn * r.dwp; a[1] += dh if t == g.home else da; a[2] += da if t == g.home else dh
+        if r.type == "Substitution" and isinstance(r.p1, str) and isinstance(r.p2, str):
+            t = team_of.get(r.p1) or team_of.get(r.p2)
+            if t in on and r.p2 in on[t]:
+                on[t].discard(r.p2); a = acc.pop(r.p2, [0.0, 0, 0])
+                out.append((t, r.p2, start.pop(r.p2, 0.0), m, *a))
+            if t in on:
+                on[t].add(r.p1); start[r.p1] = m; acc[r.p1] = [0.0, 0, 0]
+    end = elapsed(int(p.period.max()), 0)
+    for t in on:
+        for pid in on[t]:
+            out.append((t, pid, start.get(pid, 0.0), end, *acc.get(pid, [0.0, 0, 0])))
+    d = pd.DataFrame(out, columns=["team", "player_id", "on", "off", "wp", "pf", "pa"])
+    d["starter"] = d.player_id.map(dict(zip(box.player_id, box.starter))).fillna(False).astype(bool)
+    return d
+
+
+# ---------------------------------------------------------------- how swingy each game was (for rarity, game by game)
+def swing_profile(gid, pre_margin=0.0):
+    """Comeback depth, total swing, last-5-minute swing and biggest single play, from the winner's side.
+    Plays at the same clock (a miss and its rebound, two free throws) are netted into one moment."""
+    g = GAMES.set_index("game_id").loc[str(gid)]
+    p = ingame(gid, pre_margin); p = p[p.type != "Substitution"]
+    w = p.hwp if g.home_score > g.away_score else 1 - p.hwp
+    key = p.period.astype(str) + "|" + p.clock.astype(str)
+    mom = p.groupby(key, sort=False).dwp.sum().abs()
+    late = p[(p.period >= 4) & (p.t <= 300)]
+    return {"game_id": str(gid), "low": float(w[p.t > 0].min()), "swing": float(mom.sum()),
+            "late": float(late.groupby(key[late.index], sort=False).dwp.sum().abs().sum()), "big": float(mom.max())}
+
+
+def season_swings(refresh=False):
+    """Every final's swing profile with walk-forward pregame odds; cached in raw/swings.csv."""
+    f = ROOT / "raw/swings.csv"
+    if f.exists() and not refresh:
+        d = pd.read_csv(f, dtype={"game_id": str})
+        if set(d.game_id) >= set(GAMES.game_id): return d
+    rows = []
+    for gid, g in GAMES.set_index("game_id").iterrows():
+        pre = pregame_wp(g.home, g.away, power(g.date_et))[1] if g.date_et > "2026-10-27" else 0.0
+        rows.append(swing_profile(gid, pre))
+    d = pd.DataFrame(rows); f.parent.mkdir(exist_ok=True); d.to_csv(f, index=False); return d
+
+
+def rarity(gid):
+    """Share of this season's games that were at least this extreme, per swing measure (lower = rarer)."""
+    d = season_swings(); x = d[d.game_id == str(gid)].iloc[0]
+    return {**x.to_dict(), "n": len(d), "p_low": float((d.low <= x.low).mean()), "p_swing": float((d.swing >= x.swing).mean()),
+            "p_late": float((d.late >= x.late).mean()), "p_big": float((d.big >= x.big).mean()),
+            "n_low": int((d.low <= x.low).sum())}
+
+
+# ---------------------------------------------------------------- validation report
+if __name__ == "__main__":
+    t = tg(); print(f"{t.game_id.nunique()} games: every box score matches its final")
+    h = t[t.home].sort_values("date"); dates = sorted(h.date.unique())
+    rows = []
+    for d in dates:
+        if d < "2026-11-10": continue
+        rt = power(d)
+        for r in h[h.date == d].itertuples():
+            wp, m = pregame_wp(r.team, r.opp, rt)
+            rows.append((wp, m, int(r.pts > r.pts_o), r.pts - r.pts_o))
+    v = pd.DataFrame(rows, columns=["wp", "m", "win", "act"])
+    print(f"walk-forward since Nov 10: {len(v)} games, picks {((v.wp > .5) == v.win).mean():.1%}, "
+          f"Brier {((v.wp - v.win) ** 2).mean():.3f} (coin flip .250), margin MAE {abs(v.m - v.act).mean():.1f}, "
+          f"resid sd {(v.act - v.m).std():.1f}")
+    # in-game calibration
+    cal = []; r, hca, pace = power()
+    for gid in GAMES.game_id:
+        gg = GAMES.set_index("game_id").loc[gid]
+        p = ingame(gid, (r[gg.home] - r[gg.away] + hca) * pace / 100); hw = (GAMES.set_index("game_id").loc[gid, "home_score"] > GAMES.set_index("game_id").loc[gid, "away_score"])
+        cal.append(pd.DataFrame({"wp": p.hwp.values, "win": int(hw)}))
+    c = pd.concat(cal); c["b"] = (c.wp * 10).clip(0, 9.99).astype(int)
+    print("in-game WP calibration (bucket, predicted, actual, n):")
+    print(c.groupby("b").agg(pred=("wp", "mean"), act=("win", "mean"), n=("win", "size")).round(3).to_string())
+    print("Four Factor weights (per-100 margin per unit gap):", {k: round(v, 1) for k, v in ff_weights().items()})
+    print(f"home court {hca:+.1f}/100, pace {pace:.1f}")
+    print(r.sort_values(ascending=False).round(1).to_string())

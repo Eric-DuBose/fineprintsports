@@ -54,7 +54,7 @@ and scale the language with the calendar:
      milestone). Optional line = one news item confirmed by NHL.com or a team site (trade, injury, milestone);
      skip if unconfirmed. Then the 3-2-1 beat ("Under 3-2-1: Rangers in, Islanders out.").
    - **Evening:** Game of the Night with its hook and time, then what's at stake tonight.
-   - Sign-off line `🗞️ Today's NHL Newspaper ⬇️` (evening: `Tonight's`), then `#NHLNewsPaper #NHL` + the official tag
+   - Sign-off line `Today's Fine Print ⬇️` (evening: `Tonight's`), then `#FinePrintSports #NHL` + the official tag
      of every team named (TEAM_TAGS in captions.py).
    - Engaging, not corny: plain verbs, real numbers, no puns or newspaper slang, no exclamation points.
      Playoff language follows "Framing playoff spots" above.

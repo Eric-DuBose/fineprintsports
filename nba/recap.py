@@ -85,7 +85,7 @@ def season_rank(col, team, val):
 # ---------------------------------------------------------------- chart: win probability river
 # one point per moment: plays at the same clock (a miss and its rebound, free-throw pairs) collapse to where they ended
 CH = P.groupby(P.period.astype(str) + "|" + P.clock.astype(str), sort=False).last().sort_values("mins")
-W_, H_, PADL, PADR, PADT, PADB = 700, 280, 44, 12, 16, 26
+W_, H_, PADL, PADR, PADT, PADB = 700, 262, 44, 12, 16, 26
 tmax = max(48, float(P.mins.max()))
 X = lambda m: PADL + (W_ - PADL - PADR) * m / tmax
 Y = lambda w: PADT + (H_ - PADT - PADB) * (1 - w)
@@ -129,77 +129,96 @@ for k, (_, r) in enumerate(swings.iterrows(), 1):
     swing_rows.append(f'<div class="sw"><span class="n">{k}</span><div class="st"><b>{clock(r)}</b> {short(r.text)}</div>'
                       f'<div class="sv">{pct(wb)} → <b style="color:{COL[WIN] if up else COL[LOSE]}">{pct(wa)}</b></div></div>')
 
-# ---------------------------------------------------------------- where it was won: each factor against the season's distribution
-rng = np.random.default_rng(7)
-FFD = {"tovr": ("Turnovers", "tov", lambda v: f"{int(v)}", "turnovers", True),
-       "orbr": ("Offensive boards", "orb", lambda v: f"{int(v)}", "offensive rebounds", False),
-       "efg": ("Shooting (eFG%)", "efg", lambda v: f"{100*v:.0f}%", "effective FG%", False),
-       "ftr": ("Free throws made", "ftm", lambda v: f"{int(v)}", "free throws made", False)}
-def strip(col, fmt, low_good):
-    vals = TG[col].values.astype(float); lo, hi = np.percentile(vals, [0.5, 99.5])
-    lo = min(lo, *(tw.loc[t, col] for t in (H, A))); hi = max(hi, *(tw.loc[t, col] for t in (H, A)))
-    W2, H2, L2, R2 = 520, 40, 8, 8
-    xs = lambda v: L2 + (W2 - L2 - R2) * (v - lo) / (hi - lo or 1)
-    jit = rng.uniform(15, 37, len(vals))
-    dots = "".join(f'<circle cx="{xs(v):.1f}" cy="{y:.1f}" r="1.7" fill="{INK}" fill-opacity=".22"/>' for v, y in zip(vals, jit))
-    med = np.median(vals)
-    marks = f'<line x1="{xs(med):.1f}" x2="{xs(med):.1f}" y1="12" y2="39" stroke="{INK}" stroke-dasharray="2 2" stroke-opacity=".6"/>'
-    order = sorted((H, A), key=lambda t: tw.loc[t, col])
-    for i, t in enumerate(order):
-        x = xs(tw.loc[t, col]); anchor = "end" if i == 0 else "start"; dx = -7 if i == 0 else 7
-        if abs(xs(tw.loc[order[0], col]) - xs(tw.loc[order[1], col])) > 90: anchor, dx = "middle", 0
-        marks += (f'<line x1="{x:.1f}" x2="{x:.1f}" y1="12" y2="39" stroke="{COL[t]}" stroke-width="3"/>'
-                  f'<text x="{x+dx:.1f}" y="10" text-anchor="{anchor}" class="sl" fill="{COL[t]}">{NICK[t]} {fmt(tw.loc[t, col])}</text>')
-    return f'<svg width="{W2}" height="{H2}" viewBox="0 0 {W2} {H2}">{dots}{marks}</svg>'
-def where(t, col, low_good):
-    v = tw.loc[t, col]; s_ = TG[col]
-    share = (s_ < v).mean() if not low_good else (s_ > v).mean()
-    return share
-ff_rows = []
-for k, v in sorted(ff.items(), key=lambda kv: -abs(kv[1])):
-    name, col, fmt, noun, low_good = FFD[k]; side = WIN if v >= 0 else LOSE; other = LOSE if side == WIN else WIN
-    # the sentence names whichever team was further from normal
-    ext = max((H, A), key=lambda t: abs((TG[col] < tw.loc[t, col]).mean() - .5))
-    q = (TG[col] < tw.loc[ext, col]).mean()
-    phrase = (f"{ext}'s {fmt(tw.loc[ext, col])}: more than {100*q:.0f}% of games" if q >= .5 else
-              f"{ext}'s {fmt(tw.loc[ext, col])}: fewer than {100*(1-q):.0f}% of games")
-    ff_rows.append(f'<div class="ffr"><div class="fn"><div>{name} <b style="color:{COL[side]}">· {NICK[side]} {sg(abs(v))}</b></div><span>{phrase}</span></div>'
-                   f'{strip(col, fmt, low_good)}</div>')
+# ---------------------------------------------------------------- scoring runs
+runs, cur, pts_, st_ = [], None, 0, None
+for r in P[P.scoring == True].itertuples():
+    if r.team == cur: pts_ += int(r.value)
+    else:
+        if cur: runs.append((pts_, cur, st_, prev))
+        cur, pts_, st_ = r.team, int(r.value), r
+    prev = r
+if cur: runs.append((pts_, cur, st_, prev))
+runs = sorted(runs, key=lambda x: -x[0])[:3]
+def _sc(r, t): return (r.home_score, r.away_score) if t == H else (r.away_score, r.home_score)
+def run_row(n, t, a, b):
+    m0, o0 = _sc(a, t); m0 -= int(a.value); m1, _ = _sc(b, t)
+    return (f'<div class="rw"><span class="rn" style="background:{COL[t]}">{n}–0</span><div><b style="color:{COL[t]}">{NICK[t]}</b> · '
+            f'{clock(a)}–{b.clock} · {m0}–{o0} → {m1}–{o0}</div></div>')
+run_rows = "".join(run_row(*x) for x in runs)
 
-# ---------------------------------------------------------------- deserve-to-win: a number line, with the season's luck as a distribution
-def fpm_line(t):
-    return (f'<tr><td style="color:{COL[t]}"><b>{NICK[t]}</b></td><td>{int(tw.loc[t,"tpm"])} of {int(tw.loc[t,"tpa"])}</td><td>{sg(luck3[t])}</td>'
-            f'<td>{int(tw.loc[t,"ftm"])} of {int(tw.loc[t,"fta"])}</td><td>{sg(luckft[t])}</td><td><b>{sg(luck3[t] + luckft[t])}</b></td></tr>')
-fpm_lead = WIN if fpm_w >= 0 else LOSE
-verdict = STORY.get("verdict", f"On normal shooting, {NICK[fpm_lead]} by {abs(fpm_w):.0f}.")
+# ---------------------------------------------------------------- where it was won: more shots vs better shots
+SHG = M.shots(); SHG = SHG[SHG.game_id == GID]
+CHN = {t: tw.loc[t, "fga"] + 0.44 * tw.loc[t, "fta"] for t in (H, A)}      # scoring chances: shots plus trips to the line
+PPC = {t: SC[t] / CHN[t] for t in (H, A)}
+more = max((H, A), key=lambda t: CHN[t]); better = max((H, A), key=lambda t: PPC[t])
+if more == better: where_head = f"{NICK[more]} got more shots and made them count."
+elif more == WIN: where_head = "More shots beat better shots."
+else: where_head = "Better shots beat more shots."
+def dots(t):
+    s_ = SHG[SHG.team == t].sort_values(["is3", "made"], ascending=[True, False]); c = COL[t]
+    per, r_, gap = 43, 4.6, 12.1; out = []
+    for i, z in enumerate(s_.itertuples()):
+        x, y = 7 + (i % per) * gap, 7 + (i // per) * gap
+        if z.is3:
+            out.append(f'<rect x="{x-r_:.1f}" y="{y-r_:.1f}" width="{2*r_:.1f}" height="{2*r_:.1f}" fill="{c if z.made else PAPER}" stroke="{c}" stroke-width="1.6"/>')
+        else:
+            out.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r_}" fill="{c if z.made else PAPER}" stroke="{c}" stroke-width="1.6"/>')
+    rows = (len(s_) - 1) // per + 1
+    return f'<svg width="{per*gap+2:.0f}" height="{rows*gap+2:.0f}">{"".join(out)}</svg>'
+def side(t):
+    n3 = int(tw.loc[t, "tpa"]); m = int(tw.loc[t, "fgm"])
+    return (f'<div class="sd"><div class="sdh"><b style="color:{COL[t]}">{NICK[t]}</b><span>{int(tw.loc[t,"fga"])} shots · made {m} · '
+            f'{int(tw.loc[t,"fta"])} free throws · <b>{PPC[t]:.2f}</b> pts per chance</span></div>{dots(t)}</div>')
+def zone(t, cond):
+    z = SHG[(SHG.team == t) & cond(SHG)]; return f"{int(z.made.sum())} of {len(z)}"
+ZONES = [("At the rim (0–3 ft)", lambda d: d.dist < 4), ("Paint and mid-range", lambda d: (d.dist >= 4) & ~d.is3), ("Threes", lambda d: d.is3)]
+zone_html = ('<table class="zt"><tr><th></th>' + "".join(f'<th>{z[0].upper()}</th>' for z in ZONES) + "</tr>"
+             + "".join(f'<tr><td style="color:{COL[t]}"><b>{NICK[t]}</b></td>' + "".join(f"<td>{zone(t, z[1])}</td>" for z in ZONES) + "</tr>" for t in (WIN, LOSE)) + "</table>")
+dto, dorb = int(tw.loc[LOSE if more == WIN else WIN, "tov"] - tw.loc[more, "tov"]), int(tw.loc[more, "orb"] - tw.loc[LOSE if more == WIN else WIN, "orb"])
+oth = A if more == H else H
+TGc = TG.assign(ch=TG.fga + 0.44 * TG.fta)
+dch = TGc.merge(TGc[["game_id", "team", "ch"]], on="game_id").query("team_x != team_y")
+gap_ch = CHN[more] - CHN[oth]; p_gap = float(((dch.ch_x - dch.ch_y).abs() >= gap_ch).mean())
+why = []
+if dto > 0: why.append(f"{dto} fewer turnovers ({int(tw.loc[more,'tov'])} to {int(tw.loc[oth,'tov'])})")
+if dorb > 0: why.append(f"{dorb} more offensive rebounds ({int(tw.loc[more,'orb'])} to {int(tw.loc[oth,'orb'])})")
+where_note = (f"<b>{NICK[more]} had {gap_ch:.0f} more scoring chances</b>" + (f" from {' and '.join(why)}" if why else "") +
+              f", a bigger edge than in {100*(1-p_gap):.0f}% of games. "
+              + (f"<b>{NICK[better]} scored {PPC[better]-PPC[more if better != more else oth]:.2f} more per chance.</b>" if better != more else ""))
+
+# ---------------------------------------------------------------- deserve-to-win: expected points from the shots each team took
+EXP = M.expected_points(GID)
+xm = EXP[WIN]["xpts"] - EXP[LOSE]["xpts"]; act_w = SC[WIN] - SC[LOSE]
+x_lead = WIN if xm >= 0 else LOSE
+verdict = STORY.get("verdict", (f"On the shots they took, {NICK[x_lead]} by {abs(xm):.0f}." if round(abs(xm)) >= 1 else "On the shots they took, a coin flip."))
+fpm_w = xm; fpm_lead = x_lead
+def xrow(t):
+    e = EXP[t]; mk_ = e["shot_pts"] - e["shot_x"]; ftl = e["ftm"] - e["ft_x"]
+    return (f'<tr><td style="color:{COL[t]}"><b>{NICK[t]}</b></td><td>{100*e["xfg"]:.0f}%</td><td>{100*e["fg"]:.0f}%</td>'
+            f'<td>{sg(mk_)}</td><td>{sg(ftl)}</td><td><b>{e["xpts"]:.1f}</b></td><td><b>{SC[t]}</b></td></tr>')
+def board():
+    def one(label, a_, b_, fill):
+        hi_ = WIN if a_ >= b_ else LOSE
+        return (f'<div class="bd"><div class="bl">{label}</div><div class="bs"><span style="color:{COL[WIN]}">{WIN} <b>{a_}</b></span>'
+                f'<span style="color:{COL[LOSE]}">{LOSE} <b>{b_}</b></span></div></div>')
+    return (one("FINAL SCORE", SC[WIN], SC[LOSE], True) +
+            one("EXPECTED FROM SHOTS TAKEN", f"{EXP[WIN]['xpts']:.1f}", f"{EXP[LOSE]['xpts']:.1f}", False))
 LUCK = M.season_luck()
-luck_g = act_w - fpm_w
+luck_g = act_w - xm
 p_luck = float((LUCK.luck.abs() >= abs(luck_g)).mean())
 margins = (M.GAMES.home_score - M.GAMES.away_score).values
 flips = float((np.sign(margins - LUCK.luck.values) != np.sign(margins)).mean())
-def numline():
-    W3, H3 = 520, 86; span = max(12, abs(act_w) + 4, abs(fpm_w) + 4)
-    xs = lambda v: 20 + (W3 - 40) * (v + span) / (2 * span)
-    out = [f'<line x1="20" x2="{W3-20}" y1="48" y2="48" stroke="{INK}" stroke-width="1.5"/>']
-    for v in range(-int(span), int(span) + 1, 4):
-        out.append(f'<line x1="{xs(v):.1f}" x2="{xs(v):.1f}" y1="44" y2="52" stroke="{INK}"/><text x="{xs(v):.1f}" y="66" text-anchor="middle" class="ax">{abs(v)}</text>')
-    out.append(f'<text x="20" y="82" class="axl" fill="{COL[LOSE]}">◀ {NICK[LOSE].upper()} BY</text><text x="{W3-20}" y="82" text-anchor="end" class="axl" fill="{COL[WIN]}">{NICK[WIN].upper()} BY ▶</text>')
-    xa, xf = xs(act_w), xs(fpm_w)
-    out.append(f'<line x1="{xa:.1f}" x2="{xf:.1f}" y1="48" y2="48" stroke="{ACCENT}" stroke-width="6" stroke-opacity=".35"/>')
-    out.append(f'<circle cx="{xa:.1f}" cy="48" r="8" fill="{COL[WIN if act_w >= 0 else LOSE]}"/><text x="{xa+ (10 if xa >= xf else -10):.1f}" y="30" text-anchor="{"start" if xa >= xf else "end"}" class="nl">Final: {NICK[WIN]} {sg(act_w,0)}</text>')
-    out.append(f'<circle cx="{xf:.1f}" cy="48" r="8" fill="{PAPER}" stroke="{COL[fpm_lead]}" stroke-width="3"/><text x="{xf+ (10 if xf > xa else -10):.1f}" y="30" text-anchor="{"start" if xf > xa else "end"}" class="nl">Normal shooting: {NICK[fpm_lead]} {sg(abs(fpm_w))}</text>')
-    return f'<svg width="{W3}" height="{H3}" viewBox="0 0 {W3} {H3}">{"".join(out)}</svg>'
-
+rng = np.random.default_rng(7)
 def luckstrip():
     W4, H4 = 520, 46; v = LUCK.luck.abs().values; hi = np.percentile(v, 99)
     xs = lambda x: 8 + (W4 - 16) * min(x, hi) / hi
     jit = rng.uniform(18, 40, len(v))
-    dots = "".join(f'<circle cx="{xs(a):.1f}" cy="{y:.1f}" r="1.9" fill="{INK}" fill-opacity=".25"/>' for a, y in zip(v, jit))
-    x = xs(abs(luck_g)); xm = xs(abs(act_w))
-    return (f'<svg width="{W4}" height="{H4}" viewBox="0 0 {W4} {H4}">{dots}'
+    dots_ = "".join(f'<circle cx="{xs(a_):.1f}" cy="{y:.1f}" r="1.9" fill="{INK}" fill-opacity=".25"/>' for a_, y in zip(v, jit))
+    x = xs(abs(luck_g))
+    return (f'<svg width="{W4}" height="{H4}" viewBox="0 0 {W4} {H4}">{dots_}'
             f'<line x1="{x:.1f}" x2="{x:.1f}" y1="12" y2="42" stroke="{ACCENT}" stroke-width="3"/>'
-            f'<text x="{x+6:.1f}" y="11" class="sl" fill="{ACCENT}">This game: {abs(luck_g):.1f} pts of shooting luck</text>'
-            f'<text x="{W4-8}" y="11" text-anchor="end" class="ax">{hi:.0f}+ pts</text></svg>')
+            f'<text x="{min(x+6, W4-230):.1f}" y="11" class="sl" fill="{ACCENT}">This game: {abs(luck_g):.1f} pts of shot-making</text>'
+            f'<text x="{W4-8}" y="11" text-anchor="end" class="ax">{hi:.0f}+</text></svg>')
 
 # ---------------------------------------------------------------- the rotation: who played when, starters one by one, bench as a group
 ST = M.stints(GID, pre_m)
@@ -261,7 +280,7 @@ late_by = late_to.p1.value_counts()
 chips = [(pct(low_w), f"{NICK[WIN].upper()}' LOW POINT", f"Down {int(abs(LOW.margin))}, {LOW.clock} left. {RR['n_low']} of {RR['n']} winners got this low"),
          (f"{int(tw.loc[WIN,'orb'])}–{int(tw.loc[LOSE,'orb'])}", "OFFENSIVE REBOUNDS", f"{NICK[WIN]} won the glass, worth {sg(ff['orbr'])} points"),
          (f"{int(tw.loc[LOSE,'tov'])}", f"{NICK[LOSE].upper()} TURNOVERS", f"Their {'most' if to_rank == 1 else str(to_rank) + ('nd' if to_rank == 2 else 'rd' if to_rank == 3 else 'th') + ' most'} in {to_n} games; {len(late_to)} in the last 90 seconds"),
-         (f"{'+' if fpm_w >= 0 else '−'}{abs(fpm_w):.1f}", "FINE PRINT MARGIN", f"{NICK[fpm_lead]} on normal 3PT and FT shooting")]
+         (f"{'+' if fpm_w >= 0 else '−'}{abs(fpm_w):.1f}", "FINE PRINT MARGIN", f"{NICK[fpm_lead]}, from the shots both teams took")]
 chip_html = "".join(f'<div class="chip"><div class="cv" style="color:{ACCENT if i in (0, 3) else INK}">{v}</div><div><div class="ck">{k}</div><div class="cs">{s}</div></div></div>' for i, (v, k, s) in enumerate(chips))
 
 lines_h, lines_a = g.home_lines.split("|"), g.away_lines.split("|")
@@ -297,7 +316,7 @@ svg text.ax{{font:700 10.5px Inter;fill:{MUTED};letter-spacing:.06em}} svg text.
 svg text.num{{font:800 11px Inter;fill:{PAPER}}} svg text.lowl{{font:800 12px Inter;paint-order:stroke;stroke:{PAPER};stroke-width:4px}}
 .sw{{display:grid;grid-template-columns:26px 1fr auto;gap:8px;align-items:center;padding:5px 0;border-bottom:1px solid {INK}25;font-size:14px;line-height:1.3}}
 .sw .n{{width:22px;height:22px;border-radius:50%;background:{INK};color:{PAPER};font-weight:800;font-size:11.5px;display:flex;align-items:center;justify-content:center}}
-.sw .sv{{white-space:nowrap;font-size:14px}} .pre{{font-size:13.5px;line-height:1.4;margin-top:10px}}
+.sw .sv{{white-space:nowrap;font-size:14px}} .rw{{display:grid;grid-template-columns:52px 1fr;gap:8px;align-items:center;padding:5px 0;border-bottom:1px solid {INK}25;font-size:14px}} .rn{{color:{PAPER};font-weight:800;font-size:13px;padding:2px 6px;min-width:44px;text-align:center}} .pre{{font-size:13.5px;line-height:1.4;margin-top:10px}}
 .ff{{padding:4px 0;border-bottom:1px solid {INK}20}} .fn{{font-weight:800;font-size:14px;display:flex;justify-content:space-between;align-items:baseline;white-space:nowrap}} .fn span{{font-weight:500;font-size:12.5px}}
 .ft{{position:relative;height:18px;margin-top:5px}} .bar{{position:absolute;top:2px;height:14px}} .mid{{position:absolute;left:50%;top:-2px;bottom:-2px;border-left:1.5px solid {INK}}}
 .fv{{position:absolute;top:0;font-weight:800;font-size:13.5px;white-space:nowrap}}
@@ -306,7 +325,10 @@ svg text.num{{font:800 11px Inter;fill:{PAPER}}} svg text.lowl{{font:800 12px In
 .fp td{{padding:6px 6px;border-bottom:1px solid {INK}20}}
 .meter{{display:flex;height:34px;margin:12px 0 6px;font-weight:800;color:{PAPER};font-size:15px}} .meter div{{display:flex;align-items:center;padding:0 10px}}
 .note{{font-size:13.5px;line-height:1.4}}
-.rare{{margin-top:8px}} .rh{{font-weight:800;font-size:12.5px;letter-spacing:.1em}} .rh span{{font-weight:500;letter-spacing:0;font-size:12px;margin-left:4px}}
+.rare{{margin-top:6px;border-top:1.5px solid {INK};padding-top:6px}} .rg{{grid-template-columns:repeat(4,1fr)!important}}
+.sd{{margin-top:6px}} .zt{{width:100%;border-collapse:collapse;margin-top:8px;font-size:14px}} .zt th{{font-size:11px;font-weight:800;letter-spacing:.06em;text-align:left;padding:3px 6px;border-bottom:1.5px solid {INK}}} .zt td{{padding:4px 6px;border-bottom:1px solid {INK}20}} .sdh{{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;margin-bottom:3px}} .sdh b{{font-size:15px}}
+.bds{{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:2px 0 8px}} .bd{{border:1.5px solid {INK};padding:6px 10px}} .bl{{font-size:11px;font-weight:800;letter-spacing:.08em}}
+.bs{{display:flex;justify-content:space-between;font-size:14px;font-weight:800}} .bs b{{font-family:Lora,serif;font-size:22px;margin-left:6px}} .rh{{font-weight:800;font-size:12.5px;letter-spacing:.1em}} .rh span{{font-weight:500;letter-spacing:0;font-size:12px;margin-left:4px}}
 .rg{{display:grid;grid-template-columns:1fr 1fr;gap:6px 16px;margin-top:6px}} .rg div{{display:grid;grid-template-columns:1fr auto;align-items:baseline;border-top:1px solid {INK}30;padding-top:3px}}
 .rg b{{font-size:13px;font-weight:800}} .rg em{{font-style:normal;font-family:Lora,serif;font-weight:700;font-size:18px;color:{ACCENT}}} .rg span{{grid-column:1/3;font-size:12px;line-height:1.25}}
 .pt{{width:100%;border-collapse:collapse}} .pt th{{font-size:11.5px;font-weight:800;letter-spacing:.06em;text-align:left;padding:2px 6px 5px;border-bottom:1.5px solid {INK}}}
@@ -329,31 +351,34 @@ svg text.num{{font:800 11px Inter;fill:{PAPER}}} svg text.lowl{{font:800 12px In
 <div class="deck">{deck}</div>
 <div class="chips">{chip_html}</div>
 <div class="two">
- <div class="sec"><div class="sh"><h2>HOW IT SWUNG</h2><span>{NICK[H]} win chance after every play · numbered plays at right</span></div>{CHART}</div>
- <div class="sec"><div class="sh"><h2>THE SWINGS</h2><span>{NICK[WIN]} win chance: before → after</span></div>{"".join(swing_rows)}
- <div class="rare"><div class="rh">HOW RARE <span>vs. all {RR['n']} games this season</span></div>
+ <div class="sec"><div class="sh"><h2>HOW IT SWUNG</h2><span>{NICK[H]} win chance after every play · numbered plays at right</span></div>{CHART}
+ <div class="rare"><div class="rh">HOW RARE <span>vs. all {RR['n']} games this season · basketball swings a lot, so we rank it</span></div>
  <div class="rg">
   <div><b>Comeback</b><em>{top(RR['p_low'])}</em><span>Low point {pct(RR['low'])}</span></div>
   <div><b>Late drama</b><em>{top(RR['p_late'])}</em><span>Swing in the last 5 minutes</span></div>
   <div><b>Biggest play</b><em>{top(RR['p_big'])}</em><span>One play moved it {100*RR['big']:.0f} pts</span></div>
-  <div><b>Back and forth</b><em>{top(RR['p_swing'])}</em><span>Swing over all 48 minutes</span></div>
+  <div><b>Seesaw</b><em>{top(RR['p_swing'])}</em><span>Swing over all 48 minutes</span></div>
  </div></div></div>
+ <div class="sec"><div class="sh"><h2>THE SWINGS</h2><span>{NICK[WIN]} win chance: before → after</span></div>{"".join(swing_rows)}
+ <div class="rh" style="margin-top:12px">BIGGEST RUNS <span>unanswered points</span></div>{run_rows}</div>
 </div>
 <div class="two" style="grid-template-columns:1fr 1fr">
- <div class="sec"><div class="sh"><h2>WHERE IT WAS WON</h2><span>Each dot is one team game this season · dashes = typical</span></div>{"".join(ff_rows)}</div>
- <div class="sec"><div class="sh"><h2>DESERVED TO WIN?</h2><span>Points above normal shooting</span></div>
+ <div class="sec"><div class="sh"><h2>WHERE IT WAS WON</h2><span>Every shot · ● two · ■ three · filled = made</span></div>
+  <div class="verdict">{where_head}</div>{side(WIN)}{side(LOSE)}
+  <div class="note" style="margin-top:6px">{where_note}</div>{zone_html}</div>
+ <div class="sec"><div class="sh"><h2>DESERVED TO WIN?</h2><span>House shot-quality model</span></div>
   <div class="verdict">{verdict}</div>
-  {numline()}
-  <table class="fp"><tr><th></th><th>THREES</th><th>VS NORMAL</th><th>FREE THROWS</th><th>VS NORMAL</th><th>NET</th></tr>{fpm_line(WIN)}{fpm_line(LOSE)}</table>
-  <div class="rh" style="margin-top:10px">SHOOTING LUCK IN EVERY GAME THIS SEASON <span>one dot per game</span></div>{luckstrip()}
-  <div class="note">Less luck than {100*p_luck:.0f}% of games; it decided this one only because the margin was {abs(act_w)}. Normal shooting would flip {100*flips:.0f}% of winners this season.</div></div>
+  <div class="bds">{board()}</div>
+  <table class="fp"><tr><th></th><th>xFG%</th><th>FG%</th><th>SHOTS +/−</th><th>FT +/−</th><th>xPTS</th><th>PTS</th></tr>{xrow(WIN)}{xrow(LOSE)}</table>
+  <div class="rh" style="margin-top:10px">SHOT-MAKING SWING IN EVERY GAME THIS SEASON <span>one dot per game</span></div>{luckstrip()}
+  <div class="note">{"Bigger than in " + str(round(100*(1-p_luck))) + "% of games" if p_luck < .5 else "Smaller than in " + str(round(100*p_luck)) + "% of games"}. Expected points would flip {100*flips:.0f}% of this season's winners.</div></div>
 </div>
 <div class="sec"><div class="sh"><h2>THE ROTATION</h2><span>Bars = time on the floor · solid = outscored the other team in that stint, faded = outscored by them · bench area = how many bench players were on</span></div>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:28px">{ROT_W}{ROT_L}</div>
 <div class="note" style="margin-top:8px">{twist} {rot_note}</div>
 </div>
-<div class="foot"><div><b>Win probability</b>: house model (score, time, possession, pregame ratings). <b>WPA</b>: each play's change, credited to the player who made it.
-<b>Fine Print Margin</b>: threes at the league rate ({100*LG3:.1f}%), free throws at each shooter's season rate. <b>Four Factors</b> weighted by this season's games.</div>
+<div class="foot"><div><b>Win probability</b>: house model (score, time, possession, pregame ratings). <b>WPA</b>: win chance each player's own plays added.
+<b>xPTS</b>: each shot at this season's make rate for its type and distance, free throws at the shooter's rate. <b>Chances</b> = shots + 0.44 × FTA.</div>
 <div style="text-align:right;white-space:nowrap">Data: ESPN · NBA play-by-play<br>Models: The Fine Print · {len(M.GAMES)} games, 2026–27</div></div>
 </body></html>'''
 

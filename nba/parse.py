@@ -3,7 +3,7 @@
   data/games.csv        one row per final: date, ids, teams, scores, records, line scores
   data/team_box.csv     one row per team-game: every team box stat ESPN reports (raw display values)
   data/player_box.csv   one row per player-game: MIN FG 3PT FT OREB DREB REB AST STL BLK TO PF +/- PTS
-  data/plays.csv.gz     every play: period, clock, team, type, text, score, shooting flags, first two participants
+  data/plays.csv.gz     every play: period, clock, team, type, text, score, shooting flags, first two participants, court x/y
 The raw files stay out of git; these tables are small enough to keep in the repo.
 """
 import gzip, json, pathlib, csv
@@ -55,6 +55,7 @@ def main():
                        "home_score": p.get("homeScore"), "away_score": p.get("awayScore"),
                        "scoring": p.get("scoringPlay"), "value": p.get("scoreValue"), "shooting": p.get("shootingPlay"),
                        "pts_att": p.get("pointsAttempted"), "p1": parts[0] if parts else "", "p2": parts[1] if len(parts) > 1 else "",
+                       "x": (p.get("coordinate") or {}).get("x"), "y": (p.get("coordinate") or {}).get("y"),
                        "wallclock": p.get("wallclock", "")})
     pd.DataFrame(G).to_csv(OUT / "games.csv", index=False)
     pd.DataFrame(T).to_csv(OUT / "team_box.csv", index=False)

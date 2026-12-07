@@ -22,6 +22,8 @@ Every piece follows: Statistician → Analyst → Reporter / Storyteller → Art
 | Accountant | accountant.md | Finance Manager | weekly, quarterly |
 | Rights and Compliance | rights-compliance.md | Publisher | before each new source or sponsor |
 | Growth and Partnerships | growth-partnerships.md | Publisher | weekly |
+| Webmaster | webmaster.md | Editor-in-Chief | every site change, weekly health check |
+| Web Designer | web-designer.md | Webmaster | each new page type or sport, monthly design review |
 
 Outside help Eric pays for, not agents: a CPA (taxes, entity election) and a trademark attorney (clearance and filing).
 
@@ -33,3 +35,4 @@ Outside help Eric pays for, not agents: a CPA (taxes, entity election) and a tra
 | Monthly close | 1st of the month, 2:23 PM | Finance Manager, Data Engineer |
 | Quarterly review | 1st of Jan, Apr, Jun, Sep, 3:07 PM | Accountant, Rights and Compliance |
 Desk Editors, Reporter, Storyteller, Statistician, Analyst, Art Director and Copy Editor work inside each desk's own runs.
+Webmaster and Web Designer work on fineprintsports.com (`site/`); the site rebuilds from the desks' output, so they need no schedule of their own yet.

@@ -1,0 +1,23 @@
+{
+  "name": "fineprintsports-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "sync": "node scripts/sync.mjs",
+    "dev": "node scripts/sync.mjs && astro dev",
+    "build": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\" && node scripts/sync.mjs && astro build",
+    "preview": "astro preview",
+    "check": "node scripts/check-links.mjs"
+  },
+  "dependencies": {
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.7",
+    "@fontsource/inter": "^5.3.1",
+    "@fontsource/lora": "^5.3.1",
+    "astro": "^7.4.14",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11"
+  }
+}

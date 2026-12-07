@@ -7,6 +7,7 @@
 | NFL | draft-and-approve | `nfl/RUNBOOK.md` |
 | NBA | standings preview, not live | `nba/RUNBOOK.md` |
 | MLB, MLS | planned | `.claude/agents/` |
+| Website (fineprintsports.com) | built, not deployed | `site/README.md` |
 
 ## NHL 3-2-1
 

@@ -17,7 +17,6 @@ Nothing here is copied; it's a map of the field so our version is clearly differ
 | **HockeyViz** (Micah McCurdy) | — | — | Shot-rate maps, "tide" charts | Isolated shot-rate impacts (Magnus) | Showing *where* a team got its shots vs. league average | Dense visuals that need a legend to read |
 | **Tracking projects** (e.g. Pocket CBJ) | — | — | Within an hour: shot origin (rush, forecheck, cycle), shot zone (point, exterior, home plate, inner slot), shot contributions | Hand-tracked microstats | Shot *origin* tells a story xG alone doesn't | Hand tracking doesn't scale to 16 games a night |
 | **NHL.com / NHL EDGE** | On Tap notes, milestones | Official game center | Skating speed, shot speed, zone time | Puck and player tracking | Milestones and fastest-shot style "fine print" facts | Official voice; no opinion |
-| **"Rono"** | Not found under that name. Eric to confirm the handle and it gets added | | | | | |
 
 ## What nobody does well (our opening)
 1. **One graphic that answers "what did the shots say, and why did the score differ?"** MoneyPuck has the meter, NST has the flow, the

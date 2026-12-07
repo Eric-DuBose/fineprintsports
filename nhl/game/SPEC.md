@@ -1,4 +1,4 @@
-# NHL game content: The Fine Print version (proposal v0.2)
+# NHL game content: The Fine Print version (proposal v0.3)
 
 Status: **proposal, nothing built or scheduled yet.** Research is in [RESEARCH.md](RESEARCH.md); a layout mock with
 sample numbers is in [mock/](mock/). Brand rules from DESIGN.md apply to everything here (masthead with the rink lens
@@ -50,7 +50,12 @@ Mirror of the NFL recap so the brand reads as one product. See the mock.
 - **Where they came from:** half-rink shot map per team, circle size = xG, filled = goal; under each, volume
   (shots, xG per shot) and quality from the slot. Goalies (saves, GSAx, percentile) sit directly below the rinks.
 - **Modeled three stars:** top 3 by Game Score (not the arena's picks), with what drove each.
-- **The fine print:** the one thing the box score hides (Analyst picks it): outshot but out-chanced, a goal worth 30% of win chance, etc.
+- **The fine print** band sits right under the score as the hook (v0.3): one or two sentences on what the box score hides.
+- **How it swung** also lists non-goal moments that move win chance 4+ points: penalties (especially majors and late
+  calls), disallowed goals, penalty shots. Max 3 non-goal rows so goals stay the spine. Fights move the model's win
+  chance very little; mention one in the copy only if it's part of the story.
+- **Faceoffs: did the draw drive it?** Draws won, o-zone wins, xG within 20 seconds of a won draw vs total, and the
+  edge in goals at ~75 wins per goal.
 Start with Game of the Night only; every game is the same code, so scaling to the full slate is a schedule change, not new work.
 
 ### 3. Pre-game: "The Fine Print on tonight's game" (Game of the Night, 1 post)
@@ -68,13 +73,34 @@ gaps as positioning, per the playoff-framing rule.
 Live goal alerts and period updates. That's the bot's lane, it means dozens of posts a night, and speed isn't our edge.
 
 ## Data
-- **Play-by-play with shot coordinates** is required for everything above. Two options; Rights and Compliance reviews
-  before either is used:
-  1. The Sportradar feed the daily run already uses, if its play-by-play includes shot locations (no new source; check first).
-  2. NHL.com's public game-center API (play-by-play, shifts). Free, widely used, but not an official licensed feed. Credit "Data: NHL".
-- The cloud workspace can't reach NHL data sites, so pulls and model training run in a GitHub Action (fits the
-  free minutes for a nightly pull) or on Eric's computer.
-- Training uses ~5 seasons of shots once (about 600k rows); nightly updates are one night of games.
+| Source | Cost | What it gives | Use |
+|---|---|---|---|
+| **NHL public game-center API** (play-by-play, shift charts) | Free | Every event with x/y, shot type, strength, players on ice, 2010 to now | **Build and run FP-xG on this.** MoneyPuck, Evolving-Hockey, NST and HockeyStats all start from the same feed. Unofficial and not licensed; credit "Data: NHL"; Rights and Compliance to review before any paid product |
+| MoneyPuck shot CSVs | Free, non-commercial only | 2M shots with their xG | Validation benchmark only; never shown on our graphics. Commercial use needs their permission |
+| Sportradar NHL API | Quote-based, enterprise | Official league data partner (10-year NHL deal); play-by-play with coordinates | Upgrade path once there's revenue; the daily run already gets win odds through a Sportradar-backed tool |
+| Sportlogiq / NHL EDGE tracking | Enterprise / not licensed to media | Passes, zone entries, puck and player tracking | Out of reach for now |
+
+The cloud workspace can't reach NHL data sites, so pulls and training run in a GitHub Action or on Eric's computer.
+Training uses ~5 seasons once (~600k unblocked shots); nightly updates are one night of games.
+
+## Why anyone should trust FP-xG
+The public models aren't good because of secret data; they share the same free feed. They're good because of
+(1) features that capture context (rebounds, rush, prior event, off-wing, strength, shooter talent), (2) lots of
+training data, (3) fixes for rink-to-rink scorekeeper bias in shot locations, and (4) years of published method and
+a public track record. Ours earns trust the same way:
+- **Method page** on the site: features, training seasons, what it ignores.
+- **Held-out test**: train on 2021-22 to 2024-25, test on 2025-26. Publish AUC, log loss and a calibration chart
+  (shots we call 20% go in about 20% of the time), next to MoneyPuck's numbers on the same shots.
+- **Season check**: team xG totals vs. MoneyPuck's (expect r > 0.95).
+- **Public report card**: every FP-Pregame pick logged before puck drop and scored weekly. Being wrong in public is what makes being right believable.
+
+## Faceoffs (Eric's view, checked)
+Eric's hunch holds. Across ~71,000 draws in 2017-18, team faceoff win % barely related to goals or wins, and it took
+about 75 faceoff wins to add one goal of differential (Contextual faceoff study, arXiv 1902.02397). Where they matter
+more: clean, backward wins in the offensive zone (38.6% lead to a shot vs 30.3% for scrambles), power-play draws,
+and late 6-on-5 defensive-zone draws. So the recap shows faceoffs with their real weight: draws won, o-zone wins, and
+the xG each team created within 20 seconds of a won draw as a share of its total. Flag a game when a single draw
+leads directly to a deciding goal.
 
 ## Rollout
 | Phase | Work | Posts added | Needs from Eric |
@@ -88,8 +114,8 @@ Live goal alerts and period updates. That's the bot's lane, it means dozens of p
 ## Decisions for Eric
 1. Which pieces to build first (recommended: 1 and 2 together, since they share the same models).
 2. Data source (recommended: check Sportradar play-by-play first, NHL API as fallback).
-3. Who "Rono" is, so they can be added to the research.
 4. Names: "The Score vs. the Shots" and "Deserved standings" are working titles.
 
 ## Change log
 - v0.2 (Dec 7, Eric's notes): neutral "Score vs. the Shots" name, goal-by-goal swing chart, all-situations vs 5v5 xG, goalies under the shot maps, "Modeled three stars" by Game Score.
+- v0.3 (Dec 7): The fine print moved to the top as the hook; faceoff panel; penalties and other big moments in the swing chart; data-source table and trust plan.

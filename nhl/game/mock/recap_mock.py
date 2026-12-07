@@ -19,6 +19,7 @@ AC, HC = build.team_ink(A), build.team_ink(H)
 GOALS = [(8.2, A), (19.1, A), (27.5, H), (41.0, A), (48.3, H), (54.0, H), (62.4, H)]
 SCORERS = ["Aho", "Svechnikov", "Kucherov", "Aho", "Point (PP)", "Guentzel", "Point"]
 PPS = [(14.0, H), (33.0, A), (47.5, H)]  # power-play starts (team on the PP)
+BIG = [(47.5, H, "Slavin trips, TBL power play")]  # non-goal moments that moved win chance 4+ pts (team helped)
 random.seed(7)
 
 
@@ -95,10 +96,14 @@ def swing_html():
     """Goal-by-goal win chance: one row per goal, a bar that leans toward the favored team."""
     rows, ga, gh, prev = [], 0, 0, wp_at(0)
     rows.append(("Puck drop", "", "0-0", prev, None, None))
-    for (gm, tm), who in zip(GOALS, SCORERS):
-        ga += tm == A; gh += tm == H
-        p = wp_at(gm + 0.15) if gm < 62 else 1.0
-        rows.append((clock(gm), who, f"{ga}-{gh}", p, tm, (p - prev) * 100))
+    events = [(gm, "G", tm, who) for (gm, tm), who in zip(GOALS, SCORERS)] + [(m, "P", tm, txt) for m, tm, txt in BIG]
+    for m, kind, tm, who in sorted(events):
+        if kind == "G":
+            ga += tm == A; gh += tm == H
+            p = wp_at(m + 0.15) if m < 62 else 1.0
+        else:  # non-goal swing (penalty, major, disallowed goal...): shown only when it moves win chance 4+ points
+            p = prev + (0.05 if tm == H else -0.05)
+        rows.append((clock(m), who if kind == "G" else f'<span class="pen">{who}</span>', f"{ga}-{gh}", p, tm, (p - prev) * 100))
         prev = p
     out = (f'<div class="sw-axis"><span style="color:{AC}">◀ {AN.upper()} FAVORED</span><span>EVEN</span>'
            f'<span style="color:{HC}">{HN.upper()} FAVORED ▶</span></div>')
@@ -160,7 +165,7 @@ def xg_svg(w=520, h=350):
     return f'<svg width="{w}" height="{h}" viewBox="0 0 {w} {h}">{pp}{yax}{grid}{out}</svg>'
 
 
-def rink_svg(sh, team, c, w=260, h=290):
+def rink_svg(sh, team, c, w=260, h=262):
     """Half rink, net at top. Dot area ~ xG, filled = goal."""
     cx, ny, sc = w / 2, 26, 5.2
     s = (f'<rect x="4" y="4" width="{w-8}" height="{h-8}" rx="46" fill="#FBF8F2" stroke="#1A1612" stroke-width="2.5"/>'
@@ -232,9 +237,9 @@ h1 .v{font-style:italic;color:var(--mute);font-weight:400;font-size:36px}
 .st th{font-size:11px;letter-spacing:.12em;color:var(--mute);text-align:left;padding:0 6px 3px}
 .fp{background:#1A1612;color:#F4EFE6;padding:12px 16px;margin-top:10px}
 .fp h3{font-size:12px;letter-spacing:.2em;font-weight:800;color:#F2B8A8}.fp p{font-family:Lora,serif;font-size:18px;line-height:1.35;margin-top:5px}
-.sw-axis{display:grid;grid-template-columns:1fr auto 1fr;font-size:11px;font-weight:800;letter-spacing:.12em;margin:2px 0 4px 300px}
+.sw-axis{display:grid;grid-template-columns:1fr auto 1fr;font-size:11px;font-weight:800;letter-spacing:.12em;margin:2px 0 4px 320px}
 .sw-axis span:nth-child(3){text-align:right}.sw-axis span:nth-child(2){color:#3B342C}
-.sw-row{display:grid;grid-template-columns:78px 150px 46px 1fr 40px;align-items:center;height:34.5px;border-bottom:1px solid #1A16121F;font-size:14px;font-weight:600}
+.sw-row{display:grid;grid-template-columns:78px 196px 40px 1fr 40px;align-items:center;height:31px;border-bottom:1px solid #1A16121F;font-size:14px;font-weight:600}
 .sw-t{font-size:12.5px;font-weight:700;color:#3B342C}.sw-s{font-family:Lora,serif;font-weight:700;font-size:17px;text-align:center}
 .sw-bar{position:relative;height:16px;margin:0 6px}.sw-bar i{position:absolute;top:0;height:100%}.sw-bar i.mid{left:50%;width:1.5px;background:#1A1612;top:-9px;height:34px}
 .sw-p{position:absolute;top:-1px;font-size:13.5px;font-weight:800}
@@ -242,9 +247,35 @@ h1 .v{font-style:italic;color:var(--mute);font-weight:400;font-size:36px}
 .zone{font-size:13px;font-weight:600;line-height:1.45;margin-top:4px;text-align:left;padding:0 4px}.zone b{font-weight:800}
 .ssplit{display:grid;grid-template-columns:auto 1fr 1fr 1fr;gap:2px 14px;font-size:13.5px;font-weight:600;margin-top:4px}
 .ssplit .h{font-size:11px;font-weight:800;letter-spacing:.12em;color:#3B342C}.ssplit b{font-weight:800}
+.fpband{background:#1A1612;color:#F4EFE6;padding:11px 16px;margin:10px 0 0;display:flex;gap:16px;align-items:baseline}
+.fpband h3{font-size:12px;letter-spacing:.2em;font-weight:800;color:#F2B8A8;white-space:nowrap}.fpband p{font-family:Lora,serif;font-size:18.5px;line-height:1.35}
+.calls{margin-top:10px}
+.pen{font-style:italic;font-weight:700;color:#1A1612}
+.fo{display:grid;grid-template-columns:1fr;gap:3px;padding:6px 0;border-bottom:1px solid #1A161226}
+.fo-t{font-size:13.5px;font-weight:600}.fo-t b{font-weight:800}
+.fo-bar{display:flex;height:12px;background:#1A161210}.fo-bar i{display:block;height:100%}
+.fo-v{font-size:13px;font-weight:600}.fo-v b{font-weight:800}
+.fo-note{font-size:13.5px;line-height:1.4;font-weight:600;margin-top:7px}.fo-note b{font-weight:800}
 footer{display:flex;justify-content:space-between;gap:24px;border-top:1px solid var(--ink);padding-top:7px;margin-top:auto;font-size:11px;color:#3B342C;line-height:1.5}
 footer b{color:var(--ink)}
 """
+
+
+FO = {A: (34, 12), H: (27, 9)}  # sample: draws won, offensive-zone draws won
+
+
+def faceoffs():
+    out, tot = "", max(XGA, XGH)
+    for sh, team, c, nm in ((SA, A, AC, "CAR"), (SH, H, HC, "TBL")):
+        xg = sum(x for *_, x in sh); off = sum(x for i, (*_, x) in enumerate(sh) if i % 9 == 4)
+        won, oz = FO[team]
+        out += (f'<div class="fo"><span class="fo-t" style="color:{c}"><b>{nm}</b> won {won} ({won/(sum(v[0] for v in FO.values()))*100:.0f}%) · {oz} in the o-zone</span>'
+                f'<span class="fo-bar"><i style="width:{off/tot*100:.1f}%;background:{c}"></i><i style="width:{(xg-off)/tot*100:.1f}%;background:{c};opacity:.28"></i></span>'
+                f'<span class="fo-v"><b>{off:.2f}</b> of {xg:.2f} xG ({off/xg*100:.0f}%)</span></div>')
+    d = FO[A][0] - FO[H][0]
+    out += (f'<div class="fo-note">Carolina won {d} more draws. At roughly 75 faceoff wins per goal, that edge was worth about '
+            f'<b>{d/75:.2f} goals</b>. The draws didn\'t decide this one.</div>')
+    return out
 
 
 def zone_line(sh, team):
@@ -274,8 +305,8 @@ def page():
       <tr><td class="t" style="color:{AC}">CAR</td><td>2</td><td>0</td><td>1</td><td>0</td><td class="f">3</td><td>{len(SA)}</td><td>{XGA:.2f}</td></tr>
       <tr><td class="t" style="color:{HC}">TBL</td><td>0</td><td>1</td><td>2</td><td>1</td><td class="f">4</td><td>{len(SH)}</td><td>{XGH:.2f}</td></tr></table>
   </header>
-  <div class="deck">Carolina had the puck, the chances and a two-goal lead. Tampa Bay had Vasilevskiy, and that was enough:
-    three unanswered goals, the last 2:24 into overtime.</div>
+  <div class="fpband"><h3>THE FINE PRINT</h3><p>Carolina's 3-1 lead was built on {sum(x for t,*_,x in SA if t<=41):.2f} expected goals.
+    Tampa Bay's comeback came on {sum(x for t,*_,x in SH if t>41):.2f}. Vasilevskiy made up the difference, and Point finished it 2:23 into overtime.</p></div>
   <div class="calls">
     <div class="call"><b>{LOW:.0f}%</b><span>Tampa Bay's win chance at its low point, down two with 12:00 left</span></div>
     <div class="call"><b>+2.6</b><span>Goals Vasilevskiy saved above expected, his best night this season</span></div>
@@ -283,7 +314,7 @@ def page():
     <div class="call"><b>3rd</b><span>Comeback from two down for Tampa Bay this season</span></div>
   </div>
   <div class="row">
-    <div class="panel" style="flex:0 0 700px"><div class="ph"><h2>HOW IT SWUNG</h2><em>Win chance after every goal</em></div>{swing_html()}</div>
+    <div class="panel" style="flex:0 0 700px"><div class="ph"><h2>HOW IT SWUNG</h2><em>Win chance after every goal and big moment</em></div>{swing_html()}</div>
     <div class="panel" style="flex:1"><div class="ph"><h2>DESERVE TO WIN</h2><em>10,000 replays</em></div>
       {meter(DTW_A)}
       <div class="verdict">On these shots, Carolina wins about 7 times in 10.</div>
@@ -306,8 +337,7 @@ def page():
         <table class="st"><tr><th>Goalie</th><th>Saves</th><th>GSAx</th><th>Percentile</th></tr>
           <tr><td style="color:{HC}"><b>Vasilevskiy</b></td><td>38/41</td><td><b>+2.6</b></td><td>{bar(97, HC)}</td></tr>
           <tr><td style="color:{AC}"><b>Andersen</b></td><td>25/29</td><td><b>−0.9</b></td><td>{bar(24, AC)}</td></tr></table></div>
-      <div class="fp"><h3>THE FINE PRINT</h3><p>Tampa Bay's comeback came on {sum(x for t,*_,x in SH if t>41):.2f} expected goals after Aho's second.
-        Carolina's 3-1 lead was built on {sum(x for t,*_,x in SA if t<=41):.2f}.</p></div>
+      <div class="panel" style="margin-top:14px"><div class="ph"><h2>FACEOFFS: DID THE DRAW DRIVE IT?</h2><em>xG within 20 sec of a won draw</em></div>{faceoffs()}</div>
     </div>
   </div>
   <footer><div><b>Expected goals (xG)</b>: chance a shot scores, from The Fine Print's own shot model. <b>Deserve to win</b>: every shot replayed 10,000 times at average goaltending.

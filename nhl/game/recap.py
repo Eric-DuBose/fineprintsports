@@ -240,7 +240,7 @@ body{font-family:Inter,sans-serif;color:var(--ink);-webkit-font-smoothing:antial
 h1,.lora,.ls td.t,.cn{font-family:Lora,serif}
 .mast{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding-bottom:8px;margin-bottom:10px;border-bottom:2px solid var(--ink)}
 .mast>div:last-child{justify-self:end}
-.dateline{font-size:12.5px;font-weight:800;letter-spacing:.24em;color:var(--ink);border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:5px 14px}
+.dateline{font-size:12.5px;font-weight:800;letter-spacing:.24em;color:var(--ink)}
 .recs{display:flex;gap:22px;font-size:15px;font-weight:700;margin-top:6px}.recs span b{font-family:Lora,serif;font-size:17px}.recs em{font-style:normal;font-weight:600;color:#2A241E}
 .top{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px double var(--ink);padding-bottom:10px;margin-top:4px}
 .kicker{font-size:13px;font-weight:800;letter-spacing:.22em;color:var(--red)}
@@ -470,7 +470,7 @@ def page():
     return f"""<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body><div class="page">
   <div class="mast">{brand.brand_html(40, "hockey", tagline=True, word=24)}<div class="dateline">{DATELINE}</div>{brand.handles_html()}</div>
   <header class="top">
-    <div><div class="kicker">THE SCORE VS. THE SHOTS <span class="mock">DRAFT · FP-xG v1</span></div>
+    <div><div class="kicker">THE SCORE VS. THE SHOTS</div>
       <h1><span style="color:{W[1]}">{W[0]} {W[2]}</span><span class="v">,</span> <span style="color:{L[1]}">{L[0]} {L[2]}</span>{f' <span style="color:{L[1]}">({FINAL_TAG})</span>' if FINAL_TAG else ''}</h1>
       <div class="recs"><span style="color:{AC}">{AP} <b>{record(A)}</b> <em>· {points(A)} pts</em></span><span style="color:{HC}">{HP} <b>{record(H)}</b> <em>· {points(H)} pts</em></span></div>
       <div class="sub">{F["H"]["placeName"]["default"]} · {START_ET}</div></div>

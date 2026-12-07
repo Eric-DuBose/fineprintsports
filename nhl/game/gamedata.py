@@ -1,4 +1,4 @@
-"""Facts for one NHL game, from NHL play-by-play + The Fine Print's house models (FP-xG v0, live win probability v0).
+"""Facts for one NHL game, from NHL play-by-play + The Fine Print's house models (FP-xG v1, live win probability v0).
 
 Everything the recap draws comes from here; nothing is typed in by hand except the copy lines in recap.py.
 """
@@ -165,7 +165,6 @@ def build(game_id):
     ph = np.array([s[3] for s in SH if s[4] != "EN"]); pa = np.array([s[3] for s in SA if s[4] != "EN"])
     n = 10000
     gh = (rng.random((n, len(ph))) < ph).sum(1); ga = (rng.random((n, len(pa))) < pa).sum(1)
-    dtw_home = float(((gh > ga) + 0.5 * (gh == ga) * 2 * ot_home).mean()) if True else 0
     dtw_home = float(((gh > ga).sum() + (gh == ga).sum() * ot_home) / n)
 
     # goalies

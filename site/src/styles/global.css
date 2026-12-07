@@ -255,3 +255,11 @@ footer.site .fine { margin-top: 26px; padding-top: 14px; border-top: 1px solid v
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 .lead h1.long, .graphic-page h1.long { font-size: clamp(26px, 2.7vw, 36px); line-height: 1.2; }
+
+/* Methods (model whitepapers) */
+.method .body .katex-display { overflow-x: auto; overflow-y: hidden; padding: 6px 0; }
+.method .body .katex { font-size: 1.05em; }
+.method .body table { font-size: 15px; }
+.method .body td, .method .body th { vertical-align: top; }
+.method .body ul { padding-left: 1.2em; }
+.method .body h2 { border-top: 1px solid var(--rule); padding-top: 18px; }

@@ -18,4 +18,17 @@ const posts = defineCollection({
   }),
 });
 
-export const collections = { posts };
+// Model whitepapers ("Methods"). One Markdown file per model in src/content/methods/; equations in $...$ / $$...$$ (KaTeX).
+const methods = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/methods" }),
+  schema: z.object({
+    title: z.string(),
+    dek: z.string(),
+    sport: z.enum(["nhl", "nfl", "nba", "mlb", "mls", "all"]).default("all"),
+    version: z.string(),
+    updated: z.coerce.date(),
+    order: z.number().default(100),
+  }),
+});
+
+export const collections = { posts, methods };

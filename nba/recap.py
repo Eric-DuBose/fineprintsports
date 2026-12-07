@@ -222,7 +222,7 @@ def sequence():
             out.append(f'<text x="{W5}" y="{y+4}" text-anchor="end" class="qs" fill="{c}">{t} {q_pts}</text>')
             y += 20
         y += 10
-        out.append(f'<line x1="0" x2="{W5}" y1="{y-5}" y2="{y-5}" stroke="{INK}" stroke-opacity=".18"/>')
+        out.append(f'<line x1="0" x2="{W5}" y1="{y-15.5}" y2="{y-15.5}" stroke="{INK}" stroke-opacity=".18"/>')
     return f'<svg width="{W5}" height="{y}" viewBox="0 0 {W5} {y}">{"".join(out)}</svg>'
 def cold_line():
     parts = []
@@ -314,14 +314,14 @@ def rotation(t):
     for _, r in starters.iterrows():
         rows.append(f'<tr><td class="pn" style="color:{c}">{r["name"]}</td><td class="mn">{int(r.mins)}</td><td class="mn">{int(r.PTS)}</td>'
                     f'<td>{timeline(st[st.player_id == r.player_id], c=c)}</td><td class="wv">{sg(pm.get(r.player_id, 0),0)}</td>'
-                    f'<td class="wv" style="color:{c}">{sg(100*r.wpa,0)}</td></tr>')
+                    f'<td class="wv" style="color:{c}">{sg(100*r.wpa,0)}%</td></tr>')
     bmins = pd.to_numeric(bench.MIN, errors="coerce").fillna(0)
     bst = st[~st.starter]
     lead_b = bench.sort_values("wpa", ascending=False).iloc[0] if len(bench) else None
     bpm = int((bst.pf - bst.pa).sum()) if len(bst) else 0
     who = f'({len(bench)})'
     rows.append(f'<tr class="bn"><td class="pn" style="color:{c}">Bench <span>{who}</span></td><td class="mn">{int(bmins.sum())}</td><td class="mn">{int(bench.PTS.sum())}</td>'
-                f'<td>{timeline(bst, bench=True, c=c)}</td><td class="wv">{sg(bpm,0)}</td><td class="wv" style="color:{c}">{sg(100*bench.wpa.sum(),0)}</td></tr>')
+                f'<td>{timeline(bst, bench=True, c=c)}</td><td class="wv">{sg(bpm,0)}</td><td class="wv" style="color:{c}">{sg(100*bench.wpa.sum(),0)}%</td></tr>')
     share = starters.mins.sum() / 240
     q = (M.PB.assign(m=pd.to_numeric(M.PB.MIN, errors="coerce").fillna(0)).groupby(["game_id", "team"])
          .apply(lambda x: x[x.starter == True].m.sum() / max(1, x.m.sum())))
@@ -446,8 +446,8 @@ svg text.num{{font:800 11px Inter;fill:{PAPER}}} svg text.lowl{{font:800 12px In
 <div class="sec"><div class="sh"><h2>THE ROTATION</h2><span>Bars = time on the floor · solid = outscored the other team in that stint, faded = outscored by them · bench area = how many bench players were on</span></div>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:28px">{ROT_W}{ROT_L}</div>
 </div>
-<div class="foot"><div><b>Win probability</b>: house model (score, time, possession, pregame ratings). <b>WPA</b>: win chance each player's own plays added.
-<b>xPTS</b>: each shot at this season's make rate for its type and distance, free throws at the shooter's rate. <b>Chances</b> = shots + 0.44 × FTA.</div>
+<div class="foot"><div><b>Win probability</b>: house model from score, time, possession and pregame ratings. <b>WPA</b>: win-chance points a player's own plays added or cost.
+<b>+/−</b>: score margin with the player on. <b>xPTS</b>: shots at this season's make rate by type and distance. <b>Chances</b> = shots + 0.44 × FTA.</div>
 <div style="text-align:right;white-space:nowrap">Data: ESPN · NBA play-by-play<br>Models: The Fine Print · {len(M.GAMES)} games, 2026–27</div></div>
 </body></html>'''
 

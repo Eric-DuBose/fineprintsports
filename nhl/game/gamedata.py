@@ -224,7 +224,9 @@ def build(game_id):
             gs_ = (0.75 * G + 0.7 * A1 + 0.55 * A2 + 0.075 * sk["sog"] + 0.05 * sk["blockedShots"] + 0.15 * pd_.get(pid, 0)
                    - 0.15 * pt_.get(pid, 0) + 0.01 * fow.get(pid, 0) - 0.01 * fol.get(pid, 0) + 0.15 * sk["plusMinus"])
             stars.append(dict(pid=pid, team=team, name=full(pid), gs=gs_, g=G, a=A1 + A2, sog=sk["sog"], ixg=ixg.get(pid, 0.0), goalie=False,
-                              toi=sk["toi"], blk=sk["blockedShots"]))
+                              toi=sk["toi"], blk=sk["blockedShots"], pos=sk.get("position", ""), pm=sk["plusMinus"], hits=sk["hits"],
+                              tk=sk.get("takeaways", 0), shifts=sk.get("shifts", 0),
+                              goal_times=[g_["m"] for g_ in goals if g_["scorer"] == pid]))
         for g in st["goalies"]:
             if g.get("toi", "00:00") == "00:00": continue
             gl = next(x for x in goalies[team] if x["pid"] == g["playerId"])

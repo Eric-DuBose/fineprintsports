@@ -222,7 +222,8 @@ def ridge(g, c, w=210, h=40, lo=-4.0, hi=4.0):
     return f'<svg width="{w}" height="{h+2}" viewBox="0 0 {w} {h+2}">{s}</svg>'
 
 
-STAR = '<svg width="30" height="30" viewBox="0 0 24 24"><path fill="{c}" d="M12 1.8l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.9l-6.4 3.5 1.4-7.1-5.3-5 7.2-.9z"/></svg>'
+STAR = ('<svg width="46" height="46" viewBox="0 0 24 24"><path fill="{c}" d="M12 1.2l3.2 6.9 7.5.9-5.5 5.2 1.5 7.4L12 17.9l-6.7 3.7 1.5-7.4L1.3 9l7.5-.9z"/>'
+        '<text x="12" y="15.6" text-anchor="middle" font-family="Lora,serif" font-weight="700" font-size="8.5" fill="#FBF8F2">{n}</text></svg>')
 
 
 def bar(v, c):  # percentile bar 0-100
@@ -249,10 +250,10 @@ h1 .ot{display:inline-flex;flex-direction:column;align-items:center;justify-cont
 h1 .ot i{font-style:normal;font-weight:800;font-size:11px;letter-spacing:.28em;margin-right:-.28em}
 h1 .ot b{font-weight:900;font-size:30px;letter-spacing:.04em;margin-top:2px}
 .sub{font-size:14.5px;font-weight:600;margin-top:4px;color:#2A241E}
-.ls{border-collapse:collapse;font-size:15px;font-weight:700}
-.ls th{font-size:11px;letter-spacing:.14em;color:var(--mute);padding:0 9px 3px;text-align:center}
-.ls td{padding:3px 9px;text-align:center;border-top:1px solid #1A161230}.ls td.t{text-align:left;font-size:17px}
-.ls td.f{font-size:20px;font-weight:800}.ls th small{display:block;font-size:9px;letter-spacing:.1em;margin-top:1px}
+.ls{border-collapse:collapse;font-size:18px;font-weight:700}
+.ls th{font-size:12.5px;letter-spacing:.14em;color:var(--mute);padding:0 9px 3px;text-align:center}
+.ls td{padding:5px 10px;text-align:center;border-top:1px solid #1A161230}.ls td.t{text-align:left;font-size:21px}
+.ls td.f{font-size:25px;font-weight:800}.ls th small{display:block;font-size:9px;letter-spacing:.1em;margin-top:1px}
 .deck{font-family:Lora,serif;font-size:19px;line-height:1.35;padding:10px 0 8px}
 .calls{display:grid;grid-template-columns:repeat(4,1fr);border-top:4px solid var(--ink);border-bottom:1px solid var(--ink)}
 .call{padding:9px 14px 10px 0}.call+.call{border-left:1px solid #1A161230;padding-left:14px}
@@ -270,7 +271,8 @@ h1 .ot b{font-weight:900;font-size:30px;letter-spacing:.04em;margin-top:2px}
 .kv .h{font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--mute)}
 .kv b{font-weight:800;text-align:right}
 .rinks{display:flex;gap:14px}.rinks .cap{font-size:12.5px;font-weight:800;letter-spacing:.1em;text-align:center;margin:0 0 3px}
-.star{display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:3px 10px;padding:13px 0;border-bottom:1px solid #1A161230}
+.stars{flex:1;display:flex;flex-direction:column}.star{flex:1;display:grid;grid-template-columns:50px 1fr auto;align-items:center;align-content:center;gap:3px 12px;padding:10px 0;border-bottom:1px solid #1A161230}
+.star .n{grid-row:1/4}.star .more{grid-column:2/4;font-size:13px;font-weight:600;color:#3B342C}
 .star .n{font-family:Lora,serif;font-size:26px;font-weight:700;color:var(--red)}
 .star .cn{font-size:20px;font-weight:700}.star .gs{font-family:Lora,serif;font-size:26px;font-weight:700}
 .star .why{grid-column:2/4;font-size:14.5px;font-weight:600}
@@ -433,10 +435,21 @@ def star_note(s):
     return ", ".join(bits)
 
 
+def star_more(s):
+    if s["goalie"]:
+        return f'{s["sa"] - s["saves"]} goals allowed · {s["saves"] / max(s["sa"], 1):.3f} save percentage'
+    pos = {"C": "Center", "L": "Left wing", "R": "Right wing", "D": "Defense"}.get(s.get("pos", ""), "")
+    bits = [pos, f'{s["toi"]} TOI', (f'{s["pm"]:+d} on ice' if s['pm'] else 'even on ice'), f'{s["hits"]} hit{"s" if s["hits"] != 1 else ""}',
+            f'{s["blk"]} block{"s" if s["blk"] != 1 else ""}']
+    if s.get("tk"): bits.append(f'{s["tk"]} takeaway{"s" if s["tk"] != 1 else ""}')
+    if s.get("goal_times"): bits.append("goal" + ("s" if len(s["goal_times"]) > 1 else "") + " " + " & ".join(clock(m) for m in s["goal_times"]))
+    return " · ".join(b for b in bits if b)
+
+
 def page():
     top3 = F["stars"][:3]
-    stars_html = "".join(f'<div class="star"><span class="n">{STAR.format(c=build.team_ink(F["ab"][s["team"]]))}</span><span class="cn" style="color:{build.team_ink(F["ab"][s["team"]])}">{s["name"]}</span>'
-                         f'<span class="gs">{s["gs"]:.2f}</span><span class="why">{star_note(s)}</span></div>' for i, s in enumerate(top3))
+    stars_html = "".join(f'<div class="star"><span class="n">{STAR.format(c=build.team_ink(F["ab"][s["team"]]), n=i + 1)}</span><span class="cn" style="color:{build.team_ink(F["ab"][s["team"]])}">{s["name"]}</span>'
+                         f'<span class="gs">{s["gs"]:.2f}</span><span class="why">{star_note(s)}</span><span class="more">{star_more(s)}</span></div>' for i, s in enumerate(top3))
     def per(sh):
         b = [0.0] * 4
         for t, *_, x in sh: b[min(3, int(t // 20))] += x
@@ -458,7 +471,7 @@ def page():
   <div class="mast">{brand.brand_html(40, "hockey", tagline=True, word=24)}<div class="dateline">{DATELINE}</div>{brand.handles_html()}</div>
   <header class="top">
     <div><div class="kicker">THE SCORE VS. THE SHOTS <span class="mock">DRAFT · FP-xG v1</span></div>
-      <h1><span style="color:{W[1]}">{W[0]} {W[2]}</span><span class="v">,</span> <span style="color:{L[1]}">{L[0]} {L[2]}</span>{f'<span class="ot"><i>FINAL</i><b>{FINAL_TAG}</b></span>' if FINAL_TAG else ''}</h1>
+      <h1><span style="color:{W[1]}">{W[0]} {W[2]}</span><span class="v">,</span> <span style="color:{L[1]}">{L[0]} {L[2]}</span>{f' <span style="color:{L[1]}">({FINAL_TAG})</span>' if FINAL_TAG else ''}</h1>
       <div class="recs"><span style="color:{AC}">{AP} <b>{record(A)}</b> <em>· {points(A)} pts</em></span><span style="color:{HC}">{HP} <b>{record(H)}</b> <em>· {points(H)} pts</em></span></div>
       <div class="sub">{F["H"]["placeName"]["default"]} · {START_ET}</div></div>
     <table class="ls"><tr><th></th><th>1</th><th>2</th><th>3</th>{"<th>OT</th>" if F["ot"] else ""}<th>F</th><th>SOG</th><th>FO%</th><th>xG<small>ALL</small></th><th>xG<small>5v5</small></th></tr>
@@ -479,9 +492,9 @@ def page():
     </div>
   </div>
   <div class="row">
-    <div style="flex:0 0 520px">
+    <div style="flex:0 0 520px;display:flex;flex-direction:column">
       <div class="panel"><div class="ph"><h2>TILTING THE ICE</h2><em>Cumulative xG · dashed = 5v5 · shaded = power plays</em></div>{xg_svg()}{ssplit}</div>
-      <div class="panel" style="margin-top:14px"><div class="ph"><h2>FINE PRINT THREE STARS</h2></div>{stars_html}</div>
+      <div class="panel stars" style="margin-top:14px"><div class="ph"><h2>FINE PRINT THREE STARS</h2><em>By Game Score</em></div>{stars_html}</div>
     </div>
     <div style="flex:1">
       <div class="panel"><div class="ph"><h2>WHERE THEY CAME FROM</h2><em>Heat = xG · each zone: total xG, shots, xG per shot</em></div>

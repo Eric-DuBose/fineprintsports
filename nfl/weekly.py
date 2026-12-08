@@ -47,6 +47,49 @@ def _lum(rgb):
     r, g, b = map(f, rgb); return .2126 * r + .7152 * g + .0722 * b
 def _con(a, b): la, lb = sorted([_lum(_hx(a)), _lum(_hx(b))], reverse=True); return (la + .05) / (lb + .05)
 def _hued(c): r, g, b = _hx(c); return max(r, g, b) - min(r, g, b) >= .08
+def _lab(c):
+    r, g, b = [(v / 12.92 if v <= .04045 else ((v + .055) / 1.055) ** 2.4) for v in _hx(c)]
+    x, y, z = (.4124 * r + .3576 * g + .1805 * b) / .95047, .2126 * r + .7152 * g + .0722 * b, (.0193 * r + .1192 * g + .9505 * b) / 1.08883
+    f = lambda t: t ** (1 / 3) if t > .008856 else 7.787 * t + 16 / 116
+    return (116 * f(y) - 16, 500 * (f(x) - f(y)), 200 * (f(y) - f(z)))
+def delta_e(a, b): return math.dist(_lab(a), _lab(b))
+
+
+def ink_hex(c):
+    if not _hued(c):
+        return INK
+    r, g, b = _hx(c); h, l, s = colorsys.rgb_to_hls(r, g, b)
+    if _lum((r, g, b)) < .012 and s > .15: l = max(l, .26)
+    hexc = lambda: "#%02x%02x%02x" % tuple(int(v * 255) for v in colorsys.hls_to_rgb(h, l, s))
+    while _con(hexc(), PAPER) < 4.5 and l > .05: l -= .02
+    return hexc()
+
+
+def pair_colors(a, h, min_de=32):
+    """Display colors for the two teams in one game. When their usual colors look alike (Chiefs and Bengals, Falcons and
+    Browns), switch the team that needs the smaller change to one of its secondary colors so the two can be told apart."""
+    def opts(t):
+        o = [ink(t)]
+        for k in ("color2", "color3", "color4"):
+            c = TC[k].get(t)
+            if isinstance(c, str) and c.startswith("#"):
+                v = ink_hex(c)
+                if v not in o: o.append(v)
+        if INK not in o: o.append(INK)
+        return o
+    A, H = opts(a), opts(h)
+    if delta_e(A[0], H[0]) >= min_de:
+        return A[0], H[0]
+    best = None
+    for i, ca in enumerate(A):
+        for j, ch in enumerate(H):
+            de = delta_e(ca, ch)
+            if de >= min_de:
+                key = ((i > 0) + (j > 0), i + j, -de)
+                if best is None or key < best[0]: best = (key, ca, ch)
+    return (best[1], best[2]) if best else (A[0], H[-1] if delta_e(A[0], H[-1]) > delta_e(A[0], H[0]) else H[0])
+
+
 def ink(t):
     c = TC.color.get(t, INK)
     if not _hued(c) and _hued(TC.color2.get(t, INK)):
@@ -218,8 +261,9 @@ CSS = """
 .top{padding-bottom:12px;margin-bottom:6px;align-items:flex-end}
 h1{font-size:62px;margin-top:0}
 .meta .thr{font:800 17px Inter;color:var(--ink);letter-spacing:.02em}
+.mid{position:absolute;left:0;right:0;bottom:12px;text-align:center;font:700 42px Lora,serif;color:var(--ink);pointer-events:none}
 b.tn{font-family:Lora;font-weight:700}
-footer{font-size:12px;color:#3B342C;margin-top:auto;padding-top:10px;line-height:1.6;display:flex;justify-content:space-between;gap:20px;align-items:flex-end}
+footer{font-size:12px;color:#3B342C;margin-top:auto;padding-top:10px;border-top:2px solid var(--ink);line-height:1.6;display:flex;justify-content:space-between;gap:20px;align-items:flex-end}
 .sb{display:inline-block;min-width:22px;padding:1px 0;font:800 12px Inter;border:1.5px solid var(--ink);color:var(--ink);text-align:center}
 .sb.wc{border-color:#A87A12;color:#7A5A0E;background:#D4A02A26}
 .sb.out{border-color:transparent;color:#8A8074;font-weight:700}
@@ -233,23 +277,24 @@ ST_CSS = """
 .dh .eyebrow{font:800 10.5px Inter;letter-spacing:.1em;color:#3B342C;text-transform:uppercase}
 table{width:100%;border-collapse:collapse}
 th{font-size:9.5px;color:#3B342C;padding:3px 1px;letter-spacing:.04em;border-bottom:1px solid #1A161240}
-td{height:33px;font-size:14px;padding:0 2px;color:#1A1612;border-bottom:1px solid #1A16121F;text-align:center}
+td{height:35px;font-size:14px;padding:0 2px;color:#1A1612;border-bottom:1px solid #1A16121F;text-align:center}
 td.tm{text-align:left;padding-left:4px} td.tm b.tn{font-size:17px}
 tr.lead td.tm b.tn{font-style:italic}
 td.sd{width:30px}
 td.rec{font-weight:700;font-size:15px}
-td.pct{font-weight:800;color:var(--ice);background:#1F3A5F14} th.pct{background:#1F3A5F14;color:var(--ice)}
+td.pct{font-weight:800;color:var(--ink)}
 td.num{color:#3B342C}
 td.dif{font-weight:700} td.dif.pos{color:#1E7A4C} td.dif.neg{color:#B4361B}
 td.stk{font-weight:800;font-size:13px} td.stk.w{color:#1E7A4C} td.stk.l{color:#B4361B}
 th.fp{color:var(--gold)} td.prj{font-weight:800;color:var(--gold);font-size:15px}
 td.po{font-weight:700;color:#3B342C;font-size:13px}
 tr.out td{background-color:#1A16120D}
-.odds{margin-top:12px;border-top:4px solid var(--ink)}
+.odds{margin-top:12px;border-top:4px solid var(--ink);flex:1;display:flex;flex-direction:column}
+.ocols{flex:1}.ocols>div{display:flex}.ocols table{height:100%}
 .odds .oh{display:flex;justify-content:space-between;align-items:baseline;padding:7px 2px 4px}
 .odds .oh .big{font-size:24px} .odds .oh span{font:italic 400 13px Lora;color:#3B342C}
 .ocols{display:grid;grid-template-columns:1fr 1fr;gap:0 26px}
-.ocols table td{height:27px;font-size:13.5px}
+.ocols table td{font-size:14.5px}
 .ocols td.tm b.tn{font-size:15.5px}
 .ocols th.l{text-align:left;padding-left:4px}
 .dot{position:relative;height:14px;width:150px;margin:0 auto;border-bottom:1px solid #1A161240}
@@ -260,21 +305,19 @@ tr.out td{background-color:#1A16120D}
 """
 
 SC_CSS = """
-.hdr{display:grid;grid-template-columns:58px 1fr 140px 138px 112px 170px;gap:12px;padding:4px 2px;font:800 10px Inter;letter-spacing:.12em;color:#6E655A;border-bottom:1px solid var(--ink)}
+.top{align-items:flex-end}
+.callout{text-align:right;font:700 62px Lora,serif;line-height:.98;color:var(--ink);letter-spacing:-.01em}
+.hdr{display:grid;grid-template-columns:58px 1fr 140px 125px 138px 180px;gap:12px;padding:4px 2px;font:800 10px Inter;letter-spacing:.12em;color:#6E655A;border-bottom:1px solid var(--ink)}
 .hdr div:nth-child(n+3){text-align:center}
 .day{font:800 12.5px Inter;letter-spacing:.16em;color:var(--gold);margin:8px 0 0;padding-bottom:3px;border-bottom:2px solid var(--ink)}
 .rows{flex:1;display:flex;flex-direction:column}
-.g{flex:1 1 0;max-height:92px;display:grid;grid-template-columns:58px 1fr 140px 138px 112px 170px;align-items:center;gap:12px;padding:3px 2px;border-bottom:1px solid #1A16121F}
-.g.hi{background:linear-gradient(90deg,#B4361B0A,transparent 60%)}
-.g.gotw{border:2px solid var(--ink);border-left:6px solid var(--gold);padding:4px 8px;margin:3px 0;background:linear-gradient(90deg,#B4361B14,transparent 75%)}
+.g{flex:1 1 0;max-height:92px;display:grid;grid-template-columns:58px 1fr 140px 125px 138px 180px;align-items:center;gap:12px;padding:3px 2px;border-bottom:1px solid #1A16121F}
 .time{font:700 17px Lora;color:var(--ink)} .time small{font:600 10px Inter;color:#6E655A;margin-left:2px}
 .mu{font:500 14px Inter;color:#3B342C;line-height:1.25}
-.mu .t{white-space:nowrap} .mu b.tn{font-size:20px} .g.gotw .mu b.tn{font-size:22px;font-style:italic}
+.mu .t{white-space:nowrap} .mu b.tn{font-size:20px}
 .mu .rc{font:800 14px Inter;color:var(--ink);margin-left:2px}
 .mu .at{font:italic 400 16px Lora;color:#6E655A;margin:0 5px}
 .mu .sb{margin-right:5px;transform:translateY(-2px)}
-.tag{display:inline-block;font:800 10px Inter;letter-spacing:.14em;color:#fff;background:var(--gold);padding:2px 7px;margin-right:7px}
-.tag.lv{background:#1A1612}
 .flag{font:700 12px Inter;color:var(--gold);margin-top:2px;white-space:nowrap}
 .flag:before{content:"\\2691\\00a0"}
 .pr{display:flex;align-items:center;justify-content:center;gap:7px;font:800 14px Inter}
@@ -285,29 +328,21 @@ SC_CSS = """
 .stats>div+div{border-left:1px solid #1A161240}
 .stats .n{font:700 38px Lora;color:var(--gold);line-height:1}
 .stats .t{font:500 13.5px Inter;color:#3B342C;line-height:1.3} .stats .t b{color:var(--ink)}
-.callout{text-align:right}
-.callout .k{font:800 11px Inter;letter-spacing:.18em;color:var(--gold)}
-.callout .v{font:700 24px Lora;color:var(--ink);line-height:1.15}
-.callout .s{font:500 13px Inter;color:#3B342C}
 """
 
 ST2_CSS = """
-.sec{font:800 12.5px Inter;letter-spacing:.16em;color:var(--gold);margin:14px 0 4px;padding-bottom:3px;border-bottom:2px solid var(--ink)}
-.cl{display:grid;grid-template-columns:1fr 1fr;gap:6px 26px;margin:6px 0 2px}
-.cl div{font:500 15px Inter;color:#3B342C;padding:5px 0;border-bottom:1px solid #1A16121F}
-.cl .none{grid-column:1/3;font:italic 400 15px Lora}
-.cl b.tn{font-size:17px}
-.sw{display:grid;grid-template-columns:1fr 1fr;gap:0 26px}
-.sr{display:grid;grid-template-columns:150px 1fr 56px;align-items:center;gap:8px;padding:10px 2px;border-bottom:1px solid #1A16121F}
-.sr .who{line-height:1.15} .sr .who b.tn{font-size:16.5px} .sr .who small{display:block;font:500 11px Inter;color:#6E655A}
-.db{position:relative;height:20px;margin:0 6px}
-.db .ln{position:absolute;top:9px;height:2px;background:#1A161255}
-.db .tk{position:absolute;top:2px;height:16px;width:2px;background:#1A1612}
-.db i{position:absolute;top:4px;width:12px;height:12px;border-radius:50%;margin-left:-6px}
-.db .lo{background:#B4361B} .db .hi{background:#1E7A4C}
-.sr .sv{font:800 15px Inter;text-align:right;color:var(--ink)}
-.lg{font:500 12.5px Inter;color:#3B342C;margin-top:8px}
-.lg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin:0 4px 0 12px;vertical-align:-1px}
+.confh{font:800 13px Inter;letter-spacing:.16em;color:#fff;background:#1A1612;padding:5px 10px;margin:12px 0 4px}
+.sec{font:800 12.5px Inter;letter-spacing:.16em;color:var(--gold);margin:12px 0 2px;padding-bottom:3px;border-bottom:2px solid var(--ink)}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:0 30px}
+.blk{margin:8px 0 6px;break-inside:avoid}
+.bh{font:italic 700 17px Lora;color:var(--ink);margin-bottom:3px} .bh b.tn{font-size:19px;font-style:normal}
+.ln{font:500 14.5px Inter;color:#1A1612;padding:3px 0 3px 12px;border-left:3px solid #1A161230;margin:2px 0}
+.ln .or{display:inline-block;width:30px;font:800 11px Inter;color:#6E655A}
+.ln b{font-weight:800}
+.none{font:italic 400 15px Lora;color:#3B342C;padding:4px 0}
+.sit{font:500 14.5px Inter;color:#1A1612;margin:2px 0 0 12px;line-height:1.4}
+.sit b{font-weight:800} .sit .up{color:#1E7A4C;font-weight:800} .sit .dn{color:#B4361B;font-weight:800}
+.elim{font:500 14.5px Inter;color:#1A1612;line-height:1.5}
 """
 
 N_SIM = 10000
@@ -363,12 +398,12 @@ def standings(games_csv, date, out):
         rows = sorted((rec[t] for t in DIVS[d]), key=lambda R: R["divrank"])
         lead = rows[0]
         return (f'<div class="dh"><div class="big">{d}</div>'
-                f'<div class="eyebrow">{html.escape(NICK[lead["team"]])} lead · {wl(lead)}</div></div><table><thead><tr><th></th><th style="text-align:left;padding-left:4px">Team</th>'
-                f'<th>W-L</th><th class="pct">PCT</th><th>DIV</th><th>PF</th><th>PA</th><th>DIFF</th><th>STRK</th>'
+                f'</div><table><thead><tr><th></th><th style="text-align:left;padding-left:4px">Team</th>'
+                f'<th>W-L</th><th>PCT</th><th>DIV</th><th>PF</th><th>PA</th><th>DIFF</th><th>STRK</th>'
                 f'<th class="fp">PROJ</th><th class="fp">PLAYOFFS</th></tr></thead><tbody>{"".join(row(R, i == 0) for i, R in enumerate(rows))}</tbody></table>')
 
     def odds(c):
-        ts = sorted([t for t in TM if CONF_OF[t] == c], key=lambda t: -TM[t]["sb"])[:10]
+        ts = sorted([t for t in TM if CONF_OF[t] == c], key=lambda t: -TM[t]["sb"])[:9]
         mx = max(TM[t]["sb"] for t in ts) or 1
         rows = "".join(
             f'<tr><td class="tm">{nm(t)}</td><td class="num">{pc(TM[t]["playoffs"])}</td><td class="num">{pc(TM[t]["division"])}</td>'
@@ -380,8 +415,8 @@ def standings(games_csv, date, out):
 
     pub = dt.date.fromisoformat(date)
     body = f"""<div class="card theme-pressbox">{mast(pub)}
-      <header class="top"><h1>NFL Standings</h1>
-        <div class="meta"><div class="thr">Through Week {wk}</div></div></header>
+      <header class="top" style="position:relative"><h1>NFL Standings</h1>
+        <div class="mid">Through Week {wk}</div></header>
       <div class="cols">{''.join(f'<div><div class="conf">{c}</div>' + ''.join(div(d) for d in DIVS if d.startswith(c)) + '</div>' for c in ("AFC", "NFC"))}</div>
       <div class="odds"><div class="oh"><div class="big">Who wins it all</div>
         <span>Odds from {N_SIM:,} simulations of the rest of the season and the playoffs</span></div>
@@ -419,6 +454,9 @@ def donut(pa, ca, ch, size=46):
             f'<circle cx="{size / 2}" cy="{size / 2}" r="{rr + 5}" fill="none" stroke="#F4EFE6" stroke-width="2" stroke-dasharray="1.5 {c + 30:.1f}"/></svg>')
 
 
+SIM_NOW = None
+
+
 def team_flags(tm, sw, now):
     """Plain-text flags for one team from the simulation. Thresholds on simulated odds, never called a clinch (it is not a proof)."""
     nk = NICK[tm]; out = []
@@ -431,24 +469,22 @@ def team_flags(tm, sw, now):
 
 
 def flags_for(gm, rec):
-    """The most important thing riding on this game, from the simulation."""
+    """The most important thing riding on this game. Always states both directions: odds now, with a win, with a loss."""
     out = []
     for tm, sw in gm["swing"].items():
         out += team_flags(tm, sw, SIM_NOW[tm])
     if not out:
         best = max(gm["swing"].items(), key=lambda kv: abs(kv[1]["playoffs"][0] - kv[1]["playoffs"][1]))
-        d = abs(best[1]["playoffs"][0] - best[1]["playoffs"][1]) * 100
-        if d >= 15:
-            out.append((2, f"Playoff line: {NICK[best[0]]} playoff odds swing {d:.0f} points"))
+        w, l = best[1]["playoffs"]
+        if abs(w - l) >= .15:
+            out.append((2, f"{NICK[best[0]]} playoff odds: {SIM_NOW[best[0]]['playoffs'] * 100:.0f}% now, {w * 100:.0f}% with a win, {l * 100:.0f}% with a loss"))
         else:
             bd = max(gm["swing"].items(), key=lambda kv: abs(kv[1]["division"][0] - kv[1]["division"][1]))
-            d = abs(bd[1]["division"][0] - bd[1]["division"][1]) * 100
-            if d >= 15: out.append((3, f"Division race: {NICK[bd[0]]} title odds swing {d:.0f} points"))
+            w, l = bd[1]["division"]
+            if abs(w - l) >= .15:
+                out.append((3, f"{NICK[bd[0]]} division odds: {SIM_NOW[bd[0]]['division'] * 100:.0f}% now, {w * 100:.0f}% with a win, {l * 100:.0f}% with a loss"))
     out.sort()
     return out[0][1] if out else ""
-
-
-SIM_NOW = None
 
 
 def leverage(gm):
@@ -471,11 +507,11 @@ def schedule(games_csv, date, out):
     SG = {x["game_id"]: x for x in R_["games"] if x["week"] == wk}
     lev = {gid: leverage(x) for gid, x in SG.items()}
     ranked = sorted(lev, key=lambda k: -lev[k])
-    best_id, hi_ids = ranked[0], set(ranked[1:4])
+    best_id = ranked[0]
 
-    def side(t):
+    def side(t, col):
         R = rec[t]
-        return f'<span class="t">{badge(R)}{nm(t)} <span class="rc">({wl(R)})</span></span>'
+        return f'<span class="t">{badge(R)}<b class="tn" style="color:{col}">{html.escape(NICK[t])}</b> <span class="rc">({wl(R)})</span></span>'
 
     rows, cur = [], None
     for x in wkg.itertuples():
@@ -492,26 +528,23 @@ def schedule(games_csv, date, out):
         modeled = "pick'em" if by < .5 else f"{NICK[fav]} by {round(by * 2) / 2:g}"
         mk = "–"
         if pd.notna(x.spread_line):
-            s = float(x.spread_line)
-            mk = "pick'em" if s == 0 else f"{NICK[x.home_team if s > 0 else x.away_team]} by {abs(s):g}"
+            s_ = float(x.spread_line)
+            mk = "pick'em" if s_ == 0 else f"{NICK[x.home_team if s_ > 0 else x.away_team]} by {abs(s_):g}"
         w_, l_ = gm["score"]
         wn, ln_ = fav, (gm["away"] if fav == gm["home"] else gm["home"])
-        ca, ch = ink(x.away_team), ink(x.home_team)
-        gid = x.game_id
-        tag = ('<span class="tag">GAME OF THE WEEK</span>' if gid == best_id else '<span class="tag lv">HIGH LEVERAGE</span>' if gid in hi_ids else "")
+        ca, ch = pair_colors(x.away_team, x.home_team)
         flag = flags_for(gm, rec)
-        cls = " gotw" if gid == best_id else " hi" if gid in hi_ids else ""
         rows.append(
-            f'<div class="g{cls}"><div class="time">{t12}<small>{"PM" if hh >= 12 else "AM"}</small></div>'
-            f'<div class="mu">{tag}<div>{side(x.away_team)}<span class="at">{"vs" if neutral else "at"}</span>{side(x.home_team)}</div>'
+            f'<div class="g"><div class="time">{t12}<small>{"PM" if hh >= 12 else "AM"}</small></div>'
+            f'<div class="mu"><div>{side(x.away_team, ca)}<span class="at">{"vs" if neutral else "at"}</span>{side(x.home_team, ch)}</div>'
             f'{f"<div class=flag>{html.escape(flag)}</div>" if flag else ""}</div>'
             f'<div class="pr"><span style="color:{ca}">{(1 - p) * 100:.0f}%</span>{donut(p, ca, ch)}<span style="color:{ch}">{p * 100:.0f}%</span></div>'
-            f'<div class="pk"><b>{modeled}</b></div><div class="pk">{mk}</div>'
+            f'<div class="pk">{mk}</div><div class="pk"><b>{modeled}</b></div>'
             f'<div class="pk sc">{NICK[wn]} {w_}, {NICK[ln_]} {l_}</div></div>')
     n = len(wkg)
-    divg = sum(DIV_OF[x.home_team] == DIV_OF[x.away_team] for x in wkg.itertuples())
     close = sum(1 for x in SG.values() if abs(x["margin_med"]) < 3)
     bubble = sum(1 for x in wkg.itertuples() if any(.1 < SIM_NOW[t]["playoffs"] < .9 for t in (x.away_team, x.home_team)))
+    divg = sum(DIV_OF[x.home_team] == DIV_OF[x.away_team] for x in wkg.itertuples())
     first = wkg.iloc[0]
     stats = (f'<div class="stats"><div><div class="n">{n}</div><div class="t"><b>Games in Week {wk}</b>, kicking off '
              f'{dt.date.fromisoformat(first.gameday):%A}.</div></div>'
@@ -519,84 +552,214 @@ def schedule(games_csv, date, out):
              f'<div><div class="n">{bubble}</div><div class="t"><b>Games with a team on the playoff line</b> (odds between 10% and 90%).</div></div></div>')
     G = SG[best_id]
     gday = dt.date.fromisoformat(g[g.game_id == best_id].gameday.iloc[0])
-    gt = str(g[g.game_id == best_id].gametime.iloc[0]).split(":")
-    gt12 = f"{(int(gt[0]) - 1) % 12 + 1}:{gt[1]}"
-    callout = (f'<div class="callout"><div class="k">GAME OF THE WEEK</div><div class="v">{NICK[G["away"]]} at {NICK[G["home"]]}</div>'
-               f'<div class="s">{gday:%A} {gt12} PM ET · highest-leverage game on the board</div></div>')
+    callout = f'<div class="callout">Game of the Week<br>{NICK[G["away"]]} at {NICK[G["home"]]}</div>'
     pub = d0
     body = f"""<div class="card theme-pressbox">{mast(pub)}
       <header class="top"><h1>NFL Week {wk}</h1>{callout}</header>
       {stats}
-      <div class="hdr"><div>ET</div><div>MATCHUP</div><div>WIN CHANCE</div><div>MODELED</div><div>MARKET</div><div>LIKELY SCORE</div></div>
+      <div class="hdr"><div>ET</div><div>MATCHUP</div><div>WIN CHANCE</div><div>MARKET LINE</div><div>FINE PRINT LINE</div><div>SCORE PREDICTION</div></div>
       <div class="rows">{''.join(rows)}</div>
-      <footer><div><b>Modeled</b> median margin from our {N_SIM:,}-game simulation of each matchup · <b>Likely score</b> the most common final score in those simulations ·
-          <b>Market</b> point spread from the nflverse schedule file · <b>High leverage</b> = biggest swing in both teams' playoff, division and title odds.<br>
-          Badge = conference seed today (1-4 division leaders, 5-7 wild cards). Flags come from simulated odds, not a proof. All times ET.</div>
+      <footer><div><b>Market line</b> point spread from the nflverse schedule file · <b>Fine Print line</b> median margin from our {N_SIM:,}-game simulation of each matchup ·
+          <b>Score prediction</b> the most common final score in those simulations · <b>Game of the Week</b> the game that moves both teams' playoff, division and title odds the most.<br>
+          Badge = conference seed today (1-4 division leaders, 5-7 wild cards). Odds in flags come from the simulation. All times ET.</div>
         <div style="text-align:right;white-space:nowrap">Data: nflverse</div></footer>
     </div>"""
     shot(body, out, SC_CSS)
     stakes_png = pathlib.Path(out).with_name(pathlib.Path(out).stem + "_stakes.png")
-    stakes(wk, SG, rec, SIM_NOW, stakes_png, pub)
+    stakes(wk, wkg, SG, rec, SIM_NOW, g, stakes_png, pub)
     A, H = G["away"], G["home"]
-    plain = (f"Game of the week: {NICK[A]} ({wl(rec[A])}) at {NICK[H]} ({wl(rec[H])}), {gday:%A}, "
-             f"the highest-leverage game on the board.")
+    plain = (f"Game of the Week: {NICK[A]} ({wl(rec[A])}) at {NICK[H]} ({wl(rec[H])}), {gday:%A}, "
+             f"the game that moves the playoff picture the most.")
     top3 = [SG[k] for k in ranked[:3]]
     facts = {"week": wk, "games": n, "game_of_the_week": [NICK[A], NICK[H], round(lev[best_id])],
-             "other_high_leverage": [[NICK[x["away"]], NICK[x["home"]]] for x in top3[1:]],
+             "next_biggest": [[NICK[x["away"]], NICK[x["home"]]] for x in top3[1:]],
              "games_inside_field_goal": close, "sims": N_SIM}
     tags = f"#FinePrintSports #NFL #{TAG.get(A, NICK[A])} #{TAG.get(H, NICK[H])}"
-    text = "\n\n".join([f"NFL Week {wk}: modeled picks, likely scores and playoff stakes", hook(plain, facts, "NFL weekly preview", 170), tags])
+    text = "\n\n".join([f"NFL Week {wk}: lines, score predictions and playoff scenarios", hook(plain, facts, "NFL weekly preview", 170), tags])
     alt = (f"The Fine Print NFL Week {wk} preview: all {n} games with kickoff time (ET), records and seeds, win chance, "
-           f"our modeled margin, the market spread and the most likely final score from {N_SIM:,} simulations. "
-           f"Game of the week: {NICK[A]} at {NICK[H]}, {gday:%A}.")
-    alt2 = (f"The Fine Print Week {wk} playoff stakes: teams whose playoff odds move most with this week's result, "
-            f"showing odds today, if they win and if they lose, plus near-lock and long-shot scenarios from the simulation.")
+           f"the market line, our line and our score prediction from {N_SIM:,} simulations. "
+           f"Game of the Week: {NICK[A]} at {NICK[H]}, {gday:%A}.")
+    alt2 = (f"The Fine Print Week {wk} playoff scenarios: which teams can clinch a playoff spot or be eliminated with this week's results, "
+            f"and how a win or loss changes the playoff odds of the teams in the biggest games.")
     return {"text": text, "alt": alt[:1000], "png2": stakes_png.name, "alt2": alt2[:1000], "facts": facts}
 
 
-def stakes(wk, SG, rec, TMS, out, pub):
-    flags = []
+# ---------------------------------------------------------------- clinch / elimination scenarios (exact, conservative)
+def scenario_state(g):
+    done = g[g.done]; left = g[~g.done]
+    wins = {t: 0.0 for t in DIV_OF}; rem = {t: 0 for t in DIV_OF}
+    for x in done.itertuples():
+        if x.home_score > x.away_score: wins[x.home_team] += 1
+        elif x.home_score < x.away_score: wins[x.away_team] += 1
+        else: wins[x.home_team] += .5; wins[x.away_team] += .5
+    for x in left.itertuples():
+        rem[x.home_team] += 1; rem[x.away_team] += 1
+    return wins, rem
+
+
+def _units(t, forced, wk_games, wins, rem):
+    """(guaranteed final win units, best possible final win units) for team t given forced results of this week's games.
+    forced[gid] = (team, kind): kind 'win' (+1 at least), 'wintie' (+0.5 at least), 'losstie' (at most +0.5, not a win)."""
+    lo = wins[t]; hi = wins[t] + rem[t]
+    for gid, (home, away) in wk_games.items():
+        if t not in (home, away): continue
+        f = forced.get(gid)
+        if not f: continue
+        ft, kind = f
+        mine = ft == t
+        if kind == "win":                       # ft wins outright
+            if mine: lo += 1
+            else: hi -= 1                       # opponent lost: gets nothing
+        elif kind == "wintie":                  # ft wins or ties
+            if mine: lo += .5
+            else: hi -= 0.5                     # opponent at most ties... opponent gets at most 0.5
+        elif kind == "losstie":                 # ft loses or ties (not a win)
+            if mine: hi -= .5
+            else: lo += .5
+    return lo, hi
+
+
+def can_clinch(T, conf, forced, wk_games, wins, rem):
+    lo_T, _ = _units(T, forced, wk_games, wins, rem)
+    c = sum(1 for X in conf if X != T and _units(X, forced, wk_games, wins, rem)[1] >= lo_T)
+    return c <= 2
+
+
+def is_eliminated(T, conf, forced, wk_games, wins, rem):
+    _, hi_T = _units(T, forced, wk_games, wins, rem)
+    c = sum(1 for X in conf if X != T and _units(X, forced, wk_games, wins, rem)[0] > hi_T)
+    return c >= 7
+
+
+def find_scenarios(T, game, mode, wk_games, wins, rem, max_len=4, cap=6):
+    """Minimal sets of this week's results that guarantee T clinches a playoff spot (mode 'clinch', T wins) or is eliminated
+    (mode 'elim', T loses/ties). Returns a list of lists of (team, kind); [] means no such set exists (or it is unconditional if None)."""
+    gid, (home, away) = game
+    conf = [t for t in DIV_OF if CONF_OF[t] == CONF_OF[T]]
+    test = can_clinch if mode == "clinch" else is_eliminated
+    base = {gid: (T, "win")} if mode == "clinch" else {gid: (home if T == away else away, "wintie")}
+    # NB: for elimination "T loses or ties" is encoded as the opponent winning or tying
+    if mode == "clinch":
+        pass
+    if test(T, conf, base, wk_games, wins, rem):
+        return [[]]
+    cands = []
+    for g2, (h2, a2) in wk_games.items():
+        if g2 == gid: continue
+        for X, O in ((h2, a2), (a2, h2)):
+            if CONF_OF[X] != CONF_OF[T] and CONF_OF[O] != CONF_OF[T]: continue
+            if CONF_OF[X] == CONF_OF[T] and X != T:
+                kind = "losstie" if mode == "clinch" else "wintie"   # clinch: rivals fail to win; elim: rivals win/tie
+                cands.append((g2, X, kind))
+    found = []
+    import itertools
+    for k in range(1, max_len + 1):
+        for combo in itertools.combinations(cands, k):
+            games_used = [c[0] for c in combo]
+            if len(set(games_used)) < k: continue
+            fs = dict(base)
+            for g2, X, kind in combo: fs[g2] = (X, kind)
+            sset = {(g2, X, kind) for g2, X, kind in combo}
+            if any(f <= sset for f in found): continue
+            if test(T, conf, fs, wk_games, wins, rem):
+                found.append(sset)
+                if len(found) >= cap: return [[(X, kind) for g2, X, kind in sorted(f)] for f in found]
+    return [[(X, kind) for g2, X, kind in sorted(f)] for f in found]
+
+
+def scenarios(g, wkg):
+    """Per team: clinch and elimination scenario lists for this week, plus teams already eliminated or clinched."""
+    wins, rem = scenario_state(g)
+    wk_games = {x.game_id: (x.home_team, x.away_team) for x in wkg.itertuples()}
+    out = {"clinch": {}, "elim": {}, "already_out": [], "already_in": []}
+    for T in sorted(DIV_OF):
+        conf = [t for t in DIV_OF if CONF_OF[t] == CONF_OF[T]]
+        if is_eliminated(T, conf, {}, wk_games, wins, rem):
+            out["already_out"].append(T); continue
+        if can_clinch(T, conf, {}, wk_games, wins, rem):
+            out["already_in"].append(T); continue
+        game = next(((gid, hv) for gid, hv in wk_games.items() if T in hv), None)
+        if not game: continue
+        c = find_scenarios(T, game, "clinch", wk_games, wins, rem)
+        if c: out["clinch"][T] = (game, c)
+        e = find_scenarios(T, game, "elim", wk_games, wins, rem)
+        if e: out["elim"][T] = (game, e)
+    return out
+
+
+def _fmt_leg(T, game, kind, is_main):
+    opp = game[1][0] if T == game[1][1] else game[1][1]
+    return f'{NICK[T]} win'
+
+
+def stakes(wk, wkg, SG, rec, TMS, g, out, pub):
+    sc = scenarios(g, wkg)
+    wk_games = {x.game_id: (x.home_team, x.away_team) for x in wkg.itertuples()}
+
+    def tn(t): return f'<b class="tn" style="color:{ink(t)}">{NICK[t]}</b>'
+    kind_txt = {"win": "win", "wintie": "win/tie", "losstie": "loss/tie"}
+
+    def legs(T, game, mode, combo):
+        gid, (h, a) = game
+        opp = a if T == h else h
+        main = f"{tn(T)} win" if mode == "clinch" else f"{tn(T)} loss/tie"
+        others = " + ".join(f"{tn(X)} {kind_txt[k]}" for X, k in combo)
+        return main + (" + " + others if others else "")
+
+    def block(T, mode, rows):
+        game, scs = rows
+        head = (f"{tn(T)} ({wl(rec[T])}) clinches a playoff berth with:" if mode == "clinch"
+                else f"{tn(T)} ({wl(rec[T])}) is eliminated from playoff contention with:")
+        lines = "".join(f'<div class="ln"><span class="or">{"" if i == 0 else "OR"}</span><b>{i + 1})</b> {legs(T, game, mode, sc_)}</div>'
+                        for i, sc_ in enumerate(scs))
+        return f'<div class="blk"><div class="bh">{head}</div>{lines}</div>'
+
+    def section(title, mode):
+        d = sc[mode]
+        html_ = f'<div class="sec">{title}</div>'
+        for c in ("NFC", "AFC"):
+            ts = [t for t in d if CONF_OF[t] == c]
+            html_ += f'<div class="confh">{c}</div>'
+            html_ += ("".join(block(t, mode, d[t]) for t in ts) if ts else
+                      f'<div class="none">There are no {"clinching" if mode == "clinch" else "elimination"} scenarios in the {c} in Week {wk}.</div>')
+        return html_
+
+    out_txt = lambda ts: ", ".join(f'<b class="tn" style="color:{ink(t)}">{NICK[t]}</b>' for t in ts) or "none"
+    ao = {c: [t for t in sc["already_out"] if CONF_OF[t] == c] for c in ("NFC", "AFC")}
+    ai = {c: [t for t in sc["already_in"] if CONF_OF[t] == c] for c in ("NFC", "AFC")}
+    status = (f'<div class="sec">ALREADY DECIDED ENTERING WEEK {wk}</div><div class="elim">'
+              f'<b>Clinched a playoff spot:</b> NFC {out_txt(ai["NFC"])} · AFC {out_txt(ai["AFC"])}<br>'
+              f'<b>Eliminated:</b> NFC {out_txt(ao["NFC"])} · AFC {out_txt(ao["AFC"])}</div>')
+
+    # simulation situations for the biggest-swing teams
+    items = []
     for gm in SG.values():
         for tm, sw in gm["swing"].items():
-            for pr_, txt in team_flags(tm, sw, TMS[tm]):
-                nk = NICK[tm]
-                flags.append((pr_, txt.replace(nk + ":", f'<b class="tn" style="color:{ink(tm)}">{nk}</b>:', 1)))
-    flags.sort(key=lambda f: f[0])
-    cl = "".join(f"<div>{f[1]}</div>" for f in flags) or \
-        '<div class="none">No game this week moves a team to a near-lock or a long shot in our simulations.</div>'
-    def build(metric, now_key, n):
-        items = []
-        for gm in SG.values():
-            for tm, sw in gm["swing"].items():
-                w, l = sw[metric]
-                opp = gm["away"] if tm == gm["home"] else gm["home"]
-                items.append((abs(w - l), tm, opp, tm == gm["home"], w, l))
-        items.sort(reverse=True)
-        return items[:n]
-
-    def r(it, now_key):
-        _, tm, opp, home, w, l = it
-        now = TMS[tm][now_key]
-        sx = lambda v: v * 100
-        return (f'<div class="sr"><div class="who"><b class="tn" style="color:{ink(tm)}">{NICK[tm]}</b> <span style="font:700 13px Inter">({wl(rec[tm])})</span>'
-                f'<small>{"vs" if home else "at"} {NICK[opp]}</small></div>'
-                f'<div class="db"><div class="ln" style="left:{sx(min(w, l)):.1f}%;width:{sx(abs(w - l)):.1f}%"></div>'
-                f'<div class="tk" style="left:{sx(now):.1f}%"></div><i class="lo" style="left:{sx(l):.1f}%"></i><i class="hi" style="left:{sx(w):.1f}%"></i></div>'
-                f'<div class="sv">{abs(w - l) * 100:.0f} pts</div></div>')
-
-    def block(metric, now_key, n):
-        its = build(metric, now_key, n); half = (len(its) + 1) // 2
-        return (f'<div class="sw"><div>{"".join(r(i, now_key) for i in its[:half])}</div>'
-                f'<div>{"".join(r(i, now_key) for i in its[half:])}</div></div>')
+            w, l = sw["playoffs"]; dw_, dl_ = sw["division"]
+            items.append((max(abs(w - l), abs(dw_ - dl_)), tm, gm, sw))
+    items.sort(key=lambda it: -it[0])
+    sits = []
+    for _, tm, gm, sw in items[:20]:
+        opp = gm["away"] if tm == gm["home"] else gm["home"]
+        now = TMS[tm]; w, l = sw["playoffs"]; dw_, dl_ = sw["division"]
+        txt = (f'<div class="blk"><div class="bh">{tn(tm)} ({wl(rec[tm])}) {"vs" if tm == gm["home"] else "at"} {NICK[opp]}</div>'
+               f'<div class="sit">Make the playoffs: <b>{now["playoffs"] * 100:.0f}%</b> now · <span class="up">{w * 100:.0f}% with a win</span> · '
+               f'<span class="dn">{l * 100:.0f}% with a loss</span><br>'
+               + (f'Win the division: <b>{now["division"] * 100:.0f}%</b> now · <span class="up">{dw_ * 100:.0f}% with a win</span> · '
+                  f'<span class="dn">{dl_ * 100:.0f}% with a loss</span>' if max(now["division"], dw_, dl_) >= .03 else "")
+               + '</div></div>')
+        sits.append(txt)
+    half = (len(sits) + 1) // 2
+    sit_html = (f'<div class="sec">THE BIGGEST SITUATIONS, FROM {N_SIM:,} SIMULATIONS</div>'
+                f'<div class="cols2"><div>{"".join(sits[:half])}</div><div>{"".join(sits[half:])}</div></div>')
     body = f"""<div class="card theme-pressbox">{mast(pub)}
-      <header class="top"><h1>Week {wk} Playoff Stakes</h1><div class="meta"><div class="thr">Playoff odds swing, win vs loss</div></div></header>
-      <div class="sec">NEAR-LOCKS AND LONG SHOTS</div><div class="cl">{cl}</div>
-      <div class="sec">BIGGEST PLAYOFF-ODDS SWINGS THIS WEEK</div>
-      <div class="lg">Each line runs from the team's playoff odds <i style="background:#B4361B"></i>if it loses to <i style="background:#1E7A4C"></i>if it wins; the black tick is today. Scale 0% to 100%.</div>
-      {block("playoffs", "playoffs", 20)}
-      <div class="sec">DIVISION TITLE SWINGS</div>
-      {block("division", "division", 12)}
-      <footer><div>Odds from {N_SIM:,} simulations of the rest of the season. Near-lock means 99%+ of simulations, long shot under 1%: a strong signal, not a mathematical clinch.</div>
+      <header class="top"><h1>Week {wk} Playoff Scenarios</h1></header>
+      {section(f"CLINCHING SCENARIOS ENTERING WEEK {wk}", "clinch")}
+      {section(f"ELIMINATION SCENARIOS ENTERING WEEK {wk}", "elim")}
+      {status}
+      {sit_html}
+      <footer><div>Clinch and elimination scenarios are exact and conservative: they list results that settle it no matter what happens elsewhere, using record only
+          (ties count half a win), so some real scenarios that depend on tiebreakers are not listed. Percentages come from {N_SIM:,} simulations.</div>
         <div style="text-align:right;white-space:nowrap">Fine Print season simulation<br>Data: nflverse</div></footer>
     </div>"""
     shot(body, out, ST2_CSS)

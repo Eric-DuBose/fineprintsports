@@ -16,8 +16,9 @@ if not cache.exists() or cache.stat().st_mtime < (ROOT / "data/pbp_2026_house.pk
     extra = ["passer_player_id", "rusher_player_id", "receiver_player_id", "interception_player_id", "sack_player_id",
              "half_sack_1_player_id", "half_sack_2_player_id", "solo_tackle_1_player_id", "solo_tackle_2_player_id",
              "assist_tackle_1_player_id", "assist_tackle_2_player_id", "tackle_with_assist_1_player_id", "tackle_with_assist_2_player_id",
-             "pass_defense_1_player_id", "qb_hit", "return_team", "vegas_wpa", "yards_after_catch", "first_down",
-             "third_down_converted", "third_down_failed", "fumble_recovery_1_team", "stadium", "fumbled_1_player_name", "fumbled_1_team"]
+             "pass_defense_1_player_id", "qb_hit", "return_team", "yards_after_catch", "first_down",
+             "third_down_converted", "third_down_failed", "fumble_recovery_1_team", "stadium", "fumbled_1_player_name", "fumbled_1_team",
+             "kicker_player_id", "punter_player_id", "punt_returner_player_id", "kickoff_returner_player_id", "fumbled_1_player_id"]
     f = pd.read_csv(ROOT / "raw/pbp_2026.csv.gz", low_memory=False, usecols=["game_id", "play_id"] + extra)
     h = h.drop(columns=[c for c in extra if c in h.columns]).merge(f, on=["game_id", "play_id"], how="left")
     h.to_pickle(cache)
@@ -87,14 +88,14 @@ P["succ"] = P.epa_h > 0
 P["expl"] = (P.db & (P.yards_gained >= 20)) | (~P.db & (P.yards_gained >= 10))
 P["designed"] = ~P.db
 gp = P[P.game_id == GID]
-g["hwpa"] = g.vegas_home_wpa.fillna(0)
+g["hwpa"] = g.home_wpa_h.fillna(0)
 g["t"] = 3600 - g.game_seconds_remaining
 wp_of = lambda team, hw: hw if team == HOME else 1 - hw
 
 # ---------------------------------------------------------------- season context
 def shape(x):
-    x = x[x.vegas_home_wp.notna()]
-    hw = x.vegas_home_wp.values; hs, as_ = x.home_score.iloc[0], x.away_score.iloc[0]
+    x = x[x.home_wp_h.notna()]
+    hw = x.home_wp_h.values; hs, as_ = x.home_score.iloc[0], x.away_score.iloc[0]
     ww = hw if hs > as_ else 1 - hw
     return pd.Series({"pre": ww[0], "min": ww.min(), "tie": hs == as_})
 done = D.groupby("game_id").filter(lambda x: x.desc.astype(str).str.contains("END GAME").any())
@@ -103,7 +104,7 @@ NG = len(SH)
 rank_of = lambda col: int(SH[col].rank(method="min")[GID])
 pre_w = float(SH.loc[GID, "pre"]); min_w = float(SH.loc[GID, "min"])
 upset_rank = rank_of("pre")
-D["a_wpa"] = D.vegas_home_wpa.abs()
+D["a_wpa"] = D.home_wpa_h.abs()
 season_swings = D[D.a_wpa.notna()].a_wpa.sort_values(ascending=False).values
 
 # season series, records, streaks
@@ -153,7 +154,17 @@ def ptitle(r, short=False):
         return s.upper() if not short else s
     if r.play_type == "run" and ru:
         s = f"{ru} {y}-yd run"; return s.upper() if not short else s
-    if r.punt_attempt == 1: return "PUNT" if not short else "Punt"
+    if r.play_type == "no_play" or (r.penalty == 1 and not isinstance(r.passer_player_name, str) and not isinstance(r.rusher_player_name, str)):
+        s = f"Penalty on {r.penalty_team}: {str(r.penalty_type).lower()}" if isinstance(r.penalty_type, str) else "Penalty"
+        return s.upper() if not short else s
+    if r.kickoff_attempt == 1:
+        kr_ = last(full(getattr(r, "kickoff_returner_player_id", None), ""))
+        s = (f"{kr_} kickoff-return TD" if r.touchdown == 1 and r.td_team == r.posteam else f"{kr_} {int(r.return_yards or 0)}-yd kick return" if kr_ else "Kickoff")
+        return s.upper() if not short else s
+    if r.punt_attempt == 1:
+        pr_ = last(full(getattr(r, "punt_returner_player_id", None), ""))
+        s = f"{pr_} punt-return TD" if r.touchdown == 1 and r.td_team != r.posteam else (f"{pr_} {int(r.return_yards or 0)}-yd punt return" if pr_ and (r.return_yards or 0) >= 15 else "Punt")
+        return s.upper() if not short else s
     return (r.play_type or "PLAY").upper()
 
 # ================================================================ HERO CALLOUTS (candidates, scored)
@@ -189,8 +200,8 @@ OT = g.qtr.max() >= 5
 TMAX = 3600 + (600 if OT else 0)
 X = lambda s: PADL + s / TMAX * cw
 Y = lambda w: PADT + (1 - w) * ch
-ser = [(r.t if r.qtr <= 4 else 3600 + (600 - r.game_seconds_remaining if pd.notna(r.game_seconds_remaining) else 0), r.vegas_home_wp)
-       for r in g.itertuples() if pd.notna(r.vegas_home_wp) and pd.notna(r.game_seconds_remaining)]
+ser = [(r.t if r.qtr <= 4 else 3600 + (600 - r.game_seconds_remaining if pd.notna(r.game_seconds_remaining) else 0), r.home_wp_h)
+       for r in g.itertuples() if pd.notna(r.home_wp_h) and pd.notna(r.game_seconds_remaining)]
 ser.append((TMAX, 1.0 if HS > AS else 0.0))
 line = " ".join(f"{X(s):.1f},{Y(w):.1f}" for s, w in ser)
 area = f"{X(0):.1f},{Y(.5):.1f} " + line + f" {X(TMAX):.1f},{Y(.5):.1f}"
@@ -215,7 +226,7 @@ for r in chosen:
     ben = HOME if r.hwpa > 0 else AWAY
     title = STORY.get("ann", {}).get(str(int(r.play_id)), {}).get("title") or ptitle(r)
     sub = STORY.get("ann", {}).get(str(int(r.play_id)), {}).get("sub") or f"{abs(r.hwpa)*100:.0f}% swing to {ben} · Q{min(int(r.qtr),5) if r.qtr<5 else 'OT'} {r.time}"
-    px, py = X(r.t), Y(r.vegas_home_wp + r.hwpa)
+    px, py = X(r.t), Y(r.home_wp_h + r.hwpa)
     wt = max(len(title) * 7.6, len(sub) * 6.1)
     best = None
     for strict in (True, False):  # first avoid the line itself; then allow crossing it (labels have a paper halo)
@@ -245,54 +256,28 @@ grid.append(f'<text x="{PADL+6}" y="{PADT+14}" class="side" fill="{COL[HOME]}">�
 grid.append(f'<text x="{PADL+6}" y="{PADT+ch-6}" class="side" fill="{COL[AWAY]}">▼ {NICK[AWAY].upper()}</text>')
 
 # ================================================================ TURNING POINT window (winner perspective)
-gw = g[g.vegas_home_wp.notna() & g.play_type.notna()].copy()
-gw["w"] = [wp_of(WIN, v) for v in gw.vegas_home_wp]
+gw = g[g.home_wp_h.notna() & g.play_type.notna()].copy()
+gw["w"] = [wp_of(WIN, v) for v in gw.home_wp_h]
 gw["wa"] = gw.hwpa if WIN == HOME else -gw.hwpa
 gw2 = gw[gw.qtr >= 3]
 close = len(gw2) and (gw2.w.min() < .5)
-if close:  # comeback / tight game: from the winner's last moment below 50% to when it passed 95%
-    below = gw[gw.w < .5]
-    blk_end = below.index[-1]; pos_ = gw.index.get_loc(blk_end); j = pos_
-    while j > 0 and gw.iloc[j - 1].w < .5: j -= 1
-    seg = gw.iloc[j:pos_ + 1]
-    start_i = seg.w.idxmin()
-    if gw2.w.min() < .25: start_i = gw2.w.idxmin()   # real comeback: start from the second-half low point
-    after = gw.loc[start_i:]
-    fin = after[(after.w + after.wa) >= .95]
-    end_i = fin.index[0] if len(fin) else gw.index[-1]
-    win_df = gw.loc[start_i:end_i]
-    keyp = win_df[win_df.wa.abs() >= .03].copy()
-    keyp = keyp.loc[keyp.wa.abs().sort_values(ascending=False).index[:5]].sort_values("t")
 rout = (not close) and pre_w >= .85 and gw.w.min() >= .7
-if close: pass
-elif rout:  # never in doubt: show how the lead was built
-    sc_ = gw[((gw.touchdown == 1) & gw.td_team.notna()) | (gw.field_goal_result == "made") | (gw.safety == 1)].copy()
-    sc_["lead"] = [(r.total_home_score - r.total_away_score) * (1 if WIN == HOME else -1) for r in sc_.itertuples()]
-    sc_ = sc_[[ (r.td_team == WIN) if r.touchdown == 1 else (r.posteam == WIN) for r in sc_.itertuples()]]
-    keyp = sc_.head(5) if len(sc_) else gw.head(1)
-    win_df = gw[gw.t <= keyp.t.max() + 30]
-else:  # comfortable win: each scoring punch / takeaway until the winner was safe (90%+ for good)
-    fin = gw[(gw.w + gw.wa) >= .9]
-    end_i = next((i for i in fin.index if (gw.loc[i:, "w"] >= .85).all()), gw.index[-1])
-    dv_ = gw.loc[end_i, "fixed_drive"]
-    end_i = gw[gw.fixed_drive == dv_].index[-1] if pd.notna(dv_) else end_i
-    win_df = gw.loc[:end_i]
-    pun = win_df[((win_df.touchdown == 1) & (win_df.td_team == WIN)) | ((win_df.field_goal_result == "made") & (win_df.posteam == WIN)) |
-                 ((win_df.posteam == LOSE) & ((win_df.interception == 1) | (win_df.fumble_lost == 1) | ((win_df.down == 4) & win_df.play_type.isin(["pass", "run"]) & (win_df.yards_gained < win_df.ydstogo))))]
-    pun = pun[pun.wa >= .005]
-    keyp = pun.copy() if len(pun) else win_df.loc[win_df.wa.sort_values(ascending=False).index[:4]].copy()
-    if len(keyp) > 5: keyp = keyp.loc[keyp.wa.sort_values(ascending=False).index[:5]].sort_values("t")
-    win_df = win_df[win_df.t >= keyp.t.min() - 60]
-steps = []
-if rout:
-    final_lead = max(abs(HS - AS), 1)
-    for r in keyp.itertuples():
-        lead = int((r.total_home_score - r.total_away_score) * (1 if WIN == HOME else -1))
-        steps.append((f"Q{int(r.qtr)} {r.time.lstrip('0')}", ptitle(r, True), max(min(lead / final_lead, 1), 0), None, f"+{lead}" if lead > 0 else str(lead)))
-else:
-    steps.append((f"Q{int(keyp.iloc[0].qtr)}", STORY.get("start_text", f"{NICK[WIN]} win chance before the run began" if not close else f"{NICK[WIN]} win chance at the low point"), float(keyp.iloc[0].w), None, None))
-    for r in keyp.itertuples():
-        steps.append((f"Q{int(r.qtr)} {r.time.lstrip('0')}" if r.qtr<5 else f"OT {r.time}", STORY.get("step_text", {}).get(str(int(r.play_id))) or ((f"{NICK[WIN]} stop: " if r.posteam == LOSE and r.interception != 1 and r.fumble_lost != 1 else "") + ptitle(r, True)), float(min(max(r.w + r.wa, 0), 1)), float(r.wa), None))
+# Key swings (house win-probability model): the biggest |WPA| snaps of the game, either direction, at least
+# 60 game-seconds apart, 3 to 5 of them, shown in time order. Kneels and spikes never count.
+sw_c = gw[(gw.qb_kneel != 1) & (gw.qb_spike != 1) & gw.wa.notna()].copy()
+sw_c["a"] = sw_c.wa.abs()
+sw_c = sw_c.sort_values("a", ascending=False)
+pick = []
+for gap in (60, 20, 0):
+    for i, r in sw_c.iterrows():
+        if len(pick) >= 5: break
+        if i in pick: continue
+        if r.a < .02 and len(pick) >= 3: break
+        if all(abs(r.t - sw_c.loc[j, "t"]) > gap for j in pick): pick.append(i)
+    if len(pick) >= 3: break
+keyp = sw_c.loc[pick].sort_values("t")
+win_df = gw[(gw.t >= keyp.t.min() - 30) & (gw.t <= keyp.t.max() + 30)]
+steps = [(f"Q{int(r.qtr)} {r.time.lstrip('0')}" if r.qtr < 5 else f"OT {r.time}", ptitle(r, True), float(r.w), float(r.wa), None) for r in keyp.itertuples()]
 big = keyp.loc[keyp.wa.idxmax()]
 flashy = keyp.loc[keyp.yards_gained.fillna(0).idxmax()]
 if rout: tp_title = "THE ROUT"
@@ -307,17 +292,15 @@ tp_title = STORY.get("turning_title", tp_title)
 # numbered key plays: markers on the main chart, story list on the right (no second chart)
 qlab = lambda r: (f"Q{int(r.qtr)} {r.time.lstrip('0')}" if r.qtr < 5 else f"OT {r.time}")
 kp = keyp.copy()
-if not rout and len(kp) > 5: kp = kp.loc[kp.wa.abs().sort_values(ascending=False).index[:5]].sort_values("t")
-if rout and len(kp) > 5: kp = kp.tail(5)
 rows_, markers = [], []
 for n, r in enumerate(kp.itertuples(), 1):
     lead = int((r.total_home_score - r.total_away_score) * (1 if WIN == HOME else -1))
     after = min(max(r.w + r.wa, 0), 1)
-    txt = STORY.get("step_text", {}).get(str(int(r.play_id))) or ((f"{NICK[WIN]} stop: " if r.posteam == LOSE and r.interception != 1 and r.fumble_lost != 1 and r.sack != 1 else "") + ptitle(r, True))
+    txt = STORY.get("step_text", {}).get(str(int(r.play_id))) or ((f"{NICK[WIN]} stop: " if r.posteam == LOSE and r.wa > 0 and r.play_type in ("pass", "run") and r.touchdown != 1 and r.interception != 1 and r.fumble_lost != 1 and r.sack != 1 else "") + ptitle(r, True))
     helped = COL[WIN] if r.wa >= 0 else COL[LOSE]
-    chg = (f"<b>{WIN} +{lead}</b>" if rout else f"{r.w*100:.0f}% → <b style='color:{helped}'>{after*100:.0f}%</b>")
+    chg = f"{r.w*100:.0f}% → <b style='color:{helped}'>{after*100:.0f}%</b>"
     rows_.append(f'<div class="kr"><span class="kn">{n}</span><span class="kt"><span class="kq">{qlab(r)}</span>{txt}</span><span class="kc">{chg}</span></div>')
-    hw_after = r.vegas_home_wp + r.hwpa
+    hw_after = r.home_wp_h + r.hwpa
     markers.append((r.t, hw_after, n))
 stand_svg = f'<div class="klist">{"".join(rows_)}</div>'
 if big.play_id != flashy.play_id and (big.yards_gained or 0) < (flashy.yards_gained or 0) and flashy.wa > 0 and big.wa >= .15 and big.wa / max(flashy.wa, .01) >= 1.5:
@@ -330,9 +313,14 @@ else:
 if rout:
     half = g[g.qtr <= 2]; hl = int((half.total_home_score.dropna().iloc[-1] - half.total_away_score.dropna().iloc[-1]) * (1 if WIN == HOME else -1))
     tp_cap = f"<b>Never in doubt:</b> {NICK[WIN]} started with a {pre_w*100:.0f}% win chance and never dropped below {gw.w.min()*100:.0f}%. They led by {hl} at halftime and won by {abs(HS-AS)}."
-tp_cap = STORY.get("turning_caption", tp_cap)
+# QC: written copy can be stale (written before a model change). Keep it only if every percentage it quotes is on the graphic.
+_shown = {f"{v*100:.0f}%" for r in kp.itertuples() for v in (r.w, min(max(r.w + r.wa, 0), 1))} | {f"{gw.w.min()*100:.0f}%", f"{pre_w*100:.0f}%"}
+_tc = STORY.get("turning_caption")
+SWING_IDS = [int(x) for x in kp.play_id]
+if _tc and STORY.get("swing_ids") == SWING_IDS and set(re.findall(r"\d+%", _tc)) <= _shown: tp_cap = _tc
+elif _tc: print("QC: dropped stale turning caption:", _tc[:80])
 shade = (X(win_df.t.min()), X(min(win_df.t.max() + 20, TMAX)))
-if not rout: grid.append(f'<rect x="{shade[0]:.1f}" y="{PADT}" width="{shade[1]-shade[0]:.1f}" height="{ch}" fill="{INK}" fill-opacity=".055"/>')
+if True: grid.append(f'<rect x="{shade[0]:.1f}" y="{PADT}" width="{shade[1]-shade[0]:.1f}" height="{ch}" fill="{INK}" fill-opacity=".055"/>')
 ann = []
 placed_ = []
 for t_, hw_, n in markers:
@@ -349,68 +337,69 @@ wp_svg = f'''<svg viewBox="0 0 {W_} {H_}" width="{W_}" height="{H_}"><defs>
 <polygon points="{area}" fill="{COL[AWAY]}" fill-opacity=".2" clip-path="url(#b)"/>
 <polyline points="{line}" fill="none" stroke="{INK}" stroke-width="2" stroke-linejoin="round"/>{"".join(ann)}</svg>'''
 
-# drive strip
-dr = g[g.posteam.notna() & g.fixed_drive.notna() & g.down.notna()].groupby("fixed_drive").agg(team=("posteam", "first"), t0=("t", "min"), res=("fixed_drive_result", "first")).reset_index()
+# drive strip: every possession labeled with how it ended (long label if it fits, else the short code; codes in the legend)
+dr = g[g.posteam.notna() & g.fixed_drive.notna() & g.down.notna()].groupby("fixed_drive").agg(team=("posteam", "first"), t0=("t", "min"), res=("fixed_drive_result", "first"),
+                                                                                              to_int=("interception", "max"), to_fum=("fumble_lost", "max")).reset_index()
 dr["t1"] = list(dr.t0.values[1:]) + [TMAX]
-RM = {"Touchdown": ("TD", 1), "Field goal": ("FG", .7), "Punt": ("Punt", .25), "Turnover": ("TO", .25), "Turnover on downs": ("Downs", .25),
-      "Missed field goal": ("Miss", .25), "Safety": ("Saf", .25), "End of half": ("", .12), "Opp touchdown": ("TO", .25)}
-segs = []
+RM = {"Touchdown": ("TD", "TD", 1), "Field goal": ("FG", "FG", .7), "Punt": ("Punt", "P", .25), "Turnover": ("TO", "TO", .25), "Turnover on downs": ("Downs", "D", .25),
+      "Missed field goal": ("Miss FG", "MF", .25), "Safety": ("Safety", "S", .25), "End of half": ("Half", "H", .12), "Opp touchdown": ("TO", "TO", .25)}
+BAD = ("TO", "Downs", "Miss FG", "Safety")
+segs = []; DR_LABELS = []
 for r in dr.itertuples():
-    lab, op = RM.get(r.res, ("", .2)); x0, x1 = X(r.t0), X(r.t1); yy = 2 + (0 if r.team == HOME else 1) * 18
-    segs.append(f'<rect x="{x0+1:.1f}" y="{yy}" width="{max(x1-x0-2,1):.1f}" height="15" fill="{COL[r.team]}" fill-opacity="{op}"/>')
-    if lab in ("TO", "Downs", "Miss", "Saf"):
-        segs.append(f'<rect x="{x0+1.5:.1f}" y="{yy+.5}" width="{max(x1-x0-3,1):.1f}" height="14" fill="none" stroke="{ACCENT}" stroke-width="1.5"/>')
-    if lab and x1 - x0 > len(lab) * 6 + 4:
-        segs.append(f'<text x="{(x0+x1)/2:.1f}" y="{yy+11}" text-anchor="middle" class="seg" fill="{PAPER if op>=.7 else INK}">{lab}</text>')
+    lab, code, op = RM.get(r.res, ("?", "?", .2)); DR_LABELS.append(code)
+    if lab == "TO": lab = "INT" if r.to_int == 1 else "Fumble" if r.to_fum == 1 else "TO"
+    x0, x1 = X(r.t0), X(r.t1); yy = 2 + (0 if r.team == HOME else 1) * 18; wseg = x1 - x0 - 2
+    segs.append(f'<rect x="{x0+1:.1f}" y="{yy}" width="{max(wseg,1):.1f}" height="15" fill="{COL[r.team]}" fill-opacity="{op}"/>')
+    if lab in BAD or code == "TO":
+        segs.append(f'<rect x="{x0+1.5:.1f}" y="{yy+.5}" width="{max(wseg-1,1):.1f}" height="14" fill="none" stroke="{ACCENT}" stroke-width="1.5"/>')
+    txt = lab if wseg >= len(lab) * 5.6 + 4 else code if wseg >= len(code) * 5.2 + 2 else None
+    fs = 9 if txt == lab else 8
+    cx = (x0 + x1) / 2
+    if txt is None:  # too narrow: label just outside the strip, above SEA's row or below the other's
+        txt, fs = code, 8
+        ty = yy - 2 if r.team == HOME else yy + 24
+        segs.append(f'<text x="{cx:.1f}" y="{ty}" text-anchor="middle" style="font:800 {fs}px Inter" fill="{INK}">{txt}</text>')
+    else:
+        segs.append(f'<text x="{cx:.1f}" y="{yy+11}" text-anchor="middle" style="font:700 {fs}px Inter" fill="{PAPER if op>=.7 else INK}">{txt}</text>')
 segs.append(f'<text x="{PADL-6}" y="13" text-anchor="end" class="ax" style="fill:{COL[HOME]};font-weight:800">{HOME}</text>')
 segs.append(f'<text x="{PADL-6}" y="31" text-anchor="end" class="ax" style="fill:{COL[AWAY]};font-weight:800">{AWAY}</text>')
-strip_svg = f'<svg viewBox="0 0 {W_} 38" width="{W_}" height="38">{"".join(segs)}</svg>'
+used = {RM.get(r.res, ("", "?", 0))[1] for r in dr.itertuples()}
+LEG = [("TD", "touchdown"), ("FG", "field goal"), ("P", "punt"), ("TO", "turnover"), ("D", "on downs"), ("MF", "missed FG"), ("S", "safety"), ("H", "half over")]
+strip_leg = " · ".join(f"<b>{c}</b> {w}" for c, w in LEG if c in used)
+strip_svg = f'<svg viewBox="0 -9 {W_} 56" width="{W_}" height="56" style="overflow:visible">{"".join(segs)}</svg><div class="sleg">How each possession ended: {strip_leg}</div>'
 
-# ================================================================ PLAYER CREDIT (EPA + win prob added)
-def credit(df):
-    acc = {}
-    def add(gid, pid, team, epa, wpa, kind):
-        if not isinstance(pid, str): return
-        k = (gid, pid)
-        r = acc.setdefault(k, {"game_id": gid, "pid": pid, "team": team, "epa": 0., "wpa": 0., "n": 0, "side": kind})
-        r["epa"] += epa; r["wpa"] += wpa; r["n"] += 1
-    for r in df.itertuples():
-        wpa = r.vegas_wpa if pd.notna(r.vegas_wpa) else 0.0
-        if r.db:
-            qb = r.passer_player_id if isinstance(r.passer_player_id, str) else r.rusher_player_id
-            add(r.game_id, qb, r.posteam, r.epa_h, wpa, "O")
-            add(r.game_id, r.receiver_player_id, r.posteam, r.epa_h, wpa, "O")
-        else:
-            add(r.game_id, r.rusher_player_id, r.posteam, r.epa_h, wpa, "O")
-        if r.epa_h < 0:
-            if isinstance(r.interception_player_id, str): ids = [r.interception_player_id]
-            elif isinstance(r.sack_player_id, str): ids = [r.sack_player_id]
-            elif isinstance(r.half_sack_1_player_id, str): ids = [r.half_sack_1_player_id, r.half_sack_2_player_id]
-            else: ids = [x for x in [r.solo_tackle_1_player_id, r.solo_tackle_2_player_id, r.assist_tackle_1_player_id, r.assist_tackle_2_player_id,
-                                     r.tackle_with_assist_1_player_id, r.tackle_with_assist_2_player_id, r.pass_defense_1_player_id] if isinstance(x, str)]
-            for x in ids: add(r.game_id, x, r.defteam, -r.epa_h / len(ids), -wpa / len(ids), "D")
-    return pd.DataFrame(acc.values())
-coef_f = ROOT / "data/clutch_coef.json"
-if not coef_f.exists() or coef_f.stat().st_mtime < cache.stat().st_mtime:
-    allc = credit(P)
-    CB = float((allc.epa * allc.wpa).sum() / (allc.epa ** 2).sum())  # league WPA per point of EPA (fit through origin)
-    json.dump({"b": CB}, open(coef_f, "w"))
-CB = json.load(open(coef_f))["b"]
-lg_f = ROOT / "data/league_credit.pkl"
+# ================================================================ PLAYER CREDIT (EPA + win prob added) -- see credit.py
+import credit as CR
+lg_f = ROOT / "data/league_credit_v2.pkl"
 if not lg_f.exists() or lg_f.stat().st_mtime < cache.stat().st_mtime:
-    allc = credit(P); allc["pos"] = [pos_of(i) for i in allc.pid]; allc.to_pickle(lg_f)
+    allc = CR.credit(P, M); allc["pos"] = [pos_of(i) for i in allc.pid]; allc.to_pickle(lg_f)
 LG = pd.read_pickle(lg_f)
+CB = CR.exchange_rate(LG)  # league win prob added per expected point
 def pgroup(pos, side):
     if side == "D": return "DEF"
     return {"QB": "QB", "RB": "RB", "FB": "RB", "WR": "WR", "TE": "TE"}.get(pos, "OTHER")
 LG["grp"] = [pgroup(p_, s_) for p_, s_ in zip(LG.pos, LG.side)]
 LG = LG[(LG.grp != "OTHER") & (((LG.grp == "QB") & (LG.n >= 10)) | ((LG.grp.isin(["RB", "WR", "TE"])) & (LG.n >= 3)) | (LG.grp == "DEF"))]
 GLAB = {"QB": "QB", "RB": "RB", "WR": "WR", "TE": "TE", "DEF": "defender"}
-PLY = credit(gp).set_index("pid")
+WPM = pickle.load(open(ROOT / "data/house_wp.pkl", "rb"))
+stm_f = ROOT / "data/st_means.json"
+if not stm_f.exists() or stm_f.stat().st_mtime < cache.stat().st_mtime:
+    _sp = pd.concat([CR.st_plays(x, M, WPM["ko_ep"]) for _, x in D.groupby("game_id")])
+    _mn = _sp.groupby("role").epa.mean().to_dict(); json.dump(_mn, open(stm_f, "w"))
+    _sp.assign(epa=_sp.epa - _sp.role.map(_mn)).groupby(["game_id", "team"]).epa.sum().rename("st").reset_index().to_pickle(ROOT / "data/st_team_games.pkl")
+ST_MEANS = json.load(open(stm_f))
+STG = pd.read_pickle(ROOT / "data/st_team_games.pkl")
+PST = CR.st_credit(CR.st_plays(g, M, WPM["ko_ep"]), ST_MEANS).set_index("pid")   # special teams, per player
+PLY = CR.credit(gp, M).set_index("pid")
+for pid_, r_ in PST.iterrows():   # fold special teams into each player's game total (returners who also play offense, etc.)
+    if pid_ in PLY.index:
+        PLY.loc[pid_, ["epa", "wpa", "epa_c"]] += r_[["epa", "wpa", "epa_c"]].values.astype(float); PLY.loc[pid_, "n"] += r_.n
+    else:
+        PLY.loc[pid_, ["game_id", "team", "epa", "wpa", "epa_c", "n", "side"]] = [GID, r_.team, r_.epa, r_.wpa, r_.epa_c, r_.n, "S"]
+PLY["st_epa"] = PST.epa.reindex(PLY.index).fillna(0.0); PLY["st_wpa"] = PST.wpa.reindex(PLY.index).fillna(0.0)
 PLY["name"] = [full(i) for i in PLY.index]; PLY["pos"] = [pos_of(i) for i in PLY.index]
-PLY[["epa", "wpa"]] = PLY[["epa", "wpa"]].astype(float)
-CBG = float((PLY.epa * PLY.wpa).sum() / (PLY.epa ** 2).sum())  # this game's win-prob-per-EPA exchange rate
-PLY["clutch"] = PLY.wpa - CBG * PLY.epa   # win probability added beyond what an equally productive player in this game would add
+PLY[["epa", "wpa", "epa_c", "st_epa", "st_wpa"]] = PLY[["epa", "wpa", "epa_c", "st_epa", "st_wpa"]].astype(float)
+PLY["imp"] = CR.impact(PLY, CB)
 
 # ================================================================ BOX STATS per player
 def box(pid):
@@ -424,6 +413,8 @@ def box(pid):
     if len(ru): o["rush"] = (int(ru.rush_attempt.sum()), int(ru.rushing_yards.fillna(0).sum()), int(ru.rush_touchdown.sum()))
     rc = g[(g.receiver_player_id == pid) & (g.pass_attempt == 1)]
     if len(rc): o["rec"] = (int(rc.complete_pass.sum()), len(rc), int(rc.receiving_yards.fillna(0).sum()), int(rc.pass_touchdown.sum()))
+    fl = g[(g.fumble_lost == 1) & (g.fumbled_1_player_id == pid)]
+    if len(fl): o["fum"] = len(fl)
     return o
 def fmt_line(b, kind):
     parts = []
@@ -432,9 +423,11 @@ def fmt_line(b, kind):
         parts.append(f"{c} of {a}, {y} yds" + (f", {td} TD" if td else "") + (f", {i} INT" if i else ""))
         if "rush" in b and (b["rush"][1] >= 30 or b["rush"][2]): parts.append(f"{b['rush'][0]} carries, {b['rush'][1]} yds" + (f", {b['rush'][2]} TD" if b['rush'][2] else ""))
         if s >= 4: parts.append(f"sacked {s}×")
+        if b.get("fum"): parts.append(f"{b['fum']} fum")
     else:
         if "rush" in b and b["rush"][0] >= 2: parts.append(f"{b['rush'][0]} carries, {b['rush'][1]} yds" + (f", {b['rush'][2]} TD" if b['rush'][2] else ""))
         if "rec" in b: parts.append(f"{b['rec'][0]} rec, {b['rec'][2]} yds" + (f", {b['rec'][3]} TD" if b['rec'][3] else "") + (f" ({b['rec'][1]} tgt)" if kind in ("WR", "TE") else ""))
+        if b.get("fum"): parts.append(f"{b['fum']} fum")
     return " · ".join(parts) if parts else "—"
 def sum_box(ids):
     tot = {"rec": [0, 0, 0, 0], "rush": [0, 0, 0]}
@@ -446,6 +439,7 @@ def sum_box(ids):
 
 # ================================================================ POSITION BATTLES (flexible groups)
 offp = PLY[PLY.side == "O"].copy()
+offp["epa"] = offp.epa - offp.st_epa   # matchup rows show offense only; returns go to the ST row
 usage = {}
 for pid in offp.index:
     b = box(pid); usage[pid] = (b.get("rush", (0,))[0], b.get("rec", (0, 0))[1])
@@ -492,10 +486,15 @@ rows.append(("DEF", defr))
 kr = {}
 for t in TEAMS2:
     f_ = g[(g.posteam == t) & (g.field_goal_attempt == 1)]
-    mk = int((f_.field_goal_result == "made").sum()); xm = f_.fg_xmake.sum()
-    k = f_.kicker_player_name.dropna()
-    kr[t] = (nm_(k.iloc[0]) if len(k) else "Kicker", f"{mk} of {len(f_)} FG" + (f", long {int(f_[f_.field_goal_result=='made'].kick_distance.max())}" if mk else ""), 3 * (mk - xm))
-rows.append(("K", kr))
+    mk = int((f_.field_goal_result == "made").sum())
+    st_ = PST[PST.team == t].sort_values("epa", key=abs, ascending=False)
+    ret_y = int(g[(g.return_team == t) & ((g.kickoff_attempt == 1) | (g.punt_attempt == 1))].return_yards.fillna(0).sum())
+    kk = f_.kicker_player_id.dropna()
+    first = [kk.iloc[0]] if len(kk) else []
+    names = [last(full(i)) for i in (first + [i for i in st_.index if i not in first])[:2]] or ["Special teams"]
+    bits = ([f"{mk} of {len(f_)} FG"] if len(f_) else []) + [f"{ret_y} ret yds"]
+    kr[t] = (" + ".join(names), " · ".join(bits), float(st_.epa.sum()) if len(st_) else 0.0)
+rows.append(("ST", kr))
 edges = [abs(r[1][WIN][2] - r[1][LOSE][2]) for r in rows[:-2]]
 star_i = int(np.argmax(edges))
 import re as _re
@@ -505,12 +504,13 @@ def short(st):
     st = st.replace(" carries, ", " car, ")
     st = _re.sub(r" \((\d+) tgt\)", "", st)
     parts = st.split(" · ")
-    return parts[0] + (" · " + parts[1] if len(parts) > 1 and len(parts[0]) + len(parts[1]) < 34 else "")
+    fum = [p_ for p_ in parts if p_.endswith(" fum")]; parts = [p_ for p_ in parts if p_ not in fum]
+    return parts[0] + (" · " + parts[1] if len(parts) > 1 and len(parts[0]) + len(parts[1]) < 34 else "") + (" · " + fum[0] if fum else "")
 rows = [(pn, {t: (v[0], short(v[1]), v[2]) for t, v in d.items()}) for pn, d in rows]
 PB = [f'<div class="tr th"><span></span><span class="r" style="color:{COL[WIN]}">{NICK[WIN].upper()}</span><span class="r">EPA</span><span>EDGE</span><span>EPA</span><span style="color:{COL[LOSE]}">{NICK[LOSE].upper()}</span></div>']
 for i, (posn, d) in enumerate(rows):
     a, b = d[WIN], d[LOSE]; diff = a[2] - b[2]; wn = WIN if diff > 0 else LOSE
-    fit = lambda t: t.split(' · ')[0] if len(t) > 26 else t
+    fit = lambda t: (t.split(' · ')[0] + (' · ' + t.split(' · ')[-1] if t.endswith(' fum') else '')) if len(t) > 26 else t
     nfit = lambda n: (n.split(' + ')[0] + f" + {n.count(' + ')}") if len(n) > 17 and ' + ' in n and not n.split(' + ')[-1].isdigit() else n
     a = (nfit(a[0]),) + tuple(a[1:]); b = (nfit(b[0]),) + tuple(b[1:])
     a = (a[0], fit(a[1]), a[2]); b = (b[0], fit(b[1]), b[2])
@@ -526,24 +526,24 @@ pos_edge = rows[star_i]
 pe_diff = pos_edge[1][WIN][2] - pos_edge[1][LOSE][2]
 hero.append((52 + abs(pe_diff) * 2, (f"+{abs(pe_diff):.0f}", f"{pos_edge[0]} EDGE", "Biggest gap at any position", WIN if pe_diff > 0 else LOSE)))
 
-# ================================================================ SCATTER (vs. league: EPA percentile at position × clutch)
+# ================================================================ SCATTER (vs. league: EPA percentile × win-prob-added percentile, both at position)
 SW_, SH_ = 520, 236
 L, R_, Tp, B = 24, 6, 4, 34
-pts = PLY[(PLY.n >= 1)].copy()
+pts = PLY[(PLY.n >= 1) & (PLY.side != "S")].copy()
+pts["epa"] = pts.epa - pts.st_epa; pts["wpa"] = pts.wpa - pts.st_wpa   # position comparison: offense/defense only
 pts["grp"] = [pgroup(p_, s_) for p_, s_ in zip(pts.pos, pts.side)]
-def lpct(r):
-    ref = LG[LG.grp == r.grp].epa.values
-    return float((ref < r.epa).mean() * 100) if len(ref) else 50.0
+def lpct(r, col="epa"):
+    ref = LG[LG.grp == r.grp][col].values
+    return float((ref < getattr(r, col)).mean() * 100 + .5 * (ref == getattr(r, col)).mean() * 100) if len(ref) else 50.0
 pts["pct"] = [min(max(lpct(r), 1), 99) for r in pts.itertuples()]
-ss = lambda v: np.sign(v) * abs(v) ** .5
-wy = max(.06, pts.clutch.abs().max() * 1.15)
-pad_y = 20  # keep dots out of the quadrant-label bands
+pts["wpct"] = [min(max(lpct(r, "wpa"), 1), 99) for r in pts.itertuples()]
 xs = lambda p_: L + p_ / 100 * (SW_ - L - R_)
-ys = lambda w: Tp + pad_y + (ss(wy) - ss(w)) / (2 * ss(wy)) * (SH_ - Tp - B - 2 * pad_y)
-pts["x"] = [xs(v) for v in pts.pct]; pts["y"] = [ys(w) for w in pts.clutch]
-quad = lambda p: ("T" if p.clutch >= 0 else "B") + ("R" if p.pct >= 50 else "L")
+pad_y = 20  # keep dots out of the quadrant-label bands
+ys = lambda p_: Tp + pad_y + (100 - p_) / 100 * (SH_ - Tp - B - 2 * pad_y)
+pts["x"] = [xs(v) for v in pts.pct]; pts["y"] = [ys(w) for w in pts.wpct]
+quad = lambda p: ("T" if p.wpct >= 50 else "B") + ("R" if p.pct >= 50 else "L")
 pts["q"] = [quad(p) for _, p in pts.iterrows()]
-pts["mag"] = abs(pts.pct - 50) / 50 + pts.clutch.abs() / wy
+pts["mag"] = abs(pts.pct - 50) / 50 + abs(pts.wpct - 50) / 50
 call = []
 for t in TEAMS2:
     tt = pts[(pts.team == t) & (pts.grp != "OTHER")]; pick_ = []
@@ -573,15 +573,15 @@ for _ in range(80):
     if not moved: break
 cp["x"], cp["y"] = xy[:, 0], np.clip(xy[:, 1], Tp + pad_y, SH_ - B - pad_y)
 sc = []
-x0_, y0_ = xs(50), ys(0)
+x0_, y0_ = xs(50), ys(50)
 sc.append(f'<rect x="{L}" y="{Tp}" width="{SW_-L-R_}" height="{SH_-Tp-B}" fill="{INK}" fill-opacity=".03"/>')
 sc.append(f'<line x1="{L}" x2="{SW_-R_}" y1="{y0_:.1f}" y2="{y0_:.1f}" stroke="{INK}" stroke-opacity=".5"/><line x1="{x0_:.1f}" x2="{x0_:.1f}" y1="{Tp}" y2="{SH_-B}" stroke="{INK}" stroke-width="1.5" stroke-dasharray="4 3"/>')
 for p_, t_, a_ in ((0, "WORST", "start"), (25, "", "middle"), (50, "AVG", "middle"), (75, "", "middle"), (100, "BEST", "end")):
     sc.append(f'<text x="{xs(p_):.1f}" y="{SH_-B+13}" text-anchor="{a_}" class="ax">{t_ or p_}</text>')
 sc.append(f'<text x="{(L+SW_)/2:.0f}" y="{SH_-4}" text-anchor="middle" class="axt">PRODUCTION: EPA VS. EVERY 2026 GAME AT HIS POSITION →</text>')
-sc.append(f'<text x="10" y="{(Tp+SH_-B)/2:.0f}" text-anchor="middle" class="axt" transform="rotate(-90 10 {(Tp+SH_-B)/2:.0f})">CLUTCH →</text>')
+sc.append(f'<text x="10" y="{(Tp+SH_-B)/2:.0f}" text-anchor="middle" class="axt" transform="rotate(-90 10 {(Tp+SH_-B)/2:.0f})">WIN PROB ADDED →</text>')
 for x, y, a_, t in [(SW_-R_-6, Tp+13, "end", "STAR TURN"), (SW_-R_-6, SH_-B-6, "end", "EMPTY STATS"),
-                    (L+6, Tp+13, "start", "QUIET HERO"), (L+6, SH_-B-6, "start", "ROUGH DAY")]:
+                    (L+6, Tp+13, "start", "BIG MOMENTS"), (L+6, SH_-B-6, "start", "ROUGH DAY")]:
     sc.append(f'<text x="{x}" y="{y}" text-anchor="{a_}" class="ql">{t}</text>')
 lab_boxes = [(SW_-R_-80, Tp, SW_-R_, Tp+17), (SW_-R_-90, SH_-B-17, SW_-R_, SH_-B), (L, Tp, L+86, Tp+17), (L, SH_-B-17, L+82, SH_-B)]
 def free(bx): return all(bx[2] < o[0] or bx[0] > o[2] or bx[3] < o[1] or bx[1] > o[3] for o in lab_boxes) and bx[0] > L and bx[2] < SW_ - R_ and bx[1] > Tp and bx[3] < SH_ - B
@@ -592,20 +592,36 @@ for pid, p in cp.iterrows():
     lab_boxes.append((p.x - 7, p.y - 7, p.x + 7, p.y + 7))
 for pid, p in cp.sort_values("mag", ascending=False).iterrows():
     pc_ = int(round(p.pct)); rk = f"top {100-pc_}%" if pc_ >= 50 else f"bottom {pc_}%"
-    nmx = f"{last(p['name'])} <tspan class='rk'>{rk}</tspan>"; wt = len(last(p['name'])) * 7.1 + len(rk) * 5.9 + 4; own = (p.x - 7, p.y - 7, p.x + 7, p.y + 7)
-    lab_boxes.remove(own)
-    for dx, dy, an in ((10, 4, "start"), (-10, 4, "end"), (0, -11, "middle"), (0, 19, "middle"), (10, -9, "start"), (-10, -9, "end"), (10, 16, "start"), (-10, 16, "end"),
-                       (0, -22, "middle"), (0, 30, "middle"), (-10, 26, "end"), (-10, -20, "end"), (10, 26, "start"), (10, -20, "start"), (-24, 4, "end"), (24, 4, "start")):
-        x0 = p.x + dx if an == "start" else p.x + dx - wt if an == "end" else p.x - wt / 2
-        bx = (x0, p.y + dy - 10, x0 + wt, p.y + dy + 3)
-        if free(bx):
-            lab_boxes.append(bx)
-            if abs(dy) > 16 or abs(dx) > 12:
-                lx_ = p.x + dx + (-3 if an == "start" else 3 if an == "end" else 0); ly_ = p.y + dy + (-12 if dy > 0 else 2) if abs(dy) > 16 else p.y
-                sc.append(f'<line x1="{p.x:.1f}" y1="{p.y:.1f}" x2="{lx_:.1f}" y2="{ly_:.1f}" stroke="{COL[p.team]}" stroke-width="1"/>')
-            sc.append(f'<text x="{p.x+dx:.1f}" y="{p.y+dy:.1f}" text-anchor="{an}" class="sn" fill="{COL[p.team]}">{nmx}</text>'); break
-    lab_boxes.append(own)
-scat_note = "Right = more production than usual for his position · up = clutch"
+    # placed in the browser (script below) with real text widths, so every label sits centred on its dot
+    sc.append(f'<text class="sn lab" data-x="{p.x:.1f}" data-y="{p.y:.1f}" fill="{COL[p.team]}" stroke-color="{COL[p.team]}">{last(p["name"])} <tspan class="rk">{rk}</tspan></text>')
+LABEL_JS = """<script>
+(function(){
+ const svg=document.querySelector('.sc svg'); if(!svg) return;
+ const vb=svg.viewBox.baseVal, W=vb.width, H=vb.height, L=%d, R=W-%d, T=%d, B=H-%d;
+ const boxes=[...svg.querySelectorAll('text.ql')].map(t=>{const b=t.getBBox();return [b.x-2,b.y-2,b.x+b.width+2,b.y+b.height+2];});
+ svg.querySelectorAll('circle,rect[transform]').forEach(c=>{const b=c.getBBox();boxes.push([b.x-1,b.y-1,b.x+b.width+1,b.y+b.height+1]);});
+ const hit=(b)=>b[0]<L+2||b[2]>R-2||b[1]<T+1||b[3]>B-1||boxes.some(o=>!(b[2]<o[0]||b[0]>o[2]||b[3]<o[1]||b[1]>o[3]));
+ const C=[[9,0,'start'],[-9,0,'end'],[0,-13,'middle'],[0,13,'middle'],[9,-11,'start'],[-9,-11,'end'],[9,11,'start'],[-9,11,'end'],
+          [0,-25,'middle'],[0,25,'middle'],[22,0,'start'],[-22,0,'end'],[16,-22,'start'],[-16,-22,'end'],[16,22,'start'],[-16,22,'end']];
+ for(const r of [30,42,56,72]) for(let a=0;a<360;a+=30){const dx=Math.round(r*Math.cos(a*Math.PI/180)), dy=Math.round(.7*r*Math.sin(a*Math.PI/180));
+   C.push([dx,dy,dx>6?'start':dx<-6?'end':'middle']);}
+ svg.querySelectorAll('text.lab').forEach(t=>{
+  const x=+t.dataset.x, y=+t.dataset.y; t.setAttribute('dominant-baseline','central');
+  for(const [dx,dy,an] of C){
+   t.setAttribute('x',x+dx); t.setAttribute('y',y+dy); t.setAttribute('text-anchor',an);
+   const b=t.getBBox(), bb=[b.x-1,b.y,b.x+b.width+1,b.y+b.height];
+   if(!hit(bb)){boxes.push(bb);
+     if(Math.abs(dy)>14||Math.abs(dx)>12){const l=document.createElementNS('http://www.w3.org/2000/svg','line');
+       const lx=an=='start'?b.x-1:an=='end'?b.x+b.width+1:x, ly=an=='middle'?(dy<0?b.y+b.height:b.y):y+dy;
+       l.setAttribute('x1',x);l.setAttribute('y1',y);l.setAttribute('x2',lx);l.setAttribute('y2',ly);l.setAttribute('stroke',t.getAttribute('fill'));l.setAttribute('stroke-width','1');
+       svg.insertBefore(l,svg.firstChild.nextSibling);}
+     return;}
+  }
+  t.remove();
+ });
+})();
+</script>""" % (L, R_, Tp, B)
+scat_note = "Right = more EPA than usual at his position · up = more win prob added"
 scat_svg = f'<svg viewBox="0 0 {SW_} {SH_}" width="{SW_}" height="{SH_}">{"".join(sc)}</svg>'
 
 # ================================================================ THREE PHASES (percentiles vs league team games)
@@ -614,7 +630,8 @@ def team_games():
     for (gid, t), x in P.groupby(["game_id", "posteam"]):
         dbk = x[x.db]; runs = x[x.designed]; comp = dbk[dbk.complete_pass == 1]
         rows_.append({"game_id": gid, "team": t,
-                      "o_pass": dbk.yards_gained.mean(), "o_ypc": runs.yards_gained.mean(), "o_yac": comp.yards_after_catch.mean()})
+                      "o_pass": dbk.yards_gained.mean(), "o_ypc": runs.yards_gained.mean(), "o_yac": comp.yards_after_catch.mean(),
+                      "o_edb": dbk.epa_h.mean(), "o_erun": runs.epa_h.mean(), "o_sr": x.succ.mean()})
     off = pd.DataFrame(rows_)
     rows_ = []
     for (gid, t), x in P.groupby(["game_id", "defteam"]):
@@ -623,6 +640,8 @@ def team_games():
     de = pd.DataFrame(rows_)
     to = D[(D.interception == 1) | (D.fumble_lost == 1)].groupby(["game_id", "defteam"]).size().rename("d_to").reset_index().rename(columns={"defteam": "team"})
     de = de.merge(to, on=["game_id", "team"], how="left").fillna({"d_to": 0})
+    tp = (-D[(D.interception == 1) | (D.fumble_lost == 1)].epa_h).groupby([D.game_id, D.defteam]).sum().rename("d_topts").reset_index().rename(columns={"defteam": "team"})
+    de = de.merge(tp, on=["game_id", "team"], how="left").fillna({"d_topts": 0})
     fgx = D[D.field_goal_attempt == 1].assign(m=lambda x: (x.field_goal_result == "made").astype(int))
     st = fgx.groupby(["game_id", "posteam"]).apply(lambda x: 3 * (x.m.sum() - x.fg_xmake.sum())).rename("s_fg").reset_index().rename(columns={"posteam": "team"})
     fs = D[D.down.notna() & D.posteam.notna()].groupby(["game_id", "fixed_drive"]).first().reset_index()
@@ -636,9 +655,9 @@ def pct(col, v, hb=True):
 CT = {}
 for t in TEAMS2:
     r = TG[(TG.game_id == GID) & (TG.team == t)].iloc[0]
-    CT[t] = {k: (float(r[k]), pct(k, r[k])) for k in ["o_pass", "o_ypc", "o_yac", "d_sack", "d_stuff", "d_to", "s_fg", "s_fp", "s_ret"]}
-groups = [("OFFENSE", [("Net yards per pass", "o_pass", lambda v: f"{v:.1f}"), ("Yards per carry", "o_ypc", lambda v: f"{v:.1f}"), ("Yards after catch", "o_yac", lambda v: f"{v:.1f}")]),
-          ("DEFENSE", [("Sack rate", "d_sack", lambda v: f"{v*100:.0f}%"), ("Run stuff rate", "d_stuff", lambda v: f"{v*100:.0f}%"), ("Takeaways", "d_to", lambda v: f"{v:.0f}")]),
+    CT[t] = {k: (float(r[k]), pct(k, r[k])) for k in ["o_pass", "o_ypc", "o_yac", "o_edb", "o_erun", "o_sr", "d_sack", "d_stuff", "d_to", "d_topts", "s_fg", "s_fp", "s_ret"]}
+groups = [("OFFENSE", [("EPA per dropback", "o_edb", lambda v: sg(v, 2)), ("EPA per designed run", "o_erun", lambda v: sg(v, 2)), ("Success rate", "o_sr", lambda v: f"{v*100:.0f}%")]),
+          ("DEFENSE", [("Sack rate", "d_sack", lambda v: f"{v*100:.0f}%"), ("Run stuff rate", "d_stuff", lambda v: f"{v*100:.0f}%"), ("Points from takeaways", "d_topts", lambda v: f"{v:.1f}")]),
           ("SPECIAL TEAMS", [("FG points vs. expected", "s_fg", lambda v: sg(v, 1)), ("Avg. drive start", "s_fp", lambda v: f"own {v:.0f}"), ("Return yards", "s_ret", lambda v: f"{v:.0f}")])]
 PW = 480; tx0, tx1 = 172, 446
 pc = []
@@ -669,14 +688,14 @@ for gname, mets in groups:
 pct_svg = f'<svg viewBox="0 0 {PW} {yy+8}" width="{PW}" height="{yy+8}">{"".join(pc)}</svg>'
 
 # ================================================================ VERDICT
-rng = np.random.default_rng(7)
-ep = {t: gp[gp.posteam == t].epa_h.values for t in TEAMS2}
-Nn = 20000
-sims = {t: rng.choice(ep[t], size=(Nn, len(ep[t])), replace=True).sum(1) for t in TEAMS2}
-DW = float((sims[WIN] > sims[LOSE]).mean())
+import dtw_model
+DTWM = pickle.load(open(ROOT / "data/house_dtw.pkl", "rb"))
+_dh, DTI = dtw_model.game_dtw(g, DTWM)
+DW = _dh if WIN == HOME else 1 - _dh          # winner's deserve-to-win (possession replay)
+XPTS = DTI.get("xpts", {})
 offe = {t: gp[gp.posteam == t].epa_h.mean() for t in TEAMS2}
 defe = {t: gp[gp.defteam == t].epa_h.mean() for t in TEAMS2}
-ste = {t: CT[t]["s_fg"][0] + (CT[t]["s_fp"][0] - 25) * .08 for t in TEAMS2}
+ste = {t: float(PST[PST.team == t].epa.sum()) for t in TEAMS2}
 ph_w = {"OFFENSE": max(TEAMS2, key=lambda t: offe[t]), "DEFENSE": min(TEAMS2, key=lambda t: defe[t]), "SPECIAL TEAMS": max(TEAMS2, key=lambda t: ste[t])}
 won = sum(v == WIN for v in ph_w.values())
 auto_head = {3: f"{NICK[WIN]} won all three units.", 2: f"{NICK[WIN]} won two of three units.", 1: f"{NICK[WIN]} won one unit, and the scoreboard.", 0: f"{NICK[LOSE]} won every unit and still lost."}[won]
@@ -687,7 +706,7 @@ def ph_text(ph):
         return f"{NICK[w]} averaged {sg(offe[w],2)} EPA per play to {NICK[o]}’ {sg(offe[o],2)}."
     if ph == "DEFENSE": return f"{NICK[w]} allowed {sg(defe[w],2)} EPA per play. {int(g[g.defteam==w].sack.sum())} sacks, {int(g[g.defteam==w].interception.sum()+g[g.defteam==w].fumble_lost.sum())} takeaways."
     return f"Field goals {sg(CT[w]['s_fg'][0])} points vs. expected; drives started at own {CT[w]['s_fp'][0]:.0f} vs. {CT[o]['s_fp'][0]:.0f}."
-DFMT = {"o_pass": lambda d: f"{d:.1f}", "o_ypc": lambda d: f"{d:.1f}", "o_yac": lambda d: f"{d:.1f}", "d_sack": lambda d: f"{d*100:.0f}%",
+DFMT = {"o_edb": lambda d: f"{d:.2f}", "o_erun": lambda d: f"{d:.2f}", "o_sr": lambda d: f"{d*100:.0f}%", "d_topts": lambda d: f"{d:.1f}", "o_pass": lambda d: f"{d:.1f}", "o_ypc": lambda d: f"{d:.1f}", "o_yac": lambda d: f"{d:.1f}", "d_sack": lambda d: f"{d*100:.0f}%",
         "d_stuff": lambda d: f"{d*100:.0f}%", "d_to": lambda d: f"{d:.0f}", "s_fg": lambda d: f"{d:.1f}", "s_fp": lambda d: f"{d:.0f}", "s_ret": lambda d: f"{d:.0f}"}
 PH = [f'<div class="qr th"><span></span><span class="r" style="color:{COL[WIN]}">{NICK[WIN].upper()}</span><span>EDGE</span><span style="color:{COL[LOSE]}">{NICK[LOSE].upper()}</span></div>']
 gaps = {k: abs(CT[WIN][k][1] - CT[LOSE][k][1]) for _, mets in groups for _, k, _ in mets}
@@ -706,12 +725,73 @@ for gname, mets in groups:
         st_ = '<i class="st">★</i>' if k == star_k else ""
         PH.append(f'<div class="qr{" hl" if k==star_k else ""}"><span class="ql2">{st_}{lab}</span><span class="r qv" style="{sa}">{fmt(va)}</span>{pill}<span class="qv" style="{sb}">{fmt(vb)}</span></div>')
 pct_svg = "".join(PH)
-phase_html = "".join(f'<div class="ph"><div class="pk">{ph}<span class="pe" style="background:{COL[ph_w[ph]]}">EDGE {ph_w[ph]}</span></div><div class="pt2">{STORY.get("phase",{}).get(ph) or ph_text(ph)}</div></div>' for ph in ("OFFENSE", "DEFENSE", "SPECIAL TEAMS"))
-potg_by_epa = PLY.wpa.abs().max() < .08
-potg_id = PLY.epa.idxmax() if potg_by_epa else PLY.wpa.idxmax(); potg = PLY.loc[potg_id]
-topdef = PLY[(PLY.side == "D") & (PLY.team == potg.team)].wpa
-potg_line = STORY.get("potg_line") or (f"{sg(potg.epa)} points added." if potg.side == "O" else f"{sg(potg.epa)} points added on defense.")
-if len(topdef) and potg.side == "O": potg_line += f" Top defender: {topdef.idxmax() and full(topdef.idxmax())} ({sg(topdef.max()*100,0)}%)."
+# ---------------------------------------------------------------- THE THREE PHASES (bottom left)
+_gd = GAMES.set_index("game_id").gameday
+_Ps = P[P.game_id.map(_gd) <= gm.gameday]
+_og = _Ps.groupby(["posteam", "game_id"]).epa_h.mean().rename("v").reset_index().rename(columns={"posteam": "team"})
+_dg = _Ps.groupby(["defteam", "game_id"]).epa_h.mean().rename("v").reset_index().rename(columns={"defteam": "team"})
+_sg = STG[STG.game_id.map(_gd) <= gm.gameday].rename(columns={"st": "v"})
+SEAS = {"OFFENSE": (_og, False), "DEFENSE": (_dg, True), "SPECIAL TEAMS": (_sg, False)}   # (team-game values, lower is better)
+_ord = lambda n: f"{n}{'th' if 10 <= n % 100 <= 20 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')}"
+def season_ctx(ph, t):
+    tg, low = SEAS[ph]
+    avg = tg.groupby("team").v.sum() if ph == "SPECIAL TEAMS" else None
+    if ph == "SPECIAL TEAMS": per = tg.groupby("team").v.mean()
+    else: per = (_Ps.groupby("posteam" if ph == "OFFENSE" else "defteam").epa_h.mean())
+    rk = int(per.rank(ascending=low, method="min")[t]) if t in per.index else None
+    v = tg[tg.team == t].assign(gd=lambda x: x.game_id.map(_gd)).sort_values("gd").v.values[-10:]
+    if low: v = -v
+    if len(v) < 2: return rk, ""
+    lo_, hi_ = min(v.min(), -abs(v).max() * .3), max(v.max(), abs(v).max() * .3); W2, H2 = 70, 18
+    xy_ = [(2 + i * (W2 - 4) / (len(v) - 1), 2 + (hi_ - x) / max(hi_ - lo_, 1e-9) * (H2 - 4)) for i, x in enumerate(v)]
+    z = 2 + hi_ / max(hi_ - lo_, 1e-9) * (H2 - 4)
+    return rk, (f'<svg width="{W2}" height="{H2}" viewBox="0 0 {W2} {H2}"><line x1="0" x2="{W2}" y1="{z:.1f}" y2="{z:.1f}" stroke="{INK}" stroke-opacity=".35" stroke-dasharray="2 2"/>'
+                f'<polyline points="{" ".join(f"{a:.1f},{b:.1f}" for a, b in xy_)}" fill="none" stroke="{COL[t]}" stroke-width="1.8" stroke-linejoin="round"/>'
+                f'<circle cx="{xy_[-1][0]:.1f}" cy="{xy_[-1][1]:.1f}" r="2.4" fill="{COL[t]}"/></svg>')
+def tstat(t, k):
+    gg = g[g.defteam == t]; o = gp[gp.posteam == t]
+    if k == "epa": return sg(offe[t], 2)
+    if k == "sr": return f"{(o.epa_h > 0).mean()*100:.0f}%"
+    if k == "expl": return f"{int(o.expl.sum())}"
+    if k == "depa": return sg(defe[t], 2)
+    if k == "to": n_ = int(gg.interception.sum() + gg.fumble_lost.sum()); return f"{n_} ({CT[t]['d_topts'][0]:.1f} pts)" if n_ else "0"
+    if k == "sk": return f"{int(gg.sack.sum())} ({CT[t]['d_sack'][0]*100:.0f}%)"
+    if k == "st": return sg(ste[t], 1)
+    if k == "fg": f_ = g[(g.posteam == t) & (g.field_goal_attempt == 1)]; return f"{int((f_.field_goal_result=='made').sum())} of {len(f_)}" if len(f_) else "none"
+    if k == "fp": return f"own {CT[t]['s_fp'][0]:.0f}"
+    if k == "srx": return f"{tstat(t, 'sr')} · {tstat(t, 'expl')}"
+    if k == "tosk": return f"{tstat(t, 'to')} · {int(gg.sack.sum())}"
+    if k == "fgfp": return f"{tstat(t, 'fg')} · {tstat(t, 'fp')}"
+PHM = {"OFFENSE": [("EPA per play", "epa"), ("Success · explosive plays", "srx")],
+       "DEFENSE": [("EPA per play allowed", "depa"), ("Takeaways (pts) · sacks", "tosk")],
+       "SPECIAL TEAMS": [("Points vs. average", "st"), ("FG · avg. drive start", "fgfp")]}
+def phase_block(ph):
+    w = ph_w[ph]
+    rows3 = []
+    for j, (lab, k) in enumerate(PHM[ph]):
+        cells = []
+        for t in TEAMS2:
+            extra = ""
+            if j == 0:
+                rk, sp = season_ctx(ph, t)
+                extra = f'<i>season {_ord(rk)}</i>{sp}' if rk else ""
+            cells.append(f'<span class="p3v"><b{" class=s" if j else ""}>{tstat(t, k)}</b>{extra}</span>')
+        rows3.append(f'<div class="p3r"><span class="p3l">{lab}</span>{"".join(cells)}</div>')
+    txt = STORY.get("phase", {}).get(ph) or ph_text(ph)
+    return (f'<div class="p3"><div class="p3h"><span class="p3k">{ph}</span><span class="p3e">Edge: <b style="color:{COL[w]}">{NICK[w]}</b></span></div>'
+            f'{"".join(rows3)}<div class="p3t">{txt}</div></div>')
+phases_html = (f'<div class="p3r p3c"><span></span>' + "".join(f'<span style="color:{COL[t]}">{NICK[t].upper()}</span>' for t in TEAMS2) + '</div>'
+               + "".join(phase_block(ph) for ph in ("OFFENSE", "DEFENSE", "SPECIAL TEAMS")))
+def _imp_row(t):
+    x = PLY[PLY.team == t].sort_values("imp", ascending=False).head(3)
+    return (f'<div class="im"><b style="color:{COL[t]}">{t}</b>' + "".join(f'<span>{last(r["name"])} <i>{r.pos}</i> {sg(r.epa)}</span>' for _, r in x.iterrows()) + '</div>')
+impact_html = _imp_row(WIN) + _imp_row(LOSE)
+
+potg_id, potg_why = CR.pick_potg(PLY, CB, WIN); potg = PLY.loc[potg_id]
+_lz = PLY[(PLY.team == LOSE) & (PLY.epa > 0) & (PLY.wpa > 0)]
+best_loss = _lz.loc[_lz.imp.idxmax()] if len(_lz) else None
+best_loss_html = (f'<div class="bl">Best in a loss: <b style="color:{COL[LOSE]}">{best_loss["name"]}</b>, {sg(best_loss.epa)} EPA, {sg(best_loss.wpa*100,0)}% win prob'
+                  + (' · top impact in the game' if best_loss.imp > potg.imp else '') + '</div>') if best_loss is not None and best_loss.imp >= .6 * potg.imp else ""
 
 potg_stat = STORY.get("potg_line") or fmt_line(box(potg_id), "QB" if potg.pos == "QB" else ("WR" if potg.side == "O" else "DEF"))
 if potg.side == "D":
@@ -869,6 +949,7 @@ svg text.axt{{font:800 10.5px Inter;fill:{MUTED};letter-spacing:.08em}} svg text
 svg text.sn{{font:700 12px Inter;paint-order:stroke;stroke:#F8F4EC;stroke-width:3px;stroke-linejoin:round}} svg text.sn tspan.rk{{font-weight:500;font-size:10.5px}} svg text.axd{{font:800 10px Inter;fill:{INK};letter-spacing:.08em}}
 svg text.pt{{font:700 9.5px Inter;fill:{MUTED};letter-spacing:.08em}} svg text.pg{{font:800 11px Inter;fill:{ACCENT};letter-spacing:.12em}}
 svg text.pl{{font:600 12px Inter;fill:{INK}}} svg text.pv{{font:800 11px Inter}}
+.sleg{{font-size:10.5px;color:{INK};margin-top:1px}} .sleg b{{font-weight:800}}
 .top{{display:grid;grid-template-columns:1fr 340px;gap:14px}}
 .mid2{{display:grid;grid-template-columns:640px 432px;gap:32px}}
 .cap{{font-size:11.5px;line-height:1.38;margin-top:6px}} .cap b{{font-weight:800}}
@@ -924,6 +1005,18 @@ svg text.rmt{{font:600 8px Inter;fill:{MUTED};letter-spacing:.06em}}
 .potg2{{margin-top:8px;border-top:1px solid {INK}33;padding-top:7px}} .pk2{{font-size:10.5px;font-weight:800;letter-spacing:.12em;color:{ACCENT}}} .pk2 span{{color:{MUTED};font-weight:600;letter-spacing:.02em;margin-left:6px}}
 .pg2{{display:flex;justify-content:space-between;align-items:center;border-left:5px solid var(--c);padding:3px 0 3px 10px;margin-top:3px;background:{INK}08}}
 .pn2{{font-family:Lora,serif;font-weight:700;font-style:italic;font-size:23px;color:var(--c);line-height:1.1}} .ps2{{font-size:12px;color:{INK}}}
+.ssn{{margin-top:6px;border-top:1.5px solid {INK};padding-top:5px;display:flex;align-items:center;justify-content:space-between;gap:14px}} .ssk{{white-space:nowrap;line-height:1.15;font-size:9.5px!important}} .ssk span{{display:block;margin-left:0!important;font-size:10.5px!important}} .ssk{{font-size:10.5px;font-weight:800;letter-spacing:.12em;color:{ACCENT}}} .ssk span{{color:{INK};font-weight:500;letter-spacing:0;margin-left:6px;font-size:11px}}
+.ssr{{display:inline-flex;align-items:center;gap:7px;font-size:14px}} .ssr b{{font-weight:800}} .ssv{{font-weight:800;font-variant-numeric:tabular-nums}} .ssp{{font-size:12px}}
+.two>.sec{{display:flex;flex-direction:column}} .two>.sec:last-child{{justify-content:space-between}} .two>.sec:first-child{{justify-content:space-between}}
+.p3{{padding:4px 0 4px;border-top:1px solid {INK}55}} .p3c+.p3{{border-top:0}}
+.p3h{{display:flex;gap:14px;align-items:baseline}} .p3k{{font-size:11.5px;font-weight:800;letter-spacing:.12em;color:{ACCENT}}} .p3e{{font-size:13px}} .p3e b{{font-weight:800}}
+.p3r{{display:grid;grid-template-columns:172px 1fr 1fr;gap:10px;align-items:center;font-size:13px;padding:0;border-bottom:1px solid {INK}14}} .p3c{{height:18px;font-size:10.5px;font-weight:800;letter-spacing:.1em;border-bottom:1.5px solid {INK}}} .p3c span:first-child{{font-weight:500;letter-spacing:0;font-size:10.5px}}
+.p3l em{{display:block;font-style:normal;font-size:10px;color:{INK};line-height:1.1}} .p3v{{display:flex;align-items:center;gap:7px;white-space:nowrap}} .p3v b.s{{font-size:13.5px}} .p3v b{{font-size:15px;font-weight:800;font-variant-numeric:tabular-nums}} .p3v i{{font-style:normal;font-size:11.5px}}
+.p3t{{font-size:11.5px;line-height:1.28;margin-top:1px}}
+.vd{{border-top:1px solid {INK}33;padding-top:5px;margin-top:7px}} .vk{{font-size:10.5px;font-weight:800;letter-spacing:.12em;color:{ACCENT}}} .vd p{{font-size:13px;line-height:1.4;margin-top:2px}} .vd p b{{font-weight:800}}
+.pn3{{font-family:Lora,serif;font-style:italic;font-size:19px}} .pp3{{font-size:11px;font-weight:700}}
+.im{{display:grid;grid-template-columns:44px 1fr 1fr 1fr;gap:6px;font-size:12.5px;line-height:1.5;border-bottom:1px solid {INK}14}} .im b{{font-weight:800}} .im i{{font-style:normal;font-size:10.5px}}
+.bl{{font-size:11.5px;margin-top:4px;color:{INK}}} .bl b{{font-weight:800}}
 .pc2{{display:flex;gap:6px;padding-right:8px}} .pc2 div{{background:var(--c);color:{PAPER};text-align:center;padding:4px 9px;min-width:62px}} .pc2 b{{display:block;font-size:17px;line-height:1.1}} .pc2 span{{font-size:9px;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}}
 .vline{{font-size:14px;color:{INK};margin-top:8px}} .vline b{{font-weight:800}}
 .foot{{align-items:center;position:absolute;bottom:8px;left:48px;right:48px;display:flex;justify-content:space-between;gap:24px;font-size:9.2px;color:{MUTED};line-height:1.4;border-top:1px solid {INK}44;padding-top:6px}}
@@ -935,30 +1028,28 @@ svg text.rmt{{font:600 8px Inter;fill:{MUTED};letter-spacing:.06em}}
 <div class="hero">{hero_html}</div>
 <div class="top">
  <div class="sec"><div class="sh"><h2>HOW IT SWUNG</h2><span>{NICK[HOME]} win chance after every play · numbered plays explained at right · drives below</span></div>{wp_svg}{strip_svg}</div>
- <div class="sec"><div class="sh"><h2>{tp_title}</h2><span>{NICK[WIN]} {'lead' if rout else 'win chance'}: before → after</span></div>{stand_svg}<p class="cap">{tp_cap}</p></div>
+ <div class="sec"><div class="sh"><h2>{tp_title}</h2><span>{NICK[WIN]} win chance, before → after</span></div>{stand_svg}<p class="cap">{tp_cap}</p></div>
 </div>
 <div class="sec"><div class="sh"><h2>RARITY METER</h2><span>How unusual this game was, vs. all {len(GT):,} decided games since 2022 · each tick is one game · rarer to the right</span></div><div class="rm">{rarity_html}</div></div>
 <div class="sec"><div class="sh"><h2>THE MATCHUPS</h2></div>
  <div class="mx"><div class="pbw">{pb_html}</div><div class="dv"></div>
   <div class="sc"><div class="sct">WHO WON IT</div><div class="scn">EPA = expected points added · arrows = side that won · ★ biggest edge<br>{scat_note} · <i>●</i> offense <i>◆</i> defense</div>{scat_svg}</div></div></div>
 <div class="two">
- <div class="sec"><div class="sh"><h2>UNIT BY UNIT</h2><span>Arrow = side that won the stat · ★ biggest edge</span></div>{pct_svg}</div>
+ <div class="sec"><div class="sh"><h2>THE THREE PHASES</h2><span>First line of each: tonight · season rank · last 10 games</span></div>{phases_html}</div>
  <div class="sec"><div class="sh"><h2>THE VERDICT</h2></div>
   <div class="verdict">{STORY.get("verdict", auto_head)}</div>
-  <div class="meter"><div class="mk"><span style="color:{COL[WIN]}">{NICK[WIN].upper()}</span><span>DESERVE-TO-WIN METER</span><span style="color:{COL[LOSE]}">{NICK[LOSE].upper()}</span></div>
-   <div class="mbar"><div style="width:{max(DW,.08)*100:.0f}%;background:{COL[WIN]}">{DW*100:.0f}%</div><div style="width:{max(1-DW,.08)*100:.0f}%;background:{COL[LOSE]};justify-content:flex-end">{(1-DW)*100:.0f}%</div></div>
-   </div>
-  {phase_html}
-  <div class="potg2" style="--c:{COL[potg.team]}"><div class="pk2">★ PLAYER OF THE GAME <span>{"most EPA" if potg_by_epa else "most win probability added"}</span></div>
-   <div class="pg2"><div><div class="pn2">{potg['name']}</div><div class="ps2">{potg_stat}</div></div>
-   <div class="pc2"><div><b>{sg(potg.wpa*100,0)}%</b><span>win prob</span></div><div><b>{sg(potg.epa)}</b><span>EPA</span></div></div></div></div>
+  <div class="vd"><span class="vk">DESERVE TO WIN</span><p><b style="color:{COL[WIN] if DW >= .5 else COL[LOSE]}">{NICK[WIN] if DW >= .5 else NICK[LOSE]} {max(DW, 1-DW)*100:.0f}%</b>, {NICK[LOSE] if DW >= .5 else NICK[WIN]} {min(DW, 1-DW)*100:.0f}%. All {DTI.get("n_poss", 0)} possessions replayed 20,000 times from where each one got to. Expected points: {NICK[WIN]} {XPTS.get(WIN, 0):.1f}, {NICK[LOSE]} {XPTS.get(LOSE, 0):.1f}.</p></div>
+  <div class="vd"><span class="vk">★ PLAYER OF THE GAME</span>
+   <p><b class="pn3" style="color:{COL[potg.team]}">{potg['name']}</b> <span class="pp3">{potg.pos}</span> · {potg_stat}</p>
+   <p>{sg(potg.epa)} expected points added · {sg(potg.wpa*100,0)}% win probability added</p>{best_loss_html}</div>
+  <div class="vd"><span class="vk">MOST IMPACT</span>{impact_html}</div>
  </div>
 </div>
 <div class="foot">
- <div><b>EPA</b> = points a play was worth vs. an average play from the same down, distance and spot (our model, trained on 2022–25 nflverse play-by-play). <b>Win probability</b>: nflverse Vegas-adjusted. <b>Clutch</b> = win prob. added beyond a player’s EPA. QBs credited on dropbacks, receivers on targets, defenders on failed plays they ended. Deserve-to-win = 20,000 replays of each offense’s snaps.</div>
+ <div><b>EPA</b> = points a play was worth vs. an average play from the same down, distance and spot. <b>Win prob.</b>: score, clock, field position, expected points and pregame spread. Both are house models. Receivers pay only an incompletion’s cost on an interception. <b>Player of the Game</b> = winner’s best EPA + win prob. added. <b>Deserve to win</b> = possession replay.</div>
  <div style="text-align:right;white-space:nowrap">Data: nflverse · FiveThirtyEight · ESPN<br>Ranks: {NG} decided 2026 games · Scorigami since 1920</div>
 </div>
-</body></html>'''
+{LABEL_JS}</body></html>'''
 OUT = ROOT.parent / f"graphics/nfl/{gm.gameday}/NFL Recap {AWAY} at {HOME}"; OUT.parent.mkdir(parents=True, exist_ok=True)
 HT = ROOT / "raw/html" / f"{GID}.html"; HT.parent.mkdir(parents=True, exist_ok=True)
 HT.write_text(html)
@@ -994,13 +1085,21 @@ async def shot():
             ov = await pg.evaluate("Math.max(...[...document.querySelectorAll('.sec')].map(e=>e.getBoundingClientRect().bottom)) - document.querySelector('.foot').getBoundingClientRect().top")
         print(GID, "overlap px:", round(ov, 1), "tiers", TIERS.index(t))
         await pg.screenshot(path=str(OUT) + ".png"); await b.close()
-asyncio.run(shot())
+import os as _os
+if not _os.environ.get("NO_RENDER"): asyncio.run(shot())   # NO_RENDER=1: models + QC only (season sweeps)
 # facts dump for story writing
 facts = {"win": WIN, "lose": LOSE, "score": SC, "pre_w": pre_w, "upset_rank": upset_rank, "min_w": min_w, "colors": COL,
          "hero_auto": hero[:6], "turning": [(s[0], s[1], round(s[2], 3), s[3]) for s in steps], "tp_title": tp_title, "tp_cap": tp_cap,
          "rows": [(r[0], {t: (r[1][t][0], r[1][t][1], round(r[1][t][2], 2)) for t in TEAMS2}) for r in rows],
-         "phases": ph_w, "offe": offe, "defe": defe, "DW": DW, "potg": (potg["name"], potg.team, potg.wpa, potg.epa),
+         "phases": ph_w, "offe": offe, "defe": defe, "DW": DW, "potg": (potg["name"], potg.team, potg.wpa, potg.epa, potg_why),
+         "best_in_loss": (best_loss["name"], best_loss.team, best_loss.wpa, best_loss.epa) if best_loss is not None else None,
          "ctx": CT, "ann": [(int(r.play_id), r.qtr, r.time, round(r.hwpa, 3), r.desc[:100]) for r in chosen],
-         "top_players": PLY.sort_values("wpa", ascending=False)[["name", "team", "pos", "epa", "wpa"]].head(8).round(3).values.tolist(),
+         "top_players": PLY.sort_values("imp", ascending=False)[["name", "team", "pos", "epa", "wpa", "imp"]].head(8).round(3).values.tolist(),
          "records": {t: rec(t) for t in (HOME, AWAY)}, "streaks": {t: streak_before(t) for t in (HOME, AWAY)}}
+import qc as QC
+facts["qc"] = QC.run(GID=GID, WIN=WIN, LOSE=LOSE, HOME=HOME, AWAY=AWAY, HS=HS, AS=AS, g=g, gp=gp, PLY=PLY, potg_id=potg_id, kp=kp,
+                     dr_labels=DR_LABELS, DW=DW, DTI=DTI, box=box, wp_series=ser, final_home_wp=ser[-1][1])
+print(GID, "QC", "PASS" if facts["qc"]["pass"] else "FAIL", *facts["qc"]["fails"], *("warn: " + w for w in facts["qc"]["warns"]), sep="\n  ")
+facts["swing_ids"] = SWING_IDS
+facts["dtw"] = {"winner": DW, **{k: v for k, v in DTI.items() if k != "drive_xp"}}
 (ROOT / "raw/facts").mkdir(parents=True, exist_ok=True); json.dump(facts, open(ROOT / f"raw/facts/{GID}.json", "w"), indent=1, default=str)

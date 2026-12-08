@@ -92,6 +92,9 @@ def publish():
             "caption fits X": len(cap["text"]) + cap["text"].count("⬇") <= 280,
             "final score in caption": str(int(g.loc[gid, "home_score"])) in cap["text"] and str(int(g.loc[gid, "away_score"])) in cap["text"],
         }
+        qcr = json.loads((RAW / f"facts/{gid}.json").read_text()).get("qc", {"pass": False, "fails": ["no QC result"]})
+        checks["model QC (" + "; ".join(qcr["fails"])[:200] + ")" if qcr["fails"] else "model QC"] = qcr["pass"]
+        for f_ in qcr["fails"]: print(f"::error title=NFL model QC {gid}::{f_}")
         bad = [k for k, ok in checks.items() if not ok]
         cap["status"] = "held: " + ", ".join(bad) if bad else "auto"
         cap_f.write_text(json.dumps(cap, indent=1, ensure_ascii=False) + "\n")

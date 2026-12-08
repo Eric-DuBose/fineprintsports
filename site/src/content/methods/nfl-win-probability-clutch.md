@@ -1,70 +1,122 @@
 ---
-title: "NFL win probability, WPA and clutch"
-dek: "How we chart a game's swings and separate a player's big moments from his volume."
+title: "NFL win probability, swing plays and player credit"
+dek: "Our own win-probability model, how we pick a game's biggest swings, and how each play's value is split among players."
 sport: nfl
-version: "1.0"
-updated: 2026-12-07
+version: "2.0"
+updated: 2026-12-08
 order: 31
 ---
 
 ## Summary
-Our NFL swing charts and player credit use the nflverse win-probability model that includes the pregame point spread.
-We did not build our own NFL win probability: the public model is well documented and well tested, and the value we
-add is in how we use it. On top of it we compute win probability added (WPA) for each player and a *clutch* number:
-how much win probability a player added beyond what his production would normally buy.
+Version 1 of our NFL recaps borrowed the nflverse win-probability model and gave the targeted receiver the full value
+of every pass, interceptions included. In Week 13 that put CeeDee Lamb (5 catches, 99 yards, a touchdown) at −5.9
+expected points and, because the Player of the Game was simply "most win probability added, either team", on top of a
+36–10 loss. Version 2 replaces all three pieces: a house win-probability model (FP-WP) built on our expected-points
+model and the pregame spread; a fixed rule for picking the game's swing plays; and a player-credit system that splits
+interceptions, adds special teams and discounts garbage time. Every recap now passes an automatic model check before
+it can post (see *NFL recap quality control*).
 
-## Win probability
-$W_k$ is the home team's win probability before play $k$, from nflverse (`vegas_home_wp`). It is a gradient-boosted
-model of score difference, time, field position, down and distance, timeouts, possession and the pregame spread,
-documented by Baldwin (2021). Because it includes the spread, the first snap starts at the betting market's view of the
-game. The swing chart plots $W$ after every play.
-
-## Win probability added
-For play $k$, $\mathrm{WPA}_k = W_{k+1} - W_k$, signed from the offense's side.
-
-## Player credit
-Each play's EPA and WPA are credited to players:
-
-- **Dropbacks:** the quarterback and the targeted receiver each receive the play's full EPA and WPA.
-- **Designed runs:** the ball carrier.
-- **Defense:** when a play loses value for the offense ($\mathrm{EPA} < 0$), the defenders who made it (the interceptor;
-  otherwise the sacker or half-sackers; otherwise the tacklers and pass defender) split $-\mathrm{EPA}$ and $-\mathrm{WPA}$
-  evenly.
-
-Players are compared with others at their position across the season (percentiles).
-
-## Clutch
-Win probability and expected points mostly move together: a 40-yard catch adds both. The *exchange rate* between them
-in a game is the least-squares slope through the origin over the players in that game,
+## 1. FP-WP: house win probability
+### Model
+For each snap $k$ (and each kickoff), let the offense have score differential $s_k$, game time elapsed share
+$e_k \in [0,1]$ ($e_k = 1$ in overtime), house expected points $\mathrm{EP}_k$ for the snap (our EP paper), and
+pregame point spread $v$ (points the offense was favored by; the market's view, the industry-standard prior). The
+model estimates
 
 $$
-b_g = \frac{\sum_j \mathrm{EPA}_j \cdot \mathrm{WPA}_j}{\sum_j \mathrm{EPA}_j^2},
+W_k = \Pr(\text{offense wins} \mid x_k), \qquad
+x_k = \big(s_k,\ s_k + \mathrm{EP}_k,\ \tfrac{s_k}{e^{-4 e_k}},\ v\,e^{-4 e_k},\ v,\ e_k,\ t_k,\ h_k,\ \text{half},\ \text{OT},\ d_k,\ y_k,\ \ell_k,\ \tau^{o}_k,\ \tau^{d}_k,\ r_k,\ \kappa_k\big)
 $$
 
-and a player's clutch number is the part of his WPA not explained by his EPA:
+where $s_k + \mathrm{EP}_k$ is the *expected* score differential (the EPA link: the value of the current drive is
+already on the scoreboard in expectation), $s_k/e^{-4e_k}$ is the diff-time ratio of Baldwin (2021), $v\,e^{-4e_k}$ is
+a spread term that fades as the clock runs, $t_k, h_k$ are game and half seconds left, $d_k, y_k, \ell_k$ down,
+distance and yards to the end zone, $\tau$ timeouts, $r_k$ whether the offense receives the second-half kickoff and
+$\kappa_k$ a kickoff flag (kickoff states use the league-average kickoff value, 1.12 expected points for the receiving
+team).
 
+The estimator is a gradient-boosted classifier (histogram GBM, 300 trees, 15 leaves, at least 2,000 snaps per leaf,
+L2 = 1) with **monotone constraints**: $W$ can never fall when $s$, $s+\mathrm{EP}$, the diff-time ratio or the spread
+rise. Training data: every snap and kickoff of 2016–2025 (435,375 states), label = the offense won (ties dropped).
+
+### Validation (out of sample)
+| Test season | Trained on | Snaps | Brier (FP-WP) | Brier (nflverse Vegas WP) | Log loss (FP-WP / nflverse) | AUC (FP-WP / nflverse) |
+|---|---|---|---|---|---|---|
+| 2025 | 2016–24 | 43,514 | 0.1598 | 0.1581 | 0.478 / 0.473 | 0.849 / 0.850 |
+| 2026 to Week 13 | 2016–25 | 30,005 | 0.1579 | 0.1552 | 0.476 / 0.469 | 0.851 / 0.856 |
+
+FP-WP is within 0.003 Brier of the public benchmark. Calibration on 2026 (predicted → observed): 15% → 19%,
+35% → 35%, 55% → 53%, 75% → 76%, 85% → 79%, 96% → 93%. The model is slightly overconfident in the 80–95% band; we
+report it rather than tune to it. Mean gap to the nflverse value on the opening snap: 2.5 points.
+
+### Win probability added
+For consecutive model states $k$ and $k'$ (the next snap or kickoff), the home team's
+$\mathrm{WPA}_k = W^{H}_{k'} - W^{H}_{k}$; after the last state, $W^H$ is the final result (1, 0 or ½). Extra points
+and two-point tries are folded into the scoring play before them.
+
+## 2. Swing plays (the right-hand list next to the chart)
+We list the plays that moved FP-WP the most, in either direction, and never fewer than three:
+
+1. Candidates: every model state except kneels and spikes, ranked by $|\mathrm{WPA}_k|$.
+2. Take them in that order, skipping any within 60 game-seconds of one already chosen, until there are five or the
+   next one moved less than 2 points.
+3. If that leaves fewer than three, relax the spacing to 20 seconds, then 0, until there are three.
+4. Show them in game order with the winner's chance before and after.
+
+## 3. Player credit
+| Play | Who is credited | EPA | WPA |
+|---|---|---|---|
+| Dropback | QB | full | full |
+| Pass target | receiver | full, **except interceptions**: what an incompletion from the same spot would have cost | same share of WPA |
+| Designed run | ball carrier | full | full |
+| Failed play (EPA < 0) | interceptor, else sacker(s), else tacklers and pass defender, split evenly | −EPA | −WPA |
+| Field goal / extra point | kicker | $3(\text{made} - \hat p_{FG})$, $1(\text{made} - 0.945)$ | FG play's WPA |
+| Punt | punter: receiving team's EP at the catch (or where the ball ended up) vs. punting team's EP before | see text | split by EPA size |
+| Punt return | returner: EP after the return vs. EP at the catch | | split by EPA size |
+| Kickoff return | returner: EP after the return vs. league-average kickoff (1.12) | | kickoff WPA |
+
+The incompletion counterfactual uses the house EP model: same yard line, next down (on 4th down, the opponent's
+1st-and-10 at that spot). Each special-teams role is centred on its league average per play (2026: kicker +0.02,
+kickoff returner +0.13, punter +0.15, punt returner +0.43), so an ordinary punt or return is worth zero.
+
+**Garbage time.** A snap counts in full when the offense's FP-WP before it is between 5% and 95%, and at one quarter
+outside that range. This affects only the Player of the Game score.
+
+## 4. Player of the Game
 $$
-\mathrm{Clutch}_j = \mathrm{WPA}_j - b_g\,\mathrm{EPA}_j .
+\text{Impact}_j = \sum_{k \in j} w_k\,\mathrm{EPA}_{jk} \;+\; \frac{\mathrm{WPA}_j}{b}, \qquad
+b = \frac{\sum_i \mathrm{EPA}_i\,\mathrm{WPA}_i}{\sum_i \mathrm{EPA}_i^2} \approx 0.019,
 $$
 
-A positive number means his production came when the game was on the line; a negative one means it came when the
-result was already settled. Fit across the whole season, the league slope is $b = 0.0188$ win probability per expected
-point. We use the game's own $b_g$ so that a high-scoring game and a defensive slog are each judged on their own terms.
+with $w_k \in \{1, \tfrac14\}$ the garbage-time weight and $b$ the league exchange rate between win probability and
+expected points, fit through the origin over every 2026 player-game. The Player of the Game is the highest-impact
+player **on the winning team with positive EPA and positive WPA**. The losing side's highest-impact player is named
+"best in a loss" when his impact is at least 60% of the winner's. Old rule vs. new over 192 decided 2026 games: the
+old rule picked a player from the losing team 18 times and a player with negative EPA twice; v2 changes the pick in
+42 games.
+
+The *Who won it* chart plots each player's EPA percentile against his WPA percentile, both against every 2026 game at
+his position. It replaces v1's "clutch" axis (WPA minus EPA × exchange rate), which rewarded mistakes made after the
+game was decided.
 
 ## Limitations
-- Splitting full credit between quarterback and receiver double-counts a passing play by design; the totals describe
-  involvement, not a partition of value.
-- Offensive linemen and coverage defenders who are not named in the play-by-play get no credit.
-- Clutch in one game is mostly noise as a talent measure; we use it to describe the game, not to rate players.
+- Offensive linemen and coverage players who are not named in the play-by-play get no credit.
+- On an interception the defender still gets the full value of the play, return included, so one pick can make a
+  defensive back Player of the Game.
+- Kickoff coverage units and penalties are not credited to individuals.
+- FP-WP has no team-strength term beyond the pregame spread.
 
 ## Reproduce
-`nfl/recap.py` (Player credit and Scatter sections).
+`nfl/wp_model.py` (train and validate FP-WP; writes `data/house_wp.pkl`, `data/wp_validation.json`),
+`nfl/credit.py` (player and special-teams credit, impact, Player of the Game), `nfl/recap.py` (swing plays).
 
 ## Changelog
-- **1.0 (Dec 2026):** first published version.
+- **2.0 (Dec 8, 2026):** house win probability; swing-play rule; interception split; special teams; garbage-time
+  weight; impact-based Player of the Game; clutch axis retired.
+- **1.0 (Dec 7, 2026):** nflverse win probability, full credit to QB and receiver, clutch residual.
 
 ## References
 - Baldwin, B. (2021). nflfastR EP, WP, CP, xYAC and xPass models. *Open Source Football.*
-- Carl, S. and Baldwin, B. nflfastR. R package, nflverse.
-- Burke, B. (2010). Win probability added. *Advanced NFL Stats.*
 - Lock, D. and Nettleton, D. (2014). Using random forests to estimate win probability before each play of an NFL game. *Journal of Quantitative Analysis in Sports* 10(2), 197-205.
+- Yurko, R., Ventura, S. and Horowitz, M. (2019). nflWAR: a reproducible method for offensive player evaluation in football. *Journal of Quantitative Analysis in Sports* 15(3), 163-183.
+- Ke, G. et al. (2017). LightGBM: a highly efficient gradient boosting decision tree. *NeurIPS 30.*

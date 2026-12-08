@@ -4,3 +4,7 @@ __pycache__/
 nhl/game/data/xg_model.pkl
 nhl/game/drafts/*.html
 nba/raw/
+nfl/data/league_credit*.pkl
+nfl/data/st_means.json
+nfl/data/st_team_games.pkl
+nfl/data/pbp_2026_merged.pkl

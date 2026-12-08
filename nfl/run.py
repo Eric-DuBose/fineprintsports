@@ -78,7 +78,9 @@ def main():
         if r.returncode:
             continue
         c = caption(gid)
-        c.update({"game_id": gid, "status": "draft", "png": f"NFL Recap {games.loc[gid, 'away_team']} at {games.loc[gid, 'home_team']}.png"})
+        qcr = json.loads((ROOT / f"raw/facts/{gid}.json").read_text()).get("qc", {"pass": False, "fails": ["no QC result"], "warns": []})
+        c["qc"] = qcr   # social/post.py refuses to post a recap whose model QC failed
+        c.update({"game_id": gid, "status": "draft" if qcr["pass"] else "held: model QC", "png": f"NFL Recap {games.loc[gid, 'away_team']} at {games.loc[gid, 'home_team']}.png"})
         cap_f.write_text(json.dumps(c, indent=1, ensure_ascii=False) + "\n")
         made.append(str(cap_f.relative_to(ROOT.parent)))
     print("drafted:", *made, sep="\n  ") if made else print("no new finals")

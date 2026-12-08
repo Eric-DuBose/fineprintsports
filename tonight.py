@@ -53,7 +53,7 @@ STATS = [("4", "<strong>Games today</strong>, starting at 1:00 PM."),
 BUZZ = {"COL@NYI": "Matinee", "CBJ@TBL": "Hot Hand", "NJD@NYR": "Rivals", "WSH@VAN": "Late Shift"}
 _t = lambda g: (lambda h, m: ((h + 12) if h < 11 else h, m))(*map(int, g[2].split(":")))  # "12:30" is noon; 1:00-10:59 are PM
 try:   # our own pregame model: 5v5 xG share (season + last 10) -> win chance; replaces outside odds
-    _T = pregame.table(); _R = pregame.ratings(_T); _LR, _N = pregame.fit(_T)
+    _ST, _LG = pregame.team_stats(); _T = pregame.table(); _R = pregame.ratings(_T); _LR, _N = pregame.fit(_T)
     MODEL = {}
     for _i, g in enumerate(GAMES):
         a, h = g[0], g[1]; ia, ih = [k for k, v in pregame.ID.items() if v == a][0], [k for k, v in pregame.ID.items() if v == h][0]
@@ -86,6 +86,53 @@ def bar(a, h, hp):
             f'<span style="color:{ch}">{hp:.0f}%</span></div>')
 
 
+METRICS = [("gf", "Goals for / game", "{:.2f}", False), ("ga", "Goals against / game", "{:.2f}", True),
+           ("sf", "Shots / game", "{:.1f}", False), ("pp", "Power play %", "{:.1f}", False),
+           ("pk", "Penalty kill %", "{:.1f}", False), ("xg", "xG share (5v5)", "{:.1f}", False)]
+
+
+def inks(a, h):
+    """(away, home) colors; if the two inks are close (e.g. two navies), lighten the away team so they read apart."""
+    c = lambda t: tuple(int(build.team_ink(t).lstrip("#")[i:i + 2], 16) for i in (0, 2, 4))
+    ca, ch = c(a), c(h)
+    if sum((x - y) ** 2 for x, y in zip(ca, ch)) ** .5 < 90:
+        return "#" + "".join(f"{int(x + (255 - x) * .55):02x}" for x in ca), build.team_ink(h)
+    return build.team_ink(a), build.team_ink(h)
+
+
+def donut(a, h, hp):
+    """Modeled winner as a ring split by win chance (the winner's color starts at the top)."""
+    ap = 100 - hp; IC = dict(zip((a, h), inks(a, h)))
+    (w, wp), (l, lp) = ((h, hp), (a, ap)) if hp >= ap else ((a, ap), (h, hp))
+    C = 2 * 3.14159 * 34
+    return (f'<div class="mw"><svg viewBox="0 0 90 90" width="76" height="76"><circle cx="45" cy="45" r="34" fill="none" stroke="{IC[l]}" stroke-width="13"/>'
+            f'<circle cx="45" cy="45" r="34" fill="none" stroke="{IC[w]}" stroke-width="13" stroke-dasharray="{C * wp / 100:.1f} {C:.1f}" transform="rotate(-90 45 45)"/>'
+            f'<circle cx="45" cy="45" r="27.5" fill="none" stroke="#F4EFE6" stroke-width="2"/></svg>'
+            f'<div class="mt"><span class="k">MODELED WINNER</span>'
+            f'<span class="w" style="color:{IC[w]}">{html.escape(teams[w]["name"])} <b>{wp:.1f}%</b></span>'
+            f'<span class="l" style="color:{IC[l]}">{html.escape(teams[l]["name"])} {lp:.1f}%</span></div></div>')
+
+
+def dots(a, h):
+    """Six-metric dot plot. Filled dot = year to date, ring = last 10, on a league-range axis; better is always to the right."""
+    ca, ch = inks(a, h)
+    rows = []
+    for k, label, fmt, low in METRICS:
+        lo, hi = _LG[k]; pad = (hi - lo) * .08; lo -= pad; hi += pad
+        pos = lambda v: min(max((v - lo) / (hi - lo), 0), 1) * 100
+        if low: pos = (lambda f: (lambda v: 100 - f(v)))(pos)
+        def dot(t, c, i):
+            v = _ST[t][k][i]; x = pos(v)
+            st = f"background:{c}" if i == 0 else f"background:#F4EFE6;border:2.5px solid {c}"
+            return f'<i class="dt {"y" if i == 0 else "l"}" style="left:{x:.1f}%;{st}"></i>'
+        nums = lambda t, c: (f'<span class="nv" style="color:{c}"><b>{fmt.format(_ST[t][k][0])}</b>'
+                             f'<em>{fmt.format(_ST[t][k][1])}</em></span>')
+        rows.append(f'<div class="mr">{nums(a, ca)}<div class="mc"><span class="ml">{label}</span><div class="ax">'
+                    f'{dot(a, ca, 0)}{dot(h, ch, 0)}{dot(a, ca, 1)}{dot(h, ch, 1)}</div></div>{nums(h, ch)}</div>')
+    head_ = f'<div class="mh"><span style="color:{ca}">{html.escape(teams[a]["name"])}</span><span class="lg"><i class="dt y" style="background:#6E655A"></i>YTD <i class="dt l" style="border:2.5px solid #6E655A"></i>LAST 10 <em>· better →</em></span><span style="color:{ch}">{html.escape(teams[h]["name"])}</span></div>'
+    return f'<div class="dp">{head_}{"".join(rows)}</div>'
+
+
 def xgline(a, h):
     """Model strip: 5v5 xG share, season and last 10, each side in its team color."""
     m = MODEL.get(f"{a}@{h}")
@@ -114,11 +161,14 @@ def card(g):
     a, h, tm, tv, hp, i, w, n, s = g
     g_on = f"{a}@{h}" in GOTN
     hd = head(a, h, tm, tv).replace('<span class="tag">', '<span class="tag big">GAME OF THE NIGHT</span><span class="tag">', 1) if g_on else head(a, h, tm, tv)
-    return f"""<div class="card{' star' if s else ''}{' gotn' if g_on else ''}">{hd}
-      <div class="match"><span class="tn" style="color:{build.team_ink(a)}">{nm(a)}</span><span class="ts">{sub(a)}</span>
-        <span class="at">at</span>
-        <span class="tn" style="color:{build.team_ink(h)}">{nm(h)}</span><span class="ts">{sub(h)}</span></div>
-      {bar(a, h, hp)}{xgline(a, h)}{bullets(i, w, n, s)}</div>"""
+    ifs = i if isinstance(i, list) else [i]
+    li = "".join(f"<li>{x}</li>" for x in ifs + [x for x in (w, n) if x])
+    return f"""<div class="card{' gotn' if g_on else ''}"><div class="info">{hd}
+      <div class="tm"><span class="tn" style="color:{build.team_ink(a)}">{nm(a)}</span><span class="ts">{sub(a)}</span></div>
+      <div class="at">at</div>
+      <div class="tm"><span class="tn" style="color:{build.team_ink(h)}">{nm(h)}</span><span class="ts">{sub(h)}</span></div>
+      <ul class="bl">{li}</ul></div>
+      <div class="stat-side">{donut(a, h, hp)}{dots(a, h)}</div></div>"""
 
 
 def hero():
@@ -177,7 +227,7 @@ h1 em{color:var(--red)}
 .bl li.starline::before{display:none}
 .hero .bl li{font-size:14px;padding-left:16px}.hero .bl li::before{top:8.5px;width:7px;height:7px}
 .grid{display:grid;grid-template-columns:1fr 1fr;column-gap:30px;flex:1;align-content:space-between;margin-top:4px}
-.card{border-top:2px solid var(--ink);padding:7px 0 6px}
+.card{border-top:2px solid var(--ink);padding:7px 0 6px;display:grid;grid-template-columns:44% 1fr;column-gap:26px}
 .card.star{border-top-color:var(--red)}
 .match{display:flex;align-items:baseline;gap:7px;margin-top:4px;white-space:nowrap}
 .match .tn{font-weight:700;font-size:20px;line-height:1.1}
@@ -221,6 +271,25 @@ h1 em{color:var(--red)}
 .dense .match .ts{font-size:10.5px}.dense .card .bar{height:4px;margin-top:4px}.dense .pct{font-size:11px;margin-top:1px}
 .dense .time{font-size:17px}.dense .tag,.dense .tv{font-size:10px;padding:2px 6px}.dense .noline{font-size:9.5px;margin-top:4px;padding-top:2px}
 .dense .stat .n{font-size:44px}.dense .stat{padding:5px 14px 5px 0}.dense .bl li.starline{padding:1px 6px;margin-top:2px;font-size:12px}
+.info{min-width:0}.info .tm{display:flex;align-items:baseline;gap:8px;white-space:nowrap}
+.info .tn{font-size:34px;line-height:1.12}.info .ts{font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--mute)}
+.info .at{font-style:italic;font-size:18px;color:var(--mute);margin:0 0 0 2px;line-height:1}
+.info .bl{margin-top:8px}.info .bl li{font-size:14.5px;line-height:1.3;padding:2px 0 2px 16px}.info .bl li::before{top:8px}
+.stat-side{border-left:1px solid #1A161230;padding-left:24px;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.mw{display:flex;align-items:center;gap:14px;margin-bottom:2px}.mt{display:flex;flex-direction:column;gap:1px}
+.mt .k{font-size:10px;font-weight:800;letter-spacing:.2em;color:var(--mute)}
+.mt .w{font-family:Lora,serif;font-weight:700;font-size:26px;line-height:1.1}.mt .w b{font-family:Inter;font-weight:800}
+.mt .l{font-size:15px;font-weight:700}
+.dp{display:flex;flex-direction:column;gap:3px}
+.mh{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:800;padding-bottom:3px;border-bottom:1px solid #1A161230}
+.mh .lg{font-size:9.5px;letter-spacing:.14em;color:var(--mute);font-weight:700;display:flex;align-items:center;gap:5px}.mh .lg em{font-style:normal;letter-spacing:.06em}
+.mr{display:grid;grid-template-columns:84px 1fr 84px;align-items:center;column-gap:8px}
+.nv{display:flex;align-items:baseline;gap:5px;line-height:1.1;font-variant-numeric:tabular-nums}.nv b{font-size:16px;font-weight:800}.nv em{font-style:normal;font-size:11.5px;font-weight:700;opacity:.8}
+.mr .nv:last-child{flex-direction:row-reverse}.mr .nv:first-child{text-align:left}
+.mc{display:flex;flex-direction:column;gap:3px}.ml{text-align:center;font-size:10px;font-weight:700;letter-spacing:.12em;color:var(--mute);text-transform:uppercase}
+.ax{position:relative;height:15px;margin:0 7px}.ax::before{content:"";position:absolute;left:-7px;right:-7px;top:6.5px;height:2px;background:#6E655A40}
+.dt{display:inline-block;width:13px;height:13px;border-radius:50%}.ax .dt{position:absolute;top:0;margin-left:-7px;width:14px;height:14px}
+.mh .lg .dt{width:9px;height:9px;position:static}
 footer{display:flex;justify-content:space-between;gap:24px;border-top:1px solid var(--ink);padding-top:8px;margin-top:8px;font-size:11px;color:var(--mute);line-height:1.5}
 footer b{color:var(--ink)}
 """
@@ -240,7 +309,7 @@ def render(out):
     <div class="grid">{''.join(card(g) for g in GAMES)}</div>
     <footer>
       <div><b>Standings impact</b> comes from every regulation and OT result of tonight's games run through the standings (NHL tiebreaks).
-        <b>★ 3-2-1</b> appears only where a hypothetical playoff flip is possible.</div>
+        </div>
       <div style="text-align:right;white-space:nowrap"><b>Win chance</b> our model: 5v5 FP-xG share, 60% season / 40% last 10, plus home ice · <b>TV</b> US national<br>Standings: NHL via Hockey-Reference</div>
     </footer></div></body></html>"""
     h = out.with_suffix(".html"); h.write_text(page)

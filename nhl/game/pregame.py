@@ -12,7 +12,7 @@ import xg
 
 ID = {1: "NJD", 2: "NYI", 3: "NYR", 4: "PHI", 5: "PIT", 6: "BOS", 7: "BUF", 8: "MTL", 9: "OTT", 10: "TOR", 12: "CAR", 13: "FLA",
       14: "TBL", 15: "WSH", 16: "CHI", 17: "DET", 18: "NSH", 19: "STL", 20: "CGY", 21: "COL", 22: "EDM", 23: "VAN", 24: "ANA",
-      25: "DAL", 26: "LAK", 28: "SJS", 29: "CBJ", 30: "MIN", 52: "WPG", 53: "UTA", 54: "VGK", 55: "SEA"}
+      25: "DAL", 26: "LAK", 28: "SJS", 29: "CBJ", 30: "MIN", 52: "WPG", 68: "UTA", 54: "VGK", 55: "SEA"}
 SEASON = 20262027
 LAST = 10
 
@@ -87,3 +87,37 @@ if __name__ == "__main__":
     p = lr.predict_proba(np.array(X))[:, 1]; y = np.array(y)
     ll = -np.mean(y * np.log(p) + (1 - y) * np.log(1 - p)); base = -np.mean(y * np.log(y.mean()) + (1 - y) * np.log(1 - y.mean()))
     print(f"train {n} test {len(y)}  logloss {ll:.4f}  home-rate baseline {base:.4f}  coin .6931  acc {((p>.5)==y).mean():.3f}  coef {lr.coef_[0][0]:.2f} icpt {lr.intercept_[0]:.3f}")
+
+
+def team_stats():
+    """team abbr -> {metric: (YTD, last 10)} for the tonight card, plus league (min, max) per metric over YTD and L10.
+    Metrics: gf, ga (per game), sf (shots on goal per game), pp, pk (%), xg (5v5 xG share, %).
+    Power plays = opponent minors (2 or 4 min), offsetting same-second minors dropped; PP goal = scorer had more skaters."""
+    ev = xg.load([str(SEASON)]); ev = ev[ev.season == SEASON]
+    T = table().set_index("gid")
+    rows = []
+    for gid, g in ev.groupby("game_id"):
+        if gid not in T.index: continue
+        h, a = int(g.home_id.iloc[0]), int(g.away_id.iloc[0])
+        gl = g[(g.type == "goal") & (g.period_type != "SO")]
+        sog = g[g.type.isin(["shot-on-goal", "goal"]) & (g.period_type != "SO")]
+        pn = g[(g.type == "penalty") & g.pen_min.isin([2, 4])]
+        keys = pn.groupby(["period", "sec"]).team_id.nunique(); off = set(keys[keys > 1].index)
+        pn = pn[[(p, s) not in off for p, s in zip(pn.period, pn.sec)]]
+        sk = lambda s, home: (int(s) // 10 % 10) if home else (int(s) // 100 % 10)
+        for tm, opp, home in ((h, a, True), (a, h, False)):
+            mine, theirs = gl[gl.team_id == tm], gl[gl.team_id == opp]
+            ppg = sum(sk(s, home) > sk(s, not home) for s in mine.situation)
+            ppga = sum(sk(s, not home) > sk(s, home) for s in theirs.situation)
+            x = T.loc[gid]
+            rows.append(dict(gid=gid, team=ID[tm], gf=len(mine), ga=len(theirs), sf=int((sog.team_id == tm).sum()),
+                             ppg=ppg, ppo=int((pn.team_id == opp).sum()), ppga=ppga, pko=int((pn.team_id == tm).sum()),
+                             xf=x.xh if home else x.xa, xa=x.xa if home else x.xh))
+    R = pd.DataFrame(rows).sort_values("gid")
+    def calc(g):
+        pct = lambda n, d: 100 * n.sum() / d.sum() if d.sum() else 0.0
+        return dict(gf=g.gf.mean(), ga=g.ga.mean(), sf=g.sf.mean(), pp=pct(g.ppg, g.ppo), pk=100 - pct(g.ppga, g.pko),
+                    xg=pct(g.xf, g.xf + g.xa))
+    out = {tm: {k: (v, calc(g.tail(LAST))[k]) for k, v in calc(g).items()} for tm, g in R.groupby("team")}
+    lg = {k: (min(v[k][0] for v in out.values()), max(v[k][0] for v in out.values())) for k in ("gf", "ga", "sf", "pp", "pk", "xg")}  # YTD range sets the axis
+    return out, lg

@@ -18,6 +18,10 @@ try:
     TAGS = {k: v for k, v in json.load(open(ROOT / "ref/hashtags.json")).items() if not k.startswith("_")}
 except FileNotFoundError:
     TAGS = {}
+# hashtags.json is keyed by ESPN codes (SA, GS, NY...); standings use SAS, GSW, NYK... so add both spellings
+for _e, _s in {"GS": "GSW", "NO": "NOP", "NY": "NYK", "SA": "SAS", "UTAH": "UTA", "WSH": "WAS"}.items():
+    if _e in TAGS:
+        TAGS.setdefault(_s, TAGS[_e])
 
 
 def tag(abbr, name):

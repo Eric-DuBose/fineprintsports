@@ -55,10 +55,11 @@ Approved by Eric on Dec 7 2026: every NBA game's recap posts to X and Bluesky af
 - Hand-written `nba/stories/<id>.json` always wins over Claude's copy.
 
 ## NBA Schedule card (`nba/tonight.py`, model in `nba/predict.py`)
-Title is "NBA Schedule"; the date sits in the masthead. Each game: modeled winner with probability (plain text, no charts), projected
-final score, season series and situation notes on the left; on the right the numbers for both teams, season value, league rank and last-10 trend with an arrow
-(net rating, offense, defense, shot-quality margin, eFG%, turnover %, offensive rebound %). Rows thin out as the slate grows
-(4 games: 7 rows, 5-6: 4, 7-8: 3, 9-10: 3, 11+: 2; 13+ hides the tile strip). Checked at 4, 6, 8, 10, 12 and 14 games.
+Games sit at the top under a one-line header (title "NBA Schedule", date in the masthead). Featured games get the full card: modeled winner and
+projected score as one plain line, notes (season series, streaks, seeding), and seven stat rows with the season number, league rank and last-10
+number with a trend arrow. How many are featured follows the NHL card's volume rule: 4 or fewer games all full, 5-7 three, 8-11 two, 12+ one.
+Featured = Game of the Night, then the highest-scoring matchups. Everything else is a compact row: both teams' season value, last-10 value and
+arrow for net rating, offense, defense and shot quality (real values, no ranks). Checked at 4, 6, 8, 12 and 14 games. No charts, one font (Inter).
 
 Game of the Night is modeled (`gotn_score`): team quality by net-rating rank (40), closeness by projected margin (30), seeding stakes (20),
 win streaks (10). The card prints the reason. `nba/data/gotn_<date>.json` still feeds the recap.

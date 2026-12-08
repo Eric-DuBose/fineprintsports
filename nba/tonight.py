@@ -370,6 +370,34 @@ def card(g, A, H, sc, date, tabs, dens, rk, n_games=0):
       <div class="rc"><div class="sh"><span></span><div class="tb"><span><b style="color:{ca}">{html.escape(A['code'])}</b> YTD</span><span>RANK</span><span>LAST 10</span></div><div class="tb"><span><b style="color:{ch}">{html.escape(H['code'])}</b> YTD</span><span>RANK</span><span>LAST 10</span></div></div>{panel}</div></div>"""
 
 
+def row(g, A, H, tabs):
+    """Compact game row (slates with many games): matchup and modeled winner on the left; each team's season number
+    and last-10 number with a trend arrow for four stats on the right. Real values, no ranks."""
+    pr = g["pred"]; ph = pr["p_home"]
+    fav = H if ph >= 0.5 else A
+    pf = max(ph, 1 - ph)
+    sf, sd = (pr["score_home"], pr["score_away"]) if fav is H else (pr["score_away"], pr["score_home"])
+    ca, ch = team_ink(A["team"]), team_ink(H["team"])
+    stats = [r for r in ROWS if r[0] in ("net", "ortg", "drtg", "fpm")]
+
+    def line(t, col):
+        out = f'<span class="rc2" style="color:{col}">{html.escape(t["code"])}</span>'
+        for k, lab, hi, fmt in stats:
+            ytd, l10 = tabs["ytd"][k].get(t["code"]), tabs["l10"][k].get(t["code"])
+            if ytd is None or l10 is None:
+                out += '<span></span>'
+                continue
+            f = lambda v: fmt.format(v).replace("-", "−")
+            d = (l10 - ytd) * (1 if hi else -1)
+            arrow, cls = ("▬", "fl") if abs(l10 - ytd) < THRESH[k] else (("▲", "up") if d > 0 else ("▼", "dn"))
+            out += f'<span class="g"><b>{f(ytd)}</b><span class="l10 {cls}">{f(l10)} <i>{arrow}</i></span></span>'
+        return f'<div class="rln">{out}</div>'
+    return f"""<div class="crow2"><div class="rl"><div class="rt">{g['time_et']} ET · {html.escape(g['tv'])}</div>
+      <div class="rm"><b style="color:{ca}">{html.escape(A['name'])}</b> {A['w']}-{A['l']} <i>at</i> <b style="color:{ch}">{html.escape(H['name'])}</b> {H['w']}-{H['l']}</div>
+      <div class="rw" style="color:{team_ink(fav['team'])}">Modeled winner: <b>{html.escape(fav['name'])}</b> {pf * 100:.0f}% · projected {sf}-{sd}</div></div>
+      <div class="rr2">{line(A, ca)}{line(H, ch)}</div></div>"""
+
+
 CSS = """
 :root{--paper:#F4EFE6;--ink:#1A1612;--red:#B4361B;--mute:#3B342C;--up:#1E7A4C;--dn:#B4361B}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -384,7 +412,7 @@ h1{font-weight:800;font-size:46px;line-height:1.02;margin-top:2px;letter-spacing
 .stat+.stat{border-left:1px solid #1A161230;padding-left:16px}
 .stat b{font-weight:800;font-size:36px;line-height:1;color:var(--red);white-space:nowrap}
 .stat span{font-size:13.5px;line-height:1.3;color:var(--mute)}.stat span strong{color:var(--ink)}
-.grid{display:flex;flex-direction:column;justify-content:space-evenly;flex:1}
+.grid{display:flex;flex-direction:column;flex:1;margin-top:4px}.grid>.card{flex:1 1 auto}
 .card{border-top:2px solid var(--ink);padding:10px 0 8px;display:grid;grid-template-columns:440px 1fr;column-gap:30px;align-items:center}
 .card.gotn{border-top:5px solid var(--ink);background:linear-gradient(180deg,#B4361B0D,transparent 75%)}
 .crow{display:flex;align-items:center;gap:10px}
@@ -426,6 +454,16 @@ h1{font-weight:800;font-size:46px;line-height:1.02;margin-top:2px;letter-spacing
 .tiny{--rp:2.5px}.tiny .card{padding:4px 0 3px}.tiny .sh{padding-bottom:3px}.tiny .sl{font-size:12px}.tiny .n{font-size:13px}.tiny .l10{font-size:12px}.tiny .rk{font-size:11px}
 .tiny .why{display:none}.micro .stats{display:none}.micro .top{padding-bottom:4px}.micro h1{font-size:32px}
 .tiny .time{font-size:14px}.tiny .tv{font-size:10px;padding:2px 5px}.tiny .tag{font-size:10px;padding:2px 6px}.tiny .crow{gap:6px}
+.top{display:flex;align-items:baseline;gap:18px;padding-bottom:6px}.top h1{font-size:34px;margin-top:0}.top .kicker{order:2}
+.sect{font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--mute);border-top:2px solid var(--ink);padding:8px 0 3px;display:grid;grid-template-columns:440px 1fr;column-gap:30px}
+.sect .cols{display:grid;grid-template-columns:34px repeat(4,1fr);column-gap:10px}.sect .cols span{white-space:nowrap}
+.crow2{border-top:1px solid #1A161230;padding:5px 0;display:grid;grid-template-columns:440px 1fr;column-gap:30px;align-items:center}
+.rt{font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--mute)}
+.rm{font-size:15px;font-weight:600;color:var(--mute);white-space:nowrap}.rm b{font-weight:800;font-size:16px}.rm i{font-style:normal;font-size:12px}
+.rw{font-size:12.5px;white-space:nowrap}.rw b{font-weight:800}
+.rln{display:grid;grid-template-columns:34px repeat(4,1fr);column-gap:10px;align-items:baseline;padding:1px 0}
+.rc2{font-size:12px;font-weight:800;letter-spacing:.05em}
+.rln .g{display:flex;gap:8px;align-items:baseline;white-space:nowrap}.rln .g b{font-size:14.5px;font-weight:800}.rln .l10{font-size:12.5px}
 footer{display:flex;justify-content:space-between;gap:24px;border-top:1px solid var(--ink);padding-top:8px;margin-top:6px;font-size:11px;color:var(--mute);line-height:1.5}
 footer b{color:var(--ink)}
 """
@@ -441,26 +479,24 @@ def render(date, headline, out, source):
     best["gotn"] = True
     gf = ROOT / "data" / f"gotn_{date}.json"   # read by nba/live.py: that game's recap gets the Game of the Night treatment
     gf.write_text(json.dumps({"date": str(date), "away": best["away"], "home": best["home"]}) + "\n")
-    games.sort(key=lambda g: (not g.get("gotn"),))  # GOTN first, then tip-off order (slate is in tip order)
     n = len(games)
-    dens = "full" if n <= 4 else "mid" if n <= 6 else "dense" if n <= 8 else "tiny"
-    close = min(games, key=lambda g: abs(g["margin"]))
-    fav = max(games, key=lambda g: abs(g["p_home"] - 0.5))
-    pf = max(fav["p_home"], 1 - fav["p_home"])
-    fav_t = T[fav["home"]] if fav["p_home"] >= 0.5 else T[fav["away"]]
-    first = sorted(games, key=lambda g: g.get("start", ""))[0]["time_et"]
-    stats = [(str(n), f"<strong>Game{'s' if n != 1 else ''} tonight</strong>, first tip at {first} PM ET."),
-             (f"{abs(close['margin']):.0f}", f"<strong>Closest call</strong> by our model: {html.escape(T[close['away']]['name'])} at "
-                                              f"{html.escape(T[close['home']]['name'])}, a {abs(close['margin']):.0f}-point game."),
-             (f"{pf * 100:.0f}%", f"<strong>Biggest favorite:</strong> {html.escape(fav_t['name'])} by our model.")]
-    cards = ''.join(card(g, T[g['away']], T[g['home']], sc, date, tabs, dens, rk, n) for g in games)
+    nfull = 4 if n <= 4 else 3 if n <= 7 else 2 if n <= 11 else 1   # same volume rule as the NHL card
+    ranked = sorted(games, key=lambda g: (not g.get("gotn"), -g["score"]))
+    feat = ranked[:nfull]
+    feat.sort(key=lambda g: (not g.get("gotn"), g.get("start", ""), g["time_et"]))
+    rest = [g for g in games if g not in feat]
+    cards = ''.join(card(g, T[g['away']], T[g['home']], sc, date, tabs, "full", rk, n) for g in feat)
+    if rest:
+        heads = "".join(f"<span>{h}</span>" for h in ("NET RATING", "OFFENSE", "DEFENSE", "SHOT QUALITY"))
+        cards += (f'<div class="sect"><span>ALSO TONIGHT · SEASON NUMBER, THEN LAST 10 AND TREND</span>'
+                  f'<div class="cols"><span></span>{heads}</div></div>' + ''.join(row(g, T[g['away']], T[g['home']], tabs) for g in rest))
+    dens = "full"
     day = f"{date:%A}, {date:%B} {date.day}, {date.year}"
     last = date - dt.timedelta(days=1)
     inj_txt = " Injuries: ESPN report at the time of publishing; players out cost their team points over a replacement." if inj else ""
-    page = f"""<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body><div class="page {dens}{" micro" if n >= 13 else ""}">
+    page = f"""<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body><div class="page full">
     {masthead_html("basketball", size=40, word=24, center=day)}
     <header class="top"><div class="kicker">TONIGHT · {n} GAME{'' if n == 1 else 'S'}</div><h1>{headline or 'NBA Schedule'}</h1></header>
-    <div class="stats">{''.join(f'<div class="stat"><b>{a}</b><span>{b}</span></div>' for a, b in stats)}</div>
     <div class="grid">{cards}</div>
     <footer>
       <div><b>Model:</b> Fine Print team ratings (real margin plus the margin the shots deserved), fitted home court, back-to-backs{', injuries' if inj else ''};

@@ -55,8 +55,8 @@ Approved by Eric on Dec 7 2026: every NBA game's recap posts to X and Bluesky af
 - Hand-written `nba/stories/<id>.json` always wins over Claude's copy.
 
 ## NBA Schedule card (`nba/tonight.py`, model in `nba/predict.py`)
-Title is "NBA Schedule"; the date sits in the masthead. Each game: modeled winner with probability (ring, not a bar), projected
-final score, season series and situation notes on the left; on the right a dot comparison of both teams, year to date and last 10
+Title is "NBA Schedule"; the date sits in the masthead. Each game: modeled winner with probability (plain text, no charts), projected
+final score, season series and situation notes on the left; on the right the numbers for both teams, season value, league rank and last-10 trend with an arrow
 (net rating, offense, defense, shot-quality margin, eFG%, turnover %, offensive rebound %). Rows thin out as the slate grows
 (4 games: 7 rows, 5-6: 4, 7-8: 3, 9-10: 3, 11+: 2; 13+ hides the tile strip). Checked at 4, 6, 8, 10, 12 and 14 games.
 

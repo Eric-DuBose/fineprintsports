@@ -206,33 +206,32 @@ def stat_tables(date):
     return out
 
 
-def dots(stat, win, tabs, A, H, better_hi, fmt):
-    """One dumbbell: both teams' values on the league's range for that stat, better always to the right."""
-    tab = tabs[win][stat]
-    va, vh = tab.get(A["code"]), tab.get(H["code"])
-    if va is None or vh is None:
-        return '<div class="dp"></div>'
-    vals = list(tab.values()); lo, hi = min(vals), max(vals)
-    pos = lambda v: (v - lo) / ((hi - lo) or 1) if better_hi else (hi - v) / ((hi - lo) or 1)
-    pa, ph = pos(va), pos(vh)
-    ca, ch = team_ink(A["team"]), team_ink(H["team"])
-    lead = (va > vh) == better_hi
-    wa, wh = ("800", "500") if lead else ("500", "800")
-    x0, x1 = min(pa, ph) * 100, max(pa, ph) * 100
-    return (f'<div class="dp"><span class="v" style="color:{ca};font-weight:{wa}">{fmt.format(va).replace("-", "−")}</span>'
-            f'<div class="tr"><i class="ln" style="left:{x0:.1f}%;width:{x1 - x0:.1f}%"></i>'
-            f'<b style="left:{pa * 100:.1f}%;background:{ca}"></b><b style="left:{ph * 100:.1f}%;background:{ch}"></b></div>'
-            f'<span class="v" style="color:{ch};font-weight:{wh}">{fmt.format(vh).replace("-", "−")}</span></div>')
+THRESH = {"net": 1.0, "ortg": 1.0, "drtg": 1.0, "fpm": 1.0, "efg": 0.01, "tovr": 0.01, "orbr": 0.01}
 
 
-def donut(pa, ca, ch, size=62):
-    """Modeled win probability as a ring split by chance (away left to right around the circle), not a bar."""
-    r, c = 15.9155, 2 * 3.14159265 * 15.9155
-    la = pa * c
-    return (f'<svg width="{size}" height="{size}" viewBox="0 0 42 42" style="flex:none">'
-            f'<circle cx="21" cy="21" r="{r}" fill="none" stroke="{ch}" stroke-width="6"/>'
-            f'<circle cx="21" cy="21" r="{r}" fill="none" stroke="{ca}" stroke-width="6" stroke-dasharray="{la:.2f} {c - la:.2f}" '
-            f'stroke-dashoffset="{c / 4:.2f}"/><circle cx="21" cy="21" r="{r - 3.6}" fill="#F4EFE6"/></svg>')
+def ordinal(n):
+    return f"{n}{'th' if 10 <= n % 100 <= 20 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')}"
+
+
+def cells(stat, tabs, code, better_hi, fmt):
+    """HTML for one team on one stat row: the number (year to date), rank in the league (1 = best), last-10 number with a trend arrow."""
+    ytd, l10 = tabs["ytd"][stat], tabs["l10"][stat]
+    if code not in ytd:
+        return '<span></span><span></span><span></span>'
+    order = sorted(ytd, key=lambda t: -ytd[t] if better_hi else ytd[t])
+    rank = order.index(code) + 1
+    f = lambda v: fmt.format(v).replace("-", "−")
+    out = f'<span class="n">{f(ytd[code])}</span><span class="rk">{ordinal(rank)}</span>'
+    if code in l10:
+        d = (l10[code] - ytd[code]) * (1 if better_hi else -1)
+        if abs(l10[code] - ytd[code]) < THRESH[stat]:
+            arrow, cls = "▬", "fl"
+        else:
+            arrow, cls = ("▲", "up") if d > 0 else ("▼", "dn")
+        out += f'<span class="l10 {cls}">{f(l10[code])} <i>{arrow}</i></span>'
+    else:
+        out += '<span></span>'
+    return out
 
 
 # ---------- notes for the card ----------
@@ -358,7 +357,7 @@ def card(g, A, H, sc, date, tabs, dens, rk, n_games=0):
     nrows = [r for r in ROWS][:(3 if dens == "tiny" and n_games <= 10 else NROWS[dens])]
     ca, ch = team_ink(A["team"]), team_ink(H["team"])
     panel = "".join(
-        f'<div class="sr"><span class="sl">{lab}</span>{dots(k, "ytd", tabs, A, H, hi, fmt)}{dots(k, "l10", tabs, A, H, hi, fmt)}</div>'
+        f'<div class="sr"><span class="sl">{lab}</span><div class="tb">{cells(k, tabs, A["code"], hi, fmt)}</div><div class="tb">{cells(k, tabs, H["code"], hi, fmt)}</div></div>'
         for k, lab, hi, fmt in nrows)
     return f"""<div class="card{' gotn' if g.get('gotn') else ''}">
       <div class="lc">
@@ -366,74 +365,68 @@ def card(g, A, H, sc, date, tabs, dens, rk, n_games=0):
         <div class="match"><div><span class="tn" style="color:{ca}">{html.escape(A['name'])}</span> <span class="ts">{sub(A)}</span></div>
           <div class="at">at</div>
           <div><span class="tn" style="color:{ch}">{html.escape(H['name'])}</span> <span class="ts">{sub(H)}</span></div></div>
-        <div class="pred">{donut(1 - ph, ca, ch, {'full': 62, 'mid': 50, 'dense': 40, 'tiny': 34}[dens])}<div class="pt"><div class="pk">MODELED WINNER</div>
-          <div class="pw" style="color:{team_ink(fav['team'])}">{html.escape(fav['name'])} <span>{pf * 100:.0f}%</span></div>
-          <div class="ps">Projected final: <b>{html.escape(fav['name'])} {sf}</b>, {html.escape(dog['name'])} {sd}</div></div></div>
+        <div class="pred" style="color:{team_ink(fav['team'])}">Modeled winner: <b>{html.escape(fav['name'])}</b> {pf * 100:.0f}% · projected {sf}-{sd}</div>
         <ul class="bl">{bl}</ul></div>
-      <div class="rc"><div class="sh"><span class="who"><b style="background:{ca}"></b>{html.escape(A['code'])}<b style="background:{ch}"></b>{html.escape(H['code'])}</span>
-        <span class="wn">YEAR TO DATE</span><span class="wn">LAST 10</span></div>{panel}</div></div>"""
+      <div class="rc"><div class="sh"><span></span><div class="tb"><span><b style="color:{ca}">{html.escape(A['code'])}</b> YTD</span><span>RANK</span><span>LAST 10</span></div><div class="tb"><span><b style="color:{ch}">{html.escape(H['code'])}</b> YTD</span><span>RANK</span><span>LAST 10</span></div></div>{panel}</div></div>"""
 
 
 CSS = """
-:root{--paper:#F4EFE6;--ink:#1A1612;--red:#B4361B}
+:root{--paper:#F4EFE6;--ink:#1A1612;--red:#B4361B;--mute:#3B342C;--up:#1E7A4C;--dn:#B4361B}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:1200px;height:1500px;background:var(--paper)}
 body{font-family:Inter,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
 .page{width:1200px;height:1500px;padding:16px 46px 12px;display:flex;flex-direction:column}
-h1,.tn,.time,.at,.stat b,.pw{font-family:Lora,serif}
 .top{border-bottom:3px double var(--ink);padding-bottom:10px}
 .kicker{font-size:13px;font-weight:800;letter-spacing:.22em;color:var(--red)}
-h1{font-weight:700;font-size:50px;line-height:1.02;margin-top:2px}
+h1{font-weight:800;font-size:46px;line-height:1.02;margin-top:2px;letter-spacing:-.01em}
 .stats{display:grid;grid-template-columns:1fr 1fr 1fr;border-bottom:1px solid var(--ink)}
 .stat{display:flex;align-items:center;gap:12px;padding:9px 16px 9px 0}
 .stat+.stat{border-left:1px solid #1A161230;padding-left:16px}
-.stat b{font-weight:700;font-size:40px;line-height:1;color:var(--red);white-space:nowrap}
-.stat span{font-size:13.5px;line-height:1.3;color:#3B342C}.stat span strong{color:var(--ink)}
+.stat b{font-weight:800;font-size:36px;line-height:1;color:var(--red);white-space:nowrap}
+.stat span{font-size:13.5px;line-height:1.3;color:var(--mute)}.stat span strong{color:var(--ink)}
 .grid{display:flex;flex-direction:column;justify-content:space-evenly;flex:1}
-.card{border-top:2px solid var(--ink);padding:10px 0 8px;display:grid;grid-template-columns:480px 1fr;column-gap:26px;align-items:center}
+.card{border-top:2px solid var(--ink);padding:10px 0 8px;display:grid;grid-template-columns:440px 1fr;column-gap:30px;align-items:center}
 .card.gotn{border-top:5px solid var(--ink);background:linear-gradient(180deg,#B4361B0D,transparent 75%)}
 .crow{display:flex;align-items:center;gap:10px}
 .tag{font-size:12px;font-weight:800;letter-spacing:.16em;color:#fff;background:var(--red);border-radius:3px;padding:3px 8px;white-space:nowrap}
-.why{font-size:12.5px;font-weight:600;color:#3B342C;margin-top:4px}
-.time{margin-left:auto;font-weight:700;font-size:21px;display:flex;align-items:baseline;gap:6px;white-space:nowrap}
-.time em{font-family:Inter;font-style:normal;font-size:11px;color:#3B342C;font-weight:700;letter-spacing:.1em}
-.tv{font-family:Inter;font-size:11.5px;font-weight:800;letter-spacing:.1em;color:#fff;background:var(--ink);border-radius:3px;padding:3px 7px;margin-left:4px;align-self:center}
+.why{font-size:13px;font-weight:600;color:var(--mute);margin-top:4px}
+.time{margin-left:auto;font-weight:800;font-size:20px;display:flex;align-items:baseline;gap:6px;white-space:nowrap}
+.time em{font-style:normal;font-size:11px;color:var(--mute);font-weight:700;letter-spacing:.1em}
+.tv{font-size:11.5px;font-weight:800;letter-spacing:.1em;color:#fff;background:var(--ink);border-radius:3px;padding:3px 7px;margin-left:4px;align-self:center}
 .match{margin-top:5px}.match>div{white-space:nowrap}
-.match .tn{font-weight:700;font-size:29px;line-height:1.05}
-.card.gotn .match .tn{font-style:italic}
-.match .ts{font-size:13px;font-weight:700;letter-spacing:.05em;color:#3B342C;margin-left:6px}
-.match .at{font-style:italic;font-size:17px;color:#3B342C;line-height:1}
-.pred{display:flex;align-items:center;gap:12px;margin-top:6px;padding:6px 0;border-top:1px solid #1A161230;border-bottom:1px solid #1A161230}
-.pk{font-size:10.5px;font-weight:800;letter-spacing:.2em;color:#3B342C}
-.pw{font-weight:700;font-size:25px;line-height:1.1}.pw span{font-family:Inter;font-size:25px;font-weight:800;margin-left:4px;color:var(--ink)}
-.ps{font-size:14.5px;color:#3B342C;margin-top:2px}.ps b{color:var(--ink)}
+.match .tn{font-weight:800;font-size:28px;line-height:1.08;letter-spacing:-.01em}
+.match .ts{font-size:13px;font-weight:700;letter-spacing:.04em;color:var(--mute);margin-left:6px}
+.match .at{font-size:13px;font-weight:600;color:var(--mute);line-height:1.2}
+.pred{font-size:14px;font-weight:500;white-space:nowrap;margin-top:8px;padding:8px 0;border-top:1px solid #1A161230;border-bottom:1px solid #1A161230}
+.pred b{font-weight:800}
 .bl{list-style:none;margin-top:7px}
-.bl li{position:relative;font-size:13.5px;line-height:1.32;padding:1.5px 0 1.5px 15px;color:#3B342C}
+.bl li{position:relative;font-size:13.5px;line-height:1.32;padding:1.5px 0 1.5px 15px;color:var(--mute)}
 .bl li::before{content:"";position:absolute;left:0;top:7px;width:7px;height:7px;background:var(--red)}
 .bl li b{color:var(--ink)}
-.sh,.sr{display:grid;grid-template-columns:128px 1fr 1fr;column-gap:14px;align-items:center}
-.sh{font-size:10.5px;font-weight:800;letter-spacing:.14em;color:#3B342C;padding-bottom:5px;border-bottom:1.5px solid var(--ink)}
-.sh .who{letter-spacing:.06em;font-size:13px;display:flex;align-items:center;gap:5px}
-.sh .who b{width:11px;height:11px;border-radius:50%;display:inline-block;margin-left:4px}.sh .who b:first-child{margin-left:0}
-.sh .wn{text-align:center}
-.sr{padding:var(--rp,6px) 0;border-bottom:1px solid #1A161220}
-.sl{font-size:13.5px;font-weight:700}
-.dp{display:grid;grid-template-columns:50px 1fr 50px;align-items:center;column-gap:6px}
-.dp .v{font-size:13.5px;white-space:nowrap}.dp .v:first-child{text-align:right}
-.tr{position:relative;height:14px;margin:0 7px}
-.tr::before{content:"";position:absolute;left:0;right:0;top:6px;height:2px;background:#1A161226}
-.tr .ln{position:absolute;top:5.5px;height:3px;background:#1A161255}
-.tr b{position:absolute;top:1px;width:12px;height:12px;border-radius:50%;margin-left:-6px;border:2px solid var(--paper);box-shadow:0 0 0 1px #1A161240}
-.mid .pw,.mid .pw span{font-size:20px}.mid .ps{font-size:13px}.mid .why,.dense .why,.tiny .why{margin-top:2px}.mid{--rp:5px}
+.sh,.sr{display:grid;grid-template-columns:108px 1fr 1fr;column-gap:16px;align-items:center}
+.tb{display:grid;grid-template-columns:76px 42px 1fr;align-items:baseline;column-gap:6px}
+.sh{font-size:10.5px;font-weight:800;letter-spacing:.12em;color:var(--mute);padding-bottom:5px;border-bottom:1.5px solid var(--ink)}
+.sh .tb span{white-space:nowrap}.sh .tb b{font-size:13px;letter-spacing:.06em}
+.sr{padding:var(--rp,7px) 0;border-bottom:1px solid #1A161220}
+.sl{font-size:14px;font-weight:700}
+.n{font-size:18px;font-weight:800;text-align:right}
+.rk{font-size:12.5px;font-weight:600;color:var(--mute)}
+.l10{font-size:14.5px;font-weight:600}
+.l10 i{font-style:normal;font-size:11px;margin-left:2px}
+.up i{color:var(--up)}.dn i{color:var(--dn)}.fl i{color:#6E655A}
+.mid .match .tn{font-size:23px}.mid .pred{font-size:14px;padding:6px 0;margin-top:5px}.mid .why,.dense .why,.tiny .why{margin-top:2px}.mid{--rp:5px}
 .mid .match,.dense .match,.tiny .match{display:flex;align-items:baseline;gap:7px;margin-top:3px}
-.mid .match .tn{font-size:24px}.dense .match .tn{font-size:20px}.mid .match .ts{font-size:12px}.dense .match .ts,.tiny .match .ts{font-size:11px;margin-left:3px}.mid .match .at,.dense .match .at,.tiny .match .at{font-size:14px}
-.tiny .match .tn{font-size:17px}.tiny .pk,.tiny .ps b+*{display:none}
-.tiny .pred{margin-top:3px;padding:3px 0}.tiny .pw,.tiny .pw span{font-size:15px}.tiny .ps{font-size:11.5px;margin-top:0}
-.tiny{--rp:2.5px}.tiny .card{padding:4px 0 3px}.tiny .sh{padding-bottom:3px}.tiny .sl{font-size:12px}.tiny .dp .v{font-size:12px}
-.tiny .why{display:none}.tiny .pred svg{display:none}.tiny .pt{display:flex;align-items:baseline;gap:10px}.tiny .pred{border:0;padding:1px 0;margin-top:1px}.tiny .crow{gap:6px}.micro .stats{display:none}.micro .top{padding-bottom:4px}.micro h1{font-size:34px}.tiny .time{font-size:15px}.tiny .tv{font-size:10px;padding:2px 5px}.tiny .tag{font-size:10px;padding:2px 6px}.dense .pw,.dense .pw span{font-size:18px}.dense .ps{font-size:12.5px}.dense .pk{display:none}
-.dense .pred{margin-top:4px;padding:4px 0}.dense .bl li{font-size:12px}.dense{--rp:3.5px}
+.mid .match .ts{font-size:12px}.mid .match .at,.dense .match .at,.tiny .match .at{font-size:12px}
+.mid .n{font-size:16px}.mid .l10{font-size:13.5px}.mid .sl{font-size:13px}
+.dense .match .tn{font-size:19px}.dense .match .ts,.tiny .match .ts{font-size:11px;margin-left:3px}
+.dense .pred{font-size:13px;margin-top:4px;padding:4px 0}.dense .bl li{font-size:12px}.dense{--rp:3.5px}
+.dense .n{font-size:14px}.dense .l10{font-size:12.5px}.dense .sl{font-size:12px}.dense .rk{font-size:11.5px}
 .dense .card,.mid .card{padding:6px 0 5px}
-footer{display:flex;justify-content:space-between;gap:24px;border-top:1px solid var(--ink);padding-top:8px;margin-top:6px;font-size:11px;color:#3B342C;line-height:1.5}
+.tiny .match .tn{font-size:16px}.tiny .pred{border:0;padding:1px 0;margin-top:1px;font-size:12px}
+.tiny{--rp:2.5px}.tiny .card{padding:4px 0 3px}.tiny .sh{padding-bottom:3px}.tiny .sl{font-size:12px}.tiny .n{font-size:13px}.tiny .l10{font-size:12px}.tiny .rk{font-size:11px}
+.tiny .why{display:none}.micro .stats{display:none}.micro .top{padding-bottom:4px}.micro h1{font-size:32px}
+.tiny .time{font-size:14px}.tiny .tv{font-size:10px;padding:2px 5px}.tiny .tag{font-size:10px;padding:2px 6px}.tiny .crow{gap:6px}
+footer{display:flex;justify-content:space-between;gap:24px;border-top:1px solid var(--ink);padding-top:8px;margin-top:6px;font-size:11px;color:var(--mute);line-height:1.5}
 footer b{color:var(--ink)}
 """
 
@@ -471,7 +464,7 @@ def render(date, headline, out, source):
     <div class="grid">{cards}</div>
     <footer>
       <div><b>Model:</b> Fine Print team ratings (real margin plus the margin the shots deserved), fitted home court, back-to-backs{', injuries' if inj else ''};
-        projected score from pace, offense and defense. <b>Dots:</b> each team on the league's range, better to the right; bold = leader.
+        projected score from pace, offense and defense. <b>Rank:</b> among 30 teams, 1st is best (lowest for defense and turnovers). <b>Last 10:</b> the arrow shows better or worse than the season.
         <b>Shot-quality margin:</b> expected margin from the shots taken.{inj_txt}</div>
       <div style="text-align:right;white-space:nowrap">Standings through {last:%b} {last.day}<br>Data: {html.escape(source)}</div>
     </footer></div></body></html>"""

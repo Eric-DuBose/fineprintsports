@@ -168,7 +168,10 @@ def predict(home, away, asof, rating=None, prof=None, b2b=(), inj=(), vals=None)
     tot = poss * (o_h + o_a) / 100
     sh, sa = (tot + m) / 2, (tot - m) / 2
     p = 0.5 * (1 + math.erf(m / (SIGMA * math.sqrt(2))))
-    return {"margin": m, "p_home": p, "score_home": round(sh), "score_away": round(sa), "total": tot,
+    sh, sa = round(sh), round(sa)
+    if sh == sa:                                   # basketball has no ties: the modeled winner gets the extra point
+        sh, sa = (sh + 1, sa) if m >= 0 else (sh, sa + 1)
+    return {"margin": m, "p_home": p, "score_home": sh, "score_away": sa, "total": tot,
             "inj_home": rows_h, "inj_away": rows_a, "inj_pts_home": ci_h, "inj_pts_away": ci_a}
 
 

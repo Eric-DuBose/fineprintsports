@@ -91,13 +91,7 @@ METRICS = [("gf", "Goals for / game", "{:.2f}", False), ("ga", "Goals against / 
            ("pk", "Penalty kill %", "{:.1f}", False), ("xg", "xG share (5v5)", "{:.1f}", False)]
 
 
-def inks(a, h):
-    """(away, home) colors; if the two inks are close (e.g. two navies), lighten the away team so they read apart."""
-    c = lambda t: tuple(int(build.team_ink(t).lstrip("#")[i:i + 2], 16) for i in (0, 2, 4))
-    ca, ch = c(a), c(h)
-    if sum((x - y) ** 2 for x, y in zip(ca, ch)) ** .5 < 90:
-        return "#" + "".join(f"{int(x + (255 - x) * .38):02x}" for x in ca), build.team_ink(h)
-    return build.team_ink(a), build.team_ink(h)
+inks = build.team_inks   # shared close-colour handling (alternate brand colour, else lightened)
 
 
 def modeled(a, h, hp):

@@ -25,6 +25,7 @@ jobs:
       - name: Standings and schedule
         run: python3 nhl/sample_pull.py
       - name: Commit data
+        if: always()
         run: |
           git config user.name "fineprint-bot"
           git config user.email "actions@users.noreply.github.com"

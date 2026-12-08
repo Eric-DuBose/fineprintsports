@@ -21,7 +21,7 @@ jobs:
       - name: Standings and schedule
         run: |
           mkdir -p data/sample
-          python3 nhl/sample_pull.py 2>&1 | tee data/sample/pull_log.txt
+          (echo "commit $(git rev-parse --short HEAD) $(date -u +%T)"; python3 nhl/sample_pull.py 2>&1) | tee data/sample/pull_log.txt
       - name: Commit standings and schedule
         if: always()
         run: |

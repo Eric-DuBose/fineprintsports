@@ -134,10 +134,47 @@ def tonight(day, cfg_path):
     return {"text": text, "alt": alt[:1000], "early": early, "headline": headline, "plain": story}
 
 
+def facts(day):
+    """What the Copy Editor checks NHL standings/tonight captions against: last night's finals, every active streak of
+    3+ and the day's log (logs/D.md, which has the standings snapshot, 3-2-1 flips and tonight's slate)."""
+    import csv, glob
+    names = {}
+    snap = sorted(glob.glob(str(ROOT / "data/standings_*.csv")))
+    if snap:
+        names = {r["team"]: r["name"] for r in csv.DictReader(open(snap[-1]))}
+    nm = lambda a: names.get(a, a)
+    res = {}
+    last = []
+    for f in sorted(glob.glob(str(ROOT / "data/games_*.csv"))):
+        if pathlib.Path(f).stem[6:] >= day:
+            continue
+        for g in csv.DictReader(open(f)):
+            ag, hg = int(g["away_goals"]), int(g["home_goals"])
+            w, l = (g["away"], g["home"]) if ag > hg else (g["home"], g["away"])
+            res.setdefault(w, []).append("W"); res.setdefault(l, []).append("L")
+            if g["date"] == str(dt.date.fromisoformat(day) - dt.timedelta(days=1)):
+                dec = "" if g["decision"] == "REG" else f" ({g['decision']})"
+                last.append(f"{nm(w)} {max(ag, hg)}, {nm(l)} {min(ag, hg)}{dec}")
+    streaks = {}
+    for t, r in res.items():
+        n = len(r) - len("".join(r).rstrip(r[-1])) if r else 0
+        if n >= 3:
+            streaks[nm(t)] = f"{'won' if r[-1] == 'W' else 'lost'} {n} straight"
+    out = {"last_night": last, "streaks_3_plus": streaks}
+    log = ROOT / f"logs/{day}.md"
+    if log.exists():
+        out["daily_log"] = log.read_text()[:5000]
+    return out
+
+
 def main(day, cfg_path=None):
     out = {"date": day, "standings": standings(day)}
     if cfg_path:
         out["tonight"] = tonight(day, cfg_path)
+    f = facts(day)
+    for k in ("standings", "tonight"):
+        if k in out:
+            out[k]["facts"] = f
     p = ROOT / f"graphics/captions/{day}.json"
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n")

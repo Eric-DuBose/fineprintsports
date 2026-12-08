@@ -34,7 +34,8 @@ def classify(rel, k, c):
     if rel.startswith("graphics/captions/"):
         d = p.stem
         png = ROOT / (f"graphics/standings/nhl_321_{d}.png" if k == "standings" else f"graphics/tonight/tonight_{d}.png")
-        return "NHL", k, png, {}
+        import captions
+        return "NHL", k, png, captions.facts(d)
     if rel.startswith("graphics/nba/captions/"):
         return "NBA", k.replace("nba-", ""), ROOT / "graphics/nba" / c.get("png", ""), {}
     if rel.startswith("graphics/nfl/weekly/"):

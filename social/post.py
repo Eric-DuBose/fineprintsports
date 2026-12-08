@@ -308,6 +308,10 @@ def main():
         log(f"already posted on both platforms: {mark.relative_to(ROOT)}"); return
     text, alt = no_mentions(cap["text"]), cap["alt"]
     text_bsky = no_mentions(cap["text_bsky"]) if cap.get("text_bsky") else None
+    if not cap.get("facts"):  # hand-written NHL captions: give the editor last night's results, streaks and the day's log
+        sys.path.insert(0, str(ROOT))
+        import captions
+        cap = {**cap, "facts": captions.facts(a.date)}
     text, text_bsky, edited = copy_edit(text, a.kind, cap, png, a.kind, text_bsky, a.date)
     if len(text) + text.count("⬇") > 280:  # X counts most emoji as 2
         sys.exit(f"caption is {len(text)} chars; X allows 280")

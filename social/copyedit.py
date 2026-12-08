@@ -70,6 +70,14 @@ Read it as a casual fan scrolling X would. Then return:
 - FAIL only if no good story can be written from the caption, facts, alt text and graphic. Leave "story" empty.
   Prefer FIX: every post should go out with a hook, so when the story is bad, write a better one.
 - HOLD only if the HEAD itself is wrong: the score, teams or date don't match the graphic or the data.
+How to edit:
+- Edit lightly. If the writer's hook is true, clear and checkable, keep it and fix only what is wrong. Never swap a
+  specific story (a streak, a comeback, a big night) for a generic one (restating the standings or the table) unless
+  the hook itself is wrong or can't be checked. Every post needs its own hook.
+- A FIX must be clearly better for a casual fan, not just different. Small style preferences are a PASS.
+- Facts (including last night's results, streaks and the day's log when given), the alt text and the graphic are all
+  checkable sources. A name, score or streak in none of them can't be checked: cut it or HOLD if it's the headline.
+- Don't explain our models ("replaying every shot", "based on the shots alone"). Say "our model" plainly or leave it out.
 List each problem you found in "problems" (empty for PASS). For PASS, return the story unchanged."""
 
 

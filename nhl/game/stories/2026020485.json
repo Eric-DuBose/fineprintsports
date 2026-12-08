@@ -1,0 +1,25 @@
+{
+ "fine_print": "Vancouver took more unblocked shots, 37-34, but Washington won the expected-goals (xG) battle 3.60 to 1.95, and 2.04 to 1.23 at 5-on-5.",
+ "vt": "Replaying every shot at league-average goaltending, Washington wins 59.0% of the time. Its four goals came on 3.60 expected, and Vancouver's Meriläinen let in 0.55 more goals than expected.",
+ "post": "Vancouver had more unblocked shot attempts, 37-34, and still lost. Open the graphic to see its win chance peak at 56% and fall.",
+ "alt": "Recap graphic for Capitals 4, Canucks 2. It shows Washington won the expected-goals battle 3.60 to 1.95, while Vancouver took more unblocked shot attempts, 37-34. Vancouver's win chance peaked at 56% with 19:18 left in the first period. Shots on goal were 22-19 Washington. Meriläinen made 18 saves on 21 shots for Vancouver, and Thompson made 17 saves on 19 for Washington.",
+ "calls": [
+  [
+   "37-34",
+   "Unblocked shot attempts, Vancouver ahead of Washington"
+  ],
+  [
+   "56%",
+   "Vancouver's peak win chance, at 19:18 left in the first"
+  ],
+  [
+   "-0.55",
+   "Goals saved above expected for Meriläinen, on 21 shots"
+  ],
+  [
+   "53%",
+   "Estimated offensive-zone time for Washington"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

@@ -1,12 +1,45 @@
 {
  "nba-standings": {
-  "text": "NBA standings through Dec 7\n\nPhiladelphia (18-6) lead the East and San Antonio (19-5) the West, but Philadelphia's margin points to a 13-11 record.\n\n#FinePrintSports #NBA #MadeForThis #SanAntonio",
+  "text": "NBA standings through Dec 7\n\nSix straight wins have the Rockets (18-5) rolling. The Spurs (19-5) lead the West, and the 76ers (18-6) lead the East.\n\n#FinePrintSports #NBA #MadeForThis #SanAntonio #AllFire",
   "alt": "The Fine Print NBA standings through Dec 7: both conferences with record, win percentage, games back, points for and against, differential, last 10, streak, wins above or below what the margin predicts, and projected wins. Play-in seeds 7 to 10 are shaded gold, teams outside are gray. Philadelphia lead the East at 18-6; San Antonio lead the West at 19-5.",
-  "png": "standings/nba_standings_2026-12-08.png"
+  "png": "standings/nba_standings_2026-12-08.png",
+  "headline": "NBA standings through Dec 7",
+  "facts": {
+   "east_leader": [
+    "76ers",
+    "18-6"
+   ],
+   "west_leader": [
+    "Spurs",
+    "19-5"
+   ],
+   "hottest": [
+    "Rockets",
+    "18-5",
+    "W6",
+    "8-2"
+   ]
+  },
+  "plain": "The 76ers (18-6) lead the East and the Spurs (19-5) lead the West. The Rockets (18-5) have won 6 straight, the best run in the league right now."
  },
  "nba-tonight": {
-  "text": "NBA tonight, Tuesday Dec 8\n\nTwo NBA games tonight, first tip at 7:00 ET, with San Antonio at Memphis as the Game of the Night.\n\n#FinePrintSports #NBA #SanAntonio #GrindCity",
+  "text": "NBA tonight: 2 games, Tuesday Dec 8\n\nThe Spurs own the best record in the West, and they're 19-5. Tonight they visit Memphis, which is 16-8, and tip off at 9:30 ET.\n\n#FinePrintSports #NBA #SanAntonio #GrindCity",
   "alt": "The Fine Print NBA schedule for Tuesday, Dec 8: 2 games with tip times (ET), records and seeds. Each featured game lists both teams' season numbers, their rank among the 30 teams, and a last-10 trend arrow, with a one-line modeled winner and projected score. Game of the Night: San Antonio at Memphis.",
-  "png": "tonight/nba_tonight_2026-12-08.png"
+  "png": "tonight/nba_tonight_2026-12-08.png",
+  "headline": "NBA tonight: 2 games, Tuesday Dec 8",
+  "facts": {
+   "games": 2,
+   "game_of_the_night": [
+    "Spurs",
+    "19-5",
+    "Grizzlies",
+    "16-8",
+    "9:30 ET"
+   ],
+   "why": [
+    "The Spurs have the best record in the West."
+   ]
+  },
+  "plain": "Game of the Night: the Spurs (19-5) at the Grizzlies (16-8), 9:30 ET. The Spurs have the best record in the West."
  }
 }

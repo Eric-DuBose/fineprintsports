@@ -1,0 +1,12 @@
+{
+  "x": "https://x.com/i/status/2130422682562724163",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n46tz4d3r72u",
+  "updated_at": "2026-12-08T22:02:05.369551+00:00",
+  "copy_editor": {
+    "verdict": "PASS",
+    "problems": [],
+    "before": "NBA tonight: 2 games, Tuesday Dec 8\n\nThe Spurs own the best record in the West, and they're 19-5. Tonight they visit Memphis, which is 16-8, and tip off at 9:30 ET.\n\n#FinePrintSports #NBA #SanAntonio #GrindCity",
+    "after": "NBA tonight: 2 games, Tuesday Dec 8\n\nThe Spurs own the best record in the West, and they're 19-5. Tonight they visit Memphis, which is 16-8, and tip off at 9:30 ET.\n\n#FinePrintSports #NBA #SanAntonio #GrindCity",
+    "model": "claude-sonnet-5-5"
+  }
+}

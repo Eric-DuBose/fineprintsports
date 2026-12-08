@@ -188,9 +188,10 @@ def fpm_table(date, n=None):
 
 
 # ---------- the comparison panel ----------
-ROWS = [("net", "Net rating", True, "{:+.1f}"), ("ortg", "Offense", True, "{:.1f}"), ("drtg", "Defense", False, "{:.1f}"),
+ROWS = [("ortg", "Offense", True, "{:.1f}"), ("drtg", "Defense", False, "{:.1f}"),
         ("fpm", "Shot quality", True, "{:+.1f}"), ("efg", "Shooting eFG%", True, "{:.1%}"),
-        ("tovr", "Turnover %", False, "{:.1%}"), ("orbr", "Off. rebound %", True, "{:.1%}")]
+        ("tovr", "Turnover %", False, "{:.1%}"), ("orbr", "Off. rebound %", True, "{:.1%}"),
+        ("net", "Net rating", True, "{:+.1f}")]
 NROWS = {"full": 7, "mid": 4, "dense": 3, "tiny": 2}
 
 
@@ -367,7 +368,7 @@ def card(g, A, H, sc, date, tabs, dens, rk, n_games=0):
           <div><span class="tn" style="color:{ch}">{html.escape(H['name'])}</span> <span class="ts">{sub(H)}</span></div></div>
         <div class="pred" style="color:{team_ink(fav['team'])}">Modeled winner: <b>{html.escape(fav['name'])}</b> {pf * 100:.0f}% · projected {sf}-{sd}</div>
         <ul class="bl">{bl}</ul></div>
-      <div class="rc"><div class="sh"><span></span><div class="tb"><span><b style="color:{ca}">{html.escape(A['code'])}</b> YTD</span><span>RANK</span><span>LAST 10</span></div><div class="tb"><span><b style="color:{ch}">{html.escape(H['code'])}</b> YTD</span><span>RANK</span><span>LAST 10</span></div></div>{panel}</div></div>"""
+      <div class="rc"><div class="sh"><span></span><div class="tb"><b class="tnm" style="color:{ca}">{html.escape(A['name'])}</b><span>YTD</span><span>RANK</span><span>LAST 10</span></div><div class="tb"><b class="tnm" style="color:{ch}">{html.escape(H['name'])}</b><span>YTD</span><span>RANK</span><span>LAST 10</span></div></div>{panel}</div></div>"""
 
 
 def row(g, A, H, tabs):
@@ -381,7 +382,7 @@ def row(g, A, H, tabs):
     stats = [r for r in ROWS if r[0] in ("net", "ortg", "drtg", "fpm")]
 
     def line(t, col):
-        out = f'<span class="rc2" style="color:{col}">{html.escape(t["code"])}</span>'
+        out = f'<span class="rc2" style="color:{col}">{html.escape(t["name"])}</span>'
         for k, lab, hi, fmt in stats:
             ytd, l10 = tabs["ytd"][k].get(t["code"]), tabs["l10"][k].get(t["code"])
             if ytd is None or l10 is None:
@@ -412,8 +413,8 @@ h1{font-weight:800;font-size:46px;line-height:1.02;margin-top:2px;letter-spacing
 .stat+.stat{border-left:1px solid #1A161230;padding-left:16px}
 .stat b{font-weight:800;font-size:36px;line-height:1;color:var(--red);white-space:nowrap}
 .stat span{font-size:13.5px;line-height:1.3;color:var(--mute)}.stat span strong{color:var(--ink)}
-.grid{display:flex;flex-direction:column;flex:1;margin-top:4px}.grid>.card{flex:1 1 auto}
-.card{border-top:2px solid var(--ink);padding:10px 0 8px;display:grid;grid-template-columns:440px 1fr;column-gap:30px;align-items:center}
+.grid{display:flex;flex-direction:column;flex:1;margin-top:4px}.grid.allfull>.card{flex:1 1 auto}.grid>.crow2{flex:1 1 0}.grid>.card:not(:last-of-type){}
+.card{border-top:2px solid var(--ink);padding:10px 0 8px;display:grid;grid-template-columns:400px 1fr;column-gap:26px;align-items:center}
 .card.gotn{border-top:5px solid var(--ink);background:linear-gradient(180deg,#B4361B0D,transparent 75%)}
 .crow{display:flex;align-items:center;gap:10px}
 .tag{font-size:12px;font-weight:800;letter-spacing:.16em;color:#fff;background:var(--red);border-radius:3px;padding:3px 8px;white-space:nowrap}
@@ -432,9 +433,9 @@ h1{font-weight:800;font-size:46px;line-height:1.02;margin-top:2px;letter-spacing
 .bl li::before{content:"";position:absolute;left:0;top:7px;width:7px;height:7px;background:var(--red)}
 .bl li b{color:var(--ink)}
 .sh,.sr{display:grid;grid-template-columns:108px 1fr 1fr;column-gap:16px;align-items:center}
-.tb{display:grid;grid-template-columns:76px 42px 1fr;align-items:baseline;column-gap:6px}
+.tb{display:grid;grid-template-columns:76px 42px 1fr;align-items:baseline;column-gap:6px;padding-left:12px}.tb+.tb{border-left:2px solid var(--ink)}.tb .tnm{grid-column:1/-1;font-size:16px;font-weight:800;text-align:left;padding-bottom:3px}
 .sh{font-size:10.5px;font-weight:800;letter-spacing:.12em;color:var(--mute);padding-bottom:5px;border-bottom:1.5px solid var(--ink)}
-.sh .tb span{white-space:nowrap}.sh .tb b{font-size:13px;letter-spacing:.06em}
+.sh .tb span{white-space:nowrap}
 .sr{padding:var(--rp,7px) 0;border-bottom:1px solid #1A161220}
 .sl{font-size:14px;font-weight:700}
 .n{font-size:18px;font-weight:800;text-align:right}
@@ -455,14 +456,14 @@ h1{font-weight:800;font-size:46px;line-height:1.02;margin-top:2px;letter-spacing
 .tiny .why{display:none}.micro .stats{display:none}.micro .top{padding-bottom:4px}.micro h1{font-size:32px}
 .tiny .time{font-size:14px}.tiny .tv{font-size:10px;padding:2px 5px}.tiny .tag{font-size:10px;padding:2px 6px}.tiny .crow{gap:6px}
 .top{display:flex;align-items:baseline;gap:18px;padding-bottom:6px}.top h1{font-size:34px;margin-top:0}.top .kicker{order:2}
-.sect{font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--mute);border-top:2px solid var(--ink);padding:8px 0 3px;display:grid;grid-template-columns:440px 1fr;column-gap:30px}
-.sect .cols{display:grid;grid-template-columns:34px repeat(4,1fr);column-gap:10px}.sect .cols span{white-space:nowrap}
-.crow2{border-top:1px solid #1A161230;padding:5px 0;display:grid;grid-template-columns:440px 1fr;column-gap:30px;align-items:center}
+.sect{font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--mute);border-top:2px solid var(--ink);padding:8px 0 3px;display:grid;grid-template-columns:400px 1fr;column-gap:26px}
+.sect .cols{display:grid;grid-template-columns:112px repeat(4,1fr);column-gap:8px}.sect .cols span{white-space:nowrap}
+.crow2{border-top:1px solid #1A161230;padding:5px 0;display:grid;grid-template-columns:400px 1fr;column-gap:26px;align-items:center}
 .rt{font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--mute)}
 .rm{font-size:15px;font-weight:600;color:var(--mute);white-space:nowrap}.rm b{font-weight:800;font-size:16px}.rm i{font-style:normal;font-size:12px}
 .rw{font-size:12.5px;white-space:nowrap}.rw b{font-weight:800}
-.rln{display:grid;grid-template-columns:34px repeat(4,1fr);column-gap:10px;align-items:baseline;padding:1px 0}
-.rc2{font-size:12px;font-weight:800;letter-spacing:.05em}
+.rln{display:grid;grid-template-columns:112px repeat(4,1fr);column-gap:8px;align-items:baseline;padding:2px 0}.rln+.rln{border-top:1.5px solid var(--ink)}
+.rc2{font-size:13px;font-weight:800;text-align:left;white-space:nowrap}
 .rln .g{display:flex;gap:8px;align-items:baseline;white-space:nowrap}.rln .g b{font-size:14.5px;font-weight:800}.rln .l10{font-size:12.5px}
 footer{display:flex;justify-content:space-between;gap:24px;border-top:1px solid var(--ink);padding-top:8px;margin-top:6px;font-size:11px;color:var(--mute);line-height:1.5}
 footer b{color:var(--ink)}
@@ -487,8 +488,8 @@ def render(date, headline, out, source):
     rest = [g for g in games if g not in feat]
     cards = ''.join(card(g, T[g['away']], T[g['home']], sc, date, tabs, "full", rk, n) for g in feat)
     if rest:
-        heads = "".join(f"<span>{h}</span>" for h in ("NET RATING", "OFFENSE", "DEFENSE", "SHOT QUALITY"))
-        cards += (f'<div class="sect"><span>ALSO TONIGHT · SEASON NUMBER, THEN LAST 10 AND TREND</span>'
+        heads = "".join(f"<span>{h}</span>" for h in ("OFFENSE", "DEFENSE", "SHOT QUALITY", "NET RATING"))
+        cards += (f'<div class="sect"><span>ALSO TONIGHT · SEASON, LAST 10, TREND</span>'
                   f'<div class="cols"><span></span>{heads}</div></div>' + ''.join(row(g, T[g['away']], T[g['home']], tabs) for g in rest))
     dens = "full"
     day = f"{date:%A}, {date:%B} {date.day}, {date.year}"
@@ -497,7 +498,7 @@ def render(date, headline, out, source):
     page = f"""<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body><div class="page full">
     {masthead_html("basketball", size=40, word=24, center=day)}
     <header class="top"><div class="kicker">TONIGHT · {n} GAME{'' if n == 1 else 'S'}</div><h1>{headline or 'NBA Schedule'}</h1></header>
-    <div class="grid">{cards}</div>
+    <div class="grid{" allfull" if not rest else ""}">{cards}</div>
     <footer>
       <div><b>Model:</b> Fine Print team ratings (real margin plus the margin the shots deserved), fitted home court, back-to-backs{', injuries' if inj else ''};
         projected score from pace, offense and defense. <b>Rank:</b> among 30 teams, 1st is best (lowest for defense and turnovers). <b>Last 10:</b> the arrow shows better or worse than the season.

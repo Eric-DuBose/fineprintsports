@@ -10,7 +10,7 @@ Exit code 0 = story written (maybe partial), 1 = no story (the recap still rende
 import json, os, pathlib, subprocess, sys
 
 HERE = pathlib.Path(__file__).resolve().parent
-MODEL = "claude-opus-5-5"
+MODEL = "claude-haiku-5-5"
 LIMITS = {"fine_print": 260, "vt": 220, "post": 150, "alt": 420, "call_big": 7, "call_text": 62}
 EXAMPLE = "2026020470"
 

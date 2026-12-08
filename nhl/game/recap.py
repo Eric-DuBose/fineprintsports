@@ -70,6 +70,9 @@ def swing_html():
             p = wp_at(m + 0.02)
         rows.append((clock(m), who if kind == "G" else f'<span class="pen">{who}</span>', f"{ga}-{gh}", p, tm, (p - prev) * 100))
         prev = p
+    if F["outcome"] == "SO":   # a shootout winner is not a goal in the list: close the chart with the result
+        win_home = F["H"]["score"] > F["A"]["score"]
+        rows.append(("Shootout", f'{(HP if win_home else AP)} wins', f"{F['A']['score']}-{F['H']['score']}" if False else f"{ga}-{gh}", 1.0 if win_home else 0.0, H if win_home else A, None))
     out = (f'<div class="sw-axis"><span style="color:{AC}">◀ {AN.upper()} FAVORED</span><span>EVEN</span>'
            f'<span style="color:{HC}">{HN.upper()} FAVORED ▶</span></div>')
     for when, who, sc, p, tm, d in rows:
@@ -234,9 +237,9 @@ def bar(v, c):  # percentile bar 0-100
 CSS = """
 :root{--paper:#F4EFE6;--ink:#1A1612;--mute:#4A4238;--red:#B4361B}
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{width:1200px;height:1640px;background:var(--paper)}
+html,body{width:1200px;background:var(--paper)}
 body{font-family:Inter,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
-.page{width:1200px;height:1640px;padding:14px 44px 10px;display:flex;flex-direction:column;position:relative}
+.page{width:1200px;min-height:1640px;padding:14px 44px 10px;display:flex;flex-direction:column;position:relative}
 .mock{background:var(--red);color:#fff;font-weight:800;font-size:11px;letter-spacing:.14em;padding:3px 8px;border-radius:3px;margin-left:10px}
 h1,.lora,.ls td.t,.cn{font-family:Lora,serif}
 .mast{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding-bottom:8px;margin-bottom:10px;border-bottom:2px solid var(--ink)}
@@ -245,7 +248,7 @@ h1,.lora,.ls td.t,.cn{font-family:Lora,serif}
 .recs{display:flex;gap:22px;font-size:15px;font-weight:700;margin-top:6px}.recs span b{font-family:Lora,serif;font-size:17px}.recs em{font-style:normal;font-weight:600;color:#2A241E}
 .top{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px double var(--ink);padding-bottom:10px;margin-top:4px}
 .kicker{font-size:13px;font-weight:800;letter-spacing:.22em;color:var(--red)}
-h1{font-weight:700;font-size:50px;line-height:1.04;margin-top:4px}
+h1{font-weight:700;font-size:var(--h1,50px);line-height:1.04;margin-top:4px;white-space:nowrap}
 h1 .v{color:var(--ink)}
 h1 .ot{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;vertical-align:middle;margin-left:18px;padding:5px 12px 4px;border:3px solid var(--red);border-radius:4px;color:var(--red);font-family:Inter,sans-serif;line-height:1;transform:rotate(-4deg) translateY(-2px);box-shadow:inset 0 0 0 1.5px var(--paper),inset 0 0 0 3px var(--red)}
 h1 .ot i{font-style:normal;font-weight:800;font-size:11px;letter-spacing:.28em;margin-right:-.28em}
@@ -443,16 +446,27 @@ def auto_copy():
     for pl, g, x in ((WP_, GW, XGW), (LP_, GL, XGL)):
         if g - x >= 1.0: fin.append(f"{pl} turned {x:.2f} expected goals into {NUM.get(g, g)}")
     s2 = (" and ".join(fin) + ". ") if fin else ""
-    s3 = f"{LP_}'s win chance peaked at {peak * 100:.0f}% with {left_txt(peak_m)}." if peak >= .5 else ""
-    calls = [(f"{peak * 100:.0f}%", f"{LP_}'s best win chance, with {left_txt(peak_m)}"),
-             (f"{SOGW}-{SOGL}" if SOGW >= SOGL else f"{SOGL}-{SOGW}", f"Shots on goal for {WP_ if SOGW >= SOGL else LP_}"),
-             (f"{max(XGW, XGL):.2f}", f"Expected goals for {xg_lead}, to {min(XGW, XGL):.2f}"),
-             (f"{GSTAR['gs']:.2f}", f"Game Score for {GSTAR['name']}, the first star")]
+    peak_story = peak >= .65   # a loser who never got past two-in-three has no comeback story to tell
+    gk = max((g for t in F["goalies"] for g in F["goalies"][t]), key=lambda g: abs(g["gsax"]))
+    gk_story = abs(gk["gsax"]) >= 1.5
+    s3 = (f"{LP_}'s win chance peaked at {peak * 100:.0f}% with {left_txt(peak_m)}." if peak_story else
+          (f"{gk['name']} saved {gk['saves']} of {gk['sa']}, {abs(gk['gsax']):.1f} goals {'better' if gk['gsax'] > 0 else 'worse'} than expected." if gk_story else ""))
+    slot_w, slot_l = hd(SA if not WIN_HOME else SH), hd(SH if not WIN_HOME else SA)
+    cands = []
+    if peak_story: cands.append((f"{peak * 100:.0f}%", f"{LP_}'s best win chance, with {left_txt(peak_m)}"))
+    cands.append((f"{max(SOGW, SOGL)}-{min(SOGW, SOGL)}", f"Shots on goal for {WP_ if SOGW >= SOGL else LP_}"))
+    cands.append((f"{max(XGW, XGL):.2f}", f"Expected goals for {xg_lead}, to {min(XGW, XGL):.2f}"))
+    if gk_story: cands.append((f"{gk['gsax']:+.1f}", f"Goals saved above expected by {gk['name']} ({gk['saves']} of {gk['sa']})"))
+    if max(slot_w, slot_l) >= 1.5 * max(1, min(slot_w, slot_l)):
+        cands.append((f"{max(slot_w, slot_l)}-{min(slot_w, slot_l)}", f"Inner-slot chances, {WP_ if slot_w >= slot_l else LP_} on top"))
+    cands.append((f"{GSTAR['gs']:.2f}", f"Game Score for {GSTAR['name']}, the first star"))
+    cands.append((f"{max(OZ_A, 100 - OZ_A):.0f}%", f"Estimated offensive-zone time for {AP if OZ_A >= 50 else HP}"))
+    calls = cands[:4]
     lucky = max(((pl, g, x) for pl, g, x in ((WP_, GW, XGW), (LP_, GL, XGL))), key=lambda t: t[1] - t[2])
     vt = f"Replaying every shot at league-average goaltending, {AP} wins {DTW_A:.1f}% of the time."
     if lucky[1] - lucky[2] >= 0.75:
         vt += f" {lucky[0]}'s finishing made the difference: {NUM.get(lucky[1], lucky[1])} goals on {lucky[2]:.2f} expected."
-    return dict(fine_print=s1 + " " + s2 + s3, calls=calls, vt=vt)
+    return dict(fine_print=(s1 + " " + s2 + s3).strip(), calls=calls, vt=vt)
 
 
 def verdict_line():
@@ -483,7 +497,8 @@ def star_note(s):
 
 def star_more(s):
     if s["goalie"]:
-        return f'{s["sa"] - s["saves"]} goals allowed · {s["saves"] / max(s["sa"], 1):.3f} save percentage'
+        ga_ = s["sa"] - s["saves"]
+        return f'{ga_} goal{"" if ga_ == 1 else "s"} allowed · {s["saves"] / max(s["sa"], 1):.3f} save percentage'
     pos = {"C": "Center", "L": "Left wing", "R": "Right wing", "D": "Defense"}.get(s.get("pos", ""), "")
     bits = [pos, f'{s["toi"]} TOI', (f'{s["pm"]:+d} on ice' if s['pm'] else 'even on ice'), f'{s["hits"]} hit{"s" if s["hits"] != 1 else ""}',
             f'{s["blk"]} block{"s" if s["blk"] != 1 else ""}']
@@ -509,15 +524,17 @@ def page():
     a5 = sum(s[3] for s in F["SA"] if s[4] == "5v5"); h5 = sum(s[3] for s in F["SH"] if s[4] == "5v5")
     gl = lambda t, c: "".join(f'<tr><td style="color:{c}"><b>{g["name"]}</b><small>{g["saves"]} saves on {g["sa"]}</small></td>'
                               f'<td class="gx" style="color:{c}">{(g["gsax"] if abs(g["gsax"]) >= .05 else 0):+.1f}</td><td>{ridge(g, c)}</td>'
-                              f'<td class="gp" style="color:{c}">{ordinal(g["pct"])}</td><td class="gp" style="color:{c}">{ordinal(g["own_pct"])}</td></tr>' for g in F["goalies"][t])
+                              f'<td class="gp" style="color:{c}">{ordinal(g["pct"])}</td><td class="gp" style="color:{c}">{ordinal(g["own_pct"]) if len(g["mine"]) >= 4 else "–"}</td></tr>' for g in F["goalies"][t])
     winner_home = F["H"]["score"] > F["A"]["score"]
     W, L = ((HN, HC, F["H"]["score"]), (AN, AC, F["A"]["score"])) if winner_home else ((AN, AC, F["A"]["score"]), (HN, HC, F["H"]["score"]))
+    _n = len(f"{W[0]} {W[2]}, {L[0]} {L[2]}" + (f" ({FINAL_TAG})" if FINAL_TAG else ""))
+    H1_PX = max(34, min(50, int(590 / (0.465 * _n))))   # one line, never wrapping into the scorebug
     calls = "".join(f'<div class="call"><b>{n}</b><span>{t}</span></div>' for n, t in COPY["calls"])
     return f"""<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body><div class="page">
   <div class="mast">{brand.brand_html(40, "hockey", tagline=True, word=24)}<div class="dateline">{DATELINE}</div>{brand.handles_html()}</div>
   <header class="top">
     <div><div class="kicker">{KICKER}</div>
-      <h1><span style="color:{W[1]}">{W[0]} {W[2]}</span><span class="v">,</span> <span style="color:{L[1]}">{L[0]} {L[2]}</span>{f' <span style="color:{L[1]}">({FINAL_TAG})</span>' if FINAL_TAG else ''}</h1>
+      <h1 style="--h1:{H1_PX}px"><span style="color:{W[1]}">{W[0]} {W[2]}</span><span class="v">,</span> <span style="color:{L[1]}">{L[0]} {L[2]}</span>{f' <span style="color:{L[1]}">({FINAL_TAG})</span>' if FINAL_TAG else ''}</h1>
       <div class="recs"><span style="color:{AC}">{AP} <b>{record(A)}</b> <em>· {points(A)} pts</em></span><span style="color:{HC}">{HP} <b>{record(H)}</b> <em>· {points(H)} pts</em></span></div>
       <div class="sub">{F["H"]["placeName"]["default"]} · {START_ET}</div></div>
     <table class="ls"><tr><th></th><th>1</th><th>2</th><th>3</th>{"<th>OT</th>" if F["ot"] else ""}<th>F</th><th>SOG</th><th>FO%</th><th>xG<small>ALL</small></th><th>xG<small>5v5</small></th></tr>
@@ -588,6 +605,11 @@ if __name__ == "__main__":
     OUT.parent.mkdir(exist_ok=True)
     h = OUT.with_suffix(".html"); h.write_text(page())
     subprocess.run(["google-chrome", "--headless=new", "--no-sandbox", "--disable-gpu", "--hide-scrollbars",
-                    "--force-device-scale-factor=2", "--window-size=1200,1640", f"--screenshot={OUT}", h.as_uri()],
+                    "--force-device-scale-factor=2", "--window-size=1200,2200", f"--screenshot={OUT}", h.as_uri()],
                    check=True, capture_output=True)
+    # the page grows with its content; trim the empty paper below the footer (always at least 1640 css px tall)
+    from PIL import Image, ImageChops
+    im = Image.open(OUT).convert("RGB")
+    bbox = ImageChops.difference(im, Image.new("RGB", im.size, (0xF4, 0xEF, 0xE6))).getbbox()
+    im.crop((0, 0, im.width, min(im.height, max(3280, (bbox[3] + 22) if bbox else 3280)))).save(OUT)
     print("wrote", OUT)

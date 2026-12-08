@@ -1,0 +1,34 @@
+# Sample-graphics data pull (posts nothing): fresh NHL play-by-play for this season, standings now, and today's schedule.
+# Runs on a push to a claude/** branch that changes .github/sample-trigger.txt; commits the data to that branch.
+name: NHL sample data
+
+on:
+  push:
+    branches: ["claude/**"]
+    paths: [".github/sample-trigger.txt"]
+
+permissions:
+  contents: write
+
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Season play-by-play
+        env:
+          SEASONS: "20262027"
+        run: python3 nhl/game/fetch_pbp.py
+      - name: Standings and schedule
+        run: python3 nhl/sample_pull.py
+      - name: Commit data
+        run: |
+          git config user.name "fineprint-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add nhl/game/data data/sample
+          git commit -m "NHL sample data pull [skip ci]" || exit 0
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"

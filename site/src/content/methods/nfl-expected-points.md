@@ -102,6 +102,8 @@ leverage index for baseball.
 
 ## Changelog
 - **1.0 (Dec 2026):** first published version.
+- **1.0.1 (Dec 8, 2026):** EP now also feeds our own win-probability model and the special-teams credit; see *NFL win
+  probability, swing plays and player credit*.
 
 ## References
 - Burke, B. (2014). Expected points and EPA explained. *Advanced Football Analytics.*

@@ -67,11 +67,18 @@ def epa_game(g):
     return pd.Series(out, index=g.index)
 
 
+def chrono(p):
+    """Game order. play_id is the feed's entry order, and a play logged late (e.g. 2026_06_NYJ_NE, 7:31 Q4, entered after
+    the 7:14 snap) would otherwise get the wrong next snap and a wrong EPA. Sort by quarter and clock; play_id breaks ties."""
+    return (p.assign(_neg=-p.game_seconds_remaining.fillna(-1)).sort_values(["game_id", "qtr", "_neg", "play_id"], kind="stable")
+             .drop(columns="_neg").reset_index(drop=True))
+
+
 def score():
     import models_cols
     M = pickle.load(open(ROOT / "data/house_models.pkl", "rb"))
     p = pd.read_csv(RAW / f"pbp_{SEASON}.csv.gz", low_memory=False, usecols=lambda c: c in models_cols.COLS)
-    p = p.sort_values(["game_id", "play_id"]).reset_index(drop=True)
+    p = chrono(p)
     state = p.down.notna() & p.posteam.notna() & p.play_type.isin(["pass", "run", "punt", "field_goal", "no_play", "qb_kneel", "qb_spike"])
     p["ep_h"] = np.nan
     p.loc[state, "ep_h"] = M["ep"].predict_proba(feats(p[state])) @ VAL
@@ -83,6 +90,8 @@ def score():
     la = state & p.wp.notna()
     p["li"] = np.nan
     p.loc[la, "li"] = M["li"].predict(lfeats(p[la])) / M["li_base"]
+    import wp_model
+    wp_model.apply(p)  # house win probability (wp_h, home_wp_h, home_wpa_h, wpa_h)
     p.to_pickle(ROOT / "data/pbp_2026_house.pkl")
     print("scored", p.game_id.nunique(), "games,", len(p), "plays")
 

@@ -2,15 +2,15 @@
 title: "Deserve to Win"
 dek: "Replay the game thousands of times from what each team created, and count who wins."
 sport: all
-version: "1.0"
-updated: 2026-12-07
+version: "1.1"
+updated: 2026-12-08
 order: 5
 ---
 
 ## Summary
 The final score is one draw from a game full of luck: a post, a bounce, a 50-yard field goal into the wind. Deserve to
 Win asks how often each team wins if we keep everything a team *created* and re-roll how it turned out. We publish it
-for the NHL (from expected goals) and the NFL (from expected points added). It does not say a result was wrong. It says
+for the NHL (from expected goals) and the NFL (from where each possession got to). It does not say a result was wrong. It says
 how the chances were split.
 
 ## NHL: shot replay
@@ -47,39 +47,33 @@ Using xG from a model that never saw these games:
 
 | Home Deserve to Win | Games | Mean | Home actually won |
 |---|---|---|---|
-| Under 20% | 23 | 0.154 | 0.043 |
-| 20 to 35% | 55 | 0.277 | 0.418 |
-| 35 to 50% | 111 | 0.428 | 0.369 |
-| 50 to 65% | 146 | 0.567 | 0.514 |
-| 65 to 80% | 98 | 0.721 | 0.714 |
-| Over 80% | 48 | 0.852 | 0.812 |
+| Under 20% | 71 | 0.077 | 0.141 | 50 | 0.086 | 0.080 |
+| 20 to 35% | 38 | 0.285 | 0.316 | 19 | 0.271 | 0.105 |
+| 35 to 50% | 21 | 0.408 | 0.429 | 17 | 0.426 | 0.412 |
+| 50 to 65% | 27 | 0.576 | 0.481 | 26 | 0.565 | 0.654 |
+| 65 to 80% | 35 | 0.736 | 0.686 | 20 | 0.730 | 0.800 |
+| Over 80% | 92 | 0.931 | 0.913 | 60 | 0.927 | 0.917 |
 
-AUC 0.699, Brier 0.2205 (a coin flip scores 0.2500). The team with the lower Deserve to Win still won 36% of games.
-That is the point of the measure: in hockey the side that creates less wins often.
-
-## NFL: play resampling
-For each team $T$, let $e_{T,1}, \dots, e_{T,m_T}$ be its offensive plays' EPA (from our expected-points model). One
-replay draws $m_T$ plays *with replacement* from that team's own plays and sums them:
-
-$$
-E_T^{(s)} = \sum_{k=1}^{m_T} e_{T,K_k^{(s)}}, \qquad K_k^{(s)} \sim \operatorname{Uniform}\{1,\dots,m_T\}.
-$$
-
-With $S = 20{,}000$ replays, the winner's Deserve to Win is the share of replays in which its total EPA beats the
-loser's. This is a nonparametric bootstrap (Efron 1979): it keeps each team's actual mix of big plays, stuffs and
-turnovers, and asks how much the order and timing of those plays decided the game.
+2025: AUC 0.867, Brier 0.149, 284 games (playoffs included); the team with the lower DTW won 21% of games.
+2026 to Week 13: AUC 0.896, Brier 0.128, 192 games; lower-DTW team won 17%. For comparison, v1 (resampling each
+team's play EPA) scored AUC 0.953 on 2026: it tracks the result more closely because EPA already contains the
+touchdowns and turnovers that happened. That is the wrong property for this measure, which is meant to strip out how
+possessions *finished*.
 
 ## Limitations
 - Shots (and plays) are treated as independent. In hockey a rebound only exists because the first shot was saved, so
   replaying both slightly overstates the spread of outcomes.
 - Score effects are baked in: a team that leads early tends to give up more shots later. Deserve to Win does not undo
   that.
-- The NFL version weights every play equally regardless of game situation.
+- NFL possessions are replayed independently: a replayed touchdown does not change the field position or clock of
+  the possessions after it.
+- The NFL drive model does not know who the kicker or quarterback is; it is a league-average finish.
 
 ## Reproduce
-NHL: `nhl/game/gamedata.py` (`build`), checks in `nhl/game/validate.py`. NFL: `nfl/recap.py` (Verdict section).
+NHL: `nhl/game/gamedata.py` (`build`), checks in `nhl/game/validate.py`. NFL: `nfl/dtw_model.py` (train, validate, replay).
 
 ## Changelog
+- **1.1 (Dec 8, 2026):** NFL version replaced by possession replay.
 - **1.0 (Dec 7, 2026):** NHL version added; NFL version unchanged since Week 12.
 
 ## References

@@ -48,12 +48,12 @@ def incompletion_epa(df, M):
 
 
 def comp_weight(df):
-    wp = df.vegas_wp.values.astype(float)
+    wp = df.wp_h.values.astype(float)
     return np.where(np.isnan(wp) | ((wp >= .05) & (wp <= .95)), 1.0, GARBAGE_W)
 
 
 def credit(df, M, version=2):
-    """df: scrimmage plays (pass/run, no kneels/spikes) with epa_h, vegas_wpa, vegas_wp, ep_h and player ids.
+    """df: scrimmage plays (pass/run, no kneels/spikes) with epa_h, wpa_h, wp_h, ep_h and player ids.
     Returns one row per (game, player): epa, wpa, epa_c (competitive-time EPA), n, side."""
     df = df.copy()
     df["inc_x"] = np.nan
@@ -68,7 +68,7 @@ def credit(df, M, version=2):
         r["epa"] += epa; r["wpa"] += wpa; r["epa_c"] += epa * w; r["n"] += 1
 
     for r in df.itertuples():
-        wpa = r.vegas_wpa if pd.notna(r.vegas_wpa) else 0.0
+        wpa = r.wpa_h if pd.notna(r.wpa_h) else 0.0
         if r.db:
             qb = r.passer_player_id if isinstance(r.passer_player_id, str) else r.rusher_player_id
             add(r.game_id, qb, r.posteam, r.epa_h, wpa, r.w_x, "O")
@@ -87,6 +87,70 @@ def credit(df, M, version=2):
                                      r.tackle_with_assist_1_player_id, r.tackle_with_assist_2_player_id, r.pass_defense_1_player_id] if isinstance(x, str)]
             for x in ids: add(r.game_id, x, r.defteam, -r.epa_h / len(ids), -wpa / len(ids), r.w_x, "D")
     return pd.DataFrame(acc.values())
+
+
+def _ep(M, yl, down, ytg, hsr, pto, dto, h2):
+    yl = np.clip(np.asarray(yl, float), 1, 99); n = len(yl)
+    f = lambda v: np.broadcast_to(np.asarray(v, float), (n,))
+    return M["ep"].predict_proba(_feats(yl, f(down), f(ytg), (yl <= 10).astype(int) * (f(ytg) >= yl), f(hsr), f(pto), f(dto), f(h2))) @ VAL
+
+
+def st_plays(g, M, ko_ep, xp_rate=.945):
+    """Play-level special-teams credit, one row per (play, player, role).
+    Kicker (K): field goals and extra points vs. expected: 3 x (made - make prob), 1 x (made - league XP rate).
+    Punter (P): the kick itself: receiving team's EP where the ball was caught (or where it ended up if not returned)
+                vs. the punting team's EP before the snap.
+    Punt returner (PR): receiving team's EP after the play vs. EP at the catch spot.
+    Kickoff returner (KR): receiving team's EP after the return vs. the league-average kickoff result (ko_ep).
+    Each role is later centred on its league average per play, so an average punt or return is worth 0.
+    WPA: field goal -> kicker; kickoff -> returner; punt -> split between punter and returner in proportion to the size
+    of their EPA, each with the sign of his own EPA."""
+    rows = []
+    g = g.reset_index(drop=True)
+    st_set = list(g.index[g.down.notna() & g.posteam.notna() & g.play_type.isin(["pass", "run", "punt", "field_goal", "no_play", "qb_kneel", "qb_spike"])])
+    def ep_after(i, team):
+        r = g.loc[i]
+        if r.touchdown == 1 and isinstance(r.td_team, str): return 7.0 if r.td_team == team else -7.0
+        if r.safety == 1: return -2.0 if r.posteam == team else 2.0
+        nxt = [j for j in st_set if j > i][:1]
+        if not nxt or g.loc[nxt[0], "game_half"] != r.game_half: return 0.0
+        q = g.loc[nxt[0]]
+        return q.ep_h if q.posteam == team else -q.ep_h
+    def add(r, pid, team, role, epa, wpa):
+        if isinstance(pid, str):
+            w = 1.0 if pd.isna(r.get("wp_h")) or .05 <= r.wp_h <= .95 else GARBAGE_W
+            rows.append({"game_id": r.game_id, "play_id": r.play_id, "pid": pid, "team": team, "role": role, "epa": float(epa), "wpa": float(wpa), "w": w})
+    for i, r in g.iterrows():
+        wpa = r.wpa_h if pd.notna(r.get("wpa_h")) else 0.0
+        if r.field_goal_attempt == 1 and pd.notna(r.get("fg_xmake")):
+            add(r, r.kicker_player_id, r.posteam, "K", 3 * ((r.field_goal_result == "made") - r.fg_xmake), wpa)
+        elif r.extra_point_attempt == 1 and isinstance(r.get("extra_point_result"), str):
+            add(r, r.kicker_player_id, r.posteam, "K", (r.extra_point_result == "good") - xp_rate, 0.0)
+        elif r.kickoff_attempt == 1 and isinstance(r.posteam, str) and isinstance(r.get("kickoff_returner_player_id"), str):
+            add(r, r.kickoff_returner_player_id, r.posteam, "KR", ep_after(i, r.posteam) - ko_ep, wpa)  # posteam = receiving team
+        elif r.punt_attempt == 1 and pd.notna(r.ep_h) and r.punt_blocked != 1:
+            recv = r.defteam; after = ep_after(i, recv)
+            if isinstance(r.get("punt_returner_player_id"), str) and pd.notna(r.kick_distance) and r.punt_in_endzone != 1 and r.punt_fair_catch != 1:
+                spot = 100 - (r.yardline_100 - r.kick_distance)  # receiving team's distance to the end zone at the catch
+                catch = float(_ep(M, [spot], 1, 10, r.half_seconds_remaining, r.defteam_timeouts_remaining, r.posteam_timeouts_remaining, int(r.game_half != "Half1"))[0])
+                ret, kick = after - catch, -catch - r.ep_h
+            else:
+                ret, kick = None, -after - r.ep_h
+            tot = abs(kick) + abs(ret or 0) or 1.0
+            add(r, r.punter_player_id, r.posteam, "P", kick, abs(wpa) * np.sign(kick) * abs(kick) / tot)
+            if ret is not None: add(r, r.punt_returner_player_id, recv, "PR", ret, abs(wpa) * np.sign(ret) * abs(ret) / tot)
+    return pd.DataFrame(rows, columns=["game_id", "play_id", "pid", "team", "role", "epa", "wpa", "w"])
+
+
+def st_credit(plays, means):
+    """Aggregate st_plays() rows to players after centring each role on its league mean (means: role -> EPA per play)."""
+    if not len(plays): return pd.DataFrame(columns=["game_id", "pid", "team", "epa", "wpa", "epa_c", "n", "side", "role"])
+    x = plays.assign(epa=plays.epa - plays.role.map(means).fillna(0))
+    x["epa_c"] = x.epa * x.w
+    out = x.groupby(["game_id", "pid"]).agg(team=("team", "first"), epa=("epa", "sum"), wpa=("wpa", "sum"), epa_c=("epa_c", "sum"),
+                                            n=("epa", "size"), role=("role", lambda r: "/".join(sorted(set(r))))).reset_index()
+    out["side"] = "S"
+    return out
 
 
 def exchange_rate(allc):

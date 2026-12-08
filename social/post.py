@@ -337,6 +337,8 @@ def post_nfl(a, live, sport="nfl"):
         cap = json.load(open(c))
         png = day / cap["png"]
         log(f"== {sport} {c.stem} mode={a.mode}")
+        if sport == "nfl" and "qc" in cap and not cap["qc"].get("pass"):
+            log(f"{c.stem}: model QC failed, not posting: {'; '.join(cap['qc'].get('fails', []))}"); failed.append(f"{c.stem}:qc"); continue
         if sport == "nba" and cap.get("status") != "auto":
             log(f"{c.stem}: status {cap.get('status')!r}, not posting"); continue
         if not png.exists():

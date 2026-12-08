@@ -122,6 +122,8 @@ def main(gid):
     story["written_by"] = MODEL
     out = ROOT / f"stories/{gid}.json"
     old = json.loads(out.read_text()) if out.exists() else {}
+    story["swing_ids"] = facts.get("swing_ids")   # recap.py keeps turning_caption only while the swing list is unchanged
+    if old.get("swing_ids") != story["swing_ids"]: old.pop("turning_caption", None); old.pop("swing_ids", None)
     out.write_text(json.dumps({**story, **old}, indent=1, ensure_ascii=False) + "\n")  # hand edits win
     print(f"wrote {out.relative_to(ROOT.parent)}" + (f" (dropped: {'; '.join(bad)})" if bad else ""))
     return 0

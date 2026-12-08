@@ -10,4 +10,6 @@ COLS = ["game_id","play_id","season","week","home_team","away_team","posteam","d
         "solo_tackle_1_player_name","assist_tackle_1_player_name","tackle_with_assist_1_player_name","fumble_recovery_1_team",
         "replay_or_challenge","replay_or_challenge_result","time","total_home_score","total_away_score","home_score","away_score",
         "spread_line","result","fixed_drive","fixed_drive_result","drive_start_yard_line","special_teams_play","punt_attempt",
-        "field_goal_attempt","extra_point_attempt","two_point_attempt","kickoff_attempt","return_yards","play_deleted","aborted_play"]
+        "field_goal_attempt","extra_point_attempt","two_point_attempt","kickoff_attempt","return_yards","play_deleted","aborted_play",
+        "posteam_score","defteam_score","home_opening_kickoff","extra_point_result","punt_in_endzone","punt_fair_catch","kickoff_in_endzone",
+        "kickoff_fair_catch","return_touchdown","punt_blocked","own_kickoff_recovery"]

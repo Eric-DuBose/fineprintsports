@@ -145,6 +145,58 @@ def line_note(g, A, H):
     return ours
 
 
+# ---------- shot-quality form (Fine Print Margin) ----------
+XM = ROOT / "data" / "xmargin.csv"
+
+
+def xmargins():
+    """Expected margin from shots taken, per final (cached in nba/data/xmargin.csv, only new games are computed)."""
+    import models as M
+    done = {}
+    if XM.exists():
+        done = {r["game_id"]: float(r["xm"]) for r in csv.DictReader(open(XM))}
+    new = [g for g in M.GAMES.itertuples() if str(g.game_id) not in done]
+    for g in new:
+        try:
+            e = M.expected_points(g.game_id)
+            done[str(g.game_id)] = e[g.home]["xpts"] - e[g.away]["xpts"]
+        except Exception:  # noqa: BLE001  (a game with no shot data is simply skipped)
+            pass
+    if new:
+        with open(XM, "w", newline="") as f:
+            w = csv.writer(f); w.writerow(["game_id", "xm"])
+            w.writerows(sorted(done.items()))
+    return done
+
+
+def shot_form(team, date, n=10):
+    """(avg Fine Print Margin, avg actual margin, games) over the team's last n finals before `date`."""
+    import models as M
+    xm = xmargins()
+    G = M.GAMES[(M.GAMES.date_et < str(date)) & ((M.GAMES.home == team) | (M.GAMES.away == team))].sort_values("date_et").tail(n)
+    fp, act, k = 0.0, 0.0, 0
+    for g in G.itertuples():
+        if str(g.game_id) not in xm:
+            continue
+        s = 1 if g.home == team else -1
+        fp += s * xm[str(g.game_id)]
+        act += s * (g.home_score - g.away_score)
+        k += 1
+    return (fp / k, act / k, k) if k >= 5 else None
+
+
+def shot_note(A, H, date):
+    try:
+        a, h = (shot_form(TO_ESPN.get(t["team"], t["team"]), date) for t in (A, H))
+    except Exception as e:  # noqa: BLE001
+        print("shot form unavailable:", e)
+        return None
+    if not a or not h:
+        return None
+    f = lambda t, x: f"<b>{html.escape(t['name'])}</b> {x[0]:+.1f} <span class='sc'>(scoreboard {x[1]:+.1f})</span>".replace("-", "−")
+    return f"<b>Fine Print Margin, last 10:</b> {f(A, a)} · {f(H, h)}"
+
+
 # ---------- Game of the Night ----------
 def gotn_score(g, A, H, sc):
     quality = (A["pct"] + H["pct"]) * 20                     # 0-40: two good teams
@@ -184,13 +236,16 @@ def bar(A, H, p):
             f'<span style="color:{ch}">{hp:.0f}%</span></div>')
 
 
-def card(g, A, H, sc):
+def card(g, A, H, sc, date=None):
     T_ = {A["team"]: A, H["team"]: H}
     sub = lambda t: f'{t["w"]}-{t["l"]} · {ORD(t["seed"])} {t["conf"]}'
     tag = tag_for(g, A, H, sc)
     tags = ('<span class="tag big">GAME OF THE NIGHT</span>' if g.get("gotn") else "") + (f'<span class="tag">{tag}</span>' if tag else "")
     bl = [seed_bullet(A, sc, A["conf"]), seed_bullet(H, sc, H["conf"]), line_note(g, A, H)]
     bl += [n for n in (form_note(A), form_note(H)) if n][:2]
+    sn = shot_note(A, H, date) if date else None
+    if sn:
+        bl.append(sn)
     for t in g.get("b2b", []):
         bl.append(f"<b>{html.escape(T_[t]['name'])}</b> is on the second night of a back-to-back")
     ln = luck_note(A) or luck_note(H)
@@ -259,7 +314,7 @@ h1 em{color:var(--red)}
 .bl{list-style:none;margin-top:8px}
 .bl li{position:relative;font-size:17px;line-height:1.36;padding:2px 0 2px 20px;color:#3B342C}
 .bl li::before{content:"";position:absolute;left:0;top:10px;width:8px;height:8px;background:var(--red)}
-.bl li b{color:var(--ink)}
+.bl li b{color:var(--ink)} .bl .sc{color:#3B342C;font-size:.86em}
 .dense .match .tn{font-size:30px}.dense .card.gotn .match .tn{font-size:34px}.dense .bl li{font-size:14px;line-height:1.3}
 .dense .bl li::before{top:7px;width:7px;height:7px}.dense .card{padding:7px 0 6px}.dense .time{font-size:18px}
 .dense .grid{display:grid;grid-template-columns:1fr 1fr;column-gap:30px;align-content:space-between}
@@ -297,11 +352,11 @@ def render(date, headline, out, source):
       <div class="meta"><div class="d">{date:%b} {date.day}, {date.year}</div><div class="s">Standings through {last:%b} {last.day}</div></div>
     </header>
     <div class="stats">{''.join(f'<div class="stat"><b>{a}</b><span>{b}</span></div>' for a, b in stats)}</div>
-    <div class="grid">{''.join(card(g, T[g['away']], T[g['home']], sc) for g in games)}</div>
+    <div class="grid">{''.join(card(g, T[g['away']], T[g['home']], sc, date) for g in games)}</div>
     <footer>
       <div><b>Seeding</b> comes from every win/loss combination of tonight's games run through the conference table; ties are
         held in today's order. Seeds this early are positioning, not verdicts.</div>
-      <div style="text-align:right;white-space:nowrap"><b>Win prob, our line</b> {wp_src}<br>Data: {html.escape(source)}</div>
+      <div style="text-align:right;white-space:nowrap"><b>Win prob, our line</b> {wp_src}<br><b>Fine Print Margin</b> expected margin from the shots taken, vs the scoreboard<br>Data: {html.escape(source)}</div>
     </footer></div></body></html>"""
     out.parent.mkdir(parents=True, exist_ok=True)
     h = out.with_suffix(".html")

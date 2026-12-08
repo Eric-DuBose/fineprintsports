@@ -628,12 +628,12 @@ def schedule(games_csv, date, out):
       <div class="rows">{''.join(rows)}</div></div>
       <footer><div>Yards and points are per game this season, with the NFL rank beside each (<span style="color:#1E7A4C;font-weight:700">top 8</span>, <span style="color:#B4361B;font-weight:700">bottom 8</span>; 1 is best, so allowed numbers rank low-to-high) ·
           <b>Market line</b> point spread from the nflverse schedule file, <b>Fine Print line</b> median margin from {N_SIM:,} simulations, <b>Score prediction</b> the most common score in them ·
-          Playoff and division odds are on image 2. Badge = seed today (1-4 division leaders, 5-7 wild cards). All times ET.</div>
+          Badge = seed today (1-4 division leaders, 5-7 wild cards). All times ET.</div>
         <div style="text-align:right;white-space:nowrap">Data: nflverse</div></footer>
     </div>"""
     shot(body, out, SC_CSS + '.card{height:1900px}', 1900)
     stakes_png = pathlib.Path(out).with_name(pathlib.Path(out).stem + "_stakes.png")
-    stakes(wk, wkg, SG, rec, SIM_NOW, g, stakes_png, pub)
+    has_sc = stakes(wk, wkg, SG, rec, SIM_NOW, g, stakes_png, pub)
     A, H = G["away"], G["home"]
     plain = (f"Game of the Week: {NICK[A]} ({wl(rec[A])}) at {NICK[H]} ({wl(rec[H])}), {gday:%A}, "
              f"the game that moves the playoff picture the most.")
@@ -642,13 +642,17 @@ def schedule(games_csv, date, out):
              "next_biggest": [[NICK[x["away"]], NICK[x["home"]]] for x in top3[1:]],
              "games_inside_field_goal": close, "sims": N_SIM}
     tags = f"#FinePrintSports #NFL #{TAG.get(A, NICK[A])} #{TAG.get(H, NICK[H])}"
-    text = "\n\n".join([f"NFL Week {wk}: lines, score predictions and playoff scenarios", hook(plain, facts, "NFL weekly preview", 170, model=TOP_MODEL), tags])
+    text = "\n\n".join([f"NFL Week {wk}: lines, score predictions" + (" and playoff scenarios" if has_sc else ""), hook(plain, facts, "NFL weekly preview", 170, model=TOP_MODEL), tags])
     alt = (f"The Fine Print NFL Week {wk} preview: all {n} games with kickoff time (ET), records and seeds, the modeled winner and win chance, "
            f"the market line, our line and our score prediction from {N_SIM:,} simulations. "
            f"Game of the Week: {NICK[A]} at {NICK[H]}, {gday:%A}.")
-    alt2 = (f"The Fine Print Week {wk} playoff scenarios: which teams can clinch a playoff spot or be eliminated with this week's results, "
-            f"and how a win or loss changes the playoff odds of the teams in the biggest games.")
-    return {"text": text, "alt": alt[:1000], "png2": stakes_png.name, "alt2": alt2[:1000], "facts": facts}
+    alt2 = (f"The Fine Print Week {wk} playoff scenarios: which teams can clinch a playoff spot or be eliminated with this week's results.")
+    res = {"text": text, "alt": alt[:1000], "facts": facts}
+    if has_sc:
+        res.update(png2=stakes_png.name, alt2=alt2[:1000])
+    elif stakes_png.exists():
+        stakes_png.unlink()
+    return res
 
 
 # ---------------------------------------------------------------- clinch / elimination scenarios (exact, conservative)
@@ -760,7 +764,10 @@ def _fmt_leg(T, game, kind, is_main):
 
 
 def stakes(wk, wkg, SG, rec, TMS, g, out, pub):
+    """Playoff scenarios image. Returns False (and draws nothing) when no clinch/elimination scenario exists this week."""
     sc = scenarios(g, wkg)
+    if not sc["clinch"] and not sc["elim"]:
+        return False
     wk_games = {x.game_id: (x.home_team, x.away_team) for x in wkg.itertuples()}
 
     def tn(t): return f'<b class="tn" style="color:{ink(t)}">{NICK[t]}</b>'
@@ -798,38 +805,20 @@ def stakes(wk, wkg, SG, rec, TMS, g, out, pub):
               f'<b>Clinched a playoff spot:</b> NFC {out_txt(ai["NFC"])} · AFC {out_txt(ai["AFC"])}<br>'
               f'<b>Eliminated:</b> NFC {out_txt(ao["NFC"])} · AFC {out_txt(ao["AFC"])}</div>')
 
-    # simulation situations for the biggest-swing teams
-    items = []
-    for gm in SG.values():
-        for tm, sw in gm["swing"].items():
-            w, l = sw["playoffs"]; dw_, dl_ = sw["division"]
-            items.append((max(abs(w - l), abs(dw_ - dl_)), tm, gm, sw))
-    items.sort(key=lambda it: -it[0])
-    sits = []
-    for _, tm, gm, sw in items[:20]:
-        opp = gm["away"] if tm == gm["home"] else gm["home"]
-        now = TMS[tm]; w, l = sw["playoffs"]; dw_, dl_ = sw["division"]
-        txt = (f'<div class="blk"><div class="bh">{tn(tm)} ({wl(rec[tm])}) {"vs" if tm == gm["home"] else "at"} {NICK[opp]}</div>'
-               f'<div class="sit">Make the playoffs: <b>{now["playoffs"] * 100:.0f}%</b> now · <span class="up">{w * 100:.0f}% with a win</span> · '
-               f'<span class="dn">{l * 100:.0f}% with a loss</span><br>'
-               + (f'Win the division: <b>{now["division"] * 100:.0f}%</b> now · <span class="up">{dw_ * 100:.0f}% with a win</span> · '
-                  f'<span class="dn">{dl_ * 100:.0f}% with a loss</span>' if max(now["division"], dw_, dl_) >= .03 else "")
-               + '</div></div>')
-        sits.append(txt)
-    half = (len(sits) + 1) // 2
-    sit_html = (f'<div class="sec">THE BIGGEST SITUATIONS, FROM {N_SIM:,} SIMULATIONS</div>'
-                f'<div class="cols2"><div>{"".join(sits[:half])}</div><div>{"".join(sits[half:])}</div></div>')
     body = f"""<div class="card theme-pressbox">{mast(pub)}
       <header class="top"><h1>Week {wk} Playoff Scenarios</h1></header>
       {section(f"CLINCHING SCENARIOS ENTERING WEEK {wk}", "clinch")}
       {section(f"ELIMINATION SCENARIOS ENTERING WEEK {wk}", "elim")}
       {status}
-      {sit_html}
       <footer><div>Clinch and elimination scenarios are exact and conservative: they list results that settle it no matter what happens elsewhere, using record only
-          (ties count half a win), so some real scenarios that depend on tiebreakers are not listed. Percentages come from {N_SIM:,} simulations.</div>
-        <div style="text-align:right;white-space:nowrap">Fine Print season simulation<br>Data: nflverse</div></footer>
+          (ties count half a win), so some real scenarios that depend on tiebreakers are not listed.</div>
+        <div style="text-align:right;white-space:nowrap">Data: nflverse</div></footer>
     </div>"""
-    shot(body, out, ST2_CSS)
+    nblk = sum(1 for m in ("clinch", "elim") for _ in sc[m])
+    nln = sum(len(v[1]) for m in ("clinch", "elim") for v in sc[m].values())
+    hpx = max(820, 760 + 58 * nblk + 30 * nln)
+    shot(body, out, ST2_CSS + f".card{{height:{hpx}px}}", hpx)
+    return True
 
 
 if __name__ == "__main__":

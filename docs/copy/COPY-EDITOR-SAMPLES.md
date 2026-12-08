@@ -1,14 +1,15 @@
 # Copy Editor samples
 
-Every caption committed this week, run through the new caption writers and the Copy Editor gate (claude-sonnet-5-5). Generated 2026-12-08 19:11 UTC by scripts/copyedit_sample.py.
+Every caption committed this week, run through the new caption writers and the Copy Editor gate (claude-sonnet-5-5). Generated 2026-12-08 19:17 UTC by scripts/copyedit_sample.py.
 
 | Verdict | Count |
 |---|---|
-| FIX | 32 |
-| PASS | 5 |
+| FAIL | 1 |
+| FIX | 27 |
+| PASS | 9 |
 
 ## NBA standings: `graphics/nba/captions/2026-12-08.json [nba-standings]`
-**Verdict: FIX** (Story says Rockets' six straight wins are the hottest run in the league; the facts show Houston is 8-2 in its last 10, tied with Minnesota and Miami, so "hottest" overstates it, though W6 is the longest streak shown.; Story just restates the leaders, which are already in the graphic and alt text, and gives no hook.; "Meanwhile" is filler and the story is wordy for one read.; Graphic uses city names (Philadelphia, San Antonio); story uses nicknames, which is fine, but the hook should come from the data: Houston is half a game behind San Antonio.)
+**Verdict: FIX** (The story only restates the standings leaders, which the graphic already shows. It gives no real hook.; "Hottest team" is questionable. Houston is on a six-game win streak, but Minnesota and Miami are also 8-2 in their last 10, and the graphic's HOT list shows all three together. The claim should be limited to what the data says.; The graphic's hashtag #SanAntonio is the only team tag, which fits the West leader but not the East or Houston. This is minor and left for the foot, which code controls.)
 
 Before (as committed):
 ```
@@ -22,7 +23,7 @@ New caption writer:
 ```
 NBA standings through Dec 7
 
-The Spurs (19-5) top the West and the 76ers (18-6) top the East. Meanwhile, the Rockets (18-5) have won six straight, the hottest run in the league.
+The Spurs (19-5) lead the West and the 76ers (18-6) lead the East. The Rockets (18-5) are the hottest team, riding a six-game win streak.
 
 #FinePrintSports #NBA #MadeForThis #SanAntonio #AllFire
 ```
@@ -30,7 +31,7 @@ After the Copy Editor (what would post):
 ```
 NBA standings through Dec 7
 
-San Antonio leads the West at 19-5, but Houston is only half a game back at 18-5 with six straight wins. Philadelphia tops the East at 18-6.
+Houston is 18-5 and has won six straight, half a game behind San Antonio in the West. The Rockets are 8-2 over their last 10.
 
 #FinePrintSports #NBA #MadeForThis #SanAntonio #AllFire
 ```
@@ -50,7 +51,7 @@ New caption writer:
 ```
 NBA tonight: 2 games, Tuesday Dec 8
 
-The Spurs (19-5) have the best record in the West, and they play on the road at the Grizzlies (16-8) at 9:30 ET tonight.
+The Spurs (19-5) visit the Grizzlies (16-8) at 9:30 ET. San Antonio has the best record in the West, so this is the game to watch tonight.
 
 #FinePrintSports #NBA #SanAntonio #GrindCity
 ```
@@ -58,7 +59,7 @@ After the Copy Editor (what would post):
 ```
 NBA tonight: 2 games, Tuesday Dec 8
 
-The Spurs (19-5) have the best record in the West, and they play on the road at the Grizzlies (16-8) at 9:30 ET tonight.
+The Spurs (19-5) visit the Grizzlies (16-8) at 9:30 ET. San Antonio has the best record in the West, so this is the game to watch tonight.
 
 #FinePrintSports #NBA #SanAntonio #GrindCity
 ```
@@ -88,7 +89,7 @@ The Fine Print ⬇️
 ```
 
 ## NBA recap: `graphics/nba/2026-12-07/401937104.json`
-**Verdict: FIX** (Story claims Scottie Barnes had 7 assists. Neither the facts, the alt text nor the graphic gives an assist total, so the number is unverifiable.; Story gives Toronto's 41% win chance but leaves out the comeback, so it doesn't say why to open the graphic.; Story restates the deck almost word for word instead of giving a fresh hook, such as the closing run.)
+**Verdict: FIX** (Story says Barnes had 7 assists. That number is not in the facts, the alt text or the graphic, so it can't be checked and must be cut.; Story is a flat two-fact list and leaves out the hook, which is the late comeback. Toronto closed on a 7-0 run with Charlotte scoreless.; Sentence one is a bit clumsy for a casual fan ('was 41% with 33 seconds left in the third quarter') and doesn't say Toronto came back and won.)
 
 Before (as committed):
 ```
@@ -104,7 +105,7 @@ After the Copy Editor (what would post):
 ```
 Raptors 117, Hornets 111
 
-Toronto's win chance dropped to 41% late in the third, down 3. Then the Raptors closed on a 7-0 run with Charlotte scoreless. Scottie Barnes scored 54.
+Toronto's win chance dropped to 41% late in the third. Then Scottie Barnes finished with 54 points, and the Raptors closed on a 7-0 run with Charlotte scoreless.
 
 The Fine Print ⬇️
 
@@ -112,7 +113,7 @@ The Fine Print ⬇️
 ```
 
 ## NBA recap: `graphics/nba/2026-12-07/401937105.json`
-**Verdict: FIX** (Story repeats the score (118-91) already in the head, which breaks the no-repeat rule.; The story says 'Brooklyn's win chance was 37%' but the graphic shows this was the Nets' low point; as written it reads like a stray stat with no hook and no explanation of why it matters.; The hook is buried: the surprising fact is that only 1 in 337 winners... actually 207 of 337 winners got this low, and the Nets still won by 27 after two 13-0 runs.)
+**Verdict: FIX** (The story repeats the score (118-91) already in the head, which breaks the no-repeat rule.; The hook is the 37% low point, but the story gives no context for why it matters, and 'win chance was 37%' reads as if it was the starting number. The graphic shows pregame odds of 39.3%, so 37% was only a small dip. It should not be framed as a big comeback.; The story leaves out the real driver of the game, the two 13-0 runs, which is the headline in the graphic.)
 
 Before (as committed):
 ```
@@ -128,7 +129,7 @@ After the Copy Editor (what would post):
 ```
 Nets 118, Bulls 91
 
-Brooklyn trailed with a 37% win chance early in the first quarter. Then two 13-0 runs, one in the second and one in the third, turned it into a blowout.
+Brooklyn never fell below a 37% win chance, then ripped off 13-0 runs in the second and third quarters to pull away. Danny Wolf had 22 points and 10 rebounds.
 
 The Fine Print ⬇️
 
@@ -136,7 +137,7 @@ The Fine Print ⬇️
 ```
 
 ## NBA recap: `graphics/nba/2026-12-07/401937106.json`
-**Verdict: FIX** ("Then Stephen Curry scored 47 points" implies all 47 came after the 4:25 mark. Curry's 47 was for the whole game, so the sentence is misleading.; The "Then" setup reads as a twist and needs a second read.; The story leaves out the comeback detail that makes the graphic worth opening: Bassey's layup and Williamson's missed 27-footer.; rewrite rejected: number 7 not in the caption, facts or alt text; "Then Stephen Curry scored 47 points" implies all 47 came after the 13% moment. The 47 was his full-game total.; The story leaves out the game-deciding play, Bassey's layup with 30 seconds left, which is the real reason to open the graphic.; The earlier rewrite used "down 7", which is not in the caption, facts or alt text. This version uses the 114-107 score from the facts instead.)
+**Verdict: FIX** (Story implies Curry's 47 points all came after the 13% moment ('Then Stephen Curry scored 47 points'), which is false and misleading. He scored 47 over the whole game.; Hook leaves out the real payoff: the comeback from 114-107 and the missed 27-footer at the end, which are in the facts and graphic.; Sentence structure is clumsy for a one-read recap. A better version states the comeback and the final shot plainly.)
 
 Before (as committed):
 ```
@@ -152,7 +153,7 @@ After the Copy Editor (what would post):
 ```
 Warriors 120, Pelicans 119
 
-Golden State trailed 114-107 with 4:25 left and had a 13% chance. Stephen Curry scored 47, and Charles Bassey's layup with 30 seconds left put them ahead.
+Golden State trailed 114-107 with 4:25 left and had a 13% chance. Curry finished with 47, and Zion Williamson's last shot, a 27-footer, missed.
 
 The Fine Print ⬇️
 
@@ -160,7 +161,7 @@ The Fine Print ⬇️
 ```
 
 ## NFL standings: `graphics/nfl/weekly/nfl_standings_2026-12-08.json`
-**Verdict: FIX** ("at just a 20% chance" is a clumsy, confusing 'favorite but low' twist that needs a second read and sounds like a quip.; "Hold the top seeds for now" is vague; it is clearer to say who is the No. 1 seed in each conference.; The story doesn't give a hook a casual fan would open the graphic for, such as the Bills' chance compared with the 49ers'.)
+**Verdict: FIX** ("at just 20%" is a hype-style editorial qualifier and reads oddly. It treats 20% as small when the point is that it's the best odds in the league.; The story misses the real hook in the numbers: the 49ers are the clear favorite (20% vs. Bills 16%), and the Bills are the only AFC team near them. Better to give a plain, checkable comparison.; "hold the top seeds for now" is fine for December, but the sentence stacks two ideas awkwardly; simplify into short sentences.)
 
 Before (as committed):
 ```
@@ -174,7 +175,7 @@ New caption writer:
 ```
 NFL standings through Week 13
 
-The 49ers (11-1) and Bills (10-2) hold the top seeds for now. Our model makes San Francisco the Super Bowl favorite, at just a 20% chance.
+The Bills (10-2) and 49ers (11-1) hold the top seeds for now. Our model makes the 49ers the Super Bowl favorite at just 20%.
 
 #FinePrintSports #NFL #FTTB #BillsMafia
 ```
@@ -182,13 +183,13 @@ After the Copy Editor (what would post):
 ```
 NFL standings through Week 13
 
-The 49ers (11-1) and Bills (10-2) own the No. 1 seeds for now. Our model gives San Francisco a 20% shot at the title, with Buffalo next at 16%.
+The 49ers (11-1) and Bills (10-2) hold the top seeds for now. Our model gives the 49ers a 20% shot at the Super Bowl, the best in the league. The Bills are next at 16%.
 
 #FinePrintSports #NFL #FTTB #BillsMafia
 ```
 
 ## NFL recap: `graphics/nfl/2026-12-03/2026_13_KC_LA.json`
-**Verdict: PASS**
+**Verdict: FIX** (Graphic shows Mahomes 28/44, 315 yds, 2 INT and no TD pass, so the hook is true, but the caption's 'Kansas City still ended' is clear and fine; the issue is 'picks' is slang that is acceptable, yet 'is in the fine print' is a brand-pun style closer that adds nothing for a casual fan.; Second sentence does not say why to open the graphic in concrete terms; the graphic's real hook is the 4th-and-2 stop moving Chiefs win chance from 77% to 89%, which is checkable in the graphic.; Graphic header has a possible inconsistency: Q2 shows 9 KC points on a scoreboard with a Tucker FG-only box, and the verdict says Chiefs won the pregame line as 'Rams -1.5' while win chance 49% for KC; these are not caption issues but the 81% deserve-to-win figure should not be paraphrased as deserving, and the caption avoids it correctly.; rewrite rejected: number 77 not in the caption, facts or alt text; rewrite rejected: number 89 not in the caption, facts or alt text; Previous rewrite used 77% and 89%, which appear only in the graphic and not in the caption, facts or alt text, so code rejected it.; Original story says Mahomes 'threw two picks'; the graphic says 2 INT, so this is fine, but 'is in the fine print' is a brand-style tease that adds nothing a fan can use.; Graphic shows Tucker kicked three field goals but his line is 3 of 4 FG; no conflict, but the story should stay with checkable facts from the deck.)
 
 Before (as committed):
 ```
@@ -204,7 +205,7 @@ After the Copy Editor (what would post):
 ```
 Chiefs 17, Rams 10
 
-Patrick Mahomes threw two picks and no touchdowns, and Kansas City still ended the Rams' five-game win streak. The fourth-and-2 stop that sealed it is in the fine print.
+Patrick Mahomes threw two interceptions and no touchdowns, and Kansas City still ended the Rams' five-game win streak. Kenneth Walker's run and a fourth-and-2 stop decided it.
 
 Today's Fine Print ⬇️
 
@@ -212,7 +213,7 @@ Today's Fine Print ⬇️
 ```
 
 ## NFL recap: `graphics/nfl/2026-12-06/2026_13_BUF_NE.json`
-**Verdict: FIX** (First sentence repeats the graphic's deck almost word for word and restates the result, which the head already gives.; 'wasn't the 52-yard run. It was...' is a twist that takes a second read.; 'The play that won it' is a shaky claim. The graphic shows the 4th-and-goal stop as the biggest swing (41%), and the 13-yard catch was a smaller one (+24).; 'off the goal line' is ambiguous. The graphic says the catch came off New England's own goal line, but a fan could read it as a play at Buffalo's goal line.)
+**Verdict: FIX** (Story repeats the deck almost word for word (sacked six times as an 8.5-point underdog), so it adds nothing for someone who opens the graphic.; "The play that won it wasn't the 52-yard run. It was a 13-yard catch off the goal line." is a rhetorical "wasn't X, it was Y" twist that takes a second read and is an opinion about causation. The graphic shows the 52-yard run took win chance from 93% to 100% and the 13-yard catch from 69% to 93%, but the 4th-and-goal stop (29% to 69%) was the biggest swing at 41%, so calling the catch the play that won it is shaky.; The game was not won in a way that can be stated as "the play that won it" without hedging; the graphic itself calls the 4th-and-goal stop the 41% swing on one snap.; Neutral recap voice: wording like "anyway" and "nobody will remember" style framing leans editorial.; rewrite rejected: number 4 not in the caption, facts or alt text; rewrite rejected: number 29 not in the caption, facts or alt text; rewrite rejected: number 69 not in the caption, facts or alt text; Original story claims the 13-yard catch off the goal line was the play that won it, but the graphic credits the 4th-and-goal stop as the biggest swing (41%) and the 13-yard catch as the play nobody will remember. The claim is not supported.; Previous rewrite used numbers (4, 29, 69) that are not in the caption, facts or alt text, so the code rejected it.; "Sacked six times as an 8.5-point underdog" repeats the deck almost word for word, so the new story should lead with the stand instead.)
 
 Before (as committed):
 ```
@@ -228,7 +229,7 @@ After the Copy Editor (what would post):
 ```
 Patriots 26, Bills 24
 
-Buffalo was stopped twice at the 1-yard line late. Then a 13-yard DeVito pass to Hollins got New England out of its own end.
+New England stopped Josh Allen twice at the 1-yard line late in the game. Those two stands sealed the win over a Bills team that was 10-2.
 
 Today's Fine Print ⬇️
 
@@ -236,7 +237,7 @@ Today's Fine Print ⬇️
 ```
 
 ## NFL recap: `graphics/nfl/2026-12-06/2026_13_CAR_MIN.json`
-**Verdict: FIX** (Opening is a stat fragment with a colon, not a sentence a fan would say.; "The win-probability chart shows how early..." talks about the graphic instead of telling the story, and the sentence runs long and clumsy.; Story mostly restates the deck. Rewritten as two short plain sentences using only numbers from the facts and graphic.)
+**Verdict: PASS**
 
 Before (as committed):
 ```
@@ -252,7 +253,7 @@ After the Copy Editor (what would post):
 ```
 Vikings 30, Panthers 17
 
-Justin Jefferson caught 13 passes for 219 yards. Minnesota led 20–0 at the half and ended Carolina's three-game winning streak.
+Justin Jefferson: 13 catches, 219 yards. Minnesota led 20–0 at the half, and the win-probability chart shows how early Carolina's streak was over.
 
 Today's Fine Print ⬇️
 
@@ -260,7 +261,7 @@ Today's Fine Print ⬇️
 ```
 
 ## NFL recap: `graphics/nfl/2026-12-06/2026_13_CIN_CLE.json`
-**Verdict: FIX** ("Cincinnati still scored one touchdown" is clumsy and illogical. "Still" implies a contrast with Chase's big day that isn't there, and the one touchdown is a weak point on its own.; "Here's where it turned." is a filler teaser and doesn't say what the graphic shows.; The story misses the real hook in the graphic: Cleveland was a 7-point underdog with a 25% pregame win chance and still won by 17.; The Chase line repeats the deck word for word instead of giving a fresh angle.; rewrite rejected: number 25 not in the caption, facts or alt text; Story mostly repeats the deck/alt text and ends with a vague teaser ('Here's where it turned') that gives a casual fan no hook.; Earlier rewrite used 25, which is not in the caption, facts or alt text, so it was rejected.; Strongest hook is the underdog angle: the kicker says a 7-point underdog won by 17. Only numbers from the caption, facts or alt text may be used.)
+**Verdict: FIX** ("Cincinnati still scored one touchdown" is clumsy and reads as if the touchdown was a surprise. The hook is that Chase had a huge game and Cincinnati scored only one touchdown.; "Here's where it turned." is filler and does not give a fan a reason to open the graphic.; Story misses the real hook in the graphic: a 7-point underdog won by 17, with a 25% pregame win chance. That is the surprise a casual fan would want to see.)
 
 Before (as committed):
 ```
@@ -276,7 +277,7 @@ After the Copy Editor (what would post):
 ```
 Browns 27, Bengals 10
 
-Cleveland was a 7-point underdog and won by 17. It sacked Joe Burrow five times and held Cincinnati to one touchdown.
+Cleveland was a 7-point underdog and won by 17. Ja'Marr Chase caught 12 passes for 172 yards, but Cincinnati scored one touchdown and Joe Burrow was sacked five times.
 
 Today's Fine Print ⬇️
 
@@ -284,7 +285,7 @@ Today's Fine Print ⬇️
 ```
 
 ## NFL recap: `graphics/nfl/2026-12-06/2026_13_DET_ATL.json`
-**Verdict: FIX** (Story uses the banned jargon "expected points" (twice) to describe Goff's and Dalton's EPA numbers.; "That gap, two picks and a fourth-down stop decided it" is clumsy and reads as a claim about why the game was won; it is not a plain one-read sentence.; The sentence runs long and mixes several points, and "decided it" is an unsupported causal claim.; The 5 straight losses is correct, but it repeats the deck, so the hook should be the one surprising thing: Detroit held Atlanta to 12 with two picks and a fourth-down stop.; rewrite rejected: number 3 not in the caption, facts or alt text; rewrite rejected: number 9 not in the caption, facts or alt text; Original story uses "expected points", which is banned model jargon.; Original story runs long and strings several points together, so it isn't a one-read story.; Previous rewrite used 3 and 9 as the Falcons' record, but those numbers are not in the caption, facts or alt text, so the code rejected it. The new story avoids them.; Score and headline are correct against the graphic (Lions 20, Falcons 12), so no HEAD problem.)
+**Verdict: FIX** (Uses the jargon term "expected points" (twice, as 8.5 and 7.4), which the caption rules ban. A casual fan won't get "added 8.5 expected points".; "That gap, two picks and a fourth-down stop decided it" is a clumsy run-on, and saying the numbers "decided it" reads like a claim of what deserved to win.; The story should lead with a plain hook from the facts: two Dalton interceptions, the fourth-down stop and the five straight losses are all checkable in the deck and graphic.; rewrite rejected: number 3 not in the caption, facts or alt text; rewrite rejected: number 9 not in the caption, facts or alt text; Story uses 'expected points', which is banned model jargon.; Story is clumsy and a casual fan won't parse 'that gap'. It also lists too many items in one sentence, over the 25-word limit.; Earlier rewrite used 3 and 9 (the 3-9 record), which are not in the caption, facts or alt text. Only 'five straight' is checkable there.)
 
 Before (as committed):
 ```
@@ -332,7 +333,7 @@ Today's Fine Print ⬇️
 ```
 
 ## NFL recap: `graphics/nfl/2026-12-06/2026_13_HOU_PIT.json`
-**Verdict: FIX** (Story says Houston intercepted Mason Rudolph, but Rudolph plays for Pittsburgh, so the story as written is confusing. The deck says Houston intercepted him at its own 1, meaning the pick came in the end zone area, not that Houston was pinned. 'Then never got out' is vague.; Story repeats the headline and kicker idea ('never got out') and 'Pittsburgh kicked the winner with 3 seconds left' restates the result instead of giving a new hook.; 'Here's how field position decided it' is filler and promotes a vague claim; the graphic's verdict lists Houston ahead on offense and defense, with a 44% to 56% deserve-to-win meter favoring Houston, so 'field position decided it' needs careful wording.; The best hook is the upset: Pittsburgh had a 40% pregame chance and this is the 41st biggest upset of 2026, plus the 3-second finish.; rewrite rejected: number 40 not in the caption, facts or alt text; Original story says Houston intercepted Rudolph 'at its own 1', which reads as if Houston was pinned. Houston made the interception, and the graphic's kicker says Houston was pinned at the 1, so the sentence is confusing and likely backwards.; Original story's 'never got out' and 'how field position decided it' repeat the headline and kicker and say little the casual fan can use.; Earlier rewrite used 40%, which is not in the caption, facts or alt text, so it is not allowed.; Earlier rewrite said Houston picked off Rudolph, which is the same confusing mix-up of who was pinned.)
+**Verdict: FIX** (Story says Houston intercepted Rudolph 'at its own 1'. Per the graphic, Houston intercepted him at Houston's own 1, but the sentence reads as if Houston is the subject who got pinned, then 'never got out' is ambiguous about who. A fan can't tell who was pinned.; 'then never got out' is vague and contradicts the graphic: Houston did get out of the 1 (went three-and-out, punted, Pittsburgh took over at HOU 35).; Missing the real hook: Rudolph's 3rd-and-7 throw to Pittman let Pittsburgh run the clock to 3 seconds. 'Here's how field position decided it' is filler and a teaser line.; Win chance: Steelers had a 40% pregame chance and this was the 41st-biggest upset of 2026 is a stronger, checkable hook but the story should stay short and plain.; rewrite rejected: over length: 281 > 280; rewrite rejected: over 280 characters; The original story says Houston intercepted Rudolph at its own 1, then 'never got out'. Pittsburgh was the team that threw the pick, so the sentence reads as if Pittsburgh was pinned. The graphic shows Houston was the team pinned at its own 1.; 'Here's how field position decided it' is filler and leaves out the actual hook.; The earlier rewrite was over the 280-character limit and the story must be at most 200 characters. It also said 'at its own 1' without making clear that Houston was the team that got the ball there.)
 
 Before (as committed):
 ```
@@ -348,7 +349,7 @@ After the Copy Editor (what would post):
 ```
 Steelers 13, Texans 10
 
-Houston pinned Pittsburgh at its own 1 late, then went three-and-out. Rudolph's 3rd-and-7 throw to Pittman let the Steelers kneel and kick the winner with 3 seconds left.
+Houston picked off Rudolph at its own 1, then went three-and-out. Rudolph's 3rd-and-7 throw to Pittman let Pittsburgh kneel and kick the winner with 3 seconds left.
 
 Today's Fine Print ⬇️
 
@@ -356,7 +357,7 @@ Today's Fine Print ⬇️
 ```
 
 ## NFL recap: `graphics/nfl/2026-12-06/2026_13_JAX_CHI.json`
-**Verdict: FIX** (Story repeats the score and headline framing ("Chicago scored the next 27" restates the 27 in the head and the kicker).; "46 seconds left" is fine against the graphic (0:46), but "Two plays 12 seconds apart flipped it" is vague and the graphic's own text says two swings in 12 seconds, so it needs to say what the plays were.; "took the ball away four times" is correct (3 INTs and a kickoff fumble), but it's unclear to a casual fan which plays flipped the game; a clearer hook is the Odunze touchdown plus the fumble 12 seconds apart.; Story does not mention the one thing worth opening the graphic for (the win chance falling to 34% before the comeback).; rewrite rejected: number 34 not in the caption, facts or alt text; Story repeats the 9-0 halftime lead and the 27 points from the graphic's own framing, and 'Two plays 12 seconds apart flipped it' is vague and doesn't say what the two plays were.; Graphic says 'under a minute' / 0:46 left in the half; the caption's 46 seconds is fine, but the two-sentence setup is padded and the hook is weak.; Previous rewrite used 34%, which is not in the caption, facts or alt text, so it cannot be used.; Facts say Chicago's defense took the ball away three more times after the kickoff fumble (four total); 'took the ball away four times' is correct but should make clear it includes the fumbled kickoff.)
+**Verdict: FIX** (Story says Jacksonville led 9–0 with 46 seconds left, but the graphic shows 0:46 left in the half for the 27-0 run (Q2 :46 is the Odunze TD). The facts say 'under a minute', so '46 seconds' is checkable only loosely; safer to match the deck wording.; The story repeats the score angle ('scored the next 27'): Chicago did score 27 unanswered, but this is the headline/kicker restated; also 'took the ball away four times' is fine (graphic: 4 takeaways).; 'Two plays 12 seconds apart flipped it' is vague and a second-read hook; the graphic says 'Two swings in 12 seconds' (touchdown and fumbled kickoff), so name them plainly.)
 
 Before (as committed):
 ```
@@ -372,7 +373,7 @@ After the Copy Editor (what would post):
 ```
 Bears 27, Jaguars 9
 
-Jacksonville led 9-0 with under a minute left in the half. Odunze caught a 49-yard touchdown, the Jaguars fumbled the kickoff, and Chicago never looked back. The Bears have won seven straight.
+Jacksonville led 9–0 with under a minute left in the half. Then Odunze caught a 49-yard touchdown and the Jaguars fumbled the kickoff, 12 seconds apart. Chicago took the ball away four times.
 
 Today's Fine Print ⬇️
 
@@ -380,7 +381,7 @@ Today's Fine Print ⬇️
 ```
 
 ## NFL recap: `graphics/nfl/2026-12-06/2026_13_LAC_TB.json`
-**Verdict: FIX** (Story repeats the deck almost word for word (Dicker's four field goals, Herbert's two first-half picks, Mayfield's two scores) instead of giving a fresh hook.; "Herbert picks" is slang and the second sentence is clumsy: it reads as if the picks and Mayfield's scores caused the Chargers' record.; Doesn't use the one thing in the graphic worth opening it for, such as the Buccaneers' 76% deserve-to-win number or the Anzalone interception that swung win chance, and doesn't mention the snapped losing streak.; Story states the Chargers' record as a consequence rather than a plain fact; the graphic shows TB 4-8 and LAC 1-11, so the record is fine but should be framed plainly.; Does not use the plain-language hook the rules call for. The 76% win chance is a 'deserve-to-win' number and can't be framed as deserving, so use the swing play instead.; rewrite rejected: number 67 not in the caption, facts or alt text; rewrite rejected: number 75 not in the caption, facts or alt text; Story repeats the score line and the facts deck almost word for word (four Dicker field goals, two Herbert picks, Mayfield's two scores).; Story is two clumsy sentences that don't give one clear hook; the 'drop the Chargers to 1-11' phrasing is awkward.; Previous rewrite used 67% and 75%, which are not in the caption, facts or alt text, so those numbers cannot be used.; Graphic shows Tampa Bay at 4-8 and the Chargers at 1-11 (record for LAC matches the facts).)
+**Verdict: PASS**
 
 Before (as committed):
 ```
@@ -396,7 +397,7 @@ After the Copy Editor (what would post):
 ```
 Buccaneers 20, Chargers 12
 
-Tampa Bay snapped a three-game losing streak. The Chargers never reached the end zone and fall to 1-11.
+Four Cameron Dicker field goals were all Los Angeles had. Two first-half Justin Herbert picks and Baker Mayfield's two scores drop the Chargers to 1–11.
 
 Today's Fine Print ⬇️
 
@@ -428,7 +429,7 @@ Today's Fine Print ⬇️
 ```
 
 ## NFL recap: `graphics/nfl/2026-12-06/2026_13_PHI_ARI.json`
-**Verdict: FIX** (Story says 6% win chance, but the kicker and the graphic's 'Cardinals' low point' say 5%. The 6% is the pre-touchdown figure on the play list, so the story contradicts the headline of the graphic.; The comeback runs on three plays (the touchdown, the field goal and the interceptions), but the story mentions only the touchdown and the interceptions. It also says 'won by one', which repeats the score.; 'The whole comeback, play by play.' is a filler sign-off and the graphic does not present it as play by play; it shows the five key plays.; Two late interceptions is accurate (Wilson intercepted Milton twice, the second with 47 seconds left), but the first came with 2:44 left, so 'late' is fine; no change needed there.; The foot hashtags BirdCityFootball and FlyEaglesFly are not checkable against the facts; flagging for the official tag list check, not changed because only the story can be edited.; rewrite rejected: over length: 293 > 280; rewrite rejected: over 280 characters; Original story says 6% win chance, but the graphic's headline and rarity meter say Arizona's low point was 5% (6% was only the pre-touchdown figure in the comeback panel). Use 5%.; Original story repeats the final margin ('won by one'), which duplicates the score in the head.; 'The whole comeback, play by play' is a filler hook and overstates; the graphic shows five key plays.; Previous rewrite was over the 280-character limit (293). The story must be at most 200 characters.)
+**Verdict: FIX** (Story says 6% win chance, but the graphic's headline, kicker and stat tile give the low point as 5% (the 6% is the pre-touchdown figure on play 1). The kicker in the facts says 5%, so the story should match it.; The story says 'two late interceptions' but Wilson's first interception came in the same sequence as the comeback, and the go-ahead field goal is left out; the win came on the field goal and the final pick, so the summary is incomplete.; 'The whole comeback, play by play.' is a filler sign-off and not a hook; the post needs its own surprising true thing, like the 5% low point or the 38% swing on one snap.)
 
 Before (as committed):
 ```
@@ -444,7 +445,7 @@ After the Copy Editor (what would post):
 ```
 Cardinals 39, Eagles 38
 
-Arizona had a 5% win chance in the fourth quarter. A 91-yard touchdown and two Mack Wilson interceptions turned it around. The graphic shows the five plays that did it.
+Arizona's win chance sank to 5% in the fourth quarter. A 91-yard touchdown, a late field goal and two Mack Wilson interceptions flipped it. One pick moved the odds 38%.
 
 Today's Fine Print ⬇️
 
@@ -452,7 +453,7 @@ Today's Fine Print ⬇️
 ```
 
 ## NFL recap: `graphics/nfl/2026-12-06/2026_13_SF_NYG.json`
-**Verdict: FIX** (The second sentence combines two points (Purdy's touchdowns and the 49ers' record) with a comma and 'and', which breaks the one-point-per-sentence rule and reads clumsily.; 'Late in the first half' is vague, but it is acceptable because the 16-13 lead is the hook and the facts support it.)
+**Verdict: PASS**
 
 Before (as committed):
 ```
@@ -468,7 +469,7 @@ After the Copy Editor (what would post):
 ```
 49ers 33, Giants 23
 
-The Giants led 16–13 late in the first half. Brock Purdy threw four touchdowns, three from 4 yards or closer. The 49ers are now 11–1.
+The Giants led 16–13 late in the first half. Brock Purdy threw four touchdowns, three from 4 yards or closer, and San Francisco is 11–1.
 
 Today's Fine Print ⬇️
 
@@ -476,7 +477,7 @@ Today's Fine Print ⬇️
 ```
 
 ## NFL recap: `graphics/nfl/2026-12-06/2026_13_WAS_TEN.json`
-**Verdict: FIX** (The story says the strip-sack ended the five-game skid. The win ended it. The strip-sack set up the clinching score.; 'Every swing is in the chart' is filler and gives no hook. The graphic's surprising fact is the 35% pregame chance, a 2-10 team beating the spread by 10.5.; The 83-yard figure is correct, but the sentence just restates the deck. It needs the upset framing.; rewrite rejected: number 10 not in the caption, facts or alt text; rewrite rejected: number 35 not in the caption, facts or alt text; Story says the first-snap touchdown was 83 yards, but this is repeated from the facts; the graphic's Q4 timeline shows the strip-sack happening around midfield in the fourth quarter, so "late strip-sack" is fine, but the story says the strip-sack "ended a five-game skid" when the skid ended with the win, not the sack.; "Every swing is in the chart" is filler and does not give a hook.; Earlier rewrite used numbers (10, 35) not found in the caption, facts or alt text; this version uses only numbers from the facts and alt text.; Sentence structure is clipped and repeats the score-level information; better to lead with the surprising fact: the five-game losing streak snapped by a team that scored on the first snap.)
+**Verdict: FIX** (Story says the first-snap touchdown was 83 yards, which matches the deck and alt text. But the graphic's linescore shows Washington scoring 0 in the first quarter and Tennessee 10, so the first-snap TD is plausible. The real problem is the streak: the story says the strip-sack 'ended a five-game skid', but the strip-sack set up the clinching score. The win ended the skid, not the sack itself.; 'Every swing is in the chart' is filler and does not give a reason to open the graphic. It should point to a specific hook such as the 35% pregame chance, which is in the graphic.; The graphic's kicker says the win ended Washington's streak, but the facts do not give the length of that streak, so it should not be mentioned.; rewrite rejected: over length: 294 > 280; rewrite rejected: number 35 not in the caption, facts or alt text; rewrite rejected: over 280 characters; Story says 83-yard touchdown, but the facts and alt text say the same, so that is fine. However, the graphic's header says 'Titans 27, Commanders 20' and the long play checks out; the real issue is the clause 'A late strip-sack ended a five-game skid', which is vague about who made it and doesn't tie to the clinching score.; 'Every swing is in the chart' is filler and tells the reader nothing.; Earlier rewrite used a 35% figure that is not in the caption, facts or alt text, and ran over length; this version drops it and stays under 200 characters.)
 
 Before (as committed):
 ```
@@ -492,7 +493,7 @@ After the Copy Editor (what would post):
 ```
 Titans 27, Commanders 20
 
-Tennessee had lost five straight. Then Cam Ward hit Carnell Tate for an 83-yard touchdown on the first snap, and a late strip-sack set up the clincher.
+Tennessee scored on the game's first snap, an 83-yard Cam Ward touchdown to Carnell Tate. Jermaine Johnson's late strip-sack set up the clinching score and ended a five-game losing streak.
 
 Today's Fine Print ⬇️
 
@@ -500,7 +501,7 @@ Today's Fine Print ⬇️
 ```
 
 ## NFL recap: `graphics/nfl/2026-12-07/2026_13_DAL_SEA.json`
-**Verdict: FIX** (Unverifiable claim: the data gives only two TD lengths (Barner 1 yard, Charbonnet 2 yards). The lengths of the other two touchdowns are not given, so 'all four were runs of 1 or 2 yards' cannot be confirmed.; The story repeats the deck, which already says Seattle took the lead with 9 seconds left in the first quarter.; It does not use the real hook of the graphic, which is the running backs' 198 yards to 50 and Charbonnet's 111 yards.)
+**Verdict: FIX** ("All four of Seattle's touchdowns were runs of 1 or 2 yards" can't be checked. The graphic gives only two TD lengths (Barner's 1-yard run and Charbonnet's 2-yard run), and the TD count and yardages don't clearly reconcile with the box score.; The strongest checkable hook, Seattle's running backs outgaining Dallas 198 yards to 50, is the graphic's headline kicker and goes unused.)
 
 Before (as committed):
 ```
@@ -516,7 +517,7 @@ After the Copy Editor (what would post):
 ```
 Seahawks 36, Cowboys 10
 
-Seattle's running backs gained 198 yards to Dallas's 50. Charbonnet ran for 111 yards and two touchdowns.
+Seattle's running backs ran for 198 yards to Dallas's 50. The Seahawks took the lead with 9 seconds left in the first quarter and never trailed again.
 
 Today's Fine Print ⬇️
 
@@ -524,7 +525,7 @@ Today's Fine Print ⬇️
 ```
 
 ## NHL standings: `graphics/captions/2026-12-03.json [standings]`
-**Verdict: FIX** (Story cites a game detail (Utah 49 seconds from slipping out, Vincent Trocheck tying it, Utah winning in a shootout, Winnipeg staying outside) that appears nowhere in the facts, alt text or graphic. It cannot be checked, so it cannot go out.; Trocheck plays for the Rangers, not Utah, so the named player does not fit the claim. This looks invented.; Story leaves out Anaheim and Seattle. Four teams flip under 3-2-1, and the story names only two.; Telegraphic 'Rangers in, Islanders out' is unclear to a casual fan, and 'wild-card spot' is not supported by the graphic.; The graphic is about what-if 3-2-1 scoring, so the hook should be the four teams that flip a playoff spot, using only numbers in the graphic.)
+**Verdict: FIX** (Unverifiable claims: '49 seconds from slipping out of a wild-card spot' and 'Vincent Trocheck tied it' (Trocheck is a Rangers player, not Utah) appear in no facts, alt text or graphic. Invented name and detail.; 'Winnipeg stays on the outside' is not supported: Winnipeg is 6th in the Central on the graphic, and the facts give no wild-card detail.; Second sentence is a fragment-style list ('Rangers in, Islanders out') that doesn't say what it means for a casual fan; it needs plain wording.; Story repeats the specific Utah-Winnipeg game but the hook cannot be checked, so the story should use the checkable 3-2-1 flips as the hook.)
 
 Before (as committed):
 ```
@@ -537,14 +538,14 @@ Under 3-2-1: Rangers in, Islanders out.
 ```
 After the Copy Editor (what would post):
 ```
-Four teams would change playoff status if regulation wins were worth 3 points. The Rangers and Anaheim move in. The Islanders and Seattle drop out.
+Utah beat Winnipeg 6-5 in a shootout last night. Under 3-2-1 scoring, the Rangers and Anaheim would be in a playoff spot, and the Islanders and Seattle would be out.
 
 🗞️ Today's NHL Newspaper ⬇️
 #NHLNewsPaper #NHL #TusksUp #GoJetsGo #NYR #Isles
 ```
 
 ## NHL standings: `graphics/captions/2026-12-04.json [standings]`
-**Verdict: FIX** (Story claims the Rangers scored 3 goals in 4 games and then put 10 on San Jose. Neither figure is in the facts (empty), the alt text or the graphic, so it cannot be checked. It must not go out.; Facts file is empty, so no game-level data exists to back any recap claim. The graphic is a standings table, not a recap.; 'One spot ahead of the Islanders' is correct on the graphic (Rangers 3rd, Islanders 4th under 3-2-1), but 'sit 3rd in the Metro' is clunky and repeats the graphic. The real hook is that they flip into a playoff spot.; Foot has an emoji and a hashtag line; the Rangers and Islanders tags (#TheFutureIsTeal, #Isles) are off. #TheFutureIsTeal is a San Jose tag, not an NYR one. The foot is added by code, so flag it for the poster to check against official team tags.; Story line is over the one-simple-story rule: two unrelated claims, one unverifiable.)
+**Verdict: FIX** (Before: "The Rangers had scored 3 goals in their last 4 games." After: cut. This stat is not in the facts, the alt text or the graphic, so it can't be checked.; The rest of the story is correct: the graphic shows the Rangers 4th in the Metro and 3rd under 3-2-1, one spot ahead of the Islanders, who fall to 4th. Added that the Rangers move into a playoff spot under 3-2-1, which the star and alt text confirm.)
 
 Before (as committed):
 ```
@@ -557,14 +558,14 @@ Under 3-2-1, they'd sit 3rd in the Metro, one spot ahead of the Islanders.
 ```
 After the Copy Editor (what would post):
 ```
-The NY Rangers are outside a playoff spot today. Under 3-2-1 they move up to 3rd in the Metro and into a spot, with the Islanders dropping to 4th.
+The Rangers put 10 on San Jose last night. Under 3-2-1, they'd climb to 3rd in the Metro, one spot ahead of the Islanders, and into a playoff spot.
 
 🗞️ Today's NHL Newspaper ⬇️
 #NHLNewsPaper #NHL #NYR #TheFutureIsTeal #Isles
 ```
 
 ## NHL standings: `graphics/captions/2026-12-05.json [standings]`
-**Verdict: FIX** ("Anaheim put 7 on Seattle" is not in the facts, the alt text or the graphic. It is an unverifiable score, so it cannot stay.; "on games played" is an unexplained tiebreak claim that nothing in the graphic supports, and it needs a second read.; The story runs to three sentences. The rules allow one or two.)
+**Verdict: FIX** (Head is empty; it is not wrong, so it does not warrant a HOLD.; "Anaheim put 7 on Seattle" is true (7-4), but Anaheim and Seattle's tie at 28 points is the hook, and the story runs over three lines and is clumsy.; "Seattle holds 3rd for now on games played" is unchecked: the graphic shows Seattle 13-12-2 (27 GP) and Anaheim 13-15-2 (30 GP), but the tiebreaker logic is not stated in the facts. Also "holds 3rd" is shaky framing and "Under 3-2-1, Anaheim would have it" is vague.; San Jose at 28 points is correct, but San Jose is shaded outside a playoff spot and not part of the story; the three-way tie adds clutter.)
 
 Before (as committed):
 ```
@@ -577,14 +578,14 @@ Under 3-2-1, Anaheim would have it.
 ```
 After the Copy Editor (what would post):
 ```
-Seattle, Anaheim and San Jose all sit on 28 points. Seattle holds 3rd in the Pacific for now. Under 3-2-1, Anaheim would take that spot.
+Anaheim beat Seattle 7-4 and both sit on 28 points. Seattle holds the last Pacific spot for now. Under 3-2-1, Anaheim would take it.
 
 🗞️ Today's NHL Newspaper ⬇️
 #NHLNewsPaper #NHL #FlyTogether #SeaKraken #TheFutureIsTeal
 ```
 
 ## NHL standings: `graphics/captions/2026-12-06.json [standings]`
-**Verdict: FIX** (Facts file is empty, so the 7-straight win streaks for New Jersey and Colorado cannot be verified; the graphic shows no streaks.; Nazem Kadri, his overtime winner and the Rangers opponent appear nowhere in the data or graphic; unverifiable claim.; Rangers' 'OT point' is unsupported; the graphic shows the Rangers at 15-12-2 with 0-2 in OT, so the claim is not checkable.; Story is two sentences and uses '3-2-1' without explanation, which a casual fan may not get in one read.; Story must be built only from numbers in the caption, facts or alt text; streaks and the OT winner are invented from outside the sources.)
+**Verdict: FIX** (Story is two sentences but the first runs long and puts two streaks in one line; the second is jargon-adjacent and unclear to a casual fan.; "Keeps them a spot ahead of the Islanders" is wrong in framing: the Rangers are behind the Islanders in the official standings (4th vs 3rd in the Metro) and move ahead only under 3-2-1. The Rangers' OT loss point is not what 'keeps' them ahead.; "3-2-1" is used without any plain explanation; a casual fan needs to know it is a what-if scoring system.; Kadri's name does not appear in the facts, alt text or graphic, so it can't be checked and must be cut.)
 
 Before (as committed):
 ```
@@ -597,14 +598,14 @@ Under 3-2-1, the Rangers' OT point keeps them a spot ahead of the Islanders.
 ```
 After the Copy Editor (what would post):
 ```
-Minnesota and Carolina lead the league at 48 and 47 points. Under 3-2-1, the Rangers move into a playoff spot and the Islanders drop out.
+New Jersey and Colorado have each won 7 straight. If regulation wins were worth 3 points, the Rangers would jump the Islanders and take a playoff spot.
 
 🗞️ Today's NHL Newspaper ⬇️
 #NHLNewsPaper #NHL #NJDevils #GoAvsGo #NYR #Isles
 ```
 
 ## NHL standings: `graphics/captions/2026-12-07.json [standings]`
-**Verdict: FIX** (Story cites a game detail (St. Louis beat Nashville in overtime, Roman Josi tied it with 49 seconds left) that is not in the facts, the alt text or the graphic. It can't be verified, and the invented names/details break the 'every number must come from the facts' rule.; Claims St. Louis moved into a wild-card spot and Utah dropped out. The graphic shows no movement, only the current table, so this can't be checked. St. Louis is in a playoff spot (not shaded) and Utah is shaded, but no change is shown.; Final line says the Blues would be in under 3-2-1. That is true (5th in Central both ways) but it is not a flip, and the star list doesn't include St. Louis, so the line is a non-story.; Story is three sentences of mixed content and doesn't tell the real hook of the graphic: the four teams whose playoff status flips under 3-2-1.; Foot hashtags are team-specific (STL, Nashville) and don't fit a league-wide standings graphic; this is outside the story scope, so flagging it only.; rewrite rejected: number 67 not in the caption, facts or alt text; Story claims St. Louis beat Nashville in overtime and that Roman Josi tied it with 49 seconds left. None of this is in the facts, the graphic or the alt text, so it can't be checked.; Says St. Louis moved into a wild-card position and Utah drops out. The graphic shows St. Louis 5th and Utah 6th in the Central, both with 35 points, but nothing shows the move or who moved. Utah shaded as outside a spot is the only support.; Claim that the Blues would be in under 3-2-1 is wrong. St. Louis is not starred and holds the same rank (5) under 3-2-1, so their status does not change.; Hashtags and a Nashville tag in the foot do not match a story about one game that cannot be verified. The story also has a line break and mixes a game recap into a standings graphic.; The earlier rewrite used 67, which is not in the caption, facts or alt text, so it was rejected. The new story uses only numbers from the alt text: four teams, the NY Rangers, Anaheim, NY Islanders and Seattle.)
+**Verdict: FIX** (Roman Josi tying the game with 49 seconds left is not in the facts, alt text or graphic, so it can't be checked. Cut it.; "Utah drops out" is wrong or at least unclear. The graphic shows Utah and St. Louis tied at 35 points, with Utah shaded outside a spot, so the line needs to match what the table shows.; "Wild-card position" is not shown in the graphic. The graphic only shades teams outside a playoff spot.; "Under 3-2-1, the Blues would be in too" is a weak, confusing hook. St. Louis is not starred and is 5th in the Central both ways, so nothing changes under 3-2-1.; The story names Nashville but the real hook should be the OT win, which is checkable from last night's results (St. Louis 5, Nashville 4 OT).; rewrite rejected: does not end like a finished sentence: 'he Blues are 5th in the Central under 3-2-1 too.”}'; rewrite rejected: number 35 not in the caption, facts or alt text; Roman Josi and the 49-second tying goal are not in the facts, alt text or graphic, so they cannot be checked.; "Moved into" and "Utah drops out" claim a change from before that no source shows. Early-season framing should say "holds a playoff spot for now".; The earlier rewrite ended with stray characters and used 35, which is not in the caption, facts or alt text.)
 
 Before (as committed):
 ```
@@ -617,14 +618,14 @@ Today's Fine Print ⬇️
 ```
 After the Copy Editor (what would post):
 ```
-Four teams change playoff status under 3-2-1. The NY Rangers and Anaheim get in. The NY Islanders and Seattle fall out. Open the graphic to see the full tables.
+St. Louis beat Nashville 5-4 in overtime and holds a playoff spot for now. Utah sits just outside. The Blues stay in under 3-2-1 too.
 
 Today's Fine Print ⬇️
 #FinePrintSports #NHL #STLBlues #Smashville #TusksUp
 ```
 
 ## NHL standings: `graphics/captions/2026-12-08.json [standings]`
-**Verdict: FIX** (Story claims New Jersey won its 8th straight, 9-2 over the Rangers, and Colorado made it 8 straight in a shootout. None of this is in the facts, alt text or graphic (the graphic has no streaks or game scores), so it can't be verified and may be invented.; The graphic is a 3-2-1 what-if standings table, but the story leads with game results that aren't in it. The story should point to what the graphic shows.; Under 3-2-1 the caption's 'in/out' framing is early-season positioning. It should say 'for now' language and make clear it is a what-if.; Story does not explain what 3-2-1 means, so a casual fan won't get it in one read.; Story has no head to check against. HEAD is (none), which is a gap, but the story rewrite is what's fixable here.)
+**Verdict: FIX** (Head is empty (none), so the story has no headline to sit under; the graphic headline is "NHL Standings vs 3-2-1", which the story doesn't introduce.; "Colorado made it 8 straight too, in a shootout" is true, but the lead is two streaks from last night's games; the graphic is a standings comparison and the story never says what 3-2-1 is, so a casual fan can't follow "Under 3-2-1".; "Rangers and Anaheim in, Montreal and Seattle out" is jargon-heavy shorthand without saying it means playoff spots, and early-season framing should be positioning ("for now"), not a hard in/out.; "won its 8th straight, 9-2 over the Rangers" repeats a score from the results and does not tie to the graphic, which shows New Jersey 2nd in the Metro under both systems; the Rangers' 9-2 loss is the thing that doesn't match their move up under 3-2-1 and is a better hook.; Story is three sentences with two split across lines; the rules allow one or two short sentences.; rewrite rejected: does not end like a finished sentence: 'pot for now. Montreal and Seattle would miss out.}'; Earlier rewrite ended with a stray brace, so it did not read as a finished sentence.; Original story had no head or score context, and the Colorado streak line is fine, but 'Rangers and Anaheim in, Montreal and Seattle out' is clipped and needs the playoff-spot-for-now framing for early season.; Streak facts check out: New Jersey 9-2 over the Rangers and 8 straight; Colorado 2-1 SO over the Islanders and 8 straight.)
 
 Before (as committed):
 ```
@@ -637,14 +638,14 @@ Today's Fine Print ⬇️
 ```
 After the Copy Editor (what would post):
 ```
-Four teams would swap playoff spots if regulation wins were worth 3 points. The Rangers and Anaheim move in. Montreal and Seattle move out.
+New Jersey won its 8th straight, 9-2 over the Rangers. Under 3-2-1, the Rangers and Anaheim would hold a playoff spot for now. Montreal and Seattle would miss out.
 
 Today's Fine Print ⬇️
 #FinePrintSports #NHL #NJDevils #NYR #GoAvsGo #FlyTogether #GoHabsGo #SeaKraken
 ```
 
 ## NHL tonight: `graphics/captions/2026-12-03.json [tonight]`
-**Verdict: FIX** (Story line is two sentences plus a third; it should be one or two short sentences, at most 200 characters.; "Ottawa leads the Atlantic" is correct (1st, 39 pts), but it omits that New Jersey is 2nd in the Metro, so the matchup stakes are unclear.; "Twelve games tonight, and two playoff positions could flip" is stale framing for early season; the graphic says two playoff spots can change hands, which is positioning, not a verdict, and it reads as a second pitch that dilutes the hook.; Opening hook is bland; the graphic's real hook is that either result leaves both teams where they are, so the game decides nothing in the standings but pairs two top teams.)
+**Verdict: FIX** (Story repeats the graphic's content generically and ends with "Twelve games tonight, and two playoff positions could flip." That is the stat strip restated; the second line also makes the story three sentences, over the one-or-two limit.; "Ottawa leads the Atlantic" is true but undersells the hook; the graphic says either result leaves Ottawa 1st and New Jersey 2nd in the Metro, so the stakes are for positioning, not the game itself.; "They meet at 7 ET" is clumsy and choppy; the preview should say why it matters and when it starts.; The headline hook is New Jersey's five straight wins, which is checkable (streaks list), so keep it and tighten.)
 
 Before (as committed):
 ```
@@ -657,14 +658,14 @@ Twelve games tonight, and two playoff positions could flip.
 ```
 After the Copy Editor (what would post):
 ```
-New Jersey has won five straight and meets Ottawa, first in the Atlantic. Either result keeps both teams in their spots. Puck drops at 7 ET.
+New Jersey has won 5 straight and visits first-place Ottawa at 7 ET. The Game of the Night is one of 12 tonight, and two playoff spots could change hands.
 
 🗞️ Tonight's NHL Newspaper ⬇️
 #NHLNewsPaper #NHL #NJDevils #GoSensGo
 ```
 
 ## NHL tonight: `graphics/captions/2026-12-04.json [tonight]`
-**Verdict: FIX** (Story says an Anaheim regulation win would 'swap the two', but the graphic says Seattle holds 3rd in the Pacific no matter what. The star note says only that Anaheim would be in a playoff position under 3-2-1 and Seattle out. That is a hypothetical tiebreak, not a swap in the standings.; 'Under 3-2-1' is unexplained jargon for a casual fan and reads like a model term.; Story gives no hook or win chance. Anaheim is the 64% favorite at home, which the graphic shows.; 'Kraken' and 'second game in two nights' are fine, but the sentence stacks two ideas. Seattle beat Dallas 4-3 last night, which is a stronger, checkable hook.; rewrite rejected: number 64 not in the caption, facts or alt text; "An Anaheim regulation win would swap the two" is wrong. The graphic shows Seattle holds 3rd in the Pacific no matter what, and Anaheim stays behind it.; "3-2-1" is an unexplained tiebreak term a casual fan won't understand.; The earlier rewrite used 64, which is not in the caption, facts or alt text, so the code checks rejected it. The new story uses only numbers from the caption.)
+**Verdict: FIX** (The caption says an Anaheim regulation win would "swap the two under 3-2-1", but the graphic and facts say it puts Anaheim in a playoff position and Seattle out. That is not the same as swapping places in the Pacific, and it contradicts "hold 3rd either way".; "Hold 3rd in the Pacific either way" mixes the real-standings result (Seattle holds 3rd no matter what) with the 3-2-1 what-if. A casual fan will not follow that in one read.; The caption never says why the game matters to Anaheim: it has lost 3 straight, and a loss can drop it behind San Jose. The streak and stakes are in the facts and are the stronger hook.; "10 ET" is fine, but "second game in two nights" is clunky. "Back-to-back" is plainer.)
 
 Before (as committed):
 ```
@@ -675,14 +676,14 @@ Seattle plays its second game in two nights, at Anaheim at 10 ET. The Kraken hol
 ```
 After the Copy Editor (what would post):
 ```
-Seattle plays the second night of a back-to-back and holds 3rd in the Pacific no matter what. Anaheim is the one with something to lose at home, at 10 ET.
+Seattle is on a back-to-back at Anaheim at 10 ET, and holds 3rd in the Pacific either way. Anaheim has lost 3 straight and a loss could drop it behind San Jose.
 
 🗞️ Tonight's NHL Newspaper ⬇️
 #NHLNewsPaper #NHL #SeaKraken #FlyTogether
 ```
 
 ## NHL tonight: `graphics/captions/2026-12-05.json [tonight]`
-**Verdict: FIX** (Story runs three sentences; the rule is one or two.; "Eight days after" is a computed figure that isn't in the facts. The graphic gives the date, Nov 27, so use that.; "Twelve games, starting at 1:00" restates the graphic's header and is not the hook.; "Slip out of wild-card positions" reads like losing a spot. Early-season standings are positioning, so say the spots could change hands.; rewrite rejected: number 27 not in the caption, facts or alt text; Original story says 'eight days after winning 6-2'. The graphic gives Nov 27 for the rematch, and Nov 27 to Dec 5 is eight days, but the day count is not on the graphic and 'eight days' reads as a stat the facts don't state.; Previous rewrite used 'Nov 27', and the code rejected it because the number 27 is not in the caption, facts or alt text. The story can only use numbers from those sources.; Original story leans on the opening count and start time rather than one clear hook. The Ottawa rematch is the strongest hook, but it must avoid dates not in the caption or alt text.; 'Could slip out of wild-card positions' is vague. The graphic says wild-card positions could change hands, which is early-season positioning, so the wording should stay soft.; Story should not repeat the 12 games from the graphic header more than needed.)
+**Verdict: FIX** (Dec 27 vs Nov 27: the 6-2 rematch was Nov 27, so "eight days after" is wrong. Dec 5 is 8 days after Nov 27 only if November has 30 days: Nov 27 to Dec 5 is 8 days, so the count is right, but "eight days after" is a calculation not shown in the facts and awkward for a casual fan.; "Montreal and Utah could slip out of wild-card positions" is accurate to the graphic but Montreal has lost 6 straight, which is the stronger, checkable hook and is left out.; Story is three sentences with a bland opener; "Twelve games, starting at 1:00" restates the graphic's top line.; "7 ET" is clumsy; the graphic says 7:00 ET.; Ottawa "leads the Atlantic" is fine, but the rematch detail is better stated with the date shown in the facts (Nov 27).)
 
 Before (as committed):
 ```
@@ -695,14 +696,14 @@ Montreal and Utah could slip out of wild-card positions today.
 ```
 After the Copy Editor (what would post):
 ```
-Ottawa leads the Atlantic and hosts Tampa Bay at 7 ET, after a 6-2 win in Tampa last time. Montreal and Utah hold wild-card spots that could change hands today.
+Ottawa hosts Tampa Bay at 7:00 ET, a week after beating the Lightning 6-2 on Nov 27. Montreal has lost 6 straight and could slip out of a wild-card spot today.
 
 🗞️ Today's NHL Newspaper ⬇️
 #NHLNewsPaper #NHL #GoSensGo #GoBolts #GoHabsGo #TusksUp
 ```
 
 ## NHL tonight: `graphics/captions/2026-12-06.json [tonight]`
-**Verdict: FIX** (The first sentence repeats the graphic's headline (three teams, 28 points each) instead of adding a new hook.; The second sentence uses a semicolon and the idiom 'opens the door', and its 'for now' is vague. A win guarantees Seattle 3rd, per the graphic.; The story never names the game that decides it (Buffalo at Seattle, 8:00 ET), so a casual fan can't tell what to watch.)
+**Verdict: PASS**
 
 Before (as committed):
 ```
@@ -713,14 +714,14 @@ Seattle, Anaheim and San Jose are all on 28 points, and all three play today. Se
 ```
 After the Copy Editor (what would post):
 ```
-Seattle keeps 3rd in the Pacific with a win over Buffalo. If it loses, Anaheim or San Jose can pass it, and both of them play today too.
+Seattle, Anaheim and San Jose are all on 28 points, and all three play today. Seattle keeps 3rd in the Pacific for now with a win; a loss opens the door for the other two.
 
 🗞️ Today's NHL Newspaper ⬇️
 #NHLNewsPaper #NHL #SeaKraken #FlyTogether #TheFutureIsTeal
 ```
 
 ## NHL tonight: `graphics/captions/2026-12-07.json [tonight]`
-**Verdict: FIX** ("A loss" is ambiguous and reads as a Colorado loss. The graphic says the Rangers pass the Islanders only if the Islanders lose and the Rangers win, so the Rangers need both results.; "Shot at 3rd" is vague. The graphic says the Rangers move past the Islanders into 3rd in the Metro.; The story is one long sentence with a tangled reference ("against New Jersey, who have also won 7 straight"). It is hard to read in one pass.)
+**Verdict: FIX** (Story says "A loss would give the Rangers a shot at 3rd" but it is unclear: the Islanders' loss (not Colorado's) is what opens the door, so "A loss" reads as Colorado's loss. Rewrite to be unambiguous.; Colorado staying 2nd in the Central and the Rangers' chance both depend on the Islanders losing, so a Colorado win is what matters; the sentence is a two-clause run-on that takes a second read.; Graphic and facts show a Colorado vs Islanders 59-41 win chance, a clearer, checkable hook than the stakes chain; New Jersey's 7 straight wins and the 7:00 start are confirmed by facts and can be kept.; Sentence is near 30 words, over the 25-word limit.)
 
 Before (as committed):
 ```
@@ -731,14 +732,14 @@ Today's Fine Print ⬇️
 ```
 After the Copy Editor (what would post):
 ```
-Colorado and New Jersey both bring 7-game win streaks to New York today. If the Islanders lose at 1:00, a Rangers win moves them to 3rd in the Metro.
+Colorado has won 7 straight and visits the Islanders at 1 ET. If the Islanders lose, the Rangers can take 3rd in the Metro against New Jersey, also on a 7-game win streak.
 
 Today's Fine Print ⬇️
 #FinePrintSports #NHL #GoAvsGo #Isles #NYR #NJDevils
 ```
 
 ## NHL tonight: `graphics/captions/2026-12-08.json [tonight]`
-**Verdict: FIX** (Story says Colorado goes for 9 in a row, but the graphic says 8 straight wins for Colorado. Going for a 9th is arithmetically fine, but 'goes for 9 in a row' is clumsy and a casual fan may read it as 9 already won; say it plainly using the graphic's number.; Story opens with a label ('Game of the Night: Pacific leader at Central leader') that reads like a data line, not a hook, and repeats what the graphic already shows.; 'Minnesota 3' is a clipped fragment that needs a second read.; Alt text says Game of the Night is Edmonton at Minnesota, and the graphic confirms 8:00 ET on TNT, so the head matches; no HEAD was supplied but code adds it back.)
+**Verdict: FIX** (Story says Colorado "goes for 9 in a row" but the facts and graphic say Colorado has won 8 straight, so a win tonight would be the 9th. It is accurate in meaning but reads as ambiguous, so it needs plain wording.; Story line is a flat description ("Pacific leader at Central leader") that restates the matchup and gives no hook or stakes. The graphic shows either result leaves both teams in first, so the stakes are about the streaks.; HEAD is empty, so the story has to carry the game time and TV without repeating a headline; the start time and network are checkable (8:00 ET, TNT).)
 
 Before (as committed):
 ```
@@ -751,14 +752,14 @@ Tonight's Fine Print ⬇️
 ```
 After the Copy Editor (what would post):
 ```
-Colorado has won 8 straight and visits St. Louis tonight. The Game of the Night puts first-place Edmonton at first-place Minnesota, 8:00 ET on TNT.
+Edmonton has won 4 straight and Minnesota 3, with both leading their divisions. Colorado has won 8 straight and plays at St. Louis. Game of the Night is 8:00 ET on TNT.
 
 Tonight's Fine Print ⬇️
 #FinePrintSports #NHL #LetsGoOilers #MNWild #GoAvsGo #STLBlues
 ```
 
 ## NHL recap: `graphics/nhl/recaps/2026-12-07/2026020482.json`
-**Verdict: FIX** (Story repeats the score and headline (2-1, shootout) instead of adding a new hook.; Uses the banned jargon "expected-goals" and cites xG figures (3.40 to 2.93) as the main point, which a casual fan won't follow in one read.; No clear reason to open the graphic; the Deserve to Win result (Colorado 57.1%) is the real hook.)
+**Verdict: FIX** (Story repeats the score already in the headline (2-1 shootout).; Uses banned jargon: "expected-goals battle" and the 3.40 to 2.93 xG figures, which a casual fan won't follow.; No real hook. The graphic has a clear one: Sorokin stopped 35 of 36 shots, and Colorado outshot New York 36-28.; Graphic inconsistency to flag: the header table shows Colorado scoring in the 2nd period only (0-1-0-0) and New York also in the 2nd, but the 'How it swung' panel lists Kadri's goal at 2nd 1:40 and Chaffee's at 2nd 6:23 in a different order than the colors suggest (Kadri's goal is Colorado, Chaffee's New York, so it is consistent). The 'Deserve to Win' and 'Colorado had the better of it' text implies deserving, which the rules forbid in captions, so the story avoids it.; rewrite rejected: number 35 not in the caption, facts or alt text; rewrite rejected: number 36 not in the caption, facts or alt text; rewrite rejected: number 36 not in the caption, facts or alt text; rewrite rejected: number 28 not in the caption, facts or alt text; Story repeats the score already in the head.; "Expected-goals battle" is banned model jargon and a casual fan won't get it in one read.; Previous rewrite used 35, 36 and 28, which are not in the caption, facts or alt text, so they can't be checked.; No hook: it should say what is worth opening the graphic for.)
 
 Before (as committed):
 ```
@@ -773,14 +774,14 @@ After the Copy Editor (what would post):
 ```
 Game of the Night: Avalanche 2, Islanders 1 (SO)
 
-Colorado needed a shootout to get past the Islanders. Replaying every shot, our model has the Avalanche winning 57% of the time.
+A shootout settled it. Our model gives Colorado a 57% to 43% edge over New York based on how the game played out.
 
 Today's Fine Print ⬇️
 #FinePrintSports #NHL #GoAvsGo #Isles
 ```
 
 ## NHL recap: `graphics/nhl/recaps/2026-12-07/2026020483.json`
-**Verdict: FIX** (Second sentence, 'The graphic shows the shot quality behind the gap,' is filler. It gives a casual fan no reason to open the graphic.; 'Still lost' leans toward implying Tampa Bay deserved better, which breaks the neutral recap voice.; The 37-21 shot count is the graphic's own headline stat, so the story line should add the 65% overtime win chance, which makes the hook more surprising.)
+**Verdict: FIX** (Second sentence, 'The graphic shows the shot quality behind the gap,' is vague. It never says what the quality story is, and a casual fan gets no reason to open the graphic.; The graphic's real hook is missing. Tampa Bay had a 65% win chance at the start of overtime, and our model had the chances nearly even, with Columbus slightly ahead.; 'And still lost' leans on the shot count alone and gives the model's view no weight.)
 
 Before (as committed):
 ```
@@ -795,14 +796,14 @@ After the Copy Editor (what would post):
 ```
 Blue Jackets 3, Lightning 2 (SO)
 
-Tampa Bay outshot Columbus 37-21 and had a 65% win chance when overtime began. Columbus won it in the shootout.
+Tampa Bay outshot Columbus 37-21 and had a 65% win chance going into overtime. Our model still had Columbus's chances slightly ahead, 3.58 to 3.42.
 
 Today's Fine Print ⬇️
 #FinePrintSports #NHL #CBJ #GoBolts
 ```
 
 ## NHL recap: `graphics/nhl/recaps/2026-12-07/2026020484.json`
-**Verdict: FIX** (Story repeats the score (9-2) already in the head, which the rules forbid.; Story uses banned jargon: "expected-goals battle" and the 4.44 to 2.84 figures are model terms a casual fan won't get in one read.; No hook: it doesn't say what is worth opening the graphic for. The graphic shows New Jersey scored nine on 40 shots to 23, with Korpisalo giving up 3.3 more goals than expected.; The facts file is empty, so every number must come from the caption or graphic. The 40-23 shots and 23 saves on 30 shots appear in the graphic and are safe.; rewrite rejected: number 40 not in the caption, facts or alt text; rewrite rejected: number 23 not in the caption, facts or alt text; Story repeats the 9-2 score already in the head.; Uses model jargon ("expected-goals battle") that a casual fan won't get in one read.; No hook: it doesn't say what is worth opening the graphic for.; The earlier rewrite used 40 and 23, which are not in the caption, facts or alt text, so they can't be used.)
+**Verdict: FAIL** (Story repeats the score (9-2) already in the head, which the rules forbid.; Uses banned model jargon: 'expected-goals battle' (xG in plain form), and 4.44 to 2.84 is unexplained to a casual fan.; No hook: it just restates the result instead of giving the one surprising thing worth opening the graphic for.; Graphic check: Devils scored 9 on 4.44 expected goals, and Korpisalo saved 23 of 30, which is the real story and is checkable from the graphic.; rewrite rejected: number 40 not in the caption, facts or alt text; rewrite rejected: number 23 not in the caption, facts or alt text; rewrite rejected: number 30 not in the caption, facts or alt text; rewrite rejected: number 1 not in the caption, facts or alt text; rewrite rejected: number 5 not in the caption, facts or alt text; Story repeats the score from the head (9-2) and uses the jargon term 'expected-goals battle', which casual fans won't follow.; The 4.44 and 2.84 figures are model numbers that only restate the score; no real hook for a casual fan.; Earlier rewrite was rejected: it used numbers not in the caption, facts or alt text (40, 23, 30, 1, 5) and wrongly mentioned Markstrom, who is not in the game.; Hook available from the checkable numbers: our model gives New Jersey a 74% chance to win, and New Jersey had a 7-1 lead in the second period.; rewrite rejected: number 7 not in the caption, facts or alt text; rewrite rejected: number 1 not in the caption, facts or alt text)
 
 Before (as committed):
 ```
@@ -817,14 +818,12 @@ After the Copy Editor (what would post):
 ```
 Devils 9, Rangers 2
 
-Our model gives New Jersey a 74% win chance based on the shots alone. Nine goals was far more than those chances called for.
-
 Today's Fine Print ⬇️
 #FinePrintSports #NHL #NJDevils #NYR
 ```
 
 ## NHL recap: `graphics/nhl/recaps/2026-12-07/2026020485.json`
-**Verdict: FIX** (Uses the banned phrase "unblocked shot attempts" in the story line.; "Open the graphic to see..." is filler, and "peak at 56% and fall" is vague. Vancouver's 56% peak came 19:18 left in the first, which the story should say.; The story needs a hook explaining why Vancouver lost despite the 37-34 edge: Washington's shots were better.)
+**Verdict: PASS**
 
 Before (as committed):
 ```
@@ -839,7 +838,7 @@ After the Copy Editor (what would post):
 ```
 Capitals 4, Canucks 2
 
-Vancouver led 37-34 in shots that weren't blocked, but Washington's were better. Vancouver's win chance peaked at 56% early in the first period.
+Vancouver had more unblocked shot attempts, 37-34, and still lost. Open the graphic to see its win chance peak at 56% and fall.
 
 Today's Fine Print ⬇️
 #FinePrintSports #NHL #ALLCAPS #Canucks

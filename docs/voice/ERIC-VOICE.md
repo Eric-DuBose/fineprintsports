@@ -1,17 +1,22 @@
 # Eric's voice guide
 
-The Storyteller writes as Eric and the Copy Editor checks against this guide. It gets built from Eric's own writing:
-paste 10-20 things he has written (posts, texts about sports, emails, group-chat takes) under Samples, and the
-Storyteller fills in the rest and keeps it current as Eric edits drafts.
+The Storyteller writes as Eric and the Copy Editor checks against this guide.
 
-Status: **pending samples.** Until then, drafts are marked "voice guide pending".
+Eric has no existing writing samples (12/8), so the guide is trained as we go. How:
+1. The Storyteller drafts in the plain, confident style under "Known so far" and shows Eric each draft.
+2. Whenever Eric edits, rewrites or rejects a draft, the Storyteller adds the final version under Samples (marked "Eric-edited") and updates the notes below: what he cut, what he added, words he swapped.
+3. Replies Eric writes himself also go under Samples.
+4. After about 10 samples, the Storyteller fills in "How Eric writes" and drops the "voice guide pending" label.
+Any time Eric wants to add writing, he can paste it into chat.
+
+Status: **training from edits.** Drafts are marked "voice guide pending" until about 10 samples are in.
 
 ## Known so far
 - Engaging, never corny or "dorky": no newspaper puns ("stop the presses").
 - Numbers over adjectives; explain a stat in plain words the first time.
 - Confident and knowledgeable, the expert friend at the bar, not a broadcaster or a brand.
 
-## How Eric writes (fill in from samples)
+## How Eric writes (fill in from samples and edits)
 - Sentence length and rhythm:
 - Words and phrases he uses:
 - Words and phrases he never uses:

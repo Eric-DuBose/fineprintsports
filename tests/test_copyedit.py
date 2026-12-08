@@ -22,8 +22,9 @@ def test_split_keeps_layout():
 
 
 def test_pass():
-    out, rep = C.edit(NBA, facts=FACTS, _ask=fake("PASS", "x"))
-    assert out == NBA and rep["verdict"] == "PASS"
+    clean = NBA.replace(", though Philadelphia's record is well ahead of its 13.2 margin figure.", ".")
+    out, rep = C.edit(clean, facts=FACTS, _ask=fake("PASS", "x"))
+    assert out == clean and rep["verdict"] == "PASS"
 
 
 def test_fix_accepted():
@@ -101,3 +102,23 @@ def test_plain_story_is_the_fallback_before_headline_only():
     assert out == "NBA standings through Dec 7\n\n" + plain + "\n\n#FinePrintSports #NBA #MadeForThis #SanAntonio"
     out, rep = C.edit(NBA, plain="the margin figure says 13-11.", _ask=fake("FAIL"))  # a bad plain line is skipped too
     assert out == "NBA standings through Dec 7\n\n#FinePrintSports #NBA #MadeForThis #SanAntonio"
+
+
+def test_pass_with_jargon_gets_a_retry():
+    calls = []
+    def ask(*a):
+        calls.append(a[-1])
+        return ({"verdict": "PASS", "story": "", "problems": []} if len(calls) == 1 else
+                {"verdict": "FIX", "story": "Colorado needed a shootout to get past New York.", "problems": []})
+    out, rep = C.edit(NHL, _ask=ask)
+    assert rep["verdict"] == "FIX" and "shootout to get past" in out and "jargon" in "; ".join(calls[1][1])
+
+
+def test_fail_gets_a_retry_for_a_new_hook():
+    n = []
+    def ask(*a):
+        n.append(1)
+        return ({"verdict": "FAIL", "story": "", "problems": ["bad"]} if len(n) == 1 else
+                {"verdict": "FIX", "story": "Colorado needed a shootout to get past New York.", "problems": []})
+    out, rep = C.edit(NHL, _ask=ask)
+    assert rep["verdict"] == "FIX" and len(n) == 2

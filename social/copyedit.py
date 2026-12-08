@@ -67,7 +67,7 @@ Read it as a casual fan scrolling X would. Then return:
   corrected story in "story": one or two short plain sentences, at most 200 characters, using only numbers that appear
   in the caption, the facts or the alt text, written the same way (you may round a decimal to a whole number).
   Prefer the simple story: who's on top, who's hot, what's at stake; or for a recap, what happened and why to open it.
-- FAIL only if no good story can be written from the caption, facts, alt text and graphic. Leave "story" empty.
+- FAIL only if no true story at all can be written from the caption, facts, alt text and graphic (almost never).
   Prefer FIX: every post should go out with a hook, so when the story is bad, write a better one.
 - HOLD only if the HEAD itself is wrong: the score, teams or date don't match the graphic or the data.
 How to edit:
@@ -77,7 +77,9 @@ How to edit:
 - A FIX must be clearly better for a casual fan, not just different. Small style preferences are a PASS.
 - Facts (including last night's results, streaks and the day's log when given), the alt text and the graphic are all
   checkable sources. A name, score or streak in none of them can't be checked: cut it or HOLD if it's the headline.
-- Don't explain our models ("replaying every shot", "based on the shots alone"). Say "our model" plainly or leave it out.
+- Don't explain our models ("replaying every shot", "based on the shots alone") and don't quote model numbers a fan
+  can't read (expected goals like 3.58 to 3.42, expected points). Shots, scores, streaks, records and a win chance
+  as a whole percent are fine.
 List each problem you found in "problems" (empty for PASS). For PASS, return the story unchanged."""
 
 
@@ -250,11 +252,19 @@ def edit(text, kind="post", facts=None, alt="", png=None, headline=None, plain=N
         if verdict == "HOLD":
             return done(None, "HOLD", why)
         if verdict == "PASS":
-            if attempt == 0:
+            _, guard = check_story(text, head, foot, story, facts, alt)
+            if not guard and attempt == 0:
                 return done(text, "PASS", why)
-            break  # a PASS on the retry means the editor gave up fixing its own rewrite
-        if verdict != "FIX":
-            break
+            if attempt == 1:
+                break  # a PASS on the retry means the editor gave up fixing its own rewrite
+            why += [f"passed by the editor but failed the code checks: {g}" for g in guard]
+            retry = (" ".join(story), guard)
+            continue
+        if verdict == "FAIL":
+            if attempt == 1:
+                break
+            retry = (" ".join(story), ["FAIL is a last resort: write a new, true hook from the facts, alt text and graphic"])
+            continue
         new_story = [s.strip() for s in re.split(r"\n\s*\n|\n", v.get("story", "")) if s.strip()]
         if not new_story:
             break

@@ -51,16 +51,16 @@ write**. Expiration: up to 1 year (set a reminder to renew). Save it as the `GH_
 ## Posting lineup (all times ET, winter; crons are UTC so they run an hour early in summer)
 | Sport | What | When | Workflow |
 |---|---|---|---|
-| NHL | Standings | Morning, when the daily run pushes it | post.yml |
+| NHL | Standings | 10:15 AM (catch-up 11:15) | post.yml |
 | NHL | Tonight preview | 4:30 PM (about 10:30 AM on early slates) | post.yml |
 | NHL | Game recaps | Within ~15 min of each final, 2 PM to 3 AM | nhl-live.yml |
-| NBA | Standings | 7:15 AM (catch-up 8:15) | daily-graphics.yml |
-| NBA | Tonight | 3:00 PM (catch-up 4:00) | daily-graphics.yml |
+| NBA | Standings | 11:00 AM (catch-up 12:00) | nba-post.yml |
+| NBA | Tonight | 5:00 PM (catch-up 6:00); noon on early-game days, first tip before 5 PM (catch-up 1:05) | nba-post.yml |
 | NBA | Game recaps | Within ~10 min of each final | nba-live.yml |
-| NFL | Standings | Tuesday 10:00 AM (catch-up 12:00), once Monday night is scored | daily-graphics.yml |
-| NFL | Week schedule | Wednesday 10:00 AM (catch-up 12:00) | daily-graphics.yml |
+| NFL | Standings | Tuesday 12:00 PM (catch-up 2:00), once Monday night is scored | daily-graphics.yml |
+| NFL | Week preview + playoff scenarios | Wednesday 10:00 AM (catch-up 12:00) | daily-graphics.yml |
 | NFL | Game recaps | Within ~10 min of each final, from Week 14 | nfl-live.yml |
 
 Rules: hashtags only, never @mentions (`no_mentions` in post.py strips any, for every kind). Nothing posts to X unless the
 image upload is confirmed. Markers in graphics/posted/ stop a second post. Hooks come from Claude when ANTHROPIC_API_KEY is
-set (social/hook.py); otherwise a plain data line is used. Everything is a dry run until the repo variable POST_MODE is "live".
+set (social/hook.py); NFL copy (standings, preview, recaps) uses claude-opus-5-5, NBA/NHL use claude-haiku-5-5; otherwise a plain data line is used. Everything is a dry run until the repo variable POST_MODE is "live".

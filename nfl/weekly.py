@@ -19,7 +19,7 @@ REPO = ROOT.parent
 sys.path.insert(0, str(REPO))
 from brand import masthead_html  # noqa: E402
 sys.path.insert(0, str(REPO / 'social'))
-from hook import hook  # noqa: E402
+from hook import hook, TOP_MODEL  # noqa: E402
 
 SEASON, GAMES_PER, HFA_PRIOR, SD = 2026, 17, 1.5, 13.5
 DIVS = {
@@ -479,7 +479,7 @@ def standings(games_csv, date, out):
     facts = {"week": wk, "top_super_bowl_odds": [(NICK[t], round(v["sb"] * 100, 1)) for t, v in top],
              "afc_1": [NICK[a1["team"]], wl(a1)], "nfc_1": [NICK[n1["team"]], wl(n1)], "sims": N_SIM}
     tags = f"#FinePrintSports #NFL #{TAG.get(top[0][0], NICK[top[0][0]])} #{TAG.get(top[1][0], NICK[top[1][0]])}"
-    text = "\n\n".join([f"NFL standings through Week {wk}", hook(plain, facts, "NFL standings with Super Bowl odds", 170), tags])
+    text = "\n\n".join([f"NFL standings through Week {wk}", hook(plain, facts, "NFL standings with Super Bowl odds", 170, model=TOP_MODEL), tags])
     alt = (f"The Fine Print NFL standings through Week {wk}: all eight divisions with record, win percentage, division record, "
            f"points for and against, differential, streak, most likely final record and playoff odds, plus a Super Bowl odds table "
            f"for each conference from {N_SIM:,} simulations. Top Super Bowl odds: "
@@ -642,7 +642,7 @@ def schedule(games_csv, date, out):
              "next_biggest": [[NICK[x["away"]], NICK[x["home"]]] for x in top3[1:]],
              "games_inside_field_goal": close, "sims": N_SIM}
     tags = f"#FinePrintSports #NFL #{TAG.get(A, NICK[A])} #{TAG.get(H, NICK[H])}"
-    text = "\n\n".join([f"NFL Week {wk}: lines, score predictions and playoff scenarios", hook(plain, facts, "NFL weekly preview", 170), tags])
+    text = "\n\n".join([f"NFL Week {wk}: lines, score predictions and playoff scenarios", hook(plain, facts, "NFL weekly preview", 170, model=TOP_MODEL), tags])
     alt = (f"The Fine Print NFL Week {wk} preview: all {n} games with kickoff time (ET), records and seeds, the modeled winner and win chance, "
            f"the market line, our line and our score prediction from {N_SIM:,} simulations. "
            f"Game of the Week: {NICK[A]} at {NICK[H]}, {gday:%A}.")

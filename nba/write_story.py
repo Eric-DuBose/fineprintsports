@@ -11,7 +11,7 @@ import json, os, pathlib, sys
 import pandas as pd
 
 ROOT = pathlib.Path(__file__).resolve().parent
-MODEL = "claude-opus-5-5"
+MODEL = "claude-haiku-5-5"
 LIMITS = {"kicker": 48, "deck": 210, "post": 160}
 EXAMPLES = ["401937099", "401937100"]   # hand-written, approved by Eric (Dec 7 2026)
 

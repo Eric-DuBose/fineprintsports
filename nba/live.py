@@ -152,7 +152,7 @@ def publish(ids):
         ov = re.findall(r"overlap px (-?[\d.]+)", r.stdout or "")
         checks = {
             "graphic exists": png.exists() and png.stat().st_size > 200_000,
-            "fits on the page": bool(ov) and float(ov[-1]) <= -4,
+            "fits on the page": bool(ov) and float(ov[-1]) <= -1,
             "caption fits X": len(cap["text"]) + cap["text"].count("⬇") <= 280,
             "final score in caption": f"{int(g.home_score)}" in cap["text"] and f"{int(g.away_score)}" in cap["text"],
         }

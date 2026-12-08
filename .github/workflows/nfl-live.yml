@@ -145,7 +145,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - run: pip install requests==2.32.3 pillow==11.0.0
+      - run: pip install requests==2.32.3 pillow==11.0.0 pandas numpy
 
       - name: Pick the next recap
         id: n

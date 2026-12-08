@@ -1,0 +1,31 @@
+# Sample-graphics data pull (posts nothing): standings now and today's schedule only.
+# Runs on a push to a claude/** branch that changes .github/sample-trigger2.txt; commits the data to that branch.
+name: NHL sample standings and schedule
+
+on:
+  push:
+    branches: ["claude/**"]
+    paths: [".github/sample-trigger2.txt"]
+
+permissions:
+  contents: write
+
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Standings and schedule
+        run: |
+          mkdir -p data/sample
+          python3 nhl/sample_pull.py 2>&1 | tee data/sample/pull_log.txt
+      - name: Commit standings and schedule
+        if: always()
+        run: |
+          git add -f data/sample
+          git commit -m "NHL sample standings and schedule [skip ci]" || exit 0
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"

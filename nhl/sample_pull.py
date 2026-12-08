@@ -9,10 +9,11 @@ import fetch_pbp
 D = sys.argv[1] if len(sys.argv) > 1 else dt.datetime.now(zoneinfo.ZoneInfo("America/New_York")).date().isoformat()
 js = fetch_pbp.get(f"{fetch_pbp.API}/standings/now")
 rows = []
+print("standings keys:", sorted(js["standings"][0].keys()))
 for t in js["standings"]:
     rw, row, w = t["regulationWins"], t["regulationPlusOtWins"], t["wins"]
     so_w, so_l = t.get("shootoutWins", w - row), t.get("shootoutLosses", 0)
-    rows.append(dict(team=t["teamAbbrev"]["default"], name=t["teamPlaceName"]["default"], division=t["divisionName"],
+    rows.append(dict(team=t["teamAbbrev"]["default"], name=(t.get("placeName") or t.get("teamPlaceName") or t.get("teamName") or t["teamAbbrev"])["default"], division=t["divisionName"],
                      gp=t["gamesPlayed"], w=w, l=t["losses"], otl=t["otLosses"], pts=t["points"], rw=rw, so_w=so_w,
                      ot_w=row - rw, ot_l=t["otLosses"] - so_l, so_l=so_l))
 date = js["standings"][0].get("date")

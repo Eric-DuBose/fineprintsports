@@ -33,6 +33,16 @@ def log(*a):
     print(*a, flush=True)
 
 
+def no_mentions(text):
+    """Eric's rule, no exceptions: hashtags only, never @-mention anyone (X bans automated mentions)."""
+    import re
+    clean = re.sub(r"(?<![\w@])@\w[\w.]*", "", text)
+    clean = re.sub(r"[ \t]{2,}", " ", re.sub(r"[ \t]+\n", "\n", clean)).strip()
+    if clean != text.strip():
+        log("[guard] removed @mention(s) from the post text")
+    return clean
+
+
 # ---------- X ----------
 def x_token():
     """Trade the stored refresh token for an access token. X rotates refresh tokens on every use,
@@ -106,7 +116,7 @@ def x_upload(h, png):
     last.raise_for_status()
 
 
-def x_post(png, text, alt, live):
+def x_post(png, text, alt, live, extra=None):
     at, err = x_token()
     if err:
         log(f"[X] skipped: {err}")
@@ -116,13 +126,16 @@ def x_post(png, text, alt, live):
     if not live:
         log(f"[X] DRY RUN, would post {png.name} with:\n{text}\n[alt] {alt[:200]}...")
         return None
-    mid = x_upload(h, png)
-    meta = requests.post(f"{X_API}/media/metadata", headers=h, timeout=30,
-                         json={"id": mid, "metadata": {"alt_text": {"text": alt[:1000]}}})
-    if not meta.ok:  # alt text is nice to have; never block the post on it
-        log(f"[X] alt text not set ({meta.status_code}): {meta.text[:200]}")
+    mids = []
+    for im, al in [(png, alt)] + list(extra or []):   # every image must upload before anything is posted
+        mid = x_upload(h, im)
+        meta = requests.post(f"{X_API}/media/metadata", headers=h, timeout=30,
+                             json={"id": mid, "metadata": {"alt_text": {"text": al[:1000]}}})
+        if not meta.ok:  # alt text is nice to have; never block the post on it
+            log(f"[X] alt text not set ({meta.status_code}): {meta.text[:200]}")
+        mids.append(mid)
     tw = requests.post(f"{X_API}/tweets", headers=h, timeout=30,
-                       json={"text": text, "media": {"media_ids": [mid]}})
+                       json={"text": text, "media": {"media_ids": mids}})
     tw.raise_for_status()
     tid = tw.json()["data"]["id"]
     url = f"https://x.com/i/status/{tid}"
@@ -156,7 +169,7 @@ def bsky_facets(text):
     return out
 
 
-def bsky_post(png, text, alt, live):
+def bsky_post(png, text, alt, live, extra=None):
     handle, pw = os.environ.get("BSKY_HANDLE"), os.environ.get("BSKY_APP_PASSWORD")
     if not (handle and pw):
         log("[Bluesky] skipped: missing BSKY_HANDLE / BSKY_APP_PASSWORD")
@@ -173,13 +186,16 @@ def bsky_post(png, text, alt, live):
     if not live:
         log(f"[Bluesky] DRY RUN, would post with:\n{text}")
         return None
-    blob = requests.post(f"{BSKY}/com.atproto.repo.uploadBlob", data=data, timeout=60,
-                         headers={**h, "Content-Type": "image/jpeg"})
-    blob.raise_for_status()
+    images = []
+    for im, al in [(png, alt)] + list(extra or []):
+        d_, w_, h_ = (data, w, hgt) if im == png else bsky_image(im)
+        blob = requests.post(f"{BSKY}/com.atproto.repo.uploadBlob", data=d_, timeout=60,
+                             headers={**h, "Content-Type": "image/jpeg"})
+        blob.raise_for_status()
+        images.append({"alt": al, "image": blob.json()["blob"], "aspectRatio": {"width": w_, "height": h_}})
     rec = {"$type": "app.bsky.feed.post", "text": text, "facets": bsky_facets(text),
            "createdAt": dt.datetime.now(dt.timezone.utc).isoformat().replace("+00:00", "Z"),
-           "embed": {"$type": "app.bsky.embed.images", "images": [
-               {"alt": alt, "image": blob.json()["blob"], "aspectRatio": {"width": w, "height": hgt}}]}}
+           "embed": {"$type": "app.bsky.embed.images", "images": images}}
     r = requests.post(f"{BSKY}/com.atproto.repo.createRecord", headers=h, timeout=30,
                       json={"repo": s["did"], "collection": "app.bsky.feed.post", "record": rec})
     r.raise_for_status()
@@ -189,14 +205,42 @@ def bsky_post(png, text, alt, live):
 
 
 # ---------- main ----------
+WEEKLY = ("nba-standings", "nba-tonight", "nfl-standings", "nfl-schedule")
+
+
+def post_graphic(a, live):
+    """NBA daily and NFL weekly graphics. Caption + alt + png name live in a JSON beside the graphic:
+    nba: graphics/nba/captions/<date>.json[kind]  (nba/caption.py; png path is relative to graphics/nba/)
+    nfl: graphics/nfl/weekly/nfl_<standings|schedule>_<date>.json (nfl/weekly.py)
+    Marker graphics/posted/<date>-<kind>.json blocks a second post on each platform."""
+    if a.kind.startswith("nba"):
+        cf = ROOT / f"graphics/nba/captions/{a.date}.json"
+        cap = json.load(open(cf)).get(a.kind) if cf.exists() else None
+        png = ROOT / "graphics/nba" / cap["png"] if cap else None
+    else:
+        cf = ROOT / f"graphics/nfl/weekly/nfl_{a.kind.split('-')[1]}_{a.date}.json"
+        cap = json.load(open(cf)) if cf.exists() else None
+        png = cf.parent / cap["png"] if cap else None
+    log(f"== {a.kind} {a.date} mode={a.mode}")
+    if not cap or not png.exists():
+        log("no graphic/caption built for this date (no games, or not built yet): nothing to post"); return
+    extra = [(png.parent / cap["png2"], cap.get("alt2", cap["alt"]))] if cap.get("png2") else None
+    if extra and not extra[0][0].exists():
+        sys.exit(f"second image missing: {extra[0][0].relative_to(ROOT)}")
+    failed = post_one(png, cap["text"], cap["alt"], ROOT / f"graphics/posted/{a.date}-{a.kind}.json", live, extra=extra)
+    if failed:
+        sys.exit(f"failed: {', '.join(failed)}")
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--kind", choices=["standings", "tonight", "nfl", "nba", "nhl-game"], required=True)
+    ap.add_argument("--kind", choices=["standings", "tonight", "nfl", "nba", "nhl-game", *WEEKLY], required=True)
     ap.add_argument("--game", default="")
     ap.add_argument("--date", required=True)
     ap.add_argument("--mode", choices=["dry", "live"], default="dry")
     a = ap.parse_args()
     live = a.mode == "live"
+    if a.kind in WEEKLY:
+        return post_graphic(a, live)
     if a.kind in ("nfl", "nba"):
         return post_nfl(a, live, a.kind)
     if a.kind == "nhl-game":
@@ -213,7 +257,7 @@ def main():
         sys.exit(f"missing caption for {a.kind} in {cap_path.relative_to(ROOT)}: run captions.py")
     done = json.load(open(mark)) if mark.exists() else {}
     cap = json.load(open(cap_path))[a.kind]
-    text, alt = cap["text"], cap["alt"]
+    text, alt = no_mentions(cap["text"]), cap["alt"]
     if len(text) + text.count("⬇") > 280:  # X counts most emoji as 2
         sys.exit(f"caption is {len(text)} chars; X allows 280")
     # each platform on its own: one failing never blocks the other, and a platform already
@@ -247,9 +291,10 @@ def main():
         sys.exit(f"failed: {', '.join(failed)}")
 
 
-def post_one(png, text, alt, mark, live, text_bsky=None):
+def post_one(png, text, alt, mark, live, text_bsky=None, extra=None):
     """Post one graphic to each platform, skipping any platform already recorded in `mark`. Returns failed platforms."""
     done = json.load(open(mark)) if mark.exists() else {}
+    text = no_mentions(text); text_bsky = no_mentions(text_bsky) if text_bsky else None
     if len(text) + text.count("⬇") > 280:  # X counts most emoji as 2
         sys.exit(f"caption is {len(text)} chars; X allows 280")
     failed, new = [], False
@@ -258,7 +303,7 @@ def post_one(png, text, alt, mark, live, text_bsky=None):
             log(f"[{name}] already posted: {done[name]}")
             continue
         try:
-            url = fn(png, text if name == "x" else (text_bsky or text), alt, live)
+            url = fn(png, text if name == "x" else (text_bsky or text), alt, live, extra=extra)
             if url:
                 done[name] = url; new = True
         except requests.HTTPError as e:

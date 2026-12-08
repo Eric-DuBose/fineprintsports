@@ -37,3 +37,12 @@ Outside help Eric pays for, not agents: a CPA (taxes, entity election) and a tra
 | Quarterly review | 1st of Jan, Apr, Jun, Sep, 3:07 PM | Accountant, Rights and Compliance |
 Desk Editors, Reporter, Storyteller, Statistician, Analyst, Art Director and Copy Editor work inside each desk's own runs.
 Webmaster and Web Designer work on fineprintsports.com (`site/`); the site rebuilds from the desks' output, so they need no schedule of their own yet.
+
+## Model policy (Eric, Dec 8 2026)
+Run everything on the cheapest model that works; raise quality only when something breaks, then drop back.
+| Work | Model |
+|---|---|
+| Daily content check, desk logging, recap copy, routine posting | Haiku |
+| Tuesday staff meeting, monthly close, quarterly review, fixing a failed run | Sonnet |
+| Creative asks (designing graphics, logos, site design) and business strategy | top model (Opus) |
+A failed check or run triggers ONE run one level up to fix it; the next run goes back down. Scheduled runs start fresh sessions (no long chat history) to keep token use low.

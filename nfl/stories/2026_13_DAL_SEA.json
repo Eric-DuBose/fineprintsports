@@ -1,0 +1,13 @@
+{
+ "kicker": "SEATTLE'S RUNNING BACKS: 198 YARDS TO 50",
+ "deck": "Seattle, a 71% pregame favorite, took a 13-10 lead with 9 seconds left in the first quarter and won 36-10. Its running backs had the biggest edge at any position, and Charbonnet ran for 111 yards on 23 carries.",
+ "post": "All four of Seattle's touchdowns were runs of 1 or 2 yards. Its 1-yard score with 9 seconds left in the first quarter gave it the lead, and it never trailed again.",
+ "verdict": "Seattle's run game and defense won this game.",
+ "turning_caption": "<b>The biggest swing:</b> Barner's 1-yard TD run at 0:09 of the first quarter gave Seattle its first lead, 13-10. It moved Seattle's win chance from 75% to 76%. Its lowest win chance in the game was 57%.",
+ "phase": {
+  "OFFENSE": "Seattle gained +0.28 expected points per play (EPA) to Dallas's −0.22, led by its running backs (+9.9).",
+  "DEFENSE": "Seattle's defense allowed −0.22 EPA per play to Dallas's +0.28, with 2 sacks and 3 takeaways.",
+  "SPECIAL TEAMS": "Myers went 3 for 3 on field goals (long 42), Aubrey 1 for 1 (long 29)."
+ },
+ "written_by": "claude-haiku-5-5"
+}

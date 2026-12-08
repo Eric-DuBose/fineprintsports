@@ -293,7 +293,7 @@ h1{font-size:62px;margin-top:0}
 b.tn{font-family:Lora;font-weight:700}
 footer{font-size:12px;color:#3B342C;margin-top:auto;padding-top:10px;border-top:2px solid var(--ink);line-height:1.6;display:flex;justify-content:space-between;gap:20px;align-items:flex-end}
 .sb{display:inline-block;min-width:22px;padding:1px 0;font:800 12px Inter;border:1.5px solid var(--ink);color:var(--ink);text-align:center}
-.sb.wc{border-color:#A87A12;color:#7A5A0E;background:#D4A02A26}
+.sb.wc{border-color:#8A8680;color:#1A1612;background:#CFCBC2}
 .sb.out{border-color:transparent;color:#8A8074;font-weight:700}
 """
 
@@ -333,11 +333,15 @@ tr.out td{background-color:#1A16120D}
 """
 
 SC_CSS = """
-.top{align-items:flex-end}
+.top{align-items:center}
 .callout{text-align:right;font:700 62px Lora,serif;line-height:.98;color:var(--ink);letter-spacing:-.01em}
+.callout .gw{color:#E8890C}
 .hdr,.g{display:grid;grid-template-columns:54px 222px repeat(6,68px) 140px 150px 146px;gap:0;align-items:center}
-.hdr{padding:4px 2px;font:800 9px Inter;letter-spacing:.06em;color:#6E655A;border-bottom:1px solid var(--ink);line-height:1.25}
-.hdr div{text-align:center} .hdr div:nth-child(2){text-align:left;padding-left:8px} .hdr>div+div,.g>div+div{border-left:1px solid #1A161240}
+.hdr{padding:6px 0;font:800 12px Inter;letter-spacing:.03em;color:#3B342C;border-bottom:1px solid var(--ink);line-height:1.25}
+.hdr div{text-align:center} .hdr div:nth-child(2){text-align:left;padding-left:10px}
+.chart{position:relative;flex:1;display:flex;flex-direction:column}
+.chart:before,.chart:after{content:'';position:absolute;top:0;bottom:0;width:1.5px;background:#1A161255;z-index:2;pointer-events:none}
+.chart:before{left:276px}.chart:after{left:684px}
 .day{font:800 12.5px Inter;letter-spacing:.16em;color:var(--gold);margin:8px 0 0;padding-bottom:3px;border-bottom:2px solid var(--ink)}
 .rows{flex:1;display:flex;flex-direction:column}
 .g,.g *{font-family:Inter,sans-serif}
@@ -616,13 +620,15 @@ def schedule(games_csv, date, out):
              f'<div><div class="n">{bubble}</div><div class="t"><b>Games with a team on the playoff line</b> (odds between 10% and 90%).</div></div></div>')
     G = SG[best_id]
     gday = dt.date.fromisoformat(g[g.game_id == best_id].gameday.iloc[0])
-    callout = f'<div class="callout">Game of the Week<br>{NICK[G["away"]]} at {NICK[G["home"]]}</div>'
+    cA, cH = pair_colors(G["away"], G["home"])
+    callout = (f'<div class="callout"><span class="gw">Game of the Week</span><br>'
+               f'<span style="color:{cA}">{NICK[G["away"]]}</span> at <span style="color:{cH}">{NICK[G["home"]]}</span></div>')
     pub = d0
     body = f"""<div class="card theme-pressbox">{mast(pub)}
       <header class="top"><h1>NFL Week {wk}</h1>{callout}</header>
       {stats}
-      <div class="hdr"><div>ET</div><div>MATCHUP</div><div>PASS YDS</div><div>PASS YDS ALLOWED</div><div>RUSH YDS</div><div>RUSH YDS ALLOWED</div><div>POINTS FOR</div><div>POINTS AGAINST</div><div>MODELED WINNER</div><div>MARKET LINE<br>FINE PRINT LINE</div><div>SCORE PREDICTION</div></div>
-      <div class="rows">{''.join(rows)}</div>
+      <div class="chart"><div class="hdr"><div>ET</div><div>MATCHUP</div><div>PASS<br>YDS</div><div>PASS YDS<br>ALLOWED</div><div>RUSH<br>YDS</div><div>RUSH YDS<br>ALLOWED</div><div>POINTS<br>FOR</div><div>POINTS<br>AGAINST</div><div>MODELED<br>WINNER</div><div>MARKET LINE<br>FINE PRINT LINE</div><div>SCORE<br>PREDICTION</div></div>
+      <div class="rows">{''.join(rows)}</div></div>
       <footer><div>Yards and points are per game this season, with the NFL rank beside each (<span style="color:#1E7A4C;font-weight:700">top 8</span>, <span style="color:#B4361B;font-weight:700">bottom 8</span>; 1 is best, so allowed numbers rank low-to-high) ·
           <b>Market line</b> point spread from the nflverse schedule file, <b>Fine Print line</b> median margin from {N_SIM:,} simulations, <b>Score prediction</b> the most common score in them ·
           Playoff and division odds are on image 2. Badge = seed today (1-4 division leaders, 5-7 wild cards). All times ET.</div>

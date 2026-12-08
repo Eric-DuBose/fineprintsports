@@ -53,3 +53,19 @@ Approved by Eric on Dec 7 2026: every NBA game's recap posts to X and Bluesky af
   changes its tag; a missing team falls back to its nickname). No @mentions: X's automation rules ban automated mentions of
   accounts that haven't opted in.
 - Hand-written `nba/stories/<id>.json` always wins over Claude's copy.
+
+## NBA Schedule card (`nba/tonight.py`, model in `nba/predict.py`)
+Games sit at the top under a one-line header (title "NBA Schedule", date in the masthead). Featured games get the full card: modeled winner and
+projected score as one plain line, notes (season series, streaks, seeding), and seven stat rows with the season number, league rank and last-10
+number with a trend arrow. How many are featured follows the NHL card's volume rule: 4 or fewer games all full, 5-7 three, 8-11 two, 12+ one.
+Featured = Game of the Night, then the highest-scoring matchups. Everything else is a compact row: both teams' season value, last-10 value and
+arrow for net rating, offense, defense and shot quality (real values, no ranks). Checked at 4, 6, 8, 12 and 14 games. No charts, one font (Inter).
+
+Game of the Night is modeled (`gotn_score`): team quality by net-rating rank (40), closeness by projected margin (30), seeding stakes (20),
+win streaks (10). The card prints the reason. `nba/data/gotn_<date>.json` still feeds the recap.
+
+`python3 nba/predict.py` runs the walk-forward test (Dec 8 2026, 248 games): winner 65.7%, margin RMSE 13.7, log loss 0.627 (coin flip 0.693),
+total-points MAE 14.7 vs 15.1 for the league average. The shot-quality blend (30%) cut margin error about 1%; shot-quality *form* on top of
+the ratings did not help out of sample, so it is shown, not added. Injuries use ESPN's report fetched when the card renders
+(`nba/data/injuries_<date>.json`); the cost per player is a heuristic (Game Score over replacement), untested for lack of history.
+Refit the 30% and the shrink constants as the season grows.

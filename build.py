@@ -145,13 +145,13 @@ def _is_neutral(hx):
     return max(c) - min(c) < 24  # white / black / grey carry no team identity
 
 
-def team_ink(abbr, target=4.5):
+def team_ink(abbr, target=4.5, alt=False):
     """Team's primary colour, made legible on the theme's panel: keep its hue and saturation,
     move lightness (up on dark panels, down on light ones) only until it clears WCAG AA (4.5:1).
     Neutral primaries (black/white) fall back to the secondary colour."""
     import colorsys
     prim, sec = COLORS.get(abbr, ("#94A3B8", "#94A3B8"))
-    base = sec if _is_neutral(prim) and not _is_neutral(sec) else prim
+    base = sec if (_is_neutral(prim) or alt) and not _is_neutral(sec) else prim
     r, g, b = (int(base[i:i + 2], 16) / 255 for i in (1, 3, 5))
     h, l, sat = colorsys.rgb_to_hls(r, g, b)
     sat = max(sat, 0.55) if sat > 0.15 else sat
@@ -162,6 +162,34 @@ def team_ink(abbr, target=4.5):
         l += step
         c = hexof(l)
     return c
+
+
+def _dist(c1, c2):
+    f = lambda c: [int(c[i:i + 2], 16) for i in (1, 3, 5)]
+    (r1, g1, b1), (r2, g2, b2) = f(c1), f(c2)
+    rm = (r1 + r2) / 2   # "redmean" colour distance: close to how the eye weighs it
+    return ((2 + rm / 256) * (r1 - r2) ** 2 + 4 * (g1 - g2) ** 2 + (2 + (255 - rm) / 256) * (b1 - b2) ** 2) ** .5
+
+
+def team_inks(a, h, min_dist=140):
+    """(away, home) text colours for one game. If the two primaries are too close (CBJ and TBL are both navy),
+    one team switches to its secondary brand colour (never a neutral); if that still isn't enough, one is lightened."""
+    ca, ch = team_ink(a), team_ink(h)
+    if _dist(ca, ch) >= min_dist:
+        return ca, ch
+    opts = []
+    for tm, other, is_away in ((a, ch, True), (h, ca, False)):
+        alt = team_ink(tm, alt=True)
+        if alt != team_ink(tm) and not _is_neutral(COLORS.get(tm, ("#94A3B8", "#94A3B8"))[1]):
+            opts.append((_dist(alt, other), alt, is_away))
+    opts = [o for o in opts if o[0] >= min_dist]
+    if opts:
+        d, alt, is_away = max(opts)
+        return (alt, ch) if is_away else (ca, alt)
+    import colorsys
+    def light(c, f=.42):
+        return "#" + "".join(f"{round(int(c[i:i + 2], 16) + (255 - int(c[i:i + 2], 16)) * f):02X}" for i in (1, 3, 5))
+    return light(ca), ch
 
 
 def move_html(m):

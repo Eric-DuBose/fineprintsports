@@ -21,7 +21,8 @@ A, H = F["ab"][aid], F["ab"][hid]
 AN, HN = F["A"]["commonName"]["default"], F["H"]["commonName"]["default"]
 AP, HP = F["A"]["placeName"]["default"], F["H"]["placeName"]["default"]
 if AP == HP: AP, HP = AN, HN   # Rangers vs. Islanders: both "New York"
-AC, HC = build.team_ink(A), build.team_ink(H)
+AC, HC = build.team_inks(A, H)   # close primaries (CBJ/TBL) switch one team to an alternate brand colour
+INK = {A: AC, H: HC}
 END = F["end_m"]
 TMAX = 65 if F["ot"] else 60
 GOALS = [(g["m"], A if g["team"] == aid else H) for g in F["goals"]]
@@ -246,7 +247,7 @@ h1,.lora,.ls td.t,.cn{font-family:Lora,serif}
 .mast>div:last-child{justify-self:end}
 .dateline{font-size:12.5px;font-weight:800;letter-spacing:.24em;color:var(--ink)}
 .recs{display:flex;gap:22px;font-size:15px;font-weight:700;margin-top:6px}.recs span b{font-family:Lora,serif;font-size:17px}.recs em{font-style:normal;font-weight:600;color:#2A241E}
-.top{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px double var(--ink);padding-bottom:10px;margin-top:4px}
+.top{display:flex;justify-content:space-between;align-items:center;border-bottom:3px double var(--ink);padding-bottom:10px;margin-top:4px}
 .kicker{font-size:13px;font-weight:800;letter-spacing:.22em;color:var(--red)}
 h1{font-weight:700;font-size:var(--h1,50px);line-height:1.04;margin-top:4px;white-space:nowrap}
 h1 .v{color:var(--ink)}
@@ -291,7 +292,7 @@ h1 .ot b{font-weight:900;font-size:30px;letter-spacing:.04em;margin-top:2px}
 .fp h3{font-size:12px;letter-spacing:.2em;font-weight:800;color:#F2B8A8}.fp p{font-family:Lora,serif;font-size:18px;line-height:1.35;margin-top:5px}
 .sw-axis{display:grid;grid-template-columns:1fr auto 1fr;font-size:11px;font-weight:800;letter-spacing:.12em;margin:2px 0 4px 320px}
 .sw-axis span:nth-child(3){text-align:right}.sw-axis span:nth-child(2){color:#3B342C}
-.sw-row{display:grid;grid-template-columns:78px 196px 40px 1fr 40px;align-items:center;height:31px;border-bottom:1px solid #1A16121F;font-size:14px;font-weight:600}
+.sw-row{display:grid;grid-template-columns:78px 196px 40px 1fr 40px;align-items:center;min-height:31px;flex:1;border-bottom:1px solid #1A16121F;font-size:14px;font-weight:600}
 .sw-t{font-size:12.5px;font-weight:700;color:#3B342C}.sw-s{font-family:Lora,serif;font-weight:700;font-size:17px;text-align:center}
 .sw-bar{position:relative;height:16px;margin:0 6px}.sw-bar i{position:absolute;top:0;height:100%}.sw-bar i.mid{left:50%;width:1.5px;background:#1A1612;top:-9px;height:34px}
 .sw-p{position:absolute;top:-1px;font-size:13.5px;font-weight:800}
@@ -481,7 +482,7 @@ STORY_F = HERE / "stories" / f"{GAME_ID}.json"
 STORY = _json.loads(STORY_F.read_text()) if STORY_F.exists() else {}
 COPY = {**auto_copy(), "verdict": verdict_line(), **{k: v for k, v in STORY.items() if k in ("fine_print", "calls", "vt", "verdict")}}
 GOTN = "--gotn" in sys.argv
-KICKER = STORY.get("kicker") or ("GAME OF THE NIGHT · THE SCORE VS. THE SHOTS" if GOTN else "THE SCORE VS. THE SHOTS")
+KICKER = STORY.get("kicker") or ("GAME OF THE NIGHT" if GOTN else "")
 
 
 def star_note(s):
@@ -509,7 +510,7 @@ def star_more(s):
 
 def page():
     top3 = F["stars"][:3]
-    stars_html = "".join(f'<div class="star"><span class="n">{STAR.format(c=build.team_ink(F["ab"][s["team"]]), n=i + 1)}</span><span class="cn" style="color:{build.team_ink(F["ab"][s["team"]])}">{s["name"]}</span>'
+    stars_html = "".join(f'<div class="star"><span class="n">{STAR.format(c=INK[F["ab"][s["team"]]], n=i + 1)}</span><span class="cn" style="color:{INK[F["ab"][s["team"]]]}">{s["name"]}</span>'
                          f'<span class="gs">{s["gs"]:.2f}</span><span class="why">{star_note(s)}</span><span class="more">{star_more(s)}</span></div>' for i, s in enumerate(top3))
     def per(sh):
         b = [0.0] * 4
@@ -528,12 +529,12 @@ def page():
     winner_home = F["H"]["score"] > F["A"]["score"]
     W, L = ((HN, HC, F["H"]["score"]), (AN, AC, F["A"]["score"])) if winner_home else ((AN, AC, F["A"]["score"]), (HN, HC, F["H"]["score"]))
     _n = len(f"{W[0]} {W[2]}, {L[0]} {L[2]}" + (f" ({FINAL_TAG})" if FINAL_TAG else ""))
-    H1_PX = max(34, min(50, int(590 / (0.465 * _n))))   # one line, never wrapping into the scorebug
+    H1_PX = max(32, min(46, int(535 / (0.465 * _n))))   # one line, never wrapping into the scorebug
     calls = "".join(f'<div class="call"><b>{n}</b><span>{t}</span></div>' for n, t in COPY["calls"])
     return f"""<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body><div class="page">
   <div class="mast">{brand.brand_html(40, "hockey", tagline=True, word=24)}<div class="dateline">{DATELINE}</div>{brand.handles_html()}</div>
   <header class="top">
-    <div><div class="kicker">{KICKER}</div>
+    <div>{f'<div class="kicker">{KICKER}</div>' if KICKER else ''}
       <h1 style="--h1:{H1_PX}px"><span style="color:{W[1]}">{W[0]} {W[2]}</span><span class="v">,</span> <span style="color:{L[1]}">{L[0]} {L[2]}</span>{f' <span style="color:{L[1]}">({FINAL_TAG})</span>' if FINAL_TAG else ''}</h1>
       <div class="recs"><span style="color:{AC}">{AP} <b>{record(A)}</b> <em>· {points(A)} pts</em></span><span style="color:{HC}">{HP} <b>{record(H)}</b> <em>· {points(H)} pts</em></span></div>
       <div class="sub">{F["H"]["placeName"]["default"]} · {START_ET}</div></div>
@@ -544,7 +545,7 @@ def page():
   <div class="fpband"><h3>THE FINE PRINT</h3><p>{COPY["fine_print"]}</p></div>
   <div class="calls">{calls}</div>
   <div class="row">
-    <div class="panel" style="flex:0 0 700px"><div class="ph"><h2>HOW IT SWUNG</h2><em>Win chance after every goal and big moment</em></div>{swing_html()}</div>
+    <div class="panel" style="flex:0 0 700px;display:flex;flex-direction:column"><div class="ph"><h2>HOW IT SWUNG</h2><em>Win chance after every goal and big moment</em></div>{swing_html()}</div>
     <div class="panel" style="flex:1"><div class="ph"><h2>DESERVE TO WIN</h2><em>10,000 replays</em></div>
       {meter(DTW_A)}
       <div class="verdict">{COPY["verdict"]}</div>

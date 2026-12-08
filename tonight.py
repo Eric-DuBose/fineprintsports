@@ -10,6 +10,8 @@ Density adapts to slate size: roomy (<=6 games), standard (7-9), compact (10+).
 import html, subprocess, pathlib, sys
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 import build
+sys.path.insert(0, str(pathlib.Path(__file__).parent / "nhl" / "game"))
+import pregame
 
 ROOT = pathlib.Path(__file__).parent
 DATE_LABEL, DATE_LONG, THROUGH = "MONDAY, DEC 7", "Dec 7, 2026", "Dec 6"
@@ -50,6 +52,15 @@ STATS = [("4", "<strong>Games today</strong>, starting at 1:00 PM."),
          ("1", "<strong>Playoff position could change hands</strong>: 3rd in the Metro.")]
 BUZZ = {"COL@NYI": "Matinee", "CBJ@TBL": "Hot Hand", "NJD@NYR": "Rivals", "WSH@VAN": "Late Shift"}
 _t = lambda g: (lambda h, m: ((h + 12) if h < 11 else h, m))(*map(int, g[2].split(":")))  # "12:30" is noon; 1:00-10:59 are PM
+try:   # our own pregame model: 5v5 xG share (season + last 10) -> win chance; replaces outside odds
+    _ST, _LG = pregame.team_stats(); _T = pregame.table(); _R = pregame.ratings(_T); _LR, _N = pregame.fit(_T)
+    MODEL = {}
+    for _i, g in enumerate(GAMES):
+        a, h = g[0], g[1]; ia, ih = [k for k, v in pregame.ID.items() if v == a][0], [k for k, v in pregame.ID.items() if v == h][0]
+        MODEL[f"{a}@{h}"] = (round(100 * pregame.win_prob(_LR, _R, ih, ia), 1), _R[ia], _R[ih])
+        GAMES[_i] = g[:4] + (MODEL[f"{a}@{h}"][0],) + g[5:]
+except Exception as e:  # keep the card renderable if the data is missing
+    print("model unavailable:", e); MODEL = {}
 GAMES.sort(key=_t)  # start-time order, filled left to right, row by row
 
 
@@ -71,8 +82,64 @@ def bar(a, h, hp):
         return '<div class="nobar">No line posted</div>'
     ca, ch = build.team_ink(a), build.team_ink(h)
     return (f'<div class="bar"><i style="width:{100 - hp}%;background:{ca}"></i><i style="width:{hp}%;background:{ch}"></i></div>'
-            f'<div class="pct"><span style="color:{ca}">{100 - hp:.0f}%</span><span class="lab">WIN PROB</span>'
+            f'<div class="pct"><span style="color:{ca}">{100 - hp:.0f}%</span><span class="lab">FINE PRINT WIN CHANCE</span>'
             f'<span style="color:{ch}">{hp:.0f}%</span></div>')
+
+
+METRICS = [("gf", "Goals for / game", "{:.2f}", False), ("ga", "Goals against / game", "{:.2f}", True),
+           ("sf", "Shots / game", "{:.1f}", False), ("pp", "Power play %", "{:.1f}", False),
+           ("pk", "Penalty kill %", "{:.1f}", False), ("xg", "xG share (5v5)", "{:.1f}", False)]
+
+
+inks = build.team_inks   # shared close-colour handling (alternate brand colour, else lightened)
+
+
+def modeled(a, h, hp):
+    """Modeled winner: the winner's name and chance, same type as the team names."""
+    w, wp = (h, hp) if hp >= 100 - hp else (a, 100 - hp)
+    IC = dict(zip((a, h), inks(a, h)))
+    return (f'<div class="mw"><span class="k">MODELED WINNER</span>'
+            f'<span class="nm" style="color:{IC[w]}">{html.escape(teams[w]["name"])} {max(hp, 100 - hp):.1f}%</span></div>')
+
+
+def rank(k, t, low):
+    """League rank (1 = best of 32) by year-to-date value."""
+    vals = sorted((v[k][0] for v in _ST.values()), reverse=not low)
+    return 1 + vals.index(_ST[t][k][0])
+
+
+def trend(k, t, low):
+    """Last-10 vs year-to-date, in the better direction: up, down or flat (within 4% of the league range)."""
+    lo, hi = _LG[k]; y, l = _ST[t][k]; d = (y - l if low else l - y) / (hi - lo)
+    return ("up", "▲") if d > .04 else ("down", "▼") if d < -.04 else ("flat", "▬")
+
+
+def cell(k, fmt, low, t, c):
+    r = rank(k, t, low); cls, arrow = trend(k, t, low)
+    suf = "th" if 10 <= r % 100 <= 20 else {1: "st", 2: "nd", 3: "rd"}.get(r % 10, "th")
+    return (f'<div class="cl"><b style="color:{c}">{fmt.format(_ST[t][k][0])}</b><span class="rk">{r}{suf}</span>'
+            f'<span class="tr {cls}">{arrow} {fmt.format(_ST[t][k][1])}</span></div>')
+
+
+def dots(a, h):
+    """Six-metric comparison: each team's year-to-date number, league rank, and last-10 trend."""
+    ca, ch = inks(a, h)
+    rows = "".join(f'<div class="mr">{cell(k, fmt, low, a, ca)}<span class="ml">{label}</span>{cell(k, fmt, low, h, ch)}</div>'
+                   for k, label, fmt, low in METRICS)
+    head_ = (f'<div class="mh"><span style="color:{ca}">{html.escape(teams[a]["name"])}</span>'
+             f'<span class="lg">YEAR TO DATE · LEAGUE RANK · LAST 10</span>'
+             f'<span style="color:{ch}">{html.escape(teams[h]["name"])}</span></div>')
+    return f'<div class="dp">{head_}{rows}</div>'
+
+
+def xgline(a, h):
+    """Model strip: 5v5 xG share, season and last 10, each side in its team color."""
+    m = MODEL.get(f"{a}@{h}")
+    if not m: return ""
+    _, ra, rh = m
+    f = lambda t, r: (f'<span class="xs" style="color:{build.team_ink(t)}"><b>{100 * r[1]:.0f}%</b> season'
+                      f' <i>·</i> <b>{100 * r[2]:.0f}%</b> last 10</span>')
+    return f'<div class="xg">{f(a, ra)}<span class="lab">5V5 xG SHARE</span>{f(h, rh)}</div>'
 
 
 def bullets(ifs, watch, note, star):
@@ -93,11 +160,40 @@ def card(g):
     a, h, tm, tv, hp, i, w, n, s = g
     g_on = f"{a}@{h}" in GOTN
     hd = head(a, h, tm, tv).replace('<span class="tag">', '<span class="tag big">GAME OF THE NIGHT</span><span class="tag">', 1) if g_on else head(a, h, tm, tv)
-    return f"""<div class="card{' star' if s else ''}{' gotn' if g_on else ''}">{hd}
-      <div class="match"><span class="tn" style="color:{build.team_ink(a)}">{nm(a)}</span><span class="ts">{sub(a)}</span>
-        <span class="at">at</span>
-        <span class="tn" style="color:{build.team_ink(h)}">{nm(h)}</span><span class="ts">{sub(h)}</span></div>
-      {bar(a, h, hp)}{bullets(i, w, n, s)}</div>"""
+    ifs = i if isinstance(i, list) else [i]
+    li = "".join(f"<li>{x}</li>" for x in ifs + [x for x in (w, n) if x])
+    return f"""<div class="card{' gotn' if g_on else ''}"><div class="info">{hd}
+      <div class="tm"><span class="tn" style="color:{build.team_ink(a)}">{nm(a)}</span><span class="ts">{sub(a)}</span></div>
+      <div class="at">at</div>
+      <div class="tm"><span class="tn" style="color:{build.team_ink(h)}">{nm(h)}</span><span class="ts">{sub(h)}</span></div>
+      <ul class="bl">{li}</ul></div>
+      <div class="stat-side">{modeled(a, h, hp)}{dots(a, h)}</div></div>"""
+
+
+def trow(g):
+    """Compact two-line row for big slates: time, both teams, modeled winner, then league rank + last-10 arrow for each metric."""
+    a, h, tm, tv, hp, i, w, n, s = g
+    ca, ch = inks(a, h)
+    wn, wp = (h, hp) if hp >= 100 - hp else (a, 100 - hp)
+    wc = dict(zip((a, h), (ca, ch)))[wn]
+    def cells(t, c):
+        out = ""
+        for k, label, fmt, low in METRICS:
+            cls, arrow = trend(k, t, low)
+            out += (f'<span class="tc"><b style="color:{c}">{fmt.format(_ST[t][k][0])}</b>'
+                    f'<span class="tr {cls}">{arrow}<i>{fmt.format(_ST[t][k][1])}</i></span></span>')
+        return out
+    g_on = f"{a}@{h}" in GOTN
+    return f"""<div class="trow"><div class="tt"><b>{tm}</b><em>ET</em><span class="tv">{tv}</span></div>
+      <div class="tms"><span class="tl"><b style="color:{ca}">{nm(a)}</b><i>{sub(a)}</i></span><span class="tl"><b style="color:{ch}">{nm(h)}</b><i>{sub(h)}</i></span></div>
+      <div class="twin"><span class="k">MODELED WINNER</span><b style="color:{wc}">{html.escape(teams[wn]["name"])} {wp:.1f}%</b></div>
+      <div class="tcs"><div class="tl2">{cells(a, ca)}</div><div class="tl2">{cells(h, ch)}</div></div></div>"""
+
+
+def thead():
+    return ('<div class="trow thead"><div class="tt"></div><div class="tms"></div><div class="twin"></div><div class="tcs"><div class="tl2">'
+            + "".join(f'<span class="tc"><b>{lbl}</b></span>' for lbl in ("GF/GAME", "GA/GAME", "SHOTS/GAME", "PP%", "PK%", "xG SHARE"))
+            + '</div></div></div>')
 
 
 def hero():
@@ -117,11 +213,11 @@ CSS = """
 html,body{width:1200px;height:1500px;background:var(--paper)}
 body{font-family:Inter,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
 .page{width:1200px;height:1500px;padding:16px 46px 10px;display:flex;flex-direction:column}
-.lora,h1,.tn,.time,.at,.meta .d,.stat b{font-family:Lora,serif;word-spacing:-.14em}
+.lora,h1,.tn,.time,.at,.meta .d,.stat b{font-family:Inter,sans-serif;font-style:normal}
 .top{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px double var(--ink);padding-bottom:12px}
 .kicker{font-size:13px;font-weight:800;letter-spacing:.22em;color:var(--red)}
 h1{font-weight:700;font-size:48px;line-height:1.02;margin-top:4px;white-space:nowrap}
-h1 em{color:var(--red)}
+h1 em{color:var(--red);font-style:normal}
 .meta{text-align:right;white-space:nowrap}.meta .d{font-weight:700;font-size:26px}.meta .s{color:var(--mute);font-size:14px;margin-top:3px}
 .stats{display:grid;grid-template-columns:1fr 1fr 1fr;border-bottom:1px solid var(--ink)}
 .stat{display:flex;align-items:center;gap:12px;padding:10px 16px 10px 0}
@@ -132,7 +228,7 @@ h1 em{color:var(--red)}
 .tag.big{color:#fff;background:var(--red);border-color:var(--red);font-size:11.5px;padding:3px 8px}
 .crow{display:flex;align-items:center;gap:10px}
 .time{margin-left:auto;font-weight:700;font-size:16px;display:flex;align-items:baseline;gap:6px}
-.time em{font-family:Inter;font-style:normal;font-size:10px;color:var(--mute);font-weight:700;letter-spacing:.1em}
+.time em{font-style:normal;font-size:10px;color:var(--mute);font-weight:700;letter-spacing:.1em}
 .tv{font-family:Inter;font-size:10.5px;font-weight:800;letter-spacing:.1em;color:#fff;background:var(--ink);border-radius:3px;padding:2px 6px;margin-left:4px;align-self:center}
 .hero{margin-top:12px;border-top:5px solid var(--ink);padding:10px 0 10px;background:linear-gradient(180deg,#B4361B0D,transparent 75%)}
 .hm{display:flex;align-items:flex-end;justify-content:space-between;margin-top:6px}
@@ -144,6 +240,9 @@ h1 em{color:var(--red)}
 .pct{display:flex;justify-content:space-between;align-items:center;margin-top:3px;font-weight:800;font-size:12px}
 .pct .lab{font-size:9px;letter-spacing:.2em;color:var(--mute);font-weight:700}
 .nobar{margin-top:9px;border-top:1px dashed #6E655A88;padding-top:3px;font-size:9px;font-weight:700;letter-spacing:.2em;color:var(--mute);text-transform:uppercase;text-align:center}
+.xg{display:flex;justify-content:space-between;align-items:center;margin-top:5px;padding:3px 0;border-top:1px solid #1A161218;border-bottom:1px solid #1A161218;font-size:12px}
+.xg b{font-weight:800}.xg i{font-style:normal;color:var(--mute)}.xg span{font-weight:600}.xg .lab{font-size:9px;letter-spacing:.2em;color:var(--mute);font-weight:700}
+.roomy .xg{font-size:19px;margin-top:10px;padding:6px 0}.roomy .xg .lab{font-size:11px}.roomy .card .pct .lab{font-size:11px}
 .bl{list-style:none;margin-top:6px}
 .bl li{position:relative;font-size:12.5px;line-height:1.32;padding:2px 0 2px 14px;color:#3B342C}
 .bl li::before{content:"";position:absolute;left:0;top:7.5px;width:6px;height:6px;background:var(--red)}
@@ -153,7 +252,7 @@ h1 em{color:var(--red)}
 .bl li.starline::before{display:none}
 .hero .bl li{font-size:14px;padding-left:16px}.hero .bl li::before{top:8.5px;width:7px;height:7px}
 .grid{display:grid;grid-template-columns:1fr 1fr;column-gap:30px;flex:1;align-content:space-between;margin-top:4px}
-.card{border-top:2px solid var(--ink);padding:7px 0 6px}
+.card{border-top:2px solid var(--ink);padding:7px 0 6px;display:grid;grid-template-columns:44% 1fr;column-gap:26px}
 .card.star{border-top-color:var(--red)}
 .match{display:flex;align-items:baseline;gap:7px;margin-top:4px;white-space:nowrap}
 .match .tn{font-weight:700;font-size:20px;line-height:1.1}
@@ -197,9 +296,50 @@ h1 em{color:var(--red)}
 .dense .match .ts{font-size:10.5px}.dense .card .bar{height:4px;margin-top:4px}.dense .pct{font-size:11px;margin-top:1px}
 .dense .time{font-size:17px}.dense .tag,.dense .tv{font-size:10px;padding:2px 6px}.dense .noline{font-size:9.5px;margin-top:4px;padding-top:2px}
 .dense .stat .n{font-size:44px}.dense .stat{padding:5px 14px 5px 0}.dense .bl li.starline{padding:1px 6px;margin-top:2px;font-size:12px}
-footer{display:flex;justify-content:space-between;gap:24px;border-top:1px solid var(--ink);padding-top:8px;margin-top:8px;font-size:11px;color:var(--mute);line-height:1.5}
+.info{min-width:0}.info .tm{display:flex;align-items:baseline;gap:8px;white-space:nowrap}
+.card .info .tn,.card .mw .nm{font-size:30px!important;line-height:1.12;font-weight:800;font-style:normal!important}.info .ts{font-size:13px;font-weight:600;color:var(--mute)}
+.info .at{font-size:14px;font-weight:600;color:var(--mute);margin:1px 0 1px 2px;line-height:1}
+.info .bl{margin-top:8px}.info .bl li{font-size:15px;line-height:1.3;padding:2px 0 2px 16px}.info .bl li::before{top:8px}
+.stat-side{border-left:1px solid #1A161230;padding-left:24px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.mw{display:flex;flex-direction:column;gap:1px}.mw .k,.mh .lg{font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--mute)}
+.dp{display:flex;flex-direction:column}
+.mh{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;font-size:15px;font-weight:800;padding-bottom:4px;border-bottom:1px solid #1A161230}
+.mh span:last-child{text-align:right}.mh .lg{font-size:10px;letter-spacing:.1em;padding:0 8px}
+.mr{display:grid;grid-template-columns:1fr 128px 1fr;align-items:center;padding:4px 0;border-bottom:1px solid #1A161212}
+.ml{text-align:center;font-size:12px;font-weight:700;color:var(--ink)}
+.cl{display:flex;align-items:baseline;gap:9px;font-size:15px}.mr .cl:last-child{justify-content:flex-end}
+.cl b{font-size:19px;font-weight:800;min-width:50px}.cl .rk{font-size:13px;font-weight:700;color:var(--mute);min-width:30px}
+.cl .tr{font-size:13px;font-weight:700}.tr.up{color:var(--green)}.tr.down{color:var(--red)}.tr.flat{color:var(--mute)}
+.trows{display:flex;flex-direction:column;flex:1;justify-content:space-between;margin-top:4px}
+.trow{display:grid;grid-template-columns:96px 290px 190px 1fr;align-items:center;border-top:1px solid #1A161230;padding:4px 0}
+.thead{border-top:none;padding:2px 0 0}.thead .tc b{font-size:10px;letter-spacing:.1em;color:var(--mute)}
+.tt{display:flex;align-items:baseline;gap:4px;flex-wrap:wrap}.tt b{font-size:17px;font-weight:800}.tt em{font-style:normal;font-size:10px;color:var(--mute);font-weight:700}
+.tms{display:flex;flex-direction:column;gap:2px}.tl{display:flex;align-items:baseline;gap:7px;white-space:nowrap}.tl b{font-size:16px;font-weight:800}.tl i{font-style:normal;font-size:11px;font-weight:600;color:var(--mute)}
+.twin{display:flex;flex-direction:column}.twin .k{font-size:9px;letter-spacing:.14em;font-weight:700;color:var(--mute)}.twin b{font-size:16px;font-weight:800;white-space:nowrap}
+.tl2{display:grid;grid-template-columns:repeat(6,1fr);line-height:1.5}.tcs{display:flex;flex-direction:column;gap:2px}
+.tc{display:flex;align-items:baseline;justify-content:center;gap:4px;font-size:14px;font-weight:700}.tc b{font-weight:800;font-size:15px}
+.tc .tr{font-size:11px;font-weight:700;white-space:nowrap}.tc .tr i{font-style:normal;margin-left:1px}
+.gotn-big{margin-top:6px}
+footer{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;border-top:1px solid var(--ink);padding-top:8px;margin-top:8px;font-size:11px;color:var(--mute);line-height:1.5}
 footer b{color:var(--ink)}
 """
+
+
+def n_full(n):
+    """How many games get the full stats card: all of a small slate, fewer as it grows (the rest become rows)."""
+    if n <= 4: return n
+    return max(1, int((1215 - 16 - 62 * n) / 233))
+
+
+def tbody():
+    n = len(GAMES)
+    if n <= 4:
+        return f'<div class="grid">{"".join(card(g) for g in GAMES)}</div>'
+    k = n_full(n)
+    pts = lambda g: teams[g[0]]["pts"] + teams[g[1]]["pts"]
+    pick = sorted(GAMES, key=lambda g: (f"{g[0]}@{g[1]}" not in GOTN, -pts(g)))[:k]   # Game of the Night first, then the strongest matchups
+    big = [g for g in GAMES if g in pick]; rest = [g for g in GAMES if g not in pick]
+    return (f'<div class="gotn-big">{"".join(card(g) for g in big)}</div><div class="trows">{thead()}{"".join(trow(g) for g in rest)}</div>')
 
 
 def render(out):
@@ -213,11 +353,11 @@ def render(out):
     </header>
     <div class="stats">{''.join(f'<div class="stat"><b>{n_}</b><span>{t_}</span></div>' for n_, t_ in STATS)}</div>
     {hero() if HERO else ''}
-    <div class="grid">{''.join(card(g) for g in GAMES)}</div>
+    {tbody()}
     <footer>
       <div><b>Standings impact</b> comes from every regulation and OT result of tonight's games run through the standings (NHL tiebreaks).
-        <b>★ 3-2-1</b> appears only where a hypothetical playoff flip is possible.</div>
-      <div style="text-align:right;white-space:nowrap"><b>Win prob</b> pregame, Sportradar · <b>TV</b> US national<br>Standings: NHL via Hockey-Reference</div>
+        <b>▲▼</b> last 10 better or worse than year to date. <b>Win chance</b> is our model: 5v5 FP-xG share (60% season, 40% last 10) plus home ice.</div>
+      <div style="text-align:right;white-space:nowrap"><b>TV</b> US national<br>Standings: NHL via Hockey-Reference</div>
     </footer></div></body></html>"""
     h = out.with_suffix(".html"); h.write_text(page)
     subprocess.run(["google-chrome", "--headless=new", "--no-sandbox", "--disable-gpu", "--hide-scrollbars",

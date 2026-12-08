@@ -57,8 +57,9 @@ def tonight(d):
     plain = f"{n} game{'s' if n != 1 else ''} tonight, first tip {games[0]['time_et']} ET. Game of the Night: {nm(A)} at {nm(H)}."
     text = "\n\n".join([f"NBA tonight, {d:%A} {d:%b} {d.day}", hook(plain, {"games": n, "game_of_the_night": [nm(A), nm(H)]}, "NBA tonight", 170),
                         f"{BRAND} {tag(A, nm(A))} {tag(H, nm(H))}"])
-    alt = (f"The Fine Print NBA slate for {d:%A, %b} {d.day}: {n} games with tip times (ET), records, seeds, Fine Print win probability "
-           f"and line, and what each result does to the standings. Game of the Night: {nm(A)} at {nm(H)}.")
+    alt = (f"The Fine Print NBA schedule for {d:%A, %b} {d.day}: {n} game{'s' if n != 1 else ''} with tip times (ET), records and seeds. "
+           f"Each featured game lists both teams' season numbers, their rank among the 30 teams, and a last-10 trend arrow, "
+           f"with a one-line modeled winner and projected score. Game of the Night: {nm(A)} at {nm(H)}.")
     return {"text": text, "alt": alt[:1000], "png": f"tonight/nba_tonight_{d}.png"}
 
 

@@ -1,20 +1,14 @@
-# Posts the NBA daily graphics and the NFL weekly graphics to X and Bluesky (NHL stays in post.yml).
-#   NBA standings   daily   7:15 AM ET (catch-up 8:15): the 6:30 AM "NBA daily" run has pushed the graphic
-#   NBA tonight     daily   3:00 PM ET (catch-up 4:00)
+# Posts the NFL weekly graphics to X and Bluesky (NBA daily is nba-post.yml, NHL is post.yml).
 #   NFL standings   Tuesday 10:00 AM ET (catch-up 12:00): built here from nflverse once Monday night is final
 #   NFL schedule    Wednesday 10:00 AM ET (catch-up 12:00): the coming week, built here
 # Times are UTC crons for EST (winter); they run an hour early in summer. A catch-up run does nothing if the
 # first run already posted (graphics/posted/<date>-<kind>.json), and nothing posts to X unless the image upload is confirmed.
 # Nothing goes live until the repo variable POST_MODE is "live"; until then every run is a dry run.
 # Copy: hashtags only, never @mentions (social/post.py strips any). Hook line by Claude when ANTHROPIC_API_KEY is set, plain data line if not.
-name: Post NBA and NFL graphics
+name: Post NFL weekly graphics
 
 on:
   schedule:
-    - cron: "15 12 * * *"
-    - cron: "15 13 * * *"
-    - cron: "0 20 * * *"
-    - cron: "0 21 * * *"
     - cron: "0 15 * * 2"
     - cron: "0 17 * * 2"
     - cron: "0 15 * * 3"
@@ -24,8 +18,8 @@ on:
       kind:
         description: "Which graphic"
         type: choice
-        options: [nba-standings, nba-tonight, nfl-standings, nfl-schedule]
-        default: nba-standings
+        options: [nfl-standings, nfl-schedule]
+        default: nfl-standings
       date:
         description: "Date (YYYY-MM-DD, ET). Blank = today"
         required: false
@@ -60,8 +54,6 @@ jobs:
           if [ -z "$MODE" ] || [ "$MODE" = auto ]; then MODE="${{ vars.POST_MODE || 'dry' }}"; fi
           if [ "${{ github.event_name }}" = workflow_dispatch ]; then KIND="${{ inputs.kind }}"; else
             case "${{ github.event.schedule }}" in
-              "15 12 * * *"|"15 13 * * *") KIND=nba-standings ;;
-              "0 20 * * *"|"0 21 * * *")   KIND=nba-tonight ;;
               "0 15 * * 2"|"0 17 * * 2")   KIND=nfl-standings ;;
               "0 15 * * 3"|"0 17 * * 3")   KIND=nfl-schedule ;;
               *) KIND=skip ;;
@@ -88,14 +80,13 @@ jobs:
       - run: pip install pandas==2.2.3 numpy requests==2.32.3 pillow==11.0.0 anthropic==2.17.0
         if: steps.plan.outputs.kind != 'skip'
 
-      - name: Build (NFL graphics, or the NBA caption)
+      - name: Build the NFL graphics
         if: steps.plan.outputs.kind != 'skip'
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |
           D=${{ steps.plan.outputs.date }}
           case "${{ steps.plan.outputs.kind }}" in
-            nba-*) python nba/caption.py --date $D ;;
             nfl-*)
               mkdir -p nfl/raw
               curl -fsSL --retry 3 -o nfl/raw/games.csv https://github.com/nflverse/nfldata/raw/master/data/games.csv \
@@ -135,7 +126,7 @@ jobs:
         run: |
           git config user.name "fineprint-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add graphics/posted graphics/nfl/weekly graphics/nba/captions
+          git add graphics/posted graphics/nfl/weekly
           git diff --cached --quiet && { echo "nothing to record"; exit 0; }
           git commit -m "Posted ${{ steps.plan.outputs.kind }} ${{ steps.plan.outputs.date }}"
           git pull --rebase origin main && git push origin HEAD:main

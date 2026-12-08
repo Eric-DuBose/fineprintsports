@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2130415822010974405",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n46sievnsb2a",
+  "updated_at": "2026-12-08T21:34:50.241911+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Story says Colorado goes for 9 in a row, but the facts and graphic say Colorado has won 8 straight, so tonight's win would make 9. The wording is fine, but it is clumsy and reads as if the streak were already 9.",
+      "The first sentence is a label-style line ('Pacific leader at Central leader') that is not plain bar talk, and 'Colorado goes for 9' is unclear to a casual fan in one read.",
+      "The story line should not carry the headline or matchup restated as a fragment; it needs a clear hook, such as the two hot teams or the Colorado streak."
+    ],
+    "before": "Game of the Night: Pacific leader at Central leader, 8:00 ET on TNT. Edmonton has won 4 straight, Minnesota 3.\n\nColorado goes for 9 in a row in St. Louis.\n\nTonight's Fine Print ⬇️\n#FinePrintSports #NHL #LetsGoOilers #MNWild #GoAvsGo #STLBlues",
+    "after": "Edmonton has won 4 straight and Minnesota 3 in tonight's 8:00 ET game on TNT. Colorado has won 8 in a row and plays at St. Louis.\n\nTonight's Fine Print ⬇️\n#FinePrintSports #NHL #LetsGoOilers #MNWild #GoAvsGo #STLBlues",
+    "model": "claude-sonnet-5-5"
+  }
+}

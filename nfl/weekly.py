@@ -268,14 +268,14 @@ def team_stats(stats_csv, games):
     return out
 
 
-def shot(body, out, css_extra=""):
+def shot(body, out, css_extra="", h_px=1500):
     base = (REPO / "templates/style.css").read_text() + (REPO / "templates/pressbox.css").read_text()
     out = pathlib.Path(out); out.parent.mkdir(parents=True, exist_ok=True)
     h = out.with_suffix(".html")
     h.write_text(f'<!doctype html><html><head><meta charset="utf-8"><style>{base}{CSS}{css_extra}</style></head>'
                  f'<body>{body}</body></html>')
     subprocess.run(["google-chrome", "--headless=new", "--no-sandbox", "--disable-gpu", "--hide-scrollbars",
-                    "--force-device-scale-factor=2", "--window-size=1200,1500", f"--screenshot={out}", h.as_uri()],
+                    "--force-device-scale-factor=2", f"--window-size=1200,{h_px}", f"--screenshot={out}", h.as_uri()],
                    check=True, capture_output=True)
     h.unlink()
 
@@ -335,17 +335,18 @@ tr.out td{background-color:#1A16120D}
 SC_CSS = """
 .top{align-items:flex-end}
 .callout{text-align:right;font:700 62px Lora,serif;line-height:.98;color:var(--ink);letter-spacing:-.01em}
-.hdr,.g{display:grid;grid-template-columns:44px 80px 190px repeat(6,60px) 110px 128px 130px;gap:0 6px;align-items:center}
+.hdr,.g{display:grid;grid-template-columns:54px 222px repeat(6,68px) 140px 150px 146px;gap:0;align-items:center}
 .hdr{padding:4px 2px;font:800 9px Inter;letter-spacing:.06em;color:#6E655A;border-bottom:1px solid var(--ink);line-height:1.25}
-.hdr div{text-align:center} .hdr div:nth-child(3){text-align:left}
+.hdr div{text-align:center} .hdr div:nth-child(2){text-align:left;padding-left:8px} .hdr>div+div,.g>div+div{border-left:1px solid #1A161240}
 .day{font:800 12.5px Inter;letter-spacing:.16em;color:var(--gold);margin:8px 0 0;padding-bottom:3px;border-bottom:2px solid var(--ink)}
 .rows{flex:1;display:flex;flex-direction:column}
 .g,.g *{font-family:Inter,sans-serif}
-.g{flex:1 1 0;max-height:96px;padding:3px 2px;border-bottom:1px solid #1A16121F}
+.g{flex:1 1 0;max-height:130px;padding:3px 0;border-bottom:1.5px solid #1A161280}
+.g>div{padding:0 4px}.g>.tl{padding-left:10px}
 .time{font:700 15px Inter;color:var(--ink)} .time small{font:600 10px Inter;color:#6E655A;margin-left:2px}
 .tl{display:flex;flex-direction:column;justify-content:center;gap:5px}
-.tl>div{height:25px;display:flex;align-items:center;white-space:nowrap;font:500 14.5px Inter;color:#3B342C}
-.tl b.tn{font:700 14.5px Inter} .tl .rc{font:600 14.5px Inter;color:var(--ink);margin-left:5px}
+.tl>div{height:25px;display:flex;align-items:center;white-space:nowrap;font:500 16px Inter;color:#3B342C}
+.tl b.tn{font:700 16px Inter} .tl .rc{font:600 16px Inter;color:var(--ink);margin-left:5px}
 .tl .sb{margin-right:6px}
 .fl>div{height:25px;display:flex;align-items:center;justify-content:center}
 .fl{display:flex;flex-direction:column;justify-content:center;gap:5px}
@@ -355,12 +356,12 @@ SC_CSS = """
 .pill.lk{background:#1E7A4C;border-color:#1E7A4C;color:#fff}
 .pill.ls{background:#B4361B;border-color:#B4361B;color:#fff}
 .sx{display:flex;flex-direction:column;justify-content:center;gap:5px}
-.sx>div{height:25px;display:flex;align-items:center;justify-content:center;font:600 13.5px Inter;color:#1A1612;white-space:nowrap}
+.sx>div{height:25px;display:flex;align-items:center;justify-content:center;font:600 15px Inter;color:#1A1612;white-space:nowrap}
 .sx i{font:700 11px Inter;font-style:normal;margin-left:4px;color:#8A8074}
 .sx i.hi{color:#1E7A4C} .sx i.lo{color:#B4361B}
-.pk{font:600 14px Inter;color:#3B342C;text-align:center;line-height:1.3;white-space:nowrap}
+.pk{font:600 15px Inter;color:#3B342C;text-align:center;line-height:1.3;white-space:nowrap}
 .stk{display:flex;flex-direction:column;justify-content:center;gap:5px;text-align:center}
-.stk>div{height:25px;display:flex;align-items:center;justify-content:center;font:500 14px Inter;color:#1A1612;white-space:nowrap}
+.stk>div{height:25px;display:flex;align-items:center;justify-content:center;font:500 15px Inter;color:#1A1612;white-space:nowrap}
 .stk b{font-weight:700}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);margin:10px 0 6px}
 .stats>div{display:flex;gap:12px;align-items:center;padding:8px 14px}
@@ -600,7 +601,7 @@ def schedule(games_csv, date, out):
                      (("pass_off", 0), ("pass_def", 0), ("rush_off", 0), ("rush_def", 0), ("pts_for", 1), ("pts_against", 1)))
         rows.append(
             f'<div class="g"><div class="time">{t12}<small>{"PM" if hh >= 12 else "AM"}</small></div>'
-            f'<div class="fl">{fl}</div><div class="tl">{tl}</div>{sx}'
+            f'<div class="tl">{tl}</div>{sx}'
             f'<div class="pk" style="color:{cols[fav]};font-weight:700">{NICK[fav]} {max(p, 1 - p) * 100:.0f}%</div>'
             f'<div class="stk"><div>{mk}</div><div>{modeled}</div></div>'
             f'<div class="stk"><div><b>{NICK[wn]} {w_}</b></div><div>{NICK[ln_]} {l_}</div></div></div>')
@@ -620,14 +621,14 @@ def schedule(games_csv, date, out):
     body = f"""<div class="card theme-pressbox">{mast(pub)}
       <header class="top"><h1>NFL Week {wk}</h1>{callout}</header>
       {stats}
-      <div class="hdr"><div>ET</div><div>FLAG</div><div>MATCHUP</div><div>PASS YDS</div><div>PASS YDS ALLOWED</div><div>RUSH YDS</div><div>RUSH YDS ALLOWED</div><div>POINTS FOR</div><div>POINTS AGAINST</div><div>MODELED WINNER</div><div>MARKET LINE<br>FINE PRINT LINE</div><div>SCORE PREDICTION</div></div>
+      <div class="hdr"><div>ET</div><div>MATCHUP</div><div>PASS YDS</div><div>PASS YDS ALLOWED</div><div>RUSH YDS</div><div>RUSH YDS ALLOWED</div><div>POINTS FOR</div><div>POINTS AGAINST</div><div>MODELED WINNER</div><div>MARKET LINE<br>FINE PRINT LINE</div><div>SCORE PREDICTION</div></div>
       <div class="rows">{''.join(rows)}</div>
       <footer><div>Yards and points are per game this season, with the NFL rank beside each (<span style="color:#1E7A4C;font-weight:700">top 8</span>, <span style="color:#B4361B;font-weight:700">bottom 8</span>; 1 is best, so allowed numbers rank low-to-high) ·
           <b>Market line</b> point spread from the nflverse schedule file, <b>Fine Print line</b> median margin from {N_SIM:,} simulations, <b>Score prediction</b> the most common score in them ·
-          <b>PLAYOFFS / DIVISION</b> this game moves that team's playoff or division odds 15+ points; <b>NEAR-LOCK / LONG SHOT</b> a result takes it to 99%+ or under 1%. Odds on image 2. Badge = seed today (1-4 division leaders, 5-7 wild cards). All times ET.</div>
+          Playoff and division odds are on image 2. Badge = seed today (1-4 division leaders, 5-7 wild cards). All times ET.</div>
         <div style="text-align:right;white-space:nowrap">Data: nflverse</div></footer>
     </div>"""
-    shot(body, out, SC_CSS)
+    shot(body, out, SC_CSS + '.card{height:1900px}', 1900)
     stakes_png = pathlib.Path(out).with_name(pathlib.Path(out).stem + "_stakes.png")
     stakes(wk, wkg, SG, rec, SIM_NOW, g, stakes_png, pub)
     A, H = G["away"], G["home"]

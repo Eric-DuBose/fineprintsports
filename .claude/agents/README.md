@@ -22,6 +22,7 @@ Every piece follows: Statistician → Analyst → Reporter / Storyteller → Art
 | Accountant | accountant.md | Finance Manager | weekly, quarterly |
 | Rights and Compliance | rights-compliance.md | Publisher | before each new source or sponsor |
 | Growth and Partnerships | growth-partnerships.md | Publisher | weekly |
+| Strategist | strategist.md | Publisher | monthly with the close, on request |
 | Webmaster | webmaster.md | Editor-in-Chief | every site change, weekly health check |
 | Web Designer | web-designer.md | Webmaster | each new page type or sport, monthly design review |
 

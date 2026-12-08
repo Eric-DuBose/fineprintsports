@@ -96,41 +96,46 @@ def inks(a, h):
     c = lambda t: tuple(int(build.team_ink(t).lstrip("#")[i:i + 2], 16) for i in (0, 2, 4))
     ca, ch = c(a), c(h)
     if sum((x - y) ** 2 for x, y in zip(ca, ch)) ** .5 < 90:
-        return "#" + "".join(f"{int(x + (255 - x) * .55):02x}" for x in ca), build.team_ink(h)
+        return "#" + "".join(f"{int(x + (255 - x) * .38):02x}" for x in ca), build.team_ink(h)
     return build.team_ink(a), build.team_ink(h)
 
 
-def donut(a, h, hp):
-    """Modeled winner as a ring split by win chance (the winner's color starts at the top)."""
-    ap = 100 - hp; IC = dict(zip((a, h), inks(a, h)))
-    (w, wp), (l, lp) = ((h, hp), (a, ap)) if hp >= ap else ((a, ap), (h, hp))
-    C = 2 * 3.14159 * 34
-    return (f'<div class="mw"><svg viewBox="0 0 90 90" width="76" height="76"><circle cx="45" cy="45" r="34" fill="none" stroke="{IC[l]}" stroke-width="13"/>'
-            f'<circle cx="45" cy="45" r="34" fill="none" stroke="{IC[w]}" stroke-width="13" stroke-dasharray="{C * wp / 100:.1f} {C:.1f}" transform="rotate(-90 45 45)"/>'
-            f'<circle cx="45" cy="45" r="27.5" fill="none" stroke="#F4EFE6" stroke-width="2"/></svg>'
-            f'<div class="mt"><span class="k">MODELED WINNER</span>'
-            f'<span class="w" style="color:{IC[w]}">{html.escape(teams[w]["name"])} <b>{wp:.1f}%</b></span>'
-            f'<span class="l" style="color:{IC[l]}">{html.escape(teams[l]["name"])} {lp:.1f}%</span></div></div>')
+def modeled(a, h, hp):
+    """Modeled winner: the winner's name and chance, same type as the team names."""
+    w, wp = (h, hp) if hp >= 100 - hp else (a, 100 - hp)
+    IC = dict(zip((a, h), inks(a, h)))
+    return (f'<div class="mw"><span class="k">MODELED WINNER</span>'
+            f'<span class="nm" style="color:{IC[w]}">{html.escape(teams[w]["name"])} {max(hp, 100 - hp):.1f}%</span></div>')
+
+
+def rank(k, t, low):
+    """League rank (1 = best of 32) by year-to-date value."""
+    vals = sorted((v[k][0] for v in _ST.values()), reverse=not low)
+    return 1 + vals.index(_ST[t][k][0])
+
+
+def trend(k, t, low):
+    """Last-10 vs year-to-date, in the better direction: up, down or flat (within 4% of the league range)."""
+    lo, hi = _LG[k]; y, l = _ST[t][k]; d = (y - l if low else l - y) / (hi - lo)
+    return ("up", "▲") if d > .04 else ("down", "▼") if d < -.04 else ("flat", "▬")
+
+
+def cell(k, fmt, low, t, c):
+    r = rank(k, t, low); cls, arrow = trend(k, t, low)
+    suf = "th" if 10 <= r % 100 <= 20 else {1: "st", 2: "nd", 3: "rd"}.get(r % 10, "th")
+    return (f'<div class="cl"><b style="color:{c}">{fmt.format(_ST[t][k][0])}</b><span class="rk">{r}{suf}</span>'
+            f'<span class="tr {cls}">{arrow} {fmt.format(_ST[t][k][1])}</span></div>')
 
 
 def dots(a, h):
-    """Six-metric dot plot. Filled dot = year to date, ring = last 10, on a league-range axis; better is always to the right."""
+    """Six-metric comparison: each team's year-to-date number, league rank, and last-10 trend."""
     ca, ch = inks(a, h)
-    rows = []
-    for k, label, fmt, low in METRICS:
-        lo, hi = _LG[k]; pad = (hi - lo) * .08; lo -= pad; hi += pad
-        pos = lambda v: min(max((v - lo) / (hi - lo), 0), 1) * 100
-        if low: pos = (lambda f: (lambda v: 100 - f(v)))(pos)
-        def dot(t, c, i):
-            v = _ST[t][k][i]; x = pos(v)
-            st = f"background:{c}" if i == 0 else f"background:#F4EFE6;border:2.5px solid {c}"
-            return f'<i class="dt {"y" if i == 0 else "l"}" style="left:{x:.1f}%;{st}"></i>'
-        nums = lambda t, c: (f'<span class="nv" style="color:{c}"><b>{fmt.format(_ST[t][k][0])}</b>'
-                             f'<em>{fmt.format(_ST[t][k][1])}</em></span>')
-        rows.append(f'<div class="mr">{nums(a, ca)}<div class="mc"><span class="ml">{label}</span><div class="ax">'
-                    f'{dot(a, ca, 0)}{dot(h, ch, 0)}{dot(a, ca, 1)}{dot(h, ch, 1)}</div></div>{nums(h, ch)}</div>')
-    head_ = f'<div class="mh"><span style="color:{ca}">{html.escape(teams[a]["name"])}</span><span class="lg"><i class="dt y" style="background:#6E655A"></i>YTD <i class="dt l" style="border:2.5px solid #6E655A"></i>LAST 10 <em>· better →</em></span><span style="color:{ch}">{html.escape(teams[h]["name"])}</span></div>'
-    return f'<div class="dp">{head_}{"".join(rows)}</div>'
+    rows = "".join(f'<div class="mr">{cell(k, fmt, low, a, ca)}<span class="ml">{label}</span>{cell(k, fmt, low, h, ch)}</div>'
+                   for k, label, fmt, low in METRICS)
+    head_ = (f'<div class="mh"><span style="color:{ca}">{html.escape(teams[a]["name"])}</span>'
+             f'<span class="lg">YEAR TO DATE · LEAGUE RANK · LAST 10</span>'
+             f'<span style="color:{ch}">{html.escape(teams[h]["name"])}</span></div>')
+    return f'<div class="dp">{head_}{rows}</div>'
 
 
 def xgline(a, h):
@@ -168,7 +173,7 @@ def card(g):
       <div class="at">at</div>
       <div class="tm"><span class="tn" style="color:{build.team_ink(h)}">{nm(h)}</span><span class="ts">{sub(h)}</span></div>
       <ul class="bl">{li}</ul></div>
-      <div class="stat-side">{donut(a, h, hp)}{dots(a, h)}</div></div>"""
+      <div class="stat-side">{modeled(a, h, hp)}{dots(a, h)}</div></div>"""
 
 
 def hero():
@@ -188,11 +193,11 @@ CSS = """
 html,body{width:1200px;height:1500px;background:var(--paper)}
 body{font-family:Inter,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
 .page{width:1200px;height:1500px;padding:16px 46px 10px;display:flex;flex-direction:column}
-.lora,h1,.tn,.time,.at,.meta .d,.stat b{font-family:Lora,serif;word-spacing:-.14em}
+.lora,h1,.tn,.time,.at,.meta .d,.stat b{font-family:Inter,sans-serif;font-style:normal}
 .top{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px double var(--ink);padding-bottom:12px}
 .kicker{font-size:13px;font-weight:800;letter-spacing:.22em;color:var(--red)}
 h1{font-weight:700;font-size:48px;line-height:1.02;margin-top:4px;white-space:nowrap}
-h1 em{color:var(--red)}
+h1 em{color:var(--red);font-style:normal}
 .meta{text-align:right;white-space:nowrap}.meta .d{font-weight:700;font-size:26px}.meta .s{color:var(--mute);font-size:14px;margin-top:3px}
 .stats{display:grid;grid-template-columns:1fr 1fr 1fr;border-bottom:1px solid var(--ink)}
 .stat{display:flex;align-items:center;gap:12px;padding:10px 16px 10px 0}
@@ -203,7 +208,7 @@ h1 em{color:var(--red)}
 .tag.big{color:#fff;background:var(--red);border-color:var(--red);font-size:11.5px;padding:3px 8px}
 .crow{display:flex;align-items:center;gap:10px}
 .time{margin-left:auto;font-weight:700;font-size:16px;display:flex;align-items:baseline;gap:6px}
-.time em{font-family:Inter;font-style:normal;font-size:10px;color:var(--mute);font-weight:700;letter-spacing:.1em}
+.time em{font-style:normal;font-size:10px;color:var(--mute);font-weight:700;letter-spacing:.1em}
 .tv{font-family:Inter;font-size:10.5px;font-weight:800;letter-spacing:.1em;color:#fff;background:var(--ink);border-radius:3px;padding:2px 6px;margin-left:4px;align-self:center}
 .hero{margin-top:12px;border-top:5px solid var(--ink);padding:10px 0 10px;background:linear-gradient(180deg,#B4361B0D,transparent 75%)}
 .hm{display:flex;align-items:flex-end;justify-content:space-between;margin-top:6px}
@@ -272,24 +277,19 @@ h1 em{color:var(--red)}
 .dense .time{font-size:17px}.dense .tag,.dense .tv{font-size:10px;padding:2px 6px}.dense .noline{font-size:9.5px;margin-top:4px;padding-top:2px}
 .dense .stat .n{font-size:44px}.dense .stat{padding:5px 14px 5px 0}.dense .bl li.starline{padding:1px 6px;margin-top:2px;font-size:12px}
 .info{min-width:0}.info .tm{display:flex;align-items:baseline;gap:8px;white-space:nowrap}
-.info .tn{font-size:34px;line-height:1.12}.info .ts{font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--mute)}
-.info .at{font-style:italic;font-size:18px;color:var(--mute);margin:0 0 0 2px;line-height:1}
-.info .bl{margin-top:8px}.info .bl li{font-size:14.5px;line-height:1.3;padding:2px 0 2px 16px}.info .bl li::before{top:8px}
-.stat-side{border-left:1px solid #1A161230;padding-left:24px;display:flex;flex-direction:column;justify-content:center;gap:6px}
-.mw{display:flex;align-items:center;gap:14px;margin-bottom:2px}.mt{display:flex;flex-direction:column;gap:1px}
-.mt .k{font-size:10px;font-weight:800;letter-spacing:.2em;color:var(--mute)}
-.mt .w{font-family:Lora,serif;font-weight:700;font-size:26px;line-height:1.1}.mt .w b{font-family:Inter;font-weight:800}
-.mt .l{font-size:15px;font-weight:700}
-.dp{display:flex;flex-direction:column;gap:3px}
-.mh{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:800;padding-bottom:3px;border-bottom:1px solid #1A161230}
-.mh .lg{font-size:9.5px;letter-spacing:.14em;color:var(--mute);font-weight:700;display:flex;align-items:center;gap:5px}.mh .lg em{font-style:normal;letter-spacing:.06em}
-.mr{display:grid;grid-template-columns:84px 1fr 84px;align-items:center;column-gap:8px}
-.nv{display:flex;align-items:baseline;gap:5px;line-height:1.1;font-variant-numeric:tabular-nums}.nv b{font-size:16px;font-weight:800}.nv em{font-style:normal;font-size:11.5px;font-weight:700;opacity:.8}
-.mr .nv:last-child{flex-direction:row-reverse}.mr .nv:first-child{text-align:left}
-.mc{display:flex;flex-direction:column;gap:3px}.ml{text-align:center;font-size:10px;font-weight:700;letter-spacing:.12em;color:var(--mute);text-transform:uppercase}
-.ax{position:relative;height:15px;margin:0 7px}.ax::before{content:"";position:absolute;left:-7px;right:-7px;top:6.5px;height:2px;background:#6E655A40}
-.dt{display:inline-block;width:13px;height:13px;border-radius:50%}.ax .dt{position:absolute;top:0;margin-left:-7px;width:14px;height:14px}
-.mh .lg .dt{width:9px;height:9px;position:static}
+.card .info .tn,.card .mw .nm{font-size:30px!important;line-height:1.12;font-weight:800;font-style:normal!important}.info .ts{font-size:13px;font-weight:600;color:var(--mute)}
+.info .at{font-size:14px;font-weight:600;color:var(--mute);margin:1px 0 1px 2px;line-height:1}
+.info .bl{margin-top:8px}.info .bl li{font-size:15px;line-height:1.3;padding:2px 0 2px 16px}.info .bl li::before{top:8px}
+.stat-side{border-left:1px solid #1A161230;padding-left:24px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.mw{display:flex;flex-direction:column;gap:1px}.mw .k,.mh .lg{font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--mute)}
+.dp{display:flex;flex-direction:column}
+.mh{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;font-size:15px;font-weight:800;padding-bottom:4px;border-bottom:1px solid #1A161230}
+.mh span:last-child{text-align:right}.mh .lg{font-size:10px;letter-spacing:.1em;padding:0 8px}
+.mr{display:grid;grid-template-columns:1fr 128px 1fr;align-items:center;padding:4px 0;border-bottom:1px solid #1A161212}
+.ml{text-align:center;font-size:12px;font-weight:700;color:var(--ink)}
+.cl{display:flex;align-items:baseline;gap:9px;font-size:15px}.mr .cl:last-child{justify-content:flex-end}
+.cl b{font-size:19px;font-weight:800;min-width:50px}.cl .rk{font-size:13px;font-weight:700;color:var(--mute);min-width:30px}
+.cl .tr{font-size:13px;font-weight:700}.tr.up{color:var(--green)}.tr.down{color:var(--red)}.tr.flat{color:var(--mute)}
 footer{display:flex;justify-content:space-between;gap:24px;border-top:1px solid var(--ink);padding-top:8px;margin-top:8px;font-size:11px;color:var(--mute);line-height:1.5}
 footer b{color:var(--ink)}
 """
@@ -310,7 +310,7 @@ def render(out):
     <footer>
       <div><b>Standings impact</b> comes from every regulation and OT result of tonight's games run through the standings (NHL tiebreaks).
         </div>
-      <div style="text-align:right;white-space:nowrap"><b>Win chance</b> our model: 5v5 FP-xG share, 60% season / 40% last 10, plus home ice · <b>TV</b> US national<br>Standings: NHL via Hockey-Reference</div>
+      <div style="text-align:right;white-space:nowrap"><b>▲▼</b> last 10 better or worse than year to date · <b>Rank</b> of 32 by YTD · <b>Win chance</b> our model: 5v5 FP-xG share, 60% season / 40% last 10, plus home ice · <b>TV</b> US national<br>Standings: NHL via Hockey-Reference</div>
     </footer></div></body></html>"""
     h = out.with_suffix(".html"); h.write_text(page)
     subprocess.run(["google-chrome", "--headless=new", "--no-sandbox", "--disable-gpu", "--hide-scrollbars",

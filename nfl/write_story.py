@@ -32,6 +32,11 @@ Fields:
 - turning_caption: 1 to 3 sentences, at most 330 characters, starting with "<b>The biggest swing:</b> " or "<b>The play nobody will remember:</b> ", explaining the key play with the win-chance numbers given. Empty string if the automatic caption is fine.
 - phase: one line each (at most 120 characters) for OFFENSE, DEFENSE and SPECIAL TEAMS, using the unit numbers given."""
 
+sys.path.insert(0, str(ROOT.parent / "social"))
+from story_rules import STORY_RULES  # noqa: E402
+SYSTEM += ("\n\nThe post field is the social caption's story line. It must follow these rules "
+           "(the Copy Editor checks every post against them):\n" + STORY_RULES)
+
 SCHEMA = {
     "type": "object",
     "properties": {

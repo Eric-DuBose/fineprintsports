@@ -1,4 +1,4 @@
-"""One-sentence hook for a post, written by Claude from facts our own tables computed.
+"""Story line for a post, written by Claude from facts our own tables computed (rules: story_rules.py).
 
 hook(plain, facts, what, max_chars) -> str. Uses ANTHROPIC_API_KEY when set; with no key, or on ANY error,
 returns `plain` (the data-driven fallback line), so a missing secret never blocks a post.
@@ -7,6 +7,7 @@ Output is scrubbed: no @mentions, no hashtags (those are added by the caller fro
 """
 import json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from story_rules import STORY_RULES  # noqa: E402
 
 
 TOP_MODEL = "claude-opus-5-5"
@@ -24,11 +25,12 @@ def hook(plain, facts, what, max_chars=170, model="claude-haiku-5-5"):
         import anthropic
         r = anthropic.Anthropic().messages.create(
             model=model, max_tokens=2000,
-            system=("You write the one-sentence hook above a sports graphic post for The Fine Print (stats-focused, conversational, "
-                    "never clickbait). Use ONLY the facts given; do not invent numbers. Never say a team deserved or did not deserve "
-                    "a result. No hashtags, no @mentions, no emoji. Reply with the sentence only."),
-            messages=[{"role": "user", "content": f"Post: {what}\nFacts: {json.dumps(facts)}\nPlain version: {plain}\n"
-                                                  f"Write one sentence, at most {max_chars} characters."}])
+            system=("You write the story line under the headline of a sports graphic post for The Fine Print. "
+                    "Use ONLY the facts given; do not invent numbers.\n\n" + STORY_RULES +
+                    "\n\nReply with the story line only: one or two short sentences."),
+            messages=[{"role": "user", "content": f"Post: {what}\nFacts: {json.dumps(facts)}\nPlain version (already fine; "
+                                                  f"improve it only if you can make it clearer): {plain}\n"
+                                                  f"Write at most {max_chars} characters."}])
         if r.stop_reason != "end_turn":  # max_tokens etc: the text may be cut off mid-sentence
             print(f"[hook] fallback copy (stop_reason={r.stop_reason})")
             return plain

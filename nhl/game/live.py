@@ -151,7 +151,10 @@ def publish(ids):
             "final score in caption": all(s in x_text.split("\n")[0] for s in scores),
         }
         bad = [k for k, ok in checks.items() if not ok]
+        sys.path.insert(0, str(HERE.parent.parent / "social"))
+        from copyedit import compact
         cap = {"text": x_text, "text_bsky": bsky_text, "alt": alt[:1000], "game_id": gid, "png": f"{gid}.png",
+               "facts": compact(facts), "headline": x_text.split("\n")[0],
                "gotn": gotn, "status": ("held: " + ", ".join(bad)) if bad else "auto",
                "copy": "claude" if story.get("written_by", "").startswith("claude") else "automatic"}
         (out / f"{gid}.json").write_text(json.dumps(cap, indent=1, ensure_ascii=False) + "\n")

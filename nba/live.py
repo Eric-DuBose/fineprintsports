@@ -120,7 +120,11 @@ def caption(gid):
     text = "\n\n".join(x for x in ["Game of the Night" if feat else "", line1, hook, "The Fine Print ⬇️", tags] if x)
     alt = (f"The Fine Print NBA recap: {line1}. Win-chance chart with the biggest swings, how rare the game was this season, "
            f"every shot in order by quarter, deserved-to-win from shot quality, and each team's rotation. " + st.get("deck", ""))
-    return {"text": text, "alt": alt[:1000], "day": day, "gotn": feat}
+    sys.path.insert(0, str(ROOT.parent / "social"))
+    from copyedit import compact
+    ff = ROOT / f"raw/facts/{gid}.json"
+    facts = {**(compact(json.loads(ff.read_text())) if ff.exists() else {}), **{k: st[k] for k in ("deck", "kicker") if st.get(k)}}
+    return {"text": text, "alt": alt[:1000], "day": day, "gotn": feat, "facts": facts, "headline": line1}
 
 
 def run(cmd):

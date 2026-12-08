@@ -44,7 +44,7 @@ def no_mentions(text):
 
 
 def guard_copy(text, label=""):
-    """Copy quality gate (social/copycheck.py). Cut-off, mid-sentence or over-length text never posts:
+    """Copy quality gate (social/copycheck.py). Cut-off, mid-sentence, jargon or over-length text never posts:
     a bad hook line is dropped (plain headline + tags go out); if the text is still bad, stop the post."""
     from copycheck import problems, fix
     bad = problems(text)
@@ -56,6 +56,34 @@ def guard_copy(text, label=""):
         sys.exit(f"[copy-check] {label}: caption not fit to post ({'; '.join(left or bad)}). Nothing posted.")
     log(f"[copy-check] {label}: dropped the bad line, posting the plain caption instead:\n{new}")
     return new
+
+
+HEADLINES = {"standings": lambda d: f"NHL standings through {(d - dt.timedelta(days=1)):%b} {(d - dt.timedelta(days=1)).day}",
+             "tonight": lambda d: f"NHL tonight, {d:%A} {d:%b} {d.day}"}
+
+
+def copy_edit(text, label, cap, png, kind, text_bsky=None, date=None):
+    """The Copy Editor gate (social/copyedit.py), then the mechanical gate. Returns (x_text, bsky_text, report).
+    Exits (nothing posted) when the editor holds the post or no safe caption is left."""
+    import copyedit
+    headline = cap.get("headline") or (HEADLINES[kind](dt.date.fromisoformat(date)) if kind in HEADLINES and date else None)
+    if cap.get("copy_approved"):  # Eric approved these exact words in chat: mechanical checks only
+        log(f"[copy-editor] {label}: skipped, words approved by {cap['copy_approved']}")
+        rep = {"verdict": "APPROVED", "before": text, "after": text, "problems": []}
+    else:
+        new, rep = copyedit.edit(text, kind, cap.get("facts"), cap.get("alt", ""), png, headline, cap.get("plain"))
+        log(copyedit.show(rep))
+        if new is None:
+            sys.exit(f"[copy-editor] {label}: HELD ({'; '.join(rep['problems'])}). Nothing posted.")
+        if text_bsky:  # Bluesky carries the same story with its own head/foot
+            h, story, _ = copyedit.split(new)
+            hb, _, fb = copyedit.split(text_bsky)
+            text_bsky = copyedit.assemble(text_bsky, hb, story, fb) if story else copyedit.fallback(text_bsky, headline) or text_bsky
+            # (when the X text kept no story, Bluesky drops its story too)
+        text = new
+    text = guard_copy(text, label)
+    text_bsky = guard_copy(text_bsky, label + " (bluesky)") if text_bsky else None
+    return text, text_bsky, {k: rep.get(k) for k in ("verdict", "problems", "before", "after", "model")}
 
 
 # ---------- X ----------
@@ -239,12 +267,14 @@ def post_graphic(a, live):
         log("no graphic/caption built for this date (no games, or not built yet): nothing to post"); return
     rp = ROOT / f"graphics/nba/repost/{a.date}-{a.kind}.json"  # a one-off repost file may carry its own exact caption
     if rp.exists() and a.kind.startswith("nba") and json.load(open(rp)).get("text"):
-        cap = {**cap, "text": json.load(open(rp))["text"]}
+        r_ = json.load(open(rp))
+        cap = {**cap, "text": r_["text"], **({"copy_approved": r_["copy_approved"]} if r_.get("copy_approved") else {})}
         log(f"using the caption from {rp.relative_to(ROOT)}")
     extra = [(png.parent / cap["png2"], cap.get("alt2", cap["alt"]))] if cap.get("png2") else None
     if extra and not extra[0][0].exists():
         sys.exit(f"second image missing: {extra[0][0].relative_to(ROOT)}")
-    failed = post_one(png, cap["text"], cap["alt"], ROOT / f"graphics/posted/{a.date}-{a.kind}.json", live, extra=extra)
+    failed = post_one(png, cap["text"], cap["alt"], ROOT / f"graphics/posted/{a.date}-{a.kind}.json", live, extra=extra,
+                      cap=cap, kind=a.kind)
     if failed:
         sys.exit(f"failed: {', '.join(failed)}")
 
@@ -274,10 +304,11 @@ def main():
         sys.exit(f"missing caption for {a.kind} in {cap_path.relative_to(ROOT)}: run captions.py")
     done = json.load(open(mark)) if mark.exists() else {}
     cap = json.load(open(cap_path))[a.kind]
+    if done.get("x") and done.get("bluesky"):
+        log(f"already posted on both platforms: {mark.relative_to(ROOT)}"); return
     text, alt = no_mentions(cap["text"]), cap["alt"]
     text_bsky = no_mentions(cap["text_bsky"]) if cap.get("text_bsky") else None
-    text = guard_copy(text, a.kind)
-    text_bsky = guard_copy(text_bsky, a.kind + " (bluesky)") if text_bsky else None
+    text, text_bsky, edited = copy_edit(text, a.kind, cap, png, a.kind, text_bsky, a.date)
     if len(text) + text.count("⬇") > 280:  # X counts most emoji as 2
         sys.exit(f"caption is {len(text)} chars; X allows 280")
     # each platform on its own: one failing never blocks the other, and a platform already
@@ -304,19 +335,22 @@ def main():
             failed.append(name)
     if live and new:
         done["updated_at"] = dt.datetime.now(dt.timezone.utc).isoformat()
+        done["copy_editor"] = edited
         mark.parent.mkdir(parents=True, exist_ok=True)
-        mark.write_text(json.dumps(done, indent=2) + "\n")
+        mark.write_text(json.dumps(done, indent=2, ensure_ascii=False) + "\n")
         log(f"wrote {mark.relative_to(ROOT)}")
     if failed:
         sys.exit(f"failed: {', '.join(failed)}")
 
 
-def post_one(png, text, alt, mark, live, text_bsky=None, extra=None):
-    """Post one graphic to each platform, skipping any platform already recorded in `mark`. Returns failed platforms."""
+def post_one(png, text, alt, mark, live, text_bsky=None, extra=None, cap=None, kind="post"):
+    """Post one graphic to each platform, skipping any platform already recorded in `mark`. Returns failed platforms.
+    Every caption goes through the Copy Editor gate first (cap = the caption dict, for its facts/headline)."""
     done = json.load(open(mark)) if mark.exists() else {}
+    if done.get("x") and done.get("bluesky"):
+        log(f"already posted on both platforms: {mark.relative_to(ROOT)}"); return []
     text = no_mentions(text); text_bsky = no_mentions(text_bsky) if text_bsky else None
-    text = guard_copy(text, mark.stem)
-    text_bsky = guard_copy(text_bsky, mark.stem + " (bluesky)") if text_bsky else None
+    text, text_bsky, edited = copy_edit(text, mark.stem, {**(cap or {}), "alt": alt}, png, kind, text_bsky)
     if len(text) + text.count("⬇") > 280:  # X counts most emoji as 2
         sys.exit(f"caption is {len(text)} chars; X allows 280")
     failed, new = [], False
@@ -338,8 +372,9 @@ def post_one(png, text, alt, mark, live, text_bsky=None, extra=None):
             log(f"[{name}] FAILED: {e!r}"); failed.append(name)
     if live and new:
         done["updated_at"] = dt.datetime.now(dt.timezone.utc).isoformat()
+        done["copy_editor"] = edited
         mark.parent.mkdir(parents=True, exist_ok=True)
-        mark.write_text(json.dumps(done, indent=2) + "\n")
+        mark.write_text(json.dumps(done, indent=2, ensure_ascii=False) + "\n")
         log(f"wrote {mark.relative_to(ROOT)}")
     return failed
 
@@ -364,7 +399,8 @@ def post_nfl(a, live, sport="nfl"):
             log(f"{c.stem}: status {cap.get('status')!r}, not posting"); continue
         if not png.exists():
             log(f"missing {png.relative_to(ROOT)}"); failed.append(c.stem); continue
-        failed += [f"{c.stem}:{p}" for p in post_one(png, cap["text"], cap["alt"], ROOT / f"graphics/posted/{sport}-{c.stem}.json", live)]
+        failed += [f"{c.stem}:{p}" for p in post_one(png, cap["text"], cap["alt"], ROOT / f"graphics/posted/{sport}-{c.stem}.json", live,
+                                                       cap=cap, kind=f"{sport}-recap")]
     if failed:
         sys.exit(f"failed: {', '.join(failed)}")
 
@@ -380,7 +416,8 @@ def post_nhl_game(a, live):
     log(f"== nhl-game {a.game} mode={a.mode}")
     if cap.get("status") != "auto":
         sys.exit(f"{a.game} is not cleared to post: status {cap.get('status')}")
-    failed = post_one(png, cap["text"], cap["alt"], ROOT / f"graphics/posted/nhl-game-{a.game}.json", live, cap.get("text_bsky"))
+    failed = post_one(png, cap["text"], cap["alt"], ROOT / f"graphics/posted/nhl-game-{a.game}.json", live, cap.get("text_bsky"),
+                      cap=cap, kind="nhl-recap")
     if failed:
         sys.exit(f"failed: {', '.join(failed)}")
 

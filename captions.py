@@ -73,21 +73,31 @@ def nice(d):
     return f"{d:%b} {d.day}"
 
 
+def listing(names):
+    names = [f"the {n}" if n in ("Rangers", "Islanders") else n for n in names]
+    return names[0] if len(names) == 1 else ", ".join(names[:-1]) + " and " + names[-1]
+
+
 def standings(day):
+    """Fallback caption (the morning run writes the real hook by hand or with Claude; see RUNBOOK.md section 4).
+    Story: who's on top, then the 3-2-1 beat in plain words. Headline first so the Copy Editor can always fall back."""
     data = json.load(open(ROOT / f"out/nhl_321_{day}.json"))
     through = dt.date.fromisoformat(day) - dt.timedelta(days=1)
     teams = [t for ts in data.values() for t in ts]
     out_ = [t["name"] for t in teams if t["in_off"] and not t["in_321"]]
     in_ = [t["name"] for t in teams if t["in_321"] and not t["in_off"]]
-    flips = []
-    if in_:
-        flips.append("In under 3-2-1: " + ", ".join(in_))
-    if out_:
-        flips.append("Out under 3-2-1: " + ", ".join(out_))
-    text = fit([f"NHL standings through {nice(through)}, next to 3-2-1: a regulation win worth 3 points, "
-                f"OT/SO wins 2, OT/SO losses 1.",
-                "\n".join(flips) if flips else "No playoff spot changes hands under 3-2-1 today.",
-                TAGS])
+    top = max(teams, key=lambda t: (t["pts"], -t["gp"]))
+    plain = f"{top['name']} leads the NHL with {top['pts']} points."
+    if in_ or out_:
+        plain += (f" Count a regulation win as 3 points and {listing(in_)} would hold a playoff spot"
+                  + (f" instead of {listing(out_)}." if out_ else "."))
+    else:
+        plain += " Count a regulation win as 3 points and the playoff picture stays the same."
+    headline = f"NHL standings through {nice(through)}"
+    named = [top["name"]] + in_ + out_
+    tags = TAGS + " " + " ".join(dict.fromkeys(TEAM_TAGS[n] for n in named if n in TEAM_TAGS))
+    text = fit([headline, plain, "Today's Fine Print ⬇️\n" + tags.strip()])
+    flips = (["In under 3-2-1: " + ", ".join(in_)] if in_ else []) + (["Out under 3-2-1: " + ", ".join(out_)] if out_ else [])
     leaders = ", ".join(f"{ts[0]['name']} ({ts[0]['pts']} pts)" for ts in data.values())
     alt = (f"Newspaper-style table of NHL standings through {nice(through)}, {through.year}, in four division panels "
            f"(Atlantic, Metropolitan, Central, Pacific). Each row lists the team's record, regulation wins, points, "
@@ -95,7 +105,7 @@ def standings(day):
            f"loss) and its rank under 3-2-1. Shaded rows are outside a playoff spot. Division leaders: {leaders}. ")
     if flips:
         alt += "A star marks teams whose playoff status would flip under 3-2-1. " + ". ".join(flips) + "."
-    return {"text": text, "alt": alt[:1000]}
+    return {"text": text, "alt": alt[:1000], "headline": headline, "plain": plain}
 
 
 def tonight(day, cfg_path):
@@ -107,14 +117,13 @@ def tonight(day, cfg_path):
     nm = lambda a: teams[a]["name"]
     g0 = next((g for g in games if f"{g[0]}@{g[1]}" in cfg.GOTN), None)
     n = len(games)
-    lines = [f"Tonight in the NHL: {plain(cfg.HEADLINE)}. {n} game{'s' if n != 1 else ''}."]
-    if g0:
-        lines.append(f"Game of the Night: {nm(g0[0])} at {nm(g0[1])}, {g0[2]} ET ({g0[3]})")
-    if len(cfg.STATS) > 1:
-        rest = plain(cfg.STATS[1][1])
-        lines.append(f"{plain(cfg.STATS[1][0])} {rest[:1].lower()}{rest[1:]}")
-    lines.append(TAGS)
-    text = fit(lines)
+    d = dt.date.fromisoformat(day)
+    headline = f"NHL tonight: {n} game{'s' if n != 1 else ''}, {d:%A} {nice(d)}"
+    story = (f"Game of the Night: {nm(g0[0])} at {nm(g0[1])}, {g0[2]} ET on {g0[3]}." if g0 else
+             f"First puck drop at {games[0][2]} ET.")
+    named = [nm(g0[0]), nm(g0[1])] if g0 else []
+    tags = TAGS + " " + " ".join(TEAM_TAGS[x] for x in named if x in TEAM_TAGS)
+    text = fit([headline, story, "Tonight's Fine Print ⬇️\n" + tags.strip()])
     slate = "; ".join(f"{nm(g[0])} at {nm(g[1])} {g[2]} ET" + (" (Game of the Night)" if g is g0 else "")
                       for g in games)
     alt = (f"Preview card for {n} NHL game{'s' if n != 1 else ''} on {plain(cfg.DATE_LONG)}, in start-time order, "
@@ -122,7 +131,7 @@ def tonight(day, cfg_path):
     # early slate (first puck drop before 5 PM ET): post the preview in the morning instead of 4:30 PM
     h, m = map(int, games[0][2].split(":"))
     early = ((h + 12) if h < 11 else h) < 17
-    return {"text": text, "alt": alt[:1000], "early": early}
+    return {"text": text, "alt": alt[:1000], "early": early, "headline": headline, "plain": story}
 
 
 def main(day, cfg_path=None):

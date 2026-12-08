@@ -61,6 +61,23 @@ write**. Expiration: up to 1 year (set a reminder to renew). Save it as the `GH_
 | NFL | Week preview + playoff scenarios | Wednesday 10:00 AM (catch-up 12:00) | daily-graphics.yml |
 | NFL | Game recaps | Within ~10 min of each final, from Week 14 | nfl-live.yml |
 
+## Copy Editor gate (every post, all sports)
+Before anything posts, `social/post.py` sends the caption, its facts, the alt text and the graphic to the Copy Editor
+(`social/copyedit.py`, Claude Sonnet, about half a cent a post; job description `.claude/agents/copy-editor.md`,
+caption rules `social/story_rules.py`). It returns PASS (posts as written), FIX (rewrites the story line; code then
+checks the rewrite for cut-offs, jargon, untraceable numbers and length, with one retry), FAIL (falls back to the
+plain data line the caption writer built, then the headline and hashtags) or HOLD (headline or score doesn't match the
+graphic: nothing posts, the run fails). The verdict and before/after are saved in the graphics/posted marker.
+The mechanical checks (`social/copycheck.py`: cut-offs, over 280, leftovers, jargon terms) run after it on the final text.
+A caption Eric approved word for word can carry `"copy_approved": "Eric, <date>"` to skip the model pass.
+Samples on this week's captions: `docs/copy/COPY-EDITOR-SAMPLES.md` (`python scripts/copyedit_sample.py`).
+
+## Models
+Routine runs stay on cheap models (Eric's model policy, .claude/agents/README.md): standings/preview hooks and NBA/NHL
+recap copy on claude-haiku-5-5, the Copy Editor gate on claude-sonnet-5-5, NFL copy on claude-opus-5-5 as Eric set it
+on Dec 8. The caption rules and the gate were written on the top model after bad captions reached the public; that
+doesn't change what the daily runs use.
+
 Rules: hashtags only, never @mentions (`no_mentions` in post.py strips any, for every kind). Nothing posts to X unless the
 image upload is confirmed. Markers in graphics/posted/ stop a second post. Hooks come from Claude when ANTHROPIC_API_KEY is
 set (social/hook.py); NFL copy (standings, preview, recaps) uses claude-opus-5-5, NBA/NHL use claude-haiku-5-5; otherwise a plain data line is used. Everything is a dry run until the repo variable POST_MODE is "live".

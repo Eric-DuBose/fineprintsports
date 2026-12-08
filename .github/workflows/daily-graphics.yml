@@ -1,0 +1,132 @@
+# Posts the NFL weekly graphics to X and Bluesky (NBA daily is nba-post.yml, NHL is post.yml).
+#   NFL standings   Tuesday 10:00 AM ET (catch-up 12:00): built here from nflverse once Monday night is final
+#   NFL schedule    Wednesday 10:00 AM ET (catch-up 12:00): the coming week, built here
+# Times are UTC crons for EST (winter); they run an hour early in summer. A catch-up run does nothing if the
+# first run already posted (graphics/posted/<date>-<kind>.json), and nothing posts to X unless the image upload is confirmed.
+# Nothing goes live until the repo variable POST_MODE is "live"; until then every run is a dry run.
+# Copy: hashtags only, never @mentions (social/post.py strips any). Hook line by Claude when ANTHROPIC_API_KEY is set, plain data line if not.
+name: Post NFL weekly graphics
+
+on:
+  schedule:
+    - cron: "0 15 * * 2"
+    - cron: "0 17 * * 2"
+    - cron: "0 15 * * 3"
+    - cron: "0 17 * * 3"
+  workflow_dispatch:
+    inputs:
+      kind:
+        description: "Which graphic"
+        type: choice
+        options: [nfl-standings, nfl-schedule]
+        default: nfl-standings
+      date:
+        description: "Date (YYYY-MM-DD, ET). Blank = today"
+        required: false
+      mode:
+        description: "auto = follow POST_MODE; dry = sign in and show the post; live = actually post"
+        type: choice
+        options: [auto, dry, live]
+        default: auto
+
+permissions:
+  contents: write
+
+concurrency:
+  group: social-post        # one at a time: X refresh tokens are single-use
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Decide what to post
+        id: plan
+        run: |
+          D="${{ inputs.date }}"; [ -z "$D" ] && D=$(TZ=America/New_York date +%F)
+          MODE="${{ inputs.mode }}"
+          if [ -z "$MODE" ] || [ "$MODE" = auto ]; then MODE="${{ vars.POST_MODE || 'dry' }}"; fi
+          if [ "${{ github.event_name }}" = workflow_dispatch ]; then KIND="${{ inputs.kind }}"; else
+            case "${{ github.event.schedule }}" in
+              "0 15 * * 2"|"0 17 * * 2")   KIND=nfl-standings ;;
+              "0 15 * * 3"|"0 17 * * 3")   KIND=nfl-schedule ;;
+              *) KIND=skip ;;
+            esac
+          fi
+          if [ -f "graphics/posted/$D-$KIND.json" ] && python -c "import json,sys;d=json.load(open('graphics/posted/$D-$KIND.json'));sys.exit(0 if d.get('x') and d.get('bluesky') else 1)"; then
+            echo "$KIND for $D already posted on both platforms"; KIND=skip
+          fi
+          echo "date=$D" >> "$GITHUB_OUTPUT"; echo "kind=$KIND" >> "$GITHUB_OUTPUT"; echo "mode=$MODE" >> "$GITHUB_OUTPUT"
+          echo "Plan: $KIND for $D in $MODE mode"
+
+      - name: Fonts (Lora, Inter)
+        if: steps.plan.outputs.kind != 'skip'
+        run: |
+          mkdir -p ~/.local/share/fonts
+          cd ~/.local/share/fonts
+          for f in "Lora%5Bwght%5D.ttf" "Lora-Italic%5Bwght%5D.ttf"; do
+            curl -fsSL -o "${f//%5B/[}" "https://github.com/google/fonts/raw/main/ofl/lora/$f"
+          done
+          curl -fsSL -o inter.zip https://github.com/rsms/inter/releases/download/v4.1/Inter-4.1.zip
+          unzip -qo inter.zip -d inter && find inter -name "*.ttf" -path "*extras/ttf*" -exec cp {} . \; ; rm -rf inter inter.zip
+          fc-cache -f >/dev/null
+
+      - run: pip install pandas==2.2.3 numpy requests==2.32.3 pillow==11.0.0 anthropic==2.17.0
+        if: steps.plan.outputs.kind != 'skip'
+
+      - name: Build the NFL graphics
+        if: steps.plan.outputs.kind != 'skip'
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          D=${{ steps.plan.outputs.date }}
+          case "${{ steps.plan.outputs.kind }}" in
+            nfl-*)
+              mkdir -p nfl/raw
+              curl -fsSL --retry 3 -o nfl/raw/games.csv https://github.com/nflverse/nfldata/raw/master/data/games.csv \
+                || { git clone -q --depth 1 https://github.com/nflverse/nfldata.git /tmp/nd && cp /tmp/nd/data/games.csv nfl/raw/games.csv; }
+              curl -fsSL --retry 3 -o nfl/raw/stats_team_week_2026.csv https://github.com/nflverse/nflverse-data/releases/download/stats_team/stats_team_week_2026.csv || echo "team stats unavailable"
+              python nfl/weekly.py ${{ steps.plan.outputs.kind == 'nfl-standings' && 'standings' || 'schedule' }} --date $D ;;
+          esac
+
+      - name: Post
+        if: steps.plan.outputs.kind != 'skip'
+        env:
+          X_CLIENT_ID: ${{ secrets.X_CLIENT_ID }}
+          X_CLIENT_SECRET: ${{ secrets.X_CLIENT_SECRET }}
+          X_REFRESH_TOKEN: ${{ secrets.X_REFRESH_TOKEN }}
+          BSKY_HANDLE: ${{ secrets.BSKY_HANDLE }}
+          BSKY_APP_PASSWORD: ${{ secrets.BSKY_APP_PASSWORD }}
+          CAN_SAVE_TOKEN: ${{ secrets.GH_PAT != '' && '1' || '0' }}
+          NEW_REFRESH_FILE: ${{ runner.temp }}/x_refresh
+        run: python social/post.py --kind ${{ steps.plan.outputs.kind }} --date ${{ steps.plan.outputs.date }} --mode ${{ steps.plan.outputs.mode }}
+
+      - name: Save X's new refresh token
+        if: always() && steps.plan.outputs.kind != 'skip'
+        env:
+          GH_TOKEN: ${{ secrets.GH_PAT }}
+          F: ${{ runner.temp }}/x_refresh
+        run: |
+          if [ -s "$F" ]; then
+            gh secret set X_REFRESH_TOKEN --repo "$GITHUB_REPOSITORY" < "$F"
+            echo "X refresh token rotated and saved."
+          else
+            echo "No new X token to save."
+          fi
+
+      - name: Record what went out
+        # always(): a run where one platform failed must still record the platform that posted
+        if: always() && steps.plan.outputs.mode == 'live' && steps.plan.outputs.kind != 'skip'
+        run: |
+          git config user.name "fineprint-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add graphics/posted graphics/nfl/weekly
+          git diff --cached --quiet && { echo "nothing to record"; exit 0; }
+          git commit -m "Posted ${{ steps.plan.outputs.kind }} ${{ steps.plan.outputs.date }}"
+          git pull --rebase origin main && git push origin HEAD:main

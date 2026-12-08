@@ -1,0 +1,26 @@
+# Checks the ANTHROPIC_API_KEY secret and the copy-writer model with one tiny call. Posts nothing, commits nothing.
+# Runs when this file changes or by hand (Actions > "Key check"). Result is in the job's annotations.
+name: Key check
+on:
+  workflow_dispatch:
+  push:
+    paths: [".github/workflows/key-check.yml"]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - run: pip install anthropic==2.17.0
+      - env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          python - <<'PY'
+          import os, anthropic
+          if not os.environ.get("ANTHROPIC_API_KEY"):
+              print("::error::ANTHROPIC_API_KEY is not set"); raise SystemExit(1)
+          for m in ("claude-haiku-5-5", "claude-opus-5-5"):
+              try:
+                  r = anthropic.Anthropic().messages.create(model=m, max_tokens=20, messages=[{"role": "user", "content": "Reply with the word ok."}])
+                  print(f"::notice::key works with {m}: {r.content[0].text!r}")
+              except Exception as e:
+                  print(f"::error::{m} failed: {type(e).__name__} {str(e)[:200]}")
+          PY

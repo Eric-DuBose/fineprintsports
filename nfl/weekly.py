@@ -11,6 +11,7 @@ Normal(line / 13.5). PROJ = wins so far + the win prob of every game left. ±xW 
 expected wins (exponent 2.37). Seeds use record, then head-to-head, division and conference record, then point
 differential: close to the NFL's tiebreakers but not all of them (the footer says so).
 """
+import re
 import argparse, colorsys, datetime as dt, html, json, math, pathlib, subprocess, sys
 import numpy as np, pandas as pd
 
@@ -268,12 +269,27 @@ def team_stats(stats_csv, games):
     return out
 
 
+FIT_JS = """<script>addEventListener('load',()=>setTimeout(()=>{const bad=[];
+document.querySelectorAll('.top').forEach(t=>{const k=[...t.children].filter(e=>e.getBoundingClientRect().width>0);
+for(let i=0;i<k.length;i++){const a=k[i].getBoundingClientRect();
+if(a.right>t.getBoundingClientRect().right+1||a.left<t.getBoundingClientRect().left-1)bad.push('overflow '+k[i].className+k[i].tagName);
+if(k[i].scrollWidth>k[i].clientWidth+1)bad.push('clipped '+k[i].tagName);
+for(let j=i+1;j<k.length;j++){const b=k[j].getBoundingClientRect();
+if(a.left<b.right-1&&b.left<a.right-1&&a.top<b.bottom-1&&b.top<a.bottom-1)bad.push('overlap '+k[i].tagName+'/'+k[j].tagName+' '+k[i].textContent.slice(0,20))}}});
+document.body.setAttribute('data-fit-problems',bad.join('; '))},300))</script>"""
+
+
 def shot(body, out, css_extra="", h_px=1500):
     base = (REPO / "templates/style.css").read_text() + (REPO / "templates/pressbox.css").read_text()
     out = pathlib.Path(out); out.parent.mkdir(parents=True, exist_ok=True)
     h = out.with_suffix(".html")
     h.write_text(f'<!doctype html><html><head><meta charset="utf-8"><style>{base}{CSS}{css_extra}</style></head>'
-                 f'<body>{body}</body></html>')
+                 f'<body>{body}{FIT_JS}</body></html>')
+    chk = subprocess.run(["google-chrome", "--headless=new", "--no-sandbox", "--disable-gpu", "--virtual-time-budget=2000",
+                          f"--window-size=1200,{h_px}", "--dump-dom", h.as_uri()], check=True, capture_output=True, text=True).stdout
+    m = re.search(r'data-fit-problems="([^"]*)"', chk)
+    if m and m.group(1):
+        raise SystemExit(f"Layout check failed for {out.name}: {m.group(1)}")
     subprocess.run(["google-chrome", "--headless=new", "--no-sandbox", "--disable-gpu", "--hide-scrollbars",
                     "--force-device-scale-factor=2", f"--window-size=1200,{h_px}", f"--screenshot={out}", h.as_uri()],
                    check=True, capture_output=True)
@@ -289,7 +305,7 @@ CSS = """
 .top{padding-bottom:12px;margin-bottom:6px;align-items:flex-end}
 h1{font-size:62px;margin-top:0}
 .meta .thr{font:800 17px Inter;color:var(--ink);letter-spacing:.02em}
-.mid{position:absolute;left:0;right:0;bottom:12px;text-align:center;font:700 42px Lora,serif;color:var(--ink);pointer-events:none}
+.mid{text-align:right;white-space:nowrap;font:700 42px Lora,serif;line-height:1;color:var(--ink);padding-bottom:6px}
 b.tn{font-family:Lora;font-weight:700}
 footer{font-size:12px;color:#3B342C;margin-top:auto;padding-top:10px;border-top:2px solid var(--ink);line-height:1.6;display:flex;justify-content:space-between;gap:20px;align-items:flex-end}
 .sb{display:inline-block;min-width:22px;padding:1px 0;font:800 12px Inter;border:1.5px solid var(--ink);color:var(--ink);text-align:center}
@@ -458,7 +474,7 @@ def standings(games_csv, date, out):
 
     pub = dt.date.fromisoformat(date)
     body = f"""<div class="card theme-pressbox">{mast(pub)}
-      <header class="top" style="position:relative"><h1>NFL Standings</h1>
+      <header class="top"><h1>NFL Standings</h1>
         <div class="mid">Through Week {wk}</div></header>
       <div class="cols">{''.join(f'<div><div class="conf">{c}</div>' + ''.join(div(d) for d in DIVS if d.startswith(c)) + '</div>' for c in ("AFC", "NFC"))}</div>
       <div class="odds"><div class="oh"><div class="big">Who wins it all</div>

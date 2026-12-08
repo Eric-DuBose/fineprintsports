@@ -13,6 +13,11 @@ on:
     - cron: "0 19 * * 2"
     - cron: "0 15 * * 3"
     - cron: "0 17 * * 3"
+  push:
+    # One-off repost: a merged PR that adds graphics/nfl/repost/<YYYY-MM-DD>-nfl-standings.json (or -nfl-schedule.json)
+    # re-posts that graphic, rebuilt with the current code. Delete the matching graphics/posted marker in the same PR.
+    branches: [main]
+    paths: ["graphics/nfl/repost/*.json"]
   workflow_dispatch:
     inputs:
       kind:
@@ -41,6 +46,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
 
       - uses: actions/setup-python@v5
         with:
@@ -52,7 +59,11 @@ jobs:
           D="${{ inputs.date }}"; [ -z "$D" ] && D=$(TZ=America/New_York date +%F)
           MODE="${{ inputs.mode }}"
           if [ -z "$MODE" ] || [ "$MODE" = auto ]; then MODE="${{ vars.POST_MODE || 'dry' }}"; fi
-          if [ "${{ github.event_name }}" = workflow_dispatch ]; then KIND="${{ inputs.kind }}"; else
+          if [ "${{ github.event_name }}" = push ]; then
+            F=$(git diff --name-only --diff-filter=A HEAD~1 HEAD -- 'graphics/nfl/repost/*.json' | head -1)
+            B=$(basename "${F:-x}" .json); D="${B:0:10}"; KIND="${B:11}"
+            case "$KIND" in nfl-standings|nfl-schedule) ;; *) KIND=skip ;; esac
+          elif [ "${{ github.event_name }}" = workflow_dispatch ]; then KIND="${{ inputs.kind }}"; else
             case "${{ github.event.schedule }}" in
               "0 17 * * 2"|"0 19 * * 2")   KIND=nfl-standings ;;
               "0 15 * * 3"|"0 17 * * 3")   KIND=nfl-schedule ;;

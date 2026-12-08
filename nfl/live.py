@@ -16,6 +16,9 @@ RAW = ROOT / "raw"
 GFX = ROOT.parent / "graphics/nfl"
 ET = ZoneInfo("America/New_York")
 AUTO_FROM_WEEK = 14  # Eric (Dec 7 2026): fully automatic from Week 14; earlier weeks were reviewed by hand
+# Built by the live pipeline but kept as a draft (status "draft", never auto-posted) until Eric says go in chat.
+# Dec 7 2026: Eric wants Cowboys at Seahawks (Monday night, Week 13) generated within 15-30 min of the final.
+EXTRA_GAMES = {"2026_13_DAL_SEA"}
 sys.path.insert(0, str(ROOT))
 import refresh  # noqa: E402
 
@@ -31,7 +34,7 @@ def games_csv():
 
 def candidates():
     g = games_csv()
-    g = g[(g.season == refresh.SEASON) & (g.week >= AUTO_FROM_WEEK)].copy()
+    g = g[(g.season == refresh.SEASON) & ((g.week >= AUTO_FROM_WEEK) | g.game_id.isin(EXTRA_GAMES))].copy()
     now = dt.datetime.now(ET)
     ko = [dt.datetime.fromisoformat(f"{d} {t}").replace(tzinfo=ET) for d, t in zip(g.gameday, g.gametime)]
     g["since"] = [(now - k).total_seconds() / 3600 for k in ko]
@@ -89,7 +92,7 @@ def publish():
             "final score in caption": str(int(g.loc[gid, "home_score"])) in cap["text"] and str(int(g.loc[gid, "away_score"])) in cap["text"],
         }
         bad = [k for k, ok in checks.items() if not ok]
-        cap["status"] = "held: " + ", ".join(bad) if bad else "auto"
+        cap["status"] = "held: " + ", ".join(bad) if bad else ("draft" if gid in EXTRA_GAMES else "auto")
         cap_f.write_text(json.dumps(cap, indent=1, ensure_ascii=False) + "\n")
         if bad:
             print(f"{gid}: HELD, failed checks: {', '.join(bad)}"); continue

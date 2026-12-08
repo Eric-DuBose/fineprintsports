@@ -335,7 +335,7 @@ tr.out td{background-color:#1A16120D}
 SC_CSS = """
 .top{align-items:center}
 .callout{text-align:right;font:700 62px Lora,serif;line-height:.98;color:var(--ink);letter-spacing:-.01em}
-.callout .gw{color:#E8890C}
+.callout .gw{background:linear-gradient(90deg,#D61F7A,#6A1FB5);-webkit-background-clip:text;background-clip:text;color:transparent;font-style:italic;padding-right:6px}
 .hdr,.g{display:grid;grid-template-columns:54px 222px repeat(6,68px) 140px 150px 146px;gap:0;align-items:center}
 .hdr{padding:6px 0;font:800 12px Inter;letter-spacing:.03em;color:#3B342C;border-bottom:1px solid var(--ink);line-height:1.25}
 .hdr div{text-align:center} .hdr div:nth-child(2){text-align:left;padding-left:10px}

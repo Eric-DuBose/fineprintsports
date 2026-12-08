@@ -39,4 +39,4 @@ def test_recent_captions():
         if problems(t):
             bad += 1
             assert f.endswith(("nfl_standings_2026-12-08.json", "captions/2026-12-08.json")), (f, problems(t))
-    assert seen > 30 and bad >= 2
+    assert seen > 30

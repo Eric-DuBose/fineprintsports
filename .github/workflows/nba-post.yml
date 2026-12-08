@@ -15,6 +15,11 @@ on:
     - cron: "5 18 * * *"    # 1:05 PM ET: early-game catch-up
     - cron: "0 22 * * *"    # 5:00 PM ET: tonight
     - cron: "0 23 * * *"    # 6:00 PM ET: tonight catch-up
+  push:
+    # One-off repost: a merged PR that adds or changes graphics/nba/repost/<YYYY-MM-DD>-nba-standings.json (or -nba-tonight.json)
+    # re-posts that graphic. Delete the matching graphics/posted marker (or the platform entry) in the same PR.
+    branches: [main]
+    paths: ["graphics/nba/repost/*.json"]
   workflow_dispatch:
     inputs:
       kind:
@@ -43,6 +48,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
 
       - uses: actions/setup-python@v5
         with:
@@ -54,7 +61,11 @@ jobs:
           D="${{ inputs.date }}"; [ -z "$D" ] && D=$(TZ=America/New_York date +%F)
           MODE="${{ inputs.mode }}"
           if [ -z "$MODE" ] || [ "$MODE" = auto ]; then MODE="${{ vars.POST_MODE || 'dry' }}"; fi
-          if [ "${{ github.event_name }}" = workflow_dispatch ]; then KIND="${{ inputs.kind }}"; else
+          if [ "${{ github.event_name }}" = push ]; then
+            F=$(git diff --name-only --diff-filter=AM HEAD~1 HEAD -- 'graphics/nba/repost/*.json' | head -1)
+            B=$(basename "${F:-x}" .json); D="${B:0:10}"; KIND="${B:11}"
+            case "$KIND" in nba-standings|nba-tonight) ;; *) KIND=skip ;; esac
+          elif [ "${{ github.event_name }}" = workflow_dispatch ]; then KIND="${{ inputs.kind }}"; else
             case "${{ github.event.schedule }}" in
               "0 16 * * *"|"0 17 * * *")   KIND=nba-standings ;;
               "0 22 * * *"|"0 23 * * *")   KIND=nba-tonight ;;

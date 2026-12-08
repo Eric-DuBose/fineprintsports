@@ -25,6 +25,8 @@ jobs:
       - name: Commit standings and schedule
         if: always()
         run: |
+          git config user.name "fineprint-bot"
+          git config user.email "actions@users.noreply.github.com"
           git add -f data/sample
           git commit -m "NHL sample standings and schedule [skip ci]" || exit 0
           git pull --rebase origin "${GITHUB_REF_NAME}"

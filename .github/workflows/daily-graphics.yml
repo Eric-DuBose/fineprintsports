@@ -100,6 +100,7 @@ jobs:
               mkdir -p nfl/raw
               curl -fsSL --retry 3 -o nfl/raw/games.csv https://github.com/nflverse/nfldata/raw/master/data/games.csv \
                 || { git clone -q --depth 1 https://github.com/nflverse/nfldata.git /tmp/nd && cp /tmp/nd/data/games.csv nfl/raw/games.csv; }
+              curl -fsSL --retry 3 -o nfl/raw/stats_team_week_2026.csv https://github.com/nflverse/nflverse-data/releases/download/stats_team/stats_team_week_2026.csv || echo "team stats unavailable"
               python nfl/weekly.py ${{ steps.plan.outputs.kind == 'nfl-standings' && 'standings' || 'schedule' }} --date $D ;;
           esac
 

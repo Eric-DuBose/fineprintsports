@@ -240,6 +240,34 @@ sys.path.insert(0, str(ROOT))
 import sim as SIM  # noqa: E402
 
 
+def team_stats(stats_csv, games):
+    """Per-game passing / rushing yards for and against and points for / against, with NFL ranks (1 = best).
+    stats_csv: nflverse stats_team_week_<season>.csv. Returns {team: {key: (value, rank)}} or {} when the file is missing."""
+    if not pathlib.Path(stats_csv).exists():
+        return {}
+    d = pd.read_csv(stats_csv)
+    d = d[(d.season == SEASON) & (d.season_type == "REG")]
+    opp = d[["game_id", "team", "passing_yards", "rushing_yards"]].rename(
+        columns={"team": "opponent_team", "passing_yards": "pass_allowed", "rushing_yards": "rush_allowed"})
+    d = d.merge(opp, on=["game_id", "opponent_team"], how="left")
+    g = d.groupby("team").agg(gp=("game_id", "nunique"), pass_off=("passing_yards", "sum"), pass_def=("pass_allowed", "sum"),
+                              rush_off=("rushing_yards", "sum"), rush_def=("rush_allowed", "sum"))
+    for k in ("pass_off", "pass_def", "rush_off", "rush_def"):
+        g[k] = g[k] / g.gp
+    done = games[games.done]
+    pf, pa, n = {}, {}, {}
+    for x in done.itertuples():
+        for t, f_, a_ in ((x.home_team, x.home_score, x.away_score), (x.away_team, x.away_score, x.home_score)):
+            pf[t] = pf.get(t, 0) + f_; pa[t] = pa.get(t, 0) + a_; n[t] = n.get(t, 0) + 1
+    g["pts_for"] = pd.Series({t: pf[t] / n[t] for t in n}); g["pts_against"] = pd.Series({t: pa[t] / n[t] for t in n})
+    out = {t: {} for t in g.index}
+    for k, high_good in (("pass_off", True), ("pass_def", False), ("rush_off", True), ("rush_def", False), ("pts_for", True), ("pts_against", False)):
+        rk = g[k].rank(ascending=not high_good, method="min")
+        for t in g.index:
+            out[t][k] = (float(g[k][t]), int(rk[t]))
+    return out
+
+
 def shot(body, out, css_extra=""):
     base = (REPO / "templates/style.css").read_text() + (REPO / "templates/pressbox.css").read_text()
     out = pathlib.Path(out); out.parent.mkdir(parents=True, exist_ok=True)
@@ -307,23 +335,33 @@ tr.out td{background-color:#1A16120D}
 SC_CSS = """
 .top{align-items:flex-end}
 .callout{text-align:right;font:700 62px Lora,serif;line-height:.98;color:var(--ink);letter-spacing:-.01em}
-.hdr{display:grid;grid-template-columns:58px 1fr 140px 118px 128px 200px;gap:12px;padding:4px 2px;font:800 10px Inter;letter-spacing:.12em;color:#6E655A;border-bottom:1px solid var(--ink)}
-.hdr div:nth-child(n+3){text-align:center}
+.hdr,.g{display:grid;grid-template-columns:44px 80px 190px repeat(6,60px) 110px 128px 130px;gap:0 6px;align-items:center}
+.hdr{padding:4px 2px;font:800 9px Inter;letter-spacing:.06em;color:#6E655A;border-bottom:1px solid var(--ink);line-height:1.25}
+.hdr div{text-align:center} .hdr div:nth-child(3){text-align:left}
 .day{font:800 12.5px Inter;letter-spacing:.16em;color:var(--gold);margin:8px 0 0;padding-bottom:3px;border-bottom:2px solid var(--ink)}
 .rows{flex:1;display:flex;flex-direction:column}
-.g{flex:1 1 0;max-height:92px;display:grid;grid-template-columns:58px 1fr 140px 118px 128px 200px;align-items:center;gap:12px;padding:3px 2px;border-bottom:1px solid #1A16121F}
 .g,.g *{font-family:Inter,sans-serif}
+.g{flex:1 1 0;max-height:96px;padding:3px 2px;border-bottom:1px solid #1A16121F}
 .time{font:700 15px Inter;color:var(--ink)} .time small{font:600 10px Inter;color:#6E655A;margin-left:2px}
-.mu{font:500 15px Inter;color:#3B342C;line-height:1.25}
-.mu .t{white-space:nowrap} .mu b.tn{font:700 15px Inter}
-.mu .rc{font:600 15px Inter;color:var(--ink);margin-left:2px}
-.mu .at{font:500 15px Inter;color:#6E655A;margin:0 6px}
-.mu .sb{margin-right:5px;transform:translateY(-2px)}
-.flag{font:600 13px Inter;color:var(--gold);margin-top:2px;white-space:nowrap}
-.flag:before{content:"\\2691\\00a0"}
-.pr{display:flex;align-items:center;justify-content:center;gap:7px;font:800 14px Inter}
-.pk{font:600 15px Inter;color:#3B342C;text-align:center;line-height:1.3;white-space:nowrap}
-.pk b{color:var(--ink);font-weight:700} .pk.sc{font:600 15px Inter;color:var(--ink)}
+.tl{display:flex;flex-direction:column;justify-content:center;gap:5px}
+.tl>div{height:25px;display:flex;align-items:center;white-space:nowrap;font:500 14.5px Inter;color:#3B342C}
+.tl b.tn{font:700 14.5px Inter} .tl .rc{font:600 14.5px Inter;color:var(--ink);margin-left:5px}
+.tl .sb{margin-right:6px}
+.fl>div{height:25px;display:flex;align-items:center;justify-content:center}
+.fl{display:flex;flex-direction:column;justify-content:center;gap:5px}
+.pill{font:800 9.5px Inter;letter-spacing:.06em;padding:3px 6px;border:1.5px solid #1A1612;color:#1A1612;white-space:nowrap}
+.pill.po{background:#D4A02A33;border-color:#A87A12;color:#6B4D08}
+.pill.dv{background:#1A1612;color:#F4EFE6}
+.pill.lk{background:#1E7A4C;border-color:#1E7A4C;color:#fff}
+.pill.ls{background:#B4361B;border-color:#B4361B;color:#fff}
+.sx{display:flex;flex-direction:column;justify-content:center;gap:5px}
+.sx>div{height:25px;display:flex;align-items:center;justify-content:center;font:600 13.5px Inter;color:#1A1612;white-space:nowrap}
+.sx i{font:700 11px Inter;font-style:normal;margin-left:4px;color:#8A8074}
+.sx i.hi{color:#1E7A4C} .sx i.lo{color:#B4361B}
+.pk{font:600 14px Inter;color:#3B342C;text-align:center;line-height:1.3;white-space:nowrap}
+.stk{display:flex;flex-direction:column;justify-content:center;gap:5px;text-align:center}
+.stk>div{height:25px;display:flex;align-items:center;justify-content:center;font:500 14px Inter;color:#1A1612;white-space:nowrap}
+.stk b{font-weight:700}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);margin:10px 0 6px}
 .stats>div{display:flex;gap:12px;align-items:center;padding:8px 14px}
 .stats>div+div{border-left:1px solid #1A161240}
@@ -456,6 +494,7 @@ def donut(pa, ca, ch, size=46):
 
 
 SIM_NOW = None
+STATS = {}
 
 
 def team_flags(tm, sw, now):
@@ -494,7 +533,7 @@ def leverage(gm):
 
 
 def schedule(games_csv, date, out):
-    global SIM_NOW
+    global SIM_NOW, STATS
     g = load(games_csv)
     d0 = dt.date.fromisoformat(date)
     up = g[~g.done & (pd.to_datetime(g.gameday).dt.date >= d0)]
@@ -504,6 +543,7 @@ def schedule(games_csv, date, out):
     wkg = g[(g.week == wk)].sort_values(["gameday", "gametime"])
     wkg = wkg[~wkg.done]
     rec = records(g); seed(rec)
+    STATS = team_stats(pathlib.Path(games_csv).with_name(f"stats_team_week_{SEASON}.csv"), g)
     R_ = sim_for(games_csv); SIM_NOW = R_["teams"]
     SG = {x["game_id"]: x for x in R_["games"] if x["week"] == wk}
     lev = {gid: leverage(x) for gid, x in SG.items()}
@@ -515,13 +555,31 @@ def schedule(games_csv, date, out):
         return f'<span class="t">{badge(R)}<b class="tn" style="color:{col}">{html.escape(NICK[t])}</b> <span class="rc">({wl(R)})</span></span>'
 
     rows, cur = [], None
+
+    def rk(r_):
+        return "hi" if r_ <= 8 else "lo" if r_ >= 25 else ""
+
+    def cell(t, k, nd):
+        if t not in STATS or k not in STATS[t]:
+            return "<div>–</div>"
+        v, r_ = STATS[t][k]
+        return f'<div>{v:.{nd}f}<i class="{rk(r_)}">{r_}</i></div>'
+
+    def pill(t, gm):
+        sw = gm["swing"][t]; now = SIM_NOW[t]
+        po_w, po_l = sw["playoffs"]; dv_w, dv_l = sw["division"]
+        if po_w >= .99 and now["playoffs"] < .95: return '<span class="pill lk">NEAR-LOCK</span>'
+        if po_l <= .01 and now["playoffs"] > .05: return '<span class="pill ls">LONG SHOT</span>'
+        if abs(po_w - po_l) >= .15: return '<span class="pill po">PLAYOFFS</span>'
+        if abs(dv_w - dv_l) >= .15: return '<span class="pill dv">DIVISION</span>'
+        return ""
+
     for x in wkg.itertuples():
         day = dt.date.fromisoformat(x.gameday)
         if day != cur:
             cur = day
             rows.append('<div class="day">' + f"{day:%A}, {day:%b} {day.day}".upper() + "</div>")
         gm = SG[x.game_id]
-        neutral = x.location == "Neutral"
         p = gm["p_home"]
         hh, mm = map(int, str(x.gametime).split(":"))
         t12 = f"{(hh - 1) % 12 + 1}:{mm:02d}"
@@ -534,14 +592,18 @@ def schedule(games_csv, date, out):
         w_, l_ = gm["score"]
         wn, ln_ = fav, (gm["away"] if fav == gm["home"] else gm["home"])
         ca, ch = pair_colors(x.away_team, x.home_team)
-        flag = flags_for(gm, rec)
+        cols = {x.away_team: ca, x.home_team: ch}
+        teams = (x.away_team, x.home_team)
+        tl = "".join(f'<div>{badge(rec[t])}<b class="tn" style="color:{cols[t]}">{html.escape(NICK[t])}</b><span class="rc">({wl(rec[t])})</span></div>' for t in teams)
+        fl = "".join(f"<div>{pill(t, gm)}</div>" for t in teams)
+        sx = "".join(f'<div class="sx">{"".join(cell(t, k, nd) for t in teams)}</div>' for k, nd in
+                     (("pass_off", 0), ("pass_def", 0), ("rush_off", 0), ("rush_def", 0), ("pts_for", 1), ("pts_against", 1)))
         rows.append(
             f'<div class="g"><div class="time">{t12}<small>{"PM" if hh >= 12 else "AM"}</small></div>'
-            f'<div class="mu"><div>{side(x.away_team, ca)}<span class="at">{"vs" if neutral else "at"}</span>{side(x.home_team, ch)}</div>'
-            f'{f"<div class=flag>{html.escape(flag)}</div>" if flag else ""}</div>'
-            f'<div class="pk" style="color:{ca if fav == x.away_team else ch};font-weight:700">{NICK[fav]} {max(p, 1 - p) * 100:.0f}%</div>'
-            f'<div class="pk">{mk}</div><div class="pk"><b>{modeled}</b></div>'
-            f'<div class="pk sc">{NICK[wn]} {w_}, {NICK[ln_]} {l_}</div></div>')
+            f'<div class="fl">{fl}</div><div class="tl">{tl}</div>{sx}'
+            f'<div class="pk" style="color:{cols[fav]};font-weight:700">{NICK[fav]} {max(p, 1 - p) * 100:.0f}%</div>'
+            f'<div class="stk"><div>{mk}</div><div>{modeled}</div></div>'
+            f'<div class="stk"><div><b>{NICK[wn]} {w_}</b></div><div>{NICK[ln_]} {l_}</div></div></div>')
     n = len(wkg)
     close = sum(1 for x in SG.values() if abs(x["margin_med"]) < 3)
     bubble = sum(1 for x in wkg.itertuples() if any(.1 < SIM_NOW[t]["playoffs"] < .9 for t in (x.away_team, x.home_team)))
@@ -558,11 +620,11 @@ def schedule(games_csv, date, out):
     body = f"""<div class="card theme-pressbox">{mast(pub)}
       <header class="top"><h1>NFL Week {wk}</h1>{callout}</header>
       {stats}
-      <div class="hdr"><div>ET</div><div>MATCHUP</div><div>MODELED WINNER</div><div>MARKET LINE</div><div>FINE PRINT LINE</div><div>SCORE PREDICTION</div></div>
+      <div class="hdr"><div>ET</div><div>FLAG</div><div>MATCHUP</div><div>PASS YDS</div><div>PASS YDS ALLOWED</div><div>RUSH YDS</div><div>RUSH YDS ALLOWED</div><div>POINTS FOR</div><div>POINTS AGAINST</div><div>MODELED WINNER</div><div>MARKET LINE<br>FINE PRINT LINE</div><div>SCORE PREDICTION</div></div>
       <div class="rows">{''.join(rows)}</div>
-      <footer><div><b>Market line</b> point spread from the nflverse schedule file · <b>Fine Print line</b> median margin from our {N_SIM:,}-game simulation of each matchup ·
-          <b>Score prediction</b> the most common final score in those simulations · <b>Game of the Week</b> the game that moves both teams' playoff, division and title odds the most.<br>
-          Badge = conference seed today (1-4 division leaders, 5-7 wild cards). Odds in flags come from the simulation. All times ET.</div>
+      <footer><div>Yards and points are per game this season, with the NFL rank beside each (<span style="color:#1E7A4C;font-weight:700">top 8</span>, <span style="color:#B4361B;font-weight:700">bottom 8</span>; 1 is best, so allowed numbers rank low-to-high) ·
+          <b>Market line</b> point spread from the nflverse schedule file, <b>Fine Print line</b> median margin from {N_SIM:,} simulations, <b>Score prediction</b> the most common score in them ·
+          <b>PLAYOFFS / DIVISION</b> this game moves that team's playoff or division odds 15+ points; <b>NEAR-LOCK / LONG SHOT</b> a result takes it to 99%+ or under 1%. Odds on image 2. Badge = seed today (1-4 division leaders, 5-7 wild cards). All times ET.</div>
         <div style="text-align:right;white-space:nowrap">Data: nflverse</div></footer>
     </div>"""
     shot(body, out, SC_CSS)

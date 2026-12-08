@@ -18,6 +18,8 @@ ROOT = pathlib.Path(__file__).resolve().parent
 REPO = ROOT.parent
 sys.path.insert(0, str(REPO))
 from brand import masthead_html  # noqa: E402
+sys.path.insert(0, str(REPO / 'social'))
+from hook import hook  # noqa: E402
 
 SEASON, GAMES_PER, HFA_PRIOR, SD = 2026, 17, 1.5, 13.5
 DIVS = {
@@ -155,7 +157,7 @@ def seed(rec):
         rest = order(rest, False)
         wc = []
         pool = list(rest)
-        while pool and len(wc) < 10:
+        while pool:
             top_pct = pool[0]["pct"]
             cands = [r for r in pool if r["pct"] == top_pct]
             best_by_div = {}
@@ -190,6 +192,11 @@ def nm(t, italic=True):
 def ordn(n): return f"{n}{'th' if 10 <= n % 100 <= 20 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')}"
 
 
+
+sys.path.insert(0, str(ROOT))
+import sim as SIM  # noqa: E402
+
+
 def shot(body, out, css_extra=""):
     base = (REPO / "templates/style.css").read_text() + (REPO / "templates/pressbox.css").read_text()
     out = pathlib.Path(out); out.parent.mkdir(parents=True, exist_ok=True)
@@ -202,50 +209,133 @@ def shot(body, out, css_extra=""):
     h.unlink()
 
 
+def mast(d):
+    return masthead_html("football", center=f"{d:%B} {d.day}, {d.year}")
+
+
 CSS = """
 .card{padding:40px 40px 24px;height:1500px;display:flex;flex-direction:column}
 .top{padding-bottom:12px;margin-bottom:6px;align-items:flex-end}
 h1{font-size:62px;margin-top:0}
-.sub1{display:flex;align-items:center;gap:14px;margin:12px 0 10px;font:600 15px Inter;color:#3B342C}
-.sub1 b{font-family:Lora;font-style:italic;font-size:19px;color:var(--ink)}
-.meter{flex:none;width:220px;height:10px;background:#1A161214;position:relative}
-.meter i{position:absolute;inset:0 auto 0 0;background:#1A1612}
+.meta .thr{font:800 17px Inter;color:var(--ink);letter-spacing:.02em}
 b.tn{font-family:Lora;font-weight:700}
 footer{font-size:12px;color:#3B342C;margin-top:auto;padding-top:10px;line-height:1.6;display:flex;justify-content:space-between;gap:20px;align-items:flex-end}
+.sb{display:inline-block;min-width:22px;padding:1px 0;font:800 12px Inter;border:1.5px solid var(--ink);color:var(--ink);text-align:center}
+.sb.wc{border-color:#A87A12;color:#7A5A0E;background:#D4A02A26}
+.sb.out{border-color:transparent;color:#8A8074;font-weight:700}
 """
 
 ST_CSS = """
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:0 26px}
 .conf{font:800 13px Inter;letter-spacing:.16em;color:#3B342C;border-top:4px solid var(--ink);padding:8px 2px 0}
-.div{margin-top:6px}
-.dh{display:flex;justify-content:space-between;align-items:flex-end;padding:6px 2px 4px;border-bottom:1px solid var(--ink)}
-.dh .big{font-size:22px}
+.dh{display:flex;justify-content:space-between;align-items:flex-end;padding:5px 2px 3px;border-bottom:1px solid var(--ink);margin-top:4px}
+.dh .big{font-size:21px}
 .dh .eyebrow{font:800 10.5px Inter;letter-spacing:.1em;color:#3B342C;text-transform:uppercase}
 table{width:100%;border-collapse:collapse}
-th{font-size:9.5px;color:#3B342C;padding:4px 1px;letter-spacing:.04em;border-bottom:1px solid #1A161240}
-td{height:40px;font-size:14px;padding:0 2px;color:#1A1612;border-bottom:1px solid #1A16121F;text-align:center}
+th{font-size:9.5px;color:#3B342C;padding:3px 1px;letter-spacing:.04em;border-bottom:1px solid #1A161240}
+td{height:33px;font-size:14px;padding:0 2px;color:#1A1612;border-bottom:1px solid #1A16121F;text-align:center}
 td.tm{text-align:left;padding-left:4px} td.tm b.tn{font-size:17px}
-tr:first-child td.tm b.tn{font-style:italic}
-td.sd{width:30px} .sb{display:inline-block;min-width:20px;padding:1px 0;font:800 12px Inter;border:1.5px solid var(--ink);color:var(--ink)}
-.sb.wc{border-color:#A87A12;color:#7A5A0E;background:#D4A02A26}
+tr.lead td.tm b.tn{font-style:italic}
+td.sd{width:30px}
 td.rec{font-weight:700;font-size:15px}
 td.pct{font-weight:800;color:var(--ice);background:#1F3A5F14} th.pct{background:#1F3A5F14;color:var(--ice)}
 td.num{color:#3B342C}
 td.dif{font-weight:700} td.dif.pos{color:#1E7A4C} td.dif.neg{color:#B4361B}
 td.stk{font-weight:800;font-size:13px} td.stk.w{color:#1E7A4C} td.stk.l{color:#B4361B}
-td.lk{font-weight:600;color:#3B342C} td.lk.hi{font-weight:800;color:#1A1612}
 th.fp{color:var(--gold)} td.prj{font-weight:800;color:var(--gold);font-size:15px}
+td.po{font-weight:700;color:#3B342C;font-size:13px}
 tr.out td{background-color:#1A16120D}
-.callouts{display:grid;grid-template-columns:1fr 1.35fr;gap:30px;margin-top:14px}
-.co{border-top:1px solid var(--ink);padding-top:9px;display:flex;flex-direction:column;gap:5px}
-.co .lbl{font:800 11.5px Inter;letter-spacing:.14em}
-.lbl.up{color:#1E7A4C} .lbl.dn{color:#B4361B;margin-top:6px} .lbl.ink{color:#1A1612}
-.items{display:flex;flex-wrap:wrap;gap:4px 16px;font:500 15px Inter;color:#3B342C}
-.items b.tn{font-style:italic;font-size:16.5px}
-.co .sub{font:italic 400 13.5px Lora;color:#3B342C;margin:-1px 0 5px}
+.odds{margin-top:12px;border-top:4px solid var(--ink)}
+.odds .oh{display:flex;justify-content:space-between;align-items:baseline;padding:7px 2px 4px}
+.odds .oh .big{font-size:24px} .odds .oh span{font:italic 400 13px Lora;color:#3B342C}
+.ocols{display:grid;grid-template-columns:1fr 1fr;gap:0 26px}
+.ocols table td{height:27px;font-size:13.5px}
+.ocols td.tm b.tn{font-size:15.5px}
+.ocols th.l{text-align:left;padding-left:4px}
+.dot{position:relative;height:14px;width:150px;margin:0 auto;border-bottom:1px solid #1A161240}
+.dot i{position:absolute;top:1px;width:11px;height:11px;border-radius:50%;margin-left:-5px}
+.dot em{position:absolute;right:0;top:-3px;font:800 13px Inter;font-style:normal;color:var(--ink)}
 .k1,.k5{display:inline-block;min-width:16px;text-align:center;font:800 10px Inter;border:1.5px solid var(--ink);margin-right:5px}
 .k5{border-color:#A87A12;color:#7A5A0E;background:#D4A02A26}
 """
+
+SC_CSS = """
+.hdr{display:grid;grid-template-columns:58px 1fr 140px 138px 112px 170px;gap:12px;padding:4px 2px;font:800 10px Inter;letter-spacing:.12em;color:#6E655A;border-bottom:1px solid var(--ink)}
+.hdr div:nth-child(n+3){text-align:center}
+.day{font:800 12.5px Inter;letter-spacing:.16em;color:var(--gold);margin:8px 0 0;padding-bottom:3px;border-bottom:2px solid var(--ink)}
+.rows{flex:1;display:flex;flex-direction:column}
+.g{flex:1 1 0;max-height:92px;display:grid;grid-template-columns:58px 1fr 140px 138px 112px 170px;align-items:center;gap:12px;padding:3px 2px;border-bottom:1px solid #1A16121F}
+.g.hi{background:linear-gradient(90deg,#B4361B0A,transparent 60%)}
+.g.gotw{border:2px solid var(--ink);border-left:6px solid var(--gold);padding:4px 8px;margin:3px 0;background:linear-gradient(90deg,#B4361B14,transparent 75%)}
+.time{font:700 17px Lora;color:var(--ink)} .time small{font:600 10px Inter;color:#6E655A;margin-left:2px}
+.mu{font:500 14px Inter;color:#3B342C;line-height:1.25}
+.mu .t{white-space:nowrap} .mu b.tn{font-size:20px} .g.gotw .mu b.tn{font-size:22px;font-style:italic}
+.mu .rc{font:800 14px Inter;color:var(--ink);margin-left:2px}
+.mu .at{font:italic 400 16px Lora;color:#6E655A;margin:0 5px}
+.mu .sb{margin-right:5px;transform:translateY(-2px)}
+.tag{display:inline-block;font:800 10px Inter;letter-spacing:.14em;color:#fff;background:var(--gold);padding:2px 7px;margin-right:7px}
+.tag.lv{background:#1A1612}
+.flag{font:700 12px Inter;color:var(--gold);margin-top:2px;white-space:nowrap}
+.flag:before{content:"\\2691\\00a0"}
+.pr{display:flex;align-items:center;justify-content:center;gap:7px;font:800 14px Inter}
+.pk{font:600 13px Inter;color:#3B342C;text-align:center;line-height:1.3;white-space:nowrap}
+.pk b{color:var(--ink)} .pk.sc{font:700 14px Lora;color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);margin:10px 0 6px}
+.stats>div{display:flex;gap:12px;align-items:center;padding:8px 14px}
+.stats>div+div{border-left:1px solid #1A161240}
+.stats .n{font:700 38px Lora;color:var(--gold);line-height:1}
+.stats .t{font:500 13.5px Inter;color:#3B342C;line-height:1.3} .stats .t b{color:var(--ink)}
+.callout{text-align:right}
+.callout .k{font:800 11px Inter;letter-spacing:.18em;color:var(--gold)}
+.callout .v{font:700 24px Lora;color:var(--ink);line-height:1.15}
+.callout .s{font:500 13px Inter;color:#3B342C}
+"""
+
+ST2_CSS = """
+.sec{font:800 12.5px Inter;letter-spacing:.16em;color:var(--gold);margin:14px 0 4px;padding-bottom:3px;border-bottom:2px solid var(--ink)}
+.cl{display:grid;grid-template-columns:1fr 1fr;gap:6px 26px;margin:6px 0 2px}
+.cl div{font:500 15px Inter;color:#3B342C;padding:5px 0;border-bottom:1px solid #1A16121F}
+.cl .none{grid-column:1/3;font:italic 400 15px Lora}
+.cl b.tn{font-size:17px}
+.sw{display:grid;grid-template-columns:1fr 1fr;gap:0 26px}
+.sr{display:grid;grid-template-columns:150px 1fr 56px;align-items:center;gap:8px;padding:10px 2px;border-bottom:1px solid #1A16121F}
+.sr .who{line-height:1.15} .sr .who b.tn{font-size:16.5px} .sr .who small{display:block;font:500 11px Inter;color:#6E655A}
+.db{position:relative;height:20px;margin:0 6px}
+.db .ln{position:absolute;top:9px;height:2px;background:#1A161255}
+.db .tk{position:absolute;top:2px;height:16px;width:2px;background:#1A1612}
+.db i{position:absolute;top:4px;width:12px;height:12px;border-radius:50%;margin-left:-6px}
+.db .lo{background:#B4361B} .db .hi{background:#1E7A4C}
+.sr .sv{font:800 15px Inter;text-align:right;color:var(--ink)}
+.lg{font:500 12.5px Inter;color:#3B342C;margin-top:8px}
+.lg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin:0 4px 0 12px;vertical-align:-1px}
+"""
+
+N_SIM = 10000
+_SIM = {}
+
+
+def sim_for(games_csv):
+    key = str(games_csv)
+    if key not in _SIM:
+        _SIM[key] = SIM.run(games_csv, S=N_SIM)
+    return _SIM[key]
+
+
+def pc(x, nd=0):
+    v = x * 100
+    if v >= 99.95: return "100%" if nd == 0 and v >= 99.5 else ">99.9%"
+    if 0 < v < (0.5 if nd == 0 else 0.05): return "<1%" if nd == 0 else "<0.1%"
+    return f"{v:.{nd}f}%"
+
+
+def proj_rec(T): return f"{T['proj_w']}-{T['proj_l']}" + (f"-{T['proj_t']}" if T["proj_t"] else "")
+
+
+def badge(R):
+    s = R["seed"]
+    if not s: return ""
+    cls = "" if s <= 4 else " wc" if s <= 7 else " out"
+    return f'<span class="sb{cls}">{s}</span>'
 
 
 # ---------------------------------------------------------------- standings (Tuesday)
@@ -254,112 +344,120 @@ def standings(games_csv, date, out):
     done = g[g.done]
     wk = int(done.week.max()) if len(done) else 0
     r, hfa = ratings(done)
-    rec = records(g); seed(rec); project(rec, g, r, hfa)
-    played = sum(R["gp"] for R in rec.values()) / 32 / GAMES_PER
+    rec = records(g); seed(rec)
+    R_ = sim_for(games_csv)
+    TM = R_["teams"]
 
-    def row(R):
-        s = R["seed"]
-        badge = f'<span class="sb{" wc" if s and s > 4 else ""}">{s}</span>' if s and s <= 7 else ""
-        luck = round(R["luck"])
+    def row(R, first):
+        s = R["seed"]; t = TM[R["team"]]
         dcls = "pos" if R["diff"] > 0 else "neg" if R["diff"] < 0 else ""
         scls = "w" if R["streak"].startswith("W") else "l" if R["streak"].startswith("L") else ""
-        return (f'<tr class="{"" if s and s <= 7 else "out"}"><td class="sd">{badge}</td><td class="tm">{nm(R["team"])}</td>'
+        return (f'<tr class="{"lead" if first else ""}{"" if s and s <= 7 else " out"}"><td class="sd">{badge(R)}</td><td class="tm">{nm(R["team"])}</td>'
                 f'<td class="rec">{wl(R)}</td><td class="pct">{fpct(R["pct"])}</td>'
                 f'<td class="num">{R["dw"]}-{R["dl"]}{"-" + str(R["dt"]) if R["dt"] else ""}</td>'
                 f'<td class="num">{R["pf"]:.0f}</td><td class="num">{R["pa"]:.0f}</td>'
                 f'<td class="dif {dcls}">{signed(R["diff"])}</td><td class="stk {scls}">{R["streak"]}</td>'
-                f'<td class="lk{" hi" if abs(luck) >= 2 else ""}">{signed(luck)}</td><td class="prj">{R["proj"]:.1f}</td></tr>')
+                f'<td class="prj">{proj_rec(t)}</td><td class="po">{pc(t["playoffs"])}</td></tr>')
 
     def div(d):
         rows = sorted((rec[t] for t in DIVS[d]), key=lambda R: R["divrank"])
         lead = rows[0]
-        return (f'<div class="div"><div class="dh"><div class="big">{d}</div>'
-                f'<div class="eyebrow">{html.escape(NICK[lead["team"]])} lead{"s" if not NICK[lead["team"]].endswith("s") else ""} · '
-                f'{wl(lead)}</div></div><table><thead><tr><th></th><th style="text-align:left;padding-left:4px">Team</th>'
+        return (f'<div class="dh"><div class="big">{d}</div>'
+                f'<div class="eyebrow">{html.escape(NICK[lead["team"]])} lead · {wl(lead)}</div></div><table><thead><tr><th></th><th style="text-align:left;padding-left:4px">Team</th>'
                 f'<th>W-L</th><th class="pct">PCT</th><th>DIV</th><th>PF</th><th>PA</th><th>DIFF</th><th>STRK</th>'
-                f'<th class="fp">±xW</th><th class="fp">PROJ</th></tr></thead><tbody>{"".join(row(R) for R in rows)}</tbody></table></div>')
+                f'<th class="fp">PROJ</th><th class="fp">PLAYOFFS</th></tr></thead><tbody>{"".join(row(R, i == 0) for i, R in enumerate(rows))}</tbody></table>')
 
-    allr = list(rec.values())
-    item = lambda R, s: f'<span>{nm(R["team"])}&nbsp;{s}</span>'
-    hot = sorted([R for R in allr if R["streak"].startswith("W")], key=lambda R: (-int(R["streak"][1:]), -R["diff"]))[:3]
-    cold = sorted([R for R in allr if R["streak"].startswith("L")], key=lambda R: (-int(R["streak"][1:]), R["diff"]))[:3]
-    says = lambda R: f'{wl(R)}, points say {R["xw"]:.0f}-{R["gp"] - round(R["xw"])}'
-    lucky = sorted(allr, key=lambda R: -R["luck"])[:2]
-    unlucky = sorted(allr, key=lambda R: R["luck"])[:2]
-    call = (f'<div class="co"><div class="lbl up">HOT · WIN STREAKS</div><div class="items">{"".join(item(R, R["streak"]) for R in hot)}</div>'
-            f'<div class="lbl dn">COLD · LOSING STREAKS</div><div class="items">{"".join(item(R, R["streak"]) for R in cold)}</div></div>'
-            f'<div class="co"><div class="lbl ink">THE FINE PRINT · RECORD VS POINTS</div>'
-            f'<div class="items">{"".join(item(R, says(R)) for R in unlucky)}</div>'
-            f'<div class="sub">Winning less than their scoring says. Due a better run if it holds.</div>'
-            f'<div class="items">{"".join(item(R, says(R)) for R in lucky)}</div>'
-            f'<div class="sub">Winning more than their scoring says. Close games have gone their way.</div></div>')
+    def odds(c):
+        ts = sorted([t for t in TM if CONF_OF[t] == c], key=lambda t: -TM[t]["sb"])[:10]
+        mx = max(TM[t]["sb"] for t in ts) or 1
+        rows = "".join(
+            f'<tr><td class="tm">{nm(t)}</td><td class="num">{pc(TM[t]["playoffs"])}</td><td class="num">{pc(TM[t]["division"])}</td>'
+            f'<td class="num">{pc(TM[t]["seed1"])}</td><td class="num">{pc(TM[t]["conf"])}</td>'
+            f'<td><div class="dot"><i style="left:{TM[t]["sb"] / mx * 62:.0f}%;background:{ink(t)}"></i>'
+            f'<em>{TM[t]["sb"] * 100:.1f}%</em></div></td></tr>' for t in ts)
+        return (f'<div><table><thead><tr><th class="l">{c}</th><th>PLAYOFFS</th><th>DIVISION</th><th>#1 SEED</th><th>CONF.</th>'
+                f'<th class="fp">SUPER BOWL</th></tr></thead><tbody>{rows}</tbody></table></div>')
+
     pub = dt.date.fromisoformat(date)
-    stage = ("Early positioning", "Seeds are where teams stand today.") if played < .35 else \
-            ("The race takes shape", "Every division game now swings two teams at once.") if played < .7 else \
-            ("Stretch run", "Seeds 5 to 8 are where the season gets decided.")
-    body = f"""<div class="card theme-pressbox">{masthead_html("football")}
+    body = f"""<div class="card theme-pressbox">{mast(pub)}
       <header class="top"><h1>NFL Standings</h1>
-        <div class="meta"><div class="date">{pub:%b} {pub.day}, {pub.year}</div><div class="thr">Through Week {wk}</div></div></header>
-      <div class="sub1"><div class="meter"><i style="width:{played*100:.0f}%"></i></div><span>{played*100:.0f}% of the season played</span>
-        <span>·</span><b>{stage[0]}.</b><span>{stage[1]}</span></div>
+        <div class="meta"><div class="thr">Through Week {wk}</div></div></header>
       <div class="cols">{''.join(f'<div><div class="conf">{c}</div>' + ''.join(div(d) for d in DIVS if d.startswith(c)) + '</div>' for c in ("AFC", "NFC"))}</div>
-      <div class="callouts">{call}</div>
-      <footer><div><span class="k1">1</span>division leader seed<span style="margin:0 7px">·</span><span class="k5">5</span>wild-card seed
-          <span style="margin:0 7px">·</span>shaded: outside the top 7 today<br>
-          <b>±xW</b> wins above (+) or below (−) what points scored and allowed predict · <b>PROJ</b> projected final wins<br>
-          Seeds use record, head-to-head, division and conference record, then point differential (not every NFL tiebreaker).</div>
-        <div style="text-align:right;white-space:nowrap"><b>±xW, PROJ</b> Fine Print models<br>Data: nflverse</div></footer>
+      <div class="odds"><div class="oh"><div class="big">Who wins it all</div>
+        <span>Odds from {N_SIM:,} simulations of the rest of the season and the playoffs</span></div>
+        <div class="ocols">{odds("AFC")}{odds("NFC")}</div></div>
+      <footer><div><span class="sb" style="margin-right:4px">1</span>division winner (seeds 1-4)<span style="margin:0 7px">·</span><span class="sb wc" style="margin-right:4px">5</span>wild card (5-7)
+          <span style="margin:0 7px">·</span><b>PROJ</b> most likely final record<br>
+          <b>Tiebreakers, in order:</b> 1 record · 2 head-to-head among tied teams · 3 division record (same division) · 4 conference record · 5 point differential. Simplified: not every NFL tiebreaker.<br>
+          Playoffs, #1 seed, conference and Super Bowl odds come from the same simulation.</div>
+        <div style="text-align:right;white-space:nowrap"><b>PROJ, odds</b> Fine Print season simulation<br>Data: nflverse</div></footer>
     </div>"""
     shot(body, out, ST_CSS)
-    # caption
+    allr = list(rec.values())
+    top = sorted(TM.items(), key=lambda kv: -kv[1]["sb"])[:3]
     seeds = {c: sorted([R for R in allr if CONF_OF[R["team"]] == c and R["seed"]], key=lambda R: R["seed"]) for c in ("AFC", "NFC")}
     a1, n1 = seeds["AFC"][0], seeds["NFC"][0]
-    bubble = {c: seeds[c][6:8] for c in seeds}
-    hook = (f"{NICK[a1['team']]} ({wl(a1)}) hold the AFC's top seed and the {NICK[n1['team']]} ({wl(n1)}) the NFC's "
-            f"after Week {wk}.")
-    biggest = max(allr, key=lambda R: abs(R["luck"]))
-    fine = (f"The fine print: the {NICK[biggest['team']]} are {wl(biggest)}, but their points say "
-            f"{biggest['xw']:.0f}-{biggest['gp'] - round(biggest['xw'])}.")
-    tags = f"#FinePrintSports #NFL #{TAG.get(a1['team'], NICK[a1['team']])} #{TAG.get(n1['team'], NICK[n1['team']])}"
-    text = "\n\n".join([f"NFL standings through Week {wk}", hook, fine, tags])
-    if len(text) > 280:
-        text = "\n\n".join([f"NFL standings through Week {wk}", hook, tags])
-    alt = (f"The Fine Print NFL standings through Week {wk}, all eight divisions with record, win percentage, division record, "
-           f"points for and against, differential, streak, wins above or below expectation, and projected final wins. "
-           f"AFC top seed: {NICK[a1['team']]} {wl(a1)}. NFC top seed: {NICK[n1['team']]} {wl(n1)}. "
-           f"7th seeds: {NICK[bubble['AFC'][0]['team']]} and {NICK[bubble['NFC'][0]['team']]}.")
-    facts = {"week": wk, "afc_1": a1["team"], "nfc_1": n1["team"],
-             "seeds": {c: [(R["team"], wl(R)) for R in seeds[c][:8]] for c in seeds},
-             "biggest_gap": [biggest["team"], wl(biggest), round(biggest["xw"], 1)]}
+    plain = "Super Bowl odds: " + ", ".join(f"{NICK[t]} {v['sb'] * 100:.0f}%" for t, v in top) + "."
+    facts = {"week": wk, "top_super_bowl_odds": [(NICK[t], round(v["sb"] * 100, 1)) for t, v in top],
+             "afc_1": [NICK[a1["team"]], wl(a1)], "nfc_1": [NICK[n1["team"]], wl(n1)], "sims": N_SIM}
+    tags = f"#FinePrintSports #NFL #{TAG.get(top[0][0], NICK[top[0][0]])} #{TAG.get(top[1][0], NICK[top[1][0]])}"
+    text = "\n\n".join([f"NFL standings through Week {wk}", hook(plain, facts, "NFL standings with Super Bowl odds", 170), tags])
+    alt = (f"The Fine Print NFL standings through Week {wk}: all eight divisions with record, win percentage, division record, "
+           f"points for and against, differential, streak, most likely final record and playoff odds, plus a Super Bowl odds table "
+           f"for each conference from {N_SIM:,} simulations. Top Super Bowl odds: "
+           + ", ".join(f"{NICK[t]} {v['sb'] * 100:.0f} percent" for t, v in top) + ".")
     return {"text": text, "alt": alt[:1000], "facts": facts}
 
 
 # ---------------------------------------------------------------- schedule (Wednesday)
-SC_CSS = """
-.stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);margin:12px 0 4px}
-.stats>div{display:flex;gap:12px;align-items:center;padding:10px 14px}
-.stats>div+div{border-left:1px solid #1A161240}
-.stats .n{font:700 42px Lora;color:var(--gold);line-height:1}
-.stats .t{font:500 14px Inter;color:#3B342C;line-height:1.3} .stats .t b{color:var(--ink)}
-.rows{flex:1;display:flex;flex-direction:column;max-height:1040px}
-.rows .g{flex:1 1 0;max-height:84px}
-.day{font:800 12.5px Inter;letter-spacing:.16em;color:var(--gold);margin:12px 0 0;padding-bottom:4px;border-bottom:2px solid var(--ink)}
-.g{display:grid;grid-template-columns:62px 1fr 170px 230px;align-items:center;gap:12px;padding:5px 2px;border-bottom:1px solid #1A16121F}
-.g.gotw{border:2px solid var(--ink);border-left:6px solid var(--gold);padding:8px 8px;margin:4px 0;background:linear-gradient(90deg,#B4361B0D,transparent 70%)}
-.tm{font:500 13px Inter;color:#3B342C} .tm b.tn{font-size:21px}
-.g.gotw .tm b.tn{font-size:25px;font-style:italic}
-.tm .at{font:italic 400 18px Lora;color:#6E655A;margin:0 8px}
-.time{font:700 17px Lora;color:var(--ink)} .time small{font:600 10px Inter;color:#6E655A;margin-left:2px}
-.wp{display:flex;flex-direction:column;gap:3px}
-.wp .bar{display:flex;height:9px;gap:2px} .wp .bar i{display:block;height:100%}
-.wp .nums{display:flex;justify-content:space-between;font:800 12px Inter}
-.ln{font:600 13.5px Inter;color:#3B342C;text-align:right;line-height:1.3;white-space:nowrap} .ln b{color:var(--ink)}
-.tag{display:inline-block;font:800 10.5px Inter;letter-spacing:.14em;color:#fff;background:var(--gold);padding:3px 8px;margin-bottom:3px}
-.note{font:italic 400 13.5px Lora;color:#3B342C;margin-top:2px}
-"""
+def donut(pa, ca, ch, size=46):
+    """Split ring: away share first (clockwise from the top), home share second."""
+    rr = size / 2 - 6; c = 2 * math.pi * rr; a = c * (1 - pa)
+    return (f'<svg width="{size}" height="{size}" viewBox="0 0 {size} {size}" style="transform:rotate(-90deg)">'
+            f'<circle cx="{size / 2}" cy="{size / 2}" r="{rr}" fill="none" stroke="{ch}" stroke-width="9"/>'
+            f'<circle cx="{size / 2}" cy="{size / 2}" r="{rr}" fill="none" stroke="{ca}" stroke-width="9" stroke-dasharray="{a:.1f} {c:.1f}"/>'
+            f'<circle cx="{size / 2}" cy="{size / 2}" r="{rr + 5}" fill="none" stroke="#F4EFE6" stroke-width="2" stroke-dasharray="1.5 {c + 30:.1f}"/></svg>')
+
+
+def team_flags(tm, sw, now):
+    """Plain-text flags for one team from the simulation. Thresholds on simulated odds, never called a clinch (it is not a proof)."""
+    nk = NICK[tm]; out = []
+    po_w, po_l = sw["playoffs"]; dv_w, dv_l = sw["division"]; s1_w, s1_l = sw["seed1"]
+    if po_w >= .99 and now["playoffs"] < .95: out.append((0, f"{nk}: a win makes the playoffs a near-lock (99%+)"))
+    if po_l <= .01 and now["playoffs"] > .05: out.append((0, f"{nk}: a loss all but ends playoff hopes (under 1%)"))
+    if dv_w >= .99 and now["division"] < .9: out.append((1, f"{nk}: a win all but clinches the division (99%+)"))
+    if s1_w >= .99 and now["seed1"] < .9: out.append((1, f"{nk}: a win all but clinches the #1 seed (99%+)"))
+    return out
+
+
+def flags_for(gm, rec):
+    """The most important thing riding on this game, from the simulation."""
+    out = []
+    for tm, sw in gm["swing"].items():
+        out += team_flags(tm, sw, SIM_NOW[tm])
+    if not out:
+        best = max(gm["swing"].items(), key=lambda kv: abs(kv[1]["playoffs"][0] - kv[1]["playoffs"][1]))
+        d = abs(best[1]["playoffs"][0] - best[1]["playoffs"][1]) * 100
+        if d >= 15:
+            out.append((2, f"Playoff line: {NICK[best[0]]} playoff odds swing {d:.0f} points"))
+        else:
+            bd = max(gm["swing"].items(), key=lambda kv: abs(kv[1]["division"][0] - kv[1]["division"][1]))
+            d = abs(bd[1]["division"][0] - bd[1]["division"][1]) * 100
+            if d >= 15: out.append((3, f"Division race: {NICK[bd[0]]} title odds swing {d:.0f} points"))
+    out.sort()
+    return out[0][1] if out else ""
+
+
+SIM_NOW = None
+
+
+def leverage(gm):
+    return sum(abs(v["playoffs"][0] - v["playoffs"][1]) + abs(v["division"][0] - v["division"][1]) +
+               abs(v["seed1"][0] - v["seed1"][1]) + abs(v["sb"][0] - v["sb"][1]) for v in gm["swing"].values()) * 100
 
 
 def schedule(games_csv, date, out):
+    global SIM_NOW
     g = load(games_csv)
     d0 = dt.date.fromisoformat(date)
     up = g[~g.done & (pd.to_datetime(g.gameday).dt.date >= d0)]
@@ -368,85 +466,140 @@ def schedule(games_csv, date, out):
     wk = int(up.week.min())
     wkg = g[(g.week == wk)].sort_values(["gameday", "gametime"])
     wkg = wkg[~wkg.done]
-    r, hfa = ratings(g[g.done])
     rec = records(g); seed(rec)
+    R_ = sim_for(games_csv); SIM_NOW = R_["teams"]
+    SG = {x["game_id"]: x for x in R_["games"] if x["week"] == wk}
+    lev = {gid: leverage(x) for gid, x in SG.items()}
+    ranked = sorted(lev, key=lambda k: -lev[k])
+    best_id, hi_ids = ranked[0], set(ranked[1:4])
 
-    def gotw_score(x):
-        A, H = rec[x.away_team], rec[x.home_team]
-        ln = line_for(r, hfa, x.away_team, x.home_team, x.location == "Neutral")
-        stakes = sum(1 for R in (A, H) if R["seed"] and 5 <= R["seed"] <= 9) + (1.5 if DIV_OF[x.home_team] == DIV_OF[x.away_team] else 0)
-        return (r[x.away_team] + r[x.home_team]) / 2 + (A["pct"] + H["pct"]) * 5 - abs(ln) * .6 + stakes
-
-    best = max(wkg.itertuples(), key=gotw_score)
-
-    def tm(t):
+    def side(t):
         R = rec[t]
-        return f'{nm(t)} <span>{wl(R)}{" · " + ordn(R["seed"]) + " " + CONF_OF[t] if R["seed"] and R["seed"] <= 7 else ""}</span>'
+        return f'<span class="t">{badge(R)}{nm(t)} <span class="rc">({wl(R)})</span></span>'
 
-    rows, cur, lines = [], None, {}
+    rows, cur = [], None
     for x in wkg.itertuples():
         day = dt.date.fromisoformat(x.gameday)
         if day != cur:
             cur = day
             rows.append('<div class="day">' + f"{day:%A}, {day:%b} {day.day}".upper() + "</div>")
+        gm = SG[x.game_id]
         neutral = x.location == "Neutral"
-        ln = line_for(r, hfa, x.away_team, x.home_team, neutral)
-        p = phi(ln / SD)
-        lines[x.game_id] = (ln, p)
+        p = gm["p_home"]
         hh, mm = map(int, str(x.gametime).split(":"))
         t12 = f"{(hh - 1) % 12 + 1}:{mm:02d}"
-        fav, by = (x.home_team, ln) if ln >= 0 else (x.away_team, -ln)
-        our = "pick'em" if by < .5 else f"{NICK[fav]} by {round(by * 2) / 2:g}"
-        mk = ""
+        fav = gm["fav"]; by = abs(gm["margin_med"])
+        modeled = "pick'em" if by < .5 else f"{NICK[fav]} by {round(by * 2) / 2:g}"
+        mk = "–"
         if pd.notna(x.spread_line):
             s = float(x.spread_line)
-            mk = "Market: pick'em" if s == 0 else f"Market: {NICK[x.home_team if s > 0 else x.away_team]} by {abs(s):g}"
+            mk = "pick'em" if s == 0 else f"{NICK[x.home_team if s > 0 else x.away_team]} by {abs(s):g}"
+        w_, l_ = gm["score"]
+        wn, ln_ = fav, (gm["away"] if fav == gm["home"] else gm["home"])
         ca, ch = ink(x.away_team), ink(x.home_team)
-        is_best = x.game_id == best.game_id
-        rows.append(f'<div class="g{" gotw" if is_best else ""}"><div class="time">{t12}<small>{"PM" if hh >= 12 else "AM"}</small></div>'
-                    f'<div class="tm">{"<span class=tag>GAME OF THE WEEK</span><br>" if is_best else ""}{tm(x.away_team)}'
-                    f'<span class="at">{"vs" if neutral else "at"}</span>{tm(x.home_team)}</div>'
-                    f'<div class="wp"><div class="bar"><i style="flex:{1 - p:.3f};background:{ca}"></i><i style="flex:{p:.3f};background:{ch}"></i></div>'
-                    f'<div class="nums"><span style="color:{ca}">{(1 - p) * 100:.0f}%</span><span style="color:{ch}">{p * 100:.0f}%</span></div></div>'
-                    f'<div class="ln"><b>Ours:</b> {our}<br>{mk}</div></div>')
+        gid = x.game_id
+        tag = ('<span class="tag">GAME OF THE WEEK</span>' if gid == best_id else '<span class="tag lv">HIGH LEVERAGE</span>' if gid in hi_ids else "")
+        flag = flags_for(gm, rec)
+        cls = " gotw" if gid == best_id else " hi" if gid in hi_ids else ""
+        rows.append(
+            f'<div class="g{cls}"><div class="time">{t12}<small>{"PM" if hh >= 12 else "AM"}</small></div>'
+            f'<div class="mu">{tag}<div>{side(x.away_team)}<span class="at">{"vs" if neutral else "at"}</span>{side(x.home_team)}</div>'
+            f'{f"<div class=flag>{html.escape(flag)}</div>" if flag else ""}</div>'
+            f'<div class="pr"><span style="color:{ca}">{(1 - p) * 100:.0f}%</span>{donut(p, ca, ch)}<span style="color:{ch}">{p * 100:.0f}%</span></div>'
+            f'<div class="pk"><b>{modeled}</b></div><div class="pk">{mk}</div>'
+            f'<div class="pk sc">{NICK[wn]} {w_}, {NICK[ln_]} {l_}</div></div>')
     n = len(wkg)
     divg = sum(DIV_OF[x.home_team] == DIV_OF[x.away_team] for x in wkg.itertuples())
-    close = sum(1 for v in lines.values() if abs(v[0]) < 3)
-    bubble = sum(1 for x in wkg.itertuples() if any(rec[t]["seed"] and 5 <= rec[t]["seed"] <= 9 for t in (x.away_team, x.home_team)))
+    close = sum(1 for x in SG.values() if abs(x["margin_med"]) < 3)
+    bubble = sum(1 for x in wkg.itertuples() if any(.1 < SIM_NOW[t]["playoffs"] < .9 for t in (x.away_team, x.home_team)))
     first = wkg.iloc[0]
     stats = (f'<div class="stats"><div><div class="n">{n}</div><div class="t"><b>Games in Week {wk}</b>, kicking off '
              f'{dt.date.fromisoformat(first.gameday):%A}.</div></div>'
-             f'<div><div class="n">{close}</div><div class="t"><b>Games inside a field goal</b> by our line.</div></div>'
-             f'<div><div class="n">{divg}</div><div class="t"><b>Division games</b>, {bubble} with a team on the playoff line (seeds 5-9).</div></div></div>')
-    dense = n > 14
+             f'<div><div class="n">{close}</div><div class="t"><b>Games inside a field goal</b> by our model.</div></div>'
+             f'<div><div class="n">{bubble}</div><div class="t"><b>Games with a team on the playoff line</b> (odds between 10% and 90%).</div></div></div>')
+    G = SG[best_id]
+    gday = dt.date.fromisoformat(g[g.game_id == best_id].gameday.iloc[0])
+    gt = str(g[g.game_id == best_id].gametime.iloc[0]).split(":")
+    gt12 = f"{(int(gt[0]) - 1) % 12 + 1}:{gt[1]}"
+    callout = (f'<div class="callout"><div class="k">GAME OF THE WEEK</div><div class="v">{NICK[G["away"]]} at {NICK[G["home"]]}</div>'
+               f'<div class="s">{gday:%A} {gt12} PM ET · highest-leverage game on the board</div></div>')
     pub = d0
-    body = f"""<div class="card theme-pressbox{' dense' if dense else ''}">{masthead_html("football")}
-      <header class="top"><div><div class="kicker" style="font:800 13px Inter;letter-spacing:.22em;color:var(--gold)">THE WEEK AHEAD</div>
-        <h1>NFL Week {wk}</h1></div>
-        <div class="meta"><div class="date">{pub:%b} {pub.day}, {pub.year}</div><div class="thr">Records through Week {wk - 1}</div></div></header>
+    body = f"""<div class="card theme-pressbox">{mast(pub)}
+      <header class="top"><h1>NFL Week {wk}</h1>{callout}</header>
       {stats}
+      <div class="hdr"><div>ET</div><div>MATCHUP</div><div>WIN CHANCE</div><div>MODELED</div><div>MARKET</div><div>LIKELY SCORE</div></div>
       <div class="rows">{''.join(rows)}</div>
-      <footer><div><b>Win prob, our line</b> Fine Print ratings: season point margins adjusted for opponent and home field.
-          Seeds are today's (1-4 division leaders, 5-7 wild cards). All times ET.</div>
+      <footer><div><b>Modeled</b> median margin from our {N_SIM:,}-game simulation of each matchup · <b>Likely score</b> the most common final score in those simulations ·
+          <b>Market</b> point spread from the nflverse schedule file · <b>High leverage</b> = biggest swing in both teams' playoff, division and title odds.<br>
+          Badge = conference seed today (1-4 division leaders, 5-7 wild cards). Flags come from simulated odds, not a proof. All times ET.</div>
         <div style="text-align:right;white-space:nowrap">Data: nflverse</div></footer>
     </div>"""
-    extra = SC_CSS + (".g{padding:3px 2px}.tm b.tn{font-size:19px}.g.gotw .tm b.tn{font-size:22px}.day{margin-top:8px}" if dense else "")
-    shot(body, out, extra)
-    A, H = best.away_team, best.home_team
-    ln, p = lines[best.game_id]
-    fav = H if ln >= 0 else A
-    bday = dt.date.fromisoformat(best.gameday)
-    hook = (f"Game of the Week: {NICK[A]} ({wl(rec[A])}) at {NICK[H]} ({wl(rec[H])}), {bday:%A}. "
-            f"Our model makes the {NICK[fav]} {max(p, 1 - p) * 100:.0f}% favorites.")
-    extra_line = f"{close} of {n} games are inside a field goal by our line."
+    shot(body, out, SC_CSS)
+    stakes_png = pathlib.Path(out).with_name(pathlib.Path(out).stem + "_stakes.png")
+    stakes(wk, SG, rec, SIM_NOW, stakes_png, pub)
+    A, H = G["away"], G["home"]
+    plain = (f"Game of the week: {NICK[A]} ({wl(rec[A])}) at {NICK[H]} ({wl(rec[H])}), {gday:%A}, "
+             f"the highest-leverage game on the board.")
+    top3 = [SG[k] for k in ranked[:3]]
+    facts = {"week": wk, "games": n, "game_of_the_week": [NICK[A], NICK[H], round(lev[best_id])],
+             "other_high_leverage": [[NICK[x["away"]], NICK[x["home"]]] for x in top3[1:]],
+             "games_inside_field_goal": close, "sims": N_SIM}
     tags = f"#FinePrintSports #NFL #{TAG.get(A, NICK[A])} #{TAG.get(H, NICK[H])}"
-    text = "\n\n".join([f"NFL Week {wk}: every game, every line", hook, extra_line, tags])
-    if len(text) > 280:
-        text = "\n\n".join([f"NFL Week {wk}: every game, every line", hook, tags])
-    alt = (f"The Fine Print NFL Week {wk} schedule: all {n} games with kickoff time (ET), records, playoff seeds, "
-           f"Fine Print win probability and line, and the market line. Game of the Week: {NICK[A]} at {NICK[H]}, {bday:%A}.")
-    facts = {"week": wk, "games": n, "gotw": [A, H, round(p, 3)], "close": close, "division_games": divg}
-    return {"text": text, "alt": alt[:1000], "facts": facts}
+    text = "\n\n".join([f"NFL Week {wk}: modeled picks, likely scores and playoff stakes", hook(plain, facts, "NFL weekly preview", 170), tags])
+    alt = (f"The Fine Print NFL Week {wk} preview: all {n} games with kickoff time (ET), records and seeds, win chance, "
+           f"our modeled margin, the market spread and the most likely final score from {N_SIM:,} simulations. "
+           f"Game of the week: {NICK[A]} at {NICK[H]}, {gday:%A}.")
+    alt2 = (f"The Fine Print Week {wk} playoff stakes: teams whose playoff odds move most with this week's result, "
+            f"showing odds today, if they win and if they lose, plus near-lock and long-shot scenarios from the simulation.")
+    return {"text": text, "alt": alt[:1000], "png2": stakes_png.name, "alt2": alt2[:1000], "facts": facts}
+
+
+def stakes(wk, SG, rec, TMS, out, pub):
+    flags = []
+    for gm in SG.values():
+        for tm, sw in gm["swing"].items():
+            for pr_, txt in team_flags(tm, sw, TMS[tm]):
+                nk = NICK[tm]
+                flags.append((pr_, txt.replace(nk + ":", f'<b class="tn" style="color:{ink(tm)}">{nk}</b>:', 1)))
+    flags.sort(key=lambda f: f[0])
+    cl = "".join(f"<div>{f[1]}</div>" for f in flags) or \
+        '<div class="none">No game this week moves a team to a near-lock or a long shot in our simulations.</div>'
+    def build(metric, now_key, n):
+        items = []
+        for gm in SG.values():
+            for tm, sw in gm["swing"].items():
+                w, l = sw[metric]
+                opp = gm["away"] if tm == gm["home"] else gm["home"]
+                items.append((abs(w - l), tm, opp, tm == gm["home"], w, l))
+        items.sort(reverse=True)
+        return items[:n]
+
+    def r(it, now_key):
+        _, tm, opp, home, w, l = it
+        now = TMS[tm][now_key]
+        sx = lambda v: v * 100
+        return (f'<div class="sr"><div class="who"><b class="tn" style="color:{ink(tm)}">{NICK[tm]}</b> <span style="font:700 13px Inter">({wl(rec[tm])})</span>'
+                f'<small>{"vs" if home else "at"} {NICK[opp]}</small></div>'
+                f'<div class="db"><div class="ln" style="left:{sx(min(w, l)):.1f}%;width:{sx(abs(w - l)):.1f}%"></div>'
+                f'<div class="tk" style="left:{sx(now):.1f}%"></div><i class="lo" style="left:{sx(l):.1f}%"></i><i class="hi" style="left:{sx(w):.1f}%"></i></div>'
+                f'<div class="sv">{abs(w - l) * 100:.0f} pts</div></div>')
+
+    def block(metric, now_key, n):
+        its = build(metric, now_key, n); half = (len(its) + 1) // 2
+        return (f'<div class="sw"><div>{"".join(r(i, now_key) for i in its[:half])}</div>'
+                f'<div>{"".join(r(i, now_key) for i in its[half:])}</div></div>')
+    body = f"""<div class="card theme-pressbox">{mast(pub)}
+      <header class="top"><h1>Week {wk} Playoff Stakes</h1><div class="meta"><div class="thr">Playoff odds swing, win vs loss</div></div></header>
+      <div class="sec">NEAR-LOCKS AND LONG SHOTS</div><div class="cl">{cl}</div>
+      <div class="sec">BIGGEST PLAYOFF-ODDS SWINGS THIS WEEK</div>
+      <div class="lg">Each line runs from the team's playoff odds <i style="background:#B4361B"></i>if it loses to <i style="background:#1E7A4C"></i>if it wins; the black tick is today. Scale 0% to 100%.</div>
+      {block("playoffs", "playoffs", 20)}
+      <div class="sec">DIVISION TITLE SWINGS</div>
+      {block("division", "division", 12)}
+      <footer><div>Odds from {N_SIM:,} simulations of the rest of the season. Near-lock means 99%+ of simulations, long shot under 1%: a strong signal, not a mathematical clinch.</div>
+        <div style="text-align:right;white-space:nowrap">Fine Print season simulation<br>Data: nflverse</div></footer>
+    </div>"""
+    shot(body, out, ST2_CSS)
 
 
 if __name__ == "__main__":
@@ -455,7 +608,9 @@ if __name__ == "__main__":
     ap.add_argument("--date", required=True, help="publish date, ET (YYYY-MM-DD)")
     ap.add_argument("--games", default=str(ROOT / "raw/games.csv"))
     ap.add_argument("--out")
+    ap.add_argument("--sims", type=int, default=10000)
     a = ap.parse_args()
+    N_SIM = a.sims
     out = pathlib.Path(a.out or REPO / f"graphics/nfl/weekly/nfl_{a.kind}_{a.date}.png").resolve()
     if a.kind == "standings":   # wait for the whole slate (Monday night) before building
         g = load(a.games)

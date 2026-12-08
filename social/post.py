@@ -187,13 +187,11 @@ def bsky_facets(text):
 def bsky_post(png, text, alt, live, extra=None):
     handle, pw = os.environ.get("BSKY_HANDLE"), os.environ.get("BSKY_APP_PASSWORD")
     if not (handle and pw):
-        log("[Bluesky] skipped: missing BSKY_HANDLE / BSKY_APP_PASSWORD")
-        return None
+        raise RuntimeError("Bluesky secrets missing: set BSKY_HANDLE and BSKY_APP_PASSWORD in the repo's Actions secrets")
     s = requests.post(f"{BSKY}/com.atproto.server.createSession",
                       json={"identifier": handle, "password": pw}, timeout=30)
     if not s.ok:
-        log(f"[Bluesky] sign-in failed {s.status_code}: {s.text[:300]}")
-        return None
+        raise RuntimeError(f"Bluesky sign-in failed {s.status_code}: {s.text[:300]}. Check BSKY_HANDLE / BSKY_APP_PASSWORD")
     s = s.json()
     h = {"Authorization": f"Bearer {s['accessJwt']}"}
     data, w, hgt = bsky_image(png)

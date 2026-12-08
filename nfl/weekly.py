@@ -341,6 +341,8 @@ SC_CSS = """
 .stats>div+div{border-left:1px solid #1A161240}
 .stats .n{font:700 42px Lora;color:var(--gold);line-height:1}
 .stats .t{font:500 14px Inter;color:#3B342C;line-height:1.3} .stats .t b{color:var(--ink)}
+.rows{flex:1;display:flex;flex-direction:column;max-height:1040px}
+.rows .g{flex:1 1 0;max-height:84px}
 .day{font:800 12.5px Inter;letter-spacing:.16em;color:var(--gold);margin:12px 0 0;padding-bottom:4px;border-bottom:2px solid var(--ink)}
 .g{display:grid;grid-template-columns:62px 1fr 170px 230px;align-items:center;gap:12px;padding:5px 2px;border-bottom:1px solid #1A16121F}
 .g.gotw{border:2px solid var(--ink);border-left:6px solid var(--gold);padding:8px 8px;margin:4px 0;background:linear-gradient(90deg,#B4361B0D,transparent 70%)}
@@ -423,7 +425,7 @@ def schedule(games_csv, date, out):
         <h1>NFL Week {wk}</h1></div>
         <div class="meta"><div class="date">{pub:%b} {pub.day}, {pub.year}</div><div class="thr">Records through Week {wk - 1}</div></div></header>
       {stats}
-      {''.join(rows)}
+      <div class="rows">{''.join(rows)}</div>
       <footer><div><b>Win prob, our line</b> Fine Print ratings: season point margins adjusted for opponent and home field.
           Seeds are today's (1-4 division leaders, 5-7 wild cards). All times ET.</div>
         <div style="text-align:right;white-space:nowrap">Data: nflverse</div></footer>

@@ -173,15 +173,15 @@ def card(g):
 def trow(g):
     """Compact two-line row for big slates: time, both teams, modeled winner, then league rank + last-10 arrow for each metric."""
     a, h, tm, tv, hp, i, w, n, s = g
-    ca, ch = build.team_ink(a), build.team_ink(h)   # separate lines, so no lightening needed
+    ca, ch = inks(a, h)
     wn, wp = (h, hp) if hp >= 100 - hp else (a, 100 - hp)
     wc = dict(zip((a, h), (ca, ch)))[wn]
     def cells(t, c):
         out = ""
         for k, label, fmt, low in METRICS:
-            r = rank(k, t, low); cls, arrow = trend(k, t, low)
-            suf = "th" if 10 <= r % 100 <= 20 else {1: "st", 2: "nd", 3: "rd"}.get(r % 10, "th")
-            out += f'<span class="tc"><b>{r}{suf}</b><span class="tr {cls}">{arrow}</span></span>'
+            cls, arrow = trend(k, t, low)
+            out += (f'<span class="tc"><b style="color:{c}">{fmt.format(_ST[t][k][0])}</b>'
+                    f'<span class="tr {cls}">{arrow}<i>{fmt.format(_ST[t][k][1])}</i></span></span>')
         return out
     g_on = f"{a}@{h}" in GOTN
     return f"""<div class="trow"><div class="tt"><b>{tm}</b><em>ET</em><span class="tv">{tv}</span></div>
@@ -192,7 +192,7 @@ def trow(g):
 
 def thead():
     return ('<div class="trow thead"><div class="tt"></div><div class="tms"></div><div class="twin"></div><div class="tcs"><div class="tl2">'
-            + "".join(f'<span class="tc"><b>{lbl}</b></span>' for lbl in ("GF/GP", "GA/GP", "SHOTS/GP", "PP%", "PK%", "xG 5v5"))
+            + "".join(f'<span class="tc"><b>{lbl}</b></span>' for lbl in ("GF/GAME", "GA/GAME", "SHOTS/GAME", "PP%", "PK%", "xG SHARE"))
             + '</div></div></div>')
 
 
@@ -317,18 +317,28 @@ h1 em{color:var(--red);font-style:normal}
 .tms{display:flex;flex-direction:column;gap:2px}.tl{display:flex;align-items:baseline;gap:7px;white-space:nowrap}.tl b{font-size:16px;font-weight:800}.tl i{font-style:normal;font-size:11px;font-weight:600;color:var(--mute)}
 .twin{display:flex;flex-direction:column}.twin .k{font-size:9px;letter-spacing:.14em;font-weight:700;color:var(--mute)}.twin b{font-size:16px;font-weight:800;white-space:nowrap}
 .tl2{display:grid;grid-template-columns:repeat(6,1fr);line-height:1.5}.tcs{display:flex;flex-direction:column;gap:2px}
-.tc{display:flex;align-items:baseline;justify-content:center;gap:5px;font-size:14px;font-weight:700}.tc b{font-weight:700}
+.tc{display:flex;align-items:baseline;justify-content:center;gap:4px;font-size:14px;font-weight:700}.tc b{font-weight:800;font-size:15px}
+.tc .tr{font-size:11px;font-weight:700;white-space:nowrap}.tc .tr i{font-style:normal;margin-left:1px}
 .gotn-big{margin-top:6px}
-footer{display:flex;justify-content:space-between;gap:24px;border-top:1px solid var(--ink);padding-top:8px;margin-top:8px;font-size:11px;color:var(--mute);line-height:1.5}
+footer{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;border-top:1px solid var(--ink);padding-top:8px;margin-top:8px;font-size:11px;color:var(--mute);line-height:1.5}
 footer b{color:var(--ink)}
 """
 
 
+def n_full(n):
+    """How many games get the full stats card: all of a small slate, fewer as it grows (the rest become rows)."""
+    if n <= 4: return n
+    return max(1, int((1215 - 16 - 62 * n) / 233))
+
+
 def tbody():
-    if len(GAMES) < 10:
+    n = len(GAMES)
+    if n <= 4:
         return f'<div class="grid">{"".join(card(g) for g in GAMES)}</div>'
-    big = [g for g in GAMES if f"{g[0]}@{g[1]}" in GOTN]
-    rest = [g for g in GAMES if g not in big]
+    k = n_full(n)
+    pts = lambda g: teams[g[0]]["pts"] + teams[g[1]]["pts"]
+    pick = sorted(GAMES, key=lambda g: (f"{g[0]}@{g[1]}" not in GOTN, -pts(g)))[:k]   # Game of the Night first, then the strongest matchups
+    big = [g for g in GAMES if g in pick]; rest = [g for g in GAMES if g not in pick]
     return (f'<div class="gotn-big">{"".join(card(g) for g in big)}</div><div class="trows">{thead()}{"".join(trow(g) for g in rest)}</div>')
 
 
@@ -346,8 +356,8 @@ def render(out):
     {tbody()}
     <footer>
       <div><b>Standings impact</b> comes from every regulation and OT result of tonight's games run through the standings (NHL tiebreaks).
-        </div>
-      <div style="text-align:right;white-space:nowrap"><b>▲▼</b> last 10 better or worse than year to date · <b>Rank</b> of 32 by YTD · <b>Win chance</b> our model: 5v5 FP-xG share, 60% season / 40% last 10, plus home ice · <b>TV</b> US national<br>Standings: NHL via Hockey-Reference</div>
+        <b>▲▼</b> last 10 better or worse than year to date. <b>Win chance</b> is our model: 5v5 FP-xG share (60% season, 40% last 10) plus home ice.</div>
+      <div style="text-align:right;white-space:nowrap"><b>TV</b> US national<br>Standings: NHL via Hockey-Reference</div>
     </footer></div></body></html>"""
     h = out.with_suffix(".html"); h.write_text(page)
     subprocess.run(["google-chrome", "--headless=new", "--no-sandbox", "--disable-gpu", "--hide-scrollbars",

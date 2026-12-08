@@ -258,6 +258,7 @@ def main():
     done = json.load(open(mark)) if mark.exists() else {}
     cap = json.load(open(cap_path))[a.kind]
     text, alt = no_mentions(cap["text"]), cap["alt"]
+    text_bsky = no_mentions(cap["text_bsky"]) if cap.get("text_bsky") else None
     if len(text) + text.count("⬇") > 280:  # X counts most emoji as 2
         sys.exit(f"caption is {len(text)} chars; X allows 280")
     # each platform on its own: one failing never blocks the other, and a platform already

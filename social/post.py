@@ -33,6 +33,16 @@ def log(*a):
     print(*a, flush=True)
 
 
+def no_mentions(text):
+    """Eric's rule, no exceptions: hashtags only, never @-mention anyone (X bans automated mentions)."""
+    import re
+    clean = re.sub(r"(?<![\w@])@\w[\w.]*", "", text)
+    clean = re.sub(r"[ \t]{2,}", " ", re.sub(r"[ \t]+\n", "\n", clean)).strip()
+    if clean != text.strip():
+        log("[guard] removed @mention(s) from the post text")
+    return clean
+
+
 # ---------- X ----------
 def x_token():
     """Trade the stored refresh token for an access token. X rotates refresh tokens on every use,
@@ -189,14 +199,39 @@ def bsky_post(png, text, alt, live):
 
 
 # ---------- main ----------
+WEEKLY = ("nba-standings", "nba-tonight", "nfl-standings", "nfl-schedule")
+
+
+def post_graphic(a, live):
+    """NBA daily and NFL weekly graphics. Caption + alt + png name live in a JSON beside the graphic:
+    nba: graphics/nba/captions/<date>.json[kind]  (nba/caption.py; png path is relative to graphics/nba/)
+    nfl: graphics/nfl/weekly/nfl_<standings|schedule>_<date>.json (nfl/weekly.py)
+    Marker graphics/posted/<date>-<kind>.json blocks a second post on each platform."""
+    if a.kind.startswith("nba"):
+        cf = ROOT / f"graphics/nba/captions/{a.date}.json"
+        cap = json.load(open(cf)).get(a.kind) if cf.exists() else None
+        png = ROOT / "graphics/nba" / cap["png"] if cap else None
+    else:
+        cf = ROOT / f"graphics/nfl/weekly/nfl_{a.kind.split('-')[1]}_{a.date}.json"
+        cap = json.load(open(cf)) if cf.exists() else None
+        png = cf.parent / cap["png"] if cap else None
+    log(f"== {a.kind} {a.date} mode={a.mode}")
+    if not cap or not png.exists():
+        log("no graphic/caption built for this date (no games, or not built yet): nothing to post"); return
+    failed = post_one(png, cap["text"], cap["alt"], ROOT / f"graphics/posted/{a.date}-{a.kind}.json", live)
+    if failed:
+        sys.exit(f"failed: {', '.join(failed)}")
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--kind", choices=["standings", "tonight", "nfl", "nba", "nhl-game"], required=True)
+    ap.add_argument("--kind", choices=["standings", "tonight", "nfl", "nba", "nhl-game", *WEEKLY], required=True)
     ap.add_argument("--game", default="")
     ap.add_argument("--date", required=True)
     ap.add_argument("--mode", choices=["dry", "live"], default="dry")
     a = ap.parse_args()
     live = a.mode == "live"
+    if a.kind in WEEKLY:
+        return post_graphic(a, live)
     if a.kind in ("nfl", "nba"):
         return post_nfl(a, live, a.kind)
     if a.kind == "nhl-game":
@@ -213,7 +248,7 @@ def main():
         sys.exit(f"missing caption for {a.kind} in {cap_path.relative_to(ROOT)}: run captions.py")
     done = json.load(open(mark)) if mark.exists() else {}
     cap = json.load(open(cap_path))[a.kind]
-    text, alt = cap["text"], cap["alt"]
+    text, alt = no_mentions(cap["text"]), cap["alt"]
     if len(text) + text.count("⬇") > 280:  # X counts most emoji as 2
         sys.exit(f"caption is {len(text)} chars; X allows 280")
     # each platform on its own: one failing never blocks the other, and a platform already
@@ -250,6 +285,7 @@ def main():
 def post_one(png, text, alt, mark, live, text_bsky=None):
     """Post one graphic to each platform, skipping any platform already recorded in `mark`. Returns failed platforms."""
     done = json.load(open(mark)) if mark.exists() else {}
+    text = no_mentions(text); text_bsky = no_mentions(text_bsky) if text_bsky else None
     if len(text) + text.count("⬇") > 280:  # X counts most emoji as 2
         sys.exit(f"caption is {len(text)} chars; X allows 280")
     failed, new = [], False

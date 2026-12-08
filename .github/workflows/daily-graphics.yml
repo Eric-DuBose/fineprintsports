@@ -1,5 +1,5 @@
 # Posts the NFL weekly graphics to X and Bluesky (NBA daily is nba-post.yml, NHL is post.yml).
-#   NFL standings   Tuesday 10:00 AM ET (catch-up 12:00): built here from nflverse once Monday night is final
+#   NFL standings   Tuesday 12:00 PM ET (catch-up 2:00 PM): built here from nflverse once Monday night is final
 #   NFL schedule    Wednesday 10:00 AM ET (catch-up 12:00): the coming week, built here
 # Times are UTC crons for EST (winter); they run an hour early in summer. A catch-up run does nothing if the
 # first run already posted (graphics/posted/<date>-<kind>.json), and nothing posts to X unless the image upload is confirmed.
@@ -9,8 +9,8 @@ name: Post NFL weekly graphics
 
 on:
   schedule:
-    - cron: "0 15 * * 2"
     - cron: "0 17 * * 2"
+    - cron: "0 19 * * 2"
     - cron: "0 15 * * 3"
     - cron: "0 17 * * 3"
   workflow_dispatch:
@@ -54,7 +54,7 @@ jobs:
           if [ -z "$MODE" ] || [ "$MODE" = auto ]; then MODE="${{ vars.POST_MODE || 'dry' }}"; fi
           if [ "${{ github.event_name }}" = workflow_dispatch ]; then KIND="${{ inputs.kind }}"; else
             case "${{ github.event.schedule }}" in
-              "0 15 * * 2"|"0 17 * * 2")   KIND=nfl-standings ;;
+              "0 17 * * 2"|"0 19 * * 2")   KIND=nfl-standings ;;
               "0 15 * * 3"|"0 17 * * 3")   KIND=nfl-schedule ;;
               *) KIND=skip ;;
             esac

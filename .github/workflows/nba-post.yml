@@ -1,6 +1,6 @@
 # Posts the NBA daily graphics to X and Bluesky (NHL stays in post.yml; NFL weekly graphics come later).
-#   NBA standings   daily   7:15 AM ET (catch-up 8:15): the 6:30 AM "NBA daily" run has pushed the graphic
-#   NBA tonight     daily   3:00 PM ET (catch-up 4:00)
+#   NBA standings   daily   11:00 AM ET (catch-up 12:00): the 6:30 AM "NBA daily" run has pushed the graphic
+#   NBA tonight     daily   5:00 PM ET (catch-up 6:00); noon (catch-up 1:00 PM) on early-game days
 # Times are UTC crons for EST (winter); they run an hour early in summer. A catch-up run does nothing if the
 # first run already posted (graphics/posted/<date>-<kind>.json), and nothing posts to X unless the image upload is confirmed.
 # Nothing goes live until the repo variable POST_MODE is "live"; until then every run is a dry run.
@@ -9,10 +9,12 @@ name: Post NBA daily graphics
 
 on:
   schedule:
-    - cron: "15 12 * * *"
-    - cron: "15 13 * * *"
-    - cron: "0 20 * * *"
-    - cron: "0 21 * * *"
+    - cron: "0 16 * * *"    # 11:00 AM ET: standings
+    - cron: "0 17 * * *"    # 12:00 PM ET: standings catch-up
+    - cron: "5 17 * * *"    # 12:05 PM ET: early-game days only (first tip before 5 PM ET): tonight
+    - cron: "5 18 * * *"    # 1:05 PM ET: early-game catch-up
+    - cron: "0 22 * * *"    # 5:00 PM ET: tonight
+    - cron: "0 23 * * *"    # 6:00 PM ET: tonight catch-up
   workflow_dispatch:
     inputs:
       kind:
@@ -54,8 +56,19 @@ jobs:
           if [ -z "$MODE" ] || [ "$MODE" = auto ]; then MODE="${{ vars.POST_MODE || 'dry' }}"; fi
           if [ "${{ github.event_name }}" = workflow_dispatch ]; then KIND="${{ inputs.kind }}"; else
             case "${{ github.event.schedule }}" in
-              "15 12 * * *"|"15 13 * * *") KIND=nba-standings ;;
-              "0 20 * * *"|"0 21 * * *")   KIND=nba-tonight ;;
+              "0 16 * * *"|"0 17 * * *")   KIND=nba-standings ;;
+              "0 22 * * *"|"0 23 * * *")   KIND=nba-tonight ;;
+              "5 17 * * *"|"5 18 * * *")
+                KIND=skip
+                if python - "$D" <<'PY'
+          import csv,sys
+          try: rows=list(csv.DictReader(open(f"nba/data/slate_{sys.argv[1]}.csv")))
+          except OSError: sys.exit(1)
+          def h(t):
+              x=int(t.split(":")[0]); return x+12 if x<11 else x
+          sys.exit(0 if rows and min(h(r["time_et"]) for r in rows)<17 else 1)
+          PY
+                then KIND=nba-tonight; fi ;;
               *) KIND=skip ;;
             esac
           fi

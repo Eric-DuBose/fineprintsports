@@ -1,5 +1,5 @@
 # Posts the daily graphics to X and Bluesky.
-#   Standings: when the morning run pushes a new standings graphic or caption file.
+#   Standings: 10:15 AM ET (catch-up 11:15). The morning run pushes the graphic earlier; the post waits for the clock.
 #   Tonight preview: 4:30 PM ET (or ~10:30 AM ET when captions mark an early slate).
 #   Manual: Actions tab > "Post graphics" > Run workflow (pick kind, date, mode).
 #   NFL release: a push that adds graphics/nfl/release/<game_id>.json ({"date": "YYYY-MM-DD"}) posts that one
@@ -12,8 +12,10 @@ name: Post graphics
 on:
   push:
     branches: [main]
-    paths: ["graphics/standings/**", "graphics/captions/**", "graphics/nfl/release/**"]
+    paths: ["graphics/nfl/release/**"]
   schedule:
+    - cron: "15 15 * * *"   # 10:15 AM ET (EST): standings
+    - cron: "15 16 * * *"   # 11:15 AM ET (EST): standings catch-up (skips if already posted)
     - cron: "30 15 * * *"   # ~10:30 AM ET (EST): early-slate previews only
     - cron: "30 21 * * *"   # ~4:30 PM ET (EST): tonight preview
   workflow_dispatch:
@@ -65,7 +67,7 @@ jobs:
           case "${{ github.event_name }}" in
             workflow_dispatch) KIND="${{ inputs.kind }}" ;;
             push)
-              KIND=standings
+              KIND=skip
               REL=$(git diff --name-only --diff-filter=A HEAD^ HEAD -- graphics/nfl/release/ | head -1)
               if [ -n "$REL" ]; then
                 KIND=nfl; GAME=$(basename "$REL" .json)
@@ -73,6 +75,7 @@ jobs:
               fi ;;
             schedule)
               KIND=tonight
+              case "${{ github.event.schedule }}" in "15 15 * * *"|"15 16 * * *") KIND=standings ;; esac
               if [ "${{ github.event.schedule }}" = "30 15 * * *" ]; then
                 EARLY=$(python -c "import json,sys;d=json.load(open('graphics/captions/$D.json'));print(d.get('tonight',{}).get('early',False))" 2>/dev/null || echo False)
                 [ "$EARLY" = "True" ] || KIND=skip

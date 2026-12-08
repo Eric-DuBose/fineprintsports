@@ -12,7 +12,7 @@ import pandas as pd
 import anthropic
 
 ROOT = pathlib.Path(__file__).resolve().parent
-MODEL = "claude-haiku-5-5"
+MODEL = "claude-opus-5-5"   # NFL gets the top model (Eric, Dec 8); NBA/NHL recaps stay on haiku
 LIMITS = {"kicker": 45, "deck": 230, "verdict": 55, "post": 170, "turning_caption": 330, "phase": 120}
 EXAMPLES = ["2026_13_BUF_NE", "2026_13_HOU_PIT", "2026_13_JAX_CHI"]
 

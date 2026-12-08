@@ -334,8 +334,7 @@ tr.out td{background-color:#1A16120D}
 
 SC_CSS = """
 .top{align-items:center}
-.callout{text-align:right;font:700 62px Lora,serif;line-height:.98;color:var(--ink);letter-spacing:-.01em}
-.callout .gw{background:linear-gradient(90deg,#D61F7A,#6A1FB5);-webkit-background-clip:text;background-clip:text;color:transparent;font-style:italic;padding-right:6px}
+.callout{text-align:right;font:700 62px Lora,serif;line-height:.98;white-space:nowrap;color:var(--ink);letter-spacing:-.01em}
 .hdr,.g{display:grid;grid-template-columns:54px 222px repeat(6,68px) 140px 150px 146px;gap:0;align-items:center}
 .hdr{padding:6px 0;font:800 12px Inter;letter-spacing:.03em;color:#3B342C;border-bottom:1px solid var(--ink);line-height:1.25}
 .hdr div{text-align:center} .hdr div:nth-child(2){text-align:left;padding-left:10px}
@@ -620,9 +619,7 @@ def schedule(games_csv, date, out):
              f'<div><div class="n">{bubble}</div><div class="t"><b>Games with a team on the playoff line</b> (odds between 10% and 90%).</div></div></div>')
     G = SG[best_id]
     gday = dt.date.fromisoformat(g[g.game_id == best_id].gameday.iloc[0])
-    cA, cH = pair_colors(G["away"], G["home"])
-    callout = (f'<div class="callout"><span class="gw">Game of the Week</span><br>'
-               f'<span style="color:{cA}">{NICK[G["away"]]}</span> at <span style="color:{cH}">{NICK[G["home"]]}</span></div>')
+    callout = f'<div class="callout">GOTW: {NICK[G["away"]]} at {NICK[G["home"]]}</div>'
     pub = d0
     body = f"""<div class="card theme-pressbox">{mast(pub)}
       <header class="top"><h1>NFL Week {wk}</h1>{callout}</header>

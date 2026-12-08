@@ -10,6 +10,8 @@ Density adapts to slate size: roomy (<=6 games), standard (7-9), compact (10+).
 import html, subprocess, pathlib, sys
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 import build
+sys.path.insert(0, str(pathlib.Path(__file__).parent / "nhl" / "game"))
+import pregame
 
 ROOT = pathlib.Path(__file__).parent
 DATE_LABEL, DATE_LONG, THROUGH = "MONDAY, DEC 7", "Dec 7, 2026", "Dec 6"
@@ -50,6 +52,15 @@ STATS = [("4", "<strong>Games today</strong>, starting at 1:00 PM."),
          ("1", "<strong>Playoff position could change hands</strong>: 3rd in the Metro.")]
 BUZZ = {"COL@NYI": "Matinee", "CBJ@TBL": "Hot Hand", "NJD@NYR": "Rivals", "WSH@VAN": "Late Shift"}
 _t = lambda g: (lambda h, m: ((h + 12) if h < 11 else h, m))(*map(int, g[2].split(":")))  # "12:30" is noon; 1:00-10:59 are PM
+try:   # our own pregame model: 5v5 xG share (season + last 10) -> win chance; replaces outside odds
+    _T = pregame.table(); _R = pregame.ratings(_T); _LR, _N = pregame.fit(_T)
+    MODEL = {}
+    for _i, g in enumerate(GAMES):
+        a, h = g[0], g[1]; ia, ih = [k for k, v in pregame.ID.items() if v == a][0], [k for k, v in pregame.ID.items() if v == h][0]
+        MODEL[f"{a}@{h}"] = (round(100 * pregame.win_prob(_LR, _R, ih, ia), 1), _R[ia], _R[ih])
+        GAMES[_i] = g[:4] + (MODEL[f"{a}@{h}"][0],) + g[5:]
+except Exception as e:  # keep the card renderable if the data is missing
+    print("model unavailable:", e); MODEL = {}
 GAMES.sort(key=_t)  # start-time order, filled left to right, row by row
 
 
@@ -71,8 +82,18 @@ def bar(a, h, hp):
         return '<div class="nobar">No line posted</div>'
     ca, ch = build.team_ink(a), build.team_ink(h)
     return (f'<div class="bar"><i style="width:{100 - hp}%;background:{ca}"></i><i style="width:{hp}%;background:{ch}"></i></div>'
-            f'<div class="pct"><span style="color:{ca}">{100 - hp:.0f}%</span><span class="lab">WIN PROB</span>'
+            f'<div class="pct"><span style="color:{ca}">{100 - hp:.0f}%</span><span class="lab">FINE PRINT WIN CHANCE</span>'
             f'<span style="color:{ch}">{hp:.0f}%</span></div>')
+
+
+def xgline(a, h):
+    """Model strip: 5v5 xG share, season and last 10, each side in its team color."""
+    m = MODEL.get(f"{a}@{h}")
+    if not m: return ""
+    _, ra, rh = m
+    f = lambda t, r: (f'<span class="xs" style="color:{build.team_ink(t)}"><b>{100 * r[1]:.0f}%</b> season'
+                      f' <i>·</i> <b>{100 * r[2]:.0f}%</b> last 10</span>')
+    return f'<div class="xg">{f(a, ra)}<span class="lab">5V5 xG SHARE</span>{f(h, rh)}</div>'
 
 
 def bullets(ifs, watch, note, star):
@@ -97,7 +118,7 @@ def card(g):
       <div class="match"><span class="tn" style="color:{build.team_ink(a)}">{nm(a)}</span><span class="ts">{sub(a)}</span>
         <span class="at">at</span>
         <span class="tn" style="color:{build.team_ink(h)}">{nm(h)}</span><span class="ts">{sub(h)}</span></div>
-      {bar(a, h, hp)}{bullets(i, w, n, s)}</div>"""
+      {bar(a, h, hp)}{xgline(a, h)}{bullets(i, w, n, s)}</div>"""
 
 
 def hero():
@@ -144,6 +165,9 @@ h1 em{color:var(--red)}
 .pct{display:flex;justify-content:space-between;align-items:center;margin-top:3px;font-weight:800;font-size:12px}
 .pct .lab{font-size:9px;letter-spacing:.2em;color:var(--mute);font-weight:700}
 .nobar{margin-top:9px;border-top:1px dashed #6E655A88;padding-top:3px;font-size:9px;font-weight:700;letter-spacing:.2em;color:var(--mute);text-transform:uppercase;text-align:center}
+.xg{display:flex;justify-content:space-between;align-items:center;margin-top:5px;padding:3px 0;border-top:1px solid #1A161218;border-bottom:1px solid #1A161218;font-size:12px}
+.xg b{font-weight:800}.xg i{font-style:normal;color:var(--mute)}.xg span{font-weight:600}.xg .lab{font-size:9px;letter-spacing:.2em;color:var(--mute);font-weight:700}
+.roomy .xg{font-size:19px;margin-top:10px;padding:6px 0}.roomy .xg .lab{font-size:11px}.roomy .card .pct .lab{font-size:11px}
 .bl{list-style:none;margin-top:6px}
 .bl li{position:relative;font-size:12.5px;line-height:1.32;padding:2px 0 2px 14px;color:#3B342C}
 .bl li::before{content:"";position:absolute;left:0;top:7.5px;width:6px;height:6px;background:var(--red)}
@@ -217,7 +241,7 @@ def render(out):
     <footer>
       <div><b>Standings impact</b> comes from every regulation and OT result of tonight's games run through the standings (NHL tiebreaks).
         <b>★ 3-2-1</b> appears only where a hypothetical playoff flip is possible.</div>
-      <div style="text-align:right;white-space:nowrap"><b>Win prob</b> pregame, Sportradar · <b>TV</b> US national<br>Standings: NHL via Hockey-Reference</div>
+      <div style="text-align:right;white-space:nowrap"><b>Win chance</b> our model: 5v5 FP-xG share, 60% season / 40% last 10, plus home ice · <b>TV</b> US national<br>Standings: NHL via Hockey-Reference</div>
     </footer></div></body></html>"""
     h = out.with_suffix(".html"); h.write_text(page)
     subprocess.run(["google-chrome", "--headless=new", "--no-sandbox", "--disable-gpu", "--hide-scrollbars",

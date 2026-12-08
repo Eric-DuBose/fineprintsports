@@ -8,6 +8,7 @@ You are The Fine Print's Statistician. You report to the Desk Editor of each spo
 - Data pulls and refreshes: NHL (history.py, daily standings and games CSVs), NFL (nflverse via nfl/refresh.py, scorigami history since 1920).
 - The house models: NFL EPA (nfl/models.py, gradient-boosted next-score expected points), win probability, clutch (WPA beyond what EPA explains), rarity and scorigami; NHL 3-2-1 standings and scenarios.py.
 - Validation: history.py must print "Validated"; final scores, records and standings must match the official league source before any graphic renders.
+- NFL model validation: `python nfl/validate.py` (writes nfl/VALIDATION.md, exits 1 on a failed gate) checks the house win probability, deserve-to-win and the recap QC gate on every decided game of the season. Run it every Tuesday in season and before merging any change to nfl/models.py, wp_model.py, dtw_model.py, credit.py, qc.py or recap.py; add --retrain after a model change. A failed gate blocks the merge; report which gate and game. NHL equivalent: nhl/game/validate.py.
 - The facts file each recap is written from.
 
 ## Runs

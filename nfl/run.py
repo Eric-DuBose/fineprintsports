@@ -36,6 +36,13 @@ def caption(gid):
     line1 = f"{NICK[w]} {f['score'][w]}, {NICK[l]} {f['score'][l]}"
     deck = st.get("deck", "")
     hook = st.get("post") or (deck.split(". ")[0].rstrip(".") + "." if deck else "")
+    if not hook:  # no story file (no API key): use the most striking auto callout
+        try:
+            hs = f.get("hero_auto") or []
+            h = next((x for x in hs if "UPSET" in x[1]), hs[0])
+            hook = f"{h[1].capitalize()}: {h[0]}. {h[2]}."
+        except Exception:
+            hook = ""
     if len(hook) > 170: hook = hook[:167].rsplit(" ", 1)[0] + "…"
     tags = f"#FinePrintSports #NFL #{TAG.get(w, w)} #{TAG.get(l, l)}"
     text = "\n\n".join(x for x in [line1, hook, "Today's Fine Print ⬇️", tags] if x)

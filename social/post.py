@@ -43,6 +43,21 @@ def no_mentions(text):
     return clean
 
 
+def guard_copy(text, label=""):
+    """Copy quality gate (social/copycheck.py). Cut-off, mid-sentence or over-length text never posts:
+    a bad hook line is dropped (plain headline + tags go out); if the text is still bad, stop the post."""
+    from copycheck import problems, fix
+    bad = problems(text)
+    if not bad:
+        return text
+    log(f"[copy-check] {label} BLOCKED as written: {'; '.join(bad)}")
+    new, left = fix(text)
+    if left or new == text:
+        sys.exit(f"[copy-check] {label}: caption not fit to post ({'; '.join(left or bad)}). Nothing posted.")
+    log(f"[copy-check] {label}: dropped the bad line, posting the plain caption instead:\n{new}")
+    return new
+
+
 # ---------- X ----------
 def x_token():
     """Trade the stored refresh token for an access token. X rotates refresh tokens on every use,
@@ -259,6 +274,8 @@ def main():
     cap = json.load(open(cap_path))[a.kind]
     text, alt = no_mentions(cap["text"]), cap["alt"]
     text_bsky = no_mentions(cap["text_bsky"]) if cap.get("text_bsky") else None
+    text = guard_copy(text, a.kind)
+    text_bsky = guard_copy(text_bsky, a.kind + " (bluesky)") if text_bsky else None
     if len(text) + text.count("⬇") > 280:  # X counts most emoji as 2
         sys.exit(f"caption is {len(text)} chars; X allows 280")
     # each platform on its own: one failing never blocks the other, and a platform already
@@ -296,6 +313,8 @@ def post_one(png, text, alt, mark, live, text_bsky=None, extra=None):
     """Post one graphic to each platform, skipping any platform already recorded in `mark`. Returns failed platforms."""
     done = json.load(open(mark)) if mark.exists() else {}
     text = no_mentions(text); text_bsky = no_mentions(text_bsky) if text_bsky else None
+    text = guard_copy(text, mark.stem)
+    text_bsky = guard_copy(text_bsky, mark.stem + " (bluesky)") if text_bsky else None
     if len(text) + text.count("⬇") > 280:  # X counts most emoji as 2
         sys.exit(f"caption is {len(text)} chars; X allows 280")
     failed, new = [], False

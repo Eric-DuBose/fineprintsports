@@ -237,6 +237,10 @@ def post_graphic(a, live):
     log(f"== {a.kind} {a.date} mode={a.mode}")
     if not cap or not png.exists():
         log("no graphic/caption built for this date (no games, or not built yet): nothing to post"); return
+    rp = ROOT / f"graphics/nba/repost/{a.date}-{a.kind}.json"  # a one-off repost file may carry its own exact caption
+    if rp.exists() and a.kind.startswith("nba") and json.load(open(rp)).get("text"):
+        cap = {**cap, "text": json.load(open(rp))["text"]}
+        log(f"using the caption from {rp.relative_to(ROOT)}")
     extra = [(png.parent / cap["png2"], cap.get("alt2", cap["alt"]))] if cap.get("png2") else None
     if extra and not extra[0][0].exists():
         sys.exit(f"second image missing: {extra[0][0].relative_to(ROOT)}")

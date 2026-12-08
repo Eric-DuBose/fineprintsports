@@ -1,5 +1,5 @@
 # Runs the new caption writers and the Copy Editor gate over every caption committed this week and commits
-# docs/copy/COPY-EDITOR-SAMPLES.md (before/after) to the branch. Posts nothing. About 40 Sonnet calls, ~30 cents.
+# docs/copy/COPY-EDITOR-SAMPLES.md (before/after) to the branch. Posts nothing. About 40 Sonnet calls, under a dollar.
 # Runs on a PR that changes the caption rules or the gate, or by hand (Actions > "Copy Editor samples").
 name: Copy Editor samples
 on:

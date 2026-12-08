@@ -63,7 +63,7 @@ write**. Expiration: up to 1 year (set a reminder to renew). Save it as the `GH_
 
 ## Copy Editor gate (every post, all sports)
 Before anything posts, `social/post.py` sends the caption, its facts, the alt text and the graphic to the Copy Editor
-(`social/copyedit.py`, Claude Sonnet, about half a cent a post; job description `.claude/agents/copy-editor.md`,
+(`social/copyedit.py`, Claude Sonnet, roughly 1 to 2 cents a post; job description `.claude/agents/copy-editor.md`,
 caption rules `social/story_rules.py`). It returns PASS (posts as written), FIX (rewrites the story line; code then
 checks the rewrite for cut-offs, jargon, untraceable numbers and length, with one retry), FAIL (falls back to the
 plain data line the caption writer built, then the headline and hashtags) or HOLD (headline or score doesn't match the

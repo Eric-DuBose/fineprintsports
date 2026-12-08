@@ -1,0 +1,25 @@
+{
+ "fine_print": "Tampa Bay had 37 shots on goal to Columbus's 21, but Columbus won the expected-goals (xG) battle 3.58 to 3.42. Tampa Bay had a 65% win chance at the start of overtime and lost in a shootout.",
+ "vt": "Replaying every shot at league-average goaltending, Columbus wins 53.0% of the time. Tampa Bay scored 2 goals on 3.42 expected, and Vasilevskiy's 19 saves on 21 shots came in 1.58 goals above expected.",
+ "post": "Tampa Bay had 37 shots on goal to Columbus's 21 and still lost. The graphic shows the shot quality behind the gap.",
+ "alt": "Scorecard graphic for Columbus 3, Tampa Bay 2 in a shootout. Shots on goal: Tampa Bay 37, Columbus 21. Expected goals: Columbus 3.58, Tampa Bay 3.42. Tampa Bay's win chance was 65% at the start of overtime. Vasilevskiy made 19 saves on 21 shots, 1.58 goals above expected. Deserve to Win meter: Columbus 53.0%, Tampa Bay 47.0%.",
+ "calls": [
+  [
+   "65%",
+   "Tampa Bay's win chance at the start of overtime"
+  ],
+  [
+   "37-21",
+   "Shots on goal for Tampa Bay; Columbus had 21"
+  ],
+  [
+   "+1.6",
+   "Goals saved above expected by A. Vasilevskiy (19 of 21)"
+  ],
+  [
+   "3.58",
+   "Expected goals for Columbus, to 3.42 for Tampa Bay"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

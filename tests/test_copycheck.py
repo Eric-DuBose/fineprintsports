@@ -33,10 +33,21 @@ def test_cutoffs_blocked():
         assert not left and not problems(new), (k, new, left)  # falls back to plain caption
 
 def test_recent_captions():
-    seen = bad = 0
+    """Every committed caption either passes or is rescued by dropping its bad line (never posts as written)."""
+    seen = 0
     for f, t in captions():
         seen += 1
         if problems(t):
-            bad += 1
-            assert f.endswith(("nfl_standings_2026-12-08.json", "captions/2026-12-08.json")), (f, problems(t))
+            new, left = fix(t)
+            assert not left, (f, left)
     assert seen > 30
+
+
+def test_jargon_blocked():
+    t = ("NBA standings through Dec 7\n\nPhiladelphia (18-6) lead the East and San Antonio (19-5) the West, though "
+         "Philadelphia's record is well ahead of its 13.2 margin figure.\n\n#FinePrintSports #NBA #MadeForThis #SanAntonio")
+    assert any("jargon" in p for p in problems(t))
+    new, left = fix(t)
+    assert not left and new.startswith("NBA standings through Dec 7\n\n#FinePrintSports")
+    for ok in ("Denver has won 6 straight.", "Our model gives Boston a 62% chance tonight."):
+        assert not problems("Headline\n\n" + ok + "\n\n#NBA"), ok

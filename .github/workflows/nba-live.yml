@@ -125,7 +125,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - run: pip install requests==2.32.3 pillow==11.0.0
+      - run: pip install requests==2.32.3 pillow==11.0.0 anthropic==2.17.0
 
       - name: Pick the next recap
         id: n
@@ -137,6 +137,7 @@ jobs:
       - name: Post
         if: steps.n.outputs.game != ''
         env:
+          ANTHROPIC_API_KEY: ${{ github.event_name != 'pull_request' && secrets.ANTHROPIC_API_KEY || '' }}   # Copy Editor gate (social/copyedit.py); off on PR checks
           X_CLIENT_ID: ${{ secrets.X_CLIENT_ID }}
           X_CLIENT_SECRET: ${{ secrets.X_CLIENT_SECRET }}
           X_REFRESH_TOKEN: ${{ secrets.X_REFRESH_TOKEN }}

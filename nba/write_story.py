@@ -30,6 +30,11 @@ Fields:
 - post: the social post hook, at most 160 characters. Lead with the most surprising true fact, then give people a
   reason to open the image. Not clickbait, no hashtags, no @handles."""
 
+sys.path.insert(0, str(ROOT.parent / "social"))
+from story_rules import STORY_RULES  # noqa: E402
+SYSTEM += ("\n\nThe post field is the social caption's story line. It must follow these rules "
+           "(the Copy Editor checks every post against them):\n" + STORY_RULES)
+
 SCHEMA = {
     "type": "object",
     "properties": {"kicker": {"type": "string"}, "deck": {"type": "string"}, "post": {"type": "string"}},

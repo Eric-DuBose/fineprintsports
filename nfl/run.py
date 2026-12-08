@@ -49,7 +49,10 @@ def caption(gid):
     alt = (f"The Fine Print NFL recap: {line1}, Week {int(g.week)}. Win-probability chart, key plays, rarity meter, "
            f"position-by-position matchups, unit-by-unit stats, and the verdict. "
            + (st.get("deck") or ""))
-    return {"text": text, "alt": alt[:1000]}
+    sys.path.insert(0, str(ROOT.parent / "social"))
+    from copyedit import compact
+    facts = {**compact(f), **{k: st[k] for k in ("deck", "verdict") if st.get(k)}}
+    return {"text": text, "alt": alt[:1000], "facts": facts, "headline": line1}
 
 
 def finals(days=4):

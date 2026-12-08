@@ -1,0 +1,42 @@
+# Runs the new caption writers and the Copy Editor gate over every caption committed this week and commits
+# docs/copy/COPY-EDITOR-SAMPLES.md (before/after) to the branch. Posts nothing. About 40 Sonnet calls, under a dollar.
+# Runs on a PR that changes the caption rules or the gate, or by hand (Actions > "Copy Editor samples").
+name: Copy Editor samples
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: ["social/copyedit.py", "social/story_rules.py", "scripts/copyedit_sample.py", ".github/workflows/copyedit-samples.yml"]
+permissions:
+  contents: write
+jobs:
+  samples:
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pandas==2.2.3 numpy pillow==11.0.0 anthropic==2.17.0
+      - name: Run the Copy Editor on this week's captions
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          [ -n "$ANTHROPIC_API_KEY" ] || { echo "::error::ANTHROPIC_API_KEY is not set"; exit 1; }
+          python scripts/copyedit_sample.py | tee "$RUNNER_TEMP/samples.log"
+          python - <<'PY'
+          import json
+          rows = json.load(open("docs/copy/COPY-EDITOR-SAMPLES.json"))
+          from collections import Counter
+          print("::notice::Copy Editor verdicts: " + ", ".join(f"{k} {v}" for k, v in Counter(r["verdict"] for r in rows).items()))
+          PY
+      - name: Commit the samples to the branch
+        run: |
+          git config user.name "fineprint-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add docs/copy
+          git diff --cached --quiet && { echo "no change"; exit 0; }
+          git commit -m "Copy Editor samples (before/after) [skip ci]"
+          git push origin HEAD:${{ github.head_ref || github.ref_name }}

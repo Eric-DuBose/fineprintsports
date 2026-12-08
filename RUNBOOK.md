@@ -48,16 +48,19 @@ and scale the language with the calendar:
 ## 4. Captions, archive & deliver
 1. Copy the PNGs to graphics/standings/ and graphics/tonight/.
 2. `python3 captions.py D configs/tonight_D.py` (or `python3 captions.py D` with no games) → graphics/captions/D.json
-   (alt text + a fallback text). Then rewrite each "text" by hand in the house voice:
-   - **Morning:** line 1 = last night's biggest story with the real numbers (priority: playoff position change,
-     late comeback/OT drama, upset where the winner's pregame win prob was <35%, streak hitting 5+, shutout or
-     milestone). Optional line = one news item confirmed by NHL.com or a team site (trade, injury, milestone);
-     skip if unconfirmed. Then the 3-2-1 beat ("Under 3-2-1: Rangers in, Islanders out.").
-   - **Evening:** Game of the Night with its hook and time, then what's at stake tonight.
+   (alt text, a headline and a plain fallback story). Then write each "text" in the house voice. The caption rules
+   for every sport are in social/story_rules.py; the Copy Editor (social/copyedit.py) reads every caption with the
+   graphic before it posts and rewrites anything confusing, so write for a casual fan scrolling X:
+   - Line 1 is the headline, kept from captions.py ("NHL standings through Dec 7" / "NHL tonight: 9 games, Tuesday Dec 8").
+   - **Morning story:** one or two short sentences with today's own hook, the one surprising true thing from last night
+     with the real numbers (priority: playoff position change, late comeback/OT drama, upset where the winner's pregame
+     win prob was <35%, streak hitting 5+, shutout or milestone). Then the 3-2-1 beat in plain words:
+     "Count a regulation win as 3 points and the Rangers would be in, the Islanders out." (never "Under 3-2-1:").
+   - **Evening story:** Game of the Night with why it matters and its time, then what's at stake tonight.
+   - No jargon ("expected goals", "xG", "unblocked shot attempts"), no puns, no twist that needs a second read,
+     no exclamation points. Playoff language follows "Framing playoff spots" above.
    - Sign-off line `Today's Fine Print ⬇️` (evening: `Tonight's`), then `#FinePrintSports #NHL` + the official tag
      of every team named (TEAM_TAGS in captions.py).
-   - Engaging, not corny: plain verbs, real numbers, no puns or newspaper slang, no exclamation points.
-     Playoff language follows "Framing playoff spots" above.
    - `python3 captions.py --check D` must print OK (≤280 on X, tags exactly match the teams named).
 3. Commit ("Daily graphics D"), then `git pull --rebase origin main` (the posting job commits
    graphics/posted/ markers) and `git push origin main`. The push is what makes GitHub post the standings

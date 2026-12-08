@@ -32,6 +32,11 @@ Fields:
   the image. Not clickbait. Do not repeat the final score (it is added above the hook). No hashtags or @handles.
 - alt: alt text for the image, at most 420 characters: what the graphic shows and the key numbers."""
 
+sys.path.insert(0, str(HERE.parent.parent / "social"))
+from story_rules import STORY_RULES  # noqa: E402
+SYSTEM += ("\n\nThe post field is the social caption's story line. It must follow these rules "
+           "(the Copy Editor checks every post against them):\n" + STORY_RULES)
+
 SCHEMA = {
     "type": "object",
     "properties": {

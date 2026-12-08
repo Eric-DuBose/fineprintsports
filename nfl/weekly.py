@@ -491,16 +491,30 @@ def standings(games_csv, date, out):
     top = sorted(TM.items(), key=lambda kv: -kv[1]["sb"])[:3]
     seeds = {c: sorted([R for R in allr if CONF_OF[R["team"]] == c and R["seed"]], key=lambda R: R["seed"]) for c in ("AFC", "NFC")}
     a1, n1 = seeds["AFC"][0], seeds["NFC"][0]
-    plain = "Super Bowl odds: " + ", ".join(f"{NICK[t]} {v['sb'] * 100:.0f}%" for t, v in top) + "."
-    facts = {"week": wk, "top_super_bowl_odds": [(NICK[t], round(v["sb"] * 100, 1)) for t, v in top],
-             "afc_1": [NICK[a1["team"]], wl(a1)], "nfc_1": [NICK[n1["team"]], wl(n1)], "sims": N_SIM}
-    tags = f"#FinePrintSports #NFL #{TAG.get(top[0][0], NICK[top[0][0]])} #{TAG.get(top[1][0], NICK[top[1][0]])}"
-    text = "\n\n".join([f"NFL standings through Week {wk}", hook(plain, facts, "NFL standings with Super Bowl odds", 170, model=TOP_MODEL), tags])
+    # Story (Eric, Dec 8): who's on top, who's hot, who our model likes. Plain records, no "sims" or odds jargon.
+    fav = top[0][0]
+    hot = sorted((R for R in allr if R["streak"].startswith("W") and R["streak"][1:].isdigit() and int(R["streak"][1:]) >= 3),
+                 key=lambda R: (-int(R["streak"][1:]), -R["pct"]))
+    plain = f"The {NICK[a1['team']]} ({wl(a1)}) and {NICK[n1['team']]} ({wl(n1)}) hold the top seeds."
+    if fav not in (a1["team"], n1["team"]):
+        plain = plain[:-1] + f", but our model likes the {NICK[fav]} ({wl(rec[fav])}) most to win the Super Bowl."
+    else:
+        plain += f" Our model gives the {NICK[fav]} the best Super Bowl chance, {top[0][1]['sb'] * 100:.0f}%."
+    if hot and hot[0]["team"] not in (a1["team"], n1["team"], fav) and len(plain) < 140:
+        plain += f" The {NICK[hot[0]['team']]} have won {int(hot[0]['streak'][1:])} straight."
+    facts = {"week": wk, "afc_1": [NICK[a1["team"]], wl(a1)], "nfc_1": [NICK[n1["team"]], wl(n1)],
+             "super_bowl_favorite": [NICK[fav], wl(rec[fav]), f"{top[0][1]['sb'] * 100:.0f}%"],
+             "hottest": [NICK[hot[0]["team"]], wl(hot[0]), hot[0]["streak"]] if hot else None}
+    named = list(dict.fromkeys([a1["team"], n1["team"], fav] + ([hot[0]["team"]] if hot and hot[0]["team"] in plain else [])))
+    named = [t for t in named if NICK[t] in plain]
+    tags = "#FinePrintSports #NFL " + " ".join(f"#{TAG.get(t, NICK[t])}" for t in named)
+    headline = f"NFL standings through Week {wk}"
+    text = "\n\n".join([headline, hook(plain, facts, "NFL standings", 200, model=TOP_MODEL), tags])
     alt = (f"The Fine Print NFL standings through Week {wk}: all eight divisions with record, win percentage, division record, "
            f"points for and against, differential, streak, most likely final record and playoff odds, plus a Super Bowl odds table "
            f"for each conference from {N_SIM:,} simulations. Top Super Bowl odds: "
            + ", ".join(f"{NICK[t]} {v['sb'] * 100:.0f} percent" for t, v in top) + ".")
-    return {"text": text, "alt": alt[:1000], "facts": facts}
+    return {"text": text, "alt": alt[:1000], "facts": facts, "headline": headline, "plain": plain}
 
 
 # ---------------------------------------------------------------- schedule (Wednesday)
@@ -651,19 +665,20 @@ def schedule(games_csv, date, out):
     stakes_png = pathlib.Path(out).with_name(pathlib.Path(out).stem + "_stakes.png")
     has_sc = stakes(wk, wkg, SG, rec, SIM_NOW, g, stakes_png, pub)
     A, H = G["away"], G["home"]
-    plain = (f"Game of the Week: {NICK[A]} ({wl(rec[A])}) at {NICK[H]} ({wl(rec[H])}), {gday:%A}, "
-             f"the game that moves the playoff picture the most.")
+    plain = (f"Game of the Week: the {NICK[A]} ({wl(rec[A])}) at the {NICK[H]} ({wl(rec[H])}), {gday:%A}. "
+             f"No game this week does more to shape the playoff race.")
     top3 = [SG[k] for k in ranked[:3]]
     facts = {"week": wk, "games": n, "game_of_the_week": [NICK[A], NICK[H], round(lev[best_id])],
              "next_biggest": [[NICK[x["away"]], NICK[x["home"]]] for x in top3[1:]],
-             "games_inside_field_goal": close, "sims": N_SIM}
+             "games_inside_field_goal": close}
     tags = f"#FinePrintSports #NFL #{TAG.get(A, NICK[A])} #{TAG.get(H, NICK[H])}"
-    text = "\n\n".join([f"NFL Week {wk}: lines, score predictions" + (" and playoff scenarios" if has_sc else ""), hook(plain, facts, "NFL weekly preview", 170, model=TOP_MODEL), tags])
+    headline = f"NFL Week {wk}: lines, score predictions" + (" and playoff scenarios" if has_sc else "")
+    text = "\n\n".join([headline, hook(plain, facts, "NFL weekly preview", 200, model=TOP_MODEL), tags])
     alt = (f"The Fine Print NFL Week {wk} preview: all {n} games with kickoff time (ET), records and seeds, the modeled winner and win chance, "
            f"the market line, our line and our score prediction from {N_SIM:,} simulations. "
            f"Game of the Week: {NICK[A]} at {NICK[H]}, {gday:%A}.")
     alt2 = (f"The Fine Print Week {wk} playoff scenarios: which teams can clinch a playoff spot or be eliminated with this week's results.")
-    res = {"text": text, "alt": alt[:1000], "facts": facts}
+    res = {"text": text, "alt": alt[:1000], "facts": facts, "headline": headline, "plain": plain}
     if has_sc:
         res.update(png2=stakes_png.name, alt2=alt2[:1000])
     elif stakes_png.exists():

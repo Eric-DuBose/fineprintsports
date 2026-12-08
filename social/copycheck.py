@@ -4,11 +4,14 @@ problems(text) -> list of reasons the caption is not fit to publish (empty list 
 A cut-off hook is the classic failure: the model hits its token limit mid-sentence and the fragment still
 passes a length check. We block: text over 280 (X) , a prose line that ends mid-sentence (no closing
 punctuation, or ends on , ; : - or a dangling word like "the"/"and"), unbalanced quotes/brackets, "..." cut-offs,
-leftover template braces or None/nan, and empty text.
+leftover template braces or None/nan, empty text, and jargon/model terms (story_rules.JARGON: "margin figure",
+"expected goals", "sims"...).
 fix(text) -> (text, problems_left): drops each bad prose line (the hook), which leaves the plain
 headline + tags; if that still fails, caller must not post.
 """
-import re
+import os, re, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from story_rules import jargon
 
 LIMIT = 280
 END_OK = ('.', '!', '?', '"', '”', "'", '’', ')')
@@ -60,6 +63,9 @@ def line_problem(ln, first):
         return f"unbalanced parentheses: {ln[-50:]!r}"
     if ln.count('"') % 2:
         return f"unbalanced quote: {ln[-50:]!r}"
+    j = jargon(ln)
+    if j:
+        return f"jargon a casual fan won't get ({', '.join(j)}): {ln[:60]!r}"
     return None
 
 

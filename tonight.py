@@ -338,7 +338,7 @@ def tbody():
     k = n_full(n)
     pts = lambda g: teams[g[0]]["pts"] + teams[g[1]]["pts"]
     pick = sorted(GAMES, key=lambda g: (f"{g[0]}@{g[1]}" not in GOTN, -pts(g)))[:k]   # Game of the Night first, then the strongest matchups
-    big = [g for g in GAMES if g in pick]; rest = [g for g in GAMES if g not in pick]
+    big = pick; rest = [g for g in GAMES if g not in pick]
     return (f'<div class="gotn-big">{"".join(card(g) for g in big)}</div><div class="trows">{thead()}{"".join(trow(g) for g in rest)}</div>')
 
 

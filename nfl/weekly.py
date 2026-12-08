@@ -307,22 +307,23 @@ tr.out td{background-color:#1A16120D}
 SC_CSS = """
 .top{align-items:flex-end}
 .callout{text-align:right;font:700 62px Lora,serif;line-height:.98;color:var(--ink);letter-spacing:-.01em}
-.hdr{display:grid;grid-template-columns:58px 1fr 140px 125px 138px 180px;gap:12px;padding:4px 2px;font:800 10px Inter;letter-spacing:.12em;color:#6E655A;border-bottom:1px solid var(--ink)}
+.hdr{display:grid;grid-template-columns:58px 1fr 140px 118px 128px 200px;gap:12px;padding:4px 2px;font:800 10px Inter;letter-spacing:.12em;color:#6E655A;border-bottom:1px solid var(--ink)}
 .hdr div:nth-child(n+3){text-align:center}
 .day{font:800 12.5px Inter;letter-spacing:.16em;color:var(--gold);margin:8px 0 0;padding-bottom:3px;border-bottom:2px solid var(--ink)}
 .rows{flex:1;display:flex;flex-direction:column}
-.g{flex:1 1 0;max-height:92px;display:grid;grid-template-columns:58px 1fr 140px 125px 138px 180px;align-items:center;gap:12px;padding:3px 2px;border-bottom:1px solid #1A16121F}
-.time{font:700 17px Lora;color:var(--ink)} .time small{font:600 10px Inter;color:#6E655A;margin-left:2px}
-.mu{font:500 14px Inter;color:#3B342C;line-height:1.25}
-.mu .t{white-space:nowrap} .mu b.tn{font-size:20px}
-.mu .rc{font:800 14px Inter;color:var(--ink);margin-left:2px}
-.mu .at{font:italic 400 16px Lora;color:#6E655A;margin:0 5px}
+.g{flex:1 1 0;max-height:92px;display:grid;grid-template-columns:58px 1fr 140px 118px 128px 200px;align-items:center;gap:12px;padding:3px 2px;border-bottom:1px solid #1A16121F}
+.g,.g *{font-family:Inter,sans-serif}
+.time{font:700 15px Inter;color:var(--ink)} .time small{font:600 10px Inter;color:#6E655A;margin-left:2px}
+.mu{font:500 15px Inter;color:#3B342C;line-height:1.25}
+.mu .t{white-space:nowrap} .mu b.tn{font:700 15px Inter}
+.mu .rc{font:600 15px Inter;color:var(--ink);margin-left:2px}
+.mu .at{font:500 15px Inter;color:#6E655A;margin:0 6px}
 .mu .sb{margin-right:5px;transform:translateY(-2px)}
-.flag{font:700 12px Inter;color:var(--gold);margin-top:2px;white-space:nowrap}
+.flag{font:600 13px Inter;color:var(--gold);margin-top:2px;white-space:nowrap}
 .flag:before{content:"\\2691\\00a0"}
 .pr{display:flex;align-items:center;justify-content:center;gap:7px;font:800 14px Inter}
-.pk{font:600 13px Inter;color:#3B342C;text-align:center;line-height:1.3;white-space:nowrap}
-.pk b{color:var(--ink)} .pk.sc{font:700 14px Lora;color:var(--ink)}
+.pk{font:600 15px Inter;color:#3B342C;text-align:center;line-height:1.3;white-space:nowrap}
+.pk b{color:var(--ink);font-weight:700} .pk.sc{font:600 15px Inter;color:var(--ink)}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);margin:10px 0 6px}
 .stats>div{display:flex;gap:12px;align-items:center;padding:8px 14px}
 .stats>div+div{border-left:1px solid #1A161240}
@@ -538,7 +539,7 @@ def schedule(games_csv, date, out):
             f'<div class="g"><div class="time">{t12}<small>{"PM" if hh >= 12 else "AM"}</small></div>'
             f'<div class="mu"><div>{side(x.away_team, ca)}<span class="at">{"vs" if neutral else "at"}</span>{side(x.home_team, ch)}</div>'
             f'{f"<div class=flag>{html.escape(flag)}</div>" if flag else ""}</div>'
-            f'<div class="pr"><span style="color:{ca}">{(1 - p) * 100:.0f}%</span>{donut(p, ca, ch)}<span style="color:{ch}">{p * 100:.0f}%</span></div>'
+            f'<div class="pk" style="color:{ca if fav == x.away_team else ch};font-weight:700">{NICK[fav]} {max(p, 1 - p) * 100:.0f}%</div>'
             f'<div class="pk">{mk}</div><div class="pk"><b>{modeled}</b></div>'
             f'<div class="pk sc">{NICK[wn]} {w_}, {NICK[ln_]} {l_}</div></div>')
     n = len(wkg)
@@ -557,7 +558,7 @@ def schedule(games_csv, date, out):
     body = f"""<div class="card theme-pressbox">{mast(pub)}
       <header class="top"><h1>NFL Week {wk}</h1>{callout}</header>
       {stats}
-      <div class="hdr"><div>ET</div><div>MATCHUP</div><div>WIN CHANCE</div><div>MARKET LINE</div><div>FINE PRINT LINE</div><div>SCORE PREDICTION</div></div>
+      <div class="hdr"><div>ET</div><div>MATCHUP</div><div>MODELED WINNER</div><div>MARKET LINE</div><div>FINE PRINT LINE</div><div>SCORE PREDICTION</div></div>
       <div class="rows">{''.join(rows)}</div>
       <footer><div><b>Market line</b> point spread from the nflverse schedule file · <b>Fine Print line</b> median margin from our {N_SIM:,}-game simulation of each matchup ·
           <b>Score prediction</b> the most common final score in those simulations · <b>Game of the Week</b> the game that moves both teams' playoff, division and title odds the most.<br>
@@ -576,7 +577,7 @@ def schedule(games_csv, date, out):
              "games_inside_field_goal": close, "sims": N_SIM}
     tags = f"#FinePrintSports #NFL #{TAG.get(A, NICK[A])} #{TAG.get(H, NICK[H])}"
     text = "\n\n".join([f"NFL Week {wk}: lines, score predictions and playoff scenarios", hook(plain, facts, "NFL weekly preview", 170), tags])
-    alt = (f"The Fine Print NFL Week {wk} preview: all {n} games with kickoff time (ET), records and seeds, win chance, "
+    alt = (f"The Fine Print NFL Week {wk} preview: all {n} games with kickoff time (ET), records and seeds, the modeled winner and win chance, "
            f"the market line, our line and our score prediction from {N_SIM:,} simulations. "
            f"Game of the Week: {NICK[A]} at {NICK[H]}, {gday:%A}.")
     alt2 = (f"The Fine Print Week {wk} playoff scenarios: which teams can clinch a playoff spot or be eliminated with this week's results, "

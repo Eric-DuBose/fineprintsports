@@ -176,6 +176,32 @@ def card(g):
       <div class="stat-side">{modeled(a, h, hp)}{dots(a, h)}</div></div>"""
 
 
+def trow(g):
+    """Compact two-line row for big slates: time, both teams, modeled winner, then league rank + last-10 arrow for each metric."""
+    a, h, tm, tv, hp, i, w, n, s = g
+    ca, ch = build.team_ink(a), build.team_ink(h)   # separate lines, so no lightening needed
+    wn, wp = (h, hp) if hp >= 100 - hp else (a, 100 - hp)
+    wc = dict(zip((a, h), (ca, ch)))[wn]
+    def cells(t, c):
+        out = ""
+        for k, label, fmt, low in METRICS:
+            r = rank(k, t, low); cls, arrow = trend(k, t, low)
+            suf = "th" if 10 <= r % 100 <= 20 else {1: "st", 2: "nd", 3: "rd"}.get(r % 10, "th")
+            out += f'<span class="tc"><b>{r}{suf}</b><span class="tr {cls}">{arrow}</span></span>'
+        return out
+    g_on = f"{a}@{h}" in GOTN
+    return f"""<div class="trow"><div class="tt"><b>{tm}</b><em>ET</em><span class="tv">{tv}</span></div>
+      <div class="tms"><span class="tl"><b style="color:{ca}">{nm(a)}</b><i>{sub(a)}</i></span><span class="tl"><b style="color:{ch}">{nm(h)}</b><i>{sub(h)}</i></span></div>
+      <div class="twin"><span class="k">MODELED WINNER</span><b style="color:{wc}">{html.escape(teams[wn]["name"])} {wp:.1f}%</b></div>
+      <div class="tcs"><div class="tl2">{cells(a, ca)}</div><div class="tl2">{cells(h, ch)}</div></div></div>"""
+
+
+def thead():
+    return ('<div class="trow thead"><div class="tt"></div><div class="tms"></div><div class="twin"></div><div class="tcs"><div class="tl2">'
+            + "".join(f'<span class="tc"><b>{lbl}</b></span>' for lbl in ("GF/GP", "GA/GP", "SHOTS/GP", "PP%", "PK%", "xG 5v5"))
+            + '</div></div></div>')
+
+
 def hero():
     a, h, tm, tv, hp, i, w, n, s = HERO
     return f"""<section class="hero">
@@ -290,9 +316,26 @@ h1 em{color:var(--red);font-style:normal}
 .cl{display:flex;align-items:baseline;gap:9px;font-size:15px}.mr .cl:last-child{justify-content:flex-end}
 .cl b{font-size:19px;font-weight:800;min-width:50px}.cl .rk{font-size:13px;font-weight:700;color:var(--mute);min-width:30px}
 .cl .tr{font-size:13px;font-weight:700}.tr.up{color:var(--green)}.tr.down{color:var(--red)}.tr.flat{color:var(--mute)}
+.trows{display:flex;flex-direction:column;flex:1;justify-content:space-between;margin-top:4px}
+.trow{display:grid;grid-template-columns:96px 290px 190px 1fr;align-items:center;border-top:1px solid #1A161230;padding:4px 0}
+.thead{border-top:none;padding:2px 0 0}.thead .tc b{font-size:10px;letter-spacing:.1em;color:var(--mute)}
+.tt{display:flex;align-items:baseline;gap:4px;flex-wrap:wrap}.tt b{font-size:17px;font-weight:800}.tt em{font-style:normal;font-size:10px;color:var(--mute);font-weight:700}
+.tms{display:flex;flex-direction:column;gap:2px}.tl{display:flex;align-items:baseline;gap:7px;white-space:nowrap}.tl b{font-size:16px;font-weight:800}.tl i{font-style:normal;font-size:11px;font-weight:600;color:var(--mute)}
+.twin{display:flex;flex-direction:column}.twin .k{font-size:9px;letter-spacing:.14em;font-weight:700;color:var(--mute)}.twin b{font-size:16px;font-weight:800;white-space:nowrap}
+.tl2{display:grid;grid-template-columns:repeat(6,1fr);line-height:1.5}.tcs{display:flex;flex-direction:column;gap:2px}
+.tc{display:flex;align-items:baseline;justify-content:center;gap:5px;font-size:14px;font-weight:700}.tc b{font-weight:700}
+.gotn-big{margin-top:6px}
 footer{display:flex;justify-content:space-between;gap:24px;border-top:1px solid var(--ink);padding-top:8px;margin-top:8px;font-size:11px;color:var(--mute);line-height:1.5}
 footer b{color:var(--ink)}
 """
+
+
+def tbody():
+    if len(GAMES) < 10:
+        return f'<div class="grid">{"".join(card(g) for g in GAMES)}</div>'
+    big = [g for g in GAMES if f"{g[0]}@{g[1]}" in GOTN]
+    rest = [g for g in GAMES if g not in big]
+    return (f'<div class="gotn-big">{"".join(card(g) for g in big)}</div><div class="trows">{thead()}{"".join(trow(g) for g in rest)}</div>')
 
 
 def render(out):
@@ -306,7 +349,7 @@ def render(out):
     </header>
     <div class="stats">{''.join(f'<div class="stat"><b>{n_}</b><span>{t_}</span></div>' for n_, t_ in STATS)}</div>
     {hero() if HERO else ''}
-    <div class="grid">{''.join(card(g) for g in GAMES)}</div>
+    {tbody()}
     <footer>
       <div><b>Standings impact</b> comes from every regulation and OT result of tonight's games run through the standings (NHL tiebreaks).
         </div>

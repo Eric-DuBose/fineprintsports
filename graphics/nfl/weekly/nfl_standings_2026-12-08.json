@@ -1,0 +1,31 @@
+{
+ "text": "NFL standings through Week 13\n\nSuper Bowl odds: 49ers 20%, Bills 16%, Jaguars 11%.\n\n#FinePrintSports #NFL #FTTB #BillsMafia",
+ "alt": "The Fine Print NFL standings through Week 13: all eight divisions with record, win percentage, division record, points for and against, differential, streak, most likely final record and playoff odds, plus a Super Bowl odds table for each conference from 10,000 simulations. Top Super Bowl odds: 49ers 20 percent, Bills 16 percent, Jaguars 11 percent.",
+ "facts": {
+  "week": 13,
+  "top_super_bowl_odds": [
+   [
+    "49ers",
+    20.4
+   ],
+   [
+    "Bills",
+    16.2
+   ],
+   [
+    "Jaguars",
+    11.5
+   ]
+  ],
+  "afc_1": [
+   "Bills",
+   "10-2"
+  ],
+  "nfc_1": [
+   "49ers",
+   "11-1"
+  ],
+  "sims": 10000
+ },
+ "png": "nfl_standings_2026-12-08.png"
+}

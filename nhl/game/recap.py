@@ -247,7 +247,7 @@ h1,.lora,.ls td.t,.cn{font-family:Lora,serif}
 .mast>div:last-child{justify-self:end}
 .dateline{font-size:12.5px;font-weight:800;letter-spacing:.24em;color:var(--ink)}
 .recs{display:flex;gap:22px;font-size:15px;font-weight:700;margin-top:6px}.recs span b{font-family:Lora,serif;font-size:17px}.recs em{font-style:normal;font-weight:600;color:#2A241E}
-.top{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px double var(--ink);padding-bottom:10px;margin-top:4px}
+.top{display:flex;justify-content:space-between;align-items:center;border-bottom:3px double var(--ink);padding-bottom:10px;margin-top:4px}
 .kicker{font-size:13px;font-weight:800;letter-spacing:.22em;color:var(--red)}
 h1{font-weight:700;font-size:var(--h1,50px);line-height:1.04;margin-top:4px;white-space:nowrap}
 h1 .v{color:var(--ink)}
@@ -292,7 +292,7 @@ h1 .ot b{font-weight:900;font-size:30px;letter-spacing:.04em;margin-top:2px}
 .fp h3{font-size:12px;letter-spacing:.2em;font-weight:800;color:#F2B8A8}.fp p{font-family:Lora,serif;font-size:18px;line-height:1.35;margin-top:5px}
 .sw-axis{display:grid;grid-template-columns:1fr auto 1fr;font-size:11px;font-weight:800;letter-spacing:.12em;margin:2px 0 4px 320px}
 .sw-axis span:nth-child(3){text-align:right}.sw-axis span:nth-child(2){color:#3B342C}
-.sw-row{display:grid;grid-template-columns:78px 196px 40px 1fr 40px;align-items:center;height:31px;border-bottom:1px solid #1A16121F;font-size:14px;font-weight:600}
+.sw-row{display:grid;grid-template-columns:78px 196px 40px 1fr 40px;align-items:center;min-height:31px;flex:1;border-bottom:1px solid #1A16121F;font-size:14px;font-weight:600}
 .sw-t{font-size:12.5px;font-weight:700;color:#3B342C}.sw-s{font-family:Lora,serif;font-weight:700;font-size:17px;text-align:center}
 .sw-bar{position:relative;height:16px;margin:0 6px}.sw-bar i{position:absolute;top:0;height:100%}.sw-bar i.mid{left:50%;width:1.5px;background:#1A1612;top:-9px;height:34px}
 .sw-p{position:absolute;top:-1px;font-size:13.5px;font-weight:800}
@@ -545,7 +545,7 @@ def page():
   <div class="fpband"><h3>THE FINE PRINT</h3><p>{COPY["fine_print"]}</p></div>
   <div class="calls">{calls}</div>
   <div class="row">
-    <div class="panel" style="flex:0 0 700px"><div class="ph"><h2>HOW IT SWUNG</h2><em>Win chance after every goal and big moment</em></div>{swing_html()}</div>
+    <div class="panel" style="flex:0 0 700px;display:flex;flex-direction:column"><div class="ph"><h2>HOW IT SWUNG</h2><em>Win chance after every goal and big moment</em></div>{swing_html()}</div>
     <div class="panel" style="flex:1"><div class="ph"><h2>DESERVE TO WIN</h2><em>10,000 replays</em></div>
       {meter(DTW_A)}
       <div class="verdict">{COPY["verdict"]}</div>

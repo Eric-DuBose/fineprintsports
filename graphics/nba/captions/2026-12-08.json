@@ -1,0 +1,12 @@
+{
+ "nba-standings": {
+  "text": "NBA standings through Dec 7\n\nPhiladelphia (18-6) top the East and San Antonio (19-5) the West,\n\n#FinePrintSports #NBA #MadeForThis #SanAntonio",
+  "alt": "The Fine Print NBA standings through Dec 7: both conferences with record, win percentage, games back, points for and against, differential, last 10, streak, wins above or below what the margin predicts, and projected wins. Play-in seeds 7 to 10 are shaded gold, teams outside are gray. Philadelphia lead the East at 18-6; San Antonio lead the West at 19-5.",
+  "png": "standings/nba_standings_2026-12-08.png"
+ },
+ "nba-tonight": {
+  "text": "NBA tonight, Tuesday Dec 8\n\nTwo NBA games tonight, with San Antonio at Memphis as the Game of the Night and first tip at 7:00 ET.\n\n#FinePrintSports #NBA #SanAntonio #GrindCity",
+  "alt": "The Fine Print NBA schedule for Tuesday, Dec 8: 2 games with tip times (ET), records and seeds. Each featured game lists both teams' season numbers, their rank among the 30 teams, and a last-10 trend arrow, with a one-line modeled winner and projected score. Game of the Night: San Antonio at Memphis.",
+  "png": "tonight/nba_tonight_2026-12-08.png"
+ }
+}

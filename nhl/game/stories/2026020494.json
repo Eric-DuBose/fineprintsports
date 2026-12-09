@@ -1,0 +1,25 @@
+{
+ "fine_print": "Minnesota held 58% of the offensive-zone time, yet Edmonton's expected goals (xG) were 3.51 to 2.21. Wallstedt allowed five goals where 3.51 were expected.",
+ "vt": "Replaying every shot at league-average goaltending, Edmonton wins 72.4% of the time. Edmonton's finishing turned 3.51 expected goals into five, and Wallstedt allowed 1.49 more than expected.",
+ "post": "Minnesota had 58% of the offensive-zone time. Edmonton still outshot them 32-18. Open the graphic to see the win chance after each goal.",
+ "alt": "Recap graphic for Edmonton 5, Minnesota 1. Shows 32-18 shots on goal for Edmonton, 3.51 to 2.21 expected goals, and Minnesota with 58% of offensive-zone time. Calls out Wallstedt's -1.49 goals saved above expected and Minnesota's 56% peak win chance. Deserve to Win: Edmonton 72.4%, Minnesota 27.6%.",
+ "calls": [
+  [
+   "58%",
+   "Minnesota's share of offensive-zone time"
+  ],
+  [
+   "-1.49",
+   "Wallstedt's goals saved above expected, 27 of 32"
+  ],
+  [
+   "56%",
+   "Minnesota's peak win chance, 16:36 left in first"
+  ],
+  [
+   "40-35",
+   "Unblocked shot attempts, Edmonton ahead"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

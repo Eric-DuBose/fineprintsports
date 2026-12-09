@@ -6,7 +6,7 @@
 name: NBA data
 on:
   push:
-    paths: ["nba/refresh_games.py", "nba/parse.py", ".github/workflows/nba-data.yml"]
+    paths: ["nba/refresh_games.py", "nba/parse.py", "nba/schedule.py", ".github/workflows/nba-data.yml"]
   workflow_dispatch:
 permissions:
   contents: write
@@ -24,6 +24,7 @@ jobs:
       - run: pip install pandas==2.2.3
       - run: python nba/refresh_games.py
       - run: python nba/parse.py
+      - run: python nba/schedule.py
       - name: Commit season tables
         run: |
           cp "$(ls nba/raw/espn/summary_*.json.gz | tail -1)" nba/data/sample_summary.json.gz

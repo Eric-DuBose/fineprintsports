@@ -81,16 +81,9 @@ def row_html(t):
 
 
 def panel(conf, teams):
-    lead = teams[0]
     return f"""
     <section class="panel">
-      <header class="ph">
-        <div class="big">{conf}ern Conference</div>
-        <div class="right">
-          <div class="big lname" style="color:{team_ink(lead['team'])}">{html.escape(lead['name'])}</div>
-          <div class="eyebrow">{lead['w']}-{lead['l']} <i>·</i> {signed(lead['diff'])} DIFF <i>·</i> projected {lead['proj_w']}-{lead['proj_l']}</div>
-        </div>
-      </header>
+      <header class="ph"><div class="big">{conf}ern Conference</div></header>
       <table>
         <thead><tr>
           <th>#</th><th class="tm">Team</th><th>W-L</th><th class="pct">PCT</th><th>GB</th>
@@ -150,7 +143,7 @@ def player_week(through, n=5):
             note = (note + " · " if note else "") + f"{_ord(r.season_rank)}-best game of the season"
         d = dt.date.fromisoformat(r.date)
         out.append({"name": r.name, "team": abbr(r.team), "line": ", ".join(bits), "shoot": shoot,
-                    "ctx": f"{'W' if us > them else 'L'} {int(us)}-{int(them)} {'vs' if home else 'at'} {TEAMS[abbr(opp)][0]}, {d:%b} {d.day}",
+                    "date": f"{d:%b} {d.day}", "ctx": f"{'W' if us > them else 'L'} {int(us)}-{int(them)} {'vs' if home else 'at'} {TEAMS[abbr(opp)][0]}, {d:%b} {d.day}",
                     "note": note, "gs": float(r.gs)})
     return out
 
@@ -161,6 +154,7 @@ def pd_num(s):
 
 
 def callouts(confs, players):
+    from teams import TEAMS
     allt = [t for ts in confs.values() for t in ts]
     nm = lambda t: f'<b style="color:{team_ink(t["team"])}">{html.escape(t["name"])}</b>'
     l10w = lambda t: int(t["l10"].split("-")[0])
@@ -172,9 +166,10 @@ def callouts(confs, players):
             + '<div class="lbl dn">COLD · LAST 10</div><div class="items">'
             + "".join(item(t, t["l10"]) for t in cold) + "</div></div>")
     rows = "".join(
-        f'<div class="pl"><div class="pn" style="color:{team_ink(p["team"])}">{html.escape(p["name"])}</div>'
-        f'<div class="ps"><b>{html.escape(p["line"])}</b> <span>· {html.escape(p["shoot"])}</span></div>'
-        f'<div class="pc">{html.escape(p["ctx"])}{(" · <b>" + html.escape(p["note"]) + "</b>") if p["note"] else ""}</div></div>'
+        f'<div class="pl"><div class="pn" style="color:{team_ink(p["team"])}">{html.escape(p["name"])}'
+        f'<span class="pt">{html.escape(TEAMS[p["team"]][0])}</span></div>'
+        f'<div><div class="ps"><b>{html.escape(p["line"])}</b> <span>· {html.escape(p["shoot"])}</span></div>'
+        f'<div class="pc">{("<b>" + html.escape(p["note"]) + "</b> · ") if p["note"] else ""}{html.escape(p["date"])}</div></div></div>'
         for p in players)
     perf = f'<div class="co"><div class="lbl ink">PLAYER PERFORMANCES OF THE WEEK</div><div class="plist">{rows}</div></div>'
     return form + perf
@@ -190,7 +185,7 @@ h1{font-size:60px;margin-top:0;font-weight:800;letter-spacing:-.02em}
 .meta .date{font-weight:800}
 .grid{gap:0 22px;flex:1;display:grid;grid-template-columns:1fr 1fr;margin-top:10px}
 .panel{display:flex;flex-direction:column}
-.ph{display:flex;justify-content:space-between;align-items:flex-end;padding:12px 2px 10px}
+.ph{display:flex;justify-content:flex-start;align-items:center;min-height:64px;padding:0 2px}
 .ph .right{text-align:right}
 .big{font-size:24px;font-weight:800;letter-spacing:-.01em}
 .eyebrow{font-weight:800;font-size:11.5px;letter-spacing:.1em;color:#3B342C;margin-top:4px;text-transform:uppercase}
@@ -225,11 +220,11 @@ tr.line10 td{border-bottom:2.5px dashed #1A1612}
 .lbl.up{color:#1E7A4C} .lbl.dn{color:#B4361B;margin-top:8px} .lbl.ink{color:#1A1612}
 .items{display:flex;flex-direction:column;gap:3px;font-weight:600;font-size:14.5px;color:#3B342C}
 .mvr b{font-weight:800;font-size:15px}
-.plist{display:flex;flex-direction:column;gap:7px;margin-top:2px}
-.pl{display:grid;grid-template-columns:168px 1fr;column-gap:12px;align-items:baseline}
-.pn{font-weight:800;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.plist{display:flex;flex-direction:column;margin-top:0}
+.pl{display:grid;grid-template-columns:168px 1fr;column-gap:12px;align-items:start;padding:6px 0;border-bottom:1px solid #1A161226}
+.pn{font-weight:800;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pn .pt{display:block;font-size:12.5px;font-weight:700;margin-top:1px}
 .ps{font-size:14.5px;color:#1A1612;white-space:nowrap}.ps b{font-weight:800}.ps span{color:#3B342C;font-weight:500}
-.pc{grid-column:2;font-size:12.5px;color:#3B342C;font-weight:500;white-space:nowrap}.pc b{font-weight:700;color:#1A1612}
+.pc{font-size:12.5px;margin-top:1px;color:#3B342C;font-weight:500;white-space:nowrap}.pc b{font-weight:700;color:#1A1612}
 footer{font-size:12px;color:#3B342C;margin-top:12px;line-height:1.6}
 .k6,.k10{display:inline-block;width:22px;vertical-align:3px;margin-right:6px}
 .k6{border-top:2.5px solid #1A1612}

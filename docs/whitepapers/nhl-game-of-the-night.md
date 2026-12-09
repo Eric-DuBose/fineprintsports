@@ -98,3 +98,4 @@ python nhl/review/gotn_review.py      # writes /tmp/nhl-review/gotn.md
 - v1 (Nov 21, 2026), v2 (Nov 25, 2026: Marquee added, Stakes and Quality 30 to 20, Cross-conference 15 to 10).
 - Review (December 9, 2026): reproduction and behavior checks above; silent fallback logged.
 - v2.1 (2026-12-09): loud fallback, deterministic league-rank ties. Closeness now reads the unpenalized pregame model, so logged scores from before Dec 10 will not reproduce exactly.
+- 2026-12-09, later the same day: no change to `gotn.py`, but closeness now reads pregame model v2.0 (xG rating shrunk toward last season's, fit on all earlier seasons). Its chances are a little wider than v1.1's (walk-forward SD 0.119 against 0.097), so closeness separates games a little more. On December 9 the three home chances moved from 63.6%, 59.0% and 55.3% to 66.7%, 65.2% and 64.0%.

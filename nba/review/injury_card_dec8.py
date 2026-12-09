@@ -1,22 +1,26 @@
-"""What the Dec 8 tonight card would have said if the injury report had matched players (by name).
+"""The Dec 8 tonight card as published against the card production makes now (shared rating, back-to-backs, injuries
+matched by name, from the same cached injury report).
 
-  python nba/review/injury_card_dec8.py
+  python nba/review/injury_card_dec8.py      -> /tmp/nba-review/injury_card_dec8.json
+
+As published: predict.ratings before Dec 9 (70/30 shot-quality target, sd 13.5, back-to-back 1.5) and no injury cost,
+because no report entry matched a player id. Rebuilt here with the parametric copy in common.py.
 """
 import sys, pathlib, json
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import common as C
-P = C.P
-inj = json.loads((C.NBA / "data/injuries_2026-12-08.json").read_text())
-vals = P.player_values(); byname = vals.reset_index().drop_duplicates("name").set_index("name")
-fixed = [dict(i, id=str(byname.loc[i["name"], "player_id"])) if i["name"] in byname.index else i for i in inj]
-d = "2026-12-08"; r = P.ratings(d); prof = P.profile(d)
+P, M = C.P, C.M
+d = "2026-12-08"
+g = C.current_games()
+r, hca, pace = C.ridge(g, d, w_shot=C.OLD_W_SHOT)
 out = {}
 for h, a in (("ATL", "BOS"), ("MEM", "SA")):
-    as_pub = P.predict(h, a, d, rating=r, prof=prof, inj=inj, vals=vals)
-    named = P.predict(h, a, d, rating=r, prof=prof, inj=fixed, vals=vals)
-    print(f"{a} at {h}: published home {as_pub['p_home']:.3f} ({as_pub['score_home']}-{as_pub['score_away']}), "
-          f"with injuries matched home {named['p_home']:.3f} ({named['score_home']}-{named['score_away']}), "
-          f"injury points home {named['inj_pts_home']:.1f} away {named['inj_pts_away']:.1f}")
-    out[f"{a} at {h}"] = {"published_p_home": round(as_pub["p_home"], 3), "matched_p_home": round(named["p_home"], 3),
-                          "inj_pts_home": round(named["inj_pts_home"], 1), "inj_pts_away": round(named["inj_pts_away"], 1)}
-C.dump("injury_card_dec8", out)
+    b2b = [t for t in (h, a) if M.back_to_back(t, d)]
+    m_old = (r[h] - r[a] + hca) * pace / 100 + C.OLD_B2B * ((a in b2b) - (h in b2b))
+    now = P.pregame(h, a, d)
+    out[f"{a} at {h}"] = {"published_p_home": round(float(C.phi(m_old / C.OLD_CARD_SD)), 3),
+                          "now_p_home": round(float(now["p_home"]), 3), "now_margin_home": round(float(now["margin"]), 1),
+                          "now_score": f"{now['score_home']}-{now['score_away']}", "back_to_back": b2b,
+                          "inj_pts_home": round(float(now["inj_pts_home"]), 1), "inj_pts_away": round(float(now["inj_pts_away"]), 1),
+                          "inj_home": now["inj_home"], "inj_away": now["inj_away"]}
+C.dump("injury_card_dec8", out); print(json.dumps(out, indent=1, default=float))

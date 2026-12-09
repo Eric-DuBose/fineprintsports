@@ -28,7 +28,33 @@ Fixed in the working tree on December 9 unless marked held. Numbers are after th
 - E12 fixed: goalie pool uses the game's season (from the game id); `pregame.SEASON` comes from the data.
 - C1 fixed and retrained (2026-27 log loss 0.2248 against 0.2247). C2 fixed (`XG_REPORT.md` regenerated). C3, C4, C5, C6, C8, C9, C10 fixed. C11 fixed (methods text; `validate.py` DTW tests replaced). C12 fixed.
 - C7 held: pregame ratings still use the production xG model (in sample for the current season).
-- Held for Eric: pregame prior in live win probability, further pregame improvements (all earlier games, shrinkage, points %), LightGBM xG, averaging xG seeds, shift charts.
+- Held for Eric: LightGBM xG, averaging xG seeds, shift charts.
+
+## Upgrades shipped 2026-12-09 (section C, items 6 and 7)
+
+Eric approved the tested upgrades on condition that each beats the December 9 models on games they never saw.
+Acceptance test: `python nhl/review/upgrade_review.py` (writes `/tmp/nhl-review/upgrade.md`; it calls the production
+functions). Rule: a part ships only if it is better with a 95% interval that excludes zero on every game both versions
+publish a number for.
+
+- Pregame (model 2 v2.0): xG rating shrunk toward last season's share, shipped (C0 vs v1.1 -0.0027, -0.0047 to
+  -0.0008). Train on all earlier games, shipped (-0.0035, -0.0058 to -0.0011 over 6,559 games; on mid-season games
+  alone -0.0010, -0.0023 to +0.0002, the gain is in each season's first weeks). Points %, left out (-0.0013, -0.0024 to
+  -0.0002 from mid-November, but +0.0103, +0.0032 to +0.0171 before it; +0.0008, -0.0007 to +0.0023 over all games).
+  v2.0 against v1.1: -0.0038 (-0.0063 to -0.0012) on 5,615 games, -0.0282 (-0.0515 to -0.0053) on the 528 early games
+  where v1.1 has a number.
+- Live win probability v2: pregame prior with the start pinned to the pregame chance. -0.0113 (-0.0143 to -0.0080)
+  against v1 over 412,998 held-out states, better in all six seasons; calibration slope 1.007. The recap computes the
+  pregame chance from games before the recapped one (`pregame.chance_before`), the chart's puck-drop row equals it, and
+  the facts file carries it (`pregame_win_chance_pct`). Nothing new is fetched: the recap builds it from the event files
+  and `data/live/` games that `live.py fetch` already writes.
+- E9 revisited: with team strength in the model, late power plays in tied games come out larger than v1 had them
+  (+7.0 points at minute 58 against +3.1) and closer to the data split by minute (last two minutes: home power play won
+  60.6%, even 53.9%, away power play 30.7%). The review's 4-point figure averaged minutes 50 to 59. Expect more late
+  penalties to clear the 4-point "big moment" bar.
+- Recap copy: the loser's peak win chance is taken from the first goal on (before it the chart carries only the
+  pregame chance). Tonight card footer: "Win chance is our model: 5v5 FP-xG share this season, leaning on last
+  season's early on, plus home ice."
 
 ## A. Errors
 
@@ -400,8 +426,8 @@ Brier.
 | 3 | Strength tags (E4) | recap, tonight card | 79 wrong power-play tags removed this season (of 743); tonight-card league total 743 to 664 | | 30 minutes |
 | 4 | Documented xG window (E2) | xG and everything downstream | log loss 0.2271 to 0.2247 on 2026-27 (five-season window as the proxy) | | under an hour |
 | 5 | Exact Deserve to Win and faceoff impact (E8) | 4, 7 | simulation error SD 0.38 and 0.51 points removed | | an hour |
-| 6 | Pregame prior in live win probability | 3 | log loss 0.4934 to 0.4829 (largest live-model gain) | lower in each of the 6 held-out seasons (by 0.0058 to 0.0138) | half a day (needs the pregame number at recap time) |
-| 7 | Pregame: train on all earlier games, shrink xG share toward last season, add points % | 2 | further -0.0016, -0.0022 and -0.0012 (0.6684 to 0.6634) | first two clear of zero | about two hours together |
+| 6 | Pregame prior in live win probability | 3 | log loss 0.4934 to 0.4829 (largest live-model gain) | lower in each of the 6 held-out seasons (by 0.0058 to 0.0138) | half a day (needs the pregame number at recap time); shipped 2026-12-09 |
+| 7 | Pregame: train on all earlier games, shrink xG share toward last season, add points % | 2 | further -0.0016, -0.0022 and -0.0012 (0.6684 to 0.6634) | first two clear of zero | about two hours together; first two shipped 2026-12-09, points % left out (see status) |
 | 8 | LightGBM for FP-xG | 1 | log loss -0.00029 | -0.00046 to -0.00011 | about two hours plus a dependency |
 | 9 | Exclude same-second shots from faceoff value (E6) | 7 | estimate 75 to 69 wins per goal this season | | 5 minutes |
 | 10 | ROW and wins tiebreak (E7) | 9, 10 | 4 tie orders corrected in the replay | | 30 minutes |

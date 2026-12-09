@@ -456,7 +456,11 @@ XGW, XGL = (XGH, XGA) if WIN_HOME else (XGA, XGH)
 GW, GL = (F["H"]["score"], F["A"]["score"]) if WIN_HOME else (F["A"]["score"], F["H"]["score"])
 SOGW, SOGL = (F["H"]["sog"], F["A"]["sog"]) if WIN_HOME else (F["A"]["sog"], F["H"]["sog"])
 _lw = (lambda m: 1 - wp_at(m)) if WIN_HOME else wp_at      # loser's win chance
-peak_m, peak = max(((m / 10, _lw(m / 10)) for m in range(0, max(1, int(min(END, 65) * 10) - 1))), key=lambda q: q[1])
+# the loser's best moment in the game: from the first goal on, since before it the chart only carries the pregame
+# chance (a favorite that lost was "at its peak" at puck drop, which is no story); no goals, no peak
+_first = -int(-GOALS[0][0] * 10 // 1) if GOALS else None   # first tenth of a minute at or after the first goal
+peak_m, peak = (max(((m / 10, _lw(m / 10)) for m in range(_first, max(_first + 1, int(min(END, 65) * 10) - 1))), key=lambda q: q[1])
+                if GOALS else (0.0, 0.0))
 NUM = {0: "zero", 1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight", 9: "nine"}
 GSTAR = F["stars"][0]
 WHEN = {"OT": " in overtime", "SO": " in a shootout"}.get(F["outcome"], "")
@@ -605,6 +609,10 @@ def page():
 </div></body></html>"""
 
 
+# pregame home chance as the swing chart prints it at puck drop (within a point of even it reads 50%)
+_pre_h = 50 if abs(F["pre_home"] - .5) * 100 < 1 else round(100 * F["pre_home"])
+
+
 def facts():
     """Everything the copy writer may use, in plain units."""
     return {"game_id": GAME_ID, "final": f"{AN} {F['A']['score']}, {HN} {F['H']['score']}" + (f" ({FINAL_TAG})" if FINAL_TAG else ""),
@@ -616,6 +624,7 @@ def facts():
             "xg_all": {AP: round(XGA, 2), HP: round(XGH, 2)},
             "xg_5v5": {AP: round(sum(x[3] for x in F["SA"] if x[4] == "5v5"), 2), HP: round(sum(x[3] for x in F["SH"] if x[4] == "5v5"), 2)},
             "deserve_to_win_pct": {AP: DTW_A, HP: round(100 - DTW_A, 1)},
+            "pregame_win_chance_pct": {AP: 100 - _pre_h, HP: _pre_h},   # as printed on the chart's puck-drop row
             "loser_peak_win_chance": {"pct": round(peak * 100), "when": left_txt(peak_m)},
             "win_chance_after_each_goal_home_pct": [round(wp_at(m + .02) * 100) for m, _ in GOALS],
             "offensive_zone_time_pct": {AP: round(OZ_A), HP: round(100 - OZ_A)},

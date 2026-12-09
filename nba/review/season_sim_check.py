@@ -3,9 +3,10 @@ coverage, baselines, and seed / simulation-count stability on this season.
 
   python nba/review/season_sim_check.py      -> /tmp/nba-review/season_sim_check.json
 
-Held-out seasons 2022-23 to 2025-26: the production season_sim.run() with ratings built the production way
-(70/30 target is not possible without shot data, so the real margin; fading prior = half of the previous season's
-final rating; home court half fitted, half 2.5) and the actual remaining schedule. Cuts at day 21, 42, 70 and 100.
+Held-out seasons 2022-23 to 2025-26: the production season_sim.run() (since Dec 9 2026: back-to-back 2.5, game noise
+matched so each game's chance is Phi(margin / 11.5)) with ratings built the production way (real margin; fading prior =
+half of the previous season's final rating; home court half fitted, half 2.5) and the actual remaining schedule. Cuts
+at day 21, 42, 70 and 100.
 """
 import sys, pathlib, json, math
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
@@ -15,7 +16,7 @@ from hist_ratings import season_end_rating
 SS, OLD = C.SS, C.OLD
 
 
-def strength_hist(g, cut, prior, sigma=SS.SIGMA, drift=SS.DRIFT):
+def strength_hist(g, cut, prior, sigma=SS.RESID_SD, drift=SS.DRIFT):
     r, hca, pace = C.ridge(g, cut, prior=prior, lam0=SS.LAM, fade_gp=SS.FADE_GP, lam_floor=SS.LAM_FLOOR)
     x = g[g.date < cut]; w = 0.5 ** ((pd.to_datetime(cut) - pd.to_datetime(x.date)).dt.days / 40)
     ne = pd.concat([pd.Series(w.values, index=x.home.values), pd.Series(w.values, index=x.away.values)]).groupby(level=0).sum()

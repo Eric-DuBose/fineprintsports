@@ -2,9 +2,11 @@
 
   python nba/review/ingame_check.py      -> /tmp/nba-review/ingame_check.json
 
-Two seasons: this one (nba/data, pregame margin walk-forward from models.power as the recap does) and 2025-26
-(ESPN play-by-play from fetch_history.py, run through the production ingame() by swapping the module tables;
-pregame margin from the same ridge, walk-forward). Scored at one state per game minute (the last play before each
+Two seasons: this one (nba/data, pregame margin walk-forward from predict.pregame, the shared rating the recap uses
+since Dec 9 2026) and 2025-26 (ESPN play-by-play from fetch_history.py, run through the production ingame() by swapping
+the module tables; pregame margin from the parametric copy of the shared rating, walk-forward, prior = half of
+2024-25's final rating). The margin from the rating the recap used before Dec 9 (models.power: no prior, no
+back-to-back) is kept as column pre_old for ingame_prescale.py. Scored at one state per game minute (the last play before each
 minute mark), so long games do not count more. Baseline: a score-and-time logistic model fitted on the other season.
 """
 import sys, pathlib, json, math
@@ -23,11 +25,24 @@ def run_season(season):
         g = C.hist_games(season)
         games_tab = g[["game_id", "home", "away", "home_score", "away_score"]].copy()
         games_tab = games_tab[games_tab.game_id.isin(set(pl.game_id))]
-    pre = {}
+    pre, pre_old = {}, {}
+    g["b2b_h"], g["b2b_a"] = C.b2b_flags(g)
+    if season != 2027:
+        from hist_ratings import season_end_rating
+        prior = {k: 0.5 * v for k, v in season_end_rating(season - 1).items()}
     for d in sorted(g.date.unique()):
-        r, hca, pace = C.ridge(g, d)          # models.power (lam 8, half-life 40)
+        r, hca, pace = C.ridge(g, d)          # models.power before Dec 9 (lam 8, half-life 40, no prior)
+        if season != 2027:
+            rs, hs, ps = C.ridge(g, d, prior=prior, lam0=C.SS.LAM, fade_gp=C.SS.FADE_GP, lam_floor=C.SS.LAM_FLOOR)
+            hs = 0.5 * hs + 0.5 * C.M.HCA_FIXED
+            ps = ps if len(g[g.date < d]) else C.M.PACE_LAST_SEASON
         for x in g[g.date == d].itertuples():
-            pre[x.game_id] = (r[x.home] - r[x.away] + hca) * pace / 100 if len(g[g.date < d]) else 0.0
+            pre_old[x.game_id] = (r[x.home] - r[x.away] + hca) * pace / 100 if len(g[g.date < d]) else 0.0
+            if season == 2027:
+                pre[x.game_id] = float(C.P.pregame(x.home, x.away, d)["margin"])
+            else:
+                pre[x.game_id] = ((rs[x.home] - rs[x.away] + hs) * ps / 100
+                                  + C.M.B2B * (float(x.b2b_a) - float(x.b2b_h)))
     old = (M._PL, M.GAMES)
     out, wpa_chk = [], []
     try:
@@ -39,8 +54,8 @@ def run_season(season):
             gg = games_tab.set_index("game_id").loc[gid]
             y = int(gg.home_score > gg.away_score)
             q = p[p.type != "Substitution"]
-            q = q.assign(el=[M.elapsed(a, b) for a, b in zip(q.period, q.t)], gid=str(gid), y=y, pre=pm)
-            out.append(q[["gid", "period", "t", "el", "margin", "ftx", "poss", "pre", "hwp", "y"]])
+            q = q.assign(el=[M.elapsed(a, b) for a, b in zip(q.period, q.t)], gid=str(gid), y=y, pre=pm, pre_old=pre_old.get(str(gid), 0.0))
+            out.append(q[["gid", "period", "t", "el", "margin", "ftx", "poss", "pre", "pre_old", "hwp", "y"]])
             # WPA bookkeeping: credited WPA by team vs final minus starting WP
             w = M.player_wpa(gid, pm) if pl is None else None
             start = float(p.hwp.iloc[0] - p.dwp.iloc[0])   # where production's curve starts (fix 7: Phi(pm / SIGMA))

@@ -2,7 +2,7 @@
 title: "NFL recap quality control"
 dek: "The automatic checks every NFL recap must pass before it can post."
 sport: nfl
-version: "1.1"
+version: "1.2"
 updated: 2026-12-09
 order: 33
 ---
@@ -57,6 +57,9 @@ Cowboys–Seahawks game with the v1 rules fails three checks (Player of the Game
 Lamb's 99-yard, one-touchdown line with negative EPA), so that recap would have been held.
 
 ## Changes
+- **1.2 (Dec 9, 2026):** after the expected-points model was refit (see *NFL expected points, EPA and field goals*), the
+  season sweep passes 191 of 192 games. Daniels's Week 9 game now passes; Williams's Week 12 game is still held, with
+  the gap spread over many plays rather than one bad estimate.
 - **1.1 (Dec 9, 2026):** the win-probability check now tests where the model's last snap falls (before, it compared the
   chart's final point with the result, which the chart always matches). Season sweep after the change: 190 of 192
   pass, the same two holds. The weekly validation also scores the saved win-probability model on this season's games

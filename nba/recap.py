@@ -42,9 +42,12 @@ if not _ok:
     sys.exit(3)
 
 # ---------------------------------------------------------------- numbers
-RT = M.power(DATE)
-OPENING = not (M.GAMES.date_et < DATE).any()      # no earlier game this season: ratings are all zero, chance is 50-50
-pre_h, pre_m = M.pregame_wp(H, A, RT)
+# Pregame number: the same call the tonight card makes for this game and date (shared rating, back-to-backs, the
+# injury report cached when the card rendered), so the recap and the card print one chance.
+import predict
+PRE = predict.pregame(H, A, DATE)
+OPENING = not (M.GAMES.date_et < DATE).any()      # no earlier game this season: ratings are last season's, halved
+pre_h, pre_m = PRE["p_home"], PRE["margin"]
 if not math.isfinite(pre_h):
     raise SystemExit(f"{GID}: pregame chance is not a number (ratings as of {DATE}); not rendering")
 P = M.ingame(GID, pre_m)
@@ -378,7 +381,6 @@ GOTN = {_nm.get(_gd.get("away"), _gd.get("away")), _nm.get(_gd.get("home"), _gd.
 if GOTN: kicker = f'<span style="background:{ACCENT};color:{PAPER};padding:2px 8px;margin-right:10px">GAME OF THE NIGHT</span>{kicker}'
 
 deck = STORY.get("deck", "")
-r_, hca_, pace_ = RT
 head = f'<span style="color:{COL[WIN]}"><i>{NICK[WIN]} {SC[WIN]}</i></span>, <span style="color:{COL[LOSE]}">{NICK[LOSE]} {SC[LOSE]}</span>'
 
 html = f'''<!doctype html><html><head><meta charset="utf-8"><style>
@@ -432,7 +434,7 @@ svg text.num{{font:800 11px Inter;fill:{PAPER}}} svg text.lowl{{font:800 12px In
 </style></head><body>
 {masthead_html("basketball", right=None, center=when)}
 <div class="hdr"><div><div class="kick">{kicker}</div><h1>{head}</h1>
-<div class="sub"><b>Pregame win chance:</b> {odds(WIN)} · {odds(LOSE)}{" · opening night, no games yet to rate teams" if OPENING else ""}</div></div>
+<div class="sub"><b>Pregame win chance:</b> {odds(WIN)} · {odds(LOSE)}{" · opening night, rated on last season" if OPENING else ""}</div></div>
 <div class="hbox">{lsc}<div class="rec"><span style="color:{COL[WIN]}">{WIN}</span> {REC[WIN]} · <span style="color:{COL[LOSE]}">{LOSE}</span> {REC[LOSE]}</div></div></div>
 <div class="dbl"></div>
 <div class="deck">{deck}</div>
@@ -480,7 +482,8 @@ if(gap>8&&top.length){{const add=Math.min(gap/top.length,30);top.forEach(e=>{{e.
 const ov=await p.evaluate(()=>Math.max(...[...document.querySelectorAll('.sec')].map(e=>e.getBoundingClientRect().bottom))-document.querySelector('.foot').getBoundingClientRect().top);
 console.log('overlap px',ov.toFixed(1));await p.screenshot({{path:{json.dumps(str(OUT))}}});await b.close();}})();'''
 subprocess.run(["node", "-e", js], check=True)
-facts = {"game": GID, "date": DATE, "score": SC, "pregame_home": pre_h, "low": [low_w, clock(LOW), int(LOW.margin)],
+facts = {"game": GID, "date": DATE, "score": SC, "pregame_home": pre_h, "pregame_margin_home": round(pre_m, 1),
+         "pregame_injuries": {H: PRE["inj_home"], A: PRE["inj_away"]}, "low": [low_w, clock(LOW), int(LOW.margin)],
          "swings": [(clock(r), r.text, round(r.dwp, 3)) for _, r in swings.iterrows()], "four_factors": ff,
          "fine_print_margin": {"team": fpm_lead, "points": round(abs(float(xm)), 1)}, "luck3": luck3, "luckft": luckft, "win": WIN, "lose": LOSE, "nick": NICK, "gotn": GOTN,
          "records": {H: g.home_record, A: g.away_record}, "line_scores": {H: g.home_lines, A: g.away_lines},

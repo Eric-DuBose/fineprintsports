@@ -16,7 +16,7 @@ xg.load = lambda seasons=None: EV
 xg.features = lambda ev: SH.copy()
 _wp = {}
 _fit_wp = gamedata.fit_wp
-gamedata.fit_wp = lambda ev: _wp.setdefault("m", _fit_wp(ev))
+gamedata.fit_wp = lambda ev, pre: _wp.setdefault("m", _fit_wp(ev, pre))
 
 ids = sorted(int(f.split("/")[-1].split("_")[0]) for f in glob.glob(str(C.GAME / "data/target/*_box.json")))
 mf = C.CACHE / "xg_live_targets.pkl"

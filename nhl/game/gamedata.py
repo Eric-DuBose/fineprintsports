@@ -1,4 +1,5 @@
-"""Facts for one NHL game, from NHL play-by-play + The Fine Print's house models (FP-xG v1, live win probability v1).
+"""Facts for one NHL game, from NHL play-by-play + The Fine Print's house models (FP-xG v1, pregame win chance v2,
+live win probability v2).
 
 Everything the recap draws comes from here; nothing is typed in by hand except the copy lines in recap.py.
 """
@@ -8,7 +9,7 @@ from sklearn.linear_model import LogisticRegression
 
 HERE = pathlib.Path(__file__).parent
 sys.path.insert(0, str(HERE))
-import xg  # noqa: E402
+import xg, pregame  # noqa: E402
 
 DATA = HERE / "data"
 DOTS = [(69, -22), (69, 22), (-69, -22), (-69, 22), (20, -22), (20, 22), (-20, -22), (-20, 22), (0, 0)]
@@ -37,17 +38,60 @@ def goal_tag(sc, home):
     return " (PP)" if own_eff > opp else " (SH)" if own_eff < opp else ""
 
 
-# ---------- live win probability v1 ----------
-def _wp_X(diff, rem, sk, en_h=0, en_a=0):
+# ---------- live win probability v2 ----------
+# logit P(home wins) = lpre * rem + w . x. lpre is the logit of the pregame chance (pregame.py, from games before this
+# one), rem the share of regulation left. Every column of x is 0 at puck drop (level score, even strength, no goalie
+# pulled, rem = 1), so the chance at puck drop is exactly the pregame chance; the pregame weight then moves linearly
+# from 1 to w[7] at the final horn. Validated in nhl/review/upgrade_review.py and nhl/game/validate.py.
+LPRE_CLIP = (0.01, 0.99)
+
+
+def logit_pre(p):
+    p = np.clip(np.asarray(p, float), *LPRE_CLIP)
+    return np.log(p / (1 - p))
+
+
+def _wp_X(diff, rem, sk, en_h=0, en_a=0, lpre=0.0):
+    """(features, offset). sk = effective skater edge, en_h / en_a = that team's goalie is pulled."""
     diff, rem, sk = (np.asarray(v, float) for v in (diff, rem, sk))
+    lpre = np.broadcast_to(np.asarray(lpre, float), diff.shape)
     r = np.sqrt(rem + 0.01)
-    return np.column_stack([diff / r, sk / r * 0.1, diff, rem, sk, np.broadcast_to(en_h, diff.shape), np.broadcast_to(en_a, diff.shape)])
+    X = np.column_stack([diff / r, sk / r * 0.1, diff, 1 - rem, sk, np.broadcast_to(en_h, diff.shape),
+                         np.broadcast_to(en_a, diff.shape), lpre * (1 - rem)])
+    return X, lpre * rem
 
 
-def fit_wp(ev_all):
+class WPModel:
+    """Logistic regression with a fixed offset and no intercept, fit by L-BFGS with the same light ridge penalty as
+    the v1 model (sklearn C = 10: objective = sum of log losses + |w|^2 / 20)."""
+    def __init__(self, C=10.0):
+        self.C = C
+
+    def fit(self, X, off, y):
+        from scipy.optimize import minimize
+        from scipy.special import expit
+        y = np.asarray(y, float)
+
+        def f(w):
+            z = X @ w + off
+            return (np.sum(np.logaddexp(0, z) - y * z) + w @ w / (2 * self.C),
+                    X.T @ (expit(z) - y) + w / self.C)
+        r = minimize(f, np.zeros(X.shape[1]), jac=True, method="L-BFGS-B", options={"maxiter": 2000, "gtol": 1e-6})
+        if not r.success:
+            raise RuntimeError(f"live win probability fit did not converge: {r.message}")
+        self.coef_ = r.x
+        return self
+
+    def prob(self, X, off):
+        from scipy.special import expit
+        return expit(X @ self.coef_ + off)
+
+
+def fit_wp(ev_all, pre):
+    """Fit on every regulation event of the games in ev_all that have a pregame chance in `pre` (game id -> home win
+    chance, pregame.walk_forward). Returns (model, home win rate in games that went past regulation)."""
     ev = ev_all.copy()
     ev = ev.sort_values(["game_id", "idx"])
-    reg = ev[ev.period <= 3]
     g = ev[(ev.type == "goal")]
     gh = g[(g.team_id == g.home_id) & (g.period_type != "SO")].groupby("game_id").size()
     ga = g[(g.team_id != g.home_id) & (g.period_type != "SO")].groupby("game_id").size()
@@ -58,6 +102,8 @@ def fit_wp(ev_all):
     res["h"] = gh.reindex(games).fillna(0); res["a"] = ga.reindex(games).fillna(0)
     res["sh"] = soh.reindex(games).fillna(0); res["sa"] = soa.reindex(games).fillna(0)
     res["home_win"] = ((res.h > res.a) | ((res.h == res.a) & (res.sh > res.sa))).astype(int)
+    pre = pre.dropna()
+    reg = ev[(ev.period <= 3) & ev.game_id.isin(pre.index)]
     isg = reg.type == "goal"
     reg = reg.assign(hg=(isg & (reg.team_id == reg.home_id)).groupby(reg.game_id).cumsum(),
                      ag=(isg & (reg.team_id != reg.home_id)).groupby(reg.game_id).cumsum())
@@ -66,23 +112,26 @@ def fit_wp(ev_all):
     a_g, a_s, h_s, h_g = (sit.str[i].astype(int) for i in range(4))
     sk = ((h_s - (h_g == 0)) - (a_s - (a_g == 0))).clip(-2, 2)   # effective skater edge: an extra attacker is not a power play
     rem = (3600 - ((reg.period - 1) * 1200 + reg.sec)).clip(lower=0) / 3600
-    X = _wp_X((reg.hg - reg.ag).values, rem.values, sk.values, (h_g == 0).astype(int).values, (a_g == 0).astype(int).values)
+    X, off = _wp_X((reg.hg - reg.ag).values, rem.values, sk.values, (h_g == 0).astype(int).values,
+                   (a_g == 0).astype(int).values, logit_pre(pre.reindex(reg.game_id).values))
     y = res.home_win.reindex(reg.game_id).values
-    m = LogisticRegression(C=10, max_iter=2000).fit(X, y)
+    m = WPModel().fit(X, off, y)
     ot_games = ev[ev.period >= 4].game_id.unique()
     ot_home = res.loc[res.index.isin(ot_games), "home_win"].mean()
     return m, float(ot_home)
 
 
-def wp_home(model, ot_home, minute, diff, sk, en_h=0, en_a=0):
-    """Home win chance. sk = effective skater edge (effective_edge), en_h / en_a = that team's goalie is pulled."""
+def wp_home(model, ot_home, minute, diff, sk, en_h=0, en_a=0, lpre=0.0):
+    """Home win chance. sk = effective skater edge (effective_edge), en_h / en_a = that team's goalie is pulled,
+    lpre = logit_pre(pregame home win chance)."""
     if minute >= 60:
         if diff: return 1.0 if diff > 0 else 0.0
         return float(min(.95, max(.05, ot_home + 0.12 * np.sign(sk))))
     rem = max(0.0, (60 - minute) / 60)
     if rem == 0:
         return 1.0 if diff > 0 else 0.0 if diff < 0 else ot_home
-    return float(model.predict_proba(_wp_X([diff], [rem], [sk], en_h, en_a))[0, 1])
+    X, off = _wp_X([diff], [rem], [sk], en_h, en_a, lpre)
+    return float(model.prob(X, off)[0])
 
 
 def _pmf(p):
@@ -116,10 +165,14 @@ def build(game_id):
     shots_all["xg"] = xg.predict(model, shots_all)  # season context (goalie percentiles); this game is scored out-of-sample below
     gs = shots_all[shots_all.game_id == game_id].copy()
     gs["xg"] = xg.predict(model, gs)
-    wpm, ot_home = fit_wp(ev_all[ev_all.game_id != game_id])
-
     H, A = pbp["homeTeam"], pbp["awayTeam"]
     hid, aid = H["id"], A["id"]
+    # pregame chance from the games before this one (same model as the tonight card, on this run's xG); every earlier
+    # game's walk-forward pregame chance is the live model's prior in training
+    T = pregame.games(ev_all, shots_all)
+    pre_home = pregame.chance_before(T, game_id, hid, aid, season)
+    wpm, ot_home = fit_wp(ev_all[ev_all.game_id != game_id], pregame.walk_forward(pregame.features(T)))
+    lpre = float(logit_pre(pre_home))
     ab = {hid: H["abbrev"], aid: A["abbrev"]}
     names = {}
     for r in pbp.get("rosterSpots", []):
@@ -166,7 +219,7 @@ def build(game_id):
     def wp_at(m):
         h, a = score_at(m)
         e, en_h, en_a = sk_at(m)
-        return wp_home(wpm, ot_home, m, h - a, max(-2, min(2, e)), en_h, en_a)
+        return wp_home(wpm, ot_home, m, h - a, max(-2, min(2, e)), en_h, en_a, lpre)
 
     # power-play windows from the situation codes (skater edge != 0, both goalies in)
     pps, cur, start = [], 0, 0
@@ -342,7 +395,8 @@ def build(game_id):
                 SH=SH, SA=SA, end_m=end_m, wp_at=wp_at, dtw_home=dtw_home, goalies=goalies, stars=stars, fo_dots=fo_dots,
                 fo_wins=fo_wins, decider=decider, ppo=ppo, ppg=ppg, linescore=linescore, big=big, ot=end_m > 60,
                 outcome=pbp.get("gameOutcome", {}).get("lastPeriodType", "REG"), gs=gs, start_utc=pbp.get("startTimeUTC"),
-                league_gsax=[float(v) for v in gg_gsax], dtw_home_nofo=dtw_home_nofo, fo_impact_home=fo_impact_home, oz=oz, last=last, full=full, ot_home=ot_home)
+                league_gsax=[float(v) for v in gg_gsax], dtw_home_nofo=dtw_home_nofo, fo_impact_home=fo_impact_home, oz=oz, last=last, full=full, ot_home=ot_home,
+                pre_home=pre_home)
 
 
 if __name__ == "__main__":

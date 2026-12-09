@@ -2,7 +2,7 @@
 title: "NBA in-game win probability, shot quality and expected points"
 dek: "The swing chart, who moved it, and how many points each team's shots were worth."
 sport: nba
-version: "1.1"
+version: "1.2"
 updated: 2026-12-09
 order: 41
 ---
@@ -18,7 +18,8 @@ official final, the recap is held and not posted.
 We treat the rest of the game as a random walk in the score (Stern 1994). With home margin $M$, time left $t$ seconds,
 $\tau = t / 2880$ the share of regulation left, possession $c \in \{+1, 0, -1\}$ (home ball, loose or dead, away ball)
 the points still to come from a free-throw trip in progress $F$ (0.77 per free throw left, signed for the shooting
-team) and the pregame expected margin $\mu_0$ from our ratings:
+team) and the pregame expected margin $\mu_0$ printed in the recap header (our team rating with home court,
+back-to-backs and injuries; see the ratings page):
 
 $$
 \mu = M + F + c \cdot v(t) + \mu_0\,\frac{\sigma_L}{\sigma}\,\tau, \qquad v(t) = 0.55\,\sqrt{\min(t/24,\ 1)},
@@ -30,7 +31,7 @@ $$
 
 $v(t)$ is the value of having the ball: 0.55 points with a full shot clock (about half of the 1.1 points a possession
 yields), less as time runs out. The pregame edge fades in proportion to time left. It is scaled by $\sigma_L / \sigma$,
-with $\sigma = 13.3$ the spread used for the pregame chance, so the curve starts exactly at the pregame chance printed in
+with $\sigma = 11.5$ the scale used for the pregame chance, so the curve starts exactly at the pregame chance printed in
 the recap header. A pure Brownian motion would have $\gamma = 0.5$; $\sigma_L$, $\gamma$ and the possession value were
 chosen by minimizing log loss on every 2026-27 play. At the final horn $W$ is 1, 0, or 0.5 for a tie going to overtime.
 
@@ -39,15 +40,16 @@ and the pregame margins here use full-season ratings):
 
 | Predicted | Plays | Mean predicted | Home won |
 |---|---|---|---|
-| 0 to 10% | 22,637 | 0.029 | 0.041 |
-| 20 to 30% | 13,096 | 0.250 | 0.244 |
-| 40 to 50% | 16,408 | 0.450 | 0.420 |
-| 50 to 60% | 16,756 | 0.550 | 0.515 |
-| 70 to 80% | 14,245 | 0.751 | 0.730 |
-| 90 to 100% | 29,578 | 0.974 | 0.979 |
+| 0 to 10% | 22,332 | 0.028 | 0.040 |
+| 20 to 30% | 12,440 | 0.250 | 0.227 |
+| 40 to 50% | 15,349 | 0.450 | 0.417 |
+| 50 to 60% | 15,975 | 0.550 | 0.483 |
+| 70 to 80% | 14,299 | 0.751 | 0.698 |
+| 90 to 100% | 31,486 | 0.973 | 0.976 |
 
-Out of sample, scored once per game minute with walk-forward pregame ratings, the Brier score is 0.1597 this season and
-0.1476 on the 2025-26 season; a model with only score and time scores 0.1720 and 0.1633.
+Home teams have won 51% of games this season, fewer than the ratings' home edge expects, which is why the middle rows
+run high. Out of sample, scored once per game minute with walk-forward pregame ratings, the Brier score is 0.1552 this
+season and 0.1458 on the 2025-26 season; a model with only score and time scores 0.1720 and 0.1633.
 
 ## Win probability added
 $\mathrm{WPA}_k = W_k - W_{k-1}$ for play $k$, signed for the acting player's team and credited to the player who made
@@ -101,6 +103,9 @@ $$
 the validation printout).
 
 ## Changelog
+- **1.2 (Dec 9, 2026):** the pregame margin is now the shared team rating's (with back-to-backs and injuries) and the
+  scaling uses its 11.5, so the curve still starts at the recap's pregame chance. Out-of-sample Brier improved from
+  0.1597 to 0.1552 this season and from 0.1476 to 0.1458 on 2025-26. Calibration table refreshed.
 - **1.1 (Dec 9, 2026):** running score rebuilt from scoring plays (recaps held when it does not match the final); the
   curve now starts at the printed pregame chance; possession value corrected to 0.55 on this page (the code always used
   0.55); free-throw term added to the formula as the code has it; calibration table refreshed through Dec 8.

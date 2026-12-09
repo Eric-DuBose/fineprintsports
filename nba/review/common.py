@@ -1,11 +1,12 @@
 """Shared helpers for the NBA model review (nba/review/). Read-only with respect to the repo: nothing here writes
 into nba/data/. Scratch output goes to /tmp/nba-review/.
 
-The rating code below is a parametric copy of the three production rating systems:
+The rating code below is a parametric copy of the rating systems. Until Dec 9 2026 production had three:
   models.power        y = real net rating per 100,                 lam 8, half-life 40, no prior
   predict.ratings     y = 0.7 real + 0.3 shot-quality net per 100, lam 8, half-life 40, no prior
   season_sim.ratings  same target as predict, ridge toward half of last season's adjusted net rating, fading by 25 GP
-`check_against_repo()` asserts that the copies reproduce the repo functions to 1e-9 on the current season.
+Since Dec 9 there is one (models.rating; the other two names are wrappers): real margin, fading prior, home edge half
+fitted and half 2.5 per 100. `check_against_repo()` asserts that the copy reproduces it to 1e-9 on the current season.
 """
 import json, math, pathlib, sys
 import numpy as np, pandas as pd
@@ -23,6 +24,9 @@ import model as OLD         # noqa: E402
 from teams import abbr      # noqa: E402
 
 SQ2 = math.sqrt(2)
+# The rating systems as published before the Dec 9 2026 upgrades (recap: models.power, card: predict.ratings), pinned
+# here so the review scripts keep scoring "today's model" after production moved to the shared rating.
+OLD_RECAP_SD, OLD_CARD_SD, OLD_W_SHOT, OLD_B2B = 13.3, 13.5, 0.30, 1.5
 
 
 def phi(x):
@@ -83,8 +87,10 @@ def poss(fga, orb, tov, fta, fga_o, orb_o, tov_o, fta_o):
 
 def current_games():
     """One row per 2026-27 final: date (ET), home, away, scores, possessions, net per 100, xm (cached shot-quality margin)."""
+    import csv
     t = M.tg(); h = t[t.home].copy()
-    xm = P._xm()
+    f = NBA / "data" / "xmargin.csv"
+    xm = {r["game_id"]: float(r["xm"]) for r in csv.DictReader(open(f))} if f.exists() else {}
     g = pd.DataFrame({"game_id": h.game_id.astype(str), "date": h.date, "home": h.team, "away": h.opp,
                       "home_score": h.pts, "away_score": h.pts_o, "poss": h.poss, "net": h.net})
     g["xm"] = g.game_id.map(xm)
@@ -152,14 +158,15 @@ def prior_2025_26():
 
 
 def check_against_repo(asof="2026-12-01"):
+    """The shared production rating (models.rating, predict.ratings, season_sim.ratings since Dec 9 2026) equals the
+    parametric copy: real-margin target, fading prior, home edge half fitted and half 2.5 per 100."""
     g = current_games()
-    r1, h1, p1 = M.power(asof); a = ridge(g, asof)
-    r2, h2, p2 = P.ratings(asof); b = ridge(g, asof, w_shot=P.W_SHOT)
-    r3, h3, p3 = SS.ratings(asof); c = ridge(g, asof, w_shot=P.W_SHOT, prior=prior_2025_26())
-    assert np.allclose(r1.sort_index().values, a[0].sort_index().values, atol=1e-9) and abs(h1 - a[1]) < 1e-9 and abs(p1 - a[2]) < 1e-9
-    assert np.allclose(r2.sort_index().values, b[0].sort_index().values, atol=1e-9) and abs(h2 - b[1]) < 1e-9
-    c3 = c[0].copy(); c3.index = [abbr(k) for k in c3.index]
-    assert np.allclose(r3.sort_index().values, c3.sort_index().values, atol=1e-9) and abs(h3 - c[1]) < 1e-9
+    c = ridge(g, asof, prior=prior_2025_26(), lam0=SS.LAM, fade_gp=SS.FADE_GP, lam_floor=SS.LAM_FLOOR)
+    hca = 0.5 * c[1] + 0.5 * M.HCA_FIXED
+    for r, h, p in (M.rating(asof), M.power(asof), P.ratings(asof)):
+        assert np.allclose(r.sort_index().values, c[0].sort_index().values, atol=1e-9) and abs(h - hca) < 1e-9 and abs(p - c[2]) < 1e-9
+    r3, h3, _ = SS.ratings(asof); c3 = c[0].copy(); c3.index = [abbr(k) for k in c3.index]
+    assert np.allclose(r3.sort_index().values, c3.sort_index().values, atol=1e-9) and abs(h3 - hca) < 1e-9
     return True
 
 

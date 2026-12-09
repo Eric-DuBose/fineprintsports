@@ -3,7 +3,8 @@
 Leave one season out (each season scored by models fit on the other five, as nhl/game/validate.py), one state per
 game per minute (the last event in that minute). Production clips the skater edge to [-1, 1] (gamedata.wp_at), and so
 does this script. Models compared on identical states:
-  v0           gamedata.fit_wp + wp_home, exactly as shipped
+  v0           the recipe shipped until Dec 9 (raw skater edge, no prior), kept below as fit_v0 / wp_v0 since gamedata
+               now runs v2 (pregame prior; tested in upgrade_review.py)
   score_time   baseline: logistic on D/sqrt(r+.01), D, r (no skaters)
   home_rate    baseline: training-fold home win rate
   coin         0.5
@@ -18,7 +19,33 @@ import common as C  # first: sets OMP_NUM_THREADS before numpy/sklearn load
 import numpy as np, pandas as pd
 from sklearn.linear_model import LogisticRegression
 import common as C
-import gamedata
+
+
+def fit_v0(ev_all):
+    """Live win probability v0 as shipped Dec 7 to Dec 9, 2026 (gamedata.fit_wp at that time)."""
+    e = ev_all.sort_values(["game_id", "idx"])
+    r = C.results(); y = r.home_win
+    reg = e[e.period <= 3]
+    isg = reg.type == "goal"
+    reg = reg.assign(hg=(isg & (reg.team_id == reg.home_id)).groupby(reg.game_id).cumsum(),
+                     ag=(isg & (reg.team_id != reg.home_id)).groupby(reg.game_id).cumsum())
+    reg = reg[pd.to_numeric(reg.situation, errors="coerce").notna()]
+    sit = pd.to_numeric(reg.situation).astype(int).astype(str).str.zfill(4)
+    sk = sit.str[2].astype(int) - sit.str[1].astype(int)
+    rem = (3600 - ((reg.period - 1) * 1200 + reg.sec)).clip(lower=0) / 3600
+    rr = np.sqrt(rem + 0.01); D = reg.hg - reg.ag
+    m = LogisticRegression(C=10, max_iter=500).fit(np.column_stack([D / rr, sk / rr * 0.1, D, rem]), y.reindex(reg.game_id).values)
+    games = e.game_id.unique(); ot_games = e[e.period >= 4].game_id.unique()
+    return m, float(y.reindex(games)[np.isin(games, ot_games)].mean())
+
+
+def wp_v0(model, ot_home, minute, diff, sk):
+    if minute >= 60:
+        if diff: return 1.0 if diff > 0 else 0.0
+        return float(min(.95, max(.05, ot_home + 0.12 * np.sign(sk))))
+    rem = max(0.0, (60 - minute) / 60); rr = np.sqrt(rem + 0.01)
+    return float(model.predict_proba([[diff / rr, sk / rr * 0.1, diff, rem]])[0, 1])
+
 
 ev = C.events()
 res = C.results()
@@ -59,10 +86,10 @@ KINDS = ["score_time", "v1_eff", "v1_prior", "v1_ppleft"]
 rows, cal, late = [], [], []
 for s in C.SEASONS:
     tr_ev = C.events()[C.events().season != s]
-    m0, ot = gamedata.fit_wp(tr_ev)
+    m0, ot = fit_v0(tr_ev)
     tr, te = reg[reg.season != s], reg[reg.season == s]
     st = te.assign(mb=te.minute.astype(int)).groupby(["game_id", "mb"]).last().reset_index()
-    P = {"v0": np.array([gamedata.wp_home(m0, ot, mi, d, max(-1, min(1, k))) for mi, d, k in zip(st.minute, st.hg - st.ag, st.sk)])}
+    P = {"v0": np.array([wp_v0(m0, ot, mi, d, max(-1, min(1, k))) for mi, d, k in zip(st.minute, st.hg - st.ag, st.sk)])}
     for k in KINDS:
         m = LogisticRegression(C=10, max_iter=2000).fit(X(tr, k), tr.y)
         P[k] = m.predict_proba(X(st, k))[:, 1]
@@ -97,13 +124,13 @@ for n, msk in sub.items():
 out.append("")
 
 # full-data fit for sanity values
-m0, ot = gamedata.fit_wp(C.events())
+m0, ot = fit_v0(C.events())
 san = []
 for (mi, d, k) in [(0, 0, 0), (30, 1, 0), (50, 1, 0), (55, 1, 0), (59, 1, 0), (59.9, 1, 0), (59.98, 1, 0), (55, 0, 1), (59, 0, 1), (59.5, 0, 1), (59, -1, 1), (40, 2, 0), (40, -2, 0), (59, 3, 0)]:
-    san.append(f"| {mi} | {d:+d} | {k:+d} | {gamedata.wp_home(m0, ot, mi, d, k):.3f} |")
+    san.append(f"| {mi} | {d:+d} | {k:+d} | {wp_v0(m0, ot, mi, d, k):.3f} |")
 out += ["## Sanity values, v0 fit on all seasons", "", f"Coefficients (D/sqrt(r), 0.1 k/sqrt(r), D, r): {np.round(m0.coef_[0], 3).tolist()}, intercept {m0.intercept_[0]:.3f}. Overtime home rate {ot:.3f}.", "",
         "| Minute | Home lead | Skater edge | Home win |", "|---|---|---|---|"] + san + [""]
-mono = all(gamedata.wp_home(m0, ot, mi, d + 1, 0) > gamedata.wp_home(m0, ot, mi, d, 0) for mi in np.arange(0, 60, 1) for d in range(-4, 4))
+mono = all(wp_v0(m0, ot, mi, d + 1, 0) > wp_v0(m0, ot, mi, d, 0) for mi in np.arange(0, 60, 1) for d in range(-4, 4))
 out += [f"Win chance rises with the lead at every minute 0 to 59 and every lead -4 to +3: {mono}.", ""]
 # PP effect on a tied game by minute, v0 vs v1_eff (full fit)
 m1 = LogisticRegression(C=10, max_iter=2000).fit(X(reg, "v1_eff"), reg.y)
@@ -113,7 +140,7 @@ def v1(mi, d, pp, enh=0, ena=0):
     return m1.predict_proba(X(dd, "v1_eff"))[0, 1]
 out += ["Gain from a home power play in a tied game (win-chance points), v0 vs v1_eff:", "", "| Minute | v0 | v1_eff |", "|---|---|---|"]
 for mi in (5, 30, 50, 55, 58, 59.5):
-    out.append(f"| {mi} | {100 * (gamedata.wp_home(m0, ot, mi, 0, 1) - gamedata.wp_home(m0, ot, mi, 0, 0)):+.1f} | {100 * (v1(mi, 0, 1) - v1(mi, 0, 0)):+.1f} |")
+    out.append(f"| {mi} | {100 * (wp_v0(m0, ot, mi, 0, 1) - wp_v0(m0, ot, mi, 0, 0)):+.1f} | {100 * (v1(mi, 0, 1) - v1(mi, 0, 0)):+.1f} |")
 out.append("")
 # empirical: tied, home PP (both goalies in), minutes 50-59: home win rate vs not
 e5 = reg[(reg.hg == reg.ag) & (reg.minute >= 50) & (reg.minute < 59.5)]

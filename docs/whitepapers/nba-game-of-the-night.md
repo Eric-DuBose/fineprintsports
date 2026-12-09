@@ -9,8 +9,9 @@ Each morning the tonight card scores every game from 0 to 100 and names the high
 recap later gets the "Game of the Night" kicker and is posted first. The score adds team quality (40 points), the projected
 margin (30), seeding stakes (20) and win streaks (10). The arithmetic is correct and the reason printed on the card matches
 the terms that produced the score. Rebuilt for every night of this season with three or more games (37 nights, 282 games),
-the score had no measurable relation to how close the games finished (Spearman correlation with closeness −0.002) or to
-late drama (0.022). The pick finished within five points on 29.7% of nights against 24.5% for all games, a gap that 37
+the score had no measurable relation to how close the games finished (Spearman correlation with closeness 0.014, with
+the shared rating since Dec 9) or to late drama (0.051). The pick finished within five points on 27.0% of nights against
+24.5% for all games, a gap that 37
 nights cannot separate from chance. The score is an editorial ranking of the best matchup on paper, and the card and
 posts should describe it that way.
 
@@ -54,18 +55,21 @@ games before that date, and the production `gotn_score` ranks the night's games.
 
 | Measure | Pick | All games | n |
 |---|---|---|---|
-| Mean final margin (points) | 12.59 | 12.28 | 37 picks, 282 games |
-| Finished within 5 points | 29.7% | 24.5% | 37, 282 |
-| Mean late-drama swing | 0.739 | 0.686 | 37, 282 |
+| Mean final margin (points) | 12.65 | 12.28 | 37 picks, 282 games |
+| Finished within 5 points | 27.0% | 24.5% | 37, 282 |
+| Mean late-drama swing | 0.674 | 0.673 | 37, 282 |
 
 | Rank correlation over all 282 games | Spearman | p |
 |---|---|---|
-| Score vs closeness of final (−\|margin\|) | −0.002 | 0.971 |
-| Score vs late drama | 0.022 | 0.713 |
-| Projected closeness vs actual closeness | 0.033 | 0.585 |
+| Score vs closeness of final (−\|margin\|) | 0.014 | 0.818 |
+| Score vs late drama | 0.051 | 0.392 |
+| Projected closeness vs actual closeness | 0.043 | 0.472 |
+
+Rerun on December 9 after the card moved to the shared rating and priced injuries (model 14); before, the three
+correlations were -0.002, 0.022 and 0.033, and the picks finished within 5 points 29.7% of the time.
 
 The last row is the root cause: the projected margin carries almost no information about how close a game will finish.
-The card's margin forecasts this season miss by 14.11 points root mean square (model 14 paper). Against an error that
+The card's margin forecasts this season miss by 14.04 points root mean square (model 13 paper). Against an error that
 size, a projected margin of a few points says little about the final margin, and the rank correlation shows it.
 
 ## Sanity checks
@@ -96,7 +100,7 @@ October. The streak term rewards four-game streaks regardless of opponent. With 
 and the field has wide uncertainty: a difference of a few percentage points in close finishes is not detectable.
 
 ## Improvements tested and proposed
-- Tested: whether the projection identifies close finishes (Spearman 0.033, p 0.585). It does not, so improving the margin
+- Tested: whether the projection identifies close finishes (Spearman 0.043, p 0.472 with the shared rating). It does not, so improving the margin
   model will not make the pick better at finding close games.
 - Proposed: describe the pick on the card as the best matchup on paper and keep "projected toss-up" wording only when the
   projected margin is under 2 points; consider moving weight from closeness to quality and stakes, which are at least true
@@ -114,3 +118,6 @@ Rottenberg, S. (1956). The baseball players' labor market. Journal of Political 
 ## Version history
 - 1.0 (Dec 2026): first version, written in the December 9 model review.
 - 1.1 (Dec 9, 2026): error statuses updated after the back-to-back and opening-night fixes; the score is unchanged.
+- 1.2 (Dec 9, 2026): the closeness term now reads the shared-rating margin with injuries (model 14 version 2.0). On Dec 8
+  that moved the pick from Spurs-Grizzlies to Celtics-Hawks (projected 2 points against 4). Walk-forward tables rerun;
+  the score's weights are unchanged.

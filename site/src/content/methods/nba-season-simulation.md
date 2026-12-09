@@ -2,7 +2,7 @@
 title: "NBA season simulation: projected final records"
 dek: "How we play out the rest of the NBA season 10,000 times to get each team's projected final record."
 sport: nba
-version: "1.0"
+version: "2.0"
 updated: 2026-12-09
 order: 40
 ---
@@ -13,21 +13,30 @@ remaining regular-season game on the real schedule is played out with our team r
 It is the same standard as our NFL season simulation.
 
 ## How a season is simulated
-1. **Team ratings.** Each team gets a rating in points per 100 possessions against an average team, from every game this
-   season, adjusted for opponent and home court, with recent games weighted more (40-day half-life). The rating blends the
-   real margin (70%) with the margin the shots deserved (30%), the same input as our nightly win chances.
+1. **Team ratings.** The same rating as our tonight preview and recaps (see the ratings page): points per 100
+   possessions against an average team, from every game this season, adjusted for opponent and home court, with recent
+   games weighted more (40-day half-life), real margins only.
 2. **Preseason prior.** Early in the season the ratings lean on half of last season's adjusted net rating
    (Basketball-Reference). That lean is worth six games on opening night and fades to nothing by 25 games played.
-3. **Each game.** Expected home margin = (rating gap + home court) x league pace / 100, minus 1.5 points for a team on the
+3. **Each game.** Expected home margin = (rating gap + home court) x league pace / 100, minus 2.5 points for a team on the
    second night of a back-to-back. Home court is this season's fitted edge blended 50/50 with the long-run 2.5 points per 100.
-   The result is drawn from a normal curve with a spread of 13.5 points.
 4. **We might have a team wrong.** Before each simulated season every team draws one rating shock, carried through all of
    its games, sized by how uncertain its rating is plus room for injuries and trades. This keeps a hot start's range honest.
+   Each game then adds its own noise, sized so that the home team's chance in a game, averaged over the shocks, is the
+   chance our preview prints before injuries: a normal curve with scale 11.5 on the expected margin.
 5. **Unlisted games.** NBA Cup knockout nights show placeholders until the bracket is set. A team short of 82 listed games
    plays the missing ones against an average opponent on a neutral floor.
 
 ## How well it works
-Walk-forward on 2026-27 games (Oct 27 to Dec 8, 290 games, each predicted with only earlier data), Brier score per game
-(lower is better): no prior .2211, fading prior .2153. Projecting wins from Nov 10, 17 and 24 through Dec 8, mean error per
-team was 1.34 wins, against 1.37 for our old margin formula, 1.56 for .500 the rest of the way and 1.64 for keeping the
-current win percentage. Code: `nba/season_sim.py` (`--validate` reruns the check).
+Tested on four past seasons (2022-23 to 2025-26) from four points in each season, with only data before each point,
+the projected rest-of-season wins missed by 4.98 per team on average, against 5.12 for this simulation before the
+December 9 update and 5.01 for our old one-line margin formula. The 10th to 90th percentile range held the real result
+86% of the time (80% is the aim, so the range is a little wide). This season, projecting from Nov 10, 17 and 24 through
+Dec 8, the mean error was 1.37 wins, the same as the old formula, against 1.56 for .500 the rest of the way and 1.64 for
+keeping the current win percentage. Code: `nba/season_sim.py` (`--validate` reruns this season's check) and
+`nba/review/season_sim_check.py`.
+
+## Changelog
+- **2.0 (Dec 9, 2026):** uses the shared team rating (real margins, back-to-back 2.5) and game noise matched to the
+  preview's chances.
+- **1.0 (Dec 2026):** first published version.

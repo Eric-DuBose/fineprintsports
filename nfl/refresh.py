@@ -86,7 +86,7 @@ def score():
     p["epa_h"] = p.groupby("game_id", group_keys=False).apply(epa_game)
     fa = p.field_goal_attempt == 1
     p["fg_xmake"] = np.nan
-    kd = p.loc[fa, "kick_distance"].fillna(40)
+    kd = np.minimum(p.loc[fa, "kick_distance"].fillna(40).astype(float), M.get("fg_cap", np.inf))   # flat past the curve's low point
     p.loc[fa, "fg_xmake"] = M["fg"].predict_proba(np.c_[kd, kd ** 2])[:, 1]
     la = state & p.wp.notna()
     p["li"] = np.nan

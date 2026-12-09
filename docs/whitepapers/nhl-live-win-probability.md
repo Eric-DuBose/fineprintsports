@@ -1,26 +1,35 @@
-# Live win probability (v0 reviewed; v1 shipped December 9, 2026)
+# Live win probability (v0 reviewed; v1 and v2 shipped 2026-12-09)
 
-Model 3 in the registry. Code: `nhl/game/gamedata.py` (`fit_wp`, `wp_home`, `wp_at`). Review: December 9, 2026.
+Model 3 in the registry. Code: `nhl/game/gamedata.py` (`fit_wp`, `wp_home`, `wp_at`, `WPModel`, `logit_pre`), with the
+pregame chance from `nhl/game/pregame.py` (model 2). Review: December 9, 2026.
 
 ## Summary
 The "How it swung" panel on every recap gives the home team's chance of winning after each goal and each big penalty.
-It is a logistic regression on the goal difference, the time left in regulation and the skater advantage, with a
-fixed rule for overtime. Tested leave-one-season-out on 422,590 game states from 2021-22 to date, it is well
-calibrated (calibration slope 1.01) and far better than the home-team rate (log loss 0.4934 against 0.6908). It is no
-better than the same model without the skater term (0.4935), and that term, trained on states that mix power plays
-with pulled goalies, makes a late power play in a tied game look about twice as valuable as a model that separates the
-two. Adding a pregame strength prior lowers log loss to 0.4829, the largest gain we found. Since December 9 the recap
-runs v1, which separates pulled goalies from power plays (same accuracy, smaller late power-play swings); the prior
-waits for Eric's decision.
+Since v2 (2026-12-09) it starts at the pregame win chance (model 2, computed from games before the recapped one) and
+moves with the goal difference, the time left in regulation, the skater advantage and pulled goalies, with a fixed rule
+for overtime. The pregame chance counts fully at puck drop and fades to about 0.4 of its log-odds by the final horn.
+
+Tested leave-one-season-out on 412,998 game states from 2021-22 to date, v2 lowers log loss from 0.4937 (v1, the model
+it replaces) to 0.4824, a paired difference of -0.0113 (95% interval -0.0143 to -0.0080, bootstrap over games), and it
+is better in all six held-out seasons. It stays calibrated (slope 1.007). The gain is largest early in games (first
+period 0.6462 to 0.6258) and smallest in the last five minutes (0.2092 to 0.2082), where the score dominates.
+
+History: the review found v0 equal to a score-and-time baseline and its skater term overstated late power plays. v1
+(December 9) separated pulled goalies from power plays. v2 adds the pregame prior.
 
 ## What it feeds
-The recap's swing chart and its per-goal numbers, the "big moments" list (penalties that move the chance by 4 points
-or more, at most three), the losing team's peak win chance in the automatic copy ("peaked at 93% with 2:47 left"), and
-`win_chance_after_each_goal_home_pct` in the facts file the copy writer reads.
+The recap's swing chart (its "Puck drop" row is the pregame chance) and its per-goal numbers, the "big moments" list
+(penalties that move the chance by 4 points or more, at most three), the losing team's peak win chance in the automatic
+copy ("peaked at 93% with 2:47 left"), and `win_chance_after_each_goal_home_pct` and `pregame_win_chance_pct` in the
+facts file the copy writer reads. Since v2 the loser's peak is taken from the first goal on: before it the chart only
+carries the pregame chance, and a favorite that lost would otherwise "peak" at puck drop. With no goals there is no
+peak line.
 
 ## Data
 Every play-by-play event with a situation code, 2021-22 to 2026-27 (through December 8, 2026). Each event is labeled
-with whether the home team won the game, shootouts included.
+with whether the home team won the game, shootouts included. v2 also needs each game's pregame chance: in training,
+`pregame.walk_forward` gives every game one from a model refit every 16 games on earlier games; games without one (the
+first weeks of 2021-22, the first season in the data) are left out of the fit.
 
 ## The model
 With $D$ the home goal difference, $r \in [0,1]$ the fraction of regulation left, $k$ the home skaters minus away
@@ -47,12 +56,108 @@ Fitted on all seasons: $\beta_1 = 0.586$, $\beta_2 = 0.139$, $\beta_3 = 0.078$, 
 $\beta_6 = 0.324$, $\beta_7 = -0.386$. The recap fits it without the game being recapped, and the overtime rule uses
 the sign of $k^*$. This is v1_eff below.
 
+**v2 (shipped 2026-12-09).** With $p_0$ the pregame home win chance (model 2, from games before this one, clipped to
+$[0.01, 0.99]$) and $\ell = \operatorname{logit} p_0$:
+
+$$\operatorname{logit} W = \ell\, r + \gamma_1 \frac{D}{u} + \gamma_2 \frac{0.1\,k^*}{u} + \gamma_3 D + \gamma_4 (1 - r)
++ \gamma_5 k^* + \gamma_6 E_H + \gamma_7 E_A + \gamma_8\, \ell\,(1 - r).$$
+
+There is no intercept, and every term but the first is 0 at puck drop (level score, even strength, both goalies in,
+$r = 1$), so $W = p_0$ exactly when the game starts. The weight on the pregame log-odds moves in a straight line from 1
+at puck drop to $\gamma_8$ at the final horn; $\gamma_4$ is home ice beyond what the pregame chance already holds. The
+term $\ell\,r$ is a fixed offset, so `gamedata.WPModel` fits $\gamma$ by L-BFGS on the summed log loss plus
+$\lVert\gamma\rVert^2/20$, the same light ridge penalty as scikit-learn's $C = 10$ in v1. Fitted on all seasons
+(validation data: out-of-sample xG behind the pregame chances):
+$\gamma_1 = 0.598$, $\gamma_2 = 0.662$, $\gamma_3 = 0.037$, $\gamma_4 = 0.040$, $\gamma_5 = -0.034$, $\gamma_6 = 0.280$,
+$\gamma_7 = -0.359$, $\gamma_8 = 0.425$. The overtime rule is unchanged.
+
+The review's form (v2_free below) had a free intercept and free weights on $\ell$ and $\ell\,r$. Pinning the start
+costs nothing measurable (paired difference -0.0000, interval -0.0001 to +0.0001) and makes the chart's first row equal
+the pregame chance printed anywhere else on the recap.
+
 ## Assumptions
-- Goals arrive at a rate that does not depend on who is playing (no team strength).
+- In v0 and v1, goals arrive at a rate that does not depend on who is playing (no team strength). v2 carries team
+  strength only through the pregame chance; nothing in the game itself (shots, xG) updates it.
+- The pregame chance's weight falls in a straight line with time left.
 - The skater edge means the same thing whether it comes from a penalty or a pulled goalie. It does not (below).
 - A power play has the same value however much of it is left.
 
 ## Validation
+
+### Acceptance test for v2 (2026-12-09)
+`python nhl/review/upgrade_review.py` (output `/tmp/nhl-review/upgrade.md`). Leave one season out, one state per game
+per minute (the last event in each minute), regulation only. The pregame chance is model 2 v2.0 run walk-forward on
+out-of-sample xG. v2 is scored through the production functions (`gamedata.fit_wp`, `gamedata.wp_home`); v1 is the
+model merged on December 9, refit on the same folds. States of games without a pregame chance (the first weeks of
+2021-22) are left out for every model, which is why the state count is below the review's 422,590.
+
+| Season | States | v1 | v2 | Home rate |
+|---|---|---|---|---|
+| 2021-22 | 69,041 | 0.4880 | 0.4738 | 0.6909 |
+| 2022-23 | 78,574 | 0.4950 | 0.4823 | 0.6925 |
+| 2023-24 | 78,577 | 0.4864 | 0.4738 | 0.6898 |
+| 2024-25 | 78,638 | 0.4930 | 0.4845 | 0.6875 |
+| 2025-26 | 78,582 | 0.5038 | 0.4966 | 0.6927 |
+| 2026-27 | 29,586 | 0.4981 | 0.4829 | 0.6931 |
+| All | 412,998 | 0.4937 | 0.4824 | 0.6908 |
+
+Log loss shown; Brier pooled: v1 0.1681, v2 0.1632, home rate 0.2489.
+
+Paired differences in log loss per state, 95% intervals from 2,000 bootstrap resamples of games (the states of one game
+move together, so games are resampled whole):
+
+| Comparison | Difference | 95% interval | Seasons better |
+|---|---|---|---|
+| v2 vs v1 | -0.0113 | -0.0143 to -0.0080 | 6 of 6 |
+| v2_free (review form, free intercept) vs v1 | -0.0112 | -0.0143 to -0.0083 | 6 of 6 |
+| v2 vs v2_free | -0.0000 | -0.0001 to +0.0001 | 3 of 6 |
+
+By stage of the game:
+
+| Stage | States | v1 | v2 |
+|---|---|---|---|
+| First period | 135,853 | 0.6462 | 0.6258 |
+| Second period | 135,846 | 0.5214 | 0.5111 |
+| Third period | 141,299 | 0.3205 | 0.3171 |
+| Last 5 minutes | 40,366 | 0.2092 | 0.2082 |
+
+Calibration of v2, all folds pooled (slope 1.007; v1 1.012):
+
+| Predicted home win | States | Mean predicted | Home won |
+|---|---|---|---|
+| 0 to 10% | 42,248 | 0.033 | 0.027 |
+| 10 to 20% | 26,360 | 0.151 | 0.156 |
+| 20 to 30% | 30,441 | 0.251 | 0.267 |
+| 30 to 40% | 32,636 | 0.350 | 0.345 |
+| 40 to 50% | 46,439 | 0.455 | 0.461 |
+| 50 to 60% | 62,069 | 0.548 | 0.539 |
+| 60 to 70% | 42,337 | 0.647 | 0.652 |
+| 70 to 80% | 37,825 | 0.751 | 0.754 |
+| 80 to 90% | 34,371 | 0.850 | 0.848 |
+| 90 to 100% | 58,272 | 0.967 | 0.968 |
+
+v1 put 137,121 states (a third) in the 50 to 60% bin because every tied state started near 53%; v2 spreads them by
+matchup and stays calibrated in every bin.
+
+A note on leakage: a training game's pregame chance comes from a model fit on games before it, which for a held-out
+season can include that season's games when the training game comes later. That touches only the coefficient on the
+pregame log-odds, never a held-out game's own inputs, and is far too small to matter.
+
+The production check (`python nhl/game/validate.py`, `nhl/game/VALIDATION.md`, rerun 2026-12-09) runs the shipped
+code end to end, pregame chances included, on its own out-of-sample xG. It agrees with the acceptance test to within
+0.0005 per season:
+
+| Season | States | Log loss | Brier | Calibration slope |
+|---|---|---|---|---|
+| 2021-22 | 69,041 | 0.4737 | 0.1598 | 1.07 |
+| 2022-23 | 78,574 | 0.4825 | 0.1630 | 0.96 |
+| 2023-24 | 78,577 | 0.4735 | 0.1600 | 1.03 |
+| 2024-25 | 78,638 | 0.4847 | 0.1643 | 1.00 |
+| 2025-26 | 78,582 | 0.4971 | 0.1691 | 1.01 |
+| 2026-27 | 29,586 | 0.4829 | 0.1623 | 0.95 |
+| All (state-weighted) | 412,998 | 0.4825 | 0.1633 | |
+
+### Review of v0 (December 9)
 Leave one season out: each season is scored by a model fit on the other five, at one state per game per minute (the
 last event in each minute), so long and busy games do not dominate (`python nhl/review/wp_review.py`, output
 `/tmp/nhl-review/wp.md`). Models on the same states: v0 as shipped (calling `fit_wp` and `wp_home`); a score-and-time
@@ -75,7 +180,7 @@ Log loss shown; Brier scores pooled: v0 0.1680, score and time 0.1680, v1_prior 
 0.2500. v1_eff matches v0 to four decimals (0.4934) and v1_ppleft is within 0.0001 of v1_prior (0.4828). The pooled rows are
 state-weighted means of the season rows.
 
-The shipped v1 (`python nhl/game/validate.py`, `nhl/game/VALIDATION.md`, rerun December 9) reproduces v1_eff season by
+Before v2, the shipped v1 (`python nhl/game/validate.py`, rerun on December 9) reproduced v1_eff season by
 season: 0.4873, 0.4950, 0.4864, 0.4929, 0.5038 and 0.4981, calibration slopes 0.95 to 1.07.
 
 Calibration of v0, all folds pooled (calibration slope 1.013, intercept $-0.005$):
@@ -106,6 +211,43 @@ Subsets, all folds:
 | First period | 138,768 | 0.6456 | 0.6264 | 0.96 | 0.97 |
 
 ## Sanity checks
+v2, fit on all seasons (the acceptance-test data), home win chance:
+
+| Pregame home chance | Minute 0, tied | Minute 20, tied | Minute 40, tied | Minute 55, tied | Minute 30, home +1 | Minute 55, home +1 | Minute 58, tied, home power play |
+|---|---|---|---|---|---|---|---|
+| 35% | 0.350 | 0.381 | 0.412 | 0.436 | 0.612 | 0.851 | 0.512 |
+| 50% | 0.500 | 0.503 | 0.507 | 0.509 | 0.710 | 0.884 | 0.580 |
+| 65% | 0.650 | 0.626 | 0.601 | 0.582 | 0.792 | 0.911 | 0.645 |
+
+- The chance at puck drop equals the pregame chance for 49 values from 2% to 98% (to machine precision).
+- It rises with the lead at every minute 0 to 59 and every lead -4 to +3, for three pregame chances, and it rises with
+  the pregame chance at every minute and lead -3 to +3.
+- In a tied game the chance drifts from the pregame number toward about 52% for the home team as time runs out, which
+  is what a fading prior should do.
+- Power plays late in tied games are worth more in v2 than in v1. Gain from a home power play in a tied game, both
+  goalies in, pregame 50%: v2 +0.9, +1.5, +3.1, +4.5, +7.0 and +11.1 points at minutes 5, 30, 50, 55, 58 and 59.5,
+  against v1's +1.7, +1.9, +2.2, +2.5, +3.1 and +3.9. The fitted terms moved ($\gamma_2 = 0.662$ on the scaled edge
+  against v1's 0.139; $\gamma_5 = -0.034$ against 0.056) once team strength was in the model. The data side with v2.
+  Tied regulation states with both goalies in, one per game-minute, all seasons (fit on all seasons, so in sample):
+
+| Minutes | Edge | Game-minutes | Home won | v1 mean | v2 mean |
+|---|---|---|---|---|---|
+| 50 to 55 | home power play | 507 | 0.570 | 0.546 | 0.561 |
+| 50 to 55 | even | 6,049 | 0.524 | 0.523 | 0.528 |
+| 50 to 55 | away power play | 432 | 0.500 | 0.499 | 0.490 |
+| 55 to 58 | home power play | 216 | 0.583 | 0.549 | 0.585 |
+| 55 to 58 | even | 3,727 | 0.531 | 0.521 | 0.525 |
+| 55 to 58 | away power play | 228 | 0.408 | 0.494 | 0.460 |
+| 58 to 60 | home power play | 142 | 0.606 | 0.558 | 0.633 |
+| 58 to 60 | even | 2,672 | 0.539 | 0.520 | 0.525 |
+| 58 to 60 | away power play | 101 | 0.307 | 0.484 | 0.422 |
+
+  The samples are small and game-minutes within a game are correlated, but in every late bucket v1's power-play
+  effect is too small and v2's is closer. The December 9 review compared models with the average over minutes 50 to 59
+  (about 4 points) and judged v0's +8.1 at minute 58 too large; split by minute, the last two minutes show an effect
+  that size. So v2 will flag more late penalties as big moments (4 points or more) than v1 did, and that is what the
+  data support.
+
 Values from v0 fit on all seasons:
 
 | Minute | Home lead | Skater edge | Home win |
@@ -152,15 +294,16 @@ adjustment is a little large for the away side, within the noise for the home si
 | Dead code: `_states` is never called and `ot` in `fit_wp` is unused. | `gamedata.py:18-27`, `:59` | cosmetic | fixed Dec 9: removed |
 
 ## Limitations
-- No team strength: every game starts at 54% for the home team, whatever the matchup (fixed by the prior, below).
-- No shot pressure: a team outshooting the other 15 to 3 gets no credit until it scores.
+- Team strength enters only before the game. A team that dominates play but has not scored gets no credit until it
+  scores (no shot pressure term).
+- The pregame chance comes from a model with its own limits (model 2): no goaltending, no special teams, no roster
+  changes over the summer.
 - The overtime rule is fixed, not fit, and the 0.12 is a working value.
 - One row per event in the fit weights busy stretches more; the validation scores one state per minute to avoid that.
 
 ## Improvements (tested, ranked by gain per hour)
-1. Pregame strength prior (held for Eric): add the pregame model's log-odds and its product with time left. Log loss 0.4934 to 0.4829
-   (-0.0105, about 2%), Brier 0.1680 to 0.1634; the first period improves most (0.6456 to 0.6264). Needs the
-   calibrated pregame model first; about two hours with tests.
+1. Pregame strength prior: log loss 0.4937 to 0.4824 (-0.0113, interval -0.0143 to -0.0080), better in all six
+   held-out seasons. Done 2026-12-09 (v2), with the start pinned to the pregame chance.
 2. Separate pulled goalies from power plays (v1_eff). No change in log loss, but the late power-play swings drop to
    what the data supports. Done December 9.
 3. Time left in the power play: no measurable gain (0.4829 to 0.4828). Not worth adding.
@@ -168,8 +311,10 @@ adjustment is a little large for the away side, within the noise for the home si
 
 ## How to reproduce
 ```
-python nhl/review/pregame_review.py   # builds the pregame prior cache used by v1_prior
-python nhl/review/wp_review.py        # about an hour single-threaded on a busy machine; writes /tmp/nhl-review/wp.md
+python nhl/review/upgrade_review.py  # v2 acceptance test against v1; about 4 minutes; writes /tmp/nhl-review/upgrade.md
+python nhl/game/validate.py          # production v2, leave one season out; writes nhl/game/VALIDATION.md
+python nhl/review/pregame_review.py   # review of v0: builds the pregame prior cache used by v1_prior
+python nhl/review/wp_review.py        # review of v0 (kept as fit_v0 / wp_v0 in the script); about an hour
 ```
 
 ## Version history
@@ -177,6 +322,10 @@ python nhl/review/wp_review.py        # about an hour single-threaded on a busy 
 - Review (December 9, 2026): leave-one-season-out validation with baselines, skater-term finding, prior tested.
 - 1.0 (2026-12-09): v1 shipped (effective skater edge, pulled-goalie terms, edge clipped to plus or minus 2, fit without
   the recapped game); dead code removed.
+- 2.0 (2026-12-09): pregame prior (model 2 v2.0, from games before the recapped one) entered as a fading offset, start
+  pinned to the pregame chance, fit by `gamedata.WPModel`; games without a pregame chance left out of training; the
+  recap's loser peak counted from the first goal on; `pregame_win_chance_pct` added to the facts file. Eric approved
+  shipping on December 9 on the condition that it beat v1 on held-out seasons.
 
 ## References
 - Brier, G. W. (1950). Verification of forecasts expressed in terms of probability. *Monthly Weather Review* 78(1), 1-3.

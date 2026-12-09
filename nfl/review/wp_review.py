@@ -25,7 +25,8 @@ OUT = {}
 
 def fit_ep(seasons):
     T = pd.concat([next_score_labels(load(y)) for y in seasons]); T = T[state_mask(T)]
-    m = HistGradientBoostingClassifier(max_iter=400, learning_rate=0.05, max_leaf_nodes=31, min_samples_leaf=200, random_state=0)
+    m = HistGradientBoostingClassifier(max_iter=200, learning_rate=0.05, max_leaf_nodes=31, min_samples_leaf=1000, l2_regularization=10.0,
+                                       early_stopping=False, random_state=0)   # deployed EP specification since Dec 9 2026
     return m.fit(ep_feats(T), T.ns)
 
 

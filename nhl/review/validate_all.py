@@ -11,7 +11,7 @@ import os, subprocess, sys, time
 
 os.environ.setdefault("OMP_NUM_THREADS", "1")
 os.environ.setdefault("MAXG", "10")   # scenarios back-test: nights with up to 10 games in a conference
-ORDER = ["standings", "scenarios", "labels", "pregame", "wp", "xg", "dtw", "dtw_seed", "xg_drift", "goalie", "faceoff", "gamescore", "gotn", "recap_facts"]
+ORDER = ["standings", "scenarios", "labels", "pregame", "wp", "upgrade", "xg", "dtw", "dtw_seed", "xg_drift", "goalie", "faceoff", "gamescore", "gotn", "recap_facts"]
 HERE = os.path.dirname(os.path.abspath(__file__))
 pick = sys.argv[1:] or ORDER
 bad = []

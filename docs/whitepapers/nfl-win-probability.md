@@ -1,8 +1,8 @@
 # FP-WP: house NFL win probability
 
-Version 2.2 (review of December 9, 2026; fixes shipped the same day). Registry entry 23. Code: `nfl/wp_model.py` (`feats`, `fit`, `apply`,
+Version 2.3 (December 9, 2026: refit on the retrained EP model). Registry entry 23. Code: `nfl/wp_model.py` (`feats`, `fit`, `apply`,
 `train`), swing-play selection in `nfl/recap.py` (lines 267 to 278). Review scripts: `nfl/review/wp_review.py`,
-`nfl/review/wp_improve.py`.
+`nfl/review/wp_improve.py`, `nfl/review/upgrades.py wp`.
 
 ## Summary
 
@@ -13,6 +13,8 @@ test season, it beats nflverse's model without the market and a score-and-clock 
 vs 0.1713 and 0.1729 on 2026). It loses narrowly to nflverse's market-informed `vegas_wp` in every season tested,
 by 0.002 to 0.003 in Brier. The review found one silent fallback that can move a published chance by up to 40 points:
 a game with no spread in the data is treated as a pick'em without any warning. WPA adds up to the result exactly.
+On December 9 the house EP model was retrained (EP paper, candidate B) and FP-WP was refit on it; on seasons neither
+model saw, the refit scores the same as before within 0.0002 Brier.
 
 ## What it feeds
 
@@ -29,7 +31,7 @@ through Week 13 with a nflverse benchmark. Labels: the offense won; ties are dro
 
 For each snap or kickoff $k$, with offense score difference $s_k$, share of regulation elapsed
 $e_k = 1 - t_k/3600$ ($e_k = 1$ in overtime), house expected points $\mathrm{EP}_k$ (kickoffs use the league-average
-value of a kickoff for the receiving team, 1.117 points), and pregame spread for the offense $v$,
+value of a kickoff for the receiving team, 1.117 points with either EP model), and pregame spread for the offense $v$,
 
 $$W_k = \Pr(\text{offense wins} \mid x_k),\quad x_k = \big(s_k,\ s_k + \mathrm{EP}_k,\ s_k e^{4 e_k},\ v e^{-4 e_k},\ v,\ e_k,\ t_k,\ h_k,\ \text{half},\ \text{OT},\ \text{down},\ \text{distance},\ \ell_k,\ \tau^o_k,\ \tau^d_k,\ r_k,\ \kappa_k\big).$$
 
@@ -60,55 +62,74 @@ log loss are the standard proper scores for such forecasts.
 
 ## Validation
 
-Every test season is scored by models that never saw it (`python nfl/review/wp_review.py`): for 2023 to 2025 the EP
-model is refit on the four seasons before and FP-WP on 2016 through the season before; 2026 uses the deployed pickles
-(EP fit 2022 to 2025, FP-WP fit 2016 to 2025). The same states are scored by every model.
+Every test season is scored by models that never saw it (`python nfl/review/wp_review.py`, rerun December 9 with the
+shipped EP setting): for 2023 to 2025 the EP model is refit on the four seasons before and FP-WP on 2016 through the
+season before; 2026 uses the deployed pickles (EP fit 2022 to 2025, FP-WP fit 2016 to 2025). The same states are
+scored by every model. Only the two FP-WP columns depend on EP, so only they changed.
 
 | Season | States | FP-WP | nflverse `vegas_wp` (market) | nflverse `wp` (no market) | FP-WP without spread | Score and clock only |
 |---|---|---|---|---|---|---|
 | Brier | | | | | | |
-| 2023 | 44,763 | 0.1529 | 0.1499 | 0.1593 | 0.1607 | 0.1638 |
-| 2024 | 44,432 | 0.1387 | 0.1364 | 0.1570 | 0.1579 | 0.1601 |
-| 2025 | 43,514 | 0.1600 | 0.1581 | 0.1721 | 0.1721 | 0.1742 |
-| 2026 | 30,005 | 0.1579 | 0.1552 | 0.1713 | 0.1694 | 0.1729 |
+| 2023 | 44,763 | 0.1530 | 0.1499 | 0.1593 | 0.1607 | 0.1638 |
+| 2024 | 44,432 | 0.1385 | 0.1364 | 0.1570 | 0.1577 | 0.1601 |
+| 2025 | 43,514 | 0.1600 | 0.1581 | 0.1721 | 0.1720 | 0.1742 |
+| 2026 | 30,005 | 0.1579 | 0.1552 | 0.1713 | 0.1695 | 0.1729 |
 | Log loss | | | | | | |
-| 2023 | | 0.4614 | 0.4514 | 0.4750 | 0.4788 | 0.4863 |
-| 2024 | | 0.4214 | 0.4155 | 0.4635 | 0.4650 | 0.4705 |
-| 2025 | | 0.4788 | 0.4728 | 0.5070 | 0.5085 | 0.5152 |
-| 2026 | | 0.4760 | 0.4690 | 0.5047 | 0.5016 | 0.5096 |
+| 2023 | | 0.4619 | 0.4514 | 0.4750 | 0.4788 | 0.4863 |
+| 2024 | | 0.4210 | 0.4155 | 0.4635 | 0.4647 | 0.4705 |
+| 2025 | | 0.4789 | 0.4728 | 0.5070 | 0.5084 | 0.5152 |
+| 2026 | | 0.4761 | 0.4690 | 0.5047 | 0.5018 | 0.5096 |
 | AUC | | | | | | |
 | 2023 | | 0.860 | 0.865 | 0.848 | 0.845 | 0.838 |
 | 2024 | | 0.885 | 0.890 | 0.851 | 0.849 | 0.844 |
 | 2025 | | 0.848 | 0.850 | 0.821 | 0.821 | 0.817 |
 | 2026 | | 0.851 | 0.856 | 0.823 | 0.828 | 0.821 |
 
-A coin flip scores 0.25 and 0.693. The 2025 published number (`wp_validation.json`, Brier 0.1598) used an EP model
-that had seen 2025; the clean refit gives 0.1600, so the leak did not matter.
+A coin flip scores 0.25 and 0.693. Before the refit FP-WP scored 0.1529, 0.1387, 0.1600 and 0.1579 Brier in 2023 to
+2026. The 2025 number in `wp_validation.json` (0.1597) uses an EP model that had seen 2025; the clean refit gives
+0.1600, so the leak still does not matter.
 
-By part of the game, 2026 Brier (FP-WP vs `vegas_wp`): first three quarters 0.1791 vs 0.1762; fourth quarter 0.1006
-vs 0.0981; last five minutes 0.0836 vs 0.0823; overtime (207 states, 12 games) 0.1345 vs 0.1339. In the fourth quarter
-FP-WP without the spread does slightly better than FP-WP in 2023, 2025 and 2026 (2026: 0.0985 vs 0.1006).
+### The refit, paired
 
-Overtime by season (Brier, FP-WP vs `vegas_wp`): 2023, 0.328 vs 0.262 (236 states, AUC 0.42); 2024, 0.139 vs 0.150;
-2025, the first season under the new regular-season rule, 0.165 vs 0.181 (261 states, 15 games); 2026, 0.135 vs 0.134.
+`python nfl/review/upgrades.py wp` refits both EP settings on the four seasons before each test season and FP-WP on
+each from 2016 through the season before, then scores the same states. Differences are new minus old per state, with
+95% intervals from 2,000 bootstrap draws resampling games.
+
+| Test season | States | Brier, old EP | Brier, new EP | Brier difference (95% interval) | Log loss difference (95% interval) |
+|---|---|---|---|---|---|
+| 2024 | 44,432 | 0.13845 | 0.13846 | +0.00001 (−0.00014 to +0.00017) | +0.00004 (−0.00037 to +0.00049) |
+| 2025 | 43,514 | 0.16009 | 0.15994 | −0.00015 (−0.00042 to +0.00010) | −0.00037 (−0.00100 to +0.00027) |
+| 2026 | 30,005 | 0.15790 | 0.15793 | +0.00002 (−0.00019 to +0.00024) | +0.00027 (−0.00034 to +0.00087) |
+| Pooled | 117,951 | | | −0.00004 (−0.00017 to +0.00008) | −0.00005 (−0.00037 to +0.00026) |
+
+A tie. The interval does not exclude a loss, but the worst end (0.0002 Brier) is a tenth of the gap to nflverse and a
+twenty-fifth of the gate's allowance. FP-WP reads the EP model, so it was refit together with the EP change that did
+pass its own test.
+
+By part of the game, 2026 Brier (FP-WP vs `vegas_wp`): first three quarters 0.1791 vs 0.1762; fourth quarter 0.1007
+vs 0.0981; last five minutes 0.0837 vs 0.0823; overtime (207 states, 12 games) 0.1341 vs 0.1339. In the fourth quarter
+FP-WP without the spread does slightly better than FP-WP in 2023 and 2026 (2026: 0.0987 vs 0.1007).
+
+Overtime by season (Brier, FP-WP vs `vegas_wp`): 2023, 0.334 vs 0.262 (236 states); 2024, 0.141 vs 0.150;
+2025, the first season under the new regular-season rule, 0.166 vs 0.181 (261 states, 15 games); 2026, 0.134 vs 0.134.
 
 Calibration, 2026:
 
 | Predicted (bin mean) | States | Observed |
 |---|---|---|
-| 0.039 | 4,427 | 0.050 |
-| 0.149 | 2,813 | 0.189 |
-| 0.250 | 2,892 | 0.258 |
-| 0.349 | 2,328 | 0.348 |
-| 0.450 | 2,378 | 0.433 |
-| 0.550 | 2,286 | 0.534 |
-| 0.649 | 2,666 | 0.671 |
-| 0.750 | 2,821 | 0.758 |
-| 0.850 | 2,963 | 0.792 |
-| 0.961 | 4,431 | 0.931 |
+| 0.038 | 4,408 | 0.052 |
+| 0.149 | 2,829 | 0.189 |
+| 0.251 | 2,898 | 0.254 |
+| 0.349 | 2,345 | 0.350 |
+| 0.450 | 2,347 | 0.435 |
+| 0.551 | 2,299 | 0.537 |
+| 0.649 | 2,676 | 0.669 |
+| 0.750 | 2,842 | 0.757 |
+| 0.850 | 2,959 | 0.794 |
+| 0.962 | 4,402 | 0.930 |
 
-The model is too sure of itself at both ends: states it puts at 85% won 79% of the time (2025: 84.9% predicted, 78.9%
-observed). The opening kickoff differs from `vegas_wp` by 2.6 to 2.9 points on average in each season.
+The model is too sure of itself at both ends: states it puts at 85% won 79% of the time. The opening kickoff differs
+from `vegas_wp` by 2.6 to 3.0 points on average in each season.
 
 ## Sanity checks
 
@@ -125,7 +146,7 @@ observed). The opening kickoff differs from `vegas_wp` by 2.6 to 2.9 points on a
 |---|---|---|---|---|
 | W1 | could publish wrong | `wp_model.py` 49 and 89 to 91 | A missing spread becomes 0 (pick'em) with no warning. `apply` tries `raw/games.csv` first, but a live game whose line is missing there too gets a chart that ignores the market, up to 40 points off at kickoff. | fixed Dec 9: `apply` never fills a missing spread with 0. With `missing="raise"` (the default) it raises `NoSpread`; season scoring (`refresh.py`) uses `missing="skip"`, which leaves only that game without win probability and prints a warning, `recap.py` then stops with "HOLD: ... no pregame spread", `run.py` prints "<game>: HELD, ..." and exits 1, and `live.py` logs the hold and drafts nothing, so the other games of the window still go out. No 2026 game is affected today |
 | W2 | validation reporting | `wp_model.py` 124 to 134 | The 2025 validation uses an EP model trained on 2022 to 2025. Measured effect: 0.0002 Brier. | documented |
-| W3 | inherited | `models.py` | The EP faults in the EP paper (E1) enter FP-WP through $s + \mathrm{EP}$. | see EP paper |
+| W3 | inherited | `models.py` | The EP faults in the EP paper (E1) enter FP-WP through $s + \mathrm{EP}$. | fixed Dec 9 with E1: EP retrained, FP-WP refit on it (`validate.py --retrain`: all FP-WP gates pass) |
 | W4 | cosmetic | `nfl/validate.py` 37 to 46 | The FP-WP gate reads the saved JSON and does not recompute unless `--retrain` is passed, so a weekly run checks last month's numbers. | fixed Dec 9: every run adds "2026 to date, saved model", scored from the rescored season file with the same gates (today 192 games, Brier 0.1579 vs 0.1552, AUC 0.851, gap 0.058, pass) |
 
 ## Limitations
@@ -142,7 +163,7 @@ observed). The opening kickoff differs from `vegas_wp` by 2.6 to 2.9 points on a
 | Isotonic recalibration fit on the season before (model trained through two seasons before) | Brier worse in all four seasons (2026: 0.1583 vs 0.1579; 2025: 0.1615 vs 0.1600) | reject |
 | Isotonic recalibration for the fourth quarter and overtime only | worse or equal (2026: 0.1580 vs 0.1579) | reject |
 | Drop the spread terms | much worse overall (2026: 0.1694 vs 0.1579), slightly better in the fourth quarter | keep the spread |
-| Rebuild the expected-score feature from the regularized EP model (EP candidate B) and refit on 2016 to 2025 | 2026 Brier 0.15793 vs 0.15794, log loss 0.4761 vs 0.4760 | neutral: the EP fix can ship without hurting FP-WP |
+| Rebuild the expected-score feature from the regularized EP model (EP candidate B) and refit on 2016 to 2025 | 2026 Brier 0.15793 vs 0.15794, log loss 0.4761 vs 0.4760; paired 2024 to 2026 above, a tie | shipped Dec 9 with the EP change |
 
 ## Reproduce
 
@@ -150,6 +171,8 @@ observed). The opening kickoff differs from `vegas_wp` by 2.6 to 2.9 points on a
 python nfl/review/common.py
 python nfl/review/wp_review.py
 python nfl/review/wp_improve.py
+python nfl/review/upgrades.py wp     # old vs new EP under FP-WP, 2024 to 2026 (needs the ep step's saved models)
+python nfl/validate.py --retrain     # refits FP-WP on data/house_models.pkl and writes data/house_wp.pkl
 ```
 
 ## Version history
@@ -158,6 +181,8 @@ python nfl/review/wp_improve.py
 * 2.0 (December 8, 2026): FP-WP.
 * 2.1 (December 9, 2026): full review; W1 to W4 logged.
 * 2.2 (December 9, 2026): W1 and W4 fixed. FP-WP now also drives the rarity meter (game table rebuilt, R3 in the rarity paper).
+* 2.3 (December 9, 2026): refit on the retrained EP model (W3); validation tables rerun; paired test added; game
+  table rebuilt on the refit.
 
 ## References
 

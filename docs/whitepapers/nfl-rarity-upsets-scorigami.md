@@ -1,6 +1,6 @@
 # NFL rarity: upsets, comebacks and scorigami
 
-Version 1.2 (review of December 9, 2026; fixes shipped the same day). Registry entry 28. Code: `nfl/recap.py`, `nfl/build_game_table.py`,
+Version 1.3 (December 9, 2026: game table rebuilt on the refit FP-WP). Registry entry 28. Code: `nfl/recap.py`, `nfl/build_game_table.py`,
 `nfl/data/scores_1920_1998.csv`. Review scripts: `nfl/review/rarity_review.py`.
 
 ## Summary
@@ -147,6 +147,9 @@ python nfl/review/rarity_review.py /tmp/nfl-dl/nfl_games_538.csv
 * 1.0 (December 7, 2026): methods page published.
 * 1.1 (December 9, 2026): full review; history cross-checked; errors R1 to R6 logged.
 * 1.2 (December 9, 2026): R1 to R6 fixed; game table rebuilt from house FP-WP; every rank and count as of the game.
+* 1.3 (December 9, 2026): FP-WP was refit on the retrained EP model, so `python nfl/build_game_table.py` rebuilt all
+  1,328 rows (2022 to 2026). Pregame chances moved by 0.3 points on average (at most 1.2), in-game low points by 0.8 on
+  average (at most 10), and the count of 50% crossings changed in 403 games, mostly by one. No method changed.
 
 ## References
 

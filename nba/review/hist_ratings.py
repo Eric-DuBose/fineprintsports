@@ -92,7 +92,7 @@ if __name__ == "__main__":
             cf[k] = c
         SV.append(walk(s, cf, start_day=0))
     SV = pd.concat(SV, ignore_index=True); SV.to_csv(C.TMP / "hist_systems.csv", index=False)
-    sd = {"recap": C.M.SIGMA, "card_no_xm": C.P.SIGMA, "fixed_prior": C.P.SIGMA, "sim": C.SS.SIGMA}
+    sd = {"recap": C.OLD_RECAP_SD, "card_no_xm": C.OLD_CARD_SD, "fixed_prior": C.OLD_CARD_SD, "sim": C.OLD_CARD_SD}   # as published before Dec 9
     normal = SV[SV.season.isin(NORMAL)]
     res["systems_normal_all_days"] = {"games": len(normal), "scores": scores(normal, sysc, sd)}
     later = normal[normal.day >= SKIP_DAYS]

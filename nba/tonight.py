@@ -214,8 +214,9 @@ def cells(stat, tabs, code, better_hi, fmt):
 def inj_note(team_name, rows, cost):
     if not rows:
         return None
-    bits = ", ".join(f"{html.escape(n)} ({'out' if 'out' in s.lower() else 'questionable'}, −{p:.1f})" for n, s, p in rows[:3])
-    return f"<b>{html.escape(team_name)}</b> without {bits}" if all("out" in s.lower() for _, s, _ in rows[:3]) else f"<b>{html.escape(team_name)}</b>: {bits}"
+    lab = lambda s: "out" if "out" in s.lower() else "suspended" if "suspen" in s.lower() else "questionable"
+    bits = ", ".join(f"{html.escape(n)} ({lab(s)}, −{p:.1f})" for n, s, p in rows[:3])
+    return f"<b>{html.escape(team_name)}</b> without {bits}" if all(lab(s) != "questionable" for _, s, _ in rows[:3]) else f"<b>{html.escape(team_name)}</b>: {bits}"
 
 
 def h2h_note(A, H, date):
@@ -291,17 +292,17 @@ def prepare(date):
         raise SystemExit(f"no games on {date}")
     # back-to-backs: teams in last night's finals, from the season tables already loaded (ESPN codes, as games.csv).
     # The card used to read nba/data/games_<last>.csv, which exists for few dates, and then assumed no back-to-backs.
+    # (models.back_to_back, the same test the recap's pregame number uses)
     y = M.GAMES[M.GAMES.date_et == last.isoformat()]
-    played = set(y.home) | set(y.away)
     if y.empty and (M.GAMES.date_et < last.isoformat()).any():
         print(f"note: no finals on {last} in nba/data/games.csv; no team is marked on a back-to-back")
-    xmargins()   # bring the shot-quality cache up to date first, so last night's games enter the rating with it
+    xmargins()   # bring the shot-quality cache up to date for the stat tables
     rating = P.ratings(str(date)); prof = P.profile(str(date))
     inj = P.fetch_injuries(date)
-    vals = P.player_values() if inj else None
+    vals = P.player_values(str(date)) if inj else None
     for g in games:
         h, a = TO_ESPN.get(g["home"], g["home"]), TO_ESPN.get(g["away"], g["away"])
-        g["b2b"] = [t for t in (g["away"], g["home"]) if TO_ESPN.get(t, t) in played]
+        g["b2b"] = [t for t in (g["away"], g["home"]) if M.back_to_back(TO_ESPN.get(t, t), str(date))]
         g["pred"] = P.predict(h, a, str(date), rating=rating, prof=prof,
                               b2b=[TO_ESPN.get(t, t) for t in g["b2b"]], inj=inj, vals=vals)
         g["p_home"], g["margin"] = g["pred"]["p_home"], g["pred"]["margin"]
@@ -480,7 +481,7 @@ def render(date, headline, out, source):
     <header class="top"><div class="kicker">TONIGHT · {n} GAME{'' if n == 1 else 'S'}</div><h1>{headline or 'NBA Schedule'}</h1></header>
     <div class="grid{" allfull" if not rest else ""}">{cards}</div>
     <footer>
-      <div><b>Model:</b> Fine Print team ratings (real margin plus the margin the shots deserved), fitted home court, back-to-backs{', injuries' if priced else ''};
+      <div><b>Model:</b> Fine Print team ratings (scoring margin against the schedule, last season's rating early on), home court, back-to-backs{', injuries' if priced else ''};
         projected score from pace, offense and defense. <b>Rank:</b> among 30 teams, 1st is best (lowest for defense and turnovers). <b>Last 10:</b> the arrow shows better or worse than the season.
         <b>Shot-quality margin:</b> expected margin from the shots taken.{inj_txt}</div>
       <div style="text-align:right;white-space:nowrap">Standings through {last:%b} {last.day}<br>Data: {html.escape(source)}</div>

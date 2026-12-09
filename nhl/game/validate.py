@@ -3,6 +3,10 @@ Run it after any change to gamedata.py, xg.py or this file; about 20 minutes on 
 
 Writes nhl/game/VALIDATION.md. Every number on the Methods pages for live win probability, deserve-to-win and
 faceoff value comes from here.
+
+xG here is always out of sample: from 2024-25 on, each season is scored by a model fit on the three seasons before it
+(the production recipe); 2021-22 to 2023-24 have no three earlier seasons in the data, so each is scored by a model fit
+on the three nearest other completed seasons (used only for the live model's pregame prior, never for Deserve to Win).
 """
 import pathlib, sys
 import numpy as np, pandas as pd
@@ -11,7 +15,7 @@ from sklearn.metrics import log_loss, brier_score_loss
 
 HERE = pathlib.Path(__file__).parent
 sys.path.insert(0, str(HERE))
-import xg, gamedata  # noqa: E402
+import xg, gamedata, pregame  # noqa: E402
 
 ev = xg.load()
 ev = ev[pd.to_numeric(ev.situation, errors="coerce").notna() | (ev.type == "faceoff")]
@@ -40,16 +44,31 @@ def results(e):
     r = r.reindex(e.game_id.unique()).fillna(0)
     return ((r.h > r.a) | ((r.h == r.a) & (r.sh > r.sa))).astype(int)
 
-out += ["## Live win probability v1", "",
-        "Skater edge counts a pulled goalie's extra attacker as even strength; each pulled goalie has its own term.", "", "| Season tested | Game states | Log loss | Brier | Calibration slope | Baseline log loss (home rate only) |", "|---|---|---|---|---|---|"]
+# ---------- out-of-sample xG for every season (see the module doc) ----------
+sh = xg.features(ev[ev.type != "faceoff"])
+done = [x for x in seasons if x != seasons[-1]]
+te_by_season = {}
+for i, s_ in enumerate(seasons):
+    tr_s = seasons[i - xg.WINDOW:i] if i >= xg.WINDOW else sorted(sorted([x for x in done if x != s_], key=lambda x: (abs(seasons.index(x) - i), x))[:xg.WINDOW])
+    m = xg.fit(sh[sh.season.isin(tr_s)])
+    te_s = sh[sh.season == s_].copy(); te_s["xg"] = xg.predict(m, te_s); te_by_season[s_] = te_s
+# pregame chance of every game, walk-forward (pregame.py v2 on the out-of-sample xG): the live model's prior
+PRE = pregame.walk_forward(pregame.features(pregame.games(ev, pd.concat(te_by_season.values()))))
+
+out += ["## Live win probability v2", "",
+        "Skater edge counts a pulled goalie's extra attacker as even strength; each pulled goalie has its own term. The pregame "
+        "chance (pregame.py, walk-forward, from games before each one) sets the chance at puck drop and fades as the game goes on. "
+        f"Games scored: those with a pregame chance ({int(PRE.notna().sum()):,} of {len(PRE):,}; the first weeks of "
+        f"{seasons[0] // 10000}-{str(seasons[0] % 10000)[2:]} have too few earlier games).", "", "| Season tested | Game states | Log loss | Brier | Calibration slope | Baseline log loss (home rate only) |", "|---|---|---|---|---|---|"]
 cal_all = []
 for s in seasons:
     tr, te = ev[ev.season != s], ev[ev.season == s]
-    m, ot = gamedata.fit_wp(tr)
-    st = states(te); y = results(te).reindex(st.game_id).values
+    m, ot = gamedata.fit_wp(tr, PRE)
+    st = states(te[te.game_id.isin(PRE.dropna().index)]); y = results(te).reindex(st.game_id).values
     # one row per minute per game so long games and busy periods don't dominate
     st = st.assign(y=y, mb=st.minute.astype(int)).groupby(["game_id", "mb"]).last().reset_index()
-    p = np.array([gamedata.wp_home(m, ot, mi, d, k, eh, ea) for mi, d, k, eh, ea in zip(st.minute, st.hg - st.ag, st.sk, st.en_h, st.en_a)])
+    lpre = gamedata.logit_pre(PRE.reindex(st.game_id).values)
+    p = np.array([gamedata.wp_home(m, ot, mi, d, k, eh, ea, l) for mi, d, k, eh, ea, l in zip(st.minute, st.hg - st.ag, st.sk, st.en_h, st.en_a, lpre)])
     p = np.clip(p, 1e-4, 1 - 1e-4)
     base = np.full(len(p), results(tr).mean())
     lp = np.log(p / (1 - p))
@@ -63,15 +82,12 @@ for b, g in cal.groupby("bin", observed=True):
     out.append(f"| {b} | {len(g):,} | {g.p.mean():.3f} | {g.y.mean():.3f} |")
 
 # ---------- deserve to win: forward xG, each season scored by a model fit on the three seasons before it ----------
-sh = xg.features(ev[ev.type != "faceoff"])
 cur = seasons[-1]
 allres = results(ev)
 ot_ids = set(ev[ev.period >= 4].game_id.unique())
-rows, te_by_season = [], {}
+rows = []
 for s_ in seasons[xg.WINDOW:]:
-    i = seasons.index(s_)
-    m = xg.fit(sh[sh.season.isin(seasons[i - xg.WINDOW:i])])
-    te_s = sh[sh.season == s_].copy(); te_s["xg"] = xg.predict(m, te_s); te_by_season[s_] = te_s
+    te_s = te_by_season[s_]   # forward: fit on the three seasons before it
     others = allres[allres.index.isin(list(ot_ids)) & ~allres.index.isin(te_s.game_id.unique())]
     ot_s = float(others.mean())   # home overtime/shootout win rate in the other seasons
     for gid, g in te_s[~te_s.empty_net].groupby("game_id"):

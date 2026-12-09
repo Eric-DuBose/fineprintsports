@@ -23,7 +23,7 @@ Every piece follows: Statistician → Analyst → Reporter / Storyteller → Art
 | Rights and Compliance | rights-compliance.md | Publisher | before each new source or sponsor |
 | Growth and Partnerships | growth-partnerships.md | Publisher | weekly |
 | Strategist | strategist.md | Publisher | monthly with the close, on request |
-| Ideas Lead | ideas-lead.md | Publisher | weekly ideas memo (schedule pending Eric's OK), on request |
+| Ideas Lead | ideas-lead.md | Publisher | weekly ideas memo inside the Tuesday staff meeting, on request |
 | Webmaster | webmaster.md | Editor-in-Chief | every site change, weekly health check |
 | Web Designer | web-designer.md | Webmaster | each new page type or sport, monthly design review |
 
@@ -33,7 +33,7 @@ Outside help Eric pays for, not agents: a CPA (taxes, entity election) and a tra
 | Scheduled task | When | Who |
 |---|---|---|
 | Daily content check | every day, ~8 AM | Editor-in-Chief (with Data Engineer on failures) |
-| Tuesday staff meeting | Tuesdays, ~9 AM | Desk reports per desk, teamwork scorecard, Editor-in-Chief plan, Social Producer, Growth, Accountant |
+| Tuesday staff meeting | Tuesdays, ~9 AM | Desk reports per desk, teamwork scorecard, Editor-in-Chief plan, Social Producer, Growth, Accountant, Ideas Lead memo (Opus) |
 | Monthly close | 1st of the month, 2:23 PM | Finance Manager, Data Engineer |
 | Quarterly review | 1st of Jan, Apr, Jun, Sep, 3:07 PM | Accountant, Rights and Compliance |
 Desk Editors, Reporter, Storyteller, Statistician, Analyst, Art Director and Copy Editor work inside each desk's own runs.
@@ -47,7 +47,7 @@ Run everything on the cheapest model that works; raise quality only when somethi
 | Copy Editor gate on every post (social/copyedit.py, automatic, one call per post) | Sonnet |
 | Tuesday staff meeting, monthly close, quarterly review, fixing a failed run | Sonnet |
 | Creative asks (designing graphics, logos, site design) and business strategy | top model (Opus) |
-| Weekly ideas memo (Ideas Lead) | Sonnet; an idea Eric picks is developed on the top model |
+| Weekly ideas memo (Ideas Lead) | top model (Opus), high effort, as its own step inside the Sonnet staff meeting (Eric, Dec 9) |
 The Copy Editor gate and caption rules (Dec 8) were built on the top model because bad captions reached the public;
 the routine runs that use them stay on the cheap models above (hooks Haiku, NFL copy as Eric set it, the gate Sonnet).
 A failed check or run triggers ONE run one level up to fix it; the next run goes back down. Scheduled runs start fresh sessions (no long chat history) to keep token use low.

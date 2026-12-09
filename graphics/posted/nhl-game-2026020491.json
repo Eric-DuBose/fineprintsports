@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2130518163783844177",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n47j7kpkl32h",
+  "updated_at": "2026-12-09T04:21:30.354335+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Story repeats the score line's point and is generic: \"Open the graphic for the full breakdown\" is filler and gives no hook.",
+      "Hook is true and checkable (44 shots, Hofer 42 of 44) but can be sharper: St. Louis scored five on only 16 shots, which is the surprising number a casual fan wants.",
+      "\"Still lost\" is a mild twist; plain wording is better."
+    ],
+    "before": "Blues 5, Avalanche 2\n\nColorado took 44 shots and still lost. Joel Hofer stopped 42 of them. Open the graphic for the full breakdown.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #GoAvsGo #STLBlues",
+    "after": "Blues 5, Avalanche 2\n\nColorado outshot St. Louis 44-16. Joel Hofer stopped 42 of 44, and the Blues scored five on just 16 shots.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #GoAvsGo #STLBlues",
+    "model": "claude-sonnet-5-5"
+  }
+}

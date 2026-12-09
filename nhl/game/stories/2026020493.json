@@ -1,0 +1,25 @@
+{
+ "fine_print": "Nashville had more unblocked shot attempts (46-42) and 54% of the offensive zone time, but Saros allowed 2.14 more goals than expected. Calgary still won the expected goals (xG) battle, 3.86 to 3.23.",
+ "vt": "Replaying every shot at league-average goaltending, Calgary wins 60.1% of the time. Its finishing did the rest: six goals on 3.86 expected, while Nashville scored five on 3.23.",
+ "post": "Nashville had the most shots on goal and still lost. Calgary's Mikael Backlund had a goal and two assists.",
+ "alt": "Recap graphic for Calgary 6, Nashville 5. Shows Calgary's Deserve to Win share at 60.1% against Nashville's 39.9%, expected goals of 3.86 for Calgary and 3.23 for Nashville, and unblocked shot attempts of 46 for Nashville and 42 for Calgary. Also shows J. Saros at 27 saves on 33 shots, 2.14 goals below expected, and Nashville's 65% peak win chance at 4:36 left in the first.",
+ "calls": [
+  [
+   "46-42",
+   "Unblocked shot attempts, Nashville ahead of Calgary"
+  ],
+  [
+   "-2.14",
+   "Goals saved above expected by J. Saros (27 of 33)"
+  ],
+  [
+   "65%",
+   "Nashville's peak win chance, at 4:36 left in the first"
+  ],
+  [
+   "60.1%",
+   "Calgary's Deserve to Win share, Nashville at 39.9%"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

@@ -1,0 +1,25 @@
+{
+ "fine_print": "Colorado outshot St. Louis 44-16 and led expected goals (xG) 3.56 to 2.55. Joel Hofer stopped 42 of 44, 1.56 goals above expected, and St. Louis scored five.",
+ "vt": "Replaying every shot at league-average goaltending, Colorado wins 72.2% of the time. St. Louis scored five on 2.55 expected, and Hofer stopped 42 of 44.",
+ "post": "Colorado took 44 shots and still lost. Joel Hofer stopped 42 of them. Open the graphic for the full breakdown.",
+ "alt": "Recap graphic for Colorado at St. Louis. Shots on goal: Colorado 44, St. Louis 16. Unblocked shot attempts: Colorado 67, St. Louis 26. Expected goals: Colorado 3.56, St. Louis 2.55. Joel Hofer saved 42 of 44 shots, 1.56 goals above expected. Colorado's win chance peaked at 47% with 7:30 left in the second period. Deserve to Win meter: Colorado 72.2%, St. Louis 27.8%.",
+ "calls": [
+  [
+   "44-16",
+   "Shots on goal, Colorado to St. Louis"
+  ],
+  [
+   "67-26",
+   "Unblocked shot attempts, Colorado to St. Louis"
+  ],
+  [
+   "42/44",
+   "Saves by Joel Hofer, 1.56 goals above expected"
+  ],
+  [
+   "47%",
+   "Colorado's peak win chance, 7:30 left in the second"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

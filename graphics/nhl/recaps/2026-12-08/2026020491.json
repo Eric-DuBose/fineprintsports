@@ -1,0 +1,110 @@
+{
+ "text": "Blues 5, Avalanche 2\n\nColorado took 44 shots and still lost. Joel Hofer stopped 42 of them. Open the graphic for the full breakdown.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #GoAvsGo #STLBlues",
+ "text_bsky": "Blues 5, Avalanche 2\n\nColorado took 44 shots and still lost. Joel Hofer stopped 42 of them. Open the graphic for the full breakdown.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #GoAvsGo #STLBlues",
+ "alt": "Recap graphic for Colorado at St. Louis. Shots on goal: Colorado 44, St. Louis 16. Unblocked shot attempts: Colorado 67, St. Louis 26. Expected goals: Colorado 3.56, St. Louis 2.55. Joel Hofer saved 42 of 44 shots, 1.56 goals above expected. Colorado's win chance peaked at 47% with 7:30 left in the second period. Deserve to Win meter: Colorado 72.2%, St. Louis 27.8%.",
+ "game_id": "2026020491",
+ "png": "2026020491.png",
+ "facts": {
+  "game_id": 2026020491,
+  "final": "Avalanche 2, Blues 5",
+  "winner": "St. Louis",
+  "loser": "Colorado",
+  "home": "St. Louis",
+  "away": "Colorado",
+  "game_of_the_night": false,
+  "records_after": {
+   "Colorado": "20-7-3, 43 pts",
+   "St. Louis": "16-11-3, 35 pts"
+  },
+  "shots_on_goal": {
+   "Colorado": 44,
+   "St. Louis": 16
+  },
+  "unblocked_shots": {
+   "Colorado": 67,
+   "St. Louis": 26
+  },
+  "xg_all": {
+   "Colorado": 3.56,
+   "St. Louis": 2.55
+  },
+  "xg_5v5": {
+   "Colorado": 3.14,
+   "St. Louis": 1.65
+  },
+  "deserve_to_win_pct": {
+   "Colorado": 72.2,
+   "St. Louis": 27.8
+  },
+  "loser_peak_win_chance": {
+   "pct": 47,
+   "when": "7:30 left in the second"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   70,
+   54,
+   71,
+   53,
+   74,
+   91,
+   100
+  ],
+  "offensive_zone_time_pct": {
+   "Colorado": 67,
+   "St. Louis": 33
+  },
+  "faceoffs_won": {
+   "Colorado": 36,
+   "St. Louis": 33
+  },
+  "faceoff_impact_win_chance_points_to_away": 10.3,
+  "power_plays_goals": {
+   "Colorado": "1 (1)",
+   "St. Louis": "2 (0)"
+  },
+  "goalies": {
+   "STL": [
+    {
+     "name": "J. Hofer",
+     "saves": 42,
+     "shots": 44,
+     "gsax": 1.56,
+     "pctile_vs_nhl_starts": 86
+    }
+   ],
+   "COL": [
+    {
+     "name": "I. Nabokov",
+     "saves": 12,
+     "shots": 16,
+     "gsax": -1.8,
+     "pctile_vs_nhl_starts": 12
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Joel Hofer",
+    "team": "STL",
+    "game_score": 2.7,
+    "line": "42 saves on 44 shots, +1.6 goals saved above expected"
+   },
+   {
+    "name": "Robert Thomas",
+    "team": "STL",
+    "game_score": 2.59,
+    "line": "3 assists, 0.10 individual xG, 1 shot"
+   },
+   {
+    "name": "Jimmy Snuggerud",
+    "team": "STL",
+    "game_score": 2.17,
+    "line": "2 goals, 0.67 individual xG, 3 shots"
+   }
+  ]
+ },
+ "headline": "Blues 5, Avalanche 2",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude"
+}

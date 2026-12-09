@@ -1,0 +1,114 @@
+{
+ "text": "Flames 6, Predators 5\n\nNashville had the most shots on goal and still lost. Calgary's Mikael Backlund had a goal and two assists.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Smashville #Flames",
+ "text_bsky": "Flames 6, Predators 5\n\nNashville had the most shots on goal and still lost. Calgary's Mikael Backlund had a goal and two assists.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Smashville #Flames",
+ "alt": "Recap graphic for Calgary 6, Nashville 5. Shows Calgary's Deserve to Win share at 60.1% against Nashville's 39.9%, expected goals of 3.86 for Calgary and 3.23 for Nashville, and unblocked shot attempts of 46 for Nashville and 42 for Calgary. Also shows J. Saros at 27 saves on 33 shots, 2.14 goals below expected, and Nashville's 65% peak win chance at 4:36 left in the first.",
+ "game_id": "2026020493",
+ "png": "2026020493.png",
+ "facts": {
+  "game_id": 2026020493,
+  "final": "Predators 5, Flames 6",
+  "winner": "Calgary",
+  "loser": "Nashville",
+  "home": "Calgary",
+  "away": "Nashville",
+  "game_of_the_night": false,
+  "records_after": {
+   "Nashville": "15-9-7, 37 pts",
+   "Calgary": "13-17-2, 28 pts"
+  },
+  "shots_on_goal": {
+   "Nashville": 34,
+   "Calgary": 33
+  },
+  "unblocked_shots": {
+   "Nashville": 46,
+   "Calgary": 42
+  },
+  "xg_all": {
+   "Nashville": 3.23,
+   "Calgary": 3.86
+  },
+  "xg_5v5": {
+   "Nashville": 2.35,
+   "Calgary": 2.81
+  },
+  "deserve_to_win_pct": {
+   "Nashville": 39.9,
+   "Calgary": 60.1
+  },
+  "loser_peak_win_chance": {
+   "pct": 65,
+   "when": "4:36 left in the first"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   37,
+   54,
+   35,
+   53,
+   71,
+   85,
+   72,
+   87,
+   74,
+   52,
+   81
+  ],
+  "offensive_zone_time_pct": {
+   "Nashville": 54,
+   "Calgary": 46
+  },
+  "faceoffs_won": {
+   "Nashville": 29,
+   "Calgary": 31
+  },
+  "faceoff_impact_win_chance_points_to_away": 0.7,
+  "power_plays_goals": {
+   "Nashville": "4 (1)",
+   "Calgary": "4 (1)"
+  },
+  "goalies": {
+   "CGY": [
+    {
+     "name": "D. Cooley",
+     "saves": 29,
+     "shots": 34,
+     "gsax": -1.77,
+     "pctile_vs_nhl_starts": 13
+    }
+   ],
+   "NSH": [
+    {
+     "name": "J. Saros",
+     "saves": 27,
+     "shots": 33,
+     "gsax": -2.14,
+     "pctile_vs_nhl_starts": 9
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Mikael Backlund",
+    "team": "CGY",
+    "game_score": 2.9,
+    "line": "1 goal, 2 assists, 0.14 individual xG, 3 shots"
+   },
+   {
+    "name": "Roman Josi",
+    "team": "NSH",
+    "game_score": 2.05,
+    "line": "2 assists, 0.47 individual xG, 4 shots"
+   },
+   {
+    "name": "Jake Middleton",
+    "team": "CGY",
+    "game_score": 1.75,
+    "line": "2 assists, 0.00 individual xG, 0 shots"
+   }
+  ]
+ },
+ "headline": "Flames 6, Predators 5",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude"
+}

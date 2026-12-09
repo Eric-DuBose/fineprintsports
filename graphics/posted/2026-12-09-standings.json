@@ -1,0 +1,12 @@
+{
+  "x": "https://x.com/i/status/2130684387687793030",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4ao4nlrjq2d",
+  "updated_at": "2026-12-09T15:22:01.457486+00:00",
+  "copy_editor": {
+    "verdict": "PASS",
+    "problems": [],
+    "before": "NHL standings through Dec 8\n\nEdmonton beat Minnesota 5-1 for 5 straight.\n\nMake regulation wins worth 3 and the Rangers and Anaheim would be in, Montreal and Seattle out.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #LetsGoOilers #MNWild #NYR #FlyTogether #GoHabsGo #SeaKraken",
+    "after": "NHL standings through Dec 8\n\nEdmonton beat Minnesota 5-1 for 5 straight.\n\nMake regulation wins worth 3 and the Rangers and Anaheim would be in, Montreal and Seattle out.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #LetsGoOilers #MNWild #NYR #FlyTogether #GoHabsGo #SeaKraken",
+    "model": "claude-sonnet-5-5"
+  }
+}

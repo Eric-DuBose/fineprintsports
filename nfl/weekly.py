@@ -539,12 +539,36 @@ SIM_NOW = None
 STATS = {}
 
 
-def score_pick(gm):
-    """Our final score pick, built from the same numbers as our line: the winner wins by our line (rounded, at least 1)
-    and the two scores add up to our expected total. So the score never disagrees with the line beside it."""
-    by = max(1, int(round(abs(gm["margin_med"]))))
-    w = int(round((gm["total_med"] + by) / 2))
-    return w, max(w - by, 0)
+_SCORE_FREQ = {}
+
+
+def score_freq(games_csv):
+    """How often each final score (winner points, loser points) happened in real NFL games since 2010, lightly smoothed."""
+    key = str(games_csv)
+    if key not in _SCORE_FREQ:
+        G = pd.read_csv(games_csv, low_memory=False)
+        G = G[(G.season >= 2010) & G.home_score.notna() & (G.home_score != G.away_score)]
+        w = np.maximum(G.home_score, G.away_score).astype(int); l = np.minimum(G.home_score, G.away_score).astype(int)
+        pair = pd.Series(1, index=pd.MultiIndex.from_arrays([w, l])).groupby(level=[0, 1]).sum()
+        team = pd.concat([w, l]).value_counts()
+        _SCORE_FREQ[key] = (pair.to_dict(), (team / team.sum()).to_dict(), len(G))
+    return _SCORE_FREQ[key]
+
+
+def score_pick(gm, games_csv):
+    """Our final score pick: a score that really happens in the NFL, as close as possible to our line and expected total.
+    Every winner/loser score pair is weighted by how often it has been a real final (so 24-20 and 27-17 beat 25-21),
+    times how well its margin and total fit ours. The winner is always the team we pick."""
+    pair, team, n = score_freq(games_csv)
+    m, t = max(abs(gm["margin_med"]), 0.5), gm["total_med"]
+    best, best_s = (24, 20), -1e9
+    for w in range(10, 50):
+        for l in range(0, w):
+            f = (pair.get((w, l), 0) + 2 * n * team.get(w, 1e-4) * team.get(l, 1e-4)) / (3 * n)
+            sc = math.log(f) - ((w - l) - m) ** 2 / (2 * 1.5 ** 2) - ((w + l) - t) ** 2 / (2 * 3.0 ** 2)
+            if sc > best_s:
+                best, best_s = (w, l), sc
+    return best
 
 
 def season_record(games_csv, wk):
@@ -654,7 +678,7 @@ def schedule(games_csv, date, out):
         if pd.notna(x.spread_line):
             s_ = float(x.spread_line)
             mk = "pick'em" if s_ == 0 else f"{NICK[x.home_team if s_ > 0 else x.away_team]} by {abs(s_):g}"
-        w_, l_ = score_pick(gm)
+        w_, l_ = score_pick(gm, games_csv)
         wn, ln_ = fav, (gm["away"] if fav == gm["home"] else gm["home"])
         picks.append(f"{NICK[wn]} {w_}, {NICK[ln_]} {l_}")
         ca, ch = pair_colors(x.away_team, x.home_team)
@@ -701,7 +725,7 @@ def schedule(games_csv, date, out):
       <div class="chart"><div class="hdr"><div>ET</div><div>MATCHUP</div><div>PASS<br>YDS</div><div>PASS<br>ALLOWED</div><div>RUSH<br>YDS</div><div>RUSH<br>ALLOWED</div><div>POINTS<br>FOR</div><div>POINTS<br>AGAINST</div><div>EPA<br>PER PLAY</div><div>EPA<br>ALLOWED</div><div>MODELED<br>WINNER</div><div>MARKET LINE<br>FINE PRINT LINE</div><div>OUR FINAL<br>SCORE PICK</div></div>
       <div class="rows">{''.join(rows)}</div></div>
       <footer><div>Per-game averages this season with NFL rank (<span style="color:#1E7A4C;font-weight:700">top 8</span>, <span style="color:#B4361B;font-weight:700">bottom 8</span>). EPA per play: expected points added per pass, sack or run, the best single measure of efficiency.<br>
-          Market line from the nflverse schedule file. Fine Print line is our expected margin; the score pick turns it into a final score.<br>
+          Market line from the nflverse schedule file. Fine Print line is our expected margin; the score pick is the real NFL final score closest to our line and total.<br>
           Record: each week picked using only earlier games; spread record is W-L-push. Yards allowed and EPA allowed rank low to high. Badge = seed today. All times ET. The Fine Print is not a betting service.</div>
         <div style="text-align:right;white-space:nowrap">Data: nflverse</div></footer>
     </div>"""

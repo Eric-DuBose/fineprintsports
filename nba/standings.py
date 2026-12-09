@@ -185,14 +185,19 @@ def top_str(pct):
 def player_block(players, allgs, days, through):
     from teams import TEAMS
     xs, ys = gs_curve(allgs)
+    # stats column only as wide as the longest line on this card, so the text sits toward the right edge and the curves
+    # take the rest (Eric: use the white space on the right). ~7.7px per character of 14.5px Inter, bold/regular mix.
+    longest = max(len(p["line"] + " · " + p["shoot"]) for p in players) if players else 30
+    stat_w = int(min(470, max(280, longest * 7.7 + 16)))
+    curve_w = 1132 - 190 - 92 - stat_w - 3 * 14
     rows = []
     for p in players:
         ink = team_ink(p["team"])
         rows.append(
-            f'<div class="pl"><div class="pn" style="color:{ink}">{html.escape(p["name"])}'
+            f'<div class="pl" style="grid-template-columns:190px 92px {curve_w}px {stat_w}px"><div class="pn" style="color:{ink}">{html.escape(p["name"])}'
             f'<span class="pt">{html.escape(TEAMS[p["team"]][0])}</span></div>'
             f'<div class="gsv"><b>No. {p["rank"]}</b><span>{top_str(p["top"])}</span></div>'
-            f'<div class="dist">{dist_svg(xs, ys, p["gs"], ink)}</div>'
+            f'<div class="dist">{dist_svg(xs, ys, p["gs"], ink, w=curve_w)}</div>'
             f'<div><div class="ps"><b>{html.escape(p["line"])}</b> <span>· {html.escape(p["shoot"])}</span></div>'
             f'<div class="pc">{("<b>" + html.escape(p["note"]) + "</b>" + (" · " if days > 1 else "")) if p["note"] else ""}{html.escape(p["date"]) if days > 1 else ""}</div></div></div>')
     d = dt.date.fromisoformat(through)

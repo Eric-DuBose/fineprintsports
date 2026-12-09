@@ -1,0 +1,12 @@
+{
+  "x": "https://x.com/i/status/2130682782468698474",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4anrazmb32a",
+  "updated_at": "2026-12-09T15:15:38.923595+00:00",
+  "copy_editor": {
+    "verdict": "PASS",
+    "problems": [],
+    "before": "NFL Week 14: lines, score predictions and playoff scenarios\n\nChiefs-Bengals carries the most playoff weight in Week 14. Five of the 15 games look close enough to come down to a field goal.\n\n#FinePrintSports #NFL #ChiefsKingdom #RuleTheJungle",
+    "after": "NFL Week 14: lines, score predictions and playoff scenarios\n\nChiefs-Bengals carries the most playoff weight in Week 14. Five of the 15 games look close enough to come down to a field goal.\n\n#FinePrintSports #NFL #ChiefsKingdom #RuleTheJungle",
+    "model": "claude-sonnet-5-5"
+  }
+}

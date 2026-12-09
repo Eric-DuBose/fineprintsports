@@ -11,7 +11,7 @@ headline + tags; if that still fails, caller must not post.
 """
 import os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from story_rules import jargon
+from story_rules import jargon, tells
 
 LIMIT = 280
 END_OK = ('.', '!', '?', '"', '”', "'", '’', ')')
@@ -66,6 +66,9 @@ def line_problem(ln, first):
     j = jargon(ln)
     if j:
         return f"jargon a casual fan won't get ({', '.join(j)}): {ln[:60]!r}"
+    t = tells(ln)
+    if t:
+        return f"sounds like an AI wrote it ({', '.join(t)}): {ln[:60]!r}"
     return None
 
 

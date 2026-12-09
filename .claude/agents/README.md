@@ -23,6 +23,7 @@ Every piece follows: Statistician → Analyst → Reporter / Storyteller → Art
 | Rights and Compliance | rights-compliance.md | Publisher | before each new source or sponsor |
 | Growth and Partnerships | growth-partnerships.md | Publisher | weekly |
 | Strategist | strategist.md | Publisher | monthly with the close, on request |
+| Ideas Lead | ideas-lead.md | Publisher | weekly ideas memo (schedule pending Eric's OK), on request |
 | Webmaster | webmaster.md | Editor-in-Chief | every site change, weekly health check |
 | Web Designer | web-designer.md | Webmaster | each new page type or sport, monthly design review |
 
@@ -46,6 +47,7 @@ Run everything on the cheapest model that works; raise quality only when somethi
 | Copy Editor gate on every post (social/copyedit.py, automatic, one call per post) | Sonnet |
 | Tuesday staff meeting, monthly close, quarterly review, fixing a failed run | Sonnet |
 | Creative asks (designing graphics, logos, site design) and business strategy | top model (Opus) |
+| Weekly ideas memo (Ideas Lead) | Sonnet; an idea Eric picks is developed on the top model |
 The Copy Editor gate and caption rules (Dec 8) were built on the top model because bad captions reached the public;
 the routine runs that use them stay on the cheap models above (hooks Haiku, NFL copy as Eric set it, the gate Sonnet).
 A failed check or run triggers ONE run one level up to fix it; the next run goes back down. Scheduled runs start fresh sessions (no long chat history) to keep token use low.

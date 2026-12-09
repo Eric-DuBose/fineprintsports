@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2130511301768045048",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n47hoscozg2u",
+  "updated_at": "2026-12-09T03:54:14.083912+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Story says Chicago had more shots on goal 21-19 and still lost. That is true, but 'Open the image to see where the gap came from' is a vague filler hook that doesn't say what is in the graphic.",
+      "The real surprising hook is in the graphic: Chicago starter S. Knight stopped only 3 of 6 shots and was pulled, and Chicago still had a 48% peak win chance with 2:36 left. The shot count alone is a generic hook.",
+      "Hooks should be specific and checkable: the Knight line (3 saves on 6) and the 48% peak win chance both appear in facts and alt text."
+    ],
+    "before": "Penguins 5, Blackhawks 3\n\nChicago had more shots on goal, 21-19, and still lost. Open the image to see where the gap came from.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Blackhawks #LetsGoPens",
+    "after": "Penguins 5, Blackhawks 3\n\nChicago outshot Pittsburgh 21-19 but trailed 3-0 early after S. Knight stopped 3 of 6. The Blackhawks still reached a 48% win chance with 2:36 left.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Blackhawks #LetsGoPens",
+    "model": "claude-sonnet-5-5"
+  }
+}

@@ -21,6 +21,7 @@ A, H = F["ab"][aid], F["ab"][hid]
 AN, HN = F["A"]["commonName"]["default"], F["H"]["commonName"]["default"]
 AP, HP = F["A"]["placeName"]["default"], F["H"]["placeName"]["default"]
 if AP == HP: AP, HP = AN, HN   # Rangers vs. Islanders: both "New York"
+build.PANEL_BG = "#F4EFE6"   # recap is on paper: keep brand colours, only darken for contrast (was tuned for a dark panel = neon blues)
 AC, HC = build.team_inks(A, H)   # close primaries (CBJ/TBL) switch one team to an alternate brand colour
 INK = {A: AC, H: HC}
 END = F["end_m"]
@@ -246,7 +247,7 @@ h1,.lora,.ls td.t,.cn{font-family:Lora,serif}
 .mast{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding-bottom:8px;margin-bottom:10px;border-bottom:2px solid var(--ink)}
 .mast>div:last-child{justify-self:end}
 .dateline{font-size:12.5px;font-weight:800;letter-spacing:.24em;color:var(--ink)}
-.recs{display:flex;gap:22px;font-size:15px;font-weight:700;margin-top:6px}.recs span b{font-family:Lora,serif;font-size:17px}.recs em{font-style:normal;font-weight:600;color:#2A241E}
+.recs{display:flex;gap:22px;font-size:15px;font-weight:700;margin-top:6px}.recs span b{font-family:Lora,serif;font-size:17px}.recs em{font-style:normal;font-weight:600}
 .top{display:flex;justify-content:space-between;align-items:center;border-bottom:3px double var(--ink);padding-bottom:10px;margin-top:4px}
 .kicker{font-size:13px;font-weight:800;letter-spacing:.22em;color:var(--red)}
 h1{font-weight:700;font-size:var(--h1,50px);line-height:1.04;margin-top:4px;white-space:nowrap}

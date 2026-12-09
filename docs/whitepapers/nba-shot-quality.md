@@ -100,13 +100,20 @@ games a half: 0.507 and 0.511).
   shot-quality margin: 132 of 342 this season.
 
 ## Errors found in this review
-- Fine Print Margin chip sign (findings 2): `nba/recap.py:339` prints the winner's signed margin next to the leading
-  team's name. Wrong in 132 of 342 games; published on three recaps. Open.
-- Two different "Fine Print Margins" (findings 11): `nba/recap.py:468` writes `fine_print_margin` (threes at the league
-  rate, free throws at the shooter's rate) into the facts file as `fpm`, while the graphic shows expected points from every
-  shot. They differ by 7.8 points per game on average, up to 27.6. Open.
-- Shot-quality share in the rating target not supported (findings 10). Open.
-- `nba/tonight.py:163-168` drops any game whose pricing raises, without a message. Cosmetic. Open.
+- Fine Print Margin chip sign (findings 2): `nba/recap.py` printed the winner's signed margin next to the leading
+  team's name. Wrong in 132 of 342 games; published on three recaps (Celtics-Hawks "-9.9 / Hawks", Pacers-Heat,
+  Raptors-Hornets). Fixed Dec 9: the chip prints the leader's margin with a plus sign beside the leader's name
+  (Celtics-Hawks now "+9.9 / Hawks", Pacers-Heat "+4.4 / Heat", Raptors-Hornets "+12.8 / Hornets"). Negative chip values:
+  132 games before, 0 after.
+- Two different "Fine Print Margins" (findings 11): `nba/recap.py` wrote `models.fine_print_margin` (threes at the league
+  rate, free throws at the shooter's rate) into the facts file as `fpm`, while the graphic shows expected points from
+  every shot. They differ by 7.8 points per game on average, up to 27.6. Fixed Dec 9: the facts file now carries
+  `fine_print_margin: {team, points}`, the same team and number the chip shows (Celtics-Hawks: ATL, 9.9), and `fpm` is
+  gone. The 3-point and free-throw luck fields (`luck3`, `luckft`) stay, under their own names.
+- Shot-quality share in the rating target not supported (findings 10). Held for Eric (method change).
+- `nba/tonight.py` dropped any game whose pricing raised, without a message. Cosmetic. Fixed Dec 9: each skip is now
+  printed with the game id, teams, date and error. No game was skipped this season. `prepare()` also refreshes the cache
+  before fitting the card's rating, so last night's games enter it with their shot-quality margin.
 
 ## Limitations
 No defender, shot-clock or shooter information, so a team that creates open looks and a team that takes contested shots
@@ -129,3 +136,4 @@ python nba/review/audit_checks.py
 
 ## Version history
 - 1.0 (Dec 2026): first version, written in the December 9 model review.
+- 1.1 (Dec 9, 2026): chip sign, facts field and silent skips fixed; the model and its validation are unchanged.

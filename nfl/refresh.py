@@ -6,7 +6,8 @@ Usage: python nfl/refresh.py            (download + score 2026 + update the rari
 Writes (all under nfl/, raw/ is git-ignored):
   raw/pbp_2026.csv.gz, raw/games.csv, raw/rosters/rosters_2026.csv
   data/pbp_2026_house.pkl    2026 plays with house EP/EPA, FG make prob, leverage index
-  data/game_table.pkl        2026 rows rebuilt; 2022-25 rows kept as they are
+  data/game_table.pkl        2026 rows rebuilt from the house win probability; 2022-25 rows kept as they are
+                             (python nfl/build_game_table.py rebuilds every season)
 The house models themselves (data/house_models.pkl) are trained once by models.py on 2022-25 and only applied here.
 """
 import argparse, pathlib, pickle, subprocess, sys, tempfile, shutil
@@ -59,7 +60,7 @@ def epa_game(g):
         r = g.iloc[k]
         if r.touchdown == 1 and isinstance(r.td_team, str): end = 7 if r.td_team == r.posteam else -7
         elif r.field_goal_result == "made": end = 3
-        elif r.safety == 1: end = -2
+        elif r.safety == 1: end = 2 if r.posteam_score_post - r.posteam_score == 2 else -2   # punt muffed into own end zone: punting team scores
         else:
             j = idx[n + 1] if n + 1 < len(idx) else None
             end = 0 if j is None or half[j] != half[k] else (ep[j] if pos[j] == pos[k] else -ep[j])
@@ -91,15 +92,19 @@ def score():
     p["li"] = np.nan
     p.loc[la, "li"] = M["li"].predict(lfeats(p[la])) / M["li_base"]
     import wp_model
-    wp_model.apply(p)  # house win probability (wp_h, home_wp_h, home_wpa_h, wpa_h)
+    wp_model.apply(p, missing="skip")  # house win probability (wp_h, home_wp_h, home_wpa_h, wpa_h)
+    for gid in p.attrs.get("no_spread", []):   # never scored as a pick'em: recap.py holds these games
+        print(f"WARNING {gid}: no pregame spread, no house win probability; its recap will be held")
     p.to_pickle(ROOT / "data/pbp_2026_house.pkl")
     print("scored", p.game_id.nunique(), "games,", len(p), "plays")
+    return p
 
 
-def game_table():
+def game_table(p=None):
+    """Rebuild this season's rows of data/game_table.pkl from the house win probability (p: score()'s output)."""
     import build_game_table as bgt
     old = pd.read_pickle(ROOT / "data/game_table.pkl")
-    new = bgt.rows_for(RAW / f"pbp_{SEASON}.csv.gz", SEASON)
+    new = bgt.rows_for(p if p is not None else pd.read_pickle(ROOT / "data/pbp_2026_house.pkl"), SEASON)
     T = pd.concat([old[old.season != SEASON], new], ignore_index=True)
     T.to_pickle(ROOT / "data/game_table.pkl")
     print("rarity table:", len(T), "games")
@@ -109,4 +114,4 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("--no-download", action="store_true")
     a = ap.parse_args()
     if not a.no_download: download()
-    score(); game_table()
+    game_table(score())

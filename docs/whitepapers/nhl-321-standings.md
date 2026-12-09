@@ -76,7 +76,7 @@ tables (`nhl/review/scenarios_review.py`), so the two files sort identically.
 
 | Error | Where | Severity | Status |
 |---|---|---|---|
-| Ties on points, games played and regulation wins keep file order instead of the NHL's next tiebreaker (ROW, then total wins, then head-to-head points, then goal differential). In the replay, 75 division-days had such ties; in 13 the teams differed on ROW, and `build.py` put the lower-ROW team ahead on 4 of them (Oct 13 and 14, Ottawa ahead of Boston; Oct 24, the Islanders ahead of Washington and Minnesota ahead of Utah). All four predate the daily graphic, so no published rank was wrong, but the same tie can recur on any day. | `build.py:90-91`, `:98-99`; `scenarios.py:17-18` | could publish wrong | fix proposed in `docs/whitepapers/review/nhl-findings.md` (add ROW and wins to the keys) |
+| Ties on points, games played and regulation wins keep file order instead of the NHL's next tiebreaker (ROW, then total wins, then head-to-head points, then goal differential). In the replay, 75 division-days had such ties; in 13 the teams differed on ROW, and `build.py` put the lower-ROW team ahead on 4 of them (Oct 13 and 14, Ottawa ahead of Boston; Oct 24, the Islanders ahead of Washington and Minnesota ahead of Utah). All four predate the daily graphic, so no published rank was wrong, but the same tie can recur on any day. | `build.py:90-91`, `:98-99`; `scenarios.py:17-18` | could publish wrong | fixed Dec 9: `build.official_key` and `build.key_321` add ROW, then total wins; `scenarios.py` uses the same keys. Rerun of `standings_review.py`: lower-ROW team ahead on 0 of the 13 days (was 4); `history.py` prints "Validated" and its replayed table now orders the four days correctly. Head-to-head points and goal differential are still not modeled |
 
 ## Limitations
 - Head-to-head points and goal differential, the NHL's later tiebreakers, are not in the snapshot files. With ROW and
@@ -103,3 +103,4 @@ python nhl/review/scenarios_review.py      # rank agreement check, writes /tmp/n
 ## Version history
 - 1.0 (November 2026): first version.
 - Review (December 9, 2026): validation above; tiebreaker error logged.
+- 1.1 (2026-12-09): ROW and total-wins tiebreakers added to the official and 3-2-1 tables (`build.py`, `scenarios.py`).

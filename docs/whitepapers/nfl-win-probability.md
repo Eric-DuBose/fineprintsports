@@ -1,6 +1,6 @@
 # FP-WP: house NFL win probability
 
-Version 2.1 (review of December 9, 2026). Registry entry 23. Code: `nfl/wp_model.py` (`feats`, `fit`, `apply`,
+Version 2.2 (review of December 9, 2026; fixes shipped the same day). Registry entry 23. Code: `nfl/wp_model.py` (`feats`, `fit`, `apply`,
 `train`), swing-play selection in `nfl/recap.py` (lines 267 to 278). Review scripts: `nfl/review/wp_review.py`,
 `nfl/review/wp_improve.py`.
 
@@ -123,10 +123,10 @@ observed). The opening kickoff differs from `vegas_wp` by 2.6 to 2.9 points on a
 
 | # | Severity | Where | What | Status |
 |---|---|---|---|---|
-| W1 | could publish wrong | `wp_model.py` 49 and 89 to 91 | A missing spread becomes 0 (pick'em) with no warning. `apply` tries `raw/games.csv` first, but a live game whose line is missing there too gets a chart that ignores the market, up to 40 points off at kickoff. | fix proposed: fail loudly so QC holds the post |
+| W1 | could publish wrong | `wp_model.py` 49 and 89 to 91 | A missing spread becomes 0 (pick'em) with no warning. `apply` tries `raw/games.csv` first, but a live game whose line is missing there too gets a chart that ignores the market, up to 40 points off at kickoff. | fixed Dec 9: `apply` never fills a missing spread with 0. With `missing="raise"` (the default) it raises `NoSpread`; season scoring (`refresh.py`) uses `missing="skip"`, which leaves only that game without win probability and prints a warning, `recap.py` then stops with "HOLD: ... no pregame spread", `run.py` prints "<game>: HELD, ..." and exits 1, and `live.py` logs the hold and drafts nothing, so the other games of the window still go out. No 2026 game is affected today |
 | W2 | validation reporting | `wp_model.py` 124 to 134 | The 2025 validation uses an EP model trained on 2022 to 2025. Measured effect: 0.0002 Brier. | documented |
 | W3 | inherited | `models.py` | The EP faults in the EP paper (E1) enter FP-WP through $s + \mathrm{EP}$. | see EP paper |
-| W4 | cosmetic | `nfl/validate.py` 37 to 46 | The FP-WP gate reads the saved JSON and does not recompute unless `--retrain` is passed, so a weekly run checks last month's numbers. | documented |
+| W4 | cosmetic | `nfl/validate.py` 37 to 46 | The FP-WP gate reads the saved JSON and does not recompute unless `--retrain` is passed, so a weekly run checks last month's numbers. | fixed Dec 9: every run adds "2026 to date, saved model", scored from the rescored season file with the same gates (today 192 games, Brier 0.1579 vs 0.1552, AUC 0.851, gap 0.058, pass) |
 
 ## Limitations
 
@@ -157,6 +157,7 @@ python nfl/review/wp_improve.py
 * 1.0 (December 7, 2026): nflverse win probability.
 * 2.0 (December 8, 2026): FP-WP.
 * 2.1 (December 9, 2026): full review; W1 to W4 logged.
+* 2.2 (December 9, 2026): W1 and W4 fixed. FP-WP now also drives the rarity meter (game table rebuilt, R3 in the rarity paper).
 
 ## References
 

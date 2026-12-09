@@ -1,7 +1,7 @@
 # NHL model review: findings
 
 Statistician review of NHL house models 1 to 11, December 9, 2026. Data: NHL play-by-play and standings in the repo,
-2021-22 to December 8, 2026. Nothing in the existing code was changed. Every number below comes from a script in
+2021-22 to December 8, 2026. The review itself changed no code; the fixes that followed are listed in the next section. Every number below comes from a script in
 `nhl/review/`; run them all with
 
 ```
@@ -9,6 +9,26 @@ python nhl/review/validate_all.py          # about two hours single-threaded; ou
 ```
 
 The model papers are `docs/whitepapers/nhl-*.md`.
+
+## Status after fixes (Dec 9)
+
+Fixed in the working tree on December 9 unless marked held. Numbers are after the fix, from the checks named.
+
+- E1 fixed: `pregame.fit` uses `C=1e6`; production slope 1.96 to 6.65 (n = 358); today's home chances span 20% to 81% across all pairings (was 41% to 61%).
+- E2 fixed: `xg.window` (three completed seasons plus the game's season to date) used by `xg.py`, `gamedata.py` and `live.py`; methods page updated.
+- E3 fixed: blocked-shot zone flipped unless `teammate-blocked` (same rule as `labels_review.py` C).
+- E4 fixed: recap tags 664 PP, 2 PS, 67 SH, 179 EN on 2026-27 (matches section A); tonight card counts 665 PP goals league-wide (664 plus one empty-net goal scored with the man advantage, which the NHL counts).
+- E5 fixed: methods page shows the NHL replay calibration and split-half checks; NFL table under its own heading.
+- E6 fixed: 66 wins per goal (75 to 69 from the boundary alone, 69 to 66 from the C1 retrain); recap and methods pages read 66.
+- E7 fixed: `build.official_key` and `build.key_321`, shared by `scenarios.py`; `standings_review.py` 0 wrong days (was 4); scenarios back-test 344 of 344, rank agreement 9,600 of 9,600.
+- E8 fixed: `gamedata.deserve` is exact (identical to `common.dtw_exact`).
+- E9 fixed: live win probability v1 (`v1_eff`); `validate.py` per-season log loss equals `wp_review.py` v1_eff; tied home power play at minute 58 +3.1 points (was +8.1).
+- E10 fixed: card stops if its team stats cannot be built; a failed win-chance fit prints a WARNING and the card reads "win chance unavailable" (no stand-in number); `gotn.py` warns.
+- E11 fixed: recap start times use America/New_York.
+- E12 fixed: goalie pool uses the game's season (from the game id); `pregame.SEASON` comes from the data.
+- C1 fixed and retrained (2026-27 log loss 0.2248 against 0.2247). C2 fixed (`XG_REPORT.md` regenerated). C3, C4, C5, C6, C8, C9, C10 fixed. C11 fixed (methods text; `validate.py` DTW tests replaced). C12 fixed.
+- C7 held: pregame ratings still use the production xG model (in sample for the current season).
+- Held for Eric: pregame prior in live win probability, further pregame improvements (all earlier games, shrinkage, points %), LightGBM xG, averaging xG seeds, shift charts.
 
 ## A. Errors
 

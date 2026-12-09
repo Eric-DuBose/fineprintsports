@@ -112,7 +112,7 @@ def ratings(asof):
     Pm = np.eye(n + 1) * (LAM * fade + LAM_FLOOR * (1 - fade)); Pm[n, n] = 0.1
     b = np.linalg.solve(X.T @ (X * w[:, None]) + Pm, X.T @ (w * y) + Pm @ pr)
     r = pd.Series(b[:n], index=[abbr(k) for k in teams]); r -= r.mean()
-    return r, float(b[n]), float(x.poss.mean())
+    return r, float(b[n]), float(x.poss.mean()) if len(x) else M.PACE_LAST_SEASON   # opening night: last season's pace
 
 
 def strength(asof):

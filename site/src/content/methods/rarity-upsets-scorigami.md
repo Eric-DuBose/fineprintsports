@@ -2,8 +2,8 @@
 title: "How rare was that? Upsets, comebacks and scorigami"
 dek: "We only call it a comeback or a thriller when the numbers say it was one."
 sport: all
-version: "1.0"
-updated: 2026-12-07
+version: "1.1"
+updated: 2026-12-09
 order: 6
 ---
 
@@ -20,8 +20,11 @@ $$
 $$
 
 For a measure where smaller is more extreme (for example the winner's lowest win probability), the inequality flips.
-$\rho = 0.04$ reads "only 4% of games were at least this extreme" and is printed as "Top 4%". We call a game a comeback
-or thriller only when $\rho \le 0.10$.
+$\rho = 0.04$ reads "only 4% of games were at least this extreme" and is printed as "Top 4%"; when $\rho$ is 0.5 or
+more the cell says "Typical". Shares of 10% or less are highlighted in color. On the NFL card a measure becomes a candidate when the game qualifies for it (an upset
+needs a winner who was under 50% before kickoff, a comeback a low point at least 5 points under the winner's pregame
+chance, a blowout a margin of 14 or more), and the four candidates with the smallest $\rho$ are shown. So a comeback cell
+can appear with a large $\rho$ when nothing else about the game was rarer; the number printed beside it says how rare it was.
 
 ## Measures
 With $W_k$ the winner's win probability before play $k$:
@@ -40,16 +43,18 @@ With $W_k$ the winner's win probability before play $k$:
 The NFL card shows the four rarest measures for the game. The NBA card ranks swings within the current season.
 
 ## Reference sets
-- **NFL:** every decided game from 2022 through the current week (nflverse play-by-play; win probability includes the
-  spread). The upset rank on the hero line ranks the winner's pregame probability among this season's decided games.
+- **NFL:** every decided game from 2022 that kicked off no later than the game on the card (nflverse play-by-play,
+  scored with our own win probability model, which includes the pregame spread; the same model draws the card's chart
+  and hero line). The upset rank on the hero line ranks the winner's pregame probability among this season's decided
+  games up to and including this one. A recap rendered again later prints the same numbers.
 - **NBA:** every final of the current season, with walk-forward pregame odds from our ratings.
 - **NHL:** in progress; the swing chart's peak probability is reported, and season ranks will follow once every game
   has been run through the live win-probability model.
 
 ## Scorigami
 A final score is a *scorigami* if no NFL or AFL game since 1920 has ended with that score (winner's points, loser's
-points). We check the score against every final from 1920 to the present (1920-1998 from FiveThirtyEight's historical game file, 1999 on
-from nflverse). When it is not new, the card says how many times it has happened.
+points). We check the score against every final from 1920 up to and including this game (1920-1998 from FiveThirtyEight's historical
+game file, 1999 on from nflverse). When it is not new, the card says how many times it had happened by then (for example "182nd").
 
 ## Limitations
 - Rarity depends on the reference set. "Top 5% this season" in December is a smaller set than it will be in April.
@@ -60,6 +65,10 @@ from nflverse). When it is not new, the card says how many times it has happened
 `season_swings`, `rarity`).
 
 ## Changelog
+- **1.1 (Dec 9, 2026):** NFL reference sets, upset rank and scorigami count use only games that kicked off no later than
+  the recapped game (a recap rebuilt later could print a different count before). The rarity meter now uses our own win
+  probability model, so its upset line matches the hero line (they printed different pregame chances on most cards
+  before). Ordinal suffixes fixed ("51st", not "51th"). Wording of when a comeback is shown corrected.
 - **1.0 (Dec 2026):** first published version.
 
 ## References

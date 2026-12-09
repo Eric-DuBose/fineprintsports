@@ -67,8 +67,8 @@ playoff status in both tables for 9,600 of 9,600 team-rows.
 
 | Error | Where | Severity | Status |
 |---|---|---|---|
-| Same missing tiebreaker as the standings (ROW, then wins): when an enumerated combination leaves two teams level on points, games played and regulation wins, the order is file order. A guarantee can then be printed that the NHL's table would not show. No case appeared in the back-test. | `scenarios.py:17-18` | could publish wrong | fix proposed with the `build.py` fix |
-| The test for games that change the outcome, `len(by) < len(OUTCOMES)` can never be true, because every outcome of every other game is enumerated. Harmless dead code. | `scenarios.py:77` | cosmetic | noted |
+| Same missing tiebreaker as the standings (ROW, then wins): when an enumerated combination leaves two teams level on points, games played and regulation wins, the order is file order. A guarantee can then be printed that the NHL's table would not show. No case appeared in the back-test. | `scenarios.py:17-18` | could publish wrong | fixed Dec 9: `scenarios.rank` uses `build.official_key` / `build.key_321`, and `run` now adds the win and, for an "OT" result, an overtime win. Scenarios fold shootouts into "OT", so the ROW key assumes an overtime win; a tie decided by the overtime or shootout split can still differ from the NHL. Back-test rerun: see Validation |
+| The test for games that change the outcome, `len(by) < len(OUTCOMES)` can never be true, because every outcome of every other game is enumerated. Harmless dead code. | `scenarios.py:77` | cosmetic | fixed Dec 9: removed |
 
 ## Limitations
 - It reports what is possible, not how likely it is. A ★ flip that happens in one combination out of 65,536 is
@@ -93,3 +93,4 @@ MAXG=10 python nhl/review/scenarios_review.py    # about 10 minutes; writes /tmp
 ## Version history
 - 1.0 (November 2026): first version.
 - Review (December 9, 2026): back-test and rank agreement above; tiebreaker and dead-code notes logged.
+- 1.1 (2026-12-09): ROW and total-wins tiebreakers shared with the standings; dead pivotal-game test removed.

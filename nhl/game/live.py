@@ -110,11 +110,13 @@ def caption(facts, story, pbp, gotn, style):
 
 def publish(ids):
     style = os.environ.get("NHL_TAG_STYLE", "hashtags")
-    # one xG model for the whole run, fit on every game before these (so tonight's shots are scored out of sample)
+    # one xG model for the whole run, fit on the documented window (three completed seasons plus this season to date)
+    # without tonight's games, so tonight's shots are scored out of sample
     import xg
     sh = xg.features(xg.load())
     model_f = pathlib.Path(tempfile.gettempdir()) / "nhl_xg_live.pkl"
-    pickle.dump(xg.fit(sh[~sh.game_id.isin([int(i) for i in ids])]), open(model_f, "wb"))
+    season = max(xg.season_of(i) for i in ids) if ids else None
+    pickle.dump(xg.fit(sh[xg.window(sh, season) & ~sh.game_id.isin([int(i) for i in ids])]), open(model_f, "wb"))
     env = {"NHL_XG_MODEL": str(model_f)}
     ready = []
     for gid in ids:

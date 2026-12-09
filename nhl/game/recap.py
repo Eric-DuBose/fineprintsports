@@ -37,7 +37,8 @@ GOAL_SHOT = {A: [g[0] for g in GOALS if g[1] == A], H: [g[0] for g in GOALS if g
 XGA, XGH = sum(s[3] for s in SA), sum(s[3] for s in SH)
 DTW_A = round((1 - F["dtw_home"]) * 100, 1)
 import datetime as _dt, brand  # noqa: E402
-_start = _dt.datetime.fromisoformat(F["start_utc"].replace("Z", "+00:00")) - _dt.timedelta(hours=5)
+from zoneinfo import ZoneInfo  # noqa: E402
+_start = _dt.datetime.fromisoformat(F["start_utc"].replace("Z", "+00:00")).astimezone(ZoneInfo("America/New_York"))   # EST or EDT
 START_ET = _start.strftime("%-I:%M %p ET")
 DATELINE = _start.strftime("%A, %B %-d, %Y").upper()
 OZ_A = F["oz"][aid] / (F["oz"][aid] + F["oz"][hid]) * 100
@@ -397,7 +398,7 @@ def faceoffs(w=392, h=188):
             f'<div class="fo-lab">draws won</div>'
             f'<div class="fo-big2"><b style="color:{AC}">{cx_t:.2f}</b><span>–</span><b style="color:{HC}">{tx_t:.2f}</b></div>'
             f'<div class="fo-lab">xG off won draws ({cx_t/XGA*100:.0f}% and {tx_t/XGH*100:.0f}% of each team\'s total)</div>'
-            f'<div class="fo-note">{AN if d > 0 else HN} won {abs(d)} more draws, an edge worth about <b>{abs(d)/73:.2f} goals</b>.{DECIDER}</div></div>')
+            f'<div class="fo-note">{AN if d > 0 else HN} won {abs(d)} more draws, an edge worth about <b>{abs(d)/gamedata.FO_WINS_PER_GOAL:.2f} goals</b>.{DECIDER}</div></div>')
     imp = FO_IMP_A
     dtw_nofo = (1 - F["dtw_home_nofo"]) * 100
     head, body = fo_story(imp, AN, HN, F["A"]["score"], F["H"]["score"], DTW_A, dtw_nofo)
@@ -553,7 +554,7 @@ def page():
     a5 = sum(s[3] for s in F["SA"] if s[4] == "5v5"); h5 = sum(s[3] for s in F["SH"] if s[4] == "5v5")
     gl = lambda t, c: "".join(f'<tr><td style="color:{c}"><b>{g["name"]}</b><small>{g["saves"]} saves on {g["sa"]}</small></td>'
                               f'<td class="gx" style="color:{c}">{(g["gsax"] if abs(g["gsax"]) >= .05 else 0):+.1f}</td><td>{ridge(g, c)}</td>'
-                              f'<td class="gp" style="color:{c}">{ordinal(g["pct"])}</td><td class="gp" style="color:{c}">{ordinal(g["own_pct"]) if len(g["mine"]) >= 4 else "–"}</td></tr>' for g in F["goalies"][t])
+                              f'<td class="gp" style="color:{c}">{ordinal(g["pct"]) if g["pct"] is not None else "–"}</td><td class="gp" style="color:{c}">{ordinal(g["own_pct"]) if g["own_pct"] is not None and len(g["mine"]) >= 4 else "–"}</td></tr>' for g in F["goalies"][t])
     winner_home = F["H"]["score"] > F["A"]["score"]
     W, L = ((HN, HC, F["H"]["score"]), (AN, AC, F["A"]["score"])) if winner_home else ((AN, AC, F["A"]["score"]), (HN, HC, F["H"]["score"]))
     _n = len(f"{W[0]} {W[2]}, {L[0]} {L[2]}" + (f" ({FINAL_TAG})" if FINAL_TAG else ""))
@@ -574,7 +575,7 @@ def page():
   <div class="calls">{calls}</div>
   <div class="row">
     <div class="panel" style="flex:0 0 700px;display:flex;flex-direction:column"><div class="ph"><h2>HOW IT SWUNG</h2><em>Win chance after every goal and big moment</em></div>{swing_html()}</div>
-    <div class="panel" style="flex:1"><div class="ph"><h2>DESERVE TO WIN</h2><em>10,000 replays</em></div>
+    <div class="panel" style="flex:1"><div class="ph"><h2>DESERVE TO WIN</h2><em>Every shot replayed</em></div>
       {meter(DTW_A)}
       <div class="verdict">{COPY["verdict"]}</div>
       <div class="vt">{COPY["vt"]}</div>
@@ -594,11 +595,11 @@ def page():
         <div><div class="cap" style="color:{HC}">{HN.upper()}</div>{rink_svg(SH, H, HC)}<div class="zone">{zone_line(SH, H)}</div></div></div></div>
       <div class="panel" style="margin-top:14px"><div class="ph"><h2>IN GOAL: GOALS SAVED ABOVE EXPECTED</h2><em>Percentile of tonight's start</em></div>
         <table class="st"><tr><th>Goalie</th><th>GSAx</th><th>Tonight vs. this season</th><th>vs. NHL</th><th>vs. own</th></tr>{gl(hid, HC)}{gl(aid, AC)}</table>
-        <div class="gnote">GSAx = goals saved above expected: the FP-xG of shots faced minus goals allowed. Gray: every NHL start this season (15+ shots). Dots: his own starts. Line: tonight.</div></div>
+        <div class="gnote">GSAx = goals saved above expected: the FP-xG of shots faced minus goals allowed. Gray: every NHL start this season (15+ shots; no percentile under 15). Dots: his own starts. Line: tonight.</div></div>
       <div class="panel" style="margin-top:14px"><div class="ph"><h2>FACEOFFS: DID THE DRAW DRIVE IT?</h2><em>Dot = draws won · xG within 20 sec</em></div>{faceoffs()}</div>
     </div>
   </div>
-  <footer><div><b>Expected goals (xG)</b>: chance an unblocked shot scores, from FP-xG v1, The Fine Print's own shot model (trained on the last three seasons, validated on seasons it never saw). <b>Deserve to win</b>: every shot replayed 10,000 times at average goaltending.
+  <footer><div><b>Expected goals (xG)</b>: chance an unblocked shot scores, from FP-xG v1, The Fine Print's own shot model (trained on the last three seasons and this season to date, validated on seasons it never saw). <b>Deserve to win</b>: each team's chance to win if every shot were replayed at average goaltending.
     <b>*Offensive-zone time</b>: estimated from the gaps between play-by-play events, credited to the zone of the earlier event. <b>Game Score</b>: published weights (Luszczyszyn), on-ice goals via +/-; goalies by saves and goals against.</div>
     <div style="text-align:right;white-space:nowrap"><b>Data</b>: NHL play-by-play<br>Models: The Fine Print</div></footer>
 </div></body></html>"""

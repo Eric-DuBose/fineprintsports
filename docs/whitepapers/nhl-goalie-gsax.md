@@ -103,9 +103,9 @@ how much of either is goalie skill.
 
 | Error | Where | Severity | Status |
 |---|---|---|---|
-| The xG model used for the percentiles is trained on every season since 2021-22 and on this season's other games, so every other start in the league distribution is scored in sample. Compared with out-of-sample xG, each start's GSAx moves by 0.116 on average and its league percentile by 2.2 points (largest 15). | `gamedata.py:86`, `live.py:117` | could publish a wrong number (percentile shifts of a few points) | fix proposed in the findings file: train on the documented three-season window; does not change what a post says except the percentile |
-| The own-season percentile counts tonight's start in its own denominator, so a goalie's best start of the season shows below 100 (for example 90th of 10 starts). | `gamedata.py:206` | cosmetic | fix: exclude tonight's game from `mine` before the percentile |
-| Starts with fewer than 15 shots (30 this season) are ranked against the 15+ distribution, where a short relief outing lands near the middle by construction. | `gamedata.py:191-195` | cosmetic | propose: show no league percentile under 15 shots |
+| The xG model used for the percentiles is trained on every season since 2021-22 and on this season's other games, so every other start in the league distribution is scored in sample. Compared with out-of-sample xG, each start's GSAx moves by 0.116 on average and its league percentile by 2.2 points (largest 15). | `gamedata.py:86`, `live.py:117` | could publish a wrong number (percentile shifts of a few points) | fixed Dec 9: `gamedata.py` and `live.py` train on the documented window (three completed seasons plus the current season to date, without the game being recapped). The league pool is still scored by a model that saw the current season's other games, so it is out of sample for tonight's game only |
+| The own-season percentile counts tonight's start in its own denominator, so a goalie's best start of the season shows below 100 (for example 90th of 10 starts). | `gamedata.py:206` | cosmetic | fixed Dec 9: the own-season percentile compares tonight with his other starts only |
+| Starts with fewer than 15 shots (30 this season) are ranked against the 15+ distribution, where a short relief outing lands near the middle by construction. | `gamedata.py:191-195` | cosmetic | fixed Dec 9: no league or own percentile under 15 unblocked shots faced; the recap prints a dash and says so in its note |
 
 ## Limitations
 - Shot quality comes only from public play-by-play: no screens, no pre-shot passes, no goalie position.
@@ -130,3 +130,4 @@ python nhl/review/recap_facts_review.py # reconciliation, /tmp/nhl-review/recap_
 ## Version history
 - 1.0 (Dec 7, 2026): first version with the recap.
 - Review (December 9, 2026): chance share, repeatability, in-sample percentile effect.
+- 1.1 (2026-12-09): documented xG window; percentile pool follows the game's own season (was fixed to 2026-27); no percentile under 15 shots; own percentile excludes tonight.

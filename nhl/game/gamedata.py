@@ -1,4 +1,4 @@
-"""Facts for one NHL game, from NHL play-by-play + The Fine Print's house models (FP-xG v1, live win probability v0).
+"""Facts for one NHL game, from NHL play-by-play + The Fine Print's house models (FP-xG v1, live win probability v1).
 
 Everything the recap draws comes from here; nothing is typed in by hand except the copy lines in recap.py.
 """
@@ -12,24 +12,36 @@ import xg  # noqa: E402
 
 DATA = HERE / "data"
 DOTS = [(69, -22), (69, 22), (-69, -22), (-69, 22), (20, -22), (20, 22), (-20, -22), (-20, 22), (0, 0)]
+# Wins per goal for a faceoff edge on the recap: nhl/game/VALIDATION.md, "Faceoff value", all draws (2026-27 to Dec 8,
+# shots in the draw's own second excluded). Update it when validate.py is rerun.
+FO_WINS_PER_GOAL = 66
+MIN_SHOTS_PCT = 15   # goalie percentiles only for appearances with 15+ unblocked shots faced (the league pool's floor)
 
 
-# ---------- live win probability v0 ----------
-def _states(ev):
-    """One row per event in regulation: home lead, time left, skater edge, final result."""
-    ev = ev[ev.period_type != "SO"].sort_values(["game_id", "idx"]).copy()
-    g = ev.type == "goal"
-    ev["hg"] = (g & (ev.team_id == ev.home_id)).groupby(ev.game_id).cumsum()
-    ev["ag"] = (g & (ev.team_id != ev.home_id)).groupby(ev.game_id).cumsum()
-    fin = ev.groupby("game_id")[["hg", "ag"]].last()
-    allev = ev  # shootout winner for tied finals
-    so = None
-    return ev, fin
+def effective_edge(sc):
+    """situationCode (away goalie, away skaters, home skaters, home goalie) -> (home skater edge, home goalie pulled,
+    away goalie pulled). A pulled goalie's extra attacker is even strength, not a power play, so it is not counted."""
+    sc = str(sc).zfill(4)
+    a_g, a_s, h_s, h_g = (int(c) for c in sc)
+    return (h_s - (h_g == 0)) - (a_s - (a_g == 0)), int(h_g == 0), int(a_g == 0)
 
 
-def _wp_X(diff, rem, sk):
+def goal_tag(sc, home):
+    """Strength tag for a goal by the home (home=True) or away team: " (EN)" empty net, " (PS)" penalty shot,
+    " (PP)" / " (SH)" by effective skaters (a pulled goalie's extra attacker is even strength), "" even strength."""
+    a_g, a_s, h_s, h_g = (int(c) for c in str(sc).zfill(4))
+    own, opp, own_g, opp_g = (h_s, a_s, h_g, a_g) if home else (a_s, h_s, a_g, h_g)
+    own_eff = own - (own_g == 0)
+    if opp_g == 0: return " (EN)"
+    if own == 1 and opp == 0: return " (PS)"
+    return " (PP)" if own_eff > opp else " (SH)" if own_eff < opp else ""
+
+
+# ---------- live win probability v1 ----------
+def _wp_X(diff, rem, sk, en_h=0, en_a=0):
+    diff, rem, sk = (np.asarray(v, float) for v in (diff, rem, sk))
     r = np.sqrt(rem + 0.01)
-    return np.column_stack([diff / r, sk / r * 0.1, diff, rem])
+    return np.column_stack([diff / r, sk / r * 0.1, diff, rem, sk, np.broadcast_to(en_h, diff.shape), np.broadcast_to(en_a, diff.shape)])
 
 
 def fit_wp(ev_all):
@@ -51,25 +63,41 @@ def fit_wp(ev_all):
                      ag=(isg & (reg.team_id != reg.home_id)).groupby(reg.game_id).cumsum())
     reg = reg[pd.to_numeric(reg.situation, errors="coerce").notna()]
     sit = pd.to_numeric(reg.situation).astype(int).astype(str).str.zfill(4)
-    sk = sit.str[2].astype(int) - sit.str[1].astype(int)
+    a_g, a_s, h_s, h_g = (sit.str[i].astype(int) for i in range(4))
+    sk = ((h_s - (h_g == 0)) - (a_s - (a_g == 0))).clip(-2, 2)   # effective skater edge: an extra attacker is not a power play
     rem = (3600 - ((reg.period - 1) * 1200 + reg.sec)).clip(lower=0) / 3600
-    X = _wp_X((reg.hg - reg.ag).values, rem.values, sk.values)
+    X = _wp_X((reg.hg - reg.ag).values, rem.values, sk.values, (h_g == 0).astype(int).values, (a_g == 0).astype(int).values)
     y = res.home_win.reindex(reg.game_id).values
-    m = LogisticRegression(C=10, max_iter=500).fit(X, y)
-    ot = res[(res.h == res.a) | (abs(res.h - res.a) == 1)]
+    m = LogisticRegression(C=10, max_iter=2000).fit(X, y)
     ot_games = ev[ev.period >= 4].game_id.unique()
     ot_home = res.loc[res.index.isin(ot_games), "home_win"].mean()
     return m, float(ot_home)
 
 
-def wp_home(model, ot_home, minute, diff, sk):
+def wp_home(model, ot_home, minute, diff, sk, en_h=0, en_a=0):
+    """Home win chance. sk = effective skater edge (effective_edge), en_h / en_a = that team's goalie is pulled."""
     if minute >= 60:
         if diff: return 1.0 if diff > 0 else 0.0
         return float(min(.95, max(.05, ot_home + 0.12 * np.sign(sk))))
     rem = max(0.0, (60 - minute) / 60)
     if rem == 0:
         return 1.0 if diff > 0 else 0.0 if diff < 0 else ot_home
-    return float(model.predict_proba(_wp_X(np.array([diff]), np.array([rem]), np.array([sk])))[0, 1])
+    return float(model.predict_proba(_wp_X([diff], [rem], [sk], en_h, en_a))[0, 1])
+
+
+def _pmf(p):
+    """Probability of 0, 1, 2, ... goals from independent shots with chances p (Poisson-binomial, by convolution)."""
+    f = np.array([1.0])
+    for q in p:
+        f = np.convolve(f, [1 - q, q])
+    return f
+
+
+def deserve(ph, pa, ot_home):
+    """Exact Deserve to Win for the home team: P(home goals > away goals) + ot_home x P(equal)."""
+    j = np.outer(_pmf(ph), _pmf(pa))
+    i, k = np.indices(j.shape)
+    return float(j[i > k].sum() + ot_home * j[i == k].sum())
 
 
 # ---------- the game ----------
@@ -78,16 +106,17 @@ def build(game_id):
     box = json.load(open(DATA / "target" / f"{game_id}_box.json"))
     ev_all = xg.load()
     shots_all = xg.features(ev_all)
+    season = xg.season_of(game_id)
     cached = os.environ.get("NHL_XG_MODEL")   # live.py fits once per run on games before tonight's, then shares it
     if cached and pathlib.Path(cached).exists():
         import pickle
         model = pickle.load(open(cached, "rb"))
-    else:
-        model = xg.fit(shots_all[shots_all.game_id != game_id])
+    else:   # documented window: the three completed seasons before this game's season, plus its season to date
+        model = xg.fit(shots_all[xg.window(shots_all, season) & (shots_all.game_id != game_id)])
     shots_all["xg"] = xg.predict(model, shots_all)  # season context (goalie percentiles); this game is scored out-of-sample below
     gs = shots_all[shots_all.game_id == game_id].copy()
     gs["xg"] = xg.predict(model, gs)
-    wpm, ot_home = fit_wp(ev_all)
+    wpm, ot_home = fit_wp(ev_all[ev_all.game_id != game_id])
 
     H, A = pbp["homeTeam"], pbp["awayTeam"]
     hid, aid = H["id"], A["id"]
@@ -101,10 +130,6 @@ def build(game_id):
     plays = pbp["plays"]
     minute = lambda p: ((p["periodDescriptor"]["number"] - 1) * 20) + int(p["timeInPeriod"][:2]) + int(p["timeInPeriod"][3:]) / 60
 
-    def sk_edge(sc):  # home skaters minus away skaters
-        sc = str(sc).zfill(4)
-        return int(sc[2]) - int(sc[1])
-
     # goals, penalties, strength timeline
     goals, pens, strength = [], [], []
     hs = as_ = 0
@@ -114,13 +139,10 @@ def build(game_id):
             continue
         m = minute(p)
         if "situationCode" in p:
-            strength.append((m, sk_edge(p["situationCode"]), p["situationCode"]))
+            strength.append((m, effective_edge(p["situationCode"]), p["situationCode"]))
         if t == "goal":
             team = d["eventOwnerTeamId"]
-            sc = str(p["situationCode"]).zfill(4)
-            own = int(sc[2]) if team == hid else int(sc[1]); opp = int(sc[1]) if team == hid else int(sc[2])
-            en = (int(sc[0]) if team == hid else int(sc[3])) == 0
-            tag = " (EN)" if en else " (PP)" if own > opp else " (SH)" if own < opp else ""
+            tag = goal_tag(p["situationCode"], team == hid)
             hs += team == hid; as_ += team == aid
             goals.append(dict(m=m, team=team, scorer=d.get("scoringPlayerId"), a1=d.get("assist1PlayerId"), a2=d.get("assist2PlayerId"),
                               tag=tag, hs=hs, as_=as_, shot=d.get("shotType", "")))
@@ -135,7 +157,7 @@ def build(game_id):
         return h, a
 
     def sk_at(m):
-        cur = 0
+        cur = (0, 0, 0)
         for t, e, sc in strength:
             if t <= m: cur = e
             else: break
@@ -143,13 +165,14 @@ def build(game_id):
 
     def wp_at(m):
         h, a = score_at(m)
-        return wp_home(wpm, ot_home, m, h - a, max(-1, min(1, sk_at(m))))
+        e, en_h, en_a = sk_at(m)
+        return wp_home(wpm, ot_home, m, h - a, max(-2, min(2, e)), en_h, en_a)
 
     # power-play windows from the situation codes (skater edge != 0, both goalies in)
     pps, cur, start = [], 0, 0
-    for t, e, sc in strength + [(end_m + 1, 0, "1551")]:
+    for t, e, sc in strength + [(end_m + 1, (0, 0, 0), "1551")]:
         sc = str(sc).zfill(4)
-        e = e if sc[0] == "1" and sc[3] == "1" else 0
+        e = e[0] if sc[0] == "1" and sc[3] == "1" else 0
         if e != cur:
             if cur: pps.append((start, hid if cur > 0 else aid, t))
             cur, start = e, t
@@ -159,18 +182,17 @@ def build(game_id):
         out = []
         for _, r in s.iterrows():
             ang = math.degrees(math.atan2(r.lat, max(r.depth, 0.1)))
-            st = "EN" if r.empty_net else "5v5" if (r.own_sk == 5 and r.opp_sk == 5) else "PP" if r.own_sk > r.opp_sk else "PK" if r.own_sk < r.opp_sk else "4v4"
+            own = r.own_sk - r.own_pulled   # extra attacker (own goalie pulled) is not a power play
+            st = ("EN" if r.empty_net else "EA" if r.own_pulled and own == r.opp_sk else "5v5" if (r.own_sk == 5 and r.opp_sk == 5)
+                  else "PP" if own > r.opp_sk else "PK" if own < r.opp_sk else "4v4")
             out.append((r.minute, float(math.hypot(r.depth, r.lat)), ang, float(r.xg), st, int(r.goal)))
         return sorted(out)
 
     SH, SA = shot_tuples(hid), shot_tuples(aid)
 
-    # deserve to win: replay unblocked non-empty-net shots
-    def replay(sh_h, sh_a, n=10000):
-        rng = np.random.default_rng(7)
-        ph = np.array([s[3] for s in sh_h if s[4] != "EN"]); pa = np.array([s[3] for s in sh_a if s[4] != "EN"])
-        gh = (rng.random((n, len(ph))) < ph).sum(1); ga = (rng.random((n, len(pa))) < pa).sum(1)
-        return float(((gh > ga).sum() + (gh == ga).sum() * ot_home) / n)
+    # deserve to win: unblocked non-empty-net shots replayed at average goaltending, worked out exactly (no simulation noise)
+    def replay(sh_h, sh_a):
+        return deserve([s[3] for s in sh_h if s[4] != "EN"], [s[3] for s in sh_a if s[4] != "EN"], ot_home)
     dtw_home = replay(SH, SA)
 
     # goalies
@@ -183,27 +205,30 @@ def build(game_id):
             faced = opp_shots[opp_shots.goalie_id == g["playerId"]]
             gsax = faced.xg.sum() - faced.goal.sum()
             out.append(dict(pid=g["playerId"], name=g["name"]["default"], saves=g["saves"], sa=g["shotsAgainst"], ga=g["goalsAgainst"],
-                            gsax=float(gsax)))
+                            gsax=float(gsax), n=int(len(faced))))
         return out
 
-    season = shots_all[(shots_all.season == 20262027) & (~shots_all.empty_net) & shots_all.goalie_id.notna()]
-    gg = season.groupby(["game_id", "goalie_id"]).agg(xga=("xg", "sum"), ga=("goal", "sum"), n=("goal", "size"))
-    gg = gg[gg.n >= 15]
+    pool = shots_all[(shots_all.season == season) & (~shots_all.empty_net) & shots_all.goalie_id.notna()]   # this game's season
+    gg = pool.groupby(["game_id", "goalie_id"]).agg(xga=("xg", "sum"), ga=("goal", "sum"), n=("goal", "size"))
+    gg = gg[gg.n >= MIN_SHOTS_PCT]
     gg_gsax = (gg.xga - gg.ga).values
     pct = lambda v: int(round((gg_gsax < v).mean() * 100))
     goalies = {hid: goalie_line(hid), aid: goalie_line(aid)}
     for t in goalies:
         for g in goalies[t]:
-            g["pct"] = pct(g["gsax"])
+            # no percentile for a short appearance: the pool holds only 15+ shot starts
+            g["pct"] = pct(g["gsax"]) if g["n"] >= MIN_SHOTS_PCT else None
             g["xga"] = g["gsax"] + g["ga"]
     # goalie's best this season?
     for t in goalies:
         for g in goalies[t]:
             mine = (gg.xga - gg.ga)[gg.index.get_level_values(1) == g["pid"]]
+            others = mine[mine.index.get_level_values(0) != game_id]   # tonight is not in its own denominator
             g["season_rank"] = int((mine > g["gsax"] + 1e-9).sum()) + 1
             g["season_starts"] = int(len(mine))
             g["mine"] = [float(v) for v in mine.values]
-            g["own_pct"] = int(round((mine.values < g["gsax"] - 1e-9).mean() * 100)) if len(mine) else 50
+            g["own_pct"] = (int(round((others.values < g["gsax"] - 1e-9).mean() * 100)) if len(others) and g["n"] >= MIN_SHOTS_PCT
+                            else None)
 
     # Game Score (Luszczyszyn weights; on-ice GF/GA approximated by +/-)
     a1 = {}; a2 = {}
@@ -237,7 +262,9 @@ def build(game_id):
             gl = next(x for x in goalies[team] if x["pid"] == g["playerId"])
             stars.append(dict(pid=g["playerId"], team=team, name=full(g["playerId"]), gs=-0.75 * g["goalsAgainst"] + 0.1 * g["saves"],
                               goalie=True, saves=g["saves"], sa=g["shotsAgainst"], gsax=gl["gsax"]))
-    stars.sort(key=lambda s: -s["gs"])
+    # Game Score, then (on an exact tie) goals, points, shots on goal, then the winning team's player
+    won = hid if box["homeTeam"]["score"] > box["awayTeam"]["score"] else aid
+    stars.sort(key=lambda s: (-round(s["gs"], 6), -s.get("g", 0), -s.get("a", 0) - s.get("g", 0), -s.get("sog", 0), s["team"] != won))
 
     # faceoffs by dot, oriented so the away team attacks right
     fo_dots = {d: [0, 0, 0.0, 0.0] for d in DOTS}
@@ -276,6 +303,8 @@ def build(game_id):
         if q["periodDescriptor"]["number"] != p["periodDescriptor"]["number"]: continue
         d = p.get("details", {}); z, own = d.get("zoneCode"), d.get("eventOwnerTeamId")
         if z is None or own is None: continue
+        if p["typeDescKey"] == "blocked-shot" and d.get("reason") != "teammate-blocked":
+            z = {"O": "D", "D": "O"}.get(z, z)   # the NHL codes a block from the blocker's view; the owner is the shooter
         dt = (minute(q) - minute(p)) * 60
         if dt <= 0 or dt > 60: continue
         if z == "N": oz["N"] += dt

@@ -70,9 +70,9 @@ With the shipped model the part adds 8 or 9 points to almost every game and so b
 
 | Error | Where | Severity | Status |
 |---|---|---|---|
-| Silent fallback: if `nhl/game/data/xg_model.pkl` is missing (it is git-ignored, so a fresh checkout has none) the pregame model raises, `tonight.py` prints "model unavailable" and keeps going, and `gotn.py` gives every game the "no line" closeness of 5. Picks can change on close nights with no error. (The tonight card itself would then crash in `modeled()` on a `None` win chance.) | `tonight.py:51-59`, `gotn.py:86` | could publish wrong | fix proposed: fail loudly when a config that uses the pregame model has no win chance |
-| Closeness is driven by a pregame model that does not beat a points-percentage baseline and is compressed: in the walk-forward test 90% of its home win chances fell between 46% and 60%, and on Dec 8 all ten games were between 46% and 54%. | `nhl/game/pregame.py:67` | could publish wrong (ordering) | fixed with the pregame fix |
-| League ranks for Marquee break ties in points percentage by dictionary order. | `gotn.py:101` | cosmetic | noted |
+| Silent fallback: if `nhl/game/data/xg_model.pkl` is missing (it is git-ignored, so a fresh checkout has none) the pregame model raises, `tonight.py` prints "model unavailable" and keeps going, and `gotn.py` gives every game the "no line" closeness of 5. Picks can change on close nights with no error. (The tonight card itself would then crash in `modeled()` on a `None` win chance.) | `tonight.py:51-59`, `gotn.py:86` | could publish wrong | fixed Dec 9: `tonight.py` now stops with a clear message if the team stats cannot be built (they need the same xG pickle), and if only the win-chance fit fails it prints a WARNING to the log, leaves every win chance empty (never a partial slate) and labels the card "win chance unavailable". `gotn.py` prints a WARNING naming the games scored with half closeness credit |
+| Closeness is driven by a pregame model that does not beat a points-percentage baseline and is compressed: in the walk-forward test 90% of its home win chances fell between 46% and 60%, and on Dec 8 all ten games were between 46% and 54%. | `nhl/game/pregame.py:67` | could publish wrong (ordering) | fixed Dec 9 with the pregame fix (E1): today's home chances now span 20% to 81% across all pairings, against 41% to 61% before |
+| League ranks for Marquee break ties in points percentage by dictionary order. | `gotn.py:101` | cosmetic | fixed Dec 9: ties in points % break by points, then the NHL tiebreakers, then team abbreviation |
 
 ## Limitations
 - The weights are opinions. They have been checked against editors' picks on 7 nights and against nothing else.
@@ -97,3 +97,4 @@ python nhl/review/gotn_review.py      # writes /tmp/nhl-review/gotn.md
 ## Version history
 - v1 (Nov 21, 2026), v2 (Nov 25, 2026: Marquee added, Stakes and Quality 30 to 20, Cross-conference 15 to 10).
 - Review (December 9, 2026): reproduction and behavior checks above; silent fallback logged.
+- v2.1 (2026-12-09): loud fallback, deterministic league-rank ties. Closeness now reads the unpenalized pregame model, so logged scores from before Dec 10 will not reproduce exactly.

@@ -9,11 +9,12 @@ Dean Oliver's Four Factors (shooting, turnovers, offensive rebounding, free thro
 per 100 possessions. The house version fits one weight per factor by least squares on this season's games and converts
 each factor's gap into points of margin. The fit explains 94.8% of the variance in net rating, the weights barely move
 between halves of the season or across six seasons, and the factor points add up to within 2.9 points of the real margin
-on average. The model is sound. The recap chip that reports it is not: it says the winner "won the glass" in every game,
-which was false in 183 of 342 games and in four of the eight published recaps.
+on average. The model is sound. The recap chip that reported it was not: it said the winner "won the glass" in every
+game, which was false in 183 of 342 games and in four of the eight published recaps. The chip was fixed on December 9.
 
 ## What it feeds
-The recap's "Offensive rebounds" chip ("7-14 · Celtics won the glass, worth -4.7 points") and the `four_factors` field of
+The recap's "Offensive rebounds" chip ("7-14 · Worth 4.7 points to the Hawks"; before December 9 it read "Celtics won
+the glass, worth -4.7 points") and the `four_factors` field of
 the facts file the story writer reads.
 
 ## Data
@@ -76,8 +77,13 @@ equal the final (`models.team_games` checks this and stops on a mismatch). Posse
 ## Errors found in this review
 - The chip always names the winner as having "won the glass" (findings 1, `nba/recap.py:337`). The winner had the same or
   fewer offensive rebounds in 183 of 342 games, and the chip printed a false sentence on four published recaps
-  (Pacers-Heat, Raptors-Hornets, Celtics-Hawks, Spurs-Grizzlies). The fix names the team whose offensive rebounding was
-  worth points. Published. Open.
+  (Pacers-Heat, Raptors-Hornets, Celtics-Hawks, Spurs-Grizzlies). Published. Fixed Dec 9: the chip now names the team
+  the offensive-rebound factor favored and the points it was worth ("Worth 4.7 points to the Hawks" on Celtics-Hawks,
+  which read "Celtics won the glass, worth -4.7 points"), or "Even on the offensive glass" below 0.1 points. The named
+  team has the better offensive rebound rate in all 338 games with a named team, against a false line in 183 of 342
+  before (`audit_checks.py`, `after_fix_dec9`). In 32 games the named team had the better rate but fewer raw offensive
+  rebounds than the count printed beside it, because the other team missed more shots; the sentence is true there but
+  can read oddly, and showing the rate instead of the count is left for the Desk Editor.
 - The weights are refit on every call over the whole season, including the game being described. For a descriptive recap
   number this is acceptable; it means a recap rerun later can show a slightly different value. Cosmetic.
 
@@ -99,3 +105,4 @@ python nba/review/audit_checks.py
 
 ## Version history
 - 1.0 (Dec 2026): first version, written in the December 9 model review.
+- 1.1 (Dec 9, 2026): offensive-rebound chip fixed; weights and validation unchanged.

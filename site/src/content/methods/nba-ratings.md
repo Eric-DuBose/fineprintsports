@@ -2,16 +2,18 @@
 title: "NBA ratings, expected wins and pregame odds"
 dek: "How we turn scoring margins into a team rating, a projected record and a chance to win tonight."
 sport: nba
-version: "1.0"
-updated: 2026-12-07
+version: "1.1"
+updated: 2026-12-09
 order: 40
 ---
 
 ## Summary
 Our NBA standings show each team's expected wins from its scoring margin, a shrunk rating that is honest about small
-samples, and a projected final record. Our tonight preview gives each game a win probability from a recency-weighted
-ridge-regression power rating. Walk-forward since November 10, the pregame odds pick 63% of winners with a Brier score
-of 0.224.
+samples, and a projected final record. Two pregame win chances are published, from two related ratings. The recap's
+header uses the power rating below with $\sigma = 13.3$. The tonight preview uses a second rating whose target mixes the
+real margin with the margin the shots deserved, with $\sigma = 13.5$ (see "Tonight preview"). Walk-forward since
+November 10, the recap's pregame odds pick 63% of winners with a Brier score of 0.224. The two can differ by a few
+points for the same game; we plan to merge them into one rating.
 
 ## Expected wins (xW)
 For a team with points scored $PF$ and allowed $PA$ over $GP$ games,
@@ -40,7 +42,7 @@ $$
 
 using the rule of thumb that one point of margin per game is worth about 2.7 wins over a season.
 
-## Power rating (tonight preview)
+## Power rating (recap pregame chance)
 For every game $g$ before the date, with home team $h$ and away team $a$ and net rating $y_g$ (home points minus away
 points per 100 possessions), we fit
 
@@ -56,19 +58,38 @@ $$
 $$
 
 with $\lambda = 8$ and a 40-day half-life so recent games count more. Ratings are centered to mean zero. $\eta$ is home
-court per 100 possessions (currently +1.2).
+court per 100 possessions (currently +1.1). On opening night, before any game has been played, every rating and $\eta$
+are zero, league pace is last season's 102.5 possessions, and the recap marks the 50% chance as opening night.
 
 ## Pregame win probability
-The expected home margin in points, with league pace $\bar P$ possessions per game and a 1.5-point penalty for a team on
-the second night of a back-to-back, is
+In the recap header, the expected home margin in points, with league pace $\bar P$ possessions per game, is
 
 $$
-\mu = (\hat r_h - \hat r_a + \hat\eta)\,\frac{\bar P}{100} - 1.5\,b_h + 1.5\,b_a ,
+\mu = (\hat r_h - \hat r_a + \hat\eta)\,\frac{\bar P}{100},
 \qquad
 \Pr(\text{home win}) = \Phi\!\left(\frac{\mu}{\sigma}\right), \quad \sigma = 13.3 .
 $$
 
-$\sigma$ is the standard deviation of actual margins around the forecast, measured walk-forward.
+$\sigma$ is the standard deviation of actual margins around the forecast, measured walk-forward. The recap does not
+apply a back-to-back term.
+
+## Tonight preview
+The tonight card fits the same ridge regression ($\lambda = 8$, 40-day half-life) to a different target: 70% of each
+game's real net rating plus 30% of the net rating its shots deserved (expected points from shot quality and each
+shooter's free-throw rate, per 100 possessions). The expected home margin is
+
+$$
+\mu = (\hat r_h - \hat r_a + \hat\eta)\,\frac{\bar P}{100} - 1.5\,b_h + 1.5\,b_a - I_h + I_a ,
+\qquad
+\Pr(\text{home win}) = \Phi\!\left(\frac{\mu}{13.5}\right),
+$$
+
+where $b = 1$ for a team that played the day before (read from the previous day's finals) and $I$ is the injury cost:
+for each player ESPN's report lists as out, 0.22 times his Game Score per game above 5, scaled by minutes (half for
+questionable or day-to-day), capped at 6 points. The injury cost counts only players the report identifies by ESPN
+player id. The report saved for December 8 carried no ids, so no injury has moved a published chance yet. The card
+says injuries were counted only when at least one player was priced. Walk-forward from October 27 (290 games) the card's
+Brier score is 0.221.
 
 ## Validation
 Walk-forward: each day's games are predicted from ratings fit only on earlier games. From November 10 to December 6,
@@ -76,14 +97,19 @@ Walk-forward: each day's games are predicted from ratings fit only on earlier ga
 standard deviation 13.3.
 
 ## Limitations
-- No injuries or rest beyond back-to-backs. A star sitting out moves a real line by several points; ours does not move.
+- The recap's chance has no injury or rest term. The card's injury term has not yet fired (see above), so a star
+  sitting out moves a real line by several points while ours does not move.
 - Early-season ratings lean hard on the ridge penalty.
 - $K$, $\lambda$ and the half-life are reasonable starting values, not yet tuned on past seasons.
 
 ## Reproduce
-`nba/model.py` (xW, FPR, projection), `nba/models.py` (`power`, `pregame_wp`; run it to print the validation).
+`nba/model.py` (xW, FPR, projection), `nba/models.py` (`power`, `pregame_wp`; run it to print the validation),
+`nba/predict.py` (tonight preview; run it to print its walk-forward validation).
 
 ## Changelog
+- **1.1 (Dec 9, 2026):** corrected which rating each chance uses: the tonight preview uses `predict.py` with
+  $\sigma = 13.5$, the recap header uses the power rating with $\sigma = 13.3$ and no back-to-back term. Added the
+  opening-night rule.
 - **1.0 (Dec 2026):** first published version.
 
 ## References

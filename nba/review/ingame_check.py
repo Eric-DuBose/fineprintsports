@@ -43,7 +43,7 @@ def run_season(season):
             out.append(q[["gid", "period", "t", "el", "margin", "ftx", "poss", "pre", "hwp", "y"]])
             # WPA bookkeeping: credited WPA by team vs final minus starting WP
             w = M.player_wpa(gid, pm) if pl is None else None
-            start = 0.5 * (1 + math.erf(pm / (M.SIGMA_LIVE * math.sqrt(2))))
+            start = float(p.hwp.iloc[0] - p.dwp.iloc[0])   # where production's curve starts (fix 7: Phi(pm / SIGMA))
             fin = float(p.hwp.iloc[-1])
             cred = p[p.p1.notna() & (p.p1 != "") & (p.type != "Substitution")]
             ch = float(cred[cred.team == gg.home].dwp.sum() - cred[cred.team == gg.away].dwp.sum())

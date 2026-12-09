@@ -227,9 +227,9 @@ def run_cut(G, season, cut, S_=2000, seed=7, variant="current"):
     g.loc[m, ["home_score", "away_score", "result", "total"]] = np.nan
     g = g[(g.season <= season) & (g.season >= season - 1)]
     f = tempfile.NamedTemporaryFile(suffix=".csv", delete=False, dir=TMP); g.to_csv(f.name, index=False)
-    orig_tb, orig_fit, orig_sd = S.tiebreak_order, S.fit, S.RATING_SD
-    try:
-        if variant != "current": S.tiebreak_order = fixed_tiebreak
+    orig_tb, orig_fit, orig_sd = getattr(S, "tiebreak_order", None), S.fit, S.RATING_SD
+    try:   # since Dec 9 2026 sim.py ships the full NFL procedure (no tiebreak_order); "fixed" variants then equal "current"
+        if variant != "current" and orig_tb is not None: S.tiebreak_order = fixed_tiebreak
         if variant == "fixed_shock0": S.RATING_SD = 1e-9
         if variant == "fixed_shock3": S.RATING_SD = 3.0
         if variant == "fixed_shock4": S.RATING_SD = 4.0
@@ -240,7 +240,8 @@ def run_cut(G, season, cut, S_=2000, seed=7, variant="current"):
             S.fit = zero_fit
         R = S.run(f.name, season=season, S=S_, seed=seed)
     finally:
-        S.tiebreak_order, S.fit, S.RATING_SD = orig_tb, orig_fit, orig_sd
+        S.fit, S.RATING_SD = orig_fit, orig_sd
+        if orig_tb is not None: S.tiebreak_order = orig_tb
         os.unlink(f.name)
     return R
 
@@ -256,13 +257,14 @@ def part_playoffs():
         divw = {t for t, v in A.items()}  # #1 seeds and wild-card hosts are the division winners
         one = {t for t, v in A.items() if v == 1}
         for cut in (4, 8, 12, 15):
-            for variant in ("current", "fixed", "fixed_shock0", "fixed_shock3", "fixed_shock4", "record_only"):
+            for variant in VARIANTS:
                 R = run_cut(G, season, cut, variant=variant)
                 for t, v in R["teams"].items():
                     rows.append({"season": season, "cut": cut, "variant": variant, "team": t, "p_playoffs": v["playoffs"], "p_div": v["division"],
                                  "p_seed1": v["seed1"], "made": t in field, "won_div": t in divw, "seed1": t in one})
             print(season, cut, f"{time.time() - t0:.0f}s", flush=True)
-    Rr = pd.DataFrame(rows); Rr.to_pickle(TMP / "sim_playoffs.pkl")
+    suf = "_current" if VARIANTS == ("current",) else ""
+    Rr = pd.DataFrame(rows); Rr.to_pickle(TMP / f"sim_playoffs{suf}.pkl")
     OUT = {}
     for var, x in Rr.groupby("variant"):
         o = {}
@@ -274,7 +276,7 @@ def part_playoffs():
             o[col]["calibration"] = [[str(k), int(len(v)), round(float(v[col].mean()), 3), round(float(v[yc].mean()), 3)] for k, v in x.groupby(b, observed=True)]
         OUT[var] = o
         print(var, {c: {k: round(v, 4) for k, v in o[c]["all"].items()} for c in o})
-    json.dump(OUT, open(TMP / "sim_playoffs.json", "w"), indent=1, default=str)
+    json.dump(OUT, open(TMP / f"sim_playoffs{suf}.json", "w"), indent=1, default=str)
 
 
 def part_stability():
@@ -300,10 +302,11 @@ def part_stability():
     # 2,000 (the CLI default) vs 10,000
     R2 = S.run(str(NFL / "raw/games.csv"), season=2026, S=2000, seed=7); R10 = S.run(str(NFL / "raw/games.csv"), season=2026, S=10000, seed=7)
     OUT["S2000_vs_S10000_max_abs_playoffs"] = float(max(abs(R2["teams"][t]["playoffs"] - R10["teams"][t]["playoffs"]) for t in teams))
-    # what the h2h fix changes today (2026 after Week 13)
-    orig = S.tiebreak_order; S.tiebreak_order = fixed_tiebreak
+    # what the h2h fix changes today (2026 after Week 13); after Dec 9 2026 sim.py has no tiebreak_order and this is 0
+    orig = getattr(S, "tiebreak_order", None)
+    if orig is not None: S.tiebreak_order = fixed_tiebreak
     Rf = S.run(str(NFL / "raw/games.csv"), season=2026, S=10000, seed=7)
-    S.tiebreak_order = orig
+    if orig is not None: S.tiebreak_order = orig
     diffs = {t: {k: round(Rf["teams"][t][k] - R10["teams"][t][k], 4) for k in ("playoffs", "division", "seed1", "sb")} for t in teams}
     OUT["h2h_fix_2026_now"] = {"max_abs": {k: float(max(abs(d[k]) for d in diffs.values())) for k in ("playoffs", "division", "seed1", "sb")},
                                "largest": sorted(((t, d) for t, d in diffs.items()), key=lambda kv: -max(abs(v) for v in kv[1].values()))[:6],
@@ -318,6 +321,10 @@ def part_stability():
     print(json.dumps(OUT, indent=0, default=str))
     json.dump(OUT, open(TMP / "sim_stability.json", "w"), indent=1, default=str)
 
+
+VARIANTS = ("current", "fixed", "fixed_shock0", "fixed_shock3", "fixed_shock4", "record_only")
+if "--current-only" in sys.argv:   # python nfl/review/sim_review.py playoffs --current-only  (the shipped code only)
+    VARIANTS = ("current",)
 
 if __name__ == "__main__":
     {"games": part_games, "playoffs": part_playoffs, "stability": part_stability}[sys.argv[1]]()

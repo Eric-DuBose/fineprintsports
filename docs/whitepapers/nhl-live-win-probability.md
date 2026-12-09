@@ -1,4 +1,4 @@
-# Live win probability v0
+# Live win probability (v0 reviewed; v1 shipped December 9, 2026)
 
 Model 3 in the registry. Code: `nhl/game/gamedata.py` (`fit_wp`, `wp_home`, `wp_at`). Review: December 9, 2026.
 
@@ -9,7 +9,9 @@ fixed rule for overtime. Tested leave-one-season-out on 422,590 game states from
 calibrated (calibration slope 1.01) and far better than the home-team rate (log loss 0.4934 against 0.6908). It is no
 better than the same model without the skater term (0.4935), and that term, trained on states that mix power plays
 with pulled goalies, makes a late power play in a tied game look about twice as valuable as a model that separates the
-two. Adding a pregame strength prior lowers log loss to 0.4829, the largest gain we found.
+two. Adding a pregame strength prior lowers log loss to 0.4829, the largest gain we found. Since December 9 the recap
+runs v1, which separates pulled goalies from power plays (same accuracy, smaller late power-play swings); the prior
+waits for Eric's decision.
 
 ## What it feeds
 The recap's swing chart and its per-goal numbers, the "big moments" list (penalties that move the chance by 4 points
@@ -32,11 +34,18 @@ skater term is scaled the same way. $\beta_0$ carries home ice. The fit is maxim
 penalty ($C = 10$) over every event of regulation, one row per event. Fitted on all seasons:
 $\beta_1 = 0.589$, $\beta_2 = 0.683$, $\beta_3 = 0.074$, $\beta_4 = 0.083$, $\beta_0 = 0.079$.
 
-In production the skater edge is clipped to $[-1, 1]$ (`gamedata.py:146`). Once regulation ends:
+In v0 the skater edge was clipped to $[-1, 1]$ in production. Once regulation ends:
 
 $$W = \begin{cases} 1 \text{ or } 0 & \text{if a team leads (the game is over)}\\ \operatorname{clip}\big(\pi_{OT} + 0.12\,\operatorname{sign}(k),\ 0.05,\ 0.95\big) & \text{if tied}\end{cases}$$
 
 with $\pi_{OT}$ the share of games reaching overtime that the home team won (0.528 on all seasons).
+
+**v1 (shipped December 9, 2026).** $k$ becomes the effective skater edge, $k^* = (h_s - \mathbf{1}\{\text{home goalie
+pulled}\}) - (a_s - \mathbf{1}\{\text{away goalie pulled}\})$, clipped to $[-2, 2]$, so a 6-on-5 with an empty net is
+even strength. Three terms are added: $\beta_5 k^*$ and one indicator for each pulled goalie, $\beta_6 E_H + \beta_7 E_A$.
+Fitted on all seasons: $\beta_1 = 0.586$, $\beta_2 = 0.139$, $\beta_3 = 0.078$, $\beta_4 = 0.080$, $\beta_5 = 0.056$,
+$\beta_6 = 0.324$, $\beta_7 = -0.386$. The recap fits it without the game being recapped, and the overtime rule uses
+the sign of $k^*$. This is v1_eff below.
 
 ## Assumptions
 - Goals arrive at a rate that does not depend on who is playing (no team strength).
@@ -65,6 +74,9 @@ in the current manpower state); the home rate of the training seasons; a coin fl
 Log loss shown; Brier scores pooled: v0 0.1680, score and time 0.1680, v1_prior 0.1634, home rate 0.2488, coin
 0.2500. v1_eff matches v0 to four decimals (0.4934) and v1_ppleft is within 0.0001 of v1_prior (0.4828). The pooled rows are
 state-weighted means of the season rows.
+
+The shipped v1 (`python nhl/game/validate.py`, `nhl/game/VALIDATION.md`, rerun December 9) reproduces v1_eff season by
+season: 0.4873, 0.4950, 0.4864, 0.4929, 0.5038 and 0.4981, calibration slopes 0.95 to 1.07.
 
 Calibration of v0, all folds pooled (calibration slope 1.013, intercept $-0.005$):
 
@@ -135,9 +147,9 @@ adjustment is a little large for the away side, within the noise for the home si
 
 | Error | Where | Severity | Status |
 |---|---|---|---|
-| The skater edge in training is raw skaters, so a trailing team's pulled goalie (6 on 5) is fitted as if it were a power play. The term adds nothing to accuracy overall and, through its $1/\sqrt{r}$ scaling, makes a late power play in a tied game worth about twice what a model that separates the two finds. Late tied-game penalties therefore clear the 4-point "big moment" bar more easily than the data supports. | `gamedata.py:52-56`, `:30-32` | could publish wrong (overstated swings) | fix proposed: v1 terms (effective skaters, pulled-goalie flags) |
-| The model is fit on every event in the data, including the game being recapped (its own result is in the labels). One game in about 7,000, so the effect is negligible, but it is not out of sample. | `gamedata.py:90` | cosmetic | noted |
-| Dead code: `_states` is never called and `ot` in `fit_wp` is unused. | `gamedata.py:18-27`, `:59` | cosmetic | noted |
+| The skater edge in training is raw skaters, so a trailing team's pulled goalie (6 on 5) is fitted as if it were a power play. The term adds nothing to accuracy overall and, through its $1/\sqrt{r}$ scaling, makes a late power play in a tied game worth about twice what a model that separates the two finds. Late tied-game penalties therefore clear the 4-point "big moment" bar more easily than the data supports. | `gamedata.py:52-56`, `:30-32` | could publish wrong (overstated swings) | fixed Dec 9 (v1, above). Refit on all seasons, the gain from a home power play in a tied game at minute 58 is +3.1 points (was +8.1), matching v1_eff; log loss unchanged |
+| The model is fit on every event in the data, including the game being recapped (its own result is in the labels). One game in about 7,000, so the effect is negligible, but it is not out of sample. | `gamedata.py:90` | cosmetic | fixed Dec 9: fit without the recapped game |
+| Dead code: `_states` is never called and `ot` in `fit_wp` is unused. | `gamedata.py:18-27`, `:59` | cosmetic | fixed Dec 9: removed |
 
 ## Limitations
 - No team strength: every game starts at 54% for the home team, whatever the matchup (fixed by the prior, below).
@@ -146,11 +158,11 @@ adjustment is a little large for the away side, within the noise for the home si
 - One row per event in the fit weights busy stretches more; the validation scores one state per minute to avoid that.
 
 ## Improvements (tested, ranked by gain per hour)
-1. Pregame strength prior: add the pregame model's log-odds and its product with time left. Log loss 0.4934 to 0.4829
+1. Pregame strength prior (held for Eric): add the pregame model's log-odds and its product with time left. Log loss 0.4934 to 0.4829
    (-0.0105, about 2%), Brier 0.1680 to 0.1634; the first period improves most (0.6456 to 0.6264). Needs the
    calibrated pregame model first; about two hours with tests.
 2. Separate pulled goalies from power plays (v1_eff). No change in log loss, but the late power-play swings drop to
-   what the data supports. One hour.
+   what the data supports. Done December 9.
 3. Time left in the power play: no measurable gain (0.4829 to 0.4828). Not worth adding.
 4. Fit the overtime power-play effect from overtime states instead of fixing it at 0.12. Small, about 30 minutes.
 
@@ -163,6 +175,8 @@ python nhl/review/wp_review.py        # about an hour single-threaded on a busy 
 ## Version history
 - 0.1 (Dec 7, 2026): first version.
 - Review (December 9, 2026): leave-one-season-out validation with baselines, skater-term finding, prior tested.
+- 1.0 (2026-12-09): v1 shipped (effective skater edge, pulled-goalie terms, edge clipped to plus or minus 2, fit without
+  the recapped game); dead code removed.
 
 ## References
 - Brier, G. W. (1950). Verification of forecasts expressed in terms of probability. *Monthly Weather Review* 78(1), 1-3.

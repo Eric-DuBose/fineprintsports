@@ -9,9 +9,11 @@ The tonight card prints "Modeled winner: San Antonio 57% · projected 113-111" f
 ridge rating whose target mixes the real margin (70%) with the shot-quality margin (30%), plus home court, a back-to-back
 penalty and an injury cost; the score comes from pace and offense and defense ratings. Walk-forward this season it ties
 a Pythagorean comparison (Brier 0.2211 against 0.2216) and is indistinguishable from the recap's rating. Three parts
-do not work as intended: the injury cost has been zero for every player because the injury feed has no player ids, the
-back-to-back flag is missing on most nights, and the 30% shot-quality share made forecasts worse on the full 2025-26
-season. Fixed, the injury term is the largest gain found in this review: on 2025-26, pricing the regulars who actually
+did not work as intended: the injury cost has been zero for every player because the injury feed has no player ids, the
+back-to-back flag was missing on most nights, and the 30% shot-quality share made forecasts worse on the full 2025-26
+season. On December 9 the back-to-back flag was fixed, the card stopped saying injuries were counted when none were, and
+the injury parser now reads an id wherever the feed carries one; matching by name and the shot-quality share wait for
+Eric's decision. Fixed, the injury term is the largest gain found in this review: on 2025-26, pricing the regulars who actually
 sat cut the Brier score from 0.2048 to 0.2000, with a fitted value per unit (0.232) that matches the shipped 0.22.
 
 ## What it feeds
@@ -31,16 +33,21 @@ Ratings: the same weighted ridge as model 13 ($\lambda = 8$, 40-day half-life, h
 $$y_g = 0.7\,\mathrm{Net}_g + 0.3\,\frac{100\,\mathrm{xM}_g}{\mathrm{Poss}_g},$$
 
 where $\mathrm{xM}_g$ is the home team's expected-points margin from the shots both teams took (model 17); games without
-a cached value use the real net rating.
+a cached value use the real net rating. Since December 9 the card brings the cache up to date before it fits the rating.
+On opening night, with no games yet, league pace and offense fall back to last season's 102.5 possessions and 112.8
+points per 100, and a team that has not played yet sits at the league average, so every game reads 50%.
 
 Margin: $\mu = (\hat r_h - \hat r_a + \hat\eta)\,\bar P/100 + 1.5\,(b_a - b_h) + C_a - C_h$, with $b$ = 1 for a team
-that played the night before and $C$ the injury cost
+that played the night before (since December 9 read from the previous Eastern day's finals in `games.csv`) and $C$ the
+injury cost
 
 $$C_t = \min\Big(6,\ \sum_{i \in \text{reported}(t)} 0.22\,\max(0, \overline{GS}_i - 5)\,\min(1, \overline{MIN}_i/32)\,s_i\Big),$$
 
 where $\overline{GS}_i$ is the player's season average Hollinger Game Score, $\overline{MIN}_i$ his minutes, and $s_i$ = 1
 for "out", 0.5 for questionable, doubtful or day-to-day, and 0 otherwise. Players under 5 games are skipped and a player
-worth less than 0.5 points is dropped from the list.
+worth less than 0.5 points is dropped from the list. Players are matched to the report by ESPN player id: the athlete's
+id field, else the id in its uid ("a:<id>"), else the id in its player-page link (`predict.athlete_id`, since
+December 9).
 
 Win chance: $\Phi(\mu/13.5)$. Score: possessions
 $\hat N = \bar P + 0.5\,[(P_h - \bar P) + (P_a - \bar P)]$, points per 100 for each side
@@ -124,17 +131,26 @@ Dec 8, as printed. Chances for the two teams add to 1. The projected score alway
 `ratings` has no games, pace is undefined and the card cannot be built (`hca_path.py` shows the same for model 13).
 
 ## Errors found in this review
-- Injury cost always zero (findings 3): `nba/predict.py:144` matches on an empty id field. Published footer claims
-  injuries were priced on Dec 8. With names matched, Dec 8 would have read Spurs 67% (Memphis -3.7 points) and Celtics
-  56% (`injury_card_dec8.py`). Suspended players count as available (`nba/predict.py:143`). Open.
-- Back-to-backs mostly missing (findings 9): `nba/tonight.py:317-320` reads `games_<yesterday>.csv`, which exists for 2 of the season's 48 game days. Open.
-- Back-to-back penalty 1.5 against a measured 2.7 (findings 8): `nba/predict.py:29`. Open.
-- Shot-quality share not supported (findings 10): `nba/predict.py:26`; its claimed gain used shot tables with later games.
-  Open.
-- Probit sd 13.5 too wide (findings 6): `nba/predict.py:27`. Open.
-- `nba/tonight.py:321` reads `xmargin.csv` before `stat_tables` (line 331) adds last night's games, so those games enter
-  the rating with the real margin only. Cosmetic. Open.
-- Home court nearly unpenalized early in the season (see model 13). Open.
+- Injury cost always zero (findings 3): `nba/predict.py` matches on an empty id field. The published Dec 8 footer said
+  injuries were priced. With names matched, Dec 8 would have read Spurs 67% (Memphis -3.7 points) and Celtics 56%
+  (`injury_card_dec8.py`). Suspended players count as available. Partly fixed Dec 9: the footer and the model line
+  mention injuries only when at least one reported player was actually priced (the Dec 8 card re-rendered without the
+  injury sentence; its chances are unchanged at 57% and 53%), and `parse_injuries` now reads the id from the athlete's
+  id, uid or player link. Matching by name, which changes win chances, and counting suspensions are held for Eric.
+- Back-to-backs mostly missing (findings 9): the card read `games_<yesterday>.csv`, which exists for 2 of the season's 48
+  game days. Fixed Dec 9: `prepare()` takes the teams from the previous Eastern day's finals in `games.csv`; applied to
+  every game this season it flags all 92 games with a team on the second night, against 92 from the game table
+  (`audit_checks.py`). It prints a note when that day has no finals loaded. Changes chances on back-to-back nights.
+- Back-to-back penalty 1.5 against a measured 2.7 (findings 8). Held for Eric (method change).
+- Shot-quality share not supported (findings 10); its claimed gain used shot tables with later games. Held for Eric.
+- Probit sd 13.5 too wide (findings 6). Held for Eric.
+- The card read `xmargin.csv` before `stat_tables` added last night's games, so those games entered the rating with the
+  real margin only. Cosmetic. Fixed Dec 9: `prepare()` refreshes the cache first.
+- Opening night: `predict.predict` raised a KeyError for a team with no game yet, and the league pace was undefined.
+  Fixed Dec 9 (league averages from last season, a team without games at the average); checked for October 20 and 21,
+  every game returns a chance and a score.
+- Home court nearly unpenalized early in the season (see model 13). Held for Eric.
+- `win_probs` in `nba/tonight.py` was never called and hid failures behind a broad `except`. Removed Dec 9.
 
 ## Limitations
 No minutes or lineup projection: a player listed questionable counts half whatever his status turns out to be. Player
@@ -165,3 +181,6 @@ python nba/review/shared_rating.py
 
 ## Version history
 - 1.0 (Dec 2026): first version, written in the December 9 model review.
+- 1.1 (Dec 9, 2026): back-to-back source, injury footer and id parsing, cache order, opening night and dead code fixed.
+  Validation tables unchanged: the review's walk-forward test already read back-to-backs from the game table, as the
+  card now does, and applied no injuries.

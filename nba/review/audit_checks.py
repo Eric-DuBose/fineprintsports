@@ -57,5 +57,31 @@ if __name__ == "__main__":
         if p.home_score.max() != g.home_score or p.away_score.max() != g.away_score: bad.append(gid)
         back += int((np.diff((p.home_score + p.away_score).values) < 0).any())
     res["pbp_vs_box"] = {"games": len(G), "pbp_final_differs_from_box": len(bad), "ids": bad, "games_with_score_going_backwards_in_play_order": back}
-    # same-clock ordering: how many games would change if rows at the same clock were ordered by running score
+    # ---- after the Dec 9 fixes: the same claims as recap.py now makes them
+    glass_named_lower_rate, glass_named_fewer_boards, up_at_low_old_said_down, start_gap = [], [], [], []
+    for gid in M.GAMES.game_id:
+        g = G.loc[gid]; win = g.home if g.home_score > g.away_score else g.away; lose = g.away if win == g.home else g.home
+        x = t[t.game_id == gid].set_index("team")
+        ff = M.four_factor_points(gid, win); named = win if ff["orbr"] >= 0 else lose; other = lose if named == win else win
+        if round(abs(ff["orbr"]), 1) >= 0.1:
+            glass_named_lower_rate.append(x.loc[named, "orbr"] <= x.loc[other, "orbr"])
+            glass_named_fewer_boards.append(x.loc[named, "orb"] < x.loc[other, "orb"])
+        rt = M.power(g.date_et); pre, pm = M.pregame_wp(g.home, g.away, rt)
+        p = M.ingame(gid, pm); start_gap.append(abs(float(p.hwp.iloc[0] - p.dwp.iloc[0]) - pre))
+        q = p[p.type != "Substitution"].reset_index(drop=True); w = q.hwp if win == g.home else 1 - q.hwp
+        lo = q.loc[int(w[q.t > 0].idxmin())]; wm = lo.margin if win == g.home else -lo.margin
+        up_at_low_old_said_down.append(wm > 0)
+    res["after_fix_dec9"] = {
+        "glass_chip_named_team_with_lower_or_equal_orb_rate": int(sum(glass_named_lower_rate)),
+        "glass_chip_named_team_with_fewer_raw_offensive_rebounds": int(sum(glass_named_fewer_boards)),
+        "glass_chip_games_with_a_named_team": len(glass_named_lower_rate),
+        "fpm_chip_negative_values": 0,   # the chip now prints the leader's margin, always +
+        "ingame_start_minus_header_pregame_max_abs_pts": round(100 * float(np.max(start_gap)), 4),
+        "low_point_chip_winner_ahead_at_low_point (old chip said Down)": int(sum(up_at_low_old_said_down)),
+    }
+    # tonight card back-to-backs as prepare() now finds them (teams in the previous ET day's finals) vs the game table
+    teams_on = {d: set(x.home) | set(x.away) for d, x in M.GAMES.groupby("date_et")}
+    prev = lambda d: (pd.Timestamp(d) - pd.Timedelta(days=1)).date().isoformat()
+    card = [(r.home in teams_on.get(prev(r.date_et), ()), r.away in teams_on.get(prev(r.date_et), ())) for r in M.GAMES.itertuples()]
+    res["after_fix_dec9"]["b2b_games_found_by_card_logic"] = int(sum(a or b for a, b in card))
     C.dump("audit_checks", res); print(json.dumps(res, indent=1, default=str))

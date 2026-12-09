@@ -1,6 +1,6 @@
 # NFL player credit, impact and Player of the Game
 
-Version 2.0 (review of December 9, 2026). Registry entry 25. Code: `nfl/credit.py`, assembled in `nfl/recap.py`
+Version 2.1 (review of December 9, 2026; fixes shipped the same day). Registry entry 25. Code: `nfl/credit.py`, assembled in `nfl/recap.py`
 (lines 373 to 402 and 790 to 794). Review scripts: `nfl/review/credit_review.py`, `nfl/review/credit_extra.py`
 (both read the caches that `nfl/review/qc_sweep.py` builds).
 
@@ -17,6 +17,12 @@ re-rendering every 2026 recap with only earlier games would change one pick. The
 that the docs point to is no longer read by any code. There is no ground truth for "Player of the Game", so the
 validation here is about consistency and stability, and the split-half test shows the credited EPA per play has about
 the same week-to-week signal as yards per play for quarterbacks and less than yards per target for receivers.
+
+Update, December 9: C1, C2 and C3 are fixed. Punt WPA now adds up to the play on every punt (222 reversals to 0), $b$
+and the percentiles use only games through the recapped one, and safeties are credited to the team that scored. Against
+a rebuild of all 192 decided 2026 recaps, three Player of the Game picks change: Week 1 New England at Seattle (Josh
+Jobe to Drew Lock), Week 6 Carolina at Philadelphia (Tetairoa McMillan to Bobby Okereke), Week 12 Jets at Miami
+(Isaiah Davis to David Bailey).
 
 ## What it feeds
 
@@ -59,15 +65,17 @@ returner gets the receiving team's EP after the return minus the league kickoff 
 $\mathrm{EP}_{\text{catch}}$ the receiving team's EP at the catch spot and $\mathrm{EP}_0$ the punting team's EP
 before the snap, the punter gets $-\mathrm{EP}_{\text{catch}} - \mathrm{EP}_0$ and the returner gets
 $\mathrm{EP}_{\text{after}} - \mathrm{EP}_{\text{catch}}$. Each role is then centered on its league mean per play
-(`st_credit`, lines 145 to 153). Punt WPA is split by the size of each man's EPA (lines 139 to 141):
-$$w^{P} = |w_k|\,\operatorname{sgn}(e^{P})\,\frac{|e^{P}|}{|e^{P}| + |e^{R}|}, \qquad w^{R} = |w_k|\,\operatorname{sgn}(e^{R})\,\frac{|e^{R}|}{|e^{P}| + |e^{R}|}.$$
+(`st_credit`). Punt WPA $w_k$ (the punting team's view) is split by the size of each man's EPA, so that punter minus
+returner equals the play (since December 9):
+$$w^{P} = w_k\,\frac{|e^{P}|}{|e^{P}| + |e^{R}|}, \qquad w^{R} = -w_k\,\frac{|e^{R}|}{|e^{P}| + |e^{R}|}.$$
+Before, each share was $|w_k|\,\operatorname{sgn}(e)$ times the same fraction, which ignored which way the play went (C1).
 
 ### Impact and the pick (`credit.py` 156 to 172)
 
 For player $j$ in a game,
 $$I_j = \sum_k c_k\, e_{jk} + \frac{W_j}{b}, \qquad b = \frac{\sum_i E_i W_i}{\sum_i E_i^2},$$
 where $W_j$ is his total WPA and $b$ is the least-squares slope of WPA on EPA through the origin across every 2026
-player-game in the cache (`recap.py` 377). The Player of the Game is the highest $I_j$ on the winning team among
+player-game that kicked off no later than the recapped game (`recap.py`; every player-game in the cache before December 9). The Player of the Game is the highest $I_j$ on the winning team among
 players with positive EPA and positive WPA; if no one qualifies, the highest $I_j$ on the winning team.
 
 Why this form: splitting each play among the players the play-by-play names is the approach of Yurko, Ventura and
@@ -156,11 +164,11 @@ and not to rank receivers by it over a season.
 
 | # | Severity | Where | What | Status |
 |---|---|---|---|---|
-| C1 | could publish wrong | `credit.py` 140 to 141 | Punt WPA is $|w_k|$ split by the sign of each man's EPA, so it ignores which way the play moved win probability. Of 1,462 punts in 2026, 920 moved WPA by more than a point; on 276 of them the punter's WPA has the opposite sign to the play, and on 222 the net credit to the punting team (punter minus returner) does. Season total: the plays gave the punting teams +0.11 WPA; the credit gave them −0.97. Mean gap per punt 1.0 point. | fix proposed (conserve the play's WPA) |
-| C2 | could publish wrong | `recap.py` 374 to 377; 529 onward | $b$ and the scatter percentiles use every 2026 player-game in the cache, including games after the recapped one, so a re-rendered recap can change. Today this moves 1 pick of 192. | fix proposed (fit on games through the recapped game's date) |
-| C3 | could publish wrong (rare) | `credit.py` 114 | `ep_after` treats every safety as scored against the offense of the play. On a punt the safety can go to the punting team (muffed punt downed in the end zone); the punter and returner are then credited the wrong way. Same root cause as E2 in the EP paper. | fix proposed with E2 |
-| C4 | cosmetic | `credit.py` 98 | Extra-point rate 0.945; observed 0.955 to 0.959 each season since 2023. Kicker role is centered, so only the split between extra points and field goals moves. Same as E4 in the EP paper. | update proposed |
-| C5 | cosmetic | `nfl/data/clutch_coef.json`; methods page `nfl-win-probability-clutch.md` | No code reads `clutch_coef.json` (b = 0.01879). The methods page says $b \approx 0.019$; today's fit is 0.0203. | delete the file or write it from `recap.py`; update the page |
+| C1 | could publish wrong | `credit.py` 140 to 141 | Punt WPA is $|w_k|$ split by the sign of each man's EPA, so it ignores which way the play moved win probability. Of 1,462 punts in 2026, 920 moved WPA by more than a point; on 276 of them the punter's WPA has the opposite sign to the play, and on 222 the net credit to the punting team (punter minus returner) does. Season total: the plays gave the punting teams +0.11 WPA; the credit gave them −0.97. Mean gap per punt 1.0 point. | fixed Dec 9: net credit equals the play on all 1,462 punts (differences only at rounding level); punts with the net credit reversed 222 to 0; season total to punting teams −0.97 to +0.11 |
+| C2 | could publish wrong | `recap.py` 374 to 377; 529 onward | $b$ and the scatter percentiles use every 2026 player-game in the cache, including games after the recapped one, so a re-rendered recap can change. Today this moves 1 pick of 192. | fixed Dec 9: games that kicked off no later than the recapped one. With C1 and C3, 3 of 192 picks change against the review's rebuild (listed in the summary) |
+| C3 | could publish wrong (rare) | `credit.py` 114 | `ep_after` treats every safety as scored against the offense of the play. On a punt the safety can go to the punting team (muffed punt downed in the end zone); the punter and returner are then credited the wrong way. Same root cause as E2 in the EP paper. | fixed Dec 9 with E2 (reads `posteam_score_post`); no 2026 punt has had a safety, so no 2026 number changes |
+| C4 | cosmetic | `credit.py` 98 | Extra-point rate 0.945; observed 0.955 to 0.959 each season since 2023. Kicker role is centered, so only the split between extra points and field goals moves. Same as E4 in the EP paper. | held for Eric (a setting) |
+| C5 | cosmetic | `nfl/data/clutch_coef.json`; methods page `nfl-win-probability-clutch.md` | No code reads `clutch_coef.json` (b = 0.01879). The methods page says $b \approx 0.019$; today's fit is 0.0203. | page fixed Dec 9 ("about 0.02, refit for each recap"); the file stays because `nfl/review/credit_extra.py` reads it as the old value; nothing in the pipeline reads it |
 
 ## Limitations
 
@@ -177,8 +185,8 @@ and not to rank receivers by it over a season.
 | Idea | Measured | Verdict |
 |---|---|---|
 | Interception counterfactual for receivers (v2, shipped Dec 8) | receiver split-half $r$ 0.22 to 0.26 | keep |
-| Freeze $b$ to games before the recapped one | 1 pick of 192 changes | ship with C2; cheap |
-| Conserve punt WPA: punter $w_k \cdot s^P$, returner $-w_k \cdot s^R$ with $s$ the EPA shares | net credit then equals the play's WPA on every punt by construction (C1 measures today's gap) | ship; changes punter and returner WPA on cards |
+| Freeze $b$ to games before the recapped one | 1 pick of 192 changes | shipped Dec 9 (C2) |
+| Conserve punt WPA: punter $w_k \cdot s^P$, returner $-w_k \cdot s^R$ with $s$ the EPA shares | net credit then equals the play's WPA on every punt by construction (C1 measures today's gap) | shipped Dec 9 (C1) |
 | Garbage-time weight | moving 0.25 to 1 changes 18 picks | keep 0.25; it is the stated design |
 | Split pass credit between QB and receiver by completion probability (not tested) | | proposed; would make offense credit add to team EPA |
 
@@ -194,6 +202,7 @@ python nfl/review/credit_extra.py      # /tmp/nfl-review/credit_extra.json
 
 ## Version history
 
+* 2.1 (Dec 9, 2026): C1, C2, C3 fixed; C4 held for Eric; methods page corrected for C5.
 * 2.0 (Dec 8, 2026, PR 70): interception split, special teams, garbage-time weight, impact-based Player of the Game
   from the winning side.
 * 1.0 (Dec 7, 2026): full credit to QB and receiver, nflverse WP, Player of the Game by WPA from either side.

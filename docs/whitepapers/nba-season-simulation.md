@@ -96,9 +96,12 @@ court 1.67 per 100 and league pace 101.4.
 ## Errors found in this review
 - The probit scale 13.5 is wider than the data support (findings 6). Affects the per-game chances kept for validation; the
   simulated margins use the same 13.5 as game noise on top of the rating shocks, and the range coverage above shows the
-  combination is about right, so PROJ itself is not biased by it. Open.
-- Back-to-back 1.5 against a measured 2.7 (findings 8). Open.
-- The 30% shot-quality share imported from `predict.py` is not supported (findings 10). Open.
+  combination is about right, so PROJ itself is not biased by it. Held for Eric.
+- Back-to-back 1.5 against a measured 2.7 (findings 8). Held for Eric.
+- The 30% shot-quality share imported from `predict.py` is not supported (findings 10). Held for Eric.
+- On opening night, with no games played, league pace was the mean of an empty table (NaN). Fixed Dec 9:
+  `season_sim.ratings` uses last season's 102.5 possessions, as the other two ratings now do. Did not affect any
+  published PROJ, which began after games had been played.
 - None of the published PROJ numbers were found wrong.
 
 ## Limitations
@@ -122,3 +125,5 @@ python nba/review/shared_rating.py         # after hist_ratings.py and hist_tune
 
 ## Version history
 - 1.0 (Dec 2026): first version, written in the December 9 model review.
+- 1.1 (Dec 9, 2026): opening-night pace fallback; the 13.5 scale, the 1.5 back-to-back and the 30% shot-quality share
+  are held for Eric. Validation unchanged.

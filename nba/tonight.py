@@ -20,37 +20,12 @@ sys.path.insert(0, str(REPO))
 sys.path.insert(0, str(ROOT))
 from brand import masthead_html  # noqa: E402
 from teams import team_ink, team_inks  # noqa: E402
-from model import home_win_prob, home_margin, SEASON_GAMES  # noqa: E402
 from teams import ESPN_ABBR  # noqa: E402
 
 SLATE = None
 TO_ESPN = {v: k for k, v in ESPN_ABBR.items() if k not in ("PHO", "BRK", "CHO")}
 
 
-def win_probs(games, T, date):
-    """Shared calibrated model (nba/models.py pregame_wp: ridge power ratings, fitted home court,
-    back-to-back adjustment). Falls back to nba/model.py's margin model if the season tables are missing."""
-    last = date - dt.timedelta(days=1)
-    played = set()
-    gl = ROOT / "data" / f"games_{last}.csv"
-    if gl.exists():
-        played = {t for g in csv.DictReader(open(gl)) for t in (g["away"], g["home"])}
-    try:
-        import models as M
-        ratings = M.power(date.isoformat())
-        for g in games:
-            h, a = TO_ESPN.get(g["home"], g["home"]), TO_ESPN.get(g["away"], g["away"])
-            g["p_home"], g["margin"] = M.pregame_wp(h, a, ratings=ratings,
-                                                    b2b_home=g["home"] in played, b2b_away=g["away"] in played)
-            g["b2b"] = [t for t in (g["away"], g["home"]) if t in played]
-        return "Fine Print power ratings (fitted home court, back-to-backs)"
-    except Exception as e:  # noqa: BLE001
-        print("models.pregame_wp unavailable, using model.py:", e)
-        for g in games:
-            g["p_home"] = home_win_prob(T[g["home"]]["fpr"], T[g["away"]]["fpr"])
-            g["margin"] = home_margin(T[g["home"]]["fpr"], T[g["away"]]["fpr"])
-            g["b2b"] = []
-        return "Fine Print margin model (home court)"
 import standings as S  # noqa: E402
 
 ORD = lambda n: f"{n}{'th' if 10 <= n % 100 <= 20 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')}"
@@ -164,8 +139,8 @@ def xmargins():
         try:
             e = M.expected_points(g.game_id)
             done[str(g.game_id)] = e[g.home]["xpts"] - e[g.away]["xpts"]
-        except Exception:  # noqa: BLE001  (a game with no shot data is simply skipped)
-            pass
+        except Exception as err:  # noqa: BLE001  (a game with no shot data is skipped, and the skip is logged)
+            print(f"xmargin: skipped {g.game_id} ({g.away} at {g.home}, {g.date_et}): {type(err).__name__} {err}")
     if new:
         with open(XM, "w", newline="") as f:
             w = csv.writer(f); w.writerow(["game_id", "xm"])
@@ -314,16 +289,19 @@ def prepare(date):
     games = list(csv.DictReader(open(SLATE or ROOT / "data" / f"slate_{date}.csv")))
     if not games:
         raise SystemExit(f"no games on {date}")
-    played = set()
-    gl = ROOT / "data" / f"games_{last}.csv"
-    if gl.exists():
-        played = {t for g in csv.DictReader(open(gl)) for t in (g["away"], g["home"])}
+    # back-to-backs: teams in last night's finals, from the season tables already loaded (ESPN codes, as games.csv).
+    # The card used to read nba/data/games_<last>.csv, which exists for few dates, and then assumed no back-to-backs.
+    y = M.GAMES[M.GAMES.date_et == last.isoformat()]
+    played = set(y.home) | set(y.away)
+    if y.empty and (M.GAMES.date_et < last.isoformat()).any():
+        print(f"note: no finals on {last} in nba/data/games.csv; no team is marked on a back-to-back")
+    xmargins()   # bring the shot-quality cache up to date first, so last night's games enter the rating with it
     rating = P.ratings(str(date)); prof = P.profile(str(date))
     inj = P.fetch_injuries(date)
     vals = P.player_values() if inj else None
     for g in games:
         h, a = TO_ESPN.get(g["home"], g["home"]), TO_ESPN.get(g["away"], g["away"])
-        g["b2b"] = [t for t in (g["away"], g["home"]) if t in played]
+        g["b2b"] = [t for t in (g["away"], g["home"]) if TO_ESPN.get(t, t) in played]
         g["pred"] = P.predict(h, a, str(date), rating=rating, prof=prof,
                               b2b=[TO_ESPN.get(t, t) for t in g["b2b"]], inj=inj, vals=vals)
         g["p_home"], g["margin"] = g["pred"]["p_home"], g["pred"]["margin"]
@@ -494,13 +472,15 @@ def render(date, headline, out, source):
     dens = "full"
     day = f"{date:%A}, {date:%B} {date.day}, {date.year}"
     last = date - dt.timedelta(days=1)
-    inj_txt = " Injuries: ESPN report at the time of publishing; players out cost their team points over a replacement." if inj else ""
+    # say injuries were counted only when at least one reported player was actually priced into a win chance
+    priced = any(g["pred"]["inj_home"] or g["pred"]["inj_away"] for g in games)
+    inj_txt = " Injuries: ESPN report at the time of publishing; players out cost their team points over a replacement." if priced else ""
     page = f"""<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body><div class="page full">
     {masthead_html("basketball", size=40, word=24, center=day)}
     <header class="top"><div class="kicker">TONIGHT · {n} GAME{'' if n == 1 else 'S'}</div><h1>{headline or 'NBA Schedule'}</h1></header>
     <div class="grid{" allfull" if not rest else ""}">{cards}</div>
     <footer>
-      <div><b>Model:</b> Fine Print team ratings (real margin plus the margin the shots deserved), fitted home court, back-to-backs{', injuries' if inj else ''};
+      <div><b>Model:</b> Fine Print team ratings (real margin plus the margin the shots deserved), fitted home court, back-to-backs{', injuries' if priced else ''};
         projected score from pace, offense and defense. <b>Rank:</b> among 30 teams, 1st is best (lowest for defense and turnovers). <b>Last 10:</b> the arrow shows better or worse than the season.
         <b>Shot-quality margin:</b> expected margin from the shots taken.{inj_txt}</div>
       <div style="text-align:right;white-space:nowrap">Standings through {last:%b} {last.day}<br>Data: {html.escape(source)}</div>

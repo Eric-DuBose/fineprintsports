@@ -31,6 +31,40 @@ Set `OMP_NUM_THREADS=1` when other jobs share the machine. The papers are `docs/
 `nfl-win-probability.md`, `nfl-deserve-to-win.md`, `nfl-player-credit.md`, `nfl-recap-qc.md`,
 `nfl-season-simulation.md` and `nfl-rarity-upsets-scorigami.md`. Error ids (E, W, D, C, Q, S, R) match the papers.
 
+## Status after fixes (Dec 9)
+
+Fixed in code on December 9 (checks: `python nfl/validate.py` PASS, 190 of 192 recaps pass QC with the same two holds;
+`nfl/review/sim_seeding.py` 84 of 84 seeds through `sim.seeds` and `weekly.seed`). Line numbers below are from before the fixes.
+
+| Item | Status |
+|---|---|
+| S1 | fixed: inside the S2 port (the buggy function is gone) |
+| S2 | fixed: full procedure in `sim.py` (`Standings`, `order`, `conference_order`, `seeds`); `weekly.seed` wraps it. Today's division leaders change to Denver and Pittsburgh (common games); KC #1 seed 18.6% to 7.8%; 10,000 runs 2.7 s to 4.4 s |
+| S5 | fixed: win percentage and projected losses over each team's own games |
+| R1, R4 | fixed: one `ordn` for every ordinal |
+| R2 | fixed: scorigami count, upset rank, swing rank and the meter's reference set use games that kicked off no later than the recapped one |
+| R3 | fixed: `game_table.pkl` rebuilt from house FP-WP (`build_game_table.py`); hero and meter upset lines now agree on 62 of 62 cards (5 of 62 before) |
+| R5 | fixed: "(pick'em)" |
+| R6 | fixed: methods page wording |
+| W1 | fixed: missing spread raises (`NoSpread`); season scoring skips that game only, `recap.py` stops with HOLD, `run.py` and `live.py` log "HELD" and draft nothing |
+| C1 | fixed: punt WPA conserved; reversed punts 222 to 0 |
+| C2 | fixed: $b$ and percentiles through the recapped game; with C1 and C3, 3 of 192 picks change |
+| E2, C3 | fixed: safety credited to the scoring team (`posteam_score_post`); no 2026 case; EP labels change at the next retrain |
+| Q1 | fixed: last modeled snap must be in the last 120 s of regulation or in overtime; 0 false holds |
+| Q2 | fixed: `validate.py` rescoring in-process, restores `game_table.pkl` on exit |
+| Q3, W4 | partly fixed: FP-WP gate adds a "2026 to date, saved model" row every run; the DTW gate still reads its JSON |
+| Q4 | fixed: `playwright` imported only when rendering |
+| C5 | page fixed; `clutch_coef.json` kept (only `nfl/review/credit_extra.py` reads it) |
+| E5, E6 | fixed in `models.py` (paths, docstring, game-order labels at the next retrain) |
+| E1 (candidate B), E3, E4/C4, S3, S4, S6 | held for Eric (settings or method changes); also held: rating shock sd 4, QB-change flag, SD_MARGIN, ratings |
+| D1 | held for Eric (changes what the DTW gate tests) |
+| D2 | not done: `site/src/content/methods/deserve-to-win.md` is shared with NHL and outside the NFL files this pass could edit |
+| D3, W2, E7 | documented, unchanged |
+
+Not in the list but seen while fixing: the special-teams role means (`data/st_means.json`, which center kicker, punter
+and returner EPA) are still computed over the whole season, so special-teams numbers on a recap rendered again later
+can move slightly. The "three phases" season ranks already use games through the recapped one.
+
 ## A. Errors
 
 Severity: "wrong number published" means a number that has already gone out is wrong; "could publish wrong" means the

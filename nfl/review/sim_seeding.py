@@ -3,8 +3,8 @@ and compare with the real playoff field.
 
     python nfl/review/sim_seeding.py         # seconds; prints a table per season
 
-* nfl/sim.py seeds_for()   (seeds inside the simulation: playoff, division, #1 seed odds)
-* nfl/weekly.py seed()     (the seed badges on the Tuesday standings and Wednesday preview)
+* nfl/sim.py seeds()       (seeds inside the simulation: playoff, division, #1 seed odds; seeds_for() before Dec 9 2026)
+* nfl/weekly.py seed()     (the seed badges on the Tuesday standings and Wednesday preview; a wrapper over sim.py)
 The real field comes from the playoff games in nfl/raw/games.csv: the team in the divisional round that played no
 wild-card game is the #1 seed, wild-card hosts are seeds 2-4 and their opponents 7, 6 and 5 (2 hosts 7, 3 hosts 6,
 4 hosts 5), so each wild-card pairing pins the seeds down exactly.
@@ -62,7 +62,9 @@ def main():
     for season in range(2020, 2026):
         A = actual_seeds(G, season)
         wins, ties, W, dw, dl, cw, cl, pdiff, gp = standings_arrays(G, season)
-        sim_seed = S.seeds_for(wins, ties, W, dw, dl, cw, cl, pdiff)
+        d = G[(G.season == season) & (G.game_type == "REG") & G.home_score.notna()]
+        st = S.Standings.from_games(d.home_team.map(S.IX), d.away_team.map(S.IX), d.home_score, d.away_score)
+        sim_seed = S.seeds(st)   # Dec 9 2026: the full NFL procedure (was seeds_for, the simplified chain)
         sim_by = {S.TEAMS[i]: s for i, s in sim_seed.items()}
         # weekly.py seed() on the same games
         g = WK.load(str(NFL / "raw/games.csv"), season)
@@ -70,7 +72,7 @@ def main():
         wk_by = {t: R["seed"] for t, R in rec.items() if R["seed"] and R["seed"] <= 7}
         # actual seeds: #1 from the bye; wild-card pairs (host, visitor) must be (2,7), (3,6) or (4,5)
         res = {}
-        for name, by in (("sim.seeds_for", sim_by), ("weekly.seed", wk_by)):
+        for name, by in (("sim.seeds", sim_by), ("weekly.seed", wk_by)):
             field_ok = set(by) == set(A) | {v[1] for v in A.values() if isinstance(v, tuple)}
             one_ok = all(by.get(t) == 1 for t, v in A.items() if v == 1)
             pairs_ok = all(by.get(t, 0) + by.get(v[1], 0) == 9 and by.get(t, 9) < by.get(v[1], 0) for t, v in A.items() if isinstance(v, tuple))

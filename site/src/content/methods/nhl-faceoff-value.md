@@ -1,24 +1,28 @@
 ---
 title: "What a faceoff is worth"
-dek: "Expected goals in the 20 seconds after a draw, and why it takes about 73 wins to make a goal."
+dek: "Expected goals in the 20 seconds after a draw, and why it takes about 66 wins to make a goal."
 sport: nhl
-version: "1.0"
-updated: 2026-12-07
+version: "1.1"
+updated: 2026-12-09
 order: 14
 ---
 
 ## Summary
 Winning a faceoff gives your team the puck, but only for a moment. We measure what that moment is worth by adding up
 the expected goals each team creates in the 20 seconds after every draw. Across the 2026-27 season so far, winning a
-draw instead of losing it is worth about 0.014 goals on average, or one goal per 73 extra wins. In a team's own
-offensive zone it is worth more (one goal per 56 wins); at center ice, almost nothing (one per 209).
+draw instead of losing it is worth about 0.015 goals on average, or one goal per 66 extra wins. In a team's own
+offensive zone it is worth more (one goal per 56 wins); at center ice, much less (one per 115). Earlier seasons put
+the figure between 54 and 66, so treat it as a range rather than a constant.
 
 ## Definitions
 For draw $f$ at time $t_f$, let $W_f$ be the team that won it and $t_{f+1}$ the time of the next draw. The window is
 
 $$
-\mathcal{W}_f = \big[t_f,\ \min(t_f + 20\text{ s},\ t_{f+1})\big].
+\mathcal{W}_f = \big(t_f,\ \min(t_f + 20\text{ s},\ t_{f+1})\big].
 $$
+
+The window opens just after the draw: a shot logged in the same second as the draw is almost always the shot that
+caused the stoppage, so it is left out.
 
 The winner's net expected goals are
 
@@ -38,17 +42,17 @@ V_O = V_D = \bar N_O + \bar N_D, \qquad V_N = 2\,\bar N_N, \qquad
 \bar V = \frac{\sum_z n_z V_z}{\sum_z n_z}, \qquad \text{wins per goal} = 1/\bar V .
 $$
 
-## Results (2026-27 to Dec 6, 27,462 draws)
+## Results (2026-27 to Dec 8, 28,302 draws)
 
 | Zone (winner's view) | Draws | xG for | xG against | Winner's net $\bar N_z$ | Swing $V_z$ | Wins per goal |
 |---|---|---|---|---|---|---|
-| Offensive | 9,501 | 0.0307 | 0.0070 | +0.0237 | 0.0179 | 56 |
-| Neutral | 8,591 | 0.0397 | 0.0373 | +0.0024 | 0.0048 | 209 |
-| Defensive | 9,370 | 0.0077 | 0.0135 | −0.0058 | 0.0179 | 56 |
-| All draws | 27,462 | | | | 0.0138 | **73** |
+| Offensive | 9,773 | 0.0305 | 0.0070 | +0.0236 | 0.0180 | 56 |
+| Neutral | 8,847 | 0.0097 | 0.0053 | +0.0043 | 0.0087 | 115 |
+| Defensive | 9,682 | 0.0076 | 0.0131 | −0.0056 | 0.0180 | 56 |
+| All draws | 28,302 | | | | 0.0151 | **66** |
 
 A team that wins 55% of its draws instead of 50% over a season of about 4,500 draws gains about 225 wins, or roughly
-3 goals, which is about half a standings win. Faceoffs matter a little, and most of that little is in the offensive
+3.4 goals, which is about half a standings win. Faceoffs matter a little, and most of that little is in the offensive
 zone.
 
 ## On our recaps
@@ -66,6 +70,9 @@ xG within 20 seconds of a won draw, as a share of its total.
 `nhl/game/validate.py` (section "Faceoff value"), `nhl/game/gamedata.py` (per-game dots).
 
 ## Changelog
+- **1.1 (Dec 9, 2026):** shots in the draw's own second left out (they came before it). With the retrained FP-xG
+  this moves the figure from 73 to 66 wins per goal; most of the change is at center ice, where a goal and the draw
+  after it share a second. The per-game faceoff impact on recaps is now exact instead of simulated.
 - **1.0 (Dec 7, 2026):** first version.
 
 ## References

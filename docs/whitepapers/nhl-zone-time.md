@@ -78,7 +78,7 @@ closer to the truth.
 
 | Error | Where | Severity | Status |
 |---|---|---|---|
-| Blocked shots are credited to the wrong team: the zone code is the blocker's view, the owner is the shooter. | `nhl/game/gamedata.py:277-282` | wrong number published (zone-time share on recaps; the leader is wrong in about 18% of games) | fix proposed: flip O and D for blocked shots unless `reason` is `teammate-blocked`; changes what posts say |
+| Blocked shots are credited to the wrong team: the zone code is the blocker's view, the owner is the shooter. | `nhl/game/gamedata.py:277-282` | wrong number published (zone-time share on recaps; the leader is wrong in about 18% of games) | fixed Dec 9 in `gamedata.py`: O and D are flipped for blocked shots unless `reason` is `teammate-blocked`, the rule measured above (share moves 3.2 points on average, leader changes in 18.2% of games, correlation with attempt share 0.59 to 0.77). On the 15 saved recap games the home share moved by 0.7 to 13.0 points; recaps from Dec 10 on use it, earlier posts are not redone |
 
 ## Limitations
 - It is an estimate from event gaps, labeled with an asterisk on the recap. The NHL's tracking data has real zone time
@@ -100,3 +100,4 @@ python nhl/review/labels_review.py    # writes /tmp/nhl-review/labels.md (sectio
 ## Version history
 - 1.0 (Dec 7, 2026): first version.
 - Review (December 9, 2026): blocked-shot error found and measured.
+- 1.1 (2026-12-09): blocked-shot zone flip in production.

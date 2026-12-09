@@ -1,6 +1,6 @@
 # NFL season simulation: ratings, playoff odds, seeds and likely scores
 
-Version 1.2 (review of December 9, 2026). Registry entry 27. Code: `nfl/sim.py` (ratings, simulation, seeding,
+Version 1.3 (review of December 9, 2026; error fixes shipped the same day). Registry entry 27. Code: `nfl/sim.py` (ratings, simulation, seeding,
 playoffs), `nfl/weekly.py` (seed badges, graphics, leverage and flags), `nfl/pick_record.py` (walk-forward record of
 the PR 91 carry-over). Review scripts: `nfl/review/sim_review.py`, `nfl/review/sim_seeding.py`, `nfl/review/nfl_tiebreak.py`.
 
@@ -15,6 +15,13 @@ and Cleveland's playoff chance from 36% to 43% on today's data. Even with that f
 seeds four of the last six seasons wrongly when replayed on their final results; a fuller implementation written for
 this review gets all 84 seeds right. Out of sample, the game picks beat a coin flip and the home team, and the PR 91
 carry-over helps, but they lose clearly to the closing point spread on every measure, every season and every block of weeks.
+
+Update, December 9: the errors are fixed. `sim.py` now carries the league's full tiebreaking procedure (ported from
+`nfl_tiebreak.py`), `weekly.seed` is a thin wrapper over the same code, and win percentage uses each team's own number
+of games. Replayed on final results, both now get all 84 seeds of 2020 to 2025 right. The fix moves today's published
+odds: Kansas City's #1 seed chance goes from 18.6% to 7.8%, Denver's division chance from 38.1% to 49.9%, and the
+Tuesday seed badges now show Denver and Pittsburgh as division leaders (common games break their ties), where Kansas
+City and Cincinnati were shown before. Details are under "Errors" below.
 
 ## What it feeds
 
@@ -74,11 +81,22 @@ supports 13 plus the shock.
 
 ### Seeds and playoffs
 
-`sim.seeds_for` ranks each division and then the conference by win percentage, breaking ties by head-to-head among the
-tied teams, division record (division ties only), conference record and point differential. Seeds 1 to 4 are division
-winners, 5 to 7 the next best. The playoff bracket reseeds, the higher seed hosts and the Super Bowl is neutral.
-`weekly.seed` (the badges) uses the same chain with one extra rule: only the top remaining team of each division can
-win a wild-card tie.
+Since December 9, `sim.seeds` ranks each division and then the conference by win percentage (wins plus half of ties,
+over the games that team plays, so a canceled game is handled) and breaks ties with the league's procedure. Division
+ties: head-to-head, division record, common games, conference record, strength of victory, strength of schedule,
+combined conference rank and combined league rank in points scored and allowed, net points in common games, net
+points. Wild-card and division-winner ties: first only the best tied team of each division stays in (by the division
+steps), then head-to-head (with three or more teams, only a sweep counts), conference record, common games (at least
+four), strength of victory, strength of schedule, the two point rankings, net points in conference games, net points.
+When a step drops some teams but leaves two or more, the procedure starts again from its first step; after a team is
+placed, the rest start over. Net touchdowns and the coin toss are replaced by team order. Simulated games carry
+simulated points (margin rounded, at least 1 for the winner, total split around it), built only when a tie reaches
+the points steps. Seeds 1 to 4 are division winners, 5 to 7 the next best. The playoff bracket reseeds, the higher
+seed hosts and the Super Bowl is neutral. `weekly.seed` (the badges, seeds 1 to 16 and division ranks) calls the same
+code on today's standings, so the badges and the simulation cannot disagree.
+
+Before December 9 both used a short chain (record, head-to-head, division record, conference record, point
+differential), and inside the simulation head-to-head never ran (S1).
 
 ## Assumptions
 
@@ -133,6 +151,15 @@ winners and #1 seeds. 640 team-cuts per variant.
 | Fixed, shock sd 3 | 0.1248 | 0.3786 | 0.1119 | 0.0383 |
 | Fixed, shock sd 4 | 0.1240 | 0.3755 | 0.1113 | 0.0380 |
 | Records only (all ratings 0) | 0.1272 | 0.3872 | 0.1216 | 0.0389 |
+| Shipped December 9 (full procedure, games per team) | 0.1273 | 0.3859 | 0.1119 | 0.0382 |
+
+The last row was run after the fixes (`python nfl/review/sim_review.py playoffs --current-only`). In the same harness
+on the same day, the code before the fixes scores 0.1268 / 0.1136 / 0.0387 (playoffs / division / #1 seed Brier) and
+the head-to-head fix alone 0.1257 / 0.1127 / 0.0381. The full procedure is better on division and #1 seed and 0.0016
+worse on playoffs than the one-line fix. The difference comes from a handful of team-cuts where the two procedures
+break a simulated tie differently (largest: San Francisco after Week 15 of 2021, 90% with the short chain, 78% with
+the full one; Cincinnati 2022, where the 16-game percentage matters). The league's procedure decides the real seeds,
+so it is the correct rule whatever these five seasons happen to score.
 
 By cut, playoff Brier as shipped vs records only: after Week 4, 0.1679 vs 0.1807; Week 8, 0.1431 vs 0.1478; Week 12,
 0.1198 vs 0.1136; Week 15, 0.0776 vs 0.0667. The ratings help early. From Week 12 on, a simulation that treats every
@@ -168,14 +195,21 @@ probability terms.
   through `sim.seeds_for` and `weekly.seed` and compared with the real bracket (the bye team is the #1 seed and each
   wild-card pairing fixes two seeds).
 
-| Season | sim.seeds_for as shipped | with the head-to-head fix (and weekly.seed) | full NFL procedure (`nfl_tiebreak.py`) |
-|---|---|---|---|
-| 2020 | wrong field and seeds | NFC 7th seed wrong (Arizona instead of Chicago) | all 14 right |
-| 2021 | seeds wrong | AFC 5 and 6 swapped | all 14 right |
-| 2022 | Seattle left out | all 14 right | all 14 right |
-| 2023 | AFC 2 and 3 swapped | all 14 right | all 14 right |
-| 2024 | Rams left out | Rams left out (Seattle given the NFC West) | all 14 right |
-| 2025 | #1 seed, field and seeds wrong | AFC #1 and #2 swapped (New England over Denver), NFC 5 and 6 swapped | all 14 right |
+| Season | sim.seeds_for as shipped | with the head-to-head fix (and weekly.seed) | full NFL procedure (`nfl_tiebreak.py`) | `sim.seeds` and `weekly.seed` after December 9 |
+|---|---|---|---|---|
+| 2020 | wrong field and seeds | NFC 7th seed wrong (Arizona instead of Chicago) | all 14 right | all 14 right |
+| 2021 | seeds wrong | AFC 5 and 6 swapped | all 14 right | all 14 right |
+| 2022 | Seattle left out | all 14 right | all 14 right | all 14 right |
+| 2023 | AFC 2 and 3 swapped | all 14 right | all 14 right | all 14 right |
+| 2024 | Rams left out | Rams left out (Seattle given the NFC West) | all 14 right | all 14 right |
+| 2025 | #1 seed, field and seeds wrong | AFC #1 and #2 swapped (New England over Denver), NFC 5 and 6 swapped | all 14 right | all 14 right |
+
+  Two more checks of the port: `sim.run` on the completed 2021 to 2025 seasons gives the real field, division winners
+  and #1 seeds with probability 1, and on 1,500 random full seasons (2025 schedule, a third of them with coarse scores
+  to force deep ties) `sim.seeds` and the reference `nfl_tiebreak.seeds` agree on every seed. With win percentage over
+  each team's own games, `sim.run` projects 2022 Buffalo 13-3 and Cincinnati 12-4 (13-4 and 12-5 before).
+* Speed: 10,000 simulated seasons from today's standings take 4.4 seconds (2.7 before the fixes). Division and
+  conference records are computed once per simulated season as vectors, and points are built only when a tie needs them.
 
 * Two teams' chances add to one by construction; every probability is in [0, 1].
 * Stability on today's data (`python nfl/review/sim_review.py stability`), five seeds at 10,000 seasons: the largest
@@ -191,12 +225,12 @@ probability terms.
 
 | # | Severity | Where | What | Status |
 |---|---|---|---|---|
-| S1 | wrong number published | `sim.py` 97 | `grp.sort(key=key)` with a key that reads `grp`. CPython shows an empty list to the key while sorting, so head-to-head is always 0.5 and never breaks a tie. Today's effect: Kansas City #1 seed 18.3% to 8.9%, Buffalo #1 seed 59.3% to 67.9%, Cleveland playoffs 36.4% to 43.5%, Houston playoffs 10.0% to 5.8%. | fix proposed (one line) |
-| S2 | could publish wrong | `sim.py` 84 to 114, `weekly.py` 182 to 218 | Tiebreak chain leaves out common games, strength of victory and schedule, the sweep rule for three-team wild-card ties, and (in `sim.py`) the one-team-per-division rule. Replays miss seeds in 2020, 2021, 2024 and 2025 even with S1 fixed. | full procedure written and validated in `nfl/review/nfl_tiebreak.py`; port proposed |
-| S3 | could publish wrong | `sim.py` 33 | `SD_TOTAL = 9.5`, but totals miss the house expectation by 13.6 points (sd) and the closing total by 13.1. The simulated scores are too tightly packed, which shapes the score prediction. | change to 13.5 proposed |
-| S4 | cosmetic | `sim.py` 234 to 236, `weekly.py` 620 to 621 | The Fine Print line and win chance are read from simulated draws, so they move with the random seed. The expected margin $m_g$ and $\Phi(m_g/13.30)$ give the same numbers without noise. | fix proposed |
-| S5 | could publish wrong (rare) | `sim.py` 103 | Win percentage divides by 17 for every team; a canceled game (Buffalo at Cincinnati, 2022) understates those teams. | fix proposed: divide by games scheduled |
-| S6 | cosmetic | `sim.py` 225 | The score prediction ignores every simulated loser score under 3, so 7-0 or 10-2 can never be predicted. | documented |
+| S1 | wrong number published | `sim.py` 97 (before the fix) | `grp.sort(key=key)` with a key that reads `grp`. CPython shows an empty list to the key while sorting, so head-to-head is always 0.5 and never breaks a tie. Today's effect: Kansas City #1 seed 18.3% to 8.9%, Buffalo #1 seed 59.3% to 67.9%, Cleveland playoffs 36.4% to 43.5%, Houston playoffs 10.0% to 5.8%. | fixed Dec 9, inside the S2 port (the old function is gone; `weekly.py` never had the bug) |
+| S2 | wrong number published | `sim.py` 84 to 114, `weekly.py` 182 to 218 (before the fix) | Tiebreak chain leaves out common games, strength of victory and schedule, the sweep rule for three-team wild-card ties, and (in `sim.py`) the one-team-per-division rule. Replays miss seeds in 2020, 2021, 2024 and 2025 even with S1 fixed. It also put the wrong division leaders on the December 8 standings: Kansas City over Denver and Cincinnati over Pittsburgh, both ties that common games decide. | fixed Dec 9: `Standings`, `order`, `conference_order`, `seeds` in `sim.py`; `weekly.seed` wraps them. 84 of 84 seeds. Today's odds that move more than 2 points (before, after): Kansas City #1 seed 18.6% to 7.8%, division 61.8% to 50.1%; Denver #1 seed 10.8% to 18.7%, division 38.1% to 49.9%; Buffalo #1 seed 58.9% to 64.7%; Jacksonville #1 seed 8.8% to 5.8%; Cincinnati division 52.6% to 44.4%, playoffs 89.0% to 86.5%; Pittsburgh division 36.2% to 43.6%; Cleveland playoffs 36.4% to 43.2%; Houston playoffs 10.6% to 6.4%; Chicago #1 seed 9.8% to 13.3%, division 48.5% to 51.1%; Detroit division 25.0% to 22.1%; San Francisco #1 seed 84.4% to 81.3%; Carolina playoffs and division 76.1% to 80.1%; Tampa Bay playoffs 17.6% to 14.6%, division 17.5% to 14.4%; Green Bay playoffs 12.5% to 19.9%; Rams playoffs 48.4% to 40.6% |
+| S3 | could publish wrong | `sim.py` 33 | `SD_TOTAL = 9.5`, but totals miss the house expectation by 13.6 points (sd) and the closing total by 13.1. The simulated scores are too tightly packed, which shapes the score prediction. | held for Eric (a setting change) |
+| S4 | cosmetic | `sim.py` 234 to 236, `weekly.py` 620 to 621 | The Fine Print line and win chance are read from simulated draws, so they move with the random seed. The expected margin $m_g$ and $\Phi(m_g/13.30)$ give the same numbers without noise. | held for Eric (changes how the published line is defined) |
+| S5 | could publish wrong (rare) | `sim.py` 103 | Win percentage divides by 17 for every team; a canceled game (Buffalo at Cincinnati, 2022) understates those teams. | fixed Dec 9: win percentage over each team's own games, and the projected losses use the same count. No 2026 number changes (every team has 17 games) |
+| S6 | cosmetic | `sim.py` 225 | The score prediction ignores every simulated loser score under 3, so 7-0 or 10-2 can never be predicted. | held for Eric with S3 (both change the score prediction) |
 
 ## Limitations
 
@@ -212,14 +246,14 @@ Tested walk-forward, fit on 2021 to 2023 and scored on 2024 to 2026 (735 games),
 
 | Idea | Result on held-out games | Verdict |
 |---|---|---|
-| Fix the head-to-head sort (S1) | playoff Brier 0.1271 to 0.1258, log loss 0.3867 to 0.3833 | ship; an error fix |
+| Fix the head-to-head sort (S1) | playoff Brier 0.1271 to 0.1258, log loss 0.3867 to 0.3833 | shipped Dec 9 inside S2 |
 | Rating shock sd 4 instead of 2 (with S1 fixed) | playoff Brier 0.1258 to 0.1240, log loss 0.3833 to 0.3755; #1 seed Brier 0.0383 to 0.0380 | worth shipping; one constant |
 | Quarterback change flag (starter is not the team's most frequent starter so far, at least three starts), fit −1.63 points per backup start | log loss 0.6347 to 0.6317, Brier 0.2222 to 0.2208, margin RMSE 12.93 to 12.83 | worth shipping; uses the starting quarterbacks already in `games.csv` |
 | Blend the closing spread into the line | best weight on the spread is 1.0; log loss 0.6050 vs 0.6047 for the spread alone | the market makes the house line redundant; keep them separate and say so |
 | Margin sd fit for log loss (14.0) | log loss 0.6352 vs 0.6347 | no gain |
 | Margin sd rising with the closing total (variance fit on 2011 to 2020) | log loss 0.611631 vs 0.611643 on 2021 to 2025 | no gain; margin sd is flat across totals (12.7, 13.2, 13.2, 13.0 by quartile) |
 | Opponent-adjusted EPA margin as a second rating, blended | weight 0 chosen on 2021 to 2023 | no gain in this form |
-| Full NFL tiebreakers (S2) | seeds right in 6 of 6 replayed seasons instead of 2 of 6 | ship with S1 |
+| Full NFL tiebreakers (S2) | seeds right in 6 of 6 replayed seasons instead of 2 of 6 | shipped Dec 9 |
 | Rest: the walk-forward residual implies 0.54 points per day of rest edge (0.35 shipped) | fit in sample on 2021 to 2026 | test before changing |
 
 Home edge fitted at season's end was 1.45, 1.97, 2.53, 1.48 and 1.84 points for 2021 to 2025 and is 0.33 so far in
@@ -230,8 +264,9 @@ Home edge fitted at season's end was 1.45, 1.97, 2.53, 1.48 and 1.84 points for 
 ```
 python nfl/review/sim_review.py games        # game-level walk-forward and improvements
 python nfl/review/sim_review.py playoffs     # playoff-odds calibration at cut weeks
+python nfl/review/sim_review.py playoffs --current-only   # the shipped code only (about 30 s)
 python nfl/review/sim_review.py stability    # seeds, number of simulations, tuning, today's effect of the S1 fix
-python nfl/review/sim_seeding.py             # replay 2020-2025 seeds through sim.py and weekly.py
+python nfl/review/sim_seeding.py             # replay 2020-2025 seeds through sim.seeds and weekly.seed (84 of 84 since Dec 9)
 python nfl/review/nfl_tiebreak.py            # the same replay through the full NFL procedure
 ```
 
@@ -240,6 +275,8 @@ python nfl/review/nfl_tiebreak.py            # the same replay through the full 
 * 1.0 (December 8, 2026): simulation and methods page.
 * 1.1 (December 9, 2026): PR 91, half of last season's rating carried into the new season.
 * 1.2 (December 9, 2026): full review; S1 to S6 logged; PR 91 validated independently.
+* 1.3 (December 9, 2026): S1, S2 and S5 fixed (full NFL tiebreakers shared by the simulation and the badges, win
+  percentage over games played); S3, S4 and S6 held for Eric.
 
 ## References
 

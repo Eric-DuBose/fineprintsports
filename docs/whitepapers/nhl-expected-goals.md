@@ -178,9 +178,9 @@ Four random seeds of the documented recipe, 2026-27: per-shot SD 0.0046 (mean xG
 
 | Error | Where | Severity | Status |
 |---|---|---|---|
-| Production trains on every season, not the documented three-season window. On 2026-27 the five-season window scores log loss 0.2271 against 0.2247; per team-game xG moves by 0.119 on average (largest 0.753) and the team with more xG flips in 22 of 495 games. | `gamedata.py:86`, `live.py:117` | wrong number published (team xG, shot maps, GSAx, Deserve to Win; the methods page describes a different model) | fix proposed in the findings file; changes what posts say |
-| The rush flag reads the previous event's zone code from that event owner's view. 43,110 of 54,043 coded rushes follow an event in the shooter's offensive zone (an opponent's giveaway in its own end, for example), and 4,712 real rushes are missed. | `xg.py:109` | cosmetic for accuracy (fixing it changes log loss by +0.00002, interval -0.00011 to +0.00015); the methods page describes the flag wrongly | fix proposed; does not change what posts say |
-| The by-state table in `XG_REPORT.md` counts extra-attacker shots (goalie pulled) as power play. | `xg.py:172-173` | cosmetic | fix: subtract one skater when the shooting team's goalie is out |
+| Production trains on every season, not the documented three-season window. On 2026-27 the five-season window scores log loss 0.2271 against 0.2247; per team-game xG moves by 0.119 on average (largest 0.753) and the team with more xG flips in 22 of 495 games. | `gamedata.py:86`, `live.py:117` | wrong number published (team xG, shot maps, GSAx, Deserve to Win; the methods page describes a different model) | fixed Dec 9: `xg.window` is the one definition of the training window, used by `xg.py`, `gamedata.py` and `live.py` (three completed seasons before the game's season plus that season to date, the recapped games left out) |
+| The rush flag reads the previous event's zone code from that event owner's view. 43,110 of 54,043 coded rushes follow an event in the shooter's offensive zone (an opponent's giveaway in its own end, for example), and 4,712 real rushes are missed. | `xg.py:109` | cosmetic for accuracy (fixing it changes log loss by +0.00002, interval -0.00011 to +0.00015); the methods page describes the flag wrongly | fixed Dec 9 in `xg.features` (the rule in `common.prev_zone_shooter_view`) and retrained: 2026-27 log loss 0.2248 (0.2247 before, on the same window), AUC 0.787 |
+| The by-state table in `XG_REPORT.md` counts extra-attacker shots (goalie pulled) as power play. | `xg.py:172-173` | cosmetic | fixed Dec 9: `XG_REPORT.md` regenerated; power-play goals this season 664, matching the corrected tag count |
 
 ## Limitations
 - Public play-by-play has no passes, screens, or goalie position, which tracking-based models use.
@@ -234,6 +234,7 @@ python nhl/review/labels_review.py    # rush flag counts, section D of /tmp/nhl-
 - 0.1 (Dec 7, 2026): one training season, no handedness.
 - 1.0 (Dec 7, 2026): three-season window, handedness and off-wing, score state, period.
 - Review (December 9, 2026): production window error, rush flag error, calibration drift, team-level tests, variants.
+- 1.1 (2026-12-09): documented window in production, rush flag in the shooter's view, by-state table with effective skaters. Forward validation through Dec 8: 2024-25 0.2165, 2025-26 0.2191, 2026-27 0.2248 log loss.
 
 ## References
 - Ke, G., Meng, Q., Finley, T., Wang, T., Chen, W., Ma, W., Ye, Q. and Liu, T.-Y. (2017). LightGBM: a highly

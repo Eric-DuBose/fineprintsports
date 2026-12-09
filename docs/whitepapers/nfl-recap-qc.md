@@ -1,6 +1,6 @@
 # NFL recap QC gate and season sweep
 
-Version 1.0 (review of December 9, 2026). Registry entry 26. Code: `nfl/qc.py` (the checks), `nfl/recap.py` 1099 to
+Version 1.1 (review of December 9, 2026; fixes shipped the same day). Registry entry 26. Code: `nfl/qc.py` (the checks), `nfl/recap.py` 1099 to
 1101 (calls them), `nfl/live.py` 95 to 99 (holds the post), `nfl/validate.py` (weekly gates and the season sweep).
 Review scripts: `nfl/review/qc_sweep.py`, `nfl/review/qc_review.py`.
 
@@ -128,10 +128,10 @@ held lines are in the tails.
 
 | # | Severity | Where | What | Status |
 |---|---|---|---|---|
-| Q1 | could publish wrong | `qc.py` 58 to 59, `recap.py` 205 and 1101 | `final_home_wp` is `ser[-1][1]`, and `recap.py` 205 appends the exact result to `ser`, so "ends at the result" is always true. A feed cut off mid-fourth-quarter passes check 5 if it has 60 points. | fix proposed: test that the last model state is within 120 s of the end of regulation or in overtime (all 192 games pass) |
-| Q2 | cosmetic | `nfl/validate.py` 62, `refresh.py` 99 to 104 | The sweep runs `refresh.py --no-download`, which rewrites the tracked `nfl/data/game_table.pkl`. A Tuesday validation leaves the tree dirty. | fix proposed: call `refresh.score()` only, as `nfl/review/qc_sweep.py` does |
-| Q3 | cosmetic | `nfl/validate.py` 37 to 56 | The FP-WP and DTW gates read `wp_validation.json` and `dtw_validation.json` and recompute only with `--retrain`. A weekly run checks old numbers. Same as W4 and D1 in those papers. | documented |
-| Q4 | cosmetic | `recap.py` 1056 | `from playwright.async_api import async_playwright` runs even with `NO_RENDER=1`, so the sweep needs a browser stack it never uses. | fix proposed: import inside `shot()` |
+| Q1 | could publish wrong | `qc.py` 58 to 59, `recap.py` 205 and 1101 | `final_home_wp` is `ser[-1][1]`, and `recap.py` 205 appends the exact result to `ser`, so "ends at the result" is always true. A feed cut off mid-fourth-quarter passes check 5 if it has 60 points. | fixed Dec 9: `qc.py` fails a game whose last modeled snap is in regulation with more than 120 s left. Season sweep after the fix: 190 of 192 pass, the same two holds as before, so no false holds |
+| Q2 | cosmetic | `nfl/validate.py` 62, `refresh.py` 99 to 104 | The sweep runs `refresh.py --no-download`, which rewrites the tracked `nfl/data/game_table.pkl`. A Tuesday validation leaves the tree dirty. | fixed Dec 9: `validate.py` rescores in-process, rebuilds this season's table rows for the sweep and puts the tracked `game_table.pkl` back byte for byte on exit (also on a crash); only `VALIDATION.md` changes |
+| Q3 | cosmetic | `nfl/validate.py` 37 to 56 | The FP-WP and DTW gates read `wp_validation.json` and `dtw_validation.json` and recompute only with `--retrain`. A weekly run checks old numbers. Same as W4 and D1 in those papers. | partly fixed Dec 9: every run now adds a row scoring the saved FP-WP on this season's decided games so far, with the same gates (2026, 192 games: Brier 0.1579 vs 0.1552, AUC 0.851, calibration gap 0.058, pass). The DTW gate still reads its saved JSON; changing what it tests (D1) is held for Eric |
+| Q4 | cosmetic | `recap.py` 1056 | `from playwright.async_api import async_playwright` runs even with `NO_RENDER=1`, so the sweep needs a browser stack it never uses. | fixed Dec 9 |
 
 ## Limitations
 
@@ -162,6 +162,8 @@ python nfl/review/qc_review.py        # ~1 min; /tmp/nfl-review/qc_review.json, 
 
 ## Version history
 
+* 1.1 (Dec 9, 2026): Q1, Q2 and Q4 fixed, Q3 partly (FP-WP to-date row). A recap whose game has no pregame
+  spread now stops with a "HOLD:" message and is not drafted (see W1 in the FP-WP paper).
 * 1.0 (Dec 8, 2026, PR 70): gate added after the Week 13 Cowboys at Seahawks recap; first sweep found the
   feed-order bug (8 games), second sweep 190 of 192.
 

@@ -75,12 +75,16 @@ lines in play" claim is true by construction. Ties go to the first game in the l
 
 ## Errors found in this review
 - The projected margin used for closeness comes from the card's prediction, so it inherits the card's errors: injuries
-  read as zero (findings 3), the back-to-back flag missing on most days (findings 9) and the early-season home-court and
-  home-court problem (findings 15). Could change the pick. Open.
+  read as zero (findings 3), the back-to-back flag missing on most days (findings 9) and the early-season home-court
+  problem (findings 15). Could change the pick. The back-to-back flag was fixed Dec 9; injuries by name and the
+  home-court prior are held for Eric.
 - On opening night, before any team has played, `predict.predict` raises a KeyError for the first game (checked in this
   review for October 21, Heat against Timberwolves), so no score can be computed from the card's prediction. If the margin
   were ever NaN instead, `max(0.0, 1 - nan/10)` returns 0 in Python and the closeness term would drop out without a
-  warning. Could stop the card. Open; the fix is the preseason prior proposed in findings 15.
+  warning. Could stop the card. Fixed Dec 9 for the prediction: with no games yet it uses last season's league pace and
+  offense and puts a team without games at the league average, so every opening-night game gets a margin (0, a 50%
+  chance) and a score; checked for October 20 and 21. The rest of the card on opening night (standings file, stat
+  tables) was not tested. The home-court prior proposed in findings 15 is held for Eric.
 - The pick is written to `nba/data/gotn_<date>.json` by team code, and `nba/recap.py:357-360` and `nba/live.py:90-95`
   each map codes with their own table; a team missing from either table would never match. No mismatch found this
   season. Cosmetic. Open.
@@ -109,3 +113,4 @@ Rottenberg, S. (1956). The baseball players' labor market. Journal of Political 
 
 ## Version history
 - 1.0 (Dec 2026): first version, written in the December 9 model review.
+- 1.1 (Dec 9, 2026): error statuses updated after the back-to-back and opening-night fixes; the score is unchanged.

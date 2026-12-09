@@ -8,15 +8,16 @@ recap's "How rare" block and "Winner's low point" chip. Review: December 9, 2026
 For every final the recap measures how far the winner fell (its lowest win chance), how much the win chance moved over
 the game and in the last five minutes, and the single biggest moment, then ranks the game against every final this
 season ("Top 9%"). The ranking itself is plain counting and is computed correctly. Its quality depends on the in-game
-model (model 16) and on the play-by-play: the 13 games with wrong scores and the 54 with scores that run backwards produce
-false swings, and the cache that stores every game's profile never refreshes. Early in a season the ranking rests on a
-few hundred games; against the 1,230 games of 2025-26 this season's distributions differ measurably for the low point and
-total swing (Kolmogorov-Smirnov p 0.02 and 0.003), so the same game can rank several points differently depending on the
-reference pool.
+model (model 16) and on the play-by-play. The review found that the 13 games with wrong scores and the 54 with scores
+that ran backwards produced false swings, and that the cache storing every game's profile never refreshed; both were
+fixed on December 9 (scores rebuilt from the scoring plays, cache keyed to the model constants). Early in a season the
+ranking rests on a few hundred games; against the 1,230 games of 2025-26 this season's distributions differ measurably
+for the low point and total swing (Kolmogorov-Smirnov p 0.015 and 0.002), so the same game can rank several points
+differently depending on the reference pool.
 
 ## What it feeds
 The recap's "How rare" block (Comeback, Late drama, Biggest play, Seesaw, each as "Top N%"), the "Winner's low point"
-chip ("50% · Down 2, 11:41 left. 285 of 341 winners got this low"), and the facts file's `rarity_top_pct` and `low`.
+chip ("51% · Down 2, Q1 11:41. 282 of 342 winners got this low"), and the facts file's `rarity_top_pct` and `low`.
 
 ## Data
 The in-game win probabilities of model 16 for every final this season, with each game's pregame margin from model 13
@@ -50,31 +51,41 @@ There is no outcome to forecast here, so the checks are on the inputs and on the
 
 | Measure | Median 2026-27 (342 games) | Median 2025-26 (1,230) | 10th pct 26-27 | 10th pct 25-26 | 90th pct 26-27 | 90th pct 25-26 | KS p |
 |---|---|---|---|---|---|---|---|
-| Winner's low point | 0.323 | 0.354 | 0.097 | 0.084 | 0.578 | 0.622 | 0.020 |
-| Seesaw (total swing) | 5.39 | 5.88 | 2.54 | 2.33 | 8.02 | 9.03 | 0.003 |
-| Late drama | 0.172 | 0.135 | 0.000 | 0.000 | 1.928 | 2.278 | 0.164 |
-| Biggest play | 0.086 | 0.083 | 0.050 | 0.048 | 0.225 | 0.271 | 0.333 |
-| Comeback (points) | 6 | 6 | 1 | 0 | 15 | 14 | 0.218 |
+| Winner's low point | 0.324 | 0.355 | 0.096 | 0.082 | 0.610 | 0.658 | 0.015 |
+| Seesaw (total swing) | 5.39 | 5.79 | 2.39 | 2.22 | 8.01 | 9.00 | 0.002 |
+| Late drama | 0.172 | 0.138 | 0.000 | 0.000 | 1.913 | 2.277 | 0.149 |
+| Biggest play | 0.085 | 0.082 | 0.049 | 0.046 | 0.225 | 0.270 | 0.421 |
+| Comeback (points) | 6 | 6 | 1 | 0 | 15 | 14 | 0.265 |
 
-Winners whose chance fell below 10%: 10.8% this season, 11.6% in 2025-26. Comebacks of 15 or more: 37 games this season,
-104 in 2025-26. A low point at this season's 5th percentile (5.1%) would be "Top 5%" against this season and "Top 6%"
-against 2025-26.
+Rerun on the fixed code (rebuilt scores, pregame scaling) on December 9. Before the fixes the low point row read 0.323,
+0.354, 0.097, 0.084, 0.578, 0.622 and p 0.020, and the seesaw row 5.39, 5.88, 2.54, 2.33, 8.02, 9.03 and p 0.003.
 
-The in-game model itself is validated in the model 16 paper (Brier 0.1489 on 2025-26 against 0.1633 for a score-and-time
+Winners whose chance fell below 10%: 10.8% this season, 12.0% in 2025-26. Comebacks of 15 or more: 38 games this season
+(37 before the score rebuild), 104 in 2025-26. A low point at this season's 5th percentile (5.7%) would be "Top 5%"
+against this season and "Top 7%" against 2025-26.
+
+The in-game model itself is validated in the model 16 paper (Brier 0.1476 on 2025-26 against 0.1633 for a score-and-time
 model; close to calibrated below 10% and above 90%, the region the low point lives in).
 
 ## Sanity checks
 Percentiles are between 0 and 1 and include the game itself, so the rarest game is "Top 1%" at most. The swing measures use
-the same netting by clock as the recap's chart. The 50% low point on the Celtics-Hawks recap is a correct reading: the
-winner never trailed by much, and 285 of 341 winners got at least that low, which the chip states.
+the same netting by clock as the recap's chart. The 50% low point on the Celtics-Hawks recap was a correct reading: the
+winner never trailed by much, and 285 of 341 winners got at least that low, which the chip stated. With the curve now
+starting at the printed pregame chance it reads 51%, 282 of 342.
 
 ## Errors found in this review
 - Wrong play-by-play scores (findings 4) produce false swings and wrong low points and comebacks in up to 54 games;
-  `comeback()` reads the raw scores directly. Could publish. Open; the fix is in `models.plays()`.
-- The swing chart and therefore the low point start from a different pregame value than the header (findings 7). Open.
-- The cache `nba/raw/swings.csv` is returned whenever it covers every game id (`nba/models.py:425-428`), so any change to
-  the WP model or a corrected play-by-play file leaves stale values in "How rare" (findings 12). Could publish. Open.
-- Cosmetic: the low-point chip gives the clock without the quarter ("11:41 left", `nba/recap.py:336`). Open.
+  `comeback()` reads the raw scores directly. Could publish. Fixed Dec 9 in `models.plays()`, which every reader,
+  `comeback()` included, now goes through: backwards games 54 to 0, finals off 13 to 1 (that game, 401910021, is held).
+- The swing chart and therefore the low point started from a different pregame value than the header (findings 7).
+  Fixed Dec 9; see the model 16 paper. Low points on the eight published recaps moved by 0.2 to 2.7 points.
+- The cache `nba/raw/swings.csv` was returned whenever it covered every game id, so any change to the WP model or a
+  corrected play-by-play file left stale values in "How rare" (findings 12). Could publish. Fixed Dec 9: each row now
+  stores a key built from `SIGMA`, `SIGMA_LIVE`, `TAU_EXP`, `POSS_VAL` and a play-by-play cleaning version
+  (`SWING_DATA_VERSION = 2`, the score rebuild), and the cache rebuilds when any of them differs.
+- Cosmetic: the low-point chip gave the clock without the quarter ("11:41 left"). Fixed Dec 9: it now reads "Down 2,
+  Q1 11:41". The same chip also said "Down" for the absolute margin even when the winner led at its low point; that
+  happened in 3 of 342 games and now reads "Up" or "Tied" (`audit_checks.py`, `after_fix_dec9`).
 
 ## Limitations
 In October and November the reference pool is small, and the 10% tails rest on a few dozen games. Seesaw and late drama
@@ -96,3 +107,4 @@ python nba/review/ordering_fix_test.py
 
 ## Version history
 - 1.0 (Dec 2026): first version, written in the December 9 model review.
+- 1.1 (Dec 9, 2026): score rebuild, pregame scaling, cache key and low-point chip fixed; validation table rerun.

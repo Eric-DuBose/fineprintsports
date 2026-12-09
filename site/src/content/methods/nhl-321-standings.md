@@ -2,8 +2,8 @@
 title: "3-2-1 standings"
 dek: "What the NHL table would look like if every game were worth three points."
 sport: nhl
-version: "1.0"
-updated: 2026-12-07
+version: "1.1"
+updated: 2026-12-09
 order: 20
 ---
 
@@ -24,7 +24,8 @@ A regulation loss is worth 0. Official points are $P_i = 2\,(RW_i + OTW_i + SOW_
 
 ## Ranking and playoff positions
 Within each division, teams are ordered by $P^{321}$, then fewer games played, then more regulation wins, then
-official points. Playoff positions follow the NHL format: the top three in each division plus two wild cards per
+official points, then regulation plus overtime wins (ROW), then total wins. The official table uses the NHL's order:
+points, fewer games played, regulation wins, ROW, total wins. Playoff positions follow the NHL format: the top three in each division plus two wild cards per
 conference from the remaining teams, using the same ordering. A team whose position differs between the two tables
 is marked ★.
 
@@ -32,8 +33,10 @@ is marked ★.
 Before each slate, `scenarios.py` enumerates every outcome of every game that touches a conference. Each game has
 four outcomes (away or home, in regulation or in overtime), so $n$ games produce $4^n$ combinations. Every
 combination is run through both tables. A statement like "Tampa Bay stays 3rd no matter what" means it holds in all
-$4^n$ cases. A ★ line appears only where a playoff flip is possible in at least one of them. Tiebreakers beyond the
-ones listed above are not modeled, and shootouts are treated as overtime.
+$4^n$ cases. A ★ line appears only where a playoff flip is possible in at least one of them. Head-to-head points
+and goal differential, the NHL's later tiebreakers, are not modeled. Shootouts are treated as overtime, so an "OT"
+result counts toward ROW; on the rare night a tie comes down to whether a game ends in overtime or a shootout, the
+scenario can differ from the NHL table.
 
 ## Validation
 Every morning `history.py` replays the season game by game from opening night and must reproduce the official
@@ -47,4 +50,6 @@ league should award points. Early in the season the gaps are small and positions
 them as positioning, not as a decided race.
 
 ## Data
-Official results from the NHL (via Hockey-Reference). Changelog: v1.0, November 2026.
+Official results from the NHL (via Hockey-Reference). Changelog: v1.0, November 2026. v1.1, December 9, 2026: ROW and
+total wins added as tiebreakers; before this, teams level on points, games played and regulation wins kept file order,
+which put the wrong team ahead on four division-days in October, all before the daily graphic started.

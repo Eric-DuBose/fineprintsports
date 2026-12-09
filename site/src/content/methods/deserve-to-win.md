@@ -2,8 +2,8 @@
 title: "Deserve to Win"
 dek: "Replay the game thousands of times from what each team created, and count who wins."
 sport: all
-version: "1.1"
-updated: 2026-12-08
+version: "1.2"
+updated: 2026-12-09
 order: 5
 ---
 
@@ -23,16 +23,20 @@ G_A^{(s)} = \sum_{j=1}^{n_A} C_j^{(s)}, \quad C_j^{(s)} \sim \operatorname{Berno
 $$
 
 all independent. A replay tied after the shots counts as an overtime game won by the home team with probability
-$\pi_{OT}$, the league's observed home overtime-and-shootout win rate (0.524). With $S = 10{,}000$ replays,
+$\pi_{OT}$, the league's home overtime-and-shootout win rate, recomputed from all games each time a recap is built
+(0.528 on December 8 data). Then
 
 $$
-\mathrm{DTW}_H = \frac{1}{S}\sum_{s=1}^{S}\Big[\mathbf{1}\{G_H^{(s)} > G_A^{(s)}\} + \pi_{OT}\,\mathbf{1}\{G_H^{(s)} = G_A^{(s)}\}\Big],
-\qquad \mathrm{DTW}_A = 1 - \mathrm{DTW}_H .
+\mathrm{DTW}_H = P(G_H > G_A) + \pi_{OT}\,P(G_H = G_A), \qquad \mathrm{DTW}_A = 1 - \mathrm{DTW}_H .
 $$
 
-Each $G$ is a Poisson-binomial count, so the sum could be computed exactly by convolution; we simulate because the
-replays also feed the charts. With $S = 10{,}000$ the Monte Carlo standard error is at most $\sqrt{0.25/S} = 0.5$
-percentage points.
+Each $G$ is a Poisson-binomial count, so we compute these probabilities exactly: the distribution of a team's goals is
+the convolution of its shots' two-point distributions $(1 - p_i,\ p_i)$. The published number carries no simulation
+noise. Until December 9, 2026 we estimated it from 10,000 simulated replays, which put it off the exact value by about
+0.4 points on a typical game.
+
+The xG behind it comes from the model trained on the three most recent completed seasons plus the current season to
+date, without the game being replayed.
 
 Empty-net shots are left out because they only happen once a team is already trailing late; replaying them would
 count the same deficit twice.
@@ -42,11 +46,41 @@ FP-xG assumes league-average shooters and goaltending, so Deserve to Win is "wha
 finishing at both ends." The difference between it and the result is finishing plus goaltending plus luck, and we
 report goaltending separately (goals saved above expected).
 
-### Validation (NHL, 2026-27 to Dec 6, 481 games)
-Using xG from a model that never saw these games:
+### Validation (NHL)
+Deserve to Win is not a forecast of who won, so we do not grade it on picking the winner. We check two things, with
+each season's shots scored by an xG model trained only on the three seasons before it (`nhl/game/validate.py`, rerun
+December 9, 2026).
 
-| Home Deserve to Win | Games | Mean | Home actually won |
+**Is the replay's spread right?** If it is, the actual goal difference (empty-net goals left out), measured against the
+replay's expected difference and standard deviation, has a standard deviation of 1.00, and about 80% of games land
+inside the replay's central 80%.
+
+| Season | Games | SD of standardized goal difference | Inside the central 80% |
 |---|---|---|---|
+| 2024-25 | 1,312 | 1.040 | 77.1% |
+| 2025-26 | 1,312 | 0.990 | 80.8% |
+| 2026-27 (to Dec 8) | 495 | 0.941 | 80.8% |
+| All three | 3,119 | 1.004 | 79.3% |
+
+**Does it say who played better?** A team's average Deserve to Win over its odd-numbered games, set against its points
+percentage in its even-numbered games (2024-25 and 2025-26, 64 team-seasons):
+
+| Measured in odd games | Correlation with points % in even games |
+|---|---|
+| Average Deserve to Win | 0.579 |
+| xG share | 0.587 |
+| Points % | 0.432 |
+
+In these seasons it tracked a team's other results more closely than points percentage did, and about as well as xG
+share. Our model review found the same pattern over 160 team-seasons (0.678, 0.678 and 0.588), with an interval on the
+gain over points percentage that just reaches zero.
+
+For reference only: in 2026-27 the team under 50% won 37% of games.
+
+### Validation (NFL)
+
+| Home Deserve to Win | 2025 games | Mean | Home won | 2026 games | Mean | Home won |
+|---|---|---|---|---|---|---|
 | Under 20% | 71 | 0.077 | 0.141 | 50 | 0.086 | 0.080 |
 | 20 to 35% | 38 | 0.285 | 0.316 | 19 | 0.271 | 0.105 |
 | 35 to 50% | 21 | 0.408 | 0.429 | 17 | 0.426 | 0.412 |
@@ -70,9 +104,12 @@ possessions *finished*.
 - The NFL drive model does not know who the kicker or quarterback is; it is a league-average finish.
 
 ## Reproduce
-NHL: `nhl/game/gamedata.py` (`build`), checks in `nhl/game/validate.py`. NFL: `nfl/dtw_model.py` (train, validate, replay).
+NHL: `nhl/game/gamedata.py` (`deserve`, `build`), checks in `nhl/game/validate.py`. NFL: `nfl/dtw_model.py` (train, validate, replay).
 
 ## Changelog
+- **1.2 (Dec 9, 2026):** NHL value computed exactly instead of from 10,000 simulated replays; NHL xG now from the
+  documented training window; the NHL validation table, which had shown NFL numbers, replaced with the NHL checks
+  above, and the NFL table moved under its own heading.
 - **1.1 (Dec 8, 2026):** NFL version replaced by possession replay.
 - **1.0 (Dec 7, 2026):** NHL version added; NFL version unchanged since Week 12.
 

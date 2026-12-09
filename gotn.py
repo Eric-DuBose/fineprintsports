@@ -11,7 +11,7 @@ Components (max points; see GOTN.md for the reasoning):
   quality     20  how good both teams are: half average, half weaker team points %, .400 -> 0 to .800 -> full
   stakes      20  what tonight can change: playoff status, 1st place, division rank, for either team
   crossconf   10  East vs West: rare (each pair meets twice a year), scaled by the weaker team's quality
-  closeness   10  pregame win prob near 50/50 (no line -> half credit)
+  closeness   10  pregame win prob near 50/50 (no win chance -> half credit, with a warning)
   narrative   10  3-2-1 flip possible (+4), hot or cold streaks (up to +3 per team)
   showcase     5  US national TV (anything but ESPN+)
 """
@@ -98,13 +98,18 @@ def main(cfg_path="tonight.py", scen_path="out/scenarios.json", quiet=False):
     cfg = daylog.load_cfg(ROOT / cfg_path)
     teams = {t["team"]: t for t in build.load_csv(ROOT / cfg.SNAP)}
     LRANK.clear()
-    LRANK.update({t: i + 1 for i, t in enumerate(sorted(teams, key=lambda t: -pct(teams[t])))})
+    # league rank by points %; ties by points, then the NHL tiebreakers, then name (never by file order)
+    LRANK.update({t: i + 1 for i, t in enumerate(sorted(teams, key=lambda t: (-pct(teams[t]),) + build.official_key(teams[t]) + (t,)))})
     scen = json.load(open(ROOT / scen_path))
     through = pathlib.Path(cfg.SNAP).stem.split("_")[-1]
     games = list(cfg.GAMES) + ([cfg.HERO] if getattr(cfg, "HERO", None) else [])
     missing = [f"{g[0]}@{g[1]}" for g in games if f"{g[0]}@{g[1]}" not in scen]
     if missing:
         sys.exit(f"out/scenarios.json does not cover {missing}: rerun scenarios.py for this slate")
+    no_chance = [f"{g[0]}@{g[1]}" for g in games if g[4] is None]
+    if no_chance:
+        print(f"WARNING: no Fine Print win chance for {', '.join(no_chance)}; closeness gets half credit there "
+              f"({W['closeness'] / 2:.0f} of {W['closeness']}). Note this in the log if the pick stands.", file=sys.stderr)
     rows = sorted(((f"{g[0]}@{g[1]}", score(g, teams, scen, through)) for g in games), key=lambda r: -r[1]["total"])
     if quiet:
         return rows

@@ -13,7 +13,8 @@ points percentage (0.588), though the interval on that gain touches zero. Two th
 precise than its one decimal suggests: the 10,000-replay simulation is off the exact value by 0.38 points (SD), and
 small, arbitrary changes to the xG model (its random seed) move it by 1.3 points on average and change the verdict line
 in 9% of games. Production also runs an xG model trained on all seasons, not the documented one; that moves the number
-by 2.6 points on average and changes the verdict line in 18% of games.
+by 2.6 points on average and changes the verdict line in 18% of games. As of December 9 the recap computes the
+value exactly and uses the documented xG window; the xG seed sensitivity remains.
 
 ## What it feeds
 The Deserve to Win meter on the recap graphic, the sentence "Replaying every shot at league-average goaltending, X
@@ -41,8 +42,8 @@ $$
 \mathrm{DTW}_H = P(G_H > G_A) + \pi_{OT}\, P(G_H = G_A), \qquad \mathrm{DTW}_A = 1 - \mathrm{DTW}_H.
 $$
 
-Production estimates this with 10,000 simulated replays from a fixed seed (`gamedata.py:169-173`). The same quantity
-can be computed exactly: the probability mass function of each count is the convolution of its shots' two-point
+Until December 9 production estimated this with 10,000 simulated replays from a fixed seed. It now computes it
+exactly (`gamedata.deserve`): the probability mass function of each count is the convolution of its shots' two-point
 distributions,
 
 $$
@@ -157,11 +158,11 @@ seasons, 25.5% of games are below 57% for the stronger side, 40.0% between 57% a
 
 | Error | Where | Severity | Status |
 |---|---|---|---|
-| Production xG is trained on every season, not the documented three-season window. Moves home DTW by 2.55 points on average and the verdict line in 88 of 495 games. | `gamedata.py:86`, `live.py:117` | wrong number published (the method page describes a different model from the one that ran) | fix proposed in the findings file; changes what posts say |
-| The NHL validation table on the methods page contains NFL numbers (its rows have seven columns, and its game counts sum to 284 and 192, the NFL counts quoted below it). | `site/src/content/methods/deserve-to-win.md:45-55` | wrong number published | replace with the NHL table above |
-| Methods page: $\pi_{OT} = 0.524$; production computes it from the data each run (0.528 on all seasons now). | same file, line 26 | cosmetic | quote the computed value or say it is refreshed |
-| Monte Carlo with a fixed seed where an exact value is cheap. | `gamedata.py:169-173` | could publish a wrong number (verdict line in 8 of 495 games) | fix: exact convolution, code in the findings file |
-| `nhl/game/validate.py` scores Deserve to Win against the actual winner. That is a reference number, and the published AUC (0.70) is the best of six seasons. | `validate.py` DTW section | cosmetic (misleading validation) | propose the PIT and predictive tests above |
+| Production xG is trained on every season, not the documented three-season window. Moves home DTW by 2.55 points on average and the verdict line in 88 of 495 games. | `gamedata.py:86`, `live.py:117` | wrong number published (the method page describes a different model from the one that ran) | fixed Dec 9: `xg.window` in `gamedata.py` and `live.py`. Recaps from Dec 10 on move by the amounts above; posted recaps are not redone |
+| The NHL validation table on the methods page contains NFL numbers (its rows have seven columns, and its game counts sum to 284 and 192, the NFL counts quoted below it). | `site/src/content/methods/deserve-to-win.md:45-55` | wrong number published | fixed Dec 9: the page now shows the NHL replay calibration and split-half checks from `validate.py`; the NFL table moved under its own heading |
+| Methods page: $\pi_{OT} = 0.524$; production computes it from the data each run (0.528 on all seasons now). | same file, line 26 | cosmetic | fixed Dec 9: the page says it is recomputed each run (0.528 on Dec 8 data) |
+| Monte Carlo with a fixed seed where an exact value is cheap. | `gamedata.py:169-173` | could publish a wrong number (verdict line in 8 of 495 games) | fixed Dec 9: exact convolution (`gamedata.deserve`), identical to this review's exact value on 200 random test games (largest difference 0.0); the recap panel now says "Every shot replayed" instead of "10,000 replays" |
+| `nhl/game/validate.py` scores Deserve to Win against the actual winner. That is a reference number, and the published AUC (0.70) is the best of six seasons. | `validate.py` DTW section | cosmetic (misleading validation) | fixed Dec 9: `validate.py` now reports replay calibration on the three forward-scored seasons (SD 1.004 over 3,119 games, 79.3% inside the central 80%) and the odd/even split half on 2024-25 and 2025-26 (64 team-seasons: average DTW 0.579, xG share 0.587, points % 0.432); the result against the winner stays as a reference line only |
 
 ## Limitations
 - League-average finishing at both ends by design: a team with elite shooters or an elite goalie will look like it
@@ -173,15 +174,15 @@ seasons, 25.5% of games are below 57% for the stronger side, 40.0% between 57% a
 ## Improvements
 Measured by this review, ranked by gain per hour:
 
-1. Compute the value exactly (an hour, including tests). Removes the 0.38-point simulation error and 8 verdict changes
+1. Done December 9. Compute the value exactly (an hour, including tests). Removes the 0.38-point simulation error and 8 verdict changes
    per 495 games. The charts that use replays can draw from the exact distribution.
-2. Use the documented xG model (under an hour). Removes a 2.55-point average shift and puts the published method and
+2. Done December 9. Use the documented xG model (under an hour). Removes a 2.55-point average shift and puts the published method and
    the running code back in agreement.
-3. Average several xG fits with different seeds, or round the published number to whole percent (an hour). Seed noise
+3. Held for Eric. Average several xG fits with different seeds, or round the published number to whole percent (an hour). Seed noise
    alone moves the verdict in 45 of 495 games; averaging five fits would cut that SD by about $\sqrt{5}$ (not measured).
 4. Rebound-aware replay: mean absolute change 0.45 points, about the size of the simulation noise. Not worth the
    added complexity now.
-5. Replace the methods-page table and `validate.py` test with the PIT and split-half tests above (an hour).
+5. Done December 9. Replace the methods-page table and `validate.py` test with the PIT and split-half tests above.
 
 ## How to reproduce
 ```
@@ -194,6 +195,8 @@ python nhl/review/dtw_seed_review.py  # /tmp/nhl-review/dtw_seed.md
 - 1.0 (Dec 7, 2026): NHL version added.
 - Review (December 9, 2026): replay calibration, predictive test, precision of the published number, two published
   errors on the methods page.
+- 1.1 (2026-12-09): exact value in production; documented xG window; `validate.py` tests replaced; methods page
+  table corrected.
 
 ## References
 - Czado, C., Gneiting, T. and Held, L. (2009). Predictive model assessment for count data. *Biometrics* 65(4),

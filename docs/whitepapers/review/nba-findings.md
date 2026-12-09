@@ -6,6 +6,29 @@ play-by-play and player box scores) from the sportsdataverse-data GitHub release
 scores and play-by-play. Every number below comes from a script in `nba/review/`; `python nba/review/validate_all.py`
 reruns all of them (after `python -I nba/review/fetch_history.py`). No repo file was edited.
 
+## Status after fixes (Dec 9)
+Error corrections went into the code on December 9; method changes wait for Eric. Checks rerun on the fixed code:
+`audit_checks.py`, `ordering_fix_test.py`, `ingame_check.py`, `ingame_tables.py`, `ingame_prescale.py`,
+`injury_card_dec8.py`, `gotn_rarity_check.py`, `box_checks.py`. Line numbers below refer to the code before the fixes.
+
+1. Glass chip: fixed. Names the team the rebounding factor favored ("Worth 4.7 points to the Hawks"); false lines 183 of 342 to 0.
+2. Fine Print Margin chip sign: fixed. Prints the leader's margin with a plus sign; Celtics-Hawks "-9.9" now "+9.9 / Hawks"; 132 to 0.
+3. Injuries: partly fixed. Card mentions injuries only when a player was priced (Dec 8 footer sentence removed, chances unchanged); `parse_injuries` reads id, uid or player link. Name matching and suspensions held for Eric.
+4. Play-by-play scores: fixed. Rebuilt in `models.plays()`; finals off 13 to 1, backwards games 54 to 0; 401910021 held (recap exits with code 3, `live.py` records it as held).
+5. One shared rating: held for Eric.
+6. Probit sd 11.3 to 11.5: held for Eric.
+7. Chart start: fixed. Gap to the header chance 2.06 mean (4.46 max) to 0; in-game Brier 0.1489 to 0.1476 (2025-26), 0.1607 to 0.1597 (this season, with item 4).
+8. Back-to-back 2.5: held for Eric.
+9. Card back-to-backs: fixed. Read from the previous day's finals in `games.csv`; 92 of 92 found (from 2 of 48 game days covered).
+10. `W_SHOT` 0: held for Eric.
+11. Facts file: fixed. `fpm` replaced by `fine_print_margin: {team, points}`, the chip's number.
+12. Rarity cache: fixed. Rebuilds when `SIGMA`, `SIGMA_LIVE`, `TAU_EXP`, `POSS_VAL` or the play-by-play cleaning version change.
+13. Methods pages: fixed. Possession value 0.55; recap chance (power, sd 13.3) and card chance (`predict.py`, sd 13.5) described separately.
+14. Smaller items: low-point chip now gives the quarter ("Down 2, Q1 11:41") and says "Up" or "Tied" when the winner led (3 games said "Down"); `win_probs` removed; card refreshes `xmargin.csv` before fitting; skipped games are logged. In-sample calibration on the Methods page is now labeled; `WINS_PER_POINT` and `HCA_PRIOR` unchanged.
+15. Opening night: fixed for NaN and KeyError (last season's pace 102.5 and offense 112.8, teams without games at the league average, "opening night" note on the recap). Home-court ridge prior held for Eric.
+
+Not changed and flagged: three story decks quote low points from the old curve (Raptors-Hornets 41%, now 43%; Timberwolves 12%, now 13%; Nets 37%, now 36%). In 32 games the glass chip's named team has the better rate but fewer raw boards than the count beside it.
+
 Severity: **published** = a wrong or misleading number or sentence has already gone out; **could publish** = the code can
 put a wrong number in a post; **cosmetic** = wrong in a report, a comment or dead code, or a small inconsistency.
 "Changes posts" says whether the fix changes what a post says.

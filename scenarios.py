@@ -14,8 +14,7 @@ OUTCOMES = [("A", "REG"), ("A", "OT"), ("H", "OT"), ("H", "REG")]
 
 
 def rank(teams, metric):
-    key = (lambda t: (-t["pts"], t["gp"], -t["rw"])) if metric == "pts" else \
-          (lambda t: (-t["p321"], t["gp"], -t["rw"], -t["pts"]))
+    key = build.official_key if metric == "pts" else build.key_321   # same tiebreakers as the standings graphic
     res = {}
     for conf, divs in CONF.items():
         pool = []
@@ -34,7 +33,8 @@ def run(base, results):
     teams = {t["team"]: dict(t) for t in base}
     for (a, h), (side, dec) in results:
         w, l = (teams[a], teams[h]) if side == "A" else (teams[h], teams[a])
-        w["gp"] += 1; l["gp"] += 1; w["pts"] += 2
+        w["gp"] += 1; l["gp"] += 1; w["pts"] += 2; w["w"] += 1
+        if dec != "REG": w["ot_w"] += 1   # "OT" here stands for overtime or shootout; the ROW key assumes overtime
         if dec == "REG":
             w["rw"] += 1; w["p321"] += 3
         else:
@@ -74,7 +74,7 @@ def main(snapshot, games):
         for (gi, side, dec, team), a in agg.items():
             g = cg[gi]
             piv = [f"{cg[j][0]}@{cg[j][1]}" for j, by in sorted(a["piv"].items())
-                   if len({frozenset(v) for v in by.values()}) > 1 or len(by) < len(OUTCOMES)]
+                   if len({frozenset(v) for v in by.values()}) > 1]
             report.setdefault(f"{g[0]}@{g[1]}", {}).setdefault(team, {})[f"{'away' if side == 'A' else 'home'} {dec}"] = dict(
                 now=dict(div_rank=off0[team]["div_rank"], playoff=off0[team]["playoff"] or "OUT",
                          div_rank_321=r0[team]["div_rank"], playoff_321=r0[team]["playoff"] or "OUT"),

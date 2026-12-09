@@ -102,8 +102,8 @@ None in the Game Score arithmetic. Two notes for the methods page:
 
 | Issue | Where | Severity | Status |
 |---|---|---|---|
-| The site says the dropped attempt term "is usually under 0.3". No data supports a number; the team-level bound has a median of 0.55. | `site/src/content/methods/nhl-game-score.md`, "What we compute today" | cosmetic (methods text) | propose: say the term cannot be computed without shift charts and give the bound |
-| Exact ties are broken by box-score order, which favors home players. | `gamedata.py:240` | cosmetic | propose a written tie-break, for example more goals, then more points |
+| The site says the dropped attempt term "is usually under 0.3". No data supports a number; the team-level bound has a median of 0.55. | `site/src/content/methods/nhl-game-score.md`, "What we compute today" | cosmetic (methods text) | fixed Dec 9: the methods page now says the term needs shift charts and gives the 0.55 median bound |
+| Exact ties are broken by box-score order, which favors home players. | `gamedata.py:240` | cosmetic | fixed Dec 9: Game Score, then goals, points, shots on goal, then the winning team's player (`gamedata.py`, written on the methods page) |
 
 ## Limitations
 - Game Score counts events and cannot see defensive positioning, zone exits or passes that do not end in a recorded
@@ -127,6 +127,7 @@ python nhl/review/gamescore_review.py     # attempt-term bound and plus-minus co
 ## Version history
 - 1.0 (Dec 7, 2026): first version.
 - Review (December 9, 2026): reconciliation, size of the substitutions, tie behavior.
+- 1.1 (2026-12-09): written tie-break; methods text on the omitted attempt term corrected.
 
 ## References
 - Luszczyszyn, D. (2016). Measuring single game productivity: an introduction to Game Score. Hockey Graphs, July 13,

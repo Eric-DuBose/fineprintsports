@@ -1,7 +1,7 @@
 """Pregame win chance and form lines for the tonight card, from our own FP-xG (no outside odds).
 
 Team rating = 5v5 xG share, blending season to date and last 10 games. Win chance = logistic on the
-rating gap + home ice, fit on this season's games (rating from games before each one).
+rating gap + home ice, fit on this season's games (rating from games before each one), without a penalty term.
 `python nhl/game/pregame.py` prints a chronological holdout check (log loss vs a coin flip).
 """
 import pathlib, pickle, sys
@@ -13,8 +13,17 @@ import xg
 ID = {1: "NJD", 2: "NYI", 3: "NYR", 4: "PHI", 5: "PIT", 6: "BOS", 7: "BUF", 8: "MTL", 9: "OTT", 10: "TOR", 12: "CAR", 13: "FLA",
       14: "TBL", 15: "WSH", 16: "CHI", 17: "DET", 18: "NSH", 19: "STL", 20: "CGY", 21: "COL", 22: "EDM", 23: "VAN", 24: "ANA",
       25: "DAL", 26: "LAK", 28: "SJS", 29: "CBJ", 30: "MIN", 52: "WPG", 68: "UTA", 54: "VGK", 55: "SEA"}
-SEASON = 20262027
 LAST = 10
+
+
+def current_season():
+    """Latest NHL season in the play-by-play data: the season files plus games added by live.py (named by game id)."""
+    files = [int(f.name[7:15]) for f in xg.DATA.glob("events_*.csv.gz")]
+    live = [xg.season_of(f.name[:10]) for f in (xg.DATA / "live").glob("*.csv.gz")]
+    return max(files + live)
+
+
+SEASON = current_season()
 
 
 def table():
@@ -41,30 +50,33 @@ def table():
     return pd.DataFrame(rows, columns="gid h a xh xa hg ag hw".split()).sort_values("gid").reset_index(drop=True)
 
 
+def _rating(hist):
+    """(rating, season share, last-10 share, games) from a team's (xG for, xG against) list in game order.
+    Fixed blend: 60% season, 40% last 10."""
+    f, a = sum(x for x, _ in hist), sum(x for _, x in hist)
+    lf, la = sum(x for x, _ in hist[-LAST:]), sum(x for _, x in hist[-LAST:])
+    sea, rec = f / max(f + a, 1e-9), lf / max(lf + la, 1e-9)
+    return (0.6 * sea + 0.4 * rec, sea, rec, len(hist))
+
+
 def ratings(t, upto=None):
     """team -> blended 5v5 xG share (0.5 = even) using games before `upto` (a game id) or all games."""
     t = t if upto is None else t[t.gid < upto]
-    long = pd.concat([t.assign(team=t.h, xf=t.xh, xa_=t.xa), t.assign(team=t.a, xf=t.xa, xa_=t.xh)]).sort_values("gid")
-    out = {}
-    for tm, g in long.groupby("team"):
-        sea = g.xf.sum() / max(g.xf.sum() + g.xa_.sum(), 1e-9)
-        l = g.tail(LAST); rec = l.xf.sum() / max(l.xf.sum() + l.xa_.sum(), 1e-9)
-        n = len(g); w = min(1, 0.4 + 0.0)  # fixed blend: 60% season, 40% last 10
-        out[tm] = (0.6 * sea + 0.4 * rec, sea, rec, n)
-    return out
-
-
-def _feat(r, h, a):
-    return [r[h][0] - r[a][0], 1.0] if h in r and a in r else None
+    hist = {}
+    for g in t.sort_values("gid").itertuples():
+        hist.setdefault(g.h, []).append((g.xh, g.xa)); hist.setdefault(g.a, []).append((g.xa, g.xh))
+    return {tm: _rating(h) for tm, h in hist.items()}
 
 
 def fit(t, min_games=8):
-    X, y = [], []
-    for i, g in t.iterrows():
-        r = ratings(t, g.gid)
-        if h_ok(r, g.h, min_games) and h_ok(r, g.a, min_games):
-            X.append([r[g.h][0] - r[g.a][0]]); y.append(g.hw)
-    lr = LogisticRegression(C=1.0).fit(np.array(X), y)
+    """One pass in game order: each game's feature is the rating gap from the games before it."""
+    X, y, hist = [], [], {}
+    for g in t.sort_values("gid").itertuples():
+        if len(hist.get(g.h, ())) >= min_games and len(hist.get(g.a, ())) >= min_games:
+            X.append([_rating(hist[g.h])[0] - _rating(hist[g.a])[0]]); y.append(g.hw)
+        hist.setdefault(g.h, []).append((g.xh, g.xa)); hist.setdefault(g.a, []).append((g.xa, g.xh))
+    # no shrinkage: the default L2 penalty (C=1) on this unscaled gap (SD about 0.06) flattened the slope about 3.5 times
+    lr = LogisticRegression(C=1e6, max_iter=1000).fit(np.array(X), y)
     return lr, len(y)
 
 
@@ -92,7 +104,9 @@ if __name__ == "__main__":
 def team_stats():
     """team abbr -> {metric: (YTD, last 10)} for the tonight card, plus league (min, max) per metric over YTD and L10.
     Metrics: gf, ga (per game), sf (shots on goal per game), pp, pk (%), xg (5v5 xG share, %).
-    Power plays = opponent minors (2 or 4 min), offsetting same-second minors dropped; PP goal = scorer had more skaters."""
+    Power plays = opponent minors (2 or 4 min), offsetting same-second minors dropped. PP goal = the scorer's team had more
+    skaters, counting a pulled goalie's extra attacker as even strength and leaving out penalty shots; an empty-net goal
+    scored with the man advantage counts, as in the NHL's own count."""
     ev = xg.load([str(SEASON)]); ev = ev[ev.season == SEASON]
     T = table().set_index("gid")
     rows = []
@@ -105,10 +119,13 @@ def team_stats():
         keys = pn.groupby(["period", "sec"]).team_id.nunique(); off = set(keys[keys > 1].index)
         pn = pn[[(p, s) not in off for p, s in zip(pn.period, pn.sec)]]
         sk = lambda s, home: (int(s) // 10 % 10) if home else (int(s) // 100 % 10)
+        gk = lambda s, home: (int(s) % 10) if home else (int(s) // 1000 % 10)
+        eff = lambda s, home: sk(s, home) - (gk(s, home) == 0)   # extra attacker counts as even strength
+        pp = lambda s, home: eff(s, home) > eff(s, not home) and not (sk(s, home) == 1 and sk(s, not home) == 0)   # not a penalty shot
         for tm, opp, home in ((h, a, True), (a, h, False)):
             mine, theirs = gl[gl.team_id == tm], gl[gl.team_id == opp]
-            ppg = sum(sk(s, home) > sk(s, not home) for s in mine.situation)
-            ppga = sum(sk(s, not home) > sk(s, home) for s in theirs.situation)
+            ppg = sum(pp(s, home) for s in mine.situation)
+            ppga = sum(pp(s, not home) for s in theirs.situation)
             x = T.loc[gid]
             rows.append(dict(gid=gid, team=ID[tm], gf=len(mine), ga=len(theirs), sf=int((sog.team_id == tm).sum()),
                              ppg=ppg, ppo=int((pn.team_id == opp).sum()), ppga=ppga, pko=int((pn.team_id == tm).sum()),

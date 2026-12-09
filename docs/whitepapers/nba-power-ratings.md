@@ -120,17 +120,22 @@ itself (`audit_checks.py`).
 ## Errors found in this review
 - Recap and tonight card disagree on the same game (findings 5): mean 3.4 points, 5 or more in 24.5% of games, different
   favorite in 20 of 290. On Dec 8 the card said Spurs 57% and Celtics 53%; the recaps said 52.3% and 54.9%. Published.
-  Fix: shared rating. Open.
-- Probit scale too wide (findings 6): `nba/models.py:87`. Published chances are too close to 50%. Open.
-- No back-to-back term in the recap (`nba/recap.py:37`), and the term elsewhere is 1.5 points against a measured 2.7.
-  Open.
+  Fix: shared rating. Held for Eric (method change); the Methods page now says plainly which rating each chance uses.
+- Probit scale too wide (findings 6). Published chances are too close to 50%. Held for Eric (refit to 11.3 to 11.5).
+- No back-to-back term in the recap, and the term elsewhere is 1.5 points against a measured 2.7. Held for Eric; it goes
+  with the shared rating.
 - Home court is almost unpenalized (`nba/models.py:87`, weight 0.1). After three games of the season the fitted edge was
   -3.0 points and after the second night +9.4 (`hca_path.py`), so early-season chances swing on a handful of home
   results. On opening night there are no earlier games, league pace is undefined and `pregame_wp` returns NaN, which the
-  recap would print as "nan%". Could publish (each October). Fix: put a prior on $\eta$ of 2.0 per 100 with the weight of
-  about 30 games, and use last season's pace when no game has been played. Open.
-- The public Methods page (`site/src/content/methods/nba-ratings.md`) says the tonight chance comes from this model with
-  sd 13.3; the card uses model 14. Open.
+  recap would print as "nan%". Could publish (each October). Proposed fix: put a prior on $\eta$ of 2.0 per 100 with the
+  weight of about 30 games, and use last season's pace when no game has been played. The opening-night part was fixed
+  Dec 9: `power()` uses last season's pace (102.5 possessions, `models.PACE_LAST_SEASON`) when there are no earlier games,
+  so the chance is 50% rather than NaN (checked for October 20), and the recap adds "opening night, no games yet to rate
+  teams" beside it; `recap.py` also stops rather than render if the chance is ever not a number. The home-court prior is
+  a method change and is held for Eric.
+- The public Methods page (`site/src/content/methods/nba-ratings.md`) said the tonight chance comes from this model with
+  sd 13.3; the card uses model 14. Fixed Dec 9: the page now describes both, the recap's chance (this model, sd 13.3, no
+  back-to-back term) and the card's (model 14, 70/30 target, back-to-backs, injuries when priced, sd 13.5).
 
 ## Limitations
 A season's first two weeks carry little information; without a preseason prior this rating starts every team at zero.
@@ -172,3 +177,4 @@ python nba/review/hca_path.py
 
 ## Version history
 - 1.0 (Dec 2026): first version, written in the December 9 model review.
+- 1.1 (Dec 9, 2026): opening-night pace fallback and Methods page fixed; the model and its validation are unchanged.

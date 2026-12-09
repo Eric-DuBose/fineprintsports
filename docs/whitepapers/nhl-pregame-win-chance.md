@@ -11,7 +11,7 @@ As shipped it beats a coin flip and the home-team rate, but it does not beat a s
 percentage (log loss 0.6795 against 0.6738), and on this season's 258 scored games it is indistinguishable from a coin
 flip (0.6930 against 0.6931). The cause is a default regularization setting that shrinks the slope to about a quarter of
 what the data supports, so the published chances are squeezed toward 50%: games it called 43% were won 31% of the time.
-Removing the penalty fixes most of it (0.6684). A version that shrinks the xG share toward last season's level and adds
+Removing the penalty fixes most of it (0.6684), and since December 9 that is the model on the card. A version that shrinks the xG share toward last season's level and adds
 points percentage does best (0.6625) and is well calibrated.
 
 ## What it feeds
@@ -37,7 +37,7 @@ and the home team's win chance is
 $$\Pr(\text{home wins}) = \sigma\big(\beta_0 + \beta_1 (R_h - R_a)\big), \qquad \sigma(z) = \frac{1}{1 + e^{-z}} .$$
 
 $\beta_0$ carries home ice. `pregame.fit` estimates $(\beta_0, \beta_1)$ on this season's games in which both teams had
-played 8 or more, each with ratings as of that morning, using scikit-learn's `LogisticRegression(C=1.0)`, which
+played 8 or more, each with ratings as of that morning, using scikit-learn's `LogisticRegression(C=1.0)` until December 9 (now `C=1e6`, in effect no penalty), which
 minimizes
 
 $$\tfrac12 \beta_1^2 + C \sum_i \ell_i(\beta_0, \beta_1),$$
@@ -144,11 +144,11 @@ model's chances would need to be more than twice as far from 50% to be right.
 
 | Error | Where | Severity | Status |
 |---|---|---|---|
-| The default L2 penalty (`C=1.0`) on an unscaled rating gap shrinks the slope to about a quarter of its fitted value. The published win chances on Dec 8 and Dec 9 (all between 46% and 54% on Dec 8) are too close to even, and the model does not beat the points-percentage baseline. | `nhl/game/pregame.py:67` | wrong number published | fix proposed (`C=1e6`, or standardize the feature); changes what the card says, so it waits for Eric |
-| The model trains on the current season only, so early in a season it rests on a few hundred games or fewer. | `nhl/game/pregame.py:61-68` | could publish wrong | improvement 2 |
-| Ratings use the production xG model, which was trained on the current season's shots (in-sample xG). Small effect on a team share, but it is not out of sample. | `pregame.py:25-26` | cosmetic | noted |
-| A failure anywhere in the model (missing pickle, a new team id) is caught and printed, and the card carries no win chance; `gotn.py` then scores closeness as 5 for every game. | `tonight.py:51-59` | could publish wrong | fix proposed (fail loudly) |
-| `pregame.fit` recomputes every team's ratings for every training game (quadratic time). Not wrong, only slow. | `pregame.py:62-66` | cosmetic | noted |
+| The default L2 penalty (`C=1.0`) on an unscaled rating gap shrinks the slope to about a quarter of its fitted value. The published win chances on Dec 8 and Dec 9 (all between 46% and 54% on Dec 8) are too close to even, and the model does not beat the points-percentage baseline. | `nhl/game/pregame.py:67` | wrong number published | fixed Dec 9 (`C=1e6`). Production refit on Dec 8 data: slope 1.96 to 6.65 (n = 358; the review's 1.86 to 6.58 used out-of-sample xG and 343 games). Tonight's three home teams, old and new fit on the same data: New Jersey 54.7% to 63.6%, Dallas 53.2% to 59.0%, Los Angeles 52.1% to 55.3%. Walk-forward log loss 0.6795 to 0.6684 (prod_noC above) |
+| The model trains on the current season only, so early in a season it rests on a few hundred games or fewer. | `nhl/game/pregame.py:61-68` | could publish wrong | held for Eric (improvement 2) |
+| Ratings use the production xG model, which was trained on the current season's shots (in-sample xG). Small effect on a team share, but it is not out of sample. | `pregame.py:25-26` | cosmetic | accepted for now; noted |
+| A failure anywhere in the model (missing pickle, a new team id) is caught and printed, and the card carries no win chance; `gotn.py` then scores closeness as 5 for every game. | `tonight.py:51-59` | could publish wrong | fixed Dec 9: see the Game of the Night paper. No stand-in number is ever shown; the card reads "win chance unavailable" with a WARNING in the log |
+| `pregame.fit` recomputes every team's ratings for every training game (quadratic time). Not wrong, only slow. | `pregame.py:62-66` | cosmetic | fixed Dec 9: one pass in game order (0.1 s); same 358 training rows and coefficient as the old path |
 
 ## Limitations
 - The rating ignores power plays, goaltending and finishing. The goalie edge we tested adds little once points
@@ -180,6 +180,7 @@ The first run also builds the out-of-sample xG cache (`common.oos_shots`, about 
 ## Version history
 - 1.0 (Dec 8, 2026): first use on the tonight card, replacing outside odds.
 - Review (December 9, 2026): walk-forward validation above; over-shrinkage error logged; improvements tested.
+- 1.1 (2026-12-09): penalty removed (the "Shipped without penalty" rows above are now the shipped model); power-play goals on the card count an extra attacker as even strength and leave out penalty shots; season derived from the data; loud failure.
 
 ## References
 - Bradley, R. A. and Terry, M. E. (1952). Rank analysis of incomplete block designs: I. The method of paired

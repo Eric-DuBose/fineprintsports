@@ -22,15 +22,39 @@ _PL = None
 SIGMA = 13.3        # pregame: sd of final margin around the rating forecast (walk-forward residuals, Dec 2026)
 SIGMA_LIVE, TAU_EXP = 16.0, 0.45   # in-game: fit by log-loss on every 2026-27 play (Dec 2026)
 HCA_PRIOR = 2.0
+# League averages for opening night, when no game of the season has been played yet: 2025-26 mean possessions per
+# team-game and points per 100 possessions, from ESPN box scores (computed in the Dec 2026 review, nba/review/).
+PACE_LAST_SEASON, ORTG_LAST_SEASON = 102.5, 112.8
 
 
 def plays():
+    """Every play of the season. ESPN's running-score columns are wrong on some rows (on free-throw rows the home score
+    often repeats an earlier value), so home_score / away_score are rebuilt here from the scoring plays themselves
+    (team and points, file order). The feed's own columns are kept as home_score_feed / away_score_feed.
+    Rebuilt finals match the official final in 341 of 342 games through Dec 8 (Dec 2026 review, finding 4);
+    recap.py holds any game where they do not."""
     global _PL
     if _PL is None:
         _PL = pd.read_csv(DATA / "plays.csv.gz", dtype={"game_id": str, "p1": str, "p2": str})
         for c in ("p1", "p2"):
             _PL[c] = _PL[c].str.replace(r"\.0$", "", regex=True)
+        g = GAMES.set_index("game_id")
+        v = pd.to_numeric(_PL.value, errors="coerce").fillna(0) * _PL.scoring.astype(str).eq("True")
+        home = (_PL.team == _PL.game_id.map(g.home)).values
+        away = (_PL.team == _PL.game_id.map(g.away)).values
+        _PL["home_score_feed"], _PL["away_score_feed"] = _PL.home_score, _PL.away_score
+        _PL["home_score"] = (v * home).groupby(_PL.game_id).cumsum().round().astype(int)
+        _PL["away_score"] = (v * away).groupby(_PL.game_id).cumsum().round().astype(int)
     return _PL
+
+
+def pbp_final_matches(gid):
+    """(True if the rebuilt play-by-play final equals the official final, (home, away) rebuilt, (home, away) official)."""
+    p = plays()[plays().game_id == str(gid)]
+    g = GAMES.set_index("game_id").loc[str(gid)]
+    got = (int(p.home_score.iloc[-1]), int(p.away_score.iloc[-1])) if len(p) else (0, 0)
+    want = (int(g.home_score), int(g.away_score))
+    return got == want, got, want
 
 
 def mk(s):
@@ -88,6 +112,7 @@ def power(asof=None, lam=8.0, half_life=40):
     beta = np.linalg.solve(X.T @ (X * w[:, None]) + P, X.T @ (w * y) + P[:, n] * 0)
     r = pd.Series(beta[:n], index=teams); r -= r.mean()
     pace = tg()[tg().date < asof].poss.mean() if asof else tg().poss.mean()
+    if not np.isfinite(pace): pace = PACE_LAST_SEASON     # opening night: no games yet, use last season's pace
     return r, float(beta[n]), float(pace)
 
 
@@ -153,13 +178,15 @@ def ingame(gid, pre_margin=0.0):
     p["poss"] = out; p["ftx"] = ftx
     tau = np.maximum(p.t.values, 1) / 2880                       # fraction of regulation left
     pv = POSS_VAL * np.sqrt(np.clip(p.t.values / 24, 0, 1))      # a possession is worth less as the clock dies
-    mu = p.margin.values + p.ftx.values + p.poss.values * pv + pre_margin * tau
+    # pregame margin scaled by SIGMA_LIVE / SIGMA so the curve's first point equals the pregame chance printed in the
+    # header (pregame_wp uses SIGMA); fixed Dec 9 2026, the curve used to start at Phi(pre_margin / SIGMA_LIVE)
+    mu = p.margin.values + p.ftx.values + p.poss.values * pv + pre_margin * (SIGMA_LIVE / SIGMA) * tau
     sd = SIGMA_LIVE * tau ** TAU_EXP
     hw = 0.5 * (1 + np.vectorize(math.erf)(mu / (sd * math.sqrt(2))))
     end = p.t.values <= 0
     hw[end] = np.where(p.margin.values[end] > 0, 1.0, np.where(p.margin.values[end] < 0, 0.0, 0.5))
     p["hwp"] = hw
-    p["dwp"] = np.diff(np.r_[0.5 * (1 + math.erf(pre_margin / (SIGMA_LIVE * math.sqrt(2)))), hw])
+    p["dwp"] = np.diff(np.r_[0.5 * (1 + math.erf(pre_margin / (SIGMA * math.sqrt(2)))), hw])
     # credit: the play's actor gets the change, signed for their team
     p["wpa"] = np.where(p.team == H, p.dwp, np.where(p.team == A, -p.dwp, 0.0))
     return p
@@ -355,17 +382,25 @@ def swing_profile(gid, pre_margin=0.0):
             "late": float(late.groupby(key[late.index], sort=False).dwp.sum().abs().sum()), "big": float(mom.max())}
 
 
+# Everything the swing values depend on. Change SWING_DATA_VERSION when the play-by-play cleaning changes (v2: running
+# scores rebuilt from scoring plays, Dec 9 2026); the cache rebuilds whenever this key differs from the stored one.
+SWING_DATA_VERSION = 2
+def swing_key():
+    return f"sigma={SIGMA}|sigma_live={SIGMA_LIVE}|tau_exp={TAU_EXP}|poss_val={POSS_VAL}|data=v{SWING_DATA_VERSION}"
+
+
 def season_swings(refresh=False):
-    """Every final's swing profile with walk-forward pregame odds; cached in raw/swings.csv."""
+    """Every final's swing profile with walk-forward pregame odds; cached in raw/swings.csv with the model key."""
     f = ROOT / "raw/swings.csv"
     if f.exists() and not refresh:
         d = pd.read_csv(f, dtype={"game_id": str})
-        if set(d.game_id) >= set(GAMES.game_id): return d
+        if "key" in d and (d.key == swing_key()).all() and set(d.game_id) >= set(GAMES.game_id):
+            return d.drop(columns="key")
     rows = []
     for gid, g in GAMES.set_index("game_id").iterrows():
         pre = pregame_wp(g.home, g.away, power(g.date_et))[1] if g.date_et > "2026-10-27" else 0.0
         rows.append(swing_profile(gid, pre))
-    d = pd.DataFrame(rows); f.parent.mkdir(exist_ok=True); d.to_csv(f, index=False); return d
+    d = pd.DataFrame(rows); f.parent.mkdir(exist_ok=True); d.assign(key=swing_key()).to_csv(f, index=False); return d
 
 
 def rarity(gid):

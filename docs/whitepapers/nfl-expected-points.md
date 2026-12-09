@@ -1,6 +1,6 @@
 # NFL expected points, EPA, field-goal make model and leverage index
 
-Version 1.2 (review of December 9, 2026). Registry entry 22. Code: `nfl/models.py` (training), `nfl/refresh.py`
+Version 1.3 (review of December 9, 2026; fixes shipped the same day). Registry entry 22. Code: `nfl/models.py` (training), `nfl/refresh.py`
 (scoring the season: `feats`, `epa_game`, `chrono`), `nfl/credit.py` (uses EP for counterfactuals). Review scripts:
 `nfl/review/ep_review.py`, `nfl/review/ep_improve.py`.
 
@@ -171,12 +171,12 @@ from 93.0% to 94.4% (2020 to 2022) to 95.5% to 95.9% (2023 to 2026).
 
 | # | Severity | Where | What | Status |
 |---|---|---|---|---|
-| E1 | could publish wrong | `models.py` 55 to 57 | EP is not monotone in field position and has rare-class spikes. Consecutive 2026 snaps in Chicago at Green Bay (Week 5) got house EPA −4.0 and +4.4 where nflverse has −0.8 and +1.4. The two QC holds of 2026 (Daniels, Williams) sit on such snaps. | retrain proposed (candidate B below); changes posted EPA |
-| E2 | could publish wrong (rare) | `refresh.py` 62, `models.py` 37 and 73 | Both the labels and EPA treat every safety as scored by the defense of the play. On a punt the defense is the receiving team, and a muffed punt downed in its own end zone scores for the punting team. 12 punt-play safeties in 2016 to 2026, 5 of them scored by the punting team; on those the punter's side is charged −2 instead of credited +2. | fix proposed |
-| E3 | could publish wrong (rare) | `models.py` 92, `refresh.py` 89 | The quadratic make curve flattens and turns up past 79 yards; at 61 to 70 yards it predicts 0.548 where 1 of 9 was made in 2026, so long misses are charged too much. | linear logit proposed: monotone, Brier 0.1124 vs 0.1126, predicts 0.442 at 61 to 70 yards (`nfl/review/fg_review.py`); it does not fix the long end, which has 10 attempts |
-| E4 | cosmetic | `credit.py` 98 | Extra-point rate 0.945 is below every season since 2023 (0.955 to 0.959). The kicker role is centered on its league mean, so totals are not biased, but the split between extra points and field goals is. | update to the trailing two-season rate |
-| E5 | cosmetic | `models.py` 21, 111 to 112 | Relative paths: the script only runs from inside `nfl/`. The docstring names a `.parquet` file it does not write. | fix proposed |
-| E6 | cosmetic | `models.py` 25 | Labels are built in feed order, not game order (6 labels of 165,790). | fix with E1 retrain |
+| E1 | could publish wrong | `models.py` 55 to 57 | EP is not monotone in field position and has rare-class spikes. Consecutive 2026 snaps in Chicago at Green Bay (Week 5) got house EPA −4.0 and +4.4 where nflverse has −0.8 and +1.4. The two QC holds of 2026 (Daniels, Williams) sit on such snaps. | held for Eric: retrain with candidate B (a settings change) |
+| E2 | could publish wrong (rare) | `refresh.py` 62, `models.py` 37 and 73 | Both the labels and EPA treat every safety as scored by the defense of the play. On a punt the defense is the receiving team, and a muffed punt downed in its own end zone scores for the punting team. 12 punt-play safeties in 2016 to 2026, 5 of them scored by the punting team; on those the punter's side is charged −2 instead of credited +2. | fixed Dec 9 in `refresh.py` (season EPA), `models.py` (labels and EPA at the next retrain) and `credit.py`; the scoring team is read from `posteam_score_post`, now in `models_cols.py`. No 2026 punt has had a safety, so no 2026 EPA changes; the saved EP model is not retrained (that waits with E1) |
+| E3 | could publish wrong (rare) | `models.py` 92, `refresh.py` 89 | The quadratic make curve flattens and turns up past 79 yards; at 61 to 70 yards it predicts 0.548 where 1 of 9 was made in 2026, so long misses are charged too much. | linear logit proposed: monotone, Brier 0.1124 vs 0.1126, predicts 0.442 at 61 to 70 yards (`nfl/review/fg_review.py`); it does not fix the long end, which has 10 attempts. Held for Eric |
+| E4 | cosmetic | `credit.py` 98 | Extra-point rate 0.945 is below every season since 2023 (0.955 to 0.959). The kicker role is centered on its league mean, so totals are not biased, but the split between extra points and field goals is. | held for Eric (a setting) |
+| E5 | cosmetic | `models.py` 21, 111 to 112 | Relative paths: the script only runs from inside `nfl/`. The docstring names a `.parquet` file it does not write. | fixed Dec 9 (paths from the file's folder; docstring names the `.pkl` files) |
+| E6 | cosmetic | `models.py` 25 | Labels are built in feed order, not game order (6 labels of 165,790). | fixed Dec 9 in code (`refresh.chrono` before labeling); takes effect at the next retrain |
 | E7 | cosmetic | `refresh.py` 90 to 92 | The leverage index uses nflverse WP, not FP-WP, and nothing reads it. | documented |
 
 ## Limitations
@@ -215,6 +215,7 @@ python nfl/review/fg_review.py      # field-goal make curve, quadratic vs linear
 * 1.0 (December 7, 2026): first version.
 * 1.0.1 (December 8, 2026): EP feeds FP-WP and special-teams credit.
 * 1.2 (December 9, 2026): full review; E1 to E7 logged; candidate B tested.
+* 1.3 (December 9, 2026): E2, E5 and E6 fixed in code; E1, E3 and E4 held for Eric; no model retrained.
 
 ## References
 

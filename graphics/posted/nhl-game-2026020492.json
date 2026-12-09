@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2130522108266717678",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n47k3lylje2r",
+  "updated_at": "2026-12-09T04:37:11.240520+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Story line says \"lost anyway\", which implies Philadelphia deserved to win. Rules forbid saying a team deserved to win or lose.",
+      "\"Open the graphic to see how much N. Daws saved above expected\" is a generic call to action with no number, and \"saved above expected\" is model jargon a casual fan won't get in one read.",
+      "The hook can be sharper: Daws stopped 37 of 40 and the graphic backs it, and the 40-19 shot count is already a checkable fact."
+    ],
+    "before": "Jets 4, Flyers 3\n\nPhiladelphia fired 40 shots to Winnipeg's 19 and lost anyway. Open the graphic to see how much N. Daws saved above expected.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #LetsGoFlyers #GoJetsGo",
+    "after": "Jets 4, Flyers 3\n\nPhiladelphia outshot Winnipeg 40-19, but N. Daws stopped 37 of 40 shots. Open the graphic to see where all those chances came from.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #LetsGoFlyers #GoJetsGo",
+    "model": "claude-sonnet-5-5"
+  }
+}

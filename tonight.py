@@ -187,9 +187,9 @@ def card(g):
     ifs = i if isinstance(i, list) else [i]
     li = "".join(f"<li>{x}</li>" for x in ifs + [x for x in (w, n) if x])
     return f"""<div class="card{' gotn' if g_on else ''}"><div class="info">{hd}
-      <div class="tm"><span class="tn" style="color:{build.team_ink(a)}">{nm(a)}</span><span class="ts">{sub(a)}</span></div>
+      <div class="tm"><span class="tn" style="color:{build.team_ink(a)}">{nm(a)}</span><span class="ts"><span style="color:{build.team_ink(a)}">{sub(a)}</span></span></div>
       <div class="at">at</div>
-      <div class="tm"><span class="tn" style="color:{build.team_ink(h)}">{nm(h)}</span><span class="ts">{sub(h)}</span></div>
+      <div class="tm"><span class="tn" style="color:{build.team_ink(h)}">{nm(h)}</span><span class="ts"><span style="color:{build.team_ink(h)}">{sub(h)}</span></span></div>
       <ul class="bl">{li}</ul></div>
       <div class="stat-side">{modeled(a, h, hp)}{dots(a, h)}</div></div>"""
 
@@ -209,7 +209,7 @@ def trow(g):
         return out
     g_on = f"{a}@{h}" in GOTN
     return f"""<div class="trow"><div class="tt"><b>{tm}</b><em>ET</em><span class="tv">{tv}</span></div>
-      <div class="tms"><span class="tl"><b style="color:{ca}">{nm(a)}</b><i>{sub(a)}</i></span><span class="tl"><b style="color:{ch}">{nm(h)}</b><i>{sub(h)}</i></span></div>
+      <div class="tms"><span class="tl"><b style="color:{ca}">{nm(a)}</b><i><span style="color:{build.team_ink(a)}">{sub(a)}</span></i></span><span class="tl"><b style="color:{ch}">{nm(h)}</b><i><span style="color:{build.team_ink(h)}">{sub(h)}</span></i></span></div>
       <div class="twin"><span class="k">MODELED WINNER</span><b style="color:{wc}">{html.escape(teams[wn]["name"])} {wp:.1f}%</b></div>
       <div class="tcs"><div class="tl2">{cells(a, ca)}</div><div class="tl2">{cells(h, ch)}</div></div></div>"""
 
@@ -225,9 +225,9 @@ def hero():
     return f"""<section class="hero">
       <div class="crow"><span class="tag big">GAME OF THE NIGHT</span><span class="tag">{divs(a, h)}</span>
         <span class="time">{tm} <em>ET</em><span class="tv">{tv}</span></span></div>
-      <div class="hm"><div><div class="tn" style="color:{build.team_ink(a)}">{nm(a)}</div><div class="ts">{sub(a)} {DIV[teams[a]['division']].title()}</div></div>
+      <div class="hm"><div><div class="tn" style="color:{build.team_ink(a)}">{nm(a)}</div><div class="ts"><span style="color:{build.team_ink(a)}">{sub(a)}</span> {DIV[teams[a]['division']].title()}</div></div>
         <div class="at">at</div>
-        <div class="r"><div class="tn" style="color:{build.team_ink(h)}">{nm(h)}</div><div class="ts">{sub(h)} {DIV[teams[h]['division']].title()}</div></div></div>
+        <div class="r"><div class="tn" style="color:{build.team_ink(h)}">{nm(h)}</div><div class="ts"><span style="color:{build.team_ink(h)}">{sub(h)}</span> {DIV[teams[h]['division']].title()}</div></div></div>
       {bar(a, h, hp)}{bullets(i, w, n, s)}</section>"""
 
 

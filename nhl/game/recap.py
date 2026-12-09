@@ -21,6 +21,7 @@ A, H = F["ab"][aid], F["ab"][hid]
 AN, HN = F["A"]["commonName"]["default"], F["H"]["commonName"]["default"]
 AP, HP = F["A"]["placeName"]["default"], F["H"]["placeName"]["default"]
 if AP == HP: AP, HP = AN, HN   # Rangers vs. Islanders: both "New York"
+build.PANEL_BG = "#F4EFE6"   # recap is on paper: keep brand colours, only darken for contrast (was tuned for a dark panel = neon blues)
 AC, HC = build.team_inks(A, H)   # close primaries (CBJ/TBL) switch one team to an alternate brand colour
 INK = {A: AC, H: HC}
 END = F["end_m"]
@@ -246,7 +247,7 @@ h1,.lora,.ls td.t,.cn{font-family:Lora,serif}
 .mast{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding-bottom:8px;margin-bottom:10px;border-bottom:2px solid var(--ink)}
 .mast>div:last-child{justify-self:end}
 .dateline{font-size:12.5px;font-weight:800;letter-spacing:.24em;color:var(--ink)}
-.recs{display:flex;gap:22px;font-size:15px;font-weight:700;margin-top:6px}.recs span b{font-family:Lora,serif;font-size:17px}.recs em{font-style:normal;font-weight:600;color:#2A241E}
+.recs{display:flex;gap:22px;font-size:15px;font-weight:700;margin-top:6px}.recs span b{font-family:Lora,serif;font-size:17px}.recs em{font-style:normal;font-weight:600}
 .top{display:flex;justify-content:space-between;align-items:center;border-bottom:3px double var(--ink);padding-bottom:10px;margin-top:4px}
 .kicker{font-size:13px;font-weight:800;letter-spacing:.22em;color:var(--red)}
 h1{font-weight:700;font-size:var(--h1,50px);line-height:1.04;margin-top:4px;white-space:nowrap}
@@ -323,6 +324,34 @@ footer b{color:var(--ink)}
 """
 
 
+def fo_story(imp, an, hn, a_score, h_score, dtw_a, dtw_a_nofo):
+    """Plain-words faceoff bottom line. imp = win-chance points the AWAY team gained from chances off won draws
+    (negative = home gained). Returns (headline, sentence). Says whether draws helped the winner or the loser,
+    how much it moved the chance to win, and what the Deserve to Win would be without them."""
+    away_led = imp >= 0
+    lead, other = (an, hn) if away_led else (hn, an)
+    m = abs(imp)
+    dtw, dtw0 = (dtw_a, dtw_a_nofo) if away_led else (100 - dtw_a, 100 - dtw_a_nofo)
+    winner = an if a_score > h_score else hn
+    pts = f"{m:.1f} points"
+    poss = lead + ("'" if lead.endswith("s") else "'s")
+    drop = f"Without them, {poss} Deserve to Win would be {dtw0:.1f}%, not {dtw:.1f}%."
+    if m < 2:
+        return ("Faceoffs didn't matter much.",
+                f"Neither team got much from the draws. They moved {poss} chance to win by only {m:.1f} points, too little to change the story.")
+    if lead == winner:
+        if m < 5:
+            return (f"Faceoffs helped {lead} a little.",
+                    f"Chances off won draws added {pts} to {poss} chance to win and cost {other} the same. {drop}")
+        return (f"Faceoffs helped {lead} and hurt {other}.",
+                f"Chances off won draws added {pts} to {poss} chance to win and cost {other} the same. {drop}")
+    if m < 5:
+        return (f"Faceoffs helped {lead}, who still lost.",
+                f"The draws added {pts} to {poss} chance to win, but not enough. {drop}")
+    return (f"Faceoffs favored {lead}, but {winner} won anyway.",
+            f"The draws added {pts} to {poss} chance to win, but it wasn't enough. {drop}")
+
+
 # sample faceoffs by dot: (x ft, y ft, CAR wins, TBL wins, CAR xG within 20s of its wins, TBL xG ...). Carolina attacks right.
 
 
@@ -369,12 +398,11 @@ def faceoffs(w=392, h=188):
             f'<div class="fo-big2"><b style="color:{AC}">{cx_t:.2f}</b><span>–</span><b style="color:{HC}">{tx_t:.2f}</b></div>'
             f'<div class="fo-lab">xG off won draws ({cx_t/XGA*100:.0f}% and {tx_t/XGH*100:.0f}% of each team\'s total)</div>'
             f'<div class="fo-note">{AN if d > 0 else HN} won {abs(d)} more draws, an edge worth about <b>{abs(d)/73:.2f} goals</b>.{DECIDER}</div></div>')
-    imp = FO_IMP_A; lead = AN if imp >= 0 else HN
-    grade = "barely mattered" if abs(imp) < 2 else "a minor factor" if abs(imp) < 5 else "a real factor" if abs(imp) < 10 else "swung it"
+    imp = FO_IMP_A
     dtw_nofo = (1 - F["dtw_home_nofo"]) * 100
+    head, body = fo_story(imp, AN, HN, F["A"]["score"], F["H"]["score"], DTW_A, dtw_nofo)
     bottom = (f'<div class="fo-bottom"><b>BOTTOM LINE</b><span class="fo-score" style="color:{AC if imp >= 0 else HC}">{abs(imp):.1f}</span>'
-              f'<span>win-chance points to the {lead}: draws were <b>{grade}</b>. Take away every chance created off a won draw and '
-              f'{AP}\'s Deserve to Win goes from {DTW_A:.1f}% to {dtw_nofo:.1f}%.</span></div>')
+              f'<span><b>{head}</b> {body}</span></div>')
     return f'<div class="fo-wrap"><svg width="{w}" height="{h}" viewBox="0 0 {w} {h}">{s}</svg>{side}</div>{bottom}'
 
 

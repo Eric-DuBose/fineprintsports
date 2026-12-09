@@ -48,15 +48,27 @@ STATS = [("3", "<strong>Games tonight</strong>, starting at 7:00 PM."),
          ("5", "<strong>Fewer games played</strong> by Seattle than San Jose. Both have 31 points.")]
 BUZZ = {"DET@NJD": "Hot Hand", "TOR@DAL": "Cross-Conference", "SJS@LAK": "Rivals"}
 _t = lambda g: (lambda h, m: ((h + 12) if h < 11 else h, m))(*map(int, g[2].split(":")))  # "12:30" is noon; 1:00-10:59 are PM
+try:   # the stat panel (league rank, last 10) needs the season's xG; without it there is no card to render
+    _ST, _LG = pregame.team_stats(); _T = pregame.table()
+except Exception as e:
+    raise SystemExit(f"Tonight card: team stats unavailable ({type(e).__name__}: {e}). Rebuild nhl/game/data/xg_model.pkl "
+                     "with python nhl/game/xg.py, then rerun.")
+MODEL, MODEL_ERROR = {}, None
 try:   # our own pregame model: 5v5 xG share (season + last 10) -> win chance; replaces outside odds
-    _ST, _LG = pregame.team_stats(); _T = pregame.table(); _R = pregame.ratings(_T); _LR, _N = pregame.fit(_T)
-    MODEL = {}
-    for _i, g in enumerate(GAMES):
+    _R = pregame.ratings(_T); _LR, _N = pregame.fit(_T)
+    _M = {}
+    for g in GAMES + ([HERO] if HERO else []):
         a, h = g[0], g[1]; ia, ih = [k for k, v in pregame.ID.items() if v == a][0], [k for k, v in pregame.ID.items() if v == h][0]
-        MODEL[f"{a}@{h}"] = (round(100 * pregame.win_prob(_LR, _R, ih, ia), 1), _R[ia], _R[ih])
-        GAMES[_i] = g[:4] + (MODEL[f"{a}@{h}"][0],) + g[5:]
-except Exception as e:  # keep the card renderable if the data is missing
-    print("model unavailable:", e); MODEL = {}
+        _M[f"{a}@{h}"] = (round(100 * pregame.win_prob(_LR, _R, ih, ia), 1), _R[ia], _R[ih])
+    MODEL = _M   # all games or none: a half-filled slate never reaches the card or Game of the Night
+except Exception as e:   # never publish a stand-in number: the card says the win chance is unavailable
+    MODEL_ERROR = f"{type(e).__name__}: {e}"
+    print(f"WARNING: Fine Print pregame model unavailable ({MODEL_ERROR}). The card shows 'win chance unavailable' and "
+          "Game of the Night gives every game the same half credit for closeness. Fix the error above and rerun "
+          "(after a fresh checkout, rebuild nhl/game/data/xg_model.pkl with python nhl/game/xg.py).", file=sys.stderr)
+_hp = lambda g: MODEL[f"{g[0]}@{g[1]}"][0] if MODEL else None
+GAMES[:] = [g[:4] + (_hp(g),) + g[5:] for g in GAMES]
+HERO = HERO[:4] + (_hp(HERO),) + HERO[5:] if HERO else HERO
 GAMES.sort(key=_t)  # start-time order, filled left to right, row by row
 
 
@@ -75,7 +87,7 @@ def divs(a, h):
 
 def bar(a, h, hp):
     if hp is None:
-        return '<div class="nobar">No line posted</div>'
+        return '<div class="nobar">Fine Print win chance unavailable</div>'
     ca, ch = build.team_ink(a), build.team_ink(h)
     return (f'<div class="bar"><i style="width:{100 - hp}%;background:{ca}"></i><i style="width:{hp}%;background:{ch}"></i></div>'
             f'<div class="pct"><span style="color:{ca}">{100 - hp:.0f}%</span><span class="lab">FINE PRINT WIN CHANCE</span>'
@@ -92,6 +104,8 @@ inks = build.team_inks   # shared close-colour handling (alternate brand colour,
 
 def modeled(a, h, hp):
     """Modeled winner: the winner's name and chance, same type as the team names."""
+    if hp is None:
+        return '<div class="mw"><span class="k">MODELED WINNER</span><span class="nm">Win chance unavailable</span></div>'
     w, wp = (h, hp) if hp >= 100 - hp else (a, 100 - hp)
     IC = dict(zip((a, h), inks(a, h)))
     return (f'<div class="mw"><span class="k">MODELED WINNER</span>'
@@ -170,8 +184,11 @@ def trow(g):
     """Compact two-line row for big slates: time, both teams, modeled winner, then league rank + last-10 arrow for each metric."""
     a, h, tm, tv, hp, i, w, n, s = g
     ca, ch = inks(a, h)
-    wn, wp = (h, hp) if hp >= 100 - hp else (a, 100 - hp)
-    wc = dict(zip((a, h), (ca, ch)))[wn]
+    if hp is None:
+        win_cell = '<b>Win chance unavailable</b>'
+    else:
+        wn, wp = (h, hp) if hp >= 100 - hp else (a, 100 - hp)
+        win_cell = f'<b style="color:{dict(zip((a, h), (ca, ch)))[wn]}">{html.escape(teams[wn]["name"])} {wp:.1f}%</b>'
     def cells(t, c):
         out = ""
         for k, label, fmt, low in METRICS:
@@ -182,7 +199,7 @@ def trow(g):
     g_on = f"{a}@{h}" in GOTN
     return f"""<div class="trow"><div class="tt"><b>{tm}</b><em>ET</em><span class="tv">{tv}</span></div>
       <div class="tms"><span class="tl"><b style="color:{ca}">{nm(a)}</b><i><span style="color:{build.team_ink(a)}">{sub(a)}</span></i></span><span class="tl"><b style="color:{ch}">{nm(h)}</b><i><span style="color:{build.team_ink(h)}">{sub(h)}</span></i></span></div>
-      <div class="twin"><span class="k">MODELED WINNER</span><b style="color:{wc}">{html.escape(teams[wn]["name"])} {wp:.1f}%</b></div>
+      <div class="twin"><span class="k">MODELED WINNER</span>{win_cell}</div>
       <div class="tcs"><div class="tl2">{cells(a, ca)}</div><div class="tl2">{cells(h, ch)}</div></div></div>"""
 
 

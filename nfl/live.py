@@ -74,8 +74,13 @@ def publish():
     for gid in ids:
         day = g.loc[gid, "gameday"]
         r = run([sys.executable, "nfl/run.py", "--game", gid, "--no-download", "--force"])
-        if r.returncode:
-            print(f"{gid}: draft failed"); continue
+        if r.returncode:   # nothing was drafted, so nothing can post; the next run tries again (e.g. once the line is in)
+            why = [x.split("HELD, ", 1)[1] for x in (r.stdout or "").splitlines() if x.startswith(f"{gid}: HELD, ")]
+            if why:
+                print(f"{gid}: HELD, {why[-1]}"); print(f"::error title=NFL recap held {gid}::{why[-1]}")
+            else:
+                print(f"{gid}: draft failed")
+            continue
         if run([sys.executable, "nfl/write_story.py", gid]).returncode == 0:
             r = run([sys.executable, "nfl/run.py", "--game", gid, "--no-download", "--force"])
         else:

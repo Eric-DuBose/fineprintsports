@@ -8,8 +8,8 @@ Each writes <out>.png and <out>.json (post text + alt text, read by social/post_
 House model (Fine Print ratings): every team's season point margins, adjusted for opponent and home field,
 shrunk toward average (ridge, worth ~3 games of a 0 rating). Line = home edge + rating gap; win prob =
 Normal(line / 13.5). PROJ = wins so far + the win prob of every game left. ±xW = wins minus Pythagorean
-expected wins (exponent 2.37). Seeds use record, then head-to-head, division and conference record, then point
-differential: close to the NFL's tiebreakers but not all of them (the footer says so).
+expected wins (exponent 2.37). Seeds and division ranks come from sim.py's NFL tiebreaking procedure (seed() is a
+thin wrapper over it), the same code the season simulation uses; net touchdowns and the coin toss are left out.
 """
 import re
 import argparse, colorsys, datetime as dt, html, json, math, pathlib, subprocess, sys
@@ -142,7 +142,7 @@ def line_for(r, hfa, away, home, neutral=False):
 
 def records(g):
     done = g[g.done]
-    rec = {t: dict(team=t, w=0, l=0, t=0, pf=0, pa=0, dw=0, dl=0, dt=0, cw=0, cl=0, ct=0, res=[], opp={}) for t in DIV_OF}
+    rec = {t: dict(team=t, w=0, l=0, t=0, pf=0, pa=0, dw=0, dl=0, dt=0, cw=0, cl=0, ct=0, res=[], opp={}, vs={}) for t in DIV_OF}
     for x in done.sort_values(["gameday", "gametime"]).itertuples():
         for me, them, pf, pa in ((x.home_team, x.away_team, x.home_score, x.away_score),
                                  (x.away_team, x.home_team, x.away_score, x.home_score)):
@@ -153,6 +153,8 @@ def records(g):
             if CONF_OF[me] == CONF_OF[them]: R["c" + k] += 1
             o = R["opp"].setdefault(them, [0, 0])
             o[0] += 1 if k == "w" else .5 if k == "t" else 0; o[1] += 1
+            v = R["vs"].setdefault(them, {"w": 0, "l": 0, "t": 0, "pf": 0, "pa": 0})   # for the tiebreakers (seed)
+            v[k] += 1; v["pf"] += pf; v["pa"] += pa
     for R in rec.values():
         R["gp"] = R["w"] + R["l"] + R["t"]
         pct = lambda w, l, t: (w + t / 2) / (w + l + t) if (w + l + t) else 0
@@ -171,49 +173,21 @@ def records(g):
     return rec
 
 
-def h2h(R, group):
-    w = n = 0
-    for o in group:
-        if o != R["team"] and o in R["opp"]:
-            w += R["opp"][o][0]; n += R["opp"][o][1]
-    return w / n if n else .5
-
-
-def order(rows, same_div):
-    """Sort a tied-aware list: pct, then head-to-head among teams on the same pct, division pct (same division), conf pct, diff."""
-    out = []
-    for pct in sorted({r["pct"] for r in rows}, reverse=True):
-        tied = [r for r in rows if r["pct"] == pct]
-        grp = [r["team"] for r in tied]
-        tied.sort(key=lambda r: (-h2h(r, grp), -(r["dpct"] if same_div else 0), -r["cpct"], -r["diff"], r["team"]))
-        out += tied
-    return out
-
-
 def seed(rec):
-    for d, ts in DIVS.items():
-        for i, r in enumerate(order([rec[t] for t in ts], True), 1):
-            r["divrank"] = i
-    for conf in ("AFC", "NFC"):
-        leaders = order([rec[t] for t in DIV_OF if CONF_OF[t] == conf and rec[t]["divrank"] == 1], False)
-        rest = [rec[t] for t in DIV_OF if CONF_OF[t] == conf and rec[t]["divrank"] > 1]
-        # only a division's best remaining team can win a tie with another division's team
-        rest = order(rest, False)
-        wc = []
-        pool = list(rest)
-        while pool:
-            top_pct = pool[0]["pct"]
-            cands = [r for r in pool if r["pct"] == top_pct]
-            best_by_div = {}
-            for r in cands:
-                if r["team"] not in [b["team"] for b in best_by_div.values()]:
-                    d = DIV_OF[r["team"]]
-                    if d not in best_by_div or r["divrank"] < best_by_div[d]["divrank"]:
-                        best_by_div[d] = r
-            pick = order(list(best_by_div.values()), False)[0]
-            wc.append(pick); pool.remove(pick)
-        for i, r in enumerate(leaders + wc, 1):
-            r["seed"] = i
+    """Division ranks (divrank) and conference ranks (seed 1-16: four division winners, then the rest) for today's
+    standings. A thin wrapper over sim.py's NFL tiebreaking procedure, so the badges and the simulation can never
+    disagree on how a tie is broken."""
+    W = np.zeros((32, 32)); T = np.zeros((32, 32)); PF = np.zeros((32, 32))
+    for t, R in rec.items():
+        i = SIM.IX[t]
+        for o, v in R["vs"].items():
+            j = SIM.IX[o]; W[i, j] += v["w"]; T[i, j] += v["t"]; PF[i, j] += v["pf"]
+    st = SIM.Standings(W, T, PF)
+    for c in (0, 1):
+        divs, conf = SIM.conference_order(st, c)
+        for o in divs.values():
+            for k, i in enumerate(o, 1): rec[SIM.TEAMS[i]]["divrank"] = k
+        for k, i in enumerate(conf, 1): rec[SIM.TEAMS[i]]["seed"] = k
     for r in rec.values():
         r.setdefault("seed", None)
 
@@ -511,7 +485,7 @@ def standings(games_csv, date, out):
         <div class="ocols">{odds("AFC")}{odds("NFC")}</div></div>
       <footer><div><span class="sb" style="margin-right:4px">1</span>division winner (seeds 1-4)<span style="margin:0 7px">·</span><span class="sb wc" style="margin-right:4px">5</span>wild card (5-7)
           <span style="margin:0 7px">·</span><b>PROJ</b> most likely final record<br>
-          <b>Tiebreakers, in order:</b> 1 record · 2 head-to-head among tied teams · 3 division record (same division) · 4 conference record · 5 point differential. Simplified: not every NFL tiebreaker.<br>
+          <b>Ties in record</b> are broken by the NFL's procedure: head-to-head, division and conference record, common games, strength of victory and schedule, then points. Net touchdowns and the coin toss are left out.<br>
           Playoffs, #1 seed, conference and Super Bowl odds come from the same simulation.</div>
         <div style="text-align:right;white-space:nowrap"><b>PROJ, odds</b> Fine Print season simulation<br>Data: nflverse</div></footer>
     </div>"""

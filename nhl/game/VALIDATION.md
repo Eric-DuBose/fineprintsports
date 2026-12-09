@@ -2,54 +2,68 @@
 
 All numbers are out of sample: each season is scored by models fit without it.
 
-## Live win probability v0
+## Live win probability v1
+
+Skater edge counts a pulled goalie's extra attacker as even strength; each pulled goalie has its own term.
 
 | Season tested | Game states | Log loss | Brier | Calibration slope | Baseline log loss (home rate only) |
 |---|---|---|---|---|---|
 | 2021-22 | 78,633 | 0.4873 | 0.1656 | 1.07 | 0.6904 |
-| 2022-23 | 78,574 | 0.4951 | 0.1687 | 1.01 | 0.6925 |
+| 2022-23 | 78,574 | 0.4950 | 0.1687 | 1.01 | 0.6925 |
 | 2023-24 | 78,577 | 0.4864 | 0.1655 | 1.01 | 0.6898 |
 | 2024-25 | 78,638 | 0.4929 | 0.1680 | 1.00 | 0.6875 |
 | 2025-26 | 78,582 | 0.5038 | 0.1720 | 1.00 | 0.6927 |
-| 2026-27 | 28,748 | 0.5002 | 0.1695 | 0.94 | 0.6933 |
+| 2026-27 | 29,586 | 0.4981 | 0.1688 | 0.95 | 0.6931 |
 
 Calibration, all seasons pooled:
 
 | Predicted | States | Mean predicted | Home won |
 |---|---|---|---|
-| (0.0, 0.1] | 41,384 | 0.033 | 0.028 |
-| (0.1, 0.2] | 25,275 | 0.152 | 0.155 |
-| (0.2, 0.3] | 22,924 | 0.252 | 0.258 |
-| (0.3, 0.4] | 42,946 | 0.343 | 0.348 |
-| (0.4, 0.5] | 2,370 | 0.482 | 0.502 |
-| (0.5, 0.6] | 138,365 | 0.533 | 0.528 |
-| (0.6, 0.7] | 6,980 | 0.693 | 0.697 |
-| (0.7, 0.8] | 53,593 | 0.733 | 0.731 |
-| (0.8, 0.9] | 31,480 | 0.854 | 0.861 |
-| (0.9, 1.0] | 56,435 | 0.967 | 0.969 |
+| (0.0, 0.1] | 41,446 | 0.033 | 0.027 |
+| (0.1, 0.2] | 25,361 | 0.152 | 0.156 |
+| (0.2, 0.3] | 22,879 | 0.252 | 0.258 |
+| (0.3, 0.4] | 43,015 | 0.343 | 0.348 |
+| (0.4, 0.5] | 965 | 0.481 | 0.462 |
+| (0.5, 0.6] | 140,220 | 0.533 | 0.528 |
+| (0.6, 0.7] | 6,408 | 0.693 | 0.699 |
+| (0.7, 0.8] | 54,183 | 0.733 | 0.731 |
+| (0.8, 0.9] | 31,542 | 0.855 | 0.862 |
+| (0.9, 1.0] | 56,571 | 0.967 | 0.970 |
 
-## Deserve to win (2026-27 games to date, 481 games)
+## Deserve to win
 
-Home deserve-to-win vs actual home win: AUC 0.699, Brier 0.2205 (coin flip 0.2500, home-rate-only 0.2497). Overtime home win rate used for replayed ties: 0.524.
+Each game's unblocked shots (empty net excluded) replayed at average goaltending, worked out exactly. The test that fits this measure is whether the replay's spread matches what happens, and whether a team's average over half its games says more about its other half than its results do. Picking the actual winner is not the goal: a team can deserve to win and lose.
 
-| Deserve-to-win (home) | Games | Mean | Home won |
+### Replay calibration
+
+Actual goal difference (empty net excluded) minus the replay's expected difference, over the replay's standard deviation. If the replay spread is right this has SD 1.00 and about 80% of games fall inside the replay's central 80%.
+
+| Season tested | Games | SD of standardized goal difference | Inside central 80% (normal approximation) |
 |---|---|---|---|
-| (0.0, 0.2] | 23 | 0.154 | 0.043 |
-| (0.2, 0.35] | 55 | 0.277 | 0.418 |
-| (0.35, 0.5] | 111 | 0.428 | 0.369 |
-| (0.5, 0.65] | 146 | 0.567 | 0.514 |
-| (0.65, 0.8] | 98 | 0.721 | 0.714 |
-| (0.8, 1.0] | 48 | 0.852 | 0.812 |
+| 2024-25 | 1312 | 1.040 | 77.1% |
+| 2025-26 | 1312 | 0.990 | 80.8% |
+| 2026-27 | 495 | 0.941 | 80.8% |
+| All | 3119 | 1.004 | 79.3% |
 
-The side under 50% won 36% of games.
+### Split half (2024-25, 2025-26, 64 team-seasons)
+
+Correlation with points % in a team's other games (odd-numbered games predicting even-numbered ones):
+
+| Predictor (odd games) | r with points % (even games) |
+|---|---|
+| Average Deserve to Win | 0.579 |
+| xG share (empty net excluded) | 0.587 |
+| Points % | 0.432 |
+
+For reference only, 2026-27 (495 games): the side under 50% won 37% of games; Brier against the winner 0.2217 (coin flip 0.2500). Overtime home win rate used for replayed ties: 0.524 (the recap recomputes it from all games each run).
 
 ## Faceoff value (2026-27 to date)
 
-Net xG for the team that won the draw, in the 20 seconds after it (or until the next draw), by zone from the winner's view. The value of a win is the swing: what a team nets when it wins a draw at that dot minus what it nets when it loses one there.
+Net xG for the team that won the draw, in the 20 seconds after it (or until the next draw), by zone from the winner's view. Shots logged in the same second as the draw are left out (they are the shot that caused the stoppage). The value of a win is the swing: what a team nets when it wins a draw at that dot minus what it nets when it loses one there.
 
 | Zone (winner's view) | Draws | xG for | xG against | Winner's net | Swing per win | Wins per goal |
 |---|---|---|---|---|---|---|
-| Offensive | 9,501 | 0.0307 | 0.0070 | +0.0237 | 0.0179 | 56 |
-| Neutral | 8,591 | 0.0397 | 0.0373 | +0.0024 | 0.0048 | 209 |
-| Defensive | 9,370 | 0.0077 | 0.0135 | -0.0058 | 0.0179 | 56 |
-| All draws | 27,462 | | | | 0.0138 | 73 |
+| Offensive | 9,773 | 0.0305 | 0.0070 | +0.0236 | 0.0180 | 56 |
+| Neutral | 8,847 | 0.0097 | 0.0053 | +0.0043 | 0.0087 | 115 |
+| Defensive | 9,682 | 0.0076 | 0.0131 | -0.0056 | 0.0180 | 56 |
+| All draws | 28,302 | | | | 0.0151 | 66 |

@@ -8,6 +8,7 @@ Written by `python nfl/validate.py`. Model numbers are out of sample: each seaso
 |---|---|---|---|---|---|---|---|
 | 2025 | [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024] | 43,514 | 0.1598 | 0.1581 | 0.849 | 0.059 | pass |
 | 2026 | [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025] | 30,005 | 0.1579 | 0.1552 | 0.851 | 0.058 | pass |
+| 2026 to date, saved model (192 games) | 2016-2025 | 30,005 | 0.1579 | 0.1552 | 0.851 | 0.058 | pass |
 
 Kickoff expected points (state before every kickoff): 1.117.
 

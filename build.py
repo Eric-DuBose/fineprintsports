@@ -6,7 +6,9 @@ Usage:
   python build.py --live                                                      # NHL API (needs network)
 
 3-2-1 system: regulation win = 3, OT/SO win = 2, OT/SO loss = 1, regulation loss = 0.
-Ties break NHL-style: fewer games played, then regulation wins, then official points.
+Ties break NHL-style (official_key / key_321): fewer games played, then regulation wins, then regulation plus overtime
+wins (ROW), then total wins; the 3-2-1 table puts official points after regulation wins. Head-to-head points and goal
+differential, the NHL's later tiebreakers, are not modeled.
 """
 import argparse, csv, datetime as dt, html, json, subprocess, pathlib, urllib.request
 
@@ -79,6 +81,16 @@ def apply_games(rows, games_csv):
     return rows
 
 
+def official_key(t):
+    """NHL division and wild-card order: points, fewer games played, regulation wins, ROW, total wins."""
+    return (-t["pts"], t["gp"], -t["rw"], -(t["rw"] + t["ot_w"]), -t["w"])
+
+
+def key_321(t):
+    """3-2-1 order: 3-2-1 points, fewer games played, regulation wins, official points, ROW, total wins."""
+    return (-t["p321"], t["gp"], -t["rw"], -t["pts"], -(t["rw"] + t["ot_w"]), -t["w"])
+
+
 def compute(rows):
     for t in rows:
         t["p321"] = 3 * t["rw"] + 2 * (t["ot_w"] + t["so_w"]) + (t["ot_l"] + t["so_l"])
@@ -86,17 +98,16 @@ def compute(rows):
     divs = {}
     for d in DIV_ORDER:
         team = [t for t in rows if t["division"] == d]
-        # Official order: NHL uses points, then points %, then RW. Points then fewer GP then RW is close enough
-        team.sort(key=lambda t: (-t["pts"], t["gp"], -t["rw"]))
-        alt = sorted(team, key=lambda t: (-t["p321"], t["gp"], -t["rw"], -t["pts"]))
+        team.sort(key=official_key)
+        alt = sorted(team, key=key_321)
         for i, t in enumerate(team, 1):
             t["rank"] = i
         for i, t in enumerate(alt, 1):
             t["adj"] = i
             t["move"] = t["rank"] - i  # + = climbs under 3-2-1
         divs[d] = team
-    seed_playoffs(divs, "pts", lambda t: (-t["pts"], t["gp"], -t["rw"]), "in_off")
-    seed_playoffs(divs, "p321", lambda t: (-t["p321"], t["gp"], -t["rw"], -t["pts"]), "in_321")
+    seed_playoffs(divs, "pts", official_key, "in_off")
+    seed_playoffs(divs, "p321", key_321, "in_321")
     return divs
 
 

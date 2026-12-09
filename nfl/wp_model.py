@@ -81,15 +81,26 @@ def kickoff_ep(p, ep_m):
     return float((ep_m.predict_proba(ef(q)) @ VAL).mean())
 
 
-def apply(p, models=None):
-    """Adds wp_h, home_wp_h (pre-snap), home_wpa_h, wpa_h (offense's view) for every play. In place; returns p."""
+class NoSpread(ValueError):
+    """A game has no pregame spread in the play-by-play or in raw/games.csv."""
+
+
+def apply(p, models=None, missing="raise"):
+    """Adds wp_h, home_wp_h (pre-snap), home_wpa_h, wpa_h (offense's view) for every play. In place; returns p.
+    The pregame spread is a model input. A game with no spread in the feed or in raw/games.csv is never scored as a
+    pick'em (spread 0): missing="raise" raises NoSpread; missing="skip" leaves that game's win probability empty
+    (recap.py then refuses to build it) and lists it in p.attrs["no_spread"], so one game cannot stop the others."""
     W = models or pickle.load(open(ROOT / "data/house_wp.pkl", "rb"))
     E = pickle.load(open(ROOT / "data/house_models.pkl", "rb"))["ep"]
     # p must already be in game order (refresh.chrono)
     if p.spread_line.isna().any() and (ROOT / "raw/games.csv").exists():   # live feed builds can lack the line
         gl = pd.read_csv(ROOT / "raw/games.csv").set_index("game_id").spread_line
         p["spread_line"] = p.spread_line.fillna(p.game_id.map(gl))
-    s = state_rows(p)
+    bad = sorted(p.loc[p.spread_line.isna(), "game_id"].unique())
+    if bad and missing == "raise":
+        raise NoSpread(f"FP-WP: no pregame spread for {bad}")
+    p.attrs["no_spread"] = bad
+    s = state_rows(p) & ~p.game_id.isin(bad)
     p["wp_h"] = np.nan
     if s.any():
         X, _ = feats(p[s], E, W["ko_ep"])

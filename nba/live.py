@@ -141,6 +141,13 @@ def publish(ids):
         if gid not in games.index:
             print(f"{gid}: not in the season tables (download failed?)"); continue
         r = run([sys.executable, "nba/recap.py", gid])
+        if r.returncode == 3:   # recap.py held it: the play-by-play does not add up to the official final
+            day = str((pd.to_datetime(games.loc[gid, "date"]) - pd.Timedelta(hours=5)).date())
+            (GFX / day).mkdir(parents=True, exist_ok=True)
+            (GFX / day / f"{gid}.json").write_text(json.dumps(
+                {"status": "held: play-by-play final does not match the official final", "detail": (r.stderr or "").strip()[-400:]},
+                indent=1) + "\n")
+            print(f"{gid}: HELD, play-by-play final does not match the official final"); continue
         if r.returncode:
             print(f"{gid}: render failed"); continue
         hand = (ROOT / f"stories/{gid}.json").exists()

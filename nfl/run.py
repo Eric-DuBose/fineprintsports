@@ -70,7 +70,7 @@ def main():
     subprocess.run([sys.executable, str(ROOT / "refresh.py")] + (["--no-download"] if a.no_download else []), check=True)
     games = pd.read_csv(ROOT / "raw/games.csv").set_index("game_id")
     todo = [a.game] if a.game else finals(a.days)
-    made = []
+    made, failed = [], []
     for gid in todo:
         day = games.loc[gid, "gameday"]
         cap_f = OUT / day / f"{gid}.json"
@@ -79,6 +79,9 @@ def main():
         r = subprocess.run([sys.executable, str(ROOT / "recap.py"), gid], cwd=ROOT, capture_output=True, text=True)
         print(r.stdout.strip().splitlines()[-1] if r.stdout.strip() else r.stderr[-800:])
         if r.returncode:
+            hold = [x for x in (r.stderr or "").splitlines() if x.startswith("HOLD:")]
+            print(f"{gid}: HELD, {hold[-1][5:].strip()}" if hold else f"{gid}: recap failed")
+            failed.append(gid)
             continue
         c = caption(gid)
         qcr = json.loads((ROOT / f"raw/facts/{gid}.json").read_text()).get("qc", {"pass": False, "fails": ["no QC result"], "warns": []})
@@ -87,6 +90,8 @@ def main():
         cap_f.write_text(json.dumps(c, indent=1, ensure_ascii=False) + "\n")
         made.append(str(cap_f.relative_to(ROOT.parent)))
     print("drafted:", *made, sep="\n  ") if made else print("no new finals")
+    if a.game and failed:
+        sys.exit(1)   # live.py reads this as "not drafted" and logs the HELD line above
 
 
 if __name__ == "__main__":

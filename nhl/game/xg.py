@@ -87,7 +87,7 @@ def features(ev):
     hg = (isg & (ev.team_id == ev.home_id)).groupby(ev.game_id).cumsum() - (isg & (ev.team_id == ev.home_id)).astype(int)
     ag = (isg & (ev.team_id != ev.home_id)).groupby(ev.game_id).cumsum() - (isg & (ev.team_id != ev.home_id)).astype(int)
     ev["own_score"] = np.where(ev.team_id == ev.home_id, hg, ag); ev["opp_score"] = np.where(ev.team_id == ev.home_id, ag, hg)
-    for c in ("type", "x", "y", "abs_sec", "team_id", "zone"):
+    for c in ("type", "x", "y", "abs_sec", "team_id", "zone", "reason"):
         ev["prev_" + c] = ev.groupby("game_id")[c].shift(1)
     ev = ev[ev.type.isin(SHOTS) & (ev.period_type != "SO") & ev.x.notna()].copy()
     nx = attack_x(ev)
@@ -102,11 +102,17 @@ def features(ev):
     home = ev.team_id == ev.home_id
     ev["own_sk"] = np.where(home, h_s, a_s); ev["opp_sk"] = np.where(home, a_s, h_s)
     ev["empty_net"] = np.where(home, a_g, h_g) == 0
+    ev["own_pulled"] = np.where(home, h_g, a_g) == 0   # shooter's own goalie pulled: the extra attacker is not a power play
     ev["dt"] = (ev.abs_sec - ev.prev_abs_sec).clip(0, 120).fillna(120)
     ev["prev_same"] = (ev.prev_team_id == ev.team_id).astype(int)
     ev["prev_dist"] = np.hypot(ev.x - ev.prev_x, ev.y - ev.prev_y).fillna(100)
     ev["rebound"] = ((ev.dt <= 3) & ev.prev_type.isin(["shot-on-goal", "missed-shot", "blocked-shot"]) & (ev.prev_same == 1)).astype(int)
-    ev["rush"] = ((ev.dt <= 4) & (ev.prev_zone.isin(["N", "D"]))).astype(int)
+    # rush: the previous event, within 4 seconds, was outside the shooter's offensive zone. NHL zoneCode is written from
+    # the event owner's view, except a blocked shot (blocker's view, owner = shooter) unless the shot hit a teammate.
+    true_block = (ev.prev_type == "blocked-shot") & (ev.prev_reason.fillna("") != "teammate-blocked")
+    shooter_view = np.where(true_block, ev.prev_team_id != ev.team_id, ev.prev_team_id == ev.team_id)
+    prev_zone = ev.prev_zone.where(shooter_view, ev.prev_zone.map({"O": "D", "D": "O", "N": "N"}))
+    ev["rush"] = ((ev.dt <= 4) & prev_zone.isin(["N", "D"])).astype(int)
     ev["speed"] = ev.prev_dist / ev.dt.clip(lower=1)
     for t in SHOT_TYPES: ev["st_" + t] = (ev.shot_type == t).astype(int)
     pt = ev.prev_type.where(ev.prev_type.isin(PREV), "other")
@@ -127,6 +133,20 @@ def features(ev):
 
 
 WINDOW = 3   # train on the three most recent completed seasons (+ the current season to date in production)
+
+
+def window(sh, season=None):
+    """Mask of the production training window: the WINDOW completed seasons before `season` plus `season` to date
+    (default: the latest season in the data). Every production fit (xg.py, gamedata.py, live.py) uses this."""
+    seasons = sorted(sh.season.unique())
+    season = season or seasons[-1]
+    return sh.season.isin([s for s in seasons if s <= season][-WINDOW - 1:])
+
+
+def season_of(game_id):
+    """NHL season from a game id: 2026020470 -> 20262027."""
+    y = int(str(game_id)[:4])
+    return y * 10000 + y + 1
 FEATS = (["dist", "angle", "depth", "lat", "own_sk", "opp_sk", "empty_net", "dt", "prev_same", "prev_dist", "rebound", "rush", "speed", "period",
           "score_diff", "side", "off_wing", "hand_L"]
          + ["st_" + t for t in SHOT_TYPES] + ["pv_" + t for t in PREV])
@@ -169,8 +189,9 @@ def main():
     cal = pd.DataFrame({"pred": p_cur, "goal": te_cur.goal.values, "bin": pd.cut(p_cur, [0, .02, .05, .1, .15, .2, .3, .5, 1])}) \
         .groupby("bin", observed=True).agg(shots=("goal", "size"), predicted=("pred", "mean"), actual=("goal", "mean"))
     te_cur = te_cur.assign(xg=p_cur)
-    by_str = te_cur.assign(st=np.where(te_cur.empty_net, "Empty net", np.where(te_cur.own_sk > te_cur.opp_sk, "Power play",
-                           np.where(te_cur.own_sk < te_cur.opp_sk, "Shorthanded", "Even strength")))).groupby("st").agg(shots=("goal", "size"), xg=("xg", "sum"), goals=("goal", "sum"))
+    own_eff = te_cur.own_sk - te_cur.own_pulled   # a pulled goalie's extra attacker is even strength, not a power play
+    by_str = te_cur.assign(st=np.where(te_cur.empty_net, "Empty net", np.where(own_eff > te_cur.opp_sk, "Power play",
+                           np.where(own_eff < te_cur.opp_sk, "Shorthanded", "Even strength")))).groupby("st").agg(shots=("goal", "size"), xg=("xg", "sum"), goals=("goal", "sum"))
     team = te_cur.groupby("team_id").agg(xg=("xg", "sum"), goals=("goal", "sum"))
     # permutation importance on a 40k sample of the current season
     from sklearn.inspection import permutation_importance
@@ -207,7 +228,7 @@ def main():
             "Not yet: shooter talent, pre-shot passes (not in public data), goalie screens. Data: NHL."]
     (ROOT / "XG_REPORT.md").write_text("\n".join(rep) + "\n")
     print("\n".join(rep))
-    full = fit(sh[sh.season.isin(seasons[-WINDOW - 1:])])   # production: last 3 completed seasons + current to date
+    full = fit(sh[window(sh)])   # production: last 3 completed seasons + current to date
     pickle.dump(full, open(DATA / "xg_model.pkl", "wb"))
 
 

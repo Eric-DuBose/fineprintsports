@@ -32,6 +32,8 @@ M = pickle.load(open(ROOT / "data/house_models.pkl", "rb"))
 
 g = D[D.game_id == GID].reset_index(drop=True)
 gm = GAMES[GAMES.game_id == GID].iloc[0]
+if not g.home_wp_h.notna().any():   # FP-WP did not run for this game (wp_model.apply: no pregame spread anywhere)
+    sys.exit(f"HOLD: {GID} has no house win probability (no pregame spread in the feed or games.csv); recap not built")
 HOME, AWAY = gm.home_team, gm.away_team
 HS, AS = int(gm.home_score), int(gm.away_score)
 WIN, LOSE = (HOME, AWAY) if HS > AS else (AWAY, HOME)
@@ -98,14 +100,18 @@ def shape(x):
     hw = x.home_wp_h.values; hs, as_ = x.home_score.iloc[0], x.away_score.iloc[0]
     ww = hw if hs > as_ else 1 - hw
     return pd.Series({"pre": ww[0], "min": ww.min(), "tie": hs == as_})
-done = D.groupby("game_id").filter(lambda x: x.desc.astype(str).str.contains("END GAME").any())
+# "of 2026" ranks, the scorigami count and the league reference for player credit use only games that kicked off
+# no later than this one, so a recap rendered again later prints the same rank
+_ko = pd.to_datetime(GAMES.gameday.astype(str) + " " + GAMES.gametime.fillna("00:00").astype(str), errors="coerce")
+ASOF = set(GAMES.loc[_ko <= _ko[GAMES.game_id == GID].iloc[0], "game_id"])   # kicked off no later than this game
+done = D[D.game_id.isin(ASOF)].groupby("game_id").filter(lambda x: x.desc.astype(str).str.contains("END GAME").any() and x.home_wp_h.notna().any())
 SH = done.groupby("game_id").apply(shape); SH = SH[~SH.tie.astype(bool)]
 NG = len(SH)
 rank_of = lambda col: int(SH[col].rank(method="min")[GID])
 pre_w = float(SH.loc[GID, "pre"]); min_w = float(SH.loc[GID, "min"])
 upset_rank = rank_of("pre")
 D["a_wpa"] = D.home_wpa_h.abs()
-season_swings = D[D.a_wpa.notna()].a_wpa.sort_values(ascending=False).values
+season_swings = D[D.a_wpa.notna() & D.game_id.isin(ASOF)].a_wpa.sort_values(ascending=False).values
 
 # season series, records, streaks
 gs = GAMES[(GAMES.season == 2026) & GAMES.home_score.notna()].copy()
@@ -168,10 +174,11 @@ def ptitle(r, short=False):
     return (r.play_type or "PLAY").upper()
 
 # ================================================================ HERO CALLOUTS (candidates, scored)
+def ordn(n): return f"{n}{'th' if 10 <= n % 100 <= 20 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')}"
 P_GAME = {}
 hero = []
 if pre_w < .45:
-    hero.append((100 - upset_rank, (f"{upset_rank}{'st' if upset_rank%10==1 and upset_rank!=11 else 'nd' if upset_rank%10==2 and upset_rank!=12 else 'rd' if upset_rank%10==3 and upset_rank!=13 else 'th'}",
+    hero.append((100 - upset_rank, (ordn(upset_rank),
                  "BIGGEST UPSET OF 2026", f"{WIN} had a {pre_w*100:.0f}% pregame chance", WIN)))
 sw = g.loc[g.hwpa.abs().idxmax()]
 sw_rank = int((season_swings > abs(sw.hwpa) + 1e-9).sum()) + 1
@@ -374,6 +381,7 @@ lg_f = ROOT / "data/league_credit_v2.pkl"
 if not lg_f.exists() or lg_f.stat().st_mtime < cache.stat().st_mtime:
     allc = CR.credit(P, M); allc["pos"] = [pos_of(i) for i in allc.pid]; allc.to_pickle(lg_f)
 LG = pd.read_pickle(lg_f)
+LG = LG[LG.game_id.isin(ASOF)]   # league reference = games through this one (exchange rate and percentiles)
 CB = CR.exchange_rate(LG)  # league win prob added per expected point
 def pgroup(pos, side):
     if side == "D": return "DEF"
@@ -816,7 +824,8 @@ def wcol(t):
 wtab_html = wcol(WIN) + wcol(LOSE)
 
 # ================================================================ RARITY METER (this game vs. every game since 2022)
-GT = pd.read_pickle(ROOT / "data/game_table.pkl")
+GT = pd.read_pickle(ROOT / "data/game_table.pkl")   # house win probability (build_game_table.py), same model as the hero and chart
+GT = GT[GT.game_id.isin(ASOF)]   # games that kicked off no later than this one
 me_ = GT[GT.game_id == GID].iloc[0]
 lowrow = gw.iloc[1:].w.idxmin() if len(gw) > 1 else gw.index[0]
 lr = gw.loc[lowrow]; low_v = float(lr.w)
@@ -883,10 +892,10 @@ def _cond():
     elif pd.notna(gm.get("temp")): bits.append(f"{int(gm.temp)}°F" + (f", wind {int(gm.wind)} mph" if pd.notna(gm.get("wind")) else ""))
     return " · ".join(bits)
 cond_s = _cond()
-allg = pd.concat([pd.read_csv(ROOT / "data/scores_1920_1998.csv")[["home_score", "away_score"]], GAMES[GAMES.home_score.notna()][["home_score", "away_score"]]])
+allg = pd.concat([pd.read_csv(ROOT / "data/scores_1920_1998.csv")[["home_score", "away_score"]], GAMES[GAMES.home_score.notna() & GAMES.game_id.isin(ASOF)][["home_score", "away_score"]]])   # games on or before this one
 hi = allg[["home_score", "away_score"]].max(axis=1); lo = allg[["home_score", "away_score"]].min(axis=1)
 nscore = int(((hi == max(HS, AS)) & (lo == min(HS, AS))).sum())
-sgm = f"★ SCORIGAMI · FIRST {max(HS,AS)}–{min(HS,AS)} FINAL SINCE 1920" if nscore <= 1 else f"NO SCORIGAMI · {nscore}{'th' if nscore%100 not in (1,2,3,21,22,23) else {1:'st',2:'nd',3:'rd'}[nscore%10]} {max(HS,AS)}–{min(HS,AS)} FINAL SINCE 1920".upper()
+sgm = f"★ SCORIGAMI · FIRST {max(HS,AS)}–{min(HS,AS)} FINAL SINCE 1920" if nscore <= 1 else f"NO SCORIGAMI · {ordn(nscore)} {max(HS,AS)}–{min(HS,AS)} FINAL SINCE 1920".upper()
 # individual performances & fallbacks
 for col, idc, thr, lab in (("receiving_yards", "receiver_player_id", 120, "RECEIVING YARDS"), ("rushing_yards", "rusher_player_id", 100, "RUSHING YARDS"), ("passing_yards", "passer_player_id", 320, "PASSING YARDS")):
     t_ = g.groupby(idc)[col].sum()
@@ -912,7 +921,7 @@ sp_ = float(gm.spread_line); fav_ = HOME if sp_ > 0 else AWAY; dog_ = OPP[fav_]
 res_fav = SC[fav_] - SC[dog_]
 cov_ = (fav_ if res_fav > abs(sp_) else dog_ if res_fav < abs(sp_) else None)
 ats_ = f"{NICK[cov_]} covered by {abs(res_fav - abs(sp_)):g}" if cov_ else "Push"
-su_ = "upset" if SC[dog_] > SC[fav_] else "favorite won"
+su_ = "pick’em" if sp_ == 0 else ("upset" if SC[dog_] > SC[fav_] else "favorite won")
 vline = (f"<b>Pregame line:</b> {NICK[fav_]} −{abs(sp_):g}" if sp_ else "<b>Pregame line:</b> Pick’em") + (f" · Over/under {float(gm.total_line):g} ({'over' if HS + AS > gm.total_line else 'under' if HS + AS < gm.total_line else 'push'}, {HS+AS} scored)" if pd.notna(gm.total_line) else "") + f" · <b>{ats_}</b> ({su_})"
 kicker = STORY.get("kicker", f"{hero[0][0]} {hero[0][1]}".upper() if hero else f"{NICK[WIN].upper()} WIN")
 deck = STORY.get("deck", "")
@@ -1053,7 +1062,6 @@ svg text.rmt{{font:600 8px Inter;fill:{MUTED};letter-spacing:.06em}}
 OUT = ROOT.parent / f"graphics/nfl/{gm.gameday}/NFL Recap {AWAY} at {HOME}"; OUT.parent.mkdir(parents=True, exist_ok=True)
 HT = ROOT / "raw/html" / f"{GID}.html"; HT.parent.mkdir(parents=True, exist_ok=True)
 HT.write_text(html)
-from playwright.async_api import async_playwright
 TIERS = ["", ".deck{font-size:16.5px!important} .pt2{font-size:12px!important}",
          ".hc{padding:3px 14px!important} .kr{padding:3px 0!important} .wl{line-height:1.3!important}",
          ".sec{margin-top:9px!important} .pr{padding:1px 0!important} .dbl{margin:8px 0!important}",
@@ -1066,6 +1074,7 @@ TIERS = ["", ".deck{font-size:16.5px!important} .pt2{font-size:12px!important}",
          ".cap{font-size:10.3px!important} .hs{font-size:11.5px!important} .rms{font-size:10px!important} .sec{padding:5px 12px 6px!important}",
          ".tr b{font-size:14px!important} .tr em{font-size:10.5px!important} .tr{padding:2px 4px!important} .deck{font-size:15px!important;line-height:1.3!important}"]
 async def shot():
+    from playwright.async_api import async_playwright   # imported here so NO_RENDER=1 runs without playwright
     async with async_playwright() as p:
         b = await p.chromium.launch(); pg = await b.new_page(viewport={"width": 1200, "height": 1500}, device_scale_factor=2)
         css = ""

@@ -12,8 +12,12 @@ Method (full write-up: site/src/content/methods/nfl-season-simulation.md):
      ratings (+ weather when the schedule file has it). Margin ~ Normal(m, 13), total ~ Normal(t, 9.5).
   3. Each simulated season first draws one rating shock per team (sd 2 points: "we may have this team wrong"), so a
      team's good or bad luck carries across all its games. Then every remaining game is drawn.
-  4. Seeds follow the displayed tiebreaker chain. Playoffs: 7 per conference, seed 1 byes, higher seed hosts,
-     reseeded each round, Super Bowl on a neutral field.
+  4. Seeds follow the NFL's tiebreaking procedure (Standings, order, seeds below; weekly.py's seed badges use the same
+     code): head-to-head, division and conference record, common games, strength of victory and schedule, points
+     rankings and net points, with team order standing in for net touchdowns and the coin toss. Win percentage
+     uses each team's own number of games. Replays 2020-25 final standings: 84 of 84 seeds right
+     (nfl/review/sim_seeding.py). Playoffs: 7 per conference, seed 1 byes, higher seed hosts, reseeded each round,
+     Super Bowl on a neutral field.
 Outputs: per team final record, playoff / division / #1 seed / conference / Super Bowl odds; per upcoming game the most likely
 final score and each team's playoff-odds swing (win vs loss), which drives the high-leverage ranking and the clinch flags.
 """
@@ -35,7 +39,6 @@ PRIOR_CARRY = 0.5    # share of last season's power rating carried into this sea
 LAM_TEAM = 8.0       # ridge weight pulling each team toward that start (was 3.0 toward zero, before the carryover)
 PRIOR_LAM = 3.0      # ridge weight used when rating last season itself
 REST_PTS = 0.35      # points per day of rest advantage (capped at 3 days)
-GAMES_PER = 17
 
 
 def ridge(X, y, lam, prior=None):
@@ -81,35 +84,190 @@ def fit(done, prior=None):
     return r, hfa, b2[:k], b2[k:2 * k], mu
 
 
-def tiebreak_order(idx, pct, W, dw, dl, cw, cl, pd_, same_div):
-    """Order team indices by the displayed chain: record, head-to-head among the tied teams,
-    division record (same division only), conference record, point differential."""
-    out = []
-    for p in sorted({pct[i] for i in idx}, reverse=True):
-        grp = [i for i in idx if pct[i] == p]
-        if len(grp) > 1:
-            def key(i):
-                w = sum(W[i, j] for j in grp if j != i); l = sum(W[j, i] for j in grp if j != i)
-                h2h = w / (w + l) if w + l else .5
-                dp = dw[i] / (dw[i] + dl[i]) if (dw[i] + dl[i]) else .5
-                cp = cw[i] / (cw[i] + cl[i]) if (cw[i] + cl[i]) else .5
-                return (-h2h, -(dp if same_div else 0), -cp, -pd_[i], i)
-            grp.sort(key=key)
-        out += grp
+class Standings:
+    """Results in the form the NFL tiebreakers need, for one season (played games, or a full simulated season).
+
+    W[i, j] = games team i won against team j, T[i, j] = ties between them, PF[i, j] = points i scored against j
+    (PF may be a function that returns the matrix; it is only built when a tie gets as far as the points steps).
+    Win percentage uses each team's own games, so a canceled game (2022 Buffalo at Cincinnati) is handled."""
+
+    def __init__(self, W, T, PF):
+        self.W = np.asarray(W, float); self.T = np.asarray(T, float)
+        self._PF = PF
+        self.G = self.W + self.W.T + self.T
+        self.wins = self.W.sum(1); self.ties = self.T.sum(1); self.gp = self.G.sum(1)
+        self.wu = self.wins + self.ties / 2
+        self.pct = self.wu / np.maximum(self.gp, 1)
+        self._cache = {}
+
+    @classmethod
+    def from_games(cls, home, away, hs, as_):
+        """Build from per-game team indices and scores (ties allowed)."""
+        W = np.zeros((32, 32)); T = np.zeros((32, 32)); PF = np.zeros((32, 32))
+        for h, a, x, y in zip(home, away, hs, as_):
+            PF[h, a] += x; PF[a, h] += y
+            if x > y: W[h, a] += 1
+            elif y > x: W[a, h] += 1
+            else: T[h, a] += 1; T[a, h] += 1
+        return cls(W, T, PF)
+
+    def _get(self, k, f):
+        if k not in self._cache: self._cache[k] = f()
+        return self._cache[k]
+
+    @property
+    def PF(self):
+        return self._get("PF", lambda: np.asarray(self._PF() if callable(self._PF) else self._PF, float))
+
+    def pct_vs(self, i, opps):
+        """Win percentage of team i in its games against opps (ties count half); None if it played none of them."""
+        n = self.G[i, opps].sum()
+        return (self.W[i, opps].sum() + self.T[i, opps].sum() / 2) / n if n else None
+
+    def _pct_in(self, key, mask):
+        def f():
+            n = (self.G * mask).sum(1)
+            return np.where(n > 0, ((self.W + self.T / 2) * mask).sum(1) / np.maximum(n, 1), 0.0)
+        return self._get(key, f)
+
+    def div_pct(self, i): return self._pct_in("div", _SAME_DIV)[i]
+    def conf_pct(self, i): return self._pct_in("conf", _SAME_CONF)[i]
+
+    def sov(self):   # strength of victory: combined percentage of the teams beaten (once per win)
+        return self._get("sov", lambda: (self.W @ self.wu) / np.maximum(self.W @ self.gp, 1))
+
+    def sos(self):   # strength of schedule: combined percentage of every opponent (once per game)
+        return self._get("sos", lambda: (self.G @ self.wu) / np.maximum(self.G @ self.gp, 1))
+
+    def ranks(self):
+        """(conference rank of points scored + allowed, league rank of the same); lower is better."""
+        def f():
+            pf, pa = self.PF.sum(1), self.PF.sum(0)
+            conf = np.zeros(32)
+            for c in (0, 1):
+                m = np.where(CONF_ID == c)[0]
+                conf[m] = _rank(-pf[m]) + _rank(pa[m])
+            return conf, _rank(-pf) + _rank(pa)
+        return self._get("ranks", f)
+
+    def net(self, i, opps=None):
+        PF = self.PF
+        return float(PF[i].sum() - PF[:, i].sum()) if opps is None else float(PF[i, opps].sum() - PF[opps, i].sum())
+
+
+_SAME_DIV = (DIV_ID[:, None] == DIV_ID[None, :]) & ~np.eye(32, dtype=bool)
+_SAME_CONF = (CONF_ID[:, None] == CONF_ID[None, :]) & ~np.eye(32, dtype=bool)
+_CONF_MATES = [np.array([j for j in range(32) if CONF_ID[j] == CONF_ID[i] and j != i]) for i in range(32)]
+
+
+def _rank(v):
+    """1 = best (smallest value); tied values share the better rank (the NFL's 'combined ranking')."""
+    v = np.asarray(v, float); order = np.argsort(v, kind="stable"); r = np.empty(len(v)); cur = 1
+    for k, idx in enumerate(order):
+        if k and v[order[k]] != v[order[k - 1]]: cur = k + 1
+        r[idx] = cur
+    return r
+
+
+def _steps(st, grp, division):
+    """The NFL tiebreaking steps in order, one {team: value} per step (larger is better; None = step does not apply).
+    Division ties: head-to-head, division record, common games, conference record, strength of victory, strength of
+    schedule, conference rank in points scored and allowed, league rank in the same, net points in common games, net
+    points. Wild-card ties: head-to-head (only a sweep counts with three or more teams), conference record, common
+    games (at least four), strength of victory, strength of schedule, the two ranks, net points in conference games,
+    net points. Net touchdowns and the coin toss are replaced by team order (deterministic)."""
+    def common():
+        c = np.all(st.G[grp] > 0, axis=0); c[grp] = False
+        return np.where(c)[0]
+    others = {i: [j for j in grp if j != i] for i in grp}
+    if division or len(grp) == 2:
+        v = {i: st.pct_vs(i, others[i]) for i in grp}
+        yield None if any(x is None for x in v.values()) else v
+    else:   # three or more wild-card teams: one team swept all the others, or was swept by all of them
+        def sw(i):
+            if not all(st.G[i, j] > 0 for j in others[i]): return 0
+            if all(st.W[i, j] >= st.G[i, j] for j in others[i]): return 1
+            if all(st.W[j, i] >= st.G[i, j] for j in others[i]): return -1
+            return 0
+        v = {i: sw(i) for i in grp}
+        yield v if any(x != 0 for x in v.values()) else None
+    if division:
+        yield {i: st.div_pct(i) for i in grp}
+        c = common(); yield {i: st.pct_vs(i, c) or 0 for i in grp} if len(c) else None
+        yield {i: st.conf_pct(i) for i in grp}
+    else:
+        yield {i: st.conf_pct(i) for i in grp}
+        c = common()
+        ok = len(c) and all(st.G[i, c].sum() >= 4 for i in grp)
+        yield {i: st.pct_vs(i, c) or 0 for i in grp} if ok else None
+    sv = st.sov(); yield {i: sv[i] for i in grp}
+    ss = st.sos(); yield {i: ss[i] for i in grp}
+    cr, lr = st.ranks()
+    yield {i: -cr[i] for i in grp}
+    yield {i: -lr[i] for i in grp}
+    if division:
+        c = common(); yield {i: st.net(i, c) for i in grp} if len(c) else None
+    else:
+        yield {i: st.net(i, _CONF_MATES[i]) for i in grp}
+    yield {i: st.net(i) for i in grp}
+    yield {i: -i for i in grp}
+
+
+def _best_of(st, grp, division):
+    """The team that wins a tie among grp. When a step drops some teams but leaves two or more, the procedure starts
+    again from its first step with the teams left (two-team or multi-team format, as the league's rules say)."""
+    grp = list(grp)
+    while len(grp) > 1:
+        n0 = len(grp)
+        for v in _steps(st, grp, division):
+            if v is None: continue
+            top = max(v.values())
+            keep = [i for i in grp if abs(v[i] - top) < 1e-12]
+            if len(keep) < len(grp):
+                grp = keep
+                break
+        if len(grp) == n0: return grp[0]
+    return grp[0]
+
+
+def order(st, teams, division, limit=None):
+    """Rank teams by win percentage and the NFL tiebreakers. division=True: teams of one division. Otherwise
+    (division winners, wild cards) a tie first keeps only the best tied team of each division (by the division
+    tiebreakers), then applies the wild-card steps. After each team is placed, the rest start over."""
+    teams = sorted(teams, key=lambda i: -st.pct[i]); out = []
+    n = len(teams) if limit is None else min(limit, len(teams))
+    while len(out) < n:
+        top = st.pct[teams[0]]
+        tied = [i for i in teams if st.pct[i] == top]
+        if len(tied) == 1:
+            b = tied[0]
+        elif division:
+            b = _best_of(st, tied, True)
+        else:
+            reps = []
+            for d in sorted({DIV_ID[i] for i in tied}):
+                same = [i for i in tied if DIV_ID[i] == d]
+                reps.append(same[0] if len(same) == 1 else _best_of(st, same, True))
+            b = reps[0] if len(reps) == 1 else _best_of(st, reps, False)
+        out.append(b); teams.remove(b)
     return out
 
 
-def seeds_for(wins, ties, W, dw, dl, cw, cl, pd_):
-    pct = {i: (wins[i] + ties[i] / 2) / GAMES_PER for i in range(32)}
+def conference_order(st, c, wildcards=None):
+    """(division ranks {div id: [teams]}, conference order: 4 division winners then the rest; wildcards=k stops after
+    k wild cards, which is all the simulation needs)."""
+    divs, winners, rest = {}, [], []
+    for d in range(4 * c, 4 * c + 4):
+        o = order(st, [i for i in range(32) if DIV_ID[i] == d], True, limit=None if wildcards is None else 1)
+        divs[d] = o; winners.append(o[0]); rest += [i for i in range(32) if DIV_ID[i] == d and i != o[0]]
+    return divs, order(st, winners, False) + order(st, rest, False, limit=wildcards)
+
+
+def seeds(st):
+    """{team index: seed 1-7} for both conferences."""
     seed = {}
     for c in (0, 1):
-        winners, rest = [], []
-        for d in range(4 * c, 4 * c + 4):
-            order = tiebreak_order([i for i in range(32) if DIV_ID[i] == d], pct, W, dw, dl, cw, cl, pd_, True)
-            winners.append(order[0]); rest += order[1:]
-        winners = tiebreak_order(winners, pct, W, dw, dl, cw, cl, pd_, False)
-        wc = tiebreak_order(rest, pct, W, dw, dl, cw, cl, pd_, False)[:3]
-        for s, i in enumerate(winners + wc, 1):
+        for s, i in enumerate(conference_order(st, c, wildcards=3)[1], 1):
             seed[i] = s
     return seed
 
@@ -144,34 +302,25 @@ def run(games_csv, season=2026, S=10000, seed=7, upcoming_from=None):
     done, left = g[g.done], g[~g.done].sort_values(["week", "gameday", "gametime"]).reset_index(drop=True)
     r0, hfa, off, dfn, mu = fit(done, prior_ratings(allg, season))
 
-    # played-game tallies
-    wins0 = np.zeros(32); ties0 = np.zeros(32); loss0 = np.zeros(32)
-    W = np.zeros((S, 32, 32)); dw = np.zeros((S, 32)); dl = np.zeros((S, 32)); cw = np.zeros((S, 32)); cl = np.zeros((S, 32))
-    pdiff = np.zeros((S, 32)); pf = np.zeros(32); pa = np.zeros(32)
-    W0 = np.zeros((32, 32)); dw0 = np.zeros(32); dl0 = np.zeros(32); cw0 = np.zeros(32); cl0 = np.zeros(32)
+    # played games: wins, ties and points by opponent (the tiebreakers need them pairwise)
+    W0 = np.zeros((32, 32)); T0 = np.zeros((32, 32)); PF0 = np.zeros((32, 32))
     for x in done.itertuples():
         h, a = IX[x.home_team], IX[x.away_team]
-        for me, op, f_, a_ in ((h, a, x.home_score, x.away_score), (a, h, x.away_score, x.home_score)):
-            pf[me] += f_; pa[me] += a_
-            if f_ > a_:
-                wins0[me] += 1; W0[me, op] += 1
-                if DIV_ID[me] == DIV_ID[op]: dw0[me] += 1
-                if CONF_ID[me] == CONF_ID[op]: cw0[me] += 1
-            elif f_ < a_:
-                loss0[me] += 1
-                if DIV_ID[me] == DIV_ID[op]: dl0[me] += 1
-                if CONF_ID[me] == CONF_ID[op]: cl0[me] += 1
-            else:
-                ties0[me] += 1
-    W[:] = W0; dw[:] = dw0; dl[:] = dl0; cw[:] = cw0; cl[:] = cl0; pdiff[:] = (pf - pa)
-    wins = np.tile(wins0, (S, 1))
+        PF0[h, a] += x.home_score; PF0[a, h] += x.away_score
+        if x.home_score > x.away_score: W0[h, a] += 1
+        elif x.home_score < x.away_score: W0[a, h] += 1
+        else: T0[h, a] += 1; T0[a, h] += 1
+    ties0 = T0.sum(1)
+    hi = left.home_team.map(IX).to_numpy(int); ai = left.away_team.map(IX).to_numpy(int)
+    GP = (W0 + W0.T + T0).sum(1) + np.bincount(np.r_[hi, ai], minlength=32)   # games each team plays this season
+    wins = np.tile(W0.sum(1), (S, 1))
 
     # per-sim rating shocks (one per team), carried through every game of that simulated season
     shock = rng.normal(0, RATING_SD, (S, 32))
     G = len(left)
     hw = np.zeros((S, G), bool); M = np.zeros((S, G)); T = np.zeros((S, G))
     for k, x in enumerate(left.itertuples()):
-        h, a = IX[x.home_team], IX[x.away_team]
+        h, a = hi[k], ai[k]
         neutral = x.location == "Neutral"
         m = (0 if neutral else hfa) + (r0[h] - r0[a]) + (shock[:, h] - shock[:, a])
         rest = np.clip(float(x.home_rest) - float(x.away_rest), -3, 3) if pd.notna(x.home_rest) and pd.notna(x.away_rest) else 0
@@ -187,18 +336,22 @@ def run(games_csv, season=2026, S=10000, seed=7, upcoming_from=None):
         homewin = mm > 0
         hw[:, k] = homewin
         wins[:, h] += homewin; wins[:, a] += ~homewin
-        W[:, h, a] += homewin; W[:, a, h] += ~homewin
-        sd_ = DIV_ID[h] == DIV_ID[a]; sc_ = CONF_ID[h] == CONF_ID[a]
-        if sd_:
-            dw[:, h] += homewin; dl[:, h] += ~homewin; dw[:, a] += ~homewin; dl[:, a] += homewin
-        if sc_:
-            cw[:, h] += homewin; cl[:, h] += ~homewin; cw[:, a] += ~homewin; cl[:, a] += homewin
-        mr = np.round(mm); pdiff[:, h] += mr; pdiff[:, a] -= mr
+    # simulated points for the tiebreak steps that use them: margin rounded (at least 1 for the winner), total split around it
+    MR = np.where(hw, np.maximum(np.round(M), 1), np.minimum(np.round(M), -1))
+    HP, AP = (T + MR) / 2, (T - MR) / 2
+
+    def season_of(s):
+        """Standings for simulated season s: played games plus this simulation's results (points built only if needed)."""
+        W = W0.copy(); w = hw[s]
+        np.add.at(W, (hi[w], ai[w]), 1); np.add.at(W, (ai[~w], hi[~w]), 1)
+        def pf():
+            P = PF0.copy(); np.add.at(P, (hi, ai), HP[s]); np.add.at(P, (ai, hi), AP[s]); return P
+        return Standings(W, T0, pf)
 
     made = np.zeros((S, 32), bool); divw = np.zeros((S, 32), bool); s1 = np.zeros((S, 32), bool)
     conf = np.zeros((S, 32), bool); sb = np.zeros((S, 32), bool)
     for s in range(S):
-        sd = seeds_for(wins[s], ties0, W[s], dw[s], dl[s], cw[s], cl[s], pdiff[s])
+        sd = seeds(season_of(s))
         for i, v in sd.items():
             made[s, i] = True; divw[s, i] = v <= 4; s1[s, i] = v == 1
         rr = r0 + shock[s]
@@ -210,7 +363,7 @@ def run(games_csv, season=2026, S=10000, seed=7, upcoming_from=None):
     for t in TEAMS:
         i = IX[t]
         w = int(round(wins[:, i].mean()))
-        out["teams"][t] = dict(proj_w=w, proj_l=GAMES_PER - w - int(ties0[i]), proj_t=int(ties0[i]), proj_mean=float(wins[:, i].mean()),
+        out["teams"][t] = dict(proj_w=w, proj_l=int(GP[i]) - w - int(ties0[i]), proj_t=int(ties0[i]), proj_mean=float(wins[:, i].mean()),
                                playoffs=float(made[:, i].mean()), division=float(divw[:, i].mean()), seed1=float(s1[:, i].mean()),
                                conf=float(conf[:, i].mean()), sb=float(sb[:, i].mean()))
     for k, x in enumerate(left.itertuples()):

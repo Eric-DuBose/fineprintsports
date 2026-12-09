@@ -2,8 +2,8 @@
 title: "NFL expected points, EPA and field goals"
 dek: "What a down-and-distance is worth in points, how much each play changed it, and how makeable each kick was."
 sport: nfl
-version: "1.0"
-updated: 2026-12-07
+version: "1.1"
+updated: 2026-12-09
 order: 30
 ---
 
@@ -29,8 +29,10 @@ $$
 $$
 
 The next score is found by walking each half backward from its end: a touchdown is 7 for the team that scored it,
-a made field goal 3, a safety 2 for the defense, and each earlier play is labeled with the next score relative to its
-own offense (positive if the same team scores next, negative if the opponent does).
+a made field goal 3, a safety 2 for the team that scored it (almost always the defense; on a punt muffed into the
+receiving team's own end zone, the punting team), and each earlier play is labeled with the next score relative to its
+own offense (positive if the same team scores next, negative if the opponent does). Plays are put in game order
+(quarter and clock) first, since the feed sometimes logs a play late.
 
 **State features:** yards to the end zone, down, yards to go and its logarithm, a goal-to-go flag, seconds left in the
 half, each team's timeouts, and a second-half flag.
@@ -50,7 +52,8 @@ $$
 7 - \mathrm{EP}_k & \text{offensive touchdown} \\
 -7 - \mathrm{EP}_k & \text{defensive touchdown} \\
 3 - \mathrm{EP}_k & \text{made field goal} \\
--2 - \mathrm{EP}_k & \text{safety} \\
+-2 - \mathrm{EP}_k & \text{safety against the offense} \\
+2 - \mathrm{EP}_k & \text{safety for the offense (punt muffed into the end zone)} \\
 0 - \mathrm{EP}_k & \text{last play of the half} \\
 \mathrm{EP}_{k'} - \mathrm{EP}_k & \text{same offense on } k' \\
 -\mathrm{EP}_{k'} - \mathrm{EP}_k & \text{possession changes}
@@ -101,6 +104,9 @@ leverage index for baseball.
 `nfl/models.py` trains all three models and writes `data/house_models.pkl`.
 
 ## Changelog
+- **1.1 (Dec 9, 2026):** a safety on a punt is credited to the team that scored it (it was always charged to the
+  offense of the play). No 2026 play is affected so far; the training labels change at the next retrain, which also
+  puts plays in game order before labeling.
 - **1.0 (Dec 2026):** first published version.
 - **1.0.1 (Dec 8, 2026):** EP now also feeds our own win-probability model and the special-teams credit; see *NFL win
   probability, swing plays and player credit*.

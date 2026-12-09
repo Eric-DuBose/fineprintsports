@@ -52,11 +52,18 @@ def run(*, GID, WIN, LOSE, HOME, AWAY, HS, AS, g, gp, PLY, potg_id, kp, dr_label
         tot = gp[gp.posteam == t].epa_h.sum()
         if abs(tot) > 60: F(f"{t} team EPA {tot:+.1f} is outside any plausible range")
 
-    # 5. win probability: in [0, 1], ends at the result, finite everywhere
+    # 5. win probability: in [0, 1], ends at the result, runs to the end of the game, finite everywhere
     w = np.array([v for _, v in wp_series], float)
     if not np.isfinite(w).all() or (w < 0).any() or (w > 1).any(): F("win probability outside 0-100%")
     want = 1.0 if HS > AS else 0.0 if HS < AS else .5
     if abs(final_home_wp - want) > 1e-6: F("win probability chart does not end at the final result")
+    # recap.py appends the final result to the chart, so the line above cannot catch a feed that stops early: the last
+    # modeled snap must come in the last two minutes of regulation, or in overtime (2026: every game within 47 seconds)
+    wm = g[g.home_wp_h.notna()]
+    lastm = wm.iloc[-1] if len(wm) else None
+    if lastm is None: F("no win-probability states for this game")
+    elif lastm.qtr <= 4 and lastm.game_seconds_remaining > 120:
+        F(f"win probability stops with {lastm.game_seconds_remaining:.0f}s left in regulation (play-by-play cut off?)")
     if len(w) < 60: F(f"only {len(w)} win-probability points (play-by-play incomplete?)")
 
     # 6. key swing plays: 3 to 5, each with a real description, none a kneel

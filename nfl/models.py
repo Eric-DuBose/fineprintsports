@@ -1,5 +1,7 @@
 """Train the house EP model, FG make model, and Leverage Index model on nflverse 2022-2025.
-Apply all three to 2026 and write data/pbp_2026_house.parquet."""
+Apply all three to 2026 and write data/pbp_2026_house.pkl and data/house_models.pkl (paths relative to this file,
+so it runs from any directory: python nfl/models.py)."""
+import pathlib, sys
 import numpy as np, pandas as pd, pickle
 from sklearn.ensemble import HistGradientBoostingClassifier, HistGradientBoostingRegressor
 from sklearn.linear_model import LogisticRegression
@@ -15,14 +17,18 @@ COLS = ["game_id","play_id","season","week","home_team","away_team","posteam","d
         "solo_tackle_1_player_name","assist_tackle_1_player_name","tackle_with_assist_1_player_name","fumble_recovery_1_team",
         "replay_or_challenge","replay_or_challenge_result","time","total_home_score","total_away_score","home_score","away_score",
         "spread_line","result","fixed_drive","fixed_drive_result","drive_start_yard_line","special_teams_play","punt_attempt",
-        "field_goal_attempt","extra_point_attempt","two_point_attempt","kickoff_attempt","return_yards","play_deleted","aborted_play"]
+        "field_goal_attempt","extra_point_attempt","two_point_attempt","kickoff_attempt","return_yards","play_deleted","aborted_play","posteam_score","posteam_score_post"]
+
+ROOT = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT))
+from refresh import chrono  # noqa: E402
 
 def load(y):
-    d = pd.read_csv(f"raw/pbp_{y}.csv.gz", low_memory=False, usecols=lambda c: c in COLS)
+    d = pd.read_csv(ROOT / f"raw/pbp_{y}.csv.gz", low_memory=False, usecols=lambda c: c in COLS)
     return d
 
 pbp = pd.concat([load(y) for y in range(2022, 2027)], ignore_index=True)
-pbp = pbp.sort_values(["game_id", "play_id"]).reset_index(drop=True)
+pbp = chrono(pbp)   # game order (quarter and clock), as refresh.py scores it; play_id order mislabels late-logged plays
 
 # ---------- next-score labels ----------
 VAL = np.array([7, 3, 2, 0, -2, -3, -7])  # classes 0..6
@@ -30,11 +36,12 @@ def label_half(g):
     lab = np.full(len(g), 3)
     nxt = None  # (team, pts)
     pos = g.posteam.values; td = g.td_team.values; fg = g.field_goal_result.values; sf = g.safety.values; dt = g.defteam.values
+    off2 = (g.posteam_score_post - g.posteam_score).values == 2   # safety scored by the offense (punt muffed into its own end zone)
     tdflag = g.touchdown.values
     for k in range(len(g) - 1, -1, -1):
         if tdflag[k] == 1 and isinstance(td[k], str): nxt = (td[k], 7)
         elif fg[k] == "made": nxt = (pos[k], 3)
-        elif sf[k] == 1 and isinstance(dt[k], str): nxt = (dt[k], 2)
+        elif sf[k] == 1 and isinstance(dt[k], str): nxt = (pos[k] if off2[k] else dt[k], 2)
         if nxt and isinstance(pos[k], str):
             team, pts = nxt
             v = pts if team == pos[k] else -pts
@@ -70,7 +77,7 @@ def epa_game(g):
         if r.touchdown == 1 and isinstance(r.td_team, str):
             end = 7 if r.td_team == r.posteam else -7
         elif r.field_goal_result == "made": end = 3
-        elif r.safety == 1: end = -2
+        elif r.safety == 1: end = 2 if r.posteam_score_post - r.posteam_score == 2 else -2
         else:
             j = idx[n + 1] if n + 1 < len(idx) else None
             if j is None or half[j] != half[k]: end = 0
@@ -108,6 +115,6 @@ pbp["li"] = np.nan
 pbp.loc[la, "li"] = li_m.predict(lfeats(pbp[la])) / base
 print("LI base |WPA|", round(base, 4))
 
-pbp[cur].to_pickle("data/pbp_2026_house.pkl")
-pickle.dump({"ep": ep_m, "fg": fg_m, "li": li_m, "li_base": base}, open("data/house_models.pkl", "wb"))
+pbp[cur].to_pickle(ROOT / "data/pbp_2026_house.pkl")
+pickle.dump({"ep": ep_m, "fg": fg_m, "li": li_m, "li_base": base}, open(ROOT / "data/house_models.pkl", "wb"))
 print("done")

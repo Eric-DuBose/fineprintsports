@@ -2,8 +2,8 @@
 title: "NFL win probability, swing plays and player credit"
 dek: "Our own win-probability model, how we pick a game's biggest swings, and how each play's value is split among players."
 sport: nfl
-version: "2.0"
-updated: 2026-12-08
+version: "2.1"
+updated: 2026-12-09
 order: 31
 ---
 
@@ -39,6 +39,9 @@ The estimator is a gradient-boosted classifier (histogram GBM, 300 trees, 15 lea
 L2 = 1) with **monotone constraints**: $W$ can never fall when $s$, $s+\mathrm{EP}$, the diff-time ratio or the spread
 rise. Training data: every snap and kickoff of 2016–2025 (435,375 states), label = the offense won (ties dropped).
 
+The spread comes from the play-by-play, or from the schedule file when a live feed lacks it. If neither has it, the
+game gets no win probability at all and its recap is held; it is never scored as a pick'em.
+
 ### Validation (out of sample)
 | Test season | Trained on | Snaps | Brier (FP-WP) | Brier (nflverse Vegas WP) | Log loss (FP-WP / nflverse) | AUC (FP-WP / nflverse) |
 |---|---|---|---|---|---|---|
@@ -71,13 +74,19 @@ We list the plays that moved FP-WP the most, in either direction, and never fewe
 | Designed run | ball carrier | full | full |
 | Failed play (EPA < 0) | interceptor, else sacker(s), else tacklers and pass defender, split evenly | −EPA | −WPA |
 | Field goal / extra point | kicker | $3(\text{made} - \hat p_{FG})$, $1(\text{made} - 0.945)$ | FG play's WPA |
-| Punt | punter: receiving team's EP at the catch (or where the ball ended up) vs. punting team's EP before | see text | split by EPA size |
-| Punt return | returner: EP after the return vs. EP at the catch | | split by EPA size |
+| Punt | punter: receiving team's EP at the catch (or where the ball ended up) vs. punting team's EP before | see text | his share of the punt's WPA, split by EPA size |
+| Punt return | returner: EP after the return vs. EP at the catch | | the rest of the punt's WPA, from the receiving team's side |
 | Kickoff return | returner: EP after the return vs. league-average kickoff (1.12) | | kickoff WPA |
 
 The incompletion counterfactual uses the house EP model: same yard line, next down (on 4th down, the opponent's
 1st-and-10 at that spot). Each special-teams role is centred on its league average per play (2026: kicker +0.02,
 kickoff returner +0.13, punter +0.15, punt returner +0.43), so an ordinary punt or return is worth zero.
+
+On a punt the play's WPA is split between punter and returner in proportion to the size of their EPA; the punter's
+share counts for the punting team and the returner's for the receiving team, so the two always add up to what the
+play did. (Before Dec 9 each share took the sign of the man's own EPA, which reversed the play's direction on 222 of
+920 punts that moved win probability in 2026.) A safety is credited to whichever team scored it: usually the
+defense, but on a punt muffed into the receiving team's own end zone, the punting team.
 
 **Garbage time.** A snap counts in full when the offense's FP-WP before it is between 5% and 95%, and at one quarter
 outside that range. This affects only the Player of the Game score.
@@ -85,18 +94,19 @@ outside that range. This affects only the Player of the Game score.
 ## 4. Player of the Game
 $$
 \text{Impact}_j = \sum_{k \in j} w_k\,\mathrm{EPA}_{jk} \;+\; \frac{\mathrm{WPA}_j}{b}, \qquad
-b = \frac{\sum_i \mathrm{EPA}_i\,\mathrm{WPA}_i}{\sum_i \mathrm{EPA}_i^2} \approx 0.019,
+b = \frac{\sum_i \mathrm{EPA}_i\,\mathrm{WPA}_i}{\sum_i \mathrm{EPA}_i^2} \approx 0.02,
 $$
 
 with $w_k \in \{1, \tfrac14\}$ the garbage-time weight and $b$ the league exchange rate between win probability and
-expected points, fit through the origin over every 2026 player-game. The Player of the Game is the highest-impact
+expected points, fit through the origin over every 2026 player-game up to and including this game (refit for each
+recap, so a recap rebuilt later gives the same pick). The Player of the Game is the highest-impact
 player **on the winning team with positive EPA and positive WPA**. The losing side's highest-impact player is named
 "best in a loss" when his impact is at least 60% of the winner's. Old rule vs. new over 192 decided 2026 games: the
 old rule picked a player from the losing team 18 times and a player with negative EPA twice; v2 changes the pick in
 42 games.
 
 The *Who won it* chart plots each player's EPA percentile against his WPA percentile, both against every 2026 game at
-his position. It replaces v1's "clutch" axis (WPA minus EPA × exchange rate), which rewarded mistakes made after the
+his position up to and including this one. It replaces v1's "clutch" axis (WPA minus EPA × exchange rate), which rewarded mistakes made after the
 game was decided.
 
 ## Limitations
@@ -111,6 +121,9 @@ game was decided.
 `nfl/credit.py` (player and special-teams credit, impact, Player of the Game), `nfl/recap.py` (swing plays).
 
 ## Changelog
+- **2.1 (Dec 9, 2026):** punt WPA now adds up to the play; safeties on punts credited to the team that scored; the
+  exchange rate $b$ and the percentiles use only games through the recapped one; a game with no pregame spread is held
+  instead of scored as a pick'em. Against a rebuild of all 192 decided 2026 recaps, three Player of the Game picks change.
 - **2.0 (Dec 8, 2026):** house win probability; swing-play rule; interception split; special teams; garbage-time
   weight; impact-based Player of the Game; clutch axis retired.
 - **1.0 (Dec 7, 2026):** nflverse win probability, full credit to QB and receiver, clutch residual.

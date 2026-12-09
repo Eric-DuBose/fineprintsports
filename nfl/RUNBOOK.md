@@ -51,6 +51,9 @@ Claude write the copy (`nfl/write_story.py`, secret `ANTHROPIC_API_KEY`; without
 checks it (`nfl/live.py`), commits it, and posts the oldest unposted one per run. A recap that fails a check gets
 status `held: <why>` in its caption file and is not posted; fix it and set status to `auto` to release it.
 Weeks before `AUTO_FROM_WEEK` in `nfl/live.py` are never auto-posted.
+A game with no pregame spread in the feed or in `games.csv` gets no win probability (it is never scored as a pick'em):
+`recap.py` stops with `HOLD: ...`, nothing is drafted, the run log shows `<game_id>: HELD, ...`, and the other games
+go ahead. The next run tries again, so the recap builds once the line is in the schedule file.
 
 ## Model validation (standing)
 
@@ -60,4 +63,5 @@ season through recap.py with `NO_RENDER=1` and the QC gate (qc.py). Gates: FP-WP
 nflverse, AUC >= 0.83, calibration within 0.08; deserve-to-win AUC >= 0.85, favored team loses <= 25%;
 at least 98% of games pass QC. It exits 1 on any failed gate. Run it weekly (Tuesday) and before merging
 a change to any NFL model file; use `--retrain` after a model change. A game that fails QC live is held
-from posting automatically (live.py, post.py).
+from posting automatically (live.py, post.py). The run leaves no tracked file changed except `nfl/VALIDATION.md`
+(it puts `nfl/data/game_table.pkl` back when it ends).

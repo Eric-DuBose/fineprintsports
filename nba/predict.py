@@ -16,7 +16,7 @@ How the number is built (all from public box scores, ESPN play-by-play and ESPN'
      then shifted so the projected margin equals the model margin.
   5. Win probability: normal curve on the margin, sd fitted from the walk-forward errors.
 """
-import argparse, csv, datetime as dt, json, math, pathlib, sys, urllib.request
+import argparse, csv, datetime as dt, json, math, pathlib, re, sys, urllib.request
 import numpy as np, pandas as pd
 
 ROOT = pathlib.Path(__file__).resolve().parent
@@ -53,7 +53,8 @@ def ratings(asof):
     P = np.eye(n + 1) * LAM; P[n, n] = 0.1
     b = np.linalg.solve(X.T @ (X * w[:, None]) + P, X.T @ (w * y))
     r = pd.Series(b[:n], index=teams); r -= r.mean()
-    return r, float(b[n]), float(x.poss.mean())
+    pace = float(x.poss.mean()) if len(x) else M.PACE_LAST_SEASON   # opening night: last season's pace
+    return r, float(b[n]), pace
 
 
 # ---------- team stat profiles (YTD and last 10) for the comparison panel ----------
@@ -67,6 +68,8 @@ STATS = [  # key, label, higher_is_better, format
 def profile(asof, n=None):
     """{team: {stat: value}} over every game before asof, or each team's last n."""
     t = M.tg(); t = t[t.date < asof].sort_values("date")
+    if t.empty:                                    # opening night: no games yet
+        return pd.DataFrame(columns=["ortg", "drtg", "efg", "tovr", "orbr", "pace", "gp", "net"], dtype=float)
     if n:
         t = t.groupby("team").tail(n)
     g = t.groupby("team")
@@ -104,6 +107,22 @@ def fetch_injuries(date):
     return out
 
 
+def athlete_id(a):
+    """ESPN athlete id from an injury-report athlete block: its id field, else the uid ("s:40~l:46~a:<id>"), else the
+    player page link (".../player/_/id/<id>/..."). "" when none is there. The Dec 2026 feed left the id field empty
+    for every player, which is why the injury adjustment never fired (review finding 3)."""
+    if a.get("id"):
+        return str(a["id"])
+    m = re.search(r"a:(\d+)", str(a.get("uid", "")))
+    if m:
+        return m.group(1)
+    for ln in a.get("links") or []:
+        m = re.search(r"/id/(\d+)", str(ln.get("href", "")))
+        if m:
+            return m.group(1)
+    return ""
+
+
 def parse_injuries(raw):
     names = {}
     for r in M.GAMES.itertuples():
@@ -115,7 +134,7 @@ def parse_injuries(raw):
             continue
         for i in blk.get("injuries", []):
             a = i.get("athlete") or {}
-            out.append({"team": team, "id": str(a.get("id", "")), "name": a.get("displayName", ""),
+            out.append({"team": team, "id": athlete_id(a), "name": a.get("displayName", ""),
                         "status": i.get("status", ""), "detail": (i.get("shortComment") or "")[:140]})
     return out
 
@@ -161,10 +180,12 @@ def predict(home, away, asof, rating=None, prof=None, b2b=(), inj=(), vals=None)
     ci_a, rows_a = injury_cost(away, inj, vals) if inj else (0, [])
     m += ci_a - ci_h
     # totals: shrink each side toward the league (team offense/defense/pace are noisy over a few weeks)
-    lg_o, lg_p = prof.ortg.mean(), prof.pace.mean()
-    poss = lg_p + SHRINK_PACE * ((prof.pace[home] - lg_p) + (prof.pace[away] - lg_p))
-    o_h = lg_o + SHRINK_EFF * ((prof.ortg[home] - lg_o) + (prof.drtg[away] - lg_o))
-    o_a = lg_o + SHRINK_EFF * ((prof.ortg[away] - lg_o) + (prof.drtg[home] - lg_o))
+    lg_o = prof.ortg.mean() if len(prof) else M.ORTG_LAST_SEASON       # opening night: last season's league averages
+    lg_p = prof.pace.mean() if len(prof) else M.PACE_LAST_SEASON
+    st = lambda col, t, lg: prof[col][t] if t in prof.index else lg    # a team with no game yet sits at the league average
+    poss = lg_p + SHRINK_PACE * ((st("pace", home, lg_p) - lg_p) + (st("pace", away, lg_p) - lg_p))
+    o_h = lg_o + SHRINK_EFF * ((st("ortg", home, lg_o) - lg_o) + (st("drtg", away, lg_o) - lg_o))
+    o_a = lg_o + SHRINK_EFF * ((st("ortg", away, lg_o) - lg_o) + (st("drtg", home, lg_o) - lg_o))
     tot = poss * (o_h + o_a) / 100
     sh, sa = (tot + m) / 2, (tot - m) / 2
     p = 0.5 * (1 + math.erf(m / (SIGMA * math.sqrt(2))))

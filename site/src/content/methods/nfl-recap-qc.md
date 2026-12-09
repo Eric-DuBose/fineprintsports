@@ -2,8 +2,8 @@
 title: "NFL recap quality control"
 dek: "The automatic checks every NFL recap must pass before it can post."
 sport: nfl
-version: "1.0"
-updated: 2026-12-08
+version: "1.1"
+updated: 2026-12-09
 order: 33
 ---
 
@@ -22,7 +22,10 @@ the post goes out.
    opposite signs with both beyond ±3, fails: that is a model or data error, not a difference of opinion. Any
    player above ±40 EPA fails.
 4. **Team EPA** within ±60 for the game.
-5. **Win probability** is finite, within 0–100%, has at least 60 points, and ends exactly at the result.
+5. **Win probability** is finite, within 0–100%, has at least 60 points, ends exactly at the result, and its last
+   modeled snap comes in the final two minutes of regulation or in overtime. The chart always closes at the final
+   score, so this last test is the one that catches a play-by-play feed that stopped early. A game with no pregame
+   spread gets no win probability at all, and its recap is not built.
 6. **Swing plays.** Three to five, no kneel-downs.
 7. **Drive strip.** Every possession has an outcome label.
 8. **Deserve to win** within 0–1 and built from at least 12 possessions.
@@ -52,6 +55,13 @@ EP model and nflverse's disagree by 6 to 7 points over a game. Those two would b
 the EP model monotone in field position is the follow-up. Re-running the Week 13
 Cowboys–Seahawks game with the v1 rules fails three checks (Player of the Game on the losing side, negative EPA, and
 Lamb's 99-yard, one-touchdown line with negative EPA), so that recap would have been held.
+
+## Changes
+- **1.1 (Dec 9, 2026):** the win-probability check now tests where the model's last snap falls (before, it compared the
+  chart's final point with the result, which the chart always matches). Season sweep after the change: 190 of 192
+  pass, the same two holds. The weekly validation also scores the saved win-probability model on this season's games
+  so far, and no longer leaves a tracked data file changed.
+- **1.0 (Dec 8, 2026):** first version.
 
 ## Reproduce
 `nfl/qc.py` (checks), `nfl/recap.py` (calls them; writes `qc` into the facts file), `nfl/run.py` and `nfl/live.py`

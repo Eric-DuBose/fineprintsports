@@ -103,15 +103,19 @@ def st_plays(g, M, ko_ep, xp_rate=.945):
     Punt returner (PR): receiving team's EP after the play vs. EP at the catch spot.
     Kickoff returner (KR): receiving team's EP after the return vs. the league-average kickoff result (ko_ep).
     Each role is later centred on its league average per play, so an average punt or return is worth 0.
-    WPA: field goal -> kicker; kickoff -> returner; punt -> split between punter and returner in proportion to the size
-    of their EPA, each with the sign of his own EPA."""
+    WPA: field goal -> kicker; kickoff -> returner; punt -> the play's WPA split between punter and returner in
+    proportion to the size of their EPA: the punter gets his share of the punting team's WPA, the returner his share
+    of the receiving team's, so the two add up to the play (fixed Dec 9 2026; each man's share used to take the sign
+    of his own EPA, which reversed the play's direction on 222 of 920 punts in 2026)."""
     rows = []
     g = g.reset_index(drop=True)
     st_set = list(g.index[g.down.notna() & g.posteam.notna() & g.play_type.isin(["pass", "run", "punt", "field_goal", "no_play", "qb_kneel", "qb_spike"])])
     def ep_after(i, team):
         r = g.loc[i]
         if r.touchdown == 1 and isinstance(r.td_team, str): return 7.0 if r.td_team == team else -7.0
-        if r.safety == 1: return -2.0 if r.posteam == team else 2.0
+        if r.safety == 1:   # usually scored by the defense; on a punt muffed into the end zone, by the punting team
+            off_scored = r.get("posteam_score_post", np.nan) - r.get("posteam_score", np.nan) == 2
+            return (2.0 if off_scored else -2.0) * (1 if r.posteam == team else -1)
         nxt = [j for j in st_set if j > i][:1]
         if not nxt or g.loc[nxt[0], "game_half"] != r.game_half: return 0.0
         q = g.loc[nxt[0]]
@@ -137,8 +141,9 @@ def st_plays(g, M, ko_ep, xp_rate=.945):
             else:
                 ret, kick = None, -after - r.ep_h
             tot = abs(kick) + abs(ret or 0) or 1.0
-            add(r, r.punter_player_id, r.posteam, "P", kick, abs(wpa) * np.sign(kick) * abs(kick) / tot)
-            if ret is not None: add(r, r.punt_returner_player_id, recv, "PR", ret, abs(wpa) * np.sign(ret) * abs(ret) / tot)
+            # the play's WPA (punting team's view) split by the size of each man's EPA: punter minus returner = the play
+            add(r, r.punter_player_id, r.posteam, "P", kick, wpa * abs(kick) / tot)
+            if ret is not None: add(r, r.punt_returner_player_id, recv, "PR", ret, -wpa * abs(ret) / tot)
     return pd.DataFrame(rows, columns=["game_id", "play_id", "pid", "team", "role", "epa", "wpa", "w"])
 
 

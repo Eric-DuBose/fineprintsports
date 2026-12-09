@@ -32,9 +32,21 @@ COL = {H: _ch, A: _ca}; COL.update(STORY.get("colors", {}))
 sg = lambda x, d=1: (f"{x:+.{d}f}" if round(x, d) != 0 else f"{0:.{d}f}").replace("-", "−")
 pct = lambda x: f"{100 * x:.0f}%"
 
+# ---------------------------------------------------------------- hold: play-by-play must add up to the official final
+# Every running score below comes from models.plays(), which rebuilds it from the scoring plays. If that rebuilt final
+# differs from the official final, the swings, runs, low point and win-chance curve can't be trusted: stop before rendering.
+_ok, _got, _want = M.pbp_final_matches(GID)
+if not _ok:
+    sys.stderr.write(f"HELD {GID}: the play-by-play adds up to {A} {_got[1]}, {H} {_got[0]} but the official final is "
+                     f"{A} {_want[1]}, {H} {_want[0]}. No recap rendered; check ESPN's play-by-play before posting.\n")
+    sys.exit(3)
+
 # ---------------------------------------------------------------- numbers
 RT = M.power(DATE)
+OPENING = not (M.GAMES.date_et < DATE).any()      # no earlier game this season: ratings are all zero, chance is 50-50
 pre_h, pre_m = M.pregame_wp(H, A, RT)
+if not math.isfinite(pre_h):
+    raise SystemExit(f"{GID}: pregame chance is not a number (ratings as of {DATE}); not rendering")
 P = M.ingame(GID, pre_m)
 P = P[P.type != "Substitution"].reset_index(drop=True)
 P["mins"] = 48 - P.t / 60
@@ -62,7 +74,7 @@ pb["xft"] = pb.fta * pb.player_id.map(ftp).fillna(lgft)
 ff = M.four_factor_points(GID, WIN)
 luck3 = {t: 3 * (tw.loc[t, "tpm"] - LG3 * tw.loc[t, "tpa"]) for t in (H, A)}
 luckft = {t: float(pb[pb.team == t].ftm.sum() - pb[pb.team == t].xft.sum()) for t in (H, A)}
-fpm_w = FPM[WIN] - FPM[LOSE]; act_w = SC[WIN] - SC[LOSE]
+act_w = SC[WIN] - SC[LOSE]
 comeback = M.comeback(GID)
 RR = M.rarity(GID)
 top = lambda q: f"Top {max(1, round(100 * q))}%"
@@ -333,10 +345,15 @@ rot_note = (f"{NICK[ext_rot[0]]}' starters played {100*ext_rot[1]:.0f}% of minut
 to_rank, to_n = season_rank("tov", LOSE, tw.loc[LOSE, "tov"])
 late_to = P[(P.period >= 4) & (P.t <= 90) & P.type.str.contains("Turnover", na=False) & (P.team == LOSE)]
 late_by = late_to.p1.value_counts()
-chips = [(pct(low_w), "WINNER'S LOW POINT", f"Down {int(abs(LOW.margin))}, {LOW.clock} left. {RR['n_low']} of {RR['n']} winners got this low"),
-         (f"{int(tw.loc[WIN,'orb'])}–{int(tw.loc[LOSE,'orb'])}", "OFFENSIVE REBOUNDS", f"{NICK[WIN]} won the glass, worth {sg(ff['orbr'])} points"),
+low_m = int(LOW.margin if WIN == H else -LOW.margin)          # winner's score margin at its low point
+low_txt = (f"Down {-low_m}" if low_m < 0 else "Tied" if low_m == 0 else f"Up {low_m}") + f", {clock(LOW)}"   # e.g. "Down 2, Q1 11:41"
+glass = WIN if ff["orbr"] >= 0 else LOSE                       # the team the offensive-rebound factor favored
+glass_txt = (f"Worth {abs(ff['orbr']):.1f} points to the {NICK[glass]}" if round(abs(ff["orbr"]), 1) >= 0.1
+             else "Even on the offensive glass")
+chips = [(pct(low_w), "WINNER'S LOW POINT", f"{low_txt}. {RR['n_low']} of {RR['n']} winners got this low"),
+         (f"{int(tw.loc[WIN,'orb'])}–{int(tw.loc[LOSE,'orb'])}", "OFFENSIVE REBOUNDS", glass_txt),
          (f"{int(tw.loc[LOSE,'tov'])}", f"{NICK[LOSE].upper()} TURNOVERS", f"Their {'most' if to_rank == 1 else str(to_rank) + ('nd' if to_rank == 2 else 'rd' if to_rank == 3 else 'th') + ' most'} in {to_n} games{f"; {len(late_to)} in the last 90 seconds" if len(late_to) else ""}"),
-         (f"{'+' if fpm_w >= 0 else '−'}{abs(fpm_w):.1f}", "FINE PRINT MARGIN", f"{NICK[fpm_lead]}, from the shots both teams took")]
+         (f"+{abs(fpm_w):.1f}", "FINE PRINT MARGIN", f"{NICK[fpm_lead]}, from the shots both teams took")]   # leader's margin, always +
 chip_html = "".join(f'<div class="chip"><div class="cv" style="color:{ACCENT if i in (0, 3) else INK}">{v}</div><div><div class="ck">{k}</div><div class="cs">{s}</div></div></div>' for i, (v, k, s) in enumerate(chips))
 
 lines_h, lines_a = g.home_lines.split("|"), g.away_lines.split("|")
@@ -415,7 +432,7 @@ svg text.num{{font:800 11px Inter;fill:{PAPER}}} svg text.lowl{{font:800 12px In
 </style></head><body>
 {masthead_html("basketball", right=None, center=when)}
 <div class="hdr"><div><div class="kick">{kicker}</div><h1>{head}</h1>
-<div class="sub"><b>Pregame win chance:</b> {odds(WIN)} · {odds(LOSE)}</div></div>
+<div class="sub"><b>Pregame win chance:</b> {odds(WIN)} · {odds(LOSE)}{" · opening night, no games yet to rate teams" if OPENING else ""}</div></div>
 <div class="hbox">{lsc}<div class="rec"><span style="color:{COL[WIN]}">{WIN}</span> {REC[WIN]} · <span style="color:{COL[LOSE]}">{LOSE}</span> {REC[LOSE]}</div></div></div>
 <div class="dbl"></div>
 <div class="deck">{deck}</div>
@@ -465,7 +482,7 @@ console.log('overlap px',ov.toFixed(1));await p.screenshot({{path:{json.dumps(st
 subprocess.run(["node", "-e", js], check=True)
 facts = {"game": GID, "date": DATE, "score": SC, "pregame_home": pre_h, "low": [low_w, clock(LOW), int(LOW.margin)],
          "swings": [(clock(r), r.text, round(r.dwp, 3)) for _, r in swings.iterrows()], "four_factors": ff,
-         "fpm": FPM, "luck3": luck3, "luckft": luckft, "win": WIN, "lose": LOSE, "nick": NICK, "gotn": GOTN,
+         "fine_print_margin": {"team": fpm_lead, "points": round(abs(float(xm)), 1)}, "luck3": luck3, "luckft": luckft, "win": WIN, "lose": LOSE, "nick": NICK, "gotn": GOTN,
          "records": {H: g.home_record, A: g.away_record}, "line_scores": {H: g.home_lines, A: g.away_lines},
          "biggest_runs": [f"{n}-0 {t} {clock(a)} to {clock(b)}" for n, t, a, b in runs],
          "cold_spells": {t: [COLD[t][0], clock(COLD[t][1][0]), clock(COLD[t][1][1])] for t in (H, A) if COLD[t][1]},

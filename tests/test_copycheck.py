@@ -51,3 +51,20 @@ def test_jargon_blocked():
     assert not left and new.startswith("NBA standings through Dec 7\n\n#FinePrintSports")
     for ok in ("Denver has won 6 straight.", "Our model gives Boston a 62% chance tonight."):
         assert not problems("Headline\n\n" + ok + "\n\n#NBA"), ok
+
+
+def test_ai_tells_blocked():
+    from story_rules import tells, dedash
+    for t in ["Denver won, not just the game but the West.", "Utah won — again.", "It's not about the score, it's about the streak.",
+              "A pivotal win for Boston.", "The Rockets aren't just good, they're surging.", "Here's the thing: Houston is hot."]:
+        assert tells(t), t
+        assert problems("Title\n\n" + t + "\n\n#NBA"), t
+    for t in ["Minnesota led 20–0 at the half.", "Houston has won six straight.", "The Spurs are 19-5."]:
+        assert not tells(t), t
+    assert dedash("Utah won — again, 20–0 – barely") == "Utah won, again, 20–0, barely"
+
+
+def test_committed_captions_free_of_tells():
+    from story_rules import tells
+    bad = [(f, t) for f, t in captions() if tells(t)]
+    assert not bad, bad[:3]

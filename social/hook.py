@@ -7,14 +7,14 @@ Output is scrubbed: no @mentions, no hashtags (those are added by the caller fro
 """
 import json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from story_rules import STORY_RULES  # noqa: E402
+from story_rules import STORY_RULES, dedash  # noqa: E402
 
 
 TOP_MODEL = "claude-opus-5-5"
 
 
 def scrub(s):
-    s = re.sub(r"(^|\s)[@#]\w+", " ", s)
+    s = dedash(re.sub(r"(^|\s)[@#]\w+", " ", s))
     return re.sub(r"\s+", " ", s).strip()
 
 

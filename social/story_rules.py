@@ -7,6 +7,23 @@ and the Copy Editor gate (social/copyedit.py), so the writers and the editor wor
 """
 import re
 
+# Humanizer rules (Eric, Dec 9 2026). Distilled from the humanizer skill so unattended runs (GitHub Actions calling the
+# API) follow them too. Full rule set and examples: docs/voice/HOUSE-STYLE.md.
+HUMAN_RULES = """
+Write like a person, not a chatbot (applies to every caption, hook, headline, newsletter line and alt text):
+- State the point. No "not X but Y" or "not just X, it's Y", and no "This isn't about X" rebuttals of things nobody said.
+- No one-line closers that repeat the point ("That's the real story.", "Let that sink in."), no staged openers
+  ("Here's the thing", "Let's dive in", "Honestly?"), no fragment rows ("No heart. No answer. No chance.").
+- No sayings that sound deep ("the real question is", "at its core", "the language of").
+- No forced lists of three. Use the number of items there really are.
+- No em dashes or en dashes in prose. Use a period, comma or colon. (A score like 20-0 is fine.)
+- Plain verbs: "is", "has", "beat", not "serves as", "boasts", "marks".
+- None of these words: pivotal, crucial, testament, showcase, delve, landscape, vibrant, robust, underscore, tapestry,
+  meticulous, enduring, additionally, "it's worth noting". No hype or sales language (stunning, thrilling, electric).
+- Don't hint at significance a stat doesn't show ("a sign of things to come", "the future looks bright").
+- Vary sentence openings and length. Don't start three sentences with the same word.
+- Keep specifics: names, numbers, the one odd detail. Never add a fact to sound livelier."""
+
 STORY_RULES = """Caption rules (The Fine Print, all sports):
 - Tell one simple story a casual fan gets in one read. Standings: who's on top, who's hot, what's at stake.
   Previews: the game to watch, why it matters, when it starts. Recaps: what happened, then the one thing in the graphic
@@ -22,8 +39,8 @@ STORY_RULES = """Caption rules (The Fine Print, all sports):
 - Don't repeat the score or the headline in the story line.
 - Early season (Oct-Dec) playoff talk is positioning: "holds a playoff spot for now", never "clinched" or "lost the spot".
 - Every number must come from the facts given. Never invent a stat, streak, record or name.
-- Never say a team deserved to win or lose. No hashtags, no @mentions, no emoji in the story line."""
-
+- Never say a team deserved to win or lose. No hashtags, no @mentions, no emoji in the story line.
+""" + HUMAN_RULES
 # Terms that never belong in a post caption. Mechanical check (social/copycheck.py): a line that uses one is dropped.
 JARGON = [
     r"\bmargin (?:figure|says|suggests|predicts|implies|number)\b", r"\bexpected[- ](?:goals?|points?)\b", r"\bxG\b",
@@ -37,3 +54,31 @@ _JARGON_RE = [re.compile(p, re.I) for p in JARGON]
 def jargon(text):
     """The jargon terms found in text (empty list = clean)."""
     return [m.group(0) for r in _JARGON_RE for m in [r.search(text or "")] if m]
+
+
+# Mechanical backstop for the humanizer rules: patterns a careful writer would almost never use on purpose.
+# Kept narrow so a good caption is never held. A line that trips one is dropped (copycheck.fix) like jargon.
+TELLS = [
+    (r"—", "em dash"),
+    (r"(?<!\d)–|–(?!\d)", "en dash outside a score"),
+    (r"\s--\s", "double-hyphen dash"),
+    (r"\bnot (?:just|only|merely|simply)\b[^.!?]{0,60}\bbut\b", "not just X but Y"),
+    (r"\b(?:aren't|isn't|wasn't|weren't|didn't|doesn't) (?:just|only|merely)\b[^.!?]{0,60}[,;] (?:they're|it's|he's|she's|they|it|he|she)\b", "isn't just X, it's Y"),
+    (r"\b(?:it|this|that)(?:'s| is| isn't| is not) not\b[^.!?]{0,60}[,;] (?:it's|it is|but)\b", "it's not X, it's Y"),
+    (r"\b(?:pivotal|crucial|testament|showcas\w+|delve\w*|tapestry|vibrant|robust|underscor\w+|meticulous\w*|"
+     r"enduring|breathtaking|must-watch)\b", "stock AI word"),
+    (r"\b(?:let's dive|here's the thing|here's what you need|let that sink in|read that again|the real question|"
+     r"at its core|it's worth noting|that's the real|the future looks bright)\b", "stock AI phrase"),
+]
+_TELL_RE = [(re.compile(p, re.I), why) for p, why in TELLS]
+
+
+def tells(text):
+    """AI-writing tells found in text (empty list = clean)."""
+    return [why for r, why in _TELL_RE if r.search(text or "")]
+
+
+def dedash(text):
+    """Swap em dashes and non-score en dashes for commas: a safe automatic repair for model output."""
+    t = re.sub(r"\s*(?:—|--)\s*", ", ", text or "")
+    return re.sub(r"\s*(?:(?<!\d)–|–(?!\d))\s*", ", ", t)

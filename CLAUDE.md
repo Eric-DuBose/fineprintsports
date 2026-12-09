@@ -1,0 +1,16 @@
+# The Fine Print: notes for any Claude working in this repo
+
+## Writing copy (captions, hooks, headlines, alt text, Substack, website, graphic text)
+Follow docs/voice/HOUSE-STYLE.md (humanizer rules): no "not X but Y", no one-line closers or staged openers, no em or en
+dashes in prose, no forced triples, no stock words (pivotal, showcase, testament...), no made-up significance. If the
+humanizer skill is available, run it on any longer copy before showing it to Eric.
+
+Standing house rules: never @-tag anyone; use each team's official slogan hashtag; one simple story per post a casual fan
+gets in one read; no jargon or model terms in captions; every number comes from the facts; Eric's voice guide
+(docs/voice/ERIC-VOICE.md) wins, and text Eric wrote or edited is not rewritten.
+
+Every post passes the Copy Editor gate (social/copyedit.py) and the mechanical checks (social/copycheck.py) before it goes out.
+Caption rules live in one place: social/story_rules.py. Change them there, not in each writer.
+
+## Design
+No bar, pie, ring or donut charts, no busy dot plots. One font per image. Stats show the number, league rank and last-10 trend.

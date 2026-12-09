@@ -12,6 +12,7 @@ Any time Eric wants to add writing, he can paste it into chat.
 Status: **training from edits.** Drafts are marked "voice guide pending" until about 10 samples are in.
 
 ## Known so far
+- (12/9) Every draft also follows docs/voice/HOUSE-STYLE.md (humanizer rules): no "not X but Y", no staged closers, no em dashes.
 - Engaging, never corny or "dorky": no newspaper puns ("stop the presses").
 - Numbers over adjectives; explain a stat in plain words the first time.
 - Confident and knowledgeable, the expert friend at the bar, not a broadcaster or a brand.

@@ -1,0 +1,20 @@
+{
+  "x": "https://x.com/i/status/2130525086905975182",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n47kqqrseh2l",
+  "updated_at": "2026-12-09T04:49:00.901039+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Story says Nashville had the most shots on goal, but the facts show 34 to 33 for Nashville, which is a one-shot edge. 'The most shots' overstates it and misses the real hook.",
+      "Second sentence is a plain stat line with no link to the first. It also repeats a point the graphic already makes. The Backlund line is correct (1 goal, 2 assists), but the story has no single hook.",
+      "A stronger, checkable hook is in the facts: Nashville led 5-4 at one point and peaked at a 65% win chance in the first period, but Calgary won anyway. Saros also gave up more goals than expected (27 saves on 33 shots).",
+      "rewrite rejected: ends mid-sentence (','): \" and two assists.  Saros stopped 27 of 33.  ','' ,\"",
+      "Original claim \"Nashville had the most shots on goal\" is true (34-33) but barely, so it makes a weak hook.",
+      "The earlier rewrite ended with stray punctuation and had a double space, so it was cut off mid-sentence.",
+      "The head is correct against the graphic and data, so there is no HOLD."
+    ],
+    "before": "Flames 6, Predators 5\n\nNashville had the most shots on goal and still lost. Calgary's Mikael Backlund had a goal and two assists.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Smashville #Flames",
+    "after": "Flames 6, Predators 5\n\nNashville led 5-3 on a 65% win chance early, then lost. Calgary's Mikael Backlund had a goal and two assists. Saros stopped 27 of 33.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Smashville #Flames",
+    "model": "claude-sonnet-5-5"
+  }
+}

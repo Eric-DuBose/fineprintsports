@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2130512500420710621",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n47hxd3g4h2e",
+  "updated_at": "2026-12-09T03:59:00.175989+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Story says New York had 14 shots on goal and Carolina had 41, but the graphic's SOG column and facts both show NYR 14 and CAR 41, so the numbers are right. The wording is the problem: \"managed 14 shots on goal all night. Carolina had 41\" is fine, but \"Open the graphic for the even-strength numbers\" is a generic call to action, not a hook, and the even-strength numbers are expected goals, which captions should not push.",
+      "The story never says what happened beyond shots. A better hook is the Kochetkov shutout, which is checkable: 14 saves on 14 shots.",
+      "Facts conflict on the loser's peak win chance (46% for New York with 12:42 left in the first) versus the graphic showing Carolina favored at puck drop (54%). That doesn't affect the story, so I left it out."
+    ],
+    "before": "Hurricanes 6, Rangers 0\n\nNew York managed 14 shots on goal all night. Carolina had 41. Open the graphic for the even-strength numbers.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #NYR #CarolinaCulture",
+    "after": "Hurricanes 6, Rangers 0\n\nCarolina outshot New York 41-14, and Kochetkov stopped all 14 shots he faced. Four different Hurricanes scored in the blowout.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #NYR #CarolinaCulture",
+    "model": "claude-sonnet-5-5"
+  }
+}

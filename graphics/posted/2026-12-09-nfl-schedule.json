@@ -1,0 +1,25 @@
+{
+  "x": "https://x.com/i/status/2130715799727841546",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4av3umohr25",
+  "updated_at": "2026-12-09T17:26:51.337903+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Headline says \"our picks and final scores\" but this is a Week 14 preview; no games have been played, so \"final scores\" is wrong. The head is outside the story, but it needs flagging for the writer.",
+      "\"Does more to shape the playoff race than any other Week 14 game\" is a claim the facts don't support. The facts only give Chiefs-Bengals a game-of-the-week score of 91, with no playoff-impact ranking, so it can't be checked.",
+      "Only 7 of the 15 games are shown (part 1 of 2), so \"five of the 15 games\" can't be seen on this graphic. The count of 5 comes from the facts, but \"close games within a field goal\" is a model-line count, which is fine to state plainly.",
+      "The story is two flat statements with no hook tied to the graphic. The Chiefs (9-3) at Bengals (8-4) matchup, with both holding playoff seeds, is checkable and gives a clear reason to open the graphic.",
+      "rewrite rejected: number 9 not in the caption, facts or alt text",
+      "rewrite rejected: number 3 not in the caption, facts or alt text",
+      "rewrite rejected: number 4 not in the caption, facts or alt text",
+      "rewrite rejected: number 23 not in the caption, facts or alt text",
+      "rewrite rejected: number 20 not in the caption, facts or alt text",
+      "The earlier rewrite used 9-3, 8-4 and the 23-20 pick, which are not in the caption, facts or alt text, so the code checks rejected it.",
+      "The original 'does more to shape the playoff race than any other game' is a sweeping claim the facts only back as 'game of the week'. It is also a loose hook for a casual fan.",
+      "The new story uses only numbers that can be checked: the five close games out of 15."
+    ],
+    "before": "NFL Week 14: our picks and final scores\n\nChiefs vs. Bengals does more to shape the playoff race than any other Week 14 game. Our model has five of the 15 games within a field goal.\n\n#FinePrintSports #NFL #ChiefsKingdom #RuleTheJungle",
+    "after": "NFL Week 14: our picks and final scores\n\nChiefs at Bengals is our game of the week, and our model picks Kansas City. Five of the 15 games are within a field goal.\n\n#FinePrintSports #NFL #ChiefsKingdom #RuleTheJungle",
+    "model": "claude-sonnet-5-5"
+  }
+}

@@ -1,6 +1,6 @@
 {
- "text": "NFL Week 14: our picks and final scores\n\nChiefs vs. Bengals is the game to watch in Week 14. Five of the 15 games on the slate look close enough to come down to a field goal.\n\n#FinePrintSports #NFL #ChiefsKingdom #RuleTheJungle",
- "alt": "The Fine Print NFL Week 14 preview: all 15 games with kickoff time (ET), records and seeds, the modeled winner and win chance, the market line, our line and our final score pick. Our record this season through Week 13: 118-74 picking winners, 100-85-7 against the spread. Game of the Week: Chiefs at Bengals, Sunday.",
+ "text": "NFL Week 14: our picks and final scores\n\nChiefs vs. Bengals does more to shape the playoff race than any other Week 14 game. Our model has five of the 15 games within a field goal.\n\n#FinePrintSports #NFL #ChiefsKingdom #RuleTheJungle",
+ "alt": "The Fine Print NFL Week 14 preview, part 1 of 2 (all 15 games across two images) with kickoff time (ET), records and seeds, the modeled winner and win chance, the market line, our line and our final score pick. Our record this season through Week 13: 118-74 picking winners, 93-83-7 against the spread. Game of the Week: Chiefs at Bengals, Sunday.",
  "facts": {
   "week": 14,
   "games": 15,
@@ -23,12 +23,14 @@
   "our_record": {
    "through_week": 13,
    "straight_up": "118-74",
-   "vs_spread_w_l_push": "100-85-7",
+   "vs_spread_w_l_push": "93-83-7",
    "week_13_straight_up": "7-7",
-   "week_13_vs_spread": "5-9-0"
+   "week_13_vs_spread": "5-8-0"
   }
  },
  "headline": "NFL Week 14: our picks and final scores",
  "plain": "Game of the Week: the Chiefs (9-3) at the Bengals (8-4), Sunday. No game this week does more to shape the playoff race.",
+ "png2": "nfl_schedule_2026-12-09_2.png",
+ "alt2": "The Fine Print NFL Week 14 preview, part 2 of 2: the rest of the week's games with our picks, lines and final score picks.",
  "png": "nfl_schedule_2026-12-09.png"
 }

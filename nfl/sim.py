@@ -182,7 +182,7 @@ def run(games_csv, season=2026, S=10000, seed=7, upcoming_from=None):
         if pd.notna(getattr(x, "temp", np.nan)) and x.roof not in ("dome", "closed"):
             t -= min(3.0, max(0.0, (40 - x.temp) * .08))
         t = float(np.clip(t, 34, 60))
-        mm = rng.normal(m, SD_MARGIN); tt = np.maximum(rng.normal(t, SD_TOTAL), 20)
+        mm = rng.normal(m, SD_MARGIN); tt = np.maximum(rng.normal(t, SD_TOTAL, S), 20)   # one total per simulation (was a single draw shared by all)
         T[:, k] = tt; M[:, k] = mm
         homewin = mm > 0
         hw[:, k] = homewin

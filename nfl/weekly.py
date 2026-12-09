@@ -381,8 +381,12 @@ SC_CSS = """
 .pill.lk{background:#1E7A4C;border-color:#1E7A4C;color:#fff}
 .pill.ls{background:#B4361B;border-color:#B4361B;color:#fff}
 .sx{display:flex;flex-direction:column;justify-content:center;gap:5px}
-.sx>div{height:25px;display:flex;align-items:center;justify-content:center;font:600 15px Inter;color:#1A1612;white-space:nowrap}
-.sx i{font:700 11px Inter;font-style:normal;margin-left:4px;color:#8A8074}
+.sx>div{height:25px;display:flex;align-items:center;justify-content:flex-end;padding-right:2px;font:600 15px Inter;color:#1A1612;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sx i{font:700 11px Inter;font-style:normal;margin-left:4px;color:#8A8074;width:17px;text-align:left;font-variant-numeric:tabular-nums}
+.g.z{background:#1A16120B}
+.g>.sx:nth-child(5),.g>.sx:nth-child(7),.g>.sx:nth-child(9),.hdr>div:nth-child(5),.hdr>div:nth-child(7),.hdr>div:nth-child(9){box-shadow:inset 1px 0 0 #1A161226}
+.grp{display:grid;grid-template-columns:286px repeat(4,132px) 1fr;padding-top:10px;font:800 12px Inter;letter-spacing:.12em;color:var(--ink)}
+.grp>div{text-align:center;border-bottom:1.5px solid var(--ink);margin:0 8px;padding-bottom:4px}.grp>div:first-child,.grp>div:last-child{border:0}
 .sx i.hi{color:#1E7A4C} .sx i.lo{color:#B4361B}
 .pk{font:600 15px Inter;color:#3B342C;text-align:center;line-height:1.3;white-space:nowrap}
 .stk{display:flex;flex-direction:column;justify-content:center;gap:5px;text-align:center}
@@ -689,7 +693,7 @@ def schedule(games_csv, date, out):
         sx = "".join(f'<div class="sx">{"".join(cell(t, k, nd) for t in teams)}</div>' for k, nd in
                      (("pass_off", 0), ("pass_def", 0), ("rush_off", 0), ("rush_def", 0), ("pts_for", 1), ("pts_against", 1), ("epa_off", 2), ("epa_def", 2)))
         rows.append(
-            f'<div class="g"><div class="time">{t12}<small>{"PM" if hh >= 12 else "AM"}</small></div>'
+            f'<div class="g{" z" if sum(r_.startswith('<div class="g') for r_ in rows) % 2 else ""}"><div class="time">{t12}<small>{"PM" if hh >= 12 else "AM"}</small></div>'
             f'<div class="tl">{tl}</div>{sx}'
             f'<div class="pk" style="color:{cols[fav]};font-weight:700">{NICK[fav]}<br>{max(p, 1 - p) * 100:.1f}%</div>'
             f'<div class="stk"><div>{mk}</div><div>{modeled}</div></div>'
@@ -722,7 +726,7 @@ def schedule(games_csv, date, out):
     body = f"""<div class="card theme-pressbox">{mast(pub)}
       <header class="top"><h1>NFL Week {wk}</h1>{callout}</header>
       {stats}
-      <div class="chart"><div class="hdr"><div>ET</div><div>MATCHUP</div><div>PASS<br>YDS</div><div>PASS<br>ALLOWED</div><div>RUSH<br>YDS</div><div>RUSH<br>ALLOWED</div><div>POINTS<br>FOR</div><div>POINTS<br>AGAINST</div><div>EPA<br>PER PLAY</div><div>EPA<br>ALLOWED</div><div>MODELED<br>WINNER</div><div>MARKET LINE<br>FINE PRINT LINE</div><div>OUR FINAL<br>SCORE PICK</div></div>
+      <div class="chart"><div class="grp"><div></div><div>PASS YARDS</div><div>RUSH YARDS</div><div>POINTS</div><div>EPA PER PLAY</div><div></div></div><div class="hdr"><div>ET</div><div>MATCHUP</div><div>FOR</div><div>ALLOWED</div><div>FOR</div><div>ALLOWED</div><div>FOR</div><div>ALLOWED</div><div>FOR</div><div>ALLOWED</div><div>MODELED<br>WINNER</div><div>MARKET LINE<br>FINE PRINT LINE</div><div>OUR FINAL<br>SCORE PICK</div></div>
       <div class="rows">{''.join(rows)}</div></div>
       <footer><div>Per-game averages this season with NFL rank (<span style="color:#1E7A4C;font-weight:700">top 8</span>, <span style="color:#B4361B;font-weight:700">bottom 8</span>). EPA per play: expected points added per pass, sack or run, the best single measure of efficiency.<br>
           Market line from the nflverse schedule file. Fine Print line is our expected margin; the score pick is the real NFL final score closest to our line and total.<br>

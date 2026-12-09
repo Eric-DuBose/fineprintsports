@@ -1,0 +1,84 @@
+{
+ "text": "Celtics 111, Hawks 97\n\nBoston scored 14 straight points from the second quarter into the third. Jayson Tatum had 33 points and 10 rebounds, plus 4 turnovers.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #DifferentHere #TrueToAtlanta",
+ "alt": "The Fine Print NBA recap: Celtics 111, Hawks 97. Win-chance chart with the biggest swings, how rare the game was this season, every shot in order by quarter, deserved-to-win from shot quality, and each team's rotation. Boston's 14-0 run ran from the second quarter into the third, and Boston went on to win 111-97. Jayson Tatum scored 33 with 10 rebounds. Atlanta's Onyeka Okongwu had 19 points and 14 rebounds.",
+ "gotn": false,
+ "facts": {
+  "game": "401937079",
+  "date": "2026-12-08",
+  "score": {
+   "ATL": 97,
+   "BOS": 111
+  },
+  "pregame_home": 0.45130790627751954,
+  "low": [
+   0.5041668052245882,
+   "Q1 11:41",
+   2
+  ],
+  "four_factors": {
+   "efg": 18.132417010010258,
+   "tovr": 2.514671343825009,
+   "orbr": -4.665370134941378,
+   "ftr": 0.12498710931000852
+  },
+  "fpm": {
+   "BOS": 106.19687774281167,
+   "ATL": 105.5805515722572
+  },
+  "luck3": {
+   "ATL": -10.794762888204808,
+   "BOS": 4.562015352842614
+  },
+  "luckft": {
+   "ATL": 2.2142113159476082,
+   "BOS": 0.24110690434570614
+  },
+  "win": "BOS",
+  "lose": "ATL",
+  "nick": {
+   "ATL": "Hawks",
+   "BOS": "Celtics"
+  },
+  "gotn": false,
+  "records": {
+   "ATL": "14-9",
+   "BOS": "16-8"
+  },
+  "line_scores": {
+   "ATL": "23|22|38|14",
+   "BOS": "32|30|27|22"
+  },
+  "biggest_runs": [
+   "14-0 BOS Q2 1:48 to Q3 11:22",
+   "11-0 BOS Q1 5:58 to Q1 2:57",
+   "10-0 ATL Q1 2:40 to Q1 0:52"
+  ],
+  "cold_spells": {
+   "ATL": [
+    9,
+    "Q4 11:36",
+    "Q4 7:56"
+   ],
+   "BOS": [
+    4,
+    "Q2 5:59",
+    "Q2 4:38"
+   ]
+  },
+  "expected_points": {
+   "ATL": 112.5,
+   "BOS": 102.6
+  },
+  "rarity_top_pct": {
+   "p_low": 83.6,
+   "p_late": 73.3,
+   "p_big": 76.0,
+   "p_swing": 69.8
+  },
+  "deck": "Boston's 14-0 run ran from the second quarter into the third, and Boston went on to win 111-97. Jayson Tatum scored 33 with 10 rebounds. Atlanta's Onyeka Okongwu had 19 points and 14 rebounds.",
+  "kicker": "Celtics' 14-0 run in Q2 and Q3 decided it"
+ },
+ "headline": "Celtics 111, Hawks 97",
+ "png": "NBA Recap BOS at ATL.png",
+ "status": "auto"
+}

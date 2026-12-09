@@ -405,6 +405,7 @@ ST2_CSS = """
 """
 
 N_SIM = 10000
+SCENARIOS_LIVE = False   # second image (playoff scenarios): held for Eric's review
 _SIM = {}
 
 
@@ -698,7 +699,8 @@ def schedule(games_csv, date, out):
     </div>"""
     shot(body, out, SC_CSS + '.card{height:1900px}', 1900)
     stakes_png = pathlib.Path(out).with_name(pathlib.Path(out).stem + "_stakes.png")
-    has_sc = stakes(wk, wkg, SG, rec, SIM_NOW, g, stakes_png, pub)
+    # Playoff scenarios image (second image) is held until Eric has reviewed the clinch/elimination logic (Dec 9 2026).
+    has_sc = SCENARIOS_LIVE and stakes(wk, wkg, SG, rec, SIM_NOW, g, stakes_png, pub)
     A, H = G["away"], G["home"]
     plain = (f"Game of the Week: the {NICK[A]} ({wl(rec[A])}) at the {NICK[H]} ({wl(rec[H])}), {gday:%A}. "
              f"No game this week does more to shape the playoff race.")

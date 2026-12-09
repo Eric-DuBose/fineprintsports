@@ -35,8 +35,7 @@ if __name__ == "__main__":
     inj = json.loads((C.NBA / "data/injuries_2026-12-08.json").read_text())
     st = {}
     for i in inj:
-        s = i["status"].lower(); share = 1.0 if "out" in s else 0.5 if ("question" in s or "doubt" in s or "day" in s) else 0.0
-        st[i["status"]] = share
+        st[i["status"]] = C.P.status_share(i["status"])
     res["injury_status_share"] = st
     # in-game start vs published pregame
     w = pd.read_json(C.TMP / "ingame_check.json") if False else None
@@ -44,7 +43,7 @@ if __name__ == "__main__":
     pb = M.PB[M.PB.FT.notna()].FT.str.split("-", expand=True).astype(int)
     res["constants"] = {"FT_PTS_in_ingame": 0.77, "league_ft_pct_this_season": round(float(pb[0].sum() / pb[1].sum()), 4),
                         "models.SIGMA": M.SIGMA, "predict.SIGMA": P.SIGMA, "season_sim.SIGMA": C.SS.SIGMA, "SIGMA_LIVE": M.SIGMA_LIVE,
-                        "B2B": P.B2B, "W_SHOT": P.W_SHOT, "HCA_PRIOR_models": M.HCA_PRIOR, "HCA_PRIOR_sim": C.SS.HCA_PRIOR,
+                        "B2B": M.B2B, "predict.B2B": P.B2B, "season_sim.B2B": C.SS.B2B, "HCA_FIXED": M.HCA_FIXED, "RESID_SD": M.RESID_SD,
                         "model.HCA": C.OLD.HCA, "model.GAME_SD": C.OLD.GAME_SD, "model.WINS_PER_POINT": C.OLD.WINS_PER_POINT}
     # date handling: UTC kickoff hours present, and whether -5h ever moves a game to the wrong ET date
     h = pd.to_datetime(M.GAMES.date)
@@ -66,7 +65,7 @@ if __name__ == "__main__":
         if round(abs(ff["orbr"]), 1) >= 0.1:
             glass_named_lower_rate.append(x.loc[named, "orbr"] <= x.loc[other, "orbr"])
             glass_named_fewer_boards.append(x.loc[named, "orb"] < x.loc[other, "orb"])
-        rt = M.power(g.date_et); pre, pm = M.pregame_wp(g.home, g.away, rt)
+        pr_ = P.pregame(g.home, g.away, g.date_et); pre, pm = pr_["p_home"], pr_["margin"]
         p = M.ingame(gid, pm); start_gap.append(abs(float(p.hwp.iloc[0] - p.dwp.iloc[0]) - pre))
         q = p[p.type != "Substitution"].reset_index(drop=True); w = q.hwp if win == g.home else 1 - q.hwp
         lo = q.loc[int(w[q.t > 0].idxmin())]; wm = lo.margin if win == g.home else -lo.margin

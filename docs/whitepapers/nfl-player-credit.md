@@ -1,6 +1,6 @@
 # NFL player credit, impact and Player of the Game
 
-Version 2.1 (review of December 9, 2026; fixes shipped the same day). Registry entry 25. Code: `nfl/credit.py`, assembled in `nfl/recap.py`
+Version 2.2 (December 9, 2026: credit now sits on the retrained EP and FP-WP). Registry entry 25. Code: `nfl/credit.py`, assembled in `nfl/recap.py`
 (lines 373 to 402 and 790 to 794). Review scripts: `nfl/review/credit_review.py`, `nfl/review/credit_extra.py`
 (both read the caches that `nfl/review/qc_sweep.py` builds).
 
@@ -172,8 +172,12 @@ and not to rank receivers by it over a season.
 
 ## Limitations
 
-* Credit is only as good as the house EP and FP-WP under it. The EP spikes in the EP paper (E1) reach credit
-  directly; both 2026 QC holds are quarterbacks on such snaps.
+* Credit is only as good as the house EP and FP-WP under it. The EP spikes in the EP paper (E1) reached credit
+  directly; both 2026 QC holds were quarterbacks on such snaps. Since the December 9 retrain (EP candidate B, FP-WP
+  refit on it, field-goal curve held flat past 79 yards) one hold remains. Rebuilt with the new models, 37 of the 192
+  decided 2026 games name a different Player of the Game than the review's sweep, which ran before the C1 to C3
+  fixes (those account for 3); the rest come from the retrain. Many picks are near ties between two or three
+  players, so small EPA and WPA changes reorder them. Recaps already posted are not rebuilt.
 * Offensive linemen, most coverage players and kick-coverage units are invisible.
 * The quarterback and receiver both receive the full pass, and defenders receive only failures. The Player of the
   Game is a choice among players scored on different footings.
@@ -202,6 +206,8 @@ python nfl/review/credit_extra.py      # /tmp/nfl-review/credit_extra.json
 
 ## Version history
 
+* 2.2 (Dec 9, 2026): EP retrained with candidate B and FP-WP refit on it (EP and FP-WP papers); Player of the Game
+  changes on rebuild counted above. No change to the credit formulas.
 * 2.1 (Dec 9, 2026): C1, C2, C3 fixed; C4 held for Eric; methods page corrected for C5.
 * 2.0 (Dec 8, 2026, PR 70): interception split, special teams, garbage-time weight, impact-based Player of the Game
   from the winning side.

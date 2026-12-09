@@ -8,8 +8,10 @@ Method (full write-up: site/src/content/methods/nfl-season-simulation.md):
      The power ratings start from half of last season's rating (PRIOR_CARRY) and this season's games pull them away
      from it (LAM_TEAM sets how hard), so Week 1 has a real opinion instead of picking every home team.
      Tuned walk-forward on 2021-25 (lowest margin error); see prior_ratings().
-  2. Each game: expected margin = home edge + rating gap (+ small rest-days adjustment); expected total from the scoring
-     ratings (+ weather when the schedule file has it). Margin ~ Normal(m, 13), total ~ Normal(t, 9.5).
+  2. Each game: expected margin = home edge + rating gap (+ small rest-days adjustment), minus QB_PTS for a team whose
+     listed starting quarterback is not its usual starter (qb_change: nflverse games.csv names the coming week's
+     starters before kickoff, so only those games can carry it); expected total from the scoring ratings (+ weather
+     when the schedule file has it). Margin ~ Normal(m, 13), total ~ Normal(t, 13.5).
   3. Each simulated season first draws one rating shock per team (sd 2 points: "we may have this team wrong"), so a
      team's good or bad luck carries across all its games. Then every remaining game is drawn.
   4. Seeds follow the NFL's tiebreaking procedure (Standings, order, seeds below; weekly.py's seed badges use the same
@@ -34,11 +36,29 @@ TEAMS = sorted(t for ts in DIVS.values() for t in ts)
 IX = {t: i for i, t in enumerate(TEAMS)}
 DIV_ID = np.array([next(i for i, ts in enumerate(DIVS.values()) if t in ts) for t in TEAMS])
 CONF_ID = DIV_ID // 4
-SD_MARGIN, SD_TOTAL, RATING_SD, HFA_PRIOR = 13.0, 9.5, 2.0, 1.5
+SD_MARGIN, SD_TOTAL, RATING_SD, HFA_PRIOR = 13.0, 13.5, 2.0, 1.5   # SD_TOTAL: how far real totals land from ours (13.7, 2016-26)
 PRIOR_CARRY = 0.5    # share of last season's power rating carried into this season
 LAM_TEAM = 8.0       # ridge weight pulling each team toward that start (was 3.0 toward zero, before the carryover)
 PRIOR_LAM = 3.0      # ridge weight used when rating last season itself
 REST_PTS = 0.35      # points per day of rest advantage (capped at 3 days)
+QB_PTS = 3.3         # points off a team whose listed starter is not its usual one (walk-forward fit 2013-2025)
+
+
+def usual_qb(done):
+    """{team: (quarterback id, starts)}: each team's most frequent starter in its finished games, in schedule order
+    (on equal starts, the one who started first)."""
+    c = {}
+    for x in done.sort_values("week", kind="stable").itertuples():
+        for t, q in ((x.home_team, getattr(x, "home_qb_id", None)), (x.away_team, getattr(x, "away_qb_id", None))):
+            if isinstance(q, str): c.setdefault(t, {}); c[t][q] = c[t].get(q, 0) + 1
+    return {t: max(v.items(), key=lambda kv: kv[1]) for t, v in c.items()}
+
+
+def qb_change(usual, team, qb):
+    """1 when the schedule file names a starter (nflverse games.csv lists the coming week's starters before kickoff)
+    who is not the team's usual starter, and the usual one has at least 3 starts; otherwise 0."""
+    u = usual.get(team)
+    return 1.0 if isinstance(qb, str) and u is not None and u[1] >= 3 and qb != u[0] else 0.0
 
 
 def ridge(X, y, lam, prior=None):
@@ -315,6 +335,7 @@ def run(games_csv, season=2026, S=10000, seed=7, upcoming_from=None):
     GP = (W0 + W0.T + T0).sum(1) + np.bincount(np.r_[hi, ai], minlength=32)   # games each team plays this season
     wins = np.tile(W0.sum(1), (S, 1))
 
+    usual = usual_qb(done)
     # per-sim rating shocks (one per team), carried through every game of that simulated season
     shock = rng.normal(0, RATING_SD, (S, 32))
     G = len(left)
@@ -325,6 +346,7 @@ def run(games_csv, season=2026, S=10000, seed=7, upcoming_from=None):
         m = (0 if neutral else hfa) + (r0[h] - r0[a]) + (shock[:, h] - shock[:, a])
         rest = np.clip(float(x.home_rest) - float(x.away_rest), -3, 3) if pd.notna(x.home_rest) and pd.notna(x.away_rest) else 0
         m = m + REST_PTS * rest
+        m = m + QB_PTS * (qb_change(usual, x.away_team, getattr(x, "away_qb_id", None)) - qb_change(usual, x.home_team, getattr(x, "home_qb_id", None)))
         t = 2 * mu + 0.75 * (off[h] + dfn[a] + off[a] + dfn[h])   # scoring ratings shrunk 25% more: the additive model overshoots
         if pd.notna(getattr(x, "wind", np.nan)) and x.roof not in ("dome", "closed"):
             t -= min(5.0, max(0.0, (x.wind - 12) * .25))

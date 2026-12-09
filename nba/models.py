@@ -1,8 +1,9 @@
 """The Fine Print's NBA house models. Built from the season tables in nba/data/ (see parse.py).
 
   team_games()        one row per team-game: possessions, Four Factors, ratings
-  power(asof)         ridge power ratings (points per 100 vs average, with home court) from games before `asof`
-  pregame_wp(h, a)    house pregame win probability from the rating gap
+  rating(asof)        THE team rating (points per 100 vs average, home court, pace) from games before `asof`. The
+                      recap, the tonight card (predict.py) and the season simulation (season_sim.py) all read it.
+  pregame_wp(h, a)    house pregame win probability and margin from the rating gap, home court and back-to-backs
   ingame(gid)         every play with house win probability (home) and WPA credited to a player
   fine_print_margin   margin with normal 3PT and FT shooting (the "deserved" margin)
   four_factor_points  the margin split into shooting / turnovers / offensive boards / free throws, in points
@@ -19,9 +20,20 @@ GAMES["date_et"] = (pd.to_datetime(GAMES.date) - pd.Timedelta(hours=5)).dt.date.
 TB = pd.read_csv(DATA / "team_box.csv", dtype={"game_id": str})
 PB = pd.read_csv(DATA / "player_box.csv", dtype={"game_id": str, "player_id": str})
 _PL = None
-SIGMA = 13.3        # pregame: sd of final margin around the rating forecast (walk-forward residuals, Dec 2026)
+# ---- the shared pregame rating (one rating for recap, card and season sim since Dec 9 2026; whitepaper nba-power-ratings.md)
+SIGMA = 11.5        # pregame win chance = Phi(margin / SIGMA). Fitted by log loss on 2017-18, 2018-19 and 2021-22,
+                    # tested on 2022-23 to 2025-26. Smaller than the 13.5-point spread of real margins around the
+                    # forecast because the ridge shrinks forecasts: real margins move about 1.18 points per forecast point.
+RESID_SD = 13.5     # spread of real margins around the forecast (season_sim uses it for the ratings' standard error)
+B2B = 2.5           # points off for a team on the second night of a back-to-back (held-out residual 2.7, se 0.5)
+HCA_FIXED = 2.5     # long-run NBA home edge, points per 100; the home edge used is half this, half this season's fit
+HALF_LIFE = 40      # days: recency weight of each game in the rating
+PRIOR_CSV = ROOT / "ref" / "prior_2025_26.csv"   # last season's adjusted net rating (Basketball-Reference NRtg/A)
+PRIOR_REG = 0.5     # regress last season halfway
+LAM_PRIOR = 6.0     # ridge weight on that prior at opening night, in games
+FADE_GP = 25        # the prior fades to nothing by this many games played (league average)
+LAM_FLOOR = 8.0     # after that: plain shrink toward an average team
 SIGMA_LIVE, TAU_EXP = 16.0, 0.45   # in-game: fit by log-loss on every 2026-27 play (Dec 2026)
-HCA_PRIOR = 2.0
 # League averages for opening night, when no game of the season has been played yet: 2025-26 mean possessions per
 # team-game and points per 100 possessions, from ESPN box scores (computed in the Dec 2026 review, nba/review/).
 PACE_LAST_SEASON, ORTG_LAST_SEASON = 102.5, 112.8
@@ -97,29 +109,76 @@ def tg():
     return TG
 
 
-# ---------------------------------------------------------------- power ratings
-def power(asof=None, lam=8.0, half_life=40):
-    """Ridge on per-100 margin: net_home = HCA + r_home - r_away. Recency-weighted (half-life in days)."""
+# ---------------------------------------------------------------- the shared team rating
+_PRIOR = None
+def prior():
+    """{ESPN code: last season's adjusted net rating x PRIOR_REG}, centered on zero."""
+    global _PRIOR
+    if _PRIOR is None:
+        import csv
+        from teams import ESPN_ABBR
+        raw = {r["team"]: float(r["nrtg_adj"]) for r in csv.DictReader(open(PRIOR_CSV))}
+        codes = sorted(set(GAMES.home) | set(GAMES.away))
+        p = pd.Series({c: PRIOR_REG * raw.get(ESPN_ABBR.get(c, c), 0.0) for c in codes})
+        _PRIOR = p - p.mean()
+    return _PRIOR
+
+
+_RATING = {}
+def rating(asof=None):
+    """(rating by ESPN code in points per 100 vs an average team, home edge per 100, league pace) from games before asof
+    (every final when asof is None).
+
+    Ridge regression of each game's real per-100 margin on home court plus home team minus away team, each game weighted
+    by 0.5 ** (age in days / HALF_LIFE). The ridge pulls each team toward last season's rating (PRIOR_REG of
+    Basketball-Reference's adjusted net rating) with the weight of LAM_PRIOR games on opening night; the prior fades
+    linearly to nothing by FADE_GP games played, after which teams are pulled toward an average team with weight
+    LAM_FLOOR. The home edge used is half this season's fitted edge and half HCA_FIXED, since a few hundred games pin
+    the edge down poorly. Opening night: the ratings are the prior and pace is last season's."""
+    key = asof or "all"
+    if key in _RATING:
+        return _RATING[key]
     x = tg()[tg().home]
-    if asof: x = x[x.date < asof]
-    teams = sorted(set(GAMES.home) | set(GAMES.away)); ix = {t: i for i, t in enumerate(teams)}
-    n = len(teams); X = np.zeros((len(x), n + 1)); y = x.net.values
-    for k, r in enumerate(x.itertuples()):
-        X[k, ix[r.team]] = 1; X[k, ix[r.opp]] = -1; X[k, n] = 1
-    end = pd.to_datetime(asof or x.date.max()); age = (end - pd.to_datetime(x.date)).dt.days.values
-    w = 0.5 ** (age / half_life)
-    P = np.eye(n + 1) * lam; P[n, n] = 0.1
-    beta = np.linalg.solve(X.T @ (X * w[:, None]) + P, X.T @ (w * y) + P[:, n] * 0)
-    r = pd.Series(beta[:n], index=teams); r -= r.mean()
-    pace = tg()[tg().date < asof].poss.mean() if asof else tg().poss.mean()
-    if not np.isfinite(pace): pace = PACE_LAST_SEASON     # opening night: no games yet, use last season's pace
-    return r, float(beta[n]), float(pace)
+    if asof:
+        x = x[x.date < asof]
+    teams = sorted(set(GAMES.home) | set(GAMES.away)); ix = {t: i for i, t in enumerate(teams)}; n = len(teams)
+    X = np.zeros((len(x), n + 1))
+    X[np.arange(len(x)), x.team.map(ix).values] = 1; X[np.arange(len(x)), x.opp.map(ix).values] = -1; X[:, n] = 1
+    end = pd.to_datetime(asof) if asof else pd.to_datetime(x.date.max()) + pd.Timedelta(days=1)
+    w = 0.5 ** ((end - pd.to_datetime(x.date)).dt.days.values / HALF_LIFE)
+    fade = max(0.0, 1 - 2 * len(x) / n / FADE_GP)               # average games played = 2 x home games / teams
+    pr = np.r_[fade * prior().reindex(teams).fillna(0.0).values, 0.0]
+    Pm = np.eye(n + 1) * (LAM_PRIOR * fade + LAM_FLOOR * (1 - fade)); Pm[n, n] = 0.1
+    b = np.linalg.solve(X.T @ (X * w[:, None]) + Pm, X.T @ (w * x.net.values) + Pm @ pr)
+    r = pd.Series(b[:n], index=teams); r -= r.mean()
+    pace = float(x.poss.mean()) if len(x) else PACE_LAST_SEASON   # opening night: last season's pace
+    _RATING[key] = (r, 0.5 * float(b[n]) + 0.5 * HCA_FIXED, pace)
+    return _RATING[key]
+
+
+def power(asof=None):
+    """Same as rating(); the name the recap and the review scripts have always used."""
+    return rating(asof)
+
+
+def back_to_back(team, date):
+    """True if `team` (ESPN code) has a final on the day before `date` (YYYY-MM-DD, Eastern)."""
+    y = (pd.Timestamp(date) - pd.Timedelta(days=1)).date().isoformat()
+    G = GAMES[GAMES.date_et == y]
+    return bool(((G.home == team) | (G.away == team)).any())
+
+
+def win_prob(margin):
+    """Pregame home win chance from the expected home margin in points."""
+    return float(0.5 * (1 + math.erf(margin / (SIGMA * math.sqrt(2)))))
 
 
 def pregame_wp(home, away, ratings=None, asof=None, b2b_home=False, b2b_away=False):
-    r, hca, pace = ratings or power(asof)
-    margin = (r[home] - r[away] + hca) * pace / 100 - 1.5 * b2b_home + 1.5 * b2b_away
-    return float(0.5 * (1 + math.erf(margin / (SIGMA * math.sqrt(2))))), margin
+    """(home win chance, expected home margin in points) before injuries: rating gap plus home edge, scaled by pace,
+    minus B2B for a team on the second night of a back-to-back."""
+    r, hca, pace = ratings or rating(asof)
+    margin = (r[home] - r[away] + hca) * pace / 100 - B2B * b2b_home + B2B * b2b_away
+    return win_prob(margin), float(margin)
 
 
 # ---------------------------------------------------------------- in-game win probability (Stern-style random walk)
@@ -382,24 +441,27 @@ def swing_profile(gid, pre_margin=0.0):
             "late": float(late.groupby(key[late.index], sort=False).dwp.sum().abs().sum()), "big": float(mom.max())}
 
 
-# Everything the swing values depend on. Change SWING_DATA_VERSION when the play-by-play cleaning changes (v2: running
-# scores rebuilt from scoring plays, Dec 9 2026); the cache rebuilds whenever this key differs from the stored one.
-SWING_DATA_VERSION = 2
+# Everything the swing values depend on. Change SWING_DATA_VERSION when the play-by-play cleaning or the pregame margin
+# changes (v2: running scores rebuilt from scoring plays; v3: shared rating with back-to-backs and the day's cached
+# injury report, every game from opening night; both Dec 9 2026). The cache rebuilds whenever this key differs.
+SWING_DATA_VERSION = 3
 def swing_key():
-    return f"sigma={SIGMA}|sigma_live={SIGMA_LIVE}|tau_exp={TAU_EXP}|poss_val={POSS_VAL}|data=v{SWING_DATA_VERSION}"
+    return (f"sigma={SIGMA}|b2b={B2B}|hca={HCA_FIXED}|sigma_live={SIGMA_LIVE}|tau_exp={TAU_EXP}|poss_val={POSS_VAL}"
+            f"|data=v{SWING_DATA_VERSION}")
 
 
 def season_swings(refresh=False):
-    """Every final's swing profile with walk-forward pregame odds; cached in raw/swings.csv with the model key."""
+    """Every final's swing profile, each from the same pregame margin its recap uses (predict.pregame); cached in
+    raw/swings.csv with the model key."""
     f = ROOT / "raw/swings.csv"
     if f.exists() and not refresh:
         d = pd.read_csv(f, dtype={"game_id": str})
         if "key" in d and (d.key == swing_key()).all() and set(d.game_id) >= set(GAMES.game_id):
             return d.drop(columns="key")
+    import predict                                   # imported here: predict imports this module
     rows = []
     for gid, g in GAMES.set_index("game_id").iterrows():
-        pre = pregame_wp(g.home, g.away, power(g.date_et))[1] if g.date_et > "2026-10-27" else 0.0
-        rows.append(swing_profile(gid, pre))
+        rows.append(swing_profile(gid, predict.pregame(g.home, g.away, g.date_et)["margin"]))
     d = pd.DataFrame(rows); f.parent.mkdir(exist_ok=True); d.assign(key=swing_key()).to_csv(f, index=False); return d
 
 
@@ -418,16 +480,16 @@ if __name__ == "__main__":
     rows = []
     for d in dates:
         if d < "2026-11-10": continue
-        rt = power(d)
+        rt = rating(d)
         for r in h[h.date == d].itertuples():
-            wp, m = pregame_wp(r.team, r.opp, rt)
+            wp, m = pregame_wp(r.team, r.opp, rt, b2b_home=back_to_back(r.team, d), b2b_away=back_to_back(r.opp, d))
             rows.append((wp, m, int(r.pts > r.pts_o), r.pts - r.pts_o))
     v = pd.DataFrame(rows, columns=["wp", "m", "win", "act"])
     print(f"walk-forward since Nov 10: {len(v)} games, picks {((v.wp > .5) == v.win).mean():.1%}, "
           f"Brier {((v.wp - v.win) ** 2).mean():.3f} (coin flip .250), margin MAE {abs(v.m - v.act).mean():.1f}, "
           f"resid sd {(v.act - v.m).std():.1f}")
     # in-game calibration
-    cal = []; r, hca, pace = power()
+    cal = []; r, hca, pace = rating()
     for gid in GAMES.game_id:
         gg = GAMES.set_index("game_id").loc[gid]
         p = ingame(gid, (r[gg.home] - r[gg.away] + hca) * pace / 100); hw = (GAMES.set_index("game_id").loc[gid, "home_score"] > GAMES.set_index("game_id").loc[gid, "away_score"])

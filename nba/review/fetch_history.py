@@ -1,6 +1,7 @@
 """Fetch and flatten prior NBA seasons for out-of-sample tests (review only; nothing here feeds a post).
 
-  python -I nba/review/fetch_history.py
+  python -I nba/review/fetch_history.py                    # everything (games and play-by-play need a parquet engine)
+  python -I nba/review/fetch_history.py --player-box-only  # player box scores only, from CSV
 
 Source: sportsdataverse-data GitHub releases (hoopR project), which republish ESPN's public box scores and
 play-by-play: https://github.com/sportsdataverse/sportsdataverse-data/releases (tags espn_nba_team_boxscores,
@@ -15,6 +16,7 @@ EXT, OUT = pathlib.Path("/tmp/nba-review/ext"), pathlib.Path("/tmp/nba-review/hi
 BASE = "https://github.com/sportsdataverse/sportsdataverse-data/releases/download"
 SEASONS = [2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026]
 PBP_SEASONS = [2026]
+PLAYER_SEASONS = [2023, 2024, 2025, 2026]   # player box scores (injury test, upgrades_check.py), from the CSV assets
 TEAMS30 = {"ATL", "BKN", "BOS", "CHA", "CHI", "CLE", "DAL", "DEN", "DET", "GS", "HOU", "IND", "LAC", "LAL", "MEM", "MIA",
            "MIL", "MIN", "NO", "NY", "OKC", "ORL", "PHI", "PHX", "POR", "SA", "SAC", "TOR", "UTAH", "WSH"}
 
@@ -65,7 +67,8 @@ def pbp(season):
 
 
 def player_box(season):
-    b = pd.read_parquet(get("espn_nba_player_boxscores", f"player_box_{season}.parquet"))
+    """Read from the release's CSV asset, so no parquet engine is needed."""
+    b = pd.read_csv(get("espn_nba_player_boxscores", f"player_box_{season}.csv"), low_memory=False)
     b = b[(b.season_type == 2) & b.team_abbreviation.isin(TEAMS30)]
     return pd.DataFrame({"game_id": b.game_id.astype(str), "team": b.team_abbreviation,
                          "player_id": b.athlete_id.map(lambda v: "" if v != v else str(int(v))),
@@ -77,9 +80,12 @@ def player_box(season):
 
 
 if __name__ == "__main__":
+    import sys
     OUT.mkdir(parents=True, exist_ok=True)
-    for s in SEASONS:
-        g = games(s); g.to_csv(OUT / f"games_{s}.csv", index=False); print(s, len(g), "games")
-    for s in PBP_SEASONS:
-        p = pbp(s); p.to_csv(OUT / f"plays_{s}.csv.gz", index=False, compression="gzip"); print(s, len(p), "plays", p.game_id.nunique(), "games")
+    if "--player-box-only" not in sys.argv:          # games and play-by-play come as parquet (needs a parquet engine)
+        for s in SEASONS:
+            g = games(s); g.to_csv(OUT / f"games_{s}.csv", index=False); print(s, len(g), "games")
+        for s in PBP_SEASONS:
+            p = pbp(s); p.to_csv(OUT / f"plays_{s}.csv.gz", index=False, compression="gzip"); print(s, len(p), "plays", p.game_id.nunique(), "games")
+    for s in PLAYER_SEASONS:
         b = player_box(s); b.to_csv(OUT / f"player_box_{s}.csv", index=False); print(s, len(b), "player rows")

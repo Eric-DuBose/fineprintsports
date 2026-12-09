@@ -1,4 +1,6 @@
-"""The three NBA rating systems head to head on 2026-27, walk-forward (ratings from games before each game's date).
+"""The three NBA rating systems as published before Dec 9 2026, head to head on 2026-27, walk-forward (ratings from
+games before each game's date). Constants pinned in common.py (OLD_*); the shared rating that replaced them on Dec 9
+is scored against them in upgrades_check.py.
 
   python nba/review/ratings_compare.py        -> /tmp/nba-review/ratings_compare.json
 
@@ -32,8 +34,8 @@ def run(start="2026-10-27"):
         before = G[G.date < d]
         if before.empty: continue
         ra = C.ridge(G, d)
-        rb = C.ridge(G, d, w_shot=C.P.W_SHOT)
-        rc = C.ridge(G, d, w_shot=C.P.W_SHOT, prior=PRIOR)
+        rb = C.ridge(G, d, w_shot=C.OLD_W_SHOT)
+        rc = C.ridge(G, d, w_shot=C.OLD_W_SHOT, prior=PRIOR)
         hc = 0.5 * rc[1] + 0.5 * C.SS.HCA_PRIOR
         # baselines from records to date
         rec, pf, pa = {}, {}, {}
@@ -45,7 +47,7 @@ def run(start="2026-10-27"):
         hadj = logit(hr)
         for x in G[G.date == d].itertuples():
             h, a = x.home, x.away
-            b2 = 1.5 * x.b2b_a - 1.5 * x.b2b_h
+            b2 = C.OLD_B2B * (float(x.b2b_a) - float(x.b2b_h))
             mA = (ra[0][h] - ra[0][a] + ra[1]) * ra[2] / 100
             mB = (rb[0][h] - rb[0][a] + rb[1]) * rb[2] / 100 + b2
             mC = (rc[0][h] - rc[0][a] + hc) * rc[2] / 100 + b2
@@ -57,9 +59,9 @@ def run(start="2026-10-27"):
             fpr = {t: C.OLD.fpr((pf[t] - pa[t]) / gp[t], gp[t]) if gp[t] else 0 for t in (h, a)}
             rows.append({"game_id": x.game_id, "date": d, "home": h, "away": a, "y": int(x.home_score > x.away_score),
                          "margin": x.home_score - x.away_score, "b2b": b2,
-                         "mA": mA, "pA": float(C.phi(mA / C.M.SIGMA)), "mB": mB, "pB": float(C.phi(mB / C.P.SIGMA)),
-                         "mC": mC, "pC": float(C.phi(mC / C.SS.SIGMA)),
-                         "mA_b2b": mA + b2, "pA_b2b": float(C.phi((mA + b2) / C.M.SIGMA)),
+                         "mA": mA, "pA": float(C.phi(mA / C.OLD_RECAP_SD)), "mB": mB, "pB": float(C.phi(mB / C.OLD_CARD_SD)),
+                         "mC": mC, "pC": float(C.phi(mC / C.OLD_CARD_SD)),
+                         "mA_b2b": mA + b2, "pA_b2b": float(C.phi((mA + b2) / C.OLD_RECAP_SD)),
                          "p_coin": .5, "p_home": hr, "p_record": float(log5(wp[h], wp[a])), "p_pyth": float(log5(py[h], py[a])),
                          "m_old": C.OLD.home_margin(fpr[h], fpr[a]), "p_old": C.OLD.home_win_prob(fpr[h], fpr[a]),
                          "m_home": float((before.home_score - before.away_score).mean())})

@@ -9,8 +9,10 @@ Model 16 in the registry. Code: `nba/models.py` (`secs_left`, `ingame`, `player_
 After every play the recap gives the home team a win chance from the score, the time left, who has the ball, pending
 free throws and the pregame rating edge, treating the rest of the game as a random walk. Each player is credited with the
 change in win chance on the plays he made. Scored once per game minute, it is clearly better than a score-and-time model
-fitted on another season (Brier 0.1476 against 0.1633 on 2025-26, 0.1597 against 0.1720 this season) and close to
-calibrated in the tails; most of the edge comes from the pregame term. The review found two problems that mattered more
+fitted on another season (Brier 0.1458 against 0.1633 on 2025-26, 0.1552 against 0.1720 this season) and close to
+calibrated in the tails; most of the edge comes from the pregame term. Since December 9 that term is the shared pregame
+margin of models 13 and 14 (scaled by 16/11.5), which improved Brier from 0.1476 to 0.1458 on 2025-26 and from 0.1597 to
+0.1552 this season. The review found two problems that mattered more
 than the model's form, and both were fixed on December 9. The play-by-play scores were wrong on some rows (13 of 342
 finals disagreed with the box score, and 54 games had a score that went backwards), which created false swings; the
 running score is now rebuilt from the scoring plays, which matches the final in 341 of 342 games, and the recap is held
@@ -34,9 +36,10 @@ a "HELD" message, when that rebuilt final differs from the official final.
 Let $t$ be seconds left (regulation: $(4 - \text{period}) \cdot 720$ plus the clock; overtime: the clock only),
 $\tau = \max(t, 1)/2880$, $M$ the home margin, $c \in \{+1, 0, -1\}$ possession (home ball, loose or dead, away ball),
 $F$ the expected points of free throws still to come in a trip (0.77 per attempt, signed for the shooting team), and
-$\mu_0$ the pregame expected home margin from model 13. Then
+$\mu_0$ the pregame expected home margin the recap prints, from `predict.pregame` (model 13's shared rating with
+back-to-backs, minus model 14's injury costs when the day's report was cached). Then
 
-$$\mu = M + F + c \cdot 0.55\sqrt{\min(t/24, 1)} + \mu_0 \frac{16}{13.3} \tau, \qquad
+$$\mu = M + F + c \cdot 0.55\sqrt{\min(t/24, 1)} + \mu_0 \frac{16}{11.5} \tau, \qquad
 W = \Phi\!\left(\frac{\mu}{16\,\tau^{0.45}}\right),$$
 
 and at $t = 0$, $W$ is 1, 0 or 0.5 (tied, overtime to come). Possession is read from play types: a made field goal or a
@@ -44,8 +47,8 @@ turnover gives the ball to the other team, a rebound to the rebounder's team, a 
 last shot (the shooting team on a flagrant), a jump ball or the end of a period makes it neutral. A foul that leads into a
 free-throw trip adds $F$ before the shots and hands the ball to the defense.
 
-The factor 16/13.3 (since December 9) makes the curve at the tip equal $\Phi(\mu_0/13.3)$, the pregame chance the recap
-header prints. WPA: with $W_0 = \Phi(\mu_0/13.3)$ and $W_i$ after play $i$, the change $\Delta_i = W_i - W_{i-1}$ is credited to the
+The factor 16/11.5 (`SIGMA_LIVE / SIGMA` in `models.ingame`) makes the curve at the tip equal $\Phi(\mu_0/11.5)$, the
+pregame chance the recap header prints. WPA: with $W_0 = \Phi(\mu_0/11.5)$ and $W_i$ after play $i$, the change $\Delta_i = W_i - W_{i-1}$ is credited to the
 play's first player, signed for his team. A player's WPA is the sum over his plays.
 
 ### Why these choices
@@ -61,7 +64,9 @@ Scoring over the remaining time is normal with a spread that depends only on tim
 over the game; possession is worth the same at any score; the play-by-play order and scores are right.
 
 ## Validation
-Method: each game's pregame margin comes from model 13 fitted only on games before that date. States are sampled once per
+Method: each game's pregame margin is the shared margin built only from games before that date: production
+`predict.pregame` this season, and the parametric copy of the shared rating for 2025-26 (prior: half of 2024-25's final
+rating; back-to-backs from the schedule; no injuries). States are sampled once per
 game minute (the last play at or before each minute mark, overtime minutes included), so long games do not count more.
 The baseline is a logistic model on $M/\sqrt{t/60 + 1}$ and $M$, fitted on the other season. Bootstrap intervals below
 resample states, which are correlated within a game, so they are too narrow; the differences are many times their
@@ -69,47 +74,57 @@ width.
 
 | Season | Games | States | House Brier | Log loss | House without pregame term | Score-and-time baseline |
 |---|---|---|---|---|---|---|
-| 2025-26 | 1,230 | 59,349 | 0.1476 | 0.4408 | 0.1631 | 0.1633 (log loss 0.4791) |
-| 2026-27 to Dec 8 | 342 | 16,491 | 0.1597 | 0.4702 | 0.1711 | 0.1720 (log loss 0.5002) |
+| 2025-26 | 1,230 | 59,349 | 0.1458 | 0.4371 | 0.1631 | 0.1633 (log loss 0.4791) |
+| 2026-27 to Dec 8 | 342 | 16,491 | 0.1552 | 0.4577 | 0.1711 | 0.1720 (log loss 0.5002) |
 
-Before the December 9 fixes the house column read 0.1489 (log loss 0.4439) and 0.1607 (0.4726). The 2025-26 history
-file keeps the feed's scores, so its change is the pregame scaling alone; this season's change also includes the
-rebuilt scores.
+History of the house column (`ingame_prescale.py`):
+
+| Version | 2025-26 Brier | This season Brier |
+|---|---|---|
+| Before Dec 9 (old recap margin, unscaled) | 0.1489 | 0.1605 |
+| Dec 9 fixes (old recap margin, scaled 16/13.3, rebuilt scores) | 0.1476 | 0.1597 |
+| Dec 9 upgrade (shared margin, scaled 16/11.5), production | 0.1458 | 0.1552 |
+
+The upgrade's difference is -0.0018 on 2025-26 and -0.0046 this season (state-level bootstrap intervals -0.0021 to
+-0.0016 and -0.0053 to -0.0039, too narrow because states within a game are correlated, but far from zero). The 2025-26
+history file keeps the feed's scores.
 
 By stage of the game, Brier (`ingame_tables.py`):
 
 | Stage | 2025-26 house | 2025-26 baseline | 2026-27 house | 2026-27 baseline |
 |---|---|---|---|---|
-| 1st quarter | 0.2009 | 0.2328 | 0.2208 | 0.2412 |
-| 2nd quarter | 0.1742 | 0.1935 | 0.1932 | 0.2082 |
-| 3rd quarter | 0.1378 | 0.1464 | 0.1496 | 0.1584 |
-| 4th, first 7 minutes | 0.0969 | 0.1007 | 0.0951 | 0.1009 |
-| 4th, minutes 43 to 47 | 0.0598 | 0.0618 | 0.0551 | 0.0586 |
+| 1st quarter | 0.1979 | 0.2328 | 0.2122 | 0.2412 |
+| 2nd quarter | 0.1716 | 0.1935 | 0.1873 | 0.2082 |
+| 3rd quarter | 0.1366 | 0.1464 | 0.1466 | 0.1584 |
+| 4th, first 7 minutes | 0.0963 | 0.1007 | 0.0940 | 0.1009 |
+| 4th, minutes 43 to 47 | 0.0595 | 0.0618 | 0.0545 | 0.0586 |
 | Last minute | 0.0136 | 0.0156 | 0.0116 | 0.0153 |
-| Overtime | 0.1454 | 0.1535 | 0.1923 | 0.2056 |
+| Overtime | 0.1443 | 0.1535 | 0.1832 | 0.2056 |
 
 Calibration, all states:
 
 | Bin | 2025-26 states | Predicted | Home won | 2026-27 states | Predicted | Home won |
 |---|---|---|---|---|---|---|
-| 0.0-0.1 | 7,959 | 0.027 | 0.034 | 2,017 | 0.029 | 0.037 |
-| 0.1-0.2 | 3,851 | 0.151 | 0.190 | 1,128 | 0.151 | 0.175 |
-| 0.2-0.3 | 4,268 | 0.251 | 0.284 | 1,307 | 0.251 | 0.258 |
-| 0.3-0.4 | 4,859 | 0.351 | 0.372 | 1,460 | 0.350 | 0.347 |
-| 0.4-0.5 | 5,299 | 0.450 | 0.483 | 1,667 | 0.452 | 0.430 |
-| 0.5-0.6 | 5,514 | 0.550 | 0.569 | 1,706 | 0.550 | 0.495 |
-| 0.6-0.7 | 5,431 | 0.650 | 0.649 | 1,537 | 0.649 | 0.567 |
-| 0.7-0.8 | 5,446 | 0.750 | 0.755 | 1,516 | 0.749 | 0.699 |
-| 0.8-0.9 | 5,617 | 0.850 | 0.851 | 1,371 | 0.849 | 0.822 |
-| 0.9-1.0 | 11,105 | 0.973 | 0.972 | 2,782 | 0.972 | 0.971 |
+| 0.0-0.1 | 8,073 | 0.027 | 0.034 | 2,117 | 0.029 | 0.032 |
+| 0.1-0.2 | 3,861 | 0.151 | 0.187 | 1,289 | 0.151 | 0.157 |
+| 0.2-0.3 | 4,201 | 0.251 | 0.265 | 1,253 | 0.251 | 0.261 |
+| 0.3-0.4 | 4,458 | 0.351 | 0.377 | 1,254 | 0.351 | 0.358 |
+| 0.4-0.5 | 4,877 | 0.451 | 0.464 | 1,402 | 0.450 | 0.406 |
+| 0.5-0.6 | 5,266 | 0.551 | 0.561 | 1,562 | 0.550 | 0.492 |
+| 0.6-0.7 | 5,235 | 0.650 | 0.636 | 1,463 | 0.650 | 0.558 |
+| 0.7-0.8 | 5,366 | 0.750 | 0.739 | 1,471 | 0.749 | 0.659 |
+| 0.8-0.9 | 5,876 | 0.851 | 0.838 | 1,584 | 0.850 | 0.802 |
+| 0.9-1.0 | 12,136 | 0.971 | 0.964 | 3,096 | 0.971 | 0.967 |
 
-The middle bins lean toward the home team in 2025-26 (home teams won 55.5%) and away from it this season (51.2%). The
-largest gaps by state: in 2025-26, home teams given 10% to 30% with 5 to 12 minutes left won 27.4% (predicted 19.2%,
-1,029 states).
+ECE 0.014 (2025-26) and 0.033 (this season). This season the bins from 40% to 90% run 4 to 9 points high: home teams
+have won 51.2% of games against 55.4% in 2025-26, and the pregame term carries the usual home edge into the first half.
+The largest gaps by state: this season, home teams given 50% to 70% in the first quarter won 52.3% (predicted 60.0%,
+1,217 states); in 2025-26, home teams given 10% to 30% with 5 to 12 minutes left won 27.0% (predicted 19.4%, 1,007
+states).
 
 Refitting the spread, the time exponent and the possession value on one season and testing on the other does not help:
-0.1604 with the 2025-26 fit on this season and 0.1491 with this season's fit on 2025-26, both a little worse than the
-fixed house model (the refit search keeps the old, unscaled pregame term).
+0.1563 with the 2025-26 fit on this season and 0.1481 with this season's fit on 2025-26, both a little worse than the
+house model (the refit search uses the shared margin without the 16/11.5 scaling).
 
 ## Sanity checks
 - The changes add up: for every game, the sum of $\Delta_i$ equals the final value minus $W_0$ to machine precision.
@@ -144,17 +159,17 @@ fixed house model (the refit search keeps the old, unscaled pregame term).
   the public Methods page, are in-sample. Cosmetic. Open: the Methods page now says so plainly and also gives the
   out-of-sample Brier scores above.
 - The public Methods page gave the possession value as 1.1 points; the code uses 0.55. Fixed Dec 9 on the page, which
-  also now shows the free-throw term and the 16/13.3 scaling.
+  also now shows the free-throw term and the scaling (16/11.5 since the Dec 9 upgrade).
 
 ## Limitations
 No timeouts, fouls to give, bonus situations or lineup strength; possession is inferred from play types and can be wrong
 after unusual sequences; the actor-only WPA rule leaves assists, steals, blocks and defense uncredited. The pregame term
-inherits model 13's shrinkage, which the scaling above partly undoes.
+inherits model 13's shrinkage, which the scaling above partly undoes, and this season's small home edge.
 
 ## Improvements tested and proposed
 1. Rebuild scores from scoring plays in `models.plays()` and hold a recap whose rebuilt final does not match. Done Dec 9.
 2. Scale the pregame edge so the curve starts at the pregame chance. Done Dec 9, -0.0013 Brier on 2025-26.
-3. When the shared rating (model 13 paper) ships, use its margin and scale by 16/11.5 the same way.
+3. Use the shared pregame margin and scale by 16/11.5. Done Dec 9 (table above).
 4. Not tested: a possession-level model with a time-varying spread fitted directly on the 2025-26 states, and splitting
    WPA on steals, blocks and assisted shots.
 
@@ -171,3 +186,6 @@ python nba/review/ordering_fix_test.py
 - 1.0 (Dec 2026): first version, written in the December 9 model review.
 - 1.1 (Dec 9, 2026): scores rebuilt from scoring plays and the pregame scaling are in production; validation tables,
   calibration and sanity checks rerun on the fixed code.
+- 2.0 (Dec 9, 2026): the pregame term now uses the shared pregame margin (models 13 and 14) scaled by 16/11.5, so the
+  curve starts at the shared chance; the in-game model itself is unchanged. Validation, stage and calibration tables
+  rerun on production.

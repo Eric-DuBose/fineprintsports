@@ -2,33 +2,33 @@
 
 All numbers are out of sample: each season is scored by models fit without it.
 
-## Live win probability v1
+## Live win probability v2
 
-Skater edge counts a pulled goalie's extra attacker as even strength; each pulled goalie has its own term.
+Skater edge counts a pulled goalie's extra attacker as even strength; each pulled goalie has its own term. The pregame chance (pregame.py, walk-forward, from games before each one) sets the chance at puck drop and fades as the game goes on. Games scored: those with a pregame chance (6,895 of 7,055; the first weeks of 2021-22 have too few earlier games).
 
 | Season tested | Game states | Log loss | Brier | Calibration slope | Baseline log loss (home rate only) |
 |---|---|---|---|---|---|
-| 2021-22 | 78,633 | 0.4873 | 0.1656 | 1.07 | 0.6904 |
-| 2022-23 | 78,574 | 0.4950 | 0.1687 | 1.01 | 0.6925 |
-| 2023-24 | 78,577 | 0.4864 | 0.1655 | 1.01 | 0.6898 |
-| 2024-25 | 78,638 | 0.4929 | 0.1680 | 1.00 | 0.6875 |
-| 2025-26 | 78,582 | 0.5038 | 0.1720 | 1.00 | 0.6927 |
-| 2026-27 | 29,586 | 0.4981 | 0.1688 | 0.95 | 0.6931 |
+| 2021-22 | 69,041 | 0.4737 | 0.1598 | 1.07 | 0.6909 |
+| 2022-23 | 78,574 | 0.4825 | 0.1630 | 0.96 | 0.6925 |
+| 2023-24 | 78,577 | 0.4735 | 0.1600 | 1.03 | 0.6898 |
+| 2024-25 | 78,638 | 0.4847 | 0.1643 | 1.00 | 0.6875 |
+| 2025-26 | 78,582 | 0.4971 | 0.1691 | 1.01 | 0.6927 |
+| 2026-27 | 29,586 | 0.4829 | 0.1623 | 0.95 | 0.6931 |
 
 Calibration, all seasons pooled:
 
 | Predicted | States | Mean predicted | Home won |
 |---|---|---|---|
-| (0.0, 0.1] | 41,446 | 0.033 | 0.027 |
-| (0.1, 0.2] | 25,361 | 0.152 | 0.156 |
-| (0.2, 0.3] | 22,879 | 0.252 | 0.258 |
-| (0.3, 0.4] | 43,015 | 0.343 | 0.348 |
-| (0.4, 0.5] | 965 | 0.481 | 0.462 |
-| (0.5, 0.6] | 140,220 | 0.533 | 0.528 |
-| (0.6, 0.7] | 6,408 | 0.693 | 0.699 |
-| (0.7, 0.8] | 54,183 | 0.733 | 0.731 |
-| (0.8, 0.9] | 31,542 | 0.855 | 0.862 |
-| (0.9, 1.0] | 56,571 | 0.967 | 0.970 |
+| (0.0, 0.1] | 42,199 | 0.033 | 0.027 |
+| (0.1, 0.2] | 26,399 | 0.151 | 0.157 |
+| (0.2, 0.3] | 30,358 | 0.251 | 0.266 |
+| (0.3, 0.4] | 32,755 | 0.350 | 0.347 |
+| (0.4, 0.5] | 46,440 | 0.456 | 0.462 |
+| (0.5, 0.6] | 62,127 | 0.548 | 0.538 |
+| (0.6, 0.7] | 42,141 | 0.647 | 0.652 |
+| (0.7, 0.8] | 37,928 | 0.750 | 0.753 |
+| (0.8, 0.9] | 34,383 | 0.850 | 0.848 |
+| (0.9, 1.0] | 58,268 | 0.967 | 0.968 |
 
 ## Deserve to win
 

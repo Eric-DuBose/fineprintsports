@@ -31,10 +31,13 @@ COLS = sorted(set(models_cols.COLS) | set(EXTRA))
 
 def load(y, cols=None):
     f = TMP / f"pbp_{y}.pkl"
-    if not f.exists():
+    d = None
+    if f.exists():
+        try: d = pd.read_pickle(f)
+        except ModuleNotFoundError: d = None   # a cache written where pyarrow was installed; rebuilt below without it
+    if d is None:
         d = pd.read_csv(RAW / f"pbp_{y}.csv.gz", low_memory=False, usecols=lambda c: c in COLS)
         d.to_pickle(f)
-    d = pd.read_pickle(f)
     return d if cols is None else d[list(dict.fromkeys(c for c in cols if c in d.columns))]
 
 

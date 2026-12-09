@@ -6,22 +6,20 @@
   from season_sim import run;  R = run("2026-12-09", base={"SAS": (19, 5), ...})
 
 Method
-  1. Team strength: a recency-weighted ridge rating on per-100-possession margin (70% real margin / 30% shot-quality
-     margin, opponent-adjusted, 40-day half-life), the same target as nba/predict.py, but shrunk toward a preseason
-     prior instead of toward zero early on: half of each team's 2025-26 adjusted net rating (Basketball-Reference
-     NRtg/A, nba/ref/prior_2025_26.csv; regressing last season halfway is the usual preseason prior in public models).
-     The prior is worth 6 games on opening night and fades to nothing by 25 games played, after which ratings shrink
-     toward an average team like predict.py's. Walk-forward on 290 games (Oct 27 to Dec 8), next-day Brier score:
-       no prior .2211 | fixed prior .2154 | fading prior .2153
-     By period the fixed prior helped early (.2134 -> .1949) but hurt after Thanksgiving (.2323 -> .2367), when rosters
-     had moved on from last season; the fading prior keeps the early gain and gives back almost nothing late (.2332).
-  2. Each remaining game: expected home margin = (rating gap + home court) x league pace / 100, minus 1.5 points for a
-     team on the second night of a back-to-back (read off the schedule). Home court is this season's fitted edge,
-     blended 50/50 with the long-run NBA edge (2.5 points per 100) because a few hundred games pin it down poorly.
-  3. Game result: margin ~ Normal(expected, 13.5), the spread of real margins around the house forecast.
-  4. Uncertainty in the ratings themselves: each simulated season first draws one shock per team, carried through all
-     its games. Its size is the rating's own standard error (13.5 / sqrt(games + ridge prior)) plus 1.5 points per 100
+  1. Team strength: the shared rating in models.py (models.rating), the same one the recap and the tonight card use. A
+     recency-weighted ridge rating on the real per-100-possession margin (opponent-adjusted, 40-day half-life), shrunk
+     toward half of each team's 2025-26 adjusted net rating (Basketball-Reference NRtg/A, nba/ref/prior_2025_26.csv)
+     early on. The prior is worth 6 games on opening night and fades to nothing by 25 games played, after which
+     ratings shrink toward an average team. Home court is half this season's fitted edge and half the long-run 2.5
+     points per 100.
+  2. Each remaining game: expected home margin = (rating gap + home court) x league pace / 100, minus 2.5 points for a
+     team on the second night of a back-to-back (read off the schedule). This is models.pregame_wp's margin.
+  3. Uncertainty in the ratings themselves: each simulated season first draws one shock per team, carried through all
+     its games. Its size is the rating's own standard error (13.5 / sqrt(games + 8), per 100) plus 1.5 points per 100
      of in-season drift (injuries, trades, rotations). This is what keeps a 19-5 team's range honest.
+  4. Game result: margin = expected + both teams' shocks + game noise. The game noise sd is sqrt(11.5^2 - shock
+     variance), so that, averaged over the shocks, every game's home win chance is Phi(margin / 11.5): the same number
+     the card prints. (Until Dec 9 2026 the noise was 13.5 on top of the shocks, which pulled every game toward 50-50.)
   5. A team that is short of 82 listed games (NBA Cup knockout nights show TBD until the bracket is set) is given the
      missing games against an average opponent on a neutral floor.
 Projected record = mean simulated wins, rounded, and 82 minus that. The 10th-90th percentile range is kept too.
@@ -31,22 +29,20 @@ import numpy as np, pandas as pd
 
 ROOT = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
-import predict as P  # noqa: E402
 import models as M  # noqa: E402
 from teams import abbr  # noqa: E402
 
 SEASON_GAMES = 82
 S_DEFAULT = 10_000
-SIGMA = P.SIGMA            # 13.5 points
-B2B = P.B2B                # 1.5 points
-HCA_PRIOR = 2.5            # points per 100, long-run NBA home edge
+SIGMA = M.SIGMA            # 11.5 points: each game's chance is Phi(margin / SIGMA), as on the card
+RESID_SD = M.RESID_SD      # 13.5 points: spread of real margins around the forecast, for the ratings' standard error
+B2B = M.B2B                # 2.5 points
+HCA_PRIOR = M.HCA_FIXED    # points per 100, long-run NBA home edge (half of the home edge used)
 DRIFT = 1.5                # points per 100 of in-season change in true strength
+MIN_NOISE = 6.0            # floor on the game noise sd (never binds with these settings)
 SCHED = ROOT / "data" / "schedule.csv"
-PRIOR_CSV = ROOT / "ref" / "prior_2025_26.csv"
-PRIOR_REG = 0.5
-LAM = 6.0                  # ridge weight on the prior at opening night, in games
-FADE_GP = 25               # the prior fades to nothing by this many games played (league average)
-LAM_FLOOR = 8.0            # after that: plain shrink toward an average team, as nba/predict.py does
+PRIOR_CSV, PRIOR_REG = M.PRIOR_CSV, M.PRIOR_REG
+LAM, FADE_GP, LAM_FLOOR = M.LAM_PRIOR, M.FADE_GP, M.LAM_FLOOR
 
 
 def load_schedule(asof, path=SCHED):
@@ -95,34 +91,19 @@ def back_to_backs(games, played_dates):
 
 
 def ratings(asof):
-    """(rating by house abbr in points per 100, fitted home edge per 100, league pace)."""
-    prior = {r["team"]: float(r["nrtg_adj"]) for r in csv.DictReader(open(PRIOR_CSV))}
-    t = M.tg(); x = t[t.home & (t.date < asof)].copy()
-    xm = P._xm()
-    x["xm"] = x.game_id.astype(str).map(xm)
-    x["xnet"] = (x.xm / x.poss * 100).fillna(x.net)
-    y = ((1 - P.W_SHOT) * x.net + P.W_SHOT * x.xnet).values
-    teams = sorted(set(M.GAMES.home) | set(M.GAMES.away)); ix = {k: i for i, k in enumerate(teams)}; n = len(teams)
-    X = np.zeros((len(x), n + 1))
-    for k, r in enumerate(x.itertuples()):
-        X[k, ix[r.team]] = 1; X[k, ix[r.opp]] = -1; X[k, n] = 1
-    w = 0.5 ** ((pd.to_datetime(asof) - pd.to_datetime(x.date)).dt.days.values / P.HALF_LIFE)
-    fade = max(0.0, 1 - 2 * len(x) / n / FADE_GP)               # average games played = 2 x home games / teams
-    pr = np.r_[[fade * PRIOR_REG * prior.get(abbr(k), 0.0) for k in teams], 0.0]; pr[:n] -= pr[:n].mean()
-    Pm = np.eye(n + 1) * (LAM * fade + LAM_FLOOR * (1 - fade)); Pm[n, n] = 0.1
-    b = np.linalg.solve(X.T @ (X * w[:, None]) + Pm, X.T @ (w * y) + Pm @ pr)
-    r = pd.Series(b[:n], index=[abbr(k) for k in teams]); r -= r.mean()
-    return r, float(b[n]), float(x.poss.mean()) if len(x) else M.PACE_LAST_SEASON   # opening night: last season's pace
+    """(rating by house abbr in points per 100, home edge used per 100, league pace): models.rating, relabeled."""
+    r, hca, pace = M.rating(asof)
+    return pd.Series(r.values, index=[abbr(k) for k in r.index]), hca, pace
 
 
 def strength(asof):
     """Ratings (points per 100, house abbr), home edge, pace, rating standard error by team."""
     r, hca, pace = ratings(asof)
     tg = M.tg(); tg = tg[tg.date < asof]
-    w = 0.5 ** ((pd.to_datetime(asof) - pd.to_datetime(tg.date)).dt.days / P.HALF_LIFE)
+    w = 0.5 ** ((pd.to_datetime(asof) - pd.to_datetime(tg.date)).dt.days / M.HALF_LIFE)
     n_eff = w.groupby(tg.team.map(abbr)).sum()
-    se = {t: math.sqrt((SIGMA * 100 / pace) ** 2 / (n_eff.get(t, 0) + LAM_FLOOR) + DRIFT ** 2) for t in r.index}
-    return r, 0.5 * hca + 0.5 * HCA_PRIOR, pace, se
+    se = {t: math.sqrt((RESID_SD * 100 / pace) ** 2 / (n_eff.get(t, 0) + LAM_FLOOR) + DRIFT ** 2) for t in r.index}
+    return r, hca, pace, se
 
 
 def run(asof, base, S=S_DEFAULT, seed=7, games=None, rating=None, fill=True):
@@ -148,11 +129,12 @@ def run(asof, base, S=S_DEFAULT, seed=7, games=None, rating=None, fill=True):
     for d, h, a in games:
         i, j = ix[h], ix[a]
         m = (rat[i] - rat[j] + hca) * pace / 100 + (B2B if (d, a) in b2b else 0) - (B2B if (d, h) in b2b else 0)
-        mm = (m + (shock[:, i] - shock[:, j]) * pace / 100) + rng.normal(0, SIGMA, S)
+        noise = math.sqrt(max(SIGMA ** 2 - (sd[i] ** 2 + sd[j] ** 2) * (pace / 100) ** 2, MIN_NOISE ** 2))
+        mm = (m + (shock[:, i] - shock[:, j]) * pace / 100) + rng.normal(0, noise, S)
         hw = mm > 0
         wins[:, i] += hw; wins[:, j] += ~hw
         count[i] += 1; count[j] += 1
-        p_game.append((d, h, a, 0.5 * (1 + math.erf(m / (SIGMA * math.sqrt(2))))))
+        p_game.append((d, h, a, M.win_prob(m)))
     over = [t for k, t in enumerate(teams) if count[k] > left[k]]
     if over:
         raise ValueError(f"schedule lists more games than {', '.join(over)} have left; standings and schedule are out of step")
@@ -169,6 +151,7 @@ def run(asof, base, S=S_DEFAULT, seed=7, games=None, rating=None, fill=True):
                   "p10": int(np.percentile(w, 10)), "p90": int(np.percentile(w, 90)),
                   "listed": int(count[k]), "left": int(left[k]), "rating": float(rat[k])}
     out["_meta"] = {"S": S, "asof": asof, "hca": hca, "pace": pace, "games": len(games)}
+    out["_games"] = p_game                                       # (date, home, away, home win chance) per listed game
     return out
 
 
@@ -233,6 +216,6 @@ if __name__ == "__main__":
     else:
         base = {r["team"]: (int(r["w"]), int(r["l"])) for r in csv.DictReader(open(a.csv))}
         R = run(a.asof, base)
-        for t, v in sorted(((t, v) for t, v in R.items() if t != "_meta"), key=lambda kv: -kv[1]["mean_w"]):
+        for t, v in sorted(((t, v) for t, v in R.items() if not t.startswith("_")), key=lambda kv: -kv[1]["mean_w"]):
             print(f"{t:4} {v['proj_w']}-{v['proj_l']}  ({v['p10']}-{v['p90']} wins)  listed {v['listed']}/{v['left']}")
         print(R["_meta"])

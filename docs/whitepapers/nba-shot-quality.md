@@ -18,7 +18,8 @@ different quantity under the same name.
 - Recap "Deserved to win?" block: verdict ("On the shots they took, Hawks by 10"), xFG%, FG%, shots and free-throw
   plus/minus, xPTS, the shot-making swing strip and its "flipped X% of results" note, and the Fine Print Margin chip.
 - Tonight card "Shot quality" row (YTD, rank, last 10) through `xmargin.csv`.
-- The 30% shot-quality share of the rating target in `predict.py` and `season_sim.py`.
+- Until Dec 9, 2026: the 30% shot-quality share of the rating target in `predict.py` and `season_sim.py`. Since the
+  shared rating (model 13 version 2.0) the rating uses the real margin only, and xFG feeds no pregame number.
 
 ## Data
 ESPN play-by-play: shot type and text ("Jayson Tatum makes 25-foot three point step back"), points attempted, made or
@@ -110,10 +111,11 @@ games a half: 0.507 and 0.511).
   every shot. They differ by 7.8 points per game on average, up to 27.6. Fixed Dec 9: the facts file now carries
   `fine_print_margin: {team, points}`, the same team and number the chip shows (Celtics-Hawks: ATL, 9.9), and `fpm` is
   gone. The 3-point and free-throw luck fields (`luck3`, `luckft`) stay, under their own names.
-- Shot-quality share in the rating target not supported (findings 10). Held for Eric (method change).
+- Shot-quality share in the rating target not supported (findings 10). Fixed Dec 9 with the shared rating: the share is
+  now 0 and `W_SHOT` is gone.
 - `nba/tonight.py` dropped any game whose pricing raised, without a message. Cosmetic. Fixed Dec 9: each skip is now
   printed with the game id, teams, date and error. No game was skipped this season. `prepare()` also refreshes the cache
-  before fitting the card's rating, so last night's games enter it with their shot-quality margin.
+  before the stat tables are built (since Dec 9 the cache no longer enters the rating).
 
 ## Limitations
 No defender, shot-clock or shooter information, so a team that creates open looks and a team that takes contested shots
@@ -137,3 +139,5 @@ python nba/review/audit_checks.py
 ## Version history
 - 1.0 (Dec 2026): first version, written in the December 9 model review.
 - 1.1 (Dec 9, 2026): chip sign, facts field and silent skips fixed; the model and its validation are unchanged.
+- 1.2 (Dec 9, 2026): xFG no longer enters any rating (shared rating, real margin only). The shooter adjustment tested in
+  the review was not adopted, so xFG stays a pure shot-quality measure. The model and its validation are unchanged.

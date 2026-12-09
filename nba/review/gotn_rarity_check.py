@@ -50,11 +50,8 @@ def swings_all(games_tab, pre):
 if __name__ == "__main__":
     res = {}
     g = C.current_games()
-    pre = {}
-    for d in sorted(g.date.unique()):
-        if d > "2026-10-27":
-            r, hca, pace = M.power(d)
-            for x in g[g.date == d].itertuples(): pre[x.game_id] = (r[x.home] - r[x.away] + hca) * pace / 100
+    # every game's pregame margin as production uses it (predict.pregame, the same call as models.season_swings)
+    pre = {x.game_id: float(P.pregame(x.home, x.away, x.date)["margin"]) for x in g.itertuples()}
     SW = swings_all(M.GAMES, pre); SW.to_csv(C.TMP / "swings_2027.csv", index=False)
     # --- GOTN walk-forward
     G = g.merge(SW, on="game_id")
@@ -96,11 +93,16 @@ if __name__ == "__main__":
     pl = pd.read_csv(C.HIST / "plays_2026.csv.gz", dtype={"game_id": str, "p1": str, "p2": str}, low_memory=False)
     for c in ("p1", "p2"): pl[c] = pl[c].fillna("")
     h = C.hist_games(2026); tab = h[h.game_id.isin(set(pl.game_id))][["game_id", "home", "away", "home_score", "away_score"]]
+    # 2025-26: the parametric copy of the shared rating (prior = half of 2024-25's final rating), back-to-backs 2.5
+    from hist_ratings import season_end_rating
+    pr25 = {k: 0.5 * v for k, v in season_end_rating(2025).items()}
+    h["b2b_h"], h["b2b_a"] = C.b2b_flags(h)
     pre26 = {}
     for d in sorted(h.date.unique()):
-        r, hca, pace = C.ridge(h, d)
-        if len(h[h.date < d]):
-            for x in h[h.date == d].itertuples(): pre26[x.game_id] = (r[x.home] - r[x.away] + hca) * pace / 100
+        r, hca, pace = C.ridge(h, d, prior=pr25, lam0=C.SS.LAM, fade_gp=C.SS.FADE_GP, lam_floor=C.SS.LAM_FLOOR)
+        hca = 0.5 * hca + 0.5 * M.HCA_FIXED; pace = pace if len(h[h.date < d]) else M.PACE_LAST_SEASON
+        for x in h[h.date == d].itertuples():
+            pre26[x.game_id] = (r[x.home] - r[x.away] + hca) * pace / 100 + M.B2B * (float(x.b2b_a) - float(x.b2b_h))
     old = (M._PL, M.GAMES)
     try:
         M._PL, M.GAMES = pl, tab

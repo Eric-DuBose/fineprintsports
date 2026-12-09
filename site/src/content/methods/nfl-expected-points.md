@@ -2,7 +2,7 @@
 title: "NFL expected points, EPA and field goals"
 dek: "What a down-and-distance is worth in points, how much each play changed it, and how makeable each kick was."
 sport: nfl
-version: "1.1"
+version: "1.2"
 updated: 2026-12-09
 order: 30
 ---
@@ -38,7 +38,9 @@ own offense (positive if the same team scores next, negative if the opponent doe
 half, each team's timeouts, and a second-half flag.
 
 **Model:** a gradient-boosted multiclass classifier (scikit-learn `HistGradientBoostingClassifier`; learning rate 0.05,
-400 trees, 31 leaves, at least 200 plays per leaf) minimizing multinomial log loss. Training data: every scrimmage,
+200 trees, 31 leaves, at least 1,000 plays per leaf, an L2 penalty of 10 on leaf values, no early stopping) minimizing
+multinomial log loss. The large leaves and the penalty keep rare outcomes such as a safety from getting large
+probabilities in small corners of the field. Training data: every scrimmage,
 punt and field-goal snap of the 2022 through 2025 regular and postseasons from nflverse. Yurko, Ventura and Horowitz
 (2019) use the same seven-outcome structure with a multinomial logistic regression; boosting lets the effect of
 field position bend with down and clock without hand-made interactions.
@@ -64,7 +66,9 @@ Kickoffs after scores are not modeled as separate states; the 7 for a touchdown 
 extra point assumed.
 
 **Check against the public standard.** On every 2026 pass and run, our EPA correlates with nflverse's published EPA
-at $r \approx 0.95$, with a similar league mean. The difference is mostly our simpler treatment of kickoffs and
+at $r \approx 0.97$, with a similar league mean. Scored on seasons it never saw (each refit on the four seasons
+before), our model predicts the next score with lower log loss than nflverse's in four of the six seasons 2020 to
+2025 and in 2026; nflverse's is slightly closer in squared error. The difference is mostly our simpler treatment of kickoffs and
 two-point tries.
 
 ## Success, explosive plays and units
@@ -76,11 +80,13 @@ over expected (below) with average drive start.
 For kick distance $x$ in yards,
 
 $$
-\Pr(\text{make} \mid x) = \sigma(\alpha + \beta_1 x + \beta_2 x^2), \qquad \sigma(u) = \frac{1}{1 + e^{-u}},
+\Pr(\text{make} \mid x) = \sigma(\alpha + \beta_1 \tilde x + \beta_2 \tilde x^2), \qquad \tilde x = \min\Big(x,\ -\frac{\beta_1}{2\beta_2}\Big), \qquad \sigma(u) = \frac{1}{1 + e^{-u}},
 $$
 
 fit by logistic regression on every 2022-2025 attempt. Current estimates: $\alpha = 8.69$, $\beta_1 = -0.224$,
-$\beta_2 = 0.00142$, giving 96% at 30 yards, 87% at 41, 74% at 50, 67% at 54 and 59% at 60. Field-goal points over
+$\beta_2 = 0.00142$, giving 96% at 30 yards, 87% at 41, 74% at 50, 67% at 54 and 59% at 60. The curve bottoms out at
+79 yards and is held flat from there, so a longer kick is never rated easier than a shorter one. No kick on record is
+that long. Field-goal points over
 expected for a kicker is $\sum 3\,(\text{made} - \Pr(\text{make}))$.
 
 ## Leverage index
@@ -98,12 +104,19 @@ leverage index for baseball.
 ## Limitations
 - No team strength, weather or roster in EP: it is the value of the situation for an average team.
 - Penalties are credited to the play on which they occur.
-- The field-goal model ignores weather, altitude and the kicker.
+- The field-goal model ignores weather, altitude and the kicker, and it rates kicks of 60 yards and more as easier
+  than they have been: a curve that falls faster at long range fit those kicks better but predicted the much more
+  common 40 to 60 yard kicks worse on seasons it had not seen, so we kept the curve.
 
 ## Reproduce
 `nfl/models.py` trains all three models and writes `data/house_models.pkl`.
 
 ## Changelog
+- **1.2 (Dec 9, 2026):** the expected-points model is refit with larger leaves and a penalty (200 trees, at least
+  1,000 plays per leaf, L2 penalty 10). On every season from 2020 to 2026, refit on the four seasons before, it
+  predicts the next score better than the earlier setting, and it no longer gives a defensive safety a large chance
+  far from the end zone. Every EPA number on recaps built from today on uses it. The field-goal curve is held flat
+  past 79 yards.
 - **1.1 (Dec 9, 2026):** a safety on a punt is credited to the team that scored it (it was always charged to the
   offense of the play). No 2026 play is affected so far; the training labels change at the next retrain, which also
   puts plays in game order before labeling.

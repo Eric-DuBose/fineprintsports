@@ -13,19 +13,39 @@ Error corrections went into the code on December 9; method changes wait for Eric
 
 1. Glass chip: fixed. Names the team the rebounding factor favored ("Worth 4.7 points to the Hawks"); false lines 183 of 342 to 0.
 2. Fine Print Margin chip sign: fixed. Prints the leader's margin with a plus sign; Celtics-Hawks "-9.9" now "+9.9 / Hawks"; 132 to 0.
-3. Injuries: partly fixed. Card mentions injuries only when a player was priced (Dec 8 footer sentence removed, chances unchanged); `parse_injuries` reads id, uid or player link. Name matching and suspensions held for Eric.
+3. Injuries: fixed. Card mentions injuries only when a player was priced; `parse_injuries` reads id, uid or player link; name matching and suspensions shipped with the upgrades (below).
 4. Play-by-play scores: fixed. Rebuilt in `models.plays()`; finals off 13 to 1, backwards games 54 to 0; 401910021 held (recap exits with code 3, `live.py` records it as held).
-5. One shared rating: held for Eric.
-6. Probit sd 11.3 to 11.5: held for Eric.
+5. One shared rating: shipped with the upgrades (below).
+6. Probit sd 11.3 to 11.5: shipped (11.5, part of the shared rating).
 7. Chart start: fixed. Gap to the header chance 2.06 mean (4.46 max) to 0; in-game Brier 0.1489 to 0.1476 (2025-26), 0.1607 to 0.1597 (this season, with item 4).
-8. Back-to-back 2.5: held for Eric.
+8. Back-to-back 2.5: shipped (part of the shared rating).
 9. Card back-to-backs: fixed. Read from the previous day's finals in `games.csv`; 92 of 92 found (from 2 of 48 game days covered).
-10. `W_SHOT` 0: held for Eric.
+10. `W_SHOT` 0: shipped (the shared rating uses the real margin; `W_SHOT` removed).
 11. Facts file: fixed. `fpm` replaced by `fine_print_margin: {team, points}`, the chip's number.
 12. Rarity cache: fixed. Rebuilds when `SIGMA`, `SIGMA_LIVE`, `TAU_EXP`, `POSS_VAL` or the play-by-play cleaning version change.
 13. Methods pages: fixed. Possession value 0.55; recap chance (power, sd 13.3) and card chance (`predict.py`, sd 13.5) described separately.
 14. Smaller items: low-point chip now gives the quarter ("Down 2, Q1 11:41") and says "Up" or "Tied" when the winner led (3 games said "Down"); `win_probs` removed; card refreshes `xmargin.csv` before fitting; skipped games are logged. In-sample calibration on the Methods page is now labeled; `WINS_PER_POINT` and `HCA_PRIOR` unchanged.
 15. Opening night: fixed for NaN and KeyError (last season's pace 102.5 and offense 112.8, teams without games at the league average, "opening night" note on the recap). Home-court ridge prior held for Eric.
+
+## Upgrades applied (Dec 9, approved by Eric)
+Eric approved the tested upgrades on the condition that each beat today's model on games it never saw. Rule used: on the
+held-out seasons (2022-23 to 2025-26, walk-forward, 4,923 games) the new version is no worse and the 95% paired
+bootstrap interval of the difference excludes a loss; this season (290 games from Oct 27) is reported alongside. Script:
+`nba/review/upgrades_check.py` (also checks that production gives one number per game and day).
+
+| Upgrade | Held-out result | This season | Decision |
+|---|---|---|---|
+| 1. One shared rating (`models.rating`: fading prior, real margin, home edge half fixed at 2.5 per 100, back-to-back 2.5, sd 11.5 refitted on 2017-18, 2018-19, 2021-22) for recap, card and sim | Brier 0.2136 vs recap 0.2174 (-0.0038, -0.0052 to -0.0024) and card 0.2166 (-0.0030, -0.0041 to -0.0019); log loss -0.0090 and -0.0073, intervals below zero; better in all four seasons | 0.2190 vs 0.2203 and 0.2211, intervals include zero; from Nov 10 behind (0.2288 vs 0.2242) | shipped |
+| 1b. Season sim on the shared rating, game noise matched so each game's chance is Phi(margin / 11.5) | rest-of-season wins MAE 4.979 vs 5.115 (-0.136, -0.225 to -0.048); 10-90 coverage 85.6% (79.0% before) | wins MAE 1.37 vs 1.34 | shipped with 1 |
+| 2. Injuries matched by team and name, suspensions out, INJ_K 0.22 (box-score absences as the report) | Brier 0.2136 to 0.2105 (-0.0031, -0.0050 to -0.0011); log loss -0.0073 (-0.0116 to -0.0027); fitted K 0.211 (se 0.017) | +0.0010 (-0.0058 to 0.0075) | shipped |
+| 3. Season sim without recency decay | MAE 4.923 vs 4.979 (-0.058, -0.130 to +0.015); per game Brier +0.0004 (-0.0006 to +0.0013) | | dropped: interval does not exclude a loss, and it would split the sim from the shared rating |
+
+Knock-on effects, all measured: in-game Brier (model 16, curve now starts at the shared chance via 16/11.5) 0.1476 to
+0.1458 on 2025-26 and 0.1597 to 0.1552 this season; rarity cache key and data version bumped (v3), every game now uses
+the recap's own pregame margin; the Dec 8 card would have read Spurs 63.8% and Celtics 57.2% (published 57.0% and
+53.3%), and its Game of the Night would have been Celtics-Hawks rather than Spurs-Grizzlies. Not done: the xFG shooter
+adjustment (keeps xFG a pure shot-quality measure). Open: the sim's 10-90 range is now a little wide (drift 0 gives
+81.7% on the day 42 and 70 cuts); the docs registry `docs/whitepapers/README.md` was outside this change's file scope.
 
 Not changed and flagged: three story decks quote low points from the old curve (Raptors-Hornets 41%, now 43%; Timberwolves 12%, now 13%; Nets 37%, now 36%). In 32 games the glass chip's named team has the better rate but fewer raw boards than the count beside it.
 

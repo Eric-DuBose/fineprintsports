@@ -1,4 +1,6 @@
 """Train the house EP model, FG make model, and Leverage Index model on nflverse 2022-2025.
+EP is a regularized 7-class next-score classifier; the FG make chance is a quadratic logit in distance held flat past
+its lowest point (house_models.pkl keys: ep, fg, fg_cap, li, li_base).
 Apply all three to 2026 and write data/pbp_2026_house.pkl and data/house_models.pkl (paths relative to this file,
 so it runs from any directory: python nfl/models.py)."""
 import pathlib, sys
@@ -59,8 +61,11 @@ def feats(d):
     return X
 
 train = pbp[STATE & (pbp.season < 2026)]
-ep_m = HistGradientBoostingClassifier(max_iter=400, learning_rate=0.05, max_leaf_nodes=31, min_samples_leaf=200,
-                                      categorical_features=None, random_state=0)
+# Regularized next-score classifier (candidate B, Dec 9 2026): fewer, larger leaves and an L2 penalty. Against the
+# earlier setting (400 trees, leaves of 200, no penalty) it lowers held-out log loss and removes the spikes that gave
+# a defensive safety a large chance far from the end zone (nfl/review/upgrades.py ep, docs/whitepapers/nfl-expected-points.md).
+ep_m = HistGradientBoostingClassifier(max_iter=200, learning_rate=0.05, max_leaf_nodes=31, min_samples_leaf=1000,
+                                      l2_regularization=10.0, early_stopping=False, categorical_features=None, random_state=0)
 ep_m.fit(feats(train), train.ns)
 print("EP train rows", len(train))
 
@@ -97,10 +102,18 @@ print("corr house vs nflverse EP:", round(np.corrcoef(pbp.loc[m2,"ep_h"], pbp.lo
 # ---------- FG make model ----------
 fg = pbp[(pbp.field_goal_attempt == 1) & pbp.kick_distance.notna() & (pbp.season < 2026)]
 fg_m = LogisticRegression().fit(np.c_[fg.kick_distance, fg.kick_distance**2], (fg.field_goal_result == "made").astype(int))
+# The quadratic logit bottoms out and turns up past its lowest point (about 79 yards). Distances past that point are
+# scored at it, so the make chance never rises with distance; every attempt on record is shorter, so none changes.
+b1, b2 = fg_m.coef_[0]
+fg_cap = float(-b1 / (2 * b2)) if b2 > 0 else float("inf")
+def xmake(d):
+    d = np.minimum(np.asarray(d, float), fg_cap)
+    return fg_m.predict_proba(np.c_[d, d ** 2])[:, 1]
 pbp["fg_xmake"] = np.nan
 fa = pbp.field_goal_attempt == 1
-pbp.loc[fa, "fg_xmake"] = fg_m.predict_proba(np.c_[pbp.loc[fa,"kick_distance"].fillna(40), pbp.loc[fa,"kick_distance"].fillna(40)**2])[:,1]
-for dist in (30, 41, 54): print("xFG", dist, round(float(fg_m.predict_proba([[dist, dist**2]])[0,1]),3))
+pbp.loc[fa, "fg_xmake"] = xmake(pbp.loc[fa, "kick_distance"].fillna(40))
+for dist in (30, 41, 54, 65): print("xFG", dist, round(float(xmake([dist])[0]), 3))
+print("FG curve held flat past", round(fg_cap, 1), "yards")
 
 # ---------- Leverage Index: expected |WPA| from pre-snap state ----------
 def lfeats(d):
@@ -116,5 +129,5 @@ pbp.loc[la, "li"] = li_m.predict(lfeats(pbp[la])) / base
 print("LI base |WPA|", round(base, 4))
 
 pbp[cur].to_pickle(ROOT / "data/pbp_2026_house.pkl")
-pickle.dump({"ep": ep_m, "fg": fg_m, "li": li_m, "li_base": base}, open(ROOT / "data/house_models.pkl", "wb"))
+pickle.dump({"ep": ep_m, "fg": fg_m, "fg_cap": fg_cap, "li": li_m, "li_base": base}, open(ROOT / "data/house_models.pkl", "wb"))
 print("done")

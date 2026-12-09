@@ -96,7 +96,8 @@ Fallback pregame chance, walk-forward on this season from October 27, 290 games 
 | Better record log5 with home edge | 0.2282 | 0.6611 | 63.4% | |
 | Home team at the league rate | 0.2511 | 0.6953 | 48.6% | 15.21 |
 | Coin flip | 0.2500 | 0.6931 | | |
-| Shared ridge rating, recap version (model 13) | 0.2203 | 0.6315 | 64.8% | 14.20 |
+| Ridge rating, recap version before Dec 9 (model 13) | 0.2203 | 0.6315 | 64.8% | 14.20 |
+| Shared rating since Dec 9 (model 13 version 2.0) | 0.2190 | 0.6289 | 63.8% | 14.04 |
 
 From November 10 (188 games) the fallback's Brier is 0.2277 against 0.2276 for Pythagorean log5. Its best-fitting sd
 is 13.5 (it uses 12.5).
@@ -132,3 +133,5 @@ Results land in `/tmp/nba-review/model_check.json`, `ratings_compare.json` and `
 
 ## Version history
 - 1.0 (Dec 2026): first version, written in the December 9 model review.
+- 1.1 (Dec 9, 2026): fallback comparison table adds the shared rating that replaced the recap and card ratings; this
+  model is unchanged.

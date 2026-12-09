@@ -19,9 +19,12 @@ if __name__ == "__main__":
     res = {}
     inj = json.loads((C.NBA / "data/injuries_2026-12-08.json").read_text())
     vals = P.player_values()
+    keys = {(t, P.name_key(n)) for n, t in zip(vals.name, vals.team)}
     res["report_2026_12_08"] = {"players": len(inj), "with_id": sum(1 for i in inj if i["id"]),
                                 "matched_by_id": sum(1 for i in inj if i["id"] in vals.index),
-                                "matched_by_name": sum(1 for i in inj if i["name"] in set(vals.name))}
+                                "matched_by_name": sum(1 for i in inj if i["name"] in set(vals.name)),
+                                "matched_by_production_now (team and name)": sum(1 for i in inj if (i["team"], P.name_key(i["name"])) in keys),
+                                "suspensions": sum(1 for i in inj if "suspen" in i["status"].lower())}
     byname = vals.reset_index().drop_duplicates("name").set_index("name")
     fixed = [dict(i, id=str(byname.loc[i["name"], "player_id"])) if i["name"] in byname.index else i for i in inj]
     out = {}

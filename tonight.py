@@ -54,7 +54,7 @@ except Exception as e:
     raise SystemExit(f"Tonight card: team stats unavailable ({type(e).__name__}: {e}). Rebuild nhl/game/data/xg_model.pkl "
                      "with python nhl/game/xg.py, then rerun.")
 MODEL, MODEL_ERROR = {}, None
-try:   # our own pregame model: 5v5 xG share (season + last 10) -> win chance; replaces outside odds
+try:   # our own pregame model (nhl/game/pregame.py v2): 5v5 xG share shrunk toward last season's -> win chance; replaces outside odds
     _R = pregame.ratings(_T); _LR, _N = pregame.fit(_T)
     _M = {}
     for g in GAMES + ([HERO] if HERO else []):
@@ -370,7 +370,7 @@ def render(out):
     {tbody()}
     <footer>
       <div><b>Standings impact</b> comes from every regulation and OT result of tonight's games run through the standings (NHL tiebreaks).
-        <b>▲▼</b> last 10 better or worse than year to date. <b>Win chance</b> is our model: 5v5 FP-xG share (60% season, 40% last 10) plus home ice.</div>
+        <b>▲▼</b> last 10 better or worse than year to date. <b>Win chance</b> is our model: 5v5 FP-xG share this season, leaning on last season's early on, plus home ice.</div>
       <div style="text-align:right;white-space:nowrap"><b>TV</b> US national<br>Standings: NHL via Hockey-Reference</div>
     </footer></div></body></html>"""
     h = out.with_suffix(".html"); h.write_text(page)

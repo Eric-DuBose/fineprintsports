@@ -6,9 +6,9 @@ Written by `python nfl/validate.py`. Model numbers are out of sample: each seaso
 
 | Season tested | Trained on | Snaps | House Brier | nflverse Brier | House AUC | Worst calibration gap | Gate |
 |---|---|---|---|---|---|---|---|
-| 2025 | [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024] | 43,514 | 0.1598 | 0.1581 | 0.849 | 0.059 | pass |
-| 2026 | [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025] | 30,005 | 0.1579 | 0.1552 | 0.851 | 0.058 | pass |
-| 2026 to date, saved model (192 games) | 2016-2025 | 30,005 | 0.1579 | 0.1552 | 0.851 | 0.058 | pass |
+| 2025 | [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024] | 43,514 | 0.1597 | 0.1581 | 0.849 | 0.055 | pass |
+| 2026 | [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025] | 30,005 | 0.1579 | 0.1552 | 0.851 | 0.056 | pass |
+| 2026 to date, saved model (192 games) | 2016-2025 | 30,005 | 0.1579 | 0.1552 | 0.851 | 0.056 | pass |
 
 Kickoff expected points (state before every kickoff): 1.117.
 
@@ -21,14 +21,13 @@ Kickoff expected points (state before every kickoff): 1.117.
 
 ## Season QC sweep
 
-2026 season, 192 decided games: **190 pass, 2 held** (99.0%; gate 98%). A held game is never posted.
+2026 season, 192 decided games: **191 pass, 1 held** (99.5%; gate 98%). A held game is never posted.
 
 | Game | Why it was held |
 |---|---|
-| 2026_09_LA_WAS | Jayden Daniels: house EPA -11.6 vs. nflverse -5.5 on the same plays (passer) |
-| 2026_12_CHI_DET | Caleb Williams: house EPA +12.3 vs. nflverse +4.8 on the same plays (passer) |
+| 2026_12_CHI_DET | Caleb Williams: house EPA +11.3 vs. nflverse +4.8 on the same plays (passer) |
 
-Passing games with a warning (review, not a hold): 9.
+Passing games with a warning (review, not a hold): 8.
 
 ## Result
 

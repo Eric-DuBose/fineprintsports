@@ -2,7 +2,7 @@
 title: "NFL win probability, swing plays and player credit"
 dek: "Our own win-probability model, how we pick a game's biggest swings, and how each play's value is split among players."
 sport: nfl
-version: "2.1"
+version: "2.2"
 updated: 2026-12-09
 order: 31
 ---
@@ -45,11 +45,11 @@ game gets no win probability at all and its recap is held; it is never scored as
 ### Validation (out of sample)
 | Test season | Trained on | Snaps | Brier (FP-WP) | Brier (nflverse Vegas WP) | Log loss (FP-WP / nflverse) | AUC (FP-WP / nflverse) |
 |---|---|---|---|---|---|---|
-| 2025 | 2016–24 | 43,514 | 0.1598 | 0.1581 | 0.478 / 0.473 | 0.849 / 0.850 |
+| 2025 | 2016–24 | 43,514 | 0.1597 | 0.1581 | 0.478 / 0.473 | 0.849 / 0.850 |
 | 2026 to Week 13 | 2016–25 | 30,005 | 0.1579 | 0.1552 | 0.476 / 0.469 | 0.851 / 0.856 |
 
 FP-WP is within 0.003 Brier of the public benchmark. Calibration on 2026 (predicted → observed): 15% → 19%,
-35% → 35%, 55% → 53%, 75% → 76%, 85% → 79%, 96% → 93%. The model is slightly overconfident in the 80–95% band; we
+35% → 35%, 55% → 54%, 75% → 76%, 85% → 79%, 96% → 93%. The model is slightly overconfident in the 80 to 95% band; we
 report it rather than tune to it. Mean gap to the nflverse value on the opening snap: 2.5 points.
 
 ### Win probability added
@@ -121,6 +121,10 @@ game was decided.
 `nfl/credit.py` (player and special-teams credit, impact, Player of the Game), `nfl/recap.py` (swing plays).
 
 ## Changelog
+- **2.2 (Dec 9, 2026):** refit on the retrained expected-points model (see *NFL expected points, EPA and field goals*).
+  Scored on seasons it never saw, the refit is as accurate as before (2024 to 2026 Brier within 0.0001). Because EPA and
+  win probability added both moved, rebuilding the 192 decided 2026 recaps names a different Player of the Game in
+  about 34 of them; recaps already posted are not rebuilt.
 - **2.1 (Dec 9, 2026):** punt WPA now adds up to the play; safeties on punts credited to the team that scored; the
   exchange rate $b$ and the percentiles use only games through the recapped one; a game with no pregame spread is held
   instead of scored as a pick'em. Against a rebuild of all 192 decided 2026 recaps, three Player of the Game picks change.

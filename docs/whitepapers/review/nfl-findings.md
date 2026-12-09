@@ -56,10 +56,39 @@ Fixed in code on December 9 (checks: `python nfl/validate.py` PASS, 190 of 192 r
 | Q4 | fixed: `playwright` imported only when rendering |
 | C5 | page fixed; `clutch_coef.json` kept (only `nfl/review/credit_extra.py` reads it) |
 | E5, E6 | fixed in `models.py` (paths, docstring, game-order labels at the next retrain) |
-| E1 (candidate B), E3, E4/C4, S3, S4, S6 | held for Eric (settings or method changes); also held: rating shock sd 4, QB-change flag, SD_MARGIN, ratings |
+| E1 (candidate B) | shipped Dec 9 with Eric's OK (see "Upgrades" below) |
+| E3 | shipped Dec 9 in the form that held up: curve held flat past its lowest point; the linear curve lost held-out log loss |
+| S3 | shipped Dec 9: `SD_TOTAL` 13.5 |
+| QB-change flag | shipped Dec 9: 3.3 points, coming week only |
+| Rating shock sd 4 | tested Dec 9 with the full tiebreak code, not shipped (interval includes a loss) |
+| E4/C4, S4, S6 | held for Eric (settings or method changes); also held: SD_MARGIN, ratings. S6 no longer touches posts (the preview uses `weekly.score_pick`) |
 | D1 | held for Eric (changes what the DTW gate tests) |
 | D2 | not done: `site/src/content/methods/deserve-to-win.md` is shared with NHL and outside the NFL files this pass could edit |
 | D3, W2, E7 | documented, unchanged |
+
+## Upgrades (Dec 9, second pass)
+
+Eric approved five upgrades on the condition that each beats today's model on data it never saw. Rule applied: ship
+only if the paired difference (new minus old on a loss) has a 95% interval at or below zero, with bootstrap draws that
+resample whole games (season-cuts for playoff odds). Script: `nfl/review/upgrades.py`; outputs in `/tmp/nfl-up/`.
+
+| Upgrade | Held-out test | Paired difference (95% interval) | Result |
+|---|---|---|---|
+| EP candidate B | next-score log loss, 2020 to 2026, each season refit on the four before (275,777 snaps) | −0.0046 (−0.0058 to −0.0035); better in all 7 seasons | shipped; `models.py` retrained, `validate.py --retrain` PASS |
+| FP-WP refit on B (consequence of the above) | Brier 2024 to 2026, EP and FP-WP both refit without the test season | −0.00004 (−0.00017 to +0.00008) | a tie, shipped with EP because FP-WP reads EP; the worst end of the interval is 0.0002 Brier, a tenth of the gap to nflverse |
+| `SD_TOTAL` 13.5 | log score of the real total, 2016 to 2026 (2,832 games) | −0.173 (−0.203 to −0.142) | shipped |
+| Rating shock sd 4 | playoff Brier 2021 to 2025, 7 cut weeks (1,120 team-cuts) | −0.0010 (−0.0026 to +0.0007); game log loss +0.0006 (−0.0001 to +0.0012) | not shipped |
+| FG curve, linear (monotone) | log loss 2016 to 2026 (11,545 attempts) | +0.0008 (+0.0001 to +0.0015) | not shipped |
+| FG curve, quadratic held flat past its low point | same | 0 (no attempt reached the low point) | shipped |
+| QB-change flag, 3.3 points | game log loss 2016 to 2026 (2,821 games) | −0.0057 (−0.0096 to −0.0020); better in all 11 seasons | shipped; signal is in `games.csv` before kickoff for the coming week (checked Dec 9: all 15 Week 14 games had both starters) |
+
+After shipping: season sweep 191 of 192 (Daniels clears; Williams +11.3 vs +4.8 stays held, now spread over many plays,
+not an EP spike); today's playoff, division and #1 seed odds move by at most 1.8 points; pick record 2026 straight up
+118-74 to 123-69, against the spread 93-83-7 to 96-80-7 (2021 to 2025: 852-503 to 863-492, 613-625-32 to
+601-638-31); 37 of 192 Player of the Game picks differ on rebuild from the review's sweep (3 of them from C1 to C3);
+`game_table.pkl` rebuilt on the new FP-WP. The git-ignored review caches in `/tmp/nfl-review/` and the recap caches in
+`nfl/data/` had been written where pyarrow was installed and no longer loaded; `common.load` now rebuilds a review cache
+it cannot read, and the recap caches rebuilt themselves after the rescoring.
 
 Not in the list but seen while fixing: the special-teams role means (`data/st_means.json`, which center kicker, punter
 and returner EPA) are still computed over the whole season, so special-teams numbers on a recap rendered again later
@@ -387,7 +416,7 @@ row says so.
 
 | # | Model | Test | House | Best baseline | Result |
 |---|---|---|---|---|---|
-| 22 | EP and EPA | 2026 snaps (28,186), next-score log loss / RMSE | 1.2587 / 4.417 | nflverse EP 1.2609 / 4.402 | split on 2026 (we win log loss, lose RMSE); nflverse wins every walk-forward season 2020 to 2025; both far ahead of field position alone (1.4142 / 4.428) |
+| 22 | EP and EPA | 2026 snaps (28,186), next-score log loss / RMSE | 1.2587 / 4.417 (1.2547 / 4.413 after the Dec 9 retrain) | nflverse EP 1.2609 / 4.402 | split on 2026 (we win log loss, lose RMSE); nflverse won every walk-forward season 2020 to 2025 before the retrain, and four of six on log loss go to the house model after it; both far ahead of field position alone (1.4142 / 4.428) |
 | 22 | FG make | 2026 attempts (814), Brier | 0.1126 | league rate 0.1274 | win; long end (60+ yards) badly calibrated |
 | 23 | FP-WP | Brier by held-out season 2023 / 2024 / 2025 / 2026 | 0.1529 / 0.1387 / 0.1600 / 0.1579 | nflverse `vegas_wp` 0.1499 / 0.1364 / 0.1581 / 0.1552 | lose by 0.002 to 0.003 every season (inside the 0.005 gate); beat nflverse's no-market WP (0.1713 in 2026) and score-and-clock (0.1729) |
 | 24 | Deserve to win | rest-of-season margin RMSE from season-to-date margins, 2,370 team cuts 2020 to 2026 | 7.06 | actual margin 6.97 | lose; adds a little in a blend (6.94); constant 8.00 |
@@ -396,7 +425,7 @@ row says so.
 | 27 | Season sim, games | 1,547 games 2021 to 2026, Brier / log loss / picks | 0.2259 / 0.6429 / 62.7% | closing moneyline 0.2118 / 0.6111 / 66.8% | lose to the market every season and every block of weeks; beat home team (0.2489) and pre-PR 91 house (0.2325) |
 | 27 | Season sim, margins | RMSE | 13.08 | closing spread 12.54 | lose |
 | 27 | Season sim, totals | RMSE | 13.64 | closing total 13.10 | lose |
-| 27 | Playoff odds | 640 team cuts 2021 to 2025, Brier | 0.1271 (0.1240 with S1 fix and shock sd 4) | records only 0.1272 | tie overall; records only is better after Week 12 (0.1136 vs 0.1198) and Week 15 (0.0667 vs 0.0776) |
+| 27 | Playoff odds | 640 team cuts 2021 to 2025, Brier | 0.1271 (0.1240 with S1 fix and shock sd 4; with the full tiebreak code shock sd 4 gains only 0.0010, interval includes a loss) | records only 0.1272 | tie overall; records only is better after Week 12 (0.1136 vs 0.1198) and Week 15 (0.0667 vs 0.0776) |
 | 27 | Seeding | seeds replayed 2020 to 2025 | wrong in 4 of 6 seasons | full procedure (`nfl_tiebreak.py`) 84 of 84 | lose; fix ready |
 | 28 | Rarity and scorigami | 1999 to 2020 scores vs FiveThirtyEight file | 0 differences | | pass; 1,095 unique final scores through 2025, 1,102 now, 7 scorigamis in 2026 |
 

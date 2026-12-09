@@ -1,6 +1,6 @@
 # NFL recap QC gate and season sweep
 
-Version 1.1 (review of December 9, 2026; fixes shipped the same day). Registry entry 26. Code: `nfl/qc.py` (the checks), `nfl/recap.py` 1099 to
+Version 1.2 (December 9, 2026: season sweep rerun on the retrained EP and FP-WP). Registry entry 26. Code: `nfl/qc.py` (the checks), `nfl/recap.py` 1099 to
 1101 (calls them), `nfl/live.py` 95 to 99 (holds the post), `nfl/validate.py` (weekly gates and the season sweep).
 Review scripts: `nfl/review/qc_sweep.py`, `nfl/review/qc_review.py`.
 
@@ -16,6 +16,10 @@ binds through its relative clause: 12 player lines differ from nflverse by more 
 two holds are real model problems (EP spikes, see the EP paper), so on this season the gate did its job. The weekly
 `validate.py` run rewrites a tracked file (`nfl/data/game_table.pkl`) through `refresh.py`, and its two model gates
 read saved JSON instead of recomputing.
+
+Update, December 9: after the regularized EP model shipped and FP-WP was refit on it (EP and FP-WP papers),
+`python nfl/validate.py --retrain` passed every gate and the sweep went to 191 of 192. Daniels clears; Williams is
+still held, and that gap is no longer an EP spike (below).
 
 ## What it feeds
 
@@ -82,6 +86,23 @@ plays is more often a data or model error than a difference of opinion.
 
 This matches the methods page's second pass of Dec 8 (190 pass, the same two holds).
 
+### Season sweep after the EP upgrade (`validate.py --retrain`, December 9)
+
+| Measure | Result |
+|---|---|
+| Decided games | 192 |
+| Pass | 191 (99.5%; gate 98%) |
+| Held | 2026_12_CHI_DET: Caleb Williams house EPA +11.3 vs nflverse +4.8 (passer) |
+| Cleared | 2026_09_LA_WAS: Jayden Daniels −5.6 vs −5.5 (was −11.6) |
+| Games with a warning | 8 |
+| FP-WP gates | 2025 Brier 0.1597 vs 0.1581, 2026 0.1579 vs 0.1552, 2026 to date 0.1579 vs 0.1552; all pass |
+| Deserve-to-win gates | unchanged (the model does not use EP); pass |
+
+The Williams gap of 6.5 points is now spread over his 48 plays: the largest single-play gap is 2.3 points (a sack at
+his own 2 with 1:26 left in the first half, house −0.4 vs nflverse −2.7) and no play involves an implausible
+safety chance. The house model values that game's passing more than nflverse does across the board, so the hold is a
+real disagreement between two models for a person to look at, not a known fault.
+
 ### Warnings
 
 | Game | Warning |
@@ -122,7 +143,8 @@ held lines are in the tails.
   (`NO_RENDER=1`, one thread per process); only the game-table rebuild was skipped.
 * Are the two holds right? Both come from house EP spikes near a goal line late in a half (EP paper, E1). In the EP
   review's like-for-like refit, the regularized EP candidate B brings Daniels within the threshold (−7.1 vs −5.5) and
-  leaves Williams outside it (+11.3 vs +4.8), so B would cut the holds from two to one on that measure.
+  leaves Williams outside it (+11.3 vs +4.8), so B would cut the holds from two to one on that measure. The shipped
+  model did exactly that (sweep above).
 
 ## Errors found in this review
 
@@ -149,7 +171,7 @@ held lines are in the tails.
 | Idea | Measured | Verdict |
 |---|---|---|
 | Replace the vacuous end-of-series test with a last-state time test (120 s) | 0 of 192 games would fail; catches truncated feeds | ship |
-| Ship EP candidate B (EP paper) | in the refit, Daniels moves inside the threshold, Williams stays outside | ship after Eric's OK; rerun the sweep |
+| Ship EP candidate B (EP paper) | in the refit, Daniels moves inside the threshold, Williams stays outside | shipped Dec 9; sweep 191 of 192 |
 | Absolute-only EPA rule (gap over 6 fails) | 12 games would be held instead of 2 | keep the current rule: the 10 extra lines have the same sign in both models and nflverse totals of 9.1 points or more in size, and there is no labeled set to show they are errors |
 | Have `validate.py` recompute the FP-WP and DTW gates weekly on the current season | not timed | proposed |
 
@@ -162,6 +184,7 @@ python nfl/review/qc_review.py        # ~1 min; /tmp/nfl-review/qc_review.json, 
 
 ## Version history
 
+* 1.2 (Dec 9, 2026): sweep rerun after EP candidate B and the FP-WP refit: 191 of 192 pass, Williams still held.
 * 1.1 (Dec 9, 2026): Q1, Q2 and Q4 fixed, Q3 partly (FP-WP to-date row). A recap whose game has no pregame
   spread now stops with a "HOLD:" message and is not drafted (see W1 in the FP-WP paper).
 * 1.0 (Dec 8, 2026, PR 70): gate added after the Week 13 Cowboys at Seahawks recap; first sweep found the

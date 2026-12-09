@@ -248,11 +248,16 @@ def team_stats(stats_csv, games):
         return {}
     d = pd.read_csv(stats_csv)
     d = d[(d.season == SEASON) & (d.season_type == "REG")]
-    opp = d[["game_id", "team", "passing_yards", "rushing_yards"]].rename(
-        columns={"team": "opponent_team", "passing_yards": "pass_allowed", "rushing_yards": "rush_allowed"})
+    d = d.assign(epa=d.passing_epa.fillna(0) + d.rushing_epa.fillna(0), plays=d.attempts + d.sacks_suffered + d.carries)
+    opp = d[["game_id", "team", "passing_yards", "rushing_yards", "epa", "plays"]].rename(
+        columns={"team": "opponent_team", "passing_yards": "pass_allowed", "rushing_yards": "rush_allowed",
+                 "epa": "epa_allowed", "plays": "plays_allowed"})
     d = d.merge(opp, on=["game_id", "opponent_team"], how="left")
     g = d.groupby("team").agg(gp=("game_id", "nunique"), pass_off=("passing_yards", "sum"), pass_def=("pass_allowed", "sum"),
-                              rush_off=("rushing_yards", "sum"), rush_def=("rush_allowed", "sum"))
+                              rush_off=("rushing_yards", "sum"), rush_def=("rush_allowed", "sum"),
+                              epa=("epa", "sum"), plays=("plays", "sum"), epa_a=("epa_allowed", "sum"), plays_a=("plays_allowed", "sum"))
+    # EPA per play (nflverse/nflfastR expected points added) on passes, sacks and runs, offense and the defense's opponents
+    g["epa_off"] = g.epa / g.plays; g["epa_def"] = g.epa_a / g.plays_a
     for k in ("pass_off", "pass_def", "rush_off", "rush_def"):
         g[k] = g[k] / g.gp
     done = games[games.done]
@@ -262,7 +267,8 @@ def team_stats(stats_csv, games):
             pf[t] = pf.get(t, 0) + f_; pa[t] = pa.get(t, 0) + a_; n[t] = n.get(t, 0) + 1
     g["pts_for"] = pd.Series({t: pf[t] / n[t] for t in n}); g["pts_against"] = pd.Series({t: pa[t] / n[t] for t in n})
     out = {t: {} for t in g.index}
-    for k, high_good in (("pass_off", True), ("pass_def", False), ("rush_off", True), ("rush_def", False), ("pts_for", True), ("pts_against", False)):
+    for k, high_good in (("pass_off", True), ("pass_def", False), ("rush_off", True), ("rush_def", False), ("pts_for", True), ("pts_against", False),
+                         ("epa_off", True), ("epa_def", False)):
         rk = g[k].rank(ascending=not high_good, method="min")
         for t in g.index:
             out[t][k] = (float(g[k][t]), int(rk[t]))
@@ -279,19 +285,19 @@ if(a.left<b.right-1&&b.left<a.right-1&&a.top<b.bottom-1&&b.top<a.bottom-1)bad.pu
 document.body.setAttribute('data-fit-problems',bad.join('; '))},300))</script>"""
 
 
-def shot(body, out, css_extra="", h_px=1500):
+def shot(body, out, css_extra="", h_px=1500, w_px=1200):
     base = (REPO / "templates/style.css").read_text() + (REPO / "templates/pressbox.css").read_text()
     out = pathlib.Path(out); out.parent.mkdir(parents=True, exist_ok=True)
     h = out.with_suffix(".html")
     h.write_text(f'<!doctype html><html><head><meta charset="utf-8"><style>{base}{CSS}{css_extra}</style></head>'
                  f'<body>{body}{FIT_JS}</body></html>')
     chk = subprocess.run(["google-chrome", "--headless=new", "--no-sandbox", "--disable-gpu", "--virtual-time-budget=2000",
-                          f"--window-size=1200,{h_px}", "--dump-dom", h.as_uri()], check=True, capture_output=True, text=True).stdout
+                          f"--window-size={w_px},{h_px}", "--dump-dom", h.as_uri()], check=True, capture_output=True, text=True).stdout
     m = re.search(r'data-fit-problems="([^"]*)"', chk)
     if m and m.group(1):
         raise SystemExit(f"Layout check failed for {out.name}: {m.group(1)}")
     subprocess.run(["google-chrome", "--headless=new", "--no-sandbox", "--disable-gpu", "--hide-scrollbars",
-                    "--force-device-scale-factor=2", f"--window-size=1200,{h_px}", f"--screenshot={out}", h.as_uri()],
+                    "--force-device-scale-factor=2", f"--window-size={w_px},{h_px}", f"--screenshot={out}", h.as_uri()],
                    check=True, capture_output=True)
     h.unlink()
 
@@ -351,13 +357,13 @@ tr.out td{background-color:#1A16120D}
 SC_CSS = """
 .top{align-items:center}
 .callout{text-align:right;font:700 62px Lora,serif;line-height:.98;white-space:nowrap;color:var(--ink);letter-spacing:-.01em}
-.hdr,.g{display:grid;grid-template-columns:54px 222px repeat(6,68px) 140px 150px 146px;gap:0;align-items:center}
-.hdr{padding:6px 0;font:800 12px Inter;letter-spacing:.03em;color:#3B342C;border-bottom:1px solid var(--ink);line-height:1.25}
+.hdr,.g{display:grid;grid-template-columns:56px 230px repeat(8,66px) 128px 168px 158px;gap:0;align-items:center}
+.hdr{padding:12px 0 10px;font:700 12px Inter;letter-spacing:.07em;color:#3B342C;border-bottom:1px solid var(--ink);line-height:1.45}
 .hdr div{text-align:center} .hdr div:nth-child(2){text-align:left;padding-left:10px}
 .chart{position:relative;flex:1;display:flex;flex-direction:column}
 .chart:before,.chart:after{content:'';position:absolute;top:0;bottom:0;width:1.5px;background:#1A161255;z-index:2;pointer-events:none}
-.chart:before{left:276px}.chart:after{left:684px}
-.day{font:800 12.5px Inter;letter-spacing:.16em;color:var(--gold);margin:8px 0 0;padding-bottom:3px;border-bottom:2px solid var(--ink)}
+.chart:before{left:286px}.chart:after{left:814px}
+.day{font:800 13px Inter;letter-spacing:.18em;color:var(--gold);margin:14px 0 0;padding-bottom:5px;border-bottom:2px solid var(--ink)}
 .rows{flex:1;display:flex;flex-direction:column}
 .g,.g *{font-family:Inter,sans-serif}
 .g{flex:1 1 0;max-height:130px;padding:3px 0;border-bottom:1.5px solid #1A161280}
@@ -375,18 +381,24 @@ SC_CSS = """
 .pill.lk{background:#1E7A4C;border-color:#1E7A4C;color:#fff}
 .pill.ls{background:#B4361B;border-color:#B4361B;color:#fff}
 .sx{display:flex;flex-direction:column;justify-content:center;gap:5px}
-.sx>div{height:25px;display:flex;align-items:center;justify-content:center;font:600 15px Inter;color:#1A1612;white-space:nowrap}
-.sx i{font:700 11px Inter;font-style:normal;margin-left:4px;color:#8A8074}
+.sx>div{height:25px;display:flex;align-items:center;justify-content:flex-end;padding-right:2px;font:600 15px Inter;color:#1A1612;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sx i{font:700 11px Inter;font-style:normal;margin-left:4px;color:#8A8074;width:17px;text-align:left;font-variant-numeric:tabular-nums}
+.g.z{background:#1A16120B}
+.g>.sx:nth-child(5),.g>.sx:nth-child(7),.g>.sx:nth-child(9),.hdr>div:nth-child(5),.hdr>div:nth-child(7),.hdr>div:nth-child(9){box-shadow:inset 1px 0 0 #1A161226}
+.grp{display:grid;grid-template-columns:286px repeat(4,132px) 1fr;padding-top:10px;font:800 12px Inter;letter-spacing:.12em;color:var(--ink)}
+.grp>div{text-align:center;border-bottom:1.5px solid var(--ink);margin:0 8px;padding-bottom:4px}.grp>div:first-child,.grp>div:last-child{border:0}
 .sx i.hi{color:#1E7A4C} .sx i.lo{color:#B4361B}
 .pk{font:600 15px Inter;color:#3B342C;text-align:center;line-height:1.3;white-space:nowrap}
 .stk{display:flex;flex-direction:column;justify-content:center;gap:5px;text-align:center}
 .stk>div{height:25px;display:flex;align-items:center;justify-content:center;font:500 15px Inter;color:#1A1612;white-space:nowrap}
 .stk b{font-weight:700}
-.stats{display:grid;grid-template-columns:.9fr .95fr 1.15fr 1.3fr;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);margin:10px 0 6px}
-.stats>div{display:flex;gap:12px;align-items:center;padding:8px 14px}
+.stats{display:grid;grid-template-columns:.8fr .8fr 1.2fr 1.4fr;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);margin:14px 0 10px}
+.stats>div{display:flex;gap:14px;align-items:center;padding:14px 18px}
 .stats>div+div{border-left:1px solid #1A161240}
 .stats .n{font:700 38px Lora;color:var(--gold);line-height:1;white-space:nowrap}
-.stats .t{font:500 13.5px Inter;color:#3B342C;line-height:1.3} .stats .t b{color:var(--ink)}
+.stats .t{font:500 14.5px Inter;color:#3B342C;line-height:1.45} .stats .t b{color:var(--ink)}
+.stats .lw{margin-left:auto;padding-left:12px;border-left:1px solid #1A161240;text-align:center}
+.stats .lw .m{font:700 24px Lora;color:var(--ink);line-height:1.1;white-space:nowrap} .stats .lw .t{font:700 11px Inter;letter-spacing:.12em;text-transform:uppercase;margin-top:4px;white-space:nowrap}
 """
 
 ST2_CSS = """
@@ -532,12 +544,36 @@ SIM_NOW = None
 STATS = {}
 
 
-def score_pick(gm):
-    """Our final score pick, built from the same numbers as our line: the winner wins by our line (rounded, at least 1)
-    and the two scores add up to our expected total. So the score never disagrees with the line beside it."""
-    by = max(1, int(round(abs(gm["margin_med"]))))
-    w = int(round((gm["total_med"] + by) / 2))
-    return w, max(w - by, 0)
+_SCORE_FREQ = {}
+
+
+def score_freq(games_csv):
+    """How often each final score (winner points, loser points) happened in real NFL games since 2010, lightly smoothed."""
+    key = str(games_csv)
+    if key not in _SCORE_FREQ:
+        G = pd.read_csv(games_csv, low_memory=False)
+        G = G[(G.season >= 2010) & G.home_score.notna() & (G.home_score != G.away_score)]
+        w = np.maximum(G.home_score, G.away_score).astype(int); l = np.minimum(G.home_score, G.away_score).astype(int)
+        pair = pd.Series(1, index=pd.MultiIndex.from_arrays([w, l])).groupby(level=[0, 1]).sum()
+        team = pd.concat([w, l]).value_counts()
+        _SCORE_FREQ[key] = (pair.to_dict(), (team / team.sum()).to_dict(), len(G))
+    return _SCORE_FREQ[key]
+
+
+def score_pick(gm, games_csv):
+    """Our final score pick: a score that really happens in the NFL, as close as possible to our line and expected total.
+    Every winner/loser score pair is weighted by how often it has been a real final (so 24-20 and 27-17 beat 25-21),
+    times how well its margin and total fit ours. The winner is always the team we pick."""
+    pair, team, n = score_freq(games_csv)
+    m, t = max(abs(gm["margin_med"]), 0.5), gm["total_med"]
+    best, best_s = (24, 20), -1e9
+    for w in range(10, 50):
+        for l in range(0, w):
+            f = (pair.get((w, l), 0) + 2 * n * team.get(w, 1e-4) * team.get(l, 1e-4)) / (3 * n)
+            sc = math.log(f) - ((w - l) - m) ** 2 / (2 * 1.5 ** 2) - ((w + l) - t) ** 2 / (2 * 3.0 ** 2)
+            if sc > best_s:
+                best, best_s = (w, l), sc
+    return best
 
 
 def season_record(games_csv, wk):
@@ -619,7 +655,8 @@ def schedule(games_csv, date, out):
         if t not in STATS or k not in STATS[t]:
             return "<div>–</div>"
         v, r_ = STATS[t][k]
-        return f'<div>{v:.{nd}f}<i class="{rk(r_)}">{r_}</i></div>'
+        txt = ((".00" if round(v, 2) == 0 else f"{v:+.2f}".replace("0.", ".", 1).replace("-", "−")) if nd == 2 else f"{v:.{nd}f}")
+        return f'<div>{txt}<i class="{rk(r_)}">{r_}</i></div>'
 
     def pill(t, gm):
         sw = gm["swing"][t]; now = SIM_NOW[t]
@@ -646,7 +683,7 @@ def schedule(games_csv, date, out):
         if pd.notna(x.spread_line):
             s_ = float(x.spread_line)
             mk = "pick'em" if s_ == 0 else f"{NICK[x.home_team if s_ > 0 else x.away_team]} by {abs(s_):g}"
-        w_, l_ = score_pick(gm)
+        w_, l_ = score_pick(gm, games_csv)
         wn, ln_ = fav, (gm["away"] if fav == gm["home"] else gm["home"])
         picks.append(f"{NICK[wn]} {w_}, {NICK[ln_]} {l_}")
         ca, ch = pair_colors(x.away_team, x.home_team)
@@ -655,11 +692,11 @@ def schedule(games_csv, date, out):
         tl = "".join(f'<div>{badge(rec[t])}<b class="tn" style="color:{cols[t]}">{html.escape(NICK[t])}</b><span class="rc">({wl(rec[t])})</span></div>' for t in teams)
         fl = "".join(f"<div>{pill(t, gm)}</div>" for t in teams)
         sx = "".join(f'<div class="sx">{"".join(cell(t, k, nd) for t in teams)}</div>' for k, nd in
-                     (("pass_off", 0), ("pass_def", 0), ("rush_off", 0), ("rush_def", 0), ("pts_for", 1), ("pts_against", 1)))
+                     (("pass_off", 0), ("pass_def", 0), ("rush_off", 0), ("rush_def", 0), ("pts_for", 1), ("pts_against", 1), ("epa_off", 2), ("epa_def", 2)))
         rows.append(
-            f'<div class="g"><div class="time">{t12}<small>{"PM" if hh >= 12 else "AM"}</small></div>'
+            f'<div class="g{" z" if sum(r_.startswith('<div class="g') for r_ in rows) % 2 else ""}"><div class="time">{t12}<small>{"PM" if hh >= 12 else "AM"}</small></div>'
             f'<div class="tl">{tl}</div>{sx}'
-            f'<div class="pk" style="color:{cols[fav]};font-weight:700">{NICK[fav]} {max(p, 1 - p) * 100:.0f}%</div>'
+            f'<div class="pk" style="color:{cols[fav]};font-weight:700">{NICK[fav]}<br>{max(p, 1 - p) * 100:.1f}%</div>'
             f'<div class="stk"><div>{mk}</div><div>{modeled}</div></div>'
             f'<div class="stk"><div><b>{NICK[wn]} {w_}</b></div><div>{NICK[ln_]} {l_}</div></div></div>')
     n = len(wkg)
@@ -671,16 +708,17 @@ def schedule(games_csv, date, out):
     if REC:
         su, ats, ls = REC["all"]["su"], REC["all"]["ats"], REC["last"]
         span = f"Weeks 1-{REC['through']}" if REC["through"] > 1 else "Week 1"
-        rec_html = (f'<div><div class="n">{su}</div><div class="t"><b>Our picks, straight up</b>, {span}. '
-                    f'Week {REC["through"]}: {ls["su"]}.</div></div>'
-                    f'<div><div class="n">{ats}</div><div class="t"><b>Our line vs the spread</b>, {span} (W-L-push). '
-                    f'Week {REC["through"]}: {ls["ats"]}.</div></div>')
+        lw = f'Week {REC["through"]}'
+        rec_html = (f'<div class="rec"><div class="n">{su}</div><div class="t"><b>Picking winners</b><br>{span}</div>'
+                    f'<div class="lw"><div class="m">{ls["su"]}</div><div class="t">{lw}</div></div></div>'
+                    f'<div class="rec"><div class="n">{ats}</div><div class="t"><b>Against the spread</b><br>{span}</div>'
+                    f'<div class="lw"><div class="m">{ls["ats"]}</div><div class="t">{lw}</div></div></div>')
     else:
         rec_html = (f'<div><div class="n">{n}</div><div class="t"><b>Games in Week {wk}</b>, kicking off '
                     f'{dt.date.fromisoformat(first.gameday):%A}.</div></div><div></div>')
     stats = (f'<div class="stats">'
-             f'<div><div class="n">{close}</div><div class="t"><b>Games inside a field goal</b> by our model.</div></div>'
-             f'<div><div class="n">{bubble}</div><div class="t"><b>Games with a team on the playoff line</b> (odds 10% to 90%).</div></div>'
+             f'<div><div class="n">{close}</div><div class="t"><b>Close games</b><br>within a field goal</div></div>'
+             f'<div><div class="n">{bubble}</div><div class="t"><b>Playoff-line games</b><br>a team at 10% to 90%</div></div>'
              f'{rec_html}</div>')
     G = SG[best_id]
     gday = dt.date.fromisoformat(g[g.game_id == best_id].gameday.iloc[0])
@@ -689,15 +727,14 @@ def schedule(games_csv, date, out):
     body = f"""<div class="card theme-pressbox">{mast(pub)}
       <header class="top"><h1>NFL Week {wk}</h1>{callout}</header>
       {stats}
-      <div class="chart"><div class="hdr"><div>ET</div><div>MATCHUP</div><div>PASS<br>YDS</div><div>PASS YDS<br>ALLOWED</div><div>RUSH<br>YDS</div><div>RUSH YDS<br>ALLOWED</div><div>POINTS<br>FOR</div><div>POINTS<br>AGAINST</div><div>MODELED<br>WINNER</div><div>MARKET LINE<br>FINE PRINT LINE</div><div>OUR FINAL<br>SCORE PICK</div></div>
+      <div class="chart"><div class="grp"><div></div><div>PASS YARDS</div><div>RUSH YARDS</div><div>POINTS</div><div>EPA PER PLAY</div><div></div></div><div class="hdr"><div>ET</div><div>MATCHUP</div><div>FOR</div><div>ALLOWED</div><div>FOR</div><div>ALLOWED</div><div>FOR</div><div>ALLOWED</div><div>FOR</div><div>ALLOWED</div><div>MODELED<br>WINNER</div><div>MARKET LINE<br>FINE PRINT LINE</div><div>OUR FINAL<br>SCORE PICK</div></div>
       <div class="rows">{''.join(rows)}</div></div>
-      <footer><div>Yards and points are per game this season, with the NFL rank beside each (<span style="color:#1E7A4C;font-weight:700">top 8</span>, <span style="color:#B4361B;font-weight:700">bottom 8</span>; 1 is best, so allowed numbers rank low-to-high) ·
-          <b>Market line</b> point spread from the nflverse schedule file, <b>Fine Print line</b> our expected margin, <b>score pick</b> our line and expected total as a final score ·
-          Our record counts each week's picks made only with games played before it; a pick against the spread is our line vs the market line ·
-          Badge = seed today (1-4 division leaders, 5-7 wild cards). All times ET. The Fine Print is not a betting service.</div>
+      <footer><div>Per-game averages this season with NFL rank (<span style="color:#1E7A4C;font-weight:700">top 8</span>, <span style="color:#B4361B;font-weight:700">bottom 8</span>). EPA per play: expected points added per pass, sack or run, the best single measure of efficiency.<br>
+          Market line from the nflverse schedule file. Fine Print line is our expected margin; the score pick is the real NFL final score closest to our line and total.<br>
+          Record: each week picked using only earlier games; spread record is W-L-push. Yards allowed and EPA allowed rank low to high. Badge = seed today. All times ET. The Fine Print is not a betting service.</div>
         <div style="text-align:right;white-space:nowrap">Data: nflverse</div></footer>
     </div>"""
-    shot(body, out, SC_CSS + '.card{height:1900px}', 1900)
+    shot(body, out, SC_CSS + '.card{width:1360px;height:2200px}', 2200, 1360)
     stakes_png = pathlib.Path(out).with_name(pathlib.Path(out).stem + "_stakes.png")
     # Playoff scenarios image (second image) is held until Eric has reviewed the clinch/elimination logic (Dec 9 2026).
     has_sc = SCENARIOS_LIVE and stakes(wk, wkg, SG, rec, SIM_NOW, g, stakes_png, pub)

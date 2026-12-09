@@ -140,12 +140,10 @@ def player_week(through, n=5):
             note = "Most points in a game this season"
         elif doubles >= 3:
             note = "Triple-double"
-        if r.season_rank <= 10:
-            note = (note + " · " if note else "") + f"{_ord(r.season_rank)}-best game of the season"
         d = dt.date.fromisoformat(r.date)
         out.append({"name": r.name, "team": abbr(r.team), "line": ", ".join(bits), "shoot": shoot,
                     "date": f"{d:%b} {d.day}", "ctx": f"{'W' if us > them else 'L'} {int(us)}-{int(them)} {'vs' if home else 'at'} {TEAMS[abbr(opp)][0]}, {d:%b} {d.day}",
-                    "note": note, "gs": float(r.gs), "top": float((allgs >= r.gs).mean() * 100)})
+                    "note": note, "gs": float(r.gs), "top": float((allgs >= r.gs).mean() * 100), "rank": int(r.season_rank)})
     return out, allgs
 
 
@@ -190,12 +188,12 @@ def player_block(players, allgs):
         rows.append(
             f'<div class="pl"><div class="pn" style="color:{ink}">{html.escape(p["name"])}'
             f'<span class="pt">{html.escape(TEAMS[p["team"]][0])}</span></div>'
-            f'<div class="gsv"><b>{p["gs"]:.1f}</b><span>{top_str(p["top"])}</span></div>'
+            f'<div class="gsv"><b>No. {p["rank"]}</b><span>{top_str(p["top"])}</span></div>'
             f'<div class="dist">{dist_svg(xs, ys, p["gs"], ink)}</div>'
             f'<div><div class="ps"><b>{html.escape(p["line"])}</b> <span>· {html.escape(p["shoot"])}</span></div>'
             f'<div class="pc">{("<b>" + html.escape(p["note"]) + "</b> · ") if p["note"] else ""}{html.escape(p["date"])}</div></div></div>')
     head = ('<div class="phd"><span>PLAYER PERFORMANCES OF THE WEEK</span>'
-            f'<span class="sub">Game Score, and where it sits among all {len(allgs):,} player games this season</span></div>')
+            f'<span class="sub">Where each game ranks among all {len(allgs):,} player games this season</span></div>')
     return f'<div class="co">{head}<div class="plist">{"".join(rows)}</div></div>'
 
 
@@ -281,7 +279,7 @@ def render(confs, through, out_png, source, players, sims):
         <div><span class="k6"></span>1–6: playoff position today<span style="margin:0 7px">·</span><span class="kpi"></span>7–10: play-in position
           <span style="margin:0 7px">·</span><span class="kout"></span>11–15: outside today<br>
           <b>PPA</b> points allowed per game · <b>DIFF</b> PPG − PPA · <b>PROJ</b> projected final record, the average of {sims:,} simulated seasons<br>
-          <b>Game Score</b> a player's box score in one number (points, rebounds, assists, steals, blocks, minus misses, turnovers, fouls). Typical night: about 7</div>
+          Player games ranked by Game Score (John Hollinger's box-score formula: points, rebounds, assists, steals and blocks, minus misses, turnovers and fouls)</div>
         <div style="text-align:right;white-space:nowrap"><b>PROJ</b> Fine Print model<br>Data: {html.escape(source)}</div>
       </footer>
     </div></body></html>"""

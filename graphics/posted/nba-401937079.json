@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2130493491251707991",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n47dqajmn22m",
+  "updated_at": "2026-12-09T02:43:27.613617+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Tatum's 4 turnovers appear nowhere in the facts, the alt text or the graphic, so the number can't be checked and has to be cut.",
+      "The story line repeats the graphic's kicker about the 14-0 run without giving a reason to open it. The graphic has a better hook: Atlanta took 17.7 more shots' worth of chances than Boston, and the shot-quality panel says the Hawks would have won by 10 on the shots they took.",
+      "The Hawks' 7-14 offensive rebound edge is not the same as the 14-0 run, so the story should keep one clear point."
+    ],
+    "before": "Celtics 111, Hawks 97\n\nBoston scored 14 straight points from the second quarter into the third. Jayson Tatum had 33 points and 10 rebounds, plus 4 turnovers.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #DifferentHere #TrueToAtlanta",
+    "after": "Celtics 111, Hawks 97\n\nBoston outscored Atlanta 111-97 behind a 14-0 run and 33 points from Jayson Tatum. Atlanta had 5 more scoring chances, though, and shot just 36%.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #DifferentHere #TrueToAtlanta",
+    "model": "claude-sonnet-5-5"
+  }
+}

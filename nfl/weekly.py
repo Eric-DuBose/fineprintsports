@@ -741,7 +741,7 @@ def schedule(games_csv, date, out):
             shot(page(part, k), path, SC_CSS + BIG_CSS, 1800, 1440)
     stakes_png = pathlib.Path(out).with_name(pathlib.Path(out).stem + "_stakes.png")
     # Playoff scenarios image (second image) is held until Eric has reviewed the clinch/elimination logic (Dec 9 2026).
-    has_sc = SCENARIOS_LIVE and stakes(wk, wkg, SG, rec, SIM_NOW, g, stakes_png, pub)
+    has_sc = SCENARIOS_LIVE and stakes(wk, wkg, SG, rec, SIM_NOW, g, stakes_png, pub, games_csv)
     A, H = G["away"], G["home"]
     plain = (f"Game of the Week: the {NICK[A]} ({wl(rec[A])}) at the {NICK[H]} ({wl(rec[H])}), {gday:%A}. "
              f"No game this week does more to shape the playoff race.")
@@ -878,59 +878,51 @@ def _fmt_leg(T, game, kind, is_main):
     return f'{NICK[T]} win'
 
 
-def stakes(wk, wkg, SG, rec, TMS, g, out, pub):
-    """Playoff scenarios image. Returns False (and draws nothing) when no clinch/elimination scenario exists this week."""
-    sc = scenarios(g, wkg)
-    if not sc["clinch"] and not sc["elim"]:
+def stakes(wk, wkg, SG, rec, TMS, g, out, pub, games_csv=None):
+    """Playoff scenarios image in the league's format (nfl/clinch.py: the NFL tiebreakers, ties allowed, checked
+    against every way the rest of the season can go). Returns False (and draws nothing) when nothing can be settled."""
+    import clinch as CL
+    R = CL.week(CL.Season(games_csv))
+    if not any(isinstance(v, list) and v for r in R.values() for v in r.values()):
         return False
-    wk_games = {x.game_id: (x.home_team, x.away_team) for x in wkg.itertuples()}
 
     def tn(t): return f'<b class="tn" style="color:{ink(t)}">{NICK[t]}</b>'
-    kind_txt = {"win": "win", "wintie": "win/tie", "losstie": "loss/tie"}
 
-    def legs(T, game, mode, combo):
-        gid, (h, a) = game
-        opp = a if T == h else h
-        main = f"{tn(T)} win" if mode == "clinch" else f"{tn(T)} loss/tie"
-        others = " + ".join(f"{tn(X)} {kind_txt[k]}" for X, k in combo)
-        return main + (" + " + others if others else "")
+    def leg(sc): return " + ".join(f"{tn(t)} {o}" for t, o in sc)
 
-    def block(T, mode, rows):
-        game, scs = rows
-        head = (f"{tn(T)} ({wl(rec[T])}) clinches a playoff berth with:" if mode == "clinch"
-                else f"{tn(T)} ({wl(rec[T])}) is eliminated from playoff contention with:")
-        lines = "".join(f'<div class="ln"><span class="or">{"" if i == 0 else "OR"}</span><b>{i + 1})</b> {legs(T, game, mode, sc_)}</div>'
+    def block(T, head, scs):
+        lines = "".join(f'<div class="ln"><span class="or">{"" if i == 0 else "OR"}</span><b>{i + 1})</b> {leg(sc_)}</div>'
                         for i, sc_ in enumerate(scs))
-        return f'<div class="blk"><div class="bh">{head}</div>{lines}</div>'
+        return f'<div class="blk"><div class="bh">{tn(T)} ({wl(rec[T])}) {head}</div>{lines}</div>'
 
-    def section(title, mode):
-        d = sc[mode]
-        html_ = f'<div class="sec">{title}</div>'
-        for c in ("NFC", "AFC"):
-            ts = [t for t in d if CONF_OF[t] == c]
-            html_ += f'<div class="confh">{c}</div>'
-            html_ += ("".join(block(t, mode, d[t]) for t in ts) if ts else
-                      f'<div class="none">There are no {"clinching" if mode == "clinch" else "elimination"} scenarios in the {c} in Week {wk}.</div>')
-        return html_
-
-    out_txt = lambda ts: ", ".join(f'<b class="tn" style="color:{ink(t)}">{NICK[t]}</b>' for t in ts) or "none"
-    ao = {c: [t for t in sc["already_out"] if CONF_OF[t] == c] for c in ("NFC", "AFC")}
-    ai = {c: [t for t in sc["already_in"] if CONF_OF[t] == c] for c in ("NFC", "AFC")}
+    body_c = ""
+    for c in ("AFC", "NFC"):
+        part = ""
+        for T in sorted(R, key=lambda t: (-(rec[t]["w"] + rec[t]["t"] / 2), t)):
+            if CONF_OF[T] != c: continue
+            r = R[T]
+            if isinstance(r.get("division"), list) and r["division"]:
+                part += block(T, f"clinches the {DIV_OF[T]} title with:", r["division"])
+            if isinstance(r.get("berth"), list) and r["berth"]:
+                part += block(T, "clinches a playoff berth with:", r["berth"])
+            if isinstance(r.get("elim"), list) and r["elim"]:
+                part += block(T, "is eliminated from playoff contention with:", r["elim"])
+        body_c += f'<div class="confh">{c}</div>' + (part or f'<div class="none">Nothing can be settled in the {c} in Week {wk}.</div>')
+    out_txt = lambda ts: ", ".join(tn(t) for t in ts) or "none"
+    ai = [t for t, r in R.items() if r.get("berth") == "already"]
+    ao = [t for t, r in R.items() if r.get("elim") == "already"]
     status = (f'<div class="sec">ALREADY DECIDED ENTERING WEEK {wk}</div><div class="elim">'
-              f'<b>Clinched a playoff spot:</b> NFC {out_txt(ai["NFC"])} · AFC {out_txt(ai["AFC"])}<br>'
-              f'<b>Eliminated:</b> NFC {out_txt(ao["NFC"])} · AFC {out_txt(ao["AFC"])}</div>')
-
+              f'<b>Clinched a playoff spot:</b> {out_txt(ai)}<br><b>Eliminated:</b> {out_txt(ao)}</div>')
     body = f"""<div class="card theme-pressbox">{mast(pub)}
       <header class="top"><h1>Week {wk} Playoff Scenarios</h1></header>
-      {section(f"CLINCHING SCENARIOS ENTERING WEEK {wk}", "clinch")}
-      {section(f"ELIMINATION SCENARIOS ENTERING WEEK {wk}", "elim")}
+      <div class="sec">WHAT CAN BE SETTLED THIS WEEK</div>
+      {body_c}
       {status}
-      <footer><div>Clinch and elimination scenarios are exact and conservative: they list results that settle it no matter what happens elsewhere, using record only
-          (ties count half a win), so some real scenarios that depend on tiebreakers are not listed.</div>
+      <footer><div>Each line is a set of this week's results that settles it no matter how every other game this season ends,
+          ties included, using the NFL's tiebreakers. Scenarios are minimal: a team's own win or loss is listed only when it matters.</div>
         <div style="text-align:right;white-space:nowrap">Data: nflverse</div></footer>
     </div>"""
-    nblk = sum(1 for m in ("clinch", "elim") for _ in sc[m])
-    nln = sum(len(v[1]) for m in ("clinch", "elim") for v in sc[m].values())
+    nblk = body.count('class="blk"'); nln = body.count('class="ln"')
     hpx = max(820, 760 + 58 * nblk + 30 * nln)
     shot(body, out, ST2_CSS + f".card{{height:{hpx}px}}", hpx)
     return True

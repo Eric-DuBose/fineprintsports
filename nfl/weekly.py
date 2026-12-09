@@ -417,7 +417,23 @@ ST2_CSS = """
 """
 
 N_SIM = 10000
-SCENARIOS_LIVE = False   # second image (playoff scenarios): held for Eric's review
+SCENARIOS_LIVE = False
+BIG_CSS = """
+.card{width:1440px;height:1800px}
+.hdr,.g{grid-template-columns:56px 250px repeat(8,74px) 130px 170px 162px}
+.chart:before{left:306px}.chart:after{left:898px}
+.grp{grid-template-columns:306px repeat(4,148px) 1fr}
+.tl>div,.sx>div,.stk>div{height:30px}
+.tl>div{font-size:19px}.tl b.tn,.tl .rc{font-size:19px}
+.sx>div{font-size:18px}.sx i{font-size:12.5px;width:20px}
+.stk>div{font-size:18px}.pk{font-size:18px}
+.time{font-size:18px}
+.g{max-height:165px}
+.hdr{font-size:13px}.grp{font-size:13.5px}
+.day{font-size:14.5px}
+.stats .t{font-size:16px}.stats .n{font-size:42px}
+footer{font-size:13.5px}
+"""   # second image (playoff scenarios): held for Eric's review
 _SIM = {}
 
 
@@ -646,7 +662,7 @@ def schedule(games_csv, date, out):
         R = rec[t]
         return f'<span class="t">{badge(R)}<b class="tn" style="color:{col}">{html.escape(NICK[t])}</b> <span class="rc">({wl(R)})</span></span>'
 
-    rows, cur, picks = [], None, []
+    rows, cur, picks, games_html = [], None, [], []
 
     def rk(r_):
         return "hi" if r_ <= 8 else "lo" if r_ >= 25 else ""
@@ -669,20 +685,18 @@ def schedule(games_csv, date, out):
 
     for x in wkg.itertuples():
         day = dt.date.fromisoformat(x.gameday)
-        if day != cur:
-            cur = day
-            rows.append('<div class="day">' + f"{day:%A}, {day:%b} {day.day}".upper() + "</div>")
         gm = SG[x.game_id]
         p = gm["p_home"]
         hh, mm = map(int, str(x.gametime).split(":"))
         t12 = f"{(hh - 1) % 12 + 1}:{mm:02d}"
         fav = gm["fav"]; by = abs(gm["margin_med"])
-        # one decimal, so a reader can always see which side of the market line we are on (the ATS record uses this line)
-        modeled = "pick'em" if by < .05 else f"{NICK[x.home_team if gm['margin_med'] > 0 else x.away_team]} by {by:.1f}"
+        # always a whole or half point (Eric, Dec 9); the ATS record grades this same printed line
+        byh = round(by * 2) / 2
+        modeled = "Pick'em" if byh == 0 else f"{NICK[x.home_team if gm['margin_med'] > 0 else x.away_team]} by {byh:g}"
         mk = "–"
         if pd.notna(x.spread_line):
             s_ = float(x.spread_line)
-            mk = "pick'em" if s_ == 0 else f"{NICK[x.home_team if s_ > 0 else x.away_team]} by {abs(s_):g}"
+            mk = "Pick'em" if s_ == 0 else f"{NICK[x.home_team if s_ > 0 else x.away_team]} by {abs(s_):g}"
         w_, l_ = score_pick(gm, games_csv)
         wn, ln_ = fav, (gm["away"] if fav == gm["home"] else gm["home"])
         picks.append(f"{NICK[wn]} {w_}, {NICK[ln_]} {l_}")
@@ -693,12 +707,12 @@ def schedule(games_csv, date, out):
         fl = "".join(f"<div>{pill(t, gm)}</div>" for t in teams)
         sx = "".join(f'<div class="sx">{"".join(cell(t, k, nd) for t in teams)}</div>' for k, nd in
                      (("pass_off", 0), ("pass_def", 0), ("rush_off", 0), ("rush_def", 0), ("pts_for", 1), ("pts_against", 1), ("epa_off", 2), ("epa_def", 2)))
-        rows.append(
-            f'<div class="g{" z" if sum(r_.startswith('<div class="g') for r_ in rows) % 2 else ""}"><div class="time">{t12}<small>{"PM" if hh >= 12 else "AM"}</small></div>'
+        games_html.append((day, lambda z, t12=t12, hh=hh, tl=tl, sx=sx, cols=cols, fav=fav, p=p, mk=mk, modeled=modeled, wn=wn, w_=w_, ln_=ln_, l_=l_:
+            f'<div class="g{" z" if z else ""}"><div class="time">{t12}<small>{"PM" if hh >= 12 else "AM"}</small></div>'
             f'<div class="tl">{tl}</div>{sx}'
             f'<div class="pk" style="color:{cols[fav]};font-weight:700">{NICK[fav]}<br>{max(p, 1 - p) * 100:.1f}%</div>'
             f'<div class="stk"><div>{mk}</div><div>{modeled}</div></div>'
-            f'<div class="stk"><div><b>{NICK[wn]} {w_}</b></div><div>{NICK[ln_]} {l_}</div></div></div>')
+            f'<div class="stk"><div><b>{NICK[wn]} {w_}</b></div><div>{NICK[ln_]} {l_}</div></div></div>'))
     n = len(wkg)
     close = sum(1 for x in SG.values() if abs(x["margin_med"]) < 3)
     bubble = sum(1 for x in wkg.itertuples() if any(.1 < SIM_NOW[t]["playoffs"] < .9 for t in (x.away_team, x.home_team)))
@@ -724,17 +738,33 @@ def schedule(games_csv, date, out):
     gday = dt.date.fromisoformat(g[g.game_id == best_id].gameday.iloc[0])
     callout = f'<div class="callout">GOTW: {NICK[G["away"]]} at {NICK[G["home"]]}</div>'
     pub = d0
-    body = f"""<div class="card theme-pressbox">{mast(pub)}
-      <header class="top"><h1>NFL Week {wk}</h1>{callout}</header>
+    half_n = (n + 1) // 2           # two images: first half of the slate by kickoff, then the rest
+    parts = [games_html[:half_n], games_html[half_n:]]
+    out2 = pathlib.Path(out).with_name(pathlib.Path(out).stem + "_2.png")
+
+    def page(part, k):
+        rws, cur_ = [], None
+        for i, (day, mk_row) in enumerate(part):
+            if day != cur_:
+                cur_ = day
+                rws.append('<div class="day">' + f"{day:%A}, {day:%b} {day.day}".upper() + "</div>")
+            rws.append(mk_row(i % 2 == 1))
+        head = (f'<header class="top"><h1>NFL Week {wk}</h1>{callout}</header>' if k == 1 else
+                f'<header class="top"><h1>NFL Week {wk}</h1><div class="callout">Part 2 of 2</div></header>')
+        return f"""<div class="card theme-pressbox">{mast(pub)}
+      {head}
       {stats}
       <div class="chart"><div class="grp"><div></div><div>PASS YARDS</div><div>RUSH YARDS</div><div>POINTS</div><div>EPA PER PLAY</div><div></div></div><div class="hdr"><div>ET</div><div>MATCHUP</div><div>FOR</div><div>ALLOWED</div><div>FOR</div><div>ALLOWED</div><div>FOR</div><div>ALLOWED</div><div>FOR</div><div>ALLOWED</div><div>MODELED<br>WINNER</div><div>MARKET LINE<br>FINE PRINT LINE</div><div>OUR FINAL<br>SCORE PICK</div></div>
-      <div class="rows">{''.join(rows)}</div></div>
-      <footer><div>Per-game averages this season with NFL rank (<span style="color:#1E7A4C;font-weight:700">top 8</span>, <span style="color:#B4361B;font-weight:700">bottom 8</span>). EPA per play: expected points added per pass, sack or run, the best single measure of efficiency.<br>
-          Market line from the nflverse schedule file. Fine Print line is our expected margin; the score pick is the real NFL final score closest to our line and total.<br>
-          Record: each week picked using only earlier games; spread record is W-L-push. Yards allowed and EPA allowed rank low to high. Badge = seed today. All times ET. The Fine Print is not a betting service.</div>
+      <div class="rows">{''.join(rws)}</div></div>
+      <footer><div>Per-game averages this season with NFL rank (<span style="color:#1E7A4C;font-weight:700">top 8</span>, <span style="color:#B4361B;font-weight:700">bottom 8</span>; allowed stats rank low to high). EPA per play: expected points added per pass, sack or run.<br>
+          Fine Print line: our expected margin. Score pick: the real NFL final closest to our line and total. Record: each week picked using only earlier games; spread record is W-L-push.<br>
+          Badge = seed today. All times ET. The Fine Print is not a betting service.</div>
         <div style="text-align:right;white-space:nowrap">Data: nflverse</div></footer>
     </div>"""
-    shot(body, out, SC_CSS + '.card{width:1360px;height:2200px}', 2200, 1360)
+
+    for k, (part, path) in enumerate(((parts[0], out), (parts[1], out2)), 1):
+        if part:
+            shot(page(part, k), path, SC_CSS + BIG_CSS, 1800, 1440)
     stakes_png = pathlib.Path(out).with_name(pathlib.Path(out).stem + "_stakes.png")
     # Playoff scenarios image (second image) is held until Eric has reviewed the clinch/elimination logic (Dec 9 2026).
     has_sc = SCENARIOS_LIVE and stakes(wk, wkg, SG, rec, SIM_NOW, g, stakes_png, pub)
@@ -751,16 +781,17 @@ def schedule(games_csv, date, out):
     tags = f"#FinePrintSports #NFL #{TAG.get(A, NICK[A])} #{TAG.get(H, NICK[H])}"
     headline = f"NFL Week {wk}: our picks and final scores" + (", plus playoff scenarios" if has_sc else "")
     text = "\n\n".join([headline, hook(plain, facts, "NFL weekly preview", 200, model=TOP_MODEL), tags])
-    alt = (f"The Fine Print NFL Week {wk} preview: all {n} games with kickoff time (ET), records and seeds, the modeled winner and win chance, "
+    alt = (f"The Fine Print NFL Week {wk} preview, part 1 of 2 (all {n} games across two images) with kickoff time (ET), records and seeds, the modeled winner and win chance, "
            f"the market line, our line and our final score pick. "
            + (f"Our record this season through Week {REC['through']}: {REC['all']['su']} picking winners, "
               f"{REC['all']['ats']} against the spread. " if REC else "") +
            f"Game of the Week: {NICK[A]} at {NICK[H]}, {gday:%A}.")
     alt2 = (f"The Fine Print Week {wk} playoff scenarios: which teams can clinch a playoff spot or be eliminated with this week's results.")
     res = {"text": text, "alt": alt[:1000], "facts": facts, "headline": headline, "plain": plain}
-    if has_sc:
-        res.update(png2=stakes_png.name, alt2=alt2[:1000])
-    elif stakes_png.exists():
+    if parts[1]:
+        res.update(png2=out2.name, alt2=(f"The Fine Print NFL Week {wk} preview, part 2 of 2: the rest of the week's games with our picks, "
+                                          f"lines and final score picks.")[:1000])
+    if stakes_png.exists():
         stakes_png.unlink()
     return res
 

@@ -104,8 +104,9 @@ def _ord(n):
     return f"{n}{'th' if 10 <= n % 100 <= 20 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')}"
 
 
-def player_week(through, n=5):
-    """The week's best individual games (the 7 days through `through`), one per player, ranked by Game Score.
+def player_week(through, n=5, days=1):
+    """The best individual games of the last `days` days through `through` (1 = last night; 7 on Sundays), one per player,
+    ranked by Game Score. If last night had no games, the most recent night that did is used.
     Each: name, team, stat line, opponent and result, date, and a note when the game ranks in the season's top 10."""
     import models as M
     from teams import abbr, TEAMS
@@ -121,7 +122,9 @@ def player_week(through, n=5):
     pb["season_rank"] = pb.gs.rank(ascending=False, method="min").astype(int)
     allgs = pb.gs.to_numpy(float)
     pb["pts_rank"] = pb.PTS.rank(ascending=False, method="min").astype(int)
-    lo = (dt.date.fromisoformat(through) - dt.timedelta(days=6)).isoformat()
+    if days == 1 and not (pb.date == through).any():
+        through = pb.date[pb.date <= through].max()
+    lo = (dt.date.fromisoformat(through) - dt.timedelta(days=days - 1)).isoformat()
     wk = pb[(pb.date >= lo) & (pb.date <= through)].sort_values("gs", ascending=False).drop_duplicates("player_id").head(n)
     out = []
     for r in wk.itertuples():
@@ -144,7 +147,7 @@ def player_week(through, n=5):
         out.append({"name": r.name, "team": abbr(r.team), "line": ", ".join(bits), "shoot": shoot,
                     "date": f"{d:%b} {d.day}", "ctx": f"{'W' if us > them else 'L'} {int(us)}-{int(them)} {'vs' if home else 'at'} {TEAMS[abbr(opp)][0]}, {d:%b} {d.day}",
                     "note": note, "gs": float(r.gs), "top": float((allgs >= r.gs).mean() * 100), "rank": int(r.season_rank)})
-    return out, allgs
+    return out, allgs, days, through
 
 
 def pd_num(s):
@@ -160,7 +163,7 @@ def gs_curve(allgs, lo=-6.0, hi=56.0, n=160, bw=1.6):
     return xs, ys / ys.max()
 
 
-def dist_svg(xs, ys, value, color, w=250, h=38):
+def dist_svg(xs, ys, value, color, w=340, h=38):
     """The season's Game Score curve, faint, with this game marked by a line in the team's color."""
     lo, hi = xs[0], xs[-1]
     X = lambda v: (min(max(v, lo), hi) - lo) / (hi - lo) * w
@@ -179,7 +182,7 @@ def top_str(pct):
     return "Top 0.1%" if pct < 0.1 else f"Top {pct:.1f}%" if pct < 10 else f"Top {pct:.0f}%"
 
 
-def player_block(players, allgs):
+def player_block(players, allgs, days, through):
     from teams import TEAMS
     xs, ys = gs_curve(allgs)
     rows = []
@@ -191,8 +194,10 @@ def player_block(players, allgs):
             f'<div class="gsv"><b>No. {p["rank"]}</b><span>{top_str(p["top"])}</span></div>'
             f'<div class="dist">{dist_svg(xs, ys, p["gs"], ink)}</div>'
             f'<div><div class="ps"><b>{html.escape(p["line"])}</b> <span>· {html.escape(p["shoot"])}</span></div>'
-            f'<div class="pc">{("<b>" + html.escape(p["note"]) + "</b> · ") if p["note"] else ""}{html.escape(p["date"])}</div></div></div>')
-    head = ('<div class="phd"><span>PLAYER PERFORMANCES OF THE WEEK</span>'
+            f'<div class="pc">{("<b>" + html.escape(p["note"]) + "</b>" + (" · " if days > 1 else "")) if p["note"] else ""}{html.escape(p["date"]) if days > 1 else ""}</div></div></div>')
+    d = dt.date.fromisoformat(through)
+    title = "PLAYER PERFORMANCES OF THE WEEK" if days > 1 else f"TOP PERFORMANCES · {d:%b} {d.day}".upper()
+    head = (f'<div class="phd"><span>{title}</span>'
             f'<span class="sub">Where each game ranks among all {len(allgs):,} player games this season</span></div>')
     return f'<div class="co">{head}<div class="plist">{"".join(rows)}</div></div>'
 
@@ -243,7 +248,7 @@ tr.line10 td{border-bottom:2.5px dashed #1A1612}
 .items{display:flex;flex-direction:column;gap:3px;font-weight:600;font-size:14.5px;color:#3B342C}
 .mvr b{font-weight:800;font-size:15px}
 .plist{display:flex;flex-direction:column;margin-top:0}
-.pl{display:grid;grid-template-columns:190px 92px 262px 1fr;column-gap:14px;align-items:center;padding:6px 0;border-bottom:1px solid #1A161226}
+.pl{display:grid;grid-template-columns:190px 92px 340px 1fr;column-gap:14px;align-items:center;padding:6px 0;border-bottom:1px solid #1A161226}
 .phd{display:flex;align-items:baseline;gap:14px;font-weight:800;font-size:11.5px;letter-spacing:.14em;color:#1A1612}
 .phd .sub{font-weight:500;font-size:12.5px;letter-spacing:0;color:#3B342C}
 .gsv{display:flex;flex-direction:column;align-items:flex-end;line-height:1.1}.gsv b{font-size:20px;font-weight:800}.gsv span{font-size:11.5px;font-weight:700;color:#3B342C;white-space:nowrap}
@@ -309,7 +314,8 @@ if __name__ == "__main__":
     R = season_sim.run(pub.isoformat(), {r["team"]: (r["w"], r["l"]) for r in rows})
     for r in rows:
         r.update({k: R[r["team"]][k] for k in ("proj_w", "proj_l", "p10", "p90")})
-    players = player_week(a.through)
+    pub_ = dt.date.fromisoformat(a.through) + dt.timedelta(days=1)
+    players = player_week(a.through, days=7 if pub_.weekday() == 6 else 1)   # Sunday: the week
     out = (pathlib.Path(a.out) if a.out else REPO / "out" / f"nba_standings_{pub}.png").resolve()
     out.parent.mkdir(parents=True, exist_ok=True)
     json.dump(confs, open(out.with_suffix(".json"), "w"), indent=1, default=str)

@@ -1,0 +1,12 @@
+{
+  "x": "https://x.com/i/status/2130498645560590788",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n47euuohco2j",
+  "updated_at": "2026-12-09T03:03:56.856593+00:00",
+  "copy_editor": {
+    "verdict": "PASS",
+    "problems": [],
+    "before": "Golden Knights 5, Canadiens 3\n\nMontréal had 12 more shots on goal and still lost. Vegas goalie A. Hill stopped 37 of 40. The graphic shows where the chances came from.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #VegasBorn",
+    "after": "Golden Knights 5, Canadiens 3\n\nMontréal had 12 more shots on goal and still lost. Vegas goalie A. Hill stopped 37 of 40. The graphic shows where the chances came from.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #VegasBorn",
+    "model": "claude-sonnet-5-5"
+  }
+}

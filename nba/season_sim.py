@@ -56,6 +56,29 @@ def load_schedule(asof, path=SCHED):
     return [(r["date"], abbr(r["home"]), abbr(r["away"])) for r in csv.DictReader(open(path)) if r["date"] >= asof]
 
 
+def trim_cup_overlap(games, left):
+    """During the NBA Cup knockout stretch ESPN can list a December game that a knockout team will not play (the league
+    reslots those games once the bracket is set), leaving that team one listed game over 82. Drop such games, preferring a
+    game between two over-listed teams, then the over team's earliest December game. More than 2 extra means real bad data."""
+    games = list(games)
+    while True:
+        cnt = {}
+        for _, h, a in games:
+            cnt[h] = cnt.get(h, 0) + 1; cnt[a] = cnt.get(a, 0) + 1
+        over = {t for t, c in cnt.items() if c > left.get(t, 0)}
+        if not over:
+            return games
+        if any(cnt[t] - left.get(t, 0) > 2 for t in over):
+            raise ValueError(f"schedule lists 3+ more games than {', '.join(sorted(over))} have left; standings and schedule are out of step")
+        dec = [g for g in games if g[0][5:7] == "12"]
+        pick = next((g for g in dec if g[1] in over and g[2] in over), None) or next(
+            (g for g in dec if g[1] in over or g[2] in over), None)
+        if pick is None:
+            raise ValueError(f"schedule lists more games than {', '.join(sorted(over))} have left; standings and schedule are out of step")
+        print(f"season_sim: dropped {pick[2]} at {pick[1]} on {pick[0]} (Cup reslotting: team listed over 82 games)")
+        games.remove(pick)
+
+
 def back_to_backs(games, played_dates):
     """{(date, team)} where team also played the day before (finals or scheduled)."""
     days = {}
@@ -109,6 +132,7 @@ def run(asof, base, S=S_DEFAULT, seed=7, games=None, rating=None, fill=True):
     teams = sorted(base); ix = {t: i for i, t in enumerate(teams)}; n = len(teams)
     games = load_schedule(asof) if games is None else games
     games = [g for g in games if g[1] in ix and g[2] in ix]
+    games = trim_cup_overlap(games, {t: SEASON_GAMES - sum(base[t]) for t in teams})
     played = {}
     G = M.GAMES[M.GAMES.date_et < asof]
     for x in G.itertuples():

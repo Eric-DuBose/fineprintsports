@@ -1,0 +1,84 @@
+{
+ "text": "Game of the Night\n\nSpurs 109, Grizzlies 91\n\nMemphis scored 2 points after the 4:16 mark of the fourth quarter. Victor Wembanyama had 35 points and 14 rebounds.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #PorVida #GrindCity",
+ "alt": "The Fine Print NBA recap: Spurs 109, Grizzlies 91. Win-chance chart with the biggest swings, how rare the game was this season, every shot in order by quarter, deserved-to-win from shot quality, and each team's rotation. San Antonio led 28-19 after one quarter and finished with 109 points. Victor Wembanyama had 35 points and 14 rebounds, and Memphis scored just 2 points after the 4:16 mark of the fourth quarter.",
+ "gotn": true,
+ "facts": {
+  "game": "401937080",
+  "date": "2026-12-08",
+  "score": {
+   "MEM": 91,
+   "SA": 109
+  },
+  "pregame_home": 0.4765391836101131,
+  "low": [
+   0.5195052801970815,
+   "Q1 12:00",
+   0
+  ],
+  "four_factors": {
+   "efg": 7.048730910381186,
+   "tovr": 3.736803827480017,
+   "orbr": -1.6824402855088234,
+   "ftr": 4.38605341687951
+  },
+  "fpm": {
+   "SA": 108.95391013620284,
+   "MEM": 104.35663276036432
+  },
+  "luck3": {
+   "MEM": -12.368072336113496,
+   "SA": -0.5456777613220094
+  },
+  "luckft": {
+   "MEM": -0.9885604242508261,
+   "SA": 0.5917676251191786
+  },
+  "win": "SA",
+  "lose": "MEM",
+  "nick": {
+   "MEM": "Grizzlies",
+   "SA": "Spurs"
+  },
+  "gotn": true,
+  "records": {
+   "MEM": "16-9",
+   "SA": "20-5"
+  },
+  "line_scores": {
+   "MEM": "19|30|21|21",
+   "SA": "28|34|26|21"
+  },
+  "biggest_runs": [
+   "8-0 SA Q1 11:47 to Q1 10:05",
+   "8-0 MEM Q4 11:02 to Q4 9:03",
+   "8-0 SA Q4 4:16 to Q4 3:13"
+  ],
+  "cold_spells": {
+   "MEM": [
+    6,
+    "Q4 3:53",
+    "Q4 2:06"
+   ],
+   "SA": [
+    6,
+    "Q3 6:15",
+    "Q3 3:32"
+   ]
+  },
+  "expected_points": {
+   "MEM": 110.6,
+   "SA": 118.6
+  },
+  "rarity_top_pct": {
+   "p_low": 84.8,
+   "p_late": 57.2,
+   "p_big": 96.8,
+   "p_swing": 81.2
+  },
+  "deck": "San Antonio led 28-19 after one quarter and finished with 109 points. Victor Wembanyama had 35 points and 14 rebounds, and Memphis scored just 2 points after the 4:16 mark of the fourth quarter.",
+  "kicker": "Wembanyama scored 35 as Spurs pulled away"
+ },
+ "headline": "Spurs 109, Grizzlies 91",
+ "png": "NBA Recap SA at MEM.png",
+ "status": "auto"
+}

@@ -257,7 +257,7 @@ def scenarios(season, oracle, t, goal, mode="clinch", max_len=4):
     return [_words(season, t, sc) for sc in _merge(found)]
 
 
-def week(season, oracle=None, teams=None, odds=None, log=None):
+def week(season, oracle=None, teams=None, odds=None, log=None, elim=False):
     """Everything for the week: {team: {'division': ..., 'berth': ..., 'elim': ...}} where each value is 'already',
     a list of scenarios, or [] (cannot happen this week).
     odds: {team: playoff odds from the season simulation}. When given, the exhaustive search only runs where a
@@ -267,9 +267,10 @@ def week(season, oracle=None, teams=None, odds=None, log=None):
     for t in (teams or range(32)):
         T = TEAMS[t]; p = None if odds is None else odds[T]
         r = {"division": [], "berth": [], "elim": []}
-        if oracle.holds(t, "berth", "elim", {}):
+        # Eric (Dec 9): clinching scenarios only; elimination is off unless asked for (elim=True)
+        if elim and oracle.holds(t, "berth", "elim", {}):
             r["elim"] = "already"; out[T] = r; continue
-        if p is None or p < .40:
+        if elim and (p is None or p < .40):
             r["elim"] = scenarios(season, oracle, t, "berth", "elim", max_len=3)
         if p is None or p > .60:
             r["division"] = scenarios(season, oracle, t, "division")

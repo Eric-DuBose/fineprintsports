@@ -119,6 +119,7 @@ def player_week(through, n=5):
     pb = pb[pb.game_id.isin(g.index)]
     pb["date"] = pb.game_id.map(g.date_et)
     pb["season_rank"] = pb.gs.rank(ascending=False, method="min").astype(int)
+    allgs = pb.gs.to_numpy(float)
     pb["pts_rank"] = pb.PTS.rank(ascending=False, method="min").astype(int)
     lo = (dt.date.fromisoformat(through) - dt.timedelta(days=6)).isoformat()
     wk = pb[(pb.date >= lo) & (pb.date <= through)].sort_values("gs", ascending=False).drop_duplicates("player_id").head(n)
@@ -144,8 +145,8 @@ def player_week(through, n=5):
         d = dt.date.fromisoformat(r.date)
         out.append({"name": r.name, "team": abbr(r.team), "line": ", ".join(bits), "shoot": shoot,
                     "date": f"{d:%b} {d.day}", "ctx": f"{'W' if us > them else 'L'} {int(us)}-{int(them)} {'vs' if home else 'at'} {TEAMS[abbr(opp)][0]}, {d:%b} {d.day}",
-                    "note": note, "gs": float(r.gs)})
-    return out
+                    "note": note, "gs": float(r.gs), "top": float((allgs >= r.gs).mean() * 100)})
+    return out, allgs
 
 
 def pd_num(s):
@@ -153,26 +154,49 @@ def pd_num(s):
     return pd.to_numeric(s, errors="coerce")
 
 
-def callouts(confs, players):
+def gs_curve(allgs, lo=-6.0, hi=56.0, n=160, bw=1.6):
+    """Smoothed distribution (kernel density) of every player game's Game Score this season, as x/y arrays."""
+    import numpy as np
+    xs = np.linspace(lo, hi, n)
+    ys = np.exp(-0.5 * ((xs[:, None] - allgs[None, :]) / bw) ** 2).sum(1)
+    return xs, ys / ys.max()
+
+
+def dist_svg(xs, ys, value, color, w=250, h=38):
+    """The season's Game Score curve, faint, with this game marked by a line in the team's color."""
+    lo, hi = xs[0], xs[-1]
+    X = lambda v: (min(max(v, lo), hi) - lo) / (hi - lo) * w
+    Y = lambda v: h - 2 - v * (h - 8)
+    pts = " ".join(f"{X(x):.1f},{Y(y):.1f}" for x, y in zip(xs, ys))
+    mx = X(value)
+    return (f'<svg width="{w}" height="{h}" viewBox="0 0 {w} {h}">'
+            f'<polygon points="0,{h - 2} {pts} {w},{h - 2}" fill="#1A161214" stroke="none"/>'
+            f'<polyline points="{pts}" fill="none" stroke="#1A161288" stroke-width="1.2"/>'
+            f'<line x1="0" x2="{w}" y1="{h - 1.5}" y2="{h - 1.5}" stroke="#1A161255" stroke-width="1"/>'
+            f'<line x1="{mx:.1f}" x2="{mx:.1f}" y1="3" y2="{h - 1.5}" stroke="{color}" stroke-width="3"/>'
+            f'<circle cx="{mx:.1f}" cy="4" r="3.5" fill="{color}"/></svg>')
+
+
+def top_str(pct):
+    return "Top 0.1%" if pct < 0.1 else f"Top {pct:.1f}%" if pct < 10 else f"Top {pct:.0f}%"
+
+
+def player_block(players, allgs):
     from teams import TEAMS
-    allt = [t for ts in confs.values() for t in ts]
-    nm = lambda t: f'<b style="color:{team_ink(t["team"])}">{html.escape(t["name"])}</b>'
-    l10w = lambda t: int(t["l10"].split("-")[0])
-    hot = sorted(allt, key=lambda t: (-l10w(t), -t["diff"]))[:3]
-    cold = sorted(allt, key=lambda t: (l10w(t), t["diff"]))[:3]
-    item = lambda t, s: f'<span class="mvr">{nm(t)}&nbsp;{s}</span>'
-    form = ('<div class="co"><div class="lbl up">HOT · LAST 10</div><div class="items">'
-            + "".join(item(t, t["l10"]) for t in hot) + "</div>"
-            + '<div class="lbl dn">COLD · LAST 10</div><div class="items">'
-            + "".join(item(t, t["l10"]) for t in cold) + "</div></div>")
-    rows = "".join(
-        f'<div class="pl"><div class="pn" style="color:{team_ink(p["team"])}">{html.escape(p["name"])}'
-        f'<span class="pt">{html.escape(TEAMS[p["team"]][0])}</span></div>'
-        f'<div><div class="ps"><b>{html.escape(p["line"])}</b> <span>· {html.escape(p["shoot"])}</span></div>'
-        f'<div class="pc">{("<b>" + html.escape(p["note"]) + "</b> · ") if p["note"] else ""}{html.escape(p["date"])}</div></div></div>'
-        for p in players)
-    perf = f'<div class="co"><div class="lbl ink">PLAYER PERFORMANCES OF THE WEEK</div><div class="plist">{rows}</div></div>'
-    return form + perf
+    xs, ys = gs_curve(allgs)
+    rows = []
+    for p in players:
+        ink = team_ink(p["team"])
+        rows.append(
+            f'<div class="pl"><div class="pn" style="color:{ink}">{html.escape(p["name"])}'
+            f'<span class="pt">{html.escape(TEAMS[p["team"]][0])}</span></div>'
+            f'<div class="gsv"><b>{p["gs"]:.1f}</b><span>{top_str(p["top"])}</span></div>'
+            f'<div class="dist">{dist_svg(xs, ys, p["gs"], ink)}</div>'
+            f'<div><div class="ps"><b>{html.escape(p["line"])}</b> <span>· {html.escape(p["shoot"])}</span></div>'
+            f'<div class="pc">{("<b>" + html.escape(p["note"]) + "</b> · ") if p["note"] else ""}{html.escape(p["date"])}</div></div></div>')
+    head = ('<div class="phd"><span>PLAYER PERFORMANCES OF THE WEEK</span>'
+            f'<span class="sub">Game Score, and where it sits among all {len(allgs):,} player games this season</span></div>')
+    return f'<div class="co">{head}<div class="plist">{"".join(rows)}</div></div>'
 
 
 CSS = """
@@ -214,14 +238,18 @@ tr.out td:first-child{box-shadow:inset 4px 0 0 #1A161299}
 tr.out td.rec,tr.out td.pct{color:#1A1612}
 tr.line6 td{border-bottom:2.5px solid #1A1612}
 tr.line10 td{border-bottom:2.5px dashed #1A1612}
-.callouts{display:grid;grid-template-columns:.62fr 1.38fr;gap:30px;margin-top:16px}
+.callouts{margin-top:16px}
 .co{min-width:0;border-top:1px solid var(--ink);padding-top:10px;display:flex;flex-direction:column;gap:5px}
 .co .lbl{font-weight:800;font-size:11.5px;letter-spacing:.14em}
 .lbl.up{color:#1E7A4C} .lbl.dn{color:#B4361B;margin-top:8px} .lbl.ink{color:#1A1612}
 .items{display:flex;flex-direction:column;gap:3px;font-weight:600;font-size:14.5px;color:#3B342C}
 .mvr b{font-weight:800;font-size:15px}
 .plist{display:flex;flex-direction:column;margin-top:0}
-.pl{display:grid;grid-template-columns:168px 1fr;column-gap:12px;align-items:start;padding:6px 0;border-bottom:1px solid #1A161226}
+.pl{display:grid;grid-template-columns:190px 92px 262px 1fr;column-gap:14px;align-items:center;padding:6px 0;border-bottom:1px solid #1A161226}
+.phd{display:flex;align-items:baseline;gap:14px;font-weight:800;font-size:11.5px;letter-spacing:.14em;color:#1A1612}
+.phd .sub{font-weight:500;font-size:12.5px;letter-spacing:0;color:#3B342C}
+.gsv{display:flex;flex-direction:column;align-items:flex-end;line-height:1.1}.gsv b{font-size:20px;font-weight:800}.gsv span{font-size:11.5px;font-weight:700;color:#3B342C;white-space:nowrap}
+.dist svg{display:block}
 .pn{font-weight:800;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pn .pt{display:block;font-size:12.5px;font-weight:700;margin-top:1px}
 .ps{font-size:14.5px;color:#1A1612;white-space:nowrap}.ps b{font-weight:800}.ps span{color:#3B342C;font-weight:500}
 .pc{font-size:12.5px;margin-top:1px;color:#3B342C;font-weight:500;white-space:nowrap}.pc b{font-weight:700;color:#1A1612}
@@ -248,12 +276,12 @@ def render(confs, through, out_png, source, players, sims):
         </div>
       </header>
       <div class="grid">{''.join(panel(c, confs[c]) for c in CONFS)}</div>
-      <div class="callouts">{callouts(confs, players)}</div>
+      <div class="callouts">{player_block(*players)}</div>
       <footer style="display:flex;justify-content:space-between;align-items:flex-end;gap:20px">
         <div><span class="k6"></span>1–6: playoff position today<span style="margin:0 7px">·</span><span class="kpi"></span>7–10: play-in position
           <span style="margin:0 7px">·</span><span class="kout"></span>11–15: outside today<br>
           <b>PPA</b> points allowed per game · <b>DIFF</b> PPG − PPA · <b>PROJ</b> projected final record, the average of {sims:,} simulated seasons<br>
-          Player games ranked by Game Score, a one-number summary of the box score</div>
+          <b>Game Score</b> a player's box score in one number (points, rebounds, assists, steals, blocks, minus misses, turnovers, fouls). Typical night: about 7</div>
         <div style="text-align:right;white-space:nowrap"><b>PROJ</b> Fine Print model<br>Data: {html.escape(source)}</div>
       </footer>
     </div></body></html>"""

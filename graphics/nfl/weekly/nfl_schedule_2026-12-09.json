@@ -1,13 +1,13 @@
 {
- "text": "NFL Week 14: lines, score predictions and playoff scenarios\n\nChiefs-Bengals carries the most playoff weight in Week 14. Five of the 15 games look close enough to come down to a field goal.\n\n#FinePrintSports #NFL #ChiefsKingdom #RuleTheJungle",
- "alt": "The Fine Print NFL Week 14 preview: all 15 games with kickoff time (ET), records and seeds, the modeled winner and win chance, the market line, our line and our score prediction from 10,000 simulations. Game of the Week: Chiefs at Bengals, Sunday.",
+ "text": "NFL Week 14: our picks and final scores, plus playoff scenarios\n\nChiefs-Bengals is the Week 14 game that matters most for the playoff race. Our model has five of the 15 games within a field goal.\n\n#FinePrintSports #NFL #ChiefsKingdom #RuleTheJungle",
+ "alt": "The Fine Print NFL Week 14 preview: all 15 games with kickoff time (ET), records and seeds, the modeled winner and win chance, the market line, our line and our final score pick. Our record this season through Week 13: 118-74 picking winners, 100-85-7 against the spread. Game of the Week: Chiefs at Bengals, Sunday.",
  "facts": {
   "week": 14,
   "games": 15,
   "game_of_the_week": [
    "Chiefs",
    "Bengals",
-   92
+   91
   ],
   "next_biggest": [
    [
@@ -19,9 +19,16 @@
     "Jaguars"
    ]
   ],
-  "games_inside_field_goal": 5
+  "games_inside_field_goal": 5,
+  "our_record": {
+   "through_week": 13,
+   "straight_up": "118-74",
+   "vs_spread_w_l_push": "100-85-7",
+   "week_13_straight_up": "7-7",
+   "week_13_vs_spread": "5-9-0"
+  }
  },
- "headline": "NFL Week 14: lines, score predictions and playoff scenarios",
+ "headline": "NFL Week 14: our picks and final scores, plus playoff scenarios",
  "plain": "Game of the Week: the Chiefs (9-3) at the Bengals (8-4), Sunday. No game this week does more to shape the playoff race.",
  "png2": "nfl_schedule_2026-12-09_stakes.png",
  "alt2": "The Fine Print Week 14 playoff scenarios: which teams can clinch a playoff spot or be eliminated with this week's results.",

@@ -1,0 +1,12 @@
+{
+  "x": "https://x.com/i/status/2130536233709240583",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n47n7xaurj2d",
+  "updated_at": "2026-12-09T05:33:18.402214+00:00",
+  "copy_editor": {
+    "verdict": "PASS",
+    "problems": [],
+    "before": "Game of the Night\n\nSpurs 109, Grizzlies 91\n\nMemphis scored 2 points after the 4:16 mark of the fourth quarter. Victor Wembanyama had 35 points and 14 rebounds.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #PorVida #GrindCity",
+    "after": "Game of the Night\n\nSpurs 109, Grizzlies 91\n\nMemphis scored 2 points after the 4:16 mark of the fourth quarter. Victor Wembanyama had 35 points and 14 rebounds.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #PorVida #GrindCity",
+    "model": "claude-sonnet-5-5"
+  }
+}

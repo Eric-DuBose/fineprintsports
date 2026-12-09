@@ -1,0 +1,15 @@
+{
+  "x": "https://x.com/i/status/2130507680749879405",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n47gv3evkh2h",
+  "updated_at": "2026-12-09T03:39:51.360302+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Wrong shot count in the hook: the 32-18 shots on goal were for Edmonton versus Minnesota, so the numbers check out, but the story does not mention that the 58% offensive-zone time and shots are different measures. This is fine. The real issue is the closer: \"Open the graphic to see the win chance after each goal\" is a generic filler instruction rather than a hook, and the graphic's own peak-win-chance fact is a better, specific payoff.",
+      "The story leaves out the surprising true detail that Minnesota led in win chance early (56% peak with 16:36 left in the first) before Edmonton took over, which is the real reason to open the graphic."
+    ],
+    "before": "Game of the Night: Oilers 5, Wild 1\n\nMinnesota had 58% of the offensive-zone time. Edmonton still outshot them 32-18. Open the graphic to see the win chance after each goal.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #LetsGoOilers #MNWild",
+    "after": "Game of the Night: Oilers 5, Wild 1\n\nMinnesota had 58% of the offensive-zone time and a 56% win chance early in the first. Edmonton still outshot them 32-18 and pulled away.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #LetsGoOilers #MNWild",
+    "model": "claude-sonnet-5-5"
+  }
+}

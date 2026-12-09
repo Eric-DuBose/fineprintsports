@@ -905,17 +905,14 @@ def stakes(wk, wkg, SG, rec, TMS, g, out, pub, games_csv=None):
                 part += block(T, f"clinches the {DIV_OF[T]} title with:", r["division"])
             if isinstance(r.get("berth"), list) and r["berth"]:
                 part += block(T, "clinches a playoff berth with:", r["berth"])
-            if isinstance(r.get("elim"), list) and r["elim"]:
-                part += block(T, "is eliminated from playoff contention with:", r["elim"])
         body_c += f'<div class="confh">{c}</div>' + (part or f'<div class="none">Nothing can be settled in the {c} in Week {wk}.</div>')
     out_txt = lambda ts: ", ".join(tn(t) for t in ts) or "none"
     ai = [t for t, r in R.items() if r.get("berth") == "already"]
-    ao = [t for t, r in R.items() if r.get("elim") == "already"]
     status = (f'<div class="sec">ALREADY DECIDED ENTERING WEEK {wk}</div><div class="elim">'
-              f'<b>Clinched a playoff spot:</b> {out_txt(ai)}<br><b>Eliminated:</b> {out_txt(ao)}</div>')
+              f'<b>Clinched a playoff spot:</b> {out_txt(ai)}</div>')
     body = f"""<div class="card theme-pressbox">{mast(pub)}
       <header class="top"><h1>Week {wk} Playoff Scenarios</h1></header>
-      <div class="sec">WHAT CAN BE SETTLED THIS WEEK</div>
+      <div class="sec">CLINCHING SCENARIOS THIS WEEK</div>
       {body_c}
       {status}
       <footer><div>Each line is a set of this week's results that settles it no matter how every other game this season ends,

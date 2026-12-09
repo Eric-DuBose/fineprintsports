@@ -1,0 +1,12 @@
+{
+  "x": "https://x.com/i/status/2130543064452333696",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n47oqj44dd2a",
+  "updated_at": "2026-12-09T06:00:27.805619+00:00",
+  "copy_editor": {
+    "verdict": "PASS",
+    "problems": [],
+    "before": "Sharks 5, Kraken 4 (OT)\n\nSeattle had a 93% win chance with 13:06 left. Then San Jose scored three straight goals. The graphic shows how each goal moved the odds.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #SeaKraken #TheFutureIsTeal",
+    "after": "Sharks 5, Kraken 4 (OT)\n\nSeattle had a 93% win chance with 13:06 left. Then San Jose scored three straight goals. The graphic shows how each goal moved the odds.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #SeaKraken #TheFutureIsTeal",
+    "model": "claude-sonnet-5-5"
+  }
+}

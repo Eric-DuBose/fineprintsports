@@ -1,0 +1,25 @@
+{
+ "fine_print": "Philadelphia outshot Winnipeg 40-19 and won the expected goals (xG) battle 5.99 to 2.20. Winnipeg turned its 2.20 into four goals, and N. Daws stopped 37 of 40 shots.",
+ "vt": "Replaying every shot at league-average goaltending, Philadelphia wins 93.8% of the time. Winnipeg scored four goals on 2.20 expected, and N. Daws saved 37 of 40 shots.",
+ "post": "Philadelphia fired 40 shots to Winnipeg's 19 and lost anyway. Open the graphic to see how much N. Daws saved above expected.",
+ "alt": "Recap graphic for the Winnipeg-Philadelphia game. Winnipeg 4, Philadelphia 3. Shots on goal: Philadelphia 40, Winnipeg 19. Expected goals: Philadelphia 5.99, Winnipeg 2.20. Deserve to Win meter: Philadelphia 93.8%, Winnipeg 6.2%. N. Daws stopped 37 of 40 shots for Winnipeg, 3.0 goals above expected. J. Woll stopped 15 of 19 for Philadelphia. Philadelphia held 64% of offensive zone time.",
+ "calls": [
+  [
+   "40-19",
+   "Shots on goal for Philadelphia"
+  ],
+  [
+   "64-31",
+   "Unblocked shots, Philadelphia more than doubling Winnipeg"
+  ],
+  [
+   "+3.0",
+   "Goals saved above expected by N. Daws (37 of 40)"
+  ],
+  [
+   "64%",
+   "Share of offensive zone time, Philadelphia (Winnipeg 36%)"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

@@ -1,0 +1,117 @@
+{
+ "text": "Senators 6, Ducks 1\n\nAnaheim held 55% of the offensive zone time and still lost. Open the graphic to see where Ottawa's chances came from.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #FlyTogether #GoSensGo",
+ "text_bsky": "Senators 6, Ducks 1\n\nAnaheim held 55% of the offensive zone time and still lost. Open the graphic to see where Ottawa's chances came from.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #FlyTogether #GoSensGo",
+ "alt": "Recap graphic for Ottawa's 6-1 win over Anaheim. It shows expected goals at 3.39 for Ottawa and 1.82 for Anaheim, Anaheim's 47% peak win chance with 7:24 left in the second, faceoffs won 34-20 by Ottawa, L. Dostal's 12 saves on 17 shots, and Anaheim's 55% share of offensive zone time. Deserve to Win: Ottawa 77.4%, Anaheim 22.6%.",
+ "game_id": "2026020487",
+ "png": "2026020487.png",
+ "facts": {
+  "game_id": 2026020487,
+  "final": "Ducks 1, Senators 6",
+  "winner": "Ottawa",
+  "loser": "Anaheim",
+  "home": "Ottawa",
+  "away": "Anaheim",
+  "game_of_the_night": false,
+  "records_after": {
+   "Anaheim": "14-16-2, 30 pts",
+   "Ottawa": "21-9-3, 45 pts"
+  },
+  "shots_on_goal": {
+   "Anaheim": 23,
+   "Ottawa": 27
+  },
+  "unblocked_shots": {
+   "Anaheim": 35,
+   "Ottawa": 40
+  },
+  "xg_all": {
+   "Anaheim": 1.82,
+   "Ottawa": 3.39
+  },
+  "xg_5v5": {
+   "Anaheim": 1.82,
+   "Ottawa": 2.35
+  },
+  "deserve_to_win_pct": {
+   "Anaheim": 22.6,
+   "Ottawa": 77.4
+  },
+  "loser_peak_win_chance": {
+   "pct": 47,
+   "when": "7:24 left in the second"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   71,
+   53,
+   74,
+   88,
+   97,
+   99,
+   100
+  ],
+  "offensive_zone_time_pct": {
+   "Anaheim": 55,
+   "Ottawa": 45
+  },
+  "faceoffs_won": {
+   "Anaheim": 20,
+   "Ottawa": 34
+  },
+  "faceoff_impact_win_chance_points_to_away": 6.2,
+  "power_plays_goals": {
+   "Anaheim": "1 (0)",
+   "Ottawa": "3 (2)"
+  },
+  "goalies": {
+   "OTT": [
+    {
+     "name": "L. Ullmark",
+     "saves": 22,
+     "shots": 23,
+     "gsax": 0.82,
+     "pctile_vs_nhl_starts": 69
+    }
+   ],
+   "ANA": [
+    {
+     "name": "L. Dostal",
+     "saves": 12,
+     "shots": 17,
+     "gsax": -2.99,
+     "pctile_vs_nhl_starts": 3
+    },
+    {
+     "name": "V. Husso",
+     "saves": 9,
+     "shots": 10,
+     "gsax": 0.38,
+     "pctile_vs_nhl_starts": 58
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Tim Stützle",
+    "team": "OTT",
+    "game_score": 1.9,
+    "line": "1 goal, 1 assist, 0.57 individual xG, 3 shots"
+   },
+   {
+    "name": "Michael Amadio",
+    "team": "OTT",
+    "game_score": 1.9,
+    "line": "1 goal, 1 assist, 0.32 individual xG, 2 shots"
+   },
+   {
+    "name": "Claude Giroux",
+    "team": "OTT",
+    "game_score": 1.67,
+    "line": "2 assists, 0.02 individual xG, 1 shot"
+   }
+  ]
+ },
+ "headline": "Senators 6, Ducks 1",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude"
+}

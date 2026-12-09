@@ -1,0 +1,25 @@
+{
+ "fine_print": "Anaheim held 55% of the offensive zone time, yet Ottawa generated 3.39 expected goals to Anaheim's 1.82. Ottawa's six goals beat that number, and Anaheim's one goal came up short of its own.",
+ "vt": "Replaying every shot at league-average goaltending, Ottawa wins 77.4% of the time. Ottawa scored six on 3.39 expected goals, while L. Dostal stopped 12 of 17 shots, 3.0 goals worse than expected.",
+ "post": "Anaheim held 55% of the offensive zone time and still lost. Open the graphic to see where Ottawa's chances came from.",
+ "alt": "Recap graphic for Ottawa's 6-1 win over Anaheim. It shows expected goals at 3.39 for Ottawa and 1.82 for Anaheim, Anaheim's 47% peak win chance with 7:24 left in the second, faceoffs won 34-20 by Ottawa, L. Dostal's 12 saves on 17 shots, and Anaheim's 55% share of offensive zone time. Deserve to Win: Ottawa 77.4%, Anaheim 22.6%.",
+ "calls": [
+  [
+   "47%",
+   "Anaheim's peak win chance, with 7:24 left in the second"
+  ],
+  [
+   "34-20",
+   "Faceoffs won, Ottawa to Anaheim"
+  ],
+  [
+   "12-17",
+   "Saves by L. Dostal on 17 shots"
+  ],
+  [
+   "55%",
+   "Anaheim's share of offensive zone time"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

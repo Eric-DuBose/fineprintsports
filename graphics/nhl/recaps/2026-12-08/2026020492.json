@@ -1,0 +1,110 @@
+{
+ "text": "Jets 4, Flyers 3\n\nPhiladelphia fired 40 shots to Winnipeg's 19 and lost anyway. Open the graphic to see how much N. Daws saved above expected.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #LetsGoFlyers #GoJetsGo",
+ "text_bsky": "Jets 4, Flyers 3\n\nPhiladelphia fired 40 shots to Winnipeg's 19 and lost anyway. Open the graphic to see how much N. Daws saved above expected.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #LetsGoFlyers #GoJetsGo",
+ "alt": "Recap graphic for the Winnipeg-Philadelphia game. Winnipeg 4, Philadelphia 3. Shots on goal: Philadelphia 40, Winnipeg 19. Expected goals: Philadelphia 5.99, Winnipeg 2.20. Deserve to Win meter: Philadelphia 93.8%, Winnipeg 6.2%. N. Daws stopped 37 of 40 shots for Winnipeg, 3.0 goals above expected. J. Woll stopped 15 of 19 for Philadelphia. Philadelphia held 64% of offensive zone time.",
+ "game_id": "2026020492",
+ "png": "2026020492.png",
+ "facts": {
+  "game_id": 2026020492,
+  "final": "Flyers 3, Jets 4",
+  "winner": "Winnipeg",
+  "loser": "Philadelphia",
+  "home": "Winnipeg",
+  "away": "Philadelphia",
+  "game_of_the_night": false,
+  "records_after": {
+   "Philadelphia": "10-17-6, 26 pts",
+   "Winnipeg": "15-13-5, 35 pts"
+  },
+  "shots_on_goal": {
+   "Philadelphia": 40,
+   "Winnipeg": 19
+  },
+  "unblocked_shots": {
+   "Philadelphia": 64,
+   "Winnipeg": 31
+  },
+  "xg_all": {
+   "Philadelphia": 5.99,
+   "Winnipeg": 2.2
+  },
+  "xg_5v5": {
+   "Philadelphia": 5.29,
+   "Winnipeg": 2.04
+  },
+  "deserve_to_win_pct": {
+   "Philadelphia": 93.8,
+   "Winnipeg": 6.2
+  },
+  "loser_peak_win_chance": {
+   "pct": 47,
+   "when": "11:36 left in the second"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   70,
+   83,
+   71,
+   53,
+   73,
+   93,
+   84
+  ],
+  "offensive_zone_time_pct": {
+   "Philadelphia": 64,
+   "Winnipeg": 36
+  },
+  "faceoffs_won": {
+   "Philadelphia": 22,
+   "Winnipeg": 24
+  },
+  "faceoff_impact_win_chance_points_to_away": -2.1,
+  "power_plays_goals": {
+   "Philadelphia": "2 (0)",
+   "Winnipeg": "2 (1)"
+  },
+  "goalies": {
+   "WPG": [
+    {
+     "name": "N. Daws",
+     "saves": 37,
+     "shots": 40,
+     "gsax": 2.99,
+     "pctile_vs_nhl_starts": 98
+    }
+   ],
+   "PHI": [
+    {
+     "name": "J. Woll",
+     "saves": 15,
+     "shots": 19,
+     "gsax": -1.8,
+     "pctile_vs_nhl_starts": 12
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Michael Bunting",
+    "team": "PHI",
+    "game_score": 2.65,
+    "line": "1 goal, 2 assists, 0.72 individual xG, 4 shots"
+   },
+   {
+    "name": "Cole Koepke",
+    "team": "WPG",
+    "game_score": 1.82,
+    "line": "1 goal, 1 assist, 0.20 individual xG, 1 shot"
+   },
+   {
+    "name": "Mark Scheifele",
+    "team": "WPG",
+    "game_score": 1.55,
+    "line": "1 goal, 1 assist, 0.21 individual xG, 2 shots"
+   }
+  ]
+ },
+ "headline": "Jets 4, Flyers 3",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude"
+}

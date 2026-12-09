@@ -26,21 +26,9 @@ def lum(rgb):
     r, g_, b = map(f, rgb); return .2126 * r + .7152 * g_ + .0722 * b
 def contrast(a, b): la, lb = sorted([lum(hx(a)), lum(hx(b))], reverse=True); return (la + .05) / (lb + .05)
 def to_hex(rgb): return "#%02x%02x%02x" % tuple(int(v * 255) for v in rgb)
-def ink(c):
-    r, g_, b = hx(c); h_, l, s = colorsys.rgb_to_hls(r, g_, b)
-    if lum((r, g_, b)) < .012 and s > .15: l = max(l, .26)
-    while contrast(to_hex(colorsys.hls_to_rgb(h_, l, s)), PAPER) < 4.5 and l > .05: l -= .02
-    return to_hex(colorsys.hls_to_rgb(h_, l, s))
-def hued(c): r, g_, b = hx(c); return max(r, g_, b) - min(r, g_, b) >= .08
-def dist(a, b):
-    (r1, g1, b1), (r2, g2, b2) = [tuple(v * 255 for v in hx(x)) for x in (a, b)]; rm = (r1 + r2) / 2
-    return (((512 + rm) * (r1 - r2) ** 2 / 256) + 4 * (g1 - g2) ** 2 + ((767 - rm) * (b1 - b2) ** 2 / 256)) ** .5
-def palette(p, a):
-    out = [ink("#" + c) for c in (p, a) if isinstance(c, str) and hued("#" + c)]
-    return list(dict.fromkeys(out)) or [INK]
-HP, AP = palette(g.home_color, g.home_alt), palette(g.away_color, g.away_alt)
-pair = next(((h, a) for h in HP for a in AP if dist(h, a) >= 150), (HP[0], AP[-1]))
-COL = {H: pair[0], A: pair[1]}; COL.update(STORY.get("colors", {}))
+from teams import team_inks   # house team colours: exact brand hexes, perceptual clash check, secondary fallback (same as NHL)
+_ca, _ch = team_inks(A, H)
+COL = {H: _ch, A: _ca}; COL.update(STORY.get("colors", {}))
 sg = lambda x, d=1: (f"{x:+.{d}f}" if round(x, d) != 0 else f"{0:.{d}f}").replace("-", "−")
 pct = lambda x: f"{100 * x:.0f}%"
 

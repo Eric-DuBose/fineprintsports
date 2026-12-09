@@ -1,0 +1,25 @@
+{
+ "nba-standings": {
+  "text": "NBA standings through Dec 8\n\nThe Rockets have won six straight and are the hottest team in the league. The Spurs (20-5) and 76ers (18-6) hold the top spots in the West and East.\n\n#FinePrintSports #NBA #MadeForThis #PorVida #AllFire",
+  "alt": "The Fine Print NBA standings through Dec 8: both conferences with record, win percentage, games back, points for and against, differential, last 10, streak, wins above or below what the margin predicts, and projected wins. Play-in seeds 7 to 10 are shaded gold, teams outside are gray. Philadelphia lead the East at 18-6; San Antonio lead the West at 20-5.",
+  "png": "standings/nba_standings_2026-12-09.png",
+  "headline": "NBA standings through Dec 8",
+  "facts": {
+   "east_leader": [
+    "76ers",
+    "18-6"
+   ],
+   "west_leader": [
+    "Spurs",
+    "20-5"
+   ],
+   "hottest": [
+    "Rockets",
+    "18-5",
+    "W6",
+    "8-2"
+   ]
+  },
+  "plain": "The 76ers (18-6) lead the East and the Spurs (20-5) lead the West. The Rockets (18-5) have won 6 straight, the best run in the league right now."
+ }
+}

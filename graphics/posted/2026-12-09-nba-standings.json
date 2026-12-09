@@ -1,0 +1,17 @@
+{
+  "x": "https://x.com/i/status/2130696561336132016",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4aqt5i2q32a",
+  "updated_at": "2026-12-09T16:10:23.525409+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Two stories compete and the second only restates the standings table (leaders and records are the first thing anyone sees), so it adds no hook.",
+      "\"Hottest team in the league\" is not checkable. Houston's six-game streak is the longest among the teams in the graphic, but other teams are also hot (Boston W4, Minnesota W4, San Antonio W3), and 'hottest' is a judgment call.",
+      "\"The 76ers\" and \"Spurs\" nicknames are fine, but the line is two sentences that make separate points and the second repeats the headline-level standings.",
+      "Houston's 18-5 record and 8-2 last 10 are in the facts and make a better, checkable hook, and the West race is tight (Houston and the Lakers are both 18-5, one game behind San Antonio)."
+    ],
+    "before": "NBA standings through Dec 8\n\nThe Rockets have won six straight and are the hottest team in the league. The Spurs (20-5) and 76ers (18-6) hold the top spots in the West and East.\n\n#FinePrintSports #NBA #MadeForThis #PorVida #AllFire",
+    "after": "NBA standings through Dec 8\n\nThe Rockets have won six straight and are 18-5, one game behind the Spurs (20-5) in the West. Philadelphia leads the East at 18-6.\n\n#FinePrintSports #NBA #MadeForThis #PorVida #AllFire",
+    "model": "claude-sonnet-5-5"
+  }
+}

@@ -2,7 +2,8 @@
 
 Each week is picked with ratings fit only on games finished before that week (plus last season's carryover),
 so no pick ever sees its own result. Straight up = sign of our expected margin; against the spread = our line vs
-spread_line in the nflverse schedule file (positive = home favored). Ties and pushes are counted apart.
+spread_line in the nflverse schedule file (positive = home favored), using our line rounded to the half point we print.
+Ties and pushes are counted apart; a game where our printed line equals the market line has no ATS pick.
 
     python nfl/pick_record.py                 # this season, every finished week
     python nfl/pick_record.py --seasons 2021-2025 --no-carry   # compare without the carryover
@@ -31,12 +32,20 @@ def picks(G, season, carry=True):
     return pd.DataFrame(rows)
 
 
+def half(x):
+    """Our published line: always a whole or half point (Eric, Dec 9 2026)."""
+    return np.round(np.asarray(x, float) * 2) / 2
+
+
 def record(P):
+    """Straight up: the side of our line. Against the spread: our printed half-point line vs the market line; when the two
+    are the same number we have no side, so that game is left out."""
     su = P[P.result != 0]
     w = int(((su.line > 0) == (su.result > 0)).sum())
-    a = P[P.spread.notna() & (P.line != P.spread)]
+    P = P.assign(line_h=half(P.line))
+    a = P[P.spread.notna() & (P.line_h != P.spread)]
     c = a.result - a.spread
-    aw = int((((c > 0) & (a.line > a.spread)) | ((c < 0) & (a.line < a.spread))).sum()); push = int((c == 0).sum())
+    aw = int((((c > 0) & (a.line_h > a.spread)) | ((c < 0) & (a.line_h < a.spread))).sum()); push = int((c == 0).sum())
     al = len(a) - aw - push
     return {"games": len(P), "su": f"{w}-{len(su) - w}", "su_pct": round(w / max(len(su), 1), 3),
             "ats": f"{aw}-{al}-{push}", "ats_pct": round(aw / max(aw + al, 1), 3),

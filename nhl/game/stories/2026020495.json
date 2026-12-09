@@ -1,0 +1,25 @@
+{
+ "fine_print": "Seattle led 4-2 with 13:06 left and a 93% win chance, then San Jose scored three straight, the last one 3:52 into overtime. San Jose also won the expected goals (xG) battle 3.21 to 2.11.",
+ "vt": "Replaying every shot at league-average goaltending, San Jose wins 69.0% of the time. Its finishing did the work: five goals on 3.21 expected, with Seattle's four on 2.11.",
+ "post": "Seattle had a 93% win chance with 13:06 left. Then San Jose scored three straight goals. The graphic shows how each goal moved the odds.",
+ "alt": "Win probability graphic for the San Jose Sharks' 5-4 overtime win over the Seattle Kraken. Seattle's chance peaked at 93% with 13:06 left, after Vince Dunn's power-play goal made it 4-2. San Jose then scored three straight goals, reaching 100% on Will Smith's goal 3:52 into overtime. Shots on goal: San Jose 39, Seattle 19. Expected goals: San Jose 3.21, Seattle 2.11. Deserve to Win: San Jose 69%, Seattle 31%.",
+ "calls": [
+  [
+   "93%",
+   "Seattle's best win chance, with 13:06 left and leading 4-2"
+  ],
+  [
+   "39-19",
+   "Shots on goal for San Jose, to Seattle's 19"
+  ],
+  [
+   "55-29",
+   "Unblocked shot attempts for San Jose, to Seattle's 29"
+  ],
+  [
+   "-2.3",
+   "Goals saved above expected, Askarov (2 saves on 5 shots)"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

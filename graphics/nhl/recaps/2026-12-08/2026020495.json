@@ -1,0 +1,119 @@
+{
+ "text": "Sharks 5, Kraken 4 (OT)\n\nSeattle had a 93% win chance with 13:06 left. Then San Jose scored three straight goals. The graphic shows how each goal moved the odds.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #SeaKraken #TheFutureIsTeal",
+ "text_bsky": "Sharks 5, Kraken 4 (OT)\n\nSeattle had a 93% win chance with 13:06 left. Then San Jose scored three straight goals. The graphic shows how each goal moved the odds.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #SeaKraken #TheFutureIsTeal",
+ "alt": "Win probability graphic for the San Jose Sharks' 5-4 overtime win over the Seattle Kraken. Seattle's chance peaked at 93% with 13:06 left, after Vince Dunn's power-play goal made it 4-2. San Jose then scored three straight goals, reaching 100% on Will Smith's goal 3:52 into overtime. Shots on goal: San Jose 39, Seattle 19. Expected goals: San Jose 3.21, Seattle 2.11. Deserve to Win: San Jose 69%, Seattle 31%.",
+ "game_id": "2026020495",
+ "png": "2026020495.png",
+ "facts": {
+  "game_id": 2026020495,
+  "final": "Kraken 4, Sharks 5 (OT)",
+  "winner": "San Jose",
+  "loser": "Seattle",
+  "home": "San Jose",
+  "away": "Seattle",
+  "game_of_the_night": false,
+  "records_after": {
+   "Seattle": "14-12-3, 31 pts",
+   "San Jose": "14-17-3, 31 pts"
+  },
+  "shots_on_goal": {
+   "Seattle": 19,
+   "San Jose": 39
+  },
+  "unblocked_shots": {
+   "Seattle": 29,
+   "San Jose": 55
+  },
+  "xg_all": {
+   "Seattle": 2.11,
+   "San Jose": 3.21
+  },
+  "xg_5v5": {
+   "Seattle": 1.34,
+   "San Jose": 2.29
+  },
+  "deserve_to_win_pct": {
+   "Seattle": 31.0,
+   "San Jose": 69.0
+  },
+  "loser_peak_win_chance": {
+   "pct": 93,
+   "when": "13:06 left"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   37,
+   23,
+   12,
+   21,
+   25,
+   8,
+   22,
+   52,
+   100
+  ],
+  "offensive_zone_time_pct": {
+   "Seattle": 50,
+   "San Jose": 50
+  },
+  "faceoffs_won": {
+   "Seattle": 34,
+   "San Jose": 29
+  },
+  "faceoff_impact_win_chance_points_to_away": -11.0,
+  "power_plays_goals": {
+   "Seattle": "3 (1)",
+   "San Jose": "4 (1)"
+  },
+  "goalies": {
+   "SJS": [
+    {
+     "name": "Y. Askarov",
+     "saves": 2,
+     "shots": 5,
+     "gsax": -2.31,
+     "pctile_vs_nhl_starts": 7
+    },
+    {
+     "name": "A. Nedeljkovic",
+     "saves": 13,
+     "shots": 14,
+     "gsax": 0.42,
+     "pctile_vs_nhl_starts": 58
+    }
+   ],
+   "SEA": [
+    {
+     "name": "N. Kokko",
+     "saves": 34,
+     "shots": 39,
+     "gsax": -1.79,
+     "pctile_vs_nhl_starts": 12
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Macklin Celebrini",
+    "team": "SJS",
+    "game_score": 2.31,
+    "line": "3 assists, 0.90 individual xG, 5 shots"
+   },
+   {
+    "name": "Tyler Toffoli",
+    "team": "SJS",
+    "game_score": 2.11,
+    "line": "2 goals, 0.43 individual xG, 2 shots"
+   },
+   {
+    "name": "Alexander Wennberg",
+    "team": "SJS",
+    "game_score": 2.07,
+    "line": "1 goal, 1 assist, 0.05 individual xG, 2 shots"
+   }
+  ]
+ },
+ "headline": "Sharks 5, Kraken 4 (OT)",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude"
+}

@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2130494890547044654",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n47e27vbvg2l",
+  "updated_at": "2026-12-09T02:49:02.731202+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Second sentence is a generic 'open the graphic' prompt and gives the fan no hook.",
+      "The offensive zone time claim is true (55%), but the story stops there. A fan needs the surprising payoff: Anaheim had more zone time and still lost 6-1, and the goalie gap is the clear reason.",
+      "The story is sound on facts but wastes the strongest checkable detail: Anaheim's 47% peak win chance with 7:24 left in the second, then Ottawa scored four straight."
+    ],
+    "before": "Senators 6, Ducks 1\n\nAnaheim held 55% of the offensive zone time and still lost. Open the graphic to see where Ottawa's chances came from.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #FlyTogether #GoSensGo",
+    "after": "Senators 6, Ducks 1\n\nAnaheim had 55% of the offensive zone time and still lost big. The Ducks peaked at a 47% win chance in the second, then L. Dostal stopped 12 of 17 shots.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #FlyTogether #GoSensGo",
+    "model": "claude-sonnet-5-5"
+  }
+}

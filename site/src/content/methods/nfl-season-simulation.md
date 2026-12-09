@@ -26,8 +26,12 @@ preview page shows each game's modeled margin, win chance and most likely final 
 ## Ratings
 Ratings come from two ridge regressions on this season's played games.
 
-**Margin.** For each game, $\text{home margin} = h\cdot[\text{not neutral}] + r_{\text{home}} - r_{\text{away}} + \text{error}$. Ratings are
-shrunk toward zero (penalty 3, worth about three games of evidence) and $h$ toward 1.5 points (penalty 20), then re-centered to mean zero.
+**Margin.** For each game, $\text{home margin} = h\cdot[\text{not neutral}] + r_{\text{home}} - r_{\text{away}} + \text{error}$. Each rating is
+pulled toward a starting value of half of that team's rating from last season (penalty 8, worth about eight games of evidence) and $h$
+toward 1.5 points (penalty 20), then re-centered to mean zero. Last season's ratings come from the same regression with a lighter
+penalty (3) toward zero. The carryover share and the penalty were picked by replaying 2021 to 2025 week by week, each week rated only
+on earlier games, and keeping the pair with the smallest margin error. Early in a season this gives the model a real opinion; by
+December this season's games carry most of the weight. `nfl/pick_record.py` replays any season the same way and prints the record.
 
 **Scoring.** For each team-game, $\text{points} = \mu + o_{\text{team}} + d_{\text{opponent}} + h_{\text{pts}}\cdot[\text{home}] + \text{error}$, with a heavier
 penalty (15), because points scored and allowed are noisier than margin.

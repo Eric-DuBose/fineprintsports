@@ -5,6 +5,9 @@
 Method (full write-up: site/src/content/methods/nfl-season-simulation.md):
   1. Ratings. Ridge regressions on this season's games give each team a power rating (points of margin vs an average
      team, adjusted for opponent and home field) plus offense and defense scoring ratings for the game total.
+     The power ratings start from half of last season's rating (PRIOR_CARRY) and this season's games pull them away
+     from it (LAM_TEAM sets how hard), so Week 1 has a real opinion instead of picking every home team.
+     Tuned walk-forward on 2021-25 (lowest margin error); see prior_ratings().
   2. Each game: expected margin = home edge + rating gap (+ small rest-days adjustment); expected total from the scoring
      ratings (+ weather when the schedule file has it). Margin ~ Normal(m, 13), total ~ Normal(t, 9.5).
   3. Each simulated season first draws one rating shock per team (sd 2 points: "we may have this team wrong"), so a
@@ -28,6 +31,9 @@ IX = {t: i for i, t in enumerate(TEAMS)}
 DIV_ID = np.array([next(i for i, ts in enumerate(DIVS.values()) if t in ts) for t in TEAMS])
 CONF_ID = DIV_ID // 4
 SD_MARGIN, SD_TOTAL, RATING_SD, HFA_PRIOR = 13.0, 9.5, 2.0, 1.5
+PRIOR_CARRY = 0.5    # share of last season's power rating carried into this season
+LAM_TEAM = 8.0       # ridge weight pulling each team toward that start (was 3.0 toward zero, before the carryover)
+PRIOR_LAM = 3.0      # ridge weight used when rating last season itself
 REST_PTS = 0.35      # points per day of rest advantage (capped at 3 days)
 GAMES_PER = 17
 
@@ -37,18 +43,37 @@ def ridge(X, y, lam, prior=None):
     return np.linalg.solve(X.T @ X + np.diag(lam), X.T @ y + lam * prior)
 
 
-def fit(done):
+def margin_ratings(done, prior=None, lam_team=LAM_TEAM):
+    """Ridge: home margin = hfa*(not neutral) + r_home - r_away, each r pulled toward prior (zeros if None)."""
+    k = len(TEAMS)
+    pr = np.r_[np.zeros(k) if prior is None else np.asarray(prior, float), HFA_PRIOR]
+    if not len(done):
+        return pr[:k] - pr[:k].mean(), HFA_PRIOR
+    n = len(done)
+    h = done.home_team.map(IX).to_numpy(); a = done.away_team.map(IX).to_numpy()
+    X = np.zeros((n, k + 1)); X[np.arange(n), h] = 1; X[np.arange(n), a] = -1; X[:, -1] = (done.location != "Neutral").to_numpy()
+    b = ridge(X, (done.home_score - done.away_score).to_numpy(float), np.r_[np.full(k, lam_team), 20.0], pr)
+    return b[:k] - b[:k].mean(), b[-1]
+
+
+def prior_ratings(games, season):
+    """PRIOR_CARRY x last season's power ratings (regular season, rated with PRIOR_LAM toward zero). Zeros if missing."""
+    last = games[(games.season == season - 1) & (games.game_type == "REG") & games.home_score.notna() & games.away_score.notna()]
+    if not len(last):
+        return np.zeros(len(TEAMS))
+    r, _ = margin_ratings(last, None, PRIOR_LAM)
+    return PRIOR_CARRY * r
+
+
+def fit(done, prior=None):
     """Margin ratings r, home edge, scoring ratings (off, dfn), league mean points per team-game."""
     n, k = len(done), len(TEAMS)
     h = done.home_team.map(IX).to_numpy(); a = done.away_team.map(IX).to_numpy()
     neutral = (done.location == "Neutral").to_numpy()
     hs, as_ = done.home_score.to_numpy(float), done.away_score.to_numpy(float)
-    X = np.zeros((n, k + 1)); X[np.arange(n), h] = 1; X[np.arange(n), a] = -1; X[:, -1] = ~neutral
-    lam = np.r_[np.full(k, 3.0), 20.0]; prior = np.r_[np.zeros(k), HFA_PRIOR]
-    b = ridge(X, hs - as_, lam, prior)
-    r = b[:k] - b[:k].mean(); hfa = b[-1]
+    r, hfa = margin_ratings(done, prior)
     # scoring: pts = mu + off[team] + dfn[opp] + hfa_pts*home   (dfn > 0 = leaky defense)
-    mu = (hs.sum() + as_.sum()) / (2 * n)
+    mu = (hs.sum() + as_.sum()) / (2 * n) if n else 22.0   # no games yet: a typical NFL team-game
     X2 = np.zeros((2 * n, 2 * k + 1)); y2 = np.r_[hs, as_] - mu
     X2[np.arange(n), h] = 1; X2[np.arange(n), k + a] = 1; X2[np.arange(n), -1] = ~neutral
     X2[n + np.arange(n), a] = 1; X2[n + np.arange(n), k + h] = 1
@@ -113,11 +138,11 @@ def playoffs(seed_of, r, hfa, rng):
 
 def run(games_csv, season=2026, S=10000, seed=7, upcoming_from=None):
     rng = np.random.default_rng(seed)
-    g = pd.read_csv(games_csv, low_memory=False)
-    g = g[(g.season == season) & (g.game_type == "REG")].copy()
+    allg = pd.read_csv(games_csv, low_memory=False)
+    g = allg[(allg.season == season) & (allg.game_type == "REG")].copy()
     g["done"] = g.home_score.notna() & g.away_score.notna()
     done, left = g[g.done], g[~g.done].sort_values(["week", "gameday", "gametime"]).reset_index(drop=True)
-    r0, hfa, off, dfn, mu = fit(done)
+    r0, hfa, off, dfn, mu = fit(done, prior_ratings(allg, season))
 
     # played-game tallies
     wins0 = np.zeros(32); ties0 = np.zeros(32); loss0 = np.zeros(32)

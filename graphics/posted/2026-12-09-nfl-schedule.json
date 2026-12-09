@@ -1,0 +1,12 @@
+{
+  "x": "https://x.com/i/status/2130710539269542193",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4atwhsst72m",
+  "updated_at": "2026-12-09T17:05:56.316382+00:00",
+  "copy_editor": {
+    "verdict": "PASS",
+    "problems": [],
+    "before": "NFL Week 14: our picks and final scores\n\nChiefs vs. Bengals is the game to watch in Week 14. Five of the 15 games on the slate look close enough to come down to a field goal.\n\n#FinePrintSports #NFL #ChiefsKingdom #RuleTheJungle",
+    "after": "NFL Week 14: our picks and final scores\n\nChiefs vs. Bengals is the game to watch in Week 14. Five of the 15 games on the slate look close enough to come down to a field goal.\n\n#FinePrintSports #NFL #ChiefsKingdom #RuleTheJungle",
+    "model": "claude-sonnet-5-5"
+  }
+}

@@ -1,0 +1,25 @@
+{
+ "fine_print": "Pittsburgh scored five on 2.77 expected goals (xG), while Chicago managed three on 2.66. Chicago's S. Knight saved 3 of 6, 2.3 goals worse than expected.",
+ "vt": "Replaying every shot at league-average goaltending, Chicago wins 63.5% of the time. Pittsburgh's finishing turned 2.77 expected goals into five, and S. Knight finished 2.3 goals below expected in net.",
+ "post": "Chicago had more shots on goal, 21-19, and still lost. Open the image to see where the gap came from.",
+ "alt": "Recap graphic for Pittsburgh 5, Chicago 3. Chicago's Deserve to Win share is 63.5% against Pittsburgh's 36.5%. Shots on goal: Chicago 21, Pittsburgh 19. Expected goals (xG): Pittsburgh 2.77, Chicago 2.66. S. Knight saved 3 of 6 for Chicago, 2.3 goals worse than expected. Chicago's peak win chance was 48% with 2:36 left.",
+ "calls": [
+  [
+   "63.5%",
+   "Chicago's Deserve to Win share, to Pittsburgh's 36.5%"
+  ],
+  [
+   "2.77",
+   "Expected goals (xG) for Pittsburgh, to Chicago's 2.66"
+  ],
+  [
+   "-2.3",
+   "Goals saved above expected by S. Knight, who stopped 3 of 6"
+  ],
+  [
+   "48%",
+   "Chicago's peak win chance, 2:36 left, before Lizotte's goal"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

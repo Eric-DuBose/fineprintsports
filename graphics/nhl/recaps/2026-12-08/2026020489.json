@@ -1,0 +1,118 @@
+{
+ "text": "Penguins 5, Blackhawks 3\n\nChicago had more shots on goal, 21-19, and still lost. Open the image to see where the gap came from.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Blackhawks #LetsGoPens",
+ "text_bsky": "Penguins 5, Blackhawks 3\n\nChicago had more shots on goal, 21-19, and still lost. Open the image to see where the gap came from.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Blackhawks #LetsGoPens",
+ "alt": "Recap graphic for Pittsburgh 5, Chicago 3. Chicago's Deserve to Win share is 63.5% against Pittsburgh's 36.5%. Shots on goal: Chicago 21, Pittsburgh 19. Expected goals (xG): Pittsburgh 2.77, Chicago 2.66. S. Knight saved 3 of 6 for Chicago, 2.3 goals worse than expected. Chicago's peak win chance was 48% with 2:36 left.",
+ "game_id": "2026020489",
+ "png": "2026020489.png",
+ "facts": {
+  "game_id": 2026020489,
+  "final": "Blackhawks 3, Penguins 5",
+  "winner": "Pittsburgh",
+  "loser": "Chicago",
+  "home": "Pittsburgh",
+  "away": "Chicago",
+  "game_of_the_night": false,
+  "records_after": {
+   "Chicago": "12-18-2, 26 pts",
+   "Pittsburgh": "12-17-2, 26 pts"
+  },
+  "shots_on_goal": {
+   "Chicago": 21,
+   "Pittsburgh": 19
+  },
+  "unblocked_shots": {
+   "Chicago": 34,
+   "Pittsburgh": 33
+  },
+  "xg_all": {
+   "Chicago": 2.66,
+   "Pittsburgh": 2.77
+  },
+  "xg_5v5": {
+   "Chicago": 2.11,
+   "Pittsburgh": 1.97
+  },
+  "deserve_to_win_pct": {
+   "Chicago": 63.5,
+   "Pittsburgh": 36.5
+  },
+  "loser_peak_win_chance": {
+   "pct": 48,
+   "when": "2:36 left"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   70,
+   84,
+   92,
+   94,
+   85,
+   52,
+   94,
+   100
+  ],
+  "offensive_zone_time_pct": {
+   "Chicago": 49,
+   "Pittsburgh": 51
+  },
+  "faceoffs_won": {
+   "Chicago": 22,
+   "Pittsburgh": 28
+  },
+  "faceoff_impact_win_chance_points_to_away": 0.6,
+  "power_plays_goals": {
+   "Chicago": "2 (0)",
+   "Pittsburgh": "1 (0)"
+  },
+  "goalies": {
+   "PIT": [
+    {
+     "name": "S. Murashov",
+     "saves": 18,
+     "shots": 21,
+     "gsax": -0.34,
+     "pctile_vs_nhl_starts": 37
+    }
+   ],
+   "CHI": [
+    {
+     "name": "S. Knight",
+     "saves": 3,
+     "shots": 6,
+     "gsax": -2.26,
+     "pctile_vs_nhl_starts": 8
+    },
+    {
+     "name": "D. Commesso",
+     "saves": 11,
+     "shots": 12,
+     "gsax": 0.23,
+     "pctile_vs_nhl_starts": 53
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Atley Calvert",
+    "team": "PIT",
+    "game_score": 2.89,
+    "line": "2 goals, 1 assist, 0.23 individual xG, 3 shots"
+   },
+   {
+    "name": "Blake Lizotte",
+    "team": "PIT",
+    "game_score": 2.02,
+    "line": "1 goal, 1 assist, 0.29 individual xG, 3 shots"
+   },
+   {
+    "name": "Declan Carlile",
+    "team": "PIT",
+    "game_score": 1.5,
+    "line": "2 assists, 0.03 individual xG, 0 shots"
+   }
+  ]
+ },
+ "headline": "Penguins 5, Blackhawks 3",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude"
+}

@@ -285,19 +285,19 @@ if(a.left<b.right-1&&b.left<a.right-1&&a.top<b.bottom-1&&b.top<a.bottom-1)bad.pu
 document.body.setAttribute('data-fit-problems',bad.join('; '))},300))</script>"""
 
 
-def shot(body, out, css_extra="", h_px=1500):
+def shot(body, out, css_extra="", h_px=1500, w_px=1200):
     base = (REPO / "templates/style.css").read_text() + (REPO / "templates/pressbox.css").read_text()
     out = pathlib.Path(out); out.parent.mkdir(parents=True, exist_ok=True)
     h = out.with_suffix(".html")
     h.write_text(f'<!doctype html><html><head><meta charset="utf-8"><style>{base}{CSS}{css_extra}</style></head>'
                  f'<body>{body}{FIT_JS}</body></html>')
     chk = subprocess.run(["google-chrome", "--headless=new", "--no-sandbox", "--disable-gpu", "--virtual-time-budget=2000",
-                          f"--window-size=1200,{h_px}", "--dump-dom", h.as_uri()], check=True, capture_output=True, text=True).stdout
+                          f"--window-size={w_px},{h_px}", "--dump-dom", h.as_uri()], check=True, capture_output=True, text=True).stdout
     m = re.search(r'data-fit-problems="([^"]*)"', chk)
     if m and m.group(1):
         raise SystemExit(f"Layout check failed for {out.name}: {m.group(1)}")
     subprocess.run(["google-chrome", "--headless=new", "--no-sandbox", "--disable-gpu", "--hide-scrollbars",
-                    "--force-device-scale-factor=2", f"--window-size=1200,{h_px}", f"--screenshot={out}", h.as_uri()],
+                    "--force-device-scale-factor=2", f"--window-size={w_px},{h_px}", f"--screenshot={out}", h.as_uri()],
                    check=True, capture_output=True)
     h.unlink()
 
@@ -357,13 +357,13 @@ tr.out td{background-color:#1A16120D}
 SC_CSS = """
 .top{align-items:center}
 .callout{text-align:right;font:700 62px Lora,serif;line-height:.98;white-space:nowrap;color:var(--ink);letter-spacing:-.01em}
-.hdr,.g{display:grid;grid-template-columns:50px 212px repeat(8,59px) 104px 146px 140px;gap:0;align-items:center}
-.hdr{padding:6px 0;font:800 12px Inter;letter-spacing:.03em;color:#3B342C;border-bottom:1px solid var(--ink);line-height:1.25}
+.hdr,.g{display:grid;grid-template-columns:56px 230px repeat(8,66px) 128px 168px 158px;gap:0;align-items:center}
+.hdr{padding:12px 0 10px;font:700 12px Inter;letter-spacing:.07em;color:#3B342C;border-bottom:1px solid var(--ink);line-height:1.45}
 .hdr div{text-align:center} .hdr div:nth-child(2){text-align:left;padding-left:10px}
 .chart{position:relative;flex:1;display:flex;flex-direction:column}
 .chart:before,.chart:after{content:'';position:absolute;top:0;bottom:0;width:1.5px;background:#1A161255;z-index:2;pointer-events:none}
-.chart:before{left:262px}.chart:after{left:734px}
-.day{font:800 12.5px Inter;letter-spacing:.16em;color:var(--gold);margin:8px 0 0;padding-bottom:3px;border-bottom:2px solid var(--ink)}
+.chart:before{left:286px}.chart:after{left:814px}
+.day{font:800 13px Inter;letter-spacing:.18em;color:var(--gold);margin:14px 0 0;padding-bottom:5px;border-bottom:2px solid var(--ink)}
 .rows{flex:1;display:flex;flex-direction:column}
 .g,.g *{font-family:Inter,sans-serif}
 .g{flex:1 1 0;max-height:130px;padding:3px 0;border-bottom:1.5px solid #1A161280}
@@ -388,13 +388,13 @@ SC_CSS = """
 .stk{display:flex;flex-direction:column;justify-content:center;gap:5px;text-align:center}
 .stk>div{height:25px;display:flex;align-items:center;justify-content:center;font:500 15px Inter;color:#1A1612;white-space:nowrap}
 .stk b{font-weight:700}
-.stats{display:grid;grid-template-columns:.74fr .78fr 1.22fr 1.5fr;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);margin:10px 0 6px}
-.stats>div{display:flex;gap:12px;align-items:center;padding:8px 14px}
+.stats{display:grid;grid-template-columns:.8fr .8fr 1.2fr 1.4fr;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);margin:14px 0 10px}
+.stats>div{display:flex;gap:14px;align-items:center;padding:14px 18px}
 .stats>div+div{border-left:1px solid #1A161240}
 .stats .n{font:700 38px Lora;color:var(--gold);line-height:1;white-space:nowrap}
-.stats .t{font:500 13.5px Inter;color:#3B342C;line-height:1.3} .stats .t b{color:var(--ink)}
+.stats .t{font:500 14.5px Inter;color:#3B342C;line-height:1.45} .stats .t b{color:var(--ink)}
 .stats .lw{margin-left:auto;padding-left:12px;border-left:1px solid #1A161240;text-align:center}
-.stats .lw .m{font:700 22px Lora;color:var(--ink);line-height:1.1;white-space:nowrap} .stats .lw .t{font:600 11px Inter;letter-spacing:.06em;text-transform:uppercase}
+.stats .lw .m{font:700 24px Lora;color:var(--ink);line-height:1.1;white-space:nowrap} .stats .lw .t{font:700 11px Inter;letter-spacing:.12em;text-transform:uppercase;margin-top:4px;white-space:nowrap}
 """
 
 ST2_CSS = """
@@ -682,14 +682,14 @@ def schedule(games_csv, date, out):
         lw = f'Week {REC["through"]}'
         rec_html = (f'<div class="rec"><div class="n">{su}</div><div class="t"><b>Picking winners</b><br>{span}</div>'
                     f'<div class="lw"><div class="m">{ls["su"]}</div><div class="t">{lw}</div></div></div>'
-                    f'<div class="rec"><div class="n">{ats}</div><div class="t"><b>Against the spread</b><br>{span}<br>W-L-push</div>'
+                    f'<div class="rec"><div class="n">{ats}</div><div class="t"><b>Against the spread</b><br>{span}</div>'
                     f'<div class="lw"><div class="m">{ls["ats"]}</div><div class="t">{lw}</div></div></div>')
     else:
         rec_html = (f'<div><div class="n">{n}</div><div class="t"><b>Games in Week {wk}</b>, kicking off '
                     f'{dt.date.fromisoformat(first.gameday):%A}.</div></div><div></div>')
     stats = (f'<div class="stats">'
-             f'<div><div class="n">{close}</div><div class="t"><b>Games inside a field goal</b> by our model.</div></div>'
-             f'<div><div class="n">{bubble}</div><div class="t"><b>Games with a team on the playoff line</b> (odds 10% to 90%).</div></div>'
+             f'<div><div class="n">{close}</div><div class="t"><b>Close games</b><br>within a field goal</div></div>'
+             f'<div><div class="n">{bubble}</div><div class="t"><b>Playoff-line games</b><br>a team at 10% to 90%</div></div>'
              f'{rec_html}</div>')
     G = SG[best_id]
     gday = dt.date.fromisoformat(g[g.game_id == best_id].gameday.iloc[0])
@@ -698,15 +698,14 @@ def schedule(games_csv, date, out):
     body = f"""<div class="card theme-pressbox">{mast(pub)}
       <header class="top"><h1>NFL Week {wk}</h1>{callout}</header>
       {stats}
-      <div class="chart"><div class="hdr"><div>ET</div><div>MATCHUP</div><div>PASS<br>YDS</div><div>PASS YDS<br>ALLOWED</div><div>RUSH<br>YDS</div><div>RUSH YDS<br>ALLOWED</div><div>POINTS<br>FOR</div><div>POINTS<br>AGAINST</div><div>EPA PER<br>PLAY</div><div>EPA/PLAY<br>ALLOWED</div><div>MODELED<br>WINNER</div><div>MARKET LINE<br>FINE PRINT LINE</div><div>OUR FINAL<br>SCORE PICK</div></div>
+      <div class="chart"><div class="hdr"><div>ET</div><div>MATCHUP</div><div>PASS<br>YDS</div><div>PASS<br>ALLOWED</div><div>RUSH<br>YDS</div><div>RUSH<br>ALLOWED</div><div>POINTS<br>FOR</div><div>POINTS<br>AGAINST</div><div>EPA<br>PER PLAY</div><div>EPA<br>ALLOWED</div><div>MODELED<br>WINNER</div><div>MARKET LINE<br>FINE PRINT LINE</div><div>OUR FINAL<br>SCORE PICK</div></div>
       <div class="rows">{''.join(rows)}</div></div>
-      <footer><div>Yards and points are per game this season; EPA per play is expected points added per pass, sack or run (nflverse), the stat that best shows how efficient an offense or defense is. NFL rank beside each (<span style="color:#1E7A4C;font-weight:700">top 8</span>, <span style="color:#B4361B;font-weight:700">bottom 8</span>; 1 is best, so allowed numbers rank low-to-high) ·
-          <b>Market line</b> point spread from the nflverse schedule file, <b>Fine Print line</b> our expected margin, <b>score pick</b> our line and expected total as a final score ·
-          Our record counts each week's picks made only with games played before it; a pick against the spread is our line vs the market line ·
-          Badge = seed today (1-4 division leaders, 5-7 wild cards). All times ET. The Fine Print is not a betting service.</div>
+      <footer><div>Per-game averages this season with NFL rank (<span style="color:#1E7A4C;font-weight:700">top 8</span>, <span style="color:#B4361B;font-weight:700">bottom 8</span>). EPA per play: expected points added per pass, sack or run, the best single measure of efficiency.<br>
+          Market line from the nflverse schedule file. Fine Print line is our expected margin; the score pick turns it into a final score.<br>
+          Record: each week picked using only earlier games; spread record is W-L-push. Yards allowed and EPA allowed rank low to high. Badge = seed today. All times ET. The Fine Print is not a betting service.</div>
         <div style="text-align:right;white-space:nowrap">Data: nflverse</div></footer>
     </div>"""
-    shot(body, out, SC_CSS + '.card{height:1900px}', 1900)
+    shot(body, out, SC_CSS + '.card{width:1360px;height:2200px}', 2200, 1360)
     stakes_png = pathlib.Path(out).with_name(pathlib.Path(out).stem + "_stakes.png")
     has_sc = stakes(wk, wkg, SG, rec, SIM_NOW, g, stakes_png, pub)
     A, H = G["away"], G["home"]

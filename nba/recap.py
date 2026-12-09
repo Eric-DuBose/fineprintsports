@@ -185,14 +185,12 @@ def cold(t):
     return best, out
 COLD = {t: cold(t) for t in (H, A)}
 def sequence():
-    """One back-and-forth stream per quarter in actual game order: winner's shots ride the upper rail, loser's the lower,
-    so a run reads as a stretch on one rail and a trade of baskets as a zigzag. Long quarters wrap to a second row."""
-    LBL, W5, RW = 34, 552, 76
-    STEP = 11.2; R = 4.3; OFF = 5.5; PITCH = 23
-    per_row = int((W5 - LBL - RW) // STEP)
-    nper0 = int(P.period.max())
-    widest = max(math.ceil(n / max(1, math.ceil(n / per_row))) for n in [int((SEQ.period == q).sum()) for q in range(1, nper0 + 1)] + [1])
-    STEP = min(14.0, (W5 - LBL - RW) / max(widest - 1, 1))   # one step for the whole chart, stretched to fill the width
+    """One back-and-forth row per quarter, every shot in actual game order and placed by game clock: winner's shots on the
+    upper rail, loser's on the lower, so a run reads as a stretch on one rail, a trade of baskets as a zigzag and a drought
+    as empty space. The biggest runs are shaded and labeled with the margin they left."""
+    LBL, W5, RW = 30, 640, 64
+    R = 4.3; OFF = 6.2; GAP = 2 * R + 1.4
+    X0, X1 = LBL + 6, W5 - RW - 6
     nper = int(P.period.max())
     qs = [(q, ("Q%d" % q) if q <= 4 else ("OT" if nper == 5 else f"OT{q-4}")) for q in range(1, nper + 1)]
     lines = {H: g.home_lines.split("|"), A: g.away_lines.split("|")}
@@ -204,45 +202,50 @@ def sequence():
             ix = SEQ[(SEQ.team == t) & (SEQ.kind > 1)].index
             a_, b_ = list(ix).index(se[0].Index), list(ix).index(se[1].Index)
             cold_ids[t] = set(ix[a_:b_ + 1])
-    y0 = 4; out = []
+    def place(qd, q0, qlen):
+        """x by game clock, nudged right so marks on the same rail never touch; squeeze the clock if that overflows."""
+        for s in np.linspace(1, .5, 26):
+            last, xs = {}, []
+            for r in qd.itertuples():
+                x = X0 + (X1 - X0) * ((12 - qlen) + s * (r.mins - q0)) / 12   # overtime sits on the last 5 minutes of the clock
+                x = max(x, last.get(r.team, -1e9) + GAP); last[r.team] = x; xs.append(x)
+            if not xs or xs[-1] <= X1 + .5 and max(xs) <= X1 + .5: break
+        return dict(zip(qd.index, xs))
+    PITCH = 30; y = 18; out = []
     for q, lab in qs:
-        qd = SEQ[SEQ.period == q].sort_values("seq")
-        nrow = max(1, math.ceil(len(qd) / per_row)); k = math.ceil(len(qd) / nrow) if len(qd) else 1
-        hgt = max(nrow * PITCH, 36)
-        top = y0 + (hgt - nrow * PITCH) / 2
-        out.append(f'<text x="0" y="{y0 + hgt/2 + 4:.1f}" class="ql2">{lab}</text>')
-        for ri in range(nrow):
-            chunk = qd.iloc[ri * k:(ri + 1) * k]; yc = top + ri * PITCH + PITCH / 2
-            ids = list(chunk.index)
-            for n_, rt, ra, rb in runs:          # shade the biggest runs across both rails, in the scoring team's color
-                inr = [i for i in ids if ra.mins - 1e-6 <= chunk.mins[i] <= rb.mins + 1e-6]
-                if inr:
-                    x0 = LBL + ids.index(inr[0]) * STEP - STEP / 2; x1 = LBL + ids.index(inr[-1]) * STEP + STEP / 2
-                    out.append(f'<rect x="{x0:.1f}" y="{yc-OFF-R-3:.1f}" width="{x1-x0:.1f}" height="{2*(OFF+R+3):.1f}" fill="{COL[rt]}" fill-opacity=".14"/>')
-            out.append(f'<line x1="{LBL-6}" x2="{LBL + (len(ids)-1)*STEP + 6:.1f}" y1="{yc:.1f}" y2="{yc:.1f}" stroke="{INK}" stroke-opacity=".12"/>')
-            for j, r in enumerate(chunk.itertuples()):
-                t = r.team; c = COL[t]; f = c if r.made else PAPER
-                x = LBL + j * STEP; y = yc + rail[t]
-                if r.Index in cold_ids[t]:
-                    uy = y + R + 2.5 if t == LOSE else y - R - 2.5
-                    out.append(f'<line x1="{x-5.5:.1f}" x2="{x+5.5:.1f}" y1="{uy:.1f}" y2="{uy:.1f}" stroke="{ACCENT}" stroke-width="2.2"/>')
-                if r.kind == 3: out.append(f'<rect x="{x-R:.1f}" y="{y-R:.1f}" width="{2*R:.1f}" height="{2*R:.1f}" fill="{f}" stroke="{c}" stroke-width="1.5"/>')
-                elif r.kind == 2: out.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{R}" fill="{f}" stroke="{c}" stroke-width="1.5"/>')
-                else: out.append(f'<path d="M{x:.1f},{y-3.3:.1f} L{x+3.3:.1f},{y:.1f} L{x:.1f},{y+3.3:.1f} L{x-3.3:.1f},{y:.1f}Z" fill="{f}" stroke="{c}" stroke-width="1.3"/>')
-        mid = y0 + hgt / 2
-        for t, dy in ((WIN, -3), (LOSE, 13)):
+        q0 = (q - 1) * 12 if q <= 4 else 48 + 5 * (q - 5); qlen = 12 if q <= 4 else 5
+        qd = SEQ[SEQ.period == q].sort_values("seq"); X = place(qd, q0, qlen); yc = y + PITCH / 2
+        out.append(f'<text x="0" y="{yc+4:.1f}" class="ql2">{lab}</text>')
+        for n_, rt, ra, rb in runs:   # shade the biggest runs across both rails, in the scoring team's color
+            inr = [i for i in qd.index if ra.mins - 1e-6 <= qd.mins[i] <= rb.mins + 1e-6]
+            if not inr: continue
+            x0 = min(X[i] for i in inr) - 7; x1 = max(X[i] for i in inr) + 7
+            out.append(f'<rect x="{x0:.1f}" y="{yc-OFF-R-3:.1f}" width="{x1-x0:.1f}" height="{2*(OFF+R+3):.1f}" fill="{COL[rt]}" fill-opacity=".14"/>')
+            if rb.mins <= q0 + qlen + 1e-6:   # label where the run ends: the score margin it left
+                m1, o1 = _sc(rb, rt); d = int(m1 - o1)
+                out.append(f'<text x="{x1:.1f}" y="{yc-OFF-R-5:.1f}" text-anchor="end" class="rl" fill="{COL[rt]}">{n_}–0 run · {rt} {"+" if d > 0 else "−" if d < 0 else ""}{abs(d) if d else "tied"}</text>')
+        out.append(f'<line x1="{X0-4}" x2="{X1+4}" y1="{yc:.1f}" y2="{yc:.1f}" stroke="{INK}" stroke-opacity=".14"/>')
+        for r in qd.itertuples():
+            t = r.team; c = COL[t]; f = c if r.made else PAPER
+            x = X[r.Index]; yy = yc + rail[t]
+            if r.Index in cold_ids[t]:
+                uy = yy + R + 2.5 if t == LOSE else yy - R - 2.5
+                out.append(f'<line x1="{x-5:.1f}" x2="{x+5:.1f}" y1="{uy:.1f}" y2="{uy:.1f}" stroke="{ACCENT}" stroke-width="2.2"/>')
+            if r.kind == 3: out.append(f'<rect x="{x-R:.1f}" y="{yy-R:.1f}" width="{2*R:.1f}" height="{2*R:.1f}" fill="{f}" stroke="{c}" stroke-width="1.5"/>')
+            elif r.kind == 2: out.append(f'<circle cx="{x:.1f}" cy="{yy:.1f}" r="{R}" fill="{f}" stroke="{c}" stroke-width="1.5"/>')
+            else: out.append(f'<path d="M{x:.1f},{yy-3.3:.1f} L{x+3.3:.1f},{yy:.1f} L{x:.1f},{yy+3.3:.1f} L{x-3.3:.1f},{yy:.1f}Z" fill="{f}" stroke="{c}" stroke-width="1.3"/>')
+        for t, dy in ((WIN, -3), (LOSE, 12)):
             q_pts = lines[t][q - 1] if q - 1 < len(lines[t]) else ""
-            out.append(f'<text x="{W5}" y="{mid+dy:.1f}" text-anchor="end" class="qs" fill="{COL[t]}">{t} {q_pts}</text>')
-        y0 += hgt + 4
-        if q != nper: out.append(f'<line x1="0" x2="{W5}" y1="{y0-4:.1f}" y2="{y0-4:.1f}" stroke="{INK}" stroke-opacity=".18"/>')
-    return f'<svg width="{W5}" height="{y0:.0f}" viewBox="0 0 {W5} {y0:.0f}">{"".join(out)}</svg>'
+            out.append(f'<text x="{W5}" y="{yc+dy:.1f}" text-anchor="end" class="qs" fill="{COL[t]}">{t} {q_pts}</text>')
+        y += PITCH + 4
+        if q != nper: out.append(f'<line x1="0" x2="{W5}" y1="{y-4:.1f}" y2="{y-4:.1f}" stroke="{INK}" stroke-opacity=".18"/>')
+    for k, lab in ((0, "12:00"), (.25, "9:00"), (.5, "6:00"), (.75, "3:00"), (1, "0:00")):
+        out.append(f'<text x="{X0 + k*(X1-X0):.1f}" y="{y+6:.1f}" text-anchor="middle" class="ax">{lab}</text>')
+    y += 10
+    return f'<svg width="{W5}" height="{y:.0f}" viewBox="0 0 {W5} {y:.0f}">{"".join(out)}</svg>'
 def cold_line():
-    parts = []
-    for t in (WIN, LOSE):
-        n, se = COLD[t]
-        if se and n >= 5:
-            parts.append(f'<b style="color:{COL[t]}">{NICK[t]}</b> {n} straight, {clock(se[0])} to {clock(se[1]) if se[1].period != se[0].period else _ck(se[1].clock)}')
-    return (f"{NICK[WIN]} on top. Shaded: biggest runs. Red underline: longest cold spell (" + "; ".join(parts) + ").") if parts else "Shaded: biggest runs."
+    parts = [f'<b style="color:{COL[t]}">{NICK[t]}</b> {COLD[t][0]}' for t in (WIN, LOSE) if COLD[t][1] and COLD[t][0] >= 5]
+    return ("Most straight misses: " + ", ".join(parts) + ".") if parts else ""
 
 def side(t):
     n3 = int(tw.loc[t, "tpa"]); m = int(tw.loc[t, "fgm"])
@@ -289,14 +292,14 @@ margins = (M.GAMES.home_score - M.GAMES.away_score).values
 flips = float((np.sign(margins - LUCK.luck.values) != np.sign(margins)).mean())
 rng = np.random.default_rng(7)
 def luckstrip():
-    W4, H4 = 520, 46; v = LUCK.luck.abs().values; hi = np.percentile(v, 99)
+    W4, H4 = 340, 46; v = LUCK.luck.abs().values; hi = np.percentile(v, 99)
     xs = lambda x: 8 + (W4 - 16) * min(x, hi) / hi
     jit = rng.uniform(18, 40, len(v))
     dots_ = "".join(f'<circle cx="{xs(a_):.1f}" cy="{y:.1f}" r="1.9" fill="{INK}" fill-opacity=".25"/>' for a_, y in zip(v, jit))
     x = xs(abs(luck_g))
     return (f'<svg width="{W4}" height="{H4}" viewBox="0 0 {W4} {H4}">{dots_}'
-            f'<line x1="{x:.1f}" x2="{x:.1f}" y1="12" y2="42" stroke="{ACCENT}" stroke-width="3"/>'
-            f'<text x="{min(x+6, W4-230):.1f}" y="11" class="sl" fill="{ACCENT}">This game: {abs(luck_g):.1f} pts of shot-making</text>'
+            f'<line x1="{x:.1f}" x2="{x:.1f}" y1="12" y2="42" stroke="{ACCENT}" stroke-width="3"/>' +
+            (f'<text x="{x+6:.1f}" y="11" class="sl" fill="{ACCENT}">This game: {abs(luck_g):.1f} pts</text>' if x < W4 - 150 else f'<text x="{x-6:.1f}" y="11" text-anchor="end" class="sl" fill="{ACCENT}">This game: {abs(luck_g):.1f} pts</text>') +
             f'<text x="{W4-8}" y="11" text-anchor="end" class="ax">{hi:.0f}+</text></svg>')
 
 # ---------------------------------------------------------------- the rotation: who played when, starters one by one, bench as a group
@@ -419,7 +422,7 @@ svg text.num{{font:800 11px Inter;fill:{PAPER}}} svg text.lowl{{font:800 12px In
 .meter{{display:flex;height:34px;margin:12px 0 6px;font-weight:800;color:{PAPER};font-size:15px}} .meter div{{display:flex;align-items:center;padding:0 10px}}
 .note{{font-size:13.5px;line-height:1.4}}
 .rare{{margin-top:6px;border-top:1.5px solid {INK};padding-top:6px;flex:1;display:flex;flex-direction:column}} .rare .rg{{flex:1;margin-top:8px;margin-bottom:0}} .rare .rg>div{{align-content:center}} .two>.sec:first-child{{display:flex;flex-direction:column}} .rs{{font-size:14px;font-variant-numeric:tabular-nums;text-align:right}} .rg{{grid-template-columns:repeat(4,1fr)!important}}
-.sd{{margin-top:6px}} .sqh{{display:flex;justify-content:space-between;font-size:12.5px;margin:2px 0 6px}} svg text.ql2{{font:800 12px Inter;fill:{INK}}} svg text.qs{{font:800 12px Inter}} svg text.rl{{font:800 9px Inter}} .zt{{width:100%;border-collapse:collapse;margin-top:8px;font-size:14px}} .zt th{{font-size:11px;font-weight:800;letter-spacing:.06em;text-align:left;padding:3px 6px;border-bottom:1.5px solid {INK}}} .zt td{{padding:4px 6px;border-bottom:1px solid {INK}20}} .sdh{{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;margin-bottom:3px}} .sdh b{{font-size:15px}}
+.sd{{margin-top:6px}} .sqv{{font-size:13px;line-height:1.5;margin-bottom:2px}} .sqh{{display:flex;justify-content:space-between;font-size:12.5px;margin:2px 0 6px}} svg text.ql2{{font:800 12px Inter;fill:{INK}}} svg text.qs{{font:800 12px Inter}} svg text.rl{{font:800 9px Inter}} .zt{{width:100%;border-collapse:collapse;margin-top:8px;font-size:14px}} .zt th{{font-size:11px;font-weight:800;letter-spacing:.06em;text-align:left;padding:3px 6px;border-bottom:1.5px solid {INK}}} .zt td{{padding:4px 6px;border-bottom:1px solid {INK}20}} .sdh{{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;margin-bottom:3px}} .sdh b{{font-size:15px}}
 .bds{{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:2px 0 8px}} .bd{{border:1.5px solid {INK};padding:6px 10px}} .bl{{font-size:11px;font-weight:800;letter-spacing:.08em}}
 .bs{{display:flex;justify-content:space-between;font-size:14px;font-weight:800}} .bs b{{font-family:'Liberation Serif',serif;font-size:22px;margin-left:6px}} .rh{{font-weight:800;font-size:12.5px;letter-spacing:.1em}} .rh span{{font-weight:500;letter-spacing:0;font-size:12px;margin-left:4px}}
 .rg{{display:grid;grid-template-columns:1fr 1fr;gap:6px 16px;margin-top:6px}} .rg div{{display:grid;grid-template-columns:1fr auto;align-items:baseline;border-top:1px solid {INK}30;padding-top:3px}}
@@ -455,20 +458,19 @@ svg text.num{{font:800 11px Inter;fill:{PAPER}}} svg text.lowl{{font:800 12px In
  <div class="sec"><div class="sh"><h2>THE SWINGS</h2><span>{NICK[WIN]} win chance: before → after</span></div>{"".join(swing_rows)}
  <div class="rh" style="margin-top:12px">BIGGEST RUNS</div>{run_rows}</div>
 </div>
-<div class="two" style="grid-template-columns:1fr 1fr">
- <div class="sec"><div class="sh"><h2>WHERE IT WAS WON</h2><span>Every shot in game order · ● 2 · ■ 3 · ◆ FT · filled = made</span></div>
-  <div class="verdict">{where_head}</div>
-  <div class="sqh"><span><b style="color:{COL[WIN]}">{NICK[WIN]}</b> {int(tw.loc[WIN,"fga"])} shots, {int(tw.loc[WIN,"fta"])} FT · {PPC[WIN]:.2f} per chance</span><span><b style="color:{COL[LOSE]}">{NICK[LOSE]}</b> {int(tw.loc[LOSE,"fga"])} shots, {int(tw.loc[LOSE,"fta"])} FT · {PPC[LOSE]:.2f} per chance</span></div>
-  {sequence()}
-  <div class="note" style="margin-top:4px">{where_note} {cold_line()}</div></div>
- <div class="sec"><div class="sh"><h2>DESERVED TO WIN?</h2><span>House shot-quality model</span></div>
-  <div class="verdict">{verdict}</div>
-  <div class="bds">{board()}</div>
-  <table class="fp"><tr><th></th><th>xFG%</th><th>FG%</th><th>SHOTS +/−</th><th>FT +/−</th><th>xPTS</th><th>PTS</th></tr>{xrow(WIN)}{xrow(LOSE)}</table>
-  <div class="rh" style="margin-top:10px">SHOT-MAKING SWING IN EVERY GAME THIS SEASON <span>one dot per game</span></div>{luckstrip()}
-  <div class="note">{"Bigger than in " + str(round(100*(1-p_luck))) + "% of games" if p_luck < .5 else "Smaller than in " + str(round(100*p_luck)) + "% of games"}; shot-making flipped {100*flips:.0f}% of results this season.</div>
-  <div class="fpbox">{twist} {rot_note}</div></div>
-</div>
+<div class="sec"><div class="sh"><h2>WHERE IT WAS WON</h2><span>Every shot in game order · ● 2 · ■ 3 · ◆ FT · filled = made · shaded = biggest runs · <b style="color:{ACCENT}">underline</b> = most straight misses</span></div>
+ <div style="display:grid;grid-template-columns:440px 1fr;gap:24px">
+  <div><div class="verdict">{where_head}</div>
+  <div class="sqv"><div><b style="color:{COL[WIN]}">{NICK[WIN]}</b> (top row) {int(tw.loc[WIN,"fga"])} shots, {int(tw.loc[WIN,"fta"])} FT · {PPC[WIN]:.2f} per chance</div><div><b style="color:{COL[LOSE]}">{NICK[LOSE]}</b> {int(tw.loc[LOSE,"fga"])} shots, {int(tw.loc[LOSE,"fta"])} FT · {PPC[LOSE]:.2f} per chance</div></div>
+  <div class="note" style="margin-top:6px">{where_note} {cold_line()}</div></div>
+  <div>{sequence()}</div></div></div>
+<div class="sec"><div class="sh"><h2>DESERVED TO WIN?</h2><span>House shot-quality model</span></div>
+ <div style="display:grid;grid-template-columns:300px 1fr 340px;column-gap:26px;row-gap:8px;align-items:start">
+  <div><div class="verdict" style="margin-bottom:0">{verdict}</div></div>
+  <div><table class="fp"><tr><th></th><th>xFG%</th><th>FG%</th><th>SHOTS±</th><th>FT±</th><th>xPTS</th><th>PTS</th></tr>{xrow(WIN)}{xrow(LOSE)}</table></div>
+  <div style="grid-row:1/3;grid-column:3"><div class="rh">SHOT-MAKING SWING <span>one dot per game</span></div>{luckstrip()}
+  <div class="note">{"Bigger than in " + str(round(100*(1-p_luck))) + "% of games" if p_luck < .5 else "Smaller than in " + str(round(100*p_luck)) + "% of games"}; shot-making flipped {100*flips:.0f}% of results this season.</div></div>
+  <div class="fpbox" style="margin-top:0;grid-column:1/3;grid-row:2">{twist} {rot_note}</div></div></div>
 <div class="sec"><div class="sh"><h2>THE ROTATION</h2><span>Bars = time on the floor · solid = outscored the other team in that stint, faded = outscored by them · bench area = how many bench players were on</span></div>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:28px">{ROT_W}{ROT_L}</div>
 </div>

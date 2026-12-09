@@ -69,3 +69,9 @@ total-points MAE 14.7 vs 15.1 for the league average. The shot-quality blend (30
 the ratings did not help out of sample, so it is shown, not added. Injuries use ESPN's report fetched when the card renders
 (`nba/data/injuries_<date>.json`); the cost per player is a heuristic (Game Score over replacement), untested for lack of history.
 Refit the 30% and the shrink constants as the season grows.
+
+## Standings PROJ (season simulation)
+`nba/standings.py` calls `nba/season_sim.py`, which needs `nba/data/schedule.csv` (remaining games). The "NBA daily" and
+"NBA data" workflows write it with `python nba/schedule.py`. If the standings CSV is newer than the schedule, the sim
+stops with "out of step": rerun `python nba/schedule.py --from <today>`. Check the model: `python nba/season_sim.py --validate`.
+Each new season: replace `nba/ref/prior_2025_26.csv` with last season's Basketball-Reference NRtg/A and update `PRIOR_CSV`.

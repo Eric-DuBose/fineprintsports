@@ -57,6 +57,7 @@ jobs:
           echo "date=$D" >> "$GITHUB_OUTPUT"
           echo "last=$(date -d "$D -1 day" +%F)" >> "$GITHUB_OUTPUT"
           python nba/refresh.py --date "$D"
+          python nba/schedule.py --from "$D"
 
       - name: Render graphics
         run: |

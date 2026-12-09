@@ -1,0 +1,109 @@
+{
+ "text": "Hurricanes 6, Rangers 0\n\nNew York managed 14 shots on goal all night. Carolina had 41. Open the graphic for the even-strength numbers.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #NYR #CarolinaCulture",
+ "text_bsky": "Hurricanes 6, Rangers 0\n\nNew York managed 14 shots on goal all night. Carolina had 41. Open the graphic for the even-strength numbers.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #NYR #CarolinaCulture",
+ "alt": "Game recap graphic for Carolina 6, New York 0. Four callouts: 70-21 unblocked shot attempts, Carolina to New York. 98.5% Deserve to Win for Carolina and 1.5% for New York. 14-14 saves by Kochetkov on all 14 New York shots on goal. 65% of offensive zone time for Carolina. Expected goals were 6.94 for Carolina and 1.38 for New York.",
+ "game_id": "2026020490",
+ "png": "2026020490.png",
+ "facts": {
+  "game_id": 2026020490,
+  "final": "Rangers 0, Hurricanes 6",
+  "winner": "Carolina",
+  "loser": "New York",
+  "home": "Carolina",
+  "away": "New York",
+  "game_of_the_night": false,
+  "records_after": {
+   "New York": "15-14-2, 32 pts",
+   "Carolina": "23-4-3, 49 pts"
+  },
+  "shots_on_goal": {
+   "New York": 14,
+   "Carolina": 41
+  },
+  "unblocked_shots": {
+   "New York": 21,
+   "Carolina": 70
+  },
+  "xg_all": {
+   "New York": 1.38,
+   "Carolina": 6.94
+  },
+  "xg_5v5": {
+   "New York": 0.45,
+   "Carolina": 3.52
+  },
+  "deserve_to_win_pct": {
+   "New York": 1.5,
+   "Carolina": 98.5
+  },
+  "loser_peak_win_chance": {
+   "pct": 46,
+   "when": "12:42 left in the first"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   70,
+   84,
+   94,
+   99,
+   100,
+   100
+  ],
+  "offensive_zone_time_pct": {
+   "New York": 35,
+   "Carolina": 65
+  },
+  "faceoffs_won": {
+   "New York": 42,
+   "Carolina": 31
+  },
+  "faceoff_impact_win_chance_points_to_away": -0.4,
+  "power_plays_goals": {
+   "New York": "2 (0)",
+   "Carolina": "8 (2)"
+  },
+  "goalies": {
+   "CAR": [
+    {
+     "name": "P. Kochetkov",
+     "saves": 14,
+     "shots": 14,
+     "gsax": 1.38,
+     "pctile_vs_nhl_starts": 82
+    }
+   ],
+   "NYR": [
+    {
+     "name": "D. Garand",
+     "saves": 36,
+     "shots": 41,
+     "gsax": 0.94,
+     "pctile_vs_nhl_starts": 71
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Sebastian Aho",
+    "team": "CAR",
+    "game_score": 2.52,
+    "line": "1 goal, 2 assists, 0.66 individual xG, 2 shots"
+   },
+   {
+    "name": "Seth Jarvis",
+    "team": "CAR",
+    "game_score": 2.12,
+    "line": "2 assists, 0.89 individual xG, 5 shots"
+   },
+   {
+    "name": "Andrei Svechnikov",
+    "team": "CAR",
+    "game_score": 1.49,
+    "line": "1 goal, 0.76 individual xG, 6 shots"
+   }
+  ]
+ },
+ "headline": "Hurricanes 6, Rangers 0",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude"
+}

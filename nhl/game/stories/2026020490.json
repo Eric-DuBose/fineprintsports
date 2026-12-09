@@ -1,0 +1,25 @@
+{
+ "fine_print": "Even strength alone gave Carolina 3.52 expected goals (xG) to New York's 0.45. Kochetkov stopped all 14 shots on goal he faced.",
+ "vt": "Replaying every shot at league-average goaltending, Carolina wins 98.5% of the time. New York scored on none of its 1.38 expected goals, so the finishing added nothing.",
+ "post": "New York managed 14 shots on goal all night. Carolina had 41. Open the graphic for the even-strength numbers.",
+ "alt": "Game recap graphic for Carolina 6, New York 0. Four callouts: 70-21 unblocked shot attempts, Carolina to New York. 98.5% Deserve to Win for Carolina and 1.5% for New York. 14-14 saves by Kochetkov on all 14 New York shots on goal. 65% of offensive zone time for Carolina. Expected goals were 6.94 for Carolina and 1.38 for New York.",
+ "calls": [
+  [
+   "70-21",
+   "Unblocked shot attempts, Carolina to New York"
+  ],
+  [
+   "98.5%",
+   "Carolina's Deserve to Win share, New York at 1.5%"
+  ],
+  [
+   "14-14",
+   "Kochetkov saves, on all 14 New York shots on goal"
+  ],
+  [
+   "65%",
+   "Carolina's share of offensive zone time"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

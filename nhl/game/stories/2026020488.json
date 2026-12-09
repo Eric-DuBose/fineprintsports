@@ -1,0 +1,25 @@
+{
+ "fine_print": "Florida outshot Boston 38-21 and won the expected goals (xG) battle 5.03 to 2.61. J. Swayman stopped 31 of 38 but allowed 1.97 more goals than expected.",
+ "vt": "Replaying every shot at league-average goaltending, Florida wins 83.2% of the time. Its finishing turned 5.03 expected goals into seven, while Boston's 2.61 became three.",
+ "post": "Florida scored five straight goals after Boston's power-play goal in the second. Boston's win chance peaked at 68%. Open the graphic.",
+ "alt": "Recap graphic for Florida 7, Boston 3. Shots on goal: Florida 38, Boston 21. Expected goals: Florida 5.03, Boston 2.61. Boston's peak win chance was 68% with 11:54 left in the second. J. Swayman saved 31 of 38 shots, with goals saved above expected at -1.97. Florida's Deserve to Win meter: 83.2%.",
+ "calls": [
+  [
+   "68%",
+   "Boston's peak win chance, with 11:54 left in the second"
+  ],
+  [
+   "38-21",
+   "Shots on goal, Florida to Boston"
+  ],
+  [
+   "5.03",
+   "Expected goals for Florida, to Boston's 2.61"
+  ],
+  [
+   "-1.97",
+   "Goals saved above expected by J. Swayman (31 of 38)"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

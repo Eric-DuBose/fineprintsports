@@ -1,0 +1,111 @@
+{
+ "text": "Golden Knights 5, Canadiens 3\n\nMontréal had 12 more shots on goal and still lost. Vegas goalie A. Hill stopped 37 of 40. The graphic shows where the chances came from.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #VegasBorn",
+ "text_bsky": "Golden Knights 5, Canadiens 3\n\nMontréal had 12 more shots on goal and still lost. Vegas goalie A. Hill stopped 37 of 40. The graphic shows where the chances came from.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #VegasBorn",
+ "alt": "Recap graphic for Vegas 5, Montréal 3. It shows Montréal with 40 shots on goal to Vegas's 28, and an expected-goals (xG) edge of 5.45 to 4.11 for Montréal. Under league-average goaltending, Montréal's win chance is 78.9% and Vegas's is 21.1%. A. Hill made 37 saves on 40 shots, finishing 2.45 goals above expected.",
+ "game_id": "2026020486",
+ "png": "2026020486.png",
+ "facts": {
+  "game_id": 2026020486,
+  "final": "Golden Knights 5, Canadiens 3",
+  "winner": "Vegas",
+  "loser": "Montréal",
+  "home": "Montréal",
+  "away": "Vegas",
+  "game_of_the_night": false,
+  "records_after": {
+   "Vegas": "19-7-6, 44 pts",
+   "Montréal": "15-12-5, 35 pts"
+  },
+  "shots_on_goal": {
+   "Vegas": 28,
+   "Montréal": 40
+  },
+  "unblocked_shots": {
+   "Vegas": 39,
+   "Montréal": 65
+  },
+  "xg_all": {
+   "Vegas": 4.11,
+   "Montréal": 5.45
+  },
+  "xg_5v5": {
+   "Vegas": 1.74,
+   "Montréal": 1.9
+  },
+  "deserve_to_win_pct": {
+   "Vegas": 21.1,
+   "Montréal": 78.9
+  },
+  "loser_peak_win_chance": {
+   "pct": 55,
+   "when": "0:18 left in the first"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   36,
+   53,
+   32,
+   53,
+   29,
+   9,
+   23,
+   0
+  ],
+  "offensive_zone_time_pct": {
+   "Vegas": 44,
+   "Montréal": 56
+  },
+  "faceoffs_won": {
+   "Vegas": 31,
+   "Montréal": 30
+  },
+  "faceoff_impact_win_chance_points_to_away": -0.4,
+  "power_plays_goals": {
+   "Vegas": "6 (2)",
+   "Montréal": "4 (2)"
+  },
+  "goalies": {
+   "MTL": [
+    {
+     "name": "J. Fowler",
+     "saves": 23,
+     "shots": 27,
+     "gsax": -0.76,
+     "pctile_vs_nhl_starts": 27
+    }
+   ],
+   "VGK": [
+    {
+     "name": "A. Hill",
+     "saves": 37,
+     "shots": 40,
+     "gsax": 2.45,
+     "pctile_vs_nhl_starts": 96
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Mark Stone",
+    "team": "VGK",
+    "game_score": 2.57,
+    "line": "1 goal, 2 assists, 0.36 individual xG, 1 shot"
+   },
+   {
+    "name": "Jack Eichel",
+    "team": "VGK",
+    "game_score": 1.94,
+    "line": "2 assists, 0.65 individual xG, 5 shots"
+   },
+   {
+    "name": "Juraj Slafkovský",
+    "team": "MTL",
+    "game_score": 1.82,
+    "line": "2 assists, 0.83 individual xG, 7 shots"
+   }
+  ]
+ },
+ "headline": "Golden Knights 5, Canadiens 3",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude"
+}

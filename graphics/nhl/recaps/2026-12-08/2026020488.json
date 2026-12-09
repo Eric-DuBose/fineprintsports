@@ -1,0 +1,113 @@
+{
+ "text": "Panthers 7, Bruins 3\n\nFlorida scored five straight goals after Boston's power-play goal in the second. Boston's win chance peaked at 68%. Open the graphic.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #NHLBruins #TimeToHunt",
+ "text_bsky": "Panthers 7, Bruins 3\n\nFlorida scored five straight goals after Boston's power-play goal in the second. Boston's win chance peaked at 68%. Open the graphic.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #NHLBruins #TimeToHunt",
+ "alt": "Recap graphic for Florida 7, Boston 3. Shots on goal: Florida 38, Boston 21. Expected goals: Florida 5.03, Boston 2.61. Boston's peak win chance was 68% with 11:54 left in the second. J. Swayman saved 31 of 38 shots, with goals saved above expected at -1.97. Florida's Deserve to Win meter: 83.2%.",
+ "game_id": "2026020488",
+ "png": "2026020488.png",
+ "facts": {
+  "game_id": 2026020488,
+  "final": "Bruins 3, Panthers 7",
+  "winner": "Florida",
+  "loser": "Boston",
+  "home": "Florida",
+  "away": "Boston",
+  "game_of_the_night": false,
+  "records_after": {
+   "Boston": "17-11-1, 35 pts",
+   "Florida": "18-10-3, 39 pts"
+  },
+  "shots_on_goal": {
+   "Boston": 21,
+   "Florida": 38
+  },
+  "unblocked_shots": {
+   "Boston": 36,
+   "Florida": 50
+  },
+  "xg_all": {
+   "Boston": 2.61,
+   "Florida": 5.03
+  },
+  "xg_5v5": {
+   "Boston": 1.87,
+   "Florida": 3.43
+  },
+  "deserve_to_win_pct": {
+   "Boston": 16.8,
+   "Florida": 83.2
+  },
+  "loser_peak_win_chance": {
+   "pct": 68,
+   "when": "11:54 left in the second"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   70,
+   54,
+   33,
+   53,
+   33,
+   53,
+   75,
+   88,
+   95,
+   100
+  ],
+  "offensive_zone_time_pct": {
+   "Boston": 44,
+   "Florida": 56
+  },
+  "faceoffs_won": {
+   "Boston": 34,
+   "Florida": 31
+  },
+  "faceoff_impact_win_chance_points_to_away": 0.3,
+  "power_plays_goals": {
+   "Boston": "4 (1)",
+   "Florida": "4 (2)"
+  },
+  "goalies": {
+   "FLA": [
+    {
+     "name": "J. Markstrom",
+     "saves": 18,
+     "shots": 21,
+     "gsax": -0.39,
+     "pctile_vs_nhl_starts": 36
+    }
+   ],
+   "BOS": [
+    {
+     "name": "J. Swayman",
+     "saves": 31,
+     "shots": 38,
+     "gsax": -1.97,
+     "pctile_vs_nhl_starts": 9
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Brady Tkachuk",
+    "team": "FLA",
+    "game_score": 2.9,
+    "line": "3 goals, 0.79 individual xG, 4 shots"
+   },
+   {
+    "name": "Sam Reinhart",
+    "team": "FLA",
+    "game_score": 2.62,
+    "line": "3 assists, 1.12 individual xG, 5 shots"
+   },
+   {
+    "name": "Matthew Tkachuk",
+    "team": "FLA",
+    "game_score": 2.23,
+    "line": "1 goal, 2 assists, 0.62 individual xG, 3 shots"
+   }
+  ]
+ },
+ "headline": "Panthers 7, Bruins 3",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude"
+}

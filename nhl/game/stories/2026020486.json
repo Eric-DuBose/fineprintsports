@@ -1,0 +1,25 @@
+{
+ "fine_print": "Montréal outshot Vegas 40-28 and won the expected-goals (xG) battle 5.45 to 4.11. Vegas turned its 4.11 into five goals, and A. Hill made 37 saves on 40 shots.",
+ "vt": "Replaying every shot at league-average goaltending, Montréal wins 78.9% of the time. Vegas's finishing made the difference: five goals on 4.11 expected, with Hill stopping 37 of 40.",
+ "post": "Montréal had 12 more shots on goal and still lost. Vegas goalie A. Hill stopped 37 of 40. The graphic shows where the chances came from.",
+ "alt": "Recap graphic for Vegas 5, Montréal 3. It shows Montréal with 40 shots on goal to Vegas's 28, and an expected-goals (xG) edge of 5.45 to 4.11 for Montréal. Under league-average goaltending, Montréal's win chance is 78.9% and Vegas's is 21.1%. A. Hill made 37 saves on 40 shots, finishing 2.45 goals above expected.",
+ "calls": [
+  [
+   "40-28",
+   "Shots on goal, Montréal to Vegas"
+  ],
+  [
+   "65-39",
+   "Unblocked shot attempts, Montréal to Vegas"
+  ],
+  [
+   "5.45",
+   "Expected goals (xG) for Montréal, to Vegas's 4.11"
+  ],
+  [
+   "+2.45",
+   "Goals saved above expected by A. Hill, 37 of 40"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

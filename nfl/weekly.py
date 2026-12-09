@@ -248,11 +248,16 @@ def team_stats(stats_csv, games):
         return {}
     d = pd.read_csv(stats_csv)
     d = d[(d.season == SEASON) & (d.season_type == "REG")]
-    opp = d[["game_id", "team", "passing_yards", "rushing_yards"]].rename(
-        columns={"team": "opponent_team", "passing_yards": "pass_allowed", "rushing_yards": "rush_allowed"})
+    d = d.assign(epa=d.passing_epa.fillna(0) + d.rushing_epa.fillna(0), plays=d.attempts + d.sacks_suffered + d.carries)
+    opp = d[["game_id", "team", "passing_yards", "rushing_yards", "epa", "plays"]].rename(
+        columns={"team": "opponent_team", "passing_yards": "pass_allowed", "rushing_yards": "rush_allowed",
+                 "epa": "epa_allowed", "plays": "plays_allowed"})
     d = d.merge(opp, on=["game_id", "opponent_team"], how="left")
     g = d.groupby("team").agg(gp=("game_id", "nunique"), pass_off=("passing_yards", "sum"), pass_def=("pass_allowed", "sum"),
-                              rush_off=("rushing_yards", "sum"), rush_def=("rush_allowed", "sum"))
+                              rush_off=("rushing_yards", "sum"), rush_def=("rush_allowed", "sum"),
+                              epa=("epa", "sum"), plays=("plays", "sum"), epa_a=("epa_allowed", "sum"), plays_a=("plays_allowed", "sum"))
+    # EPA per play (nflverse/nflfastR expected points added) on passes, sacks and runs, offense and the defense's opponents
+    g["epa_off"] = g.epa / g.plays; g["epa_def"] = g.epa_a / g.plays_a
     for k in ("pass_off", "pass_def", "rush_off", "rush_def"):
         g[k] = g[k] / g.gp
     done = games[games.done]
@@ -262,7 +267,8 @@ def team_stats(stats_csv, games):
             pf[t] = pf.get(t, 0) + f_; pa[t] = pa.get(t, 0) + a_; n[t] = n.get(t, 0) + 1
     g["pts_for"] = pd.Series({t: pf[t] / n[t] for t in n}); g["pts_against"] = pd.Series({t: pa[t] / n[t] for t in n})
     out = {t: {} for t in g.index}
-    for k, high_good in (("pass_off", True), ("pass_def", False), ("rush_off", True), ("rush_def", False), ("pts_for", True), ("pts_against", False)):
+    for k, high_good in (("pass_off", True), ("pass_def", False), ("rush_off", True), ("rush_def", False), ("pts_for", True), ("pts_against", False),
+                         ("epa_off", True), ("epa_def", False)):
         rk = g[k].rank(ascending=not high_good, method="min")
         for t in g.index:
             out[t][k] = (float(g[k][t]), int(rk[t]))
@@ -351,12 +357,12 @@ tr.out td{background-color:#1A16120D}
 SC_CSS = """
 .top{align-items:center}
 .callout{text-align:right;font:700 62px Lora,serif;line-height:.98;white-space:nowrap;color:var(--ink);letter-spacing:-.01em}
-.hdr,.g{display:grid;grid-template-columns:54px 222px repeat(6,68px) 140px 150px 146px;gap:0;align-items:center}
+.hdr,.g{display:grid;grid-template-columns:50px 212px repeat(8,59px) 104px 146px 140px;gap:0;align-items:center}
 .hdr{padding:6px 0;font:800 12px Inter;letter-spacing:.03em;color:#3B342C;border-bottom:1px solid var(--ink);line-height:1.25}
 .hdr div{text-align:center} .hdr div:nth-child(2){text-align:left;padding-left:10px}
 .chart{position:relative;flex:1;display:flex;flex-direction:column}
 .chart:before,.chart:after{content:'';position:absolute;top:0;bottom:0;width:1.5px;background:#1A161255;z-index:2;pointer-events:none}
-.chart:before{left:276px}.chart:after{left:684px}
+.chart:before{left:262px}.chart:after{left:734px}
 .day{font:800 12.5px Inter;letter-spacing:.16em;color:var(--gold);margin:8px 0 0;padding-bottom:3px;border-bottom:2px solid var(--ink)}
 .rows{flex:1;display:flex;flex-direction:column}
 .g,.g *{font-family:Inter,sans-serif}
@@ -382,11 +388,13 @@ SC_CSS = """
 .stk{display:flex;flex-direction:column;justify-content:center;gap:5px;text-align:center}
 .stk>div{height:25px;display:flex;align-items:center;justify-content:center;font:500 15px Inter;color:#1A1612;white-space:nowrap}
 .stk b{font-weight:700}
-.stats{display:grid;grid-template-columns:.9fr .95fr 1.15fr 1.3fr;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);margin:10px 0 6px}
+.stats{display:grid;grid-template-columns:.74fr .78fr 1.22fr 1.5fr;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);margin:10px 0 6px}
 .stats>div{display:flex;gap:12px;align-items:center;padding:8px 14px}
 .stats>div+div{border-left:1px solid #1A161240}
 .stats .n{font:700 38px Lora;color:var(--gold);line-height:1;white-space:nowrap}
 .stats .t{font:500 13.5px Inter;color:#3B342C;line-height:1.3} .stats .t b{color:var(--ink)}
+.stats .lw{margin-left:auto;padding-left:12px;border-left:1px solid #1A161240;text-align:center}
+.stats .lw .m{font:700 22px Lora;color:var(--ink);line-height:1.1;white-space:nowrap} .stats .lw .t{font:600 11px Inter;letter-spacing:.06em;text-transform:uppercase}
 """
 
 ST2_CSS = """
@@ -618,7 +626,8 @@ def schedule(games_csv, date, out):
         if t not in STATS or k not in STATS[t]:
             return "<div>–</div>"
         v, r_ = STATS[t][k]
-        return f'<div>{v:.{nd}f}<i class="{rk(r_)}">{r_}</i></div>'
+        txt = ((".00" if round(v, 2) == 0 else f"{v:+.2f}".replace("0.", ".", 1).replace("-", "−")) if nd == 2 else f"{v:.{nd}f}")
+        return f'<div>{txt}<i class="{rk(r_)}">{r_}</i></div>'
 
     def pill(t, gm):
         sw = gm["swing"][t]; now = SIM_NOW[t]
@@ -654,11 +663,11 @@ def schedule(games_csv, date, out):
         tl = "".join(f'<div>{badge(rec[t])}<b class="tn" style="color:{cols[t]}">{html.escape(NICK[t])}</b><span class="rc">({wl(rec[t])})</span></div>' for t in teams)
         fl = "".join(f"<div>{pill(t, gm)}</div>" for t in teams)
         sx = "".join(f'<div class="sx">{"".join(cell(t, k, nd) for t in teams)}</div>' for k, nd in
-                     (("pass_off", 0), ("pass_def", 0), ("rush_off", 0), ("rush_def", 0), ("pts_for", 1), ("pts_against", 1)))
+                     (("pass_off", 0), ("pass_def", 0), ("rush_off", 0), ("rush_def", 0), ("pts_for", 1), ("pts_against", 1), ("epa_off", 2), ("epa_def", 2)))
         rows.append(
             f'<div class="g"><div class="time">{t12}<small>{"PM" if hh >= 12 else "AM"}</small></div>'
             f'<div class="tl">{tl}</div>{sx}'
-            f'<div class="pk" style="color:{cols[fav]};font-weight:700">{NICK[fav]} {max(p, 1 - p) * 100:.0f}%</div>'
+            f'<div class="pk" style="color:{cols[fav]};font-weight:700">{NICK[fav]}<br>{max(p, 1 - p) * 100:.1f}%</div>'
             f'<div class="stk"><div>{mk}</div><div>{modeled}</div></div>'
             f'<div class="stk"><div><b>{NICK[wn]} {w_}</b></div><div>{NICK[ln_]} {l_}</div></div></div>')
     n = len(wkg)
@@ -670,10 +679,11 @@ def schedule(games_csv, date, out):
     if REC:
         su, ats, ls = REC["all"]["su"], REC["all"]["ats"], REC["last"]
         span = f"Weeks 1-{REC['through']}" if REC["through"] > 1 else "Week 1"
-        rec_html = (f'<div><div class="n">{su}</div><div class="t"><b>Our picks, straight up</b>, {span}. '
-                    f'Week {REC["through"]}: {ls["su"]}.</div></div>'
-                    f'<div><div class="n">{ats}</div><div class="t"><b>Our line vs the spread</b>, {span} (W-L-push). '
-                    f'Week {REC["through"]}: {ls["ats"]}.</div></div>')
+        lw = f'Week {REC["through"]}'
+        rec_html = (f'<div class="rec"><div class="n">{su}</div><div class="t"><b>Picking winners</b><br>{span}</div>'
+                    f'<div class="lw"><div class="m">{ls["su"]}</div><div class="t">{lw}</div></div></div>'
+                    f'<div class="rec"><div class="n">{ats}</div><div class="t"><b>Against the spread</b><br>{span}<br>W-L-push</div>'
+                    f'<div class="lw"><div class="m">{ls["ats"]}</div><div class="t">{lw}</div></div></div>')
     else:
         rec_html = (f'<div><div class="n">{n}</div><div class="t"><b>Games in Week {wk}</b>, kicking off '
                     f'{dt.date.fromisoformat(first.gameday):%A}.</div></div><div></div>')
@@ -688,9 +698,9 @@ def schedule(games_csv, date, out):
     body = f"""<div class="card theme-pressbox">{mast(pub)}
       <header class="top"><h1>NFL Week {wk}</h1>{callout}</header>
       {stats}
-      <div class="chart"><div class="hdr"><div>ET</div><div>MATCHUP</div><div>PASS<br>YDS</div><div>PASS YDS<br>ALLOWED</div><div>RUSH<br>YDS</div><div>RUSH YDS<br>ALLOWED</div><div>POINTS<br>FOR</div><div>POINTS<br>AGAINST</div><div>MODELED<br>WINNER</div><div>MARKET LINE<br>FINE PRINT LINE</div><div>OUR FINAL<br>SCORE PICK</div></div>
+      <div class="chart"><div class="hdr"><div>ET</div><div>MATCHUP</div><div>PASS<br>YDS</div><div>PASS YDS<br>ALLOWED</div><div>RUSH<br>YDS</div><div>RUSH YDS<br>ALLOWED</div><div>POINTS<br>FOR</div><div>POINTS<br>AGAINST</div><div>EPA PER<br>PLAY</div><div>EPA/PLAY<br>ALLOWED</div><div>MODELED<br>WINNER</div><div>MARKET LINE<br>FINE PRINT LINE</div><div>OUR FINAL<br>SCORE PICK</div></div>
       <div class="rows">{''.join(rows)}</div></div>
-      <footer><div>Yards and points are per game this season, with the NFL rank beside each (<span style="color:#1E7A4C;font-weight:700">top 8</span>, <span style="color:#B4361B;font-weight:700">bottom 8</span>; 1 is best, so allowed numbers rank low-to-high) ·
+      <footer><div>Yards and points are per game this season; EPA per play is expected points added per pass, sack or run (nflverse), the stat that best shows how efficient an offense or defense is. NFL rank beside each (<span style="color:#1E7A4C;font-weight:700">top 8</span>, <span style="color:#B4361B;font-weight:700">bottom 8</span>; 1 is best, so allowed numbers rank low-to-high) ·
           <b>Market line</b> point spread from the nflverse schedule file, <b>Fine Print line</b> our expected margin, <b>score pick</b> our line and expected total as a final score ·
           Our record counts each week's picks made only with games played before it; a pick against the spread is our line vs the market line ·
           Badge = seed today (1-4 division leaders, 5-7 wild cards). All times ET. The Fine Print is not a betting service.</div>

@@ -1,0 +1,21 @@
+{
+  "x": "https://x.com/i/status/2130778466954207695",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4bcz4lw4x2a",
+  "updated_at": "2026-12-09T21:35:51.472671+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "The story repeats the matchup and time already in the graphic and head, which breaks the rule against restating the headline, and it leaves out a hook.",
+      "The story says \"One point moves the Sharks past Seattle,\" but San Jose is on 31 points and Seattle is also on 31 points. The graphic's real hook is that Seattle has played 5 fewer games and San Jose is on the second night of a back-to-back after beating Seattle in OT, so the story misses it.",
+      "The graphic says \"Sharks get a point\", which does check out against the facts, but the story should name the stake clearly: San Jose moves into 3rd in the Pacific, a playoff spot for now.",
+      "rewrite rejected: over length: 283 > 280",
+      "rewrite rejected: over 280 characters",
+      "Previous rewrite was over the 280-character limit.",
+      "Story repeats the game, time and TV already in the head and graphic.",
+      "Hook should be the one-point story: a point moves San Jose past Seattle into 3rd in the Pacific."
+    ],
+    "before": "NHL tonight: 3 games, Wednesday Dec 9\n\nGame of the Night: San Jose at Los Angeles, 9:30 ET on TNT. One point moves the Sharks past Seattle into a playoff spot for now.\n\nTonight's Fine Print ⬇️\n#FinePrintSports #NHL #TheFutureIsTeal #GoKingsGo #SeaKraken",
+    "after": "NHL tonight: 3 games, Wednesday Dec 9\n\nSan Jose beat Seattle in OT last night. One point tonight in Los Angeles moves the Sharks into 3rd in the Pacific, a playoff spot for now.\n\nTonight's Fine Print ⬇️\n#FinePrintSports #NHL #TheFutureIsTeal #GoKingsGo #SeaKraken",
+    "model": "claude-sonnet-5-5"
+  }
+}

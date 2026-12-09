@@ -19,7 +19,7 @@ REPO = ROOT.parent
 sys.path.insert(0, str(REPO))
 sys.path.insert(0, str(ROOT))
 from brand import masthead_html  # noqa: E402
-from teams import team_ink  # noqa: E402
+from teams import team_ink, team_inks  # noqa: E402
 from model import home_win_prob, home_margin, SEASON_GAMES  # noqa: E402
 from teams import ESPN_ABBR  # noqa: E402
 
@@ -356,7 +356,7 @@ def card(g, A, H, sc, date, tabs, dens, rk, n_games=0):
     cap = {"full": 3, "mid": 1, "dense": 1, "tiny": 0}[dens]
     bl = "".join(f"<li>{b}</li>" for b in notes[:cap])
     nrows = [r for r in ROWS][:(3 if dens == "tiny" and n_games <= 10 else NROWS[dens])]
-    ca, ch = team_ink(A["team"]), team_ink(H["team"])
+    ca, ch = team_inks(A["team"], H["team"])
     panel = "".join(
         f'<div class="sr"><span class="sl">{lab}</span><div class="tb">{cells(k, tabs, A["code"], hi, fmt)}</div><div class="tb">{cells(k, tabs, H["code"], hi, fmt)}</div></div>'
         for k, lab, hi, fmt in nrows)
@@ -366,7 +366,7 @@ def card(g, A, H, sc, date, tabs, dens, rk, n_games=0):
         <div class="match"><div><span class="tn" style="color:{ca}">{html.escape(A['name'])}</span> <span class="ts">{sub(A)}</span></div>
           <div class="at">at</div>
           <div><span class="tn" style="color:{ch}">{html.escape(H['name'])}</span> <span class="ts">{sub(H)}</span></div></div>
-        <div class="pred" style="color:{team_ink(fav['team'])}">Modeled winner: <b>{html.escape(fav['name'])}</b> {pf * 100:.0f}% · projected {sf}-{sd}</div>
+        <div class="pred" style="color:{ch if fav is H else ca}">Modeled winner: <b>{html.escape(fav['name'])}</b> {pf * 100:.0f}% · projected {sf}-{sd}</div>
         <ul class="bl">{bl}</ul></div>
       <div class="rc"><div class="sh"><span></span><div class="tb"><b class="tnm" style="color:{ca}">{html.escape(A['name'])}</b><span>YTD</span><span>RANK</span><span>LAST 10</span></div><div class="tb"><b class="tnm" style="color:{ch}">{html.escape(H['name'])}</b><span>YTD</span><span>RANK</span><span>LAST 10</span></div></div>{panel}</div></div>"""
 
@@ -378,7 +378,7 @@ def row(g, A, H, tabs):
     fav = H if ph >= 0.5 else A
     pf = max(ph, 1 - ph)
     sf, sd = (pr["score_home"], pr["score_away"]) if fav is H else (pr["score_away"], pr["score_home"])
-    ca, ch = team_ink(A["team"]), team_ink(H["team"])
+    ca, ch = team_inks(A["team"], H["team"])
     stats = [r for r in ROWS if r[0] in ("net", "ortg", "drtg", "fpm")]
 
     def line(t, col):
@@ -395,7 +395,7 @@ def row(g, A, H, tabs):
         return f'<div class="rln">{out}</div>'
     return f"""<div class="crow2"><div class="rl"><div class="rt">{g['time_et']} ET · {html.escape(g['tv'])}</div>
       <div class="rm"><b style="color:{ca}">{html.escape(A['name'])}</b> {A['w']}-{A['l']} <i>at</i> <b style="color:{ch}">{html.escape(H['name'])}</b> {H['w']}-{H['l']}</div>
-      <div class="rw" style="color:{team_ink(fav['team'])}">Modeled winner: <b>{html.escape(fav['name'])}</b> {pf * 100:.0f}% · projected {sf}-{sd}</div></div>
+      <div class="rw" style="color:{ch if fav is H else ca}">Modeled winner: <b>{html.escape(fav['name'])}</b> {pf * 100:.0f}% · projected {sf}-{sd}</div></div>
       <div class="rr2">{line(A, ca)}{line(H, ch)}</div></div>"""
 
 

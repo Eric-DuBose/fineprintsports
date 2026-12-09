@@ -184,12 +184,19 @@ def cold(t):
         if cur > best: best, out = cur, (start, r)
     return best, out
 COLD = {t: cold(t) for t in (H, A)}
+def mark(kind, x, y, fill, stroke):
+    """Shot icon, all three tuned to read as the same size: circle = 2, square = 3, diamond = free throw."""
+    if kind == 3: h = 4.3; return f'<rect x="{x-h:.1f}" y="{y-h:.1f}" width="{2*h:.1f}" height="{2*h:.1f}" fill="{fill}" stroke="{stroke}" stroke-width="1.6"/>'
+    if kind == 2: return f'<circle cx="{x:.1f}" cy="{y:.1f}" r="4.6" fill="{fill}" stroke="{stroke}" stroke-width="1.6"/>'
+    h = 4.7; return f'<path d="M{x:.1f},{y-h:.1f} L{x+h:.1f},{y:.1f} L{x:.1f},{y+h:.1f} L{x-h:.1f},{y:.1f}Z" fill="{fill}" stroke="{stroke}" stroke-width="1.6" stroke-linejoin="miter"/>'
+def legend_mark(kind):
+    return f'<svg width="13" height="13" viewBox="0 0 13 13" style="vertical-align:-2px">{mark(kind, 6.5, 6.5, INK, INK)}</svg>'
 def sequence():
     """One back-and-forth row per quarter, every shot in actual game order and placed by game clock: winner's shots on the
     upper rail, loser's on the lower, so a run reads as a stretch on one rail, a trade of baskets as a zigzag and a drought
     as empty space. The biggest runs are shaded and labeled with the margin they left."""
-    LBL, W5, RW = 30, 640, 64
-    R = 4.3; OFF = 6.2; GAP = 2 * R + 1.4
+    LBL, W5, RW = 30, 790, 62
+    R = 5.0; OFF = 6.8; GAP = 2 * R + 1.2
     X0, X1 = LBL + 6, W5 - RW - 6
     nper = int(P.period.max())
     qs = [(q, ("Q%d" % q) if q <= 4 else ("OT" if nper == 5 else f"OT{q-4}")) for q in range(1, nper + 1)]
@@ -211,7 +218,7 @@ def sequence():
                 x = max(x, last.get(r.team, -1e9) + GAP); last[r.team] = x; xs.append(x)
             if not xs or xs[-1] <= X1 + .5 and max(xs) <= X1 + .5: break
         return dict(zip(qd.index, xs))
-    PITCH = 30; y = 18; out = []
+    PITCH = 33; y = 18; out = []
     for q, lab in qs:
         q0 = (q - 1) * 12 if q <= 4 else 48 + 5 * (q - 5); qlen = 12 if q <= 4 else 5
         qd = SEQ[SEQ.period == q].sort_values("seq"); X = place(qd, q0, qlen); yc = y + PITCH / 2
@@ -231,9 +238,7 @@ def sequence():
             if r.Index in cold_ids[t]:
                 uy = yy + R + 2.5 if t == LOSE else yy - R - 2.5
                 out.append(f'<line x1="{x-5:.1f}" x2="{x+5:.1f}" y1="{uy:.1f}" y2="{uy:.1f}" stroke="{ACCENT}" stroke-width="2.2"/>')
-            if r.kind == 3: out.append(f'<rect x="{x-R:.1f}" y="{yy-R:.1f}" width="{2*R:.1f}" height="{2*R:.1f}" fill="{f}" stroke="{c}" stroke-width="1.5"/>')
-            elif r.kind == 2: out.append(f'<circle cx="{x:.1f}" cy="{yy:.1f}" r="{R}" fill="{f}" stroke="{c}" stroke-width="1.5"/>')
-            else: out.append(f'<path d="M{x:.1f},{yy-3.3:.1f} L{x+3.3:.1f},{yy:.1f} L{x:.1f},{yy+3.3:.1f} L{x-3.3:.1f},{yy:.1f}Z" fill="{f}" stroke="{c}" stroke-width="1.3"/>')
+            out.append(mark(r.kind, x, yy, f, c))
         for t, dy in ((WIN, -3), (LOSE, 12)):
             q_pts = lines[t][q - 1] if q - 1 < len(lines[t]) else ""
             out.append(f'<text x="{W5}" y="{yc+dy:.1f}" text-anchor="end" class="qs" fill="{COL[t]}">{t} {q_pts}</text>')
@@ -422,7 +427,7 @@ svg text.num{{font:800 11px Inter;fill:{PAPER}}} svg text.lowl{{font:800 12px In
 .meter{{display:flex;height:34px;margin:12px 0 6px;font-weight:800;color:{PAPER};font-size:15px}} .meter div{{display:flex;align-items:center;padding:0 10px}}
 .note{{font-size:13.5px;line-height:1.4}}
 .rare{{margin-top:6px;border-top:1.5px solid {INK};padding-top:6px;flex:1;display:flex;flex-direction:column}} .rare .rg{{flex:1;margin-top:8px;margin-bottom:0}} .rare .rg>div{{align-content:center}} .two>.sec:first-child{{display:flex;flex-direction:column}} .rs{{font-size:14px;font-variant-numeric:tabular-nums;text-align:right}} .rg{{grid-template-columns:repeat(4,1fr)!important}}
-.sd{{margin-top:6px}} .sqv{{font-size:13px;line-height:1.5;margin-bottom:2px}} .sqh{{display:flex;justify-content:space-between;font-size:12.5px;margin:2px 0 6px}} svg text.ql2{{font:800 12px Inter;fill:{INK}}} svg text.qs{{font:800 12px Inter}} svg text.rl{{font:800 9px Inter}} .zt{{width:100%;border-collapse:collapse;margin-top:8px;font-size:14px}} .zt th{{font-size:11px;font-weight:800;letter-spacing:.06em;text-align:left;padding:3px 6px;border-bottom:1.5px solid {INK}}} .zt td{{padding:4px 6px;border-bottom:1px solid {INK}20}} .sdh{{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;margin-bottom:3px}} .sdh b{{font-size:15px}}
+.sd{{margin-top:6px}} .sqv{{font-size:12px;line-height:1.4;margin-bottom:2px;white-space:nowrap}} .wtx .note{{font-size:12.5px;line-height:1.35}} .sqh{{display:flex;justify-content:space-between;font-size:12.5px;margin:2px 0 6px}} svg text.ql2{{font:800 12px Inter;fill:{INK}}} svg text.qs{{font:800 12px Inter}} svg text.rl{{font:800 9px Inter}} .zt{{width:100%;border-collapse:collapse;margin-top:8px;font-size:14px}} .zt th{{font-size:11px;font-weight:800;letter-spacing:.06em;text-align:left;padding:3px 6px;border-bottom:1.5px solid {INK}}} .zt td{{padding:4px 6px;border-bottom:1px solid {INK}20}} .sdh{{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;margin-bottom:3px}} .sdh b{{font-size:15px}}
 .bds{{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:2px 0 8px}} .bd{{border:1.5px solid {INK};padding:6px 10px}} .bl{{font-size:11px;font-weight:800;letter-spacing:.08em}}
 .bs{{display:flex;justify-content:space-between;font-size:14px;font-weight:800}} .bs b{{font-family:'Liberation Serif',serif;font-size:22px;margin-left:6px}} .rh{{font-weight:800;font-size:12.5px;letter-spacing:.1em}} .rh span{{font-weight:500;letter-spacing:0;font-size:12px;margin-left:4px}}
 .rg{{display:grid;grid-template-columns:1fr 1fr;gap:6px 16px;margin-top:6px}} .rg div{{display:grid;grid-template-columns:1fr auto;align-items:baseline;border-top:1px solid {INK}30;padding-top:3px}}
@@ -458,10 +463,10 @@ svg text.num{{font:800 11px Inter;fill:{PAPER}}} svg text.lowl{{font:800 12px In
  <div class="sec"><div class="sh"><h2>THE SWINGS</h2><span>{NICK[WIN]} win chance: before → after</span></div>{"".join(swing_rows)}
  <div class="rh" style="margin-top:12px">BIGGEST RUNS</div>{run_rows}</div>
 </div>
-<div class="sec"><div class="sh"><h2>WHERE IT WAS WON</h2><span>Every shot in game order · ● 2 · ■ 3 · ◆ FT · filled = made · shaded = biggest runs · <b style="color:{ACCENT}">underline</b> = most straight misses</span></div>
- <div style="display:grid;grid-template-columns:440px 1fr;gap:24px">
-  <div><div class="verdict">{where_head}</div>
-  <div class="sqv"><div><b style="color:{COL[WIN]}">{NICK[WIN]}</b> (top row) {int(tw.loc[WIN,"fga"])} shots, {int(tw.loc[WIN,"fta"])} FT · {PPC[WIN]:.2f} per chance</div><div><b style="color:{COL[LOSE]}">{NICK[LOSE]}</b> {int(tw.loc[LOSE,"fga"])} shots, {int(tw.loc[LOSE,"fta"])} FT · {PPC[LOSE]:.2f} per chance</div></div>
+<div class="sec"><div class="sh"><h2>WHERE IT WAS WON</h2><span>Every shot in game order · {legend_mark(2)} 2 · {legend_mark(3)} 3 · {legend_mark(1)} FT · filled = made · shaded = biggest runs · <b style="color:{ACCENT}">underline</b> = most straight misses</span></div>
+ <div style="display:grid;grid-template-columns:292px 1fr;gap:22px">
+  <div class="wtx"><div class="verdict" style="font-size:21px;margin-bottom:6px">{where_head}</div>
+  <div class="sqv"><div><b style="color:{COL[WIN]}">{NICK[WIN]}</b> {int(tw.loc[WIN,"fga"])} shots · {int(tw.loc[WIN,"fta"])} FT · {PPC[WIN]:.2f} per chance</div><div><b style="color:{COL[LOSE]}">{NICK[LOSE]}</b> {int(tw.loc[LOSE,"fga"])} shots · {int(tw.loc[LOSE,"fta"])} FT · {PPC[LOSE]:.2f} per chance</div></div>
   <div class="note" style="margin-top:6px">{where_note} {cold_line()}</div></div>
   <div>{sequence()}</div></div></div>
 <div class="sec"><div class="sh"><h2>DESERVED TO WIN?</h2><span>House shot-quality model</span></div>

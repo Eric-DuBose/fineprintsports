@@ -382,10 +382,10 @@ SC_CSS = """
 .stk{display:flex;flex-direction:column;justify-content:center;gap:5px;text-align:center}
 .stk>div{height:25px;display:flex;align-items:center;justify-content:center;font:500 15px Inter;color:#1A1612;white-space:nowrap}
 .stk b{font-weight:700}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);margin:10px 0 6px}
+.stats{display:grid;grid-template-columns:.9fr .95fr 1.15fr 1.3fr;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);margin:10px 0 6px}
 .stats>div{display:flex;gap:12px;align-items:center;padding:8px 14px}
 .stats>div+div{border-left:1px solid #1A161240}
-.stats .n{font:700 38px Lora;color:var(--gold);line-height:1}
+.stats .n{font:700 38px Lora;color:var(--gold);line-height:1;white-space:nowrap}
 .stats .t{font:500 13.5px Inter;color:#3B342C;line-height:1.3} .stats .t b{color:var(--ink)}
 """
 
@@ -531,6 +531,27 @@ SIM_NOW = None
 STATS = {}
 
 
+def score_pick(gm):
+    """Our final score pick, built from the same numbers as our line: the winner wins by our line (rounded, at least 1)
+    and the two scores add up to our expected total. So the score never disagrees with the line beside it."""
+    by = max(1, int(round(abs(gm["margin_med"]))))
+    w = int(round((gm["total_med"] + by) / 2))
+    return w, max(w - by, 0)
+
+
+def season_record(games_csv, wk):
+    """Walk-forward record of our picks this season, every finished game before week wk (nfl/pick_record.py),
+    plus the most recent finished week on its own. None when there is nothing to report yet."""
+    import pick_record as PR
+    G = pd.read_csv(games_csv, low_memory=False)
+    P = PR.picks(G, SEASON)
+    P = P[P.week < wk]
+    if P.empty:
+        return None
+    last = int(P.week.max())
+    return {"through": last, "all": PR.record(P), "last": PR.record(P[P.week == last])}
+
+
 def team_flags(tm, sw, now):
     """Plain-text flags for one team from the simulation. Thresholds on simulated odds, never called a clinch (it is not a proof)."""
     nk = NICK[tm]; out = []
@@ -588,7 +609,7 @@ def schedule(games_csv, date, out):
         R = rec[t]
         return f'<span class="t">{badge(R)}<b class="tn" style="color:{col}">{html.escape(NICK[t])}</b> <span class="rc">({wl(R)})</span></span>'
 
-    rows, cur = [], None
+    rows, cur, picks = [], None, []
 
     def rk(r_):
         return "hi" if r_ <= 8 else "lo" if r_ >= 25 else ""
@@ -618,13 +639,15 @@ def schedule(games_csv, date, out):
         hh, mm = map(int, str(x.gametime).split(":"))
         t12 = f"{(hh - 1) % 12 + 1}:{mm:02d}"
         fav = gm["fav"]; by = abs(gm["margin_med"])
-        modeled = "pick'em" if by < .5 else f"{NICK[fav]} by {round(by * 2) / 2:g}"
+        # one decimal, so a reader can always see which side of the market line we are on (the ATS record uses this line)
+        modeled = "pick'em" if by < .05 else f"{NICK[x.home_team if gm['margin_med'] > 0 else x.away_team]} by {by:.1f}"
         mk = "–"
         if pd.notna(x.spread_line):
             s_ = float(x.spread_line)
             mk = "pick'em" if s_ == 0 else f"{NICK[x.home_team if s_ > 0 else x.away_team]} by {abs(s_):g}"
-        w_, l_ = gm["score"]
+        w_, l_ = score_pick(gm)
         wn, ln_ = fav, (gm["away"] if fav == gm["home"] else gm["home"])
+        picks.append(f"{NICK[wn]} {w_}, {NICK[ln_]} {l_}")
         ca, ch = pair_colors(x.away_team, x.home_team)
         cols = {x.away_team: ca, x.home_team: ch}
         teams = (x.away_team, x.home_team)
@@ -643,10 +666,21 @@ def schedule(games_csv, date, out):
     bubble = sum(1 for x in wkg.itertuples() if any(.1 < SIM_NOW[t]["playoffs"] < .9 for t in (x.away_team, x.home_team)))
     divg = sum(DIV_OF[x.home_team] == DIV_OF[x.away_team] for x in wkg.itertuples())
     first = wkg.iloc[0]
-    stats = (f'<div class="stats"><div><div class="n">{n}</div><div class="t"><b>Games in Week {wk}</b>, kicking off '
-             f'{dt.date.fromisoformat(first.gameday):%A}.</div></div>'
+    REC = season_record(games_csv, wk)
+    if REC:
+        su, ats, ls = REC["all"]["su"], REC["all"]["ats"], REC["last"]
+        span = f"Weeks 1-{REC['through']}" if REC["through"] > 1 else "Week 1"
+        rec_html = (f'<div><div class="n">{su}</div><div class="t"><b>Our picks, straight up</b>, {span}. '
+                    f'Week {REC["through"]}: {ls["su"]}.</div></div>'
+                    f'<div><div class="n">{ats}</div><div class="t"><b>Our line vs the spread</b>, {span} (W-L-push). '
+                    f'Week {REC["through"]}: {ls["ats"]}.</div></div>')
+    else:
+        rec_html = (f'<div><div class="n">{n}</div><div class="t"><b>Games in Week {wk}</b>, kicking off '
+                    f'{dt.date.fromisoformat(first.gameday):%A}.</div></div><div></div>')
+    stats = (f'<div class="stats">'
              f'<div><div class="n">{close}</div><div class="t"><b>Games inside a field goal</b> by our model.</div></div>'
-             f'<div><div class="n">{bubble}</div><div class="t"><b>Games with a team on the playoff line</b> (odds between 10% and 90%).</div></div></div>')
+             f'<div><div class="n">{bubble}</div><div class="t"><b>Games with a team on the playoff line</b> (odds 10% to 90%).</div></div>'
+             f'{rec_html}</div>')
     G = SG[best_id]
     gday = dt.date.fromisoformat(g[g.game_id == best_id].gameday.iloc[0])
     callout = f'<div class="callout">GOTW: {NICK[G["away"]]} at {NICK[G["home"]]}</div>'
@@ -654,11 +688,12 @@ def schedule(games_csv, date, out):
     body = f"""<div class="card theme-pressbox">{mast(pub)}
       <header class="top"><h1>NFL Week {wk}</h1>{callout}</header>
       {stats}
-      <div class="chart"><div class="hdr"><div>ET</div><div>MATCHUP</div><div>PASS<br>YDS</div><div>PASS YDS<br>ALLOWED</div><div>RUSH<br>YDS</div><div>RUSH YDS<br>ALLOWED</div><div>POINTS<br>FOR</div><div>POINTS<br>AGAINST</div><div>MODELED<br>WINNER</div><div>MARKET LINE<br>FINE PRINT LINE</div><div>SCORE<br>PREDICTION</div></div>
+      <div class="chart"><div class="hdr"><div>ET</div><div>MATCHUP</div><div>PASS<br>YDS</div><div>PASS YDS<br>ALLOWED</div><div>RUSH<br>YDS</div><div>RUSH YDS<br>ALLOWED</div><div>POINTS<br>FOR</div><div>POINTS<br>AGAINST</div><div>MODELED<br>WINNER</div><div>MARKET LINE<br>FINE PRINT LINE</div><div>OUR FINAL<br>SCORE PICK</div></div>
       <div class="rows">{''.join(rows)}</div></div>
       <footer><div>Yards and points are per game this season, with the NFL rank beside each (<span style="color:#1E7A4C;font-weight:700">top 8</span>, <span style="color:#B4361B;font-weight:700">bottom 8</span>; 1 is best, so allowed numbers rank low-to-high) ·
-          <b>Market line</b> point spread from the nflverse schedule file, <b>Fine Print line</b> median margin from {N_SIM:,} simulations, <b>Score prediction</b> the most common score in them ·
-          Badge = seed today (1-4 division leaders, 5-7 wild cards). All times ET.</div>
+          <b>Market line</b> point spread from the nflverse schedule file, <b>Fine Print line</b> our expected margin, <b>score pick</b> our line and expected total as a final score ·
+          Our record counts each week's picks made only with games played before it; a pick against the spread is our line vs the market line ·
+          Badge = seed today (1-4 division leaders, 5-7 wild cards). All times ET. The Fine Print is not a betting service.</div>
         <div style="text-align:right;white-space:nowrap">Data: nflverse</div></footer>
     </div>"""
     shot(body, out, SC_CSS + '.card{height:1900px}', 1900)
@@ -671,11 +706,16 @@ def schedule(games_csv, date, out):
     facts = {"week": wk, "games": n, "game_of_the_week": [NICK[A], NICK[H], round(lev[best_id])],
              "next_biggest": [[NICK[x["away"]], NICK[x["home"]]] for x in top3[1:]],
              "games_inside_field_goal": close}
+    if REC:
+        facts["our_record"] = {"through_week": REC["through"], "straight_up": REC["all"]["su"], "vs_spread_w_l_push": REC["all"]["ats"],
+                               f"week_{REC['through']}_straight_up": REC["last"]["su"], f"week_{REC['through']}_vs_spread": REC["last"]["ats"]}
     tags = f"#FinePrintSports #NFL #{TAG.get(A, NICK[A])} #{TAG.get(H, NICK[H])}"
-    headline = f"NFL Week {wk}: lines, score predictions" + (" and playoff scenarios" if has_sc else "")
+    headline = f"NFL Week {wk}: our picks and final scores" + (", plus playoff scenarios" if has_sc else "")
     text = "\n\n".join([headline, hook(plain, facts, "NFL weekly preview", 200, model=TOP_MODEL), tags])
     alt = (f"The Fine Print NFL Week {wk} preview: all {n} games with kickoff time (ET), records and seeds, the modeled winner and win chance, "
-           f"the market line, our line and our score prediction from {N_SIM:,} simulations. "
+           f"the market line, our line and our final score pick. "
+           + (f"Our record this season through Week {REC['through']}: {REC['all']['su']} picking winners, "
+              f"{REC['all']['ats']} against the spread. " if REC else "") +
            f"Game of the Week: {NICK[A]} at {NICK[H]}, {gday:%A}.")
     alt2 = (f"The Fine Print Week {wk} playoff scenarios: which teams can clinch a playoff spot or be eliminated with this week's results.")
     res = {"text": text, "alt": alt[:1000], "facts": facts, "headline": headline, "plain": plain}

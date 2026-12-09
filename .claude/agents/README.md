@@ -13,7 +13,7 @@ Every piece follows: Statistician → Analyst → Reporter / Storyteller → Art
 | Reporter | reporter.md | Desk Editor | per game |
 | Storyteller (one per desk) | storyteller.md | Desk Editor | per post, daily reply triage, weekly engagement and video plan |
 | Copy Editor | copy-editor.md | Editor-in-Chief | every piece, last read before Eric or the public |
-| Statistician | statistician.md | Desk Editor | before every render; off-season retrain |
+| Statistician | statistician.md | Desk Editor | model reviews and whitepapers on request, monthly light review, off-season full review (Opus, high effort) |
 | Analyst | analyst.md | Desk Editor | Tue summary, Wed preview, weekly |
 | Art Director | art-director.md | Desk Editor | per render |
 | Social Producer | social-producer.md | Editor-in-Chief | each post, weekly report |
@@ -48,6 +48,7 @@ Run everything on the cheapest model that works; raise quality only when somethi
 | Tuesday staff meeting, monthly close, quarterly review, fixing a failed run | Sonnet |
 | Creative asks (designing graphics, logos, site design) and business strategy | top model (Opus) |
 | Weekly ideas memo (Ideas Lead) | top model (Opus), high effort, as its own step inside the Sonnet staff meeting (Eric, Dec 9) |
+| Model reviews, validation and whitepapers (Statistician) | top model (Opus 5.5), high effort (Eric, Dec 9). Routine pre-render number checks are scripts, not agent calls, so they cost nothing extra |
 The Copy Editor gate and caption rules (Dec 8) were built on the top model because bad captions reached the public;
 the routine runs that use them stay on the cheap models above (hooks Haiku, NFL copy as Eric set it, the gate Sonnet).
 A failed check or run triggers ONE run one level up to fix it; the next run goes back down. Scheduled runs start fresh sessions (no long chat history) to keep token use low.

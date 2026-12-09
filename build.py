@@ -15,17 +15,17 @@ DIV_ORDER = ["Atlantic", "Metropolitan", "Central", "Pacific"]
 
 # Team colours (primary, secondary) — used only to tint each division leader's name.
 COLORS = {
-    "ANA": ("#F47A38", "#111111"), "BOS": ("#FFB81C", "#111111"), "BUF": ("#003087", "#FFB81C"),
-    "CAR": ("#CE1126", "#111111"), "CBJ": ("#002654", "#CE1126"), "CGY": ("#C8102E", "#F1BE48"),
+    "ANA": ("#F95602", "#111111"), "BOS": ("#111111", "#FCB514"), "BUF": ("#002654", "#FCB514"),
+    "CAR": ("#B72B35", "#111111"), "CBJ": ("#002654", "#CE1126"), "CGY": ("#B72B35", "#F1BE48"),
     "CHI": ("#CF0A2C", "#111111"), "COL": ("#6F263D", "#236192"), "DAL": ("#006847", "#8F8F8C"),
-    "DET": ("#CE1126", "#FFFFFF"), "EDM": ("#041E42", "#FF4C00"), "FLA": ("#041E42", "#C8102E"),
-    "LAK": ("#111111", "#A2AAAD"), "MIN": ("#154734", "#A6192E"), "MTL": ("#AF1E2D", "#192168"),
-    "NJD": ("#CE1126", "#111111"), "NSH": ("#FFB81C", "#041E42"), "NYI": ("#00539B", "#F47D30"),
-    "NYR": ("#0038A8", "#CE1126"), "OTT": ("#C52032", "#111111"), "PHI": ("#F74902", "#111111"),
-    "PIT": ("#FCB514", "#111111"), "SEA": ("#001628", "#99D9D9"), "SJS": ("#006D75", "#EA7200"),
-    "STL": ("#002F87", "#FCB514"), "TBL": ("#002868", "#FFFFFF"), "TOR": ("#00205B", "#FFFFFF"),
-    "UTA": ("#6CACE4", "#010101"), "VAN": ("#00205B", "#00843D"), "VGK": ("#B4975A", "#333F42"),
-    "WPG": ("#041E42", "#AC162C"), "WSH": ("#C8102E", "#041E42"),
+    "DET": ("#CE1126", "#FFFFFF"), "EDM": ("#041E41", "#FF4C00"), "FLA": ("#041E42", "#C8102E"),
+    "LAK": ("#111111", "#A2AAAD"), "MIN": ("#004F30", "#C51230"), "MTL": ("#C51230", "#192168"),
+    "NJD": ("#CE1126", "#111111"), "NSH": ("#041E42", "#FFB81C"), "NYI": ("#00529B", "#F47920"),
+    "NYR": ("#0038A8", "#CE1126"), "OTT": ("#E31837", "#111111"), "PHI": ("#F74902", "#111111"),
+    "PIT": ("#111111", "#FCB514"), "SEA": ("#001628", "#E9072B"), "SJS": ("#006D75", "#EA7200"),
+    "STL": ("#002F87", "#FCB514"), "TBL": ("#002868", "#FFFFFF"), "TOR": ("#003E7E", "#FFFFFF"),
+    "UTA": ("#6CACE4", "#010101"), "VAN": ("#001F5C", "#00843D"), "VGK": ("#B4975A", "#333F42"),
+    "WPG": ("#041E41", "#AC162C"), "WSH": ("#041E41", "#CF0A2C"),
 }
 
 
@@ -154,7 +154,7 @@ def team_ink(abbr, target=4.5, alt=False):
     base = sec if (_is_neutral(prim) or alt) and not _is_neutral(sec) else prim
     r, g, b = (int(base[i:i + 2], 16) / 255 for i in (1, 3, 5))
     h, l, sat = colorsys.rgb_to_hls(r, g, b)
-    sat = max(sat, 0.55) if sat > 0.15 else sat
+    if _lum(PANEL_BG) < 0.2 and sat > 0.15: sat = max(sat, 0.55)   # dark panels only; on paper keep the brand colour as is
     hexof = lambda L: "#" + "".join(f"{round(v * 255):02X}" for v in colorsys.hls_to_rgb(h, L, sat))
     c = base
     step = 0.02 if _lum(PANEL_BG) < 0.2 else -0.02
@@ -164,14 +164,21 @@ def team_ink(abbr, target=4.5, alt=False):
     return c
 
 
+def _lab(hx):
+    c = [int(hx[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+    c = [x / 12.92 if x <= .04045 else ((x + .055) / 1.055) ** 2.4 for x in c]
+    X, Y, Z = (.4124 * c[0] + .3576 * c[1] + .1805 * c[2]) / .95047, .2126 * c[0] + .7152 * c[1] + .0722 * c[2], (.0193 * c[0] + .1192 * c[1] + .9505 * c[2]) / 1.08883
+    f = lambda t: t ** (1 / 3) if t > .008856 else 7.787 * t + 16 / 116
+    fx, fy, fz = f(X), f(Y), f(Z)
+    return 116 * fy - 16, 500 * (fx - fy), 200 * (fy - fz)
+
+
 def _dist(c1, c2):
-    f = lambda c: [int(c[i:i + 2], 16) for i in (1, 3, 5)]
-    (r1, g1, b1), (r2, g2, b2) = f(c1), f(c2)
-    rm = (r1 + r2) / 2   # "redmean" colour distance: close to how the eye weighs it
-    return ((2 + rm / 256) * (r1 - r2) ** 2 + 4 * (g1 - g2) ** 2 + (2 + (255 - rm) / 256) * (b1 - b2) ** 2) ** .5
+    """CIELAB colour difference (dE76): about 20 or less reads as 'the same colour' to a fan; teal vs. royal blue is ~45."""
+    return sum((p - q) ** 2 for p, q in zip(_lab(c1), _lab(c2))) ** .5
 
 
-def team_inks(a, h, min_dist=140):
+def team_inks(a, h, min_dist=20):
     """(away, home) text colours for one game. If the two primaries are too close (CBJ and TBL are both navy),
     one team switches to its secondary brand colour (never a neutral); if that still isn't enough, one is lightened."""
     ca, ch = team_ink(a), team_ink(h)
@@ -179,17 +186,17 @@ def team_inks(a, h, min_dist=140):
         return ca, ch
     opts = []
     for tm, other, is_away in ((a, ch, True), (h, ca, False)):
+        sec = COLORS.get(tm, ("#94A3B8", "#94A3B8"))[1]
         alt = team_ink(tm, alt=True)
-        if alt != team_ink(tm) and not _is_neutral(COLORS.get(tm, ("#94A3B8", "#94A3B8"))[1]):
-            opts.append((_dist(alt, other), alt, is_away))
+        if _is_neutral(sec) and _lum(sec) < .3:
+            alt = sec   # black secondary (Devils, Hurricanes...): plain black reads better than a washed-out primary
+        if alt != team_ink(tm):
+            opts.append((_dist(alt, other) - (8 if _is_neutral(sec) else 0), alt, is_away))   # prefer a real second colour over black
     opts = [o for o in opts if o[0] >= min_dist]
     if opts:
         d, alt, is_away = max(opts)
         return (alt, ch) if is_away else (ca, alt)
-    import colorsys
-    def light(c, f=.42):
-        return "#" + "".join(f"{round(int(c[i:i + 2], 16) + (255 - int(c[i:i + 2], 16)) * f):02X}" for i in (1, 3, 5))
-    return light(ca), ch
+    return ca, ch   # no usable secondary: keep both true brand colours (lightening made them look like someone else's)
 
 
 def move_html(m):

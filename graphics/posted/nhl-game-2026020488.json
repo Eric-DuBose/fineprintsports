@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2130503830584312201",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n47fzpx4ws2u",
+  "updated_at": "2026-12-09T03:24:33.367417+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "The story has three sentences, but the rules allow one or two.",
+      "\"Open the graphic.\" is filler, not a hook.",
+      "The facts check out: Florida did score five straight after Mittelstadt's power-play goal made it 3-2, and Boston's peak was 68%. The wording should be tighter and put in order."
+    ],
+    "before": "Panthers 7, Bruins 3\n\nFlorida scored five straight goals after Boston's power-play goal in the second. Boston's win chance peaked at 68%. Open the graphic.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #NHLBruins #TimeToHunt",
+    "after": "Panthers 7, Bruins 3\n\nBoston led 3-2 in the second and peaked at a 68% win chance. Then Florida scored five straight goals.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #NHLBruins #TimeToHunt",
+    "model": "claude-sonnet-5-5"
+  }
+}

@@ -420,19 +420,19 @@ N_SIM = 10000
 SCENARIOS_LIVE = False
 BIG_CSS = """
 .card{width:1440px;height:1800px}
-.hdr,.g{grid-template-columns:56px 250px repeat(8,74px) 130px 170px 162px}
-.chart:before{left:306px}.chart:after{left:898px}
-.grp{grid-template-columns:306px repeat(4,148px) 1fr}
-.tl>div,.sx>div,.stk>div{height:30px}
-.tl>div{font-size:19px}.tl b.tn,.tl .rc{font-size:19px}
+.hdr,.g{grid-template-columns:52px 268px repeat(8,68px) 136px 180px 180px}
+.chart:before{left:320px}.chart:after{left:864px}
+.grp{grid-template-columns:320px repeat(4,136px) 1fr}
+.tl>div,.sx>div,.stk>div{height:32px}
+.tl>div{font-size:21px}.tl b.tn,.tl .rc{font-size:21px}
 .sx>div{font-size:18px}.sx i{font-size:12.5px;width:20px}
-.stk>div{font-size:18px}.pk{font-size:18px}
-.time{font-size:18px}
-.g{max-height:165px}
-.hdr{font-size:13px}.grp{font-size:13.5px}
-.day{font-size:14.5px}
-.stats .t{font-size:16px}.stats .n{font-size:42px}
-footer{font-size:13.5px}
+.stk>div{font-size:20px}.pk{font-size:20px}
+.time{font-size:20px}
+.g{max-height:170px}
+.hdr{font-size:13px;letter-spacing:.04em}.grp{font-size:14px;letter-spacing:.08em;white-space:nowrap}
+.day{font-size:16px}
+.stats{grid-template-columns:.85fr .95fr 1.1fr 1.2fr}.stats .t{font-size:17px}.stats .t b{white-space:nowrap}.stats .n{font-size:46px}.stats .lw .m{font-size:28px}.stats .lw .t{font-size:12.5px}
+footer{font-size:15px}
 """   # second image (playoff scenarios): held for Eric's review
 _SIM = {}
 

@@ -1,0 +1,22 @@
+{
+  "x": "https://x.com/i/status/2130899951152439376",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4c5ydegj22r",
+  "updated_at": "2026-12-10T05:38:36.762087+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Model jargon: \"3.1 goals below expected\" is an expected-goals figure a casual fan can't read, and the rules say not to quote it.",
+      "\"Open the graphic for the breakdown\" is filler and gives no hook.",
+      "The story only half-states the hook. The real surprise is that San Jose outshot LA 30-29 and led 57% to 43% in offensive zone time, yet lost by three. The caption's \"still lost\" is fine but plain.",
+      "Graphic header says Askarov saved 23 of 29, while shots on goal facts say 29 shots faced. That is consistent. San Jose's 3-6 deficit came from LA's early lead, so keep the claim to what the data shows.",
+      "rewrite rejected: over length: 320 > 280",
+      "rewrite rejected: over 280 characters",
+      "Story uses the model phrase \"3.1 goals below expected\", which fans can't read and the rules say to avoid.",
+      "Earlier rewrite was over the length limit and its claim that the Kings scored four of their first six goals before the third period was wrong and uncheckable. Kings goals came at 1:46 of the first (SJ), 5:32, 9:13, 13:03, 16:13 of the second and 10:34 and 15:00 of the third.",
+      "The 30-29 shot edge is a small margin, so the story should use the bigger, checkable detail: San Jose had 57% of offensive zone time but trailed 4-1 after the first two periods ended."
+    ],
+    "before": "Game of the Night: Kings 6, Sharks 3\n\nSan Jose outshot Los Angeles and still lost. Goalie Y. Askarov stopped 23 of 29, 3.1 goals below expected. Open the graphic for the breakdown.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #TheFutureIsTeal #GoKingsGo",
+    "after": "Game of the Night: Kings 6, Sharks 3\n\nSan Jose outshot Los Angeles 30-29 and had 57% of the offensive zone time. Askarov stopped 23 of 29, and the Kings led 4-1 before San Jose scored again in the third.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #TheFutureIsTeal #GoKingsGo",
+    "model": "claude-sonnet-5-5"
+  }
+}

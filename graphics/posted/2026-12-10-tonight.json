@@ -1,0 +1,19 @@
+{
+  "x": "https://x.com/i/status/2131140869243666522",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4dti5kbeo2e",
+  "updated_at": "2026-12-10T21:35:54.931056+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Story calls the Oct 27 game 'the first meeting', but the facts only say Vegas won 4-1 in Vegas on Oct 27. Nothing shows it was the first meeting, so it can't be checked.",
+      "'Game of the Night:' label repeats what the graphic already shows, and the story gives no reason to open it (no start time, no win chance, no standings stake).",
+      "Story is two flat facts. It misses the hook of two 3-game win streaks meeting with the top spot in the Atlantic at stake.",
+      "rewrite rejected: number 58 not in the caption, facts or alt text",
+      "Story is clear and true but reads as two flat facts with no hook, and 'the first meeting' is not checkable (facts only say Vegas won 4-1 on Oct 27, not that it was the first meeting).",
+      "The earlier rewrite used 58%, which is not in the caption, facts or alt text. Facts give the win split as 42-58, so use only numbers present in the caption or facts."
+    ],
+    "before": "NHL tonight: 11 games, Thursday Dec 10\n\nGame of the Night: Vegas and Ottawa have each won 3 straight. Vegas won the first meeting 4-1 in October.\n\nTonight's Fine Print ⬇️\n#FinePrintSports #NHL #VegasBorn #GoSensGo",
+    "after": "NHL tonight: 11 games, Thursday Dec 10\n\nVegas and Ottawa have each won 3 straight. Ottawa leads the Atlantic with 45 points and Vegas won 4-1 when they met on Oct 27.\n\nTonight's Fine Print ⬇️\n#FinePrintSports #NHL #VegasBorn #GoSensGo",
+    "model": "claude-sonnet-5-5"
+  }
+}

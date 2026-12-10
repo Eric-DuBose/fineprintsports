@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2130857624358854919",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4bulkzp3a2e",
+  "updated_at": "2026-12-10T02:50:24.114282+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "The story line's second sentence, \"Open the graphic for the goalie numbers behind the final,\" is a generic call to action. It names no actual goalie fact, so it gives a casual fan no hook.",
+      "The 60% offensive-zone figure is true and checkable, but it is stated without any link to the score, so it reads as a puzzle. Detroit lost 7-1, so the line needs the odd detail that explains it: Tarasov saved 11 of 16 shots.",
+      "The graphic and facts show Hischier scored 3 goals, a specific hook that the story leaves out."
+    ],
+    "before": "Devils 7, Red Wings 1\n\nDetroit spent 60% of its time in the offensive zone. Open the graphic for the goalie numbers behind the final.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #LGRW #NJDevils",
+    "after": "Devils 7, Red Wings 1\n\nDetroit had the puck in the offensive zone 60% of the time and still lost 7-1. Nico Hischier scored 3 goals, and Tarasov saved 11 of 16 shots.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #LGRW #NJDevils",
+    "model": "claude-sonnet-5-5"
+  }
+}

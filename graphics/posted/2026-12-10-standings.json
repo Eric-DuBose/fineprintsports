@@ -1,0 +1,12 @@
+{
+  "x": "https://x.com/i/status/2131046538721833450",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4d6juoqs32e",
+  "updated_at": "2026-12-10T15:21:04.182698+00:00",
+  "copy_editor": {
+    "verdict": "PASS",
+    "problems": [],
+    "before": "NHL standings through Dec 9\n\nNew Jersey beat Detroit 7-1 for 9 straight.\n\nMake regulation wins worth 3 and the Rangers and Anaheim would be in, Montreal and Seattle out.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #NJDevils #LGRW #NYR #FlyTogether #GoHabsGo #SeaKraken",
+    "after": "NHL standings through Dec 9\n\nNew Jersey beat Detroit 7-1 for 9 straight.\n\nMake regulation wins worth 3 and the Rangers and Anaheim would be in, Montreal and Seattle out.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #NJDevils #LGRW #NYR #FlyTogether #GoHabsGo #SeaKraken",
+    "model": "claude-sonnet-5-5"
+  }
+}

@@ -1,0 +1,321 @@
+"""Single-game NHL preview (prototype): matchup facts plus a 10,000-game score simulation.
+
+    OMP_NUM_THREADS=1 python3 nhl/game/preview.py BOS TBL 2026-12-10 --standings data/standings_2026-12-09.csv
+        -> out/preview/<date>_<AWAY>_at_<HOME>/facts.json
+
+Every number on the preview comes from facts.json. Prototype: not wired into posting.
+
+Win chance: the house pregame model v2 (pregame.py), unchanged.
+Score simulation (new, for review by the Statistician):
+  1. Each side's scoring rate is the all-situations xG it creates per game times the xG the opponent allows per game,
+     over the league average (an attack x defence product), each team's rates shrunk toward league average with
+     SHRINK_GP games of league-average play. Overtime and shootout events are left out of the rates.
+  2. The two rates are tilted (one up, the other down by the same factor, total unchanged) until the simulated chance
+     of a home win equals the pregame model's number, so the sim never disagrees with the posted win chance.
+  3. Regulation goals: Poisson for each side. Tied after 60: 5-minute 3-on-3 overtime at OT_RATE x the regulation
+     scoring pace, first goal wins, split by the two rates; still tied, a shootout at 50/50.
+  4. Empty-net goals: the leader adds 0, 1 or 2 by the regulation margin (1, 2, 3+), with the shares seen in the last
+     three seasons. Tied cells of the regulation score are raised so league-average teams tie as often as the data.
+  10,000 runs with a fixed seed. The projected final is the most frequent final score in the runs.
+"""
+import argparse, json, pathlib, pickle, sys
+import numpy as np, pandas as pd
+sys.path.insert(0, str(pathlib.Path(__file__).parent))
+import xg, pregame
+
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+N_SIMS, SEED = 10_000, 20261210
+SHRINK_GP = 10       # games of league-average play added to each team's rates
+OT_RATE = 2.2        # 3-on-3 scoring pace vs regulation, set so ~2 in 3 overtimes end before a shootout, as in the data (sim_ot_decided_in_ot vs data_ot_decided_in_ot)
+K = 16             # regulation goals per side tracked (P(16+) is negligible)
+GOALIE_MIN_GP = 8    # goalies ranked among those with this many games this season
+REV = {v: k for k, v in pregame.ID.items()}
+
+
+def team_games(ev, sh):
+    """One row per team per game this season: goals, xG (all situations and 5v5), power plays, shots."""
+    T = pregame.table().set_index("gid")
+    s = sh[sh.season == pregame.SEASON]
+    s = s[s.period_type != "SO"]
+    rows = []
+    for gid, g in s.groupby("game_id"):
+        if gid not in T.index: continue
+        h, a = int(g.home_id.iloc[0]), int(g.away_id.iloc[0])
+        five = pd.to_numeric(g.situation, errors="coerce") == 1551
+        reg = g.period <= 3
+        for tm, opp in ((h, a), (a, h)):
+            m, o = g.team_id == tm, g.team_id == opp
+            rows.append(dict(gid=gid, team=pregame.ID[tm], opp=pregame.ID[opp], home=tm == h,
+                             xf=g.xg[m].sum(), xa=g.xg[o].sum(),
+                             xf_reg=g.xg[m & reg & ~g.empty_net].sum(), xa_reg=g.xg[o & reg & ~g.empty_net].sum(),
+                             xf5=g.xg[m & five].sum(), xa5=g.xg[o & five].sum(),
+                             gf5=g.goal[m & five].sum(), ga5=g.goal[o & five].sum(),
+                             gf=g.goal[m].sum(), ga=g.goal[o].sum()))
+    return pd.DataFrame(rows).sort_values("gid")
+
+
+def rank_of(vals, team, low=False):
+    s = sorted(vals.values(), reverse=not low)
+    return 1 + s.index(vals[team])
+
+
+def en_table(ev):
+    """Empty-net goals the leader added, by regulation margin without them (1, 2, 3+), last three seasons:
+    {margin: {goals added: share}}. Returns the table and the number of games behind each margin."""
+    seasons = sorted(ev.season.unique())[-3:]
+    gl = ev[(ev.type == "goal") & ev.season.isin(seasons) & (ev.period <= 3)].copy()
+    sit = pd.to_numeric(gl.situation, errors="coerce").fillna(1551).astype(int).astype(str).str.zfill(4)
+    home = gl.team_id == gl.home_id
+    gl["en"] = np.where(home, sit.str[0] == "0", sit.str[3] == "0")   # defending goalie digit is 0
+    gl["side"] = np.where(home, 1, -1)
+    ends = ev[ev.season.isin(seasons)].groupby("game_id").period.max()
+    reg_games = ends[ends == 3].index
+    gl = gl[gl.game_id.isin(reg_games)]
+    m_no = gl[~gl.en].groupby("game_id").side.sum()
+    lead_en = (gl[gl.en].side * 1).groupby(gl[gl.en].game_id).apply(list)
+    tab, n = {}, {}
+    for d in (1, 2, 3):
+        gs = m_no[(m_no.abs() == d) if d < 3 else (m_no.abs() >= 3)]
+        added = [sum(1 for x in lead_en.get(g, []) if np.sign(x) == np.sign(v)) for g, v in gs.items()]
+        c = pd.Series(added).clip(upper=2).value_counts(normalize=True).sort_index()
+        tab[d] = {int(k): float(v) for k, v in c.items()}; n[d] = int(len(gs))
+    return tab, n
+
+
+def reg_tie_share(ev):
+    """Share of games still tied after regulation, last three seasons."""
+    seasons = sorted(ev.season.unique())[-3:]
+    mx = ev[ev.season.isin(seasons)].groupby("game_id").period.max()
+    return float((mx >= 4).mean())
+
+
+def ot_check(ev):
+    """Share of games reaching overtime that ended in overtime (not a shootout), last three seasons."""
+    seasons = sorted(ev.season.unique())[-3:]
+    e = ev[ev.season.isin(seasons)]
+    mx = e.groupby("game_id").period.max()
+    so = (e.period_type == "SO").groupby(e.game_id).any()
+    ot = mx[mx >= 4].index
+    return float(1 - so.reindex(ot).mean())
+
+
+def reg_pmf(lh, la, infl):
+    """Regulation score without empty-net goals: independent Poisson, the tied cells raised by `infl` (hockey has
+    more ties than independent scoring gives: teams protect leads and chase deficits), renormalised."""
+    from scipy.stats import poisson
+    k = np.arange(K)
+    J = np.outer(poisson.pmf(k, lh), poisson.pmf(k, la))
+    J[np.diag_indices(K)] *= infl
+    return J / J.sum()
+
+
+def finals_pmf(lh, la, infl, en):
+    """Exact distribution of final scores {(home, away): p}: regulation, empty-net goals by margin, OT, shootout."""
+    J = reg_pmf(lh, la, infl)
+    pot = 1 - np.exp(-(lh + la) * OT_RATE * 5 / 60); qh = lh / (lh + la)
+    D = {}
+    def add(h, a, p): D[(h, a)] = D.get((h, a), 0) + p
+    for i in range(K):
+        for j in range(K):
+            p = J[i, j]
+            if p < 1e-12: continue
+            d = abs(i - j)
+            if d == 0:
+                add(i + 1, j, p * (pot * qh + (1 - pot) * .5)); add(i, j + 1, p * (pot * (1 - qh) + (1 - pot) * .5)); continue
+            for m, q in en[min(d, 3)].items():
+                add(i + m * (i > j), j + m * (j > i), p * q)
+    return D
+
+
+def sim(lh, la, n, rng, infl, en):
+    J = reg_pmf(lh, la, infl)
+    cell = rng.choice(K * K, size=n, p=J.ravel())
+    hg, ag = cell // K, cell % K
+    d = hg - ag
+    for m in (1, 2, 3):
+        sel = (np.abs(d) == m) if m < 3 else (np.abs(d) >= 3)
+        ks, ps = zip(*sorted(en[m].items()))
+        add = rng.choice(ks, size=n, p=ps) * sel
+        hg = hg + add * (d > 0); ag = ag + add * (d < 0)
+    tie = d == 0
+    p_ot_goal = 1 - np.exp(-(lh + la) * OT_RATE * 5 / 60)
+    otg = tie & (rng.random(n) < p_ot_goal)
+    home_ot = rng.random(n) < lh / (lh + la)
+    so = tie & ~otg
+    home_so = rng.random(n) < 0.5
+    hw = (d > 0) | (otg & home_ot) | (so & home_so)
+    hg = hg + (otg & home_ot) + (so & home_so)
+    ag = ag + (otg & ~home_ot) + (so & ~home_so)
+    dec = np.where(otg, "OT", np.where(so, "SO", "REG"))
+    return hg, ag, hw, dec
+
+
+def p_home_analytic(lh, la, infl):
+    """Home win chance of the sim, exactly (empty-net goals never change the winner)."""
+    J = reg_pmf(lh, la, infl)
+    win = np.tril(J, -1).sum(); tie = np.trace(J)
+    p_ot = 1 - np.exp(-(lh + la) * OT_RATE * 5 / 60)
+    return win + tie * (p_ot * lh / (lh + la) + (1 - p_ot) * 0.5)
+
+
+def build(away, home, date, standings):
+    ev = pregame._season_events()
+    sh = xg.features(ev)
+    sh["xg"] = xg.predict(pickle.load(open(xg.DATA / "xg_model.pkl", "rb")), sh)
+    st, lg = pregame.team_stats()
+    TG = team_games(ev, sh)
+    S = pd.read_csv(ROOT / standings).set_index("team")
+
+    # ---- team metrics: (season, last 10), league rank of the season value
+    def agg(g):
+        return dict(xf=g.xf.mean(), xa=g.xa.mean(), gf5=100 * g.gf5.sum() / max(g.gf5.sum() + g.ga5.sum(), 1),
+                    xg5=100 * g.xf5.sum() / (g.xf5.sum() + g.xa5.sum()), fin=g.gf.sum() - g.xf.sum(),
+                    xf_reg=g.xf_reg.mean(), xa_reg=g.xa_reg.mean(), gp=len(g))
+    A = {t: (agg(g), agg(g.tail(10))) for t, g in TG.groupby("team")}
+    METRICS = {  # key: (label, source, low is better, format)
+        "gf": ("Goals for per game", "st", False, "{:.2f}"), "ga": ("Goals against per game", "st", True, "{:.2f}"),
+        "pp": ("Power play %", "st", False, "{:.1f}"), "pk": ("Penalty kill %", "st", False, "{:.1f}"),
+        "xg5": ("5-on-5 xG share %", "A", False, "{:.1f}"), "gf5": ("5-on-5 goal share %", "A", False, "{:.1f}"),
+        "xf": ("xG created per game", "A", False, "{:.2f}"), "xa": ("xG allowed per game", "A", True, "{:.2f}"),
+    }
+    def val(t, k, i):
+        return st[t][k][i] if METRICS[k][1] == "st" else A[t][i][k]
+    teams = {}
+    for t in (away, home):
+        r = S.loc[t]
+        m = {}
+        for k, (lbl, src, low, fmt) in METRICS.items():
+            season = {x: val(x, k, 0) for x in A}
+            rng_ = max(season.values()) - min(season.values())
+            y, l = val(t, k, 0), val(t, k, 1)
+            d = (y - l if low else l - y) / rng_
+            m[k] = dict(label=lbl, season=round(float(y), 2), last10=round(float(l), 2), rank=rank_of(season, t, low),
+                        trend="up" if d > .04 else "down" if d < -.04 else "flat", fmt=fmt)
+        pts_rank = 1 + sorted(S.pts / S.gp, reverse=True).index(r.pts / r.gp)
+        teams[t] = dict(name=r["name"], division=r.division, gp=int(r.gp), w=int(r.w), l=int(r.l), otl=int(r.otl), pts=int(r.pts),
+                        record=f"{int(r.w)}-{int(r.l)}-{int(r.otl)}", pts_pct_rank=int(pts_rank),
+                        div_rank=int(1 + list(S[S.division == r.division].sort_values(["pts", "gp"], ascending=[False, True]).index).index(t)),
+                        metrics=m, finishing=round(float(A[t][0]["fin"]), 1))
+        # last 10 record
+        last = TG[TG.team == t].tail(10)
+        T = pregame.table().set_index("gid")
+        w = l = o = 0
+        for gid, row in last.set_index("gid").iterrows():
+            x = T.loc[gid]; won = (x.hw == 1) == row.home
+            if won: w += 1
+            elif x.decision != "REG": o += 1
+            else: l += 1
+        teams[t]["last10"] = f"{w}-{l}-{o}"
+        lg_ = last.iloc[-1]
+        teams[t]["last_game"] = dict(gid=int(lg_.gid), opp=lg_.opp, home=bool(lg_.home), gf=int(lg_.gf), ga=int(lg_.ga))
+
+    # ---- head to head, this season and last
+    T = pregame.table()
+    hh = T[((T.h == REV[home]) & (T.a == REV[away])) | ((T.h == REV[away]) & (T.a == REV[home]))]
+    dates = ev[ev.game_id.isin(hh.gid)].groupby("game_id").season.first()
+    h2h = []
+    for r in hh.itertuples():
+        hn, an = pregame.ID[r.h], pregame.ID[r.a]
+        h2h.append(dict(gid=int(r.gid), season=int(r.season), home=hn, away=an, hg=int(r.hg + (r.decision == "SO" and r.hw == 1)),
+                        ag=int(r.ag + (r.decision == "SO" and r.hw == 0)), decision=r.decision,
+                        winner=hn if r.hw == 1 else an))
+
+    # ---- goalies: season GSAx (unblocked shots, empty net left out), rank among goalies with GOALIE_MIN_GP games
+    s = sh[(sh.season == pregame.SEASON) & ~sh.empty_net & sh.goalie_id.notna() & (sh.period_type != "SO")]
+    gg = s.groupby(["goalie_id", "game_id"]).agg(xga=("xg", "sum"), ga=("goal", "sum"), team=("team_id", "first"))
+    G = gg.groupby(level=0).agg(xga=("xga", "sum"), ga=("ga", "sum"), gp=("ga", "size"))
+    G["gsax"] = G.xga - G.ga
+    Q = G[G.gp >= GOALIE_MIN_GP]
+    P = pd.read_csv(xg.DATA / "players.csv").set_index("player_id").name
+    sog = sh[(sh.season == pregame.SEASON) & sh.type.isin(["shot-on-goal", "goal"]) & ~sh.empty_net & (sh.period_type != "SO")]
+    goalies = {}
+    for t in (away, home):
+        faced = s[s.team_id != REV[t]]
+        faced = faced[(faced.home_id == REV[t]) | (faced.away_id == REV[t])]
+        starts = faced.groupby("game_id").goalie_id.agg(lambda x: x.value_counts().index[0])
+        gid = int(starts.tail(5).value_counts().index[0])   # likely starter: most starts in the last five
+        row = G.loc[gid]
+        mine = gg.loc[gid].sort_index()
+        l10 = mine.tail(10)
+        sv = sog[sog.goalie_id == gid]
+        rk = 1 + int((Q.gsax > row.gsax + 1e-9).sum()) if gid in Q.index else None
+        goalies[t] = dict(name=str(P.get(gid, gid)), gp=int(row.gp), gsax=round(float(row.gsax), 1), xga=round(float(row.xga), 1),
+                          ga=int(row.ga), gsax_per_gp=round(float(row.gsax / row.gp), 2), rank=rk, of=int(len(Q)),
+                          last10_gsax=round(float((l10.xga - l10.ga).sum()), 1), last10_gp=int(len(l10)),
+                          sv=round(1 - sv.goal.sum() / len(sv), 3), starts_last5=int((starts.tail(5) == gid).sum()),
+                          status="likely starter (not confirmed)")
+
+    # ---- pregame model v2 win chance
+    R = pregame.ratings(T); lr, ntrain = pregame.fit(T)
+    p_home = pregame.win_prob(lr, R, REV[home], REV[away])
+
+    # ---- score sim
+    lgx = TG.xf_reg.mean()
+    def shr(t, k):
+        g = TG[TG.team == t]; n = len(g)
+        return (g[k].sum() + SHRINK_GP * lgx) / (n + SHRINK_GP)
+    lgg = TG[TG.team.notna()].gf.mean()   # goals per team-game, all situations (scale xG to goals)
+    scale = (TG.gf.sum() - 0) / TG.xf.sum()
+    base_h = shr(home, "xf_reg") * shr(away, "xa_reg") / lgx
+    base_a = shr(away, "xf_reg") * shr(home, "xa_reg") / lgx
+    en, en_n = en_table(ev)
+    # convert to regulation non-empty-net goals: league regulation non-EN goals per team-game / league xG_reg per team-game
+    e = ev[(ev.season == pregame.SEASON) & (ev.type == "goal") & (ev.period <= 3)]
+    sit = pd.to_numeric(e.situation, errors="coerce").fillna(1551).astype(int).astype(str).str.zfill(4)
+    en_mask = np.where(e.team_id == e.home_id, sit.str[0] == "0", sit.str[3] == "0")
+    reg_goals_pg = (~en_mask).sum() / len(TG)
+    conv = reg_goals_pg / lgx
+    bh, ba = base_h * conv, base_a * conv
+    # tie inflation: league-average teams reproduce the data's share of games tied after regulation
+    tie_data = reg_tie_share(ev)
+    lo, hi = 1.0, 2.0
+    for _ in range(50):
+        infl = (lo + hi) / 2
+        if np.trace(reg_pmf(reg_goals_pg, reg_goals_pg, infl)) < tie_data: lo = infl
+        else: hi = infl
+    lo, hi = 0.5, 2.0
+    for _ in range(60):
+        k = (lo + hi) / 2
+        if p_home_analytic(bh * k, ba / k, infl) < p_home: lo = k
+        else: hi = k
+    lh, la = bh * k, ba / k
+    rng = np.random.default_rng(SEED)
+    hg, ag, hw, dec = sim(lh, la, N_SIMS, rng, infl, en)
+    EX = finals_pmf(lh, la, infl, en)
+    ex_top = sorted(EX.items(), key=lambda x: -x[1])[:6]
+    finals = pd.Series([f"{h}-{a}" for h, a in zip(hg, ag)]).value_counts()
+    top = finals.index[0]; th, ta = map(int, top.split("-"))
+    w_home = hw.mean()
+    win_scores = pd.Series([f"{h}-{a}" for h, a, w in zip(hg, ag, hw) if w == (w_home >= .5)]).value_counts()
+    sim_out = dict(n=N_SIMS, seed=SEED, home_win=round(float(w_home), 4), model_home_win=round(p_home, 4),
+                   lam_home=round(float(lh), 3), lam_away=round(float(la), 3), tilt=round(float(k), 4),
+                   untilted_home=round(float(p_home_analytic(bh, ba, infl)), 4), tie_infl=round(float(infl), 3), tie_data=round(tie_data, 3),
+                   exact_top=[(f"{h}-{a}", round(100 * q, 1)) for (h, a), q in ex_top],
+                   exact_mean_total=round(sum((h + a) * q for (h, a), q in EX.items()), 2),
+                   ot_share=round(float((dec != "REG").mean()), 4), so_share=round(float((dec == "SO").mean()), 4),
+                   mean_home=round(float(hg.mean()), 2), mean_away=round(float(ag.mean()), 2),
+                   mean_total=round(float((hg + ag).mean()), 2), median_total=float(np.median(hg + ag)),
+                   most_common=top, most_common_pct=round(100 * finals.iloc[0] / N_SIMS, 1),
+                   top5=[(s_, round(100 * c / N_SIMS, 1)) for s_, c in finals.head(6).items()],
+                   winner_top=win_scores.index[0], winner_top_pct=round(100 * win_scores.iloc[0] / N_SIMS, 1),
+                   one_goal=round(float((np.abs(hg - ag) == 1).mean()), 4),
+                   home_by2plus=round(float(((hg - ag) >= 2).mean()), 4), away_by2plus=round(float(((ag - hg) >= 2).mean()), 4),
+                   en_by_margin=en, en_n=en_n, ot_rate=OT_RATE,
+                   data_ot_decided_in_ot=round(ot_check(ev), 3),
+                   sim_ot_decided_in_ot=round(float((dec == "OT").sum() / max((dec != "REG").sum(), 1)), 3),
+                   league_reg_goals_pg=round(float(reg_goals_pg), 3), league_xg_reg_pg=round(float(lgx), 3),
+                   train_games=ntrain, shrink_gp=SHRINK_GP)
+    return dict(date=date, away=away, home=home, teams=teams, goalies=goalies, h2h=h2h, sim=sim_out,
+                through=int(TG.gid.max()))
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("away"); ap.add_argument("home"); ap.add_argument("date")
+    ap.add_argument("--standings", required=True)
+    a = ap.parse_args()
+    F = build(a.away, a.home, a.date, a.standings)
+    out = ROOT / "out" / "preview" / f"{a.date}_{a.away}_at_{a.home}"
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "facts.json").write_text(json.dumps(F, indent=1, default=str))
+    print(json.dumps(F, indent=1, default=str))

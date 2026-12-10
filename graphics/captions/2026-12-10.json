@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-10",
+  "standings": {
+    "text": "NHL standings through Dec 9\n\nNew Jersey beat Detroit 7-1 for 9 straight.\n\nMake regulation wins worth 3 and the Rangers and Anaheim would be in, Montreal and Seattle out.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #NJDevils #LGRW #NYR #FlyTogether #GoHabsGo #SeaKraken",
+    "alt": "Newspaper-style table of NHL standings through Dec 9, 2026, in four division panels (Atlantic, Metropolitan, Central, Pacific). Each row lists the team's record, regulation wins, points, 3-2-1 points (3 for a regulation win, 2 for an overtime or shootout win, 1 for an overtime or shootout loss) and its rank under 3-2-1. Shaded rows are outside a playoff spot. Division leaders: Ottawa (45 pts), Carolina (49 pts), Minnesota (48 pts), Edmonton (48 pts). A star marks teams whose playoff status would flip under 3-2-1. In under 3-2-1: NY Rangers, Anaheim. Out under 3-2-1: Montreal, Seattle.",
+    "headline": "NHL standings through Dec 9",
+    "plain": "Carolina leads the NHL with 49 points. Count a regulation win as 3 points and NY Rangers and Anaheim would hold a playoff spot instead of Montreal and Seattle.",
+    "facts": {
+      "last_night": [
+        "New Jersey 7, Detroit 1",
+        "Dallas 3, Toronto 0",
+        "Los Angeles 6, San Jose 3"
+      ],
+      "streaks_3_plus": {
+        "NY Rangers": "lost 3 straight",
+        "Vancouver": "lost 8 straight",
+        "Nashville": "lost 3 straight",
+        "Vegas": "won 3 straight",
+        "Chicago": "lost 4 straight",
+        "Edmonton": "won 5 straight",
+        "Toronto": "lost 3 straight",
+        "Detroit": "lost 5 straight",
+        "New Jersey": "won 9 straight",
+        "Ottawa": "won 3 straight",
+        "St. Louis": "won 3 straight",
+        "Philadelphia": "lost 5 straight",
+        "Columbus": "won 4 straight"
+      },
+      "daily_log": "# Thursday, December 10, 2026\n\n### Last night (2026-12-09)\n- Detroit 1, New Jersey 7 — **New Jersey**\n- Toronto 0, Dallas 3 — **Dallas**\n- San Jose 3, Los Angeles 6 — **Los Angeles**\n\n### Standings snapshot\n- **Atlantic:** Ottawa leads (45 pts, 63 under 3-2-1)\n- **Metropolitan:** Carolina leads (49 pts, 70 under 3-2-1)\n- **Central:** Minnesota leads (48 pts, 67 under 3-2-1)\n- **Pacific:** Edmonton leads (48 pts, 65 under 3-2-1)\n- **★ 3-2-1 flips:** Montreal out under 3-2-1; NY Rangers in under 3-2-1; Seattle out under 3-2-1; Anaheim in under 3-2-1\n- **Biggest 3-2-1 movers:** San Jose 4→7, Philadelphia 8→6, Anaheim 5→3, Calgary 7→5, NY Islanders 3→4, NY Rangers 4→3\n\n### Tonight — 11 games · headline: “Vegas Visits Ottawa”\n\n- **11** — Games tonight, eight of them at 7:00 PM.\n- **9** — Straight wins for New Jersey, off tonight.\n- **8** — Straight losses for Vancouver, home to Nashville.\n\n**Game of the Night score** (gotn.py; quality/marquee/stakes/cross-conf/closeness/narrative/TV):\n- Vegas at Ottawa: **51.1** (14/19/0/9/7/2/0)\n- Washington at Seattle: **28.4** (7/0/10/3/3/0/5)\n- Boston at Tampa Bay: **27.3** (11/10/1/0/5/0/0)\n\n| Time ET | Matchup | TV | Win % (away–home) | Tag |\n|---|---|---|---|---|\n| 7:00 | Anaheim at Montreal | ESPN+ | 38–62 | Cross-Conference |\n| 7:00 | Calgary at NY Islanders | ESPN+ | 43–57 | Cross-Conference |\n| 7:00 | Chicago at Winnipeg | ESPN+ | 37–63 | Rematch |\n| 7:00 | Vegas at Ottawa | ESPN+ | 42–58 | **Game of the Night** · Hot Hand |\n| 7:00 | Edmonton at Buffalo | ESPN+ | 46–54 | Hot Hand |\n| 7:00 | Boston at Tampa Bay | ESPN+ | 38–62 | Wild Card |\n| 7:00 | Minnesota at Columbus | ESPN+ | 56–44 | Cross-Conference |\n| 7:00 | Pittsburgh at Florida | ESPN | 52–48 | Rivals |\n| 9:00 | St. Louis at Utah | ESPN+ | 34–66 | Wild Card |\n| 9:00 | Nashville at Vancouver | ESPN+ | 65–35 | Skid |\n| 9:30 | Washington at Seattle | ESPN | 68–32 | Cross-Conference |\n\n**Anaheim at Montreal** · 7:00 ET\n- **Montreal** holds a wild-card spot in every outcome\n- **Ducks win** → into 3rd in the Pacific if Washington beats Seattle in regulation\n- **Both slumping.** Montreal is 2-7-1 in its last 10, Anaheim 3-6-1\n\n**Calgary at NY Islanders** · 7:00 ET\n- **Either result** → the Islanders stay 3rd in the Metro\n- **First meeting** this season. Calgary beat Nashville 6-5 Tuesday\n\n**Chicago at Winnipeg** · 7:00 ET\n- **Jets get a point** → past Utah into 6th in the Central if Utah loses to St. Louis\n- **Chicago** has lost 4 straight but has won 2 of 3 against Winnipeg this season\n\n**Vegas at Ottawa** · 7:00 ET\n- **Either result** → Ottawa stays 1st in the Atlantic; Vegas stays 2nd in the Pacific\n- **Both have won 3 straight.** Vegas won 4-1 in Vegas on Oct 27\n\n**Edmonton at Buffalo** · 7:00 ET\n- **Either result** → Edmonton stays 1st in the Pacific\n- **Edmonton** has won 5 straight. The Oilers beat Buffalo in a shootout on Dec 1\n\n**Boston at Tampa Bay** · 7:00 ET\n- **Bruins win** → hold the first wild card\n- **Lightning win** → past Florida into 2nd if Pittsburgh beats Florida in regulation\n- **Boston** lost 7-3 in Florida Tuesday and is 4-6 in its last 10\n\n**Minnesota at Columbus** · 7:00 ET\n- **Either result** → Minnesota stays 1st in the Central\n- **Wild win in regulation** → Pittsburgh can pass Columbus with a win\n- **Columbus** has won 4 straight. Minnesota won 2-1 in St. Paul on Oct 18\n\n**Pittsburgh at Florida** · 7:00 ET\n- **Panthers get a point** → stay 2nd in the Atlantic\n- **Penguins win in regulation** → Florida drops to 3rd if Tampa Bay beats Boston\n- **Pittsburgh** won 4-0 in Pittsburgh on Oct 22\n\n**St. Louis at Utah** · 9:00 ET\n- **Blues get a point** → hold the first wild card\n- **Nashville** (at VAN, 9:00) takes it with a point if Utah wins\n- **St. Louis** has won 3 straight and is 7-2-1 in its last 10\n\n**Nashville at Vancouver** · 9:00 ET\n- **Predators get a point** → up to the first wild card if Utah beats St. Louis\n- **Vancouver** has lost 8 straight. Nashville has lost 3 straight\n\n**Washington at Seattle** · 9:30 ET\n- **Capitals win** → past the Rangers into 4th in the Metro\n- **Kraken get a point** → hold 3rd in the Pacific, a playoff position for now\n- **Anaheim** (at MTL, 7:00) takes 3rd if it wins and Seattle loses in regulation\n- **Seattle** won 5-3 in Washington on Oct 11\n"
+    }
+  },
+  "tonight": {
+    "text": "NHL tonight: 11 games, Thursday Dec 10\n\nGame of the Night: Vegas and Ottawa have each won 3 straight. Vegas won the first meeting 4-1 in October.\n\nTonight's Fine Print ⬇️\n#FinePrintSports #NHL #VegasBorn #GoSensGo",
+    "alt": "Preview card for 11 NHL games on Dec 10, 2026, in start-time order, each with TV, pregame win probability and what each result does to the standings. Anaheim at Montreal 7:00 ET; Calgary at NY Islanders 7:00 ET; Chicago at Winnipeg 7:00 ET; Vegas at Ottawa 7:00 ET (Game of the Night); Edmonton at Buffalo 7:00 ET; Boston at Tampa Bay 7:00 ET; Minnesota at Columbus 7:00 ET; Pittsburgh at Florida 7:00 ET; St. Louis at Utah 9:00 ET; Nashville at Vancouver 9:00 ET; Washington at Seattle 9:30 ET.",
+    "early": false,
+    "headline": "NHL tonight: 11 games, Thursday Dec 10",
+    "plain": "Game of the Night: Vegas at Ottawa, 7:00 ET on ESPN+.",
+    "facts": {
+      "last_night": [
+        "New Jersey 7, Detroit 1",
+        "Dallas 3, Toronto 0",
+        "Los Angeles 6, San Jose 3"
+      ],
+      "streaks_3_plus": {
+        "NY Rangers": "lost 3 straight",
+        "Vancouver": "lost 8 straight",
+        "Nashville": "lost 3 straight",
+        "Vegas": "won 3 straight",
+        "Chicago": "lost 4 straight",
+        "Edmonton": "won 5 straight",
+        "Toronto": "lost 3 straight",
+        "Detroit": "lost 5 straight",
+        "New Jersey": "won 9 straight",
+        "Ottawa": "won 3 straight",
+        "St. Louis": "won 3 straight",
+        "Philadelphia": "lost 5 straight",
+        "Columbus": "won 4 straight"
+      },
+      "daily_log": "# Thursday, December 10, 2026\n\n### Last night (2026-12-09)\n- Detroit 1, New Jersey 7 — **New Jersey**\n- Toronto 0, Dallas 3 — **Dallas**\n- San Jose 3, Los Angeles 6 — **Los Angeles**\n\n### Standings snapshot\n- **Atlantic:** Ottawa leads (45 pts, 63 under 3-2-1)\n- **Metropolitan:** Carolina leads (49 pts, 70 under 3-2-1)\n- **Central:** Minnesota leads (48 pts, 67 under 3-2-1)\n- **Pacific:** Edmonton leads (48 pts, 65 under 3-2-1)\n- **★ 3-2-1 flips:** Montreal out under 3-2-1; NY Rangers in under 3-2-1; Seattle out under 3-2-1; Anaheim in under 3-2-1\n- **Biggest 3-2-1 movers:** San Jose 4→7, Philadelphia 8→6, Anaheim 5→3, Calgary 7→5, NY Islanders 3→4, NY Rangers 4→3\n\n### Tonight — 11 games · headline: “Vegas Visits Ottawa”\n\n- **11** — Games tonight, eight of them at 7:00 PM.\n- **9** — Straight wins for New Jersey, off tonight.\n- **8** — Straight losses for Vancouver, home to Nashville.\n\n**Game of the Night score** (gotn.py; quality/marquee/stakes/cross-conf/closeness/narrative/TV):\n- Vegas at Ottawa: **51.1** (14/19/0/9/7/2/0)\n- Washington at Seattle: **28.4** (7/0/10/3/3/0/5)\n- Boston at Tampa Bay: **27.3** (11/10/1/0/5/0/0)\n\n| Time ET | Matchup | TV | Win % (away–home) | Tag |\n|---|---|---|---|---|\n| 7:00 | Anaheim at Montreal | ESPN+ | 38–62 | Cross-Conference |\n| 7:00 | Calgary at NY Islanders | ESPN+ | 43–57 | Cross-Conference |\n| 7:00 | Chicago at Winnipeg | ESPN+ | 37–63 | Rematch |\n| 7:00 | Vegas at Ottawa | ESPN+ | 42–58 | **Game of the Night** · Hot Hand |\n| 7:00 | Edmonton at Buffalo | ESPN+ | 46–54 | Hot Hand |\n| 7:00 | Boston at Tampa Bay | ESPN+ | 38–62 | Wild Card |\n| 7:00 | Minnesota at Columbus | ESPN+ | 56–44 | Cross-Conference |\n| 7:00 | Pittsburgh at Florida | ESPN | 52–48 | Rivals |\n| 9:00 | St. Louis at Utah | ESPN+ | 34–66 | Wild Card |\n| 9:00 | Nashville at Vancouver | ESPN+ | 65–35 | Skid |\n| 9:30 | Washington at Seattle | ESPN | 68–32 | Cross-Conference |\n\n**Anaheim at Montreal** · 7:00 ET\n- **Montreal** holds a wild-card spot in every outcome\n- **Ducks win** → into 3rd in the Pacific if Washington beats Seattle in regulation\n- **Both slumping.** Montreal is 2-7-1 in its last 10, Anaheim 3-6-1\n\n**Calgary at NY Islanders** · 7:00 ET\n- **Either result** → the Islanders stay 3rd in the Metro\n- **First meeting** this season. Calgary beat Nashville 6-5 Tuesday\n\n**Chicago at Winnipeg** · 7:00 ET\n- **Jets get a point** → past Utah into 6th in the Central if Utah loses to St. Louis\n- **Chicago** has lost 4 straight but has won 2 of 3 against Winnipeg this season\n\n**Vegas at Ottawa** · 7:00 ET\n- **Either result** → Ottawa stays 1st in the Atlantic; Vegas stays 2nd in the Pacific\n- **Both have won 3 straight.** Vegas won 4-1 in Vegas on Oct 27\n\n**Edmonton at Buffalo** · 7:00 ET\n- **Either result** → Edmonton stays 1st in the Pacific\n- **Edmonton** has won 5 straight. The Oilers beat Buffalo in a shootout on Dec 1\n\n**Boston at Tampa Bay** · 7:00 ET\n- **Bruins win** → hold the first wild card\n- **Lightning win** → past Florida into 2nd if Pittsburgh beats Florida in regulation\n- **Boston** lost 7-3 in Florida Tuesday and is 4-6 in its last 10\n\n**Minnesota at Columbus** · 7:00 ET\n- **Either result** → Minnesota stays 1st in the Central\n- **Wild win in regulation** → Pittsburgh can pass Columbus with a win\n- **Columbus** has won 4 straight. Minnesota won 2-1 in St. Paul on Oct 18\n\n**Pittsburgh at Florida** · 7:00 ET\n- **Panthers get a point** → stay 2nd in the Atlantic\n- **Penguins win in regulation** → Florida drops to 3rd if Tampa Bay beats Boston\n- **Pittsburgh** won 4-0 in Pittsburgh on Oct 22\n\n**St. Louis at Utah** · 9:00 ET\n- **Blues get a point** → hold the first wild card\n- **Nashville** (at VAN, 9:00) takes it with a point if Utah wins\n- **St. Louis** has won 3 straight and is 7-2-1 in its last 10\n\n**Nashville at Vancouver** · 9:00 ET\n- **Predators get a point** → up to the first wild card if Utah beats St. Louis\n- **Vancouver** has lost 8 straight. Nashville has lost 3 straight\n\n**Washington at Seattle** · 9:30 ET\n- **Capitals win** → past the Rangers into 4th in the Metro\n- **Kraken get a point** → hold 3rd in the Pacific, a playoff position for now\n- **Anaheim** (at MTL, 7:00) takes 3rd if it wins and Seattle loses in regulation\n- **Seattle** won 5-3 in Washington on Oct 11\n"
+    }
+  }
+}

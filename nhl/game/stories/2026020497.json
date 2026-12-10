@@ -1,0 +1,25 @@
+{
+ "fine_print": "Toronto's expected goals (xG) were 2.72 to Dallas's 1.74. Jake Oettinger stopped all 30 shots he faced, 2.7 goals better than expected.",
+ "vt": "Replaying every shot at league-average goaltending, Toronto wins 68.0% of the time. Dallas's finishing made the difference: three goals on 1.74 expected, with Oettinger stopping all 30 shots.",
+ "post": "Toronto had 64% of the offensive zone time. Jake Oettinger stopped all 30 shots he faced. The chance totals are in the graphic.",
+ "alt": "Graphic for Maple Leafs 0, Stars 3. Toronto had 2.72 expected goals (xG) to Dallas's 1.74 and 30 shots on goal to 21. Jake Oettinger stopped all 30 shots, 2.7 goals better than expected. Toronto's Deserve to Win is 68.0%. Dallas's win chance hit 99% after its third goal.",
+ "calls": [
+  [
+   "2.72",
+   "Expected goals for Toronto, to Dallas's 1.74"
+  ],
+  [
+   "30-21",
+   "Shots on goal, Toronto 30, Dallas 21"
+  ],
+  [
+   "+2.7",
+   "Goals saved above expected by Jake Oettinger (30 of 30)"
+  ],
+  [
+   "99%",
+   "Dallas win chance after its third goal, up from 65% pregame"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

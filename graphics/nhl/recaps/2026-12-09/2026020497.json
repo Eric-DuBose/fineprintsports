@@ -1,0 +1,130 @@
+{
+ "text": "Stars 3, Maple Leafs 0\n\nToronto had 64% of the offensive zone time. Jake Oettinger stopped all 30 shots he faced. The chance totals are in the graphic.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #LeafsForever #TexasHockey",
+ "text_bsky": "Stars 3, Maple Leafs 0\n\nToronto had 64% of the offensive zone time. Jake Oettinger stopped all 30 shots he faced. The chance totals are in the graphic.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #LeafsForever #TexasHockey",
+ "alt": "Graphic for Maple Leafs 0, Stars 3. Toronto had 2.72 expected goals (xG) to Dallas's 1.74 and 30 shots on goal to 21. Jake Oettinger stopped all 30 shots, 2.7 goals better than expected. Toronto's Deserve to Win is 68.0%. Dallas's win chance hit 99% after its third goal.",
+ "game_id": "2026020497",
+ "png": "2026020497.png",
+ "facts": {
+  "game_id": 2026020497,
+  "final": "Maple Leafs 0, Stars 3",
+  "winner": "Dallas",
+  "loser": "Toronto",
+  "home": "Dallas",
+  "away": "Toronto",
+  "game_of_the_night": false,
+  "records_after": {
+   "Toronto": "11-16-5, 27 pts",
+   "Dallas": "19-9-2, 40 pts"
+  },
+  "goals": [
+   {
+    "time": "2nd 1:49",
+    "team": "DAL",
+    "scorer": "Tyler Seguin",
+    "tag": "(PP)"
+   },
+   {
+    "time": "2nd 15:00",
+    "team": "DAL",
+    "scorer": "Nils Lundkvist",
+    "tag": ""
+   },
+   {
+    "time": "3rd 9:55",
+    "team": "DAL",
+    "scorer": "Jason Robertson",
+    "tag": ""
+   }
+  ],
+  "shots_on_goal": {
+   "Toronto": 30,
+   "Dallas": 21
+  },
+  "unblocked_shots": {
+   "Toronto": 39,
+   "Dallas": 25
+  },
+  "xg_all": {
+   "Toronto": 2.72,
+   "Dallas": 1.74
+  },
+  "xg_5v5": {
+   "Toronto": 2.15,
+   "Dallas": 1.47
+  },
+  "deserve_to_win_pct": {
+   "Toronto": 68.0,
+   "Dallas": 32.0
+  },
+  "pregame_win_chance_pct": {
+   "Toronto": 35,
+   "Dallas": 65
+  },
+  "loser_peak_win_chance": {
+   "pct": 22,
+   "when": "18:06 left in the second"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   78,
+   91,
+   99
+  ],
+  "offensive_zone_time_pct": {
+   "Toronto": 64,
+   "Dallas": 36
+  },
+  "faceoffs_won": {
+   "Toronto": 30,
+   "Dallas": 17
+  },
+  "faceoff_impact_win_chance_points_to_away": 2.4,
+  "power_plays_goals": {
+   "Toronto": "3 (0)",
+   "Dallas": "2 (1)"
+  },
+  "goalies": {
+   "DAL": [
+    {
+     "name": "J. Oettinger",
+     "saves": 30,
+     "shots": 30,
+     "gsax": 2.72,
+     "pctile_vs_nhl_starts": 97
+    }
+   ],
+   "TOR": [
+    {
+     "name": "S. Bobrovsky",
+     "saves": 18,
+     "shots": 21,
+     "gsax": -1.26,
+     "pctile_vs_nhl_starts": 18
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Jake Oettinger",
+    "team": "DAL",
+    "game_score": 3.0,
+    "line": "30 saves on 30 shots, +2.7 goals saved above expected"
+   },
+   {
+    "name": "Mikko Rantanen",
+    "team": "DAL",
+    "game_score": 1.2,
+    "line": "1 assist, 0.12 individual xG, 2 shots"
+   },
+   {
+    "name": "Jason Robertson",
+    "team": "DAL",
+    "game_score": 1.05,
+    "line": "1 goal, 0.72 individual xG, 2 shots"
+   }
+  ]
+ },
+ "headline": "Stars 3, Maple Leafs 0",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude"
+}

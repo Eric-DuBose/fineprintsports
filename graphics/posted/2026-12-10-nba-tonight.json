@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2131147633679097879",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4duy7qs3v2e",
+  "updated_at": "2026-12-10T22:02:47.892119+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Opens by repeating the headline's 13 games count, which the story line should not restate.",
+      "\"Whoever wins moves a step closer to even\" is vague and a bit off: a win leaves Oklahoma City 12-12 (even) and Phoenix 11-12, so it isn't a clear story. The graphic's real stake is Phoenix climbing to 10th in the West into play-in position with a win.",
+      "\"This is the one to watch\" is a generic staged framing; the hook should state the specific stake from the graphic."
+    ],
+    "before": "NBA tonight: 13 games, Thursday Dec 10\n\nThirteen games tonight, and this is the one to watch. Both the Thunder and Suns are under .500, so whoever wins moves a step closer to even. Tip is 9:00 ET.\n\n#FinePrintSports #NBA #ThunderUp #SunsUp",
+    "after": "NBA tonight: 13 games, Thursday Dec 10\n\nOklahoma City is 11-12 and Phoenix is 10-12, and both sit outside the top 10 in the West. A Phoenix win would lift the Suns to 10th, into play-in position. Tip is 9:00 ET.\n\n#FinePrintSports #NBA #ThunderUp #SunsUp",
+    "model": "claude-sonnet-5-5"
+  }
+}

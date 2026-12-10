@@ -16,6 +16,7 @@ Every piece follows: Statistician → Analyst → Reporter / Storyteller → Art
 | Statistician | statistician.md | Desk Editor | model reviews and whitepapers on request, monthly light review, off-season full review (Opus, high effort) |
 | Analyst | analyst.md | Desk Editor | Tue summary, Wed preview, weekly |
 | Art Director | art-director.md | Desk Editor | per render |
+| Visual Editor | visual-editor.md | Art Director (design), Editor-in-Chief (what ships) | on request and on every graphic change; weekly phone scores in the Tuesday staff meeting |
 | Social Producer | social-producer.md | Editor-in-Chief | each post, weekly report |
 | Data Engineer | data-engineer.md | Editor-in-Chief | on failure, monthly review |
 | Finance Manager | finance-manager.md | Publisher | monthly close |
@@ -37,6 +38,7 @@ Outside help Eric pays for, not agents: a CPA (taxes, entity election) and a tra
 | Monthly close | 1st of the month, 2:23 PM | Finance Manager, Data Engineer |
 | Quarterly review | 1st of Jan, Apr, Jun, Sep, 3:07 PM | Accountant, Rights and Compliance |
 Desk Editors, Reporter, Storyteller, Statistician, Analyst, Art Director and Copy Editor work inside each desk's own runs.
+The Visual Editor's phone audit (visual/) is a script; it needs a model only to design new variants.
 Webmaster and Web Designer work on fineprintsports.com (`site/`); the site rebuilds from the desks' output, so they need no schedule of their own yet.
 
 ## Model policy (Eric, Dec 8 2026)

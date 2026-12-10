@@ -1,0 +1,116 @@
+{
+ "text": "Game of the Night: Kings 6, Sharks 3\n\nSan Jose outshot Los Angeles and still lost. Goalie Y. Askarov stopped 23 of 29, 3.1 goals below expected. Open the graphic for the breakdown.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #TheFutureIsTeal #GoKingsGo",
+ "text_bsky": "Game of the Night: Kings 6, Sharks 3\n\nSan Jose outshot Los Angeles and still lost. Goalie Y. Askarov stopped 23 of 29, 3.1 goals below expected. Open the graphic for the breakdown.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #TheFutureIsTeal #GoKingsGo",
+ "alt": "Game of the Night graphic for the Kings 6, Sharks 3. The win chance line for Los Angeles starts at 48% after San Jose's first goal and climbs to 100% after the last goal. Key numbers: San Jose 30 shots, Los Angeles 29; expected goals 2.92 for San Jose and 2.90 for Los Angeles; Y. Askarov saved 23 of 29, 3.1 goals worse than expected; Deserve to Win is 50.0% for each team.",
+ "game_id": "2026020498",
+ "png": "2026020498.png",
+ "facts": {
+  "game_id": 2026020498,
+  "final": "Sharks 3, Kings 6",
+  "winner": "Los Angeles",
+  "loser": "San Jose",
+  "home": "Los Angeles",
+  "away": "San Jose",
+  "game_of_the_night": true,
+  "records_after": {
+   "San Jose": "14-17-3, 31 pts",
+   "Los Angeles": "12-13-2, 26 pts"
+  },
+  "shots_on_goal": {
+   "San Jose": 30,
+   "Los Angeles": 29
+  },
+  "unblocked_shots": {
+   "San Jose": 42,
+   "Los Angeles": 40
+  },
+  "xg_all": {
+   "San Jose": 2.92,
+   "Los Angeles": 2.9
+  },
+  "xg_5v5": {
+   "San Jose": 1.16,
+   "Los Angeles": 1.95
+  },
+  "deserve_to_win_pct": {
+   "San Jose": 50.0,
+   "Los Angeles": 50.0
+  },
+  "pregame_win_chance_pct": {
+   "San Jose": 36,
+   "Los Angeles": 64
+  },
+  "loser_peak_win_chance": {
+   "pct": 52,
+   "when": "15:30 left in the first"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   48,
+   64,
+   77,
+   87,
+   97,
+   95,
+   99,
+   98,
+   100
+  ],
+  "offensive_zone_time_pct": {
+   "San Jose": 57,
+   "Los Angeles": 43
+  },
+  "faceoffs_won": {
+   "San Jose": 33,
+   "Los Angeles": 31
+  },
+  "faceoff_impact_win_chance_points_to_away": 1.1,
+  "power_plays_goals": {
+   "San Jose": "6 (2)",
+   "Los Angeles": "4 (2)"
+  },
+  "goalies": {
+   "LAK": [
+    {
+     "name": "D. Kuemper",
+     "saves": 27,
+     "shots": 30,
+     "gsax": -0.08,
+     "pctile_vs_nhl_starts": 45
+    }
+   ],
+   "SJS": [
+    {
+     "name": "Y. Askarov",
+     "saves": 23,
+     "shots": 29,
+     "gsax": -3.1,
+     "pctile_vs_nhl_starts": 2
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Alex Laferriere",
+    "team": "LAK",
+    "game_score": 2.57,
+    "line": "2 goals, 1 assist, 0.57 individual xG, 2 shots"
+   },
+   {
+    "name": "Quinton Byfield",
+    "team": "LAK",
+    "game_score": 2.47,
+    "line": "2 goals, 1 assist, 0.30 individual xG, 3 shots"
+   },
+   {
+    "name": "Artemi Panarin",
+    "team": "LAK",
+    "game_score": 1.82,
+    "line": "1 goal, 1 assist, 0.21 individual xG, 3 shots"
+   }
+  ]
+ },
+ "headline": "Game of the Night: Kings 6, Sharks 3",
+ "gotn": true,
+ "status": "auto",
+ "copy": "claude"
+}

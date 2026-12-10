@@ -1,0 +1,25 @@
+{
+ "fine_print": "San Jose had 30 shots and 2.92 expected goals (xG) to Los Angeles's 29 and 2.90. Y. Askarov stopped 23 of 29, allowing 3.1 more goals than expected.",
+ "vt": "Replaying every shot at league-average goaltending, San Jose wins 50.0% of the time. Los Angeles scored six on 2.90 expected goals, and Askarov's save total came in 3.1 goals below expected.",
+ "post": "San Jose outshot Los Angeles and still lost. Goalie Y. Askarov stopped 23 of 29, 3.1 goals below expected. Open the graphic for the breakdown.",
+ "alt": "Game of the Night graphic for the Kings 6, Sharks 3. The win chance line for Los Angeles starts at 48% after San Jose's first goal and climbs to 100% after the last goal. Key numbers: San Jose 30 shots, Los Angeles 29; expected goals 2.92 for San Jose and 2.90 for Los Angeles; Y. Askarov saved 23 of 29, 3.1 goals worse than expected; Deserve to Win is 50.0% for each team.",
+ "calls": [
+  [
+   "-3.1",
+   "Goals saved above expected for Y. Askarov, 23 of 29 saved"
+  ],
+  [
+   "2.90",
+   "Expected goals for Los Angeles, which scored six"
+  ],
+  [
+   "52%",
+   "Peak win chance for San Jose, 15:30 left in the first"
+  ],
+  [
+   "57%",
+   "Offensive zone time for San Jose, Los Angeles at 43%"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

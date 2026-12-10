@@ -1,0 +1,12 @@
+{
+  "x": "https://x.com/i/status/2131058853580071147",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4dbbf4sjh2l",
+  "updated_at": "2026-12-10T16:10:00.701307+00:00",
+  "copy_editor": {
+    "verdict": "PASS",
+    "problems": [],
+    "before": "NBA standings through Dec 9\n\nThe Rockets have won six straight and sit at 18-5, close behind the Spurs' 20-5 in the West. The 76ers (18-6) lead the East.\n\n#FinePrintSports #NBA #MadeForThis #PorVida #AllFire",
+    "after": "NBA standings through Dec 9\n\nThe Rockets have won six straight and sit at 18-5, close behind the Spurs' 20-5 in the West. The 76ers (18-6) lead the East.\n\n#FinePrintSports #NBA #MadeForThis #PorVida #AllFire",
+    "model": "claude-sonnet-5-5"
+  }
+}

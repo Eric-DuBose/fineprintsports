@@ -1,0 +1,43 @@
+{
+ "nba-standings": {
+  "text": "NBA standings through Dec 9\n\nThe Rockets have won six straight and sit at 18-5, close behind the Spurs' 20-5 in the West. The 76ers (18-6) lead the East.\n\n#FinePrintSports #NBA #MadeForThis #PorVida #AllFire",
+  "alt": "The Fine Print NBA standings through Dec 9: both conferences with record, win percentage, games back, points for and against, differential, last 10, streak, wins above or below what the margin predicts, and projected wins. Play-in seeds 7 to 10 are shaded gold, teams outside are gray. Philadelphia lead the East at 18-6; San Antonio lead the West at 20-5.",
+  "png": "standings/nba_standings_2026-12-10.png",
+  "headline": "NBA standings through Dec 9",
+  "facts": {
+   "east_leader": [
+    "76ers",
+    "18-6"
+   ],
+   "west_leader": [
+    "Spurs",
+    "20-5"
+   ],
+   "hottest": [
+    "Rockets",
+    "18-5",
+    "W6",
+    "8-2"
+   ]
+  },
+  "plain": "The 76ers (18-6) lead the East and the Spurs (20-5) lead the West. The Rockets (18-5) have won 6 straight, the best run in the league right now."
+ },
+ "nba-tonight": {
+  "text": "NBA tonight: 13 games, Thursday Dec 10\n\nNeither team has a winning record yet. The Thunder visit the Suns at 9:00 ET, the pick from 13 games on tonight's slate.\n\n#FinePrintSports #NBA #ThunderUp #SunsUp",
+  "alt": "The Fine Print NBA schedule for Thursday, Dec 10: 13 games with tip times (ET), records and seeds. Each featured game lists both teams' season numbers, their rank among the 30 teams, and a last-10 trend arrow, with a one-line modeled winner and projected score. Game of the Night: Oklahoma City at Phoenix.",
+  "png": "tonight/nba_tonight_2026-12-10.png",
+  "headline": "NBA tonight: 13 games, Thursday Dec 10",
+  "facts": {
+   "games": 13,
+   "game_of_the_night": [
+    "Thunder",
+    "11-12",
+    "Suns",
+    "10-12",
+    "9:00 ET"
+   ],
+   "why": []
+  },
+  "plain": "Game of the Night: the Thunder (11-12) at the Suns (10-12), 9:00 ET."
+ }
+}

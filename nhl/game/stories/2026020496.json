@@ -1,0 +1,25 @@
+{
+ "fine_print": "Detroit held the offensive zone 60% of the time and took 39 unblocked shot attempts to New Jersey's 36. New Jersey turned 2.39 expected goals (xG) into seven goals, and Tarasov allowed 3.5 more goals than expected.",
+ "vt": "Replaying every shot at league-average goaltending, New Jersey wins 63.4% of the time. Its finishing turned 2.39 expected goals into seven.",
+ "post": "Detroit spent 60% of its time in the offensive zone. Open the graphic for the goalie numbers behind the final.",
+ "alt": "Recap graphic for Detroit at New Jersey, won by New Jersey 7-1. Key numbers: Detroit held the offensive zone 60% of the time. Unblocked shot attempts were 39 for Detroit and 36 for New Jersey. Expected goals were 2.39 for New Jersey and 1.75 for Detroit. Tarasov saved 11 of 16 shots, 3.5 goals worse than expected. Hischier scored 3. Deserve to Win: New Jersey 63.4%, Detroit 36.6%.",
+ "calls": [
+  [
+   "60%",
+   "Detroit's share of offensive-zone time, New Jersey 40%"
+  ],
+  [
+   "39-36",
+   "Unblocked shot attempts, Detroit to New Jersey"
+  ],
+  [
+   "-3.5",
+   "Goals saved above expected for D. Tarasov, 11 of 16"
+  ],
+  [
+   "3",
+   "Goals for Nico Hischier, on 0.33 expected"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

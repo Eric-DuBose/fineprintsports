@@ -1,0 +1,122 @@
+{
+ "text": "Devils 7, Red Wings 1\n\nDetroit spent 60% of its time in the offensive zone. Open the graphic for the goalie numbers behind the final.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #LGRW #NJDevils",
+ "text_bsky": "Devils 7, Red Wings 1\n\nDetroit spent 60% of its time in the offensive zone. Open the graphic for the goalie numbers behind the final.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #LGRW #NJDevils",
+ "alt": "Recap graphic for Detroit at New Jersey, won by New Jersey 7-1. Key numbers: Detroit held the offensive zone 60% of the time. Unblocked shot attempts were 39 for Detroit and 36 for New Jersey. Expected goals were 2.39 for New Jersey and 1.75 for Detroit. Tarasov saved 11 of 16 shots, 3.5 goals worse than expected. Hischier scored 3. Deserve to Win: New Jersey 63.4%, Detroit 36.6%.",
+ "game_id": "2026020496",
+ "png": "2026020496.png",
+ "facts": {
+  "game_id": 2026020496,
+  "final": "Red Wings 1, Devils 7",
+  "winner": "New Jersey",
+  "loser": "Detroit",
+  "home": "New Jersey",
+  "away": "Detroit",
+  "game_of_the_night": false,
+  "records_after": {
+   "Detroit": "10-17-3, 23 pts",
+   "New Jersey": "24-8-0, 48 pts"
+  },
+  "shots_on_goal": {
+   "Detroit": 26,
+   "New Jersey": 27
+  },
+  "unblocked_shots": {
+   "Detroit": 39,
+   "New Jersey": 36
+  },
+  "xg_all": {
+   "Detroit": 1.75,
+   "New Jersey": 2.39
+  },
+  "xg_5v5": {
+   "Detroit": 1.62,
+   "New Jersey": 2.03
+  },
+  "deserve_to_win_pct": {
+   "Detroit": 36.6,
+   "New Jersey": 63.4
+  },
+  "pregame_win_chance_pct": {
+   "Detroit": 33,
+   "New Jersey": 67
+  },
+  "loser_peak_win_chance": {
+   "pct": 50,
+   "when": "13:24 left in the first"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   51,
+   66,
+   79,
+   89,
+   95,
+   98,
+   99,
+   100
+  ],
+  "offensive_zone_time_pct": {
+   "Detroit": 60,
+   "New Jersey": 40
+  },
+  "faceoffs_won": {
+   "Detroit": 29,
+   "New Jersey": 25
+  },
+  "faceoff_impact_win_chance_points_to_away": -8.5,
+  "power_plays_goals": {
+   "Detroit": "2 (0)",
+   "New Jersey": "1 (1)"
+  },
+  "goalies": {
+   "NJD": [
+    {
+     "name": "C. Hellebuyck",
+     "saves": 25,
+     "shots": 26,
+     "gsax": 0.75,
+     "pctile_vs_nhl_starts": 67
+    }
+   ],
+   "DET": [
+    {
+     "name": "J. Gibson",
+     "saves": 9,
+     "shots": 11,
+     "gsax": -1.07,
+     "pctile_vs_nhl_starts": 22
+    },
+    {
+     "name": "D. Tarasov",
+     "saves": 11,
+     "shots": 16,
+     "gsax": -3.54,
+     "pctile_vs_nhl_starts": 1
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Luke Hughes",
+    "team": "NJD",
+    "game_score": 3.2,
+    "line": "1 goal, 2 assists, 0.14 individual xG, 4 shots"
+   },
+   {
+    "name": "Nico Hischier",
+    "team": "NJD",
+    "game_score": 2.92,
+    "line": "3 goals, 0.33 individual xG, 3 shots"
+   },
+   {
+    "name": "Arseny Gritsyuk",
+    "team": "NJD",
+    "game_score": 2.43,
+    "line": "2 goals, 0.14 individual xG, 2 shots"
+   }
+  ]
+ },
+ "headline": "Devils 7, Red Wings 1",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude"
+}

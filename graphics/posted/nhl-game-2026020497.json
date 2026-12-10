@@ -1,0 +1,15 @@
+{
+  "x": "https://x.com/i/status/2130866408728719590",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4bwjykohp2m",
+  "updated_at": "2026-12-10T03:25:18.626476+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "The closer 'The chance totals are in the graphic.' is filler. It tells a fan nothing and points to 'chance totals', which is vague model talk.",
+      "The hook is true and checkable (64% offensive zone time, Oettinger 30 of 30) but never says Toronto also outshot Dallas 30-21. That makes the story harder to get in one read. Fix: drop the filler line and add the shot count, which is in the facts."
+    ],
+    "before": "Stars 3, Maple Leafs 0\n\nToronto had 64% of the offensive zone time. Jake Oettinger stopped all 30 shots he faced. The chance totals are in the graphic.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #LeafsForever #TexasHockey",
+    "after": "Stars 3, Maple Leafs 0\n\nToronto outshot Dallas 30-21 and had 64% of the offensive zone time. Jake Oettinger stopped all 30 shots he faced.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #LeafsForever #TexasHockey",
+    "model": "claude-sonnet-5-5"
+  }
+}

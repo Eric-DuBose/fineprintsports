@@ -1,0 +1,25 @@
+{
+ "fine_print": "Vancouver had more shots on goal, 28-26. Nashville won the expected goals (xG) battle, 3.49 to 2.01, and scored five. Saros stopped 27 of 28 shots.",
+ "vt": "Replaying every shot at league-average goaltending, Nashville wins 74.9% of the time. Nashville scored five goals on 3.49 expected, while Vancouver's one goal came on 2.01 expected.",
+ "post": "Vancouver had more shots on goal, 28-26. Nashville's chances were better, and the graphic shows by how much.",
+ "alt": "The Fine Print recap graphic for Nashville at Vancouver. It shows four callouts: Vancouver 28 shots on goal to Nashville's 26, Nashville expected goals 3.49 to Vancouver's 2.01, L. Meriläinen 1.9 goals saved below expected on 9 of 13 shots, and Vancouver's best win chance of 22% with 13:54 left in the first. The Deserve to Win meter gives Nashville 74.9%.",
+ "calls": [
+  [
+   "28-26",
+   "Shots on goal, Vancouver over Nashville"
+  ],
+  [
+   "3.49",
+   "Nashville expected goals, to Vancouver's 2.01"
+  ],
+  [
+   "-1.9",
+   "Goals saved above expected, L. Meriläinen (9 of 13)"
+  ],
+  [
+   "22%",
+   "Vancouver's best win chance, 13:54 left in the first"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

@@ -1,0 +1,120 @@
+{
+ "text": "Predators 5, Canucks 1\n\nVancouver had more shots on goal, 28-26. Nashville's chances were better, and the graphic shows by how much.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Smashville #Canucks",
+ "text_bsky": "Predators 5, Canucks 1\n\nVancouver had more shots on goal, 28-26. Nashville's chances were better, and the graphic shows by how much.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Smashville #Canucks",
+ "alt": "The Fine Print recap graphic for Nashville at Vancouver. It shows four callouts: Vancouver 28 shots on goal to Nashville's 26, Nashville expected goals 3.49 to Vancouver's 2.01, L. Meriläinen 1.9 goals saved below expected on 9 of 13 shots, and Vancouver's best win chance of 22% with 13:54 left in the first. The Deserve to Win meter gives Nashville 74.9%.",
+ "game_id": "2026020508",
+ "png": "2026020508.png",
+ "facts": {
+  "game_id": 2026020508,
+  "final": "Predators 5, Canucks 1",
+  "winner": "Nashville",
+  "loser": "Vancouver",
+  "home": "Vancouver",
+  "away": "Nashville",
+  "game_of_the_night": false,
+  "records_after": {
+   "Nashville": "15-9-7, 37 pts",
+   "Vancouver": "6-25-2, 14 pts"
+  },
+  "shots_on_goal": {
+   "Nashville": 26,
+   "Vancouver": 28
+  },
+  "unblocked_shots": {
+   "Nashville": 37,
+   "Vancouver": 35
+  },
+  "xg_all": {
+   "Nashville": 3.49,
+   "Vancouver": 2.01
+  },
+  "xg_5v5": {
+   "Nashville": 2.97,
+   "Vancouver": 1.93
+  },
+  "deserve_to_win_pct": {
+   "Nashville": 74.9,
+   "Vancouver": 25.1
+  },
+  "pregame_win_chance_pct": {
+   "Nashville": 65,
+   "Vancouver": 35
+  },
+  "loser_peak_win_chance": {
+   "pct": 22,
+   "when": "13:54 left in the first"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   22,
+   13,
+   7,
+   3,
+   1,
+   0
+  ],
+  "offensive_zone_time_pct": {
+   "Nashville": 47,
+   "Vancouver": 53
+  },
+  "faceoffs_won": {
+   "Nashville": 27,
+   "Vancouver": 23
+  },
+  "faceoff_impact_win_chance_points_to_away": -0.4,
+  "power_plays_goals": {
+   "Nashville": "2 (1)",
+   "Vancouver": "1 (0)"
+  },
+  "goalies": {
+   "VAN": [
+    {
+     "name": "L. Meriläinen",
+     "saves": 9,
+     "shots": 13,
+     "gsax": -1.85,
+     "pctile_vs_nhl_starts": 11
+    },
+    {
+     "name": "K. Lankinen",
+     "saves": 12,
+     "shots": 13,
+     "gsax": 0.34,
+     "pctile_vs_nhl_starts": 56
+    }
+   ],
+   "NSH": [
+    {
+     "name": "J. Saros",
+     "saves": 27,
+     "shots": 28,
+     "gsax": 1.01,
+     "pctile_vs_nhl_starts": 73
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Steven Stamkos",
+    "team": "NSH",
+    "game_score": 2.58,
+    "line": "3 assists, 0.72 individual xG, 5 shots"
+   },
+   {
+    "name": "Ryan O'Reilly",
+    "team": "NSH",
+    "game_score": 2.45,
+    "line": "2 goals, 1 assist, 0.63 individual xG, 3 shots"
+   },
+   {
+    "name": "Mavrik Bourque",
+    "team": "NSH",
+    "game_score": 2.32,
+    "line": "3 assists, 0.22 individual xG, 1 shot"
+   }
+  ]
+ },
+ "headline": "Predators 5, Canucks 1",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude"
+}

@@ -6,6 +6,7 @@ import numpy as np, pandas as pd
 ROOT = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT)); sys.path.insert(0, str(ROOT.parent))
 import models as M
+import cup
 from brand import masthead_html
 
 GID = sys.argv[1]
@@ -378,7 +379,9 @@ _gf = ROOT / "data" / f"gotn_{DATE}.json"
 _gd = json.loads(_gf.read_text()) if _gf.exists() else {}
 _nm = {"GSW": "GS", "NOP": "NO", "NYK": "NY", "SAS": "SA", "UTA": "UTAH", "WAS": "WSH", "PHO": "PHX", "BRK": "BKN"}
 GOTN = {_nm.get(_gd.get("away"), _gd.get("away")), _nm.get(_gd.get("home"), _gd.get("home"))} == {H, A}
-if GOTN: kicker = f'<span style="background:{ACCENT};color:{PAPER};padding:2px 8px;margin-right:10px">GAME OF THE NIGHT</span>{kicker}'
+CUP = cup.neutral(DATE, H, A)
+if CUP: kicker = f'<span style="background:{ACCENT};color:{PAPER};padding:2px 8px;margin-right:10px">NBA CUP FINAL</span>{kicker}'
+elif GOTN: kicker = f'<span style="background:{ACCENT};color:{PAPER};padding:2px 8px;margin-right:10px">GAME OF THE NIGHT</span>{kicker}'
 
 deck = STORY.get("deck", "")
 head = f'<span style="color:{COL[WIN]}"><i>{NICK[WIN]} {SC[WIN]}</i></span>, <span style="color:{COL[LOSE]}">{NICK[LOSE]} {SC[LOSE]}</span>'

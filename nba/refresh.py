@@ -17,6 +17,7 @@ from zoneinfo import ZoneInfo
 ROOT = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 from teams import TEAMS, abbr  # noqa: E402
+from cup import is_cup_final  # noqa: E402
 
 DATA = ROOT / "data"
 ET = ZoneInfo("America/New_York")
@@ -104,7 +105,7 @@ def fetch_day(day):
             away=abbr(side["away"]["team"]["abbreviation"]), home=abbr(side["home"]["team"]["abbreviation"]),
             time_et=f"{start:%-I:%M}", start=start.isoformat(),
             tv=" / ".join(tv) if tv else "Local TV", line=odds.get("details", ""),
-            status=comp["status"]["type"]["name"],
+            status=comp["status"]["type"]["name"], cup=is_cup_final(ev),
             away_pts=side["away"].get("score", ""), home_pts=side["home"].get("score", ""),
         ))
     return games
@@ -126,7 +127,7 @@ def main():
     last = today - dt.timedelta(days=1)
     DATA.mkdir(exist_ok=True)
 
-    finals = [g for g in fetch_day(last) if g["status"] == "STATUS_FINAL"]
+    finals = [g for g in fetch_day(last) if g["status"] == "STATUS_FINAL" and not g["cup"]]   # the Cup final does not count in the standings
     rows = fetch_standings()
     # every team that played last night must have one more game than in the previous snapshot
     prev = sorted(DATA.glob("standings_*.csv"))

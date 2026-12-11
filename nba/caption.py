@@ -11,6 +11,7 @@ ROOT = pathlib.Path(__file__).resolve().parent
 REPO = ROOT.parent
 sys.path.insert(0, str(REPO)); sys.path.insert(0, str(ROOT)); sys.path.insert(0, str(REPO / "social"))
 import standings as S  # noqa: E402
+import cup  # noqa: E402
 from hook import hook  # noqa: E402
 
 BRAND = "#FinePrintSports #NBA"
@@ -105,6 +106,8 @@ def tonight(d):
     facts = {"games": n, "game_of_the_night": [nick(A), rec(A).strip(" ()"), nick(H), rec(H).strip(" ()"), f"{tip} ET"],
              "why": why}
     headline = f"NBA tonight: {n} game{'s' if n != 1 else ''}, {d:%A} {d:%b} {d.day}"
+    if cup.neutral(d, A, H):
+        headline = f"NBA Cup final tonight: {nick(A)} vs {nick(H)}, {d:%A} {d:%b} {d.day}"
     text = "\n\n".join([headline, hook(story, facts, "NBA tonight", 200), f"{BRAND} {tag(A, nm(A))} {tag(H, nm(H))}"])
     alt = (f"The Fine Print NBA schedule for {d:%A, %b} {d.day}: {n} game{'s' if n != 1 else ''} with tip times (ET), records and seeds. "
            f"Each featured game lists both teams' season numbers, their rank among the 30 teams, and a last-10 trend arrow, "

@@ -14,6 +14,8 @@ import argparse, gzip, json, pathlib, sys, time, urllib.request
 from datetime import datetime, timedelta
 
 ROOT = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT))
+from cup import is_cup_final  # noqa: E402
 RAW = ROOT / "raw"
 CDN = "https://cdn.nba.com/static/json"
 HDR = {"User-Agent": "Mozilla/5.0", "Referer": "https://www.nba.com/", "Accept": "application/json"}
@@ -80,8 +82,8 @@ def espn(days):
         if sp.exists():
             for ev in json.loads(sp.read_bytes()).get("events", []):
                 st = ev["competitions"][0]["status"]["type"]
-                if ev.get("season", {}).get("type") != 2 or not st.get("completed"):
-                    continue
+                if ev.get("season", {}).get("type") != 2 or not st.get("completed") or is_cup_final(ev):
+                    continue   # the NBA Cup final is not a regular-season game (nba/cup.py)
                 finals += 1
                 gp = out / f"summary_{ev['id']}.json.gz"
                 if gp.exists() and not recent:

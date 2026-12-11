@@ -173,11 +173,11 @@ def win_prob(margin):
     return float(0.5 * (1 + math.erf(margin / (SIGMA * math.sqrt(2)))))
 
 
-def pregame_wp(home, away, ratings=None, asof=None, b2b_home=False, b2b_away=False):
+def pregame_wp(home, away, ratings=None, asof=None, b2b_home=False, b2b_away=False, neutral=False):
     """(home win chance, expected home margin in points) before injuries: rating gap plus home edge, scaled by pace,
-    minus B2B for a team on the second night of a back-to-back."""
+    minus B2B for a team on the second night of a back-to-back. neutral=True drops the home edge (NBA Cup final)."""
     r, hca, pace = ratings or rating(asof)
-    margin = (r[home] - r[away] + hca) * pace / 100 - B2B * b2b_home + B2B * b2b_away
+    margin = (r[home] - r[away] + (0 if neutral else hca)) * pace / 100 - B2B * b2b_home + B2B * b2b_away
     return win_prob(margin), float(margin)
 
 

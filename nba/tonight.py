@@ -27,6 +27,7 @@ TO_ESPN = {v: k for k, v in ESPN_ABBR.items() if k not in ("PHO", "BRK", "CHO")}
 
 
 import standings as S  # noqa: E402
+import cup  # noqa: E402
 
 ORD = lambda n: f"{n}{'th' if 10 <= n % 100 <= 20 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')}"
 
@@ -304,7 +305,8 @@ def prepare(date):
         h, a = TO_ESPN.get(g["home"], g["home"]), TO_ESPN.get(g["away"], g["away"])
         g["b2b"] = [t for t in (g["away"], g["home"]) if M.back_to_back(TO_ESPN.get(t, t), str(date))]
         g["pred"] = P.predict(h, a, str(date), rating=rating, prof=prof,
-                              b2b=[TO_ESPN.get(t, t) for t in g["b2b"]], inj=inj, vals=vals)
+                              b2b=[TO_ESPN.get(t, t) for t in g["b2b"]], inj=inj, vals=vals,
+                              neutral=cup.neutral(date, h, a))
         g["p_home"], g["margin"] = g["pred"]["p_home"], g["pred"]["margin"]
     rk = {c: i for i, c in enumerate(prof.net.sort_values(ascending=False).index)}
     return T, rows, games, rk, inj, stat_tables(date)
@@ -317,7 +319,7 @@ def card(g, A, H, sc, date, tabs, dens, rk, n_games=0):
     pf = max(ph, 1 - ph)
     sf, sd = (pr["score_home"], pr["score_away"]) if fav is H else (pr["score_away"], pr["score_home"])
     sub = (lambda t: f'{t["w"]}-{t["l"]} · {ORD(t["seed"])} {t["conf"]}') if dens == "full" else (lambda t: f'{t["w"]}-{t["l"]}')
-    tag = ('<span class="tag big">GAME OF THE NIGHT</span>' if g.get("gotn") else "") + \
+    tag = ('<span class="tag big">' + ("NBA CUP FINAL" if g.get("cup") else "GAME OF THE NIGHT") + '</span>' if g.get("gotn") else "") + \
         ""
     whyl = f'<div class="why">Why: {html.escape(g["why"])}</div>' if g.get("gotn") and g.get("why") else ""
     notes = []
@@ -343,7 +345,7 @@ def card(g, A, H, sc, date, tabs, dens, rk, n_games=0):
       <div class="lc">
         <div class="crow">{tag}<span class="time">{g['time_et']} <em>ET</em><span class="tv">{html.escape(g['tv'])}</span></span></div>{whyl}
         <div class="match"><div><span class="tn" style="color:{ca}">{html.escape(A['name'])}</span> <span class="ts">{sub(A)}</span></div>
-          <div class="at">at</div>
+          <div class="at">{"vs" if g.get("cup") else "at"}</div>
           <div><span class="tn" style="color:{ch}">{html.escape(H['name'])}</span> <span class="ts">{sub(H)}</span></div></div>
         <div class="pred" style="color:{ch if fav is H else ca}">Modeled winner: <b>{html.escape(fav['name'])}</b> {pf * 100:.0f}% · projected {sf}-{sd}</div>
         <ul class="bl">{bl}</ul></div>
@@ -452,8 +454,11 @@ footer b{color:var(--ink)}
 def render(date, headline, out, source):
     import predict as P
     T, rows, games, rk, inj, tabs = prepare(date)
+    if not headline and cup.cup_final_on(date, games):
+        headline = 'NBA Cup <em>Final</em>'   # one-off title; the game is at a neutral site, so no home-court edge
     sc = scenarios(rows, games)
     for g in games:
+        g["cup"] = cup.neutral(date, g["away"], g["home"])
         g["score"], g["why"] = gotn_score(g, T[g["away"]], T[g["home"]], sc, rk)
     best = max(games, key=lambda g: g["score"])
     best["gotn"] = True
@@ -476,12 +481,13 @@ def render(date, headline, out, source):
     # say injuries were counted only when at least one reported player was actually priced into a win chance
     priced = any(g["pred"]["inj_home"] or g["pred"]["inj_away"] for g in games)
     inj_txt = " Injuries: ESPN report at the time of publishing; players out cost their team points over a replacement." if priced else ""
-    page = f"""<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body><div class="page full">
+    tall = 580 if n == 1 else 1500   # a one-game card (the Cup final) would leave the page empty
+    page = f"""<!doctype html><html><head><meta charset="utf-8"><style>{CSS}.page{{height:{tall}px}}{'.grid.allfull>.card{flex:0 0 auto}' if n == 1 else ''}</style></head><body><div class="page full">
     {masthead_html("basketball", size=40, word=24, center=day)}
     <header class="top"><div class="kicker">TONIGHT · {n} GAME{'' if n == 1 else 'S'}</div><h1>{headline or 'NBA Schedule'}</h1></header>
     <div class="grid{" allfull" if not rest else ""}">{cards}</div>
     <footer>
-      <div><b>Model:</b> Fine Print team ratings (scoring margin against the schedule, last season's rating early on), home court, back-to-backs{', injuries' if priced else ''};
+      <div><b>Model:</b> Fine Print team ratings (scoring margin against the schedule, last season's rating early on), home court (none in the neutral-site Cup final), back-to-backs{', injuries' if priced else ''};
         projected score from pace, offense and defense. <b>Rank:</b> among 30 teams, 1st is best (lowest for defense and turnovers). <b>Last 10:</b> the arrow shows better or worse than the season.
         <b>Shot-quality margin:</b> expected margin from the shots taken.{inj_txt}</div>
       <div style="text-align:right;white-space:nowrap">Standings through {last:%b} {last.day}<br>Data: {html.escape(source)}</div>
@@ -490,7 +496,7 @@ def render(date, headline, out, source):
     h = out.with_suffix(".html")
     h.write_text(page)
     subprocess.run(["google-chrome", "--headless=new", "--no-sandbox", "--disable-gpu", "--hide-scrollbars",
-                    "--force-device-scale-factor=2", "--window-size=1200,1500", f"--screenshot={out}", h.as_uri()],
+                    "--force-device-scale-factor=2", f"--window-size=1200,{tall}", f"--screenshot={out}", h.as_uri()],
                    check=True, capture_output=True)
     print("wrote", out, "· GOTN", best["away"], "@", best["home"], "·", best["why"])
 

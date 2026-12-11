@@ -1,0 +1,21 @@
+{
+  "x": "https://x.com/i/status/2131510061163810993",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4gfhfhrck2e",
+  "updated_at": "2026-12-11T22:02:56.502215+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Story says the Celtics \"host\" the Spurs, but the graphic says the Cup final is at a neutral site (no home court). Alt text's \"San Antonio at Boston\" does not change the neutral-site note.",
+      "Story says Celtics have won 4 straight (facts list it), but the graphic's last-10 line shows only San Antonio at 8-2. The streak is checkable in facts, but the lead leaves out the Spurs' hotter form and the model's pick.",
+      "Two flat facts in one sentence and a separate tip-time sentence repeats the head's timing context; no real hook for a casual fan.",
+      "rewrite rejected: number 57 not in the caption, facts or alt text",
+      "The story says the Celtics host the Spurs, but the Cup final is at a neutral site (the graphic says home court is none), and the alt text says San Antonio at Boston. The hosting claim can't be backed.",
+      "The graphic's header and footnote don't show the 4-game win streak for Boston (only San Antonio's 8-2 last 10), but the facts list it, so it is usable.",
+      "The earlier rewrite used a 57% win chance that is not in the caption, facts or alt text, so the code rejected it. It is left out here.",
+      "The story should say why to open the graphic instead of just restating the matchup."
+    ],
+    "before": "NBA Cup final tonight: Spurs vs Celtics, Friday Dec 11\n\nThe Celtics have won 4 straight, and they host the Spurs, who have the best record in the West. Tip is at 8:00 ET.\n\n#FinePrintSports #NBA #PorVida #DifferentHere",
+    "after": "NBA Cup final tonight: Spurs vs Celtics, Friday Dec 11\n\nThe Spurs are 20-5 and have the best record in the West. The Celtics have won 4 straight. Tip is at 8:00 ET.\n\n#FinePrintSports #NBA #PorVida #DifferentHere",
+    "model": "claude-sonnet-5-5"
+  }
+}

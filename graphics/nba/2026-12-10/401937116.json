@@ -1,0 +1,128 @@
+{
+ "text": "Kings 109, Timberwolves 106\n\nOur model gave Sacramento a 1% chance with 5:40 left in the fourth. Darius Acuff Jr. finished with 29 points and 7 assists.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #LightTheBeam #TakeRoot",
+ "alt": "The Fine Print NBA recap: Kings 109, Timberwolves 106. Win-chance chart with the biggest swings, how rare the game was this season, every shot in order by quarter, deserved-to-win from shot quality, and each team's rotation. Down 13 with 5:40 left in the fourth, Sacramento had a 1% chance by our model. Darius Acuff Jr. scored 29 with 7 assists, and the Kings beat 18-7 Minnesota.",
+ "gotn": false,
+ "facts": {
+  "game": "401937116",
+  "date": "2026-12-10",
+  "score": {
+   "SAC": 109,
+   "MIN": 106
+  },
+  "pregame_home": 0.15455121787164816,
+  "pregame_margin_home": -11.7,
+  "pregame_injuries": {
+   "SAC": [
+    [
+     "Zach LaVine",
+     "Out",
+     2.0
+    ]
+   ],
+   "MIN": [
+    [
+     "LaMelo Ball",
+     "Out",
+     1.3
+    ]
+   ]
+  },
+  "low": [
+   0.009404953001007577,
+   "Q4 5:40",
+   -13
+  ],
+  "swings": [
+   [
+    "Q4 2:44",
+    "Bones Hyland bad pass\nturnover (Darius Acuff Jr. steals)",
+    0.099
+   ],
+   [
+    "Q4 2:38",
+    "De'Andre Hunter makes 1-foot running dunk (Keegan Murray assists)",
+    0.085
+   ],
+   [
+    "Q4 2:16",
+    "Jaden McDaniels misses 7-foot fade away jump shot",
+    0.119
+   ],
+   [
+    "Q4 1:50",
+    "Darius Acuff Jr. makes 27-foot three pointer",
+    0.161
+   ],
+   [
+    "Q4 0:50",
+    "Jaden McDaniels shooting foul",
+    0.075
+   ]
+  ],
+  "four_factors": {
+   "efg": -0.7195191534822125,
+   "tovr": 1.3190037455512773,
+   "orbr": 1.8108102863162858,
+   "ftr": -0.34346042710884467
+  },
+  "fine_print_margin": {
+   "team": "SAC",
+   "points": 4.5
+  },
+  "luck3": {
+   "SAC": -3.8618451553083,
+   "MIN": -3.327306444135374
+  },
+  "luckft": {
+   "SAC": 2.04814795422773,
+   "MIN": 0.2281346812037448
+  },
+  "win": "SAC",
+  "lose": "MIN",
+  "nick": {
+   "SAC": "Kings",
+   "MIN": "Timberwolves"
+  },
+  "gotn": false,
+  "records": {
+   "SAC": "3-20",
+   "MIN": "18-7"
+  },
+  "line_scores": {
+   "SAC": "24|26|23|36",
+   "MIN": "22|30|29|25"
+  },
+  "biggest_runs": [
+   "12-0 SAC Q4 3:56 to Q4 1:50",
+   "9-0 MIN Q1 9:19 to Q1 8:01",
+   "8-0 SAC Q1 3:58 to Q1 2:32"
+  ],
+  "cold_spells": {
+   "SAC": [
+    7,
+    "Q1 10:45",
+    "Q1 6:49"
+   ],
+   "MIN": [
+    10,
+    "Q2 0:00",
+    "Q3 7:22"
+   ]
+  },
+  "expected_points": {
+   "SAC": 118.8,
+   "MIN": 114.4
+  },
+  "rarity_top_pct": {
+   "p_low": 1.7,
+   "p_late": 20.1,
+   "p_big": 17.7,
+   "p_swing": 45.1
+  },
+  "deck": "Down 13 with 5:40 left in the fourth, Sacramento had a 1% chance by our model. Darius Acuff Jr. scored 29 with 7 assists, and the Kings beat 18-7 Minnesota.",
+  "kicker": "A 12-0 Kings run in the fourth decided it"
+ },
+ "headline": "Kings 109, Timberwolves 106",
+ "png": "NBA Recap MIN at SAC.png",
+ "status": "auto"
+}

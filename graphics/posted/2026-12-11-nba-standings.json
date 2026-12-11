@@ -1,14 +1,16 @@
 {
   "x": "https://x.com/i/status/2131421295933808714",
-  "updated_at": "2026-12-11T16:10:13.017817+00:00",
+  "updated_at": "2026-12-11T17:10:00.990543+00:00",
   "copy_editor": {
     "verdict": "FIX",
     "problems": [
-      "The story line mostly restates the standings table (who leads each conference), which the graphic already shows. Only the Rockets' seven-game streak is a real hook, and the first sentence buries it.",
-      "Two sentences are fine on length, but the hook should lead and say what is at stake: Houston is only half a game behind San Antonio."
+      "\"the hottest run in the league\" is not supported by the facts. Houston's W7 is the longest streak in the graphic, but the league's hottest run is a judgment call and the claim can't be checked beyond that.",
+      "The story only restates the standings (Spurs and 76ers lead), which the headline and graphic already show. It needs one specific hook instead of a list of leaders.",
+      "The 76ers are 18-7 in the East and Spurs 20-5 in the West, but the Rockets are only half a game behind San Antonio, which is the real hook and is checkable (19-5 vs 20-5)."
     ],
-    "before": "NBA standings through Dec 10\n\nThe Spurs (20-5) lead the West and the 76ers (18-7) lead the East. The Rockets (19-5) have won seven straight.\n\n#FinePrintSports #NBA #MadeForThis #PorVida #AllFire",
+    "before": "NBA standings through Dec 10\n\nThe Rockets (19-5) have won seven straight, the hottest run in the league. The Spurs (20-5) still lead the West, and the 76ers (18-7) lead the East.\n\n#FinePrintSports #NBA #MadeForThis #PorVida #AllFire",
     "after": "NBA standings through Dec 10\n\nThe Rockets (19-5) have won seven straight and sit half a game behind the Spurs (20-5) in the West. The 76ers (18-7) lead the East.\n\n#FinePrintSports #NBA #MadeForThis #PorVida #AllFire",
     "model": "claude-sonnet-5-5"
-  }
+  },
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4fv3m6kyt2e"
 }

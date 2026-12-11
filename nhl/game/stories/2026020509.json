@@ -1,0 +1,25 @@
+{
+ "fine_print": "Washington outshot Seattle 37-12 and won the expected-goals battle 3.48 to 1.13. Seattle's J. Daccord saved 26 of 31 shots, and allowed 2.4 more goals than expected on them.",
+ "vt": "Replaying every shot at league-average goaltending, Washington wins 87.1% of the time. Washington turned 3.48 expected goals into six, and Seattle's goalies let in more than expected on the night.",
+ "post": "Seattle's J. Daccord stopped 26 of 31 shots and still allowed 2.4 more goals than an average goalie would. Open the graphic to see the rest.",
+ "alt": "Graphic for the Washington Capitals and Seattle Kraken game, which Washington won. It shows Washington with 37 shots on goal to Seattle's 12, and 3.48 expected goals to 1.13. Washington's Deserve to Win chance is 87.1%. Callouts: 55-23 unblocked shot attempts, Washington on top; 67% of offensive zone time for Washington; J. Daccord at -2.4 goals saved above expected; 33-28 faceoffs won by Washington.",
+ "calls": [
+  [
+   "55-23",
+   "Unblocked shot attempts, Washington on top"
+  ],
+  [
+   "67%",
+   "Offensive zone time for Washington"
+  ],
+  [
+   "-2.4",
+   "Goals saved above expected by J. Daccord (26 of 31)"
+  ],
+  [
+   "33-28",
+   "Faceoffs won, Washington over Seattle"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

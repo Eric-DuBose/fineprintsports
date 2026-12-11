@@ -1,0 +1,123 @@
+{
+ "text": "Capitals 6, Kraken 3\n\nSeattle's J. Daccord stopped 26 of 31 shots and still allowed 2.4 more goals than an average goalie would. Open the graphic to see the rest.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #ALLCAPS #SeaKraken",
+ "text_bsky": "Capitals 6, Kraken 3\n\nSeattle's J. Daccord stopped 26 of 31 shots and still allowed 2.4 more goals than an average goalie would. Open the graphic to see the rest.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #ALLCAPS #SeaKraken",
+ "alt": "Graphic for the Washington Capitals and Seattle Kraken game, which Washington won. It shows Washington with 37 shots on goal to Seattle's 12, and 3.48 expected goals to 1.13. Washington's Deserve to Win chance is 87.1%. Callouts: 55-23 unblocked shot attempts, Washington on top; 67% of offensive zone time for Washington; J. Daccord at -2.4 goals saved above expected; 33-28 faceoffs won by Washington.",
+ "game_id": "2026020509",
+ "png": "2026020509.png",
+ "facts": {
+  "game_id": 2026020509,
+  "final": "Capitals 6, Kraken 3",
+  "winner": "Washington",
+  "loser": "Seattle",
+  "home": "Seattle",
+  "away": "Washington",
+  "game_of_the_night": false,
+  "records_after": {
+   "Washington": "16-13-0, 32 pts",
+   "Seattle": "14-13-3, 31 pts"
+  },
+  "shots_on_goal": {
+   "Washington": 37,
+   "Seattle": 12
+  },
+  "unblocked_shots": {
+   "Washington": 55,
+   "Seattle": 23
+  },
+  "xg_all": {
+   "Washington": 3.48,
+   "Seattle": 1.13
+  },
+  "xg_5v5": {
+   "Washington": 3.07,
+   "Seattle": 0.94
+  },
+  "deserve_to_win_pct": {
+   "Washington": 87.1,
+   "Seattle": 12.9
+  },
+  "pregame_win_chance_pct": {
+   "Washington": 67,
+   "Seattle": 33
+  },
+  "loser_peak_win_chance": {
+   "pct": 53,
+   "when": "4:42 left in the first"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   48,
+   35,
+   20,
+   10,
+   3,
+   8,
+   3,
+   1,
+   0
+  ],
+  "offensive_zone_time_pct": {
+   "Washington": 67,
+   "Seattle": 33
+  },
+  "faceoffs_won": {
+   "Washington": 33,
+   "Seattle": 28
+  },
+  "faceoff_impact_win_chance_points_to_away": 3.3,
+  "power_plays_goals": {
+   "Washington": "2 (0)",
+   "Seattle": "1 (1)"
+  },
+  "goalies": {
+   "SEA": [
+    {
+     "name": "J. Daccord",
+     "saves": 26,
+     "shots": 31,
+     "gsax": -2.4,
+     "pctile_vs_nhl_starts": 6
+    },
+    {
+     "name": "N. Kokko",
+     "saves": 5,
+     "shots": 6,
+     "gsax": -0.12,
+     "pctile_vs_nhl_starts": null
+    }
+   ],
+   "WSH": [
+    {
+     "name": "L. Thompson",
+     "saves": 9,
+     "shots": 12,
+     "gsax": -1.87,
+     "pctile_vs_nhl_starts": 11
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Boone Jenner",
+    "team": "WSH",
+    "game_score": 3.06,
+    "line": "2 goals, 1 assist, 0.18 individual xG, 4 shots"
+   },
+   {
+    "name": "Ethen Frank",
+    "team": "WSH",
+    "game_score": 2.12,
+    "line": "1 goal, 1 assist, 0.49 individual xG, 5 shots"
+   },
+   {
+    "name": "Cole Hutson",
+    "team": "WSH",
+    "game_score": 1.93,
+    "line": "2 goals, 0.28 individual xG, 3 shots"
+   }
+  ]
+ },
+ "headline": "Capitals 6, Kraken 3",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude"
+}

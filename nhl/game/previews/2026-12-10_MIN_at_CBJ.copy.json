@@ -1,0 +1,26 @@
+{
+ "day": "Thu Dec 10",
+ "through_day": 9,
+ "when": "Tonight · 7:00 PM ET · Columbus · ESPN+",
+ "headline": "Columbus has won 4 straight. Minnesota allows 2.42 goals a game.",
+ "storyline": "The Fine Print model picks Minnesota. It has scored 62.6% of the 5-on-5 goals in its games, 2nd in the league. Columbus's best way in is a Minnesota kill at 69.6% over its last 10.",
+ "stakes": "Minnesota stays 1st in the Central either way. A Minnesota regulation win lets Pittsburgh pass Columbus with a win.",
+ "headline_card": "Columbus's streak meets Minnesota's defense",
+ "storyline_card": "Columbus has won 4 straight. It scores 2.43 goals a game, 31st, and Minnesota allows 2.42, 2nd fewest. Minnesota leads by 21 points.",
+ "card2_title": "Minnesota's kill has slipped lately",
+ "card2_line": "Minnesota has killed 69.6% of penalties over its last 10 games. Columbus has scored on 14.3% of its power plays in that stretch, 28th on the season.",
+ "card3_title": "Minnesota wins the 5-on-5 game",
+ "card3_line": "Minnesota has scored 62.6% of the 5-on-5 goals in its games, 2nd in the league. It also gets 53.5% of the chances, 8th.",
+ "card4_title": "Greaves has been the hotter goalie lately",
+ "card4_line": "Over his last 10 starts, Greaves has saved 3.1 more goals than an average goalie would on the same shots. Wallstedt is 3.3 below, though 6th of 62 this season.",
+ "card5_title": "Minnesota has won the last 2 meetings",
+ "card5_line": "Minnesota won 2-1 in St. Paul on Oct 18. Last season they split, a 7-4 Columbus win and a 5-2 Minnesota win.",
+ "order": [
+  "hook",
+  "play",
+  "special",
+  "goalies",
+  "h2h"
+ ],
+ "ig_caption": "Columbus has won 4 straight. It scores 2.43 goals a game, 31st in the league, and Minnesota allows 2.42, 2nd fewest. They meet tonight at 7 in Columbus. My model has Minnesota at 57% with a 3-2 final. Swipe for why: Minnesota's 5-on-5 edge, its slipping kill, a hot Greaves and a 2-1 game in October."
+}

@@ -12,7 +12,8 @@ improvement list for each sport are in `review/nhl-findings.md`, `review/nba-fin
 | # | Model | Code | Feeds | Whitepaper |
 |---|---|---|---|---|
 | 1 | FP-xG, expected goals per unblocked shot | `nhl/game/xg.py` | recap xG (all, 5v5), shot map, tonight xG share, pregame odds | [nhl-expected-goals.md](nhl-expected-goals.md) |
-| 2 | Pregame win chance v2 (5v5 xG share shrunk toward last season, season and last 10, home ice, fit on all earlier games) | `nhl/game/pregame.py`, `tonight.py` | tonight card "win chance", Game of the Night closeness | [nhl-pregame-win-chance.md](nhl-pregame-win-chance.md) |
+| 2 | Pregame win chance v3 (5v5 xG share, starting goalie GSAx, special teams, lineup vs usual, back-to-back, home ice; date-ordered, fit on all earlier games; v2 as fallback) | `nhl/game/pregame_v3.py`, `tonight.py`, `nhl/game/preview.py` | tonight card "win chance", Game of the Night closeness, preview score sim | [nhl-pregame-win-chance.md](nhl-pregame-win-chance.md) |
+| 2b | Pregame win chance v2 (5v5 xG share only), fallback and recap prior | `nhl/game/pregame.py` | v3 fallback, recap puck-drop chance, live WP prior | [nhl-pregame-win-chance.md](nhl-pregame-win-chance.md), v3 review [review/nhl-pregame-v3.md](review/nhl-pregame-v3.md) |
 | 3 | Live win probability v2 (score, time, effective skater edge, pregame prior) | `nhl/game/gamedata.py` (`fit_wp`) | recap "How it swung" | [nhl-live-win-probability.md](nhl-live-win-probability.md) |
 | 4 | Deserve to Win, shot replay | `nhl/game/gamedata.py` (`replay`) | recap Deserve to Win meter and verdict | [nhl-deserve-to-win.md](nhl-deserve-to-win.md) |
 | 5 | Goalie goals saved above expected (GSAx) and percentiles | `nhl/game/gamedata.py` (`goalie_line`) | recap goalie ridgelines | [nhl-goalie-gsax.md](nhl-goalie-gsax.md) |

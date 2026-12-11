@@ -1,0 +1,26 @@
+{
+ "day": "Thu Dec 10",
+ "through_day": 9,
+ "when": "Tonight · 7:00 PM ET · Montreal · ESPN+",
+ "headline": "Montreal has scored 17 goals in 10 games. Anaheim has allowed 38.",
+ "storyline": "The Fine Print model picks Montreal. Fowler ranks 5th of 62 goalies this season, and Dostal has struggled over his last 10 starts. Anaheim's best way in is the league's top power play at 35.8%.",
+ "stakes": "Montreal holds a wild-card spot either way. An Anaheim win moves the Ducks to 3rd in the Pacific if Washington beats Seattle in regulation.",
+ "headline_card": "Montreal's cold offense meets a leaky Anaheim",
+ "storyline_card": "Montreal has scored 17 goals in its last 10 games and gone 2-7-1. Anaheim has allowed 38 in its last 10. Montreal leads by five points.",
+ "card2_title": "Anaheim has the league's best power play",
+ "card2_line": "Anaheim scores on 35.8% of its power plays, 1st in the league. Montreal has killed 73.3% of penalties over its last 10 games.",
+ "card3_title": "Montreal makes the chances, Anaheim scores",
+ "card3_line": "Montreal gets 51.7% of 5-on-5 chances, 13th in the league. Anaheim has scored 18.9 more goals than its chances usually produce. Montreal has scored 18.7 fewer.",
+ "card4_title": "Fowler holds a wide edge in goal",
+ "card4_line": "Over his last 10 starts, Fowler has saved 1.0 more goals than an average goalie would on the same shots. Dostal is 14.6 below average, 61st of 62 this season.",
+ "card5_title": "Anaheim has won 3 straight against Montreal",
+ "card5_line": "Tonight is the first meeting this season. Anaheim won both games last season by one goal, 6-5 in a shootout and 4-3.",
+ "order": [
+  "hook",
+  "goalies",
+  "special",
+  "play",
+  "h2h"
+ ],
+ "ig_caption": "Montreal has scored 17 goals in its last 10 games. Anaheim has allowed 38 in its last 10. Both teams are slumping, and they meet tonight at 7 in Montreal. My model has Montreal at 62% with a 3-2 final. Swipe for why: the goalie gap, Anaheim's power play, where the goals come from and a three-game streak."
+}

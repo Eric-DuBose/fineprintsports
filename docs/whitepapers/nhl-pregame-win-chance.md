@@ -1,8 +1,49 @@
 # Pregame win chance
 
-Model 2 in the registry. Code: `nhl/game/pregame.py` (`games`, `features`, `fit_features`, `walk_forward`,
-`chance_before`; the card calls `table`, `ratings`, `fit`, `win_prob`), used by `tonight.py`, `gotn.py` and the recap
-(`nhl/game/gamedata.py`). Review: December 9, 2026. Version 2.0 shipped 2026-12-09.
+Model 2 in the registry. Version 3.0 shipped 2026-12-11: code `nhl/game/pregame_v3.py` (`slate` for production;
+`build`, `features_v3`, `fit`, `walk_forward`, `win_prob`), used by `tonight.py` (the card and, through it, `gotn.py`)
+and the single-game previews (`nhl/game/preview.py`, which tilts its 10,000-game score simulation to this number).
+Version 2 (`nhl/game/pregame.py`) stays as the fallback when v3 cannot run, and still feeds the recap's puck-drop
+chance and the live win probability prior (`nhl/game/gamedata.py`). Review: December 9, 2026 (v2) and December 11,
+2026 (v3, [review/nhl-pregame-v3.md](review/nhl-pregame-v3.md)).
+
+## Version 3.0 (December 11, 2026)
+Eric's rule: the win chance always accounts for goalies, injuries and scratches, rest and special teams, with xG
+driving it. v3 is a standardized L2 logistic regression (C = 0.01, intercept = home ice) on five home-minus-away gaps,
+refit before every game date on every finished game from earlier dates back to 2021-22, inputs computed only from
+games on earlier dates:
+
+| Input | What it is |
+|---|---|
+| `xg_gap` | v2's rating: 5v5 xG share this season, shrunk toward last season's share regressed halfway to .500 |
+| `gk_gap` | the starting goalie's GSAx per unblocked shot (this season and earlier ones, shrunk with 1,500 shots) x 30 |
+| `st_gap` | special teams: net xG per game on the power play and penalty kill, shrunk with 20 games |
+| `lu_gap` | lineup vs usual: dressed skaters' value minus the team's last-10 regulars (injuries, scratches, call-ups) |
+| `b2b_gap` | played the day before |
+
+Walk-forward log loss, each game predicted by a model fit only on earlier dates:
+
+| | 2026-27 | All seasons | 2024-25 |
+|---|---|---|---|
+| v3 | 0.6513 | 0.6599 | 0.6603 |
+| v2 | 0.6574 | 0.6653 | 0.6707 |
+
+Pooled paired gain -0.0053 (95% interval -0.0084 to -0.0020), better in five of six seasons; 2025-26 is worse by
++0.0041 (interval -0.0025 to +0.0106). No single input cleared the per-season gate on its own, which is why the review
+left the choice to Eric; he chose the five-input model on December 11. Calibration is within 4 points in every decile.
+Starters are the NHL's confirmed starters when the card passes them (`STARTERS` in `tonight.py`, `--starters` in the
+preview); otherwise the team's most frequent starter over its last 10 games, which costs 0.0004 in the review's
+projected-only check. Lineups are projected as the team's last lineup until the game is played.
+
+Fit on games before 2026-12-10 (6,733 games), coefficients per natural unit: xG gap 6.85, goalie 0.47, special teams
+0.90, lineup 0.31, back-to-back -0.31, intercept 0.115 (52.9% for the home side at even inputs). On the Dec 10 slate
+v3 moved the home side's chance by -7.3 to +4.8 points from v2 (Vegas at Ottawa 57.7% to 50.4%).
+
+Data: `nhl/game/data/games_*.csv`, `lineups_*.csv.gz` and `scratches_*.csv.gz` refresh every morning at 4:30 AM ET
+(`.github/workflows/nhl-daily-data.yml`, `python3 nhl/game/fetch_games.py`); play-by-play for finished games arrives
+with the live recaps. If tonight's games are missing from `games_*.csv` the card falls back to v2 and says so in the log.
+
+The sections below document version 2, which v3 builds on.
 
 ## Summary
 The tonight card's "Modeled winner" and win chance come from a logistic regression on one number per team: its share

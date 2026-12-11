@@ -1,0 +1,41 @@
+# Every morning: this season's NHL schedule, lineups, goalie starts and scratches (nhl/game/fetch_games.py), committed
+# to main so the pregame win model v3 (nhl/game/pregame_v3.py) sees last night's starters and lineups and tonight's
+# games before the NHL desk builds the tonight card. Play-by-play for finished games arrives with nhl-live.yml.
+# Posts nothing. Data: NHL public API.
+name: NHL daily data
+
+on:
+  schedule:
+    - cron: "30 9 * * *"    # 4:30 AM ET (EST): every game from last night is final
+  workflow_dispatch:
+    inputs:
+      edge:
+        description: "Also refresh the NHL EDGE team summaries"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nhl-daily-data
+  cancel-in-progress: false
+
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Pull
+        run: python3 nhl/game/fetch_games.py ${{ inputs.edge && '--edge' || '' }}
+      - name: Commit data
+        run: |
+          git config user.name "fineprint-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add nhl/game/data/games_*.csv nhl/game/data/lineups_*.csv.gz nhl/game/data/scratches_*.csv.gz nhl/game/data/edge
+          git commit -m "NHL daily data [skip ci]" || exit 0
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"

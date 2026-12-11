@@ -1,22 +1,22 @@
 {
   "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4efmor4t72l",
-  "updated_at": "2026-12-11T03:00:34.691046+00:00",
+  "updated_at": "2026-12-11T22:00:49.518144+00:00",
   "copy_editor": {
     "verdict": "FIX",
     "problems": [
-      "\"The graphic shows how.\" is a filler closer that adds nothing and gives no reason to open the graphic.",
-      "The story is generic. It leaves out the odd detail in the numbers: Vegas had more unblocked shots (36-26) and more offensive-zone time, yet Ottawa scored five.",
-      "\"Better chances\" is vague for a casual fan. Pairing it with the Vegas edge in unblocked attempts makes the hook clear.",
-      "rewrite rejected: jargon a casual fan won't get (unblocked): 'Vegas had more unblocked shots, 36 to 26, and more time in t'",
+      "Story ends with a filler closer, \"The graphic shows how,\" which says nothing.",
+      "\"Ottawa's were the better chances\" is vague and the story gives no number or hook. The graphic shows Ottawa's shots came mostly from the slot (70% of its xG), and Vegas had 36 unblocked attempts to Ottawa's 26.",
+      "Both teams' 17 shots are the setup, but the real hook is Ottawa scoring 5 on 17 shots while Vegas outattempted it, which the story only hints at.",
+      "rewrite rejected: jargon a casual fan won't get (unblocked): 'Shots on goal were tied at 17. Vegas had 36 unblocked attemp'",
       "rewrite rejected: jargon: unblocked",
-      "Original story ends with a filler line, 'The graphic shows how.', which adds nothing and reads like a staged closer.",
-      "Original story is vague: 'better chances' is never backed by anything a fan can see, and the hook is not specific.",
-      "The earlier rewrite used 'unblocked', which the code flags as jargon, so the new line must avoid that term.",
-      "The earlier rewrite claimed Ottawa scored 'because its chances were better', which edges toward saying who deserved it and is a causal claim; keep it to what happened.",
-      "The empty-net goal is checkable (Pinto EN, 2-5 at 3rd 17:32), but five goals from 17 shots is the cleaner, plain hook."
+      "\"Ottawa's were the better chances\" is vague and leans on model language. Name the specific, checkable hook instead.",
+      "\"The graphic shows how\" is a filler closer that tells the reader nothing.",
+      "Mixing \"Vegas spent more time in the offensive zone\" with \"better chances\" needs a second read. Make the contrast direct.",
+      "The earlier rewrite used \"unblocked attempts\", which is jargon. Use only shots on goal, zone time and goals."
     ],
     "before": "Game of the Night: Senators 5, Golden Knights 2\n\nBoth teams had 17 shots on goal. Ottawa's were the better chances, and Vegas spent more time in the offensive zone. The graphic shows how.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #VegasBorn #GoSensGo",
-    "after": "Game of the Night: Senators 5, Golden Knights 2\n\nBoth teams had 17 shots on goal, but Ottawa scored five. Vegas had the puck in the offensive zone more, 53% to 47%. Ottawa's shots came from closer in.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #VegasBorn #GoSensGo",
+    "after": "Game of the Night: Senators 5, Golden Knights 2\n\nShots on goal were tied at 17, and Vegas had the puck in the offensive zone 53% of the time. Ottawa still scored five. Our model gives Ottawa a 61% chance to win.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #VegasBorn #GoSensGo",
     "model": "claude-sonnet-5-5"
-  }
+  },
+  "x": "https://x.com/i/status/2131509533348426184"
 }

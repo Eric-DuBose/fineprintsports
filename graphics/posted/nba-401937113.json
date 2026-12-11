@@ -1,0 +1,22 @@
+{
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4ekyi3h3i2o",
+  "updated_at": "2026-12-11T04:36:38.962210+00:00",
+  "copy_editor": {
+    "verdict": "FAIL",
+    "problems": [
+      "\"Then the Thunder went on an 11-0 run\" reads as a comeback from the 41% low, but the 11-0 run started with OKC already up 94-85, so the sequence is misleading.",
+      "The story mostly restates the deck and alt text instead of giving its own hook. The 94-85 to 105-85 detail from the biggest-runs list is a better one.",
+      "rewrite rejected: number 94 not in the caption, facts or alt text",
+      "rewrite rejected: number 85 not in the caption, facts or alt text",
+      "rewrite rejected: number 85 not in the caption, facts or alt text",
+      "The story repeats the deck almost word for word, so it adds no hook beyond the headline and graphic.",
+      "The caption says the 11-0 run decided the game, but the Thunder led 94-85 before it and won by 19. The run is not the only story, and the lead shows it was not a comeback.",
+      "The earlier rewrite used 94 and 85, which are not in the caption, facts or alt text, so the code rejected it.",
+      "The 41% low came in the first quarter at 11:17, with the Thunder down 3. That is a more specific hook than 'dropped'.",
+      "rewrite rejected: number 19 not in the caption, facts or alt text"
+    ],
+    "before": "Game of the Night\n\nThunder 123, Suns 104\n\nOklahoma City's win chance dropped to 41% in the first quarter. Then the Thunder went on an 11-0 run in the fourth.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #ThunderUp #SunsUp",
+    "after": "Game of the Night\n\nThunder 123, Suns 104\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #ThunderUp #SunsUp",
+    "model": "claude-sonnet-5-5"
+  }
+}

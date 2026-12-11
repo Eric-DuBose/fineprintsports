@@ -1,0 +1,46 @@
+{
+ "nba-standings": {
+  "text": "NBA standings through Dec 10\n\nThe Spurs (20-5) lead the West and the 76ers (18-7) lead the East. The Rockets (19-5) have won seven straight.\n\n#FinePrintSports #NBA #MadeForThis #PorVida #AllFire",
+  "alt": "The Fine Print NBA standings through Dec 10: both conferences with record, win percentage, games back, points for and against, differential, last 10, streak, wins above or below what the margin predicts, and projected wins. Play-in seeds 7 to 10 are shaded gold, teams outside are gray. Philadelphia lead the East at 18-7; San Antonio lead the West at 20-5.",
+  "png": "standings/nba_standings_2026-12-11.png",
+  "headline": "NBA standings through Dec 10",
+  "facts": {
+   "east_leader": [
+    "76ers",
+    "18-7"
+   ],
+   "west_leader": [
+    "Spurs",
+    "20-5"
+   ],
+   "hottest": [
+    "Rockets",
+    "19-5",
+    "W7",
+    "8-2"
+   ]
+  },
+  "plain": "The 76ers (18-7) lead the East and the Spurs (20-5) lead the West. The Rockets (19-5) have won 7 straight, the best run in the league right now."
+ },
+ "nba-tonight": {
+  "text": "NBA Cup final tonight: Spurs vs Celtics, Friday Dec 11\n\nThe Spurs have the best record in the West at 20-5. The Celtics have won 4 straight and are 16-8 heading into the 8:00 ET tip.\n\n#FinePrintSports #NBA #PorVida #DifferentHere",
+  "alt": "The Fine Print NBA schedule for Friday, Dec 11: 1 game with tip times (ET), records and seeds. Each featured game lists both teams' season numbers, their rank among the 30 teams, and a last-10 trend arrow, with a one-line modeled winner and projected score. Game of the Night: San Antonio at Boston.",
+  "png": "tonight/nba_tonight_2026-12-11.png",
+  "headline": "NBA Cup final tonight: Spurs vs Celtics, Friday Dec 11",
+  "facts": {
+   "games": 1,
+   "game_of_the_night": [
+    "Spurs",
+    "20-5",
+    "Celtics",
+    "16-8",
+    "8:00 ET"
+   ],
+   "why": [
+    "The Spurs have the best record in the West.",
+    "The Celtics have won 4 straight."
+   ]
+  },
+  "plain": "Game of the Night: the Spurs (20-5) at the Celtics (16-8), 8:00 ET. The Spurs have the best record in the West."
+ }
+}

@@ -1,0 +1,12 @@
+{
+  "x": "https://x.com/i/status/2131222207363998051",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4efk4eml42m",
+  "updated_at": "2026-12-11T02:59:08.170715+00:00",
+  "copy_editor": {
+    "verdict": "PASS",
+    "problems": [],
+    "before": "Wizards 106, Pacers 105\n\nWashington had a 13% chance with 3:43 left in the fourth. Trae Young finished with 26 points and 12 assists.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #ForTheDistrict #YesCers",
+    "after": "Wizards 106, Pacers 105\n\nWashington had a 13% chance with 3:43 left in the fourth. Trae Young finished with 26 points and 12 assists.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #ForTheDistrict #YesCers",
+    "model": "claude-sonnet-5-5"
+  }
+}

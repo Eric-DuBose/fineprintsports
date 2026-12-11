@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2131227938318364950",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4egsszoid2e",
+  "updated_at": "2026-12-11T03:21:54.233062+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "\"never trailed\" can't be checked: the win-chance low is 62% at Q1 12:00 (tied), but no fact or graphic element confirms Miami led the entire game, and the graphic shows Cleveland ahead of Miami in win chance on one swing (Harden's three, 76% to 72%).",
+      "\"16 straight points in the first half\" is accurate (16-0 run, Q1 1:49 to Q2 10:39) but is vague; naming the halftime lead gives a casual fan the point of the run.",
+      "The story opens by repeating the pregame 62%, which is already in the graphic and adds no hook; the 69-42 halftime lead is a stronger, checkable detail."
+    ],
+    "before": "Heat 139, Cavaliers 89\n\nMiami had a 62% chance before tipoff. Then it scored 16 straight points in the first half and never trailed.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #HeatNation #LetEmKnow",
+    "after": "Heat 139, Cavaliers 89\n\nMiami's 16-0 run stretched across the first and second quarters, and the Heat led 69-42 at the half. Cleveland had 25 turnovers.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #HeatNation #LetEmKnow",
+    "model": "claude-sonnet-5-5"
+  }
+}

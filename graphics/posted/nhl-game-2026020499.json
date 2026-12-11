@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2131229365740413145",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4eh4x6l472e",
+  "updated_at": "2026-12-11T03:27:33.947138+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Story runs three sentences; the rule is one or two.",
+      "\"Open the graphic for the even-strength numbers\" is a filler closer that adds no fact. It also leaves the hook vague.",
+      "The stats are true, but the story never says why Edmonton won despite Buffalo's zone time. Jarry's 25 saves on 26 shots is in the facts and the graphic and fills that gap."
+    ],
+    "before": "Oilers 3, Sabres 1\n\nBuffalo had 58% of the offensive zone time. Two of Edmonton's goals came on the power play. Open the graphic for the even-strength numbers.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #LetsGoOilers #Sabrehood",
+    "after": "Oilers 3, Sabres 1\n\nTwo of Edmonton's three goals came on the power play. Buffalo had 58% of the offensive zone time, but Tristan Jarry stopped 25 of 26 shots.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #LetsGoOilers #Sabrehood",
+    "model": "claude-sonnet-5-5"
+  }
+}

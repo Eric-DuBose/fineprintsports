@@ -1,0 +1,26 @@
+{
+ "day": "Thu Dec 10",
+ "through_day": 9,
+ "when": "Tonight · 7:00 PM ET · Sunrise · ESPN",
+ "headline": "Florida leads Pittsburgh by 13 points and has lost 4 straight to it.",
+ "storyline": "The Fine Print model picks Pittsburgh, barely. It gets more of the 5-on-5 chances, 51.7% to Florida's 48.7%. Florida's best way in is a power play at 23.9% against a Pittsburgh kill at 69.6% over its last 10.",
+ "stakes": "A Florida point keeps the Panthers 2nd in the Atlantic. A Pittsburgh regulation win drops Florida to 3rd if Tampa Bay beats Boston.",
+ "headline_card": "Pittsburgh has won 4 straight against Florida",
+ "storyline_card": "Pittsburgh has won the last 4 meetings. It sits 7th in the Metropolitan, 13 points behind a Florida team that is 2nd in the Atlantic.",
+ "card2_title": "Pittsburgh's kill has leaked lately",
+ "card2_line": "Pittsburgh has killed 69.6% of penalties over its last 10 games, 22nd on the season. Florida's power play scores on 23.9%, 12th.",
+ "card3_title": "Pittsburgh gets more of the 5-on-5 chances",
+ "card3_line": "Pittsburgh gets 51.7% of 5-on-5 chances, 12th in the league. Florida gets 48.7%, and 45.5% over its last 10 games.",
+ "card4_title": "Markstrom has been the hotter goalie",
+ "card4_line": "Over his last 10 starts, Markstrom has saved 4.9 more goals than an average goalie would on the same shots. Murashov is 4.0 below average.",
+ "card5_title": "Pittsburgh won the first meeting 4-0",
+ "card5_line": "Pittsburgh shut out Florida 4-0 on Oct 22. It swept all three games last season, 5-3, 9-4 and 5-2.",
+ "order": [
+  "hook",
+  "play",
+  "special",
+  "goalies",
+  "h2h"
+ ],
+ "ig_caption": "Florida leads Pittsburgh by 13 points. Pittsburgh has won the last 4 meetings, including 4-0 in October. They meet tonight at 7 in Sunrise. My model has Pittsburgh at 52% with a 3-2 final, close to a coin flip. Swipe for why: the chance battle, Pittsburgh's leaky kill, the goalies and the streak."
+}

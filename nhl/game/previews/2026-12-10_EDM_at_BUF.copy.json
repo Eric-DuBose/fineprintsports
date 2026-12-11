@@ -1,0 +1,26 @@
+{
+ "day": "Thu Dec 10",
+ "through_day": 9,
+ "when": "Tonight · 7:00 PM ET · Buffalo · ESPN+",
+ "headline": "Buffalo has scored 41 goals in 10 games. Edmonton has won 5 straight.",
+ "storyline": "The Fine Print model picks Buffalo. Edmonton has scored 22.9 more goals than its chances usually produce and ranks 23rd in 5-on-5 chances. Its best way in is a power play that ranks 2nd this season.",
+ "stakes": "Edmonton stays 1st in the Pacific either way. It leads Buffalo by 17 points.",
+ "headline_card": "Buffalo has 41 goals in its last 10 games",
+ "storyline_card": "Buffalo has scored 41 goals in its last 10 games. Edmonton has allowed 32 in its last 10 and leads Buffalo by 17 points.",
+ "card2_title": "Edmonton's power play has cooled off",
+ "card2_line": "Edmonton scores on 30.2% of its power plays, 2nd in the league, and 16.1% over its last 10 games. Buffalo has killed 83.3% in that stretch.",
+ "card3_title": "Edmonton's goals have outrun its chances",
+ "card3_line": "Edmonton gets 47.8% of 5-on-5 chances, 23rd in the league. It has scored 22.9 more goals than its chances usually produce this season.",
+ "card4_title": "Levi has a small edge in goal",
+ "card4_line": "Over his last 10 starts, Levi has saved 1.5 more goals than an average goalie would on the same shots. Ellis is 0.7 above average.",
+ "card5_title": "Edmonton won the first meeting in a shootout",
+ "card5_line": "Edmonton beat Buffalo 3-2 in a shootout on Dec 1. Buffalo won both games last season, 5-1 at home and 4-3 in overtime.",
+ "order": [
+  "hook",
+  "play",
+  "special",
+  "goalies",
+  "h2h"
+ ],
+ "ig_caption": "Edmonton has won 5 straight and leads Buffalo by 17 points. Buffalo has scored 41 goals in its last 10 games. They meet tonight at 7 in Buffalo. My model has Buffalo at 55% with a 3-2 final. Swipe for why: Edmonton's goals and chances, its cooling power play, the goalies and a shootout on Dec 1."
+}

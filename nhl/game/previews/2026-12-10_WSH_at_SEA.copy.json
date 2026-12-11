@@ -1,0 +1,26 @@
+{
+ "day": "Thu Dec 10",
+ "through_day": 9,
+ "when": "Tonight · 9:30 PM ET · Seattle · ESPN",
+ "headline": "Washington has scored 42 goals in 10 games. Seattle allows 3.55.",
+ "storyline": "The Fine Print model picks Washington. Its power play has scored on 39.3% over its last 10, against a Seattle kill that ranks 31st. Seattle's best way in is finishing: it has scored 13.2 more goals than its chances usually produce.",
+ "stakes": "A Washington win moves the Capitals past the Rangers into 4th in the Metropolitan. A Seattle point holds 3rd in the Pacific for now.",
+ "headline_card": "Washington's offense visits a leaky Seattle",
+ "storyline_card": "Washington has scored 42 goals in its last 10 games. Seattle allows 3.55 a game, 27th in the league. Seattle leads Washington by one point.",
+ "card2_title": "Washington's power play meets a weak kill",
+ "card2_line": "Washington has scored on 39.3% of its power plays over its last 10 games. Seattle's kill ranks 31st this season at 67.5%.",
+ "card3_title": "Seattle scores more than its chances suggest",
+ "card3_line": "Seattle gets 44.2% of 5-on-5 chances, 30th in the league, and has scored 13.2 more goals than those chances usually produce. Washington gets 55.1%, 6th.",
+ "card4_title": "Neither goalie has been sharp lately",
+ "card4_line": "Over his last 10 starts, Thompson has allowed 4.2 more goals than an average goalie would on the same shots. Kokko has allowed 1.3 more in 3 games.",
+ "card5_title": "Seattle has won the last 2 meetings",
+ "card5_line": "Seattle won 5-3 in Washington on Oct 11. Last season they split, a 4-1 Washington win and a 5-1 Seattle win.",
+ "order": [
+  "hook",
+  "special",
+  "play",
+  "goalies",
+  "h2h"
+ ],
+ "ig_caption": "Washington has scored 42 goals in its last 10 games. Seattle allows 3.55 a game, 27th in the league. They meet tonight at 9:30 in Seattle. My model has Washington at 68% with a 5-2 final. Swipe for why: Washington's power play, a Seattle team that finishes its chances, two cold goalies and an October win for Seattle."
+}

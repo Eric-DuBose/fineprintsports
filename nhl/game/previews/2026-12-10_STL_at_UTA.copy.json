@@ -1,0 +1,26 @@
+{
+ "day": "Thu Dec 10",
+ "through_day": 9,
+ "when": "Tonight · 9:00 PM ET · Salt Lake City · ESPN+",
+ "headline": "St. Louis has scored 41 goals in 10 games. Utah has allowed 37.",
+ "storyline": "The Fine Print model still picks Utah. It gets 56.2% of 5-on-5 chances, 2nd in the league. St. Louis's best way in is Hofer, who has saved more goals than any goalie this season.",
+ "stakes": "A St. Louis point holds the first wild card. Nashville takes it with a point if Utah wins. The Blues lead Utah by two points.",
+ "headline_card": "St. Louis has scored 41 goals in 10 games",
+ "storyline_card": "St. Louis has scored 41 goals in its last 10 games and gone 7-2-1. Utah has allowed 37 in its last 10. The Blues lead by two points.",
+ "card2_title": "Utah's power play has gone quiet",
+ "card2_line": "Utah's power play ranks 4th this season at 28.9% and has scored on 8.3% over its last 10 games. St. Louis has killed 68% in that stretch.",
+ "card3_title": "Utah's chances haven't turned into goals",
+ "card3_line": "Utah gets 56.2% of 5-on-5 chances, 2nd in the league, and 46.3% of the goals. It has scored 8.9 fewer goals than its chances usually produce.",
+ "card4_title": "Hofer leads all goalies this season",
+ "card4_line": "Over his last 10 starts, Hofer has saved 9.3 more goals than an average goalie would on the same shots. Vejmelka is 3.9 below average.",
+ "card5_title": "St. Louis won the first meeting 1-0",
+ "card5_line": "St. Louis won 1-0 in a shootout in Utah. The teams split four games last season, and the Blues have won the last 2.",
+ "order": [
+  "hook",
+  "play",
+  "goalies",
+  "special",
+  "h2h"
+ ],
+ "ig_caption": "St. Louis has scored 41 goals in its last 10 games and won 3 straight. Utah has allowed 37 in its last 10. They meet tonight at 9 in Salt Lake City. My model has Utah at 67% with a 4-1 final. Swipe for why: Utah's chances, the league's top goalie, a quiet power play and a 1-0 shootout."
+}

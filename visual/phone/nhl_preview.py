@@ -40,6 +40,8 @@ class P:
         self.w = self.h if ph >= .5 else self.a
         self.wp = 100 * max(ph, 1 - ph)
         sh, sa = map(int, self.S["most_common"].split("-"))
+        if (sh > sa) != (self.w == self.h):   # most common score has the other winner: use the modeled winner's top score
+            sh, sa = map(int, self.S["winner_top"].split("-"))
         self.final = (sh, sa)
 
     def nm(self, t):
@@ -55,13 +57,28 @@ class P:
         return f'{self.col(hi[0], f"{self.nm(hi[0])} {hi[1]}")}, {self.col(lo[0], f"{self.nm(lo[0])} {lo[1]}")}'
 
     def h2h(self):
-        last = [g for g in self.F["h2h"] if g["season"] == max(x["season"] for x in self.F["h2h"])]
+        """(this season's meetings, last season's, streak length, streak team). Seasons from facts["season"]."""
+        cur = self.F.get("season") or max(x["season"] for x in self.F["h2h"])
+        this = [g for g in self.F["h2h"] if g["season"] == cur]
+        last = [g for g in self.F["h2h"] if g["season"] == cur - 10001]
         streak, t0 = 0, None
         for g in reversed(self.F["h2h"]):
             if t0 is None: t0 = g["winner"]
             if g["winner"] != t0: break
             streak += 1
-        return last, streak, t0
+        return this, last, streak, t0
+
+    def h2h_lead(self):
+        this, last, streak, team = self.h2h()
+        first = "<b>First meeting this season.</b> " if not this else ""
+        if streak >= 2:
+            return f"{first}{esc(self.T[team]['name'])} has won the last {streak}."
+        return first.strip()
+
+    def score_line(self, g):
+        T = self.T
+        return (f'{esc(T[g["away"]]["name"])} {g["ag"]} at {esc(T[g["home"]]["name"])} {g["hg"]}'
+                + (f' ({g["decision"]})' if g["decision"] != "REG" else ""))
 
     def metric_cell(self, t, k, size):
         m = self.T[t]["metrics"][k]
@@ -151,12 +168,14 @@ def full(p):
     for t in (a, h):
         g = p.G[t]
         gk += (f'<div><span class="nm" style="color:{p.ink[t]}">{esc(g["name"])}</span><br>'
-               f'Goals saved above expected: <b>{g["gsax"]:+.1f}</b> ({ordinal(g["rank"])} of {g["of"]})<br>'
+               f'Goals saved above expected: <b>{g["gsax"]:+.1f}</b> ({ordinal(g["rank"]) + " of " + str(g["of"]) if g["rank"] else "unranked, under 8 games"})<br>'
                f'Last 10 starts: <b style="color:{UP if g["last10_gsax"] > 0 else DN}">{g["last10_gsax"]:+.1f}</b> · '
                f'save % {f'{g["sv"]:.3f}'.lstrip('0')} · {g["gp"]} games</div>')
-    last, streak, st_team = p.h2h()
-    ls = "<br>".join(f'{esc(T[g["away"]]["name"])} {g["ag"]} at {esc(T[g["home"]]["name"])} {g["hg"]}'
-                     + (f' ({g["decision"]})' if g["decision"] != "REG" else "") for g in last)
+    this, last, _, _ = p.h2h()
+    last = last[:max(0, 4 - len(this))] if len(this) < 3 else []   # at most 4 score lines: the box must fit the page
+    ls = ""
+    if this: ls += "<b>This season</b><br>" + "<br>".join(p.score_line(g) for g in this) + "<br>"
+    if last: ls += "<b>Last season</b><br>" + "<br>".join(p.score_line(g) for g in last)
     body = f"""
 <h1>{C["headline"]}</h1>
 <div class="k">{esc(C["when"])}</div>
@@ -175,7 +194,7 @@ def full(p):
 <div class="two">
   <div class="gl"><div class="k" style="margin-bottom:8px">In net (likely starters)</div>{gk}</div>
   <div class="hh"><div class="k" style="margin-bottom:8px">Head to head</div>
-    <b>First meeting this season.</b> {esc(T[st_team]["name"])} has won the last {streak}.<br><b>Last season</b><br>{ls}</div>
+    {p.h2h_lead()}<br>{ls}</div>
 </div>"""
     src = f"Rank of 32 teams · ▲▼ last 10 vs. season · Expected goals: Fine Print model · Data: NHL through Dec {C['through_day']}"
     return shell("hockey", body, eyebrow=f"NHL game preview · {esc(C['day'])}", source=src, size=FULL, css=CSS_FULL)
@@ -212,17 +231,20 @@ def cards(p):
     for t in (a, h):
         g = p.G[t]
         gk += (f'<div class="gk"><div class="nm" style="color:{p.ink[t]}">{esc(g["name"])}</div>'
-               f'<div class="row">Saved <b>{g["gsax"]:+.1f}</b> goals vs. expected · {ordinal(g["rank"])} of {g["of"]}</div>'
+               f'<div class="row">Saved <b>{g["gsax"]:+.1f}</b> goals vs. expected · {ordinal(g["rank"]) + " of " + str(g["of"]) if g["rank"] else str(g["gp"]) + " games"}</div>'
                f'<div class="row">Last 10 starts: <b style="color:{UP if g["last10_gsax"] > 0 else DN}">{g["last10_gsax"]:+.1f}</b> · save % {f'{g["sv"]:.3f}'.lstrip('0')}</div></div>')
     c4 = shell("hockey", f'<h1 style="font-size:32px">{C["card4_title"]}</h1>{gk}<div class="line roomy">{C["card4_line"]}</div>',
                eyebrow=eb, source="Likely starters, not confirmed · goalies with 8+ games", css=CSS_CARD)
-    last, streak, st_team = p.h2h()
-    sc = "".join(f'<div class="sc"><span>{esc(T[g["away"]]["name"])} {g["ag"]} at {esc(T[g["home"]]["name"])} {g["hg"]}'
-                 + (f' ({g["decision"]})' if g["decision"] != "REG" else "") + '</span><span></span></div>' for g in last)
-    c5 = shell("hockey", f'<h1 style="font-size:32px">{C["card5_title"]}</h1><div class="k">Last season</div>{sc}'
-                         f'<div class="line roomy">{C["card5_line"]}</div>',
+    this, last, _, _ = p.h2h()
+    sc = ""
+    for lbl, gs in (("This season", this), ("Last season", last[:max(0, 5 - len(this))])):
+        if gs:
+            sc += f'<div class="k" style="margin-top:8px">{lbl}</div>' + "".join(f'<div class="sc"><span>{p.score_line(g)}</span><span></span></div>' for g in gs)
+    c5 = shell("hockey", f'<h1 style="font-size:32px">{C["card5_title"]}</h1>{sc}<div class="line roomy">{C["card5_line"]}</div>',
                eyebrow=eb, source="Data: NHL", css=CSS_CARD)
-    return [c1, c5, c2, c3, c4]   # hook, head to head, special teams, play driving, goalies
+    named = {"hook": c1, "special": c2, "play": c3, "goalies": c4, "h2h": c5}
+    return [named[k] for k in C.get("order", ["hook", "h2h", "special", "play", "goalies"])]
+
 
 
 def main(argv=None):

@@ -1,0 +1,26 @@
+{
+ "day": "Thu Dec 10",
+ "through_day": 9,
+ "when": "Tonight · 7:00 PM ET · Long Island · ESPN+",
+ "headline": "Calgary scores 2.56 goals a game. The Islanders allow 2.77.",
+ "storyline": "The Fine Print model picks the Islanders. Sorokin has saved more goals than all but one goalie this season. Calgary's best way in is an Islanders power play that has scored on 10.5% over its last 10.",
+ "stakes": "The Islanders stay 3rd in the Metropolitan either way. They lead Calgary by six points.",
+ "headline_card": "Calgary's offense meets a stingy defense",
+ "storyline_card": "Calgary scores 2.56 goals a game, 28th in the league. The Islanders allow 2.77, 6th fewest. The Islanders lead Calgary by six points.",
+ "card2_title": "The Islanders' power play has gone cold",
+ "card2_line": "The Islanders have scored on 10.5% of their power plays over their last 10 games. Calgary has killed 74.2% of penalties in that stretch.",
+ "card3_title": "The Islanders have a small 5-on-5 edge",
+ "card3_line": "The Islanders get 48.1% of 5-on-5 chances, 21st in the league. Calgary gets 46.5%, 26th.",
+ "card4_title": "Sorokin has been the hotter goalie by far",
+ "card4_line": "Over his last 10 starts, Sorokin has saved 9.3 more goals than an average goalie would on the same shots. Wolf is 0.4 below average.",
+ "card5_title": "Calgary has won 7 of the last 10 meetings",
+ "card5_line": "Tonight is the first meeting this season. They split last season, a 4-2 Calgary win and a 3-2 Islanders win.",
+ "order": [
+  "hook",
+  "goalies",
+  "special",
+  "play",
+  "h2h"
+ ],
+ "ig_caption": "Calgary scores 2.56 goals a game, 28th in the league. The Islanders allow 2.77, 6th fewest. They meet tonight at 7 on Long Island for the first time this season. My model has the Islanders at 57% with a 3-2 final. Swipe for why: Sorokin's hot run, a cold Islanders power play, a close chance battle and Calgary's recent edge in this series."
+}

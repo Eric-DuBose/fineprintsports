@@ -158,12 +158,26 @@ def p_home_analytic(lh, la, infl):
     return win + tie * (p_ot * lh / (lh + la) + (1 - p_ot) * 0.5)
 
 
+_CTX = {}
+
+
+def context():
+    """Slate-wide inputs, computed once per process (a slate builds every game from the same data)."""
+    if not _CTX:
+        ev = pregame._season_events()
+        sh = xg.features(ev)
+        sh["xg"] = xg.predict(pickle.load(open(xg.DATA / "xg_model.pkl", "rb")), sh)
+        st, _ = pregame.team_stats()
+        T = pregame.table()
+        R = pregame.ratings(T); lr, ntrain = pregame.fit(T)
+        _CTX.update(ev=ev, sh=sh, st=st, TG=team_games(ev, sh), T=T, R=R, lr=lr, ntrain=ntrain,
+                    en=en_table(ev), tie=reg_tie_share(ev), ot=ot_check(ev))
+    return _CTX
+
+
 def build(away, home, date, standings):
-    ev = pregame._season_events()
-    sh = xg.features(ev)
-    sh["xg"] = xg.predict(pickle.load(open(xg.DATA / "xg_model.pkl", "rb")), sh)
-    st, lg = pregame.team_stats()
-    TG = team_games(ev, sh)
+    X = context()
+    ev, sh, st, TG = X["ev"], X["sh"], X["st"], X["TG"]
     S = pd.read_csv(ROOT / standings).set_index("team")
 
     # ---- team metrics: (season, last 10), league rank of the season value
@@ -246,7 +260,7 @@ def build(away, home, date, standings):
                           status="likely starter (not confirmed)")
 
     # ---- pregame model v2 win chance
-    R = pregame.ratings(T); lr, ntrain = pregame.fit(T)
+    R, lr, ntrain = X["R"], X["lr"], X["ntrain"]
     p_home = pregame.win_prob(lr, R, REV[home], REV[away])
 
     # ---- score sim
@@ -258,7 +272,7 @@ def build(away, home, date, standings):
     scale = (TG.gf.sum() - 0) / TG.xf.sum()
     base_h = shr(home, "xf_reg") * shr(away, "xa_reg") / lgx
     base_a = shr(away, "xf_reg") * shr(home, "xa_reg") / lgx
-    en, en_n = en_table(ev)
+    en, en_n = X["en"]
     # convert to regulation non-empty-net goals: league regulation non-EN goals per team-game / league xG_reg per team-game
     e = ev[(ev.season == pregame.SEASON) & (ev.type == "goal") & (ev.period <= 3)]
     sit = pd.to_numeric(e.situation, errors="coerce").fillna(1551).astype(int).astype(str).str.zfill(4)
@@ -267,7 +281,7 @@ def build(away, home, date, standings):
     conv = reg_goals_pg / lgx
     bh, ba = base_h * conv, base_a * conv
     # tie inflation: league-average teams reproduce the data's share of games tied after regulation
-    tie_data = reg_tie_share(ev)
+    tie_data = X["tie"]
     lo, hi = 1.0, 2.0
     for _ in range(50):
         infl = (lo + hi) / 2
@@ -301,11 +315,11 @@ def build(away, home, date, standings):
                    one_goal=round(float((np.abs(hg - ag) == 1).mean()), 4),
                    home_by2plus=round(float(((hg - ag) >= 2).mean()), 4), away_by2plus=round(float(((ag - hg) >= 2).mean()), 4),
                    en_by_margin=en, en_n=en_n, ot_rate=OT_RATE,
-                   data_ot_decided_in_ot=round(ot_check(ev), 3),
+                   data_ot_decided_in_ot=round(X["ot"], 3),
                    sim_ot_decided_in_ot=round(float((dec == "OT").sum() / max((dec != "REG").sum(), 1)), 3),
                    league_reg_goals_pg=round(float(reg_goals_pg), 3), league_xg_reg_pg=round(float(lgx), 3),
                    train_games=ntrain, shrink_gp=SHRINK_GP)
-    return dict(date=date, away=away, home=home, teams=teams, goalies=goalies, h2h=h2h, sim=sim_out,
+    return dict(date=date, season=int(pregame.SEASON), away=away, home=home, teams=teams, goalies=goalies, h2h=h2h, sim=sim_out,
                 through=int(TG.gid.max()))
 
 

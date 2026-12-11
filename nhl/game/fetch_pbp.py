@@ -104,6 +104,10 @@ def main():
                           ("landing", f"{API}/gamecenter/{gid}/landing")):
             (OUT / "target" / f"{gid}_{kind}.json").write_text(json.dumps(get(url)))
         print("target", gid, latest[1]["gameDate"])
+    # game dates, lineups, goalie starts, scratches and EDGE team summaries (fetch_games.py)
+    sys.path.insert(0, str(pathlib.Path(__file__).parent))
+    import fetch_games
+    fetch_games.main(get, TEAMS, SEASONS, SKIP_EXISTING)
 
 
 if __name__ == "__main__":

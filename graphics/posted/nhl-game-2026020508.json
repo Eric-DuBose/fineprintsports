@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2131262363718254924",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4eohgu7u22b",
+  "updated_at": "2026-12-11T05:38:42.167262+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "The story repeats the shot count already in the graphic callouts and the FP line (28-26), which the rules say not to restate.",
+      "\"The graphic shows by how much\" is a vague teaser with no hook, and \"chances were better\" doesn't say anything specific.",
+      "The story never names the one thing worth opening the graphic for. Vancouver's best win chance was 22% with 13:54 left in the first, and Nashville was up 4-0 after the first period, which is checkable from the graphic."
+    ],
+    "before": "Predators 5, Canucks 1\n\nVancouver had more shots on goal, 28-26. Nashville's chances were better, and the graphic shows by how much.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Smashville #Canucks",
+    "after": "Predators 5, Canucks 1\n\nNashville led 4-0 after the first period. Vancouver's best win chance all night was 22%, early in the first, and Stamkos had three assists.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Smashville #Canucks",
+    "model": "claude-sonnet-5-5"
+  }
+}

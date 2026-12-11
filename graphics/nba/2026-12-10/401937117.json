@@ -1,0 +1,89 @@
+{
+ "text": "Rockets 127, Clippers 113\n\nOur model gave Houston a 26% chance before the opening tip. Kevin Durant finished with 33 points and 8 assists.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #AllFire #ClipperNation",
+ "alt": "The Fine Print NBA recap: Rockets 127, Clippers 113. Win-chance chart with the biggest swings, how rare the game was this season, every shot in order by quarter, deserved-to-win from shot quality, and each team's rotation. Our model gave Houston a 26% chance before tip. Trailing 116-98 with under five minutes left, Houston outscored the Clippers 15-11 to win.",
+ "gotn": false,
+ "facts": {
+  "game": "401937117",
+  "date": "2026-12-10",
+  "score": {
+   "LAC": 113,
+   "HOU": 127
+  },
+  "pregame_home": 0.26389251245039225,
+  "pregame_margin_home": -7.3,
+  "pregame_injuries": {
+   "LAC": [],
+   "HOU": []
+  },
+  "low": [
+   0.7361074875496078,
+   "Q1 12:00",
+   0
+  ],
+  "four_factors": {
+   "efg": 11.98306596985653,
+   "tovr": -0.869577205749427,
+   "orbr": -0.38273511145380285,
+   "ftr": -0.416330570686184
+  },
+  "fine_print_margin": {
+   "team": "HOU",
+   "points": 4.7
+  },
+  "luck3": {
+   "LAC": -2.132651875943779,
+   "HOU": 9.334185155070276
+  },
+  "luckft": {
+   "LAC": -0.17272146947943057,
+   "HOU": -1.804316956740447
+  },
+  "win": "HOU",
+  "lose": "LAC",
+  "nick": {
+   "LAC": "Clippers",
+   "HOU": "Rockets"
+  },
+  "gotn": false,
+  "records": {
+   "LAC": "5-18",
+   "HOU": "19-5"
+  },
+  "line_scores": {
+   "LAC": "28|27|27|31",
+   "HOU": "40|30|23|34"
+  },
+  "biggest_runs": [
+   "13-0 HOU Q1 10:43 to Q1 8:53",
+   "11-0 LAC Q1 7:32 to Q1 6:03",
+   "7-0 HOU Q1 5:11 to Q1 3:51"
+  ],
+  "cold_spells": {
+   "LAC": [
+    5,
+    "Q1 10:32",
+    "Q1 9:01"
+   ],
+   "HOU": [
+    6,
+    "Q2 4:22",
+    "Q2 2:32"
+   ]
+  },
+  "expected_points": {
+   "LAC": 116.6,
+   "HOU": 121.3
+  },
+  "rarity_top_pct": {
+   "p_low": 93.6,
+   "p_late": 68.2,
+   "p_big": 95.6,
+   "p_swing": 86.9
+  },
+  "deck": "Our model gave Houston a 26% chance before tip. Trailing 116-98 with under five minutes left, Houston outscored the Clippers 15-11 to win.",
+  "kicker": "Durant's 33 points and late threes sealed it"
+ },
+ "headline": "Rockets 127, Clippers 113",
+ "png": "NBA Recap HOU at LAC.png",
+ "status": "auto"
+}

@@ -22,6 +22,7 @@ import numpy as np, pandas as pd
 ROOT = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 import models as M  # noqa: E402
+import cup  # noqa: E402
 
 SIGMA, B2B = M.SIGMA, M.B2B   # the shared rating's win-chance scale and back-to-back points (models.py)
 SHRINK_PACE, SHRINK_EFF = 0.5, 0.3
@@ -174,10 +175,10 @@ def injury_cost(team, inj, vals):
 
 
 # ---------- the prediction ----------
-def predict(home, away, asof, rating=None, prof=None, b2b=(), inj=(), vals=None):
+def predict(home, away, asof, rating=None, prof=None, b2b=(), inj=(), vals=None, neutral=False):
     """Card prediction. b2b: ESPN codes on the second night of a back-to-back; inj: injury report; vals: player_values(asof)."""
     prof = prof if prof is not None else profile(asof)
-    _, m = M.pregame_wp(home, away, rating or ratings(asof), b2b_home=home in b2b, b2b_away=away in b2b)
+    _, m = M.pregame_wp(home, away, rating or ratings(asof), b2b_home=home in b2b, b2b_away=away in b2b, neutral=neutral)
     if inj and vals is None:
         vals = player_values(asof)
     ci_h, rows_h = injury_cost(home, inj, vals) if inj else (0, [])
@@ -208,7 +209,8 @@ def pregame(home, away, date, fetch=False):
     if date not in _PROF:
         _PROF[date] = profile(date)
     return predict(home, away, date, prof=_PROF[date], b2b=[t for t in (home, away) if M.back_to_back(t, date)],
-                   inj=inj, vals=player_values(date) if inj else None)
+                   inj=inj, vals=player_values(date) if inj else None,
+                   neutral=cup.neutral(date, home, away))
 
 
 _PROF = {}

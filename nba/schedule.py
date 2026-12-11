@@ -13,6 +13,9 @@ import argparse, csv, datetime as dt, json, pathlib, sys, time, urllib.request
 from zoneinfo import ZoneInfo
 
 ROOT = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT))
+from cup import is_cup_final  # noqa: E402
+
 OUT = ROOT / "data" / "schedule.csv"
 ET = ZoneInfo("America/New_York")
 URL = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates={ymd}&limit=50"
@@ -29,11 +32,6 @@ def get(url, tries=4):
             if i == tries - 1:
                 raise
             time.sleep(2 * (i + 1))
-
-
-def is_cup_final(ev):
-    notes = " ".join(n.get("headline", "") for c in ev.get("competitions", []) for n in c.get("notes", []))
-    return "cup" in notes.lower() and ("final" in notes.lower() and "semi" not in notes.lower() and "quarter" not in notes.lower())
 
 
 def main():

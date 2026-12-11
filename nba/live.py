@@ -15,6 +15,8 @@ import datetime as dt, gzip, json, pathlib, re, subprocess, sys, time, urllib.re
 from zoneinfo import ZoneInfo
 
 ROOT = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT))
+from cup import is_cup_final, neutral  # noqa: E402
 REPO = ROOT.parent
 GFX = REPO / "graphics/nba"
 RAW = ROOT / "raw/espn"
@@ -47,7 +49,7 @@ def finals():
             continue
         for ev in json.loads(b).get("events", []):
             st = ev["competitions"][0]["status"]["type"]
-            if ev.get("season", {}).get("type") != 2 or not st.get("completed"):
+            if not st.get("completed") or (ev.get("season", {}).get("type") != 2 and not is_cup_final(ev)):
                 continue
             start = dt.datetime.fromisoformat(ev["date"].replace("Z", "+00:00")).astimezone(ET)
             out.append((ev["id"], str(start.date()), start))
@@ -116,8 +118,9 @@ def caption(gid):
     if len(hook) > 170:
         hook = hook[:167].rsplit(" ", 1)[0] + "…"
     feat = gotn(day) == {g.home, g.away}
+    cupf = neutral(day, g.home, g.away)
     tags = f"#FinePrintSports #NBA {tag(WT, W)} {tag(LT, L)}"
-    text = "\n\n".join(x for x in ["Game of the Night" if feat else "", line1, hook, "The Fine Print ⬇️", tags] if x)
+    text = "\n\n".join(x for x in ["NBA Cup final" if cupf else "Game of the Night" if feat else "", line1, hook, "The Fine Print ⬇️", tags] if x)
     alt = (f"The Fine Print NBA recap: {line1}. Win-chance chart with the biggest swings, how rare the game was this season, "
            f"every shot in order by quarter, deserved-to-win from shot quality, and each team's rotation. " + st.get("deck", ""))
     sys.path.insert(0, str(ROOT.parent / "social"))

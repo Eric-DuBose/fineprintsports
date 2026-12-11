@@ -1,0 +1,122 @@
+{
+ "text": "Knicks 114, Hornets 103\n\nNew York had an 11% chance with 7:57 left in the fourth quarter. Then Josh Hart and Landry Shamet hit three 25-foot jumpers.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #NewYorkForever #HiveMentality",
+ "alt": "The Fine Print NBA recap: Knicks 114, Hornets 103. Win-chance chart with the biggest swings, how rare the game was this season, every shot in order by quarter, deserved-to-win from shot quality, and each team's rotation. Down 10 with 7:57 left in the fourth, New York had an 11% chance. Josh Hart and Landry Shamet hit three 25-footers, and Karl-Anthony Towns finished with 33 points and 10 rebounds.",
+ "gotn": false,
+ "facts": {
+  "game": "401937107",
+  "date": "2026-12-10",
+  "score": {
+   "CHA": 103,
+   "NY": 114
+  },
+  "pregame_home": 0.39548622914920084,
+  "pregame_margin_home": -3.0,
+  "pregame_injuries": {
+   "CHA": [],
+   "NY": [
+    [
+     "OG Anunoby",
+     "Day-To-Day",
+     0.8
+    ]
+   ]
+  },
+  "low": [
+   0.10974203704599117,
+   "Q4 7:57",
+   10
+  ],
+  "swings": [
+   [
+    "Q4 9:23",
+    "Karl-Anthony Towns makes free throw flagrant 1 of 2",
+    -0.114
+   ],
+   [
+    "Q4 4:39",
+    "Mikal Bridges defensive rebound",
+    -0.074
+   ],
+   [
+    "Q4 4:22",
+    "Josh Hart makes 25-foot three point jumper (Mikal Bridges assists)",
+    -0.135
+   ],
+   [
+    "Q4 4:05",
+    "Naz Reid lost ball turnover (Josh Hart steals)",
+    -0.077
+   ],
+   [
+    "Q4 2:50",
+    "Grayson Allen bad pass\nturnover (Landry Shamet steals)",
+    -0.073
+   ]
+  ],
+  "four_factors": {
+   "efg": -0.18976380232347195,
+   "tovr": 10.329422038324077,
+   "orbr": -1.572961849200445,
+   "ftr": -0.46178628262762367
+  },
+  "fine_print_margin": {
+   "team": "CHA",
+   "points": 0.5
+  },
+  "luck3": {
+   "CHA": 3.337566793154183,
+   "NY": 1.9292186168976961
+  },
+  "luckft": {
+   "CHA": -2.0937166119572836,
+   "NY": 2.359145882719627
+  },
+  "win": "NY",
+  "lose": "CHA",
+  "nick": {
+   "CHA": "Hornets",
+   "NY": "Knicks"
+  },
+  "gotn": false,
+  "records": {
+   "CHA": "5-17",
+   "NY": "13-11"
+  },
+  "line_scores": {
+   "CHA": "34|28|24|17",
+   "NY": "29|22|27|36"
+  },
+  "biggest_runs": [
+   "11-0 CHA Q1 7:10 to Q1 3:48",
+   "11-0 NY Q4 6:28 to Q4 4:02",
+   "8-0 CHA Q2 9:32 to Q2 6:49"
+  ],
+  "cold_spells": {
+   "CHA": [
+    5,
+    "Q2 5:30",
+    "Q2 1:48"
+   ],
+   "NY": [
+    7,
+    "Q2 9:54",
+    "Q2 7:10"
+   ]
+  },
+  "expected_points": {
+   "CHA": 102.8,
+   "NY": 102.3
+  },
+  "rarity_top_pct": {
+   "p_low": 14.0,
+   "p_late": 28.0,
+   "p_big": 25.1,
+   "p_swing": 30.6
+  },
+  "deck": "Down 10 with 7:57 left in the fourth, New York had an 11% chance. Josh Hart and Landry Shamet hit three 25-footers, and Karl-Anthony Towns finished with 33 points and 10 rebounds.",
+  "kicker": "Three 25-foot jumpers in the fourth quarter"
+ },
+ "headline": "Knicks 114, Hornets 103",
+ "png": "NBA Recap NY at CHA.png",
+ "status": "auto"
+}

@@ -1,0 +1,15 @@
+{
+  "x": "https://x.com/i/status/2131247604466086122",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4el6kowdb2r",
+  "updated_at": "2026-12-11T04:40:03.159959+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "The closer \"Open it for the numbers\" is filler that adds nothing for a fan.",
+      "\"Better chances\" is vague. The checkable numbers are the 40-24 shot count and Wolf's 38 saves on 40 shots, so the story should use those."
+    ],
+    "before": "Flames 3, Islanders 2\n\nDustin Wolf stopped 38 of 40 shots for Calgary. New York had more shots and better chances. Open it for the numbers.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Flames #Isles",
+    "after": "Flames 3, Islanders 2\n\nDustin Wolf stopped 38 of 40 shots as New York outshot Calgary 40-24. The Islanders cut it to 3-2 with a minute left but could not tie it.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Flames #Isles",
+    "model": "claude-sonnet-5-5"
+  }
+}

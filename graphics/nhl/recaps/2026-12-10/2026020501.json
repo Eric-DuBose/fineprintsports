@@ -1,0 +1,114 @@
+{
+ "text": "Game of the Night: Senators 5, Golden Knights 2\n\nBoth teams had 17 shots on goal. Ottawa's were the better chances, and Vegas spent more time in the offensive zone. The graphic shows how.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #VegasBorn #GoSensGo",
+ "text_bsky": "Game of the Night: Senators 5, Golden Knights 2\n\nBoth teams had 17 shots on goal. Ottawa's were the better chances, and Vegas spent more time in the offensive zone. The graphic shows how.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #VegasBorn #GoSensGo",
+ "alt": "Recap graphic for Ottawa's win over Vegas. Shots on goal were tied 17-17. Expected goals (xG) were 4.02 for Ottawa and 1.88 for Vegas. Vegas had 36 unblocked shot attempts to Ottawa's 26, and spent 53% of time in the offensive zone to Ottawa's 47%. Vegas goalie C. Hart stopped 12 of 16 shots, 1.6 goals worse than expected. Deserve to Win meter: Ottawa 61.0%, Vegas 39.0%.",
+ "game_id": "2026020501",
+ "png": "2026020501.png",
+ "facts": {
+  "game_id": 2026020501,
+  "final": "Golden Knights 2, Senators 5",
+  "winner": "Ottawa",
+  "loser": "Vegas",
+  "home": "Ottawa",
+  "away": "Vegas",
+  "game_of_the_night": true,
+  "records_after": {
+   "Vegas": "19-8-6, 44 pts",
+   "Ottawa": "22-9-3, 47 pts"
+  },
+  "shots_on_goal": {
+   "Vegas": 17,
+   "Ottawa": 17
+  },
+  "unblocked_shots": {
+   "Vegas": 36,
+   "Ottawa": 26
+  },
+  "xg_all": {
+   "Vegas": 1.88,
+   "Ottawa": 4.02
+  },
+  "xg_5v5": {
+   "Vegas": 1.55,
+   "Ottawa": 1.75
+  },
+  "deserve_to_win_pct": {
+   "Vegas": 39.0,
+   "Ottawa": 61.0
+  },
+  "pregame_win_chance_pct": {
+   "Vegas": 43,
+   "Ottawa": 57
+  },
+  "loser_peak_win_chance": {
+   "pct": 64,
+   "when": "15:00 left in the second"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   38,
+   56,
+   37,
+   56,
+   74,
+   96,
+   100
+  ],
+  "offensive_zone_time_pct": {
+   "Vegas": 53,
+   "Ottawa": 47
+  },
+  "faceoffs_won": {
+   "Vegas": 26,
+   "Ottawa": 24
+  },
+  "faceoff_impact_win_chance_points_to_away": 1.8,
+  "power_plays_goals": {
+   "Vegas": "4 (0)",
+   "Ottawa": "2 (0)"
+  },
+  "goalies": {
+   "OTT": [
+    {
+     "name": "L. Ullmark",
+     "saves": 15,
+     "shots": 17,
+     "gsax": -0.12,
+     "pctile_vs_nhl_starts": 44
+    }
+   ],
+   "VGK": [
+    {
+     "name": "C. Hart",
+     "saves": 12,
+     "shots": 16,
+     "gsax": -1.61,
+     "pctile_vs_nhl_starts": 14
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Shane Pinto",
+    "team": "OTT",
+    "game_score": 2.14,
+    "line": "1 goal, 1 assist, 0.97 individual xG, 1 shot"
+   },
+   {
+    "name": "Michael Amadio",
+    "team": "OTT",
+    "game_score": 1.72,
+    "line": "1 goal, 1 assist, 0.76 individual xG, 1 shot"
+   },
+   {
+    "name": "Drake Batherson",
+    "team": "OTT",
+    "game_score": 1.15,
+    "line": "1 assist, 0.30 individual xG, 2 shots"
+   }
+  ]
+ },
+ "headline": "Game of the Night: Senators 5, Golden Knights 2",
+ "gotn": true,
+ "status": "auto",
+ "copy": "claude"
+}

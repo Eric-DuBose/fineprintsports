@@ -1,0 +1,25 @@
+{
+ "fine_print": "Minnesota won the expected goals (xG) battle 3.97 to 2.78 and took 65 unblocked shot attempts to Columbus's 31. Columbus turned its 2.78 xG into seven goals, while F. Gustavsson stopped 6 of 10 shots, 2.7 goals below expected.",
+ "vt": "Replaying every shot at league-average goaltending, Minnesota wins 76.5% of the time. Columbus's finishing turned 2.78 expected goals into seven.",
+ "post": "Minnesota had 36 shots on goal to Columbus's 22. Its second goalie let in 2.7 more goals than expected. Open the graphic for the rest.",
+ "alt": "Recap graphic for Columbus 7, Minnesota 4. Shows Minnesota with 36 shots on goal to Columbus's 22, and 3.97 expected goals for Minnesota to 2.78 for Columbus. Deserve to Win gives Minnesota 76.5%. Minnesota's peak win chance was 39% with 11:30 left in the first. F. Gustavsson saved 6 of 10 shots, 2.7 goals worse than expected.",
+ "calls": [
+  [
+   "65-31",
+   "Unblocked shot attempts, Minnesota over Columbus"
+  ],
+  [
+   "3.97",
+   "Expected goals for Minnesota, to Columbus's 2.78"
+  ],
+  [
+   "-2.71",
+   "Goals saved above expected, F. Gustavsson (6 of 10)"
+  ],
+  [
+   "39%",
+   "Minnesota's peak win chance, 11:30 left in the 1st"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

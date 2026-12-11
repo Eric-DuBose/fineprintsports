@@ -1,0 +1,114 @@
+{
+ "text": "Ducks 4, Canadiens 3 (OT)\n\nMontréal's win chance hit 90% with 5:54 left. Cutter Gauthier tied it, then Beckett Sennecke won it in overtime. The graphic tracks every swing.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #FlyTogether",
+ "text_bsky": "Ducks 4, Canadiens 3 (OT)\n\nMontréal's win chance hit 90% with 5:54 left. Cutter Gauthier tied it, then Beckett Sennecke won it in overtime. The graphic tracks every swing.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #FlyTogether",
+ "alt": "Recap graphic for Anaheim's 4-3 overtime win over Montréal. Montréal's win chance peaks at 90% with 5:54 left, then drops to 57% after Cutter Gauthier ties it. Expected goals: Anaheim 2.96, Montréal 1.78. Deserve to Win: Anaheim 71.3%. Faceoffs won: Montréal 39, Anaheim 17.",
+ "game_id": "2026020500",
+ "png": "2026020500.png",
+ "facts": {
+  "game_id": 2026020500,
+  "final": "Ducks 4, Canadiens 3 (OT)",
+  "winner": "Anaheim",
+  "loser": "Montréal",
+  "home": "Montréal",
+  "away": "Anaheim",
+  "game_of_the_night": false,
+  "records_after": {
+   "Anaheim": "15-16-2, 32 pts",
+   "Montréal": "15-12-6, 36 pts"
+  },
+  "shots_on_goal": {
+   "Anaheim": 24,
+   "Montréal": 23
+  },
+  "unblocked_shots": {
+   "Anaheim": 32,
+   "Montréal": 33
+  },
+  "xg_all": {
+   "Anaheim": 2.96,
+   "Montréal": 1.78
+  },
+  "xg_5v5": {
+   "Anaheim": 2.33,
+   "Montréal": 1.59
+  },
+  "deserve_to_win_pct": {
+   "Anaheim": 71.3,
+   "Montréal": 28.7
+  },
+  "pregame_win_chance_pct": {
+   "Anaheim": 38,
+   "Montréal": 62
+  },
+  "loser_peak_win_chance": {
+   "pct": 90,
+   "when": "5:54 left"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   45,
+   61,
+   78,
+   58,
+   89,
+   57,
+   0
+  ],
+  "offensive_zone_time_pct": {
+   "Anaheim": 57,
+   "Montréal": 43
+  },
+  "faceoffs_won": {
+   "Anaheim": 17,
+   "Montréal": 39
+  },
+  "faceoff_impact_win_chance_points_to_away": 4.5,
+  "power_plays_goals": {
+   "Anaheim": "2 (0)",
+   "Montréal": "3 (2)"
+  },
+  "goalies": {
+   "MTL": [
+    {
+     "name": "J. Fowler",
+     "saves": 20,
+     "shots": 24,
+     "gsax": -1.04,
+     "pctile_vs_nhl_starts": 23
+    }
+   ],
+   "ANA": [
+    {
+     "name": "V. Husso",
+     "saves": 20,
+     "shots": 23,
+     "gsax": -1.22,
+     "pctile_vs_nhl_starts": 19
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Beckett Sennecke",
+    "team": "ANA",
+    "game_score": 3.0,
+    "line": "2 goals, 1 assist, 0.53 individual xG, 4 shots"
+   },
+   {
+    "name": "Jackson LaCombe",
+    "team": "ANA",
+    "game_score": 1.7,
+    "line": "2 assists, 0.13 individual xG, 2 shots"
+   },
+   {
+    "name": "Juraj Slafkovský",
+    "team": "MTL",
+    "game_score": 1.2,
+    "line": "1 goal, 1 assist, 0.27 individual xG, 2 shots"
+   }
+  ]
+ },
+ "headline": "Ducks 4, Canadiens 3 (OT)",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude"
+}

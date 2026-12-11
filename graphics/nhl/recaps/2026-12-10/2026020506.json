@@ -1,0 +1,114 @@
+{
+ "text": "Jets 5, Blackhawks 2\n\nChicago had the better even-strength chances in this one. Our model gave the Hawks a 62% win chance with 11:54 left in the second.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Blackhawks #GoJetsGo",
+ "text_bsky": "Jets 5, Blackhawks 2\n\nChicago had the better even-strength chances in this one. Our model gave the Hawks a 62% win chance with 11:54 left in the second.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Blackhawks #GoJetsGo",
+ "alt": "Recap graphic for Winnipeg 5, Chicago 2. Four callouts: Deserve to Win at 60.5% for Chicago and 39.5% for Winnipeg; expected goals at 5-on-5 of 2.73 for Chicago and 2.30 for Winnipeg; Commesso at -1.6 goals saved above expected on 28 of 32 saves; and Chicago's 62% peak win chance with 11:54 left in the second.",
+ "game_id": "2026020506",
+ "png": "2026020506.png",
+ "facts": {
+  "game_id": 2026020506,
+  "final": "Blackhawks 2, Jets 5",
+  "winner": "Winnipeg",
+  "loser": "Chicago",
+  "home": "Winnipeg",
+  "away": "Chicago",
+  "game_of_the_night": false,
+  "records_after": {
+   "Chicago": "12-19-2, 26 pts",
+   "Winnipeg": "16-13-5, 37 pts"
+  },
+  "shots_on_goal": {
+   "Chicago": 28,
+   "Winnipeg": 33
+  },
+  "unblocked_shots": {
+   "Chicago": 48,
+   "Winnipeg": 44
+  },
+  "xg_all": {
+   "Chicago": 3.06,
+   "Winnipeg": 3.93
+  },
+  "xg_5v5": {
+   "Chicago": 2.73,
+   "Winnipeg": 2.3
+  },
+  "deserve_to_win_pct": {
+   "Chicago": 60.5,
+   "Winnipeg": 39.5
+  },
+  "pregame_win_chance_pct": {
+   "Chicago": 38,
+   "Winnipeg": 62
+  },
+  "loser_peak_win_chance": {
+   "pct": 62,
+   "when": "11:54 left in the second"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   44,
+   59,
+   78,
+   58,
+   86,
+   99,
+   100
+  ],
+  "offensive_zone_time_pct": {
+   "Chicago": 44,
+   "Winnipeg": 56
+  },
+  "faceoffs_won": {
+   "Chicago": 22,
+   "Winnipeg": 32
+  },
+  "faceoff_impact_win_chance_points_to_away": -4.6,
+  "power_plays_goals": {
+   "Chicago": "2 (0)",
+   "Winnipeg": "1 (0)"
+  },
+  "goalies": {
+   "WPG": [
+    {
+     "name": "N. Daws",
+     "saves": 26,
+     "shots": 28,
+     "gsax": 1.06,
+     "pctile_vs_nhl_starts": 75
+    }
+   ],
+   "CHI": [
+    {
+     "name": "D. Commesso",
+     "saves": 28,
+     "shots": 32,
+     "gsax": -1.57,
+     "pctile_vs_nhl_starts": 15
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Kyle Connor",
+    "team": "WPG",
+    "game_score": 2.65,
+    "line": "2 goals, 1 assist, 1.31 individual xG, 6 shots"
+   },
+   {
+    "name": "Josh Morrissey",
+    "team": "WPG",
+    "game_score": 1.62,
+    "line": "2 assists, 0.05 individual xG, 1 shot"
+   },
+   {
+    "name": "Viggo Björck",
+    "team": "WPG",
+    "game_score": 1.31,
+    "line": "1 assist, 0.26 individual xG, 2 shots"
+   }
+  ]
+ },
+ "headline": "Jets 5, Blackhawks 2",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude"
+}

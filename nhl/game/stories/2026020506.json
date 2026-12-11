@@ -1,0 +1,25 @@
+{
+ "fine_print": "At 5-on-5, Chicago had 2.73 expected goals to Winnipeg's 2.30 and more unblocked shots, 48 to 44. Winnipeg turned 3.93 expected goals into five, and Commesso saved 28 of 32, 1.6 goals below expected.",
+ "vt": "Replaying every shot at league-average goaltending, Chicago wins 60.5% of the time. Winnipeg scored five on 3.93 expected goals, and Commesso let in 1.6 more than expected.",
+ "post": "Chicago had the better even-strength chances in this one. Our model gave the Hawks a 62% win chance with 11:54 left in the second.",
+ "alt": "Recap graphic for Winnipeg 5, Chicago 2. Four callouts: Deserve to Win at 60.5% for Chicago and 39.5% for Winnipeg; expected goals at 5-on-5 of 2.73 for Chicago and 2.30 for Winnipeg; Commesso at -1.6 goals saved above expected on 28 of 32 saves; and Chicago's 62% peak win chance with 11:54 left in the second.",
+ "calls": [
+  [
+   "60.5%",
+   "Chicago's Deserve to Win share, Winnipeg at 39.5%"
+  ],
+  [
+   "2.73",
+   "Chicago expected goals at 5-on-5, Winnipeg 2.30"
+  ],
+  [
+   "-1.6",
+   "Goals saved above expected for Commesso, 28 of 32"
+  ],
+  [
+   "62%",
+   "Chicago's peak win chance, with 11:54 left in the second"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

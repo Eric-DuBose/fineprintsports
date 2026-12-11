@@ -1,0 +1,144 @@
+{
+ "text": "Flames 3, Islanders 2\n\nDustin Wolf stopped 38 of 40 shots for Calgary. New York had more shots and better chances. Open it for the numbers.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Flames #Isles",
+ "text_bsky": "Flames 3, Islanders 2\n\nDustin Wolf stopped 38 of 40 shots for Calgary. New York had more shots and better chances. Open it for the numbers.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Flames #Isles",
+ "alt": "Recap graphic for Calgary 3, New York 2. Shows Deserve to Win at 81.1% for New York and 18.9% for Calgary. New York had 40 shots on goal to Calgary's 24, and 4.20 expected goals to 2.12. Dustin Wolf saved 38 of 40 shots, 2.2 goals above expected.",
+ "game_id": "2026020504",
+ "png": "2026020504.png",
+ "facts": {
+  "game_id": 2026020504,
+  "final": "Flames 3, Islanders 2",
+  "winner": "Calgary",
+  "loser": "New York",
+  "home": "New York",
+  "away": "Calgary",
+  "game_of_the_night": false,
+  "records_after": {
+   "Calgary": "14-17-2, 30 pts",
+   "New York": "14-11-6, 34 pts"
+  },
+  "goals": [
+   {
+    "time": "1st 16:56",
+    "team": "CGY",
+    "scorer": "Morgan Frost",
+    "tag": ""
+   },
+   {
+    "time": "2nd 10:02",
+    "team": "CGY",
+    "scorer": "Martin Pospisil",
+    "tag": "(SH)"
+   },
+   {
+    "time": "3rd 10:35",
+    "team": "NYI",
+    "scorer": "Bo Horvat",
+    "tag": "(SH)"
+   },
+   {
+    "time": "3rd 16:00",
+    "team": "CGY",
+    "scorer": "Joel Farabee",
+    "tag": ""
+   },
+   {
+    "time": "3rd 19:00",
+    "team": "NYI",
+    "scorer": "Victor Eklund",
+    "tag": ""
+   }
+  ],
+  "shots_on_goal": {
+   "Calgary": 24,
+   "New York": 40
+  },
+  "unblocked_shots": {
+   "Calgary": 36,
+   "New York": 63
+  },
+  "xg_all": {
+   "Calgary": 2.12,
+   "New York": 4.2
+  },
+  "xg_5v5": {
+   "Calgary": 1.14,
+   "New York": 2.5
+  },
+  "deserve_to_win_pct": {
+   "Calgary": 18.9,
+   "New York": 81.1
+  },
+  "pregame_win_chance_pct": {
+   "Calgary": 43,
+   "New York": 57
+  },
+  "loser_peak_win_chance": {
+   "pct": 38,
+   "when": "3:00 left in the first"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   38,
+   19,
+   19,
+   1,
+   3
+  ],
+  "offensive_zone_time_pct": {
+   "Calgary": 35,
+   "New York": 65
+  },
+  "faceoffs_won": {
+   "Calgary": 33,
+   "New York": 28
+  },
+  "faceoff_impact_win_chance_points_to_away": -0.2,
+  "power_plays_goals": {
+   "Calgary": "3 (0)",
+   "New York": "3 (0)"
+  },
+  "goalies": {
+   "NYI": [
+    {
+     "name": "I. Sorokin",
+     "saves": 21,
+     "shots": 24,
+     "gsax": -0.88,
+     "pctile_vs_nhl_starts": 26
+    }
+   ],
+   "CGY": [
+    {
+     "name": "D. Wolf",
+     "saves": 38,
+     "shots": 40,
+     "gsax": 2.2,
+     "pctile_vs_nhl_starts": 94
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Dustin Wolf",
+    "team": "CGY",
+    "game_score": 2.3,
+    "line": "38 saves on 40 shots, +2.2 goals saved above expected"
+   },
+   {
+    "name": "Bo Horvat",
+    "team": "NYI",
+    "game_score": 1.9,
+    "line": "1 goal, 1 assist, 0.65 individual xG, 8 shots"
+   },
+   {
+    "name": "Matt Coronato",
+    "team": "CGY",
+    "game_score": 1.26,
+    "line": "1 assist, 0.37 individual xG, 2 shots"
+   }
+  ]
+ },
+ "headline": "Flames 3, Islanders 2",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude"
+}

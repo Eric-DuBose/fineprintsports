@@ -1,0 +1,25 @@
+{
+ "fine_print": "Shots were tied 17-17, but Ottawa's expected goals (xG, a measure of shot quality) was 4.02 to Vegas's 1.88. Vegas had more unblocked attempts, 36 to 26, and spent more time in the offensive zone, 53% to 47%.",
+ "vt": "Replaying every shot at league-average goaltending, Ottawa wins 61.0% of the time. Its finishing did the rest: five goals on 4.02 expected.",
+ "post": "Both teams had 17 shots on goal. Ottawa's were the better chances, and Vegas spent more time in the offensive zone. The graphic shows how.",
+ "alt": "Recap graphic for Ottawa's win over Vegas. Shots on goal were tied 17-17. Expected goals (xG) were 4.02 for Ottawa and 1.88 for Vegas. Vegas had 36 unblocked shot attempts to Ottawa's 26, and spent 53% of time in the offensive zone to Ottawa's 47%. Vegas goalie C. Hart stopped 12 of 16 shots, 1.6 goals worse than expected. Deserve to Win meter: Ottawa 61.0%, Vegas 39.0%.",
+ "calls": [
+  [
+   "4.02",
+   "Expected goals for Ottawa, to Vegas's 1.88"
+  ],
+  [
+   "36-26",
+   "Unblocked shot attempts, Vegas ahead of Ottawa"
+  ],
+  [
+   "53%",
+   "Offensive zone time for Vegas, to Ottawa's 47%"
+  ],
+  [
+   "-1.6",
+   "Goals saved above expected by C. Hart (12 of 16)"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

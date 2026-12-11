@@ -1,0 +1,22 @@
+{
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4efmor4t72l",
+  "updated_at": "2026-12-11T03:00:34.691046+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "\"The graphic shows how.\" is a filler closer that adds nothing and gives no reason to open the graphic.",
+      "The story is generic. It leaves out the odd detail in the numbers: Vegas had more unblocked shots (36-26) and more offensive-zone time, yet Ottawa scored five.",
+      "\"Better chances\" is vague for a casual fan. Pairing it with the Vegas edge in unblocked attempts makes the hook clear.",
+      "rewrite rejected: jargon a casual fan won't get (unblocked): 'Vegas had more unblocked shots, 36 to 26, and more time in t'",
+      "rewrite rejected: jargon: unblocked",
+      "Original story ends with a filler line, 'The graphic shows how.', which adds nothing and reads like a staged closer.",
+      "Original story is vague: 'better chances' is never backed by anything a fan can see, and the hook is not specific.",
+      "The earlier rewrite used 'unblocked', which the code flags as jargon, so the new line must avoid that term.",
+      "The earlier rewrite claimed Ottawa scored 'because its chances were better', which edges toward saying who deserved it and is a causal claim; keep it to what happened.",
+      "The empty-net goal is checkable (Pinto EN, 2-5 at 3rd 17:32), but five goals from 17 shots is the cleaner, plain hook."
+    ],
+    "before": "Game of the Night: Senators 5, Golden Knights 2\n\nBoth teams had 17 shots on goal. Ottawa's were the better chances, and Vegas spent more time in the offensive zone. The graphic shows how.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #VegasBorn #GoSensGo",
+    "after": "Game of the Night: Senators 5, Golden Knights 2\n\nBoth teams had 17 shots on goal, but Ottawa scored five. Vegas had the puck in the offensive zone more, 53% to 47%. Ottawa's shots came from closer in.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #VegasBorn #GoSensGo",
+    "model": "claude-sonnet-5-5"
+  }
+}

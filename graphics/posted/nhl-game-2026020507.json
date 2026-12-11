@@ -1,0 +1,23 @@
+{
+  "x": "https://x.com/i/status/2131257756698984822",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4engoqedm2d",
+  "updated_at": "2026-12-11T05:20:23.146229+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "\"by our model\" and \"better 5-on-5 chances\" lean on model output a fan can't read, and the hook is generic.",
+      "\"Open the graphic for the full breakdown\" is filler and a one-line closer.",
+      "The story never mentions the odd detail in the numbers: Utah's third goal was an empty-netter in the last second, so the game was 2-1 until then.",
+      "Vejmelka's 25 of 26 is accurate, but \"Utah's goalie\" is vague. Name him.",
+      "rewrite rejected: jargon a casual fan won't get (unblocked): 'St. Louis outshot Utah 26-24 and led 47-39 in unblocked shot'",
+      "rewrite rejected: jargon: unblocked",
+      "Story says \"by our model\", which leans on model talk a fan can't read, and \"Open the graphic for the full breakdown\" is filler with no hook.",
+      "Hook is generic. The odd, checkable detail is that St. Louis outshot Utah 26-24 and lost, and Cooley sealed it with an empty-net goal at 19:59 of the third.",
+      "Previous rewrite was rejected for \"unblocked\" jargon, so the new story uses only shots on goal.",
+      "Check on facts: 26-24 shots on goal, 25 saves on 26 shots and the 19:59 empty-net goal all match the facts. Head 3-1 matches the graphic."
+    ],
+    "before": "Mammoth 3, Blues 1\n\nSt. Louis had the better 5-on-5 chances by our model. Utah's goalie stopped 25 of 26 shots. Open the graphic for the full breakdown.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #STLBlues #TusksUp",
+    "after": "Mammoth 3, Blues 1\n\nSt. Louis outshot Utah 26-24 but lost. Karel Vejmelka stopped 25 of 26, and Logan Cooley's empty-netter with one second left made it 3-1.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #STLBlues #TusksUp",
+    "model": "claude-sonnet-5-5"
+  }
+}

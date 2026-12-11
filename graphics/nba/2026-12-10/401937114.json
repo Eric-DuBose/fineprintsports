@@ -1,0 +1,89 @@
+{
+ "text": "Warriors 142, Nuggets 117\n\nGolden State had a 43% chance with 7:12 left in the second quarter. Then the Warriors went on a 14-0 run in the fourth.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #DubNation #MileHighBasketball",
+ "alt": "The Fine Print NBA recap: Warriors 142, Nuggets 117. Win-chance chart with the biggest swings, how rare the game was this season, every shot in order by quarter, deserved-to-win from shot quality, and each team's rotation. Golden State outscored Denver 43-31 in the fourth after a 14-0 run from 5:08 to 3:34, turning a 99-86 lead after three into a 142-117 win. Yaxel Lendeborg had 25 points, 9 rebounds and 8 assists.",
+ "gotn": false,
+ "facts": {
+  "game": "401937114",
+  "date": "2026-12-10",
+  "score": {
+   "GS": 142,
+   "DEN": 117
+  },
+  "pregame_home": 0.5438132730530734,
+  "pregame_margin_home": 1.3,
+  "pregame_injuries": {
+   "GS": [],
+   "DEN": []
+  },
+  "low": [
+   0.4275924195377303,
+   "Q2 7:12",
+   -3
+  ],
+  "four_factors": {
+   "efg": 21.1778490680571,
+   "tovr": -3.7410174796951936,
+   "orbr": 9.847333784713562,
+   "ftr": -4.69021655329586
+  },
+  "fine_print_margin": {
+   "team": "DEN",
+   "points": 1.8
+  },
+  "luck3": {
+   "GS": 18.500425927360027,
+   "DEN": -4.261519399055217
+  },
+  "luckft": {
+   "GS": -0.5138260625556619,
+   "DEN": -0.13349944182692397
+  },
+  "win": "GS",
+  "lose": "DEN",
+  "nick": {
+   "GS": "Warriors",
+   "DEN": "Nuggets"
+  },
+  "gotn": false,
+  "records": {
+   "GS": "13-10",
+   "DEN": "12-10"
+  },
+  "line_scores": {
+   "GS": "35|26|38|43",
+   "DEN": "26|29|31|31"
+  },
+  "biggest_runs": [
+   "14-0 GS Q4 5:08 to Q4 3:34",
+   "10-0 DEN Q2 9:58 to Q2 7:27",
+   "9-0 GS Q2 5:37 to Q2 3:28"
+  ],
+  "cold_spells": {
+   "GS": [
+    4,
+    "Q2 9:43",
+    "Q2 7:12"
+   ],
+   "DEN": [
+    4,
+    "Q4 4:40",
+    "Q4 3:43"
+   ]
+  },
+  "expected_points": {
+   "GS": 105.1,
+   "DEN": 106.9
+  },
+  "rarity_top_pct": {
+   "p_low": 63.0,
+   "p_late": 72.0,
+   "p_big": 66.8,
+   "p_swing": 63.6
+  },
+  "deck": "Golden State outscored Denver 43-31 in the fourth after a 14-0 run from 5:08 to 3:34, turning a 99-86 lead after three into a 142-117 win. Yaxel Lendeborg had 25 points, 9 rebounds and 8 assists.",
+  "kicker": "Warriors' 14-0 run in the fourth quarter"
+ },
+ "headline": "Warriors 142, Nuggets 117",
+ "png": "NBA Recap DEN at GS.png",
+ "status": "auto"
+}

@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2131266794828513602",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4epgw43fb25",
+  "updated_at": "2026-12-11T05:56:18.256531+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Story calls Sacramento by city while the head uses Kings, and it restates the deck line almost word for word. A casual fan needs the comeback stated plainly: down 13, then the closing run.",
+      "Story never says Sacramento came back from 13 down, and leaves out the 12-0 run that decided it, which is the hook in the graphic.",
+      "Reads as two unrelated facts. A bare '1% chance' with no context is a model number without the payoff."
+    ],
+    "before": "Kings 109, Timberwolves 106\n\nOur model gave Sacramento a 1% chance with 5:40 left in the fourth. Darius Acuff Jr. finished with 29 points and 7 assists.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #LightTheBeam #TakeRoot",
+    "after": "Kings 109, Timberwolves 106\n\nThe Kings trailed by 13 with 5:40 left and still won. A 12-0 run in the fourth turned it, and Darius Acuff Jr. had 29 points and 7 assists.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #LightTheBeam #TakeRoot",
+    "model": "claude-sonnet-5-5"
+  }
+}

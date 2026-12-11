@@ -1,0 +1,80 @@
+{
+  "date": "2026-12-11",
+  "standings": {
+    "text": "NHL standings through Dec 10\n\nAnaheim won in Montreal and moved into 3rd in the Pacific.\n\nMake regulation wins worth 3 and Washington and the Rangers are in, Montreal and the Islanders out.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #FlyTogether #GoHabsGo #ALLCAPS #NYR #Isles",
+    "alt": "Newspaper-style table of NHL standings through Dec 10, 2026, in four division panels (Atlantic, Metropolitan, Central, Pacific). Each row lists the team's record, regulation wins, points, 3-2-1 points (3 for a regulation win, 2 for an overtime or shootout win, 1 for an overtime or shootout loss) and its rank under 3-2-1. Shaded rows are outside a playoff spot. Division leaders: Ottawa (47 pts), Carolina (49 pts), Minnesota (48 pts), Edmonton (50 pts). A star marks teams whose playoff status would flip under 3-2-1. In under 3-2-1: Washington, NY Rangers. Out under 3-2-1: Montreal, NY Islanders.",
+    "headline": "NHL standings through Dec 10",
+    "plain": "Edmonton leads the NHL with 50 points. Count a regulation win as 3 points and Washington and NY Rangers would hold a playoff spot instead of Montreal and NY Islanders.",
+    "facts": {
+      "last_night": [
+        "Anaheim 4, Montreal 3 (OT)",
+        "Calgary 3, NY Islanders 2",
+        "Winnipeg 5, Chicago 2",
+        "Ottawa 5, Vegas 2",
+        "Edmonton 3, Buffalo 1",
+        "Boston 5, Tampa Bay 1",
+        "Columbus 7, Minnesota 4",
+        "Florida 2, Pittsburgh 0",
+        "Utah 3, St. Louis 1",
+        "Nashville 5, Vancouver 1",
+        "Washington 6, Seattle 3"
+      ],
+      "streaks_3_plus": {
+        "NY Rangers": "lost 3 straight",
+        "Vancouver": "lost 9 straight",
+        "Chicago": "lost 5 straight",
+        "Montreal": "lost 3 straight",
+        "Edmonton": "won 6 straight",
+        "Toronto": "lost 3 straight",
+        "Detroit": "lost 5 straight",
+        "Tampa Bay": "lost 3 straight",
+        "New Jersey": "won 9 straight",
+        "Washington": "won 3 straight",
+        "Ottawa": "won 4 straight",
+        "Philadelphia": "lost 5 straight",
+        "Columbus": "won 5 straight",
+        "NY Islanders": "lost 3 straight"
+      },
+      "daily_log": "# Friday, December 11, 2026\n\n### Last night (2026-12-10)\n- Anaheim 4, Montreal 3 (OT) — **Anaheim**\n- Calgary 3, NY Islanders 2 — **Calgary**\n- Chicago 2, Winnipeg 5 — **Winnipeg**\n- Vegas 2, Ottawa 5 — **Ottawa**\n- Edmonton 3, Buffalo 1 — **Edmonton**\n- Boston 5, Tampa Bay 1 — **Boston**\n- Minnesota 4, Columbus 7 — **Columbus**\n- Pittsburgh 0, Florida 2 — **Florida**\n- St. Louis 1, Utah 3 — **Utah**\n- Nashville 5, Vancouver 1 — **Nashville**\n- Washington 6, Seattle 3 — **Washington**\n\n### Standings snapshot\n- **Atlantic:** Ottawa leads (47 pts, 66 under 3-2-1)\n- **Metropolitan:** Carolina leads (49 pts, 70 under 3-2-1)\n- **Central:** Minnesota leads (48 pts, 67 under 3-2-1)\n- **Pacific:** Edmonton leads (50 pts, 68 under 3-2-1)\n- **★ 3-2-1 flips:** Montreal out under 3-2-1; NY Islanders out under 3-2-1; Washington in under 3-2-1; NY Rangers in under 3-2-1\n- **Biggest 3-2-1 movers:** NY Islanders 3→5, NY Rangers 5→3, San Jose 5→7, Calgary 6→4, Pittsburgh 7→8, Philadelphia 8→7\n\n### Tonight — 4 games · headline: “The Rangers Chase Third”\n\n- **4** — Games tonight, starting at 7:00 PM.\n- **3** — Pacific teams within 2 points of Anaheim, which holds 3rd.\n- **5** — Straight losses for Detroit, home to the Rangers.\n\n**Game of the Night score** (gotn.py; quality/marquee/stakes/cross-conf/closeness/narrative/TV):\n- NY Rangers at Detroit: **30.1** (1/0/10/0/8/6/5)\n- NY Islanders at Carolina: **20.5** (11/0/10/0/0/0/0)\n- Los Angeles at San Jose: **18.5** (3/0/11/0/5/0/0)\n\n| Time ET | Matchup | TV | Win % (away–home) | Tag |\n|---|---|---|---|---|\n| 7:00 | Calgary at Philadelphia | ESPN+ | 34–66 | Cross-Conference |\n| 7:00 | NY Islanders at Carolina | ESPN+ | 17–83 | Metro Rivals |\n| 7:00 | NY Rangers at Detroit | NHLN | 44–56 | **Game of the Night** · Skid |\n| 10:00 | Los Angeles at San Jose | ESPN+ | 63–37 | Rematch |\n\n**Calgary at Philadelphia** · 7:00 ET\n- **Flames win** → up to 4th or 5th in the Pacific\n- **Flyers get a point** → out of last in the Metro\n- **Philadelphia** is winless in 5. Calgary won 4-3 in OT in Calgary on Nov 8\n\n**NY Islanders at Carolina** · 7:00 ET\n- **Islanders get a point** → hold 3rd in the Metro\n- **Hurricanes win in regulation** → the Islanders drop to 4th if the Rangers win\n- **Carolina** is 8-1-1 in its last 10. The Islanders are winless in 3\n\n**NY Rangers at Detroit** · 7:00 ET\n- **Rangers win** → past Washington into 4th, or 3rd if the Islanders lose in regulation\n- **Islanders** (at CAR, 7:00) hold 3rd with any point\n- **Both skidding.** The Rangers have lost 3 straight, Detroit 5\n- ★ 3-2-1: Rangers hold 3rd in the Metro under 3-2-1\n\n**Los Angeles at San Jose** · 10:00 ET\n- **Sharks win** → past Anaheim into 3rd in the Pacific, a playoff position for now\n- **Kings win** → up to 6th if Calgary loses in Philadelphia\n- **Los Angeles** won 6-3 in LA on Wednesday and is 8-2 in its last 10\n"
+    }
+  },
+  "tonight": {
+    "text": "NHL tonight: 4 games, Friday Dec 11\n\nThe Rangers have lost 3 straight and Detroit has lost 5. A Rangers win moves them back past Washington into 4th in the Metro.\n\nTonight's Fine Print ⬇️\n#FinePrintSports #NHL #NYR #LGRW #ALLCAPS",
+    "alt": "Preview card for 4 NHL games on Dec 11, 2026, in start-time order, each with TV, pregame win probability and what each result does to the standings. Calgary at Philadelphia 7:00 ET; NY Islanders at Carolina 7:00 ET; NY Rangers at Detroit 7:00 ET (Game of the Night); Los Angeles at San Jose 10:00 ET.",
+    "early": false,
+    "headline": "NHL tonight: 4 games, Friday Dec 11",
+    "plain": "Game of the Night: NY Rangers at Detroit, 7:00 ET on NHLN.",
+    "facts": {
+      "last_night": [
+        "Anaheim 4, Montreal 3 (OT)",
+        "Calgary 3, NY Islanders 2",
+        "Winnipeg 5, Chicago 2",
+        "Ottawa 5, Vegas 2",
+        "Edmonton 3, Buffalo 1",
+        "Boston 5, Tampa Bay 1",
+        "Columbus 7, Minnesota 4",
+        "Florida 2, Pittsburgh 0",
+        "Utah 3, St. Louis 1",
+        "Nashville 5, Vancouver 1",
+        "Washington 6, Seattle 3"
+      ],
+      "streaks_3_plus": {
+        "NY Rangers": "lost 3 straight",
+        "Vancouver": "lost 9 straight",
+        "Chicago": "lost 5 straight",
+        "Montreal": "lost 3 straight",
+        "Edmonton": "won 6 straight",
+        "Toronto": "lost 3 straight",
+        "Detroit": "lost 5 straight",
+        "Tampa Bay": "lost 3 straight",
+        "New Jersey": "won 9 straight",
+        "Washington": "won 3 straight",
+        "Ottawa": "won 4 straight",
+        "Philadelphia": "lost 5 straight",
+        "Columbus": "won 5 straight",
+        "NY Islanders": "lost 3 straight"
+      },
+      "daily_log": "# Friday, December 11, 2026\n\n### Last night (2026-12-10)\n- Anaheim 4, Montreal 3 (OT) — **Anaheim**\n- Calgary 3, NY Islanders 2 — **Calgary**\n- Chicago 2, Winnipeg 5 — **Winnipeg**\n- Vegas 2, Ottawa 5 — **Ottawa**\n- Edmonton 3, Buffalo 1 — **Edmonton**\n- Boston 5, Tampa Bay 1 — **Boston**\n- Minnesota 4, Columbus 7 — **Columbus**\n- Pittsburgh 0, Florida 2 — **Florida**\n- St. Louis 1, Utah 3 — **Utah**\n- Nashville 5, Vancouver 1 — **Nashville**\n- Washington 6, Seattle 3 — **Washington**\n\n### Standings snapshot\n- **Atlantic:** Ottawa leads (47 pts, 66 under 3-2-1)\n- **Metropolitan:** Carolina leads (49 pts, 70 under 3-2-1)\n- **Central:** Minnesota leads (48 pts, 67 under 3-2-1)\n- **Pacific:** Edmonton leads (50 pts, 68 under 3-2-1)\n- **★ 3-2-1 flips:** Montreal out under 3-2-1; NY Islanders out under 3-2-1; Washington in under 3-2-1; NY Rangers in under 3-2-1\n- **Biggest 3-2-1 movers:** NY Islanders 3→5, NY Rangers 5→3, San Jose 5→7, Calgary 6→4, Pittsburgh 7→8, Philadelphia 8→7\n\n### Tonight — 4 games · headline: “The Rangers Chase Third”\n\n- **4** — Games tonight, starting at 7:00 PM.\n- **3** — Pacific teams within 2 points of Anaheim, which holds 3rd.\n- **5** — Straight losses for Detroit, home to the Rangers.\n\n**Game of the Night score** (gotn.py; quality/marquee/stakes/cross-conf/closeness/narrative/TV):\n- NY Rangers at Detroit: **30.1** (1/0/10/0/8/6/5)\n- NY Islanders at Carolina: **20.5** (11/0/10/0/0/0/0)\n- Los Angeles at San Jose: **18.5** (3/0/11/0/5/0/0)\n\n| Time ET | Matchup | TV | Win % (away–home) | Tag |\n|---|---|---|---|---|\n| 7:00 | Calgary at Philadelphia | ESPN+ | 34–66 | Cross-Conference |\n| 7:00 | NY Islanders at Carolina | ESPN+ | 17–83 | Metro Rivals |\n| 7:00 | NY Rangers at Detroit | NHLN | 44–56 | **Game of the Night** · Skid |\n| 10:00 | Los Angeles at San Jose | ESPN+ | 63–37 | Rematch |\n\n**Calgary at Philadelphia** · 7:00 ET\n- **Flames win** → up to 4th or 5th in the Pacific\n- **Flyers get a point** → out of last in the Metro\n- **Philadelphia** is winless in 5. Calgary won 4-3 in OT in Calgary on Nov 8\n\n**NY Islanders at Carolina** · 7:00 ET\n- **Islanders get a point** → hold 3rd in the Metro\n- **Hurricanes win in regulation** → the Islanders drop to 4th if the Rangers win\n- **Carolina** is 8-1-1 in its last 10. The Islanders are winless in 3\n\n**NY Rangers at Detroit** · 7:00 ET\n- **Rangers win** → past Washington into 4th, or 3rd if the Islanders lose in regulation\n- **Islanders** (at CAR, 7:00) hold 3rd with any point\n- **Both skidding.** The Rangers have lost 3 straight, Detroit 5\n- ★ 3-2-1: Rangers hold 3rd in the Metro under 3-2-1\n\n**Los Angeles at San Jose** · 10:00 ET\n- **Sharks win** → past Anaheim into 3rd in the Pacific, a playoff position for now\n- **Kings win** → up to 6th if Calgary loses in Philadelphia\n- **Los Angeles** won 6-3 in LA on Wednesday and is 8-2 in its last 10\n"
+    }
+  }
+}

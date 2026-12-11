@@ -5,7 +5,8 @@
 
 Every number on the preview comes from facts.json. Prototype: not wired into posting.
 
-Win chance: the house pregame model v2 (pregame.py), unchanged.
+Win chance: the house pregame model v3 (pregame_v3.slate: xG, starting goalies, special teams, lineup, back-to-back;
+confirmed starters from --starters), v2 (pregame.py) only if v3 cannot run.
 Score simulation (new, for review by the Statistician):
   1. Each side's scoring rate is the all-situations xG it creates per game times the xG the opponent allows per game,
      over the league average (an attack x defence product), each team's rates shrunk toward league average with
@@ -21,7 +22,7 @@ Score simulation (new, for review by the Statistician):
 import argparse, json, pathlib, pickle, sys
 import numpy as np, pandas as pd
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
-import xg, pregame
+import xg, pregame, pregame_v3
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 N_SIMS, SEED = 10_000, 20261210
@@ -380,9 +381,15 @@ def build(away, home, date, standings, starters=None):
                           status="confirmed starter" if confirmed else "likely starter (not confirmed)", confirmed=confirmed,
                           pid=gid)
 
-    # ---- pregame model v2 win chance
+    # ---- pregame win chance: v3 (xG, starting goalies, special teams, lineup, back-to-back), v2 if v3 can't run
     R, lr, ntrain = X["R"], X["lr"], X["ntrain"]
-    p_home = pregame.win_prob(lr, R, REV[home], REV[away])
+    try:
+        conf = {t: g["pid"] for t, g in goalies.items() if g["confirmed"]}
+        ph, det = pregame_v3.slate(date, [(away, home)], conf)
+        p_home, ntrain, model_v = ph[f"{away}@{home}"], det["train_games"], "v3"
+    except Exception as e:
+        print(f"WARNING: pregame v3 unavailable for {away}@{home} ({type(e).__name__}: {e}); using v2", file=sys.stderr)
+        p_home, model_v = pregame.win_prob(lr, R, REV[home], REV[away]), "v2"
 
     # ---- score sim
     lgx = TG.xf_reg.mean()
@@ -439,7 +446,7 @@ def build(away, home, date, standings, starters=None):
                    data_ot_decided_in_ot=round(X["ot"], 3),
                    sim_ot_decided_in_ot=round(float((dec == "OT").sum() / max((dec != "REG").sum(), 1)), 3),
                    league_reg_goals_pg=round(float(reg_goals_pg), 3), league_xg_reg_pg=round(float(lgx), 3),
-                   train_games=ntrain, shrink_gp=SHRINK_GP)
+                   train_games=ntrain, shrink_gp=SHRINK_GP, model=model_v)
     return dict(date=date, season=int(pregame.SEASON), away=away, home=home, teams=teams, goalies=goalies, h2h=h2h, sim=sim_out,
                 through=int(TG.gid.max()))
 

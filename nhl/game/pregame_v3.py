@@ -1,4 +1,4 @@
-"""Pregame win chance v3 (candidate, 2026-12-11; not wired into any post). Same idea as pregame.py v2, more inputs.
+"""Pregame win chance v3 (shipped 2026-12-11: the tonight card and the previews call slate()). Same idea as pregame.py v2, more inputs.
 Results and the open decision: docs/whitepapers/review/nhl-pregame-v3.md; every number from nhl/review/pregame_v3_review.py.
 
 Preview use (once a model is chosen):
@@ -451,3 +451,47 @@ if __name__ == "__main__":
     print(f"walk-forward this season, {len(d)} games: log loss {-np.mean(y*np.log(q)+(1-y)*np.log(1-q)):.4f}")
     m, n = fit(F)
     print(f"production fit: {n} games, {FEATS}, coefficients {m.coef_nat}, intercept {m.intercept_nat:.3f}")
+
+
+# ---------- production use (the tonight card and the previews, from 2026-12-11) ----------
+SHIP = FEATS_ERIC      # Eric chose the five-input model on 2026-12-11 (docs/whitepapers/nhl-pregame-win-chance.md)
+_B = {}
+
+
+def _goalie_id(LU, team_id, who):
+    """A goalie id from an id, a full name ("Michael DiPietro", data/players.csv) or a lineup name ("M. DiPietro")."""
+    try:
+        return int(who)
+    except (TypeError, ValueError):
+        w = str(who).strip().lower()
+        P = pd.read_csv(DATA / "players.csv")
+        hit = P[(P.pos == "G") & (P.name.str.lower() == w)]
+        if len(hit): return int((hit[hit.team_id == team_id] if (hit.team_id == team_id).any() else hit).player_id.iloc[0])
+        g = LU[(LU.pos == "G") & (LU.name.str.lower() == w)]
+        if g.empty: raise ValueError(f"pregame v3: no goalie named {who!r}")
+        mine = g[g.team_id == team_id]
+        return int((mine if len(mine) else g).sort_values("game_id").player_id.iloc[-1])
+
+
+def slate(date, matchups, starters=None):
+    """Home win chance for each (away, home) abbreviation pair playing on `date` (YYYY-MM-DD, ET game date).
+    starters: optional {team abbr: goalie id or full name}, the confirmed starters; anyone not given is projected.
+    Fit on every finished game from earlier dates. Returns ({"AWY@HOM": p_home}, details) or raises: the callers
+    show "win chance unavailable" rather than a stand-in number."""
+    if "B" not in _B: _B["B"] = build()
+    B = _B["B"]
+    G, day = B["G"], pd.Timestamp(date)
+    ids = {**REV, "UTA": 68}   # Utah Mammoth's current id (59 was Utah Hockey Club)
+    gids, st = {}, {}
+    for a, h in matchups:
+        m = G[(G.day == day) & (G.h == ids[h]) & (G.a == ids[a])]
+        if m.empty: raise ValueError(f"pregame v3: {a}@{h} on {date} is not in data/games_*.csv (refresh with fetch_games.py)")
+        gids[f"{a}@{h}"] = gid = int(m.gid.iloc[0])
+        for t in (a, h):
+            if starters and starters.get(t): st[(gid, ids[t])] = _goalie_id(B["LU"], ids[t], starters[t])
+    F = features_v3(B, starters=st)
+    model, n = fit(F, SHIP, before=day)
+    out = {k: win_prob(model, F, g) for k, g in gids.items()}
+    det = {k: dict(gid=g, **{f: round(float(F.loc[g, f]), 4) for f in SHIP},
+                   starters=dict(home=F.loc[g, "gk_id_h"], away=F.loc[g, "gk_id_a"])) for k, g in gids.items()}
+    return out, dict(train_games=n, feats=SHIP, coef=model.coef_nat, intercept=model.intercept_nat, games=det)

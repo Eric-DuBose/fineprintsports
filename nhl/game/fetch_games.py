@@ -1,4 +1,5 @@
-"""Pull game dates, lineups, goalie starts and scratches (NHL public API). Called at the end of fetch_pbp.py.
+"""Pull game dates, lineups, goalie starts and scratches (NHL public API). Called at the end of fetch_pbp.py, and
+run on its own every morning for the current season (python3 nhl/game/fetch_games.py, .github/workflows/nhl-daily-data.yml).
 
 Runs in GitHub Actions (the cloud workspace can't reach NHL hosts). Outputs, under nhl/game/data/:
   games_<season>.csv          every regular-season game, played or not: date, start time (UTC), teams, venue, state, score
@@ -64,7 +65,7 @@ def scratch_rows(gid, rail, ids):
             yield [gid, ids.get(side, ""), p.get("id", ""), nm]
 
 
-def main(get, teams, seasons, skip_existing=True):
+def main(get, teams, seasons, skip_existing=True, edge=True):
     OUT.mkdir(parents=True, exist_ok=True)
     for season in seasons:
         gf = OUT / f"games_{season}.csv"
@@ -89,6 +90,7 @@ def main(get, teams, seasons, skip_existing=True):
             for g, r in zip(played, rails):
                 w.writerows(scratch_rows(g, r, {"homeTeam": games[g][6], "awayTeam": games[g][7]}))
     # NHL EDGE team tracking summaries, current season, best effort
+    if not edge: return
     season = seasons[-1]
     ed = OUT / "edge" / season; ed.mkdir(parents=True, exist_ok=True)
     ids = {r["home"]: r["home_id"] for r in csv.DictReader(open(OUT / f"games_{season}.csv"))} if (OUT / f"games_{season}.csv").exists() else {}
@@ -99,3 +101,11 @@ def main(get, teams, seasons, skip_existing=True):
             if d:
                 (ed / f"{t}_{kind}.json").write_text(json.dumps(d)); ok += 1
     print("EDGE files saved:", ok, "of", len(ids) * len(EDGE_KINDS))
+
+
+if __name__ == "__main__":
+    # Daily refresh (nhl-daily-data.yml): this season's games, lineups and scratches only, so the pregame model (v3)
+    # sees last night's starters and lineups and tonight's schedule. Add --edge for the EDGE summaries too.
+    sys.path.insert(0, str(pathlib.Path(__file__).parent))
+    import fetch_pbp
+    main(fetch_pbp.get, fetch_pbp.TEAMS, fetch_pbp.SEASONS[-1:], skip_existing=False, edge="--edge" in sys.argv)

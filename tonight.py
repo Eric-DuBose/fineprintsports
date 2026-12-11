@@ -12,6 +12,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).parent))
 import build
 sys.path.insert(0, str(pathlib.Path(__file__).parent / "nhl" / "game"))
 import pregame
+from pandas import Timestamp as pd_ts
 
 ROOT = pathlib.Path(__file__).parent
 DATE_LABEL, DATE_LONG, THROUGH = "THURSDAY, DEC 10", "Dec 10, 2026", "Dec 9"
@@ -85,19 +86,32 @@ try:   # the stat panel (league rank, last 10) needs the season's xG; without it
 except Exception as e:
     raise SystemExit(f"Tonight card: team stats unavailable ({type(e).__name__}: {e}). Rebuild nhl/game/data/xg_model.pkl "
                      "with python nhl/game/xg.py, then rerun.")
-MODEL, MODEL_ERROR = {}, None
-try:   # our own pregame model (nhl/game/pregame.py v2): 5v5 xG share shrunk toward last season's -> win chance; replaces outside odds
-    _R = pregame.ratings(_T); _LR, _N = pregame.fit(_T)
-    _M = {}
-    for g in GAMES + ([HERO] if HERO else []):
-        a, h = g[0], g[1]; ia, ih = [k for k, v in pregame.ID.items() if v == a][0], [k for k, v in pregame.ID.items() if v == h][0]
-        _M[f"{a}@{h}"] = (round(100 * pregame.win_prob(_LR, _R, ih, ia), 1), _R[ia], _R[ih])
-    MODEL = _M   # all games or none: a half-filled slate never reaches the card or Game of the Night
-except Exception as e:   # never publish a stand-in number: the card says the win chance is unavailable
-    MODEL_ERROR = f"{type(e).__name__}: {e}"
-    print(f"WARNING: Fine Print pregame model unavailable ({MODEL_ERROR}). The card shows 'win chance unavailable' and "
-          "Game of the Night gives every game the same half credit for closeness. Fix the error above and rerun "
-          "(after a fresh checkout, rebuild nhl/game/data/xg_model.pkl with python nhl/game/xg.py).", file=sys.stderr)
+MODEL, MODEL_ERROR, MODEL_V = {}, None, None
+STARTERS = {}   # confirmed starting goalies, {"BOS": "Michael DiPietro"} (NHL.com game center); anyone missing is projected
+try:   # our own pregame model v3 (nhl/game/pregame_v3.py, adopted Dec 11): 5v5 xG share, starting goalie, special teams,
+       # lineup vs usual (injuries, scratches), back-to-back -> win chance. _R (v2's xG rating) stays for the stat panel.
+    import pregame_v3
+    _R = pregame.ratings(_T)
+    _ids = {v: k for k, v in pregame.ID.items()}
+    _P, _ = pregame_v3.slate(str(pd_ts(DATE_LONG).date()), [(g[0], g[1]) for g in GAMES + ([HERO] if HERO else [])], STARTERS)
+    MODEL = {k: (round(100 * p, 1), _R[_ids[k[:3]]], _R[_ids[k[4:]]]) for k, p in _P.items()}   # all games or none
+    MODEL_V = "v3"
+except Exception as e:
+    print(f"WARNING: pregame v3 unavailable ({type(e).__name__}: {e}); trying v2.", file=sys.stderr)
+    try:   # v2: 5v5 xG share shrunk toward last season's (the house model until Dec 11)
+        _R = pregame.ratings(_T); _LR, _N = pregame.fit(_T)
+        _M = {}
+        for g in GAMES + ([HERO] if HERO else []):
+            a, h = g[0], g[1]; ia, ih = [k for k, v in pregame.ID.items() if v == a][0], [k for k, v in pregame.ID.items() if v == h][0]
+            _M[f"{a}@{h}"] = (round(100 * pregame.win_prob(_LR, _R, ih, ia), 1), _R[ia], _R[ih])
+        MODEL, MODEL_V = _M, "v2"
+    except Exception as e2:   # never publish a stand-in number: the card says the win chance is unavailable
+        MODEL_ERROR = f"{type(e2).__name__}: {e2}"
+        print(f"WARNING: Fine Print pregame model unavailable ({MODEL_ERROR}). The card shows 'win chance unavailable' and "
+              "Game of the Night gives every game the same half credit for closeness. Fix the error above and rerun "
+              "(after a fresh checkout, rebuild nhl/game/data/xg_model.pkl with python nhl/game/xg.py).", file=sys.stderr)
+MODEL_NOTE = ("<b>Win chance</b> is our model: 5v5 FP-xG share, starting goalies, special teams, who is in the lineup, back-to-backs and home ice." if MODEL_V != "v2" else
+              "<b>Win chance</b> is our model: 5v5 FP-xG share this season, leaning on last season's early on, plus home ice.")
 _hp = lambda g: MODEL[f"{g[0]}@{g[1]}"][0] if MODEL else None
 GAMES[:] = [g[:4] + (_hp(g),) + g[5:] for g in GAMES]
 HERO = HERO[:4] + (_hp(HERO),) + HERO[5:] if HERO else HERO
@@ -402,7 +416,7 @@ def render(out):
     {tbody()}
     <footer>
       <div><b>Standings impact</b> comes from every regulation and OT result of tonight's games run through the standings (NHL tiebreaks).
-        <b>▲▼</b> last 10 better or worse than year to date. <b>Win chance</b> is our model: 5v5 FP-xG share this season, leaning on last season's early on, plus home ice.</div>
+        <b>▲▼</b> last 10 better or worse than year to date. {MODEL_NOTE}</div>
       <div style="text-align:right;white-space:nowrap"><b>TV</b> US national<br>Standings: NHL via Hockey-Reference</div>
     </footer></div></body></html>"""
     h = out.with_suffix(".html"); h.write_text(page)

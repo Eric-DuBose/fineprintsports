@@ -25,7 +25,8 @@ was reset), attach the repo (add_repo, push access), clone it to /home/claude/nh
 3. `python3 scenarios.py data/standings_D-1.csv AWAY@HOME ...` (exhaustive). Check flips with an
    exhaustive per-conference run; a ★ 3-2-1 line appears only where a flip is possible, with its exact condition.
 4. Streaks/form from data/history (games.csv); milestones only from sourced previews (NHL On Tap, team sites).
-5. Edit the config block in tonight.py (dates, SNAP, HEADLINE, GOTN, GAMES, STATS, BUZZ) and render
+5. Edit the config block in tonight.py (dates, SNAP, HEADLINE, GOTN, GAMES, STATS, BUZZ, and STARTERS once the NHL.com
+   game center confirms a starting goalie, e.g. {"BOS": "Michael DiPietro"}; anyone missing is projected) and render
    `out/tonight_D.png`. Cards: 1–2 outcome bullets → watch bullet → reason-to-watch note; buzzword tag;
    start-time order; GOTN marked in place. Every claim must match the scenario output or a source.
 6. Read the PNG; fix overlaps; verify every IF/WATCH line against scenarios output.

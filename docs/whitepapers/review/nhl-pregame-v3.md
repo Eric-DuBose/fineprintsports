@@ -1,5 +1,8 @@
 # NHL pregame win chance v3: results note
 
+**Decision (December 11, 2026):** Eric adopted the five-input model (`FEATS_ERIC`). It runs the tonight card and the
+previews from the next run; see [../nhl-pregame-win-chance.md](../nhl-pregame-win-chance.md).
+
 Statistician, December 11, 2026. Candidate model `nhl/game/pregame_v3.py`; every number below comes from
 `OMP_NUM_THREADS=1 python nhl/review/pregame_v3_review.py` (about 2 minutes with `--skip-tune`, writes
 `/tmp/nhl-review/pregame_v3.md`). Nothing that posts was changed. `pregame.py` (v2) still runs the tonight card.

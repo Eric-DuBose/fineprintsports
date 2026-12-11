@@ -1,0 +1,17 @@
+{
+  "x": "https://x.com/i/status/2131264149229306055",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4eou3ykas2b",
+  "updated_at": "2026-12-11T05:45:47.030105+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Story says Daccord 'stopped 26 of 31 shots', but the shots-faced numbers conflict with the headline context: Seattle's team total is 37 shots against, and Daccord's 31 plus Kokko's 6 matches, so the 26 of 31 is fine, but 'allowed 2.4 more goals than an average goalie would' is model-derived jargon in disguise and is stated loosely.",
+      "'Open the graphic to see the rest' is a filler closer with no hook.",
+      "The story misses the actual surprising thing a fan gets at a glance: Washington outshot Seattle 37-12 and Seattle still led early.",
+      "Seattle's win chance peak is stated as 53% at 4:42 left in the first, but the graphic shows 52% after the first goal. Avoid quoting it."
+    ],
+    "before": "Capitals 6, Kraken 3\n\nSeattle's J. Daccord stopped 26 of 31 shots and still allowed 2.4 more goals than an average goalie would. Open the graphic to see the rest.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #ALLCAPS #SeaKraken",
+    "after": "Capitals 6, Kraken 3\n\nWashington outshot Seattle 37-12. Seattle's J. Daccord stopped 26 of 31, and our model had him giving up about two more goals than an average goalie would.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #ALLCAPS #SeaKraken",
+    "model": "claude-sonnet-5-5"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "x": "https://x.com/i/status/2131409251558174982",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4fp34phng2b",
+  "updated_at": "2026-12-11T15:22:22.300163+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "\"Moved into 3rd\" can't be checked. The facts and graphic only show Anaheim holding 3rd now, not where it stood before last night's win.",
+      "\"Make regulation wins worth 3\" is clunky for a casual fan, who may not know the 3-2-1 idea from the graphic alone.",
+      "\"Are in / out\" is blunt for early December. It should read as positioning, not a final result.",
+      "rewrite rejected: over length: 307 > 280",
+      "rewrite rejected: over 280 characters",
+      "Earlier rewrite was over the 280 character limit.",
+      "Original story said Anaheim 'moved into 3rd', but the facts only say Anaheim holds 3rd. Anaheim was already there before the win, so 'moved into' can't be checked.",
+      "Original second sentence is long and a casual fan has to reread it. 'Make regulation wins worth 3' is clear but 'are in' and 'out' need plain framing."
+    ],
+    "before": "NHL standings through Dec 10\n\nAnaheim won in Montreal and moved into 3rd in the Pacific.\n\nMake regulation wins worth 3 and Washington and the Rangers are in, Montreal and the Islanders out.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #FlyTogether #GoHabsGo #ALLCAPS #NYR #Isles",
+    "after": "NHL standings through Dec 10\n\nAnaheim beat Montreal in OT and holds 3rd in the Pacific. Under 3-2-1, Washington and the Rangers get in, and Montreal and the Islanders drop out.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #FlyTogether #GoHabsGo #ALLCAPS #NYR #Isles",
+    "model": "claude-sonnet-5-5"
+  }
+}

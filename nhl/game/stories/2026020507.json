@@ -1,0 +1,25 @@
+{
+ "fine_print": "At 5-on-5, St. Louis made more expected goals (xG) than Utah, 2.02 to 1.58. Utah's three goals were two first-period scores and an empty-net goal in the final second.",
+ "vt": "Replaying every shot at league-average goaltending, St. Louis wins 53.4% of the time. Vejmelka saved 2.0 more goals than expected, and Utah scored 3 goals on 3.57 expected.",
+ "post": "St. Louis had the better 5-on-5 chances by our model. Utah's goalie stopped 25 of 26 shots. Open the graphic for the full breakdown.",
+ "alt": "Game graphic for St. Louis at Utah, Utah won 3-1. Win meter shows Deserve to Win at 53.4% for St. Louis and 46.6% for Utah. At 5-on-5, St. Louis had 2.02 expected goals to Utah's 1.58. Karel Vejmelka saved 25 of 26 shots for Utah, 2.0 goals above expected. Utah's win chance went from 48% after St. Louis's opening goal to 100% after Logan Cooley's empty-net goal.",
+ "calls": [
+  [
+   "53.4%",
+   "St. Louis Deserve to Win share, to Utah's 46.6%"
+  ],
+  [
+   "2.02",
+   "St. Louis expected goals at 5-on-5, to Utah's 1.58"
+  ],
+  [
+   "47-39",
+   "Unblocked shot attempts, St. Louis ahead"
+  ],
+  [
+   "+2.0",
+   "Goals saved above expected by K. Vejmelka, 25 of 26 saves"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

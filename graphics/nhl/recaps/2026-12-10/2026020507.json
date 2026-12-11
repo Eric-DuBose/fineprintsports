@@ -1,0 +1,137 @@
+{
+ "text": "Mammoth 3, Blues 1\n\nSt. Louis had the better 5-on-5 chances by our model. Utah's goalie stopped 25 of 26 shots. Open the graphic for the full breakdown.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #STLBlues #TusksUp",
+ "text_bsky": "Mammoth 3, Blues 1\n\nSt. Louis had the better 5-on-5 chances by our model. Utah's goalie stopped 25 of 26 shots. Open the graphic for the full breakdown.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #STLBlues #TusksUp",
+ "alt": "Game graphic for St. Louis at Utah, Utah won 3-1. Win meter shows Deserve to Win at 53.4% for St. Louis and 46.6% for Utah. At 5-on-5, St. Louis had 2.02 expected goals to Utah's 1.58. Karel Vejmelka saved 25 of 26 shots for Utah, 2.0 goals above expected. Utah's win chance went from 48% after St. Louis's opening goal to 100% after Logan Cooley's empty-net goal.",
+ "game_id": "2026020507",
+ "png": "2026020507.png",
+ "facts": {
+  "game_id": 2026020507,
+  "final": "Blues 1, Mammoth 3",
+  "winner": "Utah",
+  "loser": "St. Louis",
+  "home": "Utah",
+  "away": "St. Louis",
+  "game_of_the_night": false,
+  "records_after": {
+   "St. Louis": "17-12-3, 37 pts",
+   "Utah": "17-13-3, 37 pts"
+  },
+  "goals": [
+   {
+    "time": "1st 5:52",
+    "team": "STL",
+    "scorer": "Justin Barron",
+    "tag": "(PP)"
+   },
+   {
+    "time": "1st 10:18",
+    "team": "UTA",
+    "scorer": "Dylan Guenther",
+    "tag": ""
+   },
+   {
+    "time": "1st 12:13",
+    "team": "UTA",
+    "scorer": "Nick Schmaltz",
+    "tag": "(PP)"
+   },
+   {
+    "time": "3rd 19:59",
+    "team": "UTA",
+    "scorer": "Logan Cooley",
+    "tag": "(EN)"
+   }
+  ],
+  "shots_on_goal": {
+   "St. Louis": 26,
+   "Utah": 24
+  },
+  "unblocked_shots": {
+   "St. Louis": 47,
+   "Utah": 39
+  },
+  "xg_all": {
+   "St. Louis": 3.0,
+   "Utah": 3.57
+  },
+  "xg_5v5": {
+   "St. Louis": 2.02,
+   "Utah": 1.58
+  },
+  "deserve_to_win_pct": {
+   "St. Louis": 53.4,
+   "Utah": 46.6
+  },
+  "pregame_win_chance_pct": {
+   "St. Louis": 34,
+   "Utah": 66
+  },
+  "loser_peak_win_chance": {
+   "pct": 52,
+   "when": "12:00 left in the first"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   48,
+   65,
+   79,
+   100
+  ],
+  "offensive_zone_time_pct": {
+   "St. Louis": 54,
+   "Utah": 46
+  },
+  "faceoffs_won": {
+   "St. Louis": 23,
+   "Utah": 37
+  },
+  "faceoff_impact_win_chance_points_to_away": -7.3,
+  "power_plays_goals": {
+   "St. Louis": "3 (1)",
+   "Utah": "3 (1)"
+  },
+  "goalies": {
+   "UTA": [
+    {
+     "name": "K. Vejmelka",
+     "saves": 25,
+     "shots": 26,
+     "gsax": 2.0,
+     "pctile_vs_nhl_starts": 92
+    }
+   ],
+   "STL": [
+    {
+     "name": "J. Hofer",
+     "saves": 21,
+     "shots": 23,
+     "gsax": 0.77,
+     "pctile_vs_nhl_starts": 68
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Logan Cooley",
+    "team": "UTA",
+    "game_score": 2.67,
+    "line": "1 goal, 2 assists, 1.07 individual xG, 3 shots"
+   },
+   {
+    "name": "Karel Vejmelka",
+    "team": "UTA",
+    "game_score": 1.75,
+    "line": "25 saves on 26 shots, +2.0 goals saved above expected"
+   },
+   {
+    "name": "Dylan Guenther",
+    "team": "UTA",
+    "game_score": 1.18,
+    "line": "1 goal, 0.29 individual xG, 1 shot"
+   }
+  ]
+ },
+ "headline": "Mammoth 3, Blues 1",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude"
+}

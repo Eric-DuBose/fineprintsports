@@ -37,7 +37,11 @@ STORY_RULES = """Caption rules (The Fine Print, all sports):
   "though/but" twists that need a second read, and hype adjectives are not.
 - Short sentences. Each sentence makes one point. No sentence over 25 words.
 - Don't repeat the score or the headline in the story line.
-- Early season (Oct-Dec) playoff talk is positioning: "holds a playoff spot for now", never "clinched" or "lost the spot".
+- Playoff talk scales with the calendar (Eric's rule). Oct-Dec is positioning: "holds a playoff spot for now",
+  "would be in if the season ended today". Never "clinched", "lost the spot", "gets in", "drops out", or a bare
+  "in"/"out" that reads as settled. This covers the 3-2-1 line too: "the Rangers would be in", not "get in".
+  Jan-Feb is the race (gaps, games in hand, who's gaining). Mar-Apr is full stakes (last spot, clinch, elimination).
+- A move ("moved into 3rd", "dropped to 4th") is checkable when the facts' division_moves list it. Keep it if it's there.
 - Every number must come from the facts given. Never invent a stat, streak, record or name.
 - Never say a team deserved to win or lose. No hashtags, no @mentions, no emoji in the story line.
 """ + HUMAN_RULES

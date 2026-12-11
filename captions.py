@@ -161,6 +161,19 @@ def facts(day):
         if n >= 3:
             streaks[nm(t)] = f"{'won' if r[-1] == 'W' else 'lost'} {n} straight"
     out = {"last_night": last, "streaks_3_plus": streaks}
+    # division place before and after last night, so "moved into 3rd" / "dropped to 4th" can be checked
+    snaps = [s for s in snap if pathlib.Path(s).stem[10:] < day][-2:]
+    if len(snaps) == 2:
+        def places(path):
+            rows, by_div = list(csv.DictReader(open(path))), {}
+            for r in rows:   # snapshots list each division in standings order
+                by_div.setdefault(r["division"], []).append(r["team"])
+            return {t: (d, i + 1) for d, ts in by_div.items() for i, t in enumerate(ts)}
+        before, after = places(snaps[0]), places(snaps[1])
+        sfx = lambda n: {1: "st", 2: "nd", 3: "rd"}.get(n, "th")
+        out["division_moves"] = {nm(t): f"{before[t][1]}{sfx(before[t][1])} to {p}{sfx(p)} in the {d}"
+                                 for t, (d, p) in after.items() if t in before and before[t][1] != p}
+        out["division_places_now"] = {nm(t): f"{p}{sfx(p)} in the {d}" for t, (d, p) in after.items()}
     log = ROOT / f"logs/{day}.md"
     if log.exists():
         out["daily_log"] = log.read_text()[:5000]

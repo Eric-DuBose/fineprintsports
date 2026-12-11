@@ -1,0 +1,17 @@
+{
+  "x": "https://x.com/i/status/2131250512360051116",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4elt7l2mk2e",
+  "updated_at": "2026-12-11T04:51:35.889859+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Story says \"Its second goalie\" but Gustavsson is Minnesota's second goalie and \"Its\" follows Columbus's shot count, so a reader would take it as Columbus's goalie. Name the goalie and team.",
+      "\"let in 2.7 more goals than expected\" leans on a model idea (goals above expected) that a casual fan can't read. Say it in plain terms: he stopped 6 of 10.",
+      "\"Open the graphic for the rest\" is filler and doesn't give a hook.",
+      "The story skips the surprising true thing: Minnesota outshot Columbus 36-22 and lost 7-4, and Columbus scored 7 on 22 shots."
+    ],
+    "before": "Blue Jackets 7, Wild 4\n\nMinnesota had 36 shots on goal to Columbus's 22. Its second goalie let in 2.7 more goals than expected. Open the graphic for the rest.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #MNWild #CBJ",
+    "after": "Blue Jackets 7, Wild 4\n\nMinnesota outshot Columbus 36-22 and still lost. Columbus scored seven on 22 shots, and Wild goalie F. Gustavsson stopped 6 of 10 after coming in.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #MNWild #CBJ",
+    "model": "claude-sonnet-5-5"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "x": "https://x.com/i/status/2131234134068797537",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4ei6tqkir25",
+  "updated_at": "2026-12-11T03:46:31.334250+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Closing line \"The graphic tracks every swing.\" is a filler closer that adds no fact and doesn't give the fan a reason to open the graphic.",
+      "The hook is true and checkable (90% at 5:54 left, Gauthier tied it, Sennecke won it in OT), but it can use the specific detail from the graphic that Gauthier tied it 24 seconds later."
+    ],
+    "before": "Ducks 4, Canadiens 3 (OT)\n\nMontréal's win chance hit 90% with 5:54 left. Cutter Gauthier tied it, then Beckett Sennecke won it in overtime. The graphic tracks every swing.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #FlyTogether",
+    "after": "Ducks 4, Canadiens 3 (OT)\n\nMontréal's win chance hit 90% with 5:54 left in regulation. Cutter Gauthier tied it 24 seconds later, and Beckett Sennecke won it in overtime.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #FlyTogether",
+    "model": "claude-sonnet-5-5"
+  }
+}

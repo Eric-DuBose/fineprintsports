@@ -163,6 +163,8 @@ def x_post(png, text, alt, live, extra=None):
     at, err = x_token()
     if err:
         log(f"[X] skipped: {err}")
+        if live and err.startswith("token refresh failed"):
+            raise RuntimeError(f"X sign-in failed: {err}")  # never a silent green run: the retry job picks it up
         return None
     h = {"Authorization": f"Bearer {at}"}
     log("[X] signed in (token refreshed)")  # no users/me lookup: X bills it per call

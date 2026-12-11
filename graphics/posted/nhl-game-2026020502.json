@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2131236747103314314",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4eirfxex52r",
+  "updated_at": "2026-12-11T03:56:54.218954+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "\"Boston still came out ahead\" is vague and undersells a 5-1 win.",
+      "\"Open the graphic to see how\" is a filler closer that adds nothing. The real hook is DiPietro's 34 saves, which is in the facts and the graphic.",
+      "The 62% offensive-zone figure and the 35 shots are correct, so they stay."
+    ],
+    "before": "Bruins 5, Lightning 1\n\nTampa Bay spent 62% of the time in the offensive zone and fired 35 shots. Boston still came out ahead. Open the graphic to see how.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #NHLBruins #GoBolts",
+    "after": "Bruins 5, Lightning 1\n\nTampa Bay fired 35 shots and held the offensive zone 62% of the time. Michael DiPietro stopped 34 of them for Boston.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #NHLBruins #GoBolts",
+    "model": "claude-sonnet-5-5"
+  }
+}

@@ -1,0 +1,101 @@
+{
+ "text": "Heat 139, Cavaliers 89\n\nMiami had a 62% chance before tipoff. Then it scored 16 straight points in the first half and never trailed.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #HeatNation #LetEmKnow",
+ "alt": "The Fine Print NBA recap: Heat 139, Cavaliers 89. Win-chance chart with the biggest swings, how rare the game was this season, every shot in order by quarter, deserved-to-win from shot quality, and each team's rotation. Miami beat Cleveland 139-89 and led 69-42 at the half. Bam Adebayo had 20 points, 11 rebounds and 6 assists, and Giannis Antetokounmpo had 21 points and 7 assists.",
+ "gotn": false,
+ "facts": {
+  "game": "401937111",
+  "date": "2026-12-10",
+  "score": {
+   "MIA": 139,
+   "CLE": 89
+  },
+  "pregame_home": 0.6240418467879176,
+  "pregame_margin_home": 3.6,
+  "pregame_injuries": {
+   "MIA": [
+    [
+     "Giannis Antetokounmpo",
+     "Day-To-Day",
+     2.2
+    ]
+   ],
+   "CLE": [
+    [
+     "Evan Mobley",
+     "Out",
+     2.3
+    ]
+   ]
+  },
+  "low": [
+   0.6240418467879176,
+   "Q1 12:00",
+   0
+  ],
+  "four_factors": {
+   "efg": 39.97980733692225,
+   "tovr": 12.391612034448784,
+   "orbr": -6.629435435821858,
+   "ftr": 4.043810053125427
+  },
+  "fine_print_margin": {
+   "team": "MIA",
+   "points": 2.3
+  },
+  "luck3": {
+   "MIA": 17.450309837335404,
+   "CLE": -8.83814872192099
+  },
+  "luckft": {
+   "MIA": 2.555143341782312,
+   "CLE": 1.3074180187261746
+  },
+  "win": "MIA",
+  "lose": "CLE",
+  "nick": {
+   "MIA": "Heat",
+   "CLE": "Cavaliers"
+  },
+  "gotn": false,
+  "records": {
+   "MIA": "15-8",
+   "CLE": "10-14"
+  },
+  "line_scores": {
+   "MIA": "39|30|36|34",
+   "CLE": "15|27|26|21"
+  },
+  "biggest_runs": [
+   "16-0 MIA Q1 1:49 to Q2 10:39",
+   "9-0 MIA Q2 4:02 to Q2 1:55",
+   "9-0 MIA Q3 8:10 to Q3 6:13"
+  ],
+  "cold_spells": {
+   "MIA": [
+    3,
+    "Q1 10:25",
+    "Q1 9:29"
+   ],
+   "CLE": [
+    10,
+    "Q1 2:44",
+    "Q2 10:04"
+   ]
+  },
+  "expected_points": {
+   "MIA": 115.4,
+   "CLE": 113.1
+  },
+  "rarity_top_pct": {
+   "p_low": 86.0,
+   "p_late": 98.8,
+   "p_big": 93.3,
+   "p_swing": 96.8
+  },
+  "deck": "Miami beat Cleveland 139-89 and led 69-42 at the half. Bam Adebayo had 20 points, 11 rebounds and 6 assists, and Giannis Antetokounmpo had 21 points and 7 assists.",
+  "kicker": "Miami's 16-0 run in the first half decided it"
+ },
+ "headline": "Heat 139, Cavaliers 89",
+ "png": "NBA Recap CLE at MIA.png",
+ "status": "auto"
+}

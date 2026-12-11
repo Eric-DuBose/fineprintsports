@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2131251786300228075",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4em4axcf62l",
+  "updated_at": "2026-12-11T04:56:39.370281+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "The 62% win chance for Chicago is wrong. The graphic shows 62% as the Jets' number at puck drop, which matches Winnipeg's 62% pregame chance. Chicago's best number in the game was 56% after the Greene goal. The 'loser peak 62%' fact and the graphic callout can't be trusted, so the story shouldn't repeat them.",
+      "The '11:54 left in the second' timing doesn't match any goal on the graphic, so it can't be checked.",
+      "'Better even-strength chances' is vague and the follow-up sentence doesn't support it."
+    ],
+    "before": "Jets 5, Blackhawks 2\n\nChicago had the better even-strength chances in this one. Our model gave the Hawks a 62% win chance with 11:54 left in the second.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Blackhawks #GoJetsGo",
+    "after": "Jets 5, Blackhawks 2\n\nWinnipeg scored three in the third. Kyle Connor had two goals and an assist. Our model had Chicago ahead on chances at 5-on-5.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Blackhawks #GoJetsGo",
+    "model": "claude-sonnet-5-5"
+  }
+}

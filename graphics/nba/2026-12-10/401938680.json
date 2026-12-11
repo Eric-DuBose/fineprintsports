@@ -1,0 +1,106 @@
+{
+ "text": "Pistons 110, 76ers 93\n\nDetroit's win chance dropped to 38% early in the first quarter. Then the Pistons scored 34 points in the second.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #DetroitBasketball #MadeForThis",
+ "alt": "The Fine Print NBA recap: Pistons 110, 76ers 93. Win-chance chart with the biggest swings, how rare the game was this season, every shot in order by quarter, deserved-to-win from shot quality, and each team's rotation. Detroit led 65-43 at halftime after scoring 34 in the second quarter, then held on for a 17-point win. Its win chance fell to 38% early in the first quarter, the lowest point of the game for the Pistons.",
+ "gotn": false,
+ "facts": {
+  "game": "401938680",
+  "date": "2026-12-10",
+  "score": {
+   "PHI": 93,
+   "DET": 110
+  },
+  "pregame_home": 0.5529351468392644,
+  "pregame_margin_home": 1.5,
+  "pregame_injuries": {
+   "PHI": [
+    [
+     "Jaylen Brown",
+     "Out",
+     2.4
+    ]
+   ],
+   "DET": [
+    [
+     "Cade Cunningham",
+     "Out",
+     3.2
+    ],
+    [
+     "Paul Reed",
+     "Out",
+     1.1
+    ]
+   ]
+  },
+  "low": [
+   0.3849745337319249,
+   "Q1 11:17",
+   2
+  ],
+  "four_factors": {
+   "efg": 8.398235166008293,
+   "tovr": 7.984128314816351,
+   "orbr": 2.452121600637122,
+   "ftr": -4.441847483192769
+  },
+  "fine_print_margin": {
+   "team": "DET",
+   "points": 17.1
+  },
+  "luck3": {
+   "PHI": -12.163754697245574,
+   "DET": -7.734823538527099
+  },
+  "luckft": {
+   "PHI": 0.45416203297464364,
+   "DET": -1.0732031322900681
+  },
+  "win": "DET",
+  "lose": "PHI",
+  "nick": {
+   "PHI": "76ers",
+   "DET": "Pistons"
+  },
+  "gotn": false,
+  "records": {
+   "PHI": "18-7",
+   "DET": "15-8"
+  },
+  "line_scores": {
+   "PHI": "24|19|28|22",
+   "DET": "31|34|27|18"
+  },
+  "biggest_runs": [
+   "9-0 DET Q2 6:01 to Q2 4:05",
+   "7-0 PHI Q2 9:31 to Q2 8:26",
+   "7-0 DET Q2 0:04 to Q3 10:17"
+  ],
+  "cold_spells": {
+   "PHI": [
+    5,
+    "Q2 7:37",
+    "Q2 5:01"
+   ],
+   "DET": [
+    10,
+    "Q3 2:53",
+    "Q4 9:26"
+   ]
+  },
+  "expected_points": {
+   "PHI": 105.1,
+   "DET": 122.3
+  },
+  "rarity_top_pct": {
+   "p_low": 57.4,
+   "p_late": 91.0,
+   "p_big": 68.5,
+   "p_swing": 83.7
+  },
+  "deck": "Detroit led 65-43 at halftime after scoring 34 in the second quarter, then held on for a 17-point win. Its win chance fell to 38% early in the first quarter, the lowest point of the game for the Pistons.",
+  "kicker": "Detroit's 34-point second quarter decided it"
+ },
+ "headline": "Pistons 110, 76ers 93",
+ "png": "NBA Recap DET at PHI.png",
+ "status": "held: fits on the page"
+}

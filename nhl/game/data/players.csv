@@ -1502,6 +1502,7 @@ player_id,name,team_id,pos,hand
 8483433,Jack Devine,13,R,R
 8483435,Jorian Donovan,9,D,L
 8483436,Artem Duda,68,D,L
+8483441,Quinn Finley,2,L,L
 8483442,Jagger Firkus,55,R,R
 8483444,Nathan Gaucher,24,C,R
 8483445,Cutter Gauthier,24,L,L
@@ -1640,6 +1641,7 @@ player_id,name,team_id,pos,hand
 8484227,Will Smith,28,C,R
 8484230,Otto Stenberg,19,C,L
 8484234,Aydar Suniev,20,L,L
+8484238,Anton Wahlberg,24,C,L
 8484240,Tom Willander,23,D,R
 8484241,Matthew Wood,55,R,R
 8484242,Brayden Yager,52,C,R

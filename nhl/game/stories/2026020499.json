@@ -1,0 +1,25 @@
+{
+ "fine_print": "Two of Edmonton's three goals came on the power play. At 5-on-5, Buffalo had 1.95 expected goals (xG) to Edmonton's 0.97, and the Sabres had 44 unblocked shot attempts to 40.",
+ "vt": "Replaying every shot at league-average goaltending, Buffalo wins 64.9% of the time. Buffalo scored 1 on 3.57 expected goals, and Jarry saved 2.6 goals above expected.",
+ "post": "Buffalo had 58% of the offensive zone time. Two of Edmonton's goals came on the power play. Open the graphic for the even-strength numbers.",
+ "alt": "Score graphic for Oilers 3, Sabres 1, Edmonton at Buffalo. Edmonton had 29 shots on goal to Buffalo's 26. Expected goals were 3.83 for Edmonton and 3.57 for Buffalo, but at 5-on-5 Buffalo had 1.95 to Edmonton's 0.97. Buffalo had 58% of offensive zone time to Edmonton's 42%. The Deserve to Win meter shows Buffalo at 64.9% and Edmonton at 35.1%. Tristan Jarry saved 25 of 26 shots, 2.6 goals above expected.",
+ "calls": [
+  [
+   "1.95",
+   "Expected goals for Buffalo at 5-on-5, to Edmonton's 0.97"
+  ],
+  [
+   "+2.6",
+   "Goals saved above expected by Tristan Jarry, 25 of 26 shots"
+  ],
+  [
+   "2 of 3",
+   "Edmonton's goals that came on the power play"
+  ],
+  [
+   "58%",
+   "Buffalo's share of offensive zone time, to Edmonton's 42%"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

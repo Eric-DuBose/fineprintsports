@@ -1,0 +1,12 @@
+{
+  "x": "https://x.com/i/status/2131220312025178330",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4ef4nddsh2m",
+  "updated_at": "2026-12-11T02:51:36.195044+00:00",
+  "copy_editor": {
+    "verdict": "PASS",
+    "problems": [],
+    "before": "Knicks 114, Hornets 103\n\nNew York had an 11% chance with 7:57 left in the fourth quarter. Then Josh Hart and Landry Shamet hit three 25-foot jumpers.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #NewYorkForever #HiveMentality",
+    "after": "Knicks 114, Hornets 103\n\nNew York had an 11% chance with 7:57 left in the fourth quarter. Then Josh Hart and Landry Shamet hit three 25-foot jumpers.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #NewYorkForever #HiveMentality",
+    "model": "claude-sonnet-5-5"
+  }
+}

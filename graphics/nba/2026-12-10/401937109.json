@@ -1,0 +1,89 @@
+{
+ "text": "Wizards 106, Pacers 105\n\nWashington had a 13% chance with 3:43 left in the fourth. Trae Young finished with 26 points and 12 assists.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #ForTheDistrict #YesCers",
+ "alt": "The Fine Print NBA recap: Wizards 106, Pacers 105. Win-chance chart with the biggest swings, how rare the game was this season, every shot in order by quarter, deserved-to-win from shot quality, and each team's rotation. Washington's win chance bottomed at 13% with 3:43 left, when it trailed 97-92. Trae Young finished with 26 points and 12 assists, and his floater with 9.1 seconds left put the Wizards up 106-105.",
+ "gotn": false,
+ "facts": {
+  "game": "401937109",
+  "date": "2026-12-10",
+  "score": {
+   "WSH": 106,
+   "IND": 105
+  },
+  "pregame_home": 0.437027825747072,
+  "pregame_margin_home": -1.8,
+  "pregame_injuries": {
+   "WSH": [],
+   "IND": []
+  },
+  "low": [
+   0.1280411803985826,
+   "Q4 3:43",
+   -5
+  ],
+  "four_factors": {
+   "efg": 11.320373431702016,
+   "tovr": -7.501711852272408,
+   "orbr": -1.4778191222087986,
+   "ftr": 0.1496958193401744
+  },
+  "fine_print_margin": {
+   "team": "IND",
+   "points": 3.0
+  },
+  "luck3": {
+   "WSH": 0.8681191331556395,
+   "IND": 8.986556959091438
+  },
+  "luckft": {
+   "WSH": -0.823155498820288,
+   "IND": 1.0866427048406901
+  },
+  "win": "WSH",
+  "lose": "IND",
+  "nick": {
+   "WSH": "Wizards",
+   "IND": "Pacers"
+  },
+  "gotn": false,
+  "records": {
+   "WSH": "9-15",
+   "IND": "9-15"
+  },
+  "line_scores": {
+   "WSH": "22|32|24|28",
+   "IND": "28|26|26|25"
+  },
+  "biggest_runs": [
+   "15-0 IND Q1 7:09 to Q1 5:21",
+   "10-0 IND Q4 8:06 to Q4 4:33",
+   "8-0 WSH Q2 1:58 to Q2 0:53"
+  ],
+  "cold_spells": {
+   "WSH": [
+    9,
+    "Q4 7:46",
+    "Q4 3:30"
+   ],
+   "IND": [
+    8,
+    "Q1 10:02",
+    "Q1 7:38"
+   ]
+  },
+  "expected_points": {
+   "WSH": 109.2,
+   "IND": 112.2
+  },
+  "rarity_top_pct": {
+   "p_low": 16.9,
+   "p_late": 4.1,
+   "p_big": 2.6,
+   "p_swing": 2.9
+  },
+  "deck": "Washington's win chance bottomed at 13% with 3:43 left, when it trailed 97-92. Trae Young finished with 26 points and 12 assists, and his floater with 9.1 seconds left put the Wizards up 106-105.",
+  "kicker": "Trae Young's 6-footer with 9 seconds left won it"
+ },
+ "headline": "Wizards 106, Pacers 105",
+ "png": "NBA Recap IND at WSH.png",
+ "status": "auto"
+}

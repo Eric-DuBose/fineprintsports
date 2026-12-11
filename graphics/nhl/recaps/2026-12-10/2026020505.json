@@ -1,0 +1,125 @@
+{
+ "text": "Blue Jackets 7, Wild 4\n\nMinnesota had 36 shots on goal to Columbus's 22. Its second goalie let in 2.7 more goals than expected. Open the graphic for the rest.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #MNWild #CBJ",
+ "text_bsky": "Blue Jackets 7, Wild 4\n\nMinnesota had 36 shots on goal to Columbus's 22. Its second goalie let in 2.7 more goals than expected. Open the graphic for the rest.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #MNWild #CBJ",
+ "alt": "Recap graphic for Columbus 7, Minnesota 4. Shows Minnesota with 36 shots on goal to Columbus's 22, and 3.97 expected goals for Minnesota to 2.78 for Columbus. Deserve to Win gives Minnesota 76.5%. Minnesota's peak win chance was 39% with 11:30 left in the first. F. Gustavsson saved 6 of 10 shots, 2.7 goals worse than expected.",
+ "game_id": "2026020505",
+ "png": "2026020505.png",
+ "facts": {
+  "game_id": 2026020505,
+  "final": "Wild 4, Blue Jackets 7",
+  "winner": "Columbus",
+  "loser": "Minnesota",
+  "home": "Columbus",
+  "away": "Minnesota",
+  "game_of_the_night": false,
+  "records_after": {
+   "Minnesota": "21-7-6, 48 pts",
+   "Columbus": "14-14-1, 29 pts"
+  },
+  "shots_on_goal": {
+   "Minnesota": 36,
+   "Columbus": 22
+  },
+  "unblocked_shots": {
+   "Minnesota": 65,
+   "Columbus": 31
+  },
+  "xg_all": {
+   "Minnesota": 3.97,
+   "Columbus": 2.78
+  },
+  "xg_5v5": {
+   "Minnesota": 3.42,
+   "Columbus": 1.84
+  },
+  "deserve_to_win_pct": {
+   "Minnesota": 76.5,
+   "Columbus": 23.5
+  },
+  "pregame_win_chance_pct": {
+   "Minnesota": 57,
+   "Columbus": 43
+  },
+  "loser_peak_win_chance": {
+   "pct": 39,
+   "when": "11:30 left in the first"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   61,
+   76,
+   62,
+   79,
+   89,
+   80,
+   90,
+   82,
+   68,
+   97,
+   100
+  ],
+  "offensive_zone_time_pct": {
+   "Minnesota": 58,
+   "Columbus": 42
+  },
+  "faceoffs_won": {
+   "Minnesota": 32,
+   "Columbus": 26
+  },
+  "faceoff_impact_win_chance_points_to_away": 2.0,
+  "power_plays_goals": {
+   "Minnesota": "1 (0)",
+   "Columbus": "2 (2)"
+  },
+  "goalies": {
+   "CBJ": [
+    {
+     "name": "J. Greaves",
+     "saves": 32,
+     "shots": 36,
+     "gsax": -0.03,
+     "pctile_vs_nhl_starts": 47
+    }
+   ],
+   "MIN": [
+    {
+     "name": "J. Wallstedt",
+     "saves": 9,
+     "shots": 11,
+     "gsax": -1.04,
+     "pctile_vs_nhl_starts": 22
+    },
+    {
+     "name": "F. Gustavsson",
+     "saves": 6,
+     "shots": 10,
+     "gsax": -2.71,
+     "pctile_vs_nhl_starts": null
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Charlie Coyle",
+    "team": "CBJ",
+    "game_score": 2.76,
+    "line": "2 goals, 1 assist, 0.61 individual xG, 2 shots"
+   },
+   {
+    "name": "Conor Garland",
+    "team": "CBJ",
+    "game_score": 1.82,
+    "line": "1 goal, 1 assist, 0.53 individual xG, 1 shot"
+   },
+   {
+    "name": "Zach Werenski",
+    "team": "CBJ",
+    "game_score": 1.72,
+    "line": "1 goal, 1 assist, 0.06 individual xG, 1 shot"
+   }
+  ]
+ },
+ "headline": "Blue Jackets 7, Wild 4",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude"
+}

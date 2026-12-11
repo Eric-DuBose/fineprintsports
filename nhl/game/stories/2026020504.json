@@ -1,0 +1,25 @@
+{
+ "fine_print": "New York had 4.20 expected goals, a measure of shot quality, to Calgary's 2.12, and 40 shots to 24. Dustin Wolf stopped 38 of 40 for Calgary, 2.2 goals better than expected, and the Flames won 3-2.",
+ "vt": "Replaying every shot at league-average goaltending, New York wins 81.1% of the time. Calgary's finishing and Dustin Wolf in goal made the difference: three goals on 2.12 expected, and 38 saves on 40 shots.",
+ "post": "Dustin Wolf stopped 38 of 40 shots for Calgary. New York had more shots and better chances. Open it for the numbers.",
+ "alt": "Recap graphic for Calgary 3, New York 2. Shows Deserve to Win at 81.1% for New York and 18.9% for Calgary. New York had 40 shots on goal to Calgary's 24, and 4.20 expected goals to 2.12. Dustin Wolf saved 38 of 40 shots, 2.2 goals above expected.",
+ "calls": [
+  [
+   "81.1%",
+   "New York's Deserve to Win share, from replaying every shot"
+  ],
+  [
+   "63-36",
+   "Unblocked shot attempts, New York over Calgary"
+  ],
+  [
+   "+2.2",
+   "Goals saved above expected by Dustin Wolf, 38 of 40"
+  ],
+  [
+   "65%",
+   "Offensive zone time for New York"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2131217016493064564",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4eef7o62e25",
+  "updated_at": "2026-12-11T02:38:30.051083+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Wagner's line is wrong: the graphic shows 21 points but no assists or turnover total. '7 assists and 6 turnovers' appears nowhere in the facts, graphic or alt text, so it can't be checked. The deck says only three turnovers in the last five minutes.",
+      "Story says Chicago's win chance fell to 17%, but the 17% is the Bulls' low point, down 5 early in Q1. It is a low, not a fall to a final figure, and calling the Bulls 'Chicago' is fine but the framing is unclear to a casual fan.",
+      "Misses the better hook: Chicago was a 25% pregame underdog, trailed by 5 early, and won with a late run from a 99-99 tie."
+    ],
+    "before": "Bulls 106, Magic 101\n\nChicago's win chance fell to 17% in the first quarter. Franz Wagner finished with 21 points, 7 assists and 6 turnovers.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #SeeRed #MakeItMagic",
+    "after": "Bulls 106, Magic 101\n\nChicago was down 5 in the first quarter and gave itself a 17% win chance at the low point. Then the Bulls scored 7 of the last 9 points after a 99-99 tie.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #SeeRed #MakeItMagic",
+    "model": "claude-sonnet-5-5"
+  }
+}

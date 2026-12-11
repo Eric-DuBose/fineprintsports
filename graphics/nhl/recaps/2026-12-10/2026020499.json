@@ -1,0 +1,137 @@
+{
+ "text": "Oilers 3, Sabres 1\n\nBuffalo had 58% of the offensive zone time. Two of Edmonton's goals came on the power play. Open the graphic for the even-strength numbers.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #LetsGoOilers #Sabrehood",
+ "text_bsky": "Oilers 3, Sabres 1\n\nBuffalo had 58% of the offensive zone time. Two of Edmonton's goals came on the power play. Open the graphic for the even-strength numbers.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #LetsGoOilers #Sabrehood",
+ "alt": "Score graphic for Oilers 3, Sabres 1, Edmonton at Buffalo. Edmonton had 29 shots on goal to Buffalo's 26. Expected goals were 3.83 for Edmonton and 3.57 for Buffalo, but at 5-on-5 Buffalo had 1.95 to Edmonton's 0.97. Buffalo had 58% of offensive zone time to Edmonton's 42%. The Deserve to Win meter shows Buffalo at 64.9% and Edmonton at 35.1%. Tristan Jarry saved 25 of 26 shots, 2.6 goals above expected.",
+ "game_id": "2026020499",
+ "png": "2026020499.png",
+ "facts": {
+  "game_id": 2026020499,
+  "final": "Oilers 3, Sabres 1",
+  "winner": "Edmonton",
+  "loser": "Buffalo",
+  "home": "Buffalo",
+  "away": "Edmonton",
+  "game_of_the_night": false,
+  "records_after": {
+   "Edmonton": "23-7-4, 50 pts",
+   "Buffalo": "13-13-5, 31 pts"
+  },
+  "goals": [
+   {
+    "time": "1st 0:23",
+    "team": "EDM",
+    "scorer": "Connor McDavid",
+    "tag": ""
+   },
+   {
+    "time": "2nd 18:34",
+    "team": "EDM",
+    "scorer": "Connor McDavid",
+    "tag": "(PP)"
+   },
+   {
+    "time": "3rd 7:27",
+    "team": "EDM",
+    "scorer": "Leon Draisaitl",
+    "tag": "(PP)"
+   },
+   {
+    "time": "3rd 7:52",
+    "team": "BUF",
+    "scorer": "Tage Thompson",
+    "tag": ""
+   }
+  ],
+  "shots_on_goal": {
+   "Edmonton": 29,
+   "Buffalo": 26
+  },
+  "unblocked_shots": {
+   "Edmonton": 40,
+   "Buffalo": 44
+  },
+  "xg_all": {
+   "Edmonton": 3.83,
+   "Buffalo": 3.57
+  },
+  "xg_5v5": {
+   "Edmonton": 0.97,
+   "Buffalo": 1.95
+  },
+  "deserve_to_win_pct": {
+   "Edmonton": 35.1,
+   "Buffalo": 64.9
+  },
+  "pregame_win_chance_pct": {
+   "Edmonton": 46,
+   "Buffalo": 54
+  },
+  "loser_peak_win_chance": {
+   "pct": 44,
+   "when": "9:06 left in the first"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   39,
+   13,
+   2,
+   7
+  ],
+  "offensive_zone_time_pct": {
+   "Edmonton": 42,
+   "Buffalo": 58
+  },
+  "faceoffs_won": {
+   "Edmonton": 27,
+   "Buffalo": 26
+  },
+  "faceoff_impact_win_chance_points_to_away": 0.6,
+  "power_plays_goals": {
+   "Edmonton": "3 (2)",
+   "Buffalo": "4 (0)"
+  },
+  "goalies": {
+   "BUF": [
+    {
+     "name": "C. Ellis",
+     "saves": 26,
+     "shots": 29,
+     "gsax": -0.32,
+     "pctile_vs_nhl_starts": 38
+    }
+   ],
+   "EDM": [
+    {
+     "name": "T. Jarry",
+     "saves": 25,
+     "shots": 26,
+     "gsax": 2.57,
+     "pctile_vs_nhl_starts": 96
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Connor McDavid",
+    "team": "EDM",
+    "game_score": 2.17,
+    "line": "2 goals, 1.14 individual xG, 5 shots"
+   },
+   {
+    "name": "Leon Draisaitl",
+    "team": "EDM",
+    "game_score": 1.98,
+    "line": "1 goal, 1 assist, 1.35 individual xG, 5 shots"
+   },
+   {
+    "name": "Tristan Jarry",
+    "team": "EDM",
+    "game_score": 1.75,
+    "line": "25 saves on 26 shots, +2.6 goals saved above expected"
+   }
+  ]
+ },
+ "headline": "Oilers 3, Sabres 1",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude"
+}

@@ -1,0 +1,25 @@
+{
+ "fine_print": "Montréal's win chance peaked at 90% with 5:54 left in regulation, when it led 3-2. Cutter Gauthier tied it 24 seconds later, and Beckett Sennecke won it in overtime.",
+ "vt": "Replaying every shot at league-average goaltending, Anaheim wins 71.3% of the time. Montréal beat expectation, scoring three on 1.78 expected, while Anaheim scored four on 2.96.",
+ "post": "Montréal's win chance hit 90% with 5:54 left. Cutter Gauthier tied it, then Beckett Sennecke won it in overtime. The graphic tracks every swing.",
+ "alt": "Recap graphic for Anaheim's 4-3 overtime win over Montréal. Montréal's win chance peaks at 90% with 5:54 left, then drops to 57% after Cutter Gauthier ties it. Expected goals: Anaheim 2.96, Montréal 1.78. Deserve to Win: Anaheim 71.3%. Faceoffs won: Montréal 39, Anaheim 17.",
+ "calls": [
+  [
+   "90%",
+   "Montréal's best win chance, with 5:54 left"
+  ],
+  [
+   "2.96",
+   "Expected goals for Anaheim, to Montréal's 1.78"
+  ],
+  [
+   "39-17",
+   "Faceoffs won by Montréal, to Anaheim's 17"
+  ],
+  [
+   "2 of 3",
+   "Montréal goals scored on the power play"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

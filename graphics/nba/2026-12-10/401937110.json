@@ -1,0 +1,122 @@
+{
+ "text": "Nets 121, Pelicans 116\n\nBrooklyn had a 31% chance with 6:16 left in the fourth. Mikel Brown Jr. and Danny Wolf hit the big threes in overtime.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #NetsWorld #Pelicans",
+ "alt": "The Fine Print NBA recap: Nets 121, Pelicans 116. Win-chance chart with the biggest swings, how rare the game was this season, every shot in order by quarter, deserved-to-win from shot quality, and each team's rotation. Brooklyn and New Orleans were tied 108-108 after regulation. Mikel Brown Jr. and Danny Wolf hit three-pointers in overtime, and the Nets outscored the Pelicans 13-8 in the extra period.",
+ "gotn": false,
+ "facts": {
+  "game": "401937110",
+  "date": "2026-12-10",
+  "score": {
+   "BKN": 121,
+   "NO": 116
+  },
+  "pregame_home": 0.5656860967014314,
+  "pregame_margin_home": 1.9,
+  "pregame_injuries": {
+   "BKN": [
+    [
+     "Nolan Traore",
+     "Out",
+     0.7
+    ]
+   ],
+   "NO": []
+  },
+  "low": [
+   0.3138297671983513,
+   "Q4 6:16",
+   -4
+  ],
+  "swings": [
+   [
+    "Q4 0:05",
+    "Julius Randle makes two point shot",
+    0.357
+   ],
+   [
+    "Q4 0:02",
+    "Julius Randle personal foul",
+    -0.365
+   ],
+   [
+    "OT 3:06",
+    "Mikel Brown Jr. makes 25-foot three pointer",
+    0.155
+   ],
+   [
+    "OT 2:48",
+    "Zion Williamson makes driving layup",
+    -0.167
+   ],
+   [
+    "OT 2:21",
+    "Danny Wolf makes 25-foot three point step back jumpshot",
+    0.176
+   ]
+  ],
+  "four_factors": {
+   "efg": 6.5353938713252875,
+   "tovr": -9.83447305500234,
+   "orbr": 7.773538906406978,
+   "ftr": -2.6073653766786737
+  },
+  "fine_print_margin": {
+   "team": "NO",
+   "points": 10.3
+  },
+  "luck3": {
+   "BKN": 0.16794425087108422,
+   "NO": 0.8759581881533105
+  },
+  "luckft": {
+   "BKN": 1.7297083454795885,
+   "NO": 1.0061119559045686
+  },
+  "win": "BKN",
+  "lose": "NO",
+  "nick": {
+   "BKN": "Nets",
+   "NO": "Pelicans"
+  },
+  "gotn": false,
+  "records": {
+   "BKN": "8-15",
+   "NO": "7-18"
+  },
+  "line_scores": {
+   "BKN": "25|28|25|30|13",
+   "NO": "29|24|26|29|8"
+  },
+  "biggest_runs": [
+   "10-0 NO Q1 3:07 to Q1 0:06",
+   "9-0 BKN OT 2:21 to OT 0:12",
+   "8-0 NO Q2 3:08 to Q2 2:12"
+  ],
+  "cold_spells": {
+   "BKN": [
+    6,
+    "Q1 2:57",
+    "Q2 11:38"
+   ],
+   "NO": [
+    5,
+    "Q2 9:37",
+    "Q2 8:43"
+   ]
+  },
+  "expected_points": {
+   "BKN": 112.2,
+   "NO": 122.6
+  },
+  "rarity_top_pct": {
+   "p_low": 47.5,
+   "p_late": 2.3,
+   "p_big": 5.0,
+   "p_swing": 0.9
+  },
+  "deck": "Brooklyn and New Orleans were tied 108-108 after regulation. Mikel Brown Jr. and Danny Wolf hit three-pointers in overtime, and the Nets outscored the Pelicans 13-8 in the extra period.",
+  "kicker": "Nets' 9-0 run in overtime decided it"
+ },
+ "headline": "Nets 121, Pelicans 116",
+ "png": "NBA Recap NO at BKN.png",
+ "status": "held: fits on the page"
+}

@@ -50,8 +50,38 @@ def team_games(ev, sh):
                              xf_reg=g.xg[m & reg & ~g.empty_net].sum(), xa_reg=g.xg[o & reg & ~g.empty_net].sum(),
                              xf5=g.xg[m & five].sum(), xa5=g.xg[o & five].sum(),
                              gf5=g.goal[m & five].sum(), ga5=g.goal[o & five].sum(),
+                             ff5=int((m & five).sum()), fa5=int((o & five).sum()),
                              gf=g.goal[m].sum(), ga=g.goal[o].sum()))
     return pd.DataFrame(rows).sort_values("gid")
+
+
+def situations(ev, team):
+    """The little things, this season: home and road records, when scoring first, when leading or trailing after two
+    periods, one-goal games, third-period goal difference. Records are W-L-OTL (shootout result counted as the NHL does)."""
+    T = pregame.table().set_index("gid")
+    tid = REV[team]
+    e = ev[(ev.season == pregame.SEASON) & ((ev.home_id == tid) | (ev.away_id == tid))]
+    gl = e[(e.type == "goal") & (e.period_type != "SO")].sort_values(["game_id", "period", "sec", "idx"])
+    rec = {k: [0, 0, 0] for k in ("home", "road", "scored_first", "allowed_first", "led_after_2", "trailed_after_2", "one_goal")}
+    p3 = 0
+    for gid, g in e.groupby("game_id"):
+        if gid not in T.index: continue
+        x = T.loc[gid]; home = int(g.home_id.iloc[0]) == tid
+        won = (x.hw == 1) == home
+        slot = 0 if won else (2 if x.decision != "REG" else 1)
+        gg = gl[gl.game_id == gid]
+        mine = gg.team_id == tid
+        keys = ["home" if home else "road"]
+        if len(gg): keys.append("scored_first" if mine.iloc[0] else "allowed_first")
+        d2 = int(mine[gg.period <= 2].sum() - (~mine)[gg.period <= 2].sum())
+        if d2 > 0: keys.append("led_after_2")
+        if d2 < 0: keys.append("trailed_after_2")
+        if abs((x.hg - x.ag)) <= 1 or x.decision != "REG": keys.append("one_goal")
+        for k in keys: rec[k][slot] += 1
+        p3 += int(mine[gg.period == 3].sum() - (~mine)[gg.period == 3].sum())
+    out = {k: "-".join(map(str, v)) for k, v in rec.items()}
+    out["third_period_diff"] = p3
+    return out
 
 
 def rank_of(vals, team, low=False):
@@ -175,7 +205,7 @@ def context():
     return _CTX
 
 
-def build(away, home, date, standings):
+def build(away, home, date, standings, starters=None):
     X = context()
     ev, sh, st, TG = X["ev"], X["sh"], X["st"], X["TG"]
     S = pd.read_csv(ROOT / standings).set_index("team")
@@ -184,11 +214,13 @@ def build(away, home, date, standings):
     def agg(g):
         return dict(xf=g.xf.mean(), xa=g.xa.mean(), gf5=100 * g.gf5.sum() / max(g.gf5.sum() + g.ga5.sum(), 1),
                     xg5=100 * g.xf5.sum() / (g.xf5.sum() + g.xa5.sum()), fin=g.gf.sum() - g.xf.sum(),
-                    xf_reg=g.xf_reg.mean(), xa_reg=g.xa_reg.mean(), gp=len(g))
+                    xf_reg=g.xf_reg.mean(), xa_reg=g.xa_reg.mean(), gp=len(g),
+                    ff5=100 * g.ff5.sum() / (g.ff5.sum() + g.fa5.sum()))
     A = {t: (agg(g), agg(g.tail(10))) for t, g in TG.groupby("team")}
     METRICS = {  # key: (label, source, low is better, format)
         "gf": ("Goals for per game", "st", False, "{:.2f}"), "ga": ("Goals against per game", "st", True, "{:.2f}"),
         "pp": ("Power play %", "st", False, "{:.1f}"), "pk": ("Penalty kill %", "st", False, "{:.1f}"),
+        "ff5": ("5-on-5 shot share %", "A", False, "{:.1f}"),
         "xg5": ("5-on-5 xG share %", "A", False, "{:.1f}"), "gf5": ("5-on-5 goal share %", "A", False, "{:.1f}"),
         "xf": ("xG created per game", "A", False, "{:.2f}"), "xa": ("xG allowed per game", "A", True, "{:.2f}"),
     }
@@ -223,6 +255,9 @@ def build(away, home, date, standings):
         lg_ = last.iloc[-1]
         teams[t]["last_game"] = dict(gid=int(lg_.gid), opp=lg_.opp, home=bool(lg_.home), gf=int(lg_.gf), ga=int(lg_.ga))
 
+    for t in (away, home):
+        teams[t]["situations"] = situations(ev, t)
+
     # ---- head to head, this season and last
     T = pregame.table()
     hh = T[((T.h == REV[home]) & (T.a == REV[away])) | ((T.h == REV[away]) & (T.a == REV[home]))]
@@ -248,6 +283,10 @@ def build(away, home, date, standings):
         faced = faced[(faced.home_id == REV[t]) | (faced.away_id == REV[t])]
         starts = faced.groupby("game_id").goalie_id.agg(lambda x: x.value_counts().index[0])
         gid = int(starts.tail(5).value_counts().index[0])   # likely starter: most starts in the last five
+        confirmed = False
+        if starters and starters.get(t):
+            hit = [int(k) for k, v in P.items() if v == starters[t] and k in G.index]
+            if hit: gid, confirmed = hit[0], True
         row = G.loc[gid]
         mine = gg.loc[gid].sort_index()
         l10 = mine.tail(10)
@@ -257,7 +296,8 @@ def build(away, home, date, standings):
                           ga=int(row.ga), gsax_per_gp=round(float(row.gsax / row.gp), 2), rank=rk, of=int(len(Q)),
                           last10_gsax=round(float((l10.xga - l10.ga).sum()), 1), last10_gp=int(len(l10)),
                           sv=round(1 - sv.goal.sum() / len(sv), 3), starts_last5=int((starts.tail(5) == gid).sum()),
-                          status="likely starter (not confirmed)")
+                          status="confirmed starter" if confirmed else "likely starter (not confirmed)", confirmed=confirmed,
+                          pid=gid)
 
     # ---- pregame model v2 win chance
     R, lr, ntrain = X["R"], X["lr"], X["ntrain"]
@@ -327,8 +367,10 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("away"); ap.add_argument("home"); ap.add_argument("date")
     ap.add_argument("--standings", required=True)
+    ap.add_argument("--starters", help='confirmed starters, "BOS=Michael DiPietro;TBL=Andrei Vasilevskiy"')
     a = ap.parse_args()
-    F = build(a.away, a.home, a.date, a.standings)
+    st_ = dict(x.split("=", 1) for x in a.starters.split(";")) if a.starters else None
+    F = build(a.away, a.home, a.date, a.standings, st_)
     out = ROOT / "out" / "preview" / f"{a.date}_{a.away}_at_{a.home}"
     out.mkdir(parents=True, exist_ok=True)
     (out / "facts.json").write_text(json.dumps(F, indent=1, default=str))

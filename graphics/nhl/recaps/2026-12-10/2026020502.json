@@ -1,0 +1,113 @@
+{
+ "text": "Bruins 5, Lightning 1\n\nTampa Bay spent 62% of the time in the offensive zone and fired 35 shots. Boston still came out ahead. Open the graphic to see how.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #NHLBruins #GoBolts",
+ "text_bsky": "Bruins 5, Lightning 1\n\nTampa Bay spent 62% of the time in the offensive zone and fired 35 shots. Boston still came out ahead. Open the graphic to see how.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #NHLBruins #GoBolts",
+ "alt": "Recap graphic for Boston's 5-1 win over Tampa Bay. A Deserve to Win meter shows Tampa Bay at 77.4% and Boston at 22.6%. Expected goals (xG) were 3.83 for Tampa Bay and 3.08 for Boston. Shots on goal were 35 for Tampa Bay and 30 for Boston. Michael DiPietro stopped 34 of 35 shots, 2.8 goals better than expected. Four callouts list the key numbers.",
+ "game_id": "2026020502",
+ "png": "2026020502.png",
+ "facts": {
+  "game_id": 2026020502,
+  "final": "Bruins 5, Lightning 1",
+  "winner": "Boston",
+  "loser": "Tampa Bay",
+  "home": "Tampa Bay",
+  "away": "Boston",
+  "game_of_the_night": false,
+  "records_after": {
+   "Boston": "18-11-1, 37 pts",
+   "Tampa Bay": "17-10-3, 37 pts"
+  },
+  "shots_on_goal": {
+   "Boston": 30,
+   "Tampa Bay": 35
+  },
+  "unblocked_shots": {
+   "Boston": 34,
+   "Tampa Bay": 42
+  },
+  "xg_all": {
+   "Boston": 3.08,
+   "Tampa Bay": 3.83
+  },
+  "xg_5v5": {
+   "Boston": 1.85,
+   "Tampa Bay": 2.2
+  },
+  "deserve_to_win_pct": {
+   "Boston": 22.6,
+   "Tampa Bay": 77.4
+  },
+  "pregame_win_chance_pct": {
+   "Boston": 37,
+   "Tampa Bay": 63
+  },
+  "loser_peak_win_chance": {
+   "pct": 47,
+   "when": "14:12 left in the first"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   46,
+   28,
+   43,
+   20,
+   1,
+   0
+  ],
+  "offensive_zone_time_pct": {
+   "Boston": 38,
+   "Tampa Bay": 62
+  },
+  "faceoffs_won": {
+   "Boston": 33,
+   "Tampa Bay": 28
+  },
+  "faceoff_impact_win_chance_points_to_away": 5.9,
+  "power_plays_goals": {
+   "Boston": "2 (1)",
+   "Tampa Bay": "3 (0)"
+  },
+  "goalies": {
+   "TBL": [
+    {
+     "name": "A. Vasilevskiy",
+     "saves": 26,
+     "shots": 30,
+     "gsax": -1.88,
+     "pctile_vs_nhl_starts": 11
+    }
+   ],
+   "BOS": [
+    {
+     "name": "M. DiPietro",
+     "saves": 34,
+     "shots": 35,
+     "gsax": 2.83,
+     "pctile_vs_nhl_starts": 97
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Michael DiPietro",
+    "team": "BOS",
+    "game_score": 2.65,
+    "line": "34 saves on 35 shots, +2.8 goals saved above expected"
+   },
+   {
+    "name": "Frederic Brunet",
+    "team": "BOS",
+    "game_score": 1.88,
+    "line": "2 assists, 0.00 individual xG, 1 shot"
+   },
+   {
+    "name": "Fraser Minten",
+    "team": "BOS",
+    "game_score": 1.76,
+    "line": "1 goal, 1 assist, 0.18 individual xG, 1 shot"
+   }
+  ]
+ },
+ "headline": "Bruins 5, Lightning 1",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude"
+}

@@ -1,0 +1,25 @@
+{
+ "fine_print": "At 5-on-5 the two teams were even, with Pittsburgh at 1.70 expected goals (xG) to Florida's 1.66. Florida's 2-0 win came on Markstrom's 25 saves, 2.5 goals better than expected.",
+ "vt": "Replaying every shot at league-average goaltending, Pittsburgh wins 56.9% of the time. Pittsburgh put up 2.51 expected goals and scored none, while Markstrom saved all 25 shots he faced.",
+ "post": "Pittsburgh had the edge on even-strength chances and still lost. Jacob Markstrom stopped all 25 shots he faced. Open the graphic for the numbers.",
+ "alt": "Recap graphic for Florida 2, Pittsburgh 0. Shows Jacob Markstrom's 25 saves on 25 shots, 2.5 goals better than expected. Pittsburgh had 46 unblocked shot attempts to Florida's 44 and 1.70 expected goals at 5-on-5 to Florida's 1.66. Pittsburgh's Deserve to Win share is 56.9%, Florida's 43.1%. Pittsburgh's win chance peaked at 11% with 4:42 left.",
+ "calls": [
+  [
+   "+2.5",
+   "Goals saved above expected by J. Markstrom, 25 of 25 saves"
+  ],
+  [
+   "1.70",
+   "Pittsburgh 5-on-5 expected goals, Florida at 1.66"
+  ],
+  [
+   "46-44",
+   "Unblocked shot attempts, Pittsburgh ahead of Florida"
+  ],
+  [
+   "11%",
+   "Pittsburgh's peak win chance, with 4:42 left"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

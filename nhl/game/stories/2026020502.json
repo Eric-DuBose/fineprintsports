@@ -1,0 +1,25 @@
+{
+ "fine_print": "Tampa Bay outshot Boston 35-30 and won the expected-goals (xG) battle 3.83 to 3.08. Boston turned its 3.08 into five goals, and Michael DiPietro stopped 34 of 35 shots.",
+ "vt": "Replaying every shot at league-average goaltending, Boston wins 22.6% of the time. Boston's finishing turned 3.08 expected goals into five, and DiPietro's 34 saves on 35 shots did the rest of the work.",
+ "post": "Tampa Bay spent 62% of the time in the offensive zone and fired 35 shots. Boston still came out ahead. Open the graphic to see how.",
+ "alt": "Recap graphic for Boston's 5-1 win over Tampa Bay. A Deserve to Win meter shows Tampa Bay at 77.4% and Boston at 22.6%. Expected goals (xG) were 3.83 for Tampa Bay and 3.08 for Boston. Shots on goal were 35 for Tampa Bay and 30 for Boston. Michael DiPietro stopped 34 of 35 shots, 2.8 goals better than expected. Four callouts list the key numbers.",
+ "calls": [
+  [
+   "35-30",
+   "Shots on goal, Tampa Bay over Boston"
+  ],
+  [
+   "3.83",
+   "Expected goals for Tampa Bay, to Boston's 3.08"
+  ],
+  [
+   "+2.8",
+   "Goals saved above expected by DiPietro, 34 of 35"
+  ],
+  [
+   "47%",
+   "Tampa Bay's peak win chance, 14:12 left in the first"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

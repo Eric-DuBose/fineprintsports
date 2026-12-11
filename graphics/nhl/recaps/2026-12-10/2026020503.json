@@ -1,0 +1,123 @@
+{
+ "text": "Panthers 2, Penguins 0\n\nPittsburgh had the edge on even-strength chances and still lost. Jacob Markstrom stopped all 25 shots he faced. Open the graphic for the numbers.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #LetsGoPens #TimeToHunt",
+ "text_bsky": "Panthers 2, Penguins 0\n\nPittsburgh had the edge on even-strength chances and still lost. Jacob Markstrom stopped all 25 shots he faced. Open the graphic for the numbers.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #LetsGoPens #TimeToHunt",
+ "alt": "Recap graphic for Florida 2, Pittsburgh 0. Shows Jacob Markstrom's 25 saves on 25 shots, 2.5 goals better than expected. Pittsburgh had 46 unblocked shot attempts to Florida's 44 and 1.70 expected goals at 5-on-5 to Florida's 1.66. Pittsburgh's Deserve to Win share is 56.9%, Florida's 43.1%. Pittsburgh's win chance peaked at 11% with 4:42 left.",
+ "game_id": "2026020503",
+ "png": "2026020503.png",
+ "facts": {
+  "game_id": 2026020503,
+  "final": "Penguins 0, Panthers 2",
+  "winner": "Florida",
+  "loser": "Pittsburgh",
+  "home": "Florida",
+  "away": "Pittsburgh",
+  "game_of_the_night": false,
+  "records_after": {
+   "Pittsburgh": "12-18-2, 26 pts",
+   "Florida": "19-10-3, 41 pts"
+  },
+  "goals": [
+   {
+    "time": "3rd 15:15",
+    "team": "FLA",
+    "scorer": "Carter Verhaeghe",
+    "tag": ""
+   },
+   {
+    "time": "3rd 17:36",
+    "team": "FLA",
+    "scorer": "Aleksander Barkov",
+    "tag": "(EN)"
+   }
+  ],
+  "shots_on_goal": {
+   "Pittsburgh": 25,
+   "Florida": 28
+  },
+  "unblocked_shots": {
+   "Pittsburgh": 46,
+   "Florida": 44
+  },
+  "xg_all": {
+   "Pittsburgh": 2.51,
+   "Florida": 2.73
+  },
+  "xg_5v5": {
+   "Pittsburgh": 1.7,
+   "Florida": 1.66
+  },
+  "deserve_to_win_pct": {
+   "Pittsburgh": 56.9,
+   "Florida": 43.1
+  },
+  "pregame_win_chance_pct": {
+   "Pittsburgh": 52,
+   "Florida": 48
+  },
+  "loser_peak_win_chance": {
+   "pct": 11,
+   "when": "4:42 left"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   88,
+   100
+  ],
+  "offensive_zone_time_pct": {
+   "Pittsburgh": 52,
+   "Florida": 48
+  },
+  "faceoffs_won": {
+   "Pittsburgh": 24,
+   "Florida": 35
+  },
+  "faceoff_impact_win_chance_points_to_away": -4.0,
+  "power_plays_goals": {
+   "Pittsburgh": "3 (0)",
+   "Florida": "1 (0)"
+  },
+  "goalies": {
+   "FLA": [
+    {
+     "name": "J. Markstrom",
+     "saves": 25,
+     "shots": 25,
+     "gsax": 2.51,
+     "pctile_vs_nhl_starts": 96
+    }
+   ],
+   "PIT": [
+    {
+     "name": "A. Silovs",
+     "saves": 26,
+     "shots": 27,
+     "gsax": 1.11,
+     "pctile_vs_nhl_starts": 76
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Jacob Markstrom",
+    "team": "FLA",
+    "game_score": 2.5,
+    "line": "25 saves on 25 shots, +2.5 goals saved above expected"
+   },
+   {
+    "name": "Aleksander Barkov",
+    "team": "FLA",
+    "game_score": 2.11,
+    "line": "1 goal, 1 assist, 0.93 individual xG, 3 shots"
+   },
+   {
+    "name": "Arturs Silovs",
+    "team": "PIT",
+    "game_score": 1.85,
+    "line": "26 saves on 27 shots, +1.1 goals saved above expected"
+   }
+  ]
+ },
+ "headline": "Panthers 2, Penguins 0",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude"
+}

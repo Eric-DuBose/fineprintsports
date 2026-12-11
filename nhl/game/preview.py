@@ -28,6 +28,7 @@ N_SIMS, SEED = 10_000, 20261210
 SHRINK_GP = 10       # games of league-average play added to each team's rates
 OT_RATE = 2.2        # 3-on-3 scoring pace vs regulation, set so ~2 in 3 overtimes end before a shootout, as in the data (sim_ot_decided_in_ot vs data_ot_decided_in_ot)
 K = 16             # regulation goals per side tracked (P(16+) is negligible)
+HQ_XG = 0.15       # a high-quality shot: one the xG model gives a 15% or better chance of going in
 GOALIE_MIN_GP = 8    # goalies ranked among those with this many games this season
 REV = {v: k for k, v in pregame.ID.items()}
 
@@ -51,36 +52,112 @@ def team_games(ev, sh):
                              xf5=g.xg[m & five].sum(), xa5=g.xg[o & five].sum(),
                              gf5=g.goal[m & five].sum(), ga5=g.goal[o & five].sum(),
                              ff5=int((m & five).sum()), fa5=int((o & five).sum()),
+                             hq5=int((m & five & (g.xg >= HQ_XG)).sum()), hqa5=int((o & five & (g.xg >= HQ_XG)).sum()),
                              gf=g.goal[m].sum(), ga=g.goal[o].sum()))
     return pd.DataFrame(rows).sort_values("gid")
 
 
-def situations(ev, team):
-    """The little things, this season: home and road records, when scoring first, when leading or trailing after two
-    periods, one-goal games, third-period goal difference. Records are W-L-OTL (shootout result counted as the NHL does)."""
+LITTLE = [  # key, label, lower is better
+    ("lead_pct", "Share of game time spent leading", False), ("trail_pct", "Share of game time spent trailing", True),
+    ("first_goal_pct", "Games scoring the first goal", False), ("win_scoring_first", "Record when scoring first", False),
+    ("win_allowing_first", "Record when allowing the first goal", False), ("comeback_wins", "Wins after trailing", False),
+    ("blown_leads", "Losses after leading", True), ("led_after_2", "Record leading after 2 periods", False),
+    ("trailed_after_2", "Record trailing after 2 periods", False), ("p1_diff", "1st-period goal difference", False),
+    ("p3_diff", "3rd-period goal difference", False), ("first5_diff", "Goal difference, first 5 minutes", False),
+    ("past_reg", "Record in overtime and shootouts", False), ("one_goal", "Record in one-goal games", False),
+    ("after_loss", "Record in the game after a loss", False), ("shg_for", "Shorthanded goals scored", False),
+    ("shg_against", "Shorthanded goals allowed", True), ("pen_diff", "Power plays drawn minus given", False),
+    ("extra_attacker_for", "Goals scored with the goalie pulled", False), ("en_against", "Empty-net goals allowed", True),
+    ("home", "Home record", False), ("road", "Road record", False),
+]
+
+
+def little_things(ev):
+    """The little things for every team this season: {team: {key: {label, disp, val, rank}}}. Records are W-L-OTL and
+    rank by points share; shares and differences rank by value. Regulation and overtime goals only (no shootout goals)."""
     T = pregame.table().set_index("gid")
-    tid = REV[team]
-    e = ev[(ev.season == pregame.SEASON) & ((ev.home_id == tid) | (ev.away_id == tid))]
+    e = ev[ev.season == pregame.SEASON]
     gl = e[(e.type == "goal") & (e.period_type != "SO")].sort_values(["game_id", "period", "sec", "idx"])
-    rec = {k: [0, 0, 0] for k in ("home", "road", "scored_first", "allowed_first", "led_after_2", "trailed_after_2", "one_goal")}
-    p3 = 0
-    for gid, g in e.groupby("game_id"):
+    pn = e[(e.type == "penalty") & e.pen_min.isin([2, 4])]
+    recs = {}
+    for gid, g in gl.groupby("game_id"):
         if gid not in T.index: continue
-        x = T.loc[gid]; home = int(g.home_id.iloc[0]) == tid
-        won = (x.hw == 1) == home
-        slot = 0 if won else (2 if x.decision != "REG" else 1)
-        gg = gl[gl.game_id == gid]
-        mine = gg.team_id == tid
-        keys = ["home" if home else "road"]
-        if len(gg): keys.append("scored_first" if mine.iloc[0] else "allowed_first")
-        d2 = int(mine[gg.period <= 2].sum() - (~mine)[gg.period <= 2].sum())
-        if d2 > 0: keys.append("led_after_2")
-        if d2 < 0: keys.append("trailed_after_2")
-        if abs((x.hg - x.ag)) <= 1 or x.decision != "REG": keys.append("one_goal")
-        for k in keys: rec[k][slot] += 1
-        p3 += int(mine[gg.period == 3].sum() - (~mine)[gg.period == 3].sum())
-    out = {k: "-".join(map(str, v)) for k, v in rec.items()}
-    out["third_period_diff"] = p3
+        x = T.loc[gid]; h, a = int(x.h), int(x.a)
+        t = ((g.period - 1) * 1200 + g.sec).values; home = (g.team_id == h).values
+        sit = pd.to_numeric(g.situation, errors="coerce").fillna(1551).astype(int).astype(str).str.zfill(4).values
+        endt = 3600
+        for tid, is_home in ((h, True), (a, False)):
+            mine = home == is_home
+            won = (x.hw == 1) == is_home
+            slot = 0 if won else (2 if x.decision != "REG" else 1)
+            d = 0; lead = trail = 0; prev = 0; led = trailed = False
+            for tt, m in zip(t, mine):
+                tt = min(tt, endt)
+                if d > 0: lead += tt - prev
+                if d < 0: trail += tt - prev
+                prev = tt; d += 1 if m else -1
+                led |= d > 0; trailed |= d < 0
+            if d > 0: lead += endt - prev
+            if d < 0: trail += endt - prev
+            per = g.period.values
+            pd_ = lambda k: int(mine[per == k].sum() - (~mine)[per == k].sum())
+            d2 = pd_(1) + pd_(2)
+            own_sk = lambda s_: int(s_[2]) if is_home else int(s_[1])
+            opp_sk = lambda s_: int(s_[1]) if is_home else int(s_[2])
+            own_g = lambda s_: s_[3] if is_home else s_[0]
+            opp_g = lambda s_: s_[0] if is_home else s_[3]
+            r = dict(gid=gid, home=is_home, slot=slot, lead=lead, trail=trail, first=bool(mine[0]), led=led, trailed=trailed,
+                     d2=d2, p1=pd_(1), p3=pd_(3), first5=int(mine[t < 300].sum() - (~mine)[t < 300].sum()),
+                     past_reg=x.decision != "REG", one_goal=(abs(x.hg - x.ag) <= 1) or x.decision != "REG",
+                     shg_for=sum(1 for s_, m in zip(sit, mine) if m and own_sk(s_) < opp_sk(s_) and opp_g(s_) != "0" and own_g(s_) != "0"),
+                     shg_against=sum(1 for s_, m in zip(sit, mine) if not m and opp_sk(s_) < own_sk(s_) and own_g(s_) != "0" and opp_g(s_) != "0"),
+                     extra_for=sum(1 for s_, m in zip(sit, mine) if m and own_g(s_) == "0"),
+                     en_against=sum(1 for s_, m in zip(sit, mine) if not m and own_g(s_) == "0"),
+                     pen=int((pn[pn.game_id == gid].team_id != tid).sum() - (pn[pn.game_id == gid].team_id == tid).sum()))
+            recs.setdefault(pregame.ID[tid], []).append(r)
+    out = {}
+    for team, rs in recs.items():
+        R = pd.DataFrame(rs).sort_values("gid")
+        def rec(mask):
+            w = [int(((R.slot == k) & mask).sum()) for k in (0, 1, 2)]
+            n = sum(w); return "-".join(map(str, w)), ((2 * w[0] + w[2]) / (2 * n) if n else np.nan)
+        after_loss = (R.slot.shift(1) != 0) & R.slot.shift(1).notna()
+        n = len(R)
+        vals = {
+            "lead_pct": (f"{100 * R.lead.sum() / (3600 * n):.0f}%", R.lead.sum() / n),
+            "trail_pct": (f"{100 * R.trail.sum() / (3600 * n):.0f}%", R.trail.sum() / n),
+            "first_goal_pct": (f"{int(R['first'].sum())} of {n}", R["first"].mean()),
+            "win_scoring_first": rec(R["first"]), "win_allowing_first": rec(~R["first"]),
+            "comeback_wins": (str(int(((R.slot == 0) & R.trailed).sum())), ((R.slot == 0) & R.trailed).sum()),
+            "blown_leads": (str(int(((R.slot != 0) & R.led).sum())), ((R.slot != 0) & R.led).sum()),
+            "led_after_2": rec(R.d2 > 0), "trailed_after_2": rec(R.d2 < 0),
+            "p1_diff": (f"{int(R.p1.sum()):+d}", R.p1.sum()), "p3_diff": (f"{int(R.p3.sum()):+d}", R.p3.sum()),
+            "first5_diff": (f"{int(R.first5.sum()):+d}", R.first5.sum()),
+            "past_reg": rec(R.past_reg), "one_goal": rec(R.one_goal), "after_loss": rec(after_loss),
+            "shg_for": (str(int(R.shg_for.sum())), R.shg_for.sum()), "shg_against": (str(int(R.shg_against.sum())), R.shg_against.sum()),
+            "pen_diff": (f"{int(R.pen.sum()):+d}", R.pen.sum()),
+            "extra_attacker_for": (str(int(R.extra_for.sum())), R.extra_for.sum()),
+            "en_against": (str(int(R.en_against.sum())), R.en_against.sum()),
+            "home": rec(R.home), "road": rec(~R.home),
+        }
+        out[team] = vals
+    res = {}
+    for team in out:
+        res[team] = {}
+        for k, lbl, low in LITTLE:
+            allv = sorted((float(out[t][k][1]) for t in out if out[t][k][1] == out[t][k][1]), reverse=not low)
+            v = float(out[team][k][1])
+            res[team][k] = dict(label=lbl, disp=out[team][k][0], val=round(v, 4) if v == v else None,
+                                rank=(1 + allv.index(v)) if v == v else None, low=low)
+    return res
+
+
+def situations(ev, team):
+    X = context()
+    L = X["little"][team]
+    out = {k: L[k]["disp"] for k in ("home", "road", "led_after_2", "trailed_after_2", "one_goal")}
+    out.update(scored_first=L["win_scoring_first"]["disp"], allowed_first=L["win_allowing_first"]["disp"],
+               third_period_diff=int(L["p3_diff"]["disp"]))
     return out
 
 
@@ -202,6 +279,7 @@ def context():
         R = pregame.ratings(T); lr, ntrain = pregame.fit(T)
         _CTX.update(ev=ev, sh=sh, st=st, TG=team_games(ev, sh), T=T, R=R, lr=lr, ntrain=ntrain,
                     en=en_table(ev), tie=reg_tie_share(ev), ot=ot_check(ev))
+        _CTX["little"] = little_things(ev)
     return _CTX
 
 
@@ -215,13 +293,15 @@ def build(away, home, date, standings, starters=None):
         return dict(xf=g.xf.mean(), xa=g.xa.mean(), gf5=100 * g.gf5.sum() / max(g.gf5.sum() + g.ga5.sum(), 1),
                     xg5=100 * g.xf5.sum() / (g.xf5.sum() + g.xa5.sum()), fin=g.gf.sum() - g.xf.sum(),
                     xf_reg=g.xf_reg.mean(), xa_reg=g.xa_reg.mean(), gp=len(g),
-                    ff5=100 * g.ff5.sum() / (g.ff5.sum() + g.fa5.sum()))
+                    ff5=100 * g.ff5.sum() / (g.ff5.sum() + g.fa5.sum()),
+                    hq5=100 * g.hq5.sum() / max(g.hq5.sum() + g.hqa5.sum(), 1))
     A = {t: (agg(g), agg(g.tail(10))) for t, g in TG.groupby("team")}
     METRICS = {  # key: (label, source, low is better, format)
         "gf": ("Goals for per game", "st", False, "{:.2f}"), "ga": ("Goals against per game", "st", True, "{:.2f}"),
         "pp": ("Power play %", "st", False, "{:.1f}"), "pk": ("Penalty kill %", "st", False, "{:.1f}"),
         "ff5": ("5-on-5 shot share %", "A", False, "{:.1f}"),
-        "xg5": ("5-on-5 xG share %", "A", False, "{:.1f}"), "gf5": ("5-on-5 goal share %", "A", False, "{:.1f}"),
+        "xg5": ("5-on-5 xG share %", "A", False, "{:.1f}"),
+        "hq5": ("5-on-5 high-quality shot share %", "A", False, "{:.1f}"), "gf5": ("5-on-5 goal share %", "A", False, "{:.1f}"),
         "xf": ("xG created per game", "A", False, "{:.2f}"), "xa": ("xG allowed per game", "A", True, "{:.2f}"),
     }
     def val(t, k, i):
@@ -257,6 +337,7 @@ def build(away, home, date, standings, starters=None):
 
     for t in (away, home):
         teams[t]["situations"] = situations(ev, t)
+        teams[t]["little"] = X["little"][t]
 
     # ---- head to head, this season and last
     T = pregame.table()

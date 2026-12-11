@@ -18,13 +18,14 @@ from visual.cards import shell, render   # noqa: E402
 from visual.phone.nhl_preview_charts import Plot, CSS, W, PAPER, INK, MUTE, GRID, RED, esc   # noqa: E402
 from visual.phone import nhl_preview   # noqa: E402
 
-ORDER = ["hook", "grid", "finish", "funnel", "special", "goalies", "little", "ladder", "full"]
+ORDER = ["pick", "ladder", "finish", "special", "little"]   # default five; copy.json "carousel" picks per game
+INVENTORY = ["pick", "ladder", "finish", "funnel", "special", "goalies", "little", "h2h", "hook", "grid", "full"]
 CSS2 = CSS + """
 .tbl{width:100%;border-collapse:collapse;margin-top:8px}
 .tbl th{font:800 16px Inter;letter-spacing:.06em;text-transform:uppercase;text-align:right;padding:6px 0;border-bottom:2px solid #1A1612}
 .tbl th:first-child{text-align:left;color:#B4361B}
-.tbl td{font:700 20px/1.2 Inter;text-align:right;padding:9px 0;border-bottom:1px solid #1A161233}
-.tbl td:first-child{text-align:left;font-weight:600}
+.tbl td{font:700 19px/1.15 Inter;text-align:right;padding:6px 0 6px 8px;border-bottom:1px solid #1A161233;white-space:nowrap}
+.tbl td:first-child{text-align:left;font-weight:600;white-space:normal;padding-left:0;font-size:19px}
 .tbl td b{font-weight:800;font-size:22px}
 .gk{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:4px}
 .gk div{font:500 17px/1.35 Inter}
@@ -73,35 +74,51 @@ def slides(D, C, show_unconfirmed=False):
                                          eyebrow=eb, source=src, css=CSS2)
     out = {}
     P = nhl_preview.P(F, C)
-    out["hook"] = nhl_preview.cards(P)[0] if C.get("order", ["hook"])[0] == "hook" else None
+    classic = dict(zip(C.get("order", ["hook", "h2h", "special", "play", "goalies"]), nhl_preview.cards(P)))
+    out["hook"] = classic.get("hook")
     S = F["sim"]; mA, mH = T[a]["metrics"], T[h]["metrics"]
 
-    # A: every simulated final
-    G = D["grid"]; n = S["n"]; M = 7; cell = 50; gx, gy = 70, 26
+    # A: every simulated final (also on the combined pick slide)
+    G = D["grid"]; n = S["n"]; M = 7
     sh, sa = P.final
-    el = []
-    mx = max(G.get(j, {}).get(i, 0) for i in range(M + 1) for j in range(M + 1) if i != j)
-    for i in range(M + 1):
+
+    def grid_svg(cell, gx=70, gy=26, fs=16):
+        el = []
+        mx = max(G.get(j, {}).get(i, 0) for i in range(M + 1) for j in range(M + 1) if i != j)
+        for i in range(M + 1):
+            for j in range(M + 1):
+                hgoals = M - i; c = G.get(j, {}).get(hgoals, 0) if hgoals != j else 0
+                x, y = gx + j * cell, gy + i * cell
+                if c:
+                    op = .08 + .92 * (c / mx) ** .8
+                    el.append(f'<rect x="{x + 1}" y="{y + 1}" width="{cell - 2}" height="{cell - 2}" rx="4" fill="{ink[h] if hgoals > j else ink[a]}" fill-opacity="{op:.2f}"/>')
+                    if 100 * c / n >= 3:
+                        el.append(f'<text x="{x + cell / 2}" y="{y + cell / 2 + 6}" text-anchor="middle" font-size="{fs}" font-weight="800" fill="{PAPER if op > .55 else INK}">{100 * c / n:.0f}%</text>')
+                if hgoals == sh and j == sa:
+                    el.append(f'<rect x="{x}" y="{y}" width="{cell}" height="{cell}" rx="5" fill="none" stroke="{RED}" stroke-width="3"/>')
+            el.append(f'<text x="{gx - 10}" y="{gy + i * cell + cell / 2 + 6}" text-anchor="end" font-size="16" font-weight="600" fill="{MUTE}">{M - i}</text>')
         for j in range(M + 1):
-            hgoals = M - i; c = G.get(j, {}).get(hgoals, 0) if hgoals != j else 0
-            x, y = gx + j * cell, gy + i * cell
-            if c:
-                op = .08 + .92 * (c / mx) ** .8
-                el.append(f'<rect x="{x + 1}" y="{y + 1}" width="{cell - 2}" height="{cell - 2}" rx="4" fill="{ink[h] if hgoals > j else ink[a]}" fill-opacity="{op:.2f}"/>')
-                if 100 * c / n >= 3:
-                    el.append(f'<text x="{x + cell / 2}" y="{y + cell / 2 + 6}" text-anchor="middle" font-size="16" font-weight="800" fill="{PAPER if op > .55 else INK}">{100 * c / n:.0f}%</text>')
-            if hgoals == sh and j == sa:
-                el.append(f'<rect x="{x}" y="{y}" width="{cell}" height="{cell}" rx="5" fill="none" stroke="{RED}" stroke-width="3"/>')
-        el.append(f'<text x="{gx - 10}" y="{gy + i * cell + cell / 2 + 6}" text-anchor="end" font-size="16" font-weight="600" fill="{MUTE}">{M - i}</text>')
-    for j in range(M + 1):
-        el.append(f'<text x="{gx + j * cell + cell / 2}" y="{gy - 10}" text-anchor="middle" font-size="16" font-weight="600" fill="{MUTE}">{j}</text>')
-    el.append(f'<text x="{gx + 4 * cell}" y="{gy + 8 * cell + 24}" text-anchor="middle" font-size="16" font-weight="800" fill="{ink[a]}">{esc(nm[a])} goals →</text>')
-    el.append(f'<text transform="translate(26,{gy + 4 * cell}) rotate(-90)" text-anchor="middle" font-size="16" font-weight="800" fill="{ink[h]}">{esc(nm[h])} goals →</text>')
-    svg = f'<svg width="{W}" height="{gy + 8 * cell + 30}" viewBox="0 0 {W} {gy + 8 * cell + 30}">{"".join(el)}</svg>'
+            el.append(f'<text x="{gx + j * cell + cell / 2}" y="{gy - 10}" text-anchor="middle" font-size="16" font-weight="600" fill="{MUTE}">{j}</text>')
+        el.append(f'<text x="{gx + 4 * cell}" y="{gy + 8 * cell + 22}" text-anchor="middle" font-size="16" font-weight="800" fill="{ink[a]}">{esc(nm[a])} goals →</text>')
+        el.append(f'<text transform="translate({gx - 40},{gy + 4 * cell}) rotate(-90)" text-anchor="middle" font-size="16" font-weight="800" fill="{ink[h]}">{esc(nm[h])} goals →</text>')
+        wd = gx + 8 * cell + 4
+        return f'<svg width="{wd}" height="{gy + 8 * cell + 28}" viewBox="0 0 {wd} {gy + 8 * cell + 28}">{"".join(el)}</svg>'
+
     pw = round(100 * max(S["model_home_win"], 1 - S["model_home_win"]))
     out["grid"] = page("grid", (f"{esc(nm[P.w])} wins {pw} of every 100",
                                 f"Every final in 10,000 simulated games. Darker means more often. Boxed: the most common, {P.final_line()}."),
-                       svg, f"Fine Print model · {esc(nm[P.w])} wins {P.wp:.1f}% · shading in the winner's color")
+                       grid_svg(50), f"Fine Print model · {esc(nm[P.w])} wins {P.wp:.1f}% · shading in the winner's color")
+    # hook + grid on one slide: the story headline, the pick, and every simulated final
+    rec = lambda t: f'{esc(nm[t])} {T[t]["record"]}'
+    side = (f'<div style="flex:1;padding-left:6px"><div class="k">Modeled winner</div>'
+            f'<div style="font:800 23px/1.15 Inter;color:{ink[P.w]}">{esc(nm[P.w])}<br>{P.wp:.1f}%</div>'
+            f'<div class="k" style="margin-top:14px">Projected final</div>'
+            f'<div style="font:800 21px/1.25 Inter;white-space:nowrap">{P.final_line().replace(", ", "<br>")}</div>'
+            f'<div style="font:500 16px/1.3 Inter;margin-top:14px">10,000 simulated games. Boxed: the most common final.</div></div>')
+    out["pick"] = shell("hockey", f'<h1 style="font-size:29px;margin-top:10px">{C.get("headline_card", "")}</h1><div class="k">{rec(a)} at {rec(h)} · {esc(C.get("when", "").split(" · ")[1] if " · " in C.get("when", "") else "")}</div>'
+                        f'<div class="deck" style="margin-top:4px;font-size:18px;line-height:1.25">{C.get("v2_pick_line", C.get("storyline_card", ""))}</div>'
+                        f'<div style="display:flex;align-items:flex-start;margin-top:2px">{grid_svg(36, gx=62, gy=24, fs=16)}{side}</div>',
+                        eyebrow=eb, source="Fine Print model · shading in the winner's color", css=CSS2)
 
     # B: goals minus expected goals, running, both teams
     ds = {t: D["teams"][t]["diff"] for t in (a, h)}
@@ -173,22 +190,29 @@ def slides(D, C, show_unconfirmed=False):
     else:
         out["goalies"] = None
 
-    # little things
-    SA, SH = T[a]["situations"], T[h]["situations"]
-    rows = [(f"{esc(nm[a])} on the road, {esc(nm[h])} at home", SA["road"], SH["home"]),
-            ("Scoring first", SA["scored_first"], SH["scored_first"]), ("Allowing the first goal", SA["allowed_first"], SH["allowed_first"]),
-            ("Leading after 2 periods", SA["led_after_2"], SH["led_after_2"]), ("Trailing after 2 periods", SA["trailed_after_2"], SH["trailed_after_2"]),
-            ("One-goal and OT games", SA["one_goal"], SH["one_goal"]),
-            ("3rd-period goal difference", f'{SA["third_period_diff"]:+d}', f'{SH["third_period_diff"]:+d}')]
-    tb = "".join(f'<tr><td>{l}</td><td style="color:{ink[a]}">{x}</td><td style="color:{ink[h]}">{y}</td></tr>' for l, x, y in rows)
-    out["little"] = page("little", ("The little things", "Records this season in the moments that swing games."),
-                         f'<table class="tbl"><tr><th>Record (W-L-OTL)</th><th style="color:{ink[a]}">{esc(nm[a])}</th><th style="color:{ink[h]}">{esc(nm[h])}</th></tr>{tb}</table>',
-                         "Data: NHL · shootout results counted as the NHL does")
+    # little things: the rows where one team is extreme or the two are far apart (copy "little_keys" overrides)
+    LA, LH = T[a]["little"], T[h]["little"]
+    def interest(k):
+        ra, rb = LA[k]["rank"] or 16, LH[k]["rank"] or 16
+        return max(abs(ra - 16.5), abs(rb - 16.5)) + abs(ra - rb) / 2
+    pool = [k for k in LA if k not in ("home", "road")]
+    drop = {"trail_pct": "lead_pct", "win_allowing_first": "win_scoring_first"}
+    ranked = sorted(pool, key=interest, reverse=True)
+    pickk = C.get("little_keys") or [k for k in ranked if not (k in drop and ranked.index(drop[k]) < ranked.index(k))][:7]
+    od = lambda r: "" if r is None else f'<span style="font:600 16px Inter;color:{MUTE}"> {r}{"th" if 10 <= r % 100 <= 20 else {1: "st", 2: "nd", 3: "rd"}.get(r % 10, "th")}</span>'
+    fmt = lambda k, v: v["disp"].replace("-0-", "-", 1) if k == "past_reg" and v["disp"].split("-")[1] == "0" else v["disp"]
+    tb = "".join(f'<tr><td>{LA[k]["label"]}</td><td style="color:{ink[a]}"><b>{fmt(k, LA[k])}</b>{od(LA[k]["rank"])}</td>'
+                 f'<td style="color:{ink[h]}"><b>{fmt(k, LH[k])}</b>{od(LH[k]["rank"])}</td></tr>' for k in pickk)
+    out["little"] = page("little", ("The little things", "Numbers from this season you won't find in the standings."),
+                         f'<table class="tbl"><tr><th>This season</th><th style="color:{ink[a]}">{esc(nm[a])}</th><th style="color:{ink[h]}">{esc(nm[h])}</th></tr>{tb}</table>',
+                         "League rank beside each number · records are W-L-OTL · Data: NHL")
+    out["h2h"] = classic.get("h2h")
 
     # F: rank ladder
-    keys = [("gf", "Goals for"), ("ga", "Goals against"), ("pp", "Power play"), ("pk", "Penalty kill"),
-            ("ff5", "5-on-5 shot share"), ("xg5", "5-on-5 chance share"), ("xf", "Chances made"), ("xa", "Chances allowed")]
-    rh = 46; top = 40; lx = 190; rx = W - 18
+    keys = [("gf", "Goals for"), ("ga", "Goals against"), ("xf", "xG for"), ("xa", "xG against"),
+            ("ff5", "5-on-5 shot share"), ("xg5", "5-on-5 xG share"), ("hq5", "HQ shot share"),
+            ("pp", "Power play"), ("pk", "Penalty kill")]
+    rh = 47; top = 40; lx = 190; rx = W - 18
     X = lambda r: lx + (r - 1) / 31 * (rx - lx)
     el = [f'<text x="{lx}" y="20" font-size="16" font-weight="700" fill="{MUTE}">1st</text>',
           f'<text x="{rx}" y="20" text-anchor="end" font-size="16" font-weight="700" fill="{MUTE}">32nd</text>',
@@ -206,7 +230,7 @@ def slides(D, C, show_unconfirmed=False):
            f'<circle cx="{lx + 140}" cy="{hh}" r="7" fill="{ink[h]}"/><text x="{lx + 154}" y="{hh + 6}" font-size="17" font-weight="800" fill="{ink[h]}">{esc(nm[h])}</text>']
     out["ladder"] = page("ladder", ("Where they stand among 32 teams", "League rank this season. The closer to the left, the better."),
                          f'<svg width="{W}" height="{hh + 16}" viewBox="0 0 {W} {hh + 16}">{"".join(el)}</svg>',
-                         "Rank of 32 · chances: Fine Print expected goals model · Data: NHL")
+                         "xG: expected goals, Fine Print model · HQ: shots with a 15%+ chance to score, 5-on-5")
     return out
 
 

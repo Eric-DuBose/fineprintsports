@@ -1,0 +1,20 @@
+{
+ "kicker": "FIVE TURNOVERS AND ONE TOUCHDOWN",
+ "deck": "The only touchdown was a 3-yard run by Mason, and New England's 9 points all came from Borregales field goals. Jacob Thomas intercepted DeVito with 47 seconds left and New England trailing by one.",
+ "post": "The teams combined for five turnovers. Our model has Minnesota winning this game 93 times in 100. Jacob Thomas's late pick took Minnesota from 62% to 94%.",
+ "verdict": "Minnesota edged New England in all three units.",
+ "turning_caption": "<b>The biggest swing:</b> down 10–9 with 47 seconds left, DeVito threw deep for Chism and Jacob Thomas intercepted. Minnesota's win chance went from 62% to 94% (+33 points). Minnesota's three giveaways had cost it about 31 points combined.",
+ "phase": {
+  "OFFENSE": "Both offenses lost ground: Minnesota −0.22 expected points added (EPA) per play, New England −0.25.",
+  "DEFENSE": "Minnesota had 3 sacks and 2 interceptions. New England had 2 sacks and 3 takeaways, all off Cousins.",
+  "SPECIAL TEAMS": "Borregales made kicks from 47, 60 and 29. Reichard hit from 57, and each side had 90 return yards."
+ },
+ "written_by": "claude-opus-5-5",
+ "swing_ids": [
+  774,
+  1161,
+  2955,
+  3567,
+  4241
+ ]
+}

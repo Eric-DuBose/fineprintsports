@@ -1,0 +1,152 @@
+{
+ "text": "Vikings 10, Patriots 9\n\nThe teams combined for five turnovers. Our model has Minnesota winning this game 93 times in 100. Jacob Thomas's late pick took Minnesota from 62% to 94%.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #Skol #ForeverNE",
+ "alt": "The Fine Print NFL recap: Vikings 10, Patriots 9, Week 14. Win-probability chart, key plays, rarity meter, position-by-position matchups, unit-by-unit stats, and the verdict. The only touchdown was a 3-yard run by Mason, and New England's 9 points all came from Borregales field goals. Jacob Thomas intercepted DeVito with 47 seconds left and New England trailing by one.",
+ "facts": {
+  "win": "MIN",
+  "lose": "NE",
+  "score": {
+   "NE": 9,
+   "MIN": 10
+  },
+  "pre_w": 0.6156009085443358,
+  "upset_rank": 112,
+  "min_w": 0.4062863410001545,
+  "colors": {
+   "NE": "#002044",
+   "MIN": "#4f2683"
+  },
+  "hero_auto": [
+   [
+    "33%",
+    "SWING ON ONE SNAP",
+    "Thomas INT of DeVito",
+    "MIN"
+   ],
+   [
+    "+2",
+    "WR1 EDGE",
+    "Biggest gap at any position",
+    "MIN"
+   ],
+   [
+    "93%",
+    "DESERVE-TO-WIN",
+    "Vikings play this game out 93 times in 100",
+    "MIN"
+   ],
+   [
+    "3",
+    "STRAIGHT VIKINGS WINS",
+    "and counting",
+    "MIN"
+   ]
+  ],
+  "turning": [
+   [
+    "Q2 14:13",
+    "Woodson INT of Cousins",
+    0.643,
+    -0.10364682838313938
+   ],
+   [
+    "Q2 7:09",
+    "Gonzalez INT of Cousins",
+    0.651,
+    -0.10007110492468707
+   ],
+   [
+    "Q3 :19",
+    "MIN fumble lost",
+    0.756,
+    -0.10209931370898107
+   ],
+   [
+    "Q4 7:28",
+    "DeVito sacked",
+    0.58,
+    0.10043617441849206
+   ],
+   [
+    "Q4 :47",
+    "Thomas INT of DeVito",
+    0.616,
+    0.32688625055379006
+   ]
+  ],
+  "tp_title": "THE TAKEAWAY",
+  "tp_cap": "<b>The biggest swing:</b> down 10–9 with 47 seconds left, DeVito threw deep for Chism and Jacob Thomas intercepted. Minnesota's win chance went from 62% to 94% (+33 points). Minnesota's three giveaways had cost it about 31 points combined.",
+  "phases": {
+   "OFFENSE": "MIN",
+   "DEFENSE": "MIN",
+   "SPECIAL TEAMS": "MIN"
+  },
+  "offe": {
+   "MIN": -0.21963866712921867,
+   "NE": -0.25459141561921494
+  },
+  "defe": {
+   "MIN": -0.25459141561921494,
+   "NE": -0.21963866712921867
+  },
+  "DW": 0.93105,
+  "potg": [
+   "Jacob Thomas",
+   "MIN",
+   0.3693125360774372,
+   2.6387561866423406,
+   "most impact on the winning side"
+  ],
+  "best_in_loss": [
+   "DeMario Douglas",
+   "NE",
+   0.21593762894478447,
+   3.215754008366246
+  ],
+  "records": {
+   "NE": "7-6",
+   "MIN": "10-3"
+  },
+  "streaks": {
+   "NE": [
+    "W",
+    2
+   ],
+   "MIN": [
+    "W",
+    2
+   ]
+  },
+  "qc": {
+   "pass": true,
+   "fails": [],
+   "warns": []
+  },
+  "swing_ids": [
+   774,
+   1161,
+   2955,
+   3567,
+   4241
+  ],
+  "dtw": {
+   "winner": 0.93105,
+   "xpts": {
+    "NE": 6.930307057967872,
+    "MIN": 18.865744374854817
+   },
+   "margin_sd": 8.090638120074336,
+   "n_poss": 26
+  },
+  "deck": "The only touchdown was a 3-yard run by Mason, and New England's 9 points all came from Borregales field goals. Jacob Thomas intercepted DeVito with 47 seconds left and New England trailing by one.",
+  "verdict": "Minnesota edged New England in all three units."
+ },
+ "headline": "Vikings 10, Patriots 9",
+ "qc": {
+  "pass": true,
+  "fails": [],
+  "warns": []
+ },
+ "game_id": "2026_14_MIN_NE",
+ "status": "auto",
+ "png": "NFL Recap MIN at NE.png"
+}

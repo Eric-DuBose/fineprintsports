@@ -1,0 +1,20 @@
+{
+  "x": "https://x.com/i/status/2131264878136504738",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4eozbcyo62h",
+  "updated_at": "2026-12-11T05:48:40.357171+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Story repeats the graphic's deck almost word for word (win chance under 1% at 10 seconds, George's 26-footer at 1.2 seconds), so it adds nothing for someone who has read the graphic.",
+      "\"The graphic shows each swing\" is filler and not a hook.",
+      "The graphic has a better, checkable hook: Utah's win chance went from 2% to 97% on the final shot, and Utah was 7-18 beating an 18-6 Lakers team.",
+      "rewrite rejected: number 97 not in the caption, facts or alt text",
+      "The story repeats the deck and the headline detail: the under-1% win chance with 10 seconds left and the 1.2-second shot are already in the graphic's text.",
+      "It says 'The graphic shows each swing', which is filler and gives a fan no reason to open it.",
+      "The earlier rewrite used 97%, which is not in the caption, facts or alt text, so it cannot be used."
+    ],
+    "before": "Jazz 120, Lakers 119\n\nUtah's win chance was under 1% with 10 seconds left. Keyonte George's 26-footer with 1.2 seconds left changed that. The graphic shows each swing.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #TakeNote #LakeShow",
+    "after": "Jazz 120, Lakers 119\n\nUtah is 7-18 and beat the 18-6 Lakers. The Lakers had the better shots by our numbers, but George's step-back at the buzzer decided it.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #TakeNote #LakeShow",
+    "model": "claude-sonnet-5-5"
+  }
+}

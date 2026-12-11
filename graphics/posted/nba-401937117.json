@@ -1,0 +1,17 @@
+{
+  "x": "https://x.com/i/status/2131273215007715602",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4equjs32y2j",
+  "updated_at": "2026-12-11T06:21:49.299862+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Durant's 8 assists appear nowhere in the facts, the alt text or the graphic. The rotation table shows only his 33 points, so the stat can't be checked.",
+      "The deck says Houston was 'Trailing 116-98 with under five minutes left' and won 127-113. That is impossible: Houston was never trailing, since they led by 18 and the Clippers' win chance never rose above 26%. The deck and alt text are wrong, but the HEAD score matches the graphic and data, so this is not a HOLD. The story must avoid repeating that line.",
+      "The first sentence repeats the deck's pregame chance almost word for word, and 'before the opening tip' adds nothing. It is also the headline-level hook of the graphic, so the story should offer something new.",
+      "The story gives no hook for opening the graphic. The checkable odd detail is that Houston was the favorite for only 74% of the game at its low point, which was Q1 12:00, so the Rockets led almost the whole night."
+    ],
+    "before": "Rockets 127, Clippers 113\n\nOur model gave Houston a 26% chance before the opening tip. Kevin Durant finished with 33 points and 8 assists.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #AllFire #ClipperNation",
+    "after": "Rockets 127, Clippers 113\n\nHouston never trailed in the win chance chart. Its low point was 74% at the opening tip. Kevin Durant scored 33 and the Rockets led by 18 early in the fourth.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #AllFire #ClipperNation",
+    "model": "claude-sonnet-5-5"
+  }
+}

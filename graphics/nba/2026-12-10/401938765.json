@@ -1,0 +1,106 @@
+{
+ "text": "Mavericks 129, Trail Blazers 95\n\nDallas had a 39% chance to win with 2:51 left in the first quarter. Cooper Flagg finished with 25 points and 10 assists.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #MFFL #RipCity",
+ "alt": "The Fine Print NBA recap: Mavericks 129, Trail Blazers 95. Win-chance chart with the biggest swings, how rare the game was this season, every shot in order by quarter, deserved-to-win from shot quality, and each team's rotation. Dallas scored 16 straight points from 6:30 to 2:58 of the third quarter and beat Portland 129-95. Portland was without Damian Lillard and Jrue Holiday, both listed out before the game.",
+ "gotn": false,
+ "facts": {
+  "game": "401938765",
+  "date": "2026-12-10",
+  "score": {
+   "DAL": 129,
+   "POR": 95
+  },
+  "pregame_home": 0.5305311583705381,
+  "pregame_margin_home": 0.9,
+  "pregame_injuries": {
+   "DAL": [
+    [
+     "P.J. Washington",
+     "Day-To-Day",
+     0.5
+    ]
+   ],
+   "POR": [
+    [
+     "Damian Lillard",
+     "Out",
+     2.0
+    ],
+    [
+     "Jrue Holiday",
+     "Out",
+     1.3
+    ]
+   ]
+  },
+  "low": [
+   0.3914624604387954,
+   "Q1 2:51",
+   -5
+  ],
+  "four_factors": {
+   "efg": 32.82339999969889,
+   "tovr": 8.897625486979464,
+   "orbr": -10.558100339607666,
+   "ftr": 5.099272321226894
+  },
+  "fine_print_margin": {
+   "team": "POR",
+   "points": 4.1
+  },
+  "luck3": {
+   "DAL": 6.186636212303046,
+   "POR": -18.158762726955985
+  },
+  "luckft": {
+   "DAL": 1.6463073907178654,
+   "POR": -0.5170177077868541
+  },
+  "win": "DAL",
+  "lose": "POR",
+  "nick": {
+   "DAL": "Mavericks",
+   "POR": "Trail Blazers"
+  },
+  "gotn": false,
+  "records": {
+   "DAL": "13-10",
+   "POR": "15-9"
+  },
+  "line_scores": {
+   "DAL": "41|28|32|28",
+   "POR": "39|16|22|18"
+  },
+  "biggest_runs": [
+   "16-0 DAL Q3 6:30 to Q3 2:58",
+   "13-0 DAL Q2 2:20 to Q3 11:42",
+   "10-0 POR Q3 2:41 to Q3 1:16"
+  ],
+  "cold_spells": {
+   "DAL": [
+    5,
+    "Q1 0:01",
+    "Q2 9:48"
+   ],
+   "POR": [
+    8,
+    "Q4 3:32",
+    "Q4 1:05"
+   ]
+  },
+  "expected_points": {
+   "DAL": 116.4,
+   "POR": 120.5
+  },
+  "rarity_top_pct": {
+   "p_low": 58.0,
+   "p_late": 87.5,
+   "p_big": 82.8,
+   "p_swing": 75.2
+  },
+  "deck": "Dallas scored 16 straight points from 6:30 to 2:58 of the third quarter and beat Portland 129-95. Portland was without Damian Lillard and Jrue Holiday, both listed out before the game.",
+  "kicker": "Dallas's 16-0 third-quarter run decided it"
+ },
+ "headline": "Mavericks 129, Trail Blazers 95",
+ "png": "NBA Recap POR at DAL.png",
+ "status": "auto"
+}

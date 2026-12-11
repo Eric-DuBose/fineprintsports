@@ -1,0 +1,127 @@
+{
+ "text": "Bulls 106, Magic 101\n\nChicago's win chance fell to 17% in the first quarter. Franz Wagner finished with 21 points, 7 assists and 6 turnovers.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #SeeRed #MakeItMagic",
+ "alt": "The Fine Print NBA recap: Bulls 106, Magic 101. Win-chance chart with the biggest swings, how rare the game was this season, every shot in order by quarter, deserved-to-win from shot quality, and each team's rotation. The score was tied 99-99 with 2:03 left, then Chicago scored 7 of the last 9 points. Franz Wagner had three turnovers in the last five minutes, and Kevin Porter Jr. finished with 24 points for Orlando.",
+ "gotn": false,
+ "facts": {
+  "game": "401937108",
+  "date": "2026-12-10",
+  "score": {
+   "ORL": 101,
+   "CHI": 106
+  },
+  "pregame_home": 0.7494881857806202,
+  "pregame_margin_home": 7.7,
+  "pregame_injuries": {
+   "ORL": [],
+   "CHI": [
+    [
+     "Caleb Wilson",
+     "Out",
+     1.6
+    ],
+    [
+     "Josh Giddey",
+     "Day-To-Day",
+     0.6
+    ]
+   ]
+  },
+  "low": [
+   0.17233660454372268,
+   "Q1 10:49",
+   5
+  ],
+  "swings": [
+   [
+    "Q4 2:03",
+    "Kevin Porter Jr. makes free throw 2 of 2",
+    0.162
+   ],
+   [
+    "Q4 1:39",
+    "Nic Claxton makes 9-foot jumper (Norman Powell assists)",
+    -0.107
+   ],
+   [
+    "Q4 1:26",
+    "Franz Wagner out of bounds bad pass turnover",
+    -0.13
+   ],
+   [
+    "Q4 1:02",
+    "Wendell Carter Jr. misses 23-foot three point jumper",
+    -0.141
+   ],
+   [
+    "Q4 0:44",
+    "Josh Giddey makes 7-foot driving floating jump shot",
+    -0.116
+   ]
+  ],
+  "four_factors": {
+   "efg": 5.973057625645664,
+   "tovr": 3.591637115204216,
+   "orbr": -4.377558129609422,
+   "ftr": 2.1203074288523327
+  },
+  "fine_print_margin": {
+   "team": "ORL",
+   "points": 5.4
+  },
+  "luck3": {
+   "ORL": -1.9542241279406607,
+   "CHI": -1.2503186927801586
+  },
+  "luckft": {
+   "ORL": 1.7587751305916655,
+   "CHI": 1.5259546916200932
+  },
+  "win": "CHI",
+  "lose": "ORL",
+  "nick": {
+   "ORL": "Magic",
+   "CHI": "Bulls"
+  },
+  "gotn": false,
+  "records": {
+   "ORL": "11-11",
+   "CHI": "9-14"
+  },
+  "line_scores": {
+   "ORL": "24|29|22|26",
+   "CHI": "27|27|28|24"
+  },
+  "biggest_runs": [
+   "12-0 CHI Q3 8:38 to Q3 5:53",
+   "9-0 CHI Q3 3:05 to Q3 0:57",
+   "8-0 ORL Q4 11:23 to Q4 10:00"
+  ],
+  "cold_spells": {
+   "ORL": [
+    6,
+    "Q3 8:23",
+    "Q3 5:31"
+   ],
+   "CHI": [
+    6,
+    "Q2 11:47",
+    "Q2 9:36"
+   ]
+  },
+  "expected_points": {
+   "ORL": 109.6,
+   "CHI": 104.2
+  },
+  "rarity_top_pct": {
+   "p_low": 25.0,
+   "p_late": 11.6,
+   "p_big": 23.0,
+   "p_swing": 11.0
+  },
+  "deck": "The score was tied 99-99 with 2:03 left, then Chicago scored 7 of the last 9 points. Franz Wagner had three turnovers in the last five minutes, and Kevin Porter Jr. finished with 24 points for Orlando.",
+  "kicker": "Chicago outscored Orlando 7-2 from 99-99"
+ },
+ "headline": "Bulls 106, Magic 101",
+ "png": "NBA Recap CHI at ORL.png",
+ "status": "auto"
+}

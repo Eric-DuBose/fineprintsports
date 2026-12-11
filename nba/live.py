@@ -188,12 +188,17 @@ def next_post():
             cap = json.loads(c.read_text())
         except json.JSONDecodeError:
             continue
-        if cap.get("status") != "auto" or (REPO / f"graphics/posted/nba-{c.stem}.json").exists():
-            continue
+        mk = REPO / f"graphics/posted/nba-{c.stem}.json"
+        try:
+            done = json.loads(mk.read_text()) if mk.exists() else {}
+        except json.JSONDecodeError:
+            done = {}
+        if cap.get("status") != "auto" or (done.get("x") and done.get("bluesky")):
+            continue   # a recap missing one platform stays due: post.py only fills the missing one
         if dt.date.fromisoformat(c.parent.name) < dt.date.today() - dt.timedelta(days=2):
             continue
-        due.append((c.parent.name, not cap.get("gotn"), c.stem))
-    print(f"{min(due)[2]} {min(due)[0]}" if due else "")
+        due.append((bool(done), c.parent.name, not cap.get("gotn"), c.stem))  # never-posted first
+    print(f"{min(due)[3]} {min(due)[1]}" if due else "")
 
 
 if __name__ == "__main__":

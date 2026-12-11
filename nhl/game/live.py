@@ -171,13 +171,15 @@ def next_post():
     due = []
     for c in sorted(GFX.glob("*/*.json")):
         cap = json.loads(c.read_text())
-        if cap.get("status") != "auto" or (ROOT / f"graphics/posted/nhl-game-{c.stem}.json").exists():
-            continue
+        mk = ROOT / f"graphics/posted/nhl-game-{c.stem}.json"
+        done = json.loads(mk.read_text()) if mk.exists() else {}
+        if cap.get("status") != "auto" or (done.get("x") and done.get("bluesky")):
+            continue   # a recap missing one platform stays due: post.py only fills the missing one
         if dt.date.fromisoformat(c.parent.name) < dt.datetime.now(ET).date() - dt.timedelta(days=2):
             continue
-        due.append((c.parent.name, not cap.get("gotn"), c.stem))
+        due.append((bool(done), c.parent.name, not cap.get("gotn"), c.stem))  # never-posted first
     if due:
-        d, _, gid = min(due); print(f"{gid} {d}")
+        _, d, _, gid = min(due); print(f"{gid} {d}")
     else:
         print("")
 

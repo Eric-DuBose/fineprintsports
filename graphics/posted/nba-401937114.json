@@ -1,0 +1,15 @@
+{
+  "x": "https://x.com/i/status/2131261142840283284",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4eo6qgtu525",
+  "updated_at": "2026-12-11T05:33:50.129000+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Story sentence 1 is wrong: 43% is the Warriors' low point win chance, and the graphic shows the Warriors down 3 at Q2 7:12. 'Had a 43% chance' is vague about when and why, and 'Then' links it to a fourth-quarter run that came much later.",
+      "The 14-0 run is already in the headline kicker and graphic, so repeating it adds little. The surprising hook is the comeback from a 43% low point to a 25-point win."
+    ],
+    "before": "Warriors 142, Nuggets 117\n\nGolden State had a 43% chance with 7:12 left in the second quarter. Then the Warriors went on a 14-0 run in the fourth.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #DubNation #MileHighBasketball",
+    "after": "Warriors 142, Nuggets 117\n\nGolden State was down 3 in the second quarter, with its win chance at 43%. It outscored Denver 43-31 in the fourth and won by 25.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #DubNation #MileHighBasketball",
+    "model": "claude-sonnet-5-5"
+  }
+}

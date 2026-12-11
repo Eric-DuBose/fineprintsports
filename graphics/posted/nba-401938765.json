@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2131235408021172248",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4eihvlnkq2d",
+  "updated_at": "2026-12-11T03:51:35.243554+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Cooper Flagg's '10 assists' appears nowhere in the facts, alt text or graphic. The rotation shows him with 25 points and gives no assist total, so the claim can't be checked.",
+      "The story line says 'had a 39% chance to win with 2:51 left in the first quarter'. The graphic shows Dallas's low point at 39% at Q1 2:51, which is early in the game. As written, the wording suggests the game was nearly over, which is confusing and misleading.",
+      "The hook is a true detail but it is stated clumsily. A casual fan should get the comeback point in one read, and the 16-0 third-quarter run is the real reason to open the graphic."
+    ],
+    "before": "Mavericks 129, Trail Blazers 95\n\nDallas had a 39% chance to win with 2:51 left in the first quarter. Cooper Flagg finished with 25 points and 10 assists.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #MFFL #RipCity",
+    "after": "Mavericks 129, Trail Blazers 95\n\nDallas was down early, with a 39% win chance in the first quarter. Then a 16-0 third-quarter run put it away. Cooper Flagg led the way with 25 points.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #MFFL #RipCity",
+    "model": "claude-sonnet-5-5"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "x": "https://x.com/i/status/2131503027609854203",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4gdvgzpxy2d",
+  "updated_at": "2026-12-11T21:35:00.617946+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Story says a Rangers win moves them 'back past Washington into 4th in the Metro.' The graphic says 'past Washington into 4th' and the headline says the Rangers chase third. 'Back' implies they were 4th before, which no source supports, and the daily log says Rangers are 5th with 32 pts.",
+      "Story restates the two losing streaks already in the graphic's skid framing and leaves out the stakes hook: a Rangers win could even reach 3rd if the Islanders lose in regulation.",
+      "Story does not mention that Detroit is the modeled favorite at home (56%), which is the surprising detail for a game between two losing teams.",
+      "rewrite rejected: over length: 282 > 280",
+      "rewrite rejected: over 280 characters",
+      "Earlier rewrite ran over the 280 character limit (282).",
+      "Original story is checkable but the Rangers' 4th place claim is only part of the stakes; the shorter version keeps the skid hook and the standings stake."
+    ],
+    "before": "NHL tonight: 4 games, Friday Dec 11\n\nThe Rangers have lost 3 straight and Detroit has lost 5. A Rangers win moves them back past Washington into 4th in the Metro.\n\nTonight's Fine Print ⬇️\n#FinePrintSports #NHL #NYR #LGRW #ALLCAPS",
+    "after": "NHL tonight: 4 games, Friday Dec 11\n\nBoth skidding: the Rangers have lost 3 straight, Detroit 5. A Rangers win moves them past Washington into 4th in the Metro, or 3rd if the Islanders lose in regulation.\n\nTonight's Fine Print ⬇️\n#FinePrintSports #NHL #NYR #LGRW #ALLCAPS",
+    "model": "claude-sonnet-5-5"
+  }
+}

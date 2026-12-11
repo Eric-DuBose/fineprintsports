@@ -1,0 +1,95 @@
+{
+ "text": "Raptors 130, Bucks 119\n\nToronto had a 39% chance of winning in the first quarter. Tyler Herro scored 25 for Milwaukee and also had 5 turnovers.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #WeTheNorth #FearTheDeer",
+ "alt": "The Fine Print NBA recap: Raptors 130, Bucks 119. Win-chance chart with the biggest swings, how rare the game was this season, every shot in order by quarter, deserved-to-win from shot quality, and each team's rotation. Toronto's win chance fell to 39% in the first quarter before it won 130-119. A 9-0 run from 5:39 to 3:03 of the fourth put the Raptors up 122-108, and Scottie Barnes finished with 27 points and 11 assists.",
+ "gotn": false,
+ "facts": {
+  "game": "401937112",
+  "date": "2026-12-10",
+  "score": {
+   "MIL": 119,
+   "TOR": 130
+  },
+  "pregame_home": 0.4472382226728416,
+  "pregame_margin_home": -1.5,
+  "pregame_injuries": {
+   "MIL": [],
+   "TOR": [
+    [
+     "RJ Barrett",
+     "Out",
+     2.1
+    ]
+   ]
+  },
+  "low": [
+   0.39117705018638116,
+   "Q1 5:47",
+   6
+  ],
+  "four_factors": {
+   "efg": -3.9225857748972635,
+   "tovr": 11.547588596730252,
+   "orbr": 0.5053071810802269,
+   "ftr": -4.298504555750744
+  },
+  "fine_print_margin": {
+   "team": "TOR",
+   "points": 16.9
+  },
+  "luck3": {
+   "MIL": 13.906967736937913,
+   "TOR": 7.727564971532592
+  },
+  "luckft": {
+   "MIL": 1.0824728893241655,
+   "TOR": 0.29227639991751175
+  },
+  "win": "TOR",
+  "lose": "MIL",
+  "nick": {
+   "MIL": "Bucks",
+   "TOR": "Raptors"
+  },
+  "gotn": false,
+  "records": {
+   "MIL": "5-20",
+   "TOR": "10-13"
+  },
+  "line_scores": {
+   "MIL": "24|29|37|29",
+   "TOR": "31|28|40|31"
+  },
+  "biggest_runs": [
+   "9-0 TOR Q1 2:51 to Q1 1:00",
+   "9-0 TOR Q4 5:39 to Q4 3:03",
+   "8-0 MIL Q2 4:03 to Q2 3:18"
+  ],
+  "cold_spells": {
+   "MIL": [
+    4,
+    "Q1 10:06",
+    "Q1 9:07"
+   ],
+   "TOR": [
+    10,
+    "Q1 9:32",
+    "Q1 5:47"
+   ]
+  },
+  "expected_points": {
+   "MIL": 106.6,
+   "TOR": 123.6
+  },
+  "rarity_top_pct": {
+   "p_low": 58.0,
+   "p_late": 54.5,
+   "p_big": 40.5,
+   "p_swing": 44.9
+  },
+  "deck": "Toronto's win chance fell to 39% in the first quarter before it won 130-119. A 9-0 run from 5:39 to 3:03 of the fourth put the Raptors up 122-108, and Scottie Barnes finished with 27 points and 11 assists.",
+  "kicker": "Toronto's 9-0 fourth-quarter run pulled it away"
+ },
+ "headline": "Raptors 130, Bucks 119",
+ "png": "NBA Recap TOR at MIL.png",
+ "status": "held: fits on the page"
+}

@@ -1,0 +1,17 @@
+{
+  "x": "https://x.com/i/status/2131242964055675041",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4ek5llywo2l",
+  "updated_at": "2026-12-11T04:21:36.563745+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Head and facts check out: Florida 2, Pittsburgh 0 matches the graphic, facts and date.",
+      "\"Open the graphic for the numbers\" is filler with no hook. The story needs its own specific, checkable detail.",
+      "\"Edge on even-strength chances\" is vague. The facts give 1.70 to 1.66 at 5-on-5, which is essentially even, so \"had the edge\" overstates it. The graphic itself calls the teams even at 5-on-5.",
+      "The story misses the real hook: Pittsburgh outshot nothing in the net, Markstrom stopped all 25, and both goals came in the last five minutes of the 3rd, the second an empty-netter."
+    ],
+    "before": "Panthers 2, Penguins 0\n\nPittsburgh had the edge on even-strength chances and still lost. Jacob Markstrom stopped all 25 shots he faced. Open the graphic for the numbers.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #LetsGoPens #TimeToHunt",
+    "after": "Panthers 2, Penguins 0\n\nMarkstrom stopped all 25 shots, and Pittsburgh had 3 power plays without a goal. Florida scored twice in the last five minutes of the third, the second into an empty net.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #LetsGoPens #TimeToHunt",
+    "model": "claude-sonnet-5-5"
+  }
+}

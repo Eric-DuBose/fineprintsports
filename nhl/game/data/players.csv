@@ -228,7 +228,7 @@ player_id,name,team_id,pos,hand
 8475762,Derek Forbort,23,D,L
 8475763,Kevin Hayes,5,R,L
 8475764,Cam Fowler,19,D,L
-8475765,Vladimir Tarasenko,17,R,L
+8475765,Vladimir Tarasenko,3,R,L
 8475766,Austin Watson,17,L,R
 8475768,Jaden Schwartz,21,L,L
 8475772,Riley Sheahan,7,C,L
@@ -782,7 +782,7 @@ player_id,name,team_id,pos,hand
 8479356,Kieffer Bellows,18,L,L
 8479359,Beck Malenstyn,7,L,L
 8479361,Joseph Woll,4,G,L
-8479362,Riley Tufte,6,L,L
+8479362,Riley Tufte,1,L,L
 8479364,Tim Gettinger,3,L,L
 8479365,Trent Frederic,22,C,L
 8479366,Logan Brown,19,C,L
@@ -1658,6 +1658,7 @@ player_id,name,team_id,pos,hand
 8484298,Samuel Richard,10,G,L
 8484304,Uvis Balinskis,13,D,L
 8484305,Zach Metsa,7,D,R
+8484310,Tristan Allard,14,L,L
 8484312,Georgi Romanov,28,G,L
 8484314,Jiri Smejkal,9,L,L
 8484321,Nikolas Matinpalo,9,D,R
@@ -1696,6 +1697,7 @@ player_id,name,team_id,pos,hand
 8484806,Sam Dickinson,28,D,L
 8484821,Sam Morton,20,C,L
 8484829,Justin Hryckowian,25,C,L
+8484834,Ben Steeves,1,L,L
 8484839,Harrison Brunicke,5,D,R
 8484859,Stian Solberg,24,D,L
 8484860,Matvei Gridin,20,R,L
@@ -1759,5 +1761,3 @@ player_id,name,team_id,pos,hand
 8486171,T.J. Hughes,21,R,R
 8486189,Vitali Pinchuk,18,C,L
 8486540,Brett Epp,22,G,L
-8484310,Tristan Allard,14,L,L
-8484834,Ben Steeves,1,L,L

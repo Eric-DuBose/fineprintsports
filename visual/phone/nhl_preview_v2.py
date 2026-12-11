@@ -209,28 +209,40 @@ def slides(D, C, show_unconfirmed=False):
     out["h2h"] = classic.get("h2h")
 
     # F: rank ladder
-    keys = [("gf", "Goals for"), ("ga", "Goals against"), ("xf", "xG for"), ("xa", "xG against"),
+    keys = [("gf", "Goals for / gm"), ("ga", "Goals against / gm"), ("xf", "xG for / gm"), ("xa", "xG against / gm"),
             ("ff5", "5-on-5 shot share"), ("xg5", "5-on-5 xG share"), ("hq5", "HQ shot share"),
             ("pp", "Power play"), ("pk", "Penalty kill")]
-    rh = 47; top = 40; lx = 190; rx = W - 18
+    vals = C.get("ladder_values", True)   # value columns at the right edge: the number beside the rank, no clutter on the ladder
+    rh = 34; top = 32; lx = 172; rx = W - (134 if vals else 18)
+    fmtv = lambda k, v: (f"{v:.1f}" if k in ("pp", "pk", "ff5", "xg5", "hq5") else f"{v:.2f}")
     X = lambda r: lx + (r - 1) / 31 * (rx - lx)
-    el = [f'<text x="{lx}" y="20" font-size="16" font-weight="700" fill="{MUTE}">1st</text>',
+    el = [f'<text x="{lx}" y="20" font-size="16" font-weight="700" fill="{MUTE}">1st, best</text>',
           f'<text x="{rx}" y="20" text-anchor="end" font-size="16" font-weight="700" fill="{MUTE}">32nd</text>',
-          f'<text x="{(lx + rx) / 2}" y="20" text-anchor="middle" font-size="16" font-weight="700" fill="{MUTE}">← better      worse →</text>']
+          ]
+    if vals:
+        el += [f'<text x="{W - 72}" y="20" text-anchor="end" font-size="16" font-weight="800" fill="{ink[a]}">{a}</text>',
+               f'<text x="{W}" y="20" text-anchor="end" font-size="16" font-weight="800" fill="{ink[h]}">{h}</text>']
     for i, (k, lbl) in enumerate(keys):
         y = top + i * rh + 18; ra, rb = mA[k]["rank"], mH[k]["rank"]
         el += [f'<text x="0" y="{y + 6}" font-size="18" font-weight="700" fill="{INK}">{lbl}</text>',
                f'<line x1="{lx}" x2="{rx}" y1="{y}" y2="{y}" stroke="{GRID}" stroke-width="1"/>',
                f'<line x1="{X(ra)}" x2="{X(rb)}" y1="{y}" y2="{y}" stroke="{MUTE}" stroke-width="2"/>']
-        for r, c in ((ra, ink[a]), (rb, ink[h])):
+        close = abs(ra - rb) < 4
+        for r, c, other in ((ra, ink[a], rb), (rb, ink[h], ra)):
+            dx = 0 if not close else (-9 if r < other or (r == other and c == ink[a]) else 9)
+            anc = "middle" if not close else ("end" if dx < 0 else "start")
             el += [f'<circle cx="{X(r)}" cy="{y}" r="8" fill="{c}" stroke="{PAPER}" stroke-width="2.5"/>',
-                   f'<text x="{X(r)}" y="{y - 13}" text-anchor="middle" font-size="16" font-weight="800" fill="{c}">{r}</text>']
+                   f'<text x="{X(r) + dx}" y="{y - 13}" text-anchor="{anc}" font-size="16" font-weight="800" fill="{c}">{r}</text>']
+        if vals:
+            sfx = "%" if k in ("pp", "pk", "ff5", "xg5", "hq5") else ""
+            el += [f'<text x="{W - 72}" y="{y + 6}" text-anchor="end" font-size="18" font-weight="700" fill="{ink[a]}">{fmtv(k, mA[k]["season"])}{sfx}</text>',
+                   f'<text x="{W}" y="{y + 6}" text-anchor="end" font-size="18" font-weight="700" fill="{ink[h]}">{fmtv(k, mH[k]["season"])}{sfx}</text>']
     hh = top + len(keys) * rh + 4
     el += [f'<circle cx="{lx + 6}" cy="{hh}" r="7" fill="{ink[a]}"/><text x="{lx + 20}" y="{hh + 6}" font-size="17" font-weight="800" fill="{ink[a]}">{esc(nm[a])}</text>',
            f'<circle cx="{lx + 140}" cy="{hh}" r="7" fill="{ink[h]}"/><text x="{lx + 154}" y="{hh + 6}" font-size="17" font-weight="800" fill="{ink[h]}">{esc(nm[h])}</text>']
     out["ladder"] = page("ladder", ("Where they stand among 32 teams", "League rank this season. The closer to the left, the better."),
-                         f'<svg width="{W}" height="{hh + 16}" viewBox="0 0 {W} {hh + 16}">{"".join(el)}</svg>',
-                         "xG: expected goals, Fine Print model · HQ: shots with a 15%+ chance to score, 5-on-5")
+                         f'<svg style="flex-shrink:0" width="{W}" height="{hh + 16}" viewBox="0 0 {W} {hh + 16}">{"".join(el)}</svg>',
+                         "xG: expected goals (Fine Print model) · HQ: 5-on-5 shots with a 15%+ chance")
     return out
 
 

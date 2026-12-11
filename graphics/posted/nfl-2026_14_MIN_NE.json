@@ -1,0 +1,17 @@
+{
+  "x": "https://x.com/i/status/2131246350758982108",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4ekvngnv22e",
+  "updated_at": "2026-12-11T04:35:03.892396+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Story says the teams combined for five turnovers, which matches the graphic headline (Minnesota 2 INT + 1 fumble, New England 3 takeaways = hmm, Vikings giveaways 3, Patriots giveaways 2), so five is right, but it is a generic opener that does not lead with the real hook.",
+      "\"Our model has Minnesota winning this game 93 times in 100\" explains the model's replay logic and is a deserve-to-win claim. Rules ban saying a team deserved to win and ban explaining models.",
+      "The 62% to 94% swing is checkable (graphic and facts) but the facts list pre-play win chance for Minnesota as 62% only in the takeaway caption; fine to keep, though the story is three sentences and over the one-or-two sentence limit.",
+      "Pick the one hook: Thomas's interception with 47 seconds left flipped a one-point game, and the headline score is not to be repeated."
+    ],
+    "before": "Vikings 10, Patriots 9\n\nThe teams combined for five turnovers. Our model has Minnesota winning this game 93 times in 100. Jacob Thomas's late pick took Minnesota from 62% to 94%.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #Skol #ForeverNE",
+    "after": "Vikings 10, Patriots 9\n\nJacob Thomas intercepted DeVito with 47 seconds left and New England trailing by one. Minnesota's win chance jumped from 62% to 94% on that one play.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #Skol #ForeverNE",
+    "model": "claude-sonnet-5-5"
+  }
+}

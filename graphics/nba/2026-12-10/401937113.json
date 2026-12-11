@@ -1,0 +1,116 @@
+{
+ "text": "Game of the Night\n\nThunder 123, Suns 104\n\nOklahoma City's win chance dropped to 41% in the first quarter. Then the Thunder went on an 11-0 run in the fourth.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #ThunderUp #SunsUp",
+ "alt": "The Fine Print NBA recap: Thunder 123, Suns 104. Win-chance chart with the biggest swings, how rare the game was this season, every shot in order by quarter, deserved-to-win from shot quality, and each team's rotation. Oklahoma City beat Phoenix 123-104 after an 11-0 run from 9:55 to 7:36 in the fourth quarter. Our model had the Thunder's win chance down to 41% early in the first quarter.",
+ "gotn": true,
+ "facts": {
+  "game": "401937113",
+  "date": "2026-12-10",
+  "score": {
+   "PHX": 104,
+   "OKC": 123
+  },
+  "pregame_home": 0.514737223226438,
+  "pregame_margin_home": 0.4,
+  "pregame_injuries": {
+   "PHX": [],
+   "OKC": []
+  },
+  "low": [
+   0.4108269496760838,
+   "Q1 11:17",
+   3
+  ],
+  "swings": [
+   [
+    "Q2 10:08",
+    "Jared McCain makes free throw flagrant 1 of 2",
+    -0.092
+   ],
+   [
+    "Q3 10:58",
+    "Shai Gilgeous-Alexander makes 26-foot three pointer (Ajay Mitchell assists)",
+    -0.066
+   ],
+   [
+    "Q3 9:35",
+    "Devin Booker makes 24-foot three pointer",
+    0.068
+   ],
+   [
+    "Q3 8:49",
+    "Devin Booker shooting foul",
+    -0.069
+   ],
+   [
+    "Q3 6:18",
+    "Jared McCain makes 26-foot three point jumper (Shai Gilgeous-Alexander assists)",
+    -0.072
+   ]
+  ],
+  "four_factors": {
+   "efg": 8.137447057668682,
+   "tovr": 2.0999626467942853,
+   "orbr": 6.640035201671533,
+   "ftr": -0.8672662687046976
+  },
+  "fine_print_margin": {
+   "team": "OKC",
+   "points": 15.1
+  },
+  "luck3": {
+   "PHX": 3.162055335968379,
+   "OKC": 5.280632411067193
+  },
+  "luckft": {
+   "PHX": 0.7614745675656565,
+   "OKC": 1.7602084015663522
+  },
+  "win": "OKC",
+  "lose": "PHX",
+  "nick": {
+   "PHX": "Suns",
+   "OKC": "Thunder"
+  },
+  "gotn": true,
+  "records": {
+   "PHX": "10-13",
+   "OKC": "12-12"
+  },
+  "line_scores": {
+   "PHX": "29|28|21|26",
+   "OKC": "33|26|31|33"
+  },
+  "biggest_runs": [
+   "11-0 OKC Q4 9:55 to Q4 7:36",
+   "10-0 PHX Q2 3:59 to Q2 1:36",
+   "9-0 OKC Q3 6:45 to Q3 5:02"
+  ],
+  "cold_spells": {
+   "PHX": [
+    6,
+    "Q1 10:34",
+    "Q1 8:07"
+   ],
+   "OKC": [
+    7,
+    "Q2 4:26",
+    "Q2 1:43"
+   ]
+  },
+  "expected_points": {
+   "PHX": 105.3,
+   "OKC": 120.4
+  },
+  "rarity_top_pct": {
+   "p_low": 60.9,
+   "p_late": 75.2,
+   "p_big": 60.3,
+   "p_swing": 57.7
+  },
+  "deck": "Oklahoma City beat Phoenix 123-104 after an 11-0 run from 9:55 to 7:36 in the fourth quarter. Our model had the Thunder's win chance down to 41% early in the first quarter.",
+  "kicker": "An 11-0 Thunder run in the fourth decided it"
+ },
+ "headline": "Thunder 123, Suns 104",
+ "png": "NBA Recap OKC at PHX.png",
+ "status": "auto"
+}

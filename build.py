@@ -1,4 +1,4 @@
-from brand import brand_html as _bh, masthead_html as _mh
+from brand import brand_html as _bh, masthead_html as _mh, team_logo as _logo
 """NHL Official vs 3-2-1 standings graphic.
 
 Usage:
@@ -230,7 +230,7 @@ def panel(div, teams):
         rows.append(f"""
         <tr class="{cls}">
           <td class="rk">{t['rank']}</td>
-          <td class="tm"><span class="city" style="color:{team_ink(t['team'])}">{html.escape(t['name'])}</span>{flag}</td>
+          <td class="tm">{_logo("nhl", t["team"], 32)}<span class="city" style="margin-left:8px;color:{team_ink(t['team'])}">{html.escape(t['name'])}</span>{flag}</td>
           <td class="rec">{t['w']}-{t['l']}-{t['otl']}</td>
           <td class="num">{t['rw']}</td>
           <td class="pts" style="--h:{t['h_pts']:.3f}">{t['pts']}</td>

@@ -1,0 +1,17 @@
+{
+  "x": "https://x.com/i/status/2131582089694691575",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4gvh7kazf2l",
+  "updated_at": "2026-12-12T02:49:10.220792+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Story says Calgary had \"more shot attempts\" but both teams had 33 shots on goal; the 50-43 edge is in unblocked attempts, so the phrase is vague and could read as wrong.",
+      "Story leaves out Tyson Foerster's hat trick, which is the Flyers' story and is in the facts and graphic.",
+      "Story restates the shutout/score angle. The head already gives the score, so the 33 saves line partly repeats it.",
+      "Story is built as a 'had more, still lost' contrast that takes a second read."
+    ],
+    "before": "Flyers 4, Flames 0\n\nCalgary had 59% of the offensive zone time and more shot attempts, and got shut out. Joseph Woll stopped all 33 shots.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Flames #LetsGoFlyers",
+    "after": "Flyers 4, Flames 0\n\nCalgary had 59% of the offensive zone time and still got shut out. Joseph Woll stopped all 33 shots and Tyson Foerster scored three goals.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Flames #LetsGoFlyers",
+    "model": "claude-sonnet-5-5"
+  }
+}

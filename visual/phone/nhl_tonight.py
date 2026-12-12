@@ -116,7 +116,7 @@ def build_cards(m, published=None):
     body2 = (f'<div class="k" style="margin-top:14px">Game of the Night · {g[2]} ET · {g[3]}</div>'
              f'<div class="teams"><div class="tm" style="color:{ca}">{name(a)}<small>{sub(a)}</small></div>'
              f'<div class="at">at</div><div class="tm" style="color:{ch}">{name(h)}<small>{sub(h)}</small></div></div>'
-             f'<div class="mw"><span class="k">Modeled winner</span><span style="color:{ca if w == a else ch}">{name(w)} {p:.1f}%</span></div>'
+             f'<div class="mw"><span class="k">Modeled winner</span><span style="color:{ca if w == a else ch}">{name(w)} {p:.0f}%</span></div>'
              f'<table class="st"><tr><th>This season</th><th style="color:{ca}">{name(a)}</th><th style="color:{ch}">{name(h)}</th></tr>{trs}</table>'
              f'<div class="line">{note}</div>')
     c2 = shell("hockey", body2, eyebrow=f"NHL tonight · {date_long.split(',')[0]}",

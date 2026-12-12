@@ -107,11 +107,11 @@ def slides(D, C, show_unconfirmed=False):
     pw = round(100 * max(S["model_home_win"], 1 - S["model_home_win"]))
     out["grid"] = page("grid", (f"{esc(nm[P.w])} wins {pw} of every 100",
                                 f"Every final in 10,000 simulated games. Darker means more often. Boxed: the most common, {P.final_line()}."),
-                       grid_svg(50), f"Fine Print model · {esc(nm[P.w])} wins {P.wp:.1f}% · shading in the winner's color")
+                       grid_svg(50), f"Fine Print model · {esc(nm[P.w])} wins {P.wp:.0f}% · shading in the winner's color")
     # hook + grid on one slide: the story headline, the pick, and every simulated final
     rec = lambda t: f'{esc(nm[t])} {T[t]["record"]}'
     side = (f'<div style="flex:1;padding-left:6px"><div class="k">Modeled winner</div>'
-            f'<div style="font:800 23px/1.15 Inter;color:{ink[P.w]}">{esc(nm[P.w])}<br>{P.wp:.1f}%</div>'
+            f'<div style="font:800 23px/1.15 Inter;color:{ink[P.w]}">{esc(nm[P.w])}<br>{P.wp:.0f}%</div>'
             f'<div class="k" style="margin-top:14px">Projected final</div>'
             f'<div style="font:800 21px/1.25 Inter;white-space:nowrap">{P.final_line().replace(", ", "<br>")}</div>'
             f'<div style="font:500 16px/1.3 Inter;margin-top:14px">10,000 simulated games. Boxed: the most common final.</div></div>')

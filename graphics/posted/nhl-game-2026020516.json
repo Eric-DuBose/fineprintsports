@@ -1,0 +1,24 @@
+{
+  "x": "https://x.com/i/status/2131894860647186673",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4j2vlcczr2d",
+  "updated_at": "2026-12-12T23:32:00.337370+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "\"Our model still gives Pittsburgh the better chances\" is vague, and the \"still\" implies a contrast that takes a second read.",
+      "\"Open the graphic to see why\" is a filler closer and gives the fan no concrete hook.",
+      "The story could use a checkable detail from the facts, such as Tampa Bay's 43-34 edge in unblocked shots or Murashov's 22 saves, so a casual fan gets the point in one read.",
+      "rewrite rejected: over length: 293 > 280",
+      "rewrite rejected: jargon a casual fan won't get (unblocked): 'Tampa Bay had the puck in the offensive zone 68% of the time'",
+      "rewrite rejected: jargon: unblocked",
+      "rewrite rejected: over 280 characters",
+      "Original story ends with \"Open the graphic to see why,\" a filler closer that adds nothing.",
+      "\"Our model still gives Pittsburgh the better chances\" is vague and leans on model talk instead of a number a fan can check.",
+      "Earlier rewrite was over length (293 characters) and used the banned word \"unblocked\".",
+      "Earlier rewrite said \"59% chance to win a replay\", which explains the model and rounds 58.6 up in a way the caption does not need."
+    ],
+    "before": "Penguins 2, Lightning 1 (SO)\n\nTampa Bay held the puck in the offensive zone 68% of the time. Our model still gives Pittsburgh the better chances. Open the graphic to see why.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #LetsGoPens #GoBolts",
+    "after": "Penguins 2, Lightning 1 (SO)\n\nTampa Bay had the puck in the offensive zone 68% of the time. Pittsburgh still won in a shootout, and Murashov stopped 22 of 23 shots.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #LetsGoPens #GoBolts",
+    "model": "claude-sonnet-5-5"
+  }
+}

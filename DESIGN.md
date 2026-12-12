@@ -30,5 +30,5 @@ Team names: each team's primary color, darkened in HSL only until it reaches 4.5
 - Header: kicker → headline left; date (serif) + "Games through …" right; double rule underneath.
 - Panels: no boxes or rounded corners — a 4px Ink rule on top, thin rules between rows.
 - Panel header: group name left, leader name right at the same size, stat line under the leader.
-- No logos, icons, or team marks. Identity comes from type and team color only.
+- Team logos (NFL first; Eric accepted the trademark risk, Dec 12 2026) sit beside the team name, never replacing it, at 22-28 px in tables. Files: assets/logos/nfl/ (nflverse squared_logos). No other icons. Set FP_LOGOS=0 to render without them. NHL and NBA stay type and color only until Eric says otherwise.
 - Footer: legend/method on the left, column key + data source on the right, small muted Inter.

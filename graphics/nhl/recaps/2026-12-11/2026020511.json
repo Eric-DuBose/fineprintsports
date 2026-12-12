@@ -1,0 +1,137 @@
+{
+ "text": "Flyers 4, Flames 0\n\nCalgary had 59% of the offensive zone time and more shot attempts, and got shut out. Joseph Woll stopped all 33 shots.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Flames #LetsGoFlyers",
+ "text_bsky": "Flyers 4, Flames 0\n\nCalgary had 59% of the offensive zone time and more shot attempts, and got shut out. Joseph Woll stopped all 33 shots.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Flames #LetsGoFlyers",
+ "alt": "Graphic for Philadelphia 4, Calgary 0. Calgary had 59% of offensive zone time and 50 unblocked shot attempts to Philadelphia's 43, while Philadelphia had 3.88 expected goals to Calgary's 2.63. Philadelphia's win chance rose from 70% after Owen Tippett's first goal to 100% after Tyson Foerster's third. Joseph Woll made 33 saves on 33 shots. Deserve to Win: Philadelphia 70.1%, Calgary 29.9%.",
+ "game_id": "2026020511",
+ "png": "2026020511.png",
+ "facts": {
+  "game_id": 2026020511,
+  "final": "Flames 0, Flyers 4",
+  "winner": "Philadelphia",
+  "loser": "Calgary",
+  "home": "Philadelphia",
+  "away": "Calgary",
+  "game_of_the_night": false,
+  "records_after": {
+   "Calgary": "14-18-2, 30 pts",
+   "Philadelphia": "11-17-6, 28 pts"
+  },
+  "goals": [
+   {
+    "time": "1st 5:00",
+    "team": "PHI",
+    "scorer": "Owen Tippett",
+    "tag": ""
+   },
+   {
+    "time": "1st 9:18",
+    "team": "PHI",
+    "scorer": "Tyson Foerster",
+    "tag": ""
+   },
+   {
+    "time": "2nd 14:45",
+    "team": "PHI",
+    "scorer": "Tyson Foerster",
+    "tag": ""
+   },
+   {
+    "time": "3rd 7:24",
+    "team": "PHI",
+    "scorer": "Tyson Foerster",
+    "tag": ""
+   }
+  ],
+  "shots_on_goal": {
+   "Calgary": 33,
+   "Philadelphia": 33
+  },
+  "unblocked_shots": {
+   "Calgary": 50,
+   "Philadelphia": 43
+  },
+  "xg_all": {
+   "Calgary": 2.63,
+   "Philadelphia": 3.88
+  },
+  "xg_5v5": {
+   "Calgary": 2.63,
+   "Philadelphia": 3.42
+  },
+  "deserve_to_win_pct": {
+   "Calgary": 29.9,
+   "Philadelphia": 70.1
+  },
+  "pregame_win_chance_pct": {
+   "Calgary": 46,
+   "Philadelphia": 54
+  },
+  "loser_peak_win_chance": {
+   "pct": 30,
+   "when": "15:00 left in the first"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   70,
+   82,
+   95,
+   100
+  ],
+  "offensive_zone_time_pct": {
+   "Calgary": 59,
+   "Philadelphia": 41
+  },
+  "faceoffs_won": {
+   "Calgary": 13,
+   "Philadelphia": 44
+  },
+  "faceoff_impact_win_chance_points_to_away": -10.7,
+  "power_plays_goals": {
+   "Calgary": "1 (0)",
+   "Philadelphia": "1 (0)"
+  },
+  "goalies": {
+   "PHI": [
+    {
+     "name": "J. Woll",
+     "saves": 33,
+     "shots": 33,
+     "gsax": 2.63,
+     "pctile_vs_nhl_starts": 96
+    }
+   ],
+   "CGY": [
+    {
+     "name": "D. Cooley",
+     "saves": 29,
+     "shots": 33,
+     "gsax": -0.12,
+     "pctile_vs_nhl_starts": 44
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Joseph Woll",
+    "team": "PHI",
+    "game_score": 3.3,
+    "line": "33 saves on 33 shots, +2.6 goals saved above expected"
+   },
+   {
+    "name": "Tyson Foerster",
+    "team": "PHI",
+    "game_score": 3.16,
+    "line": "3 goals, 0.91 individual xG, 6 shots"
+   },
+   {
+    "name": "Cole Knuble",
+    "team": "PHI",
+    "game_score": 2.05,
+    "line": "2 assists, 0.09 individual xG, 0 shots"
+   }
+  ]
+ },
+ "headline": "Flyers 4, Flames 0",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude"
+}

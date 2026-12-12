@@ -1,0 +1,25 @@
+{
+ "fine_print": "Calgary had 59% of the offensive zone time and 50 unblocked shot attempts to Philadelphia's 43. Philadelphia still won the expected-goals (xG) battle 3.88 to 2.63, and Joseph Woll stopped all 33 Calgary shots.",
+ "vt": "Replaying every shot at league-average goaltending, Philadelphia wins 70.1% of the time. Woll's 33 saves were 2.63 goals better than average, and Calgary's 2.63 expected goals turned into zero goals.",
+ "post": "Calgary had 59% of the offensive zone time and more shot attempts, and got shut out. Joseph Woll stopped all 33 shots.",
+ "alt": "Graphic for Philadelphia 4, Calgary 0. Calgary had 59% of offensive zone time and 50 unblocked shot attempts to Philadelphia's 43, while Philadelphia had 3.88 expected goals to Calgary's 2.63. Philadelphia's win chance rose from 70% after Owen Tippett's first goal to 100% after Tyson Foerster's third. Joseph Woll made 33 saves on 33 shots. Deserve to Win: Philadelphia 70.1%, Calgary 29.9%.",
+ "calls": [
+  [
+   "59%",
+   "Calgary's share of offensive zone time"
+  ],
+  [
+   "50-43",
+   "Unblocked shot attempts, Calgary to Philadelphia"
+  ],
+  [
+   "+2.6",
+   "Goals saved above expected by J. Woll (33 of 33)"
+  ],
+  [
+   "44-13",
+   "Faceoffs won, Philadelphia to Calgary"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

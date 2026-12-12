@@ -473,7 +473,7 @@ def main(argv=None):
         for j, k in enumerate(post, 1):
             if not S.get(k):
                 print("skipped", k, "(goalies need both starters confirmed)" if k == "goalies" else ""); continue
-            src = render([S[k]], out / f"_{k}")[0]
+            src = render_fit(S[k], out / f"_{k}")
             Image.open(src).convert("RGB").save(out / f"post{i}_card{j}_{k}.png")
             print("post", i, "card", j, k)
     for f in out.glob("_*"): f.unlink()
@@ -483,7 +483,7 @@ def main(argv=None):
         names = []
         for k in INVENTORY:
             if not S.get(k): continue
-            src = render([S[k]], inv / f"_{k}")[0]
+            src = render_fit(S[k], inv / f"_{k}")
             Image.open(src).convert("RGB").save(inv / f"{len(names) + 1:02d}_{k}.png"); names.append(k)
         for f in inv.glob("_*"): f.unlink()
         ims = sorted(inv.glob("*.png")); cols = 4; rows = -(-len(ims) // cols)
@@ -496,6 +496,27 @@ def main(argv=None):
         sheet.save(inv / "inventory_sheet.png")
         print("inventory", names)
         pairs(inv, folder / "x_pairs", names)
+
+
+FIT_CSS = ["h1{font-size:32px}.deck{font-size:18px;line-height:1.25}",
+           "h1{font-size:28px;margin-top:8px}.deck{font-size:16px;line-height:1.2;margin-bottom:6px}"]
+
+
+def render_fit(page, stem):
+    """Render one card strictly; if text spills off the card (a long headline or deck), tighten the title and deck and
+    try again, so a wordy caption never blocks a post. Still fails loudly if the tightest version spills."""
+    try:
+        return render([page], stem)[0]
+    except (Exception, SystemExit) as e:
+        last = e
+    for css in FIT_CSS:
+        try:
+            out = render([page.replace("</style>", css + "</style>", 1)], stem)[0]
+            print(f"fit: {stem.name} rendered with tighter title/deck")
+            return out
+        except (Exception, SystemExit) as e:
+            last = e
+    raise last
 
 
 PAIRS = [("pick", "little"), ("ladder", "special"), ("xg", "funnel"), ("finish", "goalies")]   # Eric, Dec 12

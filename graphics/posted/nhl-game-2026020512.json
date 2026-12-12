@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2131590164644291027",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4gxalenco25",
+  "updated_at": "2026-12-12T03:21:15.072546+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "\"the graphic shows how much\" is a vague teaser that says nothing. The story needs a concrete detail.",
+      "The story gives no numbers for its first claim, so the hook is hard to check.",
+      "The story never says how Carolina won, which is the most useful fact for a casual fan."
+    ],
+    "before": "Hurricanes 3, Islanders 2 (OT)\n\nNew York had more shots and more time in the offensive zone. Carolina still got the better chances, and the graphic shows how much.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Isles #CarolinaCulture",
+    "after": "Hurricanes 3, Islanders 2 (OT)\n\nNew York had 34 shots to Carolina's 31 and 55% of the offensive-zone time. Carolina still had the better chances and won it in overtime on Sebastian Aho's goal.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Isles #CarolinaCulture",
+    "model": "claude-sonnet-5-5"
+  }
+}

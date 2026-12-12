@@ -65,6 +65,13 @@ N_DRAWS = int(_env("INJ_DRAWS", "2"))
 # Out for a player who has missed his team's last 5+ games: 31 of 36 sat on Dec 8 and Dec 10 (all rostered players);
 # every Out listing of a player with a shorter streak sat (14 of 14). Scored as the "rsq" scenarios next to "rs".
 Q_OUT_LONG, LONG_K = 0.86, 5
+# INJ_DATED 1 (Model Reviewer C2, Dec 12 2026): production counts an Out player with a return date still ahead in his
+# report comment (or season-ending news) as 1, and Q_OUT_LONG only for open-ended Out after 5+ missed games. The
+# simulated report has no comments, so each simulated Out listing with a 5+ streak draws whether it is dated, from the
+# Dec 8 and Dec 10 reports (10+ typical minutes, Out with 5+ missed: sat 8 dated of 28, played 0 of 4; each cell plus
+# 0.5), from a separate random stream so the listings themselves are the same draws as without it.
+DATED = _env("INJ_DATED", "0") == "1"
+REPORT_DATED = {True: (8, 20), False: (0, 4)}       # sat tonight -> (dated, open-ended)
 # INJ_MINUTES season: the roster needs minutes this season (a player whose only rows are DNPs is not counted; F7)
 MINUTES_RULE = _env("INJ_MINUTES", "carry")
 # INJ_DROP N > 0: a player who has missed his team's last N games is off the roster (rated as gone) until he plays again
@@ -206,7 +213,7 @@ def season_table(s):
             out = {}
             pl_now = played.get((gid, T), set())
             # simulated morning reports (N_DRAWS independent draws; draws 1 and 2 are the original reportsim1, 2)
-            listing = {}
+            listing, dated = {}, {}
             for sd_ in range(1, N_DRAWS + 1):
                 rng = np.random.default_rng(zlib.crc32(f"{s}|{day}|{T}|{sd_}".encode()))
                 for p in R.index:
@@ -220,11 +227,18 @@ def season_table(s):
                     else:
                         w = np.array(REPORT_SIM[(streak[p] > 0, sat)], float)
                     listing[(sd_, p)] = ("Out", "DTD", "none")[rng.choice(3, p=w / w.sum())]
+                if DATED:
+                    rng_d = np.random.default_rng(zlib.crc32(f"{s}|{day}|{T}|{sd_}|dated".encode()))
+                    for p in R.index:
+                        if listing[(sd_, p)] == "Out" and streak[p] >= LONG_K:
+                            sat = (p not in pl_now) if gid in has_box else False
+                            c = np.array(REPORT_DATED[sat], float) + 0.5
+                            dated[(sd_, p)] = rng_d.random() < c[0] / c.sum()
 
             def q_prod(p, sd_, long_out=False):
                 st_ = listing[(sd_, p)]
                 if st_ == "Out":
-                    return Q_OUT_LONG if (long_out and streak[p] >= LONG_K) else Q_OUT
+                    return Q_OUT_LONG if (long_out and streak[p] >= LONG_K and not dated.get((sd_, p))) else Q_OUT
                 if st_ == "DTD":
                     return max(Q_DTD, q_streak(streak[p]) if past else 0.0)
                 return q_streak(streak[p]) if past else 0.0

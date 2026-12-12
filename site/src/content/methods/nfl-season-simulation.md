@@ -128,8 +128,10 @@ rating gap with the shocked ratings: $P(\text{home wins}) = \Phi\big((h + r_{\te
 ## Changes
 - **1.3 (Dec 12, 2026):** no change to how win chances, lines or odds are computed. Win chances and Super Bowl odds now
   print as whole percents. The season record on the preview is graded from the picks as posted, with the weeks before
-  launch labeled as a replay of the launch model (before, every week was recomputed with the current model). If the
-  player data behind the shadow model fails to download, the earlier copy is kept and the run says so. A value for each
+  launch labeled as a replay of the launch model (before, every week was recomputed with the current model). Each
+  week's picks are saved the first time they are posted and are never changed after that, not by a repost and not by
+  a later model. If the player data behind the shadow model fails to download, arrives incomplete or takes too long,
+  the earlier copy is kept and the run says so. A value for each
   quarterback and injury values for other positions were tested and are not in the number (above).
 - **1.2 (Dec 9, 2026):** a listed change of starting quarterback now costs a team 3.3 points in the coming week's games, and
   simulated totals spread wider (sd 13.5, was 9.5). Each was kept only after it beat the old version on seasons it had

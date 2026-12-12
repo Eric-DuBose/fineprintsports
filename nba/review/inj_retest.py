@@ -138,6 +138,9 @@ def calib(p, y):
             # noise-aware version put to Eric: slope interval contains 1 and intercept interval contains 0 (bins: each
             # 100+ bin within its own 95% binomial band, reported separately)
             "pass_noise_aware": bool(slope_ok and ic_ci[0] <= 0 <= ic_ci[1]),
+            # item 2 as Eric amended it on Dec 12 2026: slope interval contains 1, intercept interval contains 0, and
+            # no 100+ game bin off by more than 5 points (the bin rule unchanged; Model Reviewer N5)
+            "pass_amended": bool(slope_ok and ic_ci[0] <= 0 <= ic_ci[1] and abs(worst) <= 0.05),
             "bins_within_noise": bin_noise_ok}
 
 

@@ -319,13 +319,14 @@ if __name__ == "__main__":
     R = season_sim.run(pub.isoformat(), {r["team"]: (r["w"], r["l"]) for r in rows})
     rep = R["_meta"].get("report")
     if rep is not None:
-        # what the projection read, for nba/one_number.py (the card and the recap must print the same chance)
         print(f"season sim: injury report {rep['file']} ({rep['entries']} entries)" if rep["file"] else
               f"::warning::season sim for {pub}: no injury report saved for the day; availability from missed-game "
               "streaks only (nba-daily fetches the report before this step)")
-        (REPO / "nba" / "data" / f"sim_{pub}.json").write_text(json.dumps(
-            {"report": rep, "games": [[h, a, round(p, 12)] for d, h, a, p in R["_games"] if d == pub.isoformat()]},
-            indent=1) + "\n")
+    # what the projection read and its chances for the day, for nba/one_number.py (the card and the recap must print
+    # the same chance); written with models.AVAILABILITY off too (report null), so the check never fails for its lack
+    (REPO / "nba" / "data" / f"sim_{pub}.json").write_text(json.dumps(
+        {"report": rep, "games": [[h, a, round(p, 12)] for d, h, a, p in R["_games"] if d == pub.isoformat()]},
+        indent=1) + "\n")
     for r in rows:
         r.update({k: R[r["team"]][k] for k in ("proj_w", "proj_l", "p10", "p90")})
     pub_ = dt.date.fromisoformat(a.through) + dt.timedelta(days=1)

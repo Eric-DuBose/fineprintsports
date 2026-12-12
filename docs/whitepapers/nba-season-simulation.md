@@ -21,7 +21,9 @@ shared rating becomes a full-strength rating, so each remaining game also gets t
 absences carried and short ones fading. On the same 480 team-cuts the revised model scores 4.936 wins MAE against
 4.986 for version 2 (difference -0.049, interval -0.161 to +0.061) and game log loss -0.0013 (-0.0026 to 0.0000):
 level on wins, slightly better per game. The sim now reads the same morning report as the card: nba-daily fetches it
-before `standings.py` runs, and `nba/one_number.py` fails the run if the two differ.
+before `standings.py` runs, and `nba/one_number.py` checks that the two print one number. A slate game missing from
+the schedule is a warning only; if the sim and the card still differ after one re-run of the projection, only the
+tonight card is held and the standings and the day's data commit (Model Reviewer C1, Dec 12).
 
 ## What it feeds
 The standings graphic's PROJ column (rounded mean wins and 82 minus that), the footer "the average of 10,000 simulated
@@ -56,12 +58,14 @@ which put every game's chance closer to 50% than the card's.
 **Availability (version 3).** $\mu_g$ gains $0.7\,\mathrm{clip}(D_{h,g} - D_{a,g}, \pm 12)$, the card's term
 (model 14), with each team's gap $D$ at its $j$-th remaining game built from a per-player chance of being out. A player
 on the day's ESPN report as out whose comment gives a time ("re-evaluated in two weeks", "will miss at least four
-weeks", "out for the season") keeps tonight's chance of sitting (1, or 0.86 after 5+ missed games) until that many days
-after the news first appeared: the earliest of the first saved report with the same comment for the same player
+weeks", "out for the season") counts as out for sure (chance 1) until that many days after the news first appeared,
+the same 1 the card uses while his date is still ahead (Model Reviewer C2, Dec 12; before that fix a player with 5+
+missed games was held at 0.86 until his date): the earliest of the first saved report with the same comment for the same player
 (`nba/data/injuries_<date>.json` is the ledger), the entry date ESPN gives, and a date written in the comment ("surgery
 Nov. 18"). An unchanged comment therefore keeps its date from day to day, and a comment is ignored once the player has
 played since the news (`availability.news_date`, `sure_out_until`). Until Dec 12 the time was counted from each day's
-report, so the end date slid a day later every day. After it, and for every
+report, so the end date slid a day later every day. An open-ended Out (no date) after 5+ missed games starts at 0.86.
+After the date, and for every
 player who has missed his team's last $k$ games with no date, the chance he is still out at game $j$ is
 $q(k)\,q(k+1)\cdots q(k+j-1)$ with $q$ = 0.54, 0.69, 0.76, 0.83 (4-5), 0.89 (6-10), 0.946 (11-20), 0.966 (21+), fitted
 on 2017-18 to 2021-22. A player who missed one game is likely back within a week; one who has missed 20 is still expected
@@ -160,7 +164,10 @@ equals the card's final chance (largest difference 1e-16 over 355 games).
 ## Limitations
 Version 2: no injuries, trades or tanking, which drive most large late-season misses. Version 3 covers injuries
 known on the morning report or seen in recent box scores; return dates come from free-text comments, anchored to the
-first saved report that carries them (the archive starts Dec 8, 2026); a new injury after the cut is not foreseen;
+first saved report that carries them (the archive starts Dec 8, 2026, so older news is anchored no earlier than Dec 8
+unless the comment gives a date; ESPN's entry date is saved when the feed carries it, but no saved report has one yet,
+so whether the feed carries it is unverified); on a day ESPN's report cannot be reached the sim, like the card, uses
+missed-game streaks only; a new injury after the cut is not foreseen;
 tanking is still not modeled, and the full-strength rating credits a team for players it sits on purpose (2024-25). The prior file comes from a site we cannot
 reach from the review sandbox, so it was taken as given. The range is a range of wins, not of seeds; playoff odds are
 not computed.
@@ -189,4 +196,7 @@ python nba/review/inj_sim_check.py         # version 3 (after inj_games.py and i
 - 3.0 (Dec 12, 2026, proposed; waits for Eric): availability term per remaining game (report return dates, fading
   streaks), shipped together with models 13 and 14 version 3. Level with version 2 on held-out seasons. `validate()`
   now scores the per-game chance `run()` prints. Revised the same day after the Model Reviewer's block: the report is
-  fetched before the sim runs (it used to run without it), return dates counted from the news, K_T 0.7.
+  fetched before the sim runs (it used to run without it), return dates counted from the news, K_T 0.7. After the
+  re-review (PASS WITH CONDITIONS): Out with a return date still ahead counts 1 until the date (was 0.86 after 5+
+  missed games; Dec 12 projections move up to 0.38 wins, Oklahoma City, and three projected records by one win), and a
+  schedule gap or a check that fails twice holds only the tonight card, never the standings.

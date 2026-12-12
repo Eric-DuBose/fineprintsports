@@ -18,7 +18,9 @@ nba/ref/player_prior_2026_27.csv (built by nba/review/inj_rapm.py from the 2017-
 from nba/data. The roster is every player with minutes this season, on the team of his latest box-score row.
 
 Chance a player sits tonight:
-  ESPN "Out" or a suspension           Q_OUT (1.0); Out after missing his team's last 5+ games: Q_OUT_LONG (0.86)
+  ESPN "Out" or a suspension           Q_OUT (1.0); Out after missing his team's last 5+ games with no future return
+                                       date in the comment: Q_OUT_LONG (0.86). Out with a return date still ahead, or
+                                       season-ending news, counts Q_OUT until that date (Model Reviewer C2, Dec 12 2026)
   ESPN "Day-To-Day" (questionable)     Q_DTD (0.45: 7 of 16 sat, Dec 8 and Dec 10 reports), or the streak chance if higher
   not listed, missed the last k games  Q_STREAK[k] (0.54 after one game, 0.966 after 21+; 2017-18 to 2021-22)
   not listed, played last game         0
@@ -46,7 +48,10 @@ K_T = 0.7        # points per point of tonight's availability gap
 CAP = 12.0       # the two teams' availability gap counts at most this many points (before K_T); never reached so far
 Q_OUT, Q_DTD = 1.0, 0.45
 Q_OUT_LONG, LONG_K = 0.86, 5   # Out after missing his team's last 5+ games: 31 of 36 sat on Dec 8 and 10 (the 5 who
-                               # played were all returning from long absences); shorter streaks: 14 of 14 sat
+                               # played were all returning from long absences); shorter streaks: 14 of 14 sat. Only
+                               # for open-ended listings: Out with a return date still ahead (or season-ending) counts
+                               # Q_OUT until the date (11 of 11 such listings sat; the open-ended ones 20 of 25, kept at
+                               # 0.86 until the Jan 2 refit on every saved report, as pre-registered)
 MIN_SEASON = True  # the roster needs minutes this season: a player whose only rows are DNPs carries no minutes (F7)
 Q_STREAK = ((1, 0.54), (2, 0.69), (3, 0.76), (5, 0.83), (10, 0.89), (20, 0.946), (10 ** 6, 0.966))
 ROSTER_DAYS = 400  # players kept in the value tables; the roster itself is this season's (see prepared)
@@ -266,10 +271,12 @@ def _streaks(team, asof, R):
     return out
 
 
-def _chance_out(status, k):
+def _chance_out(status, k, dated=False):
+    """Chance a player sits tonight from his report status and missed-game streak k. dated: the report comment gives a
+    return date still ahead of tonight, or season-ending news (sure_out_until), so a long-absent Out player counts 1."""
     st = status.lower()
     if "out" in st or "suspen" in st:
-        return Q_OUT_LONG if ("out" in st and k >= LONG_K) else Q_OUT
+        return Q_OUT_LONG if ("out" in st and k >= LONG_K and not dated) else Q_OUT
     if "day" in st or "question" in st or "doubt" in st:
         return max(Q_DTD, q_streak(k))
     return q_streak(k)
@@ -295,7 +302,7 @@ def tonight(team, asof, inj=()):
         return 0.0, []
     rs = _report_status(team, R, inj)
     k = _streaks(team, asof, R)
-    q = np.array([_chance_out(rs.get(p, ("", ""))[0], k[p]) for p in R.index])
+    q = np.array([_chance_out(rs.get(p, ("", ""))[0], k[p], _dated(rs.get(p), k[p], asof, p)) for p in R.index])
     total = float(_gap(R.mpg.values, R.val.values, rep, (1 - q)[None, :])[0])
     rows = []
     for j, p in enumerate(R.index):
@@ -307,6 +314,22 @@ def tonight(team, asof, inj=()):
             rows.append((names().get(p, p), _label(rs.get(p, ("", ""))[0], k[p]), round(-pts, 1)))
     rows.sort(key=lambda r: -r[2])
     return total, rows
+
+
+_DATED = {}
+
+
+def _dated(rs_entry, k, asof, pid):
+    """True when a listed-Out player with a long streak has a return date still ahead of `asof` (or season-ending news)
+    in his report comment: he counts Q_OUT, not Q_OUT_LONG, until then. Same rule as the season sim's first game."""
+    if not rs_entry or k < LONG_K or "out" not in rs_entry[0].lower():
+        return False
+    if asof not in _DATED:
+        _DATED[asof] = (report_ledger(asof), _last_played(asof))
+    ledger, lastp = _DATED[asof]
+    ent = rs_entry[2]
+    until = sure_out_until(ent, asof, lastp.get(pid), ledger)
+    return until is not None and until > asof
 
 
 def margin_effect(gap_home, gap_away):
@@ -438,16 +461,17 @@ def future(asof, inj, games):
         A = np.ones((len(dates), len(R)))
         for j, p in enumerate(R.index):
             st, det, ent = rs.get(p, ("", "", None))
-            q0 = _chance_out(st, k0[p])
-            if q0 <= 0:
-                continue
             until = sure_out_until(ent, asof, lastp.get(p), ledger) if ent else None
+            q_open = _chance_out(st, k0[p])                 # no return date ahead: Q_OUT_LONG after a long streak
+            q_held = _chance_out(st, k0[p], dated=True)     # before the comment's return date: Out counts Q_OUT (C2)
+            if max(q_open, q_held) <= 0:
+                continue
             k = k0[p]; po = None
             for i, d in enumerate(dates):
                 if until is not None and d < until:
-                    po = q0                                # the report's chance, held until the return date
+                    po = q_held                            # the report's chance, held until the return date
                 elif po is None:
-                    po = q0                                # tonight (or the first game, no date given)
+                    po = q_open                            # tonight (or the first game, no date or the date passed)
                 else:
                     po *= q_streak(k + i)                  # still out after k + i missed games
                 A[i, j] = 1.0 - po

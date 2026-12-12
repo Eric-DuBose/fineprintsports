@@ -488,7 +488,8 @@ if(gap>8&&top.length){{const add=Math.min(gap/top.length,30);top.forEach(e=>{{e.
 const ov=await p.evaluate(()=>Math.max(...[...document.querySelectorAll('.sec')].map(e=>e.getBoundingClientRect().bottom))-document.querySelector('.foot').getBoundingClientRect().top);
 console.log('overlap px',ov.toFixed(1));await p.screenshot({{path:{json.dumps(str(OUT))}}});await b.close();}})();'''
 subprocess.run(["node", "-e", js], check=True)
-facts = {"game": GID, "date": DATE, "score": SC, "pregame_home": round(pre_h, 2), "pregame_margin_home": round(pre_m, 1),
+facts = {"game": GID, "date": DATE, "score": SC, "pregame_home": round(pre_h, 2), "pregame_margin_home": int(round(pre_m)),
+         # pregame_margin_home in whole points, like every number the card prints (Model Reviewer C4, Dec 12 2026)
          "pregame_injuries": {H: PRE["inj_home"], A: PRE["inj_away"]}, "low": [low_w, clock(LOW), int(LOW.margin)],
          "swings": [(clock(r), r.text, round(r.dwp, 3)) for _, r in swings.iterrows()], "four_factors": ff,
          "fine_print_margin": {"team": fpm_lead, "points": round(abs(float(xm)), 1)}, "luck3": luck3, "luckft": luckft, "win": WIN, "lose": LOSE, "nick": NICK, "gotn": GOTN,

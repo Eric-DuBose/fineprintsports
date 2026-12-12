@@ -52,10 +52,52 @@ MIN_GAMES_SHARE, MIN_SNAP_SHARE, EARLY_GAMES, LAST_SEASON_GAMES = 0.5, 0.5, 4, 8
 CATS = ["gone", "reserve", "out", "doubtful", "q_dnp", "q_lp", "q_fp", "listed", "none"]
 
 
-def fetch(seasons, force=False, data_dir=DATA, keys=None, rel=REL):
+# Columns a downloaded file must carry before it may replace the copy on disk (finding 3 of the Dec 12 re-review): the
+# ones Avail reads, plus season. An HTML error page, a moved file or a changed format fails this check.
+REQUIRED = {"inj": ["season", "game_type", "team", "week", "gsis_id", "full_name", "report_status", "practice_status"],
+            "snap": ["season", "game_type", "week", "pfr_player_id", "position", "team", "offense_pct", "defense_pct", "st_snaps"],
+            "ros": ["season", "team", "week", "status", "gsis_id", "pfr_id", "position", "full_name", "game_type"],
+            "stats": ["player_id", "player_display_name", "position", "season", "week", "season_type", "team", "attempts",
+                      "sacks_suffered", "carries", "passing_epa", "rushing_epa"]}
+MIN_KEEP = 0.9   # a new copy of a season's file must have at least this share of the rows of the copy it replaces (the
+                 # files only grow through a season, so fewer rows means a cut-off or partial file)
+
+
+def check_download(path, key, season, old=None):
+    """None when the file at `path` is a usable nflverse `key` file for `season`, else the reason it is not: the header
+    must hold REQUIRED[key], the file must end with a complete line and parse, every row must be from `season`, and it
+    must keep at least MIN_KEEP of the rows of `old` (the copy it would replace), when there is one."""
+    path = pathlib.Path(path)
+    try:
+        with open(path, "rb") as f:
+            head = f.readline().decode("utf-8", "replace").strip().lstrip("\ufeff")
+            f.seek(0, os.SEEK_END)
+            if f.tell() == 0: return "empty file"
+            f.seek(-1, os.SEEK_END)
+            if f.read(1) != b"\n": return "last line is incomplete (cut-off download)"
+        cols = [c.strip().strip('"') for c in head.split(",")]
+        miss = [c for c in REQUIRED[key] if c not in cols]
+        if miss: return f"not a {key} file: header lacks {', '.join(miss[:4])}" + (" ..." if len(miss) > 4 else "")
+        x = pd.read_csv(path, usecols=["season"], low_memory=False)
+        if len(x) and not (pd.to_numeric(x.season, errors="coerce") == season).all(): return f"rows from a season other than {season}"
+        if old is not None and pathlib.Path(old).exists():
+            try:
+                n_old = len(pd.read_csv(old, usecols=["season"], low_memory=False))
+            except Exception:   # noqa: BLE001 - an unreadable old copy is no reason to keep it
+                n_old = 0
+            if len(x) < MIN_KEEP * n_old: return f"{len(x)} rows against {n_old} in the copy on disk (cut-off or partial file)"
+        return None
+    except Exception as e:   # noqa: BLE001 - reported to the caller, which keeps the old file
+        return f"unreadable: {e}"
+
+
+def fetch(seasons, force=False, data_dir=DATA, keys=None, rel=REL, deadline=None, tries=3, log=None):
     """Download the nflverse files for each season into data_dir. Each file goes to a temporary name first and replaces
-    the old one only when the new download is complete, so a failed pull never removes a good file. Returns the list
-    of files that failed (any older copy of them stays in place)."""
+    the old one only when the new download is complete and passes check_download, so a failed pull, an HTML error page
+    or a cut-off file never removes or replaces a good file. deadline (a time.monotonic() value) caps the whole pull:
+    once it passes, the files not yet fetched count as failed and keep their older copies. tries: attempts per file.
+    log: an optional dict that collects {file: reason} for each failure. Returns the list of files that failed."""
+    import time
     data_dir = pathlib.Path(data_dir); data_dir.mkdir(parents=True, exist_ok=True); bad = []
     for y in seasons:
         for k, f in FILES.items():
@@ -63,37 +105,54 @@ def fetch(seasons, force=False, data_dir=DATA, keys=None, rel=REL):
             dest = data_dir / pathlib.Path(f.format(y=y)).name
             if dest.exists() and not force: continue
             tmp = dest.with_name(dest.name + ".part")
+            left = None if deadline is None else deadline - time.monotonic()
+            if left is not None and left < 1:
+                bad.append(dest.name)
+                if log is not None: log[dest.name] = "time limit reached"
+                continue
+            per = 120 if left is None else max(1, min(120, int(left)))
+            cmd = ["curl", "-sfL", "--connect-timeout", str(min(10, per)), "--max-time", str(per), "-o", str(tmp), f"{rel}/{f.format(y=y)}"]
+            if tries > 1: cmd[2:2] = ["--retry", str(tries - 1)] + ([] if left is None else ["--retry-max-time", str(per)])
+            why = None
             try:
-                r = subprocess.run(["curl", "-sfL", "--retry", "3", "--max-time", "120", "-o", str(tmp), f"{rel}/{f.format(y=y)}"])
-                ok = r.returncode == 0 and tmp.exists() and tmp.stat().st_size >= 1000
-            except OSError:
-                ok = False
-            if ok:
-                os.replace(tmp, dest)   # atomic swap: the old file is replaced only by a complete new one
+                r = subprocess.run(cmd, timeout=None if left is None else left + 2, capture_output=True)
+                if r.returncode == 28 and deadline is not None: why = "time limit reached"   # curl: operation timed out
+                elif r.returncode != 0 or not tmp.exists(): why = f"download failed (curl exit {r.returncode})"
+                else: why = check_download(tmp, k, y, old=dest)
+            except subprocess.TimeoutExpired:
+                why = "time limit reached"
+            except OSError as e:
+                why = f"download failed ({e})"
+            if why is None:
+                os.replace(tmp, dest)   # atomic swap: the old file is replaced only by a complete, checked new one
             else:
                 bad.append(dest.name)
+                if log is not None: log[dest.name] = why
             tmp.unlink(missing_ok=True)
     return bad
 
 
-def ensure(season, max_age_h=6.0, data_dir=DATA, rel=REL):
+def ensure(season, max_age_h=6.0, data_dir=DATA, rel=REL, budget_s=None, tries=3):
     """Production pull: this season's four files (downloaded again when older than max_age_h hours) and last season's
-    snap counts, injuries and rosters (for a team's first games). A failed download keeps the older file.
-    Returns {"failed": [files that did not download], "missing": [files absent after the pull],
-    "age_h": {file: hours since it was written}}."""
+    snap counts, injuries and rosters (for a team's first games). A failed or rejected download keeps the older file.
+    budget_s caps the whole pull in seconds (the shadow uses a short one with one try, so a hung host cannot hold up
+    the post). Returns {"failed": [files that did not download], "missing": [files absent after the pull],
+    "age_h": {file: hours since it was written}, "why": {file: reason it failed}, "timed_out": bool}."""
     import time
-    data_dir = pathlib.Path(data_dir); bad, missing, age = [], [], {}
+    deadline = None if budget_s is None else time.monotonic() + budget_s
+    data_dir = pathlib.Path(data_dir); bad, missing, age, why = [], [], {}, {}
     for y, keys in ((season, ("inj", "snap", "ros", "stats")), (season - 1, ("inj", "snap", "ros"))):
         for k in keys:
             dest = data_dir / pathlib.Path(FILES[k].format(y=y)).name
             stale = not dest.exists() or (y == season and time.time() - dest.stat().st_mtime > max_age_h * 3600)
             if stale:
-                bad += fetch([y], force=True, data_dir=data_dir, keys=(k,), rel=rel)
+                bad += fetch([y], force=True, data_dir=data_dir, keys=(k,), rel=rel, deadline=deadline, tries=tries, log=why)
             if dest.exists():
                 age[dest.name] = round((time.time() - dest.stat().st_mtime) / 3600, 1)
             else:
                 missing.append(dest.name)
-    return {"failed": bad, "missing": missing, "age_h": age}
+    return {"failed": bad, "missing": missing, "age_h": age, "why": why,
+            "timed_out": any(v == "time limit reached" for v in why.values())}
 
 
 def _fix(s):

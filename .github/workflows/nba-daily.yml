@@ -60,6 +60,7 @@ jobs:
           python nba/schedule.py --from "$D"
 
       - name: Render graphics
+        id: r
         run: |
           D=${{ steps.d.outputs.date }}; L=${{ steps.d.outputs.last }}
           mkdir -p graphics/nba/standings graphics/nba/tonight
@@ -69,13 +70,21 @@ jobs:
           python nba/standings.py --csv nba/data/standings_$L.csv --through $L --out graphics/nba/standings/nba_standings_$D.png
           if [ "$(wc -l < nba/data/slate_$D.csv)" -gt 1 ]; then
             python nba/tonight.py --date $D --out graphics/nba/tonight/nba_tonight_$D.png
-            # one number per game: the sim's chance for tonight's games must equal the card's. If the report only
-            # arrived when the card rendered, re-run the projection on it once; a second mismatch fails the run
-            # before anything is committed.
+            # one number per game: the sim's chance for tonight's games must equal the card's. A slate game missing
+            # from the schedule is only a warning (one_number.py exits 0). On a mismatch (exit 1) or a crash of the
+            # check (exit 2), re-run the projection once on the report now on disk; if it still fails, hold only the
+            # tonight card (moved to graphics/nba/held/, so nothing posts it) and still commit the standings and the
+            # day's data (Model Reviewer C1, Dec 12 2026). The job then ends red after the commit.
             if ! python nba/one_number.py --date $D; then
-              echo "::warning::season sim and card read different injury reports; re-rendering the standings"
-              python nba/standings.py --csv nba/data/standings_$L.csv --through $L --out graphics/nba/standings/nba_standings_$D.png
-              python nba/one_number.py --date $D || { echo "::error::NBA one-number check failed for $D (see above)"; exit 1; }
+              echo "::warning::NBA one-number check failed for $D (the lines above say what differed); re-running the season sim once on the injury report now on disk"
+              python nba/standings.py --csv nba/data/standings_$L.csv --through $L --out graphics/nba/standings/nba_standings_$D.png \
+                || echo "::warning::standings re-run failed; the first run's standings graphic stands"
+              if ! python nba/one_number.py --date $D; then
+                echo "::error::NBA one-number check failed twice for $D (see above): the tonight card is held in graphics/nba/held/ and will not post; the standings and the day's data still commit"
+                mkdir -p graphics/nba/held
+                mv -f graphics/nba/tonight/nba_tonight_$D.png graphics/nba/held/nba_tonight_$D.png
+                echo "held=1" >> "$GITHUB_OUTPUT"
+              fi
             fi
           else
             echo "No NBA games on $D"
@@ -88,6 +97,7 @@ jobs:
           path: |
             graphics/nba/standings/nba_standings_${{ steps.d.outputs.date }}.png
             graphics/nba/tonight/nba_tonight_${{ steps.d.outputs.date }}.png
+            graphics/nba/held/nba_tonight_${{ steps.d.outputs.date }}.png
             nba/data/*_${{ steps.d.outputs.last }}.csv
             nba/data/slate_${{ steps.d.outputs.date }}.csv
 
@@ -100,3 +110,9 @@ jobs:
           git diff --cached --quiet && { echo "nothing new"; exit 0; }
           git commit -m "NBA ${{ steps.d.outputs.date }}: data through ${{ steps.d.outputs.last }} + graphics [skip ci]"
           git pull --rebase origin main && git push origin HEAD:main
+
+      - name: Tonight card held
+        if: steps.r.outputs.held == '1'
+        run: |
+          echo "::error::The NBA tonight card for ${{ steps.d.outputs.date }} was held by the one-number check (see Render graphics). The standings and data were committed. To release it after a look: move graphics/nba/held/nba_tonight_${{ steps.d.outputs.date }}.png back to graphics/nba/tonight/ and run Post NBA daily graphics (nba-tonight) by hand."
+          exit 1

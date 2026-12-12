@@ -597,8 +597,10 @@ def score_pick(gm, games_csv):
 
 def season_record(games_csv, wk):
     """Our record this season before week wk, graded from the frozen picks (nfl/pick_record.py ledger): the picks as
-    they were posted, and for the weeks before the preview launched a backtest of the model as it stood at launch. A
-    model change never rewrites it (Model Reviewer finding 6, Dec 12 2026). None when there is nothing to report yet."""
+    they were first posted, and for the weeks before the preview launched a backtest of the model as it stood at launch.
+    A model change, a repost or a re-render never rewrites it (Model Reviewer finding 6 and re-review finding 1, Dec 12
+    2026). A posted week the ledger workflow has not locked yet is counted from its first-posted JSON, read without
+    writing: a render never changes a tracked file outside graphics/. None when there is nothing to report yet."""
     import pick_record as PR
     G = pd.read_csv(games_csv, low_memory=False)
     return PR.posted_record(G, SEASON, wk)
@@ -672,7 +674,7 @@ def schedule(games_csv, date, out):
         return f'<span class="t">{badge(R)}<b class="tn" style="color:{col}">{html.escape(NICK[t])}</b> <span class="rc">({wl(R)})</span></span>'
 
     rows, cur, picks, games_html = [], None, [], []
-    posted = []   # the lines this preview prints, frozen into the pick ledger once it posts (nfl/pick_record.py)
+    posted = []   # the lines this preview prints; locked into the pick ledger the first time it posts live (pick_record.lock_posted)
 
     def rk(r_):
         return "hi" if r_ <= 8 else "lo" if r_ >= 25 else ""

@@ -12,7 +12,7 @@ improvement list for each sport are in `review/nhl-findings.md`, `review/nba-fin
 | # | Model | Code | Feeds | Whitepaper |
 |---|---|---|---|---|
 | 1 | FP-xG, expected goals per unblocked shot | `nhl/game/xg.py` | recap xG (all, 5v5), shot map, tonight xG share, pregame odds | [nhl-expected-goals.md](nhl-expected-goals.md) |
-| 2 | Pregame win chance v3 (5v5 xG share, starting goalie GSAx, special teams, lineup vs usual, back-to-back, home ice; date-ordered, fit on all earlier games; v2 as fallback) | `nhl/game/pregame_v3.py`, `tonight.py`, `nhl/game/preview.py` | tonight card "win chance", Game of the Night closeness, preview score sim | [nhl-pregame-win-chance.md](nhl-pregame-win-chance.md) |
+| 2 | Pregame win chance v3 (5v5 xG share, starting goalie GSAx, special teams, lineup vs usual, back-to-back, home ice; date-ordered, fit on all earlier games; v2 as fallback; injury-news number logged in shadow, Dec 12) | `nhl/game/pregame_v3.py`, `tonight.py`, `nhl/game/preview.py` | tonight card "win chance", Game of the Night closeness, preview score sim | [nhl-pregame-win-chance.md](nhl-pregame-win-chance.md) |
 | 2b | Pregame win chance v2 (5v5 xG share only), fallback and recap prior | `nhl/game/pregame.py` | v3 fallback, recap puck-drop chance, live WP prior | [nhl-pregame-win-chance.md](nhl-pregame-win-chance.md), v3 review [review/nhl-pregame-v3.md](review/nhl-pregame-v3.md) |
 | 3 | Live win probability v2 (score, time, effective skater edge, pregame prior) | `nhl/game/gamedata.py` (`fit_wp`) | recap "How it swung" | [nhl-live-win-probability.md](nhl-live-win-probability.md) |
 | 4 | Deserve to Win, shot replay | `nhl/game/gamedata.py` (`replay`) | recap Deserve to Win meter and verdict | [nhl-deserve-to-win.md](nhl-deserve-to-win.md) |
@@ -29,9 +29,9 @@ improvement list for each sport are in `review/nhl-findings.md`, `review/nba-fin
 | # | Model | Code | Feeds | Whitepaper |
 |---|---|---|---|---|
 | 12 | Pythagorean expected wins (xW, ±xW) and shrunk margin rating (FPR) | `nba/model.py` | standings ±xW; fallback pregame odds | [nba-pythagorean-fpr.md](nba-pythagorean-fpr.md) |
-| 13 | Shared power rating and pregame win probability (one rating for recap, card and sim) | `nba/models.py` (`rating`), `nba/predict.py` (`pregame`) | recap "Pregame win chance", fair odds and moneyline, tonight card, sim | [nba-power-ratings.md](nba-power-ratings.md) |
-| 14 | Game prediction (shared rating, home court, back-to-back, injuries matched by name, projected score) | `nba/predict.py` | tonight card modeled winner and score, GOTN | [nba-game-prediction.md](nba-game-prediction.md) |
-| 15 | Season simulation, 10,000 runs on the shared rating | `nba/season_sim.py` | standings PROJ | [nba-season-simulation.md](nba-season-simulation.md) |
+| 13 | Shared power rating and pregame win probability (one full-strength rating for recap, card and sim: past margins corrected for missing players, Dec 12) | `nba/models.py` (`rating`), `nba/predict.py` (`pregame`) | recap "Pregame win chance", fair odds and moneyline, tonight card, sim | [nba-power-ratings.md](nba-power-ratings.md) |
+| 14 | Game prediction v3 (full-strength rating, home court, back-to-back, tonight's absences from the ESPN report valued by Game Score with minutes handed down the depth chart, projected score) | `nba/predict.py` | tonight card modeled winner and score, GOTN | [nba-game-prediction.md](nba-game-prediction.md) |
+| 15 | Season simulation, 10,000 runs on the shared rating, long absences carried to their return dates | `nba/season_sim.py` | standings PROJ | [nba-season-simulation.md](nba-season-simulation.md) |
 | 16 | In-game win probability and WPA | `nba/models.py` (`ingame`, `player_wpa`) | recap swing chart, player WPA | [nba-in-game-win-probability.md](nba-in-game-win-probability.md) |
 | 17 | Shot quality (xFG by type and distance), expected points, Fine Print Margin | `nba/models.py` | recap shot-luck strip, tonight Fine Print Margin | [nba-shot-quality.md](nba-shot-quality.md) |
 | 18 | Four Factors in points | `nba/models.py` | recap | [nba-four-factors.md](nba-four-factors.md) |
@@ -48,7 +48,7 @@ improvement list for each sport are in `review/nhl-findings.md`, `review/nba-fin
 | 24 | Deserve to Win, possession replay | `nfl/dtw_model.py` | recap Deserve to Win | [nfl-deserve-to-win.md](nfl-deserve-to-win.md) |
 | 25 | Player credit and Player of the Game | `nfl/credit.py` | recap Player of the Game, player EPA and WPA | [nfl-player-credit.md](nfl-player-credit.md) |
 | 26 | Recap QC gate | `nfl/qc.py`, `nfl/validate.py` | holds a recap that fails | [nfl-recap-qc.md](nfl-recap-qc.md) |
-| 27 | Season simulation (ratings, playoff odds, seeds, likely scores, leverage, clinch flags) | `nfl/sim.py` (ratings carry-over in PR 91, QB-change flag, full NFL tiebreaks) | Tuesday and Wednesday graphics, standings | [nfl-season-simulation.md](nfl-season-simulation.md) |
+| 27 | Season simulation (ratings, playoff odds, seeds, likely scores, leverage, clinch flags) | `nfl/sim.py` (ratings carry-over in PR 91, QB-change flag, full NFL tiebreaks; per-quarterback value in shadow, Dec 12), `nfl/availability.py`, `nfl/pick_record.py` (write-once pick ledger) | Tuesday and Wednesday graphics, standings | [nfl-season-simulation.md](nfl-season-simulation.md) |
 | 28 | Rarity: upsets, comebacks, scorigami | `nfl/recap.py`, `nfl/build_game_table.py` | recap How rare | [nfl-rarity-upsets-scorigami.md](nfl-rarity-upsets-scorigami.md) |
 
 ## Cross-sport method notes

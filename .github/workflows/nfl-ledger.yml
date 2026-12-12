@@ -1,0 +1,68 @@
+# Locks the NFL picks each Wednesday preview posted into nfl/data/pick_ledger_<season>.csv, the frozen record the
+# preview prints (nfl/pick_record.py; Model Reviewer re-review, Dec 12 2026, finding 1).
+#   Runs after every run of "Post NFL weekly graphics" (daily-graphics.yml), with a Wednesday evening backstop.
+#   A week is locked the first time a preview of it goes out live: the marker graphics/posted/<date>-nfl-schedule.json
+#   holds a post URL (post.py writes it only in live mode), and the preview's lines are read from its JSON as of the
+#   first commit with that marker. The file is append-only: a week already in it is never changed, so a repost, a
+#   re-render or a model change cannot rewrite a posted pick. Dry runs write no marker, so they never lock a week.
+#   Pull requests that touch the ledger code run the tests and a dry lock, and commit nothing.
+name: NFL pick ledger
+
+on:
+  workflow_run:
+    workflows: ["Post NFL weekly graphics"]
+    types: [completed]
+  schedule:
+    - cron: "0 23 * * 3"      # Wednesday 6 PM ET backstop
+  workflow_dispatch:
+  pull_request:
+    paths: ["nfl/pick_record.py", "nfl/availability.py", "nfl/test_availability.py", "nfl/data/pick_ledger_*.csv",
+            ".github/workflows/nfl-ledger.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nfl-ledger
+  cancel-in-progress: false
+
+jobs:
+  lock:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0        # full history: each preview's lines are read as of the commit that first posted them
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install pandas==2.2.3 numpy pytest
+
+      - name: Tests (pull requests)
+        if: github.event_name == 'pull_request'
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python -m pytest -q nfl/test_availability.py
+
+      - name: Lock posted weeks
+        env:
+          OMP_NUM_THREADS: "1"
+        run: |
+          if [ "${{ github.event_name }}" = pull_request ]; then
+            python nfl/pick_record.py --lock --dry
+          else
+            python nfl/pick_record.py --lock
+          fi
+
+      - name: Commit the ledger
+        if: github.event_name != 'pull_request'
+        run: |
+          git config user.name "fineprint-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add nfl/data/pick_ledger_*.csv
+          git diff --cached --quiet && { echo "ledger unchanged"; exit 0; }
+          git commit -m "NFL pick ledger: lock posted weeks"
+          git pull --rebase origin main && git push origin HEAD:main

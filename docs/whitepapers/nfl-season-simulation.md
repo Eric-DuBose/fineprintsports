@@ -183,8 +183,14 @@ disappears: split by the replacement's earlier starts, it is 2.08 (0.93) on his 
 two and −0.06 (0.82) after three.
 
 **Downloads.** `availability.fetch` writes each file to a temporary name and swaps it in only after a complete
-download, so a failed pull keeps the earlier copy. `sim.load_availability` uses a copy up to 8 days old and labels the
-status "stale"; with no usable copy it returns the reason, `sim.run` falls back to the flat rule and prints a warning,
+download that passes `availability.check_download`: the header must hold the columns `Avail` reads, the last line must
+be complete, every row must be from the season asked for, and the file must keep at least 90% of the rows of the copy
+it replaces (the files only grow through a season). So a failed pull, an HTML error page served with status 200, a
+cut-off file or last season's file keeps the earlier copy. Every pull has a time limit: 180 seconds and 3 tries a file
+when availability prices the posted line, 45 seconds and one try for the shadow, so a host that hangs cannot hold up
+the Wednesday post (a hung host otherwise cost about 8 minutes a file). `sim.load_availability` uses a copy up to 8 days old and labels the
+status "stale" (with "time limit ... reached" when the limit cut the pull short); with no usable copy it returns the
+reason, `sim.run` falls back to the flat rule and prints a warning,
 and `weekly.py` writes the rule into the post's JSON (`model`) and, when availability is the posted method, adds a
 footer line to the graphic.
 
@@ -493,12 +499,24 @@ passes the Wednesday-listing test with 2026-27 games added.
 
 ### The posted pick record (since December 12)
 
-The preview's record is graded from frozen picks (`pick_record.ledger`): `nfl/data/pick_ledger_2026.csv` holds Weeks 1
-to 13 as a backtest of the model as it stood at launch (ratings only; it reproduces the 118-74 and 93-83-7 printed on
-December 9) and Week 14 as posted (read off the December 9 graphic). Each later preview stores the lines it printed in
-its JSON (`posted_picks`), counted once `graphics/posted/<date>-nfl-schedule.json` shows it went out. Straight up
-grades the team named; against the spread grades the printed half-point line against the printed market line. The
-footer says which weeks are a replay. A model change cannot rewrite a past pick (`nfl/test_availability.py`).
+The preview's record is graded from frozen picks (`pick_record.ledger`, which reads `nfl/data/pick_ledger_2026.csv`
+and nothing else). The file holds Weeks 1 to 13 as a backtest of the model as it stood at launch (ratings only; it
+reproduces the 118-74 and 93-83-7 printed on December 9) and Week 14 as posted (read off the final December 9 graphic).
+Straight up grades the team named; against the spread grades the printed half-point line against the printed market
+line. The footer says which weeks are a replay.
+
+The file is write-once by week (re-review finding 1). Each preview stores the lines it printed in its JSON
+(`posted_picks`). A week is locked the first time a preview of it goes out live: `social/post.py` writes
+`graphics/posted/<date>-nfl-schedule.json` only in live mode and only with a post URL, and the posting workflow commits
+the marker together with the JSON it posted. `pick_record.lock_posted` reads that JSON as of the first commit whose
+marker holds a URL (from the working tree only when the marker is not committed yet or the clone has no history) and
+appends the week's rows; a week already in the file is never touched. The "NFL pick ledger" workflow
+(`.github/workflows/nfl-ledger.yml`) runs the lock after every run of the posting workflow and commits the file;
+`weekly.py` counts a posted week the workflow has not locked yet from the same first-posted JSON, without writing.
+A dry run or a local render writes no marker, so it locks nothing. A repost, a re-render of a posted date, a repost
+after Thursday's game (one game fewer) and a run with `sim.AVAIL` on change the JSON, not the ledger. Tests in
+`nfl/test_availability.py` cover each of those cases in a throwaway git repository. To correct a locked week, the file
+is edited by hand with Eric's OK.
 
 ## Sanity checks
 
@@ -559,7 +577,9 @@ footer says which weeks are a replay. A model change cannot rewrite a past pick 
   change fades as a replacement settles in (2.1 points on a first start, about 0 after three), which the shipped
   single cost cannot show; the flat rule overcharges settled replacements by about 2.3 points (+0.2 to +4.4).
 * The market moves only 0.63 points per point of the shadow model's quarterback loss.
-* A failed availability download falls back to the earlier copy (up to 8 days old) or to the flat rule, and says so.
+* A failed, rejected or timed-out availability download falls back to the earlier copy (up to 8 days old) or to the
+  flat rule, and says so. The download check guards against a wrong or cut-off file, not against a well-formed file
+  with wrong values.
 * The quarterback EPA comes from nflfastR's expected points model, trained on past seasons; last season's quarterback
   losses are not added back in the carryover prior.
 * A quarterback's value uses only this season's plays. A veteran backup with a long record is treated like any backup
@@ -602,7 +622,8 @@ python nfl/review/upgrades.py total          # total sd
 python nfl/review/upgrades.py shock          # rating shock sd 2 vs 4, playoff odds at seven cut weeks (about 7 min)
 python nfl/pick_record.py [--flat-qb|--no-qb] # walk-forward record: the posted rule (default), the flat rule, or neither
 python nfl/pick_record.py --ledger           # the posted record from the frozen picks
-python -m pytest nfl/test_availability.py    # download fallback, labels, frozen ledger
+python nfl/pick_record.py --lock [--dry]     # lock live-posted weeks not yet in the ledger (write-once)
+python -m pytest nfl/test_availability.py    # download fallback, checks and time limit, labels, write-once ledger
 python nfl/review/injuries.py panels         # player availability: regulars, report categories, absences 2013-2026 (~3 min)
 python nfl/review/injuries.py tune           # quarterback value settings and group shrinkage, 2017-2019 only
 python nfl/review/injuries.py dev prior      # development seasons, Wednesday information (dev final: Friday)
@@ -636,7 +657,9 @@ python nfl/review/injuries.py today          # today's playoff odds and Week 14 
   After the Model Reviewer's verdict: refit with every input from earlier games and retested with the Wednesday
   listings, the quarterback value does not pass (−3.6e-3, −7.4 to +0.2) and runs in shadow (`sim.AVAIL = False`);
   downloads swap files only on success and fallbacks are labeled; preview win chances and standings Super Bowl odds
-  print as whole percents; the preview's record is graded from frozen picks.
+  print as whole percents; the preview's record is graded from frozen picks. After the re-review: the ledger is
+  write-once (a week locks when first posted live), downloads are checked before they replace a file, and every pull
+  has a time limit (45 seconds for the shadow).
 
 ## References
 

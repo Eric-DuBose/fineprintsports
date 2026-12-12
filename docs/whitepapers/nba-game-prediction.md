@@ -16,7 +16,10 @@ missing), and tonight's absences are charged once, valued by each player's Game 
 player's minutes handed down the depth chart. On 5,278 test games (2022-23 to Dec 10, 2026) it beats the version 2
 card by -0.0056 [-0.0084, -0.0029] in log loss averaged over ten simulated morning reports (each draw alone excludes a
 loss), -0.0038 [-0.0071, -0.0006] with no report at all, and -0.0077 [-0.0114, -0.0041] with who actually sat.
-2024-25 is worse. The version 2 description follows the version 3 sections.
+2024-25 is worse, and this season the shipped simplifications (Game Score value, minutes-this-season roster) are
+worse than the first pass with its multipliers refit the same way (+0.0035 [+0.0010, +0.0060], 355 games; level over
+all test seasons). The Model Reviewer's re-review passed it with four conditions, all met (review, "Response to the re-review").
+The version 2 description follows the version 3 sections.
 
 **Version 2.** The tonight card prints "Modeled winner: San Antonio 64% · projected 114-110" for each game. Since December 9 the
 chance comes from the shared team rating (model 13: fading preseason prior, real margin, home edge half fixed,
@@ -57,8 +60,10 @@ value). Gap $D = S(a) - S(\mathbf 1)$.
 Rating: model 13's ridge on $\text{net}_g - 0.95\,(z_{g,h} - z_{g,a})\times 100/\text{poss}_g$, with $z_{g,t}$ the gap
 of the players team $t$ had in game $g$ (`availability.past_adjustment`, `models.AVAILABILITY`).
 
-Tonight: chance each rostered player sits is 1 for ESPN "Out" or a suspension (0.86 for Out after missing his team's
-last 5+ games: 31 of 36 sat on the Dec 8 and Dec 10 reports), 0.45 for "Day-To-Day" (or the streak chance if higher),
+Tonight: chance each rostered player sits is 1 for ESPN "Out" or a suspension (0.86 for an open-ended Out after
+missing his team's last 5+ games: 31 of 36 Out-after-5+ listings sat on the Dec 8 and Dec 10 reports; an Out whose
+comment gives a return date still ahead, or season-ending news, counts 1 until the date, re-review C2: 11 of 11 such
+listings sat, the open-ended ones 20 of 25), 0.45 for "Day-To-Day" (or the streak chance if higher),
 $q(k)$ for an unlisted player who missed his team's last $k$ games (0.54, 0.69, 0.76, 0.83 for 4-5, 0.89 for 6-10,
 0.946 for 11-20, 0.966 for 21+), else 0. Margin $\mu = \mu_0 + 0.7\,\mathrm{clip}(D_h - D_a, \pm 12)$, chance
 $\Phi(\mu/11.5)$. The cap has never bound (largest gap this season 7.9). The card names each player whose own absence is
@@ -112,15 +117,20 @@ same ten simulated morning reports (averaged per game):
 
 | | 2022-23 | 2023-24 | 2024-25 | 2025-26 | 2026-27 | All (5,278) |
 |---|---|---|---|---|---|---|
-| Ten simulated reports | -0.0079 | -0.0095 | +0.0028 | -0.0076 | -0.0055 | -0.0056 [-0.0084, -0.0029] |
+| Ten simulated reports | -0.0079 | -0.0096 | +0.0027 | -0.0075 | -0.0057 | -0.0056 [-0.0084, -0.0029] |
 | Streaks only | -0.0093 | -0.0071 | +0.0031 | -0.0020 | -0.0039 | -0.0038 [-0.0071, -0.0006] |
 | Who sat (upper bound) | -0.0120 | -0.0134 | -0.0012 | -0.0031 | -0.0116 | -0.0077 [-0.0114, -0.0041] |
 
-Brier -0.0023 [-0.0035, -0.0011]; margin RMSE 13.85 against 13.92. Baselines (all test): coin 0.6931, home team
+The first row includes the re-review's C2 rule (dated Out counts 1; the simulated report draws whether an Out listing
+after 5+ missed games is dated from the Dec 8 and Dec 10 reports): against the same model without it, 0.0000 [-0.0001,
++0.0001]. Brier -0.0023 [-0.0035, -0.0011]; margin RMSE 13.85 against 13.92. Baselines (all test): coin 0.6931, home team
 0.6878, plain rating 0.6165, version 2 0.6157, version 3 0.6101; ESPN's closing spread 0.5894 (2022-23 to 2025-26), so
 the model is 0.019 behind it. Calibration by season: slope 0.87, 1.07, 1.04, 1.06, 0.93; intercept +0.03, -0.15,
--0.11, -0.05, -0.22. Item 2 as written passes 2022-23 and 2025-26 (version 2: none); with a noise-aware intercept test
-(interval contains 0) every season but 2023-24 passes (version 2 the same). The market moves 0.95 points of spread per
+-0.11, -0.05, -0.22. Item 2 as Eric amended it on Dec 12 (slope interval contains 1, intercept interval contains 0,
+no 100+ game bin off by more than 5 points) passes 3 of 5 seasons: 2022-23, 2025-26 and 2026-27; 2023-24 fails on the
+intercept (-0.145 [-0.275, -0.014]) and 2024-25 on a bin (-6.6 points, 118 games). Version 2 passes 1 of 5 (2026-27).
+Per draw, 2025-26 passes in 6 of 10 and 2022-23 in 7 of 10. The intercepts beyond +-0.10 (-0.15, -0.11, -0.22) come
+from the shared rating's home edge, a separate fix. The market moves 0.95 points of spread per
 point of the availability term. This season in production form (`python nba/predict.py`, 267 games): log loss 0.6281
 against 0.6328, winner 64.4% against 63.3%.
 
@@ -181,8 +191,12 @@ Version 3: `predict.pregame` equals the review's walk-forward margin on all 340 
 report (largest difference 1.1e-9 points); on all 355 games the card and the recap agree exactly and the season sim's
 chance equals the card's (1.1e-16) when both read the same report; the rating equals the review's parametric copy
 (3.6e-15). In production the sim used to run before the day's report was fetched (Model Reviewer, Dec 12); nba-daily
-now fetches the report first and `nba/one_number.py` fails the run if the sim and the card differ, tested by replaying
-the workflow on a fresh copy (new order passes, old order fails and is repaired by one re-run). Rendered Dec 12 to a
+now fetches the report first and `nba/one_number.py` compares the sim and the card every morning. A slate game
+missing from the schedule is a warning; a real difference triggers one re-run of the projection, and a second failure
+(or a crash of the check) holds only the tonight card in `graphics/nba/held/` while the standings and the day's data
+commit; the job then ends red. Tested by running the workflow step verbatim on a fresh copy
+(`nba/review/workflow_replay.py`): ESPN up, ESPN down all day, ESPN late, a game missing from the schedule (with and
+without ESPN), a mismatch that survives the re-run and a crash of the check, each as expected. Rendered Dec 12 to a
 scratch file, not posted: notes read "Portland without Jrue Holiday (out, -2), Damian Lillard (out, -1)".
 
 Version 2: for every game of this season the card's chance (as `tonight.prepare` builds it) and the recap's (`predict.pregame`)
@@ -206,9 +220,14 @@ Version 3 (detail in the review's response section): the production-like test re
 days of real reports (a forward test logs both versions from Dec 13); 2024-25 is worse because the full-strength
 correction credits teams for players they sit on purpose; calibration fails item 2 as written in three test seasons
 (one with a noise-aware intercept test), as version 2 does; each input's swing exceeds 10 points (the market moves with
-it one for one); the morning report goes stale (Out after 5+ missed games counts 0.86); return dates are read from free
-text, anchored to the first saved report that carries them; 11% of team-nights rate a team above full strength;
-players hurt since opening night join the roster only when they first get minutes.
+it one for one); the morning report goes stale (an open-ended Out after 5+ missed games counts 0.86); return dates are
+read from free text, anchored to the first saved report that carries them (the ledger starts Dec 8, so older news is
+anchored no earlier than Dec 8; ESPN's entry date is saved when present but no saved report has one, so the feed is
+unverified); on a day ESPN's report cannot be reached the card, recap and sim use missed-game streaks only (up to 1.4
+win points on the Dec 12 slate; a star ruled out that day with no missed games is not counted; the only signal is a
+warning in the Actions log); this season the shipped Game Score value and roster rule are worse than the refit first
+pass (+0.0035 [+0.0010, +0.0060], 355 games) though level over all test seasons; 11% of team-nights rate a team above full
+strength; players hurt since opening night join the roster only when they first get minutes.
 
 Version 2: no minutes or lineup projection: a player listed questionable counts half whatever his status turns out to be. Player
 value is box-score only and ignores defense. The score projection's offense and defense ratings are not opponent
@@ -217,7 +236,8 @@ adjusted. The card cannot price late scratches after the image is rendered.
 ## Improvements not yet tested
 Travel distance and time zones, rest beyond one day; a historical injury report archive (the NBA's official daily
 report, pending a Rights and Compliance review) to replace the simulated report; a correction for deliberate absences
-(tanking, stars rested for weeks); a 4 PM report re-fetch and card re-render.
+(tanking, stars rested for weeks); a 4 PM report re-fetch and card re-render; the plus-minus blend back in the value
+(scored again at the Jan 2 run, pre-registered).
 
 ## How to reproduce
 ```
@@ -233,7 +253,10 @@ python nba/review/inj_games.py 2018 2019 2020 2021 2022 2023 2024 2025 2026 2027
 python nba/review/inj_eval.py
 # version 3 as revised Dec 12 (ten simulated reports; INJ_* settings in the review's "How to reproduce")
 python nba/review/inj_retest_report.py _v2s 0.0
+INJ_DATED=1 ... INJ_SUFFIX=_v2sd python nba/review/inj_games.py ...   # re-review C2 tables
+python nba/review/inj_retest_report.py _v2sd 0.0
 python nba/review/inj_prod_check.py && python nba/test_availability.py
+python nba/review/workflow_replay.py      # nba-daily's render step, seven scenarios
 ```
 
 ## Version history
@@ -248,4 +271,8 @@ python nba/review/inj_prod_check.py && python nba/test_availability.py
   minutes down the depth chart). First pass (plus-minus blend, K 1.3 and 0.9) blocked by the Model Reviewer; revised
   the same day: Game Score value, K_R 0.95 and K_T 0.7 fitted on simulated reports, Out 0.86 after 5+ missed games,
   roster by this season's minutes, report fetched before the season sim, whole points in the notes. The Dec 9 cost
-  stays as the `models.AVAILABILITY = False` path.
+  stays as the `models.AVAILABILITY = False` path. Re-review (PASS WITH CONDITIONS) conditions met the same day: a
+  schedule gap or a twice-failed one-number check holds only the tonight card (C1); Out with a return date ahead counts
+  1 until the date (C2); calibration graded under Eric's amended item 2, this season's cost of the simplifications,
+  ESPN-down behaviour and the Cup final correction documented (C3); the recap facts carry the pregame margin in whole
+  points (C4).

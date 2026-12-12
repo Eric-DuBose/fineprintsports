@@ -9,7 +9,8 @@ How the number is built (all from public box scores and ESPN's injury report):
      standings projection give one number for the same game on the same day.
   2. Availability (version 3, Dec 12 2026, retested the same day after the Model Reviewer's block; availability.py):
      the rating above is a full-strength rating (each past game corrected for who was missing). Tonight each rostered
-     player has a chance of sitting (ESPN "Out" or a suspension: 1, Out after missing his team's last 5+ games 0.86;
+     player has a chance of sitting (ESPN "Out" or a suspension: 1, an open-ended Out after missing his team's last 5+
+     games 0.86, an Out with a return date still ahead 1 until the date;
      "Day-To-Day": 0.45; not listed but missed his team's last k games: 0.54 for k = 1 up to 0.966 for 21+; the roster
      is every player with minutes this season), his minutes go down the depth chart, and the team's expected strength
      against full strength (player value: Game Score per 48 minutes) moves the margin by 0.7 x the two teams' gap

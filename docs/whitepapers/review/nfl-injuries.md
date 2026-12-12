@@ -307,38 +307,42 @@ to 67% against the Giants (ratings refit); Carolina 70% to 72% against New Orlea
 
 ## Proposed CHANGELOG entry
 
-Updated after the Model Reviewer's verdict (Dec 12). The quarterback value is not shipped, so no posted number changes
-from the model; the entry covers what does change.
+Updated after the Model Reviewer's re-review (Dec 12, night; condition R2). The quarterback value is not shipped, so no
+posted number changes from the model; the entry covers what does change. `docs/models/CHANGELOG.md` is outside this
+change's files, so the entry goes in with the merge.
 
-    ## 2026-12-12 · NFL season simulation v1.4 -> v1.5 (player availability in shadow; posted record frozen) · PR #
-    - Change: new nfl/availability.py prices a change of starting quarterback per player (refit with every input from
-      earlier games only: 0.13 points plus 64.4 points per EPA per play of gap, values shrunk toward -0.15 with 600
-      plays). It is OFF for posts (sim.AVAIL = False): the flat 3.3-point rule stays. With it off, sim.run also prices
-      the coming week with it and weekly.py stores those lines under "shadow" in the posted preview's JSON. Downloads
-      go to a temporary file and replace the old one only when complete; a failed pull keeps the earlier copy, and any
-      run that falls back says so on stdout, in the JSON ("model") and, when the model is on, in the graphic footer.
-      The Wednesday preview's record is graded from frozen picks (nfl/data/pick_ledger_2026.csv plus "posted_picks" in
-      each posted preview's JSON): Weeks 1-13 are a backtest of the launch model, labeled on the graphic; Week 14 on
-      are the lines as posted. Win chances on the preview and Super Bowl odds on the standings print as whole percents.
-      Data: nflverse injuries, snap_counts, weekly_rosters, stats_player (pulled by sim.run and refresh.py, used only
-      by the shadow).
-    - Why: Eric (Dec 12) asked how much the models count injuries and each missing player; the Model Reviewer's
-      verdict (docs/whitepapers/review/nfl-injuries-reviewer.md) conditions C1 to C4.
-    - Evidence: production-like test (starters as games.csv listed them at 10 AM ET Wednesday, 2020-2026, 1,803
-      games, settings chosen on 2017-2019): log loss 0.6391 (flat) -> 0.6355, paired -3.6e-3 [-7.4, +0.2] resampling
-      games, [-7.5, +0.4] resampling weeks: does not pass, so not shipped. With the starters who played: -4.4e-3
-      [-8.7, -0.2] by game, [-9.6, +0.3] by week. The Dec 12 fit (usual starter over the whole season) passed narrowly
-      (-3.0e-3 [-5.9, -0.1]) but production cannot compute it. The Wednesday listing is wrong for 8% of listed
-      team-games and misses 29% of real starter changes (2021-2026), worth about 0.003 of log loss for every model.
-      Script: nfl/review/injuries.py (faithful, grid, response); record: docs/whitepapers/review/nfl-injuries.md.
-    - Posts affected: the preview's record line now shows the frozen record (Dec 12, one Week 14 game final: 118-75
-      and 94-83-7; a recomputation with the flat-rule code would show 123-70 and 97-80-7 on the same games), and the
-      footer says Weeks 1-13 are a replay of the launch model; preview win chances and standings Super Bowl odds print
-      as whole percents. No win chance, line or odds value changes otherwise. Eric OK: pending (record line and footer wording).
-    - Rolled back if: the frozen record ever disagrees with a posted graphic, or a failed download changes a posted
-      number without the label.
-    - Shadow review: the monthly scorecard compares the shadow lines with the posted ones on posted games; the
-      quarterback value is proposed again only if it passes the Wednesday-listing test with 2026-27 games added.
+    ## 2026-12-12 · NFL season simulation v1.4 -> v1.5 (whole percents; frozen, write-once pick record; download checks; QB value in shadow) · PR #
+    - Change: (1) Whole percents: the preview's win chance and the standings' Super Bowl column print as whole percents
+      ("<1%" below half a percent), like every other NFL percent. (2) Frozen record: the Wednesday preview's record is
+      graded from nfl/data/pick_ledger_2026.csv, never recomputed. Weeks 1-13 are a backtest of the model as it stood
+      at launch, Week 14 the lines read off the final Dec 9 graphic, and each later week the lines its preview printed,
+      locked the first time it posts live and never changed after (a repost, a re-render or a model change cannot
+      rewrite it). New workflow nfl-ledger.yml locks and commits each posted week after the posting run. (3) Download
+      fallback: nflverse player files go to a temporary name and replace the old copy only after a complete download
+      that passes a header, season and row-count check; every pull has a time limit (45 s, one try, for the shadow);
+      a run that falls back says so on stdout and in the JSON. (4) QB value in shadow: new nfl/availability.py prices a
+      change of starting quarterback per player (0.13 points plus 64.4 points per EPA per play of gap, refit with every
+      input from earlier games). It is OFF for posts (sim.AVAIL = False); the flat 3.3-point rule stays, and the
+      shadow lines are stored in each preview's JSON for the monthly scorecard. (5) Definition of done: Eric changed
+      REFINEMENT.md item 2 (Dec 12) from a fixed |intercept| <= 0.10 to the noise-aware test (intercept 95% interval
+      contains 0, an intercept beyond 0.10 listed as a caveat).
+      Data: nflverse injuries, snap_counts, weekly_rosters, stats_player (used only by the shadow).
+    - Why: Eric (Dec 12) asked how much the models count injuries and each missing player; Model Reviewer verdict
+      (C1-C5) and re-review (R1-R4): docs/whitepapers/review/nfl-injuries-reviewer.md, nfl-injuries-rereview.md.
+    - Evidence: production-like test (starters as games.csv listed them at 10 AM ET Wednesday, 2020-2026, settings
+      chosen on 2017-2019): log loss 0.6391 (flat) -> 0.6355, paired -3.6e-3 [-7.3, +0.1] resampling games, [-7.6,
+      +0.2] resampling weeks (reviewer, B = 50,000): does not pass, so not shipped. It misses by about 0.1e-3: 23% of
+      2,000-draw bootstraps put the game interval below 0. Script: nfl/review/injuries.py; tests:
+      nfl/test_availability.py (download checks and time limit, labels, write-once ledger).
+    - Posts affected: preview record line shows the frozen record (118-75 and 94-83-7 on Dec 12; the v1.4 code would
+      print 123-70 and 97-80-7 on the same games). Footer: "Record: Weeks 1-13 replay the model as it stood at launch,
+      each week from earlier games only; later weeks are our picks as posted. Spread record is W-L-push." Preview win
+      chances and standings Super Bowl odds print as whole percents. No win chance, line or odds value changes
+      otherwise (AVAIL off matches v1.4 exactly, same seed). Eric OK: pending (whole percents, record line, footer).
+    - Rolled back if: the ledger ever disagrees with a posted graphic, a locked week changes, or a failed download
+      changes a posted number without the label.
+    - Shadow review: the monthly scorecard compares shadow lines with posted ones on posted games; the quarterback
+      value is proposed again only if it passes the Wednesday-listing test with 2026-27 games added.
 
 ## Files
 
@@ -553,5 +557,85 @@ other bin is inside its limit for all three.
 * `nfl/test_availability.py` (new): failure path, labels, frozen ledger.
 * `docs/whitepapers/nfl-season-simulation.md`, `site/src/content/methods/nfl-season-simulation.md`.
 * Not edited (outside my files): `docs/whitepapers/README.md` registry row 27 (should say "player availability in
-  shadow, validated Dec 12"), `.github/workflows/daily-graphics.yml` (no change needed: it already commits
-  `graphics/nfl/weekly` after a live post, which is where `posted_picks` and `shadow` live).
+  shadow, validated Dec 12"), `.github/workflows/daily-graphics.yml` (it commits `graphics/nfl/weekly` after a live
+  post, which is where `posted_picks` and `shadow` live; the re-review response adds `nfl-ledger.yml` to lock them).
+
+## Response to the re-review (Dec 12, night)
+
+Statistician. The re-review (`docs/whitepapers/review/nfl-injuries-rereview.md`) passed the shadow version with
+conditions R1 to R4. R1, R3 and R4 are closed below; R2 is the CHANGELOG entry above (updated), which goes into
+`docs/models/CHANGELOG.md` with the merge, and Eric's OK on the posted-format changes is still pending. Nothing was
+posted; every render went to a scratch copy of the tree.
+
+### R1: posted picks are write-once
+
+* `pick_record.ledger` now reads `nfl/data/pick_ledger_2026.csv` and nothing else. No JSON is read when the record is
+  graded, so a re-render cannot reach it.
+* A week is locked the first time a preview of it goes out live. Live is told apart from a dry run by the marker:
+  `social/post.py` writes `graphics/posted/<date>-nfl-schedule.json` only with `--mode live`, and only once a platform
+  returned a post URL; the posting workflow's "Record what went out" step runs only in live mode and commits the
+  marker together with the JSON that was posted. A dry run or a local render writes the JSON but no marker, so it
+  locks nothing. A marker without a URL (for example `{}`) does not count.
+* `pick_record.lock_posted` reads each posted preview's JSON as of the first commit in which its marker holds a URL,
+  so a later re-render in the working tree, or a later commit of one, is never read. A marker not yet committed reads
+  the working tree. A shallow clone (the posting job checks out two commits) reads the working tree, because its
+  oldest commit would look like the first post of everything. `lock_week` appends the week's rows and never touches a
+  week already in the file; it checks that the earlier bytes are unchanged before the swap.
+* Who writes: the new workflow `.github/workflows/nfl-ledger.yml` (full history) runs `python nfl/pick_record.py
+  --lock` after every run of "Post NFL weekly graphics", with a Wednesday 6 PM ET backstop, and commits the file. On a
+  pull request it runs the tests and a dry lock. `weekly.py` does not write the file: it would leave a tracked file
+  changed and break the posting job's `git pull --rebase`. Instead `posted_record` counts a posted week the workflow
+  has not locked yet from the same first-posted JSON, in memory.
+* A deliberate repost does not change the ledger either. Correcting a locked week means editing the CSV by hand with
+  Eric's OK.
+* Tests (`nfl/test_availability.py`, a throwaway git repository per test): the reviewer's case C (re-render of a posted
+  date, Week 14 and a later week, committed or not), case A (repost after Thursday's game with the marker deleted and
+  re-added, 15 games instead of 16: the week keeps 16 rows) and case B (re-render with the model on, before and after
+  the lock, committed or not: the lock reads the first-posted lines). Each asserts the file is byte-identical. Also: a
+  render that never posts and an empty marker lock nothing; a dry lock writes nothing; the record counts a pending
+  week without writing.
+* End to end on a scratch copy of the tree with the reviewer's games files and `render.py`: rendering Dec 16 without
+  a marker locked nothing; after a live marker, `--lock` added Week 15 (16 rows). Re-rendering Dec 9 today, reposting
+  Dec 16 after Thursday's game and re-rendering Dec 16 with `sim.AVAIL = True` each left the file's hash unchanged, and
+  Week 15 matched the first-posted JSON while the latest JSON differed. Weeks 1-14 are unchanged: `--ledger` prints
+  118-75 and 94-83-7 today.
+
+### R3: a time limit on the shadow's downloads
+
+* `availability.ensure` and `fetch` take a total budget and a number of tries. Each curl call gets the time left
+  (`--max-time`, `--connect-timeout`, a process timeout as a hard stop); once the budget is spent the remaining files
+  count as failed with "time limit reached" and keep their earlier copies.
+* The shadow uses 45 seconds and one try in all (`sim.SHADOW_BUDGET_S`); the posted line, if the model is ever switched
+  on, uses 180 seconds and 3 tries (`FETCH_BUDGET_S`). The status names the limit, for example "download failed and
+  no earlier copy of ...; time limit of 45 s reached", or "on (stale: ...; time limit of 45 s reached; using the copy
+  from N hours ago)".
+* Tests: against a local server that accepts and never answers, a 3-second pull of four stale files returned in about
+  2 seconds with every good file byte-identical and no `.part` file; `shadow_margins` passes its own budget and one
+  try, and comes back labeled.
+
+### R4: check a download before it replaces a good file
+
+* `availability.check_download` must pass before `os.replace`: the header holds the columns `Avail` reads, the file
+  ends with a complete line and parses, every row is from the season asked for, and it keeps at least 90% of the rows
+  of the copy it replaces. The 1,000-byte rule is gone (a real header-only file, 2012 snap counts, is 154 bytes).
+* Tests: a 200 response with an HTML page, a file with fewer rows than the copy on disk, a file cut off mid-line and
+  last season's file are each rejected with the reason, and the good files stay byte-identical. All 60 real nflverse
+  files on disk (2012 to 2026) pass the check.
+
+### Tests run
+
+`OMP_NUM_THREADS=1 python -m pytest -q nfl/test_availability.py`: 22 passed (8 before the re-review response, the ledger
+test rewritten for the file-only ledger, and 14 new ones covering the cases above).
+
+### Files changed for the re-review
+
+* `nfl/pick_record.py`: `ledger` reads only the file; `lock_week`, `posted_previews`, `lock_posted`, `--lock [--dry]`;
+  `posted_record(pending=True)`.
+* `nfl/availability.py`: `REQUIRED`, `MIN_KEEP`, `check_download`; `fetch` and `ensure` take a budget and tries and
+  report the reason for each failure.
+* `nfl/sim.py`: `FETCH_BUDGET_S`, `SHADOW_BUDGET_S`; `load_availability(budget_s, tries)` labels a time limit;
+  `shadow_margins` uses the shadow budget with one try.
+* `nfl/weekly.py`: comments only (the record reads the write-once ledger).
+* `nfl/test_availability.py`: write-once ledger, time limit and download-check tests.
+* `.github/workflows/nfl-ledger.yml` (new): locks and commits posted weeks.
+* `docs/whitepapers/nfl-season-simulation.md`, `site/src/content/methods/nfl-season-simulation.md`, this file.

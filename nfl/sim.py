@@ -48,6 +48,9 @@ AVAIL = False        # posted line: player availability (availability.py) instea
 SHADOW = True        # with AVAIL off, run() also prices the coming week with availability and returns it under "shadow"
                      # (weekly.py stores it in the posted preview's JSON); it never changes a posted number
 STALE_DAYS = 8       # older availability files than this after a failed download are not used
+FETCH_BUDGET_S = 180     # seconds the posted line (AVAIL on) may spend pulling availability files, 3 tries a file
+SHADOW_BUDGET_S = 45     # the shadow's pull: one try a file and 45 seconds in all, so a hung host cannot hold up a post
+                         # (Model Reviewer re-review, Dec 12 2026, finding 2); past it the shadow uses older copies or stops
 
 
 def usual_qb(done):
@@ -301,22 +304,24 @@ def seeds(st):
     return seed
 
 
-def load_availability(season, fetch=True, max_stale_days=STALE_DAYS):
+def load_availability(season, fetch=True, max_stale_days=STALE_DAYS, budget_s=FETCH_BUDGET_S, tries=3):
     """(Avail tables, fitted parameters) for the season, pulling this season's nflverse files when they are missing or
-    more than 6 hours old. A failed pull keeps the older files (availability.fetch swaps a file only after a complete
-    download): they are used, and the status says how old they are, unless one is missing or older than
-    max_stale_days. Returns ((A, P), "on" or "on (stale: ...)") or (None, reason); with None, run() uses the flat
-    QB_PTS rule and says so in its output and on stdout."""
+    more than 6 hours old, within budget_s seconds and `tries` attempts a file. A failed or rejected pull keeps the
+    older files (availability.fetch swaps a file only after a complete download that passes its header and row
+    checks): they are used, and the status says how old they are, unless one is missing or older than max_stale_days.
+    Returns ((A, P), "on" or "on (stale: ...)") or (None, reason); with None, run() uses the flat QB_PTS rule and says
+    so in its output and on stdout."""
     try:
         import availability as AV
         note = ""
         if fetch:
-            st = AV.ensure(season)
-            if st["missing"]: return None, "download failed and no earlier copy of " + ", ".join(st["missing"])
+            st = AV.ensure(season, budget_s=budget_s, tries=tries)
+            lim = f"; time limit of {budget_s:g} s reached" if st.get("timed_out") else ""
+            if st["missing"]: return None, "download failed and no earlier copy of " + ", ".join(st["missing"]) + lim
             if st["failed"]:
                 old = max(st["age_h"].get(f, 0.0) for f in st["failed"])
-                if old > 24 * max_stale_days: return None, f"download failed and the last good copy is {old / 24:.0f} days old"
-                note = f" (stale: download failed for {', '.join(st['failed'])}; using the copy from {old:.0f} hours ago)"
+                if old > 24 * max_stale_days: return None, f"download failed and the last good copy is {old / 24:.0f} days old{lim}"
+                note = f" (stale: download failed for {', '.join(st['failed'])}{lim}; using the copy from {old:.0f} hours ago)"
         A = AV.Avail([season - 1, season]); P = AV.load_params()
         if not any(k[0] == season for k in A.played) and len(A.snap):
             return None, f"no {season} snap counts"
@@ -508,7 +513,7 @@ def shadow_margins(allg, season, done, left):
     """The availability model's coming-week lines next to the flat rule's, for the shadow log. Never raises: any failure
     comes back as {"status": reason}."""
     try:
-        av, st = load_availability(season)
+        av, st = load_availability(season, budget_s=SHADOW_BUDGET_S, tries=1)
         if av is None: return {"status": st}
         E1 = expected_margins(allg, season, done, left, av); E0 = expected_margins(allg, season, done, left, None)
         rows = []

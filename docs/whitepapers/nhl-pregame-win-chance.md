@@ -351,6 +351,10 @@ model's chances would need to be more than twice as far from 50% to be right.
 4. Starting-goalie edge from shrunk goals saved above expected per shot: -0.0009, interval crosses zero (review). Not
    worth it until it can use a projected starter.
 
+5. MoneyPuck expected goals (December 12, 2026; `docs/whitepapers/review/nhl-moneypuck.md`): swapping the house 5v5
+   rating for MoneyPuck's is worse (+0.0030, +0.0010 to +0.0050 on 2025-26 and 2026-27); adding it on top changes
+   nothing (+0.0001, -0.0005 to +0.0007). Not used.
+
 Not tested: rest days and travel (needs game dates for past seasons), a time-decay weighting in place of the season to
 date, and the betting market as a benchmark (not in the repo).
 

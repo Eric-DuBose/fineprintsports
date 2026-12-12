@@ -1,6 +1,6 @@
 # Monthly deep model refinement
 
-Runs on the first Monday of each month (scheduled task "Monthly model refinement", Opus). Eric's brief (Dec 12):
+Runs on the 2nd of each month at 1:35 PM ET (scheduled task "Monthly model refinement", Opus; first run Jan 2, 2027). Eric's brief (Dec 12):
 nothing is off the table, including new datasets and ideas copied from others or invented here, every revision gets
 patch notes, and every run ends with decisions for Eric.
 

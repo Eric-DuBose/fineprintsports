@@ -168,9 +168,9 @@ def build_roundup(day):
             lines.append(f"{nm(p.a)} at {nm(p.h)}, {when} ET: our pick {pick}, projected final {nm(p.h)} {sh}, {nm(p.a)} {sa}.")
         alts.append(" ".join(lines)[:1000])
     names = ", ".join(f"{F['teams'][F['away']]['name']} at {F['teams'][F['home']]['name']}" for F, _ in games_)
-    text = f"Our picks for the rest of tonight's NHL games: {names}."   # Eric: "our pick", no process talk
+    text = f"The rest of tonight's NHL games: {names}."   # Eric, Dec 12: captions never name a pick (the cards do)
     if len(text) > 250:
-        text = "Our picks for the rest of tonight's NHL games, with a projected final score and one stat for each."
+        text = "The rest of tonight's NHL games, with one stat for each."
     text += "\n#NHL"
     post = dict(png=str(pngs[0].relative_to(ROOT)), text=text, text_bsky=text, alt=alts[0],
                 more=[[str(x.relative_to(ROOT)), a] for x, a in zip(pngs[1:], alts[1:])])

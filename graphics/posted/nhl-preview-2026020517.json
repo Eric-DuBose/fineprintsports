@@ -1,0 +1,87 @@
+{
+  "x": [
+    "https://x.com/i/status/2131831398331715927",
+    "https://x.com/i/status/2131831405101420876",
+    "https://x.com/i/status/2131831410910437854",
+    "https://x.com/i/status/2131831417168409018"
+  ],
+  "x_done": true,
+  "bluesky": [
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4imsrvqip2b",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4imstbdcx25",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4imsugvgz2a",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4imsvjpoi2o"
+  ],
+  "bsky_refs": [
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4imsrvqip2b",
+      "cid": "bafyreidt2if2t2humurodssnnlkmiw7yh6enpktlvvcdo3twidp5yvx76q"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4imstbdcx25",
+      "cid": "bafyreigftgxahc3wnhpq4c777eshzk2iyhlfdv5324fvxewm2ipanntywm"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4imsugvgz2a",
+      "cid": "bafyreieaojepiwsy5nlv2nyn3dk2kiwl74qzd7wjrxv7qprxig5wrs5h2e"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4imsvjpoi2o",
+      "cid": "bafyreib4xwsjgoguplx3fycqdcnxklz4dtl5prz5y3nyuhwkoll5ocqcdq"
+    }
+  ],
+  "bluesky_done": true,
+  "updated_at": "2026-12-12T19:19:58.080210+00:00",
+  "copy_editor": [
+    {
+      "verdict": "FIX",
+      "problems": [
+        "Story is clear and the facts check out (12 goals = 7 + 5, Winnipeg's two straight wins, 5-2 in October). Two things need fixing.",
+        "Playoff and standings framing: \"leads the Central\" is checkable from the listing stakes (Minnesota stays 1st in the Central), so it is fine.",
+        "Order and detail: \"Jets at Wild, 3:30 PM ET in St. Paul\" repeats the game and time that the graphic already shows and the thread rule says posts after the first need not repeat. The venue city (St. Paul) is not in the facts, so it can't be checked.",
+        "Story runs to three sentences and well over 200 characters. Needs to be one or two short sentences.",
+        "Graphic and facts flag a mismatch to watch: the head says 1/4 of a preview thread, and the graphic shows a pick and projected score. The caption correctly avoids naming a pick, so no change is needed there."
+      ],
+      "before": "🧵 1/4\nJets at Wild, 3:30 PM ET in St. Paul. Minnesota leads the Central but has lost two straight, giving up 12 goals to Columbus and Edmonton. Winnipeg has won two in a row and beat the Wild 5-2 in October.\n#GoJetsGo #MNWild #NHL",
+      "after": "🧵 1/4\n\nMinnesota gave up 12 goals in its last two games, losses to Columbus and Edmonton. Winnipeg has won two straight and beat the Wild 5-2 in October.\n\n#GoJetsGo #MNWild #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "PASS",
+      "problems": [],
+      "before": "🧵 2/4\nMinnesota scores first more than anyone: 24 times in 34 games. When it does, it is 18-0-6.\n#GoJetsGo #MNWild #NHL",
+      "after": "🧵 2/4\nMinnesota scores first more than anyone: 24 times in 34 games. When it does, it is 18-0-6.\n#GoJetsGo #MNWild #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "FIX",
+      "problems": [
+        "The story says Winnipeg is 30th in high-quality shots, but the graphic and facts (hq5 rank 29) put Winnipeg 29th. The alt text's 30th also disagrees with the data, so it can't be trusted.",
+        "The story repeats the card's subhead almost word for word, so it adds no hook.",
+        "Neither the graphic nor the facts support the 30th rank. The facts file says 29th.",
+        "rewrite rejected: number 61.8 not in the caption, facts or alt text",
+        "rewrite rejected: number 44.8 not in the caption, facts or alt text",
+        "The story says Winnipeg is 30th in high-quality shots. The graphic and facts both show 29th (hq5 rank 29). The alt text also says 30th and should be corrected to match.",
+        "The earlier rewrite used 61.8 and 44.8, which the code checks rejected because they are not in the caption, facts or alt text. It also added a last-5 record that the card does not show.",
+        "The first sentence mostly repeats the card's subtitle. The corrected version stays inside the card's numbers, which is allowed for a preview."
+      ],
+      "before": "🧵 3/4\nMinnesota ranks 2nd in the league in 5-on-5 goal share. Winnipeg ranks 29th in 5-on-5 shot share and 30th in high-quality shots.\n#GoJetsGo #MNWild #NHL",
+      "after": "🧵 3/4\n\nMinnesota ranks 2nd in the league in 5-on-5 goal share. Winnipeg ranks 29th in both 5-on-5 shot share and high-quality shots.\n\n#GoJetsGo #MNWild #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "FIX",
+      "problems": [
+        "The story repeats the graphic's subhead almost word for word (62.5% and 84.6% over the last 10). The caption rules say not to repeat the headline, and the story should give a hook the card doesn't.",
+        "Winnipeg's own power play is at 16% over its last 10 and Minnesota's at 13%, so the story can add that without any model talk.",
+        "The graphic has overlapping labels in the chart (MIN PP over the subtitle, WPG PK over MIN PK), which the copy cannot fix. Flag it to the design desk.",
+        "rewrite rejected: number 75.8 not in the caption, facts or alt text",
+        "The story repeats the card's subhead almost word for word and gives a fan nothing new to open the graphic for.",
+        "The earlier rewrite used 75.8, which is not in the caption, facts or alt text. The season rate is 75.79 in the facts, so it is rounded to 76% here."
+      ],
+      "before": "🧵 4/4\nMinnesota has killed 62.5% of penalties over its last 10 games. Winnipeg has killed 84.6% over the same stretch.\n#GoJetsGo #MNWild #NHL",
+      "after": "🧵 4/4\n\nMinnesota has killed 62.5% of penalties over its last 10, down from 76% on the season. Winnipeg has killed 84.6% over that same stretch.\n\n#GoJetsGo #MNWild #NHL",
+      "model": "claude-sonnet-5-5"
+    }
+  ]
+}

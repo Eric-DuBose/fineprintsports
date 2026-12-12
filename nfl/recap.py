@@ -926,7 +926,7 @@ vline = (f"<b>Pregame line:</b> {NICK[fav_]} −{abs(sp_):g}" if sp_ else "<b>Pr
 kicker = STORY.get("kicker", f"{hero[0][0]} {hero[0][1]}".upper() if hero else f"{NICK[WIN].upper()} WIN")
 deck = STORY.get("deck", "")
 
-import sys as _s; _s.path.insert(0, str(ROOT.parent)); from brand import brand_html, masthead_html
+import sys as _s; _s.path.insert(0, str(ROOT.parent)); from brand import brand_html, masthead_html, team_logo
 BRAND = brand_html(36, sport="football", word=21)
 MAST = masthead_html('football')
 # ================================================================ HTML
@@ -1031,7 +1031,7 @@ svg text.rmt{{font:600 8px Inter;fill:{MUTED};letter-spacing:.06em}}
 .foot{{align-items:center;position:absolute;bottom:8px;left:48px;right:48px;display:flex;justify-content:space-between;gap:24px;font-size:9.2px;color:{MUTED};line-height:1.4;border-top:1px solid {INK}44;padding-top:6px}}
 </style></head><body>
 {MAST}<div class="dline">{date_s}</div><div class="hdr"><div><div class="kick">{kicker}</div><h1>{headline}</h1><div class="vline">{vline}</div><div class="cond">{cond_s}</div></div>
-<div class="meta"><div class="sgm{' yes' if nscore <= 1 else ''}">{sgm}</div>{lines_html}<div class="sub">{HOME} {rec(HOME)} · {AWAY} {rec(AWAY)}</div></div></div>
+<div class="meta"><div class="sgm{' yes' if nscore <= 1 else ''}">{sgm}</div>{lines_html}<div class="sub">{team_logo("nfl", HOME, 26)} {HOME} {rec(HOME)} · {team_logo("nfl", AWAY, 26)} {AWAY} {rec(AWAY)}</div></div></div>
 <div class="dbl"></div>
 <p class="deck">{deck}</p>
 <div class="hero">{hero_html}</div>

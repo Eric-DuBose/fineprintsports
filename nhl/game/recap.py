@@ -569,7 +569,7 @@ def page():
   <header class="top">
     <div>{f'<div class="kicker">{KICKER}</div>' if KICKER else ''}
       <h1 style="--h1:{H1_PX}px"><span style="color:{W[1]}">{W[0]} {W[2]}</span><span class="v">,</span> <span style="color:{L[1]}">{L[0]} {L[2]}</span>{f' <span style="color:{L[1]}">({FINAL_TAG})</span>' if FINAL_TAG else ''}</h1>
-      <div class="recs"><span style="color:{AC}">{AP} <b>{record(A)}</b> <em>· {points(A)} pts</em></span><span style="color:{HC}">{HP} <b>{record(H)}</b> <em>· {points(H)} pts</em></span></div>
+      <div class="recs"><span style="color:{AC}">{brand.team_logo("nhl", A, 30)} {AP} <b>{record(A)}</b> <em>· {points(A)} pts</em></span><span style="color:{HC}">{brand.team_logo("nhl", H, 30)} {HP} <b>{record(H)}</b> <em>· {points(H)} pts</em></span></div>
       <div class="sub">{F["H"]["placeName"]["default"]} · {START_ET}</div></div>
     <table class="ls"><tr><th></th><th>1</th><th>2</th><th>3</th>{"<th>OT</th>" if F["ot"] else ""}<th>F</th><th>SOG</th><th>FO%</th><th>xG<small>ALL</small></th><th>xG<small>5v5</small></th></tr>
       <tr><td class="t" style="color:{AC}">{A}</td>{"".join(f"<td>{v}</td>" for v in ls[aid][:4 if F["ot"] else 3])}<td class="f">{F["A"]["score"]}</td><td>{F["A"]["sog"]}</td><td>{FOP_A:.0f}%</td><td>{XGA:.2f}</td><td>{a5:.2f}</td></tr>

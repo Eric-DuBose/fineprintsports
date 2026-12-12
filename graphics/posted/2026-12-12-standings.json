@@ -1,0 +1,21 @@
+{
+  "x": "https://x.com/i/status/2131770886034264341",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4i7eof4n72h",
+  "updated_at": "2026-12-12T15:19:22.427577+00:00",
+  "copy_editor": {
+    "verdict": "FAIL",
+    "problems": [
+      "\"replace\" lines the two lists up in order, which pairs the Rangers with Montreal and Washington with the Islanders. The swaps don't match that way (Montreal is in the Atlantic, the Rangers in the Metro), so a casual fan would read it wrong.",
+      "The flip wording is loose for a December post. It should use the \"would be in if the season ended today\" framing.",
+      "rewrite rejected: over length: 310 > 280",
+      "rewrite rejected: over 280 characters",
+      "Earlier rewrite ran 310 characters, over the 280 limit, and the FIX must be 200 characters or fewer.",
+      "Story must stay checkable: San Jose's move to 3rd in the Pacific is in division_moves, and the 3-2-1 swaps match the graphic and alt text.",
+      "rewrite rejected: over length: 316 > 280",
+      "rewrite rejected: over 280 characters"
+    ],
+    "before": "NHL standings through Dec 11\n\nSan Jose moved into 3rd in the Pacific.\n\nUnder 3-2-1, the Rangers, Washington and Anaheim would replace Montreal, the Islanders and San Jose.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #TheFutureIsTeal #NYR #ALLCAPS #FlyTogether #GoHabsGo #Isles",
+    "after": "NHL standings through Dec 11\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #TheFutureIsTeal #NYR #ALLCAPS #FlyTogether #GoHabsGo #Isles",
+    "model": "claude-sonnet-5-5"
+  }
+}

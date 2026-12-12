@@ -1,0 +1,12 @@
+{
+  "x": "https://x.com/i/status/2131897372007633028",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4j3hgzqqt2r",
+  "updated_at": "2026-12-12T23:41:59.910264+00:00",
+  "copy_editor": {
+    "verdict": "PASS",
+    "problems": [],
+    "before": "Wild 3, Jets 1\n\nWinnipeg had a 50% win chance with 8:54 left in the first. Minnesota scored twice in 39 seconds after that. Open for the goalie numbers.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #GoJetsGo #MNWild",
+    "after": "Wild 3, Jets 1\n\nWinnipeg had a 50% win chance with 8:54 left in the first. Minnesota scored twice in 39 seconds after that. Open for the goalie numbers.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #GoJetsGo #MNWild",
+    "model": "claude-sonnet-5-5"
+  }
+}

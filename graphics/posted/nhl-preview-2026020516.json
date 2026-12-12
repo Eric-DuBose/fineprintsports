@@ -1,0 +1,82 @@
+{
+  "x": [
+    "https://x.com/i/status/2131818709295812787"
+  ],
+  "bluesky": [
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4ijyizkim2d",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4ijyl7bt72e",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4ijymwk3k2a",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4ijyoxm4k2a"
+  ],
+  "bsky_refs": [
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4ijyizkim2d",
+      "cid": "bafyreidsdqv7e5cghr5bk4l753uyd5ydbpxreq4plmaozxfrtbd6e5jeqe"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4ijyl7bt72e",
+      "cid": "bafyreiapa6nuugfchgsm7pwcclpdufb32jpcjces3co6mcmpe4y6f54gpu"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4ijymwk3k2a",
+      "cid": "bafyreibk3whycnflb7wckq44mdumeazifccka3zksqde73ozfk2axeyn5u"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4ijyoxm4k2a",
+      "cid": "bafyreihtnnq7atjmlzfhud2ukj3a6mowxbpzf65uooy7ywivwx3ge6suzm"
+    }
+  ],
+  "bluesky_done": true,
+  "updated_at": "2026-12-12T18:29:31.264788+00:00",
+  "copy_editor": [
+    {
+      "verdict": "FIX",
+      "problems": [
+        "The story mostly repeats the graphic's subhead (teams, time, 3 goals in last 3, Tuesday rematch) and ignores the pick, so it has no hook of its own.",
+        "The headline's 30 goals of chances against 20 scored is model language (expected goals) and can't be checked from the facts, so the story must not echo it.",
+        "\"Winless in 3\" and \"3 goals in that stretch\" come only from the graphic text, not the facts, and the 3-in-3 line is confusing as written.",
+        "The Tuesday rematch in Pittsburgh is only in the graphic text, so it is safer to cut it.",
+        "The story leaves out our pick, which is the checkable fact (Tampa Bay 59%) and the simplest story for a fan."
+      ],
+      "before": "Penguins at Lightning, 3:30 PM ET in Tampa. The Lightning are winless in 3 and have scored 3 goals in that stretch. These two meet again Tuesday in Pittsburgh.\n#LetsGoPens #GoBolts #NHL",
+      "after": "Our model gives Tampa Bay a 59% chance at home, with 3-2 the most likely final. The Lightning have scored 3 goals in their last 3 games, all without a win.\n\n#LetsGoPens #GoBolts #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "FIX",
+      "problems": [
+        "The story repeats the graphic headline (Pittsburgh has blown 12 leads, Tampa Bay has blown 3), which the rules forbid.",
+        "As a preview it gives no reason to watch and no sense of what is at stake. The model's 59% pick for Tampa Bay is in the facts and unused.",
+        "The facts carry a 'final: 3-2' on a preview post. That looks like stale data, so it was not used.",
+        "rewrite rejected: number 8 not in the caption, facts or alt text",
+        "rewrite rejected: number 10 not in the caption, facts or alt text",
+        "rewrite rejected: number 0 not in the caption, facts or alt text",
+        "rewrite rejected: number 31 not in the caption, facts or alt text",
+        "The story repeats the graphic's headline (12 blown leads vs 3). It should add a new angle instead.",
+        "The earlier rewrite used 8-10-0, 31st, which is not in the caption, facts or alt text. Only numbers from those sources can be used."
+      ],
+      "before": "Pittsburgh has blown 12 leads this season, most in the NHL. Tampa Bay has blown 3, the fewest, and is 14-1-1 when it scores first.\n#LetsGoPens #GoBolts #NHL",
+      "after": "Our model gives Tampa Bay a 59% chance on Saturday. The Lightning are 14-1-1 when they score first, third best in the NHL.\n\n#LetsGoPens #GoBolts #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "FIX",
+      "problems": [
+        "Claim 'more of the shots than all but one team' is checkable (TBL ranks 2nd in 5-on-5 shot share), but the story line spends its length on the stat dump and leaves out the game angle: this is a preview and says nothing about the matchup or the 59% pick.",
+        "Facts include a 'final' of 3-2 on a preview post for Sat Dec 12, which looks stale or mismatched; the story avoids it, but the head is empty and the facts conflict with a preview framing. Code should confirm the head before posting.",
+        "Story phrase 'than the shots they've faced usually produce' is a clumsy reading of a model stat (saves vs. expected) and takes two reads.",
+        "Second sentence is long and explains the model idea; a casual fan wants it plainer."
+      ],
+      "before": "At 5-on-5, Tampa Bay gets more of the shots than all but one team. Pittsburgh's goalies have let in 8 more goals than the shots they've faced usually produce, 27th in the league.\n#LetsGoPens #GoBolts #NHL",
+      "after": "Tampa Bay is 2nd in the league in 5-on-5 shot share. Pittsburgh's goalies have given up 8 more goals than expected, 27th in the league. Our model gives Tampa Bay a 59% chance.\n\n#LetsGoPens #GoBolts #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "PASS",
+      "problems": [],
+      "before": "Neither power play is scoring much: Tampa Bay's ranks 27th and Pittsburgh's 28th. The penalty kills have gone opposite ways over the last 10 games, Tampa Bay at 91% and Pittsburgh at 68%.\n#LetsGoPens #GoBolts #NHL",
+      "after": "Neither power play is scoring much: Tampa Bay's ranks 27th and Pittsburgh's 28th. The penalty kills have gone opposite ways over the last 10 games, Tampa Bay at 91% and Pittsburgh at 68%.\n#LetsGoPens #GoBolts #NHL",
+      "model": "claude-sonnet-5-5"
+    }
+  ]
+}

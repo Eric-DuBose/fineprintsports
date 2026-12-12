@@ -28,6 +28,7 @@ Every piece follows: Statistician → Analyst → Reporter / Storyteller → Art
 | Ideas Lead | ideas-lead.md | Publisher | weekly ideas memo inside the Tuesday staff meeting, on request |
 | Webmaster | webmaster.md | Editor-in-Chief | every site change, weekly health check |
 | Web Designer | web-designer.md | Webmaster | each new page type or sport, monthly design review |
+| Public Relations and Merchandising | public-relations-merchandising.md | Publisher | on call only (merch files and mockups, ordering steps, press asks) |
 
 Outside help Eric pays for, not agents: a CPA (taxes, entity election) and a trademark attorney (clearance and filing).
 

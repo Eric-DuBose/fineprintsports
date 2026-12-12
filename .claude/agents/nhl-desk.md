@@ -27,4 +27,5 @@ Game previews (Eric, Dec 12 2026; automated by .github/workflows/nhl-preview.yml
 - Captions tell the story of the game in plain words. They never say who we think wins (no pick, favorite, odds or
   projected score) and never mention the model or the sims. The pick lives only on the cards, as "Our pick".
 - Hashtags: both teams' slogan tags plus #NHL (roundup: #NHL). Never @-tag anyone.
+- Every threaded post starts with the thread emoji and its number (🧵 1/4, 🧵 2/4...), Eric, Dec 12.
 - Hand copy Eric approved goes in nhl/game/previews/<date>_<A>_at_<H>.thread.copy.json and is used instead of Claude's.

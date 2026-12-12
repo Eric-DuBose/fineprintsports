@@ -55,7 +55,7 @@ is still written (xg, funnel, finish and goalies feed the full image and later u
 - finish: goals minus expected goals by month. goals: the expected starters (facts.goalies), saved vs. expected, save %.
 - headline, storyline, context, stakes are for the full image. context: 2 or 3 short sentences of what's riding on the
   game (recent form from teams.*.recent, standings stakes from listing.stakes, the next meeting if the facts show one).
-- posts: exactly 4, one per posted card in the order above. text (X, max 250 characters, no hashtags, no @), text_bsky (Bluesky, max 260,
+- posts: exactly 4, one per posted card in the order above. text (X, max 235 characters, no hashtags, no @), text_bsky (Bluesky, max 245,
   may be the same), alt (screen-reader text for the card's main numbers, max 450). Post 1 says who plays, where and
   the start time (listing.time, ET), then tells the story of the game.
   Eric, Dec 12: the captions never say who we think wins. No pick, favorite, prediction or projected score in any
@@ -116,8 +116,8 @@ def problems(d, F):
     for i, p in enumerate(d.get("posts", []), 1):
         texts.update({f"post{i}": p["text"], f"post{i}_bsky": p["text_bsky"], f"post{i}_alt": p["alt"]})
         if len(p.get("alt", "")) > 450: out.append(f"post{i} alt is {len(p.get('alt', ''))} characters; limit 450")
-        if len(p["text"]) > 250: out.append(f"post{i} text is {len(p['text'])} characters; limit 250")
-        if len(p["text_bsky"]) > 260: out.append(f"post{i} text_bsky is {len(p['text_bsky'])} characters; limit 260")
+        if len(p["text"]) > 235: out.append(f"post{i} text is {len(p['text'])} characters; limit 235")
+        if len(p["text_bsky"]) > 245: out.append(f"post{i} text_bsky is {len(p['text_bsky'])} characters; limit 245")
         if "@" in p["text"] or "@" in p["text_bsky"]: out.append(f"post{i}: no @ mentions")
         if "#" in p["text"]: out.append(f"post{i}: no hashtags (they are added automatically)")
     for k, v in texts.items():

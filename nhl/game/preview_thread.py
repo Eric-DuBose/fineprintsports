@@ -223,10 +223,11 @@ def build(day, gid):
     inv = {f.stem.split("_", 1)[1]: f for f in (folder / "inventory").glob("[0-9][0-9]_*.png")}
     tags = " ".join(x for x in (cp.get("hashtags", ""), "#NHL") if x)
     posts = []
-    for (k,), p in list(zip(cp["x_thread"], cp["posts"]))[:n]:   # one card per post
-        if k in inv:
-            posts.append(dict(png=str(inv[k].relative_to(ROOT)), text=f"{p['text']}\n{tags}",
-                              text_bsky=f"{p['text_bsky']}\n{tags}", alt=p["alt"]))
+    pairs = [(k, p) for (k,), p in list(zip(cp["x_thread"], cp["posts"]))[:n] if k in inv]   # one card per post
+    for i, (k, p) in enumerate(pairs, 1):
+        mark = f"\U0001F9F5 {i}/{len(pairs)}"   # Eric, Dec 12: every threaded post carries the thread emoji and its number
+        posts.append(dict(png=str(inv[k].relative_to(ROOT)), text=f"{mark}\n{p['text']}\n{tags}",
+                          text_bsky=f"{mark}\n{p['text_bsky']}\n{tags}", alt=p["alt"]))
     if len(posts) != n:
         cp.setdefault("needs_review", []).append(f"{len(posts)} cards rendered for {n} posts")
     thread = dict(game_id=int(gid), date=str(day), game=key, start_utc=str(g.start), posts=posts,

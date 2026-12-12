@@ -6,10 +6,10 @@
 When: each game posts once, in a window from 3 hours to 10 minutes before puck drop, earliest start first and the
 Game of the Night first among games that start together (configs/tonight_<date>.py GOTN). The workflow runs every
 15 minutes and posts one thread per run, so a crowded 7 PM slate spreads out over the afternoon.
-What (Eric, Dec 12): every game gets a thread. Each post carries two phone cards as two images:
-pick + little, ladder + special, xg + funnel, finish + goalies. Three games a night get all four posts: any Lightning
-or Wild game, then the best of the rest by the NHL desk's ranking (Game of the Night first, then the most combined
-standings points). Every other game gets the first two posts. Each post carries both teams' slogan hashtags and #NHL.
+What (Eric, Dec 12): four posts, one phone card each: pick, little things, ladder, special teams. Up to 5 games a
+night get their own thread: any Lightning or Wild game, then the rest by the NHL desk's ranking (Game of the Night
+first, then most combined standings points). Every other game goes into one roundup post (preview_roundup.py, up to 4
+images). Each post carries both teams' slogan hashtags and #NHL.
 Images are built in the job and not committed; the copy and thread text are kept in graphics/nhl/previews/<date>/.
 Copy that fails its checks is held ("needs_review") and the run fails loudly instead of posting.
 """
@@ -55,8 +55,8 @@ def config(day):
     return out
 
 
-ALWAYS_FULL = {"TBL", "MIN"}   # Eric: Lightning and Wild games always get the full thread
-N_FULL = 3                     # full threads a night, the always-full games included
+ALWAYS_FULL = {"TBL", "MIN"}   # Eric: Lightning and Wild games always get their own thread
+N_FULL = 5                     # games a night with their own thread, Lightning and Wild included
 
 
 def ranked(day, G=None, C=None):
@@ -71,7 +71,7 @@ def ranked(day, G=None, C=None):
 
 
 def full_games(day, G=None, C=None):
-    """Game ids that get the four-post thread tonight."""
+    """Game ids that get their own thread tonight (the rest go in the roundup)."""
     G = games(day) if G is None else G
     must = [int(g) for g, a, h in zip(G.game_id, G.away, G.home) if {a, h} & ALWAYS_FULL]
     rest = [g for g in ranked(day, G, C) if g not in must]
@@ -101,9 +101,11 @@ def due(now=None):
     if G.empty:
         return None
     C = config(day)
+    own = full_games(day, G, C)   # decided on the whole slate, before the time window
     G = G[(G.state == "FUT") | (G.state == "PRE")] if "state" in G else G
     mins = (G.start - now).dt.total_seconds() / 60
     G = G[(mins <= OPEN_MIN) & (mins >= CLOSE_MIN)].copy()
+    G = G[G.game_id.isin(own)]   # the rest go in the roundup
     G = G[[not taken(g, day, now) for g in G.game_id]]
     if G.empty:
         return None
@@ -138,20 +140,17 @@ def build(day, gid):
     if r.returncode:
         sys.exit(f"render failed for {folder.name}")
     cp = json.loads((folder / "copy.json").read_text())
-    full = int(gid) in full_games(day, G.reset_index(), C)
-    n = 4 if full else 2
+    n = 4
     inv = {f.stem.split("_", 1)[1]: f for f in (folder / "inventory").glob("[0-9][0-9]_*.png")}
-    pairs = [tuple(x) for x in cp["x_thread"]][:n]   # two cards per post, as two images (Eric, Dec 12)
     tags = " ".join(x for x in (cp.get("hashtags", ""), "#NHL") if x)
     posts = []
-    for (k1, k2), p in zip(pairs, cp["posts"]):
-        if k1 not in inv or k2 not in inv:
-            continue
-        posts.append(dict(png=str(inv[k1].relative_to(ROOT)), png2=str(inv[k2].relative_to(ROOT)), text=f"{p['text']}\n{tags}",
-                          text_bsky=f"{p['text_bsky']}\n{tags}", alt=p["alt"], alt2=p.get("alt2") or p["alt"]))
+    for (k,), p in list(zip(cp["x_thread"], cp["posts"]))[:n]:   # one card per post
+        if k in inv:
+            posts.append(dict(png=str(inv[k].relative_to(ROOT)), text=f"{p['text']}\n{tags}",
+                              text_bsky=f"{p['text_bsky']}\n{tags}", alt=p["alt"]))
     if len(posts) != n:
-        cp.setdefault("needs_review", []).append(f"{len(posts)} card pairs rendered for {n} posts")
-    thread = dict(game_id=int(gid), date=str(day), game=key, start_utc=str(g.start), kind="full" if full else "short", posts=posts,
+        cp.setdefault("needs_review", []).append(f"{len(posts)} cards rendered for {n} posts")
+    thread = dict(game_id=int(gid), date=str(day), game=key, start_utc=str(g.start), posts=posts,
                   built_utc=dt.datetime.now(dt.timezone.utc).isoformat(),
                   status="auto" if not cp.get("needs_review") else "needs_review", needs_review=cp.get("needs_review", []),
                   facts=dict(pick=f"{F['home'] if F['sim']['model_home_win'] >= .5 else F['away']} "
@@ -161,7 +160,7 @@ def build(day, gid):
     keep = ROOT / f"graphics/nhl/previews/{day}"
     keep.mkdir(parents=True, exist_ok=True)
     (keep / f"{gid}.json").write_text(json.dumps({**thread, "copy": cp}, indent=1, ensure_ascii=False) + "\n")
-    print(f"thread {key} ({'full' if full else 'short'}): {len(posts)} posts, status {thread['status']}" + (f" ({'; '.join(thread['needs_review'])})" if thread["needs_review"] else ""))
+    print(f"thread {key}: {len(posts)} posts, status {thread['status']}" + (f" ({'; '.join(thread['needs_review'])})" if thread["needs_review"] else ""))
     return folder
 
 

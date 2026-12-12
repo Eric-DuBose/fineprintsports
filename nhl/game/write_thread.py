@@ -3,9 +3,9 @@
     python3 nhl/game/write_thread.py <folder with facts.json>          (needs ANTHROPIC_API_KEY)
     python3 nhl/game/write_thread.py --check <folder>                  (same checks on an existing copy.json)
 
-Eric's format (Dec 12 2026): a four-post thread on X and Bluesky. Each post carries two phone cards as two images
-(Eric, Dec 12; one combined image read too small on phones):
-  1 pick + little    2 ladder + special    3 xg + funnel    4 finish + goalies
+Eric's format (Dec 12 2026, final): four posts, one phone card each: 1 pick  2 little  3 ladder  4 special.
+Up to 5 games a night get one (Lightning and Wild always). The other four cards (xg, funnel, finish, goalies) are still
+written and rendered for the full image and for later use, but do not post.
 Copy rules: Storyteller brief (nhl/game/previews/BRIEF.md) + house humanizer and caption rules (social/story_rules.py).
 Every number must be in the facts. Hashtags (official team slogans) are added to post 1 here, never by the model.
 One retry with the problems listed; copy that still fails is written with "needs_review" and does not post.
@@ -20,7 +20,7 @@ from story_rules import HUMAN_RULES, STORY_RULES, jargon, tells, dedash  # noqa:
 
 MODEL = "claude-sonnet-5-5"
 EXAMPLE = HERE / "previews/2026-12-12_PIT_at_TBL.thread.copy.json"
-PAIRS = [("pick", "little"), ("ladder", "special"), ("xg", "funnel"), ("finish", "goalies")]
+ORDER = ["pick", "little", "ladder", "special", "xg", "funnel", "finish", "goalies"]
 LITTLE = ["lead_pct", "trail_pct", "first_goal_pct", "win_scoring_first", "win_allowing_first", "comeback_wins", "blown_leads",
           "led_after_2", "trailed_after_2", "p1_diff", "p3_diff", "first5_diff", "past_reg", "one_goal", "after_loss",
           "shg_for", "shg_against", "pen_diff", "extra_attacker_for", "en_against", "home", "road"]
@@ -29,8 +29,8 @@ TEXT = {  # key: character limit (cards are phone-first: short headlines, one or
     "xg_title": 52, "xg_line": 190, "ladder_title": 52, "ladder_line": 150, "little_title": 60, "little_line": 120,
     "finish_title": 52, "finish_line": 150, "funnel_title": 52, "funnel_line": 190, "special_title": 52,
     "special_line": 160, "goalies_title": 52, "goalies_line": 160}
-POST = {"type": "object", "additionalProperties": False, "required": ["text", "text_bsky", "alt", "alt2"],
-        "properties": {"text": {"type": "string"}, "text_bsky": {"type": "string"}, "alt": {"type": "string"}, "alt2": {"type": "string"}}}
+POST = {"type": "object", "additionalProperties": False, "required": ["text", "text_bsky", "alt"],
+        "properties": {"text": {"type": "string"}, "text_bsky": {"type": "string"}, "alt": {"type": "string"}}}
 SCHEMA = {"type": "object", "additionalProperties": False,
           "required": list(TEXT) + ["context", "little_keys", "posts"],
           "properties": {**{k: {"type": "string"} for k in TEXT},
@@ -41,8 +41,8 @@ SCHEMA = {"type": "object", "additionalProperties": False,
 SYSTEM = ("You write The Fine Print's NHL game preview thread for X. Return JSON only.\n\n"
           + (HERE / "previews/BRIEF.md").read_text() + """
 
-The thread is four posts. Each post carries two cards (two images), in this order:
-post 1 = pick + little, post 2 = ladder + special, post 3 = xg + funnel, post 4 = finish + goalies.
+The thread is four posts, one card each, in this order: pick, little, ladder, special. Every card's title and line
+is still written (xg, funnel, finish and goalies feed the full image and later use).
 - pick: headline_card is the hook. It is the most surprising true fact in the facts, stated plainly with a number,
   the way a sharp beat writer would lead. pick_line backs it in one or two sentences (recent results, next meeting).
   The card already shows the modeled winner, the win chance and the projected final score, so do not repeat them there.
@@ -55,11 +55,10 @@ post 1 = pick + little, post 2 = ladder + special, post 3 = xg + funnel, post 4 
 - finish: goals minus expected goals by month. goals: the expected starters (facts.goalies), saved vs. expected, save %.
 - headline, storyline, context, stakes are for the full image. context: 2 or 3 short sentences of what's riding on the
   game (recent form from teams.*.recent, standings stakes from listing.stakes, the next meeting if the facts show one).
-- posts: exactly 4, one per image in the order above. text (X, max 250 characters, no hashtags, no @), text_bsky (Bluesky, max 260,
-  may be the same), alt and alt2 (screen-reader text for the post's first and second card, max 450 each). Post 1 says who plays, where and
+- posts: exactly 4, one per posted card in the order above. text (X, max 250 characters, no hashtags, no @), text_bsky (Bluesky, max 260,
+  may be the same), alt (screen-reader text for the card's main numbers, max 450). Post 1 says who plays, where and
   the start time (listing.time, ET) and gives the model's pick as a whole percent and the projected final score.
-  Each post's text speaks to its two cards and adds something new; together they read as one story.
-  Most games post only the first two, so posts 1 and 2 must stand on their own as a complete short thread.
+  Each post's text speaks to its card and adds something new; together they read as one story.
 Win chance: always the whole percent of sim.model_home_win (home) or 1 minus it (away). Projected final score: sim.most_common
 unless it has the other team winning, then sim.winner_top. Never say "deserve". Home team is listed second ("X at Y").
 
@@ -108,10 +107,8 @@ def problems(d, F):
     texts = {k: d.get(k, "") for k in TEXT}
     texts.update({f"context{i}": c for i, c in enumerate(d.get("context", []))})
     for i, p in enumerate(d.get("posts", []), 1):
-        texts.update({f"post{i}": p["text"], f"post{i}_bsky": p["text_bsky"], f"post{i}_alt": p["alt"], f"post{i}_alt2": p.get("alt2", "")})
-        for k in ("alt", "alt2"):
-            if len(p.get(k, "")) > 450: out.append(f"post{i} {k} is {len(p.get(k, ''))} characters; limit 450")
-        if not p.get("alt2"): out.append(f"post{i}: alt2 missing")
+        texts.update({f"post{i}": p["text"], f"post{i}_bsky": p["text_bsky"], f"post{i}_alt": p["alt"]})
+        if len(p.get("alt", "")) > 450: out.append(f"post{i} alt is {len(p.get('alt', ''))} characters; limit 450")
         if len(p["text"]) > 250: out.append(f"post{i} text is {len(p['text'])} characters; limit 250")
         if len(p["text_bsky"]) > 260: out.append(f"post{i} text_bsky is {len(p['text_bsky'])} characters; limit 260")
         if "@" in p["text"] or "@" in p["text_bsky"]: out.append(f"post{i}: no @ mentions")
@@ -123,14 +120,14 @@ def problems(d, F):
         if miss: out.append(f"{k}: numbers not in the facts {miss}")
         if re.search(r"\bdeserv", v, re.I): out.append(f"{k}: says deserve")
     if len(set(d.get("little_keys", []))) != 8: out.append("little_keys must be 8 different stats")
-    if len(d.get("posts", [])) != 4: out.append("posts must have 4 entries (one per two-card image)")
+    if len(d.get("posts", [])) != 4: out.append("posts must have 4 entries (one per card)")
     pw = str(round(100 * max(F["sim"]["model_home_win"], 1 - F["sim"]["model_home_win"])))
     if d.get("posts") and f"{pw}%" not in d["posts"][0]["text"]: out.append(f"post1 must give the pick as {pw}%")
     return out
 
 
 def thread_order(d):
-    return [list(p) for p in PAIRS]
+    return [[k] for k in ORDER[:4]]
 
 
 def to_copy(d, F):

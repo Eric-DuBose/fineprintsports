@@ -14,6 +14,7 @@ Every piece follows: Statistician → Analyst → Reporter / Storyteller → Art
 | Storyteller (one per desk) | storyteller.md | Desk Editor | per post, daily reply triage, weekly engagement and video plan |
 | Copy Editor | copy-editor.md | Editor-in-Chief | every piece, last read before Eric or the public |
 | Statistician | statistician.md | Desk Editor | model reviews and whitepapers on request, monthly light review, off-season full review (Opus, high effort) |
+| Model Reviewer | model-reviewer.md | Publisher (independent of the Statistician) | before any model change merges, inside the monthly refinement, when the daily model watch flags (Opus) |
 | Analyst | analyst.md | Desk Editor | Tue summary, Wed preview, weekly |
 | Art Director | art-director.md | Desk Editor | per render |
 | Visual Editor | visual-editor.md | Art Director (design), Editor-in-Chief (what ships) | on request and on every graphic change; weekly phone scores in the Tuesday staff meeting |

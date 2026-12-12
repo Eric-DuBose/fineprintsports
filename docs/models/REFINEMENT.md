@@ -18,10 +18,35 @@ patch notes, and every run ends with decisions for Eric.
    - the standing backlog below.
 4. **Test.** Walk-forward only, inputs from earlier dates only. A candidate ships only if it beats the current model
    on unseen games with a 95% paired interval excluding a loss (Eric, Dec 9). Report the losers too.
-5. **Ship.** One pull request per revision, with the model code, its whitepaper, the registry and a CHANGELOG entry
+5. **Independent review.** The Model Reviewer (.claude/agents/model-reviewer.md) grades every candidate and every
+   model the scorecard flagged against the definition of done below, without reading the Statistician's write-up
+   first. PASS or PASS WITH CONDITIONS goes forward; BLOCK stops it. Disagreements go to Eric with both sides.
+6. **Ship.** One pull request per revision, with the model code, its whitepaper, the registry and a CHANGELOG entry
    (docs/models/CHANGELOG.md). Merge on its own only if nothing posted changes; otherwise hold for Eric.
-6. **Decisions.** End with a short list for Eric: each one a question, the options, a recommendation and the numbers
+7. **Decisions.** End with a short list for Eric: each one a question, the options, a recommendation and the numbers
    behind it. Always at least one, even if it is "keep everything as is".
+
+## Definition of done (Eric, Dec 12)
+
+A model is "good" only when every item passes. The Model Reviewer grades these; the builder does not. Thresholds are
+fixed before a review starts and change only with Eric's OK (log the change in CHANGELOG.md). Starting values:
+
+| # | Check | Pass when |
+|---|---|---|
+| 1 | Beats what it replaces | Paired log-loss gain on unseen games, 95% interval excludes a loss (Eric, Dec 9) |
+| 2 | Calibrated in every test season | Calibration slope 95% interval contains 1 and intercept within ±0.10 logit, in EACH test season, not only pooled; no reliability bin with 100+ games off by more than 5 points |
+| 3 | No input runs away | Each input other than the core rating moves an even game by at most 10 points (0.40 logit) at its 1st and 99th percentile gap this season; anything larger needs a written reason the reviewer accepts |
+| 4 | Sharpness in line with the market | Spread of our win chances (SD of logit) within ±20% of the no-vig market's over the trailing 30 days, once we have 30 days of lines. Benchmark only: lines never enter a posted number |
+| 5 | Survives a real slate | Reviewer replays the last posted slate and the season's 10 most lopsided calls; every one is explained by its input contributions and none reads as silly to a sharp fan |
+| 6 | Production matches the test | Every input the posted number uses is filled the way it was in the backtest (confirmed starters, lineups), or the gap is measured (projected-input backtest) and disclosed |
+| 7 | No leakage | Reviewer's own audit: inputs from earlier dates only, out-of-sample xG, tuning on development seasons only |
+| 8 | Honest precision | Displayed precision is no finer than the model's real uncertainty supports |
+| 9 | Open caveats listed | Every known weakness is written in plain words in the whitepaper and the verdict |
+
+**Daily model watch.** scripts/model_watch.py (.github/workflows/model-watch.yml, 7:15 AM ET, no model calls) grades
+the last posted slate against results and the market, keeps a rolling calibration, and writes logs/model-watch/.
+Flags (any game 8+ points away from the no-vig market, rolling 30-day calibration slope interval excluding 1, or
+log loss worse than the coin flip over 30 days) show up in the morning content check and call in the Model Reviewer.
 
 ## Cost
 
@@ -30,6 +55,11 @@ scorecard's number crunching are plain scripts with no model calls.
 
 ## Standing backlog (add to it every run)
 
+- NHL pregame v3 special teams (Eric chose Dec 12 to test at the Jan 2 run): coefficient 0.90 logit per net xG per game
+  with only a 20-game prior; Carolina's 2.8-SD gap was worth about 11 points on Dec 11. Test heavier shrinkage
+  (st_m 40, 60, 80) and a cap, under the acceptance rule, and grade v3 against the definition of done. Also open from
+  the Dec 12 audit: 2025-26 calibration slope 0.74 [0.49, 1.00]; tonight.py posted on projected goalies (STARTERS empty).
+  First Model Reviewer verdict on v3 (Dec 12): BLOCK, 4 of 9 checks failed; docs/whitepapers/review/nhl-pregame-v3-reviewer.md.
 - NHL: MoneyPuck xG as a pregame input or benchmark (first test Dec 12, PR 108); longer xG history (pre-2021-22 seasons
   from the NHL API); MoneyPuck shot-level xG as a paired benchmark for house xG on the same shots.
 - NHL/NBA/NFL: closing lines from the odds pull as the accuracy benchmark in every scorecard. Eric decided Dec 12:

@@ -63,7 +63,8 @@ and scale the language with the calendar:
    - Sign-off line `Today's Fine Print ⬇️` (evening: `Tonight's`), then `#FinePrintSports #NHL` + the official tag
      of every team named (TEAM_TAGS in captions.py).
    - `python3 captions.py --check D` must print OK (≤280 on X, tags exactly match the teams named).
-3. Commit ("Daily graphics D"), then `git pull --rebase origin main` (the posting job commits
+3. Commit ("Daily graphics D", including data/models/nhl_pregame_ledger.csv, which tonight.py writes with the win
+   chances the card shows; the 7:15 AM model watch grades them), then `git pull --rebase origin main` (the posting job commits
    graphics/posted/ markers) and `git push origin main`. The push is what makes GitHub post the standings
    graphic; the preview posts itself at 4:30 PM ET (or ~10:30 AM on early-slate days). See social/README.md.
 SendUserFile both PNGs and logs/D.md (proactive) + 3–5 line summary of storylines; list sources used.

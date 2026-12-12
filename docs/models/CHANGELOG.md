@@ -18,6 +18,17 @@ Format:
 
 ---
 
+## 2026-12-12 · Review process: definition of done, Model Reviewer, daily model watch · PR (this one)
+- Change: no model changed. Adds a fixed definition of done (docs/models/REFINEMENT.md), an independent Model Reviewer
+  role (.claude/agents/model-reviewer.md) that grades every model change against it, and a daily model watch
+  (scripts/model_watch.py, .github/workflows/model-watch.yml) that grades posted NHL win chances against results and
+  the market and flags problems in the morning content check. tonight.py now logs what it posts to
+  data/models/nhl_pregame_ledger.csv.
+- Why: Eric (Dec 12) kept finding issues after "polished" reviews because the builder checked its own work against
+  an average-only gate. Audit of the Dec 11 slate: v3 was 3 to 10 points more confident than the no-vig market on all
+  four games (special teams and back-to-back stacking); season calibration fine (test-season slope 0.88 [0.68, 1.10]).
+- Posts affected: none. Eric OK: Dec 12 in chat (the flag and the reviewer); special-teams test held for the Jan 2 run.
+
 ## 2026-12-12 · Data sources review · PR 108 (draft)
 - Change: new data pull (pull/moneypuck.py, pull/odds.py, .github/workflows/data-pull.yml) and a terms review of the
   ten free sources in docs/data/SOURCES.md. No model changed.

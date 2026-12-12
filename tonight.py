@@ -397,6 +397,28 @@ def render(out):
                     "--force-device-scale-factor=2", "--window-size=1200,1500", f"--screenshot={out}", h.as_uri()],
                    check=True, capture_output=True)
     print("wrote", out, density)
+    log_model()
+
+
+LEDGER = ROOT / "data" / "models" / "nhl_pregame_ledger.csv"
+
+
+def log_model():
+    """Record the win chances this card shows (data/models/nhl_pregame_ledger.csv), one row per game, replacing any
+    earlier rows for the date. scripts/model_watch.py grades them against results and the market the next morning."""
+    import csv, datetime
+    date = str(pd_ts(DATE_LONG).date())
+    rows = [r for r in (csv.DictReader(open(LEDGER)) if LEDGER.exists() else []) if r["date"] != date]
+    now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    for g in GAMES + ([HERO] if HERO else []):
+        k = f"{g[0]}@{g[1]}"
+        rows.append(dict(date=date, game=k, model=MODEL_V or "none", p_home="" if g[4] is None else f"{g[4] / 100:.4f}",
+                         starters=";".join(f"{t}={STARTERS[t]}" for t in (g[0], g[1]) if STARTERS.get(t)) or "projected",
+                         logged_utc=now))
+    LEDGER.parent.mkdir(parents=True, exist_ok=True)
+    with open(LEDGER, "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=["date", "game", "model", "p_home", "starters", "logged_utc"])
+        w.writeheader(); w.writerows(sorted(rows, key=lambda r: (r["date"], r["game"])))
 
 
 if __name__ == "__main__":

@@ -108,8 +108,6 @@ def due(now=None):
     G = G[G.game_id.isin(own)]   # the rest go in the roundup
     G = G[[not taken(g, day, now) for g in G.game_id]]
     if G.empty:
-        return None
-    if G.empty:
         return roundup_due(day, now, own)
     G["gotn"] = [f"{a}@{h}" not in C["gotn"] for a, h in zip(G.away, G.home)]
     g = G.sort_values(["start", "gotn", "game_id"]).iloc[0]

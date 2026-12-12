@@ -1,0 +1,21 @@
+{
+  "x": "https://x.com/i/status/2131872485112963526",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4ivwldhgf2a",
+  "updated_at": "2026-12-12T22:03:05.334282+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "The story's first sentence only repeats the head ('8 games'), which the caption rules say not to do.",
+      "'Only one win separates them' is a loose way to say a 14-9 team and a 15-9 team are close, and it is easy to misread. A casual fan needs a second read to see that the gap is one win with the same losses minus one game played.",
+      "The story skips the real hook in the graphic: the game of the night is a projected toss-up, with our model giving Atlanta 50% and the final score projected 114-113.",
+      "The Dec 12 'Why' line says two top-10 teams by net rating, which is not in the facts, so it can't be used.",
+      "rewrite rejected: number 50 not in the caption, facts or alt text",
+      "Earlier rewrite used a 50% chance that is not in the caption, facts or alt text, so the code rejected it.",
+      "Original story is vague: 'only one win separates them' is not a clear hook, and 'Both teams have won more than they've lost' is flat.",
+      "Original opener 'Eight games are on tonight' repeats the headline."
+    ],
+    "before": "NBA tonight: 8 games, Saturday Dec 12\n\nEight games are on tonight. Both teams in the 10:00 ET game have won more than they've lost, and only one win separates them.\n\n#FinePrintSports #NBA #TrueToAtlanta #RipCity",
+    "after": "NBA tonight: 8 games, Saturday Dec 12\n\nAtlanta (14-9) visits Portland (15-9) at 10:00 ET in the game to watch. Two winning teams, and the Trail Blazers have one more win.\n\n#FinePrintSports #NBA #TrueToAtlanta #RipCity",
+    "model": "claude-sonnet-5-5"
+  }
+}

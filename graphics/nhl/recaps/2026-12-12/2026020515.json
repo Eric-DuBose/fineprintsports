@@ -1,0 +1,114 @@
+{
+ "text": "Canadiens 5, Blue Jackets 2\n\nColumbus had more shots and better chances than Montréal. Montréal still scored five times. Open the graphic to see how the goalies held up.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #CBJ",
+ "text_bsky": "Canadiens 5, Blue Jackets 2\n\nColumbus had more shots and better chances than Montréal. Montréal still scored five times. Open the graphic to see how the goalies held up.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #CBJ",
+ "alt": "Scoreboard graphic for Montréal 5, Columbus 2, played in Columbus. It shows Columbus with 26 shots to Montréal's 22 and 3.40 expected goals to 2.66. Deserve to Win is 70.2% Columbus and 29.8% Montréal. Talbot saved 17 of 21, 1.8 goals fewer than expected. Dobes saved 24 of 26.",
+ "game_id": "2026020515",
+ "png": "2026020515.png",
+ "facts": {
+  "game_id": 2026020515,
+  "final": "Canadiens 5, Blue Jackets 2",
+  "winner": "Montréal",
+  "loser": "Columbus",
+  "home": "Columbus",
+  "away": "Montréal",
+  "game_of_the_night": false,
+  "records_after": {
+   "Montréal": "16-12-6, 38 pts",
+   "Columbus": "14-15-1, 29 pts"
+  },
+  "shots_on_goal": {
+   "Montréal": 22,
+   "Columbus": 26
+  },
+  "unblocked_shots": {
+   "Montréal": 36,
+   "Columbus": 37
+  },
+  "xg_all": {
+   "Montréal": 2.66,
+   "Columbus": 3.4
+  },
+  "xg_5v5": {
+   "Montréal": 2.14,
+   "Columbus": 2.17
+  },
+  "deserve_to_win_pct": {
+   "Montréal": 29.8,
+   "Columbus": 70.2
+  },
+  "pregame_win_chance_pct": {
+   "Montréal": 54,
+   "Columbus": 46
+  },
+  "loser_peak_win_chance": {
+   "pct": 47,
+   "when": "9:00 left in the first"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   31,
+   47,
+   30,
+   8,
+   1,
+   0,
+   0
+  ],
+  "offensive_zone_time_pct": {
+   "Montréal": 44,
+   "Columbus": 56
+  },
+  "faceoffs_won": {
+   "Montréal": 25,
+   "Columbus": 21
+  },
+  "faceoff_impact_win_chance_points_to_away": 1.2,
+  "power_plays_goals": {
+   "Montréal": "4 (1)",
+   "Columbus": "2 (0)"
+  },
+  "goalies": {
+   "CBJ": [
+    {
+     "name": "C. Talbot",
+     "saves": 17,
+     "shots": 21,
+     "gsax": -1.76,
+     "pctile_vs_nhl_starts": 12
+    }
+   ],
+   "MTL": [
+    {
+     "name": "J. Dobes",
+     "saves": 24,
+     "shots": 26,
+     "gsax": 1.4,
+     "pctile_vs_nhl_starts": 82
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Lane Hutson",
+    "team": "MTL",
+    "game_score": 2.37,
+    "line": "3 assists, 0.07 individual xG, 1 shot"
+   },
+   {
+    "name": "Oliver Kapanen",
+    "team": "MTL",
+    "game_score": 1.84,
+    "line": "2 assists, 0.14 individual xG, 2 shots"
+   },
+   {
+    "name": "Nick Suzuki",
+    "team": "MTL",
+    "game_score": 1.48,
+    "line": "2 assists, 0.02 individual xG, 0 shots"
+   }
+  ]
+ },
+ "headline": "Canadiens 5, Blue Jackets 2",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude"
+}

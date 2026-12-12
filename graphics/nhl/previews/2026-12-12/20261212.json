@@ -1,0 +1,42 @@
+{
+ "game_id": 20261212,
+ "date": "2026-12-12",
+ "game": "roundup",
+ "start_utc": "2026-12-13 00:00:00+00:00",
+ "posts": [
+  {
+   "png": "out/preview/2026-12-12_roundup/cards/roundup_1.png",
+   "text": "The rest of tonight's NHL games: Anaheim at Buffalo, Vegas at Toronto, Florida at Detroit, Utah at Chicago, Washington at Colorado, Vancouver at Los Angeles, Nashville at Seattle.\n#NHL",
+   "text_bsky": "The rest of tonight's NHL games: Anaheim at Buffalo, Vegas at Toronto, Florida at Detroit, Utah at Chicago, Washington at Colorado, Vancouver at Los Angeles, Nashville at Seattle.\n#NHL",
+   "alt": "Anaheim at Buffalo, 7:00 PM ET: our pick even, 50-50, projected final Buffalo 3, Anaheim 2. Vegas at Toronto, 7:00 PM ET: our pick Vegas 64%, projected final Toronto 2, Vegas 3.",
+   "more": [
+    [
+     "out/preview/2026-12-12_roundup/cards/roundup_2.png",
+     "Florida at Detroit, 7:00 PM ET: our pick Florida 55%, projected final Detroit 2, Florida 3. Utah at Chicago, 7:00 PM ET: our pick Utah 73%, projected final Chicago 1, Utah 4."
+    ],
+    [
+     "out/preview/2026-12-12_roundup/cards/roundup_3.png",
+     "Washington at Colorado, 9:00 PM ET: our pick Colorado 59%, projected final Colorado 3, Washington 2. Vancouver at Los Angeles, 10:00 PM ET: our pick Los Angeles 71%, projected final Los Angeles 4, Vancouver 1."
+    ],
+    [
+     "out/preview/2026-12-12_roundup/cards/roundup_4.png",
+     "Nashville at Seattle, 10:00 PM ET: our pick Nashville 61%, projected final Seattle 2, Nashville 3."
+    ]
+   ]
+  }
+ ],
+ "built_utc": "2026-12-12T21:40:07.350514+00:00",
+ "status": "auto",
+ "needs_review": [],
+ "facts": {
+  "games": [
+   "ANA@BUF",
+   "VGK@TOR",
+   "FLA@DET",
+   "UTA@CHI",
+   "WSH@COL",
+   "VAN@LAK",
+   "NSH@SEA"
+  ]
+ }
+}

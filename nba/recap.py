@@ -7,7 +7,8 @@ ROOT = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT)); sys.path.insert(0, str(ROOT.parent))
 import models as M
 import cup
-from brand import masthead_html
+from brand import masthead_html, team_logo
+from teams import ESPN_ABBR
 
 GID = sys.argv[1]
 STORY = json.loads((ROOT / f"stories/{GID}.json").read_text()) if (ROOT / f"stories/{GID}.json").exists() else {}
@@ -440,7 +441,7 @@ svg text.num{{font:800 11px Inter;fill:{PAPER}}} svg text.lowl{{font:800 12px In
 {masthead_html("basketball", right=None, center=when)}
 <div class="hdr"><div><div class="kick">{kicker}</div><h1>{head}</h1>
 <div class="sub"><b>Pregame win chance:</b> {odds(WIN)} · {odds(LOSE)}{" · opening night, rated on last season" if OPENING else ""}</div></div>
-<div class="hbox">{lsc}<div class="rec"><span style="color:{COL[WIN]}">{WIN}</span> {REC[WIN]} · <span style="color:{COL[LOSE]}">{LOSE}</span> {REC[LOSE]}</div></div></div>
+<div class="hbox">{lsc}<div class="rec">{team_logo("nba", ESPN_ABBR.get(WIN, WIN), 26)} <span style="color:{COL[WIN]}">{WIN}</span> {REC[WIN]} · {team_logo("nba", ESPN_ABBR.get(LOSE, LOSE), 26)} <span style="color:{COL[LOSE]}">{LOSE}</span> {REC[LOSE]}</div></div></div>
 <div class="dbl"></div>
 <div class="deck">{deck}</div>
 <div class="chips">{chip_html}</div>

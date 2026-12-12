@@ -1,0 +1,122 @@
+{
+ "game_id": 2026020520,
+ "date": "2026-12-12",
+ "game": "EDM@OTT",
+ "start_utc": "2026-12-13 00:00:00+00:00",
+ "posts": [
+  {
+   "png": "out/preview/2026-12-12_EDM_at_OTT/inventory/01_pick.png",
+   "text": "🧵 1/4\nEdmonton at Ottawa, 7:00 PM ET at Canadian Tire Centre. Edmonton has scored 21.6 more goals than its chances usually produce and has won 6 straight. Ottawa has won 4. First meeting this season.\n#LetsGoOilers #GoSensGo #NHL",
+   "text_bsky": "🧵 1/4\nEdmonton at Ottawa, 7:00 PM ET at Canadian Tire Centre. Edmonton has scored 21.6 more goals than its chances usually produce and has won 6 straight. Ottawa has won 4. First meeting this season.\n#LetsGoOilers #GoSensGo #NHL",
+   "alt": "Grid of the most likely final scores for Edmonton at Ottawa. Edmonton has 50 points and Ottawa 47, both after 34 games."
+  },
+  {
+   "png": "out/preview/2026-12-12_EDM_at_OTT/inventory/08_little.png",
+   "text": "🧵 2/4\nEdmonton is +16 in first-period goals, best in the NHL. Ottawa has 11 wins after trailing, also 1st, and is 11-0-1 the game after a loss.\n#LetsGoOilers #GoSensGo #NHL",
+   "text_bsky": "🧵 2/4\nEdmonton is +16 in first-period goals, best in the NHL. Ottawa has 11 wins after trailing, also 1st, and is 11-0-1 the game after a loss.\n#LetsGoOilers #GoSensGo #NHL",
+   "alt": "Eight season stats with league ranks. Edmonton is +16 in first-period goals, 1st, 18-1-3 when scoring first, 4th, 14-2-2 on the road, 1st, and led for 48% of game time, 2nd. Ottawa has 11 wins after trailing, 1st, is 11-0-1 after a loss, 1st, +14 in third-period goals, 4th, and 10-1-3 in one-goal games, 3rd."
+  },
+  {
+   "png": "out/preview/2026-12-12_EDM_at_OTT/inventory/05_ladder.png",
+   "text": "🧵 3/4\nAt 5-on-5, Ottawa is 1st in high-quality shot share and 3rd in goal share. Edmonton is 23rd in shot share and 8th in goal share.\n#LetsGoOilers #GoSensGo #NHL",
+   "text_bsky": "🧵 3/4\nAt 5-on-5, Ottawa is 1st in high-quality shot share and 3rd in goal share. Edmonton is 23rd in shot share and 8th in goal share.\n#LetsGoOilers #GoSensGo #NHL",
+   "alt": "League ranks out of 32 for both teams. Ottawa is 15th in 5-on-5 shot share, 6th in chance share, 1st in high-quality shot share and 3rd in goal share. Edmonton is 23rd, 22nd, 17th and 8th in those same four."
+  },
+  {
+   "png": "out/preview/2026-12-12_EDM_at_OTT/inventory/06_special.png",
+   "text": "🧵 4/4\nOttawa's power play is last in the NHL at 12.6%. Edmonton's is 2nd at 31.2%. Over the last 10, Ottawa has killed 91% of penalties and Edmonton 79%.\n#LetsGoOilers #GoSensGo #NHL",
+   "text_bsky": "🧵 4/4\nOttawa's power play is last in the NHL at 12.6%. Edmonton's is 2nd at 31.2%. Over the last 10, Ottawa has killed 91% of penalties and Edmonton 79%.\n#LetsGoOilers #GoSensGo #NHL",
+   "alt": "Each power play against the penalty kill it meets. Ottawa's power play is 32nd at 12.6% and Edmonton's is 2nd at 31.2%. Ottawa's kill is 14th and Edmonton's 13th. Over the last 10, Ottawa has killed 91% of penalties and Edmonton 79%."
+  }
+ ],
+ "built_utc": "2026-12-12T21:15:52.604287+00:00",
+ "status": "auto",
+ "needs_review": [],
+ "facts": {
+  "pick": "OTT 62%",
+  "final": "3-2",
+  "model": "v3"
+ },
+ "copy": {
+  "day": "Sat Dec 12",
+  "through_day": 11,
+  "when": "Tonight · 7:00 PM ET · Ottawa · NHLN",
+  "headline": "Edmonton outscores its chances by 21.6 goals",
+  "storyline": "Edmonton has won 6 straight and Ottawa 4. Ottawa has the league's worst power play at 12.6%, and Edmonton's is 2nd at 31.2%.",
+  "stakes": "Either result keeps both teams 1st in their divisions. It is the first meeting this season.",
+  "context": "<p>Edmonton has won 6 straight, most recently 3-1 at Buffalo.</p><p>Ottawa has won 4 straight, most recently 5-2 over Vegas.</p><p>Either result keeps both teams 1st in their divisions. It is the first meeting this season.</p>",
+  "headline_card": "Edmonton has scored 21.6 more goals than its chances",
+  "v2_pick_line": "Edmonton leads Ottawa by 3 points, 50 to 47, and has won 6 straight to Ottawa's 4. It is the first meeting this season.",
+  "storyline_card": "Edmonton leads Ottawa by 3 points, 50 to 47, and has won 6 straight to Ottawa's 4. It is the first meeting this season.",
+  "xg_title": "Edmonton is 21.6 goals ahead of its chances",
+  "xg_line": "This season Edmonton has scored 21.6 more goals than its chances usually produce. Ottawa has scored 1.4 more.",
+  "little_keys": [
+   "p1_diff",
+   "win_scoring_first",
+   "road",
+   "lead_pct",
+   "comeback_wins",
+   "after_loss",
+   "p3_diff",
+   "one_goal"
+  ],
+  "x_thread": [
+   [
+    "pick"
+   ],
+   [
+    "little"
+   ],
+   [
+    "ladder"
+   ],
+   [
+    "special"
+   ]
+  ],
+  "posts": [
+   {
+    "text": "Edmonton at Ottawa, 7:00 PM ET at Canadian Tire Centre. Edmonton has scored 21.6 more goals than its chances usually produce and has won 6 straight. Ottawa has won 4. First meeting this season.",
+    "text_bsky": "Edmonton at Ottawa, 7:00 PM ET at Canadian Tire Centre. Edmonton has scored 21.6 more goals than its chances usually produce and has won 6 straight. Ottawa has won 4. First meeting this season.",
+    "alt": "Grid of the most likely final scores for Edmonton at Ottawa. Edmonton has 50 points and Ottawa 47, both after 34 games."
+   },
+   {
+    "text": "Edmonton is +16 in first-period goals, best in the NHL. Ottawa has 11 wins after trailing, also 1st, and is 11-0-1 the game after a loss.",
+    "text_bsky": "Edmonton is +16 in first-period goals, best in the NHL. Ottawa has 11 wins after trailing, also 1st, and is 11-0-1 the game after a loss.",
+    "alt": "Eight season stats with league ranks. Edmonton is +16 in first-period goals, 1st, 18-1-3 when scoring first, 4th, 14-2-2 on the road, 1st, and led for 48% of game time, 2nd. Ottawa has 11 wins after trailing, 1st, is 11-0-1 after a loss, 1st, +14 in third-period goals, 4th, and 10-1-3 in one-goal games, 3rd."
+   },
+   {
+    "text": "At 5-on-5, Ottawa is 1st in high-quality shot share and 3rd in goal share. Edmonton is 23rd in shot share and 8th in goal share.",
+    "text_bsky": "At 5-on-5, Ottawa is 1st in high-quality shot share and 3rd in goal share. Edmonton is 23rd in shot share and 8th in goal share.",
+    "alt": "League ranks out of 32 for both teams. Ottawa is 15th in 5-on-5 shot share, 6th in chance share, 1st in high-quality shot share and 3rd in goal share. Edmonton is 23rd, 22nd, 17th and 8th in those same four."
+   },
+   {
+    "text": "Ottawa's power play is last in the NHL at 12.6%. Edmonton's is 2nd at 31.2%. Over the last 10, Ottawa has killed 91% of penalties and Edmonton 79%.",
+    "text_bsky": "Ottawa's power play is last in the NHL at 12.6%. Edmonton's is 2nd at 31.2%. Over the last 10, Ottawa has killed 91% of penalties and Edmonton 79%.",
+    "alt": "Each power play against the penalty kill it meets. Ottawa's power play is 32nd at 12.6% and Edmonton's is 2nd at 31.2%. Ottawa's kill is 14th and Edmonton's 13th. Over the last 10, Ottawa has killed 91% of penalties and Edmonton 79%."
+   }
+  ],
+  "hashtags": "#LetsGoOilers #GoSensGo",
+  "written_by": "claude-sonnet-5-5",
+  "v2_ladder_title": "Ottawa is 1st in good looks at 5-on-5",
+  "v2_ladder_line": "Ottawa is 1st in high-quality shot share and 3rd in goal share. Edmonton is 23rd in shot share and 8th in goal share.",
+  "v2_little_title": "Edmonton starts fast. Ottawa comes back.",
+  "v2_little_line": "Edmonton is +16 in first-period goals, 1st. Ottawa has 11 wins after trailing, 1st, and is 11-0-1 the game after a loss.",
+  "v2_finish_title": "Edmonton's finishing edge has faded in December",
+  "v2_finish_line": "Edmonton was 15.0 goals over its chances in October, 8.4 over in November and 1.8 under in December. Ottawa went from 2.7 under to 2.5 over.",
+  "v2_funnel_title": "Ottawa leads 5-on-5 at every step",
+  "v2_funnel_line": "At 5-on-5, Ottawa takes 30.4 shot attempts a game and 13.4% are high-quality. Edmonton takes 28.9 at 10.9%. Goals a game: Ottawa 2.32, Edmonton 1.97.",
+  "v2_special_title": "Ottawa has the NHL's worst power play",
+  "v2_special_line": "Ottawa's power play is 32nd at 12.6% and Edmonton's is 2nd at 31.2%. Over the last 10, Ottawa has killed 91% of penalties and Edmonton 79%.",
+  "v2_goalies_title": "Ullmark has been the hotter goalie lately",
+  "v2_goalies_line": "In the last 10, Ullmark has saved 3.4 more goals than an average goalie would on the same shots, Levi 1.3. Both are likely starters, not confirmed.",
+  "card2_title": "",
+  "card2_line": "",
+  "card3_title": "",
+  "card3_line": "",
+  "card4_title": "",
+  "card4_line": "",
+  "card5_title": "",
+  "card5_line": ""
+ }
+}

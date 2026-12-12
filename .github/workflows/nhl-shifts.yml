@@ -1,0 +1,37 @@
+# Pulls NHL shift charts for one player's games (nhl/players/fetch_shifts.py), for player deep dives, and commits them
+# to the branch that ran it. Posts nothing. Runs on a push that changes the fetcher, or by hand with a player id.
+name: NHL player shift pull
+
+on:
+  push:
+    branches: ["claude/**"]
+    paths: ["nhl/players/fetch_shifts.py", ".github/workflows/nhl-shifts.yml"]
+  workflow_dispatch:
+    inputs:
+      player_id:
+        description: "NHL player id (players.csv)"
+        default: "8478010"
+
+permissions:
+  contents: write
+
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Pull
+        env:
+          PLAYER_ID: ${{ inputs.player_id || '8478010' }}
+        run: python3 nhl/players/fetch_shifts.py
+      - name: Commit data
+        run: |
+          git config user.name "fineprint-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add nhl/players/data
+          git commit -m "NHL player shift pull [skip ci]" || exit 0
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"

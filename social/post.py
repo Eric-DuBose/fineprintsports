@@ -464,7 +464,12 @@ def post_nhl_preview(a, live):
         tx, tb, rep = copy_edit(no_mentions(p["text"]), f"{th['game']} post {i}", cap, png, "nhl-preview", no_mentions(p["text_bsky"]))
         if len(tx) + tx.count("⬇") > 280:
             sys.exit(f"post {i} is {len(tx)} characters; X allows 280. Nothing posted.")
-        ready.append((png, tx, tb or tx, p["alt"])); reports.append(rep)
+        extra = []
+        if p.get("png2"):   # second card of the pair, its own image so a tap opens it full size
+            if not (ROOT / p["png2"]).exists():
+                sys.exit(f"missing card {p['png2']}: nothing posted")
+            extra = [(ROOT / p["png2"], p.get("alt2") or p["alt"])]
+        ready.append((png, tx, tb or tx, p["alt"], extra)); reports.append(rep)
     failed, new = [], False
     for name in ("x", "bluesky"):
         if done.get(f"{name}_done"):
@@ -472,14 +477,14 @@ def post_nhl_preview(a, live):
         urls = done.setdefault(name, [])
         refs = done.setdefault("bsky_refs", []) if name == "bluesky" else None
         try:
-            for i, (png, tx, tb, alt) in enumerate(ready):
+            for i, (png, tx, tb, alt, extra) in enumerate(ready):
                 if i < len(urls):
                     continue   # posted on an earlier run
                 if name == "x":
-                    url = x_post(png, tx, alt, live, reply_to=urls[-1].rsplit("/", 1)[-1] if urls else None)
+                    url = x_post(png, tx, alt, live, extra=extra, reply_to=urls[-1].rsplit("/", 1)[-1] if urls else None)
                 else:
                     reply = {"root": refs[0], "parent": refs[-1]} if refs else None
-                    url = bsky_post(png, tb, alt, live, reply=reply)
+                    url = bsky_post(png, tb, alt, live, extra=extra, reply=reply)
                     if url: refs.append(dict(BSKY_LAST))
                 if not url:
                     break   # dry run (or platform skipped): nothing more to chain onto

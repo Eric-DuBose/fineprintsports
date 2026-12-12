@@ -6,7 +6,7 @@
 When: each game posts once, in a window from 3 hours to 10 minutes before puck drop, earliest start first and the
 Game of the Night first among games that start together (configs/tonight_<date>.py GOTN). The workflow runs every
 15 minutes and posts one thread per run, so a crowded 7 PM slate spreads out over the afternoon.
-What (Eric, Dec 12): every game gets a thread. Each post is one image with two phone cards side by side:
+What (Eric, Dec 12): every game gets a thread. Each post carries two phone cards as two images:
 pick + little, ladder + special, xg + funnel, finish + goalies. Three games a night get all four posts: any Lightning
 or Wild game, then the best of the rest by the NHL desk's ranking (Game of the Night first, then the most combined
 standings points). Every other game gets the first two posts. Each post carries both teams' slogan hashtags and #NHL.
@@ -140,13 +140,17 @@ def build(day, gid):
     cp = json.loads((folder / "copy.json").read_text())
     full = int(gid) in full_games(day, G.reset_index(), C)
     n = 4 if full else 2
-    pngs = sorted((folder / "x_pairs").glob("post*.png"))[:n]   # two cards per image (Eric, Dec 12)
+    inv = {f.stem.split("_", 1)[1]: f for f in (folder / "inventory").glob("[0-9][0-9]_*.png")}
+    pairs = [tuple(x) for x in cp["x_thread"]][:n]   # two cards per post, as two images (Eric, Dec 12)
     tags = " ".join(x for x in (cp.get("hashtags", ""), "#NHL") if x)
     posts = []
-    for i, (png, p) in enumerate(zip(pngs, cp["posts"]), 1):
-        posts.append(dict(png=str(png.relative_to(ROOT)), text=f"{p['text']}\n{tags}", text_bsky=f"{p['text_bsky']}\n{tags}", alt=p["alt"]))
+    for (k1, k2), p in zip(pairs, cp["posts"]):
+        if k1 not in inv or k2 not in inv:
+            continue
+        posts.append(dict(png=str(inv[k1].relative_to(ROOT)), png2=str(inv[k2].relative_to(ROOT)), text=f"{p['text']}\n{tags}",
+                          text_bsky=f"{p['text_bsky']}\n{tags}", alt=p["alt"], alt2=p.get("alt2") or p["alt"]))
     if len(posts) != n:
-        cp.setdefault("needs_review", []).append(f"{len(pngs)} images rendered for {n} posts")
+        cp.setdefault("needs_review", []).append(f"{len(posts)} card pairs rendered for {n} posts")
     thread = dict(game_id=int(gid), date=str(day), game=key, start_utc=str(g.start), kind="full" if full else "short", posts=posts,
                   built_utc=dt.datetime.now(dt.timezone.utc).isoformat(),
                   status="auto" if not cp.get("needs_review") else "needs_review", needs_review=cp.get("needs_review", []),

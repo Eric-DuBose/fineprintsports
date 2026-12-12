@@ -3,8 +3,8 @@
     python3 nhl/game/write_thread.py <folder with facts.json>          (needs ANTHROPIC_API_KEY)
     python3 nhl/game/write_thread.py --check <folder>                  (same checks on an existing copy.json)
 
-Eric's format (Dec 12 2026): a four-post thread on X and Bluesky. Each post is one image holding two phone cards side
-by side (visual/phone/nhl_preview_xg.py PAIRS):
+Eric's format (Dec 12 2026): a four-post thread on X and Bluesky. Each post carries two phone cards as two images
+(Eric, Dec 12; one combined image read too small on phones):
   1 pick + little    2 ladder + special    3 xg + funnel    4 finish + goalies
 Copy rules: Storyteller brief (nhl/game/previews/BRIEF.md) + house humanizer and caption rules (social/story_rules.py).
 Every number must be in the facts. Hashtags (official team slogans) are added to post 1 here, never by the model.
@@ -29,8 +29,8 @@ TEXT = {  # key: character limit (cards are phone-first: short headlines, one or
     "xg_title": 52, "xg_line": 190, "ladder_title": 52, "ladder_line": 150, "little_title": 60, "little_line": 120,
     "finish_title": 52, "finish_line": 150, "funnel_title": 52, "funnel_line": 190, "special_title": 52,
     "special_line": 160, "goalies_title": 52, "goalies_line": 160}
-POST = {"type": "object", "additionalProperties": False, "required": ["text", "text_bsky", "alt"],
-        "properties": {"text": {"type": "string"}, "text_bsky": {"type": "string"}, "alt": {"type": "string"}}}
+POST = {"type": "object", "additionalProperties": False, "required": ["text", "text_bsky", "alt", "alt2"],
+        "properties": {"text": {"type": "string"}, "text_bsky": {"type": "string"}, "alt": {"type": "string"}, "alt2": {"type": "string"}}}
 SCHEMA = {"type": "object", "additionalProperties": False,
           "required": list(TEXT) + ["context", "little_keys", "posts"],
           "properties": {**{k: {"type": "string"} for k in TEXT},
@@ -41,7 +41,7 @@ SCHEMA = {"type": "object", "additionalProperties": False,
 SYSTEM = ("You write The Fine Print's NHL game preview thread for X. Return JSON only.\n\n"
           + (HERE / "previews/BRIEF.md").read_text() + """
 
-The thread is four posts. Each post is one image with two cards side by side, in this order:
+The thread is four posts. Each post carries two cards (two images), in this order:
 post 1 = pick + little, post 2 = ladder + special, post 3 = xg + funnel, post 4 = finish + goalies.
 - pick: headline_card is the hook. It is the most surprising true fact in the facts, stated plainly with a number,
   the way a sharp beat writer would lead. pick_line backs it in one or two sentences (recent results, next meeting).
@@ -56,7 +56,7 @@ post 1 = pick + little, post 2 = ladder + special, post 3 = xg + funnel, post 4 
 - headline, storyline, context, stakes are for the full image. context: 2 or 3 short sentences of what's riding on the
   game (recent form from teams.*.recent, standings stakes from listing.stakes, the next meeting if the facts show one).
 - posts: exactly 4, one per image in the order above. text (X, max 250 characters, no hashtags, no @), text_bsky (Bluesky, max 260,
-  may be the same), alt (describe both cards' main numbers for a screen reader, max 900). Post 1 says who plays, where and
+  may be the same), alt and alt2 (screen-reader text for the post's first and second card, max 450 each). Post 1 says who plays, where and
   the start time (listing.time, ET) and gives the model's pick as a whole percent and the projected final score.
   Each post's text speaks to its two cards and adds something new; together they read as one story.
   Most games post only the first two, so posts 1 and 2 must stand on their own as a complete short thread.
@@ -108,15 +108,17 @@ def problems(d, F):
     texts = {k: d.get(k, "") for k in TEXT}
     texts.update({f"context{i}": c for i, c in enumerate(d.get("context", []))})
     for i, p in enumerate(d.get("posts", []), 1):
-        texts.update({f"post{i}": p["text"], f"post{i}_bsky": p["text_bsky"], f"post{i}_alt": p["alt"]})
-        if len(p["alt"]) > 900: out.append(f"post{i} alt is {len(p['alt'])} characters; limit 900")
+        texts.update({f"post{i}": p["text"], f"post{i}_bsky": p["text_bsky"], f"post{i}_alt": p["alt"], f"post{i}_alt2": p.get("alt2", "")})
+        for k in ("alt", "alt2"):
+            if len(p.get(k, "")) > 450: out.append(f"post{i} {k} is {len(p.get(k, ''))} characters; limit 450")
+        if not p.get("alt2"): out.append(f"post{i}: alt2 missing")
         if len(p["text"]) > 250: out.append(f"post{i} text is {len(p['text'])} characters; limit 250")
         if len(p["text_bsky"]) > 260: out.append(f"post{i} text_bsky is {len(p['text_bsky'])} characters; limit 260")
         if "@" in p["text"] or "@" in p["text_bsky"]: out.append(f"post{i}: no @ mentions")
         if "#" in p["text"]: out.append(f"post{i}: no hashtags (they are added automatically)")
     for k, v in texts.items():
         # jargon is for captions; the cards themselves are about expected goals and say so, with a footnote
-        out += [f"{k}: {w}" for w in tells(v)] + ([f"{k}: jargon '{w}'" for w in jargon(v)] if k.startswith("post") and not k.endswith("_alt") else [])
+        out += [f"{k}: {w}" for w in tells(v)] + ([f"{k}: jargon '{w}'" for w in jargon(v)] if k.startswith("post") and "_alt" not in k else [])
         miss = [n for n in numbers(v) if n not in known and n.rstrip("0").rstrip(".") not in known]
         if miss: out.append(f"{k}: numbers not in the facts {miss}")
         if re.search(r"\bdeserv", v, re.I): out.append(f"{k}: says deserve")

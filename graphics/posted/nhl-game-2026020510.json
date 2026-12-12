@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2131585405468467528",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4gw6rfceo2u",
+  "updated_at": "2026-12-12T03:02:20.631696+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "The story skips the real hook: New York led 4-0, Detroit's win chance fell to 3%, and Detroit tied it 4-4 before losing in OT. A casual fan would open the graphic for that.",
+      "\"Allowed 2.31 more goals than expected\" quotes a model number a fan can't read.",
+      "\"The graphic tracks Detroit's win chance after every goal\" describes the graphic instead of telling the story."
+    ],
+    "before": "Game of the Night: Rangers 5, Red Wings 4 (OT)\n\nDetroit outshot New York 31-21. Goalie D. Tarasov allowed 2.31 more goals than expected. The graphic tracks Detroit's win chance after every goal.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #NYR #LGRW",
+    "after": "Game of the Night: Rangers 5, Red Wings 4 (OT)\n\nNew York led 4-0 and Detroit's win chance fell to 3%. Detroit came back to tie it 4-4 and outshot New York 31-21. Will Cuylle won it in overtime.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #NYR #LGRW",
+    "model": "claude-sonnet-5-5"
+  }
+}

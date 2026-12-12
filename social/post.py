@@ -3,6 +3,7 @@
 Usage: python social/post.py --kind standings|tonight --date YYYY-MM-DD --mode dry|live
        python social/post.py --kind nfl --date YYYY-MM-DD [--game GAME_ID] --mode dry|live
        python social/post.py --kind nhl-game --date YYYY-MM-DD --game GAME_ID --mode dry|live   (nhl/game/live.py)
+       python social/post.py --kind nhl-preview --date YYYY-MM-DD --game GAME_ID --mode dry|live   (nhl/game/preview_thread.py, a thread)
          (nfl: every drafted recap for that game day, or just one game; see nfl/run.py)
 
 Reads:
@@ -159,7 +160,7 @@ def x_upload(h, png):
     last.raise_for_status()
 
 
-def x_post(png, text, alt, live, extra=None):
+def x_post(png, text, alt, live, extra=None, reply_to=None):
     at, err = x_token()
     if err:
         log(f"[X] skipped: {err}")
@@ -179,8 +180,10 @@ def x_post(png, text, alt, live, extra=None):
         if not meta.ok:  # alt text is nice to have; never block the post on it
             log(f"[X] alt text not set ({meta.status_code}): {meta.text[:200]}")
         mids.append(mid)
-    tw = requests.post(f"{X_API}/tweets", headers=h, timeout=30,
-                       json={"text": text, "media": {"media_ids": mids}})
+    body = {"text": text, "media": {"media_ids": mids}}
+    if reply_to:   # thread: each post replies to the one before it
+        body["reply"] = {"in_reply_to_tweet_id": str(reply_to)}
+    tw = requests.post(f"{X_API}/tweets", headers=h, timeout=30, json=body)
     tw.raise_for_status()
     tid = tw.json()["data"]["id"]
     url = f"https://x.com/i/status/{tid}"
@@ -214,7 +217,10 @@ def bsky_facets(text):
     return out
 
 
-def bsky_post(png, text, alt, live, extra=None):
+BSKY_LAST = {}   # uri and cid of the last Bluesky post, for threads
+
+
+def bsky_post(png, text, alt, live, extra=None, reply=None):
     handle, pw = os.environ.get("BSKY_HANDLE"), os.environ.get("BSKY_APP_PASSWORD")
     if not (handle and pw):
         raise RuntimeError("Bluesky secrets missing: set BSKY_HANDLE and BSKY_APP_PASSWORD in the repo's Actions secrets")
@@ -239,9 +245,12 @@ def bsky_post(png, text, alt, live, extra=None):
     rec = {"$type": "app.bsky.feed.post", "text": text, "facets": bsky_facets(text),
            "createdAt": dt.datetime.now(dt.timezone.utc).isoformat().replace("+00:00", "Z"),
            "embed": {"$type": "app.bsky.embed.images", "images": images}}
+    if reply:   # {"root": {"uri", "cid"}, "parent": {"uri", "cid"}}
+        rec["reply"] = reply
     r = requests.post(f"{BSKY}/com.atproto.repo.createRecord", headers=h, timeout=30,
                       json={"repo": s["did"], "collection": "app.bsky.feed.post", "record": rec})
     r.raise_for_status()
+    BSKY_LAST.clear(); BSKY_LAST.update(uri=r.json()["uri"], cid=r.json()["cid"])
     url = f"https://bsky.app/profile/{s['handle']}/post/{r.json()['uri'].rsplit('/', 1)[-1]}"
     log(f"[Bluesky] posted {url}")
     return url
@@ -282,7 +291,7 @@ def post_graphic(a, live):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--kind", choices=["standings", "tonight", "nfl", "nba", "nhl-game", *WEEKLY], required=True)
+    ap.add_argument("--kind", choices=["standings", "tonight", "nfl", "nba", "nhl-game", "nhl-preview", *WEEKLY], required=True)
     ap.add_argument("--game", default="")
     ap.add_argument("--date", required=True)
     ap.add_argument("--mode", choices=["dry", "live"], default="dry")
@@ -294,6 +303,8 @@ def main():
         return post_nfl(a, live, a.kind)
     if a.kind == "nhl-game":
         return post_nhl_game(a, live)
+    if a.kind == "nhl-preview":
+        return post_nhl_preview(a, live)
     png = ROOT / (f"graphics/standings/nhl_321_{a.date}.png" if a.kind == "standings"
                   else f"graphics/tonight/tonight_{a.date}.png")
     cap_path = ROOT / f"graphics/captions/{a.date}.json"
@@ -424,6 +435,73 @@ def post_nhl_game(a, live):
         sys.exit(f"{a.game} is not cleared to post: status {cap.get('status')}")
     failed = post_one(png, cap["text"], cap["alt"], ROOT / f"graphics/posted/nhl-game-{a.game}.json", live, cap.get("text_bsky"),
                       cap=cap, kind="nhl-recap")
+    if failed:
+        sys.exit(f"failed: {', '.join(failed)}")
+
+
+def post_nhl_preview(a, live):
+    """NHL game preview thread (nhl/game/preview_thread.py): out/preview/<date>_<A>_at_<H>/thread.json, built in the same job.
+    Every post passes the Copy Editor and mechanical gates BEFORE the first one goes out, so a thread never stops halfway
+    on a held caption. Then X and Bluesky each post the thread in order, each post replying to the one before.
+    graphics/posted/nhl-preview-<game_id>.json records every post, so a rerun picks up where a failure stopped."""
+    hits = [t for t in (ROOT / "out/preview").glob(f"{a.date}_*/thread.json") if json.load(open(t))["game_id"] == int(a.game)]
+    if not hits:
+        sys.exit(f"no preview thread built for game {a.game} on {a.date}")
+    th = json.load(open(hits[0]))
+    log(f"== nhl-preview {th['game']} ({a.game}) mode={a.mode}, {len(th['posts'])} posts")
+    if th.get("status") != "auto":
+        sys.exit(f"{th['game']}: preview HELD, not posting: {'; '.join(th.get('needs_review', []))}")
+    mark = ROOT / f"graphics/posted/nhl-preview-{a.game}.json"
+    done = json.load(open(mark)) if mark.exists() else {}
+    if done.get("x_done") and done.get("bluesky_done"):
+        log(f"already posted on both platforms: {mark.relative_to(ROOT)}"); return
+    ready, reports = [], []
+    for i, p in enumerate(th["posts"], 1):
+        png = ROOT / p["png"]
+        if not png.exists():
+            sys.exit(f"missing card {p['png']}: nothing posted")
+        cap = {"alt": p["alt"], "facts": th.get("facts"), "headline": None}
+        tx, tb, rep = copy_edit(no_mentions(p["text"]), f"{th['game']} post {i}", cap, png, "nhl-preview", no_mentions(p["text_bsky"]))
+        if len(tx) + tx.count("⬇") > 280:
+            sys.exit(f"post {i} is {len(tx)} characters; X allows 280. Nothing posted.")
+        ready.append((png, tx, tb or tx, p["alt"])); reports.append(rep)
+    failed, new = [], False
+    for name in ("x", "bluesky"):
+        if done.get(f"{name}_done"):
+            log(f"[{name}] thread already posted"); continue
+        urls = done.setdefault(name, [])
+        refs = done.setdefault("bsky_refs", []) if name == "bluesky" else None
+        try:
+            for i, (png, tx, tb, alt) in enumerate(ready):
+                if i < len(urls):
+                    continue   # posted on an earlier run
+                if name == "x":
+                    url = x_post(png, tx, alt, live, reply_to=urls[-1].rsplit("/", 1)[-1] if urls else None)
+                else:
+                    reply = {"root": refs[0], "parent": refs[-1]} if refs else None
+                    url = bsky_post(png, tb, alt, live, reply=reply)
+                    if url: refs.append(dict(BSKY_LAST))
+                if not url:
+                    break   # dry run (or platform skipped): nothing more to chain onto
+                urls.append(url); new = True
+                log(f"[{name}] post {i + 1}/{len(ready)}: {url}")
+            if live and len(urls) == len(ready):
+                done[f"{name}_done"] = True
+        except requests.HTTPError as e:
+            r = e.response
+            if r is not None and r.status_code == 402:
+                log(f"[{name}] not posted: X API credits are used up. Add credits at https://console.x.com")
+            else:
+                log(f"[{name}] FAILED: {e} {r.text[:300] if r is not None else ''}")
+            failed.append(name)
+        except Exception as e:
+            log(f"[{name}] FAILED: {e!r}"); failed.append(name)
+    if live and new:
+        done["updated_at"] = dt.datetime.now(dt.timezone.utc).isoformat()
+        done["copy_editor"] = reports
+        mark.parent.mkdir(parents=True, exist_ok=True)
+        mark.write_text(json.dumps(done, indent=2, ensure_ascii=False) + "\n")
+        log(f"wrote {mark.relative_to(ROOT)}")
     if failed:
         sys.exit(f"failed: {', '.join(failed)}")
 

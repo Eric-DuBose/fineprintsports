@@ -30,7 +30,10 @@ CSS_XG = """
 .xg .l10{font:700 16px Inter;display:block}
 .xg .gap b{font-size:22px}
 .line{font:500 19px/1.32 Inter;margin-top:10px}
-.xg tr:not(.tm) > :nth-child(3), .xg tr:not(.tm) > :nth-child(4){border-left:1.5px solid #1A161255;padding-left:10px}
+.xg tr > :first-child{width:100%}
+.xg tr:not(.tm) > :nth-child(n+2){padding-left:11px;padding-right:11px}
+.xg tr:not(.tm) > :last-child{padding-right:0}
+.xg tr:not(.tm) > :nth-child(3), .xg tr:not(.tm) > :nth-child(4){border-left:1.5px solid #1A161255}
 """
 
 
@@ -69,20 +72,21 @@ def xg_card(p, C, eb):
 CSS_FLOW = """
 .flow{margin-top:10px}
 .flow .tm{font:800 22px Inter;margin:14px 0 4px}
-.flow .row{display:grid;grid-template-columns:1fr 34px 1fr 34px 1fr;align-items:center;border-top:2px solid #1A1612;padding-top:8px}
+.flow .row{display:grid;grid-template-columns:1fr 20px 1fr 20px 1fr 20px 1fr;align-items:center;border-top:2px solid #1A1612;padding-top:8px}
 .flow .st{text-align:center}
 .flow .lb{font:800 16px Inter;letter-spacing:.06em;text-transform:uppercase;color:#4A4239}
-.flow .n{font:800 46px/1.05 Inter;letter-spacing:-.02em}
+.flow .n{font:800 36px/1.05 Inter;letter-spacing:-.02em}
 .flow .rk{font:600 16px Inter;color:#4A4239}
 .flow .l10{font:700 16px Inter}
-.flow .ar{font:800 30px Inter;text-align:center}
+.flow .ar{font:800 22px Inter;text-align:center}
+.flow .l10{display:block;white-space:nowrap}
 """
 
 
 def flow_card(p, C, eb):
     """Shots -> chances -> goals at 5-on-5: three big numbers per team with rank and last 10; the arrow between
     two steps turns red when the share drops by 2+ points, green when it rises by 2+."""
-    steps = [("ff5", "Shots"), ("xg5", "Chances"), ("gf5", "Goals")]
+    steps = [("ff5", "Shots"), ("hq5", "HQ shots"), ("xg5", "Chances"), ("gf5", "Goals")]
     body = ""
     for t in (p.a, p.h):
         M = p.T[t]["metrics"]; cells = []
@@ -95,11 +99,11 @@ def flow_card(p, C, eb):
             ar = "▬" if m["trend"] == "flat" else ("▲" if m["last10"] > m["season"] else "▼")
             cells.append(f'<div class="st"><div class="lb">{lbl}</div><div class="n" style="color:{p.ink[t]}">{m["season"]:.0f}%</div>'
                          f'<div class="rk">{ordinal(m["rank"])} of 32</div>'
-                         f'<div class="l10" style="color:{nhl_preview.ARROW[m["trend"]][1]}">{ar} {m["last10"]:.0f}% last 10</div></div>')
+                         f'<div class="l10" style="color:{nhl_preview.ARROW[m["trend"]][1]}">{ar} {m["last10"]:.0f}% L10</div></div>')
         body += f'<div class="tm" style="color:{p.ink[t]}">{p.nm(t)}</div><div class="row">{"".join(cells)}</div>'
     return shell("hockey", f'<h1>{C["v2_funnel_title"]}</h1><div class="deck">{C["v2_funnel_line"]}</div><div class="flow">{body}</div>',
                  eyebrow=eb, css=v2.CSS2 + CSS_FLOW,
-                 source="5-on-5 share of shot attempts, of scoring chances (Fine Print expected goals) and of goals · 50% is even")
+                 source="5-on-5 shares · HQ: shots with a 15%+ chance of scoring · chances: Fine Print expected goals · L10: last 10 · 50% is even")
 
 
 CSS_ST = """
@@ -131,15 +135,72 @@ def stat_block(p, t, k, lbl):
             f'<div class="l10" style="color:{nhl_preview.ARROW[m["trend"]][1]}">{ar} {m["last10"]:.0f}% last 10</div></div>')
 
 
+def kde(vals, xs, bw):
+    import numpy as np
+    v = np.asarray(vals)[:, None]
+    return (np.exp(-.5 * ((xs[None, :] - v) / bw) ** 2)).sum(0) / (len(vals) * bw * 2.5066)
+
+
 def special_card(p, C, eb):
-    """Power play against the kill it meets, both ways: big numbers with rank and last 10 (no charts)."""
-    body = ""
-    for att, dfn in ((p.a, p.h), (p.h, p.a)):
-        body += (f'<div class="mu"><div class="hd">{p.nm(att)} on the power play</div><div class="row">'
-                 f'{stat_block(p, att, "pp", f"{p.nm(att)} power play")}<div class="vs">vs.</div>'
-                 f'{stat_block(p, dfn, "pk", f"{p.nm(dfn)} kill")}</div></div>')
-    return shell("hockey", f'<h1>{C["v2_special_title"]}</h1><div class="deck">{C["v2_special_line"]}</div>{body}',
-                 eyebrow=eb, css=v2.CSS2 + CSS_ST, source="Power play: share of chances scored · kill: share of penalties killed · Data: NHL")
+    """Power play vs. the kill it meets, both ways, as numbers; then the league picture: how often a power play scores
+    (every team's PP%) overlapping how often a kill gives one up (100 - PK%), with both teams placed on each curve."""
+    import numpy as np
+    a, h, T, ink = p.a, p.h, p.T, p.ink
+    rows = ""
+    for att, dfn in ((a, h), (h, a)):
+        pp, pk = T[att]["metrics"]["pp"], T[dfn]["metrics"]["pk"]
+        arr = lambda m: ("▬" if m["trend"] == "flat" else ("▲" if m["last10"] > m["season"] else "▼"), nhl_preview.ARROW[m["trend"]][1])
+        (a1, c1), (a2, c2) = arr(pp), arr(pk)
+        rows += (f'<tr><td><span style="color:{ink[att]}">{p.nm(att)} PP</span></td>'
+                 f'<td><b style="color:{ink[att]}">{pp["season"]:.1f}%</b><i>{ordinal(pp["rank"])}</i><span class="l" style="color:{c1}">{a1} {pp["last10"]:.0f}% L10</span></td>'
+                 f'<td class="vs">vs.</td><td><span style="color:{ink[dfn]}">{p.nm(dfn)} PK</span></td>'
+                 f'<td><b style="color:{ink[dfn]}">{pk["season"]:.1f}%</b><i>{ordinal(pk["rank"])}</i><span class="l" style="color:{c2}">{a2} {pk["last10"]:.0f}% L10</span></td></tr>')
+    L = p.F.get("league") or {}
+    svg = ""
+    if L:
+        ppv, pka = list(L["pp"].values()), [100 - v for v in L["pk"].values()]
+        lo, hi = 8, 36; Wd, Ht, top, bot = W, 196, 26, 40
+        xs = np.linspace(lo, hi, 200)
+        d1, d2 = kde(ppv, xs, 1.6), kde(pka, xs, 1.6); mx = max(d1.max(), d2.max())
+        X = lambda v: (v - lo) / (hi - lo) * Wd
+        Y = lambda d: top + (1 - d / mx) * (Ht - top - bot)
+        path = lambda d: "M" + " L".join(f"{X(x):.1f},{Y(y):.1f}" for x, y in zip(xs, d))
+        area = lambda d: path(d) + f" L{X(hi):.1f},{Y(0):.1f} L{X(lo):.1f},{Y(0):.1f} Z"
+        el = [f'<path d="{area(d1)}" fill="{INK}" fill-opacity=".10"/>', f'<path d="{path(d1)}" fill="none" stroke="{INK}" stroke-width="2"/>',
+              f'<path d="{area(d2)}" fill="{RED}" fill-opacity=".10"/>', f'<path d="{path(d2)}" fill="none" stroke="{RED}" stroke-width="2" stroke-dasharray="5 4"/>',
+              f'<line x1="0" x2="{Wd}" y1="{Y(0):.1f}" y2="{Y(0):.1f}" stroke="{GRID}"/>']
+        for v in range(10, 36, 5):
+            el.append(f'<text x="{X(v):.1f}" y="{Ht - 4}" text-anchor="middle" font-size="16" font-weight="600" fill="{MUTE}">{v}%</text>')
+        el.append(f'<text x="0" y="16" font-size="16" font-weight="800" fill="{INK}">Solid: power plays that score</text>')
+        el.append(f'<text x="{Wd}" y="16" text-anchor="end" font-size="16" font-weight="800" fill="{RED}">Dashed: kills that give one up</text>')
+        marks = [(T[a]["metrics"]["pp"]["season"], d1, a, "PP"), (T[h]["metrics"]["pp"]["season"], d1, h, "PP"),
+                 (100 - T[a]["metrics"]["pk"]["season"], d2, a, "PK"), (100 - T[h]["metrics"]["pk"]["season"], d2, h, "PK")]
+        for v, d, t, kind in marks:
+            yy = Y(np.interp(v, xs, d))
+            el.append(f'<circle cx="{X(v):.1f}" cy="{yy:.1f}" r="7" fill="{ink[t]}" stroke="{PAPER}" stroke-width="2.5"/>')
+        # labels beside their dots: power plays to the left, kills to the right, stacked so a close pair never touches
+        for kind, side in (("PP", -1), ("PK", 1)):
+            pair = sorted([(X(v), Y(np.interp(v, xs, d)), t) for v, d, t, k in marks if k == kind], key=lambda m: m[1])
+            for i, (x0, y0, t) in enumerate(pair):
+                yy = min(y0 for _, y0, _ in pair) - 6 + i * 20
+                el.append(f'<text x="{x0 + side * 14:.1f}" y="{yy:.1f}" text-anchor="{"end" if side < 0 else "start"}" font-size="16" font-weight="800" fill="{ink[t]}">{t} {kind}</text>')
+        svg = (f'<div class="k" style="margin-top:12px">How often a power play scores, all 32 teams</div>'
+               f'<svg width="{Wd}" height="{Ht}" viewBox="0 0 {Wd} {Ht}">{"".join(el)}</svg>')
+    body = (f'<h1>{C["v2_special_title"]}</h1><div class="deck">{C["v2_special_line"]}</div>'
+            f'<table class="sp">{rows}</table>{svg}')
+    return shell("hockey", body, eyebrow=eb, css=v2.CSS2 + CSS_SP,
+                 source="PP: power-play goal rate · PK: kill rate; the kill curve shows 100 minus it · L10: last 10 · Data: NHL")
+
+
+CSS_SP = """
+.sp{width:100%;border-collapse:collapse;margin-top:4px}
+.sp td{font:700 17px/1.15 Inter;padding:6px 0;border-bottom:1px solid #1A161233;white-space:nowrap;vertical-align:top}
+.sp td b{font:800 26px Inter;display:block}
+.sp td i{font:500 16px Inter;font-style:normal;color:#7A7064;margin-left:0}
+.sp td .l{font:700 16px Inter;display:block}
+.sp td.vs{color:#4A4239;font-weight:600;text-align:center;padding:14px 6px 0;vertical-align:top}
+.sp td:nth-child(2),.sp td:nth-child(5){text-align:right;padding-right:6px}
+"""
 
 
 def months_card(p, C, eb):
@@ -180,7 +241,11 @@ LITTLE_LABELS = {"blown_leads": "Losses after leading", "win_scoring_first": "Re
                  "lead_pct": "Time spent leading", "pen_diff": "Net power plays drawn", "after_loss": "Record after a loss",
                  "p3_diff": "3rd-period goal margin", "extra_attacker_for": "Goals with goalie pulled",
                  "first5_diff": "Margin, first 5 minutes", "shg_against": "Shorthanded goals allowed",
-                 "en_against": "Empty-net goals allowed", "comeback_wins": "Wins after trailing"}
+                 "en_against": "Empty-net goals allowed", "comeback_wins": "Wins after trailing",
+                 "trail_pct": "Time spent trailing", "first_goal_pct": "Games scoring first", "win_allowing_first": "Record allowing first",
+                 "led_after_2": "Record leading after 2", "trailed_after_2": "Record trailing after 2", "p1_diff": "1st-period goal margin",
+                 "past_reg": "Record in OT and shootouts", "one_goal": "Record in one-goal games", "shg_for": "Shorthanded goals",
+                 "home": "Home record", "road": "Road record"}
 
 
 def little_card(p, C, eb):
@@ -250,8 +315,8 @@ def big(p, D, C):
     a, h, T, S = p.a, p.h, p.T, p.S
     sub = lambda t: f'{T[t]["record"]} · {T[t]["pts"]} pts · {ordinal(T[t]["div_rank"])} {T[t]["division"].replace("Metropolitan", "Metro")} · Last 10: {T[t]["last10"]}'
     grid = v2_grid(p, D, cell=32)
-    keys = [("ff5", "5-on-5 shot share"), ("xg5", "5-on-5 xG share"), ("hq5", "High-quality shot share"),
-            ("gf5", "5-on-5 goal share"), ("pp", "Power play"), ("pk", "Penalty kill"), ("gsax", "Saves vs. expected")]
+    keys = [("ff5", "5-on-5 shot share"), ("xg5", "5-on-5 xG share"), ("gf5", "5-on-5 goal share"),
+            ("hq5", "High-quality shot share"), ("pp", "Power play"), ("pk", "Penalty kill"), ("gsax", "Saves vs. expected")]
     body = f"""
 <h1>{C["headline"]}</h1>
 <div class="k">{esc(C["when"])}</div>
@@ -263,7 +328,7 @@ def big(p, D, C):
 <div class="cols">
   <div>{grid}</div>
   <div class="side"><div class="k">Modeled winner</div><div class="v">{p.col(p.w, f"{p.nm(p.w)} {p.wp:.0f}%")}</div>
-    <div class="k">Projected final</div><div class="v">{p.final_line()}</div>
+    <div class="k" style="margin-top:22px">Projected final score</div><div class="v">{p.final_line()}</div>
     <div class="k">What's riding on it</div>
     <div class="n ctx">{C["context"]}</div></div>
 </div>
@@ -293,9 +358,11 @@ def v2_grid(p, D, cell):
                     el.append(f'<text x="{x + cell / 2}" y="{y + cell / 2 + 7}" text-anchor="middle" font-size="18" font-weight="800" fill="{PAPER if op > .55 else INK}">{100 * c / n:.0f}%</text>')
             if hg == sh and j == sa:
                 el.append(f'<rect x="{x}" y="{y}" width="{cell}" height="{cell}" rx="5" fill="none" stroke="{RED}" stroke-width="3"/>')
-        el.append(f'<text x="{gx - 10}" y="{gy + i * cell + cell / 2 + 7}" text-anchor="end" font-size="18" font-weight="600" fill="{MUTE}">{M - i}</text>')
+        pk = M - i == sh
+        el.append(f'<text x="{gx - 10}" y="{gy + i * cell + cell / 2 + 7}" text-anchor="end" font-size="{22 if pk else 18}" font-weight="{800 if pk else 600}" fill="{ink[h] if pk else MUTE}">{M - i}</text>')
     for j in range(M + 1):
-        el.append(f'<text x="{gx + j * cell + cell / 2}" y="{gy - 10}" text-anchor="middle" font-size="18" font-weight="600" fill="{MUTE}">{j}</text>')
+        pk = j == sa
+        el.append(f'<text x="{gx + j * cell + cell / 2}" y="{gy - 10}" text-anchor="middle" font-size="{22 if pk else 18}" font-weight="{800 if pk else 600}" fill="{ink[a] if pk else MUTE}">{j}</text>')
     el.append(f'<text x="{gx + 4 * cell}" y="{gy + 8 * cell + 26}" text-anchor="middle" font-size="18" font-weight="800" fill="{ink[a]}">{p.nm(a)} goals →</text>')
     el.append(f'<text transform="translate({gx - 44},{gy + 4 * cell}) rotate(-90)" text-anchor="middle" font-size="18" font-weight="800" fill="{ink[h]}">{p.nm(h)} goals →</text>')
     wd, ht = gx + 8 * cell + 4, gy + 8 * cell + 34
@@ -326,13 +393,23 @@ def add_team_gsax(F):
                                                  arrow="▲" if d > .1 else "▼" if d < -.1 else "▬")
 
 
+# Eric's inventory (Dec 12). Default thread: pick, xg, ladder, little. Rotate in finish, funnel, special, goalies by story.
+INVENTORY = ["pick", "xg", "finish", "funnel", "ladder", "special", "goalies", "little"]
+DEFAULT_THREAD = ["pick", "xg", "ladder", "little"]
+ROTATING = ["finish", "funnel", "special", "goalies"]
+LADDER_KEYS = [["ff5", "5-on-5 shot share"], ["xg5", "5-on-5 xG share"], ["gf5", "5-on-5 goal share"], ["hq5", "HQ shot share"],
+               ["pp", "Power play"], ["pk", "Penalty kill"], ["gsax", "Saves vs. expected"]]
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(); ap.add_argument("folder"); ap.add_argument("--loose", action="store_true")
     ap.add_argument("--inventory", action="store_true", help="also render every card in the inventory to inventory/ with a contact sheet")
     x = ap.parse_args(argv)
     folder = pathlib.Path(x.folder); C = json.loads((folder / "copy.json").read_text())
+    C.setdefault("ladder_keys", LADDER_KEYS); C.setdefault("ladder_rh", 46)
     D = v2.series(folder)
-    add_team_gsax(D["F"])
+    if "gsax" not in D["F"]["teams"][D["F"]["away"]]["metrics"]:
+        add_team_gsax(D["F"])   # facts built before preview.py carried it
     p = nhl_preview.P(D["F"], C)
     S = v2.slides(D, C, show_unconfirmed=x.inventory)
     S["xg"] = xg_card(p, C, f"NHL preview · {C.get('day', '')}")
@@ -358,7 +435,7 @@ def main(argv=None):
         inv = folder / "inventory"; inv.mkdir(exist_ok=True)
         for f in inv.glob("*"): f.unlink()
         names = []
-        for k in ["pick", "hook", "grid", "xg", "finish", "funnel", "ladder", "special", "goalies", "little", "h2h"]:
+        for k in INVENTORY:
             if not S.get(k): continue
             src = render([S[k]], inv / f"_{k}")[0]
             Image.open(src).convert("RGB").save(inv / f"{len(names) + 1:02d}_{k}.png"); names.append(k)

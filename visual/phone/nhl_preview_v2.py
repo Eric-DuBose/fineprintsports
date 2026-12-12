@@ -96,9 +96,11 @@ def slides(D, C, show_unconfirmed=False):
                         el.append(f'<text x="{x + cell / 2}" y="{y + cell / 2 + 6}" text-anchor="middle" font-size="{fs}" font-weight="800" fill="{PAPER if op > .55 else INK}">{100 * c / n:.0f}%</text>')
                 if hgoals == sh and j == sa:
                     el.append(f'<rect x="{x}" y="{y}" width="{cell}" height="{cell}" rx="5" fill="none" stroke="{RED}" stroke-width="3"/>')
-            el.append(f'<text x="{gx - 10}" y="{gy + i * cell + cell / 2 + 6}" text-anchor="end" font-size="16" font-weight="600" fill="{MUTE}">{M - i}</text>')
+            pk = M - i == sh   # the projected final score pops on the axis
+            el.append(f'<text x="{gx - 10}" y="{gy + i * cell + cell / 2 + 6}" text-anchor="end" font-size="{20 if pk else 16}" font-weight="{800 if pk else 600}" fill="{ink[h] if pk else MUTE}">{M - i}</text>')
         for j in range(M + 1):
-            el.append(f'<text x="{gx + j * cell + cell / 2}" y="{gy - 10}" text-anchor="middle" font-size="16" font-weight="600" fill="{MUTE}">{j}</text>')
+            pk = j == sa
+            el.append(f'<text x="{gx + j * cell + cell / 2}" y="{gy - 10}" text-anchor="middle" font-size="{20 if pk else 16}" font-weight="{800 if pk else 600}" fill="{ink[a] if pk else MUTE}">{j}</text>')
         el.append(f'<text x="{gx + 4 * cell}" y="{gy + 8 * cell + 22}" text-anchor="middle" font-size="16" font-weight="800" fill="{ink[a]}">{esc(nm[a])} goals →</text>')
         el.append(f'<text transform="translate({gx - 40},{gy + 4 * cell}) rotate(-90)" text-anchor="middle" font-size="16" font-weight="800" fill="{ink[h]}">{esc(nm[h])} goals →</text>')
         wd = gx + 8 * cell + 4
@@ -112,7 +114,7 @@ def slides(D, C, show_unconfirmed=False):
     rec = lambda t: f'{esc(nm[t])} {T[t]["record"]}'
     side = (f'<div style="flex:1;padding-left:6px"><div class="k">Modeled winner</div>'
             f'<div style="font:800 23px/1.15 Inter;color:{ink[P.w]}">{esc(nm[P.w])}<br>{P.wp:.0f}%</div>'
-            f'<div class="k" style="margin-top:14px">Projected final</div>'
+            f'<div class="k" style="margin-top:34px">Projected final score</div>'
             f'<div style="font:800 21px/1.25 Inter;white-space:nowrap">{P.final_line().replace(", ", "<br>")}</div>'
             f'</div>')
     out["pick"] = shell("hockey", f'<h1 style="font-size:29px;margin-top:10px">{C.get("headline_card", "")}</h1><div class="k">{rec(a)} at {rec(h)} · {esc(C.get("when", "").split(" · ")[1] if " · " in C.get("when", "") else "")}</div>'
@@ -170,7 +172,7 @@ def slides(D, C, show_unconfirmed=False):
 
     # E: goalies, confirmed starters only
     gk = F["goalies"]
-    if all(gk[t].get("confirmed") for t in (a, h)) or show_unconfirmed:
+    if all(gk.get(t) for t in (a, h)):   # Eric (Dec 12): expected starters are fine, labeled "Expected starter"
         gs = D["goalies"]; g = max(len(v) for v in gs.values()); vals = [v for t in gs for v in gs[t]] + [0]
         lo, hi = np.floor(min(vals) / 5) * 5, np.ceil(max(vals) / 5) * 5
         p = Plot(W, 270, 1, g, lo, hi, pad=(10, 172, 28, 46))
@@ -183,7 +185,7 @@ def slides(D, C, show_unconfirmed=False):
             f'<div><span class="nm" style="color:{ink[t]}">{esc(gk[t]["name"])}</span>'
             f'{gk[t]["ga"]} goals allowed in {gk[t]["gp"]} games<br>Save % <b>{gk[t]["sv"]:.3f}</b>'.replace("0.", ".", 1)
             + f'<br>Saved <b>{gk[t]["gsax"]:+.1f}</b> vs. expected'
-            + (f'<br><span class="tag">Starter not confirmed</span>' if not gk[t].get("confirmed") else "") + '</div>'
+            + (f'<br><span class="tag">Expected starter</span>' if not gk[t].get("confirmed") else "") + '</div>'
             for t in (a, h))
         out["goalies"] = page("goalies", ("The goalies", "Goals saved compared with an average goalie facing the same shots, added up start by start."),
                               p.svg() + f'<div class="gk">{rows}</div>', "Fine Print expected goals model · empty nets and shootouts left out")

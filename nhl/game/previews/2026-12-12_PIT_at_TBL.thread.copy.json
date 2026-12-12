@@ -1,0 +1,81 @@
+{
+ "day": "Sat Dec 12",
+ "through_day": 11,
+ "when": "Today · 3:30 PM ET · Tampa · ESPN+",
+ "headline": "Tampa Bay's chances were worth 30 goals over its last 10 games. It scored 20.",
+ "storyline": "The Lightning rank 3rd in 5-on-5 expected goals share and have 3 goals in their last 3 games. Pittsburgh has blown 12 leads, 32nd in the league.",
+ "stakes": "A Tampa Bay regulation win holds 3rd in the Atlantic. A Pittsburgh win lifts the Penguins out of last in the Metro.",
+ "headline_card": "Tampa Bay's chances were worth 30 goals. It scored 20.",
+ "v2_pick_line": "That's the last 10 games. The Lightning have 3 goals in their last 3, all without a win. The teams meet again Tuesday in Pittsburgh.",
+ "xg_title": "Tampa Bay is a goal a game short of its chances",
+ "xg_line": "Over the last 10 games, Tampa Bay's chances were worth 3.02 goals a game and it scored 2.00. Pittsburgh has allowed 0.48 a game more than its chances against.",
+ "v2_finish_title": "Tampa Bay has slid 8 goals behind its chances",
+ "v2_finish_line": "Goals scored minus the goals their chances usually produce, month by month. Above zero means finishing better than the chances.",
+ "v2_ladder_title": "Tampa Bay runs 5-on-5 play",
+ "v2_ladder_line": "Top 3 in shot share, expected goals share and high-quality shots. Pittsburgh's goalies have allowed 8 more goals than expected, 27th.",
+ "v2_funnel_title": "Pittsburgh shoots a lot. Tampa Bay shoots better.",
+ "v2_funnel_line": "At 5-on-5 Pittsburgh gets 52% of the shot attempts and 48% of the high-quality ones, then 45% of the goals. Tampa Bay's 54% of attempts turns into 59% of the high-quality shots.",
+ "v2_special_title": "Both power plays have gone cold",
+ "v2_special_line": "Tampa Bay's power play ranks 27th and Pittsburgh's 28th. Over the last 10, Tampa Bay has killed 91% of penalties and Pittsburgh 68%.",
+ "v2_little_title": "Pittsburgh has blown 12 leads. Tampa Bay has blown 3.",
+ "v2_little_line": "Tampa Bay is 14-1-1 when it scores first. Pittsburgh is 8-10-0, 31st.",
+ "little_keys": [
+  "blown_leads",
+  "win_scoring_first",
+  "lead_pct",
+  "extra_attacker_for",
+  "first5_diff",
+  "pen_diff",
+  "after_loss",
+  "p3_diff"
+ ],
+ "x_thread": [
+  [
+   "pick"
+  ],
+  [
+   "xg"
+  ],
+  [
+   "ladder"
+  ],
+  [
+   "little"
+  ]
+ ],
+ "storyline_card": "That's the last 10 games. The Lightning have 3 goals in their last 3, all without a win. The teams meet again Tuesday in Pittsburgh.",
+ "card2_title": "",
+ "card2_line": "",
+ "card3_title": "",
+ "card3_line": "",
+ "card4_title": "",
+ "card4_line": "",
+ "card5_title": "Tampa Bay has won 4 of the last 5",
+ "card5_line": "First meeting this season. Tampa Bay took two of three last season, and the teams meet again Tuesday in Pittsburgh.",
+ "context": "<p>Tampa Bay is winless in 3: lost 4-0 in Ottawa, lost to Columbus in a shootout, lost 5-1 to Boston Thursday.</p><p>A Tampa Bay regulation win holds 3rd in the Atlantic. A Pittsburgh win lifts the Penguins out of last in the Metro.</p><p>They meet again Tuesday in Pittsburgh.</p>",
+ "ladder_rh": 46,
+ "posts": [
+  {
+   "text": "Tampa Bay's chances over its last 10 games were worth 30 goals. It scored 20, and just 3 in its last 3. My model still makes the Lightning 59% favorites at home against Pittsburgh today, 3:30 PM ET, with 3-2 the most common final.",
+   "text_bsky": "Tampa Bay's chances over its last 10 games were worth 30 goals. It scored 20, and just 3 in its last 3. My model still makes the Lightning 59% favorites at home against Pittsburgh today, 3:30 PM ET, with 3-2 the most common final.",
+   "alt": "Score grid of 10,000 simulated Pittsburgh at Tampa Bay games. Tampa Bay wins 59%. The most common final, Tampa Bay 3, Pittsburgh 2, comes up about 7% of the time."
+  },
+  {
+   "text": "Tampa Bay's chances were worth 3.02 goals a game over the last 10, and it scored 2.00. Pittsburgh's trouble is at the other end: it has given up 0.48 goals a game more than its chances against in that stretch.",
+   "text_bsky": "Tampa Bay's chances were worth 3.02 goals a game over the last 10, and it scored 2.00. Pittsburgh's trouble is at the other end: it has given up 0.48 goals a game more than its chances against in that stretch.",
+   "alt": "Goals and expected goals per game for both teams. Tampa Bay scores 3.13 a game on 3.40 expected, and 2.00 on 3.02 over its last 10. Pittsburgh allows 3.50 a game on 3.30 expected."
+  },
+  {
+   "text": "Tampa Bay ranks 2nd in 5-on-5 shot share and 3rd in high-quality shot share. Pittsburgh's goalies have allowed 8 more goals than an average goalie would on the same shots, 27th in the league.",
+   "text_bsky": "Tampa Bay ranks 2nd in 5-on-5 shot share and 3rd in high-quality shot share. Pittsburgh's goalies have allowed 8 more goals than an average goalie would on the same shots, 27th in the league.",
+   "alt": "League ranks out of 32. Tampa Bay is 2nd in 5-on-5 shot share, 3rd in expected goals share and 3rd in high-quality shot share. Pittsburgh is 27th in goals saved compared with expected."
+  },
+  {
+   "text": "Pittsburgh has blown 12 leads this season (32nd) and Tampa Bay has blown 3 (1st). The Lightning are 14-1-1 when they score first. The Penguins have 6 goals with their goalie pulled, 3rd in the league.",
+   "text_bsky": "Pittsburgh has blown 12 leads this season (32nd) and Tampa Bay has blown 3 (1st). The Lightning are 14-1-1 when they score first. The Penguins have 6 goals with their goalie pulled, 3rd in the league.",
+   "alt": "Eight season stats with league ranks. Pittsburgh has lost 12 games after leading, 32nd. Tampa Bay is 14-1-1 when scoring first, 3rd."
+  }
+ ],
+ "hashtags": "#LetsGoPens #GoBolts",
+ "extra_card": "none"
+}

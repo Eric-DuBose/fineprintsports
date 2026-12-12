@@ -335,6 +335,32 @@ def build(away, home, date, standings, starters=None):
         teams[t]["last10"] = f"{w}-{l}-{o}"
         lg_ = last.iloc[-1]
         teams[t]["last_game"] = dict(gid=int(lg_.gid), opp=lg_.opp, home=bool(lg_.home), gf=int(lg_.gf), ga=int(lg_.ga))
+        # last 5 results, newest first (shootout winner counted, shootout goals not): for the writer's "winless in 3" lines
+        rec = []
+        gd = pd.read_csv(ROOT / f"nhl/game/data/games_{pregame.SEASON}.csv", usecols=["game_id", "date"]).set_index("game_id").date
+        for gid, row in TG[TG.team == t].tail(5).set_index("gid").iloc[::-1].iterrows():
+            x = T.loc[gid]; won = (x.hw == 1) == row.home
+            rec.append(dict(gid=int(gid), date=str(gd.get(gid, "")), opp=row.opp, home=bool(row.home), gf=int(row.gf), ga=int(row.ga), decision=x.decision,
+                            result="W" if won else ("OTL" if x.decision != "REG" else "L")))
+        teams[t]["recent"] = rec
+
+    # team goals saved above expected (all goalies): opponents' xG minus goals, empty nets and shootouts left out
+    sv = sh[(sh.season == pregame.SEASON) & ~sh.empty_net & (sh.period_type != "SO")]
+    rows = []
+    for gid, g in sv.groupby("game_id"):
+        for tm in (int(g.home_id.iloc[0]), int(g.away_id.iloc[0])):
+            o = g[g.team_id != tm]
+            rows.append((pregame.ID[tm], gid, o.xg.sum() - o.goal.sum()))
+    R = pd.DataFrame(rows, columns=["team", "gid", "sv"]).sort_values("gid")
+    gs_s, gs_l = R.groupby("team").sv.sum(), R.groupby("team").tail(10).groupby("team").sv.sum()
+    pg_s, pg_l = R.groupby("team").sv.mean(), R.groupby("team").tail(10).groupby("team").sv.mean()
+    for t in (away, home):
+        d = pg_l[t] - pg_s[t]
+        teams[t]["metrics"]["gsax"] = dict(label="Team goals saved above expected", season=round(float(gs_s[t]), 1),
+                                           last10=round(float(gs_l[t]), 1), rank=rank_of(gs_s.to_dict(), t, False), fmt="{:+.1f}",
+                                           trend="up" if d > .1 else "down" if d < -.1 else "flat",
+                                           arrow="▲" if d > .1 else "▼" if d < -.1 else "▬")
+    league = {k: {x: round(float(val(x, k, 0)), 2) for x in A} for k in ("pp", "pk")}
 
     for t in (away, home):
         teams[t]["situations"] = situations(ev, t)
@@ -447,7 +473,7 @@ def build(away, home, date, standings, starters=None):
                    sim_ot_decided_in_ot=round(float((dec == "OT").sum() / max((dec != "REG").sum(), 1)), 3),
                    league_reg_goals_pg=round(float(reg_goals_pg), 3), league_xg_reg_pg=round(float(lgx), 3),
                    train_games=ntrain, shrink_gp=SHRINK_GP, model=model_v)
-    return dict(date=date, season=int(pregame.SEASON), away=away, home=home, teams=teams, goalies=goalies, h2h=h2h, sim=sim_out,
+    return dict(date=date, season=int(pregame.SEASON), away=away, home=home, teams=teams, goalies=goalies, h2h=h2h, sim=sim_out, league=league,
                 through=int(TG.gid.max()))
 
 

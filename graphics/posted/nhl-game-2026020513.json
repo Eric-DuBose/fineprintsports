@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2131637725816365365",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4hbsjzbl32e",
+  "updated_at": "2026-12-12T06:30:15.060298+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Closer \"Open the graphic for the rest.\" is filler and breaks the no-closer rule.",
+      "The story has no connecting point. The 59% pregame favorite and the goalie line sit side by side with nothing tying them to the result.",
+      "The Kuemper line is checkable (-1.26 goals saved above expected) but needs the outcome next to it so a fan sees why it matters."
+    ],
+    "before": "Sharks 5, Kings 2\n\nLos Angeles was the pregame favorite at 59%. Kuemper allowed 1.26 more goals than an average goalie would have. Open the graphic for the rest.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #GoKingsGo #TheFutureIsTeal",
+    "after": "Sharks 5, Kings 2\n\nLos Angeles was the 59% favorite before puck drop. San Jose outshot them 38-30, and Kuemper allowed 1.26 more goals than an average goalie would have.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #GoKingsGo #TheFutureIsTeal",
+    "model": "claude-sonnet-5-5"
+  }
+}

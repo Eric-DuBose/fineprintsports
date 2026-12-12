@@ -52,8 +52,15 @@ try:
 except Exception as e:
     problems.append(f"could not read workflow runs: {e}")
 
+# Model watch (scripts/model_watch.py, 7:15 AM ET): its flags go to Eric with the morning check (Eric, Dec 12)
+mw = sorted(glob.glob("logs/model-watch/*.md"))
+if mw:
+    flags = [l[2:].strip() for l in open(mw[-1]) if l.startswith("- ") and l[2:].split(" ")[0] in ("GAP", "CALIB:", "WORSE:", "SHARP:")]
+    mwline = (f" | MODEL WATCH FLAGS for Eric ({os.path.basename(mw[-1])[:-3]}): " + " / ".join(flags)) if flags else ""
+else:
+    mwline = ""
 for n_ in notes: print("note:", n_)
 if problems:
     print("PROBLEMS"); [print(" -", p) for p in problems]
-    print("posted:", dict(counts)); sys.exit(1)
-print("ALL OK posted:", dict(counts)); sys.exit(0)
+    print("posted:", dict(counts), mwline); sys.exit(1)
+print("ALL OK posted:", dict(counts), mwline); sys.exit(0)

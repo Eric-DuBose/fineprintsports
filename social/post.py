@@ -20,7 +20,7 @@ dry mode: checks the image and caption, signs in to each platform that has secre
           (proves the keys work) and prints exactly what would be posted. Posts nothing.
 live mode: posts, then writes graphics/posted/D-KIND.json so it never posts twice.
 """
-import argparse, base64, datetime as dt, io, json, os, pathlib, sys
+import argparse, base64, datetime as dt, io, json, os, pathlib, re, sys
 import requests
 from PIL import Image
 
@@ -88,9 +88,16 @@ def copy_edit(text, label, cap, png, kind, text_bsky=None, date=None):
 
 
 # ---------- X ----------
+_X_ACCESS = None   # one refresh per run: X refresh tokens are single use, so a thread must reuse the access token
+
+
 def x_token():
     """Trade the stored refresh token for an access token. X rotates refresh tokens on every use,
-    so the new one is written to NEW_REFRESH_FILE for the workflow to save as the repo secret."""
+    so the new one is written to NEW_REFRESH_FILE for the workflow to save as the repo secret.
+    The access token is kept for the rest of the run (a thread posts several times on one sign-in)."""
+    global _X_ACCESS
+    if _X_ACCESS:
+        return _X_ACCESS, None
     cid, sec, rt = (os.environ.get(k) for k in ("X_CLIENT_ID", "X_CLIENT_SECRET", "X_REFRESH_TOKEN"))
     missing = [k for k, v in zip(("X_CLIENT_ID", "X_CLIENT_SECRET", "X_REFRESH_TOKEN"), (cid, sec, rt)) if not v]
     if missing:
@@ -105,7 +112,10 @@ def x_token():
     new_rt = tok.get("refresh_token")
     if new_rt and os.environ.get("NEW_REFRESH_FILE"):
         pathlib.Path(os.environ["NEW_REFRESH_FILE"]).write_text(new_rt)
-    return tok["access_token"], None
+    if new_rt:
+        os.environ["X_REFRESH_TOKEN"] = new_rt
+    _X_ACCESS = tok["access_token"]
+    return _X_ACCESS, None
 
 
 def x_upload_chunked(h, data, mime):
@@ -439,6 +449,11 @@ def post_nhl_game(a, live):
         sys.exit(f"failed: {', '.join(failed)}")
 
 
+# Eric, Dec 12: preview captions never say who we think wins and never mention the model. The pick is on the cards only.
+PICK_TALK = re.compile(r"\b(?:model\w*|simulat\w*|sims?|10,?000|probabilit\w*|xG|expected goals|picks?|picked|favou?rites?|"
+                       r"favored|predict\w*|projected|projection|odds|underdogs?|chance|likely final|will win|should win)\b", re.I)
+
+
 def post_nhl_preview(a, live):
     """NHL game preview thread (nhl/game/preview_thread.py): out/preview/<date>_<A>_at_<H>/thread.json, built in the same job.
     Every post passes the Copy Editor and mechanical gates BEFORE the first one goes out, so a thread never stops halfway
@@ -460,8 +475,18 @@ def post_nhl_preview(a, live):
         png = ROOT / p["png"]
         if not png.exists():
             sys.exit(f"missing card {p['png']}: nothing posted")
-        cap = {"alt": p["alt"], "facts": th.get("facts"), "headline": None}
+        facts = {k: v for k, v in (th.get("facts") or {}).items() if k not in ("pick", "final", "model")}   # no pick to lean on
+        cap = {"alt": p["alt"], "facts": facts or None, "headline": None}
+        if th.get("copy_approved"):
+            cap["copy_approved"] = th["copy_approved"]
         tx, tb, rep = copy_edit(no_mentions(p["text"]), f"{th['game']} post {i}", cap, png, "nhl-preview", no_mentions(p["text_bsky"]))
+        if PICK_TALK.search(tx) or PICK_TALK.search(tb or ""):   # the editor put a pick or the model back in: keep the checked original
+            log(f"[copy-editor] {th['game']} post {i}: rewrite names a pick or the model; posting the checked original")
+            tx = guard_copy(no_mentions(p["text"]), f"{th['game']} post {i}")
+            tb = guard_copy(no_mentions(p["text_bsky"]), f"{th['game']} post {i} (bluesky)")
+            rep["verdict"] = "KEPT ORIGINAL"
+            if PICK_TALK.search(tx) or PICK_TALK.search(tb or ""):
+                sys.exit(f"{th['game']} post {i}: caption names a pick or the model. Nothing posted.")
         if len(tx) + tx.count("⬇") > 280:
             sys.exit(f"post {i} is {len(tx)} characters; X allows 280. Nothing posted.")
         extra = []

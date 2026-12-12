@@ -209,7 +209,8 @@ def build(day, gid):
     (folder / "facts.json").write_text(json.dumps(F, indent=1, default=str))
     print("facts", folder.name, f"{F['home']} {round(100 * F['sim']['model_home_win'])}%, final {F['sim']['most_common']}")
     hand = HERE / f"previews/{day}_{g.away}_at_{g.home}.thread.copy.json"   # copy Eric approved word for word wins
-    if hand.exists() and not (folder / "copy.json").exists():
+    approved = hand.exists()
+    if approved and not (folder / "copy.json").exists():
         (folder / "copy.json").write_text(hand.read_text())
     subprocess.run([sys.executable, str(HERE / "write_thread.py"), str(folder)], check=False)
     if not (folder / "copy.json").exists():
@@ -230,6 +231,7 @@ def build(day, gid):
         cp.setdefault("needs_review", []).append(f"{len(posts)} cards rendered for {n} posts")
     thread = dict(game_id=int(gid), date=str(day), game=key, start_utc=str(g.start), posts=posts,
                   built_utc=dt.datetime.now(dt.timezone.utc).isoformat(),
+                  **({"copy_approved": f"Eric, {day}"} if approved else {}),
                   status="auto" if not cp.get("needs_review") else "needs_review", needs_review=cp.get("needs_review", []),
                   facts=dict(pick=f"{F['home'] if F['sim']['model_home_win'] >= .5 else F['away']} "
                                   f"{round(100 * max(F['sim']['model_home_win'], 1 - F['sim']['model_home_win']))}%",

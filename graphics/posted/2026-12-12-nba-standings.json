@@ -1,0 +1,14 @@
+{
+  "x": "https://x.com/i/status/2131783453968388438",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4ic5yhs4w2e",
+  "updated_at": "2026-12-12T16:09:19.406250+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "\"One win behind\" is misleading. Houston is 19-5 and San Antonio is 20-5, so the graphic shows Houston 0.5 games back, not a full game. Wins alone don't capture the gap because Houston has played one fewer game."
+    ],
+    "before": "NBA standings through Dec 11\n\nThe Rockets have won seven straight and sit one win behind the Spurs in the West. The 76ers lead the East.\n\n#FinePrintSports #NBA #MadeForThis #PorVida #AllFire",
+    "after": "NBA standings through Dec 11\n\nThe Rockets have won seven straight and sit half a game behind the Spurs in the West. The 76ers lead the East at 18-7.\n\n#FinePrintSports #NBA #MadeForThis #PorVida #AllFire",
+    "model": "claude-sonnet-5-5"
+  }
+}

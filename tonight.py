@@ -10,6 +10,8 @@ Density adapts to slate size: roomy (<=6 games), standard (7-9), compact (10+).
 import html, subprocess, pathlib, sys
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 import build
+from brand import team_logo
+def LG(t, h): return team_logo("nhl", t, h) + (" " if team_logo("nhl", t, h) else "")
 sys.path.insert(0, str(pathlib.Path(__file__).parent / "nhl" / "game"))
 import pregame
 from pandas import Timestamp as pd_ts
@@ -227,9 +229,9 @@ def card(g):
     ifs = i if isinstance(i, list) else [i]
     li = "".join(f"<li>{x}</li>" for x in ifs + [x for x in (w, n) if x])
     return f"""<div class="card{' gotn' if g_on else ''}"><div class="info">{hd}
-      <div class="tm"><span class="tn" style="color:{build.team_ink(a)}">{nm(a)}</span><span class="ts"><span style="color:{build.team_ink(a)}">{sub(a)}</span></span></div>
+      <div class="tm"><span class="tn" style="color:{build.team_ink(a)}">{LG(a,34)}{nm(a)}</span><span class="ts"><span style="color:{build.team_ink(a)}">{sub(a)}</span></span></div>
       <div class="at">at</div>
-      <div class="tm"><span class="tn" style="color:{build.team_ink(h)}">{nm(h)}</span><span class="ts"><span style="color:{build.team_ink(h)}">{sub(h)}</span></span></div>
+      <div class="tm"><span class="tn" style="color:{build.team_ink(h)}">{LG(h,34)}{nm(h)}</span><span class="ts"><span style="color:{build.team_ink(h)}">{sub(h)}</span></span></div>
       <ul class="bl">{li}</ul></div>
       <div class="stat-side">{modeled(a, h, hp)}{dots(a, h)}</div></div>"""
 
@@ -252,7 +254,7 @@ def trow(g):
         return out
     g_on = f"{a}@{h}" in GOTN
     return f"""<div class="trow"><div class="tt"><b>{tm}</b><em>ET</em><span class="tv">{tv}</span></div>
-      <div class="tms"><span class="tl"><b style="color:{ca}">{nm(a)}</b><i><span style="color:{build.team_ink(a)}">{sub(a)}</span></i></span><span class="tl"><b style="color:{ch}">{nm(h)}</b><i><span style="color:{build.team_ink(h)}">{sub(h)}</span></i></span></div>
+      <div class="tms"><span class="tl"><b style="color:{ca}">{LG(a,28)}{nm(a)}</b><i><span style="color:{build.team_ink(a)}">{sub(a)}</span></i></span><span class="tl"><b style="color:{ch}">{LG(h,28)}{nm(h)}</b><i><span style="color:{build.team_ink(h)}">{sub(h)}</span></i></span></div>
       <div class="twin"><span class="k">MODELED WINNER</span>{win_cell}</div>
       <div class="tcs"><div class="tl2">{cells(a, ca)}</div><div class="tl2">{cells(h, ch)}</div></div></div>"""
 
@@ -268,9 +270,9 @@ def hero():
     return f"""<section class="hero">
       <div class="crow"><span class="tag big">GAME OF THE NIGHT</span><span class="tag">{divs(a, h)}</span>
         <span class="time">{tm} <em>ET</em><span class="tv">{tv}</span></span></div>
-      <div class="hm"><div><div class="tn" style="color:{build.team_ink(a)}">{nm(a)}</div><div class="ts"><span style="color:{build.team_ink(a)}">{sub(a)}</span> {DIV[teams[a]['division']].title()}</div></div>
+      <div class="hm"><div><div class="tn" style="color:{build.team_ink(a)}">{LG(a,48)}{nm(a)}</div><div class="ts"><span style="color:{build.team_ink(a)}">{sub(a)}</span> {DIV[teams[a]['division']].title()}</div></div>
         <div class="at">at</div>
-        <div class="r"><div class="tn" style="color:{build.team_ink(h)}">{nm(h)}</div><div class="ts"><span style="color:{build.team_ink(h)}">{sub(h)}</span> {DIV[teams[h]['division']].title()}</div></div></div>
+        <div class="r"><div class="tn" style="color:{build.team_ink(h)}">{LG(h,48)}{nm(h)}</div><div class="ts"><span style="color:{build.team_ink(h)}">{sub(h)}</span> {DIV[teams[h]['division']].title()}</div></div></div>
       {bar(a, h, hp)}{bullets(i, w, n, s)}</section>"""
 
 

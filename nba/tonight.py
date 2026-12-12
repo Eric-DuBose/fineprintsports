@@ -18,7 +18,7 @@ ROOT = pathlib.Path(__file__).resolve().parent
 REPO = ROOT.parent
 sys.path.insert(0, str(REPO))
 sys.path.insert(0, str(ROOT))
-from brand import masthead_html  # noqa: E402
+from brand import masthead_html, team_logo  # noqa: E402
 from teams import team_ink, team_inks  # noqa: E402
 from teams import ESPN_ABBR  # noqa: E402
 
@@ -344,9 +344,9 @@ def card(g, A, H, sc, date, tabs, dens, rk, n_games=0):
     return f"""<div class="card{' gotn' if g.get('gotn') else ''}">
       <div class="lc">
         <div class="crow">{tag}<span class="time">{g['time_et']} <em>ET</em><span class="tv">{html.escape(g['tv'])}</span></span></div>{whyl}
-        <div class="match"><div><span class="tn" style="color:{ca}">{html.escape(A['name'])}</span> <span class="ts">{sub(A)}</span></div>
+        <div class="match"><div><span class="tn" style="color:{ca}">{team_logo("nba", A["team"], 30)} {html.escape(A['name'])}</span> <span class="ts">{sub(A)}</span></div>
           <div class="at">{"vs" if g.get("cup") else "at"}</div>
-          <div><span class="tn" style="color:{ch}">{html.escape(H['name'])}</span> <span class="ts">{sub(H)}</span></div></div>
+          <div><span class="tn" style="color:{ch}">{team_logo("nba", H["team"], 30)} {html.escape(H['name'])}</span> <span class="ts">{sub(H)}</span></div></div>
         <div class="pred" style="color:{ch if fav is H else ca}">Modeled winner: <b>{html.escape(fav['name'])}</b> {pf * 100:.0f}% · projected {sf}-{sd}</div>
         <ul class="bl">{bl}</ul></div>
       <div class="rc"><div class="sh"><span></span><div class="tb"><b class="tnm" style="color:{ca}">{html.escape(A['name'])}</b><span>YTD</span><span>RANK</span><span>LAST 10</span></div><div class="tb"><b class="tnm" style="color:{ch}">{html.escape(H['name'])}</b><span>YTD</span><span>RANK</span><span>LAST 10</span></div></div>{panel}</div></div>"""

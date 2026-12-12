@@ -92,3 +92,16 @@ def masthead_html(sport="lens", ink=INK, paper=PAPER, size=50, word=30, right=No
     mid = (f'<div style="flex:1;text-align:center;font:700 17px Inter,sans-serif;letter-spacing:.04em;color:{ink}">{center}</div>') if center else ""
     return (f'<div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:8px;margin-bottom:10px;border-bottom:2px solid {ink}">'
             f'{brand_html(size, sport, ink=ink, paper=paper, tagline=True, word=word)}{mid}{handles_html(ink)}</div>')
+
+
+# ---- team logos (Eric OK'd Dec 12 2026; trademark risk accepted). FP_LOGOS=0 renders without them.
+import os as _os, pathlib as _pl
+_LOGO_ROOT = _pl.Path(__file__).resolve().parent / "assets/logos"
+def team_logo(sport, abbr, h=26, cls="lg"):
+    """<img> for a team logo, or "" when logos are off or the file is missing. sport: nfl, nhl, nba."""
+    if _os.environ.get("FP_LOGOS", "1") == "0": return ""
+    for ext in ("svg", "png"):
+        f = _LOGO_ROOT / sport / f"{abbr}.{ext}"
+        if f.exists():
+            return f'<img class="{cls}" src="{f.as_uri()}" alt="" style="height:{h}px;width:{h}px;object-fit:contain;vertical-align:middle;flex:none">'
+    return ""

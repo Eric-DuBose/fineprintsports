@@ -16,7 +16,7 @@ ROOT = pathlib.Path(__file__).resolve().parent
 REPO = ROOT.parent
 sys.path.insert(0, str(REPO))
 sys.path.insert(0, str(ROOT))
-from brand import masthead_html  # noqa: E402
+from brand import masthead_html, team_logo  # noqa: E402
 from teams import team_ink  # noqa: E402
 from model import add_model_fields, SEASON_GAMES  # noqa: E402
 import season_sim  # noqa: E402
@@ -67,7 +67,7 @@ def row_html(t):
     return f"""
         <tr class="{t['zone']}{line}">
           <td class="rk">{t['seed']}</td>
-          <td class="tm"><span class="city" style="color:{team_ink(t['team'])}">{html.escape(t['name'])}</span></td>
+          <td class="tm">{team_logo("nba", t["team"], 24)}<span class="city" style="margin-left:5px;color:{team_ink(t['team'])}">{html.escape(t['name'])}</span></td>
           <td class="rec">{t['w']}-{t['l']}</td>
           <td class="pct">{fmt_pct(t['pct'])}</td>
           <td class="num">{t['gb']}</td>
@@ -223,10 +223,10 @@ h1{font-size:60px;margin-top:0;font-weight:800;letter-spacing:-.02em}
 .eyebrow{font-weight:800;font-size:11.5px;letter-spacing:.1em;color:#3B342C;margin-top:4px;text-transform:uppercase}
 .eyebrow i{font-style:normal;color:#6E655A}
 table{flex:1}
-th{font-size:10px;color:#3B342C;padding:8px 5px;letter-spacing:.04em}
+th{font-size:10px;color:#3B342C;padding:8px 3px;letter-spacing:.04em}
 th:first-child{padding-left:6px}
 th.fp{color:var(--gold)}
-td{height:auto;font-size:14px;padding:0 5px;color:#1A1612}
+td{height:auto;font-size:14px;padding:0 3px;color:#1A1612}
 td.rk{color:#3B342C;font-weight:700;width:22px;padding-left:6px;padding-right:2px}
 td.tm{padding-left:2px}
 td.tm .city{font-size:14.5px;font-weight:700;letter-spacing:-.01em}

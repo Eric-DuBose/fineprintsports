@@ -1,0 +1,1878 @@
+{
+ "NJD@BOS": {
+  "NJD": {
+   "away REG": {
+    "now": {
+     "div_rank": 2,
+     "playoff": "DIV",
+     "div_rank_321": 2,
+     "playoff_321": "DIV"
+    },
+    "div_ranks": [
+     2
+    ],
+    "playoff": [
+     "DIV"
+    ],
+    "flip_share": 0.0,
+    "pivotal": []
+   },
+   "away OT": {
+    "now": {
+     "div_rank": 2,
+     "playoff": "DIV",
+     "div_rank_321": 2,
+     "playoff_321": "DIV"
+    },
+    "div_ranks": [
+     2
+    ],
+    "playoff": [
+     "DIV"
+    ],
+    "flip_share": 0.0,
+    "pivotal": []
+   },
+   "home OT": {
+    "now": {
+     "div_rank": 2,
+     "playoff": "DIV",
+     "div_rank_321": 2,
+     "playoff_321": "DIV"
+    },
+    "div_ranks": [
+     2
+    ],
+    "playoff": [
+     "DIV"
+    ],
+    "flip_share": 0.0,
+    "pivotal": []
+   },
+   "home REG": {
+    "now": {
+     "div_rank": 2,
+     "playoff": "DIV",
+     "div_rank_321": 2,
+     "playoff_321": "DIV"
+    },
+    "div_ranks": [
+     2
+    ],
+    "playoff": [
+     "DIV"
+    ],
+    "flip_share": 0.0,
+    "pivotal": []
+   }
+  },
+  "BOS": {
+   "away REG": {
+    "now": {
+     "div_rank": 4,
+     "playoff": "WC1",
+     "div_rank_321": 4,
+     "playoff_321": "WC1"
+    },
+    "div_ranks": [
+     4,
+     5
+    ],
+    "playoff": [
+     "WC1",
+     "WC2"
+    ],
+    "flip_share": 0.0,
+    "pivotal": [
+     "MTL@CBJ"
+    ]
+   },
+   "away OT": {
+    "now": {
+     "div_rank": 4,
+     "playoff": "WC1",
+     "div_rank_321": 4,
+     "playoff_321": "WC1"
+    },
+    "div_ranks": [
+     3,
+     4
+    ],
+    "playoff": [
+     "DIV",
+     "WC1"
+    ],
+    "flip_share": 0.0,
+    "pivotal": [
+     "PIT@TBL"
+    ]
+   },
+   "home OT": {
+    "now": {
+     "div_rank": 4,
+     "playoff": "WC1",
+     "div_rank_321": 4,
+     "playoff_321": "WC1"
+    },
+    "div_ranks": [
+     3,
+     4
+    ],
+    "playoff": [
+     "DIV",
+     "WC1"
+    ],
+    "flip_share": 0.0,
+    "pivotal": [
+     "PIT@TBL"
+    ]
+   },
+   "home REG": {
+    "now": {
+     "div_rank": 4,
+     "playoff": "WC1",
+     "div_rank_321": 4,
+     "playoff_321": "WC1"
+    },
+    "div_ranks": [
+     3,
+     4
+    ],
+    "playoff": [
+     "DIV",
+     "WC1"
+    ],
+    "flip_share": 0.0,
+    "pivotal": [
+     "PIT@TBL"
+    ]
+   }
+  }
+ },
+ "MTL@CBJ": {
+  "MTL": {
+   "away REG": {
+    "now": {
+     "div_rank": 5,
+     "playoff": "WC2",
+     "div_rank_321": 5,
+     "playoff_321": "OUT"
+    },
+    "div_ranks": [
+     3,
+     4,
+     5
+    ],
+    "playoff": [
+     "DIV",
+     "WC1",
+     "WC2"
+    ],
+    "flip_share": 0.25,
+    "pivotal": [
+     "NJD@BOS",
+     "PIT@TBL"
+    ]
+   },
+   "away OT": {
+    "now": {
+     "div_rank": 5,
+     "playoff": "WC2",
+     "div_rank_321": 5,
+     "playoff_321": "OUT"
+    },
+    "div_ranks": [
+     3,
+     4,
+     5
+    ],
+    "playoff": [
+     "DIV",
+     "WC1",
+     "WC2"
+    ],
+    "flip_share": 0.5,
+    "pivotal": [
+     "NJD@BOS",
+     "PIT@TBL"
+    ]
+   },
+   "home OT": {
+    "now": {
+     "div_rank": 5,
+     "playoff": "WC2",
+     "div_rank_321": 5,
+     "playoff_321": "OUT"
+    },
+    "div_ranks": [
+     5
+    ],
+    "playoff": [
+     "WC2"
+    ],
+    "flip_share": 0.75,
+    "pivotal": []
+   },
+   "home REG": {
+    "now": {
+     "div_rank": 5,
+     "playoff": "WC2",
+     "div_rank_321": 5,
+     "playoff_321": "OUT"
+    },
+    "div_ranks": [
+     5
+    ],
+    "playoff": [
+     "WC2"
+    ],
+    "flip_share": 1.0,
+    "pivotal": []
+   }
+  },
+  "CBJ": {
+   "away REG": {
+    "now": {
+     "div_rank": 6,
+     "playoff": "OUT",
+     "div_rank_321": 7,
+     "playoff_321": "OUT"
+    },
+    "div_ranks": [
+     6
+    ],
+    "playoff": [
+     "OUT"
+    ],
+    "flip_share": 0.0,
+    "pivotal": []
+   },
+   "away OT": {
+    "now": {
+     "div_rank": 6,
+     "playoff": "OUT",
+     "div_rank_321": 7,
+     "playoff_321": "OUT"
+    },
+    "div_ranks": [
+     6
+    ],
+    "playoff": [
+     "OUT"
+    ],
+    "flip_share": 0.0,
+    "pivotal": []
+   },
+   "home OT": {
+    "now": {
+     "div_rank": 6,
+     "playoff": "OUT",
+     "div_rank_321": 7,
+     "playoff_321": "OUT"
+    },
+    "div_ranks": [
+     6
+    ],
+    "playoff": [
+     "OUT"
+    ],
+    "flip_share": 0.0,
+    "pivotal": []
+   },
+   "home REG": {
+    "now": {
+     "div_rank": 6,
+     "playoff": "OUT",
+     "div_rank_321": 7,
+     "playoff_321": "OUT"
+    },
+    "div_ranks": [
+     6
+    ],
+    "playoff": [
+     "OUT"
+    ],
+    "flip_share": 0.0,
+    "pivotal": []
+   }
+  }
+ },
+ "PIT@TBL": {
+  "PIT": {
+   "away REG": {
+    "now": {
+     "div_rank": 8,
+     "playoff": "OUT",
+     "div_rank_321": 8,
+     "playoff_321": "OUT"
+    },
+    "div_ranks": [
+     7
+    ],
+    "playoff": [
+     "OUT"
+    ],
+    "flip_share": 0.0,
+    "pivotal": []
+   },
+   "away OT": {
+    "now": {
+     "div_rank": 8,
+     "playoff": "OUT",
+     "div_rank_321": 8,
+     "playoff_321": "OUT"
+    },
+    "div_ranks": [
+     7
+    ],
+    "playoff": [
+     "OUT"
+    ],
+    "flip_share": 0.0,
+    "pivotal": []
+   },
+   "home OT": {
+    "now": {
+     "div_rank": 8,
+     "playoff": "OUT",
+     "div_rank_321": 8,
+     "playoff_321": "OUT"
+    },
+    "div_ranks": [
+     8
+    ],
+    "playoff": [
+     "OUT"
+    ],
+    "flip_share": 0.0,
+    "pivotal": []
+   },
+   "home REG": {
+    "now": {
+     "div_rank": 8,
+     "playoff": "OUT",
+     "div_rank_321": 8,
+     "playoff_321": "OUT"
+    },
+    "div_ranks": [
+     8
+    ],
+    "playoff": [
+     "OUT"
+    ],
+    "flip_share": 0.0,
+    "pivotal": []
+   }
+  },
+  "TBL": {
+   "away REG": {
+    "now": {
+     "div_rank": 3,
+     "playoff": "DIV",
+     "div_rank_321": 3,
+     "playoff_321": "DIV"
+    },
+    "div_ranks": [
+     3,
+     4,
+     5
+    ],
+    "playoff": [
+     "DIV",
+     "WC1",
+     "WC2"
+    ],
+    "flip_share": 0.0,
+    "pivotal": [
+     "NJD@BOS",
+     "MTL@CBJ"
+    ]
+   },
+   "away OT": {
+    "now": {
+     "div_rank": 3,
+     "playoff": "DIV",
+     "div_rank_321": 3,
+     "playoff_321": "DIV"
+    },
+    "div_ranks": [
+     3,
+     4
+    ],
+    "playoff": [
+     "DIV",
+     "WC1"
+    ],
+    "flip_share": 0.0,
+    "pivotal": [
+     "NJD@BOS"
+    ]
+   },
+   "home OT": {
+    "now": {
+     "div_rank": 3,
+     "playoff": "DIV",
+     "div_rank_321": 3,
+     "playoff_321": "DIV"
+    },
+    "div_ranks": [
+     3,
+     4
+    ],
+    "playoff": [
+     "DIV",
+     "WC1"
+    ],
+    "flip_share": 0.0,
+    "pivotal": [
+     "NJD@BOS"
+    ]
+   },
+   "home REG": {
+    "now": {
+     "div_rank": 3,
+     "playoff": "DIV",
+     "div_rank_321": 3,
+     "playoff_321": "DIV"
+    },
+    "div_ranks": [
+     3
+    ],
+    "playoff": [
+     "DIV"
+    ],
+    "flip_share": 0.0,
+    "pivotal": []
+   }
+  }
+ },
+ "ANA@BUF": {
+  "BUF": {
+   "away REG": {
+    "now": {
+     "div_rank": 6,
+     "playoff": "OUT",
+     "div_rank_321": 6,
+     "playoff_321": "OUT"
+    },
+    "div_ranks": [
+     6
+    ],
+    "playoff": [
+     "OUT"
+    ],
+    "flip_share": 0.0,
+    "pivotal": []
+   },
+   "away OT": {
+    "now": {
+     "div_rank": 6,
+     "playoff": "OUT",
+     "div_rank_321": 6,
+     "playoff_321": "OUT"
+    },
+    "div_ranks": [
+     6
+    ],
+    "playoff": [
+     "OUT"
+    ],
+    "flip_share": 0.0,
+    "pivotal": []
+   },
+   "home OT": {
+    "now": {
+     "div_rank": 6,
+     "playoff": "OUT",
+     "div_rank_321": 6,
+     "playoff_321": "OUT"
+    },
+    "div_ranks": [
+     6
+    ],
+    "playoff": [
+     "OUT"
+    ],
+    "flip_share": 0.0,
+    "pivotal": []
+   },
+   "home REG": {
+    "now": {
+     "div_rank": 6,
+     "playoff": "OUT",
+     "div_rank_321": 6,
+     "playoff_321": "OUT"
+    },
+    "div_ranks": [
+     6
+    ],
+    "playoff": [
+     "OUT"
+    ],
+    "flip_share": 0.0,
+    "pivotal": []
+   }
+  },
+  "ANA": {
+   "away REG": {
+    "now": {
+     "div_rank": 4,
+     "playoff": "OUT",
+     "div_rank_321": 3,
+     "playoff_321": "DIV"
+    },
+    "div_ranks": [
+     3
+    ],
+    "playoff": [
+     "DIV"
+    ],
+    "flip_share": 0.0,
+    "pivotal": []
+   },
+   "away OT": {
+    "now": {
+     "div_rank": 4,
+     "playoff": "OUT",
+     "div_rank_321": 3,
+     "playoff_321": "DIV"
+    },
+    "div_ranks": [
+     3
+    ],
+    "playoff": [
+     "DIV"
+    ],
+    "flip_share": 0.0,
+    "pivotal": []
+   },
+   "home OT": {
+    "now": {
+     "div_rank": 4,
+     "playoff": "OUT",
+     "div_rank_321": 3,
+     "playoff_321": "DIV"
+    },
+    "div_ranks": [
+     3,
+     4
+    ],
+    "playoff": [
+     "DIV",
+     "OUT"
+    ],
+    "flip_share": 0.5,
+    "pivotal": [
+     "NSH@SEA"
+    ]
+   },
+   "home REG": {
+    "now": {
+     "div_rank": 4,
+     "playoff": "OUT",
+     "div_rank_321": 3,
+     "playoff_321": "DIV"
+    },
+    "div_ranks": [
+     4,
+     5
+    ],
+    "playoff": [
+     "OUT"
+    ],
+    "flip_share": 0.75,
+    "pivotal": [
+     "NSH@SEA"
+    ]
+   }
+  }
+ },
+ "EDM@OTT": {
+  "OTT": {
+   "away REG": {
+    "now": {
+     "div_rank": 1,
+     "playoff": "DIV",
+     "div_rank_321": 1,
+     "playoff_321": "DIV"
+    },
+    "div_ranks": [
+     1
+    ],
+    "playoff": [
+     "DIV"
+    ],
+    "flip_share": 0.0,
+    "pivotal": []
+   },
+   "away OT": {
+    "now": {
+     "div_rank": 1,
+     "playoff": "DIV",
+     "div_rank_321": 1,
+     "playoff_321": "DIV"
+    },
+    "div_ranks": [
+     1
+    ],
+    "playoff": [
+     "DIV"
+    ],
+    "flip_share": 0.0,
+    "pivotal": []
+   },
+   "home OT": {
+    "now": {
+     "div_rank": 1,
+     "playoff": "DIV",
+     "div_rank_321": 1,
+     "playoff_321": "DIV"
+    },
+    "div_ranks": [
+     1
+    ],
+    "playoff": [
+     "DIV"
+    ],
+    "flip_share": 0.0,
+    "pivotal": []
+   },
+   "home REG": {
+    "now": {
+     "div_rank": 1,
+     "playoff": "DIV",
+     "div_rank_321": 1,
+     "playoff_321": "DIV"
+    },
+    "div_ranks": [
+     1
+    ],
+    "playoff": [
+     "DIV"
+    ],
+    "flip_share": 0.0,
+    "pivotal": []
+   }
+  },
+  "EDM": {
+   "away REG": {
+    "now": {
+     "div_rank": 1,
+     "playoff": "DIV",
+     "div_rank_321": 1,
+     "playoff_321": "DIV"
+    },
+    "div_ranks": [
+     1
+    ],
+    "playoff": [
+     "DIV"
+    ],
+    "flip_share": 0.0,
+    "pivotal": []
+   },
+   "away OT": {
+    "now": {
+     "div_rank": 1,
+     "playoff": "DIV",
+     "div_rank_321": 1,
+     "playoff_321": "DIV"
+    },
+    "div_ranks": [
+     1
+    ],
+    "playoff": [
+     "DIV"
+    ],
+    "flip_share": 0.0,
+    "pivotal": []
+   },
+   "home OT": {
+    "now": {
+     "div_rank": 1,
+     "playoff": "DIV",
+     "div_rank_321": 1,
+     "playoff_321": "DIV"
+    },
+    "div_ranks": [
+     1
+    ],
+    "playoff": [
+     "DIV"
+    ],
+    "flip_share": 0.0,
+    "pivotal": []
+   },
+   "home REG": {
+    "now": {
+     "div_rank": 1,
+     "playoff": "DIV",
+     "div_rank_321": 1,
+     "playoff_321": "DIV"
+    },
+    "div_ranks": [
+     1
+    ],
+    "playoff": [
+     "DIV"
+    ],
+    "flip_share": 0.0,
+    "pivotal": []
+   }
+  }
+ },
+ "VGK@TOR": {
+  "TOR": {
+   "away REG": {
+    "now": {
+     "div_rank": 7,
+     "playoff": "OUT",
+     "div_rank_321": 7,
+     "playoff_321": "OUT"
+    },
+    "div_ranks": [
+     7
+    ],
+    "playoff": [
+     "OUT"
+    ],
+    "flip_share": 0.0,
+    "pivotal": []
+   },
+   "away OT": {
+    "now": {
+     "div_rank": 7,
+     "playoff": "OUT",
+     "div_rank_321": 7,
+     "playoff_321": "OUT"
+    },
+    "div_ranks": [
+     7
+    ],
+    "playoff": [
+     "OUT"
+    ],
+    "flip_share": 0.0,
+    "pivotal": []
+   },
+   "home OT": {
+    "now": {
+     "div_rank": 7,
+     "playoff": "OUT",
+     "div_rank_321": 7,
+     "playoff_321": "OUT"
+    },
+    "div_ranks": [
+     7
+    ],
+    "playoff": [
+     "OUT"
+    ],
+    "flip_share": 0.0,
+    "pivotal": []
+   },
+   "home REG": {
+    "now": {
+     "div_rank": 7,
+     "playoff": "OUT",
+     "div_rank_321": 7,
+     "playoff_321": "OUT"
+    },
+    "div_ranks": [
+     7
+    ],
+    "playoff": [
+     "OUT"
+    ],
+    "flip_share": 0.0,
+    "pivotal": []
+   }
+  },
+  "VGK": {
+   "away REG": {
+    "now": {
+     "div_rank": 2,
+     "playoff": "DIV",
+     "div_rank_321": 2,
+     "playoff_321": "DIV"
+    },
+    "div_ranks": [
+     2
+    ],
+    "playoff": [
+     "DIV"
+    ],
+    "flip_share": 0.0,
+    "pivotal": []
+   },
+   "away OT": {
+    "now": {
+     "div_rank": 2,
+     "playoff": "DIV",
+     "div_rank_321": 2,
+     "playoff_321": "DIV"
+    },
+    "div_ranks": [
+     2
+    ],
+    "playoff": [
+     "DIV"
+    ],
+    "flip_share": 0.0,
+    "pivotal": []
+   },
+   "home OT": {
+    "now": {
+     "div_rank": 2,
+     "playoff": "DIV",
+     "div_rank_321": 2,
+     "playoff_321": "DIV"
+    },
+    "div_ranks": [
+     2
+    ],
+    "playoff": [
+     "DIV"
+    ],
+    "flip_share": 0.0,
+    "pivotal": []
+   },
+   "home REG": {
+    "now": {
+     "div_rank": 2,
+     "playoff": "DIV",
+     "div_rank_321": 2,
+     "playoff_321": "DIV"
+    },
+    "div_ranks": [
+     2
+    ],
+    "playoff": [
+     "DIV"
+    ],
+    "flip_share": 0.0,
+    "pivotal": []
+   }
+  }
+ },
+ "FLA@DET": {
+  "FLA": {
+   "away REG": {
+    "now": {
+     "div_rank": 2,
+     "playoff": "DIV",
+     "div_rank_321": 2,
+     "playoff_321": "DIV"
+    },
+    "div_ranks": [
+     2
+    ],
+    "playoff": [
+     "DIV"
+    ],
+    "flip_share": 0.0,
+    "pivotal": []
+   },
+   "away OT": {
+    "now": {
+     "div_rank": 2,
+     "playoff": "DIV",
+     "div_rank_321": 2,
+     "playoff_321": "DIV"
+    },
+    "div_ranks": [
+     2
+    ],
+    "playoff": [
+     "DIV"
+    ],
+    "flip_share": 0.0,
+    "pivotal": []
+   },
+   "home OT": {
+    "now": {
+     "div_rank": 2,
+     "playoff": "DIV",
+     "div_rank_321": 2,
+     "playoff_321": "DIV"
+    },
+    "div_ranks": [
+     2
+    ],
+    "playoff": [
+     "DIV"
+    ],
+    "flip_share": 0.0,
+    "pivotal": []
+   },
+   "home REG": {
+    "now": {
+     "div_rank": 2,
+     "playoff": "DIV",
+     "div_rank_321": 2,
+     "playoff_321": "DIV"
+    },
+    "div_ranks": [
+     2
+    ],
+    "playoff": [
+     "DIV"
+    ],
+    "flip_share": 0.0,
+    "pivotal": []
+   }
+  },
+  "DET": {
+   "away REG": {
+    "now": {
+     "div_rank": 8,
+     "playoff": "OUT",
+     "div_rank_321": 8,
+     "playoff_321": "OUT"
+    },
+    "div_ranks": [
+     8
+    ],
+    "playoff": [
+     "OUT"
+    ],
+    "flip_share": 0.0,
+    "pivotal": []
+   },
+   "away OT": {
+    "now": {
+     "div_rank": 8,
+     "playoff": "OUT",
+     "div_rank_321": 8,
+     "playoff_321": "OUT"
+    },
+    "div_ranks": [
+     8
+    ],
+    "playoff": [
+     "OUT"
+    ],
+    "flip_share": 0.0,
+    "pivotal": []
+   },
+   "home OT": {
+    "now": {
+     "div_rank": 8,
+     "playoff": "OUT",
+     "div_rank_321": 8,
+     "playoff_321": "OUT"
+    },
+    "div_ranks": [
+     8
+    ],
+    "playoff": [
+     "OUT"
+    ],
+    "flip_share": 0.0,
+    "pivotal": []
+   },
+   "home REG": {
+    "now": {
+     "div_rank": 8,
+     "playoff": "OUT",
+     "div_rank_321": 8,
+     "playoff_321": "OUT"
+    },
+    "div_ranks": [
+     8
+    ],
+    "playoff": [
+     "OUT"
+    ],
+    "flip_share": 0.0,
+    "pivotal": []
+   }
+  }
+ },
+ "WSH@COL": {
+  "WSH": {
+   "away REG": {
+    "now": {
+     "div_rank": 5,
+     "playoff": "OUT",
+     "div_rank_321": 4,
+     "playoff_321": "WC2"
+    },
+    "div_ranks": [
+     4
+    ],
+    "playoff": [
+     "OUT"
+    ],
+    "flip_share": 1.0,
+    "pivotal": []
+   },
+   "away OT": {
+    "now": {
+     "div_rank": 5,
+     "playoff": "OUT",
+     "div_rank_321": 4,
+     "playoff_321": "WC2"
+    },
+    "div_ranks": [
+     4
+    ],
+    "playoff": [
+     "OUT"
+    ],
+    "flip_share": 0.75,
+    "pivotal": []
+   },
+   "home OT": {
+    "now": {
+     "div_rank": 5,
+     "playoff": "OUT",
+     "div_rank_321": 4,
+     "playoff_321": "WC2"
+    },
+    "div_ranks": [
+     5
+    ],
+    "playoff": [
+     "OUT"
+    ],
+    "flip_share": 0.5,
+    "pivotal": []
+   },
+   "home REG": {
+    "now": {
+     "div_rank": 5,
+     "playoff": "OUT",
+     "div_rank_321": 4,
+     "playoff_321": "WC2"
+    },
+    "div_ranks": [
+     5
+    ],
+    "playoff": [
+     "OUT"
+    ],
+    "flip_share": 0.25,
+    "pivotal": []
+   }
+  },
+  "COL": {
+   "away REG": {
+    "now": {
+     "div_rank": 2,
+     "playoff": "DIV",
+     "div_rank_321": 2,
+     "playoff_321": "DIV"
+    },
+    "div_ranks": [
+     2
+    ],
+    "playoff": [
+     "DIV"
+    ],
+    "flip_share": 0.0,
+    "pivotal": []
+   },
+   "away OT": {
+    "now": {
+     "div_rank": 2,
+     "playoff": "DIV",
+     "div_rank_321": 2,
+     "playoff_321": "DIV"
+    },
+    "div_ranks": [
+     2
+    ],
+    "playoff": [
+     "DIV"
+    ],
+    "flip_share": 0.0,
+    "pivotal": []
+   },
+   "home OT": {
+    "now": {
+     "div_rank": 2,
+     "playoff": "DIV",
+     "div_rank_321": 2,
+     "playoff_321": "DIV"
+    },
+    "div_ranks": [
+     2
+    ],
+    "playoff": [
+     "DIV"
+    ],
+    "flip_share": 0.0,
+    "pivotal": []
+   },
+   "home REG": {
+    "now": {
+     "div_rank": 2,
+     "playoff": "DIV",
+     "div_rank_321": 2,
+     "playoff_321": "DIV"
+    },
+    "div_ranks": [
+     2
+    ],
+    "playoff": [
+     "DIV"
+    ],
+    "flip_share": 0.0,
+    "pivotal": []
+   }
+  }
+ },
+ "WPG@MIN": {
+  "WPG": {
+   "away REG": {
+    "now": {
+     "div_rank": 7,
+     "playoff": "OUT",
+     "div_rank_321": 6,
+     "playoff_321": "OUT"
+    },
+    "div_ranks": [
+     5,
+     6,
+     7
+    ],
+    "playoff": [
+     "OUT",
+     "WC2"
+    ],
+    "flip_share": 0.375,
+    "pivotal": [
+     "UTA@CHI",
+     "STL@DAL"
+    ]
+   },
+   "away OT": {
+    "now": {
+     "div_rank": 7,
+     "playoff": "OUT",
+     "div_rank_321": 6,
+     "playoff_321": "OUT"
+    },
+    "div_ranks": [
+     5,
+     6,
+     7
+    ],
+    "playoff": [
+     "OUT",
+     "WC2"
+    ],
+    "flip_share": 0.188,
+    "pivotal": [
+     "UTA@CHI",
+     "STL@DAL"
+    ]
+   },
+   "home OT": {
+    "now": {
+     "div_rank": 7,
+     "playoff": "OUT",
+     "div_rank_321": 6,
+     "playoff_321": "OUT"
+    },
+    "div_ranks": [
+     5,
+     6,
+     7
+    ],
+    "playoff": [
+     "OUT",
+     "WC2"
+    ],
+    "flip_share": 0.062,
+    "pivotal": [
+     "UTA@CHI",
+     "STL@DAL"
+    ]
+   },
+   "home REG": {
+    "now": {
+     "div_rank": 7,
+     "playoff": "OUT",
+     "div_rank_321": 6,
+     "playoff_321": "OUT"
+    },
+    "div_ranks": [
+     7
+    ],
+    "playoff": [
+     "OUT"
+    ],
+    "flip_share": 0.0,
+    "pivotal": []
+   }
+  },
+  "MIN": {
+   "away REG": {
+    "now": {
+     "div_rank": 1,
+     "playoff": "DIV",
+     "div_rank_321": 1,
+     "playoff_321": "DIV"
+    },
+    "div_ranks": [
+     1
+    ],
+    "playoff": [
+     "DIV"
+    ],
+    "flip_share": 0.0,
+    "pivotal": []
+   },
+   "away OT": {
+    "now": {
+     "div_rank": 1,
+     "playoff": "DIV",
+     "div_rank_321": 1,
+     "playoff_321": "DIV"
+    },
+    "div_ranks": [
+     1
+    ],
+    "playoff": [
+     "DIV"
+    ],
+    "flip_share": 0.0,
+    "pivotal": []
+   },
+   "home OT": {
+    "now": {
+     "div_rank": 1,
+     "playoff": "DIV",
+     "div_rank_321": 1,
+     "playoff_321": "DIV"
+    },
+    "div_ranks": [
+     1
+    ],
+    "playoff": [
+     "DIV"
+    ],
+    "flip_share": 0.0,
+    "pivotal": []
+   },
+   "home REG": {
+    "now": {
+     "div_rank": 1,
+     "playoff": "DIV",
+     "div_rank_321": 1,
+     "playoff_321": "DIV"
+    },
+    "div_ranks": [
+     1
+    ],
+    "playoff": [
+     "DIV"
+    ],
+    "flip_share": 0.0,
+    "pivotal": []
+   }
+  }
+ },
+ "UTA@CHI": {
+  "UTA": {
+   "away REG": {
+    "now": {
+     "div_rank": 6,
+     "playoff": "OUT",
+     "div_rank_321": 7,
+     "playoff_321": "OUT"
+    },
+    "div_ranks": [
+     5,
+     6
+    ],
+    "playoff": [
+     "OUT",
+     "WC2"
+    ],
+    "flip_share": 0.312,
+    "pivotal": [
+     "STL@DAL"
+    ]
+   },
+   "away OT": {
+    "now": {
+     "div_rank": 6,
+     "playoff": "OUT",
+     "div_rank_321": 7,
+     "playoff_321": "OUT"
+    },
+    "div_ranks": [
+     5,
+     6
+    ],
+    "playoff": [
+     "OUT",
+     "WC2"
+    ],
+    "flip_share": 0.5,
+    "pivotal": [
+     "STL@DAL"
+    ]
+   },
+   "home OT": {
+    "now": {
+     "div_rank": 6,
+     "playoff": "OUT",
+     "div_rank_321": 7,
+     "playoff_321": "OUT"
+    },
+    "div_ranks": [
+     5,
+     6,
+     7
+    ],
+    "playoff": [
+     "OUT",
+     "WC2"
+    ],
+    "flip_share": 0.125,
+    "pivotal": [
+     "WPG@MIN",
+     "STL@DAL"
+    ]
+   },
+   "home REG": {
+    "now": {
+     "div_rank": 6,
+     "playoff": "OUT",
+     "div_rank_321": 7,
+     "playoff_321": "OUT"
+    },
+    "div_ranks": [
+     6,
+     7
+    ],
+    "playoff": [
+     "OUT"
+    ],
+    "flip_share": 0.0,
+    "pivotal": [
+     "WPG@MIN"
+    ]
+   }
+  },
+  "CHI": {
+   "away REG": {
+    "now": {
+     "div_rank": 8,
+     "playoff": "OUT",
+     "div_rank_321": 8,
+     "playoff_321": "OUT"
+    },
+    "div_ranks": [
+     8
+    ],
+    "playoff": [
+     "OUT"
+    ],
+    "flip_share": 0.0,
+    "pivotal": []
+   },
+   "away OT": {
+    "now": {
+     "div_rank": 8,
+     "playoff": "OUT",
+     "div_rank_321": 8,
+     "playoff_321": "OUT"
+    },
+    "div_ranks": [
+     8
+    ],
+    "playoff": [
+     "OUT"
+    ],
+    "flip_share": 0.0,
+    "pivotal": []
+   },
+   "home OT": {
+    "now": {
+     "div_rank": 8,
+     "playoff": "OUT",
+     "div_rank_321": 8,
+     "playoff_321": "OUT"
+    },
+    "div_ranks": [
+     8
+    ],
+    "playoff": [
+     "OUT"
+    ],
+    "flip_share": 0.0,
+    "pivotal": []
+   },
+   "home REG": {
+    "now": {
+     "div_rank": 8,
+     "playoff": "OUT",
+     "div_rank_321": 8,
+     "playoff_321": "OUT"
+    },
+    "div_ranks": [
+     8
+    ],
+    "playoff": [
+     "OUT"
+    ],
+    "flip_share": 0.0,
+    "pivotal": []
+   }
+  }
+ },
+ "STL@DAL": {
+  "STL": {
+   "away REG": {
+    "now": {
+     "div_rank": 5,
+     "playoff": "WC2",
+     "div_rank_321": 5,
+     "playoff_321": "WC2"
+    },
+    "div_ranks": [
+     4,
+     5
+    ],
+    "playoff": [
+     "WC1",
+     "WC2"
+    ],
+    "flip_share": 0.0,
+    "pivotal": [
+     "NSH@SEA"
+    ]
+   },
+   "away OT": {
+    "now": {
+     "div_rank": 5,
+     "playoff": "WC2",
+     "div_rank_321": 5,
+     "playoff_321": "WC2"
+    },
+    "div_ranks": [
+     4,
+     5
+    ],
+    "playoff": [
+     "WC1",
+     "WC2"
+    ],
+    "flip_share": 0.0,
+    "pivotal": [
+     "NSH@SEA"
+    ]
+   },
+   "home OT": {
+    "now": {
+     "div_rank": 5,
+     "playoff": "WC2",
+     "div_rank_321": 5,
+     "playoff_321": "WC2"
+    },
+    "div_ranks": [
+     5,
+     6,
+     7
+    ],
+    "playoff": [
+     "OUT",
+     "WC2"
+    ],
+    "flip_share": 0.562,
+    "pivotal": [
+     "WPG@MIN",
+     "UTA@CHI"
+    ]
+   },
+   "home REG": {
+    "now": {
+     "div_rank": 5,
+     "playoff": "WC2",
+     "div_rank_321": 5,
+     "playoff_321": "WC2"
+    },
+    "div_ranks": [
+     5,
+     6,
+     7
+    ],
+    "playoff": [
+     "OUT",
+     "WC2"
+    ],
+    "flip_share": 0.312,
+    "pivotal": [
+     "WPG@MIN",
+     "UTA@CHI"
+    ]
+   }
+  },
+  "DAL": {
+   "away REG": {
+    "now": {
+     "div_rank": 3,
+     "playoff": "DIV",
+     "div_rank_321": 3,
+     "playoff_321": "DIV"
+    },
+    "div_ranks": [
+     3,
+     4
+    ],
+    "playoff": [
+     "DIV",
+     "WC1"
+    ],
+    "flip_share": 0.0,
+    "pivotal": [
+     "NSH@SEA"
+    ]
+   },
+   "away OT": {
+    "now": {
+     "div_rank": 3,
+     "playoff": "DIV",
+     "div_rank_321": 3,
+     "playoff_321": "DIV"
+    },
+    "div_ranks": [
+     3
+    ],
+    "playoff": [
+     "DIV"
+    ],
+    "flip_share": 0.0,
+    "pivotal": []
+   },
+   "home OT": {
+    "now": {
+     "div_rank": 3,
+     "playoff": "DIV",
+     "div_rank_321": 3,
+     "playoff_321": "DIV"
+    },
+    "div_ranks": [
+     3
+    ],
+    "playoff": [
+     "DIV"
+    ],
+    "flip_share": 0.0,
+    "pivotal": []
+   },
+   "home REG": {
+    "now": {
+     "div_rank": 3,
+     "playoff": "DIV",
+     "div_rank_321": 3,
+     "playoff_321": "DIV"
+    },
+    "div_ranks": [
+     3
+    ],
+    "playoff": [
+     "DIV"
+    ],
+    "flip_share": 0.0,
+    "pivotal": []
+   }
+  }
+ },
+ "NSH@SEA": {
+  "NSH": {
+   "away REG": {
+    "now": {
+     "div_rank": 4,
+     "playoff": "WC1",
+     "div_rank_321": 4,
+     "playoff_321": "WC1"
+    },
+    "div_ranks": [
+     3,
+     4
+    ],
+    "playoff": [
+     "DIV",
+     "WC1"
+    ],
+    "flip_share": 0.0,
+    "pivotal": [
+     "STL@DAL"
+    ]
+   },
+   "away OT": {
+    "now": {
+     "div_rank": 4,
+     "playoff": "WC1",
+     "div_rank_321": 4,
+     "playoff_321": "WC1"
+    },
+    "div_ranks": [
+     3,
+     4
+    ],
+    "playoff": [
+     "DIV",
+     "WC1"
+    ],
+    "flip_share": 0.0,
+    "pivotal": [
+     "STL@DAL"
+    ]
+   },
+   "home OT": {
+    "now": {
+     "div_rank": 4,
+     "playoff": "WC1",
+     "div_rank_321": 4,
+     "playoff_321": "WC1"
+    },
+    "div_ranks": [
+     4
+    ],
+    "playoff": [
+     "WC1"
+    ],
+    "flip_share": 0.0,
+    "pivotal": []
+   },
+   "home REG": {
+    "now": {
+     "div_rank": 4,
+     "playoff": "WC1",
+     "div_rank_321": 4,
+     "playoff_321": "WC1"
+    },
+    "div_ranks": [
+     4,
+     5
+    ],
+    "playoff": [
+     "WC1",
+     "WC2"
+    ],
+    "flip_share": 0.188,
+    "pivotal": [
+     "STL@DAL"
+    ]
+   }
+  },
+  "SEA": {
+   "away REG": {
+    "now": {
+     "div_rank": 5,
+     "playoff": "OUT",
+     "div_rank_321": 5,
+     "playoff_321": "OUT"
+    },
+    "div_ranks": [
+     5
+    ],
+    "playoff": [
+     "OUT"
+    ],
+    "flip_share": 0.0,
+    "pivotal": []
+   },
+   "away OT": {
+    "now": {
+     "div_rank": 5,
+     "playoff": "OUT",
+     "div_rank_321": 5,
+     "playoff_321": "OUT"
+    },
+    "div_ranks": [
+     4,
+     5
+    ],
+    "playoff": [
+     "OUT"
+    ],
+    "flip_share": 0.0,
+    "pivotal": [
+     "ANA@BUF"
+    ]
+   },
+   "home OT": {
+    "now": {
+     "div_rank": 5,
+     "playoff": "OUT",
+     "div_rank_321": 5,
+     "playoff_321": "OUT"
+    },
+    "div_ranks": [
+     3,
+     4
+    ],
+    "playoff": [
+     "DIV",
+     "OUT"
+    ],
+    "flip_share": 0.5,
+    "pivotal": [
+     "ANA@BUF"
+    ]
+   },
+   "home REG": {
+    "now": {
+     "div_rank": 5,
+     "playoff": "OUT",
+     "div_rank_321": 5,
+     "playoff_321": "OUT"
+    },
+    "div_ranks": [
+     3,
+     4
+    ],
+    "playoff": [
+     "DIV",
+     "OUT"
+    ],
+    "flip_share": 0.25,
+    "pivotal": [
+     "ANA@BUF"
+    ]
+   }
+  }
+ },
+ "VAN@LAK": {
+  "VAN": {
+   "away REG": {
+    "now": {
+     "div_rank": 8,
+     "playoff": "OUT",
+     "div_rank_321": 8,
+     "playoff_321": "OUT"
+    },
+    "div_ranks": [
+     8
+    ],
+    "playoff": [
+     "OUT"
+    ],
+    "flip_share": 0.0,
+    "pivotal": []
+   },
+   "away OT": {
+    "now": {
+     "div_rank": 8,
+     "playoff": "OUT",
+     "div_rank_321": 8,
+     "playoff_321": "OUT"
+    },
+    "div_ranks": [
+     8
+    ],
+    "playoff": [
+     "OUT"
+    ],
+    "flip_share": 0.0,
+    "pivotal": []
+   },
+   "home OT": {
+    "now": {
+     "div_rank": 8,
+     "playoff": "OUT",
+     "div_rank_321": 8,
+     "playoff_321": "OUT"
+    },
+    "div_ranks": [
+     8
+    ],
+    "playoff": [
+     "OUT"
+    ],
+    "flip_share": 0.0,
+    "pivotal": []
+   },
+   "home REG": {
+    "now": {
+     "div_rank": 8,
+     "playoff": "OUT",
+     "div_rank_321": 8,
+     "playoff_321": "OUT"
+    },
+    "div_ranks": [
+     8
+    ],
+    "playoff": [
+     "OUT"
+    ],
+    "flip_share": 0.0,
+    "pivotal": []
+   }
+  },
+  "LAK": {
+   "away REG": {
+    "now": {
+     "div_rank": 7,
+     "playoff": "OUT",
+     "div_rank_321": 7,
+     "playoff_321": "OUT"
+    },
+    "div_ranks": [
+     7
+    ],
+    "playoff": [
+     "OUT"
+    ],
+    "flip_share": 0.0,
+    "pivotal": []
+   },
+   "away OT": {
+    "now": {
+     "div_rank": 7,
+     "playoff": "OUT",
+     "div_rank_321": 7,
+     "playoff_321": "OUT"
+    },
+    "div_ranks": [
+     7
+    ],
+    "playoff": [
+     "OUT"
+    ],
+    "flip_share": 0.0,
+    "pivotal": []
+   },
+   "home OT": {
+    "now": {
+     "div_rank": 7,
+     "playoff": "OUT",
+     "div_rank_321": 7,
+     "playoff_321": "OUT"
+    },
+    "div_ranks": [
+     6
+    ],
+    "playoff": [
+     "OUT"
+    ],
+    "flip_share": 0.0,
+    "pivotal": []
+   },
+   "home REG": {
+    "now": {
+     "div_rank": 7,
+     "playoff": "OUT",
+     "div_rank_321": 7,
+     "playoff_321": "OUT"
+    },
+    "div_ranks": [
+     6
+    ],
+    "playoff": [
+     "OUT"
+    ],
+    "flip_share": 0.0,
+    "pivotal": []
+   }
+  }
+ }
+}

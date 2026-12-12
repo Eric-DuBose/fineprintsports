@@ -1,0 +1,114 @@
+{
+ "text": "Sharks 5, Kings 2\n\nLos Angeles was the pregame favorite at 59%. Kuemper allowed 1.26 more goals than an average goalie would have. Open the graphic for the rest.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #GoKingsGo #TheFutureIsTeal",
+ "text_bsky": "Sharks 5, Kings 2\n\nLos Angeles was the pregame favorite at 59%. Kuemper allowed 1.26 more goals than an average goalie would have. Open the graphic for the rest.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #GoKingsGo #TheFutureIsTeal",
+ "alt": "Graphic for San Jose 5, Los Angeles 2. San Jose won the expected-goals battle 3.66 to 2.11 and took 38 shots on goal to Los Angeles' 30. Unblocked shot attempts were 47-41 for San Jose. Kuemper saved 33 of 37 shots, with goals saved above expected at -1.26, 19th percentile of NHL starts. Los Angeles peaked at a 57% win chance with 8:54 left in the first. Deserve to Win: San Jose 62.2%, Los Angeles 37.8%.",
+ "game_id": "2026020513",
+ "png": "2026020513.png",
+ "facts": {
+  "game_id": 2026020513,
+  "final": "Kings 2, Sharks 5",
+  "winner": "San Jose",
+  "loser": "Los Angeles",
+  "home": "San Jose",
+  "away": "Los Angeles",
+  "game_of_the_night": false,
+  "records_after": {
+   "Los Angeles": "13-14-2, 28 pts",
+   "San Jose": "15-18-3, 33 pts"
+  },
+  "shots_on_goal": {
+   "Los Angeles": 30,
+   "San Jose": 38
+  },
+  "unblocked_shots": {
+   "Los Angeles": 41,
+   "San Jose": 47
+  },
+  "xg_all": {
+   "Los Angeles": 2.11,
+   "San Jose": 3.66
+  },
+  "xg_5v5": {
+   "Los Angeles": 1.87,
+   "San Jose": 2.12
+  },
+  "deserve_to_win_pct": {
+   "Los Angeles": 37.8,
+   "San Jose": 62.2
+  },
+  "pregame_win_chance_pct": {
+   "Los Angeles": 59,
+   "San Jose": 41
+  },
+  "loser_peak_win_chance": {
+   "pct": 57,
+   "when": "8:54 left in the first"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   58,
+   43,
+   65,
+   44,
+   70,
+   95,
+   100
+  ],
+  "offensive_zone_time_pct": {
+   "Los Angeles": 51,
+   "San Jose": 49
+  },
+  "faceoffs_won": {
+   "Los Angeles": 28,
+   "San Jose": 31
+  },
+  "faceoff_impact_win_chance_points_to_away": 5.7,
+  "power_plays_goals": {
+   "Los Angeles": "2 (0)",
+   "San Jose": "2 (0)"
+  },
+  "goalies": {
+   "SJS": [
+    {
+     "name": "A. Nedeljkovic",
+     "saves": 28,
+     "shots": 30,
+     "gsax": 0.11,
+     "pctile_vs_nhl_starts": 50
+    }
+   ],
+   "LAK": [
+    {
+     "name": "D. Kuemper",
+     "saves": 33,
+     "shots": 37,
+     "gsax": -1.26,
+     "pctile_vs_nhl_starts": 19
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Sam Dickinson",
+    "team": "SJS",
+    "game_score": 2.55,
+    "line": "1 goal, 2 assists, 0.03 individual xG, 2 shots"
+   },
+   {
+    "name": "Macklin Celebrini",
+    "team": "SJS",
+    "game_score": 2.45,
+    "line": "3 assists, 0.11 individual xG, 2 shots"
+   },
+   {
+    "name": "Jacob Trouba",
+    "team": "SJS",
+    "game_score": 2.2,
+    "line": "1 goal, 1 assist, 0.20 individual xG, 2 shots"
+   }
+  ]
+ },
+ "headline": "Sharks 5, Kings 2",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude"
+}

@@ -1,0 +1,25 @@
+{
+ "fine_print": "San Jose beat Los Angeles 5-2 and won the expected-goals battle 3.66 to 2.11. Kuemper saved 33 of 37 shots and still allowed 1.26 more goals than an average goalie would have.",
+ "vt": "Replaying every shot at league-average goaltending, San Jose wins 62.2% of the time. San Jose scored five goals on 3.66 expected goals, and Los Angeles scored two on 2.11.",
+ "post": "Los Angeles was the pregame favorite at 59%. Kuemper allowed 1.26 more goals than an average goalie would have. Open the graphic for the rest.",
+ "alt": "Graphic for San Jose 5, Los Angeles 2. San Jose won the expected-goals battle 3.66 to 2.11 and took 38 shots on goal to Los Angeles' 30. Unblocked shot attempts were 47-41 for San Jose. Kuemper saved 33 of 37 shots, with goals saved above expected at -1.26, 19th percentile of NHL starts. Los Angeles peaked at a 57% win chance with 8:54 left in the first. Deserve to Win: San Jose 62.2%, Los Angeles 37.8%.",
+ "calls": [
+  [
+   "-1.26",
+   "Kuemper goals saved above expected, 19th percentile"
+  ],
+  [
+   "47-41",
+   "Unblocked shot attempts, San Jose over Los Angeles"
+  ],
+  [
+   "57%",
+   "Los Angeles peak win chance, 8:54 left in the first"
+  ],
+  [
+   "31-28",
+   "Faceoffs won, San Jose over Los Angeles"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

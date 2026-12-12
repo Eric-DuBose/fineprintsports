@@ -1,0 +1,39 @@
+# Backtests that need outside data the cloud sandbox can't download (pull/, docs/data/SOURCES.md). Posts nothing and
+# commits nothing; the markdown result is printed to the log and kept as an artifact. Run from the Actions tab, or it
+# runs on a pull request that changes a review script listed below.
+name: Model review
+
+on:
+  workflow_dispatch:
+    inputs:
+      review:
+        description: "Review to run"
+        type: choice
+        options: [nhl-moneypuck]
+        default: nhl-moneypuck
+  pull_request:
+    paths: ["nhl/review/moneypuck_review.py", ".github/workflows/model-review.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  nhl-moneypuck:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      OMP_NUM_THREADS: "1"
+      NHL_REVIEW_OUT: /tmp/nhl-review
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q -r nfl/requirements.txt
+      - run: python3 pull/moneypuck.py
+      - run: python3 nhl/review/moneypuck_review.py
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nhl-moneypuck-review
+          path: /tmp/nhl-review/moneypuck_review.md
+          retention-days: 30

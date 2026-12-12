@@ -1,0 +1,73 @@
+# Outside data for the model reviews (pull/, terms in docs/data/SOURCES.md). Posts nothing and commits nothing: this
+# repo is public and these sources' terms bar republishing their files, so everything lives in workflow artifacts.
+#   odds-history  The Odds API pregame prices (pull/odds.py), appended twice a day; the newest artifact holds the
+#                 whole history (each run downloads the last one first). Needs the ODDS_API_KEY secret; without it
+#                 the step says so and the job stays green.
+#   moneypuck     MoneyPuck team game-by-game xG (pull/moneypuck.py), weekly.
+# Runs on the cheapest path: plain Python, no model calls.
+name: Data pull
+
+on:
+  schedule:
+    - cron: "30 16 * * *"   # 11:30 AM ET: before afternoon puck drops / tip-offs / 1 PM NFL kickoffs
+    - cron: "15 23 * * *"   # 6:15 PM ET: just before the evening slate (closest we get to the closing line)
+    - cron: "0 10 * * 1"    # Monday 5 AM ET: MoneyPuck weekly
+  workflow_dispatch:
+  pull_request:
+    paths: ["pull/**", ".github/workflows/data-pull.yml"]
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: data-pull
+  cancel-in-progress: false
+
+jobs:
+  odds:
+    if: github.event_name != 'schedule' || github.event.schedule != '0 10 * * 1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q pandas
+      - name: Restore the history from the last successful run
+        run: |
+          mkdir -p data/external/odds
+          for id in $(gh run list -R "$GITHUB_REPOSITORY" --workflow data-pull.yml --status success --json databaseId -q '.[].databaseId' -L 30); do
+            gh run download "$id" -R "$GITHUB_REPOSITORY" -n odds-history -D data/external/odds 2>/dev/null && { echo "restored from run $id"; break; }
+          done
+          ls -la data/external/odds
+      - name: Pull
+        run: |
+          python3 pull/odds.py nhl nba
+          dow=$(TZ=America/New_York date +%u)   # 1 Mon .. 7 Sun; NFL plays Thu, Sun, Mon
+          case "$dow" in 1|4|7) python3 pull/odds.py nfl --spreads ;; esac
+      - uses: actions/upload-artifact@v4
+        if: hashFiles('data/external/odds/*.csv.gz') != ''
+        with:
+          name: odds-history
+          path: data/external/odds/*.csv.gz
+          retention-days: 90
+
+  moneypuck:
+    if: github.event_name != 'schedule' || github.event.schedule == '0 10 * * 1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q pandas
+      - run: python3 pull/moneypuck.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: moneypuck
+          path: data/external/moneypuck/team_games.csv.gz
+          retention-days: 30

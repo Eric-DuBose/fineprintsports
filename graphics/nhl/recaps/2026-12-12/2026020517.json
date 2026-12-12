@@ -1,0 +1,137 @@
+{
+ "text": "Wild 3, Jets 1\n\nWinnipeg had a 50% win chance with 8:54 left in the first. Minnesota scored twice in 39 seconds after that. Open for the goalie numbers.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #GoJetsGo #MNWild",
+ "text_bsky": "Wild 3, Jets 1\n\nWinnipeg had a 50% win chance with 8:54 left in the first. Minnesota scored twice in 39 seconds after that. Open for the goalie numbers.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #GoJetsGo #MNWild",
+ "alt": "Graphic for Minnesota 3, Winnipeg 1. Minnesota led expected goals 3.99 to 2.28 and took 36 shots on goal to Winnipeg's 22. Winnipeg peaked at a 50% win chance with 8:54 left in the first, before Minnesota scored twice in 39 seconds. Wallstedt made 21 saves on 22 shots, 1.28 goals above expected. Deserve to Win meter: Minnesota 70.7%, Winnipeg 29.3%.",
+ "game_id": "2026020517",
+ "png": "2026020517.png",
+ "facts": {
+  "game_id": 2026020517,
+  "final": "Jets 1, Wild 3",
+  "winner": "Minnesota",
+  "loser": "Winnipeg",
+  "home": "Minnesota",
+  "away": "Winnipeg",
+  "game_of_the_night": false,
+  "records_after": {
+   "Winnipeg": "16-14-5, 37 pts",
+   "Minnesota": "22-7-6, 50 pts"
+  },
+  "goals": [
+   {
+    "time": "1st 2:36",
+    "team": "WPG",
+    "scorer": "Mark Scheifele",
+    "tag": ""
+   },
+   {
+    "time": "1st 11:43",
+    "team": "MIN",
+    "scorer": "Maxim Shabanov",
+    "tag": ""
+   },
+   {
+    "time": "1st 12:22",
+    "team": "MIN",
+    "scorer": "Joel Eriksson Ek",
+    "tag": ""
+   },
+   {
+    "time": "3rd 14:47",
+    "team": "MIN",
+    "scorer": "Michael McCarron",
+    "tag": ""
+   }
+  ],
+  "shots_on_goal": {
+   "Winnipeg": 22,
+   "Minnesota": 36
+  },
+  "unblocked_shots": {
+   "Winnipeg": 34,
+   "Minnesota": 58
+  },
+  "xg_all": {
+   "Winnipeg": 2.28,
+   "Minnesota": 3.99
+  },
+  "xg_5v5": {
+   "Winnipeg": 2.02,
+   "Minnesota": 2.62
+  },
+  "deserve_to_win_pct": {
+   "Winnipeg": 29.3,
+   "Minnesota": 70.7
+  },
+  "pregame_win_chance_pct": {
+   "Winnipeg": 31,
+   "Minnesota": 69
+  },
+  "loser_peak_win_chance": {
+   "pct": 50,
+   "when": "8:54 left in the first"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   53,
+   67,
+   81,
+   99
+  ],
+  "offensive_zone_time_pct": {
+   "Winnipeg": 39,
+   "Minnesota": 61
+  },
+  "faceoffs_won": {
+   "Winnipeg": 28,
+   "Minnesota": 24
+  },
+  "faceoff_impact_win_chance_points_to_away": -2.3,
+  "power_plays_goals": {
+   "Winnipeg": "1 (0)",
+   "Minnesota": "3 (0)"
+  },
+  "goalies": {
+   "MIN": [
+    {
+     "name": "J. Wallstedt",
+     "saves": 21,
+     "shots": 22,
+     "gsax": 1.28,
+     "pctile_vs_nhl_starts": 80
+    }
+   ],
+   "WPG": [
+    {
+     "name": "N. Daws",
+     "saves": 33,
+     "shots": 36,
+     "gsax": 0.49,
+     "pctile_vs_nhl_starts": 60
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Jesper Wallstedt",
+    "team": "MIN",
+    "game_score": 1.35,
+    "line": "21 saves on 22 shots, +1.3 goals saved above expected"
+   },
+   {
+    "name": "Joel Eriksson Ek",
+    "team": "MIN",
+    "game_score": 1.34,
+    "line": "1 goal, 0.84 individual xG, 6 shots"
+   },
+   {
+    "name": "Maxim Shabanov",
+    "team": "MIN",
+    "game_score": 1.12,
+    "line": "1 goal, 0.39 individual xG, 3 shots"
+   }
+  ]
+ },
+ "headline": "Wild 3, Jets 1",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude"
+}

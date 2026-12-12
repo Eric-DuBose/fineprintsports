@@ -1,0 +1,25 @@
+{
+ "fine_print": "Tampa Bay took 43 unblocked shots to Pittsburgh's 34 and had the puck in the offensive zone 68% of the time. Pittsburgh still won the expected goals battle, 3.34 to 2.81, and Murashov saved 1.8 goals above expected.",
+ "vt": "Replaying every shot at league-average goaltending, Pittsburgh wins 58.6% of the time. Tampa Bay scored once on 2.81 expected goals, and Murashov saved 1.8 goals above expected.",
+ "post": "Tampa Bay held the puck in the offensive zone 68% of the time. Our model still gives Pittsburgh the better chances. Open the graphic to see why.",
+ "alt": "Recap graphic for Pittsburgh's 2-1 shootout win at Tampa Bay. It shows Tampa Bay with 43 unblocked shot attempts to Pittsburgh's 34, Tampa Bay with 68% offensive zone time, expected goals of 3.34 for Pittsburgh and 2.81 for Tampa Bay, and Vasilevskiy with 21 saves on 22 shots, 2.3 goals saved above expected. The Pittsburgh Deserve to Win meter reads 58.6%.",
+ "calls": [
+  [
+   "43-34",
+   "Unblocked shot attempts, Tampa Bay over Pittsburgh"
+  ],
+  [
+   "68%",
+   "Offensive zone time for Tampa Bay"
+  ],
+  [
+   "3.34",
+   "Expected goals for Pittsburgh, to 2.81 for Tampa Bay"
+  ],
+  [
+   "+2.3",
+   "Goals saved above expected for A. Vasilevskiy, 21 of 22"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

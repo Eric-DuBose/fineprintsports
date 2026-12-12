@@ -1,0 +1,123 @@
+{
+ "text": "Penguins 2, Lightning 1 (SO)\n\nTampa Bay held the puck in the offensive zone 68% of the time. Our model still gives Pittsburgh the better chances. Open the graphic to see why.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #LetsGoPens #GoBolts",
+ "text_bsky": "Penguins 2, Lightning 1 (SO)\n\nTampa Bay held the puck in the offensive zone 68% of the time. Our model still gives Pittsburgh the better chances. Open the graphic to see why.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #LetsGoPens #GoBolts",
+ "alt": "Recap graphic for Pittsburgh's 2-1 shootout win at Tampa Bay. It shows Tampa Bay with 43 unblocked shot attempts to Pittsburgh's 34, Tampa Bay with 68% offensive zone time, expected goals of 3.34 for Pittsburgh and 2.81 for Tampa Bay, and Vasilevskiy with 21 saves on 22 shots, 2.3 goals saved above expected. The Pittsburgh Deserve to Win meter reads 58.6%.",
+ "game_id": "2026020516",
+ "png": "2026020516.png",
+ "facts": {
+  "game_id": 2026020516,
+  "final": "Penguins 2, Lightning 1 (SO)",
+  "winner": "Pittsburgh",
+  "loser": "Tampa Bay",
+  "home": "Tampa Bay",
+  "away": "Pittsburgh",
+  "game_of_the_night": false,
+  "records_after": {
+   "Pittsburgh": "13-18-2, 28 pts",
+   "Tampa Bay": "17-10-4, 38 pts"
+  },
+  "goals": [
+   {
+    "time": "2nd 14:22",
+    "team": "PIT",
+    "scorer": "Sidney Crosby",
+    "tag": "(PP)"
+   },
+   {
+    "time": "3rd 10:17",
+    "team": "TBL",
+    "scorer": "Jeffrey Viel",
+    "tag": ""
+   }
+  ],
+  "shots_on_goal": {
+   "Pittsburgh": 22,
+   "Tampa Bay": 23
+  },
+  "unblocked_shots": {
+   "Pittsburgh": 34,
+   "Tampa Bay": 43
+  },
+  "xg_all": {
+   "Pittsburgh": 3.34,
+   "Tampa Bay": 2.81
+  },
+  "xg_5v5": {
+   "Pittsburgh": 1.96,
+   "Tampa Bay": 1.89
+  },
+  "deserve_to_win_pct": {
+   "Pittsburgh": 58.6,
+   "Tampa Bay": 41.4
+  },
+  "pregame_win_chance_pct": {
+   "Pittsburgh": 38,
+   "Tampa Bay": 62
+  },
+  "loser_peak_win_chance": {
+   "pct": 58,
+   "when": "9:42 left"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   36,
+   58
+  ],
+  "offensive_zone_time_pct": {
+   "Pittsburgh": 32,
+   "Tampa Bay": 68
+  },
+  "faceoffs_won": {
+   "Pittsburgh": 24,
+   "Tampa Bay": 27
+  },
+  "faceoff_impact_win_chance_points_to_away": 0.5,
+  "power_plays_goals": {
+   "Pittsburgh": "4 (1)",
+   "Tampa Bay": "2 (0)"
+  },
+  "goalies": {
+   "TBL": [
+    {
+     "name": "A. Vasilevskiy",
+     "saves": 21,
+     "shots": 22,
+     "gsax": 2.34,
+     "pctile_vs_nhl_starts": 95
+    }
+   ],
+   "PIT": [
+    {
+     "name": "S. Murashov",
+     "saves": 22,
+     "shots": 23,
+     "gsax": 1.81,
+     "pctile_vs_nhl_starts": 90
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Sergei Murashov",
+    "team": "PIT",
+    "game_score": 1.45,
+    "line": "22 saves on 23 shots, +1.8 goals saved above expected"
+   },
+   {
+    "name": "Andrei Vasilevskiy",
+    "team": "TBL",
+    "game_score": 1.35,
+    "line": "21 saves on 22 shots, +2.3 goals saved above expected"
+   },
+   {
+    "name": "Sidney Crosby",
+    "team": "PIT",
+    "game_score": 1.27,
+    "line": "1 goal, 0.91 individual xG, 4 shots"
+   }
+  ]
+ },
+ "headline": "Penguins 2, Lightning 1 (SO)",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude"
+}

@@ -1,0 +1,25 @@
+{
+ "fine_print": "Winnipeg had a 50% win chance with 8:54 left in the first, then Minnesota scored twice in 39 seconds. Minnesota also won the expected goals battle, 3.99 to 2.28.",
+ "vt": "Replaying every shot at league-average goaltending, Minnesota wins 70.7% of the time. Its three goals came on 3.99 expected goals, and Wallstedt stopped 1.28 more than expected.",
+ "post": "Winnipeg had a 50% win chance with 8:54 left in the first. Minnesota scored twice in 39 seconds after that. Open for the goalie numbers.",
+ "alt": "Graphic for Minnesota 3, Winnipeg 1. Minnesota led expected goals 3.99 to 2.28 and took 36 shots on goal to Winnipeg's 22. Winnipeg peaked at a 50% win chance with 8:54 left in the first, before Minnesota scored twice in 39 seconds. Wallstedt made 21 saves on 22 shots, 1.28 goals above expected. Deserve to Win meter: Minnesota 70.7%, Winnipeg 29.3%.",
+ "calls": [
+  [
+   "50%",
+   "Winnipeg's peak win chance, at 8:54 left in the first"
+  ],
+  [
+   "39 sec",
+   "Between Minnesota's first two goals, both in the first period"
+  ],
+  [
+   "1.28",
+   "Goals saved above expected for Wallstedt, on 21 saves"
+  ],
+  [
+   "61%",
+   "Minnesota's share of offensive zone time, to Winnipeg's 39%"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

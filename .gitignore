@@ -8,3 +8,6 @@ nfl/data/league_credit*.pkl
 nfl/data/st_means.json
 nfl/data/st_team_games.pkl
 nfl/data/pbp_2026_merged.pkl
+# Outside data that must not be republished from this public repo (terms: docs/data/SOURCES.md). The data-pull workflow
+# keeps it in workflow artifacts instead.
+data/external/

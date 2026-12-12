@@ -63,7 +63,7 @@ HEADLINES = {"standings": lambda d: f"NHL standings through {(d - dt.timedelta(d
              "tonight": lambda d: f"NHL tonight, {d:%A} {d:%b} {d.day}"}
 
 
-def copy_edit(text, label, cap, png, kind, text_bsky=None, date=None):
+def copy_edit(text, label, cap, png, kind, text_bsky=None, date=None, keep_on_fail=False):
     """The Copy Editor gate (social/copyedit.py), then the mechanical gate. Returns (x_text, bsky_text, report).
     Exits (nothing posted) when the editor holds the post or no safe caption is left."""
     import copyedit
@@ -74,6 +74,9 @@ def copy_edit(text, label, cap, png, kind, text_bsky=None, date=None):
     else:
         new, rep = copyedit.edit(text, kind, cap.get("facts"), cap.get("alt", ""), png, headline, cap.get("plain"))
         log(copyedit.show(rep))
+        if new is None and keep_on_fail and rep.get("verdict") == "FAIL":   # editor couldn't improve it: the checked original stands
+            log(f"[copy-editor] {label}: no better version; posting the checked original")
+            new = text
         if new is None:
             sys.exit(f"[copy-editor] {label}: HELD ({'; '.join(rep['problems'])}). Nothing posted.")
         if text_bsky:  # Bluesky carries the same story with its own head/foot
@@ -454,6 +457,25 @@ PICK_TALK = re.compile(r"\b(?:model\w*|simulat\w*|sims?|10,?000|probabilit\w*|xG
                        r"favored|predict\w*|projected|projection|odds|underdogs?|chance|likely final|will win|should win)\b", re.I)
 
 
+def preview_facts(folder, th):
+    """What the Copy Editor may check a preview caption against: records, recent results, stakes, the card stats.
+    No pick, win chance or projected score (Eric, Dec 12: captions never say who we think wins)."""
+    out = {"rules": "Game preview thread. Captions must NOT name a pick, favorite, odds, win chance, projected score or "
+                    "the model. A caption may repeat its card's headline numbers. Posts after the first need not repeat "
+                    "the game or start time.", "game": th.get("game")}
+    f = folder / "facts.json"
+    if f.exists():
+        F = json.loads(f.read_text())
+        out["listing"] = F.get("listing")
+        for t, T in F.get("teams", {}).items():
+            out[t] = {"name": T.get("name"), "record": T.get("record"), "pts": T.get("pts"),
+                      "recent": [{k: r.get(k) for k in ("date", "opp", "home", "gf", "ga", "result")} for r in T.get("recent", [])],
+                      "stats": {k: {"value": m.get("season"), "last10": m.get("last10"), "rank": m.get("rank")} for k, m in T.get("metrics", {}).items()},
+                      "little": {k: {"value": v.get("disp"), "rank": v.get("rank"), "label": v.get("label")} for k, v in T.get("little", {}).items()}}
+        out["h2h"] = F.get("h2h")
+    return out
+
+
 def post_nhl_preview(a, live):
     """NHL game preview thread (nhl/game/preview_thread.py): out/preview/<date>_<A>_at_<H>/thread.json, built in the same job.
     Every post passes the Copy Editor and mechanical gates BEFORE the first one goes out, so a thread never stops halfway
@@ -470,16 +492,17 @@ def post_nhl_preview(a, live):
     done = json.load(open(mark)) if mark.exists() else {}
     if done.get("x_done") and done.get("bluesky_done"):
         log(f"already posted on both platforms: {mark.relative_to(ROOT)}"); return
+    facts = preview_facts(hits[0].parent, th)
     ready, reports = [], []
     for i, p in enumerate(th["posts"], 1):
         png = ROOT / p["png"]
         if not png.exists():
             sys.exit(f"missing card {p['png']}: nothing posted")
-        facts = {k: v for k, v in (th.get("facts") or {}).items() if k not in ("pick", "final", "model")}   # no pick to lean on
-        cap = {"alt": p["alt"], "facts": facts or None, "headline": None}
+        cap = {"alt": p["alt"], "facts": facts, "headline": None}
         if th.get("copy_approved"):
             cap["copy_approved"] = th["copy_approved"]
-        tx, tb, rep = copy_edit(no_mentions(p["text"]), f"{th['game']} post {i}", cap, png, "nhl-preview", no_mentions(p["text_bsky"]))
+        tx, tb, rep = copy_edit(no_mentions(p["text"]), f"{th['game']} post {i}", cap, png, "nhl-preview", no_mentions(p["text_bsky"]),
+                                keep_on_fail=True)
         if PICK_TALK.search(tx) or PICK_TALK.search(tb or ""):   # the editor put a pick or the model back in: keep the checked original
             log(f"[copy-editor] {th['game']} post {i}: rewrite names a pick or the model; posting the checked original")
             tx = guard_copy(no_mentions(p["text"]), f"{th['game']} post {i}")

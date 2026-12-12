@@ -1,0 +1,25 @@
+{
+ "fine_print": "Detroit won the expected goals (xG) count 3.67 to 3.15. New York turned its 3.15 into five goals, and Tarasov stopped 16 of 21 shots, 2.31 goals worse than expected.",
+ "vt": "Replaying every shot at league-average goaltending, Detroit wins 66.7% of the time. New York's finishing turned 3.15 expected goals into five.",
+ "post": "Detroit outshot New York 31-21. Goalie D. Tarasov allowed 2.31 more goals than expected. The graphic tracks Detroit's win chance after every goal.",
+ "alt": "Detroit win chance chart across the nine goals, from 50% pregame. It falls to 3% after New York's fourth goal, then climbs to 53% at the start of overtime before Will Cuylle's winner. Key numbers: shots 31-21 Detroit, expected goals 3.67 Detroit to 3.15 New York, Tarasov 16 of 21 saved (-2.31 vs. expected), Deserve to Win 66.7% Detroit.",
+ "calls": [
+  [
+   "31-21",
+   "Shots on goal for Detroit, against New York"
+  ],
+  [
+   "3.67",
+   "Expected goals (xG) for Detroit, to New York's 3.15"
+  ],
+  [
+   "-2.31",
+   "Goals saved vs. expected for D. Tarasov (16 of 21 saved)"
+  ],
+  [
+   "3%",
+   "Detroit's win chance after New York's fourth goal"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

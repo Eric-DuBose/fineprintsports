@@ -1,0 +1,144 @@
+{
+ "text": "Hurricanes 3, Islanders 2 (OT)\n\nNew York had more shots and more time in the offensive zone. Carolina still got the better chances, and the graphic shows how much.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Isles #CarolinaCulture",
+ "text_bsky": "Hurricanes 3, Islanders 2 (OT)\n\nNew York had more shots and more time in the offensive zone. Carolina still got the better chances, and the graphic shows how much.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Isles #CarolinaCulture",
+ "alt": "Recap graphic for Carolina 3, New York 2 in overtime. Carolina's Deserve to Win share is 65.6%, New York's 34.4%. Expected goals were 3.84 for Carolina and 2.92 for New York. New York had 34 shots on goal to Carolina's 31 and 55% of offensive-zone time. Brandon Bussi made 32 saves on 34 shots for Carolina.",
+ "game_id": "2026020512",
+ "png": "2026020512.png",
+ "facts": {
+  "game_id": 2026020512,
+  "final": "Islanders 2, Hurricanes 3 (OT)",
+  "winner": "Carolina",
+  "loser": "New York",
+  "home": "Carolina",
+  "away": "New York",
+  "game_of_the_night": false,
+  "records_after": {
+   "New York": "14-11-7, 35 pts",
+   "Carolina": "24-4-3, 51 pts"
+  },
+  "goals": [
+   {
+    "time": "1st 1:30",
+    "team": "CAR",
+    "scorer": "Andrei Svechnikov",
+    "tag": "(PP)"
+   },
+   {
+    "time": "1st 8:01",
+    "team": "NYI",
+    "scorer": "Bo Horvat",
+    "tag": "(SH)"
+   },
+   {
+    "time": "2nd 19:16",
+    "team": "NYI",
+    "scorer": "Ondrej Palat",
+    "tag": ""
+   },
+   {
+    "time": "3rd 1:28",
+    "team": "CAR",
+    "scorer": "Seth Jarvis",
+    "tag": "(SH)"
+   },
+   {
+    "time": "OT 0:55",
+    "team": "CAR",
+    "scorer": "Sebastian Aho",
+    "tag": ""
+   }
+  ],
+  "shots_on_goal": {
+   "New York": 34,
+   "Carolina": 31
+  },
+  "unblocked_shots": {
+   "New York": 44,
+   "Carolina": 44
+  },
+  "xg_all": {
+   "New York": 2.92,
+   "Carolina": 3.84
+  },
+  "xg_5v5": {
+   "New York": 2.21,
+   "Carolina": 2.92
+  },
+  "deserve_to_win_pct": {
+   "New York": 34.4,
+   "Carolina": 65.6
+  },
+  "pregame_win_chance_pct": {
+   "New York": 24,
+   "Carolina": 76
+  },
+  "loser_peak_win_chance": {
+   "pct": 61,
+   "when": "18:36 left"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   86,
+   75,
+   43,
+   66,
+   100
+  ],
+  "offensive_zone_time_pct": {
+   "New York": 55,
+   "Carolina": 45
+  },
+  "faceoffs_won": {
+   "New York": 35,
+   "Carolina": 28
+  },
+  "faceoff_impact_win_chance_points_to_away": 4.4,
+  "power_plays_goals": {
+   "New York": "2 (0)",
+   "Carolina": "3 (1)"
+  },
+  "goalies": {
+   "CAR": [
+    {
+     "name": "B. Bussi",
+     "saves": 32,
+     "shots": 34,
+     "gsax": 0.92,
+     "pctile_vs_nhl_starts": 72
+    }
+   ],
+   "NYI": [
+    {
+     "name": "S. Varlamov",
+     "saves": 28,
+     "shots": 31,
+     "gsax": 0.84,
+     "pctile_vs_nhl_starts": 70
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Seth Jarvis",
+    "team": "CAR",
+    "game_score": 2.01,
+    "line": "1 goal, 1 assist, 0.36 individual xG, 3 shots"
+   },
+   {
+    "name": "Sebastian Aho",
+    "team": "CAR",
+    "game_score": 1.77,
+    "line": "1 goal, 1 assist, 0.46 individual xG, 2 shots"
+   },
+   {
+    "name": "Brandon Bussi",
+    "team": "CAR",
+    "game_score": 1.7,
+    "line": "32 saves on 34 shots, +0.9 goals saved above expected"
+   }
+  ]
+ },
+ "headline": "Hurricanes 3, Islanders 2 (OT)",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude"
+}

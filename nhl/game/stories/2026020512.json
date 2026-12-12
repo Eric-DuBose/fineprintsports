@@ -1,0 +1,25 @@
+{
+ "fine_print": "New York outshot Carolina 34-31 and held 55% of the offensive-zone time. Carolina still won the expected-goals (xG) battle, 3.84 to 2.92, which weighs each shot by how likely it was to go in.",
+ "vt": "Replaying every shot at league-average goaltending, Carolina wins 65.6% of the time. Carolina's finishing ran under expected (three goals on 3.84), and Brandon Bussi stopped 32 of 34 shots.",
+ "post": "New York had more shots and more time in the offensive zone. Carolina still got the better chances, and the graphic shows how much.",
+ "alt": "Recap graphic for Carolina 3, New York 2 in overtime. Carolina's Deserve to Win share is 65.6%, New York's 34.4%. Expected goals were 3.84 for Carolina and 2.92 for New York. New York had 34 shots on goal to Carolina's 31 and 55% of offensive-zone time. Brandon Bussi made 32 saves on 34 shots for Carolina.",
+ "calls": [
+  [
+   "34-31",
+   "Shots on goal, New York over Carolina"
+  ],
+  [
+   "3.84",
+   "Expected goals for Carolina, to New York's 2.92"
+  ],
+  [
+   "55%",
+   "New York's share of offensive-zone time"
+  ],
+  [
+   "0.92",
+   "Goals saved above expected for Brandon Bussi"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

@@ -1,0 +1,116 @@
+{
+ "text": "Game of the Night: Rangers 5, Red Wings 4 (OT)\n\nDetroit outshot New York 31-21. Goalie D. Tarasov allowed 2.31 more goals than expected. The graphic tracks Detroit's win chance after every goal.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #NYR #LGRW",
+ "text_bsky": "Game of the Night: Rangers 5, Red Wings 4 (OT)\n\nDetroit outshot New York 31-21. Goalie D. Tarasov allowed 2.31 more goals than expected. The graphic tracks Detroit's win chance after every goal.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #NYR #LGRW",
+ "alt": "Detroit win chance chart across the nine goals, from 50% pregame. It falls to 3% after New York's fourth goal, then climbs to 53% at the start of overtime before Will Cuylle's winner. Key numbers: shots 31-21 Detroit, expected goals 3.67 Detroit to 3.15 New York, Tarasov 16 of 21 saved (-2.31 vs. expected), Deserve to Win 66.7% Detroit.",
+ "game_id": "2026020510",
+ "png": "2026020510.png",
+ "facts": {
+  "game_id": 2026020510,
+  "final": "Rangers 5, Red Wings 4 (OT)",
+  "winner": "New York",
+  "loser": "Detroit",
+  "home": "Detroit",
+  "away": "New York",
+  "game_of_the_night": true,
+  "records_after": {
+   "New York": "16-14-2, 34 pts",
+   "Detroit": "10-17-4, 24 pts"
+  },
+  "shots_on_goal": {
+   "New York": 21,
+   "Detroit": 31
+  },
+  "unblocked_shots": {
+   "New York": 37,
+   "Detroit": 45
+  },
+  "xg_all": {
+   "New York": 3.15,
+   "Detroit": 3.67
+  },
+  "xg_5v5": {
+   "New York": 2.0,
+   "Detroit": 2.18
+  },
+  "deserve_to_win_pct": {
+   "New York": 33.3,
+   "Detroit": 66.7
+  },
+  "pregame_win_chance_pct": {
+   "New York": 50,
+   "Detroit": 50
+  },
+  "loser_peak_win_chance": {
+   "pct": 53,
+   "when": "0:00 into overtime"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   34,
+   19,
+   10,
+   3,
+   7,
+   15,
+   29,
+   51,
+   0
+  ],
+  "offensive_zone_time_pct": {
+   "New York": 42,
+   "Detroit": 58
+  },
+  "faceoffs_won": {
+   "New York": 33,
+   "Detroit": 29
+  },
+  "faceoff_impact_win_chance_points_to_away": -10.0,
+  "power_plays_goals": {
+   "New York": "2 (2)",
+   "Detroit": "2 (1)"
+  },
+  "goalies": {
+   "DET": [
+    {
+     "name": "D. Tarasov",
+     "saves": 16,
+     "shots": 21,
+     "gsax": -2.31,
+     "pctile_vs_nhl_starts": 7
+    }
+   ],
+   "NYR": [
+    {
+     "name": "J. Korpisalo",
+     "saves": 27,
+     "shots": 31,
+     "gsax": -0.33,
+     "pctile_vs_nhl_starts": 38
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Will Cuylle",
+    "team": "NYR",
+    "game_score": 2.7,
+    "line": "2 goals, 1 assist, 0.50 individual xG, 2 shots"
+   },
+   {
+    "name": "Vladislav Gavrikov",
+    "team": "NYR",
+    "game_score": 2.3,
+    "line": "1 goal, 1 assist, 0.14 individual xG, 2 shots"
+   },
+   {
+    "name": "Lucas Raymond",
+    "team": "DET",
+    "game_score": 2.15,
+    "line": "1 goal, 2 assists, 0.55 individual xG, 2 shots"
+   }
+  ]
+ },
+ "headline": "Game of the Night: Rangers 5, Red Wings 4 (OT)",
+ "gotn": true,
+ "status": "auto",
+ "copy": "claude"
+}

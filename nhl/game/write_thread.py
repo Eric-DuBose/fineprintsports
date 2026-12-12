@@ -185,7 +185,7 @@ def write(folder):
     best, bad = None, []
     for _ in range(2):
         try:
-            resp = client.messages.create(model=MODEL, max_tokens=8000, system=SYSTEM, messages=messages,
+            resp = client.messages.create(model=MODEL, max_tokens=16000, system=SYSTEM, messages=messages,
                                           output_config={"format": {"type": "json_schema", "schema": SCHEMA}})
         except anthropic.APIError as e:
             print(f"Claude error: {e}"); break

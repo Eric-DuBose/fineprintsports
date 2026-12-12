@@ -1,0 +1,43 @@
+{
+ "nba-standings": {
+  "text": "NBA standings through Dec 11\n\nThe Rockets have won seven straight and sit one win behind the Spurs in the West. The 76ers lead the East.\n\n#FinePrintSports #NBA #MadeForThis #PorVida #AllFire",
+  "alt": "The Fine Print NBA standings through Dec 11: both conferences with record, win percentage, games back, points for and against, differential, last 10, streak, wins above or below what the margin predicts, and projected wins. Play-in seeds 7 to 10 are shaded gold, teams outside are gray. Philadelphia lead the East at 18-7; San Antonio lead the West at 20-5.",
+  "png": "standings/nba_standings_2026-12-12.png",
+  "headline": "NBA standings through Dec 11",
+  "facts": {
+   "east_leader": [
+    "76ers",
+    "18-7"
+   ],
+   "west_leader": [
+    "Spurs",
+    "20-5"
+   ],
+   "hottest": [
+    "Rockets",
+    "19-5",
+    "W7",
+    "8-2"
+   ]
+  },
+  "plain": "The 76ers (18-7) lead the East and the Spurs (20-5) lead the West. The Rockets (19-5) have won 7 straight, the best run in the league right now."
+ },
+ "nba-tonight": {
+  "text": "NBA tonight: 8 games, Saturday Dec 12\n\nEight games are on tonight. The one to watch is the Hawks at the Trail Blazers at 10:00 ET, and the two teams are separated by just one win.\n\n#FinePrintSports #NBA #TrueToAtlanta #RipCity",
+  "alt": "The Fine Print NBA schedule for Saturday, Dec 12: 8 games with tip times (ET), records and seeds. Each featured game lists both teams' season numbers, their rank among the 30 teams, and a last-10 trend arrow, with a one-line modeled winner and projected score. Game of the Night: Atlanta at Portland.",
+  "png": "tonight/nba_tonight_2026-12-12.png",
+  "headline": "NBA tonight: 8 games, Saturday Dec 12",
+  "facts": {
+   "games": 8,
+   "game_of_the_night": [
+    "Hawks",
+    "14-9",
+    "Trail Blazers",
+    "15-9",
+    "10:00 ET"
+   ],
+   "why": []
+  },
+  "plain": "Game of the Night: the Hawks (14-9) at the Trail Blazers (15-9), 10:00 ET."
+ }
+}

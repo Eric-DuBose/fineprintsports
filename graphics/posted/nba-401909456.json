@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2131597213176414456",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4gysnvwrv2l",
+  "updated_at": "2026-12-12T03:49:15.458452+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "\"Paul George finished with 22 points and 5 assists\": the 5 assists appear nowhere in the facts, graphic or alt text, so it can't be checked and must be cut. The 22 points is supported.",
+      "\"dropped to 41% early in the first quarter\" restates the deck and graphic line almost word for word, and the story has no hook beyond it. The graphic offers a better one: Boston trailed by 6 early and still won by 10, with a 17-5 offensive rebound edge.",
+      "The graphic shows \"BOS nan · SA nan\" in the records slot and the facts list records as NaN. The story avoids records, but this graphic bug should go back to the graphics desk."
+    ],
+    "before": "NBA Cup final\n\nCeltics 94, Spurs 84\n\nBoston's win chance dropped to 41% early in the first quarter. Paul George finished with 22 points and 5 assists.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #DifferentHere #PorVida",
+    "after": "NBA Cup final\n\nCeltics 94, Spurs 84\n\nBoston trailed by 6 in the first quarter and still won by 10. The Celtics grabbed 17 offensive rebounds to the Spurs' 5.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #DifferentHere #PorVida",
+    "model": "claude-sonnet-5-5"
+  }
+}

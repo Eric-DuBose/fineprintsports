@@ -18,7 +18,7 @@ Format:
 
 ---
 
-## 2026-12-12 · NBA models 13-15 v3: injuries and availability · PR 127
+## 2026-12-12 · NBA models 13-15 v3: injuries and availability · PR 126
 - Team rating is now a full-strength rating: each past game's margin is corrected for the players each team was
   missing (models.AVAILABILITY, K_R 0.95). Tonight's absences are charged once, in predict.py (K_T 0.7; gap cap 12
   kept as a guard, never reached). Both fitted on 2017-18 to 2021-22 with ten simulated morning reports per game.
@@ -50,7 +50,7 @@ Format:
 - Posts affected: tonight card win chances and projected scores, standings PROJ records, recap pregame chance. Eric OK: pending.
 - Rolled back if: the forward test (availability_shadow.csv) shows v3 worse than the Dec 9 path with an interval excluding zero, or one_number.py holds the card two days running.
 
-## 2026-12-12 · NFL season simulation v1.4 -> v1.5 (whole percents; frozen, write-once pick record; download checks; QB value in shadow) · PR 127
+## 2026-12-12 · NFL season simulation v1.4 -> v1.5 (whole percents; frozen, write-once pick record; download checks; QB value in shadow) · PR 126
 - Change: (1) Whole percents: the preview's win chance and the standings' Super Bowl column print as whole percents
   ("<1%" below half a percent), like every other NFL percent. (2) Frozen record: the Wednesday preview's record is
   graded from nfl/data/pick_ledger_2026.csv, never recomputed. Weeks 1-13 are a backtest of the model as it stood
@@ -83,7 +83,7 @@ Format:
 - Shadow review: the monthly scorecard compares shadow lines with posted ones on posted games; the quarterback
   value is proposed again only if it passes the Wednesday-listing test with 2026-27 games added.
 
-## 2026-12-12 · NHL pregame v3.1: injury report and lineup availability (shadow) · PR 127
+## 2026-12-12 · NHL pregame v3.1: injury report and lineup availability (shadow) · PR 126
 - Change: no posted number changes. New nhl/game/news.py (ESPN injury report, NHL rosters; goalie sources behind
   flags, off) and nhl/game/availability.py (ice-time skater value, tonight's projected lineup, season lineup
   reference). pregame_v3.slate() computes a news-aware number next to the posted one; tonight.py logs it to
@@ -97,7 +97,7 @@ Format:
 - Rolled back if: the news pull fails three days running, or the shadow ledger shows the news number worse than the
   posted one with an interval excluding zero.
 
-## 2026-12-12 · Review process: calibration check is noise-aware · PR 127
+## 2026-12-12 · Review process: calibration check is noise-aware · PR 126
 - Change: definition of done item 2 (docs/models/REFINEMENT.md) now asks that the calibration intercept's 95% interval
   contain 0 in each test season, in place of a fixed |intercept| <= 0.10 logit. Intercepts beyond 0.10 are still
   listed as caveats; the slope and 5-point reliability bin tests are unchanged.

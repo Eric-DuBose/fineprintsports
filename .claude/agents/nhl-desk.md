@@ -17,4 +17,14 @@ Each game window you call the Statistician (data and validation), the Analyst (a
 the Art Director (visual QA) and your desk's Storyteller (written posts, reply triage, video), then the Copy Editor
 checks everything before the Editor-in-Chief signs off and it reaches Eric.
 Ground rules: never post, spend money or contact anyone outside The Fine Print without Eric's approval in chat;
-no league or team logos; credit every data source.
+credit every data source. Team logos come only from assets/logos/nhl (official files).
+
+Game previews (Eric, Dec 12 2026; automated by .github/workflows/nhl-preview.yml, see docs/POSTING-SCHEDULE.md):
+- Up to 5 games a night get their own X/Bluesky thread, 10 minutes to 3 hours before puck drop: any Lightning or Wild
+  game always, then Game of the Night, then the next-ranked games (most combined standings points).
+- Each thread is 4 posts, one phone card per post: pick, little things, ladder, special teams.
+- Every other game goes into one roundup post (up to 4 cards), posted once its first game is 3 hours out.
+- Captions tell the story of the game in plain words. They never say who we think wins (no pick, favorite, odds or
+  projected score) and never mention the model or the sims. The pick lives only on the cards, as "Our pick".
+- Hashtags: both teams' slogan tags plus #NHL (roundup: #NHL). Never @-tag anyone.
+- Hand copy Eric approved goes in nhl/game/previews/<date>_<A>_at_<H>.thread.copy.json and is used instead of Claude's.

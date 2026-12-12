@@ -208,6 +208,9 @@ def build(day, gid):
                         stakes=C["listing"].get(key, {}).get("stakes", []), venue=g.venue)
     (folder / "facts.json").write_text(json.dumps(F, indent=1, default=str))
     print("facts", folder.name, f"{F['home']} {round(100 * F['sim']['model_home_win'])}%, final {F['sim']['most_common']}")
+    hand = HERE / f"previews/{day}_{g.away}_at_{g.home}.thread.copy.json"   # copy Eric approved word for word wins
+    if hand.exists() and not (folder / "copy.json").exists():
+        (folder / "copy.json").write_text(hand.read_text())
     subprocess.run([sys.executable, str(HERE / "write_thread.py"), str(folder)], check=False)
     if not (folder / "copy.json").exists():
         sys.exit("no copy written: nothing to post")

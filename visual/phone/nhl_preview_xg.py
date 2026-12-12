@@ -372,7 +372,7 @@ def big(p, D, C):
 <div class="fp"><span class="k">The Fine Print</span>{C["storyline"]}</div>
 <div class="cols">
   <div>{grid}</div>
-  <div class="side"><div class="k">Modeled winner</div><div class="v">{p.col(p.w, f"{p.nm(p.w)} {p.wp:.0f}%")}</div>
+  <div class="side"><div class="k">Our pick</div><div class="v">{p.col(p.w, f"{p.nm(p.w)} {p.wp:.0f}%")}</div>
     <div class="k" style="margin-top:22px">Projected final score</div><div class="v">{p.final_line()}</div>
     <div class="k">What's riding on it</div>
     <div class="n ctx">{C["context"]}</div></div>

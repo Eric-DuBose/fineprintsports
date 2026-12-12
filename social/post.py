@@ -469,6 +469,10 @@ def post_nhl_preview(a, live):
             if not (ROOT / p["png2"]).exists():
                 sys.exit(f"missing card {p['png2']}: nothing posted")
             extra = [(ROOT / p["png2"], p.get("alt2") or p["alt"])]
+        for m, al in p.get("more", []):   # roundup: up to 4 cards in one post
+            if not (ROOT / m).exists():
+                sys.exit(f"missing card {m}: nothing posted")
+            extra.append((ROOT / m, al))
         ready.append((png, tx, tb or tx, p["alt"], extra)); reports.append(rep)
     failed, new = [], False
     for name in ("x", "bluesky"):

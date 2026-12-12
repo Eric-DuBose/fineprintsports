@@ -2,7 +2,7 @@
 
     python3 -m visual.phone.nhl_roundup FOLDER      FOLDER holds one facts json per game (+ games.json with start times)
 
-Each card holds ceil(games / 4) games (at most 3): matchup with logos and start time, the modeled winner and win chance
+Each card holds ceil(games / 4) games (at most 3): matchup with logos and start time, our pick and its win chance
 in the winner's color (plain text, same size as the rest), the projected final score, and one fact: the stat where the
 two teams sit furthest apart in the league ranks. Writes FOLDER/cards/roundup_N.png.
 """
@@ -51,7 +51,7 @@ def block(F, when, cls):
         pick = p.col(p.w, f"<b>{p.nm(p.w)} {round(p.wp)}%</b>")
     return (f'<div class="gm {cls}"><div class="mu">{logo(p.a, 30)}{p.col(p.a, p.nm(p.a))}<span style="font-weight:600">at</span>'
             f'{logo(p.h, 30)}{p.col(p.h, p.nm(p.h))}<span class="t">{esc(when)} ET</span></div>'
-            f'<div class="ln">Modeled winner: {pick}</div>'
+            f'<div class="ln">Our pick: {pick}</div>'
             f'<div class="ln">Projected final score: {p.final_line()}</div>'
             f'<div class="fx">{fact(p)}</div></div>')
 
@@ -63,7 +63,7 @@ def cards(games, day_label):
     pages = []
     for i, ch in enumerate(chunks, 1):
         cls = "n3" if per == 3 else ""
-        body = (f'<h1>The rest of tonight</h1><div class="deck">The model\'s pick for every game without its own preview '
+        body = (f'<h1>The rest of tonight</h1><div class="deck">Our pick for every game without its own preview '
                 f'({i} of {len(chunks)})</div><div style="margin-top:14px">{"".join(block(F, w, cls) for F, w in ch)}</div>')
         pages.append(shell("hockey", body, eyebrow=f"NHL preview · {esc(day_label)}", css=CSS,
                            source="Win chance and score: 10,000 simulated games · ranks of 32 · Data: NHL"))

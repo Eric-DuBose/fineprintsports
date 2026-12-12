@@ -112,7 +112,7 @@ def slides(D, C, show_unconfirmed=False):
                        grid_svg(50), f"Fine Print model · {esc(nm[P.w])} wins {P.wp:.0f}% · shading in the winner's color")
     # hook + grid on one slide: the story headline, the pick, and every simulated final
     rec = lambda t: f'{esc(nm[t])} {T[t]["record"]}'
-    side = (f'<div style="flex:1;padding-left:6px"><div class="k">Modeled winner</div>'
+    side = (f'<div style="flex:1;padding-left:6px"><div class="k">Our pick</div>'
             f'<div style="font:800 23px/1.15 Inter;color:{ink[P.w]}">{esc(nm[P.w])}<br>{P.wp:.0f}%</div>'
             f'<div class="k" style="margin-top:34px">Projected final score</div>'
             f'<div style="font:800 21px/1.25 Inter;white-space:nowrap">{P.final_line().replace(", ", "<br>")}</div>'

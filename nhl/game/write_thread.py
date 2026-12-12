@@ -57,8 +57,14 @@ is still written (xg, funnel, finish and goalies feed the full image and later u
   game (recent form from teams.*.recent, standings stakes from listing.stakes, the next meeting if the facts show one).
 - posts: exactly 4, one per posted card in the order above. text (X, max 250 characters, no hashtags, no @), text_bsky (Bluesky, max 260,
   may be the same), alt (screen-reader text for the card's main numbers, max 450). Post 1 says who plays, where and
-  the start time (listing.time, ET) and gives the model's pick as a whole percent and the projected final score.
-  Each post's text speaks to its card and adds something new; together they read as one story.
+  the start time (listing.time, ET), then tells the story of the game, and ends with our pick in plain words, e.g.
+  "Our pick: Lightning, 3-2." (the projected final score below).
+  The same goes for every title and line on the cards: the story in plain words, not the method.
+  Eric, Dec 12: tell the story of the game (form, streaks, what's at stake, the matchup that decides it). Say little
+  about the pick and nothing about how it is made: never "model", "simulated", "sims", "10,000", "win probability",
+  "expected goals", "xG", "percent chance". It is "our pick", never "my". Plain hockey words a casual fan uses
+  (chances, good looks, finishing, power play, kills, saves); no stat jargon. Each post's text speaks to its card and
+  adds something new; together they read as one story.
 Win chance: always the whole percent of sim.model_home_win (home) or 1 minus it (away). Projected final score: sim.most_common
 unless it has the other team winning, then sim.winner_top. Never say "deserve". Home team is listed second ("X at Y").
 
@@ -122,7 +128,14 @@ def problems(d, F):
     if len(set(d.get("little_keys", []))) != 8: out.append("little_keys must be 8 different stats")
     if len(d.get("posts", [])) != 4: out.append("posts must have 4 entries (one per card)")
     pw = str(round(100 * max(F["sim"]["model_home_win"], 1 - F["sim"]["model_home_win"])))
-    if d.get("posts") and f"{pw}%" not in d["posts"][0]["text"]: out.append(f"post1 must give the pick as {pw}%")
+    if d.get("posts") and "our pick" not in d["posts"][0]["text"].lower(): out.append('post1 must end with "Our pick: <team>, <score>."')
+    for k in TEXT:   # cards too (Eric, Dec 12): no process talk in the card titles and lines
+        hit = re.findall(r"\b(?:model\w*|simulat\w*|sims?\b|10,?000|probabilit\w*|xG|my pick)", d.get(k, ""), re.I)
+        if hit: out.append(f"{k}: process talk {sorted(set(hit))}")
+    for i, p in enumerate(d.get("posts", []), 1):   # Eric, Dec 12: the story, not how the sausage is made
+        for x in (p["text"], p["text_bsky"]):
+            hit = re.findall(r"\b(?:model\w*|simulat\w*|sims?\b|10,?000|probabilit\w*|expected goals|xG|my pick)", x, re.I)
+            if hit: out.append(f"post{i}: process talk {sorted(set(hit))}")
     return out
 
 

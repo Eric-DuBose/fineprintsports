@@ -109,14 +109,89 @@ def due(now=None):
     G = G[[not taken(g, day, now) for g in G.game_id]]
     if G.empty:
         return None
+    if G.empty:
+        return roundup_due(day, now, own)
     G["gotn"] = [f"{a}@{h}" not in C["gotn"] for a, h in zip(G.away, G.home)]
     g = G.sort_values(["start", "gotn", "game_id"]).iloc[0]
     return f"{g.game_id} {day}"
 
 
+def roundup_id(day):
+    return int(f"{day:%Y%m%d}")   # 8 digits: never a real game id
+
+
+def roundup_games(day, now, own=None):
+    """Tonight's games without their own thread that haven't started (10+ minutes out), in start order."""
+    G = games(day)
+    own = full_games(day, G) if own is None else own
+    G = G[~G.game_id.isin(own) & ((G.start - now).dt.total_seconds() / 60 >= CLOSE_MIN)]
+    return G.sort_values(["start", "game_id"])
+
+
+def roundup_due(day, now, own):
+    """The roundup posts once, as soon as the first game it covers is inside the post window."""
+    R = roundup_games(day, now, own)
+    if R.empty or taken(roundup_id(day), day, now):
+        return None
+    return f"{roundup_id(day)} {day}" if (R.start.iloc[0] - now).total_seconds() / 60 <= OPEN_MIN else None
+
+
+def build_roundup(day):
+    """One post, up to 4 cards (visual/phone/nhl_roundup.py), for every game without its own thread."""
+    import preview
+    sys.path.insert(0, str(ROOT))
+    from visual.phone import nhl_roundup
+    from visual.cards import render
+    now = dt.datetime.now(dt.timezone.utc)
+    R = roundup_games(day, now)
+    folder = ROOT / "out" / "preview" / f"{day}_roundup"
+    folder.mkdir(parents=True, exist_ok=True)
+    standings = f"data/standings_{day - dt.timedelta(days=1)}.csv"
+    games_ = []
+    for g in R.itertuples():
+        F = preview.build(g.away, g.home, str(day), standings)
+        F["game_id"] = int(g.game_id)
+        (folder / f"{g.away}_at_{g.home}.json").write_text(json.dumps(F, default=str))
+        games_.append((F, g.start.tz_convert(ET).strftime("%-I:%M %p")))
+        print("facts", g.away, "at", g.home, flush=True)
+    label = day.strftime("%a %b ") + str(day.day)
+    pngs = render(nhl_roundup.cards(games_, label), folder / "cards" / "roundup")
+    per = -(-len(games_) // len(pngs))
+    alts = []
+    for i in range(len(pngs)):
+        lines = []
+        for F, when in games_[i * per:(i + 1) * per]:
+            p = nhl_roundup.P(F, {})
+            nm = lambda t: F["teams"][t]["name"]
+            sh, sa = p.final
+            pick = "even, 50-50" if round(p.wp) == 50 else f"{nm(p.w)} {round(p.wp)}%"
+            lines.append(f"{nm(p.a)} at {nm(p.h)}, {when} ET: our pick {pick}, projected final {nm(p.h)} {sh}, {nm(p.a)} {sa}.")
+        alts.append(" ".join(lines)[:1000])
+    names = ", ".join(f"{F['teams'][F['away']]['name']} at {F['teams'][F['home']]['name']}" for F, _ in games_)
+    text = f"Our picks for the rest of tonight's NHL games: {names}."   # Eric: "our pick", no process talk
+    if len(text) > 250:
+        text = "Our picks for the rest of tonight's NHL games, with a projected final score and one stat for each."
+    text += "\n#NHL"
+    post = dict(png=str(pngs[0].relative_to(ROOT)), text=text, text_bsky=text, alt=alts[0],
+                more=[[str(x.relative_to(ROOT)), a] for x, a in zip(pngs[1:], alts[1:])])
+    gid = roundup_id(day)
+    thread = dict(game_id=gid, date=str(day), game="roundup", start_utc=str(R.start.iloc[0]) if len(R) else "", posts=[post],
+                  built_utc=now.isoformat(), status="auto" if games_ else "needs_review",
+                  needs_review=[] if games_ else ["no games for the roundup"],
+                  facts=dict(games=[f"{F['away']}@{F['home']}" for F, _ in games_]))
+    (folder / "thread.json").write_text(json.dumps(thread, indent=1, ensure_ascii=False) + "\n")
+    keep = ROOT / f"graphics/nhl/previews/{day}"
+    keep.mkdir(parents=True, exist_ok=True)
+    (keep / f"{gid}.json").write_text(json.dumps(thread, indent=1, ensure_ascii=False) + "\n")
+    print(f"thread roundup: {len(games_)} games on {len(pngs)} cards, status {thread['status']}")
+    return folder
+
+
 def build(day, gid):
     import preview
     day = dt.date.fromisoformat(day)
+    if int(gid) == roundup_id(day):
+        return build_roundup(day)
     G = games(day).set_index("game_id")
     g = G.loc[int(gid)]
     C = config(day)

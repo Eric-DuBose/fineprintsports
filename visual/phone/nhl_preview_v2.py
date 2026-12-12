@@ -68,7 +68,7 @@ def slides(D, C, show_unconfirmed=False):
     F = D["F"]; a, h = F["away"], F["home"]; T = F["teams"]
     ca, ch = build.team_inks(a, h); ink = {a: ca, h: ch}
     nm = {t: T[t]["name"] for t in (a, h)}
-    eb = f"NHL preview · {C.get('day', '')}"
+    eb = C.get("eyebrow_html") or f"NHL preview · {C.get('day', '')}"
     txt = lambda k, d: (C.get(f"v2_{k}_title", d[0]), C.get(f"v2_{k}_line", d[1]))
     page = lambda k, d, body, src: shell("hockey", f'<h1>{txt(k, d)[0]}</h1><div class="deck">{txt(k, d)[1]}</div>{body}',
                                          eyebrow=eb, source=src, css=CSS2)
@@ -96,9 +96,11 @@ def slides(D, C, show_unconfirmed=False):
                         el.append(f'<text x="{x + cell / 2}" y="{y + cell / 2 + 6}" text-anchor="middle" font-size="{fs}" font-weight="800" fill="{PAPER if op > .55 else INK}">{100 * c / n:.0f}%</text>')
                 if hgoals == sh and j == sa:
                     el.append(f'<rect x="{x}" y="{y}" width="{cell}" height="{cell}" rx="5" fill="none" stroke="{RED}" stroke-width="3"/>')
-            el.append(f'<text x="{gx - 10}" y="{gy + i * cell + cell / 2 + 6}" text-anchor="end" font-size="16" font-weight="600" fill="{MUTE}">{M - i}</text>')
+            pk = M - i == sh   # the projected final score pops on the axis
+            el.append(f'<text x="{gx - 10}" y="{gy + i * cell + cell / 2 + 6}" text-anchor="end" font-size="{20 if pk else 16}" font-weight="{800 if pk else 600}" fill="{ink[h] if pk else MUTE}">{M - i}</text>')
         for j in range(M + 1):
-            el.append(f'<text x="{gx + j * cell + cell / 2}" y="{gy - 10}" text-anchor="middle" font-size="16" font-weight="600" fill="{MUTE}">{j}</text>')
+            pk = j == sa
+            el.append(f'<text x="{gx + j * cell + cell / 2}" y="{gy - 10}" text-anchor="middle" font-size="{20 if pk else 16}" font-weight="{800 if pk else 600}" fill="{ink[a] if pk else MUTE}">{j}</text>')
         el.append(f'<text x="{gx + 4 * cell}" y="{gy + 8 * cell + 22}" text-anchor="middle" font-size="16" font-weight="800" fill="{ink[a]}">{esc(nm[a])} goals →</text>')
         el.append(f'<text transform="translate({gx - 40},{gy + 4 * cell}) rotate(-90)" text-anchor="middle" font-size="16" font-weight="800" fill="{ink[h]}">{esc(nm[h])} goals →</text>')
         wd = gx + 8 * cell + 4
@@ -112,13 +114,13 @@ def slides(D, C, show_unconfirmed=False):
     rec = lambda t: f'{esc(nm[t])} {T[t]["record"]}'
     side = (f'<div style="flex:1;padding-left:6px"><div class="k">Modeled winner</div>'
             f'<div style="font:800 23px/1.15 Inter;color:{ink[P.w]}">{esc(nm[P.w])}<br>{P.wp:.0f}%</div>'
-            f'<div class="k" style="margin-top:14px">Projected final</div>'
+            f'<div class="k" style="margin-top:34px">Projected final score</div>'
             f'<div style="font:800 21px/1.25 Inter;white-space:nowrap">{P.final_line().replace(", ", "<br>")}</div>'
-            f'<div style="font:500 16px/1.3 Inter;margin-top:14px">10,000 simulated games. Boxed: the most common final.</div></div>')
+            f'</div>')
     out["pick"] = shell("hockey", f'<h1 style="font-size:29px;margin-top:10px">{C.get("headline_card", "")}</h1><div class="k">{rec(a)} at {rec(h)} · {esc(C.get("when", "").split(" · ")[1] if " · " in C.get("when", "") else "")}</div>'
                         f'<div class="deck" style="margin-top:4px;font-size:18px;line-height:1.25">{C.get("v2_pick_line", C.get("storyline_card", ""))}</div>'
                         f'<div style="display:flex;align-items:flex-start;margin-top:2px">{grid_svg(36, gx=62, gy=24, fs=16)}{side}</div>',
-                        eyebrow=eb, source="Fine Print model · shading in the winner's color", css=CSS2)
+                        eyebrow=eb, source="Every final in 10,000 simulated games · boxed: most common · shaded in the winner's color", css=CSS2)
 
     # B: goals minus expected goals, running, both teams
     ds = {t: D["teams"][t]["diff"] for t in (a, h)}
@@ -160,8 +162,8 @@ def slides(D, C, show_unconfirmed=False):
             q.line([0, 1], [m["season"], m["last10"]], c, 3); q.dot(0, m["season"], c); q.dot(1, m["last10"], c)
             q.label(0, m["season"], f"{m['season']:.0f}%", c, dx=-8, dy=6, size=16, anchor="end", weight=700)
             q.label(1, m["last10"], f"{m['last10']:.0f}%", c, dx=8, dy=7, size=19)
-        q.el.append(f'<text x="0" y="16" font-size="16" font-weight="800" fill="{ink[att]}">{esc(nm[att])} PP</text>')
-        q.el.append(f'<text x="232" y="16" text-anchor="end" font-size="16" font-weight="800" fill="{ink[dfn]}">vs. {esc(nm[dfn])} PK</text>')
+        q.el.append(f'<text x="0" y="16" font-size="16" font-weight="800" fill="{ink[att]}">{att} PP</text>')
+        q.el.append(f'<text x="232" y="16" text-anchor="end" font-size="16" font-weight="800" fill="{ink[dfn]}">vs. {dfn} PK</text>')
         q.xlabel(0, "Season"); q.xlabel(1, "Last 10")
         return f'<g transform="translate({x0},0)">{"".join(q.el)}</g>'
     svg = f'<svg width="{W}" height="330" viewBox="0 0 {W} 330">{mini(a, h, 0)}{mini(h, a, 256)}</svg>'
@@ -170,7 +172,7 @@ def slides(D, C, show_unconfirmed=False):
 
     # E: goalies, confirmed starters only
     gk = F["goalies"]
-    if all(gk[t].get("confirmed") for t in (a, h)) or show_unconfirmed:
+    if all(gk.get(t) for t in (a, h)):   # Eric (Dec 12): expected starters are fine, labeled "Expected starter"
         gs = D["goalies"]; g = max(len(v) for v in gs.values()); vals = [v for t in gs for v in gs[t]] + [0]
         lo, hi = np.floor(min(vals) / 5) * 5, np.ceil(max(vals) / 5) * 5
         p = Plot(W, 270, 1, g, lo, hi, pad=(10, 172, 28, 46))
@@ -183,7 +185,7 @@ def slides(D, C, show_unconfirmed=False):
             f'<div><span class="nm" style="color:{ink[t]}">{esc(gk[t]["name"])}</span>'
             f'{gk[t]["ga"]} goals allowed in {gk[t]["gp"]} games<br>Save % <b>{gk[t]["sv"]:.3f}</b>'.replace("0.", ".", 1)
             + f'<br>Saved <b>{gk[t]["gsax"]:+.1f}</b> vs. expected'
-            + (f'<br><span class="tag">Starter not confirmed</span>' if not gk[t].get("confirmed") else "") + '</div>'
+            + (f'<br><span class="tag">Expected starter</span>' if not gk[t].get("confirmed") else "") + '</div>'
             for t in (a, h))
         out["goalies"] = page("goalies", ("The goalies", "Goals saved compared with an average goalie facing the same shots, added up start by start."),
                               p.svg() + f'<div class="gk">{rows}</div>', "Fine Print expected goals model · empty nets and shootouts left out")
@@ -209,16 +211,18 @@ def slides(D, C, show_unconfirmed=False):
     out["h2h"] = classic.get("h2h")
 
     # F: rank ladder
-    keys = [("gf", "Goals for / gm"), ("ga", "Goals against / gm"), ("xf", "xG for / gm"), ("xa", "xG against / gm"),
+    keys = [tuple(k) for k in C["ladder_keys"]] if C.get("ladder_keys") else [("gf", "Goals for / gm"), ("ga", "Goals against / gm"), ("xf", "xG for / gm"), ("xa", "xG against / gm"),
             ("ff5", "5-on-5 shot share"), ("xg5", "5-on-5 xG share"), ("hq5", "HQ shot share"),
             ("pp", "Power play"), ("pk", "Penalty kill")]
     vals = C.get("ladder_values", True)   # value columns at the right edge: the number beside the rank, no clutter on the ladder
-    rh = 34; top = 32; lx = 172; rx = W - (134 if vals else 18)
-    fmtv = lambda k, v: (f"{v:.1f}" if k in ("pp", "pk", "ff5", "xg5", "hq5") else f"{v:.2f}")
+    rh = C.get("ladder_rh", 40); top = 40; lx = 172; rx = W - (160 if vals else 18)
+    fmtv = lambda k, v: (f"{v:+.1f}" if k == "gsax" else f"{v:.1f}" if k in ("pp", "pk", "ff5", "xg5", "hq5", "gf5") else f"{v:.2f}")
     X = lambda r: lx + (r - 1) / 31 * (rx - lx)
-    el = [f'<text x="{lx}" y="20" font-size="16" font-weight="700" fill="{MUTE}">1st, best</text>',
-          f'<text x="{rx}" y="20" text-anchor="end" font-size="16" font-weight="700" fill="{MUTE}">32nd</text>',
+    el = [f'<text x="{lx}" y="20" font-size="16" font-weight="700" fill="{MUTE}">Best</text>',
+          f'<text x="{rx}" y="20" text-anchor="end" font-size="16" font-weight="700" fill="{MUTE}">Worst</text>',
           ]
+    if vals:   # rule between the ladder and the value columns
+        el.append(f'<line x1="{rx + 20}" x2="{rx + 20}" y1="4" y2="{top + (len(keys) - 1) * rh + 34}" stroke="{MUTE}" stroke-opacity=".45" stroke-width="1.5"/>')
     if vals:
         el += [f'<text x="{W - 72}" y="20" text-anchor="end" font-size="16" font-weight="800" fill="{ink[a]}">{a}</text>',
                f'<text x="{W}" y="20" text-anchor="end" font-size="16" font-weight="800" fill="{ink[h]}">{h}</text>']
@@ -234,7 +238,7 @@ def slides(D, C, show_unconfirmed=False):
             el += [f'<circle cx="{X(r)}" cy="{y}" r="8" fill="{c}" stroke="{PAPER}" stroke-width="2.5"/>',
                    f'<text x="{X(r) + dx}" y="{y - 13}" text-anchor="{anc}" font-size="16" font-weight="800" fill="{c}">{r}</text>']
         if vals:
-            sfx = "%" if k in ("pp", "pk", "ff5", "xg5", "hq5") else ""
+            sfx = "%" if k in ("pp", "pk", "ff5", "xg5", "hq5", "gf5") else ""
             el += [f'<text x="{W - 72}" y="{y + 6}" text-anchor="end" font-size="18" font-weight="700" fill="{ink[a]}">{fmtv(k, mA[k]["season"])}{sfx}</text>',
                    f'<text x="{W}" y="{y + 6}" text-anchor="end" font-size="18" font-weight="700" fill="{ink[h]}">{fmtv(k, mH[k]["season"])}{sfx}</text>']
     hh = top + len(keys) * rh + 4

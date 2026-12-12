@@ -157,16 +157,36 @@ def prior_2025_26():
     return {inv[k]: SS.PRIOR_REG * v for k, v in pr.items() if k in inv}
 
 
+def rated_games(asof):
+    """current_games() with each margin as models.rating reads it before `asof`: with models.AVAILABILITY on, net per
+    100 minus availability.K_R x (home minus away missing-player value, availability.past_adjustment) x 100 / poss."""
+    g = current_games()
+    if not M.AVAILABILITY:
+        return g
+    import availability as AV
+    adj = AV.past_adjustment(asof)
+    z = np.array([adj.get((i, h), 0.0) - adj.get((i, a), 0.0) for i, h, a in zip(g.game_id, g.home, g.away)])
+    return g.assign(net=g.net - AV.K_R * z * 100 / g.poss)
+
+
 def check_against_repo(asof="2026-12-01"):
     """The shared production rating (models.rating, predict.ratings, season_sim.ratings since Dec 9 2026) equals the
-    parametric copy: real-margin target, fading prior, home edge half fitted and half 2.5 per 100."""
-    g = current_games()
-    c = ridge(g, asof, prior=prior_2025_26(), lam0=SS.LAM, fade_gp=SS.FADE_GP, lam_floor=SS.LAM_FLOOR)
-    hca = 0.5 * c[1] + 0.5 * M.HCA_FIXED
-    for r, h, p in (M.rating(asof), M.power(asof), P.ratings(asof)):
-        assert np.allclose(r.sort_index().values, c[0].sort_index().values, atol=1e-9) and abs(h - hca) < 1e-9 and abs(p - c[2]) < 1e-9
-    r3, h3, _ = SS.ratings(asof); c3 = c[0].copy(); c3.index = [abbr(k) for k in c3.index]
-    assert np.allclose(r3.sort_index().values, c3.sort_index().values, atol=1e-9) and abs(h3 - hca) < 1e-9
+    parametric copy: real-margin target, fading prior, home edge half fitted and half 2.5 per 100. Checked twice:
+    with models.AVAILABILITY off (the plain margin) and on (each game's margin first corrected by availability.K_R x
+    the two teams' missing-player value, availability.past_adjustment; Dec 12 2026)."""
+    keep = M.AVAILABILITY
+    try:
+        for on in (False, True):
+            M.AVAILABILITY = on; M._RATING.clear()
+            g = rated_games(asof)
+            c = ridge(g, asof, prior=prior_2025_26(), lam0=SS.LAM, fade_gp=SS.FADE_GP, lam_floor=SS.LAM_FLOOR)
+            hca = 0.5 * c[1] + 0.5 * M.HCA_FIXED
+            for r, h, p in (M.rating(asof), M.power(asof), P.ratings(asof)):
+                assert np.allclose(r.sort_index().values, c[0].sort_index().values, atol=1e-9) and abs(h - hca) < 1e-9 and abs(p - c[2]) < 1e-9
+            r3, h3, _ = SS.ratings(asof); c3 = c[0].copy(); c3.index = [abbr(k) for k in c3.index]
+            assert np.allclose(r3.sort_index().values, c3.sort_index().values, atol=1e-9) and abs(h3 - hca) < 1e-9
+    finally:
+        M.AVAILABILITY = keep; M._RATING.clear()
     return True
 
 

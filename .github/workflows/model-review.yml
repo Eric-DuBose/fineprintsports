@@ -9,16 +9,17 @@ on:
       review:
         description: "Review to run"
         type: choice
-        options: [nhl-moneypuck]
+        options: [nhl-moneypuck, nhl-news-sample]
         default: nhl-moneypuck
   pull_request:
-    paths: ["nhl/review/moneypuck_review.py", ".github/workflows/model-review.yml"]
+    paths: ["nhl/review/moneypuck_review.py", "nhl/review/news_sample.py", ".github/workflows/model-review.yml"]
 
 permissions:
   contents: read
 
 jobs:
   nhl-moneypuck:
+    if: github.event_name == 'pull_request' || inputs.review == 'nhl-moneypuck'
     runs-on: ubuntu-latest
     timeout-minutes: 90
     env:
@@ -37,3 +38,15 @@ jobs:
           name: nhl-moneypuck-review
           path: /tmp/nhl-review/moneypuck_review.md
           retention-days: 30
+
+  # The pregame news sources' real format (nhl/game/news.py; docs/whitepapers/review/nhl-injuries.md). Prints a short
+  # sample to this log and saves nothing. Trigger around midday and again about an hour before the first puck drop.
+  nhl-news-sample:
+    if: github.event_name == 'pull_request' || inputs.review == 'nhl-news-sample'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: python3 nhl/review/news_sample.py

@@ -17,7 +17,9 @@ by 0.232 points per unit, against the 0.22 the card assumes. No errors were foun
 - Standings graphic: the best individual games of last night (the week on Sundays), ranked by Game Score, with a strip
   showing where each game sits in the season's distribution and notes for the season's top scoring game and triple-doubles.
 - Recap: the "Game Score" comparison in "The fine print" note under the rotation table, and the facts file.
-- Tonight card: each injured player's value (model 14).
+- Tonight card: each injured player's value (model 14). In version 3 (Dec 12, 2026, proposed) the value is Game Score
+  per 48 minutes alone (`nba/availability.py`, `GS_COEF` 0.393 points per 48 per point of Game Score per 48); a half
+  lineup plus-minus was tested and tied it on unseen games.
 
 ## Data
 Player box scores (`nba/data/player_box.csv`, ESPN): minutes, points, field goals and free throws made and attempted,

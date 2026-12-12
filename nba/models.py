@@ -30,6 +30,10 @@ HCA_FIXED = 2.5     # long-run NBA home edge, points per 100; the home edge used
 HALF_LIFE = 40      # days: recency weight of each game in the rating
 PRIOR_CSV = ROOT / "ref" / "prior_2025_26.csv"   # last season's adjusted net rating (Basketball-Reference NRtg/A)
 PRIOR_REG = 0.5     # regress last season halfway
+AVAILABILITY = True # rate teams by who played (model 14 v3, Dec 12 2026): each past game's margin is first corrected
+                    # for the players a team was missing that night relative to its full-strength roster
+                    # (availability.past_adjustment x availability.K_R), so the rating means "at full strength" and
+                    # tonight's absences are charged once, in predict.py. False = the rating as it was before.
 LAM_PRIOR = 6.0     # ridge weight on that prior at opening night, in games
 FADE_GP = 25        # the prior fades to nothing by this many games played (league average)
 LAM_FLOOR = 8.0     # after that: plain shrink toward an average team
@@ -134,8 +138,13 @@ def rating(asof=None):
     Basketball-Reference's adjusted net rating) with the weight of LAM_PRIOR games on opening night; the prior fades
     linearly to nothing by FADE_GP games played, after which teams are pulled toward an average team with weight
     LAM_FLOOR. The home edge used is half this season's fitted edge and half HCA_FIXED, since a few hundred games pin
-    the edge down poorly. Opening night: the ratings are the prior and pace is last season's."""
-    key = asof or "all"
+    the edge down poorly. Opening night: the ratings are the prior and pace is last season's.
+
+    With AVAILABILITY (default), each game's margin is first corrected for the players each team was missing that
+    night, valued as of `asof` against the team's full-strength roster as of `asof` (availability.past_adjustment):
+    net - K_R x (home missing value - away missing value) x 100 / possessions. A team that has played without its
+    star is rated as it is with him, and a player traded away is taken out of his old team's past games."""
+    key = (asof or "all", AVAILABILITY)
     if key in _RATING:
         return _RATING[key]
     x = tg()[tg().home]
@@ -149,7 +158,14 @@ def rating(asof=None):
     fade = max(0.0, 1 - 2 * len(x) / n / FADE_GP)               # average games played = 2 x home games / teams
     pr = np.r_[fade * prior().reindex(teams).fillna(0.0).values, 0.0]
     Pm = np.eye(n + 1) * (LAM_PRIOR * fade + LAM_FLOOR * (1 - fade)); Pm[n, n] = 0.1
-    b = np.linalg.solve(X.T @ (X * w[:, None]) + Pm, X.T @ (w * x.net.values) + Pm @ pr)
+    y = x.net.values
+    if AVAILABILITY and len(x):
+        import availability as AV                     # imported here: availability imports this module
+        adj = AV.past_adjustment(asof)
+        zh = np.array([adj.get((g, t), 0.0) for g, t in zip(x.game_id.astype(str), x.team)])
+        za = np.array([adj.get((g, t), 0.0) for g, t in zip(x.game_id.astype(str), x.opp)])
+        y = y - AV.K_R * (zh - za) * 100 / x.poss.values
+    b = np.linalg.solve(X.T @ (X * w[:, None]) + Pm, X.T @ (w * y) + Pm @ pr)
     r = pd.Series(b[:n], index=teams); r -= r.mean()
     pace = float(x.poss.mean()) if len(x) else PACE_LAST_SEASON   # opening night: last season's pace
     _RATING[key] = (r, 0.5 * float(b[n]) + 0.5 * HCA_FIXED, pace)
@@ -443,8 +459,10 @@ def swing_profile(gid, pre_margin=0.0):
 
 # Everything the swing values depend on. Change SWING_DATA_VERSION when the play-by-play cleaning or the pregame margin
 # changes (v2: running scores rebuilt from scoring plays; v3: shared rating with back-to-backs and the day's cached
-# injury report, every game from opening night; both Dec 9 2026). The cache rebuilds whenever this key differs.
-SWING_DATA_VERSION = 3
+# injury report, every game from opening night; both Dec 9 2026; v4: rating by who played and the availability
+# layer, Dec 12 2026; v5: the availability layer as retested after the Model Reviewer's block, same day). The cache
+# rebuilds whenever this key differs.
+SWING_DATA_VERSION = 5
 def swing_key():
     return (f"sigma={SIGMA}|b2b={B2B}|hca={HCA_FIXED}|sigma_live={SIGMA_LIVE}|tau_exp={TAU_EXP}|poss_val={POSS_VAL}"
             f"|data=v{SWING_DATA_VERSION}")

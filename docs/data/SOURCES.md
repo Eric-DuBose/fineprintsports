@@ -40,3 +40,13 @@ Actions artifacts by `.github/workflows/data-pull.yml`, never committed.
 - If we show odds or picks next to sportsbook prices, the post carries "Gamble responsibly. 21+." (The Odds API
   suggests 18+; US legal age is 21 in most states.)
 - Re-check these terms in every monthly refinement (docs/models/REFINEMENT.md, step 2): free tiers change.
+
+## NHL pregame news (added Dec 12, 2026; docs/whitepapers/review/nhl-injuries.md)
+
+| Source | Used for | Terms, in short | Status |
+|---|---|---|---|
+| ESPN NHL injury report (site.api.espn.com/apis/site/v2/sports/hockey/nhl/injuries) | players listed out, on injured reserve or suspended, for tonight's projected lineup (nhl/game/news.py) | ESPN's public feed, no key; the NBA card has read the same feed for its sport since Dec 9. We commit only who is listed and the status (nhl/game/data/news/), never ESPN's file or comment text | **In use, shadow only**: the news-aware win chance is logged, not posted, until Eric decides. Credit "Data: ESPN" if it is ever posted |
+| NHL rosters (api-web.nhle.com/v1/roster/{team}/current) | a player counts "back" only when he is on the NHL roster again | NHL public API, as above | In use (same pull) |
+| NHL game center boxscore starter flag; ESPN scoreboard probables | confirmed starting goalies | NHL public API; ESPN public feed | **Off** (news.GOALIES_NHL, GOALIES_ESPN) until the model-review "nhl-news-sample" job shows the format before puck drop |
+| Daily Faceoff starting goalies | confirmed starting goalies | no terms of use page found on the site (Dec 12) | **Skip** until Rights and Compliance clears it |
+| NHL shift charts (api.nhle.com/stats/rest/en/shiftcharts) | on-ice players for a skater defensive rating | NHL public API; not yet reviewed | Proposed for the Jan 2 refinement; terms check first |

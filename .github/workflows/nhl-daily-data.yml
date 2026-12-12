@@ -1,16 +1,25 @@
 # Every morning: this season's NHL schedule, lineups, goalie starts and scratches (nhl/game/fetch_games.py), committed
 # to main so the pregame win model v3 (nhl/game/pregame_v3.py) sees last night's starters and lineups and tonight's
 # games before the NHL desk builds the tonight card. Play-by-play for finished games arrives with nhl-live.yml.
-# Posts nothing. Data: NHL public API.
+# Job "news" (11:30 AM and 5:30 PM ET): the ESPN injury report and NHL rosters for the pregame model's lineup and goalie
+# projection (nhl/game/news.py, docs/whitepapers/review/nhl-injuries.md); commits only nhl/game/data/news/news_<date>.json
+# (who is listed out, with our NHL ids; NHL roster ids), never ESPN's own file or text.
+# Posts nothing. Data: NHL public API; injury report: ESPN.
 name: NHL daily data
 
 on:
   schedule:
     - cron: "30 9 * * *"    # 4:30 AM ET (EST): every game from last night is final
+    - cron: "30 16 * * *"   # 11:30 AM ET: injury report after morning skates (job news)
+    - cron: "30 22 * * *"   # 5:30 PM ET: injury report before the evening slate (job news)
   workflow_dispatch:
     inputs:
       edge:
         description: "Also refresh the NHL EDGE team summaries"
+        type: boolean
+        default: false
+      news_only:
+        description: "Only pull today's injury report and rosters (job news)"
         type: boolean
         default: false
 
@@ -23,6 +32,7 @@ concurrency:
 
 jobs:
   pull:
+    if: (github.event_name == 'schedule' && github.event.schedule == '30 9 * * *') || (github.event_name == 'workflow_dispatch' && !inputs.news_only)
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -37,5 +47,24 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           git add nhl/game/data/games_*.csv nhl/game/data/lineups_*.csv.gz nhl/game/data/scratches_*.csv.gz nhl/game/data/edge
           git commit -m "NHL daily data [skip ci]" || exit 0
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
+
+  news:
+    if: (github.event_name == 'schedule' && github.event.schedule != '30 9 * * *') || (github.event_name == 'workflow_dispatch' && inputs.news_only)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Pull the injury report and rosters
+        run: python3 nhl/game/news.py
+      - name: Commit the day's news file
+        run: |
+          git config user.name "fineprint-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add nhl/game/data/news/news_*.json 2>/dev/null || true
+          git commit -m "NHL news [skip ci]" || exit 0
           git pull --rebase origin "${GITHUB_REF_NAME}"
           git push origin "HEAD:${GITHUB_REF_NAME}"

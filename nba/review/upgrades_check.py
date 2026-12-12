@@ -217,18 +217,20 @@ def sim_test(priors, sd):
 def same_game_check():
     """Every 2026-27 game date: the recap's pregame call (predict.pregame), the card's call (predict.predict as
     tonight.prepare makes it) and the season sim's per-game chance (season_sim.run) for the same game and day, plus
-    the production rating against the parametric copy scored above."""
+    the production rating against the parametric copy scored above (on the margins models.rating reads:
+    common.rated_games). Since Dec 12 2026 the sim adds the same availability term as the card, so the sim is compared
+    with the card's final chance; before, with the card's chance before injuries."""
     M, P, SS = C.M, C.P, C.SS
     from teams import abbr
-    G = M.GAMES.sort_values("date_et"); diffs = {"recap_vs_card": 0.0, "sim_vs_card_before_injuries": 0.0, "rating_vs_copy": 0.0}
-    g = C.current_games(); n = 0
+    G = M.GAMES.sort_values("date_et"); diffs = {"recap_vs_card": 0.0, "sim_vs_card": 0.0, "rating_vs_copy": 0.0}
+    n = 0
     for d in sorted(G.date_et.unique()):
-        cp = C.ridge(g, d, prior=C.prior_2025_26(), lam0=SS.LAM, fade_gp=SS.FADE_GP, lam_floor=SS.LAM_FLOOR)
+        cp = C.ridge(C.rated_games(d), d, prior=C.prior_2025_26(), lam0=SS.LAM, fade_gp=SS.FADE_GP, lam_floor=SS.LAM_FLOOR)
         r, hca, pace = M.rating(d)
         diffs["rating_vs_copy"] = max(diffs["rating_vs_copy"], float((r - cp[0].reindex(r.index)).abs().max()),
                                       abs(hca - (0.5 * cp[1] + 0.5 * M.HCA_FIXED)))
         rt, prof = P.ratings(d), P.profile(d)
-        inj = P.fetch_injuries(d, fetch=False); vals = P.player_values(d) if inj else None
+        inj = P.fetch_injuries(d, fetch=False); vals = P.player_values(d) if (inj and not M.AVAILABILITY) else None
         today = G[G.date_et == d]
         rec = {}
         for x in G[G.date_et < d].itertuples():
@@ -241,9 +243,10 @@ def same_game_check():
             b2b = [t for t in (x.home, x.away) if M.back_to_back(t, d)]
             card = P.predict(x.home, x.away, d, rating=rt, prof=prof, b2b=b2b, inj=inj, vals=vals)
             recap = P.pregame(x.home, x.away, d)
-            pre_inj = M.pregame_wp(x.home, x.away, rt, b2b_home=x.home in b2b, b2b_away=x.away in b2b)[0]
+            sim_ref = card["p_home"] if M.AVAILABILITY else \
+                M.pregame_wp(x.home, x.away, rt, b2b_home=x.home in b2b, b2b_away=x.away in b2b)[0]
             diffs["recap_vs_card"] = max(diffs["recap_vs_card"], abs(recap["p_home"] - card["p_home"]))
-            diffs["sim_vs_card_before_injuries"] = max(diffs["sim_vs_card_before_injuries"], abs(ps[(abbr(x.home), abbr(x.away))] - pre_inj))
+            diffs["sim_vs_card"] = max(diffs["sim_vs_card"], abs(ps[(abbr(x.home), abbr(x.away))] - sim_ref))
             n += 1
     return {"games": n, "max_abs_difference": {k: float(f"{v:.2e}") for k, v in diffs.items()}}
 

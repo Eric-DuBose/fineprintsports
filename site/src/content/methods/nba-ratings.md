@@ -2,8 +2,8 @@
 title: "NBA ratings, expected wins and pregame odds"
 dek: "How we turn scoring margins into a team rating, a projected record and a chance to win tonight."
 sport: nba
-version: "2.0"
-updated: 2026-12-09
+version: "3.0"
+updated: 2026-12-12
 order: 40
 ---
 
@@ -11,8 +11,11 @@ order: 40
 Our NBA standings show each team's expected wins from its scoring margin and a projected final record, and every NBA
 graphic that gives a chance to win uses one team rating. Since December 9, 2026 the tonight preview, the recap's
 pregame line and the standings projection all read the same rating, so they give the same chance for the same game on
-the same day (the preview and the recap also subtract the same injury cost). Tested on four past seasons the rating had
-never seen (4,923 games), its Brier score is 0.2136, against 0.2174 and 0.2166 for the two ratings it replaced.
+the same day. Since version 3 the rating describes each team at full strength, and the preview, the recap and the
+projection all charge the same expected absences for each game, read from the same morning injury report (a daily check
+stops the run if they disagree). Tested on four past seasons the rating had never seen (4,923 games), version 2's Brier
+score is 0.2136, against 0.2174 and 0.2166 for the two ratings it replaced; version 3 improves on version 2 with a
+simulated morning report (log loss -0.0056, 95% interval -0.0084 to -0.0029, all 5,278 test games).
 
 ## Expected wins (xW)
 For a team with points scored $PF$ and allowed $PA$ over $GP$ games,
@@ -63,13 +66,18 @@ $\lambda = 6f + 8(1 - f)$: worth six games of last season at the start, then a p
 games count more (40-day half-life). Ratings are centered to mean zero. On opening night the ratings are the prior and
 league pace is last season's 102.5 possessions.
 
+Each past game's margin is first corrected for the players a team was missing that night: 0.95 times the drop in team
+strength from those absences (see "Who plays tonight" below), in points per 100 possessions. A team that has played
+weeks without its best player is rated as it is with him, and a player traded away no longer counts in his old team's
+games.
+
 ## Pregame win probability
 Home court used is half this season's fitted $\hat\eta$ and half the long-run 2.5 points per 100 (currently 1.8 per 100).
-With league pace $\bar P$ possessions per game, $b = 1$ for a team that played the day before, and $I$ the injury cost
-below, the expected home margin and the chance are
+With league pace $\bar P$ possessions per game, $b = 1$ for a team that played the day before, and $D$ each team's
+expected strength tonight minus its full strength (below), the expected home margin and the chance are
 
 $$
-\mu = \Big(\hat r_h - \hat r_a + \tfrac12\hat\eta + \tfrac12 \cdot 2.5\Big)\frac{\bar P}{100} - 2.5\,b_h + 2.5\,b_a - I_h + I_a ,
+\mu = \Big(\hat r_h - \hat r_a + \tfrac12\hat\eta + \tfrac12 \cdot 2.5\Big)\frac{\bar P}{100} - 2.5\,b_h + 2.5\,b_a + 0.7\,\mathrm{clip}(D_h - D_a, \pm 12) ,
 \qquad
 \Pr(\text{home win}) = \Phi\!\left(\frac{\mu}{11.5}\right).
 $$
@@ -80,20 +88,43 @@ The 2.5-point back-to-back cost is what past seasons show (2.7 points, standard 
 
 The tonight preview prints this chance, and its projected score is built from both teams' pace, offense and defense,
 then shifted so the projected margin equals $\mu$. The recap header prints the same chance for the same game, using the
-injury report saved when the preview was made (never a later one). The standings simulation uses $\mu$ without the
-injury term.
+injury report saved when the preview was made (never a later one). The standings simulation uses the same $\mu$ for
+each remaining game, with absences carried forward as described below.
 
-## Injury cost
-For each player ESPN's report lists for a team, the cost is 0.22 times his Game Score per game above 5, scaled by his
-minutes per game over 32, from his games this season before the date (at least 5 games). A player listed out or
-suspended counts in full; questionable, doubtful or day-to-day counts half. Players worth under 0.5 points are left out
-and a team's total is capped at 6 points. The report has no player ids, so players are matched by team and name. The
-preview names priced players and says injuries were counted only when at least one was. Tested on four past seasons with
-the players who actually sat, the cost improved the Brier score from 0.2136 to 0.2105; that test knows who sat after the
-fact, so it is an upper bound.
+## Who plays tonight
+**Player value.** Each player gets a value in points per 48 minutes from his Game Score (John Hollinger's box-score
+summary) per 48 minutes, this season plus earlier seasons at half weight. We also tested a half-and-half mix with a
+regularized plus-minus built from every lineup stretch; on games the model had not seen it did no better than Game
+Score alone, so the simpler value is used.
+
+**Chance he sits.** Listed out or suspended on ESPN's report: certain, except 86% for a player listed out who has
+missed his team's last five or more games (31 of 36 such players sat on two days we checked; the ones who played were
+coming back from long absences). Listed day-to-day: 45% (7 of 16 sat on the same two days), or more if he has been
+missing games. Not listed but missed his team's last game: 54%; the chance rises with the run of missed games, to 89%
+after 6 to 10 and 97% after 21 or more (from the 2017-18 to 2021-22 seasons). Everyone else plays. The roster is every
+player with minutes for the team this season. Report entries are matched by ESPN player id, or by team and name when
+the report has no id.
+
+**Minutes.** A team at full strength fills 240 minutes from the top of its rotation. A missing player's minutes go down
+the depth chart to the players behind him, and the team's strength is the minute-weighted value of who plays. $D$ is the
+difference from full strength, and the margin moves 0.7 points per point of the gap between the two teams (counted
+at most 12 points, a limit no game has reached). The two multipliers, 0.95 and 0.7, were fitted on the 2017-18 to
+2021-22 seasons with simulated morning reports, the same kind of information the preview has.
+
+The preview names each player whose own absence is worth half a point or more, in whole points. Tested walk-forward on
+2022-23 to 2026-27 (5,278 games) with ten simulated morning reports per game, log loss improved by 0.0056 (95% interval
+0.0029 to 0.0084); with only the run of missed games and no report, by 0.0038 (0.0006 to 0.0071). Knowing exactly who
+sat, the gain is 0.0077. The 2024-25 season came out worse than version 2.
+
+**Standings projection.** A player listed out with a time frame in the report ("re-evaluated in two weeks", "out for
+the season") keeps tonight's chance of sitting until then, counted from the day the news first appeared (not from
+today), and the time frame is dropped once he has played since; anyone else who is missing games comes back at the
+rates above, so a player who missed one game is likely back within a week and one who has missed 20 stays out for
+weeks.
 
 ## Validation
-Walk-forward: each game is predicted from ratings fit only on earlier games.
+Walk-forward: each game is predicted from ratings fit only on earlier games. The table below is version 2 (no
+availability); version 3's tests are above and in the whitepaper.
 
 | Games | This rating | Recap rating before Dec 9 | Preview rating before Dec 9 |
 |---|---|---|---|
@@ -106,17 +137,31 @@ from November 10 the new rating is slightly behind (0.229 against 0.224). A bett
 our ratings (0.194 on 2025-26).
 
 ## Limitations
-- The injury cost is a box-score value; it ignores defense and cannot see late scratches after the preview is made.
+- The morning report goes stale: players listed out sometimes play, and late scratches after the preview are missed.
+- Past seasons have no saved injury reports, so the report was simulated from two days of real ones. From December 13
+  both versions' numbers are logged for every game and compared each month.
+- 2024-25 came out worse than version 2: rating a team at full strength credits it for players it chooses to sit
+  (several teams rested stars for long stretches that season).
+- Return dates are read from the report's wording; our saved reports start December 8, 2026.
+- On about one night in nine a team rates slightly above full strength, when a low-value player sits and his minutes go
+  to bench players the value rates higher.
+- A betting line is still more accurate than our number.
 - No travel, time zones or rest beyond back-to-backs.
 - The preseason prior file is replaced each summer; until it is, last season's ratings stand in.
 - This season's home edge is small (home teams have won 51%), and home favorites have come in below their chances.
 
 ## Reproduce
 `nba/model.py` (xW, FPR, the old projection formula), `nba/models.py` (`rating`, `pregame_wp`; run it to print the
-validation), `nba/predict.py` (preview, injuries, `pregame`; run it to print its walk-forward validation),
+validation), `nba/predict.py` (preview, `pregame`; run it to print its walk-forward validation), `nba/availability.py` and
+`nba/players.py` (player values, who plays, minutes), `nba/season_sim.py` (projection),
 `nba/review/upgrades_check.py` (the tests above).
 
 ## Changelog
+- **3.0 (Dec 12, 2026):** ratings describe each team at full strength; tonight's absences are priced once with each
+  player's Game Score value, a chance that each player sits from the report and his recent missed games, and his
+  minutes passed down the depth chart. The standings projection carries long absences forward, with return dates
+  counted from the news, and reads the same morning report as the preview. The recap's pregame chance is shown in whole
+  percents. Replaces the Game Score injury cost.
 - **2.0 (Dec 9, 2026):** one rating for the preview, the recap and the standings simulation: preseason prior that fades
   by 25 games, real margin only, home court half fitted and half 2.5 per 100, back-to-back 2.5 points, chance scale
   11.5. Injuries now matched by team and name, suspensions count as out.
@@ -132,4 +177,7 @@ validation), `nba/predict.py` (preview, injuries, `pregame`; run it to print its
 - Hoerl, A. E. and Kennard, R. W. (1970). Ridge regression: biased estimation for nonorthogonal problems. *Technometrics* 12(1), 55-67.
 - Massey, K. (1997). Statistical models applied to the rating of sports teams. Undergraduate thesis, Bluefield College.
 - Stern, H. (1991). On the probability of winning a football game. *The American Statistician* 45(3), 179-183. (Normal margin model.)
+- Rosenbaum, D. T. (2004). Measuring how NBA players help their teams win. 82games.com. (Adjusted plus-minus.)
+- Sill, J. (2010). Improved NBA adjusted +/- using regularization and out-of-sample testing. MIT Sloan Sports Analytics Conference.
+- Hollinger, J. (2005). *Pro Basketball Forecast.* Potomac Books. (Game Score.)
 - Brier, G. W. (1950). Verification of forecasts expressed in terms of probability. *Monthly Weather Review* 78(1), 1-3.

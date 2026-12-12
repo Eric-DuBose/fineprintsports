@@ -63,9 +63,20 @@ jobs:
         run: |
           D=${{ steps.d.outputs.date }}; L=${{ steps.d.outputs.last }}
           mkdir -p graphics/nba/standings graphics/nba/tonight
+          # the injury report first: the season sim (standings.py), the card and the recap must read the same report
+          # (Model Reviewer F1, Dec 12 2026); saved as nba/data/injuries_$D.json
+          python nba/predict.py --injuries $D
           python nba/standings.py --csv nba/data/standings_$L.csv --through $L --out graphics/nba/standings/nba_standings_$D.png
           if [ "$(wc -l < nba/data/slate_$D.csv)" -gt 1 ]; then
             python nba/tonight.py --date $D --out graphics/nba/tonight/nba_tonight_$D.png
+            # one number per game: the sim's chance for tonight's games must equal the card's. If the report only
+            # arrived when the card rendered, re-run the projection on it once; a second mismatch fails the run
+            # before anything is committed.
+            if ! python nba/one_number.py --date $D; then
+              echo "::warning::season sim and card read different injury reports; re-rendering the standings"
+              python nba/standings.py --csv nba/data/standings_$L.csv --through $L --out graphics/nba/standings/nba_standings_$D.png
+              python nba/one_number.py --date $D || { echo "::error::NBA one-number check failed for $D (see above)"; exit 1; }
+            fi
           else
             echo "No NBA games on $D"
           fi

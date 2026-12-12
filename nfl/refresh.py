@@ -5,6 +5,9 @@ Usage: python nfl/refresh.py            (download + score 2026 + update the rari
 
 Writes (all under nfl/, raw/ is git-ignored):
   raw/pbp_2026.csv.gz, raw/games.csv, raw/rosters/rosters_2026.csv
+  raw/avail/  injuries, snap counts, weekly rosters (2025-26) and player stats (2026) for sim.py's player availability
+              (sim.run also pulls them itself when they are missing or more than 6 hours old; a failed
+              download keeps the earlier copy)
   data/pbp_2026_house.pkl    2026 plays with house EP/EPA, FG make prob, leverage index
   data/game_table.pkl        2026 rows rebuilt from the house win probability; 2022-25 rows kept as they are
                              (python nfl/build_game_table.py rebuilds every season)
@@ -32,6 +35,11 @@ def download():
         tmp = pathlib.Path(tempfile.mkdtemp())  # raw.githubusercontent blocked: fall back to git
         subprocess.run(["git", "clone", "-q", "--depth", "1", "https://github.com/nflverse/nfldata.git", str(tmp / "nd")], check=True)
         shutil.copy(tmp / "nd/data/games.csv", RAW / "games.csv")
+    import availability   # injuries, snap counts, weekly rosters, player stats for sim.py's player availability
+    st = availability.ensure(SEASON, max_age_h=0)   # a failed download keeps the earlier copy (swap on success)
+    if st["failed"]:
+        print("WARNING availability files failed:", ", ".join(st["failed"]),
+              "(earlier copies kept: " + (", ".join(f"{f} {st['age_h'][f]:.0f}h old" for f in st["failed"] if f in st["age_h"]) or "none") + ")")
     if not ok:
         sys.exit("nflverse download failed")
 

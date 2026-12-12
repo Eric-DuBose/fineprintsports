@@ -63,7 +63,41 @@ points wide) and projected inputs add about 1.6 more, so a decimal claims precis
 - **Starters are projected** unless `STARTERS` is filled from NHL.com. The projection is weakest in a team's first
   game of a season (goalie history carries over the summer: right about half the time) and for teams with only one
   goalie in their last 10 starts.
-- Lineups are projected as the team's last lineup until the game is played. Skater value is offense only (no shifts).
+- Lineups are projected as the team's last lineup until the game is played, so a player hurt last night counts as
+  playing and a returning star as absent for one game. Skater value is offense only (no shift data). The injury-report
+  number is computed and logged but not posted (next section).
+
+### Injuries, lineups and goalies (December 12 review; docs/whitepapers/review/nhl-injuries.md)
+Eric asked how much the model counts current injuries and each missing player. The lineup input is
+
+$$\text{lu}_t = \sum_{i \in \text{tonight}} v_i - \frac{18}{\sum_j c_j/k} \sum_{j \in \text{last } k \le 10} \frac{c_j}{k} v_j, \qquad
+\text{lu\_gap} = \text{lu}_h - \text{lu}_a,$$
+
+where $c_j$ counts skater $j$'s games in the team's last $k$ lineups and $v$ is the skater's shrunk offense per game
+(individual xG plus half the assists). Its weight is 0.315 logit per unit: about 2.3 points for a one-SD gap, 5.5 to 5.7
+points at the 1st/99th percentile, 5.8 points for Connor McDavid ruled out at Ottawa on Dec 12.
+
+`nhl/game/availability.py` and `nhl/game/news.py` (Dec 12) add three options, tested walk-forward with the development
+seasons choosing (`nhl/review/injuries_review.py`):
+- **Tonight's lineup from the injury report.** Last lineup, minus players the ESPN report lists out, plus players back
+  on the NHL roster from an unlisted absence, refilled from the last 10 games' most used spares; goalies listed out are
+  not projected. On a simulated midday report it cuts lineup misses from 1.03 to 0.90 per team-game and lifts the
+  goalie projection from 63-66% to 64-67% right. Log loss: -0.14 [-0.69, +0.44] thousandths on 2022-25, +0.47 [-0.49,
+  +1.49] on 2025-27. Computed by `slate()` and logged to `data/models/nhl_pregame_news_shadow.csv`; not posted
+  (`pregame_v3.USE_NEWS = False`) until Eric decides.
+- **Skater value from ice time** ($v_i = \beta_{pos}\,\text{TOI}_i$ per game, $\beta$ from the within-team-season
+  regression of 5v5 xG differential on the dressed skaters' ice time, earlier seasons only; 2026-27: 0.0079 forwards,
+  0.0056 defensemen per minute). Predicts the xG differential change from a lineup change better than offense (+1.74
+  [+0.76, +2.66] thousandths of R squared) but not wins (+0.50 dev, +0.16 test). No skater stat predicts xG against.
+  Dropped.
+- **Season lineup reference** (compare tonight with the average lineup behind the season xG rating, against double
+  counting a long absence): -1.87 [-2.96, -0.74] on 2022-25, +1.01 [-0.97, +3.18] on 2025-26, +0.67 on both test
+  seasons; lineup push up to 0.39 logit. Dropped.
+
+Production gap (definition of done, item 6): posting from the last lineup and projected goalies instead of the real
+ones changes test-season log loss by -0.64 [-3.07, +1.84] thousandths; with the report, -0.17 [-2.24, +1.94]. Confirmed
+starting goalies would enter the existing STARTERS input once a source is verified (`news.GOALIES_NHL`,
+`news.GOALIES_ESPN`, both off; Daily Faceoff fails the terms check).
 
 The sections below document version 2, which v3 builds on.
 

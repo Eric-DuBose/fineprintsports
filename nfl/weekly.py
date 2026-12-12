@@ -423,7 +423,28 @@ def sim_for(games_csv):
     key = str(games_csv)
     if key not in _SIM:
         _SIM[key] = SIM.run(games_csv, S=N_SIM)
+        st = _SIM[key].get("availability")
+        print(f"quarterback rule: {'player availability, ' + st if SIM.avail_used(st) else 'flat (' + str(st) + ')'}")
+        if fallback(_SIM[key]):
+            print("WARNING the availability model is switched on but its data did not load: this run uses the flat "
+                  "quarterback rule, and the graphic and its JSON say so")
+        sh = _SIM[key].get("shadow")
+        if sh is not None: print(f"shadow availability model: {sh.get('status')}, {len(sh.get('games', []))} games logged")
     return _SIM[key]
+
+
+def fallback(R):
+    """True when sim.AVAIL is on but the run fell back to the flat quarterback rule (Model Reviewer finding 1)."""
+    return SIM.AVAIL and not SIM.avail_used(R.get("availability"))
+
+
+FALLBACK_NOTE = "This week's quarterback changes use the simpler flat rule: the player data did not refresh."
+
+
+def model_note(R):
+    """What priced the quarterback changes in this run, for the post's JSON (never for the caption)."""
+    return {"qb_rule": "availability" if SIM.avail_used(R.get("availability")) else "flat",
+            "availability": R.get("availability"), "fallback": fallback(R)}
 
 
 def pc(x, nd=0):
@@ -479,7 +500,7 @@ def standings(games_csv, date, out):
             f'<tr><td class="tm">{nm(t)}</td><td class="num">{pc(TM[t]["playoffs"])}</td><td class="num">{pc(TM[t]["division"])}</td>'
             f'<td class="num">{pc(TM[t]["seed1"])}</td><td class="num">{pc(TM[t]["conf"])}</td>'
             f'<td><div class="dot"><i style="left:{TM[t]["sb"] / mx * 62:.0f}%;background:{ink(t)}"></i>'
-            f'<em>{TM[t]["sb"] * 100:.1f}%</em></div></td></tr>' for t in ts)
+            f'<em>{pc(TM[t]["sb"])}</em></div></td></tr>' for t in ts)
         return (f'<div><table><thead><tr><th class="l">{c}</th><th>PLAYOFFS</th><th>DIVISION</th><th>#1 SEED</th><th>CONF.</th>'
                 f'<th class="fp">SUPER BOWL</th></tr></thead><tbody>{rows}</tbody></table></div>')
 
@@ -494,7 +515,7 @@ def standings(games_csv, date, out):
       <footer><div><span class="sb" style="margin-right:4px">1</span>division winner (seeds 1-4)<span style="margin:0 7px">·</span><span class="sb wc" style="margin-right:4px">5</span>wild card (5-7)
           <span style="margin:0 7px">·</span><b>PROJ</b> most likely final record<br>
           <b>Ties in record</b> are broken by the NFL's procedure: head-to-head, division and conference record, common games, strength of victory and schedule, then points. Net touchdowns and the coin toss are left out.<br>
-          Playoffs, #1 seed, conference and Super Bowl odds come from the same simulation.</div>
+          Playoffs, #1 seed, conference and Super Bowl odds come from the same simulation.{('<br>' + FALLBACK_NOTE) if fallback(R_) else ''}</div>
         <div style="text-align:right;white-space:nowrap"><b>PROJ, odds</b> Fine Print season simulation<br>Data: nflverse</div></footer>
     </div>"""
     shot(body, out, ST_CSS)
@@ -525,7 +546,7 @@ def standings(games_csv, date, out):
            f"points for and against, differential, streak, most likely final record and playoff odds, plus a Super Bowl odds table "
            f"for each conference from {N_SIM:,} simulations. Top Super Bowl odds: "
            + ", ".join(f"{NICK[t]} {v['sb'] * 100:.0f} percent" for t, v in top) + ".")
-    return {"text": text, "alt": alt[:1000], "facts": facts, "headline": headline, "plain": plain}
+    return {"text": text, "alt": alt[:1000], "facts": facts, "headline": headline, "plain": plain, "model": model_note(R_)}
 
 
 # ---------------------------------------------------------------- schedule (Wednesday)
@@ -575,16 +596,22 @@ def score_pick(gm, games_csv):
 
 
 def season_record(games_csv, wk):
-    """Walk-forward record of our picks this season, every finished game before week wk (nfl/pick_record.py),
-    plus the most recent finished week on its own. None when there is nothing to report yet."""
+    """Our record this season before week wk, graded from the frozen picks (nfl/pick_record.py ledger): the picks as
+    they were posted, and for the weeks before the preview launched a backtest of the model as it stood at launch. A
+    model change never rewrites it (Model Reviewer finding 6, Dec 12 2026). None when there is nothing to report yet."""
     import pick_record as PR
     G = pd.read_csv(games_csv, low_memory=False)
-    P = PR.picks(G, SEASON)
-    P = P[P.week < wk]
-    if P.empty:
-        return None
-    last = int(P.week.max())
-    return {"through": last, "all": PR.record(P), "last": PR.record(P[P.week == last])}
+    return PR.posted_record(G, SEASON, wk)
+
+
+def record_note(REC):
+    """Footer sentence on what the record counts."""
+    bt = REC.get("backtest_weeks") if REC else None
+    if not bt:
+        return "Record: our picks as posted; spread record is W-L-push."
+    span = f"Week {bt[0]}" if bt[0] == bt[1] else f"Weeks {bt[0]}-{bt[1]}"
+    return (f"Record: {span} replay the model as it stood at launch, each week from earlier games only; later weeks are "
+            f"our picks as posted. Spread record is W-L-push.")
 
 
 def team_flags(tm, sw, now):
@@ -645,6 +672,7 @@ def schedule(games_csv, date, out):
         return f'<span class="t">{badge(R)}<b class="tn" style="color:{col}">{html.escape(NICK[t])}</b> <span class="rc">({wl(R)})</span></span>'
 
     rows, cur, picks, games_html = [], None, [], []
+    posted = []   # the lines this preview prints, frozen into the pick ledger once it posts (nfl/pick_record.py)
 
     def rk(r_):
         return "hi" if r_ <= 8 else "lo" if r_ >= 25 else ""
@@ -679,6 +707,10 @@ def schedule(games_csv, date, out):
         if pd.notna(x.spread_line):
             s_ = float(x.spread_line)
             mk = "Pick'em" if s_ == 0 else f"{NICK[x.home_team if s_ > 0 else x.away_team]} by {abs(s_):g}"
+        posted.append({"season": SEASON, "week": wk, "game_id": x.game_id, "away": x.away_team, "home": x.home_team,
+                       "pick": fav, "win_pct": round(max(p, 1 - p) * 100), "our_line": float(byh if gm["margin_med"] > 0 else -byh) + 0.0,
+                       "market_line": float(x.spread_line) if pd.notna(x.spread_line) else None,
+                       "model": "flat quarterback rule" if not SIM.avail_used(R_.get("availability")) else "player availability"})
         w_, l_ = score_pick(gm, games_csv)
         wn, ln_ = fav, (gm["away"] if fav == gm["home"] else gm["home"])
         picks.append(f"{NICK[wn]} {w_}, {NICK[ln_]} {l_}")
@@ -692,7 +724,7 @@ def schedule(games_csv, date, out):
         games_html.append((day, lambda z, t12=t12, hh=hh, tl=tl, sx=sx, cols=cols, fav=fav, p=p, mk=mk, modeled=modeled, wn=wn, w_=w_, ln_=ln_, l_=l_:
             f'<div class="g{" z" if z else ""}"><div class="time">{t12}<small>{"PM" if hh >= 12 else "AM"}</small></div>'
             f'<div class="tl">{tl}</div>{sx}'
-            f'<div class="pk" style="color:{cols[fav]};font-weight:700">{NICK[fav]}<br>{max(p, 1 - p) * 100:.1f}%</div>'
+            f'<div class="pk" style="color:{cols[fav]};font-weight:700">{NICK[fav]}<br>{pc(max(p, 1 - p))}</div>'
             f'<div class="stk"><div>{mk}</div><div>{modeled}</div></div>'
             f'<div class="stk"><div><b>{NICK[wn]} {w_}</b></div><div>{NICK[ln_]} {l_}</div></div></div>'))
     n = len(wkg)
@@ -739,8 +771,8 @@ def schedule(games_csv, date, out):
       <div class="chart"><div class="grp"><div></div><div>PASS YARDS</div><div>RUSH YARDS</div><div>POINTS</div><div>EPA PER PLAY</div><div></div></div><div class="hdr"><div>ET</div><div>MATCHUP</div><div>FOR</div><div>ALLOWED</div><div>FOR</div><div>ALLOWED</div><div>FOR</div><div>ALLOWED</div><div>FOR</div><div>ALLOWED</div><div>MODELED<br>WINNER</div><div>MARKET LINE<br>FINE PRINT LINE</div><div>OUR FINAL<br>SCORE PICK</div></div>
       <div class="rows">{''.join(rws)}</div></div>
       <footer><div>Per-game averages this season with NFL rank (<span style="color:#1E7A4C;font-weight:700">top 8</span>, <span style="color:#B4361B;font-weight:700">bottom 8</span>; allowed stats rank low to high). EPA per play: expected points added per pass, sack or run.<br>
-          Fine Print line: our expected margin. Score pick: the real NFL final closest to our line and total. Record: each week picked using only earlier games; spread record is W-L-push.<br>
-          Badge = seed today. All times ET. The Fine Print is not a betting service.</div>
+          Fine Print line: our expected margin. Score pick: the real NFL final closest to our line and total. {record_note(REC)}<br>
+          Badge = seed today. All times ET. The Fine Print is not a betting service.{(' ' + FALLBACK_NOTE) if fallback(R_) else ''}</div>
         <div style="text-align:right;white-space:nowrap">Data: nflverse</div></footer>
     </div>"""
 
@@ -760,16 +792,23 @@ def schedule(games_csv, date, out):
     if REC:
         facts["our_record"] = {"through_week": REC["through"], "straight_up": REC["all"]["su"], "vs_spread_w_l_push": REC["all"]["ats"],
                                f"week_{REC['through']}_straight_up": REC["last"]["su"], f"week_{REC['through']}_vs_spread": REC["last"]["ats"]}
+        if REC.get("backtest_weeks"):   # weeks before launch are a replay of the launch model, not posted picks
+            facts["our_record"]["weeks_replayed_before_launch"] = "{}-{}".format(*REC["backtest_weeks"])
     tags = f"#FinePrintSports #NFL #{TAG.get(A, NICK[A])} #{TAG.get(H, NICK[H])}"
     headline = f"NFL Week {wk}: our picks and final scores" + (", plus playoff scenarios" if has_sc else "")
     text = "\n\n".join([headline, hook(plain, facts, "NFL weekly preview", 200, model=TOP_MODEL), tags])
     alt = (f"The Fine Print NFL Week {wk} preview, part 1 of 2 (all {n} games across two images) with kickoff time (ET), records and seeds, the modeled winner and win chance, "
            f"the market line, our line and our final score pick. "
            + (f"Our record this season through Week {REC['through']}: {REC['all']['su']} picking winners, "
-              f"{REC['all']['ats']} against the spread. " if REC else "") +
+              f"{REC['all']['ats']} against the spread"
+              + (f" (Weeks {REC['backtest_weeks'][0]}-{REC['backtest_weeks'][1]} replay the model as it stood at launch)" if REC.get("backtest_weeks") else "")
+              + ". " if REC else "") +
            f"Game of the Week: {NICK[A]} at {NICK[H]}, {gday:%A}.")
     alt2 = (f"The Fine Print Week {wk} playoff scenarios: which teams can clinch a playoff spot or be eliminated with this week's results.")
-    res = {"text": text, "alt": alt[:1000], "facts": facts, "headline": headline, "plain": plain}
+    res = {"text": text, "alt": alt[:1000], "facts": facts, "headline": headline, "plain": plain,
+           "model": model_note(R_), "posted_picks": posted}
+    if R_.get("shadow") is not None:   # availability model in shadow: its lines for the same games, never printed
+        res["shadow"] = R_["shadow"]
     if parts[1]:
         res.update(png2=out2.name, alt2=(f"The Fine Print NFL Week {wk} preview, part 2 of 2: the rest of the week's games with our picks, "
                                           f"lines and final score picks.")[:1000])

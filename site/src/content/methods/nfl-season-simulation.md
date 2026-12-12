@@ -2,8 +2,8 @@
 title: "NFL season simulation: projected records, playoff odds and likely scores"
 dek: "How we play out the rest of the season 10,000 times to get final records, seeds, Super Bowl odds, the most likely score of each game and which games matter most."
 sport: nfl
-version: "1.2"
-updated: 2026-12-09
+version: "1.3"
+updated: 2026-12-12
 order: 40
 ---
 
@@ -47,8 +47,23 @@ $$m_g = h\cdot[\text{not neutral}] + (r_{\text{home}}+\varepsilon_{\text{home}})
 season. $q = 1$ when the nflverse schedule file names a different starter for the game and the usual one has at least
 three starts. The schedule file lists the coming week's starters before kickoff and leaves later weeks blank, so only
 next week's games carry the adjustment; the rest of the season is simulated with the usual starters. The 3.3 points
-were fit on 2013 to 2025 results. Tested on 2016 to 2026, each season with a value fit only on earlier seasons, it
-made our win chances better in every season.
+were fit on 2013 to 2025 results.
+
+**The listed starter is often wrong on Wednesday.** We build the Tuesday and Wednesday graphics from the starters the
+schedule file lists that morning. We rebuilt those listings for every week since 2021 from the file's history and
+compared them with who actually started: about 8% of listed team-games named the wrong quarterback, and about 29% of
+real changes of starter were not listed yet (22% to 24% in 2025 and 2026). That makes our posted win chances a little
+less accurate than a test that uses the real starters: about 0.003 of log loss, the same for every version we tried. We
+do not update a posted number when a listing changes later in the week.
+
+**Tested, not in the number: a value for each quarterback.** We built a version that prices each change by the two
+quarterbacks' expected points added per play this season and refits the ratings with past quarterback losses added
+back. Fit only on information available before each game and replayed with the Wednesday listings on 1,803 games of
+2020 to 2026, it improved log loss from 0.6391 to 0.6355, but the 95% interval of the gain (−0.0074 to +0.0002)
+includes a loss, so it does not pass our test and the 3.3-point rule stays. The new version runs alongside in shadow:
+its lines are logged next to every posted line so we can grade it on the games we actually post. Official injury
+reports and snap counts for the other positions (line, receivers, backs, front seven, secondary, kicker) were tested
+too and did not help with what we know on a Tuesday or Wednesday.
 
 The expected total is $t_g = 2\mu + 0.75\,(o_{\text{home}} + d_{\text{away}} + o_{\text{away}} + d_{\text{home}})$, clipped to 34 to 60. The 0.75 shrinks the scoring
 ratings a quarter further, because adding offense and defense ratings overshoots at the extremes. When the schedule file lists
@@ -94,8 +109,12 @@ rating gap with the shocked ratings: $P(\text{home wins}) = \Phi\big((h + r_{\te
 
 ## What we publish
 - **Most likely final record.** The mean simulated win total, rounded, shown as a record over the games that team plays. Ties already in the books stay.
-- **Playoffs, division, #1 seed, conference, Super Bowl.** The share of the 10,000 seasons in which each happened.
-- **Modeled line.** The median simulated margin, to the nearest half point. The **win chance** is the share of simulated games won.
+- **Playoffs, division, #1 seed, conference, Super Bowl.** The share of the 10,000 seasons in which each happened, as a whole percent.
+- **Modeled line.** The median simulated margin, to the nearest half point. The **win chance** is the share of simulated games won,
+  shown as a whole percent: with 10,000 simulations the share alone moves by about half a point from run to run.
+- **Our record.** Each pick is graded as it was posted: the team we named to win, and our printed line against the market line
+  printed beside it. Weeks 1 to 13 of 2026, before the preview launched, replay the model as it stood at launch, each week
+  using only earlier games, and the graphic says so. A later change to the model never rewrites a posted pick.
 - **Final score pick.** A score that really happens in the NFL, close to our line and expected total. For every (winner, loser)
   score with the winner between 10 and 49, we add the log of how often that final has happened since 2010 (smoothed) and
   subtract $\big((w-l) - |\tilde m|\big)^2/(2\cdot1.5^2)$ and $\big((w+l) - \tilde t\big)^2/(2\cdot3^2)$, where $\tilde m$ and $\tilde t$
@@ -107,6 +126,11 @@ rating gap with the shocked ratings: $P(\text{home wins}) = \Phi\big((h + r_{\te
   simulation results, not a mathematical clinch; we never call a clinch unless the league has.
 
 ## Changes
+- **1.3 (Dec 12, 2026):** no change to how win chances, lines or odds are computed. Win chances and Super Bowl odds now
+  print as whole percents. The season record on the preview is graded from the picks as posted, with the weeks before
+  launch labeled as a replay of the launch model (before, every week was recomputed with the current model). If the
+  player data behind the shadow model fails to download, the earlier copy is kept and the run says so. A value for each
+  quarterback and injury values for other positions were tested and are not in the number (above).
 - **1.2 (Dec 9, 2026):** a listed change of starting quarterback now costs a team 3.3 points in the coming week's games, and
   simulated totals spread wider (sd 13.5, was 9.5). Each was kept only after it beat the old version on seasons it had
   not seen. Today's playoff and seed odds moved by less than 2 points; win chances in Week 14 games with a quarterback
@@ -119,8 +143,9 @@ rating gap with the shocked ratings: $P(\text{home wins}) = \Phi\big((h + r_{\te
 - **1.0 (Dec 8, 2026):** first version.
 
 ## Limits and what comes next
-Injuries, depth charts and weather forecasts are **not in the model yet**; a change of starting quarterback enters only for the coming week
-and as one flat number, whoever the quarterbacks are. Weather enters only when the schedule file has it (usually game day). Ratings
+Injuries are not in the number beyond the flat 3.3 points for a listed change of starting quarterback, and that trusts the
+Wednesday listing, which missed about 29% of real changes since 2021. A per-player quarterback value and injury values for
+other positions were tested and did not pass; the quarterback value runs in shadow. Depth charts and weather forecasts are not in the model. Weather enters only when the schedule file has it (usually game day). Ratings
 start from half of last season's rating and then follow this season's games. The market
 spread shown beside our number is the point spread column of the nflverse schedule file, which is not our model and not an endorsement.
 Because ratings are fit on this year's games, early-season outputs are shrunk heavily toward average.

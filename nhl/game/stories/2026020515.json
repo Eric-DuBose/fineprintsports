@@ -1,0 +1,25 @@
+{
+ "fine_print": "Columbus outshot Montréal 26-22 and led in expected goals, 3.40 to 2.66. Montréal turned its 2.66 expected goals into five goals, while Columbus goalie C. Talbot stopped 17 of 21 shots.",
+ "vt": "Replaying every shot at league-average goaltending, Montréal wins 29.8% of the time. Montréal's finishing did the work: five goals on 2.66 expected goals, and J. Dobes stopped 24 of 26.",
+ "post": "Columbus had more shots and better chances than Montréal. Montréal still scored five times. Open the graphic to see how the goalies held up.",
+ "alt": "Scoreboard graphic for Montréal 5, Columbus 2, played in Columbus. It shows Columbus with 26 shots to Montréal's 22 and 3.40 expected goals to 2.66. Deserve to Win is 70.2% Columbus and 29.8% Montréal. Talbot saved 17 of 21, 1.8 goals fewer than expected. Dobes saved 24 of 26.",
+ "calls": [
+  [
+   "3.40",
+   "Expected goals for Columbus, to Montréal's 2.66"
+  ],
+  [
+   "-1.8",
+   "Goals saved above expected by C. Talbot, 17 of 21"
+  ],
+  [
+   "24-26",
+   "J. Dobes saves for Montréal, 82nd percentile of NHL starts"
+  ],
+  [
+   "70.2%",
+   "Columbus Deserve to Win share, to Montréal's 29.8%"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

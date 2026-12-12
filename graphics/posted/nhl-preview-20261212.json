@@ -1,0 +1,34 @@
+{
+  "x": [
+    "https://x.com/i/status/2131867368339255567"
+  ],
+  "x_done": true,
+  "bluesky": [
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4iuschksf2a"
+  ],
+  "bsky_refs": [
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4iuschksf2a",
+      "cid": "bafyreidfqte3egw4pxgh6wujodphooifgrit7micwccz4gf6dkfaskrcd4"
+    }
+  ],
+  "bluesky_done": true,
+  "updated_at": "2026-12-12T21:42:48.162568+00:00",
+  "copy_editor": [
+    {
+      "verdict": "FIX",
+      "problems": [
+        "The story lists seven games, but the graphic is card 1 of 4 and shows only Anaheim at Buffalo and Vegas at Toronto. The other five games can't be checked against the graphic, facts or alt text.",
+        "It reads as a list of matchups, with no hook and no mention of what the card shows. The graphic's real hook is checkable: Anaheim ranks 1st in power play and Buffalo 30th.",
+        "The facts say captions must not name a pick, favorite, odds, win chance, projected score or the model, so the fix leans on the power play ranking and leaves out the pick and score.",
+        "rewrite rejected: number 30 not in the caption, facts or alt text",
+        "The earlier rewrite used the rank 30, which is not in the caption, facts or alt text.",
+        "The caption names Florida at Detroit, Utah at Chicago, Washington at Colorado, Vancouver at Los Angeles and Nashville at Seattle, and none of those can be checked against the facts, alt text or graphic.",
+        "Thread rules bar picks, odds, projected scores and model talk, so the story is limited to the matchups and start time shown on the card."
+      ],
+      "before": "The rest of tonight's NHL games: Anaheim at Buffalo, Vegas at Toronto, Florida at Detroit, Utah at Chicago, Washington at Colorado, Vancouver at Los Angeles, Nashville at Seattle.\n#NHL",
+      "after": "Anaheim at Buffalo and Vegas at Toronto both drop the puck at 7:00 PM ET. Swipe for the rest of tonight's NHL games.\n\n#NHL",
+      "model": "claude-sonnet-5-5"
+    }
+  ]
+}

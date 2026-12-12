@@ -1,0 +1,122 @@
+{
+ "game_id": 2026020523,
+ "date": "2026-12-12",
+ "game": "STL@DAL",
+ "start_utc": "2026-12-13 01:00:00+00:00",
+ "posts": [
+  {
+   "png": "out/preview/2026-12-12_STL_at_DAL/inventory/01_pick.png",
+   "text": "🧵 1/4\nSt. Louis at Dallas, 8:00 PM ET at American Airlines Center. The Blues have won both meetings this season, 4-0 and 5-3. Dallas is 7-3-0 over its last 10 and St. Louis 6-3-1.\n#STLBlues #TexasHockey #NHL",
+   "text_bsky": "🧵 1/4\nSt. Louis at Dallas, 8:00 PM ET at American Airlines Center. The Blues have won both meetings this season, 4-0 and 5-3. Dallas is 7-3-0 over its last 10 and St. Louis 6-3-1.\n#STLBlues #TexasHockey #NHL",
+   "alt": "Grid of final scores for St. Louis at Dallas with how likely each score is. St. Louis beat Dallas 4-0 in Dallas and 5-3 at home earlier this season."
+  },
+  {
+   "png": "out/preview/2026-12-12_STL_at_DAL/inventory/08_little.png",
+   "text": "🧵 2/4\nThe Blues are 4-7-2 on the road, 26th in the NHL, and Dallas is 11-6-0 at home. Both teams are unbeaten when leading after two periods: 13-0-0 for St. Louis and 12-0-0 for Dallas.\n#STLBlues #TexasHockey #NHL",
+   "text_bsky": "🧵 2/4\nThe Blues are 4-7-2 on the road, 26th in the NHL, and Dallas is 11-6-0 at home. Both teams are unbeaten when leading after two periods: 13-0-0 for St. Louis and 12-0-0 for Dallas.\n#STLBlues #TexasHockey #NHL",
+   "alt": "Eight season stats with league ranks. St. Louis is 13-0-0 when leading after two periods, 1st, 4-7-2 on the road, 26th, plus 8 in the first 5 minutes, 2nd, and plus 15 in the third period, 3rd. Dallas is 14-2-1 when scoring first, 8th, and 4th in fewest losses after leading, with 4."
+  },
+  {
+   "png": "out/preview/2026-12-12_STL_at_DAL/inventory/05_ladder.png",
+   "text": "🧵 3/4\nDallas ranks ahead of St. Louis in all seven areas on the card. The biggest gaps are 5-on-5 shot share, 13th to 27th, and the penalty kill, 2nd to 16th.\n#STLBlues #TexasHockey #NHL",
+   "text_bsky": "🧵 3/4\nDallas ranks ahead of St. Louis in all seven areas on the card. The biggest gaps are 5-on-5 shot share, 13th to 27th, and the penalty kill, 2nd to 16th.\n#STLBlues #TexasHockey #NHL",
+   "alt": "League ranks out of 32, Dallas then St. Louis. 5-on-5 shot share 13th and 27th. Share of good chances 10th and 16th. High-quality shot share 10th and 18th. Goal share 12th and 14th. Power play 12th and 21st. Penalty kill 2nd and 16th. Goals saved above average 4th and 12th."
+  },
+  {
+   "png": "out/preview/2026-12-12_STL_at_DAL/inventory/06_special.png",
+   "text": "🧵 4/4\nDallas has been shorthanded 22 more times than it has had a power play, the widest gap in the NHL. Its kill ranks 2nd. St. Louis is at 27% on the power play over its last 10.\n#STLBlues #TexasHockey #NHL",
+   "text_bsky": "🧵 4/4\nDallas has been shorthanded 22 more times than it has had a power play, the widest gap in the NHL. Its kill ranks 2nd. St. Louis is at 27% on the power play over its last 10.\n#STLBlues #TexasHockey #NHL",
+   "alt": "Each power play against the kill it meets. Dallas's kill is 2nd at 87.8% and its power play 12th. St. Louis's power play is 21st and its kill 16th. Over the last 10 games, St. Louis's power play is at 27.3% and its kill at 66.7%."
+  }
+ ],
+ "built_utc": "2026-12-12T22:17:20.572331+00:00",
+ "status": "auto",
+ "needs_review": [],
+ "facts": {
+  "pick": "DAL 61%",
+  "final": "3-2",
+  "model": "v3"
+ },
+ "copy": {
+  "day": "Sat Dec 12",
+  "through_day": 11,
+  "when": "Tonight · 8:00 PM ET · Dallas · ESPN+",
+  "headline": "Both teams are perfect when leading after two",
+  "storyline": "St. Louis is 13-0-0 and Dallas 12-0-0 when leading after two periods. Trailing after two, the Blues are 2-11-1 and Dallas 3-8-0.",
+  "stakes": "A Blues win moves them up to the first wild card if Nashville loses in Seattle. A Blues loss lets Utah and Winnipeg pass them.",
+  "context": "<p>St. Louis is 6-3-1 over its last 10 and lost 3-1 at Utah in its latest game. Dallas is 7-3-0 and beat Toronto 3-0.</p><p>A Blues win moves them up to the first wild card if Nashville loses in Seattle. A loss lets Utah and Winnipeg pass them.</p><p>St. Louis won both meetings this season, 4-0 in Dallas and 5-3 at home. Hofer and Oettinger are the expected goalies, not confirmed.</p>",
+  "headline_card": "St. Louis beat Dallas 4-0 and 5-3 this season",
+  "v2_pick_line": "The Blues are 6-3-1 over their last 10 but lost 3-1 at Utah last time out. Dallas is 7-3-0 and won its last game 3-0 over Toronto.",
+  "storyline_card": "The Blues are 6-3-1 over their last 10 but lost 3-1 at Utah last time out. Dallas is 7-3-0 and won its last game 3-0 over Toronto.",
+  "xg_title": "St. Louis is 3.8 goals above its chances",
+  "xg_line": "Over the last 10 games, St. Louis scored 3.70 a game from chances worth 3.06. Dallas scored 3.40 from chances worth 3.08.",
+  "little_keys": [
+   "led_after_2",
+   "trailed_after_2",
+   "first5_diff",
+   "p3_diff",
+   "road",
+   "pen_diff",
+   "win_scoring_first",
+   "blown_leads"
+  ],
+  "x_thread": [
+   [
+    "pick"
+   ],
+   [
+    "little"
+   ],
+   [
+    "ladder"
+   ],
+   [
+    "special"
+   ]
+  ],
+  "posts": [
+   {
+    "text": "St. Louis at Dallas, 8:00 PM ET at American Airlines Center. The Blues have won both meetings this season, 4-0 and 5-3. Dallas is 7-3-0 over its last 10 and St. Louis 6-3-1.",
+    "text_bsky": "St. Louis at Dallas, 8:00 PM ET at American Airlines Center. The Blues have won both meetings this season, 4-0 and 5-3. Dallas is 7-3-0 over its last 10 and St. Louis 6-3-1.",
+    "alt": "Grid of final scores for St. Louis at Dallas with how likely each score is. St. Louis beat Dallas 4-0 in Dallas and 5-3 at home earlier this season."
+   },
+   {
+    "text": "The Blues are 4-7-2 on the road, 26th in the NHL, and Dallas is 11-6-0 at home. Both teams are unbeaten when leading after two periods: 13-0-0 for St. Louis and 12-0-0 for Dallas.",
+    "text_bsky": "The Blues are 4-7-2 on the road, 26th in the NHL, and Dallas is 11-6-0 at home. Both teams are unbeaten when leading after two periods: 13-0-0 for St. Louis and 12-0-0 for Dallas.",
+    "alt": "Eight season stats with league ranks. St. Louis is 13-0-0 when leading after two periods, 1st, 4-7-2 on the road, 26th, plus 8 in the first 5 minutes, 2nd, and plus 15 in the third period, 3rd. Dallas is 14-2-1 when scoring first, 8th, and 4th in fewest losses after leading, with 4."
+   },
+   {
+    "text": "Dallas ranks ahead of St. Louis in all seven areas on the card. The biggest gaps are 5-on-5 shot share, 13th to 27th, and the penalty kill, 2nd to 16th.",
+    "text_bsky": "Dallas ranks ahead of St. Louis in all seven areas on the card. The biggest gaps are 5-on-5 shot share, 13th to 27th, and the penalty kill, 2nd to 16th.",
+    "alt": "League ranks out of 32, Dallas then St. Louis. 5-on-5 shot share 13th and 27th. Share of good chances 10th and 16th. High-quality shot share 10th and 18th. Goal share 12th and 14th. Power play 12th and 21st. Penalty kill 2nd and 16th. Goals saved above average 4th and 12th."
+   },
+   {
+    "text": "Dallas has been shorthanded 22 more times than it has had a power play, the widest gap in the NHL. Its kill ranks 2nd. St. Louis is at 27% on the power play over its last 10.",
+    "text_bsky": "Dallas has been shorthanded 22 more times than it has had a power play, the widest gap in the NHL. Its kill ranks 2nd. St. Louis is at 27% on the power play over its last 10.",
+    "alt": "Each power play against the kill it meets. Dallas's kill is 2nd at 87.8% and its power play 12th. St. Louis's power play is 21st and its kill 16th. Over the last 10 games, St. Louis's power play is at 27.3% and its kill at 66.7%."
+   }
+  ],
+  "hashtags": "#STLBlues #TexasHockey",
+  "written_by": "claude-sonnet-5-5",
+  "v2_ladder_title": "Dallas ranks higher in all seven categories",
+  "v2_ladder_line": "Dallas is 13th in 5-on-5 shot share to St. Louis's 27th, and 2nd on the penalty kill to 16th. In goals saved, Dallas is 4th and the Blues 12th.",
+  "v2_little_title": "St. Louis is 4-7-2 on the road, 26th",
+  "v2_little_line": "Dallas is 11-6-0 at home. The Blues are +8 in the first 5 minutes, 2nd in the league, and +15 in the third period, 3rd.",
+  "v2_finish_title": "Dallas is 3.6 goals short of its chances",
+  "v2_finish_line": "Goals scored minus the goals those chances usually produce, month by month. Dallas was 4.4 short in October and is 1.6 ahead in December.",
+  "v2_funnel_title": "St. Louis shoots more, with the same quality",
+  "v2_funnel_line": "At 5-on-5, St. Louis takes 31.7 shot attempts a game and Dallas 28.9. Both turn 12.5% into high-quality shots, and they score 2.16 and 1.90 goals a game.",
+  "v2_special_title": "St. Louis has killed 67% of penalties lately",
+  "v2_special_line": "Dallas's kill ranks 2nd, and the Blues' power play 21st, though it is at 27% over the last 10. Dallas's power play is 12th, the Blues' kill 16th.",
+  "v2_goalies_title": "Hofer and Oettinger rank 1st and 2nd",
+  "v2_goalies_line": "Hofer has saved 15.4 more goals than an average goalie would on the same shots, Oettinger 13.8. Over the last 10 starts Oettinger leads, 10.3 to 9.7.",
+  "card2_title": "",
+  "card2_line": "",
+  "card3_title": "",
+  "card3_line": "",
+  "card4_title": "",
+  "card4_line": "",
+  "card5_title": "",
+  "card5_line": ""
+ }
+}

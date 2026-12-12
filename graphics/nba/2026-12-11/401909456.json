@@ -1,0 +1,127 @@
+{
+ "text": "NBA Cup final\n\nCeltics 94, Spurs 84\n\nBoston's win chance dropped to 41% early in the first quarter. Paul George finished with 22 points and 5 assists.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #DifferentHere #PorVida",
+ "alt": "The Fine Print NBA recap: Celtics 94, Spurs 84. Win-chance chart with the biggest swings, how rare the game was this season, every shot in order by quarter, deserved-to-win from shot quality, and each team's rotation. Boston's win chance bottomed at 41% in the first quarter, when it trailed by 6. Paul George scored 22 points, and Victor Wembanyama had 30 for San Antonio.",
+ "gotn": true,
+ "facts": {
+  "game": "401909456",
+  "date": "2026-12-11",
+  "score": {
+   "BOS": 94,
+   "SA": 84
+  },
+  "pregame_home": 0.5711872883909246,
+  "pregame_margin_home": 2.1,
+  "pregame_injuries": {
+   "BOS": [],
+   "SA": [
+    [
+     "Victor Wembanyama",
+     "Day-To-Day",
+     2.5
+    ],
+    [
+     "Dylan Harper",
+     "Day-To-Day",
+     1.0
+    ]
+   ]
+  },
+  "low": [
+   0.4055631123760799,
+   "Q1 10:30",
+   -6
+  ],
+  "swings": [
+   [
+    "Q1 11:42",
+    "Devin Vassell makes 26-foot three point jumper (Dylan Harper assists)",
+    -0.061
+   ],
+   [
+    "Q2 2:50",
+    "Victor Wembanyama makes free throw flagrant 1 of 1",
+    -0.058
+   ],
+   [
+    "Q2 2:23",
+    "Paul George makes 26-foot three pointer",
+    0.055
+   ],
+   [
+    "Q4 7:30",
+    "Paul George makes 23-foot three point jumper (Derrick White assists)",
+    0.086
+   ],
+   [
+    "Q4 5:56",
+    "Carter Bryant shooting foul",
+    0.084
+   ]
+  ],
+  "four_factors": {
+   "efg": -6.930327548390228,
+   "tovr": 10.379319760543272,
+   "orbr": 7.54544909992266,
+   "ftr": -0.04240879539814577
+  },
+  "fine_print_margin": {
+   "team": "BOS",
+   "points": 16.7
+  },
+  "luck3": {
+   "BOS": -4.79101970737533,
+   "SA": -5.1378023290534465
+  },
+  "luckft": {
+   "BOS": -0.3904041529761777,
+   "SA": -2.237034148649524
+  },
+  "win": "BOS",
+  "lose": "SA",
+  "nick": {
+   "BOS": "Celtics",
+   "SA": "Spurs"
+  },
+  "gotn": true,
+  "records": {
+   "BOS": NaN,
+   "SA": NaN
+  },
+  "line_scores": {
+   "BOS": "28|25|18|23",
+   "SA": "21|19|19|25"
+  },
+  "biggest_runs": [
+   "11-0 BOS Q1 0:43 to Q2 10:17",
+   "10-0 BOS Q1 5:16 to Q1 2:40",
+   "10-0 SA Q2 5:06 to Q2 2:41"
+  ],
+  "cold_spells": {
+   "BOS": [
+    6,
+    "Q2 5:47",
+    "Q2 3:08"
+   ],
+   "SA": [
+    4,
+    "Q1 4:10",
+    "Q1 3:00"
+   ]
+  },
+  "expected_points": {
+   "BOS": 110.3,
+   "SA": 93.6
+  },
+  "rarity_top_pct": {
+   "p_low": 60.1,
+   "p_late": 53.7,
+   "p_big": 48.9,
+   "p_swing": 62.1
+  },
+  "deck": "Boston's win chance bottomed at 41% in the first quarter, when it trailed by 6. Paul George scored 22 points, and Victor Wembanyama had 30 for San Antonio.",
+  "kicker": "Boston's 11-0 run in the first half"
+ },
+ "headline": "Celtics 94, Spurs 84",
+ "png": "NBA Recap SA at BOS.png",
+ "status": "auto"
+}

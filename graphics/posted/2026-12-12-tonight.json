@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2131774838276562988",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4iaargklm2d",
+  "updated_at": "2026-12-12T15:35:04.898569+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Story is a bare restatement of the graphic's bullet and reads like a label. 'Game of the Night:' opener is stiff and the sentence doesn't say why to open the graphic.",
+      "Doesn't tell a casual fan the stakes or the time. The graphic's hook is two division leaders meeting at 7:00 ET, each on a win streak, which is checkable in the facts.",
+      "Cleaner phrasing: 'Ottawa 4' is a fragment-style comparison; 'Edmonton has won 6 straight and Ottawa 4' is understandable but needs a verb."
+    ],
+    "before": "NHL today: 13 games, Saturday Dec 12\n\nGame of the Night: Edmonton has won 6 straight and Ottawa 4. They meet for the first time this season.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #LetsGoOilers #GoSensGo",
+    "after": "NHL today: 13 games, Saturday Dec 12\n\nEdmonton leads the Pacific and Ottawa leads the Atlantic. The Oilers have won 6 straight, the Senators 4. They meet at 7:00 ET for the first time this season.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #LetsGoOilers #GoSensGo",
+    "model": "claude-sonnet-5-5"
+  }
+}

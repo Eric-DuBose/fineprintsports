@@ -114,11 +114,11 @@ def slides(D, C, show_unconfirmed=False):
             f'<div style="font:800 23px/1.15 Inter;color:{ink[P.w]}">{esc(nm[P.w])}<br>{P.wp:.0f}%</div>'
             f'<div class="k" style="margin-top:14px">Projected final</div>'
             f'<div style="font:800 21px/1.25 Inter;white-space:nowrap">{P.final_line().replace(", ", "<br>")}</div>'
-            f'<div style="font:500 16px/1.3 Inter;margin-top:14px">10,000 simulated games. Boxed: the most common final.</div></div>')
+            f'</div>')
     out["pick"] = shell("hockey", f'<h1 style="font-size:29px;margin-top:10px">{C.get("headline_card", "")}</h1><div class="k">{rec(a)} at {rec(h)} · {esc(C.get("when", "").split(" · ")[1] if " · " in C.get("when", "") else "")}</div>'
                         f'<div class="deck" style="margin-top:4px;font-size:18px;line-height:1.25">{C.get("v2_pick_line", C.get("storyline_card", ""))}</div>'
                         f'<div style="display:flex;align-items:flex-start;margin-top:2px">{grid_svg(36, gx=62, gy=24, fs=16)}{side}</div>',
-                        eyebrow=eb, source="Fine Print model · shading in the winner's color", css=CSS2)
+                        eyebrow=eb, source="Every final in 10,000 simulated games · boxed: most common · shaded in the winner's color", css=CSS2)
 
     # B: goals minus expected goals, running, both teams
     ds = {t: D["teams"][t]["diff"] for t in (a, h)}
@@ -209,16 +209,18 @@ def slides(D, C, show_unconfirmed=False):
     out["h2h"] = classic.get("h2h")
 
     # F: rank ladder
-    keys = [("gf", "Goals for / gm"), ("ga", "Goals against / gm"), ("xf", "xG for / gm"), ("xa", "xG against / gm"),
+    keys = [tuple(k) for k in C["ladder_keys"]] if C.get("ladder_keys") else [("gf", "Goals for / gm"), ("ga", "Goals against / gm"), ("xf", "xG for / gm"), ("xa", "xG against / gm"),
             ("ff5", "5-on-5 shot share"), ("xg5", "5-on-5 xG share"), ("hq5", "HQ shot share"),
             ("pp", "Power play"), ("pk", "Penalty kill")]
     vals = C.get("ladder_values", True)   # value columns at the right edge: the number beside the rank, no clutter on the ladder
-    rh = 34; top = 32; lx = 172; rx = W - (134 if vals else 18)
-    fmtv = lambda k, v: (f"{v:.1f}" if k in ("pp", "pk", "ff5", "xg5", "hq5") else f"{v:.2f}")
+    rh = C.get("ladder_rh", 40); top = 40; lx = 172; rx = W - (160 if vals else 18)
+    fmtv = lambda k, v: (f"{v:+.1f}" if k == "gsax" else f"{v:.1f}" if k in ("pp", "pk", "ff5", "xg5", "hq5", "gf5") else f"{v:.2f}")
     X = lambda r: lx + (r - 1) / 31 * (rx - lx)
-    el = [f'<text x="{lx}" y="20" font-size="16" font-weight="700" fill="{MUTE}">1st, best</text>',
-          f'<text x="{rx}" y="20" text-anchor="end" font-size="16" font-weight="700" fill="{MUTE}">32nd</text>',
+    el = [f'<text x="{lx}" y="20" font-size="16" font-weight="700" fill="{MUTE}">Best</text>',
+          f'<text x="{rx}" y="20" text-anchor="end" font-size="16" font-weight="700" fill="{MUTE}">Worst</text>',
           ]
+    if vals:   # rule between the ladder and the value columns
+        el.append(f'<line x1="{rx + 20}" x2="{rx + 20}" y1="4" y2="{top + (len(keys) - 1) * rh + 34}" stroke="{MUTE}" stroke-opacity=".45" stroke-width="1.5"/>')
     if vals:
         el += [f'<text x="{W - 72}" y="20" text-anchor="end" font-size="16" font-weight="800" fill="{ink[a]}">{a}</text>',
                f'<text x="{W}" y="20" text-anchor="end" font-size="16" font-weight="800" fill="{ink[h]}">{h}</text>']
@@ -234,7 +236,7 @@ def slides(D, C, show_unconfirmed=False):
             el += [f'<circle cx="{X(r)}" cy="{y}" r="8" fill="{c}" stroke="{PAPER}" stroke-width="2.5"/>',
                    f'<text x="{X(r) + dx}" y="{y - 13}" text-anchor="{anc}" font-size="16" font-weight="800" fill="{c}">{r}</text>']
         if vals:
-            sfx = "%" if k in ("pp", "pk", "ff5", "xg5", "hq5") else ""
+            sfx = "%" if k in ("pp", "pk", "ff5", "xg5", "hq5", "gf5") else ""
             el += [f'<text x="{W - 72}" y="{y + 6}" text-anchor="end" font-size="18" font-weight="700" fill="{ink[a]}">{fmtv(k, mA[k]["season"])}{sfx}</text>',
                    f'<text x="{W}" y="{y + 6}" text-anchor="end" font-size="18" font-weight="700" fill="{ink[h]}">{fmtv(k, mH[k]["season"])}{sfx}</text>']
     hh = top + len(keys) * rh + 4

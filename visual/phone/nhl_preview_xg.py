@@ -30,6 +30,7 @@ CSS_XG = """
 .xg .l10{font:700 16px Inter;display:block}
 .xg .gap b{font-size:22px}
 .line{font:500 19px/1.32 Inter;margin-top:10px}
+.xg tr:not(.tm) > :nth-child(3), .xg tr:not(.tm) > :nth-child(4){border-left:1.5px solid #1A161255;padding-left:10px}
 """
 
 
@@ -65,6 +66,135 @@ def xg_card(p, C, eb):
                  source="Expected goals: Fine Print model, all situations · rank of 32 · gap = goals minus expected")
 
 
+CSS_FLOW = """
+.flow{margin-top:10px}
+.flow .tm{font:800 22px Inter;margin:14px 0 4px}
+.flow .row{display:grid;grid-template-columns:1fr 34px 1fr 34px 1fr;align-items:center;border-top:2px solid #1A1612;padding-top:8px}
+.flow .st{text-align:center}
+.flow .lb{font:800 16px Inter;letter-spacing:.06em;text-transform:uppercase;color:#4A4239}
+.flow .n{font:800 46px/1.05 Inter;letter-spacing:-.02em}
+.flow .rk{font:600 16px Inter;color:#4A4239}
+.flow .l10{font:700 16px Inter}
+.flow .ar{font:800 30px Inter;text-align:center}
+"""
+
+
+def flow_card(p, C, eb):
+    """Shots -> chances -> goals at 5-on-5: three big numbers per team with rank and last 10; the arrow between
+    two steps turns red when the share drops by 2+ points, green when it rises by 2+."""
+    steps = [("ff5", "Shots"), ("xg5", "Chances"), ("gf5", "Goals")]
+    body = ""
+    for t in (p.a, p.h):
+        M = p.T[t]["metrics"]; cells = []
+        for i, (k, lbl) in enumerate(steps):
+            m = M[k]
+            if i:
+                d = m["season"] - M[steps[i - 1][0]]["season"]
+                c = UP if d >= 2 else DN if d <= -2 else MUTE
+                cells.append(f'<div class="ar" style="color:{c}">{"↘" if d <= -2 else "↗" if d >= 2 else "→"}</div>')
+            ar = "▬" if m["trend"] == "flat" else ("▲" if m["last10"] > m["season"] else "▼")
+            cells.append(f'<div class="st"><div class="lb">{lbl}</div><div class="n" style="color:{p.ink[t]}">{m["season"]:.0f}%</div>'
+                         f'<div class="rk">{ordinal(m["rank"])} of 32</div>'
+                         f'<div class="l10" style="color:{nhl_preview.ARROW[m["trend"]][1]}">{ar} {m["last10"]:.0f}% last 10</div></div>')
+        body += f'<div class="tm" style="color:{p.ink[t]}">{p.nm(t)}</div><div class="row">{"".join(cells)}</div>'
+    return shell("hockey", f'<h1>{C["v2_funnel_title"]}</h1><div class="deck">{C["v2_funnel_line"]}</div><div class="flow">{body}</div>',
+                 eyebrow=eb, css=v2.CSS2 + CSS_FLOW,
+                 source="5-on-5 share of shot attempts, of scoring chances (Fine Print expected goals) and of goals · 50% is even")
+
+
+CSS_ST = """
+.mu{border-top:2px solid #1A1612;margin-top:12px;padding-top:6px}
+.mu .hd{font:800 16px Inter;letter-spacing:.06em;text-transform:uppercase;color:#B4361B;margin-bottom:4px}
+.mu .row{display:grid;grid-template-columns:1fr 44px 1fr;align-items:center}
+.mu .st{text-align:center}
+.mu .lb{font:800 18px Inter}
+.mu .n{font:800 46px/1.05 Inter;letter-spacing:-.02em}
+.mu .rk{font:600 16px Inter;color:#4A4239}
+.mu .l10{font:700 17px Inter}
+.mu .vs{font:700 18px Inter;color:#4A4239;text-align:center}
+.mo{width:100%;border-collapse:collapse;margin-top:10px}
+.mo th{font:800 16px Inter;letter-spacing:.06em;text-transform:uppercase;text-align:right;padding:6px 0;border-bottom:2px solid #1A1612}
+.mo th:first-child{text-align:left;color:#B4361B}
+.mo td{text-align:right;padding:5px 0;border-bottom:1px solid #1A161233;vertical-align:middle}
+.mo td:first-child{text-align:left;font:700 20px Inter}
+.mo td b{font:800 28px/1.1 Inter;display:block}
+.mo td span{font:500 16px Inter;color:#4A4239}
+.mo tr.tot td{border-top:2px solid #1A1612;border-bottom:none}
+"""
+
+
+def stat_block(p, t, k, lbl):
+    m = p.T[t]["metrics"][k]
+    ar = "▬" if m["trend"] == "flat" else ("▲" if m["last10"] > m["season"] else "▼")
+    return (f'<div class="st"><div class="lb" style="color:{p.ink[t]}">{lbl}</div>'
+            f'<div class="n" style="color:{p.ink[t]}">{m["season"]:.0f}%</div><div class="rk">{ordinal(m["rank"])} of 32</div>'
+            f'<div class="l10" style="color:{nhl_preview.ARROW[m["trend"]][1]}">{ar} {m["last10"]:.0f}% last 10</div></div>')
+
+
+def special_card(p, C, eb):
+    """Power play against the kill it meets, both ways: big numbers with rank and last 10 (no charts)."""
+    body = ""
+    for att, dfn in ((p.a, p.h), (p.h, p.a)):
+        body += (f'<div class="mu"><div class="hd">{p.nm(att)} on the power play</div><div class="row">'
+                 f'{stat_block(p, att, "pp", f"{p.nm(att)} power play")}<div class="vs">vs.</div>'
+                 f'{stat_block(p, dfn, "pk", f"{p.nm(dfn)} kill")}</div></div>')
+    return shell("hockey", f'<h1>{C["v2_special_title"]}</h1><div class="deck">{C["v2_special_line"]}</div>{body}',
+                 eyebrow=eb, css=v2.CSS2 + CSS_ST, source="Power play: share of chances scored · kill: share of penalties killed · Data: NHL")
+
+
+def months_card(p, C, eb):
+    """Goals minus expected goals by month, both teams: who is finishing above or below their chances."""
+    import preview, pandas as pd
+    TG = preview.context()["TG"]
+    G = pd.read_csv(ROOT / f"nhl/game/data/games_{p.F['season']}.csv", usecols=["game_id", "date"]).set_index("game_id").date
+    rows, tot = {}, {}
+    for t in (p.a, p.h):
+        g = TG[TG.team == t].copy(); dt = pd.to_datetime(g.gid.map(G)); dt = dt.where(dt.dt.month != 9, dt + pd.offsets.MonthBegin(1))   # 1 Sept game joins October
+        g["mon"] = dt.dt.strftime("%B"); g["ord"] = dt.dt.to_period("M")
+        for (o, mon), x in g.groupby(["ord", "mon"]):
+            rows.setdefault((o, mon), {})[t] = (int(x.gf.sum()), float(x.xf.sum()), len(x))
+        tot[t] = (int(g.gf.sum()), float(g.xf.sum()), len(g))
+    cell = lambda v: ('<td></td>' if v is None else
+                      f'<td><b style="color:{UP if v[0] - v[1] >= .5 else DN if v[0] - v[1] <= -.5 else MUTE}">{v[0] - v[1]:+.1f}</b>'
+                      f'<span>{v[0]} goals, {v[1]:.1f} xG</span></td>')
+    tr = "".join(f'<tr><td>{mon}</td>{cell(d.get(p.a))}{cell(d.get(p.h))}</tr>' for (o, mon), d in sorted(rows.items()))
+    tr += f'<tr class="tot"><td>Season</td>{cell(tot[p.a])}{cell(tot[p.h])}</tr>'
+    tbl = (f'<table class="mo"><tr><th>Goals vs. chances</th><th style="color:{p.ink[p.a]}">{p.nm(p.a)}</th>'
+           f'<th style="color:{p.ink[p.h]}">{p.nm(p.h)}</th></tr>{tr}</table>')
+    return shell("hockey", f'<h1>{C["v2_finish_title"]}</h1><div class="deck">{C["v2_finish_line"]}</div>{tbl}',
+                 eyebrow=eb, css=v2.CSS2 + CSS_ST,
+                 source="Goals minus expected goals (Fine Print model) · all situations · green: scoring above the chances")
+
+
+CSS_LT = """
+.lt{width:100%;border-collapse:collapse;margin-top:8px}
+.lt th{font:800 16px Inter;letter-spacing:.06em;text-transform:uppercase;text-align:right;padding:6px 0;border-bottom:2px solid #1A1612;white-space:nowrap}
+.lt th:first-child{text-align:left;color:#B4361B}
+.lt td{font:600 18px Inter;text-align:right;padding:7px 0 7px 6px;border-bottom:1px solid #1A161233;white-space:nowrap}
+.lt td:first-child{text-align:left;padding-left:0}
+.lt td b{font:800 22px Inter}
+.lt td i{font:500 16px Inter;font-style:normal;color:#7A7064;display:inline-block;width:38px;text-align:left;margin-left:5px}
+"""
+
+LITTLE_LABELS = {"blown_leads": "Losses after leading", "win_scoring_first": "Record scoring first",
+                 "lead_pct": "Time spent leading", "pen_diff": "Net power plays drawn", "after_loss": "Record after a loss",
+                 "p3_diff": "3rd-period goal margin", "extra_attacker_for": "Goals with goalie pulled",
+                 "first5_diff": "Margin, first 5 minutes", "shg_against": "Shorthanded goals allowed",
+                 "en_against": "Empty-net goals allowed", "comeback_wins": "Wins after trailing"}
+
+
+def little_card(p, C, eb):
+    """The little things: one line per stat, number then a quieter rank."""
+    od = lambda r: "" if r is None else f"<i>{ordinal(r)}</i>"
+    a, h = p.a, p.h; LA, LH = p.T[a]["little"], p.T[h]["little"]
+    tb = "".join(f'<tr><td>{LITTLE_LABELS.get(k, LA[k]["label"])}</td>'
+                 f'<td><b style="color:{p.ink[a]}">{LA[k]["disp"]}</b>{od(LA[k]["rank"])}</td>'
+                 f'<td><b style="color:{p.ink[h]}">{LH[k]["disp"]}</b>{od(LH[k]["rank"])}</td></tr>' for k in C["little_keys"])
+    return shell("hockey", f'<h1>{C["v2_little_title"]}</h1><div class="deck">{C["v2_little_line"]}</div>'
+                 f'<table class="lt"><tr><th>This season</th><th style="color:{p.ink[a]}">{a}</th><th style="color:{p.ink[h]}">{h}</th></tr>{tb}</table>',
+                 eyebrow=eb, css=v2.CSS2 + CSS_LT, source="League rank beside each number · records are W-L-OTL · Data: NHL")
+
+
 CSS_BIG = CSS_FULL + CSS_XG + """
 .xg th{font-size:18px}.xg td{font-size:21px;padding:5px 0 5px 10px}.xg td b{font-size:26px}
 .xg .tm td{font-size:22px;padding:6px 0 0}.xg .rk,.xg .l10{font-size:18px}
@@ -73,6 +203,8 @@ h1{font-size:42px;margin:14px 0 6px}
 .team{font-size:34px}.team small{font-size:20px}
 .fp{font-size:21px;padding:8px 0;margin:10px 0 4px}
 .side .v{font-size:28px;margin:2px 0 10px}.side .n{font-size:19px}
+.ctx{color:#1A1612 !important;font-size:20px !important;line-height:1.35 !important;margin-top:4px}
+.ctx p{margin:0 0 8px}
 .sec{margin-top:8px;padding-top:6px}
 .cols{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:start;margin-top:10px}
 .side .v{font:800 30px/1.15 Inter;margin:2px 0 12px}
@@ -85,11 +217,12 @@ svg text{font-family:Inter}
 def ladder_svg(p, keys, width, rh=36):
     """Compact rank ladder (the v2 design): both teams on a 1-32 line per stat, season values on the right."""
     a, h, T, ink = p.a, p.h, p.T, p.ink
-    lx, rx, top = 250, width - 230, 30
+    lx, rx, top = 250, width - 270, 40
     X = lambda r: lx + (r - 1) / 31 * (rx - lx)
-    pct = lambda k, v: f"{v:.1f}%"
-    el = [f'<text x="{lx}" y="18" font-size="18" font-weight="700" fill="{MUTE}">1st, best</text>',
-          f'<text x="{rx}" y="18" text-anchor="end" font-size="18" font-weight="700" fill="{MUTE}">32nd</text>',
+    pct = lambda k, v: f"{v:+.1f}" if k == "gsax" else f"{v:.1f}%"
+    el = [f'<text x="{lx}" y="18" font-size="18" font-weight="700" fill="{MUTE}">Best</text>',
+          f'<text x="{rx}" y="18" text-anchor="end" font-size="18" font-weight="700" fill="{MUTE}">Worst</text>',
+          f'<line x1="{rx + 24}" x2="{rx + 24}" y1="4" y2="{top + len(keys) * rh}" stroke="{MUTE}" stroke-opacity=".45" stroke-width="1.5"/>',
           f'<text x="{width - 120}" y="18" text-anchor="end" font-size="18" font-weight="800" fill="{ink[a]}">{a}</text>',
           f'<text x="{width}" y="18" text-anchor="end" font-size="18" font-weight="800" fill="{ink[h]}">{h}</text>']
     for i, (k, lbl) in enumerate(keys):
@@ -106,19 +239,19 @@ def ladder_svg(p, keys, width, rh=36):
             el += [f'<circle cx="{X(r)}" cy="{y}" r="9" fill="{c}" stroke="{PAPER}" stroke-width="2.5"/>',
                    f'<text x="{X(r) + dx}" y="{y - 13}" text-anchor="{anc}" font-size="18" font-weight="800" fill="{c}">{r}</text>']
         for m, x, c in ((ma, width - 120, ink[a]), (mh, width, ink[h])):
-            ar = "▬" if m["trend"] == "flat" else ("▲" if m["last10"] > m["season"] else "▼")
+            ar = m.get("arrow") or ("▬" if m["trend"] == "flat" else ("▲" if m["last10"] > m["season"] else "▼"))
             el += [f'<text x="{x - 26}" y="{y + 7}" text-anchor="end" font-size="21" font-weight="700" fill="{c}">{pct(k, m["season"])}</text>',
                    f'<text x="{x}" y="{y + 7}" text-anchor="end" font-size="18" font-weight="700" fill="{nhl_preview.ARROW[m["trend"]][1]}">{ar}</text>']
-    hgt = top + len(keys) * rh
+    hgt = top + len(keys) * rh - 6
     return f'<svg width="{width}" height="{hgt}" viewBox="0 0 {width} {hgt}">{"".join(el)}</svg>'
 
 
 def big(p, D, C):
     a, h, T, S = p.a, p.h, p.T, p.S
-    sub = lambda t: f'{T[t]["record"]} · {T[t]["pts"]} pts · {ordinal(T[t]["div_rank"])} {T[t]["division"].replace("Metropolitan", "Metro")} · last 10: {T[t]["last10"]}'
-    grid = v2_grid(p, D, cell=37)
+    sub = lambda t: f'{T[t]["record"]} · {T[t]["pts"]} pts · {ordinal(T[t]["div_rank"])} {T[t]["division"].replace("Metropolitan", "Metro")} · Last 10: {T[t]["last10"]}'
+    grid = v2_grid(p, D, cell=32)
     keys = [("ff5", "5-on-5 shot share"), ("xg5", "5-on-5 xG share"), ("hq5", "High-quality shot share"),
-            ("gf5", "5-on-5 goal share"), ("pp", "Power play"), ("pk", "Penalty kill")]
+            ("gf5", "5-on-5 goal share"), ("pp", "Power play"), ("pk", "Penalty kill"), ("gsax", "Saves vs. expected")]
     body = f"""
 <h1>{C["headline"]}</h1>
 <div class="k">{esc(C["when"])}</div>
@@ -131,13 +264,13 @@ def big(p, D, C):
   <div>{grid}</div>
   <div class="side"><div class="k">Modeled winner</div><div class="v">{p.col(p.w, f"{p.nm(p.w)} {p.wp:.0f}%")}</div>
     <div class="k">Projected final</div><div class="v">{p.final_line()}</div>
-    <div class="n">Every final in 10,000 simulated games, shaded in the winner's color. Boxed: the most common, about 1 game in {round(100 / S["most_common_pct"])}. Overtime in {100 * S["ot_share"]:.0f}%.</div>
-    <div class="n" style="margin-top:12px;color:#1A1612">{C["stakes"]}</div></div>
+    <div class="k">What's riding on it</div>
+    <div class="n ctx">{C["context"]}</div></div>
 </div>
 <div class="sec"><div class="k">Goals vs. expected goals, per game</div>
 <table class="xg"><tr><th>Season, rank, last 10</th><th>Goals</th><th>Expected goals</th><th>Gap</th></tr>{xg_rows(p, big=True)}</table></div>
-<div class="sec"><div class="k" style="margin-bottom:6px">Where they rank among 32 teams</div>{ladder_svg(p, keys, 1088, rh=37)}</div>"""
-    src = f"Rank of 32 · ▲▼ last 10 vs. season, green good · xG: Fine Print model · NHL data through Dec {C['through_day']}"
+<div class="sec"><div class="k" style="margin-bottom:6px">Where they rank among 32 teams</div>{ladder_svg(p, keys, 1088, rh=39)}</div>"""
+    src = f"Grid: 10,000 simulated games · ranks of 32 · ▲▼ last 10 · xG: Fine Print model · NHL data, Dec {C['through_day']}"
     return shell("hockey", body, eyebrow=f"NHL game preview · {esc(C['day'])}", source=src, size=FULL, css=CSS_BIG)
 
 
@@ -169,14 +302,45 @@ def v2_grid(p, D, cell):
     return f'<svg width="{wd}" height="{ht}" viewBox="0 0 {wd} {ht}">{"".join(el)}</svg>'
 
 
+def add_team_gsax(F):
+    """Team goals saved above expected: opponents' expected goals minus goals, empty nets and shootouts left out.
+    Season total, last-10 total, league rank (1 = most saved), trend from per-game rate (last 10 vs. season)."""
+    import preview, pregame
+    sh = preview.context()["sh"]
+    s = sh[(sh.season == pregame.SEASON) & ~sh.empty_net & (sh.period_type != "SO")]
+    rows = []
+    for gid, g in s.groupby("game_id"):
+        for tm in (int(g.home_id.iloc[0]), int(g.away_id.iloc[0])):
+            o = g[g.team_id != tm]
+            rows.append((pregame.ID[tm], gid, o.xg.sum() - o.goal.sum()))
+    import pandas as pd
+    R = pd.DataFrame(rows, columns=["team", "gid", "sv"]).sort_values("gid")
+    season = R.groupby("team").sv.sum(); last = R.groupby("team").tail(10).groupby("team").sv.sum()
+    pg_s, pg_l = R.groupby("team").sv.mean(), R.groupby("team").tail(10).groupby("team").sv.mean()
+    rank = season.rank(ascending=False, method="min").astype(int)
+    for t in (F["away"], F["home"]):
+        d = pg_l[t] - pg_s[t]
+        F["teams"][t]["metrics"]["gsax"] = dict(label="Team goals saved above expected", season=round(float(season[t]), 1),
+                                                 last10=round(float(last[t]), 1), rank=int(rank[t]), fmt="{:+.1f}",
+                                                 trend="up" if d > .1 else "down" if d < -.1 else "flat",
+                                                 arrow="▲" if d > .1 else "▼" if d < -.1 else "▬")
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(); ap.add_argument("folder"); ap.add_argument("--loose", action="store_true")
+    ap.add_argument("--inventory", action="store_true", help="also render every card in the inventory to inventory/ with a contact sheet")
     x = ap.parse_args(argv)
     folder = pathlib.Path(x.folder); C = json.loads((folder / "copy.json").read_text())
     D = v2.series(folder)
+    add_team_gsax(D["F"])
     p = nhl_preview.P(D["F"], C)
-    S = v2.slides(D, C)
+    S = v2.slides(D, C, show_unconfirmed=x.inventory)
     S["xg"] = xg_card(p, C, f"NHL preview · {C.get('day', '')}")
+    eb = f"NHL preview · {C.get('day', '')}"
+    S["funnel"] = flow_card(p, C, eb)
+    S["special"] = special_card(p, C, eb)
+    S["finish"] = months_card(p, C, eb)
+    S["little"] = little_card(p, C, eb)
     from PIL import Image
     big_png = render([big(p, D, C)], folder / "_full", size=FULL, strict=not x.loose)[0]
     Image.open(big_png).convert("RGB").save(folder / "full.png")
@@ -190,6 +354,24 @@ def main(argv=None):
             Image.open(src).convert("RGB").save(out / f"post{i}_card{j}_{k}.png")
             print("post", i, "card", j, k)
     for f in out.glob("_*"): f.unlink()
+    if x.inventory:
+        inv = folder / "inventory"; inv.mkdir(exist_ok=True)
+        for f in inv.glob("*"): f.unlink()
+        names = []
+        for k in ["pick", "hook", "grid", "xg", "finish", "funnel", "ladder", "special", "goalies", "little", "h2h"]:
+            if not S.get(k): continue
+            src = render([S[k]], inv / f"_{k}")[0]
+            Image.open(src).convert("RGB").save(inv / f"{len(names) + 1:02d}_{k}.png"); names.append(k)
+        for f in inv.glob("_*"): f.unlink()
+        ims = sorted(inv.glob("*.png")); cols = 4; rows = -(-len(ims) // cols)
+        sheet = Image.new("RGB", (cols * 540, rows * 700), "white")
+        from PIL import ImageDraw
+        dr = ImageDraw.Draw(sheet)
+        for i, f in enumerate(ims):
+            sheet.paste(Image.open(f).resize((540, 675)), ((i % cols) * 540, (i // cols) * 700 + 25))
+            dr.text(((i % cols) * 540 + 8, (i // cols) * 700 + 6), f.stem, fill="black")
+        sheet.save(inv / "inventory_sheet.png")
+        print("inventory", names)
 
 
 if __name__ == "__main__":

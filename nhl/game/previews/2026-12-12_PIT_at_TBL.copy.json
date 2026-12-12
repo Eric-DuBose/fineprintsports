@@ -2,17 +2,17 @@
  "day": "Sat Dec 12",
  "through_day": 11,
  "when": "Today · 3:30 PM ET · Tampa · ESPN+",
- "headline": "Tampa Bay makes 3 goals' worth of chances a game. Lately it scores 2.",
- "storyline": "Tampa Bay ranks 3rd in 5-on-5 expected goals share. Over its last 10 games its chances were worth 3.02 goals a game, it scored 2.00, and it went 4-5-1. Pittsburgh has given up about half a goal a game more than its chances against in that stretch.",
+ "headline": "Tampa Bay's chances were worth 30 goals over its last 10 games. It scored 20.",
+ "storyline": "The Lightning rank 3rd in 5-on-5 expected goals share and have 3 goals in their last 3 games. Pittsburgh has blown 12 leads, 32nd in the league.",
  "stakes": "A Tampa Bay regulation win holds 3rd in the Atlantic. A Pittsburgh win lifts the Penguins out of last in the Metro.",
- "headline_card": "Tampa Bay is the pick, if the goals come back",
- "v2_pick_line": "The Lightning have scored 2 a game over their last 10 on chances worth 3. The teams meet again Tuesday in Pittsburgh.",
+ "headline_card": "Tampa Bay's chances were worth 30 goals. It scored 20.",
+ "v2_pick_line": "That's the last 10 games. The Lightning have 3 goals in their last 3, all without a win. The teams meet again Tuesday in Pittsburgh.",
  "xg_title": "Tampa Bay is a goal a game short of its chances",
  "xg_line": "Over the last 10 games, Tampa Bay's chances were worth 3.02 goals a game and it scored 2.00. Pittsburgh has allowed 0.48 a game more than its chances against.",
  "v2_finish_title": "Tampa Bay has slid 8 goals behind its chances",
- "v2_finish_line": "Goals scored minus the goals a team's chances usually produce, added up game by game. Pittsburgh is 6.7 behind.",
+ "v2_finish_line": "Goals scored minus the goals their chances usually produce, month by month. Above zero means finishing better than the chances.",
  "v2_ladder_title": "Tampa Bay runs 5-on-5 play",
- "v2_ladder_line": "Top 3 in shot share, expected goals share and high-quality shots. Pittsburgh is 9th in shots and 19th in quality.",
+ "v2_ladder_line": "Top 3 in shot share, expected goals share and high-quality shots. Pittsburgh's goalies have allowed 8 more goals than expected, 27th.",
  "v2_funnel_title": "Pittsburgh's 5-on-5 edge disappears at the net",
  "v2_funnel_line": "Pittsburgh gets 52% of the 5-on-5 shot attempts and 52% of the chances, then scores 45% of the goals. Tampa Bay holds about 55% at every step.",
  "v2_special_title": "Both power plays have gone cold",
@@ -23,6 +23,8 @@
   "blown_leads",
   "win_scoring_first",
   "lead_pct",
+  "extra_attacker_for",
+  "first5_diff",
   "pen_diff",
   "after_loss",
   "p3_diff"
@@ -32,25 +34,54 @@
    "pick"
   ],
   [
-   "xg",
-   "finish"
+   "xg"
   ],
   [
-   "ladder",
-   "funnel"
+   "ladder"
   ],
   [
-   "special",
    "little"
   ]
  ],
- "storyline_card": "The Lightning have scored 2 a game over their last 10 on chances worth 3. The teams meet again Tuesday in Pittsburgh.",
+ "storyline_card": "That's the last 10 games. The Lightning have 3 goals in their last 3, all without a win. The teams meet again Tuesday in Pittsburgh.",
  "card2_title": "",
  "card2_line": "",
  "card3_title": "",
  "card3_line": "",
  "card4_title": "",
  "card4_line": "",
- "card5_title": "",
- "card5_line": ""
+ "card5_title": "Tampa Bay has won 4 of the last 5",
+ "card5_line": "First meeting this season. Tampa Bay took two of three last season, and the teams meet again Tuesday in Pittsburgh.",
+ "context": "<p>Tampa Bay is winless in 3: lost 4-0 in Ottawa, lost to Columbus in a shootout, lost 5-1 to Boston Thursday.</p><p>A Tampa Bay regulation win holds 3rd in the Atlantic. A Pittsburgh win lifts the Penguins out of last in the Metro.</p><p>They meet again Tuesday in Pittsburgh.</p>",
+ "ladder_keys": [
+  [
+   "ff5",
+   "5-on-5 shot share"
+  ],
+  [
+   "xg5",
+   "5-on-5 xG share"
+  ],
+  [
+   "hq5",
+   "HQ shot share"
+  ],
+  [
+   "gf5",
+   "5-on-5 goal share"
+  ],
+  [
+   "pp",
+   "Power play"
+  ],
+  [
+   "pk",
+   "Penalty kill"
+  ],
+  [
+   "gsax",
+   "Saves vs. expected"
+  ]
+ ],
+ "ladder_rh": 46
 }

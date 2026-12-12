@@ -160,8 +160,8 @@ def slides(D, C, show_unconfirmed=False):
             q.line([0, 1], [m["season"], m["last10"]], c, 3); q.dot(0, m["season"], c); q.dot(1, m["last10"], c)
             q.label(0, m["season"], f"{m['season']:.0f}%", c, dx=-8, dy=6, size=16, anchor="end", weight=700)
             q.label(1, m["last10"], f"{m['last10']:.0f}%", c, dx=8, dy=7, size=19)
-        q.el.append(f'<text x="0" y="16" font-size="16" font-weight="800" fill="{ink[att]}">{esc(nm[att])} PP</text>')
-        q.el.append(f'<text x="232" y="16" text-anchor="end" font-size="16" font-weight="800" fill="{ink[dfn]}">vs. {esc(nm[dfn])} PK</text>')
+        q.el.append(f'<text x="0" y="16" font-size="16" font-weight="800" fill="{ink[att]}">{att} PP</text>')
+        q.el.append(f'<text x="232" y="16" text-anchor="end" font-size="16" font-weight="800" fill="{ink[dfn]}">vs. {dfn} PK</text>')
         q.xlabel(0, "Season"); q.xlabel(1, "Last 10")
         return f'<g transform="translate({x0},0)">{"".join(q.el)}</g>'
     svg = f'<svg width="{W}" height="330" viewBox="0 0 {W} 330">{mini(a, h, 0)}{mini(h, a, 256)}</svg>'

@@ -205,6 +205,11 @@ def wl(R):
     return f"{R['w']}-{R['l']}" + (f"-{R['t']}" if R["t"] else "")
 def fpct(p): return f"{p:.3f}".lstrip("0") if p < 1 else "1.000"
 def signed(x, nd=0): return f"{x:+.{nd}f}".replace("-", "−") if round(x, nd) else "0"
+LOGO_DIR = REPO / "assets/logos/nfl"
+USE_LOGOS = __import__("os").environ.get("FP_LOGOS", "1") != "0"   # FP_LOGOS=0 renders the old no-logo look for before/after
+def logo(t):
+    f = LOGO_DIR / f"{t}.png"
+    return f'<img class="lg" src="{f.as_uri()}" alt="">' if USE_LOGOS and f.exists() else ""
 def nm(t, italic=True):
     return f'<b class="tn" style="color:{ink(t)}">{html.escape(NICK[t])}</b>'
 def ordn(n): return f"{n}{'th' if 10 <= n % 100 <= 20 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')}"
@@ -305,6 +310,8 @@ td{height:35px;font-size:14px;padding:0 2px;color:#1A1612;border-bottom:1px soli
 td.tm{text-align:left;padding-left:4px} td.tm b.tn{font-size:17px}
 tr.lead td.tm b.tn{font-style:italic}
 td.sd{width:30px}
+img.lg{height:26px;width:26px;object-fit:contain;flex:none}
+.tw{display:inline-flex;align-items:center;gap:7px} .tl img.lg{height:22px;width:22px;margin-right:6px}
 td.rec{font-weight:700;font-size:15px}
 td.pct{font-weight:800;color:var(--ink)}
 td.num{color:#3B342C}
@@ -347,6 +354,7 @@ SC_CSS = """
 .tl>div{height:25px;display:flex;align-items:center;white-space:nowrap;font:500 16px Inter;color:#3B342C}
 .tl b.tn{font:700 16px Inter} .tl .rc{font:600 16px Inter;color:var(--ink);margin-left:5px}
 .tl .sb{margin-right:6px}
+.tl img.lg{height:22px;width:22px;max-width:22px;margin-right:6px;flex:none}
 .fl>div{height:25px;display:flex;align-items:center;justify-content:center}
 .fl{display:flex;flex-direction:column;justify-content:center;gap:5px}
 .pill{font:800 9.5px Inter;letter-spacing:.06em;padding:3px 6px;border:1.5px solid #1A1612;color:#1A1612;white-space:nowrap}
@@ -398,7 +406,7 @@ BIG_CSS = """
 .chart:before{left:320px}.chart:after{left:864px}
 .grp{grid-template-columns:320px repeat(4,136px) 1fr}
 .tl>div,.sx>div,.stk>div{height:32px}
-.tl>div{font-size:21px}.tl b.tn,.tl .rc{font-size:21px}
+.tl>div{font-size:21px}.tl b.tn,.tl .rc{font-size:21px}.tl img.lg{height:28px;width:28px;max-width:28px}
 .sx>div{font-size:18px}.sx i{font-size:12.5px;width:20px}
 .stk>div{font-size:20px}.pk{font-size:20px}
 .time{font-size:20px}
@@ -449,7 +457,7 @@ def standings(games_csv, date, out):
         s = R["seed"]; t = TM[R["team"]]
         dcls = "pos" if R["diff"] > 0 else "neg" if R["diff"] < 0 else ""
         scls = "w" if R["streak"].startswith("W") else "l" if R["streak"].startswith("L") else ""
-        return (f'<tr class="{"lead" if first else ""}{"" if s and s <= 7 else " out"}"><td class="sd">{badge(R)}</td><td class="tm">{nm(R["team"])}</td>'
+        return (f'<tr class="{"lead" if first else ""}{"" if s and s <= 7 else " out"}"><td class="sd">{badge(R)}</td><td class="tm"><span class="tw">{logo(R["team"])}{nm(R["team"])}</span></td>'
                 f'<td class="rec">{wl(R)}</td><td class="pct">{fpct(R["pct"])}</td>'
                 f'<td class="num">{R["dw"]}-{R["dl"]}{"-" + str(R["dt"]) if R["dt"] else ""}</td>'
                 f'<td class="num">{R["pf"]:.0f}</td><td class="num">{R["pa"]:.0f}</td>'
@@ -677,7 +685,7 @@ def schedule(games_csv, date, out):
         ca, ch = pair_colors(x.away_team, x.home_team)
         cols = {x.away_team: ca, x.home_team: ch}
         teams = (x.away_team, x.home_team)
-        tl = "".join(f'<div>{badge(rec[t])}<b class="tn" style="color:{cols[t]}">{html.escape(NICK[t])}</b><span class="rc">({wl(rec[t])})</span></div>' for t in teams)
+        tl = "".join(f'<div>{badge(rec[t])}{logo(t)}<b class="tn" style="color:{cols[t]}">{html.escape(NICK[t])}</b><span class="rc">({wl(rec[t])})</span></div>' for t in teams)
         fl = "".join(f"<div>{pill(t, gm)}</div>" for t in teams)
         sx = "".join(f'<div class="sx">{"".join(cell(t, k, nd) for t in teams)}</div>' for k, nd in
                      (("pass_off", 0), ("pass_def", 0), ("rush_off", 0), ("rush_def", 0), ("pts_for", 1), ("pts_against", 1), ("epa_off", 2), ("epa_def", 2)))

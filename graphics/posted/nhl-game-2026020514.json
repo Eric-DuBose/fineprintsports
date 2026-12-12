@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2131856411101417703",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4iseekqmf2m",
+  "updated_at": "2026-12-12T20:59:12.891519+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "The story rests on offensive-zone time (52% to 48%), a minor stat that doesn't carry the game, and it hints Boston deserved more. The headline and graphic story is that New Jersey scored five on a 3.91 to 3.15 chance edge while Boston's goalie struggled.",
+      "The 'and still lost' framing is a twist that implies Boston deserved to win, which breaks the rule against saying a team deserved to win or lose.",
+      "'Open the graphic to see where...' is a generic closer that gives the fan no hook."
+    ],
+    "before": "Devils 5, Bruins 3\n\nBoston had more time in the offensive zone, 52% to 48%, and still lost. Open the graphic to see where New Jersey's edge came from.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #NJDevils #NHLBruins",
+    "after": "Devils 5, Bruins 3\n\nBoston never led. Its best win chance was 49% late in the first. New Jersey scored five on 24 shots, and Swayman saved 19 of 24.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #NJDevils #NHLBruins",
+    "model": "claude-sonnet-5-5"
+  }
+}

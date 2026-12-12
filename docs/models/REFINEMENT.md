@@ -32,8 +32,9 @@ scorecard's number crunching are plain scripts with no model calls.
 
 - NHL: MoneyPuck xG as a pregame input or benchmark (first test Dec 12, PR 108); longer xG history (pre-2021-22 seasons
   from the NHL API); MoneyPuck shot-level xG as a paired benchmark for house xG on the same shots.
-- NHL/NBA/NFL: closing lines from the odds pull as a benchmark and, if Eric agrees, a prior (needs a month of history
-  for NHL and NBA before any test).
+- NHL/NBA/NFL: closing lines from the odds pull as the accuracy benchmark in every scorecard. Eric decided Dec 12:
+  benchmark only. Lines never go inside a posted win chance; big gaps between our number and the market can be story
+  angles. (NHL needs about a month of history before the first comparison.)
 - NFL: nflverse injuries, depth charts and snap counts for the season sim's quarterback and injury adjustments; Next
   Gen Stats for expected points.
 - NBA: player on/off from ESPN play-by-play for injury adjustments.

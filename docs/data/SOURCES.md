@@ -35,6 +35,7 @@ Actions artifacts by `.github/workflows/data-pull.yml`, never committed.
 
 - Graphics and captions that show a number built on MoneyPuck data say "Data: MoneyPuck.com". Odds-based numbers can
   say "Data: The Odds API" (not required, appreciated).
+- Betting lines are a benchmark only (Eric, Dec 12): they never go inside a posted win chance.
 - Never post raw betting prices as a feed or table dump. A model number informed by the market is fine.
 - If we show odds or picks next to sportsbook prices, the post carries "Gamble responsibly. 21+." (The Odds API
   suggests 18+; US legal age is 21 in most states.)

@@ -6,8 +6,10 @@
 When: each game posts once, in a window from 3 hours to 10 minutes before puck drop, earliest start first and the
 Game of the Night first among games that start together (configs/tonight_<date>.py GOTN). The workflow runs every
 15 minutes and posts one thread per run, so a crowded 7 PM slate spreads out over the afternoon.
-What: four posts, one phone card each (pick, xg, ladder, little), or five when the writer adds a rotating card
-(finish, funnel, special, goalies) because it carries the story. Hashtags (official team slogans) go on post 1.
+What (Eric, Dec 12): every game gets a thread. Each post is one image with two phone cards side by side:
+pick + little, ladder + special, xg + funnel, finish + goalies. Three games a night get all four posts: any Lightning
+or Wild game, then the best of the rest by the NHL desk's ranking (Game of the Night first, then the most combined
+standings points). Every other game gets the first two posts. Each post carries both teams' slogan hashtags and #NHL.
 Images are built in the job and not committed; the copy and thread text are kept in graphics/nhl/previews/<date>/.
 Copy that fails its checks is held ("needs_review") and the run fails loudly instead of posting.
 """
@@ -51,6 +53,29 @@ def config(day):
                 ifs = g[5] if isinstance(g[5], list) else [g[5]]
                 out["listing"][f"{g[0]}@{g[1]}"] = dict(tv=g[3], stakes=[s for s in ifs + [g[6], g[7]] if s])
     return out
+
+
+ALWAYS_FULL = {"TBL", "MIN"}   # Eric: Lightning and Wild games always get the full thread
+N_FULL = 3                     # full threads a night, the always-full games included
+
+
+def ranked(day, G=None, C=None):
+    """Slate order the NHL desk uses on the tonight graphic: Game of the Night first, then most combined standings points."""
+    import pandas as pd
+    G = games(day) if G is None else G
+    C = config(day) if C is None else C
+    S = pd.read_csv(ROOT / f"data/standings_{day - dt.timedelta(days=1)}.csv").set_index("team")
+    pts = lambda t: int(S.pts.get(t, 0)) if "pts" in S else 0
+    rows = [(f"{a}@{h}" not in C["gotn"], -(pts(a) + pts(h)), int(gid)) for gid, a, h in zip(G.game_id, G.away, G.home)]
+    return [gid for *_, gid in sorted(rows)]
+
+
+def full_games(day, G=None, C=None):
+    """Game ids that get the four-post thread tonight."""
+    G = games(day) if G is None else G
+    must = [int(g) for g, a, h in zip(G.game_id, G.away, G.home) if {a, h} & ALWAYS_FULL]
+    rest = [g for g in ranked(day, G, C) if g not in must]
+    return set(must + rest[:max(0, N_FULL - len(must))])
 
 
 def taken(gid, day, now):
@@ -113,15 +138,16 @@ def build(day, gid):
     if r.returncode:
         sys.exit(f"render failed for {folder.name}")
     cp = json.loads((folder / "copy.json").read_text())
-    pngs = sorted((folder / "x_thread").glob("post*_card1_*.png"))
+    full = int(gid) in full_games(day, G.reset_index(), C)
+    n = 4 if full else 2
+    pngs = sorted((folder / "x_pairs").glob("post*.png"))[:n]   # two cards per image (Eric, Dec 12)
+    tags = " ".join(x for x in (cp.get("hashtags", ""), "#NHL") if x)
     posts = []
     for i, (png, p) in enumerate(zip(pngs, cp["posts"]), 1):
-        text = p["text"] + (f"\n{cp['hashtags']}" if i == 1 and cp.get("hashtags") else "")
-        bsky = p["text_bsky"] + (f"\n{cp['hashtags']}" if i == 1 and cp.get("hashtags") else "")
-        posts.append(dict(png=str(png.relative_to(ROOT)), text=text, text_bsky=bsky, alt=p["alt"]))
-    if len(posts) != len(cp["x_thread"]):
-        cp.setdefault("needs_review", []).append(f"{len(pngs)} cards rendered for {len(cp['x_thread'])} posts")
-    thread = dict(game_id=int(gid), date=str(day), game=key, start_utc=str(g.start), posts=posts,
+        posts.append(dict(png=str(png.relative_to(ROOT)), text=f"{p['text']}\n{tags}", text_bsky=f"{p['text_bsky']}\n{tags}", alt=p["alt"]))
+    if len(posts) != n:
+        cp.setdefault("needs_review", []).append(f"{len(pngs)} images rendered for {n} posts")
+    thread = dict(game_id=int(gid), date=str(day), game=key, start_utc=str(g.start), kind="full" if full else "short", posts=posts,
                   built_utc=dt.datetime.now(dt.timezone.utc).isoformat(),
                   status="auto" if not cp.get("needs_review") else "needs_review", needs_review=cp.get("needs_review", []),
                   facts=dict(pick=f"{F['home'] if F['sim']['model_home_win'] >= .5 else F['away']} "
@@ -131,7 +157,7 @@ def build(day, gid):
     keep = ROOT / f"graphics/nhl/previews/{day}"
     keep.mkdir(parents=True, exist_ok=True)
     (keep / f"{gid}.json").write_text(json.dumps({**thread, "copy": cp}, indent=1, ensure_ascii=False) + "\n")
-    print(f"thread {key}: {len(posts)} posts, status {thread['status']}" + (f" ({'; '.join(thread['needs_review'])})" if thread["needs_review"] else ""))
+    print(f"thread {key} ({'full' if full else 'short'}): {len(posts)} posts, status {thread['status']}" + (f" ({'; '.join(thread['needs_review'])})" if thread["needs_review"] else ""))
     return folder
 
 

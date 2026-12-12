@@ -284,6 +284,24 @@ def context():
     return _CTX
 
 
+def card_numbers(TG, teams):
+    """Numbers the funnel and finish cards show, so the copy checker knows them: 5-on-5 attempts, HQ share, HQ shots and
+    goals per game (season and last 10), and goals vs. expected goals by month (September folded into October)."""
+    G = pd.read_csv(ROOT / f"nhl/game/data/games_{pregame.SEASON}.csv", usecols=["game_id", "date"]).set_index("game_id").date
+    out = {}
+    for t in teams:
+        g = TG[TG.team == t]
+        fl = {}
+        for w, x in (("season", g), ("last10", g.tail(10))):
+            fl[w] = dict(att=round(x.ff5.mean(), 2), hq_pct=round(100 * x.hq5.sum() / max(x.ff5.sum(), 1), 1),
+                         hq=round(x.hq5.mean(), 2), goals=round(x.gf5.mean(), 2))
+        dt_ = pd.to_datetime(g.gid.map(G)); dt_ = dt_.where(dt_.dt.month != 9, dt_ + pd.offsets.MonthBegin(1))
+        mon = {m: dict(goals=int(x.gf.sum()), xg=round(float(x.xf.sum()), 1), gap=round(float(x.gf.sum() - x.xf.sum()), 1))
+               for m, x in g.groupby(dt_.dt.strftime("%B").values)}
+        out[t] = dict(flow=fl, months=mon)
+    return out
+
+
 def build(away, home, date, standings, starters=None):
     X = context()
     ev, sh, st, TG = X["ev"], X["sh"], X["st"], X["TG"]
@@ -473,7 +491,9 @@ def build(away, home, date, standings, starters=None):
                    sim_ot_decided_in_ot=round(float((dec == "OT").sum() / max((dec != "REG").sum(), 1)), 3),
                    league_reg_goals_pg=round(float(reg_goals_pg), 3), league_xg_reg_pg=round(float(lgx), 3),
                    train_games=ntrain, shrink_gp=SHRINK_GP, model=model_v)
+    cards = card_numbers(TG, (away, home))
     return dict(date=date, season=int(pregame.SEASON), away=away, home=home, teams=teams, goalies=goalies, h2h=h2h, sim=sim_out, league=league,
+                cards=cards,
                 through=int(TG.gid.max()))
 
 

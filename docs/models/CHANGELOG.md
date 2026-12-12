@@ -18,6 +18,19 @@ Format:
 
 ---
 
+## 2026-12-12 · NHL pregame v3.0 -> v3.1 (fast fixes after the Model Reviewer's BLOCK) · PR 111
+- Change: projected starter on the second night of a back-to-back is the most used goalie other than last night's;
+  slate() refuses when last night's starter is missing (card falls back to v2); past games that never finished are
+  dropped before rest is counted; win chances shown as whole percents on every card, preview and caption (copycheck
+  rounds or blocks decimals). New option pregame_v3.SEC_K (extra penalty on secondary inputs), left at 1.0.
+- Why: Model Reviewer findings, docs/whitepapers/review/nhl-pregame-v3-reviewer.md. Eric chose "keep v3, fix fast".
+- Evidence: back-to-back starter hit rate 21-33% -> 71-81%; production-like log loss +0.16 [-0.53, +0.95] thousandths
+  (no measurable change). SEC_K 3 rejected: development seasons +1.84 [+0.03, +3.77] worse; tracked forward from Dec 13.
+  Script: nhl/review/pregame_v3_retest.py.
+- Posts affected: tonight card and previews show whole percents; posted numbers move about 1 point on back-to-back
+  games. Eric OK: Dec 12, by card.
+- Rolled back if: the forward test shows the backup projection or v3 worse than v2 with an interval excluding zero.
+
 ## 2026-12-12 · Review process: definition of done, Model Reviewer, daily model watch · PR (this one)
 - Change: no model changed. Adds a fixed definition of done (docs/models/REFINEMENT.md), an independent Model Reviewer
   role (.claude/agents/model-reviewer.md) that grades every model change against it, and a daily model watch

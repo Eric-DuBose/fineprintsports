@@ -1,0 +1,65 @@
+{
+  "x": [
+    "https://x.com/i/status/2131824249056993499",
+    "https://x.com/i/status/2131824253377073350",
+    "https://x.com/i/status/2131824257873449459",
+    "https://x.com/i/status/2131824262059348010"
+  ],
+  "x_done": true,
+  "bluesky": [
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4il7wnoa72d",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4il7y4cg72d",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4il7zov6c2b",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4ila33h752a"
+  ],
+  "bsky_refs": [
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4il7wnoa72d",
+      "cid": "bafyreihfq2gt4zewmn6qrbnb2cco6qjgwhzcoaiu56eaxf62gmtvtes6cy"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4il7y4cg72d",
+      "cid": "bafyreihhovst6ybaq55erefd3ig4l2owhhvjdmtyyntuksd36q5bhmpzma"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4il7zov6c2b",
+      "cid": "bafyreif2p5l3kupzanslvohmmfhotpc5z5opcdjtgjvyb44hhol2zmcofm"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4ila33h752a",
+      "cid": "bafyreieojkybwfg2pswijuec4zuu7m6hwxmmkssxuev5mc2x4sn3fctpia"
+    }
+  ],
+  "bluesky_done": true,
+  "updated_at": "2026-12-12T18:51:32.671784+00:00",
+  "copy_editor": [
+    {
+      "verdict": "APPROVED",
+      "problems": [],
+      "before": "Penguins at Lightning, 3:30 PM ET in Tampa. The Lightning are winless in 3 and have scored 3 goals in that stretch. These two meet again Tuesday in Pittsburgh.\n#LetsGoPens #GoBolts #NHL",
+      "after": "Penguins at Lightning, 3:30 PM ET in Tampa. The Lightning are winless in 3 and have scored 3 goals in that stretch. These two meet again Tuesday in Pittsburgh.\n#LetsGoPens #GoBolts #NHL",
+      "model": null
+    },
+    {
+      "verdict": "APPROVED",
+      "problems": [],
+      "before": "Pittsburgh has blown 12 leads this season, most in the NHL. Tampa Bay has blown 3, the fewest, and is 14-1-1 when it scores first.\n#LetsGoPens #GoBolts #NHL",
+      "after": "Pittsburgh has blown 12 leads this season, most in the NHL. Tampa Bay has blown 3, the fewest, and is 14-1-1 when it scores first.\n#LetsGoPens #GoBolts #NHL",
+      "model": null
+    },
+    {
+      "verdict": "APPROVED",
+      "problems": [],
+      "before": "At 5-on-5, Tampa Bay gets more of the shots than all but one team. Pittsburgh's goalies have let in 8 more goals than the shots they've faced usually produce, 27th in the league.\n#LetsGoPens #GoBolts #NHL",
+      "after": "At 5-on-5, Tampa Bay gets more of the shots than all but one team. Pittsburgh's goalies have let in 8 more goals than the shots they've faced usually produce, 27th in the league.\n#LetsGoPens #GoBolts #NHL",
+      "model": null
+    },
+    {
+      "verdict": "APPROVED",
+      "problems": [],
+      "before": "Neither power play is scoring much: Tampa Bay's ranks 27th and Pittsburgh's 28th. The penalty kills have gone opposite ways over the last 10 games, Tampa Bay at 91% and Pittsburgh at 68%.\n#LetsGoPens #GoBolts #NHL",
+      "after": "Neither power play is scoring much: Tampa Bay's ranks 27th and Pittsburgh's 28th. The penalty kills have gone opposite ways over the last 10 games, Tampa Bay at 91% and Pittsburgh at 68%.\n#LetsGoPens #GoBolts #NHL",
+      "model": null
+    }
+  ]
+}

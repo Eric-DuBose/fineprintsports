@@ -306,6 +306,9 @@ def build(sh=None, sw=None):
     return dict(G=G, sh=sh, LU=LU, sw=sw)
 
 
+B2B_BACKUP = True   # set False to reproduce the Dec 11 projection
+
+
 def projected_starters(G, LU):
     """{(gid, team): goalie} for every game: the team's most frequent starter over its previous 10 games (ties: the
     most recent of them), from games that started earlier. What the model assumes before the NHL confirms a starter."""
@@ -313,17 +316,26 @@ def projected_starters(G, LU):
     st = dict(zip(zip(st.game_id, st.team_id), st.player_id))
     out = {}
     for team, d in _long(G).groupby("team"):
-        hist = []
-        for gid in d.gid:                       # _long sorts by team, then start time
+        hist, prev_day, prev_gid = [], None, None
+        for gid, day in zip(d.gid, d.day):      # _long sorts by team, then start time
             if hist:
                 last = hist[-10:]
                 cnt = {}
                 for g_ in last: cnt[g_] = cnt.get(g_, 0) + 1
                 top = max(cnt.values())
-                out[(gid, team)] = [g_ for g_ in last if cnt[g_] == top][-1]
+                pick = [g_ for g_ in last if cnt[g_] == top][-1]
+                # second night of a back-to-back: teams usually rest last night's starter (Model Reviewer, Dec 12: the
+                # last-10 mode was right only 18-24% of the time there). Project the most used other goalie instead.
+                if B2B_BACKUP and prev_day is not None and (day - prev_day).days == 1 and (prev_gid, team) in st:
+                    others = {g_: c for g_, c in cnt.items() if g_ != st[(prev_gid, team)]}
+                    if others:
+                        o_top = max(others.values())
+                        pick = [g_ for g_ in last if others.get(g_) == o_top][-1]
+                out[(gid, team)] = pick
             else:
                 out[(gid, team)] = np.nan
             if (gid, team) in st: hist.append(st[(gid, team)])
+            prev_day, prev_gid = day, gid
     return out
 
 
@@ -385,26 +397,37 @@ def _lr(c):
         return LogisticRegression(C=c, max_iter=2000)
 
 
+# Extra penalty on the secondary inputs (goalie, special teams, lineup, back-to-back): their standardized values are
+# divided by SEC_K before the L2 fit, so their penalty is SEC_K^2 heavier than the 5v5 xG rating's. 1.0 = as shipped
+# Dec 11. The Dec 12 retest (docs/whitepapers/review/nhl-pregame-v3-retest.md) found 3.0 fixes 2025-26 calibration;
+# which one posts is Eric's call.
+SEC = ("gk_gap", "st_gap", "lu_gap", "b2b_gap", "miss_gap", "rest_gap", "tz_gap", "road_gap", "lu_lvl_gap", "fin_gap")
+SEC_K = 1.0
+
+
 class Model:
-    """Standardized logistic regression; coef_nat gives coefficients per natural unit of each gap."""
-    def __init__(self, feats, c=C):
-        self.feats, self.c = list(feats), c
+    def __init__(self, feats, c=C, k=None):
+        self.feats, self.c, self.k = list(feats), c, SEC_K if k is None else k
+        self.scale = np.array([1.0 / self.k if f in SEC else 1.0 for f in self.feats])
+
+    def _z(self, X):
+        return (np.asarray(X, float) - self.mu) / self.sd * self.scale
 
     def fit(self, X, y):
         self.mu, self.sd = X.mean(0), X.std(0) + 1e-12
-        self.lr = _lr(self.c).fit((X - self.mu) / self.sd, y)
+        self.lr = _lr(self.c).fit(self._z(X), y)
         return self
 
     def predict(self, X):
-        return self.lr.predict_proba((np.asarray(X, float) - self.mu) / self.sd)[:, 1]
+        return self.lr.predict_proba(self._z(X))[:, 1]
 
     @property
     def coef_nat(self):
-        return dict(zip(self.feats, self.lr.coef_[0] / self.sd))
+        return dict(zip(self.feats, self.lr.coef_[0] * self.scale / self.sd))
 
     @property
     def intercept_nat(self):
-        return float(self.lr.intercept_[0] - (self.lr.coef_[0] * self.mu / self.sd).sum())
+        return float(self.lr.intercept_[0] - (self.lr.coef_[0] * self.scale * self.mu / self.sd).sum())
 
 
 def fit(F, feats=None, before=None, c=None):

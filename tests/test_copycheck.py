@@ -68,3 +68,10 @@ def test_committed_captions_free_of_tells():
     from story_rules import tells
     bad = [(f, t) for f, t in captions() if tells(t)]
     assert not bad, bad[:3]
+
+
+def test_win_chance_whole_percent_only():
+    assert problems("Title\n\nCarolina has an 83.0% win chance tonight.\n\n#NHL")
+    assert problems("Title\n\nCarolina 83.4% to win.\n\n#NHL")
+    assert not problems("Title\n\nCarolina has an 83% win chance tonight.\n\n#NHL")
+    assert not problems("Title\n\nDeserve to Win: Philadelphia 70.1%.\n\n#NHL")

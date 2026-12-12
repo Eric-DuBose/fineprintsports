@@ -185,7 +185,7 @@ def full(p):
 </div>
 <div class="fp"><span class="k">The Fine Print</span>{C["storyline"]}</div>
 <div class="pick">
-  <div><div class="k">Modeled winner</div><div class="v">{p.col(p.w, f"{p.nm(p.w)} {p.wp:.1f}%")}</div>
+  <div><div class="k">Modeled winner</div><div class="v">{p.col(p.w, f"{p.nm(p.w)} {p.wp:.0f}%")}</div>
        <div class="n">{C["stakes"]}</div></div>
   <div><div class="k">Projected final</div><div class="v">{p.final_line()}</div>
        <div class="n">Most common score in 10,000 simulated games, about 1 in {round(100 / S["most_common_pct"])}. Overtime in {100 * S["ot_share"]:.0f}%.</div></div>
@@ -209,7 +209,7 @@ def cards(p):
 <div class="k">{esc(C["when"])}</div>
 <div style="margin-top:10px"><div class="team" style="color:{p.ink[a]}">{p.nm(a)}<small>{sub(a)}</small></div>
 <div class="at">at</div><div class="team" style="color:{p.ink[h]}">{p.nm(h)}<small>{sub(h)}</small></div></div>
-<div class="box"><div class="k">Modeled winner</div><div class="big">{p.col(p.w, f"{p.nm(p.w)} {p.wp:.1f}%")}</div>
+<div class="box"><div class="k">Modeled winner</div><div class="big">{p.col(p.w, f"{p.nm(p.w)} {p.wp:.0f}%")}</div>
 <div class="k" style="margin-top:6px">Projected final</div><div class="big">{p.final_line()}</div></div>
 <div class="line">{C["storyline_card"]}</div>""", eyebrow=eb,
                source=f"Projected final: most common score in 10,000 simulated games",

@@ -128,7 +128,7 @@ def modeled(a, h, hp):
     w, wp = (h, hp) if hp >= 100 - hp else (a, 100 - hp)
     IC = dict(zip((a, h), inks(a, h)))
     return (f'<div class="mw"><span class="k">MODELED WINNER</span>'
-            f'<span class="nm" style="color:{IC[w]}">{html.escape(teams[w]["name"])} {max(hp, 100 - hp):.1f}%</span></div>')
+            f'<span class="nm" style="color:{IC[w]}">{html.escape(teams[w]["name"])} {max(hp, 100 - hp):.0f}%</span></div>')
 
 
 def rank(k, t, low):
@@ -207,7 +207,7 @@ def trow(g):
         win_cell = '<b>Win chance unavailable</b>'
     else:
         wn, wp = (h, hp) if hp >= 100 - hp else (a, 100 - hp)
-        win_cell = f'<b style="color:{dict(zip((a, h), (ca, ch)))[wn]}">{html.escape(teams[wn]["name"])} {wp:.1f}%</b>'
+        win_cell = f'<b style="color:{dict(zip((a, h), (ca, ch)))[wn]}">{html.escape(teams[wn]["name"])} {wp:.0f}%</b>'
     def cells(t, c):
         out = ""
         for k, label, fmt, low in METRICS:

@@ -14,7 +14,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from story_rules import jargon, tells
 
 LIMIT = 280
-WINDEC = re.compile(r"\b\d{1,2}\.\d+%\s+(win chance|chance|to win)|(win chance|chance to win|modeled winner)[^.\n%]{0,40}?\b\d{1,2}\.\d+%", re.I)
+WINDEC = re.compile(r"\b\d{1,2}\.\d+%\s+(win chance|chance|to win|favou?rite|of the time)|(win chance|chance to win|modeled winner|wins)[^.\n%]{0,40}?\b\d{1,2}\.\d+%|\(\d{1,2}\.\d+%\)", re.I)
 END_OK = ('.', '!', '?', '"', '”', "'", '’', ')')
 DANGLING = {"the", "a", "an", "of", "and", "or", "but", "to", "in", "on", "at", "for", "with", "by", "from", "as", "is", "are",
             "was", "were", "has", "have", "had", "that", "than", "then", "its", "their", "his", "her", "over", "into", "vs", "vs."}
@@ -91,7 +91,13 @@ def problems(text):
 
 
 def fix(text):
-    """Drop prose lines that fail (the hook) and re-check. Returns (new_text, remaining_problems)."""
+    """Round decimal win chances to whole percents, then drop prose lines that fail (the hook) and re-check.
+    Returns (new_text, remaining_problems)."""
+    rounded = WINDEC.sub(lambda m: re.sub(r"\d{1,2}\.\d+%", lambda x: f"{round(float(x.group(0)[:-1]))}%", m.group(0)), text)
+    if rounded != text:
+        text = rounded
+        if not problems(text):
+            return text, []
     keep, dropped = [], False
     for i, ln in enumerate(_lines(text)):
         if line_problem(ln, i == 0) and i != 0:

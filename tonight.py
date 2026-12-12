@@ -67,7 +67,7 @@ try:   # our own pregame model v3 (nhl/game/pregame_v3.py, adopted Dec 11): 5v5 
     _R = pregame.ratings(_T)
     _ids = {v: k for k, v in pregame.ID.items()}
     _P, _ = pregame_v3.slate(str(pd_ts(DATE_LONG).date()), [(g[0], g[1]) for g in GAMES + ([HERO] if HERO else [])], STARTERS)
-    MODEL = {k: (round(100 * p, 1), _R[_ids[k[:3]]], _R[_ids[k[4:]]]) for k, p in _P.items()}   # all games or none
+    MODEL = {k: (100 * p, _R[_ids[k[:3]]], _R[_ids[k[4:]]]) for k, p in _P.items()}   # all games or none
     MODEL_V = "v3"
 except Exception as e:
     print(f"WARNING: pregame v3 unavailable ({type(e).__name__}: {e}); trying v2.", file=sys.stderr)
@@ -76,7 +76,7 @@ except Exception as e:
         _M = {}
         for g in GAMES + ([HERO] if HERO else []):
             a, h = g[0], g[1]; ia, ih = [k for k, v in pregame.ID.items() if v == a][0], [k for k, v in pregame.ID.items() if v == h][0]
-            _M[f"{a}@{h}"] = (round(100 * pregame.win_prob(_LR, _R, ih, ia), 1), _R[ia], _R[ih])
+            _M[f"{a}@{h}"] = (100 * pregame.win_prob(_LR, _R, ih, ia), _R[ia], _R[ih])
         MODEL, MODEL_V = _M, "v2"
     except Exception as e2:   # never publish a stand-in number: the card says the win chance is unavailable
         MODEL_ERROR = f"{type(e2).__name__}: {e2}"

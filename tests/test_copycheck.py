@@ -75,3 +75,12 @@ def test_win_chance_whole_percent_only():
     assert problems("Title\n\nCarolina 83.4% to win.\n\n#NHL")
     assert not problems("Title\n\nCarolina has an 83% win chance tonight.\n\n#NHL")
     assert not problems("Title\n\nDeserve to Win: Philadelphia 70.1%.\n\n#NHL")
+    assert problems("Title\n\nCarolina is a 65.7% favorite.\n\n#NHL")
+    assert problems("Title\n\nCarolina wins 83.4% of the time.\n\n#NHL")
+    assert not problems("Title\n\nThe power play is at 22.7% this month.\n\n#NHL")
+
+
+def test_fix_rounds_win_chance():
+    from copycheck import fix
+    t, left = fix("Title\n\nCarolina is a 65.7% favorite and Buffalo has a 20.4% chance to win the division.\n\n#NHL")
+    assert not left and "66% favorite" in t and "20% chance" in t, t

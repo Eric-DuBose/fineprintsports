@@ -144,7 +144,7 @@ def cards(D):
     pw = 100 * F["sim"]["model_home_win"]
     out["A_score_grid"] = shell("hockey", f'<h1>Tampa Bay wins 63 of every 100</h1>'
         f'<div class="deck">Every final in 10,000 simulated games. Darker means more often. Boxed: the most common, {nm[h]} {sh}, {nm[a]} {sa}.</div>{svg}',
-        eyebrow=eb, source=f"Fine Print model · {nm[h]} wins {pw:.1f}% · shading in each team's color", css=CSS)
+        eyebrow=eb, source=f"Fine Print model · {nm[h]} wins {pw:.0f}% · shading in each team's color", css=CSS)
 
     # B: goals vs chances, Tampa Bay running totals
     t = h; S = D["teams"][t]; g = len(S["gf"]); xs = list(range(1, g + 1))

@@ -32,8 +32,12 @@ Pooled paired gain -0.0053 (95% interval -0.0084 to -0.0020), better in five of 
 +0.0041 (interval -0.0025 to +0.0106). No single input cleared the per-season gate on its own, which is why the review
 left the choice to Eric; he chose the five-input model on December 11. Calibration is within 4 points in every decile.
 Starters are the NHL's confirmed starters when the card passes them (`STARTERS` in `tonight.py`, `--starters` in the
-preview); otherwise the team's most frequent starter over its last 10 games, which costs 0.0004 in the review's
-projected-only check. Lineups are projected as the team's last lineup until the game is played.
+preview); otherwise the team's most frequent starter over its last 10 games, or, on the second night of a back-to-back
+(from Dec 12), the most used goalie other than last night's starter. That raised the projection's hit rate on
+back-to-backs from 21-33% to 71-81% per season (all games 55-58% to 63-66%); production-like log loss did not move
+measurably (+0.16 thousandths [-0.53, +0.95]). If last night's starter is missing from the lineups file, `slate()`
+refuses (the card falls back to v2 and logs it) instead of silently using the regular starter. Past games that never
+finished (postponements) are dropped before rest and back-to-backs are counted. Lineups are projected as the team's last lineup until the game is played.
 
 Fit on games before 2026-12-10 (6,733 games), coefficients per natural unit: xG gap 6.85, goalie 0.47, special teams
 0.90, lineup 0.31, back-to-back -0.31, intercept 0.115 (52.9% for the home side at even inputs). On the Dec 10 slate
@@ -42,6 +46,24 @@ v3 moved the home side's chance by -7.3 to +4.8 points from v2 (Vegas at Ottawa 
 Data: `nhl/game/data/games_*.csv`, `lineups_*.csv.gz` and `scratches_*.csv.gz` refresh every morning at 4:30 AM ET
 (`.github/workflows/nhl-daily-data.yml`, `python3 nhl/game/fetch_games.py`); play-by-play for finished games arrives
 with the live recaps. If tonight's games are missing from `games_*.csv` the card falls back to v2 and says so in the log.
+
+Win chances are shown as whole percents (Dec 12): fit noise alone is about +-1 to 1.5 points (95% range about 6
+points wide) and projected inputs add about 1.6 more, so a decimal claims precision the model does not have.
+
+### v3 caveats (Model Reviewer, Dec 12; docs/whitepapers/review/nhl-pregame-v3-reviewer.md)
+- **Not yet better than v2 on unseen games.** Production-like, against v2: 2025-26 +2.70 thousandths [-3.97, +9.48],
+  2026-27 -8.06 [-16.42, -0.16], both test seasons -0.31 [-5.94, +5.59]. The development seasons (2022-25) favor v3
+  clearly; the test seasons are a wash. It posts because Eric's rule requires goalies, lineups, rest and special teams.
+- **Overconfident in 2025-26.** Calibration slope 0.77 [0.50, 1.03] on the posted (projected-input) number, 0.73
+  [0.48, 0.99] with confirmed inputs; 2026-27 is 1.14 [0.84, 1.52]. Reliability is checked per season, not pooled.
+- **Special teams carries the most weight of the secondary inputs**: up to 0.33-0.37 logit (about 9 points) at its
+  1st/99th percentile gap, near the 0.40 cap in the definition of done. A heavier penalty on the secondary inputs
+  (SEC_K 3, docs/whitepapers/review/nhl-pregame-v3-retest.md) calibrates 2025-26 but loses in four of five seasons and
+  was picked with the test seasons in view, so it is not shipped; it is tracked on games after Dec 12.
+- **Starters are projected** unless `STARTERS` is filled from NHL.com. The projection is weakest in a team's first
+  game of a season (goalie history carries over the summer: right about half the time) and for teams with only one
+  goalie in their last 10 starts.
+- Lineups are projected as the team's last lineup until the game is played. Skater value is offense only (no shifts).
 
 The sections below document version 2, which v3 builds on.
 
@@ -327,15 +349,15 @@ model's chances would need to be more than twice as far from 50% to be right.
 | A failure anywhere in the model (missing pickle, a new team id) is caught and printed, and the card carries no win chance; `gotn.py` then scores closeness as 5 for every game. | `tonight.py:51-59` | could publish wrong | fixed Dec 9: see the Game of the Night paper. No stand-in number is ever shown; the card reads "win chance unavailable" with a WARNING in the log |
 | `pregame.fit` recomputes every team's ratings for every training game (quadratic time). Not wrong, only slow. | `pregame.py:62-66` | cosmetic | fixed Dec 9: one pass in game order (0.1 s); same 358 training rows and coefficient as the old path |
 
-## Limitations
-- The rating ignores power plays, goaltending and finishing. The goalie edge tested in the review added little once
+## Limitations (v2; v3's are listed under its caveats above)
+- The v2 rating ignores power plays, goaltending and finishing (v3 adds goalies and special teams). The goalie edge tested in the review added little once
   points percentage was in.
 - Points percentage helps from mid-November on (-0.0013, interval -0.0024 to -0.0002) but hurts in a season's first
   weeks, so v2.0 leaves it out. A points percentage shrunk toward .500 might keep the later gain without the early
   loss; not tested.
 - The prior treats every team as last season's team. A rebuilt roster or a new goalie is invisible until the games
   show it.
-- No rest, travel or back-to-back terms: the event files carry no game dates for past seasons.
+- v2 has no rest, travel or back-to-back terms (v3 adds back-to-back from the schedule files).
 - "Before the recapped game" means a lower game id. Game ids follow the schedule, so a game postponed and replayed
   later is scored with the games that came before its original date's id; games earlier the same night with a lower id
   enter the coefficient fit (never either team's rating, since a team plays once a night).

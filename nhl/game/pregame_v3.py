@@ -77,6 +77,9 @@ def load_games():
     G["hg"] = G.home_score.where(fin); G["ag"] = G.away_score.where(fin)
     G["hw"] = np.where(fin, (G.home_score > G.away_score).astype(float), np.nan)
     G["decision"] = G.last_period.where(fin, "")
+    # a game dated before the latest finished game day that never finished was postponed (or its result is missing):
+    # drop it, or rest and back-to-back would count a game that was never played (Model Reviewer, Dec 12)
+    G = G[fin | (G.day >= G.day[fin].max())] if fin.any() else G
     return G[["gid", "season", "day", "t", "h", "a", "venue", "state", "hg", "ag", "hw", "decision"]].sort_values(["t", "gid"]).reset_index(drop=True)
 
 
@@ -512,6 +515,16 @@ def slate(date, matchups, starters=None):
         gids[f"{a}@{h}"] = gid = int(m.gid.iloc[0])
         for t in (a, h):
             if starters and starters.get(t): st[(gid, ids[t])] = _goalie_id(B["LU"], ids[t], starters[t])
+    # stale-data guard (Model Reviewer, Dec 12): a team that played on an earlier date needs that game's starter in the
+    # lineups file, or the back-to-back goalie projection silently falls back to the regular starter
+    LU, prev = B["LU"], G[G.day < day]
+    started = set(zip(LU[(LU.pos == "G") & (LU.starter == 1)].game_id, LU[(LU.pos == "G") & (LU.starter == 1)].team_id))
+    for k, gid in gids.items():
+        for t in (ids[k[:3]], ids[k[4:]]):
+            last = prev[(prev.h == t) | (prev.a == t)].tail(1)
+            if len(last) and (day - last.day.iloc[0]).days <= 1 and (int(last.gid.iloc[0]), t) not in started:
+                raise ValueError(f"pregame v3: {k}: last night's game {int(last.gid.iloc[0])} has no starting goalie in "
+                                 "lineups_*.csv.gz (data pull late or failed?); rerun nhl/game/fetch_games.py first")
     F = features_v3(B, starters=st)
     model, n = fit(F, SHIP, before=day)
     out = {k: win_prob(model, F, g) for k, g in gids.items()}

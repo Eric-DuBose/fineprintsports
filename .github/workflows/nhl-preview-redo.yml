@@ -1,0 +1,53 @@
+# Take down one NHL preview thread (X + Bluesky) and clear its records, so nhl-preview.yml posts it again.
+# By hand only (Eric, Dec 12 2026). Run nhl-preview.yml for the game afterward, or let the next 15-minute run take it.
+name: NHL preview take-down
+on:
+  workflow_dispatch:
+    inputs:
+      game: { description: "Game id, e.g. 2026020516", required: true }
+      date: { description: "Date (YYYY-MM-DD, ET)", required: true }
+
+permissions:
+  contents: write
+
+jobs:
+  unpost:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency:
+      group: social-post        # X refresh tokens are single-use: never two posting jobs at once
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q requests==2.32.3 pillow==11.0.0 anthropic==2.17.0
+      - name: Delete the posts
+        env:
+          X_CLIENT_ID: ${{ secrets.X_CLIENT_ID }}
+          X_CLIENT_SECRET: ${{ secrets.X_CLIENT_SECRET }}
+          X_REFRESH_TOKEN: ${{ secrets.X_REFRESH_TOKEN }}
+          BSKY_HANDLE: ${{ secrets.BSKY_HANDLE }}
+          BSKY_APP_PASSWORD: ${{ secrets.BSKY_APP_PASSWORD }}
+          CAN_SAVE_TOKEN: ${{ secrets.GH_PAT != '' && '1' || '0' }}
+          NEW_REFRESH_FILE: ${{ runner.temp }}/x_refresh
+        run: python social/unpost.py ${{ inputs.game }} ${{ inputs.date }}
+      - name: Save X's new refresh token
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GH_PAT }}
+          F: ${{ runner.temp }}/x_refresh
+        run: |
+          if [ -s "$F" ]; then gh secret set X_REFRESH_TOKEN --repo "$GITHUB_REPOSITORY" < "$F"; echo "X token rotated and saved."; fi
+      - name: Record the take-down
+        run: |
+          git config user.name "fineprint-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A graphics/posted graphics/nhl/previews
+          if ! git diff --cached --quiet; then
+            git commit -m "Took down nhl preview ${{ inputs.game }} [skip ci]"
+            git pull --rebase --autostash origin main && git push origin HEAD:main
+          fi

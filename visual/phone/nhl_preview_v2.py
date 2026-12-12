@@ -68,7 +68,7 @@ def slides(D, C, show_unconfirmed=False):
     F = D["F"]; a, h = F["away"], F["home"]; T = F["teams"]
     ca, ch = build.team_inks(a, h); ink = {a: ca, h: ch}
     nm = {t: T[t]["name"] for t in (a, h)}
-    eb = f"NHL preview · {C.get('day', '')}"
+    eb = C.get("eyebrow_html") or f"NHL preview · {C.get('day', '')}"
     txt = lambda k, d: (C.get(f"v2_{k}_title", d[0]), C.get(f"v2_{k}_line", d[1]))
     page = lambda k, d, body, src: shell("hockey", f'<h1>{txt(k, d)[0]}</h1><div class="deck">{txt(k, d)[1]}</div>{body}',
                                          eyebrow=eb, source=src, css=CSS2)

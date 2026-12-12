@@ -18,6 +18,29 @@ from visual.phone import nhl_preview, nhl_preview_v2 as v2   # noqa: E402
 from visual.phone.nhl_preview import ordinal, esc, UP, DN, MUTE, FULL, CSS_FULL   # noqa: E402
 from visual.phone.nhl_preview_charts import W, PAPER, INK, GRID, RED   # noqa: E402
 
+LOGOS = ROOT / "assets/logos/nhl"
+
+
+def logo(abbr, h=26):
+    """Team logo from assets/logos/nhl/<ABBR>.svg (or .png), inline as a data URI; empty when the file isn't there yet."""
+    import base64
+    for ext, mime in (("svg", "image/svg+xml"), ("png", "image/png")):
+        f = LOGOS / f"{abbr}.{ext}"
+        if f.exists():
+            return (f'<img src="data:{mime};base64,{base64.b64encode(f.read_bytes()).decode()}" '
+                    f'style="height:{h}px;width:auto;vertical-align:middle">')
+    return ""
+
+
+def eyebrow(p, C, big=False):
+    """Masthead eyebrow with both teams' logos (away, then home) when the files exist."""
+    la, lh = logo(p.a, 30 if big else 24), logo(p.h, 30 if big else 24)
+    day = esc(C.get("day", ""))
+    if la and lh:
+        return f'{la}<span style="margin:0 6px">at</span>{lh}<span style="margin-left:8px">{day}</span>'
+    return f"NHL {'game ' if big else ''}preview · {day}"
+
+
 CSS_XG = """
 .xg{width:100%;border-collapse:collapse;margin-top:6px}
 .xg th{font:800 16px Inter;letter-spacing:.06em;text-transform:uppercase;text-align:right;padding:4px 0;border-bottom:2px solid #1A1612;color:#4A4239}
@@ -74,36 +97,58 @@ CSS_FLOW = """
 .flow .tm{font:800 22px Inter;margin:14px 0 4px}
 .flow .row{display:grid;grid-template-columns:1fr 20px 1fr 20px 1fr 20px 1fr;align-items:center;border-top:2px solid #1A1612;padding-top:8px}
 .flow .st{text-align:center}
-.flow .lb{font:800 16px Inter;letter-spacing:.06em;text-transform:uppercase;color:#4A4239}
-.flow .n{font:800 36px/1.05 Inter;letter-spacing:-.02em}
+.flow .lb{font:800 16px Inter;letter-spacing:.03em;white-space:nowrap;text-transform:uppercase;color:#4A4239}
+.flow .n{font:800 30px/1.05 Inter;letter-spacing:-.02em}
 .flow .rk{font:600 16px Inter;color:#4A4239}
 .flow .l10{font:700 16px Inter}
-.flow .ar{font:800 22px Inter;text-align:center}
+.flow .ar{font:800 22px Inter;text-align:center;color:#7A7064}
 .flow .l10{display:block;white-space:nowrap}
 """
 
 
+FLOW_STEPS = [  # key, label, format, per-game value from a block of team games
+    ("att", "Shot attempts", "{:.1f}", lambda g: g.ff5.mean()),
+    ("hqp", "HQ share", "{:.0f}%", lambda g: 100 * g.hq5.sum() / max(g.ff5.sum(), 1)),
+    ("hq", "HQ shots", "{:.1f}", lambda g: g.hq5.mean()),
+    ("gl", "Goals", "{:.2f}", lambda g: g.gf5.mean()),
+]
+
+
+def flow_stats(teams):
+    """Shots-to-goals chain at 5-on-5 for every team: season value, league rank (1 = most) and last 10."""
+    import preview
+    TG = preview.context()["TG"]
+    out = {}
+    for k, _, _, f in FLOW_STEPS:
+        season = {t: f(g) for t, g in TG.groupby("team")}
+        order = sorted(season, key=season.get, reverse=True)
+        for t in teams:
+            g = TG[TG.team == t]
+            s10 = f(g.tail(10)); v = season[t]
+            out.setdefault(t, {})[k] = dict(season=v, last10=s10, rank=order.index(t) + 1,
+                                            trend="flat" if abs(s10 - v) <= .05 * max(abs(v), .01) else "up" if s10 > v else "down")
+    return out
+
+
 def flow_card(p, C, eb):
-    """Shots -> chances -> goals at 5-on-5: three big numbers per team with rank and last 10; the arrow between
-    two steps turns red when the share drops by 2+ points, green when it rises by 2+."""
-    steps = [("ff5", "Shots"), ("hq5", "HQ shots"), ("xg5", "Chances"), ("gf5", "Goals")]
-    body = ""
+    """How each team turns the choice to shoot into goals at 5-on-5, in the order it happens: shot attempts a game,
+    the share of them that are high-quality, high-quality shots a game, then goals a game. Rank and last 10 under each."""
+    S = flow_stats((p.a, p.h)); body = ""
     for t in (p.a, p.h):
-        M = p.T[t]["metrics"]; cells = []
-        for i, (k, lbl) in enumerate(steps):
-            m = M[k]
+        cells = []
+        for i, (k, lbl, fmt, _) in enumerate(FLOW_STEPS):
+            m = S[t][k]
             if i:
-                d = m["season"] - M[steps[i - 1][0]]["season"]
-                c = UP if d >= 2 else DN if d <= -2 else MUTE
-                cells.append(f'<div class="ar" style="color:{c}">{"↘" if d <= -2 else "↗" if d >= 2 else "→"}</div>')
-            ar = "▬" if m["trend"] == "flat" else ("▲" if m["last10"] > m["season"] else "▼")
-            cells.append(f'<div class="st"><div class="lb">{lbl}</div><div class="n" style="color:{p.ink[t]}">{m["season"]:.0f}%</div>'
+                cells.append('<div class="ar">→</div>')
+            ar, col = nhl_preview.ARROW[m["trend"]]
+            cells.append(f'<div class="st"><div class="lb">{lbl}</div><div class="n" style="color:{p.ink[t]}">{fmt.format(m["season"])}</div>'
                          f'<div class="rk">{ordinal(m["rank"])} of 32</div>'
-                         f'<div class="l10" style="color:{nhl_preview.ARROW[m["trend"]][1]}">{ar} {m["last10"]:.0f}% L10</div></div>')
-        body += f'<div class="tm" style="color:{p.ink[t]}">{p.nm(t)}</div><div class="row">{"".join(cells)}</div>'
+                         f'<div class="l10" style="color:{col}">{ar} {fmt.format(m["last10"])} L10</div></div>')
+        body += (f'<div class="tm" style="color:{p.ink[t]}">{logo(t, 24)} {p.nm(t)}</div>'
+                 f'<div class="row">{"".join(cells)}</div>')
     return shell("hockey", f'<h1>{C["v2_funnel_title"]}</h1><div class="deck">{C["v2_funnel_line"]}</div><div class="flow">{body}</div>',
                  eyebrow=eb, css=v2.CSS2 + CSS_FLOW,
-                 source="5-on-5 shares · HQ: shots with a 15%+ chance of scoring · chances: Fine Print expected goals · L10: last 10 · 50% is even")
+                 source="5-on-5, per game · HQ: a shot with a 15%+ chance of scoring · rank 1 = most · L10: last 10 games")
 
 
 CSS_ST = """
@@ -336,7 +381,7 @@ def big(p, D, C):
 <table class="xg"><tr><th>Season, rank, last 10</th><th>Goals</th><th>Expected goals</th><th>Gap</th></tr>{xg_rows(p, big=True)}</table></div>
 <div class="sec"><div class="k" style="margin-bottom:6px">Where they rank among 32 teams</div>{ladder_svg(p, keys, 1088, rh=39)}</div>"""
     src = f"Grid: 10,000 simulated games · ranks of 32 · ▲▼ last 10 · xG: Fine Print model · NHL data, Dec {C['through_day']}"
-    return shell("hockey", body, eyebrow=f"NHL game preview · {esc(C['day'])}", source=src, size=FULL, css=CSS_BIG)
+    return shell("hockey", body, eyebrow=eyebrow(p, C, big=True), source=src, size=FULL, css=CSS_BIG)
 
 
 def v2_grid(p, D, cell):
@@ -408,12 +453,13 @@ def main(argv=None):
     folder = pathlib.Path(x.folder); C = json.loads((folder / "copy.json").read_text())
     C.setdefault("ladder_keys", LADDER_KEYS); C.setdefault("ladder_rh", 46)
     D = v2.series(folder)
+    p0 = nhl_preview.P(D["F"], C); C["eyebrow_html"] = eyebrow(p0, C)
     if "gsax" not in D["F"]["teams"][D["F"]["away"]]["metrics"]:
         add_team_gsax(D["F"])   # facts built before preview.py carried it
     p = nhl_preview.P(D["F"], C)
     S = v2.slides(D, C, show_unconfirmed=x.inventory)
-    S["xg"] = xg_card(p, C, f"NHL preview · {C.get('day', '')}")
-    eb = f"NHL preview · {C.get('day', '')}"
+    S["xg"] = xg_card(p, C, C["eyebrow_html"])
+    eb = C["eyebrow_html"]
     S["funnel"] = flow_card(p, C, eb)
     S["special"] = special_card(p, C, eb)
     S["finish"] = months_card(p, C, eb)
@@ -449,6 +495,30 @@ def main(argv=None):
             dr.text(((i % cols) * 540 + 8, (i // cols) * 700 + 6), f.stem, fill="black")
         sheet.save(inv / "inventory_sheet.png")
         print("inventory", names)
+        pairs(inv, folder / "x_pairs", names)
+
+
+PAIRS = [("pick", "xg"), ("finish", "funnel"), ("ladder", "special"), ("goalies", "little")]
+GAP, RULE = 48, 6   # paper gap between the two cards, and the ink rule down its middle
+
+
+def pairs(inv, out, names):
+    """X version: two inventory cards side by side in one image, split by a solid ink rule."""
+    from PIL import Image
+    out.mkdir(exist_ok=True)
+    for f in out.glob("*"): f.unlink()
+    have = {k: inv / f"{i + 1:02d}_{k}.png" for i, k in enumerate(names)}
+    n = 0
+    for a, b in PAIRS:
+        if a not in have or b not in have: continue
+        A, B = Image.open(have[a]).convert("RGB"), Image.open(have[b]).convert("RGB")
+        w, h = A.size
+        bg = A.getpixel((4, h // 2))
+        im = Image.new("RGB", (2 * w + GAP, h), bg)
+        im.paste(A, (0, 0)); im.paste(B, (w + GAP, 0))
+        from PIL import ImageDraw
+        ImageDraw.Draw(im).rectangle([w + (GAP - RULE) // 2, 40, w + (GAP + RULE) // 2 - 1, h - 41], fill="#1A1612")
+        n += 1; im.save(out / f"post{n}_{a}_{b}.png"); print("pair", n, a, b)
 
 
 if __name__ == "__main__":

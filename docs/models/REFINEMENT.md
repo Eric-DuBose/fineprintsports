@@ -59,6 +59,7 @@ scorecard's number crunching are plain scripts with no model calls.
   with only a 20-game prior; Carolina's 2.8-SD gap was worth about 11 points on Dec 11. Test heavier shrinkage
   (st_m 40, 60, 80) and a cap, under the acceptance rule, and grade v3 against the definition of done. Also open from
   the Dec 12 audit: 2025-26 calibration slope 0.74 [0.49, 1.00]; tonight.py posted on projected goalies (STARTERS empty).
+  First Model Reviewer verdict on v3 (Dec 12): BLOCK, 4 of 9 checks failed; docs/whitepapers/review/nhl-pregame-v3-reviewer.md.
 - NHL: MoneyPuck xG as a pregame input or benchmark (first test Dec 12, PR 108); longer xG history (pre-2021-22 seasons
   from the NHL API); MoneyPuck shot-level xG as a paired benchmark for house xG on the same shots.
 - NHL/NBA/NFL: closing lines from the odds pull as the accuracy benchmark in every scorecard. Eric decided Dec 12:

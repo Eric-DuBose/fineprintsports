@@ -1,0 +1,122 @@
+{
+ "game_id": 2026020517,
+ "date": "2026-12-12",
+ "game": "WPG@MIN",
+ "start_utc": "2026-12-12 20:30:00+00:00",
+ "posts": [
+  {
+   "png": "out/preview/2026-12-12_WPG_at_MIN/inventory/01_pick.png",
+   "text": "Jets at Wild, 3:30 PM ET in St. Paul. Minnesota leads the Central but has lost two straight, giving up 12 goals to Columbus and Edmonton. Winnipeg has won two in a row and beat the Wild 5-2 in October.\n#GoJetsGo #MNWild #NHL",
+   "text_bsky": "Jets at Wild, 3:30 PM ET in St. Paul. Minnesota leads the Central but has lost two straight, giving up 12 goals to Columbus and Edmonton. Winnipeg has won two in a row and beat the Wild 5-2 in October.\n#GoJetsGo #MNWild #NHL",
+   "alt": "Grid of the most likely final scores for Winnipeg at Minnesota, with our pick in Minnesota's color."
+  },
+  {
+   "png": "out/preview/2026-12-12_WPG_at_MIN/inventory/08_little.png",
+   "text": "Minnesota scores first more than anyone: 24 times in 34 games. When it does, it is 18-0-6.\n#GoJetsGo #MNWild #NHL",
+   "text_bsky": "Minnesota scores first more than anyone: 24 times in 34 games. When it does, it is 18-0-6.\n#GoJetsGo #MNWild #NHL",
+   "alt": "Eight season stats with league ranks. Minnesota has scored first in 24 of 34 games, 1st, and is 18-0-6 when it does."
+  },
+  {
+   "png": "out/preview/2026-12-12_WPG_at_MIN/inventory/05_ladder.png",
+   "text": "Minnesota ranks 2nd in the league in 5-on-5 goal share. Winnipeg ranks 29th in 5-on-5 shot share and 30th in high-quality shots.\n#GoJetsGo #MNWild #NHL",
+   "text_bsky": "Minnesota ranks 2nd in the league in 5-on-5 goal share. Winnipeg ranks 29th in 5-on-5 shot share and 30th in high-quality shots.\n#GoJetsGo #MNWild #NHL",
+   "alt": "League ranks out of 32 for both teams. Minnesota is 2nd in 5-on-5 goal share. Winnipeg is 29th in 5-on-5 shot share and 30th in high-quality shot share."
+  },
+  {
+   "png": "out/preview/2026-12-12_WPG_at_MIN/inventory/06_special.png",
+   "text": "Minnesota has killed 62.5% of penalties over its last 10 games. Winnipeg has killed 84.6% over the same stretch.\n#GoJetsGo #MNWild #NHL",
+   "text_bsky": "Minnesota has killed 62.5% of penalties over its last 10 games. Winnipeg has killed 84.6% over the same stretch.\n#GoJetsGo #MNWild #NHL",
+   "alt": "Each power play against the penalty kill it meets. Over the last 10, Minnesota has killed 62.5% of penalties and Winnipeg 84.6%."
+  }
+ ],
+ "built_utc": "2026-12-12T19:08:36.237887+00:00",
+ "status": "auto",
+ "needs_review": [],
+ "facts": {
+  "pick": "MIN 68%",
+  "final": "4-1",
+  "model": "v3"
+ },
+ "copy": {
+  "day": "Sat Dec 12",
+  "through_day": 11,
+  "when": "Today · 3:30 PM ET · Minnesota · ESPN+",
+  "headline": "Minnesota has allowed 12 goals in two straight losses",
+  "storyline": "The Wild lost 7-4 to Columbus and 5-1 to Edmonton this week. Winnipeg has won two straight and beat Minnesota 5-2 in October.",
+  "stakes": "Minnesota stays 1st in the Central either way. A Jets win can lift them into the second wild card.",
+  "context": "<p>Minnesota lost 7-4 to Columbus and 5-1 to Edmonton this week.</p><p>Minnesota stays 1st in the Central either way. A Jets win can lift them into the second wild card.</p>",
+  "headline_card": "Minnesota has given up 12 goals in 2 games",
+  "v2_pick_line": "The Wild lost 7-4 to Columbus and 5-1 to Edmonton. Winnipeg has won two straight and beat Minnesota 5-2 in October.",
+  "storyline_card": "The Wild lost 7-4 to Columbus and 5-1 to Edmonton. Winnipeg has won two straight and beat Minnesota 5-2 in October.",
+  "xg_title": "Minnesota limits chances. Lately they go in",
+  "xg_line": "Over the last 10, Minnesota's chances against were worth 2.51 goals a game. It allowed 3.50.",
+  "little_keys": [
+   "first_goal_pct",
+   "win_scoring_first",
+   "lead_pct",
+   "p1_diff",
+   "first5_diff",
+   "after_loss",
+   "trailed_after_2",
+   "en_against"
+  ],
+  "x_thread": [
+   [
+    "pick"
+   ],
+   [
+    "little"
+   ],
+   [
+    "ladder"
+   ],
+   [
+    "special"
+   ]
+  ],
+  "posts": [
+   {
+    "text": "Jets at Wild, 3:30 PM ET in St. Paul. Minnesota leads the Central but has lost two straight, giving up 12 goals to Columbus and Edmonton. Winnipeg has won two in a row and beat the Wild 5-2 in October.",
+    "alt": "Grid of the most likely final scores for Winnipeg at Minnesota, with our pick in Minnesota's color.",
+    "text_bsky": "Jets at Wild, 3:30 PM ET in St. Paul. Minnesota leads the Central but has lost two straight, giving up 12 goals to Columbus and Edmonton. Winnipeg has won two in a row and beat the Wild 5-2 in October."
+   },
+   {
+    "text": "Minnesota scores first more than anyone: 24 times in 34 games. When it does, it is 18-0-6.",
+    "alt": "Eight season stats with league ranks. Minnesota has scored first in 24 of 34 games, 1st, and is 18-0-6 when it does.",
+    "text_bsky": "Minnesota scores first more than anyone: 24 times in 34 games. When it does, it is 18-0-6."
+   },
+   {
+    "text": "Minnesota ranks 2nd in the league in 5-on-5 goal share. Winnipeg ranks 29th in 5-on-5 shot share and 30th in high-quality shots.",
+    "alt": "League ranks out of 32 for both teams. Minnesota is 2nd in 5-on-5 goal share. Winnipeg is 29th in 5-on-5 shot share and 30th in high-quality shot share.",
+    "text_bsky": "Minnesota ranks 2nd in the league in 5-on-5 goal share. Winnipeg ranks 29th in 5-on-5 shot share and 30th in high-quality shots."
+   },
+   {
+    "text": "Minnesota has killed 62.5% of penalties over its last 10 games. Winnipeg has killed 84.6% over the same stretch.",
+    "alt": "Each power play against the penalty kill it meets. Over the last 10, Minnesota has killed 62.5% of penalties and Winnipeg 84.6%.",
+    "text_bsky": "Minnesota has killed 62.5% of penalties over its last 10 games. Winnipeg has killed 84.6% over the same stretch."
+   }
+  ],
+  "hashtags": "#GoJetsGo #MNWild",
+  "written_by": "claude-sonnet-5-5",
+  "v2_ladder_title": "Minnesota controls more of the game",
+  "v2_ladder_line": "Minnesota ranks 2nd in 5-on-5 goal share. Winnipeg ranks 29th in 5-on-5 shot share.",
+  "v2_little_title": "Minnesota scores first more than anyone",
+  "v2_little_line": "The Wild have scored first in 24 of 34 games and are 18-0-6 when they do.",
+  "v2_finish_title": "Minnesota's November finishing ran hot",
+  "v2_finish_line": "Goals scored minus the goals their chances usually produce, month by month.",
+  "v2_funnel_title": "Winnipeg has found better looks lately",
+  "v2_funnel_line": "At 5-on-5, Winnipeg has taken 4.6 high-quality shots a game over its last 10, up from 3.2 for the season.",
+  "v2_special_title": "Minnesota's kill has slipped",
+  "v2_special_line": "Minnesota has killed 62.5% of penalties over its last 10. Winnipeg has killed 84.6%.",
+  "v2_goalies_title": "Wallstedt has saved 10.2 more than average",
+  "v2_goalies_line": "Goals saved compared with an average goalie facing the same shots, start by start. Both are expected starters, not confirmed.",
+  "card2_title": "",
+  "card2_line": "",
+  "card3_title": "",
+  "card3_line": "",
+  "card4_title": "",
+  "card4_line": "",
+  "card5_title": "",
+  "card5_line": ""
+ }
+}

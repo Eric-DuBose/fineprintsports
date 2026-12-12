@@ -1,0 +1,75 @@
+{
+  "x": [
+    "https://x.com/i/status/2131876249416933574",
+    "https://x.com/i/status/2131876254462689456",
+    "https://x.com/i/status/2131876259089023263",
+    "https://x.com/i/status/2131876264193429993"
+  ],
+  "x_done": true,
+  "bluesky": [
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4iwrgbh6z2a",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4iwrhf4je2h",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4iwrigdcb2a",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4iwrjktzx2a"
+  ],
+  "bsky_refs": [
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4iwrgbh6z2a",
+      "cid": "bafyreicvddme6f7heux4w5ltyiilsgedptemcjgqmcvxt3tm6gmo2vqdbe"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4iwrhf4je2h",
+      "cid": "bafyreicejp7bd7ovujmaxs6ztxfq6p6gk773wv57h32z2alw4jncz2ucmq"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4iwrigdcb2a",
+      "cid": "bafyreigljvj5hdtoifrnivurzgtvglefvc4zdlgfnpr6i2mokpiqosjg3e"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4iwrjktzx2a",
+      "cid": "bafyreigwi7iuqaicmfe2t277mtlouehrj4xhxwtfzxvlzst4texc7les7e"
+    }
+  ],
+  "bluesky_done": true,
+  "updated_at": "2026-12-12T22:18:09.597379+00:00",
+  "copy_editor": [
+    {
+      "verdict": "PASS",
+      "problems": [],
+      "before": "🧵 1/4\nSt. Louis at Dallas, 8:00 PM ET at American Airlines Center. The Blues have won both meetings this season, 4-0 and 5-3. Dallas is 7-3-0 over its last 10 and St. Louis 6-3-1.\n#STLBlues #TexasHockey #NHL",
+      "after": "🧵 1/4\nSt. Louis at Dallas, 8:00 PM ET at American Airlines Center. The Blues have won both meetings this season, 4-0 and 5-3. Dallas is 7-3-0 over its last 10 and St. Louis 6-3-1.\n#STLBlues #TexasHockey #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "PASS",
+      "problems": [],
+      "before": "🧵 2/4\nThe Blues are 4-7-2 on the road, 26th in the NHL, and Dallas is 11-6-0 at home. Both teams are unbeaten when leading after two periods: 13-0-0 for St. Louis and 12-0-0 for Dallas.\n#STLBlues #TexasHockey #NHL",
+      "after": "🧵 2/4\nThe Blues are 4-7-2 on the road, 26th in the NHL, and Dallas is 11-6-0 at home. Both teams are unbeaten when leading after two periods: 13-0-0 for St. Louis and 12-0-0 for Dallas.\n#STLBlues #TexasHockey #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "FIX",
+      "problems": [
+        "Dallas is not ahead in all seven areas by the same measure as the biggest-gap claim: the 'biggest gaps' claim is wrong. Rank gaps are 14 for 5-on-5 shot share (13th to 27th), 14 for the penalty kill (2nd to 16th), 9 for power play (12th to 21st). The two named are tied for biggest, so that part holds, but 'areas on the card' is vague and the sentence restates the headline.",
+        "The story repeats the card's headline ('all seven') instead of giving a fresh hook.",
+        "The preview rules bar naming a pick or favorite; the story is fine on that, but a stronger hook is available from the facts: St. Louis won both meetings this season, which the card does not show and is checkable in the facts.",
+        "Rank-only phrasing '13th to 27th' reads as a cryptic range to a casual fan."
+      ],
+      "before": "🧵 3/4\nDallas ranks ahead of St. Louis in all seven areas on the card. The biggest gaps are 5-on-5 shot share, 13th to 27th, and the penalty kill, 2nd to 16th.\n#STLBlues #TexasHockey #NHL",
+      "after": "🧵 3/4\n\nDallas has the better rank in every category on the card. The penalty kill is 2nd in the league, and St. Louis has beaten the Stars in both meetings this season.\n\n#STLBlues #TexasHockey #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "FIX",
+      "problems": [
+        "The story ignores the graphic's headline (St. Louis has killed 67% of penalties lately) and spends its first sentence on a penalty stat that isn't on this card. The 22 gap is in the facts (pen_diff -22, rank 32), but the card is about special teams matchups.",
+        "\"Shorthanded 22 more times than it has had a power play\" is clunky and is a loose reading of 'power plays drawn minus given'. A fan has to reread it.",
+        "The 27% power play line is true and on the card, but it is tacked on with no link to the rest, so the story has no single point.",
+        "The story is also a bit long for one read. The graphic's real hook is St. Louis's 67% kill over the last 10 against a Dallas power play at 12th."
+      ],
+      "before": "🧵 4/4\nDallas has been shorthanded 22 more times than it has had a power play, the widest gap in the NHL. Its kill ranks 2nd. St. Louis is at 27% on the power play over its last 10.\n#STLBlues #TexasHockey #NHL",
+      "after": "🧵 4/4\n\nSt. Louis has killed just 67% of penalties over its last 10 games, and Dallas has drawn the fewest power plays of any team. The Blues' own power play is at 27% over that stretch.\n\n#STLBlues #TexasHockey #NHL",
+      "model": "claude-sonnet-5-5"
+    }
+  ]
+}

@@ -498,7 +498,7 @@ def main(argv=None):
         pairs(inv, folder / "x_pairs", names)
 
 
-PAIRS = [("pick", "xg"), ("finish", "funnel"), ("ladder", "special"), ("goalies", "little")]
+PAIRS = [("pick", "little"), ("ladder", "special"), ("xg", "funnel"), ("finish", "goalies")]   # Eric, Dec 12
 GAP, RULE = 48, 6   # paper gap between the two cards, and the ink rule down its middle
 
 

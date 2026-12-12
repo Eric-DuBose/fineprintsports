@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2131852982199214424",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4irlzkho52h",
+  "updated_at": "2026-12-12T20:45:36.146948+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "\"Better chances\" restates the expected-goals edge vaguely and drops the specific hook available in the data: Columbus outshot Montréal 26-22 yet lost.",
+      "\"Open the graphic to see how the goalies held up\" is a generic closer that points at nothing specific. The goalie gap is the hook: Talbot stopped 17 of 21 and Dobes stopped 24 of 26.",
+      "Three short sentences in a row without a clear single point; the story should name the one surprising fact."
+    ],
+    "before": "Canadiens 5, Blue Jackets 2\n\nColumbus had more shots and better chances than Montréal. Montréal still scored five times. Open the graphic to see how the goalies held up.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #CBJ",
+    "after": "Canadiens 5, Blue Jackets 2\n\nColumbus outshot Montréal 26-22 and still lost. Jakub Dobes stopped 24 of 26, while Talbot stopped 17 of 21 for Columbus.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #CBJ",
+    "model": "claude-sonnet-5-5"
+  }
+}

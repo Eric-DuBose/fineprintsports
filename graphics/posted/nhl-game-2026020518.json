@@ -1,0 +1,15 @@
+{
+  "x": "https://x.com/i/status/2131946386492928270",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4jgdoxr4f2e",
+  "updated_at": "2026-12-13T02:56:45.182719+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Before: \"Open the graphic to see how the odds moved.\" After: cut. It is a filler closer that tells the reader nothing, and the graphic's own Fine Print line already tells the same 27% then Power OT story.",
+      "The hook is the graphic's own summary line again. The more surprising true thing in the data is that Buffalo outshot Anaheim 31-22 yet fell to a 27% win chance in the third. All of these numbers are in the facts and the graphic."
+    ],
+    "before": "Sabres 3, Ducks 2 (OT)\n\nBuffalo's win chance fell to 27% in the third. Owen Power won it 47 seconds into overtime. Open the graphic to see how the odds moved.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #FlyTogether #Sabrehood",
+    "after": "Sabres 3, Ducks 2 (OT)\n\nBuffalo outshot Anaheim 31-22 and still fell to a 27% win chance in the third. Owen Power won it 47 seconds into overtime.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #FlyTogether #Sabrehood",
+    "model": "claude-sonnet-5-5"
+  }
+}

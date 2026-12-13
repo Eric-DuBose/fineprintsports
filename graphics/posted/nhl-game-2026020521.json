@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2131957068555006401",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4jiplsytv2b",
+  "updated_at": "2026-12-13T03:39:11.936944+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "\"Open the graphic for the rest.\" is a filler closer and says nothing.",
+      "\"Lost in a shootout\" repeats the (SO) already in the headline.",
+      "The comeback is the better hook and it is checkable in the graphic. Florida led 4-1 early in the third and Detroit scored three to tie it 4-4."
+    ],
+    "before": "Panthers 5, Red Wings 4 (SO)\n\nDetroit put 39 shots on goal and lost in a shootout. Our model had the Red Wings at 70% in the first. Open the graphic for the rest.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #TimeToHunt #LGRW",
+    "after": "Panthers 5, Red Wings 4 (SO)\n\nDetroit trailed 4-1 in the third and tied it 4-4. The Red Wings also had 39 shots on goal to Florida's 20.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #TimeToHunt #LGRW",
+    "model": "claude-sonnet-5-5"
+  }
+}

@@ -1,0 +1,25 @@
+{
+ "fine_print": "St. Louis had the better 5-on-5 expected goals, 2.88 to 2.19. Dallas still won 8-4, and J. Hofer allowed 3.84 more goals than an average goalie would have, ranking in the 1st percentile of NHL starts.",
+ "vt": "Replaying every shot at league-average goaltending, Dallas wins 51.6% of the time. Dallas turned 3.45 expected goals into eight, and Hofer allowed 3.84 more goals than expected.",
+ "post": "St. Louis had the better 5-on-5 chances. Its goalie allowed 3.8 more goals than an average goalie would have, a bottom-1% night among NHL starts.",
+ "alt": "Recap graphic for Dallas 8, St. Louis 4. Four callouts: Dallas Deserve to Win 51.6% vs St. Louis 48.4%; St. Louis led 5-on-5 expected goals 2.88 to 2.19; J. Hofer saved 26 of 33 shots, 3.84 goals worse than an average goalie; Dallas had 56% of offensive zone time, St. Louis 44%.",
+ "calls": [
+  [
+   "51.6%",
+   "Dallas Deserve to Win, St. Louis at 48.4%"
+  ],
+  [
+   "2.88",
+   "St. Louis expected goals at 5 on 5, Dallas 2.19"
+  ],
+  [
+   "-3.84",
+   "J. Hofer goals saved vs expected, 1st percentile of starts"
+  ],
+  [
+   "56%",
+   "Dallas offensive zone time, St. Louis 44%"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

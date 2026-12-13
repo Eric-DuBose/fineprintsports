@@ -1,0 +1,126 @@
+{
+ "text": "Stars 8, Blues 4\n\nSt. Louis had the better 5-on-5 chances. Its goalie allowed 3.8 more goals than an average goalie would have, a bottom-1% night among NHL starts.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #STLBlues #TexasHockey",
+ "text_bsky": "Stars 8, Blues 4\n\nSt. Louis had the better 5-on-5 chances. Its goalie allowed 3.8 more goals than an average goalie would have, a bottom-1% night among NHL starts.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #STLBlues #TexasHockey",
+ "alt": "Recap graphic for Dallas 8, St. Louis 4. Four callouts: Dallas Deserve to Win 51.6% vs St. Louis 48.4%; St. Louis led 5-on-5 expected goals 2.88 to 2.19; J. Hofer saved 26 of 33 shots, 3.84 goals worse than an average goalie; Dallas had 56% of offensive zone time, St. Louis 44%.",
+ "game_id": "2026020523",
+ "png": "2026020523.png",
+ "facts": {
+  "game_id": 2026020523,
+  "final": "Blues 4, Stars 8",
+  "winner": "Dallas",
+  "loser": "St. Louis",
+  "home": "Dallas",
+  "away": "St. Louis",
+  "game_of_the_night": false,
+  "records_after": {
+   "St. Louis": "17-13-3, 37 pts",
+   "Dallas": "20-9-2, 42 pts"
+  },
+  "shots_on_goal": {
+   "St. Louis": 23,
+   "Dallas": 34
+  },
+  "unblocked_shots": {
+   "St. Louis": 35,
+   "Dallas": 47
+  },
+  "xg_all": {
+   "St. Louis": 3.37,
+   "Dallas": 3.45
+  },
+  "xg_5v5": {
+   "St. Louis": 2.88,
+   "Dallas": 2.19
+  },
+  "deserve_to_win_pct": {
+   "St. Louis": 48.4,
+   "Dallas": 51.6
+  },
+  "pregame_win_chance_pct": {
+   "St. Louis": 42,
+   "Dallas": 58
+  },
+  "loser_peak_win_chance": {
+   "pct": 44,
+   "when": "6:12 left in the second"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   72,
+   84,
+   73,
+   87,
+   76,
+   56,
+   76,
+   94,
+   99,
+   100,
+   99,
+   100
+  ],
+  "offensive_zone_time_pct": {
+   "St. Louis": 44,
+   "Dallas": 56
+  },
+  "faceoffs_won": {
+   "St. Louis": 21,
+   "Dallas": 35
+  },
+  "faceoff_impact_win_chance_points_to_away": -6.9,
+  "power_plays_goals": {
+   "St. Louis": "3 (1)",
+   "Dallas": "5 (1)"
+  },
+  "goalies": {
+   "DAL": [
+    {
+     "name": "J. Oettinger",
+     "saves": 19,
+     "shots": 23,
+     "gsax": -0.63,
+     "pctile_vs_nhl_starts": 30
+    }
+   ],
+   "STL": [
+    {
+     "name": "J. Hofer",
+     "saves": 26,
+     "shots": 33,
+     "gsax": -3.84,
+     "pctile_vs_nhl_starts": 1
+    },
+    {
+     "name": "J. Binnington",
+     "saves": 0,
+     "shots": 1,
+     "gsax": -0.71,
+     "pctile_vs_nhl_starts": null
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Justin Hryckowian",
+    "team": "DAL",
+    "game_score": 2.94,
+    "line": "1 goal, 2 assists, 0.10 individual xG, 2 shots"
+   },
+   {
+    "name": "Wyatt Johnston",
+    "team": "DAL",
+    "game_score": 2.76,
+    "line": "2 goals, 1 assist, 0.93 individual xG, 7 shots"
+   },
+   {
+    "name": "Mikko Rantanen",
+    "team": "DAL",
+    "game_score": 2.65,
+    "line": "1 goal, 2 assists, 0.17 individual xG, 2 shots"
+   }
+  ]
+ },
+ "headline": "Stars 8, Blues 4",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude"
+}

@@ -1,0 +1,168 @@
+{
+ "text": "Lions 31, Titans 24\n\nDetroit's win chance never dropped below 76% against Tennessee. Williams scored twice in the third quarter. The biggest swing was a first-quarter penalty.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #OnePride #Titans",
+ "alt": "The Fine Print NFL recap: Lions 31, Titans 24, Week 14. Win-probability chart, key plays, rarity meter, position-by-position matchups, unit-by-unit stats, and the verdict. Williams caught an 8-yard touchdown and ran for a 3-yard score in the third quarter as Detroit went up 31-10. Tennessee scored the last 14 points, but the Lions' win chance never dipped below 76%.",
+ "facts": {
+  "win": "DET",
+  "lose": "TEN",
+  "score": {
+   "DET": 31,
+   "TEN": 24
+  },
+  "pre_w": 0.8289016636421366,
+  "upset_rank": 180,
+  "min_w": 0.7598634249847467,
+  "colors": {
+   "DET": "#00598b",
+   "TEN": "#002044"
+  },
+  "hero_auto": [
+   [
+    "+9",
+    "WR2 EDGE",
+    "Biggest gap at any position",
+    "DET"
+   ],
+   [
+    "132",
+    "WILLIAMS RECEIVING YARDS",
+    "6 rec, 132 yds, 1 TD (10 tgt)",
+    "DET"
+   ],
+   [
+    "95%",
+    "DESERVE-TO-WIN",
+    "Lions play this game out 95 times in 100",
+    "DET"
+   ],
+   [
+    "3/3",
+    "PHASES WON",
+    "by the Lions",
+    "DET"
+   ]
+  ],
+  "turning": [
+   [
+    "Q1 13:43",
+    "Penalty on TEN: neutral zone infraction",
+    0.764,
+    0.07354301314889211
+   ],
+   [
+    "Q1 12:24",
+    "Goff incomplete",
+    0.837,
+    -0.05171733862084582
+   ],
+   [
+    "Q1 6:44",
+    "Ward sacked",
+    0.773,
+    0.06177517334698679
+   ],
+   [
+    "Q1 3:32",
+    "Goff 1-yd TD run",
+    0.868,
+    0.032694527234246706
+   ],
+   [
+    "Q2 3:51",
+    "Converts 4th & 3",
+    0.899,
+    0.03682781897815468
+   ]
+  ],
+  "tp_title": "THE KNOCKOUT",
+  "tp_cap": "<b>The play nobody will remember:</b> a Tennessee neutral zone infraction at 13:43 of the first quarter moved Detroit's win chance from 76% to 84%, the biggest swing of the game. That 76% was Detroit's lowest point all day. Kerby Joseph's 14-yard sack of Ward later in the quarter moved it from 77% to 84%.",
+  "phases": {
+   "OFFENSE": "DET",
+   "DEFENSE": "DET",
+   "SPECIAL TEAMS": "DET"
+  },
+  "offe": {
+   "DET": 0.18691338172535113,
+   "TEN": 0.11513928522082226
+  },
+  "defe": {
+   "DET": 0.11513928522082226,
+   "TEN": 0.18691338172535113
+  },
+  "DW": 0.9494750000000001,
+  "potg": [
+   "Amon-Ra St. Brown",
+   "DET",
+   0.04352248944638204,
+   4.723773425013026,
+   "most impact on the winning side"
+  ],
+  "best_in_loss": [
+   "Cordale Flott",
+   "TEN",
+   0.0675600152079141,
+   6.258234675490768
+  ],
+  "ann": [
+   [
+    330,
+    1,
+    "12:24",
+    -0.052,
+    "(12:24) (Shotgun) 16-J.Goff pass incomplete short middle to 1-J.Williams (26-M.Harris)."
+   ],
+   [
+    650,
+    1,
+    "06:44",
+    0.062,
+    "(6:44) (Shotgun) 1-C.Ward sacked at TEN 32 for -14 yards (31-K.Joseph)."
+   ]
+  ],
+  "records": {
+   "DET": "10-3",
+   "TEN": "2-11"
+  },
+  "streaks": {
+   "DET": [
+    "W",
+    1
+   ],
+   "TEN": [
+    "W",
+    1
+   ]
+  },
+  "qc": {
+   "pass": true,
+   "fails": [],
+   "warns": []
+  },
+  "swing_ids": [
+   203,
+   330,
+   650,
+   875,
+   1919
+  ],
+  "dtw": {
+   "winner": 0.9494750000000001,
+   "xpts": {
+    "DET": 30.703407081891065,
+    "TEN": 23.2079254055955
+   },
+   "margin_sd": 4.051975527751864,
+   "n_poss": 18
+  },
+  "deck": "Williams caught an 8-yard touchdown and ran for a 3-yard score in the third quarter as Detroit went up 31-10. Tennessee scored the last 14 points, but the Lions' win chance never dipped below 76%.",
+  "verdict": "Detroit won all three units."
+ },
+ "headline": "Lions 31, Titans 24",
+ "qc": {
+  "pass": true,
+  "fails": [],
+  "warns": []
+ },
+ "game_id": "2026_14_TEN_DET",
+ "status": "auto",
+ "png": "NFL Recap TEN at DET.png"
+}

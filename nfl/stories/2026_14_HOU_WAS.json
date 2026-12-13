@@ -1,0 +1,20 @@
+{
+ "kicker": "DOWN TO 8%, WASHINGTON WON IN OVERTIME",
+ "deck": "Washington's win chance was 8% before Sonny Styles intercepted Stroud, down 19-13 with 4:24 left. Daniels hit Bates for the tying touchdown, and Stevens won it with a 35-yard field goal in overtime.",
+ "post": "Washington had an 8% win chance with under five minutes left. Then Sonny Styles picked off Stroud. The edge all day was on the ground: 156 rushing yards to 69.",
+ "verdict": "Washington won it on the ground and one interception.",
+ "turning_caption": "<b>The biggest swing:</b> down 19-13 with 4:24 left, Styles intercepted Stroud and returned it 33 yards to the Houston 11. Washington's win chance went from 8% to 35% (+27 points). Daniels threw the tying touchdown to Bates 49 seconds later.",
+ "phase": {
+  "OFFENSE": "Washington averaged +0.20 EPA per play to Houston's −0.03, and its backs ran for 156 yards to Houston's 69.",
+  "DEFENSE": "Houston had 3 sacks to Washington's 1, but Styles had the game's only takeaway, a 33-yard interception return.",
+  "SPECIAL TEAMS": "Fairbairn went 4 for 4, including a 55-yarder, and Houston had 203 return yards to Washington's 95."
+ },
+ "written_by": "claude-opus-5-5",
+ "swing_ids": [
+  4319,
+  3563,
+  3821,
+  3921,
+  4147
+ ]
+}

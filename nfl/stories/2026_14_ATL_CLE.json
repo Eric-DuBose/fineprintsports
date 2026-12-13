@@ -1,0 +1,20 @@
+{
+ "kicker": "SHEDEUR SANDERS THREW 3 INCOMPLETE PASSES",
+ "deck": "Shedeur Sanders completed 30 of 33 passes, and Raheim Sanders ran for 107 yards and two touchdowns. Cleveland led 17-0 before Atlanta scored, and its win chance never fell below 59%.",
+ "post": "Shedeur Sanders threw 3 incompletions on 33 passes. Cleveland's win chance stayed above 59% all game, and its running backs gave it the biggest edge on the field.",
+ "verdict": "Cleveland won all three units and never trailed.",
+ "turning_caption": "<b>The biggest swing:</b> with Cleveland up 10-0 early in the second quarter, Easton Mascarenas-Arnold sacked Dalton for a 10-yard loss at the Atlanta 21. Cleveland's win chance went from 83% to 88%. No play all game moved it more than 5 points, and it stayed above 59% throughout.",
+ "phase": {
+  "OFFENSE": "Cleveland gained +0.26 expected points per play (EPA) to Atlanta's +0.14; Shedeur Sanders added +14.0.",
+  "DEFENSE": "One sack each. Atlanta got the only takeaway; Cleveland got a fourth-down stop and graded −6.9 to Atlanta's −18.4.",
+  "SPECIAL TEAMS": "Szmyt made 2 of 2, long of 50. Moody missed from 33 after a Cleveland fumble. Atlanta had 136 return yards to 9."
+ },
+ "written_by": "claude-opus-5-5",
+ "swing_ids": [
+  39,
+  100,
+  190,
+  1037,
+  1376
+ ]
+}

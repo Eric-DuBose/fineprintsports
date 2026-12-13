@@ -1,0 +1,168 @@
+{
+ "text": "Commanders 22, Texans 19\n\nWashington had an 8% win chance with under five minutes left. Then Sonny Styles picked off Stroud. The edge all day was on the ground: 156 rushing yards to 69.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #RaiseHail #HTownMade",
+ "alt": "The Fine Print NFL recap: Commanders 22, Texans 19, Week 14. Win-probability chart, key plays, rarity meter, position-by-position matchups, unit-by-unit stats, and the verdict. Washington's win chance was 8% before Sonny Styles intercepted Stroud, down 19-13 with 4:24 left. Daniels hit Bates for the tying touchdown, and Stevens won it with a 35-yard field goal in overtime.",
+ "facts": {
+  "win": "WAS",
+  "lose": "HOU",
+  "score": {
+   "WAS": 22,
+   "HOU": 19
+  },
+  "pre_w": 0.40400328281323905,
+  "upset_rank": 39,
+  "min_w": 0.07761694163469857,
+  "colors": {
+   "WAS": "#763040",
+   "HOU": "#03202f"
+  },
+  "hero_auto": [
+   [
+    "+20",
+    "RBs EDGE",
+    "Biggest gap at any position",
+    "WAS"
+   ],
+   [
+    "8%",
+    "COMMANDERS’ LOW POINT",
+    "Win chance before the comeback",
+    "WAS"
+   ],
+   [
+    "28%",
+    "SWING ON ONE SNAP",
+    "Stroud to Hutchinson, 27 yds",
+    "HOU"
+   ],
+   [
+    "39th",
+    "BIGGEST UPSET OF 2026",
+    "WAS had a 40% pregame chance",
+    "WAS"
+   ]
+  ],
+  "turning": [
+   [
+    "OT 07:56",
+    "Stroud incomplete",
+    0.319,
+    0.15655762334597856
+   ],
+   [
+    "Q4 4:24",
+    "Styles INT of Stroud",
+    0.079,
+    0.2699919528642311
+   ],
+   [
+    "Q4 3:07",
+    "Stroud to Hutchinson, 27 yds",
+    0.491,
+    -0.2763063044765516
+   ],
+   [
+    "Q4 1:53",
+    "Punt",
+    0.333,
+    0.14364437968675164
+   ],
+   [
+    "Q4 :05",
+    "Marks 8-yd run",
+    0.493,
+    -0.15164780309919235
+   ]
+  ],
+  "tp_title": "THE COMEBACK",
+  "tp_cap": "<b>The biggest swing:</b> down 19-13 with 4:24 left, Styles intercepted Stroud and returned it 33 yards to the Houston 11. Washington's win chance went from 8% to 35% (+27 points). Daniels threw the tying touchdown to Bates 49 seconds later.",
+  "phases": {
+   "OFFENSE": "WAS",
+   "DEFENSE": "WAS",
+   "SPECIAL TEAMS": "HOU"
+  },
+  "offe": {
+   "WAS": 0.19693533503387842,
+   "HOU": -0.03451877227838449
+  },
+  "defe": {
+   "WAS": -0.03451877227838449,
+   "HOU": 0.19693533503387842
+  },
+  "DW": 0.817125,
+  "potg": [
+   "Jacory Croskey-Merritt",
+   "WAS",
+   0.3739073019142712,
+   9.500395099037004,
+   "most impact on the winning side"
+  ],
+  "best_in_loss": [
+   "Xavier Hutchinson",
+   "HOU",
+   0.26405669350897965,
+   2.93493102715546
+  ],
+  "ann": [
+   [
+    1991,
+    3,
+    "14:14",
+    0.102,
+    "(14:14) 22-J.Croskey-Merritt up the middle to HOU 4 for 56 yards (2-C.Bullock)."
+   ],
+   [
+    3821,
+    4,
+    "03:07",
+    -0.276,
+    "(3:07) (Shotgun) 7-C.Stroud pass deep middle to 19-X.Hutchinson to WAS 45 for 27 yards (23-T.Amos)."
+   ]
+  ],
+  "records": {
+   "WAS": "6-6-1",
+   "HOU": "5-8"
+  },
+  "streaks": {
+   "WAS": [
+    "L",
+    1
+   ],
+   "HOU": [
+    "L",
+    1
+   ]
+  },
+  "qc": {
+   "pass": true,
+   "fails": [],
+   "warns": []
+  },
+  "swing_ids": [
+   4319,
+   3563,
+   3821,
+   3921,
+   4147
+  ],
+  "dtw": {
+   "winner": 0.817125,
+   "xpts": {
+    "WAS": 24.743351956724176,
+    "HOU": 18.174370362529427
+   },
+   "margin_sd": 6.253713176785452,
+   "n_poss": 19
+  },
+  "deck": "Washington's win chance was 8% before Sonny Styles intercepted Stroud, down 19-13 with 4:24 left. Daniels hit Bates for the tying touchdown, and Stevens won it with a 35-yard field goal in overtime.",
+  "verdict": "Washington won it on the ground and one interception."
+ },
+ "headline": "Commanders 22, Texans 19",
+ "qc": {
+  "pass": true,
+  "fails": [],
+  "warns": []
+ },
+ "game_id": "2026_14_HOU_WAS",
+ "status": "auto",
+ "png": "NFL Recap HOU at WAS.png"
+}

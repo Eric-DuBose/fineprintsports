@@ -1,0 +1,175 @@
+{
+ "text": "Browns 27, Falcons 13\n\nShedeur Sanders threw 3 incompletions on 33 passes. Cleveland's win chance stayed above 59% all game, and its running backs gave it the biggest edge on the field.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #DawgPound #DirtyBirds",
+ "alt": "The Fine Print NFL recap: Browns 27, Falcons 13, Week 14. Win-probability chart, key plays, rarity meter, position-by-position matchups, unit-by-unit stats, and the verdict. Shedeur Sanders completed 30 of 33 passes, and Raheim Sanders ran for 107 yards and two touchdowns. Cleveland led 17-0 before Atlanta scored, and its win chance never fell below 59%.",
+ "facts": {
+  "win": "CLE",
+  "lose": "ATL",
+  "score": {
+   "CLE": 27,
+   "ATL": 13
+  },
+  "pre_w": 0.6307984403862388,
+  "upset_rank": 124,
+  "min_w": 0.5951632048333666,
+  "colors": {
+   "CLE": "#c23404",
+   "ATL": "#a30d2b"
+  },
+  "hero_auto": [
+   [
+    "+8",
+    "RBs EDGE",
+    "Biggest gap at any position",
+    "CLE"
+   ],
+   [
+    "126",
+    "LONDON RECEIVING YARDS",
+    "8 rec, 126 yds, 1 TD (12 tgt)",
+    "ATL"
+   ],
+   [
+    "107",
+    "SANDERS RUSHING YARDS",
+    "24 carries, 107 yds, 2 TD",
+    "CLE"
+   ],
+   [
+    "94%",
+    "DESERVE-TO-WIN",
+    "Browns play this game out 94 times in 100",
+    "CLE"
+   ]
+  ],
+  "turning": [
+   [
+    "Q1 15:00",
+    "Kickoff",
+    0.631,
+    -0.03563523555287218
+   ],
+   [
+    "Q1 13:39",
+    "Dalton incomplete",
+    0.638,
+    0.043934130814793915
+   ],
+   [
+    "Q1 12:03",
+    "Sanders to Concepcion, 5 yds",
+    0.646,
+    0.03968775275762648
+   ],
+   [
+    "Q2 12:17",
+    "Dalton sacked",
+    0.832,
+    0.04484811970655522
+   ],
+   [
+    "Q2 6:09",
+    "Sanders to Sampson, 19 yds",
+    0.865,
+    0.04296650257626633
+   ]
+  ],
+  "tp_title": "THE KNOCKOUT",
+  "tp_cap": "<b>The biggest swing:</b> Dalton sacked moved Browns’ win chance +4 points, from 83% to 88%. ",
+  "phases": {
+   "OFFENSE": "CLE",
+   "DEFENSE": "CLE",
+   "SPECIAL TEAMS": "CLE"
+  },
+  "offe": {
+   "CLE": 0.25598022471005,
+   "ATL": 0.13723018731736983
+  },
+  "defe": {
+   "CLE": 0.13723018731736983,
+   "ATL": 0.25598022471005
+  },
+  "DW": 0.940875,
+  "potg": [
+   "Shedeur Sanders",
+   "CLE",
+   0.20789252293769922,
+   14.047287241074942,
+   "most impact on the winning side"
+  ],
+  "best_in_loss": [
+   "Kendal Daniels",
+   "ATL",
+   0.05649352844310601,
+   2.980534632470193
+  ],
+  "ann": [
+   [
+    100,
+    1,
+    "13:39",
+    0.044,
+    "(13:39) (Shotgun) 13-A.Dalton pass incomplete deep right to 5-D.London."
+   ],
+   [
+    1037,
+    2,
+    "12:17",
+    0.045,
+    "(12:17) (Shotgun) 13-A.Dalton sacked at ATL 21 for -10 yards (42-E.Mascarenas-Arnold)."
+   ],
+   [
+    1376,
+    2,
+    "06:09",
+    0.043,
+    "(6:09) (Shotgun) 2-S.Sanders pass short right to 22-D.Sampson pushed ob at ATL 39 for 19 yards (12-A"
+   ]
+  ],
+  "records": {
+   "CLE": "8-5",
+   "ATL": "3-10"
+  },
+  "streaks": {
+   "CLE": [
+    "W",
+    1
+   ],
+   "ATL": [
+    "L",
+    5
+   ]
+  },
+  "qc": {
+   "pass": true,
+   "fails": [],
+   "warns": []
+  },
+  "swing_ids": [
+   39,
+   100,
+   190,
+   1037,
+   1376
+  ],
+  "dtw": {
+   "winner": 0.940875,
+   "xpts": {
+    "CLE": 25.933636170425647,
+    "ATL": 15.826849219834868
+   },
+   "margin_sd": 7.421164965152035,
+   "n_poss": 17
+  },
+  "deck": "Shedeur Sanders completed 30 of 33 passes, and Raheim Sanders ran for 107 yards and two touchdowns. Cleveland led 17-0 before Atlanta scored, and its win chance never fell below 59%.",
+  "verdict": "Cleveland won all three units and never trailed."
+ },
+ "headline": "Browns 27, Falcons 13",
+ "qc": {
+  "pass": true,
+  "fails": [],
+  "warns": []
+ },
+ "game_id": "2026_14_ATL_CLE",
+ "status": "auto",
+ "png": "NFL Recap ATL at CLE.png"
+}

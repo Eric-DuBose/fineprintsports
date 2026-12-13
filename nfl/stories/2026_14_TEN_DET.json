@@ -1,0 +1,20 @@
+{
+ "kicker": "WILLIAMS SCORED TWICE IN THE THIRD QUARTER",
+ "deck": "Williams caught an 8-yard touchdown and ran for a 3-yard score in the third quarter as Detroit went up 31-10. Tennessee scored the last 14 points, but the Lions' win chance never dipped below 76%.",
+ "post": "Detroit's win chance never dropped below 76% against Tennessee. Williams scored twice in the third quarter. The biggest swing was a first-quarter penalty.",
+ "verdict": "Detroit won all three units.",
+ "turning_caption": "<b>The play nobody will remember:</b> a Tennessee neutral zone infraction at 13:43 of the first quarter moved Detroit's win chance from 76% to 84%, the biggest swing of the game. That 76% was Detroit's lowest point all day. Kerby Joseph's 14-yard sack of Ward later in the quarter moved it from 77% to 84%.",
+ "phase": {
+  "OFFENSE": "Detroit averaged +0.19 expected points per play to Tennessee's +0.12, and Goff threw for 286 yards and 2 TDs.",
+  "DEFENSE": "Detroit had 4 sacks to Tennessee's 1, and each defense made one fourth-down stop.",
+  "SPECIAL TEAMS": "Bates made a 58-yard field goal. Tennessee had 150 return yards to Detroit's 63 and still lost the unit."
+ },
+ "written_by": "claude-opus-5-5",
+ "swing_ids": [
+  203,
+  330,
+  650,
+  875,
+  1919
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ "kicker": "THREE TAKEAWAYS, TWO OF THEM IN THE END ZONE",
+ "deck": "Up 23-20 with 3:59 left, Cincinnati's Bryan Cook intercepted a Mahomes pass for Travis Kelce in the end zone. Dexter Lawrence added a strip-sack touchdown with 11 seconds left, and Cincinnati won the turnover battle 3-1.",
+ "post": "Kansas City's tight ends had 134 yards. With 3:59 left, a throw to Travis Kelce was picked off in the end zone, and Cincinnati's win chance went from 39% to 79%.",
+ "verdict": "Cincinnati's takeaways won this game.",
+ "turning_caption": "<b>The biggest swing:</b> up 23-20 with 3:59 left, Bryan Cook intercepted a Mahomes pass meant for Travis Kelce in the end zone. Cincinnati's win chance went from 39% to 79%, the largest swing of the game. Earlier, Cyrus Allen's 38-yard TD late in the third had dropped it from 73% to 46%.",
+ "phase": {
+  "OFFENSE": "Cincinnati averaged +0.02 expected points added per play to Kansas City's −0.06. Chase had 7 catches for 80 yards.",
+  "DEFENSE": "Three takeaways to one: Battle and Cook intercepted Mahomes, and Lawrence scored on a strip sack.",
+  "SPECIAL TEAMS": "McPherson went 3 for 3, including a 56-yarder. Kansas City had 188 return yards to Cincinnati's 114."
+ },
+ "written_by": "claude-opus-5-5",
+ "swing_ids": [
+  1591,
+  3100,
+  3573,
+  3724,
+  4007
+ ]
+}

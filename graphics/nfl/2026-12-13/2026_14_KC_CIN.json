@@ -1,0 +1,152 @@
+{
+ "text": "Bengals 30, Chiefs 20\n\nKansas City's tight ends had 134 yards. With 3:59 left, a throw to Travis Kelce was picked off in the end zone, and Cincinnati's win chance went from 39% to 79%.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #RuleTheJungle #ChiefsKingdom",
+ "alt": "The Fine Print NFL recap: Bengals 30, Chiefs 20, Week 14. Win-probability chart, key plays, rarity meter, position-by-position matchups, unit-by-unit stats, and the verdict. Up 23-20 with 3:59 left, Cincinnati's Bryan Cook intercepted a Mahomes pass for Travis Kelce in the end zone. Dexter Lawrence added a strip-sack touchdown with 11 seconds left, and Cincinnati won the turnover battle 3-1.",
+ "facts": {
+  "win": "CIN",
+  "lose": "KC",
+  "score": {
+   "CIN": 30,
+   "KC": 20
+  },
+  "pre_w": 0.4142308662646662,
+  "upset_rank": 50,
+  "min_w": 0.3052829677845562,
+  "colors": {
+   "CIN": "#ca2d1c",
+   "KC": "#8a6000"
+  },
+  "hero_auto": [
+   [
+    "40%",
+    "SWING ON ONE SNAP",
+    "Cook INT of Mahomes",
+    "CIN"
+   ],
+   [
+    "+9",
+    "TE EDGE",
+    "Biggest gap at any position",
+    "KC"
+   ],
+   [
+    "50th",
+    "BIGGEST UPSET OF 2026",
+    "CIN had a 41% pregame chance",
+    "CIN"
+   ],
+   [
+    "74%",
+    "DESERVE-TO-WIN",
+    "Bengals play this game out 74 times in 100",
+    "CIN"
+   ]
+  ],
+  "turning": [
+   [
+    "Q2 6:31",
+    "CIN fumble lost",
+    0.729,
+    -0.17408974042384806
+   ],
+   [
+    "Q3 :21",
+    "Mahomes to Allen, 38-yd TD",
+    0.728,
+    -0.2665267776932169
+   ],
+   [
+    "Q4 9:58",
+    "Mahomes to Rice, 15 yds",
+    0.66,
+    -0.16664885444686506
+   ],
+   [
+    "Q4 8:29",
+    "Mahomes to Gray, 25 yds",
+    0.631,
+    -0.1677904582280798
+   ],
+   [
+    "Q4 3:59",
+    "Cook INT of Mahomes",
+    0.391,
+    0.401432570356144
+   ]
+  ],
+  "tp_title": "THE TAKEAWAY",
+  "tp_cap": "<b>The biggest swing:</b> up 23-20 with 3:59 left, Bryan Cook intercepted a Mahomes pass meant for Travis Kelce in the end zone. Cincinnati's win chance went from 39% to 79%, the largest swing of the game. Earlier, Cyrus Allen's 38-yard TD late in the third had dropped it from 73% to 46%.",
+  "phases": {
+   "OFFENSE": "CIN",
+   "DEFENSE": "CIN",
+   "SPECIAL TEAMS": "CIN"
+  },
+  "offe": {
+   "CIN": 0.019334176168260903,
+   "KC": -0.05729214845671133
+  },
+  "defe": {
+   "CIN": -0.05729214845671133,
+   "KC": 0.019334176168260903
+  },
+  "DW": 0.7442500000000001,
+  "potg": [
+   "Bryan Cook",
+   "CIN",
+   0.4439651034411662,
+   6.808639299870819,
+   "most impact on the winning side"
+  ],
+  "best_in_loss": [
+   "Travis Kelce",
+   "KC",
+   0.26458661266616385,
+   9.71163837744599
+  ],
+  "records": {
+   "CIN": "9-4",
+   "KC": "9-4"
+  },
+  "streaks": {
+   "CIN": [
+    "L",
+    1
+   ],
+   "KC": [
+    "W",
+    1
+   ]
+  },
+  "qc": {
+   "pass": true,
+   "fails": [],
+   "warns": []
+  },
+  "swing_ids": [
+   1591,
+   3100,
+   3573,
+   3724,
+   4007
+  ],
+  "dtw": {
+   "winner": 0.7442500000000001,
+   "xpts": {
+    "CIN": 27.50866058326955,
+    "KC": 21.34235677366664
+   },
+   "margin_sd": 9.16927333203128,
+   "n_poss": 18
+  },
+  "deck": "Up 23-20 with 3:59 left, Cincinnati's Bryan Cook intercepted a Mahomes pass for Travis Kelce in the end zone. Dexter Lawrence added a strip-sack touchdown with 11 seconds left, and Cincinnati won the turnover battle 3-1.",
+  "verdict": "Cincinnati's takeaways won this game."
+ },
+ "headline": "Bengals 30, Chiefs 20",
+ "qc": {
+  "pass": true,
+  "fails": [],
+  "warns": []
+ },
+ "game_id": "2026_14_KC_CIN",
+ "status": "auto",
+ "png": "NFL Recap KC at CIN.png"
+}

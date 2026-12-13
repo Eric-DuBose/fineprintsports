@@ -1,0 +1,144 @@
+{
+ "text": "Sabres 3, Ducks 2 (OT)\n\nBuffalo's win chance fell to 27% in the third. Owen Power won it 47 seconds into overtime. Open the graphic to see how the odds moved.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #FlyTogether #Sabrehood",
+ "text_bsky": "Sabres 3, Ducks 2 (OT)\n\nBuffalo's win chance fell to 27% in the third. Owen Power won it 47 seconds into overtime. Open the graphic to see how the odds moved.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #FlyTogether #Sabrehood",
+ "alt": "Recap graphic for Buffalo's 3-2 overtime win over Anaheim. It shows Buffalo at 3.75 expected goals to Anaheim's 1.78, 31 shots on goal to 22, and Anaheim's best win chance of 74% with 14:12 left. Other callouts list Husso's 0.75 goals saved above expected and Buffalo's 81.8% Deserve to Win mark.",
+ "game_id": "2026020518",
+ "png": "2026020518.png",
+ "facts": {
+  "game_id": 2026020518,
+  "final": "Ducks 2, Sabres 3 (OT)",
+  "winner": "Buffalo",
+  "loser": "Anaheim",
+  "home": "Buffalo",
+  "away": "Anaheim",
+  "game_of_the_night": false,
+  "records_after": {
+   "Anaheim": "15-16-3, 33 pts",
+   "Buffalo": "14-13-5, 33 pts"
+  },
+  "goals": [
+   {
+    "time": "1st 12:54",
+    "team": "BUF",
+    "scorer": "Peyton Krebs",
+    "tag": ""
+   },
+   {
+    "time": "1st 14:13",
+    "team": "ANA",
+    "scorer": "Cutter Gauthier",
+    "tag": ""
+   },
+   {
+    "time": "3rd 3:21",
+    "team": "ANA",
+    "scorer": "Ryan Poehling",
+    "tag": ""
+   },
+   {
+    "time": "3rd 5:52",
+    "team": "BUF",
+    "scorer": "Tage Thompson",
+    "tag": ""
+   },
+   {
+    "time": "OT 0:47",
+    "team": "BUF",
+    "scorer": "Owen Power",
+    "tag": ""
+   }
+  ],
+  "shots_on_goal": {
+   "Anaheim": 22,
+   "Buffalo": 31
+  },
+  "unblocked_shots": {
+   "Anaheim": 36,
+   "Buffalo": 44
+  },
+  "xg_all": {
+   "Anaheim": 1.78,
+   "Buffalo": 3.75
+  },
+  "xg_5v5": {
+   "Anaheim": 1.51,
+   "Buffalo": 3.53
+  },
+  "deserve_to_win_pct": {
+   "Anaheim": 18.2,
+   "Buffalo": 81.8
+  },
+  "pregame_win_chance_pct": {
+   "Anaheim": 44,
+   "Buffalo": 56
+  },
+  "loser_peak_win_chance": {
+   "pct": 74,
+   "when": "14:12 left"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   72,
+   56,
+   27,
+   54,
+   100
+  ],
+  "offensive_zone_time_pct": {
+   "Anaheim": 48,
+   "Buffalo": 52
+  },
+  "faceoffs_won": {
+   "Anaheim": 26,
+   "Buffalo": 22
+  },
+  "faceoff_impact_win_chance_points_to_away": 1.8,
+  "power_plays_goals": {
+   "Anaheim": "1 (0)",
+   "Buffalo": "2 (0)"
+  },
+  "goalies": {
+   "BUF": [
+    {
+     "name": "U. Luukkonen",
+     "saves": 20,
+     "shots": 22,
+     "gsax": -0.22,
+     "pctile_vs_nhl_starts": 41
+    }
+   ],
+   "ANA": [
+    {
+     "name": "V. Husso",
+     "saves": 28,
+     "shots": 31,
+     "gsax": 0.75,
+     "pctile_vs_nhl_starts": 67
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Owen Power",
+    "team": "BUF",
+    "game_score": 2.07,
+    "line": "1 goal, 1 assist, 0.19 individual xG, 3 shots"
+   },
+   {
+    "name": "Tage Thompson",
+    "team": "BUF",
+    "game_score": 1.65,
+    "line": "1 goal, 1 assist, 0.47 individual xG, 3 shots"
+   },
+   {
+    "name": "Cutter Gauthier",
+    "team": "ANA",
+    "game_score": 1.02,
+    "line": "1 goal, 0.34 individual xG, 3 shots"
+   }
+  ]
+ },
+ "headline": "Sabres 3, Ducks 2 (OT)",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude"
+}

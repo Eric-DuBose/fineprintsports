@@ -1,0 +1,25 @@
+{
+ "fine_print": "Ottawa had the better chances: 2.27 expected goals (xG, a measure of shot quality) to Edmonton's 1.99. Devon Levi stopped all 24 shots he faced, 2.3 goals better than expected, and Ryan Nugent-Hopkins scored 1:07 into overtime.",
+ "vt": "Replaying every shot at league-average goaltending, Ottawa wins 56.3% of the time. Levi stopped all 24 shots he faced, 2.3 goals above expected, and Nugent-Hopkins's overtime goal settled it.",
+ "post": "Devon Levi stopped all 24 shots he faced. Ottawa had a 69% pregame win chance and the better chances. Open the graphic for the shot numbers.",
+ "alt": "Recap graphic for Edmonton 1, Ottawa 0 in overtime. Edmonton is 23-7-4 and Ottawa is 22-9-3 after the game. Key numbers: Ottawa 2.27 expected goals to Edmonton's 1.99, shots on goal 24-23 for Ottawa, faceoffs won 31-21 for Ottawa. Deserve to Win meter: Ottawa 56.3%, Edmonton 43.7%. Devon Levi saved 24 of 24, 2.3 goals above expected. Nugent-Hopkins scored at 1:07 of overtime.",
+ "calls": [
+  [
+   "2.27",
+   "Expected goals for Ottawa, to Edmonton's 1.99"
+  ],
+  [
+   "+2.3",
+   "Goals saved above expected by Devon Levi, 24 of 24"
+  ],
+  [
+   "43.7%",
+   "Edmonton's Deserve to Win share, Ottawa at 56.3%"
+  ],
+  [
+   "31-21",
+   "Faceoff wins, Ottawa to Edmonton's 21"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

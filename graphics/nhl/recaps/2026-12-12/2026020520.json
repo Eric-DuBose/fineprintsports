@@ -1,0 +1,116 @@
+{
+ "text": "Game of the Night: Oilers 1, Senators 0 (OT)\n\nDevon Levi stopped all 24 shots he faced. Ottawa had a 69% pregame win chance and the better chances. Open the graphic for the shot numbers.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #LetsGoOilers #GoSensGo",
+ "text_bsky": "Game of the Night: Oilers 1, Senators 0 (OT)\n\nDevon Levi stopped all 24 shots he faced. Ottawa had a 69% pregame win chance and the better chances. Open the graphic for the shot numbers.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #LetsGoOilers #GoSensGo",
+ "alt": "Recap graphic for Edmonton 1, Ottawa 0 in overtime. Edmonton is 23-7-4 and Ottawa is 22-9-3 after the game. Key numbers: Ottawa 2.27 expected goals to Edmonton's 1.99, shots on goal 24-23 for Ottawa, faceoffs won 31-21 for Ottawa. Deserve to Win meter: Ottawa 56.3%, Edmonton 43.7%. Devon Levi saved 24 of 24, 2.3 goals above expected. Nugent-Hopkins scored at 1:07 of overtime.",
+ "game_id": "2026020520",
+ "png": "2026020520.png",
+ "facts": {
+  "game_id": 2026020520,
+  "final": "Oilers 1, Senators 0 (OT)",
+  "winner": "Edmonton",
+  "loser": "Ottawa",
+  "home": "Ottawa",
+  "away": "Edmonton",
+  "game_of_the_night": true,
+  "records_after": {
+   "Edmonton": "23-7-4, 50 pts",
+   "Ottawa": "22-9-3, 47 pts"
+  },
+  "goals": [
+   {
+    "time": "OT 1:07",
+    "team": "EDM",
+    "scorer": "Ryan Nugent-Hopkins",
+    "tag": ""
+   }
+  ],
+  "shots_on_goal": {
+   "Edmonton": 23,
+   "Ottawa": 24
+  },
+  "unblocked_shots": {
+   "Edmonton": 36,
+   "Ottawa": 37
+  },
+  "xg_all": {
+   "Edmonton": 1.99,
+   "Ottawa": 2.27
+  },
+  "xg_5v5": {
+   "Edmonton": 1.38,
+   "Ottawa": 1.91
+  },
+  "deserve_to_win_pct": {
+   "Edmonton": 43.7,
+   "Ottawa": 56.3
+  },
+  "pregame_win_chance_pct": {
+   "Edmonton": 31,
+   "Ottawa": 69
+  },
+  "loser_peak_win_chance": {
+   "pct": 0,
+   "when": "1:12 into overtime"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   0
+  ],
+  "offensive_zone_time_pct": {
+   "Edmonton": 52,
+   "Ottawa": 48
+  },
+  "faceoffs_won": {
+   "Edmonton": 21,
+   "Ottawa": 31
+  },
+  "faceoff_impact_win_chance_points_to_away": -7.4,
+  "power_plays_goals": {
+   "Edmonton": "1 (0)",
+   "Ottawa": "2 (0)"
+  },
+  "goalies": {
+   "OTT": [
+    {
+     "name": "L. Ullmark",
+     "saves": 22,
+     "shots": 23,
+     "gsax": 0.99,
+     "pctile_vs_nhl_starts": 73
+    }
+   ],
+   "EDM": [
+    {
+     "name": "D. Levi",
+     "saves": 24,
+     "shots": 24,
+     "gsax": 2.27,
+     "pctile_vs_nhl_starts": 94
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Devon Levi",
+    "team": "EDM",
+    "game_score": 2.4,
+    "line": "24 saves on 24 shots, +2.3 goals saved above expected"
+   },
+   {
+    "name": "Linus Ullmark",
+    "team": "OTT",
+    "game_score": 1.45,
+    "line": "22 saves on 23 shots, +1.0 goals saved above expected"
+   },
+   {
+    "name": "Ryan Nugent-Hopkins",
+    "team": "EDM",
+    "game_score": 1.05,
+    "line": "1 goal, 0.30 individual xG, 2 shots"
+   }
+  ]
+ },
+ "headline": "Game of the Night: Oilers 1, Senators 0 (OT)",
+ "gotn": true,
+ "status": "auto",
+ "copy": "claude"
+}

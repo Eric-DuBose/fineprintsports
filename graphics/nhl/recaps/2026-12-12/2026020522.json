@@ -1,0 +1,115 @@
+{
+ "text": "Mammoth 7, Blackhawks 1\n\nChicago led 1-0 and had a 46% win chance early in the first. Utah then scored the next seven goals.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #TusksUp #Blackhawks",
+ "text_bsky": "Mammoth 7, Blackhawks 1\n\nChicago led 1-0 and had a 46% win chance early in the first. Utah then scored the next seven goals.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #TusksUp #Blackhawks",
+ "alt": "Recap graphic for Utah's 7-1 win over Chicago. It shows Deserve to Win at 61.6% for Utah and 38.4% for Chicago. Callouts: Knight saved 24 of 31, 3.97 goals below expected; faceoffs added 3.6 win chance points to Utah, which Chicago won 29-23; Utah had 43 unblocked shot attempts to Chicago's 35; Lawson Crouse, the first star, had a Game Score of 2.50 with 2 goals.",
+ "game_id": "2026020522",
+ "png": "2026020522.png",
+ "facts": {
+  "game_id": 2026020522,
+  "final": "Mammoth 7, Blackhawks 1",
+  "winner": "Utah",
+  "loser": "Chicago",
+  "home": "Chicago",
+  "away": "Utah",
+  "game_of_the_night": false,
+  "records_after": {
+   "Utah": "18-13-3, 39 pts",
+   "Chicago": "12-20-2, 26 pts"
+  },
+  "shots_on_goal": {
+   "Utah": 31,
+   "Chicago": 19
+  },
+  "unblocked_shots": {
+   "Utah": 43,
+   "Chicago": 35
+  },
+  "xg_all": {
+   "Utah": 3.03,
+   "Chicago": 2.37
+  },
+  "xg_5v5": {
+   "Utah": 1.97,
+   "Chicago": 1.22
+  },
+  "deserve_to_win_pct": {
+   "Utah": 61.6,
+   "Chicago": 38.4
+  },
+  "pregame_win_chance_pct": {
+   "Utah": 72,
+   "Chicago": 28
+  },
+  "loser_peak_win_chance": {
+   "pct": 46,
+   "when": "10:42 left in the first"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   44,
+   30,
+   18,
+   9,
+   4,
+   1,
+   0,
+   0
+  ],
+  "offensive_zone_time_pct": {
+   "Utah": 52,
+   "Chicago": 48
+  },
+  "faceoffs_won": {
+   "Utah": 23,
+   "Chicago": 29
+  },
+  "faceoff_impact_win_chance_points_to_away": 3.6,
+  "power_plays_goals": {
+   "Utah": "4 (1)",
+   "Chicago": "6 (0)"
+  },
+  "goalies": {
+   "CHI": [
+    {
+     "name": "S. Knight",
+     "saves": 24,
+     "shots": 31,
+     "gsax": -3.97,
+     "pctile_vs_nhl_starts": 1
+    }
+   ],
+   "UTA": [
+    {
+     "name": "K. Vejmelka",
+     "saves": 18,
+     "shots": 19,
+     "gsax": 1.37,
+     "pctile_vs_nhl_starts": 81
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Lawson Crouse",
+    "team": "UTA",
+    "game_score": 2.5,
+    "line": "2 goals, 0.20 individual xG, 4 shots"
+   },
+   {
+    "name": "Barrett Hayton",
+    "team": "UTA",
+    "game_score": 2.17,
+    "line": "1 goal, 1 assist, 0.68 individual xG, 3 shots"
+   },
+   {
+    "name": "Jack McBain",
+    "team": "UTA",
+    "game_score": 1.62,
+    "line": "2 assists, 0.08 individual xG, 1 shot"
+   }
+  ]
+ },
+ "headline": "Mammoth 7, Blackhawks 1",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude"
+}

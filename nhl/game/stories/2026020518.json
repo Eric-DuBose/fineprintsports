@@ -1,0 +1,25 @@
+{
+ "fine_print": "Buffalo's win chance fell to 27% after Ryan Poehling's goal at 3:21 of the third. Tage Thompson tied it at 5:52, and Owen Power won it 47 seconds into overtime.",
+ "vt": "Replaying every shot at league-average goaltending, Buffalo wins 81.8% of the time. Buffalo scored 3 on 3.75 expected goals, and Anaheim scored 2 on 1.78, while Husso saved 0.75 more goals than expected.",
+ "post": "Buffalo's win chance fell to 27% in the third. Owen Power won it 47 seconds into overtime. Open the graphic to see how the odds moved.",
+ "alt": "Recap graphic for Buffalo's 3-2 overtime win over Anaheim. It shows Buffalo at 3.75 expected goals to Anaheim's 1.78, 31 shots on goal to 22, and Anaheim's best win chance of 74% with 14:12 left. Other callouts list Husso's 0.75 goals saved above expected and Buffalo's 81.8% Deserve to Win mark.",
+ "calls": [
+  [
+   "74%",
+   "Anaheim's best win chance, with 14:12 left"
+  ],
+  [
+   "3.75",
+   "Expected goals for Buffalo, to Anaheim's 1.78"
+  ],
+  [
+   "31-22",
+   "Shots on goal for Buffalo, Anaheim had 22"
+  ],
+  [
+   "0.75",
+   "Goals saved above expected for Husso, Anaheim's goalie"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

@@ -1,0 +1,25 @@
+{
+ "fine_print": "Utah outshot Chicago 31-19 and won the expected-goals (xG) battle 3.03 to 2.37. S. Knight saved 24 of 31, 3.97 goals worse than expected, which ranks in the 1st percentile of NHL starts.",
+ "vt": "Replaying every shot at league-average goaltending, Utah wins 61.6% of the time. Utah turned 3.03 expected goals into seven, while Knight allowed 3.97 more goals than expected.",
+ "post": "Chicago led 1-0 and had a 46% win chance early in the first. Utah then scored the next seven goals.",
+ "alt": "Recap graphic for Utah's 7-1 win over Chicago. It shows Deserve to Win at 61.6% for Utah and 38.4% for Chicago. Callouts: Knight saved 24 of 31, 3.97 goals below expected; faceoffs added 3.6 win chance points to Utah, which Chicago won 29-23; Utah had 43 unblocked shot attempts to Chicago's 35; Lawson Crouse, the first star, had a Game Score of 2.50 with 2 goals.",
+ "calls": [
+  [
+   "-3.97",
+   "Goals saved above expected, S. Knight on 24 of 31 shots"
+  ],
+  [
+   "3.6",
+   "Win chance points to Utah from faceoffs, Chicago won 29-23"
+  ],
+  [
+   "43-35",
+   "Unblocked shot attempts, Utah over Chicago"
+  ],
+  [
+   "2.50",
+   "Game Score for Lawson Crouse, first star, with 2 goals"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

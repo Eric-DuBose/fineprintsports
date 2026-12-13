@@ -1,0 +1,77 @@
+{
+  "x": [
+    "https://x.com/i/status/2132132285717602491",
+    "https://x.com/i/status/2132132290515869840",
+    "https://x.com/i/status/2132132295616155702",
+    "https://x.com/i/status/2132132300829712803"
+  ],
+  "x_done": true,
+  "bluesky": [
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4kpmohre22j",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4kpmpubon2d",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4kpmrejbn2a",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4kpmssdso2e"
+  ],
+  "bsky_refs": [
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4kpmohre22j",
+      "cid": "bafyreiaseflla6foaccgf3l65ro55x6ijbxaxrspznwswed73gpcjwnlcy"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4kpmpubon2d",
+      "cid": "bafyreigrn52guhoog2wytwznllyaor5korh3mmrgcwur6ka5vtlewp6cwu"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4kpmrejbn2a",
+      "cid": "bafyreicnfqerl6v5s73mxcvm2glnicadqf73b7ilya5r6g42guuwhpbnii"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4kpmssdso2e",
+      "cid": "bafyreiajel426bh7gl52r2mtd7wjduu5ybptvlh6jwebr6evai3k3pbzmy"
+    }
+  ],
+  "bluesky_done": true,
+  "updated_at": "2026-12-13T15:15:34.543620+00:00",
+  "copy_editor": [
+    {
+      "verdict": "FIX",
+      "problems": [
+        "Boston lost to New Jersey 5-3 at home per facts, but 'at home' is fine; however the story repeats the headline stat nearly verbatim and adds game/time details not needed on a thread post after the first (and 'Lenovo Center' is the only venue fact, fine). Main issue: the opener is a flat schedule line and the story is three sentences, which is over the one-or-two sentence limit.",
+        "'for just 14% of its game time' repeats the card headline; better to give the casual fan a fresh, checkable angle from the facts (8-1-1 in last 10, 24-4-3 record).",
+        "Facts say 'Carolina stays 1st in the Metro' with either result; no playoff-clinch language issue, but keep stakes out since the story must stay short."
+      ],
+      "before": "🧵 1/4\nBruins at Hurricanes, 1:00 PM ET at Lenovo Center. Carolina has trailed for just 14% of its game time this season, the least in the NHL. Boston lost 5-3 at home to New Jersey yesterday.\n#NHLBruins #CarolinaCulture #NHL",
+      "after": "🧵 1/4\n\nCarolina is 24-4-3 and has trailed for only 14% of its game time, the least in the NHL. Boston lost 5-3 to New Jersey yesterday.\n\n#NHLBruins #CarolinaCulture #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "PASS",
+      "problems": [],
+      "before": "🧵 2/4\nCarolina has scored the first goal in 21 of 31 games and is +9 in the first five minutes, 1st in the NHL. Boston is 2-11-0 when it trails after two periods.\n#NHLBruins #CarolinaCulture #NHL",
+      "after": "🧵 2/4\nCarolina has scored the first goal in 21 of 31 games and is +9 in the first five minutes, 1st in the NHL. Boston is 2-11-0 when it trails after two periods.\n#NHLBruins #CarolinaCulture #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "FIX",
+      "problems": [
+        "\"goals saved above average\" is model-style jargon and is not how the graphic labels it (\"Saves vs. expected\"); a casual fan won't get it in one read.",
+        "Boston's rank in good looks (16th) is left out, so the Boston line doesn't match the Carolina line.",
+        "The third sentence is long and piles on a second stat, which weakens the one-read story."
+      ],
+      "before": "🧵 3/4\nAt 5-on-5, Carolina ranks 1st in shots, good looks and goals. Boston is 17th in shots and 6th in goals. Carolina's goalies are 2nd in goals saved above average, Boston's 6th.\n#NHLBruins #CarolinaCulture #NHL",
+      "after": "🧵 3/4\n\nAt 5-on-5, Carolina ranks 1st in shots, good looks and goals. Boston is 17th in shots, 16th in good looks and 6th in goals. Carolina's goalies rank 2nd in saves vs. expected, Boston's 6th.\n\n#NHLBruins #CarolinaCulture #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "FIX",
+      "problems": [
+        "Story repeats the graphic's headline and subhead almost word for word (34% over 10 games, Carolina's kill 4th at 83.5% and 78% over the last 10, power play 6th at 26.9%), so it gives a fan no new hook.",
+        "Three stat-dense sentences in a row read like a table, not one simple story a casual fan gets in one read.",
+        "Carolina's PK is 4th for the season but dropped to about 78% in the last 10 while Boston's power play is hot at 34%; that contrast is the real hook and it is not stated plainly."
+      ],
+      "before": "🧵 4/4\nBoston's power play has converted 34% over the last 10 games. Carolina's kill is 4th for the season at 83.5% but is at 78% over the last 10. Carolina's own power play is 6th at 26.9%.\n#NHLBruins #CarolinaCulture #NHL",
+      "after": "🧵 4/4\n\nBoston's power play is hot at 34% over the last 10 games. Carolina's penalty kill is 4th for the season but has slipped to 78% over its last 10.\n\n#NHLBruins #CarolinaCulture #NHL",
+      "model": "claude-sonnet-5-5"
+    }
+  ]
+}

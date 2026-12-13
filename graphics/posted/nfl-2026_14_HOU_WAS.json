@@ -1,0 +1,15 @@
+{
+  "x": "https://x.com/i/status/2132226607188504954",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4lekscxji2j",
+  "updated_at": "2026-12-13T21:30:15.754772+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "\"156 rushing yards to 69\" is the running backs' total (Croskey-Merritt plus one other vs Marks plus Jordan), not team rushing yards. The graphic says \"its backs ran for 156 yards to Houston's 69.\" Daniels' runs are not counted, so the caption overstates it.",
+      "\"All day\" is loose. The edge shown is the RB matchup, so say that directly."
+    ],
+    "before": "Commanders 22, Texans 19\n\nWashington had an 8% win chance with under five minutes left. Then Sonny Styles picked off Stroud. The edge all day was on the ground: 156 rushing yards to 69.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #RaiseHail #HTownMade",
+    "after": "Commanders 22, Texans 19\n\nWashington was down to an 8% win chance with 4:24 left. Then Sonny Styles picked off Stroud. Washington's running backs ran for 156 yards to Houston's 69.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #RaiseHail #HTownMade",
+    "model": "claude-sonnet-5-5"
+  }
+}

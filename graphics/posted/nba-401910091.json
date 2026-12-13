@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2131941442209923383",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4jfalac5c2b",
+  "updated_at": "2026-12-13T02:37:06.814164+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Brandon Miller's nine rebounds appear nowhere in the facts, graphic or alt text, so it can't be checked. His 25 points is in the graphic.",
+      "Charlotte's 2% low point is true, but it is a bare stat. The comeback from 23 down in the Q2 and the late finish is the hook a casual fan wants.",
+      "The low point was Q2 5:44 while down 23, not just 'bottomed out'. The story should say what happened after."
+    ],
+    "before": "Hornets 96, Wizards 90\n\nCharlotte's win chance bottomed out at 2% in the second quarter. Brandon Miller finished with 25 points and nine rebounds.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #HiveMentality #ForTheDistrict",
+    "after": "Hornets 96, Wizards 90\n\nCharlotte was down 23 in the second quarter and had a 2% win chance. Washington led 90-87 with 2:14 left, then the Hornets scored the last nine points.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #HiveMentality #ForTheDistrict",
+    "model": "claude-sonnet-5-5"
+  }
+}

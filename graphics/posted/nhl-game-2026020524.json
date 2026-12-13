@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2131975163826630977",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4jmq6hcg42m",
+  "updated_at": "2026-12-13T04:51:06.521117+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Leads with Colorado's 52% offensive zone time, a minor stat that the graphic marks as estimated, and it points away from the graphic's main finding: Washington carried the play at even strength.",
+      "'Open it for the even-strength chance gap' is jargon-adjacent and vague, and the 'chance gap' is never stated.",
+      "The story does not say what the graphic shows: Washington had more shots, 30-25, and led 5-on-5 chances."
+    ],
+    "before": "Capitals 2, Avalanche 0\n\nColorado had 52% of the offensive zone time and was shut out. Logan Thompson stopped all 25 shots. Open it for the even-strength chance gap.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #ALLCAPS #GoAvsGo",
+    "after": "Capitals 2, Avalanche 0\n\nWashington outshot Colorado 30-25 and Logan Thompson stopped all 25 shots he faced. Our model gives Washington a 74% chance to win if the game were replayed.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #ALLCAPS #GoAvsGo",
+    "model": "claude-sonnet-5-5"
+  }
+}

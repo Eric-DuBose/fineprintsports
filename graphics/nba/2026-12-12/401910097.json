@@ -1,0 +1,106 @@
+{
+ "text": "Game of the Night\n\nHawks 121, Trail Blazers 114\n\nOur model gave Atlanta a 10% chance down 16 in the second quarter. Ja Morant finished with six turnovers for Portland.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #TrueToAtlanta #RipCity",
+ "alt": "The Fine Print NBA recap: Hawks 121, Trail Blazers 114. Win-chance chart with the biggest swings, how rare the game was this season, every shot in order by quarter, deserved-to-win from shot quality, and each team's rotation. Atlanta's win chance hit 10% in the second quarter, when it trailed by 16. Portland's Ja Morant finished with six turnovers, and Atlanta's Kingston Flemings had 17 assists. Atlanta won 121-114.",
+ "gotn": true,
+ "facts": {
+  "game": "401910097",
+  "date": "2026-12-12",
+  "score": {
+   "POR": 114,
+   "ATL": 121
+  },
+  "pregame_home": 0.53,
+  "pregame_margin_home": 1,
+  "pregame_injuries": {
+   "POR": [
+    [
+     "Jrue Holiday",
+     "out",
+     2
+    ],
+    [
+     "Damian Lillard",
+     "out",
+     1
+    ]
+   ],
+   "ATL": [
+    [
+     "CJ McCollum",
+     "out",
+     1
+    ]
+   ]
+  },
+  "low": [
+   0.10018077876022757,
+   "Q2 9:16",
+   16
+  ],
+  "four_factors": {
+   "efg": -6.062326791430142,
+   "tovr": 7.0008476956524825,
+   "orbr": 2.0411673617108166,
+   "ftr": 3.6426189907088364
+  },
+  "fine_print_margin": {
+   "team": "ATL",
+   "points": 12.1
+  },
+  "luck3": {
+   "POR": 8.229287953425878,
+   "ATL": 5.590685176892071
+  },
+  "luckft": {
+   "POR": -0.7907284705836499,
+   "ATL": 0.21104587863099766
+  },
+  "win": "ATL",
+  "lose": "POR",
+  "nick": {
+   "POR": "Trail Blazers",
+   "ATL": "Hawks"
+  },
+  "gotn": true,
+  "records": {
+   "POR": "15-10",
+   "ATL": "15-9"
+  },
+  "line_scores": {
+   "POR": "39|22|23|30",
+   "ATL": "24|38|38|21"
+  },
+  "biggest_runs": [
+   "10-0 ATL Q2 7:10 to Q2 5:20",
+   "9-0 POR Q1 10:20 to Q1 8:24",
+   "9-0 ATL Q3 4:18 to Q3 3:10"
+  ],
+  "cold_spells": {
+   "POR": [
+    4,
+    "Q2 6:53",
+    "Q2 5:27"
+   ],
+   "ATL": [
+    5,
+    "Q1 10:07",
+    "Q1 8:04"
+   ]
+  },
+  "expected_points": {
+   "POR": 107.2,
+   "ATL": 119.3
+  },
+  "rarity_top_pct": {
+   "p_low": 13.2,
+   "p_late": 44.1,
+   "p_big": 46.1,
+   "p_swing": 58.1
+  },
+  "deck": "Atlanta's win chance hit 10% in the second quarter, when it trailed by 16. Portland's Ja Morant finished with six turnovers, and Atlanta's Kingston Flemings had 17 assists. Atlanta won 121-114.",
+  "kicker": "Ja Morant's six turnovers helped decide it"
+ },
+ "headline": "Hawks 121, Trail Blazers 114",
+ "png": "NBA Recap ATL at POR.png",
+ "status": "held: fits on the page"
+}

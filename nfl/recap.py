@@ -556,6 +556,8 @@ call = []
 for t in TEAMS2:
     tt = pts[(pts.team == t) & (pts.grp != "OTHER")]; pick_ = []
     dd_ = tt[tt.side == "D"]
+    qq_ = tt[tt.grp == "QB"]   # the starting QB always gets a callout (Eric, Dec 13): he's the player fans look for first
+    if len(qq_): pick_.append(qq_.n.idxmax())
     for idx in [tt.wpa.idxmax(), tt.wpa.idxmin(), tt.epa.idxmax()] + ([dd_.wpa.idxmax()] if len(dd_) else []):
         if idx not in pick_: pick_.append(idx)
     for idx in tt.sort_values("mag", ascending=False).index:

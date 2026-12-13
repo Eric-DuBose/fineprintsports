@@ -1,0 +1,25 @@
+{
+ "fine_print": "Seattle had the edge in expected goals (xG), 2.84 to 2.38, and our model gave it a 91% win chance with 3:24 left. Kerfoot's goal 1:09 into overtime ended it.",
+ "vt": "Replaying every shot at league-average goaltending, Seattle wins 58.8% of the time. Seattle scored 2 goals on 2.84 expected, and Grubauer stopped 0.62 fewer goals than average.",
+ "post": "Our model had Seattle at a 91% win chance with 3:24 left. Nashville tied it, then won in overtime. The graphic shows how each goal moved the odds.",
+ "alt": "Recap graphic for Nashville's 3-2 overtime win at Seattle. It shows the win chance line, which peaked at 91% for Seattle with 3:24 left before Nashville tied it, then fell to 0 on Kerfoot's overtime goal. Key numbers: Seattle 2.84 expected goals to Nashville 2.38; Nashville 32 shots on goal to Seattle 26; Deserve to Win 58.8% Seattle, 41.2% Nashville.",
+ "calls": [
+  [
+   "91%",
+   "Seattle's best win chance in our model, with 3:24 left"
+  ],
+  [
+   "2.84",
+   "Expected goals for Seattle, to Nashville's 2.38"
+  ],
+  [
+   "33-16",
+   "Faceoffs won, Nashville to Seattle"
+  ],
+  [
+   "0.84",
+   "Saros goals saved above expected, 69th percentile of starts"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

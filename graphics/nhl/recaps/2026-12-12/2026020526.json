@@ -1,0 +1,144 @@
+{
+ "text": "Predators 3, Kraken 2 (OT)\n\nOur model had Seattle at a 91% win chance with 3:24 left. Nashville tied it, then won in overtime. The graphic shows how each goal moved the odds.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Smashville #SeaKraken",
+ "text_bsky": "Predators 3, Kraken 2 (OT)\n\nOur model had Seattle at a 91% win chance with 3:24 left. Nashville tied it, then won in overtime. The graphic shows how each goal moved the odds.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Smashville #SeaKraken",
+ "alt": "Recap graphic for Nashville's 3-2 overtime win at Seattle. It shows the win chance line, which peaked at 91% for Seattle with 3:24 left before Nashville tied it, then fell to 0 on Kerfoot's overtime goal. Key numbers: Seattle 2.84 expected goals to Nashville 2.38; Nashville 32 shots on goal to Seattle 26; Deserve to Win 58.8% Seattle, 41.2% Nashville.",
+ "game_id": "2026020526",
+ "png": "2026020526.png",
+ "facts": {
+  "game_id": 2026020526,
+  "final": "Predators 3, Kraken 2 (OT)",
+  "winner": "Nashville",
+  "loser": "Seattle",
+  "home": "Seattle",
+  "away": "Nashville",
+  "game_of_the_night": false,
+  "records_after": {
+   "Nashville": "17-9-7, 41 pts",
+   "Seattle": "14-13-4, 32 pts"
+  },
+  "goals": [
+   {
+    "time": "1st 2:53",
+    "team": "SEA",
+    "scorer": "Matthew Wood",
+    "tag": ""
+   },
+   {
+    "time": "1st 6:46",
+    "team": "NSH",
+    "scorer": "Mavrik Bourque",
+    "tag": ""
+   },
+   {
+    "time": "1st 14:58",
+    "team": "SEA",
+    "scorer": "Bobby McMann",
+    "tag": "(PP)"
+   },
+   {
+    "time": "3rd 16:37",
+    "team": "NSH",
+    "scorer": "Shane Wright",
+    "tag": ""
+   },
+   {
+    "time": "OT 1:09",
+    "team": "NSH",
+    "scorer": "Alexander Kerfoot",
+    "tag": ""
+   }
+  ],
+  "shots_on_goal": {
+   "Nashville": 32,
+   "Seattle": 26
+  },
+  "unblocked_shots": {
+   "Nashville": 43,
+   "Seattle": 40
+  },
+  "xg_all": {
+   "Nashville": 2.38,
+   "Seattle": 2.84
+  },
+  "xg_5v5": {
+   "Nashville": 1.6,
+   "Seattle": 2.33
+  },
+  "deserve_to_win_pct": {
+   "Nashville": 41.2,
+   "Seattle": 58.8
+  },
+  "pregame_win_chance_pct": {
+   "Nashville": 56,
+   "Seattle": 44
+  },
+  "loser_peak_win_chance": {
+   "pct": 91,
+   "when": "3:24 left"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   60,
+   44,
+   63,
+   48,
+   0
+  ],
+  "offensive_zone_time_pct": {
+   "Nashville": 50,
+   "Seattle": 50
+  },
+  "faceoffs_won": {
+   "Nashville": 33,
+   "Seattle": 16
+  },
+  "faceoff_impact_win_chance_points_to_away": 5.7,
+  "power_plays_goals": {
+   "Nashville": "1 (0)",
+   "Seattle": "1 (1)"
+  },
+  "goalies": {
+   "SEA": [
+    {
+     "name": "P. Grubauer",
+     "saves": 29,
+     "shots": 32,
+     "gsax": -0.62,
+     "pctile_vs_nhl_starts": 30
+    }
+   ],
+   "NSH": [
+    {
+     "name": "J. Saros",
+     "saves": 24,
+     "shots": 26,
+     "gsax": 0.84,
+     "pctile_vs_nhl_starts": 69
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Steven Stamkos",
+    "team": "NSH",
+    "game_score": 1.7,
+    "line": "2 assists, 0.14 individual xG, 2 shots"
+   },
+   {
+    "name": "Adam Wilsby",
+    "team": "NSH",
+    "game_score": 1.57,
+    "line": "2 assists, 0.27 individual xG, 1 shot"
+   },
+   {
+    "name": "Mavrik Bourque",
+    "team": "NSH",
+    "game_score": 1.21,
+    "line": "1 goal, 0.27 individual xG, 3 shots"
+   }
+  ]
+ },
+ "headline": "Predators 3, Kraken 2 (OT)",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude"
+}

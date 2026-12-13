@@ -1,0 +1,25 @@
+{
+ "fine_print": "The score hides Vancouver's edge in expected goals (xG), 2.90 to 2.03. Los Angeles was a 77% pregame pick in our model.",
+ "vt": "Replaying every shot at league-average goaltending, Vancouver wins 65.8% of the time. Vancouver scored three goals on 2.90 expected goals, and Los Angeles scored two on 2.03.",
+ "post": "Our model made Los Angeles a 77% pick before the game. Vancouver created more of the good chances. The graphic shows how the win chance swung.",
+ "alt": "Win probability graphic for Canucks 3, Kings 2. Vancouver won the expected-goals battle 2.90 to 2.03 and the Deserve to Win meter 65.8% to 34.2%. Los Angeles was a 77% pregame pick in our model and peaked at 73% with 19:18 left in the second. After Marco Rossi's third-period goal, Los Angeles's win chance fell to 22%. Shots on goal were 32-25 for Vancouver.",
+ "calls": [
+  [
+   "77%",
+   "Los Angeles's pregame win chance in our model"
+  ],
+  [
+   "2.90",
+   "Expected goals (xG) for Vancouver, to 2.03 for Los Angeles"
+  ],
+  [
+   "73%",
+   "Los Angeles's peak win chance, with 19:18 left in the second"
+  ],
+  [
+   "22%",
+   "Los Angeles's win chance after Marco Rossi's 3rd-period goal"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

@@ -1,0 +1,144 @@
+{
+ "text": "Canucks 3, Kings 2\n\nOur model made Los Angeles a 77% pick before the game. Vancouver created more of the good chances. The graphic shows how the win chance swung.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Canucks #GoKingsGo",
+ "text_bsky": "Canucks 3, Kings 2\n\nOur model made Los Angeles a 77% pick before the game. Vancouver created more of the good chances. The graphic shows how the win chance swung.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Canucks #GoKingsGo",
+ "alt": "Win probability graphic for Canucks 3, Kings 2. Vancouver won the expected-goals battle 2.90 to 2.03 and the Deserve to Win meter 65.8% to 34.2%. Los Angeles was a 77% pregame pick in our model and peaked at 73% with 19:18 left in the second. After Marco Rossi's third-period goal, Los Angeles's win chance fell to 22%. Shots on goal were 32-25 for Vancouver.",
+ "game_id": "2026020525",
+ "png": "2026020525.png",
+ "facts": {
+  "game_id": 2026020525,
+  "final": "Canucks 3, Kings 2",
+  "winner": "Vancouver",
+  "loser": "Los Angeles",
+  "home": "Los Angeles",
+  "away": "Vancouver",
+  "game_of_the_night": false,
+  "records_after": {
+   "Vancouver": "7-26-2, 16 pts",
+   "Los Angeles": "13-15-2, 28 pts"
+  },
+  "goals": [
+   {
+    "time": "1st 5:28",
+    "team": "VAN",
+    "scorer": "Drew O'Connor",
+    "tag": ""
+   },
+   {
+    "time": "2nd 0:41",
+    "team": "LAK",
+    "scorer": "Alex Laferriere",
+    "tag": ""
+   },
+   {
+    "time": "2nd 6:27",
+    "team": "VAN",
+    "scorer": "Elias Pettersson",
+    "tag": "(SH)"
+   },
+   {
+    "time": "2nd 16:59",
+    "team": "LAK",
+    "scorer": "Adrian Kempe",
+    "tag": "(PP)"
+   },
+   {
+    "time": "3rd 14:22",
+    "team": "VAN",
+    "scorer": "Marco Rossi",
+    "tag": ""
+   }
+  ],
+  "shots_on_goal": {
+   "Vancouver": 32,
+   "Los Angeles": 25
+  },
+  "unblocked_shots": {
+   "Vancouver": 41,
+   "Los Angeles": 40
+  },
+  "xg_all": {
+   "Vancouver": 2.9,
+   "Los Angeles": 2.03
+  },
+  "xg_5v5": {
+   "Vancouver": 2.5,
+   "Los Angeles": 1.59
+  },
+  "deserve_to_win_pct": {
+   "Vancouver": 65.8,
+   "Los Angeles": 34.2
+  },
+  "pregame_win_chance_pct": {
+   "Vancouver": 23,
+   "Los Angeles": 77
+  },
+  "loser_peak_win_chance": {
+   "pct": 73,
+   "when": "19:18 left in the second"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   62,
+   73,
+   54,
+   69,
+   22
+  ],
+  "offensive_zone_time_pct": {
+   "Vancouver": 55,
+   "Los Angeles": 45
+  },
+  "faceoffs_won": {
+   "Vancouver": 22,
+   "Los Angeles": 20
+  },
+  "faceoff_impact_win_chance_points_to_away": -1.4,
+  "power_plays_goals": {
+   "Vancouver": "1 (0)",
+   "Los Angeles": "2 (1)"
+  },
+  "goalies": {
+   "LAK": [
+    {
+     "name": "A. Forsberg",
+     "saves": 29,
+     "shots": 32,
+     "gsax": -0.1,
+     "pctile_vs_nhl_starts": 44
+    }
+   ],
+   "VAN": [
+    {
+     "name": "K. Lankinen",
+     "saves": 23,
+     "shots": 25,
+     "gsax": 0.03,
+     "pctile_vs_nhl_starts": 48
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Alex Laferriere",
+    "team": "LAK",
+    "game_score": 1.79,
+    "line": "1 goal, 1 assist, 0.44 individual xG, 7 shots"
+   },
+   {
+    "name": "Ty Mueller",
+    "team": "VAN",
+    "game_score": 1.73,
+    "line": "2 assists, 0.23 individual xG, 2 shots"
+   },
+   {
+    "name": "Adrian Kempe",
+    "team": "LAK",
+    "game_score": 1.51,
+    "line": "1 goal, 1 assist, 0.52 individual xG, 4 shots"
+   }
+  ]
+ },
+ "headline": "Canucks 3, Kings 2",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude"
+}

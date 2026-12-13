@@ -1,0 +1,20 @@
+{
+ "kicker": "PHILADELPHIA SHUT OUT AT HOME",
+ "deck": "Indianapolis had a 40% pregame chance and shut out Philadelphia, holding Milton to 10 of 18 for 69 yards. Anthony Richardson threw three touchdowns, and Taylor carried 31 times for 107 yards.",
+ "post": "Indianapolis came in with a 40% chance and held Milton to 69 passing yards. It was a 3-0 game midway through the second quarter. A forced fumble started the run.",
+ "verdict": "Indianapolis won at quarterback and on defense.",
+ "turning_caption": "<b>The biggest swing:</b> Richardson's 41-yard TD to Quez Watkins moved Indianapolis's win chance from 63% to 74%. It came 89 seconds after Bryce Boettcher forced a fumble on Moore's 16-yard run, which took it from 52% to 62%.",
+ "phase": {
+  "OFFENSE": "Indianapolis gained +0.13 expected points per play. Philadelphia lost 0.56 per play.",
+  "DEFENSE": "Indianapolis had 4 sacks and 2 takeaways. Philadelphia had 2 sacks and 1 takeaway.",
+  "SPECIAL TEAMS": "Philadelphia won this unit: Shrader went 2 of 4, missing from 61 and 55. Returns were even, 96 yards to 95."
+ },
+ "written_by": "claude-opus-5-5",
+ "swing_ids": [
+  690,
+  1003,
+  1047,
+  1491,
+  1573
+ ]
+}

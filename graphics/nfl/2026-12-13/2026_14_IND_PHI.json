@@ -1,0 +1,152 @@
+{
+ "text": "Colts 27, Eagles 0\n\nIndianapolis came in with a 40% chance and held Milton to 69 passing yards. It was a 3-0 game midway through the second quarter. A forced fumble started the run.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #ForTheShoe #FlyEaglesFly",
+ "alt": "The Fine Print NFL recap: Colts 27, Eagles 0, Week 14. Win-probability chart, key plays, rarity meter, position-by-position matchups, unit-by-unit stats, and the verdict. Indianapolis had a 40% pregame chance and shut out Philadelphia, holding Milton to 10 of 18 for 69 yards. Anthony Richardson threw three touchdowns, and Taylor carried 31 times for 107 yards.",
+ "facts": {
+  "win": "IND",
+  "lose": "PHI",
+  "score": {
+   "PHI": 0,
+   "IND": 27
+  },
+  "pre_w": 0.40400328281323905,
+  "upset_rank": 39,
+  "min_w": 0.3757747999939427,
+  "colors": {
+   "PHI": "#54717a",
+   "IND": "#002b5f"
+  },
+  "hero_auto": [
+   [
+    "+29",
+    "QB EDGE",
+    "Biggest gap at any position",
+    "IND"
+   ],
+   [
+    "+27",
+    "MARGIN OF VICTORY",
+    "",
+    "IND"
+   ],
+   [
+    "39th",
+    "BIGGEST UPSET OF 2026",
+    "IND had a 40% pregame chance",
+    "IND"
+   ],
+   [
+    "107",
+    "TAYLOR RUSHING YARDS",
+    "31 carries, 107 yds · 4 rec, 28 yds, 1 TD",
+    "IND"
+   ]
+  ],
+  "turning": [
+   [
+    "Q1 2:50",
+    "Richardson sacked",
+    0.579,
+    -0.08310728962229674
+   ],
+   [
+    "Q2 13:19",
+    "Richardson 14-yd run",
+    0.554,
+    0.06096764260909915
+   ],
+   [
+    "Q2 12:12",
+    "IND fumble lost",
+    0.578,
+    -0.08648883632412763
+   ],
+   [
+    "Q2 7:05",
+    "PHI fumble lost",
+    0.523,
+    0.09917726744776306
+   ],
+   [
+    "Q2 5:36",
+    "Richardson to Watkins, 41-yd TD",
+    0.626,
+    0.11372184318330869
+   ]
+  ],
+  "tp_title": "THE KNOCKOUT",
+  "tp_cap": "<b>The biggest swing:</b> Richardson's 41-yard TD to Quez Watkins moved Indianapolis's win chance from 63% to 74%. It came 89 seconds after Bryce Boettcher forced a fumble on Moore's 16-yard run, which took it from 52% to 62%.",
+  "phases": {
+   "OFFENSE": "IND",
+   "DEFENSE": "IND",
+   "SPECIAL TEAMS": "PHI"
+  },
+  "offe": {
+   "IND": 0.1250911297991596,
+   "PHI": -0.5630720611252278
+  },
+  "defe": {
+   "IND": -0.5630720611252278,
+   "PHI": 0.1250911297991596
+  },
+  "DW": 0.9855,
+  "potg": [
+   "Anthony Gould",
+   "IND",
+   0.0731194419638824,
+   5.505156405550846,
+   "most impact on the winning side"
+  ],
+  "best_in_loss": [
+   "Marcus Epps",
+   "PHI",
+   0.09628447422063235,
+   5.0582274871508535
+  ],
+  "records": {
+   "PHI": "4-9",
+   "IND": "4-9"
+  },
+  "streaks": {
+   "PHI": [
+    "L",
+    1
+   ],
+   "IND": [
+    "L",
+    2
+   ]
+  },
+  "qc": {
+   "pass": true,
+   "fails": [],
+   "warns": []
+  },
+  "swing_ids": [
+   690,
+   1003,
+   1047,
+   1491,
+   1573
+  ],
+  "dtw": {
+   "winner": 0.9855,
+   "xpts": {
+    "PHI": 8.01887696484568,
+    "IND": 28.01985191993278
+   },
+   "margin_sd": 8.904029228248298,
+   "n_poss": 20
+  },
+  "deck": "Indianapolis had a 40% pregame chance and shut out Philadelphia, holding Milton to 10 of 18 for 69 yards. Anthony Richardson threw three touchdowns, and Taylor carried 31 times for 107 yards.",
+  "verdict": "Indianapolis won at quarterback and on defense."
+ },
+ "headline": "Colts 27, Eagles 0",
+ "qc": {
+  "pass": true,
+  "fails": [],
+  "warns": []
+ },
+ "game_id": "2026_14_IND_PHI",
+ "status": "auto",
+ "png": "NFL Recap IND at PHI.png"
+}

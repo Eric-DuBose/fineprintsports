@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2131967656580542486",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4jl2tft7n2a",
+  "updated_at": "2026-12-13T04:21:16.612207+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Story repeats the deck almost word for word, so it adds nothing new for a fan who will see the graphic.",
+      "'Our model had Miami's lowest win chance at 53%' is clumsy and unclear. A fan needs plain wording: Miami never fell below a 53% chance.",
+      "The 6 turnovers claim checks out against the deck (Giannis 6 turnovers), but the hook is not the most surprising true thing. The Knicks outshot Miami on shot quality yet lost, and that is checkable in the graphic."
+    ],
+    "before": "Heat 104, Knicks 98\n\nGiannis Antetokounmpo turned the ball over 6 times and Miami still won. Our model had Miami's lowest win chance at 53%.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #HeatNation #NewYorkForever",
+    "after": "Heat 104, Knicks 98\n\nMiami was never in real danger, with a win chance that never dropped below 53%. Giannis had 6 turnovers, and the Knicks still had the better shots.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #HeatNation #NewYorkForever",
+    "model": "claude-sonnet-5-5"
+  }
+}

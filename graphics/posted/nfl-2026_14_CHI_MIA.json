@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2132231257123885395",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4lflsz4bc2j",
+  "updated_at": "2026-12-13T21:48:43.491753+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "\"Miami threw 44 passes\" is not in the facts, alt text or graphic (McCord is 24/44, which could be read as 44 attempts, but the number is not stated as a pass count and is risky to rely on).",
+      "\"One first-quarter throw got it that low\" is vague and reads as a staged closer; the facts say McCord's 38-yard throw to Tolbert dropped Chicago from 93% to 89%, so name it plainly.",
+      "Streak is inconsistent: graphic says 8 straight Bears wins, facts streaks say W7, so avoid any streak claim in the story."
+    ],
+    "before": "Bears 29, Dolphins 23\n\nMiami threw 44 passes and was stopped on fourth down three times. Chicago's win chance never fell below 89%. One first-quarter throw got it that low.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #DaBears #FinsUp",
+    "after": "Bears 29, Dolphins 23\n\nChicago stopped Miami on fourth down three times and never fell below an 89% win chance. The low point came in the first quarter, on McCord's 38-yard throw to Tolbert.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #DaBears #FinsUp",
+    "model": "claude-sonnet-5-5"
+  }
+}

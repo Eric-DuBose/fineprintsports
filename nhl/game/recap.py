@@ -560,16 +560,16 @@ def page():
                               f'<td class="gx" style="color:{c}">{(g["gsax"] if abs(g["gsax"]) >= .05 else 0):+.1f}</td><td>{ridge(g, c)}</td>'
                               f'<td class="gp" style="color:{c}">{ordinal(g["pct"]) if g["pct"] is not None else "–"}</td><td class="gp" style="color:{c}">{ordinal(g["own_pct"]) if g["own_pct"] is not None and len(g["mine"]) >= 4 else "–"}</td></tr>' for g in F["goalies"][t])
     winner_home = F["H"]["score"] > F["A"]["score"]
-    W, L = ((HN, HC, F["H"]["score"]), (AN, AC, F["A"]["score"])) if winner_home else ((AN, AC, F["A"]["score"]), (HN, HC, F["H"]["score"]))
-    _n = len(f"{W[0]} {W[2]}, {L[0]} {L[2]}" + (f" ({FINAL_TAG})" if FINAL_TAG else ""))
+    W, L = ((HN, HC, F["H"]["score"], H), (AN, AC, F["A"]["score"], A)) if winner_home else ((AN, AC, F["A"]["score"], A), (HN, HC, F["H"]["score"], H))
+    _n = len(f"{W[0]} {W[2]}, {L[0]} {L[2]}" + (f" ({FINAL_TAG})" if FINAL_TAG else "")) + 7   # +7 chars of room for the two headline logos
     H1_PX = max(32, min(46, int(535 / (0.465 * _n))))   # one line, never wrapping into the scorebug
     calls = "".join(f'<div class="call"><b>{n}</b><span>{t}</span></div>' for n, t in COPY["calls"])
     return f"""<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body><div class="page">
   <div class="mast">{brand.brand_html(40, "hockey", tagline=True, word=24)}<div class="dateline">{DATELINE}</div>{brand.handles_html()}</div>
   <header class="top">
     <div>{f'<div class="kicker">{KICKER}</div>' if KICKER else ''}
-      <h1 style="--h1:{H1_PX}px"><span style="color:{W[1]}">{W[0]} {W[2]}</span><span class="v">,</span> <span style="color:{L[1]}">{L[0]} {L[2]}</span>{f' <span style="color:{L[1]}">({FINAL_TAG})</span>' if FINAL_TAG else ''}</h1>
-      <div class="recs"><span style="color:{AC}">{brand.team_logo("nhl", A, 30)} {AP} <b>{record(A)}</b> <em>· {points(A)} pts</em></span><span style="color:{HC}">{brand.team_logo("nhl", H, 30)} {HP} <b>{record(H)}</b> <em>· {points(H)} pts</em></span></div>
+      <h1 style="--h1:{H1_PX}px"><span style="color:{W[1]}">{brand.team_logo_em("nhl", W[3])}{W[0]} {W[2]}</span><span class="v">,</span> <span style="color:{L[1]}">{brand.team_logo_em("nhl", L[3])}{L[0]} {L[2]}</span>{f' <span style="color:{L[1]}">({FINAL_TAG})</span>' if FINAL_TAG else ''}</h1>
+      <div class="recs"><span style="color:{AC}">{AP} <b>{record(A)}</b> <em>· {points(A)} pts</em></span><span style="color:{HC}">{HP} <b>{record(H)}</b> <em>· {points(H)} pts</em></span></div>
       <div class="sub">{F["H"]["placeName"]["default"]} · {START_ET}</div></div>
     <table class="ls"><tr><th></th><th>1</th><th>2</th><th>3</th>{"<th>OT</th>" if F["ot"] else ""}<th>F</th><th>SOG</th><th>FO%</th><th>xG<small>ALL</small></th><th>xG<small>5v5</small></th></tr>
       <tr><td class="t" style="color:{AC}">{A}</td>{"".join(f"<td>{v}</td>" for v in ls[aid][:4 if F["ot"] else 3])}<td class="f">{F["A"]["score"]}</td><td>{F["A"]["sog"]}</td><td>{FOP_A:.0f}%</td><td>{XGA:.2f}</td><td>{a5:.2f}</td></tr>

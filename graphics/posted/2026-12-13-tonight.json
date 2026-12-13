@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2132137232823689583",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4kqpq2yrm2m",
+  "updated_at": "2026-12-13T15:35:06.187628+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "\"St. Louis slipped out of the wild cards last night\" is not supported by the facts. The only move listed is St. Louis going from 5th to 6th in the Central after an 8-4 loss to Dallas. The wild card status can't be checked.",
+      "\"A win puts the Blues back in\" reads as settled and uses a bare \"in\". The graphic says a win moves them past Utah into the second wild card. In December that needs positioning language like \"for now\".",
+      "\"The Lightning are winless in 4\" is true (lost 4 straight, per the facts and graphic). But it is the only fact given for Tampa Bay and the caption leaves out why the game matters."
+    ],
+    "before": "NHL today: 4 games, Sunday Dec 13\n\nSt. Louis slipped out of the wild cards last night. A win over Tampa Bay puts the Blues back in, for now. The Lightning are winless in 4.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #STLBlues #GoBolts",
+    "after": "NHL today: 4 games, Sunday Dec 13\n\nSt. Louis lost 8-4 to Dallas last night. A win over Tampa Bay would move the Blues past Utah into the second wild card for now. The Lightning are winless in 4.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #STLBlues #GoBolts",
+    "model": "claude-sonnet-5-5"
+  }
+}

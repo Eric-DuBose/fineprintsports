@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2132215457918951899",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4lc3kzwdz2r",
+  "updated_at": "2026-12-13T20:45:57.063672+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Story starts with Boston's peak win chance, which is true (33% at 14:00 left in the second) but reads as a stat with no context. A casual fan can't tell what it means without the time.",
+      "The story line is built from two unrelated facts joined together. Carolina's record 25-4-3 isn't a recap hook, and it's already in the graphic header.",
+      "Hook is weak: the 70% offensive-zone time and the 36-17 shot edge are the actual story of the night and are better for a casual fan."
+    ],
+    "before": "Hurricanes 4, Bruins 1\n\nBoston's best win chance all night was 33%. Carolina is 25-4-3 and spent 70% of the game in the offensive zone.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #NHLBruins #CarolinaCulture",
+    "after": "Hurricanes 4, Bruins 1\n\nCarolina outshot Boston 36-17 and had the puck in the offensive zone 70% of the game. Boston's best chance to win was 33%, early in the second period.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #NHLBruins #CarolinaCulture",
+    "model": "claude-sonnet-5-5"
+  }
+}

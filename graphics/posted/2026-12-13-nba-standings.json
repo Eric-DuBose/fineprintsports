@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2132145866358091951",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4ksn2z3h22e",
+  "updated_at": "2026-12-13T16:09:24.476169+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "The story only restates the standings leaders, which are already in the graphic, and it skips the better hook: the Rockets' seven-game win streak.",
+      "The 76ers name is not used in the graphic, which says Philadelphia. It is the same team, but the story should lead with the checkable streak hook.",
+      "Rockets 19-5 is consistent with the facts and graphic, but 'just behind' is vague. The graphic shows a half-game gap (0.5 GB), which is checkable."
+    ],
+    "before": "NBA standings through Dec 12\n\nThe Spurs (20-5) lead the West and the 76ers (18-8) lead the East. The Rockets (19-5) sit just behind the Spurs after winning seven straight.\n\n#FinePrintSports #NBA #MadeForThis #PorVida #AllFire",
+    "after": "NBA standings through Dec 12\n\nThe Rockets have won seven straight and sit half a game behind the Spurs (20-5) in the West. Philadelphia (18-8) leads the East.\n\n#FinePrintSports #NBA #MadeForThis #PorVida #AllFire",
+    "model": "claude-sonnet-5-5"
+  }
+}

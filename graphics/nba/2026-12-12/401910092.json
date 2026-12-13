@@ -1,0 +1,101 @@
+{
+ "text": "Magic 118, 76ers 100\n\nOrlando's chance started at 45% by our model. Jalen Suggs hit two 3-pointers in the first two minutes of the first quarter.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #MakeItMagic #MadeForThis",
+ "alt": "The Fine Print NBA recap: Magic 118, 76ers 100. Win-chance chart with the biggest swings, how rare the game was this season, every shot in order by quarter, deserved-to-win from shot quality, and each team's rotation. Orlando led 37-25 after one quarter, following a 10-0 run. Tyrese Maxey scored 29 points for Philadelphia, and Joel Embiid had 11 rebounds.",
+ "gotn": false,
+ "facts": {
+  "game": "401910092",
+  "date": "2026-12-12",
+  "score": {
+   "PHI": 100,
+   "ORL": 118
+  },
+  "pregame_home": 0.55,
+  "pregame_margin_home": 1,
+  "pregame_injuries": {
+   "PHI": [
+    [
+     "Jaylen Brown",
+     "out",
+     2
+    ]
+   ],
+   "ORL": [
+    [
+     "Paolo Banchero",
+     "out",
+     1
+    ]
+   ]
+  },
+  "low": [
+   0.4507428647138949,
+   "Q1 12:00",
+   0
+  ],
+  "four_factors": {
+   "efg": 15.292502621440676,
+   "tovr": -4.582663352506566,
+   "orbr": 4.294313143800828,
+   "ftr": -0.5408474193159583
+  },
+  "fine_print_margin": {
+   "team": "PHI",
+   "points": 3.9
+  },
+  "luck3": {
+   "PHI": -3.7349316603181695,
+   "ORL": 6.666816043020393
+  },
+  "luckft": {
+   "PHI": -3.5482746097247286,
+   "ORL": 1.405256628773742
+  },
+  "win": "ORL",
+  "lose": "PHI",
+  "nick": {
+   "PHI": "76ers",
+   "ORL": "Magic"
+  },
+  "gotn": false,
+  "records": {
+   "PHI": "18-8",
+   "ORL": "12-11"
+  },
+  "line_scores": {
+   "PHI": "25|27|30|18",
+   "ORL": "37|31|30|20"
+  },
+  "biggest_runs": [
+   "10-0 ORL Q1 10:36 to Q1 9:12",
+   "10-0 PHI Q3 9:58 to Q3 7:59",
+   "9-0 ORL Q1 5:45 to Q1 4:38"
+  ],
+  "cold_spells": {
+   "PHI": [
+    7,
+    "Q1 10:18",
+    "Q1 8:41"
+   ],
+   "ORL": [
+    6,
+    "Q1 1:52",
+    "Q1 0:00"
+   ]
+  },
+  "expected_points": {
+   "PHI": 116.7,
+   "ORL": 112.8
+  },
+  "rarity_top_pct": {
+   "p_low": 68.3,
+   "p_late": 74.2,
+   "p_big": 70.8,
+   "p_swing": 73.9
+  },
+  "deck": "Orlando led 37-25 after one quarter, following a 10-0 run. Tyrese Maxey scored 29 points for Philadelphia, and Joel Embiid had 11 rebounds.",
+  "kicker": "Orlando's 10-0 first-quarter run set the pace"
+ },
+ "headline": "Magic 118, 76ers 100",
+ "png": "NBA Recap ORL at PHI.png",
+ "status": "held: fits on the page"
+}

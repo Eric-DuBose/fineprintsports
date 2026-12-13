@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2131991479706857972",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4jqe4o2p32r",
+  "updated_at": "2026-12-13T05:55:56.872411+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Says Nashville tied it with 3:24 left, but the facts put Wright's tying goal at 3rd 16:37, which is 3:23 left. 91% at 3:24 left is a checkable fact, but \"tied it\" right after implies the same moment; tighten to name Wright.",
+      "Story only restates the graphic and gives no named scorer; the hook is good but should name who tied it and who won it so it is checkable.",
+      "\"Our model had Seattle at a 91% win chance\" is fine, but the last sentence is a generic pointer rather than a hook, and \"how each goal moved the odds\" borders on explaining the model."
+    ],
+    "before": "Predators 3, Kraken 2 (OT)\n\nOur model had Seattle at a 91% win chance with 3:24 left. Nashville tied it, then won in overtime. The graphic shows how each goal moved the odds.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Smashville #SeaKraken",
+    "after": "Predators 3, Kraken 2 (OT)\n\nSeattle had a 91% win chance with 3:24 left. Shane Wright tied it for Nashville, and Alexander Kerfoot won it 1:09 into overtime.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Smashville #SeaKraken",
+    "model": "claude-sonnet-5-5"
+  }
+}

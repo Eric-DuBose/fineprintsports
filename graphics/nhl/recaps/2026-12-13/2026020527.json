@@ -1,0 +1,144 @@
+{
+ "text": "Hurricanes 4, Bruins 1\n\nBoston's best win chance all night was 33%. Carolina is 25-4-3 and spent 70% of the game in the offensive zone.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #NHLBruins #CarolinaCulture",
+ "text_bsky": "Hurricanes 4, Bruins 1\n\nBoston's best win chance all night was 33%. Carolina is 25-4-3 and spent 70% of the game in the offensive zone.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #NHLBruins #CarolinaCulture",
+ "alt": "Graphic for Carolina 4, Boston 1. Carolina's Deserve to Win is 82%, Boston's 18%. Expected goals were 3.63 for Carolina and 1.67 for Boston. Unblocked shot attempts were 53-29 for Carolina, and Carolina had 70% of offensive-zone time. Boston's goalie DiPietro had -0.37 goals saved above expected on 36 shots.",
+ "game_id": "2026020527",
+ "png": "2026020527.png",
+ "facts": {
+  "game_id": 2026020527,
+  "final": "Bruins 1, Hurricanes 4",
+  "winner": "Carolina",
+  "loser": "Boston",
+  "home": "Carolina",
+  "away": "Boston",
+  "game_of_the_night": false,
+  "records_after": {
+   "Boston": "18-13-1, 37 pts",
+   "Carolina": "25-4-3, 53 pts"
+  },
+  "goals": [
+   {
+    "time": "1st 1:45",
+    "team": "CAR",
+    "scorer": "Jordan Staal",
+    "tag": ""
+   },
+   {
+    "time": "1st 15:48",
+    "team": "BOS",
+    "scorer": "Marat Khusnutdinov",
+    "tag": ""
+   },
+   {
+    "time": "2nd 6:03",
+    "team": "CAR",
+    "scorer": "William Carrier",
+    "tag": ""
+   },
+   {
+    "time": "2nd 18:16",
+    "team": "CAR",
+    "scorer": "Jackson Blake",
+    "tag": ""
+   },
+   {
+    "time": "3rd 11:13",
+    "team": "CAR",
+    "scorer": "Logan Stankoven",
+    "tag": ""
+   }
+  ],
+  "shots_on_goal": {
+   "Boston": 17,
+   "Carolina": 36
+  },
+  "unblocked_shots": {
+   "Boston": 29,
+   "Carolina": 53
+  },
+  "xg_all": {
+   "Boston": 1.67,
+   "Carolina": 3.63
+  },
+  "xg_5v5": {
+   "Boston": 1.4,
+   "Carolina": 2.9
+  },
+  "deserve_to_win_pct": {
+   "Boston": 18.0,
+   "Carolina": 82.0
+  },
+  "pregame_win_chance_pct": {
+   "Boston": 28,
+   "Carolina": 72
+  },
+  "loser_peak_win_chance": {
+   "pct": 33,
+   "when": "14:00 left in the second"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   83,
+   69,
+   83,
+   94,
+   99
+  ],
+  "offensive_zone_time_pct": {
+   "Boston": 30,
+   "Carolina": 70
+  },
+  "faceoffs_won": {
+   "Boston": 24,
+   "Carolina": 32
+  },
+  "faceoff_impact_win_chance_points_to_away": -3.5,
+  "power_plays_goals": {
+   "Boston": "2 (0)",
+   "Carolina": "3 (0)"
+  },
+  "goalies": {
+   "CAR": [
+    {
+     "name": "P. Kochetkov",
+     "saves": 16,
+     "shots": 17,
+     "gsax": 0.67,
+     "pctile_vs_nhl_starts": 65
+    }
+   ],
+   "BOS": [
+    {
+     "name": "M. DiPietro",
+     "saves": 32,
+     "shots": 36,
+     "gsax": -0.37,
+     "pctile_vs_nhl_starts": 36
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Logan Stankoven",
+    "team": "CAR",
+    "game_score": 1.53,
+    "line": "1 goal, 1 assist, 0.29 individual xG, 1 shot"
+   },
+   {
+    "name": "Jordan Staal",
+    "team": "CAR",
+    "game_score": 1.28,
+    "line": "1 goal, 0.87 individual xG, 4 shots"
+   },
+   {
+    "name": "Jackson Blake",
+    "team": "CAR",
+    "game_score": 1.12,
+    "line": "1 goal, 0.48 individual xG, 3 shots"
+   }
+  ]
+ },
+ "headline": "Hurricanes 4, Bruins 1",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude"
+}

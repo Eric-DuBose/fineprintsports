@@ -1,0 +1,25 @@
+{
+ "fine_print": "Carolina outshot Boston 36-17 and won the expected-goals (xG) battle 3.63 to 1.67. Boston's best win chance all night was 33%, at 14:00 left in the second.",
+ "vt": "Replaying every shot at league-average goaltending, Carolina wins 82.0% of the time. Carolina scored four goals on 3.63 expected, and DiPietro saved 0.37 fewer goals than league-average goaltending would have.",
+ "post": "Boston's best win chance all night was 33%. Carolina is 25-4-3 and spent 70% of the game in the offensive zone.",
+ "alt": "Graphic for Carolina 4, Boston 1. Carolina's Deserve to Win is 82%, Boston's 18%. Expected goals were 3.63 for Carolina and 1.67 for Boston. Unblocked shot attempts were 53-29 for Carolina, and Carolina had 70% of offensive-zone time. Boston's goalie DiPietro had -0.37 goals saved above expected on 36 shots.",
+ "calls": [
+  [
+   "82%",
+   "Carolina's Deserve to Win, at league-average goaltending"
+  ],
+  [
+   "53-29",
+   "Unblocked shot attempts, Carolina over Boston"
+  ],
+  [
+   "70%",
+   "Offensive-zone time for Carolina"
+  ],
+  [
+   "-0.37",
+   "Goals saved above expected for Boston's DiPietro, on 36 shots"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

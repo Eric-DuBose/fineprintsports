@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2132233932531802556",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4lg6to22p2h",
+  "updated_at": "2026-12-13T21:59:21.775977+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Story says the Broncos \"fell to a 23% win chance\" without saying when. The graphic says their low point came before the comeback (Q4 5:25), and the 23% needs that context.",
+      "Story repeats the score by saying they won on a field goal with 3 seconds left. The headline already gives the result, so lead with the hook (the comeback) and don't restate it.",
+      "\"48% to 84%\" is correct, but the 37-yard catch with 24 seconds left reads as if the game ended 24 seconds later. Lutz's kick came with 3 seconds left, so the timeline is unclear."
+    ],
+    "before": "Broncos 24, Jets 22\n\nThe Broncos fell to a 23% win chance and still won on a field goal with 3 seconds left. Troy Franklin's 37-yard catch with 24 seconds left took them from 48% to 84%.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #BroncosCountry #JetUp",
+    "after": "Broncos 24, Jets 22\n\nDenver's win chance dropped to 23% in the fourth quarter. Then Bo Nix hit Troy Franklin for 37 yards, taking it from 48% to 84%, and Wil Lutz kicked the 39-yard winner.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #BroncosCountry #JetUp",
+    "model": "claude-sonnet-5-5"
+  }
+}

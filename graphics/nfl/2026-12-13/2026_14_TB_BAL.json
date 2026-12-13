@@ -1,0 +1,168 @@
+{
+ "text": "Buccaneers 33, Ravens 32\n\nTampa Bay had a 3% win chance with 2:04 left and won with 7 seconds to go. The second-biggest swing came from a forced fumble in the third quarter.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #GoBucs #RavensFlock",
+ "alt": "The Fine Print NFL recap: Buccaneers 33, Ravens 32, Week 14. Win-probability chart, key plays, rarity meter, position-by-position matchups, unit-by-unit stats, and the verdict. Tampa Bay was down to a 3% win chance with 2:04 left, trailing Baltimore 32-27. Muhammad intercepted Brissett, and Baker Mayfield hit Cade Otton for the winning touchdown with 7 seconds left.",
+ "facts": {
+  "win": "TB",
+  "lose": "BAL",
+  "score": {
+   "BAL": 32,
+   "TB": 33
+  },
+  "pre_w": 0.40520446449195324,
+  "upset_rank": 44,
+  "min_w": 0.034361774890482644,
+  "colors": {
+   "BAL": "#231672",
+   "TB": "#d50808"
+  },
+  "hero_auto": [
+   [
+    "79%",
+    "SWING ON ONE SNAP",
+    "Mayfield to Otton, 10-yd TD",
+    "TB"
+   ],
+   [
+    "3%",
+    "BUCCANEERS’ LOW POINT",
+    "Win chance before the comeback",
+    "TB"
+   ],
+   [
+    "+11",
+    "QB EDGE",
+    "Biggest gap at any position",
+    "TB"
+   ],
+   [
+    "44th",
+    "BIGGEST UPSET OF 2026",
+    "TB had a 41% pregame chance",
+    "TB"
+   ]
+  ],
+  "turning": [
+   [
+    "Q3 5:38",
+    "Irving -1-yd run",
+    0.476,
+    -0.12930342050499077
+   ],
+   [
+    "Q3 1:59",
+    "BAL fumble lost",
+    0.268,
+    0.42883164854689215
+   ],
+   [
+    "Q4 14:19",
+    "Brissett to Flowers, 47-yd TD",
+    0.698,
+    -0.3422605680828818
+   ],
+   [
+    "Q4 2:04",
+    "Muhammad INT of Brissett",
+    0.034,
+    0.15162317459666508
+   ],
+   [
+    "Q4 :07",
+    "Mayfield to Otton, 10-yd TD",
+    0.206,
+    0.7941630415212659
+   ]
+  ],
+  "tp_title": "THE COMEBACK",
+  "tp_cap": "<b>The biggest swing:</b> Mayfield's 10-yard touchdown to Cade Otton with 7 seconds left took Tampa Bay's win chance from 21% to 100% (+79 points). Two minutes earlier, Muhammad's interception of Brissett at the TB 44 had lifted it from 3% to 19%.",
+  "phases": {
+   "OFFENSE": "TB",
+   "DEFENSE": "TB",
+   "SPECIAL TEAMS": "BAL"
+  },
+  "offe": {
+   "TB": 0.10903553106941374,
+   "BAL": -0.03670412746974553
+  },
+  "defe": {
+   "TB": -0.03670412746974553,
+   "BAL": 0.10903553106941374
+  },
+  "DW": 0.05114999999999992,
+  "potg": [
+   "Cade Otton",
+   "TB",
+   0.9316618620115341,
+   8.767663908336903,
+   "most impact on the winning side"
+  ],
+  "best_in_loss": [
+   "Justice Hill",
+   "BAL",
+   0.1672109344894489,
+   6.678389104917281
+  ],
+  "ann": [
+   [
+    2931,
+    3,
+    "01:59",
+    -0.429,
+    "(1:59) (Shotgun) 11-J.Brissett pass short right to 89-M.Andrews to TB 34 for 7 yards (5-I.Melifonwu)"
+   ],
+   [
+    4456,
+    4,
+    "00:07",
+    -0.794,
+    "(:07) (Shotgun) 6-B.Mayfield pass short left to 88-C.Otton for 10 yards, TOUCHDOWN. The Replay Offic"
+   ]
+  ],
+  "records": {
+   "BAL": "4-9",
+   "TB": "5-8"
+  },
+  "streaks": {
+   "BAL": [
+    "L",
+    7
+   ],
+   "TB": [
+    "W",
+    1
+   ]
+  },
+  "qc": {
+   "pass": true,
+   "fails": [],
+   "warns": []
+  },
+  "swing_ids": [
+   2608,
+   2931,
+   3156,
+   4115,
+   4456
+  ],
+  "dtw": {
+   "winner": 0.05114999999999992,
+   "xpts": {
+    "BAL": 34.95151227886967,
+    "TB": 21.454010265249483
+   },
+   "margin_sd": 9.173530220694758,
+   "n_poss": 22
+  },
+  "deck": "Tampa Bay was down to a 3% win chance with 2:04 left, trailing Baltimore 32-27. Muhammad intercepted Brissett, and Baker Mayfield hit Cade Otton for the winning touchdown with 7 seconds left.",
+  "verdict": "Tampa Bay's four takeaways beat Baltimore's six sacks."
+ },
+ "headline": "Buccaneers 33, Ravens 32",
+ "qc": {
+  "pass": true,
+  "fails": [],
+  "warns": []
+ },
+ "game_id": "2026_14_TB_BAL",
+ "status": "auto",
+ "png": "NFL Recap TB at BAL.png"
+}

@@ -1,0 +1,152 @@
+{
+ "text": "Broncos 24, Jets 22\n\nThe Broncos fell to a 23% win chance and still won on a field goal with 3 seconds left. Troy Franklin's 37-yard catch with 24 seconds left took them from 48% to 84%.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #BroncosCountry #JetUp",
+ "alt": "The Fine Print NFL recap: Broncos 24, Jets 22, Week 14. Win-probability chart, key plays, rarity meter, position-by-position matchups, unit-by-unit stats, and the verdict. The Jets kicked five field goals and scored a touchdown with 42 seconds left. Bo Nix then hit Troy Franklin for 37 yards, and Wil Lutz won it from 39 with 3 seconds left for the 10-3 Broncos.",
+ "facts": {
+  "win": "DEN",
+  "lose": "NYJ",
+  "score": {
+   "NYJ": 22,
+   "DEN": 24
+  },
+  "pre_w": 0.595996717186761,
+  "upset_rank": 84,
+  "min_w": 0.23200779159757745,
+  "colors": {
+   "NYJ": "#203731",
+   "DEN": "#c23404"
+  },
+  "hero_auto": [
+   [
+    "36%",
+    "SWING ON ONE SNAP",
+    "Nix to Franklin, 37 yds",
+    "DEN"
+   ],
+   [
+    "+11",
+    "WR2 EDGE",
+    "Biggest gap at any position",
+    "DEN"
+   ],
+   [
+    "23%",
+    "BRONCOS’ LOW POINT",
+    "Win chance before the comeback",
+    "DEN"
+   ],
+   [
+    "59%",
+    "DESERVE-TO-WIN",
+    "Broncos play this game out 59 times in 100",
+    "DEN"
+   ]
+  ],
+  "turning": [
+   [
+    "Q3 9:54",
+    "Thomas INT of Nix",
+    0.652,
+    -0.20972780540880354
+   ],
+   [
+    "Q3 1:13",
+    "Nix to Bryant, 33 yds",
+    0.332,
+    0.14402378245562597
+   ],
+   [
+    "Q4 12:24",
+    "Nix to Harvey, 13 yds",
+    0.418,
+    0.1479497487040382
+   ],
+   [
+    "Q4 2:07",
+    "Nix to Bryant, 12 yds",
+    0.661,
+    0.1448110451205803
+   ],
+   [
+    "Q4 :24",
+    "Nix to Franklin, 37 yds",
+    0.476,
+    0.36199039230343766
+   ]
+  ],
+  "tp_title": "THE TURN",
+  "tp_cap": "<b>The biggest swing:</b> after the Jets scored with 42 seconds left, Nix found Troy Franklin deep right for 37 yards to the Jets 20. The Broncos' win chance went from 48% to 84%, and Lutz kicked the 39-yard winner with 3 seconds left.",
+  "phases": {
+   "OFFENSE": "DEN",
+   "DEFENSE": "DEN",
+   "SPECIAL TEAMS": "DEN"
+  },
+  "offe": {
+   "DEN": -0.05027192360617169,
+   "NYJ": -0.09306306271674461
+  },
+  "defe": {
+   "DEN": -0.09306306271674461,
+   "NYJ": -0.05027192360617169
+  },
+  "DW": 0.5864750000000001,
+  "potg": [
+   "Pat Bryant",
+   "DEN",
+   0.35286279584473673,
+   6.383990934142333,
+   "most impact on the winning side"
+  ],
+  "best_in_loss": [
+   "Azareye'h Thomas",
+   "NYJ",
+   0.2693533194927557,
+   6.025957569532093
+  ],
+  "records": {
+   "NYJ": "4-9",
+   "DEN": "10-3"
+  },
+  "streaks": {
+   "NYJ": [
+    "W",
+    2
+   ],
+   "DEN": [
+    "W",
+    1
+   ]
+  },
+  "qc": {
+   "pass": true,
+   "fails": [],
+   "warns": []
+  },
+  "swing_ids": [
+   2550,
+   3186,
+   3476,
+   4093,
+   4510
+  ],
+  "dtw": {
+   "winner": 0.5864750000000001,
+   "xpts": {
+    "NYJ": 21.464922533146236,
+    "DEN": 21.950983550441908
+   },
+   "margin_sd": 6.558824176443519,
+   "n_poss": 26
+  },
+  "deck": "The Jets kicked five field goals and scored a touchdown with 42 seconds left. Bo Nix then hit Troy Franklin for 37 yards, and Wil Lutz won it from 39 with 3 seconds left for the 10-3 Broncos.",
+  "verdict": "The Broncos won all three units, none by much."
+ },
+ "headline": "Broncos 24, Jets 22",
+ "qc": {
+  "pass": true,
+  "fails": [],
+  "warns": []
+ },
+ "game_id": "2026_14_DEN_NYJ",
+ "status": "auto",
+ "png": "NFL Recap DEN at NYJ.png"
+}

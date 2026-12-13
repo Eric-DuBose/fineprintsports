@@ -1,0 +1,161 @@
+{
+ "text": "Bears 29, Dolphins 23\n\nMiami threw 44 passes and was stopped on fourth down three times. Chicago's win chance never fell below 89%. One first-quarter throw got it that low.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #DaBears #FinsUp",
+ "alt": "The Fine Print NFL recap: Bears 29, Dolphins 23, Week 14. Win-probability chart, key plays, rarity meter, position-by-position matchups, unit-by-unit stats, and the verdict. Chicago stopped Miami on fourth down three times and never saw its win chance fall below 89%. Caleb Williams completed 13 of 25 passes for 222 yards, with touchdowns of 30 and 58 yards.",
+ "facts": {
+  "win": "CHI",
+  "lose": "MIA",
+  "score": {
+   "MIA": 23,
+   "CHI": 29
+  },
+  "pre_w": 0.916263074610399,
+  "upset_rank": 194,
+  "min_w": 0.885525339434507,
+  "colors": {
+   "MIA": "#007982",
+   "CHI": "#c83701"
+  },
+  "hero_auto": [
+   [
+    "+5",
+    "RBs EDGE",
+    "Biggest gap at any position",
+    "CHI"
+   ],
+   [
+    "8",
+    "STRAIGHT BEARS WINS",
+    "and counting",
+    "CHI"
+   ],
+   [
+    "74%",
+    "DESERVE-TO-WIN",
+    "Bears play this game out 74 times in 100",
+    "CHI"
+   ],
+   [
+    "2/3",
+    "PHASES WON",
+    "by the Bears",
+    "CHI"
+   ]
+  ],
+  "turning": [
+   [
+    "Q1 9:06",
+    "McCord to Tolbert, 38 yds",
+    0.927,
+    -0.04098717423479051
+   ],
+   [
+    "Q1 6:42",
+    "Williams to Roush, 28 yds",
+    0.916,
+    0.024460143388073896
+   ],
+   [
+    "Q3 8:42",
+    "Rodriguez INT of Williams",
+    0.965,
+    -0.030797164895066828
+   ],
+   [
+    "Q4 14:15",
+    "Stopped on 4th & 2: McCord",
+    0.945,
+    0.024480807278560966
+   ],
+   [
+    "Q4 1:16",
+    "Carlson 26-yd FG",
+    0.966,
+    0.026201523200043528
+   ]
+  ],
+  "tp_title": "THE ROUT",
+  "tp_cap": "<b>The biggest swing:</b> in the first quarter, McCord's 38-yard throw to Tolbert put Miami at the Chicago 11. Chicago's win chance dropped from 93% to 89%, its low point of the game. Miami settled for a 26-yard field goal.",
+  "phases": {
+   "OFFENSE": "CHI",
+   "DEFENSE": "CHI",
+   "SPECIAL TEAMS": "MIA"
+  },
+  "offe": {
+   "CHI": 0.03270674795114164,
+   "MIA": -0.07707422949059362
+  },
+  "defe": {
+   "CHI": -0.07707422949059362,
+   "MIA": 0.03270674795114164
+  },
+  "DW": 0.7351,
+  "potg": [
+   "Sam Roush",
+   "CHI",
+   0.024460143388073896,
+   3.026081136886545,
+   "most impact on the winning side"
+  ],
+  "best_in_loss": [
+   "Jacob Rodriguez",
+   "MIA",
+   0.03221668777361407,
+   5.137964830753352
+  ],
+  "ann": [
+   [
+    456,
+    1,
+    "09:06",
+    0.041,
+    "(9:06) (Shotgun) 14-K.McCord pass deep right to 1-J.Tolbert to CHI 11 for 38 yards (31-D.Thieneman)."
+   ]
+  ],
+  "records": {
+   "MIA": "1-12",
+   "CHI": "11-2"
+  },
+  "streaks": {
+   "MIA": [
+    "L",
+    6
+   ],
+   "CHI": [
+    "W",
+    7
+   ]
+  },
+  "qc": {
+   "pass": true,
+   "fails": [],
+   "warns": []
+  },
+  "swing_ids": [
+   456,
+   631,
+   2753,
+   3300,
+   4321
+  ],
+  "dtw": {
+   "winner": 0.7351,
+   "xpts": {
+    "MIA": 18.29980879232848,
+    "CHI": 24.79049220399481
+   },
+   "margin_sd": 8.206705130410134,
+   "n_poss": 22
+  },
+  "deck": "Chicago stopped Miami on fourth down three times and never saw its win chance fall below 89%. Caleb Williams completed 13 of 25 passes for 222 yards, with touchdowns of 30 and 58 yards.",
+  "verdict": "Chicago won on defense; Miami won the returns."
+ },
+ "headline": "Bears 29, Dolphins 23",
+ "qc": {
+  "pass": true,
+  "fails": [],
+  "warns": []
+ },
+ "game_id": "2026_14_CHI_MIA",
+ "status": "auto",
+ "png": "NFL Recap CHI at MIA.png"
+}

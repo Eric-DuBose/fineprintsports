@@ -1,0 +1,20 @@
+{
+ "kicker": "TAMPA BAY CAME BACK FROM A 3% CHANCE",
+ "deck": "Tampa Bay was down to a 3% win chance with 2:04 left, trailing Baltimore 32-27. Muhammad intercepted Brissett, and Baker Mayfield hit Cade Otton for the winning touchdown with 7 seconds left.",
+ "post": "Tampa Bay had a 3% win chance with 2:04 left and won with 7 seconds to go. The second-biggest swing came from a forced fumble in the third quarter.",
+ "verdict": "Tampa Bay's four takeaways beat Baltimore's six sacks.",
+ "turning_caption": "<b>The biggest swing:</b> Mayfield's 10-yard touchdown to Cade Otton with 7 seconds left took Tampa Bay's win chance from 21% to 100% (+79 points). Two minutes earlier, Muhammad's interception of Brissett at the TB 44 had lifted it from 3% to 19%.",
+ "phase": {
+  "OFFENSE": "Tampa Bay averaged +0.11 EPA per play to Baltimore's -0.04, and Mayfield threw 4 TDs on 47 attempts.",
+  "DEFENSE": "Baltimore had 6 sacks. Tampa Bay had 4 takeaways, including Muhammad's interception with 2:04 left.",
+  "SPECIAL TEAMS": "Baltimore turned a punt-return fumble into a field goal and had 129 return yards to Tampa Bay's 69."
+ },
+ "written_by": "claude-opus-5-5",
+ "swing_ids": [
+  2608,
+  2931,
+  3156,
+  4115,
+  4456
+ ]
+}

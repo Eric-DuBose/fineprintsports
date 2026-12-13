@@ -1,0 +1,20 @@
+{
+ "kicker": "CHICAGO STOPPED MIAMI ON FOURTH DOWN 3 TIMES",
+ "deck": "Chicago stopped Miami on fourth down three times and never saw its win chance fall below 89%. Caleb Williams completed 13 of 25 passes for 222 yards, with touchdowns of 30 and 58 yards.",
+ "post": "Miami threw 44 passes and was stopped on fourth down three times. Chicago's win chance never fell below 89%. One first-quarter throw got it that low.",
+ "verdict": "Chicago won on defense; Miami won the returns.",
+ "turning_caption": "<b>The biggest swing:</b> in the first quarter, McCord's 38-yard throw to Tolbert put Miami at the Chicago 11. Chicago's win chance dropped from 93% to 89%, its low point of the game. Miami settled for a 26-yard field goal.",
+ "phase": {
+  "OFFENSE": "Chicago averaged +0.03 EPA per play to Miami's −0.08, and Monangai ran 21 times for 82 yards.",
+  "DEFENSE": "Chicago had 2 sacks and 3 fourth-down stops. Miami's Jacob Rodriguez had the game's only takeaway.",
+  "SPECIAL TEAMS": "Both kickers went 3 for 3, and Miami had 139 return yards to Chicago's 11."
+ },
+ "written_by": "claude-opus-5-5",
+ "swing_ids": [
+  456,
+  631,
+  2753,
+  3300,
+  4321
+ ]
+}

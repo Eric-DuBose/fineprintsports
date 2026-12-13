@@ -1,0 +1,161 @@
+{
+ "text": "Panthers 52, Saints 35\n\nNew Orleans scored five touchdowns, and Carolina's win chance never fell below 72%. Chuba Hubbard's 174 rushing yards show where the gap was.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #KeepPounding #Saints",
+ "alt": "The Fine Print NFL recap: Panthers 52, Saints 35, Week 14. Win-probability chart, key plays, rarity meter, position-by-position matchups, unit-by-unit stats, and the verdict. Chuba Hubbard ran 31 times for 174 yards and three touchdowns, and Bryce Young threw four more. New Orleans is 0–2 against Carolina this season and 3–8 against everyone else.",
+ "facts": {
+  "win": "CAR",
+  "lose": "NO",
+  "score": {
+   "CAR": 52,
+   "NO": 35
+  },
+  "pre_w": 0.7402743758370874,
+  "upset_rank": 143,
+  "min_w": 0.7239133071904942,
+  "colors": {
+   "CAR": "#0070ab",
+   "NO": "#776742"
+  },
+  "hero_auto": [
+   [
+    "+19",
+    "RBs EDGE",
+    "Biggest gap at any position",
+    "CAR"
+   ],
+   [
+    "0–2",
+    "SAINTS VS. PANTHERS",
+    "3–8 against everyone else",
+    "NO"
+   ],
+   [
+    "327",
+    "RATTLER PASSING YARDS",
+    "24 of 35, 327 yds, 2 TD, 2 INT · 4 carries, 18 yds, 2 TD",
+    "NO"
+   ],
+   [
+    "174",
+    "HUBBARD RUSHING YARDS",
+    "31 carries, 174 yds, 3 TD · 2 rec, 21 yds",
+    "CAR"
+   ]
+  ],
+  "turning": [
+   [
+    "Q1 13:38",
+    "Rattler incomplete",
+    0.75,
+    0.03849798800851523
+   ],
+   [
+    "Q1 10:13",
+    "Smith-Wade INT of Rattler",
+    0.872,
+    0.0309953304618642
+   ],
+   [
+    "Q1 4:27",
+    "Rattler 5-yd TD run",
+    0.906,
+    -0.029757261902559562
+   ],
+   [
+    "Q2 11:57",
+    "Rattler to Olave, 33 yds",
+    0.929,
+    -0.030080023657280686
+   ],
+   [
+    "Q2 7:49",
+    "Young to Tremble, 58-yd TD",
+    0.883,
+    0.04383236126392287
+   ]
+  ],
+  "tp_title": "THE KNOCKOUT",
+  "tp_cap": "<b>The biggest swing:</b> Bryce Young's 58-yard touchdown to Tommy Tremble in the second quarter took Carolina's win chance from 88% to 93%. No play all game moved it more than 5 points, and it never dropped below 72%.",
+  "phases": {
+   "OFFENSE": "CAR",
+   "DEFENSE": "CAR",
+   "SPECIAL TEAMS": "NO"
+  },
+  "offe": {
+   "CAR": 0.41398055331910893,
+   "NO": 0.07412422551232112
+  },
+  "defe": {
+   "CAR": 0.07412422551232112,
+   "NO": 0.41398055331910893
+  },
+  "DW": 0.8705,
+  "potg": [
+   "Chuba Hubbard",
+   "CAR",
+   0.17162659492389332,
+   14.447730095653057,
+   "most impact on the winning side"
+  ],
+  "best_in_loss": [
+   "Spencer Rattler",
+   "NO",
+   0.027927647746604167,
+   7.3961732943815175
+  ],
+  "ann": [
+   [
+    1706,
+    2,
+    "07:49",
+    0.044,
+    "(7:49) (Shotgun) 9-B.Young pass short right to 82-T.Tremble for 58 yards, TOUCHDOWN [55-K.Elliss]."
+   ]
+  ],
+  "records": {
+   "CAR": "7-6",
+   "NO": "3-10"
+  },
+  "streaks": {
+   "CAR": [
+    "L",
+    1
+   ],
+   "NO": [
+    "L",
+    4
+   ]
+  },
+  "qc": {
+   "pass": true,
+   "fails": [],
+   "warns": []
+  },
+  "swing_ids": [
+   132,
+   426,
+   795,
+   1343,
+   1706
+  ],
+  "dtw": {
+   "winner": 0.8705,
+   "xpts": {
+    "CAR": 42.1153193462694,
+    "NO": 30.45239707942841
+   },
+   "margin_sd": 9.62426104682848,
+   "n_poss": 25
+  },
+  "deck": "Chuba Hubbard ran 31 times for 174 yards and three touchdowns, and Bryce Young threw four more. New Orleans is 0–2 against Carolina this season and 3–8 against everyone else.",
+  "verdict": "Carolina's offense won this game."
+ },
+ "headline": "Panthers 52, Saints 35",
+ "qc": {
+  "pass": true,
+  "fails": [],
+  "warns": []
+ },
+ "game_id": "2026_14_NO_CAR",
+ "status": "auto",
+ "png": "NFL Recap NO at CAR.png"
+}

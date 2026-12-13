@@ -1,0 +1,20 @@
+{
+ "kicker": "THE JETS KICKED FIVE FIELD GOALS AND LOST",
+ "deck": "The Jets kicked five field goals and scored a touchdown with 42 seconds left. Bo Nix then hit Troy Franklin for 37 yards, and Wil Lutz won it from 39 with 3 seconds left for the 10-3 Broncos.",
+ "post": "The Broncos fell to a 23% win chance and still won on a field goal with 3 seconds left. Troy Franklin's 37-yard catch with 24 seconds left took them from 48% to 84%.",
+ "verdict": "The Broncos won all three units, none by much.",
+ "turning_caption": "<b>The biggest swing:</b> after the Jets scored with 42 seconds left, Nix found Troy Franklin deep right for 37 yards to the Jets 20. The Broncos' win chance went from 48% to 84%, and Lutz kicked the 39-yard winner with 3 seconds left.",
+ "phase": {
+  "OFFENSE": "The Broncos averaged −0.05 expected points added per play to the Jets' −0.09. Pat Bryant led all players at +6.4.",
+  "DEFENSE": "Smith went 20 of 39 for 171 yards, and the Jets scored one TD. The Jets had 3 sacks and the game's only pick.",
+  "SPECIAL TEAMS": "Lutz went 3 for 3, including the winner. Sanders made 5 of 6 but missed from 48 at the end of the half."
+ },
+ "written_by": "claude-opus-5-5",
+ "swing_ids": [
+  2550,
+  3186,
+  3476,
+  4093,
+  4510
+ ]
+}

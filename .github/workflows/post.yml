@@ -123,5 +123,10 @@ jobs:
             git config user.email "actions@users.noreply.github.com"
             git add graphics/posted
             git commit -m "Posted ${{ steps.plan.outputs.kind }} ${{ steps.plan.outputs.date }}"
-            git pull --rebase origin main && git push origin HEAD:main
+            ok=0
+            for n in 1 2 3 4 5 6; do   # main moves fast (many workflows push); retry so a record is never lost
+              if git pull --rebase origin main && git push origin HEAD:main; then ok=1; break; fi
+              sleep $((n * 4))
+            done
+            [ "$ok" = 1 ]
           fi

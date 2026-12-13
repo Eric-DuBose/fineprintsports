@@ -1,0 +1,89 @@
+{
+ "text": "Celtics 115, Nets 105\n\nBoston's chance was 33% with 5:45 left in the second quarter. Jayson Tatum finished with 36 points and 11 assists.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #DifferentHere #NetsWorld",
+ "alt": "The Fine Print NBA recap: Celtics 115, Nets 105. Win-chance chart with the biggest swings, how rare the game was this season, every shot in order by quarter, deserved-to-win from shot quality, and each team's rotation. Boston trailed by 11 in the second quarter, when its chance was 33%. Jayson Tatum finished with 36 points and 11 assists, and the Celtics scored 44 in the third.",
+ "gotn": false,
+ "facts": {
+  "game": "401910098",
+  "date": "2026-12-13",
+  "score": {
+   "BKN": 105,
+   "BOS": 115
+  },
+  "pregame_home": 0.28,
+  "pregame_margin_home": -7,
+  "pregame_injuries": {
+   "BKN": [],
+   "BOS": []
+  },
+  "low": [
+   0.3308708654598874,
+   "Q2 5:45",
+   11
+  ],
+  "four_factors": {
+   "efg": 6.8623160621632815,
+   "tovr": 4.970245187162906,
+   "orbr": -2.9371429349680382,
+   "ftr": -0.5708693361474622
+  },
+  "fine_print_margin": {
+   "team": "BOS",
+   "points": 0.6
+  },
+  "luck3": {
+   "BKN": 5.129508734818923,
+   "BOS": 14.129508734818923
+  },
+  "luckft": {
+   "BKN": 1.1027112124485896,
+   "BOS": 1.2922686637675156
+  },
+  "win": "BOS",
+  "lose": "BKN",
+  "nick": {
+   "BKN": "Nets",
+   "BOS": "Celtics"
+  },
+  "gotn": false,
+  "records": {
+   "BKN": "8-16",
+   "BOS": "17-8"
+  },
+  "line_scores": {
+   "BKN": "29|26|22|28",
+   "BOS": "23|24|44|24"
+  },
+  "biggest_runs": [
+   "10-0 BKN Q2 7:22 to Q2 5:58",
+   "9-0 BKN Q1 3:32 to Q1 2:23",
+   "8-0 BOS Q3 5:27 to Q3 3:53"
+  ],
+  "cold_spells": {
+   "BKN": [
+    10,
+    "Q3 2:32",
+    "Q4 9:58"
+   ],
+   "BOS": [
+    4,
+    "Q1 4:05",
+    "Q1 3:15"
+   ]
+  },
+  "expected_points": {
+   "BKN": 104.1,
+   "BOS": 104.7
+  },
+  "rarity_top_pct": {
+   "p_low": 48.1,
+   "p_late": 38.7,
+   "p_big": 40.4,
+   "p_swing": 38.2
+  },
+  "deck": "Boston trailed by 11 in the second quarter, when its chance was 33%. Jayson Tatum finished with 36 points and 11 assists, and the Celtics scored 44 in the third.",
+  "kicker": "Celtics' 44-point third quarter decided it"
+ },
+ "headline": "Celtics 115, Nets 105",
+ "png": "NBA Recap BOS at BKN.png",
+ "status": "held: fits on the page"
+}

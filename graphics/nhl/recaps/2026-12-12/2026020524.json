@@ -1,0 +1,123 @@
+{
+ "text": "Capitals 2, Avalanche 0\n\nColorado had 52% of the offensive zone time and was shut out. Logan Thompson stopped all 25 shots. Open it for the even-strength chance gap.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #ALLCAPS #GoAvsGo",
+ "text_bsky": "Capitals 2, Avalanche 0\n\nColorado had 52% of the offensive zone time and was shut out. Logan Thompson stopped all 25 shots. Open it for the even-strength chance gap.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #ALLCAPS #GoAvsGo",
+ "alt": "Recap graphic for Washington's 2-0 win at Colorado. Washington had 30 shots on goal to Colorado's 25 and 3.67 expected goals to 1.79. At 5-on-5 the expected goals split was 2.21 to 1.02. Colorado had 52% of offensive zone time to Washington's 48%. Deserve to Win meter: Washington 73.7%, Colorado 26.3%. Logan Thompson saved 25 of 25, 1.8 goals above expected.",
+ "game_id": "2026020524",
+ "png": "2026020524.png",
+ "facts": {
+  "game_id": 2026020524,
+  "final": "Capitals 2, Avalanche 0",
+  "winner": "Washington",
+  "loser": "Colorado",
+  "home": "Colorado",
+  "away": "Washington",
+  "game_of_the_night": false,
+  "records_after": {
+   "Washington": "17-13-0, 34 pts",
+   "Colorado": "20-9-3, 43 pts"
+  },
+  "goals": [
+   {
+    "time": "2nd 3:57",
+    "team": "WSH",
+    "scorer": "Ilya Protas",
+    "tag": ""
+   },
+   {
+    "time": "3rd 11:35",
+    "team": "WSH",
+    "scorer": "Tom Wilson",
+    "tag": "(PP)"
+   }
+  ],
+  "shots_on_goal": {
+   "Washington": 30,
+   "Colorado": 25
+  },
+  "unblocked_shots": {
+   "Washington": 42,
+   "Colorado": 37
+  },
+  "xg_all": {
+   "Washington": 3.67,
+   "Colorado": 1.79
+  },
+  "xg_5v5": {
+   "Washington": 2.21,
+   "Colorado": 1.02
+  },
+  "deserve_to_win_pct": {
+   "Washington": 73.7,
+   "Colorado": 26.3
+  },
+  "pregame_win_chance_pct": {
+   "Washington": 46,
+   "Colorado": 54
+  },
+  "loser_peak_win_chance": {
+   "pct": 34,
+   "when": "12:36 left in the second"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   34,
+   4
+  ],
+  "offensive_zone_time_pct": {
+   "Washington": 48,
+   "Colorado": 52
+  },
+  "faceoffs_won": {
+   "Washington": 27,
+   "Colorado": 32
+  },
+  "faceoff_impact_win_chance_points_to_away": 0.4,
+  "power_plays_goals": {
+   "Washington": "5 (1)",
+   "Colorado": "1 (0)"
+  },
+  "goalies": {
+   "COL": [
+    {
+     "name": "I. Nabokov",
+     "saves": 28,
+     "shots": 30,
+     "gsax": 1.18,
+     "pctile_vs_nhl_starts": 77
+    }
+   ],
+   "WSH": [
+    {
+     "name": "L. Thompson",
+     "saves": 25,
+     "shots": 25,
+     "gsax": 1.79,
+     "pctile_vs_nhl_starts": 89
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Logan Thompson",
+    "team": "WSH",
+    "game_score": 2.5,
+    "line": "25 saves on 25 shots, +1.8 goals saved above expected"
+   },
+   {
+    "name": "Ilya Nabokov",
+    "team": "COL",
+    "game_score": 1.3,
+    "line": "28 saves on 30 shots, +1.2 goals saved above expected"
+   },
+   {
+    "name": "Ilya Protas",
+    "team": "WSH",
+    "game_score": 1.26,
+    "line": "1 goal, 0.29 individual xG, 3 shots"
+   }
+  ]
+ },
+ "headline": "Capitals 2, Avalanche 0",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude"
+}

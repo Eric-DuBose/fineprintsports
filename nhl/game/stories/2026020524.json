@@ -1,0 +1,25 @@
+{
+ "fine_print": "The 2-0 score hides how one-sided 5-on-5 play was. Expected goals (xG), which weights each shot by quality, went 2.21 to 1.02 for Washington at even strength.",
+ "vt": "Replaying every shot at league-average goaltending, Washington wins 73.7% of the time. Logan Thompson's 25 saves on 25 shots left Colorado's 1.79 expected goals without a goal.",
+ "post": "Colorado had 52% of the offensive zone time and was shut out. Logan Thompson stopped all 25 shots. Open it for the even-strength chance gap.",
+ "alt": "Recap graphic for Washington's 2-0 win at Colorado. Washington had 30 shots on goal to Colorado's 25 and 3.67 expected goals to 1.79. At 5-on-5 the expected goals split was 2.21 to 1.02. Colorado had 52% of offensive zone time to Washington's 48%. Deserve to Win meter: Washington 73.7%, Colorado 26.3%. Logan Thompson saved 25 of 25, 1.8 goals above expected.",
+ "calls": [
+  [
+   "2.21",
+   "Washington 5-on-5 expected goals, Colorado 1.02"
+  ],
+  [
+   "30-25",
+   "Shots on goal for Washington, Colorado had 25"
+  ],
+  [
+   "+1.8",
+   "Goals saved above expected for Logan Thompson, 25 of 25"
+  ],
+  [
+   "52%",
+   "Colorado's share of offensive zone time, Washington 48%"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

@@ -1,0 +1,16 @@
+{
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4lhcrr3zp2d",
+  "updated_at": "2026-12-13T22:19:27.784873+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "\"New Orleans scored five touchdowns\" can't be checked: the graphic shows 35 points but no TD count, and the line-score arithmetic only implies five if every score was a TD. Cut it.",
+      "\"never fell below 72%\" is checkable (min win chance 72.4%), but it is a weak, generic hook that restates the knockout panel.",
+      "\"show where the gap was\" is vague and a filler closer. The graphic's real hook is that New Orleans scored 35 and never led, and that the Saints are 0-2 vs Carolina and 3-8 against everyone else.",
+      "Headline of the graphic already says New Orleans scored 35 and never led, so avoid repeating the score; use the Hubbard line and the 0-2 detail instead."
+    ],
+    "before": "Panthers 52, Saints 35\n\nNew Orleans scored five touchdowns, and Carolina's win chance never fell below 72%. Chuba Hubbard's 174 rushing yards show where the gap was.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #KeepPounding #Saints",
+    "after": "Panthers 52, Saints 35\n\nChuba Hubbard ran 31 times for 174 yards and three touchdowns. Carolina never trailed, and New Orleans is 0-2 against the Panthers this season and 3-8 against everyone else.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #KeepPounding #Saints",
+    "model": "claude-sonnet-5-5"
+  }
+}

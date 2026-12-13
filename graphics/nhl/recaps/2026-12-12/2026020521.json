@@ -1,0 +1,122 @@
+{
+ "text": "Panthers 5, Red Wings 4 (SO)\n\nDetroit put 39 shots on goal and lost in a shootout. Our model had the Red Wings at 70% in the first. Open the graphic for the rest.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #TimeToHunt #LGRW",
+ "text_bsky": "Panthers 5, Red Wings 4 (SO)\n\nDetroit put 39 shots on goal and lost in a shootout. Our model had the Red Wings at 70% in the first. Open the graphic for the rest.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #TimeToHunt #LGRW",
+ "alt": "Recap graphic for Florida Panthers and Detroit Red Wings. Florida won 5-4 in a shootout after a 4-4 tie. Shots on goal: Detroit 39, Florida 20. Expected goals: Detroit 4.75, Florida 3.09. Detroit's win chance peaked at 70% with 9:54 left in the first period. Deserve to Win meter: Detroit 74.5%, Florida 25.5%. Callouts show Tarasov's goals saved vs expected at -1.38.",
+ "game_id": "2026020521",
+ "png": "2026020521.png",
+ "facts": {
+  "game_id": 2026020521,
+  "final": "Panthers 5, Red Wings 4 (SO)",
+  "winner": "Florida",
+  "loser": "Detroit",
+  "home": "Detroit",
+  "away": "Florida",
+  "game_of_the_night": false,
+  "records_after": {
+   "Florida": "20-10-3, 43 pts",
+   "Detroit": "10-17-5, 25 pts"
+  },
+  "shots_on_goal": {
+   "Florida": 20,
+   "Detroit": 39
+  },
+  "unblocked_shots": {
+   "Florida": 42,
+   "Detroit": 56
+  },
+  "xg_all": {
+   "Florida": 3.09,
+   "Detroit": 4.75
+  },
+  "xg_5v5": {
+   "Florida": 2.5,
+   "Detroit": 2.38
+  },
+  "deserve_to_win_pct": {
+   "Florida": 25.5,
+   "Detroit": 74.5
+  },
+  "pregame_win_chance_pct": {
+   "Florida": 47,
+   "Detroit": 53
+  },
+  "loser_peak_win_chance": {
+   "pct": 70,
+   "when": "9:54 left in the first"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   68,
+   53,
+   32,
+   15,
+   3,
+   9,
+   22,
+   53
+  ],
+  "offensive_zone_time_pct": {
+   "Florida": 46,
+   "Detroit": 54
+  },
+  "faceoffs_won": {
+   "Florida": 27,
+   "Detroit": 30
+  },
+  "faceoff_impact_win_chance_points_to_away": -14.9,
+  "power_plays_goals": {
+   "Florida": "1 (0)",
+   "Detroit": "5 (0)"
+  },
+  "goalies": {
+   "DET": [
+    {
+     "name": "M. Postava",
+     "saves": 4,
+     "shots": 4,
+     "gsax": 0.47,
+     "pctile_vs_nhl_starts": null
+    },
+    {
+     "name": "D. Tarasov",
+     "saves": 12,
+     "shots": 16,
+     "gsax": -1.38,
+     "pctile_vs_nhl_starts": 17
+    }
+   ],
+   "FLA": [
+    {
+     "name": "J. Markstrom",
+     "saves": 35,
+     "shots": 39,
+     "gsax": 0.75,
+     "pctile_vs_nhl_starts": 67
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Alex DeBrincat",
+    "team": "DET",
+    "game_score": 2.19,
+    "line": "1 goal, 1 assist, 1.42 individual xG, 7 shots"
+   },
+   {
+    "name": "Gustav Forsling",
+    "team": "FLA",
+    "game_score": 2.15,
+    "line": "1 goal, 2 assists, 0.04 individual xG, 2 shots"
+   },
+   {
+    "name": "Anton Lundell",
+    "team": "FLA",
+    "game_score": 1.66,
+    "line": "1 goal, 1 assist, 0.12 individual xG, 3 shots"
+   }
+  ]
+ },
+ "headline": "Panthers 5, Red Wings 4 (SO)",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude"
+}

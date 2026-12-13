@@ -1,0 +1,25 @@
+{
+ "fine_print": "Vegas had 4.24 expected goals (xG) to Toronto's 3.46. At 5-on-5, Toronto led 1.74 to 1.22, and Stolarz stopped 31 of 34 shots.",
+ "vt": "Replaying every shot at league-average goaltending, Vegas wins 62.2% of the time. Toronto scored four goals on 3.46 expected, and Stolarz saved 1.24 more goals than expected.",
+ "post": "Vegas had 34 shots to Toronto's 23 and more chances overall. Toronto's goalie stopped 31 of 34 shots. Open the graphic to see why.",
+ "alt": "Recap graphic for Toronto's 4-3 overtime win over Vegas. Callouts: Toronto 1.74 expected goals at 5-on-5 to Vegas 1.22; Stolarz at +1.24 goals saved above expected, 79th percentile; faceoffs won 41-18 for Toronto; Toronto's win chance 47% after Vegas tied it 3-3 late in the third. Meter shows Vegas Deserve to Win at 62.2% and Toronto at 37.8%.",
+ "calls": [
+  [
+   "1.74",
+   "5-on-5 expected goals for Toronto, to Vegas 1.22"
+  ],
+  [
+   "+1.24",
+   "Stolarz goals saved above expected, 79th percentile"
+  ],
+  [
+   "41-18",
+   "Faceoffs won, Toronto over Vegas"
+  ],
+  [
+   "47%",
+   "Toronto's win chance after Vegas tied it 3-3 late in the 3rd"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

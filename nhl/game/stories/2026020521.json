@@ -1,0 +1,25 @@
+{
+ "fine_print": "Detroit led the expected goals count 4.75 to 3.09 and took 39 shots on goal to Florida's 20. Florida won 5-4 in a shootout after the game was tied 4-4.",
+ "vt": "Replaying every shot at league-average goaltending, Detroit wins 74.5% of the time. Markstrom's 35 saves on 39 shots were 0.75 goals above expected, which kept Florida in it.",
+ "post": "Detroit put 39 shots on goal and lost in a shootout. Our model had the Red Wings at 70% in the first. Open the graphic for the rest.",
+ "alt": "Recap graphic for Florida Panthers and Detroit Red Wings. Florida won 5-4 in a shootout after a 4-4 tie. Shots on goal: Detroit 39, Florida 20. Expected goals: Detroit 4.75, Florida 3.09. Detroit's win chance peaked at 70% with 9:54 left in the first period. Deserve to Win meter: Detroit 74.5%, Florida 25.5%. Callouts show Tarasov's goals saved vs expected at -1.38.",
+ "calls": [
+  [
+   "70%",
+   "Detroit's best win chance, with 9:54 left in the first"
+  ],
+  [
+   "39-20",
+   "Shots on goal, Detroit to Florida's 20"
+  ],
+  [
+   "4.75",
+   "Detroit expected goals, Florida at 3.09"
+  ],
+  [
+   "-1.38",
+   "Tarasov's goals saved vs expected: 12 saves on 16 shots"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

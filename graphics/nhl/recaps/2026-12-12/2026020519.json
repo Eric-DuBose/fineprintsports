@@ -1,0 +1,114 @@
+{
+ "text": "Maple Leafs 4, Golden Knights 3 (OT)\n\nVegas had 34 shots to Toronto's 23 and more chances overall. Toronto's goalie stopped 31 of 34 shots. Open the graphic to see why.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #VegasBorn #LeafsForever",
+ "text_bsky": "Maple Leafs 4, Golden Knights 3 (OT)\n\nVegas had 34 shots to Toronto's 23 and more chances overall. Toronto's goalie stopped 31 of 34 shots. Open the graphic to see why.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #VegasBorn #LeafsForever",
+ "alt": "Recap graphic for Toronto's 4-3 overtime win over Vegas. Callouts: Toronto 1.74 expected goals at 5-on-5 to Vegas 1.22; Stolarz at +1.24 goals saved above expected, 79th percentile; faceoffs won 41-18 for Toronto; Toronto's win chance 47% after Vegas tied it 3-3 late in the third. Meter shows Vegas Deserve to Win at 62.2% and Toronto at 37.8%.",
+ "game_id": "2026020519",
+ "png": "2026020519.png",
+ "facts": {
+  "game_id": 2026020519,
+  "final": "Golden Knights 3, Maple Leafs 4 (OT)",
+  "winner": "Toronto",
+  "loser": "Vegas",
+  "home": "Toronto",
+  "away": "Vegas",
+  "game_of_the_night": false,
+  "records_after": {
+   "Vegas": "19-8-7, 45 pts",
+   "Toronto": "12-16-5, 29 pts"
+  },
+  "shots_on_goal": {
+   "Vegas": 34,
+   "Toronto": 23
+  },
+  "unblocked_shots": {
+   "Vegas": 47,
+   "Toronto": 32
+  },
+  "xg_all": {
+   "Vegas": 4.24,
+   "Toronto": 3.46
+  },
+  "xg_5v5": {
+   "Vegas": 1.22,
+   "Toronto": 1.74
+  },
+  "deserve_to_win_pct": {
+   "Vegas": 62.2,
+   "Toronto": 37.8
+  },
+  "pregame_win_chance_pct": {
+   "Vegas": 59,
+   "Toronto": 41
+  },
+  "loser_peak_win_chance": {
+   "pct": 56,
+   "when": "2:30 left in the second"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   62,
+   80,
+   68,
+   44,
+   75,
+   47,
+   100
+  ],
+  "offensive_zone_time_pct": {
+   "Vegas": 53,
+   "Toronto": 47
+  },
+  "faceoffs_won": {
+   "Vegas": 18,
+   "Toronto": 41
+  },
+  "faceoff_impact_win_chance_points_to_away": -2.8,
+  "power_plays_goals": {
+   "Vegas": "3 (2)",
+   "Toronto": "4 (0)"
+  },
+  "goalies": {
+   "TOR": [
+    {
+     "name": "A. Stolarz",
+     "saves": 31,
+     "shots": 34,
+     "gsax": 1.24,
+     "pctile_vs_nhl_starts": 79
+    }
+   ],
+   "VGK": [
+    {
+     "name": "A. Hill",
+     "saves": 19,
+     "shots": 23,
+     "gsax": -0.54,
+     "pctile_vs_nhl_starts": 32
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "John Tavares",
+    "team": "TOR",
+    "game_score": 2.13,
+    "line": "1 goal, 1 assist, 0.39 individual xG, 3 shots"
+   },
+   {
+    "name": "Kirill Marchenko",
+    "team": "TOR",
+    "game_score": 1.55,
+    "line": "2 assists, 0.19 individual xG, 2 shots"
+   },
+   {
+    "name": "Mark Stone",
+    "team": "VGK",
+    "game_score": 1.35,
+    "line": "1 goal, 1 assist, 0.36 individual xG, 2 shots"
+   }
+  ]
+ },
+ "headline": "Maple Leafs 4, Golden Knights 3 (OT)",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude"
+}

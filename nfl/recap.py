@@ -916,7 +916,8 @@ hero = [h for _, h in sorted(hero, key=lambda x: -x[0])]
 hero = [tuple(h) for h in STORY.get("hero", [])] or hero[:4]
 hero_html = "".join(f'<div class="hc"><div class="hn" style="color:{COL[c]}">{n}</div><div><div class="hk">{k}</div><div class="hs">{s}</div></div></div>' for n, k, s, c in hero[:4])
 date_s = pd.to_datetime(gm.gameday).strftime("%A, %B %-d, %Y")
-headline = (f'<span class="w" style="color:{COL[WIN]}">{NICK[WIN]} {SC[WIN]}</span>, <span style="color:{COL[LOSE]}">{NICK[LOSE]} {SC[LOSE]}</span>')
+import sys as _s0; _s0.path.insert(0, str(ROOT.parent)); from brand import team_logo_em  # noqa: E402
+headline = (f'<span class="w" style="color:{COL[WIN]}">{team_logo_em("nfl", WIN)}{NICK[WIN]} {SC[WIN]}</span>, <span style="color:{COL[LOSE]}">{team_logo_em("nfl", LOSE)}{NICK[LOSE]} {SC[LOSE]}</span>')
 sp_ = float(gm.spread_line); fav_ = HOME if sp_ > 0 else AWAY; dog_ = OPP[fav_]
 res_fav = SC[fav_] - SC[dog_]
 cov_ = (fav_ if res_fav > abs(sp_) else dog_ if res_fav < abs(sp_) else None)
@@ -926,7 +927,7 @@ vline = (f"<b>Pregame line:</b> {NICK[fav_]} −{abs(sp_):g}" if sp_ else "<b>Pr
 kicker = STORY.get("kicker", f"{hero[0][0]} {hero[0][1]}".upper() if hero else f"{NICK[WIN].upper()} WIN")
 deck = STORY.get("deck", "")
 
-import sys as _s; _s.path.insert(0, str(ROOT.parent)); from brand import brand_html, masthead_html, team_logo
+import sys as _s; _s.path.insert(0, str(ROOT.parent)); from brand import brand_html, masthead_html, team_logo, team_logo_em
 BRAND = brand_html(36, sport="football", word=21)
 MAST = masthead_html('football')
 # ================================================================ HTML
@@ -1031,7 +1032,7 @@ svg text.rmt{{font:600 8px Inter;fill:{MUTED};letter-spacing:.06em}}
 .foot{{align-items:center;position:absolute;bottom:8px;left:48px;right:48px;display:flex;justify-content:space-between;gap:24px;font-size:9.2px;color:{MUTED};line-height:1.4;border-top:1px solid {INK}44;padding-top:6px}}
 </style></head><body>
 {MAST}<div class="dline">{date_s}</div><div class="hdr"><div><div class="kick">{kicker}</div><h1>{headline}</h1><div class="vline">{vline}</div><div class="cond">{cond_s}</div></div>
-<div class="meta"><div class="sgm{' yes' if nscore <= 1 else ''}">{sgm}</div>{lines_html}<div class="sub">{team_logo("nfl", HOME, 26)} {HOME} {rec(HOME)} · {team_logo("nfl", AWAY, 26)} {AWAY} {rec(AWAY)}</div></div></div>
+<div class="meta"><div class="sgm{' yes' if nscore <= 1 else ''}">{sgm}</div>{lines_html}<div class="sub">{HOME} {rec(HOME)} · {AWAY} {rec(AWAY)}</div></div></div>
 <div class="dbl"></div>
 <p class="deck">{deck}</p>
 <div class="hero">{hero_html}</div>

@@ -97,11 +97,23 @@ def masthead_html(sport="lens", ink=INK, paper=PAPER, size=50, word=30, right=No
 # ---- team logos (Eric OK'd Dec 12 2026; trademark risk accepted). FP_LOGOS=0 renders without them.
 import os as _os, pathlib as _pl
 _LOGO_ROOT = _pl.Path(__file__).resolve().parent / "assets/logos"
+def team_logo_em(sport, abbr, em=0.95, gap=0.2):
+    if sport == "nhl": em = em * 1.2   # NHL art sits small inside its canvas
+    """Logo sized in em so it matches the text beside it (headlines). "" when off or missing."""
+    if _os.environ.get("FP_LOGOS", "1") == "0": return ""
+    for ext in ("svg", "png"):
+        f = _LOGO_ROOT / sport / f"{abbr}.{ext}"
+        if f.exists():
+            return (f'<img src="{f.as_uri()}" alt="" style="height:{em}em;width:{em * (1.5 if sport == "nhl" else 1)}em;object-fit:contain;'
+                    f'vertical-align:-0.12em;margin-right:{gap}em">')
+    return ""
+
+
 def team_logo(sport, abbr, h=26, cls="lg"):
     """<img> for a team logo, or "" when logos are off or the file is missing. sport: nfl, nhl, nba."""
     if _os.environ.get("FP_LOGOS", "1") == "0": return ""
     for ext in ("svg", "png"):
         f = _LOGO_ROOT / sport / f"{abbr}.{ext}"
         if f.exists():
-            return f'<img class="{cls}" src="{f.as_uri()}" alt="" style="height:{h}px;width:{h}px;object-fit:contain;vertical-align:middle;flex:none">'
+            return f'<img class="{cls}" src="{f.as_uri()}" alt="" style="height:{h}px;width:{int(h * (1.5 if sport == "nhl" else 1))}px;object-fit:contain;vertical-align:middle;flex:none">'
     return ""

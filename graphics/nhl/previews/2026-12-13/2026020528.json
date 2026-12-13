@@ -1,0 +1,122 @@
+{
+ "game_id": 2026020528,
+ "date": "2026-12-13",
+ "game": "CBJ@NYR",
+ "start_utc": "2026-12-13 23:00:00+00:00",
+ "posts": [
+  {
+   "png": "out/preview/2026-12-13_CBJ_at_NYR/inventory/01_pick.png",
+   "text": "🧵 1/4\nColumbus at the NY Rangers, 6:00 PM ET at Madison Square Garden. The Rangers are 14-1-0 when they score first and 2-13-2 when they don't. Columbus won the only meeting so far, 1-0 in OT on Oct 17.\n#CBJ #NYR #NHL",
+   "text_bsky": "🧵 1/4\nColumbus at the NY Rangers, 6:00 PM ET at Madison Square Garden. The Rangers are 14-1-0 when they score first and 2-13-2 when they don't. Columbus won the only meeting so far, 1-0 in OT on Oct 17.\n#CBJ #NYR #NHL",
+   "alt": "Grid of the most likely final scores for Columbus at NY Rangers, with the projected final and each team's chance of winning."
+  },
+  {
+   "png": "out/preview/2026-12-13_CBJ_at_NYR/inventory/08_little.png",
+   "text": "🧵 2/4\nThe Rangers have lost 3 games after leading, fewest in the NHL. Columbus has lost 4, 4th fewest, and is 7-0-0 when it leads after two periods. It has led just 23% of game time, 30th.\n#CBJ #NYR #NHL",
+   "text_bsky": "🧵 2/4\nThe Rangers have lost 3 games after leading, fewest in the NHL. Columbus has lost 4, 4th fewest, and is 7-0-0 when it leads after two periods. It has led just 23% of game time, 30th.\n#CBJ #NYR #NHL",
+   "alt": "Eight season stats with league ranks. Rangers: 3 losses after leading, 1st; 14-1-0 scoring first, 1st; 2-13-2 allowing the first goal, 30th. Columbus: 4 losses after leading, 4th; 7-0-0 leading after two periods, 1st; 23% of game time leading, 30th."
+  },
+  {
+   "png": "out/preview/2026-12-13_CBJ_at_NYR/inventory/05_ladder.png",
+   "text": "🧵 3/4\nThe Rangers rank 7th in high-quality shot share at 5-on-5 but 25th in goal share. Columbus's goalies rank 7th in goals saved beyond what the shots usually produce.\n#CBJ #NYR #NHL",
+   "text_bsky": "🧵 3/4\nThe Rangers rank 7th in high-quality shot share at 5-on-5 but 25th in goal share. Columbus's goalies rank 7th in goals saved beyond what the shots usually produce.\n#CBJ #NYR #NHL",
+   "alt": "League ranks out of 32. Rangers: 26th in 5-on-5 shot share, 7th in high-quality shot share, 25th in goal share, 11th power play, 5th penalty kill, 13th in goals saved. Columbus: 21st, 24th, 22nd, 26th power play, 24th penalty kill, 7th in goals saved."
+  },
+  {
+   "png": "out/preview/2026-12-13_CBJ_at_NYR/inventory/06_special.png",
+   "text": "🧵 4/4\nThe Rangers' power play has scored on 32% of chances over the last 10, and their kill has stopped 70%. Columbus's power play ranks 26th in the league and its kill 24th.\n#CBJ #NYR #NHL",
+   "text_bsky": "🧵 4/4\nThe Rangers' power play has scored on 32% of chances over the last 10, and their kill has stopped 70%. Columbus's power play ranks 26th in the league and its kill 24th.\n#CBJ #NYR #NHL",
+   "alt": "Each power play against the penalty kill it meets. Rangers power play ranks 11th, 32% over the last 10. Rangers kill ranks 5th, 70% over the last 10. Columbus power play ranks 26th, 17% over the last 10. Columbus kill ranks 24th, 81% over the last 10."
+  }
+ ],
+ "built_utc": "2026-12-13T20:16:51.296252+00:00",
+ "status": "auto",
+ "needs_review": [],
+ "facts": {
+  "pick": "NYR 62%",
+  "final": "3-2",
+  "model": "v3"
+ },
+ "copy": {
+  "day": "Sun Dec 13",
+  "through_day": 12,
+  "when": "Tonight · 6:00 PM ET · NY Rangers · ESPN+",
+  "headline": "The Rangers are 14-1 when they score first",
+  "storyline": "The Rangers are 3-6-1 in their last 10 and have allowed 4.3 goals a game. Columbus has scored first in just 12 of 30 games, 26th in the NHL.",
+  "stakes": "A Rangers win moves them past the Islanders into 3rd in the Metro, a playoff position for now.",
+  "context": "<p>The Rangers beat Detroit 5-4 in OT on Dec 11 after losing 6-0 and 9-2 the two games before, and Columbus lost 5-2 to Montreal on Dec 12.</p><p>A Rangers win moves them past the Islanders into 3rd in the Metro, a playoff position for now.</p><p>The Rangers lead Columbus by 5 points, 34 to 29.</p>",
+  "headline_card": "The Rangers are 14-1 when they score first",
+  "v2_pick_line": "Columbus has scored first in 12 of 30 games. It won 1-0 in overtime in Columbus on Oct 17, the only meeting so far.",
+  "storyline_card": "Columbus has scored first in 12 of 30 games. It won 1-0 in overtime in Columbus on Oct 17, the only meeting so far.",
+  "xg_title": "Both teams have scored less than their chances",
+  "xg_line": "The Rangers have scored 11 fewer goals than their chances were worth this season. Columbus is 10 short.",
+  "little_keys": [
+   "win_scoring_first",
+   "win_allowing_first",
+   "first_goal_pct",
+   "lead_pct",
+   "blown_leads",
+   "led_after_2",
+   "p3_diff",
+   "home"
+  ],
+  "x_thread": [
+   [
+    "pick"
+   ],
+   [
+    "little"
+   ],
+   [
+    "ladder"
+   ],
+   [
+    "special"
+   ]
+  ],
+  "posts": [
+   {
+    "text": "Columbus at the NY Rangers, 6:00 PM ET at Madison Square Garden. The Rangers are 14-1-0 when they score first and 2-13-2 when they don't. Columbus won the only meeting so far, 1-0 in OT on Oct 17.",
+    "text_bsky": "Columbus at the NY Rangers, 6:00 PM ET at Madison Square Garden. The Rangers are 14-1-0 when they score first and 2-13-2 when they don't. Columbus won the only meeting so far, 1-0 in OT on Oct 17.",
+    "alt": "Grid of the most likely final scores for Columbus at NY Rangers, with the projected final and each team's chance of winning."
+   },
+   {
+    "text": "The Rangers have lost 3 games after leading, fewest in the NHL. Columbus has lost 4, 4th fewest, and is 7-0-0 when it leads after two periods. It has led just 23% of game time, 30th.",
+    "text_bsky": "The Rangers have lost 3 games after leading, fewest in the NHL. Columbus has lost 4, 4th fewest, and is 7-0-0 when it leads after two periods. It has led just 23% of game time, 30th.",
+    "alt": "Eight season stats with league ranks. Rangers: 3 losses after leading, 1st; 14-1-0 scoring first, 1st; 2-13-2 allowing the first goal, 30th. Columbus: 4 losses after leading, 4th; 7-0-0 leading after two periods, 1st; 23% of game time leading, 30th."
+   },
+   {
+    "text": "The Rangers rank 7th in high-quality shot share at 5-on-5 but 25th in goal share. Columbus's goalies rank 7th in goals saved beyond what the shots usually produce.",
+    "text_bsky": "The Rangers rank 7th in high-quality shot share at 5-on-5 but 25th in goal share. Columbus's goalies rank 7th in goals saved beyond what the shots usually produce.",
+    "alt": "League ranks out of 32. Rangers: 26th in 5-on-5 shot share, 7th in high-quality shot share, 25th in goal share, 11th power play, 5th penalty kill, 13th in goals saved. Columbus: 21st, 24th, 22nd, 26th power play, 24th penalty kill, 7th in goals saved."
+   },
+   {
+    "text": "The Rangers' power play has scored on 32% of chances over the last 10, and their kill has stopped 70%. Columbus's power play ranks 26th in the league and its kill 24th.",
+    "text_bsky": "The Rangers' power play has scored on 32% of chances over the last 10, and their kill has stopped 70%. Columbus's power play ranks 26th in the league and its kill 24th.",
+    "alt": "Each power play against the penalty kill it meets. Rangers power play ranks 11th, 32% over the last 10. Rangers kill ranks 5th, 70% over the last 10. Columbus power play ranks 26th, 17% over the last 10. Columbus kill ranks 24th, 81% over the last 10."
+   }
+  ],
+  "hashtags": "#CBJ #NYR",
+  "written_by": "claude-sonnet-5-5",
+  "v2_ladder_title": "Columbus's goalies are its best rank",
+  "v2_ladder_line": "Columbus's goalies rank 7th in goals saved beyond what shots usually produce. The Rangers are 7th in high-quality shot share but 25th in goal share.",
+  "v2_little_title": "Neither team gives away leads often",
+  "v2_little_line": "The Rangers have lost 3 games after leading, fewest in the NHL. Columbus has lost 4 and is 7-0-0 leading after 2.",
+  "v2_finish_title": "The Rangers have caught up in December",
+  "v2_finish_line": "Goals minus what their chances usually produce, by month. The Rangers were 15 short in November and are 6 over in December.",
+  "v2_funnel_title": "The Rangers take fewer shots, better ones",
+  "v2_funnel_line": "At 5-on-5, the Rangers take 30.0 shot attempts a game and Columbus 32.4. The Rangers turn 13.2% into high-quality shots, Columbus 11.1%.",
+  "v2_special_title": "The Rangers' power play is hot, their kill is not",
+  "v2_special_line": "Over the last 10, the Rangers' power play is at 32% and their kill at 70%, 5th for the season. Columbus's power play ranks 26th and its kill 24th.",
+  "v2_goalies_title": "Neither goalie has been saving extra goals",
+  "v2_goalies_line": "Over the last 10 games, Greaves has saved 0.9 fewer goals than an average goalie would on the same shots, Korpisalo 1.0 fewer. Both are likely, not confirmed.",
+  "card2_title": "",
+  "card2_line": "",
+  "card3_title": "",
+  "card3_line": "",
+  "card4_title": "",
+  "card4_line": "",
+  "card5_title": "",
+  "card5_line": ""
+ }
+}

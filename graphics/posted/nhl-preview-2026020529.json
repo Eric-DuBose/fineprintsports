@@ -1,5 +1,10 @@
 {
-  "x": [],
+  "x": [
+    "https://x.com/i/status/2132238803280793809",
+    "https://x.com/i/status/2132238808276250914",
+    "https://x.com/i/status/2132238812713742551",
+    "https://x.com/i/status/2132238817566535762"
+  ],
   "bluesky": [
     "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4ldu4u5os2o",
     "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4ldu5vypk2a",
@@ -25,50 +30,47 @@
     }
   ],
   "bluesky_done": true,
-  "updated_at": "2026-12-13T21:17:38.235679+00:00",
+  "updated_at": "2026-12-13T22:18:44.101469+00:00",
   "copy_editor": [
     {
       "verdict": "FIX",
       "problems": [
-        "The story repeats the card headline (Toronto has beaten Anaheim 9 of the last 10) almost word for word, which the rules say not to do.",
-        "It also repeats the game and start time, and the rule says posts after the first need not do that. Post 1/4 can carry them, but the head is only the thread marker, so the time is fine here. The venue is in the facts listing, so that is checkable.",
-        "It misses the hook the graphic uses: both games last season went Toronto's way, 6-4 and 5-4 in overtime, and tonight is the first meeting this season.",
-        "Calling last season's games 'both games' is fine, but 'last night' needs the facts line that both teams played, which is checkable. The sentence 'including both games last season' is accurate for h2h (2025-26 season, 6-4 and 5-4 OT). The 2025-26 season would not be 'last season' on Dec 13, 2026 if dates are real, but the graphic and facts use it that way, so keep it consistent.",
-        "Thread rule: caption must not name a pick, win chance, projected score or the model. The story does not, which is good, so keep it that way."
+        "Both teams did not play overtime last night. Anaheim lost 3-2 in overtime at Buffalo (OTL), but Toronto beat Vegas 4-3 and the result is a plain W, not marked as overtime. The facts say only that both teams played last night.",
+        "The story repeats the game and start time, which the thread rules say posts after the first need not do, and it repeats the headline and card line nearly word for word.",
+        "The 'Anaheim has 21 more goals than its chances were worth' hook is model jargon (expected goals in disguise) that a casual fan will not follow.",
+        "Toronto's 9 of 10 against Anaheim in the last 10 meetings is checkable in the h2h list (TOR won 9 of 10), so it is fine. The venue is in the facts, so it is fine, but the first post of a thread carries the game details.",
+        "The caption does not say the head 1/4 is in a thread; the head is fine and not changed."
       ],
-      "before": "🧵 1/4\nAnaheim at Toronto, 7:00 PM ET at Scotiabank Arena. Toronto has beaten Anaheim in 9 of the last 10 meetings, including both games last season. Both teams played overtime last night.\n#FlyTogether #LeafsForever #NHL",
-      "after": "🧵 1/4\n\nAnaheim at Toronto, 7:00 PM ET at Scotiabank Arena. Toronto won both games last season, 6-4 and 5-4 in overtime. Tonight is the first meeting this year, and both teams played overtime last night.\n\n#FlyTogether #LeafsForever #NHL",
+      "before": "🧵 1/4\nAnaheim at Toronto, 7:00 PM ET at Scotiabank Arena. Both teams played overtime last night. The Ducks have scored 21 more goals than their chances were worth, and Toronto has won 9 of the last 10 meetings.\n#FlyTogether #LeafsForever #NHL",
+      "after": "🧵 1/4\n\nBoth teams played last night. Toronto has won 9 of the last 10 meetings, and this is the first one this season. Anaheim holds 3rd in the Pacific either way.\n\n#FlyTogether #LeafsForever #NHL",
       "model": "claude-sonnet-5-5"
     },
     {
       "verdict": "PASS",
       "problems": [],
-      "before": "🧵 2/4\nEach team has lost 11 games after leading, 28th in the NHL. Anaheim scores first in 20 of 34 games, 7th. Toronto does it in 14 of 33, 24th. Anaheim also has 7 goals with the goalie pulled, 1st.\n#FlyTogether #LeafsForever #NHL",
-      "after": "🧵 2/4\nEach team has lost 11 games after leading, 28th in the NHL. Anaheim scores first in 20 of 34 games, 7th. Toronto does it in 14 of 33, 24th. Anaheim also has 7 goals with the goalie pulled, 1st.\n#FlyTogether #LeafsForever #NHL",
+      "before": "🧵 2/4\nAnaheim and Toronto have each lost 11 games after leading, 28th in the NHL. Anaheim has scored first in 20 of 34 games, 7th. Toronto has done it in 14 of 33, 24th.\n#FlyTogether #LeafsForever #NHL",
+      "after": "🧵 2/4\nAnaheim and Toronto have each lost 11 games after leading, 28th in the NHL. Anaheim has scored first in 20 of 34 games, 7th. Toronto has done it in 14 of 33, 24th.\n#FlyTogether #LeafsForever #NHL",
       "model": "claude-sonnet-5-5"
     },
     {
       "verdict": "FIX",
       "problems": [
-        "The story repeats the graphic's own subhead almost word for word (25th and 29th in good looks, 18.4 goals, 31st). Each post needs its own hook.",
-        "\"18.4 more goals than the shots usually produce\" is a model number a casual fan can't read, and it explains the model.",
-        "\"Good looks\" is never explained in the story, so a fan can't tell what the 25th and 29th mean."
+        "\"Anaheim's goalies have let in 18 more goals than the shots usually produce\" restates a model stat (saves vs. expected, -18.4) in a way a fan can't check. It also leans on the expected-goals idea the rules say not to explain.",
+        "\"Good looks\" is vague and doesn't match the graphic's \"high-quality shot\" wording.",
+        "\"neither team gets the better of the play\" is loose. The graphic shows Anaheim narrowly ahead on 5-on-5 shot share (50.6% to 49.6%) and Toronto narrowly ahead on expected goals share, and the story doesn't say so.",
+        "The story should not hint at a favorite or pick. Preview rules say no picks, odds or model talk."
       ],
-      "before": "🧵 3/4\nAt 5-on-5, Anaheim ranks 25th in good looks and Toronto 29th. Anaheim's goalies have let in 18.4 more goals than the shots usually produce, 31st in the league. Toronto's are 19th.\n#FlyTogether #LeafsForever #NHL",
-      "after": "🧵 3/4\n\nAnaheim has the league's best power play. Toronto's penalty kill ranks 12th. Anaheim's goalies rank 31st in the league at stopping shots, while Toronto's rank 19th.\n\n#FlyTogether #LeafsForever #NHL",
+      "before": "🧵 3/4\nAt 5-on-5, neither team gets the better of the play. Anaheim ranks 25th in good looks and Toronto 29th. Anaheim's goalies have let in 18 more goals than the shots usually produce, 31st in the league.\n#FlyTogether #LeafsForever #NHL",
+      "after": "🧵 3/4\n\nAt 5-on-5 neither team has an edge in high-quality shots. Anaheim ranks 25th and Toronto 29th. Anaheim's goalies rank 31st in saves compared with the shots they face. Toronto's rank 19th.\n\n#FlyTogether #LeafsForever #NHL",
       "model": "claude-sonnet-5-5"
     },
     {
-      "verdict": "FIX",
-      "problems": [
-        "Story repeats the graphic's headline and subhead nearly word for word, so it adds no hook.",
-        "\"Toronto's kill ... has stopped 68% over the last 10\" is easy to misread. The graphic shows the kill rate dropping from 79.4% to 68% over the last 10, and the story doesn't say that.",
-        "The last sentence (\"against an Anaheim kill that is 23rd\") is clumsy and leaves out the Toronto power play number.",
-        "Story runs three sentences and over 200 characters, past the limit for a story line."
-      ],
-      "before": "🧵 4/4\nAnaheim has the NHL's best power play at 34.7%. Toronto's kill is 12th for the season at 79.4% but has stopped 68% over the last 10. Toronto's power play is 5th, against an Anaheim kill that is 23rd.\n#FlyTogether #LeafsForever #NHL",
-      "after": "🧵 4/4\n\nToronto's penalty kill has slipped to 68% over its last 10 games, and Anaheim has the NHL's top power play at 34.7%. Toronto's own power play is 5th against Anaheim's 23rd-ranked kill.\n\n#FlyTogether #LeafsForever #NHL",
+      "verdict": "PASS",
+      "problems": [],
+      "before": "🧵 4/4\nAnaheim has the league's best power play at 34.7%, and Toronto's is 5th at 27.1%. Toronto's penalty kill has dropped to 68% over the last 10. Anaheim's kill is 23rd at 75.4%.\n#FlyTogether #LeafsForever #NHL",
+      "after": "🧵 4/4\nAnaheim has the league's best power play at 34.7%, and Toronto's is 5th at 27.1%. Toronto's penalty kill has dropped to 68% over the last 10. Anaheim's kill is 23rd at 75.4%.\n#FlyTogether #LeafsForever #NHL",
       "model": "claude-sonnet-5-5"
     }
-  ]
+  ],
+  "x_done": true
 }

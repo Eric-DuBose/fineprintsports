@@ -96,7 +96,12 @@ jobs:
           git add graphics/nhl/recaps nhl/game/stories nhl/game/data/live nhl/game/data/target nhl/game/data/players.csv
           if ! git diff --cached --quiet; then
             git commit -m "NHL live recaps $(TZ=America/New_York date +%F)"
-            git pull --rebase origin main && git push origin HEAD:main
+            ok=0
+            for n in 1 2 3 4 5 6; do   # main moves fast (many workflows push); retry so a record is never lost
+              if git pull --rebase origin main && git push origin HEAD:main; then ok=1; break; fi
+              sleep $((n * 4))
+            done
+            [ "$ok" = 1 ]
           fi
 
       - name: Anything waiting to post?
@@ -158,5 +163,10 @@ jobs:
             git config user.email "actions@users.noreply.github.com"
             git add graphics/posted
             git commit -m "Posted nhl game ${{ steps.n.outputs.game }}"
-            git pull --rebase origin main && git push origin HEAD:main
+            ok=0
+            for n in 1 2 3 4 5 6; do   # main moves fast (many workflows push); retry so a record is never lost
+              if git pull --rebase origin main && git push origin HEAD:main; then ok=1; break; fi
+              sleep $((n * 4))
+            done
+            [ "$ok" = 1 ]
           fi

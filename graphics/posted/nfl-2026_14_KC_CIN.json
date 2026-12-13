@@ -1,0 +1,12 @@
+{
+  "x": "https://x.com/i/status/2132236078585127230",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4lgo3hjvm2j",
+  "updated_at": "2026-12-13T22:07:53.337951+00:00",
+  "copy_editor": {
+    "verdict": "PASS",
+    "problems": [],
+    "before": "Bengals 30, Chiefs 20\n\nKansas City's tight ends had 134 yards. With 3:59 left, a throw to Travis Kelce was picked off in the end zone, and Cincinnati's win chance went from 39% to 79%.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #RuleTheJungle #ChiefsKingdom",
+    "after": "Bengals 30, Chiefs 20\n\nKansas City's tight ends had 134 yards. With 3:59 left, a throw to Travis Kelce was picked off in the end zone, and Cincinnati's win chance went from 39% to 79%.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #RuleTheJungle #ChiefsKingdom",
+    "model": "claude-sonnet-5-5"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "x": "https://x.com/i/status/2131945840914673733",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4jg7sq4if2h",
+  "updated_at": "2026-12-13T02:54:34.985801+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Story says Devon Levi stopped all 24 shots, which repeats the graphic's own hook but never says who won or how it ended. The line also gives no reason to open the graphic beyond a generic 'shot numbers' pointer.",
+      "'Ottawa had a 69% pregame win chance' is a pregame model number that is checkable in the facts, but it is placed beside 'the better chances' in a way that reads as two disconnected facts rather than one hook.",
+      "'Open the graphic for the shot numbers' is filler and a one-line closer that adds nothing.",
+      "Head has Edmonton as the game winner with Ottawa listed first in the graphic header only by home/away, which is fine, but the story should not imply Ottawa won the game on chances without saying Edmonton won."
+    ],
+    "before": "Game of the Night: Oilers 1, Senators 0 (OT)\n\nDevon Levi stopped all 24 shots he faced. Ottawa had a 69% pregame win chance and the better chances. Open the graphic for the shot numbers.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #LetsGoOilers #GoSensGo",
+    "after": "Game of the Night: Oilers 1, Senators 0 (OT)\n\nOttawa had the better chances and a 69% pregame win chance. Devon Levi stopped all 24 shots, and Ryan Nugent-Hopkins won it 1:07 into overtime.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #LetsGoOilers #GoSensGo",
+    "model": "claude-sonnet-5-5"
+  }
+}

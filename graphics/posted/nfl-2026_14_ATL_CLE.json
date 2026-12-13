@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2132225674710602083",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4lee63aqk2e",
+  "updated_at": "2026-12-13T21:26:33.025776+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "\"3 incompletions on 33 passes\" is wrong. The graphic's header says 3 incomplete passes, and he completed 30 of 33, so the wording reads as if he threw 3 incompletions out of 33 attempts and could be misread as 3 completions.",
+      "\"Biggest edge on the field\" is vague. The graphic says +8 RBs edge, the biggest gap at any position, and the casual fan needs the RBs named with a concrete number.",
+      "\"Stayed above 59%\" is fine but \"all game\" plus the hook is a long, stacked sentence; the strongest hook is the 30 of 33 line plus the 17-0 lead, which is checkable in the deck."
+    ],
+    "before": "Browns 27, Falcons 13\n\nShedeur Sanders threw 3 incompletions on 33 passes. Cleveland's win chance stayed above 59% all game, and its running backs gave it the biggest edge on the field.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #DawgPound #DirtyBirds",
+    "after": "Browns 27, Falcons 13\n\nShedeur Sanders completed 30 of 33 passes. Cleveland led 17-0 before Atlanta scored, and Raheim Sanders ran for 107 yards and two touchdowns.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #DawgPound #DirtyBirds",
+    "model": "claude-sonnet-5-5"
+  }
+}

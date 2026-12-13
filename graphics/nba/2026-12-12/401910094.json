@@ -1,0 +1,95 @@
+{
+ "text": "Heat 104, Knicks 98\n\nGiannis Antetokounmpo turned the ball over 6 times and Miami still won. Our model had Miami's lowest win chance at 53%.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #HeatNation #NewYorkForever",
+ "alt": "The Fine Print NBA recap: Heat 104, Knicks 98. Win-chance chart with the biggest swings, how rare the game was this season, every shot in order by quarter, deserved-to-win from shot quality, and each team's rotation. Giannis Antetokounmpo had 23 points and 6 turnovers as Miami beat New York 104-98. Our model had Miami at a 59% chance before tip, and its lowest chance in the game was 53%.",
+ "gotn": false,
+ "facts": {
+  "game": "401910094",
+  "date": "2026-12-12",
+  "score": {
+   "MIA": 104,
+   "NY": 98
+  },
+  "pregame_home": 0.59,
+  "pregame_margin_home": 3,
+  "pregame_injuries": {
+   "MIA": [],
+   "NY": [
+    [
+     "OG Anunoby",
+     "day-to-day",
+     1
+    ]
+   ]
+  },
+  "low": [
+   0.5250808325584011,
+   "Q1 10:55",
+   -2
+  ],
+  "four_factors": {
+   "efg": 11.815624745847789,
+   "tovr": -6.874785493396338,
+   "orbr": 1.0093694897984775,
+   "ftr": 1.8165200504010313
+  },
+  "fine_print_margin": {
+   "team": "NY",
+   "points": 8.2
+  },
+  "luck3": {
+   "MIA": -1.7984331281477388,
+   "NY": -2.8579742585338543
+  },
+  "luckft": {
+   "MIA": -4.123566414454224,
+   "NY": -1.746040982851838
+  },
+  "win": "MIA",
+  "lose": "NY",
+  "nick": {
+   "MIA": "Heat",
+   "NY": "Knicks"
+  },
+  "gotn": false,
+  "records": {
+   "MIA": "16-8",
+   "NY": "13-12"
+  },
+  "line_scores": {
+   "MIA": "27|27|29|21",
+   "NY": "17|27|24|30"
+  },
+  "biggest_runs": [
+   "14-0 MIA Q1 4:40 to Q1 1:58",
+   "10-0 NY Q2 11:47 to Q2 9:49",
+   "9-0 MIA Q2 9:36 to Q2 8:27"
+  ],
+  "cold_spells": {
+   "MIA": [
+    7,
+    "Q1 1:58",
+    "Q2 10:04"
+   ],
+   "NY": [
+    7,
+    "Q1 4:55",
+    "Q1 1:38"
+   ]
+  },
+  "expected_points": {
+   "MIA": 109.2,
+   "NY": 117.3
+  },
+  "rarity_top_pct": {
+   "p_low": 75.8,
+   "p_late": 32.9,
+   "p_big": 25.8,
+   "p_swing": 55.1
+  },
+  "deck": "Giannis Antetokounmpo had 23 points and 6 turnovers as Miami beat New York 104-98. Our model had Miami at a 59% chance before tip, and its lowest chance in the game was 53%.",
+  "kicker": "Giannis turnovers and Klay Thompson at the line"
+ },
+ "headline": "Heat 104, Knicks 98",
+ "png": "NBA Recap NY at MIA.png",
+ "status": "auto"
+}

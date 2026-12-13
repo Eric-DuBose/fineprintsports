@@ -1,0 +1,122 @@
+{
+ "game_id": 2026020527,
+ "date": "2026-12-13",
+ "game": "BOS@CAR",
+ "start_utc": "2026-12-13 18:00:00+00:00",
+ "posts": [
+  {
+   "png": "out/preview/2026-12-13_BOS_at_CAR/inventory/01_pick.png",
+   "text": "🧵 1/4\nBruins at Hurricanes, 1:00 PM ET at Lenovo Center. Carolina has trailed for just 14% of its game time this season, the least in the NHL. Boston lost 5-3 at home to New Jersey yesterday.\n#NHLBruins #CarolinaCulture #NHL",
+   "text_bsky": "🧵 1/4\nBruins at Hurricanes, 1:00 PM ET at Lenovo Center. Carolina has trailed for just 14% of its game time this season, the least in the NHL. Boston lost 5-3 at home to New Jersey yesterday.\n#NHLBruins #CarolinaCulture #NHL",
+   "alt": "Pick card for Boston at Carolina. Carolina has trailed for 14% of its game time this season, the least in the NHL, and is 8-1-1 in its last 10 games. Boston is 5-5-0 in its last 10."
+  },
+  {
+   "png": "out/preview/2026-12-13_BOS_at_CAR/inventory/08_little.png",
+   "text": "🧵 2/4\nCarolina has scored the first goal in 21 of 31 games and is +9 in the first five minutes, 1st in the NHL. Boston is 2-11-0 when it trails after two periods.\n#NHLBruins #CarolinaCulture #NHL",
+   "text_bsky": "🧵 2/4\nCarolina has scored the first goal in 21 of 31 games and is +9 in the first five minutes, 1st in the NHL. Boston is 2-11-0 when it trails after two periods.\n#NHLBruins #CarolinaCulture #NHL",
+   "alt": "Eight season stats with league ranks. Carolina trails 14% of game time, 1st, and is +9 in the first five minutes, 1st. Carolina is +20 in third periods, 1st. Boston is +13, 4th."
+  },
+  {
+   "png": "out/preview/2026-12-13_BOS_at_CAR/inventory/05_ladder.png",
+   "text": "🧵 3/4\nAt 5-on-5, Carolina ranks 1st in shots, good looks and goals. Boston is 17th in shots and 6th in goals. Carolina's goalies are 2nd in goals saved above average, Boston's 6th.\n#NHLBruins #CarolinaCulture #NHL",
+   "text_bsky": "🧵 3/4\nAt 5-on-5, Carolina ranks 1st in shots, good looks and goals. Boston is 17th in shots and 6th in goals. Carolina's goalies are 2nd in goals saved above average, Boston's 6th.\n#NHLBruins #CarolinaCulture #NHL",
+   "alt": "League ranks out of 32. Carolina is 1st in 5-on-5 shot share, high-quality shot share and goal share. Boston is 17th, 16th and 6th. Goals saved above average: Carolina 2nd, Boston 6th."
+  },
+  {
+   "png": "out/preview/2026-12-13_BOS_at_CAR/inventory/06_special.png",
+   "text": "🧵 4/4\nBoston's power play has converted 34% over the last 10 games. Carolina's kill is 4th for the season at 83.5% but is at 78% over the last 10. Carolina's own power play is 6th at 26.9%.\n#NHLBruins #CarolinaCulture #NHL",
+   "text_bsky": "🧵 4/4\nBoston's power play has converted 34% over the last 10 games. Carolina's kill is 4th for the season at 83.5% but is at 78% over the last 10. Carolina's own power play is 6th at 26.9%.\n#NHLBruins #CarolinaCulture #NHL",
+   "alt": "Each power play against the penalty kill it meets. Boston's power play is 10th at 24.2% and 34.4% over the last 10. Carolina's kill is 4th at 83.5% and 77.8% over the last 10. Carolina's power play is 6th, Boston's kill 11th."
+  }
+ ],
+ "built_utc": "2026-12-13T15:14:42.779371+00:00",
+ "status": "auto",
+ "needs_review": [],
+ "facts": {
+  "pick": "CAR 84%",
+  "final": "5-2",
+  "model": "v3"
+ },
+ "copy": {
+  "day": "Sun Dec 13",
+  "through_day": 12,
+  "when": "Today · 1:00 PM ET · Carolina · NHLN",
+  "headline": "Carolina has trailed only 14% of the time",
+  "storyline": "Boston has allowed 3.8 goals a game over its last 10, up from 3.0 for the season. Carolina is 8-1-1 in that stretch.",
+  "stakes": "A Bruins win moves them to the first wild card. Carolina stays 1st in the Metro either way.",
+  "context": "<p>Boston lost 5-3 at home to New Jersey yesterday and is 5-5-0 in its last 10.</p><p>Carolina beat the Islanders in overtime on Dec 11 and is 8-1-1 in its last 10.</p><p>Carolina won the only meeting this season 2-1 on Oct 27.</p>",
+  "headline_card": "Carolina has trailed 14% of game time, the NHL's least.",
+  "v2_pick_line": "Carolina is 8-1-1 in its last 10 and won the Oct 27 meeting 2-1. Boston is 5-5-0 and lost 5-3 to New Jersey yesterday.",
+  "storyline_card": "Carolina is 8-1-1 in its last 10 and won the Oct 27 meeting 2-1. Boston is 5-5-0 and lost 5-3 to New Jersey yesterday.",
+  "xg_title": "Boston scores more than its chances say",
+  "xg_line": "Carolina's chances are worth 4.16 goals a game and it scores 4.06. Boston scores 3.52 on chances worth 3.16 and allows 3.00 on chances worth 3.33.",
+  "little_keys": [
+   "trail_pct",
+   "first5_diff",
+   "p3_diff",
+   "lead_pct",
+   "first_goal_pct",
+   "win_allowing_first",
+   "after_loss",
+   "pen_diff"
+  ],
+  "x_thread": [
+   [
+    "pick"
+   ],
+   [
+    "little"
+   ],
+   [
+    "ladder"
+   ],
+   [
+    "special"
+   ]
+  ],
+  "posts": [
+   {
+    "text": "Bruins at Hurricanes, 1:00 PM ET at Lenovo Center. Carolina has trailed for just 14% of its game time this season, the least in the NHL. Boston lost 5-3 at home to New Jersey yesterday.",
+    "text_bsky": "Bruins at Hurricanes, 1:00 PM ET at Lenovo Center. Carolina has trailed for just 14% of its game time this season, the least in the NHL. Boston lost 5-3 at home to New Jersey yesterday.",
+    "alt": "Pick card for Boston at Carolina. Carolina has trailed for 14% of its game time this season, the least in the NHL, and is 8-1-1 in its last 10 games. Boston is 5-5-0 in its last 10."
+   },
+   {
+    "text": "Carolina has scored the first goal in 21 of 31 games and is +9 in the first five minutes, 1st in the NHL. Boston is 2-11-0 when it trails after two periods.",
+    "text_bsky": "Carolina has scored the first goal in 21 of 31 games and is +9 in the first five minutes, 1st in the NHL. Boston is 2-11-0 when it trails after two periods.",
+    "alt": "Eight season stats with league ranks. Carolina trails 14% of game time, 1st, and is +9 in the first five minutes, 1st. Carolina is +20 in third periods, 1st. Boston is +13, 4th."
+   },
+   {
+    "text": "At 5-on-5, Carolina ranks 1st in shots, good looks and goals. Boston is 17th in shots and 6th in goals. Carolina's goalies are 2nd in goals saved above average, Boston's 6th.",
+    "text_bsky": "At 5-on-5, Carolina ranks 1st in shots, good looks and goals. Boston is 17th in shots and 6th in goals. Carolina's goalies are 2nd in goals saved above average, Boston's 6th.",
+    "alt": "League ranks out of 32. Carolina is 1st in 5-on-5 shot share, high-quality shot share and goal share. Boston is 17th, 16th and 6th. Goals saved above average: Carolina 2nd, Boston 6th."
+   },
+   {
+    "text": "Boston's power play has converted 34% over the last 10 games. Carolina's kill is 4th for the season at 83.5% but is at 78% over the last 10. Carolina's own power play is 6th at 26.9%.",
+    "text_bsky": "Boston's power play has converted 34% over the last 10 games. Carolina's kill is 4th for the season at 83.5% but is at 78% over the last 10. Carolina's own power play is 6th at 26.9%.",
+    "alt": "Each power play against the penalty kill it meets. Boston's power play is 10th at 24.2% and 34.4% over the last 10. Carolina's kill is 4th at 83.5% and 77.8% over the last 10. Carolina's power play is 6th, Boston's kill 11th."
+   }
+  ],
+  "hashtags": "#NHLBruins #CarolinaCulture",
+  "written_by": "claude-sonnet-5-5",
+  "v2_ladder_title": "Carolina is 1st in every 5-on-5 share",
+  "v2_ladder_line": "Carolina ranks 1st at 5-on-5 in shots, good looks and goals. Boston is 17th in shots, 16th in good looks and 6th in goals.",
+  "v2_little_title": "Carolina is +9 in the first five minutes",
+  "v2_little_line": "Carolina scored first in 21 of 31 games. Boston is 2-11-0 when trailing after two periods.",
+  "v2_finish_title": "Boston has outscored its chances by 5.6 in December",
+  "v2_finish_line": "Goals scored minus the goals their chances usually produce. Carolina is 3.8 below in December, Boston 5.6 above.",
+  "v2_funnel_title": "Carolina takes 9 more shots a game at 5-on-5",
+  "v2_funnel_line": "At 5-on-5 Carolina takes 40.4 shot attempts a game to Boston's 31.2. It gets 4.7 high-quality shots to 3.7 and scores 2.7 goals to 2.3.",
+  "v2_special_title": "Boston's power play is at 34% over 10 games",
+  "v2_special_line": "Carolina's kill is 4th at 83.5% for the season and 77.8% over the last 10. Carolina's power play is 6th at 26.9%, and Boston's kill is 11th at 79.4%.",
+  "v2_goalies_title": "Bussi has saved 5.6 more than average lately",
+  "v2_goalies_line": "Over the last 10 starts Bussi saved 5.6 more goals than an average goalie would on the same shots. Swayman let in 6.9 more. Neither start is confirmed.",
+  "card2_title": "",
+  "card2_line": "",
+  "card3_title": "",
+  "card3_line": "",
+  "card4_title": "",
+  "card4_line": "",
+  "card5_title": "",
+  "card5_line": ""
+ }
+}

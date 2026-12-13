@@ -1,0 +1,106 @@
+{
+ "text": "Grizzlies 136, Bucks 103\n\nMemphis trailed by 3 in the first quarter, and our model gave the Grizzlies a 65% chance. They won by 33.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #GrindCity #FearTheDeer",
+ "alt": "The Fine Print NBA recap: Grizzlies 136, Bucks 103. Win-chance chart with the biggest swings, how rare the game was this season, every shot in order by quarter, deserved-to-win from shot quality, and each team's rotation. Memphis went on a 14-0 run from 7:10 to 4:32 of the fourth quarter and led 125-91. Cam Spencer scored 25 and Javon Small had 9 assists as the Grizzlies beat Milwaukee 136-103.",
+ "gotn": false,
+ "facts": {
+  "game": "401910090",
+  "date": "2026-12-12",
+  "score": {
+   "MEM": 136,
+   "MIL": 103
+  },
+  "pregame_home": 0.7343765315898279,
+  "pregame_margin_home": 7.2,
+  "pregame_injuries": {
+   "MEM": [
+    [
+     "Ty Jerome",
+     "Out",
+     2.1
+    ],
+    [
+     "Cameron Boozer",
+     "Out",
+     1.9
+    ]
+   ],
+   "MIL": [
+    [
+     "Kyle Kuzma",
+     "Out",
+     0.7
+    ]
+   ]
+  },
+  "low": [
+   0.654982696113698,
+   "Q1 11:25",
+   -3
+  ],
+  "four_factors": {
+   "efg": 18.29571902045188,
+   "tovr": -1.9213911149148775,
+   "orbr": 10.995999438278165,
+   "ftr": 2.419108615824046
+  },
+  "fine_print_margin": {
+   "team": "MEM",
+   "points": 13.0
+  },
+  "luck3": {
+   "MEM": 16.69963424647309,
+   "MIL": 5.215346719414789
+  },
+  "luckft": {
+   "MEM": -1.2354002458832198,
+   "MIL": 0.48193043425399296
+  },
+  "win": "MEM",
+  "lose": "MIL",
+  "nick": {
+   "MEM": "Grizzlies",
+   "MIL": "Bucks"
+  },
+  "gotn": false,
+  "records": {
+   "MEM": "17-9",
+   "MIL": "5-21"
+  },
+  "line_scores": {
+   "MEM": "28|39|31|38",
+   "MIL": "21|22|37|23"
+  },
+  "biggest_runs": [
+   "14-0 MEM Q2 1:59 to Q2 0:07",
+   "14-0 MEM Q4 7:10 to Q4 4:32",
+   "11-0 MEM Q1 9:33 to Q1 6:13"
+  ],
+  "cold_spells": {
+   "MEM": [
+    5,
+    "Q2 7:34",
+    "Q2 5:24"
+   ],
+   "MIL": [
+    7,
+    "Q1 9:19",
+    "Q1 5:25"
+   ]
+  },
+  "expected_points": {
+   "MEM": 116.3,
+   "MIL": 103.3
+  },
+  "rarity_top_pct": {
+   "p_low": 87.9,
+   "p_late": 95.2,
+   "p_big": 80.3,
+   "p_swing": 92.7
+  },
+  "deck": "Memphis went on a 14-0 run from 7:10 to 4:32 of the fourth quarter and led 125-91. Cam Spencer scored 25 and Javon Small had 9 assists as the Grizzlies beat Milwaukee 136-103.",
+  "kicker": "A 14-0 fourth-quarter run put Memphis away"
+ },
+ "headline": "Grizzlies 136, Bucks 103",
+ "png": "NBA Recap MIL at MEM.png",
+ "status": "auto"
+}

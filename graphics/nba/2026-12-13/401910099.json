@@ -1,0 +1,106 @@
+{
+ "text": "Thunder 116, Raptors 110\n\nOklahoma City's win chance was 27% in the third quarter. Aday Mara then made six free throws in the final 2:40.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #ThunderUp #WeTheNorth",
+ "alt": "The Fine Print NBA recap: Thunder 116, Raptors 110. Win-chance chart with the biggest swings, how rare the game was this season, every shot in order by quarter, deserved-to-win from shot quality, and each team's rotation. Oklahoma City beat Toronto 116-110 after its win chance fell to 27% in the third quarter, when it trailed by 6. Jared McCain's three at 4:02 gave the Thunder a 105-101 lead.",
+ "gotn": false,
+ "facts": {
+  "game": "401910099",
+  "date": "2026-12-13",
+  "score": {
+   "OKC": 116,
+   "TOR": 110
+  },
+  "pregame_home": 0.51,
+  "pregame_margin_home": 0,
+  "pregame_injuries": {
+   "OKC": [
+    [
+     "Chet Holmgren",
+     "out",
+     2
+    ],
+    [
+     "Jalen Williams",
+     "out",
+     1
+    ]
+   ],
+   "TOR": [
+    [
+     "Kawhi Leonard",
+     "out",
+     2
+    ]
+   ]
+  },
+  "low": [
+   0.2689981235759731,
+   "Q3 0:31",
+   -6
+  ],
+  "four_factors": {
+   "efg": 13.268497753892674,
+   "tovr": 2.619823507009215,
+   "orbr": -7.691658682419424,
+   "ftr": 1.4017680939010233
+  },
+  "fine_print_margin": {
+   "team": "TOR",
+   "points": 0.3
+  },
+  "luck3": {
+   "OKC": 1.3397356313444853,
+   "TOR": -6.967720733221354
+  },
+  "luckft": {
+   "OKC": -0.8753068296814632,
+   "TOR": 3.8883159337513504
+  },
+  "win": "OKC",
+  "lose": "TOR",
+  "nick": {
+   "OKC": "Thunder",
+   "TOR": "Raptors"
+  },
+  "gotn": false,
+  "records": {
+   "OKC": "13-12",
+   "TOR": "10-14"
+  },
+  "line_scores": {
+   "OKC": "27|32|26|31",
+   "TOR": "26|28|34|22"
+  },
+  "biggest_runs": [
+   "10-0 OKC Q2 8:03 to Q2 6:16",
+   "8-0 TOR Q3 7:13 to Q3 5:22",
+   "7-0 TOR Q2 4:40 to Q2 3:27"
+  ],
+  "cold_spells": {
+   "OKC": [
+    6,
+    "Q2 1:30",
+    "Q2 0:00"
+   ],
+   "TOR": [
+    5,
+    "Q1 8:52",
+    "Q1 7:06"
+   ]
+  },
+  "expected_points": {
+   "OKC": 119.4,
+   "TOR": 119.7
+  },
+  "rarity_top_pct": {
+   "p_low": 38.5,
+   "p_late": 22.8,
+   "p_big": 26.4,
+   "p_swing": 16.2
+  },
+  "deck": "Oklahoma City beat Toronto 116-110 after its win chance fell to 27% in the third quarter, when it trailed by 6. Jared McCain's three at 4:02 gave the Thunder a 105-101 lead.",
+  "kicker": "Aday Mara hit six free throws in the last 2:40"
+ },
+ "headline": "Thunder 116, Raptors 110",
+ "png": "NBA Recap TOR at OKC.png",
+ "status": "held: fits on the page"
+}

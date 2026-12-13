@@ -1,0 +1,122 @@
+{
+ "game_id": 2026020530,
+ "date": "2026-12-13",
+ "game": "TBL@STL",
+ "start_utc": "2026-12-14 01:00:00+00:00",
+ "posts": [
+  {
+   "png": "out/preview/2026-12-13_TBL_at_STL/inventory/01_pick.png",
+   "text": "🧵 1/4\nTampa Bay at St. Louis, 8:00 PM ET at Enterprise Center. The Lightning are winless in 4 and have 6 goals in December, on chances worth 14.6. First meeting this season.\n#GoBolts #STLBlues #NHL",
+   "text_bsky": "🧵 1/4\nTampa Bay at St. Louis, 8:00 PM ET at Enterprise Center. The Lightning are winless in 4 and have 6 goals in December, on chances worth 14.6. First meeting this season.\n#GoBolts #STLBlues #NHL",
+   "alt": "Grid of the most likely final scores for Tampa Bay at St. Louis. Our pick is Tampa Bay at 58%, and the most likely final is Tampa Bay 3, St. Louis 2."
+  },
+  {
+   "png": "out/preview/2026-12-13_TBL_at_STL/inventory/08_little.png",
+   "text": "🧵 2/4\nTampa Bay is 14-1-1 when it scores first and 3-9-3 when the other team does. St. Louis is 13-0-0 when leading after 2 periods and plus 7 in the first 5 minutes, 2nd in the NHL.\n#GoBolts #STLBlues #NHL",
+   "text_bsky": "🧵 2/4\nTampa Bay is 14-1-1 when it scores first and 3-9-3 when the other team does. St. Louis is 13-0-0 when leading after 2 periods and plus 7 in the first 5 minutes, 2nd in the NHL.\n#GoBolts #STLBlues #NHL",
+   "alt": "Eight season stats with league ranks. Tampa Bay is 14-1-1 when scoring first, 3rd, and 3-9-3 when allowing the first goal, 26th. It has lost 3 games after leading, 1st. St. Louis is 13-0-0 leading after 2 periods, 1st, plus 7 in the first 5 minutes, 2nd, and 4-8-2 on the road, 30th."
+  },
+  {
+   "png": "out/preview/2026-12-13_TBL_at_STL/inventory/05_ladder.png",
+   "text": "🧵 3/4\nAt 5-on-5, Tampa Bay is 2nd in shot share and 4th in high-quality shot share. St. Louis is 27th in shot share but 12th in high-quality share. Tampa Bay's goalies rank 15th and St. Louis' 17th in goals saved on the shots they faced.\n#GoBolts #STLBlues #NHL",
+   "text_bsky": "🧵 3/4\nAt 5-on-5, Tampa Bay is 2nd in shot share and 4th in high-quality shot share. St. Louis is 27th in shot share but 12th in high-quality share. Tampa Bay's goalies rank 15th and St. Louis' 17th in goals saved on the shots they faced.\n#GoBolts #STLBlues #NHL",
+   "alt": "League ranks out of 32 for both teams. Tampa Bay is 2nd in 5-on-5 shot share, 4th in high-quality shot share and 15th in goals saved compared with expected. St. Louis is 27th, 12th and 17th."
+  },
+  {
+   "png": "out/preview/2026-12-13_TBL_at_STL/inventory/06_special.png",
+   "text": "🧵 4/4\nTampa Bay's power play ranks 28th and has hit 12% over its last 10. St. Louis has killed 68% in that time, while Tampa Bay's kill is at 88%. St. Louis' power play ranks 18th.\n#GoBolts #STLBlues #NHL",
+   "text_bsky": "🧵 4/4\nTampa Bay's power play ranks 28th and has hit 12% over its last 10. St. Louis has killed 68% in that time, while Tampa Bay's kill is at 88%. St. Louis' power play ranks 18th.\n#GoBolts #STLBlues #NHL",
+   "alt": "Each power play against the penalty kill it meets. Tampa Bay's power play ranks 28th and is 12% over the last 10. St. Louis' kill ranks 16th and is 68% over the last 10. St. Louis' power play ranks 18th and Tampa Bay's kill 19th, at 88% over the last 10."
+  }
+ ],
+ "built_utc": "2026-12-13T22:27:55.578492+00:00",
+ "status": "auto",
+ "needs_review": [],
+ "facts": {
+  "pick": "TBL 58%",
+  "final": "2-3",
+  "model": "v3"
+ },
+ "copy": {
+  "day": "Sun Dec 13",
+  "through_day": 12,
+  "when": "Tonight · 8:00 PM ET · St. Louis · ESPN+",
+  "headline": "Tampa Bay has 16 goals in its last 10 games",
+  "storyline": "The Lightning are 2nd in 5-on-5 shot share and winless in 4. St. Louis is 27th in shot share and 12-5-1 at home.",
+  "stakes": "A Blues win would move them past Utah into the second wild card. A Lightning point would hold 3rd in the Atlantic.",
+  "context": "<p>Tampa Bay is winless in 4 with 4 goals, including shootout losses to Pittsburgh and Columbus.</p><p>A Blues win would move them past Utah into the second wild card. A Lightning point would hold 3rd in the Atlantic.</p><p>St. Louis lost 8-4 at Dallas in its last game. This is the first meeting of the season.</p>",
+  "headline_card": "Tampa Bay has scored 6 goals in December",
+  "v2_pick_line": "Its chances this month were worth 14.6 goals. The Lightning are winless in 4 with 4 goals in those games. First meeting this season.",
+  "storyline_card": "Its chances this month were worth 14.6 goals. The Lightning are winless in 4 with 4 goals in those games. First meeting this season.",
+  "xg_title": "Tampa Bay is 9.9 goals short of its chances",
+  "xg_line": "This season Tampa Bay has scored 9.9 fewer goals than its chances were worth. St. Louis has scored 4.6 more than its chances were worth.",
+  "little_keys": [
+   "blown_leads",
+   "win_scoring_first",
+   "win_allowing_first",
+   "led_after_2",
+   "first5_diff",
+   "p3_diff",
+   "pen_diff",
+   "road"
+  ],
+  "x_thread": [
+   [
+    "pick"
+   ],
+   [
+    "little"
+   ],
+   [
+    "ladder"
+   ],
+   [
+    "special"
+   ]
+  ],
+  "posts": [
+   {
+    "text": "Tampa Bay at St. Louis, 8:00 PM ET at Enterprise Center. The Lightning are winless in 4 and have 6 goals in December, on chances worth 14.6. First meeting this season.",
+    "text_bsky": "Tampa Bay at St. Louis, 8:00 PM ET at Enterprise Center. The Lightning are winless in 4 and have 6 goals in December, on chances worth 14.6. First meeting this season.",
+    "alt": "Grid of the most likely final scores for Tampa Bay at St. Louis. Our pick is Tampa Bay at 58%, and the most likely final is Tampa Bay 3, St. Louis 2."
+   },
+   {
+    "text": "Tampa Bay is 14-1-1 when it scores first and 3-9-3 when the other team does. St. Louis is 13-0-0 when leading after 2 periods and plus 7 in the first 5 minutes, 2nd in the NHL.",
+    "text_bsky": "Tampa Bay is 14-1-1 when it scores first and 3-9-3 when the other team does. St. Louis is 13-0-0 when leading after 2 periods and plus 7 in the first 5 minutes, 2nd in the NHL.",
+    "alt": "Eight season stats with league ranks. Tampa Bay is 14-1-1 when scoring first, 3rd, and 3-9-3 when allowing the first goal, 26th. It has lost 3 games after leading, 1st. St. Louis is 13-0-0 leading after 2 periods, 1st, plus 7 in the first 5 minutes, 2nd, and 4-8-2 on the road, 30th."
+   },
+   {
+    "text": "At 5-on-5, Tampa Bay is 2nd in shot share and 4th in high-quality shot share. St. Louis is 27th in shot share but 12th in high-quality share. Tampa Bay's goalies rank 15th and St. Louis' 17th in goals saved on the shots they faced.",
+    "text_bsky": "At 5-on-5, Tampa Bay is 2nd in shot share and 4th in high-quality shot share. St. Louis is 27th in shot share but 12th in high-quality share. Tampa Bay's goalies rank 15th and St. Louis' 17th in goals saved on the shots they faced.",
+    "alt": "League ranks out of 32 for both teams. Tampa Bay is 2nd in 5-on-5 shot share, 4th in high-quality shot share and 15th in goals saved compared with expected. St. Louis is 27th, 12th and 17th."
+   },
+   {
+    "text": "Tampa Bay's power play ranks 28th and has hit 12% over its last 10. St. Louis has killed 68% in that time, while Tampa Bay's kill is at 88%. St. Louis' power play ranks 18th.",
+    "text_bsky": "Tampa Bay's power play ranks 28th and has hit 12% over its last 10. St. Louis has killed 68% in that time, while Tampa Bay's kill is at 88%. St. Louis' power play ranks 18th.",
+    "alt": "Each power play against the penalty kill it meets. Tampa Bay's power play ranks 28th and is 12% over the last 10. St. Louis' kill ranks 16th and is 68% over the last 10. St. Louis' power play ranks 18th and Tampa Bay's kill 19th, at 88% over the last 10."
+   }
+  ],
+  "hashtags": "#GoBolts #STLBlues",
+  "written_by": "claude-sonnet-5-5",
+  "v2_ladder_title": "Tampa Bay is 2nd in shot share. St. Louis is 27th.",
+  "v2_ladder_line": "At 5-on-5, Tampa Bay is 2nd in shot share and 4th in high-quality shots. St. Louis is 27th in shot share but 12th in high-quality share.",
+  "v2_little_title": "Tampa Bay is 14-1-1 when it scores first",
+  "v2_little_line": "When Tampa Bay allows the first goal it is 3-9-3, 26th. St. Louis is 13-0-0 when leading after 2 periods.",
+  "v2_finish_title": "Tampa Bay is 8.6 goals short this month",
+  "v2_finish_line": "Goals scored minus the goals the chances usually produce, by month. St. Louis was 3.1 goals above in November.",
+  "v2_funnel_title": "Tampa Bay shoots more. St. Louis shoots better.",
+  "v2_funnel_line": "At 5-on-5, Tampa Bay takes 34.7 shot attempts a game to St. Louis' 31.6. High-quality shots a game: St. Louis 4.2, Tampa Bay 4.1.",
+  "v2_special_title": "Tampa Bay's power play meets a 68% kill",
+  "v2_special_line": "Tampa Bay's power play ranks 28th and has hit 12% over the last 10. St. Louis has killed 68% over that stretch and ranks 16th for the season.",
+  "v2_goalies_title": "Vasilevskiy has saved 5.7 more over 10 starts",
+  "v2_goalies_line": "Vasilevskiy has saved 5.7 more goals than an average goalie would on the same shots over his last 10 starts. Hofer has saved 2.4. Neither start is confirmed.",
+  "card2_title": "",
+  "card2_line": "",
+  "card3_title": "",
+  "card3_line": "",
+  "card4_title": "",
+  "card4_line": "",
+  "card5_title": "",
+  "card5_line": ""
+ }
+}

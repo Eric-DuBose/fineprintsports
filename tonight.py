@@ -96,14 +96,17 @@ try:   # the stat panel (league rank, last 10) needs the season's xG; without it
 except Exception as e:
     raise SystemExit(f"Tonight card: team stats unavailable ({type(e).__name__}: {e}). Rebuild nhl/game/data/xg_model.pkl "
                      "with python nhl/game/xg.py, then rerun.")
-MODEL, MODEL_ERROR, MODEL_V = {}, None, None
+MODEL, MODEL_ERROR, MODEL_V, NEWS = {}, None, None, {}
 STARTERS = {}   # confirmed starting goalies, {"BOS": "Michael DiPietro"} (NHL.com game center); anyone missing is projected
 try:   # our own pregame model v3 (nhl/game/pregame_v3.py, adopted Dec 11): 5v5 xG share, starting goalie, special teams,
        # lineup vs usual (injuries, scratches), back-to-back -> win chance. _R (v2's xG rating) stays for the stat panel.
     import pregame_v3
     _R = pregame.ratings(_T)
     _ids = {v: k for k, v in pregame.ID.items()}
-    _P, _ = pregame_v3.slate(str(pd_ts(DATE_LONG).date()), [(g[0], g[1]) for g in GAMES + ([HERO] if HERO else [])], STARTERS)
+    _P, _DET = pregame_v3.slate(str(pd_ts(DATE_LONG).date()), [(g[0], g[1]) for g in GAMES + ([HERO] if HERO else [])], STARTERS)
+    NEWS = _DET.get("news") or {}
+    print(f"pregame v3 {NEWS.get('status', 'news not run')}; "
+          f"{'posted number uses it' if NEWS.get('used') else 'posted number does not use it (shadow only)'}", file=sys.stderr)
     MODEL = {k: (100 * p, _R[_ids[k[:3]]], _R[_ids[k[4:]]]) for k, p in _P.items()}   # all games or none
     MODEL_V = "v3"
 except Exception as e:
@@ -455,6 +458,33 @@ def log_model():
     LEDGER.parent.mkdir(parents=True, exist_ok=True)
     with open(LEDGER, "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=["date", "game", "model", "p_home", "starters", "logged_utc"])
+        w.writeheader(); w.writerows(sorted(rows, key=lambda r: (r["date"], r["game"])))
+    log_news(date, now)
+
+
+SHADOW = ROOT / "data" / "models" / "nhl_pregame_news_shadow.csv"
+
+
+def log_news(date, now):
+    """The news-aware number next to the posted one (pregame_v3.USE_NEWS off: shadow only), one row per game, for the
+    forward comparison in docs/whitepapers/review/nhl-injuries.md. Names come from our own player file; the ESPN
+    report itself is not stored in the repo."""
+    import csv
+    if not NEWS.get("p_home"): return
+    by = NEWS.get("teams") or {}
+    who = lambda t, k: "|".join(by.get(t, {}).get("names", {}).get(p, str(p)) for p in by.get(t, {}).get(k, []))
+    rows = [r for r in (csv.DictReader(open(SHADOW)) if SHADOW.exists() else []) if r["date"] != date]
+    for g in GAMES + ([HERO] if HERO else []):
+        k = f"{g[0]}@{g[1]}"
+        if k not in NEWS["p_home"]: continue
+        rows.append(dict(date=date, game=k, p_posted="" if g[4] is None else f"{g[4] / 100:.4f}",
+                         p_news=f"{NEWS['p_home'][k]:.4f}", used=int(bool(NEWS.get("used"))),
+                         away_out=who(g[0], "out") + ("|G:" + who(g[0], "goalies_out") if by.get(g[0], {}).get("goalies_out") else ""),
+                         home_out=who(g[1], "out") + ("|G:" + who(g[1], "goalies_out") if by.get(g[1], {}).get("goalies_out") else ""),
+                         away_back=who(g[0], "back"), home_back=who(g[1], "back"), status=NEWS.get("status", ""), logged_utc=now))
+    with open(SHADOW, "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=["date", "game", "p_posted", "p_news", "used", "away_out", "home_out",
+                                          "away_back", "home_back", "status", "logged_utc"])
         w.writeheader(); w.writerows(sorted(rows, key=lambda r: (r["date"], r["game"])))
 
 

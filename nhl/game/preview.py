@@ -431,6 +431,11 @@ def build(away, home, date, standings, starters=None):
         conf = {t: g["pid"] for t, g in goalies.items() if g["confirmed"]}
         ph, det = pregame_v3.slate(date, [(away, home)], conf)
         p_home, ntrain, model_v = ph[f"{away}@{home}"], det["train_games"], "v3"
+        nd = det.get("news") or {}
+        print(f"pregame v3 {away}@{home}: {nd.get('status', 'news not run')}; news-aware home chance "
+              f"{100 * nd['p_home'][f'{away}@{home}']:.1f}% vs posted {100 * p_home:.1f}%"
+              f"{' (posted)' if nd.get('used') else ' (shadow only)'}" if nd.get("p_home") else
+              f"pregame v3 {away}@{home}: {nd.get('status', 'news not run')}", file=sys.stderr)
     except Exception as e:
         print(f"WARNING: pregame v3 unavailable for {away}@{home} ({type(e).__name__}: {e}); using v2", file=sys.stderr)
         p_home, model_v = pregame.win_prob(lr, R, REV[home], REV[away]), "v2"

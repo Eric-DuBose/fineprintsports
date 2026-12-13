@@ -8,10 +8,11 @@ Method (full write-up: site/src/content/methods/nfl-season-simulation.md):
      The power ratings start from half of last season's rating (PRIOR_CARRY) and this season's games pull them away
      from it (LAM_TEAM sets how hard), so Week 1 has a real opinion instead of picking every home team.
      Tuned walk-forward on 2021-25 (lowest margin error); see prior_ratings().
-  2. Each game: expected margin = home edge + rating gap (+ small rest-days adjustment), minus QB_PTS for a team whose
-     listed starting quarterback is not its usual starter (qb_change: nflverse games.csv names the coming week's
-     starters before kickoff, so only those games can carry it); expected total from the scoring ratings (+ weather
-     when the schedule file has it). Margin ~ Normal(m, 13), total ~ Normal(t, 13.5).
+  2. Each game: expected margin = home edge + rating gap (+ small rest-days adjustment), minus each side's availability
+     loss (expected_margins). Posted: the flat QB_PTS rule for a listed starter who is not the usual one (AVAIL off).
+     In shadow (SHADOW, logged by weekly.py, never posted): the coming week priced per player by availability.py on
+     ratings refit with past quarterback losses added back; it did not pass the Dec 12 Wednesday-listing retest. Expected total
+     from the scoring ratings (+ weather when the schedule file has it). Margin ~ Normal(m, 13), total ~ Normal(t, 13.5).
   3. Each simulated season first draws one rating shock per team (sd 2 points: "we may have this team wrong"), so a
      team's good or bad luck carries across all its games. Then every remaining game is drawn.
   4. Seeds follow the NFL's tiebreaking procedure (Standings, order, seeds below; weekly.py's seed badges use the same
@@ -41,7 +42,15 @@ PRIOR_CARRY = 0.5    # share of last season's power rating carried into this sea
 LAM_TEAM = 8.0       # ridge weight pulling each team toward that start (was 3.0 toward zero, before the carryover)
 PRIOR_LAM = 3.0      # ridge weight used when rating last season itself
 REST_PTS = 0.35      # points per day of rest advantage (capped at 3 days)
-QB_PTS = 3.3         # points off a team whose listed starter is not its usual one (walk-forward fit 2013-2025)
+QB_PTS = 3.3         # the flat rule before the availability model: points off a team whose listed starter is not its usual one
+AVAIL = False        # posted line: player availability (availability.py) instead of the flat QB_PTS rule. Off: the Dec 12 2026
+                     # production-faithful retest did not clear the acceptance test (docs/whitepapers/review/nfl-injuries.md)
+SHADOW = True        # with AVAIL off, run() also prices the coming week with availability and returns it under "shadow"
+                     # (weekly.py stores it in the posted preview's JSON); it never changes a posted number
+STALE_DAYS = 8       # older availability files than this after a failed download are not used
+FETCH_BUDGET_S = 180     # seconds the posted line (AVAIL on) may spend pulling availability files, 3 tries a file
+SHADOW_BUDGET_S = 45     # the shadow's pull: one try a file and 45 seconds in all, so a hung host cannot hold up a post
+                         # (Model Reviewer re-review, Dec 12 2026, finding 2); past it the shadow uses older copies or stops
 
 
 def usual_qb(done):
@@ -66,8 +75,10 @@ def ridge(X, y, lam, prior=None):
     return np.linalg.solve(X.T @ X + np.diag(lam), X.T @ y + lam * prior)
 
 
-def margin_ratings(done, prior=None, lam_team=LAM_TEAM):
-    """Ridge: home margin = hfa*(not neutral) + r_home - r_away, each r pulled toward prior (zeros if None)."""
+def margin_ratings(done, prior=None, lam_team=LAM_TEAM, y=None):
+    """Ridge: home margin = hfa*(not neutral) + r_home - r_away, each r pulled toward prior (zeros if None).
+    y: the home margins to fit (default: the scores; the availability model passes margins with missing players'
+    losses added back, so the ratings describe each team with its regulars)."""
     k = len(TEAMS)
     pr = np.r_[np.zeros(k) if prior is None else np.asarray(prior, float), HFA_PRIOR]
     if not len(done):
@@ -75,7 +86,8 @@ def margin_ratings(done, prior=None, lam_team=LAM_TEAM):
     n = len(done)
     h = done.home_team.map(IX).to_numpy(); a = done.away_team.map(IX).to_numpy()
     X = np.zeros((n, k + 1)); X[np.arange(n), h] = 1; X[np.arange(n), a] = -1; X[:, -1] = (done.location != "Neutral").to_numpy()
-    b = ridge(X, (done.home_score - done.away_score).to_numpy(float), np.r_[np.full(k, lam_team), 20.0], pr)
+    y = (done.home_score - done.away_score).to_numpy(float) if y is None else np.asarray(y, float)
+    b = ridge(X, y, np.r_[np.full(k, lam_team), 20.0], pr)
     return b[:k] - b[:k].mean(), b[-1]
 
 
@@ -292,6 +304,76 @@ def seeds(st):
     return seed
 
 
+def load_availability(season, fetch=True, max_stale_days=STALE_DAYS, budget_s=FETCH_BUDGET_S, tries=3):
+    """(Avail tables, fitted parameters) for the season, pulling this season's nflverse files when they are missing or
+    more than 6 hours old, within budget_s seconds and `tries` attempts a file. A failed or rejected pull keeps the
+    older files (availability.fetch swaps a file only after a complete download that passes its header and row
+    checks): they are used, and the status says how old they are, unless one is missing or older than max_stale_days.
+    Returns ((A, P), "on" or "on (stale: ...)") or (None, reason); with None, run() uses the flat QB_PTS rule and says
+    so in its output and on stdout."""
+    try:
+        import availability as AV
+        note = ""
+        if fetch:
+            st = AV.ensure(season, budget_s=budget_s, tries=tries)
+            lim = f"; time limit of {budget_s:g} s reached" if st.get("timed_out") else ""
+            if st["missing"]: return None, "download failed and no earlier copy of " + ", ".join(st["missing"]) + lim
+            if st["failed"]:
+                old = max(st["age_h"].get(f, 0.0) for f in st["failed"])
+                if old > 24 * max_stale_days: return None, f"download failed and the last good copy is {old / 24:.0f} days old{lim}"
+                note = f" (stale: download failed for {', '.join(st['failed'])}{lim}; using the copy from {old:.0f} hours ago)"
+        A = AV.Avail([season - 1, season]); P = AV.load_params()
+        if not any(k[0] == season for k in A.played) and len(A.snap):
+            return None, f"no {season} snap counts"
+        return (A, P), "on" + note
+    except Exception as e:   # noqa: BLE001 - reported, never silent
+        return None, f"error: {e}"
+
+
+def avail_used(status):
+    """True when the availability model priced the coming week (fresh or stale files); False means the flat rule."""
+    return isinstance(status, str) and status.startswith("on")
+
+
+def expected_margins(allg, season, done, left, avail=None, info_max=None, listed_max=None, carry=True):
+    """Expected home margin of every game in `left`, before the simulation's noise: home edge + rating gap + rest, minus
+    the home side's availability loss plus the away side's. sim.run and pick_record call this one function, so the
+    posted line and its graded record use the same rule.
+
+    avail=None: ratings on raw margins and the flat QB_PTS rule for a listed starter who is not the usual one (the line
+    before the availability model). avail=(Avail, params): for the coming week's games (the earliest week in `left`),
+    ratings fit on margins with each past game's measured losses added back (a rating describes the team with its
+    regulars) and each side's expected loss from availability.py. Later weeks and the playoffs keep the flat rule on
+    raw ratings: carrying absences past the next week did not pass the held-out test (whitepaper, Player availability).
+    Returns {"r", "hfa", "r_raw", "hfa_raw", "m", "lh", "la", "detail", "past", "prior"}: lh/la are the sides' losses in
+    points (positive = weaker), detail the per-side breakdown by group and player (coming week only)."""
+    prior = prior_ratings(allg, season) if carry else None
+    lam = LAM_TEAM if carry else PRIOR_LAM
+    n = len(left); lh = np.zeros(n); la = np.zeros(n); detail = [None] * n; past = {}
+    r0, h0 = margin_ratings(done, prior, lam)
+    usual = usual_qb(done)
+    first = int(left.week.min()) if n else 0
+    now = np.zeros(n, bool)
+    for k, x in enumerate(left.itertuples()):
+        lh[k] = QB_PTS * qb_change(usual, x.home_team, getattr(x, "home_qb_id", None))
+        la[k] = QB_PTS * qb_change(usual, x.away_team, getattr(x, "away_qb_id", None))
+    r, hfa = r0, h0
+    if avail is not None and n:
+        import availability as AV
+        A, P = avail
+        now = (left.week == first).to_numpy()
+        past, pre = AV.losses(A, P, season, done, left[now], info_max, listed_max)
+        r, hfa = margin_ratings(done, prior, lam, y=AV.adjusted_margins(done, past))
+        for k in np.where(now)[0]:
+            d = pre[left.game_id.iloc[k]]; lh[k], la[k] = d["home"][0], d["away"][0]; detail[k] = d
+    m = np.zeros(n)
+    for k, x in enumerate(left.itertuples()):
+        rr, hh = (r, hfa) if now[k] else (r0, h0)
+        rest = np.clip(float(x.home_rest) - float(x.away_rest), -3, 3) if pd.notna(getattr(x, "home_rest", np.nan)) and pd.notna(getattr(x, "away_rest", np.nan)) else 0
+        m[k] = (0 if x.location == "Neutral" else hh) + rr[IX[x.home_team]] - rr[IX[x.away_team]] + REST_PTS * rest - (lh[k] - la[k])
+    return {"r": r, "hfa": hfa, "r_raw": r0, "hfa_raw": h0, "m": m, "lh": lh, "la": la, "detail": detail, "past": past, "prior": prior, "now": now}
+
+
 def win_prob(r, hfa, h, a, neutral=False):
     return 0.5 * (1 + math.erf(((0 if neutral else hfa) + r[h] - r[a]) / SD_MARGIN / math.sqrt(2)))
 
@@ -314,13 +396,29 @@ def playoffs(seed_of, r, hfa, rng):
     return champs, champ
 
 
-def run(games_csv, season=2026, S=10000, seed=7, upcoming_from=None):
+def run(games_csv, season=2026, S=10000, seed=7, upcoming_from=None, avail="auto"):
+    """avail="auto": player availability when AVAIL is on and its data loads (else the flat QB_PTS rule, reported in
+    the output's "availability" field); None: the flat rule; or an (Avail, params) pair."""
     rng = np.random.default_rng(seed)
     allg = pd.read_csv(games_csv, low_memory=False)
     g = allg[(allg.season == season) & (allg.game_type == "REG")].copy()
     g["done"] = g.home_score.notna() & g.away_score.notna()
     done, left = g[g.done], g[~g.done].sort_values(["week", "gameday", "gametime"]).reset_index(drop=True)
-    r0, hfa, off, dfn, mu = fit(done, prior_ratings(allg, season))
+    status, shadow = "off", None
+    if isinstance(avail, str):
+        if AVAIL:
+            avail, status = load_availability(season)
+            if not avail_used(status): print(f"WARNING player availability {status}; using the flat quarterback rule")
+            elif status != "on": print(f"WARNING player availability {status}")
+        else:
+            avail, status = None, "off (flat quarterback rule; sim.AVAIL is False)"
+            if SHADOW and len(left):
+                shadow = shadow_margins(allg, season, done, left)
+    elif avail is not None:
+        status = "on"
+    E = expected_margins(allg, season, done, left, avail)
+    _, _, off, dfn, mu = fit(done, prior_ratings(allg, season))
+    r0, hfa = E["r_raw"], E["hfa_raw"]   # playoff games: raw ratings, as before (absences are not carried that far)
 
     # played games: wins, ties and points by opponent (the tiebreakers need them pairwise)
     W0 = np.zeros((32, 32)); T0 = np.zeros((32, 32)); PF0 = np.zeros((32, 32))
@@ -335,7 +433,6 @@ def run(games_csv, season=2026, S=10000, seed=7, upcoming_from=None):
     GP = (W0 + W0.T + T0).sum(1) + np.bincount(np.r_[hi, ai], minlength=32)   # games each team plays this season
     wins = np.tile(W0.sum(1), (S, 1))
 
-    usual = usual_qb(done)
     # per-sim rating shocks (one per team), carried through every game of that simulated season
     shock = rng.normal(0, RATING_SD, (S, 32))
     G = len(left)
@@ -343,10 +440,7 @@ def run(games_csv, season=2026, S=10000, seed=7, upcoming_from=None):
     for k, x in enumerate(left.itertuples()):
         h, a = hi[k], ai[k]
         neutral = x.location == "Neutral"
-        m = (0 if neutral else hfa) + (r0[h] - r0[a]) + (shock[:, h] - shock[:, a])
-        rest = np.clip(float(x.home_rest) - float(x.away_rest), -3, 3) if pd.notna(x.home_rest) and pd.notna(x.away_rest) else 0
-        m = m + REST_PTS * rest
-        m = m + QB_PTS * (qb_change(usual, x.away_team, getattr(x, "away_qb_id", None)) - qb_change(usual, x.home_team, getattr(x, "home_qb_id", None)))
+        m = E["m"][k] + (shock[:, h] - shock[:, a])   # home edge, ratings, rest and availability (expected_margins)
         t = 2 * mu + 0.75 * (off[h] + dfn[a] + off[a] + dfn[h])   # scoring ratings shrunk 25% more: the additive model overshoots
         if pd.notna(getattr(x, "wind", np.nan)) and x.roof not in ("dome", "closed"):
             t -= min(5.0, max(0.0, (x.wind - 12) * .25))
@@ -381,7 +475,8 @@ def run(games_csv, season=2026, S=10000, seed=7, upcoming_from=None):
         for c in champs: conf[s, c] = True
         sb[s, champ] = True
 
-    out = {"teams": {}, "games": [], "S": S, "ratings": {t: float(r0[IX[t]]) for t in TEAMS}, "hfa": float(hfa)}
+    out = {"teams": {}, "games": [], "S": S, "ratings": {t: float(r0[IX[t]]) for t in TEAMS}, "hfa": float(hfa),
+           "availability": status, "ratings_full_strength": {t: float(E["r"][IX[t]]) for t in TEAMS}, "shadow": shadow}
     for t in TEAMS:
         i = IX[t]
         w = int(round(wins[:, i].mean()))
@@ -407,9 +502,41 @@ def run(games_csv, season=2026, S=10000, seed=7, upcoming_from=None):
                 sw[nm_] = (float(arr[mine, tm].mean()) if mine.any() else 0.0, float(arr[~mine, tm].mean()) if (~mine).any() else 0.0)
             swing[TEAMS[tm]] = sw
         out["games"].append(dict(game_id=x.game_id, week=int(x.week), away=x.away_team, home=x.home_team, p_home=p,
+                                 m_exp=float(E["m"][k]), loss_home=float(E["lh"][k]), loss_away=float(E["la"][k]),
+                                 avail=_brief(E["detail"][k], avail),
                                  fav=TEAMS[fav], score=[int(mode[0]), int(mode[1])], margin_med=float(np.median(M[:, k])),
                                  total_med=float(np.median(T[:, k])), swing=swing))
     return out
+
+
+def shadow_margins(allg, season, done, left):
+    """The availability model's coming-week lines next to the flat rule's, for the shadow log. Never raises: any failure
+    comes back as {"status": reason}."""
+    try:
+        av, st = load_availability(season, budget_s=SHADOW_BUDGET_S, tries=1)
+        if av is None: return {"status": st}
+        E1 = expected_margins(allg, season, done, left, av); E0 = expected_margins(allg, season, done, left, None)
+        rows = []
+        for k, x in enumerate(left.itertuples()):
+            if not E1["now"][k]: continue
+            rows.append({"game_id": x.game_id, "away": x.away_team, "home": x.home_team,
+                         "away_qb": getattr(x, "away_qb_name", None), "home_qb": getattr(x, "home_qb_name", None),
+                         "m_flat": round(float(E0["m"][k]), 2), "m_avail": round(float(E1["m"][k]), 2),
+                         "loss_home": round(float(E1["lh"][k]), 2), "loss_away": round(float(E1["la"][k]), 2),
+                         "avail": _brief(E1["detail"][k], av)})
+        return {"status": st, "params": {k: av[1].get(k) for k in ("beta_qbflag", "beta_qbflag_bins", "beta_qb", "qb_flag_bins", "qb_n0", "qb_prior", "fit_seasons", "version")},
+                "games": rows}
+    except Exception as e:   # noqa: BLE001 - the shadow must never stop a post
+        return {"status": f"error: {e}"}
+
+
+def _brief(d, avail):
+    """Per side: points lost by group and the missing players worth half a point or more (names from nflverse)."""
+    if d is None: return None
+    A = avail[0]
+    return {side: {"loss": round(float(L), 2), "by": {g: round(float(v), 2) for g, v in by.items() if abs(v) >= 0.05},
+                   "players": [(A.names.get(gs, A.inj_names.get(gs, gs)), grp, round(float(p), 2)) for gs, grp, p in sorted(who, key=lambda z: -abs(z[2])) if abs(p) >= 0.5]}
+            for side, (L, by, who) in d.items()}
 
 
 if __name__ == "__main__":

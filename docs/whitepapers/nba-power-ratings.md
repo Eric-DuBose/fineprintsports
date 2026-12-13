@@ -18,15 +18,22 @@ the old recap rating (paired difference -0.0038, 95% interval -0.0052 to -0.0024
 scores 0.2190 against 0.2203 and 0.2211, a sample too small to separate them (intervals include zero). The betting
 market is still well ahead (0.1942 against about 0.203 on 2025-26).
 
+Version 3 (Dec 12, 2026, proposed; waits for Eric's OK): with `models.AVAILABILITY` on, each past game's margin is first
+corrected for the players each team was missing that night, so the rating means "at full strength" and the card charges
+tonight's absences once (model 14 version 3). The rating alone is worse than version 2 (+0.0051 log loss on the test
+seasons) and the pair together is better (-0.0045 [-0.0083, -0.0008] with a simulated morning report); see
+`docs/whitepapers/review/nba-injuries.md`.
+
 ## What it feeds
-- Recap header: "Pregame win chance: Spurs 63.8% (1:1.8, -176)", through `predict.pregame`, which adds the injury cost
+- Recap header: "Pregame win chance: Spurs 64% (1:1.8, -178)" (whole percents since Dec 12, 2026), through `predict.pregame`, which adds the injury cost
   of model 14 when the day's injury report was cached by the card.
 - The tonight card's chance and projected margin (model 14), the start of the recap's swing chart and every player's WPA
   (model 16), the rarity table's pregame margins (model 20) and the Game of the Night's closeness term (model 21).
 - The season simulation's per-game margins and PROJ (model 15).
 For the same game on the same day the recap and the card print the same chance, and the simulation's per-game chance
-equals the card's before injuries: on all 342 games of this season the largest difference is 0 (`upgrades_check.py`,
-`same_game_check`).
+equals the card's (with version 3 the sim adds the same availability term, so it equals the card's final chance; before,
+the card's chance before injuries): on all 355 games of this season the largest difference is 1e-16
+(`upgrades_check.py`, `same_game_check`).
 
 ## Data
 2026-27 finals through December 8 from `nba/data/` (team box scores for possessions, games for dates and scores) and
@@ -56,7 +63,17 @@ team that has a final on the previous Eastern day,
 
 $$\mu = (\hat r_h - \hat r_a + \eta^*)\,\frac{\bar P}{100} - 2.5\,b_h + 2.5\,b_a, \qquad \Pr(\text{home wins}) = \Phi(\mu / 11.5).$$
 
-The card and the recap then subtract each side's injury cost (model 14) from $\mu$ before taking $\Phi$. Fair odds
+**Availability correction (version 3).** With `AVAILABILITY` on, $y_g$ above is replaced by
+$y_g - 0.95\,(z_{g,h} - z_{g,a})\times 100/\mathrm{Poss}_g$, where $z_{g,t}$ is team $t$'s strength with the players it
+had in game $g$ minus its full-strength roster, in points per game, every player valued as of $d$
+(`availability.past_adjustment`; values, roster and minutes rule in the model 14 paper). A player traded away drops out
+of his old team's games, since full strength is the current roster. The multiplier 0.95 was fitted on 2017-18 to
+2021-22 together with the card's 0.7, with the log loss averaged over ten simulated morning reports (leave one season
+out: 0.80 to 1.15). The first pass fitted 1.3 and 0.9 with who actually played, which production never knows; the
+Model Reviewer blocked it on Dec 12. In 2024-25 the realized coefficient was 0.13 (se 0.31): the correction credits a
+team for players it sits on purpose (see the model 14 review).
+
+The card and the recap then add each side's availability term (model 14) to $\mu$ before taking $\Phi$. Fair odds
 against are $(1-p)/p$; the moneyline is $+100(1-p)/p$ for an underdog and $-100\,p/(1-p)$ for a favorite. On opening
 night the ratings are the prior itself, so a game has a real chance rather than 50%; the recap says "opening night, rated
 on last season".
@@ -76,8 +93,8 @@ games pin it down poorly; the fitted edge alone swung from -3.0 to +9.4 points i
 ## Assumptions
 Team strength is additive and the same at home and away except for one league-wide home edge; margins are normal around
 the forecast; a game played 40 days ago carries half the weight of last night's; last season's rating, halved, is a fair
-starting point; a back-to-back costs the same for every team. Player-level information enters only through the injury
-cost of model 14.
+starting point; a back-to-back costs the same for every team. Player-level information enters through the availability correction
+above and model 14's availability term (version 2: only through model 14's box-score injury cost).
 
 ## Validation
 Method: walk-forward. Before every game date the rating is refitted with games strictly before that date, exactly as
@@ -184,7 +201,9 @@ rates itself (`audit_checks.py`). Opening night (October 20) gives finite chance
 - The public Methods page described two ratings. Rewritten Dec 9 for the shared rating.
 
 ## Limitations
-It knows nothing about rest beyond back-to-backs, travel or trades, and injuries only through model 14's box-score cost.
+It knows nothing about rest beyond back-to-backs or travel. With version 3, trades and injuries enter through the player
+values; a player hurt since before opening night joins the roster only when he first appears, and his return lifts the
+team's rating at once.
 Pace is the league mean, not the two teams' pace (this only scales the margin). The prior file has to be replaced each
 summer. Home edges that change within a season are absorbed slowly. The market is far ahead.
 
@@ -204,6 +223,7 @@ python nba/review/upgrades_check.py     # about 10 minutes: acceptance test, sam
 python nba/review/hist_ratings.py       # grid and back-to-back effect
 python nba/review/hist_tune.py          # candidate configurations, market
 python nba/review/hca_path.py
+python nba/review/inj_eval.py           # version 3 (after inj_games.py; see review/nba-injuries.md)
 ```
 
 ## Version history
@@ -212,3 +232,5 @@ python nba/review/hca_path.py
 - 2.0 (Dec 9, 2026): replaced by the shared rating (fading prior, real margin, home edge half fixed at 2.5 per 100,
   back-to-back 2.5, scale 11.5), now used by the recap, the card and the simulation. Approved by Eric on the condition that
   it beat the old recap and card ratings on held-out games; it did (tables above).
+- 3.0 (Dec 12, 2026, proposed; waits for Eric): availability correction of each game's margin (`models.AVAILABILITY`,
+  K_R 0.95 after the Dec 12 retest; first pass 1.3), shipped together with model 14 version 3. `False` reproduces 2.0 exactly (`common.check_against_repo`).

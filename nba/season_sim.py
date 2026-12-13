@@ -20,7 +20,18 @@ Method
   4. Game result: margin = expected + both teams' shocks + game noise. The game noise sd is sqrt(11.5^2 - shock
      variance), so that, averaged over the shocks, every game's home win chance is Phi(margin / 11.5): the same number
      the card prints. (Until Dec 9 2026 the noise was 13.5 on top of the shocks, which pulled every game toward 50-50.)
-  5. A team that is short of 82 listed games (NBA Cup knockout nights show TBD until the bracket is set) is given the
+  5. Availability (Dec 12 2026, with models.AVAILABILITY): the rating is a full-strength rating, so each game also
+     gets 0.7 x the two teams' expected availability gap (capped at 12 points), the same term the card uses
+     (availability.future). A player on ESPN's report as out whose comment gives a time ("re-evaluated in four
+     weeks", "out for the season") keeps tonight's chance of sitting until that date; the date is counted from when
+     the news first appeared (the first saved report with the same comment, ESPN's entry date, or a date written in the
+     comment), not from today, so an unchanged comment keeps its date, and a comment is ignored once he has played
+     since. After the date, and for anyone out with no date or missing recent games without a listing, each next game
+     is missed with the streak chance q(k), q(k + 1), ... (0.54 after one missed game up to 0.966 after 21+), so short
+     absences fade within a week or two and long ones last. Everyone else plays. The report used is the one saved for
+     the date (never fetched here); nba-daily fetches it before this runs, and run()["_meta"]["report"] says which
+     file was read (nba/one_number.py checks it against the card's).
+  6. A team that is short of 82 listed games (NBA Cup knockout nights show TBD until the bracket is set) is given the
      missing games against an average opponent on a neutral floor.
 Projected record = mean simulated wins, rounded, and 82 minus that. The 10th-90th percentile range is kept too.
 """
@@ -106,6 +117,37 @@ def strength(asof):
     return r, hca, pace, se
 
 
+def report_info(asof):
+    """Which injury report the sim reads for `asof`: the file the daily run saved before the sim (nba-daily.yml fetches it
+    first), its entry count and a hash, so nba/one_number.py can confirm the card read the same one."""
+    import hashlib
+    f = ROOT / "data" / f"injuries_{asof}.json"
+    if not f.exists():
+        return {"date": asof, "file": None, "entries": 0, "sha1": None}
+    b = f.read_bytes()
+    return {"date": asof, "file": f.name, "entries": len(json.loads(b)), "sha1": hashlib.sha1(b).hexdigest()}
+
+
+def availability_terms(asof, games):
+    """{(date, home, away): points added to the home margin} from availability.future (house abbreviations in and
+    out); empty when models.AVAILABILITY is off."""
+    if not M.AVAILABILITY or not games:
+        return {}
+    import availability as AV
+    import predict as P
+    from teams import ESPN_ABBR
+    to_espn = {v: k for k, v in ESPN_ABBR.items() if k not in ("PHO", "BRK", "CHO")}
+    code = lambda t: to_espn.get(t, t)
+    inj = P.fetch_injuries(asof, fetch=False)
+    eg = [(d, code(h), code(a)) for d, h, a in sorted(games)]
+    F = AV.future(asof, inj, eg)
+    idx, out = {}, {}
+    for (d, h, a), (_, eh, ea) in zip(sorted(games), eg):
+        jh = idx[eh] = idx.get(eh, -1) + 1; ja = idx[ea] = idx.get(ea, -1) + 1
+        out[(d, h, a)] = AV.margin_effect(F[eh][jh], F[ea][ja])
+    return out
+
+
 def run(asof, base, S=S_DEFAULT, seed=7, games=None, rating=None, fill=True):
     """base: {team: (w, l)} official records before asof. Returns {team: {...}} with projected record and range."""
     rng = np.random.default_rng(seed)
@@ -119,6 +161,7 @@ def run(asof, base, S=S_DEFAULT, seed=7, games=None, rating=None, fill=True):
     for x in G.itertuples():
         played.setdefault(abbr(x.home), set()).add(x.date_et); played.setdefault(abbr(x.away), set()).add(x.date_et)
     b2b = back_to_backs(games, played)
+    avail = availability_terms(asof, games)
 
     rat = np.array([r.get(t, 0.0) for t in teams]); sd = np.array([se.get(t, 3.0) for t in teams])
     shock = rng.normal(0, 1, (S, n)) * sd                       # one draw per team per simulated season
@@ -129,6 +172,7 @@ def run(asof, base, S=S_DEFAULT, seed=7, games=None, rating=None, fill=True):
     for d, h, a in games:
         i, j = ix[h], ix[a]
         m = (rat[i] - rat[j] + hca) * pace / 100 + (B2B if (d, a) in b2b else 0) - (B2B if (d, h) in b2b else 0)
+        m += avail.get((d, h, a), 0.0)
         noise = math.sqrt(max(SIGMA ** 2 - (sd[i] ** 2 + sd[j] ** 2) * (pace / 100) ** 2, MIN_NOISE ** 2))
         mm = (m + (shock[:, i] - shock[:, j]) * pace / 100) + rng.normal(0, noise, S)
         hw = mm > 0
@@ -150,7 +194,8 @@ def run(asof, base, S=S_DEFAULT, seed=7, games=None, rating=None, fill=True):
         out[t] = {"proj_w": mw, "proj_l": SEASON_GAMES - mw, "mean_w": float(w.mean()),
                   "p10": int(np.percentile(w, 10)), "p90": int(np.percentile(w, 90)),
                   "listed": int(count[k]), "left": int(left[k]), "rating": float(rat[k])}
-    out["_meta"] = {"S": S, "asof": asof, "hca": hca, "pace": pace, "games": len(games)}
+    out["_meta"] = {"S": S, "asof": asof, "hca": hca, "pace": pace, "games": len(games),
+                    "report": report_info(asof) if M.AVAILABILITY else None}
     out["_games"] = p_game                                       # (date, home, away, home win chance) per listed game
     return out
 
@@ -176,14 +221,14 @@ def validate(cuts=("2026-11-10", "2026-11-17", "2026-11-24")):
                 pf[me] = pf.get(me, 0) + us; pa[me] = pa.get(me, 0) + them
         games = [(x.date_et, abbr(x.home), abbr(x.away)) for x in after.itertuples()]
         sim = run(cut, rec, S=2000, games=games, fill=False)
-        # exact per-game probabilities from the same model (no shocks) for the Brier score
-        r, hca, pace, _ = strength(cut)
+        # exact per-game probabilities from the same model (no shocks) for the Brier score: the chance run() prints
+        # for each game (rating, home edge, back-to-backs and, since Dec 12 2026, the availability term)
+        pg = {(d, h, a): p for d, h, a, p in sim["_games"]}
         actual = {t: 0 for t in rec}; ng = {t: 0 for t in rec}
         for x in after.itertuples():
             h, a = abbr(x.home), abbr(x.away); hw = x.home_score > x.away_score
             actual[h] += hw; actual[a] += not hw; ng[h] += 1; ng[a] += 1
-            m = (r.get(h, 0) - r.get(a, 0) + hca) * pace / 100
-            ph = 0.5 * (1 + math.erf(m / (SIGMA * math.sqrt(2))))
+            ph = pg[(x.date_et, h, a)]
             gp_ = {t: sum(rec[t]) for t in (h, a)}
             pct = {t: rec[t][0] / gp_[t] for t in (h, a)}
             fpr = {t: OLD.fpr((pf[t] - pa[t]) / gp_[t], gp_[t]) for t in (h, a)}

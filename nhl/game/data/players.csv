@@ -557,7 +557,7 @@ player_id,name,team_id,pos,hand
 8477968,Alex Nedeljkovic,28,G,L
 8477969,Marcus Pettersson,3,D,L
 8477970,Vitek Vanecek,13,G,L
-8477971,Andreas Englund,17,D,L
+8477971,Andreas Englund,20,D,L
 8477974,Ryan MacInnis,7,C,L
 8477979,Nicolas Aube-Kubel,3,R,R
 8477981,Roland McKeown,18,D,R
@@ -820,7 +820,7 @@ player_id,name,team_id,pos,hand
 8479419,Brett Murray,7,L,L
 8479420,Tage Thompson,7,C,R
 8479421,Jacob Moverare,26,D,L
-8479423,Alex Nylander,10,L,R
+8479423,Alex Nylander,20,L,R
 8479425,Filip Hronek,23,D,R
 8479439,Jacob MacDonald,28,D,L
 8479442,Troy Stecher,10,D,R
@@ -852,7 +852,7 @@ player_id,name,team_id,pos,hand
 8479574,Mikhail Berdin,52,G,L
 8479576,Vincent Desharnais,15,D,R
 8479578,Casey Fitzgerald,13,D,R
-8479580,Dylan Gambrell,9,C,R
+8479580,Dylan Gambrell,30,C,R
 8479581,Jack LaFontaine,12,G,L
 8479587,Rhett Gardner,4,C,L
 8479591,Michael Eyssimont,6,C,L
@@ -1024,7 +1024,7 @@ player_id,name,team_id,pos,hand
 8480798,Philipp Kurashev,16,C,L
 8480800,Quinn Hughes,30,D,L
 8480801,Brady Tkachuk,13,L,L
-8480802,Ryan McLeod,7,C,L
+8480802,Ryan McLeod,3,C,L
 8480803,Evan Bouchard,22,D,R
 8480806,Isac Lundeström,29,C,L
 8480807,Mattias Samuelsson,7,D,L
@@ -1267,7 +1267,7 @@ player_id,name,team_id,pos,hand
 8482055,Drew O'Connor,23,L,L
 8482061,Brandon Biro,7,L,L
 8482062,Cole Smith,16,R,L
-8482067,Connor Mackey,3,D,L
+8482067,Connor Mackey,16,D,L
 8482070,Mitchell Chaffee,2,R,R
 8482072,Jack Ahcan,18,D,L
 8482073,Braden Schneider,3,D,R
@@ -1386,7 +1386,7 @@ player_id,name,team_id,pos,hand
 8482528,Cale Morris,16,G,L
 8482623,Josh Dunne,7,C,L
 8482624,Daniil Miromanov,20,D,R
-8482634,Alex Steeves,10,C,L
+8482634,Alex Steeves,6,C,L
 8482635,Mike Hardman,1,L,L
 8482641,Matt Kiersted,30,D,L
 8482642,Adam Scheel,25,G,L
@@ -1605,7 +1605,7 @@ player_id,name,team_id,pos,hand
 8483841,Xavier Parent,1,C,L
 8483890,Braeden Bowman,54,R,R
 8483920,Pierrick Dube,15,R,R
-8483930,Ivan Ivan,21,C,L
+8483930,Ivan Ivan,6,C,L
 8484125,Hunter McKown,29,C,R
 8484135,Parker Ford,52,C,R
 8484136,Max Sasson,3,C,L

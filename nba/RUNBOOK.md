@@ -70,6 +70,13 @@ the ratings did not help out of sample, so it is shown, not added. Injuries use 
 (`nba/data/injuries_<date>.json`); the cost per player is a heuristic (Game Score over replacement), untested for lack of history.
 Refit the 30% and the shrink constants as the season grows.
 
+One number per game (`nba/one_number.py`, run by "NBA daily" after the card renders): the season sim's chance for
+tonight's games must equal the card's. A slate game missing from `nba/data/schedule.csv` is only a warning. A real
+mismatch re-runs the standings once; if it still fails (or the check crashes), the tonight card is held: it is moved to
+`graphics/nba/held/nba_tonight_<date>.png`, the standings and the day's data still commit, and the run ends red. To
+release it after a look, move the PNG back to `graphics/nba/tonight/` and run "Post NBA daily graphics" (nba-tonight)
+by hand. Test the paths with `python nba/review/workflow_replay.py` (nothing in the checkout is written).
+
 ## Standings PROJ (season simulation)
 `nba/standings.py` calls `nba/season_sim.py`, which needs `nba/data/schedule.csv` (remaining games). The "NBA daily" and
 "NBA data" workflows write it with `python nba/schedule.py`. If the standings CSV is newer than the schedule, the sim

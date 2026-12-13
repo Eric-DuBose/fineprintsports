@@ -34,7 +34,7 @@ fixed before a review starts and change only with Eric's OK (log the change in C
 | # | Check | Pass when |
 |---|---|---|
 | 1 | Beats what it replaces | Paired log-loss gain on unseen games, 95% interval excludes a loss (Eric, Dec 9) |
-| 2 | Calibrated in every test season | Calibration slope 95% interval contains 1 and intercept within ±0.10 logit, in EACH test season, not only pooled; no reliability bin with 100+ games off by more than 5 points |
+| 2 | Calibrated in every test season | Calibration slope 95% interval contains 1 and calibration intercept 95% interval contains 0, in EACH test season, not only pooled; no reliability bin with 100+ games off by more than 5 points. Report the intercept and its interval every time; an intercept beyond ±0.10 logit is listed as a caveat even when the interval passes (Eric, Dec 12: noise-aware test replaces the fixed ±0.10 rule) |
 | 3 | No input runs away | Each input other than the core rating moves an even game by at most 10 points (0.40 logit) at its 1st and 99th percentile gap this season; anything larger needs a written reason the reviewer accepts |
 | 4 | Sharpness in line with the market | Spread of our win chances (SD of logit) within ±20% of the no-vig market's over the trailing 30 days, once we have 30 days of lines. Benchmark only: lines never enter a posted number |
 | 5 | Survives a real slate | Reviewer replays the last posted slate and the season's 10 most lopsided calls; every one is explained by its input contributions and none reads as silly to a sharp fan |

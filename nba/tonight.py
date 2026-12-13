@@ -213,11 +213,17 @@ def cells(stat, tabs, code, better_hi, fmt):
 
 # ---------- notes for the card ----------
 def inj_note(team_name, rows, cost):
+    """'Hawks without CJ McCollum (out, −2)'. Labels come from predict.py: out, suspended, day-to-day, or
+    'missed last N' for a player not on the report who sat his team's recent games (availability.py)."""
     if not rows:
         return None
-    lab = lambda s: "out" if "out" in s.lower() else "suspended" if "suspen" in s.lower() else "questionable"
-    bits = ", ".join(f"{html.escape(n)} ({lab(s)}, −{p:.1f})" for n, s, p in rows[:3])
-    return f"<b>{html.escape(team_name)}</b> without {bits}" if all(lab(s) != "questionable" for _, s, _ in rows[:3]) else f"<b>{html.escape(team_name)}</b>: {bits}"
+    def lab(s):
+        s = s.lower()
+        return ("out" if s == "out" or s.startswith("out") else "suspended" if "suspen" in s
+                else s if s.startswith("missed") else "day-to-day")
+    bits = ", ".join(f"{html.escape(n)} ({lab(s)}, −{p:.0f})" for n, s, p in rows[:3])   # whole points
+    sure = all(lab(s) in ("out", "suspended") for _, s, _ in rows[:3])
+    return f"<b>{html.escape(team_name)}</b> without {bits}" if sure else f"<b>{html.escape(team_name)}</b>: {bits}"
 
 
 def h2h_note(A, H, date):
@@ -300,7 +306,7 @@ def prepare(date):
     xmargins()   # bring the shot-quality cache up to date for the stat tables
     rating = P.ratings(str(date)); prof = P.profile(str(date))
     inj = P.fetch_injuries(date)
-    vals = P.player_values(str(date)) if inj else None
+    vals = P.player_values(str(date)) if (inj and not M.AVAILABILITY) else None   # the legacy cost only
     for g in games:
         h, a = TO_ESPN.get(g["home"], g["home"]), TO_ESPN.get(g["away"], g["away"])
         g["b2b"] = [t for t in (g["away"], g["home"]) if M.back_to_back(TO_ESPN.get(t, t), str(date))]
@@ -308,8 +314,51 @@ def prepare(date):
                               b2b=[TO_ESPN.get(t, t) for t in g["b2b"]], inj=inj, vals=vals,
                               neutral=cup.neutral(date, h, a))
         g["p_home"], g["margin"] = g["pred"]["p_home"], g["pred"]["margin"]
+        # availability term above 4 points: a human look before the post (Model Reviewer F3, Dec 12 2026)
+        term = g["pred"].get("inj_pts_away", 0) - g["pred"].get("inj_pts_home", 0)
+        if M.AVAILABILITY and abs(term) > 4:
+            print(f"::notice::NBA {g['away']} at {g['home']}: availability moves the margin {term:+.1f} points; "
+                  "check the injury notes before the 5 PM post")
+    try:
+        shadow_log(date, games, inj)
+    except Exception as e:  # noqa: BLE001  (the card never waits on the shadow log)
+        print("availability shadow log failed:", e)
     rk = {c: i for i, c in enumerate(prof.net.sort_values(ascending=False).index)}
     return T, rows, games, rk, inj, stat_tables(date)
+
+
+SHADOW = ROOT / "data" / "availability_shadow.csv"
+
+
+def shadow_log(date, games, inj):
+    """Pre-registered forward test (Dec 12 2026, docs/whitepapers/review/nba-injuries.md): for every game on the card,
+    the posted home chance and the one the other availability path gives (models.AVAILABILITY flipped: version 3 or
+    the Dec 9 Game Score cost), from the same report. Never posted; scored at each monthly run. One row per game and
+    date (a re-render replaces the day's rows)."""
+    import predict as P
+    import models as M
+    on = M.AVAILABILITY
+    other = {}
+    try:
+        M.AVAILABILITY = not on
+        rt = P.ratings(str(date))
+        vals = P.player_values(str(date)) if (inj and not M.AVAILABILITY) else None
+        for g in games:
+            h, a = TO_ESPN.get(g["home"], g["home"]), TO_ESPN.get(g["away"], g["away"])
+            other[(g["away"], g["home"])] = P.predict(h, a, str(date), rating=rt, b2b=[TO_ESPN.get(t, t) for t in g["b2b"]],
+                                                      inj=inj, vals=vals, neutral=cup.neutral(date, h, a))["p_home"]
+    finally:
+        M.AVAILABILITY = on
+    cols = ["date", "away", "home", "posted", "p_v3", "p_v2", "report_entries"]
+    old = [r for r in csv.DictReader(open(SHADOW))] if SHADOW.exists() else []
+    old = [r for r in old if r["date"] != str(date)]
+    for g in games:
+        mine, oth = g["p_home"], other[(g["away"], g["home"])]
+        old.append({"date": str(date), "away": g["away"], "home": g["home"], "posted": "v3" if on else "v2",
+                    "p_v3": f"{(mine if on else oth):.6f}", "p_v2": f"{(oth if on else mine):.6f}",
+                    "report_entries": len(inj or [])})
+    with open(SHADOW, "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=cols); w.writeheader(); w.writerows(old)
 
 
 def card(g, A, H, sc, date, tabs, dens, rk, n_games=0):
@@ -480,14 +529,15 @@ def render(date, headline, out, source):
     last = date - dt.timedelta(days=1)
     # say injuries were counted only when at least one reported player was actually priced into a win chance
     priced = any(g["pred"]["inj_home"] or g["pred"]["inj_away"] for g in games)
-    inj_txt = " Injuries: ESPN report at the time of publishing; players out cost their team points over a replacement." if priced else ""
+    inj_txt = (" Injuries: ESPN report at the time of publishing and recent games missed; each absence is priced by the"
+               " player's box-score value (Game Score) and the minutes his replacements take." if priced else "")
     tall = 580 if n == 1 else 1500   # a one-game card (the Cup final) would leave the page empty
     page = f"""<!doctype html><html><head><meta charset="utf-8"><style>{CSS}.page{{height:{tall}px}}{'.grid.allfull>.card{flex:0 0 auto}' if n == 1 else ''}</style></head><body><div class="page full">
     {masthead_html("basketball", size=40, word=24, center=day)}
     <header class="top"><div class="kicker">TONIGHT · {n} GAME{'' if n == 1 else 'S'}</div><h1>{headline or 'NBA Schedule'}</h1></header>
     <div class="grid{" allfull" if not rest else ""}">{cards}</div>
     <footer>
-      <div><b>Model:</b> Fine Print team ratings (scoring margin against the schedule, last season's rating early on), home court (none in the neutral-site Cup final), back-to-backs{', injuries' if priced else ''};
+      <div><b>Model:</b> Fine Print team ratings (scoring margin against the schedule, adjusted for who played; last season's rating early on), home court (none in the neutral-site Cup final), back-to-backs{', injuries' if priced else ''};
         projected score from pace, offense and defense. <b>Rank:</b> among 30 teams, 1st is best (lowest for defense and turnovers). <b>Last 10:</b> the arrow shows better or worse than the season.
         <b>Shot-quality margin:</b> expected margin from the shots taken.{inj_txt}</div>
       <div style="text-align:right;white-space:nowrap">Standings through {last:%b} {last.day}<br>Data: {html.escape(source)}</div>

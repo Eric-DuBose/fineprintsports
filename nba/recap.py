@@ -368,12 +368,14 @@ lsc = (f'<table class="ls"><tr><th></th>{qh}<th>T</th></tr>'
                  for t, L in sorted(((A, lines_a), (H, lines_h)), key=lambda x: x[0] != WIN)) + "</table>")
 REC = {H: g.home_record, A: g.away_record}
 def odds(t):
-    p = pre_h if t == H else 1 - pre_h
+    # whole percents (Model Reviewer, Dec 12 2026: a pregame chance is not known to a tenth of a point); the odds and
+    # the moneyline are worked from the rounded percent so the three agree
+    p = min(99, max(1, round(100 * (pre_h if t == H else 1 - pre_h)))) / 100
     r_ = (1 - p) / p                     # odds against
     f = lambda x: f"{x:.1f}".rstrip("0").rstrip(".")
     frac = f"{f(r_)}:1" if r_ >= 1 else f"1:{f(1 / r_)}"
     ml = f"+{100 * r_:.0f}" if r_ >= 1 else f"−{100 / r_:.0f}"
-    return f'<b style="color:{COL[t]}">{NICK[t]}</b> {100 * p:.1f}% ({frac}, {ml})'
+    return f'<b style="color:{COL[t]}">{NICK[t]}</b> {100 * p:.0f}% ({frac}, {ml})'
 when = pd.Timestamp(DATE).strftime("%A, %B %-d, %Y")
 kicker = STORY.get("kicker", f"{NICK[WIN]} win").upper()
 _gf = ROOT / "data" / f"gotn_{DATE}.json"
@@ -486,7 +488,8 @@ if(gap>8&&top.length){{const add=Math.min(gap/top.length,30);top.forEach(e=>{{e.
 const ov=await p.evaluate(()=>Math.max(...[...document.querySelectorAll('.sec')].map(e=>e.getBoundingClientRect().bottom))-document.querySelector('.foot').getBoundingClientRect().top);
 console.log('overlap px',ov.toFixed(1));await p.screenshot({{path:{json.dumps(str(OUT))}}});await b.close();}})();'''
 subprocess.run(["node", "-e", js], check=True)
-facts = {"game": GID, "date": DATE, "score": SC, "pregame_home": pre_h, "pregame_margin_home": round(pre_m, 1),
+facts = {"game": GID, "date": DATE, "score": SC, "pregame_home": round(pre_h, 2), "pregame_margin_home": int(round(pre_m)),
+         # pregame_margin_home in whole points, like every number the card prints (Model Reviewer C4, Dec 12 2026)
          "pregame_injuries": {H: PRE["inj_home"], A: PRE["inj_away"]}, "low": [low_w, clock(LOW), int(LOW.margin)],
          "swings": [(clock(r), r.text, round(r.dwp, 3)) for _, r in swings.iterrows()], "four_factors": ff,
          "fine_print_margin": {"team": fpm_lead, "points": round(abs(float(xm)), 1)}, "luck3": luck3, "luckft": luckft, "win": WIN, "lose": LOSE, "nick": NICK, "gotn": GOTN,

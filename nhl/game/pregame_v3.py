@@ -34,6 +34,7 @@ import numpy as np, pandas as pd
 from sklearn.linear_model import LogisticRegression
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 import xg
+import availability as AV
 
 DATA = xg.DATA
 ID = {1: "NJD", 2: "NYI", 3: "NYR", 4: "PHI", 5: "PIT", 6: "BOS", 7: "BUF", 8: "MTL", 9: "OTT", 10: "TOR", 12: "CAR",
@@ -54,7 +55,9 @@ P = dict(m_prior=20.0, regress=0.5,          # v2 xG rating (kept: no setting be
          gk_k=1500.0, gk_mu=0.0, gk_decay=1.0,  # goalie: prior shots, weight per season back
          st_m=20.0,                          # special teams: prior games
          pv_k=10.0, pv_w=0.5, pv_rep=0.7,    # player value: prior games, last-season weight, replacement = .7 x position mean
-         fin_m=40.0)                         # finishing
+         fin_m=40.0,                         # finishing
+         lu_kind="v3", lu_ref="last10")      # skater value and lineup reference (nhl/game/availability.py); these
+                                             # defaults reproduce v3 as posted through Dec 12
 # Inputs. FEATS passed the review's gate (a 95% interval excluding a loss on BOTH 2025-26 and 2026-27); FEATS_ERIC
 # is the five-input model Eric asked for (xG, goalie, special teams, lineup, back-to-back), better on all seasons
 # together and on 2026-27 but worse on 2025-26. Which one ships is Eric's call: docs/whitepapers/review/nhl-pregame-v3.md
@@ -312,9 +315,11 @@ def build(sh=None, sw=None):
 B2B_BACKUP = True   # set False to reproduce the Dec 11 projection
 
 
-def projected_starters(G, LU):
+def projected_starters(G, LU, gk_out=None):
     """{(gid, team): goalie} for every game: the team's most frequent starter over its previous 10 games (ties: the
-    most recent of them), from games that started earlier. What the model assumes before the NHL confirms a starter."""
+    most recent of them), from games that started earlier. What the model assumes before the NHL confirms a starter.
+    gk_out: optional {(gid, team): goalies reported out} (injury report, nhl/game/news.py; or availability.sim_news in
+    the backtest); a goalie reported out is never projected while another goalie of the last 10 starts is available."""
     st = LU[(LU.pos == "G") & (LU.starter == 1)].drop_duplicates(["game_id", "team_id"])
     st = dict(zip(zip(st.game_id, st.team_id), st.player_id))
     out = {}
@@ -325,6 +330,10 @@ def projected_starters(G, LU):
                 last = hist[-10:]
                 cnt = {}
                 for g_ in last: cnt[g_] = cnt.get(g_, 0) + 1
+                gone = set((gk_out or {}).get((gid, team), ()))
+                if gone and any(g_ not in gone for g_ in cnt):
+                    cnt = {g_: c for g_, c in cnt.items() if g_ not in gone}
+                    last = [g_ for g_ in last if g_ not in gone]
                 top = max(cnt.values())
                 pick = [g_ for g_ in last if cnt[g_] == top][-1]
                 # second night of a back-to-back: teams usually rest last night's starter (Model Reviewer, Dec 12: the
@@ -342,17 +351,21 @@ def projected_starters(G, LU):
     return out
 
 
-def features_v3(B, starters=None, lineups=None, p=P, actual=True):
+def features_v3(B, starters=None, lineups=None, p=P, actual=True, news=None):
     """One row per game (index gid) with every candidate gap. B from build().
     starters: optional {(gid, team_id): goalie_id} for games not played yet (confirmed starters); finished games use
     the actual starter; anything missing is projected (projected_starters).
     lineups: optional {(gid, team_id): [skater ids]}; missing lineups are projected as the team's last lineup.
     actual=False ignores who actually started and dressed in every game (the review's "projected" check: what the
-    number would have been from projections alone); history still uses the real games."""
+    number would have been from projections alone); history still uses the real games.
+    news: optional {(gid, team_id): (skaters out, skaters back, goalies out)} from the injury report
+    (nhl/game/news.py) or its backtest stand-in (availability.sim_news). With news, a game without a known lineup is
+    projected by availability.project_lineup instead of repeating the last lineup, and a goalie reported out is not
+    projected to start. Without news (and with p's default lu_kind and lu_ref) the numbers are v3's as of Dec 12."""
     G, sh, LU = B["G"], B["sh"], B["LU"]
     L = team_inputs(G, sh, p, B.get("sw"))
     Gi = G.set_index("gid")
-    starters_all = projected_starters(G, LU)
+    starters_all = projected_starters(G, LU, {k: v[2] for k, v in news.items()} if news else None)
     if actual:
         st = LU[(LU.pos == "G") & (LU.starter == 1)].drop_duplicates(["game_id", "team_id"])
         starters_all.update({(g_, t_): pl for g_, t_, pl in zip(st.game_id, st.team_id, st.player_id)})
@@ -361,7 +374,15 @@ def features_v3(B, starters=None, lineups=None, p=P, actual=True):
     L["gk"] = [gk[(g_, t_)] * UNBLK_PER_GAME for g_, t_ in zip(L.gid, L.team)]
     L["gk_id"] = [starters_all.get((g_, t_), np.nan) for g_, t_ in zip(L.gid, L.team)]
     sk = player_values(LU, sh, G, p)
-    lu, lue, miss = lineup_inputs(L, sk, lineups, actual)
+    if p.get("lu_kind", "v3") == "v3" and p.get("lu_ref", "last10") == "last10" and not news:
+        lu, lue, miss = lineup_inputs(L, sk, lineups, actual)      # v3 exactly as posted through Dec 12
+    else:
+        sk = AV.toi_rates(sk, p)
+        betas = AV.lineup_betas(sk, L)
+        sk = AV.values(sk, p, betas)
+        mode = "actual" if actual else ("news" if news else "last")
+        lu, lue, miss = AV.lineup_inputs(L, sk, p, AV.replacement(sk, p, betas), lineups, mode, news)
+        L.attrs["betas"] = betas
     key = list(zip(L.gid, L.team))
     L["lu"] = [lu.get(k, np.nan) for k in key]
     L["lu_exp"] = [lue.get(k, np.nan) for k in key]
@@ -499,11 +520,35 @@ def _goalie_id(LU, team_id, who):
         return int((mine if len(mine) else g).sort_values("game_id").player_id.iloc[-1])
 
 
+# Pregame news (nhl/game/news.py, docs/whitepapers/review/nhl-injuries.md). slate() fetches the ESPN injury report
+# and computes a second, news-aware number for every game (tonight's lineup = last lineup minus players reported out,
+# plus players reported back; goalies reported out are not projected). USE_NEWS False (as of Dec 12): the posted
+# number stays v3 as posted through Dec 12 and the news number is only logged (details["news"], the shadow ledger
+# data/models/nhl_pregame_news_shadow.csv) until Eric decides. The Dec 12 backtest found no measurable difference
+# either way. NEWS False skips the fetch entirely.
+NEWS = True
+USE_NEWS = False
+
+
+def news_inputs(B, date, gids, by):
+    """features_v3's news dict {(gid, team_id): (out, back, goalies_out)} and confirmed starters from news.news_for."""
+    ids = {**REV, "UTA": 68}
+    nw, st = {}, {}
+    for k, gid in gids.items():
+        for t in (k[:3], k[4:]):
+            v = by.get(t)
+            if not v: continue
+            nw[(gid, ids[t])] = (set(v["out"]), set(v["back"]), set(v["goalies_out"]))
+            if v.get("starter"): st[(gid, ids[t])] = v["starter"]
+    return nw, st
+
+
 def slate(date, matchups, starters=None):
     """Home win chance for each (away, home) abbreviation pair playing on `date` (YYYY-MM-DD, ET game date).
     starters: optional {team abbr: goalie id or full name}, the confirmed starters; anyone not given is projected.
     Fit on every finished game from earlier dates. Returns ({"AWY@HOM": p_home}, details) or raises: the callers
-    show "win chance unavailable" rather than a stand-in number."""
+    show "win chance unavailable" rather than a stand-in number. details["news"]: the injury report's status line,
+    each team's players out and back, and the news-aware number for every game (posted only when USE_NEWS)."""
     if "B" not in _B: _B["B"] = build()
     B = _B["B"]
     G, day = B["G"], pd.Timestamp(date)
@@ -525,9 +570,32 @@ def slate(date, matchups, starters=None):
             if len(last) and (day - last.day.iloc[0]).days <= 1 and (int(last.gid.iloc[0]), t) not in started:
                 raise ValueError(f"pregame v3: {k}: last night's game {int(last.gid.iloc[0])} has no starting goalie in "
                                  "lineups_*.csv.gz (data pull late or failed?); rerun nhl/game/fetch_games.py first")
+    nd, by = dict(status="news off (pregame_v3.NEWS False)", used=False), {}
+    if NEWS:
+        try:
+            import news as NW
+            by, status = NW.news_for(date, list(matchups), B["LU"], G)
+            nd = dict(status=status, used=False, teams=by)
+        except Exception as e:  # noqa: BLE001  the posted number never waits on the news
+            nd = dict(status=f"news failed ({type(e).__name__}: {e}); lineups are last game's, goalies projected", used=False)
+            print(f"WARNING: pregame v3 {nd['status']}", file=sys.stderr)
+    nw, nst = news_inputs(B, date, gids, by) if by else ({}, {})
+    st = {**nst, **st}      # confirmed starters from the news (only when news.GOALIES_* is on) fill v3's STARTERS
+                            # input as designed Dec 11; the desk's own STARTERS win
     F = features_v3(B, starters=st)
     model, n = fit(F, SHIP, before=day)
     out = {k: win_prob(model, F, g) for k, g in gids.items()}
     det = {k: dict(gid=g, **{f: round(float(F.loc[g, f]), 4) for f in SHIP},
                    starters=dict(home=F.loc[g, "gk_id_h"], away=F.loc[g, "gk_id_a"])) for k, g in gids.items()}
-    return out, dict(train_games=n, feats=SHIP, coef=model.coef_nat, intercept=model.intercept_nat, games=det)
+    if nw:
+        try:
+            Fn = features_v3(B, starters=st, news=nw)
+            nd["p_home"] = {k: win_prob(model, Fn, g) for k, g in gids.items()}
+            nd["lu_gap"] = {k: round(float(Fn.loc[g, "lu_gap"]), 4) for k, g in gids.items()}
+            nd["starters"] = {k: dict(home=Fn.loc[g, "gk_id_h"], away=Fn.loc[g, "gk_id_a"]) for k, g in gids.items()}
+            if USE_NEWS:
+                out, nd["used"] = dict(nd["p_home"]), True
+        except Exception as e:  # noqa: BLE001
+            nd["status"] += f"; news number failed ({type(e).__name__}: {e})"
+            print(f"WARNING: pregame v3 {nd['status']}", file=sys.stderr)
+    return out, dict(train_games=n, feats=SHIP, coef=model.coef_nat, intercept=model.intercept_nat, games=det, news=nd)

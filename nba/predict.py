@@ -7,11 +7,16 @@ How the number is built (all from public box scores and ESPN's injury report):
   1. Team strength, home court and back-to-backs: the shared rating in models.py (models.rating and
      models.pregame_wp), the same one the recap and the season simulation use, so the card, the recap and the
      standings projection give one number for the same game on the same day.
-  2. Injuries: each player who is out or suspended costs his team his box-score value over a replacement player
-     (Game Score above 5, scaled by minutes, from games before the date), questionable, doubtful and day-to-day players
-     count half, total capped. Players are matched to the report by ESPN id when the feed has one, else by team and
-     name. A heuristic shown on the card as a named adjustment; tested on 2025-26 and this season with box-score
-     absences (nba/review/upgrades_check.py).
+  2. Availability (version 3, Dec 12 2026, retested the same day after the Model Reviewer's block; availability.py):
+     the rating above is a full-strength rating (each past game corrected for who was missing). Tonight each rostered
+     player has a chance of sitting (ESPN "Out" or a suspension: 1, an open-ended Out after missing his team's last 5+
+     games 0.86, an Out with a return date still ahead 1 until the date;
+     "Day-To-Day": 0.45; not listed but missed his team's last k games: 0.54 for k = 1 up to 0.966 for 21+; the roster
+     is every player with minutes this season), his minutes go down the depth chart, and the team's expected strength
+     against full strength (player value: Game Score per 48 minutes) moves the margin by 0.7 x the two teams' gap
+     (capped at 12 points, never reached). Tested walk-forward on 2022-23 to this season with ten simulated morning
+     reports (nba/review/inj_retest.py, docs/whitepapers/review/nba-injuries.md).
+     With models.AVAILABILITY False the Dec 9 Game Score cost below is used instead.
   3. Score: possessions from both teams' pace, points from each side's offense against the other's defense,
      then shifted so the projected margin equals the model margin.
   4. Win probability: models.win_prob, Phi(margin / 11.5).
@@ -116,7 +121,10 @@ def parse_injuries(raw):
         for i in blk.get("injuries", []):
             a = i.get("athlete") or {}
             out.append({"team": team, "id": athlete_id(a), "name": a.get("displayName", ""),
-                        "status": i.get("status", ""), "detail": (i.get("shortComment") or "")[:140]})
+                        "status": i.get("status", ""), "detail": (i.get("shortComment") or "")[:140],
+                        # date ESPN gives the entry, when the feed has one: anchors a return date in the comment
+                        # ("re-evaluated in four weeks") to the news, not to the day the card renders
+                        "since": str(i.get("date") or "")[:10]})
     return out
 
 
@@ -179,11 +187,21 @@ def predict(home, away, asof, rating=None, prof=None, b2b=(), inj=(), vals=None,
     """Card prediction. b2b: ESPN codes on the second night of a back-to-back; inj: injury report; vals: player_values(asof)."""
     prof = prof if prof is not None else profile(asof)
     _, m = M.pregame_wp(home, away, rating or ratings(asof), b2b_home=home in b2b, b2b_away=away in b2b, neutral=neutral)
-    if inj and vals is None:
-        vals = player_values(asof)
-    ci_h, rows_h = injury_cost(home, inj, vals) if inj else (0, [])
-    ci_a, rows_a = injury_cost(away, inj, vals) if inj else (0, [])
-    m += ci_a - ci_h
+    if M.AVAILABILITY:
+        import availability as AV
+        g_h, r_h = AV.tonight(home, asof, inj)
+        g_a, r_a = AV.tonight(away, asof, inj)
+        m += AV.margin_effect(g_h, g_a)
+        ci_h, ci_a = round(-AV.K_T * g_h, 2), round(-AV.K_T * g_a, 2)          # points each side is missing
+        # whole points per player: one player's value is uncertain to about a point (Model Reviewer F11, Dec 12 2026)
+        rows_h = [(n, lab, max(1, int(round(AV.K_T * p)))) for n, lab, p in r_h if AV.K_T * p >= 0.5]
+        rows_a = [(n, lab, max(1, int(round(AV.K_T * p)))) for n, lab, p in r_a if AV.K_T * p >= 0.5]
+    else:
+        if inj and vals is None:
+            vals = player_values(asof)
+        ci_h, rows_h = injury_cost(home, inj, vals) if inj else (0, [])
+        ci_a, rows_a = injury_cost(away, inj, vals) if inj else (0, [])
+        m += ci_a - ci_h
     # totals: shrink each side toward the league (team offense/defense/pace are noisy over a few weeks)
     lg_o = prof.ortg.mean() if len(prof) else M.ORTG_LAST_SEASON       # opening night: last season's league averages
     lg_p = prof.pace.mean() if len(prof) else M.PACE_LAST_SEASON
@@ -209,7 +227,7 @@ def pregame(home, away, date, fetch=False):
     if date not in _PROF:
         _PROF[date] = profile(date)
     return predict(home, away, date, prof=_PROF[date], b2b=[t for t in (home, away) if M.back_to_back(t, date)],
-                   inj=inj, vals=player_values(date) if inj else None,
+                   inj=inj, vals=player_values(date) if (inj and not M.AVAILABILITY) else None,
                    neutral=cup.neutral(date, home, away))
 
 
@@ -248,7 +266,21 @@ def validate():
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--date")
+    ap.add_argument("--injuries", metavar="DATE", help="fetch ESPN's injury report and save it for DATE (nba-daily runs "
+                    "this before the season sim, so the sim, the card and the recap read the same report)")
     a = ap.parse_args()
+    if a.injuries:
+        import time
+        f = ROOT / "data" / f"injuries_{a.injuries}.json"
+        for attempt in range(3):
+            rep = fetch_injuries(a.injuries)
+            if rep or f.exists():
+                break
+            time.sleep(20)
+        print(f"injury report for {a.injuries}: {len(rep)} entries" if rep else
+              f"::warning::NBA injury report for {a.injuries} unavailable after 3 tries; the sim, the card and the recap "
+              "use missed-game streaks only")
+        sys.exit(0)
     if not a.date:
         validate()
     else:

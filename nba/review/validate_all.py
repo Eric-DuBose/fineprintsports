@@ -35,7 +35,7 @@ if __name__ == "__main__":
           f" best Pythag exponent {J['model_check']['pythag']['best_exponent']}")
     print(f"#13/14 shared rating (recap and card since Dec 9) held-out {up['held_out']['shared']['brier']} vs recap before {up['held_out']['recap_today']['brier']}"
           f" and card before {up['held_out']['card_today']['brier']}; this season {up['this_season']['shared']['brier']};"
-          f" recap vs card same game max gap {same['recap_vs_card']}, sim vs card {same['sim_vs_card_before_injuries']}")
+          f" recap vs card same game max gap {same['recap_vs_card']}, sim vs card {same.get('sim_vs_card', same.get('sim_vs_card_before_injuries'))}")
     inj = up["injuries"]["held_out_2022_23_to_2025_26"]
     print(f"#14 injuries (box-score absences) held-out Brier {inj['without_injuries']['brier']} -> {inj['with_injuries']['brier']}, diff {inj['brier_diff_with_minus_without']}")
     print(f"#15 season sim day-42 wins MAE {J['season_sim_check']['held_out']['day 42']['mae_wins']} coverage {J['season_sim_check']['held_out']['day 42']['p10_p90_coverage']};"

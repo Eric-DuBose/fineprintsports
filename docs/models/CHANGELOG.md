@@ -18,6 +18,93 @@ Format:
 
 ---
 
+## 2026-12-12 · NBA models 13-15 v3: injuries and availability · PR 126
+- Team rating is now a full-strength rating: each past game's margin is corrected for the players each team was
+  missing (models.AVAILABILITY, K_R 0.95). Tonight's absences are charged once, in predict.py (K_T 0.7; gap cap 12
+  kept as a guard, never reached). Both fitted on 2017-18 to 2021-22 with ten simulated morning reports per game.
+- Player value: Game Score per 48 minutes, this season plus earlier seasons at half weight (nba/availability.py,
+  nba/players.py, nba/ref/player_prior_2026_27.csv). The lineup plus-minus half tied Game Score alone on the pooled
+  test and was dropped (W_RAPM 0); this season the simpler package is worse than the first pass (+0.0035 [+0.0010,
+  +0.0060], 355 games), so the blend is scored again at the Jan 2 run.
+- Chance a player sits: ESPN Out or suspended 1 (an open-ended Out after missing his team's last 5+ games 0.86; an
+  Out whose comment gives a return date still ahead, or season-ending news, 1 until the date), Day-To-Day 0.45,
+  unlisted after k missed games 0.54 to 0.966; roster = players with minutes this season; minutes go down the depth
+  chart.
+- Season sim: same term per future game; return dates in report comments counted from the day the news first
+  appeared and void once the player has played; other absences fade with the streak chances.
+- nba-daily fetches the injury report before the season sim. nba/one_number.py checks that the sim and the card print
+  one number: a slate game missing from the schedule is a warning; a mismatch re-runs the projection once, and a
+  second failure (or a crash of the check) holds only the tonight card in graphics/nba/held/ while the standings and
+  the day's data commit and the job ends red. tonight.py logs the other path's chance for every game
+  (nba/data/availability_shadow.csv) for the pre-registered forward test.
+- Recap header: whole percents; recap facts: pregame margin in whole points. Card notes: whole points per player.
+- Replaces the Dec 9 Game Score cost (0.22, 0.5-point floor, 6-point cap, questionable half), kept as the
+  AVAILABILITY = False path.
+- Tests (2022-23 to Dec 10 2026, 5,278 games, walk-forward, log loss averaged over ten simulated reports):
+  -0.0056 [-0.0084, -0.0029] against the current model (each draw excludes a loss); streaks only -0.0038 [-0.0071,
+  -0.0006]; 2024-25 worse (+0.0027 [-0.0027, +0.0086]). Calibration item 2 as amended Dec 12 (intercept interval
+  contains 0, 5-point bin test kept): 3 of 5 test seasons (current model 1 of 5), an inherited home-edge failure.
+  Season sim level with the old one. Workflow replayed verbatim: ESPN up, down and late, a schedule gap, a held card
+  and a crashed check all end as designed.
+  Review: docs/whitepapers/review/nba-injuries.md (first pass BLOCK; re-review PASS WITH CONDITIONS, all four met).
+- Posts affected: tonight card win chances and projected scores, standings PROJ records, recap pregame chance. Eric OK: pending.
+- Rolled back if: the forward test (availability_shadow.csv) shows v3 worse than the Dec 9 path with an interval excluding zero, or one_number.py holds the card two days running.
+
+## 2026-12-12 · NFL season simulation v1.4 -> v1.5 (whole percents; frozen, write-once pick record; download checks; QB value in shadow) · PR 126
+- Change: (1) Whole percents: the preview's win chance and the standings' Super Bowl column print as whole percents
+  ("<1%" below half a percent), like every other NFL percent. (2) Frozen record: the Wednesday preview's record is
+  graded from nfl/data/pick_ledger_2026.csv, never recomputed. Weeks 1-13 are a backtest of the model as it stood
+  at launch, Week 14 the lines read off the final Dec 9 graphic, and each later week the lines its preview printed,
+  locked the first time it posts live and never changed after (a repost, a re-render or a model change cannot
+  rewrite it). New workflow nfl-ledger.yml locks and commits each posted week after the posting run. (3) Download
+  fallback: nflverse player files go to a temporary name and replace the old copy only after a complete download
+  that passes a header, season and row-count check; every pull has a time limit (45 s, one try, for the shadow);
+  a run that falls back says so on stdout and in the JSON. (4) QB value in shadow: new nfl/availability.py prices a
+  change of starting quarterback per player (0.13 points plus 64.4 points per EPA per play of gap, refit with every
+  input from earlier games). It is OFF for posts (sim.AVAIL = False); the flat 3.3-point rule stays, and the
+  shadow lines are stored in each preview's JSON for the monthly scorecard. (5) Definition of done: Eric changed
+  REFINEMENT.md item 2 (Dec 12) from a fixed |intercept| <= 0.10 to the noise-aware test (intercept 95% interval
+  contains 0, an intercept beyond 0.10 listed as a caveat).
+  Data: nflverse injuries, snap_counts, weekly_rosters, stats_player (used only by the shadow).
+- Why: Eric (Dec 12) asked how much the models count injuries and each missing player; Model Reviewer verdict
+  (C1-C5) and re-review (R1-R4): docs/whitepapers/review/nfl-injuries-reviewer.md, nfl-injuries-rereview.md.
+- Evidence: production-like test (starters as games.csv listed them at 10 AM ET Wednesday, 2020-2026, settings
+  chosen on 2017-2019): log loss 0.6391 (flat) -> 0.6355, paired -3.6e-3 [-7.3, +0.1] resampling games, [-7.6,
+  +0.2] resampling weeks (reviewer, B = 50,000): does not pass, so not shipped. It misses by about 0.1e-3: 23% of
+  2,000-draw bootstraps put the game interval below 0. Script: nfl/review/injuries.py; tests:
+  nfl/test_availability.py (download checks and time limit, labels, write-once ledger).
+- Posts affected: preview record line shows the frozen record (118-75 and 94-83-7 on Dec 12; the v1.4 code would
+  print 123-70 and 97-80-7 on the same games). Footer: "Record: Weeks 1-13 replay the model as it stood at launch,
+  each week from earlier games only; later weeks are our picks as posted. Spread record is W-L-push." Preview win
+  chances and standings Super Bowl odds print as whole percents. No win chance, line or odds value changes
+  otherwise (AVAIL off matches v1.4 exactly, same seed). Eric OK: pending (whole percents, record line, footer).
+- Rolled back if: the ledger ever disagrees with a posted graphic, a locked week changes, or a failed download
+  changes a posted number without the label.
+- Shadow review: the monthly scorecard compares shadow lines with posted ones on posted games; the quarterback
+  value is proposed again only if it passes the Wednesday-listing test with 2026-27 games added.
+
+## 2026-12-12 · NHL pregame v3.1: injury report and lineup availability (shadow) · PR 126
+- Change: no posted number changes. New nhl/game/news.py (ESPN injury report, NHL rosters; goalie sources behind
+  flags, off) and nhl/game/availability.py (ice-time skater value, tonight's projected lineup, season lineup
+  reference). pregame_v3.slate() computes a news-aware number next to the posted one; tonight.py logs it to
+  data/models/nhl_pregame_news_shadow.csv. News job added to nhl-daily-data.yml (11:30 AM and 5:30 PM ET).
+- Why: Eric (Dec 12): how much do the models count injuries and each missing player? Production used last game's
+  lineup and projected goalies while the backtest used the real ones (definition of done, item 6).
+- Evidence: news vs last lineup, test seasons +0.47e-3 [-0.49, +1.49], dev -0.14 [-0.69, +0.44]; production gap
+  (last vs actual) -0.64 [-3.07, +1.84]; ice-time value vs offense +0.16 [-0.83, +1.11] test; season reference
+  -1.87 [-2.96, -0.74] dev but +1.01 2025-26 and +0.67 test, dropped. Script: nhl/review/injuries_review.py.
+- Posts affected: none (pregame_v3.USE_NEWS False). Eric OK: not needed; posting the news number waits for Eric.
+- Rolled back if: the news pull fails three days running, or the shadow ledger shows the news number worse than the
+  posted one with an interval excluding zero.
+
+## 2026-12-12 · Review process: calibration check is noise-aware · PR 126
+- Change: definition of done item 2 (docs/models/REFINEMENT.md) now asks that the calibration intercept's 95% interval
+  contain 0 in each test season, in place of a fixed |intercept| <= 0.10 logit. Intercepts beyond 0.10 are still
+  listed as caveats; the slope and 5-point reliability bin tests are unchanged.
+- Why: a single NFL or NBA season is too small for the fixed bound; both the current and the new injury models failed
+  it on seasons where the intercept's interval easily covered 0.
+- Evidence: n/a (process). Posts affected: none. Eric OK: Dec 12, by card ("Noise-aware test").
+
 ## 2026-12-12 · NHL pregame v3.0 -> v3.1 (fast fixes after the Model Reviewer's BLOCK) · PR 111
 - Change: projected starter on the second night of a back-to-back is the most used goalie other than last night's;
   slate() refuses when last night's starter is missing (card falls back to v2); past games that never finished are

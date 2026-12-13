@@ -52,6 +52,20 @@ The recap computes the same number for the game it covers, from the games before
 the pregame chance. It can differ slightly from the morning card, because the recap uses its own xG model and any
 games played since.
 
+### On the tonight card: goalies, injuries and lineups
+Since December 11 the tonight card adds four inputs to the rating above: the starting goalie's goals saved above
+expected, special teams, back-to-backs, and the lineup. The lineup input sums each expected skater's offense per game
+(his own expected goals plus half his assists) and compares it with the team's usual lineup over its last 10 games, so
+a missing star lowers his team's chance. A one-SD lineup gap is worth about 2 points on an even game; Connor McDavid
+missing a game is worth about 6 points.
+
+Before a game is played, the expected lineup is the team's last lineup, and the starting goalie is the one who started
+most of the last 10 games (his backup on the second night of a back-to-back). A player hurt in last night's game
+therefore still counts until he misses a game. Since December 12 we also pull the ESPN injury report and NHL rosters
+and compute a second number with tonight's reported absences and returns. In tests on past seasons it was no more
+accurate, so for now it is logged next to the posted number and not shown. Skater defense is not measured: our data
+has no record of who was on the ice for each shot.
+
 ## Notation
 | Symbol | Meaning |
 |---|---|

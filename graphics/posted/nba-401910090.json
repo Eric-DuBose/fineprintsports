@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2131909772618182868",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4j67jucx32h",
+  "updated_at": "2026-12-13T00:31:15.704094+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Story says the model gave Memphis a 65% chance while trailing by 3. The 65% is Memphis's lowest point of the game (win chance at its low), and the pregame chance was 73%, so the wording is misleading.",
+      "Story repeats the score through the margin (won by 33), which the head already covers.",
+      "The hook is stale for a blowout. The better detail is the 14-0 fourth-quarter run, which is checkable in the facts."
+    ],
+    "before": "Grizzlies 136, Bucks 103\n\nMemphis trailed by 3 in the first quarter, and our model gave the Grizzlies a 65% chance. They won by 33.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #GrindCity #FearTheDeer",
+    "after": "Grizzlies 136, Bucks 103\n\nMemphis was down 3 early and its win chance bottomed out at 65%. A 14-0 run in the fourth quarter turned a 125-91 lead into a rout.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #GrindCity #FearTheDeer",
+    "model": "claude-sonnet-5-5"
+  }
+}

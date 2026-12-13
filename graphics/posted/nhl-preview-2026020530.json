@@ -1,0 +1,81 @@
+{
+  "x": [
+    "https://x.com/i/status/2132241326444027907",
+    "https://x.com/i/status/2132241330760040675",
+    "https://x.com/i/status/2132241335361175920",
+    "https://x.com/i/status/2132241339702301064"
+  ],
+  "x_done": true,
+  "bluesky": [
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4lhthg7so2d",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4lhtjccm52u",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4lhtkug6c2d",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4lhtr3ijb2h"
+  ],
+  "bsky_refs": [
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4lhthg7so2d",
+      "cid": "bafyreidw6tlkj6iwpeh7riq3k6d5jhyhhiwqxyki7utsawxqc5azjka6um"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4lhtjccm52u",
+      "cid": "bafyreicooqiho3sejxmymnlf76a2u3fow6x7tqcrnvg6cttastg4tueiwm"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4lhtkug6c2d",
+      "cid": "bafyreicgl6agharoavxpbye3dx4ydwfbs6gf3cq4m4yqyt5zh4oajl3ewi"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4lhtr3ijb2h",
+      "cid": "bafyreidmflgsuu57xfnqkp7grm6duf5krfl2fmtyjlilzhg2jgny7nhmzu"
+    }
+  ],
+  "bluesky_done": true,
+  "updated_at": "2026-12-13T22:28:57.585581+00:00",
+  "copy_editor": [
+    {
+      "verdict": "FIX",
+      "problems": [
+        "Story says \"chances worth 14.6\", which is the expected-goals model figure a fan can't read. Rules bar quoting model numbers like this.",
+        "Story repeats the headline (6 goals in December) and the game and start time, which a first post can carry but the head/graphic already shows; the hook should be one clear thing.",
+        "\"Winless in 4\" is checkable: the last 4 games were OTL, L, OTL, L. The graphic also says 4 goals in those games, which matches 1+1+2+0... but the facts show 1+1+2+0=4 in the last 4, so it is fine.",
+        "\"6 goals in December\" can't be verified from the facts: the recent games show 1+1+2+0+2=6 across five games from Dec 2 to Dec 12, but the month may include earlier games not listed, so the headline number is not safely checkable."
+      ],
+      "before": "🧵 1/4\nTampa Bay at St. Louis, 8:00 PM ET at Enterprise Center. The Lightning are winless in 4 and have 6 goals in December, on chances worth 14.6. First meeting this season.\n#GoBolts #STLBlues #NHL",
+      "after": "🧵 1/4\n\nTampa Bay is winless in its last 4 (0-2-2) and has scored just 4 goals in those games. First meeting with St. Louis this season, 8:00 PM ET.\n\n#GoBolts #STLBlues #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "PASS",
+      "problems": [],
+      "before": "🧵 2/4\nTampa Bay is 14-1-1 when it scores first and 3-9-3 when the other team does. St. Louis is 13-0-0 when leading after 2 periods and plus 7 in the first 5 minutes, 2nd in the NHL.\n#GoBolts #STLBlues #NHL",
+      "after": "🧵 2/4\nTampa Bay is 14-1-1 when it scores first and 3-9-3 when the other team does. St. Louis is 13-0-0 when leading after 2 periods and plus 7 in the first 5 minutes, 2nd in the NHL.\n#GoBolts #STLBlues #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "FIX",
+      "problems": [
+        "Story repeats the graphic's headline and subhead almost word for word, so it adds no hook.",
+        "\"goals saved on the shots they faced\" garbles the saves vs. expected stat and is unclear to a casual fan.",
+        "\"high-quality shot share\" and the goalie sentence need more than one read. The sentence about goalies is the only new point and it is muddled.",
+        "Facts show Tampa Bay is winless in 4 (0-2-... last 4 games L, OTL, L, OTL), which is a checkable hook not used. Winless in 4 is in the stakes list.",
+        "Story must not name a pick, favorite or odds, and the current text does not, so that rule is fine."
+      ],
+      "before": "🧵 3/4\nAt 5-on-5, Tampa Bay is 2nd in shot share and 4th in high-quality shot share. St. Louis is 27th in shot share but 12th in high-quality share. Tampa Bay's goalies rank 15th and St. Louis' 17th in goals saved on the shots they faced.\n#GoBolts #STLBlues #NHL",
+      "after": "🧵 3/4\n\nTampa Bay has the better shot numbers but is winless in 4. St. Louis is 4-8-2 on the road, 30th in the league.\n\n#GoBolts #STLBlues #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "FIX",
+      "problems": [
+        "Story repeats the graphic's subhead nearly word for word (28th, 12% over the last 10, St. Louis 68%), so it adds no hook.",
+        "'in that time' is loose: Tampa Bay's 88% kill is over the last 10, not the same stretch as a vague 'that time'.",
+        "'St. Louis' power play ranks 18th' is a flat table restatement that gives a casual fan nothing to open the graphic for.",
+        "The one surprising true thing in the numbers is the Tampa Bay kill running at 88% over the last 10 while its season rate is 76.9%, and St. Louis' kill falling to 68%."
+      ],
+      "before": "🧵 4/4\nTampa Bay's power play ranks 28th and has hit 12% over its last 10. St. Louis has killed 68% in that time, while Tampa Bay's kill is at 88%. St. Louis' power play ranks 18th.\n#GoBolts #STLBlues #NHL",
+      "after": "🧵 4/4\n\nTampa Bay's kill has hit 88% over its last 10, up from 77% for the season. St. Louis has killed just 68% over the same stretch.\n\n#GoBolts #STLBlues #NHL",
+      "model": "claude-sonnet-5-5"
+    }
+  ]
+}

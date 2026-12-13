@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2131989449148080617",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4jpvokfmh2r",
+  "updated_at": "2026-12-13T05:47:52.527886+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Story is generic and flat: \"created more of the good chances\" is vague, and \"The graphic shows how the win chance swung\" is a filler closer that tells the fan nothing.",
+      "Misses the real hook in the data: Vancouver was a 23% pregame underdog, Los Angeles was a 77% pick, and Rossi's goal with 22% left for LA decided it. Vancouver also had more shots, 32-25.",
+      "Leaves out the final: Vancouver (7-26-2) beat a team that was favored, which is the surprising true thing."
+    ],
+    "before": "Canucks 3, Kings 2\n\nOur model made Los Angeles a 77% pick before the game. Vancouver created more of the good chances. The graphic shows how the win chance swung.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Canucks #GoKingsGo",
+    "after": "Canucks 3, Kings 2\n\nLos Angeles was a 77% pick before the game, but Vancouver outshot them 32-25 and won it on Marco Rossi's third-period goal. After that goal, the Kings' win chance dropped to 22%.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Canucks #GoKingsGo",
+    "model": "claude-sonnet-5-5"
+  }
+}

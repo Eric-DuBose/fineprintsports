@@ -1,0 +1,15 @@
+{
+  "x": "https://x.com/i/status/2132246154205176162",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4livo3lot2a",
+  "updated_at": "2026-12-13T22:47:54.730618+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "The story runs three sentences; the rule is one or two.",
+      "The three sentences are a loose list of facts. The first-quarter penalty swing is the real hook and should be named as Tennessee's penalty, the way the graphic shows it."
+    ],
+    "before": "Lions 31, Titans 24\n\nDetroit's win chance never dropped below 76% against Tennessee. Williams scored twice in the third quarter. The biggest swing was a first-quarter penalty.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #OnePride #Titans",
+    "after": "Lions 31, Titans 24\n\nDetroit's win chance never dropped below 76%. The biggest swing came on a first-quarter Tennessee penalty, and Williams scored twice in the third.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #OnePride #Titans",
+    "model": "claude-sonnet-5-5"
+  }
+}

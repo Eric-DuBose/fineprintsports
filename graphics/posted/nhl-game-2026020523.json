@@ -1,11 +1,12 @@
 {
   "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4jl43cted2a",
-  "updated_at": "2026-12-13T04:21:58.395391+00:00",
+  "updated_at": "2026-12-13T04:56:58.279279+00:00",
   "copy_editor": {
     "verdict": "PASS",
     "problems": [],
     "before": "Stars 8, Blues 4\n\nSt. Louis had the better 5-on-5 chances. Its goalie allowed 3.8 more goals than an average goalie would have, a bottom-1% night among NHL starts.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #STLBlues #TexasHockey",
     "after": "Stars 8, Blues 4\n\nSt. Louis had the better 5-on-5 chances. Its goalie allowed 3.8 more goals than an average goalie would have, a bottom-1% night among NHL starts.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #STLBlues #TexasHockey",
     "model": "claude-sonnet-5-5"
-  }
+  },
+  "x": "https://x.com/i/status/2131976647993668069"
 }

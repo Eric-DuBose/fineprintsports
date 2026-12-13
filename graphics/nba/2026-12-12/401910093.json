@@ -1,0 +1,89 @@
+{
+ "text": "Warriors 116, Cavaliers 106\n\nDonovan Mitchell scored 38 points for Cleveland. Golden State still won after trailing 31-23 at the end of one quarter.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #DubNation #LetEmKnow",
+ "alt": "The Fine Print NBA recap: Warriors 116, Cavaliers 106. Win-chance chart with the biggest swings, how rare the game was this season, every shot in order by quarter, deserved-to-win from shot quality, and each team's rotation. Golden State trailed 31-23 after one quarter, then outscored Cleveland 32-24 in the third. Brandin Podziemski had 24 points and 6 assists; Donovan Mitchell scored 38 for Cleveland.",
+ "gotn": false,
+ "facts": {
+  "game": "401910093",
+  "date": "2026-12-12",
+  "score": {
+   "CLE": 106,
+   "GS": 116
+  },
+  "pregame_home": 0.48,
+  "pregame_margin_home": -1,
+  "pregame_injuries": {
+   "CLE": [],
+   "GS": []
+  },
+  "low": [
+   0.1697523132990546,
+   "Q2 1:53",
+   11
+  ],
+  "four_factors": {
+   "efg": 15.492339829860532,
+   "tovr": -9.662956269444763,
+   "orbr": -2.5448885817653033,
+   "ftr": 2.446690931608866
+  },
+  "fine_print_margin": {
+   "team": "CLE",
+   "points": 12.7
+  },
+  "luck3": {
+   "CLE": -13.438234964721694,
+   "GS": 6.859110762683388
+  },
+  "luckft": {
+   "CLE": -2.368126144659527,
+   "GS": -1.146174987264267
+  },
+  "win": "GS",
+  "lose": "CLE",
+  "nick": {
+   "CLE": "Cavaliers",
+   "GS": "Warriors"
+  },
+  "gotn": false,
+  "records": {
+   "CLE": "10-15",
+   "GS": "14-10"
+  },
+  "line_scores": {
+   "CLE": "31|26|24|25",
+   "GS": "23|28|32|33"
+  },
+  "biggest_runs": [
+   "10-0 GS Q2 7:39 to Q2 6:16",
+   "10-0 CLE Q2 4:14 to Q2 2:12",
+   "9-0 CLE Q1 11:00 to Q1 9:06"
+  ],
+  "cold_spells": {
+   "CLE": [
+    8,
+    "Q2 8:32",
+    "Q2 4:40"
+   ],
+   "GS": [
+    4,
+    "Q1 1:18",
+    "Q2 11:17"
+   ]
+  },
+  "expected_points": {
+   "CLE": 113.9,
+   "GS": 101.2
+  },
+  "rarity_top_pct": {
+   "p_low": 24.2,
+   "p_late": 58.7,
+   "p_big": 32.0,
+   "p_swing": 34.3
+  },
+  "deck": "Golden State trailed 31-23 after one quarter, then outscored Cleveland 32-24 in the third. Brandin Podziemski had 24 points and 6 assists; Donovan Mitchell scored 38 for Cleveland.",
+  "kicker": "Warriors won the third quarter 32-24"
+ },
+ "headline": "Warriors 116, Cavaliers 106",
+ "png": "NBA Recap GS at CLE.png",
+ "status": "held: fits on the page"
+}

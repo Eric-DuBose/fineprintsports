@@ -27,9 +27,10 @@ for f in sorted(glob.glob("graphics/posted/*.json")):
     desk = "NFL" if n.startswith("nfl") else "NBA" if n.startswith("nba") else "NHL"
     counts[desk] += 1
     for plat in ("x", "bluesky"):
-        v = str(d.get(plat, ""))
-        if not v.startswith("http"):
-            problems.append(f"{desk} {n}: {plat} {'missing' if not v else v[:60]}")
+        raw = d.get(plat, "")
+        vals = raw if isinstance(raw, list) else [raw]  # multi-post records store a list of links
+        if not vals or not all(str(v).startswith("http") for v in vals):
+            problems.append(f"{desk} {n}: {plat} {'missing' if not raw else str(raw)[:60]}")
     if d.get("x_broken") or d.get("bluesky_broken"):
         problems.append(f"{desk} {n}: a broken post is still live ({d.get('x_broken') or d.get('bluesky_broken')})")
 

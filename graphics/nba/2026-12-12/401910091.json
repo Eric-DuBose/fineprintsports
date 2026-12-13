@@ -1,0 +1,128 @@
+{
+ "text": "Hornets 96, Wizards 90\n\nCharlotte's win chance bottomed out at 2% in the second quarter. Brandon Miller finished with 25 points and nine rebounds.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #HiveMentality #ForTheDistrict",
+ "alt": "The Fine Print NBA recap: Hornets 96, Wizards 90. Win-chance chart with the biggest swings, how rare the game was this season, every shot in order by quarter, deserved-to-win from shot quality, and each team's rotation. Washington led 90-87 with 2:14 left and scored no more points. Brandon Miller's 26-footer tied it, and Charlotte's nine straight, including four free throws by Naz Reid and Dennis Schroder, won it 96-90.",
+ "gotn": false,
+ "facts": {
+  "game": "401910091",
+  "date": "2026-12-12",
+  "score": {
+   "WSH": 90,
+   "CHA": 96
+  },
+  "pregame_home": 0.57,
+  "pregame_margin_home": 2,
+  "pregame_injuries": {
+   "WSH": [
+    [
+     "Justin Champagnie",
+     "out",
+     1
+    ]
+   ],
+   "CHA": [
+    [
+     "Kon Knueppel",
+     "out",
+     1
+    ]
+   ]
+  },
+  "low": [
+   0.024519873183765917,
+   "Q2 5:44",
+   23
+  ],
+  "swings": [
+   [
+    "Q4 2:14",
+    "Kyshawn George makes 26-foot three point jumper (Khris Middleton assists)",
+    0.174
+   ],
+   [
+    "Q4 0:38",
+    "Brandon Miller makes 26-foot three point jumper (Dennis Schroder assists)",
+    -0.244
+   ],
+   [
+    "Q4 0:25",
+    "Trae Young lost ball turnover (Coby White steals)",
+    -0.21
+   ],
+   [
+    "Q4 0:24",
+    "Coby White makes layup",
+    -0.17
+   ],
+   [
+    "Q4 0:11",
+    "Kyshawn George misses 16-foot jumper",
+    -0.183
+   ]
+  ],
+  "four_factors": {
+   "efg": -1.168587837002042,
+   "tovr": -0.5521197108195427,
+   "orbr": 4.948305791828795,
+   "ftr": -0.40036695029689473
+  },
+  "fine_print_margin": {
+   "team": "CHA",
+   "points": 9.1
+  },
+  "luck3": {
+   "WSH": 0.3302464525765476,
+   "CHA": -2.504630321135176
+  },
+  "luckft": {
+   "WSH": 1.5068062660025703,
+   "CHA": 0.806616583463752
+  },
+  "win": "CHA",
+  "lose": "WSH",
+  "nick": {
+   "WSH": "Wizards",
+   "CHA": "Hornets"
+  },
+  "gotn": false,
+  "records": {
+   "WSH": "9-16",
+   "CHA": "6-17"
+  },
+  "line_scores": {
+   "WSH": "33|25|17|15",
+   "CHA": "19|24|29|24"
+  },
+  "biggest_runs": [
+   "11-0 CHA Q4 6:39 to Q4 3:57",
+   "10-0 WSH Q1 7:28 to Q1 5:46",
+   "10-0 CHA Q3 7:06 to Q3 5:35"
+  ],
+  "cold_spells": {
+   "WSH": [
+    10,
+    "Q2 0:18",
+    "Q3 8:05"
+   ],
+   "CHA": [
+    7,
+    "Q1 0:07",
+    "Q2 8:05"
+   ]
+  },
+  "expected_points": {
+   "WSH": 98.2,
+   "CHA": 107.3
+  },
+  "rarity_top_pct": {
+   "p_low": 3.4,
+   "p_late": 9.3,
+   "p_big": 9.3,
+   "p_swing": 32.9
+  },
+  "deck": "Washington led 90-87 with 2:14 left and scored no more points. Brandon Miller's 26-footer tied it, and Charlotte's nine straight, including four free throws by Naz Reid and Dennis Schroder, won it 96-90.",
+  "kicker": "Hornets scored nine straight in the last 2:14"
+ },
+ "headline": "Hornets 96, Wizards 90",
+ "png": "NBA Recap CHA at WSH.png",
+ "status": "auto"
+}

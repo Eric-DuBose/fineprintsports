@@ -1,15 +1,16 @@
 {
   "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4jjszpyoe2e",
-  "updated_at": "2026-12-13T03:59:01.023222+00:00",
+  "updated_at": "2026-12-13T04:36:14.076652+00:00",
   "copy_editor": {
     "verdict": "FIX",
     "problems": [
-      "Story says Chicago had a 46% win chance early in the first, but the graphic shows 56% for Mammoth after Chicago's 1-0 goal, which is a 44% Chicago chance. The facts give 46% at 10:42 left in the first, but the graphic's own number differs and a fan can't reconcile them.",
-      "The 46% peak conflicts with the graphic's win-chance column (Chicago 44% after the first goal), so the hook is not checkable against the graphic.",
-      "'Utah then scored the next seven goals' is wrong: the score went 1-0 Chicago, then Utah scored six, ending 7-1. Utah scored seven in total, but only six after Chicago's goal."
+      "Chicago's 46% win chance is wrong against the graphic. The graphic's first swing shows Chicago at 56% Blackhawks favored after Teravainen's goal, which is Utah's 44%, so the facts' 46% peak and the 56% bar disagree. The 46% figure is the facts' loser_peak_win_chance, but it is timed 10:42 left in the first, and the graphic shows 56% for Chicago at 1st 6:10, so the number can't be verified consistently.",
+      "The claim 'Utah then scored the next seven goals' is wrong. Utah scored six goals after Chicago's 1-0 lead (7-1 final), not seven.",
+      "The caption could mislead a casual fan: 'early in the first' is vague and the win chance number conflicts with the graphic."
     ],
     "before": "Mammoth 7, Blackhawks 1\n\nChicago led 1-0 and had a 46% win chance early in the first. Utah then scored the next seven goals.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #TusksUp #Blackhawks",
-    "after": "Mammoth 7, Blackhawks 1\n\nChicago scored first and had a 1-0 lead, then Utah answered with six straight goals. Lawson Crouse scored twice, and Knight saved 24 of 31 shots.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #TusksUp #Blackhawks",
+    "after": "Mammoth 7, Blackhawks 1\n\nChicago scored first and led 1-0 in the first period. Utah then scored the next six goals, with Lawson Crouse getting two, and won 7-1.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #TusksUp #Blackhawks",
     "model": "claude-sonnet-5-5"
-  }
+  },
+  "x": "https://x.com/i/status/2131971429516165603"
 }

@@ -1,0 +1,82 @@
+{
+  "x": [
+    "https://x.com/i/status/2132208333192900785",
+    "https://x.com/i/status/2132208339501117547",
+    "https://x.com/i/status/2132208345259852287",
+    "https://x.com/i/status/2132208351438086300"
+  ],
+  "x_done": true,
+  "bluesky": [
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4laj2a6dt2o",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4laj3sefc2r",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4laj5cqkb2h",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4laj6pboi25"
+  ],
+  "bsky_refs": [
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4laj2a6dt2o",
+      "cid": "bafyreifg5gpga673ndrezkdcoiw3at5i5g7mbmfad3eyb6kypvsdu4btna"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4laj3sefc2r",
+      "cid": "bafyreiehorgsrepq7xrvj5tztt5ifrx66dzhkxgot4xvzxu3jlltvt3mj4"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4laj5cqkb2h",
+      "cid": "bafyreia67ddr5w4zlcykvdccsx7r3cgv5oqmktqsf7e5g7ctcontrxwniq"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4laj6pboi25",
+      "cid": "bafyreicgwcfh64xzm5ile33dm7etm5alxs6hiepev76cn74evu3zpajdb4"
+    }
+  ],
+  "bluesky_done": true,
+  "updated_at": "2026-12-13T20:17:46.408326+00:00",
+  "copy_editor": [
+    {
+      "verdict": "FIX",
+      "problems": [
+        "Facts rules for this thread say captions must NOT name a pick, favorite, odds, win chance, projected score or the model. The story itself does not name any, but the graphic shows them, so this is only a note for the other posts in the thread.",
+        "The story repeats the graphic's headline (14-1) as 14-1-0, which is fine, but also repeats the subhead's game, time and the Oct 17 meeting. The graphic already shows these, so the line adds little new.",
+        "The 2-13-2 record when the Rangers allow the first goal is checkable and a good hook, but the story gives no stakes. The listing says a Rangers win puts them past the Islanders into 3rd in the Metro, a playoff position for now.",
+        "Story is three sentences and mostly a data readout. A casual fan needs one clear hook, not a list."
+      ],
+      "before": "🧵 1/4\nColumbus at the NY Rangers, 6:00 PM ET at Madison Square Garden. The Rangers are 14-1-0 when they score first and 2-13-2 when they don't. Columbus won the only meeting so far, 1-0 in OT on Oct 17.\n#CBJ #NYR #NHL",
+      "after": "🧵 1/4\n\nThe Rangers are 14-1-0 when they score first and 2-13-2 when they don't. A win would move them past the Islanders into 3rd in the Metro, a playoff spot for now.\n\n#CBJ #NYR #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "FIX",
+      "problems": [
+        "\"4th fewest\" is wrong. The graphic and facts show Columbus's 4 losses after leading rank 4th, and that rank is not stated as 4th fewest, so the claim cannot be checked as written.",
+        "The last sentence (\"It has led just 23% of game time, 30th\") has an unclear \"30th\". A casual fan cannot tell if that is best or worst. Also \"just\" adds editorializing.",
+        "\"It\" in the last sentence is ambiguous after the Rangers sentence, and the story runs three sentences with the dense rank-heavy numbers, which is hard to read in one pass."
+      ],
+      "before": "🧵 2/4\nThe Rangers have lost 3 games after leading, fewest in the NHL. Columbus has lost 4, 4th fewest, and is 7-0-0 when it leads after two periods. It has led just 23% of game time, 30th.\n#CBJ #NYR #NHL",
+      "after": "🧵 2/4\n\nThe Rangers have lost just 3 games after leading, fewest in the NHL. Columbus has lost 4 and is 7-0-0 when it leads after two periods, best in the league.\n\n#CBJ #NYR #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "FIX",
+      "problems": [
+        "Story is two flat ranking sentences with no hook, and the second sentence leaves the casual fan unsure what \"goals saved beyond what the shots usually produce\" means.",
+        "\"Goals saved beyond what the shots usually produce\" is model-style wording that explains a model stat instead of saying it plainly.",
+        "The story repeats the graphic's subhead nearly word for word."
+      ],
+      "before": "🧵 3/4\nThe Rangers rank 7th in high-quality shot share at 5-on-5 but 25th in goal share. Columbus's goalies rank 7th in goals saved beyond what the shots usually produce.\n#CBJ #NYR #NHL",
+      "after": "🧵 3/4\n\nThe Rangers take plenty of good shots, 7th best in the league, but rank 25th in goal share. Columbus has the 7th-best goaltending in the league, with 9.0 more saves than expected.\n\n#CBJ #NYR #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "FIX",
+      "problems": [
+        "Wrong rank for the Rangers' kill. The 5th is the season rank (83.2%), but the story ties it to the last-10 stretch ('stopped 70%'), and the graphic headline already says it is not hot. The story also repeats the graphic's numbers without a hook.",
+        "Columbus's last-10 kill is 81%, up from 74.7% for the season. The story skips this, which is the surprising detail: Columbus's kill is hot as the Rangers' power play is hot.",
+        "Story is two flat stat sentences with no hook, and it restates the card's subhead almost word for word."
+      ],
+      "before": "🧵 4/4\nThe Rangers' power play has scored on 32% of chances over the last 10, and their kill has stopped 70%. Columbus's power play ranks 26th in the league and its kill 24th.\n#CBJ #NYR #NHL",
+      "after": "🧵 4/4\n\nColumbus's kill has been better lately, stopping 81% of power plays over the last 10. That meets a Rangers power play scoring on 32% in the same stretch.\n\n#CBJ #NYR #NHL",
+      "model": "claude-sonnet-5-5"
+    }
+  ]
+}

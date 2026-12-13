@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2132221657729372291",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4ldhme56a2h",
+  "updated_at": "2026-12-13T21:10:35.289781+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "\"It was a 3-0 game midway through the second quarter\" can't be checked. The line score shows IND 3 in the first quarter and 14 in the second, but nothing shows a 3-0 score at the midpoint of the second quarter. The win-chance chart even shows PHI fumbling at Q2 7:05 after IND's 14-yard run, and the 41-yard TD came at Q2 5:36, so IND likely led by more than 3 by then.",
+      "\"A forced fumble started the run\" is vague and \"run\" has no clear referent. The facts give a specific, checkable version: Boettcher forced a fumble and 89 seconds later Richardson hit Watkins for a 41-yard TD.",
+      "\"Held Milton to 69 passing yards\" repeats the deck almost word for word, and the 40% pregame chance repeats the graphic header. The hook should be the one surprising true thing: the shutout, which is the first in Eagles history of this kind (67th 27-0 final since 1920), or the fumble-to-TD sequence."
+    ],
+    "before": "Colts 27, Eagles 0\n\nIndianapolis came in with a 40% chance and held Milton to 69 passing yards. It was a 3-0 game midway through the second quarter. A forced fumble started the run.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #ForTheShoe #FlyEaglesFly",
+    "after": "Colts 27, Eagles 0\n\nIndianapolis was a 40% pregame underdog. Bryce Boettcher forced a fumble, and 89 seconds later Richardson threw a 41-yard TD to Quez Watkins. Philadelphia never scored.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #ForTheShoe #FlyEaglesFly",
+    "model": "claude-sonnet-5-5"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "x": "https://x.com/i/status/2132133435405738392",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4kpuqzntn2h",
+  "updated_at": "2026-12-13T15:20:01.321195+00:00",
+  "copy_editor": {
+    "verdict": "PASS",
+    "problems": [],
+    "before": "NHL standings through Dec 12\n\nNew Jersey won 5-3 in Boston for its 10th straight win.\n\nWith regulation wins worth 3, Washington and the Rangers would be in if the season ended today.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #NJDevils #NHLBruins #ALLCAPS #NYR",
+    "after": "NHL standings through Dec 12\n\nNew Jersey won 5-3 in Boston for its 10th straight win.\n\nWith regulation wins worth 3, Washington and the Rangers would be in if the season ended today.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #NJDevils #NHLBruins #ALLCAPS #NYR",
+    "model": "claude-sonnet-5-5"
+  }
+}

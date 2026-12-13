@@ -1,0 +1,100 @@
+{
+ "text": "Timberwolves 131, Suns 119\n\nMinnesota's win chance never fell below 60%, even as Phoenix made two 9-0 runs. Bones Hyland had 28 points and 6 assists.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #TakeRoot #SunsUp",
+ "alt": "The Fine Print NBA recap: Timberwolves 131, Suns 119. Win-chance chart with the biggest swings, how rare the game was this season, every shot in order by quarter, deserved-to-win from shot quality, and each team's rotation. Minnesota led 43-20 after one quarter and beat Phoenix 131-119 without Anthony Edwards and LaMelo Ball. Phoenix had a 40% pregame chance. Its two 9-0 runs cut the gap but did not close it.",
+ "gotn": false,
+ "facts": {
+  "game": "401910095",
+  "date": "2026-12-12",
+  "score": {
+   "PHX": 119,
+   "MIN": 131
+  },
+  "pregame_home": 0.4,
+  "pregame_margin_home": -3,
+  "pregame_injuries": {
+   "PHX": [],
+   "MIN": [
+    [
+     "Anthony Edwards",
+     "out",
+     2
+    ],
+    [
+     "LaMelo Ball",
+     "out",
+     1
+    ]
+   ]
+  },
+  "low": [
+   0.601727847464123,
+   "Q1 12:00",
+   0
+  ],
+  "four_factors": {
+   "efg": 10.940194989802869,
+   "tovr": -0.8079370281069639,
+   "orbr": 4.012779553102984,
+   "ftr": -0.718045640681611
+  },
+  "fine_print_margin": {
+   "team": "MIN",
+   "points": 1.8
+  },
+  "luck3": {
+   "PHX": 4.546622833233711,
+   "MIN": 17.941049013747758
+  },
+  "luckft": {
+   "PHX": -0.07443196125552731,
+   "MIN": -1.0236726704066612
+  },
+  "win": "MIN",
+  "lose": "PHX",
+  "nick": {
+   "PHX": "Suns",
+   "MIN": "Timberwolves"
+  },
+  "gotn": false,
+  "records": {
+   "PHX": "10-14",
+   "MIN": "19-7"
+  },
+  "line_scores": {
+   "PHX": "20|28|37|34",
+   "MIN": "43|28|32|28"
+  },
+  "biggest_runs": [
+   "9-0 PHX Q3 11:45 to Q3 10:35",
+   "9-0 PHX Q4 1:51 to Q4 0:29",
+   "8-0 MIN Q2 0:34 to Q2 0:00"
+  ],
+  "cold_spells": {
+   "PHX": [
+    4,
+    "Q3 5:57",
+    "Q3 4:41"
+   ],
+   "MIN": [
+    5,
+    "Q1 0:00",
+    "Q2 10:14"
+   ]
+  },
+  "expected_points": {
+   "PHX": 105.0,
+   "MIN": 106.9
+  },
+  "rarity_top_pct": {
+   "p_low": 84.6,
+   "p_late": 86.2,
+   "p_big": 77.5,
+   "p_swing": 93.3
+  },
+  "deck": "Minnesota led 43-20 after one quarter and beat Phoenix 131-119 without Anthony Edwards and LaMelo Ball. Phoenix had a 40% pregame chance. Its two 9-0 runs cut the gap but did not close it.",
+  "kicker": "Minnesota scored 43 in the first quarter"
+ },
+ "headline": "Timberwolves 131, Suns 119",
+ "png": "NBA Recap MIN at PHX.png",
+ "status": "held: fits on the page"
+}

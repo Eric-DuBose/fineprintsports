@@ -1,0 +1,21 @@
+{
+  "x": "https://x.com/i/status/2132162142564397297",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4kwaqp4rb2d",
+  "updated_at": "2026-12-13T17:14:05.975866+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Story restates the headline (\"Six games tonight\") and gives a generic schedule rundown instead of a hook.",
+      "The graphic shows a modeled winner of Indiana at 55% with a projected 112-111 game, which is the surprising true thing: the 9-15 Pacers are favored over 15-8 Detroit. The story misses it.",
+      "Detroit is missing Cade Cunningham, Jalen Duren and Paul Reed per the graphic, which explains the pick, but the facts file lists no 'why', so keep to what the graphic shows.",
+      "rewrite rejected: number 55 not in the caption, facts or alt text",
+      "Story repeats the head (\"Six games tonight\") and has a weak, generic hook.",
+      "Facts say records are Pistons 15-8 and Pacers 9-15, but the graphic shows Detroit 15-8 and Indiana 9-15, which matches. Fine, but the story misses the real hook: the 15-8 team is missing three players and the model still picks the 9-15 team.",
+      "The earlier rewrite used 55%, which is not in the caption, facts or alt text, so it can't be used. Injury names and the 55% are not in the facts or alt text, so they must be cut.",
+      "Hashtag #YesCers in the foot is not an official Pacers tag; not part of the story, flag for the foot owner."
+    ],
+    "before": "NBA tonight: 6 games, Sunday Dec 13\n\nSix games tonight. The one to watch tips off at 5:00 ET, when Detroit visits Indiana. The Pistons come in 15-8, and the Pacers are 9-15.\n\n#FinePrintSports #NBA #DetroitBasketball #YesCers",
+    "after": "NBA tonight: 6 games, Sunday Dec 13\n\nThe one to watch is Detroit at Indiana at 5:00 ET. The Pistons are 15-8 and the Pacers are 9-15, but the graphic has the Pacers as the modeled winner.\n\n#FinePrintSports #NBA #DetroitBasketball #YesCers",
+    "model": "claude-sonnet-5-5"
+  }
+}

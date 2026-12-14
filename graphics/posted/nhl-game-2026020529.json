@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2132307402162618606",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4lwiufkmy2h",
+  "updated_at": "2026-12-14T02:51:18.193189+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Story line is generic and weak: \"The graphic shows who had better chances\" is filler and hints at nothing specific.",
+      "\"Anaheim still won\" is a clumsy fragment that restates the result already in the head.",
+      "Carlsson's two goals are fine, but the hook should be the one surprising true thing: Toronto led 71% early, and Anaheim outshot them 33-23."
+    ],
+    "before": "Ducks 4, Maple Leafs 3\n\nToronto's win chance hit 71% with 0:30 left in the first. Anaheim still won. Leo Carlsson scored twice. The graphic shows who had better chances.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #FlyTogether #LeafsForever",
+    "after": "Ducks 4, Maple Leafs 3\n\nToronto's win chance hit 71% late in the first period. Anaheim outshot them 33-23, and Leo Carlsson scored twice with 8 shots of his own.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #FlyTogether #LeafsForever",
+    "model": "claude-sonnet-5-5"
+  }
+}

@@ -1,6 +1,6 @@
 {
  "date": "2026-12-14",
- "fetched_utc": "2026-12-14T16:36:08Z",
+ "fetched_utc": "2026-12-14T22:35:55Z",
  "source": "ESPN injury report; NHL rosters",
  "injuries": [
   {
@@ -95,21 +95,9 @@
   },
   {
    "team": "COL",
-   "name": "Brock Nelson",
-   "status": "Day-To-Day",
-   "fantasy": "Day-To-Day"
-  },
-  {
-   "team": "COL",
    "name": "Nathan MacKinnon",
    "status": "Injured Reserve",
    "fantasy": "IR"
-  },
-  {
-   "team": "COL",
-   "name": "Zachary L'Heureux",
-   "status": "Injured Reserve",
-   "fantasy": "IR-LT"
   },
   {
    "team": "COL",
@@ -197,15 +185,9 @@
   },
   {
    "team": "FLA",
-   "name": "Lars Eller",
-   "status": "Day-To-Day",
-   "fantasy": "Day-To-Day"
-  },
-  {
-   "team": "FLA",
    "name": "Matthew Tkachuk",
-   "status": "Day-To-Day",
-   "fantasy": "Day-To-Day"
+   "status": "Out",
+   "fantasy": "OUT"
   },
   {
    "team": "FLA",
@@ -216,18 +198,6 @@
   {
    "team": "LAK",
    "name": "Quinton Byfield",
-   "status": "Day-To-Day",
-   "fantasy": "Day-To-Day"
-  },
-  {
-   "team": "MIN",
-   "name": "Nick Foligno",
-   "status": "Day-To-Day",
-   "fantasy": "Day-To-Day"
-  },
-  {
-   "team": "MIN",
-   "name": "Jonas Brodin",
    "status": "Day-To-Day",
    "fantasy": "Day-To-Day"
   },
@@ -384,8 +354,8 @@
   {
    "team": "PHI",
    "name": "Porter Martone",
-   "status": "Day-To-Day",
-   "fantasy": "Day-To-Day"
+   "status": "Out",
+   "fantasy": "OUT"
   },
   {
    "team": "PHI",
@@ -402,8 +372,8 @@
   {
    "team": "PIT",
    "name": "Trevor van Riemsdyk",
-   "status": "Day-To-Day",
-   "fantasy": "Day-To-Day"
+   "status": "Injured Reserve",
+   "fantasy": "IR"
   },
   {
    "team": "PIT",
@@ -428,6 +398,12 @@
    "name": "Igor Chernyshov",
    "status": "Injured Reserve",
    "fantasy": "IR"
+  },
+  {
+   "team": "SJS",
+   "name": "Tyler Toffoli",
+   "status": "Out",
+   "fantasy": "OUT"
   },
   {
    "team": "SJS",
@@ -587,12 +563,6 @@
   },
   {
    "team": "VAN",
-   "name": "Brendan Gallagher",
-   "status": "Injured Reserve",
-   "fantasy": "IR"
-  },
-  {
-   "team": "VAN",
    "name": "Zeev Buium",
    "status": "Injured Reserve",
    "fantasy": "IR"
@@ -620,6 +590,12 @@
    "name": "Thatcher Demko",
    "status": "Injured Reserve",
    "fantasy": "IR"
+  },
+  {
+   "team": "VGK",
+   "name": "Brett Howden",
+   "status": "Out",
+   "fantasy": "OUT"
   },
   {
    "team": "WSH",
@@ -1191,8 +1167,10 @@
    8482116,
    8482245,
    8482667,
+   8483435,
    8483676,
-   8484321
+   8484321,
+   8484759
   ],
   "PHI": [
    8476372,
@@ -1240,6 +1218,7 @@
    8481668,
    8481725,
    8482148,
+   8482470,
    8482475,
    8482758,
    8483398,
@@ -1340,7 +1319,6 @@
    8477404,
    8478010,
    8478416,
-   8478424,
    8478519,
    8479542,
    8479705,

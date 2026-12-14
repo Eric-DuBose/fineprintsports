@@ -1,0 +1,152 @@
+{
+ "text": "Bills 40, Packers 37\n\nBuffalo's win chance hit 6%. The Bills won anyway. The biggest swing was a DJ Moore catch, and he had lost a fumble in the game's first minute.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #BillsMafia #GoPackGo",
+ "alt": "The Fine Print NFL recap: Bills 40, Packers 37, Week 14. Win-probability chart, key plays, rarity meter, position-by-position matchups, unit-by-unit stats, and the verdict. Buffalo trailed 30-13 in the third quarter, and its win chance fell as low as 6%. Josh Allen threw four touchdown passes and ran in the winner from the 1 with 24 seconds left.",
+ "facts": {
+  "win": "BUF",
+  "lose": "GB",
+  "score": {
+   "GB": 37,
+   "BUF": 40
+  },
+  "pre_w": 0.5947955355080468,
+  "upset_rank": 86,
+  "min_w": 0.06261407689907406,
+  "colors": {
+   "GB": "#203731",
+   "BUF": "#00338d"
+  },
+  "hero_auto": [
+   [
+    "6%",
+    "BILLS’ LOW POINT",
+    "Win chance before the comeback",
+    "BUF"
+   ],
+   [
+    "+5",
+    "WR2 EDGE",
+    "Biggest gap at any position",
+    "GB"
+   ],
+   [
+    "69%",
+    "DESERVE-TO-WIN",
+    "Bills play this game out 69 times in 100",
+    "BUF"
+   ],
+   [
+    "1/3",
+    "PHASES WON",
+    "by the Bills",
+    "BUF"
+   ]
+  ],
+  "turning": [
+   [
+    "Q1 14:55",
+    "BUF fumble lost",
+    0.611,
+    -0.12082058395793704
+   ],
+   [
+    "Q2 4:40",
+    "McKinney INT of Allen",
+    0.221,
+    -0.09016423400505302
+   ],
+   [
+    "Q4 4:08",
+    "Penalty on GB: defensive offside",
+    0.424,
+    0.08988378183111956
+   ],
+   [
+    "Q4 2:45",
+    "Allen to Moore, 15 yds",
+    0.532,
+    0.13237609316448662
+   ],
+   [
+    "Q4 1:08",
+    "Allen 0-yd run",
+    0.693,
+    0.13235834766082843
+   ]
+  ],
+  "tp_title": "THE COMEBACK",
+  "tp_cap": "<b>The biggest swing:</b> trailing with 2:45 left, Allen hit DJ Moore for 15 yards to the Green Bay 13, and Buffalo's win chance went from 53% to 66%. Moore had lost a fumble in the game's first minute, which cut Buffalo's chances from 61% to 49%.",
+  "phases": {
+   "OFFENSE": "GB",
+   "DEFENSE": "GB",
+   "SPECIAL TEAMS": "BUF"
+  },
+  "offe": {
+   "BUF": 0.215939922150695,
+   "GB": 0.3667353000593041
+  },
+  "defe": {
+   "BUF": 0.3667353000593041,
+   "GB": 0.215939922150695
+  },
+  "DW": 0.6901999999999999,
+  "potg": [
+   "Josh Allen",
+   "BUF",
+   0.38364916024482354,
+   19.340192689435813,
+   "most impact on the winning side"
+  ],
+  "best_in_loss": [
+   "Jordan Love",
+   "GB",
+   0.13988318891118917,
+   16.418423485561284
+  ],
+  "records": {
+   "GB": "7-6",
+   "BUF": "11-2"
+  },
+  "streaks": {
+   "GB": [
+    "W",
+    1
+   ],
+   "BUF": [
+    "L",
+    1
+   ]
+  },
+  "qc": {
+   "pass": true,
+   "fails": [],
+   "warns": []
+  },
+  "swing_ids": [
+   62,
+   1739,
+   3997,
+   4074,
+   4218
+  ],
+  "dtw": {
+   "winner": 0.6901999999999999,
+   "xpts": {
+    "GB": 34.34759632739296,
+    "BUF": 40.03231490413728
+   },
+   "margin_sd": 10.312066823750708,
+   "n_poss": 21
+  },
+  "deck": "Buffalo trailed 30-13 in the third quarter, and its win chance fell as low as 6%. Josh Allen threw four touchdown passes and ran in the winner from the 1 with 24 seconds left.",
+  "verdict": "Green Bay won two of three units and lost by 3."
+ },
+ "headline": "Bills 40, Packers 37",
+ "qc": {
+  "pass": true,
+  "fails": [],
+  "warns": []
+ },
+ "game_id": "2026_14_BUF_GB",
+ "status": "auto",
+ "png": "NFL Recap BUF at GB.png"
+}

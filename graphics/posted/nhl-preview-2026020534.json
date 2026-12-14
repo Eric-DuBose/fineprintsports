@@ -1,0 +1,83 @@
+{
+  "x": [
+    "https://x.com/i/status/2132615972859105439",
+    "https://x.com/i/status/2132615978731057532",
+    "https://x.com/i/status/2132615984787689880",
+    "https://x.com/i/status/2132615990659735698"
+  ],
+  "x_done": true,
+  "bluesky": [
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4o2ziqvfd2d",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4o2zkbrkc2v",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4o2zm3r422l",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4o2zne6xk2v"
+  ],
+  "bsky_refs": [
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4o2ziqvfd2d",
+      "cid": "bafyreiav7vyqgofwzrmnm4qkj75z7ztdu2smklf2beok6sndbmocwm4irq"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4o2zkbrkc2v",
+      "cid": "bafyreifqrflwbuivwctpm626vpmznrpggwdpc6hipgbomeyfn5ocnb35jq"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4o2zm3r422l",
+      "cid": "bafyreihcbs56qc3urxjly3akrfauv5b3ks6ekgif2fkobwzodrhgwntbqe"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4o2zne6xk2v",
+      "cid": "bafyreifresxdbfjbao2sxwymsjcv2utowd2vl3uqyyk7stvmwro36ygp7a"
+    }
+  ],
+  "bluesky_done": true,
+  "updated_at": "2026-12-14T23:17:35.459541+00:00",
+  "copy_editor": [
+    {
+      "verdict": "FIX",
+      "problems": [
+        "Story repeats the game and start time, which the rules say posts after the first need not do, and 1/4 is the opener so it is fine, but it also restates the headline (3rd in 5-on-5, 21st in goals) almost word for word.",
+        "\"5-on-5 shot share\" and \"goal share\" are slightly jargon-heavy for a casual fan; the card headline says chances and goals.",
+        "Venue and time are checkable (9:00 PM ET, Ball Arena), but the story is cluttered with three facts and no single hook.",
+        "The graphic shows a pick, projected score and win chance, which the thread rules say captions must not name. The story correctly avoids them, so this is fine."
+      ],
+      "before": "🧵 1/4\nUtah at Colorado, 9:00 ET at Ball Arena. Utah ranks 3rd in 5-on-5 shot share but 21st in goal share. Colorado has lost 2 straight.\n#TusksUp #GoAvsGo #NHL",
+      "after": "🧵 1/4\n\nUtah at Colorado, 9:00 ET at Ball Arena. Utah has won 2 straight, including 7-1 at Chicago. Colorado has lost 2 straight.\n\n#TusksUp #GoAvsGo #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "FIX",
+      "problems": [
+        "The story repeats the card's headline and subhead almost word for word, so it adds no hook beyond the graphic.",
+        "Second sentence is long and strings two stats together with an 'and it has' clause; it should be split.",
+        "Utah's 0-11 when trailing after two is last in the league (32nd), a sharper detail, and the story leaves that out.",
+        "The facts file shows Colorado's 4-3-3 one-goal record ranks 25th, but Utah's 10-1-2 is 2nd. That is a better untold angle, though the current stats are checkable, so keep the edit light."
+      ],
+      "before": "🧵 2/4\nColorado is 15-0 when it leads after two periods. Utah is 0-11 when it trails after two, and it has scored first in only 13 of 33 games, 28th in the league.\n#TusksUp #GoAvsGo #NHL",
+      "after": "🧵 2/4\n\nColorado is 15-0 when it leads after two periods, best in the league. Utah is 0-11 when it trails after two, last in the league, and has scored first in only 13 of 33 games.\n\n#TusksUp #GoAvsGo #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "FIX",
+      "problems": [
+        "\"Saves compared with the shots they face\" is a vague restatement of a model stat (saves vs. expected) and is hard for a casual fan to read in one pass.",
+        "The story repeats the graphic's own subhead nearly word for word (goal share ranks, Utah's goalies 30th) instead of giving a fresh hook.",
+        "Three sentences with an awkward \"even though\" twist that needs a second read, and a dangling fragment about Colorado's goalies at 16th."
+      ],
+      "before": "🧵 3/4\nColorado is 5th in 5-on-5 goal share and Utah is 21st, even though Utah is 3rd in shot share. Utah's goalies rank 30th in saves compared with the shots they face. Colorado's rank 16th.\n#TusksUp #GoAvsGo #NHL",
+      "after": "🧵 3/4\n\nUtah creates plenty of shots, 3rd best in 5-on-5 shot share, but its goalies rank 30th in saves against the shots faced. That is a big reason Utah is 21st in goal share.\n\n#TusksUp #GoAvsGo #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "FIX",
+      "problems": [
+        "\"has scored on 12%\" is awkward. The graphic and facts call it a power-play rate, so say it plainly: Utah's power play is at 12% over the last 10.",
+        "Two long sentences stack numbers. A casual fan needs the one contrast (Utah's power play cold, Colorado's hot) said simply.",
+        "\"meets a Utah penalty kill ranked 25th\" is a little clumsy. Plain wording is clearer."
+      ],
+      "before": "🧵 4/4\nUtah's power play ranks 4th for the season but has scored on 12% over the last 10. Colorado's is at 32% over that stretch and meets a Utah penalty kill ranked 25th.\n#TusksUp #GoAvsGo #NHL",
+      "after": "🧵 4/4\n\nUtah's power play ranks 4th this season but is at just 12% over the last 10. Colorado's is at 32% over that stretch, and Utah's penalty kill ranks 25th.\n\n#TusksUp #GoAvsGo #NHL",
+      "model": "claude-sonnet-5-5"
+    }
+  ]
+}

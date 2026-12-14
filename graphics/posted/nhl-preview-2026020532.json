@@ -1,0 +1,79 @@
+{
+  "x": [
+    "https://x.com/i/status/2132585619519856854",
+    "https://x.com/i/status/2132585624179814567",
+    "https://x.com/i/status/2132585628864782746",
+    "https://x.com/i/status/2132585633797255190"
+  ],
+  "x_done": true,
+  "bluesky": [
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4nubrzaou2v",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4nubt23mg2q",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4nubu56nw2q",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4nubv5izb2c"
+  ],
+  "bsky_refs": [
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4nubrzaou2v",
+      "cid": "bafyreihow5snkyopaoz26umbmbivkj7e64yfmjcukyws3gyglww7qu5o7a"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4nubt23mg2q",
+      "cid": "bafyreic52pd3ukqmrvpnrqggkom5qnptc63423lzy775h7vsvqqxqbexce"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4nubu56nw2q",
+      "cid": "bafyreicpd6qenjr63bjofd7e2onsy6ona7raky6va25qyg7ey4i5wgw5ua"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4nubv5izb2c",
+      "cid": "bafyreigtcip5zv7xomgekkkzx5wbf2xp6ixp454fdqufkl5omt342g3ocy"
+    }
+  ],
+  "bluesky_done": true,
+  "updated_at": "2026-12-14T21:16:55.825208+00:00",
+  "copy_editor": [
+    {
+      "verdict": "FIX",
+      "problems": [
+        "Story repeats the graphic's headline (Florida 12-0-0 when leading after two) and the subhead (Philadelphia 1-11-3 trailing after two, first meeting), so there is no new hook.",
+        "Story restates the game, time and venue, but this is post 1/4 of a thread and the head is only the thread marker, so the opener needs to carry a clear game and time. The venue name is in the facts and fine to keep, but the sentences are a list of fragments.",
+        "Graphic shows a pick, 50% win chance and projected score, which the thread rules say captions must not name. The story correctly avoids them, but the story must stay free of them.",
+        "Last sentence fragment 'First meeting this season.' just repeats the graphic subhead."
+      ],
+      "before": "🧵 1/4\nFlorida at Philadelphia, 7:00 PM ET at Xfinity Mobile Arena. Florida is 12-0-0 when leading after two periods. Philadelphia is 1-11-3 when trailing after two. First meeting this season.\n#TimeToHunt #LetsGoFlyers #NHL",
+      "after": "🧵 1/4\n\nFlorida visits Philadelphia at 7:00 PM ET. The Panthers have won 3 straight and are 8-2 in their last 10, while the Flyers are 1-11-3 when trailing after two periods.\n\n#TimeToHunt #LetsGoFlyers #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "FIX",
+      "problems": [
+        "The story repeats the card's headline and subhead almost word for word (5-9-6 in one-goal games, 30th; minus 6 in the first 5 minutes, 30th), so it gives no new hook. The rule says not to repeat the headline.",
+        "\"Minus 6 in goals\" is awkward and reads like a stat-sheet line, so a casual fan has to read it twice.",
+        "The story leaves out Florida's 12-0-0 record when leading after two periods, which is the strongest and most checkable number on the card and ranks 1st in the league.",
+        "The story is 168 characters, which is fine, but the first sentence is a long run-on of two stats joined by a comma and \"and\"."
+      ],
+      "before": "🧵 2/4\nPhiladelphia is minus 6 in goals in the first 5 minutes of games, 30th in the NHL, and is 5-9-6 in one-goal games, also 30th. Florida has 10 wins after trailing, 3rd most.\n#TimeToHunt #LetsGoFlyers #NHL",
+      "after": "🧵 2/4\n\nFlorida has not lost when leading after two periods, going 12-0-0. It has also won 10 games after trailing, 3rd most. Philadelphia is 8-1-2 when leading after two, 28th.\n\n#TimeToHunt #LetsGoFlyers #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "FIX",
+      "problems": [
+        "The story repeats the graphic's headline and subhead almost word for word (goalies saved 11.0 more goals than average, 3rd; Philadelphia 28th in shot share and goal share). The rules say not to repeat the headline in the story line.",
+        "The line \"A Flyers win would lift them out of last in the Metro\" is checkable from the listing stakes, but \"out of last\" reads as a settled playoff-style in/out claim and adds nothing from the graphic. It is better as a plain stakes line.",
+        "No hook ties the card's surprising point (Florida better in 6 of 7 areas, only HQ shot share goes to Philadelphia) to the story."
+      ],
+      "before": "🧵 3/4\nFlorida's goalies have saved 11.0 more goals than average, 3rd in the league. Philadelphia ranks 28th in 5-on-5 shot share and 28th in goal share. A Flyers win would lift them out of last in the Metro.\n#TimeToHunt #LetsGoFlyers #NHL",
+      "after": "🧵 3/4\n\nPhiladelphia has the edge in only one of these seven areas, high-quality shots. A Flyers win would lift them out of last place in the Metro, and Florida has won 3 straight.\n\n#TimeToHunt #LetsGoFlyers #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "PASS",
+      "problems": [],
+      "before": "🧵 4/4\nPhiladelphia's power play ranks 26th but is at 26.9% over the last 10. Florida's penalty kill ranks 3rd at 83.9%. Florida's own power play has cooled to 14.3% over the last 10.\n#TimeToHunt #LetsGoFlyers #NHL",
+      "after": "🧵 4/4\nPhiladelphia's power play ranks 26th but is at 26.9% over the last 10. Florida's penalty kill ranks 3rd at 83.9%. Florida's own power play has cooled to 14.3% over the last 10.\n#TimeToHunt #LetsGoFlyers #NHL",
+      "model": "claude-sonnet-5-5"
+    }
+  ]
+}

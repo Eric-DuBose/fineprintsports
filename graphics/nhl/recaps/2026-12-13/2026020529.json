@@ -1,0 +1,114 @@
+{
+ "text": "Ducks 4, Maple Leafs 3\n\nToronto's win chance hit 71% with 0:30 left in the first. Anaheim still won. Leo Carlsson scored twice. The graphic shows who had better chances.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #FlyTogether #LeafsForever",
+ "text_bsky": "Ducks 4, Maple Leafs 3\n\nToronto's win chance hit 71% with 0:30 left in the first. Anaheim still won. Leo Carlsson scored twice. The graphic shows who had better chances.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #FlyTogether #LeafsForever",
+ "alt": "Recap graphic for Anaheim 4, Toronto 3. Toronto's win chance peaked at 71% with 0:30 left in the first. Shots on goal were 33-23 for Anaheim. Expected goals were 3.24 for Anaheim and 2.71 for Toronto, but at 5-on-5 Toronto led 2.35 to 1.51. Deserve to Win gives Anaheim 52.2%. Callouts cover Bobrovsky at -1.13 goals saved above expected and Leo Carlsson's Game Score of 3.08.",
+ "game_id": "2026020529",
+ "png": "2026020529.png",
+ "facts": {
+  "game_id": 2026020529,
+  "final": "Ducks 4, Maple Leafs 3",
+  "winner": "Anaheim",
+  "loser": "Toronto",
+  "home": "Toronto",
+  "away": "Anaheim",
+  "game_of_the_night": false,
+  "records_after": {
+   "Anaheim": "16-16-3, 35 pts",
+   "Toronto": "12-17-5, 29 pts"
+  },
+  "shots_on_goal": {
+   "Anaheim": 33,
+   "Toronto": 23
+  },
+  "unblocked_shots": {
+   "Anaheim": 51,
+   "Toronto": 41
+  },
+  "xg_all": {
+   "Anaheim": 3.24,
+   "Toronto": 2.71
+  },
+  "xg_5v5": {
+   "Anaheim": 1.51,
+   "Toronto": 2.35
+  },
+  "deserve_to_win_pct": {
+   "Anaheim": 52.2,
+   "Toronto": 47.8
+  },
+  "pregame_win_chance_pct": {
+   "Anaheim": 46,
+   "Toronto": 54
+  },
+  "loser_peak_win_chance": {
+   "pct": 71,
+   "when": "0:30 left in the first"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   71,
+   53,
+   35,
+   12,
+   23,
+   53,
+   15
+  ],
+  "offensive_zone_time_pct": {
+   "Anaheim": 61,
+   "Toronto": 39
+  },
+  "faceoffs_won": {
+   "Anaheim": 25,
+   "Toronto": 28
+  },
+  "faceoff_impact_win_chance_points_to_away": -3.3,
+  "power_plays_goals": {
+   "Anaheim": "5 (1)",
+   "Toronto": "2 (0)"
+  },
+  "goalies": {
+   "TOR": [
+    {
+     "name": "S. Bobrovsky",
+     "saves": 30,
+     "shots": 33,
+     "gsax": -1.13,
+     "pctile_vs_nhl_starts": 21
+    }
+   ],
+   "ANA": [
+    {
+     "name": "V. Husso",
+     "saves": 20,
+     "shots": 23,
+     "gsax": -0.29,
+     "pctile_vs_nhl_starts": 38
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Leo Carlsson",
+    "team": "ANA",
+    "game_score": 3.08,
+    "line": "2 goals, 1 assist, 0.61 individual xG, 8 shots"
+   },
+   {
+    "name": "Cutter Gauthier",
+    "team": "ANA",
+    "game_score": 1.89,
+    "line": "1 goal, 1 assist, 0.71 individual xG, 3 shots"
+   },
+   {
+    "name": "Jackson LaCombe",
+    "team": "ANA",
+    "game_score": 1.43,
+    "line": "2 assists, 0.09 individual xG, 1 shot"
+   }
+  ]
+ },
+ "headline": "Ducks 4, Maple Leafs 3",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude"
+}

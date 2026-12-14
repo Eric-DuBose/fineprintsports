@@ -44,7 +44,7 @@ def fact(p):
 
 def block(F, when, cls):
     p = P(F, {})
-    if round(p.wp) == 50:   # a coin flip: no winner to name, so the projected score is most common score near the projected total
+    if round(p.wp) == 50:   # a coin flip: no winner to name, so the projected score is one draw from the sims our pick wins
         p.final = tuple(map(int, p.S.get("pick_final_any", p.S["most_common"]).split("-")))
         pick = "<b>even, 50-50</b>"
     else:

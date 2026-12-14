@@ -192,7 +192,7 @@ def full(p):
   <div><div class="k">Modeled winner</div><div class="v">{p.col(p.w, f"{p.nm(p.w)} {p.wp:.0f}%")}</div>
        <div class="n">{C["stakes"]}</div></div>
   <div><div class="k">Projected final</div><div class="v">{p.final_line()}</div>
-       <div class="n">Most common score where our pick wins, in 10,000 simulated games. Overtime in {100 * S["ot_share"]:.0f}% of them.</div></div>
+       <div class="n">One simulated game our pick wins, drawn from 10,000. Overtime in {100 * S["ot_share"]:.0f}% of them.</div></div>
 </div>
 <table class="st"><tr><th>This season</th><th style="color:{p.ink[a]}">{p.nm(a)}</th><th style="color:{p.ink[h]}">{p.nm(h)}</th></tr>{rows}</table>
 <div class="two">
@@ -216,7 +216,7 @@ def cards(p):
 <div class="box"><div class="k">Modeled winner</div><div class="big">{p.col(p.w, f"{p.nm(p.w)} {p.wp:.0f}%")}</div>
 <div class="k" style="margin-top:6px">Projected final</div><div class="big">{p.final_line()}</div></div>
 <div class="line">{C["storyline_card"]}</div>""", eyebrow=eb,
-               source=f"Projected final: most common score where our pick wins, in 10,000 simulated games",
+               source=f"Projected final: one simulated game our pick wins, drawn from 10,000",
                css=CSS_CARD)
 
     def table(keys, title, roomy=False):

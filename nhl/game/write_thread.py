@@ -67,7 +67,7 @@ is still written (xg, funnel, finish and goalies feed the full image and later u
   (chances, good looks, finishing, power play, kills, saves); no stat jargon. Each post's text speaks to its card and
   adds something new; together they read as one story.
 Win chance: always the whole percent of sim.model_home_win (home) or 1 minus it (away). Projected final score: sim.pick_final
-(the most common score where the pick wins and the total is near the game's projected total; it is not the overall most likely score, so never call it that). Never say "deserve". Home team is listed second ("X at Y").
+(one seeded draw from simulated games the pick wins by 1 to 3 goals; it is not the most likely score, so never call it that). Never say "deserve". Home team is listed second ("X at Y").
 
 """ + HUMAN_RULES + "\n" + STORY_RULES)
 

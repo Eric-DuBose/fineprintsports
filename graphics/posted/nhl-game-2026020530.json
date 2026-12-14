@@ -1,0 +1,15 @@
+{
+  "x": "https://x.com/i/status/2132325462391349384",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4m2j6xyor2h",
+  "updated_at": "2026-12-14T04:03:04.075432+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "The second sentence is a vague teaser (\"see how the Blues' goalie did\") that withholds the checkable detail instead of stating it. The facts and alt text support naming J. Binnington, 25 saves on 31 shots, and the 1st percentile among NHL starts.",
+      "The first sentence is correct: St. Louis led 2-1, then Tampa Bay scored six straight goals (2-2 through 7-2)."
+    ],
+    "before": "Game of the Night: Lightning 7, Blues 2\n\nSix straight goals for Tampa Bay came after St. Louis led 2-1. Open the graphic to see how the Blues' goalie did against the shots he faced.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #GoBolts #STLBlues",
+    "after": "Game of the Night: Lightning 7, Blues 2\n\nSix straight goals for Tampa Bay came after St. Louis led 2-1. J. Binnington saved 25 of 31 shots, a start in the bottom 1% of NHL starts this season.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #GoBolts #STLBlues",
+    "model": "claude-sonnet-5-5"
+  }
+}

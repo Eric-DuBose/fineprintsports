@@ -1,0 +1,161 @@
+{
+ "text": "Seahawks 38, Giants 10\n\nSam Darnold threw 5 touchdowns on 18 passes. The biggest swing came earlier: a Giants drive that ended in a 7-yard sack and a missed 47-yard field goal.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #Seahawks #TogetherBlue",
+ "alt": "The Fine Print NFL recap: Seahawks 38, Giants 10, Week 14. Win-probability chart, key plays, rarity meter, position-by-position matchups, unit-by-unit stats, and the verdict. Sam Darnold threw 5 touchdowns on 18 passes, 3 of them to Jaxon Smith-Njigba, who had 171 yards on 7 catches. The Giants tied it 7-7 in the first quarter and never scored another touchdown.",
+ "facts": {
+  "win": "SEA",
+  "lose": "NYG",
+  "score": {
+   "SEA": 38,
+   "NYG": 10
+  },
+  "pre_w": 0.8451187411024772,
+  "upset_rank": 192,
+  "min_w": 0.8194107802326986,
+  "colors": {
+   "SEA": "#002044",
+   "NYG": "#a7182f"
+  },
+  "hero_auto": [
+   [
+    "+21",
+    "QB EDGE",
+    "Biggest gap at any position",
+    "SEA"
+   ],
+   [
+    "+28",
+    "MARGIN OF VICTORY",
+    "Seahawks never trailed",
+    "SEA"
+   ],
+   [
+    "171",
+    "SMITH-NJIGBA RECEIVING YARDS",
+    "7 rec, 171 yds, 3 TD (9 tgt)",
+    "SEA"
+   ],
+   [
+    "96%",
+    "DESERVE-TO-WIN",
+    "Seahawks play this game out 96 times in 100",
+    "SEA"
+   ]
+  ],
+  "turning": [
+   [
+    "Q1 11:05",
+    "Punt",
+    0.878,
+    0.038884299302662795
+   ],
+   [
+    "Q1 1:45",
+    "McCarthy to Likely, 19-yd TD",
+    0.914,
+    -0.02139276054153949
+   ],
+   [
+    "Q2 11:21",
+    "McCarthy to Tracy, 7 yds",
+    0.858,
+    -0.026007990865050346
+   ],
+   [
+    "Q2 7:02",
+    "McCarthy sacked",
+    0.829,
+    0.04709485398608615
+   ],
+   [
+    "Q2 2:54",
+    "Penalty on NYG: illegal formation",
+    0.907,
+    0.03334582408153686
+   ]
+  ],
+  "tp_title": "THE KNOCKOUT",
+  "tp_cap": "<b>The play nobody will remember:</b> with the Seahawks up 10-7, Julian Love sacked McCarthy for 7 yards at the Seattle 29. Win chance went from 83% to 88%, the biggest swing of the game. Thirty-eight seconds later, Zvada missed a 47-yard field goal wide left.",
+  "phases": {
+   "OFFENSE": "SEA",
+   "DEFENSE": "SEA",
+   "SPECIAL TEAMS": "SEA"
+  },
+  "offe": {
+   "SEA": 0.33391243385985064,
+   "NYG": -0.2220806833308475
+  },
+  "defe": {
+   "SEA": -0.2220806833308475,
+   "NYG": 0.33391243385985064
+  },
+  "DW": 0.96065,
+  "potg": [
+   "Sam Darnold",
+   "SEA",
+   0.015015707128756106,
+   18.010079630548187,
+   "most impact on the winning side"
+  ],
+  "best_in_loss": [
+   "Isaiah Likely",
+   "NYG",
+   0.021317025330929565,
+   3.629415742037701
+  ],
+  "ann": [
+   [
+    1377,
+    2,
+    "07:02",
+    0.047,
+    "(7:02) (Shotgun) 18-J.McCarthy sacked at SEA 29 for -7 yards (20-J.Love). NYG-72-J.Eluemunor was inj"
+   ]
+  ],
+  "records": {
+   "SEA": "8-5",
+   "NYG": "7-5-1"
+  },
+  "streaks": {
+   "SEA": [
+    "W",
+    1
+   ],
+   "NYG": [
+    "L",
+    1
+   ]
+  },
+  "qc": {
+   "pass": true,
+   "fails": [],
+   "warns": []
+  },
+  "swing_ids": [
+   205,
+   821,
+   1201,
+   1377,
+   1660
+  ],
+  "dtw": {
+   "winner": 0.96065,
+   "xpts": {
+    "SEA": 32.721658577657344,
+    "NYG": 19.810696183133103
+   },
+   "margin_sd": 7.008942502260951,
+   "n_poss": 19
+  },
+  "deck": "Sam Darnold threw 5 touchdowns on 18 passes, 3 of them to Jaxon Smith-Njigba, who had 171 yards on 7 catches. The Giants tied it 7-7 in the first quarter and never scored another touchdown.",
+  "verdict": "The Seahawks won all three units and never trailed."
+ },
+ "headline": "Seahawks 38, Giants 10",
+ "qc": {
+  "pass": true,
+  "fails": [],
+  "warns": []
+ },
+ "game_id": "2026_14_NYG_SEA",
+ "status": "auto",
+ "png": "NFL Recap NYG at SEA.png"
+}

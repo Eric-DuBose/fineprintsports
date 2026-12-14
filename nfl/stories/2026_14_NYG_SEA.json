@@ -1,0 +1,20 @@
+{
+ "kicker": "GIANTS NEVER HAD BETTER THAN AN 18% CHANCE",
+ "deck": "Sam Darnold threw 5 touchdowns on 18 passes, 3 of them to Jaxon Smith-Njigba, who had 171 yards on 7 catches. The Giants tied it 7-7 in the first quarter and never scored another touchdown.",
+ "post": "Sam Darnold threw 5 touchdowns on 18 passes. The biggest swing came earlier: a Giants drive that ended in a 7-yard sack and a missed 47-yard field goal.",
+ "verdict": "The Seahawks won all three units and never trailed.",
+ "turning_caption": "<b>The play nobody will remember:</b> with the Seahawks up 10-7, Julian Love sacked McCarthy for 7 yards at the Seattle 29. Win chance went from 83% to 88%, the biggest swing of the game. Thirty-eight seconds later, Zvada missed a 47-yard field goal wide left.",
+ "phase": {
+  "OFFENSE": "The Seahawks averaged +0.33 EPA (expected points added) per play to the Giants' −0.22. Darnold was 14 of 18.",
+  "DEFENSE": "The Seahawks had 6 sacks and 2 takeaways, including Thomas's interception at their own 11.",
+  "SPECIAL TEAMS": "Zvada missed from 47; Myers made his only try. Seahawks kicking and returns added +5.2 points to the Giants' −2.0."
+ },
+ "written_by": "claude-opus-5-5",
+ "swing_ids": [
+  205,
+  821,
+  1201,
+  1377,
+  1660
+ ]
+}

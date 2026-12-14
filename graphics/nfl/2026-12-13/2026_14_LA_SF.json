@@ -1,0 +1,152 @@
+{
+ "text": "49ers 27, Rams 12\n\nThe Rams went 4 for 4 on field goals and never reached the end zone. Our model says the 49ers win this game 98 times in 100. One deep ball set the tone.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #FTTB #RamsHouse",
+ "alt": "The Fine Print NFL recap: 49ers 27, Rams 12, Week 14. Win-probability chart, key plays, rarity meter, position-by-position matchups, unit-by-unit stats, and the verdict. The Rams went 4 for 4 on field goals and never reached the end zone. Brock Purdy threw two touchdown passes as the 49ers moved to 12-1, and their win chance never dropped below 50%.",
+ "facts": {
+  "win": "SF",
+  "lose": "LA",
+  "score": {
+   "SF": 27,
+   "LA": 12
+  },
+  "pre_w": 0.639417742665999,
+  "upset_rank": 137,
+  "min_w": 0.5027149825527062,
+  "colors": {
+   "SF": "#aa0000",
+   "LA": "#002044"
+  },
+  "hero_auto": [
+   [
+    "+20",
+    "QB EDGE",
+    "Biggest gap at any position",
+    "SF"
+   ],
+   [
+    "0–2",
+    "RAMS VS. 49ERS",
+    "7–4 against everyone else",
+    "LA"
+   ],
+   [
+    "6",
+    "STRAIGHT 49ERS WINS",
+    "and counting",
+    "SF"
+   ],
+   [
+    "98%",
+    "DESERVE-TO-WIN",
+    "49ers play this game out 98 times in 100",
+    "SF"
+   ]
+  ],
+  "turning": [
+   [
+    "Q1 14:13",
+    "Stafford sacked",
+    0.615,
+    0.08207115794001463
+   ],
+   [
+    "Q1 11:17",
+    "Corum 47-yd run",
+    0.646,
+    -0.08746957033213243
+   ],
+   [
+    "Q1 6:45",
+    "Purdy to Samuel, 52 yds",
+    0.552,
+    0.12008788375545143
+   ],
+   [
+    "Q1 4:21",
+    "Purdy to Kittle, 13-yd TD",
+    0.684,
+    0.06439719823971413
+   ],
+   [
+    "Q1 2:48",
+    "Stafford to Higbee, 25 yds",
+    0.773,
+    -0.0848578526154915
+   ]
+  ],
+  "tp_title": "THE KNOCKOUT",
+  "tp_cap": "<b>The biggest swing:</b> with the Rams up 3–0 in the first quarter, Purdy hit Samuel deep for 52 yards. The 49ers' win chance went from 55% to 67% (+12 points). Kittle's 13-yard touchdown at 4:21 pushed it to 75%.",
+  "phases": {
+   "OFFENSE": "SF",
+   "DEFENSE": "SF",
+   "SPECIAL TEAMS": "LA"
+  },
+  "offe": {
+   "SF": 0.2293700773593197,
+   "LA": -0.10444588009524626
+  },
+  "defe": {
+   "SF": -0.10444588009524626,
+   "LA": 0.2293700773593197
+  },
+  "DW": 0.975675,
+  "potg": [
+   "Brock Purdy",
+   "SF",
+   0.35615337065472086,
+   11.741706608074864,
+   "most impact on the winning side"
+  ],
+  "best_in_loss": [
+   "Blake Corum",
+   "LA",
+   0.13091366065402688,
+   5.1860990324927245
+  ],
+  "records": {
+   "SF": "12-1",
+   "LA": "7-6"
+  },
+  "streaks": {
+   "SF": [
+    "W",
+    5
+   ],
+   "LA": [
+    "L",
+    1
+   ]
+  },
+  "qc": {
+   "pass": true,
+   "fails": [],
+   "warns": []
+  },
+  "swing_ids": [
+   85,
+   242,
+   524,
+   646,
+   764
+  ],
+  "dtw": {
+   "winner": 0.975675,
+   "xpts": {
+    "SF": 25.814323165314143,
+    "LA": 11.060114114944927
+   },
+   "margin_sd": 6.758444228518869,
+   "n_poss": 20
+  },
+  "deck": "The Rams went 4 for 4 on field goals and never reached the end zone. Brock Purdy threw two touchdown passes as the 49ers moved to 12-1, and their win chance never dropped below 50%.",
+  "verdict": "Purdy and the 49ers' defense won this game."
+ },
+ "headline": "49ers 27, Rams 12",
+ "qc": {
+  "pass": true,
+  "fails": [],
+  "warns": []
+ },
+ "game_id": "2026_14_LA_SF",
+ "status": "auto",
+ "png": "NFL Recap LA at SF.png"
+}

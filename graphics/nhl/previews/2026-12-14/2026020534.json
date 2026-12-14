@@ -1,0 +1,122 @@
+{
+ "game_id": 2026020534,
+ "date": "2026-12-14",
+ "game": "UTA@COL",
+ "start_utc": "2026-12-15 02:00:00+00:00",
+ "posts": [
+  {
+   "png": "out/preview/2026-12-14_UTA_at_COL/inventory/01_pick.png",
+   "text": "🧵 1/4\nUtah at Colorado, 9:00 ET at Ball Arena. Utah ranks 3rd in 5-on-5 shot share but 21st in goal share. Colorado has lost 2 straight.\n#TusksUp #GoAvsGo #NHL",
+   "text_bsky": "🧵 1/4\nUtah at Colorado, 9:00 ET at Ball Arena. Utah ranks 3rd in 5-on-5 shot share but 21st in goal share. Colorado has lost 2 straight.\n#TusksUp #GoAvsGo #NHL",
+   "alt": "Grid of the most likely final scores for Utah at Colorado. The card shows our pick and the most likely final score."
+  },
+  {
+   "png": "out/preview/2026-12-14_UTA_at_COL/inventory/08_little.png",
+   "text": "🧵 2/4\nColorado is 15-0 when it leads after two periods. Utah is 0-11 when it trails after two, and it has scored first in only 13 of 33 games, 28th in the league.\n#TusksUp #GoAvsGo #NHL",
+   "text_bsky": "🧵 2/4\nColorado is 15-0 when it leads after two periods. Utah is 0-11 when it trails after two, and it has scored first in only 13 of 33 games, 28th in the league.\n#TusksUp #GoAvsGo #NHL",
+   "alt": "Eight season stats with league ranks. Colorado is 15-0-0 leading after two periods, 1st, and +19 in third periods, 2nd. Utah is 0-11-0 trailing after two, 32nd, and has scored first in 13 of 33 games, 28th."
+  },
+  {
+   "png": "out/preview/2026-12-14_UTA_at_COL/inventory/05_ladder.png",
+   "text": "🧵 3/4\nColorado is 5th in 5-on-5 goal share and Utah is 21st, even though Utah is 3rd in shot share. Utah's goalies rank 30th in saves compared with the shots they face. Colorado's rank 16th.\n#TusksUp #GoAvsGo #NHL",
+   "text_bsky": "🧵 3/4\nColorado is 5th in 5-on-5 goal share and Utah is 21st, even though Utah is 3rd in shot share. Utah's goalies rank 30th in saves compared with the shots they face. Colorado's rank 16th.\n#TusksUp #GoAvsGo #NHL",
+   "alt": "League ranks out of 32. Utah is 3rd in 5-on-5 shot share, 6th in high-quality shot share, 21st in goal share and 30th in goalie saves compared with expected. Colorado is 6th, 12th, 5th and 16th."
+  },
+  {
+   "png": "out/preview/2026-12-14_UTA_at_COL/inventory/06_special.png",
+   "text": "🧵 4/4\nUtah's power play ranks 4th for the season but has scored on 12% over the last 10. Colorado's is at 32% over that stretch and meets a Utah penalty kill ranked 25th.\n#TusksUp #GoAvsGo #NHL",
+   "text_bsky": "🧵 4/4\nUtah's power play ranks 4th for the season but has scored on 12% over the last 10. Colorado's is at 32% over that stretch and meets a Utah penalty kill ranked 25th.\n#TusksUp #GoAvsGo #NHL",
+   "alt": "Each power play against the penalty kill it meets. Utah's power play ranks 4th and is at 12% over the last 10. Colorado's ranks 8th and is at 32% over the last 10. Utah's kill ranks 25th and Colorado's 7th."
+  }
+ ],
+ "built_utc": "2026-12-14T23:16:33.399212+00:00",
+ "status": "auto",
+ "needs_review": [],
+ "facts": {
+  "pick": "COL 53%",
+  "final": "3-2",
+  "model": "v3"
+ },
+ "copy": {
+  "day": "Mon Dec 14",
+  "through_day": 13,
+  "when": "Tonight · 9:00 PM ET · Colorado · ESPN+",
+  "headline": "Utah is 0-11 when trailing after two periods",
+  "storyline": "Colorado is 15-0 when leading after two periods and +19 in the third, 2nd in the league. Utah has lost all 11 games it trailed after two.",
+  "stakes": "Utah keeps the second wild card with either result. Colorado has 43 points to Utah's 39.",
+  "context": "<p>Colorado has lost 2 straight: 2-5 at St. Louis and 0-2 at home to Washington.</p><p>Utah has won 2 straight, including 7-1 at Chicago.</p><p>Utah won 4-1 at home against Colorado on Nov 18. Either result keeps Utah in the second wild card spot.</p>",
+  "headline_card": "Utah is 3rd in 5-on-5 chances, 21st in goals",
+  "v2_pick_line": "Utah is 5.0 goals short of its chances this season. It has won 2 straight, including 7-1 at Chicago. Colorado has lost 2 straight.",
+  "storyline_card": "Utah is 5.0 goals short of its chances this season. It has won 2 straight, including 7-1 at Chicago. Colorado has lost 2 straight.",
+  "xg_title": "Colorado scores more than its chances say, Utah less",
+  "xg_line": "Colorado has scored 8.2 goals above its chances this season but is 6.3 short in December. Utah is 5.0 short.",
+  "little_keys": [
+   "first_goal_pct",
+   "win_scoring_first",
+   "led_after_2",
+   "trailed_after_2",
+   "p3_diff",
+   "one_goal",
+   "after_loss",
+   "home"
+  ],
+  "x_thread": [
+   [
+    "pick"
+   ],
+   [
+    "little"
+   ],
+   [
+    "ladder"
+   ],
+   [
+    "special"
+   ]
+  ],
+  "posts": [
+   {
+    "text": "Utah at Colorado, 9:00 ET at Ball Arena. Utah ranks 3rd in 5-on-5 shot share but 21st in goal share. Colorado has lost 2 straight.",
+    "text_bsky": "Utah at Colorado, 9:00 ET at Ball Arena. Utah ranks 3rd in 5-on-5 shot share but 21st in goal share. Colorado has lost 2 straight.",
+    "alt": "Grid of the most likely final scores for Utah at Colorado. The card shows our pick and the most likely final score."
+   },
+   {
+    "text": "Colorado is 15-0 when it leads after two periods. Utah is 0-11 when it trails after two, and it has scored first in only 13 of 33 games, 28th in the league.",
+    "text_bsky": "Colorado is 15-0 when it leads after two periods. Utah is 0-11 when it trails after two, and it has scored first in only 13 of 33 games, 28th in the league.",
+    "alt": "Eight season stats with league ranks. Colorado is 15-0-0 leading after two periods, 1st, and +19 in third periods, 2nd. Utah is 0-11-0 trailing after two, 32nd, and has scored first in 13 of 33 games, 28th."
+   },
+   {
+    "text": "Colorado is 5th in 5-on-5 goal share and Utah is 21st, even though Utah is 3rd in shot share. Utah's goalies rank 30th in saves compared with the shots they face. Colorado's rank 16th.",
+    "text_bsky": "Colorado is 5th in 5-on-5 goal share and Utah is 21st, even though Utah is 3rd in shot share. Utah's goalies rank 30th in saves compared with the shots they face. Colorado's rank 16th.",
+    "alt": "League ranks out of 32. Utah is 3rd in 5-on-5 shot share, 6th in high-quality shot share, 21st in goal share and 30th in goalie saves compared with expected. Colorado is 6th, 12th, 5th and 16th."
+   },
+   {
+    "text": "Utah's power play ranks 4th for the season but has scored on 12% over the last 10. Colorado's is at 32% over that stretch and meets a Utah penalty kill ranked 25th.",
+    "text_bsky": "Utah's power play ranks 4th for the season but has scored on 12% over the last 10. Colorado's is at 32% over that stretch and meets a Utah penalty kill ranked 25th.",
+    "alt": "Each power play against the penalty kill it meets. Utah's power play ranks 4th and is at 12% over the last 10. Colorado's ranks 8th and is at 32% over the last 10. Utah's kill ranks 25th and Colorado's 7th."
+   }
+  ],
+  "hashtags": "#TusksUp #GoAvsGo",
+  "written_by": "claude-sonnet-5-5",
+  "v2_ladder_title": "Utah leads on chances, Colorado on goals",
+  "v2_ladder_line": "Utah is 3rd in 5-on-5 shot share and 21st in goal share. Colorado is 6th and 5th. Utah's goalies rank 30th in saves against the shots faced.",
+  "v2_little_title": "Colorado is 15-0 when leading after two",
+  "v2_little_line": "Utah is 0-11 when trailing after two and scored first in 13 of 33 games, 28th. Colorado is +19 in third periods, 2nd.",
+  "v2_finish_title": "Colorado has gone from 10.6 over to 6.3 under",
+  "v2_finish_line": "Goals scored minus the goals their chances usually produce, month by month. Colorado was +10.6 in October and is -6.3 in December.",
+  "v2_funnel_title": "Colorado turns similar shots into more goals",
+  "v2_funnel_line": "At 5-on-5, Utah takes 35.65 shot attempts a game and Colorado 36.66. Colorado scores 2.59 goals a game at 5-on-5 and Utah 1.97.",
+  "v2_special_title": "Utah's power play has gone cold. Colorado's is hot.",
+  "v2_special_line": "Utah's power play ranks 4th but is at 12% over the last 10. Colorado's is at 32% over that stretch against a Utah kill ranked 25th.",
+  "v2_goalies_title": "Vejmelka is up 2.8 saves over his last 10",
+  "v2_goalies_line": "Karel Vejmelka has saved 2.8 more goals than an average goalie would on the same shots over 10 starts. Ilya Nabokov is at +1.4 in 3. Neither is confirmed.",
+  "card2_title": "",
+  "card2_line": "",
+  "card3_title": "",
+  "card3_line": "",
+  "card4_title": "",
+  "card4_line": "",
+  "card5_title": "",
+  "card5_line": ""
+ }
+}

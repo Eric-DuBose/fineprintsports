@@ -1,21 +1,24 @@
 {
   "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4lqlcnsfo2o",
-  "updated_at": "2026-12-14T01:05:17.686242+00:00",
+  "updated_at": "2026-12-14T01:47:41.613630+00:00",
   "copy_editor": {
     "verdict": "FAIL",
     "problems": [
-      "The story mostly repeats the deck and headline (Nesmith 32, Zubac 28 and 16 are already in the graphic subtitle), so it gives no hook for opening the graphic.",
-      "It leads with records only, which restates the standings and misses the surprise in the data: Pistons were missing Cade Cunningham and Jalen Duren, and the Pacers won the rebound battle 16-10 offensively.",
-      "The Pistons' injuries are checkable in the facts, but the best verifiable hook is the Pacers (10-15) beating the 15-9 Pistons after trailing early, with the low point at 46%, which is a close game early and a clear win later.",
-      "rewrite rejected: number 14 not in the caption, facts or alt text",
-      "The earlier rewrite used a margin of 14 that is not in the caption, facts or alt text.",
-      "The original story only restated names and numbers from the alt text and gave no hook.",
-      "rewrite rejected: number 26 not in the caption, facts or alt text",
-      "rewrite rejected: number 33 not in the caption, facts or alt text",
-      "rewrite rejected: number 26 not in the caption, facts or alt text"
+      "The story mostly repeats the deck and the headline's player line without a hook of its own. Every post needs its own hook.",
+      "Detroit was missing Cade Cunningham and Jalen Duren (both out), and the Pacers were 10-15 against a 15-9 team. The graphic offers checkable hooks: Indiana won despite trailing by as much as a 46% win chance in Q1, and a 10-0 run in the second quarter flipped the game.",
+      "The story gives the records but not why to open the graphic.",
+      "rewrite rejected: over length: 311 > 280",
+      "rewrite rejected: over 280 characters",
+      "Earlier rewrite was over the 280 character limit (311) and the story must be at most 200 characters.",
+      "Original story restates the score and the box score already in the graphic's deck and gives no hook.",
+      "The 10-15 Pacers beating the 15-9 Pistons is the surprising true thing, and Detroit missing Cade Cunningham and Jalen Duren is checkable in the facts.",
+      "The 46% low point in Q1 and the 10-0 run in Q2 are checkable in the graphic and facts.",
+      "rewrite rejected: over length: 293 > 280",
+      "rewrite rejected: over 280 characters"
     ],
     "before": "Game of the Night\n\nPacers 122, Pistons 108\n\nThe 10-15 Pacers beat the 15-9 Pistons. Aaron Nesmith scored 32 points, and Ivica Zubac had 28 points and 16 rebounds.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #YesCers #DetroitBasketball",
     "after": "Game of the Night\n\nPacers 122, Pistons 108\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #YesCers #DetroitBasketball",
     "model": "claude-sonnet-5-5"
-  }
+  },
+  "x": "https://x.com/i/status/2132291402641912288"
 }

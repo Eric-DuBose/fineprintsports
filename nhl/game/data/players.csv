@@ -1270,7 +1270,7 @@ player_id,name,team_id,pos,hand
 8482067,Connor Mackey,16,D,L
 8482070,Mitchell Chaffee,2,R,R
 8482072,Jack Ahcan,18,D,L
-8482073,Braden Schneider,3,D,R
+8482073,Braden Schneider,7,D,R
 8482074,Connor Zary,20,C,L
 8482076,Nico Daws,52,G,L
 8482077,Dylan Holloway,19,L,L
@@ -1678,6 +1678,7 @@ player_id,name,team_id,pos,hand
 8484421,Eric Pohlkamp,28,D,R
 8484428,Charles Alexis Legault,12,D,R
 8484471,Emmitt Finnie,17,C,L
+8484497,Maros Jedlicka,21,C,L
 8484509,Josh Samanski,22,C,L
 8484529,Connor Clattenburg,22,C,L
 8484620,Tyler Palmer,22,G,L
@@ -1696,6 +1697,7 @@ player_id,name,team_id,pos,hand
 8484800,Berkly Catton,55,C,L
 8484801,Macklin Celebrini,28,C,L
 8484803,Trevor Connelly,54,L,L
+8484805,Ben Danford,10,D,R
 8484806,Sam Dickinson,28,D,L
 8484821,Sam Morton,20,C,L
 8484829,Justin Hryckowian,25,C,L
@@ -1763,5 +1765,3 @@ player_id,name,team_id,pos,hand
 8486171,T.J. Hughes,21,R,R
 8486189,Vitali Pinchuk,18,C,L
 8486540,Brett Epp,22,G,L
-8484497,Maros Jedlicka,21,C,L
-8484805,Ben Danford,10,D,R

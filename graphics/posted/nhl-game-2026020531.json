@@ -1,0 +1,15 @@
+{
+  "x": "https://x.com/i/status/2132596704226459925",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4nwqidpgl23",
+  "updated_at": "2026-12-14T22:00:53.388430+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "\"Had the better chances\" is shaky. Buffalo had more unblocked shots (39-33) and Ottawa's xG edge was only 2.91 to 2.75, so a fan could read it as wrong.",
+      "\"Open the graphic to see the moment\" is filler. It never says what happened, which is that Buffalo came back from 2-0 down to win in overtime."
+    ],
+    "before": "Sabres 4, Senators 3 (OT)\n\nOttawa led early and had the better chances. Open the graphic to see the moment its win chance peaked at 93%.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Sabrehood #GoSensGo",
+    "after": "Sabres 4, Senators 3 (OT)\n\nBuffalo trailed 2-0 after the first period and won in overtime. Ottawa's win chance peaked at 93% with 1:30 left in the second.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Sabrehood #GoSensGo",
+    "model": "claude-sonnet-5-5"
+  }
+}

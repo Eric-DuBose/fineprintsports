@@ -234,7 +234,7 @@ def build(day, gid):
                   status="auto" if not cp.get("needs_review") else "needs_review", needs_review=cp.get("needs_review", []),
                   facts=dict(pick=f"{F['home'] if F['sim']['model_home_win'] >= .5 else F['away']} "
                                   f"{round(100 * max(F['sim']['model_home_win'], 1 - F['sim']['model_home_win']))}%",
-                             final=F["sim"]["most_common"], model=F["sim"]["model"]))
+                             final=F["sim"].get("pick_final", F["sim"]["most_common"]), model=F["sim"]["model"]))
     (folder / "thread.json").write_text(json.dumps(thread, indent=1, ensure_ascii=False) + "\n")
     keep = ROOT / f"graphics/nhl/previews/{day}"
     keep.mkdir(parents=True, exist_ok=True)

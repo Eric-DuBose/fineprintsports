@@ -108,7 +108,7 @@ def slides(D, C, show_unconfirmed=False):
 
     pw = round(100 * max(S["model_home_win"], 1 - S["model_home_win"]))
     out["grid"] = page("grid", (f"{esc(nm[P.w])} wins {pw} of every 100",
-                                f"Every final in 10,000 simulated games. Darker means more often. Boxed: the most common, {P.final_line()}."),
+                                f"Every final in 10,000 simulated games. Darker means more often. Boxed: our projected final, {P.final_line()}."),
                        grid_svg(50), f"Fine Print model · {esc(nm[P.w])} wins {P.wp:.0f}% · shading in the winner's color")
     # hook + grid on one slide: the story headline, the pick, and every simulated final
     rec = lambda t: f'{esc(nm[t])} {T[t]["record"]}'
@@ -120,7 +120,7 @@ def slides(D, C, show_unconfirmed=False):
     out["pick"] = shell("hockey", f'<h1 style="font-size:29px;margin-top:10px">{C.get("headline_card", "")}</h1><div class="k">{rec(a)} at {rec(h)} · {esc(C.get("when", "").split(" · ")[1] if " · " in C.get("when", "") else "")}</div>'
                         f'<div class="deck" style="margin-top:4px;font-size:18px;line-height:1.25">{C.get("v2_pick_line", C.get("storyline_card", ""))}</div>'
                         f'<div style="display:flex;align-items:flex-start;margin-top:2px">{grid_svg(36, gx=62, gy=24, fs=16)}{side}</div>',
-                        eyebrow=eb, source="Every final in 10,000 simulated games · boxed: most common · shaded in the winner's color", css=CSS2)
+                        eyebrow=eb, source="Every final in 10,000 simulated games · boxed: projected final · shaded in the winner's color", css=CSS2)
 
     # B: goals minus expected goals, running, both teams
     ds = {t: D["teams"][t]["diff"] for t in (a, h)}

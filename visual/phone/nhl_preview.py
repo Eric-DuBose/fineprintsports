@@ -39,9 +39,13 @@ class P:
         ph = self.S["model_home_win"]
         self.w = self.h if ph >= .5 else self.a
         self.wp = 100 * max(ph, 1 - ph)
-        sh, sa = map(int, self.S["most_common"].split("-"))
-        if (sh > sa) != (self.w == self.h):   # most common score has the other winner: use the modeled winner's top score
-            sh, sa = map(int, self.S["winner_top"].split("-"))
+        # Eric, Dec 13: the projected final is one seeded draw from the sims the modeled winner wins, not the modal score
+        if "pick_final" in self.S:
+            sh, sa = map(int, self.S["pick_final"].split("-"))
+        else:   # facts files from before the draw: the modeled winner's most common score
+            sh, sa = map(int, self.S["most_common"].split("-"))
+            if (sh > sa) != (self.w == self.h):
+                sh, sa = map(int, self.S["winner_top"].split("-"))
         self.final = (sh, sa)
 
     def nm(self, t):
@@ -188,7 +192,7 @@ def full(p):
   <div><div class="k">Modeled winner</div><div class="v">{p.col(p.w, f"{p.nm(p.w)} {p.wp:.0f}%")}</div>
        <div class="n">{C["stakes"]}</div></div>
   <div><div class="k">Projected final</div><div class="v">{p.final_line()}</div>
-       <div class="n">Most common score in 10,000 simulated games, about 1 in {round(100 / S["most_common_pct"])}. Overtime in {100 * S["ot_share"]:.0f}%.</div></div>
+       <div class="n">Most common score where our pick wins, in 10,000 simulated games. Overtime in {100 * S["ot_share"]:.0f}% of them.</div></div>
 </div>
 <table class="st"><tr><th>This season</th><th style="color:{p.ink[a]}">{p.nm(a)}</th><th style="color:{p.ink[h]}">{p.nm(h)}</th></tr>{rows}</table>
 <div class="two">
@@ -212,7 +216,7 @@ def cards(p):
 <div class="box"><div class="k">Modeled winner</div><div class="big">{p.col(p.w, f"{p.nm(p.w)} {p.wp:.0f}%")}</div>
 <div class="k" style="margin-top:6px">Projected final</div><div class="big">{p.final_line()}</div></div>
 <div class="line">{C["storyline_card"]}</div>""", eyebrow=eb,
-               source=f"Projected final: most common score in 10,000 simulated games",
+               source=f"Projected final: most common score where our pick wins, in 10,000 simulated games",
                css=CSS_CARD)
 
     def table(keys, title, roomy=False):

@@ -118,7 +118,7 @@ def cards(D):
     # A: every simulated final
     G = D["grid"]; n = F["sim"]["n"]; M = 7
     cell = 50; gx, gy = 70, 26
-    sh, sa = map(int, F["sim"]["most_common"].split("-"))
+    sh, sa = map(int, F["sim"].get("pick_final", F["sim"]["most_common"]).split("-"))
     el = []
     mx = max(G.get(j, {}).get(i, 0) for i in range(M + 1) for j in range(M + 1))
     for i in range(M + 1):          # rows: home goals, top = most
@@ -143,7 +143,7 @@ def cards(D):
     svg = f'<svg width="{W}" height="{gy + 8 * cell + 30}" viewBox="0 0 {W} {gy + 8 * cell + 30}">{"".join(el)}</svg>'
     pw = 100 * F["sim"]["model_home_win"]
     out["A_score_grid"] = shell("hockey", f'<h1>Tampa Bay wins 63 of every 100</h1>'
-        f'<div class="deck">Every final in 10,000 simulated games. Darker means more often. Boxed: the most common, {nm[h]} {sh}, {nm[a]} {sa}.</div>{svg}',
+        f'<div class="deck">Every final in 10,000 simulated games. Darker means more often. Boxed: our projected final, {nm[h]} {sh}, {nm[a]} {sa}.</div>{svg}',
         eyebrow=eb, source=f"Fine Print model · {nm[h]} wins {pw:.0f}% · shading in each team's color", css=CSS)
 
     # B: goals vs chances, Tampa Bay running totals

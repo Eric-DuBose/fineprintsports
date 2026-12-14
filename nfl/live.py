@@ -123,7 +123,7 @@ def next_post():
             continue   # a recap missing one platform stays due: post.py only fills the missing one
         if dt.date.fromisoformat(c.parent.name) < dt.date.today() - dt.timedelta(days=3):
             continue
-        due.append((bool(done), c.parent.name, c.stem))  # never-posted first
+        due.append((not done, c.parent.name, c.stem))  # half-posted first, so a held new game cannot starve a missing X post
     print(f"{min(due)[2]} {min(due)[1]}" if due else "")
 
 

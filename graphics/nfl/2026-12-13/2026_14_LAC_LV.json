@@ -1,0 +1,175 @@
+{
+ "text": "Chargers 41, Raiders 18\n\nThe Raiders kicked four field goals and scored no touchdown until 3:39 was left. Quentin Johnston's 70-yard catch did the most to decide it.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #BoltUp #RaiderNation",
+ "alt": "The Fine Print NFL recap: Chargers 41, Raiders 18, Week 14. Win-probability chart, key plays, rarity meter, position-by-position matchups, unit-by-unit stats, and the verdict. The Raiders kicked four field goals and scored no touchdown until 3:39 was left, already down 22. Justin Herbert threw three touchdown passes and ran for a fourth, and the Chargers' defense had seven sacks.",
+ "facts": {
+  "win": "LAC",
+  "lose": "LV",
+  "score": {
+   "LV": 18,
+   "LAC": 41
+  },
+  "pre_w": 0.39381690892526,
+  "upset_rank": 35,
+  "min_w": 0.35873987691034026,
+  "colors": {
+   "LV": "#1A1612",
+   "LAC": "#006cc4"
+  },
+  "hero_auto": [
+   [
+    "41–18",
+    "SCORIGAMI",
+    "First time this final score has happened (NFL and AFL since 1920)",
+    "LAC"
+   ],
+   [
+    "+17",
+    "QB EDGE",
+    "Biggest gap at any position",
+    "LAC"
+   ],
+   [
+    "35th",
+    "BIGGEST UPSET OF 2026",
+    "LAC had a 39% pregame chance",
+    "LAC"
+   ],
+   [
+    "+23",
+    "MARGIN OF VICTORY",
+    "",
+    "LAC"
+   ]
+  ],
+  "turning": [
+   [
+    "Q1 13:56",
+    "Herbert to Davis, 14 yds",
+    0.359,
+    0.08786963286723704
+   ],
+   [
+    "Q1 5:49",
+    "Mendoza to Bowers, 15 yds",
+    0.578,
+    -0.06657523420686101
+   ],
+   [
+    "Q1 2:45",
+    "Herbert to Johnston, 70-yd TD",
+    0.564,
+    0.16443558598898422
+   ],
+   [
+    "Q2 14:19",
+    "Penalty on LAC: defensive offside",
+    0.725,
+    -0.08257037640166243
+   ],
+   [
+    "Q3 3:02",
+    "Herbert to McConkey, 23 yds",
+    0.832,
+    0.07500405353193007
+   ]
+  ],
+  "tp_title": "THE KNOCKOUT",
+  "tp_cap": "<b>The biggest swing:</b> up 7–3 late in the first quarter, Herbert hit Quentin Johnston deep for a 70-yard touchdown. The Chargers' win chance went from 56% to 73% (+16 points), and they led for the rest of the game.",
+  "phases": {
+   "OFFENSE": "LAC",
+   "DEFENSE": "LAC",
+   "SPECIAL TEAMS": "LAC"
+  },
+  "offe": {
+   "LAC": 0.30939516577391607,
+   "LV": -0.009120325338512491
+  },
+  "defe": {
+   "LAC": -0.009120325338512491,
+   "LV": 0.30939516577391607
+  },
+  "DW": 0.9967,
+  "potg": [
+   "Justin Herbert",
+   "LAC",
+   0.5974096649823232,
+   17.38134678400015,
+   "most impact on the winning side"
+  ],
+  "best_in_loss": [
+   "Brock Bowers",
+   "LV",
+   0.09555596329669827,
+   7.639520586595564
+  ],
+  "ann": [
+   [
+    151,
+    1,
+    "13:56",
+    -0.088,
+    "(13:56) (Shotgun) 10-J.Herbert pass short right to 12-D.Davis to LAC 34 for 14 yards (5-E.Stokes)."
+   ],
+   [
+    765,
+    1,
+    "02:45",
+    -0.164,
+    "(2:45) (Shotgun) 10-J.Herbert pass deep left to 1-Q.Johnston for 70 yards, TOUCHDOWN."
+   ],
+   [
+    3078,
+    3,
+    "03:02",
+    -0.075,
+    "(3:02) (Shotgun) 10-J.Herbert pass short right to 15-L.McConkey to LV 42 for 23 yards (3-T.Johnson)."
+   ]
+  ],
+  "records": {
+   "LV": "5-8",
+   "LAC": "2-11"
+  },
+  "streaks": {
+   "LV": [
+    "W",
+    1
+   ],
+   "LAC": [
+    "L",
+    3
+   ]
+  },
+  "qc": {
+   "pass": true,
+   "fails": [],
+   "warns": []
+  },
+  "swing_ids": [
+   151,
+   535,
+   765,
+   1117,
+   3078
+  ],
+  "dtw": {
+   "winner": 0.9967,
+   "xpts": {
+    "LV": 16.63735954889105,
+    "LAC": 34.25146173725276
+   },
+   "margin_sd": 8.326808569914405,
+   "n_poss": 19
+  },
+  "deck": "The Raiders kicked four field goals and scored no touchdown until 3:39 was left, already down 22. Justin Herbert threw three touchdown passes and ran for a fourth, and the Chargers' defense had seven sacks.",
+  "verdict": "The Chargers won all three units behind Herbert."
+ },
+ "headline": "Chargers 41, Raiders 18",
+ "qc": {
+  "pass": true,
+  "fails": [],
+  "warns": []
+ },
+ "game_id": "2026_14_LAC_LV",
+ "status": "auto",
+ "png": "NFL Recap LAC at LV.png"
+}

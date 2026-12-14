@@ -1,0 +1,138 @@
+{
+  "date": "2026-12-14",
+  "standings": {
+    "text": "NHL standings through Dec 13\n\nThe Rangers moved from 5th to 3rd in the Metro, a playoff spot for now.\n\nWith regulation wins worth 3, Washington would be in instead of Montreal if the season ended today.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #NYR #ALLCAPS #GoHabsGo",
+    "alt": "Newspaper-style table of NHL standings through Dec 13, 2026, in four division panels (Atlantic, Metropolitan, Central, Pacific). Each row lists the team's record, regulation wins, points, 3-2-1 points (3 for a regulation win, 2 for an overtime or shootout win, 1 for an overtime or shootout loss) and its rank under 3-2-1. Shaded rows are outside a playoff spot. Division leaders: Ottawa (48 pts), Carolina (53 pts), Minnesota (50 pts), Edmonton (52 pts). A star marks teams whose playoff status would flip under 3-2-1. In under 3-2-1: Washington. Out under 3-2-1: Montreal.",
+    "headline": "NHL standings through Dec 13",
+    "plain": "Carolina leads the NHL with 53 points. Count a regulation win as 3 points and Washington would hold a playoff spot instead of Montreal.",
+    "facts": {
+      "last_night": [
+        "Carolina 4, Boston 1",
+        "NY Rangers 2, Columbus 1",
+        "Anaheim 4, Toronto 3",
+        "Tampa Bay 7, St. Louis 2"
+      ],
+      "streaks_3_plus": {
+        "Carolina": "won 4 straight",
+        "Seattle": "lost 3 straight",
+        "Chicago": "lost 6 straight",
+        "Edmonton": "won 7 straight",
+        "Detroit": "lost 7 straight",
+        "New Jersey": "won 10 straight",
+        "Washington": "won 4 straight",
+        "Florida": "won 3 straight",
+        "St. Louis": "lost 3 straight",
+        "Dallas": "won 3 straight",
+        "NY Islanders": "lost 4 straight"
+      },
+      "division_moves": {
+        "NY Rangers": "5th to 3rd in the Metropolitan",
+        "NY Islanders": "3rd to 4th in the Metropolitan",
+        "Washington": "4th to 5th in the Metropolitan"
+      },
+      "division_places_now": {
+        "Ottawa": "1st in the Atlantic",
+        "Florida": "2nd in the Atlantic",
+        "Tampa Bay": "3rd in the Atlantic",
+        "Montreal": "4th in the Atlantic",
+        "Boston": "5th in the Atlantic",
+        "Buffalo": "6th in the Atlantic",
+        "Toronto": "7th in the Atlantic",
+        "Detroit": "8th in the Atlantic",
+        "Carolina": "1st in the Metropolitan",
+        "New Jersey": "2nd in the Metropolitan",
+        "NY Rangers": "3rd in the Metropolitan",
+        "NY Islanders": "4th in the Metropolitan",
+        "Washington": "5th in the Metropolitan",
+        "Columbus": "6th in the Metropolitan",
+        "Pittsburgh": "7th in the Metropolitan",
+        "Philadelphia": "8th in the Metropolitan",
+        "Minnesota": "1st in the Central",
+        "Colorado": "2nd in the Central",
+        "Dallas": "3rd in the Central",
+        "Nashville": "4th in the Central",
+        "Utah": "5th in the Central",
+        "St. Louis": "6th in the Central",
+        "Winnipeg": "7th in the Central",
+        "Chicago": "8th in the Central",
+        "Edmonton": "1st in the Pacific",
+        "Vegas": "2nd in the Pacific",
+        "Anaheim": "3rd in the Pacific",
+        "San Jose": "4th in the Pacific",
+        "Seattle": "5th in the Pacific",
+        "Calgary": "6th in the Pacific",
+        "Los Angeles": "7th in the Pacific",
+        "Vancouver": "8th in the Pacific"
+      },
+      "daily_log": "# Monday, December 14, 2026\n\n### Last night (2026-12-13)\n- Boston 1, Carolina 4 — **Carolina**\n- Columbus 1, NY Rangers 2 — **NY Rangers**\n- Anaheim 4, Toronto 3 — **Anaheim**\n- Tampa Bay 7, St. Louis 2 — **Tampa Bay**\n\n### Standings snapshot\n- **Atlantic:** Ottawa leads (48 pts, 67 under 3-2-1)\n- **Metropolitan:** Carolina leads (53 pts, 75 under 3-2-1)\n- **Central:** Minnesota leads (50 pts, 70 under 3-2-1)\n- **Pacific:** Edmonton leads (52 pts, 70 under 3-2-1)\n- **★ 3-2-1 flips:** Montreal out under 3-2-1; Washington in under 3-2-1\n- **Biggest 3-2-1 movers:** Philadelphia 8→6, San Jose 4→6, Montreal 4→5, Boston 5→4, NY Islanders 4→5, Washington 5→4\n\n### Tonight — 5 games · headline: “Edmonton Goes for Eight”\n\n- **7** — Straight wins for Edmonton, in Montreal tonight.\n- **10** — Straight wins for New Jersey, off tonight.\n- **5** — Games today, starting at 2:00 PM.\n\n**Game of the Night score** (gotn.py; quality/marquee/stakes/cross-conf/closeness/narrative/TV):\n- Edmonton at Montreal: **31.3** (10/2/0/4/8/7/0)\n- Utah at Colorado: **24.8** (10/6/0/0/9/0/0)\n- Buffalo at Ottawa: **18.4** (8/0/0/0/4/1/5)\n\n| Time ET | Matchup | TV | Win % (away–home) | Tag |\n|---|---|---|---|---|\n| 2:00 | Buffalo at Ottawa | NHLN | 36–64 | Matinee |\n| 7:00 | Florida at Philadelphia | ESPN+ | 50–50 | Hot Hand |\n| 7:30 | Edmonton at Montreal | ESPN+ | 44–56 | **Game of the Night** · Hot Hand |\n| 9:00 | Utah at Colorado | ESPN+ | 47–53 | Wild Card |\n| 10:00 | Vancouver at San Jose | ESPN+ | 38–62 | Late Shift |\n\n**Buffalo at Ottawa** · 2:00 ET\n- **Either result** → Ottawa stays 1st in the Atlantic\n- **Ottawa** won 2-1 in Buffalo on Nov 4. Edmonton ended the Senators' 4-game streak Saturday\n\n**Florida at Philadelphia** · 7:00 ET\n- **Flyers win** → out of last in the Metro\n- **Florida** has won 3 straight and is 8-2 in its last 10. First meeting this season\n\n**Edmonton at Montreal** · 7:30 ET\n- **Either result** → Edmonton stays 1st in the Pacific; Montreal keeps the first wild card\n- **Edmonton** has won 7 straight. Montreal is 2-6-2 in its last 10. First meeting this season\n- ★ 3-2-1: Under 3-2-1 Montreal sits outside a playoff spot\n\n**Utah at Colorado** · 9:00 ET\n- **Either result** → Utah keeps the second wild card\n- **Utah** won 4-1 at home on Nov 18. Colorado is winless in 2\n\n**Vancouver at San Jose** · 10:00 ET\n- **Either result** → San Jose stays 4th in the Pacific\n- **San Jose** won 3-2 at home on Oct 29. Vancouver won Saturday to end a 9-game skid\n"
+    }
+  },
+  "tonight": {
+    "text": "NHL today: 5 games, Monday Dec 14\n\nEdmonton has won 7 straight and leads the Pacific. Montreal, 2-6-2 in its last 10, hosts the Oilers at 7:30 ET.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #LetsGoOilers #GoHabsGo",
+    "alt": "Preview card for 5 NHL games on Dec 14, 2026, in start-time order, each with TV, pregame win probability and what each result does to the standings. Buffalo at Ottawa 2:00 ET; Florida at Philadelphia 7:00 ET; Edmonton at Montreal 7:30 ET (Game of the Night); Utah at Colorado 9:00 ET; Vancouver at San Jose 10:00 ET.",
+    "early": true,
+    "headline": "NHL tonight: 5 games, Monday Dec 14",
+    "plain": "Game of the Night: Edmonton at Montreal, 7:30 ET on ESPN+.",
+    "facts": {
+      "last_night": [
+        "Carolina 4, Boston 1",
+        "NY Rangers 2, Columbus 1",
+        "Anaheim 4, Toronto 3",
+        "Tampa Bay 7, St. Louis 2"
+      ],
+      "streaks_3_plus": {
+        "Carolina": "won 4 straight",
+        "Seattle": "lost 3 straight",
+        "Chicago": "lost 6 straight",
+        "Edmonton": "won 7 straight",
+        "Detroit": "lost 7 straight",
+        "New Jersey": "won 10 straight",
+        "Washington": "won 4 straight",
+        "Florida": "won 3 straight",
+        "St. Louis": "lost 3 straight",
+        "Dallas": "won 3 straight",
+        "NY Islanders": "lost 4 straight"
+      },
+      "division_moves": {
+        "NY Rangers": "5th to 3rd in the Metropolitan",
+        "NY Islanders": "3rd to 4th in the Metropolitan",
+        "Washington": "4th to 5th in the Metropolitan"
+      },
+      "division_places_now": {
+        "Ottawa": "1st in the Atlantic",
+        "Florida": "2nd in the Atlantic",
+        "Tampa Bay": "3rd in the Atlantic",
+        "Montreal": "4th in the Atlantic",
+        "Boston": "5th in the Atlantic",
+        "Buffalo": "6th in the Atlantic",
+        "Toronto": "7th in the Atlantic",
+        "Detroit": "8th in the Atlantic",
+        "Carolina": "1st in the Metropolitan",
+        "New Jersey": "2nd in the Metropolitan",
+        "NY Rangers": "3rd in the Metropolitan",
+        "NY Islanders": "4th in the Metropolitan",
+        "Washington": "5th in the Metropolitan",
+        "Columbus": "6th in the Metropolitan",
+        "Pittsburgh": "7th in the Metropolitan",
+        "Philadelphia": "8th in the Metropolitan",
+        "Minnesota": "1st in the Central",
+        "Colorado": "2nd in the Central",
+        "Dallas": "3rd in the Central",
+        "Nashville": "4th in the Central",
+        "Utah": "5th in the Central",
+        "St. Louis": "6th in the Central",
+        "Winnipeg": "7th in the Central",
+        "Chicago": "8th in the Central",
+        "Edmonton": "1st in the Pacific",
+        "Vegas": "2nd in the Pacific",
+        "Anaheim": "3rd in the Pacific",
+        "San Jose": "4th in the Pacific",
+        "Seattle": "5th in the Pacific",
+        "Calgary": "6th in the Pacific",
+        "Los Angeles": "7th in the Pacific",
+        "Vancouver": "8th in the Pacific"
+      },
+      "daily_log": "# Monday, December 14, 2026\n\n### Last night (2026-12-13)\n- Boston 1, Carolina 4 — **Carolina**\n- Columbus 1, NY Rangers 2 — **NY Rangers**\n- Anaheim 4, Toronto 3 — **Anaheim**\n- Tampa Bay 7, St. Louis 2 — **Tampa Bay**\n\n### Standings snapshot\n- **Atlantic:** Ottawa leads (48 pts, 67 under 3-2-1)\n- **Metropolitan:** Carolina leads (53 pts, 75 under 3-2-1)\n- **Central:** Minnesota leads (50 pts, 70 under 3-2-1)\n- **Pacific:** Edmonton leads (52 pts, 70 under 3-2-1)\n- **★ 3-2-1 flips:** Montreal out under 3-2-1; Washington in under 3-2-1\n- **Biggest 3-2-1 movers:** Philadelphia 8→6, San Jose 4→6, Montreal 4→5, Boston 5→4, NY Islanders 4→5, Washington 5→4\n\n### Tonight — 5 games · headline: “Edmonton Goes for Eight”\n\n- **7** — Straight wins for Edmonton, in Montreal tonight.\n- **10** — Straight wins for New Jersey, off tonight.\n- **5** — Games today, starting at 2:00 PM.\n\n**Game of the Night score** (gotn.py; quality/marquee/stakes/cross-conf/closeness/narrative/TV):\n- Edmonton at Montreal: **31.3** (10/2/0/4/8/7/0)\n- Utah at Colorado: **24.8** (10/6/0/0/9/0/0)\n- Buffalo at Ottawa: **18.4** (8/0/0/0/4/1/5)\n\n| Time ET | Matchup | TV | Win % (away–home) | Tag |\n|---|---|---|---|---|\n| 2:00 | Buffalo at Ottawa | NHLN | 36–64 | Matinee |\n| 7:00 | Florida at Philadelphia | ESPN+ | 50–50 | Hot Hand |\n| 7:30 | Edmonton at Montreal | ESPN+ | 44–56 | **Game of the Night** · Hot Hand |\n| 9:00 | Utah at Colorado | ESPN+ | 47–53 | Wild Card |\n| 10:00 | Vancouver at San Jose | ESPN+ | 38–62 | Late Shift |\n\n**Buffalo at Ottawa** · 2:00 ET\n- **Either result** → Ottawa stays 1st in the Atlantic\n- **Ottawa** won 2-1 in Buffalo on Nov 4. Edmonton ended the Senators' 4-game streak Saturday\n\n**Florida at Philadelphia** · 7:00 ET\n- **Flyers win** → out of last in the Metro\n- **Florida** has won 3 straight and is 8-2 in its last 10. First meeting this season\n\n**Edmonton at Montreal** · 7:30 ET\n- **Either result** → Edmonton stays 1st in the Pacific; Montreal keeps the first wild card\n- **Edmonton** has won 7 straight. Montreal is 2-6-2 in its last 10. First meeting this season\n- ★ 3-2-1: Under 3-2-1 Montreal sits outside a playoff spot\n\n**Utah at Colorado** · 9:00 ET\n- **Either result** → Utah keeps the second wild card\n- **Utah** won 4-1 at home on Nov 18. Colorado is winless in 2\n\n**Vancouver at San Jose** · 10:00 ET\n- **Either result** → San Jose stays 4th in the Pacific\n- **San Jose** won 3-2 at home on Oct 29. Vancouver won Saturday to end a 9-game skid\n"
+    }
+  }
+}

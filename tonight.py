@@ -17,9 +17,9 @@ import pregame
 from pandas import Timestamp as pd_ts
 
 ROOT = pathlib.Path(__file__).parent
-DATE_LABEL, DATE_LONG, THROUGH = "SUNDAY, DEC 13", "Dec 13, 2026", "Dec 12"
-SNAP = "data/standings_2026-12-12.csv"
-HEADLINE = "The Blues Chase <em>a Wild Card</em>"
+DATE_LABEL, DATE_LONG, THROUGH = "MONDAY, DEC 14", "Dec 14, 2026", "Dec 13"
+SNAP = "data/standings_2026-12-13.csv"
+HEADLINE = "Edmonton Goes for <em>Eight</em>"
 build.PANEL_BG = "#F4EFE6"
 teams = {t["team"]: t for ts in build.compute(build.load_csv(ROOT / SNAP)).values() for t in ts}
 DIV = {"Atlantic": "ATLANTIC", "Metropolitan": "METROPOLITAN", "Central": "CENTRAL", "Pacific": "PACIFIC"}
@@ -27,31 +27,34 @@ ORD = {1: "1st", 2: "2nd", 3: "3rd"}
 
 # away, home, time ET, national TV, home win %, IF, WATCH, NOTE, ★ (or None)
 HERO = None
-GOTN = {"TBL@STL"}
+GOTN = {"EDM@MTL"}
 GAMES = [
-    ("BOS", "CAR", "1:00", "NHLN", None,
-     ["<b>Bruins win</b> → up to the first wild card, or 3rd in the Atlantic if Tampa Bay loses in St. Louis",
-      "<b>Either result</b> → Carolina stays 1st in the Metro"],
+    ("BUF", "OTT", "2:00", "NHLN", None,
+     "<b>Either result</b> → Ottawa stays 1st in the Atlantic",
      None,
-     "<b>Boston</b> played in Boston yesterday. Carolina is 8-1-1 in its last 10 and won 2-1 on Oct 27", None),
-    ("CBJ", "NYR", "6:00", "ESPN+", None,
-     "<b>Rangers win</b> → past the Islanders into 3rd in the Metro, a playoff position for now",
+     "<b>Ottawa</b> won 2-1 in Buffalo on Nov 4. Edmonton ended the Senators' 4-game streak Saturday", None),
+    ("FLA", "PHI", "7:00", "ESPN+", None,
+     "<b>Flyers win</b> → out of last in the Metro",
      None,
-     "<b>Columbus</b> won 1-0 in OT in Columbus on Oct 17", "Rangers hold a wild card under 3-2-1"),
-    ("ANA", "TOR", "7:00", "ESPN+", None,
-     "<b>Either result</b> → Anaheim holds 3rd in the Pacific",
+     "<b>Florida</b> has won 3 straight and is 8-2 in its last 10. First meeting this season", None),
+    ("EDM", "MTL", "7:30", "ESPN+", None,
+     ["<b>Either result</b> → Edmonton stays 1st in the Pacific; Montreal keeps the first wild card"],
      None,
-     "<b>First meeting</b> this season. Both teams played last night", None),
-    ("TBL", "STL", "8:00", "ESPN+", None,
-     ["<b>Blues win</b> → past Utah into the second wild card",
-      "<b>Lightning get a point</b> → hold 3rd in the Atlantic"],
+     "<b>Edmonton</b> has won 7 straight. Montreal is 2-6-2 in its last 10. First meeting this season",
+     "Under 3-2-1 Montreal sits outside a playoff spot"),
+    ("UTA", "COL", "9:00", "ESPN+", None,
+     "<b>Either result</b> → Utah keeps the second wild card",
      None,
-     "<b>Tampa Bay</b> is winless in 4. First meeting this season", None),
+     "<b>Utah</b> won 4-1 at home on Nov 18. Colorado is winless in 2", None),
+    ("VAN", "SJS", "10:00", "ESPN+", None,
+     "<b>Either result</b> → San Jose stays 4th in the Pacific",
+     None,
+     "<b>San Jose</b> won 3-2 at home on Oct 29. Vancouver won Saturday to end a 9-game skid", None),
 ]
-STATS = [("10", "<strong>Straight wins</strong> for New Jersey after a 5-3 win in Boston."),
-         ("4", "<strong>Games today</strong>, starting at 1:00 PM."),
-         ("6", "<strong>Of 13 games</strong> last night went past regulation.")]
-BUZZ = {"BOS@CAR": "Matinee", "CBJ@NYR": "Metro Rivals", "ANA@TOR": "Cross-Conference", "TBL@STL": "Wild Card"}
+STATS = [("7", "<strong>Straight wins</strong> for Edmonton, in Montreal tonight."),
+         ("10", "<strong>Straight wins</strong> for New Jersey, off tonight."),
+         ("5", "<strong>Games today</strong>, starting at 2:00 PM.")]
+BUZZ = {"BUF@OTT": "Matinee", "FLA@PHI": "Hot Hand", "EDM@MTL": "Hot Hand", "UTA@COL": "Wild Card", "VAN@SJS": "Late Shift"}
 _t = lambda g: (lambda h, m: ((h + 12) if h < 11 else h, m))(*map(int, g[2].split(":")))  # "12:30" is noon; 1:00-10:59 are PM
 try:   # the stat panel (league rank, last 10) needs the season's xG; without it there is no card to render
     _ST, _LG = pregame.team_stats(); _T = pregame.table()
@@ -451,4 +454,4 @@ def log_news(date, now):
 
 
 if __name__ == "__main__":
-    render(ROOT / "out/tonight_2026-12-13.png")
+    render(ROOT / "out/tonight_2026-12-14.png")

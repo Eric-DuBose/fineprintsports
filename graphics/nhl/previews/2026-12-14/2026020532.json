@@ -1,0 +1,122 @@
+{
+ "game_id": 2026020532,
+ "date": "2026-12-14",
+ "game": "FLA@PHI",
+ "start_utc": "2026-12-15 00:00:00+00:00",
+ "posts": [
+  {
+   "png": "out/preview/2026-12-14_FLA_at_PHI/inventory/01_pick.png",
+   "text": "🧵 1/4\nFlorida at Philadelphia, 7:00 PM ET at Xfinity Mobile Arena. Florida is 12-0-0 when leading after two periods. Philadelphia is 1-11-3 when trailing after two. First meeting this season.\n#TimeToHunt #LetsGoFlyers #NHL",
+   "text_bsky": "🧵 1/4\nFlorida at Philadelphia, 7:00 PM ET at Xfinity Mobile Arena. Florida is 12-0-0 when leading after two periods. Philadelphia is 1-11-3 when trailing after two. First meeting this season.\n#TimeToHunt #LetsGoFlyers #NHL",
+   "alt": "Grid of the most likely final scores for Florida at Philadelphia."
+  },
+  {
+   "png": "out/preview/2026-12-14_FLA_at_PHI/inventory/08_little.png",
+   "text": "🧵 2/4\nPhiladelphia is minus 6 in goals in the first 5 minutes of games, 30th in the NHL, and is 5-9-6 in one-goal games, also 30th. Florida has 10 wins after trailing, 3rd most.\n#TimeToHunt #LetsGoFlyers #NHL",
+   "text_bsky": "🧵 2/4\nPhiladelphia is minus 6 in goals in the first 5 minutes of games, 30th in the NHL, and is 5-9-6 in one-goal games, also 30th. Florida has 10 wins after trailing, 3rd most.\n#TimeToHunt #LetsGoFlyers #NHL",
+   "alt": "Eight season stats with league ranks. Florida is 12-0-0 leading after two periods, 1st, with 10 wins after trailing, 3rd. Philadelphia is 5-9-6 in one-goal games, 30th, and minus 6 in the first 5 minutes, 30th."
+  },
+  {
+   "png": "out/preview/2026-12-14_FLA_at_PHI/inventory/05_ladder.png",
+   "text": "🧵 3/4\nFlorida's goalies have saved 11.0 more goals than average, 3rd in the league. Philadelphia ranks 28th in 5-on-5 shot share and 28th in goal share. A Flyers win would lift them out of last in the Metro.\n#TimeToHunt #LetsGoFlyers #NHL",
+   "text_bsky": "🧵 3/4\nFlorida's goalies have saved 11.0 more goals than average, 3rd in the league. Philadelphia ranks 28th in 5-on-5 shot share and 28th in goal share. A Flyers win would lift them out of last in the Metro.\n#TimeToHunt #LetsGoFlyers #NHL",
+   "alt": "League ranks out of 32 for both teams. Florida is 12th in 5-on-5 shot share, 14th in goal share, 3rd in penalty kill and 3rd in goals saved compared with expected. Philadelphia is 28th in shot share, 28th in goal share and 20th in goals saved."
+  },
+  {
+   "png": "out/preview/2026-12-14_FLA_at_PHI/inventory/06_special.png",
+   "text": "🧵 4/4\nPhiladelphia's power play ranks 26th but is at 26.9% over the last 10. Florida's penalty kill ranks 3rd at 83.9%. Florida's own power play has cooled to 14.3% over the last 10.\n#TimeToHunt #LetsGoFlyers #NHL",
+   "text_bsky": "🧵 4/4\nPhiladelphia's power play ranks 26th but is at 26.9% over the last 10. Florida's penalty kill ranks 3rd at 83.9%. Florida's own power play has cooled to 14.3% over the last 10.\n#TimeToHunt #LetsGoFlyers #NHL",
+   "alt": "Each power play against the penalty kill it meets. Philadelphia's power play ranks 26th and is 26.9% over the last 10. Florida's kill ranks 3rd at 83.9%. Florida's power play ranks 14th and is 14.3% over the last 10. Philadelphia's kill ranks 16th."
+  }
+ ],
+ "built_utc": "2026-12-14T21:15:55.455143+00:00",
+ "status": "auto",
+ "needs_review": [],
+ "facts": {
+  "pick": "FLA 50%",
+  "final": "3-2",
+  "model": "v3"
+ },
+ "copy": {
+  "day": "Mon Dec 14",
+  "through_day": 13,
+  "when": "Tonight · 7:00 PM ET · Philadelphia · ESPN+",
+  "headline": "Flyers are 12.6 goals short of their chances",
+  "storyline": "Philadelphia has scored 12.6 fewer goals than its chances usually produce. Florida is 12-0-0 when leading after two periods, the best record in the league.",
+  "stakes": "A Philadelphia win lifts the Flyers out of last in the Metro. Florida has won 3 straight and is 8-2 in its last 10.",
+  "context": "<p>Florida has won 3 straight and is 8-2 in its last 10, with a 4-4 shootout win in Detroit last time out.</p><p>Philadelphia is 4-6 in its last 10 after a 4-0 win over Calgary.</p><p>A Philadelphia win lifts the Flyers out of last in the Metro. It is the first meeting this season.</p>",
+  "headline_card": "Florida is 12-0-0 when leading after two",
+  "v2_pick_line": "Philadelphia is 1-11-3 when trailing after two periods. Florida has won 3 straight and is 8-2 in its last 10. First meeting this season.",
+  "storyline_card": "Philadelphia is 1-11-3 when trailing after two periods. Florida has won 3 straight and is 8-2 in its last 10. First meeting this season.",
+  "xg_title": "Philadelphia scores less than its chances say",
+  "xg_line": "Philadelphia's chances are worth 2.96 goals a game and it scores 2.59. Florida scores 3.27 on chances worth 3.20 and allows 2.82 on 3.17 against.",
+  "little_keys": [
+   "led_after_2",
+   "trailed_after_2",
+   "first_goal_pct",
+   "win_allowing_first",
+   "comeback_wins",
+   "one_goal",
+   "first5_diff",
+   "p3_diff"
+  ],
+  "x_thread": [
+   [
+    "pick"
+   ],
+   [
+    "little"
+   ],
+   [
+    "ladder"
+   ],
+   [
+    "special"
+   ]
+  ],
+  "posts": [
+   {
+    "text": "Florida at Philadelphia, 7:00 PM ET at Xfinity Mobile Arena. Florida is 12-0-0 when leading after two periods. Philadelphia is 1-11-3 when trailing after two. First meeting this season.",
+    "text_bsky": "Florida at Philadelphia, 7:00 PM ET at Xfinity Mobile Arena. Florida is 12-0-0 when leading after two periods. Philadelphia is 1-11-3 when trailing after two. First meeting this season.",
+    "alt": "Grid of the most likely final scores for Florida at Philadelphia."
+   },
+   {
+    "text": "Philadelphia is minus 6 in goals in the first 5 minutes of games, 30th in the NHL, and is 5-9-6 in one-goal games, also 30th. Florida has 10 wins after trailing, 3rd most.",
+    "text_bsky": "Philadelphia is minus 6 in goals in the first 5 minutes of games, 30th in the NHL, and is 5-9-6 in one-goal games, also 30th. Florida has 10 wins after trailing, 3rd most.",
+    "alt": "Eight season stats with league ranks. Florida is 12-0-0 leading after two periods, 1st, with 10 wins after trailing, 3rd. Philadelphia is 5-9-6 in one-goal games, 30th, and minus 6 in the first 5 minutes, 30th."
+   },
+   {
+    "text": "Florida's goalies have saved 11.0 more goals than average, 3rd in the league. Philadelphia ranks 28th in 5-on-5 shot share and 28th in goal share. A Flyers win would lift them out of last in the Metro.",
+    "text_bsky": "Florida's goalies have saved 11.0 more goals than average, 3rd in the league. Philadelphia ranks 28th in 5-on-5 shot share and 28th in goal share. A Flyers win would lift them out of last in the Metro.",
+    "alt": "League ranks out of 32 for both teams. Florida is 12th in 5-on-5 shot share, 14th in goal share, 3rd in penalty kill and 3rd in goals saved compared with expected. Philadelphia is 28th in shot share, 28th in goal share and 20th in goals saved."
+   },
+   {
+    "text": "Philadelphia's power play ranks 26th but is at 26.9% over the last 10. Florida's penalty kill ranks 3rd at 83.9%. Florida's own power play has cooled to 14.3% over the last 10.",
+    "text_bsky": "Philadelphia's power play ranks 26th but is at 26.9% over the last 10. Florida's penalty kill ranks 3rd at 83.9%. Florida's own power play has cooled to 14.3% over the last 10.",
+    "alt": "Each power play against the penalty kill it meets. Philadelphia's power play ranks 26th and is 26.9% over the last 10. Florida's kill ranks 3rd at 83.9%. Florida's power play ranks 14th and is 14.3% over the last 10. Philadelphia's kill ranks 16th."
+   }
+  ],
+  "hashtags": "#TimeToHunt #LetsGoFlyers",
+  "written_by": "claude-sonnet-5-5",
+  "v2_ladder_title": "Florida ranks higher in 6 of 7 areas",
+  "v2_ladder_line": "Florida's goalies have saved 11.0 more goals than average, 3rd. Philadelphia ranks 28th in 5-on-5 shot share and 28th in goal share.",
+  "v2_little_title": "Philadelphia is 5-9-6 in one-goal games, 30th",
+  "v2_little_line": "Philadelphia is minus 6 in goals in the first 5 minutes, 30th. Florida has won 10 games after trailing, 3rd most.",
+  "v2_finish_title": "Philadelphia is 12.6 goals short, Florida 2.3 over",
+  "v2_finish_line": "Goals minus what the chances usually produce. Philadelphia was 9.0 short in October and is 6.3 short in December. Florida is 3.9 over in December.",
+  "v2_funnel_title": "Flyers shots are a bit better. Florida's go in.",
+  "v2_funnel_line": "At 5-on-5, Florida takes 30.7 shot attempts a game and Philadelphia 28.9. Philadelphia's are 10.8% high-quality, Florida's 10.0%. Florida scores 1.94 a game, Philadelphia 1.65.",
+  "v2_special_title": "A hot Flyers power play meets a top-3 kill",
+  "v2_special_line": "Philadelphia's power play is 26th but 26.9% over the last 10. Florida's kill is 3rd at 83.9%, and its own power play has cooled to 14.3% in that span.",
+  "v2_goalies_title": "Markstrom has saved 6.3 more than average lately",
+  "v2_goalies_line": "Over his last 10 starts he saved 6.3 more goals than an average goalie would on the same shots. Woll is 3.2 below. Both are likely starters, not confirmed.",
+  "card2_title": "",
+  "card2_line": "",
+  "card3_title": "",
+  "card3_line": "",
+  "card4_title": "",
+  "card4_line": "",
+  "card5_title": "",
+  "card5_line": ""
+ }
+}

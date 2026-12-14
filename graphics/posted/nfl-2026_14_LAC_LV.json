@@ -1,0 +1,12 @@
+{
+  "x": "https://x.com/i/status/2132280100955558046",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4lqgv6fi42a",
+  "updated_at": "2026-12-14T01:02:49.303459+00:00",
+  "copy_editor": {
+    "verdict": "PASS",
+    "problems": [],
+    "before": "Chargers 41, Raiders 18\n\nThe Raiders kicked four field goals and scored no touchdown until 3:39 was left. Quentin Johnston's 70-yard catch did the most to decide it.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #BoltUp #RaiderNation",
+    "after": "Chargers 41, Raiders 18\n\nThe Raiders kicked four field goals and scored no touchdown until 3:39 was left. Quentin Johnston's 70-yard catch did the most to decide it.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #BoltUp #RaiderNation",
+    "model": "claude-sonnet-5-5"
+  }
+}

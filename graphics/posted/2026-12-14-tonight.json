@@ -1,0 +1,12 @@
+{
+  "x": "https://x.com/i/status/2132500321167675436",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4nbdnce4w2l",
+  "updated_at": "2026-12-14T15:37:53.703907+00:00",
+  "copy_editor": {
+    "verdict": "PASS",
+    "problems": [],
+    "before": "NHL today: 5 games, Monday Dec 14\n\nEdmonton has won 7 straight and leads the Pacific. Montreal, 2-6-2 in its last 10, hosts the Oilers at 7:30 ET.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #LetsGoOilers #GoHabsGo",
+    "after": "NHL today: 5 games, Monday Dec 14\n\nEdmonton has won 7 straight and leads the Pacific. Montreal, 2-6-2 in its last 10, hosts the Oilers at 7:30 ET.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #LetsGoOilers #GoHabsGo",
+    "model": "claude-sonnet-5-5"
+  }
+}

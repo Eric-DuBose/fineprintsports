@@ -1,0 +1,137 @@
+{
+ "text": "Spurs 111, Clippers 106\n\nOur model gave San Antonio a 6% chance in the second quarter. Then Victor Wembanyama scored 46 and the Spurs won in overtime.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #PorVida #ClipperNation",
+ "alt": "The Fine Print NBA recap: Spurs 111, Clippers 106. Win-chance chart with the biggest swings, how rare the game was this season, every shot in order by quarter, deserved-to-win from shot quality, and each team's rotation. The Spurs trailed by 24 in the second quarter, when our model gave them a 6% chance. Victor Wembanyama finished with 46 points and 15 rebounds, and San Antonio won 111-106 in overtime.",
+ "gotn": false,
+ "facts": {
+  "game": "401910102",
+  "date": "2026-12-13",
+  "score": {
+   "SA": 111,
+   "LAC": 106
+  },
+  "pregame_home": 0.69,
+  "pregame_margin_home": 6,
+  "pregame_injuries": {
+   "SA": [
+    [
+     "De'Aaron Fox",
+     "out",
+     2
+    ],
+    [
+     "Victor Wembanyama",
+     "day-to-day",
+     2
+    ],
+    [
+     "Keldon Johnson",
+     "out",
+     1
+    ],
+    [
+     "Dylan Harper",
+     "day-to-day",
+     1
+    ]
+   ],
+   "LAC": []
+  },
+  "low": [
+   0.06482357087727436,
+   "Q2 3:48",
+   -24
+  ],
+  "swings": [
+   [
+    "Q4 1:14",
+    "Isaiah Jackson misses free throw 2 of 2",
+    0.174
+   ],
+   [
+    "Q4 0:52",
+    "Derrick Jones Jr. misses free throw 2 of 2",
+    0.199
+   ],
+   [
+    "Q4 0:28",
+    "Darius Garland lost ball turnover (Ja'Kobi Gillespie steals)",
+    0.144
+   ],
+   [
+    "Q4 0:03",
+    "Brandon Ingram makes 19-foot turnaround jump shot",
+    -0.235
+   ],
+   [
+    "OT 3:09",
+    "Stephon Castle makes 26-foot three point jumper (Victor Wembanyama assists)",
+    0.154
+   ]
+  ],
+  "four_factors": {
+   "efg": -3.876451348939611,
+   "tovr": 4.964159358012636,
+   "orbr": 3.0274617615608292,
+   "ftr": 1.4721687200347182
+  },
+  "fine_print_margin": {
+   "team": "SA",
+   "points": 15.6
+  },
+  "luck3": {
+   "SA": -1.1550843127235542,
+   "LAC": -2.216658150229943
+  },
+  "luckft": {
+   "SA": -4.80729544690719,
+   "LAC": -3.855628648977243
+  },
+  "win": "SA",
+  "lose": "LAC",
+  "nick": {
+   "SA": "Spurs",
+   "LAC": "Clippers"
+  },
+  "gotn": false,
+  "records": {
+   "SA": "21-5",
+   "LAC": "5-19"
+  },
+  "line_scores": {
+   "SA": "15|29|26|27|14",
+   "LAC": "36|26|15|20|9"
+  },
+  "biggest_runs": [
+   "12-0 SA Q2 10:37 to Q2 8:34",
+   "9-0 LAC Q1 11:38 to Q1 8:54",
+   "9-0 SA Q2 3:30 to Q2 2:25"
+  ],
+  "cold_spells": {
+   "SA": [
+    9,
+    "Q1 11:11",
+    "Q1 8:33"
+   ],
+   "LAC": [
+    6,
+    "Q2 11:13",
+    "Q2 9:06"
+   ]
+  },
+  "expected_points": {
+   "SA": 120.3,
+   "LAC": 104.7
+  },
+  "rarity_top_pct": {
+   "p_low": 7.4,
+   "p_late": 2.5,
+   "p_big": 9.9,
+   "p_swing": 6.0
+  },
+  "deck": "The Spurs trailed by 24 in the second quarter, when our model gave them a 6% chance. Victor Wembanyama finished with 46 points and 15 rebounds, and San Antonio won 111-106 in overtime.",
+  "kicker": "Wembanyama scored 46 and San Antonio won in OT"
+ },
+ "headline": "Spurs 111, Clippers 106",
+ "png": "NBA Recap LAC at SA.png",
+ "status": "held: fits on the page"
+}

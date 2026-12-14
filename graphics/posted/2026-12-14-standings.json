@@ -1,0 +1,12 @@
+{
+  "x": "https://x.com/i/status/2132496712954458595",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4najy6k3b2v",
+  "updated_at": "2026-12-14T15:23:32.841034+00:00",
+  "copy_editor": {
+    "verdict": "PASS",
+    "problems": [],
+    "before": "NHL standings through Dec 13\n\nThe Rangers moved from 5th to 3rd in the Metro, a playoff spot for now.\n\nWith regulation wins worth 3, Washington would be in instead of Montreal if the season ended today.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #NYR #ALLCAPS #GoHabsGo",
+    "after": "NHL standings through Dec 13\n\nThe Rangers moved from 5th to 3rd in the Metro, a playoff spot for now.\n\nWith regulation wins worth 3, Washington would be in instead of Montreal if the season ended today.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #NYR #ALLCAPS #GoHabsGo",
+    "model": "claude-sonnet-5-5"
+  }
+}

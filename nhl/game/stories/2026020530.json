@@ -1,0 +1,25 @@
+{
+ "fine_print": "Tampa Bay scored six straight goals after St. Louis took a 2-1 lead. J. Binnington allowed 3.96 more goals than expected goals (xG) on his shots.",
+ "vt": "Replaying every shot at league-average goaltending, Tampa Bay wins 52.0% of the time. Its finishing made the difference: seven goals on 3.04 expected goals, while Binnington allowed 3.96 more goals than expected.",
+ "post": "Six straight goals for Tampa Bay came after St. Louis led 2-1. Open the graphic to see how the Blues' goalie did against the shots he faced.",
+ "alt": "Recap graphic for Lightning 7, Blues 2. Deserve to Win meter: Tampa Bay 52%, St. Louis 48%. Shots on goal: Tampa Bay 31, St. Louis 18. St. Louis win chance peaked at 64% with 0:24 left in the first, after a 2-1 lead. Tampa Bay then scored six straight goals. J. Binnington saved 25 of 31 shots, 3.96 goals worse than expected, 1st percentile of NHL starts.",
+ "calls": [
+  [
+   "31-18",
+   "Shots on goal for Tampa Bay"
+  ],
+  [
+   "6",
+   "Straight unanswered Tampa Bay goals after St. Louis led 2-1"
+  ],
+  [
+   "-4.0",
+   "Goals saved above expected by J. Binnington (25 of 31)"
+  ],
+  [
+   "64%",
+   "St. Louis win chance with 0:24 left in the first"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

@@ -205,7 +205,7 @@ def build(day, gid):
     F["listing"] = dict(time=start.strftime("%-I:%M"), tv=C["listing"].get(key, {}).get("tv", ""),
                         stakes=C["listing"].get(key, {}).get("stakes", []), venue=g.venue)
     (folder / "facts.json").write_text(json.dumps(F, indent=1, default=str))
-    print("facts", folder.name, f"{F['home']} {round(100 * F['sim']['model_home_win'])}%, final {F['sim']['most_common']}")
+    print("facts", folder.name, f"{F['home']} {round(100 * F['sim']['model_home_win'])}%, final {F['sim'].get('pick_final', F['sim']['most_common'])}")
     hand = HERE / f"previews/{day}_{g.away}_at_{g.home}.thread.copy.json"   # copy Eric approved word for word wins
     approved = hand.exists() and bool(json.loads(hand.read_text()).get("copy_approved"))   # else the Copy Editor still runs
     if hand.exists() and not (folder / "copy.json").exists():

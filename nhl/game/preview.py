@@ -480,16 +480,20 @@ def build(away, home, date, standings, starters=None):
     top = finals.index[0]; th, ta = map(int, top.split("-"))
     w_home = hw.mean()
     # the projected final (Eric, Dec 13): one draw, weighted by how often each score came up, from the sims where the
-    # modeled winner wins by 1 to 3 goals with 8 or fewer total goals. Seeded by date and teams, so a rerun gives the same score. The pick always
+    # modeled winner wins by 1 to 3 goals with 8 or fewer total goals. Seeded by date and teams, so the same inputs give the same score (the posted card reads the saved facts.json). The pick always
     # wins by a normal margin (never a blowout upset) and the scores vary game to game instead of always landing on 3-2.
-    home_pick = p_home >= .5
+    home_pick = round(p_home, 4) >= .5   # same rounding the cards use to name the pick
     margin = (hg - ag) if home_pick else (ag - hg)
     ok = np.flatnonzero((margin >= 1) & (margin <= 3) & (hg + ag <= 8))
     prng = np.random.default_rng([SEED, zlib.crc32(f"{date}|{away}|{home}".encode())])
-    j = int(prng.choice(ok))
-    pick_final = f"{hg[j]}-{ag[j]}"
-    pick_final_any = pick_final   # a coin-flip pick names no winner; the card shows the same score
-    pick_final_pct = round(100 * float(((hg == hg[j]) & (ag == ag[j])).mean()), 1)
+    if ok.size:
+        j = int(prng.choice(ok))
+        pick_final = f"{hg[j]}-{ag[j]}"
+    else:   # practically unreachable (about 40% of sims qualify): fall back to the winner's most common score
+        pick_final = pd.Series([f"{h}-{a}" for h, a, w in zip(hg, ag, hw) if w == home_pick]).value_counts().index[0]
+    pick_final_any = pick_final   # kept for older readers; a coin-flip pick shows the same score
+    h_, a_ = map(int, pick_final.split("-"))
+    pick_final_pct = round(100 * float(((hg == h_) & (ag == a_)).mean()), 1)   # share of ALL sims at this exact score
     win_scores = pd.Series([f"{h}-{a}" for h, a, w in zip(hg, ag, hw) if w == (w_home >= .5)]).value_counts()
     sim_out = dict(n=N_SIMS, seed=SEED, home_win=round(float(w_home), 4), model_home_win=round(p_home, 4),
                    lam_home=round(float(lh), 3), lam_away=round(float(la), 3), tilt=round(float(k), 4),

@@ -1,0 +1,25 @@
+{
+ "fine_print": "Ottawa generated more expected goals (xG) than Buffalo, 2.91 to 2.75, and led 2-0 after the first period. Ottawa's goalie Ersson allowed 1.25 more goals than expected.",
+ "vt": "Replaying every shot at league-average goaltending, Ottawa wins 53.1% of the time. Buffalo's finishing turned 2.75 expected goals into four goals.",
+ "post": "Ottawa led early and had the better chances. Open the graphic to see the moment its win chance peaked at 93%.",
+ "alt": "Graphic for the Buffalo at Ottawa game, which Buffalo won 4-3 in overtime. Ottawa's win chance peaked at 93% with 1:30 left in the second period. Buffalo had 39 unblocked shot attempts to Ottawa's 33, and 19 shots on goal to Ottawa's 21. Expected goals were 2.91 for Ottawa and 2.75 for Buffalo. Deserve to Win gives Ottawa 53.1% and Buffalo 46.9%. Ersson saved 15 of 19 shots and allowed 1.25 more goals than expected.",
+ "calls": [
+  [
+   "93%",
+   "Ottawa's peak win chance, 1:30 left in the second"
+  ],
+  [
+   "39-33",
+   "Unblocked shot attempts, Buffalo over Ottawa"
+  ],
+  [
+   "2.91",
+   "Expected goals for Ottawa, to Buffalo's 2.75"
+  ],
+  [
+   "-1.25",
+   "Goals saved above expected for Ottawa's Ersson"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

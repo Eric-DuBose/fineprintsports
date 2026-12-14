@@ -1,0 +1,114 @@
+{
+ "text": "Sabres 4, Senators 3 (OT)\n\nOttawa led early and had the better chances. Open the graphic to see the moment its win chance peaked at 93%.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Sabrehood #GoSensGo",
+ "text_bsky": "Sabres 4, Senators 3 (OT)\n\nOttawa led early and had the better chances. Open the graphic to see the moment its win chance peaked at 93%.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Sabrehood #GoSensGo",
+ "alt": "Graphic for the Buffalo at Ottawa game, which Buffalo won 4-3 in overtime. Ottawa's win chance peaked at 93% with 1:30 left in the second period. Buffalo had 39 unblocked shot attempts to Ottawa's 33, and 19 shots on goal to Ottawa's 21. Expected goals were 2.91 for Ottawa and 2.75 for Buffalo. Deserve to Win gives Ottawa 53.1% and Buffalo 46.9%. Ersson saved 15 of 19 shots and allowed 1.25 more goals than expected.",
+ "game_id": "2026020531",
+ "png": "2026020531.png",
+ "facts": {
+  "game_id": 2026020531,
+  "final": "Sabres 4, Senators 3 (OT)",
+  "winner": "Buffalo",
+  "loser": "Ottawa",
+  "home": "Ottawa",
+  "away": "Buffalo",
+  "game_of_the_night": false,
+  "records_after": {
+   "Buffalo": "15-13-5, 35 pts",
+   "Ottawa": "22-9-5, 49 pts"
+  },
+  "shots_on_goal": {
+   "Buffalo": 19,
+   "Ottawa": 21
+  },
+  "unblocked_shots": {
+   "Buffalo": 39,
+   "Ottawa": 33
+  },
+  "xg_all": {
+   "Buffalo": 2.75,
+   "Ottawa": 2.91
+  },
+  "xg_5v5": {
+   "Buffalo": 1.36,
+   "Ottawa": 2.03
+  },
+  "deserve_to_win_pct": {
+   "Buffalo": 46.9,
+   "Ottawa": 53.1
+  },
+  "pregame_win_chance_pct": {
+   "Buffalo": 35,
+   "Ottawa": 65
+  },
+  "loser_peak_win_chance": {
+   "pct": 93,
+   "when": "1:30 left in the second"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   78,
+   87,
+   78,
+   91,
+   82,
+   58,
+   0
+  ],
+  "offensive_zone_time_pct": {
+   "Buffalo": 59,
+   "Ottawa": 41
+  },
+  "faceoffs_won": {
+   "Buffalo": 23,
+   "Ottawa": 31
+  },
+  "faceoff_impact_win_chance_points_to_away": -3.5,
+  "power_plays_goals": {
+   "Buffalo": "8 (0)",
+   "Ottawa": "5 (0)"
+  },
+  "goalies": {
+   "OTT": [
+    {
+     "name": "S. Ersson",
+     "saves": 15,
+     "shots": 19,
+     "gsax": -1.25,
+     "pctile_vs_nhl_starts": 18
+    }
+   ],
+   "BUF": [
+    {
+     "name": "C. Ellis",
+     "saves": 18,
+     "shots": 21,
+     "gsax": -0.09,
+     "pctile_vs_nhl_starts": 45
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Zach Benson",
+    "team": "BUF",
+    "game_score": 2.6,
+    "line": "1 goal, 2 assists, 0.37 individual xG, 2 shots"
+   },
+   {
+    "name": "Tim Stützle",
+    "team": "OTT",
+    "game_score": 1.78,
+    "line": "2 goals, 0.49 individual xG, 3 shots"
+   },
+   {
+    "name": "Rasmus Dahlin",
+    "team": "BUF",
+    "game_score": 1.52,
+    "line": "1 goal, 1 assist, 0.36 individual xG, 3 shots"
+   }
+  ]
+ },
+ "headline": "Sabres 4, Senators 3 (OT)",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude"
+}

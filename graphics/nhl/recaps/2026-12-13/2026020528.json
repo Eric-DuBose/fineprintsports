@@ -1,0 +1,130 @@
+{
+ "text": "Rangers 2, Blue Jackets 1\n\nColumbus had a 68% win chance late in the second. Will Cuylle's goal flipped it. Open the graphic to see how even-strength play split.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #CBJ #NYR",
+ "text_bsky": "Rangers 2, Blue Jackets 1\n\nColumbus had a 68% win chance late in the second. Will Cuylle's goal flipped it. Open the graphic to see how even-strength play split.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #CBJ #NYR",
+ "alt": "Recap graphic for the Rangers 2, Blue Jackets 1 game. It shows Columbus's win chance peaking at 68% with 2:48 left in the second. Key numbers: New York 2.28 expected goals at 5-on-5 to Columbus 0.97; shots on goal 32-22 for New York; Dylan Garand made 21 saves on 22 shots, 1.24 goals saved above expected. Deserve to Win: New York 55.7%, Columbus 44.3%.",
+ "game_id": "2026020528",
+ "png": "2026020528.png",
+ "facts": {
+  "game_id": 2026020528,
+  "final": "Blue Jackets 1, Rangers 2",
+  "winner": "New York",
+  "loser": "Columbus",
+  "home": "New York",
+  "away": "Columbus",
+  "game_of_the_night": false,
+  "records_after": {
+   "Columbus": "14-16-1, 29 pts",
+   "New York": "17-14-2, 36 pts"
+  },
+  "goals": [
+   {
+    "time": "1st 4:35",
+    "team": "CBJ",
+    "scorer": "Luca Del Bel Belluz",
+    "tag": "(PP)"
+   },
+   {
+    "time": "2nd 17:13",
+    "team": "NYR",
+    "scorer": "Will Cuylle",
+    "tag": ""
+   },
+   {
+    "time": "3rd 13:17",
+    "team": "NYR",
+    "scorer": "Vladimir Tarasenko",
+    "tag": ""
+   }
+  ],
+  "shots_on_goal": {
+   "Columbus": 22,
+   "New York": 32
+  },
+  "unblocked_shots": {
+   "Columbus": 37,
+   "New York": 45
+  },
+  "xg_all": {
+   "Columbus": 2.24,
+   "New York": 2.52
+  },
+  "xg_5v5": {
+   "Columbus": 0.97,
+   "New York": 2.28
+  },
+  "deserve_to_win_pct": {
+   "Columbus": 44.3,
+   "New York": 55.7
+  },
+  "pregame_win_chance_pct": {
+   "Columbus": 41,
+   "New York": 59
+  },
+  "loser_peak_win_chance": {
+   "pct": 68,
+   "when": "2:48 left in the second"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   42,
+   56,
+   88
+  ],
+  "offensive_zone_time_pct": {
+   "Columbus": 51,
+   "New York": 49
+  },
+  "faceoffs_won": {
+   "Columbus": 25,
+   "New York": 36
+  },
+  "faceoff_impact_win_chance_points_to_away": -1.1,
+  "power_plays_goals": {
+   "Columbus": "3 (1)",
+   "New York": "2 (0)"
+  },
+  "goalies": {
+   "NYR": [
+    {
+     "name": "D. Garand",
+     "saves": 21,
+     "shots": 22,
+     "gsax": 1.24,
+     "pctile_vs_nhl_starts": 79
+    }
+   ],
+   "CBJ": [
+    {
+     "name": "J. Greaves",
+     "saves": 30,
+     "shots": 32,
+     "gsax": 0.52,
+     "pctile_vs_nhl_starts": 60
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Jet Greaves",
+    "team": "CBJ",
+    "game_score": 1.5,
+    "line": "30 saves on 32 shots, +0.5 goals saved above expected"
+   },
+   {
+    "name": "Vladimir Tarasenko",
+    "team": "NYR",
+    "game_score": 1.4,
+    "line": "1 goal, 0.20 individual xG, 4 shots"
+   },
+   {
+    "name": "Dylan Garand",
+    "team": "NYR",
+    "game_score": 1.35,
+    "line": "21 saves on 22 shots, +1.2 goals saved above expected"
+   }
+  ]
+ },
+ "headline": "Rangers 2, Blue Jackets 1",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude"
+}

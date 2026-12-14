@@ -1,0 +1,25 @@
+{
+ "fine_print": "Columbus's win chance peaked at 68% with 2:48 left in the second. Over 5-on-5 play, New York had 2.28 expected goals to Columbus's 0.97.",
+ "vt": "Replaying every shot at league-average goaltending, New York wins 55.7% of the time. Columbus scored once on 2.24 expected goals, and Garand saved 1.24 goals above expected.",
+ "post": "Columbus had a 68% win chance late in the second. Will Cuylle's goal flipped it. Open the graphic to see how even-strength play split.",
+ "alt": "Recap graphic for the Rangers 2, Blue Jackets 1 game. It shows Columbus's win chance peaking at 68% with 2:48 left in the second. Key numbers: New York 2.28 expected goals at 5-on-5 to Columbus 0.97; shots on goal 32-22 for New York; Dylan Garand made 21 saves on 22 shots, 1.24 goals saved above expected. Deserve to Win: New York 55.7%, Columbus 44.3%.",
+ "calls": [
+  [
+   "68%",
+   "Columbus's best win chance, with 2:48 left in the second"
+  ],
+  [
+   "2.28",
+   "New York expected goals at 5-on-5, to Columbus's 0.97"
+  ],
+  [
+   "32-22",
+   "Shots on goal for New York, to Columbus's 22"
+  ],
+  [
+   "+1.24",
+   "Goals saved above expected for Dylan Garand, 21 of 22"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

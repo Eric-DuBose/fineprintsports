@@ -1,0 +1,128 @@
+{
+ "text": "Hornets 110, Raptors 99\n\nCharlotte had a 34% chance of winning with 10:33 left in the second quarter. Brandon Miller had 23 points, and Coby White had 7 turnovers.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #HiveMentality #WeTheNorth",
+ "alt": "The Fine Print NBA recap: Hornets 110, Raptors 99. Win-chance chart with the biggest swings, how rare the game was this season, every shot in order by quarter, deserved-to-win from shot quality, and each team's rotation. Charlotte trailed by 5 with 10:33 left in the second quarter, when its win chance was 34%. Two 9-0 runs in the second half carried the Hornets past Toronto 110-99, and Brandon Miller scored 23 points.",
+ "gotn": false,
+ "facts": {
+  "game": "401910104",
+  "date": "2026-12-14",
+  "score": {
+   "CHA": 110,
+   "TOR": 99
+  },
+  "pregame_home": 0.5,
+  "pregame_margin_home": 0,
+  "pregame_injuries": {
+   "CHA": [
+    [
+     "Kon Knueppel",
+     "out",
+     1
+    ]
+   ],
+   "TOR": [
+    [
+     "Kawhi Leonard",
+     "missed 20+ games",
+     3
+    ]
+   ]
+  },
+  "low": [
+   0.3438169693379164,
+   "Q2 10:33",
+   -5
+  ],
+  "swings": [
+   [
+    "Q2 0:32",
+    "Jamison Battle makes free throw flagrant 1 of 2",
+    -0.115
+   ],
+   [
+    "Q3 11:36",
+    "Brandon Miller makes 11-foot two point shot",
+    0.077
+   ],
+   [
+    "Q3 4:17",
+    "Jakob Poeltl makes 13-foot floating jump shot",
+    -0.081
+   ],
+   [
+    "Q3 1:38",
+    "Christian Anderson makes 24-foot three pointer (Dennis Schroder assists)",
+    0.074
+   ],
+   [
+    "Q4 9:59",
+    "Scottie Barnes makes 17-foot pullup jump shot",
+    -0.077
+   ]
+  ],
+  "four_factors": {
+   "efg": 20.33190179283033,
+   "tovr": -9.430600184463449,
+   "orbr": 2.7537819716507057,
+   "ftr": -3.765223625495384
+  },
+  "fine_print_margin": {
+   "team": "TOR",
+   "points": 8.7
+  },
+  "luck3": {
+   "CHA": 6.542087180588366,
+   "TOR": -6.827678763152242
+  },
+  "luckft": {
+   "CHA": 0.9033806824422399,
+   "TOR": 0.2123802483897137
+  },
+  "win": "CHA",
+  "lose": "TOR",
+  "nick": {
+   "CHA": "Hornets",
+   "TOR": "Raptors"
+  },
+  "gotn": false,
+  "records": {
+   "CHA": "7-17",
+   "TOR": "10-15"
+  },
+  "line_scores": {
+   "CHA": "23|30|29|28",
+   "TOR": "28|21|29|21"
+  },
+  "biggest_runs": [
+   "9-0 CHA Q3 2:52 to Q3 1:38",
+   "9-0 CHA Q4 9:01 to Q4 6:40",
+   "8-0 TOR Q3 6:39 to Q3 5:33"
+  ],
+  "cold_spells": {
+   "CHA": [
+    4,
+    "Q1 11:21",
+    "Q1 9:56"
+   ],
+   "TOR": [
+    6,
+    "Q3 2:13",
+    "Q4 10:56"
+   ]
+  },
+  "expected_points": {
+   "CHA": 98.4,
+   "TOR": 107.1
+  },
+  "rarity_top_pct": {
+   "p_low": 50.5,
+   "p_late": 55.6,
+   "p_big": 52.7,
+   "p_swing": 36.6
+  },
+  "deck": "Charlotte trailed by 5 with 10:33 left in the second quarter, when its win chance was 34%. Two 9-0 runs in the second half carried the Hornets past Toronto 110-99, and Brandon Miller scored 23 points.",
+  "kicker": "Two 9-0 runs in the second half decided it"
+ },
+ "headline": "Hornets 110, Raptors 99",
+ "png": "NBA Recap TOR at CHA.png",
+ "status": "held: fits on the page"
+}

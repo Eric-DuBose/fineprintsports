@@ -1,0 +1,105 @@
+{
+ "text": "Nets 108, Pistons 106\n\nBrooklyn's win chance fell to 10% in the second quarter. Detroit was without three rotation players, including Cade Cunningham.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #NetsWorld #DetroitBasketball",
+ "alt": "The Fine Print NBA recap: Nets 108, Pistons 106. Win-chance chart with the biggest swings, how rare the game was this season, every shot in order by quarter, deserved-to-win from shot quality, and each team's rotation. Jenkins's three tied it at 106 with 1.8 seconds left. Julius Randle's 15-footer with 0.3 seconds left gave Brooklyn a 108-106 win, after Brooklyn's chance had dropped to 10% in the second quarter.",
+ "gotn": false,
+ "facts": {
+  "game": "401910105",
+  "date": "2026-12-14",
+  "score": {
+   "DET": 106,
+   "BKN": 108
+  },
+  "pregame_home": 0.68,
+  "pregame_margin_home": 5,
+  "pregame_injuries": {
+   "DET": [
+    [
+     "Cade Cunningham",
+     "out",
+     2
+    ],
+    [
+     "Jalen Duren",
+     "out",
+     1
+    ],
+    [
+     "Paul Reed",
+     "out",
+     1
+    ]
+   ],
+   "BKN": []
+  },
+  "low": [
+   0.10364261287434573,
+   "Q2 4:30",
+   12
+  ],
+  "four_factors": {
+   "efg": -11.599504005650726,
+   "tovr": 7.493802778376823,
+   "orbr": 5.110842454062993,
+   "ftr": 2.0895453081041477
+  },
+  "fine_print_margin": {
+   "team": "BKN",
+   "points": 9.8
+  },
+  "luck3": {
+   "DET": 2.3613914537255756,
+   "BKN": 0.920227614344002
+  },
+  "luckft": {
+   "DET": 2.371493393186455,
+   "BKN": 2.880228869168647
+  },
+  "win": "BKN",
+  "lose": "DET",
+  "nick": {
+   "DET": "Pistons",
+   "BKN": "Nets"
+  },
+  "gotn": false,
+  "records": {
+   "DET": "15-10",
+   "BKN": "9-16"
+  },
+  "line_scores": {
+   "DET": "28|24|29|25",
+   "BKN": "22|30|25|31"
+  },
+  "biggest_runs": [
+   "9-0 DET Q4 4:59 to Q4 3:10",
+   "8-0 BKN Q2 4:12 to Q2 3:18",
+   "8-0 DET Q3 4:12 to Q3 2:08"
+  ],
+  "cold_spells": {
+   "DET": [
+    4,
+    "Q2 4:43",
+    "Q2 2:09"
+   ],
+   "BKN": [
+    8,
+    "Q1 11:07",
+    "Q1 6:58"
+   ]
+  },
+  "expected_points": {
+   "DET": 91.7,
+   "BKN": 101.5
+  },
+  "rarity_top_pct": {
+   "p_low": 13.7,
+   "p_late": 6.7,
+   "p_big": 2.2,
+   "p_swing": 8.9
+  },
+  "deck": "Jenkins's three tied it at 106 with 1.8 seconds left. Julius Randle's 15-footer with 0.3 seconds left gave Brooklyn a 108-106 win, after Brooklyn's chance had dropped to 10% in the second quarter.",
+  "kicker": "Julius Randle's 15-footer with 0.3 seconds left"
+ },
+ "headline": "Nets 108, Pistons 106",
+ "png": "NBA Recap BKN at DET.png",
+ "status": "held: fits on the page"
+}

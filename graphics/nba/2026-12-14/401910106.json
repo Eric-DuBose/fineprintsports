@@ -1,0 +1,106 @@
+{
+ "text": "Magic 133, 76ers 101\n\nOrlando played without Franz Wagner and Paolo Banchero and still led by 16 at halftime. Jalen Suggs had 26 points and 10 rebounds.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #MakeItMagic #MadeForThis",
+ "alt": "The Fine Print NBA recap: Magic 133, 76ers 101. Win-chance chart with the biggest swings, how rare the game was this season, every shot in order by quarter, deserved-to-win from shot quality, and each team's rotation. Orlando beat Philadelphia 133-101 with a 68-52 halftime lead. Jalen Suggs had 26 points and 10 rebounds, and Anthony Black had 26 points and 8 assists.",
+ "gotn": false,
+ "facts": {
+  "game": "401910106",
+  "date": "2026-12-14",
+  "score": {
+   "ORL": 133,
+   "PHI": 101
+  },
+  "pregame_home": 0.56,
+  "pregame_margin_home": 2,
+  "pregame_injuries": {
+   "ORL": [
+    [
+     "Franz Wagner",
+     "out",
+     1
+    ],
+    [
+     "Paolo Banchero",
+     "out",
+     1
+    ]
+   ],
+   "PHI": [
+    [
+     "Jaylen Brown",
+     "out",
+     2
+    ]
+   ]
+  },
+  "low": [
+   0.48811492630161424,
+   "Q1 3:14",
+   -3
+  ],
+  "four_factors": {
+   "efg": 22.164737181572153,
+   "tovr": -2.1722628238463684,
+   "orbr": 13.728314092840701,
+   "ftr": -1.313053972156713
+  },
+  "fine_print_margin": {
+   "team": "ORL",
+   "points": 9.5
+  },
+  "luck3": {
+   "ORL": 13.416040369336486,
+   "PHI": -4.01674898003006
+  },
+  "luckft": {
+   "ORL": 1.0624345440680187,
+   "PHI": 1.2212914800420496
+  },
+  "win": "ORL",
+  "lose": "PHI",
+  "nick": {
+   "ORL": "Magic",
+   "PHI": "76ers"
+  },
+  "gotn": false,
+  "records": {
+   "ORL": "13-11",
+   "PHI": "18-9"
+  },
+  "line_scores": {
+   "ORL": "34|34|33|32",
+   "PHI": "29|23|23|26"
+  },
+  "biggest_runs": [
+   "8-0 PHI Q1 5:58 to Q1 4:54",
+   "8-0 ORL Q3 8:30 to Q3 7:24",
+   "8-0 ORL Q4 9:05 to Q4 8:04"
+  ],
+  "cold_spells": {
+   "ORL": [
+    5,
+    "Q2 4:00",
+    "Q2 2:54"
+   ],
+   "PHI": [
+    6,
+    "Q2 6:43",
+    "Q2 3:45"
+   ]
+  },
+  "expected_points": {
+   "ORL": 110.1,
+   "PHI": 100.6
+  },
+  "rarity_top_pct": {
+   "p_low": 72.3,
+   "p_late": 93.0,
+   "p_big": 84.7,
+   "p_swing": 79.0
+  },
+  "deck": "Orlando beat Philadelphia 133-101 with a 68-52 halftime lead. Jalen Suggs had 26 points and 10 rebounds, and Anthony Black had 26 points and 8 assists.",
+  "kicker": "Orlando led by 16 at halftime, then pulled away"
+ },
+ "headline": "Magic 133, 76ers 101",
+ "png": "NBA Recap PHI at ORL.png",
+ "status": "held: fits on the page"
+}

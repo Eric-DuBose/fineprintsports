@@ -1,0 +1,12 @@
+{
+  "x": "https://x.com/i/status/2132700358917198084",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4onqyepmy2d",
+  "updated_at": "2026-12-15T04:52:46.204070+00:00",
+  "copy_editor": {
+    "verdict": "PASS",
+    "problems": [],
+    "before": "Mammoth 3, Avalanche 2 (OT)\n\nColorado had 64% of the offensive zone time and lost in overtime. Dmitri Simashev scored twice for Utah, including a power play goal.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #TusksUp #GoAvsGo",
+    "after": "Mammoth 3, Avalanche 2 (OT)\n\nColorado had 64% of the offensive zone time and lost in overtime. Dmitri Simashev scored twice for Utah, including a power play goal.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #TusksUp #GoAvsGo",
+    "model": "claude-sonnet-5-5"
+  }
+}

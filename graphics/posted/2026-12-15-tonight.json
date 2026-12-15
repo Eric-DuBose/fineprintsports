@@ -1,0 +1,21 @@
+{
+  "x": "https://x.com/i/status/2132952882018148419",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4qftbnrej2d",
+  "updated_at": "2026-12-15T21:36:12.537125+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Washington is 5th in the Metro on 34 points, and 3rd-place Rangers have 36. That is 2 points back, which checks out, but the story says a regulation win moves the Capitals \"into a playoff spot for now\". The facts only say they can climb as high as 3rd in the Metro, and a win does not guarantee it (it depends on the Rangers and Islanders). Calling it a move into a spot overstates it.",
+      "Calling 3rd in the Metro a playoff spot is supported by the graphic's Rangers line (\"a playoff position for now\"), but \"can move into\" should be \"can climb as high as 3rd\" to match the facts.",
+      "The streak is correct (Washington has won 4 straight), but the story leaves out the Dallas side, which is the game the graphic features.",
+      "rewrite rejected: over length: 286 > 280",
+      "rewrite rejected: over 280 characters",
+      "Earlier rewrite was over the 280 character limit.",
+      "The original story says a regulation win moves the Capitals into a playoff spot, but the facts only say it can lift them as high as 3rd in the Metro.",
+      "Washington is 5th in the Metro, so 'a playoff spot for now' needs to be tied to 3rd place, not stated as a certainty."
+    ],
+    "before": "NHL tonight: 11 games, Tuesday Dec 15\n\nGame of the Night: Washington has won 4 straight and is 2 points back of 3rd in the Metro. A regulation win in Dallas can move the Capitals into a playoff spot for now.\n\nTonight's Fine Print ⬇️\n#FinePrintSports #NHL #ALLCAPS #TexasHockey",
+    "after": "NHL tonight: 11 games, Tuesday Dec 15\n\nWashington has won 4 straight and is 2 points back of 3rd in the Metro. A regulation win in Dallas can lift the Capitals as high as 3rd for now.\n\nTonight's Fine Print ⬇️\n#FinePrintSports #NHL #ALLCAPS #TexasHockey",
+    "model": "claude-sonnet-5-5"
+  }
+}

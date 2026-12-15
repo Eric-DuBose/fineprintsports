@@ -1,0 +1,144 @@
+{
+ "text": "Mammoth 3, Avalanche 2 (OT)\n\nColorado had 64% of the offensive zone time and lost in overtime. Dmitri Simashev scored twice for Utah, including a power play goal.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #TusksUp #GoAvsGo",
+ "text_bsky": "Mammoth 3, Avalanche 2 (OT)\n\nColorado had 64% of the offensive zone time and lost in overtime. Dmitri Simashev scored twice for Utah, including a power play goal.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #TusksUp #GoAvsGo",
+ "alt": "Graphic for Utah 3, Colorado 2 in overtime. It shows Utah won the expected goals battle 2.09 to 1.93, and Colorado had 64% of offensive zone time. Shots on goal were 21 for Colorado and 17 for Utah. Colorado's win chance peaked at 64% at 0:18 left. Wedgewood saved 14 of 17 shots and Vejmelka saved 19 of 21. Dmitri Simashev is the first star with two goals.",
+ "game_id": "2026020534",
+ "png": "2026020534.png",
+ "facts": {
+  "game_id": 2026020534,
+  "final": "Mammoth 3, Avalanche 2 (OT)",
+  "winner": "Utah",
+  "loser": "Colorado",
+  "home": "Colorado",
+  "away": "Utah",
+  "game_of_the_night": false,
+  "records_after": {
+   "Utah": "19-13-3, 41 pts",
+   "Colorado": "20-9-4, 44 pts"
+  },
+  "goals": [
+   {
+    "time": "1st 6:27",
+    "team": "UTA",
+    "scorer": "Dmitri Simashev",
+    "tag": ""
+   },
+   {
+    "time": "2nd 13:21",
+    "team": "UTA",
+    "scorer": "Dmitri Simashev",
+    "tag": "(PP)"
+   },
+   {
+    "time": "2nd 15:53",
+    "team": "COL",
+    "scorer": "Devon Toews",
+    "tag": ""
+   },
+   {
+    "time": "3rd 14:09",
+    "team": "COL",
+    "scorer": "Brock Nelson",
+    "tag": ""
+   },
+   {
+    "time": "OT 1:38",
+    "team": "UTA",
+    "scorer": "Dylan Guenther",
+    "tag": ""
+   }
+  ],
+  "shots_on_goal": {
+   "Utah": 17,
+   "Colorado": 21
+  },
+  "unblocked_shots": {
+   "Utah": 28,
+   "Colorado": 32
+  },
+  "xg_all": {
+   "Utah": 2.09,
+   "Colorado": 1.93
+  },
+  "xg_5v5": {
+   "Utah": 1.08,
+   "Colorado": 1.14
+  },
+  "deserve_to_win_pct": {
+   "Utah": 52.8,
+   "Colorado": 47.2
+  },
+  "pregame_win_chance_pct": {
+   "Utah": 48,
+   "Colorado": 52
+  },
+  "loser_peak_win_chance": {
+   "pct": 64,
+   "when": "0:18 left"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   35,
+   14,
+   29,
+   52,
+   0
+  ],
+  "offensive_zone_time_pct": {
+   "Utah": 36,
+   "Colorado": 64
+  },
+  "faceoffs_won": {
+   "Utah": 30,
+   "Colorado": 18
+  },
+  "faceoff_impact_win_chance_points_to_away": -5.4,
+  "power_plays_goals": {
+   "Utah": "4 (1)",
+   "Colorado": "5 (0)"
+  },
+  "goalies": {
+   "COL": [
+    {
+     "name": "S. Wedgewood",
+     "saves": 14,
+     "shots": 17,
+     "gsax": -0.91,
+     "pctile_vs_nhl_starts": 26
+    }
+   ],
+   "UTA": [
+    {
+     "name": "K. Vejmelka",
+     "saves": 19,
+     "shots": 21,
+     "gsax": -0.07,
+     "pctile_vs_nhl_starts": 45
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Dmitri Simashev",
+    "team": "UTA",
+    "game_score": 1.85,
+    "line": "2 goals, 0.10 individual xG, 2 shots"
+   },
+   {
+    "name": "Dylan Guenther",
+    "team": "UTA",
+    "game_score": 1.37,
+    "line": "1 goal, 1 assist, 0.36 individual xG, 1 shot"
+   },
+   {
+    "name": "Brock Nelson",
+    "team": "COL",
+    "game_score": 1.09,
+    "line": "1 goal, 0.21 individual xG, 4 shots"
+   }
+  ]
+ },
+ "headline": "Mammoth 3, Avalanche 2 (OT)",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude"
+}

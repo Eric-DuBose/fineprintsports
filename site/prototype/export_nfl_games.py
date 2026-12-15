@@ -1,0 +1,108 @@
+"""Every NFL game in a set of weeks, all recap sections, plus standings/odds and previews as of each week (prototype).
+
+    python3 site/prototype/export_nfl_games.py 13 14 OUT_DIR      (after python3 nfl/refresh.py)
+
+Recaps: nfl/recap.py run without rendering (NO_RENDER=1); every section's numbers are kept from its globals.
+As-of numbers: a copy of games.csv with every score from week W on removed, run through nfl/weekly.py and nfl/sim.py,
+gives the standings and odds going into week W and the Wednesday preview for week W.
+"""
+import json, os, pathlib, re, runpy, sys
+import numpy as np, pandas as pd
+
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+NFL = ROOT / "nfl"
+sys.path.insert(0, str(NFL))
+w0, w1, out = int(sys.argv[1]), int(sys.argv[2]), pathlib.Path(sys.argv[3])
+(out / "games").mkdir(parents=True, exist_ok=True); (out / "weeks").mkdir(parents=True, exist_ok=True)
+os.environ["NO_RENDER"] = "1"
+r = lambda v, n=3: None if v is None or (isinstance(v, float) and np.isnan(v)) else round(float(v), n)
+strip = lambda s: re.sub(r"<[^>]+>", "", str(s or "")).replace("&nbsp;", " ")
+GAMES = pd.read_csv(NFL / "raw/games.csv", low_memory=False)
+wk = GAMES[(GAMES.season == 2026) & GAMES.week.between(w0, w1) & GAMES.home_score.notna()].sort_values(["gameday", "gametime"])
+
+ONLY = [x for x in os.environ.get("ONLY", "").split(",") if x]   # rerun just these games
+index = []
+for gid in wk.game_id:
+    if ONLY and gid not in ONLY:
+        continue
+    sys.argv = ["recap.py", gid]
+    try:
+        M = runpy.run_path(str(NFL / "recap.py"), run_name="proto_nfl")
+    except SystemExit as e:
+        print(gid, "HOLD", e); continue
+    except Exception as e:
+        print(gid, "FAILED", repr(e)); continue
+    HOME, AWAY, WIN, LOSE = M["HOME"], M["AWAY"], M["WIN"], M["LOSE"]
+    T2 = M["TEAMS2"]; NICK = M["NICK"]; g = M["g"]
+    plays = [dict(t=r(x.t, 0), q=int(x.qtr), clock=str(x.time), pos=x.posteam if isinstance(x.posteam, str) else None, wp=r(x.home_wp_h),
+                  wpa=r(x.home_wpa_h), epa=r(x.epa_h), hs=int(x.total_home_score), as_=int(x.total_away_score), desc=str(x.desc)[:220])
+             for x in g[g.home_wp_h.notna()].itertuples()]
+    dr = M["dr"]
+    drives = [dict(team=d.team, t0=r(d.t0, 0), t1=r(d.t1, 0), res=d.res, code=c) for d, c in zip(dr.itertuples(), M["DR_LABELS"])]
+    rare = []
+    for lab, share, vals, v, low, sent in M["cands"]:
+        lo, hi = np.percentile(vals, 1), np.percentile(vals, 99)
+        h_, e_ = np.histogram(np.clip(vals, lo, hi), bins=40, range=(lo, hi))
+        rare.append(dict(label=lab, share=r(share), value=r(v), low_rare=bool(low), text=sent, hist=h_.tolist(), lo=r(lo), hi=r(hi), n=len(vals)))
+    pts = M["pts"]
+    who = [dict(name=x["name"], team=x.team, pos=x.pos, grp=x.grp, pct=r(x.pct, 1), wpct=r(x.wpct, 1), epa=r(x.epa, 2), wpa=r(x.wpa, 4))
+           for _, x in pts.iterrows()]
+    PLY = M["PLY"]
+    impact = {t: [dict(name=x["name"], pos=x.pos, epa=r(x.epa, 2), wpa=r(x.wpa, 4)) for _, x in PLY[PLY.team == t].sort_values("imp", ascending=False).head(5).iterrows()] for t in T2}
+    phases = {}
+    for ph in ("OFFENSE", "DEFENSE", "SPECIAL TEAMS"):
+        tg, low = M["SEAS"][ph]
+        per = {}
+        for t in T2:
+            rk, _ = M["season_ctx"](ph, t)
+            v = tg[tg.team == t].assign(gd=lambda x: x.game_id.map(M["_gd"])).sort_values("gd").v.values[-10:]
+            per[t] = dict(rank=rk, last10=[r(-x if low else x) for x in v], stats=[(lab, M["tstat"](t, k)) for lab, k in M["PHM"][ph]])
+        phases[ph] = dict(edge=M["ph_w"][ph], text=M["STORY"].get("phase", {}).get(ph) or M["ph_text"](ph), teams=per)
+    CT = M["CT"]
+    units = [dict(group=gname, mets=[dict(label=lab, key=k, **{t: [r(CT[t][k][0], 4), r(CT[t][k][1], 1)] for t in T2}) for lab, k, _ in mets]) for gname, mets in M["groups"]]
+    gm = M["gm"]
+    posted = next((ROOT / "graphics/nfl").glob(f"*/{gid}.json"), None)
+    pcp = json.loads(posted.read_text()) if posted else {}
+    rec = dict(game_id=gid, week=int(gm.week), day=str(gm.gameday), time=str(gm.gametime), home=HOME, away=AWAY, win=WIN, lose=LOSE,
+               names=NICK, places=M["LOC"], colors=M["COL"], score=M["SC"], qsc=M["qsc"], cond=M["cond_s"], scorigami=M["sgm"], vline=strip(M["vline"]),
+               records={t: M["rec"](t) for t in (HOME, AWAY)}, kicker=M["STORY"].get("kicker"), deck=M["STORY"].get("deck"),
+               verdict=M["STORY"].get("verdict") or M["auto_head"], hero=[list(h) for h in M["hero"][:4]],
+               pre_w=r(M["pre_w"]), min_w=r(M["min_w"]), upset_rank=M["upset_rank"], ng=M["NG"],
+               plays=plays, drives=drives, turning=[[s[0], s[1], r(s[2]), r(s[3])] for s in M["steps"]], tp_title=M["tp_title"], tp_cap=strip(M["tp_cap"]),
+               rarity=rare, rows=[[pn, {t: [v[0], v[1], r(v[2], 2)] for t, v in d.items()}] for pn, d in M["rows"]],
+               who=who, impact=impact, phases=phases, units=units, DW=r(M["DW"]), xpts={k: r(v, 1) for k, v in M["DTI"].get("xpts", {}).items()},
+               n_poss=M["DTI"].get("n_poss"), potg=[M["potg"]["name"], M["potg"].team, r(M["potg"].wpa, 4), r(M["potg"].epa, 2), M["potg_why"]],
+               best_in_loss=([M["best_loss"]["name"], M["best_loss"].team, r(M["best_loss"].wpa, 4), r(M["best_loss"].epa, 2)] if M["best_loss"] is not None else None),
+               posted=dict(text=pcp.get("text"), headline=pcp.get("headline"), deck=pcp.get("facts", {}).get("deck")) if pcp else None)
+    (out / "games" / f"{gid}.json").write_text(json.dumps(rec, separators=(",", ":"), default=str))
+    index.append(dict(id=gid, week=int(gm.week), day=str(gm.gameday), time=str(gm.gametime), home=HOME, away=AWAY, hs=M["SC"][HOME], as_=M["SC"][AWAY],
+                      pre_w=r(M["pre_w"]), win=WIN, DW=r(M["DW"]), posted=bool(pcp)))
+    print(gid, "ok", flush=True)
+(out / "games_index.json").write_text(json.dumps(index, separators=(",", ":")))
+
+# ---------- as-of standings, odds and previews
+import weekly as W
+if os.environ.get("NO_WEEKS"):
+    sys.exit(0)
+TC = pd.read_csv(NFL / "ref/teams.csv").sort_values("season").drop_duplicates("team", keep="last").set_index("team")
+for week in range(w0, w1 + 2):
+    G2 = GAMES.copy()
+    m = (G2.season == 2026) & (G2.week >= week)
+    G2.loc[m, ["home_score", "away_score", "result", "total"]] = np.nan
+    p = pathlib.Path(f"/tmp/games_before_wk{week}.csv"); G2.to_csv(p, index=False)
+    g = W.load(str(p)); rec = W.records(g); W.seed(rec)
+    R = W.sim_for(str(p)); TM = R["teams"]
+    teams = [dict(team=t, name=TC.nickname.get(t, t), loc=TC.location.get(t, t), conf=W.CONF_OF[t], div=next(d for d, ts in W.DIVS.items() if t in ts),
+                  **{k: rr[k] for k in ("w", "l", "t", "pf", "pa", "diff", "dw", "dl", "cw", "cl", "streak", "divrank", "seed", "xw", "luck", "pct")},
+                  odds={k: r(v, 4) for k, v in TM[t].items()}) for t, rr in rec.items()]
+    games = []
+    for x in [x for x in R["games"] if x["week"] == week]:
+        row = g[g.game_id == x["game_id"]].iloc[0]
+        wsc, lsc = W.score_pick(x, str(p)); by = round(abs(x["margin_med"]) * 2) / 2
+        games.append(dict(game_id=x["game_id"], away=x["away"], home=x["home"], day=str(row.gameday), time=str(row.gametime), p_home=r(x["p_home"]),
+                          fav=x["fav"], line=by if x["margin_med"] > 0 else -by, total=r(x["total_med"], 1), pick=[wsc, lsc],
+                          market=r(row.spread_line, 1) if pd.notna(row.spread_line) else None, lev=r(W.leverage(x)),
+                          swing={t: {k: [r(a, 4), r(b, 4)] for k, (a, b) in v.items()} for t, v in x["swing"].items()}))
+    games.sort(key=lambda z: (z["day"], z["time"]))
+    (out / "weeks" / f"{week}.json").write_text(json.dumps(dict(week=week, through=week - 1, sims=W.N_SIM, teams=teams, games=games), separators=(",", ":"), default=str))
+    print("week", week, "ok", len(games), flush=True)

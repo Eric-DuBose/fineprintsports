@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2132886530809024526",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4px3svvev23",
+  "updated_at": "2026-12-15T17:12:32.934325+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Bears are the #2 seed in the NFC at 11-2, so \"The 49ers (12-1) and Bills (11-2) hold the top seeds\" is incomplete but true; the main issue is the story mixes two ideas in two sentences and the second sentence is long and generic.",
+      "\"to get to 11-2\" is awkward and the 8-game streak (W8) is the hook, which is fine, but the Bears' seed and the 49ers' chance are two separate points crammed together.",
+      "December is positioning, so seeds should be framed as \"for now\"; the Bills' #1 seed is in the graphic, but the framing can be tighter."
+    ],
+    "before": "NFL standings through Week 14\n\nThe Bears have won 8 straight to get to 11-2. The 49ers (12-1) and Bills (11-2) hold the top seeds for now, and our model gives the 49ers a 21% Super Bowl chance.\n\n#FinePrintSports #NFL #BillsMafia #FTTB",
+    "after": "NFL standings through Week 14\n\nThe Bears have won 8 straight and sit at 11-2. The 49ers are 12-1 and lead the NFC. Our model gives them a 21% chance to win the Super Bowl.\n\n#FinePrintSports #NFL #BillsMafia #FTTB",
+    "model": "claude-sonnet-5-5"
+  }
+}

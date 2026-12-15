@@ -1,0 +1,82 @@
+{
+  "x": [
+    "https://x.com/i/status/2132947873536864732",
+    "https://x.com/i/status/2132947879270523087",
+    "https://x.com/i/status/2132947884710531362",
+    "https://x.com/i/status/2132947890641207702"
+  ],
+  "x_done": true,
+  "bluesky": [
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4qeprzpew2z",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4qept7ywq2l",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4qepuhl6m23",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4qepvsiqq2d"
+  ],
+  "bsky_refs": [
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4qeprzpew2z",
+      "cid": "bafyreidsd7c6jt6whz7o23ardkpmvdre6yuzlovwyxjpk4w7ztbnag73cu"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4qept7ywq2l",
+      "cid": "bafyreif4lsygn26opa43yhhdhiug5anxepqmope6y6ofneau7e7ks43n5i"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4qepuhl6m23",
+      "cid": "bafyreif3r7r3v2evtaahkwrxg4ogs7wycj75uzapbjpujwdctnlkqjkr7y"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4qepvsiqq2d",
+      "cid": "bafyreicswbsoqyuaczohpehwbvebpnynjtundj2af4ohlhlskbp3bknxji"
+    }
+  ],
+  "bluesky_done": true,
+  "updated_at": "2026-12-15T21:16:25.964760+00:00",
+  "copy_editor": [
+    {
+      "verdict": "FIX",
+      "problems": [
+        "The story says New Jersey has won 10 straight, but the facts give no streak number. The recent games show 5 straight wins, and the stakes line says 10 straight but the record is 25-8-0 with no way to check the run. Keep it only if it is in the facts: the stakes list does say 10 straight, so it is checkable, but the sentence stacks the score history and streak awkwardly.",
+        "The story repeats the game, time and venue, but the preview rules say posts after the first need not repeat them. This is 1/4, so it is fine, but the first sentence is a bare fragment, not a story.",
+        "The graphic headline already says New Jersey outscored the Rangers 16-3, so the 7-1 and 9-2 scores partly repeat the card.",
+        "The first sentence reads as a list of details. It does not say why the game matters, which is the Rangers holding 3rd in the Metro for now."
+      ],
+      "before": "🧵 1/4\nRangers at New Jersey, 7:00 PM ET at Prudential Center. New Jersey has won 10 straight and beat the Rangers 7-1 and 9-2 already this season. The Rangers have won their last two.\n#NYR #NJDevils #NHL",
+      "after": "🧵 1/4\n\nNew Jersey has won 10 straight and beat the Rangers 7-1 and 9-2 this season. The Rangers have won two in a row and hold 3rd in the Metro for now.\n\n#NYR #NJDevils #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "FIX",
+      "problems": [
+        "Story is a stat list with no hook. It restates the graphic's subhead and table, which the rules say not to repeat.",
+        "\"14-3-0 at home, 1st\" and \"5-9-1 on the road, 28th\" read as clipped fragments a casual fan has to decode.",
+        "Thread post 2/4 should not name a pick or favorite, so the story must stay on facts and avoid implying one."
+      ],
+      "before": "🧵 2/4\nThe Rangers are 14-1-0 when they score first and 3-13-2 when they don't. New Jersey is 20-0-0 when it leads after two periods and 14-3-0 at home, 1st. The Rangers are 5-9-1 on the road, 28th.\n#NYR #NJDevils #NHL",
+      "after": "🧵 2/4\n\nThe Rangers have won 14 of 15 when they score first and 3 of 18 when they don't. New Jersey has won all 20 games it led after two periods.\n\n#NYR #NJDevils #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "FIX",
+      "problems": [
+        "Story repeats the graphic's subhead almost word for word, so it adds no hook for the thread.",
+        "\"7.9 goals worse than an average goalie on the same shots\" explains a model stat (saves vs. expected) in a caption.",
+        "Misses the one surprising true thing: New Jersey's goalies rank 28th, yet the team is on a 10-game win streak and has beaten the Rangers 7-1 and 9-2 this season."
+      ],
+      "before": "🧵 3/4\nNew Jersey ranks 3rd in 5-on-5 shot share and 4th in goal share. The Rangers are 25th in both. New Jersey's goalies are 28th, 7.9 goals worse than an average goalie on the same shots.\n#NYR #NJDevils #NHL",
+      "after": "🧵 3/4\n\nNew Jersey has won 10 straight and beat the Rangers 7-1 and 9-2 this season. The Rangers rank 25th in 5-on-5 shot share and goal share. New Jersey's goalies rank 28th.\n\n#NYR #NJDevils #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "FIX",
+      "problems": [
+        "The story repeats the graphic's subhead almost word for word, so it adds no hook for the reader.",
+        "The graphic's headline is about the Rangers' kill falling to 68%, but the story leads with the power play. The surprising number is that New Jersey's kill ranks 28th overall yet has been 88% over the last 10.",
+        "\"the Rangers 68%\" is ambiguous. It reads like their power play, but 68% is their kill rate."
+      ],
+      "before": "🧵 4/4\nThe Rangers' power play is 13th and meets a New Jersey kill ranked 28th. Over the last 10 games, New Jersey has killed 88% of penalties and the Rangers 68%.\n#NYR #NJDevils #NHL",
+      "after": "🧵 4/4\n\nNew Jersey's kill ranks 28th, but it has stopped 88% of penalties over the last 10. The Rangers' kill is 6th on the season and down to 68% in that stretch.\n\n#NYR #NJDevils #NHL",
+      "model": "claude-sonnet-5-5"
+    }
+  ]
+}

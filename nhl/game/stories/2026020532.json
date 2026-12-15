@@ -1,0 +1,25 @@
+{
+ "fine_print": "Florida had 2.84 expected goals (xG) to Philadelphia's 1.93 and 32 shots on goal to 19. Schmid allowed 1.07 more goals than expected, and the Flyers still won it in a shootout.",
+ "vt": "Replaying every shot at league-average goaltending, Florida wins 66.2% of the time. Florida's 2.84 expected goals became three goals, while Schmid allowed 1.07 more goals than expected.",
+ "post": "Florida outshot Philadelphia 32-19. Philadelphia still won in a shootout. The graphic tracks the win chance after every goal.",
+ "alt": "Recap graphic for Philadelphia 4, Florida 3 in a shootout. Florida had 32 shots on goal to Philadelphia's 19 and 2.84 expected goals (xG) to 1.93. Florida's Deserve to Win chance is 66.2%. Philadelphia's win chance went 67%, 83% and 93% after its first three goals, then 85%, 79% and 50% after Florida's three.",
+ "calls": [
+  [
+   "66.2%",
+   "Florida's Deserve to Win chance at league-average goaltending"
+  ],
+  [
+   "2.84",
+   "Expected goals for Florida, to Philadelphia's 1.93"
+  ],
+  [
+   "32-19",
+   "Shots on goal, Florida over Philadelphia"
+  ],
+  [
+   "-1.07",
+   "Schmid's goals saved above expected, 22nd percentile"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

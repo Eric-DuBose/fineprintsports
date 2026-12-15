@@ -1,0 +1,113 @@
+{
+ "text": "Flyers 4, Panthers 3 (SO)\n\nFlorida outshot Philadelphia 32-19. Philadelphia still won in a shootout. The graphic tracks the win chance after every goal.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #TimeToHunt #LetsGoFlyers",
+ "text_bsky": "Flyers 4, Panthers 3 (SO)\n\nFlorida outshot Philadelphia 32-19. Philadelphia still won in a shootout. The graphic tracks the win chance after every goal.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #TimeToHunt #LetsGoFlyers",
+ "alt": "Recap graphic for Philadelphia 4, Florida 3 in a shootout. Florida had 32 shots on goal to Philadelphia's 19 and 2.84 expected goals (xG) to 1.93. Florida's Deserve to Win chance is 66.2%. Philadelphia's win chance went 67%, 83% and 93% after its first three goals, then 85%, 79% and 50% after Florida's three.",
+ "game_id": "2026020532",
+ "png": "2026020532.png",
+ "facts": {
+  "game_id": 2026020532,
+  "final": "Panthers 3, Flyers 4 (SO)",
+  "winner": "Philadelphia",
+  "loser": "Florida",
+  "home": "Philadelphia",
+  "away": "Florida",
+  "game_of_the_night": false,
+  "records_after": {
+   "Florida": "20-10-3, 43 pts",
+   "Philadelphia": "11-17-6, 28 pts"
+  },
+  "shots_on_goal": {
+   "Florida": 32,
+   "Philadelphia": 19
+  },
+  "unblocked_shots": {
+   "Florida": 45,
+   "Philadelphia": 37
+  },
+  "xg_all": {
+   "Florida": 2.84,
+   "Philadelphia": 1.93
+  },
+  "xg_5v5": {
+   "Florida": 2.54,
+   "Philadelphia": 1.5
+  },
+  "deserve_to_win_pct": {
+   "Florida": 66.2,
+   "Philadelphia": 33.8
+  },
+  "pregame_win_chance_pct": {
+   "Florida": 50,
+   "Philadelphia": 50
+  },
+  "loser_peak_win_chance": {
+   "pct": 50,
+   "when": "9:54 left"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   67,
+   83,
+   93,
+   85,
+   79,
+   50
+  ],
+  "offensive_zone_time_pct": {
+   "Florida": 49,
+   "Philadelphia": 51
+  },
+  "faceoffs_won": {
+   "Florida": 26,
+   "Philadelphia": 27
+  },
+  "faceoff_impact_win_chance_points_to_away": 6.6,
+  "power_plays_goals": {
+   "Florida": "2 (1)",
+   "Philadelphia": "4 (1)"
+  },
+  "goalies": {
+   "PHI": [
+    {
+     "name": "J. Woll",
+     "saves": 29,
+     "shots": 32,
+     "gsax": -0.16,
+     "pctile_vs_nhl_starts": 42
+    }
+   ],
+   "FLA": [
+    {
+     "name": "A. Schmid",
+     "saves": 16,
+     "shots": 19,
+     "gsax": -1.07,
+     "pctile_vs_nhl_starts": 22
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Matvei Michkov",
+    "team": "PHI",
+    "game_score": 1.81,
+    "line": "1 goal, 1 assist, 0.14 individual xG, 3 shots"
+   },
+   {
+    "name": "Uvis Balinskis",
+    "team": "FLA",
+    "game_score": 1.65,
+    "line": "2 assists, 0.02 individual xG, 2 shots"
+   },
+   {
+    "name": "Owen Tippett",
+    "team": "PHI",
+    "game_score": 1.17,
+    "line": "1 goal, 0.32 individual xG, 3 shots"
+   }
+  ]
+ },
+ "headline": "Flyers 4, Panthers 3 (SO)",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude"
+}

@@ -1,0 +1,20 @@
+{
+ "kicker": "PITTSBURGH NEVER REACHED THE END ZONE",
+ "deck": "All of Pittsburgh's points came on three Chris Boswell field goals, including one from 54 yards. Jacksonville ran for two touchdowns, sacked Mason Rudolph three times and turned Travis Hunter's interception into a third.",
+ "post": "All of Pittsburgh's points came on Chris Boswell field goals. Our model has Jacksonville winning this one 98 times in 100. The biggest swing was a 9-yard catch.",
+ "verdict": "Jacksonville won all three units, defense most.",
+ "turning_caption": "<b>The biggest swing:</b> down 6-3 midway through the second quarter, Lawrence hit Meyers for 9 yards to the Pittsburgh 35. Win chance went from 59% to 69%. Dobbins scored from 8 yards out at 6:59, and Jacksonville led the rest of the way.",
+ "phase": {
+  "OFFENSE": "Jacksonville averaged +0.05 EPA per play to Pittsburgh's −0.30. Its backs ran 29 times for 126 yards and 2 TDs.",
+  "DEFENSE": "Jacksonville had 3 sacks and Hunter's 28-yard interception return. Pittsburgh had no sacks but 2 takeaways.",
+  "SPECIAL TEAMS": "Little went 2 for 2 and Boswell 3 for 3, including a 54-yarder. Pittsburgh had 145 return yards to 113."
+ },
+ "written_by": "claude-opus-5-5",
+ "swing_ids": [
+  108,
+  352,
+  1169,
+  1361,
+  1433
+ ]
+}

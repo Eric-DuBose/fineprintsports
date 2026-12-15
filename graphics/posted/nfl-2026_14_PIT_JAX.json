@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2132692350623240220",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4oly3xhha2v",
+  "updated_at": "2026-12-15T04:20:57.560299+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "\"Our model has Jacksonville winning this one 98 times in 100\" explains the model and uses the replay framing; the rules allow a plain win chance, not a replay count.",
+      "\"The biggest swing was a 9-yard catch\" is vague. The graphic ties it to Lawrence to Meyers, and the facts say win chance went from 59% to 69%, so it can be said plainly.",
+      "The story leans on the graphic's deck for the first sentence, which is fine, but the three sentences read as unrelated facts without one hook."
+    ],
+    "before": "Jaguars 27, Steelers 9\n\nAll of Pittsburgh's points came on Chris Boswell field goals. Our model has Jacksonville winning this one 98 times in 100. The biggest swing was a 9-yard catch.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #DUUUVAL #HereWeGo",
+    "after": "Jaguars 27, Steelers 9\n\nPittsburgh's only points came on three Chris Boswell field goals. Jacksonville never trailed after a 9-yard Lawrence catch to Meyers moved its win chance from 59% to 69%.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #DUUUVAL #HereWeGo",
+    "model": "claude-sonnet-5-5"
+  }
+}

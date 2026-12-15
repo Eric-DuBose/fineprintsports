@@ -1,0 +1,45 @@
+{
+ "nba-standings": {
+  "text": "NBA standings through Dec 14\n\nThe Spurs lead the West at 21-5. The Celtics lead the East at 18-8 and have won six straight, the hottest run in the league.\n\n#FinePrintSports #NBA #DifferentHere #PorVida",
+  "alt": "The Fine Print NBA standings through Dec 14: both conferences with record, win percentage, games back, points for and against, differential, last 10, streak, wins above or below what the margin predicts, and projected wins. Play-in seeds 7 to 10 are shaded gold, teams outside are gray. Boston lead the East at 18-8; San Antonio lead the West at 21-5.",
+  "png": "standings/nba_standings_2026-12-15.png",
+  "headline": "NBA standings through Dec 14",
+  "facts": {
+   "east_leader": [
+    "Celtics",
+    "18-8"
+   ],
+   "west_leader": [
+    "Spurs",
+    "21-5"
+   ],
+   "hottest": [
+    "Celtics",
+    "18-8",
+    "W6",
+    "7-3"
+   ]
+  },
+  "plain": "The Celtics (18-8) lead the East and the Spurs (21-5) lead the West. The Celtics (18-8) have won 6 straight, the best run in the league right now."
+ },
+ "nba-tonight": {
+  "text": "NBA tonight: 2 games, Tuesday Dec 15\n\nThe Spurs have the best record in the West. They visit the 10-15 Cavaliers at 8:00 ET.\n\n#FinePrintSports #NBA #PorVida #LetEmKnow",
+  "alt": "The Fine Print NBA schedule for Tuesday, Dec 15: 2 games with tip times (ET), records and seeds. Each featured game lists both teams' season numbers, their rank among the 30 teams, and a last-10 trend arrow, with a one-line modeled winner and projected score. Game of the Night: San Antonio at Cleveland.",
+  "png": "tonight/nba_tonight_2026-12-15.png",
+  "headline": "NBA tonight: 2 games, Tuesday Dec 15",
+  "facts": {
+   "games": 2,
+   "game_of_the_night": [
+    "Spurs",
+    "21-5",
+    "Cavaliers",
+    "10-15",
+    "8:00 ET"
+   ],
+   "why": [
+    "The Spurs have the best record in the West."
+   ]
+  },
+  "plain": "Game of the Night: the Spurs (21-5) at the Cavaliers (10-15), 8:00 ET. The Spurs have the best record in the West."
+ }
+}

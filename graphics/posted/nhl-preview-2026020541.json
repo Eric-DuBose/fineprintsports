@@ -1,0 +1,69 @@
+{
+  "x": [
+    "https://x.com/i/status/2132955187304411427",
+    "https://x.com/i/status/2132955191473524930",
+    "https://x.com/i/status/2132955195625853297",
+    "https://x.com/i/status/2132955199920857374"
+  ],
+  "x_done": true,
+  "bluesky": [
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4qgdq2wpm23",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4qgdritvo2v",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4qgdswin32d",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4qgdugnu62v"
+  ],
+  "bsky_refs": [
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4qgdq2wpm23",
+      "cid": "bafyreiewbthmv77twen4fl4ssven2j7fudf2cao5zfsobj3pw34bfi4gem"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4qgdritvo2v",
+      "cid": "bafyreighjekvze2xosv234keeksjf4h7cfregjkfhknprj2s6ocekh34vm"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4qgdswin32d",
+      "cid": "bafyreib3c5triqvjyu2llwnu5wr2ijm3gjhrngr3geprolre3c5se4ghg4"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4qgdugnu62v",
+      "cid": "bafyreigbls2acekc7ud43aj622un3qbft22r2zsognnha3bwu3lgaux4nq"
+    }
+  ],
+  "bluesky_done": true,
+  "updated_at": "2026-12-15T21:45:29.043364+00:00",
+  "copy_editor": [
+    {
+      "verdict": "PASS",
+      "problems": [],
+      "before": "🧵 1/4\nCarolina at Columbus, 7:00 PM ET at Nationwide Arena. Carolina has lost 4 times in regulation this season, and Columbus got the latest on Dec 3. Carolina has won 4 straight since.\n#CarolinaCulture #CBJ #NHL",
+      "after": "🧵 1/4\nCarolina at Columbus, 7:00 PM ET at Nationwide Arena. Carolina has lost 4 times in regulation this season, and Columbus got the latest on Dec 3. Carolina has won 4 straight since.\n#CarolinaCulture #CBJ #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "PASS",
+      "problems": [],
+      "before": "🧵 2/4\nCarolina has trailed for 13% of its game time, the least in the NHL. Columbus has trailed 43%, 28th. Columbus is 7-0-0 when leading after 2 periods and 2-13-1 when trailing.\n#CarolinaCulture #CBJ #NHL",
+      "after": "🧵 2/4\nCarolina has trailed for 13% of its game time, the least in the NHL. Columbus has trailed 43%, 28th. Columbus is 7-0-0 when leading after 2 periods and 2-13-1 when trailing.\n#CarolinaCulture #CBJ #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "PASS",
+      "problems": [],
+      "before": "🧵 3/4\nAt 5-on-5, Carolina ranks 1st in shots, good looks and goals. Columbus ranks 23rd to 26th in those, but its goalies have saved more than expected, 5th best in the NHL.\n#CarolinaCulture #CBJ #NHL",
+      "after": "🧵 3/4\nAt 5-on-5, Carolina ranks 1st in shots, good looks and goals. Columbus ranks 23rd to 26th in those, but its goalies have saved more than expected, 5th best in the NHL.\n#CarolinaCulture #CBJ #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "FIX",
+      "problems": [
+        "The story line restates the graphic's subhead almost word for word, so it adds no hook. The graphic headline is Columbus's 85% kill lately, and the story buries that.",
+        "It reads as a ranking list that a casual fan can't take in at a glance.",
+        "Carolina's kill is 3rd for the season, but its last-10 kill rate is 79%, below Columbus's 85%. The caption leaves this out, which is the one surprising true thing in the numbers."
+      ],
+      "before": "🧵 4/4\nCarolina's power play ranks 7th and has scored on 28% of chances over the last 10. Columbus's kill ranks 24th but has stopped 85% lately. Carolina's kill is 3rd, Columbus's power play 27th.\n#CarolinaCulture #CBJ #NHL",
+      "after": "🧵 4/4\n\nColumbus's kill is 24th for the season but has stopped 85% of power plays lately. Carolina's last 10 is 79%, though it still ranks 3rd overall. Carolina's power play is 7th.\n\n#CarolinaCulture #CBJ #NHL",
+      "model": "claude-sonnet-5-5"
+    }
+  ]
+}

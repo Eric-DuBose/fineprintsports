@@ -1,0 +1,144 @@
+{
+ "text": "Game of the Night: Canadiens 4, Oilers 1\n\nEdmonton had 59% of the offensive-zone time and still lost. Open the graphic to see why Montréal's chances counted for more.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #LetsGoOilers",
+ "text_bsky": "Game of the Night: Canadiens 4, Oilers 1\n\nEdmonton had 59% of the offensive-zone time and still lost. Open the graphic to see why Montréal's chances counted for more.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #LetsGoOilers",
+ "alt": "Game of the Night graphic for Montréal 4, Edmonton 1. Montréal's win chance reached 95% after Oliver Kapanen's goal in the 2nd period. Edmonton's win chance peaked at 40% with 5:48 left in the 1st. Expected goals: Montréal 3.07, Edmonton 1.96. Edmonton had 59% of offensive-zone time. Montréal's J. Dobes made 19 saves on 20 shots, 0.96 goals saved above expected.",
+ "game_id": "2026020533",
+ "png": "2026020533.png",
+ "facts": {
+  "game_id": 2026020533,
+  "final": "Oilers 1, Canadiens 4",
+  "winner": "Montréal",
+  "loser": "Edmonton",
+  "home": "Montréal",
+  "away": "Edmonton",
+  "game_of_the_night": true,
+  "records_after": {
+   "Edmonton": "24-8-4, 52 pts",
+   "Montréal": "17-12-6, 40 pts"
+  },
+  "goals": [
+   {
+    "time": "1st 10:41",
+    "team": "MTL",
+    "scorer": "Noah Dobson",
+    "tag": ""
+   },
+   {
+    "time": "1st 12:43",
+    "team": "EDM",
+    "scorer": "Connor McDavid",
+    "tag": ""
+   },
+   {
+    "time": "1st 14:26",
+    "team": "MTL",
+    "scorer": "Dylan Larkin",
+    "tag": "(PP)"
+   },
+   {
+    "time": "1st 16:42",
+    "team": "MTL",
+    "scorer": "Juraj Slafkovský",
+    "tag": "(PP)"
+   },
+   {
+    "time": "2nd 8:18",
+    "team": "MTL",
+    "scorer": "Oliver Kapanen",
+    "tag": ""
+   }
+  ],
+  "shots_on_goal": {
+   "Edmonton": 20,
+   "Montréal": 20
+  },
+  "unblocked_shots": {
+   "Edmonton": 37,
+   "Montréal": 34
+  },
+  "xg_all": {
+   "Edmonton": 1.96,
+   "Montréal": 3.07
+  },
+  "xg_5v5": {
+   "Edmonton": 1.68,
+   "Montréal": 1.43
+  },
+  "deserve_to_win_pct": {
+   "Edmonton": 29.1,
+   "Montréal": 70.9
+  },
+  "pregame_win_chance_pct": {
+   "Edmonton": 39,
+   "Montréal": 61
+  },
+  "loser_peak_win_chance": {
+   "pct": 40,
+   "when": "5:48 left in the first"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   75,
+   60,
+   75,
+   86,
+   95
+  ],
+  "offensive_zone_time_pct": {
+   "Edmonton": 59,
+   "Montréal": 41
+  },
+  "faceoffs_won": {
+   "Edmonton": 25,
+   "Montréal": 24
+  },
+  "faceoff_impact_win_chance_points_to_away": -7.5,
+  "power_plays_goals": {
+   "Edmonton": "3 (0)",
+   "Montréal": "3 (2)"
+  },
+  "goalies": {
+   "MTL": [
+    {
+     "name": "J. Dobes",
+     "saves": 19,
+     "shots": 20,
+     "gsax": 0.96,
+     "pctile_vs_nhl_starts": 73
+    }
+   ],
+   "EDM": [
+    {
+     "name": "D. Levi",
+     "saves": 16,
+     "shots": 20,
+     "gsax": -0.93,
+     "pctile_vs_nhl_starts": 25
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Dylan Larkin",
+    "team": "MTL",
+    "game_score": 2.34,
+    "line": "1 goal, 2 assists, 0.82 individual xG, 4 shots"
+   },
+   {
+    "name": "Juraj Slafkovský",
+    "team": "MTL",
+    "game_score": 1.77,
+    "line": "1 goal, 1 assist, 0.19 individual xG, 3 shots"
+   },
+   {
+    "name": "Noah Dobson",
+    "team": "MTL",
+    "game_score": 1.45,
+    "line": "1 goal, 0.10 individual xG, 2 shots"
+   }
+  ]
+ },
+ "headline": "Game of the Night: Canadiens 4, Oilers 1",
+ "gotn": true,
+ "status": "auto",
+ "copy": "claude"
+}

@@ -1,0 +1,100 @@
+{
+ "text": "Suns 124, Hawks 106\n\nPhoenix's win chance fell to 30% in the second quarter. Then the Suns ran off 12 straight points.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #SunsUp #TrueToAtlanta",
+ "alt": "The Fine Print NBA recap: Suns 124, Hawks 106. Win-chance chart with the biggest swings, how rare the game was this season, every shot in order by quarter, deserved-to-win from shot quality, and each team's rotation. Phoenix trailed by 6 when its chance of winning fell to 30% in the second quarter, then went on a 12-0 run. Devin Booker scored 33 and Collin Gillespie 25 in the 124-106 win over Atlanta.",
+ "gotn": false,
+ "facts": {
+  "game": "401910112",
+  "date": "2026-12-14",
+  "score": {
+   "PHX": 124,
+   "ATL": 106
+  },
+  "pregame_home": 0.46,
+  "pregame_margin_home": -1,
+  "pregame_injuries": {
+   "PHX": [],
+   "ATL": [
+    [
+     "Jalen Johnson",
+     "out",
+     2
+    ],
+    [
+     "CJ McCollum",
+     "out",
+     1
+    ]
+   ]
+  },
+  "low": [
+   0.30481855933955737,
+   "Q2 10:21",
+   -6
+  ],
+  "four_factors": {
+   "efg": 12.470002180116873,
+   "tovr": 5.524834517728323,
+   "orbr": -0.202614815522856,
+   "ftr": -0.5715589050449149
+  },
+  "fine_print_margin": {
+   "team": "PHX",
+   "points": 5.4
+  },
+  "luck3": {
+   "PHX": 4.605848833458765,
+   "ATL": -2.646167078808734
+  },
+  "luckft": {
+   "PHX": -1.6282709553555996,
+   "ATL": 2.990889081331755
+  },
+  "win": "PHX",
+  "lose": "ATL",
+  "nick": {
+   "PHX": "Suns",
+   "ATL": "Hawks"
+  },
+  "gotn": false,
+  "records": {
+   "PHX": "11-14",
+   "ATL": "15-10"
+  },
+  "line_scores": {
+   "PHX": "29|35|37|23",
+   "ATL": "31|27|23|25"
+  },
+  "biggest_runs": [
+   "12-0 PHX Q2 10:17 to Q2 8:09",
+   "11-0 PHX Q3 3:24 to Q3 0:37",
+   "9-0 PHX Q2 7:17 to Q2 6:29"
+  ],
+  "cold_spells": {
+   "PHX": [
+    11,
+    "Q1 3:07",
+    "Q2 10:21"
+   ],
+   "ATL": [
+    8,
+    "Q3 3:07",
+    "Q3 0:01"
+   ]
+  },
+  "expected_points": {
+   "PHX": 112.9,
+   "ATL": 107.5
+  },
+  "rarity_top_pct": {
+   "p_low": 45.0,
+   "p_late": 81.9,
+   "p_big": 70.1,
+   "p_swing": 61.2
+  },
+  "deck": "Phoenix trailed by 6 when its chance of winning fell to 30% in the second quarter, then went on a 12-0 run. Devin Booker scored 33 and Collin Gillespie 25 in the 124-106 win over Atlanta.",
+  "kicker": "A 12-0 Suns run in the second quarter"
+ },
+ "headline": "Suns 124, Hawks 106",
+ "png": "NBA Recap ATL at PHX.png",
+ "status": "held: fits on the page"
+}

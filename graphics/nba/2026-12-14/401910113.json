@@ -1,0 +1,106 @@
+{
+ "text": "Timberwolves 119, Jazz 115\n\nUtah outscored Minnesota 36-31 in the fourth quarter and still lost. Jaden McDaniels finished with 21 points, 13 rebounds and 7 assists.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #TakeRoot #TakeNote",
+ "alt": "The Fine Print NBA recap: Timberwolves 119, Jazz 115. Win-chance chart with the biggest swings, how rare the game was this season, every shot in order by quarter, deserved-to-win from shot quality, and each team's rotation. Jaden McDaniels's 25-foot three at 1:35 cut Utah's win chance by 14 points, and LaMelo Ball closed it with two free throws in the last 4.3 seconds. Our model had Utah at 45% before tip.",
+ "gotn": false,
+ "facts": {
+  "game": "401910113",
+  "date": "2026-12-14",
+  "score": {
+   "UTAH": 115,
+   "MIN": 119
+  },
+  "pregame_home": 0.45,
+  "pregame_margin_home": -1,
+  "pregame_injuries": {
+   "UTAH": [
+    [
+     "Jaren Jackson Jr.",
+     "out",
+     1
+    ]
+   ],
+   "MIN": [
+    [
+     "Anthony Edwards",
+     "out",
+     2
+    ],
+    [
+     "LaMelo Ball",
+     "out",
+     1
+    ]
+   ]
+  },
+  "low": [
+   0.5363444570840228,
+   "Q1 10:02",
+   0
+  ],
+  "four_factors": {
+   "efg": 2.2488965379215413,
+   "tovr": -2.4796339443064324,
+   "orbr": 10.982037000728091,
+   "ftr": -0.811343722013844
+  },
+  "fine_print_margin": {
+   "team": "MIN",
+   "points": 3.1
+  },
+  "luck3": {
+   "UTAH": 2.6688528115256425,
+   "MIN": 7.227824965057517
+  },
+  "luckft": {
+   "UTAH": 1.8430552886878786,
+   "MIN": -1.0360741612318947
+  },
+  "win": "MIN",
+  "lose": "UTAH",
+  "nick": {
+   "UTAH": "Jazz",
+   "MIN": "Timberwolves"
+  },
+  "gotn": false,
+  "records": {
+   "UTAH": "7-20",
+   "MIN": "20-7"
+  },
+  "line_scores": {
+   "UTAH": "23|19|37|36",
+   "MIN": "35|26|27|31"
+  },
+  "biggest_runs": [
+   "8-0 UTAH Q2 0:01 to Q3 11:06",
+   "7-0 MIN Q2 7:57 to Q2 5:49",
+   "7-0 UTAH Q3 6:20 to Q3 5:18"
+  ],
+  "cold_spells": {
+   "UTAH": [
+    5,
+    "Q2 8:02",
+    "Q2 5:56"
+   ],
+   "MIN": [
+    8,
+    "Q3 0:12",
+    "Q4 9:20"
+   ]
+  },
+  "expected_points": {
+   "UTAH": 111.9,
+   "MIN": 115.0
+  },
+  "rarity_top_pct": {
+   "p_low": 77.6,
+   "p_late": 14.3,
+   "p_big": 21.0,
+   "p_swing": 31.8
+  },
+  "deck": "Jaden McDaniels's 25-foot three at 1:35 cut Utah's win chance by 14 points, and LaMelo Ball closed it with two free throws in the last 4.3 seconds. Our model had Utah at 45% before tip.",
+  "kicker": "McDaniels' three at 1:35 put Minnesota ahead"
+ },
+ "headline": "Timberwolves 119, Jazz 115",
+ "png": "NBA Recap MIN at UTAH.png",
+ "status": "held: fits on the page"
+}

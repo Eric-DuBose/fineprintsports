@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2132672122569011503",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4ohiehrhd2h",
+  "updated_at": "2026-12-15T03:00:34.460171+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Story repeats the headline: 'won in a shootout' is already in the head (SO).",
+      "Last sentence only describes the graphic and gives no hook.",
+      "The graphic has a real hook that the story skips: Philadelphia led 3-0 in the 2nd period (93% win chance), and Florida tied it at 3-3 in the 3rd."
+    ],
+    "before": "Flyers 4, Panthers 3 (SO)\n\nFlorida outshot Philadelphia 32-19. Philadelphia still won in a shootout. The graphic tracks the win chance after every goal.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #TimeToHunt #LetsGoFlyers",
+    "after": "Flyers 4, Panthers 3 (SO)\n\nPhiladelphia led 3-0 in the second period. Florida outshot them 32-19 and tied it in the third.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #TimeToHunt #LetsGoFlyers",
+    "model": "claude-sonnet-5-5"
+  }
+}

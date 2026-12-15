@@ -1,6 +1,6 @@
 {
  "date": "2026-12-15",
- "fetched_utc": "2026-12-15T16:38:22Z",
+ "fetched_utc": "2026-12-15T22:36:11Z",
  "source": "ESPN injury report; NHL rosters",
  "injuries": [
   {
@@ -18,8 +18,8 @@
   {
    "team": "BOS",
    "name": "Hampus Lindholm",
-   "status": "Day-To-Day",
-   "fantasy": "Day-To-Day"
+   "status": "Out",
+   "fantasy": "OUT"
   },
   {
    "team": "BOS",
@@ -48,12 +48,6 @@
   {
    "team": "BUF",
    "name": "Noah Ostlund",
-   "status": "Injured Reserve",
-   "fantasy": "IR"
-  },
-  {
-   "team": "CGY",
-   "name": "Jonathan Huberdeau",
    "status": "Injured Reserve",
    "fantasy": "IR"
   },
@@ -132,8 +126,8 @@
   {
    "team": "DET",
    "name": "John Gibson",
-   "status": "Day-To-Day",
-   "fantasy": "Day-To-Day"
+   "status": "Out",
+   "fantasy": "OUT"
   },
   {
    "team": "DET",
@@ -190,12 +184,6 @@
    "fantasy": "OUT"
   },
   {
-   "team": "LAK",
-   "name": "Quinton Byfield",
-   "status": "Day-To-Day",
-   "fantasy": "Day-To-Day"
-  },
-  {
    "team": "MIN",
    "name": "Yakov Trenin",
    "status": "Injured Reserve",
@@ -227,12 +215,6 @@
   },
   {
    "team": "NJD",
-   "name": "Evan Rodrigues",
-   "status": "Day-To-Day",
-   "fantasy": "Day-To-Day"
-  },
-  {
-   "team": "NJD",
    "name": "Brett Pesce",
    "status": "Injured Reserve",
    "fantasy": "IR-LT"
@@ -240,12 +222,6 @@
   {
    "team": "NJD",
    "name": "Cody Glass",
-   "status": "Injured Reserve",
-   "fantasy": "IR"
-  },
-  {
-   "team": "NJD",
-   "name": "Jesper Bratt",
    "status": "Injured Reserve",
    "fantasy": "IR"
   },
@@ -353,12 +329,6 @@
   },
   {
    "team": "SJS",
-   "name": "Tyler Toffoli",
-   "status": "Day-To-Day",
-   "fantasy": "Day-To-Day"
-  },
-  {
-   "team": "SJS",
    "name": "Igor Chernyshov",
    "status": "Injured Reserve",
    "fantasy": "IR"
@@ -380,6 +350,12 @@
    "name": "Berkly Catton",
    "status": "Injured Reserve",
    "fantasy": "IR"
+  },
+  {
+   "team": "STL",
+   "name": "Robert Thomas",
+   "status": "Out",
+   "fantasy": "OUT"
   },
   {
    "team": "STL",
@@ -407,12 +383,6 @@
   },
   {
    "team": "TBL",
-   "name": "Sam O'Reilly",
-   "status": "Injured Reserve",
-   "fantasy": "IR"
-  },
-  {
-   "team": "TBL",
    "name": "Emil Lilleberg",
    "status": "Injured Reserve",
    "fantasy": "IR"
@@ -432,12 +402,6 @@
   {
    "team": "TBL",
    "name": "Conor Geekie",
-   "status": "Injured Reserve",
-   "fantasy": "IR"
-  },
-  {
-   "team": "TOR",
-   "name": "Oliver Ekman-Larsson",
    "status": "Injured Reserve",
    "fantasy": "IR"
   },
@@ -521,9 +485,15 @@
   },
   {
    "team": "VGK",
+   "name": "Victor Olofsson",
+   "status": "Day-To-Day",
+   "fantasy": "Day-To-Day"
+  },
+  {
+   "team": "VGK",
    "name": "Brett Howden",
-   "status": "Out",
-   "fantasy": "OUT"
+   "status": "Injured Reserve",
+   "fantasy": "IR"
   },
   {
    "team": "WSH",
@@ -536,12 +506,6 @@
    "name": "Jordan Kyrou",
    "status": "Injured Reserve",
    "fantasy": "IR"
-  },
-  {
-   "team": "WPG",
-   "name": "Alex Iafallo",
-   "status": "Day-To-Day",
-   "fantasy": "Day-To-Day"
   },
   {
    "team": "WPG",
@@ -973,7 +937,6 @@
    8482146,
    8482194,
    8482684,
-   8483397,
    8483695,
    8484177,
    8484834,
@@ -1108,9 +1071,9 @@
    8481122,
    8481533,
    8481546,
-   8481707,
    8482142,
    8482159,
+   8482783,
    8483460,
    8483733,
    8483787,
@@ -1206,7 +1169,6 @@
    8476892,
    8477402,
    8477527,
-   8477573,
    8478443,
    8479346,
    8480023,
@@ -1247,13 +1209,13 @@
    8481592,
    8481624,
    8481719,
+   8481720,
    8482201,
    8482518,
    8482655,
    8482929,
    8483447,
    8483710,
-   8483752,
    8484770
   ],
   "TOR": [
@@ -1278,14 +1240,10 @@
    8479520,
    8479772,
    8480893,
-   8482515,
    8483546,
    8483565,
    8484158,
-   8484287,
-   8484464,
    8484805,
-   8485467,
    8486067
   ],
   "UTA": [
@@ -1364,6 +1322,7 @@
    8479353,
    8479394,
    8479639,
+   8480007,
    8481534,
    8483553,
    8483890,

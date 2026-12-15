@@ -1,0 +1,101 @@
+{
+ "text": "Mavericks 119, Bucks 104\n\nDallas was down 10 in the second quarter, with a 43% chance to win. Cooper Flagg finished with 35 points and 11 assists.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #MFFL #FearTheDeer",
+ "alt": "The Fine Print NBA recap: Mavericks 119, Bucks 104. Win-chance chart with the biggest swings, how rare the game was this season, every shot in order by quarter, deserved-to-win from shot quality, and each team's rotation. Dallas outscored Milwaukee 40-24 in the third quarter, including a 10-0 run. Cooper Flagg had 35 points and 11 assists, and Dallas's lowest win chance was 43%, when it trailed by 10 in the second quarter.",
+ "gotn": false,
+ "facts": {
+  "game": "401910109",
+  "date": "2026-12-14",
+  "score": {
+   "DAL": 119,
+   "MIL": 104
+  },
+  "pregame_home": 0.81,
+  "pregame_margin_home": 10,
+  "pregame_injuries": {
+   "DAL": [
+    [
+     "Kyrie Irving",
+     "day-to-day",
+     1
+    ]
+   ],
+   "MIL": [
+    [
+     "Myles Turner",
+     "out",
+     1
+    ]
+   ]
+  },
+  "low": [
+   0.42579997734293296,
+   "Q2 3:44",
+   -10
+  ],
+  "four_factors": {
+   "efg": -3.1772901551192314,
+   "tovr": 8.9968055027088,
+   "orbr": 9.084488602197718,
+   "ftr": 3.7811494798787093
+  },
+  "fine_print_margin": {
+   "team": "DAL",
+   "points": 22.3
+  },
+  "luck3": {
+   "DAL": -6.318551711776307,
+   "MIL": 10.994766087112383
+  },
+  "luckft": {
+   "DAL": 1.2590944771045365,
+   "MIL": 2.3270902539732328
+  },
+  "win": "DAL",
+  "lose": "MIL",
+  "nick": {
+   "DAL": "Mavericks",
+   "MIL": "Bucks"
+  },
+  "gotn": false,
+  "records": {
+   "DAL": "14-10",
+   "MIL": "5-22"
+  },
+  "line_scores": {
+   "DAL": "20|28|40|31",
+   "MIL": "26|26|24|28"
+  },
+  "biggest_runs": [
+   "10-0 DAL Q3 7:46 to Q3 6:03",
+   "8-0 DAL Q3 2:52 to Q3 1:25",
+   "7-0 MIL Q1 11:02 to Q1 9:59"
+  ],
+  "cold_spells": {
+   "DAL": [
+    4,
+    "Q2 1:55",
+    "Q3 11:46"
+   ],
+   "MIL": [
+    4,
+    "Q1 9:24",
+    "Q1 8:33"
+   ]
+  },
+  "expected_points": {
+   "DAL": 118.6,
+   "MIL": 96.3
+  },
+  "rarity_top_pct": {
+   "p_low": 63.9,
+   "p_late": 77.6,
+   "p_big": 64.7,
+   "p_swing": 62.5
+  },
+  "deck": "Dallas outscored Milwaukee 40-24 in the third quarter, including a 10-0 run. Cooper Flagg had 35 points and 11 assists, and Dallas's lowest win chance was 43%, when it trailed by 10 in the second quarter.",
+  "kicker": "A 10-0 third-quarter run decided it"
+ },
+ "headline": "Mavericks 119, Bucks 104",
+ "png": "NBA Recap MIL at DAL.png",
+ "status": "held: fits on the page"
+}

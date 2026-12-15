@@ -17,9 +17,9 @@ import pregame
 from pandas import Timestamp as pd_ts
 
 ROOT = pathlib.Path(__file__).parent
-DATE_LABEL, DATE_LONG, THROUGH = "MONDAY, DEC 14", "Dec 14, 2026", "Dec 13"
-SNAP = "data/standings_2026-12-13.csv"
-HEADLINE = "Edmonton Goes for <em>Eight</em>"
+DATE_LABEL, DATE_LONG, THROUGH = "TUESDAY, DEC 15", "Dec 15, 2026", "Dec 14"
+SNAP = "data/standings_2026-12-14.csv"
+HEADLINE = "Washington Chases <em>Third</em>"
 build.PANEL_BG = "#F4EFE6"
 teams = {t["team"]: t for ts in build.compute(build.load_csv(ROOT / SNAP)).values() for t in ts}
 DIV = {"Atlantic": "ATLANTIC", "Metropolitan": "METROPOLITAN", "Central": "CENTRAL", "Pacific": "PACIFIC"}
@@ -27,34 +27,63 @@ ORD = {1: "1st", 2: "2nd", 3: "3rd"}
 
 # away, home, time ET, national TV, home win %, IF, WATCH, NOTE, ★ (or None)
 HERO = None
-GOTN = {"EDM@MTL"}
+GOTN = {"WSH@DAL"}
 GAMES = [
-    ("BUF", "OTT", "2:00", "NHLN", None,
-     "<b>Either result</b> → Ottawa stays 1st in the Atlantic",
+    ("TBL", "PIT", "7:00", "ESPN+", None,
+     ["<b>Either result</b> → Tampa Bay holds 3rd in the Atlantic",
+      "<b>Penguins win</b> → out of last in the Metro"],
      None,
-     "<b>Ottawa</b> won 2-1 in Buffalo on Nov 4. Edmonton ended the Senators' 4-game streak Saturday", None),
-    ("FLA", "PHI", "7:00", "ESPN+", None,
-     "<b>Flyers win</b> → out of last in the Metro",
+     "<b>Pittsburgh</b> won a shootout in Tampa on Saturday", None),
+    ("CGY", "BUF", "7:00", "ESPN+", None,
+     "<b>Either result</b> → Buffalo stays 6th in the Atlantic",
      None,
-     "<b>Florida</b> has won 3 straight and is 8-2 in its last 10. First meeting this season", None),
-    ("EDM", "MTL", "7:30", "ESPN+", None,
-     ["<b>Either result</b> → Edmonton stays 1st in the Pacific; Montreal keeps the first wild card"],
+     "<b>Buffalo</b> won 4-0 in Calgary on Dec 3 and has won 2 straight in OT", None),
+    ("CAR", "CBJ", "7:00", "ESPN+", None,
+     "<b>Either result</b> → Carolina stays 1st in the Metro",
      None,
-     "<b>Edmonton</b> has won 7 straight. Montreal is 2-6-2 in its last 10. First meeting this season",
-     "Under 3-2-1 Montreal sits outside a playoff spot"),
-    ("UTA", "COL", "9:00", "ESPN+", None,
-     "<b>Either result</b> → Utah keeps the second wild card",
+     "<b>Carolina</b> has won 4 straight and is 9-1 in its last 10. The teams split two games", None),
+    ("FLA", "BOS", "7:00", "TNT", None,
+     "<b>Either result</b> → Florida stays 2nd; Boston keeps the second wild card",
      None,
-     "<b>Utah</b> won 4-1 at home on Nov 18. Colorado is winless in 2", None),
-    ("VAN", "SJS", "10:00", "ESPN+", None,
-     "<b>Either result</b> → San Jose stays 4th in the Pacific",
+     "<b>Florida</b> won 7-3 at home on Dec 8. Boston won 4-1 at home on Nov 8", None),
+    ("NYR", "NJD", "7:00", "ESPN+", None,
+     ["<b>Rangers get a point</b> → hold 3rd in the Metro, a playoff position for now",
+      "<b>Rangers lose in regulation</b> → the Islanders or Washington can pass them"],
      None,
-     "<b>San Jose</b> won 3-2 at home on Oct 29. Vancouver won Saturday to end a 9-game skid", None),
+     "<b>New Jersey</b> has won 10 straight and beat the Rangers 7-1 and 9-2 this season",
+     "Rangers hold 3rd under 3-2-1 with any point"),
+    ("LAK", "DET", "7:30", "ESPN+", None,
+     "<b>Kings win</b> → past Calgary into 6th if the Flames lose in Buffalo",
+     None,
+     "<b>Detroit</b> is winless in 7. First meeting this season", None),
+    ("WPG", "STL", "8:00", "ESPN+", None,
+     "<b>Either result</b> → both stay outside the wild cards",
+     None,
+     "<b>St. Louis</b> won 2-1 at home on Oct 20 and is winless in 3", None),
+    ("TOR", "MIN", "8:00", "ESPN+", None,
+     "<b>Either result</b> → Minnesota stays 1st in the Central",
+     None,
+     "<b>Minnesota</b> won 5-2 in Toronto on Nov 12", None),
+    ("SEA", "NSH", "8:00", "ESPN+", None,
+     "<b>Predators win</b> → can climb into 3rd in the Central, depending on Dallas",
+     None,
+     "<b>Nashville</b> won 3-2 in OT in Seattle on Saturday. Seattle is winless in 3", None),
+    ("NYI", "UTA", "9:00", "ESPN+", None,
+     ["<b>Islanders win</b> → into 3rd in the Metro if the Rangers lose",
+      "<b>Utah win</b> → can climb as high as 3rd in the Central"],
+     None,
+     "<b>Utah</b> has won 3 straight. The Islanders are winless in 4. First meeting this season", None),
+    ("WSH", "DAL", "9:30", "TNT", None,
+     "<b>Capitals win in regulation</b> → can climb as high as 3rd in the Metro",
+     None,
+     "<b>Both have won</b> at least 3 straight. Dallas won 6-5 in Washington on Nov 3", None),
 ]
-STATS = [("7", "<strong>Straight wins</strong> for Edmonton, in Montreal tonight."),
-         ("10", "<strong>Straight wins</strong> for New Jersey, off tonight."),
-         ("5", "<strong>Games today</strong>, starting at 2:00 PM.")]
-BUZZ = {"BUF@OTT": "Matinee", "FLA@PHI": "Hot Hand", "EDM@MTL": "Hot Hand", "UTA@COL": "Wild Card", "VAN@SJS": "Late Shift"}
+STATS = [("10", "<strong>Straight wins</strong> for New Jersey, home to the Rangers."),
+         ("2", "<strong>Points separate</strong> the Rangers, Islanders and Washington in the race for 3rd in the Metro."),
+         ("11", "<strong>Games tonight</strong>, starting at 7:00 PM.")]
+BUZZ = {"TBL@PIT": "Rematch", "CGY@BUF": "Cross-Conference", "CAR@CBJ": "Hot Hand", "FLA@BOS": "Rivals",
+        "NYR@NJD": "Hot Hand", "LAK@DET": "Cross-Conference", "WPG@STL": "Skid", "TOR@MIN": "Cross-Conference",
+        "SEA@NSH": "Rematch", "NYI@UTA": "Cross-Conference", "WSH@DAL": "Hot Hand"}
 _t = lambda g: (lambda h, m: ((h + 12) if h < 11 else h, m))(*map(int, g[2].split(":")))  # "12:30" is noon; 1:00-10:59 are PM
 try:   # the stat panel (league rank, last 10) needs the season's xG; without it there is no card to render
     _ST, _LG = pregame.team_stats(); _T = pregame.table()
@@ -454,4 +483,4 @@ def log_news(date, now):
 
 
 if __name__ == "__main__":
-    render(ROOT / "out/tonight_2026-12-14.png")
+    render(ROOT / "out/tonight_2026-12-15.png")

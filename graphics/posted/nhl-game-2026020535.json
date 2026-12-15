@@ -1,0 +1,23 @@
+{
+  "x": "https://x.com/i/status/2132714970215301179",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4oqysuor52v",
+  "updated_at": "2026-12-15T05:50:50.024481+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Hashtag #TheFutureIsTeal is not an official team tag and is in the foot; flag for the code/foot owner (story line only is rewritable here).",
+      "\"52 shot attempts\" is wrong: the 52-32 figure is unblocked shot attempts, not all shot attempts. Say unblocked shots.",
+      "\"The graphic breaks down the rest\" is a filler closer that gives a fan no reason to open it.",
+      "Hook can be sharper and checkable: San Jose scored five on 24 shots on goal, and Vancouver won the faceoff count 38-17 yet lost.",
+      "rewrite rejected: jargon a casual fan won't get (unblocked): 'Vancouver had 63% of the offensive zone time and 52 unblocke'",
+      "rewrite rejected: jargon: unblocked",
+      "Earlier rewrite used 'unblocked', which the code rejects as jargon a casual fan won't get.",
+      "Original story called 52 'shot attempts', but the 52 figure is unblocked shot attempts, so the label was wrong.",
+      "'The graphic breaks down the rest' is a filler closer with no information.",
+      "Hashtag #TheFutureIsTeal is not an official team tag (foot issue, flagged for the code to check)."
+    ],
+    "before": "Sharks 5, Canucks 2\n\nVancouver had 63% of the offensive zone time and 52 shot attempts to San Jose's 32. San Jose scored five anyway. The graphic breaks down the rest.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Canucks #TheFutureIsTeal",
+    "after": "Sharks 5, Canucks 2\n\nVancouver outshot San Jose 31 to 24 and had 63% of the offensive zone time. San Jose still scored five, and Askarov stopped 29 of 31.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Canucks #TheFutureIsTeal",
+    "model": "claude-sonnet-5-5"
+  }
+}

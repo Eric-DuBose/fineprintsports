@@ -1,0 +1,25 @@
+{
+ "fine_print": "Vancouver won the expected-goals battle 3.37 to 2.79 and had 31 shots on goal to San Jose's 24. San Jose turned its 2.79 expected goals into five, including an empty-net goal at 19:20 of the third.",
+ "vt": "Replaying every shot at league-average goaltending, Vancouver wins 65.2% of the time. San Jose's finishing covered that: five goals on 2.79 expected, with Askarov stopping 29 of 31.",
+ "post": "Vancouver had 63% of the offensive zone time and 52 shot attempts to San Jose's 32. San Jose scored five anyway. The graphic breaks down the rest.",
+ "alt": "Recap graphic for Canucks 2, Sharks 5, won by San Jose. Deserve to Win meter: Vancouver 65.2%, San Jose 34.8%. Expected goals: Vancouver 3.37, San Jose 2.79. Shots on goal: Vancouver 31, San Jose 24. Unblocked shot attempts: Vancouver 52, San Jose 32. Vancouver held 63% of offensive zone time. K. Lankinen saved 19 of 23, 1.5 goals worse than expected.",
+ "calls": [
+  [
+   "52-32",
+   "Unblocked shot attempts, Vancouver ahead of San Jose"
+  ],
+  [
+   "63%",
+   "Offensive zone time for Vancouver"
+  ],
+  [
+   "-1.5",
+   "Goals saved above expected by K. Lankinen (19 of 23)"
+  ],
+  [
+   "38-17",
+   "Faceoffs won, Vancouver to San Jose"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2133048681343668544",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4r33xxtmn2d",
+  "updated_at": "2026-12-16T03:56:52.950866+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Story says the Spurs had a 26% chance, but the graphic and facts show the Spurs low was 26% win chance after being down 8 at Q3 2:28. That part is right, but the story leaves out the 'down 8' detail that makes it a comeback.",
+      "'Then' after 2:28 of the third implies Wembanyama's 11 points came right after, but they came in the final four minutes of the game, roughly 1:30 of game time later in Q4. This is a timeline gap that could mislead.",
+      "Story only restates the low point and the deck. It should say the Spurs came back from down 8 to win, which is the hook."
+    ],
+    "before": "Game of the Night\n\nSpurs 117, Cavaliers 113\n\nThe Spurs had a 26% chance with 2:28 left in the third quarter. Victor Wembanyama then scored 11 points in the last four minutes.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #PorVida #LetEmKnow",
+    "after": "Game of the Night\n\nSpurs 117, Cavaliers 113\n\nThe Spurs were down 8 in the third quarter and had a 26% chance at their low point. Victor Wembanyama scored 11 of his 39 points in the final four minutes to win it.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #PorVida #LetEmKnow",
+    "model": "claude-sonnet-5-5"
+  }
+}

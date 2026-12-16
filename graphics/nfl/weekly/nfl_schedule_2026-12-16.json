@@ -1,6 +1,6 @@
 {
- "text": "NFL Week 15: our picks and final scores\n\nBrowns vs. Giants does the most to shape the playoff picture this week. Our model has five of the 16 games within a field goal.\n\n#FinePrintSports #NFL #DawgPound #TogetherBlue",
- "alt": "The Fine Print NFL Week 15 preview, part 1 of 2 (all 16 games across two images) with kickoff time (ET), records and seeds, the modeled winner and win chance, the market line, our line and our final score pick. Our record this season through Week 14: 128-79 picking winners, 98-92-7 against the spread (Weeks 1-13 replay the model as it stood at launch). Game of the Week: Browns at Giants, Sunday.",
+ "text": "NFL Week 15: our picks and final scores\n\nThe Browns (8-5) visit the Giants (7-5-1) Sunday in the week's biggest game for the playoff picture. Five of the 16 games project closer than a field goal.\n\n#FinePrintSports #NFL #DawgPound #TogetherBlue",
+ "alt": "The Fine Print NFL Week 15 preview, part 1 of 2 (all 16 games across two images) with kickoff time (ET), records and seeds, the modeled winner and win chance, the market line, our line and our final score pick, and Eric's own score pick (The Eric Equation). Our record this season through Week 14: 128-79 picking winners, 98-92-7 against the spread (Weeks 1-13 replay the model as it stood at launch). Game of the Week: Browns at Giants, Sunday.",
  "facts": {
   "week": 15,
   "games": 16,
@@ -106,7 +106,7 @@
    "pick": "JAX",
    "win_pct": 61,
    "our_line": -3.5,
-   "market_line": 3.5,
+   "market_line": 3.0,
    "model": "flat quarterback rule"
   },
   {
@@ -154,7 +154,7 @@
    "pick": "TEN",
    "win_pct": 51,
    "our_line": 0.0,
-   "market_line": 1.5,
+   "market_line": -1.5,
    "model": "flat quarterback rule"
   },
   {
@@ -202,7 +202,7 @@
    "pick": "DEN",
    "win_pct": 77,
    "our_line": -10.0,
-   "market_line": -6.5,
+   "market_line": -7.0,
    "model": "flat quarterback rule"
   },
   {
@@ -230,6 +230,104 @@
    "model": "flat quarterback rule"
   }
  ],
+ "score_picks": {
+  "2026_15_SF_LAC": [
+   "SF",
+   27,
+   "LAC",
+   17
+  ],
+  "2026_15_SEA_PHI": [
+   "SEA",
+   27,
+   "PHI",
+   13
+  ],
+  "2026_15_CHI_BUF": [
+   "BUF",
+   27,
+   "CHI",
+   24
+  ],
+  "2026_15_CIN_CAR": [
+   "CIN",
+   27,
+   "CAR",
+   24
+  ],
+  "2026_15_MIA_GB": [
+   "GB",
+   27,
+   "MIA",
+   17
+  ],
+  "2026_15_JAX_HOU": [
+   "JAX",
+   23,
+   "HOU",
+   20
+  ],
+  "2026_15_CLE_NYG": [
+   "NYG",
+   24,
+   "CLE",
+   20
+  ],
+  "2026_15_BAL_PIT": [
+   "PIT",
+   24,
+   "BAL",
+   20
+  ],
+  "2026_15_NO_TB": [
+   "TB",
+   27,
+   "NO",
+   17
+  ],
+  "2026_15_IND_TEN": [
+   "TEN",
+   24,
+   "IND",
+   23
+  ],
+  "2026_15_ATL_WAS": [
+   "WAS",
+   27,
+   "ATL",
+   20
+  ],
+  "2026_15_NYJ_ARI": [
+   "NYJ",
+   23,
+   "ARI",
+   20
+  ],
+  "2026_15_DAL_LA": [
+   "LA",
+   27,
+   "DAL",
+   20
+  ],
+  "2026_15_DEN_LV": [
+   "DEN",
+   30,
+   "LV",
+   20
+  ],
+  "2026_15_DET_MIN": [
+   "DET",
+   23,
+   "MIN",
+   20
+  ],
+  "2026_15_NE_KC": [
+   "KC",
+   24,
+   "NE",
+   17
+  ]
+ },
  "shadow": {
   "status": "on",
   "params": {

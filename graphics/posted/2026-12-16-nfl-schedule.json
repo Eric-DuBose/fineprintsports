@@ -1,0 +1,20 @@
+{
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4t674c2ms2l",
+  "updated_at": "2026-12-16T23:57:38.860077+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "\"Five of the 16 games project closer than a field goal\" is wrong. The graphic and facts say 5 games are within a field goal (3 points or less), which is not the same as closer than a field goal.",
+      "\"Biggest game for the playoff picture\" can't be checked. The facts only call it the Game of the Week, and the Dec 16 date calls for positioning language rather than a claim about the playoff picture.",
+      "The 16-game count is correct, but only part 1 of 2 is shown, so the five-game stat is better stated as a league-wide fact from the facts file.",
+      "rewrite rejected: number 64 not in the caption, facts or alt text",
+      "Giants win chance of 64% is on the graphic but not in the facts or alt text, so it can't be used in the story.",
+      "\"Biggest game for the playoff picture\" is not checkable; the facts only call it the Game of the Week.",
+      "Five games \"project closer than a field goal\" is unclear. The facts say five games are inside a field goal.",
+      "Story is two plain claims with no hook; keep it simple and checkable using only the facts."
+    ],
+    "before": "NFL Week 15: our picks and final scores\n\nThe Browns (8-5) visit the Giants (7-5-1) Sunday in the week's biggest game for the playoff picture. Five of the 16 games project closer than a field goal.\n\n#FinePrintSports #NFL #DawgPound #TogetherBlue",
+    "after": "NFL Week 15: our picks and final scores\n\nThe Browns (8-5) visit the Giants (7-5-1) Sunday in our Game of the Week. Five of the 16 games are inside a field goal.\n\n#FinePrintSports #NFL #DawgPound #TogetherBlue",
+    "model": "claude-sonnet-5-5"
+  }
+}

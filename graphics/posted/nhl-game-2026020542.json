@@ -1,0 +1,12 @@
+{
+  "x": "https://x.com/i/status/2133053599961981175",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4r46wdzgb2j",
+  "updated_at": "2026-12-16T04:16:25.696192+00:00",
+  "copy_editor": {
+    "verdict": "PASS",
+    "problems": [],
+    "before": "Jets 2, Blues 1 (SO)\n\nSt. Louis had more shots and the better chances. Stuart Skinner stopped 34 of 35 for Winnipeg, and the Jets won in a shootout.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #GoJetsGo #STLBlues",
+    "after": "Jets 2, Blues 1 (SO)\n\nSt. Louis had more shots and the better chances. Stuart Skinner stopped 34 of 35 for Winnipeg, and the Jets won in a shootout.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #GoJetsGo #STLBlues",
+    "model": "claude-sonnet-5-5"
+  }
+}

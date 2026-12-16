@@ -1,0 +1,130 @@
+{
+ "text": "Red Wings 3, Kings 0\n\nLos Angeles fired 52 unblocked shots to Detroit's 38. Detroit's goalie stopped all 30 shots he faced. The graphic has the numbers behind it.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #GoKingsGo #LGRW",
+ "text_bsky": "Red Wings 3, Kings 0\n\nLos Angeles fired 52 unblocked shots to Detroit's 38. Detroit's goalie stopped all 30 shots he faced. The graphic has the numbers behind it.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #GoKingsGo #LGRW",
+ "alt": "Recap graphic for Kings 0, Red Wings 3. Detroit scored three times in the second period: Viktor Arvidsson on the power play, Emmitt Finnie and Justin Faulk. Expected goals: Los Angeles 3.74, Detroit 3.55. Unblocked shot attempts: Los Angeles 52, Detroit 38. Deserve to Win meter: Los Angeles 69%, Detroit 31%. Detroit goalie Michal Postava made 30 saves on 30 shots, 3.7 goals above expected.",
+ "game_id": "2026020538",
+ "png": "2026020538.png",
+ "facts": {
+  "game_id": 2026020538,
+  "final": "Kings 0, Red Wings 3",
+  "winner": "Detroit",
+  "loser": "Los Angeles",
+  "home": "Detroit",
+  "away": "Los Angeles",
+  "game_of_the_night": false,
+  "records_after": {
+   "Los Angeles": "13-16-2, 28 pts",
+   "Detroit": "11-17-5, 27 pts"
+  },
+  "goals": [
+   {
+    "time": "2nd 6:41",
+    "team": "DET",
+    "scorer": "Viktor Arvidsson",
+    "tag": "(PP)"
+   },
+   {
+    "time": "2nd 10:18",
+    "team": "DET",
+    "scorer": "Emmitt Finnie",
+    "tag": ""
+   },
+   {
+    "time": "2nd 13:06",
+    "team": "DET",
+    "scorer": "Justin Faulk",
+    "tag": ""
+   }
+  ],
+  "shots_on_goal": {
+   "Los Angeles": 30,
+   "Detroit": 29
+  },
+  "unblocked_shots": {
+   "Los Angeles": 52,
+   "Detroit": 38
+  },
+  "xg_all": {
+   "Los Angeles": 3.74,
+   "Detroit": 3.55
+  },
+  "xg_5v5": {
+   "Los Angeles": 2.64,
+   "Detroit": 2.15
+  },
+  "deserve_to_win_pct": {
+   "Los Angeles": 69.0,
+   "Detroit": 31.0
+  },
+  "pregame_win_chance_pct": {
+   "Los Angeles": 50,
+   "Detroit": 50
+  },
+  "loser_peak_win_chance": {
+   "pct": 30,
+   "when": "13:18 left in the second"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   70,
+   86,
+   94
+  ],
+  "offensive_zone_time_pct": {
+   "Los Angeles": 65,
+   "Detroit": 35
+  },
+  "faceoffs_won": {
+   "Los Angeles": 41,
+   "Detroit": 30
+  },
+  "faceoff_impact_win_chance_points_to_away": 0.2,
+  "power_plays_goals": {
+   "Los Angeles": "3 (0)",
+   "Detroit": "2 (1)"
+  },
+  "goalies": {
+   "DET": [
+    {
+     "name": "M. Postava",
+     "saves": 30,
+     "shots": 30,
+     "gsax": 3.74,
+     "pctile_vs_nhl_starts": 99
+    }
+   ],
+   "LAK": [
+    {
+     "name": "D. Kuemper",
+     "saves": 26,
+     "shots": 29,
+     "gsax": -0.48,
+     "pctile_vs_nhl_starts": 34
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Michal Postava",
+    "team": "DET",
+    "game_score": 3.0,
+    "line": "30 saves on 30 shots, +3.7 goals saved above expected"
+   },
+   {
+    "name": "Alex DeBrincat",
+    "team": "DET",
+    "game_score": 1.61,
+    "line": "2 assists, 0.27 individual xG, 3 shots"
+   },
+   {
+    "name": "Viktor Arvidsson",
+    "team": "DET",
+    "game_score": 1.57,
+    "line": "1 goal, 1 assist, 0.43 individual xG, 2 shots"
+   }
+  ]
+ },
+ "headline": "Red Wings 3, Kings 0",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude"
+}

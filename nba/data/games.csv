@@ -353,6 +353,8 @@ game_id,date,home_id,home,home_name,home_nick,home_color,home_alt,home_score,hom
 401910112,2026-12-15T02:00,21,PHX,Phoenix Suns,Suns,29127a,e56020,124,11-14,29|35|37|23,1,ATL,Atlanta Hawks,Hawks,c8102e,fdb927,106,15-10,31|27|23|25
 401910113,2026-12-15T02:00,26,UTAH,Utah Jazz,Jazz,4e008e,79a3dc,115,7-20,23|19|37|36,16,MIN,Minnesota Timberwolves,Timberwolves,266092,79bc43,119,20-7,35|26|27|31
 401910114,2026-12-15T03:00,13,LAL,Los Angeles Lakers,Lakers,552583,fdb927,111,19-6,28|29|22|32,3,NO,New Orleans Pelicans,Pelicans,0a2240,b4975a,103,8-19,30|25|26|22
+401910115,2026-12-16T01:00,5,CLE,Cleveland Cavaliers,Cavaliers,860038,bc945c,113,10-16,34|25|28|26,24,SA,San Antonio Spurs,Spurs,000000,c4ced4,117,22-5,34|31|24|28
+401910116,2026-12-16T04:00,22,POR,Portland Trail Blazers,Trail Blazers,e03a3e,000000,111,15-11,26|19|28|38,7,DEN,Denver Nuggets,Nuggets,0e2240,fec524,120,14-10,24|32|34|30
 401937079,2026-12-09T00:00,1,ATL,Atlanta Hawks,Hawks,c8102e,fdb927,97,14-9,23|22|38|14,2,BOS,Boston Celtics,Celtics,008348,ffffff,111,16-8,32|30|27|22
 401937080,2026-12-09T02:30,29,MEM,Memphis Grizzlies,Grizzlies,5d76a9,12173f,91,16-9,19|30|21|21,24,SA,San Antonio Spurs,Spurs,000000,c4ced4,109,20-5,28|34|26|21
 401937096,2026-12-06T20:30,10,HOU,Houston Rockets,Rockets,ce0e2d,000000,121,18-5,31|41|22|27,21,PHX,Phoenix Suns,Suns,29127a,e56020,110,10-12,25|26|26|33

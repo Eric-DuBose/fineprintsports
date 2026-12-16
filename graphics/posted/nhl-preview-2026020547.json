@@ -1,5 +1,10 @@
 {
-  "x": [],
+  "x": [
+    "https://x.com/i/status/2133350588398100767",
+    "https://x.com/i/status/2133350594119160134",
+    "https://x.com/i/status/2133350599525552433",
+    "https://x.com/i/status/2133350604973940923"
+  ],
   "bluesky": [
     "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4swphsrm72l",
     "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4swpj3r2x2v",
@@ -25,52 +30,47 @@
     }
   ],
   "bluesky_done": true,
-  "updated_at": "2026-12-16T21:43:42.106321+00:00",
+  "updated_at": "2026-12-16T23:56:34.925437+00:00",
   "copy_editor": [
     {
       "verdict": "FIX",
       "problems": [
-        "Flyers 'last 10' record of 3-6-1 is not in the facts. Only the last five games are listed (1-2-2 by result), so it can't be checked.",
-        "The Rangers' 14-1-0 when scoring first is in the facts and matches the headline, but the story line repeats the headline's number, which the rules say to avoid.",
-        "The story restates the matchup and start time from the head's thread opener and adds TNT and the city; for a first post that is fine, but the unverifiable Flyers record must go.",
-        "The graphic shows a pick, win chance and projected score, while the preview rules say captions must not name them. The story avoids these, so no change is needed there."
+        "Story says Philadelphia is 3-6-1 in its last 10, but the facts only show five recent games (1-3-1 over those five) and no last-10 record. It can't be checked, so cut it.",
+        "\"Best in the NHL\" for 14-1-0 when scoring first is supported by rank 1, so that part is fine.",
+        "Opening restates the game, time and TV when the graphic already shows them. Time is fine for a first post, but the arena name and TNT are checkable only via the listing, which is OK.",
+        "The thread rules say not to name a pick, win chance or projected score. The caption does not, but the story should use a checkable Flyers detail instead of the unverifiable one.",
+        "The #LetsGoFlyers tag can't be verified against the official team tags here, so confirm it is the official tag."
       ],
-      "before": "🧵 1/4\nRangers at Flyers, 7:30 PM ET in Philadelphia on TNT. The Rangers have won 3 straight and are 14-1-0 when they score first. The Flyers are 3-6-1 in their last 10.\n#NYR #LetsGoFlyers #NHL",
-      "after": "🧵 1/4\n\nRangers at Flyers, 7:30 PM ET on TNT. New York has won 3 straight, the last 3-2 in New Jersey. A point keeps the Rangers in 3rd in the Metro for now, and Philadelphia can pass Pittsburgh into 6th.\n\n#NYR #LetsGoFlyers #NHL",
+      "before": "🧵 1/4\nRangers at Flyers, 7:30 PM ET at Xfinity Mobile Arena on TNT. New York is 14-1-0 when it scores first, best in the NHL, and has won 3 straight. Philadelphia is 3-6-1 in its last 10.\n#NYR #LetsGoFlyers #NHL",
+      "after": "🧵 1/4\n\nRangers at Flyers, 7:30 PM ET at Xfinity Mobile Arena on TNT. New York is 14-1-0 when it scores first, best in the NHL, and has won 3 straight. Philadelphia is 12-17-6 and has lost 3 of its last 5.\n\n#NYR #LetsGoFlyers #NHL",
       "model": "claude-sonnet-5-5"
     },
     {
       "verdict": "FIX",
       "problems": [
-        "Story repeats the graphic's subhead (Flyers 5-9-7 in one-goal games, minus-6 in the first 5 minutes) and the headline numbers, so it adds no hook.",
-        "Two sentences run long and the second stacks three facts, which is hard to read in one pass.",
-        "\"Goal difference\" and \"fewest in the NHL\" are checkable (3 blown leads, rank 1), but the story should say who blew leads in plain bar language and tie it to the headline without repeating it."
+        "Says the Rangers have the \"fewest in the NHL\" for blown leads. The graphic and facts show 3 and rank 1st, so this holds, but the Flyers' 9 is ranked 21st, so the pairing is accurate only as written. It still repeats the headline almost word for word, which the rules allow.",
+        "The Flyers' one-goal and overtime/shootout records are on the graphic subhead but are not the story. The sentence about \"overtime and shootouts\" is a bit dense for one read.",
+        "The story runs 3 sentences with a stat pile at the end. It must be one or two short sentences, so the last two stats should be merged or cut.",
+        "Headline-level framing is fine, but the caption should lead with one hook. The Rangers' 14-1-0 record when scoring first is the cleanest and most surprising number and is checkable in the facts."
       ],
-      "before": "🧵 2/4\nThe Rangers have lost only 3 games after leading, the fewest in the NHL. The Flyers have lost 9, are 5-9-7 in one-goal games and have a minus-6 goal difference in the first 5 minutes of games.\n#NYR #LetsGoFlyers #NHL",
-      "after": "🧵 2/4\n\nThe Rangers are 14-1-0 when they score first, best in the NHL. The Flyers are 7-4-3 in the same spot, 24th.\n\n#NYR #LetsGoFlyers #NHL",
+      "before": "🧵 2/4\nThe Rangers have lost only 3 games after leading, the fewest in the NHL. The Flyers have lost 9. Philadelphia is also 5-9-7 in one-goal games, 30th, and 1-0-7 in overtime and shootouts, 32nd.\n#NYR #LetsGoFlyers #NHL",
+      "after": "🧵 2/4\n\nThe Rangers are 14-1-0 when they score first, the best record in the NHL. The Flyers are 1-0-7 in overtime and shootouts, last in the league.\n\n#NYR #LetsGoFlyers #NHL",
       "model": "claude-sonnet-5-5"
     },
     {
-      "verdict": "FIX",
-      "problems": [
-        "The first sentence is 32 words, over the 25-word limit.",
-        "It repeats the card's headline (all 7 areas) and strings together a long run of ranks, so a casual fan can't take it in at a glance.",
-        "\"Goals saved by goalies\" is clumsy, and the clause adds little to the hook."
-      ],
-      "before": "🧵 3/4\nThe Rangers rank ahead of the Flyers on all 7 league lines on this card, from 8th vs 25th in high-quality shot share to 11th vs 22nd in goals saved by goalies. Philadelphia is 28th in 5-on-5 goal share.\n#NYR #LetsGoFlyers #NHL",
-      "after": "🧵 3/4\n\nPhiladelphia is 28th in both 5-on-5 shot share and goal share. The Rangers are 6th on the penalty kill, and the Flyers are 18th.\n\n#NYR #LetsGoFlyers #NHL",
+      "verdict": "PASS",
+      "problems": [],
+      "before": "🧵 3/4\nThe Rangers rank ahead of the Flyers in all seven areas on the card. The widest gap is good looks at 5-on-5: the Rangers are 8th, the Flyers 25th. New York's penalty kill is 6th.\n#NYR #LetsGoFlyers #NHL",
+      "after": "🧵 3/4\nThe Rangers rank ahead of the Flyers in all seven areas on the card. The widest gap is good looks at 5-on-5: the Rangers are 8th, the Flyers 25th. New York's penalty kill is 6th.\n#NYR #LetsGoFlyers #NHL",
       "model": "claude-sonnet-5-5"
     },
     {
-      "verdict": "FIX",
-      "problems": [
-        "Story just restates the graphic's numbers in three flat sentences. There is no hook, and the one surprising true thing (the kill falling from 6th overall to 68% in the last 10) is buried.",
-        "Mixes a season rank with a last-10 figure in a way that reads as a list of stats; the third sentence has no point of its own.",
-        "Does not say what the card is about (power play vs kill matchups), so a casual fan needs the graphic to follow it."
-      ],
-      "before": "🧵 4/4\nThe Rangers' penalty kill is 6th at 83% for the season and 68% over the last 10 games. The Flyers' power play is 26th at 19%. The Rangers' power play is at 29% over the last 10, against a Flyers kill ranked 18th.\n#NYR #LetsGoFlyers #NHL",
-      "after": "🧵 4/4\n\nThe Rangers' penalty kill is 6th at 83% for the season but has fallen to 68% over the last 10. The Flyers' power play is 26th at 19%, and the Rangers' power play is at 29% over its last 10.\n\n#NYR #LetsGoFlyers #NHL",
+      "verdict": "PASS",
+      "problems": [],
+      "before": "🧵 4/4\nThe Rangers' penalty kill is 6th this season but has stopped only 68% of power plays over the last 10. Philadelphia's power play ranks 26th and its kill is at 75% over the last 10.\n#NYR #LetsGoFlyers #NHL",
+      "after": "🧵 4/4\nThe Rangers' penalty kill is 6th this season but has stopped only 68% of power plays over the last 10. Philadelphia's power play ranks 26th and its kill is at 75% over the last 10.\n#NYR #LetsGoFlyers #NHL",
       "model": "claude-sonnet-5-5"
     }
-  ]
+  ],
+  "x_done": true
 }

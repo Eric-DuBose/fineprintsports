@@ -1,0 +1,25 @@
+{
+ "fine_print": "Utah had 3.66 expected goals (xG) to New York's 2.66. Bo Horvat scored twice on two shots, and I. Sorokin saved 27 of 29.",
+ "vt": "Replaying every shot at league-average goaltending, Utah wins 66.5% of the time. New York's finishing and Sorokin's +1.7 goals saved above expected closed the gap.",
+ "post": "Utah had an 86% win chance with 11:06 left in the third. Bo Horvat scored both late Islanders goals on just two shots.",
+ "alt": "Recap graphic for New York 3, Utah 2 in overtime. It shows Utah's win chance peaking at 86% with 11:06 left in the third, Bo Horvat's two goals on two shots worth 0.29 expected goals, 5-on-5 expected goals of 2.47 for Utah and 2.28 for New York, and I. Sorokin's 1.7 goals saved above expected on 27 of 29 shots.",
+ "calls": [
+  [
+   "86%",
+   "Utah's peak win chance, with 11:06 left in the third"
+  ],
+  [
+   "2 of 2",
+   "Horvat goals on his 2 shots, 0.29 expected goals"
+  ],
+  [
+   "2.47",
+   "Utah expected goals at 5-on-5, to New York's 2.28"
+  ],
+  [
+   "+1.7",
+   "Goals saved above expected for I. Sorokin, 27 of 29"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

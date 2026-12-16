@@ -1,0 +1,144 @@
+{
+ "text": "Islanders 3, Mammoth 2 (OT)\n\nUtah had an 86% win chance with 11:06 left in the third. Bo Horvat scored both late Islanders goals on just two shots.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Isles #TusksUp",
+ "text_bsky": "Islanders 3, Mammoth 2 (OT)\n\nUtah had an 86% win chance with 11:06 left in the third. Bo Horvat scored both late Islanders goals on just two shots.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Isles #TusksUp",
+ "alt": "Recap graphic for New York 3, Utah 2 in overtime. It shows Utah's win chance peaking at 86% with 11:06 left in the third, Bo Horvat's two goals on two shots worth 0.29 expected goals, 5-on-5 expected goals of 2.47 for Utah and 2.28 for New York, and I. Sorokin's 1.7 goals saved above expected on 27 of 29 shots.",
+ "game_id": "2026020545",
+ "png": "2026020545.png",
+ "facts": {
+  "game_id": 2026020545,
+  "final": "Islanders 3, Mammoth 2 (OT)",
+  "winner": "New York",
+  "loser": "Utah",
+  "home": "Utah",
+  "away": "New York",
+  "game_of_the_night": false,
+  "records_after": {
+   "New York": "15-11-7, 37 pts",
+   "Utah": "19-13-4, 42 pts"
+  },
+  "goals": [
+   {
+    "time": "1st 1:23",
+    "team": "NYI",
+    "scorer": "Brayden Schenn",
+    "tag": ""
+   },
+   {
+    "time": "2nd 2:25",
+    "team": "UTA",
+    "scorer": "Anders Lee",
+    "tag": ""
+   },
+   {
+    "time": "2nd 16:50",
+    "team": "UTA",
+    "scorer": "Nick Schmaltz",
+    "tag": ""
+   },
+   {
+    "time": "3rd 8:55",
+    "team": "NYI",
+    "scorer": "Bo Horvat",
+    "tag": ""
+   },
+   {
+    "time": "OT 3:05",
+    "team": "NYI",
+    "scorer": "Bo Horvat",
+    "tag": ""
+   }
+  ],
+  "shots_on_goal": {
+   "New York": 27,
+   "Utah": 29
+  },
+  "unblocked_shots": {
+   "New York": 39,
+   "Utah": 44
+  },
+  "xg_all": {
+   "New York": 2.66,
+   "Utah": 3.66
+  },
+  "xg_5v5": {
+   "New York": 2.28,
+   "Utah": 2.47
+  },
+  "deserve_to_win_pct": {
+   "New York": 33.5,
+   "Utah": 66.5
+  },
+  "pregame_win_chance_pct": {
+   "New York": 32,
+   "Utah": 68
+  },
+  "loser_peak_win_chance": {
+   "pct": 86,
+   "when": "11:06 left"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   53,
+   65,
+   82,
+   61,
+   0
+  ],
+  "offensive_zone_time_pct": {
+   "New York": 44,
+   "Utah": 56
+  },
+  "faceoffs_won": {
+   "New York": 27,
+   "Utah": 25
+  },
+  "faceoff_impact_win_chance_points_to_away": 2.1,
+  "power_plays_goals": {
+   "New York": "1 (0)",
+   "Utah": "3 (0)"
+  },
+  "goalies": {
+   "UTA": [
+    {
+     "name": "S. Cossa",
+     "saves": 24,
+     "shots": 27,
+     "gsax": -0.34,
+     "pctile_vs_nhl_starts": 36
+    }
+   ],
+   "NYI": [
+    {
+     "name": "I. Sorokin",
+     "saves": 27,
+     "shots": 29,
+     "gsax": 1.66,
+     "pctile_vs_nhl_starts": 88
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Matthew Schaefer",
+    "team": "NYI",
+    "game_score": 1.93,
+    "line": "2 assists, 0.08 individual xG, 3 shots"
+   },
+   {
+    "name": "Bo Horvat",
+    "team": "NYI",
+    "game_score": 1.85,
+    "line": "2 goals, 0.29 individual xG, 2 shots"
+   },
+   {
+    "name": "Emil Heineman",
+    "team": "NYI",
+    "game_score": 1.28,
+    "line": "1 assist, 0.27 individual xG, 5 shots"
+   }
+  ]
+ },
+ "headline": "Islanders 3, Mammoth 2 (OT)",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude"
+}

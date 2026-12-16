@@ -1,0 +1,20 @@
+{
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4r3ganrzw2t",
+  "updated_at": "2026-12-16T04:02:37.684855+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "\"shot attempts\" is wrong: 48-21 is unblocked shot attempts, not all shot attempts, so \"more than twice as many shot attempts\" overstates what the data says. Use the unblocked count or shots on goal.",
+      "\"Both Columbus goalies ranked near the bottom of NHL starts\" is fine on the numbers (5th and 3rd percentile), but it reads as a pile-on and is vague; the specific numbers (10 of 14 and 9 of 13 saves) are the checkable hook.",
+      "The story never gives the one odd detail a fan would open the graphic for: Carolina had only 27 shots on goal to Columbus's 16, but 48 unblocked attempts to 21.",
+      "rewrite rejected: jargon a casual fan won't get (unblocked): 'Carolina outshot Columbus 27-16 on goal, but the gap was big'",
+      "rewrite rejected: jargon: unblocked",
+      "Original says Carolina took 'more than twice as many shot attempts', but the 48-21 figure is unblocked attempts only, so the claim is not checkable as written and 'shot attempts' misstates it.",
+      "'Near the bottom of NHL starts' is vague model-percentile phrasing a casual fan can't check; the real hook is the goalies' saves.",
+      "The earlier rewrite used 'unblocked', which the code rejects as jargon."
+    ],
+    "before": "Hurricanes 8, Blue Jackets 2\n\nCarolina took more than twice as many shot attempts as Columbus. Both Columbus goalies ranked near the bottom of NHL starts.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #CarolinaCulture #CBJ",
+    "after": "Hurricanes 8, Blue Jackets 2\n\nCarolina outshot Columbus 27-16 on goal and led 8-2. Columbus used two goalies. Talbot saved 10 of 14 and Greaves saved 9 of 13.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #CarolinaCulture #CBJ",
+    "model": "claude-sonnet-5-5"
+  }
+}

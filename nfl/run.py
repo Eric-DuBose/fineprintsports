@@ -55,6 +55,33 @@ def caption(gid):
     return {"text": text, "alt": alt[:1000], "facts": facts, "headline": line1}
 
 
+def eric_card(gid, day, games):
+    """The Eric Equation strip (his pick, the model's score pick, the final, the season scoreboard) as the recap's second image.
+    Returns (png name, alt) or None when Eric has no pick for this game. Needs both picks only to show them; the scoreboard
+    counts a game once it is final and Eric's pick was entered before kickoff."""
+    import eric_picks as EP, eric_strip as ES, weekly as W
+    P = EP.load(2026); P = P[P.game_id == gid]
+    if P.empty: return None
+    r = P.iloc[0]
+    NICK = W.NICK
+    away, home = r.away, r.home
+    ca, ch = W.pair_colors(away, home); col = {away: ca, home: ch}
+    def tup(w, ws, l, ls): return (NICK[w], int(ws), NICK[l], int(ls), col[w])
+    e = tup(*(home, r.home_score, away, r.away_score) if r.home_score > r.away_score else (away, r.away_score, home, r.home_score))
+    m = EP.model_score_pick(gid)
+    m = tup(*m) if m else None
+    g = games.loc[gid]
+    f = tup(*(home, g.home_score, away, g.away_score) if g.home_score > g.away_score else (away, g.away_score, home, g.home_score))
+    G = pd.read_csv(ROOT / "raw/games.csv", low_memory=False)
+    board = EP.board_for(G)
+    name = f"NFL Eric Equation {away} at {home}.png"
+    ES.render(OUT / day / name, f"{NICK[away]} at {NICK[home]}", m, e, f, board)
+    alt = (f"The Eric Equation vs. The Math for {NICK[away]} at {NICK[home]}: the model picked {m[0]} {m[1]}, {m[2]} {m[3]}; " if m else
+           f"The Eric Equation vs. The Math for {NICK[away]} at {NICK[home]}: ") + \
+          f"Eric picked {e[0]} {e[1]}, {e[2]} {e[3]}; the final was {f[0]} {f[1]}, {f[2]} {f[3]}. Season, same games: Math {board['math']}, Eric {board['eric']}."
+    return name, alt
+
+
 def finals(days=4):
     p = pd.read_csv(ROOT / "raw/pbp_2026.csv.gz", low_memory=False, usecols=["game_id", "desc", "game_date"])
     done = p[p.desc.astype(str).str.contains("END GAME")].groupby("game_id").game_date.first()
@@ -87,6 +114,11 @@ def main():
         qcr = json.loads((ROOT / f"raw/facts/{gid}.json").read_text()).get("qc", {"pass": False, "fails": ["no QC result"], "warns": []})
         c["qc"] = qcr   # social/post.py refuses to post a recap whose model QC failed
         c.update({"game_id": gid, "status": "draft" if qcr["pass"] else "held: model QC", "png": f"NFL Recap {games.loc[gid, 'away_team']} at {games.loc[gid, 'home_team']}.png"})
+        try:
+            ec = eric_card(gid, day, games)
+            if ec: c["png2"], c["alt2"] = ec
+        except Exception as ex:   # the strip is an extra: a failure here never holds the recap
+            print(f"{gid}: Eric Equation strip skipped ({ex})")
         cap_f.write_text(json.dumps(c, indent=1, ensure_ascii=False) + "\n")
         made.append(str(cap_f.relative_to(ROOT.parent)))
     print("drafted:", *made, sep="\n  ") if made else print("no new finals")

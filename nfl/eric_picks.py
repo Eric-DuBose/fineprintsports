@@ -54,6 +54,25 @@ def scoreboard(X):
             "eric_miss": round(float(s.eric_miss.mean()), 1) if len(s) else None}
 
 
+def model_score_pick(game_id, season=2026):
+    """The model's posted score pick for a game, [winner, winner_pts, loser, loser_pts], read from the earliest saved Wednesday
+    preview JSON that carries it (graphics/nfl/weekly/nfl_schedule_*.json, key score_picks). None if there is none."""
+    import json
+    for f in sorted((ROOT.parent / "graphics/nfl/weekly").glob("nfl_schedule_*.json")):
+        sp = json.loads(f.read_text()).get("score_picks") or {}
+        if game_id in sp: return sp[game_id]
+    return None
+
+
+def board_for(G, season=2026):
+    """Season scoreboard with the model's frozen picks, including a live-posted week the ledger has not locked yet."""
+    import pick_record as PR
+    L = PR.ledger(season)
+    add = PR.lock_posted(season, dry=True)
+    if add: L = pd.concat([L, *add.values()], ignore_index=True)
+    return scoreboard(grade(load(season), G, L))
+
+
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--games", default=str(ROOT / "raw/games.csv")); ap.add_argument("--season", type=int, default=2026)
     a = ap.parse_args()

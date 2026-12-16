@@ -685,6 +685,7 @@ def schedule(games_csv, date, out):
         R = rec[t]
         return f'<span class="t">{badge(R)}<b class="tn" style="color:{col}">{html.escape(NICK[t])}</b> <span class="rc">({wl(R)})</span></span>'
 
+    SP = {}   # model score pick per game, saved in the JSON so recaps can show it next to Eric's (nfl/eric_picks.py)
     rows, cur, picks, games_html = [], None, [], []
     posted = []   # the lines this preview prints; locked into the pick ledger the first time it posts live (pick_record.lock_posted)
 
@@ -727,7 +728,7 @@ def schedule(games_csv, date, out):
                        "model": "flat quarterback rule" if not SIM.avail_used(R_.get("availability")) else "player availability"})
         w_, l_ = score_pick(gm, games_csv)
         wn, ln_ = fav, (gm["away"] if fav == gm["home"] else gm["home"])
-        picks.append(f"{NICK[wn]} {w_}, {NICK[ln_]} {l_}")
+        picks.append(f"{NICK[wn]} {w_}, {NICK[ln_]} {l_}"); SP[x.game_id] = [wn, int(w_), ln_, int(l_)]
         ca, ch = pair_colors(x.away_team, x.home_team)
         cols = {x.away_team: ca, x.home_team: ch}
         teams = (x.away_team, x.home_team)
@@ -822,7 +823,7 @@ def schedule(games_csv, date, out):
            f"Game of the Week: {NICK[A]} at {NICK[H]}, {gday:%A}.")
     alt2 = (f"The Fine Print Week {wk} playoff scenarios: which teams can clinch a playoff spot or be eliminated with this week's results.")
     res = {"text": text, "alt": alt[:1000], "facts": facts, "headline": headline, "plain": plain,
-           "model": model_note(R_), "posted_picks": posted}
+           "model": model_note(R_), "posted_picks": posted, "score_picks": SP}
     if R_.get("shadow") is not None:   # availability model in shadow: its lines for the same games, never printed
         res["shadow"] = R_["shadow"]
     if parts[1]:

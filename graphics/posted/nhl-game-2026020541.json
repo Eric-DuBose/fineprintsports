@@ -1,20 +1,25 @@
 {
   "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4r3ganrzw2t",
-  "updated_at": "2026-12-16T04:02:37.684855+00:00",
+  "updated_at": "2026-12-16T05:14:07.776616+00:00",
   "copy_editor": {
-    "verdict": "FIX",
+    "verdict": "FAIL",
     "problems": [
-      "\"shot attempts\" is wrong: 48-21 is unblocked shot attempts, not all shot attempts, so \"more than twice as many shot attempts\" overstates what the data says. Use the unblocked count or shots on goal.",
-      "\"Both Columbus goalies ranked near the bottom of NHL starts\" is fine on the numbers (5th and 3rd percentile), but it reads as a pile-on and is vague; the specific numbers (10 of 14 and 9 of 13 saves) are the checkable hook.",
-      "The story never gives the one odd detail a fan would open the graphic for: Carolina had only 27 shots on goal to Columbus's 16, but 48 unblocked attempts to 21.",
-      "rewrite rejected: jargon a casual fan won't get (unblocked): 'Carolina outshot Columbus 27-16 on goal, but the gap was big'",
+      "\"Shot attempts\" is wrong. The 48-21 figure is unblocked shot attempts, and the plain \"shot attempts\" wording doesn't match the graphic.",
+      "\"More than twice as many\" is true (48 vs 21) but the wording should match the stat shown.",
+      "\"Near the bottom of NHL starts\" is vague jargon-adjacent. The facts give the 5th and 3rd percentiles, which can be said plainly.",
+      "The story leaves out the 8-2 hook that opens the graphic: Columbus's goalies gave up goals on 5 of 14 and 4 of 13 shots, which is checkable and clearer.",
+      "rewrite rejected: jargon a casual fan won't get (unblocked): \"Carolina got off 48 unblocked shots to Columbus's 21. Columb\"",
       "rewrite rejected: jargon: unblocked",
-      "Original says Carolina took 'more than twice as many shot attempts', but the 48-21 figure is unblocked attempts only, so the claim is not checkable as written and 'shot attempts' misstates it.",
-      "'Near the bottom of NHL starts' is vague model-percentile phrasing a casual fan can't check; the real hook is the goalies' saves.",
-      "The earlier rewrite used 'unblocked', which the code rejects as jargon."
+      "\"More than twice as many shot attempts\" is loose: the 48-21 figure is unblocked attempts, and the graphic's wording is more specific. Carolina's 27-16 shots on goal is the plain stat, but it is not twice as many.",
+      "\"Near the bottom of NHL starts\" is vague. The 5th and 3rd percentile figures can't be put plainly without model talk, and the earlier rewrite was rejected for the word \"unblocked\".",
+      "The earlier rewrite used \"unblocked\", which the code checks reject as jargon.",
+      "The story does not say the odd detail: Columbus led the pregame odds at 29% only, and its best moment was a 19% win chance early in the first.",
+      "rewrite rejected: over length: 287 > 280",
+      "rewrite rejected: over 280 characters"
     ],
     "before": "Hurricanes 8, Blue Jackets 2\n\nCarolina took more than twice as many shot attempts as Columbus. Both Columbus goalies ranked near the bottom of NHL starts.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #CarolinaCulture #CBJ",
-    "after": "Hurricanes 8, Blue Jackets 2\n\nCarolina outshot Columbus 27-16 on goal and led 8-2. Columbus used two goalies. Talbot saved 10 of 14 and Greaves saved 9 of 13.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #CarolinaCulture #CBJ",
+    "after": "Hurricanes 8, Blue Jackets 2\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #CarolinaCulture #CBJ",
     "model": "claude-sonnet-5-5"
-  }
+  },
+  "x": "https://x.com/i/status/2133068129605476772"
 }

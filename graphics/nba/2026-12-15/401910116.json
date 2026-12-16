@@ -1,0 +1,105 @@
+{
+ "text": "Nuggets 120, Trail Blazers 111\n\nOur model gave Denver a 21% chance while trailing by 9 in the first quarter. Nikola Jokic finished with 30 points and 6 assists.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #MileHighBasketball #RipCity",
+ "alt": "The Fine Print NBA recap: Nuggets 120, Trail Blazers 111. Win-chance chart with the biggest swings, how rare the game was this season, every shot in order by quarter, deserved-to-win from shot quality, and each team's rotation. Denver beat Portland 120-111 after trailing by 9 in the first quarter, when our model gave the Nuggets a 21% chance. Nikola Jokic had 30 points, and Portland was without Damian Lillard and Jrue Holiday.",
+ "gotn": false,
+ "facts": {
+  "game": "401910116",
+  "date": "2026-12-15",
+  "score": {
+   "POR": 111,
+   "DEN": 120
+  },
+  "pregame_home": 0.6,
+  "pregame_margin_home": 3,
+  "pregame_injuries": {
+   "POR": [
+    [
+     "Jrue Holiday",
+     "out",
+     2
+    ],
+    [
+     "Damian Lillard",
+     "out",
+     1
+    ],
+    [
+     "Toumani Camara",
+     "day-to-day",
+     1
+    ]
+   ],
+   "DEN": []
+  },
+  "low": [
+   0.2110857880838506,
+   "Q1 3:21",
+   9
+  ],
+  "four_factors": {
+   "efg": 10.026449615507847,
+   "tovr": 1.3359544694134566,
+   "orbr": -7.715115155370216,
+   "ftr": 3.585750763601542
+  },
+  "fine_print_margin": {
+   "team": "POR",
+   "points": 4.7
+  },
+  "luck3": {
+   "POR": -4.6054229480737,
+   "DEN": 1.4748743718592952
+  },
+  "luckft": {
+   "POR": 2.8209933081002916,
+   "DEN": -0.06297633835450256
+  },
+  "win": "DEN",
+  "lose": "POR",
+  "nick": {
+   "POR": "Trail Blazers",
+   "DEN": "Nuggets"
+  },
+  "gotn": false,
+  "records": {
+   "POR": "15-11",
+   "DEN": "14-10"
+  },
+  "line_scores": {
+   "POR": "26|19|28|38",
+   "DEN": "24|32|34|30"
+  },
+  "biggest_runs": [
+   "10-0 DEN Q2 9:58 to Q2 8:14",
+   "8-0 DEN Q3 3:00 to Q3 1:45",
+   "8-0 POR Q4 10:57 to Q4 10:06"
+  ],
+  "cold_spells": {
+   "POR": [
+    5,
+    "Q3 5:57",
+    "Q3 5:12"
+   ],
+   "DEN": [
+    5,
+    "Q1 10:02",
+    "Q1 8:37"
+   ]
+  },
+  "expected_points": {
+   "POR": 117.6,
+   "DEN": 112.9
+  },
+  "rarity_top_pct": {
+   "p_low": 29.9,
+   "p_late": 62.2,
+   "p_big": 78.2,
+   "p_swing": 69.3
+  },
+  "deck": "Denver beat Portland 120-111 after trailing by 9 in the first quarter, when our model gave the Nuggets a 21% chance. Nikola Jokic had 30 points, and Portland was without Damian Lillard and Jrue Holiday.",
+  "kicker": "DENVER ROSE FROM A 21% CHANCE DOWN 9"
+ },
+ "headline": "Nuggets 120, Trail Blazers 111",
+ "png": "NBA Recap DEN at POR.png",
+ "status": "held: fits on the page"
+}

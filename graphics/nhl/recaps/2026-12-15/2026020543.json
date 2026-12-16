@@ -1,0 +1,124 @@
+{
+ "text": "Kraken 8, Predators 2\n\nNashville had 32 shots to Seattle's 31, and the better chances. Seattle's Grubauer stopped 30 of 32 shots.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #SeaKraken #Smashville",
+ "text_bsky": "Kraken 8, Predators 2\n\nNashville had 32 shots to Seattle's 31, and the better chances. Seattle's Grubauer stopped 30 of 32 shots.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #SeaKraken #Smashville",
+ "alt": "Scoreboard graphic for Seattle at Nashville, Kraken 8, Predators 2. Nashville had expected goals of 2.99 to Seattle's 2.34. Deserve to Win meter: Nashville 61.8%, Seattle 38.2%. Callouts: Nashville 32 shots to Seattle 31; Saros 20 of 27 saves, 4.84 goals below expected; Grubauer 30 of 32, +0.99 goals saved above expected; Seattle's eight goals, two each from Eberle and Beniers.",
+ "game_id": "2026020543",
+ "png": "2026020543.png",
+ "facts": {
+  "game_id": 2026020543,
+  "final": "Kraken 8, Predators 2",
+  "winner": "Seattle",
+  "loser": "Nashville",
+  "home": "Nashville",
+  "away": "Seattle",
+  "game_of_the_night": false,
+  "records_after": {
+   "Seattle": "15-13-4, 34 pts",
+   "Nashville": "17-10-7, 41 pts"
+  },
+  "shots_on_goal": {
+   "Seattle": 31,
+   "Nashville": 32
+  },
+  "unblocked_shots": {
+   "Seattle": 40,
+   "Nashville": 49
+  },
+  "xg_all": {
+   "Seattle": 2.34,
+   "Nashville": 2.99
+  },
+  "xg_5v5": {
+   "Seattle": 2.17,
+   "Nashville": 1.72
+  },
+  "deserve_to_win_pct": {
+   "Seattle": 38.2,
+   "Nashville": 61.8
+  },
+  "pregame_win_chance_pct": {
+   "Seattle": 37,
+   "Nashville": 63
+  },
+  "loser_peak_win_chance": {
+   "pct": 76,
+   "when": "17:36 left in the first"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   76,
+   62,
+   43,
+   24,
+   8,
+   17,
+   3,
+   1,
+   0,
+   0
+  ],
+  "offensive_zone_time_pct": {
+   "Seattle": 40,
+   "Nashville": 60
+  },
+  "faceoffs_won": {
+   "Seattle": 31,
+   "Nashville": 32
+  },
+  "faceoff_impact_win_chance_points_to_away": 4.2,
+  "power_plays_goals": {
+   "Seattle": "1 (0)",
+   "Nashville": "3 (1)"
+  },
+  "goalies": {
+   "NSH": [
+    {
+     "name": "J. Annunen",
+     "saves": 3,
+     "shots": 4,
+     "gsax": -0.81,
+     "pctile_vs_nhl_starts": null
+    },
+    {
+     "name": "J. Saros",
+     "saves": 20,
+     "shots": 27,
+     "gsax": -4.84,
+     "pctile_vs_nhl_starts": 0
+    }
+   ],
+   "SEA": [
+    {
+     "name": "P. Grubauer",
+     "saves": 30,
+     "shots": 32,
+     "gsax": 0.99,
+     "pctile_vs_nhl_starts": 73
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Jordan Eberle",
+    "team": "SEA",
+    "game_score": 3.7,
+    "line": "2 goals, 2 assists, 0.17 individual xG, 2 shots"
+   },
+   {
+    "name": "Matty Beniers",
+    "team": "SEA",
+    "game_score": 3.64,
+    "line": "2 goals, 2 assists, 0.35 individual xG, 2 shots"
+   },
+   {
+    "name": "Bobby McMann",
+    "team": "SEA",
+    "game_score": 1.72,
+    "line": "1 goal, 1 assist, 0.07 individual xG, 1 shot"
+   }
+  ]
+ },
+ "headline": "Kraken 8, Predators 2",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude"
+}

@@ -1,0 +1,72 @@
+{
+  "x": [
+    "https://x.com/i/status/2133343536431169592",
+    "https://x.com/i/status/2133343540629700619",
+    "https://x.com/i/status/2133343544886899149",
+    "https://x.com/i/status/2133343548988858747"
+  ],
+  "x_done": true,
+  "bluesky": [
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4t4l4gzc62v",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4t4l5wrze2n",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4t4l7tqyd2d",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4t4lbf7zp2h"
+  ],
+  "bsky_refs": [
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4t4l4gzc62v",
+      "cid": "bafyreicatht2ipkyoberby7wutz26o72h7thyj43yumxj7vsnh3jgqlxxm"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4t4l5wrze2n",
+      "cid": "bafyreihn3bv33j2sjgmcixz6jsdxu2wqlxhj5zodqdkp4zbwurct3po7ze"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4t4l7tqyd2d",
+      "cid": "bafyreig37lz6o5w3voaivxoxtx74rd4yinr3qns3regwtnqe6flmj4eij4"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4t4lbf7zp2h",
+      "cid": "bafyreictjxrapcuhjxtmxz6tebkc3epwrxwcoj3ybf3mesxaajbih6ebne"
+    }
+  ],
+  "bluesky_done": true,
+  "updated_at": "2026-12-16T23:28:39.322989+00:00",
+  "copy_editor": [
+    {
+      "verdict": "FIX",
+      "problems": [
+        "\"New York won its last one in overtime\" can't be checked. The facts show a 3-2 win at Utah on Dec 15 marked only \"W\", with no overtime listed. Replaced with the checkable score and opponent.",
+        "Everything else matches the facts: 15-0 leading after two periods, winless in 3 (0-2, 0-2... L, L, OTL) with 4 goals (2+0+2), 9:00 ET, Ball Arena. The story names no pick or odds, as the thread rules require."
+      ],
+      "before": "🧵 1/4\nIslanders at Avalanche, 9:00 PM ET at Ball Arena. Colorado is 15-0 when it leads after two periods. It is also winless in 3 and has scored 4 goals in those games. New York won its last one in overtime.\n#Isles #GoAvsGo #NHL",
+      "after": "🧵 1/4\n\nIslanders at Avalanche, 9:00 PM ET at Ball Arena. Colorado is 15-0 when leading after two periods. It is winless in 3 with 4 goals in those games. New York won its last game 3-2 at Utah.\n\n#Isles #GoAvsGo #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "FIX",
+      "problems": [
+        "The story repeats the card's subhead almost word for word (2-9-3, 30th, 15-1-1) instead of adding a hook.",
+        "The Islanders' 13-2-4 when scoring first is accurate, but it only sets up the headline without saying what matters for tonight.",
+        "The facts list Colorado as winless in 3, and the Avalanche's +20 third-period margin is a real, checkable hook that fits the card."
+      ],
+      "before": "🧵 2/4\nThe Islanders are 13-2-4 when they score first and 2-9-3 when they allow the first goal, 30th in the NHL. Colorado is 15-1-1 when it scores first and +20 in third periods.\n#Isles #GoAvsGo #NHL",
+      "after": "🧵 2/4\n\nThe Islanders are 13-2-4 when they score first. Colorado is 15-0-0 when leading after two periods and has outscored opponents by 20 in third periods.\n\n#Isles #GoAvsGo #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "PASS",
+      "problems": [],
+      "before": "🧵 3/4\nAt 5-on-5, Colorado is 6th in shot share and 5th in goal share. The Islanders' goalies have saved 22.9 more goals than average on the shots they've faced, the most in the NHL.\n#Isles #GoAvsGo #NHL",
+      "after": "🧵 3/4\nAt 5-on-5, Colorado is 6th in shot share and 5th in goal share. The Islanders' goalies have saved 22.9 more goals than average on the shots they've faced, the most in the NHL.\n#Isles #GoAvsGo #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "PASS",
+      "problems": [],
+      "before": "🧵 4/4\nNew York's power play is 30th and has scored on 10% of chances in the last 10. Colorado's is 12th at 24.0%. The kills rank 4th for New York and 7th for Colorado.\n#Isles #GoAvsGo #NHL",
+      "after": "🧵 4/4\nNew York's power play is 30th and has scored on 10% of chances in the last 10. Colorado's is 12th at 24.0%. The kills rank 4th for New York and 7th for Colorado.\n#Isles #GoAvsGo #NHL",
+      "model": "claude-sonnet-5-5"
+    }
+  ]
+}

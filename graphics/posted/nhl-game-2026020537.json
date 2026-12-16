@@ -1,0 +1,20 @@
+{
+  "x": "https://x.com/i/status/2133038325032268161",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4qysepqhs2t",
+  "updated_at": "2026-12-16T03:15:43.575300+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Story ends with a filler line, \"Open the graphic to see how big the gap was.\", which is a one-line closer that adds nothing.",
+      "\"Better looks\" is vague; the facts support a concrete hook: Buffalo had 51 unblocked shots to Calgary's 40 and 59% of the offensive zone time, even with 30 shots on goal each.",
+      "rewrite rejected: jargon a casual fan won't get (unblocked): 'Both teams had 30 shots on goal, but Buffalo had 51 unblocke'",
+      "rewrite rejected: jargon: unblocked",
+      "Story says 'Open the graphic to see how big the gap was' which is a filler teaser and gives the fan no actual hook.",
+      "Earlier rewrite used 'unblocked shots', which is jargon a casual fan won't get.",
+      "The hook needs a checkable detail a fan can read: Buffalo held the offensive zone 59% of the time to Calgary's 41%, and Calgary tied it 3-3 late before Buffalo won in OT."
+    ],
+    "before": "Sabres 4, Flames 3 (OT)\n\nBoth teams had 30 shots on goal, but Buffalo got the better looks. Open the graphic to see how big the gap was.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Flames #Sabrehood",
+    "after": "Sabres 4, Flames 3 (OT)\n\nShots on goal were even at 30 each, but Buffalo had the puck in the offensive zone 59% of the time. Calgary tied it late, and the Sabres won in overtime.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Flames #Sabrehood",
+    "model": "claude-sonnet-5-5"
+  }
+}

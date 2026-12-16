@@ -1,0 +1,21 @@
+{
+  "x": "https://x.com/i/status/2133321923459256405",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4sxrhytya2h",
+  "updated_at": "2026-12-16T22:02:39.195643+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Story is a generic restatement of the standings. The graphic offers a specific hook: our model picks the 10-15 Raptors at 55% over the 22-5 Spurs, which is the surprising true thing a fan would open the graphic for.",
+      "\"They head to face\" is clumsy, and the 7:30 ET start time is already in the graphic and is a repeat of the matchup line.",
+      "Spurs 22-5 record and Raptors 10-15 are correct in the graphic, and 55% is a whole-number win chance that is safe to use.",
+      "rewrite rejected: number 55 not in the caption, facts or alt text",
+      "Story is generic and misses the hook: the 22-5 Spurs are on the road at a 10-15 team.",
+      "Wording is clumsy: 'head to face' is awkward and 'best record in the West' only restates the standings.",
+      "The earlier rewrite used 55%, which is not in the caption, facts or alt text, so it can't be used. Use only numbers in the facts (22-5, 10-15, 7:30 ET).",
+      "The Fox injury is in the graphic but not in the facts or alt text, so it can't be checked by code. Leave it out."
+    ],
+    "before": "NBA tonight: 13 games, Wednesday Dec 16\n\nThe Spurs have the best record in the West. They head to face the 10-15 Raptors at 7:30 ET tonight.\n\n#FinePrintSports #NBA #PorVida #WeTheNorth",
+    "after": "NBA tonight: 13 games, Wednesday Dec 16\n\nSan Antonio is 22-5 and leads the West. Toronto is 10-15, and the two tip off at 7:30 ET tonight.\n\n#FinePrintSports #NBA #PorVida #WeTheNorth",
+    "model": "claude-sonnet-5-5"
+  }
+}

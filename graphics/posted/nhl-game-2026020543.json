@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2133056760428515726",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4r4vf6wai2q",
+  "updated_at": "2026-12-16T04:28:59.356440+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Grubauer stopped 30 of 32 is true, but the story never says Seattle won 8-2, and it buries the real hook: Seattle scored eight while Nashville had the better chances and Saros allowed seven on 27 shots.",
+      "\"the better chances\" is vague and the line reads as if Nashville should have won with no payoff for opening the graphic; the second sentence has no connection to the first.",
+      "Story needs a clear hook from the facts: Nashville had more shots, Saros stopped 20 of 27, and Eberle and Beniers each scored twice."
+    ],
+    "before": "Kraken 8, Predators 2\n\nNashville had 32 shots to Seattle's 31, and the better chances. Seattle's Grubauer stopped 30 of 32 shots.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #SeaKraken #Smashville",
+    "after": "Kraken 8, Predators 2\n\nNashville outshot Seattle 32-31 and had the better chances, but Saros stopped 20 of 27. Eberle and Beniers each scored twice for the Kraken.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #SeaKraken #Smashville",
+    "model": "claude-sonnet-5-5"
+  }
+}

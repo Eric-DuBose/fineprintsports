@@ -542,10 +542,22 @@ def standings(games_csv, date, out):
     tags = "#FinePrintSports #NFL " + " ".join(f"#{TAG.get(t, NICK[t])}" for t in named)
     headline = f"NFL standings through Week {wk}"
     text = "\n\n".join([headline, hook(plain, facts, "NFL standings", 200, model=TOP_MODEL), tags])
+    eq_alt = ""
+    try:   # Eric's picks vs the model for the week in review (nfl/eric_picks.py); numbers come only from the grader
+        import eric_picks as EPK
+        eb = EPK.board_for(pd.read_csv(games_csv, low_memory=False), SEASON, wk)
+        if eb["week"]:
+            facts["eric_equation"] = {"week": wk, "week_math": eb["week"]["math"], "week_eric": eb["week"]["eric"],
+                                      "season_math": eb["math"], "season_eric": eb["eric"]}
+            line = f"The Eric Equation vs. The Math, Week {wk}: Math {eb['week']['math']}, Eric {eb['week']['eric']}. Season: Math {eb['math']}, Eric {eb['eric']}."
+            eq_alt = " " + line
+            if len(text) + len(line) + 2 <= 270: text = text.replace("\n\n#FinePrintSports", f"\n\n{line}\n\n#FinePrintSports", 1)
+    except Exception as ex:
+        print(f"Eric Equation line skipped ({ex})")
     alt = (f"The Fine Print NFL standings through Week {wk}: all eight divisions with record, win percentage, division record, "
            f"points for and against, differential, streak, most likely final record and playoff odds, plus a Super Bowl odds table "
            f"for each conference from {N_SIM:,} simulations. Top Super Bowl odds: "
-           + ", ".join(f"{NICK[t]} {v['sb'] * 100:.0f} percent" for t, v in top) + ".")
+           + ", ".join(f"{NICK[t]} {v['sb'] * 100:.0f} percent" for t, v in top) + "." + eq_alt)
     return {"text": text, "alt": alt[:1000], "facts": facts, "headline": headline, "plain": plain, "model": model_note(R_)}
 
 
@@ -815,7 +827,7 @@ def schedule(games_csv, date, out):
     headline = f"NFL Week {wk}: our picks and final scores" + (", plus playoff scenarios" if has_sc else "")
     text = "\n\n".join([headline, hook(plain, facts, "NFL weekly preview", 200, model=TOP_MODEL), tags])
     alt = (f"The Fine Print NFL Week {wk} preview, part 1 of 2 (all {n} games across two images) with kickoff time (ET), records and seeds, the modeled winner and win chance, "
-           f"the market line, our line and our final score pick. "
+           f"the market line, our line and our final score pick" + (", and Eric's own score pick (The Eric Equation). " if EP else ". ")
            + (f"Our record this season through Week {REC['through']}: {REC['all']['su']} picking winners, "
               f"{REC['all']['ats']} against the spread"
               + (f" (Weeks {REC['backtest_weeks'][0]}-{REC['backtest_weeks'][1]} replay the model as it stood at launch)" if REC.get("backtest_weeks") else "")

@@ -64,13 +64,18 @@ def model_score_pick(game_id, season=2026):
     return None
 
 
-def board_for(G, season=2026):
-    """Season scoreboard with the model's frozen picks, including a live-posted week the ledger has not locked yet."""
+def board_for(G, season=2026, week=None):
+    """Season scoreboard with the model's frozen picks, including a live-posted week the ledger has not locked yet.
+    With week=N, also returns that week alone under "week" (None when no graded games that week)."""
     import pick_record as PR
     L = PR.ledger(season)
     add = PR.lock_posted(season, dry=True)
     if add: L = pd.concat([L, *add.values()], ignore_index=True)
-    return scoreboard(grade(load(season), G, L))
+    X = grade(load(season), G, L)
+    b = scoreboard(X)
+    if week is not None:
+        w = scoreboard(X[X.week == week]); b["week"] = w if w["games"] else None
+    return b
 
 
 def main():

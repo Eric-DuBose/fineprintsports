@@ -1,0 +1,76 @@
+{
+  "x": [],
+  "bluesky": [
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4swphsrm72l",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4swpj3r2x2v",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4swpkjyrk2t",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4swplxmkb2z"
+  ],
+  "bsky_refs": [
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4swphsrm72l",
+      "cid": "bafyreiawpusfnwkp6mwdsmhdtc46ri2t75ayxj5gque6oxy53cstpqqora"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4swpj3r2x2v",
+      "cid": "bafyreie7jtua2bw43p6e6vnyvbylrpr3n36bkokjyv6f5un7dpxp2olfp4"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4swpkjyrk2t",
+      "cid": "bafyreihn6jxw7ppqwrdrpq2oywlzq4hzznvyedfi6jwn2rs2lyzq64vrhe"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4swplxmkb2z",
+      "cid": "bafyreiap74v36266wmqliscnsiskuvg6rafppxjxtp5iwlbkpegye26gpq"
+    }
+  ],
+  "bluesky_done": true,
+  "updated_at": "2026-12-16T21:43:42.106321+00:00",
+  "copy_editor": [
+    {
+      "verdict": "FIX",
+      "problems": [
+        "Flyers 'last 10' record of 3-6-1 is not in the facts. Only the last five games are listed (1-2-2 by result), so it can't be checked.",
+        "The Rangers' 14-1-0 when scoring first is in the facts and matches the headline, but the story line repeats the headline's number, which the rules say to avoid.",
+        "The story restates the matchup and start time from the head's thread opener and adds TNT and the city; for a first post that is fine, but the unverifiable Flyers record must go.",
+        "The graphic shows a pick, win chance and projected score, while the preview rules say captions must not name them. The story avoids these, so no change is needed there."
+      ],
+      "before": "🧵 1/4\nRangers at Flyers, 7:30 PM ET in Philadelphia on TNT. The Rangers have won 3 straight and are 14-1-0 when they score first. The Flyers are 3-6-1 in their last 10.\n#NYR #LetsGoFlyers #NHL",
+      "after": "🧵 1/4\n\nRangers at Flyers, 7:30 PM ET on TNT. New York has won 3 straight, the last 3-2 in New Jersey. A point keeps the Rangers in 3rd in the Metro for now, and Philadelphia can pass Pittsburgh into 6th.\n\n#NYR #LetsGoFlyers #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "FIX",
+      "problems": [
+        "Story repeats the graphic's subhead (Flyers 5-9-7 in one-goal games, minus-6 in the first 5 minutes) and the headline numbers, so it adds no hook.",
+        "Two sentences run long and the second stacks three facts, which is hard to read in one pass.",
+        "\"Goal difference\" and \"fewest in the NHL\" are checkable (3 blown leads, rank 1), but the story should say who blew leads in plain bar language and tie it to the headline without repeating it."
+      ],
+      "before": "🧵 2/4\nThe Rangers have lost only 3 games after leading, the fewest in the NHL. The Flyers have lost 9, are 5-9-7 in one-goal games and have a minus-6 goal difference in the first 5 minutes of games.\n#NYR #LetsGoFlyers #NHL",
+      "after": "🧵 2/4\n\nThe Rangers are 14-1-0 when they score first, best in the NHL. The Flyers are 7-4-3 in the same spot, 24th.\n\n#NYR #LetsGoFlyers #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "FIX",
+      "problems": [
+        "The first sentence is 32 words, over the 25-word limit.",
+        "It repeats the card's headline (all 7 areas) and strings together a long run of ranks, so a casual fan can't take it in at a glance.",
+        "\"Goals saved by goalies\" is clumsy, and the clause adds little to the hook."
+      ],
+      "before": "🧵 3/4\nThe Rangers rank ahead of the Flyers on all 7 league lines on this card, from 8th vs 25th in high-quality shot share to 11th vs 22nd in goals saved by goalies. Philadelphia is 28th in 5-on-5 goal share.\n#NYR #LetsGoFlyers #NHL",
+      "after": "🧵 3/4\n\nPhiladelphia is 28th in both 5-on-5 shot share and goal share. The Rangers are 6th on the penalty kill, and the Flyers are 18th.\n\n#NYR #LetsGoFlyers #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "FIX",
+      "problems": [
+        "Story just restates the graphic's numbers in three flat sentences. There is no hook, and the one surprising true thing (the kill falling from 6th overall to 68% in the last 10) is buried.",
+        "Mixes a season rank with a last-10 figure in a way that reads as a list of stats; the third sentence has no point of its own.",
+        "Does not say what the card is about (power play vs kill matchups), so a casual fan needs the graphic to follow it."
+      ],
+      "before": "🧵 4/4\nThe Rangers' penalty kill is 6th at 83% for the season and 68% over the last 10 games. The Flyers' power play is 26th at 19%. The Rangers' power play is at 29% over the last 10, against a Flyers kill ranked 18th.\n#NYR #LetsGoFlyers #NHL",
+      "after": "🧵 4/4\n\nThe Rangers' penalty kill is 6th at 83% for the season but has fallen to 68% over the last 10. The Flyers' power play is 26th at 19%, and the Rangers' power play is at 29% over its last 10.\n\n#NYR #LetsGoFlyers #NHL",
+      "model": "claude-sonnet-5-5"
+    }
+  ]
+}

@@ -338,12 +338,12 @@ tr.out td{background-color:#1A16120D}
 SC_CSS = """
 .top{align-items:center}
 .callout{text-align:right;font:700 62px Lora,serif;line-height:.98;white-space:nowrap;color:var(--ink);letter-spacing:-.01em}
-.hdr,.g{display:grid;grid-template-columns:56px 230px repeat(8,66px) 128px 168px 158px;gap:0;align-items:center}
+.hdr,.g{display:grid;grid-template-columns:56px 230px repeat(6,66px) 128px 168px 158px 158px;gap:0;align-items:center}
 .hdr{padding:12px 0 10px;font:700 12px Inter;letter-spacing:.07em;color:#3B342C;border-bottom:1px solid var(--ink);line-height:1.45}
 .hdr div{text-align:center} .hdr div:nth-child(2){text-align:left;padding-left:10px}
 .chart{position:relative;flex:1;display:flex;flex-direction:column}
 .chart:before,.chart:after{content:'';position:absolute;top:0;bottom:0;width:1.5px;background:#1A161255;z-index:2;pointer-events:none}
-.chart:before{left:286px}.chart:after{left:814px}
+.chart:before{left:286px}.chart:after{left:682px}
 .day{font:800 13px Inter;letter-spacing:.18em;color:var(--gold);margin:14px 0 0;padding-bottom:5px;border-bottom:2px solid var(--ink)}
 .rows{flex:1;display:flex;flex-direction:column}
 .g,.g *{font-family:Inter,sans-serif}
@@ -366,8 +366,8 @@ SC_CSS = """
 .sx>div{height:25px;display:flex;align-items:center;justify-content:flex-end;padding-right:2px;font:600 15px Inter;color:#1A1612;white-space:nowrap;font-variant-numeric:tabular-nums}
 .sx i{font:700 11px Inter;font-style:normal;margin-left:4px;color:#8A8074;width:17px;text-align:left;font-variant-numeric:tabular-nums}
 .g.z{background:#1A16120B}
-.g>.sx:nth-child(5),.g>.sx:nth-child(7),.g>.sx:nth-child(9),.hdr>div:nth-child(5),.hdr>div:nth-child(7),.hdr>div:nth-child(9){box-shadow:inset 1px 0 0 #1A161226}
-.grp{display:grid;grid-template-columns:286px repeat(4,132px) 1fr;padding-top:10px;font:800 12px Inter;letter-spacing:.12em;color:var(--ink)}
+.g>.sx:nth-child(5),.g>.sx:nth-child(7),.hdr>div:nth-child(5),.hdr>div:nth-child(7){box-shadow:inset 1px 0 0 #1A161226}
+.grp{display:grid;grid-template-columns:286px repeat(3,132px) 1fr;padding-top:10px;font:800 12px Inter;letter-spacing:.12em;color:var(--ink)}
 .grp>div{text-align:center;border-bottom:1.5px solid var(--ink);margin:0 8px;padding-bottom:4px}.grp>div:first-child,.grp>div:last-child{border:0}
 .sx i.hi{color:#1E7A4C} .sx i.lo{color:#B4361B}
 .pk{font:600 15px Inter;color:#3B342C;text-align:center;line-height:1.3;white-space:nowrap}
@@ -402,13 +402,13 @@ N_SIM = 10000
 SCENARIOS_LIVE = False
 BIG_CSS = """
 .card{width:1440px;height:1800px}
-.hdr,.g{grid-template-columns:52px 268px repeat(8,68px) 136px 180px 180px}
-.chart:before{left:320px}.chart:after{left:864px}
-.grp{grid-template-columns:320px repeat(4,136px) 1fr}
+.hdr,.g{grid-template-columns:52px 270px repeat(6,76px) 124px 160px 150px 148px}
+.chart:before{left:322px}.chart:after{left:778px}
+.grp{grid-template-columns:322px repeat(3,152px) 1fr}
 .tl>div,.sx>div,.stk>div{height:32px}
 .tl>div{font-size:21px}.tl b.tn,.tl .rc{font-size:21px}.tl img.lg{height:28px;width:28px;max-width:28px}
 .sx>div{font-size:18px}.sx i{font-size:12.5px;width:20px}
-.stk>div{font-size:20px}.pk{font-size:20px}
+.stk>div{font-size:18px}.pk{font-size:18px}
 .time{font-size:20px}
 .g{max-height:170px}
 .hdr{font-size:13px;letter-spacing:.04em}.grp{font-size:14px;letter-spacing:.08em;white-space:nowrap}
@@ -542,10 +542,22 @@ def standings(games_csv, date, out):
     tags = "#FinePrintSports #NFL " + " ".join(f"#{TAG.get(t, NICK[t])}" for t in named)
     headline = f"NFL standings through Week {wk}"
     text = "\n\n".join([headline, hook(plain, facts, "NFL standings", 200, model=TOP_MODEL), tags])
+    eq_alt = ""
+    try:   # Eric's picks vs the model for the week in review (nfl/eric_picks.py); numbers come only from the grader
+        import eric_picks as EPK
+        eb = EPK.board_for(pd.read_csv(games_csv, low_memory=False), SEASON, wk)
+        if eb["week"]:
+            facts["eric_equation"] = {"week": wk, "week_math": eb["week"]["math"], "week_eric": eb["week"]["eric"],
+                                      "season_math": eb["math"], "season_eric": eb["eric"]}
+            line = f"The Eric Equation vs. The Math, Week {wk}: Math {eb['week']['math']}, Eric {eb['week']['eric']}. Season: Math {eb['math']}, Eric {eb['eric']}."
+            eq_alt = " " + line
+            if len(text) + len(line) + 2 <= 270: text = text.replace("\n\n#FinePrintSports", f"\n\n{line}\n\n#FinePrintSports", 1)
+    except Exception as ex:
+        print(f"Eric Equation line skipped ({ex})")
     alt = (f"The Fine Print NFL standings through Week {wk}: all eight divisions with record, win percentage, division record, "
            f"points for and against, differential, streak, most likely final record and playoff odds, plus a Super Bowl odds table "
            f"for each conference from {N_SIM:,} simulations. Top Super Bowl odds: "
-           + ", ".join(f"{NICK[t]} {v['sb'] * 100:.0f} percent" for t, v in top) + ".")
+           + ", ".join(f"{NICK[t]} {v['sb'] * 100:.0f} percent" for t, v in top) + "." + eq_alt)
     return {"text": text, "alt": alt[:1000], "facts": facts, "headline": headline, "plain": plain, "model": model_note(R_)}
 
 
@@ -651,6 +663,17 @@ def leverage(gm):
                abs(v["seed1"][0] - v["seed1"][1]) + abs(v["sb"][0] - v["sb"][1]) for v in gm["swing"].values()) * 100
 
 
+def eric_for_week(wk):
+    """Eric's winner-and-score picks for this week's games, {game_id: (winner, winner_pts, loser, loser_pts)} (nfl/eric_picks.py)."""
+    import eric_picks as EPK
+    P = EPK.load(SEASON); P = P[P.week == wk]
+    out = {}
+    for r in P.itertuples():
+        w, ws, l, ls = (r.home, r.home_score, r.away, r.away_score) if r.home_score > r.away_score else (r.away, r.away_score, r.home, r.home_score)
+        out[r.game_id] = (w, int(ws), l, int(ls))
+    return out
+
+
 def schedule(games_csv, date, out):
     global SIM_NOW, STATS
     g = load(games_csv)
@@ -659,6 +682,7 @@ def schedule(games_csv, date, out):
     if up.empty:
         return None
     wk = int(up.week.min())
+    EP = eric_for_week(wk)
     wkg = g[(g.week == wk)].sort_values(["gameday", "gametime"])
     wkg = wkg[~wkg.done]
     rec = records(g); seed(rec)
@@ -673,6 +697,7 @@ def schedule(games_csv, date, out):
         R = rec[t]
         return f'<span class="t">{badge(R)}<b class="tn" style="color:{col}">{html.escape(NICK[t])}</b> <span class="rc">({wl(R)})</span></span>'
 
+    SP = {}   # model score pick per game, saved in the JSON so recaps can show it next to Eric's (nfl/eric_picks.py)
     rows, cur, picks, games_html = [], None, [], []
     posted = []   # the lines this preview prints; locked into the pick ledger the first time it posts live (pick_record.lock_posted)
 
@@ -715,20 +740,22 @@ def schedule(games_csv, date, out):
                        "model": "flat quarterback rule" if not SIM.avail_used(R_.get("availability")) else "player availability"})
         w_, l_ = score_pick(gm, games_csv)
         wn, ln_ = fav, (gm["away"] if fav == gm["home"] else gm["home"])
-        picks.append(f"{NICK[wn]} {w_}, {NICK[ln_]} {l_}")
+        picks.append(f"{NICK[wn]} {w_}, {NICK[ln_]} {l_}"); SP[x.game_id] = [wn, int(w_), ln_, int(l_)]
         ca, ch = pair_colors(x.away_team, x.home_team)
         cols = {x.away_team: ca, x.home_team: ch}
         teams = (x.away_team, x.home_team)
         tl = "".join(f'<div>{badge(rec[t])}{logo(t)}<b class="tn" style="color:{cols[t]}">{html.escape(NICK[t])}</b><span class="rc">({wl(rec[t])})</span></div>' for t in teams)
         fl = "".join(f"<div>{pill(t, gm)}</div>" for t in teams)
         sx = "".join(f'<div class="sx">{"".join(cell(t, k, nd) for t in teams)}</div>' for k, nd in
-                     (("pass_off", 0), ("pass_def", 0), ("rush_off", 0), ("rush_def", 0), ("pts_for", 1), ("pts_against", 1), ("epa_off", 2), ("epa_def", 2)))
-        games_html.append((day, lambda z, t12=t12, hh=hh, tl=tl, sx=sx, cols=cols, fav=fav, p=p, mk=mk, modeled=modeled, wn=wn, w_=w_, ln_=ln_, l_=l_:
+                     (("pass_off", 0), ("pass_def", 0), ("rush_off", 0), ("rush_def", 0), ("pts_for", 1), ("pts_against", 1)))
+        ep = EP.get(x.game_id)
+        eric_cell = (f'<div class="stk"><div><b>{NICK[ep[0]]} {ep[1]}</b></div><div>{NICK[ep[2]]} {ep[3]}</div></div>' if ep else '<div class="stk"><div>–</div></div>')
+        games_html.append((day, lambda z, eric_cell=eric_cell, t12=t12, hh=hh, tl=tl, sx=sx, cols=cols, fav=fav, p=p, mk=mk, modeled=modeled, wn=wn, w_=w_, ln_=ln_, l_=l_:
             f'<div class="g{" z" if z else ""}"><div class="time">{t12}<small>{"PM" if hh >= 12 else "AM"}</small></div>'
             f'<div class="tl">{tl}</div>{sx}'
             f'<div class="pk" style="color:{cols[fav]};font-weight:700">{NICK[fav]}<br>{pc(max(p, 1 - p))}</div>'
             f'<div class="stk"><div>{mk}</div><div>{modeled}</div></div>'
-            f'<div class="stk"><div><b>{NICK[wn]} {w_}</b></div><div>{NICK[ln_]} {l_}</div></div></div>'))
+            f'<div class="stk"><div><b>{NICK[wn]} {w_}</b></div><div>{NICK[ln_]} {l_}</div></div>{eric_cell}</div>'))
     n = len(wkg)
     close = sum(1 for x in SG.values() if abs(x["margin_med"]) < 3)
     bubble = sum(1 for x in wkg.itertuples() if any(.1 < SIM_NOW[t]["playoffs"] < .9 for t in (x.away_team, x.home_team)))
@@ -770,9 +797,9 @@ def schedule(games_csv, date, out):
         return f"""<div class="card theme-pressbox">{mast(pub)}
       {head}
       {stats}
-      <div class="chart"><div class="grp"><div></div><div>PASS YARDS</div><div>RUSH YARDS</div><div>POINTS</div><div>EPA PER PLAY</div><div></div></div><div class="hdr"><div>ET</div><div>MATCHUP</div><div>FOR</div><div>ALLOWED</div><div>FOR</div><div>ALLOWED</div><div>FOR</div><div>ALLOWED</div><div>FOR</div><div>ALLOWED</div><div>MODELED<br>WINNER</div><div>MARKET LINE<br>FINE PRINT LINE</div><div>OUR FINAL<br>SCORE PICK</div></div>
+      <div class="chart"><div class="grp"><div></div><div>PASS YARDS</div><div>RUSH YARDS</div><div>POINTS</div><div></div></div><div class="hdr"><div>ET</div><div>MATCHUP</div><div>FOR</div><div>ALLOWED</div><div>FOR</div><div>ALLOWED</div><div>FOR</div><div>ALLOWED</div><div>MODELED<br>WINNER</div><div>MARKET LINE<br>FINE PRINT LINE</div><div>FINE PRINT<br>MODEL PICK</div><div>THE ERIC EQUATION<br>PICK</div></div>
       <div class="rows">{''.join(rws)}</div></div>
-      <footer><div>Per-game averages this season with NFL rank (<span style="color:#1E7A4C;font-weight:700">top 8</span>, <span style="color:#B4361B;font-weight:700">bottom 8</span>; allowed stats rank low to high). EPA per play: expected points added per pass, sack or run.<br>
+      <footer><div>Per-game averages this season with NFL rank (<span style="color:#1E7A4C;font-weight:700">top 8</span>, <span style="color:#B4361B;font-weight:700">bottom 8</span>; allowed stats rank low to high).<br>
           Fine Print line: our expected margin. Score pick: the real NFL final closest to our line and total. {record_note(REC)}<br>
           Badge = seed today. All times ET. The Fine Print is not a betting service.{(' ' + FALLBACK_NOTE) if fallback(R_) else ''}</div>
         <div style="text-align:right;white-space:nowrap">Data: nflverse</div></footer>
@@ -800,7 +827,7 @@ def schedule(games_csv, date, out):
     headline = f"NFL Week {wk}: our picks and final scores" + (", plus playoff scenarios" if has_sc else "")
     text = "\n\n".join([headline, hook(plain, facts, "NFL weekly preview", 200, model=TOP_MODEL), tags])
     alt = (f"The Fine Print NFL Week {wk} preview, part 1 of 2 (all {n} games across two images) with kickoff time (ET), records and seeds, the modeled winner and win chance, "
-           f"the market line, our line and our final score pick. "
+           f"the market line, our line and our final score pick" + (", and Eric's own score pick (The Eric Equation). " if EP else ". ")
            + (f"Our record this season through Week {REC['through']}: {REC['all']['su']} picking winners, "
               f"{REC['all']['ats']} against the spread"
               + (f" (Weeks {REC['backtest_weeks'][0]}-{REC['backtest_weeks'][1]} replay the model as it stood at launch)" if REC.get("backtest_weeks") else "")
@@ -808,7 +835,7 @@ def schedule(games_csv, date, out):
            f"Game of the Week: {NICK[A]} at {NICK[H]}, {gday:%A}.")
     alt2 = (f"The Fine Print Week {wk} playoff scenarios: which teams can clinch a playoff spot or be eliminated with this week's results.")
     res = {"text": text, "alt": alt[:1000], "facts": facts, "headline": headline, "plain": plain,
-           "model": model_note(R_), "posted_picks": posted}
+           "model": model_note(R_), "posted_picks": posted, "score_picks": SP}
     if R_.get("shadow") is not None:   # availability model in shadow: its lines for the same games, never printed
         res["shadow"] = R_["shadow"]
     if parts[1]:

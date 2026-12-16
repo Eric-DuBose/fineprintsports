@@ -1,0 +1,122 @@
+{
+ "text": "Penguins 6, Lightning 2\n\nTampa Bay had about 59% of the offensive-zone time. Pittsburgh still had the better chances, and the graphic shows how big the gap was.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #GoBolts #LetsGoPens",
+ "text_bsky": "Penguins 6, Lightning 2\n\nTampa Bay had about 59% of the offensive-zone time. Pittsburgh still had the better chances, and the graphic shows how big the gap was.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #GoBolts #LetsGoPens",
+ "alt": "Recap graphic: Pittsburgh 6, Tampa Bay 2. The Deserve to Win meter gives Pittsburgh 53.2% and Tampa Bay 46.8%. Expected goals are 4.35 for Pittsburgh and 2.20 for Tampa Bay. Tampa Bay had 59% of the offensive-zone time and 38 unblocked shot attempts to Pittsburgh's 33. Tampa Bay's best win chance was 37%, at 10:18 left in the first. Vasilevskiy finished at -1.28 goals saved above expected.",
+ "game_id": "2026020540",
+ "png": "2026020540.png",
+ "facts": {
+  "game_id": 2026020540,
+  "final": "Lightning 2, Penguins 6",
+  "winner": "Pittsburgh",
+  "loser": "Tampa Bay",
+  "home": "Pittsburgh",
+  "away": "Tampa Bay",
+  "game_of_the_night": false,
+  "records_after": {
+   "Tampa Bay": "18-10-4, 40 pts",
+   "Pittsburgh": "13-18-2, 28 pts"
+  },
+  "shots_on_goal": {
+   "Tampa Bay": 23,
+   "Pittsburgh": 23
+  },
+  "unblocked_shots": {
+   "Tampa Bay": 38,
+   "Pittsburgh": 33
+  },
+  "xg_all": {
+   "Tampa Bay": 2.2,
+   "Pittsburgh": 4.35
+  },
+  "xg_5v5": {
+   "Tampa Bay": 1.35,
+   "Pittsburgh": 1.78
+  },
+  "deserve_to_win_pct": {
+   "Tampa Bay": 46.8,
+   "Pittsburgh": 53.2
+  },
+  "pregame_win_chance_pct": {
+   "Tampa Bay": 54,
+   "Pittsburgh": 46
+  },
+  "loser_peak_win_chance": {
+   "pct": 37,
+   "when": "10:18 left in the first"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   63,
+   79,
+   68,
+   84,
+   95,
+   99,
+   96,
+   100
+  ],
+  "offensive_zone_time_pct": {
+   "Tampa Bay": 59,
+   "Pittsburgh": 41
+  },
+  "faceoffs_won": {
+   "Tampa Bay": 32,
+   "Pittsburgh": 28
+  },
+  "faceoff_impact_win_chance_points_to_away": -1.4,
+  "power_plays_goals": {
+   "Tampa Bay": "1 (0)",
+   "Pittsburgh": "5 (1)"
+  },
+  "goalies": {
+   "PIT": [
+    {
+     "name": "A. Silovs",
+     "saves": 21,
+     "shots": 23,
+     "gsax": 0.2,
+     "pctile_vs_nhl_starts": 53
+    }
+   ],
+   "TBL": [
+    {
+     "name": "D. Hildeby",
+     "saves": 13,
+     "shots": 15,
+     "gsax": -0.39,
+     "pctile_vs_nhl_starts": 36
+    },
+    {
+     "name": "A. Vasilevskiy",
+     "saves": 4,
+     "shots": 6,
+     "gsax": -1.28,
+     "pctile_vs_nhl_starts": null
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Erik Karlsson",
+    "team": "PIT",
+    "game_score": 2.05,
+    "line": "1 goal, 1 assist, 0.70 individual xG, 2 shots"
+   },
+   {
+    "name": "Evgeni Malkin",
+    "team": "PIT",
+    "game_score": 2.05,
+    "line": "2 assists, 0.58 individual xG, 4 shots"
+   },
+   {
+    "name": "Sidney Crosby",
+    "team": "PIT",
+    "game_score": 1.73,
+    "line": "2 assists, 0.21 individual xG, 2 shots"
+   }
+  ]
+ },
+ "headline": "Penguins 6, Lightning 2",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude"
+}

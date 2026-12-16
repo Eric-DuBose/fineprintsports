@@ -1,0 +1,114 @@
+{
+ "text": "Sabres 4, Flames 3 (OT)\n\nBoth teams had 30 shots on goal, but Buffalo got the better looks. Open the graphic to see how big the gap was.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Flames #Sabrehood",
+ "text_bsky": "Sabres 4, Flames 3 (OT)\n\nBoth teams had 30 shots on goal, but Buffalo got the better looks. Open the graphic to see how big the gap was.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Flames #Sabrehood",
+ "alt": "Recap graphic for Buffalo 4, Calgary 3 in overtime. Both teams had 30 shots on goal. Expected goals (xG) had Buffalo at 6.12 and Calgary at 3.36. Deserve to Win share: Buffalo 66.6%, Calgary 33.4%. Buffalo's win chance was 56% after Calgary tied it at 3-3 in the third period. Calgary's peak win chance was 47% at the start of overtime.",
+ "game_id": "2026020537",
+ "png": "2026020537.png",
+ "facts": {
+  "game_id": 2026020537,
+  "final": "Flames 3, Sabres 4 (OT)",
+  "winner": "Buffalo",
+  "loser": "Calgary",
+  "home": "Buffalo",
+  "away": "Calgary",
+  "game_of_the_night": false,
+  "records_after": {
+   "Calgary": "14-18-2, 30 pts",
+   "Buffalo": "15-13-5, 35 pts"
+  },
+  "shots_on_goal": {
+   "Calgary": 30,
+   "Buffalo": 30
+  },
+  "unblocked_shots": {
+   "Calgary": 40,
+   "Buffalo": 51
+  },
+  "xg_all": {
+   "Calgary": 3.36,
+   "Buffalo": 6.12
+  },
+  "xg_5v5": {
+   "Calgary": 2.36,
+   "Buffalo": 3.52
+  },
+  "deserve_to_win_pct": {
+   "Calgary": 33.4,
+   "Buffalo": 66.6
+  },
+  "pregame_win_chance_pct": {
+   "Calgary": 39,
+   "Buffalo": 61
+  },
+  "loser_peak_win_chance": {
+   "pct": 47,
+   "when": "0:00 into overtime"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   75,
+   91,
+   84,
+   98,
+   92,
+   56,
+   100
+  ],
+  "offensive_zone_time_pct": {
+   "Calgary": 41,
+   "Buffalo": 59
+  },
+  "faceoffs_won": {
+   "Calgary": 33,
+   "Buffalo": 23
+  },
+  "faceoff_impact_win_chance_points_to_away": -1.5,
+  "power_plays_goals": {
+   "Calgary": "3 (0)",
+   "Buffalo": "3 (0)"
+  },
+  "goalies": {
+   "BUF": [
+    {
+     "name": "U. Luukkonen",
+     "saves": 27,
+     "shots": 30,
+     "gsax": 0.36,
+     "pctile_vs_nhl_starts": 57
+    }
+   ],
+   "CGY": [
+    {
+     "name": "D. Wolf",
+     "saves": 26,
+     "shots": 30,
+     "gsax": 0.45,
+     "pctile_vs_nhl_starts": 59
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Jason Zucker",
+    "team": "BUF",
+    "game_score": 2.17,
+    "line": "2 goals, 0.61 individual xG, 5 shots"
+   },
+   {
+    "name": "Josh Norris",
+    "team": "BUF",
+    "game_score": 1.95,
+    "line": "1 goal, 1 assist, 0.39 individual xG, 2 shots"
+   },
+   {
+    "name": "Yegor Sharangovich",
+    "team": "CGY",
+    "game_score": 1.82,
+    "line": "1 goal, 1 assist, 0.12 individual xG, 1 shot"
+   }
+  ]
+ },
+ "headline": "Sabres 4, Flames 3 (OT)",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude"
+}

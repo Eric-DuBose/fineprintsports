@@ -1,6 +1,6 @@
 {
  "date": "2026-12-16",
- "fetched_utc": "2026-12-16T16:33:11Z",
+ "fetched_utc": "2026-12-16T22:34:21Z",
  "source": "ESPN injury report; NHL rosters",
  "injuries": [
   {
@@ -52,6 +52,12 @@
    "fantasy": "IR"
   },
   {
+   "team": "BUF",
+   "name": "Matt Grzelcyk",
+   "status": "Injured Reserve",
+   "fantasy": "IR"
+  },
+  {
    "team": "CGY",
    "name": "Jonathan Huberdeau",
    "status": "Day-To-Day",
@@ -86,6 +92,12 @@
    "name": "Connor Bedard",
    "status": "Injured Reserve",
    "fantasy": "IR"
+  },
+  {
+   "team": "COL",
+   "name": "Logan O'Connor",
+   "status": "Out",
+   "fantasy": "OUT"
   },
   {
    "team": "COL",
@@ -190,6 +202,12 @@
    "fantasy": "Day-To-Day"
   },
   {
+   "team": "FLA",
+   "name": "Jonah Gadjovich",
+   "status": "Injured Reserve",
+   "fantasy": "IR-LT"
+  },
+  {
    "team": "MIN",
    "name": "Yakov Trenin",
    "status": "Injured Reserve",
@@ -256,6 +274,12 @@
    "fantasy": "IR"
   },
   {
+   "team": "NYI",
+   "name": "Alexander Romanov",
+   "status": "Injured Reserve",
+   "fantasy": "IR"
+  },
+  {
    "team": "NYR",
    "name": "Eeli Tolvanen",
    "status": "Injured Reserve",
@@ -275,9 +299,27 @@
   },
   {
    "team": "NYR",
+   "name": "Oliver Bjorkstrand",
+   "status": "Injured Reserve",
+   "fantasy": "IR"
+  },
+  {
+   "team": "NYR",
    "name": "Alberts Smits",
    "status": "Injured Reserve",
    "fantasy": "IR"
+  },
+  {
+   "team": "NYR",
+   "name": "Joe Veleno",
+   "status": "Injured Reserve",
+   "fantasy": "IR-LT"
+  },
+  {
+   "team": "NYR",
+   "name": "Igor Shesterkin",
+   "status": "Injured Reserve",
+   "fantasy": "IR-LT"
   },
   {
    "team": "NYR",
@@ -316,6 +358,24 @@
    "fantasy": "IR"
   },
   {
+   "team": "PHI",
+   "name": "Nikita Grebenkin",
+   "status": "Injured Reserve",
+   "fantasy": "IR"
+  },
+  {
+   "team": "PIT",
+   "name": "Owen Pickering",
+   "status": "Out",
+   "fantasy": "OUT"
+  },
+  {
+   "team": "PIT",
+   "name": "Egor Chinakhov",
+   "status": "Injured Reserve",
+   "fantasy": "IR"
+  },
+  {
    "team": "PIT",
    "name": "Trevor van Riemsdyk",
    "status": "Injured Reserve",
@@ -329,7 +389,7 @@
   },
   {
    "team": "PIT",
-   "name": "Egor Chinakhov",
+   "name": "Ryan Graves",
    "status": "Injured Reserve",
    "fantasy": "IR"
   },
@@ -358,6 +418,12 @@
    "fantasy": "IR"
   },
   {
+   "team": "SEA",
+   "name": "Jared McCann",
+   "status": "Injured Reserve",
+   "fantasy": "IR"
+  },
+  {
    "team": "STL",
    "name": "Robert Thomas",
    "status": "Day-To-Day",
@@ -374,6 +440,12 @@
    "name": "Dillon Dube",
    "status": "Injured Reserve",
    "fantasy": "IR"
+  },
+  {
+   "team": "STL",
+   "name": "Torey Krug",
+   "status": "Injured Reserve",
+   "fantasy": "IR-LT"
   },
   {
    "team": "TBL",
@@ -419,9 +491,21 @@
   },
   {
    "team": "TOR",
+   "name": "Miles Wood",
+   "status": "Injured Reserve",
+   "fantasy": "IR-LT"
+  },
+  {
+   "team": "TOR",
    "name": "Marshall Rifai",
    "status": "Injured Reserve",
    "fantasy": "IR"
+  },
+  {
+   "team": "TOR",
+   "name": "Max Domi",
+   "status": "Injured Reserve",
+   "fantasy": "IR-LT"
   },
   {
    "team": "TOR",
@@ -490,6 +574,12 @@
    "fantasy": "IR-NR"
   },
   {
+   "team": "VAN",
+   "name": "Thatcher Demko",
+   "status": "Injured Reserve",
+   "fantasy": "IR"
+  },
+  {
    "team": "VGK",
    "name": "Victor Olofsson",
    "status": "Day-To-Day",
@@ -518,6 +608,12 @@
    "name": "Dylan DeMelo",
    "status": "Injured Reserve",
    "fantasy": "IR"
+  },
+  {
+   "team": "WPG",
+   "name": "Nick Bjugstad",
+   "status": "Injured Reserve",
+   "fantasy": "IR-LT"
   }
  ],
  "rosters": {
@@ -733,6 +829,7 @@
    8482768,
    8484258,
    8484996,
+   8486151,
    8486171
   ],
   "DAL": [
@@ -942,11 +1039,9 @@
    8481559,
    8481721,
    8482146,
-   8482194,
    8482684,
    8483695,
    8484177,
-   8484834,
    8484987
   ],
   "NSH": [
@@ -1179,7 +1274,6 @@
    8478443,
    8479346,
    8480023,
-   8480157,
    8480281,
    8480459,
    8480981,
@@ -1213,10 +1307,8 @@
    8479705,
    8480426,
    8480995,
-   8481592,
    8481624,
    8481719,
-   8481720,
    8482201,
    8482518,
    8482655,

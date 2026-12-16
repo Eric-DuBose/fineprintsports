@@ -1,0 +1,12 @@
+{
+  "x": "https://x.com/i/status/2133030775876468960",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4qx4qj4qe2d",
+  "updated_at": "2026-12-16T02:45:43.716380+00:00",
+  "copy_editor": {
+    "verdict": "PASS",
+    "problems": [],
+    "before": "Rangers 3, Devils 2\n\nOur model gave New Jersey a 94% win chance with 15:36 left. New York then scored all three of its goals in the third period.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #NYR #NJDevils",
+    "after": "Rangers 3, Devils 2\n\nOur model gave New Jersey a 94% win chance with 15:36 left. New York then scored all three of its goals in the third period.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #NYR #NJDevils",
+    "model": "claude-sonnet-5-5"
+  }
+}

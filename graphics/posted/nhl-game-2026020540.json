@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2133044678245093786",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4r27jz7tw2q",
+  "updated_at": "2026-12-16T03:40:58.794764+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Story says \"the graphic shows how big the gap was\", which is filler that hints at significance and gives no specific hook.",
+      "\"Better chances\" is fine, but the gap is never stated. The actual numbers are available: 4.35 to 2.20 expected goals is model jargon, so it should be replaced with something a fan can read.",
+      "Pittsburgh scored six on 23 shots on goal, same as Tampa Bay's 23. That is a checkable, plain hook. Tampa Bay's best win chance was 37% early in the first, also checkable."
+    ],
+    "before": "Penguins 6, Lightning 2\n\nTampa Bay had about 59% of the offensive-zone time. Pittsburgh still had the better chances, and the graphic shows how big the gap was.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #GoBolts #LetsGoPens",
+    "after": "Penguins 6, Lightning 2\n\nTampa Bay had 59% of the offensive-zone time and 38 shot attempts to 33. Pittsburgh scored six on 23 shots. Tampa Bay's best win chance was 37%, early in the first.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #GoBolts #LetsGoPens",
+    "model": "claude-sonnet-5-5"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "x": "https://x.com/i/status/2133400151775494593",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4tj5cts4l2d",
+  "updated_at": "2026-12-17T03:13:29.750171+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "The first sentence gives 31% without saying it was the Spurs' low point or that they were down 5, so the comeback hook is lost.",
+      "The second sentence repeats the graphic's deck and has no link to the first, so the story reads as two unrelated facts.",
+      "rewrite rejected: over length: 300 > 280",
+      "rewrite rejected: over 280 characters",
+      "Story says San Antonio had a 31% chance 'with 10:19 left in the second quarter', but the graphic says Q2 10:19, which is the time on the clock. Wording is OK, but a 31% low point alone is a weak hook without saying they came back and won.",
+      "Earlier rewrite was over 280 characters. Story is also limited to 200 characters.",
+      "Headline already says the 11-0 third-quarter run settled it, and the score line carries the result, so the story should not repeat the run and score; it should use the comeback hook."
+    ],
+    "before": "Game of the Night\n\nSpurs 106, Raptors 93\n\nSan Antonio had a 31% chance with 10:19 left in the second quarter. Victor Wembanyama finished with 26 points and 16 rebounds.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #PorVida #WeTheNorth",
+    "after": "Game of the Night\n\nSpurs 106, Raptors 93\n\nThe Spurs were down 5 early in the second quarter, with a 31% win chance. Victor Wembanyama finished with 26 points and 16 rebounds.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #PorVida #WeTheNorth",
+    "model": "claude-sonnet-5-5"
+  }
+}

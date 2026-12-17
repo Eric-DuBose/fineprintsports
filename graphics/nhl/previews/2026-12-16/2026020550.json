@@ -1,0 +1,122 @@
+{
+ "game_id": 2026020550,
+ "date": "2026-12-16",
+ "game": "SJS@VGK",
+ "start_utc": "2026-12-17 03:00:00+00:00",
+ "posts": [
+  {
+   "png": "out/preview/2026-12-16_SJS_at_VGK/inventory/01_pick.png",
+   "text": "🧵 1/4\nSan Jose at Vegas, 10:00 PM ET on TNT from T-Mobile Arena. The Sharks' 4-1 win on Nov 27 ended an 11-game losing streak against Vegas. Vegas is winless in 2, and San Jose has won its last 2.\n#TheFutureIsTeal #VegasBorn #NHL",
+   "text_bsky": "🧵 1/4\nSan Jose at Vegas, 10:00 PM ET on TNT from T-Mobile Arena. The Sharks' 4-1 win on Nov 27 ended an 11-game losing streak against Vegas. Vegas is winless in 2, and San Jose has won its last 2.\n#TheFutureIsTeal #VegasBorn #NHL",
+   "alt": "Grid of the most likely final scores for San Jose at Vegas. Our pick is Vegas, and the most likely final is Vegas 5, San Jose 2."
+  },
+  {
+   "png": "out/preview/2026-12-16_SJS_at_VGK/inventory/08_little.png",
+   "text": "🧵 2/4\nSan Jose has scored first in 11 of 37 games, 31st in the NHL, and has been outscored by 24 in first periods. Vegas is 12-1-2 when it scores first. The Sharks are 11-2-3 in one-goal games, 4th.\n#TheFutureIsTeal #VegasBorn #NHL",
+   "text_bsky": "🧵 2/4\nSan Jose has scored first in 11 of 37 games, 31st in the NHL, and has been outscored by 24 in first periods. Vegas is 12-1-2 when it scores first. The Sharks are 11-2-3 in one-goal games, 4th.\n#TheFutureIsTeal #VegasBorn #NHL",
+   "alt": "Eight season stats with league ranks. San Jose has scored first in 11 of 37 games, 31st, and has trailed 48% of game time, 31st. Vegas is 12-1-2 when scoring first, 7th, and has drawn 22 more power plays than it has given, 1st."
+  },
+  {
+   "png": "out/preview/2026-12-16_SJS_at_VGK/inventory/05_ladder.png",
+   "text": "🧵 3/4\nVegas is ahead of San Jose in all seven league rankings we track. The gap is widest on the penalty kill, 8th to 30th. Vegas is 5th in high-quality shot share and San Jose is 22nd.\n#TheFutureIsTeal #VegasBorn #NHL",
+   "text_bsky": "🧵 3/4\nVegas is ahead of San Jose in all seven league rankings we track. The gap is widest on the penalty kill, 8th to 30th. Vegas is 5th in high-quality shot share and San Jose is 22nd.\n#TheFutureIsTeal #VegasBorn #NHL",
+   "alt": "League ranks out of 32 for both teams. Vegas is 9th in 5-on-5 shot share, 5th in high-quality shot share, 3rd on the power play and 8th on the penalty kill. San Jose is 24th, 22nd, 15th and 30th."
+  },
+  {
+   "png": "out/preview/2026-12-16_SJS_at_VGK/inventory/06_special.png",
+   "text": "🧵 4/4\nVegas's power play is 3rd and San Jose's penalty kill is 30th. Over the last 10, Vegas has scored on 35% and San Jose has killed 61%. The Sharks' power play is 15th, facing Vegas's 8th-ranked kill.\n#TheFutureIsTeal #VegasBorn #NHL",
+   "text_bsky": "🧵 4/4\nVegas's power play is 3rd and San Jose's penalty kill is 30th. Over the last 10, Vegas has scored on 35% and San Jose has killed 61%. The Sharks' power play is 15th, facing Vegas's 8th-ranked kill.\n#TheFutureIsTeal #VegasBorn #NHL",
+   "alt": "Each power play against the penalty kill it meets. Vegas's power play is 3rd against San Jose's kill, 30th. San Jose's power play is 15th against Vegas's kill, 8th. Over the last 10, Vegas scored on 35% and San Jose killed 61%."
+  }
+ ],
+ "built_utc": "2026-12-17T01:59:23.142719+00:00",
+ "status": "auto",
+ "needs_review": [],
+ "facts": {
+  "pick": "VGK 74%",
+  "final": "5-2",
+  "model": "v3"
+ },
+ "copy": {
+  "day": "Wed Dec 16",
+  "through_day": 15,
+  "when": "Tonight · 10:00 PM ET · Vegas · TNT",
+  "headline": "San Jose has killed 61% of penalties in its last 10",
+  "storyline": "Vegas has the NHL's 3rd-best power play and has drawn 22 more power plays than it has given. San Jose's penalty kill ranks 30th.",
+  "stakes": "A point moves San Jose past Anaheim into 3rd in the Pacific if the Ducks lose. Vegas stays 2nd either way.",
+  "context": "<p>San Jose has won its last 2 at home, both 5-2, over Vancouver and Los Angeles.</p><p>Vegas is winless in 2: an overtime loss at Toronto and a 5-2 loss at Ottawa.</p><p>A point for San Jose moves it past Anaheim into 3rd in the Pacific if the Ducks lose. Vegas stays 2nd either way.</p>",
+  "headline_card": "San Jose beat Vegas 4-1 after 11 straight losses",
+  "v2_pick_line": "Vegas won all 4 meetings last season and outscored the Sharks 22-10. Vegas is winless in 2 now, while San Jose has won its last 2, both 5-2.",
+  "storyline_card": "Vegas won all 4 meetings last season and outscored the Sharks 22-10. Vegas is winless in 2 now, while San Jose has won its last 2, both 5-2.",
+  "xg_title": "San Jose now scores more than its chances",
+  "xg_line": "San Jose's chances are worth 2.99 goals a game and it has scored 2.78, but 3.50 over the last 10. Vegas has scored 3.44 on chances worth 3.49.",
+  "little_keys": [
+   "trail_pct",
+   "first_goal_pct",
+   "win_scoring_first",
+   "p1_diff",
+   "p3_diff",
+   "pen_diff",
+   "one_goal",
+   "road"
+  ],
+  "x_thread": [
+   [
+    "pick"
+   ],
+   [
+    "little"
+   ],
+   [
+    "ladder"
+   ],
+   [
+    "special"
+   ]
+  ],
+  "posts": [
+   {
+    "text": "San Jose at Vegas, 10:00 PM ET on TNT from T-Mobile Arena. The Sharks' 4-1 win on Nov 27 ended an 11-game losing streak against Vegas. Vegas is winless in 2, and San Jose has won its last 2.",
+    "text_bsky": "San Jose at Vegas, 10:00 PM ET on TNT from T-Mobile Arena. The Sharks' 4-1 win on Nov 27 ended an 11-game losing streak against Vegas. Vegas is winless in 2, and San Jose has won its last 2.",
+    "alt": "Grid of the most likely final scores for San Jose at Vegas. Our pick is Vegas, and the most likely final is Vegas 5, San Jose 2."
+   },
+   {
+    "text": "San Jose has scored first in 11 of 37 games, 31st in the NHL, and has been outscored by 24 in first periods. Vegas is 12-1-2 when it scores first. The Sharks are 11-2-3 in one-goal games, 4th.",
+    "text_bsky": "San Jose has scored first in 11 of 37 games, 31st in the NHL, and has been outscored by 24 in first periods. Vegas is 12-1-2 when it scores first. The Sharks are 11-2-3 in one-goal games, 4th.",
+    "alt": "Eight season stats with league ranks. San Jose has scored first in 11 of 37 games, 31st, and has trailed 48% of game time, 31st. Vegas is 12-1-2 when scoring first, 7th, and has drawn 22 more power plays than it has given, 1st."
+   },
+   {
+    "text": "Vegas is ahead of San Jose in all seven league rankings we track. The gap is widest on the penalty kill, 8th to 30th. Vegas is 5th in high-quality shot share and San Jose is 22nd.",
+    "text_bsky": "Vegas is ahead of San Jose in all seven league rankings we track. The gap is widest on the penalty kill, 8th to 30th. Vegas is 5th in high-quality shot share and San Jose is 22nd.",
+    "alt": "League ranks out of 32 for both teams. Vegas is 9th in 5-on-5 shot share, 5th in high-quality shot share, 3rd on the power play and 8th on the penalty kill. San Jose is 24th, 22nd, 15th and 30th."
+   },
+   {
+    "text": "Vegas's power play is 3rd and San Jose's penalty kill is 30th. Over the last 10, Vegas has scored on 35% and San Jose has killed 61%. The Sharks' power play is 15th, facing Vegas's 8th-ranked kill.",
+    "text_bsky": "Vegas's power play is 3rd and San Jose's penalty kill is 30th. Over the last 10, Vegas has scored on 35% and San Jose has killed 61%. The Sharks' power play is 15th, facing Vegas's 8th-ranked kill.",
+    "alt": "Each power play against the penalty kill it meets. Vegas's power play is 3rd against San Jose's kill, 30th. San Jose's power play is 15th against Vegas's kill, 8th. Over the last 10, Vegas scored on 35% and San Jose killed 61%."
+   }
+  ],
+  "hashtags": "#TheFutureIsTeal #VegasBorn",
+  "written_by": "claude-sonnet-5-5",
+  "v2_ladder_title": "Vegas ranks ahead of San Jose in all seven",
+  "v2_ladder_line": "Vegas is 5th in 5-on-5 high-quality shot share and 3rd on the power play. San Jose is 29th in 5-on-5 goal share and 30th on the penalty kill.",
+  "v2_little_title": "San Jose has scored first in 11 of 37 games",
+  "v2_little_line": "Vegas is 12-1-2 when it scores first. San Jose is 31st in first-period goal difference at -24.",
+  "v2_finish_title": "San Jose is 7.7 goals behind its chances",
+  "v2_finish_line": "Goals scored minus the goals their chances usually produce, month by month. San Jose is up 1.8 in December. Vegas is 1.6 behind for the season.",
+  "v2_funnel_title": "Vegas gets more shots and better ones",
+  "v2_funnel_line": "At 5-on-5, Vegas takes 33.6 shot attempts a game to San Jose's 31.5. Vegas gets 3.7 high-quality shots a game and scores 2.0 goals. San Jose gets 3.2 and scores 1.65.",
+  "v2_special_title": "Vegas's power play is 3rd. San Jose's kill is 30th.",
+  "v2_special_line": "Over the last 10, Vegas has scored on 35% of its power plays and San Jose has killed 61% of penalties. San Jose's power play is 15th, Vegas's kill 8th.",
+  "v2_goalies_title": "Hill has saved 5.7 more than average lately",
+  "v2_goalies_line": "Hill saved 5.7 more goals than an average goalie would on the same shots over 10 starts. Askarov let in 6.7 more. Neither is confirmed.",
+  "card2_title": "",
+  "card2_line": "",
+  "card3_title": "",
+  "card3_line": "",
+  "card4_title": "",
+  "card4_line": "",
+  "card5_title": "",
+  "card5_line": ""
+ }
+}

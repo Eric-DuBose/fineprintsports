@@ -1,0 +1,21 @@
+{
+  "x": "https://x.com/i/status/2133404386827158000",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4tk3flc432d",
+  "updated_at": "2026-12-17T03:30:19.401794+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "The story says the chances were lopsided, but the 58% offensive zone time and 44-39 unblocked attempts favored New York. The 'still lost' hook only works if the lopsidedness is in Philadelphia's favor, and the closing line gives no reason to open the graphic.",
+      "The graphic shows Philadelphia ahead 30-26 on shots on goal and with far better chances (77% win chance on a replay of the shots), so the second sentence contradicts the first.",
+      "The second sentence is a staged teaser that says nothing specific.",
+      "rewrite rejected: jargon a casual fan won't get (unblocked): 'New York had 58% of the offensive zone time and 44 unblocked'",
+      "rewrite rejected: jargon: unblocked",
+      "The story says New York had 58% of the offensive zone time and still lost, then says to open the graphic to see how lopsided the chances were. That contradicts itself. The graphic shows Philadelphia ahead on chances (4.76 to 2.13 expected goals, 77% deserve to win), so 'lopsided' points the wrong way for the Rangers' zone time hook.",
+      "The second sentence is a generic invitation to open the graphic and doesn't give the fan the hook.",
+      "The previous rewrite used 'unblocked', which is jargon a casual fan won't get."
+    ],
+    "before": "Game of the Night: Flyers 4, Rangers 2\n\nNew York had 58% of the offensive zone time and still lost. Open the graphic to see how lopsided the chances were.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #NYR #LetsGoFlyers",
+    "after": "Game of the Night: Flyers 4, Rangers 2\n\nNew York had 58% of the offensive zone time and 26 shots to Philadelphia's 30, but trailed 3-0 after two periods. Garand made 26 saves to keep it close.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #NYR #LetsGoFlyers",
+    "model": "claude-sonnet-5-5"
+  }
+}

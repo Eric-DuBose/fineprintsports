@@ -1,0 +1,25 @@
+{
+ "fine_print": "Philadelphia had 4.76 expected goals (xG) to New York's 2.13, and Rangers goalie D. Garand saved 0.82 goals more than expected.",
+ "vt": "Replaying every shot at league-average goaltending, Philadelphia wins 77.2% of the time. The Flyers scored four goals on 4.76 expected, and Garand kept New York in it with 0.82 goals saved above expectation.",
+ "post": "New York had 58% of the offensive zone time and still lost. Open the graphic to see how lopsided the chances were.",
+ "alt": "Recap graphic for Philadelphia's 4-2 win over New York. Four callouts: Garand's 0.82 goals saved above expected, 44-39 unblocked shot attempts for New York, New York's 58% offensive zone time, and Philadelphia's 3-0 lead after two periods. The Deserve to Win meter gives Philadelphia 77.2% and New York 22.8%.",
+ "calls": [
+  [
+   "0.82",
+   "Goals saved above expected for Rangers goalie D. Garand"
+  ],
+  [
+   "44-39",
+   "Unblocked shot attempts, New York ahead of Philadelphia"
+  ],
+  [
+   "58%",
+   "New York's offensive zone time, to Philadelphia's 42%"
+  ],
+  [
+   "3-0",
+   "Philadelphia's lead after two periods, before New York's rally"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

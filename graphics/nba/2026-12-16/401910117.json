@@ -1,0 +1,127 @@
+{
+ "text": "Celtics 119, Wizards 114\n\nBoston had a 14% chance with 34 seconds left. Jayson Tatum hit a 27-footer with 22 seconds left, and Boston scored the last seven points.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #DifferentHere #ForTheDistrict",
+ "alt": "The Fine Print NBA recap: Celtics 119, Wizards 114. Win-chance chart with the biggest swings, how rare the game was this season, every shot in order by quarter, deserved-to-win from shot quality, and each team's rotation. Washington led 114-112 with 52 seconds left, and Boston's win chance was 14% at 0:34. Jayson Tatum's 27-footer at 0:22 put Boston up 115-114, and Boston scored the last seven points.",
+ "gotn": false,
+ "facts": {
+  "game": "401910117",
+  "date": "2026-12-16",
+  "score": {
+   "BOS": 119,
+   "WSH": 114
+  },
+  "pregame_home": 0.85,
+  "pregame_margin_home": 12,
+  "pregame_injuries": {
+   "BOS": [
+    [
+     "Jayson Tatum",
+     "missed last 1",
+     1
+    ],
+    [
+     "Payton Pritchard",
+     "day-to-day",
+     1
+    ]
+   ],
+   "WSH": []
+  },
+  "low": [
+   0.14245753308807052,
+   "Q4 0:34",
+   -2
+  ],
+  "swings": [
+   [
+    "Q4 3:36",
+    "Anthony Davis makes 25-foot three point jumper (AJ Dybantsa assists)",
+    -0.152
+   ],
+   [
+    "Q4 0:34",
+    "Jayson Tatum misses 27-foot three point jumper",
+    -0.188
+   ],
+   [
+    "Q4 0:22",
+    "Jayson Tatum makes 27-foot three point jumper (Mike Conley assists)",
+    0.391
+   ],
+   [
+    "Q4 0:14",
+    "Anthony Davis misses 20-foot jumper",
+    0.219
+   ],
+   [
+    "Q4 0:05",
+    "Sam Hauser makes running layup (Baylor Scheierman assists)",
+    0.151
+   ]
+  ],
+  "four_factors": {
+   "efg": 9.344117416932683,
+   "tovr": -6.62252027499989,
+   "orbr": 0.35863931481811506,
+   "ftr": 6.423704307199211
+  },
+  "fine_print_margin": {
+   "team": "WSH",
+   "points": 12.9
+  },
+  "luck3": {
+   "BOS": -3.3459213451917726,
+   "WSH": -5.585081989994441
+  },
+  "luckft": {
+   "BOS": 3.841275479024194,
+   "WSH": -0.36800177958075153
+  },
+  "win": "BOS",
+  "lose": "WSH",
+  "nick": {
+   "BOS": "Celtics",
+   "WSH": "Wizards"
+  },
+  "gotn": false,
+  "records": {
+   "BOS": "19-8",
+   "WSH": "9-18"
+  },
+  "line_scores": {
+   "BOS": "35|33|23|28",
+   "WSH": "32|30|28|24"
+  },
+  "biggest_runs": [
+   "9-0 WSH Q1 10:15 to Q1 8:32",
+   "9-0 BOS Q1 6:52 to Q1 5:32",
+   "8-0 BOS Q3 10:46 to Q3 9:02"
+  ],
+  "cold_spells": {
+   "BOS": [
+    5,
+    "Q1 9:55",
+    "Q1 8:42"
+   ],
+   "WSH": [
+    4,
+    "Q1 11:29",
+    "Q1 10:46"
+   ]
+  },
+  "expected_points": {
+   "BOS": 114.3,
+   "WSH": 127.1
+  },
+  "rarity_top_pct": {
+   "p_low": 20.1,
+   "p_late": 6.3,
+   "p_big": 2.9,
+   "p_swing": 23.8
+  },
+  "deck": "Washington led 114-112 with 52 seconds left, and Boston's win chance was 14% at 0:34. Jayson Tatum's 27-footer at 0:22 put Boston up 115-114, and Boston scored the last seven points.",
+  "kicker": "Tatum's 27-footer with 22.7 seconds left won it"
+ },
+ "headline": "Celtics 119, Wizards 114",
+ "png": "NBA Recap WSH at BOS.png",
+ "status": "auto"
+}

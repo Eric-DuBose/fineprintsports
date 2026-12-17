@@ -1,0 +1,80 @@
+{
+  "x": [
+    "https://x.com/i/status/2133381722230112294",
+    "https://x.com/i/status/2133381726386680318",
+    "https://x.com/i/status/2133381730773962755",
+    "https://x.com/i/status/2133381735605768428"
+  ],
+  "x_done": true,
+  "bluesky": [
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4tf2hmuoi2v",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4tf2iuycx2v",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4tf2k6zxe2n",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4tf2ltp4z2v"
+  ],
+  "bsky_refs": [
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4tf2hmuoi2v",
+      "cid": "bafyreiarj4kuddxqtlkxktyoe26wodam7w5d7fe3m3czm5i2mp5cg7jzum"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4tf2iuycx2v",
+      "cid": "bafyreib6upwduciv66x2of3vif56kukrgpzqlqf2tde6t55etgrf3dfpzq"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4tf2k6zxe2n",
+      "cid": "bafyreihkjjlu5ki6igcadb3a3j7rhleilnapqw5gwp7svuc3lycbmuknhe"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4tf2ltp4z2v",
+      "cid": "bafyreifx3ctqqqr5i5iqjrqpf5lidi7s2hilrl5otsyo7algilnj4chs4m"
+    }
+  ],
+  "bluesky_done": true,
+  "updated_at": "2026-12-17T02:00:23.467675+00:00",
+  "copy_editor": [
+    {
+      "verdict": "FIX",
+      "problems": [
+        "Story repeats the card's headline (4-1 win ending the 11-game streak) and the game, time and venue, but this is post 1/4 so the opener is fine; the repeat of the headline adds nothing.",
+        "\"on TNT from T-Mobile Arena\" and \"Nov 27\" come from the facts, but the Nov 27 date is not in the h2h list and cannot be checked beyond the listing line, which does say Nov 27, so it is acceptable; the real issue is the story gives no stakes hook.",
+        "Facts' preview rule says to name the stakes; the story skips the one real hook: a San Jose point moves them past Anaheim into 3rd if the Ducks lose, while Vegas stays 2nd either way.",
+        "Early-season framing: this is mid-December, so playoff or standings talk must stay positional; the 3rd-place line should say 'into 3rd' only as a move the listing supports, not a settled outcome.",
+        "Sentence 'Vegas is winless in 2, and San Jose has won its last 2' is clunky; Vegas recent results show L and OTL, so 'winless in 2' is true but 'has won its last 2' is better stated with the 5-2 scores."
+      ],
+      "before": "🧵 1/4\nSan Jose at Vegas, 10:00 PM ET on TNT from T-Mobile Arena. The Sharks' 4-1 win on Nov 27 ended an 11-game losing streak against Vegas. Vegas is winless in 2, and San Jose has won its last 2.\n#TheFutureIsTeal #VegasBorn #NHL",
+      "after": "🧵 1/4\n\nSan Jose has won 2 straight, both 5-2, after beating Vegas 4-1 on Nov 27. Vegas is winless in 2. A Sharks point would move them past Anaheim into 3rd if the Ducks lose.\n\n#TheFutureIsTeal #VegasBorn #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "FIX",
+      "problems": [
+        "Story repeats the card headline (11 of 37 games) as its opening, which the rules say not to do.",
+        "'Outscored by 24 in first periods' is checkable (-24 first-period goal difference), but the sentence runs long and stacks three facts, so a casual fan has to reread it.",
+        "Three stats in three sentences with no single hook. The story reads like a table dump."
+      ],
+      "before": "🧵 2/4\nSan Jose has scored first in 11 of 37 games, 31st in the NHL, and has been outscored by 24 in first periods. Vegas is 12-1-2 when it scores first. The Sharks are 11-2-3 in one-goal games, 4th.\n#TheFutureIsTeal #VegasBorn #NHL",
+      "after": "🧵 2/4\n\nThe Sharks rarely get the first goal, but they are 11-2-3 in one-goal games, 4th in the league. Vegas is 12-1-2 when it scores first.\n\n#TheFutureIsTeal #VegasBorn #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "PASS",
+      "problems": [],
+      "before": "🧵 3/4\nVegas is ahead of San Jose in all seven league rankings we track. The gap is widest on the penalty kill, 8th to 30th. Vegas is 5th in high-quality shot share and San Jose is 22nd.\n#TheFutureIsTeal #VegasBorn #NHL",
+      "after": "🧵 3/4\nVegas is ahead of San Jose in all seven league rankings we track. The gap is widest on the penalty kill, 8th to 30th. Vegas is 5th in high-quality shot share and San Jose is 22nd.\n#TheFutureIsTeal #VegasBorn #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "FIX",
+      "problems": [
+        "The story restates the headline and the card's body text almost word for word. It has no hook of its own.",
+        "It runs three sentences, and the rules allow one or two.",
+        "The last sentence is a clumsy rank list (\"facing Vegas's 8th-ranked kill\") that adds nothing a fan needs from the caption.",
+        "The graphic's chart label \"SJS PP\" overlaps the legend text \"Solid: power plays that score\". This is not a story problem, but the graphic should be fixed before it goes out."
+      ],
+      "before": "🧵 4/4\nVegas's power play is 3rd and San Jose's penalty kill is 30th. Over the last 10, Vegas has scored on 35% and San Jose has killed 61%. The Sharks' power play is 15th, facing Vegas's 8th-ranked kill.\n#TheFutureIsTeal #VegasBorn #NHL",
+      "after": "🧵 4/4\n\nVegas has drawn 22 more power plays than it has given, the most in the NHL. San Jose has killed only 61% of its penalties over the last 10.\n\n#TheFutureIsTeal #VegasBorn #NHL",
+      "model": "claude-sonnet-5-5"
+    }
+  ]
+}

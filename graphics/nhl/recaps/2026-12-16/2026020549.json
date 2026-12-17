@@ -1,0 +1,113 @@
+{
+ "text": "Ducks 4, Canucks 2\n\nAnaheim led 3-2 from early in the third until an empty-net goal. Open the graphic to see how many chances each side got.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Canucks #FlyTogether",
+ "text_bsky": "Ducks 4, Canucks 2\n\nAnaheim led 3-2 from early in the third until an empty-net goal. Open the graphic to see how many chances each side got.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Canucks #FlyTogether",
+ "alt": "Recap graphic for Anaheim's win over Vancouver. Anaheim had 30 shots on goal to Vancouver's 19, 3.05 expected goals to 0.97, 59% of offensive zone time, and 40 unblocked shot attempts to 30. Deserve to Win: Anaheim 81.4%, Vancouver 18.6%. Beckett Sennecke was the first star with a Game Score of 1.82.",
+ "game_id": "2026020549",
+ "png": "2026020549.png",
+ "facts": {
+  "game_id": 2026020549,
+  "final": "Canucks 2, Ducks 4",
+  "winner": "Anaheim",
+  "loser": "Vancouver",
+  "home": "Anaheim",
+  "away": "Vancouver",
+  "game_of_the_night": false,
+  "records_after": {
+   "Vancouver": "7-28-2, 16 pts",
+   "Anaheim": "17-16-3, 37 pts"
+  },
+  "shots_on_goal": {
+   "Vancouver": 19,
+   "Anaheim": 30
+  },
+  "unblocked_shots": {
+   "Vancouver": 30,
+   "Anaheim": 40
+  },
+  "xg_all": {
+   "Vancouver": 0.97,
+   "Anaheim": 3.05
+  },
+  "xg_5v5": {
+   "Vancouver": 0.9,
+   "Anaheim": 2.03
+  },
+  "deserve_to_win_pct": {
+   "Vancouver": 18.6,
+   "Anaheim": 81.4
+  },
+  "pregame_win_chance_pct": {
+   "Vancouver": 32,
+   "Anaheim": 68
+  },
+  "loser_peak_win_chance": {
+   "pct": 38,
+   "when": "17:12 left"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   80,
+   67,
+   80,
+   64,
+   83,
+   100
+  ],
+  "offensive_zone_time_pct": {
+   "Vancouver": 41,
+   "Anaheim": 59
+  },
+  "faceoffs_won": {
+   "Vancouver": 28,
+   "Anaheim": 33
+  },
+  "faceoff_impact_win_chance_points_to_away": -1.5,
+  "power_plays_goals": {
+   "Vancouver": "1 (0)",
+   "Anaheim": "2 (1)"
+  },
+  "goalies": {
+   "ANA": [
+    {
+     "name": "V. Husso",
+     "saves": 17,
+     "shots": 19,
+     "gsax": -1.03,
+     "pctile_vs_nhl_starts": 23
+    }
+   ],
+   "VAN": [
+    {
+     "name": "L. Meriläinen",
+     "saves": 26,
+     "shots": 29,
+     "gsax": -0.48,
+     "pctile_vs_nhl_starts": 33
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Beckett Sennecke",
+    "team": "ANA",
+    "game_score": 1.82,
+    "line": "1 goal, 1 assist, 0.57 individual xG, 3 shots"
+   },
+   {
+    "name": "Cutter Gauthier",
+    "team": "ANA",
+    "game_score": 1.53,
+    "line": "1 goal, 0.89 individual xG, 8 shots"
+   },
+   {
+    "name": "Kirill Kudryavtsev",
+    "team": "VAN",
+    "game_score": 1.28,
+    "line": "1 assist, 0.02 individual xG, 3 shots"
+   }
+  ]
+ },
+ "headline": "Ducks 4, Canucks 2",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude"
+}

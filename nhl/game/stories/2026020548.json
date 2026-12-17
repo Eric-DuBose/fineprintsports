@@ -1,0 +1,25 @@
+{
+ "fine_print": "Even at 5-on-5, expected goals (xG) were close: New York 2.48, Colorado 2.38. Colorado's 5.29 to 3.58 edge overall came from non-5-on-5 situations, including Nicolas Roy's two power-play goals.",
+ "vt": "Replaying every shot at league-average goaltending, Colorado wins 67.3% of the time. Colorado scored 5 on 5.29 expected goals, and Nabokov saved 0.58 goals above expected.",
+ "post": "The Islanders spent 54% of the game in the offensive zone. Nicolas Roy had 3 goals for the Avalanche, two on the power play.",
+ "alt": "Graphic for the Islanders 3, Avalanche 5 game. Deserve to Win meter: Colorado 67.3%, New York 32.7%. Shots on goal: Colorado 42, New York 32. Expected goals overall: Colorado 5.29, New York 3.58. At 5-on-5: New York 2.48, Colorado 2.38. New York had 54% of offensive zone time.",
+ "calls": [
+  [
+   "54%",
+   "New York's share of offensive zone time"
+  ],
+  [
+   "42-32",
+   "Shots on goal, Colorado 42, New York 32"
+  ],
+  [
+   "2.56",
+   "Game Score for Nicolas Roy, who had 3 goals"
+  ],
+  [
+   "0.58",
+   "Goals saved above expected for Nabokov, 29 saves on 32 shots"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

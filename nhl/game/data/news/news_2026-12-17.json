@@ -1,13 +1,13 @@
 {
  "date": "2026-12-17",
- "fetched_utc": "2026-12-17T16:33:03Z",
+ "fetched_utc": "2026-12-17T22:34:13Z",
  "source": "ESPN injury report; NHL rosters",
  "injuries": [
   {
    "team": "ANA",
    "name": "Jeff Malott",
-   "status": "Day-To-Day",
-   "fantasy": "Day-To-Day"
+   "status": "Injured Reserve",
+   "fantasy": "IR"
   },
   {
    "team": "ANA",
@@ -23,15 +23,9 @@
   },
   {
    "team": "BOS",
-   "name": "David Pastrnak",
+   "name": "Hampus Lindholm",
    "status": "Injured Reserve",
    "fantasy": "IR"
-  },
-  {
-   "team": "BOS",
-   "name": "Hampus Lindholm",
-   "status": "Out",
-   "fantasy": "OUT"
   },
   {
    "team": "BOS",
@@ -62,12 +56,6 @@
    "name": "Matt Grzelcyk",
    "status": "Injured Reserve",
    "fantasy": "IR"
-  },
-  {
-   "team": "CGY",
-   "name": "Jonathan Huberdeau",
-   "status": "Day-To-Day",
-   "fantasy": "Day-To-Day"
   },
   {
    "team": "CGY",
@@ -179,21 +167,21 @@
   },
   {
    "team": "EDM",
-   "name": "Frederik Andersen",
-   "status": "Injured Reserve",
-   "fantasy": "IR-NR"
-  },
-  {
-   "team": "EDM",
    "name": "Trent Frederic",
-   "status": "Day-To-Day",
-   "fantasy": "Day-To-Day"
+   "status": "Injured Reserve",
+   "fantasy": "IR"
   },
   {
    "team": "EDM",
    "name": "Mattias Janmark",
    "status": "Injured Reserve",
-   "fantasy": "IR"
+   "fantasy": "IR-LT"
+  },
+  {
+   "team": "EDM",
+   "name": "Frederik Andersen",
+   "status": "Injured Reserve",
+   "fantasy": "IR-NR"
   },
   {
    "team": "EDM",
@@ -234,8 +222,8 @@
   {
    "team": "MTL",
    "name": "Ivan Demidov",
-   "status": "Day-To-Day",
-   "fantasy": "Day-To-Day"
+   "status": "Out",
+   "fantasy": "OUT"
   },
   {
    "team": "MTL",
@@ -338,12 +326,6 @@
    "name": "Aidan Thompson",
    "status": "Injured Reserve",
    "fantasy": "IR-NR"
-  },
-  {
-   "team": "NYR",
-   "name": "Adam Sykora",
-   "status": "Injured Reserve",
-   "fantasy": "IR"
   },
   {
    "team": "OTT",
@@ -617,13 +599,13 @@
   },
   {
    "team": "WSH",
-   "name": "Jakob Chychrun",
-   "status": "Injured Reserve",
-   "fantasy": "IR"
+   "name": "Boone Jenner",
+   "status": "Out",
+   "fantasy": "OUT"
   },
   {
    "team": "WSH",
-   "name": "Jordan Kyrou",
+   "name": "Jakob Chychrun",
    "status": "Injured Reserve",
    "fantasy": "IR"
   },
@@ -662,6 +644,7 @@
    8483482,
    8483490,
    8484153,
+   8484201,
    8484238,
    8484762,
    8484859,
@@ -853,7 +836,6 @@
    8482768,
    8484258,
    8484996,
-   8486151,
    8486171
   ],
   "DAL": [
@@ -1298,6 +1280,7 @@
    8478443,
    8479346,
    8480023,
+   8480157,
    8480281,
    8480459,
    8480981,
@@ -1331,6 +1314,7 @@
    8479705,
    8480426,
    8480995,
+   8481544,
    8481624,
    8481719,
    8482201,

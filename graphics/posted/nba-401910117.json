@@ -1,0 +1,22 @@
+{
+  "x": "https://x.com/i/status/2133395652235141184",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4ti5dutou2c",
+  "updated_at": "2026-12-17T02:55:37.140423+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "The story repeats the deck and headline almost word for word instead of giving a distinct hook.",
+      "Math check: Washington led 114-112, Tatum's three made it 115-114, and Boston finished 119-114. That is 7 straight Boston points, so the claim is correct, but the story spends the whole caption on what the graphic's deck already says.",
+      "Boston's 14% chance and its low point are 'winner's low point' in the graphic (Top 6% late drama, Top 3% biggest play). The story skips the one rare detail a fan would open the graphic for: only 1 in 383 games saw a winner this low.",
+      "Pregame favorite context (Celtics 85% pregame) is missing, so the comeback against a 9-18 team has no stakes.",
+      "rewrite rejected: number 100 not in the caption, facts or alt text",
+      "The story repeats the deck and the graphic's subhead nearly word for word, so it adds no new hook.",
+      "It never says Boston won, and the headline score already covers that.",
+      "A 14% chance at 34 seconds is a good hook, but the 'last seven points' line adds little beyond the score.",
+      "The earlier rewrite used '100', which is not in the facts. Use the rarity figure as 'top 6%', which is in the facts and the graphic."
+    ],
+    "before": "Celtics 119, Wizards 114\n\nBoston had a 14% chance with 34 seconds left. Jayson Tatum hit a 27-footer with 22 seconds left, and Boston scored the last seven points.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #DifferentHere #ForTheDistrict",
+    "after": "Celtics 119, Wizards 114\n\nBoston was down 2 with 52 seconds left and had a 14% win chance at 0:34. Its comeback ranks in the top 6% of this season's games for late drama.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #DifferentHere #ForTheDistrict",
+    "model": "claude-sonnet-5-5"
+  }
+}

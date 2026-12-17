@@ -1,0 +1,116 @@
+{
+ "text": "Suns 120, Pistons 108\n\nDevin Booker scored 40 points at Detroit. Our model had the Pistons at a 65% chance before tipoff.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #SunsUp #DetroitBasketball",
+ "alt": "The Fine Print NBA recap: Suns 120, Pistons 108. Win-chance chart with the biggest swings, how rare the game was this season, every shot in order by quarter, deserved-to-win from shot quality, and each team's rotation. Our model gave Detroit a 65% chance before tipoff. Phoenix led 64-48 at halftime after an 11-0 run, and Devin Booker finished with 40 points and 4 assists.",
+ "gotn": false,
+ "facts": {
+  "game": "401910119",
+  "date": "2026-12-16",
+  "score": {
+   "DET": 108,
+   "PHX": 120
+  },
+  "pregame_home": 0.65,
+  "pregame_margin_home": 4,
+  "pregame_injuries": {
+   "DET": [
+    [
+     "Cade Cunningham",
+     "out",
+     2
+    ],
+    [
+     "Jalen Duren",
+     "out",
+     1
+    ],
+    [
+     "Paul Reed",
+     "out",
+     1
+    ]
+   ],
+   "PHX": [
+    [
+     "Collin Gillespie",
+     "out",
+     1
+    ],
+    [
+     "Luke Kennard",
+     "out",
+     1
+    ]
+   ]
+  },
+  "low": [
+   0.1956828499750346,
+   "Q1 8:41",
+   7
+  ],
+  "four_factors": {
+   "efg": 2.315337006234629,
+   "tovr": 6.248062962185788,
+   "orbr": 0.7030278288442271,
+   "ftr": 1.6246099698575571
+  },
+  "fine_print_margin": {
+   "team": "PHX",
+   "points": 3.0
+  },
+  "luck3": {
+   "DET": 8.61748237245956,
+   "PHX": 3.3901907922024073
+  },
+  "luckft": {
+   "DET": -0.2237851536174702,
+   "PHX": 1.5800679231914714
+  },
+  "win": "PHX",
+  "lose": "DET",
+  "nick": {
+   "DET": "Pistons",
+   "PHX": "Suns"
+  },
+  "gotn": false,
+  "records": {
+   "DET": "15-11",
+   "PHX": "12-14"
+  },
+  "line_scores": {
+   "DET": "27|21|30|30",
+   "PHX": "31|33|32|24"
+  },
+  "biggest_runs": [
+   "11-0 PHX Q2 7:08 to Q2 5:44",
+   "10-0 PHX Q2 10:12 to Q2 8:16",
+   "8-0 PHX Q1 1:00 to Q2 11:06"
+  ],
+  "cold_spells": {
+   "DET": [
+    6,
+    "Q1 8:38",
+    "Q1 7:18"
+   ],
+   "PHX": [
+    4,
+    "Q1 11:19",
+    "Q1 10:00"
+   ]
+  },
+  "expected_points": {
+   "DET": 109.7,
+   "PHX": 112.7
+  },
+  "rarity_top_pct": {
+   "p_low": 28.3,
+   "p_late": 72.5,
+   "p_big": 80.0,
+   "p_swing": 75.1
+  },
+  "deck": "Our model gave Detroit a 65% chance before tipoff. Phoenix led 64-48 at halftime after an 11-0 run, and Devin Booker finished with 40 points and 4 assists.",
+  "kicker": "Phoenix's 11-0 run in the second quarter"
+ },
+ "headline": "Suns 120, Pistons 108",
+ "png": "NBA Recap PHX at DET.png",
+ "status": "auto"
+}

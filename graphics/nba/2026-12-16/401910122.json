@@ -1,0 +1,116 @@
+{
+ "text": "Mavericks 124, Nets 118\n\nOur model gave Dallas a 20% chance in the third quarter. Cooper Flagg finished with 35 points and 13 assists.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #MFFL #NetsWorld",
+ "alt": "The Fine Print NBA recap: Mavericks 124, Nets 118. Win-chance chart with the biggest swings, how rare the game was this season, every shot in order by quarter, deserved-to-win from shot quality, and each team's rotation. Dallas led 107-98 with 4:31 left and made 14 free throws the rest of the way. Cooper Flagg finished with 35 points and 13 assists. Brooklyn had a 39% pregame chance.",
+ "gotn": false,
+ "facts": {
+  "game": "401910122",
+  "date": "2026-12-16",
+  "score": {
+   "BKN": 118,
+   "DAL": 124
+  },
+  "pregame_home": 0.39,
+  "pregame_margin_home": -3,
+  "pregame_injuries": {
+   "BKN": [
+    [
+     "Trey Murphy III",
+     "missed last 1",
+     1
+    ],
+    [
+     "Day'Ron Sharpe",
+     "day-to-day",
+     1
+    ],
+    [
+     "Nolan Traore",
+     "out",
+     1
+    ]
+   ],
+   "DAL": [
+    [
+     "Kyrie Irving",
+     "day-to-day",
+     2
+    ],
+    [
+     "P.J. Washington",
+     "day-to-day",
+     1
+    ]
+   ]
+  },
+  "low": [
+   0.20281448861761953,
+   "Q3 7:06",
+   10
+  ],
+  "four_factors": {
+   "efg": 3.5564085036099904,
+   "tovr": 8.579909745263405,
+   "orbr": -3.8714536736620055,
+   "ftr": 6.263512650220718
+  },
+  "fine_print_margin": {
+   "team": "DAL",
+   "points": 8.3
+  },
+  "luck3": {
+   "BKN": 8.947813431284217,
+   "DAL": -0.8440293852657863
+  },
+  "luckft": {
+   "BKN": 3.1401143294860994,
+   "DAL": 0.6032065772894484
+  },
+  "win": "DAL",
+  "lose": "BKN",
+  "nick": {
+   "BKN": "Nets",
+   "DAL": "Mavericks"
+  },
+  "gotn": false,
+  "records": {
+   "BKN": "9-17",
+   "DAL": "15-10"
+  },
+  "line_scores": {
+   "BKN": "17|44|24|33",
+   "DAL": "35|23|30|36"
+  },
+  "biggest_runs": [
+   "12-0 DAL Q1 4:32 to Q1 1:21",
+   "9-0 BKN Q2 10:09 to Q2 8:09",
+   "9-0 BKN Q3 9:05 to Q3 7:33"
+  ],
+  "cold_spells": {
+   "BKN": [
+    5,
+    "Q1 8:54",
+    "Q1 7:30"
+   ],
+   "DAL": [
+    6,
+    "Q1 0:19",
+    "Q2 10:25"
+   ]
+  },
+  "expected_points": {
+   "BKN": 109.8,
+   "DAL": 118.2
+  },
+  "rarity_top_pct": {
+   "p_low": 28.9,
+   "p_late": 44.5,
+   "p_big": 39.8,
+   "p_swing": 45.6
+  },
+  "deck": "Dallas led 107-98 with 4:31 left and made 14 free throws the rest of the way. Cooper Flagg finished with 35 points and 13 assists. Brooklyn had a 39% pregame chance.",
+  "kicker": "Dallas made 14 free throws in the final 4:31"
+ },
+ "headline": "Mavericks 124, Nets 118",
+ "png": "NBA Recap DAL at BKN.png",
+ "status": "held: fits on the page"
+}

@@ -1,0 +1,25 @@
+{
+ "fine_print": "San Jose won in a shootout even though Vegas won the expected-goals battle 3.26 to 1.77. Vegas also took 51 unblocked shot attempts to San Jose's 27.",
+ "vt": "Replaying every shot at league-average goaltending, Vegas wins 75.8% of the time. Vegas scored 3 goals on 3.26 expected, and Hill allowed 1.23 more goals than expected.",
+ "post": "Vegas had 33 shots to San Jose's 18 and an 82% win chance with 0:42 left in the second. The graphic tracks every swing.",
+ "alt": "Recap graphic for Sharks vs Golden Knights. Vegas had 33 shots on goal to San Jose's 18 and led expected goals 3.26 to 1.77. Vegas's win chance peaked at 82% with 0:42 left in the second. Deserve to Win gives Vegas 75.8% and San Jose 24.2%. Hill made 15 saves on 18 shots, Askarov made 30 on 33.",
+ "calls": [
+  [
+   "82%",
+   "Vegas's best win chance, with 0:42 left in the second"
+  ],
+  [
+   "33-18",
+   "Shots on goal for Vegas"
+  ],
+  [
+   "3.26",
+   "Expected goals for Vegas, against 1.77 for San Jose"
+  ],
+  [
+   "-1.23",
+   "Hill's goals saved above expected, 19th percentile"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

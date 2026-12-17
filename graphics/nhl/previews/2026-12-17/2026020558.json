@@ -1,0 +1,122 @@
+{
+ "game_id": 2026020558,
+ "date": "2026-12-17",
+ "game": "CAR@UTA",
+ "start_utc": "2026-12-18 02:00:00+00:00",
+ "posts": [
+  {
+   "png": "out/preview/2026-12-17_CAR_at_UTA/inventory/01_pick.png",
+   "text": "🧵 1/4\nCarolina at Utah, 9:00 PM ET at the Delta Center. Carolina has won 5 straight and is 9-1 in its last 10. Utah is 0-11 when trailing after two periods.\n#CarolinaCulture #TusksUp #NHL",
+   "text_bsky": "🧵 1/4\nCarolina at Utah, 9:00 PM ET at the Delta Center. Carolina has won 5 straight and is 9-1 in its last 10. Utah is 0-11 when trailing after two periods.\n#CarolinaCulture #TusksUp #NHL",
+   "alt": "Matchup card for Carolina at Utah with a grid of the most likely final scores. Carolina has 55 points and Utah has 42."
+  },
+  {
+   "png": "out/preview/2026-12-17_CAR_at_UTA/inventory/08_little.png",
+   "text": "🧵 2/4\nCarolina has scored first in 23 of 33 games, 1st in the NHL. Utah has done it in 14 of 35, 27th. Carolina is +23 in third periods, Utah is -11.\n#CarolinaCulture #TusksUp #NHL",
+   "text_bsky": "🧵 2/4\nCarolina has scored first in 23 of 33 games, 1st in the NHL. Utah has done it in 14 of 35, 27th. Carolina is +23 in third periods, Utah is -11.\n#CarolinaCulture #TusksUp #NHL",
+   "alt": "Eight season stats with league ranks. Games scoring first: Carolina 23 of 33, 1st; Utah 14 of 35, 27th. Goal difference in the first 5 minutes: Carolina +11, 1st; Utah -4, 27th. Third periods: Carolina +23, 1st; Utah -11, 26th. Utah is 0-11 when trailing after two periods, 32nd."
+  },
+  {
+   "png": "out/preview/2026-12-17_CAR_at_UTA/inventory/05_ladder.png",
+   "text": "🧵 3/4\nUtah is 4th in the NHL in 5-on-5 shot share but 20th in goal share. Its goalies have let in 16 more goals than the shots usually produce, 30th. Carolina is 1st in shot share and goal share.\n#CarolinaCulture #TusksUp #NHL",
+   "text_bsky": "🧵 3/4\nUtah is 4th in the NHL in 5-on-5 shot share but 20th in goal share. Its goalies have let in 16 more goals than the shots usually produce, 30th. Carolina is 1st in shot share and goal share.\n#CarolinaCulture #TusksUp #NHL",
+   "alt": "League ranks out of 32. Carolina is 1st in 5-on-5 shot share, 1st in chance share, 1st in goal share, 3rd in high-quality shot share, 7th in power play, 3rd in penalty kill and 2nd in goals saved above expected. Utah is 4th, 3rd, 20th, 7th, 4th, 25th and 30th in the same measures."
+  },
+  {
+   "png": "out/preview/2026-12-17_CAR_at_UTA/inventory/06_special.png",
+   "text": "🧵 4/4\nUtah's power play is 4th at 27.9% but has scored on 11.1% over the last 10. Carolina's kill is 3rd at 84.4%. Carolina's power play is 7th, and Utah's kill is 25th at 75.4%.\n#CarolinaCulture #TusksUp #NHL",
+   "text_bsky": "🧵 4/4\nUtah's power play is 4th at 27.9% but has scored on 11.1% over the last 10. Carolina's kill is 3rd at 84.4%. Carolina's power play is 7th, and Utah's kill is 25th at 75.4%.\n#CarolinaCulture #TusksUp #NHL",
+   "alt": "Each power play against the kill it meets. Utah's power play is 4th at 27.9% and 11.1% over the last 10; Carolina's kill is 3rd at 84.4%. Carolina's power play is 7th at 25.9%; Utah's kill is 25th at 75.4%."
+  }
+ ],
+ "built_utc": "2026-12-17T23:13:39.433932+00:00",
+ "status": "auto",
+ "needs_review": [],
+ "facts": {
+  "pick": "CAR 63%",
+  "final": "2-3",
+  "model": "v3"
+ },
+ "copy": {
+  "day": "Thu Dec 17",
+  "through_day": 16,
+  "when": "Tonight · 9:00 PM ET · Utah · ESPN+",
+  "headline": "Carolina has outscored foes 43-16 in 10 games",
+  "storyline": "Carolina has won 5 straight and is 9-1 in its last 10. Utah is 0-11 when trailing after two periods, last in the NHL.",
+  "stakes": "A Utah point moves the Mammoth past Dallas into 3rd if the Stars lose in regulation. Carolina stays 1st in the Metro either way.",
+  "context": "<p>Carolina has won 5 straight, including 8-2 in Columbus in its last game.</p><p>Utah won 3-2 in overtime in Colorado on Monday, then lost 3-2 in overtime to the Islanders at home in its last game.</p><p>A Utah point moves the Mammoth past Dallas into 3rd if the Stars lose in regulation. Carolina stays 1st in the Metro either way.</p>",
+  "headline_card": "Utah is 0-11 when trailing after two periods",
+  "v2_pick_line": "Carolina has 55 points to Utah's 42, in 3 fewer games, and won both meetings last season. Its last game was an 8-2 win in Columbus.",
+  "storyline_card": "Carolina has 55 points to Utah's 42, in 3 fewer games, and won both meetings last season. Its last game was an 8-2 win in Columbus.",
+  "xg_title": "Utah lets in 0.46 a game over its chances",
+  "xg_line": "Carolina scores 4.18 a game on chances worth 4.09 and allows 2.06 on chances worth 2.49. Utah scores 3.28 on 3.43 and allows 3.33 on 2.87.",
+  "little_keys": [
+   "first_goal_pct",
+   "trail_pct",
+   "first5_diff",
+   "p1_diff",
+   "p3_diff",
+   "trailed_after_2",
+   "one_goal",
+   "en_against"
+  ],
+  "x_thread": [
+   [
+    "pick"
+   ],
+   [
+    "little"
+   ],
+   [
+    "ladder"
+   ],
+   [
+    "special"
+   ]
+  ],
+  "posts": [
+   {
+    "text": "Carolina at Utah, 9:00 PM ET at the Delta Center. Carolina has won 5 straight and is 9-1 in its last 10. Utah is 0-11 when trailing after two periods.",
+    "text_bsky": "Carolina at Utah, 9:00 PM ET at the Delta Center. Carolina has won 5 straight and is 9-1 in its last 10. Utah is 0-11 when trailing after two periods.",
+    "alt": "Matchup card for Carolina at Utah with a grid of the most likely final scores. Carolina has 55 points and Utah has 42."
+   },
+   {
+    "text": "Carolina has scored first in 23 of 33 games, 1st in the NHL. Utah has done it in 14 of 35, 27th. Carolina is +23 in third periods, Utah is -11.",
+    "text_bsky": "Carolina has scored first in 23 of 33 games, 1st in the NHL. Utah has done it in 14 of 35, 27th. Carolina is +23 in third periods, Utah is -11.",
+    "alt": "Eight season stats with league ranks. Games scoring first: Carolina 23 of 33, 1st; Utah 14 of 35, 27th. Goal difference in the first 5 minutes: Carolina +11, 1st; Utah -4, 27th. Third periods: Carolina +23, 1st; Utah -11, 26th. Utah is 0-11 when trailing after two periods, 32nd."
+   },
+   {
+    "text": "Utah is 4th in the NHL in 5-on-5 shot share but 20th in goal share. Its goalies have let in 16 more goals than the shots usually produce, 30th. Carolina is 1st in shot share and goal share.",
+    "text_bsky": "Utah is 4th in the NHL in 5-on-5 shot share but 20th in goal share. Its goalies have let in 16 more goals than the shots usually produce, 30th. Carolina is 1st in shot share and goal share.",
+    "alt": "League ranks out of 32. Carolina is 1st in 5-on-5 shot share, 1st in chance share, 1st in goal share, 3rd in high-quality shot share, 7th in power play, 3rd in penalty kill and 2nd in goals saved above expected. Utah is 4th, 3rd, 20th, 7th, 4th, 25th and 30th in the same measures."
+   },
+   {
+    "text": "Utah's power play is 4th at 27.9% but has scored on 11.1% over the last 10. Carolina's kill is 3rd at 84.4%. Carolina's power play is 7th, and Utah's kill is 25th at 75.4%.",
+    "text_bsky": "Utah's power play is 4th at 27.9% but has scored on 11.1% over the last 10. Carolina's kill is 3rd at 84.4%. Carolina's power play is 7th, and Utah's kill is 25th at 75.4%.",
+    "alt": "Each power play against the kill it meets. Utah's power play is 4th at 27.9% and 11.1% over the last 10; Carolina's kill is 3rd at 84.4%. Carolina's power play is 7th at 25.9%; Utah's kill is 25th at 75.4%."
+   }
+  ],
+  "hashtags": "#CarolinaCulture #TusksUp",
+  "written_by": "claude-sonnet-5-5",
+  "v2_ladder_title": "Utah is 4th in shots and 20th in goals",
+  "v2_ladder_line": "Carolina is 1st in 5-on-5 shot share and goal share. Utah's goalies have let in 16 more goals than the shots usually produce, 30th.",
+  "v2_little_title": "Carolina scores first in 23 of 33 games",
+  "v2_little_line": "Utah has scored first in 14 of 35, 27th. In the first 5 minutes, Carolina is +11, 1st, and Utah is -4, 27th.",
+  "v2_finish_title": "Utah is 5.5 goals short of its chances",
+  "v2_finish_line": "Goals scored minus the goals their chances usually produce. Utah was 6.0 short in November. Carolina was 2.8 over.",
+  "v2_funnel_title": "Carolina takes 40.7 shots a game, Utah 35.1",
+  "v2_funnel_line": "At 5-on-5, Carolina has 4.64 high-quality shots and 2.88 goals a game. Utah has 3.86 and 1.94. Both turn about 11% of attempts into high-quality shots.",
+  "v2_special_title": "Utah's power play has dropped from 28% to 11%",
+  "v2_special_line": "Utah's power play is 4th at 27.9% but 11.1% in the last 10. It meets Carolina's kill, 3rd. Carolina's power play, 7th, meets Utah's kill, 25th.",
+  "v2_goalies_title": "Kochetkov has saved 1.7 more over 10 starts",
+  "v2_goalies_line": "Over 10 starts, Kochetkov saved 1.7 more goals than an average goalie would on the same shots. Vejmelka saved 0.0. Neither starter is confirmed.",
+  "card2_title": "",
+  "card2_line": "",
+  "card3_title": "",
+  "card3_line": "",
+  "card4_title": "",
+  "card4_line": "",
+  "card5_title": "",
+  "card5_line": ""
+ }
+}

@@ -1,0 +1,122 @@
+{
+ "game_id": 2026020552,
+ "date": "2026-12-17",
+ "game": "CGY@TBL",
+ "start_utc": "2026-12-18 00:00:00+00:00",
+ "posts": [
+  {
+   "png": "out/preview/2026-12-17_CGY_at_TBL/inventory/01_pick.png",
+   "text": "🧵 1/4\nCalgary at Tampa Bay, 7:00 PM ET in Tampa. The Lightning have scored 20 goals in their last 10 games. That is 2.00 a game, down from 3.15 for the season. First meeting this season.\n#Flames #GoBolts #NHL",
+   "text_bsky": "🧵 1/4\nCalgary at Tampa Bay, 7:00 PM ET in Tampa. The Lightning have scored 20 goals in their last 10 games. That is 2.00 a game, down from 3.15 for the season. First meeting this season.\n#Flames #GoBolts #NHL",
+   "alt": "Card for Calgary at Tampa Bay with a grid of likely final scores. Headline: Tampa Bay has scored 20 goals in 10 games, 2.00 a game against 3.15 for the season. Tampa Bay is 9 points ahead of Calgary."
+  },
+  {
+   "png": "out/preview/2026-12-17_CGY_at_TBL/inventory/08_little.png",
+   "text": "🧵 2/4\nTampa Bay is 15-1-1 when it scores first. Calgary scores first in 14 of 35 games, 27th in the NHL, and is 5-15-1 when the other team does. Calgary is last in power plays drawn minus given, at -23.\n#Flames #GoBolts #NHL",
+   "text_bsky": "🧵 2/4\nTampa Bay is 15-1-1 when it scores first. Calgary scores first in 14 of 35 games, 27th in the NHL, and is 5-15-1 when the other team does. Calgary is last in power plays drawn minus given, at -23.\n#Flames #GoBolts #NHL",
+   "alt": "Eight season stats with league ranks. Tampa Bay is 15-1-1 when scoring first, 2nd, has lost 3 games after leading, fewest, and has 4 comeback wins, 29th. Calgary is 5-15-1 when allowing the first goal, 28th, scores first in 14 of 35 games, 27th, is minus 6 in the first 5 minutes, 31st, minus 14 in third periods, 29th, and minus 23 in penalties drawn minus given, 32nd."
+  },
+  {
+   "png": "out/preview/2026-12-17_CGY_at_TBL/inventory/05_ladder.png",
+   "text": "🧵 3/4\nAt 5-on-5, Tampa Bay is 2nd in the league in shot share and 6th in high-quality shots. Calgary is 29th in high-quality shots and 30th in goal share.\n#Flames #GoBolts #NHL",
+   "text_bsky": "🧵 3/4\nAt 5-on-5, Tampa Bay is 2nd in the league in shot share and 6th in high-quality shots. Calgary is 29th in high-quality shots and 30th in goal share.\n#Flames #GoBolts #NHL",
+   "alt": "League ranks out of 32. Tampa Bay is 2nd in 5-on-5 shot share, 6th in high-quality shot share and 7th in goal share. Calgary is 16th in shot share, 29th in high-quality shot share and 30th in goal share. Tampa Bay's goalies are 13th in goals saved above expected and Calgary's are 21st."
+  },
+  {
+   "png": "out/preview/2026-12-17_CGY_at_TBL/inventory/06_special.png",
+   "text": "🧵 4/4\nCalgary's power play is 22nd and under 4% in its last 10 games. Tampa Bay's kill has been 88% over that stretch. The Lightning power play is 25th and meets a Calgary kill that ranks 8th.\n#Flames #GoBolts #NHL",
+   "text_bsky": "🧵 4/4\nCalgary's power play is 22nd and under 4% in its last 10 games. Tampa Bay's kill has been 88% over that stretch. The Lightning power play is 25th and meets a Calgary kill that ranks 8th.\n#Flames #GoBolts #NHL",
+   "alt": "Each power play against the penalty kill it meets. Calgary's power play ranks 22nd and is under 4% over the last 10. Tampa Bay's penalty kill ranks 17th and is 88% over the last 10. Tampa Bay's power play ranks 25th. Calgary's penalty kill ranks 8th."
+  }
+ ],
+ "built_utc": "2026-12-17T21:27:19.319772+00:00",
+ "status": "auto",
+ "needs_review": [],
+ "facts": {
+  "pick": "TBL 70%",
+  "final": "4-1",
+  "model": "v3"
+ },
+ "copy": {
+  "day": "Thu Dec 17",
+  "through_day": 16,
+  "when": "Tonight · 7:00 PM ET · Tampa Bay · ESPN+",
+  "headline": "Tampa Bay has scored 20 goals in 10 games",
+  "storyline": "The Lightning are scoring 2.00 a game over their last 10 after 3.15 through the season. Calgary has scored first in only 14 of 35 games, 27th in the league.",
+  "stakes": "A point holds 3rd in the Atlantic for Tampa Bay, a playoff position for now. Calgary stays 6th in the Pacific either way.",
+  "context": "<p>Tampa Bay is 3-5-2 in its last 10 and lost 6-2 in Pittsburgh on Tuesday.</p><p>Calgary lost 4-3 in overtime at Buffalo on Tuesday. It stays 6th in the Pacific either way.</p><p>A point holds 3rd in the Atlantic for Tampa Bay, a playoff position for now.</p>",
+  "headline_card": "Tampa Bay has scored 20 goals in 10 games",
+  "v2_pick_line": "That is 2.00 a game, down from 3.15 this season. Tampa Bay lost 6-2 in Pittsburgh Tuesday and is 9 points ahead of Calgary.",
+  "storyline_card": "That is 2.00 a game, down from 3.15 this season. Tampa Bay lost 6-2 in Pittsburgh Tuesday and is 9 points ahead of Calgary.",
+  "xg_title": "Calgary is 11 goals short of its chances",
+  "xg_line": "Calgary is 11 goals below what its chances usually produce, Tampa Bay 5.7. Over the last 10, Tampa Bay's chances were worth 2.85 goals a game. It scored 2.00.",
+  "little_keys": [
+   "win_scoring_first",
+   "win_allowing_first",
+   "first_goal_pct",
+   "first5_diff",
+   "pen_diff",
+   "p3_diff",
+   "blown_leads",
+   "comeback_wins"
+  ],
+  "x_thread": [
+   [
+    "pick"
+   ],
+   [
+    "little"
+   ],
+   [
+    "ladder"
+   ],
+   [
+    "special"
+   ]
+  ],
+  "posts": [
+   {
+    "text": "Calgary at Tampa Bay, 7:00 PM ET in Tampa. The Lightning have scored 20 goals in their last 10 games. That is 2.00 a game, down from 3.15 for the season. First meeting this season.",
+    "text_bsky": "Calgary at Tampa Bay, 7:00 PM ET in Tampa. The Lightning have scored 20 goals in their last 10 games. That is 2.00 a game, down from 3.15 for the season. First meeting this season.",
+    "alt": "Card for Calgary at Tampa Bay with a grid of likely final scores. Headline: Tampa Bay has scored 20 goals in 10 games, 2.00 a game against 3.15 for the season. Tampa Bay is 9 points ahead of Calgary."
+   },
+   {
+    "text": "Tampa Bay is 15-1-1 when it scores first. Calgary scores first in 14 of 35 games, 27th in the NHL, and is 5-15-1 when the other team does. Calgary is last in power plays drawn minus given, at -23.",
+    "text_bsky": "Tampa Bay is 15-1-1 when it scores first. Calgary scores first in 14 of 35 games, 27th in the NHL, and is 5-15-1 when the other team does. Calgary is last in power plays drawn minus given, at -23.",
+    "alt": "Eight season stats with league ranks. Tampa Bay is 15-1-1 when scoring first, 2nd, has lost 3 games after leading, fewest, and has 4 comeback wins, 29th. Calgary is 5-15-1 when allowing the first goal, 28th, scores first in 14 of 35 games, 27th, is minus 6 in the first 5 minutes, 31st, minus 14 in third periods, 29th, and minus 23 in penalties drawn minus given, 32nd."
+   },
+   {
+    "text": "At 5-on-5, Tampa Bay is 2nd in the league in shot share and 6th in high-quality shots. Calgary is 29th in high-quality shots and 30th in goal share.",
+    "text_bsky": "At 5-on-5, Tampa Bay is 2nd in the league in shot share and 6th in high-quality shots. Calgary is 29th in high-quality shots and 30th in goal share.",
+    "alt": "League ranks out of 32. Tampa Bay is 2nd in 5-on-5 shot share, 6th in high-quality shot share and 7th in goal share. Calgary is 16th in shot share, 29th in high-quality shot share and 30th in goal share. Tampa Bay's goalies are 13th in goals saved above expected and Calgary's are 21st."
+   },
+   {
+    "text": "Calgary's power play is 22nd and under 4% in its last 10 games. Tampa Bay's kill has been 88% over that stretch. The Lightning power play is 25th and meets a Calgary kill that ranks 8th.",
+    "text_bsky": "Calgary's power play is 22nd and under 4% in its last 10 games. Tampa Bay's kill has been 88% over that stretch. The Lightning power play is 25th and meets a Calgary kill that ranks 8th.",
+    "alt": "Each power play against the penalty kill it meets. Calgary's power play ranks 22nd and is under 4% over the last 10. Tampa Bay's penalty kill ranks 17th and is 88% over the last 10. Tampa Bay's power play ranks 25th. Calgary's penalty kill ranks 8th."
+   }
+  ],
+  "hashtags": "#Flames #GoBolts",
+  "written_by": "claude-sonnet-5-5",
+  "v2_ladder_title": "Tampa Bay is 2nd in 5-on-5 shot share",
+  "v2_ladder_line": "Tampa Bay is 2nd in shot share and 6th in high-quality shots. Calgary is 16th in shot share, 29th in high-quality shots and 30th in goal share.",
+  "v2_little_title": "Tampa Bay is 15-1-1 when it scores first",
+  "v2_little_line": "Calgary is 5-15-1 when the other team scores first, 28th. It is last in power plays drawn minus given, at -23.",
+  "v2_finish_title": "Both are 4 to 5 goals short in December",
+  "v2_finish_line": "Goals scored minus the goals their chances usually produce, by month. Tampa Bay was even through November, then fell 4.8 behind in December.",
+  "v2_funnel_title": "Both teams take 35 shot attempts a game",
+  "v2_funnel_line": "Tampa Bay turns 11.8% into high-quality shots, 4.09 a game, and scores 2.27 at 5-on-5. Calgary turns 9.9%, gets 3.43 a game and scores 1.60.",
+  "v2_special_title": "Calgary's power play is under 4% lately",
+  "v2_special_line": "Calgary's power play is 22nd and under 4% over the last 10. Tampa Bay's is 25th and meets the 8th-best kill. The Lightning kill is 88% lately.",
+  "v2_goalies_title": "Vasilevskiy has saved 4.3 more than average",
+  "v2_goalies_line": "Over the last 10, Vasilevskiy saved 4.3 more goals than an average goalie would on the same shots. Wolf saved 2.5 more. Neither start is confirmed.",
+  "card2_title": "",
+  "card2_line": "",
+  "card3_title": "",
+  "card3_line": "",
+  "card4_title": "",
+  "card4_line": "",
+  "card5_title": "",
+  "card5_line": ""
+ }
+}

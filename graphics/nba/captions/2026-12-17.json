@@ -1,0 +1,43 @@
+{
+ "nba-standings": {
+  "text": "NBA standings through Dec 16\n\nThe Celtics have won seven straight, the hottest run in the league right now. Boston leads the East, and San Antonio leads the West.\n\n#FinePrintSports #NBA #DifferentHere #PorVida",
+  "alt": "The Fine Print NBA standings through Dec 16: both conferences with record, win percentage, games back, points for and against, differential, last 10, streak, wins above or below what the margin predicts, and projected wins. Play-in seeds 7 to 10 are shaded gold, teams outside are gray. Boston lead the East at 19-8; San Antonio lead the West at 23-5.",
+  "png": "standings/nba_standings_2026-12-17.png",
+  "headline": "NBA standings through Dec 16",
+  "facts": {
+   "east_leader": [
+    "Celtics",
+    "19-8"
+   ],
+   "west_leader": [
+    "Spurs",
+    "23-5"
+   ],
+   "hottest": [
+    "Celtics",
+    "19-8",
+    "W7",
+    "8-2"
+   ]
+  },
+  "plain": "The Celtics (19-8) lead the East and the Spurs (23-5) lead the West. The Celtics (19-8) have won 7 straight, the best run in the league right now."
+ },
+ "nba-tonight": {
+  "text": "NBA tonight: 3 games, Thursday Dec 17\n\nPortland is on the road but has the better record. The Trail Blazers (15-11) head to Indiana, which is 11-15, in the game to watch at 7:00 ET.\n\n#FinePrintSports #NBA #RipCity #YesCers",
+  "alt": "The Fine Print NBA schedule for Thursday, Dec 17: 3 games with tip times (ET), records and seeds. Each featured game lists both teams' season numbers, their rank among the 30 teams, and a last-10 trend arrow, with a one-line modeled winner and projected score. Game of the Night: Portland at Indiana.",
+  "png": "tonight/nba_tonight_2026-12-17.png",
+  "headline": "NBA tonight: 3 games, Thursday Dec 17",
+  "facts": {
+   "games": 3,
+   "game_of_the_night": [
+    "Trail Blazers",
+    "15-11",
+    "Pacers",
+    "11-15",
+    "7:00 ET"
+   ],
+   "why": []
+  },
+  "plain": "Game of the Night: the Trail Blazers (15-11) at the Pacers (11-15), 7:00 ET."
+ }
+}

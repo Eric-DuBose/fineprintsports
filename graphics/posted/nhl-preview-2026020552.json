@@ -1,0 +1,75 @@
+{
+  "x": [
+    "https://x.com/i/status/2133675670634958980",
+    "https://x.com/i/status/2133675675320029670",
+    "https://x.com/i/status/2133675679812112652",
+    "https://x.com/i/status/2133675685084344649"
+  ],
+  "x_done": true,
+  "bluesky": [
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4vgd3dwmg2d",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4vgd5a5e62c",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4vgd6u3qk2q",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4vgda472f2v"
+  ],
+  "bsky_refs": [
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4vgd3dwmg2d",
+      "cid": "bafyreigegkbdaeuzcbjyl3redlvrb4igyj72jqke32epdqqazzwkmiyo54"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4vgd5a5e62c",
+      "cid": "bafyreifcv65t7ib36ok25xbgiqips5gabvgagblqgbrobxcdgv3zgz3veu"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4vgd6u3qk2q",
+      "cid": "bafyreidx7vk5bbrp4af7jbgv7jrh3yydmbslo7vh25kbk6ye2umke3v6vu"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4vgda472f2v",
+      "cid": "bafyreifxzykqxjkjov4x7ljnkfjrllhat6tv3jh47vy2euwhekkffz2bie"
+    }
+  ],
+  "bluesky_done": true,
+  "updated_at": "2026-12-17T21:28:26.598956+00:00",
+  "copy_editor": [
+    {
+      "verdict": "FIX",
+      "problems": [
+        "Claims 'First meeting this season' but the h2h list includes a 2025-26 season game (OT win for CGY, gid 2025021116) and a 2025-26 TBL win; the season-meeting claim can't be verified for this season and may be wrong. The dates shown are 2026 in recent games, so the 2025-26 meetings are likely last season, but the fact is not checkable as written.",
+        "Repeats the headline number and the 2.00 vs 3.15 figures in the story, which duplicates the graphic headline and subtext.",
+        "Reads as a flat restatement of the card with no fresh hook; the thread's first post can use the real stat that Tampa Bay is 3-5-2 in its last 10 and lost 6-2 Tuesday."
+      ],
+      "before": "🧵 1/4\nCalgary at Tampa Bay, 7:00 PM ET in Tampa. The Lightning have scored 20 goals in their last 10 games. That is 2.00 a game, down from 3.15 for the season. First meeting this season.\n#Flames #GoBolts #NHL",
+      "after": "🧵 1/4\n\nCalgary visits Tampa Bay at 7:00 PM ET. The Lightning are 3-5-2 in their last 10 and lost 6-2 in Pittsburgh on Tuesday. Calgary has the league's 30th-ranked offense.\n\n#Flames #GoBolts #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "FIX",
+      "problems": [
+        "The story runs three sentences and packs in four stats. The gate wants one or two short sentences a casual fan gets in one read.",
+        "It repeats the card's headline (15-1-1) and then the subhead, so there is no separate hook. The numbers are all correct, but the post needs one clear point."
+      ],
+      "before": "🧵 2/4\nTampa Bay is 15-1-1 when it scores first. Calgary scores first in 14 of 35 games, 27th in the NHL, and is 5-15-1 when the other team does. Calgary is last in power plays drawn minus given, at -23.\n#Flames #GoBolts #NHL",
+      "after": "🧵 2/4\n\nCalgary is 5-15-1 when the other team scores first, 28th in the league. It is also last in power plays drawn minus given, at -23.\n\n#Flames #GoBolts #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "PASS",
+      "problems": [],
+      "before": "🧵 3/4\nAt 5-on-5, Tampa Bay is 2nd in the league in shot share and 6th in high-quality shots. Calgary is 29th in high-quality shots and 30th in goal share.\n#Flames #GoBolts #NHL",
+      "after": "🧵 3/4\nAt 5-on-5, Tampa Bay is 2nd in the league in shot share and 6th in high-quality shots. Calgary is 29th in high-quality shots and 30th in goal share.\n#Flames #GoBolts #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "FIX",
+      "problems": [
+        "The story runs three sentences. The rule is one or two short sentences, and it mostly repeats the graphic's subhead.",
+        "The 8th-ranked Calgary kill adds a third point to a post that should have one hook: the Calgary power play under 4%."
+      ],
+      "before": "🧵 4/4\nCalgary's power play is 22nd and under 4% in its last 10 games. Tampa Bay's kill has been 88% over that stretch. The Lightning power play is 25th and meets a Calgary kill that ranks 8th.\n#Flames #GoBolts #NHL",
+      "after": "🧵 4/4\n\nCalgary's power play is under 4% in its last 10 games. Tampa Bay's kill is 88% over that stretch, and the Lightning power play ranks 25th.\n\n#Flames #GoBolts #NHL",
+      "model": "claude-sonnet-5-5"
+    }
+  ]
+}

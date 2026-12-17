@@ -1,0 +1,15 @@
+{
+  "x": "https://x.com/i/status/2133393214027751591",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4thlzq62j2v",
+  "updated_at": "2026-12-17T02:45:55.992935+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "\"The most by anyone in the game\" can't be checked. The graphic and facts only show Oubre's 33 as part of the Pacers' bench total, with no individual bench scoring for either team.",
+      "The 51% pregame chance is nearly a coin flip, so it isn't a surprising hook. The game's real hook (an early 46% low point, then a 25-point lead) is in the facts and graphic."
+    ],
+    "before": "Pacers 129, Warriors 106\n\nOur model had Indiana at a 51% chance before tip. Kelly Oubre Jr. put up 33 points, the most by anyone in the game.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #YesCers #DubNation",
+    "after": "Pacers 129, Warriors 106\n\nIndiana was down 2 early and had a 46% win chance. Kelly Oubre Jr. scored 33, and the Pacers led 96-71 after three quarters.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #YesCers #DubNation",
+    "model": "claude-sonnet-5-5"
+  }
+}

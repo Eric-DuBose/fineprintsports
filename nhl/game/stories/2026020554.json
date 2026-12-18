@@ -1,0 +1,25 @@
+{
+ "fine_print": "Los Angeles outshot Pittsburgh 44-14 and won the expected-goals battle 4.29 to 2.05. Pittsburgh's win chance peaked at 86% with 7:06 left, and Erik Haula's overtime goal came at 4:45.",
+ "vt": "Replaying every shot at league-average goaltending, Los Angeles wins 82.7% of the time. Pittsburgh goalie Sergei Murashov saved 1.3 more goals than expected, which ranks at the 80th percentile of NHL starts.",
+ "post": "Pittsburgh's win chance peaked at 86% with 7:06 left. Los Angeles still won in overtime. The graphic shows how the odds moved after each goal.",
+ "alt": "Recap graphic for the Los Angeles Kings and Pittsburgh Penguins overtime game. Pittsburgh's win chance peaked at 86% with 7:06 left. Los Angeles took 44 shots on goal to Pittsburgh's 14 and posted 4.29 expected goals to 2.05. Sergei Murashov made 41 saves on 44 shots. Los Angeles has an 82.7% Deserve to Win rating.",
+ "calls": [
+  [
+   "86%",
+   "Pittsburgh's best win chance, with 7:06 left"
+  ],
+  [
+   "41-44",
+   "Saves by Sergei Murashov on 44 shots"
+  ],
+  [
+   "4.29",
+   "Expected goals for Los Angeles, to 2.05"
+  ],
+  [
+   "62%",
+   "Offensive zone time for Los Angeles"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

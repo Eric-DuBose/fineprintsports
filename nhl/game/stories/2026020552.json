@@ -1,0 +1,25 @@
+{
+ "fine_print": "Calgary's win chance peaked at 95% with 1:00 left, and Anthony Cirelli tied it before Zemgus Girgensons won it in overtime.",
+ "vt": "Replaying every shot at league-average goaltending, Tampa Bay wins 67.4% of the time. Its four goals came on 3.40 expected goals, a little above the chances it created.",
+ "post": "Calgary's win chance hit 95% with 1:00 left. Tampa Bay tied it and won in overtime. Open the graphic for the shot numbers behind it.",
+ "alt": "Recap graphic for Calgary at Tampa Bay. Tampa Bay won 4-3 in overtime. Calgary's win chance peaked at 95% with 1:00 left. Shots on goal: Tampa Bay 42, Calgary 27. Unblocked shot attempts: Tampa Bay 56, Calgary 41. Expected goals (xG): Tampa Bay 3.40, Calgary 3.21. Deserve to Win: Tampa Bay 67.4%, Calgary 32.6%.",
+ "calls": [
+  [
+   "95%",
+   "Calgary's win chance with 1:00 left, before Cirelli tied it"
+  ],
+  [
+   "56-41",
+   "Unblocked shot attempts, Tampa Bay to Calgary"
+  ],
+  [
+   "67.4%",
+   "Tampa Bay's Deserve to Win share, Calgary at 32.6%"
+  ],
+  [
+   "38-42",
+   "Wolf's saves on 42 shots, 31st percentile of NHL starts"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

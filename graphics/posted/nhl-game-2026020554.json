@@ -1,0 +1,12 @@
+{
+  "x": "https://x.com/i/status/2133766227235316097",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4w2ghpkhs2z",
+  "updated_at": "2026-12-18T03:28:09.887564+00:00",
+  "copy_editor": {
+    "verdict": "PASS",
+    "problems": [],
+    "before": "Kings 3, Penguins 2 (OT)\n\nPittsburgh's win chance peaked at 86% with 7:06 left. Los Angeles still won in overtime. The graphic shows how the odds moved after each goal.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #GoKingsGo #LetsGoPens",
+    "after": "Kings 3, Penguins 2 (OT)\n\nPittsburgh's win chance peaked at 86% with 7:06 left. Los Angeles still won in overtime. The graphic shows how the odds moved after each goal.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #GoKingsGo #LetsGoPens",
+    "model": "claude-sonnet-5-5"
+  }
+}

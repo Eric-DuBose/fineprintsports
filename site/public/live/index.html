@@ -29,6 +29,7 @@ nav.tabs{display:flex;gap:6px 18px;flex-wrap:wrap;align-items:center;padding:0 0
 .seg button{border:0;background:none;padding:8px 16px;min-height:40px;cursor:pointer;font-weight:600;font-size:15px}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .seg button:focus-visible,.chip:focus-visible,th button:focus-visible,tr.row:focus-visible,.gcard:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.seg button[disabled]{opacity:.4;cursor:default}
 .seg.sm button{padding:6px 12px;min-height:36px;font-size:14px}
 main{padding-bottom:48px}
 .kick{color:var(--acc);font-weight:700;font-size:13px;letter-spacing:.06em;margin:22px 0 4px}
@@ -287,7 +288,7 @@ function dayView(day){
    <div class="ctl"><div class="seg sm" role="group" aria-label="League"><button data-dlg="all" aria-pressed="${st.lg==='all'}">Both</button><button data-dlg="nhl" aria-pressed="${st.lg==='nhl'}">NHL</button><button data-dlg="nfl" aria-pressed="${st.lg==='nfl'}">NFL</button></div>
    <div class="seg sm" role="group" aria-label="Order"><button data-dsort="time" aria-pressed="${st.sort==='time'}">By start</button><button data-dsort="upset" aria-pressed="${st.sort==='upset'}">Biggest upsets</button><button data-dsort="close" aria-pressed="${st.sort==='close'}">Closest on merit</button></div></div>
    ${showF?`<section class="blk"><div class="bh"><h2>NFL</h2><p><a href="#nfl/league/${nfl[0].week}">Week ${nfl[0].week} standings and odds</a></p></div><div class="cards">${order(nfl).map(nflCard).join('')}</div></section>`:''}
-   ${showN?`<section class="blk"><div class="bh"><h2>NHL</h2><p><a href="#nhl/league/${day}">Standings through ${esc(fmtDate(day))}</a></p></div><div class="cards">${order(nhl).map(nhlCard).join('')}</div></section>`:''}
+   ${showN?`<section class="blk"><div class="bh"><h2>NHL</h2><p>${nhl.some(isUp)?`<a href="#nhl/league">Latest standings</a>`:`<a href="#nhl/league/${day}">Standings through ${esc(fmtDate(day))}</a>`}</p></div><div class="cards">${order(nhl).map(nhlCard).join('')}</div></section>`:''}
    ${!showN&&!showF?'<p class="sub" style="margin-top:20px">No games in this league that day.</p>':''}
    <p class="note">Deserved: each team's chance to win if every shot (NHL) or possession (NFL) were replayed with average luck. Pregame: our model's win chance that morning. Tap a game for the full recap and the preview.</p>`;
 }

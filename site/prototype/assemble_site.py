@@ -142,5 +142,6 @@ for g in nfl_games:
 colors = jl(ROOT / "site/prototype/data/colors.json")["pressbox"]["nhl"]
 (OUT / "index.json").write_text(json.dumps(dict(days=days, colors=colors, nhl=nhl_days, nfl=nfl_games, nfl_weeks=sorted(weeks),
                                                 teams=dict(nhl=teams_nhl, nfl=teams_nfl)), separators=(",", ":")))
-(OUT / "nfl/base.json").write_text((OUT / "nfl/nfl_standings.json").read_text())
+if (OUT / "nfl/nfl_standings.json").exists():
+    (OUT / "nfl/base.json").write_text((OUT / "nfl/nfl_standings.json").read_text())
 print("nhl games", len(games), "nfl games", len(nfl_games), "league days", len(league["days"]))

@@ -1,0 +1,25 @@
+{
+ "fine_print": "New Jersey beat Toronto 2-1 with 21 shots to 20. Toronto had 53% of the offensive zone time, and Hellebuyck saved 1.3 goals more than expected on 20 shots.",
+ "vt": "Replaying every shot at league-average goaltending, Toronto wins 50.2% of the time. Hellebuyck saved 1.3 goals more than expected, and New Jersey scored 2 on 2.91 expected goals.",
+ "post": "Toronto had 53% of the offensive zone time. Hellebuyck stopped 19 of 20 shots for New Jersey. Open the graphic for the chance-by-chance breakdown.",
+ "alt": "Recap graphic for Maple Leafs 1, Devils 2. New Jersey won the expected goals battle 2.91 to 2.31. Toronto had 53% of offensive zone time and 39 unblocked shot attempts to New Jersey's 36. Hellebuyck made 19 saves on 20 shots, 1.3 goals saved above expected. Toronto's peak win chance was 19% with 7:48 left in the first. Deserve to Win meter: Toronto 50.2%, New Jersey 49.8%.",
+ "calls": [
+  [
+   "+1.3",
+   "Goals Hellebuyck saved above expected, on 20 shots"
+  ],
+  [
+   "53%",
+   "Toronto's share of offensive zone time"
+  ],
+  [
+   "39-36",
+   "Unblocked shot attempts, Toronto ahead"
+  ],
+  [
+   "19%",
+   "Toronto's peak win chance, 7:48 left in the 1st"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

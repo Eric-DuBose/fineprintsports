@@ -1,0 +1,25 @@
+{
+ "fine_print": "Ottawa was a 78% pregame favorite and peaked at a 58% win chance early in the first. Chicago still had 4.84 expected goals (xG) to Ottawa's 1.93, and the Blackhawks outshot them 30-23.",
+ "vt": "Replaying every shot at league-average goaltending, Chicago wins 82.7% of the time. Chicago scored five on 4.84 expected goals, and Commesso's 0.93 goals saved above expected kept Ottawa to one.",
+ "post": "Our model had Ottawa at 78% before puck drop. Chicago still created far more chances, and the graphic has the numbers behind it.",
+ "alt": "Graphic for Blackhawks 5, Senators 1 showing a Deserve to Win meter at 82.7% for Chicago. Chicago had 4.84 expected goals to Ottawa's 1.93. Ottawa's pregame win chance was 78%, peaking at 58% early in the first. Shots on goal were 30-23 for Chicago. Commesso saved 22 of 23 shots, 0.93 goals saved above expected.",
+ "calls": [
+  [
+   "78%",
+   "Ottawa's pregame win chance, Chicago's was 22%"
+  ],
+  [
+   "4.84",
+   "Expected goals for Chicago, to 1.93 for Ottawa"
+  ],
+  [
+   "0.93",
+   "Goals saved above expected for Commesso, 22 saves on 23 shots"
+  ],
+  [
+   "46-31",
+   "Unblocked shot attempts, Chicago ahead of Ottawa"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

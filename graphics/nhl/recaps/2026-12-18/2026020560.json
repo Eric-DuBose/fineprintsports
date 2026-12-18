@@ -1,0 +1,113 @@
+{
+ "text": "Blackhawks 5, Senators 1\n\nOur model had Ottawa at 78% before puck drop. Chicago still created far more chances, and the graphic has the numbers behind it.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Blackhawks #GoSensGo",
+ "text_bsky": "Blackhawks 5, Senators 1\n\nOur model had Ottawa at 78% before puck drop. Chicago still created far more chances, and the graphic has the numbers behind it.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Blackhawks #GoSensGo",
+ "alt": "Graphic for Blackhawks 5, Senators 1 showing a Deserve to Win meter at 82.7% for Chicago. Chicago had 4.84 expected goals to Ottawa's 1.93. Ottawa's pregame win chance was 78%, peaking at 58% early in the first. Shots on goal were 30-23 for Chicago. Commesso saved 22 of 23 shots, 0.93 goals saved above expected.",
+ "game_id": "2026020560",
+ "png": "2026020560.png",
+ "facts": {
+  "game_id": 2026020560,
+  "final": "Blackhawks 5, Senators 1",
+  "winner": "Chicago",
+  "loser": "Ottawa",
+  "home": "Ottawa",
+  "away": "Chicago",
+  "game_of_the_night": false,
+  "records_after": {
+   "Chicago": "13-20-2, 28 pts",
+   "Ottawa": "22-10-5, 49 pts"
+  },
+  "shots_on_goal": {
+   "Chicago": 30,
+   "Ottawa": 23
+  },
+  "unblocked_shots": {
+   "Chicago": 46,
+   "Ottawa": 31
+  },
+  "xg_all": {
+   "Chicago": 4.84,
+   "Ottawa": 1.93
+  },
+  "xg_5v5": {
+   "Chicago": 3.06,
+   "Ottawa": 0.99
+  },
+  "deserve_to_win_pct": {
+   "Chicago": 82.7,
+   "Ottawa": 17.3
+  },
+  "pregame_win_chance_pct": {
+   "Chicago": 22,
+   "Ottawa": 78
+  },
+  "loser_peak_win_chance": {
+   "pct": 58,
+   "when": "4:00 left in the first"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   58,
+   20,
+   2,
+   6,
+   0,
+   0
+  ],
+  "offensive_zone_time_pct": {
+   "Chicago": 55,
+   "Ottawa": 45
+  },
+  "faceoffs_won": {
+   "Chicago": 36,
+   "Ottawa": 29
+  },
+  "faceoff_impact_win_chance_points_to_away": -0.3,
+  "power_plays_goals": {
+   "Chicago": "4 (1)",
+   "Ottawa": "3 (0)"
+  },
+  "goalies": {
+   "OTT": [
+    {
+     "name": "L. Ullmark",
+     "saves": 25,
+     "shots": 29,
+     "gsax": 0.1,
+     "pctile_vs_nhl_starts": 50
+    }
+   ],
+   "CHI": [
+    {
+     "name": "D. Commesso",
+     "saves": 22,
+     "shots": 23,
+     "gsax": 0.93,
+     "pctile_vs_nhl_starts": 72
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Frank Nazar",
+    "team": "CHI",
+    "game_score": 2.21,
+    "line": "2 assists, 0.76 individual xG, 5 shots"
+   },
+   {
+    "name": "Oliver Moore",
+    "team": "CHI",
+    "game_score": 2.1,
+    "line": "2 goals, 1.16 individual xG, 4 shots"
+   },
+   {
+    "name": "Artyom Levshunov",
+    "team": "CHI",
+    "game_score": 1.88,
+    "line": "1 goal, 1 assist, 0.10 individual xG, 1 shot"
+   }
+  ]
+ },
+ "headline": "Blackhawks 5, Senators 1",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude"
+}

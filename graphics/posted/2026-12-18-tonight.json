@@ -1,0 +1,17 @@
+{
+  "x": "https://x.com/i/status/2133948930375450960",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4xcymyal72q",
+  "updated_at": "2026-12-18T15:34:09.041066+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Story only restates the schedule already in the graphic and headline. It has no hook that gives a casual fan a reason to open the graphic.",
+      "The Game of the Night sentence is a label, not a story. Carolina was shut out 1-0 in Utah last night and it ended a 5-game win streak, so the one thing worth opening the graphic for is checkable in the facts.",
+      "Chicago's 6-game losing streak is a checkable hook for the Germany game, but it is not used.",
+      "Foot hashtags lack Utah-style team tags for all teams, but the foot is code-added, so not edited here."
+    ],
+    "before": "NHL tonight: 8 games, Friday Dec 18\n\nChicago and Ottawa open the day in Düsseldorf, Germany at 1:00 ET. Game of the Night: Carolina at Colorado, 9:00 ET.\n\nTonight's Fine Print ⬇️\n#FinePrintSports #NHL #Blackhawks #GoSensGo #CarolinaCulture #GoAvsGo",
+    "after": "NHL tonight: 8 games, Friday Dec 18\n\nChicago has lost 6 straight and plays Ottawa in Düsseldorf at 1:00 ET. Carolina, shut out in Utah last night, visits Colorado at 9:00 ET.\n\nTonight's Fine Print ⬇️\n#FinePrintSports #NHL #Blackhawks #GoSensGo #CarolinaCulture #GoAvsGo",
+    "model": "claude-sonnet-5-5"
+  }
+}

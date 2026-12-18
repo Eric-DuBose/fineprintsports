@@ -1,0 +1,12 @@
+{
+  "x": "https://x.com/i/status/2134046618441711689",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4xyoqhhmj2z",
+  "updated_at": "2026-12-18T22:02:19.519133+00:00",
+  "copy_editor": {
+    "verdict": "PASS",
+    "problems": [],
+    "before": "NBA tonight: 12 games, Friday Dec 18\n\nThe Rockets have gone 8-2 in their last 10, and the Grizzlies have won three straight. Tip is at 8:00 ET.\n\n#FinePrintSports #NBA #AllFire #GrindCity",
+    "after": "NBA tonight: 12 games, Friday Dec 18\n\nThe Rockets have gone 8-2 in their last 10, and the Grizzlies have won three straight. Tip is at 8:00 ET.\n\n#FinePrintSports #NBA #AllFire #GrindCity",
+    "model": "claude-sonnet-5-5"
+  }
+}

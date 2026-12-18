@@ -1,0 +1,17 @@
+{
+  "x": "https://x.com/i/status/2133769571706319025",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4w367ntj32v",
+  "updated_at": "2026-12-18T03:41:26.805124+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "\"Expected goals\" is banned jargon for a caption.",
+      "\"The graphic shows why\" is a vague closer that tells the fan nothing.",
+      "The story misses the real hook: Detroit won despite being outplayed because Michal Postava stopped 23 of 24 shots.",
+      "\"More shots\" is unclear. Washington's edge was 24-23 on goal, which is thin."
+    ],
+    "before": "Red Wings 4, Capitals 1\n\nWashington had more shots and more expected goals. Our model gave the Capitals a 67% chance before puck drop. The graphic shows why.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #LGRW #ALLCAPS",
+    "after": "Red Wings 4, Capitals 1\n\nWashington outshot Detroit 24-23 and was a 67% favorite before puck drop. Michal Postava stopped 23 of 24 shots for the Red Wings.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #LGRW #ALLCAPS",
+    "model": "claude-sonnet-5-5"
+  }
+}

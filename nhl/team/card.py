@@ -91,33 +91,71 @@ GROUPS = [("5v5 performance", [("xgf", "Offense"), ("xga", "Defense")]),
           ("Special teams", [("ppf", "Power play"), ("pka", "Penalty kill")]),
           ("Finishing and goaltending", [("fin", "Finishing"), ("gsax", "Goaltending")]),
           ("Schedule", [("sos", "Schedule strength")])]
-FMT = {"xgf": "{:.2f}", "xga": "{:.2f}", "ppf": "{:.2f}", "pka": "{:.2f}", "fin": "{:+.2f}", "gsax": "{:+.2f}", "sos": "{:.3f}"}
+FMT = {"_": ""}
+FMT0 = {"xgf": "{:.2f}", "xga": "{:.2f}", "ppf": "{:.2f}", "pka": "{:.2f}", "fin": "{:+.2f}", "gsax": "{:+.2f}", "sos": "{:.3f}"}
+class _F(dict):
+    def __getitem__(self, k):
+        f = FMT0[k]
+        class S(str):
+            def format(self, v): return f.format(0.0 if abs(v) < 0.005 else v)
+        return S(f)
+FMT = _F()
 SUM = {"xgf": "5v5 offense", "xga": "5v5 defense", "ppf": "the power play", "pka": "the penalty kill", "fin": "finishing", "gsax": "goaltending"}
 
 
-def strip(k, t, stats):
-    vals = {x: stats[x][k]["v"] for x in stats}; lo, hi = min(vals.values()), max(vals.values())
-    flip = k in LOWER
-    X = lambda v: 8 + 476 * (((hi - v) if flip else (v - lo)) / ((hi - lo) or 1))
-    rk = stats[t][k]["rank"]; col = GOOD if rk <= 8 else (BAD if rk >= 25 else DARK)
-    if k == "sos": col = DARK
-    dots = "".join(f'<circle cx="{X(v):.1f}" cy="12" r="5" fill="#8B97A3"/>' for x, v in vals.items() if x != t)
-    return (f'<svg width="492" height="24"><line x1="8" x2="484" y1="12" y2="12" stroke="#B9C3CC" stroke-width="2"/>{dots}'
-            f'<circle cx="{X(vals[t]):.1f}" cy="12" r="11" fill="{col}" stroke="{PANEL}" stroke-width="2"/></svg>')
+def ladder(k, t, stats, C):
+    """Rank ladder: 32 slots, best on the right. Filled marker = season rank, ring = rank over the last 10 games."""
+    r = stats[t][k]["rank"]; vals10 = {x: stats[x][k]["l10"] for x in stats}
+    r10 = 1 + sum(1 for x, v in vals10.items() if (v < vals10[t] if k in LOWER else v > vals10[t]))
+    if k == "sos": r10 = 1 + sum(1 for x, v in vals10.items() if v > vals10[t])
+    W, x0, x1 = 500, 14, 486; X = lambda rk: x1 - (rk - 1) / 31 * (x1 - x0)
+    el = [f'<rect x="{X(8.5):.1f}" y="6" width="{x1 - X(8.5) + 6:.1f}" height="24" rx="5" fill="{GOOD}" fill-opacity=".12"/>',
+          f'<rect x="{x0 - 6}" y="6" width="{X(24.5) - x0 + 6:.1f}" height="24" rx="5" fill="{BAD}" fill-opacity=".10"/>']
+    el += [f'<line x1="{X(q):.1f}" x2="{X(q):.1f}" y1="{12 if q % 8 else 9}" y2="{24 if q % 8 else 27}" stroke="#9AA6B1" stroke-width="{2 if q in (1, 16, 32) else 1.2}"/>' for q in range(1, 33)]
+    if r10 != r:
+        a, b = X(r), X(r10); d = 1 if b > a else -1
+        el.append(f'<line x1="{a + d * 13:.1f}" x2="{b - d * 11:.1f}" y1="18" y2="18" stroke="{DARK}" stroke-width="2.5" stroke-dasharray="4 3"/>')
+    el.append(f'<circle cx="{X(r10):.1f}" cy="18" r="9" fill="{PANEL}" stroke="{DARK}" stroke-width="2.5"/>')
+    el.append(f'<circle cx="{X(r):.1f}" cy="18" r="13" fill="{C}" stroke="{PANEL}" stroke-width="2"/>'
+              f'<text x="{X(r):.1f}" y="24" text-anchor="middle" font-size="16" font-weight="800" fill="#fff">{r}</text>')
+    return f'<svg width="{W}" height="36">{"".join(el)}</svg>', r10
 
 
-def gbg(games):
-    W, H, n = 1000, 250, len(games); bw = W / n; mx = max(0.8, max(abs(g["net"]) for g in games)); mid = 120; sc = 95 / mx
-    svg = f'<svg width="{W}" height="{H}"><line x1="0" x2="{W}" y1="{mid}" y2="{mid}" stroke="{DARK}" stroke-width="1.5"/>'
+def tide(games, C):
+    """Season tide: running 5v5 xG difference (the chances) vs running goal difference (the scoreboard), game by game,
+    with a result chip per game underneath. The shaded gap is finishing plus goaltending."""
+    import itertools
+    n = len(games); W, H = 1000, 430; L, R, T, B = 56, 140, 30, 120
+    cx = list(itertools.accumulate(g["net"] for g in games)); cg = list(itertools.accumulate(g["g5"] for g in games))
+    lo, hi = min(0, *cx, *cg), max(0, *cx, *cg); pad = (hi - lo) * 0.08 + 1; lo -= pad; hi += pad
+    X = lambda i: L + i * (W - L - R) / max(n - 1, 1); Y = lambda v: T + (hi - v) / (hi - lo) * (H - T - B)
+    el = []
+    step = 10 if hi - lo > 40 else 5
+    for v in range(int(lo // step) * step, int(hi) + 1, step):
+        if lo <= v <= hi:
+            el.append(f'<line x1="{L}" x2="{W - R}" y1="{Y(v):.1f}" y2="{Y(v):.1f}" stroke="{"#5B6670" if v == 0 else "#C9D2DA"}" stroke-width="{1.6 if v == 0 else 1}"/>'
+                      f'<text x="{L - 10}" y="{Y(v) + 6:.1f}" text-anchor="end" font-size="17" font-weight="600" fill="{SUBT}">{v:+d}</text>')
+    poly = " ".join(f"{X(i):.1f},{Y(v):.1f}" for i, v in enumerate(cg)) + " " + " ".join(f"{X(i):.1f},{Y(v):.1f}" for i, v in reversed(list(enumerate(cx))))
+    el.append(f'<polygon points="{poly}" fill="{C}" fill-opacity=".13"/>')
+    el.append(f'<polyline points="{" ".join(f"{X(i):.1f},{Y(v):.1f}" for i, v in enumerate(cx))}" fill="none" stroke="{SUBT}" stroke-width="3" stroke-dasharray="7 5"/>')
+    el.append(f'<polyline points="{" ".join(f"{X(i):.1f},{Y(v):.1f}" for i, v in enumerate(cg))}" fill="none" stroke="{C}" stroke-width="4"/>')
+    el.append(f'<circle cx="{X(n - 1):.1f}" cy="{Y(cg[-1]):.1f}" r="6" fill="{C}"/><circle cx="{X(n - 1):.1f}" cy="{Y(cx[-1]):.1f}" r="5" fill="{SUBT}"/>')
+    yA, yB = Y(cg[-1]), Y(cx[-1])
+    if abs(yA - yB) < 44: m = (yA + yB) / 2; yA, yB = (m - 22, m + 22) if cg[-1] >= cx[-1] else (m + 22, m - 22)
+    el.append(f'<text x="{X(n - 1) + 14:.1f}" y="{yA + 7:.1f}" font-size="21" font-weight="800" fill="{C}">Goals {cg[-1]:+d}</text>')
+    el.append(f'<text x="{X(n - 1) + 14:.1f}" y="{yB + 7:.1f}" font-size="21" font-weight="800" fill="{SUBT}">Chances {cx[-1]:+.1f}</text>')
+    cy = H - B + 34; cw = min(26, (W - L - R) / n - 3)
     for i, g in enumerate(games):
-        x = i * bw + bw * 0.22; w = bw * 0.56; h = abs(g["net"]) * sc; col = GOOD if g["net"] >= 0 else BAD
-        y = mid - h if g["net"] >= 0 else mid
-        ly = y - 8 if g["net"] >= 0 else y + h + 20
-        svg += (f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{max(h, 1.5):.1f}" fill="{col}"/>'
-                f'<text x="{x + w / 2:.1f}" y="{ly:.1f}" text-anchor="middle" font-size="17" font-weight="700" fill="{col}">{g["net"]:+.2f}</text>'
-                f'<text x="{x + w / 2:.1f}" y="{H - 28}" text-anchor="middle" font-size="19" font-weight="800" fill="{DARK}">{g["opp"]}</text>'
-                f'<text x="{x + w / 2:.1f}" y="{H - 6}" text-anchor="middle" font-size="16" font-weight="700" fill="{GOOD if g["res"] == "W" else BAD}">{g["res"]}</text>')
-    return svg + "</svg>"
+        col = {"W": GOOD, "L": BAD, "OTL": "#C08A2B"}[g["res"]]
+        el.append(f'<rect x="{X(i) - cw / 2:.1f}" y="{cy}" width="{cw:.1f}" height="26" rx="4" fill="{col}"/>'
+                  f'<text x="{X(i):.1f}" y="{cy + 19}" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">{"OT" if g["res"] == "OTL" else g["res"]}</text>')
+        if i % 2 == 0 or n <= 20:
+            el.append(f'<text x="{X(i):.1f}" y="{cy + 50}" text-anchor="middle" font-size="13" font-weight="700" fill="{SUBT}">{g["opp"]}</text>')
+    months = {}
+    for i, g in enumerate(games): months.setdefault(g["date"][:7], i)
+    for m, i in months.items():
+        el.append(f'<text x="{X(i):.1f}" y="{cy + 74}" font-size="15" font-weight="800" fill="{DARK}">{pd.Timestamp(m + "-01").strftime("%B").upper()}</text>')
+    return f'<svg width="{W}" height="{H}">{"".join(el)}</svg>'
 
 
 def card(t, stats, lines, rk, rec):
@@ -139,8 +177,9 @@ def card(t, stats, lines, rk, rec):
             if k == "sos": col = DARK
             better = (r["l10"] < r["v"]) if k in LOWER else (r["l10"] > r["v"]); flat = abs(r["l10"] - r["v"]) < (0.005 if k == "sos" else 0.03)
             ar, ac = ("→", SUBT) if flat else (("▲", GOOD) if better else ("▼", BAD))
-            rows += (f'<div class="pr"><div class="pl">{lab}</div><div class="ps">{strip(k, t, stats)}</div><div class="pv">{FMT[k].format(r["v"])}</div>'
-                     f'<div class="pk" style="color:{col}">{rkt}</div><div class="pt"><span style="color:{ac}">{ar}</span> {FMT[k].format(r["l10"])}</div></div>')
+            lad, r10 = ladder(k, t, stats, C)
+            rows += (f'<div class="pr"><div class="pl">{lab}</div><div class="ps">{lad}</div><div class="pv">{FMT[k].format(r["v"])}</div>'
+                     f'<div class="pk" style="color:{col}">{rkt}</div><div class="pt"><span style="color:{ac}">{ar}</span> {FMT[k].format(r["l10"])}<span class="r10">{ordn(r10)} last 10</span></div></div>')
     ln = lines.get(t, {})
     def unit_rows(us):
         out = ""
@@ -158,15 +197,16 @@ def card(t, stats, lines, rk, rec):
         for fu, row in zip(ln["F"], ln["matrix"]):
             cells = ""
             for c in row:
-                if c["net60"] is None: cells += '<td><div class="cell none">-</div></td>'
+                if c["net60"] is None or c["toi"] < 5:
+                    cells += f'<td><div class="cell none"><span>{int(c["toi"])}:{int(round(c["toi"] % 1 * 60)):02d} TOI</span>too little time</div></td>'
                 else:
                     dash = " dash" if c["toi"] < 10 else ""
-                    cells += (f'<td><div class="cell{dash}" style="{tint(c["net60"])}"><span>{int(c["toi"])}:{int(round(c["toi"] % 1 * 60)):02d} TOI</span>'
+                    cells += (f'<td><div class="cell{dash}" style="{tint(c["net60"] * min(1, c["toi"] / 15))}"><span>{int(c["toi"])}:{int(round(c["toi"] % 1 * 60)):02d} TOI</span>'
                               f'<b>{c["net60"]:+.2f}</b><span>{c["xgf"]:.2f} - {c["xga"]:.2f}</span></div></td>')
             body += f'<tr><td class="who">{" · ".join(x.split(" ", 1)[-1] for x in fu["players"])}</td>{cells}</tr>'
         mx = (f'<div class="panel"><div class="ph"><h2>Lines with pairs</h2><div class="pnote">5v5 xG for minus against per 60 · time together</div></div>'
               f'<table class="mx"><tr><th class="who"></th>{head}</tr>{body}</table>'
-              f'<div class="fine">Cells: time together, net xG per 60, then xG for - against. Dashed = under 10 minutes. Shift data covers {ln.get("games", 0)} of {gp} games: a description, not a player rating.</div></div>')
+              f'<div class="fine">Cells: time together, net xG per 60, then xG for - against. Dashed = under 10 minutes, color faded below 15. Under 5 minutes is left blank. Shift data covers {ln.get("games", 0)} of {gp} games: a description, not a player rating.</div></div>')
     g = s["games"]; d0, d1 = g[0]["date"], g[-1]["date"]
     fmtd = lambda x: pd.Timestamp(x).strftime("%b %-d")
     css = f"""<style>{fontface()}
@@ -186,20 +226,22 @@ def card(t, stats, lines, rk, rec):
     .grp{{font-weight:700;font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:{SUBT};margin-top:10px;padding-top:6px;border-top:1px solid #C9D2DA}} .grp:first-of-type{{border:0}}
     .colh{{display:flex;font-weight:700;font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:{SUBT};margin-top:4px}}
     .pr{{display:flex;align-items:center;height:38px}} .pl{{width:220px;font-weight:600;font-size:25px}} .ps{{width:500px}}
-    .pv{{width:110px;text-align:right;font-weight:600;font-size:24px;color:#3A444D}} .pk{{width:120px;white-space:nowrap;text-align:right;font-weight:800;font-size:27px}} .pt{{width:100px;text-align:right;font-weight:700;font-size:20px;color:#3A444D}}
+    .pv{{width:110px;text-align:right;font-weight:600;font-size:24px;color:#3A444D}} .pk{{width:120px;white-space:nowrap;text-align:right;font-weight:800;font-size:27px}} .pt{{width:110px;text-align:right;font-weight:700;font-size:20px;color:#3A444D}} .r10{{display:block;font-size:13px;font-weight:600;color:{SUBT};letter-spacing:.04em}} .pr{{height:52px !important}} .leg{{display:flex;gap:28px;font-weight:700;font-size:18px;color:{SUBT};margin:6px 0 4px}} .leg i{{display:inline-block;width:14px;height:14px;border-radius:3px;margin:0 5px 0 10px;vertical-align:-1px}}
     .ut{{width:100%;border-collapse:collapse;margin-top:6px}} .ut th{{font-weight:700;font-size:15px;letter-spacing:.1em;text-transform:uppercase;color:{SUBT};text-align:right;padding:10px 10px 4px}}
     .ut td{{text-align:right;padding:6px 10px;font-weight:600;font-size:23px;border-bottom:1px solid #D3DAE1}} .ut .who{{text-align:left}} .ut td.who{{font-weight:700}} .ut td.net{{font-weight:800;border-radius:4px}}
     .mx{{width:100%;border-collapse:separate;border-spacing:8px 8px;margin-top:4px}} .mx th{{font-weight:800;font-size:20px;text-align:center}} .mx td.who{{font-weight:700;font-size:22px;width:270px}}
     .cell{{border-radius:8px;text-align:center;padding:6px 4px;line-height:1.15}} .cell b{{display:block;font-weight:800;font-size:34px}} .cell span{{display:block;font-weight:600;font-size:15px;color:#3A444D}}
-    .cell.dash{{outline:2px dashed #7B8794;outline-offset:-2px}} .cell.none{{border:1px solid #C9D2DA;color:{SUBT};font-size:24px;padding:22px 0}}
+    .cell.dash{{outline:2px dashed #7B8794;outline-offset:-2px}} .cell.none{{border:1px solid #C9D2DA;color:{SUBT};font-size:19px;font-weight:600;padding:20px 0}}
     .fine{{font-weight:500;font-size:15px;color:{SUBT};margin-top:6px;line-height:1.35}}
     .foot{{margin-top:14px;padding-top:10px;border-top:1px solid #B9C3CC;font-weight:500;font-size:16px;color:{SUBT};line-height:1.4;display:flex;justify-content:space-between;gap:20px}} .foot b{{color:{DARK}}}
     svg text{{font-family:BC,sans-serif}}
     </style>"""
     pace = round(s["ptsp"]["v"] * 164)
-    html = (f'<!doctype html><html><head><meta charset="utf-8">{css}</head><body><div class="card">'
-        f'<div class="mast"><b>The Fine Print</b><span>Team recap · season to date · through {fmtd(d1)}</span></div>'
-        f'<div class="hd">{logo(t, 96)}<div><div class="city">{city}</div><div class="nick">{nick}</div></div><div class="conf">{"Eastern" if t in EAST else "Western"} Conference<br>{rec["division"]} Division</div></div>'
+    top = lambda sub: (f'<!doctype html><html><head><meta charset="utf-8">{css}</head><body><div class="card">'
+        f'<div class="mast"><b>The Fine Print</b><span>{sub} · through {fmtd(d1)}</span></div>'
+        f'<div class="hd">{logo(t, 96)}<div><div class="city">{city}</div><div class="nick">{nick}</div></div><div class="conf">{"Eastern" if t in EAST else "Western"} Conference<br>{rec["division"]} Division</div></div>')
+    foot = lambda note: (f'<div class="foot"><div>{note}</div><div style="text-align:right;white-space:nowrap"><b>The Fine Print</b><br>Data: NHL · xG: house model</div></div></div></body></html>')
+    main = (top("Team recap · season to date") +
         f'<div class="tiles"><div class="tile c"><div class="k">Season record</div><div class="v">{rec["w"]}-{rec["l"]}-{rec["otl"]}</div><div class="s">{gp} games played</div></div>'
         f'<div class="tile"><div class="k">Fine Print power rank</div><div class="v">{ordn(rk[t]) if t in rk else "-"}</div><div class="s">of 16 in the East</div></div>'
         f'<div class="tile"><div class="k">Points pace</div><div class="v">{pace}</div><div class="s">over 82 games at this rate</div></div></div>'
@@ -209,14 +251,21 @@ def card(t, stats, lines, rk, rec):
         f'<div><b>{s["xgshare"]["v"]:.1%}</b><span>5v5 xG share · <em style="color:{GOOD if s["xgshare"]["rank"] <= 8 else (BAD if s["xgshare"]["rank"] >= 25 else DARK)}">{ordn(s["xgshare"]["rank"])}</em></span></div></div>'
         f'<div class="sum">{summ}</div>'
         f'<div class="panel"><div class="ph"><h2>Team performance</h2><div class="colh" style="margin:0"><div style="width:110px;text-align:right">Value</div><div style="width:120px;text-align:right">Rank</div><div style="width:100px;text-align:right">Last 10</div></div></div>'
-        f'<div class="colh"><div style="width:220px"></div><div style="width:500px;display:flex;justify-content:space-between;padding:0 8px"><span>◀ Worse</span><span style="text-transform:none;letter-spacing:.02em">Each dot is a team · each row on its own scale</span><span>Better ▶</span></div></div>{rows}</div>'
-        f'<div class="panel"><div class="ph"><h2>Game by game</h2><div class="pnote">5v5 xGF - xGA per game · last {len(g)} · {fmtd(d0)} to {fmtd(d1)}</div></div>{gbg(g)}</div>'
-        f'<div class="panel"><div class="ph"><h2>Lines and pairs</h2><div class="pnote">5v5 · per 60 minutes together</div></div>{lt}</div>'
-        + mx +
-        f'<div class="foot"><div>Offense xGF per game · Defense xGA per game · Power play xGF, penalty kill xGA per game · Finishing = goals minus xG · Goaltending = xGA minus GA (saved above expected) · '
-        f'Schedule = opponents\' points %. Ranks among 32 teams. Last 10 = the same stat over the last 10 games.</div><div style="text-align:right;white-space:nowrap"><b>The Fine Print</b><br>Data: NHL · xG: house model</div></div>'
-        f'</div></body></html>')
-    return html
+        f'<div class="colh"><div style="width:220px"></div><div style="width:500px;display:flex;justify-content:space-between;padding:0 8px"><span>◀ 32nd</span><span style="text-transform:none;letter-spacing:.02em">League rank · ● season · ○ last 10 games · shaded: top 8 and bottom 8</span><span>1st ▶</span></div></div>{rows}</div>'
+        + foot("Offense xGF per game · Defense xGA per game · Power play xGF, penalty kill xGA per game · Finishing = goals minus xG · Goaltending = xGA minus GA (saved above expected) · "
+               "Schedule = opponents' points %, 1st = hardest. Ranks among 32 teams. Last 10 = the same stat over the last 10 games, and its rank among the 32 teams' last 10."))
+    xs, gs = sum(x["net"] for x in g), sum(x["g5"] for x in g); gap = gs - xs
+    tide_line = (f"{city} is {gs:+d} in 5-on-5 goals and {xs:+.1f} in 5-on-5 chances (expected goals). "
+                 + ("The scoreboard is running ahead of the chances: finishing and goaltending are covering the difference." if gap > 6 else
+                    "The scoreboard is running behind the chances: the results have been tougher than the play." if gap < -6 else
+                    "The scoreboard and the chances tell the same story."))
+    tide_pg = (top("Season tide · every game") + f'<div class="sum" style="margin-top:16px">{tide_line}</div>'
+        f'<div class="panel"><div class="ph"><h2>The season tide</h2><div class="pnote">running totals · {fmtd(d0)} to {fmtd(d1)}</div></div>'
+        f'<div class="leg"><span style="color:{C}">━━ Goal difference, 5v5</span><span>╍╍ Chance difference, 5v5 xG</span><span><i style="background:{GOOD}"></i>Win <i style="background:{BAD}"></i>Loss <i style="background:#C08A2B"></i>OT loss</span></div>{tide(g, C)}</div>'
+        + foot("Running totals add each game to the one before. Both lines are 5-on-5, empty nets left out: goals for minus against, and expected goals for minus against. The shaded gap between them is finishing plus goaltending."))
+    lines_pg = (top("Lines and pairs · 5 on 5") + f'<div class="panel"><div class="ph"><h2>Lines and pairs</h2><div class="pnote">5v5 · per 60 minutes together</div></div>{lt}</div>' + mx
+        + foot(f"Shift data covers {ln.get('games', 0)} of {gp} games. Time together counts only 5v5 shifts of the same three forwards (or two defensemen). Small samples describe what happened, not a player rating."))
+    return {"card": main, "tide": tide_pg, "lines": lines_pg}
 
 
 NICK = {"ANA": "Ducks", "BOS": "Bruins", "BUF": "Sabres", "CAR": "Hurricanes", "CBJ": "Blue Jackets", "CGY": "Flames", "CHI": "Blackhawks", "COL": "Avalanche",
@@ -246,7 +295,10 @@ def main():
     stats = json.load(open(D / "team_stats.json")); lines = json.load(open(D / "lines.json")); rk, _ = power(stats)
     st = pd.read_csv(sorted((ROOT / "data").glob("standings_2026-*.csv"))[-1]).set_index("team")
     out = pathlib.Path(a.out); out.mkdir(parents=True, exist_ok=True)
-    asyncio.run(shoot({f"{t}.png": card(t, stats, lines, rk, st.loc[t]) for t in a.teams}, out))
+    pages = {}
+    for t in a.teams:
+        for k, h in card(t, stats, lines, rk, st.loc[t]).items(): pages[f"{t}_{k}.png"] = h
+    asyncio.run(shoot(pages, out))
 
 
 if __name__ == "__main__":

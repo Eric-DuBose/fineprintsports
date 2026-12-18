@@ -20,7 +20,7 @@ rows = []  # one row per team-game
 for g in G.itertuples():
     for tid, oid, home in ((g.home_id, g.away_id, 1), (g.away_id, g.home_id, 0)):
         gf, ga = (g.home_score, g.away_score) if home else (g.away_score, g.home_score)
-        rows.append(dict(gid=g.game_id, date=g.date, tid=tid, oid=oid, gf=gf, ga=ga,
+        rows.append(dict(gid=g.game_id, date=g.date, tid=tid, oid=oid, gf=gf, ga=ga, home=home,
                          pts=2 if gf > ga else (1 if g.last_period in ("OT", "SO") else 0)))
 T = pd.DataFrame(rows)
 s = sh[ne]
@@ -38,6 +38,8 @@ pkf = s[s.pk].groupby(["game_id", "team_id"]).xg.sum()   # xG a team makes while
 ppa = s[s.pp].groupby(["game_id", "opp"]).xg.sum()       # xG a team allows while the other side is on the power play
 # a team's penalty kill: xGA while it is short-handed = xG the opponent makes on the power play
 T["pka"] = [ppa.get((a, b), 0.0) for a, b in zip(T.gid, T.tid)]
+g5f = s[s.five].groupby(["game_id", "team_id"]).goal.sum(); g5a = s[s.five].groupby(["game_id", "opp"]).goal.sum()
+T["g5f"] = [g5f.get((a, b), 0) for a, b in zip(T.gid, T.tid)]; T["g5a"] = [g5a.get((a, b), 0) for a, b in zip(T.gid, T.tid)]
 T["fin"] = T.gf - T.xf; T["gsax"] = T.xa - T.ga   # finishing (goals above expected, for), goaltending (goals saved above expected)
 T = T.sort_values(["tid", "date", "gid"])
 fin = T.groupby("tid").agg(gp=("gid", "size"), pts=("pts", "sum"))
@@ -57,8 +59,8 @@ for tid in full.index:
         out[t][k] = dict(v=round(float(full[k][tid]), 3), rank=int(rk), l10=round(float(l10[k][tid]), 3))
     out[t]["gp"] = int(full.gp[tid])
 for tid in full.index:   # game by game: 5v5 xG for minus against, opponent, result (last 16)
-    d = T[T.tid == tid].tail(16)
-    out[ab[tid]]["games"] = [dict(date=str(r.date.date()), opp=ab[r.oid], res="W" if r.gf > r.ga else "L", net=round(r.x5f - r.x5a, 2)) for r in d.itertuples()]
+    d = T[T.tid == tid]
+    out[ab[tid]]["games"] = [dict(date=str(r.date.date()), opp=ab[r.oid], res="W" if r.gf > r.ga else ("OTL" if r.pts == 1 else "L"), gf=int(r.gf), ga=int(r.ga), g5=int(r.g5f - r.g5a), net=round(r.x5f - r.x5a, 2)) for r in d.itertuples()]
     sh_ = full.xgf / (full.xgf + full.xga)
     out[ab[tid]]["xgshare"] = dict(v=round(float(sh_[tid]), 3), rank=int(sh_.rank(ascending=False, method="min")[tid]))
 json.dump(out, open(OUT / "team_stats.json", "w"), indent=1)

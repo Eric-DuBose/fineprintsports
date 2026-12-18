@@ -1,0 +1,46 @@
+{
+ "nba-standings": {
+  "text": "NBA standings through Dec 17\n\nThe Celtics have won seven straight and lead the East at 19-8. The Spurs lead the West at 23-5.\n\n#FinePrintSports #NBA #DifferentHere #PorVida",
+  "alt": "The Fine Print NBA standings through Dec 17: both conferences with record, win percentage, games back, points for and against, differential, last 10, streak, wins above or below what the margin predicts, and projected wins. Play-in seeds 7 to 10 are shaded gold, teams outside are gray. Boston lead the East at 19-8; San Antonio lead the West at 23-5.",
+  "png": "standings/nba_standings_2026-12-18.png",
+  "headline": "NBA standings through Dec 17",
+  "facts": {
+   "east_leader": [
+    "Celtics",
+    "19-8"
+   ],
+   "west_leader": [
+    "Spurs",
+    "23-5"
+   ],
+   "hottest": [
+    "Celtics",
+    "19-8",
+    "W7",
+    "8-2"
+   ]
+  },
+  "plain": "The Celtics (19-8) lead the East and the Spurs (23-5) lead the West. The Celtics (19-8) have won 7 straight, the best run in the league right now."
+ },
+ "nba-tonight": {
+  "text": "NBA tonight: 12 games, Friday Dec 18\n\nHouston has won 8 of its last 10 and owns the better record. Memphis has won three straight, so both teams are rolling into the 8:00 ET tip.\n\n#FinePrintSports #NBA #AllFire #GrindCity",
+  "alt": "The Fine Print NBA schedule for Friday, Dec 18: 12 games with tip times (ET), records and seeds. Each featured game lists both teams' season numbers, their rank among the 30 teams, and a last-10 trend arrow, with a one-line modeled winner and projected score. Game of the Night: Houston at Memphis.",
+  "png": "tonight/nba_tonight_2026-12-18.png",
+  "headline": "NBA tonight: 12 games, Friday Dec 18",
+  "facts": {
+   "games": 12,
+   "game_of_the_night": [
+    "Rockets",
+    "20-7",
+    "Grizzlies",
+    "19-9",
+    "8:00 ET"
+   ],
+   "why": [
+    "The Rockets are 8-2 in their last 10.",
+    "The Grizzlies have won 3 straight."
+   ]
+  },
+  "plain": "Game of the Night: the Rockets (20-7) at the Grizzlies (19-9), 8:00 ET. The Rockets are 8-2 in their last 10."
+ }
+}

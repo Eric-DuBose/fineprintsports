@@ -57,7 +57,13 @@ def finals():
 
 
 def has_recap(gid, day):
-    return (GFX / day / f"{gid}.json").exists()
+    f = GFX / day / f"{gid}.json"
+    if not f.exists():
+        return False
+    try:   # a recap held only because the page did not fit is rebuilt on the next run (recap.py now squeezes to fit)
+        return not json.loads(f.read_text()).get("status", "").startswith("held: fits on the page")
+    except json.JSONDecodeError:
+        return True
 
 
 def candidates():
@@ -67,7 +73,7 @@ def candidates():
         # a final needs ~2h of game first; WAIT_MIN more lets ESPN settle the box score
         # ...and only games that tipped off in the last 7 hours, so a late start never back-fills a stale slate
         age = (now - start).total_seconds() / 60
-        if has_recap(gid, day) or age < 120 + WAIT_MIN or age > 7 * 60:
+        if has_recap(gid, day) or age < 120 + WAIT_MIN or age > 30 * 60:
             continue
         ids.append(gid)
     print(" ".join(ids))

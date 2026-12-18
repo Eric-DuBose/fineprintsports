@@ -27,27 +27,27 @@
    "SAC": []
   },
   "low": [
-   0.5830016635638611,
+   0.582995531713062,
    "Q2 10:31",
    -5
   ],
   "four_factors": {
-   "efg": 1.6501374277786969,
-   "tovr": 8.118054408345097,
-   "orbr": 0.1975626066301485,
-   "ftr": 1.3294624686997278
+   "efg": 1.6483526915248357,
+   "tovr": 8.032876688338845,
+   "orbr": 0.19860743070104886,
+   "ftr": 1.2968423507201652
   },
   "fine_print_margin": {
    "team": "OKC",
-   "points": 22.6
+   "points": 22.4
   },
   "luck3": {
-   "OKC": -13.221452328159643,
-   "SAC": -0.15798226164079843
+   "OKC": -13.256138355522847,
+   "SAC": -0.1916772596507652
   },
   "luckft": {
-   "OKC": -2.1584404426915214,
-   "SAC": 1.066939716423395
+   "OKC": -2.1625442970916,
+   "SAC": 1.0628324730876137
   },
   "win": "OKC",
   "lose": "SAC",
@@ -82,19 +82,19 @@
    ]
   },
   "expected_points": {
-   "OKC": 125.5,
-   "SAC": 102.9
+   "OKC": 125.4,
+   "SAC": 103.0
   },
   "rarity_top_pct": {
-   "p_low": 83.3,
-   "p_late": 84.4,
-   "p_big": 63.8,
-   "p_swing": 77.1
+   "p_low": 83.7,
+   "p_late": 84.7,
+   "p_big": 64.1,
+   "p_swing": 77.6
   },
   "deck": "Oklahoma City scored 33 in the third quarter, including a 13-0 run, and Shai Gilgeous-Alexander had 27 points and 5 assists. Its win chance had dipped to 58% while trailing by 5 in the second quarter.",
   "kicker": "Thunder's 13-0 third-quarter run decided it"
  },
  "headline": "Thunder 113, Kings 102",
  "png": "NBA Recap SAC at OKC.png",
- "status": "held: fits on the page"
+ "status": "auto"
 }

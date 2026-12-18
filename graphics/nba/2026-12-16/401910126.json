@@ -16,7 +16,7 @@
    "NY": []
   },
   "low": [
-   0.11159737719504603,
+   0.11159709435706455,
    "Q4 1:47",
    4
   ],
@@ -38,7 +38,7 @@
    ],
    [
     "Q4 0:26",
-    "Jeremiah Fears lost ball turnover (Josh Hart steals)",
+    "Jeremiah Fears lost ball turnover (Mikal Bridges steals)",
     -0.199
    ],
    [
@@ -48,22 +48,22 @@
    ]
   ],
   "four_factors": {
-   "efg": 3.505682337460944,
-   "tovr": -1.197329161133503,
-   "orbr": 0.6809102024738438,
-   "ftr": -1.4321036054593506
+   "efg": 3.502188255887304,
+   "tovr": -1.1846014992048242,
+   "orbr": 0.6845587141460925,
+   "ftr": -1.3964406258533546
   },
   "fine_print_margin": {
    "team": "NY",
-   "points": 3.4
+   "points": 3.3
   },
   "luck3": {
-   "NO": -0.16772580477132593,
-   "NY": 1.3859777060110456
+   "NO": -0.1916772596507652,
+   "NY": 1.3570950692446644
   },
   "luckft": {
-   "NO": 1.975146004938864,
-   "NY": -0.7538039630599229
+   "NO": 1.972935996160892,
+   "NY": -0.7562915471060094
   },
   "win": "NY",
   "lose": "NO",
@@ -98,19 +98,19 @@
    ]
   },
   "expected_points": {
-   "NO": 111.1,
+   "NO": 111.2,
    "NY": 114.5
   },
   "rarity_top_pct": {
-   "p_low": 15.1,
+   "p_low": 14.8,
    "p_late": 7.8,
-   "p_big": 9.1,
-   "p_swing": 9.4
+   "p_big": 9.3,
+   "p_swing": 9.8
   },
   "deck": "Knicks beat Pelicans 114-113 after trailing 111-107 with 1:47 left, when their win chance was 11%. Jalen Brunson's 13-foot jumper with 29.1 seconds left gave New York the lead.",
   "kicker": "Knicks' 11% chance with 1:47 left became a win"
  },
  "headline": "Knicks 114, Pelicans 113",
  "png": "NBA Recap NY at NO.png",
- "status": "held: fits on the page"
+ "status": "auto"
 }

@@ -22,27 +22,27 @@
    ]
   },
   "low": [
-   0.04332851847011543,
+   0.04332658268040657,
    "Q2 4:35",
    19
   ],
   "four_factors": {
-   "efg": -4.543577034917619,
-   "tovr": 6.292453677332893,
-   "orbr": 7.719443447769057,
-   "ftr": 0.7018816608974735
+   "efg": -4.543939712804137,
+   "tovr": 6.272037296140646,
+   "orbr": 7.749409629549095,
+   "ftr": 0.6994461461412133
   },
   "fine_print_margin": {
    "team": "ATL",
    "points": 11.5
   },
   "luck3": {
-   "DEN": -5.327148043565948,
-   "ATL": -8.03822105687777
+   "DEN": -5.320599451394928,
+   "ATL": -8.029671505987825
   },
   "luckft": {
-   "DEN": -0.1008182106329798,
-   "ATL": -0.20174327382636292
+   "DEN": -0.10097582589424903,
+   "ATL": -0.2022071921859947
   },
   "win": "ATL",
   "lose": "DEN",
@@ -83,13 +83,13 @@
   "rarity_top_pct": {
    "p_low": 4.5,
    "p_late": 37.4,
-   "p_big": 31.1,
-   "p_swing": 36.1
+   "p_big": 31.2,
+   "p_swing": 36.2
   },
   "deck": "Denver was a 61% pregame chance in our model. Atlanta fell to 4% in the second quarter, down 19, and Nickeil Alexander-Walker finished with 32 points in the 122-115 win.",
   "kicker": "Alexander-Walker's 32 points outlasted Denver"
  },
  "headline": "Hawks 122, Nuggets 115",
  "png": "NBA Recap ATL at DEN.png",
- "status": "held: fits on the page"
+ "status": "auto"
 }

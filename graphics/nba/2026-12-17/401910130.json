@@ -33,27 +33,27 @@
    ]
   },
   "low": [
-   0.4579589796722735,
+   0.45795909784127875,
    "Q1 11:39",
    0
   ],
   "four_factors": {
-   "efg": 10.214585176039497,
-   "tovr": -8.159524441572483,
-   "orbr": 4.708115952114304,
-   "ftr": -1.229513031727602
+   "efg": 10.214738427611698,
+   "tovr": -8.150004051076506,
+   "orbr": 4.698681893213238,
+   "ftr": -1.2277911025978347
   },
   "fine_print_margin": {
    "team": "IND",
-   "points": 0.0
+   "points": 0.1
   },
   "luck3": {
-   "IND": -7.27181241823488,
-   "POR": 0.07909831941230294
+   "IND": -7.256138355522847,
+   "POR": 0.09925068575633844
   },
   "luckft": {
-   "IND": -2.0533766514594625,
-   "POR": 0.04143546045057356
+   "IND": -2.053906175561938,
+   "POR": 0.04107015092829336
   },
   "win": "POR",
   "lose": "IND",
@@ -89,18 +89,18 @@
   },
   "expected_points": {
    "IND": 103.1,
-   "POR": 103.1
+   "POR": 103.0
   },
   "rarity_top_pct": {
-   "p_low": 69.5,
-   "p_late": 43.1,
-   "p_big": 51.9,
-   "p_swing": 41.3
+   "p_low": 69.6,
+   "p_late": 43.2,
+   "p_big": 52.0,
+   "p_swing": 41.5
   },
   "deck": "Portland's win chance bottomed at 46% in the first quarter. Deni Avdija scored 22 with 10 rebounds, and Ja Morant had 13 assists. Pascal Siakam and Obi Toppin hit late threes for Indiana.",
   "kicker": "Portland's 8-0 fourth-quarter run decided it"
  },
  "headline": "Trail Blazers 108, Pacers 100",
  "png": "NBA Recap POR at IND.png",
- "status": "held: fits on the page"
+ "status": "auto"
 }

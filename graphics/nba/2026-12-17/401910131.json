@@ -1,0 +1,128 @@
+{
+ "text": "76ers 111, Mavericks 108\n\nPhiladelphia had a 25% chance with 5:50 left. Tyrese Maxey finished with 31 points and the 76ers won.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #MadeForThis #MFFL",
+ "alt": "The Fine Print NBA recap: 76ers 111, Mavericks 108. Win-chance chart with the biggest swings, how rare the game was this season, every shot in order by quarter, deserved-to-win from shot quality, and each team's rotation. Philadelphia's win chance fell to 25% with 5:50 left, when it trailed by 5. Tyrese Maxey hit a 26-foot three with 53.5 seconds left for a 108-104 lead, and the 76ers held on 111-108.",
+ "gotn": false,
+ "facts": {
+  "game": "401910131",
+  "date": "2026-12-17",
+  "score": {
+   "PHI": 111,
+   "DAL": 108
+  },
+  "pregame_home": 0.56,
+  "pregame_margin_home": 2,
+  "pregame_injuries": {
+   "PHI": [
+    [
+     "Jaylen Brown",
+     "out",
+     2
+    ]
+   ],
+   "DAL": [
+    [
+     "P.J. Washington",
+     "out",
+     1
+    ]
+   ]
+  },
+  "low": [
+   0.2502932584771036,
+   "Q4 5:50",
+   -5
+  ],
+  "swings": [
+   [
+    "Q4 11:26",
+    "Santi Aldama makes 26-foot three point jumper (Walter Clayton Jr. assists)",
+    -0.08
+   ],
+   [
+    "Q4 5:41",
+    "LeBron James makes 25-foot three pointer",
+    0.104
+   ],
+   [
+    "Q4 4:53",
+    "Moussa Cisse shooting foul",
+    0.129
+   ],
+   [
+    "Q4 3:50",
+    "VJ Edgecombe makes 26-foot running pullup jump shot (LeBron James assists)",
+    0.146
+   ],
+   [
+    "Q4 0:53",
+    "Tyrese Maxey makes 26-foot three point jumper (Dean Wade assists)",
+    0.185
+   ]
+  ],
+  "four_factors": {
+   "efg": 5.499856177620075,
+   "tovr": 10.132539367530674,
+   "orbr": -12.72569182373351,
+   "ftr": 2.5994575964384112
+  },
+  "fine_print_margin": {
+   "team": "DAL",
+   "points": 3.1
+  },
+  "luck3": {
+   "PHI": 2.7930965080004047,
+   "DAL": -1.077085639529031
+  },
+  "luckft": {
+   "PHI": 0.6325642543576642,
+   "DAL": 2.218816639515868
+  },
+  "win": "PHI",
+  "lose": "DAL",
+  "nick": {
+   "PHI": "76ers",
+   "DAL": "Mavericks"
+  },
+  "gotn": false,
+  "records": {
+   "PHI": "19-9",
+   "DAL": "15-11"
+  },
+  "line_scores": {
+   "PHI": "25|34|29|23",
+   "DAL": "27|28|30|23"
+  },
+  "biggest_runs": [
+   "10-0 PHI Q3 6:27 to Q3 5:15",
+   "9-0 DAL Q1 2:45 to Q1 0:29",
+   "9-0 DAL Q3 8:48 to Q3 7:23"
+  ],
+  "cold_spells": {
+   "PHI": [
+    5,
+    "Q1 2:08",
+    "Q1 0:05"
+   ],
+   "DAL": [
+    7,
+    "Q1 5:11",
+    "Q1 2:50"
+   ]
+  },
+  "expected_points": {
+   "PHI": 107.8,
+   "DAL": 110.9
+  },
+  "rarity_top_pct": {
+   "p_low": 35.8,
+   "p_late": 10.3,
+   "p_big": 15.4,
+   "p_swing": 5.5
+  },
+  "deck": "Philadelphia's win chance fell to 25% with 5:50 left, when it trailed by 5. Tyrese Maxey hit a 26-foot three with 53.5 seconds left for a 108-104 lead, and the 76ers held on 111-108.",
+  "kicker": "Maxey's late three, and Flagg's 10 turnovers"
+ },
+ "headline": "76ers 111, Mavericks 108",
+ "png": "NBA Recap DAL at PHI.png",
+ "status": "held: fits on the page"
+}

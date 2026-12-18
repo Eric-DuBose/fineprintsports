@@ -1,0 +1,17 @@
+{
+  "x": "https://x.com/i/status/2133756234406772826",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4vy7gkvvj2q",
+  "updated_at": "2026-12-18T02:48:26.320660+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Story has three sentences; the rule is one or two short sentences.",
+      "\"Open the graphic for where the chances came from\" is generic filler, not a hook, and the closer adds nothing.",
+      "\"Our model had St. Louis at 45% before puck drop\" is checkable but flat. The surprising true thing is Boston's 31-26 shots edge in a loss and Swayman's rough night (9 saves on 14 shots), both in the facts.",
+      "Date and head check out: Blues 5, Bruins 3 matches the graphic and facts."
+    ],
+    "before": "Blues 5, Bruins 3\n\nBoston outshot St. Louis 31-26 and still lost. Our model had St. Louis at 45% before puck drop. Open the graphic for where the chances came from.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #STLBlues #NHLBruins",
+    "after": "Blues 5, Bruins 3\n\nBoston outshot St. Louis 31-26 and still lost. Jeremy Swayman saved 9 of 14 before DiPietro came in, and Mason McTavish scored twice for the Blues.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #STLBlues #NHLBruins",
+    "model": "claude-sonnet-5-5"
+  }
+}

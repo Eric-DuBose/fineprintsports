@@ -1,0 +1,18 @@
+# Post watchdog: goes red (GitHub emails the owner) when NBA has games but posts are held, stuck or missing.
+# Runs 3 times a day (UTC crons for EST). Reads committed files only; posts nothing.
+name: Post watch
+on:
+  schedule:
+    - cron: "30 5,13,20 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python social/watch.py

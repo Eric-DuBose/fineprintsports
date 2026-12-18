@@ -27,27 +27,27 @@
    "CLE": []
   },
   "low": [
-   0.2551703322668011,
+   0.25523321443894187,
    "Q1 8:13",
    2
   ],
   "four_factors": {
-   "efg": 11.570600142765914,
-   "tovr": 2.5660832403837155,
-   "orbr": -0.29303824012671315,
-   "ftr": 0.48053488040767084
+   "efg": 11.54988241605592,
+   "tovr": 2.53683277994919,
+   "orbr": -0.29461810959257884,
+   "ftr": 0.4682759825688707
   },
   "fine_print_margin": {
    "team": "CLE",
    "points": 0.1
   },
   "luck3": {
-   "ORL": 6.28905246345613,
-   "CLE": 17.611784313044687
+   "ORL": 6.292633973372583,
+   "CLE": 17.61493945273299
   },
   "luckft": {
-   "ORL": -0.07075573881641617,
-   "CLE": 1.662156136867818
+   "ORL": -0.07417611220689935,
+   "CLE": 1.6601097653975607
   },
   "win": "CLE",
   "lose": "ORL",
@@ -86,15 +86,15 @@
    "CLE": 111.8
   },
   "rarity_top_pct": {
-   "p_low": 36.6,
-   "p_late": 83.8,
+   "p_low": 36.7,
+   "p_late": 83.7,
    "p_big": 62.1,
-   "p_swing": 76.2
+   "p_swing": 76.4
   },
   "deck": "Cleveland won 130-112 after its win chance fell to 26% with 8:13 left in the first quarter. Orlando was missing Franz Wagner and Paolo Banchero, and James Harden had 26 points and 7 assists for Cleveland.",
   "kicker": "Cleveland's 12-0 first-quarter run set the tone"
  },
  "headline": "Cavaliers 130, Magic 112",
  "png": "NBA Recap CLE at ORL.png",
- "status": "held: fits on the page"
+ "status": "skipped: too old to post (Eric, Dec 18)"
 }

@@ -485,7 +485,11 @@ await p.goto('file://{HT.resolve()}');await p.waitForTimeout(300);
 await p.evaluate(()=>{{const ft=document.querySelector('.foot').getBoundingClientRect().top;const s=[...document.querySelectorAll('.sec')];
 const gap=ft-6-Math.max(...s.map(e=>e.getBoundingClientRect().bottom));const top=[...document.body.querySelectorAll(':scope > .two, :scope > .sec, :scope > div > .two, :scope > div > .sec')].slice(1);
 if(gap>8&&top.length){{const add=Math.min(gap/top.length,30);top.forEach(e=>{{e.style.marginTop=(parseFloat(getComputedStyle(e).marginTop)+add)+'px';}});}}}});
-const ov=await p.evaluate(()=>Math.max(...[...document.querySelectorAll('.sec')].map(e=>e.getBoundingClientRect().bottom))-document.querySelector('.foot').getBoundingClientRect().top);
+const measure=()=>p.evaluate(()=>Math.max(...[...document.querySelectorAll('.sec')].map(e=>e.getBoundingClientRect().bottom))-document.querySelector('.foot').getBoundingClientRect().top);
+let ov=await measure();
+/* a two-line deck or a long name list can push the rotation into the footer: squeeze spacing in steps until it clears by 3px (a held recap never posts) */
+for(const css of ['.rt td{{padding-top:1px!important;padding-bottom:1px!important}} .sec{{margin-top:10px!important}}','.deck{{font-size:18px!important;line-height:1.3!important}} .chip{{padding-top:8px!important;padding-bottom:8px!important}}','.rt td{{padding-top:0!important;padding-bottom:0!important}} .sec{{margin-top:7px!important}} .dbl{{margin:10px 0 8px!important}}']){{
+ if(ov<=-3)break; await p.addStyleTag({{content:css}}); ov=await measure();}}
 console.log('overlap px',ov.toFixed(1));await p.screenshot({{path:{json.dumps(str(OUT))}}});await b.close();}})();'''
 subprocess.run(["node", "-e", js], check=True)
 facts = {"game": GID, "date": DATE, "score": SC, "pregame_home": round(pre_h, 2), "pregame_margin_home": int(round(pre_m)),

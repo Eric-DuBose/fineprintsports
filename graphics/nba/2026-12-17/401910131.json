@@ -28,7 +28,7 @@
    ]
   },
   "low": [
-   0.2502932584771036,
+   0.2502926579213419,
    "Q4 5:50",
    -5
   ],
@@ -60,22 +60,22 @@
    ]
   ],
   "four_factors": {
-   "efg": 5.499856177620075,
-   "tovr": 10.132539367530674,
-   "orbr": -12.72569182373351,
-   "ftr": 2.5994575964384112
+   "efg": 5.499938693120369,
+   "tovr": 10.120716897705927,
+   "orbr": -12.700192255022166,
+   "ftr": 2.5958170642590876
   },
   "fine_print_margin": {
    "team": "DAL",
-   "points": 3.1
+   "points": 3.0
   },
   "luck3": {
-   "PHI": 2.7930965080004047,
-   "DAL": -1.077085639529031
+   "PHI": 2.808322740349235,
+   "DAL": -1.0627550679066022
   },
   "luckft": {
-   "PHI": 0.6325642543576642,
-   "DAL": 2.218816639515868
+   "PHI": 0.6322642367733309,
+   "DAL": 2.218500924030973
   },
   "win": "PHI",
   "lose": "DAL",
@@ -114,9 +114,9 @@
    "DAL": 110.9
   },
   "rarity_top_pct": {
-   "p_low": 35.8,
+   "p_low": 35.9,
    "p_late": 10.3,
-   "p_big": 15.4,
+   "p_big": 15.3,
    "p_swing": 5.5
   },
   "deck": "Philadelphia's win chance fell to 25% with 5:50 left, when it trailed by 5. Tyrese Maxey hit a 26-foot three with 53.5 seconds left for a 108-104 lead, and the 76ers held on 111-108.",
@@ -124,5 +124,5 @@
  },
  "headline": "76ers 111, Mavericks 108",
  "png": "NBA Recap DAL at PHI.png",
- "status": "held: fits on the page"
+ "status": "skipped: too old to post (Eric, Dec 18)"
 }

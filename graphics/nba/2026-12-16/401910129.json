@@ -28,7 +28,7 @@
    ]
   },
   "low": [
-   0.25842122040822324,
+   0.25842308508775824,
    "Q4 10:21",
    4
   ],
@@ -60,22 +60,22 @@
    ]
   ],
   "four_factors": {
-   "efg": -2.7013015095178226,
-   "tovr": -3.8063828864398066,
-   "orbr": -0.8509848336788884,
-   "ftr": 4.455991368518937
+   "efg": -2.6989712590929344,
+   "tovr": -3.7706145106283744,
+   "orbr": -0.8556670139370118,
+   "ftr": 4.308582800679327
   },
   "fine_print_margin": {
    "team": "MIN",
    "points": 0.5
   },
   "luck3": {
-   "MIN": 3.4989410089927393,
-   "LAL": 8.434811291274604
+   "MIN": 3.4860172609888274,
+   "LAL": 8.421556165116746
   },
   "luckft": {
-   "MIN": -1.5691489524095203,
-   "LAL": 2.288624279538066
+   "MIN": -1.570710983864526,
+   "LAL": 2.2869985869372442
   },
   "win": "LAL",
   "lose": "MIN",
@@ -114,15 +114,15 @@
    "LAL": 116.1
   },
   "rarity_top_pct": {
-   "p_low": 37.1,
-   "p_late": 8.4,
-   "p_big": 8.9,
-   "p_swing": 5.2
+   "p_low": 37.4,
+   "p_late": 8.5,
+   "p_big": 8.8,
+   "p_swing": 5.0
   },
   "deck": "The Lakers had a 26% chance with 10:21 left in the fourth. Austin Reaves scored 35 points, and his two free throws with 12.6 seconds left were the final points.",
   "kicker": "Reaves's last two free throws settled it"
  },
  "headline": "Lakers 121, Timberwolves 118",
  "png": "NBA Recap LAL at MIN.png",
- "status": "held: fits on the page"
+ "status": "skipped: too old to post (Eric, Dec 18)"
 }

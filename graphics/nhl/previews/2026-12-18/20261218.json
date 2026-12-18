@@ -1,0 +1,34 @@
+{
+ "game_id": 20261218,
+ "date": "2026-12-18",
+ "game": "roundup",
+ "start_utc": "2026-12-18 18:00:00+00:00",
+ "posts": [
+  {
+   "png": "out/preview/2026-12-18_roundup/cards/roundup_1.png",
+   "text": "The rest of tonight's NHL games: Chicago at Ottawa, Detroit at Philadelphia, Seattle at Pittsburgh.\n#NHL",
+   "text_bsky": "The rest of tonight's NHL games: Chicago at Ottawa, Detroit at Philadelphia, Seattle at Pittsburgh.\n#NHL",
+   "alt": "Chicago at Ottawa, 1:00 PM ET: our pick Ottawa 73%, projected final Ottawa 4, Chicago 1.",
+   "more": [
+    [
+     "out/preview/2026-12-18_roundup/cards/roundup_2.png",
+     "Detroit at Philadelphia, 7:00 PM ET: our pick Philadelphia 59%, projected final Philadelphia 3, Detroit 2."
+    ],
+    [
+     "out/preview/2026-12-18_roundup/cards/roundup_3.png",
+     "Seattle at Pittsburgh, 7:00 PM ET: our pick Pittsburgh 66%, projected final Pittsburgh 3, Seattle 2."
+    ]
+   ]
+  }
+ ],
+ "built_utc": "2026-12-18T15:10:48.702645+00:00",
+ "status": "auto",
+ "needs_review": [],
+ "facts": {
+  "games": [
+   "CHI@OTT",
+   "DET@PHI",
+   "SEA@PIT"
+  ]
+ }
+}

@@ -1,0 +1,122 @@
+{
+ "text": "Blues 5, Bruins 3\n\nBoston outshot St. Louis 31-26 and still lost. Our model had St. Louis at 45% before puck drop. Open the graphic for where the chances came from.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #STLBlues #NHLBruins",
+ "text_bsky": "Blues 5, Bruins 3\n\nBoston outshot St. Louis 31-26 and still lost. Our model had St. Louis at 45% before puck drop. Open the graphic for where the chances came from.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #STLBlues #NHLBruins",
+ "alt": "Recap graphic for St. Louis 5, Boston 3. It shows St. Louis winning the expected-goals battle 3.56 to 2.63 and a 59.0% Deserve to Win share in a replay at league-average goaltending. Boston took 31 shots on goal to St. Louis's 26. J. Swayman saved 9 of 14 for Boston, 3.2 goals below expected. The win chance chart shows St. Louis at 45% before puck drop and Boston peaking at 39%.",
+ "game_id": "2026020551",
+ "png": "2026020551.png",
+ "facts": {
+  "game_id": 2026020551,
+  "final": "Blues 5, Bruins 3",
+  "winner": "St. Louis",
+  "loser": "Boston",
+  "home": "Boston",
+  "away": "St. Louis",
+  "game_of_the_night": false,
+  "records_after": {
+   "St. Louis": "18-14-4, 40 pts",
+   "Boston": "19-14-1, 39 pts"
+  },
+  "shots_on_goal": {
+   "St. Louis": 26,
+   "Boston": 31
+  },
+  "unblocked_shots": {
+   "St. Louis": 42,
+   "Boston": 42
+  },
+  "xg_all": {
+   "St. Louis": 3.56,
+   "Boston": 2.63
+  },
+  "xg_5v5": {
+   "St. Louis": 2.61,
+   "Boston": 1.92
+  },
+  "deserve_to_win_pct": {
+   "St. Louis": 59.0,
+   "Boston": 41.0
+  },
+  "pregame_win_chance_pct": {
+   "St. Louis": 45,
+   "Boston": 55
+  },
+  "loser_peak_win_chance": {
+   "pct": 39,
+   "when": "17:00 left in the first"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   39,
+   24,
+   14,
+   19,
+   8,
+   3,
+   6,
+   2
+  ],
+  "offensive_zone_time_pct": {
+   "St. Louis": 55,
+   "Boston": 45
+  },
+  "faceoffs_won": {
+   "St. Louis": 27,
+   "Boston": 20
+  },
+  "faceoff_impact_win_chance_points_to_away": 5.7,
+  "power_plays_goals": {
+   "St. Louis": "2 (0)",
+   "Boston": "2 (0)"
+  },
+  "goalies": {
+   "BOS": [
+    {
+     "name": "J. Swayman",
+     "saves": 9,
+     "shots": 14,
+     "gsax": -3.23,
+     "pctile_vs_nhl_starts": 2
+    },
+    {
+     "name": "M. DiPietro",
+     "saves": 12,
+     "shots": 12,
+     "gsax": 1.4,
+     "pctile_vs_nhl_starts": 83
+    }
+   ],
+   "STL": [
+    {
+     "name": "J. Hofer",
+     "saves": 28,
+     "shots": 31,
+     "gsax": -0.37,
+     "pctile_vs_nhl_starts": 36
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Mason McTavish",
+    "team": "STL",
+    "game_score": 2.11,
+    "line": "2 goals, 0.28 individual xG, 4 shots"
+   },
+   {
+    "name": "Alexey Toropchenko",
+    "team": "STL",
+    "game_score": 1.65,
+    "line": "1 goal, 1 assist, 0.24 individual xG, 2 shots"
+   },
+   {
+    "name": "Pius Suter",
+    "team": "STL",
+    "game_score": 1.59,
+    "line": "2 assists, 0.47 individual xG, 0 shots"
+   }
+  ]
+ },
+ "headline": "Blues 5, Bruins 3",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude"
+}

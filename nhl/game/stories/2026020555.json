@@ -1,0 +1,25 @@
+{
+ "fine_print": "Washington won the expected goals (xG) battle 2.94 to 2.52 and outshot Detroit 24-23. Detroit turned its 2.52 into four goals, and Michal Postava stopped 23 of 24 shots.",
+ "vt": "Replaying every shot at league-average goaltending, Washington wins 66.5% of the time. Detroit's finishing is the difference: four goals on 2.52 expected.",
+ "post": "Washington had more shots and more expected goals. Our model gave the Capitals a 67% chance before puck drop. The graphic shows why.",
+ "alt": "Recap graphic for Detroit's 4-1 win over Washington. It shows expected goals (xG) of 2.94 for Washington and 2.52 for Detroit, shots on goal of 24-23 for Washington, and unblocked shot attempts of 49-33 for Washington. Michal Postava made 23 saves on 24 shots for Detroit, +1.9 goals saved above expected. The Deserve to Win meter reads Washington 66.5%, Detroit 33.5%.",
+ "calls": [
+  [
+   "49-33",
+   "Unblocked shot attempts, Washington over Detroit"
+  ],
+  [
+   "+1.9",
+   "Goals saved above expected by Michal Postava, 23 of 24"
+  ],
+  [
+   "55%",
+   "Offensive zone time for Washington, to Detroit's 45%"
+  ],
+  [
+   "34-28",
+   "Faceoffs won, Detroit over Washington"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

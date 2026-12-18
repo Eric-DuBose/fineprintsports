@@ -14,8 +14,10 @@ export const SITE = {
   ads: { enabled: false, preview: process.env.PREVIEW_SLOTS === "1" },
   sponsor: null as null | { name: string; url: string; line: string },
   credits: [
-    { label: "NHL results: Hockey-Reference and Sportradar, validated against official standings" },
-    { label: "NFL play-by-play: nflverse" },
+    { label: "NHL play-by-play, box scores and schedules: the NHL's public stats feed" },
+    { label: "NHL standings history: Hockey-Reference, checked against the official standings" },
+    { label: "NFL play-by-play, schedules and betting lines: nflverse (open data)" },
+    { label: "Team names, logos and colors belong to their teams and leagues. They appear only to identify teams; The Fine Print is not affiliated with or endorsed by the NHL, the NFL or any team." },
   ],
 };
 

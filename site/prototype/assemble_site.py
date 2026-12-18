@@ -1,6 +1,6 @@
 """Assemble the 14-day prototype indexes from the per-game exports (prototype only).
 
-    python3 site/prototype/assemble_site.py OUT_DIR      # OUT_DIR holds data/nhl and data/nfl from the exporters
+    python3 site/prototype/assemble_site.py OUT_DIR D0 D1 [TODAY]   # OUT_DIR holds data/nhl and data/nfl from the exporters
 
 Writes data/index.json (every game by day for both leagues, team list) and data/nhl/league.json (standings
 through each day with official and 3-2-1 points, points history, last-10, team metrics as of that day).
@@ -10,7 +10,8 @@ from datetime import date, timedelta
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 OUT = pathlib.Path(sys.argv[1]) / "data"
-D0, D1 = date(2026, 12, 1), date(2026, 12, 14)
+D0, D1 = date.fromisoformat(sys.argv[2]), date.fromisoformat(sys.argv[3])
+TODAY = sys.argv[4] if len(sys.argv) > 4 else None   # upcoming day: previews only, no results yet
 days = [(D0 + timedelta(i)).isoformat() for i in range((D1 - D0).days + 1)]
 
 
@@ -37,7 +38,29 @@ for g in games:
         P["ink"] = G["ink"]
         pv.write_text(json.dumps(P, separators=(",", ":"), default=str))
 
-# standings through each day (Nov 12 .. Dec 14) for the points race, rows for Dec 1..14
+# upcoming games (TODAY): previews with no result yet
+upcoming = []
+if TODAY:
+    for pv in sorted((OUT / "nhl/previews").glob("*.json")):
+        P = jl(pv)
+        if P["date"] != TODAY:
+            continue
+        h, a = P["home"], P["away"]
+        if "ink" not in P:
+            sys.path.insert(0, str(ROOT))
+            import build
+            build.PANEL_BG = build.THEMES["pressbox"]["bg"]   # paper background, same as the recap inks
+            ca, ch = build.team_inks(a, h)
+            P["ink"] = {a: ca, h: ch}
+            pv.write_text(json.dumps(P, separators=(",", ":"), default=str))
+        for t in (h, a):
+            teams_nhl.setdefault(t, dict(name=t, place=P["teams"][t]["name"]))
+        upcoming.append(dict(id=P["game_id"], start=P["start_utc"], home=h, away=a, ink=P["ink"], pick_home=P["sim"]["home_win"], upcoming=True))
+    if upcoming:
+        nhl_days[TODAY] = upcoming
+        days.append(TODAY)
+
+# standings through each day (from Nov 12) for the points race, rows for each day in the window
 def stand(d):
     p = ROOT / f"data/standings_{d}.csv"
     if not p.exists():
@@ -64,7 +87,7 @@ def results(team, thru):
     return out
 
 hist, rows_by_day = {}, {}
-d = date(2026, 11, 12)
+d = D0 - timedelta(19)
 while d <= D1:
     s = stand(d.isoformat())
     if s:
@@ -76,10 +99,8 @@ while d <= D1:
 
 # metrics as of each day: the newest preview-day snapshot on or before the next day (for the 14th, the first-slice file)
 asof = {p.stem: jl(p) for p in sorted((OUT / "nhl/asof").glob("*.json"))}
-final_std = jl("/home/claude/proto/data/nhl_standings.json")
-asof["2026-12-15"] = {t["team"]: dict(metrics=t["metrics"], last10=t["last10"], situations=t["situations"]) for t in final_std["teams"]}
 league = dict(days=[], hist=hist, divisions={})
-for day in days:
+for day in [x for x in days if x <= D1.isoformat()]:
     s = rows_by_day.get(day)
     if not s:
         continue
@@ -118,8 +139,8 @@ teams_nfl = {}
 for g in nfl_games:
     for t in (g["home"], g["away"]):
         teams_nfl.setdefault(t, dict(name=g["names"][t], place=g["places"][t], ink=g["ink"][t]))
-colors = jl("/home/claude/proto/data/colors.json")["pressbox"]["nhl"]
+colors = jl(ROOT / "site/prototype/data/colors.json")["pressbox"]["nhl"]
 (OUT / "index.json").write_text(json.dumps(dict(days=days, colors=colors, nhl=nhl_days, nfl=nfl_games, nfl_weeks=sorted(weeks),
                                                 teams=dict(nhl=teams_nhl, nfl=teams_nfl)), separators=(",", ":")))
-(OUT / "nfl/base.json").write_text(pathlib.Path("/home/claude/proto/data/nfl_standings.json").read_text())
+(OUT / "nfl/base.json").write_text((OUT / "nfl/nfl_standings.json").read_text())
 print("nhl games", len(games), "nfl games", len(nfl_games), "league days", len(league["days"]))

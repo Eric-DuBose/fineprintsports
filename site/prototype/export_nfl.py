@@ -32,7 +32,7 @@ D = pd.read_pickle(NFL / "data/pbp_2026_house.pkl")
 TC = pd.read_csv(NFL / "ref/teamcolors.csv").drop_duplicates("team").set_index("team")
 TEAMS = pd.read_csv(NFL / "ref/teams.csv").sort_values("season").drop_duplicates("team", keep="last").set_index("team")
 
-# ---------- team metrics: season value, NFL rank, last-4 value and trend (house EPA on passes, sacks and runs)
+# ---------- team metrics: season value, NFL rank, last-10 value and trend (house EPA on passes, sacks and runs)
 P = D[D.play_type.isin(["pass", "run"]) & (D.qb_kneel != 1) & (D.qb_spike != 1) & D.epa_h.notna()].copy()
 P["succ"] = P.epa_h > 0
 fin = D.groupby("game_id").week.first()
@@ -57,7 +57,7 @@ def vals(last=None):
     return pd.DataFrame({"epa_off": o.epa / o.n, "epa_def": d_.epa / d_.n, "sr_off": 100 * o.s / o.n, "sr_def": 100 * d_.s / d_.n,
                          "pass_off": o.py / n_o, "rush_off": o.ry / n_o, "pts_for": p_.groupby("team").pf.sum() / n_p,
                          "pts_against": p_.groupby("team").pa.sum() / n_p})
-S_, L_ = vals(), vals(4)
+S_, L_ = vals(), vals(10)   # house rule: number, league rank, last-10 trend
 metrics = {}
 for t in S_.index:
     m = {}
@@ -65,7 +65,7 @@ for t in S_.index:
         rk = int(S_[k].rank(ascending=low, method="min")[t])
         spread = S_[k].max() - S_[k].min()
         d = ((S_[k][t] - L_[k][t]) if low else (L_[k][t] - S_[k][t])) / spread
-        m[k] = dict(label=lbl, season=r3(S_[k][t]), last4=r3(L_[k][t]), rank=rk, trend="up" if d > .04 else "down" if d < -.04 else "flat")
+        m[k] = dict(label=lbl, season=r3(S_[k][t]), last10=r3(L_[k][t]), rank=rk, trend="up" if d > .04 else "down" if d < -.04 else "flat")
     metrics[t] = m
 
 # ---------- standings
@@ -81,6 +81,8 @@ for t, r_ in rec.items():
                       **{k: r_[k] for k in ("w", "l", "t", "pf", "pa", "diff", "dw", "dl", "cw", "cl", "streak", "divrank", "seed", "xw", "luck", "pct")},
                       odds={k: r3(v, 4) for k, v in TM[t].items()}, metrics=metrics.get(t), games=cum.get(t, [])))
 dump("nfl_standings.json", dict(through_week=wk_done, sims=W.N_SIM, teams=teams))
+if gid == "-":   # standings only (the live site build): python3 export_nfl.py - 0 OUT_DIR
+    sys.exit(0)
 
 # ---------- preview: every game of the week, the model line, win chance, score pick, stakes swing
 SG = [x for x in R["games"] if x["week"] == week]

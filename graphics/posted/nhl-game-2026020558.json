@@ -1,0 +1,17 @@
+{
+  "x": "https://x.com/i/status/2133789293676052971",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4w7kdojys2j",
+  "updated_at": "2026-12-18T04:59:48.650653+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Story is built around the wrong hook: 'Carolina outshot Utah 29-28 and still lost' is a one-shot margin that isn't a real story, and it hides the actual hook (Vejmelka's shutout, Carolina outchancing Utah in attempts but losing the Deserve to Win share).",
+      "'Our model had Carolina at 56% before puck drop' is true but is a model number that adds nothing and reads as a setup for a gotcha.",
+      "'Open the graphic to see who had the better chances' is a filler closer that doesn't say anything and is directionless.",
+      "Pre-game 56% is fine as a number, but the caption doesn't tell a fan what happened (Vejmelka stopped all 29, Cooley scored on a power play)."
+    ],
+    "before": "Mammoth 1, Hurricanes 0\n\nCarolina outshot Utah 29-28 and still lost. Our model had Carolina at 56% before puck drop. Open the graphic to see who had the better chances.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #CarolinaCulture #TusksUp",
+    "after": "Mammoth 1, Hurricanes 0\n\nKarel Vejmelka stopped all 29 Carolina shots, and Logan Cooley's power-play goal in the 2nd was the only score. Our model gave Utah a 61% share of the better chances.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #CarolinaCulture #TusksUp",
+    "model": "claude-sonnet-5-5"
+  }
+}

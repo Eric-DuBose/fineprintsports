@@ -1,0 +1,15 @@
+{
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4xw3ioydf2c",
+  "updated_at": "2026-12-18T21:15:46.370734+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Story ends with a filler pointer to the graphic ('the graphic has the numbers behind it') that adds no hook.",
+      "'Created far more chances' is vague. The facts have a specific, checkable hook: Chicago was a 22% pregame underdog but outshot Ottawa 30-23, and Commesso saved 22 of 23.",
+      "'Our model had Ottawa at 78%' is fine, but the story should name the upset and give one concrete detail."
+    ],
+    "before": "Blackhawks 5, Senators 1\n\nOur model had Ottawa at 78% before puck drop. Chicago still created far more chances, and the graphic has the numbers behind it.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Blackhawks #GoSensGo",
+    "after": "Blackhawks 5, Senators 1\n\nOttawa was a 78% pregame favorite. Chicago outshot them 30-23, and Commesso stopped 22 of 23 shots.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Blackhawks #GoSensGo",
+    "model": "claude-sonnet-5-5"
+  }
+}

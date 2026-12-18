@@ -49,3 +49,11 @@ Any static host works. The likely pick is Cloudflare Pages or Netlify (free tier
 push to main, so a new graphic is live a minute after the desk commits it). Steps when approved: connect the
 host to the repo with build command `cd site && npm ci && npm run build` and output `site/dist`, then point
 fineprintsports.com's DNS at it. `.github/workflows/site.yml` already builds and link-checks every change.
+
+## /live/: interactive scores and stats (Dec 2026)
+`site/public/live/index.html` is a single-page app (day view, NHL and NFL game recaps and previews, team and league
+pages). Its data is built fresh every morning by `.github/workflows/site-live.yml`, which runs
+`site/scripts/build_live.py` (last two weeks of games plus tonight's NHL previews), builds the site and deploys it to
+Cloudflare Pages project `fineprintsports` when the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` secrets exist.
+`site/public/live/data/` and `logos/` are build output and are git-ignored. The Pages address stays behind Cloudflare
+Access (Eric's email only) until Eric says go; DNS for fineprintsports.com is the last step.

@@ -1,0 +1,20 @@
+---
+import Base from "../layouts/Base.astro";
+import { SITE } from "../data/site";
+---
+<Base title="Privacy" active="about">
+  <article class="prose wrap">
+    <div class="kicker">Privacy</div>
+    <h1>Privacy</h1>
+    <p class="dek">Short version: we don't track you, and there are no accounts.</p>
+    <div class="body">
+      <h2>What we collect</h2>
+      <p>Nothing that identifies you. The site has no accounts, no ads and no tracking cookies. We count visits with Cloudflare Web Analytics, which gives us page totals without cookies and without following anyone across sites.</p>
+      <p>The site's settings (for example, whether you prefer the official standings or 3-2-1 points) are saved only in your own browser and never sent to us.</p>
+      <h2>The newsletter</h2>
+      <p>Our newsletter runs on Substack. If you subscribe, Substack holds your email address under its own privacy policy, and you can unsubscribe from any issue.</p>
+      <h2>Questions</h2>
+      <p>Email <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+    </div>
+  </article>
+</Base>

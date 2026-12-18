@@ -81,6 +81,7 @@ const previewDrafts = (raw as { previewDrafts?: boolean }).previewDrafts;
           </li>
         ))}
         <li class="sep" aria-hidden="true"></li>
+        <li><a href="/live/">Scores and stats</a></li>
         <li><a href="/posts/" aria-current={active === "posts" ? "page" : undefined}>Stories</a></li>
         <li><a href="/archive/" aria-current={active === "archive" ? "page" : undefined}>Archive</a></li>
         <li><a href="/methods/" aria-current={active === "methods" ? "page" : undefined}>Methods</a></li>
@@ -114,6 +115,7 @@ const previewDrafts = (raw as { previewDrafts?: boolean }).previewDrafts;
             <ul>
               <li><a href={`mailto:${SITE.email}`}><Fragment set:html={MAIL_ICON} /> {SITE.email}</a></li>
               <li><a href="/about/">About The Fine Print</a></li>
+              <li><a href="/privacy/">Privacy</a></li>
             </ul>
           </div>
         </div>

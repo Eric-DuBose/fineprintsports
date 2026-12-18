@@ -3,3 +3,5 @@ dist/
 .astro/
 public/g/
 src/data/feed.json
+public/live/data/
+public/live/logos/

@@ -1,6 +1,7 @@
 # Rebuilds fineprintsports.com every morning: the interactive /live/ pages (last two weeks of NHL and NFL games,
 # tonight's NHL previews) plus the rest of the site, then deploys to Cloudflare Pages.
-# Deploys only when the CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID secrets exist; otherwise it builds and
+# Deploys only when the CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID secrets exist and repo variable SITE_DEPLOY is
+# "on"; otherwise it builds and
 # uploads the site as a workflow artifact. The Pages address stays private behind Cloudflare Access until Eric says go.
 # Posts nothing and changes no posting schedule.
 name: Website daily build
@@ -58,7 +59,8 @@ jobs:
           path: site/dist
           retention-days: 7
       - name: Deploy to Cloudflare Pages
-        if: env.CF_TOKEN != '' && (github.event_name == 'schedule' || inputs.deploy)
+        # SITE_DEPLOY=on is set by Eric only after Cloudflare Access locks the pages.dev address (the site stays private)
+        if: env.CF_TOKEN != '' && vars.SITE_DEPLOY == 'on' && (github.event_name == 'schedule' || inputs.deploy)
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

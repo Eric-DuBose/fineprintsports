@@ -1,0 +1,21 @@
+name: Cloudflare Pages setup (no publish)
+# Manual only. Creates the empty Pages project so Cloudflare Access can lock
+# its address before anything is published. Publishes nothing.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Create project (tolerates existing)
+        run: npx --yes wrangler@4 pages project create fineprintsports --production-branch main || true
+      - name: Show projects and addresses
+        run: npx --yes wrangler@4 pages project list

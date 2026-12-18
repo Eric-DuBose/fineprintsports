@@ -1,0 +1,122 @@
+{
+ "game_id": 2026020564,
+ "date": "2026-12-18",
+ "game": "ANA@MIN",
+ "start_utc": "2026-12-19 01:00:00+00:00",
+ "posts": [
+  {
+   "png": "out/preview/2026-12-18_ANA_at_MIN/inventory/01_pick.png",
+   "text": "🧵 1/4\nDucks at Wild, 8:00 ET at Grand Casino Arena. Minnesota has scored first in 25 of 36 games, most in the NHL, and is 19-0-6 in them. Anaheim has won 2 straight but is 3-12-0 when trailing after two periods.\n#FlyTogether #MNWild #NHL",
+   "text_bsky": "🧵 1/4\nDucks at Wild, 8:00 ET at Grand Casino Arena. Minnesota has scored first in 25 of 36 games, most in the NHL, and is 19-0-6 in them. Anaheim has won 2 straight but is 3-12-0 when trailing after two periods.\n#FlyTogether #MNWild #NHL",
+   "alt": "Grid of the most likely final scores for Anaheim at Minnesota. The card shows our pick, its win chance and the most likely final score."
+  },
+  {
+   "png": "out/preview/2026-12-18_ANA_at_MIN/inventory/08_little.png",
+   "text": "🧵 2/4\nMinnesota has led for 50% of its game time, most in the NHL, and is +7 in the first five minutes. Anaheim has lost 11 games after leading and has scored 7 goals with its goalie pulled, 2nd.\n#FlyTogether #MNWild #NHL",
+   "text_bsky": "🧵 2/4\nMinnesota has led for 50% of its game time, most in the NHL, and is +7 in the first five minutes. Anaheim has lost 11 games after leading and has scored 7 goals with its goalie pulled, 2nd.\n#FlyTogether #MNWild #NHL",
+   "alt": "Eight season stats with league ranks. Minnesota leads for 50% of game time, 1st, is +14 in first periods, 4th, and +7 in the first 5 minutes, 3rd. Anaheim has lost 11 games after leading, 27th, and has 7 goals with the goalie pulled, 2nd."
+  },
+  {
+   "png": "out/preview/2026-12-18_ANA_at_MIN/inventory/05_ladder.png",
+   "text": "🧵 3/4\nMinnesota is 8th in 5-on-5 shot share and 2nd in goal share. Anaheim is 30th in high-quality shots, and its goalies have let in 19.2 more goals than the shots usually produce, 31st in the league.\n#FlyTogether #MNWild #NHL",
+   "text_bsky": "🧵 3/4\nMinnesota is 8th in 5-on-5 shot share and 2nd in goal share. Anaheim is 30th in high-quality shots, and its goalies have let in 19.2 more goals than the shots usually produce, 31st in the league.\n#FlyTogether #MNWild #NHL",
+   "alt": "League ranks out of 32 for both teams. Minnesota is 8th in 5-on-5 shot share and 2nd in goal share. Anaheim is 14th in shot share, 30th in high-quality shot share and 31st in goals saved compared with expected."
+  },
+  {
+   "png": "out/preview/2026-12-18_ANA_at_MIN/inventory/06_special.png",
+   "text": "🧵 4/4\nAnaheim's power play is the league's best at 34.3%. Minnesota's kill is 21st and has dropped to 65% over the last 10, while its own power play is at 8.3% in that stretch.\n#FlyTogether #MNWild #NHL",
+   "text_bsky": "🧵 4/4\nAnaheim's power play is the league's best at 34.3%. Minnesota's kill is 21st and has dropped to 65% over the last 10, while its own power play is at 8.3% in that stretch.\n#FlyTogether #MNWild #NHL",
+   "alt": "Each power play against the penalty kill it meets. Anaheim's power play ranks 1st at 34.3%, 30.8% over the last 10. Minnesota's kill ranks 21st at 76.3%, 65.0% over the last 10. Minnesota's power play is at 8.3% over the last 10."
+  }
+ ],
+ "built_utc": "2026-12-18T22:15:19.899698+00:00",
+ "status": "auto",
+ "needs_review": [],
+ "facts": {
+  "pick": "MIN 67%",
+  "final": "3-2",
+  "model": "v3"
+ },
+ "copy": {
+  "day": "Fri Dec 18",
+  "through_day": 17,
+  "when": "Tonight · 8:00 PM ET · Minnesota · ESPN+",
+  "headline": "The NHL's best power play meets a 65% kill",
+  "storyline": "Anaheim's power play is first in the league at 34.3%. Minnesota has killed 65% of penalties over its last 10 games.",
+  "stakes": "A point keeps Anaheim 3rd in the Pacific, a playoff position for now. Minnesota stays 1st in the Central either way.",
+  "context": "<p>Anaheim has won 2 straight, 4-3 in Toronto and 4-2 over Vancouver.</p><p>A point keeps Anaheim 3rd in the Pacific, a playoff position for now. Minnesota stays 1st in the Central either way.</p><p>Minnesota is 5-4-1 over its last 10 and won 5-4 in overtime in Anaheim on Dec 1.</p>",
+  "headline_card": "Minnesota has scored first in 25 of 36 games, most in NHL.",
+  "v2_pick_line": "The Wild are 19-0-6 in those games. They won 5-4 in overtime in Anaheim on Dec 1 and have taken 15 of the last 16 against the Ducks.",
+  "storyline_card": "The Wild are 19-0-6 in those games. They won 5-4 in overtime in Anaheim on Dec 1 and have taken 15 of the last 16 against the Ducks.",
+  "xg_title": "Anaheim has scored 22 goals past its chances",
+  "xg_line": "Over the last 10, Anaheim's chances were worth 2.78 goals a game and it scored 3.70. Minnesota's were worth 3.21 and it scored 3.10.",
+  "little_keys": [
+   "lead_pct",
+   "first_goal_pct",
+   "win_scoring_first",
+   "p1_diff",
+   "first5_diff",
+   "pen_diff",
+   "blown_leads",
+   "extra_attacker_for"
+  ],
+  "x_thread": [
+   [
+    "pick"
+   ],
+   [
+    "little"
+   ],
+   [
+    "ladder"
+   ],
+   [
+    "special"
+   ]
+  ],
+  "posts": [
+   {
+    "text": "Ducks at Wild, 8:00 ET at Grand Casino Arena. Minnesota has scored first in 25 of 36 games, most in the NHL, and is 19-0-6 in them. Anaheim has won 2 straight but is 3-12-0 when trailing after two periods.",
+    "text_bsky": "Ducks at Wild, 8:00 ET at Grand Casino Arena. Minnesota has scored first in 25 of 36 games, most in the NHL, and is 19-0-6 in them. Anaheim has won 2 straight but is 3-12-0 when trailing after two periods.",
+    "alt": "Grid of the most likely final scores for Anaheim at Minnesota. The card shows our pick, its win chance and the most likely final score."
+   },
+   {
+    "text": "Minnesota has led for 50% of its game time, most in the NHL, and is +7 in the first five minutes. Anaheim has lost 11 games after leading and has scored 7 goals with its goalie pulled, 2nd.",
+    "text_bsky": "Minnesota has led for 50% of its game time, most in the NHL, and is +7 in the first five minutes. Anaheim has lost 11 games after leading and has scored 7 goals with its goalie pulled, 2nd.",
+    "alt": "Eight season stats with league ranks. Minnesota leads for 50% of game time, 1st, is +14 in first periods, 4th, and +7 in the first 5 minutes, 3rd. Anaheim has lost 11 games after leading, 27th, and has 7 goals with the goalie pulled, 2nd."
+   },
+   {
+    "text": "Minnesota is 8th in 5-on-5 shot share and 2nd in goal share. Anaheim is 30th in high-quality shots, and its goalies have let in 19.2 more goals than the shots usually produce, 31st in the league.",
+    "text_bsky": "Minnesota is 8th in 5-on-5 shot share and 2nd in goal share. Anaheim is 30th in high-quality shots, and its goalies have let in 19.2 more goals than the shots usually produce, 31st in the league.",
+    "alt": "League ranks out of 32 for both teams. Minnesota is 8th in 5-on-5 shot share and 2nd in goal share. Anaheim is 14th in shot share, 30th in high-quality shot share and 31st in goals saved compared with expected."
+   },
+   {
+    "text": "Anaheim's power play is the league's best at 34.3%. Minnesota's kill is 21st and has dropped to 65% over the last 10, while its own power play is at 8.3% in that stretch.",
+    "text_bsky": "Anaheim's power play is the league's best at 34.3%. Minnesota's kill is 21st and has dropped to 65% over the last 10, while its own power play is at 8.3% in that stretch.",
+    "alt": "Each power play against the penalty kill it meets. Anaheim's power play ranks 1st at 34.3%, 30.8% over the last 10. Minnesota's kill ranks 21st at 76.3%, 65.0% over the last 10. Minnesota's power play is at 8.3% over the last 10."
+   }
+  ],
+  "hashtags": "#FlyTogether #MNWild",
+  "written_by": "claude-sonnet-5-5",
+  "v2_ladder_title": "Anaheim is 30th in good looks at 5-on-5",
+  "v2_ladder_line": "Minnesota is 8th in 5-on-5 shot share, Anaheim 14th. Anaheim's goalies have let in 19.2 more goals than the shots usually produce, 31st.",
+  "v2_little_title": "Minnesota leads for 50% of game time, 1st",
+  "v2_little_line": "Anaheim has lost 11 games after leading, 27th. Minnesota is +14 in first periods and +7 in the first 5 minutes.",
+  "v2_finish_title": "Anaheim has scored past its chances every month",
+  "v2_finish_line": "Goals scored minus the goals their chances usually produce, by month. Anaheim is +3.2, +11.8 and +7.0. Minnesota is -10.8, +11.7 and -1.3.",
+  "v2_funnel_title": "Both teams get about 3.3 good looks a game",
+  "v2_funnel_line": "At 5-on-5, Minnesota takes 34.03 shot attempts a game and Anaheim 32.25. High-quality shots are 3.33 and 3.28 a game, and goals 2.36 and 2.28.",
+  "v2_special_title": "Minnesota's kill is at 65% over 10 games",
+  "v2_special_line": "Anaheim's power play ranks 1st at 34.3%, 30.8% over its last 10. Minnesota's kill ranks 21st at 76.3% and has dropped to 65.0% over its last 10.",
+  "v2_goalies_title": "Both goalies have slipped over their last 10",
+  "v2_goalies_line": "Goals saved compared with an average goalie on the same shots. Wallstedt is +11.4 on the season, -4.6 over 10. Husso is -3.9 and -5.0. Neither is confirmed.",
+  "card2_title": "",
+  "card2_line": "",
+  "card3_title": "",
+  "card3_line": "",
+  "card4_title": "",
+  "card4_line": "",
+  "card5_title": "",
+  "card5_line": ""
+ }
+}

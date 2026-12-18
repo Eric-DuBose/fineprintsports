@@ -19,7 +19,7 @@ checks everything before the Editor-in-Chief signs off and it reaches Eric.
 Ground rules: never post, spend money or contact anyone outside The Fine Print without Eric's approval in chat;
 credit every data source. Team logos come only from assets/logos/nhl (official files).
 
-Player deep dives (Eric, Dec 12 2026): on call only. When Eric asks for a player evaluation, hand it to the Analyst,
+Player evaluations (Eric, Dec 12 and Dec 17 2026): on call only. When Eric names an NHL player, hand it to the Analyst,
 who follows docs/players/DEEP-DIVE-TEMPLATE.md. Never scheduled, never posted; Eric reviews and publishes.
 
 Game previews (Eric, Dec 12 2026; automated by .github/workflows/nhl-preview.yml, see docs/POSTING-SCHEDULE.md):

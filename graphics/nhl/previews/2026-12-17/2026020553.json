@@ -1,0 +1,122 @@
+{
+ "game_id": 2026020553,
+ "date": "2026-12-17",
+ "game": "TOR@NJD",
+ "start_utc": "2026-12-18 00:30:00+00:00",
+ "posts": [
+  {
+   "png": "out/preview/2026-12-17_TOR_at_NJD/inventory/01_pick.png",
+   "text": "🧵 1/4\nToronto at New Jersey, 7:30 PM ET at Prudential Center. The Devils have scored 49 goals in their last 10 games and are 9-1-0 in that stretch. Toronto is 4-3-3 over the same 10.\n#LeafsForever #NJDevils #NHL",
+   "text_bsky": "🧵 1/4\nToronto at New Jersey, 7:30 PM ET at Prudential Center. The Devils have scored 49 goals in their last 10 games and are 9-1-0 in that stretch. Toronto is 4-3-3 over the same 10.\n#LeafsForever #NJDevils #NHL",
+   "alt": "Card for Toronto at New Jersey. New Jersey has scored 49 goals in its last 10 games and is 9-1-0. New Jersey has 50 points and Toronto 30, a 20-point gap."
+  },
+  {
+   "png": "out/preview/2026-12-17_TOR_at_NJD/inventory/08_little.png",
+   "text": "🧵 2/4\nToronto has blown 13 leads this season, the most in the NHL. New Jersey has blown 4. The Devils are 9-2-0 in one-goal games, Toronto 5-9-6, 31st.\n#LeafsForever #NJDevils #NHL",
+   "text_bsky": "🧵 2/4\nToronto has blown 13 leads this season, the most in the NHL. New Jersey has blown 4. The Devils are 9-2-0 in one-goal games, Toronto 5-9-6, 31st.\n#LeafsForever #NJDevils #NHL",
+   "alt": "Eight season stats with league ranks. Toronto has lost 13 games after leading, 32nd. New Jersey has lost 4, 3rd. New Jersey is 9-2-0 in one-goal games, 2nd, and Toronto is 5-9-6, 31st."
+  },
+  {
+   "png": "out/preview/2026-12-17_TOR_at_NJD/inventory/05_ladder.png",
+   "text": "🧵 3/4\nAt 5-on-5, New Jersey is 3rd in shot share and 4th in goal share. Toronto is 19th and 23rd. New Jersey's goalies have let in 8 more goals than the shots they face usually produce, 28th.\n#LeafsForever #NJDevils #NHL",
+   "text_bsky": "🧵 3/4\nAt 5-on-5, New Jersey is 3rd in shot share and 4th in goal share. Toronto is 19th and 23rd. New Jersey's goalies have let in 8 more goals than the shots they face usually produce, 28th.\n#LeafsForever #NJDevils #NHL",
+   "alt": "League ranks out of 32. New Jersey is 3rd in 5-on-5 shot share, 4th in goal share and 28th in goals saved compared with expected. Toronto is 19th in shot share and 23rd in goal share."
+  },
+  {
+   "png": "out/preview/2026-12-17_TOR_at_NJD/inventory/06_special.png",
+   "text": "🧵 4/4\nToronto's power play ranks 6th and New Jersey's kill 27th. The Devils have improved lately: they have killed 89% over the last 10 and their power play is at 31%. Toronto's kill is at 74%.\n#LeafsForever #NJDevils #NHL",
+   "text_bsky": "🧵 4/4\nToronto's power play ranks 6th and New Jersey's kill 27th. The Devils have improved lately: they have killed 89% over the last 10 and their power play is at 31%. Toronto's kill is at 74%.\n#LeafsForever #NJDevils #NHL",
+   "alt": "Each power play against the kill it meets. Toronto's power play ranks 6th and New Jersey's kill 27th. Over the last 10, New Jersey has killed 89% of penalties, its power play is at 31% and Toronto's kill is at 74%."
+  }
+ ],
+ "built_utc": "2026-12-17T21:57:30.162302+00:00",
+ "status": "auto",
+ "needs_review": [],
+ "facts": {
+  "pick": "NJD 73%",
+  "final": "4-1",
+  "model": "v3"
+ },
+ "copy": {
+  "day": "Thu Dec 17",
+  "through_day": 16,
+  "when": "Tonight · 7:30 PM ET · New Jersey · ESPN+",
+  "headline": "New Jersey has scored 49 goals in 10 games",
+  "storyline": "Toronto has lost 13 games after leading, the most in the NHL. New Jersey is 20-1-0 when it leads after two periods.",
+  "stakes": "Either result leaves New Jersey 2nd in the Metro and Toronto 7th in the Atlantic. New Jersey won 4-0 in Toronto on Nov 8.",
+  "context": "<p>New Jersey is 9-1-0 in its last 10 and lost 3-2 to the Rangers on Dec 15.</p><p>Toronto is 4-3-3 in its last 10 and lost 3-2 in overtime at Minnesota on Dec 15.</p><p>Either result leaves New Jersey 2nd in the Metro and Toronto 7th in the Atlantic.</p>",
+  "headline_card": "New Jersey has scored 49 goals in 10 games",
+  "v2_pick_line": "The Devils are 9-1-0 over that stretch and sit 20 points ahead of Toronto in the standings. They won 4-0 in Toronto on Nov 8.",
+  "storyline_card": "The Devils are 9-1-0 over that stretch and sit 20 points ahead of Toronto in the standings. They won 4-0 in Toronto on Nov 8.",
+  "xg_title": "New Jersey has outscored its chances by 16 goals",
+  "xg_line": "This season New Jersey has scored 16.2 goals more than its chances were worth, 15.5 of them in December. Toronto is 4.5 above its chances.",
+  "little_keys": [
+   "blown_leads",
+   "lead_pct",
+   "p1_diff",
+   "pen_diff",
+   "one_goal",
+   "past_reg",
+   "comeback_wins",
+   "home"
+  ],
+  "x_thread": [
+   [
+    "pick"
+   ],
+   [
+    "little"
+   ],
+   [
+    "ladder"
+   ],
+   [
+    "special"
+   ]
+  ],
+  "posts": [
+   {
+    "text": "Toronto at New Jersey, 7:30 PM ET at Prudential Center. The Devils have scored 49 goals in their last 10 games and are 9-1-0 in that stretch. Toronto is 4-3-3 over the same 10.",
+    "text_bsky": "Toronto at New Jersey, 7:30 PM ET at Prudential Center. The Devils have scored 49 goals in their last 10 games and are 9-1-0 in that stretch. Toronto is 4-3-3 over the same 10.",
+    "alt": "Card for Toronto at New Jersey. New Jersey has scored 49 goals in its last 10 games and is 9-1-0. New Jersey has 50 points and Toronto 30, a 20-point gap."
+   },
+   {
+    "text": "Toronto has blown 13 leads this season, the most in the NHL. New Jersey has blown 4. The Devils are 9-2-0 in one-goal games, Toronto 5-9-6, 31st.",
+    "text_bsky": "Toronto has blown 13 leads this season, the most in the NHL. New Jersey has blown 4. The Devils are 9-2-0 in one-goal games, Toronto 5-9-6, 31st.",
+    "alt": "Eight season stats with league ranks. Toronto has lost 13 games after leading, 32nd. New Jersey has lost 4, 3rd. New Jersey is 9-2-0 in one-goal games, 2nd, and Toronto is 5-9-6, 31st."
+   },
+   {
+    "text": "At 5-on-5, New Jersey is 3rd in shot share and 4th in goal share. Toronto is 19th and 23rd. New Jersey's goalies have let in 8 more goals than the shots they face usually produce, 28th.",
+    "text_bsky": "At 5-on-5, New Jersey is 3rd in shot share and 4th in goal share. Toronto is 19th and 23rd. New Jersey's goalies have let in 8 more goals than the shots they face usually produce, 28th.",
+    "alt": "League ranks out of 32. New Jersey is 3rd in 5-on-5 shot share, 4th in goal share and 28th in goals saved compared with expected. Toronto is 19th in shot share and 23rd in goal share."
+   },
+   {
+    "text": "Toronto's power play ranks 6th and New Jersey's kill 27th. The Devils have improved lately: they have killed 89% over the last 10 and their power play is at 31%. Toronto's kill is at 74%.",
+    "text_bsky": "Toronto's power play ranks 6th and New Jersey's kill 27th. The Devils have improved lately: they have killed 89% over the last 10 and their power play is at 31%. Toronto's kill is at 74%.",
+    "alt": "Each power play against the kill it meets. Toronto's power play ranks 6th and New Jersey's kill 27th. Over the last 10, New Jersey has killed 89% of penalties, its power play is at 31% and Toronto's kill is at 74%."
+   }
+  ],
+  "hashtags": "#LeafsForever #NJDevils",
+  "written_by": "claude-sonnet-5-5",
+  "v2_ladder_title": "New Jersey is 3rd at 5-on-5, Toronto 19th",
+  "v2_ladder_line": "New Jersey is 3rd in 5-on-5 shot share and 4th in goal share. Toronto is 19th and 23rd. New Jersey's goalies rank 28th in saves vs. average.",
+  "v2_little_title": "Toronto has blown 13 leads, New Jersey 4",
+  "v2_little_line": "Toronto has lost 13 games after leading, most in the league. New Jersey is 9-2-0 in one-goal games, Toronto 5-9-6.",
+  "v2_finish_title": "New Jersey is 15.5 goals over its December chances",
+  "v2_finish_line": "Goals scored minus the goals their chances usually produce, month by month. Toronto was 10.5 over in October and is 3.0 under in December.",
+  "v2_funnel_title": "New Jersey takes more shots and better ones",
+  "v2_funnel_line": "At 5-on-5, New Jersey takes 36.2 shot attempts a game to Toronto's 31.9. It gets 3.6 high-quality shots and scores 2.8 goals; Toronto gets 2.8 and scores 1.9.",
+  "v2_special_title": "A top-6 power play meets a bottom-6 kill",
+  "v2_special_line": "Toronto's power play is 6th and New Jersey's kill 27th. Over the last 10, New Jersey has killed 89% of penalties and its own power play is at 31%.",
+  "v2_goalies_title": "Hellebuyck is hotter, 3.8 to 1.3 over 10 starts",
+  "v2_goalies_line": "Over the last 10 starts Hellebuyck saved 3.8 more goals than an average goalie would on the same shots, Stolarz 1.3. Both are expected starters, not confirmed.",
+  "card2_title": "",
+  "card2_line": "",
+  "card3_title": "",
+  "card3_line": "",
+  "card4_title": "",
+  "card4_line": "",
+  "card5_title": "",
+  "card5_line": ""
+ }
+}

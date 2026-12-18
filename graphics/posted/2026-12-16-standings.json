@@ -1,0 +1,17 @@
+{
+  "x": "https://x.com/i/status/2133220083246006589",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4sb5ucnyh2d",
+  "updated_at": "2026-12-16T15:17:58.646450+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Story line 1 says the Rangers \"scored three times in the third\". The facts give only the 3-2 final, so the three-goal third period can't be checked and is cut.",
+      "The headline is a standings post, and the score recap repeats result details that aren't the graphic's story. The 3-2-1 flip is the hook, and the 3-2 score is outside the head.",
+      "\"Would hold a playoff spot instead of Montreal\" is correct on positioning language, but \"Count a regulation win as 3 points\" needs the plain 3-2-1 idea stated so a fan gets it in one read.",
+      "Foot hashtags (#NYR, #NJDevils) point to a game that isn't the graphic's story; that is for the code to set, not the story line."
+    ],
+    "before": "NHL standings through Dec 15\n\nThe Rangers scored three times in the third to win 3-2 in New Jersey.\n\nCount a regulation win as 3 points and Washington would hold a playoff spot instead of Montreal.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #NYR #NJDevils #ALLCAPS #GoHabsGo",
+    "after": "NHL standings through Dec 15\n\nWashington has won 5 straight and would hold a playoff spot for now if regulation wins were worth 3 points. Montreal would be on the outside.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #NYR #NJDevils #ALLCAPS #GoHabsGo",
+    "model": "claude-sonnet-5-5"
+  }
+}

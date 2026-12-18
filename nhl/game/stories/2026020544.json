@@ -1,0 +1,25 @@
+{
+ "fine_print": "Minnesota had 4.08 expected goals (xG) to Toronto's 1.84, and Anthony Stolarz saved 1.1 goals above expected on 41 saves from 44 shots. Toronto's win chance peaked at 93% with 1:30 left.",
+ "vt": "Replaying every shot at league-average goaltending, Toronto wins 16.1% of the time. The Leafs scored 2 goals on 1.84 expected goals, and Stolarz saved 1.1 goals above expected.",
+ "post": "Toronto led 2-1 after one period and had a 93% win chance with 1:30 left. Open the graphic to see how Minnesota still won.",
+ "alt": "Recap graphic for Minnesota 3, Toronto 2 in overtime. It shows Toronto's win chance peaking at 93% with 1:30 left, Minnesota with 44 shots on goal to Toronto's 14, Anthony Stolarz at 1.1 goals saved above expected on 41 saves, and Minnesota with 63 unblocked shot attempts to Toronto's 20. The Deserve to Win meter reads Minnesota 83.9%, Toronto 16.1%.",
+ "calls": [
+  [
+   "93%",
+   "Toronto's best win chance, with 1:30 left"
+  ],
+  [
+   "44-14",
+   "Shots on goal for Minnesota, Toronto had 14"
+  ],
+  [
+   "+1.1",
+   "Goals saved above expected for Anthony Stolarz, 41 saves"
+  ],
+  [
+   "63-20",
+   "Unblocked shot attempts, Minnesota to Toronto's 20"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

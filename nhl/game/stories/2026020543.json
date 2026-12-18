@@ -1,0 +1,25 @@
+{
+ "fine_print": "Nashville had more expected goals, 2.99 to 2.34. Saros stopped 20 of 27 shots, 4.84 goals below expected, and Seattle scored eight.",
+ "vt": "Replaying every shot at league-average goaltending, Nashville wins 61.8% of the time. Seattle scored eight on 2.34 expected, and Saros let in seven on 27 shots.",
+ "post": "Nashville had 32 shots to Seattle's 31, and the better chances. Seattle's Grubauer stopped 30 of 32 shots.",
+ "alt": "Scoreboard graphic for Seattle at Nashville, Kraken 8, Predators 2. Nashville had expected goals of 2.99 to Seattle's 2.34. Deserve to Win meter: Nashville 61.8%, Seattle 38.2%. Callouts: Nashville 32 shots to Seattle 31; Saros 20 of 27 saves, 4.84 goals below expected; Grubauer 30 of 32, +0.99 goals saved above expected; Seattle's eight goals, two each from Eberle and Beniers.",
+ "calls": [
+  [
+   "2.99",
+   "Expected goals for Nashville, to Seattle's 2.34"
+  ],
+  [
+   "-4.84",
+   "Goals saved above expected by J. Saros, on 20 of 27"
+  ],
+  [
+   "+0.99",
+   "Grubauer's goals saved above expected, 73rd NHL percentile"
+  ],
+  [
+   "8",
+   "Seattle goals, including two each from Eberle and Beniers"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

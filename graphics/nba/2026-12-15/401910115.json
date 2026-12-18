@@ -1,0 +1,95 @@
+{
+ "text": "Game of the Night\n\nSpurs 117, Cavaliers 113\n\nThe Spurs had a 26% chance with 2:28 left in the third quarter. Victor Wembanyama then scored 11 points in the last four minutes.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #PorVida #LetEmKnow",
+ "alt": "The Fine Print NBA recap: Spurs 117, Cavaliers 113. Win-chance chart with the biggest swings, how rare the game was this season, every shot in order by quarter, deserved-to-win from shot quality, and each team's rotation. San Antonio won 117-113 without De'Aaron Fox, who was out. Victor Wembanyama finished with 39 points and 12 rebounds, and 11 of his points came in the last four minutes.",
+ "gotn": true,
+ "facts": {
+  "game": "401910115",
+  "date": "2026-12-15",
+  "score": {
+   "CLE": 113,
+   "SA": 117
+  },
+  "pregame_home": 0.39,
+  "pregame_margin_home": -3,
+  "pregame_injuries": {
+   "CLE": [],
+   "SA": [
+    [
+     "De'Aaron Fox",
+     "out",
+     1
+    ]
+   ]
+  },
+  "low": [
+   0.25675405660433215,
+   "Q3 2:28",
+   8
+  ],
+  "four_factors": {
+   "efg": -4.429052863578588,
+   "tovr": 12.280368427949861,
+   "orbr": 0.8579774641309585,
+   "ftr": -2.9682567825697133
+  },
+  "fine_print_margin": {
+   "team": "SA",
+   "points": 12.0
+  },
+  "luck3": {
+   "CLE": 4.956448911222779,
+   "SA": 0.8925879396984921
+  },
+  "luckft": {
+   "CLE": 1.6406015879485523,
+   "SA": -1.220062511911415
+  },
+  "win": "SA",
+  "lose": "CLE",
+  "nick": {
+   "CLE": "Cavaliers",
+   "SA": "Spurs"
+  },
+  "gotn": true,
+  "records": {
+   "CLE": "10-16",
+   "SA": "22-5"
+  },
+  "line_scores": {
+   "CLE": "34|25|28|26",
+   "SA": "34|31|24|28"
+  },
+  "biggest_runs": [
+   "10-0 SA Q3 2:05 to Q3 0:00",
+   "9-0 CLE Q1 0:34 to Q2 10:46",
+   "9-0 CLE Q3 11:12 to Q3 9:16"
+  ],
+  "cold_spells": {
+   "CLE": [
+    5,
+    "Q4 2:44",
+    "Q4 0:52"
+   ],
+   "SA": [
+    7,
+    "Q1 1:00",
+    "Q2 10:22"
+   ]
+  },
+  "expected_points": {
+   "CLE": 109.5,
+   "SA": 121.4
+  },
+  "rarity_top_pct": {
+   "p_low": 36.5,
+   "p_late": 19.2,
+   "p_big": 21.3,
+   "p_swing": 9.4
+  },
+  "deck": "San Antonio won 117-113 without De'Aaron Fox, who was out. Victor Wembanyama finished with 39 points and 12 rebounds, and 11 of his points came in the last four minutes.",
+  "kicker": "Wembanyama scored 11 in the final four minutes"
+ },
+ "headline": "Spurs 117, Cavaliers 113",
+ "png": "NBA Recap SA at CLE.png",
+ "status": "auto"
+}

@@ -1,0 +1,114 @@
+{
+ "text": "Lightning 4, Flames 3 (OT)\n\nCalgary's win chance hit 95% with 1:00 left. Tampa Bay tied it and won in overtime. Open the graphic for the shot numbers behind it.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Flames #GoBolts",
+ "text_bsky": "Lightning 4, Flames 3 (OT)\n\nCalgary's win chance hit 95% with 1:00 left. Tampa Bay tied it and won in overtime. Open the graphic for the shot numbers behind it.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Flames #GoBolts",
+ "alt": "Recap graphic for Calgary at Tampa Bay. Tampa Bay won 4-3 in overtime. Calgary's win chance peaked at 95% with 1:00 left. Shots on goal: Tampa Bay 42, Calgary 27. Unblocked shot attempts: Tampa Bay 56, Calgary 41. Expected goals (xG): Tampa Bay 3.40, Calgary 3.21. Deserve to Win: Tampa Bay 67.4%, Calgary 32.6%.",
+ "game_id": "2026020552",
+ "png": "2026020552.png",
+ "facts": {
+  "game_id": 2026020552,
+  "final": "Flames 3, Lightning 4 (OT)",
+  "winner": "Tampa Bay",
+  "loser": "Calgary",
+  "home": "Tampa Bay",
+  "away": "Calgary",
+  "game_of_the_night": false,
+  "records_after": {
+   "Calgary": "14-18-3, 31 pts",
+   "Tampa Bay": "18-11-4, 40 pts"
+  },
+  "shots_on_goal": {
+   "Calgary": 27,
+   "Tampa Bay": 42
+  },
+  "unblocked_shots": {
+   "Calgary": 41,
+   "Tampa Bay": 56
+  },
+  "xg_all": {
+   "Calgary": 3.21,
+   "Tampa Bay": 3.4
+  },
+  "xg_5v5": {
+   "Calgary": 1.81,
+   "Tampa Bay": 1.85
+  },
+  "deserve_to_win_pct": {
+   "Calgary": 32.6,
+   "Tampa Bay": 67.4
+  },
+  "pregame_win_chance_pct": {
+   "Calgary": 29,
+   "Tampa Bay": 71
+  },
+  "loser_peak_win_chance": {
+   "pct": 95,
+   "when": "1:00 left"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   82,
+   67,
+   46,
+   19,
+   25,
+   61,
+   100
+  ],
+  "offensive_zone_time_pct": {
+   "Calgary": 42,
+   "Tampa Bay": 58
+  },
+  "faceoffs_won": {
+   "Calgary": 30,
+   "Tampa Bay": 32
+  },
+  "faceoff_impact_win_chance_points_to_away": -7.1,
+  "power_plays_goals": {
+   "Calgary": "2 (0)",
+   "Tampa Bay": "2 (0)"
+  },
+  "goalies": {
+   "TBL": [
+    {
+     "name": "D. Hildeby",
+     "saves": 24,
+     "shots": 27,
+     "gsax": -0.61,
+     "pctile_vs_nhl_starts": 30
+    }
+   ],
+   "CGY": [
+    {
+     "name": "D. Wolf",
+     "saves": 38,
+     "shots": 42,
+     "gsax": -0.6,
+     "pctile_vs_nhl_starts": 31
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Anthony Cirelli",
+    "team": "TBL",
+    "game_score": 1.68,
+    "line": "1 goal, 1 assist, 0.69 individual xG, 2 shots"
+   },
+   {
+    "name": "Max Crozier",
+    "team": "TBL",
+    "game_score": 1.58,
+    "line": "2 assists, 0.23 individual xG, 3 shots"
+   },
+   {
+    "name": "Jake Guentzel",
+    "team": "TBL",
+    "game_score": 1.41,
+    "line": "1 goal, 0.60 individual xG, 5 shots"
+   }
+  ]
+ },
+ "headline": "Lightning 4, Flames 3 (OT)",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude"
+}

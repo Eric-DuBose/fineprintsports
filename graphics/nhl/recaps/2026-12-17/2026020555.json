@@ -1,0 +1,144 @@
+{
+ "text": "Red Wings 4, Capitals 1\n\nWashington had more shots and more expected goals. Our model gave the Capitals a 67% chance before puck drop. The graphic shows why.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #LGRW #ALLCAPS",
+ "text_bsky": "Red Wings 4, Capitals 1\n\nWashington had more shots and more expected goals. Our model gave the Capitals a 67% chance before puck drop. The graphic shows why.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #LGRW #ALLCAPS",
+ "alt": "Recap graphic for Detroit's 4-1 win over Washington. It shows expected goals (xG) of 2.94 for Washington and 2.52 for Detroit, shots on goal of 24-23 for Washington, and unblocked shot attempts of 49-33 for Washington. Michal Postava made 23 saves on 24 shots for Detroit, +1.9 goals saved above expected. The Deserve to Win meter reads Washington 66.5%, Detroit 33.5%.",
+ "game_id": "2026020555",
+ "png": "2026020555.png",
+ "facts": {
+  "game_id": 2026020555,
+  "final": "Red Wings 4, Capitals 1",
+  "winner": "Detroit",
+  "loser": "Washington",
+  "home": "Washington",
+  "away": "Detroit",
+  "game_of_the_night": false,
+  "records_after": {
+   "Detroit": "11-17-5, 27 pts",
+   "Washington": "18-13-0, 36 pts"
+  },
+  "goals": [
+   {
+    "time": "1st 1:18",
+    "team": "DET",
+    "scorer": "Alex DeBrincat",
+    "tag": ""
+   },
+   {
+    "time": "1st 3:24",
+    "team": "DET",
+    "scorer": "Lucas Raymond",
+    "tag": ""
+   },
+   {
+    "time": "2nd 7:26",
+    "team": "WSH",
+    "scorer": "Jordan Kyrou",
+    "tag": ""
+   },
+   {
+    "time": "3rd 7:02",
+    "team": "DET",
+    "scorer": "Michael Brandsegg-Nygård",
+    "tag": ""
+   },
+   {
+    "time": "3rd 16:21",
+    "team": "DET",
+    "scorer": "Marco Kasper",
+    "tag": "(EN)"
+   }
+  ],
+  "shots_on_goal": {
+   "Detroit": 23,
+   "Washington": 24
+  },
+  "unblocked_shots": {
+   "Detroit": 33,
+   "Washington": 49
+  },
+  "xg_all": {
+   "Detroit": 2.52,
+   "Washington": 2.94
+  },
+  "xg_5v5": {
+   "Detroit": 1.78,
+   "Washington": 2.74
+  },
+  "deserve_to_win_pct": {
+   "Detroit": 33.5,
+   "Washington": 66.5
+  },
+  "pregame_win_chance_pct": {
+   "Detroit": 33,
+   "Washington": 67
+  },
+  "loser_peak_win_chance": {
+   "pct": 52,
+   "when": "18:42 left in the first"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   52,
+   36,
+   43,
+   10,
+   0
+  ],
+  "offensive_zone_time_pct": {
+   "Detroit": 45,
+   "Washington": 55
+  },
+  "faceoffs_won": {
+   "Detroit": 34,
+   "Washington": 28
+  },
+  "faceoff_impact_win_chance_points_to_away": -5.8,
+  "power_plays_goals": {
+   "Detroit": "1 (0)",
+   "Washington": "1 (0)"
+  },
+  "goalies": {
+   "WSH": [
+    {
+     "name": "L. Thompson",
+     "saves": 19,
+     "shots": 22,
+     "gsax": -0.92,
+     "pctile_vs_nhl_starts": 25
+    }
+   ],
+   "DET": [
+    {
+     "name": "M. Postava",
+     "saves": 23,
+     "shots": 24,
+     "gsax": 1.94,
+     "pctile_vs_nhl_starts": 91
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Lucas Raymond",
+    "team": "DET",
+    "game_score": 1.75,
+    "line": "1 goal, 1 assist, 0.27 individual xG, 2 shots"
+   },
+   {
+    "name": "Michal Postava",
+    "team": "DET",
+    "game_score": 1.55,
+    "line": "23 saves on 24 shots, +1.9 goals saved above expected"
+   },
+   {
+    "name": "Andrew Copp",
+    "team": "DET",
+    "game_score": 1.51,
+    "line": "2 assists, 0.02 individual xG, 0 shots"
+   }
+  ]
+ },
+ "headline": "Red Wings 4, Capitals 1",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude"
+}

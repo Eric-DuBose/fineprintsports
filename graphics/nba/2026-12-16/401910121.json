@@ -1,0 +1,100 @@
+{
+ "text": "Cavaliers 130, Magic 112\n\nCleveland had a 26% chance with 8:13 left in the first quarter. Then James Harden had 26 points and 7 assists.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #LetEmKnow #MakeItMagic",
+ "alt": "The Fine Print NBA recap: Cavaliers 130, Magic 112. Win-chance chart with the biggest swings, how rare the game was this season, every shot in order by quarter, deserved-to-win from shot quality, and each team's rotation. Cleveland won 130-112 after its win chance fell to 26% with 8:13 left in the first quarter. Orlando was missing Franz Wagner and Paolo Banchero, and James Harden had 26 points and 7 assists for Cleveland.",
+ "gotn": false,
+ "facts": {
+  "game": "401910121",
+  "date": "2026-12-16",
+  "score": {
+   "ORL": 112,
+   "CLE": 130
+  },
+  "pregame_home": 0.72,
+  "pregame_margin_home": 7,
+  "pregame_injuries": {
+   "ORL": [
+    [
+     "Franz Wagner",
+     "out",
+     1
+    ],
+    [
+     "Paolo Banchero",
+     "out",
+     1
+    ]
+   ],
+   "CLE": []
+  },
+  "low": [
+   0.2551703322668011,
+   "Q1 8:13",
+   2
+  ],
+  "four_factors": {
+   "efg": 11.570600142765914,
+   "tovr": 2.5660832403837155,
+   "orbr": -0.29303824012671315,
+   "ftr": 0.48053488040767084
+  },
+  "fine_print_margin": {
+   "team": "CLE",
+   "points": 0.1
+  },
+  "luck3": {
+   "ORL": 6.28905246345613,
+   "CLE": 17.611784313044687
+  },
+  "luckft": {
+   "ORL": -0.07075573881641617,
+   "CLE": 1.662156136867818
+  },
+  "win": "CLE",
+  "lose": "ORL",
+  "nick": {
+   "ORL": "Magic",
+   "CLE": "Cavaliers"
+  },
+  "gotn": false,
+  "records": {
+   "ORL": "13-12",
+   "CLE": "11-16"
+  },
+  "line_scores": {
+   "ORL": "20|25|28|39",
+   "CLE": "32|31|39|28"
+  },
+  "biggest_runs": [
+   "12-0 CLE Q1 6:07 to Q1 4:18",
+   "8-0 ORL Q4 6:58 to Q4 6:18",
+   "6-0 CLE Q1 7:46 to Q1 7:01"
+  ],
+  "cold_spells": {
+   "ORL": [
+    6,
+    "Q1 7:21",
+    "Q1 4:26"
+   ],
+   "CLE": [
+    5,
+    "Q1 11:18",
+    "Q1 9:50"
+   ]
+  },
+  "expected_points": {
+   "ORL": 111.6,
+   "CLE": 111.8
+  },
+  "rarity_top_pct": {
+   "p_low": 36.6,
+   "p_late": 83.8,
+   "p_big": 62.1,
+   "p_swing": 76.2
+  },
+  "deck": "Cleveland won 130-112 after its win chance fell to 26% with 8:13 left in the first quarter. Orlando was missing Franz Wagner and Paolo Banchero, and James Harden had 26 points and 7 assists for Cleveland.",
+  "kicker": "Cleveland's 12-0 first-quarter run set the tone"
+ },
+ "headline": "Cavaliers 130, Magic 112",
+ "png": "NBA Recap CLE at ORL.png",
+ "status": "held: fits on the page"
+}

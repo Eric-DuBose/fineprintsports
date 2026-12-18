@@ -1,0 +1,30 @@
+{
+  "x": [
+    "https://x.com/i/status/2133689977267491040"
+  ],
+  "x_done": true,
+  "bluesky": [
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4vjinwwqb2h"
+  ],
+  "bsky_refs": [
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4vjinwwqb2h",
+      "cid": "bafyreifx64wbnhwnuv3cbhd5vuyh4rhwdghpf64ms4axpwpprorsd4dqei"
+    }
+  ],
+  "bluesky_done": true,
+  "updated_at": "2026-12-17T22:25:10.283873+00:00",
+  "copy_editor": [
+    {
+      "verdict": "FIX",
+      "problems": [
+        "The story is a bare list of three games with no hook. The graphic shows only Los Angeles at Pittsburgh (1 of 3), so Detroit at Washington and Seattle at Columbus can't be checked against the facts, graphic or alt text.",
+        "Names not in the facts, alt text or graphic can't be checked and must be cut.",
+        "The story should say what this card shows, one game and its start time, without naming a pick, win chance or projected score, per the thread rules."
+      ],
+      "before": "The rest of tonight's NHL games: Los Angeles at Pittsburgh, Detroit at Washington, Seattle at Columbus.\n#NHL",
+      "after": "Los Angeles visits Pittsburgh at 7:00 PM ET. It is the first of three games on tonight's card without its own preview.\n\n#NHL",
+      "model": "claude-sonnet-5-5"
+    }
+  ]
+}

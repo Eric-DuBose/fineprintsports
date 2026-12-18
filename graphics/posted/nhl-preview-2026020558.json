@@ -1,0 +1,76 @@
+{
+  "x": [
+    "https://x.com/i/status/2133702505045585976",
+    "https://x.com/i/status/2133702509181243900",
+    "https://x.com/i/status/2133702514071736323",
+    "https://x.com/i/status/2133702518945595858"
+  ],
+  "x_done": true,
+  "bluesky": [
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4vmbqt5tp2d",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4vmbsiq3q2c",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4vmbtyphw2z",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4vmbvksfu2d"
+  ],
+  "bsky_refs": [
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4vmbqt5tp2d",
+      "cid": "bafyreieb2va4a5zpemvglqj7msxgkyv333puaiasaqdqdyr4iknnsc5evm"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4vmbsiq3q2c",
+      "cid": "bafyreibwm6upoyoe4b6boz4id2ub2feot4wku5gqnhomaf4u6ib3nephfq"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4vmbtyphw2z",
+      "cid": "bafyreie6df6f6dbhbzvdft3njwxq7exzixndm4bhesuf5adr7iu7ub7a5y"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4vmbvksfu2d",
+      "cid": "bafyreifqmyt5drjdoj57twb2gzeci22vp4ot5wnspjsxnj5advybhl2uxq"
+    }
+  ],
+  "bluesky_done": true,
+  "updated_at": "2026-12-17T23:15:04.404220+00:00",
+  "copy_editor": [
+    {
+      "verdict": "PASS",
+      "problems": [],
+      "before": "🧵 1/4\nCarolina at Utah, 9:00 PM ET at the Delta Center. Carolina has won 5 straight and is 9-1 in its last 10. Utah is 0-11 when trailing after two periods.\n#CarolinaCulture #TusksUp #NHL",
+      "after": "🧵 1/4\nCarolina at Utah, 9:00 PM ET at the Delta Center. Carolina has won 5 straight and is 9-1 in its last 10. Utah is 0-11 when trailing after two periods.\n#CarolinaCulture #TusksUp #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "PASS",
+      "problems": [],
+      "before": "🧵 2/4\nCarolina has scored first in 23 of 33 games, 1st in the NHL. Utah has done it in 14 of 35, 27th. Carolina is +23 in third periods, Utah is -11.\n#CarolinaCulture #TusksUp #NHL",
+      "after": "🧵 2/4\nCarolina has scored first in 23 of 33 games, 1st in the NHL. Utah has done it in 14 of 35, 27th. Carolina is +23 in third periods, Utah is -11.\n#CarolinaCulture #TusksUp #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "FIX",
+      "problems": [
+        "Story repeats the graphic's headline (Utah 4th in shots, 20th in goals) and subtitle (goalies 16 more goals than shots usually produce, 30th) almost word for word, so it adds no hook.",
+        "\"16 more goals than the shots usually produce\" explains the model's saves-vs-expected figure in a way the graphic itself shows as -16.2. The \"shots usually produce\" phrasing is a model explanation a fan can't check.",
+        "\"30th\" trails the sentence with no clear subject, so it reads as a fragment.",
+        "The final sentence is a one-line closer that restates the graphic and only half-covers Carolina's numbers.",
+        "Rules say a preview thread caption must not hint at a favorite or pick; the Carolina closer leans that way without a plain hook."
+      ],
+      "before": "🧵 3/4\nUtah is 4th in the NHL in 5-on-5 shot share but 20th in goal share. Its goalies have let in 16 more goals than the shots usually produce, 30th. Carolina is 1st in shot share and goal share.\n#CarolinaCulture #TusksUp #NHL",
+      "after": "🧵 3/4\n\nUtah's goal share ranks 20th even with the 4th-best shot share. Its goalies rank 30th in saves against expected. Carolina ranks 1st in both shot share and goal share.\n\n#CarolinaCulture #TusksUp #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "FIX",
+      "problems": [
+        "Story has three sentences; the rule is one or two.",
+        "First sentence repeats the card's headline (power play down from 28% to 11%) and the graphic's subhead nearly word for word. The caption rules say not to repeat the headline in the story line.",
+        "'has scored on 11.1% over the last 10' is awkward and unclear to a casual fan. It reads as if Utah scored on 11.1% of something unnamed.",
+        "The story is a flat list of ranks with no hook that points the reader to the graphic."
+      ],
+      "before": "🧵 4/4\nUtah's power play is 4th at 27.9% but has scored on 11.1% over the last 10. Carolina's kill is 3rd at 84.4%. Carolina's power play is 7th, and Utah's kill is 25th at 75.4%.\n#CarolinaCulture #TusksUp #NHL",
+      "after": "🧵 4/4\n\nCarolina's kill is 3rd at 84.4%, while Utah's is 25th at 75.4%. Carolina's power play is 7th at 25.9%, so the Hurricanes face the weaker kill of the two.\n\n#CarolinaCulture #TusksUp #NHL",
+      "model": "claude-sonnet-5-5"
+    }
+  ]
+}

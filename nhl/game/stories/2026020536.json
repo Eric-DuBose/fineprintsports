@@ -1,0 +1,25 @@
+{
+ "fine_print": "Florida won the expected-goals battle 3.80 to 3.34 and had a 92% win chance with 13:30 left. Boston scored the final three goals, the last one in overtime.",
+ "vt": "Replaying every shot at league-average goaltending, Florida wins 56.7% of the time. Boston scored four goals on 3.34 expected, and Markstrom stopped 32 of 36 shots.",
+ "post": "Florida's win chance hit 92% with 13:30 left. Boston then scored the game's last three goals, and the final one came in overtime.",
+ "alt": "Recap graphic for Boston 4, Florida 3 in overtime. It tracks Florida's win chance, which peaked at 92% with 13:30 left, and shows Florida ahead on expected goals 3.80 to 3.34. Shots on goal: Boston 36, Florida 31. Markstrom stopped 32 of 36 shots and Swayman stopped 28 of 31. Deserve to Win: Florida 56.7%, Boston 43.3%.",
+ "calls": [
+  [
+   "92%",
+   "Florida's peak win chance, with 13:30 left"
+  ],
+  [
+   "36-31",
+   "Shots on goal, Boston to Florida"
+  ],
+  [
+   "-0.66",
+   "Goals saved above expected for Markstrom, on 36 shots"
+  ],
+  [
+   "1.87",
+   "Game Score for Brady Tkachuk, the first star"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

@@ -1,0 +1,12 @@
+{
+  "x": "https://x.com/i/status/2133064396259614818",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4r6lmqocw2t",
+  "updated_at": "2026-12-16T04:59:19.272655+00:00",
+  "copy_editor": {
+    "verdict": "PASS",
+    "problems": [],
+    "before": "Islanders 3, Mammoth 2 (OT)\n\nUtah had an 86% win chance with 11:06 left in the third. Bo Horvat scored both late Islanders goals on just two shots.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Isles #TusksUp",
+    "after": "Islanders 3, Mammoth 2 (OT)\n\nUtah had an 86% win chance with 11:06 left in the third. Bo Horvat scored both late Islanders goals on just two shots.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Isles #TusksUp",
+    "model": "claude-sonnet-5-5"
+  }
+}

@@ -1,0 +1,34 @@
+{
+ "game_id": 20261217,
+ "date": "2026-12-17",
+ "game": "roundup",
+ "start_utc": "2026-12-18 00:00:00+00:00",
+ "posts": [
+  {
+   "png": "out/preview/2026-12-17_roundup/cards/roundup_1.png",
+   "text": "The rest of tonight's NHL games: Los Angeles at Pittsburgh, Detroit at Washington, Seattle at Columbus.\n#NHL",
+   "text_bsky": "The rest of tonight's NHL games: Los Angeles at Pittsburgh, Detroit at Washington, Seattle at Columbus.\n#NHL",
+   "alt": "Los Angeles at Pittsburgh, 7:00 PM ET: our pick Los Angeles 51%, projected final Pittsburgh 2, Los Angeles 3.",
+   "more": [
+    [
+     "out/preview/2026-12-17_roundup/cards/roundup_2.png",
+     "Detroit at Washington, 7:00 PM ET: our pick Washington 62%, projected final Washington 5, Detroit 2."
+    ],
+    [
+     "out/preview/2026-12-17_roundup/cards/roundup_3.png",
+     "Seattle at Columbus, 7:00 PM ET: our pick Columbus 64%, projected final Columbus 3, Seattle 2."
+    ]
+   ]
+  }
+ ],
+ "built_utc": "2026-12-17T22:22:11.585972+00:00",
+ "status": "auto",
+ "needs_review": [],
+ "facts": {
+  "games": [
+   "LAK@PIT",
+   "DET@WSH",
+   "SEA@CBJ"
+  ]
+ }
+}

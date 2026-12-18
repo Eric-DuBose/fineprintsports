@@ -1,0 +1,122 @@
+{
+ "game_id": 2026020540,
+ "date": "2026-12-15",
+ "game": "TBL@PIT",
+ "start_utc": "2026-12-16 00:00:00+00:00",
+ "posts": [
+  {
+   "png": "out/preview/2026-12-15_TBL_at_PIT/inventory/01_pick.png",
+   "text": "🧵 1/4\nTampa Bay at Pittsburgh, 7:00 PM ET at PPG Paints Arena. Over the last 10 games Tampa Bay's chances were worth 30 goals and it scored 20. Pittsburgh won a shootout in Tampa on Saturday.\n#GoBolts #LetsGoPens #NHL",
+   "text_bsky": "🧵 1/4\nTampa Bay at Pittsburgh, 7:00 PM ET at PPG Paints Arena. Over the last 10 games Tampa Bay's chances were worth 30 goals and it scored 20. Pittsburgh won a shootout in Tampa on Saturday.\n#GoBolts #LetsGoPens #NHL",
+   "alt": "Card for Tampa Bay at Pittsburgh with the grid of likely final scores. Over the last 10 games, Tampa Bay's chances were worth 30 goals and it scored 20."
+  },
+  {
+   "png": "out/preview/2026-12-15_TBL_at_PIT/inventory/08_little.png",
+   "text": "🧵 2/4\nPittsburgh has lost 12 games after holding a lead, 31st in the league. Tampa Bay has lost 3, the fewest. In the third period, Pittsburgh is outscored by 11 and Tampa Bay outscores opponents by 8.\n#GoBolts #LetsGoPens #NHL",
+   "text_bsky": "🧵 2/4\nPittsburgh has lost 12 games after holding a lead, 31st in the league. Tampa Bay has lost 3, the fewest. In the third period, Pittsburgh is outscored by 11 and Tampa Bay outscores opponents by 8.\n#GoBolts #LetsGoPens #NHL",
+   "alt": "Eight season stats with league ranks. Pittsburgh has lost 12 games after leading, 31st. Tampa Bay has lost 3, 1st, and is 15-1-1 when scoring first, 2nd. Third-period goal difference: Pittsburgh -11, 27th; Tampa Bay +8, 9th."
+  },
+  {
+   "png": "out/preview/2026-12-15_TBL_at_PIT/inventory/05_ladder.png",
+   "text": "🧵 3/4\nAt 5-on-5, Tampa Bay ranks 2nd in shots, 3rd in good looks and 6th in goals. Pittsburgh is 26th in goals, and its goalies have let in 6.1 more than the shots usually produce, 25th.\n#GoBolts #LetsGoPens #NHL",
+   "text_bsky": "🧵 3/4\nAt 5-on-5, Tampa Bay ranks 2nd in shots, 3rd in good looks and 6th in goals. Pittsburgh is 26th in goals, and its goalies have let in 6.1 more than the shots usually produce, 25th.\n#GoBolts #LetsGoPens #NHL",
+   "alt": "League ranks out of 32. Tampa Bay is 2nd in 5-on-5 shot share, 3rd in high-quality shot share and 6th in goal share. Pittsburgh is 26th in goal share and 25th in goals saved compared with the shots faced."
+  },
+  {
+   "png": "out/preview/2026-12-15_TBL_at_PIT/inventory/06_special.png",
+   "text": "🧵 4/4\nPittsburgh's penalty kill has stopped 67% of power plays over the last 10 games. Tampa Bay's has stopped 88%. Tampa Bay's power play ranks 25th in the league and Pittsburgh's 28th.\n#GoBolts #LetsGoPens #NHL",
+   "text_bsky": "🧵 4/4\nPittsburgh's penalty kill has stopped 67% of power plays over the last 10 games. Tampa Bay's has stopped 88%. Tampa Bay's power play ranks 25th in the league and Pittsburgh's 28th.\n#GoBolts #LetsGoPens #NHL",
+   "alt": "Each power play against the penalty kill it meets. Tampa Bay's power play ranks 25th and Pittsburgh's 28th. Over the last 10, Pittsburgh has killed 67% of penalties and Tampa Bay 88%."
+  }
+ ],
+ "built_utc": "2026-12-15T21:30:01.896833+00:00",
+ "status": "auto",
+ "needs_review": [],
+ "facts": {
+  "pick": "TBL 53%",
+  "final": "2-3",
+  "model": "v3"
+ },
+ "copy": {
+  "day": "Tue Dec 15",
+  "through_day": 14,
+  "when": "Tonight · 7:00 PM ET · Pittsburgh · ESPN+",
+  "headline": "Tampa Bay is 10 goals short of its chances",
+  "storyline": "Tampa Bay is 3-5-2 over its last 10 and scored 7 at St. Louis in its last game. Pittsburgh has lost 12 games after leading, 31st in the league.",
+  "stakes": "Either result keeps Tampa Bay 3rd in the Atlantic. A Pittsburgh win lifts the Penguins out of last in the Metro.",
+  "context": "<p>Tampa Bay is 3-5-2 in its last 10 but scored 7 at St. Louis in its last game.</p><p>Pittsburgh is 6-4-0 in its last 10 and won a shootout in Tampa on Saturday.</p><p>Either result keeps Tampa Bay 3rd in the Atlantic. A Pittsburgh win lifts the Penguins out of last in the Metro.</p>",
+  "headline_card": "Tampa Bay's chances were worth 30 goals. It scored 20.",
+  "v2_pick_line": "That is the last 10 games, a 3-5-2 run, and Tampa Bay still sits 12 points ahead of Pittsburgh. Pittsburgh won in a shootout in Tampa on Saturday.",
+  "storyline_card": "That is the last 10 games, a 3-5-2 run, and Tampa Bay still sits 12 points ahead of Pittsburgh. Pittsburgh won in a shootout in Tampa on Saturday.",
+  "xg_title": "Tampa Bay is 10 goals short of its chances",
+  "xg_line": "Over the last 10, Tampa Bay's chances were worth 2.99 goals a game and it scored 2.00. Pittsburgh has allowed 0.50 a game more than its chances against.",
+  "little_keys": [
+   "blown_leads",
+   "win_scoring_first",
+   "lead_pct",
+   "trail_pct",
+   "p3_diff",
+   "first5_diff",
+   "after_loss",
+   "extra_attacker_for"
+  ],
+  "x_thread": [
+   [
+    "pick"
+   ],
+   [
+    "little"
+   ],
+   [
+    "ladder"
+   ],
+   [
+    "special"
+   ]
+  ],
+  "posts": [
+   {
+    "text": "Tampa Bay at Pittsburgh, 7:00 PM ET at PPG Paints Arena. Over the last 10 games Tampa Bay's chances were worth 30 goals and it scored 20. Pittsburgh won a shootout in Tampa on Saturday.",
+    "text_bsky": "Tampa Bay at Pittsburgh, 7:00 PM ET at PPG Paints Arena. Over the last 10 games Tampa Bay's chances were worth 30 goals and it scored 20. Pittsburgh won a shootout in Tampa on Saturday.",
+    "alt": "Card for Tampa Bay at Pittsburgh with the grid of likely final scores. Over the last 10 games, Tampa Bay's chances were worth 30 goals and it scored 20."
+   },
+   {
+    "text": "Pittsburgh has lost 12 games after holding a lead, 31st in the league. Tampa Bay has lost 3, the fewest. In the third period, Pittsburgh is outscored by 11 and Tampa Bay outscores opponents by 8.",
+    "text_bsky": "Pittsburgh has lost 12 games after holding a lead, 31st in the league. Tampa Bay has lost 3, the fewest. In the third period, Pittsburgh is outscored by 11 and Tampa Bay outscores opponents by 8.",
+    "alt": "Eight season stats with league ranks. Pittsburgh has lost 12 games after leading, 31st. Tampa Bay has lost 3, 1st, and is 15-1-1 when scoring first, 2nd. Third-period goal difference: Pittsburgh -11, 27th; Tampa Bay +8, 9th."
+   },
+   {
+    "text": "At 5-on-5, Tampa Bay ranks 2nd in shots, 3rd in good looks and 6th in goals. Pittsburgh is 26th in goals, and its goalies have let in 6.1 more than the shots usually produce, 25th.",
+    "text_bsky": "At 5-on-5, Tampa Bay ranks 2nd in shots, 3rd in good looks and 6th in goals. Pittsburgh is 26th in goals, and its goalies have let in 6.1 more than the shots usually produce, 25th.",
+    "alt": "League ranks out of 32. Tampa Bay is 2nd in 5-on-5 shot share, 3rd in high-quality shot share and 6th in goal share. Pittsburgh is 26th in goal share and 25th in goals saved compared with the shots faced."
+   },
+   {
+    "text": "Pittsburgh's penalty kill has stopped 67% of power plays over the last 10 games. Tampa Bay's has stopped 88%. Tampa Bay's power play ranks 25th in the league and Pittsburgh's 28th.",
+    "text_bsky": "Pittsburgh's penalty kill has stopped 67% of power plays over the last 10 games. Tampa Bay's has stopped 88%. Tampa Bay's power play ranks 25th in the league and Pittsburgh's 28th.",
+    "alt": "Each power play against the penalty kill it meets. Tampa Bay's power play ranks 25th and Pittsburgh's 28th. Over the last 10, Pittsburgh has killed 67% of penalties and Tampa Bay 88%."
+   }
+  ],
+  "hashtags": "#GoBolts #LetsGoPens",
+  "written_by": "claude-sonnet-5-5",
+  "v2_ladder_title": "Tampa Bay is top 6 in all four 5-on-5 shares",
+  "v2_ladder_line": "Tampa Bay is 2nd in 5-on-5 shot share and 6th in goal share. Pittsburgh's goalies have let in 6.1 more goals than the shots usually produce, 25th.",
+  "v2_little_title": "Pittsburgh has lost 12 games after leading",
+  "v2_little_line": "Tampa Bay is 15-1-1 when it scores first, 2nd in the league. Pittsburgh is 9-10-0, 29th.",
+  "v2_finish_title": "Both teams score less than their chances say",
+  "v2_finish_line": "Goals scored minus what their chances usually produce: Tampa Bay is down 6.2 this season, Pittsburgh 9.0. Tampa Bay is 4.7 short in December.",
+  "v2_funnel_title": "Same shots, but Tampa Bay's are better",
+  "v2_funnel_line": "Both teams take about 34 shot attempts a game at 5-on-5. Tampa Bay has 4.2 high-quality shots and 2.28 goals a game. Pittsburgh has 3.8 and 1.97.",
+  "v2_special_title": "Pittsburgh's penalty kill has dropped to 67%",
+  "v2_special_line": "Over the last 10, Pittsburgh has killed 67% of penalties and Tampa Bay 88%. Tampa Bay's power play ranks 25th and Pittsburgh's 28th.",
+  "v2_goalies_title": "Vasilevskiy has saved 5.5 more than average",
+  "v2_goalies_line": "Over the last 10 starts, Vasilevskiy saved 5.5 more goals than an average goalie would on the same shots. Murashov saved 0.3 more. Neither is confirmed.",
+  "card2_title": "",
+  "card2_line": "",
+  "card3_title": "",
+  "card3_line": "",
+  "card4_title": "",
+  "card4_line": "",
+  "card5_title": "",
+  "card5_line": ""
+ }
+}

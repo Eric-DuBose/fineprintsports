@@ -1,0 +1,106 @@
+{
+ "text": "Game of the Night\n\nTrail Blazers 108, Pacers 100\n\nPortland's win chance bottomed at 46% in the first quarter. Ja Morant had 13 assists, and Deni Avdija posted 22 points and 10 rebounds. Portland is now 16-11.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #RipCity #YesCers",
+ "alt": "The Fine Print NBA recap: Trail Blazers 108, Pacers 100. Win-chance chart with the biggest swings, how rare the game was this season, every shot in order by quarter, deserved-to-win from shot quality, and each team's rotation. Portland's win chance bottomed at 46% in the first quarter. Deni Avdija scored 22 with 10 rebounds, and Ja Morant had 13 assists. Pascal Siakam and Obi Toppin hit late threes for Indiana.",
+ "gotn": true,
+ "facts": {
+  "game": "401910130",
+  "date": "2026-12-17",
+  "score": {
+   "IND": 100,
+   "POR": 108
+  },
+  "pregame_home": 0.53,
+  "pregame_margin_home": 1,
+  "pregame_injuries": {
+   "IND": [
+    [
+     "Tyrese Haliburton",
+     "day-to-day",
+     1
+    ]
+   ],
+   "POR": [
+    [
+     "Jrue Holiday",
+     "out",
+     1
+    ],
+    [
+     "Damian Lillard",
+     "out",
+     1
+    ]
+   ]
+  },
+  "low": [
+   0.4579589796722735,
+   "Q1 11:39",
+   0
+  ],
+  "four_factors": {
+   "efg": 10.214585176039497,
+   "tovr": -8.159524441572483,
+   "orbr": 4.708115952114304,
+   "ftr": -1.229513031727602
+  },
+  "fine_print_margin": {
+   "team": "IND",
+   "points": 0.0
+  },
+  "luck3": {
+   "IND": -7.27181241823488,
+   "POR": 0.07909831941230294
+  },
+  "luckft": {
+   "IND": -2.0533766514594625,
+   "POR": 0.04143546045057356
+  },
+  "win": "POR",
+  "lose": "IND",
+  "nick": {
+   "IND": "Pacers",
+   "POR": "Trail Blazers"
+  },
+  "gotn": true,
+  "records": {
+   "IND": "11-16",
+   "POR": "16-11"
+  },
+  "line_scores": {
+   "IND": "16|31|25|28",
+   "POR": "27|35|21|25"
+  },
+  "biggest_runs": [
+   "10-0 IND Q4 9:39 to Q4 8:16",
+   "8-0 POR Q4 7:54 to Q4 6:21",
+   "7-0 IND Q2 3:32 to Q2 1:46"
+  ],
+  "cold_spells": {
+   "IND": [
+    7,
+    "Q3 3:02",
+    "Q3 0:02"
+   ],
+   "POR": [
+    8,
+    "Q2 3:22",
+    "Q2 1:56"
+   ]
+  },
+  "expected_points": {
+   "IND": 103.1,
+   "POR": 103.1
+  },
+  "rarity_top_pct": {
+   "p_low": 69.5,
+   "p_late": 43.1,
+   "p_big": 51.9,
+   "p_swing": 41.3
+  },
+  "deck": "Portland's win chance bottomed at 46% in the first quarter. Deni Avdija scored 22 with 10 rebounds, and Ja Morant had 13 assists. Pascal Siakam and Obi Toppin hit late threes for Indiana.",
+  "kicker": "Portland's 8-0 fourth-quarter run decided it"
+ },
+ "headline": "Trail Blazers 108, Pacers 100",
+ "png": "NBA Recap POR at IND.png",
+ "status": "held: fits on the page"
+}

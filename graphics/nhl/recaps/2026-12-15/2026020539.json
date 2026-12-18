@@ -1,0 +1,144 @@
+{
+ "text": "Rangers 3, Devils 2\n\nOur model gave New Jersey a 94% win chance with 15:36 left. New York then scored all three of its goals in the third period.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #NYR #NJDevils",
+ "text_bsky": "Rangers 3, Devils 2\n\nOur model gave New Jersey a 94% win chance with 15:36 left. New York then scored all three of its goals in the third period.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #NYR #NJDevils",
+ "alt": "Recap graphic for Rangers 3, Devils 2. New Jersey led 2-0 after the first period, and New York scored three times in the third to win. Key numbers: expected goals (xG) 3.15 for New York and 2.02 for New Jersey; shots on goal 31-21 New York; New Jersey peaked at a 94% win chance with 15:36 left; New York's pregame win chance was 36%; New York's Deserve to Win was 69.5%.",
+ "game_id": "2026020539",
+ "png": "2026020539.png",
+ "facts": {
+  "game_id": 2026020539,
+  "final": "Rangers 3, Devils 2",
+  "winner": "New York",
+  "loser": "New Jersey",
+  "home": "New Jersey",
+  "away": "New York",
+  "game_of_the_night": false,
+  "records_after": {
+   "New York": "18-14-2, 38 pts",
+   "New Jersey": "25-9-0, 50 pts"
+  },
+  "goals": [
+   {
+    "time": "1st 5:11",
+    "team": "NJD",
+    "scorer": "Declan Chisholm",
+    "tag": ""
+   },
+   {
+    "time": "1st 6:12",
+    "team": "NJD",
+    "scorer": "Arseny Gritsyuk",
+    "tag": ""
+   },
+   {
+    "time": "3rd 4:25",
+    "team": "NYR",
+    "scorer": "Alexis Lafrenière",
+    "tag": ""
+   },
+   {
+    "time": "3rd 12:14",
+    "team": "NYR",
+    "scorer": "Tye Kartye",
+    "tag": ""
+   },
+   {
+    "time": "3rd 19:46",
+    "team": "NYR",
+    "scorer": "Mika Zibanejad",
+    "tag": ""
+   }
+  ],
+  "shots_on_goal": {
+   "New York": 31,
+   "New Jersey": 21
+  },
+  "unblocked_shots": {
+   "New York": 44,
+   "New Jersey": 35
+  },
+  "xg_all": {
+   "New York": 3.15,
+   "New Jersey": 2.02
+  },
+  "xg_5v5": {
+   "New York": 2.94,
+   "New Jersey": 1.72
+  },
+  "deserve_to_win_pct": {
+   "New York": 69.5,
+   "New Jersey": 30.5
+  },
+  "pregame_win_chance_pct": {
+   "New York": 36,
+   "New Jersey": 64
+  },
+  "loser_peak_win_chance": {
+   "pct": 94,
+   "when": "15:36 left"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   77,
+   87,
+   82,
+   58,
+   1
+  ],
+  "offensive_zone_time_pct": {
+   "New York": 51,
+   "New Jersey": 49
+  },
+  "faceoffs_won": {
+   "New York": 24,
+   "New Jersey": 25
+  },
+  "faceoff_impact_win_chance_points_to_away": 0.9,
+  "power_plays_goals": {
+   "New York": "2 (0)",
+   "New Jersey": "1 (0)"
+  },
+  "goalies": {
+   "NJD": [
+    {
+     "name": "C. Hellebuyck",
+     "saves": 28,
+     "shots": 31,
+     "gsax": 0.15,
+     "pctile_vs_nhl_starts": 52
+    }
+   ],
+   "NYR": [
+    {
+     "name": "J. Korpisalo",
+     "saves": 19,
+     "shots": 21,
+     "gsax": 0.02,
+     "pctile_vs_nhl_starts": 48
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Mika Zibanejad",
+    "team": "NYR",
+    "game_score": 2.19,
+    "line": "1 goal, 1 assist, 0.48 individual xG, 5 shots"
+   },
+   {
+    "name": "Alexis Lafrenière",
+    "team": "NYR",
+    "game_score": 2.12,
+    "line": "1 goal, 1 assist, 0.57 individual xG, 5 shots"
+   },
+   {
+    "name": "Arseny Gritsyuk",
+    "team": "NJD",
+    "game_score": 1.04,
+    "line": "1 goal, 0.17 individual xG, 2 shots"
+   }
+  ]
+ },
+ "headline": "Rangers 3, Devils 2",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude"
+}

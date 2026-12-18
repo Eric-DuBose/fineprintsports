@@ -1,0 +1,77 @@
+{
+  "x": [
+    "https://x.com/i/status/2133687563005378818",
+    "https://x.com/i/status/2133687568286076953",
+    "https://x.com/i/status/2133687573302440014",
+    "https://x.com/i/status/2133687578713068021"
+  ],
+  "x_done": true,
+  "bluesky": [
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4vixlycah23",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4vixnsx3k2z",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4vixpgz5l2h",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4vixr2xl22n"
+  ],
+  "bsky_refs": [
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4vixlycah23",
+      "cid": "bafyreianvqkaelgvf2cz2mec7j5mu2srd4wn2foitseh4ldoz3lewxfwgu"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4vixnsx3k2z",
+      "cid": "bafyreib6542jucm3kh22k3whmtmqdlvomrizxakze54zrtbqe77wecwpte"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4vixpgz5l2h",
+      "cid": "bafyreiferjrr2gnrmo3zyurdntvqnri6fhwfc4i64gbda2zbhh45epoq6i"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4vixr2xl22n",
+      "cid": "bafyreiaondienmfl3eihapb4bpbnaceu4rblckfgrmwqp7fmp56npop2qa"
+    }
+  ],
+  "bluesky_done": true,
+  "updated_at": "2026-12-17T22:15:42.871638+00:00",
+  "copy_editor": [
+    {
+      "verdict": "PASS",
+      "problems": [],
+      "before": "🧵 1/4\nDallas at Edmonton, 8:00 PM ET at Rogers Place. Edmonton leads the Pacific at 24-8-4, and Dallas holds 3rd in the Central for now. Dallas won all three meetings last season, outscoring Edmonton 19-8.\n#TexasHockey #LetsGoOilers #NHL",
+      "after": "🧵 1/4\nDallas at Edmonton, 8:00 PM ET at Rogers Place. Edmonton leads the Pacific at 24-8-4, and Dallas holds 3rd in the Central for now. Dallas won all three meetings last season, outscoring Edmonton 19-8.\n#TexasHockey #LetsGoOilers #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "FIX",
+      "problems": [
+        "Dallas's 13-0-0 record when leading after two periods is 1st in the NHL per the graphic, but \"best record in the NHL\" is a loose claim and it restates the graphic headline. Keep it short and accurate.",
+        "\"Outscored opponents by 14 in first periods\" is correct (+14 first-period goal difference, 3rd), but the sentence runs long and packs two stats together, so it needs a second read.",
+        "The story never mentions the 22 power plays Dallas has drawn fewer than it has given (31st), the one odd detail in the graphic that gives it a hook."
+      ],
+      "before": "🧵 2/4\nDallas is 13-0-0 when it leads after two periods, the best record in the NHL. Edmonton is 19-1-3 when it scores first and has outscored opponents by 14 in first periods, 3rd best.\n#TexasHockey #LetsGoOilers #NHL",
+      "after": "🧵 2/4\n\nEdmonton is 19-1-3 when it scores first and +14 in first-period goals, 3rd in the league. Dallas has drawn 22 fewer power plays than it has given, 31st.\n\n#TexasHockey #LetsGoOilers #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "FIX",
+      "problems": [
+        "The story repeats the graphic's subhead almost word for word (13th, 9th, 22nd, 13th, 9th), so it adds nothing for a fan who opens the graphic.",
+        "\"Edmonton's goals have come from finishing more than from volume\" is a 'more X than Y' contrast that implies a cause the numbers don't show. It is also a loose reading of the data. Edmonton's 53.1% goal share is the same as its own number on the card, and the graphic ranks it 9th against Dallas's 13th, so the finishing claim rests on an inference, not a stat.",
+        "Edmonton's rank in 5-on-5 goal share (9th) is a real, checkable hook, but the story should state it plainly with the Dallas comparison instead of explaining why.",
+        "rewrite rejected: number 53.1 not in the caption, facts or alt text",
+        "Story repeats the graphic subhead word for word instead of giving a hook.",
+        "Final sentence says Edmonton's goals come from finishing, which is a causal claim the numbers don't prove.",
+        "The earlier rewrite used 53.1%, a figure that wasn't in the caption, facts or alt text. 53.1% is in the facts only as Edmonton's 5-on-5 goal share, and the graphic shows it, but the code check could not find it. Use only numbers already in the caption or alt text."
+      ],
+      "before": "🧵 3/4\nDallas is 13th in 5-on-5 shot share and 9th in high-quality shots. Edmonton is 22nd and 13th, yet 9th in 5-on-5 goal share. Edmonton's goals have come from finishing more than from volume.\n#TexasHockey #LetsGoOilers #NHL",
+      "after": "🧵 3/4\n\nEdmonton is 22nd in 5-on-5 shot share but 9th in goal share. Dallas is 13th in both. The Stars' penalty kill is 2nd, and the Oilers' power play is 3rd.\n\n#TexasHockey #LetsGoOilers #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "PASS",
+      "problems": [],
+      "before": "🧵 4/4\nEdmonton's power play is 3rd in the league at 30.1% but has cooled to 19.2% over the last 10. Dallas's penalty kill is 2nd at 87.5%, and its own power play is 11th.\n#TexasHockey #LetsGoOilers #NHL",
+      "after": "🧵 4/4\nEdmonton's power play is 3rd in the league at 30.1% but has cooled to 19.2% over the last 10. Dallas's penalty kill is 2nd at 87.5%, and its own power play is 11th.\n#TexasHockey #LetsGoOilers #NHL",
+      "model": "claude-sonnet-5-5"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+ "fine_print": "St. Louis won the expected-goals battle (xG) 3.56 to 2.63 while Boston had more shots on goal, 31-26. St. Louis turned its 3.56 into five goals, and J. Swayman saved 9 of 14, 3.2 goals below expected.",
+ "vt": "Replaying every shot at league-average goaltending, St. Louis wins 59.0% of the time. St. Louis's finishing produced five goals on 3.56 expected.",
+ "post": "Boston outshot St. Louis 31-26 and still lost. Our model had St. Louis at 45% before puck drop. Open the graphic for where the chances came from.",
+ "alt": "Recap graphic for St. Louis 5, Boston 3. It shows St. Louis winning the expected-goals battle 3.56 to 2.63 and a 59.0% Deserve to Win share in a replay at league-average goaltending. Boston took 31 shots on goal to St. Louis's 26. J. Swayman saved 9 of 14 for Boston, 3.2 goals below expected. The win chance chart shows St. Louis at 45% before puck drop and Boston peaking at 39%.",
+ "calls": [
+  [
+   "45%",
+   "St. Louis pregame win chance, Boston was 55%"
+  ],
+  [
+   "31-26",
+   "Shots on goal for Boston, more than St. Louis"
+  ],
+  [
+   "-3.2",
+   "Goals saved above expected by J. Swayman (9 of 14)"
+  ],
+  [
+   "2",
+   "Goals for Mason McTavish, on 0.28 individual expected goals"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

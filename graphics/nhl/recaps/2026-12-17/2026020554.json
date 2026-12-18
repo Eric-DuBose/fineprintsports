@@ -1,0 +1,151 @@
+{
+ "text": "Kings 3, Penguins 2 (OT)\n\nPittsburgh's win chance peaked at 86% with 7:06 left. Los Angeles still won in overtime. The graphic shows how the odds moved after each goal.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #GoKingsGo #LetsGoPens",
+ "text_bsky": "Kings 3, Penguins 2 (OT)\n\nPittsburgh's win chance peaked at 86% with 7:06 left. Los Angeles still won in overtime. The graphic shows how the odds moved after each goal.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #GoKingsGo #LetsGoPens",
+ "alt": "Recap graphic for the Los Angeles Kings and Pittsburgh Penguins overtime game. Pittsburgh's win chance peaked at 86% with 7:06 left. Los Angeles took 44 shots on goal to Pittsburgh's 14 and posted 4.29 expected goals to 2.05. Sergei Murashov made 41 saves on 44 shots. Los Angeles has an 82.7% Deserve to Win rating.",
+ "game_id": "2026020554",
+ "png": "2026020554.png",
+ "facts": {
+  "game_id": 2026020554,
+  "final": "Kings 3, Penguins 2 (OT)",
+  "winner": "Los Angeles",
+  "loser": "Pittsburgh",
+  "home": "Pittsburgh",
+  "away": "Los Angeles",
+  "game_of_the_night": false,
+  "records_after": {
+   "Los Angeles": "13-16-2, 28 pts",
+   "Pittsburgh": "14-18-2, 30 pts"
+  },
+  "goals": [
+   {
+    "time": "1st 5:03",
+    "team": "PIT",
+    "scorer": "Atley Calvert",
+    "tag": ""
+   },
+   {
+    "time": "1st 12:07",
+    "team": "LAK",
+    "scorer": "Adrian Kempe",
+    "tag": ""
+   },
+   {
+    "time": "1st 14:13",
+    "team": "PIT",
+    "scorer": "Sidney Crosby",
+    "tag": ""
+   },
+   {
+    "time": "3rd 12:59",
+    "team": "LAK",
+    "scorer": "Kevin Fiala",
+    "tag": ""
+   },
+   {
+    "time": "OT 4:45",
+    "team": "LAK",
+    "scorer": "Erik Haula",
+    "tag": ""
+   }
+  ],
+  "shots_on_goal": {
+   "Los Angeles": 44,
+   "Pittsburgh": 14
+  },
+  "unblocked_shots": {
+   "Los Angeles": 66,
+   "Pittsburgh": 23
+  },
+  "xg_all": {
+   "Los Angeles": 4.29,
+   "Pittsburgh": 2.05
+  },
+  "xg_5v5": {
+   "Los Angeles": 2.37,
+   "Pittsburgh": 1.22
+  },
+  "deserve_to_win_pct": {
+   "Los Angeles": 82.7,
+   "Pittsburgh": 17.3
+  },
+  "pregame_win_chance_pct": {
+   "Los Angeles": 44,
+   "Pittsburgh": 56
+  },
+  "loser_peak_win_chance": {
+   "pct": 86,
+   "when": "7:06 left"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   71,
+   55,
+   72,
+   54,
+   0
+  ],
+  "offensive_zone_time_pct": {
+   "Los Angeles": 62,
+   "Pittsburgh": 38
+  },
+  "faceoffs_won": {
+   "Los Angeles": 26,
+   "Pittsburgh": 32
+  },
+  "faceoff_impact_win_chance_points_to_away": 1.1,
+  "power_plays_goals": {
+   "Los Angeles": "4 (0)",
+   "Pittsburgh": "5 (0)"
+  },
+  "goalies": {
+   "PIT": [
+    {
+     "name": "S. Murashov",
+     "saves": 41,
+     "shots": 44,
+     "gsax": 1.29,
+     "pctile_vs_nhl_starts": 80
+    }
+   ],
+   "LAK": [
+    {
+     "name": "A. Forsberg",
+     "saves": 6,
+     "shots": 6,
+     "gsax": 0.85,
+     "pctile_vs_nhl_starts": null
+    },
+    {
+     "name": "D. Kuemper",
+     "saves": 6,
+     "shots": 8,
+     "gsax": -0.8,
+     "pctile_vs_nhl_starts": 27
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Sergei Murashov",
+    "team": "PIT",
+    "game_score": 1.85,
+    "line": "41 saves on 44 shots, +1.3 goals saved above expected"
+   },
+   {
+    "name": "Artemi Panarin",
+    "team": "LAK",
+    "game_score": 1.3,
+    "line": "1 assist, 0.25 individual xG, 4 shots"
+   },
+   {
+    "name": "Adrian Kempe",
+    "team": "LAK",
+    "game_score": 1.26,
+    "line": "1 goal, 0.70 individual xG, 4 shots"
+   }
+  ]
+ },
+ "headline": "Kings 3, Penguins 2 (OT)",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude"
+}

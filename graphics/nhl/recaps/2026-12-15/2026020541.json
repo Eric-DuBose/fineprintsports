@@ -1,0 +1,124 @@
+{
+ "text": "Hurricanes 8, Blue Jackets 2\n\nCarolina took more than twice as many shot attempts as Columbus. Both Columbus goalies ranked near the bottom of NHL starts.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #CarolinaCulture #CBJ",
+ "text_bsky": "Hurricanes 8, Blue Jackets 2\n\nCarolina took more than twice as many shot attempts as Columbus. Both Columbus goalies ranked near the bottom of NHL starts.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #CarolinaCulture #CBJ",
+ "alt": "Game recap graphic for Hurricanes 8, Blue Jackets 2 in Columbus. Shows Carolina's 27-16 shots on goal, 48-21 unblocked shot attempts, and expected goals of 2.60 to 1.85. Carolina's Deserve to Win meter reads 63.7% against 36.3% for Columbus. Columbus's win chance peaked at 19% with 13:12 left in the first. Columbus goalies: C. Talbot 10 of 14 shots saved, J. Greaves 9 of 13.",
+ "game_id": "2026020541",
+ "png": "2026020541.png",
+ "facts": {
+  "game_id": 2026020541,
+  "final": "Hurricanes 8, Blue Jackets 2",
+  "winner": "Carolina",
+  "loser": "Columbus",
+  "home": "Columbus",
+  "away": "Carolina",
+  "game_of_the_night": false,
+  "records_after": {
+   "Carolina": "25-4-3, 53 pts",
+   "Columbus": "14-16-1, 29 pts"
+  },
+  "shots_on_goal": {
+   "Carolina": 27,
+   "Columbus": 16
+  },
+  "unblocked_shots": {
+   "Carolina": 48,
+   "Columbus": 21
+  },
+  "xg_all": {
+   "Carolina": 2.6,
+   "Columbus": 1.85
+  },
+  "xg_5v5": {
+   "Carolina": 2.52,
+   "Columbus": 1.74
+  },
+  "deserve_to_win_pct": {
+   "Carolina": 63.7,
+   "Columbus": 36.3
+  },
+  "pregame_win_chance_pct": {
+   "Carolina": 71,
+   "Columbus": 29
+  },
+  "loser_peak_win_chance": {
+   "pct": 19,
+   "when": "13:12 left in the first"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   18,
+   10,
+   18,
+   10,
+   5,
+   10,
+   4,
+   1,
+   0,
+   0
+  ],
+  "offensive_zone_time_pct": {
+   "Carolina": 59,
+   "Columbus": 41
+  },
+  "faceoffs_won": {
+   "Carolina": 32,
+   "Columbus": 27
+  },
+  "faceoff_impact_win_chance_points_to_away": -2.2,
+  "power_plays_goals": {
+   "Carolina": "1 (0)",
+   "Columbus": "3 (0)"
+  },
+  "goalies": {
+   "CBJ": [
+    {
+     "name": "C. Talbot",
+     "saves": 10,
+     "shots": 14,
+     "gsax": -2.57,
+     "pctile_vs_nhl_starts": 5
+    },
+    {
+     "name": "J. Greaves",
+     "saves": 9,
+     "shots": 13,
+     "gsax": -2.83,
+     "pctile_vs_nhl_starts": 3
+    }
+   ],
+   "CAR": [
+    {
+     "name": "P. Kochetkov",
+     "saves": 14,
+     "shots": 16,
+     "gsax": -0.15,
+     "pctile_vs_nhl_starts": 43
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Jackson Blake",
+    "team": "CAR",
+    "game_score": 3.65,
+    "line": "2 goals, 2 assists, 0.46 individual xG, 2 shots"
+   },
+   {
+    "name": "Logan Stankoven",
+    "team": "CAR",
+    "game_score": 3.63,
+    "line": "1 goal, 3 assists, 0.19 individual xG, 2 shots"
+   },
+   {
+    "name": "Taylor Hall",
+    "team": "CAR",
+    "game_score": 2.07,
+    "line": "2 assists, 0.49 individual xG, 1 shot"
+   }
+  ]
+ },
+ "headline": "Hurricanes 8, Blue Jackets 2",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude"
+}

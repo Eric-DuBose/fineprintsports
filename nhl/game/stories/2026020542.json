@@ -1,0 +1,25 @@
+{
+ "fine_print": "St. Louis outshot Winnipeg 35-32 and won the expected goals battle 3.35 to 2.84. Stuart Skinner saved 34 of 35 shots, 2.4 goals above expected, and the Jets won in a shootout.",
+ "vt": "Replaying every shot at league-average goaltending, St. Louis wins 59.0% of the time. Stuart Skinner stopped 2.4 more goals than expected, and Winnipeg won in a shootout.",
+ "post": "St. Louis had more shots and the better chances. Stuart Skinner stopped 34 of 35 for Winnipeg, and the Jets won in a shootout.",
+ "alt": "Graphic for the Winnipeg Jets' shootout win over St. Louis. Shots on goal were 35 for St. Louis and 32 for Winnipeg. Expected goals were 3.35 for St. Louis and 2.84 for Winnipeg. Stuart Skinner saved 34 of 35 shots, 2.4 goals above expected. Deserve to Win gives St. Louis 59.0%.",
+ "calls": [
+  [
+   "3.35",
+   "Expected goals for St. Louis, to Winnipeg's 2.84"
+  ],
+  [
+   "+2.4",
+   "Goals saved above expected for Stuart Skinner, 34 of 35"
+  ],
+  [
+   "35-32",
+   "Shots on goal for St. Louis, to Winnipeg's 32"
+  ],
+  [
+   "38%",
+   "Winnipeg's pregame win chance. The Jets won in a shootout"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

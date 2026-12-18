@@ -1,0 +1,21 @@
+{
+  "x": "https://x.com/i/status/2133684225509568764",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4vi7rsjl223",
+  "updated_at": "2026-12-17T22:02:18.338345+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "The hook is weak and slightly misleading: 'this one stands out' never says which game, and 'above .500 while Indiana is under it' is a generic record comparison that doesn't say why the game matters.",
+      "The graphic's reason for picking the game is two teams from the top half by net rating and a projected toss-up. The model's pick is Indiana 53%, which is the more interesting detail and can be said in plain words.",
+      "Tip time 7:00 ET is correct, but two other games also tip at 7:00 ET, so the line should name Portland at Indiana.",
+      "Hashtag check is outside the story gate, but the story must not imply the Pacers' record is a strength; the model favors Indiana despite the 11-15 record.",
+      "rewrite rejected: number 53 not in the caption, facts or alt text",
+      "Story calls Portland above .500 and Indiana under it as the reason it stands out, but the graphic's stated reason is two top-half teams by net rating and a toss-up. The record contrast is a weak and misleading hook.",
+      "The previous rewrite used 53%, which is not in the caption, facts or alt text, so it cannot be used.",
+      "Tip time 7:00 ET is in the HEAD/facts and fine, but the story should use only numbers from the facts: 15-11 and 11-15."
+    ],
+    "before": "NBA tonight: 3 games, Thursday Dec 17\n\nThree games tonight, and this one stands out: Portland is above .500 while Indiana is under it. Tip is 7:00 ET.\n\n#FinePrintSports #NBA #RipCity #YesCers",
+    "after": "NBA tonight: 3 games, Thursday Dec 17\n\nPortland (15-11) visits Indiana (11-15) in the game of the night. Tip is at 7:00 ET.\n\n#FinePrintSports #NBA #RipCity #YesCers",
+    "model": "claude-sonnet-5-5"
+  }
+}

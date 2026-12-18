@@ -1,0 +1,17 @@
+{
+  "x": "https://x.com/i/status/2133774180839825673",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4w46xounz2n",
+  "updated_at": "2026-12-18T03:59:45.733751+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "\"At 5-on-5 the chances were almost even\" restates the 1.72 to 1.71 expected goals gap in loose terms, but the story never says what the gap meant; it just stops and tells people to open the graphic. It also leaves a casual fan with no clear hook.",
+      "\"Open the graphic to see why\" is a filler closer that repeats the point instead of giving one.",
+      "\"Edmonton won going away\" repeats the score and headline, which the rules forbid.",
+      "Four short choppy sentences; the 54% pregame line is true but the real hook is that Dallas was the favorite and lost by four with 5-on-5 chances nearly equal. Also the graphic shows Dallas outshot-attempted Edmonton 40 to 41 unblocked, so 'chances almost even' is fine, but the story needs to say where the goals came from (Edmonton scored 4 on 4 power plays chances is unsupported; facts show Edmonton had 4 power plays and 1 power-play goal)."
+    ],
+    "before": "Game of the Night: Oilers 5, Stars 1\n\nOur model had Dallas at 54% before puck drop. Edmonton won going away. At 5-on-5 the chances were almost even. Open the graphic to see why.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #TexasHockey #LetsGoOilers",
+    "after": "Game of the Night: Oilers 5, Stars 1\n\nDallas was the pregame favorite at 54%. At 5-on-5 the shot chances were nearly even. Edmonton got 4 power plays to Dallas's 1 and scored 5 goals on 27 shots.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #TexasHockey #LetsGoOilers",
+    "model": "claude-sonnet-5-5"
+  }
+}

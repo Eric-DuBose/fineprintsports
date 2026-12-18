@@ -207,3 +207,19 @@ season,week,game_id,away,home,pick,win_pct,our_line,market_line,source,model,pos
 2026,14,2026_14_LA_SF,LA,SF,SF,55.7,2.0,5.5,posted,"ratings only, no quarterback adjustment (as posted Dec 9 2026; read off the posted graphic)",2026-12-09
 2026,14,2026_14_BUF_GB,BUF,GB,BUF,63.5,-4.5,-2.5,posted,"ratings only, no quarterback adjustment (as posted Dec 9 2026; read off the posted graphic)",2026-12-09
 2026,14,2026_14_PIT_JAX,PIT,JAX,JAX,68.4,6.0,6.5,posted,"ratings only, no quarterback adjustment (as posted Dec 9 2026; read off the posted graphic)",2026-12-09
+2026,15,2026_15_SF_LAC,SF,LAC,SF,80,-11.0,-10.5,posted,flat quarterback rule,2026-12-16
+2026,15,2026_15_SEA_PHI,SEA,PHI,SEA,84,-13.5,-11.5,posted,flat quarterback rule,2026-12-16
+2026,15,2026_15_CHI_BUF,CHI,BUF,BUF,58,3.0,3.0,posted,flat quarterback rule,2026-12-16
+2026,15,2026_15_CIN_CAR,CIN,CAR,CIN,57,-2.5,-3.5,posted,flat quarterback rule,2026-12-16
+2026,15,2026_15_MIA_GB,MIA,GB,GB,81,11.5,13.5,posted,flat quarterback rule,2026-12-16
+2026,15,2026_15_JAX_HOU,JAX,HOU,JAX,61,-3.5,3.5,posted,flat quarterback rule,2026-12-16
+2026,15,2026_15_CLE_NYG,CLE,NYG,NYG,64,4.5,3.0,posted,flat quarterback rule,2026-12-16
+2026,15,2026_15_BAL_PIT,BAL,PIT,PIT,64,4.5,2.5,posted,flat quarterback rule,2026-12-16
+2026,15,2026_15_NO_TB,NO,TB,TB,75,9.0,6.5,posted,flat quarterback rule,2026-12-16
+2026,15,2026_15_IND_TEN,IND,TEN,TEN,51,0.0,1.5,posted,flat quarterback rule,2026-12-16
+2026,15,2026_15_ATL_WAS,ATL,WAS,WAS,68,6.5,5.5,posted,flat quarterback rule,2026-12-16
+2026,15,2026_15_NYJ_ARI,NYJ,ARI,NYJ,59,-3.0,-4.5,posted,flat quarterback rule,2026-12-16
+2026,15,2026_15_DAL_LA,DAL,LA,LA,67,6.0,3.5,posted,flat quarterback rule,2026-12-16
+2026,15,2026_15_DEN_LV,DEN,LV,DEN,77,-10.0,-6.5,posted,flat quarterback rule,2026-12-16
+2026,15,2026_15_DET_MIN,DET,MIN,DET,55,-1.5,4.5,posted,flat quarterback rule,2026-12-16
+2026,15,2026_15_NE_KC,NE,KC,KC,68,6.0,10.5,posted,flat quarterback rule,2026-12-16

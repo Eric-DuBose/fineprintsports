@@ -1,0 +1,20 @@
+{
+  "x": "https://x.com/i/status/2133391405188084110",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4th76lrtp2l",
+  "updated_at": "2026-12-17T02:38:44.879623+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "The story repeats the deck line almost word for word, so it adds nothing for someone who has read the graphic.",
+      "\"Scored 40 points at Detroit\" is true (Suns were away), but the story has no hook about why the game is worth opening.",
+      "The 65% pregame chance is correct, but it is stated flat. It needs to be tied to the outcome: Phoenix won as the underdog.",
+      "rewrite rejected: number 35 not in the caption, facts or alt text",
+      "Story says Booker scored 40 \"at Detroit\"; the facts don't say where the game was played, so the venue can't be checked.",
+      "The earlier rewrite used 35%, which isn't in the caption, facts or alt text. The 65% for Detroit is the checkable number.",
+      "The story is generic and doesn't connect Detroit's 65% chance to the upset result."
+    ],
+    "before": "Suns 120, Pistons 108\n\nDevin Booker scored 40 points at Detroit. Our model had the Pistons at a 65% chance before tipoff.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #SunsUp #DetroitBasketball",
+    "after": "Suns 120, Pistons 108\n\nDetroit had a 65% chance before tipoff, but Phoenix won by 12. The Suns led 64-48 at halftime after an 11-0 run, and Devin Booker scored 40.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #SunsUp #DetroitBasketball",
+    "model": "claude-sonnet-5-5"
+  }
+}

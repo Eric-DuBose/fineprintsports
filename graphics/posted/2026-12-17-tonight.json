@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2133677301049012288",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4vgol4i3v23",
+  "updated_at": "2026-12-17T21:34:47.319872+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Story repeats the head and graphic label (Game of the Night, Dallas at Edmonton, 8:00 ET) instead of giving a hook.",
+      "The Dallas/Utah tie at 42 points is true, but it is flat and not the stakes a fan wants. The facts give a clearer hook: three races for third, and Utah can pass Dallas tonight.",
+      "Sentence is clumsy and runs two ideas together."
+    ],
+    "before": "NHL tonight: 8 games, Thursday Dec 17\n\nGame of the Night: Dallas at Edmonton, 8:00 ET. Dallas and Utah both have 42 points, and a Stars point keeps Dallas 3rd in the Central for now.\n\nTonight's Fine Print ⬇️\n#FinePrintSports #NHL #TexasHockey #LetsGoOilers #TusksUp",
+    "after": "NHL tonight: 8 games, Thursday Dec 17\n\nThree races for third place tonight. Dallas holds 3rd in the Central for now, and Utah can pass the Stars with a point if Dallas loses in regulation.\n\nTonight's Fine Print ⬇️\n#FinePrintSports #NHL #TexasHockey #LetsGoOilers #TusksUp",
+    "model": "claude-sonnet-5-5"
+  }
+}

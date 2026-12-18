@@ -1,0 +1,25 @@
+{
+ "fine_print": "Dallas outshot Washington 24-22 and won the expected-goals battle 2.91 to 2.56. Logan Thompson stopped 23 of 24 shots, and Dallas's win chance peaked at 66% with 18:00 left in the second.",
+ "vt": "Replaying every shot at league-average goaltending, Dallas wins 56.5% of the time. Logan Thompson saved 1.91 goals above expected, and Washington turned 22 shots into 3 goals.",
+ "post": "Dallas had more shots and the better chances. Washington's Logan Thompson stopped 23 of 24 shots. The graphic shows when Dallas's win chance peaked.",
+ "alt": "Game of the Night recap graphic, Washington 3, Dallas 1. Shows Dallas with 24 shots on goal to Washington's 22 and expected goals of 2.91 to 2.56. Dallas's win chance peaked at 66% with 18:00 left in the second. Logan Thompson saved 23 of 24 shots for Washington, 1.91 goals above expected. The Deserve to Win meter shows Dallas at 56.5% and Washington at 43.5%.",
+ "calls": [
+  [
+   "66%",
+   "Dallas's best win chance, with 18:00 left in the second"
+  ],
+  [
+   "24-22",
+   "Shots on goal, Dallas to Washington"
+  ],
+  [
+   "2.91",
+   "Expected goals for Dallas, to Washington's 2.56"
+  ],
+  [
+   "+1.9",
+   "Goals saved above expected by L. Thompson (23 of 24)"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

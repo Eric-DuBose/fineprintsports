@@ -1,0 +1,17 @@
+{
+  "x": "https://x.com/i/status/2132858768379535381",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4pqwkmatg2t",
+  "updated_at": "2026-12-15T15:22:14.109900+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "The claim that the playoff picture would look the same is wrong for the graphic. Under 3-2-1 the NY Islanders drop from 4th to 5th in the Metropolitan, Washington climbs from 5th to 4th, and San Jose, Seattle and Calgary also change places in the Pacific. Only the playoff status is unchanged (the graphic notes none flip).",
+      "Edmonton's 7-game win streak is not in the facts, the daily log or the graphic, so it cannot be checked. The streaks_3_plus list does not include Edmonton.",
+      "The story is only a recap line and has no hook tied to the standings graphic. The first sentence mostly repeats last night's result.",
+      "Hashtags are in the foot and are not part of the story."
+    ],
+    "before": "NHL standings through Dec 14\n\nMontreal beat Edmonton 4-1 to end the Oilers' 7-game win streak.\n\nCount a regulation win as 3 points and the playoff picture would look the same today.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #GoHabsGo #LetsGoOilers",
+    "after": "NHL standings through Dec 14\n\nMontreal beat Edmonton, but the Oilers still lead the Pacific with 52 points. Under 3-2-1, Washington would pass the Islanders for 4th in the Metro. No playoff spots would flip.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #GoHabsGo #LetsGoOilers",
+    "model": "claude-sonnet-5-5"
+  }
+}

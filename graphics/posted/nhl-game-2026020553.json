@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2133764184307532215",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4vzxwcsas23",
+  "updated_at": "2026-12-18T03:20:02.026072+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "The story runs three sentences; the rule is one or two.",
+      "'Open the graphic for the chance-by-chance breakdown' is filler and gives a casual fan no reason to open it.",
+      "The hook is split across two facts and never says Toronto lost despite controlling the zone, which is the one thing worth opening the graphic for."
+    ],
+    "before": "Devils 2, Maple Leafs 1\n\nToronto had 53% of the offensive zone time. Hellebuyck stopped 19 of 20 shots for New Jersey. Open the graphic for the chance-by-chance breakdown.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #LeafsForever #NJDevils",
+    "after": "Devils 2, Maple Leafs 1\n\nToronto had 53% of the offensive zone time and still lost. Hellebuyck stopped 19 of 20 shots for New Jersey.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #LeafsForever #NJDevils",
+    "model": "claude-sonnet-5-5"
+  }
+}

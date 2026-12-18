@@ -1,0 +1,25 @@
+{
+ "fine_print": "The 27-16 shots on goal understate Carolina's edge: it took 48 unblocked shot attempts to Columbus's 21. Expected goals (xG) had it 2.60 to 1.85, and Columbus's two goalies ranked at the 5th and 3rd percentiles of NHL starts.",
+ "vt": "Replaying every shot at league-average goaltending, Carolina wins 63.7% of the time. Carolina scored eight on 2.60 expected, while Columbus's two goals came on 1.85.",
+ "post": "Carolina took more than twice as many shot attempts as Columbus. Both Columbus goalies ranked near the bottom of NHL starts.",
+ "alt": "Game recap graphic for Hurricanes 8, Blue Jackets 2 in Columbus. Shows Carolina's 27-16 shots on goal, 48-21 unblocked shot attempts, and expected goals of 2.60 to 1.85. Carolina's Deserve to Win meter reads 63.7% against 36.3% for Columbus. Columbus's win chance peaked at 19% with 13:12 left in the first. Columbus goalies: C. Talbot 10 of 14 shots saved, J. Greaves 9 of 13.",
+ "calls": [
+  [
+   "59%",
+   "Offensive zone time for Carolina, to Columbus's 41%"
+  ],
+  [
+   "48-21",
+   "Unblocked shot attempts, Carolina more than doubling Columbus"
+  ],
+  [
+   "-2.83",
+   "Goals saved above expected by J. Greaves, on 9 of 13 shots"
+  ],
+  [
+   "19%",
+   "Columbus's peak win chance, at 13:12 left in the first"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

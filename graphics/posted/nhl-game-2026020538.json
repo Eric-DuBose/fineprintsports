@@ -1,0 +1,17 @@
+{
+  "x": "https://x.com/i/status/2133041985686532403",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4qzmfkugv2l",
+  "updated_at": "2026-12-16T03:30:16.585580+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Closer \"The graphic has the numbers behind it.\" is filler and tells the fan nothing.",
+      "\"Detroit's goalie\" is vague. The facts name Michal Postava, so name him.",
+      "Story is two flat facts with no hook. The real hook is that Detroit scored all three goals in the second period while Los Angeles outshot them.",
+      "\"fired 52 unblocked shots\" is hard for a casual fan to read. Shots on goal (30 to 29) are clearer, and the 30 saves are checkable."
+    ],
+    "before": "Red Wings 3, Kings 0\n\nLos Angeles fired 52 unblocked shots to Detroit's 38. Detroit's goalie stopped all 30 shots he faced. The graphic has the numbers behind it.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #GoKingsGo #LGRW",
+    "after": "Red Wings 3, Kings 0\n\nLos Angeles had 30 shots on goal to Detroit's 29 and still lost. Michal Postava saved all 30, and Detroit scored all three goals in the second period.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #GoKingsGo #LGRW",
+    "model": "claude-sonnet-5-5"
+  }
+}

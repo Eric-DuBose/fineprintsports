@@ -1,0 +1,25 @@
+{
+ "fine_print": "Carolina had 45 unblocked shot attempts to Utah's 39, while Utah won the expected goals (xG) battle 3.08 to 2.49. Karel Vejmelka stopped all 29 shots, 2.5 goals better than expected.",
+ "vt": "Replaying every shot at league-average goaltending, Carolina wins 39.3% of the time. Carolina scored 0 on 2.49 expected goals, and Utah's only goal came on the power play.",
+ "post": "Carolina outshot Utah 29-28 and still lost. Our model had Carolina at 56% before puck drop. Open the graphic to see who had the better chances.",
+ "alt": "Recap graphic for Utah 1, Carolina 0. Shows Deserve to Win at 39.3% for Carolina and 60.7% for Utah, expected goals at 2.49 for Carolina and 3.08 for Utah, shots on goal at 29-28 for Carolina, and Carolina's win chance peaking at 33% with 10:54 left in the second. Utah's Karel Vejmelka stopped 29 of 29, 2.5 goals better than expected. Carolina's Brandon Bussi made 27 of 28, 2.1 goals better than expected.",
+ "calls": [
+  [
+   "39.3%",
+   "Carolina's Deserve to Win share, Utah at 60.7%"
+  ],
+  [
+   "45-39",
+   "Unblocked shot attempts, Carolina over Utah"
+  ],
+  [
+   "33%",
+   "Carolina's peak win chance, 10:54 left in the second"
+  ],
+  [
+   "+2.1",
+   "Goals saved above expected, Carolina's Brandon Bussi"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

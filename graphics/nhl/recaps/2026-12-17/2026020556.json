@@ -1,0 +1,114 @@
+{
+ "text": "Blue Jackets 4, Kraken 3 (OT)\n\nSeattle had a 65% win chance in the second and still lost in overtime. Grubauer made 33 saves, and the graphic shows how fast the odds moved.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #SeaKraken #CBJ",
+ "text_bsky": "Blue Jackets 4, Kraken 3 (OT)\n\nSeattle had a 65% win chance in the second and still lost in overtime. Grubauer made 33 saves, and the graphic shows how fast the odds moved.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #SeaKraken #CBJ",
+ "alt": "Recap graphic for Columbus 4, Seattle 3 in overtime. Shows shots on goal of 37-26 for Columbus and expected goals of 4.65 for Columbus to 2.79 for Seattle. Grubauer made 33 saves on 37 shots and finished 0.65 goals above expected. Deserve to Win meter: Columbus 77%, Seattle 23%.",
+ "game_id": "2026020556",
+ "png": "2026020556.png",
+ "facts": {
+  "game_id": 2026020556,
+  "final": "Kraken 3, Blue Jackets 4 (OT)",
+  "winner": "Columbus",
+  "loser": "Seattle",
+  "home": "Columbus",
+  "away": "Seattle",
+  "game_of_the_night": false,
+  "records_after": {
+   "Seattle": "15-13-4, 34 pts",
+   "Columbus": "14-17-1, 29 pts"
+  },
+  "shots_on_goal": {
+   "Seattle": 26,
+   "Columbus": 37
+  },
+  "unblocked_shots": {
+   "Seattle": 42,
+   "Columbus": 61
+  },
+  "xg_all": {
+   "Seattle": 2.79,
+   "Columbus": 4.65
+  },
+  "xg_5v5": {
+   "Seattle": 1.93,
+   "Columbus": 4.03
+  },
+  "deserve_to_win_pct": {
+   "Seattle": 23.0,
+   "Columbus": 77.0
+  },
+  "pregame_win_chance_pct": {
+   "Seattle": 40,
+   "Columbus": 60
+  },
+  "loser_peak_win_chance": {
+   "pct": 65,
+   "when": "11:12 left in the second"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   74,
+   58,
+   37,
+   57,
+   77,
+   55,
+   100
+  ],
+  "offensive_zone_time_pct": {
+   "Seattle": 43,
+   "Columbus": 57
+  },
+  "faceoffs_won": {
+   "Seattle": 27,
+   "Columbus": 23
+  },
+  "faceoff_impact_win_chance_points_to_away": 3.5,
+  "power_plays_goals": {
+   "Seattle": "1 (0)",
+   "Columbus": "2 (0)"
+  },
+  "goalies": {
+   "CBJ": [
+    {
+     "name": "C. Talbot",
+     "saves": 23,
+     "shots": 26,
+     "gsax": -0.21,
+     "pctile_vs_nhl_starts": 41
+    }
+   ],
+   "SEA": [
+    {
+     "name": "P. Grubauer",
+     "saves": 33,
+     "shots": 37,
+     "gsax": 0.65,
+     "pctile_vs_nhl_starts": 65
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Zach Werenski",
+    "team": "CBJ",
+    "game_score": 2.12,
+    "line": "1 goal, 1 assist, 0.39 individual xG, 7 shots"
+   },
+   {
+    "name": "Kent Johnson",
+    "team": "CBJ",
+    "game_score": 2.05,
+    "line": "2 assists, 0.10 individual xG, 4 shots"
+   },
+   {
+    "name": "Ryan Winterton",
+    "team": "SEA",
+    "game_score": 1.95,
+    "line": "2 goals, 0.35 individual xG, 2 shots"
+   }
+  ]
+ },
+ "headline": "Blue Jackets 4, Kraken 3 (OT)",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude"
+}

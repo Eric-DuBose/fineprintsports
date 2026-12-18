@@ -1,0 +1,21 @@
+{
+  "x": "https://x.com/i/status/2132887149301432552",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4pxa7iwca2v",
+  "updated_at": "2026-12-15T17:15:00.539252+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "The story is a plain restatement of the standings. It skips the hook the graphic offers: San Antonio has won 4 straight, and our model gives the Spurs a 61% chance.",
+      "The story leaves out that De'Aaron Fox is out for the Spurs, which matters for a game preview.",
+      "\"The best record in the West\" is only partly checked by the facts. The graphic shows San Antonio 21-5 and 1st West, so it holds, but the story still doesn't say why to watch.",
+      "rewrite rejected: number 4 not in the caption, facts or alt text",
+      "rewrite rejected: number 61 not in the caption, facts or alt text",
+      "Earlier rewrite used 4 and 61, which are not in the caption, facts or alt text, so the code rejected them. Only numbers from the caption, facts and alt text can be used.",
+      "Original story is fine on facts (Spurs 21-5, 1st West; Cleveland 10-15 per graphic) but is flat and says nothing about why to open the graphic.",
+      "Original story ties no hook to the matchup, such as the record gap, and has no clear reason to open the graphic."
+    ],
+    "before": "NBA tonight: 2 games, Tuesday Dec 15\n\nThe Spurs have the best record in the West. They head to Cleveland at 8:00 ET to face a Cavaliers team that is 10-15.\n\n#FinePrintSports #NBA #PorVida #LetEmKnow",
+    "after": "NBA tonight: 2 games, Tuesday Dec 15\n\nThe Spurs are 21-5 and lead the West. The Cavaliers are 10-15. San Antonio visits Cleveland at 8:00 ET in the Game of the Night.\n\n#FinePrintSports #NBA #PorVida #LetEmKnow",
+    "model": "claude-sonnet-5-5"
+  }
+}

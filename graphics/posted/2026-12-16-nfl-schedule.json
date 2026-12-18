@@ -1,0 +1,23 @@
+{
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4t674c2ms2l",
+  "updated_at": "2026-12-17T00:00:02.002115+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Date is December, so playoff talk is positioning. \"Moves the playoff picture most\" is not backed by the facts, which only list Browns-Giants as the Game of the Week (score 103) with no stated reason, so it is an unchecked claim.",
+      "\"Projected to be decided by a field goal or less\" misreads the graphic. The 5 is a count of close games within a field goal, and the graphic shows only 2 of the 8 games on this image with a pick that close. It is a poor fit for a casual fan.",
+      "Second sentence is a generic stat that does not connect to the first and adds nothing for this image of the schedule.",
+      "rewrite rejected: number 64 not in the caption, facts or alt text",
+      "rewrite rejected: number 6 not in the caption, facts or alt text",
+      "rewrite rejected: number 3 not in the caption, facts or alt text",
+      "Story says 'projected to be decided by a field goal or less' but the facts say 5 games are inside a field goal, and the graphic shows only part 1 of 2, so the claim is not checkable for all 16 games. 'Five of this week's 16 games' is fine as a count but the 'projected' framing is loose.",
+      "'Moves the playoff picture most' is not supported by the facts, which only name Browns at Giants as the Game of the Week. It also reads as settled playoff talk for December.",
+      "Earlier rewrite used numbers (64, 6, 3) that the checker could not find in the caption, facts or alt text, so the new story must avoid them.",
+      "Story does not give a casual fan a clear hook about the game to watch or when it starts."
+    ],
+    "before": "NFL Week 15: our picks and final scores\n\nBrowns vs. Giants is the Week 15 game that moves the playoff picture most. Five of this week's 16 games are projected to be decided by a field goal or less.\n\n#FinePrintSports #NFL #DawgPound #TogetherBlue",
+    "after": "NFL Week 15: our picks and final scores\n\nBrowns at Giants is our Game of the Week, kicking off Sunday at 1:00 PM ET. Five of this week's 16 games are within a field goal on the market line.\n\n#FinePrintSports #NFL #DawgPound #TogetherBlue",
+    "model": "claude-sonnet-5-5"
+  },
+  "x": "https://x.com/i/status/2133351472842801311"
+}

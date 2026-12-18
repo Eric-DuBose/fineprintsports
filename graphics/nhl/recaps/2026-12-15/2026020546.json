@@ -1,0 +1,137 @@
+{
+ "text": "Game of the Night: Capitals 3, Stars 1\n\nDallas had more shots and the better chances. Washington's Logan Thompson stopped 23 of 24 shots. The graphic shows when Dallas's win chance peaked.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #ALLCAPS #TexasHockey",
+ "text_bsky": "Game of the Night: Capitals 3, Stars 1\n\nDallas had more shots and the better chances. Washington's Logan Thompson stopped 23 of 24 shots. The graphic shows when Dallas's win chance peaked.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #ALLCAPS #TexasHockey",
+ "alt": "Game of the Night recap graphic, Washington 3, Dallas 1. Shows Dallas with 24 shots on goal to Washington's 22 and expected goals of 2.91 to 2.56. Dallas's win chance peaked at 66% with 18:00 left in the second. Logan Thompson saved 23 of 24 shots for Washington, 1.91 goals above expected. The Deserve to Win meter shows Dallas at 56.5% and Washington at 43.5%.",
+ "game_id": "2026020546",
+ "png": "2026020546.png",
+ "facts": {
+  "game_id": 2026020546,
+  "final": "Capitals 3, Stars 1",
+  "winner": "Washington",
+  "loser": "Dallas",
+  "home": "Dallas",
+  "away": "Washington",
+  "game_of_the_night": true,
+  "records_after": {
+   "Washington": "18-13-0, 36 pts",
+   "Dallas": "20-10-2, 42 pts"
+  },
+  "goals": [
+   {
+    "time": "1st 12:07",
+    "team": "DAL",
+    "scorer": "Mikko Rantanen",
+    "tag": "(PP)"
+   },
+   {
+    "time": "2nd 2:03",
+    "team": "WSH",
+    "scorer": "Aliaksei Protas",
+    "tag": ""
+   },
+   {
+    "time": "2nd 9:40",
+    "team": "WSH",
+    "scorer": "Alex Ovechkin",
+    "tag": ""
+   },
+   {
+    "time": "3rd 8:30",
+    "team": "WSH",
+    "scorer": "Cole Hutson",
+    "tag": ""
+   }
+  ],
+  "shots_on_goal": {
+   "Washington": 22,
+   "Dallas": 24
+  },
+  "unblocked_shots": {
+   "Washington": 30,
+   "Dallas": 38
+  },
+  "xg_all": {
+   "Washington": 2.56,
+   "Dallas": 2.91
+  },
+  "xg_5v5": {
+   "Washington": 2.28,
+   "Dallas": 2.81
+  },
+  "deserve_to_win_pct": {
+   "Washington": 43.5,
+   "Dallas": 56.5
+  },
+  "pregame_win_chance_pct": {
+   "Washington": 54,
+   "Dallas": 46
+  },
+  "loser_peak_win_chance": {
+   "pct": 66,
+   "when": "18:00 left in the second"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   63,
+   47,
+   27,
+   6
+  ],
+  "offensive_zone_time_pct": {
+   "Washington": 44,
+   "Dallas": 56
+  },
+  "faceoffs_won": {
+   "Washington": 26,
+   "Dallas": 32
+  },
+  "faceoff_impact_win_chance_points_to_away": -11.6,
+  "power_plays_goals": {
+   "Washington": "2 (0)",
+   "Dallas": "1 (1)"
+  },
+  "goalies": {
+   "DAL": [
+    {
+     "name": "J. Oettinger",
+     "saves": 19,
+     "shots": 22,
+     "gsax": -0.44,
+     "pctile_vs_nhl_starts": 34
+    }
+   ],
+   "WSH": [
+    {
+     "name": "L. Thompson",
+     "saves": 23,
+     "shots": 24,
+     "gsax": 1.91,
+     "pctile_vs_nhl_starts": 91
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Aliaksei Protas",
+    "team": "WSH",
+    "game_score": 1.94,
+    "line": "1 goal, 1 assist, 0.32 individual xG, 2 shots"
+   },
+   {
+    "name": "Logan Thompson",
+    "team": "WSH",
+    "game_score": 1.55,
+    "line": "23 saves on 24 shots, +1.9 goals saved above expected"
+   },
+   {
+    "name": "Cole Hutson",
+    "team": "WSH",
+    "game_score": 1.35,
+    "line": "1 goal, 0.48 individual xG, 4 shots"
+   }
+  ]
+ },
+ "headline": "Game of the Night: Capitals 3, Stars 1",
+ "gotn": true,
+ "status": "auto",
+ "copy": "claude"
+}

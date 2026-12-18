@@ -1,0 +1,25 @@
+{
+ "fine_print": "Tampa Bay had 59% of the offensive-zone time. Pittsburgh still took the better chances, 4.35 expected goals (xG) to 2.20, and scored six.",
+ "vt": "Replaying every shot at league-average goaltending, Pittsburgh wins 53.2% of the time. Its finishing did the work: six goals on 4.35 expected, while Tampa Bay scored two on 2.20.",
+ "post": "Tampa Bay had about 59% of the offensive-zone time. Pittsburgh still had the better chances, and the graphic shows how big the gap was.",
+ "alt": "Recap graphic: Pittsburgh 6, Tampa Bay 2. The Deserve to Win meter gives Pittsburgh 53.2% and Tampa Bay 46.8%. Expected goals are 4.35 for Pittsburgh and 2.20 for Tampa Bay. Tampa Bay had 59% of the offensive-zone time and 38 unblocked shot attempts to Pittsburgh's 33. Tampa Bay's best win chance was 37%, at 10:18 left in the first. Vasilevskiy finished at -1.28 goals saved above expected.",
+ "calls": [
+  [
+   "59%",
+   "Estimated offensive-zone time for Tampa Bay"
+  ],
+  [
+   "38-33",
+   "Unblocked shot attempts, Tampa Bay 38, Pittsburgh 33"
+  ],
+  [
+   "-1.28",
+   "Goals saved above expected for Vasilevskiy, 4 of 6 stopped"
+  ],
+  [
+   "37%",
+   "Tampa Bay's best win chance, at 10:18 left in the first"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

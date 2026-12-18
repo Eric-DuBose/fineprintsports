@@ -1,0 +1,25 @@
+{
+ "fine_print": "Los Angeles led expected goals (xG), 3.74 to 3.55, and had 52 unblocked shots to Detroit's 38. Detroit's Michal Postava stopped all 30 shots he faced, 3.7 goals above expected.",
+ "vt": "Replaying every shot at league-average goaltending, Los Angeles wins 69.0% of the time. Postava's 30 saves on 30 shots, 3.7 goals above expected, kept the Kings scoreless.",
+ "post": "Los Angeles fired 52 unblocked shots to Detroit's 38. Detroit's goalie stopped all 30 shots he faced. The graphic has the numbers behind it.",
+ "alt": "Recap graphic for Kings 0, Red Wings 3. Detroit scored three times in the second period: Viktor Arvidsson on the power play, Emmitt Finnie and Justin Faulk. Expected goals: Los Angeles 3.74, Detroit 3.55. Unblocked shot attempts: Los Angeles 52, Detroit 38. Deserve to Win meter: Los Angeles 69%, Detroit 31%. Detroit goalie Michal Postava made 30 saves on 30 shots, 3.7 goals above expected.",
+ "calls": [
+  [
+   "3.74",
+   "Expected goals for Los Angeles, to Detroit's 3.55"
+  ],
+  [
+   "52-38",
+   "Unblocked shot attempts, Los Angeles to Detroit"
+  ],
+  [
+   "+3.7",
+   "Goals saved above expected by Postava, 30 of 30 shots"
+  ],
+  [
+   "65%",
+   "Offensive zone time for Los Angeles, to Detroit's 35%"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

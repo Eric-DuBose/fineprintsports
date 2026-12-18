@@ -1,0 +1,95 @@
+{
+ "text": "Hawks 122, Nuggets 115\n\nAtlanta had a 4% chance in the second quarter, down 19. Nickeil Alexander-Walker then scored 32 points for the Hawks.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #TrueToAtlanta #MileHighBasketball",
+ "alt": "The Fine Print NBA recap: Hawks 122, Nuggets 115. Win-chance chart with the biggest swings, how rare the game was this season, every shot in order by quarter, deserved-to-win from shot quality, and each team's rotation. Denver was a 61% pregame chance in our model. Atlanta fell to 4% in the second quarter, down 19, and Nickeil Alexander-Walker finished with 32 points in the 122-115 win.",
+ "gotn": false,
+ "facts": {
+  "game": "401910132",
+  "date": "2026-12-17",
+  "score": {
+   "DEN": 115,
+   "ATL": 122
+  },
+  "pregame_home": 0.61,
+  "pregame_margin_home": 3,
+  "pregame_injuries": {
+   "DEN": [],
+   "ATL": [
+    [
+     "Jalen Johnson",
+     "out",
+     2
+    ]
+   ]
+  },
+  "low": [
+   0.04332851847011543,
+   "Q2 4:35",
+   19
+  ],
+  "four_factors": {
+   "efg": -4.543577034917619,
+   "tovr": 6.292453677332893,
+   "orbr": 7.719443447769057,
+   "ftr": 0.7018816608974735
+  },
+  "fine_print_margin": {
+   "team": "ATL",
+   "points": 11.5
+  },
+  "luck3": {
+   "DEN": -5.327148043565948,
+   "ATL": -8.03822105687777
+  },
+  "luckft": {
+   "DEN": -0.1008182106329798,
+   "ATL": -0.20174327382636292
+  },
+  "win": "ATL",
+  "lose": "DEN",
+  "nick": {
+   "DEN": "Nuggets",
+   "ATL": "Hawks"
+  },
+  "gotn": false,
+  "records": {
+   "DEN": "14-11",
+   "ATL": "16-10"
+  },
+  "line_scores": {
+   "DEN": "36|30|25|24",
+   "ATL": "22|34|35|31"
+  },
+  "biggest_runs": [
+   "10-0 ATL Q2 4:25 to Q2 1:51",
+   "8-0 ATL Q3 1:17 to Q4 11:06",
+   "7-0 DEN Q1 6:44 to Q1 5:26"
+  ],
+  "cold_spells": {
+   "DEN": [
+    6,
+    "Q2 4:04",
+    "Q2 2:23"
+   ],
+   "ATL": [
+    7,
+    "Q1 10:59",
+    "Q1 9:30"
+   ]
+  },
+  "expected_points": {
+   "DEN": 108.8,
+   "ATL": 120.3
+  },
+  "rarity_top_pct": {
+   "p_low": 4.5,
+   "p_late": 37.4,
+   "p_big": 31.1,
+   "p_swing": 36.1
+  },
+  "deck": "Denver was a 61% pregame chance in our model. Atlanta fell to 4% in the second quarter, down 19, and Nickeil Alexander-Walker finished with 32 points in the 122-115 win.",
+  "kicker": "Alexander-Walker's 32 points outlasted Denver"
+ },
+ "headline": "Hawks 122, Nuggets 115",
+ "png": "NBA Recap ATL at DEN.png",
+ "status": "held: fits on the page"
+}

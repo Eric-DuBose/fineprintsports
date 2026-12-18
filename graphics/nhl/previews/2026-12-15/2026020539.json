@@ -1,0 +1,122 @@
+{
+ "game_id": 2026020539,
+ "date": "2026-12-15",
+ "game": "NYR@NJD",
+ "start_utc": "2026-12-16 00:00:00+00:00",
+ "posts": [
+  {
+   "png": "out/preview/2026-12-15_NYR_at_NJD/inventory/01_pick.png",
+   "text": "🧵 1/4\nRangers at New Jersey, 7:00 PM ET at Prudential Center. New Jersey has won 10 straight and beat the Rangers 7-1 and 9-2 already this season. The Rangers have won their last two.\n#NYR #NJDevils #NHL",
+   "text_bsky": "🧵 1/4\nRangers at New Jersey, 7:00 PM ET at Prudential Center. New Jersey has won 10 straight and beat the Rangers 7-1 and 9-2 already this season. The Rangers have won their last two.\n#NYR #NJDevils #NHL",
+   "alt": "Grid of the most likely final scores for NY Rangers at New Jersey. Our pick is New Jersey at 69%, and the most likely final is New Jersey 4, NY Rangers 1."
+  },
+  {
+   "png": "out/preview/2026-12-15_NYR_at_NJD/inventory/08_little.png",
+   "text": "🧵 2/4\nThe Rangers are 14-1-0 when they score first and 3-13-2 when they don't. New Jersey is 20-0-0 when it leads after two periods and 14-3-0 at home, 1st. The Rangers are 5-9-1 on the road, 28th.\n#NYR #NJDevils #NHL",
+   "text_bsky": "🧵 2/4\nThe Rangers are 14-1-0 when they score first and 3-13-2 when they don't. New Jersey is 20-0-0 when it leads after two periods and 14-3-0 at home, 1st. The Rangers are 5-9-1 on the road, 28th.\n#NYR #NJDevils #NHL",
+   "alt": "Eight season stats with league ranks. Rangers are 14-1-0 scoring first, 1st, and 3-13-2 allowing the first goal, 30th. New Jersey is 20-0-0 leading after two periods, 1st, 9-1-0 in one-goal games, 1st, plus 23 in power plays drawn minus given, 1st, and 14-3-0 at home, 1st. Rangers are 5-9-1 on the road, 28th."
+  },
+  {
+   "png": "out/preview/2026-12-15_NYR_at_NJD/inventory/05_ladder.png",
+   "text": "🧵 3/4\nNew Jersey ranks 3rd in 5-on-5 shot share and 4th in goal share. The Rangers are 25th in both. New Jersey's goalies are 28th, 7.9 goals worse than an average goalie on the same shots.\n#NYR #NJDevils #NHL",
+   "text_bsky": "🧵 3/4\nNew Jersey ranks 3rd in 5-on-5 shot share and 4th in goal share. The Rangers are 25th in both. New Jersey's goalies are 28th, 7.9 goals worse than an average goalie on the same shots.\n#NYR #NJDevils #NHL",
+   "alt": "League ranks for both teams. New Jersey is 3rd in 5-on-5 shot share, 4th in goal share and 28th in goals saved compared with expected. The Rangers are 25th in shot share, 25th in goal share, 7th in high-quality shot share and 13th in goals saved."
+  },
+  {
+   "png": "out/preview/2026-12-15_NYR_at_NJD/inventory/06_special.png",
+   "text": "🧵 4/4\nThe Rangers' power play is 13th and meets a New Jersey kill ranked 28th. Over the last 10 games, New Jersey has killed 88% of penalties and the Rangers 68%.\n#NYR #NJDevils #NHL",
+   "text_bsky": "🧵 4/4\nThe Rangers' power play is 13th and meets a New Jersey kill ranked 28th. Over the last 10 games, New Jersey has killed 88% of penalties and the Rangers 68%.\n#NYR #NJDevils #NHL",
+   "alt": "Each power play against the penalty kill it meets. The Rangers' power play ranks 13th and New Jersey's 15th. New Jersey's kill ranks 28th and the Rangers' 6th. Over the last 10, New Jersey has killed 88% of penalties and the Rangers 68%."
+  }
+ ],
+ "built_utc": "2026-12-15T21:15:35.138800+00:00",
+ "status": "auto",
+ "needs_review": [],
+ "facts": {
+  "pick": "NJD 69%",
+  "final": "4-1",
+  "model": "v3"
+ },
+ "copy": {
+  "day": "Tue Dec 15",
+  "through_day": 14,
+  "when": "Tonight · 7:00 PM ET · New Jersey · ESPN+",
+  "headline": "New Jersey has won 10 straight games",
+  "storyline": "New Jersey has scored 5 goals a game during the streak and beat the Rangers 7-1 and 9-2 this season. The Rangers are 5-9-1 on the road.",
+  "stakes": "A point for the Rangers holds 3rd in the Metro for now. A regulation loss lets the Islanders or Washington pass them.",
+  "context": "<p>New Jersey is 10-0-0 in its last 10 and has 50 points to the Rangers' 36, a gap of 14.</p><p>The Rangers won their last two after a 9-2 loss to New Jersey on Dec 7 and a 6-0 loss at Carolina.</p><p>A point keeps the Rangers in 3rd in the Metro for now. A regulation loss lets the Islanders or Washington pass them.</p>",
+  "headline_card": "New Jersey has outscored the Rangers 16-3",
+  "v2_pick_line": "The scores were 7-1 and 9-2, the second on Dec 7. The Rangers have won twice since, 2-1 over Columbus and 5-4 in overtime at Detroit.",
+  "storyline_card": "The scores were 7-1 and 9-2, the second on Dec 7. The Rangers have won twice since, 2-1 over Columbus and 5-4 in overtime at Detroit.",
+  "xg_title": "New Jersey has scored 16 more goals than its chances",
+  "xg_line": "Over the last 10, New Jersey's chances were worth 3.59 goals a game and it scored 5.00. The Rangers' were worth 2.82 and they scored 2.50.",
+  "little_keys": [
+   "win_scoring_first",
+   "win_allowing_first",
+   "led_after_2",
+   "trailed_after_2",
+   "one_goal",
+   "pen_diff",
+   "home",
+   "road"
+  ],
+  "x_thread": [
+   [
+    "pick"
+   ],
+   [
+    "little"
+   ],
+   [
+    "ladder"
+   ],
+   [
+    "special"
+   ]
+  ],
+  "posts": [
+   {
+    "text": "Rangers at New Jersey, 7:00 PM ET at Prudential Center. New Jersey has won 10 straight and beat the Rangers 7-1 and 9-2 already this season. The Rangers have won their last two.",
+    "text_bsky": "Rangers at New Jersey, 7:00 PM ET at Prudential Center. New Jersey has won 10 straight and beat the Rangers 7-1 and 9-2 already this season. The Rangers have won their last two.",
+    "alt": "Grid of the most likely final scores for NY Rangers at New Jersey. Our pick is New Jersey at 69%, and the most likely final is New Jersey 4, NY Rangers 1."
+   },
+   {
+    "text": "The Rangers are 14-1-0 when they score first and 3-13-2 when they don't. New Jersey is 20-0-0 when it leads after two periods and 14-3-0 at home, 1st. The Rangers are 5-9-1 on the road, 28th.",
+    "text_bsky": "The Rangers are 14-1-0 when they score first and 3-13-2 when they don't. New Jersey is 20-0-0 when it leads after two periods and 14-3-0 at home, 1st. The Rangers are 5-9-1 on the road, 28th.",
+    "alt": "Eight season stats with league ranks. Rangers are 14-1-0 scoring first, 1st, and 3-13-2 allowing the first goal, 30th. New Jersey is 20-0-0 leading after two periods, 1st, 9-1-0 in one-goal games, 1st, plus 23 in power plays drawn minus given, 1st, and 14-3-0 at home, 1st. Rangers are 5-9-1 on the road, 28th."
+   },
+   {
+    "text": "New Jersey ranks 3rd in 5-on-5 shot share and 4th in goal share. The Rangers are 25th in both. New Jersey's goalies are 28th, 7.9 goals worse than an average goalie on the same shots.",
+    "text_bsky": "New Jersey ranks 3rd in 5-on-5 shot share and 4th in goal share. The Rangers are 25th in both. New Jersey's goalies are 28th, 7.9 goals worse than an average goalie on the same shots.",
+    "alt": "League ranks for both teams. New Jersey is 3rd in 5-on-5 shot share, 4th in goal share and 28th in goals saved compared with expected. The Rangers are 25th in shot share, 25th in goal share, 7th in high-quality shot share and 13th in goals saved."
+   },
+   {
+    "text": "The Rangers' power play is 13th and meets a New Jersey kill ranked 28th. Over the last 10 games, New Jersey has killed 88% of penalties and the Rangers 68%.",
+    "text_bsky": "The Rangers' power play is 13th and meets a New Jersey kill ranked 28th. Over the last 10 games, New Jersey has killed 88% of penalties and the Rangers 68%.",
+    "alt": "Each power play against the penalty kill it meets. The Rangers' power play ranks 13th and New Jersey's 15th. New Jersey's kill ranks 28th and the Rangers' 6th. Over the last 10, New Jersey has killed 88% of penalties and the Rangers 68%."
+   }
+  ],
+  "hashtags": "#NYR #NJDevils",
+  "written_by": "claude-sonnet-5-5",
+  "v2_ladder_title": "New Jersey is top 4 in 5-on-5 shots and goals",
+  "v2_ladder_line": "New Jersey is 3rd in 5-on-5 shot share and 4th in goal share, the Rangers 25th in both. New Jersey's goalies are 28th, 7.9 goals worse than average.",
+  "v2_little_title": "The Rangers need the first goal",
+  "v2_little_line": "New York is 14-1-0 scoring first and 3-13-2 when it doesn't. New Jersey is 20-0-0 leading after two periods.",
+  "v2_finish_title": "New Jersey is 15.6 goals over its chances in Dec",
+  "v2_finish_line": "Goals scored minus the goals their chances usually produce, month by month. The Rangers were 15.0 behind in November and are 5.5 ahead in December.",
+  "v2_funnel_title": "New Jersey shoots more. The Rangers shoot better.",
+  "v2_funnel_line": "At 5-on-5, New Jersey takes 36.3 shot attempts a game to 30.3. The Rangers turn 13.5% into high-quality shots to 10.6%, but New Jersey scores 2.82 goals a game to 1.76.",
+  "v2_special_title": "The Rangers' kill has fallen to 68% lately",
+  "v2_special_line": "The Rangers' power play is 13th and New Jersey's kill is 28th. Over the last 10, New Jersey has killed 88% of penalties and the Rangers 68%.",
+  "v2_goalies_title": "Hellebuyck has saved 3.8 more than average",
+  "v2_goalies_line": "Over his last 10 starts he has saved 3.8 more goals than an average goalie would on the same shots. Korpisalo is 0.9 below over 9. Neither start is confirmed.",
+  "card2_title": "",
+  "card2_line": "",
+  "card3_title": "",
+  "card3_line": "",
+  "card4_title": "",
+  "card4_line": "",
+  "card5_title": "",
+  "card5_line": ""
+ }
+}

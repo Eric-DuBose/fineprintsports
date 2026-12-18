@@ -1,0 +1,122 @@
+{
+ "game_id": 2026020541,
+ "date": "2026-12-15",
+ "game": "CAR@CBJ",
+ "start_utc": "2026-12-16 00:00:00+00:00",
+ "posts": [
+  {
+   "png": "out/preview/2026-12-15_CAR_at_CBJ/inventory/01_pick.png",
+   "text": "🧵 1/4\nCarolina at Columbus, 7:00 PM ET at Nationwide Arena. Carolina has lost 4 times in regulation this season, and Columbus got the latest on Dec 3. Carolina has won 4 straight since.\n#CarolinaCulture #CBJ #NHL",
+   "text_bsky": "🧵 1/4\nCarolina at Columbus, 7:00 PM ET at Nationwide Arena. Carolina has lost 4 times in regulation this season, and Columbus got the latest on Dec 3. Carolina has won 4 straight since.\n#CarolinaCulture #CBJ #NHL",
+   "alt": "Grid of final scores for Carolina at Columbus, with the win chance for each team."
+  },
+  {
+   "png": "out/preview/2026-12-15_CAR_at_CBJ/inventory/08_little.png",
+   "text": "🧵 2/4\nCarolina has trailed for 13% of its game time, the least in the NHL. Columbus has trailed 43%, 28th. Columbus is 7-0-0 when leading after 2 periods and 2-13-1 when trailing.\n#CarolinaCulture #CBJ #NHL",
+   "text_bsky": "🧵 2/4\nCarolina has trailed for 13% of its game time, the least in the NHL. Columbus has trailed 43%, 28th. Columbus is 7-0-0 when leading after 2 periods and 2-13-1 when trailing.\n#CarolinaCulture #CBJ #NHL",
+   "alt": "Eight season stats with league ranks. Carolina has trailed 13% of game time, 1st. Columbus has trailed 43%, 28th. Columbus is 7-0-0 leading after 2 periods and 2-13-1 trailing after 2."
+  },
+  {
+   "png": "out/preview/2026-12-15_CAR_at_CBJ/inventory/05_ladder.png",
+   "text": "🧵 3/4\nAt 5-on-5, Carolina ranks 1st in shots, good looks and goals. Columbus ranks 23rd to 26th in those, but its goalies have saved more than expected, 5th best in the NHL.\n#CarolinaCulture #CBJ #NHL",
+   "text_bsky": "🧵 3/4\nAt 5-on-5, Carolina ranks 1st in shots, good looks and goals. Columbus ranks 23rd to 26th in those, but its goalies have saved more than expected, 5th best in the NHL.\n#CarolinaCulture #CBJ #NHL",
+   "alt": "League ranks out of 32. Carolina is 1st in 5-on-5 shot share, high-quality shot share and goal share. Columbus is 23rd in shot share, 26th in high-quality shot share, 23rd in goal share and 5th in goals saved above expected."
+  },
+  {
+   "png": "out/preview/2026-12-15_CAR_at_CBJ/inventory/06_special.png",
+   "text": "🧵 4/4\nCarolina's power play ranks 7th and has scored on 28% of chances over the last 10. Columbus's kill ranks 24th but has stopped 85% lately. Carolina's kill is 3rd, Columbus's power play 27th.\n#CarolinaCulture #CBJ #NHL",
+   "text_bsky": "🧵 4/4\nCarolina's power play ranks 7th and has scored on 28% of chances over the last 10. Columbus's kill ranks 24th but has stopped 85% lately. Carolina's kill is 3rd, Columbus's power play 27th.\n#CarolinaCulture #CBJ #NHL",
+   "alt": "Each power play against the penalty kill it meets. Carolina's power play ranks 7th, 28% over the last 10. Columbus's kill ranks 24th, 85% over the last 10. Columbus's power play ranks 27th and Carolina's kill 3rd."
+  }
+ ],
+ "built_utc": "2026-12-15T21:44:25.638349+00:00",
+ "status": "auto",
+ "needs_review": [],
+ "facts": {
+  "pick": "CAR 75%",
+  "final": "2-5",
+  "model": "v3"
+ },
+ "copy": {
+  "day": "Tue Dec 15",
+  "through_day": 14,
+  "when": "Tonight · 7:00 PM ET · Columbus · ESPN+",
+  "headline": "Carolina's last loss came against Columbus",
+  "storyline": "Carolina has won 4 straight and is 9-1-0 in its last 10. Columbus has lost 2 in a row and scores 2.52 goals a game, 29th in the league.",
+  "stakes": "Either result keeps Carolina 1st in the Metro. Columbus is 7th in the division, 24 points back.",
+  "context": "<p>Carolina has won 4 straight and is 9-1-0 in its last 10.</p><p>Columbus has lost 2 in a row, 5-2 to Montreal and 2-1 at the Rangers.</p><p>The teams have split two games this season.</p>",
+  "headline_card": "Carolina has lost 4 in regulation. Columbus got the latest.",
+  "v2_pick_line": "Columbus won 3-2 in Carolina on Dec 3. Carolina has won 4 straight since and is 9-1-0 in its last 10. The teams have split two games this year.",
+  "storyline_card": "Columbus won 3-2 in Carolina on Dec 3. Carolina has won 4 straight since and is 9-1-0 in its last 10. The teams have split two games this year.",
+  "xg_title": "Columbus is 11 goals short of its chances",
+  "xg_line": "Columbus has scored 11.1 fewer goals than its chances usually bring. Carolina is 2.3 short but still scores 4.06 a game, 2nd in the league.",
+  "little_keys": [
+   "lead_pct",
+   "trail_pct",
+   "first_goal_pct",
+   "first5_diff",
+   "p3_diff",
+   "led_after_2",
+   "trailed_after_2",
+   "after_loss"
+  ],
+  "x_thread": [
+   [
+    "pick"
+   ],
+   [
+    "little"
+   ],
+   [
+    "ladder"
+   ],
+   [
+    "special"
+   ]
+  ],
+  "posts": [
+   {
+    "text": "Carolina at Columbus, 7:00 PM ET at Nationwide Arena. Carolina has lost 4 times in regulation this season, and Columbus got the latest on Dec 3. Carolina has won 4 straight since.",
+    "text_bsky": "Carolina at Columbus, 7:00 PM ET at Nationwide Arena. Carolina has lost 4 times in regulation this season, and Columbus got the latest on Dec 3. Carolina has won 4 straight since.",
+    "alt": "Grid of final scores for Carolina at Columbus, with the win chance for each team."
+   },
+   {
+    "text": "Carolina has trailed for 13% of its game time, the least in the NHL. Columbus has trailed 43%, 28th. Columbus is 7-0-0 when leading after 2 periods and 2-13-1 when trailing.",
+    "text_bsky": "Carolina has trailed for 13% of its game time, the least in the NHL. Columbus has trailed 43%, 28th. Columbus is 7-0-0 when leading after 2 periods and 2-13-1 when trailing.",
+    "alt": "Eight season stats with league ranks. Carolina has trailed 13% of game time, 1st. Columbus has trailed 43%, 28th. Columbus is 7-0-0 leading after 2 periods and 2-13-1 trailing after 2."
+   },
+   {
+    "text": "At 5-on-5, Carolina ranks 1st in shots, good looks and goals. Columbus ranks 23rd to 26th in those, but its goalies have saved more than expected, 5th best in the NHL.",
+    "text_bsky": "At 5-on-5, Carolina ranks 1st in shots, good looks and goals. Columbus ranks 23rd to 26th in those, but its goalies have saved more than expected, 5th best in the NHL.",
+    "alt": "League ranks out of 32. Carolina is 1st in 5-on-5 shot share, high-quality shot share and goal share. Columbus is 23rd in shot share, 26th in high-quality shot share, 23rd in goal share and 5th in goals saved above expected."
+   },
+   {
+    "text": "Carolina's power play ranks 7th and has scored on 28% of chances over the last 10. Columbus's kill ranks 24th but has stopped 85% lately. Carolina's kill is 3rd, Columbus's power play 27th.",
+    "text_bsky": "Carolina's power play ranks 7th and has scored on 28% of chances over the last 10. Columbus's kill ranks 24th but has stopped 85% lately. Carolina's kill is 3rd, Columbus's power play 27th.",
+    "alt": "Each power play against the penalty kill it meets. Carolina's power play ranks 7th, 28% over the last 10. Columbus's kill ranks 24th, 85% over the last 10. Columbus's power play ranks 27th and Carolina's kill 3rd."
+   }
+  ],
+  "hashtags": "#CarolinaCulture #CBJ",
+  "written_by": "claude-sonnet-5-5",
+  "v2_ladder_title": "Carolina is 1st at 5-on-5 in four ways",
+  "v2_ladder_line": "Carolina ranks 1st at 5-on-5 in shots, good looks and goals. Columbus is 23rd to 26th in those, but its goalies rank 5th in saving more than expected.",
+  "v2_little_title": "Columbus has trailed for 43% of its game time",
+  "v2_little_line": "Carolina has trailed 13% of the time, fewest in the NHL. Columbus is 7-0-0 leading after 2 periods, 2-13-1 trailing.",
+  "v2_finish_title": "Columbus fell 6 goals short in November",
+  "v2_finish_line": "Columbus has been short of its chances every month this season. Carolina was 2.9 over in November and 3.4 under in December.",
+  "v2_funnel_title": "Carolina takes 8 more shots a game at 5-on-5",
+  "v2_funnel_line": "At 5-on-5 Carolina takes 40.5 shot attempts a game to Columbus's 32.2, and 4.7 high-quality shots to 3.5. Goals a game: 2.72 to 1.74.",
+  "v2_special_title": "Columbus has killed 85% of penalties lately",
+  "v2_special_line": "Carolina's power play ranks 7th (28% last 10) and Columbus's kill 24th (85% last 10). Columbus's power play ranks 27th and Carolina's kill 3rd.",
+  "v2_goalies_title": "Kochetkov has saved 4.9 more than average",
+  "v2_goalies_line": "Over his last 10 starts Kochetkov saved 4.9 more goals than an average goalie would on the same shots. Greaves saved 2.1. Neither start is confirmed.",
+  "card2_title": "",
+  "card2_line": "",
+  "card3_title": "",
+  "card3_line": "",
+  "card4_title": "",
+  "card4_line": "",
+  "card5_title": "",
+  "card5_line": ""
+ }
+}

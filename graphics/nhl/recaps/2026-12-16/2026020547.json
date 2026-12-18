@@ -1,0 +1,113 @@
+{
+ "text": "Game of the Night: Flyers 4, Rangers 2\n\nNew York had 58% of the offensive zone time and still lost. Open the graphic to see how lopsided the chances were.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #NYR #LetsGoFlyers",
+ "text_bsky": "Game of the Night: Flyers 4, Rangers 2\n\nNew York had 58% of the offensive zone time and still lost. Open the graphic to see how lopsided the chances were.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #NYR #LetsGoFlyers",
+ "alt": "Recap graphic for Philadelphia's 4-2 win over New York. Four callouts: Garand's 0.82 goals saved above expected, 44-39 unblocked shot attempts for New York, New York's 58% offensive zone time, and Philadelphia's 3-0 lead after two periods. The Deserve to Win meter gives Philadelphia 77.2% and New York 22.8%.",
+ "game_id": "2026020547",
+ "png": "2026020547.png",
+ "facts": {
+  "game_id": 2026020547,
+  "final": "Rangers 2, Flyers 4",
+  "winner": "Philadelphia",
+  "loser": "New York",
+  "home": "Philadelphia",
+  "away": "New York",
+  "game_of_the_night": true,
+  "records_after": {
+   "New York": "18-15-2, 38 pts",
+   "Philadelphia": "13-17-6, 32 pts"
+  },
+  "shots_on_goal": {
+   "New York": 26,
+   "Philadelphia": 30
+  },
+  "unblocked_shots": {
+   "New York": 44,
+   "Philadelphia": 39
+  },
+  "xg_all": {
+   "New York": 2.13,
+   "Philadelphia": 4.76
+  },
+  "xg_5v5": {
+   "New York": 0.86,
+   "Philadelphia": 2.35
+  },
+  "deserve_to_win_pct": {
+   "New York": 22.8,
+   "Philadelphia": 77.2
+  },
+  "pregame_win_chance_pct": {
+   "New York": 56,
+   "Philadelphia": 44
+  },
+  "loser_peak_win_chance": {
+   "pct": 40,
+   "when": "13:36 left in the first"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   60,
+   79,
+   90,
+   95,
+   84,
+   100
+  ],
+  "offensive_zone_time_pct": {
+   "New York": 58,
+   "Philadelphia": 42
+  },
+  "faceoffs_won": {
+   "New York": 33,
+   "Philadelphia": 24
+  },
+  "faceoff_impact_win_chance_points_to_away": 1.5,
+  "power_plays_goals": {
+   "New York": "5 (2)",
+   "Philadelphia": "5 (0)"
+  },
+  "goalies": {
+   "PHI": [
+    {
+     "name": "J. Woll",
+     "saves": 24,
+     "shots": 26,
+     "gsax": 0.13,
+     "pctile_vs_nhl_starts": 51
+    }
+   ],
+   "NYR": [
+    {
+     "name": "D. Garand",
+     "saves": 26,
+     "shots": 29,
+     "gsax": 0.82,
+     "pctile_vs_nhl_starts": 69
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Alexis Lafrenière",
+    "team": "NYR",
+    "game_score": 1.88,
+    "line": "2 goals, 0.48 individual xG, 5 shots"
+   },
+   {
+    "name": "Denver Barkey",
+    "team": "PHI",
+    "game_score": 1.7,
+    "line": "1 goal, 1 assist, 0.43 individual xG, 2 shots"
+   },
+   {
+    "name": "Sean Couturier",
+    "team": "PHI",
+    "game_score": 1.3,
+    "line": "1 goal, 0.41 individual xG, 2 shots"
+   }
+  ]
+ },
+ "headline": "Game of the Night: Flyers 4, Rangers 2",
+ "gotn": true,
+ "status": "auto",
+ "copy": "claude"
+}

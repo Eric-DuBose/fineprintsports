@@ -1,0 +1,95 @@
+{
+ "text": "Pacers 129, Warriors 106\n\nOur model had Indiana at a 51% chance before tip. Kelly Oubre Jr. put up 33 points, the most by anyone in the game.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #YesCers #DubNation",
+ "alt": "The Fine Print NBA recap: Pacers 129, Warriors 106. Win-chance chart with the biggest swings, how rare the game was this season, every shot in order by quarter, deserved-to-win from shot quality, and each team's rotation. Indiana led 96-71 after three quarters, and Kelly Oubre Jr. finished with 33 points. Golden State outscored Indiana 35-33 in the fourth quarter but could not close the gap.",
+ "gotn": false,
+ "facts": {
+  "game": "401910120",
+  "date": "2026-12-16",
+  "score": {
+   "IND": 129,
+   "GS": 106
+  },
+  "pregame_home": 0.51,
+  "pregame_margin_home": 0,
+  "pregame_injuries": {
+   "IND": [
+    [
+     "Tyrese Haliburton",
+     "day-to-day",
+     1
+    ]
+   ],
+   "GS": []
+  },
+  "low": [
+   0.45983504676178255,
+   "Q1 10:37",
+   -2
+  ],
+  "four_factors": {
+   "efg": 39.395154245778,
+   "tovr": -7.343494405836059,
+   "orbr": -6.285262041998594,
+   "ftr": -3.2213772387160056
+  },
+  "fine_print_margin": {
+   "team": "GS",
+   "points": 14.5
+  },
+  "luck3": {
+   "IND": 18.875051845707176,
+   "GS": -12.57569473247615
+  },
+  "luckft": {
+   "IND": 0.7214961666268547,
+   "GS": 2.019983764538008
+  },
+  "win": "IND",
+  "lose": "GS",
+  "nick": {
+   "IND": "Pacers",
+   "GS": "Warriors"
+  },
+  "gotn": false,
+  "records": {
+   "IND": "11-15",
+   "GS": "14-12"
+  },
+  "line_scores": {
+   "IND": "31|32|33|33",
+   "GS": "22|31|18|35"
+  },
+  "biggest_runs": [
+   "10-0 IND Q1 3:21 to Q1 1:37",
+   "10-0 IND Q3 3:57 to Q3 2:34",
+   "8-0 IND Q2 2:26 to Q2 1:36"
+  ],
+  "cold_spells": {
+   "IND": [
+    3,
+    "Q3 0:54",
+    "Q3 0:00"
+   ],
+   "GS": [
+    4,
+    "Q1 8:20",
+    "Q1 8:13"
+   ]
+  },
+  "expected_points": {
+   "IND": 97.1,
+   "GS": 111.6
+  },
+  "rarity_top_pct": {
+   "p_low": 69.6,
+   "p_late": 90.9,
+   "p_big": 84.4,
+   "p_swing": 73.5
+  },
+  "deck": "Indiana led 96-71 after three quarters, and Kelly Oubre Jr. finished with 33 points. Golden State outscored Indiana 35-33 in the fourth quarter but could not close the gap.",
+  "kicker": "Oubre's 33 points and a 10-0 third-quarter run"
+ },
+ "headline": "Pacers 129, Warriors 106",
+ "png": "NBA Recap GS at IND.png",
+ "status": "auto"
+}

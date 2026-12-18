@@ -1,0 +1,133 @@
+{
+ "text": "Game of the Night\n\nSpurs 106, Raptors 93\n\nSan Antonio had a 31% chance with 10:19 left in the second quarter. Victor Wembanyama finished with 26 points and 16 rebounds.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #PorVida #WeTheNorth",
+ "alt": "The Fine Print NBA recap: Spurs 106, Raptors 93. Win-chance chart with the biggest swings, how rare the game was this season, every shot in order by quarter, deserved-to-win from shot quality, and each team's rotation. The Spurs scored 11 straight points in the third quarter, from 5:47 to 3:22. Victor Wembanyama had 26 points and 16 rebounds, and the Raptors dropped to 10-16.",
+ "gotn": true,
+ "facts": {
+  "game": "401910123",
+  "date": "2026-12-16",
+  "score": {
+   "TOR": 93,
+   "SA": 106
+  },
+  "pregame_home": 0.55,
+  "pregame_margin_home": 1,
+  "pregame_injuries": {
+   "TOR": [
+    [
+     "Kawhi Leonard",
+     "out",
+     2
+    ],
+    [
+     "RJ Barrett",
+     "missed last 1",
+     1
+    ]
+   ],
+   "SA": [
+    [
+     "De'Aaron Fox",
+     "out",
+     1
+    ]
+   ]
+  },
+  "low": [
+   0.3054895928198236,
+   "Q2 10:19",
+   5
+  ],
+  "swings": [
+   [
+    "Q1 3:22",
+    "Scottie Barnes makes free throw flagrant 1 of 2",
+    0.096
+   ],
+   [
+    "Q2 2:26",
+    "Victor Wembanyama makes 25-foot three point jumper (Dylan Harper assists)",
+    -0.061
+   ],
+   [
+    "Q2 1:21",
+    "Devin Vassell makes technical free throw",
+    -0.063
+   ],
+   [
+    "Q2 0:48",
+    "RJ Barrett makes 4-foot two point shot",
+    0.06
+   ],
+   [
+    "Q2 0:34",
+    "Carter Bryant makes 26-foot three point jumper (Dylan Harper assists)",
+    -0.062
+   ]
+  ],
+  "four_factors": {
+   "efg": 8.755177705159207,
+   "tovr": 1.584489247535302,
+   "orbr": 5.514400653392138,
+   "ftr": -2.360172043973389
+  },
+  "fine_print_margin": {
+   "team": "SA",
+   "points": 8.3
+  },
+  "luck3": {
+   "TOR": -2.398918843994733,
+   "SA": -9.352727146718415
+  },
+  "luckft": {
+   "TOR": -0.7941388921909649,
+   "SA": 2.261172637580559
+  },
+  "win": "SA",
+  "lose": "TOR",
+  "nick": {
+   "TOR": "Raptors",
+   "SA": "Spurs"
+  },
+  "gotn": true,
+  "records": {
+   "TOR": "10-16",
+   "SA": "23-5"
+  },
+  "line_scores": {
+   "TOR": "28|22|23|20",
+   "SA": "23|33|31|19"
+  },
+  "biggest_runs": [
+   "11-0 SA Q3 5:47 to Q3 3:22",
+   "8-0 TOR Q1 3:22 to Q1 1:52",
+   "8-0 SA Q2 2:26 to Q2 0:59"
+  ],
+  "cold_spells": {
+   "TOR": [
+    5,
+    "Q4 8:03",
+    "Q4 5:39"
+   ],
+   "SA": [
+    6,
+    "Q2 5:16",
+    "Q2 2:52"
+   ]
+  },
+  "expected_points": {
+   "TOR": 105.4,
+   "SA": 113.7
+  },
+  "rarity_top_pct": {
+   "p_low": 44.8,
+   "p_late": 69.3,
+   "p_big": 69.8,
+   "p_swing": 59.9
+  },
+  "deck": "The Spurs scored 11 straight points in the third quarter, from 5:47 to 3:22. Victor Wembanyama had 26 points and 16 rebounds, and the Raptors dropped to 10-16.",
+  "kicker": "The Spurs' 11-0 third-quarter run settled it"
+ },
+ "headline": "Spurs 106, Raptors 93",
+ "png": "NBA Recap SA at TOR.png",
+ "status": "auto"
+}

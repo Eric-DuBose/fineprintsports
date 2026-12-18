@@ -1,0 +1,12 @@
+{
+  "x": "https://x.com/i/status/2133035432908583166",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4qy5tqfby2v",
+  "updated_at": "2026-12-16T03:04:14.433110+00:00",
+  "copy_editor": {
+    "verdict": "PASS",
+    "problems": [],
+    "before": "Bruins 4, Panthers 3 (OT)\n\nFlorida's win chance hit 92% with 13:30 left. Boston then scored the game's last three goals, and the final one came in overtime.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #TimeToHunt #NHLBruins",
+    "after": "Bruins 4, Panthers 3 (OT)\n\nFlorida's win chance hit 92% with 13:30 left. Boston then scored the game's last three goals, and the final one came in overtime.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #TimeToHunt #NHLBruins",
+    "model": "claude-sonnet-5-5"
+  }
+}

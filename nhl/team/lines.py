@@ -34,7 +34,7 @@ for gid, g in S.groupby("game_id"):
         if len(a) != 5 or len(b) != 5: continue
         for team, pl in ((teams[0], a), (teams[1], b)):
             F = tuple(sorted(x for x in pl if pos[x] == "F")); Dd = tuple(sorted(x for x in pl if pos[x] == "D"))
-            if len(F) == 3 and len(Dd) == 2: add(team, "F", F, 0, 1); add(team, "D", Dd, 0, 1)
+            if len(F) == 3 and len(Dd) == 2: add(team, "F", F, 0, 1); add(team, "D", Dd, 0, 1); add(team, "FD", (F, Dd), 0, 1)
     sg = sh[(sh.game_id == gid) & (pd.to_numeric(sh.situation, errors="coerce") == 1551) & ~sh.empty_net]
     for r in sg.itertuples():
         t = int(r.t)
@@ -47,9 +47,11 @@ for gid, g in S.groupby("game_id"):
             F = tuple(sorted(x for x in pl if pos[x] == "F")); Dd = tuple(sorted(x for x in pl if pos[x] == "D"))
             if len(F) == 3: add(team, "F", F, sign, r.xg)
             if len(Dd) == 2: add(team, "D", Dd, sign, r.xg)
+            if len(F) == 3 and len(Dd) == 2: add(team, "FD", (F, Dd), sign, r.xg)
 out = {}
 cov = S.groupby("team").game_id.nunique().to_dict()
 for (team, kind), units in tm.items():
+    if kind == "FD": continue
     used, picks = set(), []
     for key, v in sorted(units.items(), key=lambda kv: -kv[1][0]):
         if used & set(key) or v[0] < 120: continue
@@ -58,6 +60,19 @@ for (team, kind), units in tm.items():
     out.setdefault(team, {})[kind] = [dict(players=[name[x] for x in k], toi=round(v[0] / 60, 1), xgf60=round(v[1] / v[0] * 3600, 2) if v[0] else 0,
                                             xga60=round(v[2] / v[0] * 3600, 2) if v[0] else 0, xgf=round(v[1], 2), xga=round(v[2], 2)) for k, v in picks]
     out[team]["games"] = cov.get(team, 0)
+for (team, kind), units in tm.items():   # matrix: top lines x top pairs, 5v5 time together and net xG per 60
+    if kind != "FD": continue
+    cells = []
+    for fu in out[team]["F"]:
+        row = []
+        for du in out[team]["D"]:
+            agg = [0.0, 0.0, 0.0]
+            for (F, Dd), v in units.items():
+                if {name[x] for x in F} == set(fu["players"]) and {name[x] for x in Dd} == set(du["players"]):
+                    agg = [a + b for a, b in zip(agg, v)]
+            row.append(dict(toi=round(agg[0] / 60, 1), net60=round((agg[1] - agg[2]) / agg[0] * 3600, 2) if agg[0] >= 60 else None, xgf=round(agg[1], 2), xga=round(agg[2], 2)))
+        cells.append(row)
+    out[team]["matrix"] = cells
 json.dump(out, open(D / "lines.json", "w"), indent=1)
 for t in ("CAR", "NJD"):
     print(t, out[t]["games"], "games")

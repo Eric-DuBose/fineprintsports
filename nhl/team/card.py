@@ -64,6 +64,22 @@ def units(rows, title, n_games, total):
     return (f'<table class="lines"><tr><th class="who">{title}</th><th>TOI together</th><th>xG for / 60</th><th>xG against / 60</th><th>Net / 60</th></tr>{body}</table>')
 
 
+def matrix(ln):
+    if not ln.get("matrix"): return ""
+    head = "".join(f'<th>{" · ".join(x.split(" ", 1)[-1] for x in u["players"])}</th>' for u in ln["D"])
+    body = ""
+    for fu, row in zip(ln["F"], ln["matrix"]):
+        cells = ""
+        for c in row:
+            if c["net60"] is None: cells += f'<td class="m none">{c["toi"]:.0f} min<br><span>too little</span></td>'
+            else:
+                dash = "border:2px dashed #8A8277;" if c["toi"] < 10 else ""
+                cells += f'<td class="m" style="{tint(c["net60"])};{dash}"><b>{c["net60"]:+.2f}</b><br><span>{int(c["toi"])}:{int(round(c["toi"] % 1 * 60)):02d} together</span></td>'
+        body += f'<tr><td class="who">{" · ".join(x.split(" ", 1)[-1] for x in fu["players"])}</td>{cells}</tr>'
+    return (f'<h2>Who plays with whom, 5 on 5</h2><table class="lines mx"><tr><th class="who">Forward line  /  Defense pair</th>{head}</tr>{body}</table>'
+            f'<div style="font-size:13px;color:{MUTE};margin-top:8px;line-height:1.5">Each cell is xG for minus xG against per 60 minutes while that line and that pair were on the ice together. Dashed means under 10 minutes together.</div>')
+
+
 def card(t, stats, lines, rk, rec):
     s = stats[t]; C = build.COLORS.get(t, ("#002868",))[0]; name = rec["name"]
     rows = ""
@@ -98,7 +114,7 @@ def card(t, stats, lines, rk, rec):
     .colh{{display:flex;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:{MUTE};padding-bottom:4px;border-bottom:2px solid {INK}}}
     .lines{{width:100%;border-collapse:collapse;margin-top:8px}} .lines th{{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:{MUTE};text-align:right;padding:6px 10px;border-bottom:2px solid {INK}}}
     .lines td{{text-align:right;padding:9px 10px;border-bottom:1px solid {RULE};font-weight:700;font-size:20px}} .lines .who{{text-align:left}} .lines td.who{{font-weight:800}}
-    .lines td.net{{font-weight:800;width:110px}}
+    .lines td.net{{font-weight:800;width:110px}} .mx td.m{{text-align:center;font-size:22px;font-weight:800;line-height:1.2}} .mx td.m span{{font-size:12px;font-weight:600;color:{MUTE}}} .mx th{{text-align:center}} .mx th.who{{text-align:left}} .mx td.none{{color:{MUTE};font-weight:600;font-size:15px}}
     </style>"""
     gp = s["gp"]
     html = (css +
@@ -109,7 +125,7 @@ def card(t, stats, lines, rk, rec):
         f'<div class="sum">Highest rank: {lab[best[0]]} ({ordn(best[1])} in the NHL). Lowest rank: {lab[worst[0]]} ({ordn(worst[1])}).</div>'
         f'<h2>Team performance</h2><div class="colh"><div style="flex:1">Season to date</div><div style="width:130px;text-align:right">Number</div><div style="width:190px;text-align:right">League rank</div><div style="width:210px;text-align:right">Trend</div></div>{rows}'
         f'<h2>Lines and pairs, 5 on 5</h2>'
-        + units(ln.get("F", []), "Forward lines", g, gp) + units(ln.get("D", []), "Defense pairs", g, gp) +
+        + units(ln.get("F", []), "Forward lines", g, gp) + units(ln.get("D", []), "Defense pairs", g, gp) + matrix(ln) +
         f'<div style="font-size:13px;color:{MUTE};margin-top:8px;line-height:1.5">Time together counts only 5v5 shifts of the same three forwards (or two defensemen). Net is xG for minus xG against per 60 minutes. '
         f'Shift data covers {g} of {gp} games, so small samples describe what happened and do not rate the players.</div>')
     note = "Rank is among all 32 teams (1st is best; schedule strength 1st is toughest). Trend arrow compares the last 10 games with the season. xG: house model."

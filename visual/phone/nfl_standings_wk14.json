@@ -1,0 +1,28 @@
+{
+  "_note": "Transcribed from the posted Tuesday standings graphics (graphics/nfl/weekly/nfl_standings_2026-12-08.png and 2026-12-15.png) because nfl/raw/games.csv is not committed. Mockup data only. playoffs/sb are percent; *_prev is the week before.",
+  "week": 14,
+  "published": "2026-12-15",
+  "AFC": [
+    {"t": "BUF", "seed": 1, "rec": "11-2", "stk": "W1", "po": 100, "po_prev": 100, "sb": 16, "sb_prev": 16.2},
+    {"t": "DEN", "seed": 2, "rec": "10-3", "stk": "W2", "po": 100, "po_prev": 97, "sb": 6, "sb_prev": 4.2},
+    {"t": "JAX", "seed": 3, "rec": "9-4", "stk": "W1", "po": 100, "po_prev": 99, "sb": 14, "sb_prev": 11.5},
+    {"t": "CIN", "seed": 4, "rec": "9-4", "stk": "W1", "po": 96, "po_prev": 93, "sb": 3, "sb_prev": 4.4},
+    {"t": "KC", "seed": 5, "rec": "9-4", "stk": "L1", "po": 98, "po_prev": 99, "sb": 6, "sb_prev": 10.8},
+    {"t": "CLE", "seed": 6, "rec": "8-5", "stk": "W2", "po": 61, "po_prev": 41, "sb": 1, "sb_prev": 0.3},
+    {"t": "PIT", "seed": 7, "rec": "8-5", "stk": "L1", "po": 83, "po_prev": 89, "sb": 2, "sb_prev": 2.7},
+    {"t": "NE", "seed": 8, "rec": "7-6", "stk": "L1", "po": 61, "po_prev": 71, "sb": 2, "sb_prev": 1.6},
+    {"t": "HOU", "seed": 9, "rec": "5-8", "stk": "L2", "po": 1, "po_prev": 7, "sb": 0.5, "sb_prev": 0.1}
+  ],
+  "NFC": [
+    {"t": "SF", "seed": 1, "rec": "12-1", "stk": "W6", "po": 100, "po_prev": 100, "sb": 21, "sb_prev": 20.4},
+    {"t": "CHI", "seed": 2, "rec": "11-2", "stk": "W8", "po": 100, "po_prev": 100, "sb": 8, "sb_prev": 9.8},
+    {"t": "NYG", "seed": 3, "rec": "7-5-1", "stk": "L2", "po": 71, "po_prev": 88, "sb": 1, "sb_prev": 1.1},
+    {"t": "CAR", "seed": 4, "rec": "7-6", "stk": "W1", "po": 89, "po_prev": 76, "sb": 2, "sb_prev": 1.1},
+    {"t": "DET", "seed": 5, "rec": "10-3", "stk": "W2", "po": 96, "po_prev": 95, "sb": 5, "sb_prev": 5.1},
+    {"t": "MIN", "seed": 6, "rec": "10-3", "stk": "W3", "po": 100, "po_prev": 97, "sb": 4, "sb_prev": 5.0},
+    {"t": "SEA", "seed": 7, "rec": "8-5", "stk": "W2", "po": 73, "po_prev": 51, "sb": 7, "sb_prev": 2.8},
+    {"t": "LA", "seed": 8, "rec": "7-6", "stk": "L2", "po": 18, "po_prev": 44, "sb": 1, "sb_prev": 2.1},
+    {"t": "WAS", "seed": 10, "rec": "6-6-1", "stk": "W1", "po": 27, "po_prev": 10, "sb": 0.5, "sb_prev": 0.3},
+    {"t": "TB", "seed": 11, "rec": "5-8", "stk": "W2", "po": 11, "po_prev": 19, "sb": 0.3, "sb_prev": 0.4}
+  ]
+}

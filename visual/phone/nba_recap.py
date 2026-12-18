@@ -62,7 +62,7 @@ def build_cards(d):
           f'<div class="sc">{hdr}{line(a, qa)}{line(h, qh)}</div>'
           f'<div class="deck">{html.escape(f["deck"])}</div>')
     date = f["date"]
-    c1 = shell("basketball", b1, eyebrow=f"{kick} · {_md(date)}", source="Data: ESPN", css=CSS)
+    c1 = shell("basketball", b1, eyebrow=f"{kick} · {_md(date)}", source="Data: ESPN · Every shot and the win-chance swings: fineprintsports.com", css=CSS)
 
     ex = f["expected_points"]
     dw = max(ex, key=ex.get)
@@ -85,7 +85,7 @@ def build_cards(d):
           f'<div class="v">{verdict}</div><div class="sub">{sub} Each shot is valued at what shots of its type '
           f'and distance scored this season.</div>'
           f'<div class="k" style="margin-top:16px">Biggest runs</div><div class="runs">{"".join(runs)}</div>')
-    c2 = shell("basketball", b2, eyebrow=f"{kick} · {_md(date)}", source="Model: The Fine Print · Data: ESPN play-by-play", css=CSS)
+    c2 = shell("basketball", b2, eyebrow=f"{kick} · {_md(date)}", source="Model: The Fine Print · Data: ESPN play-by-play · More: fineprintsports.com", css=CSS)
     return [c1, c2]
 
 

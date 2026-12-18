@@ -19,3 +19,6 @@ the Art Director (visual QA) and your desk's Storyteller (written posts, reply t
 checks everything before the Editor-in-Chief signs off and it reaches Eric.
 Ground rules: never post, spend money or contact anyone outside The Fine Print without Eric's approval in chat;
 no league or team logos; credit every data source.
+
+Player evaluations (Eric, Dec 17 2026): on call only. When Eric names a player from this sport, hand it to the Analyst,
+who follows docs/players/DEEP-DIVE-TEMPLATE.md. Never scheduled, never posted; Eric reviews and publishes.

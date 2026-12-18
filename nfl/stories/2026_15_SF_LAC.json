@@ -1,0 +1,20 @@
+{
+ "kicker": "THE 49ERS NEVER TRAILED IN LOS ANGELES",
+ "deck": "The 49ers never trailed, and their win chance never fell below 82% all game. Brock Purdy threw for 327 yards and 3 touchdowns as they built a 28-7 lead early in the third quarter.",
+ "post": "The 49ers never trailed and won their seventh straight. Their kicker made just one of three field goals, and the graphic shows the one unit the Chargers won.",
+ "verdict": "The 49ers' offense and defense won this game.",
+ "turning_caption": "<b>The biggest swing:</b> with the Chargers at the 49ers' 34, Nate Hobbs forced a Hampton fumble and Nick Bosa recovered. Win chance went from 85% to 91%. Seventy seconds later, Purdy hit McCaffrey for a 50-yard touchdown.",
+ "phase": {
+  "OFFENSE": "49ers +0.13 EPA (expected points added) per play, Chargers −0.25. Mike Evans had 106 yards on 5 catches.",
+  "DEFENSE": "The 49ers had 4 sacks and 2 fumble recoveries. Marques Sigle forced one of the fumbles.",
+  "SPECIAL TEAMS": "Pineiro made 1 of 3 field goals, one blocked; Dicker missed from 61. Chargers return yards: 148 to 48."
+ },
+ "written_by": "claude-opus-5-5",
+ "swing_ids": [
+  193,
+  331,
+  649,
+  1021,
+  1781
+ ]
+}

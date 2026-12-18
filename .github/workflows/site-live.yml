@@ -58,6 +58,14 @@ jobs:
           name: site-dist
           path: site/dist
           retention-days: 7
+      - name: Create the Cloudflare Pages project (empty, nothing published) so Access can be set on its address
+        if: env.CF_TOKEN != ''
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          npx --yes wrangler@4 pages project create fineprintsports --production-branch main || true
+          npx --yes wrangler@4 pages project list
       - name: Deploy to Cloudflare Pages
         # SITE_DEPLOY=on is set by Eric only after Cloudflare Access locks the pages.dev address (the site stays private)
         if: env.CF_TOKEN != '' && vars.SITE_DEPLOY == 'on' && (github.event_name == 'schedule' || inputs.deploy)
@@ -65,6 +73,4 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         working-directory: site
-        run: |
-          npx --yes wrangler@4 pages project create fineprintsports --production-branch main || true
-          npx --yes wrangler@4 pages deploy dist --project-name fineprintsports --branch main --commit-dirty=true
+        run: npx --yes wrangler@4 pages deploy dist --project-name fineprintsports --branch main --commit-dirty=true

@@ -1,0 +1,122 @@
+{
+ "game_id": 2026020559,
+ "date": "2026-12-18",
+ "game": "MTL@BUF",
+ "start_utc": "2026-12-19 00:30:00+00:00",
+ "posts": [
+  {
+   "png": "out/preview/2026-12-18_MTL_at_BUF/inventory/01_pick.png",
+   "text": "🧵 1/4\nMontreal at Buffalo, 7:30 PM ET at KeyBank Center. The teams have met twice this season and both went past regulation, Montreal winning 4-3 each time. Buffalo has won 3 straight, all in overtime.\n#GoHabsGo #Sabrehood #NHL",
+   "text_bsky": "🧵 1/4\nMontreal at Buffalo, 7:30 PM ET at KeyBank Center. The teams have met twice this season and both went past regulation, Montreal winning 4-3 each time. Buffalo has won 3 straight, all in overtime.\n#GoHabsGo #Sabrehood #NHL",
+   "alt": "Card for Montreal at Buffalo showing a grid of likely final scores. The teams have met twice this season, both 4-3 Montreal past regulation, one in a shootout and one in overtime."
+  },
+  {
+   "png": "out/preview/2026-12-18_MTL_at_BUF/inventory/08_little.png",
+   "text": "🧵 2/4\nBuffalo has scored first in 21 of 34 games, 5th in the NHL. Montreal has in 13, 29th, and is outscored by 16 in third periods, 30th. Montreal's road record is 10-4-2, 4th.\n#GoHabsGo #Sabrehood #NHL",
+   "text_bsky": "🧵 2/4\nBuffalo has scored first in 21 of 34 games, 5th in the NHL. Montreal has in 13, 29th, and is outscored by 16 in third periods, 30th. Montreal's road record is 10-4-2, 4th.\n#GoHabsGo #Sabrehood #NHL",
+   "alt": "Eight season stats with league ranks. Buffalo has scored first in 21 of 34 games, 5th. Montreal has scored first in 13 of 34, 29th, has a 3rd-period goal difference of minus 16, 30th, and a road record of 10-4-2, 4th."
+  },
+  {
+   "png": "out/preview/2026-12-18_MTL_at_BUF/inventory/05_ladder.png",
+   "text": "🧵 3/4\nAt 5-on-5, Montreal is 7th in shot share and Buffalo 17th. Montreal's goalies are 8th in saves above average, Buffalo's 18th. Buffalo's power play is 31st and its kill 26th.\n#GoHabsGo #Sabrehood #NHL",
+   "text_bsky": "🧵 3/4\nAt 5-on-5, Montreal is 7th in shot share and Buffalo 17th. Montreal's goalies are 8th in saves above average, Buffalo's 18th. Buffalo's power play is 31st and its kill 26th.\n#GoHabsGo #Sabrehood #NHL",
+   "alt": "League ranks out of 32 for both teams. Montreal is 7th in 5-on-5 shot share, 16th in high-quality shot share and 8th in goals saved above average. Buffalo is 17th, 23rd and 18th, with the 31st power play and 26th penalty kill."
+  },
+  {
+   "png": "out/preview/2026-12-18_MTL_at_BUF/inventory/06_special.png",
+   "text": "🧵 4/4\nMontreal's power play is 29th for the season but has converted 28% over the last 10. Buffalo's is 31st and at 7% in that time. Buffalo's kill is 26th, Montreal's 14th.\n#GoHabsGo #Sabrehood #NHL",
+   "text_bsky": "🧵 4/4\nMontreal's power play is 29th for the season but has converted 28% over the last 10. Buffalo's is 31st and at 7% in that time. Buffalo's kill is 26th, Montreal's 14th.\n#GoHabsGo #Sabrehood #NHL",
+   "alt": "Each power play against the penalty kill it meets. Montreal's power play ranks 29th and has converted 28% over the last 10 games. Buffalo's ranks 31st and is at 7%. Buffalo's penalty kill ranks 26th, Montreal's 14th."
+  }
+ ],
+ "built_utc": "2026-12-18T21:41:43.217165+00:00",
+ "status": "auto",
+ "needs_review": [],
+ "facts": {
+  "pick": "MTL 52%",
+  "final": "3-2",
+  "model": "v3"
+ },
+ "copy": {
+  "day": "Fri Dec 18",
+  "through_day": 17,
+  "when": "Tonight · 7:30 PM ET · Buffalo · ESPN+",
+  "headline": "Montreal is 14 goals short of its chances",
+  "storyline": "Montreal has scored 14 fewer goals than its chances were worth. Buffalo has won 3 straight, all in overtime.",
+  "stakes": "Either result keeps Montreal 4th in the Atlantic with a wild-card spot for now, and Buffalo 6th.",
+  "context": "<p>Montreal has won its last 2, 4-1 over Edmonton and 5-2 at Columbus.</p><p>Buffalo has won 3 straight, all in overtime, the latest 4-3 over Calgary.</p><p>Either result keeps Montreal 4th in the Atlantic with a wild-card spot for now, and Buffalo 6th.</p>",
+  "headline_card": "Both meetings this year went past regulation",
+  "v2_pick_line": "Montreal won both 4-3, one in a shootout and one in overtime. Buffalo has won 3 straight, all in overtime, and sits 3 points back, 37 to 40.",
+  "storyline_card": "Montreal won both 4-3, one in a shootout and one in overtime. Buffalo has won 3 straight, all in overtime, and sits 3 points back, 37 to 40.",
+  "xg_title": "Montreal's goals trail its chances lately",
+  "xg_line": "Over the last 10 games, Montreal's chances were worth 3.16 goals a game and it scored 2.30. Buffalo's were worth 3.44 and it scored 3.50.",
+  "little_keys": [
+   "first_goal_pct",
+   "win_scoring_first",
+   "blown_leads",
+   "p3_diff",
+   "extra_attacker_for",
+   "pen_diff",
+   "home",
+   "road"
+  ],
+  "x_thread": [
+   [
+    "pick"
+   ],
+   [
+    "little"
+   ],
+   [
+    "ladder"
+   ],
+   [
+    "special"
+   ]
+  ],
+  "posts": [
+   {
+    "text": "Montreal at Buffalo, 7:30 PM ET at KeyBank Center. The teams have met twice this season and both went past regulation, Montreal winning 4-3 each time. Buffalo has won 3 straight, all in overtime.",
+    "text_bsky": "Montreal at Buffalo, 7:30 PM ET at KeyBank Center. The teams have met twice this season and both went past regulation, Montreal winning 4-3 each time. Buffalo has won 3 straight, all in overtime.",
+    "alt": "Card for Montreal at Buffalo showing a grid of likely final scores. The teams have met twice this season, both 4-3 Montreal past regulation, one in a shootout and one in overtime."
+   },
+   {
+    "text": "Buffalo has scored first in 21 of 34 games, 5th in the NHL. Montreal has in 13, 29th, and is outscored by 16 in third periods, 30th. Montreal's road record is 10-4-2, 4th.",
+    "text_bsky": "Buffalo has scored first in 21 of 34 games, 5th in the NHL. Montreal has in 13, 29th, and is outscored by 16 in third periods, 30th. Montreal's road record is 10-4-2, 4th.",
+    "alt": "Eight season stats with league ranks. Buffalo has scored first in 21 of 34 games, 5th. Montreal has scored first in 13 of 34, 29th, has a 3rd-period goal difference of minus 16, 30th, and a road record of 10-4-2, 4th."
+   },
+   {
+    "text": "At 5-on-5, Montreal is 7th in shot share and Buffalo 17th. Montreal's goalies are 8th in saves above average, Buffalo's 18th. Buffalo's power play is 31st and its kill 26th.",
+    "text_bsky": "At 5-on-5, Montreal is 7th in shot share and Buffalo 17th. Montreal's goalies are 8th in saves above average, Buffalo's 18th. Buffalo's power play is 31st and its kill 26th.",
+    "alt": "League ranks out of 32 for both teams. Montreal is 7th in 5-on-5 shot share, 16th in high-quality shot share and 8th in goals saved above average. Buffalo is 17th, 23rd and 18th, with the 31st power play and 26th penalty kill."
+   },
+   {
+    "text": "Montreal's power play is 29th for the season but has converted 28% over the last 10. Buffalo's is 31st and at 7% in that time. Buffalo's kill is 26th, Montreal's 14th.",
+    "text_bsky": "Montreal's power play is 29th for the season but has converted 28% over the last 10. Buffalo's is 31st and at 7% in that time. Buffalo's kill is 26th, Montreal's 14th.",
+    "alt": "Each power play against the penalty kill it meets. Montreal's power play ranks 29th and has converted 28% over the last 10 games. Buffalo's ranks 31st and is at 7%. Buffalo's penalty kill ranks 26th, Montreal's 14th."
+   }
+  ],
+  "hashtags": "#GoHabsGo #Sabrehood",
+  "written_by": "claude-sonnet-5-5",
+  "v2_ladder_title": "Montreal gets more of the 5-on-5 shots",
+  "v2_ladder_line": "Montreal is 7th in 5-on-5 shot share, Buffalo 17th. Buffalo's power play ranks 31st and its penalty kill 26th.",
+  "v2_little_title": "Montreal is outscored by 16 in third periods",
+  "v2_little_line": "Buffalo has scored first in 21 of 34 games, 5th. Montreal has in 13, 29th. Its third-period goal difference is -16.",
+  "v2_finish_title": "Montreal fell 10 goals short in November",
+  "v2_finish_line": "Goals scored minus the goals the chances usually produce, by month. Buffalo is 1.6 goals short for the season.",
+  "v2_funnel_title": "Montreal shoots more. Buffalo scores more.",
+  "v2_funnel_line": "Over the last 10, Montreal has taken 33.5 shot attempts a game and Buffalo 31.6. Buffalo has scored 2.7 goals a game at 5-on-5, Montreal 1.3.",
+  "v2_special_title": "Montreal's power play has heated up",
+  "v2_special_line": "Montreal's power play is 29th overall but has converted 28% over the last 10. Buffalo's is 31st and at 7%. Buffalo's kill is 26th, Montreal's 14th.",
+  "v2_goalies_title": "Both goalies are above average lately",
+  "v2_goalies_line": "Over the last 10 starts, Luukkonen has saved 2.7 more goals than an average goalie would on the same shots, Dobes 2.3. Both are likely starters, not confirmed.",
+  "card2_title": "",
+  "card2_line": "",
+  "card3_title": "",
+  "card3_line": "",
+  "card4_title": "",
+  "card4_line": "",
+  "card5_title": "",
+  "card5_line": ""
+ }
+}

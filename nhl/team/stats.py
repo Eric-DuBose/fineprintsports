@@ -56,5 +56,10 @@ for tid in full.index:
         rk = full[k].rank(ascending=k in low_better, method="min")[tid]
         out[t][k] = dict(v=round(float(full[k][tid]), 3), rank=int(rk), l10=round(float(l10[k][tid]), 3))
     out[t]["gp"] = int(full.gp[tid])
+for tid in full.index:   # game by game: 5v5 xG for minus against, opponent, result (last 16)
+    d = T[T.tid == tid].tail(16)
+    out[ab[tid]]["games"] = [dict(date=str(r.date.date()), opp=ab[r.oid], res="W" if r.gf > r.ga else "L", net=round(r.x5f - r.x5a, 2)) for r in d.itertuples()]
+    sh_ = full.xgf / (full.xgf + full.xga)
+    out[ab[tid]]["xgshare"] = dict(v=round(float(sh_[tid]), 3), rank=int(sh_.rank(ascending=False, method="min")[tid]))
 json.dump(out, open(OUT / "team_stats.json", "w"), indent=1)
 print(pd.DataFrame({t: {k: f"{v['v']} #{v['rank']}" for k, v in d.items() if k != 'gp'} for t, d in out.items()}).T.loc[["CAR", "NJD", "OTT", "TOR", "DET"]].to_string())

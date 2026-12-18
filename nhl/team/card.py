@@ -80,56 +80,149 @@ def matrix(ln):
             f'<div style="font-size:13px;color:{MUTE};margin-top:8px;line-height:1.5">Each cell is xG for minus xG against per 60 minutes while that line and that pair were on the ice together. Dashed means under 10 minutes together.</div>')
 
 
+FONT = ROOT / "assets/fonts/barlow"
+def fontface():
+    import base64
+    return "".join(f'@font-face{{font-family:BC;font-weight:{w};src:url(data:font/ttf;base64,{base64.b64encode((FONT / f"BarlowCondensed-{n}.ttf").read_bytes()).decode()})}}'
+                   for n, w in (("Medium", 500), ("SemiBold", 600), ("Bold", 700), ("ExtraBold", 800)))
+
+BG, PANEL, DARK, SUBT = "#DCE4EB", "#EEF2F6", "#14181D", "#5B6670"
+GROUPS = [("5v5 performance", [("xgf", "Offense"), ("xga", "Defense")]),
+          ("Special teams", [("ppf", "Power play"), ("pka", "Penalty kill")]),
+          ("Finishing and goaltending", [("fin", "Finishing"), ("gsax", "Goaltending")]),
+          ("Schedule", [("sos", "Schedule strength")])]
+FMT = {"xgf": "{:.2f}", "xga": "{:.2f}", "ppf": "{:.2f}", "pka": "{:.2f}", "fin": "{:+.2f}", "gsax": "{:+.2f}", "sos": "{:.3f}"}
+SUM = {"xgf": "5v5 offense", "xga": "5v5 defense", "ppf": "the power play", "pka": "the penalty kill", "fin": "finishing", "gsax": "goaltending"}
+
+
+def strip(k, t, stats):
+    vals = {x: stats[x][k]["v"] for x in stats}; lo, hi = min(vals.values()), max(vals.values())
+    flip = k in LOWER
+    X = lambda v: 8 + 476 * (((hi - v) if flip else (v - lo)) / ((hi - lo) or 1))
+    rk = stats[t][k]["rank"]; col = GOOD if rk <= 8 else (BAD if rk >= 25 else DARK)
+    if k == "sos": col = DARK
+    dots = "".join(f'<circle cx="{X(v):.1f}" cy="12" r="5" fill="#8B97A3"/>' for x, v in vals.items() if x != t)
+    return (f'<svg width="492" height="24"><line x1="8" x2="484" y1="12" y2="12" stroke="#B9C3CC" stroke-width="2"/>{dots}'
+            f'<circle cx="{X(vals[t]):.1f}" cy="12" r="11" fill="{col}" stroke="{PANEL}" stroke-width="2"/></svg>')
+
+
+def gbg(games):
+    W, H, n = 1000, 250, len(games); bw = W / n; mx = max(0.8, max(abs(g["net"]) for g in games)); mid = 120; sc = 95 / mx
+    svg = f'<svg width="{W}" height="{H}"><line x1="0" x2="{W}" y1="{mid}" y2="{mid}" stroke="{DARK}" stroke-width="1.5"/>'
+    for i, g in enumerate(games):
+        x = i * bw + bw * 0.22; w = bw * 0.56; h = abs(g["net"]) * sc; col = GOOD if g["net"] >= 0 else BAD
+        y = mid - h if g["net"] >= 0 else mid
+        ly = y - 8 if g["net"] >= 0 else y + h + 20
+        svg += (f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{max(h, 1.5):.1f}" fill="{col}"/>'
+                f'<text x="{x + w / 2:.1f}" y="{ly:.1f}" text-anchor="middle" font-size="17" font-weight="700" fill="{col}">{g["net"]:+.2f}</text>'
+                f'<text x="{x + w / 2:.1f}" y="{H - 28}" text-anchor="middle" font-size="19" font-weight="800" fill="{DARK}">{g["opp"]}</text>'
+                f'<text x="{x + w / 2:.1f}" y="{H - 6}" text-anchor="middle" font-size="16" font-weight="700" fill="{GOOD if g["res"] == "W" else BAD}">{g["res"]}</text>')
+    return svg + "</svg>"
+
+
 def card(t, stats, lines, rk, rec):
-    s = stats[t]; C = build.COLORS.get(t, ("#002868",))[0]; name = rec["name"]
+    s = stats[t]; C = build.COLORS.get(t, ("#002868",))[0]; city = rec["name"]; gp = s["gp"]
+    nick = NICK.get(t, "")
+    good = [k for k in ("xgf", "xga", "ppf", "pka", "fin", "gsax") if s[k]["rank"] <= 8]
+    bad = [k for k in ("xgf", "xga", "ppf", "pka", "fin", "gsax") if s[k]["rank"] >= 22]
+    good = sorted(good, key=lambda k: s[k]["rank"])[:2]; bad = sorted(bad, key=lambda k: -s[k]["rank"])[:1]
+    if good and bad: summ = f"{city} is strong at {' and '.join(SUM[k] for k in good)}, but {SUM[bad[0]]} lags."
+    elif good: summ = f"{city} is strong at {' and '.join(SUM[k] for k in good)}, with no glaring weakness."
+    elif bad: summ = f"{city} has no top-eight strength, and {SUM[bad[0]]} lags."
+    else: summ = f"{city} is middle of the pack nearly everywhere."
     rows = ""
-    for k, lab, kind, tip in ROWS:
-        r = s[k]; rank = r["rank"]
-        if k == "sos": rankt = f"{ordn(rank)} toughest"
-        else: rankt = ordn(rank)
-        good = rank <= 10 if k != "sos" else None
-        col = (GOOD if rank <= 10 else BAD if rank >= 23 else INK) if k != "sos" else INK
-        better = (r["l10"] < r["v"]) if k in LOWER else (r["l10"] > r["v"])
-        flat = abs(r["l10"] - r["v"]) < (0.01 if kind == "pct" else 0.03)
-        arrow = "→" if flat else ("▲" if better else "▼"); acol = MUTE if flat else (GOOD if better else BAD)
-        if k == "sos": arrow, acol = "", MUTE
-        rows += (f'<div class="row"><div class="lab">{lab}<div class="tip">{tip}</div></div><div class="val">{fmt(k, r["v"], kind)}</div>'
-                 f'<div class="rk" style="color:{col}">{rankt}</div><div class="l10"><span style="color:{acol}">{arrow}</span> {fmt(k, r["l10"], kind)}'
-                 f'<span class="l10s">last 10</span></div></div>')
-    ln = lines.get(t, {}); g = ln.get("games", 0)
-    ranked = sorted(((k, stats[t][k]["rank"]) for k in ("xgf", "xga", "ppf", "pka", "gsax", "fin")), key=lambda x: x[1])
-    lab = {"xgf": "offense", "xga": "defense", "ppf": "power play", "pka": "penalty kill", "gsax": "goaltending", "fin": "finishing"}
-    best, worst = ranked[0], ranked[-1]
-    css = f"""<style>
-    .hd{{display:flex;align-items:center;gap:20px;margin-top:6px}} .hd .nm{{font-weight:800;font-size:54px;letter-spacing:-.02em;line-height:1}}
-    .hd .div{{margin-left:auto;text-align:right;font-weight:700;font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:{MUTE};line-height:1.6}}
-    .tiles{{display:flex;gap:14px;margin-top:18px}} .tile{{flex:1;border:2px solid {INK};padding:14px 18px}} .tile.c{{background:{C};border-color:{C};color:#fff}}
-    .tile .k{{font-weight:800;font-size:13px;letter-spacing:.14em;text-transform:uppercase;opacity:.85}} .tile .v{{font-weight:800;font-size:46px;line-height:1.1;margin-top:4px}}
-    .tile .s{{font-size:14px;font-weight:600;opacity:.85;margin-top:2px}}
-    .sum{{margin-top:16px;font-size:21px;font-weight:600;line-height:1.35;padding:12px 0;border-top:3px solid {INK};border-bottom:1px solid {RULE}}}
-    h2{{font-weight:800;font-size:17px;letter-spacing:.14em;text-transform:uppercase;margin:22px 0 6px}}
-    .row{{display:flex;align-items:center;padding:9px 0;border-bottom:1px solid {RULE}}} .lab{{flex:1;font-weight:700;font-size:20px}} .tip{{font-size:13px;font-weight:500;color:{MUTE};margin-top:1px}}
-    .val{{width:130px;text-align:right;font-weight:800;font-size:30px}} .rk{{width:190px;text-align:right;font-weight:800;font-size:20px}}
-    .l10{{width:210px;text-align:right;font-weight:700;font-size:20px}} .l10s{{display:block;font-size:12px;font-weight:600;color:{MUTE};letter-spacing:.08em;text-transform:uppercase}}
-    .colh{{display:flex;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:{MUTE};padding-bottom:4px;border-bottom:2px solid {INK}}}
-    .lines{{width:100%;border-collapse:collapse;margin-top:8px}} .lines th{{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:{MUTE};text-align:right;padding:6px 10px;border-bottom:2px solid {INK}}}
-    .lines td{{text-align:right;padding:9px 10px;border-bottom:1px solid {RULE};font-weight:700;font-size:20px}} .lines .who{{text-align:left}} .lines td.who{{font-weight:800}}
-    .lines td.net{{font-weight:800;width:110px}} .mx td.m{{text-align:center;font-size:22px;font-weight:800;line-height:1.2}} .mx td.m span{{font-size:12px;font-weight:600;color:{MUTE}}} .mx th{{text-align:center}} .mx th.who{{text-align:left}} .mx td.none{{color:{MUTE};font-weight:600;font-size:15px}}
+    for gname, items in GROUPS:
+        rows += f'<div class="grp">{gname}</div>'
+        for k, lab in items:
+            r = s[k]; rkk = r["rank"]; col = GOOD if rkk <= 8 else (BAD if rkk >= 25 else DARK)
+            rkt = f"{ordn(rkk)}" if k != "sos" else f"{ordn(rkk)}<span style=\"font-size:15px;font-weight:600\"> hardest</span>"
+            if k == "sos": col = DARK
+            better = (r["l10"] < r["v"]) if k in LOWER else (r["l10"] > r["v"]); flat = abs(r["l10"] - r["v"]) < (0.005 if k == "sos" else 0.03)
+            ar, ac = ("→", SUBT) if flat else (("▲", GOOD) if better else ("▼", BAD))
+            rows += (f'<div class="pr"><div class="pl">{lab}</div><div class="ps">{strip(k, t, stats)}</div><div class="pv">{FMT[k].format(r["v"])}</div>'
+                     f'<div class="pk" style="color:{col}">{rkt}</div><div class="pt"><span style="color:{ac}">{ar}</span> {FMT[k].format(r["l10"])}</div></div>')
+    ln = lines.get(t, {})
+    def unit_rows(us):
+        out = ""
+        for u in us:
+            net = u["xgf60"] - u["xga60"]; nm = " · ".join(x.split(" ", 1)[-1] for x in u["players"])
+            out += (f'<tr><td class="who">{nm}</td><td>{int(u["toi"])}:{int(round(u["toi"] % 1 * 60)):02d}</td><td>{u["xgf60"]:.2f}</td><td>{u["xga60"]:.2f}</td>'
+                    f'<td class="net" style="{tint(net)}">{net:+.2f}</td></tr>')
+        return out
+    lt = (f'<table class="ut"><tr><th class="who">Forward lines</th><th>TOI</th><th>xGF/60</th><th>xGA/60</th><th>Net</th></tr>{unit_rows(ln.get("F", []))}'
+          f'<tr><th class="who">Defense pairs</th><th>TOI</th><th>xGF/60</th><th>xGA/60</th><th>Net</th></tr>{unit_rows(ln.get("D", []))}</table>')
+    mx = ""
+    if ln.get("matrix"):
+        head = "".join(f'<th>{" · ".join(x.split(" ", 1)[-1] for x in u["players"])}</th>' for u in ln["D"])
+        body = ""
+        for fu, row in zip(ln["F"], ln["matrix"]):
+            cells = ""
+            for c in row:
+                if c["net60"] is None: cells += '<td><div class="cell none">-</div></td>'
+                else:
+                    dash = " dash" if c["toi"] < 10 else ""
+                    cells += (f'<td><div class="cell{dash}" style="{tint(c["net60"])}"><span>{int(c["toi"])}:{int(round(c["toi"] % 1 * 60)):02d} TOI</span>'
+                              f'<b>{c["net60"]:+.2f}</b><span>{c["xgf"]:.2f} - {c["xga"]:.2f}</span></div></td>')
+            body += f'<tr><td class="who">{" · ".join(x.split(" ", 1)[-1] for x in fu["players"])}</td>{cells}</tr>'
+        mx = (f'<div class="panel"><div class="ph"><h2>Lines with pairs</h2><div class="pnote">5v5 xG for minus against per 60 · time together</div></div>'
+              f'<table class="mx"><tr><th class="who"></th>{head}</tr>{body}</table>'
+              f'<div class="fine">Cells: time together, net xG per 60, then xG for - against. Dashed = under 10 minutes. Shift data covers {ln.get("games", 0)} of {gp} games: a description, not a player rating.</div></div>')
+    g = s["games"]; d0, d1 = g[0]["date"], g[-1]["date"]
+    fmtd = lambda x: pd.Timestamp(x).strftime("%b %-d")
+    css = f"""<style>{fontface()}
+    *{{margin:0;padding:0;box-sizing:border-box}} body{{background:{BG};font-family:BC,sans-serif;color:{DARK};font-variant-numeric:tabular-nums}}
+    .card{{width:1100px;padding:28px 30px 22px;background:{BG}}}
+    .mast{{display:flex;justify-content:space-between;align-items:flex-end;font-weight:700;font-size:17px;letter-spacing:.12em;text-transform:uppercase;color:{SUBT};padding-bottom:10px;border-bottom:2px solid {DARK};margin-bottom:16px}}
+    .mast b{{color:{DARK};font-weight:800;font-size:24px;letter-spacing:.02em;text-transform:none}}
+    .hd{{display:flex;align-items:center;gap:18px}} .city{{font-weight:700;font-size:22px;letter-spacing:.12em;text-transform:uppercase;color:{SUBT}}}
+    .nick{{font-weight:800;font-size:64px;line-height:.95;text-transform:none}} .conf{{margin-left:auto;text-align:right;font-weight:700;font-size:19px;letter-spacing:.1em;text-transform:uppercase;color:{SUBT};line-height:1.45}}
+    .tiles{{display:flex;gap:14px;margin-top:18px}} .tile{{flex:1;border-radius:10px;padding:16px 10px;text-align:center;color:#fff;background:{DARK}}} .tile.c{{background:{C}}}
+    .tile .k{{font-weight:700;font-size:18px;letter-spacing:.1em;text-transform:uppercase;opacity:.85}} .tile .v{{font-weight:800;font-size:64px;line-height:1.05}} .tile .s{{font-weight:600;font-size:17px;letter-spacing:.08em;text-transform:uppercase;opacity:.8}}
+    .sstrip{{display:flex;margin:16px 0 14px}} .sstrip div{{flex:1;text-align:center;border-right:1px solid #B9C3CC}} .sstrip div:last-child{{border:0}}
+    .sstrip b{{display:block;font-weight:800;font-size:46px;line-height:1.05}} .sstrip span{{font-weight:700;font-size:16px;letter-spacing:.1em;text-transform:uppercase;color:{SUBT}}} .sstrip em{{font-style:normal}}
+    .sum{{background:#C9D5DF;border-radius:8px;padding:12px 18px;font-weight:600;font-size:25px}}
+    .panel{{background:{PANEL};border-radius:12px;padding:16px 18px 14px;margin-top:14px}} .ph{{display:flex;justify-content:space-between;align-items:baseline}}
+    h2{{font-weight:800;font-size:32px;text-transform:uppercase;letter-spacing:.01em}} .pnote{{font-weight:700;font-size:16px;letter-spacing:.08em;text-transform:uppercase;color:{SUBT}}}
+    .grp{{font-weight:700;font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:{SUBT};margin-top:10px;padding-top:6px;border-top:1px solid #C9D2DA}} .grp:first-of-type{{border:0}}
+    .colh{{display:flex;font-weight:700;font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:{SUBT};margin-top:4px}}
+    .pr{{display:flex;align-items:center;height:38px}} .pl{{width:220px;font-weight:600;font-size:25px}} .ps{{width:500px}}
+    .pv{{width:110px;text-align:right;font-weight:600;font-size:24px;color:#3A444D}} .pk{{width:120px;white-space:nowrap;text-align:right;font-weight:800;font-size:27px}} .pt{{width:100px;text-align:right;font-weight:700;font-size:20px;color:#3A444D}}
+    .ut{{width:100%;border-collapse:collapse;margin-top:6px}} .ut th{{font-weight:700;font-size:15px;letter-spacing:.1em;text-transform:uppercase;color:{SUBT};text-align:right;padding:10px 10px 4px}}
+    .ut td{{text-align:right;padding:6px 10px;font-weight:600;font-size:23px;border-bottom:1px solid #D3DAE1}} .ut .who{{text-align:left}} .ut td.who{{font-weight:700}} .ut td.net{{font-weight:800;border-radius:4px}}
+    .mx{{width:100%;border-collapse:separate;border-spacing:8px 8px;margin-top:4px}} .mx th{{font-weight:800;font-size:20px;text-align:center}} .mx td.who{{font-weight:700;font-size:22px;width:270px}}
+    .cell{{border-radius:8px;text-align:center;padding:6px 4px;line-height:1.15}} .cell b{{display:block;font-weight:800;font-size:34px}} .cell span{{display:block;font-weight:600;font-size:15px;color:#3A444D}}
+    .cell.dash{{outline:2px dashed #7B8794;outline-offset:-2px}} .cell.none{{border:1px solid #C9D2DA;color:{SUBT};font-size:24px;padding:22px 0}}
+    .fine{{font-weight:500;font-size:15px;color:{SUBT};margin-top:6px;line-height:1.35}}
+    .foot{{margin-top:14px;padding-top:10px;border-top:1px solid #B9C3CC;font-weight:500;font-size:16px;color:{SUBT};line-height:1.4;display:flex;justify-content:space-between;gap:20px}} .foot b{{color:{DARK}}}
+    svg text{{font-family:BC,sans-serif}}
     </style>"""
-    gp = s["gp"]
-    html = (css +
-        f'<div class="hd">{logo(t)}<div class="nm">{name}</div><div class="div">{"Eastern" if t in EAST else "Western"} Conference<br>{rec["division"]} Division</div></div>'
-        f'<div class="tiles"><div class="tile c"><div class="k">Season record</div><div class="v">{rec["w"]}-{rec["l"]}-{rec["otl"]}</div><div class="s">{gp} games played · {rec["pts"]} points</div></div>'
-        f'<div class="tile"><div class="k">Fine Print power rank</div><div class="v">{ordn(rk[t]) if t in rk else "-"} of 16</div><div class="s">in the East, six inputs, equal weight</div></div>'
-        f'<div class="tile"><div class="k">Goal difference</div><div class="v">{s["gd"]["v"]*gp:+.0f}</div><div class="s">{ordn(s["gd"]["rank"])} in the NHL · last 10 {s["gd"]["l10"]:+.2f} a game</div></div></div>'
-        f'<div class="sum">Highest rank: {lab[best[0]]} ({ordn(best[1])} in the NHL). Lowest rank: {lab[worst[0]]} ({ordn(worst[1])}).</div>'
-        f'<h2>Team performance</h2><div class="colh"><div style="flex:1">Season to date</div><div style="width:130px;text-align:right">Number</div><div style="width:190px;text-align:right">League rank</div><div style="width:210px;text-align:right">Trend</div></div>{rows}'
-        f'<h2>Lines and pairs, 5 on 5</h2>'
-        + units(ln.get("F", []), "Forward lines", g, gp) + units(ln.get("D", []), "Defense pairs", g, gp) + matrix(ln) +
-        f'<div style="font-size:13px;color:{MUTE};margin-top:8px;line-height:1.5">Time together counts only 5v5 shifts of the same three forwards (or two defensemen). Net is xG for minus xG against per 60 minutes. '
-        f'Shift data covers {g} of {gp} games, so small samples describe what happened and do not rate the players.</div>')
-    note = "Rank is among all 32 teams (1st is best; schedule strength 1st is toughest). Trend arrow compares the last 10 games with the season. xG: house model."
-    return (CSS_BASE + brand.masthead_html("hockey") + html + f'<div class="foot"><div>{note}</div><div style="text-align:right;white-space:nowrap"><b>The Fine Print</b><br>Data: NHL. xG: house model</div></div></div></body></html>')
+    pace = round(s["ptsp"]["v"] * 164)
+    html = (f'<!doctype html><html><head><meta charset="utf-8">{css}</head><body><div class="card">'
+        f'<div class="mast"><b>The Fine Print</b><span>Team recap · season to date · through {fmtd(d1)}</span></div>'
+        f'<div class="hd">{logo(t, 96)}<div><div class="city">{city}</div><div class="nick">{nick}</div></div><div class="conf">{"Eastern" if t in EAST else "Western"} Conference<br>{rec["division"]} Division</div></div>'
+        f'<div class="tiles"><div class="tile c"><div class="k">Season record</div><div class="v">{rec["w"]}-{rec["l"]}-{rec["otl"]}</div><div class="s">{gp} games played</div></div>'
+        f'<div class="tile"><div class="k">Fine Print power rank</div><div class="v">{ordn(rk[t]) if t in rk else "-"}</div><div class="s">of 16 in the East</div></div>'
+        f'<div class="tile"><div class="k">Points pace</div><div class="v">{pace}</div><div class="s">over 82 games at this rate</div></div></div>'
+        f'<div class="sstrip"><div><b>{rec["pts"]}</b><span>Points</span></div>'
+        f'<div><b>{fmt("ptsp", s["ptsp"]["v"], "pct")}</b><span>Points % · <em style="color:{GOOD if s["ptsp"]["rank"] <= 8 else (BAD if s["ptsp"]["rank"] >= 25 else DARK)}">{ordn(s["ptsp"]["rank"])}</em></span></div>'
+        f'<div><b>{s["gd"]["v"] * gp:+.0f}</b><span>Goal difference · <em style="color:{GOOD if s["gd"]["rank"] <= 8 else (BAD if s["gd"]["rank"] >= 25 else DARK)}">{ordn(s["gd"]["rank"])}</em></span></div>'
+        f'<div><b>{s["xgshare"]["v"]:.1%}</b><span>5v5 xG share · <em style="color:{GOOD if s["xgshare"]["rank"] <= 8 else (BAD if s["xgshare"]["rank"] >= 25 else DARK)}">{ordn(s["xgshare"]["rank"])}</em></span></div></div>'
+        f'<div class="sum">{summ}</div>'
+        f'<div class="panel"><div class="ph"><h2>Team performance</h2><div class="colh" style="margin:0"><div style="width:110px;text-align:right">Value</div><div style="width:120px;text-align:right">Rank</div><div style="width:100px;text-align:right">Last 10</div></div></div>'
+        f'<div class="colh"><div style="width:220px"></div><div style="width:500px;display:flex;justify-content:space-between;padding:0 8px"><span>◀ Worse</span><span style="text-transform:none;letter-spacing:.02em">Each dot is a team · each row on its own scale</span><span>Better ▶</span></div></div>{rows}</div>'
+        f'<div class="panel"><div class="ph"><h2>Game by game</h2><div class="pnote">5v5 xGF - xGA per game · last {len(g)} · {fmtd(d0)} to {fmtd(d1)}</div></div>{gbg(g)}</div>'
+        f'<div class="panel"><div class="ph"><h2>Lines and pairs</h2><div class="pnote">5v5 · per 60 minutes together</div></div>{lt}</div>'
+        + mx +
+        f'<div class="foot"><div>Offense xGF per game · Defense xGA per game · Power play xGF, penalty kill xGA per game · Finishing = goals minus xG · Goaltending = xGA minus GA (saved above expected) · '
+        f'Schedule = opponents\' points %. Ranks among 32 teams. Last 10 = the same stat over the last 10 games.</div><div style="text-align:right;white-space:nowrap"><b>The Fine Print</b><br>Data: NHL · xG: house model</div></div>'
+        f'</div></body></html>')
+    return html
+
+
+NICK = {"ANA": "Ducks", "BOS": "Bruins", "BUF": "Sabres", "CAR": "Hurricanes", "CBJ": "Blue Jackets", "CGY": "Flames", "CHI": "Blackhawks", "COL": "Avalanche",
+        "DAL": "Stars", "DET": "Red Wings", "EDM": "Oilers", "FLA": "Panthers", "LAK": "Kings", "MIN": "Wild", "MTL": "Canadiens", "NJD": "Devils", "NSH": "Predators",
+        "NYI": "Islanders", "NYR": "Rangers", "OTT": "Senators", "PHI": "Flyers", "PIT": "Penguins", "SEA": "Kraken", "SJS": "Sharks", "STL": "Blues", "TBL": "Lightning",
+        "TOR": "Maple Leafs", "UTA": "Mammoth", "VAN": "Canucks", "VGK": "Golden Knights", "WPG": "Jets", "WSH": "Capitals"}
 
 
 CSS_BASE = f"""<!doctype html><html><head><meta charset="utf-8"><style>*{{margin:0;padding:0;box-sizing:border-box}}

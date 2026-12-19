@@ -1,0 +1,31 @@
+{
+  "x": [],
+  "bluesky": [
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4ztteba5r2c"
+  ],
+  "bsky_refs": [
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4ztteba5r2c",
+      "cid": "bafyreide34b3m6otsqel63vc7fczculcjgj3lmhlsvg4gycu37d677weou"
+    }
+  ],
+  "bluesky_done": true,
+  "updated_at": "2026-12-19T15:40:45.201481+00:00",
+  "copy_editor": [
+    {
+      "verdict": "FIX",
+      "problems": [
+        "The story lists four games, but this graphic shows only Calgary at Florida (1 of 4). The other three matchups (St. Louis at Washington, Los Angeles at Columbus, San Jose at Vancouver) are not in the facts, alt text or graphic, so they can't be checked.",
+        "The graphic is a Saturday, Dec 19 preview, but the story says nothing that tells a fan why to open it, and it reads as a list rather than a hook.",
+        "rewrite rejected: number 11 not in the caption, facts or alt text",
+        "rewrite rejected: number 31 not in the caption, facts or alt text",
+        "The earlier rewrite used 11th and 31st. Those ranks are in the graphic but not in the caption, facts or alt text, so the code check rejected them.",
+        "The original story lists four games but the card shows only Calgary at Florida. It also doesn't say what the thread is or what's coming, so a fan gets little from it.",
+        "The facts say a thread caption must not name a pick, favorite, odds, win chance, projected score or the model, so the story can't mention Florida 59% or the 3-2 projection."
+      ],
+      "before": "The rest of tonight's NHL games: Calgary at Florida, St. Louis at Washington, Los Angeles at Columbus, San Jose at Vancouver.\n#NHL",
+      "after": "Four more NHL games tonight without their own preview. First up is Calgary at Florida, at 1:00 PM ET.\n\n#NHL",
+      "model": "claude-sonnet-5-5"
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+ "text": "Wizards 108, Knicks 105\n\nJalen Brunson scored 28 points for New York. Trae Young had 10 assists and 3 turnovers for Washington.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #ForTheDistrict #NewYorkForever",
+ "alt": "The Fine Print NBA recap: Wizards 108, Knicks 105. Win-chance chart with the biggest swings, how rare the game was this season, every shot in order by quarter, deserved-to-win from shot quality, and each team's rotation. Washington led 104-101 with 1:01 left. Mikal Bridges stepped out of bounds with 31.6 seconds left, and Kyshawn George blocked Jalen Brunson's three with 0.4 seconds to play.",
+ "gotn": false,
+ "facts": {
+  "game": "401910135",
+  "date": "2026-12-18",
+  "score": {
+   "WSH": 108,
+   "NY": 105
+  },
+  "pregame_home": 0.35,
+  "pregame_margin_home": -4,
+  "pregame_injuries": {
+   "WSH": [],
+   "NY": []
+  },
+  "low": [
+   0.35273112226943315,
+   "Q1 12:00",
+   0
+  ],
+  "four_factors": {
+   "efg": -3.462136098685809,
+   "tovr": 5.9006095257750175,
+   "orbr": -2.295403950288244,
+   "ftr": 2.6058796136475113
+  },
+  "fine_print_margin": {
+   "team": "WSH",
+   "points": 7.4
+  },
+  "luck3": {
+   "WSH": 5.406826599045743,
+   "NY": 5.601314604117315
+  },
+  "luckft": {
+   "WSH": 2.6029857763177624,
+   "NY": -0.9251242273312634
+  },
+  "win": "WSH",
+  "lose": "NY",
+  "nick": {
+   "WSH": "Wizards",
+   "NY": "Knicks"
+  },
+  "gotn": false,
+  "records": {
+   "WSH": "10-18",
+   "NY": "15-13"
+  },
+  "line_scores": {
+   "WSH": "35|21|29|23",
+   "NY": "26|26|23|30"
+  },
+  "biggest_runs": [
+   "10-0 WSH Q1 0:44 to Q2 11:23",
+   "9-0 WSH Q3 2:14 to Q4 11:19",
+   "8-0 NY Q1 7:54 to Q1 6:23"
+  ],
+  "cold_spells": {
+   "WSH": [
+    6,
+    "Q2 2:15",
+    "Q2 0:01"
+   ],
+   "NY": [
+    6,
+    "Q3 1:53",
+    "Q4 11:32"
+   ]
+  },
+  "expected_points": {
+   "WSH": 111.1,
+   "NY": 103.6
+  },
+  "rarity_top_pct": {
+   "p_low": 52.9,
+   "p_late": 26.8,
+   "p_big": 33.6,
+   "p_swing": 13.8
+  },
+  "deck": "Washington led 104-101 with 1:01 left. Mikal Bridges stepped out of bounds with 31.6 seconds left, and Kyshawn George blocked Jalen Brunson's three with 0.4 seconds to play.",
+  "kicker": "Kyshawn George's block at 0.4 kept the lead"
+ },
+ "headline": "Wizards 108, Knicks 105",
+ "png": "NBA Recap NY at WSH.png",
+ "status": "auto"
+}

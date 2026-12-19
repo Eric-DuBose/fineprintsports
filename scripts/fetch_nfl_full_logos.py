@@ -4,8 +4,8 @@ The nflverse squared logos in assets/logos/nfl/ are zoomed crops, so the artwork
 Run from GitHub Actions (the sandbox cannot reach this host). Nothing reads nfl_full/ until a graphic opts in."""
 import pathlib, sys, urllib.request
 ROOT = pathlib.Path(__file__).resolve().parent.parent / "assets/logos/nfl_full"
-TEAMS = "ARI ATL BAL BUF CAR CHI CIN CLE DAL DEN DET GB HOU IND JAX KC LA LAC LV MIA MIN NE NO NYG NYJ PHI PIT SEA SF TB TEN WAS".split()
-ESPN = {"LA": "lar", "WAS": "wsh"}   # ESPN's abbreviations where they differ from nflverse
+TEAMS = "ARI ATL BAL BUF CAR CHI CIN CLE DAL DEN DET GB HOU IND JAX KC LA LAR LAC LV MIA MIN NE NO NYG NYJ PHI PIT SEA SF TB TEN WAS".split()
+ESPN = {"LA": "lar", "LAR": "lar", "WAS": "wsh"}   # ESPN's abbreviations where they differ from nflverse
 ROOT.mkdir(parents=True, exist_ok=True)
 bad = []
 for t in TEAMS:
@@ -17,5 +17,5 @@ for t in TEAMS:
         (ROOT / f"{t}.png").write_bytes(data)
     except Exception as e:
         bad.append(f"{t}: {e}")
-print("\n".join(bad) or "all 32 downloaded")
+print("\n".join(bad) or "all downloaded")
 sys.exit(1 if bad else 0)

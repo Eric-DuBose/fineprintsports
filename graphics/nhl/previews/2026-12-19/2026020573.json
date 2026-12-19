@@ -1,0 +1,122 @@
+{
+ "game_id": 2026020573,
+ "date": "2026-12-19",
+ "game": "MTL@MIN",
+ "start_utc": "2026-12-20 00:00:00+00:00",
+ "posts": [
+  {
+   "png": "out/preview/2026-12-19_MTL_at_MIN/inventory/01_pick.png",
+   "text": "🧵 1/4\nMontreal at Minnesota, 7:00 PM ET at Grand Casino Arena. Minnesota is 19-0-6 when it scores first and has done it in 25 of 37 games. Montreal has scored first in 14 of 35.\n#GoHabsGo #MNWild #NHL",
+   "text_bsky": "🧵 1/4\nMontreal at Minnesota, 7:00 PM ET at Grand Casino Arena. Minnesota is 19-0-6 when it scores first and has done it in 25 of 37 games. Montreal has scored first in 14 of 35.\n#GoHabsGo #MNWild #NHL",
+   "alt": "Grid of the most likely final scores for Montreal at Minnesota. Our pick is Minnesota, with a 59% chance, and the most likely final is Minnesota 3, Montreal 2."
+  },
+  {
+   "png": "out/preview/2026-12-19_MTL_at_MIN/inventory/08_little.png",
+   "text": "🧵 2/4\nMontreal has been outscored by 17 in third periods, 31st in the NHL. Minnesota is +11, 5th. Montreal has also been given 19 more power plays against than it has drawn, 29th.\n#GoHabsGo #MNWild #NHL",
+   "text_bsky": "🧵 2/4\nMontreal has been outscored by 17 in third periods, 31st in the NHL. Minnesota is +11, 5th. Montreal has also been given 19 more power plays against than it has drawn, 29th.\n#GoHabsGo #MNWild #NHL",
+   "alt": "Eight season stats with league ranks for both teams. Minnesota has scored first in 25 of 37 games, 1st, and Montreal in 14 of 35, 28th. Third-period goal difference: Minnesota +11, 5th; Montreal -17, 31st."
+  },
+  {
+   "png": "out/preview/2026-12-19_MTL_at_MIN/inventory/05_ladder.png",
+   "text": "🧵 3/4\nMinnesota is 2nd in 5-on-5 goal share and Montreal 10th. Shot share is closer, Minnesota 6th and Montreal 9th. The goalies are close too: Minnesota 9th in saves above average, Montreal 10th.\n#GoHabsGo #MNWild #NHL",
+   "text_bsky": "🧵 3/4\nMinnesota is 2nd in 5-on-5 goal share and Montreal 10th. Shot share is closer, Minnesota 6th and Montreal 9th. The goalies are close too: Minnesota 9th in saves above average, Montreal 10th.\n#GoHabsGo #MNWild #NHL",
+   "alt": "League ranks out of 32 for both teams. Goal share at 5-on-5: Minnesota 2nd, Montreal 10th. Shot share: Minnesota 6th, Montreal 9th. Goals saved above expected: Minnesota 9th, Montreal 10th."
+  },
+  {
+   "png": "out/preview/2026-12-19_MTL_at_MIN/inventory/06_special.png",
+   "text": "🧵 4/4\nMontreal's power play is 29th this season but has scored on 27.6% over the last 10. Minnesota's kill is 23rd and at 63.2% in that stretch. Minnesota's power play is 10th, Montreal's kill 15th.\n#GoHabsGo #MNWild #NHL",
+   "text_bsky": "🧵 4/4\nMontreal's power play is 29th this season but has scored on 27.6% over the last 10. Minnesota's kill is 23rd and at 63.2% in that stretch. Minnesota's power play is 10th, Montreal's kill 15th.\n#GoHabsGo #MNWild #NHL",
+   "alt": "Each power play against the penalty kill it meets. Montreal's power play ranks 29th and scored on 27.6% over the last 10. Minnesota's kill ranks 23rd and is at 63.2% over the last 10. Minnesota's power play ranks 10th, Montreal's kill 15th."
+  }
+ ],
+ "built_utc": "2026-12-19T21:14:02.608558+00:00",
+ "status": "auto",
+ "needs_review": [],
+ "facts": {
+  "pick": "MIN 59%",
+  "final": "3-2",
+  "model": "v3"
+ },
+ "copy": {
+  "day": "Sat Dec 19",
+  "through_day": 18,
+  "when": "Tonight · 7:00 PM ET · Minnesota · ESPN+",
+  "headline": "Minnesota is 19-0-6 when it scores first",
+  "storyline": "Minnesota has scored first in 25 of 37 games, the best rate in the NHL. Montreal has been outscored by 17 in third periods, 31st.",
+  "stakes": "A Montreal win moves the Canadiens into 3rd in the Atlantic if Tampa Bay loses in regulation. Minnesota stays 1st in the Central either way.",
+  "context": "<p>Minnesota has won 3 in a row and is 6-3-1 over its last 10.</p><p>Montreal lost 4-3 in overtime in Buffalo last night after beating Edmonton 4-1 and Columbus 5-2.</p><p>A Montreal win moves the Canadiens into 3rd in the Atlantic if Tampa Bay loses in regulation.</p>",
+  "headline_card": "Minnesota has scored first in 25 of 37 games",
+  "v2_pick_line": "Montreal has scored first in 14 of 35 games, 28th. Minnesota is 19-0-6 when it does it, and won 2-1 in overtime in Montreal on Nov 10.",
+  "storyline_card": "Montreal has scored first in 14 of 35 games, 28th. Minnesota is 19-0-6 when it does it, and won 2-1 in overtime in Montreal on Nov 10.",
+  "xg_title": "Montreal is 14 goals short of its chances",
+  "xg_line": "Montreal has scored 14.2 fewer goals than its chances usually produce. Minnesota is 0.3 short, so it finishes about as expected.",
+  "little_keys": [
+   "first_goal_pct",
+   "win_scoring_first",
+   "first5_diff",
+   "p3_diff",
+   "pen_diff",
+   "led_after_2",
+   "home",
+   "road"
+  ],
+  "x_thread": [
+   [
+    "pick"
+   ],
+   [
+    "little"
+   ],
+   [
+    "ladder"
+   ],
+   [
+    "special"
+   ]
+  ],
+  "posts": [
+   {
+    "text": "Montreal at Minnesota, 7:00 PM ET at Grand Casino Arena. Minnesota is 19-0-6 when it scores first and has done it in 25 of 37 games. Montreal has scored first in 14 of 35.",
+    "text_bsky": "Montreal at Minnesota, 7:00 PM ET at Grand Casino Arena. Minnesota is 19-0-6 when it scores first and has done it in 25 of 37 games. Montreal has scored first in 14 of 35.",
+    "alt": "Grid of the most likely final scores for Montreal at Minnesota. Our pick is Minnesota, with a 59% chance, and the most likely final is Minnesota 3, Montreal 2."
+   },
+   {
+    "text": "Montreal has been outscored by 17 in third periods, 31st in the NHL. Minnesota is +11, 5th. Montreal has also been given 19 more power plays against than it has drawn, 29th.",
+    "text_bsky": "Montreal has been outscored by 17 in third periods, 31st in the NHL. Minnesota is +11, 5th. Montreal has also been given 19 more power plays against than it has drawn, 29th.",
+    "alt": "Eight season stats with league ranks for both teams. Minnesota has scored first in 25 of 37 games, 1st, and Montreal in 14 of 35, 28th. Third-period goal difference: Minnesota +11, 5th; Montreal -17, 31st."
+   },
+   {
+    "text": "Minnesota is 2nd in 5-on-5 goal share and Montreal 10th. Shot share is closer, Minnesota 6th and Montreal 9th. The goalies are close too: Minnesota 9th in saves above average, Montreal 10th.",
+    "text_bsky": "Minnesota is 2nd in 5-on-5 goal share and Montreal 10th. Shot share is closer, Minnesota 6th and Montreal 9th. The goalies are close too: Minnesota 9th in saves above average, Montreal 10th.",
+    "alt": "League ranks out of 32 for both teams. Goal share at 5-on-5: Minnesota 2nd, Montreal 10th. Shot share: Minnesota 6th, Montreal 9th. Goals saved above expected: Minnesota 9th, Montreal 10th."
+   },
+   {
+    "text": "Montreal's power play is 29th this season but has scored on 27.6% over the last 10. Minnesota's kill is 23rd and at 63.2% in that stretch. Minnesota's power play is 10th, Montreal's kill 15th.",
+    "text_bsky": "Montreal's power play is 29th this season but has scored on 27.6% over the last 10. Minnesota's kill is 23rd and at 63.2% in that stretch. Minnesota's power play is 10th, Montreal's kill 15th.",
+    "alt": "Each power play against the penalty kill it meets. Montreal's power play ranks 29th and scored on 27.6% over the last 10. Minnesota's kill ranks 23rd and is at 63.2% over the last 10. Minnesota's power play ranks 10th, Montreal's kill 15th."
+   }
+  ],
+  "hashtags": "#GoHabsGo #MNWild",
+  "written_by": "claude-sonnet-5-5",
+  "v2_ladder_title": "Minnesota is 2nd in 5-on-5 goal share",
+  "v2_ladder_line": "Minnesota is 2nd in 5-on-5 goal share, Montreal 10th. Shot share is closer, 6th and 9th. Goalies are close too, 9th and 10th.",
+  "v2_little_title": "Montreal is outscored by 17 in third periods",
+  "v2_little_line": "Minnesota is +11 in third periods, 5th. Montreal is 10-4-3 on the road, 5th best, and Minnesota is 10-2-3 at home, 3rd.",
+  "v2_finish_title": "Minnesota swung from 11 short to 11 over",
+  "v2_finish_line": "Goals scored minus what their chances usually produce. Montreal: -0.6 in October, -10.1 in November, -3.5 in December. Minnesota: -10.8, +11.4, -0.9.",
+  "v2_funnel_title": "Minnesota scores 2.3 a game, Montreal 1.9",
+  "v2_funnel_line": "At 5-on-5 Minnesota takes 34 shot attempts a game to Montreal's 33. Montreal turns 11.1% into high-quality shots and Minnesota 9.7%, but Minnesota scores more.",
+  "v2_special_title": "Minnesota's penalty kill has slipped to 63%",
+  "v2_special_line": "Montreal's power play is 29th this season but 27.6% over the last 10. Minnesota's kill is 23rd and at 63.2% over the last 10.",
+  "v2_goalies_title": "Wallstedt has saved 11.4 more than average",
+  "v2_goalies_line": "Wallstedt has saved 11.4 more goals than an average goalie would on the same shots, but is at -4.6 over his last 10. Dobes is +2.1. Both starts are unconfirmed.",
+  "card2_title": "",
+  "card2_line": "",
+  "card3_title": "",
+  "card3_line": "",
+  "card4_title": "",
+  "card4_line": "",
+  "card5_title": "",
+  "card5_line": ""
+ }
+}

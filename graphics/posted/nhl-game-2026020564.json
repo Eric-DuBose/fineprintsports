@@ -1,20 +1,17 @@
 {
   "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4ymmumacm2c",
-  "updated_at": "2026-12-19T03:59:11.551195+00:00",
+  "updated_at": "2026-12-19T04:16:02.978807+00:00",
   "copy_editor": {
     "verdict": "FIX",
     "problems": [
-      "Second sentence is wrong. Anaheim's two goals were Carlsson on the power play and Myatovic at even strength, so \"lone even-strength goal\" is technically true but adds nothing and is a filler fact that does not help the hook.",
-      "\"Open the graphic for the faceoff count\" is a staged closer and a generic call to action, not a hook. The faceoff count is a real, checkable detail (42-20 Minnesota), so state it instead.",
-      "The lead (all three Minnesota goals on the power play) is true and checkable and should be kept.",
-      "rewrite rejected: number 62 not in the caption, facts or alt text",
-      "Rejected rewrite used 62, which is not in the facts, and 'Anaheim led for stretches of the second period' is unsupported: Anaheim's 58% peak was a win chance, not a lead, and the score was tied 1-1 at the second-period start and 2-2 after Boldy's goal.",
-      "Original story's second sentence is filler. Anaheim's goal in the first period is not the hook.",
-      "'Open the graphic for the faceoff count' is a staged teaser. Faceoffs are 42-20 in the facts and alt text, so the count can just be stated.",
-      "Graphic headline says 'Faceoffs helped Ducks, who still lost', which is a confusing graphic note, so keep the story to checkable plain facts."
+      "Anaheim's one even-strength goal is wrong as written: Myatovic's goal at 1st 19:22 was Anaheim's only even-strength goal, which is true, but the sentence adds nothing a fan can use and repeats the same point in a weaker form.",
+      "Calling it Anaheim's 'lone even-strength goal' reads as filler next to the stronger hook (all 3 Minnesota goals on the power play).",
+      "The closer 'Open the graphic for the faceoff count' is a generic call to action and does not give the surprising thing: Minnesota won 42 of 62 faceoffs, yet the graphic says the draws did not decide a game Anaheim led at one point.",
+      "Better hook available and checkable: Anaheim led the win chance at 58% in the second, and Minnesota's power play scored every goal."
     ],
     "before": "Wild 3, Ducks 2\n\nEvery Minnesota goal came on the power play. Anaheim's lone even-strength goal came in the first period. Open the graphic for the faceoff count.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #FlyTogether #MNWild",
-    "after": "Wild 3, Ducks 2\n\nAll three Minnesota goals came on the power play. The Wild also won 42 of the faceoffs to Anaheim's 20 and outshot the Ducks 25-22.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #FlyTogether #MNWild",
+    "after": "Wild 3, Ducks 2\n\nAll three Minnesota goals came on the power play. Anaheim's win chance peaked at 58% in the second period before Boldy tied it and Eriksson Ek won it.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #FlyTogether #MNWild",
     "model": "claude-sonnet-5-5"
-  }
+  },
+  "x": "https://x.com/i/status/2134140676958781653"
 }

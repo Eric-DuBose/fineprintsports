@@ -1,0 +1,144 @@
+{
+ "text": "Wild 3, Ducks 2\n\nEvery Minnesota goal came on the power play. Anaheim's lone even-strength goal came in the first period. Open the graphic for the faceoff count.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #FlyTogether #MNWild",
+ "text_bsky": "Wild 3, Ducks 2\n\nEvery Minnesota goal came on the power play. Anaheim's lone even-strength goal came in the first period. Open the graphic for the faceoff count.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #FlyTogether #MNWild",
+ "alt": "Stats graphic for Minnesota 3, Anaheim 2. Deserve to Win model: Minnesota 58.8%, Anaheim 41.2%. Shots on goal 25-22 Minnesota. Expected goals 2.42 to 2.00 overall and 2.11 to 1.30 at 5-on-5. Faceoffs 42-20 Minnesota. All three Minnesota goals came on the power play. Anaheim scored 2, one on the power play. Husso saved 22 of 25 shots for Anaheim. Anaheim's win chance peaked at 58% with 9:48 left in the second.",
+ "game_id": "2026020564",
+ "png": "2026020564.png",
+ "facts": {
+  "game_id": 2026020564,
+  "final": "Ducks 2, Wild 3",
+  "winner": "Minnesota",
+  "loser": "Anaheim",
+  "home": "Minnesota",
+  "away": "Anaheim",
+  "game_of_the_night": false,
+  "records_after": {
+   "Anaheim": "17-17-3, 37 pts",
+   "Minnesota": "24-7-6, 54 pts"
+  },
+  "goals": [
+   {
+    "time": "1st 9:16",
+    "team": "ANA",
+    "scorer": "Leo Carlsson",
+    "tag": "(PP)"
+   },
+   {
+    "time": "1st 16:36",
+    "team": "MIN",
+    "scorer": "Ryan Hartman",
+    "tag": "(PP)"
+   },
+   {
+    "time": "1st 19:22",
+    "team": "ANA",
+    "scorer": "Nico Myatovic",
+    "tag": ""
+   },
+   {
+    "time": "2nd 10:32",
+    "team": "MIN",
+    "scorer": "Matt Boldy",
+    "tag": "(PP)"
+   },
+   {
+    "time": "3rd 2:55",
+    "team": "MIN",
+    "scorer": "Joel Eriksson Ek",
+    "tag": "(PP)"
+   }
+  ],
+  "shots_on_goal": {
+   "Anaheim": 22,
+   "Minnesota": 25
+  },
+  "unblocked_shots": {
+   "Anaheim": 34,
+   "Minnesota": 37
+  },
+  "xg_all": {
+   "Anaheim": 2.0,
+   "Minnesota": 2.42
+  },
+  "xg_5v5": {
+   "Anaheim": 1.3,
+   "Minnesota": 2.11
+  },
+  "deserve_to_win_pct": {
+   "Anaheim": 41.2,
+   "Minnesota": 58.8
+  },
+  "pregame_win_chance_pct": {
+   "Anaheim": 33,
+   "Minnesota": 67
+  },
+  "loser_peak_win_chance": {
+   "pct": 58,
+   "when": "9:48 left in the second"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   50,
+   65,
+   46,
+   63,
+   83
+  ],
+  "offensive_zone_time_pct": {
+   "Anaheim": 51,
+   "Minnesota": 49
+  },
+  "faceoffs_won": {
+   "Anaheim": 20,
+   "Minnesota": 42
+  },
+  "faceoff_impact_win_chance_points_to_away": 2.5,
+  "power_plays_goals": {
+   "Anaheim": "2 (1)",
+   "Minnesota": "3 (3)"
+  },
+  "goalies": {
+   "MIN": [
+    {
+     "name": "F. Gustavsson",
+     "saves": 20,
+     "shots": 22,
+     "gsax": -0.0,
+     "pctile_vs_nhl_starts": 48
+    }
+   ],
+   "ANA": [
+    {
+     "name": "V. Husso",
+     "saves": 22,
+     "shots": 25,
+     "gsax": -0.58,
+     "pctile_vs_nhl_starts": 31
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Ryan Hartman",
+    "team": "MIN",
+    "game_score": 2.32,
+    "line": "1 goal, 1 assist, 1.04 individual xG, 7 shots"
+   },
+   {
+    "name": "Maxim Shabanov",
+    "team": "MIN",
+    "game_score": 1.95,
+    "line": "3 assists, 0.32 individual xG, 2 shots"
+   },
+   {
+    "name": "Matt Boldy",
+    "team": "MIN",
+    "game_score": 1.4,
+    "line": "1 goal, 1 assist, 0.15 individual xG, 2 shots"
+   }
+  ]
+ },
+ "headline": "Wild 3, Ducks 2",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude"
+}

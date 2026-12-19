@@ -1,0 +1,89 @@
+{
+ "text": "Heat 117, Clippers 106\n\nMiami's win chance bottomed out at 43% in the first quarter, when it trailed by 10. Giannis Antetokounmpo finished with 30 points and 14 rebounds.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #HeatNation #ClipperNation",
+ "alt": "The Fine Print NBA recap: Heat 117, Clippers 106. Win-chance chart with the biggest swings, how rare the game was this season, every shot in order by quarter, deserved-to-win from shot quality, and each team's rotation. Miami led 117-98 with 1:24 left, and the Clippers scored the last 8 points to make it 117-106. Giannis Antetokounmpo had 30 points and 14 rebounds for Miami.",
+ "gotn": false,
+ "facts": {
+  "game": "401910134",
+  "date": "2026-12-18",
+  "score": {
+   "MIA": 117,
+   "LAC": 106
+  },
+  "pregame_home": 0.74,
+  "pregame_margin_home": 7,
+  "pregame_injuries": {
+   "MIA": [],
+   "LAC": []
+  },
+  "low": [
+   0.42798528846180495,
+   "Q1 1:23",
+   -10
+  ],
+  "four_factors": {
+   "efg": 2.5614514847253513,
+   "tovr": 2.6482163492202937,
+   "orbr": 8.177168639406904,
+   "ftr": 1.8583119621345
+  },
+  "fine_print_margin": {
+   "team": "MIA",
+   "points": 12.7
+  },
+  "luck3": {
+   "MIA": -3.775020705648501,
+   "LAC": 2.4185853900944174
+  },
+  "luckft": {
+   "MIA": -1.7444583574789405,
+   "LAC": -0.4829853647523592
+  },
+  "win": "MIA",
+  "lose": "LAC",
+  "nick": {
+   "MIA": "Heat",
+   "LAC": "Clippers"
+  },
+  "gotn": false,
+  "records": {
+   "MIA": "18-9",
+   "LAC": "5-21"
+  },
+  "line_scores": {
+   "MIA": "30|28|36|23",
+   "LAC": "33|20|23|30"
+  },
+  "biggest_runs": [
+   "11-0 MIA Q3 11:30 to Q3 9:28",
+   "10-0 LAC Q4 1:24 to Q4 0:00",
+   "9-0 MIA Q4 4:54 to Q4 1:54"
+  ],
+  "cold_spells": {
+   "MIA": [
+    6,
+    "Q3 0:04",
+    "Q4 10:12"
+   ],
+   "LAC": [
+    6,
+    "Q2 10:37",
+    "Q2 7:02"
+   ]
+  },
+  "expected_points": {
+   "MIA": 119.5,
+   "LAC": 106.8
+  },
+  "rarity_top_pct": {
+   "p_low": 64.9,
+   "p_late": 69.4,
+   "p_big": 49.8,
+   "p_swing": 68.2
+  },
+  "deck": "Miami led 117-98 with 1:24 left, and the Clippers scored the last 8 points to make it 117-106. Giannis Antetokounmpo had 30 points and 14 rebounds for Miami.",
+  "kicker": "Miami made 8 free throws in the final stretch"
+ },
+ "headline": "Heat 117, Clippers 106",
+ "png": "NBA Recap LAC at MIA.png",
+ "status": "auto"
+}

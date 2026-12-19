@@ -1,0 +1,144 @@
+{
+ "text": "Oilers 3, Mammoth 2 (OT)\n\nJohn Marino scored both of Utah's goals and still lost. Open the graphic to see which team had the better chances.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #TusksUp #LetsGoOilers",
+ "text_bsky": "Oilers 3, Mammoth 2 (OT)\n\nJohn Marino scored both of Utah's goals and still lost. Open the graphic to see which team had the better chances.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #TusksUp #LetsGoOilers",
+ "alt": "Recap graphic for Utah at Edmonton, decided 3-2 in overtime. Shows the Deserve to Win meter at 51.1% for Utah and 48.9% for Edmonton. Shots on goal were 20 for Utah and 27 for Edmonton. Expected goals were 2.74 for Utah and 2.66 for Edmonton. Unblocked shot attempts were even at 38 each. Edmonton goalie Jarry saved 0.74 more goals than expected, and Utah goalie Vejmelka allowed 0.34 more than expected.",
+ "game_id": "2026020569",
+ "png": "2026020569.png",
+ "facts": {
+  "game_id": 2026020569,
+  "final": "Mammoth 2, Oilers 3 (OT)",
+  "winner": "Edmonton",
+  "loser": "Utah",
+  "home": "Edmonton",
+  "away": "Utah",
+  "game_of_the_night": false,
+  "records_after": {
+   "Utah": "20-13-5, 45 pts",
+   "Edmonton": "26-8-4, 56 pts"
+  },
+  "goals": [
+   {
+    "time": "1st 8:24",
+    "team": "EDM",
+    "scorer": "Mathieu Joseph",
+    "tag": ""
+   },
+   {
+    "time": "2nd 17:15",
+    "team": "EDM",
+    "scorer": "Evan Bouchard",
+    "tag": "(PP)"
+   },
+   {
+    "time": "3rd 4:20",
+    "team": "UTA",
+    "scorer": "John Marino",
+    "tag": ""
+   },
+   {
+    "time": "3rd 12:36",
+    "team": "UTA",
+    "scorer": "John Marino",
+    "tag": ""
+   },
+   {
+    "time": "OT 0:46",
+    "team": "EDM",
+    "scorer": "Connor McDavid",
+    "tag": ""
+   }
+  ],
+  "shots_on_goal": {
+   "Utah": 20,
+   "Edmonton": 27
+  },
+  "unblocked_shots": {
+   "Utah": 38,
+   "Edmonton": 38
+  },
+  "xg_all": {
+   "Utah": 2.74,
+   "Edmonton": 2.66
+  },
+  "xg_5v5": {
+   "Utah": 2.16,
+   "Edmonton": 2.2
+  },
+  "deserve_to_win_pct": {
+   "Utah": 51.1,
+   "Edmonton": 48.9
+  },
+  "pregame_win_chance_pct": {
+   "Utah": 62,
+   "Edmonton": 38
+  },
+  "loser_peak_win_chance": {
+   "pct": 55,
+   "when": "7:24 left"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   56,
+   85,
+   72,
+   45,
+   100
+  ],
+  "offensive_zone_time_pct": {
+   "Utah": 51,
+   "Edmonton": 49
+  },
+  "faceoffs_won": {
+   "Utah": 24,
+   "Edmonton": 24
+  },
+  "faceoff_impact_win_chance_points_to_away": -3.9,
+  "power_plays_goals": {
+   "Utah": "2 (0)",
+   "Edmonton": "2 (1)"
+  },
+  "goalies": {
+   "EDM": [
+    {
+     "name": "T. Jarry",
+     "saves": 18,
+     "shots": 20,
+     "gsax": 0.74,
+     "pctile_vs_nhl_starts": 67
+    }
+   ],
+   "UTA": [
+    {
+     "name": "K. Vejmelka",
+     "saves": 24,
+     "shots": 27,
+     "gsax": -0.34,
+     "pctile_vs_nhl_starts": 37
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "John Marino",
+    "team": "UTA",
+    "game_score": 1.73,
+    "line": "2 goals, 0.46 individual xG, 3 shots"
+   },
+   {
+    "name": "Leon Draisaitl",
+    "team": "EDM",
+    "game_score": 1.57,
+    "line": "2 assists, 0.58 individual xG, 5 shots"
+   },
+   {
+    "name": "Connor McDavid",
+    "team": "EDM",
+    "game_score": 1.38,
+    "line": "1 goal, 1 assist, 0.30 individual xG, 1 shot"
+   }
+  ]
+ },
+ "headline": "Oilers 3, Mammoth 2 (OT)",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude"
+}

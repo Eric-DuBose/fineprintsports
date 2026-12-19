@@ -1,0 +1,17 @@
+{
+  "x": "https://x.com/i/status/2134126384410755358",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4ykfiuknj2v",
+  "updated_at": "2026-12-19T03:19:16.969210+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "The story line repeats the deck almost word for word, so it adds nothing beyond the graphic's own summary and has no hook of its own.",
+      "The 18 points and 13 rebounds line is a stat dump with no link to the first sentence. The 13 rebounds figure appears only in the deck and alt text.",
+      "Bottomed at 47% reads as a deep hole, but 47% is close to even. A casual fan could take it as Detroit being in big trouble.",
+      "The graphic's kicker, the 10-0 start and the 9-0 run, is the specific story and goes unused."
+    ],
+    "before": "Pistons 118, Cavaliers 109\n\nDetroit's win chance bottomed at 47% in the first quarter. Ausar Thompson finished with 18 points and 13 rebounds.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #DetroitBasketball #LetEmKnow",
+    "after": "Pistons 118, Cavaliers 109\n\nDetroit trailed 5-0 early, then opened with a 10-0 run. It was never far behind, with a low point of 47%. Ausar Thompson had 18 points and 13 rebounds.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #DetroitBasketball #LetEmKnow",
+    "model": "claude-sonnet-5-5"
+  }
+}

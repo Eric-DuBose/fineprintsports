@@ -1,0 +1,22 @@
+{
+  "x": "https://x.com/i/status/2134307110842179957",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4zsjni3uv2v",
+  "updated_at": "2026-12-19T15:17:25.625026+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "The story says the Rangers \"would hold that spot\" under 3-2-1, but the graphic shows the Islanders at 3rd with 39 points and the Rangers at 4th with 38. The 3-2-1 table puts the Rangers 3rd (55 to 50), so \"hold\" is wrong because they don't hold it today. It's also unclear which spot is meant.",
+      "The story says nothing about playoff status, but the graphic's star shows the Islanders drop out of a playoff position under 3-2-1 and the Rangers move in. That flip is the real hook. The ranking wording should stay in positioning language for December.",
+      "\"Passed the Rangers for 3rd\" is correct per the division moves, but the phrase \"would hold that spot\" has no checkable basis. Rewrite it as \"would be 3rd\" with the 55-50 numbers from the graphic.",
+      "rewrite rejected: number 55 not in the caption, facts or alt text",
+      "rewrite rejected: number 50 not in the caption, facts or alt text",
+      "Playoff language is too settled for December: the Rangers' spot is framed as a flip, so it needs positioning wording like 'would be in if the season ended today'.",
+      "The original story is two sentences, but both point to the same hook and the first repeats the headline and score context; it can be tighter.",
+      "The earlier rewrite used 55 and 50, which are not in the caption, facts or alt text, so they must be cut.",
+      "The Islanders won 3-2 in OT, but the 3-2 score should not be repeated in the story; a casual fan gets the point without it."
+    ],
+    "before": "NHL standings through Dec 18\n\nThe Islanders won 3-2 in overtime in Vegas and passed the Rangers for 3rd in the Metro.\n\nWith regulation wins worth 3 points, the Rangers would hold that spot instead.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Isles #VegasBorn #NYR",
+    "after": "NHL standings through Dec 18\n\nThe Islanders beat Vegas in OT and moved up to 3rd in the Metro. With regulation wins worth 3 points, the Rangers would be in a playoff spot instead.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Isles #VegasBorn #NYR",
+    "model": "claude-sonnet-5-5"
+  }
+}

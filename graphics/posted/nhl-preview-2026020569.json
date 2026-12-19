@@ -1,0 +1,78 @@
+{
+  "x": [
+    "https://x.com/i/status/2134343652360995110",
+    "https://x.com/i/status/2134343658291814786",
+    "https://x.com/i/status/2134343664054792259",
+    "https://x.com/i/status/2134343669423480940"
+  ],
+  "x_done": true,
+  "bluesky": [
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n522nfiky523",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n522ngpqu22v",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n522ni3n642q",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n522njjsl62c"
+  ],
+  "bsky_refs": [
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n522nfiky523",
+      "cid": "bafyreif6utj4sbm7luxnxzw4auw54r5secdxmya4dyo3hjssdjffg22jua"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n522ngpqu22v",
+      "cid": "bafyreigcu35j36riocrn6oamzozbc3s5tryw3m44lmgp5rzxxbmvb7vwiy"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n522ni3n642q",
+      "cid": "bafyreifsewbb4rgy4h5seqyyqtiahgueawhxvnzz7fqcfqhpasfjhpmls4"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n522njjsl62c",
+      "cid": "bafyreiahtdyy2gt3jnmyerceli4kubnwyjsgfzd4prwhhhay3ng3k6ryim"
+    }
+  ],
+  "bluesky_done": true,
+  "updated_at": "2026-12-19T17:42:45.622345+00:00",
+  "copy_editor": [
+    {
+      "verdict": "FIX",
+      "problems": [
+        "Utah has won 6 of its last 10 can't be checked: the facts list only the last 5 games (4-0-1), so the 6-of-10 claim is unsupported.",
+        "The game and start time are repeated from the card subhead. The facts say posts after the first need not repeat them, and this one is 1/4, so it is fine, but the Rogers Place line reads like a listing and adds nothing to the hook.",
+        "The first-period +16 repeats the card headline, which is allowed, but the story needs one clear reason for a fan to open the graphic and the graphic carries a pick, which the caption must not name."
+      ],
+      "before": "🧵 1/4\nUtah at Edmonton, 3:30 PM ET at Rogers Place. Edmonton's first-period goal difference is +16, best in the NHL. Utah has won 6 of its last 10 and shut out Carolina 1-0 on Thursday.\n#TusksUp #LetsGoOilers #NHL",
+      "after": "🧵 1/4\n\nEdmonton's first-period goal difference is +16, best in the NHL. Utah has won 4 of its last 5 and shut out Carolina 1-0 on Thursday. Puck drops at 3:30 PM ET at Rogers Place.\n\n#TusksUp #LetsGoOilers #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "PASS",
+      "problems": [],
+      "before": "🧵 2/4\nUtah is 0-11-0 when it trails after two periods. Edmonton has scored first in 24 of 37 games and is 20-1-3 when it does. Utah has scored first in 15 of 36.\n#TusksUp #LetsGoOilers #NHL",
+      "after": "🧵 2/4\nUtah is 0-11-0 when it trails after two periods. Edmonton has scored first in 24 of 37 games and is 20-1-3 when it does. Utah has scored first in 15 of 36.\n#TusksUp #LetsGoOilers #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "FIX",
+      "problems": [
+        "\"let in 13.8 more goals than the shots usually produce\" explains the model in a caption, which the rules ban. A fan has to reread it to get the point.",
+        "The graphic is clear: Utah's shot numbers are strong and its goalie numbers are the worst in the league, but the caption leaves the story to the reader. It should say that plainly in a way a fan gets at a glance.",
+        "The story repeats the headline (top 5 in chances, 30th in saves) in its first sentence instead of adding a hook.",
+        "\"Edmonton's have saved 9.9 more, 3rd\" is unclear about what it is more than, so it needs a plain reference."
+      ],
+      "before": "🧵 3/4\nUtah ranks 5th in 5-on-5 shot share and 4th in high-quality shots. Its goalies have let in 13.8 more goals than the shots usually produce, 30th. Edmonton's have saved 9.9 more, 3rd.\n#TusksUp #LetsGoOilers #NHL",
+      "after": "🧵 3/4\n\nUtah gets plenty of shots but its goalies rank 30th in saves vs. expected, at -13.8. Edmonton's rank 3rd at +9.9.\n\n#TusksUp #LetsGoOilers #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "FIX",
+      "problems": [
+        "The story only restates the graphic's subhead. It has no hook of its own and nothing a fan would open the graphic for.",
+        "It does not say what the graphic is about: both power plays have cooled, and both penalty kills are up over the last 10 (Utah's kill from 75% to 83%, Edmonton's from 78% to 85%).",
+        "'Utah is at 15%' leaves out that it is the power play, so a casual fan has to guess which unit the number belongs to."
+      ],
+      "before": "🧵 4/4\nUtah's power play ranks 4th and Edmonton's 3rd. Over the last 10 games, Utah is at 15% and Edmonton at 21%. Utah's penalty kill ranks 24th, Edmonton's 14th.\n#TusksUp #LetsGoOilers #NHL",
+      "after": "🧵 4/4\n\nBoth power plays have cooled. Utah's is down to 15% over the last 10 and Edmonton's to 21%. Both penalty kills are up, Utah's to 83% and Edmonton's to 85%.\n\n#TusksUp #LetsGoOilers #NHL",
+      "model": "claude-sonnet-5-5"
+    }
+  ]
+}

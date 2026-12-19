@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2134166753701691399",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4ytedwec42d",
+  "updated_at": "2026-12-19T05:59:41.782407+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Sloppy hook: the 63% pregame number is in the facts but not shown in the graphic or alt text, and \"Our model had Vegas at 63%\" is checkable only from the facts; the graphic's 63% bar at puck drop does support it, but the story ends with a generic filler line (\"The graphic breaks down the chances\") that adds nothing.",
+      "The strongest checkable hook in the graphic is Sorokin stopping 36 of 38 shots; the story skips it and repeats the shot count already shown in the graphic.",
+      "\"Still lost in overtime\" is fine, but the caption does not say why Vegas lost, which is the reason to open the graphic."
+    ],
+    "before": "Islanders 3, Golden Knights 2 (OT)\n\nOur model had Vegas at 63% before puck drop. Vegas outshot New York 38-30 and still lost in overtime. The graphic breaks down the chances.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Isles #VegasBorn",
+    "after": "Islanders 3, Golden Knights 2 (OT)\n\nVegas outshot New York 38-30 and had a 59% win chance late in the third. Ilya Sorokin stopped 36 of 38 shots, and Mathew Barzal won it in overtime.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Isles #VegasBorn",
+    "model": "claude-sonnet-5-5"
+  }
+}

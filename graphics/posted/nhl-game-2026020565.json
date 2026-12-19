@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2134156119530672426",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4yqysilup2v",
+  "updated_at": "2026-12-19T05:17:27.068962+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "\"Shayne\" is not in the facts, alt text or graphic (they show only \"Gostisbehere\"), so the first name can't be checked. Cut it.",
+      "\"Shot and goalie numbers are in the graphic\" is filler. It gives a casual fan no reason to open the graphic.",
+      "The story never says which team Gostisbehere scored for or that Carolina won, so the comeback is unclear."
+    ],
+    "before": "Game of the Night: Hurricanes 4, Avalanche 3 (OT)\n\nColorado's win chance peaked at 71% with 19:12 left. Shayne Gostisbehere ended it 4:46 into overtime. Shot and goalie numbers are in the graphic.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #CarolinaCulture #GoAvsGo",
+    "after": "Game of the Night: Hurricanes 4, Avalanche 3 (OT)\n\nColorado's win chance peaked at 71% with 19:12 left. Carolina came back and Gostisbehere ended it 4:46 into overtime. Colorado won 43 faceoffs to 29.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #CarolinaCulture #GoAvsGo",
+    "model": "claude-sonnet-5-5"
+  }
+}

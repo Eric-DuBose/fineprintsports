@@ -1,0 +1,111 @@
+{
+ "text": "Hornets 121, Thunder 109\n\nCharlotte had a 14% chance when it trailed by 15 in the first quarter. Grayson Allen finished with 28 points.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #HiveMentality #ThunderUp",
+ "alt": "The Fine Print NBA recap: Hornets 121, Thunder 109. Win-chance chart with the biggest swings, how rare the game was this season, every shot in order by quarter, deserved-to-win from shot quality, and each team's rotation. Charlotte led 58-57 at halftime and outscored Oklahoma City 38-29 in the third. Grayson Allen scored 28 points, and Charlotte's chance was 14% in the first quarter, when it trailed by 15.",
+ "gotn": false,
+ "facts": {
+  "game": "401910133",
+  "date": "2026-12-18",
+  "score": {
+   "CHA": 121,
+   "OKC": 109
+  },
+  "pregame_home": 0.49,
+  "pregame_margin_home": 0,
+  "pregame_injuries": {
+   "CHA": [
+    [
+     "Coby White",
+     "out",
+     1
+    ],
+    [
+     "Kon Knueppel",
+     "out",
+     1
+    ]
+   ],
+   "OKC": [
+    [
+     "Chet Holmgren",
+     "out",
+     1
+    ],
+    [
+     "Jalen Williams",
+     "out",
+     1
+    ]
+   ]
+  },
+  "low": [
+   0.14491204824308446,
+   "Q1 4:30",
+   -15
+  ],
+  "four_factors": {
+   "efg": 17.6874406942369,
+   "tovr": -12.107148983587456,
+   "orbr": 6.918886951485754,
+   "ftr": -0.6256340883023132
+  },
+  "fine_print_margin": {
+   "team": "OKC",
+   "points": 5.7
+  },
+  "luck3": {
+   "CHA": 15.7598305706567,
+   "OKC": -5.527332154887768
+  },
+  "luckft": {
+   "CHA": -0.40706538468043085,
+   "OKC": -0.432085547948148
+  },
+  "win": "CHA",
+  "lose": "OKC",
+  "nick": {
+   "CHA": "Hornets",
+   "OKC": "Thunder"
+  },
+  "gotn": false,
+  "records": {
+   "CHA": "9-17",
+   "OKC": "14-13"
+  },
+  "line_scores": {
+   "CHA": "25|33|38|25",
+   "OKC": "31|26|29|23"
+  },
+  "biggest_runs": [
+   "16-0 OKC Q1 9:22 to Q1 5:31",
+   "11-0 CHA Q1 4:00 to Q1 2:07",
+   "9-0 CHA Q3 9:52 to Q3 8:43"
+  ],
+  "cold_spells": {
+   "CHA": [
+    5,
+    "Q1 9:03",
+    "Q1 6:13"
+   ],
+   "OKC": [
+    6,
+    "Q1 3:43",
+    "Q1 2:17"
+   ]
+  },
+  "expected_points": {
+   "CHA": 100.0,
+   "OKC": 105.6
+  },
+  "rarity_top_pct": {
+   "p_low": 20.8,
+   "p_late": 48.1,
+   "p_big": 59.4,
+   "p_swing": 34.1
+  },
+  "deck": "Charlotte led 58-57 at halftime and outscored Oklahoma City 38-29 in the third. Grayson Allen scored 28 points, and Charlotte's chance was 14% in the first quarter, when it trailed by 15.",
+  "kicker": "Charlotte's 38-point third quarter decided it"
+ },
+ "headline": "Hornets 121, Thunder 109",
+ "png": "NBA Recap OKC at CHA.png",
+ "status": "auto"
+}

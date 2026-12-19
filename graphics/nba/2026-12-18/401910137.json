@@ -1,0 +1,106 @@
+{
+ "text": "Magic 101, Nets 97\n\nOrlando's win chance bottomed out at 19% in the second quarter. Jalen Suggs finished with 45 points and 7 assists.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #MakeItMagic #NetsWorld",
+ "alt": "The Fine Print NBA recap: Magic 101, Nets 97. Win-chance chart with the biggest swings, how rare the game was this season, every shot in order by quarter, deserved-to-win from shot quality, and each team's rotation. Orlando's lowest win chance was 19%, with 3:32 left in the second quarter. Jalen Suggs finished with 45 points, 7 assists and 4 turnovers, and made all four of his free throws in the final 30 seconds.",
+ "gotn": false,
+ "facts": {
+  "game": "401910137",
+  "date": "2026-12-18",
+  "score": {
+   "BKN": 97,
+   "ORL": 101
+  },
+  "pregame_home": 0.49,
+  "pregame_margin_home": 0,
+  "pregame_injuries": {
+   "BKN": [
+    [
+     "Nolan Traore",
+     "out",
+     1
+    ]
+   ],
+   "ORL": [
+    [
+     "Franz Wagner",
+     "out",
+     1
+    ],
+    [
+     "Paolo Banchero",
+     "out",
+     1
+    ]
+   ]
+  },
+  "low": [
+   0.18850326307177467,
+   "Q2 3:32",
+   11
+  ],
+  "four_factors": {
+   "efg": -2.396350170534909,
+   "tovr": 7.315786757402923,
+   "orbr": -0.7950375946524555,
+   "ftr": 1.7141819574523
+  },
+  "fine_print_margin": {
+   "team": "ORL",
+   "points": 6.5
+  },
+  "luck3": {
+   "BKN": -6.485088536812672,
+   "ORL": -9.194315004659831
+  },
+  "luckft": {
+   "BKN": -2.9138798827298267,
+   "ORL": 0.1223840523343469
+  },
+  "win": "ORL",
+  "lose": "BKN",
+  "nick": {
+   "BKN": "Nets",
+   "ORL": "Magic"
+  },
+  "gotn": false,
+  "records": {
+   "BKN": "9-18",
+   "ORL": "14-12"
+  },
+  "line_scores": {
+   "BKN": "27|29|17|24",
+   "ORL": "18|35|22|26"
+  },
+  "biggest_runs": [
+   "10-0 ORL Q2 3:16 to Q2 1:13",
+   "10-0 ORL Q2 0:01 to Q3 9:42",
+   "7-0 BKN Q1 9:40 to Q1 8:26"
+  ],
+  "cold_spells": {
+   "BKN": [
+    13,
+    "Q3 1:08",
+    "Q4 8:04"
+   ],
+   "ORL": [
+    10,
+    "Q4 10:40",
+    "Q4 7:02"
+   ]
+  },
+  "expected_points": {
+   "BKN": 113.7,
+   "ORL": 120.2
+  },
+  "rarity_top_pct": {
+   "p_low": 26.2,
+   "p_late": 6.2,
+   "p_big": 23.5,
+   "p_swing": 2.8
+  },
+  "deck": "Orlando's lowest win chance was 19%, with 3:32 left in the second quarter. Jalen Suggs finished with 45 points, 7 assists and 4 turnovers, and made all four of his free throws in the final 30 seconds.",
+  "kicker": "Suggs made 4 free throws in the last 30 seconds"
+ },
+ "headline": "Magic 101, Nets 97",
+ "png": "NBA Recap ORL at BKN.png",
+ "status": "auto"
+}

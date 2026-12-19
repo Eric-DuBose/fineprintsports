@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2134113528713769414",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4yhk5um4t2v",
+  "updated_at": "2026-12-19T02:28:11.870507+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Story repeats the deck almost word for word and just lists two facts with no hook for a casual fan.",
+      "'Had a 14% chance' is fine, but it never says what happened next, so the comeback is lost. The graphic's best hook is the 399-game low point and the 38-point third quarter.",
+      "Grayson Allen's 28 points is in the headline area already as a stat line and adds nothing as a second sentence without the third-quarter context."
+    ],
+    "before": "Hornets 121, Thunder 109\n\nCharlotte had a 14% chance when it trailed by 15 in the first quarter. Grayson Allen finished with 28 points.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #HiveMentality #ThunderUp",
+    "after": "Hornets 121, Thunder 109\n\nCharlotte was down 15 in the first quarter and gave itself a 14% chance. Then it scored 38 in the third, and Grayson Allen finished with 28 points.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #HiveMentality #ThunderUp",
+    "model": "claude-sonnet-5-5"
+  }
+}

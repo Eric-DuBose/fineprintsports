@@ -1,0 +1,114 @@
+{
+ "text": "Game of the Night: Hurricanes 4, Avalanche 3 (OT)\n\nColorado's win chance peaked at 71% with 19:12 left. Shayne Gostisbehere ended it 4:46 into overtime. Shot and goalie numbers are in the graphic.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #CarolinaCulture #GoAvsGo",
+ "text_bsky": "Game of the Night: Hurricanes 4, Avalanche 3 (OT)\n\nColorado's win chance peaked at 71% with 19:12 left. Shayne Gostisbehere ended it 4:46 into overtime. Shot and goalie numbers are in the graphic.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #CarolinaCulture #GoAvsGo",
+ "alt": "Game of the Night recap graphic: Carolina 4, Colorado 3 in overtime, Carolina at Colorado. Colorado's win chance peaked at 71% with 19:12 left. Carolina had 54 unblocked shot attempts to Colorado's 46, and 4.26 to 3.70 expected goals. Colorado won 43 faceoffs to 29. Deserve to Win meter: Carolina 42.9%, Colorado 57.1%.",
+ "game_id": "2026020565",
+ "png": "2026020565.png",
+ "facts": {
+  "game_id": 2026020565,
+  "final": "Hurricanes 4, Avalanche 3 (OT)",
+  "winner": "Carolina",
+  "loser": "Colorado",
+  "home": "Colorado",
+  "away": "Carolina",
+  "game_of_the_night": true,
+  "records_after": {
+   "Carolina": "27-5-3, 57 pts",
+   "Colorado": "21-9-5, 47 pts"
+  },
+  "shots_on_goal": {
+   "Carolina": 34,
+   "Colorado": 35
+  },
+  "unblocked_shots": {
+   "Carolina": 54,
+   "Colorado": 46
+  },
+  "xg_all": {
+   "Carolina": 4.26,
+   "Colorado": 3.7
+  },
+  "xg_5v5": {
+   "Carolina": 2.07,
+   "Colorado": 1.7
+  },
+  "deserve_to_win_pct": {
+   "Carolina": 42.9,
+   "Colorado": 57.1
+  },
+  "pregame_win_chance_pct": {
+   "Carolina": 58,
+   "Colorado": 42
+  },
+  "loser_peak_win_chance": {
+   "pct": 71,
+   "when": "19:12 left"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   63,
+   45,
+   69,
+   46,
+   21,
+   47,
+   0
+  ],
+  "offensive_zone_time_pct": {
+   "Carolina": 53,
+   "Colorado": 47
+  },
+  "faceoffs_won": {
+   "Carolina": 29,
+   "Colorado": 43
+  },
+  "faceoff_impact_win_chance_points_to_away": -5.3,
+  "power_plays_goals": {
+   "Carolina": "4 (0)",
+   "Colorado": "6 (1)"
+  },
+  "goalies": {
+   "COL": [
+    {
+     "name": "S. Wedgewood",
+     "saves": 30,
+     "shots": 34,
+     "gsax": -0.71,
+     "pctile_vs_nhl_starts": 28
+    }
+   ],
+   "CAR": [
+    {
+     "name": "P. Kochetkov",
+     "saves": 32,
+     "shots": 35,
+     "gsax": 0.7,
+     "pctile_vs_nhl_starts": 66
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "T.J. Hughes",
+    "team": "COL",
+    "game_score": 1.89,
+    "line": "1 goal, 1 assist, 0.77 individual xG, 4 shots"
+   },
+   {
+    "name": "Artturi Lehkonen",
+    "team": "COL",
+    "game_score": 1.36,
+    "line": "1 assist, 0.55 individual xG, 4 shots"
+   },
+   {
+    "name": "Cale Makar",
+    "team": "COL",
+    "game_score": 1.32,
+    "line": "1 goal, 0.29 individual xG, 5 shots"
+   }
+  ]
+ },
+ "headline": "Game of the Night: Hurricanes 4, Avalanche 3 (OT)",
+ "gotn": true,
+ "status": "auto",
+ "copy": "claude"
+}

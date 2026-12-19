@@ -1,0 +1,12 @@
+{
+  "x": "https://x.com/i/status/2134124604969082962",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4yjyukgsc2z",
+  "updated_at": "2026-12-19T03:12:13.047687+00:00",
+  "copy_editor": {
+    "verdict": "PASS",
+    "problems": [],
+    "before": "Magic 101, Nets 97\n\nOrlando's win chance bottomed out at 19% in the second quarter. Jalen Suggs finished with 45 points and 7 assists.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #MakeItMagic #NetsWorld",
+    "after": "Magic 101, Nets 97\n\nOrlando's win chance bottomed out at 19% in the second quarter. Jalen Suggs finished with 45 points and 7 assists.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #MakeItMagic #NetsWorld",
+    "model": "claude-sonnet-5-5"
+  }
+}

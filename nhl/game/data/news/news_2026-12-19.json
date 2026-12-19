@@ -1,6 +1,6 @@
 {
  "date": "2026-12-19",
- "fetched_utc": "2026-12-19T16:32:56Z",
+ "fetched_utc": "2026-12-19T22:34:03Z",
  "source": "ESPN injury report; NHL rosters",
  "injuries": [
   {
@@ -20,12 +20,6 @@
    "name": "Tim Washe",
    "status": "Injured Reserve",
    "fantasy": "IR"
-  },
-  {
-   "team": "BOS",
-   "name": "Charlie McAvoy",
-   "status": "Day-To-Day",
-   "fantasy": "Day-To-Day"
   },
   {
    "team": "BOS",
@@ -149,6 +143,12 @@
   },
   {
    "team": "DAL",
+   "name": "Tyler Seguin",
+   "status": "Injured Reserve",
+   "fantasy": "IR"
+  },
+  {
+   "team": "DAL",
    "name": "Tyler Myers",
    "status": "Day-To-Day",
    "fantasy": "Day-To-Day"
@@ -192,8 +192,8 @@
   {
    "team": "EDM",
    "name": "Shakir Mukhamadullin",
-   "status": "Day-To-Day",
-   "fantasy": "Day-To-Day"
+   "status": "Out",
+   "fantasy": "OUT"
   },
   {
    "team": "EDM",
@@ -227,12 +227,6 @@
   },
   {
    "team": "FLA",
-   "name": "Matthew Tkachuk",
-   "status": "Day-To-Day",
-   "fantasy": "Day-To-Day"
-  },
-  {
-   "team": "FLA",
    "name": "Jonah Gadjovich",
    "status": "Injured Reserve",
    "fantasy": "IR-LT"
@@ -240,12 +234,6 @@
   {
    "team": "LAK",
    "name": "Darcy Kuemper",
-   "status": "Injured Reserve",
-   "fantasy": "IR"
-  },
-  {
-   "team": "MIN",
-   "name": "Kirill Kaprizov",
    "status": "Injured Reserve",
    "fantasy": "IR"
   },
@@ -293,6 +281,12 @@
   },
   {
    "team": "NYI",
+   "name": "Ryan Pulock",
+   "status": "Injured Reserve",
+   "fantasy": "IR"
+  },
+  {
+   "team": "NYI",
    "name": "Bo Horvat",
    "status": "Day-To-Day",
    "fantasy": "Day-To-Day"
@@ -302,12 +296,6 @@
    "name": "Mitchell Chaffee",
    "status": "Day-To-Day",
    "fantasy": "Day-To-Day"
-  },
-  {
-   "team": "NYI",
-   "name": "Ryan Pulock",
-   "status": "Out",
-   "fantasy": "OUT"
   },
   {
    "team": "NYI",
@@ -335,19 +323,7 @@
   },
   {
    "team": "NYR",
-   "name": "Pavel Dorofeyev",
-   "status": "Injured Reserve",
-   "fantasy": "IR"
-  },
-  {
-   "team": "NYR",
    "name": "Eeli Tolvanen",
-   "status": "Injured Reserve",
-   "fantasy": "IR"
-  },
-  {
-   "team": "NYR",
-   "name": "Gabe Perreault",
    "status": "Injured Reserve",
    "fantasy": "IR"
   },
@@ -497,6 +473,18 @@
   },
   {
    "team": "TBL",
+   "name": "Yanni Gourde",
+   "status": "Out",
+   "fantasy": "OUT"
+  },
+  {
+   "team": "TBL",
+   "name": "Andrei Vasilevskiy",
+   "status": "Out",
+   "fantasy": "OUT"
+  },
+  {
+   "team": "TBL",
    "name": "Emil Lilleberg",
    "status": "Injured Reserve",
    "fantasy": "IR"
@@ -563,6 +551,12 @@
   },
   {
    "team": "UTA",
+   "name": "Logan Cooley",
+   "status": "Out",
+   "fantasy": "OUT"
+  },
+  {
+   "team": "UTA",
    "name": "Michael Carcone",
    "status": "Injured Reserve",
    "fantasy": "IR"
@@ -575,21 +569,15 @@
   },
   {
    "team": "VAN",
-   "name": "Tom Willander",
-   "status": "Day-To-Day",
-   "fantasy": "Day-To-Day"
+   "name": "Jake DeBrusk",
+   "status": "Injured Reserve",
+   "fantasy": "IR"
   },
   {
    "team": "VAN",
    "name": "Elias Pettersson",
-   "status": "Day-To-Day",
-   "fantasy": "Day-To-Day"
-  },
-  {
-   "team": "VAN",
-   "name": "Jake DeBrusk",
-   "status": "Injured Reserve",
-   "fantasy": "IR"
+   "status": "Out",
+   "fantasy": "OUT"
   },
   {
    "team": "VAN",
@@ -630,8 +618,8 @@
   {
    "team": "WSH",
    "name": "Boone Jenner",
-   "status": "Out",
-   "fantasy": "OUT"
+   "status": "Injured Reserve",
+   "fantasy": "IR"
   },
   {
    "team": "WSH",
@@ -1137,11 +1125,9 @@
    8476459,
    8476468,
    8476914,
-   8477320,
    8477416,
    8477969,
    8478048,
-   8478446,
    8478882,
    8479323,
    8479390,
@@ -1242,8 +1228,10 @@
    8482758,
    8483398,
    8483487,
+   8483565,
    8483703,
    8483833,
+   8485351,
    8485414
   ],
   "SEA": [
@@ -1377,7 +1365,6 @@
    8479772,
    8480893,
    8483546,
-   8483565,
    8484158,
    8484805,
    8486067

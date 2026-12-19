@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2134125576436736383",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4yk7rr6n52q",
+  "updated_at": "2026-12-19T03:16:04.890621+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "\"Both teams had the same scoring chances\" restates the expected goals tie in loose terms a fan can't check. Shots on goal were 40-34 for Pittsburgh, so the claim reads as wrong at a glance.",
+      "The Karlsson sentence is fine, but it adds nothing to the hook. The more surprising fact is that Seattle led 4-3 late and had a 68% win chance with 14:54 left, which a fan can check in the graphic.",
+      "The story should give a reason to open the graphic. Seattle's 68% peak and the late comeback do that."
+    ],
+    "before": "Penguins 5, Kraken 4 (OT)\n\nBy the numbers, both teams had the same scoring chances. Erik Karlsson scored twice, including the overtime winner.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #SeaKraken #LetsGoPens",
+    "after": "Penguins 5, Kraken 4 (OT)\n\nSeattle had a 68% win chance with 14:54 left. Erik Karlsson tied it in the third and won it in overtime, scoring twice for Pittsburgh.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #SeaKraken #LetsGoPens",
+    "model": "claude-sonnet-5-5"
+  }
+}

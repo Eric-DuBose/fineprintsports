@@ -1,15 +1,22 @@
 {
   "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4yl2tx26d2c",
-  "updated_at": "2026-12-19T03:31:13.156764+00:00",
+  "updated_at": "2026-12-19T04:38:21.849024+00:00",
   "copy_editor": {
     "verdict": "FIX",
     "problems": [
-      "The story only repeats the deck, so it has no hook of its own. It also leads with the losing team's player and gives no sense of how the game was decided.",
-      "The graphic's kicker says two 10-0 Houston runs decided it, and the story leaves that out. That is the one thing worth opening the graphic for.",
-      "The two Spencer sentences are choppy, and the story never says why Houston won."
+      "The story only restates the deck (Spencer 25 with 5 turnovers, Sengun 25 and 7 assists). It has no hook for opening the graphic.",
+      "The graphic has a better, checkable hook: Houston led by 10-0 runs twice and Memphis turned it over 21 times, its 3rd most in 29 games.",
+      "Three short sentences in a row with similar structure read like a stat list, not one simple story.",
+      "rewrite rejected: over length: 296 > 280",
+      "rewrite rejected: number 29 not in the caption, facts or alt text",
+      "rewrite rejected: over 280 characters",
+      "Story just restates the deck (Spencer 25 and 5 turnovers, Sengun 25 and 7 assists) and says nothing new for a fan to open the graphic for.",
+      "Earlier rewrite was over length and used 29, which is not in the caption, facts or alt text, so it can't be used.",
+      "Unchecked claims like 'never trailed after the opening minute' and 'double digits most of the night' are not in the facts, so they were cut."
     ],
     "before": "Game of the Night\n\nRockets 131, Grizzlies 104\n\nCam Spencer scored 25 for Memphis. He also turned the ball over 5 times. Alperen Sengun had 25 points and 7 assists for Houston.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #AllFire #GrindCity",
-    "after": "Game of the Night\n\nRockets 131, Grizzlies 104\n\nHouston used two 10-0 runs, one in the first quarter and one in the second, and led by double digits most of the night. Alperen Sengun had 25 points and 7 assists.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #AllFire #GrindCity",
+    "after": "Game of the Night\n\nRockets 131, Grizzlies 104\n\nTwo 10-0 Houston runs decided it. The first came in the 1st quarter and the second early in the 2nd. Memphis never got closer than its own 8-0 run late in the 4th.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #AllFire #GrindCity",
     "model": "claude-sonnet-5-5"
-  }
+  },
+  "x": "https://x.com/i/status/2134146293165666329"
 }

@@ -1,0 +1,106 @@
+{
+ "text": "Raptors 115, Warriors 112\n\nToronto had a 20% chance with 9:14 left in the fourth. Then Gary Payton II threw a bad pass with 33 seconds left.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #WeTheNorth #DubNation",
+ "alt": "The Fine Print NBA recap: Raptors 115, Warriors 112. Win-chance chart with the biggest swings, how rare the game was this season, every shot in order by quarter, deserved-to-win from shot quality, and each team's rotation. Toronto was down 7 with a 20% chance with 9:14 left in the fourth. Payton's turnover at 0:33 was stolen by Collin Murray-Boyles, and Immanuel Quickley's two free throws closed it at 115-112.",
+ "gotn": false,
+ "facts": {
+  "game": "401910139",
+  "date": "2026-12-18",
+  "score": {
+   "TOR": 115,
+   "GS": 112
+  },
+  "pregame_home": 0.52,
+  "pregame_margin_home": 0,
+  "pregame_injuries": {
+   "TOR": [
+    [
+     "Scottie Barnes",
+     "out",
+     2
+    ],
+    [
+     "Kawhi Leonard",
+     "out",
+     2
+    ]
+   ],
+   "GS": [
+    [
+     "Stephen Curry",
+     "day-to-day",
+     2
+    ]
+   ]
+  },
+  "low": [
+   0.2035082065820259,
+   "Q4 9:14",
+   -7
+  ],
+  "four_factors": {
+   "efg": -15.484925583506937,
+   "tovr": 8.536927401189951,
+   "orbr": 7.019158710988367,
+   "ftr": 6.013864355490715
+  },
+  "fine_print_margin": {
+   "team": "TOR",
+   "points": 16.3
+  },
+  "luck3": {
+   "TOR": -5.163772455089823,
+   "GS": 2.77065868263473
+  },
+  "luckft": {
+   "TOR": 4.14189418633352,
+   "GS": 0.49748783906036564
+  },
+  "win": "TOR",
+  "lose": "GS",
+  "nick": {
+   "TOR": "Raptors",
+   "GS": "Warriors"
+  },
+  "gotn": false,
+  "records": {
+   "TOR": "10-16",
+   "GS": "14-12"
+  },
+  "line_scores": {
+   "TOR": "33|21|32|29",
+   "GS": "20|29|35|28"
+  },
+  "biggest_runs": [
+   "13-0 TOR Q1 11:43 to Q1 8:46",
+   "9-0 GS Q2 9:50 to Q2 7:32",
+   "8-0 GS Q2 11:39 to Q2 10:31"
+  ],
+  "cold_spells": {
+   "TOR": [
+    5,
+    "Q1 5:36",
+    "Q1 4:43"
+   ],
+   "GS": [
+    4,
+    "Q1 11:20",
+    "Q1 8:58"
+   ]
+  },
+  "expected_points": {
+   "TOR": 119.1,
+   "GS": 102.9
+  },
+  "rarity_top_pct": {
+   "p_low": 29.2,
+   "p_late": 13.2,
+   "p_big": 14.8,
+   "p_swing": 5.8
+  },
+  "deck": "Toronto was down 7 with a 20% chance with 9:14 left in the fourth. Payton's turnover at 0:33 was stolen by Collin Murray-Boyles, and Immanuel Quickley's two free throws closed it at 115-112.",
+  "kicker": "Gary Payton II's bad pass with 33 seconds left"
+ },
+ "headline": "Raptors 115, Warriors 112",
+ "png": "NBA Recap GS at TOR.png",
+ "status": "auto"
+}

@@ -1,0 +1,95 @@
+{
+ "text": "Celtics 144, Jazz 129\n\nBoston's win chance fell to 56% with 2:10 left in the first quarter. Then Boston ran off 16 straight points.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #DifferentHere #TakeNote",
+ "alt": "The Fine Print NBA recap: Celtics 144, Jazz 129. Win-chance chart with the biggest swings, how rare the game was this season, every shot in order by quarter, deserved-to-win from shot quality, and each team's rotation. Boston beat Utah 144-129 to reach 20-8. Its pregame chance of 75% fell to 56% with 2:10 left in the first quarter. Jayson Tatum had 35 points and 11 assists.",
+ "gotn": false,
+ "facts": {
+  "game": "401910136",
+  "date": "2026-12-18",
+  "score": {
+   "BOS": 144,
+   "UTAH": 129
+  },
+  "pregame_home": 0.75,
+  "pregame_margin_home": 8,
+  "pregame_injuries": {
+   "BOS": [
+    [
+     "Payton Pritchard",
+     "out",
+     1
+    ]
+   ],
+   "UTAH": []
+  },
+  "low": [
+   0.5567743968536911,
+   "Q1 2:10",
+   -7
+  ],
+  "four_factors": {
+   "efg": -4.593159842382911,
+   "tovr": 17.92417837430462,
+   "orbr": 7.24616476116712,
+   "ftr": -7.782283547986413
+  },
+  "fine_print_margin": {
+   "team": "BOS",
+   "points": 9.4
+  },
+  "luck3": {
+   "BOS": 23.262574850299398,
+   "UTAH": 12.246107784431137
+  },
+  "luckft": {
+   "BOS": -1.5892449000653546,
+   "UTAH": -3.1141322528944038
+  },
+  "win": "BOS",
+  "lose": "UTAH",
+  "nick": {
+   "BOS": "Celtics",
+   "UTAH": "Jazz"
+  },
+  "gotn": false,
+  "records": {
+   "BOS": "20-8",
+   "UTAH": "7-22"
+  },
+  "line_scores": {
+   "BOS": "29|42|44|29",
+   "UTAH": "23|28|34|44"
+  },
+  "biggest_runs": [
+   "16-0 BOS Q1 1:53 to Q2 10:49",
+   "10-0 UTAH Q1 3:30 to Q1 2:10",
+   "9-0 BOS Q3 9:52 to Q3 8:52"
+  ],
+  "cold_spells": {
+   "BOS": [
+    5,
+    "Q4 1:36",
+    "Q4 0:31"
+   ],
+   "UTAH": [
+    6,
+    "Q1 1:06",
+    "Q2 10:54"
+   ]
+  },
+  "expected_points": {
+   "BOS": 119.0,
+   "UTAH": 109.6
+  },
+  "rarity_top_pct": {
+   "p_low": 80.5,
+   "p_late": 90.0,
+   "p_big": 56.8,
+   "p_swing": 90.2
+  },
+  "deck": "Boston beat Utah 144-129 to reach 20-8. Its pregame chance of 75% fell to 56% with 2:10 left in the first quarter. Jayson Tatum had 35 points and 11 assists.",
+  "kicker": "Boston's 16-0 run from late Q1 into Q2"
+ },
+ "headline": "Celtics 144, Jazz 129",
+ "png": "NBA Recap UTAH at BOS.png",
+ "status": "auto"
+}

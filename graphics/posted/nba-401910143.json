@@ -1,0 +1,12 @@
+{
+  "x": "https://x.com/i/status/2134141745994555493",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4ynsnvhsd2z",
+  "updated_at": "2026-12-19T04:20:19.667034+00:00",
+  "copy_editor": {
+    "verdict": "PASS",
+    "problems": [],
+    "before": "Kings 123, Pelicans 112\n\nSacramento's win chance was 17% in the first quarter. Zach LaVine hit three threes in the final four minutes.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #LightTheBeam #Pelicans",
+    "after": "Kings 123, Pelicans 112\n\nSacramento's win chance was 17% in the first quarter. Zach LaVine hit three threes in the final four minutes.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #LightTheBeam #Pelicans",
+    "model": "claude-sonnet-5-5"
+  }
+}

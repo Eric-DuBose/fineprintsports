@@ -1,6 +1,6 @@
 {
  "nba-standings": {
-  "text": "NBA standings through Dec 18\n\nThe Spurs lead the West and the Celtics lead the East. Boston is the hottest team right now, riding an eight-game win streak.\n\n#FinePrintSports #NBA #DifferentHere #PorVida",
+  "text": "NBA standings through Dec 18\n\nThe Celtics lead the East at 20-8 and have won eight straight. The Spurs lead the West at 23-6.\n\n#FinePrintSports #NBA #DifferentHere #PorVida",
   "alt": "The Fine Print NBA standings through Dec 18: both conferences with record, win percentage, games back, points for and against, differential, last 10, streak, wins above or below what the margin predicts, and projected wins. Play-in seeds 7 to 10 are shaded gold, teams outside are gray. Boston lead the East at 20-8; San Antonio lead the West at 23-6.",
   "png": "standings/nba_standings_2026-12-19.png",
   "headline": "NBA standings through Dec 18",
@@ -23,7 +23,7 @@
   "plain": "The Celtics (20-8) lead the East and the Spurs (23-6) lead the West. The Celtics (20-8) have won 8 straight, the best run in the league right now."
  },
  "nba-tonight": {
-  "text": "NBA tonight: 4 games, Saturday Dec 19\n\nThe Lakers arrive in Denver on a 3-game win streak and with the better record. Tip is 9:00 ET.\n\n#FinePrintSports #NBA #LakeShow #MileHighBasketball",
+  "text": "NBA tonight: 4 games, Saturday Dec 19\n\nThe Lakers have won 3 straight and own the better record, 21-6 to Denver's 14-11. They visit the Nuggets at 9:00 ET.\n\n#FinePrintSports #NBA #LakeShow #MileHighBasketball",
   "alt": "The Fine Print NBA schedule for Saturday, Dec 19: 4 games with tip times (ET), records and seeds. Each featured game lists both teams' season numbers, their rank among the 30 teams, and a last-10 trend arrow, with a one-line modeled winner and projected score. Game of the Night: LA Lakers at Denver.",
   "png": "tonight/nba_tonight_2026-12-19.png",
   "headline": "NBA tonight: 4 games, Saturday Dec 19",

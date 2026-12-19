@@ -1,0 +1,12 @@
+{
+  "x": "https://x.com/i/status/2134389325412352058",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n52ersreuu2c",
+  "updated_at": "2026-12-19T20:44:06.888771+00:00",
+  "copy_editor": {
+    "verdict": "PASS",
+    "problems": [],
+    "before": "Panthers 4, Flames 1\n\nCalgary held 58% of offensive zone time and still lost. Open the graphic to see where Florida's chances came from.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Flames #TimeToHunt",
+    "after": "Panthers 4, Flames 1\n\nCalgary held 58% of offensive zone time and still lost. Open the graphic to see where Florida's chances came from.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Flames #TimeToHunt",
+    "model": "claude-sonnet-5-5"
+  }
+}

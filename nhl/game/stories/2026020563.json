@@ -1,0 +1,25 @@
+{
+ "fine_print": "Both teams finished with 3.49 expected goals (xG), a count of how good each shot was. Seattle led 5-on-5 xG 2.98 to 2.55, and Erik Karlsson scored twice, including the 1:52 overtime winner.",
+ "vt": "Replaying every shot at league-average goaltending, Pittsburgh wins 50.8% of the time. Seattle's Daccord allowed 1.51 more goals than expected, and Pittsburgh turned 3.49 expected goals into five.",
+ "post": "By the numbers, both teams had the same scoring chances. Erik Karlsson scored twice, including the overtime winner.",
+ "alt": "Recap graphic for the Penguins 5, Kraken 4 overtime game. Key numbers: both teams finished with 3.49 expected goals. Pittsburgh had 40 shots on goal to Seattle's 34. Seattle's win chance peaked at 68% with 14:54 left. Seattle goalie J. Daccord saved 35 of 40 shots and allowed 1.51 more goals than expected. Erik Karlsson scored twice, including the 1:52 overtime winner.",
+ "calls": [
+  [
+   "68%",
+   "Seattle's best win chance, with 14:54 left"
+  ],
+  [
+   "40-34",
+   "Shots on goal, Pittsburgh over Seattle"
+  ],
+  [
+   "-1.51",
+   "Goals saved above expected by J. Daccord (35 of 40)"
+  ],
+  [
+   "2",
+   "Goals for Erik Karlsson, including the 1:52 OT winner"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

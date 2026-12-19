@@ -1,0 +1,116 @@
+{
+ "text": "Penguins 5, Kraken 4 (OT)\n\nBy the numbers, both teams had the same scoring chances. Erik Karlsson scored twice, including the overtime winner.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #SeaKraken #LetsGoPens",
+ "text_bsky": "Penguins 5, Kraken 4 (OT)\n\nBy the numbers, both teams had the same scoring chances. Erik Karlsson scored twice, including the overtime winner.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #SeaKraken #LetsGoPens",
+ "alt": "Recap graphic for the Penguins 5, Kraken 4 overtime game. Key numbers: both teams finished with 3.49 expected goals. Pittsburgh had 40 shots on goal to Seattle's 34. Seattle's win chance peaked at 68% with 14:54 left. Seattle goalie J. Daccord saved 35 of 40 shots and allowed 1.51 more goals than expected. Erik Karlsson scored twice, including the 1:52 overtime winner.",
+ "game_id": "2026020563",
+ "png": "2026020563.png",
+ "facts": {
+  "game_id": 2026020563,
+  "final": "Kraken 4, Penguins 5 (OT)",
+  "winner": "Pittsburgh",
+  "loser": "Seattle",
+  "home": "Pittsburgh",
+  "away": "Seattle",
+  "game_of_the_night": false,
+  "records_after": {
+   "Seattle": "15-13-6, 36 pts",
+   "Pittsburgh": "15-18-3, 33 pts"
+  },
+  "shots_on_goal": {
+   "Seattle": 34,
+   "Pittsburgh": 40
+  },
+  "unblocked_shots": {
+   "Seattle": 40,
+   "Pittsburgh": 47
+  },
+  "xg_all": {
+   "Seattle": 3.49,
+   "Pittsburgh": 3.49
+  },
+  "xg_5v5": {
+   "Seattle": 2.98,
+   "Pittsburgh": 2.55
+  },
+  "deserve_to_win_pct": {
+   "Seattle": 49.2,
+   "Pittsburgh": 50.8
+  },
+  "pregame_win_chance_pct": {
+   "Seattle": 32,
+   "Pittsburgh": 68
+  },
+  "loser_peak_win_chance": {
+   "pct": 68,
+   "when": "14:54 left"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   80,
+   66,
+   80,
+   64,
+   39,
+   62,
+   34,
+   61,
+   100
+  ],
+  "offensive_zone_time_pct": {
+   "Seattle": 54,
+   "Pittsburgh": 46
+  },
+  "faceoffs_won": {
+   "Seattle": 28,
+   "Pittsburgh": 24
+  },
+  "faceoff_impact_win_chance_points_to_away": -0.9,
+  "power_plays_goals": {
+   "Seattle": "3 (1)",
+   "Pittsburgh": "1 (0)"
+  },
+  "goalies": {
+   "PIT": [
+    {
+     "name": "A. Silovs",
+     "saves": 30,
+     "shots": 34,
+     "gsax": -0.51,
+     "pctile_vs_nhl_starts": 32
+    }
+   ],
+   "SEA": [
+    {
+     "name": "J. Daccord",
+     "saves": 35,
+     "shots": 40,
+     "gsax": -1.51,
+     "pctile_vs_nhl_starts": 15
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Erik Karlsson",
+    "team": "PIT",
+    "game_score": 3.07,
+    "line": "2 goals, 1 assist, 0.29 individual xG, 7 shots"
+   },
+   {
+    "name": "Jordan Eberle",
+    "team": "SEA",
+    "game_score": 2.95,
+    "line": "2 goals, 1 assist, 0.73 individual xG, 6 shots"
+   },
+   {
+    "name": "Matty Beniers",
+    "team": "SEA",
+    "game_score": 2.48,
+    "line": "1 goal, 2 assists, 0.21 individual xG, 2 shots"
+   }
+  ]
+ },
+ "headline": "Penguins 5, Kraken 4 (OT)",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude"
+}

@@ -1,0 +1,113 @@
+{
+ "text": "Predators 5, Rangers 1\n\nNew York's win chance was 58% with 4:30 left in the second. Nashville scored the next four goals. The graphic shows how fast it flipped.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Smashville #NYR",
+ "text_bsky": "Predators 5, Rangers 1\n\nNew York's win chance was 58% with 4:30 left in the second. Nashville scored the next four goals. The graphic shows how fast it flipped.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Smashville #NYR",
+ "alt": "Recap graphic for Nashville 5, New York 1. The Deserve to Win meter gives Nashville 56.3% and New York 43.7%. Expected goals are 3.48 for Nashville and 2.19 for New York. Unblocked shot attempts are tied at 34 each. New York had 58% of offensive-zone time. Korpisalo made 18 saves on 22 shots, and Saros made 18 on 19.",
+ "game_id": "2026020561",
+ "png": "2026020561.png",
+ "facts": {
+  "game_id": 2026020561,
+  "final": "Predators 5, Rangers 1",
+  "winner": "Nashville",
+  "loser": "New York",
+  "home": "New York",
+  "away": "Nashville",
+  "game_of_the_night": false,
+  "records_after": {
+   "Nashville": "18-10-7, 43 pts",
+   "New York": "18-16-2, 38 pts"
+  },
+  "shots_on_goal": {
+   "Nashville": 23,
+   "New York": 19
+  },
+  "unblocked_shots": {
+   "Nashville": 34,
+   "New York": 34
+  },
+  "xg_all": {
+   "Nashville": 3.48,
+   "New York": 2.19
+  },
+  "xg_5v5": {
+   "Nashville": 1.69,
+   "New York": 1.32
+  },
+  "deserve_to_win_pct": {
+   "Nashville": 56.3,
+   "New York": 43.7
+  },
+  "pregame_win_chance_pct": {
+   "Nashville": 41,
+   "New York": 59
+  },
+  "loser_peak_win_chance": {
+   "pct": 58,
+   "when": "4:30 left in the second"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   37,
+   57,
+   32,
+   13,
+   2,
+   0
+  ],
+  "offensive_zone_time_pct": {
+   "Nashville": 42,
+   "New York": 58
+  },
+  "faceoffs_won": {
+   "Nashville": 30,
+   "New York": 26
+  },
+  "faceoff_impact_win_chance_points_to_away": -1.9,
+  "power_plays_goals": {
+   "Nashville": "2 (1)",
+   "New York": "4 (0)"
+  },
+  "goalies": {
+   "NYR": [
+    {
+     "name": "J. Korpisalo",
+     "saves": 18,
+     "shots": 22,
+     "gsax": -1.45,
+     "pctile_vs_nhl_starts": 16
+    }
+   ],
+   "NSH": [
+    {
+     "name": "J. Saros",
+     "saves": 18,
+     "shots": 19,
+     "gsax": 1.19,
+     "pctile_vs_nhl_starts": 79
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Filip Forsberg",
+    "team": "NSH",
+    "game_score": 1.87,
+    "line": "1 goal, 1 assist, 0.29 individual xG, 3 shots"
+   },
+   {
+    "name": "Alexander Kerfoot",
+    "team": "NSH",
+    "game_score": 1.87,
+    "line": "2 assists, 0.00 individual xG, 0 shots"
+   },
+   {
+    "name": "Mavrik Bourque",
+    "team": "NSH",
+    "game_score": 1.58,
+    "line": "1 goal, 1 assist, 0.46 individual xG, 2 shots"
+   }
+  ]
+ },
+ "headline": "Predators 5, Rangers 1",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude"
+}

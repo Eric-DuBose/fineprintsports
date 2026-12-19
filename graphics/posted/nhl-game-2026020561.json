@@ -1,14 +1,14 @@
 {
   "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4yjgp5w2o2d",
-  "updated_at": "2026-12-19T03:02:03.502769+00:00",
+  "updated_at": "2026-12-19T03:41:01.430477+00:00",
   "copy_editor": {
     "verdict": "FIX",
     "problems": [
-      "The closer \"The graphic shows how fast it flipped\" repeats the point and is a filler line pointing at the graphic. Cut it and use a checkable detail instead.",
-      "The hook itself is true and matches the facts: the Rangers peaked at 58% with 4:30 left in the second, and Forsberg, Drury, Bourque and Stamkos scored the next four Nashville goals."
+      "Last sentence, \"The graphic shows how fast it flipped,\" is a one-line closer that adds no fact. Cut it. The 58% peak and the four straight Nashville goals check out against the facts and the graphic."
     ],
     "before": "Predators 5, Rangers 1\n\nNew York's win chance was 58% with 4:30 left in the second. Nashville scored the next four goals. The graphic shows how fast it flipped.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Smashville #NYR",
-    "after": "Predators 5, Rangers 1\n\nNew York's win chance was 58% with 4:30 left in the second. Nashville scored the next four goals, three of them in the third period.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Smashville #NYR",
+    "after": "Predators 5, Rangers 1\n\nNew York's win chance peaked at 58% with 4:30 left in the second. Nashville scored the next four goals, and New York's chance was down to 13% by early in the third.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Smashville #NYR",
     "model": "claude-sonnet-5-5"
-  }
+  },
+  "x": "https://x.com/i/status/2134131862780182996"
 }

@@ -1,0 +1,114 @@
+{
+ "text": "Sabres 4, Canadiens 3 (OT)\n\nMontréal's win chance hit 97% with 1:06 left. Buffalo tied it, then won 13 seconds into overtime. The graphic shows how the chances added up.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Sabrehood",
+ "text_bsky": "Sabres 4, Canadiens 3 (OT)\n\nMontréal's win chance hit 97% with 1:06 left. Buffalo tied it, then won 13 seconds into overtime. The graphic shows how the chances added up.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Sabrehood",
+ "alt": "Recap graphic for Buffalo 4, Montréal 3 in overtime. Montréal's win chance peaked at 97% with 1:06 left in regulation. Buffalo had 34 shots on goal to Montréal's 26, and 2.79 expected goals to Montréal's 3.39. Replaying every shot at league-average goaltending, Montréal wins 59.9% of the time. Dobes saved 30 of 34 shots for -1.21 goals saved above expected. Ellis saved 23 of 26 for Buffalo.",
+ "game_id": "2026020559",
+ "png": "2026020559.png",
+ "facts": {
+  "game_id": 2026020559,
+  "final": "Canadiens 3, Sabres 4 (OT)",
+  "winner": "Buffalo",
+  "loser": "Montréal",
+  "home": "Buffalo",
+  "away": "Montréal",
+  "game_of_the_night": false,
+  "records_after": {
+   "Montréal": "17-12-7, 41 pts",
+   "Buffalo": "17-13-5, 39 pts"
+  },
+  "shots_on_goal": {
+   "Montréal": 26,
+   "Buffalo": 34
+  },
+  "unblocked_shots": {
+   "Montréal": 34,
+   "Buffalo": 44
+  },
+  "xg_all": {
+   "Montréal": 3.39,
+   "Buffalo": 2.79
+  },
+  "xg_5v5": {
+   "Montréal": 2.69,
+   "Buffalo": 1.41
+  },
+  "deserve_to_win_pct": {
+   "Montréal": 59.9,
+   "Buffalo": 40.1
+  },
+  "pregame_win_chance_pct": {
+   "Montréal": 50,
+   "Buffalo": 50
+  },
+  "loser_peak_win_chance": {
+   "pct": 97,
+   "when": "1:06 left"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   32,
+   17,
+   28,
+   7,
+   19,
+   51,
+   100
+  ],
+  "offensive_zone_time_pct": {
+   "Montréal": 45,
+   "Buffalo": 55
+  },
+  "faceoffs_won": {
+   "Montréal": 33,
+   "Buffalo": 23
+  },
+  "faceoff_impact_win_chance_points_to_away": -2.5,
+  "power_plays_goals": {
+   "Montréal": "2 (0)",
+   "Buffalo": "3 (1)"
+  },
+  "goalies": {
+   "BUF": [
+    {
+     "name": "C. Ellis",
+     "saves": 23,
+     "shots": 26,
+     "gsax": 0.39,
+     "pctile_vs_nhl_starts": 58
+    }
+   ],
+   "MTL": [
+    {
+     "name": "J. Dobes",
+     "saves": 30,
+     "shots": 34,
+     "gsax": -1.21,
+     "pctile_vs_nhl_starts": 19
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Rasmus Dahlin",
+    "team": "BUF",
+    "game_score": 2.15,
+    "line": "3 assists, 0.37 individual xG, 4 shots"
+   },
+   {
+    "name": "Tage Thompson",
+    "team": "BUF",
+    "game_score": 2.13,
+    "line": "1 goal, 2 assists, 0.14 individual xG, 2 shots"
+   },
+   {
+    "name": "Zach Benson",
+    "team": "BUF",
+    "game_score": 2.05,
+    "line": "1 goal, 1 assist, 0.38 individual xG, 4 shots"
+   }
+  ]
+ },
+ "headline": "Sabres 4, Canadiens 3 (OT)",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude"
+}

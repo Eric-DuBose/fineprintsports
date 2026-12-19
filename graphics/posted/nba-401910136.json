@@ -1,0 +1,12 @@
+{
+  "x": "https://x.com/i/status/2134120788806529104",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4yj5r2fl52t",
+  "updated_at": "2026-12-19T02:57:03.342270+00:00",
+  "copy_editor": {
+    "verdict": "PASS",
+    "problems": [],
+    "before": "Celtics 144, Jazz 129\n\nBoston's win chance fell to 56% with 2:10 left in the first quarter. Then Boston ran off 16 straight points.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #DifferentHere #TakeNote",
+    "after": "Celtics 144, Jazz 129\n\nBoston's win chance fell to 56% with 2:10 left in the first quarter. Then Boston ran off 16 straight points.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #DifferentHere #TakeNote",
+    "model": "claude-sonnet-5-5"
+  }
+}

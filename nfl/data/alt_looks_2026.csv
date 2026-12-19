@@ -1,0 +1,29 @@
+game_id,team,look,helmet,status,logo_differs,alt_logo,accent,note
+2026_15_SF_LAC,SF,1994 throwback (white),gold,confirmed,unverified,,,Throwback set; check whether the helmet mark differs from today's oval
+2026_15_SEA_PHI,PHI,Black alternate,black,confirmed,no,,#000000,
+2026_15_CHI_BUF,BUF,Red helmet,red,confirmed,no,,#C60C30,Replaced the planned Nickel City gray alternate; charging buffalo on a red shell
+2026_15_CIN_CAR,CAR,Black with silver helmet,silver,confirmed,no,,,
+2026_15_NO_TB,TB,All pewter,pewter,confirmed,unverified,,,Source describes a red wordmark and red ship shoulder logos
+2026_15_ATL_WAS,WAS,Hail Raiser (all black),black,confirmed,unverified,,#000000,Gold W on a black helmet
+2026_15_DET_MIN,MIN,Rivalries,matte purple,confirmed,unverified,,,Ivory horn on the helmet
+2026_16_HOU_PHI,PHI,Kelly Green throwback,kelly green,confirmed,yes,,,Throwback eagle mark; needs its own logo file
+2026_16_GB_CHI,CHI,Rivalries,orange,confirmed,unverified,,,Orange helmet; revamped BEARS wordmark on the bumper
+2026_16_BUF_DEN,BUF,Red helmet,red,confirmed,no,,#C60C30,
+2026_16_BUF_DEN,DEN,Midnight Navy,navy,confirmed,unverified,,,
+2026_16_LA_SEA,LA,Midnight Mode,,confirmed,unverified,,,
+2026_16_LA_SEA,SEA,Rivalries,,confirmed,unverified,,,
+2026_16_CIN_IND,IND,Indiana Nights,,confirmed,unverified,,,
+2026_16_WAS_MIN,MIN,Winter Warrior,,confirmed,unverified,,,
+2026_16_ARI_NO,NO,White alternate,white,confirmed,unverified,,,
+2026_16_NE_NYJ,NYJ,Rivalries,,confirmed,unverified,,,
+2026_16_JAX_DAL,JAX,Black,,expected,no,,#000000,
+2026_16_JAX_DAL,DAL,Arctic White,,confirmed,unverified,,,
+2026_16_NYG_DET,DET,Black,,expected,unverified,,#000000,
+2026_17_KC_LAC,LAC,Super Chargers (navy),,listed,unverified,,,
+2026_17_BUF_MIA,MIA,Dark Water,,listed,unverified,,,
+2026_17_MIN_NYJ,MIN,Winter Warrior,,expected,unverified,,,
+2026_17_PHI_SF,SF,1994 throwback (red),,listed,unverified,,,
+2026_18_NYJ_BUF,BUF,Red alternate,red,listed,no,,#C60C30,
+2026_18_LAC_DEN,DEN,Throwback,,listed,yes,,,Throwback D mark; needs its own logo file
+2026_18_PIT_BAL,BAL,Darkness Falls,,expected,unverified,,,
+2026_18_TEN_HOU,HOU,Blue alternate,,expected,unverified,,,

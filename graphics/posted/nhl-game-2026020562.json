@@ -1,0 +1,12 @@
+{
+  "x": "https://x.com/i/status/2134117529215742153",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4yiglm7de2z",
+  "updated_at": "2026-12-19T02:44:05.895742+00:00",
+  "copy_editor": {
+    "verdict": "PASS",
+    "problems": [],
+    "before": "Flyers 5, Red Wings 2\n\nOur model gave Detroit a 74% chance to win with 4:54 left in the first. Philadelphia still won, and the graphic shows how the game turned.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #LGRW #LetsGoFlyers",
+    "after": "Flyers 5, Red Wings 2\n\nOur model gave Detroit a 74% chance to win with 4:54 left in the first. Philadelphia still won, and the graphic shows how the game turned.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #LGRW #LetsGoFlyers",
+    "model": "claude-sonnet-5-5"
+  }
+}

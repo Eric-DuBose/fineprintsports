@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2134311291275633011",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4zthdxtrl2d",
+  "updated_at": "2026-12-19T15:34:02.523906+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Story restates the graphic's game-of-the-night label and time instead of giving a hook; it adds nothing a fan can't see at a glance.",
+      "The Montreal-to-3rd line is conditional and hard to parse in one read, so it makes a weak hook.",
+      "The graphic and facts show a better true hook: Minnesota (1st in the Central, won 3 straight) hosts Montreal, which lost in OT in Buffalo last night."
+    ],
+    "before": "NHL today: 9 games, Saturday Dec 19\n\nGame of the Night: Montreal at Minnesota, 7:00 ET. A Canadiens win moves them into 3rd in the Atlantic if Tampa Bay loses in regulation.\n\nTonight's Fine Print ⬇️\n#FinePrintSports #NHL #GoHabsGo #MNWild #GoBolts",
+    "after": "NHL today: 9 games, Saturday Dec 19\n\nMontreal lost in OT in Buffalo last night and now visits first-place Minnesota, which has won 3 straight. Our model gives the Wild a 58% chance.\n\nTonight's Fine Print ⬇️\n#FinePrintSports #NHL #GoHabsGo #MNWild #GoBolts",
+    "model": "claude-sonnet-5-5"
+  }
+}

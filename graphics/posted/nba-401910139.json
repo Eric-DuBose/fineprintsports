@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2134133418673733872",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4ylxir7d32z",
+  "updated_at": "2026-12-19T03:47:14.548061+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Story line says the 20% chance was Toronto's but never says they were trailing, and the second sentence reads as a staged cause-and-effect twist without saying what the turnover led to.",
+      "The turnover's consequence (stolen by Collin Murray-Boyles, Quickley's free throws closed it) is in the facts and is the actual hook, so it should be stated.",
+      "Bad pass is also the graphic's headline kicker, so repeating it adds little; the comeback is the story."
+    ],
+    "before": "Raptors 115, Warriors 112\n\nToronto had a 20% chance with 9:14 left in the fourth. Then Gary Payton II threw a bad pass with 33 seconds left.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #WeTheNorth #DubNation",
+    "after": "Raptors 115, Warriors 112\n\nToronto was down 7 with a 20% chance in the fourth. Gary Payton II's bad pass at 0:33 was stolen by Collin Murray-Boyles, and Immanuel Quickley's two free throws closed it.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #WeTheNorth #DubNation",
+    "model": "claude-sonnet-5-5"
+  }
+}

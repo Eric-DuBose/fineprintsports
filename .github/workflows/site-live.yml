@@ -42,7 +42,7 @@ jobs:
           cache: pip
           cache-dependency-path: nfl/requirements.txt
       - run: pip install -r nfl/requirements.txt
-      - name: Build the sport data (NHL, NFL, NBA: season to date plus game pages)
+      - name: Build the sport data (NHL, NFL, NBA, season to date plus game pages)
         run: python3 site/scripts/build_live.py ${{ inputs.end && format('--end {0}', inputs.end) || '' }}
       - uses: actions/setup-node@v4
         with:

@@ -1,0 +1,10 @@
+---
+import Sport from "../../layouts/Sport.astro";
+import { SPORTS, type Sport as S } from "../../data/sports";
+
+export function getStaticPaths() {
+  return SPORTS.filter((s) => s.app).map((s) => ({ params: { sport: s.slug }, props: { s } }));
+}
+const { s } = Astro.props as { s: S };
+---
+<Sport s={s} section="previews" view="previews" title={`${s.name}: Previews`} />

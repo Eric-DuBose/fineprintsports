@@ -44,10 +44,24 @@ for gid in wk.game_id:
         lo, hi = np.percentile(vals, 1), np.percentile(vals, 99)
         h_, e_ = np.histogram(np.clip(vals, lo, hi), bins=40, range=(lo, hi))
         rare.append(dict(label=lab, share=r(share), value=r(v), low_rare=bool(low), text=sent, hist=h_.tolist(), lo=r(lo), hi=r(hi), n=len(vals)))
+    for x in rare:   # the recap rounds the spread miss to a whole number; show half points the way our lines are written
+        if x["label"] == "VS. THE SPREAD" and x["value"] is not None:
+            hv = round(float(x["value"]) * 2) / 2
+            ht = (str(int(hv)) if hv >= 1 or hv == 0 else "") + ("½" if hv % 1 else "")
+            x["text"] = re.sub(r"Missed by \d+;", f"Missed by {ht};", x["text"])
     pts = M["pts"]
     who = [dict(name=x["name"], team=x.team, pos=x.pos, grp=x.grp, pct=r(x.pct, 1), wpct=r(x.wpct, 1), epa=r(x.epa, 2), wpa=r(x.wpa, 4))
            for _, x in pts.iterrows()]
     PLY = M["PLY"]
+    SUF = {"Sr.", "Jr.", "II", "III", "IV"}
+    def fix_name(n, t):   # the recap keeps only the last word, so "Marvin Harrison Sr." comes out as "Sr."
+        parts = []
+        for p_ in str(n).split(" + "):
+            if p_ in SUF:
+                full = [str(x) for x in PLY[PLY.team == t]["name"] if str(x).endswith(" " + p_)]
+                if full: p_ = full[0].split(" ")[-2].split(".")[-1]
+            parts.append(p_)
+        return " + ".join(parts)
     impact = {t: [dict(name=x["name"], pos=x.pos, epa=r(x.epa, 2), wpa=r(x.wpa, 4)) for _, x in PLY[PLY.team == t].sort_values("imp", ascending=False).head(5).iterrows()] for t in T2}
     phases = {}
     for ph in ("OFFENSE", "DEFENSE", "SPECIAL TEAMS"):
@@ -69,7 +83,7 @@ for gid in wk.game_id:
                verdict=M["STORY"].get("verdict") or M["auto_head"], hero=[list(h) for h in M["hero"][:4]],
                pre_w=r(M["pre_w"]), min_w=r(M["min_w"]), upset_rank=M["upset_rank"], ng=M["NG"],
                plays=plays, drives=drives, turning=[[s[0], s[1], r(s[2]), r(s[3])] for s in M["steps"]], tp_title=M["tp_title"], tp_cap=strip(M["tp_cap"]),
-               rarity=rare, rows=[[pn, {t: [v[0], v[1], r(v[2], 2)] for t, v in d.items()}] for pn, d in M["rows"]],
+               rarity=rare, rows=[[pn, {t: [fix_name(v[0], t), v[1], r(v[2], 2)] for t, v in d.items()}] for pn, d in M["rows"]],
                who=who, impact=impact, phases=phases, units=units, DW=r(M["DW"]), xpts={k: r(v, 1) for k, v in M["DTI"].get("xpts", {}).items()},
                n_poss=M["DTI"].get("n_poss"), potg=[M["potg"]["name"], M["potg"].team, r(M["potg"].wpa, 4), r(M["potg"].epa, 2), M["potg_why"]],
                best_in_loss=([M["best_loss"]["name"], M["best_loss"].team, r(M["best_loss"].wpa, 4), r(M["best_loss"].epa, 2)] if M["best_loss"] is not None else None),

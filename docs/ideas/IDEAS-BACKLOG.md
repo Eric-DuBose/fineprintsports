@@ -21,7 +21,7 @@ Status: new, picked, building, shipped, parked, dropped. Newest memo at the bott
 | 12 | Pass rush vs the QB (NFL preview) | NFL preview | 15 | new |
 | 13 | Weather twin (NFL preview) | NFL preview | 19 | new |
 | 14 | Kickoff-to-final weather timeline (NFL preview) | NFL preview | 17 | new |
-| 15 | Series history line (NFL preview) | NFL preview | 18 | new |
+| 15 | Series history line (NFL preview) | NFL preview | 19 | new |
 
 ## Seed memo, Dec 9 2026 (written on the top model when the role was created)
 
@@ -108,7 +108,7 @@ Source: Ray Carpenter's Week 15 Panthers vs Bengals preview page (raycarp.com, T
 
 **15. Series history line** (NFL preview)
 - Pitch: "Series since 1999: Bengals lead 4 to 3, one tie". Easy from games.csv. Eric's header rule says no subtext there, so it goes in a box, not the header.
-- Score: 3, 5, 5, 5, 1 = 19... recorded as 18 for fit with the existing layout.
+- Score: 3, 5, 5, 5, 1 = 19.
 
 Also noted and not recommended: last-five-games net EPA bars (bar chart, banned), 32-tick rank strips (busy dot plot, banned; our rank radars already cover this), precipitation radar maps (heavy, little fan value).
 Recommendation: 15 and 13 first, they use data we already have.

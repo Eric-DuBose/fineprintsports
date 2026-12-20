@@ -1,0 +1,20 @@
+{
+ "kicker": "SEATTLE ANSWERED A 73-YARD TOUCHDOWN",
+ "deck": "Philadelphia led 17-9 midway through the third quarter after DeVonta Smith's 73-yard touchdown. Sam Darnold threw two touchdown passes from there, and Seattle's defense ended it with an interception at its own 2.",
+ "post": "Seattle scored the last 16 points. Its biggest play came before halftime: a 4th-and-1 stop that did more for its win chance than either touchdown.",
+ "verdict": "Seattle won all three units.",
+ "turning_caption": "<b>The biggest swing:</b> down 10-6 with 1:07 left in the first half, Seattle stopped Milton on 4th-and-1 at its own 11, with Leonard Williams making the tackle. Win chance went from 63% to 79% (+16 points), more than either Darnold touchdown pass added.",
+ "phase": {
+  "OFFENSE": "Seattle averaged +0.23 EPA per play to Philadelphia's +0.14, and its backs ran 24 times for 109 yards.",
+  "DEFENSE": "Seattle had 4 sacks to 2, the 4th-and-1 stop, and Emmanwori's interception at its own 2.",
+  "SPECIAL TEAMS": "Myers made all 4 field goals, from 25 to 45 yards. Philadelphia had more return yards, 163 to 77."
+ },
+ "written_by": "claude-opus-5-5",
+ "swing_ids": [
+  1502,
+  1754,
+  2242,
+  2471,
+  2576
+ ]
+}

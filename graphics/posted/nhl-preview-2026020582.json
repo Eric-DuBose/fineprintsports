@@ -1,0 +1,69 @@
+{
+  "x": [],
+  "bluesky": [
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n54x3k5po42z",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n54x3ltfjq23",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n54x3nd2te2z",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n54x3oql6u2n"
+  ],
+  "bsky_refs": [
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n54x3k5po42z",
+      "cid": "bafyreih3zogjoegdboj5k6jicze6usdpnmfrfhcmvidgf2ycxnl5oyhbwi"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n54x3ltfjq23",
+      "cid": "bafyreibcu3x6t7dmq3gj7i4aib6h3kbkpebwiwbas7vmswhqc5sqlvjk7a"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n54x3nd2te2z",
+      "cid": "bafyreicqsthdhnrxml37kctrh6yagnx3cpnvcaea6eu5zfbctnok7bxg5y"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n54x3oql6u2n",
+      "cid": "bafyreifbqvqf45z7g5zqpc3426mrlhw5d2r5db3zt56o5en6vnxcxx5bji"
+    }
+  ],
+  "bluesky_done": true,
+  "updated_at": "2026-12-20T21:17:05.053064+00:00",
+  "copy_editor": [
+    {
+      "verdict": "FIX",
+      "problems": [
+        "Story repeats the game, time and venue already covered by the graphic headline and subhead; the post is the first in the thread so game info is OK, but the 14-1 and 4-15-2 records are the card's headline numbers and are fine.",
+        "Story is three flat sentences that string together facts without a hook; the lost-two-straight fact is checked (L to NSH, L to PHI) and the 5-2 Oct 6 win is checked, but the Oct 6 game was at home for the Rangers, and this game is at the Islanders, so it reads as a vague history line.",
+        "Graphic shows a pick, win chance and projected score; the rules say captions must not name those. The story correctly avoids them, so no change needed there.",
+        "Story is 3 sentences, over the one-or-two sentence limit."
+      ],
+      "before": "🧵 1/4\nRangers at Islanders, 7:00 PM ET at UBS Arena. The Rangers are 14-1 when they score first and 4-15-2 when they don't. They have lost two straight and beat the Islanders 5-2 on Oct 6.\n#NYR #Isles #NHL",
+      "after": "🧵 1/4\n\nThe Rangers are 14-1 when they score first and 4-15-2 when they don't. They have lost two straight, but beat the Islanders 5-2 on Oct 6.\n\n#NYR #Isles #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "FIX",
+      "problems": [
+        "The story repeats the graphic's subhead almost word for word (21 of 35, 7th; 15 of 36, 24th). The caption rules say not to repeat the headline in the story line.",
+        "\"The Rangers have in 15 of 36\" is clumsy and takes a second read.",
+        "\"Blown just 3 leads, the fewest in the league\" is checkable (3 losses after leading, 1st), but \"blown leads\" should match the graphic's wording, \"losses after leading\". The fewest is rank 1, so it holds.",
+        "Missing the hook: the Rangers are 14-1-0 when they score first, so the first goal matters a lot to them."
+      ],
+      "before": "🧵 2/4\nThe Islanders have scored first in 21 of 35 games, 7th in the NHL. The Rangers have in 15 of 36, 24th. The Rangers have also blown just 3 leads, the fewest in the league.\n#NYR #Isles #NHL",
+      "after": "🧵 2/4\n\nThe Rangers are 14-1-0 when they score first, best in the NHL. They are 4-15-2 when the Islanders-style start goes the other way. Only 3 of their losses came after leading.\n\n#NYR #Isles #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "PASS",
+      "problems": [],
+      "before": "🧵 3/4\nThe Islanders' goalies have saved 25.3 more goals than an average goalie would on the same shots, 1st in the NHL. The Rangers are 7th in good looks at 5-on-5 but 27th in share of goals.\n#NYR #Isles #NHL",
+      "after": "🧵 3/4\nThe Islanders' goalies have saved 25.3 more goals than an average goalie would on the same shots, 1st in the NHL. The Rangers are 7th in good looks at 5-on-5 but 27th in share of goals.\n#NYR #Isles #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "PASS",
+      "problems": [],
+      "before": "🧵 4/4\nThe Rangers' penalty kill is 6th for the season at 82% but 70% over the last 10. The Islanders' power play ranks 30th at 16%. The Rangers' power play is at 30% over the last 10.\n#NYR #Isles #NHL",
+      "after": "🧵 4/4\nThe Rangers' penalty kill is 6th for the season at 82% but 70% over the last 10. The Islanders' power play ranks 30th at 16%. The Rangers' power play is at 30% over the last 10.\n#NYR #Isles #NHL",
+      "model": "claude-sonnet-5-5"
+    }
+  ]
+}

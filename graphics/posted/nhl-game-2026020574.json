@@ -1,0 +1,17 @@
+{
+  "x": "https://x.com/i/status/2134494291846119436",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5343ntgmj2v",
+  "updated_at": "2026-12-20T03:41:13.361348+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Second sentence is wrong: Winnipeg's goalies (Daws 11 of 12, Skinner 19 of 20) stopped 30 of 32 is false. Winnipeg faced 32 shots and allowed 2 goals, so 30 of 32 matches by coincidence, but the data shows Dallas's Oettinger, who stopped 24 of 27, is the goalie the graphic highlights.",
+      "Caption says 'The graphic shows how...' which is filler and does not give the hook.",
+      "Dallas outshot Winnipeg 32-28 repeats a stat already in the graphic and is a weak hook for a game Winnipeg won; the stronger true hook is Dallas peaking at 72% early and still losing, plus the shot-share story.",
+      "Dallas's 72% peak is attributed to 'early in the first period' but the facts say 7:48 left in the first, which is mid-period."
+    ],
+    "before": "Jets 4, Stars 2\n\nDallas outshot Winnipeg 32-28 and had a 72% win chance early in the first period. The graphic shows how Winnipeg's goalies stopped 30 of 32.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #TexasHockey #GoJetsGo",
+    "after": "Jets 4, Stars 2\n\nDallas had a 72% win chance with 7:48 left in the first and outshot Winnipeg 32-28. Winnipeg scored four anyway, and Oettinger saved 24 of 27.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #TexasHockey #GoJetsGo",
+    "model": "claude-sonnet-5-5"
+  }
+}

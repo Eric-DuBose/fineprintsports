@@ -1,0 +1,122 @@
+{
+ "game_id": 2026020578,
+ "date": "2026-12-20",
+ "game": "TBL@DET",
+ "start_utc": "2026-12-20 22:00:00+00:00",
+ "posts": [
+  {
+   "png": "out/preview/2026-12-20_TBL_at_DET/inventory/01_pick.png",
+   "text": "🧵 1/4\nTampa Bay at Detroit, 5:00 PM ET at Little Caesars Arena. The Red Wings have won 2 of their last 10 and are giving up 3.8 goals a game. Tampa Bay won 5-1 in Toronto last night.\n#GoBolts #LGRW #NHL",
+   "text_bsky": "🧵 1/4\nTampa Bay at Detroit, 5:00 PM ET at Little Caesars Arena. The Red Wings have won 2 of their last 10 and are giving up 3.8 goals a game. Tampa Bay won 5-1 in Toronto last night.\n#GoBolts #LGRW #NHL",
+   "alt": "Grid of the most likely final scores for Tampa Bay at Detroit, with the single most likely score highlighted."
+  },
+  {
+   "png": "out/preview/2026-12-20_TBL_at_DET/inventory/08_little.png",
+   "text": "🧵 2/4\nTampa Bay has lost 3 games after leading, fewest in the NHL. Detroit has lost 12 and is 3-7-4 in one-goal games, last in the league.\n#GoBolts #LGRW #NHL",
+   "text_bsky": "🧵 2/4\nTampa Bay has lost 3 games after leading, fewest in the NHL. Detroit has lost 12 and is 3-7-4 in one-goal games, last in the league.\n#GoBolts #LGRW #NHL",
+   "alt": "Eight season stats with league ranks. Tampa Bay has lost 3 games after leading, 1st, and is 17-1-1 when scoring first, 2nd. Detroit has lost 12 after leading, 29th, and is 3-7-4 in one-goal games, 32nd."
+  },
+  {
+   "png": "out/preview/2026-12-20_TBL_at_DET/inventory/05_ladder.png",
+   "text": "🧵 3/4\nDetroit takes more 5-on-5 shots than most teams, 10th in share, but ranks 27th in share of goals. Tampa Bay is 3rd in shots and 6th in goals.\n#GoBolts #LGRW #NHL",
+   "text_bsky": "🧵 3/4\nDetroit takes more 5-on-5 shots than most teams, 10th in share, but ranks 27th in share of goals. Tampa Bay is 3rd in shots and 6th in goals.\n#GoBolts #LGRW #NHL",
+   "alt": "League ranks out of 32. Detroit is 10th in 5-on-5 shot share, 28th in high-quality shot share and 27th in 5-on-5 goal share. Tampa Bay is 3rd in shot share, 7th in high-quality shot share and 6th in goal share."
+  },
+  {
+   "png": "out/preview/2026-12-20_TBL_at_DET/inventory/06_special.png",
+   "text": "🧵 4/4\nTampa Bay's power play ranks 23rd and meets Detroit's kill, which ranks 29th. Detroit's power play is 19th and meets Tampa Bay's 14th-ranked kill.\n#GoBolts #LGRW #NHL",
+   "text_bsky": "🧵 4/4\nTampa Bay's power play ranks 23rd and meets Detroit's kill, which ranks 29th. Detroit's power play is 19th and meets Tampa Bay's 14th-ranked kill.\n#GoBolts #LGRW #NHL",
+   "alt": "Each power play against the penalty kill it meets. Tampa Bay's power play ranks 23rd and Detroit's penalty kill 29th. Detroit's power play ranks 19th and Tampa Bay's penalty kill 14th."
+  }
+ ],
+ "built_utc": "2026-12-20T19:13:41.022331+00:00",
+ "status": "auto",
+ "needs_review": [],
+ "facts": {
+  "pick": "TBL 54%",
+  "final": "2-3",
+  "model": "v3"
+ },
+ "copy": {
+  "day": "Sun Dec 20",
+  "through_day": 19,
+  "when": "Tonight · 5:00 PM ET · Detroit · ESPN+",
+  "headline": "Detroit is 10th in shots, 27th in goals",
+  "storyline": "Detroit is 2-6-2 in its last 10 and allowing 3.8 goals a game. Tampa Bay is 15 points ahead and has lost only 3 games after leading, fewest in the NHL.",
+  "stakes": "A point for Detroit moves the Red Wings past Toronto into 7th in the Atlantic. Either result keeps Tampa Bay 3rd in the Atlantic.",
+  "context": "<p>Detroit has won 2 of its last 10 and lost 5-2 at Philadelphia in its last game.</p><p>Tampa Bay won 5-1 in Toronto last night and 4-3 in overtime against Calgary the game before. Either result keeps the Lightning 3rd in the Atlantic.</p><p>A point for Detroit moves the Red Wings past Toronto into 7th in the Atlantic.</p>",
+  "headline_card": "Detroit has won 2 of its last 10 games.",
+  "v2_pick_line": "Detroit is 2-6-2 with 3.8 goals allowed a game in that stretch. Tampa Bay won 5-1 in Toronto last night. The teams split two games this season.",
+  "storyline_card": "Detroit is 2-6-2 with 3.8 goals allowed a game in that stretch. Tampa Bay won 5-1 in Toronto last night. The teams split two games this season.",
+  "xg_title": "Detroit has scored 16 fewer goals than its chances",
+  "xg_line": "This season Detroit's chances were worth 3.01 goals a game and it scored 2.54. Tampa Bay's were worth 3.37 and it scored 3.23.",
+  "little_keys": [
+   "blown_leads",
+   "win_scoring_first",
+   "one_goal",
+   "led_after_2",
+   "trailed_after_2",
+   "lead_pct",
+   "home",
+   "pen_diff"
+  ],
+  "x_thread": [
+   [
+    "pick"
+   ],
+   [
+    "little"
+   ],
+   [
+    "ladder"
+   ],
+   [
+    "special"
+   ]
+  ],
+  "posts": [
+   {
+    "text": "Tampa Bay at Detroit, 5:00 PM ET at Little Caesars Arena. The Red Wings have won 2 of their last 10 and are giving up 3.8 goals a game. Tampa Bay won 5-1 in Toronto last night.",
+    "text_bsky": "Tampa Bay at Detroit, 5:00 PM ET at Little Caesars Arena. The Red Wings have won 2 of their last 10 and are giving up 3.8 goals a game. Tampa Bay won 5-1 in Toronto last night.",
+    "alt": "Grid of the most likely final scores for Tampa Bay at Detroit, with the single most likely score highlighted."
+   },
+   {
+    "text": "Tampa Bay has lost 3 games after leading, fewest in the NHL. Detroit has lost 12 and is 3-7-4 in one-goal games, last in the league.",
+    "text_bsky": "Tampa Bay has lost 3 games after leading, fewest in the NHL. Detroit has lost 12 and is 3-7-4 in one-goal games, last in the league.",
+    "alt": "Eight season stats with league ranks. Tampa Bay has lost 3 games after leading, 1st, and is 17-1-1 when scoring first, 2nd. Detroit has lost 12 after leading, 29th, and is 3-7-4 in one-goal games, 32nd."
+   },
+   {
+    "text": "Detroit takes more 5-on-5 shots than most teams, 10th in share, but ranks 27th in share of goals. Tampa Bay is 3rd in shots and 6th in goals.",
+    "text_bsky": "Detroit takes more 5-on-5 shots than most teams, 10th in share, but ranks 27th in share of goals. Tampa Bay is 3rd in shots and 6th in goals.",
+    "alt": "League ranks out of 32. Detroit is 10th in 5-on-5 shot share, 28th in high-quality shot share and 27th in 5-on-5 goal share. Tampa Bay is 3rd in shot share, 7th in high-quality shot share and 6th in goal share."
+   },
+   {
+    "text": "Tampa Bay's power play ranks 23rd and meets Detroit's kill, which ranks 29th. Detroit's power play is 19th and meets Tampa Bay's 14th-ranked kill.",
+    "text_bsky": "Tampa Bay's power play ranks 23rd and meets Detroit's kill, which ranks 29th. Detroit's power play is 19th and meets Tampa Bay's 14th-ranked kill.",
+    "alt": "Each power play against the penalty kill it meets. Tampa Bay's power play ranks 23rd and Detroit's penalty kill 29th. Detroit's power play ranks 19th and Tampa Bay's penalty kill 14th."
+   }
+  ],
+  "hashtags": "#GoBolts #LGRW",
+  "written_by": "claude-sonnet-5-5",
+  "v2_ladder_title": "Detroit is 10th in shots and 27th in goals at 5-on-5",
+  "v2_ladder_line": "Detroit's share of 5-on-5 shots ranks 10th and its share of goals 27th. Tampa Bay is 3rd in shots and 6th in goals.",
+  "v2_little_title": "Tampa Bay has blown 3 leads. Detroit has blown 12.",
+  "v2_little_line": "Tampa Bay is 17-1-1 when it scores first, 2nd in the league. Detroit is 3-7-4 in one-goal games, last in the league.",
+  "v2_finish_title": "Detroit has fallen short of its chances every month",
+  "v2_finish_line": "Goals minus the goals the chances usually produce. Detroit is down 7.7 in October, 3.9 in November and 4.7 in December. Tampa Bay is down 5.0 overall.",
+  "v2_funnel_title": "Similar shot volume. Tampa Bay's shots are better.",
+  "v2_funnel_line": "At 5-on-5, both teams take about 34 shot attempts a game. Tampa Bay makes 11.2% high-quality and scores 2.26 a game. Detroit makes 9.0% and scores 1.77.",
+  "v2_special_title": "Tampa Bay's power play meets the 29th-ranked kill",
+  "v2_special_line": "Tampa Bay's power play ranks 23rd and Detroit's kill 29th. Detroit's power play ranks 19th and Tampa Bay's kill 14th.",
+  "v2_goalies_title": "Both expected goalies have slipped over the last 10",
+  "v2_goalies_line": "Over the last 10, Hildeby has saved 2.4 fewer goals than an average goalie would on the same shots, Tarasov 3.1 fewer. Neither starter is confirmed.",
+  "card2_title": "",
+  "card2_line": "",
+  "card3_title": "",
+  "card3_line": "",
+  "card4_title": "",
+  "card4_line": "",
+  "card5_title": "",
+  "card5_line": ""
+ }
+}

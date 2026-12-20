@@ -1,0 +1,15 @@
+{
+  "x": "https://x.com/i/status/2134480053618540753",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n52ywibok32z",
+  "updated_at": "2026-12-20T02:44:38.601004+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "The closer \"The graphic has every swing.\" is a filler one-line closer and adds no fact.",
+      "The story leaves out that two of the three late goals were empty-net goals, which the graphic shows and which a fan needs to read the comeback correctly."
+    ],
+    "before": "Blues 5, Capitals 2\n\nWashington had a 62% win chance with 7:18 left in the second. St. Louis scored three times in 2:08 late in the third. The graphic has every swing.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #STLBlues #ALLCAPS",
+    "after": "Blues 5, Capitals 2\n\nWashington's win chance peaked at 62% in the second. St. Louis then scored three times in 2:08 late in the third, the last two into an empty net.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #STLBlues #ALLCAPS",
+    "model": "claude-sonnet-5-5"
+  }
+}

@@ -1,0 +1,122 @@
+{
+ "game_id": 2026020581,
+ "date": "2026-12-20",
+ "game": "NSH@NJD",
+ "start_utc": "2026-12-21 00:00:00+00:00",
+ "posts": [
+  {
+   "png": "out/preview/2026-12-20_NSH_at_NJD/inventory/01_pick.png",
+   "text": "🧵 1/4\nNashville at New Jersey, 7:00 PM ET at Prudential Center. New Jersey is 9-1 in its last 10 and has scored 47 goals in December on chances worth 33. Nashville won 5-1 at the Rangers on Friday.\n#Smashville #NJDevils #NHL",
+   "text_bsky": "🧵 1/4\nNashville at New Jersey, 7:00 PM ET at Prudential Center. New Jersey is 9-1 in its last 10 and has scored 47 goals in December on chances worth 33. Nashville won 5-1 at the Rangers on Friday.\n#Smashville #NJDevils #NHL",
+   "alt": "Grid of the most likely final scores for Nashville at New Jersey. The card shows our pick, the win chance and the projected final score."
+  },
+  {
+   "png": "out/preview/2026-12-20_NSH_at_NJD/inventory/08_little.png",
+   "text": "🧵 2/4\nNew Jersey is +17 in first periods, best in the NHL, and 10-2-0 in one-goal games, also best. Nashville has lost 11 games after leading, 27th in the league. New Jersey has lost 4.\n#Smashville #NJDevils #NHL",
+   "text_bsky": "🧵 2/4\nNew Jersey is +17 in first periods, best in the NHL, and 10-2-0 in one-goal games, also best. Nashville has lost 11 games after leading, 27th in the league. New Jersey has lost 4.\n#Smashville #NJDevils #NHL",
+   "alt": "Eight season stats with league ranks. New Jersey is 1st in share of game time leading at 50%, 1st in first-period goal difference at +17, 1st in one-goal games at 10-2-0, 1st in overtime and shootouts at 6-0-0, and 1st in power plays drawn minus given at +27. Nashville has lost 11 games after leading, 27th, and is 22nd in one-goal games at 7-4-7."
+  },
+  {
+   "png": "out/preview/2026-12-20_NSH_at_NJD/inventory/05_ladder.png",
+   "text": "🧵 3/4\nAt 5-on-5, New Jersey ranks 4th in shot share, chances and goal share. Nashville ranks 25th, 19th and 22nd. New Jersey's goalies are 24th in saves above average, Nashville's 14th.\n#Smashville #NJDevils #NHL",
+   "text_bsky": "🧵 3/4\nAt 5-on-5, New Jersey ranks 4th in shot share, chances and goal share. Nashville ranks 25th, 19th and 22nd. New Jersey's goalies are 24th in saves above average, Nashville's 14th.\n#Smashville #NJDevils #NHL",
+   "alt": "League ranks out of 32 for both teams. New Jersey is 4th in 5-on-5 shot share, chance share and goal share, 12th in high-quality shot share, 17th on the power play, 28th on the penalty kill and 24th in goals saved above average. Nashville is 25th, 19th, 22nd and 18th at 5-on-5, 8th on the power play, 1st on the kill and 14th in goals saved."
+  },
+  {
+   "png": "out/preview/2026-12-20_NSH_at_NJD/inventory/06_special.png",
+   "text": "🧵 4/4\nNashville's power play is 8th at 25.0%. New Jersey's penalty kill is 28th at 72.9%. New Jersey's own power play is 30% over the last 10, and it meets a Nashville kill that is 1st at 90%.\n#Smashville #NJDevils #NHL",
+   "text_bsky": "🧵 4/4\nNashville's power play is 8th at 25.0%. New Jersey's penalty kill is 28th at 72.9%. New Jersey's own power play is 30% over the last 10, and it meets a Nashville kill that is 1st at 90%.\n#Smashville #NJDevils #NHL",
+   "alt": "Each power play against the penalty kill it meets. Nashville's power play is 8th at 25.0% and New Jersey's kill is 28th at 72.9%. New Jersey's power play is 17th at 22.5% and 30% over the last 10. Nashville's kill is 1st at 90.0%."
+  }
+ ],
+ "built_utc": "2026-12-20T21:27:48.050564+00:00",
+ "status": "auto",
+ "needs_review": [],
+ "facts": {
+  "pick": "NJD 62%",
+  "final": "3-2",
+  "model": "v3"
+ },
+ "copy": {
+  "day": "Sun Dec 20",
+  "through_day": 19,
+  "when": "Tonight · 7:00 PM ET · New Jersey · ESPN+",
+  "headline": "New Jersey is 9-1 and scores 4.9 goals a game",
+  "storyline": "New Jersey has scored 47 goals in December on chances worth 33. Nashville has the league's best penalty kill at 90%, and New Jersey's is 28th.",
+  "stakes": "A Nashville win moves it past Utah into 3rd in the Central. New Jersey stays 2nd in the Metro either way.",
+  "context": "<p>New Jersey is 9-1 in its last 10 and beat Boston 5-2 in its last game.</p><p>Nashville won 5-1 at the Rangers on Friday, after an 8-2 loss to Seattle on Dec 15.</p><p>A Nashville win moves it past Utah into 3rd in the Central. New Jersey stays 2nd in the Metro either way.</p>",
+  "headline_card": "New Jersey scored 47 in December on chances worth 33 goals",
+  "v2_pick_line": "New Jersey has 54 points to Nashville's 43 and is 9-1 over its last 10. It has won the last 4 meetings, one in overtime.",
+  "storyline_card": "New Jersey has 54 points to Nashville's 43 and is 9-1 over its last 10. It has won the last 4 meetings, one in overtime.",
+  "xg_title": "New Jersey tops its chances by 1.3 a game",
+  "xg_line": "Over the last 10, New Jersey scored 4.9 a game on chances worth 3.58 and allowed 2.0 on chances worth 2.77. Nashville scored 3.6 on 3.15 and allowed 3.0 on 2.53.",
+  "little_keys": [
+   "lead_pct",
+   "p1_diff",
+   "first5_diff",
+   "blown_leads",
+   "one_goal",
+   "past_reg",
+   "pen_diff",
+   "comeback_wins"
+  ],
+  "x_thread": [
+   [
+    "pick"
+   ],
+   [
+    "little"
+   ],
+   [
+    "ladder"
+   ],
+   [
+    "special"
+   ]
+  ],
+  "posts": [
+   {
+    "text": "Nashville at New Jersey, 7:00 PM ET at Prudential Center. New Jersey is 9-1 in its last 10 and has scored 47 goals in December on chances worth 33. Nashville won 5-1 at the Rangers on Friday.",
+    "text_bsky": "Nashville at New Jersey, 7:00 PM ET at Prudential Center. New Jersey is 9-1 in its last 10 and has scored 47 goals in December on chances worth 33. Nashville won 5-1 at the Rangers on Friday.",
+    "alt": "Grid of the most likely final scores for Nashville at New Jersey. The card shows our pick, the win chance and the projected final score."
+   },
+   {
+    "text": "New Jersey is +17 in first periods, best in the NHL, and 10-2-0 in one-goal games, also best. Nashville has lost 11 games after leading, 27th in the league. New Jersey has lost 4.",
+    "text_bsky": "New Jersey is +17 in first periods, best in the NHL, and 10-2-0 in one-goal games, also best. Nashville has lost 11 games after leading, 27th in the league. New Jersey has lost 4.",
+    "alt": "Eight season stats with league ranks. New Jersey is 1st in share of game time leading at 50%, 1st in first-period goal difference at +17, 1st in one-goal games at 10-2-0, 1st in overtime and shootouts at 6-0-0, and 1st in power plays drawn minus given at +27. Nashville has lost 11 games after leading, 27th, and is 22nd in one-goal games at 7-4-7."
+   },
+   {
+    "text": "At 5-on-5, New Jersey ranks 4th in shot share, chances and goal share. Nashville ranks 25th, 19th and 22nd. New Jersey's goalies are 24th in saves above average, Nashville's 14th.",
+    "text_bsky": "At 5-on-5, New Jersey ranks 4th in shot share, chances and goal share. Nashville ranks 25th, 19th and 22nd. New Jersey's goalies are 24th in saves above average, Nashville's 14th.",
+    "alt": "League ranks out of 32 for both teams. New Jersey is 4th in 5-on-5 shot share, chance share and goal share, 12th in high-quality shot share, 17th on the power play, 28th on the penalty kill and 24th in goals saved above average. Nashville is 25th, 19th, 22nd and 18th at 5-on-5, 8th on the power play, 1st on the kill and 14th in goals saved."
+   },
+   {
+    "text": "Nashville's power play is 8th at 25.0%. New Jersey's penalty kill is 28th at 72.9%. New Jersey's own power play is 30% over the last 10, and it meets a Nashville kill that is 1st at 90%.",
+    "text_bsky": "Nashville's power play is 8th at 25.0%. New Jersey's penalty kill is 28th at 72.9%. New Jersey's own power play is 30% over the last 10, and it meets a Nashville kill that is 1st at 90%.",
+    "alt": "Each power play against the penalty kill it meets. Nashville's power play is 8th at 25.0% and New Jersey's kill is 28th at 72.9%. New Jersey's power play is 17th at 22.5% and 30% over the last 10. Nashville's kill is 1st at 90.0%."
+   }
+  ],
+  "hashtags": "#Smashville #NJDevils",
+  "written_by": "claude-sonnet-5-5",
+  "v2_ladder_title": "New Jersey is 4th in 5-on-5 shots and goals",
+  "v2_ladder_line": "Nashville ranks 25th in 5-on-5 shot share and 22nd in goal share. New Jersey's goalies rank 24th in saves above average, Nashville's 14th.",
+  "v2_little_title": "New Jersey is +17 in first periods, NHL best",
+  "v2_little_line": "Nashville has lost 11 games after leading, 27th in the league. New Jersey has lost 4 and is 10-2-0 in one-goal games.",
+  "v2_finish_title": "New Jersey's finishing has climbed each month",
+  "v2_finish_line": "Goals minus what their chances usually produce. New Jersey went from 2.4 short in October to 13.7 over in December. Nashville, 3.4 short to 3.9 over.",
+  "v2_funnel_title": "New Jersey takes 3.7 more shots a game",
+  "v2_funnel_line": "At 5-on-5 New Jersey takes 35.9 shot attempts a game, Nashville 32.2. About 10% of each team's are high-quality. New Jersey scores 2.75 goals a game, Nashville 2.0.",
+  "v2_special_title": "Nashville's kill is 1st, New Jersey's 28th",
+  "v2_special_line": "Nashville's power play is 8th and meets New Jersey's kill at 72.9%, 28th. New Jersey's power play is 30% over the last 10 against Nashville's 90% kill.",
+  "v2_goalies_title": "Hellebuyck has saved 8.3 more than average",
+  "v2_goalies_line": "Over the last 10 starts Hellebuyck saved 8.3 more goals than an average goalie would on the same shots. Saros is 3.9 below. Neither start is confirmed.",
+  "card2_title": "",
+  "card2_line": "",
+  "card3_title": "",
+  "card3_line": "",
+  "card4_title": "",
+  "card4_line": "",
+  "card5_title": "",
+  "card5_line": ""
+ }
+}

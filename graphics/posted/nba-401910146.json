@@ -1,0 +1,12 @@
+{
+  "x": "https://x.com/i/status/2134478535431524774",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n52ylp24zn23",
+  "updated_at": "2026-12-20T02:38:36.603222+00:00",
+  "copy_editor": {
+    "verdict": "PASS",
+    "problems": [],
+    "before": "Hawks 99, Magic 91\n\nAtlanta's win chance fell to 42% in the first quarter. Nickeil Alexander-Walker finished with 24 points and 6 assists.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #TrueToAtlanta #MakeItMagic",
+    "after": "Hawks 99, Magic 91\n\nAtlanta's win chance fell to 42% in the first quarter. Nickeil Alexander-Walker finished with 24 points and 6 assists.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #TrueToAtlanta #MakeItMagic",
+    "model": "claude-sonnet-5-5"
+  }
+}

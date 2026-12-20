@@ -1,0 +1,25 @@
+{
+ "fine_print": "Winnipeg scored four goals on 3.41 expected goals, and Dallas scored two on 3.16. Under league-average goaltending, Dallas would win 58.4% of the time, and Oettinger saved 0.33 fewer than expected.",
+ "vt": "Replaying every shot at league-average goaltending, Dallas wins 58.4% of the time. Winnipeg's finishing turned 3.41 expected goals into four, and Oettinger saved 0.33 fewer than expected.",
+ "post": "Dallas outshot Winnipeg 32-28 and had a 72% win chance early in the first period. The graphic shows how Winnipeg's goalies stopped 30 of 32.",
+ "alt": "Recap graphic for Winnipeg 4, Dallas 2. It shows Dallas's Deserve to Win share at 58.4% under league-average goaltending, Dallas's peak win chance of 72% with 7:48 left in the first period, unblocked shot attempts of 47 for Dallas to 42 for Winnipeg, and Dallas goalie J. Oettinger saving 0.33 fewer than expected. Records after the game: Dallas 20-12-2, Winnipeg 18-14-5.",
+ "calls": [
+  [
+   "58.4%",
+   "Dallas's Deserve to Win share, league-average goaltending"
+  ],
+  [
+   "72%",
+   "Dallas's best win chance, with 7:48 left in the first"
+  ],
+  [
+   "47-42",
+   "Unblocked shot attempts, Dallas over Winnipeg"
+  ],
+  [
+   "-0.33",
+   "Oettinger's saves below expected, on 27 shots"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

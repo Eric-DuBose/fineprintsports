@@ -1,6 +1,6 @@
 {
  "date": "2026-12-20",
- "fetched_utc": "2026-12-20T16:35:42Z",
+ "fetched_utc": "2026-12-20T22:36:15Z",
  "source": "ESPN injury report; NHL rosters",
  "injuries": [
   {
@@ -24,8 +24,8 @@
   {
    "team": "BOS",
    "name": "Will Borgen",
-   "status": "Day-To-Day",
-   "fantasy": "Day-To-Day"
+   "status": "Out",
+   "fantasy": "OUT"
   },
   {
    "team": "BOS",
@@ -48,8 +48,8 @@
   {
    "team": "BUF",
    "name": "Jason Zucker",
-   "status": "Out",
-   "fantasy": "OUT"
+   "status": "Injured Reserve",
+   "fantasy": "IR"
   },
   {
    "team": "BUF",
@@ -131,33 +131,21 @@
   },
   {
    "team": "COL",
-   "name": "Nathan MacKinnon",
-   "status": "Injured Reserve",
-   "fantasy": "IR"
-  },
-  {
-   "team": "COL",
    "name": "Josh Manson",
    "status": "Injured Reserve",
    "fantasy": "IR-LT"
   },
   {
    "team": "DAL",
-   "name": "Mikko Rantanen",
+   "name": "Tyler Myers",
    "status": "Out",
    "fantasy": "OUT"
   },
   {
    "team": "DAL",
-   "name": "Tyler Myers",
-   "status": "Day-To-Day",
-   "fantasy": "Day-To-Day"
-  },
-  {
-   "team": "DAL",
-   "name": "Nils Lundkvist",
-   "status": "Day-To-Day",
-   "fantasy": "Day-To-Day"
+   "name": "Mikko Rantanen",
+   "status": "Injured Reserve",
+   "fantasy": "IR"
   },
   {
    "team": "DAL",
@@ -176,18 +164,6 @@
    "name": "Matt Duchene",
    "status": "Injured Reserve",
    "fantasy": "IR-LT"
-  },
-  {
-   "team": "DAL",
-   "name": "Lian Bichsel",
-   "status": "Injured Reserve",
-   "fantasy": "IR"
-  },
-  {
-   "team": "DET",
-   "name": "Nate Danielson",
-   "status": "Day-To-Day",
-   "fantasy": "Day-To-Day"
   },
   {
    "team": "DET",
@@ -278,12 +254,6 @@
    "name": "Brett Pesce",
    "status": "Injured Reserve",
    "fantasy": "IR-LT"
-  },
-  {
-   "team": "NJD",
-   "name": "Cody Glass",
-   "status": "Injured Reserve",
-   "fantasy": "IR"
   },
   {
    "team": "NJD",
@@ -444,8 +414,8 @@
   {
    "team": "SJS",
    "name": "Yaroslav Askarov",
-   "status": "Day-To-Day",
-   "fantasy": "Day-To-Day"
+   "status": "Injured Reserve",
+   "fantasy": "IR"
   },
   {
    "team": "SJS",
@@ -654,14 +624,8 @@
   {
    "team": "WPG",
    "name": "Nico Daws",
-   "status": "Day-To-Day",
-   "fantasy": "Day-To-Day"
-  },
-  {
-   "team": "WPG",
-   "name": "Stuart Skinner",
-   "status": "Day-To-Day",
-   "fantasy": "Day-To-Day"
+   "status": "Out",
+   "fantasy": "OUT"
   },
   {
    "team": "WPG",
@@ -756,6 +720,7 @@
    8483468,
    8483500,
    8484145,
+   8484255,
    8484305,
    8484797
   ],
@@ -843,7 +808,6 @@
    8476822,
    8476882,
    8477479,
-   8477484,
    8477987,
    8478233,
    8478413,
@@ -955,7 +919,6 @@
    8476473,
    8477406,
    8477450,
-   8477465,
    8477934,
    8477953,
    8478013,
@@ -1260,7 +1223,6 @@
    8481668,
    8481725,
    8482148,
-   8482470,
    8482475,
    8482758,
    8483398,
@@ -1302,6 +1264,7 @@
    8475726,
    8476624,
    8476885,
+   8477480,
    8477498,
    8477505,
    8477968,

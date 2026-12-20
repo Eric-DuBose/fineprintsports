@@ -1,0 +1,15 @@
+---
+// docs/models/CHANGELOG.md, published as is.
+import "katex/dist/katex.min.css";
+import Base from "../../layouts/Base.astro";
+import { getEntry, render } from "astro:content";
+const entry = await getEntry("papers", "models/changelog");
+if (!entry) throw new Error("docs/models/CHANGELOG.md is missing");
+const { Content } = await render(entry);
+---
+<Base title="Model changelog" description="Every change to a published Fine Print model, newest first." active="methods">
+  <article class="prose wrap method">
+    <div class="kicker"><a href="/methods/">Models</a> · All sports</div>
+    <div class="body paper"><Content /></div>
+  </article>
+</Base>

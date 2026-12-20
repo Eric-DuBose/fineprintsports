@@ -1,29 +1,40 @@
-"""Build the data behind /live/ (the interactive scores-and-stats pages) for a rolling two-week window.
+"""Build the data behind the website's sport sections (/nhl/, /nfl/, /nba/): season to date plus full game pages.
 
-    python3 site/scripts/build_live.py                 # window ends yesterday (ET), plus tonight's NHL previews
-    python3 site/scripts/build_live.py --end 2026-12-14 --days 14 --no-today
+    python3 site/scripts/build_live.py                      # through yesterday (ET), plus today's previews
+    python3 site/scripts/build_live.py --end 2026-12-18 --days 14 --preview-days 7 --nfl-weeks 0 --nba-days 0
 
-Writes site/public/live/data/ and site/public/live/logos/ (both git-ignored; the site build picks them up).
-Steps: fetch any missing NHL game files, NHL recaps (FP-xG fit only on games before the window), NHL previews as of
-each morning (tonight included), nflverse refresh, NFL recaps for the last two finished weeks plus standings, odds
-and previews entering each week, then the indexes. Every step is the house code in site/prototype/.
+Writes site/public/data/<sport>/ and site/public/logos/<sport>/ (both git-ignored; the site build picks them up).
+Windows (defaults keep the daily workflow well under its time limit):
+  NHL  season to date for teams, standings and the day pages (one cheap pass over the event table); full game pages for
+       the last --days days; previews as of each morning for the last --preview-days days plus today.
+  NFL  season to date for teams, ranks and standings; full game pages for every week with results (--nfl-weeks N keeps
+       only the last N, about 4 s a game); standings, odds and model lines entering each of those weeks and the next; a full-depth
+       preview for every game of the next week.
+  NBA  every final this season gets a full game page (--nba-days N keeps only the last N days), team seasons,
+       standings with the season simulation, tonight's previews.
+Every step is house code (site/prototype/ exporters and site/scripts/export/). Outside data such as MoneyPuck or the
+Odds API is never read here, and nothing generated is committed.
 """
-import argparse, json, os, pathlib, shutil, subprocess, sys
+import argparse, csv, os, pathlib, shutil, subprocess, sys
 from datetime import date, datetime, timedelta
 from zoneinfo import ZoneInfo
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-LIVE = ROOT / "site/public/live"
+PUB = ROOT / "site/public"
+OUT = PUB / "data"
 PROTO = ROOT / "site/prototype"
+EXP = ROOT / "site/scripts/export"
 ap = argparse.ArgumentParser()
-ap.add_argument("--end"); ap.add_argument("--days", type=int, default=14); ap.add_argument("--no-today", action="store_true")
-ap.add_argument("--skip-nfl", action="store_true"); ap.add_argument("--skip-nhl", action="store_true")
+ap.add_argument("--end"); ap.add_argument("--days", type=int, default=14); ap.add_argument("--preview-days", type=int, default=7)
+ap.add_argument("--nfl-weeks", type=int, default=0); ap.add_argument("--nba-days", type=int, default=0)
+ap.add_argument("--no-today", action="store_true")
+ap.add_argument("--skip-nfl", action="store_true"); ap.add_argument("--skip-nhl", action="store_true"); ap.add_argument("--skip-nba", action="store_true")
 A = ap.parse_args()
 today = datetime.now(ZoneInfo("America/New_York")).date()
 end = date.fromisoformat(A.end) if A.end else today - timedelta(1)
 start = end - timedelta(A.days - 1)
-tonight = None if A.no_today else (end + timedelta(1)).isoformat()
-OUT = LIVE / "data"
+pstart = end - timedelta(max(A.preview_days, 1) - 1)
+tonight = (end + timedelta(1)).isoformat()
 env = dict(os.environ, OMP_NUM_THREADS=os.environ.get("OMP_NUM_THREADS", "2"), PYTHONUNBUFFERED="1")
 
 
@@ -32,18 +43,48 @@ def run(*args, **kw):
     subprocess.run([sys.executable, *map(str, args)], cwd=ROOT, env={**env, **kw}, check=True)
 
 
-if not A.skip_nhl:
-    import csv
+def step(name, fn):
+    """A failed sport keeps the others (and yesterday's site) going; the log says what broke."""
+    t0 = datetime.now()
+    try:
+        fn()
+        print(f"== {name} done in {(datetime.now() - t0).seconds // 60} min", flush=True)
+    except subprocess.CalledProcessError as e:
+        print(f"::error::{name} failed: {e}", flush=True)
+        FAILED.append(name)
+
+
+FAILED = []
+
+
+def nhl():
     G = list(csv.DictReader(open(ROOT / "nhl/game/data/games_20262027.csv")))
     done = [g["game_id"] for g in G if start.isoformat() <= g["date"] <= end.isoformat() and g["state"] in ("OFF", "FINAL")]
     missing = [i for i in done if not (ROOT / f"nhl/game/data/target/{i}_pbp.json").exists()]
     if missing:  # the live recap job normally saved these; fetch the rest from the NHL feed
         run("-c", f"import sys; sys.path.insert(0, 'nhl/game'); import live; live.fetch({[int(i) for i in missing]})")
     shutil.rmtree(OUT / "nhl", ignore_errors=True)
-    run(PROTO / "export_nhl_games.py", start, end, OUT / "nhl")
-    run(PROTO / "export_nhl_previews.py", start, tonight or end, OUT / "nhl")
+    run(PROTO / "export_nhl_games.py", start, end, OUT / "nhl")          # also leaves the pre-window FP-xG fit
+    run(EXP / "nhl_season.py", OUT / "nhl", end)
+    run(PROTO / "export_nhl_previews.py", pstart, tonight if not A.no_today else end, OUT / "nhl")
+    paint_nhl_inks()
 
-if not A.skip_nfl:
+
+def paint_nhl_inks():
+    """Previews carry the pair's inks (alternate colors when two teams clash), as the recaps do."""
+    import json
+    sys.path.insert(0, str(ROOT))
+    import build
+    build.PANEL_BG = build.THEMES["pressbox"]["bg"]
+    for p in (OUT / "nhl/previews").glob("*.json"):
+        P = json.loads(p.read_text())
+        if "ink" not in P:
+            ca, ch = build.team_inks(P["away"], P["home"])
+            P["ink"] = {P["away"]: ca, P["home"]: ch}
+            p.write_text(json.dumps(P, separators=(",", ":"), default=str))
+
+
+def nfl():
     run(ROOT / "nfl/refresh.py")
     run("-c", "import sys; sys.path.insert(0, 'nfl'); import refresh; refresh.game_table()")
     import pandas as pd
@@ -51,15 +92,31 @@ if not A.skip_nfl:
     g = g[g.season == g.season.max()]
     played = g[g.home_score.notna() & (pd.to_datetime(g.gameday).dt.date <= end)]
     w1 = int(played.week.max())
-    w0 = max(1, w1 - 1)   # the last two weeks with results (a week in progress shows its finished games)
+    w0 = 1 if A.nfl_weeks <= 0 else max(1, w1 - A.nfl_weeks + 1)
     shutil.rmtree(OUT / "nfl", ignore_errors=True)
     run(PROTO / "export_nfl_games.py", w0, w1, OUT / "nfl")
-    run(PROTO / "export_nfl.py", "-", 0, OUT / "nfl")
+    run(EXP / "nfl_season.py", OUT / "nfl")
     subprocess.run(["git", "checkout", "--", "nfl/data/game_table.pkl"], cwd=ROOT)   # keep the repo copy as committed
 
-run(PROTO / "assemble_site.py", LIVE, start, end, *([tonight] if tonight else []))
-for lg, ext in (("nhl", "svg"), ("nfl", "png")):
-    d = LIVE / "logos" / lg; d.mkdir(parents=True, exist_ok=True)
+
+def nba():
+    shutil.rmtree(OUT / "nba", ignore_errors=True)
+    run(EXP / "nba_season.py", OUT / "nba", "--days", A.nba_days, "--today", tonight)
+
+
+if not A.skip_nhl: step("NHL", nhl)
+if not A.skip_nfl: step("NFL", nfl)
+if not A.skip_nba: step("NBA", nba)
+step("indexes", lambda: run(EXP / "assemble.py", OUT, tonight))
+for lg, ext in (("nhl", "svg"), ("nfl", "png"), ("nba", "svg")):
+    d = PUB / "logos" / lg; d.mkdir(parents=True, exist_ok=True)
     for f in (ROOT / "assets/logos" / lg).glob(f"*.{ext}"):
         shutil.copy(f, d / f.name)
-print("live data ready:", start, "to", end, "tonight:", tonight)
+sys.path.insert(0, str(ROOT / "nba"))
+from teams import ESPN_ABBR   # noqa: E402  (NBA pages use ESPN codes: GS, NY, SA, UTAH, WSH...)
+for espn, std in ESPN_ABBR.items():
+    if (PUB / "logos/nba" / f"{std}.svg").exists() and not (PUB / "logos/nba" / f"{espn}.svg").exists():
+        shutil.copy(PUB / "logos/nba" / f"{std}.svg", PUB / "logos/nba" / f"{espn}.svg")
+print("site data ready:", start, "to", end, "previews from", pstart, "today:", tonight, "failed:", FAILED or "none")
+if FAILED and len(FAILED) >= 3:
+    sys.exit(1)

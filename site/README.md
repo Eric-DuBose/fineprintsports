@@ -50,10 +50,44 @@ push to main, so a new graphic is live a minute after the desk commits it). Step
 host to the repo with build command `cd site && npm ci && npm run build` and output `site/dist`, then point
 fineprintsports.com's DNS at it. `.github/workflows/site.yml` already builds and link-checks every change.
 
-## /live/: interactive scores and stats (Dec 2026)
-`site/public/live/index.html` is a single-page app (day view, NHL and NFL game recaps and previews, team and league
-pages). Its data is built fresh every morning by `.github/workflows/site-live.yml`, which runs
-`site/scripts/build_live.py` (last two weeks of games plus tonight's NHL previews), builds the site and deploys it to
-Cloudflare Pages project `fineprintsports` when the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` secrets exist.
-`site/public/live/data/` and `logos/` are build output and are git-ignored. The Pages address stays behind Cloudflare
-Access (Eric's email only) until Eric says go; DNS for fineprintsports.com is the last step.
+## Sport sections (Dec 2026)
+Every live sport has the same sections, built from house data each morning:
+
+| URL | What it shows |
+|---|---|
+| `/<sport>/` | Today (NFL: this week): every game with the modeled winner, results and links |
+| `/<sport>/previews/` | One page per upcoming game (`?id=`): picks, matchups by league rank, the score grid, injuries |
+| `/<sport>/games/` | Day or week list; one page per final (`?id=`): win-chance chart, shots or plays, players, rarity |
+| `/<sport>/teams/` | Every team (`?t=`): season numbers with rank and recent trend, rating over time, game log, schedule |
+| `/<sport>/standings/` | Standings with projections or odds, the race, record against the play, rank over time |
+| `/<sport>/models/` | That sport's model documentation (see below) |
+| `/<sport>/graphics/` | The posted graphics feed (what the home page and archive used before) |
+
+The Astro pages (`src/pages/[sport]/`, layout `src/layouts/Sport.astro`) are shells: each renders `<div id="app">` and
+loads `public/app/main.js`, which imports `public/app/<sport>.js` and draws the view from JSON in
+`public/data/<sport>/`. Shared charts and helpers are in `public/app/core.js` (win-chance chart, lines, rank bumps,
+scatter, radar, distribution strips, sortable tables, sparklines); styles in `src/styles/app.css`. No chart library
+and no CDN: everything ships from this repo. Charts follow the house rules (no bar, pie, ring or donut charts; one
+font; stats carry the number, the league rank and the recent trend).
+
+**Data.** `scripts/build_live.py` writes `public/data/` and `public/logos/` (both git-ignored, never committed):
+
+| Sport | Season to date | Game pages | Previews |
+|---|---|---|---|
+| NHL | teams, standings (official and 3-2-1), days | last 14 days (`--days`) | each morning of the last 7 days plus today (`--preview-days`) |
+| NFL | teams, ranks, standings and odds by week | every week with results (`--nfl-weeks N` keeps the last N) | every game of the next week |
+| NBA | teams, standings with the season simulation | every final (`--nba-days N` keeps the last N days) | tonight |
+
+Exporters: `site/prototype/export_*.py` (game pages and previews) and `site/scripts/export/<sport>_season.py`
+(season files), all reading only what the desks already commit. Outside data such as MoneyPuck or the Odds API is
+never read or written here.
+
+**Models.** `src/data/models.mjs` lists every model per sport in four tiers (core models, game details, standings,
+reviews) with the paper it renders from `docs/whitepapers/` and where it appears on the site. Each sport's overview
+(how the numbers fit together, notation, how we test) is `src/content/model-guides/<sport>.md`. A model page shows the
+short version (`src/content/methods/`) and then the full paper. Old `/methods/<id>/` links redirect to the new pages.
+
+**Daily build.** `.github/workflows/site-live.yml` runs `build_live.py`, builds the site and deploys to Cloudflare
+Pages project `fineprintsports` only when the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` secrets exist and
+`SITE_DEPLOY` is on. The Pages address stays behind Cloudflare Access (Eric's email only) until Eric says go; DNS for
+fineprintsports.com is the last step. `/live/` now only redirects old links to the sport sections.

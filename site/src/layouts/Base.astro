@@ -81,13 +81,13 @@ const previewDrafts = (raw as { previewDrafts?: boolean }).previewDrafts;
           </li>
         ))}
         <li class="sep" aria-hidden="true"></li>
-        <li><a href="/live/">Scores and stats</a></li>
         <li><a href="/posts/" aria-current={active === "posts" ? "page" : undefined}>Stories</a></li>
         <li><a href="/archive/" aria-current={active === "archive" ? "page" : undefined}>Archive</a></li>
-        <li><a href="/methods/" aria-current={active === "methods" ? "page" : undefined}>Methods</a></li>
+        <li><a href="/methods/" aria-current={active === "methods" ? "page" : undefined}>Models</a></li>
         <li><a href="/about/" aria-current={active === "about" ? "page" : undefined}>About</a></li>
       </ul>
     </nav>
+    <slot name="bar" />
     <main id="main">
       <slot />
     </main>
@@ -120,7 +120,7 @@ const previewDrafts = (raw as { previewDrafts?: boolean }).previewDrafts;
           </div>
         </div>
         <div class="fine">
-          Data: {SITE.credits.map((c) => c.label).join(" · ")}. No league or team logos are used; team names and scores are facts.
+          Data: {SITE.credits.map((c) => c.label).join(" · ")}{" "}
           © {new Date().getFullYear()} {SITE.name}.
         </div>
       </div>

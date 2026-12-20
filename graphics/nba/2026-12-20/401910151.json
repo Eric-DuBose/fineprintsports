@@ -1,0 +1,101 @@
+{
+ "text": "Suns 105, Grizzlies 96\n\nPhoenix's win chance bottomed out at 10% in the second quarter, down 12. Devin Booker finished with 35 points and 9 rebounds.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #SunsUp #GrindCity",
+ "alt": "The Fine Print NBA recap: Suns 105, Grizzlies 96. Win-chance chart with the biggest swings, how rare the game was this season, every shot in order by quarter, deserved-to-win from shot quality, and each team's rotation. Phoenix beat Memphis 105-96 after its win chance fell to 10% while trailing by 12 in the second quarter. Devin Booker had 35 points, 9 rebounds and 5 assists.",
+ "gotn": false,
+ "facts": {
+  "game": "401910151",
+  "date": "2026-12-20",
+  "score": {
+   "MEM": 96,
+   "PHX": 105
+  },
+  "pregame_home": 0.71,
+  "pregame_margin_home": 6,
+  "pregame_injuries": {
+   "MEM": [
+    [
+     "Ty Jerome",
+     "out",
+     1
+    ]
+   ],
+   "PHX": [
+    [
+     "Collin Gillespie",
+     "out",
+     1
+    ]
+   ]
+  },
+  "low": [
+   0.09688325755438676,
+   "Q2 7:13",
+   12
+  ],
+  "four_factors": {
+   "efg": 4.891469703120036,
+   "tovr": 7.16209135901244,
+   "orbr": 1.4523714478796785,
+   "ftr": -0.14841615593982915
+  },
+  "fine_print_margin": {
+   "team": "PHX",
+   "points": 7.1
+  },
+  "luck3": {
+   "MEM": -0.43650717242707415,
+   "PHX": -0.9096948108212217
+  },
+  "luckft": {
+   "MEM": 1.9623372979792997,
+   "PHX": -1.1758020758744863
+  },
+  "win": "PHX",
+  "lose": "MEM",
+  "nick": {
+   "MEM": "Grizzlies",
+   "PHX": "Suns"
+  },
+  "gotn": false,
+  "records": {
+   "MEM": "19-11",
+   "PHX": "14-14"
+  },
+  "line_scores": {
+   "MEM": "23|26|25|22",
+   "PHX": "22|26|34|23"
+  },
+  "biggest_runs": [
+   "14-0 PHX Q3 5:21 to Q3 3:27",
+   "10-0 PHX Q2 3:36 to Q2 1:53",
+   "10-0 PHX Q3 2:47 to Q4 10:34"
+  ],
+  "cold_spells": {
+   "MEM": [
+    5,
+    "Q3 2:12",
+    "Q4 10:48"
+   ],
+   "PHX": [
+    6,
+    "Q1 11:46",
+    "Q1 9:36"
+   ]
+  },
+  "expected_points": {
+   "MEM": 105.7,
+   "PHX": 112.8
+  },
+  "rarity_top_pct": {
+   "p_low": 11.6,
+   "p_late": 55.4,
+   "p_big": 54.5,
+   "p_swing": 42.9
+  },
+  "deck": "Phoenix beat Memphis 105-96 after its win chance fell to 10% while trailing by 12 in the second quarter. Devin Booker had 35 points, 9 rebounds and 5 assists.",
+  "kicker": "Phoenix's 14-0 third-quarter run decided it"
+ },
+ "headline": "Suns 105, Grizzlies 96",
+ "png": "NBA Recap PHX at MEM.png",
+ "status": "auto"
+}

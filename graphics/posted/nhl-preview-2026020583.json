@@ -1,0 +1,78 @@
+{
+  "x": [],
+  "bluesky": [
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n54yjleug52v",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n54yjmohuh2v",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n54yjnvhhw2n",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n54yjpcdfa2z"
+  ],
+  "bsky_refs": [
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n54yjleug52v",
+      "cid": "bafyreigdq347ec33nlk5m6jiygl3danlhjozc3forxnfhgqw3b3pzm2tem"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n54yjmohuh2v",
+      "cid": "bafyreigvjb5uk2cpod2evafjpfblbkdn5ylxzm5t2tjjronaivozq4mlqy"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n54yjnvhhw2n",
+      "cid": "bafyreiblntp2b33plinmlnky6as2jjjpx5yae6psweahfjixykwaianw7m"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n54yjpcdfa2z",
+      "cid": "bafyreiejxvzkmgezfyf7fw5jq6tfglptjmpnfzcoobnp4v32hf5fj7aaxa"
+    }
+  ],
+  "bluesky_done": true,
+  "updated_at": "2026-12-20T21:42:49.169735+00:00",
+  "copy_editor": [
+    {
+      "verdict": "FIX",
+      "problems": [
+        "Facts say 'Game preview thread' captions must not name a pick, win chance, projected score or the model; the graphic shows these, but the story itself does not, so that is fine.",
+        "'the most in the NHL' is supported by rank 1 for first goals (25 of 38), so it is checkable, but it repeats the card's headline and subhead almost word for word.",
+        "Story restates the headline ('scored first in 25 of 38 games') instead of adding a new hook, and the line is long and stacks several facts.",
+        "'at Rogers Place' is supported by the listing venue; 7:00 PM ET matches the graphic.",
+        "'Anaheim won 5-4 in Edmonton earlier this season' is checked against h2h (2026020260, EDM home, ANA 5, EDM 4), so it is correct.",
+        "The stakes in the facts (Ducks win would put them back into 3rd in the Pacific for now, Edmonton stays 1st either way) give a better hook for a first post in the thread."
+      ],
+      "before": "🧵 1/4\nAnaheim at Edmonton, 7:00 PM ET at Rogers Place. Edmonton has scored first in 25 of 38 games, the most in the NHL, and is 9-1 in its last 10. Anaheim won 5-4 in Edmonton earlier this season.\n#FlyTogether #LetsGoOilers #NHL",
+      "after": "🧵 1/4\n\nAnaheim at Edmonton, 7:00 PM ET at Rogers Place. Edmonton is 9-1 in its last 10, but Anaheim won 5-4 in Edmonton earlier this season.\n\n#FlyTogether #LetsGoOilers #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "PASS",
+      "problems": [],
+      "before": "🧵 2/4\nEdmonton leads the NHL in first-period goal difference at +17 and is 21-1-3 when it scores first. Anaheim has lost 12 games after leading, 29th, and has scored 7 goals with the goalie pulled, 2nd.\n#FlyTogether #LetsGoOilers #NHL",
+      "after": "🧵 2/4\nEdmonton leads the NHL in first-period goal difference at +17 and is 21-1-3 when it scores first. Anaheim has lost 12 games after leading, 29th, and has scored 7 goals with the goalie pulled, 2nd.\n#FlyTogether #LetsGoOilers #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "FIX",
+      "problems": [
+        "The story restates the graphic's subhead (20.4 more than average, 31st; 10.6, 4th) almost word for word. The caption rules say not to repeat the headline.",
+        "\"The shots they faced usually produce\" is a clumsy way to explain a model stat, and a casual fan won't follow it in one read.",
+        "The third sentence adds a different, true hook (Anaheim 30th in high-quality shot share). The story should lead with that hook and not restate the card.",
+        "rewrite rejected: number 34.6 not in the caption, facts or alt text",
+        "First sentence explains the goaltending model ('than the shots they faced usually produce') and repeats the card's subhead, which a casual fan has to read twice.",
+        "The earlier rewrite used 34.6, which is not in the caption, facts or alt text, so it was rejected.",
+        "The power play is the one thing on the card that favors Anaheim, and the caption leaves it out."
+      ],
+      "before": "🧵 3/4\nAnaheim's goalies have let in 20.4 more goals than the shots they faced usually produce, 31st in the NHL. Edmonton's have saved 10.6 more, 4th. Anaheim is also 30th in high-quality shot share.\n#FlyTogether #LetsGoOilers #NHL",
+      "after": "🧵 3/4\n\nAnaheim is 30th in high-quality shot share and its goalies rank 31st. Edmonton's goalies are 4th. The Ducks do have the league's top power play, 1st in the NHL.\n\n#FlyTogether #LetsGoOilers #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "FIX",
+      "problems": [
+        "Story mostly restates the graphic's numbers and its subhead (power play ranks and percentages), so it gives no hook of its own.",
+        "The kill sentence is long and the 67% last-10 detail is dangling: it reads as if it applies to the 26th-ranked kill without saying so. It is a kill rate, which a casual fan may not get.",
+        "Anaheim's 33% power play over the last 10 is down from 34.6% and Edmonton's is 24% L10; the caption omits the trend. A clearer hook is the matchup: the best power play meets the 13th-ranked kill, and Anaheim's kill is struggling."
+      ],
+      "before": "🧵 4/4\nAnaheim has the NHL's best power play at 34.6%. Edmonton's is 3rd at 30.0%. On the kill, Edmonton is 13th and Anaheim 26th, with Anaheim at 67% over its last 10 games.\n#FlyTogether #LetsGoOilers #NHL",
+      "after": "🧵 4/4\n\nAnaheim has the NHL's best power play at 34.6%, and Edmonton's is 3rd at 30.0%. Anaheim's kill is 26th and has stopped just 67% of power plays over its last 10.\n\n#FlyTogether #LetsGoOilers #NHL",
+      "model": "claude-sonnet-5-5"
+    }
+  ]
+}

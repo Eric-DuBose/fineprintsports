@@ -1,0 +1,15 @@
+{
+  "x": "https://x.com/i/status/2134699399569625196",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n54jmzj4ha2h",
+  "updated_at": "2026-12-20T17:16:14.562889+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "The story opens by repeating the headline ('Ten games are on tonight'), which the caption rules forbid.",
+      "There is no real hook. It only restates the records and tip time, and the facts give no 'why' for the Game of the Night."
+    ],
+    "before": "NBA tonight: 10 games, Sunday Dec 20\n\nTen games are on tonight, and the one to watch has the Thunder visiting the Hawks. Atlanta enters at 17-10, Thunder at 14-13, with tip at 7:00 ET.\n\n#FinePrintSports #NBA #ThunderUp #TrueToAtlanta",
+    "after": "NBA tonight: 10 games, Sunday Dec 20\n\nThunder at Hawks is the one to watch at 7:00 ET. Atlanta is 17-10 and Oklahoma City is 14-13, so the graphic has it as a close one.\n\n#FinePrintSports #NBA #ThunderUp #TrueToAtlanta",
+    "model": "claude-sonnet-5-5"
+  }
+}

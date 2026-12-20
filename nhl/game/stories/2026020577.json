@@ -1,0 +1,25 @@
+{
+ "fine_print": "Chicago led expected goals (xG) 2.04 to 1.65 at 5-on-5. Ottawa's edge came in the full-game total, 4.44 to 2.64.",
+ "vt": "Replaying every shot at league-average goaltending, Ottawa wins 54.3% of the time. Chicago's Commesso allowed 1.09 more goals than expected, and Ullmark stopped 0.64 more than expected.",
+ "post": "Chicago had more shots on goal, 29-28, and more chances at even strength. Open the graphic to see Chicago's win chance go from a 19% peak to 0%.",
+ "alt": "Graphic for Ottawa 5, Chicago 2. Chicago's win chance peaked at 19% with 13:06 left in the first and hit 0% after Ottawa's fourth goal. Shots on goal were 29 for Chicago and 28 for Ottawa. Ottawa led the full-game expected goals 4.44 to 2.64, and Chicago led at 5-on-5, 2.04 to 1.65.",
+ "calls": [
+  [
+   "29-28",
+   "Shots on goal for Chicago, one more than Ottawa"
+  ],
+  [
+   "-1.09",
+   "Commesso's goals saved above expected, 23 saves on 27 shots"
+  ],
+  [
+   "19%",
+   "Chicago's peak win chance, 13:06 left in the first"
+  ],
+  [
+   "3.00",
+   "Game Score for Drake Batherson, 2 goals and 1 assist"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

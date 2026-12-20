@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2134673876139274717",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n54dxofzrp2d",
+  "updated_at": "2026-12-20T15:34:49.663972+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "\"swaps them\" is vague for a casual fan; it should say plainly that the Rangers would move past the Islanders into 3rd.",
+      "The story repeats the headline's \"one point apart\" idea and the Game of the Night label without adding a hook beyond the standings. The graphic gives a clearer one: the Rangers' regulation win and the Islanders' point.",
+      "\"7:00 ET\" is fine, but the sentence is clunky with a colon label and a comma splice."
+    ],
+    "before": "NHL today: 8 games, Sunday Dec 20\n\nGame of the Night: the Rangers at the Islanders, 7:00 ET. One point separates them for 3rd in the Metro, and a Rangers regulation win swaps them.\n\nTonight's Fine Print ⬇️\n#FinePrintSports #NHL #NYR #Isles",
+    "after": "NHL today: 8 games, Sunday Dec 20\n\nGame of the Night is Rangers at Islanders, 7:00 ET. The Islanders are one point up for 3rd in the Metro. A Rangers win in regulation puts New York's other team back on top.\n\nTonight's Fine Print ⬇️\n#FinePrintSports #NHL #NYR #Isles",
+    "model": "claude-sonnet-5-5"
+  }
+}

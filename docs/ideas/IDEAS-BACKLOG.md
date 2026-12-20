@@ -17,6 +17,11 @@ Status: new, picked, building, shipped, parked, dropped. Newest memo at the bott
 | 8 | My Team card | App (first step) | 17 | new |
 | 9 | 3-2-1 shadow standings, all season | Website | 17 | new |
 | 10 | Game Day companion app | App | 14 | parked until 4, 8 ship |
+| 11 | Run-lane gap diagram (NFL preview) | NFL preview | 18 | new |
+| 12 | Pass rush vs the QB (NFL preview) | NFL preview | 15 | new |
+| 13 | Weather twin (NFL preview) | NFL preview | 19 | new |
+| 14 | Kickoff-to-final weather timeline (NFL preview) | NFL preview | 17 | new |
+| 15 | Series history line (NFL preview) | NFL preview | 18 | new |
 
 ## Seed memo, Dec 9 2026 (written on the top model when the role was created)
 
@@ -77,6 +82,36 @@ Status: new, picked, building, shipped, parked, dropped. Newest memo at the bott
 - Pitch: open the app during a game and see live win chance, deserve-to-win so far, and the moment that swung it.
 - Why parked: needs team pages (4) and team cards (8) first, a live data feed Rights has cleared, and hosting that costs money. Revisit in the spring with the Strategist.
 - Score: 5, 4, 1, 2, 2 = 14.
+
+## Memo, Dec 20 2026 (ideas Eric collected from another creator's page)
+Source: Ray Carpenter's Week 15 Panthers vs Bengals preview page (raycarp.com, TheSpade.Substack.com), shared by Eric as inspiration. We borrow the questions it answers, not its layout, colors or wording. Eric's design rules still apply (no bar charts, no busy dot plots, one font, number plus league rank plus last-10 trend).
+
+**11. Run-lane gap diagram** (NFL preview box)
+- Pitch: which gap (left end through right end) each offense runs best through, against how the opposing defense does on that gap. The football-fan version of "can they run on them".
+- First version: seven text cells per team with EPA per carry and carries by gap from nflverse run_location and run_gap, best gap named in plain words, away team first. No arrows or bars.
+- Score: pull 4, fit 4, effort 3, cost 5, compounding 2 = 18. Risk: small samples by gap; show carries and hide gaps under a minimum.
+
+**12. Pass rush vs the QB** (NFL preview box)
+- Pitch: pressure rate, blitz rate, time to pressure and sack rate for the rush, against how often the QB is pressured and how he does when blitzed.
+- Risk: nflverse play by play has no pressure data. The source page uses a licensed provider, so Rights must clear a data source first (docs/data/SOURCES.md) before this is built. Free substitutes: sack rate, QB hits and scrambles from play by play.
+- Score: 4, 4, 2, 3, 2 = 15.
+
+**13. Weather twin** (NFL preview line)
+- Pitch: the closest past game by temperature, wind and rain, and what happened there (total vs the closing total, run share).
+- First version: nflverse games.csv already carries temp, wind and roof for 2000 on. Match on forecast temperature and wind, show one line. Needs a forecast feed that works from Actions (the forecast host was blocked in the sandbox on Dec 20).
+- Score: 4, 5, 3, 5, 2 = 19.
+
+**14. Kickoff-to-final weather timeline** (NFL preview, outdoor games)
+- Pitch: hourly temperature, wind and rain chance with markers for kickoff, halftime and the final whistle.
+- First version: one text row per hour, no radar maps. Same forecast feed as 13.
+- Score: 3, 4, 3, 5, 2 = 17.
+
+**15. Series history line** (NFL preview)
+- Pitch: "Series since 1999: Bengals lead 4 to 3, one tie". Easy from games.csv. Eric's header rule says no subtext there, so it goes in a box, not the header.
+- Score: 3, 5, 5, 5, 1 = 19... recorded as 18 for fit with the existing layout.
+
+Also noted and not recommended: last-five-games net EPA bars (bar chart, banned), 32-tick rank strips (busy dot plot, banned; our rank radars already cover this), precipitation radar maps (heavy, little fan value).
+Recommendation: 15 and 13 first, they use data we already have.
 
 ## Weekly memo format (copy for each new memo)
 ```

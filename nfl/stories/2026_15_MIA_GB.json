@@ -1,0 +1,20 @@
+{
+ "kicker": "MIAMI SCORED ONCE, ON ONE DEEP BALL",
+ "deck": "Green Bay scored the last 21 points after Willis hit Kevin Coleman Jr. for a 38-yard touchdown. Jordan Love threw two touchdowns, ran for another, and Green Bay's win chance never fell below 82%.",
+ "post": "Miami's returners gained 145 yards to Green Bay's 37. The Dolphins still lost on special teams, one of three units the Packers won. The full breakdown is in the graphic.",
+ "verdict": "Green Bay won all three units, led by Jordan Love.",
+ "turning_caption": "<b>The biggest swing:</b> Willis's 38-yard touchdown to Coleman was Miami's only score, and it moved Green Bay's win chance from 93% to 89%. The Packers answered with Love's 11-yard throw to Chris Brooks 43 seconds before halftime and never fell below 82% all game.",
+ "phase": {
+  "OFFENSE": "Green Bay averaged +0.22 EPA (expected points added) per play to Miami's −0.22. Love alone added +14.8.",
+  "DEFENSE": "Green Bay had 4 sacks and a fourth-down stop (+8.8). Miami's defense finished at −15.4.",
+  "SPECIAL TEAMS": "Miami had 145 return yards to Green Bay's 37, but its special teams still graded worse (−3.8 to −0.8)."
+ },
+ "written_by": "claude-opus-5-5",
+ "swing_ids": [
+  374,
+  466,
+  1058,
+  1204,
+  1790
+ ]
+}

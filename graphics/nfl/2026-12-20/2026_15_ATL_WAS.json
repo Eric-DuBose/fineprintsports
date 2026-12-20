@@ -1,0 +1,154 @@
+{
+ "text": "Falcons 22, Commanders 21\n\nAtlanta had lost six straight and fell to a 3% win chance. Dalton then hit Branch for 29 yards with 31 seconds left. One defender was behind all three of its takeaways.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #DirtyBirds #RaiseHail",
+ "alt": "The Fine Print NFL recap: Falcons 22, Commanders 21, Week 15. Win-probability chart, key plays, rarity meter, position-by-position matchups, unit-by-unit stats, and the verdict. Atlanta trailed 21-14 and fell to a 3% win chance before Andy Dalton's 29-yard touchdown to Zachariah Branch with 31 seconds left. DeMarcco Hellams then intercepted Jayden Daniels for the second time.",
+ "facts": {
+  "win": "ATL",
+  "lose": "WAS",
+  "score": {
+   "WAS": 21,
+   "ATL": 22
+  },
+  "pre_w": 0.30710837493219834,
+  "upset_rank": 18,
+  "min_w": 0.03243922718669412,
+  "colors": {
+   "WAS": "#8a6000",
+   "ATL": "#a7182f"
+  },
+  "hero_auto": [
+   [
+    "47%",
+    "SWING ON ONE SNAP",
+    "Dalton to Branch, 29-yd TD",
+    "ATL"
+   ],
+   [
+    "3%",
+    "FALCONS’ LOW POINT",
+    "Win chance before the comeback",
+    "ATL"
+   ],
+   [
+    "18th",
+    "BIGGEST UPSET OF 2026",
+    "ATL had a 31% pregame chance",
+    "ATL"
+   ],
+   [
+    "+9",
+    "QB EDGE",
+    "Biggest gap at any position",
+    "WAS"
+   ]
+  ],
+  "turning": [
+   [
+    "Q2 10:38",
+    "Daniels to Diggs, 25 yds",
+    0.386,
+    -0.14921297102603204
+   ],
+   [
+    "Q3 4:40",
+    "ATL fumble lost",
+    0.346,
+    -0.17686791903268095
+   ],
+   [
+    "Q3 1:02",
+    "Dalton to Dotson, 15-yd TD",
+    0.195,
+    0.12859327606928417
+   ],
+   [
+    "Q4 13:58",
+    "Robertson INT of Dalton",
+    0.482,
+    -0.1537901846423455
+   ],
+   [
+    "Q4 :31",
+    "Dalton to Branch, 29-yd TD",
+    0.07,
+    0.47109598175629813
+   ]
+  ],
+  "tp_title": "THE COMEBACK",
+  "tp_cap": "<b>The biggest swing:</b> down 21-14, Dalton hit Branch for a 29-yard touchdown with 31 seconds left. Atlanta's win chance went from 7% to 54% (+47 points). Seventeen seconds later, Hellams intercepted Daniels for the second time.",
+  "phases": {
+   "OFFENSE": "WAS",
+   "DEFENSE": "WAS",
+   "SPECIAL TEAMS": "ATL"
+  },
+  "offe": {
+   "ATL": -0.058075136457997875,
+   "WAS": 0.0029120048767478975
+  },
+  "defe": {
+   "ATL": 0.0029120048767478975,
+   "WAS": -0.058075136457997875
+  },
+  "DW": 0.6931,
+  "potg": [
+   "Zachariah Branch",
+   "ATL",
+   0.5544371569484392,
+   8.05000645817189,
+   "most impact on the winning side"
+  ],
+  "best_in_loss": [
+   "Amik Robertson",
+   "WAS",
+   0.3446318804720766,
+   13.990974367878202
+  ],
+  "records": {
+   "WAS": "6-7-1",
+   "ATL": "4-10"
+  },
+  "streaks": {
+   "WAS": [
+    "W",
+    1
+   ],
+   "ATL": [
+    "L",
+    6
+   ]
+  },
+  "qc": {
+   "pass": true,
+   "fails": [],
+   "warns": []
+  },
+  "swing_ids": [
+   1138,
+   2584,
+   2815,
+   3049,
+   4022
+  ],
+  "dtw": {
+   "winner": 0.6931,
+   "xpts": {
+    "WAS": 15.624771935297145,
+    "ATL": 19.216820649242074
+   },
+   "margin_sd": 9.388007870549535,
+   "n_poss": 22
+  },
+  "deck": "Atlanta trailed 21-14 and fell to a 3% win chance before Andy Dalton's 29-yard touchdown to Zachariah Branch with 31 seconds left. DeMarcco Hellams then intercepted Jayden Daniels for the second time.",
+  "verdict": "Atlanta won on takeaways and one late throw."
+ },
+ "headline": "Falcons 22, Commanders 21",
+ "qc": {
+  "pass": true,
+  "fails": [],
+  "warns": []
+ },
+ "game_id": "2026_15_ATL_WAS",
+ "status": "auto",
+ "png": "NFL Recap ATL at WAS.png",
+ "png2": "NFL Eric Equation ATL at WAS.png",
+ "alt2": "The Eric Equation vs. The Math for Falcons at Commanders: the model picked Commanders 27, Falcons 20; Eric picked Commanders 30, Falcons 21; the final was Falcons 22, Commanders 21. Season, same games: Math 6-2, Eric 5-3."
+}

@@ -1,26 +1,12 @@
 {
-  "x": "https://x.com/i/status/2134695079663292713",
-  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n54iod6fsc2n",
-  "updated_at": "2026-12-20T16:59:04.333955+00:00",
+  "x": "https://x.com/i/status/2134702951671402856",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n54kgb2d252t",
+  "updated_at": "2026-12-20T17:30:21.211172+00:00",
   "copy_editor": {
-    "verdict": "FIX",
-    "problems": [
-      "Post type says recap but the graphic and story are a game preview; the story should say when it starts and why it matters.",
-      "Story repeats the whole graphic (records, model pick, Eric's pick, market line) instead of giving one hook.",
-      "Ends on a rhetorical question ('Which one of us is wrong?'), which the rules ban, and works as a one-line closer.",
-      "'The math likes the Giants' is vague and leans on model talk; 'sims' is not allowed but a whole-number win chance is.",
-      "First-person 'I'm riding the Browns' is not neutral voice for a caption and the 'my pick' is Eric's pick in the graphic.",
-      "Playoff framing: Dec is positioning. The graphic's 64% vs 69% playoff odds are checkable and make a clean hook.",
-      "rewrite rejected: number 64 not in the caption, facts or alt text",
-      "rewrite rejected: number 69 not in the caption, facts or alt text",
-      "Post type says recap but the graphic and caption are a game preview; the story should read as a preview: the game to watch, why it matters, when it starts.",
-      "Story repeats the head info (teams, records, model pick, Eric's pick, market line) as a stat list instead of one hook.",
-      "Rhetorical question closer ('Which one of us is wrong?') and 'The math likes the Giants' sound like a staged closer and model talk; both are off-brand.",
-      "'Browns at Giants today' is stale if posted any other day; the game is Sunday at 1:00 PM ET.",
-      "Earlier rewrite used 64 and 69, which are not in the caption, facts or alt text, so those numbers cannot be used. The 64% Giants win chance in the graphic is also not in the caption or alt text, so it is left out."
-    ],
+    "verdict": "APPROVED",
+    "problems": [],
     "before": "Browns at Giants today, 8-5 vs 7-5-1.\n\nModel pick: Browns 20, Giants 24.\nMy pick: Browns 24, Giants 20.\nBetting market: Giants by 2.5, total 40.5.\n\nThe math likes the Giants. I'm riding the Browns. Which one of us is wrong?\n\n#DawgPound #TogetherBlue",
-    "after": "Browns and Giants meet Sunday at 1:00 PM ET. The market and our model both lean Giants by 2.5. Eric has the Browns, 24-20.\n\n#DawgPound #TogetherBlue",
-    "model": "claude-sonnet-5-5"
+    "after": "Browns at Giants today, 8-5 vs 7-5-1.\n\nModel pick: Browns 20, Giants 24.\nMy pick: Browns 24, Giants 20.\nBetting market: Giants by 2.5, total 40.5.\n\nThe math likes the Giants. I'm riding the Browns. Which one of us is wrong?\n\n#DawgPound #TogetherBlue",
+    "model": null
   }
 }

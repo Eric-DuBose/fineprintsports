@@ -1,0 +1,81 @@
+# Take down and repost an NFL game preview. A push that adds graphics/nfl/redo/<game_id>_preview.json
+# ({"date": "YYYY-MM-DD"}) deletes that preview's X and Bluesky posts, then posts the current draft again.
+# (Eric, Dec 20 2026.) Needs the draft in graphics/nfl/<date>/ to already be on main.
+name: NFL preview redo
+on:
+  push:
+    branches: [main]
+    paths: ["graphics/nfl/redo/**"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: social-post        # X refresh tokens are single-use: never two posting jobs at once
+  cancel-in-progress: false
+
+jobs:
+  redo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests==2.32.3 pillow==11.0.0 anthropic==2.17.0
+      - name: Which preview
+        id: plan
+        run: |
+          REL=$(git diff --name-only --diff-filter=A HEAD^ HEAD -- graphics/nfl/redo/ | head -1)
+          echo "game=$(basename "$REL" .json)" >> "$GITHUB_OUTPUT"
+          echo "date=$(python -c "import json;print(json.load(open('$REL'))['date'])")" >> "$GITHUB_OUTPUT"
+      - name: Delete the old posts
+        env:
+          X_CLIENT_ID: ${{ secrets.X_CLIENT_ID }}
+          X_CLIENT_SECRET: ${{ secrets.X_CLIENT_SECRET }}
+          X_REFRESH_TOKEN: ${{ secrets.X_REFRESH_TOKEN }}
+          BSKY_HANDLE: ${{ secrets.BSKY_HANDLE }}
+          BSKY_APP_PASSWORD: ${{ secrets.BSKY_APP_PASSWORD }}
+          CAN_SAVE_TOKEN: ${{ secrets.GH_PAT != '' && '1' || '0' }}
+          NEW_REFRESH_FILE: ${{ runner.temp }}/x_refresh1
+        run: python social/unpost_nfl.py ${{ steps.plan.outputs.game }}
+      - name: Hand the rotated X token to the next step
+        if: always()
+        run: |
+          if [ -s "${{ runner.temp }}/x_refresh1" ]; then echo "X_REFRESH_TOKEN=$(cat ${{ runner.temp }}/x_refresh1)" >> "$GITHUB_ENV"; fi
+      - name: Post it again
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          X_CLIENT_ID: ${{ secrets.X_CLIENT_ID }}
+          X_CLIENT_SECRET: ${{ secrets.X_CLIENT_SECRET }}
+          BSKY_HANDLE: ${{ secrets.BSKY_HANDLE }}
+          BSKY_APP_PASSWORD: ${{ secrets.BSKY_APP_PASSWORD }}
+          CAN_SAVE_TOKEN: ${{ secrets.GH_PAT != '' && '1' || '0' }}
+          NEW_REFRESH_FILE: ${{ runner.temp }}/x_refresh2
+        run: python social/post.py --kind nfl --date ${{ steps.plan.outputs.date }} --mode ${{ vars.POST_MODE || 'dry' }} --game ${{ steps.plan.outputs.game }}
+      - name: Save X's newest refresh token
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GH_PAT }}
+        run: |
+          for F in "${{ runner.temp }}/x_refresh2" "${{ runner.temp }}/x_refresh1"; do
+            if [ -s "$F" ]; then gh secret set X_REFRESH_TOKEN --repo "$GITHUB_REPOSITORY" < "$F"; echo "X refresh token rotated and saved."; break; fi
+          done
+      - name: Record what happened
+        if: always()
+        run: |
+          git config user.name "fineprint-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A graphics/posted
+          if ! git diff --cached --quiet; then
+            git commit -m "Reposted nfl preview ${{ steps.plan.outputs.game }}"
+            ok=0
+            for n in 1 2 3 4 5 6; do
+              if git pull --rebase origin main && git push origin HEAD:main; then ok=1; break; fi
+              sleep $((n * 4))
+            done
+            [ "$ok" = 1 ]
+          fi

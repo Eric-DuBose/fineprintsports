@@ -383,6 +383,10 @@ game_id,date,home_id,home,home_name,home_nick,home_color,home_alt,home_score,hom
 401910142,2026-12-19T01:00,16,MIN,Minnesota Timberwolves,Timberwolves,266092,79bc43,116,20-9,34|26|34|22,13,LAL,Los Angeles Lakers,Lakers,552583,fdb927,131,21-6,30|36|33|32
 401910143,2026-12-19T01:00,3,NO,New Orleans Pelicans,Pelicans,0a2240,b4975a,112,8-21,24|33|26|29,23,SAC,Sacramento Kings,Kings,5a2d81,6a7a82,123,4-22,31|28|30|34
 401910144,2026-12-19T01:00,24,SA,San Antonio Spurs,Spurs,000000,c4ced4,107,23-6,20|30|31|26,4,CHI,Chicago Bulls,Bulls,ce1141,000000,111,12-15,22|24|29|36
+401910145,2026-12-19T23:00,30,CHA,Charlotte Hornets,Hornets,008ca8,1d1060,108,9-18,20|36|27|23|2,22,POR,Portland Trail Blazers,Trail Blazers,e03a3e,000000,119,17-11,26|23|32|25|13
+401910146,2026-12-20T00:00,1,ATL,Atlanta Hawks,Hawks,c8102e,fdb927,99,17-10,18|39|20|22,19,ORL,Orlando Magic,Magic,0150b5,9ca0a3,91,14-13,22|28|21|20
+401910147,2026-12-20T01:00,6,DAL,Dallas Mavericks,Mavericks,0064b1,bbc4ca,128,16-11,33|27|30|38,4,CHI,Chicago Bulls,Bulls,ce1141,000000,107,12-16,19|26|31|31
+401910148,2026-12-20T02:00,7,DEN,Denver Nuggets,Nuggets,0e2240,fec524,106,14-12,34|26|26|20,13,LAL,Los Angeles Lakers,Lakers,552583,fdb927,114,22-6,26|35|23|30
 401937079,2026-12-09T00:00,1,ATL,Atlanta Hawks,Hawks,c8102e,fdb927,97,14-9,23|22|38|14,2,BOS,Boston Celtics,Celtics,008348,ffffff,111,16-8,32|30|27|22
 401937080,2026-12-09T02:30,29,MEM,Memphis Grizzlies,Grizzlies,5d76a9,12173f,91,16-9,19|30|21|21,24,SA,San Antonio Spurs,Spurs,000000,c4ced4,109,20-5,28|34|26|21
 401937096,2026-12-06T20:30,10,HOU,Houston Rockets,Rockets,ce0e2d,000000,121,18-5,31|41|22|27,21,PHX,Phoenix Suns,Suns,29127a,e56020,110,10-12,25|26|26|33

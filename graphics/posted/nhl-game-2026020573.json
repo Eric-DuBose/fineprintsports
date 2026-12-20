@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2134484756964180342",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n52zxvlekk2v",
+  "updated_at": "2026-12-20T03:03:19.846196+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Third sentence ('Our model's chance-by-chance view of the game is in the graphic') is filler that explains the model and gives a casual fan no reason to open the graphic.",
+      "Hook is weaker than the data allows: the surprising true thing is that Minnesota had a plain 85% chance to win by our model and outshot Montréal 45-20, yet lost. The story should say so in a whole-number percent.",
+      "'Minnesota fired 45 shots and lost in overtime' repeats the headline result, and 'fired' is mild hype; the story should avoid restating the score."
+    ],
+    "before": "Game of the Night: Canadiens 4, Wild 3 (OT)\n\nMinnesota fired 45 shots and lost in overtime. Jacob Fowler stopped 42 of them. Our model's chance-by-chance view of the game is in the graphic.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #MNWild",
+    "after": "Game of the Night: Canadiens 4, Wild 3 (OT)\n\nMinnesota outshot Montréal 45-20 and still lost. Jacob Fowler stopped 42 of 45 shots, and our model gave Minnesota an 85% chance to win.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #MNWild",
+    "model": "claude-sonnet-5-5"
+  }
+}

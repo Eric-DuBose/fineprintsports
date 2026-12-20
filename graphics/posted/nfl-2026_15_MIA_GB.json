@@ -1,0 +1,17 @@
+{
+  "x": "https://x.com/i/status/2134758339569463332",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n54wpt3a7x2v",
+  "updated_at": "2026-12-20T21:10:27.454684+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "\"The Dolphins still lost on special teams\" is wrong or at least confusing: Miami lost the game, and the special-teams edge went to Green Bay even though Miami had more return yards. The sentence reads as if Miami lost a special teams contest by yardage.",
+      "\"one of three units the Packers won\" is vague and the three-unit framing is odd given Green Bay won all three (3/3 phases).",
+      "\"The full breakdown is in the graphic\" is filler and a closer with no content.",
+      "The special teams hook (145 vs 37 return yards) is checkable but is a minor detail that buries the real story of the night: Miami scored once and Green Bay scored the last 21 points."
+    ],
+    "before": "Packers 28, Dolphins 7\n\nMiami's returners gained 145 yards to Green Bay's 37. The Dolphins still lost on special teams, one of three units the Packers won. The full breakdown is in the graphic.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #GoPackGo #FinsUp",
+    "after": "Packers 28, Dolphins 7\n\nMiami scored once, on a 38-yard touchdown, and Green Bay answered with the last 21 points. The Packers won all three phases and never fell below an 82% win chance.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #GoPackGo #FinsUp",
+    "model": "claude-sonnet-5-5"
+  }
+}

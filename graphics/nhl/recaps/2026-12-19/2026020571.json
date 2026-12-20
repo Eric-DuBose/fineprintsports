@@ -1,0 +1,114 @@
+{
+ "text": "Blues 5, Capitals 2\n\nWashington had a 62% win chance with 7:18 left in the second. St. Louis scored three times in 2:08 late in the third. The graphic has every swing.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #STLBlues #ALLCAPS",
+ "text_bsky": "Blues 5, Capitals 2\n\nWashington had a 62% win chance with 7:18 left in the second. St. Louis scored three times in 2:08 late in the third. The graphic has every swing.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #STLBlues #ALLCAPS",
+ "alt": "Line chart of Washington's win chance after each of the seven goals in St. Louis's 5-2 win: 43%, 62%, 34%, 58%, 11%, then 0% after the last two goals. Also shown: shots on goal 30-25 for Washington, 5v5 expected goals 2.78 to 2.09, and Joel Hofer's 28 saves on 30 shots, 1.8 goals saved above expected.",
+ "game_id": "2026020571",
+ "png": "2026020571.png",
+ "facts": {
+  "game_id": 2026020571,
+  "final": "Blues 5, Capitals 2",
+  "winner": "St. Louis",
+  "loser": "Washington",
+  "home": "Washington",
+  "away": "St. Louis",
+  "game_of_the_night": false,
+  "records_after": {
+   "St. Louis": "18-14-4, 40 pts",
+   "Washington": "18-14-0, 36 pts"
+  },
+  "shots_on_goal": {
+   "St. Louis": 25,
+   "Washington": 30
+  },
+  "unblocked_shots": {
+   "St. Louis": 37,
+   "Washington": 48
+  },
+  "xg_all": {
+   "St. Louis": 4.03,
+   "Washington": 3.76
+  },
+  "xg_5v5": {
+   "St. Louis": 2.09,
+   "Washington": 2.78
+  },
+  "deserve_to_win_pct": {
+   "St. Louis": 35.2,
+   "Washington": 64.8
+  },
+  "pregame_win_chance_pct": {
+   "St. Louis": 35,
+   "Washington": 65
+  },
+  "loser_peak_win_chance": {
+   "pct": 62,
+   "when": "7:18 left in the second"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   43,
+   62,
+   34,
+   58,
+   11,
+   0,
+   0
+  ],
+  "offensive_zone_time_pct": {
+   "St. Louis": 39,
+   "Washington": 61
+  },
+  "faceoffs_won": {
+   "St. Louis": 32,
+   "Washington": 22
+  },
+  "faceoff_impact_win_chance_points_to_away": 4.9,
+  "power_plays_goals": {
+   "St. Louis": "2 (1)",
+   "Washington": "4 (1)"
+  },
+  "goalies": {
+   "WSH": [
+    {
+     "name": "L. Thompson",
+     "saves": 20,
+     "shots": 23,
+     "gsax": -0.14,
+     "pctile_vs_nhl_starts": 43
+    }
+   ],
+   "STL": [
+    {
+     "name": "J. Hofer",
+     "saves": 28,
+     "shots": 30,
+     "gsax": 1.76,
+     "pctile_vs_nhl_starts": 89
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Robert Thomas",
+    "team": "STL",
+    "game_score": 1.86,
+    "line": "1 goal, 1 assist, 0.25 individual xG, 2 shots"
+   },
+   {
+    "name": "Joel Hofer",
+    "team": "STL",
+    "game_score": 1.3,
+    "line": "28 saves on 30 shots, +1.8 goals saved above expected"
+   },
+   {
+    "name": "Alexey Toropchenko",
+    "team": "STL",
+    "game_score": 1.27,
+    "line": "1 goal, 0.91 individual xG, 3 shots"
+   }
+  ]
+ },
+ "headline": "Blues 5, Capitals 2",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude"
+}

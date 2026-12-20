@@ -1,0 +1,25 @@
+{
+ "fine_print": "Washington outshot St. Louis 30-25 and led 5v5 expected goals 2.78 to 2.09. Its win chance peaked at 62% with 7:18 left in the second, then St. Louis scored three times in a 2:08 span late in the third.",
+ "vt": "Replaying every shot at league-average goaltending, Washington wins 64.8% of the time. St. Louis scored five goals on 4.03 expected, and two of them came into an empty net.",
+ "post": "Washington had a 62% win chance with 7:18 left in the second. St. Louis scored three times in 2:08 late in the third. The graphic has every swing.",
+ "alt": "Line chart of Washington's win chance after each of the seven goals in St. Louis's 5-2 win: 43%, 62%, 34%, 58%, 11%, then 0% after the last two goals. Also shown: shots on goal 30-25 for Washington, 5v5 expected goals 2.78 to 2.09, and Joel Hofer's 28 saves on 30 shots, 1.8 goals saved above expected.",
+ "calls": [
+  [
+   "62%",
+   "Washington's peak win chance, with 7:18 left in the second"
+  ],
+  [
+   "2.78",
+   "Washington 5v5 expected goals, to St. Louis's 2.09"
+  ],
+  [
+   "2:08",
+   "Span in which St. Louis scored three times late in the third"
+  ],
+  [
+   "+1.8",
+   "Goals saved above expected by J. Hofer, on 28 saves of 30"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

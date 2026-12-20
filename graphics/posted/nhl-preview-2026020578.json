@@ -1,0 +1,89 @@
+{
+  "x": [
+    "https://x.com/i/status/2134729213177381284",
+    "https://x.com/i/status/2134729218487448002",
+    "https://x.com/i/status/2134729224254570731",
+    "https://x.com/i/status/2134729229845618764"
+  ],
+  "x_done": true,
+  "bluesky": [
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n54qaxr2qw2v",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n54qayxwtm2d",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n54qb2adjw2c",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n54qb3g6hm2d"
+  ],
+  "bsky_refs": [
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n54qaxr2qw2v",
+      "cid": "bafyreiasome2jiofafik57fl3lyrtgxbwbqjna4v33mls6x6k4helvsbb4"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n54qayxwtm2d",
+      "cid": "bafyreihrzmytt376lkjncgj337mmh4u3ix4vzpdtrsgiexmng6i4u7x2by"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n54qb2adjw2c",
+      "cid": "bafyreiebwyywqe6yinzeck5a3k26lentiorndwyl7pcz2rzgcnk7p2qbpi"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n54qb3g6hm2d",
+      "cid": "bafyreicryntaokcw4dbvroa3xbbjaswroii3tblyukbrwqtzkhmro3nmvq"
+    }
+  ],
+  "bluesky_done": true,
+  "updated_at": "2026-12-20T19:14:50.133743+00:00",
+  "copy_editor": [
+    {
+      "verdict": "FIX",
+      "problems": [
+        "Story repeats the graphic's headline and subhead numbers (Detroit 2 of last 10, 3.8 goals allowed, Tampa Bay 5-1 win) almost word for word instead of giving a fresh hook.",
+        "The first line restates the matchup and start time, which the head and graphic already carry.",
+        "'giving up 3.8 goals a game' is the last-10 rate, not the season rate (3.09), so it needs 'in that stretch'.",
+        "The story gives no hook for why the game matters, though the facts have one: Detroit earning a point moves it past Toronto, and Tampa Bay stays 3rd either way."
+      ],
+      "before": "🧵 1/4\nTampa Bay at Detroit, 5:00 PM ET at Little Caesars Arena. The Red Wings have won 2 of their last 10 and are giving up 3.8 goals a game. Tampa Bay won 5-1 in Toronto last night.\n#GoBolts #LGRW #NHL",
+      "after": "🧵 1/4\n\nDetroit is 2-6-2 in that stretch and allowing 3.8 goals a game. A point tonight would move the Red Wings past Toronto into 7th in the Atlantic. Tampa Bay stays 3rd either way.\n\n#GoBolts #LGRW #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "PASS",
+      "problems": [],
+      "before": "🧵 2/4\nTampa Bay has lost 3 games after leading, fewest in the NHL. Detroit has lost 12 and is 3-7-4 in one-goal games, last in the league.\n#GoBolts #LGRW #NHL",
+      "after": "🧵 2/4\nTampa Bay has lost 3 games after leading, fewest in the NHL. Detroit has lost 12 and is 3-7-4 in one-goal games, last in the league.\n#GoBolts #LGRW #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "FIX",
+      "problems": [
+        "Detroit's \"10th in share\" is an awkward fragment tacked onto the first sentence, and \"more shots than most teams\" blurs what a share of shots means.",
+        "The caption repeats the card's headline and subhead almost word for word, and gives no hook beyond them.",
+        "Detroit's goal share of 45.3% against a shot share of 52.0% is the checkable contrast, and the draft leaves those numbers out.",
+        "rewrite rejected: number 45.3 not in the caption, facts or alt text",
+        "Story repeats the card headline and subhead almost word for word, so it adds no hook.",
+        "\"Takes more 5-on-5 shots than most teams, 10th in share\" is clumsy: 10th is a share rank, not a count of shots taken.",
+        "Earlier rewrite used 45.3%, which code could not match to the caption, facts or alt text. 45.26 is in the facts, so it must be rounded to 45% to be usable.",
+        "Detroit's 28th rank in high-quality shot share (45%) is in the facts and alt text and gives a better hook than restating the shot and goal ranks."
+      ],
+      "before": "🧵 3/4\nDetroit takes more 5-on-5 shots than most teams, 10th in share, but ranks 27th in share of goals. Tampa Bay is 3rd in shots and 6th in goals.\n#GoBolts #LGRW #NHL",
+      "after": "🧵 3/4\n\nDetroit gets 52% of the 5-on-5 shots but only 45% of the goals. Only 4 teams are worse at 5-on-5 goal share. Tampa Bay is 3rd in shots and 6th in goals.\n\n#GoBolts #LGRW #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "FIX",
+      "problems": [
+        "The story repeats the graphic's subhead almost word for word, so it adds nothing a fan hasn't already read.",
+        "\"Detroit's power play is 19th\" mixes \"is\" and \"ranks\" and reads clumsily, and \"Tampa Bay's 14th-ranked kill\" is awkward.",
+        "It misses the one hook in the numbers: Detroit's kill is 72.4%, 29th in the league. Tampa Bay's kill has also been better lately (89% over the last 10), while its power play is at 15%.",
+        "rewrite rejected: number 72.4 not in the caption, facts or alt text",
+        "rewrite rejected: number 20.2 not in the caption, facts or alt text",
+        "Story restates the graphic's subtitle almost word for word, so it adds no hook for a casual fan.",
+        "Never mentions the one odd detail: Tampa Bay's power play has scored on just 15% of chances in its last 10 games, while Detroit's kill is 29th.",
+        "Jargon-lean phrasing like 'meets' for each matchup is clumsy, and 'is 19th' / '14th-ranked kill' is inconsistent.",
+        "Earlier rewrite used 72.4 and 20.2, which are not in the caption, alt text or facts as written, so the new story uses whole-number figures from the facts (20, 29th, 15%)."
+      ],
+      "before": "🧵 4/4\nTampa Bay's power play ranks 23rd and meets Detroit's kill, which ranks 29th. Detroit's power play is 19th and meets Tampa Bay's 14th-ranked kill.\n#GoBolts #LGRW #NHL",
+      "after": "🧵 4/4\n\nTampa Bay's power play is 23rd and has scored on 15% of chances over its last 10 games. Detroit's kill is 29th, so there is room to fix that.\n\n#GoBolts #LGRW #NHL",
+      "model": "claude-sonnet-5-5"
+    }
+  ]
+}

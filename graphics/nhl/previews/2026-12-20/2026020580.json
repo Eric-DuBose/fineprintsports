@@ -1,0 +1,122 @@
+{
+ "game_id": 2026020580,
+ "date": "2026-12-20",
+ "game": "DAL@WPG",
+ "start_utc": "2026-12-20 22:00:00+00:00",
+ "posts": [
+  {
+   "png": "out/preview/2026-12-20_DAL_at_WPG/inventory/01_pick.png",
+   "text": "🧵 1/4\nStars at Jets, 5:00 PM ET at Canada Life Centre. Dallas has lost 3 in a row, scoring 4 goals and allowing 12. Winnipeg won 4-2 last night and has taken 2 of the 3 meetings this season.\n#TexasHockey #GoJetsGo #NHL",
+   "text_bsky": "🧵 1/4\nStars at Jets, 5:00 PM ET at Canada Life Centre. Dallas has lost 3 in a row, scoring 4 goals and allowing 12. Winnipeg won 4-2 last night and has taken 2 of the 3 meetings this season.\n#TexasHockey #GoJetsGo #NHL",
+   "alt": "Card for Dallas at Winnipeg with a grid of possible final scores. Dallas has lost its last 3 games, scoring 4 goals and allowing 12. Dallas has 42 points and Winnipeg has 41."
+  },
+  {
+   "png": "out/preview/2026-12-20_DAL_at_WPG/inventory/08_little.png",
+   "text": "🧵 2/4\nDallas is 13-0-0 when it leads after two periods, best in the NHL. Winnipeg is 11-2-2 in that spot, 29th, and is 28th in one-goal games at 9-8-5.\n#TexasHockey #GoJetsGo #NHL",
+   "text_bsky": "🧵 2/4\nDallas is 13-0-0 when it leads after two periods, best in the NHL. Winnipeg is 11-2-2 in that spot, 29th, and is 28th in one-goal games at 9-8-5.\n#TexasHockey #GoJetsGo #NHL",
+   "alt": "Eight season stats with league ranks for both teams. Dallas is 13-0-0 leading after 2 periods, 1st. Winnipeg is 11-2-2, 29th. Winnipeg's first-period goal difference is -11, 28th, and its record in one-goal games is 9-8-5, 28th."
+  },
+  {
+   "png": "out/preview/2026-12-20_DAL_at_WPG/inventory/05_ladder.png",
+   "text": "🧵 3/4\nWinnipeg is 28th in 5-on-5 shot share and 28th in high-quality shots. Its goalies rank 5th in goals saved above average. Dallas is 11th in shot share and 9th in high-quality shots.\n#TexasHockey #GoJetsGo #NHL",
+   "text_bsky": "🧵 3/4\nWinnipeg is 28th in 5-on-5 shot share and 28th in high-quality shots. Its goalies rank 5th in goals saved above average. Dallas is 11th in shot share and 9th in high-quality shots.\n#TexasHockey #GoJetsGo #NHL",
+   "alt": "League ranks out of 32 for both teams. Winnipeg is 28th in 5-on-5 shot share, 28th in high-quality shot share and 5th in goals saved above average. Dallas is 11th in shot share, 9th in high-quality shot share and 7th in goals saved above average."
+  },
+  {
+   "png": "out/preview/2026-12-20_DAL_at_WPG/inventory/06_special.png",
+   "text": "🧵 4/4\nDallas' power play is 6th and has scored on 34% of its power plays over the last 10. Winnipeg's kill is 23rd. Winnipeg's power play is 21st, and Dallas' kill is 2nd.\n#TexasHockey #GoJetsGo #NHL",
+   "text_bsky": "🧵 4/4\nDallas' power play is 6th and has scored on 34% of its power plays over the last 10. Winnipeg's kill is 23rd. Winnipeg's power play is 21st, and Dallas' kill is 2nd.\n#TexasHockey #GoJetsGo #NHL",
+   "alt": "Each power play against the penalty kill it meets. Dallas' power play ranks 6th and is at 34% over the last 10. Winnipeg's penalty kill ranks 23rd. Winnipeg's power play ranks 21st and is at 13% over the last 10. Dallas' penalty kill ranks 2nd."
+  }
+ ],
+ "built_utc": "2026-12-20T19:27:36.811030+00:00",
+ "status": "auto",
+ "needs_review": [],
+ "facts": {
+  "pick": "DAL 56%",
+  "final": "2-3",
+  "model": "v3"
+ },
+ "copy": {
+  "day": "Sun Dec 20",
+  "through_day": 19,
+  "when": "Tonight · 5:00 PM ET · Winnipeg · ESPN+",
+  "headline": "Dallas has lost 3 straight, allowing 12 goals",
+  "storyline": "Dallas has lost 3 straight and has scored 4 goals in them. Winnipeg is 28th in 5-on-5 shot share yet has won 2 of 3 meetings with the Stars this season.",
+  "stakes": "A Jets regulation win passes Dallas for the last wild card for now. A Stars win passes Nashville for 4th if Nashville loses in regulation.",
+  "context": "<p>Dallas has lost 3 in a row: 3-1 to Washington, 5-1 at Edmonton and 4-2 at Winnipeg last night.</p><p>A Winnipeg regulation win moves the Jets past Dallas into the last wild-card spot for now.</p><p>A Dallas win moves the Stars past Nashville into 4th if the Predators lose in regulation.</p>",
+  "headline_card": "Dallas has lost 3 straight and scored 4 goals",
+  "v2_pick_line": "All three were regulation losses, the last 4-2 in Winnipeg last night. Dallas has 42 points to Winnipeg's 41, in 3 fewer games.",
+  "storyline_card": "All three were regulation losses, the last 4-2 in Winnipeg last night. Dallas has 42 points to Winnipeg's 41, in 3 fewer games.",
+  "xg_title": "Winnipeg's goalies save about a goal a game",
+  "xg_line": "Over the last 10, Winnipeg has allowed 2.80 goals a game on chances worth 3.66. Dallas has scored 3.70 a game on chances worth 3.19.",
+  "little_keys": [
+   "led_after_2",
+   "p1_diff",
+   "first5_diff",
+   "pen_diff",
+   "win_scoring_first",
+   "one_goal",
+   "after_loss",
+   "extra_attacker_for"
+  ],
+  "x_thread": [
+   [
+    "pick"
+   ],
+   [
+    "little"
+   ],
+   [
+    "ladder"
+   ],
+   [
+    "special"
+   ]
+  ],
+  "posts": [
+   {
+    "text": "Stars at Jets, 5:00 PM ET at Canada Life Centre. Dallas has lost 3 in a row, scoring 4 goals and allowing 12. Winnipeg won 4-2 last night and has taken 2 of the 3 meetings this season.",
+    "text_bsky": "Stars at Jets, 5:00 PM ET at Canada Life Centre. Dallas has lost 3 in a row, scoring 4 goals and allowing 12. Winnipeg won 4-2 last night and has taken 2 of the 3 meetings this season.",
+    "alt": "Card for Dallas at Winnipeg with a grid of possible final scores. Dallas has lost its last 3 games, scoring 4 goals and allowing 12. Dallas has 42 points and Winnipeg has 41."
+   },
+   {
+    "text": "Dallas is 13-0-0 when it leads after two periods, best in the NHL. Winnipeg is 11-2-2 in that spot, 29th, and is 28th in one-goal games at 9-8-5.",
+    "text_bsky": "Dallas is 13-0-0 when it leads after two periods, best in the NHL. Winnipeg is 11-2-2 in that spot, 29th, and is 28th in one-goal games at 9-8-5.",
+    "alt": "Eight season stats with league ranks for both teams. Dallas is 13-0-0 leading after 2 periods, 1st. Winnipeg is 11-2-2, 29th. Winnipeg's first-period goal difference is -11, 28th, and its record in one-goal games is 9-8-5, 28th."
+   },
+   {
+    "text": "Winnipeg is 28th in 5-on-5 shot share and 28th in high-quality shots. Its goalies rank 5th in goals saved above average. Dallas is 11th in shot share and 9th in high-quality shots.",
+    "text_bsky": "Winnipeg is 28th in 5-on-5 shot share and 28th in high-quality shots. Its goalies rank 5th in goals saved above average. Dallas is 11th in shot share and 9th in high-quality shots.",
+    "alt": "League ranks out of 32 for both teams. Winnipeg is 28th in 5-on-5 shot share, 28th in high-quality shot share and 5th in goals saved above average. Dallas is 11th in shot share, 9th in high-quality shot share and 7th in goals saved above average."
+   },
+   {
+    "text": "Dallas' power play is 6th and has scored on 34% of its power plays over the last 10. Winnipeg's kill is 23rd. Winnipeg's power play is 21st, and Dallas' kill is 2nd.",
+    "text_bsky": "Dallas' power play is 6th and has scored on 34% of its power plays over the last 10. Winnipeg's kill is 23rd. Winnipeg's power play is 21st, and Dallas' kill is 2nd.",
+    "alt": "Each power play against the penalty kill it meets. Dallas' power play ranks 6th and is at 34% over the last 10. Winnipeg's penalty kill ranks 23rd. Winnipeg's power play ranks 21st and is at 13% over the last 10. Dallas' penalty kill ranks 2nd."
+   }
+  ],
+  "hashtags": "#TexasHockey #GoJetsGo",
+  "written_by": "claude-sonnet-5-5",
+  "v2_ladder_title": "Winnipeg's goalies cover for its 5-on-5 play",
+  "v2_ladder_line": "Winnipeg is 28th in 5-on-5 shot share and 28th in good looks, yet its goalies are 5th in goals saved above average. Dallas is 11th and 9th.",
+  "v2_little_title": "Dallas is 13-0-0 when leading after 2 periods",
+  "v2_little_line": "Winnipeg is 11-2-2 in that spot, 29th. The Jets are 28th in one-goal games at 9-8-5.",
+  "v2_finish_title": "Both teams have climbed out of a cold October",
+  "v2_finish_line": "Dallas went from 4.4 goals short of its chances in October to 2.3 over in December. Winnipeg went from 5.9 short to 1.6 over.",
+  "v2_funnel_title": "Winnipeg scores more on fewer good looks",
+  "v2_funnel_line": "At 5-on-5, Winnipeg gets 3.19 high-quality shots a game and scores 2.19 goals. Dallas gets 3.35 and scores 1.91.",
+  "v2_special_title": "Dallas' power play meets the 23rd-ranked kill",
+  "v2_special_line": "Dallas' power play is 6th and 34% over the last 10. Winnipeg's kill is 23rd. Winnipeg's power play is 21st and 13% lately, against Dallas' 2nd-best kill.",
+  "v2_goalies_title": "Daws has saved 8.3 more than average",
+  "v2_goalies_line": "Over the last 10 games, Daws saved 8.3 more goals than an average goalie would on the same shots. Oettinger saved 5.5 more. Neither start is confirmed.",
+  "card2_title": "",
+  "card2_line": "",
+  "card3_title": "",
+  "card3_line": "",
+  "card4_title": "",
+  "card4_line": "",
+  "card5_title": "",
+  "card5_line": ""
+ }
+}

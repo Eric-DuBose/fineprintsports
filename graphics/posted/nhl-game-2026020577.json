@@ -1,0 +1,15 @@
+{
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n54qeccrkb2z",
+  "updated_at": "2026-12-20T19:16:37.849956+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Chicago's win chance peaked at 19% only after Ottawa's first goal (the facts list 19 as the first post-goal value; the 19% peak was 13:06 left in the first), and it hit 0% after the fourth goal, but then went to 1% after Rinzel's goal and back to 0, so 'go from a 19% peak to 0%' is loosely right but reads as a staged 'open the graphic' pitch.",
+      "'More chances at even strength' leans on xG, which can't be read or checked by a fan. The 5-on-5 xG edge (2.04 to 1.65) is a model figure, so the claim is hard for a fan to verify. Plain shots and the score are checkable.",
+      "Story repeats the shot-count idea as a generic setup instead of a clear hook; the 5-2 final is already in the head, so it should lead with what is surprising: Chicago outshot Ottawa yet never had better than a 19% win chance."
+    ],
+    "before": "Senators 5, Blackhawks 2\n\nChicago had more shots on goal, 29-28, and more chances at even strength. Open the graphic to see Chicago's win chance go from a 19% peak to 0%.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #GoSensGo #Blackhawks",
+    "after": "Senators 5, Blackhawks 2\n\nChicago outshot Ottawa 29-28 but never had better than a 19% chance to win. Batherson had two goals and an assist for Ottawa.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #GoSensGo #Blackhawks",
+    "model": "claude-sonnet-5-5"
+  }
+}

@@ -259,6 +259,7 @@ def build(game_id, inputs_dir, out_dir, cache):
                 anc, dx, dy = ('end', -28, 8) if side < 0 else ('start', 28, 8)
             else:
                 anc, dx, dy = 'middle', 0, 42
+                if cy + dy > Y1 - 4: dy = -28
             s.append(f'<text x="{cx+dx:.1f}" y="{cy+dy:.1f}" text-anchor="{anc}" font-family="Inter" font-size="20" font-weight="800" fill="{col}" stroke="#F4EFE6" stroke-width="5" paint-order="stroke">{lab}</text>')
         return f'<svg width="{W}" height="{H_}" style="display:block">{"".join(s)}</svg>'
 

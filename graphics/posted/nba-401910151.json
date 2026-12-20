@@ -1,0 +1,15 @@
+{
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n556jcqy5b2h",
+  "updated_at": "2026-12-20T23:29:58.421814+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "The story repeats the deck almost word for word and misses the real hook: the 14-0 third-quarter run that the graphic's kicker says decided the game.",
+      "The graphic says Phoenix's win chance fell to 10% at Q2 7:13 while down 12, so the story is correct on that point. It only restates the deck and leaves the swing out.",
+      "Booker's line is true but is a generic stat dump with no tie to the story."
+    ],
+    "before": "Suns 105, Grizzlies 96\n\nPhoenix's win chance bottomed out at 10% in the second quarter, down 12. Devin Booker finished with 35 points and 9 rebounds.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #SunsUp #GrindCity",
+    "after": "Suns 105, Grizzlies 96\n\nPhoenix was down 12 in the second quarter with a 10% win chance. A 14-0 run in the third turned it around, and Devin Booker finished with 35 points.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #SunsUp #GrindCity",
+    "model": "claude-sonnet-5-5"
+  }
+}

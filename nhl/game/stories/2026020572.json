@@ -1,0 +1,25 @@
+{
+ "fine_print": "Los Angeles outshot Columbus 37-31 and won the expected-goals battle 4.63 to 2.77. Columbus finished its 2.77 expected goals for five and won the shootout.",
+ "vt": "Replaying every shot at league-average goaltending, Los Angeles wins 76.2% of the time. Columbus's finishing made the difference: five goals on 2.77 expected. Forsberg allowed 2.23 more than expected.",
+ "post": "Los Angeles had a 91% win chance with 16:18 left, then lost in a shootout. Goalie A. Forsberg allowed 2.23 more goals than expected.",
+ "alt": "Scoreboard graphic for Kings 5, Blue Jackets 6 (SO), a Columbus win in a shootout. It shows Los Angeles won the expected-goals battle 4.63 to 2.77. Key numbers: Los Angeles peak win chance 91% with 16:18 left; shots on goal 37-31 Los Angeles; unblocked shot attempts 57-46 Los Angeles; Deserve to Win meter 76.2% Los Angeles, 23.8% Columbus; goals saved above expected for A. Forsberg -2.23 on 27 of 31 saves.",
+ "calls": [
+  [
+   "91%",
+   "Los Angeles's best win chance, with 16:18 left"
+  ],
+  [
+   "37-31",
+   "Shots on goal for Los Angeles"
+  ],
+  [
+   "-2.23",
+   "Goals saved above expected for A. Forsberg (27 of 31)"
+  ],
+  [
+   "57-46",
+   "Unblocked shot attempts for Los Angeles, to 46 for Columbus"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

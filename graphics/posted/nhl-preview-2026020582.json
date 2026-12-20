@@ -1,5 +1,10 @@
 {
-  "x": [],
+  "x": [
+    "https://x.com/i/status/2134793152670073114",
+    "https://x.com/i/status/2134793158407893091",
+    "https://x.com/i/status/2134793165802479704",
+    "https://x.com/i/status/2134793171334730217"
+  ],
   "bluesky": [
     "https://bsky.app/profile/fineprintsports.bsky.social/post/3n54x3k5po42z",
     "https://bsky.app/profile/fineprintsports.bsky.social/post/3n54x3ltfjq23",
@@ -25,45 +30,56 @@
     }
   ],
   "bluesky_done": true,
-  "updated_at": "2026-12-20T21:17:05.053064+00:00",
+  "updated_at": "2026-12-20T23:28:49.543110+00:00",
   "copy_editor": [
     {
       "verdict": "FIX",
       "problems": [
-        "Story repeats the game, time and venue already covered by the graphic headline and subhead; the post is the first in the thread so game info is OK, but the 14-1 and 4-15-2 records are the card's headline numbers and are fine.",
-        "Story is three flat sentences that string together facts without a hook; the lost-two-straight fact is checked (L to NSH, L to PHI) and the 5-2 Oct 6 win is checked, but the Oct 6 game was at home for the Rangers, and this game is at the Islanders, so it reads as a vague history line.",
-        "Graphic shows a pick, win chance and projected score; the rules say captions must not name those. The story correctly avoids them, so no change needed there.",
-        "Story is 3 sentences, over the one-or-two sentence limit."
+        "Rangers' last-10 record of 4-5-1 is not in the facts or graphic, so it can't be checked. Cut it.",
+        "The Islanders' 2.4 goals a game over the last 10 matches the facts (gf last10 2.4), but the Rangers' 43 goals allowed in 10 games only works out from 4.3 a game and matches the graphic headline. That one is fine.",
+        "The Islanders' 4-4-2 last-10 record is also not in the facts or graphic. Cut it.",
+        "The story repeats the game and start time, which the rules say are only needed on the first post. This is post 1/4, so that is fine, but 'at UBS Arena' is the only venue detail and it is checked.",
+        "Rules say the caption must not name a pick, favorite, odds, win chance, projected score or the model. This story does not, so it is clean.",
+        "Run-on stat sentence stacks three numbers and is hard to read in one pass."
       ],
-      "before": "🧵 1/4\nRangers at Islanders, 7:00 PM ET at UBS Arena. The Rangers are 14-1 when they score first and 4-15-2 when they don't. They have lost two straight and beat the Islanders 5-2 on Oct 6.\n#NYR #Isles #NHL",
-      "after": "🧵 1/4\n\nThe Rangers are 14-1 when they score first and 4-15-2 when they don't. They have lost two straight, but beat the Islanders 5-2 on Oct 6.\n\n#NYR #Isles #NHL",
+      "before": "🧵 1/4\nRangers at Islanders, 7:00 PM ET at UBS Arena. The Rangers have allowed 43 goals in their last 10 games and are 4-5-1. The Islanders are 4-4-2 and have scored 2.4 a game over those 10.\n#NYR #Isles #NHL",
+      "after": "🧵 1/4\n\nRangers at Islanders, 7:00 PM ET at UBS Arena. The Rangers have allowed 43 goals in their last 10 games, 4.3 a game. The Islanders have scored just 2.4 a game over the same stretch.\n\n#NYR #Isles #NHL",
       "model": "claude-sonnet-5-5"
     },
     {
       "verdict": "FIX",
       "problems": [
-        "The story repeats the graphic's subhead almost word for word (21 of 35, 7th; 15 of 36, 24th). The caption rules say not to repeat the headline in the story line.",
-        "\"The Rangers have in 15 of 36\" is clumsy and takes a second read.",
-        "\"Blown just 3 leads, the fewest in the league\" is checkable (3 losses after leading, 1st), but \"blown leads\" should match the graphic's wording, \"losses after leading\". The fewest is rank 1, so it holds.",
-        "Missing the hook: the Rangers are 14-1-0 when they score first, so the first goal matters a lot to them."
+        "The story repeats the card's headline and subhead almost word for word (14-1-0 scoring first, 4-15-2 allowing first with ranks, Islanders 21 of 35, 7th). The rules say not to repeat the headline in the story line.",
+        "Three sentences stuffed with records and ranks are hard to take in at a glance. The hook should be one simple point: scoring first decides the Rangers' games, and they do it less often than the Islanders.",
+        "'Best in the NHL' is only checkable as rank 1 in the facts. It is accurate but redundant with the graphic."
       ],
-      "before": "🧵 2/4\nThe Islanders have scored first in 21 of 35 games, 7th in the NHL. The Rangers have in 15 of 36, 24th. The Rangers have also blown just 3 leads, the fewest in the league.\n#NYR #Isles #NHL",
-      "after": "🧵 2/4\n\nThe Rangers are 14-1-0 when they score first, best in the NHL. They are 4-15-2 when the Islanders-style start goes the other way. Only 3 of their losses came after leading.\n\n#NYR #Isles #NHL",
+      "before": "🧵 2/4\nThe Rangers are 14-1-0 when they score first, best in the NHL, and 4-15-2 when the other team does, 31st. The Islanders have scored first in 21 of 35 games, 7th. The Rangers have done it in 15 of 36.\n#NYR #Isles #NHL",
+      "after": "🧵 2/4\n\nThe Rangers have scored first in only 15 of 36 games, but they've lost just once when they did. The Islanders have scored first in 21 of 35.\n\n#NYR #Isles #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "FIX",
+      "problems": [
+        "Story is two long sentences and the first runs past 25 words, with the clumsy phrase 'than the shots they face usually produce'.",
+        "'High-quality shot share' and 'share of goals' are jargon-ish and the sentence is hard to read in one pass; no hook tying the two teams together.",
+        "Repeats the graphic's subhead nearly word for word instead of giving a fresh hook.",
+        "Playoff-style framing is fine here, but the story should use checkable facts: Islanders' goalies rank 1st in saves vs expected (+25.3), Rangers rank 27th in goal share at 5-on-5 (45.6%).",
+        "rewrite rejected: number 45.6 not in the caption, facts or alt text",
+        "Earlier rewrite used 45.6, which is not in the caption text as written; use only numbers in the caption, facts or alt text.",
+        "Original story is long and 'share of goals' and 'high-quality shot share' are jargon-ish for a casual fan.",
+        "Nothing wrong in the numbers: 25.3 and 1st, 7th and 27th match the graphic and facts."
+      ],
+      "before": "🧵 3/4\nThe Islanders' goalies have saved 25.3 more goals than the shots they face usually produce, 1st in the NHL. The Rangers rank 7th in high-quality shot share at 5-on-5 and 27th in share of goals.\n#NYR #Isles #NHL",
+      "after": "🧵 3/4\n\nThe Islanders' goalies have saved 25.3 more goals than expected, the most in the NHL. The Rangers rank 27th in share of goals at 5-on-5.\n\n#NYR #Isles #NHL",
       "model": "claude-sonnet-5-5"
     },
     {
       "verdict": "PASS",
       "problems": [],
-      "before": "🧵 3/4\nThe Islanders' goalies have saved 25.3 more goals than an average goalie would on the same shots, 1st in the NHL. The Rangers are 7th in good looks at 5-on-5 but 27th in share of goals.\n#NYR #Isles #NHL",
-      "after": "🧵 3/4\nThe Islanders' goalies have saved 25.3 more goals than an average goalie would on the same shots, 1st in the NHL. The Rangers are 7th in good looks at 5-on-5 but 27th in share of goals.\n#NYR #Isles #NHL",
-      "model": "claude-sonnet-5-5"
-    },
-    {
-      "verdict": "PASS",
-      "problems": [],
-      "before": "🧵 4/4\nThe Rangers' penalty kill is 6th for the season at 82% but 70% over the last 10. The Islanders' power play ranks 30th at 16%. The Rangers' power play is at 30% over the last 10.\n#NYR #Isles #NHL",
-      "after": "🧵 4/4\nThe Rangers' penalty kill is 6th for the season at 82% but 70% over the last 10. The Islanders' power play ranks 30th at 16%. The Rangers' power play is at 30% over the last 10.\n#NYR #Isles #NHL",
+      "before": "🧵 4/4\nThe Islanders' power play ranks 30th. The Rangers' kill ranks 6th this season but has stopped 70% of penalties over the last 10 games. The Rangers' power play is at 30% over those 10, the Islanders' kill at 75%.\n#NYR #Isles #NHL",
+      "after": "🧵 4/4\nThe Islanders' power play ranks 30th. The Rangers' kill ranks 6th this season but has stopped 70% of penalties over the last 10 games. The Rangers' power play is at 30% over those 10, the Islanders' kill at 75%.\n#NYR #Isles #NHL",
       "model": "claude-sonnet-5-5"
     }
-  ]
+  ],
+  "x_done": true
 }

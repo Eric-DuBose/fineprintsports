@@ -1,0 +1,74 @@
+{
+  "x": [],
+  "bluesky": [
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n54xqnwfkg2d",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n54xqpt4yh2l",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n54xqrhsjk2c",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n54xqtjpvk2c"
+  ],
+  "bsky_refs": [
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n54xqnwfkg2d",
+      "cid": "bafyreibggxsdlno54it6ykkw7w7kylwqr3c34dgajok5vgkqdkbesfpk6u"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n54xqpt4yh2l",
+      "cid": "bafyreiafio3sc6tlwdwzwbj43nmf4l5ey7kylwchxvm2fvilmrft6q43re"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n54xqrhsjk2c",
+      "cid": "bafyreidat6cefddq5dzcvup5t3ks7uavdoi355loum2duca763dzs7dumq"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n54xqtjpvk2c",
+      "cid": "bafyreibidye2v656ofd3klaq37bljlzwt4yhjxycfp47hg47agmndygxwa"
+    }
+  ],
+  "bluesky_done": true,
+  "updated_at": "2026-12-20T21:28:54.706845+00:00",
+  "copy_editor": [
+    {
+      "verdict": "FIX",
+      "problems": [
+        "Story repeats the game and start time, but the rules say posts after the first need not repeat them, and the 1/4 opener already sits under a headline with the matchup and time.",
+        "Facts say 'chances worth 33' is the card headline, so it is fine to repeat, but 'scored 47 goals in December on chances worth 33' is model-flavored phrasing a casual fan may not parse; keep it short and plain.",
+        "Stakes in the facts (Nashville can move past Utah into 3rd in the Central; New Jersey stays 2nd in the Metro either way) are a better hook for a preview and are checkable.",
+        "The 47-goal and 33 figures come only from the graphic headline, not the facts file, so they are checkable only via the graphic; keep them minimal and don't build on them.",
+        "Prudential Center is in the facts, but the venue adds nothing a fan needs in a thread opener."
+      ],
+      "before": "🧵 1/4\nNashville at New Jersey, 7:00 PM ET at Prudential Center. New Jersey is 9-1 in its last 10 and has scored 47 goals in December on chances worth 33. Nashville won 5-1 at the Rangers on Friday.\n#Smashville #NJDevils #NHL",
+      "after": "🧵 1/4\n\nNew Jersey is 9-1 in its last 10 and scored 47 goals in December on chances worth 33. Nashville won 5-1 at the Rangers on Friday and can move past Utah into 3rd in the Central.\n\n#Smashville #NJDevils #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "PASS",
+      "problems": [],
+      "before": "🧵 2/4\nNew Jersey is +17 in first periods, best in the NHL, and 10-2-0 in one-goal games, also best. Nashville has lost 11 games after leading, 27th in the league. New Jersey has lost 4.\n#Smashville #NJDevils #NHL",
+      "after": "🧵 2/4\nNew Jersey is +17 in first periods, best in the NHL, and 10-2-0 in one-goal games, also best. Nashville has lost 11 games after leading, 27th in the league. New Jersey has lost 4.\n#Smashville #NJDevils #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "FIX",
+      "problems": [
+        "\"chances\" is a vague stand-in for the expected-goals share, which the caption rules treat as model jargon. A casual fan won't know what it means.",
+        "\"saves above average\" is jargon-adjacent, and the sentence is a long run of ranks that takes a second read.",
+        "The story is a stat dump with no hook. The one surprising true thing in the numbers is that Nashville has the league's best penalty kill (90.0%, 1st) while New Jersey's is 28th (72.9%).",
+        "The first sentence lists three ranks for each team, which reads as a forced triple."
+      ],
+      "before": "🧵 3/4\nAt 5-on-5, New Jersey ranks 4th in shot share, chances and goal share. Nashville ranks 25th, 19th and 22nd. New Jersey's goalies are 24th in saves above average, Nashville's 14th.\n#Smashville #NJDevils #NHL",
+      "after": "🧵 3/4\n\nNew Jersey is 4th in 5-on-5 shot share and goal share. Nashville is 25th and 22nd. The Predators have the league's best penalty kill at 90%. New Jersey's is 28th at 73%.\n\n#Smashville #NJDevils #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "FIX",
+      "problems": [
+        "The story repeats the card's headline and subhead almost word for word, so it gives a fan no new hook.",
+        "The sentence \"New Jersey's own power play is 30% over the last 10, and it meets a Nashville kill that is 1st at 90%\" runs long and takes two reads.",
+        "The facts' stakes line gives a better hook: New Jersey is 9-1 in its last 10 and sits 2nd in the Metro. It is checkable, so use it. The power-play angle stays, tied to the graphic's numbers."
+      ],
+      "before": "🧵 4/4\nNashville's power play is 8th at 25.0%. New Jersey's penalty kill is 28th at 72.9%. New Jersey's own power play is 30% over the last 10, and it meets a Nashville kill that is 1st at 90%.\n#Smashville #NJDevils #NHL",
+      "after": "🧵 4/4\n\nNew Jersey is 9-1 in its last 10 and its power play is 30% over that stretch. Nashville's kill is 1st at 90%, so something has to give.\n\n#Smashville #NJDevils #NHL",
+      "model": "claude-sonnet-5-5"
+    }
+  ]
+}

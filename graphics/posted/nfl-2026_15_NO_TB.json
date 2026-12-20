@@ -1,0 +1,12 @@
+{
+  "x": "https://x.com/i/status/2134773486048440682",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5523hacub2j",
+  "updated_at": "2026-12-20T22:10:38.444987+00:00",
+  "copy_editor": {
+    "verdict": "PASS",
+    "problems": [],
+    "before": "Saints 32, Buccaneers 20\n\nNew Orleans fell to a 7% win chance and still won by 12. Chase Young had a hand in three Tampa Bay turnovers. One of them moved the win chance 35 points.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #Saints #GoBucs",
+    "after": "Saints 32, Buccaneers 20\n\nNew Orleans fell to a 7% win chance and still won by 12. Chase Young had a hand in three Tampa Bay turnovers. One of them moved the win chance 35 points.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #Saints #GoBucs",
+    "model": "claude-sonnet-5-5"
+  }
+}

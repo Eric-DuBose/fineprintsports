@@ -61,6 +61,10 @@ def logo(t, h=24): return team_logo("nfl", t, h=h)
 def tn(t, h=24): return f'{logo(t, h)}<span style="color:{ink(t)}">{html.escape(nick(t))}</span>'
 def md(iso): d = dt.date.fromisoformat(iso); return f"{d:%b} {d.day}"
 def nth(n): return ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"][n] if n <= 10 else str(n)
+def ah(x, away):
+    """(team, pts, team, pts) reordered away team first."""
+    x = tuple(x)
+    return x if x[0] == away else (x[2], x[3], x[0], x[1])
 def card(body, eyebrow, source): return shell("football", body, eyebrow=eyebrow, source=source, size=CARD_TALL, css=CSS)
 
 
@@ -145,8 +149,10 @@ def preview(d):
     split = [p for p in picks if p["game_id"] in eric and eric[p["game_id"]][0] != p["pick"]]
     g = gotw
     ms, es = sp[g["game_id"]], eric.get(g["game_id"])
-    sc = lambda s: (f'<div class="s" style="color:{ink(s[0])}">{nick(s[0])} {s[1]}</div>'
-                    f'<div class="s2">{nick(s[2])} {s[3]}</div>')
+    def sc(x):
+        x = ah(x, g["away"]); w = x[0] if x[1] > x[3] else x[2]
+        return "".join(f'<div class="s" style="color:{ink(t)}">{nick(t)} {p}</div>'
+                       for t, p in ((x[0], x[1]), (x[2], x[3])))
     disagree = es and es[0] != ms[0]
     st = json.loads((ROOT / "visual/phone/nfl_standings_wk14.json").read_text())
     ctx = [x for x in st["AFC"] + st["NFC"] if x["t"] in (g["away"], g["home"])]
@@ -176,13 +182,14 @@ def preview(d):
             if dy != last:
                 out.append(f'<div class="sec">{ {"Thu": "Thursday", "Sat": "Saturday", "Sun": "Sunday", "Mon": "Monday"}.get(dy, dy)}</div>')
                 last = dy
-            s = sp[p["game_id"]]
+            s = ah(sp[p["game_id"]], p["away"]); w = s[0] if s[1] > s[3] else s[2]
             mark = " *" if p in split else ""
             out.append(f'<div class="row" style="{gs}"><span class="m" style="text-align:left">{tm}</span>'
-                       f'<span class="n">{logo(s[0], 22)}<span style="color:{ink(s[0])}">{nick(s[0])} {s[1]},</span>'
-                       f'<span class="m" style="font-weight:600">{nick(s[2])} {s[3]}{mark}</span></span>'
+                       f'<span class="n">{logo(w, 22)}'
+                       + "".join(f'<span style="color:{ink(t) if t == w else "#1A1612"}">{nick(t)} {q}{"," if i == 0 else mark}</span>'
+                                 for i, (t, q) in enumerate(((s[0], s[1]), (s[2], s[3])))) + '</span>'
                        f'<span class="r">{p["win_pct"]}%</span></div>')
-        return card(f'<h1 style="font-size:28px">{title}</h1><div class="deck" style="margin:0">Score pick and win chance for every game, from the Math.</div>' + "".join(out), eb,
+        return card(f'<h1 style="font-size:28px">{title}</h1><div class="deck" style="margin:0">Away team first. The Math\'s score pick, its winner in team color, and that winner\'s win chance.</div>' + "".join(out), eb,
                     ("* Eric picks the other side · " if any(p in split for p in ps) else "") + "Score picks: the Math")
     c2 = slate(order[:8], f"Week {wk} picks, part 1")
     c3 = slate(order[8:], f"Week {wk} picks, part 2")
@@ -253,8 +260,11 @@ def recap(d):
     sched = json.loads((ROOT / "graphics/nfl/weekly/nfl_schedule_2026-12-16.json").read_text())
     ms, es = sched["score_picks"][gid], eric.get(gid)
     fin = (w, s[w], l, s[l])
-    box = lambda k, x: (f'<div class="box"><span class="k">{k}</span><div class="s" style="color:{ink(x[0])}">{nick(x[0])} {x[1]}</div>'
-                        f'<div class="s2">{nick(x[2])} {x[3]}</div></div>')
+    def box(k, x):
+        x = ah(x, away); w = x[0] if x[1] > x[3] else x[2]
+        return (f'<div class="box"><span class="k">{k}</span>' + "".join(
+            f'<div class="s" style="color:{ink(t)}">{nick(t)} {q}</div>' for t, q in ((x[0], x[1]), (x[2], x[3])))
+            + '</div>')
     c4 = card(f'<h1>The Eric Equation vs. the Math</h1>'
               f'<div class="vs">{box("The Math", ms)}{box("The Eric Equation", es)}</div>'
               f'<div class="vs" style="grid-template-columns:1fr">{box("Final", fin)}</div>'

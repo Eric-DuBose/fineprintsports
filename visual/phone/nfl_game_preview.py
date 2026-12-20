@@ -68,8 +68,10 @@ def c(body, src): return card(body.replace("{X}", ""), f"NFL · week {G['week']}
 
 def cards():
     m, e = G["math"], G["eric"]
-    cell = lambda k, x, sub: (f'<div class="pc"><span class="k">{k}</span><div class="s" style="color:{ink(x[0])}">{nick(x[0])} {x[1]}</div>'
-                              f'<div class="s" style="color:{ink(x[2])}">{nick(x[2])} {x[3]}</div><div class="s2">{sub}</div></div>')
+    def cell(k, x, sub):
+        x = x if x[0] == A else (x[2], x[3], x[0], x[1])   # away team first
+        return (f'<div class="pc"><span class="k">{k}</span><div class="s" style="color:{ink(x[0])}">{nick(x[0])} {x[1]}</div>'
+                f'<div class="s" style="color:{ink(x[2])}">{nick(x[2])} {x[3]}</div><div class="s2">{sub}</div></div>')
     c1 = c(f'<h1>Two 11-2 teams, one field goal apart</h1>'
            f'<div class="mu">{logo(A, 40)}<span style="color:{ink(A)}">{nick(A)}</span><small>at</small>'
            f'<span style="color:{ink(H)}">{nick(H)}</span>{logo(H, 40)}</div>'
@@ -92,8 +94,8 @@ def cards():
         return "".join(out)
     c2 = c(f'<h1 style="font-size:30px">Where the game is won</h1>'
            f'<div class="deck" style="margin:0">League rank, 1st is best. The top rank in each row is in team color.</div>'
-           f'<div class="sec">When Buffalo has the ball</div>{side(G["buf_ball"], ("D", "O"))}'
-           f'<div class="sec">When Chicago has the ball</div>{side(G["chi_ball"], ("O", "D"))}',
+           f'<div class="sec">When Chicago has the ball</div>{side(G["chi_ball"], ("O", "D"))}'
+           f'<div class="sec">When Buffalo has the ball</div>{side(G["buf_ball"], ("D", "O"))}',
            "Data: nflverse through Week 14 · More on fineprintsports.com")
 
     def hot(t):

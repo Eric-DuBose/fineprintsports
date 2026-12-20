@@ -1,0 +1,144 @@
+{
+ "text": "Flyers 4, Bruins 1\n\nOur model had Boston at 60% before puck drop. Noah Cates scored twice in the first period. Open the graphic to see how the goalies compared.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #LetsGoFlyers #NHLBruins",
+ "text_bsky": "Flyers 4, Bruins 1\n\nOur model had Boston at 60% before puck drop. Noah Cates scored twice in the first period. Open the graphic to see how the goalies compared.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #LetsGoFlyers #NHLBruins",
+ "alt": "Recap graphic for Philadelphia's 4-1 win at Boston. Shows expected goals (xG) of 3.58 for Philadelphia and 2.36 for Boston, shots on goal 30-24, and faceoffs won 37-22. Also shows Aleksei Kolosov at 1.36 goals saved above expected and J. Swayman at -0.36 for Boston. Philadelphia's Deserve to Win is 54.5%.",
+ "game_id": "2026020576",
+ "png": "2026020576.png",
+ "facts": {
+  "game_id": 2026020576,
+  "final": "Flyers 4, Bruins 1",
+  "winner": "Philadelphia",
+  "loser": "Boston",
+  "home": "Boston",
+  "away": "Philadelphia",
+  "game_of_the_night": false,
+  "records_after": {
+   "Philadelphia": "15-17-6, 36 pts",
+   "Boston": "19-16-1, 39 pts"
+  },
+  "goals": [
+   {
+    "time": "1st 7:57",
+    "team": "PHI",
+    "scorer": "Noah Cates",
+    "tag": ""
+   },
+   {
+    "time": "1st 12:35",
+    "team": "PHI",
+    "scorer": "Noah Cates",
+    "tag": ""
+   },
+   {
+    "time": "1st 16:44",
+    "team": "BOS",
+    "scorer": "Charlie McAvoy",
+    "tag": ""
+   },
+   {
+    "time": "2nd 14:37",
+    "team": "PHI",
+    "scorer": "Christian Dvorak",
+    "tag": ""
+   },
+   {
+    "time": "3rd 15:53",
+    "team": "PHI",
+    "scorer": "Michael Bunting",
+    "tag": "(EN)"
+   }
+  ],
+  "shots_on_goal": {
+   "Philadelphia": 30,
+   "Boston": 24
+  },
+  "unblocked_shots": {
+   "Philadelphia": 42,
+   "Boston": 40
+  },
+  "xg_all": {
+   "Philadelphia": 3.58,
+   "Boston": 2.36
+  },
+  "xg_5v5": {
+   "Philadelphia": 2.5,
+   "Boston": 2.29
+  },
+  "deserve_to_win_pct": {
+   "Philadelphia": 54.5,
+   "Boston": 45.5
+  },
+  "pregame_win_chance_pct": {
+   "Philadelphia": 40,
+   "Boston": 60
+  },
+  "loser_peak_win_chance": {
+   "pct": 42,
+   "when": "12:00 left in the first"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   42,
+   26,
+   40,
+   17,
+   0
+  ],
+  "offensive_zone_time_pct": {
+   "Philadelphia": 55,
+   "Boston": 45
+  },
+  "faceoffs_won": {
+   "Philadelphia": 37,
+   "Boston": 22
+  },
+  "faceoff_impact_win_chance_points_to_away": 15.8,
+  "power_plays_goals": {
+   "Philadelphia": "0 (0)",
+   "Boston": "1 (0)"
+  },
+  "goalies": {
+   "BOS": [
+    {
+     "name": "J. Swayman",
+     "saves": 26,
+     "shots": 29,
+     "gsax": -0.36,
+     "pctile_vs_nhl_starts": 36
+    }
+   ],
+   "PHI": [
+    {
+     "name": "A. Kolosov",
+     "saves": 23,
+     "shots": 24,
+     "gsax": 1.36,
+     "pctile_vs_nhl_starts": 82
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Noah Cates",
+    "team": "PHI",
+    "game_score": 2.1,
+    "line": "2 goals, 0.35 individual xG, 3 shots"
+   },
+   {
+    "name": "Aleksei Kolosov",
+    "team": "PHI",
+    "game_score": 1.55,
+    "line": "23 saves on 24 shots, +1.4 goals saved above expected"
+   },
+   {
+    "name": "Christian Dvorak",
+    "team": "PHI",
+    "game_score": 1.21,
+    "line": "1 goal, 0.32 individual xG, 3 shots"
+   }
+  ]
+ },
+ "headline": "Flyers 4, Bruins 1",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude"
+}

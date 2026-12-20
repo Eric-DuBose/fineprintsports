@@ -1,0 +1,22 @@
+{
+  "x": "https://x.com/i/status/2134458031081484548",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n52tzz55v22z",
+  "updated_at": "2026-12-20T01:17:08.184808+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "\"Scored the last 16 points\" is wrong. Philadelphia led 17-9 after Smith's TD, and Seattle's line shows 9 then 10 in Q3/Q4 (3-3-9-10). The final 16 points of the game all came from Seattle (25-9), but the box score shows Seattle scored 16 after the 17-9 mark, so this checks out only if 17-9 is the reference. The claim is ambiguous and easy to misread.",
+      "\"Did more for its win chance than either touchdown\" is wrong against the graphic: the Darnold TD to Smith-Njigba moved win chance 54% to 68% (+14), and the 4th-and-1 stop moved it 63% to 79% (+16), so it holds for Darnold's TDs, but the 73-yard Milton to Smith TD was a bigger swing of 27 points for Philadelphia, and 'either touchdown' reads as including that one.",
+      "The 4th-and-1 stop is called 'before halftime' but the story never says which team's biggest play or what the stop was, so a casual fan can't place it in one read.",
+      "Two sentences with a long second sentence and a colon; simpler wording reads better.",
+      "rewrite rejected: over length: 288 > 280",
+      "rewrite rejected: over 280 characters",
+      "Earlier rewrite was over the 280-character limit; the story must be 200 characters or fewer.",
+      "Original story says Seattle scored the last 16 points, but Philadelphia led 17-9, so Seattle scored 16 unanswered only if it went from 9 to 25. The scoreboard shows SEA 3-3-9-10, so Seattle scored 16 after trailing 17-9, which checks out, but the line needs to stay short.",
+      "The 4th-and-1 stop is checkable: win chance went from 63% to 79%, more than either Darnold touchdown pass added."
+    ],
+    "before": "Seahawks 25, Eagles 17\n\nSeattle scored the last 16 points. Its biggest play came before halftime: a 4th-and-1 stop that did more for its win chance than either touchdown.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #Seahawks #FlyEaglesFly",
+    "after": "Seahawks 25, Eagles 17\n\nPhiladelphia led 17-9 in the third quarter, then Seattle scored the last 16 points. A 4th-and-1 stop before halftime moved its win chance from 63% to 79%.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #Seahawks #FlyEaglesFly",
+    "model": "claude-sonnet-5-5"
+  }
+}

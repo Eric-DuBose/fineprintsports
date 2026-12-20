@@ -383,7 +383,7 @@ def build(game_id, inputs_dir, out_dir, cache):
         if p.get('away_pts') is None: return '—', INK
         a, h = p['away_pts'], p['home_pts']
         col = AC if a > h else (HC if h > a else INK)
-        return f'{AN} {a}, {HN} {h}', col
+        return (f'{HN} {h}, {AN} {a}' if h > a else f'{AN} {a}, {HN} {h}'), col   # picked winner first (Eric, Dec 20)
     mtxt, mcol = pickline(M); etxt, ecol = pickline(E)
     if pH is not None: mdet = f'{HN} win {pH:.0f}% of 10,000 sims' if pH >= 50 else f'{AN} win {100-pH:.0f}% of 10,000 sims'
     else: mdet = ''

@@ -1,0 +1,115 @@
+{
+ "text": "Stars 5, Jets 3\n\nWinnipeg's best win chance all game was 29%. Dallas's goalie allowed more goals than expected. The graphic shows the shots behind that.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #TexasHockey #GoJetsGo",
+ "text_bsky": "Stars 5, Jets 3\n\nWinnipeg's best win chance all game was 29%. Dallas's goalie allowed more goals than expected. The graphic shows the shots behind that.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #TexasHockey #GoJetsGo",
+ "alt": "Recap graphic for Dallas 5, Winnipeg 3. The Deserve to Win meter shows Dallas at 84.6% and Winnipeg at 15.4%. Shots on goal were 38-26 for Dallas, and expected goals were 5.11 to 2.01. Dallas goalie C. DeSmith finished at -0.99 goals saved above expected. Winnipeg's highest win chance was 29%, at 10:06 left in the first period.",
+ "game_id": "2026020580",
+ "png": "2026020580.png",
+ "facts": {
+  "game_id": 2026020580,
+  "final": "Stars 5, Jets 3",
+  "winner": "Dallas",
+  "loser": "Winnipeg",
+  "home": "Winnipeg",
+  "away": "Dallas",
+  "game_of_the_night": false,
+  "records_after": {
+   "Dallas": "21-12-2, 44 pts",
+   "Winnipeg": "18-15-5, 41 pts"
+  },
+  "shots_on_goal": {
+   "Dallas": 38,
+   "Winnipeg": 26
+  },
+  "unblocked_shots": {
+   "Dallas": 47,
+   "Winnipeg": 37
+  },
+  "xg_all": {
+   "Dallas": 5.11,
+   "Winnipeg": 2.01
+  },
+  "xg_5v5": {
+   "Dallas": 2.73,
+   "Winnipeg": 1.64
+  },
+  "deserve_to_win_pct": {
+   "Dallas": 84.6,
+   "Winnipeg": 15.4
+  },
+  "pregame_win_chance_pct": {
+   "Dallas": 56,
+   "Winnipeg": 44
+  },
+  "loser_peak_win_chance": {
+   "pct": 29,
+   "when": "10:06 left in the first"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   29,
+   16,
+   5,
+   10,
+   2,
+   7,
+   0,
+   0
+  ],
+  "offensive_zone_time_pct": {
+   "Dallas": 55,
+   "Winnipeg": 45
+  },
+  "faceoffs_won": {
+   "Dallas": 34,
+   "Winnipeg": 22
+  },
+  "faceoff_impact_win_chance_points_to_away": 4.7,
+  "power_plays_goals": {
+   "Dallas": "3 (1)",
+   "Winnipeg": "3 (1)"
+  },
+  "goalies": {
+   "WPG": [
+    {
+     "name": "S. Skinner",
+     "saves": 33,
+     "shots": 37,
+     "gsax": 0.37,
+     "pctile_vs_nhl_starts": 57
+    }
+   ],
+   "DAL": [
+    {
+     "name": "C. DeSmith",
+     "saves": 23,
+     "shots": 26,
+     "gsax": -0.99,
+     "pctile_vs_nhl_starts": 23
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Jamie Benn",
+    "team": "DAL",
+    "game_score": 2.78,
+    "line": "2 goals, 1 assist, 0.84 individual xG, 3 shots"
+   },
+   {
+    "name": "Wyatt Johnston",
+    "team": "DAL",
+    "game_score": 1.9,
+    "line": "1 goal, 1 assist, 1.15 individual xG, 2 shots"
+   },
+   {
+    "name": "Colin Blackwell",
+    "team": "DAL",
+    "game_score": 1.88,
+    "line": "1 goal, 1 assist, 0.56 individual xG, 1 shot"
+   }
+  ]
+ },
+ "headline": "Stars 5, Jets 3",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude"
+}

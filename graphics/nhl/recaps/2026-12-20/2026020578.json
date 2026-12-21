@@ -1,0 +1,144 @@
+{
+ "text": "Red Wings 4, Lightning 1\n\nTampa Bay was at 75% to win with 9:12 left in the second. Detroit then scored four straight, and the Lightning never scored again.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #GoBolts #LGRW",
+ "text_bsky": "Red Wings 4, Lightning 1\n\nTampa Bay was at 75% to win with 9:12 left in the second. Detroit then scored four straight, and the Lightning never scored again.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #GoBolts #LGRW",
+ "alt": "Graphic for Red Wings 4, Lightning 1. It shows Tampa Bay's win chance peaking at 75% with 9:12 left in the second, followed by four straight Detroit goals. Shots on goal were 28-23 for Detroit. Expected goals were 3.17 for Detroit and 2.77 for Tampa Bay. M. Postava made 22 saves on 23 shots, +1.8 goals saved above expected.",
+ "game_id": "2026020578",
+ "png": "2026020578.png",
+ "facts": {
+  "game_id": 2026020578,
+  "final": "Lightning 1, Red Wings 4",
+  "winner": "Detroit",
+  "loser": "Tampa Bay",
+  "home": "Detroit",
+  "away": "Tampa Bay",
+  "game_of_the_night": false,
+  "records_after": {
+   "Tampa Bay": "20-12-4, 44 pts",
+   "Detroit": "13-18-5, 31 pts"
+  },
+  "goals": [
+   {
+    "time": "2nd 9:41",
+    "team": "TBL",
+    "scorer": "Nikita Kucherov",
+    "tag": ""
+   },
+   {
+    "time": "2nd 11:41",
+    "team": "DET",
+    "scorer": "Justin Faulk",
+    "tag": "(PP)"
+   },
+   {
+    "time": "2nd 16:37",
+    "team": "DET",
+    "scorer": "Simon Edvinsson",
+    "tag": ""
+   },
+   {
+    "time": "3rd 13:45",
+    "team": "DET",
+    "scorer": "J.T. Compher",
+    "tag": "(PP)"
+   },
+   {
+    "time": "3rd 18:13",
+    "team": "DET",
+    "scorer": "Alex DeBrincat",
+    "tag": "(EN)"
+   }
+  ],
+  "shots_on_goal": {
+   "Tampa Bay": 23,
+   "Detroit": 28
+  },
+  "unblocked_shots": {
+   "Tampa Bay": 40,
+   "Detroit": 44
+  },
+  "xg_all": {
+   "Tampa Bay": 2.77,
+   "Detroit": 3.17
+  },
+  "xg_5v5": {
+   "Tampa Bay": 1.92,
+   "Detroit": 2.16
+  },
+  "deserve_to_win_pct": {
+   "Tampa Bay": 52.3,
+   "Detroit": 47.7
+  },
+  "pregame_win_chance_pct": {
+   "Tampa Bay": 58,
+   "Detroit": 42
+  },
+  "loser_peak_win_chance": {
+   "pct": 75,
+   "when": "9:12 left in the second"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   25,
+   45,
+   69,
+   97,
+   100
+  ],
+  "offensive_zone_time_pct": {
+   "Tampa Bay": 54,
+   "Detroit": 46
+  },
+  "faceoffs_won": {
+   "Tampa Bay": 29,
+   "Detroit": 30
+  },
+  "faceoff_impact_win_chance_points_to_away": -10.4,
+  "power_plays_goals": {
+   "Tampa Bay": "2 (0)",
+   "Detroit": "3 (2)"
+  },
+  "goalies": {
+   "DET": [
+    {
+     "name": "M. Postava",
+     "saves": 22,
+     "shots": 23,
+     "gsax": 1.77,
+     "pctile_vs_nhl_starts": 89
+    }
+   ],
+   "TBL": [
+    {
+     "name": "M. Sogaard",
+     "saves": 24,
+     "shots": 27,
+     "gsax": -0.39,
+     "pctile_vs_nhl_starts": 35
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Justin Faulk",
+    "team": "DET",
+    "game_score": 1.45,
+    "line": "1 goal, 1 assist, 0.12 individual xG, 4 shots"
+   },
+   {
+    "name": "Moritz Seider",
+    "team": "DET",
+    "game_score": 1.45,
+    "line": "1 assist, 0.03 individual xG, 2 shots"
+   },
+   {
+    "name": "Michal Postava",
+    "team": "DET",
+    "game_score": 1.45,
+    "line": "22 saves on 23 shots, +1.8 goals saved above expected"
+   }
+  ]
+ },
+ "headline": "Red Wings 4, Lightning 1",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude"
+}

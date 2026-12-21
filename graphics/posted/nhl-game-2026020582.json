@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2134846805024088331",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n55kegdcbj2n",
+  "updated_at": "2026-12-21T03:01:59.324524+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Story leaves out who won and how the game turned. A fan reads 84% for the Rangers and Schaefer's two goals with no link between them.",
+      "Two goals by Schaefer: the graphic shows one at 2nd 6:06 and one in OT at 1:46, so the claim is right. But the 6:06 goal came in the same period as the 84% peak, so the hook is the comeback, and the story should say so plainly.",
+      "The Rangers led 2-0 and 84% win chance is checkable, but the story never says the Islanders came back, so the surprise is lost."
+    ],
+    "before": "Game of the Night: Islanders 4, Rangers 3 (OT)\n\nRangers had an 84% win chance with 14:00 left in the second. Matthew Schaefer scored twice, including the overtime goal.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #NYR #Isles",
+    "after": "Game of the Night: Islanders 4, Rangers 3 (OT)\n\nThe Rangers led 2-0 and had an 84% win chance with 14:00 left in the second. Matthew Schaefer then scored twice for the Islanders, including the overtime winner.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #NYR #Isles",
+    "model": "claude-sonnet-5-5"
+  }
+}

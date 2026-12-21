@@ -1,0 +1,15 @@
+{
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n55exlqknj23",
+  "updated_at": "2026-12-21T01:25:20.084480+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Win chance in the Knockout panel is the Cardinals' chart label but the Jets' numbers; the 'biggest jump' claim is shaky. The Jets' biggest win-chance move by size in the turning list is the Q2 12:10 fumble (88% to 78%) and Q1 14:18 INT, and the facts' own caption says 54% to 63% was the biggest gain, which is a gain of 9 points only for the Jets after a Slovis incompletion. Calling it 'a first-quarter incompletion' without saying whose is vague and needs a second read.",
+      "Story is a generic restatement of the deck (both defenses forced three turnovers, Cardinals scored no points off theirs) rather than a hook the graphic opens on.",
+      "The third sentence leaves out who threw the incompletion, so a casual fan can't tell why it matters."
+    ],
+    "before": "Jets 35, Cardinals 14\n\nBoth defenses forced three turnovers. The Cardinals scored no points off theirs. The Jets' biggest jump in win chance came on a first-quarter incompletion.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #JetUp #RiseUpRedSea",
+    "after": "Jets 35, Cardinals 14\n\nThe Cardinals got three takeaways and scored no points off them. The Jets' tight ends caught 9 passes for 144 yards and 2 touchdowns, and the Jets never trailed.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #JetUp #RiseUpRedSea",
+    "model": "claude-sonnet-5-5"
+  }
+}

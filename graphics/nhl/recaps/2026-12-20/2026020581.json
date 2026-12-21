@@ -1,0 +1,144 @@
+{
+ "text": "Predators 3, Devils 2\n\nNew Jersey was a 66% pregame favorite and led 2-1 after two periods. Nashville scored twice in the third. Open for the shot totals.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Smashville #NJDevils",
+ "text_bsky": "Predators 3, Devils 2\n\nNew Jersey was a 66% pregame favorite and led 2-1 after two periods. Nashville scored twice in the third. Open for the shot totals.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Smashville #NJDevils",
+ "alt": "Graphic for the Predators 3, Devils 2 game. Nashville's Deserve to Win meter reads 70.9%, New Jersey 29.1%. Nashville had 3.30 expected goals to New Jersey's 2.06 and 29 shots on goal to 21. New Jersey was a 66% pregame favorite and peaked at 86% with 10:48 left. Goals: Meier (2), Wilsby, Hoglander, Wright.",
+ "game_id": "2026020581",
+ "png": "2026020581.png",
+ "facts": {
+  "game_id": 2026020581,
+  "final": "Predators 3, Devils 2",
+  "winner": "Nashville",
+  "loser": "New Jersey",
+  "home": "New Jersey",
+  "away": "Nashville",
+  "game_of_the_night": false,
+  "records_after": {
+   "Nashville": "18-10-7, 43 pts",
+   "New Jersey": "27-9-0, 54 pts"
+  },
+  "goals": [
+   {
+    "time": "1st 4:10",
+    "team": "NJD",
+    "scorer": "Timo Meier",
+    "tag": ""
+   },
+   {
+    "time": "2nd 7:22",
+    "team": "NSH",
+    "scorer": "Adam Wilsby",
+    "tag": ""
+   },
+   {
+    "time": "2nd 11:06",
+    "team": "NJD",
+    "scorer": "Timo Meier",
+    "tag": ""
+   },
+   {
+    "time": "3rd 9:16",
+    "team": "NSH",
+    "scorer": "Nils Hoglander",
+    "tag": ""
+   },
+   {
+    "time": "3rd 12:08",
+    "team": "NSH",
+    "scorer": "Shane Wright",
+    "tag": ""
+   }
+  ],
+  "shots_on_goal": {
+   "Nashville": 29,
+   "New Jersey": 21
+  },
+  "unblocked_shots": {
+   "Nashville": 41,
+   "New Jersey": 36
+  },
+  "xg_all": {
+   "Nashville": 3.3,
+   "New Jersey": 2.06
+  },
+  "xg_5v5": {
+   "Nashville": 2.16,
+   "New Jersey": 1.55
+  },
+  "deserve_to_win_pct": {
+   "Nashville": 70.9,
+   "New Jersey": 29.1
+  },
+  "pregame_win_chance_pct": {
+   "Nashville": 34,
+   "New Jersey": 66
+  },
+  "loser_peak_win_chance": {
+   "pct": 86,
+   "when": "10:48 left"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   79,
+   61,
+   80,
+   60,
+   22
+  ],
+  "offensive_zone_time_pct": {
+   "Nashville": 45,
+   "New Jersey": 55
+  },
+  "faceoffs_won": {
+   "Nashville": 30,
+   "New Jersey": 26
+  },
+  "faceoff_impact_win_chance_points_to_away": 6.3,
+  "power_plays_goals": {
+   "Nashville": "5 (0)",
+   "New Jersey": "2 (0)"
+  },
+  "goalies": {
+   "NJD": [
+    {
+     "name": "C. Hellebuyck",
+     "saves": 26,
+     "shots": 29,
+     "gsax": 0.3,
+     "pctile_vs_nhl_starts": 55
+    }
+   ],
+   "NSH": [
+    {
+     "name": "J. Annunen",
+     "saves": 19,
+     "shots": 21,
+     "gsax": 0.06,
+     "pctile_vs_nhl_starts": 49
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Roman Josi",
+    "team": "NSH",
+    "game_score": 1.77,
+    "line": "2 assists, 0.23 individual xG, 3 shots"
+   },
+   {
+    "name": "Timo Meier",
+    "team": "NJD",
+    "game_score": 1.71,
+    "line": "2 goals, 0.46 individual xG, 2 shots"
+   },
+   {
+    "name": "Nils Hoglander",
+    "team": "NSH",
+    "game_score": 1.29,
+    "line": "1 goal, 0.34 individual xG, 2 shots"
+   }
+  ]
+ },
+ "headline": "Predators 3, Devils 2",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude"
+}

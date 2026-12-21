@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2135044483574079836",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n56wayaekx2l",
+  "updated_at": "2026-12-21T16:07:28.586857+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Story repeats the head and the leader records, which the graphic already shows, so the hook is weak.",
+      "\"but the Celtics are the hottest team in the league\" is a contrast twist that needs a second read. San Antonio leading the West doesn't conflict with Boston being hot.",
+      "\"hottest team in the league\" is not fully checkable: San Antonio is 8-2 over its last 10, Boston is 9-1, and the facts only list Boston as hottest. Safer to say what the numbers show: a nine-game win streak and 9-1 in the last 10."
+    ],
+    "before": "NBA standings through Dec 20\n\nBoston has won nine straight and leads the East at 21-8. San Antonio leads the West at 24-6, but the Celtics are the hottest team in the league.\n\n#FinePrintSports #NBA #DifferentHere #PorVida",
+    "after": "NBA standings through Dec 20\n\nBoston has won nine straight and is 9-1 over its last 10. San Antonio leads the West at 24-6 and has the best record in the league.\n\n#FinePrintSports #NBA #DifferentHere #PorVida",
+    "model": "claude-sonnet-5-5"
+  }
+}

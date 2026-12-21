@@ -1,14 +1,16 @@
 {
   "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n55mm2ymbr2j",
-  "updated_at": "2026-12-21T03:42:03.485412+00:00",
+  "updated_at": "2026-12-21T03:49:40.965703+00:00",
   "copy_editor": {
     "verdict": "FIX",
     "problems": [
-      "\"Two threes in the final 1:10\" is wrong. Tatum's threes came at 1:10 and 0:13, so they were hit with 1:10 and 0:13 left, not within the final 1:10 as phrased, and the wording is ambiguous.",
-      "The first sentence restates the graphic's low-point stat without saying what it means for a casual fan. The story should say Boston was down 5 and won."
+      "\"Two threes in the final 1:10\" is wrong. The second three came at 0:13, so both fell inside the last 1:10, but the sentence reads as if the 33% chance applied at the end, and it is vague about timing. Say the threes came at 1:10 and 0:13 on the clock.",
+      "The story leaves out the 35 points, which is the one number a fan wants and is checkable in the facts.",
+      "The 33% low point is a good hook and is checkable. Keep it, but state the trailing deficit plainly (down 5)."
     ],
     "before": "Celtics 118, Pistons 115\n\nBoston had a 33% chance to win with 9:08 left in the fourth. Then Jayson Tatum hit two threes in the final 1:10.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #DifferentHere #DetroitBasketball",
-    "after": "Celtics 118, Pistons 115\n\nBoston trailed by 5 with 9:08 left in the fourth and had a 33% chance to win. Jayson Tatum hit threes at 1:10 and 0:13 and finished with 35 points.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #DifferentHere #DetroitBasketball",
+    "after": "Celtics 118, Pistons 115\n\nBoston was down 5 with 9:08 left, a 33% win chance at its lowest. Jayson Tatum hit threes at 1:10 and 0:13 and finished with 35 points.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #DifferentHere #DetroitBasketball",
     "model": "claude-sonnet-5-5"
-  }
+  },
+  "x": "https://x.com/i/status/2134858817720680611"
 }

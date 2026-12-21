@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2134821832662675930",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n55esxyj6e2z",
+  "updated_at": "2026-12-21T01:22:45.266011+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Third sentence ('The graphic shows the shots behind that') is filler and says nothing a fan can use.",
+      "'Allowed more goals than expected' is vague and sounds like model language. The facts support plain numbers: DeSmith stopped 23 of 26 shots.",
+      "'Winnipeg's best win chance all game was 29%' is accurate, but it leans on a model number without saying when, and that moment is the more checkable hook."
+    ],
+    "before": "Stars 5, Jets 3\n\nWinnipeg's best win chance all game was 29%. Dallas's goalie allowed more goals than expected. The graphic shows the shots behind that.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #TexasHockey #GoJetsGo",
+    "after": "Stars 5, Jets 3\n\nWinnipeg never had better than a 29% win chance, and that was early in the first. Dallas goalie C. DeSmith stopped 23 of 26, but the Stars outshot the Jets 38-26.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #TexasHockey #GoJetsGo",
+    "model": "claude-sonnet-5-5"
+  }
+}

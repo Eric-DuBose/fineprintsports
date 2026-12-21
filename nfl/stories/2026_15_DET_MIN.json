@@ -1,0 +1,20 @@
+{
+ "kicker": "MINNESOTA IS 10–2 VS. EVERYONE BUT DETROIT",
+ "deck": "Detroit sacked Kirk Cousins seven times and intercepted him twice. D.J. Reed's 32-yard pick-six broke a 17–17 tie early in the fourth, and the Lions won at Minnesota with a 37% pregame chance.",
+ "post": "Kirk Cousins hit 35 of 44 passes for 3 touchdowns and lost. D.J. Reed's 32-yard pick-six moved Detroit's win chance 29 points, the biggest snap of the game.",
+ "verdict": "Detroit's defense won this game.",
+ "turning_caption": "<b>The biggest swing:</b> with the game tied 17–17 early in the fourth, Cousins threw deep for Jefferson and Reed returned the interception 32 yards for a touchdown. Detroit's win chance went from 47% to 75%. Cisco's pick with 39 seconds left took it from 84% to 98%.",
+ "phase": {
+  "OFFENSE": "Detroit averaged +0.02 EPA per play to Minnesota's −0.09. Gibbs ran 26 times for 133 yards and 2 TDs.",
+  "DEFENSE": "Seven sacks and two interceptions, one a 32-yard pick-six by Reed. Minnesota sacked Goff once.",
+  "SPECIAL TEAMS": "Minnesota's edge came from Thorson's punting (+3.1). Bates hit from 36 and 53; Detroit had 111 return yards to 51."
+ },
+ "written_by": "claude-opus-5-5",
+ "swing_ids": [
+  2349,
+  2858,
+  3002,
+  3087,
+  4095
+ ]
+}

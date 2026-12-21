@@ -1,0 +1,154 @@
+{
+ "text": "Lions 27, Vikings 24\n\nKirk Cousins hit 35 of 44 passes for 3 touchdowns and lost. D.J. Reed's 32-yard pick-six moved Detroit's win chance 29 points, the biggest snap of the game.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #OnePride #Skol",
+ "alt": "The Fine Print NFL recap: Lions 27, Vikings 24, Week 15. Win-probability chart, key plays, rarity meter, position-by-position matchups, unit-by-unit stats, and the verdict. Detroit sacked Kirk Cousins seven times and intercepted him twice. D.J. Reed's 32-yard pick-six broke a 17–17 tie early in the fourth, and the Lions won at Minnesota with a 37% pregame chance.",
+ "facts": {
+  "win": "DET",
+  "lose": "MIN",
+  "score": {
+   "MIN": 24,
+   "DET": 27
+  },
+  "pre_w": 0.3692015596137612,
+  "upset_rank": 28,
+  "min_w": 0.2557053049446625,
+  "colors": {
+   "MIN": "#4f2683",
+   "DET": "#00598b"
+  },
+  "hero_auto": [
+   [
+    "0–2",
+    "VIKINGS VS. LIONS",
+    "10–2 against everyone else",
+    "MIN"
+   ],
+   [
+    "29%",
+    "SWING ON ONE SNAP",
+    "Reed INT of Cousins",
+    "DET"
+   ],
+   [
+    "28th",
+    "BIGGEST UPSET OF 2026",
+    "DET had a 37% pregame chance",
+    "DET"
+   ],
+   [
+    "+6",
+    "QB EDGE",
+    "Biggest gap at any position",
+    "DET"
+   ]
+  ],
+  "turning": [
+   [
+    "Q3 11:03",
+    "Gibbs 57-yd TD run",
+    0.454,
+    0.20021615572336166
+   ],
+   [
+    "Q3 2:21",
+    "Cousins to Jefferson, 7-yd TD",
+    0.554,
+    -0.11912155360500054
+   ],
+   [
+    "Q3 :51",
+    "Punt",
+    0.311,
+    0.10295257508803501
+   ],
+   [
+    "Q4 14:18",
+    "Reed INT of Cousins",
+    0.467,
+    0.2875012293050712
+   ],
+   [
+    "Q4 :39",
+    "Cisco INT of Cousins",
+    0.838,
+    0.13935167140921972
+   ]
+  ],
+  "tp_title": "THE TAKEAWAY",
+  "tp_cap": "<b>The biggest swing:</b> with the game tied 17–17 early in the fourth, Cousins threw deep for Jefferson and Reed returned the interception 32 yards for a touchdown. Detroit's win chance went from 47% to 75%. Cisco's pick with 39 seconds left took it from 84% to 98%.",
+  "phases": {
+   "OFFENSE": "DET",
+   "DEFENSE": "DET",
+   "SPECIAL TEAMS": "MIN"
+  },
+  "offe": {
+   "DET": 0.017126022274450675,
+   "MIN": -0.08841856887917068
+  },
+  "defe": {
+   "DET": -0.08841856887917068,
+   "MIN": 0.017126022274450675
+  },
+  "DW": 0.17274999999999996,
+  "potg": [
+   "D.J. Reed",
+   "DET",
+   0.3606178021799823,
+   8.332818021791628,
+   "most impact on the winning side"
+  ],
+  "best_in_loss": [
+   "Jordan Addison",
+   "MIN",
+   0.1346591221881272,
+   5.574015109624725
+  ],
+  "records": {
+   "MIN": "10-4",
+   "DET": "11-3"
+  },
+  "streaks": {
+   "MIN": [
+    "W",
+    3
+   ],
+   "DET": [
+    "W",
+    2
+   ]
+  },
+  "qc": {
+   "pass": true,
+   "fails": [],
+   "warns": []
+  },
+  "swing_ids": [
+   2349,
+   2858,
+   3002,
+   3087,
+   4095
+  ],
+  "dtw": {
+   "winner": 0.17274999999999996,
+   "xpts": {
+    "MIN": 21.8542938945332,
+    "DET": 15.311362799230803
+   },
+   "margin_sd": 7.47305001170874,
+   "n_poss": 21
+  },
+  "deck": "Detroit sacked Kirk Cousins seven times and intercepted him twice. D.J. Reed's 32-yard pick-six broke a 17–17 tie early in the fourth, and the Lions won at Minnesota with a 37% pregame chance.",
+  "verdict": "Detroit's defense won this game."
+ },
+ "headline": "Lions 27, Vikings 24",
+ "qc": {
+  "pass": true,
+  "fails": [],
+  "warns": []
+ },
+ "game_id": "2026_15_DET_MIN",
+ "status": "auto",
+ "png": "NFL Recap DET at MIN.png",
+ "png2": "NFL Eric Equation DET at MIN.png",
+ "alt2": "The Eric Equation vs. The Math for Lions at Vikings: the model picked Lions 23, Vikings 20; Eric picked Lions 24, Vikings 17; the final was Lions 27, Vikings 24. Season, same games: Math 11-3, Eric 10-4."
+}

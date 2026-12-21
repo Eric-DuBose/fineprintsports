@@ -1,11 +1,12 @@
 {
   "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n55e65nkkx2h",
-  "updated_at": "2026-12-21T01:11:06.610327+00:00",
+  "updated_at": "2026-12-21T02:19:50.105484+00:00",
   "copy_editor": {
     "verdict": "PASS",
     "problems": [],
     "before": "Red Wings 4, Lightning 1\n\nTampa Bay was at 75% to win with 9:12 left in the second. Detroit then scored four straight, and the Lightning never scored again.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #GoBolts #LGRW",
     "after": "Red Wings 4, Lightning 1\n\nTampa Bay was at 75% to win with 9:12 left in the second. Detroit then scored four straight, and the Lightning never scored again.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #GoBolts #LGRW",
     "model": "claude-sonnet-5-5"
-  }
+  },
+  "x": "https://x.com/i/status/2134836206752149699"
 }

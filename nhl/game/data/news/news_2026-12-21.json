@@ -1,6 +1,6 @@
 {
  "date": "2026-12-21",
- "fetched_utc": "2026-12-21T16:33:19Z",
+ "fetched_utc": "2026-12-21T22:34:23Z",
  "source": "ESPN injury report; NHL rosters",
  "injuries": [
   {
@@ -78,6 +78,12 @@
   {
    "team": "BUF",
    "name": "Noah Ostlund",
+   "status": "Injured Reserve",
+   "fantasy": "IR"
+  },
+  {
+   "team": "BUF",
+   "name": "Matt Grzelcyk",
    "status": "Injured Reserve",
    "fantasy": "IR"
   },
@@ -226,6 +232,12 @@
    "fantasy": "IR"
   },
   {
+   "team": "FLA",
+   "name": "Jonah Gadjovich",
+   "status": "Injured Reserve",
+   "fantasy": "IR-LT"
+  },
+  {
    "team": "LAK",
    "name": "Darcy Kuemper",
    "status": "Injured Reserve",
@@ -269,6 +281,12 @@
   },
   {
    "team": "NYI",
+   "name": "Bo Horvat",
+   "status": "Injured Reserve",
+   "fantasy": "IR"
+  },
+  {
+   "team": "NYI",
    "name": "Ilya Sorokin",
    "status": "Day-To-Day",
    "fantasy": "Day-To-Day"
@@ -276,12 +294,6 @@
   {
    "team": "NYI",
    "name": "Mitchell Chaffee",
-   "status": "Out",
-   "fantasy": "OUT"
-  },
-  {
-   "team": "NYI",
-   "name": "Bo Horvat",
    "status": "Out",
    "fantasy": "OUT"
   },
@@ -304,8 +316,20 @@
    "fantasy": "IR"
   },
   {
+   "team": "NYI",
+   "name": "Alexander Romanov",
+   "status": "Injured Reserve",
+   "fantasy": "IR"
+  },
+  {
    "team": "NYR",
    "name": "Eeli Tolvanen",
+   "status": "Injured Reserve",
+   "fantasy": "IR"
+  },
+  {
+   "team": "NYR",
+   "name": "Oliver Bjorkstrand",
    "status": "Injured Reserve",
    "fantasy": "IR"
   },
@@ -314,6 +338,18 @@
    "name": "Alberts Smits",
    "status": "Injured Reserve",
    "fantasy": "IR"
+  },
+  {
+   "team": "NYR",
+   "name": "Joe Veleno",
+   "status": "Injured Reserve",
+   "fantasy": "IR-LT"
+  },
+  {
+   "team": "NYR",
+   "name": "Igor Shesterkin",
+   "status": "Injured Reserve",
+   "fantasy": "IR-LT"
   },
   {
    "team": "NYR",
@@ -335,6 +371,12 @@
   },
   {
    "team": "PHI",
+   "name": "Matvei Michkov",
+   "status": "Out",
+   "fantasy": "OUT"
+  },
+  {
+   "team": "PHI",
    "name": "Owen Tippett",
    "status": "Out",
    "fantasy": "OUT"
@@ -342,6 +384,12 @@
   {
    "team": "PHI",
    "name": "Dan Vladar",
+   "status": "Injured Reserve",
+   "fantasy": "IR"
+  },
+  {
+   "team": "PHI",
+   "name": "Nikita Grebenkin",
    "status": "Injured Reserve",
    "fantasy": "IR"
   },
@@ -382,6 +430,12 @@
    "fantasy": "IR"
   },
   {
+   "team": "PIT",
+   "name": "Ryan Graves",
+   "status": "Injured Reserve",
+   "fantasy": "IR"
+  },
+  {
    "team": "SJS",
    "name": "Yaroslav Askarov",
    "status": "Injured Reserve",
@@ -413,15 +467,15 @@
   },
   {
    "team": "STL",
-   "name": "Pavel Buchnevich",
-   "status": "Day-To-Day",
-   "fantasy": "Day-To-Day"
-  },
-  {
-   "team": "STL",
    "name": "Dillon Dube",
    "status": "Injured Reserve",
    "fantasy": "IR"
+  },
+  {
+   "team": "STL",
+   "name": "Torey Krug",
+   "status": "Injured Reserve",
+   "fantasy": "IR-LT"
   },
   {
    "team": "TBL",
@@ -467,9 +521,21 @@
   },
   {
    "team": "TOR",
+   "name": "Miles Wood",
+   "status": "Injured Reserve",
+   "fantasy": "IR-LT"
+  },
+  {
+   "team": "TOR",
    "name": "Marshall Rifai",
    "status": "Injured Reserve",
    "fantasy": "IR"
+  },
+  {
+   "team": "TOR",
+   "name": "Max Domi",
+   "status": "Injured Reserve",
+   "fantasy": "IR-LT"
   },
   {
    "team": "TOR",
@@ -544,10 +610,10 @@
    "fantasy": "IR-NR"
   },
   {
-   "team": "VGK",
-   "name": "Victor Olofsson",
-   "status": "Day-To-Day",
-   "fantasy": "Day-To-Day"
+   "team": "VAN",
+   "name": "Thatcher Demko",
+   "status": "Injured Reserve",
+   "fantasy": "IR"
   },
   {
    "team": "VGK",
@@ -590,6 +656,12 @@
    "name": "Dylan DeMelo",
    "status": "Injured Reserve",
    "fantasy": "IR"
+  },
+  {
+   "team": "WPG",
+   "name": "Nick Bjugstad",
+   "status": "Injured Reserve",
+   "fantasy": "IR-LT"
   }
  ],
  "rosters": {
@@ -637,6 +709,7 @@
    8480035,
    8480280,
    8480355,
+   8480887,
    8481219,
    8482175,
    8482177,
@@ -672,6 +745,7 @@
    8483468,
    8483500,
    8484145,
+   8484255,
    8484305,
    8484797
   ],
@@ -1125,7 +1199,6 @@
    8482116,
    8482245,
    8482667,
-   8483435,
    8483676,
    8484321,
    8484759
@@ -1281,7 +1354,6 @@
    8479705,
    8480426,
    8480995,
-   8481544,
    8481592,
    8481624,
    8481719,
@@ -1422,11 +1494,11 @@
    8482076,
    8482110,
    8482149,
-   8482459,
    8482765,
    8483510,
    8483711,
-   8486025
+   8486025,
+   8486141
   ],
   "WSH": [
    8471214,

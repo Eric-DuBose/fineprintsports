@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2134815267511488535",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n55dedaxkw2l",
+  "updated_at": "2026-12-21T00:56:39.943298+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Last sentence, \"The graphic shows what that one snap was worth,\" is a vague teaser that gives the fan no number. It reads like a one-line closer.",
+      "Before: \"Myles Garrett's third-quarter strip-sack flipped it. The graphic shows what that one snap was worth.\" After: say what the snap was worth, using the 39% to 59% win chance in the facts.",
+      "The hook about Prescott's three rushing touchdowns appears in the deck and alt text, so it is checkable and kept. The graphic's QB row does not list his rushing touchdowns, so it can't be checked there."
+    ],
+    "before": "Rams 30, Cowboys 23\n\nDak Prescott ran for three touchdowns, and the Cowboys still lost. Myles Garrett's third-quarter strip-sack flipped it. The graphic shows what that one snap was worth.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #RamsHouse #DallasCowboys",
+    "after": "Rams 30, Cowboys 23\n\nDak Prescott ran for three touchdowns, and the Cowboys still lost. Myles Garrett's third-quarter strip-sack moved the Rams' win chance from 39% to 59%.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #RamsHouse #DallasCowboys",
+    "model": "claude-sonnet-5-5"
+  }
+}

@@ -17,9 +17,9 @@ import pregame
 from pandas import Timestamp as pd_ts
 
 ROOT = pathlib.Path(__file__).parent
-DATE_LABEL, DATE_LONG, THROUGH = "SUNDAY, DEC 20", "Dec 20, 2026", "Dec 19"
-SNAP = "data/standings_2026-12-19.csv"
-HEADLINE = "Rangers at <em>Islanders</em>, One Point Apart"
+DATE_LABEL, DATE_LONG, THROUGH = "MONDAY, DEC 21", "Dec 21, 2026", "Dec 20"
+SNAP = "data/standings_2026-12-20.csv"
+HEADLINE = "Five Games, Starting at <em>2:00</em>"
 build.PANEL_BG = "#F4EFE6"
 teams = {t["team"]: t for ts in build.compute(build.load_csv(ROOT / SNAP)).values() for t in ts}
 DIV = {"Atlantic": "ATLANTIC", "Metropolitan": "METROPOLITAN", "Central": "CENTRAL", "Pacific": "PACIFIC"}
@@ -27,56 +27,39 @@ ORD = {1: "1st", 2: "2nd", 3: "3rd"}
 
 # away, home, time ET, national TV, home win %, IF, WATCH, NOTE, ★ (or None)
 HERO = None
-GOTN = {"NYR@NYI"}
+GOTN = {"CAR@VGK"}
 GAMES = [
-    ("PHI", "BOS", "1:00", "ESPN+", None,
-     ["<b>Bruins get a point</b> → hold the last wild-card spot for now",
-      "<b>Either result</b> → Philadelphia stays 6th in the Metro"],
-     "<b>Buffalo</b> (vs LAK, 6:00) can take Boston's wild-card spot with a win if the Bruins lose",
-     "<b>Philadelphia</b> has won 4 straight. Boston lost 5-2 in New Jersey yesterday", None),
-    ("TBL", "DET", "5:00", "ESPN+", None,
-     ["<b>Red Wings get a point</b> → past Toronto into 7th in the Atlantic",
-      "<b>Either result</b> → Tampa Bay stays 3rd in the Atlantic"],
+    ("WSH", "TOR", "2:00", "ESPN+", None,
+     ["<b>Capitals win</b> → within 1 point of the Rangers for 4th in the Metro",
+      "<b>Maple Leafs get a point</b> → past Detroit into 7th in the Atlantic"],
+     "<b>Philadelphia</b> (vs CBJ, 7:00) can pass Washington with a point if the Capitals lose in regulation",
+     "<b>Washington</b> lost 5-2 at home to St. Louis on Saturday. Toronto is 2-5-3 in its last 10",
+     "Under 3-2-1, any Capitals point puts Washington in a playoff spot"),
+    ("STL", "FLA", "7:00", "ESPN+", None,
+     "<b>Either result</b> → Florida stays 2nd in the Atlantic, St. Louis 6th in the Central",
      None,
-     "<b>Each team</b> won once in Tampa in November. Tampa Bay won 5-1 in Toronto last night", None),
-    ("DAL", "WPG", "5:00", "ESPN+", None,
-     ["<b>Jets win in regulation</b> → past Dallas into the last wild-card spot for now",
-      "<b>Stars win</b> → past Nashville into 4th if the Predators lose in regulation"],
+     "<b>Florida</b> won 4-1 in St. Louis on Nov 14. The Blues won 5-2 in Washington on Saturday",
+     "Under 3-2-1, a Blues win puts St. Louis in a playoff spot"),
+    ("CBJ", "PHI", "7:00", "ESPN+", None,
+     ["<b>Flyers get a point</b> → past Washington into 5th in the Metro if the Capitals lose in regulation",
+      "<b>Either result</b> → Columbus stays 7th in the Metro"],
      None,
-     "<b>Winnipeg</b> won 4-2 last night and has won 2 of 3 meetings this season", None),
-    ("LAK", "BUF", "6:00", "NHLN", None,
-     ["<b>Sabres win</b> → into the last wild-card spot if Boston loses",
-      "<b>Kings get a point</b> → past Calgary into 6th in the Pacific"],
+     "<b>Philadelphia</b> has won 5 straight. The teams split two meetings, each by one goal", None),
+    ("UTA", "VAN", "9:00", "ESPN+", None,
+     ["<b>Mammoth get a point</b> → back past Nashville into 3rd in the Central, a playoff position for now",
+      "<b>Either result</b> → Vancouver stays 8th in the Pacific"],
      None,
-     "<b>Buffalo</b> won 3-2 in Los Angeles on Oct 31 and has won 4 straight", None),
-    ("ANA", "EDM", "7:00", "ESPN+", None,
-     ["<b>Ducks win</b> → past San Jose back into 3rd in the Pacific, a playoff position for now",
-      "<b>Either result</b> → Edmonton stays 1st in the Pacific"],
+     "<b>Vancouver</b> won 3-2 in Utah on Nov 16. The Canucks are 1-8-1 in their last 10", None),
+    ("CAR", "VGK", "10:00", "ESPN+", None,
+     "<b>Either result</b> → Carolina stays 1st in the Metro, Vegas 2nd in the Pacific",
      None,
-     "<b>Each team</b> won once on the road this season. Edmonton is 9-1 in its last 10",
-     "Under 3-2-1, Anaheim holds 3rd whatever happens tonight"),
-    ("NYR", "NYI", "7:00", "ESPN+", None,
-     ["<b>Rangers win in regulation</b> → back past the Islanders into 3rd in the Metro",
-      "<b>Islanders get a point</b> → hold 3rd, a playoff position for now"],
-     None,
-     "<b>The Rangers</b> won 5-2 at home on Oct 6. The Islanders won in overtime in Vegas on Friday",
-     "Under 3-2-1, the Islanders stay out of a playoff spot even with a win"),
-    ("NSH", "NJD", "7:00", "ESPN+", None,
-     ["<b>Predators win</b> → past Utah into 3rd in the Central",
-      "<b>Either result</b> → New Jersey stays 2nd in the Metro"],
-     None,
-     "<b>New Jersey</b> is 9-1 in its last 10. Nashville won 5-1 at the Rangers on Friday", None),
-    ("SEA", "COL", "8:00", "ESPN+", None,
-     "<b>Either result</b> → Colorado stays 2nd in the Central, Seattle 5th in the Pacific",
-     None,
-     "<b>Colorado</b> lost to Carolina in overtime on Friday. Seattle is 3-3-4 in its last 10", None),
+     "<b>Vegas</b> has lost 3 straight in overtime or a shootout. Carolina is 8-2 in its last 10", None),
 ]
-STATS = [("1", "<strong>Point</strong> between the Islanders and Rangers for 3rd in the Metro."),
-         ("4", "<strong>Straight wins</strong> for Philadelphia and for Buffalo."),
-         ("8", "<strong>Games today</strong> after Ottawa and Chicago's morning game in Düsseldorf.")]
-BUZZ = {"PHI@BOS": "Matinee", "TBL@DET": "Atlantic Clash", "DAL@WPG": "Rematch",
-        "LAK@BUF": "Cross-Conference", "ANA@EDM": "Pacific Clash", "NYR@NYI": "Rivals", "NSH@NJD": "Cross-Conference",
-        "SEA@COL": "Cross-Division"}
+STATS = [("5", "<strong>Straight wins</strong> for Philadelphia going into tonight."),
+         ("2", "<strong>Points</strong> Buffalo gained on Boston yesterday to take the last wild-card spot for now."),
+         ("5", "<strong>Games today</strong>, starting with Washington at Toronto at 2:00.")]
+BUZZ = {"WSH@TOR": "Matinee", "STL@FLA": "Cross-Conference", "CBJ@PHI": "Metro Clash",
+        "UTA@VAN": "Late Shift", "CAR@VGK": "Heavyweights"}
 _t = lambda g: (lambda h, m: ((h + 12) if h < 11 else h, m))(*map(int, g[2].split(":")))  # "12:30" is noon; 1:00-10:59 are PM
 try:   # the stat panel (league rank, last 10) needs the season's xG; without it there is no card to render
     _ST, _LG = pregame.team_stats(); _T = pregame.table()
@@ -476,4 +459,4 @@ def log_news(date, now):
 
 
 if __name__ == "__main__":
-    render(ROOT / "out/tonight_2026-12-20.png")
+    render(ROOT / "out/tonight_2026-12-21.png")

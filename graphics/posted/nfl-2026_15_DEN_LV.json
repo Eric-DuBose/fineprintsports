@@ -1,0 +1,17 @@
+{
+  "x": "https://x.com/i/status/2134817874258870433",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n55dwuftms2v",
+  "updated_at": "2026-12-21T01:07:01.941765+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Wording problem: \"won on a touchdown with 45 seconds left\" is inaccurate. Per the deck and alt text, the touchdown with 45 seconds left tied the game at 30, and Moss's interception with 24 seconds left sealed it. The final score is 31-30, so the TD (the 14-yd pass to Franklin) tied it and the extra point won it.",
+      "\"Las Vegas won two of three units\" is a model-style comparison of unit edges that a casual fan will not follow in one read, and it restates the verdict line in the graphic.",
+      "The closing line \"The 4th-and-1 throw nobody will remember is inside\" is a staged teaser that points at a play from the second quarter and does not match the hook. It also invites a second read.",
+      "Story is three sentences with no clear single hook; the 12% low point is the surprising true thing."
+    ],
+    "before": "Broncos 31, Raiders 30\n\nDenver fell to a 12% win chance and won on a touchdown with 45 seconds left. Las Vegas won two of three units. The 4th-and-1 throw nobody will remember is inside.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #BroncosCountry #RaiderNation",
+    "after": "Broncos 31, Raiders 30\n\nDenver was down to a 12% win chance. Nix hit Franklin for a 14-yard touchdown with 45 seconds left to tie it at 30, and Moss picked off Mendoza to seal it.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #BroncosCountry #RaiderNation",
+    "model": "claude-sonnet-5-5"
+  }
+}

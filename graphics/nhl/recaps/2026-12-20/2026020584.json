@@ -1,0 +1,116 @@
+{
+ "text": "Avalanche 5, Kraken 4 (OT)\n\nSeattle's win chance hit 98% with 0:24 left. Colorado tied it, and Nazem Kadri won it in overtime. The graphic shows the win chance after each goal.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #SeaKraken #GoAvsGo",
+ "text_bsky": "Avalanche 5, Kraken 4 (OT)\n\nSeattle's win chance hit 98% with 0:24 left. Colorado tied it, and Nazem Kadri won it in overtime. The graphic shows the win chance after each goal.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #SeaKraken #GoAvsGo",
+ "alt": "Recap graphic for Colorado 5, Seattle 4 in overtime. Deserve to Win meter shows Colorado at 70.5% and Seattle at 29.5%. Seattle's win chance peaked at 98% with 0:24 left. Shots on goal: Colorado 33, Seattle 31. Expected goals: Colorado 3.21, Seattle 2.36. Colorado had 58% of offensive zone time. I. Nabokov finished at -1.95 goals saved above expected on 31 shots.",
+ "game_id": "2026020584",
+ "png": "2026020584.png",
+ "facts": {
+  "game_id": 2026020584,
+  "final": "Kraken 4, Avalanche 5 (OT)",
+  "winner": "Colorado",
+  "loser": "Seattle",
+  "home": "Colorado",
+  "away": "Seattle",
+  "game_of_the_night": false,
+  "records_after": {
+   "Seattle": "15-13-7, 37 pts",
+   "Colorado": "22-9-5, 49 pts"
+  },
+  "shots_on_goal": {
+   "Seattle": 31,
+   "Colorado": 33
+  },
+  "unblocked_shots": {
+   "Seattle": 41,
+   "Colorado": 49
+  },
+  "xg_all": {
+   "Seattle": 2.36,
+   "Colorado": 3.21
+  },
+  "xg_5v5": {
+   "Seattle": 1.64,
+   "Colorado": 2.76
+  },
+  "deserve_to_win_pct": {
+   "Seattle": 29.5,
+   "Colorado": 70.5
+  },
+  "pregame_win_chance_pct": {
+   "Seattle": 28,
+   "Colorado": 72
+  },
+  "loser_peak_win_chance": {
+   "pct": 98,
+   "when": "0:24 left"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   83,
+   70,
+   53,
+   67,
+   83,
+   65,
+   33,
+   61,
+   100
+  ],
+  "offensive_zone_time_pct": {
+   "Seattle": 42,
+   "Colorado": 58
+  },
+  "faceoffs_won": {
+   "Seattle": 31,
+   "Colorado": 24
+  },
+  "faceoff_impact_win_chance_points_to_away": 1.6,
+  "power_plays_goals": {
+   "Seattle": "0 (0)",
+   "Colorado": "4 (1)"
+  },
+  "goalies": {
+   "COL": [
+    {
+     "name": "I. Nabokov",
+     "saves": 27,
+     "shots": 31,
+     "gsax": -1.95,
+     "pctile_vs_nhl_starts": 9
+    }
+   ],
+   "SEA": [
+    {
+     "name": "P. Grubauer",
+     "saves": 28,
+     "shots": 33,
+     "gsax": -1.79,
+     "pctile_vs_nhl_starts": 12
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Cale Makar",
+    "team": "COL",
+    "game_score": 2.0,
+    "line": "3 assists, 0.26 individual xG, 2 shots"
+   },
+   {
+    "name": "Nathan MacKinnon",
+    "team": "COL",
+    "game_score": 1.8,
+    "line": "2 goals, 0.39 individual xG, 6 shots"
+   },
+   {
+    "name": "T.J. Hughes",
+    "team": "COL",
+    "game_score": 1.79,
+    "line": "2 assists, 0.05 individual xG, 2 shots"
+   }
+  ]
+ },
+ "headline": "Avalanche 5, Kraken 4 (OT)",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude"
+}

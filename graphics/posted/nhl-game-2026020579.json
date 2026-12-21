@@ -1,0 +1,17 @@
+{
+  "x": "https://x.com/i/status/2134831075310322040",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n55gumz7uw2h",
+  "updated_at": "2026-12-21T01:59:28.278351+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "\"Shot attempts that were not blocked\" is clumsy and close to the banned jargon \"unblocked shot attempts\"; a casual fan won't parse it.",
+      "\"Better chances, by a wide margin\" is vague and gives no checkable number. The hook is also buried.",
+      "\"The graphic shows the gap\" is filler and a one-line closer that adds nothing.",
+      "The strongest checkable hook is that Buffalo scored two empty-net goals in the final 1:06 (shown in the graphic and alt text), and that Los Angeles held the early lead in win chance but Buffalo outshot them on goal 31-28."
+    ],
+    "before": "Sabres 5, Kings 2\n\nLos Angeles had more shot attempts that were not blocked. Buffalo still had the better chances, by a wide margin. The graphic shows the gap.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #GoKingsGo #Sabrehood",
+    "after": "Sabres 5, Kings 2\n\nBuffalo outshot Los Angeles 31-28 and scored twice into an empty net in the final 1:06. Los Angeles led the other shot count 47-45, but the Sabres had the better chances.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #GoKingsGo #Sabrehood",
+    "model": "claude-sonnet-5-5"
+  }
+}

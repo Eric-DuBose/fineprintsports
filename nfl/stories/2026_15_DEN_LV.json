@@ -1,0 +1,20 @@
+{
+ "kicker": "DENVER WAS DOWN TO 12% AND WON BY ONE",
+ "deck": "Denver fell to a 12% win chance and won on a touchdown with 45 seconds left. Bo Nix found Troy Franklin from 14 yards out to tie it at 30, then Moss intercepted Fernando Mendoza with 24 seconds left.",
+ "post": "Denver fell to a 12% win chance and won on a touchdown with 45 seconds left. Las Vegas won two of three units. The 4th-and-1 throw nobody will remember is inside.",
+ "verdict": "Las Vegas won two of three units and still lost.",
+ "turning_caption": "<b>The play nobody will remember:</b> trailing 13–10 late in the second quarter, Denver went for it on 4th-and-1 and Nix hit Trautman for 32 yards. Win chance went from 57% to 75% (+18 points), and Bryant scored the go-ahead touchdown on the same drive.",
+ "phase": {
+  "OFFENSE": "Las Vegas averaged +0.21 expected points added (EPA) per play to Denver's +0.19. Jeanty and Washington ran for 103.",
+  "DEFENSE": "Denver had 5 sacks to none, but McCoy's two interceptions of Nix gave Las Vegas the edge.",
+  "SPECIAL TEAMS": "Lutz made from 55 and Gay went 3 for 3. Denver had 160 return yards to Las Vegas's 125."
+ },
+ "written_by": "claude-opus-5-5",
+ "swing_ids": [
+  1694,
+  2012,
+  2625,
+  2985,
+  4163
+ ]
+}

@@ -1,0 +1,158 @@
+{
+ "text": "Jets 35, Cardinals 14\n\nBoth defenses forced three turnovers. The Cardinals scored no points off theirs. The Jets' biggest jump in win chance came on a first-quarter incompletion.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #JetUp #RiseUpRedSea",
+ "alt": "The Fine Print NFL recap: Jets 35, Cardinals 14, Week 15. Win-probability chart, key plays, rarity meter, position-by-position matchups, unit-by-unit stats, and the verdict. Both defenses forced three turnovers, and the Cardinals scored no points off theirs. The Jets never trailed, and their tight ends caught 9 passes for 144 yards and 2 touchdowns.",
+ "facts": {
+  "win": "NYJ",
+  "lose": "ARI",
+  "score": {
+   "ARI": 14,
+   "NYJ": 35
+  },
+  "pre_w": 0.6156009085443358,
+  "upset_rank": 126,
+  "min_w": 0.5118352773213698,
+  "colors": {
+   "ARI": "#97233f",
+   "NYJ": "#203731"
+  },
+  "hero_auto": [
+   [
+    "+16",
+    "TE EDGE",
+    "Biggest gap at any position",
+    "NYJ"
+   ],
+   [
+    "+21",
+    "MARGIN OF VICTORY",
+    "Jets never trailed",
+    "NYJ"
+   ],
+   [
+    "100%",
+    "DESERVE-TO-WIN",
+    "Jets play this game out 100 times in 100",
+    "NYJ"
+   ],
+   [
+    "3/3",
+    "PHASES WON",
+    "by the Jets",
+    "NYJ"
+   ]
+  ],
+  "turning": [
+   [
+    "Q1 14:18",
+    "Williams INT of Smith",
+    0.629,
+    -0.08664210618588664
+   ],
+   [
+    "Q1 10:41",
+    "Slovis incomplete",
+    0.542,
+    0.09284054785369406
+   ],
+   [
+    "Q1 4:14",
+    "ARI fumble lost",
+    0.751,
+    0.066521310544122
+   ],
+   [
+    "Q2 12:10",
+    "NYJ fumble lost",
+    0.884,
+    -0.1049042887846475
+   ],
+   [
+    "Q2 9:34",
+    "Smith to Wilson, 50 yds",
+    0.838,
+    0.061497884244815504
+   ]
+  ],
+  "tp_title": "THE KNOCKOUT",
+  "tp_cap": "<b>The play nobody will remember:</b> Garrett Williams intercepted Smith 42 seconds in, giving the Cardinals the ball at the Jets 30. At 10:41, Slovis threw deep to Wallace under pressure from Enagbare and missed. The Jets' win chance went from 54% to 63%, their biggest gain of the day.",
+  "phases": {
+   "OFFENSE": "NYJ",
+   "DEFENSE": "NYJ",
+   "SPECIAL TEAMS": "NYJ"
+  },
+  "offe": {
+   "NYJ": 0.003015848735755034,
+   "ARI": -0.21728642483581967
+  },
+  "defe": {
+   "NYJ": -0.21728642483581967,
+   "ARI": 0.003015848735755034
+  },
+  "DW": 0.999075,
+  "potg": [
+   "Minkah Fitzpatrick",
+   "NYJ",
+   0.08350255001067476,
+   8.073166437757006,
+   "most impact on the winning side"
+  ],
+  "best_in_loss": [
+   "Eku Leota",
+   "ARI",
+   0.10949706168955939,
+   6.287516672133157
+  ],
+  "records": {
+   "ARI": "4-10",
+   "NYJ": "5-9"
+  },
+  "streaks": {
+   "ARI": [
+    "W",
+    1
+   ],
+   "NYJ": [
+    "L",
+    1
+   ]
+  },
+  "qc": {
+   "pass": true,
+   "fails": [],
+   "warns": [
+    "Harrison Wallace III: 5 rec, 84 yds, 1 TD but EPA -2.2"
+   ]
+  },
+  "swing_ids": [
+   84,
+   314,
+   699,
+   1151,
+   1303
+  ],
+  "dtw": {
+   "winner": 0.999075,
+   "xpts": {
+    "ARI": 16.734123674776463,
+    "NYJ": 47.26012466831523
+   },
+   "margin_sd": 9.252416071491814,
+   "n_poss": 26
+  },
+  "deck": "Both defenses forced three turnovers, and the Cardinals scored no points off theirs. The Jets never trailed, and their tight ends caught 9 passes for 144 yards and 2 touchdowns.",
+  "verdict": "The Jets won all three units, led by the defense."
+ },
+ "headline": "Jets 35, Cardinals 14",
+ "qc": {
+  "pass": true,
+  "fails": [],
+  "warns": [
+   "Harrison Wallace III: 5 rec, 84 yds, 1 TD but EPA -2.2"
+  ]
+ },
+ "game_id": "2026_15_NYJ_ARI",
+ "status": "auto",
+ "png": "NFL Recap NYJ at ARI.png",
+ "png2": "NFL Eric Equation NYJ at ARI.png",
+ "alt2": "The Eric Equation vs. The Math for Jets at Cardinals: the model picked Jets 23, Cardinals 20; Eric picked Jets 27, Cardinals 24; the final was Jets 35, Cardinals 14. Season, same games: Math 10-3, Eric 9-4."
+}

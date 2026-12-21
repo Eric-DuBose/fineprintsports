@@ -1,0 +1,154 @@
+{
+ "text": "Broncos 31, Raiders 30\n\nDenver fell to a 12% win chance and won on a touchdown with 45 seconds left. Las Vegas won two of three units. The 4th-and-1 throw nobody will remember is inside.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #BroncosCountry #RaiderNation",
+ "alt": "The Fine Print NFL recap: Broncos 31, Raiders 30, Week 15. Win-probability chart, key plays, rarity meter, position-by-position matchups, unit-by-unit stats, and the verdict. Denver fell to a 12% win chance and won on a touchdown with 45 seconds left. Bo Nix found Troy Franklin from 14 yards out to tie it at 30, then Moss intercepted Fernando Mendoza with 24 seconds left.",
+ "facts": {
+  "win": "DEN",
+  "lose": "LV",
+  "score": {
+   "LV": 30,
+   "DEN": 31
+  },
+  "pre_w": 0.7421145375368948,
+  "upset_rank": 164,
+  "min_w": 0.1199748647290535,
+  "colors": {
+   "LV": "#1A1612",
+   "DEN": "#c23404"
+  },
+  "hero_auto": [
+   [
+    "0–2",
+    "RAIDERS VS. BRONCOS",
+    "5–7 against everyone else",
+    "LV"
+   ],
+   [
+    "12%",
+    "BRONCOS’ LOW POINT",
+    "Win chance before the comeback",
+    "DEN"
+   ],
+   [
+    "25%",
+    "SWING ON ONE SNAP",
+    "Nix to Franklin, 14-yd TD",
+    "DEN"
+   ],
+   [
+    "326",
+    "NIX PASSING YARDS",
+    "30 of 42, 326 yds, 3 TD, 2 INT",
+    "DEN"
+   ]
+  ],
+  "turning": [
+   [
+    "Q2 4:42",
+    "Converts 4th & 1",
+    0.571,
+    0.1810766686717662
+   ],
+   [
+    "Q2 :35",
+    "Mendoza to Jeanty, 20-yd TD",
+    0.718,
+    -0.1207752121127234
+   ],
+   [
+    "Q3 8:55",
+    "Mendoza 56-yd TD run",
+    0.794,
+    -0.151525182176835
+   ],
+   [
+    "Q3 3:30",
+    "McCoy INT of Nix",
+    0.686,
+    -0.18463974233901415
+   ],
+   [
+    "Q4 :45",
+    "Nix to Franklin, 14-yd TD",
+    0.5,
+    0.25461380380879634
+   ]
+  ],
+  "tp_title": "THE COMEBACK",
+  "tp_cap": "<b>The play nobody will remember:</b> trailing 13–10 late in the second quarter, Denver went for it on 4th-and-1 and Nix hit Trautman for 32 yards. Win chance went from 57% to 75% (+18 points), and Bryant scored the go-ahead touchdown on the same drive.",
+  "phases": {
+   "OFFENSE": "LV",
+   "DEFENSE": "LV",
+   "SPECIAL TEAMS": "DEN"
+  },
+  "offe": {
+   "DEN": 0.186531253258191,
+   "LV": 0.2118164140881077
+  },
+  "defe": {
+   "DEN": 0.2118164140881077,
+   "LV": 0.186531253258191
+  },
+  "DW": 0.8747,
+  "potg": [
+   "Bo Nix",
+   "DEN",
+   0.4059193478949671,
+   9.239833086613721,
+   "most impact on the winning side"
+  ],
+  "best_in_loss": [
+   "Ashton Jeanty",
+   "LV",
+   0.31516416711803674,
+   10.534942527491085
+  ],
+  "records": {
+   "LV": "5-9",
+   "DEN": "11-3"
+  },
+  "streaks": {
+   "LV": [
+    "L",
+    1
+   ],
+   "DEN": [
+    "W",
+    2
+   ]
+  },
+  "qc": {
+   "pass": true,
+   "fails": [],
+   "warns": []
+  },
+  "swing_ids": [
+   1694,
+   2012,
+   2625,
+   2985,
+   4163
+  ],
+  "dtw": {
+   "winner": 0.8747,
+   "xpts": {
+    "LV": 22.159692666695193,
+    "DEN": 33.28364761102976
+   },
+   "margin_sd": 9.592031284352652,
+   "n_poss": 23
+  },
+  "deck": "Denver fell to a 12% win chance and won on a touchdown with 45 seconds left. Bo Nix found Troy Franklin from 14 yards out to tie it at 30, then Moss intercepted Fernando Mendoza with 24 seconds left.",
+  "verdict": "Las Vegas won two of three units and still lost."
+ },
+ "headline": "Broncos 31, Raiders 30",
+ "qc": {
+  "pass": true,
+  "fails": [],
+  "warns": []
+ },
+ "game_id": "2026_15_DEN_LV",
+ "status": "auto",
+ "png": "NFL Recap DEN at LV.png",
+ "png2": "NFL Eric Equation DEN at LV.png",
+ "alt2": "The Eric Equation vs. The Math for Broncos at Raiders: the model picked Broncos 30, Raiders 20; Eric picked Broncos 24, Raiders 20; the final was Broncos 31, Raiders 30. Season, same games: Math 10-3, Eric 9-4."
+}

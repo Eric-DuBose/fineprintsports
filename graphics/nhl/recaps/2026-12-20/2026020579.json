@@ -1,0 +1,114 @@
+{
+ "text": "Sabres 5, Kings 2\n\nLos Angeles had more shot attempts that were not blocked. Buffalo still had the better chances, by a wide margin. The graphic shows the gap.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #GoKingsGo #Sabrehood",
+ "text_bsky": "Sabres 5, Kings 2\n\nLos Angeles had more shot attempts that were not blocked. Buffalo still had the better chances, by a wide margin. The graphic shows the gap.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #GoKingsGo #Sabrehood",
+ "alt": "Recap graphic for Buffalo and Los Angeles. Deserve to Win gives Buffalo 64.9% and Los Angeles 35.1%. Callouts: 31-28 shots on goal for Buffalo, 47-45 unblocked shot attempts with Los Angeles ahead, and two Buffalo empty-net goals in the final 1:06. Expected goals: Buffalo 5.79, Los Angeles 3.24.",
+ "game_id": "2026020579",
+ "png": "2026020579.png",
+ "facts": {
+  "game_id": 2026020579,
+  "final": "Kings 2, Sabres 5",
+  "winner": "Buffalo",
+  "loser": "Los Angeles",
+  "home": "Buffalo",
+  "away": "Los Angeles",
+  "game_of_the_night": false,
+  "records_after": {
+   "Los Angeles": "14-17-3, 31 pts",
+   "Buffalo": "18-13-5, 41 pts"
+  },
+  "shots_on_goal": {
+   "Los Angeles": 28,
+   "Buffalo": 31
+  },
+  "unblocked_shots": {
+   "Los Angeles": 47,
+   "Buffalo": 45
+  },
+  "xg_all": {
+   "Los Angeles": 3.24,
+   "Buffalo": 5.79
+  },
+  "xg_5v5": {
+   "Los Angeles": 2.2,
+   "Buffalo": 4.11
+  },
+  "deserve_to_win_pct": {
+   "Los Angeles": 35.1,
+   "Buffalo": 64.9
+  },
+  "pregame_win_chance_pct": {
+   "Los Angeles": 51,
+   "Buffalo": 49
+  },
+  "loser_peak_win_chance": {
+   "pct": 51,
+   "when": "11:42 left in the first"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   65,
+   49,
+   71,
+   92,
+   77,
+   100,
+   100
+  ],
+  "offensive_zone_time_pct": {
+   "Los Angeles": 47,
+   "Buffalo": 53
+  },
+  "faceoffs_won": {
+   "Los Angeles": 35,
+   "Buffalo": 25
+  },
+  "faceoff_impact_win_chance_points_to_away": 7.6,
+  "power_plays_goals": {
+   "Los Angeles": "2 (1)",
+   "Buffalo": "1 (0)"
+  },
+  "goalies": {
+   "BUF": [
+    {
+     "name": "U. Luukkonen",
+     "saves": 26,
+     "shots": 28,
+     "gsax": 1.24,
+     "pctile_vs_nhl_starts": 79
+    }
+   ],
+   "LAK": [
+    {
+     "name": "C. George",
+     "saves": 26,
+     "shots": 29,
+     "gsax": 1.11,
+     "pctile_vs_nhl_starts": 76
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Zach Benson",
+    "team": "BUF",
+    "game_score": 3.2,
+    "line": "2 goals, 1 assist, 1.13 individual xG, 2 shots"
+   },
+   {
+    "name": "Josh Doan",
+    "team": "BUF",
+    "game_score": 2.33,
+    "line": "2 goals, 1.23 individual xG, 5 shots"
+   },
+   {
+    "name": "Braden Schneider",
+    "team": "BUF",
+    "game_score": 1.47,
+    "line": "2 assists, 0.02 individual xG, 1 shot"
+   }
+  ]
+ },
+ "headline": "Sabres 5, Kings 2",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude"
+}

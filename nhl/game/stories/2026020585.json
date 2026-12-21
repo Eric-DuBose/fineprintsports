@@ -1,0 +1,25 @@
+{
+ "fine_print": "Toronto had 58% of the offensive zone time and won 28 faceoffs to Washington's 15. Washington's expected goals (xG, the chance each shot becomes a goal) were 3.28 to Toronto's 2.39.",
+ "vt": "Replaying every shot at league-average goaltending, Washington wins 64.7% of the time. Thompson's 24 saves on 24 shots, 2.4 goals above expected, held Toronto scoreless.",
+ "post": "Toronto had 58% of the offensive zone time. Logan Thompson stopped all 24 shots he faced. Open the graphic for the full shot breakdown.",
+ "alt": "Recap graphic for Washington 3, Toronto 0. Washington scored in the second period at 7:30 and 11:37, and in the third at 14:00. Expected goals (xG) were 3.28 for Washington and 2.39 for Toronto. Toronto had 58% of offensive zone time and 28 faceoff wins to Washington's 15. Logan Thompson made 24 saves on 24 shots. Deserve to Win meter: Washington 64.7%, Toronto 35.3%.",
+ "calls": [
+  [
+   "58%",
+   "Offensive zone time for Toronto, to Washington's 42"
+  ],
+  [
+   "3.28",
+   "Expected goals for Washington, to Toronto's 2.39"
+  ],
+  [
+   "28-15",
+   "Faceoffs won by Toronto, to Washington's 15"
+  ],
+  [
+   "24-24",
+   "Logan Thompson saves on 24 shots, a shutout"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

@@ -1,0 +1,95 @@
+{
+ "text": "Nuggets 126, Clippers 88\n\nOur model gave the Nuggets at least a 64% chance at every point of the game. Nikola Jokic had 12 assists.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #MileHighBasketball #ClipperNation",
+ "alt": "The Fine Print NBA recap: Nuggets 126, Clippers 88. Win-chance chart with the biggest swings, how rare the game was this season, every shot in order by quarter, deserved-to-win from shot quality, and each team's rotation. Denver scored 32 in the first quarter and went on two 12-0 runs. Rui Hachimura had 23 points and Nikola Jokic had 12 assists in the 126-88 win over the Clippers.",
+ "gotn": false,
+ "facts": {
+  "game": "401910168",
+  "date": "2026-12-21",
+  "score": {
+   "LAC": 88,
+   "DEN": 126
+  },
+  "pregame_home": 0.35,
+  "pregame_margin_home": -4,
+  "pregame_injuries": {
+   "LAC": [],
+   "DEN": [
+    [
+     "Aaron Gordon",
+     "missed last 2",
+     1
+    ]
+   ]
+  },
+  "low": [
+   0.6355250326210534,
+   "Q1 11:47",
+   0
+  ],
+  "four_factors": {
+   "efg": 31.166693444968427,
+   "tovr": 9.141607977856752,
+   "orbr": -1.8836196683648025,
+   "ftr": 1.0049261883521527
+  },
+  "fine_print_margin": {
+   "team": "LAC",
+   "points": 0.1
+  },
+  "luck3": {
+   "LAC": -8.601629327902241,
+   "DEN": 3.5984960050133132
+  },
+  "luckft": {
+   "LAC": -1.6361431271605724,
+   "DEN": -0.004161324034164693
+  },
+  "win": "DEN",
+  "lose": "LAC",
+  "nick": {
+   "LAC": "Clippers",
+   "DEN": "Nuggets"
+  },
+  "gotn": false,
+  "records": {
+   "LAC": "5-23",
+   "DEN": "15-12"
+  },
+  "line_scores": {
+   "LAC": "20|26|16|26",
+   "DEN": "32|29|33|32"
+  },
+  "biggest_runs": [
+   "12-0 DEN Q1 11:18 to Q1 9:29",
+   "12-0 DEN Q1 6:06 to Q1 3:20",
+   "10-0 DEN Q2 7:45 to Q2 6:27"
+  ],
+  "cold_spells": {
+   "LAC": [
+    8,
+    "Q2 7:55",
+    "Q2 6:04"
+   ],
+   "DEN": [
+    7,
+    "Q4 4:22",
+    "Q4 0:52"
+   ]
+  },
+  "expected_points": {
+   "LAC": 116.5,
+   "DEN": 116.3
+  },
+  "rarity_top_pct": {
+   "p_low": 87.8,
+   "p_late": 99.3,
+   "p_big": 93.2,
+   "p_swing": 90.6
+  },
+  "deck": "Denver scored 32 in the first quarter and went on two 12-0 runs. Rui Hachimura had 23 points and Nikola Jokic had 12 assists in the 126-88 win over the Clippers.",
+  "kicker": "Denver's two first-quarter 12-0 runs decided it"
+ },
+ "headline": "Nuggets 126, Clippers 88",
+ "png": "NBA Recap DEN at LAC.png",
+ "status": "auto"
+}

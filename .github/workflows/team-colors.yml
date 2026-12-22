@@ -3,7 +3,7 @@ name: Team colors
 # Every possible NHL, NBA and NFL matchup must print in two colors a reader can tell apart (team_colors.py).
 on:
   pull_request:
-    paths: ["team_colors.py", "build.py", "nba/teams.py", "nfl/inks.py", "nfl/ref/teamcolors.csv", "tests/test_team_colors.py", ".github/workflows/team-colors.yml"]
+    paths: ["team_colors.py", "logo_ink.py", "assets/logos/**", "assets/logos_tight/**", "build.py", "nba/teams.py", "nfl/inks.py", "nfl/ref/teamcolors.csv", "tests/test_team_colors.py", ".github/workflows/team-colors.yml"]
   workflow_dispatch:
 
 permissions:

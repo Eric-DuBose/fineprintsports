@@ -117,11 +117,12 @@ def team_logo_em(sport, abbr, em=0.95, gap=0.2):
     return ""
 
 
-def team_logo(sport, abbr, h=26, cls="lg"):
-    """<img> for a team logo, or "" when logos are off or the file is missing. sport: nfl, nhl, nba."""
+def team_logo(sport, abbr, h=26, cls="lg", tight=False):
+    """<img> for a team logo, or "" when logos are off or the file is missing. sport: nfl, nhl, nba.
+    tight=True (nhl, nba): the copy with the empty border cut off (assets/logos_tight), so the mark fills the same box."""
     if _os.environ.get("FP_LOGOS", "1") == "0": return ""
     for ext in ("svg", "png"):
-        f = _LOGO_ROOT / sport / f"{abbr}.{ext}"
+        f = (_LOGO_ROOT.parent / "logos_tight" if tight else _LOGO_ROOT) / sport / f"{abbr}.{ext}"
         if f.exists():
             return f'<img class="{cls}" src="{f.as_uri()}" alt="" style="height:{h}px;width:{int(h * (1.5 if sport == "nhl" else 1))}px;object-fit:contain;vertical-align:middle;flex:none">'
     return ""

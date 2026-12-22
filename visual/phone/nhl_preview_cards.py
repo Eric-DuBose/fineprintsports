@@ -142,7 +142,7 @@ def goalies_card(p, C, D, eb):
     row = lambda lab, f: f"<tr><td>{lab}</td>" + "".join(f"<td>{f(gk[t])}</td>" for t in ts) + "</tr>"
     body = (f'<h1 style="font-size:30px">{C["v2_goalies_title"]}</h1><div class="deck" style="font-size:18px;line-height:1.28">Goals saved compared with an average goalie facing the same shots, start by start.</div>'
             + q.svg() + '<table class="t"><tr><th></th>' + "".join(f'<th style="color:{p.ink[t]}">{last[t]}</th>' for t in ts) + "</tr>"
-            + row("Save percentage", lambda g: f'{g["sv"]:.3f}'.lstrip("0")) + row("Goals saved vs. expected", lambda g: f'{g["gsax"]:+.1f} <i>{ordinal(g["rank"])}</i>')
+            + row("Save percentage", lambda g: f'{g["sv"]:.3f}'.lstrip("0")) + row("Goals saved vs. expected", lambda g: f'{g["gsax"]:+.1f}' + (f' <i>{ordinal(g["rank"])}</i>' if g["rank"] else ""))
             + row("Last 10 games", lambda g: f'{g["last10_gsax"]:+.1f}') + row("Goals allowed, games", lambda g: f'{g["ga"]} in {g["gp"]}') + "</table>")
     return shell("hockey", body, eyebrow=eb, css=CSS, source=f"{starters(p)} Rank of {gk[p.a]['of']}. Data: NHL")
 
@@ -171,7 +171,7 @@ def alts(p, C):
            "ladder": f"League rank of 32, {name(a)} then {name(h)}. " + "; ".join(f"{lab}: " + ", ".join(num(k, M[t][k]) + rk(M[t][k]["rank"]) for t in (a, h)) for k, lab, _ in LADDER) + "."}
     if all(p.G.get(t) for t in (a, h)):
         out["goalies"] = f"The goalies. {starters(p)} " + " ".join(
-            f'{g["name"]}, {name(t)}: save percentage {g["sv"]:.3f}, {g["gsax"]:+.1f} goals saved vs. expected ({ordinal(g["rank"])} of {g["of"]}), {g["last10_gsax"]:+.1f} over the last 10 games.' for t, g in ((t, p.G[t]) for t in (a, h)))
+            f'{g["name"]}, {name(t)}: save percentage {g["sv"]:.3f}, {g["gsax"]:+.1f} goals saved vs. expected ({ordinal(g["rank"]) + " of " + str(g["of"]) if g["rank"] else "too few games to rank"}), {g["last10_gsax"]:+.1f} over the last 10 games.' for t, g in ((t, p.G[t]) for t in (a, h)))
     return {k: v[:1000] for k, v in out.items()}
 
 

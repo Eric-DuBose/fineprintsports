@@ -48,7 +48,7 @@ def draft(F):
     line = f"{rest[0][1]}."
 
     L = {a: TA["little"], h: TH["little"]}
-    gap = lambda ka, kh: abs(L[a][ka]["rank"] - L[h][kh]["rank"])
+    gap = lambda ka, kh: abs((L[a][ka]["rank"] or 16) - (L[h][kh]["rank"] or 16))   # no rank yet: middle of the league
     ka, kh, how = max((p for p in PAIRS if p[0] in L[a] and p[1] in L[h]), key=lambda p: gap(*p[:2]))
     say = lambda t, k, w: f"The {NICK[t]} are {L[t][k]['disp']} {w}"
     first, second = say(a, ka, how or "on the road"), say(h, kh, how or "at home")

@@ -28,8 +28,9 @@ and nothing else (ledger() reads only that file). It is write-once by week (re-r
   * Who locks: the "NFL pick ledger" workflow (.github/workflows/nfl-ledger.yml) after every run of the posting
     workflow, and weekly.py before it prints a record (a backstop, so the Wednesday record never misses a posted
     week). To correct a locked week, edit the CSV by hand with Eric's OK; no script rewrites a locked week.
-  Straight up grades the team we named as the modeled winner; against the spread grades our printed half-point line
-  against the market line printed beside it (no pick when they are equal), as the post showed them.
+  Straight up grades the team we named as the modeled winner. Against the spread, Weeks 1-14 grade our printed half-point
+  line against the market line printed beside it (no pick when they are equal). From Week 15 on, the posted score pick is
+  graded against the closing line, the same as Model vs Eric: The Scorecard (grade(), Eric, Dec 22 2026).
 
     python nfl/pick_record.py --lock          # lock every live-posted week not yet in the ledger
     python nfl/pick_record.py --lock --dry    # say what would be locked; write nothing
@@ -199,9 +200,24 @@ def lock_posted(season, path=None, weekly_dir=WEEKLY, posted_dir=POSTED, repo=RE
     return done
 
 
+SCORE_GRADED_FROM = {2026: 15}   # first week whose posted score picks are on file
+
+
+def spread_result(margin, line, result):
+    """One rule for every spread grade we print (Eric, Dec 22 2026: the model's record must read the same everywhere).
+    margin: home margin of a predicted score. line: closing spread (positive = home favored). result: home margin of the final.
+    'W', 'L', 'P' (push), or '' when the predicted score lands on the line and takes no side."""
+    if margin == line: return ""
+    if result == line: return "P"
+    return "W" if (result > line) == (margin > line) else "L"
+
+
 def grade(L, G):
     """Join the frozen picks to final scores: columns result (home minus away), su (1 right, 0 wrong, NaN tie or not
-    played), ats ('W', 'L', 'P', or '' for no pick or not played)."""
+    played), ats ('W', 'L', 'P', or '' for no pick or not played). Spread: from SCORE_GRADED_FROM on, the posted score pick
+    against the closing line (spread_result), the same grade as Model vs Eric: The Scorecard. Earlier weeks have no score
+    picks on file, so they keep the printed line against the market line shown beside it."""
+    from eric_picks import model_score_pick
     res = G.set_index("game_id")[["home_score", "away_score"]]
     L = L.join(res, on="game_id")
     L["result"] = L.home_score - L.away_score
@@ -209,6 +225,13 @@ def grade(L, G):
     L["su"] = np.where(L.result.isna() | (L.result == 0), np.nan, (L.pick == won).astype(float))
     c = L.result - L.market_line; side = np.sign(L.our_line - L.market_line)
     L["ats"] = np.where(L.result.isna() | L.market_line.isna() | (side == 0), "", np.where(c == 0, "P", np.where(np.sign(c) == side, "W", "L")))
+    if "season" in L and "spread_line" in G:
+        close = G.set_index("game_id").spread_line
+        for i, x in L.iterrows():
+            if x.week < SCORE_GRADED_FROM.get(x.season, 0) or pd.isna(x.result): continue
+            p = model_score_pick(x.game_id, x.season)
+            if p and pd.notna(close.get(x.game_id)):
+                L.loc[i, "ats"] = spread_result((p[1] - p[3]) * (1 if p[0] == x.home else -1), close[x.game_id], x.result)
     return L
 
 

@@ -597,7 +597,10 @@ def season_record(games_csv, wk):
     writing: a render never changes a tracked file outside graphics/. None when there is nothing to report yet."""
     import pick_record as PR
     G = pd.read_csv(games_csv, low_memory=False)
-    return PR.posted_record(G, SEASON, wk)
+    REC = PR.posted_record(G, SEASON, wk)
+    for k in ("all", "last"):   # "7-8", as the Scorecard prints it; pushes only when there are some
+        if REC: REC[k]["ats"] = REC[k]["ats"].removesuffix("-0")
+    return REC
 
 
 def record_note(REC):
@@ -607,7 +610,7 @@ def record_note(REC):
         return "Record: our picks as posted; spread record is W-L-push."
     span = f"Week {bt[0]}" if bt[0] == bt[1] else f"Weeks {bt[0]}-{bt[1]}"
     return (f"Record: {span} replay the model as it stood at launch, each week from earlier games only; later weeks are "
-            f"our picks as posted. Spread record is W-L-push.")
+            f"our picks as posted. Spread record is W-L-push; from Week 15 it grades our score picks, as on the Scorecard.")
 
 
 def team_flags(tm, sw, now):

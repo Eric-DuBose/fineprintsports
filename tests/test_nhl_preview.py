@@ -93,3 +93,36 @@ def test_copy_checks(monkeypatch):
                       ("Follow @someone tonight.", "no @"), ("", "is empty")):
         d = draft(); d["post"] = dict(text=text, text_bsky=text)
         assert any(why in p for p in WT.problems(d, {})), why
+
+
+def backup_facts():
+    """Facts with only what the backup copy reads: one hot team, one cold one."""
+    def team(name, res, gf, ga, r):
+        little = {k: dict(label=k, disp="9-5-2", rank=(r + 3 * i) % 32 + 1) for i, k in enumerate(WT.LITTLE)}
+        metrics = {k: dict(season=21.5, last10=20.0, rank=(r * i) % 32 + 1) for i, k in enumerate(("gf", "ga", "xf", "xa", "pp", "pk"), 1)}
+        return dict(name=name, pts=40, record="18-12-4", last10="5-4-1", little=little, metrics=metrics,
+                    recent=[dict(date="2026-12-20", opp="X", home=True, gf=gf, ga=ga, result=x) for x in res])
+    return dict(date="2026-12-22", away="CBJ", home="VGK", sim=dict(model_home_win=.55), listing=dict(time="7:00", tv="", venue="T-Mobile Arena"),
+                teams=dict(CBJ=team("Columbus", "WWWLW", 5, 2, 4), VGK=team("Vegas", ["L", "OTL", "L", "L", "W"], 2, 3, 11)),
+                goalies=dict(CBJ=dict(name="Cam Talbot", gsax=3.6, sv=.895), VGK=None))
+
+
+def test_backup_copy_passes_the_checks_and_waits_until_puck_drop_is_near(tmp_path, monkeypatch):
+    (tmp_path / "facts.json").write_text(json.dumps(backup_facts()))
+    monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
+    monkeypatch.setenv("PLAIN_OK", "0")
+    assert WT.write(tmp_path) == 1 and not (tmp_path / "copy.json").exists()
+    monkeypatch.setenv("PLAIN_OK", "1")
+    assert WT.write(tmp_path) == 0
+    c = json.loads((tmp_path / "copy.json").read_text())
+    assert c["written_by"] == "plain_copy" and "needs_review" not in c
+    assert c["post"]["text"].startswith("Blue Jackets at Golden Knights, 7:00 PM ET at T-Mobile Arena. ")
+
+
+def test_checked_preview_caption_stands_when_the_editor_is_down(monkeypatch):
+    import copyedit, post
+    text = "Flames at Stars, 8:00 PM ET. The Flames are winless in their last 4 games.\n#Flames #NHL"
+    monkeypatch.setattr(copyedit, "ask", lambda *a, **k: (_ for _ in ()).throw(RuntimeError("no credit")))
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "test")
+    x, b, rep = post.copy_edit(text, "t", {"alt": "", "facts": {}}, None, "nhl-preview", text, keep_on_fail=True)
+    assert "winless in their last 4" in x and "winless in their last 4" in b and rep["verdict"] == "UNCHECKED"

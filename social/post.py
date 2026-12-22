@@ -74,7 +74,7 @@ def copy_edit(text, label, cap, png, kind, text_bsky=None, date=None, keep_on_fa
     else:
         new, rep = copyedit.edit(text, kind, cap.get("facts"), cap.get("alt", ""), png, headline, cap.get("plain"))
         log(copyedit.show(rep))
-        if keep_on_fail and rep.get("verdict") == "FAIL" and not copycheck.problems(text):   # editor couldn't improve it: the checked original stands
+        if keep_on_fail and rep.get("verdict") in ("FAIL", "UNCHECKED") and not copycheck.problems(text):   # editor down or couldn't improve it: the checked original stands
             log(f"[copy-editor] {label}: no better version; posting the checked original")
             new = text
         if new is None:

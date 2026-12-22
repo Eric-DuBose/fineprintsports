@@ -11,9 +11,10 @@ When: each game posts once, from 3 hours to 10 minutes before puck drop, earlies
 15 minutes and takes as many games per run as it needs to finish before puck drop (up to 4), so a big slate spreads out.
 Images are built in the job and not committed; the copy is kept in graphics/nhl/previews/<date>/.
 A game that fails to build or whose copy fails its checks turns the run red and is tried again 25 minutes later; the
-other games in the run still post.
+other games in the run still post. From 90 minutes before puck drop, a game Claude can't write goes out with copy built
+from the facts (plain_copy.py), so no game is missed because the writer is down.
 """
-import argparse, ast, datetime as dt, json, pathlib, subprocess, sys
+import argparse, ast, datetime as dt, json, os, pathlib, subprocess, sys
 from zoneinfo import ZoneInfo
 
 HERE = pathlib.Path(__file__).resolve().parent
@@ -79,6 +80,7 @@ def full_games(day, G=None, C=None):
 
 
 RETRY_MIN = 25                 # a build that hasn't posted by then is tried again
+PLAIN_MIN = 90                 # this close to puck drop, copy built from the facts goes out if Claude can't write it
 MAX_RUN = 4                    # most previews one run builds
 
 
@@ -158,7 +160,9 @@ def build(day, gid):
         old = json.loads(record.read_text())   # one platform already posted these words: the other gets the same ones
         if old.get("status") == "auto" and "post" in old.get("copy", {}):
             (folder / "copy.json").write_text(json.dumps(old["copy"], ensure_ascii=False))
-    subprocess.run([sys.executable, str(HERE / "write_thread.py"), str(folder)], check=False)
+    mins = (g.start - dt.datetime.now(dt.timezone.utc)).total_seconds() / 60
+    subprocess.run([sys.executable, str(HERE / "write_thread.py"), str(folder)], check=False,
+                   env={**os.environ, "PLAIN_OK": "1" if mins <= PLAIN_MIN else "0"})
     if not (folder / "copy.json").exists():
         sys.exit("no copy written: nothing to post")
     cp = json.loads((folder / "copy.json").read_text())

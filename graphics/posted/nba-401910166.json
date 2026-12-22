@@ -1,0 +1,17 @@
+{
+  "x": "https://x.com/i/status/2135220941462331713",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5a5gsj7hg2v",
+  "updated_at": "2026-12-22T03:48:39.887053+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Story repeats the graphic's deck nearly word for word instead of giving its own hook.",
+      "Misses the one thing worth opening the graphic for: the 16-0 fourth-quarter run that decided it.",
+      "'Dylan Harper: 30 points, 7 assists' is a fragment, not a plain sentence.",
+      "Wording 'Our model gave San Antonio a 59% chance' is clunky; the point is Spurs were down 3 in the fourth and a 59% chance is checkable from the facts."
+    ],
+    "before": "Spurs 118, Bucks 103\n\nOur model gave San Antonio a 59% chance with under 10 minutes left in the fourth, down 3. Dylan Harper: 30 points, 7 assists.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #PorVida #FearTheDeer",
+    "after": "Spurs 118, Bucks 103\n\nThe Spurs trailed by 3 in the fourth and their win chance fell to 59%. Then a 16-0 run put it away. Dylan Harper had 30 points and 7 assists.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #PorVida #FearTheDeer",
+    "model": "claude-sonnet-5-5"
+  }
+}

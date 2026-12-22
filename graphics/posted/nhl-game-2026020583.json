@@ -1,0 +1,12 @@
+{
+  "x": "https://x.com/i/status/2134851069473919082",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n55lcpvqbx2l",
+  "updated_at": "2026-12-21T03:18:56.047936+00:00",
+  "copy_editor": {
+    "verdict": "PASS",
+    "problems": [],
+    "before": "Oilers 3, Ducks 2\n\nAnaheim outshot Edmonton 36-23 and had 65% of the offensive zone time. Devon Levi stopped 34 of 36 for the Oilers.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #FlyTogether #LetsGoOilers",
+    "after": "Oilers 3, Ducks 2\n\nAnaheim outshot Edmonton 36-23 and had 65% of the offensive zone time. Devon Levi stopped 34 of 36 for the Oilers.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #FlyTogether #LetsGoOilers",
+    "model": "claude-sonnet-5-5"
+  }
+}

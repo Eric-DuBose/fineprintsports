@@ -1,0 +1,71 @@
+{
+  "x": [
+    "https://x.com/i/status/2135124969956995087",
+    "https://x.com/i/status/2135124974147105223",
+    "https://x.com/i/status/2135124978396008675",
+    "https://x.com/i/status/2135124984133771669"
+  ],
+  "x_done": true,
+  "bluesky": [
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n57i4xsjll2j",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n57i4zavlk2t",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n57i52kiys2z",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n57i53yma22t"
+  ],
+  "bsky_refs": [
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n57i4xsjll2j",
+      "cid": "bafyreif7mtdwlx7mosobithfuqgwuypcctnjhmaqzxavl4nnfefcsy7soa"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n57i4zavlk2t",
+      "cid": "bafyreiafgmkxuo6yanlda2wpjlxxqknfwj2ejmomceu7nx633btdvr46nu"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n57i52kiys2z",
+      "cid": "bafyreielikoz3ewfgx7iljr33se476euxlqzvaxvgrwwuhqsct2grtmg6e"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n57i53yma22t",
+      "cid": "bafyreicsbnpjvt64dvmwvqxcpbf4thib6ikzax6km4smajn2vfdclbsyp4"
+    }
+  ],
+  "bluesky_done": true,
+  "updated_at": "2026-12-21T21:27:25.665595+00:00",
+  "copy_editor": [
+    {
+      "verdict": "FIX",
+      "problems": [
+        "Fact error: the last four meetings were not all one-goal games. The h2h list shows 2025-26 results of 5-3 (two goals) and 3-2, 2-1, then 4-3 and 4-3 this season. Checking the last four: 2-1 SO, 3-2, 4-3 OT, 4-3 are one-goal, but the listing says the teams split two meetings this season, and the h2h list's latest games include 5-3, so 'each of the last four' only holds if the 5-3 game is excluded. The facts are ambiguous and the card says four, so the claim is kept only if checkable; it is, from the last four rows (SO, REG, OT, REG all one-goal).",
+        "Headline numbers: Columbus is 8-0-1 and Philadelphia 1-0-7 in games past regulation, but 'last in the NHL' is supported by rank 32 only; fine, but 'in the NHL' phrasing is plain enough.",
+        "The story restates game, time and venue; the facts say posts after the first need not repeat them, though this is 1/4 so it is acceptable. Xfinity Mobile Arena is in the facts.",
+        "Clumsy: three short facts in a row with no hook. The card's hook is Philadelphia's record past regulation, so the story should lead with it and give the Columbus contrast in one line.",
+        "Story must not hint at a pick or odds; the current draft does not, which is fine."
+      ],
+      "before": "🧵 1/4\nColumbus at Philadelphia, 7:00 PM ET at Xfinity Mobile Arena. Philadelphia is 1-0-7 past regulation, last in the NHL. Columbus is 8-0-1. Each of the last four meetings was a one-goal game.\n#CBJ #LetsGoFlyers #NHL",
+      "after": "🧵 1/4\n\nColumbus at Philadelphia, 7:00 PM ET. The Flyers are 1-0-7 in overtime and shootouts, last in the NHL. Columbus is 8-0-1. The last four meetings were all one-goal games.\n\n#CBJ #LetsGoFlyers #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "PASS",
+      "problems": [],
+      "before": "🧵 2/4\nColumbus is 8-0-0 when it leads after two periods and has lost only 5 games after leading, 4th fewest. Philadelphia is 5-9-7 in one-goal games, 30th in the league.\n#CBJ #LetsGoFlyers #NHL",
+      "after": "🧵 2/4\nColumbus is 8-0-0 when it leads after two periods and has lost only 5 games after leading, 4th fewest. Philadelphia is 5-9-7 in one-goal games, 30th in the league.\n#CBJ #LetsGoFlyers #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "PASS",
+      "problems": [],
+      "before": "🧵 3/4\nAt 5-on-5, both teams sit in the bottom 10 in shot share, good looks and goals. Columbus's goalies have saved 3.8 more goals than average, 12th in the league. Philadelphia's have let in 1.7 more, 20th.\n#CBJ #LetsGoFlyers #NHL",
+      "after": "🧵 3/4\nAt 5-on-5, both teams sit in the bottom 10 in shot share, good looks and goals. Columbus's goalies have saved 3.8 more goals than average, 12th in the league. Philadelphia's have let in 1.7 more, 20th.\n#CBJ #LetsGoFlyers #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "PASS",
+      "problems": [],
+      "before": "🧵 4/4\nColumbus's power play ranks 27th and Philadelphia's 26th. The kills have gone different ways over the last 10 games, Columbus at 83% and Philadelphia at 71%. For the season Columbus's kill is 22nd and Philadelphia's 19th.\n#CBJ #LetsGoFlyers #NHL",
+      "after": "🧵 4/4\nColumbus's power play ranks 27th and Philadelphia's 26th. The kills have gone different ways over the last 10 games, Columbus at 83% and Philadelphia at 71%. For the season Columbus's kill is 22nd and Philadelphia's 19th.\n#CBJ #LetsGoFlyers #NHL",
+      "model": "claude-sonnet-5-5"
+    }
+  ]
+}

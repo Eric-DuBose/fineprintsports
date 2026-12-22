@@ -1,0 +1,20 @@
+{
+ "kicker": "GARRETT'S STRIP-SACK TURNED IT FOR THE RAMS",
+ "deck": "Dak Prescott ran for three touchdowns, and the Cowboys still lost. Matthew Stafford completed 24 of 28 passes, and Blake Corum ran for 149 yards on 27 carries.",
+ "post": "Dak Prescott ran for three touchdowns, and the Cowboys still lost. Myles Garrett's third-quarter strip-sack flipped it. The graphic shows what that one snap was worth.",
+ "verdict": "The Rams' offense won this game.",
+ "turning_caption": "<b>The biggest swing:</b> with the Cowboys up 13-10 in the third quarter, Myles Garrett sacked Prescott and forced a fumble that Trent McDuffie recovered. The Rams' win chance went from 39% to 59%. Less than three minutes later, Smith's 5-yard touchdown run gave the Rams their first lead.",
+ "phase": {
+  "OFFENSE": "The Rams averaged +0.27 EPA (expected points added) per play to the Cowboys' +0.13.",
+  "DEFENSE": "The Rams had 3 sacks and the only takeaway. The Cowboys had no sacks and one fourth-down stop.",
+  "SPECIAL TEAMS": "Both kickers went 1 for 1, and the Cowboys edged the return game 124 yards to 112."
+ },
+ "written_by": "claude-opus-5-5",
+ "swing_ids": [
+  225,
+  1453,
+  2196,
+  2322,
+  2868
+ ]
+}

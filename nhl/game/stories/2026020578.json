@@ -1,0 +1,25 @@
+{
+ "fine_print": "Detroit won the expected goals (xG) battle 3.17 to 2.77, but the box score misses the swing. Tampa Bay's win chance peaked at 75% with 9:12 left in the second, and Detroit then scored the next four goals.",
+ "vt": "Replaying every shot at league-average goaltending, Tampa Bay wins 52.3% of the time. Detroit scored four goals on 3.17 expected, and M. Postava stopped 22 of 23 shots.",
+ "post": "Tampa Bay was at 75% to win with 9:12 left in the second. Detroit then scored four straight, and the Lightning never scored again.",
+ "alt": "Graphic for Red Wings 4, Lightning 1. It shows Tampa Bay's win chance peaking at 75% with 9:12 left in the second, followed by four straight Detroit goals. Shots on goal were 28-23 for Detroit. Expected goals were 3.17 for Detroit and 2.77 for Tampa Bay. M. Postava made 22 saves on 23 shots, +1.8 goals saved above expected.",
+ "calls": [
+  [
+   "75%",
+   "Tampa Bay's best win chance, with 9:12 left in the second"
+  ],
+  [
+   "4-0",
+   "Unanswered Detroit goals, after Tampa Bay's only goal"
+  ],
+  [
+   "28-23",
+   "Shots on goal, Detroit over Tampa Bay"
+  ],
+  [
+   "+1.8",
+   "Goals saved above expected by M. Postava (22 of 23)"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2134752667213647893",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n54vhj6luj2j",
+  "updated_at": "2026-12-20T20:47:54.390602+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Opener 'Our model had Boston at 60% before puck drop' is accurate (pregame 60%) but is a staged setup and leaves the reader without the outcome; it works as a hook only if tied to the result.",
+      "'Open the graphic to see how the goalies compared' is a generic call to action and a filler closer with no specific detail. The goalie gap is the real hook: Kolosov 23 saves on 24 shots, Swayman 26 saves on 29.",
+      "Noah Cates scoring twice in the first period is checkable (1st 7:57 and 12:35), but it repeats what the score already implies and doesn't give the surprising number."
+    ],
+    "before": "Flyers 4, Bruins 1\n\nOur model had Boston at 60% before puck drop. Noah Cates scored twice in the first period. Open the graphic to see how the goalies compared.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #LetsGoFlyers #NHLBruins",
+    "after": "Flyers 4, Bruins 1\n\nOur model gave Boston a 60% chance before puck drop. Noah Cates scored twice in the first period, and Aleksei Kolosov stopped 23 of 24 shots in the win.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #LetsGoFlyers #NHLBruins",
+    "model": "claude-sonnet-5-5"
+  }
+}

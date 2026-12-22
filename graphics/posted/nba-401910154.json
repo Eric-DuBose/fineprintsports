@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2134839184745451544",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n55iob6jap2l",
+  "updated_at": "2026-12-21T02:31:42.021368+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Story repeats the deck almost word for word and has no hook. It only restates the low point and a player's total.",
+      "The 37% low point is true, but it does not say the Thunder came back from 4 down to win, which is the surprise a fan wants.",
+      "The 9-0 third-quarter run is in the facts and the kicker, and it is the reason the Thunder won. The story leaves it out."
+    ],
+    "before": "Game of the Night\n\nThunder 120, Hawks 110\n\nOklahoma City's win chance dropped to 37% with 6:21 left in the third quarter. Shai Gilgeous-Alexander finished with 34 points.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #ThunderUp #TrueToAtlanta",
+    "after": "Game of the Night\n\nThunder 120, Hawks 110\n\nOklahoma City was down 4 in the third with a 37% win chance. A 9-0 run later in the quarter turned it, and Shai Gilgeous-Alexander finished with 34 points.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #ThunderUp #TrueToAtlanta",
+    "model": "claude-sonnet-5-5"
+  }
+}

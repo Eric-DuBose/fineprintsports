@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2134766208549269513",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n54yhqtljm23",
+  "updated_at": "2026-12-20T21:41:43.817856+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "En dash in \"10–0\" is used as a score range inside prose. A score like 10-0 is fine, but the writer used an en dash, which the rules ban in prose; switch to a hyphen.",
+      "\"They scored the next 21 points\" is loose. The graphic says the Giants scored 21 straight after halftime, and the Browns scored 3 in the fourth quarter, so \"next 21\" is okay only if no Browns points came between. Cleveland's field goal came after the Giants' first TD in Q4, so \"next 21\" is wrong. Use \"21 straight\" wording from the deck.",
+      "\"A 32-yard catch ... moved it more than any touchdown\" is not checkable. The 32-yard Nabers catch is the biggest swing (41% to 60%, +19 points), but the claim about touchdowns is a comparison the facts do not support as stated. Say what the graphic shows: the biggest swing."
+    ],
+    "before": "Giants 21, Browns 13\n\nDown 10–0, the Giants' win chance fell to 12%. They scored the next 21 points. A 32-yard catch late in the third quarter moved it more than any touchdown.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #TogetherBlue #DawgPound",
+    "after": "Giants 21, Browns 13\n\nDown 10-0, the Giants fell to a 12% win chance, then scored 21 straight after halftime. Nabers' 32-yard catch in the third quarter was the biggest swing, from 41% to 60%.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #TogetherBlue #DawgPound",
+    "model": "claude-sonnet-5-5"
+  }
+}

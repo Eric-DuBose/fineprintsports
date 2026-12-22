@@ -1,0 +1,25 @@
+{
+ "fine_print": "Colorado outshot Seattle 33-31 and won the expected goals (xG) battle 3.21 to 2.36. Seattle's win chance reached 98% with 0:24 left, then Nathan MacKinnon tied it. Nazem Kadri won it 2:02 into overtime.",
+ "vt": "Replaying every shot at league-average goaltending, Colorado wins 70.5% of the time. Colorado scored five goals on 3.21 expected. Seattle scored four on 2.36.",
+ "post": "Seattle's win chance hit 98% with 0:24 left. Colorado tied it, and Nazem Kadri won it in overtime. The graphic shows the win chance after each goal.",
+ "alt": "Recap graphic for Colorado 5, Seattle 4 in overtime. Deserve to Win meter shows Colorado at 70.5% and Seattle at 29.5%. Seattle's win chance peaked at 98% with 0:24 left. Shots on goal: Colorado 33, Seattle 31. Expected goals: Colorado 3.21, Seattle 2.36. Colorado had 58% of offensive zone time. I. Nabokov finished at -1.95 goals saved above expected on 31 shots.",
+ "calls": [
+  [
+   "98%",
+   "Seattle's peak win chance, with 0:24 left"
+  ],
+  [
+   "33-31",
+   "Shots on goal, Colorado over Seattle"
+  ],
+  [
+   "58%",
+   "Colorado's share of offensive zone time, to Seattle's 42%"
+  ],
+  [
+   "-1.95",
+   "Goals saved above expected for I. Nabokov (27 of 31)"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

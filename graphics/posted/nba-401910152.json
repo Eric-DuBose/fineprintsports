@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2134827633095434457",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n55g46ha3s2c",
+  "updated_at": "2026-12-21T01:45:47.654374+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Story is two disconnected facts. It never says Cleveland came back to win, and the second sentence just repeats the deck.",
+      "Hook is buried: the surprising thing is a team down 10 in the third with a 15% chance coming back, and the graphic shows Mitchell's late threes did it.",
+      "Story does not say why to open the graphic. The graphic lists 5 swings, with Mitchell's threes in Q3 and Q4 moving the win chance."
+    ],
+    "before": "Cavaliers 119, Jazz 115\n\nCleveland had a 15% chance with 4:13 left in the third quarter. Donovan Mitchell finished with 28 points.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #LetEmKnow #TakeNote",
+    "after": "Cavaliers 119, Jazz 115\n\nCleveland trailed by 10 in the third quarter and had a 15% win chance. Donovan Mitchell's late threes helped swing it, and he finished with 28 points.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #LetEmKnow #TakeNote",
+    "model": "claude-sonnet-5-5"
+  }
+}

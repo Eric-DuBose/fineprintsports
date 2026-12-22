@@ -179,7 +179,7 @@ P_GAME = {}
 hero = []
 if pre_w < .45:
     hero.append((100 - upset_rank, (ordn(upset_rank),
-                 "BIGGEST UPSET OF 2026", f"{WIN} had a {pre_w*100:.0f}% pregame chance", WIN)))
+                 "BIGGEST UPSET OF 2026", f"{WIN} had a {pre_w*100:.0f}% chance by the betting line", WIN)))
 sw = g.loc[g.hwpa.abs().idxmax()]
 sw_rank = int((season_swings > abs(sw.hwpa) + 1e-9).sum()) + 1
 if abs(sw.hwpa) >= .2:
@@ -839,7 +839,7 @@ def share_of(col, v, low_rare):
     return ((vals <= v + 1e-12).mean() if low_rare else (vals >= v - 1e-12).mean()), vals
 if me_.winner_pre < .5:
     sh_, vals = share_of("winner_pre", me_.winner_pre, True)
-    cands.append(("UPSET", sh_, vals, me_.winner_pre, True, f"{NICK[WIN]} won with a {me_.winner_pre*100:.0f}% pregame chance. Only {sh_*100:.0f}% of games were bigger upsets."))
+    cands.append(("UPSET", sh_, vals, me_.winner_pre, True, f"{NICK[WIN]} won with a {me_.winner_pre*100:.0f}% chance by the betting line. Only {sh_*100:.0f}% of games were bigger upsets."))
 sh_, vals = share_of("off_line", me_.off_line, False)
 line_txt = f"Line: {NICK[fav]} by {abs(me_.spread):g}" if me_.spread != 0 else "Line: pick’em"
 cands.append(("VS. THE SPREAD", sh_, vals, me_.off_line, False, f"{line_txt}. Final: {NICK[WIN]} by {abs(HS-AS)}. Missed by {me_.off_line:.0f}; {sh_*100:.0f}% of games missed by that much."))

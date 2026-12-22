@@ -1,0 +1,122 @@
+{
+ "game_id": 2026020587,
+ "date": "2026-12-21",
+ "game": "CBJ@PHI",
+ "start_utc": "2026-12-22 00:00:00+00:00",
+ "posts": [
+  {
+   "png": "out/preview/2026-12-21_CBJ_at_PHI/inventory/01_pick.png",
+   "text": "🧵 1/4\nColumbus at Philadelphia, 7:00 PM ET at Xfinity Mobile Arena. Philadelphia is 1-0-7 past regulation, last in the NHL. Columbus is 8-0-1. Each of the last four meetings was a one-goal game.\n#CBJ #LetsGoFlyers #NHL",
+   "text_bsky": "🧵 1/4\nColumbus at Philadelphia, 7:00 PM ET at Xfinity Mobile Arena. Philadelphia is 1-0-7 past regulation, last in the NHL. Columbus is 8-0-1. Each of the last four meetings was a one-goal game.\n#CBJ #LetsGoFlyers #NHL",
+   "alt": "Grid of the most likely final scores for Columbus at Philadelphia, shown on the card with the win chance for each team."
+  },
+  {
+   "png": "out/preview/2026-12-21_CBJ_at_PHI/inventory/08_little.png",
+   "text": "🧵 2/4\nColumbus is 8-0-0 when it leads after two periods and has lost only 5 games after leading, 4th fewest. Philadelphia is 5-9-7 in one-goal games, 30th in the league.\n#CBJ #LetsGoFlyers #NHL",
+   "text_bsky": "🧵 2/4\nColumbus is 8-0-0 when it leads after two periods and has lost only 5 games after leading, 4th fewest. Philadelphia is 5-9-7 in one-goal games, 30th in the league.\n#CBJ #LetsGoFlyers #NHL",
+   "alt": "Eight season stats with league ranks. Columbus is 8-0-0 leading after 2 periods, 1st, and has lost 5 games after leading, 4th fewest. Columbus has led 23% of game time, 30th. Philadelphia is 5-9-7 in one-goal games, 30th, and 1-0-7 past regulation, 32nd."
+  },
+  {
+   "png": "out/preview/2026-12-21_CBJ_at_PHI/inventory/05_ladder.png",
+   "text": "🧵 3/4\nAt 5-on-5, both teams sit in the bottom 10 in shot share, good looks and goals. Columbus's goalies have saved 3.8 more goals than average, 12th in the league. Philadelphia's have let in 1.7 more, 20th.\n#CBJ #LetsGoFlyers #NHL",
+   "text_bsky": "🧵 3/4\nAt 5-on-5, both teams sit in the bottom 10 in shot share, good looks and goals. Columbus's goalies have saved 3.8 more goals than average, 12th in the league. Philadelphia's have let in 1.7 more, 20th.\n#CBJ #LetsGoFlyers #NHL",
+   "alt": "League ranks out of 32. Columbus is 23rd in 5-on-5 shot share, 27th in high-quality shot share and 12th in goals saved compared with average. Philadelphia is 29th in shot share, 23rd in high-quality shot share and 20th in goals saved."
+  },
+  {
+   "png": "out/preview/2026-12-21_CBJ_at_PHI/inventory/06_special.png",
+   "text": "🧵 4/4\nColumbus's power play ranks 27th and Philadelphia's 26th. The kills have gone different ways over the last 10 games, Columbus at 83% and Philadelphia at 71%. For the season Columbus's kill is 22nd and Philadelphia's 19th.\n#CBJ #LetsGoFlyers #NHL",
+   "text_bsky": "🧵 4/4\nColumbus's power play ranks 27th and Philadelphia's 26th. The kills have gone different ways over the last 10 games, Columbus at 83% and Philadelphia at 71%. For the season Columbus's kill is 22nd and Philadelphia's 19th.\n#CBJ #LetsGoFlyers #NHL",
+   "alt": "Each power play against the penalty kill it meets. Columbus's power play ranks 27th and Philadelphia's 26th. Over the last 10, Columbus has killed 83% of penalties and Philadelphia 71%."
+  }
+ ],
+ "built_utc": "2026-12-21T21:26:12.682711+00:00",
+ "status": "auto",
+ "needs_review": [],
+ "facts": {
+  "pick": "CBJ 55%",
+  "final": "2-3",
+  "model": "v3"
+ },
+ "copy": {
+  "day": "Mon Dec 21",
+  "through_day": 20,
+  "when": "Tonight · 7:00 PM ET · Philadelphia · ESPN+",
+  "headline": "Columbus is winning. Philly has the chances.",
+  "storyline": "Columbus is 7-3 in its last 10 with 39% of the high-quality shots at 5-on-5. Philadelphia has 59% of them and is 4-5-1.",
+  "stakes": "A Flyers point moves them past Washington into 5th in the Metro if the Capitals lose in regulation. Columbus stays 7th either way.",
+  "context": "<p>Columbus has won its last 2 in extra time, 4-3 over Seattle and in a shootout over Los Angeles.</p><p>Philadelphia has won 3 in a row, outscoring Boston, Detroit and the Rangers 13-5.</p><p>A Flyers point would move them past Washington into 5th in the Metro if the Capitals lose in regulation. Columbus stays 7th either way.</p>",
+  "headline_card": "Philadelphia is 1-0-7 past regulation",
+  "v2_pick_line": "Columbus is 8-0-1 in those games, 3rd best, and has won its last 2 in extra time. The last four meetings were one-goal games.",
+  "storyline_card": "Columbus is 8-0-1 in those games, 3rd best, and has won its last 2 in extra time. The last four meetings were one-goal games.",
+  "xg_title": "Both teams are short of their chances",
+  "xg_line": "Columbus is 9.3 goals short of its chances this season, Philadelphia 9.6. In the last 10, Philadelphia's chances were worth 3.44 a game and it scored 2.90.",
+  "little_keys": [
+   "past_reg",
+   "one_goal",
+   "led_after_2",
+   "blown_leads",
+   "lead_pct",
+   "first5_diff",
+   "after_loss",
+   "pen_diff"
+  ],
+  "x_thread": [
+   [
+    "pick"
+   ],
+   [
+    "little"
+   ],
+   [
+    "ladder"
+   ],
+   [
+    "special"
+   ]
+  ],
+  "posts": [
+   {
+    "text": "Columbus at Philadelphia, 7:00 PM ET at Xfinity Mobile Arena. Philadelphia is 1-0-7 past regulation, last in the NHL. Columbus is 8-0-1. Each of the last four meetings was a one-goal game.",
+    "text_bsky": "Columbus at Philadelphia, 7:00 PM ET at Xfinity Mobile Arena. Philadelphia is 1-0-7 past regulation, last in the NHL. Columbus is 8-0-1. Each of the last four meetings was a one-goal game.",
+    "alt": "Grid of the most likely final scores for Columbus at Philadelphia, shown on the card with the win chance for each team."
+   },
+   {
+    "text": "Columbus is 8-0-0 when it leads after two periods and has lost only 5 games after leading, 4th fewest. Philadelphia is 5-9-7 in one-goal games, 30th in the league.",
+    "text_bsky": "Columbus is 8-0-0 when it leads after two periods and has lost only 5 games after leading, 4th fewest. Philadelphia is 5-9-7 in one-goal games, 30th in the league.",
+    "alt": "Eight season stats with league ranks. Columbus is 8-0-0 leading after 2 periods, 1st, and has lost 5 games after leading, 4th fewest. Columbus has led 23% of game time, 30th. Philadelphia is 5-9-7 in one-goal games, 30th, and 1-0-7 past regulation, 32nd."
+   },
+   {
+    "text": "At 5-on-5, both teams sit in the bottom 10 in shot share, good looks and goals. Columbus's goalies have saved 3.8 more goals than average, 12th in the league. Philadelphia's have let in 1.7 more, 20th.",
+    "text_bsky": "At 5-on-5, both teams sit in the bottom 10 in shot share, good looks and goals. Columbus's goalies have saved 3.8 more goals than average, 12th in the league. Philadelphia's have let in 1.7 more, 20th.",
+    "alt": "League ranks out of 32. Columbus is 23rd in 5-on-5 shot share, 27th in high-quality shot share and 12th in goals saved compared with average. Philadelphia is 29th in shot share, 23rd in high-quality shot share and 20th in goals saved."
+   },
+   {
+    "text": "Columbus's power play ranks 27th and Philadelphia's 26th. The kills have gone different ways over the last 10 games, Columbus at 83% and Philadelphia at 71%. For the season Columbus's kill is 22nd and Philadelphia's 19th.",
+    "text_bsky": "Columbus's power play ranks 27th and Philadelphia's 26th. The kills have gone different ways over the last 10 games, Columbus at 83% and Philadelphia at 71%. For the season Columbus's kill is 22nd and Philadelphia's 19th.",
+    "alt": "Each power play against the penalty kill it meets. Columbus's power play ranks 27th and Philadelphia's 26th. Over the last 10, Columbus has killed 83% of penalties and Philadelphia 71%."
+   }
+  ],
+  "hashtags": "#CBJ #LetsGoFlyers",
+  "written_by": "claude-sonnet-5-5",
+  "v2_ladder_title": "Both rank in the bottom 10 at 5-on-5",
+  "v2_ladder_line": "Philadelphia is 29th in 5-on-5 shot share, Columbus 23rd. Goalies: Columbus 3.8 goals above average, 12th; Philadelphia 1.7 below, 20th.",
+  "v2_little_title": "Columbus is 8-0-0 when it leads after 2",
+  "v2_little_line": "Columbus has lost 5 games after leading, 4th fewest. Philadelphia has lost 9.",
+  "v2_finish_title": "Columbus is above its chances in December",
+  "v2_finish_line": "Goals scored minus the goals their chances usually produce, month by month. Philadelphia was 9.0 short in October and 2.5 over in November.",
+  "v2_funnel_title": "Philadelphia's shots are getting better",
+  "v2_funnel_line": "Over the last 10, Philadelphia has 4.7 high-quality shots a game at 5-on-5, up from 3.24 this season. Columbus has 3.2 and scores 2.6 goals a game.",
+  "v2_special_title": "Neither power play ranks higher than 26th",
+  "v2_special_line": "Columbus's power play is 27th and Philadelphia's 26th. Over the last 10, Columbus has killed 83% of penalties and Philadelphia 71%.",
+  "v2_goalies_title": "Woll has saved 3.5 fewer than average lately",
+  "v2_goalies_line": "Last 10 starts: Talbot has saved 0.2 fewer goals than an average goalie would on the same shots, Woll 3.5 fewer. Neither is confirmed.",
+  "card2_title": "",
+  "card2_line": "",
+  "card3_title": "",
+  "card3_line": "",
+  "card4_title": "",
+  "card4_line": "",
+  "card5_title": "",
+  "card5_line": ""
+ }
+}

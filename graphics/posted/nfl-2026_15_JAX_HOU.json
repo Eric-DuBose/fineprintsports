@@ -1,0 +1,12 @@
+{
+  "x": "https://x.com/i/status/2134769761745600522",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n54zaybjyc23",
+  "updated_at": "2026-12-20T21:55:50.577661+00:00",
+  "copy_editor": {
+    "verdict": "PASS",
+    "problems": [],
+    "before": "Jaguars 16, Texans 10\n\nEwers threw for 80 yards, and Jacksonville still won in Houston. Houston's interception was undone 76 seconds later when Josh Hines-Allen forced and recovered a fumble.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #DUUUVAL #HTownMade",
+    "after": "Jaguars 16, Texans 10\n\nEwers threw for 80 yards, and Jacksonville still won in Houston. Houston's interception was undone 76 seconds later when Josh Hines-Allen forced and recovered a fumble.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #DUUUVAL #HTownMade",
+    "model": "claude-sonnet-5-5"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2135032051308872182",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n56tinr7uj2q",
+  "updated_at": "2026-12-21T15:18:05.191193+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "\"took the East's last wild-card spot\" is stated as settled; it is December, so it must be framed as positioning (\"for now\"). Also the graphic shows Buffalo in the Atlantic 5th spot, so this should read as holding a playoff spot for now.",
+      "\"Boston would hold it\" is ambiguous and unclear about what is being compared; the graphic shows Boston in and Buffalo out under 3-2-1, so say that directly.",
+      "Score and teams are in the story line and repeat the game result; the hook should be the one surprising thing: Boston lost 3 straight and Buffalo won 5 straight, which are checkable in the facts."
+    ],
+    "before": "NHL standings through Dec 20\n\nBuffalo beat Los Angeles 5-2 while Boston lost, and the Sabres took the East's last wild-card spot.\n\nWith regulation wins worth 3 points, Boston would hold it.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Sabrehood #GoKingsGo #NHLBruins",
+    "after": "NHL standings through Dec 20\n\nBuffalo has won 5 straight and holds a playoff spot for now, while Boston has lost 3 in a row. With regulation wins worth 3 points, Boston would be in and Buffalo out.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Sabrehood #GoKingsGo #NHLBruins",
+    "model": "claude-sonnet-5-5"
+  }
+}

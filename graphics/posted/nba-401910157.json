@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2134854234898059685",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n55lz73tkw2v",
+  "updated_at": "2026-12-21T03:31:30.334780+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "The hook is muddled. The graphic's 36% is the Warriors' win chance at their low point (down 8, Q2 0:26), but the story doesn't say it's the Warriors' chance in a game they won, so it can be misread as Milwaukee's. The caption also leaves out that Golden State came back.",
+      "The Curry sentence restates the deck and does not connect to the hook. The 4 turnovers add nothing for a casual fan.",
+      "The 11-0 third-quarter run that decided the game is checkable and a stronger hook, and the caption leaves it out."
+    ],
+    "before": "Warriors 116, Bucks 101\n\nGolden State had a 36% chance at one point in the second quarter. Stephen Curry finished with 31 points and 4 turnovers.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #DubNation #FearTheDeer",
+    "after": "Warriors 116, Bucks 101\n\nGolden State trailed by 8 in the second quarter and had just a 36% chance at its low point. An 11-0 run in the third quarter flipped it, and Curry finished with 31.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #DubNation #FearTheDeer",
+    "model": "claude-sonnet-5-5"
+  }
+}

@@ -1,0 +1,95 @@
+{
+ "text": "Spurs 109, Pelicans 96\n\nOur model never had the Spurs' win chance below 59% in this game. Victor Wembanyama: 27 points, 12 rebounds.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #PorVida #Pelicans",
+ "alt": "The Fine Print NBA recap: Spurs 109, Pelicans 96. Win-chance chart with the biggest swings, how rare the game was this season, every shot in order by quarter, deserved-to-win from shot quality, and each team's rotation. Pelicans got to 96-107 with 1:13 left, then Dylan Harper's two free throws with 39 seconds left put the Spurs up 13. Victor Wembanyama had 27 points and 12 rebounds.",
+ "gotn": false,
+ "facts": {
+  "game": "401910155",
+  "date": "2026-12-20",
+  "score": {
+   "NO": 96,
+   "SA": 109
+  },
+  "pregame_home": 0.34,
+  "pregame_margin_home": -5,
+  "pregame_injuries": {
+   "NO": [],
+   "SA": [
+    [
+     "De'Aaron Fox",
+     "out",
+     1
+    ]
+   ]
+  },
+  "low": [
+   0.5851524718703074,
+   "Q1 4:18",
+   3
+  ],
+  "four_factors": {
+   "efg": 3.3533187846816417,
+   "tovr": 1.4463865311163653,
+   "orbr": 1.3732444543896287,
+   "ftr": 2.2830697272348184
+  },
+  "fine_print_margin": {
+   "team": "SA",
+   "points": 3.9
+  },
+  "luck3": {
+   "NO": -1.576277699500448,
+   "SA": -9.62712949916741
+  },
+  "luckft": {
+   "NO": -2.3514500954678077,
+   "SA": 2.177986557790323
+  },
+  "win": "SA",
+  "lose": "NO",
+  "nick": {
+   "NO": "Pelicans",
+   "SA": "Spurs"
+  },
+  "gotn": false,
+  "records": {
+   "NO": "8-22",
+   "SA": "24-6"
+  },
+  "line_scores": {
+   "NO": "28|19|18|31",
+   "SA": "28|25|30|26"
+  },
+  "biggest_runs": [
+   "13-0 SA Q2 7:31 to Q2 5:15",
+   "13-0 NO Q2 4:25 to Q2 1:13",
+   "11-0 SA Q3 7:35 to Q3 4:35"
+  ],
+  "cold_spells": {
+   "NO": [
+    5,
+    "Q2 0:36",
+    "Q3 10:15"
+   ],
+   "SA": [
+    11,
+    "Q2 4:44",
+    "Q2 0:14"
+   ]
+  },
+  "expected_points": {
+   "NO": 119.5,
+   "SA": 123.4
+  },
+  "rarity_top_pct": {
+   "p_low": 83.9,
+   "p_late": 70.7,
+   "p_big": 70.2,
+   "p_swing": 73.3
+  },
+  "deck": "Pelicans got to 96-107 with 1:13 left, then Dylan Harper's two free throws with 39 seconds left put the Spurs up 13. Victor Wembanyama had 27 points and 12 rebounds.",
+  "kicker": "Harper's free throws ended a late Pelicans run"
+ },
+ "headline": "Spurs 109, Pelicans 96",
+ "png": "NBA Recap SA at NO.png",
+ "status": "auto"
+}

@@ -1,0 +1,20 @@
+{
+ "kicker": "JACKSONVILLE TOOK THE BALL AWAY THREE TIMES",
+ "deck": "Ewers threw for 80 yards, and Jacksonville still won in Houston after starting with a 39% pregame win chance. Tuten and Dobbins ran 35 times for 123 yards, and the defense forced two interceptions and a fumble.",
+ "post": "Ewers threw for 80 yards, and Jacksonville still won in Houston. Houston's interception was undone 76 seconds later when Josh Hines-Allen forced and recovered a fumble.",
+ "verdict": "Jacksonville's defense won this game.",
+ "turning_caption": "<b>The biggest swing:</b> Calen Bullock's interception dropped Jacksonville's win chance from 69% to 52%. Seventy-six seconds later, Hines-Allen sacked Stroud at the Jacksonville 37, forced a fumble and recovered it, moving Jacksonville from 54% to 72%.",
+ "phase": {
+  "OFFENSE": "Jacksonville averaged −0.26 expected points added per play, Houston −0.47. Marks and Jordan ran 9 times for 14 yards.",
+  "DEFENSE": "Three takeaways and 2 sacks. Travis Hunter picked off Stroud at the Jacksonville 20 with 2 seconds left.",
+  "SPECIAL TEAMS": "Fairbairn hit from 59 and Houston had 144 return yards to 91. Little went 3 for 3 for Jacksonville."
+ },
+ "written_by": "claude-opus-5-5",
+ "swing_ids": [
+  277,
+  1429,
+  1716,
+  1795,
+  3244
+ ]
+}

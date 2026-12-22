@@ -1,0 +1,127 @@
+{
+ "text": "Raptors 108, Rockets 106\n\nToronto's chance was 3% with 8:12 left in the third quarter. Its last four points came from free throws.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #WeTheNorth #AllFire",
+ "alt": "The Fine Print NBA recap: Raptors 108, Rockets 106. Win-chance chart with the biggest swings, how rare the game was this season, every shot in order by quarter, deserved-to-win from shot quality, and each team's rotation. Toronto's win chance bottomed at 3% in the third quarter, down 16. Ja'Kobe Walter and Collin Murray-Boyles made four free throws in the final 13 seconds, and Alperen Sengun's 25-footer at 0.7 was too late.",
+ "gotn": false,
+ "facts": {
+  "game": "401910150",
+  "date": "2026-12-20",
+  "score": {
+   "TOR": 108,
+   "HOU": 106
+  },
+  "pregame_home": 0.3,
+  "pregame_margin_home": -6,
+  "pregame_injuries": {
+   "TOR": [
+    [
+     "Scottie Barnes",
+     "out",
+     2
+    ],
+    [
+     "Kawhi Leonard",
+     "out",
+     2
+    ]
+   ],
+   "HOU": []
+  },
+  "low": [
+   0.032591867914014694,
+   "Q3 8:12",
+   -16
+  ],
+  "swings": [
+   [
+    "Q4 2:51",
+    "Fred VanVleet makes 27-foot three pointer",
+    -0.159
+   ],
+   [
+    "Q4 1:45",
+    "Ja'Kobe Walter makes two point shot",
+    0.158
+   ],
+   [
+    "Q4 1:34",
+    "Fred VanVleet makes 28-foot three pointer",
+    -0.208
+   ],
+   [
+    "Q4 0:28",
+    "Collin Murray-Boyles makes reverse layup (RJ Barrett assists)",
+    0.164
+   ],
+   [
+    "Q4 0:15",
+    "Fred VanVleet misses 28-foot three point pullup jump shot",
+    0.161
+   ]
+  ],
+  "four_factors": {
+   "efg": -3.301627031898239,
+   "tovr": 6.889606452209035,
+   "orbr": -4.979197558110113,
+   "ftr": 1.7747534619490344
+  },
+  "fine_print_margin": {
+   "team": "TOR",
+   "points": 7.8
+  },
+  "luck3": {
+   "TOR": -10.693526656829413,
+   "HOU": 4.5035606595239575
+  },
+  "luckft": {
+   "TOR": 1.9433506262466587,
+   "HOU": 0.28447204204705656
+  },
+  "win": "TOR",
+  "lose": "HOU",
+  "nick": {
+   "TOR": "Raptors",
+   "HOU": "Rockets"
+  },
+  "gotn": false,
+  "records": {
+   "TOR": "11-16",
+   "HOU": "21-7"
+  },
+  "line_scores": {
+   "TOR": "29|22|31|26",
+   "HOU": "32|27|20|27"
+  },
+  "biggest_runs": [
+   "11-0 TOR Q3 2:21 to Q3 0:34",
+   "11-0 HOU Q4 8:56 to Q4 6:52",
+   "8-0 HOU Q1 1:11 to Q2 11:41"
+  ],
+  "cold_spells": {
+   "TOR": [
+    7,
+    "Q4 8:34",
+    "Q4 5:05"
+   ],
+   "HOU": [
+    7,
+    "Q3 6:19",
+    "Q3 5:00"
+   ]
+  },
+  "expected_points": {
+   "TOR": 117.4,
+   "HOU": 109.6
+  },
+  "rarity_top_pct": {
+   "p_low": 4.1,
+   "p_late": 7.7,
+   "p_big": 13.7,
+   "p_swing": 8.9
+  },
+  "deck": "Toronto's win chance bottomed at 3% in the third quarter, down 16. Ja'Kobe Walter and Collin Murray-Boyles made four free throws in the final 13 seconds, and Alperen Sengun's 25-footer at 0.7 was too late.",
+  "kicker": "Four made free throws in the last 13 seconds"
+ },
+ "headline": "Raptors 108, Rockets 106",
+ "png": "NBA Recap HOU at TOR.png",
+ "status": "auto"
+}

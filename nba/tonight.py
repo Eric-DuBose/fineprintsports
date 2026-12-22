@@ -190,6 +190,14 @@ def ordinal(n):
     return f"{n}{'th' if 10 <= n % 100 <= 20 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')}"
 
 
+def num(v, fmt):
+    """A number as printed: true minus sign, and a value that rounds to zero never shows a sign (-0.0, +0.0)."""
+    s = fmt.format(v)
+    if not any(c in "123456789" for c in s):
+        s = s.lstrip("+-")
+    return s.replace("-", "−")
+
+
 def cells(stat, tabs, code, better_hi, fmt):
     """HTML for one team on one stat row: the number (year to date), rank in the league (1 = best), last-10 number with a trend arrow."""
     ytd, l10 = tabs["ytd"][stat], tabs["l10"][stat]
@@ -197,7 +205,7 @@ def cells(stat, tabs, code, better_hi, fmt):
         return '<span></span><span></span><span></span>'
     order = sorted(ytd, key=lambda t: -ytd[t] if better_hi else ytd[t])
     rank = order.index(code) + 1
-    f = lambda v: fmt.format(v).replace("-", "−")
+    f = lambda v: num(v, fmt)
     out = f'<span class="n">{f(ytd[code])}</span><span class="rk">{ordinal(rank)}</span>'
     if code in l10:
         d = (l10[code] - ytd[code]) * (1 if better_hi else -1)
@@ -272,7 +280,7 @@ def gotn_score(g, A, H, sc, rk):
         why.append("two top-5 teams by net rating")
     elif worst < 10:
         why.append("two top-10 teams by net rating")
-    elif q >= 20:
+    elif worst < n / 2:
         why.append("two teams from the top half by net rating")
     if close >= 18:
         why.append(f"a projected {m:.0f}-point game" if m >= 1 else "a projected toss-up")
@@ -418,7 +426,7 @@ def row(g, A, H, tabs):
             if ytd is None or l10 is None:
                 out += '<span></span>'
                 continue
-            f = lambda v: fmt.format(v).replace("-", "−")
+            f = lambda v: num(v, fmt)
             d = (l10 - ytd) * (1 if hi else -1)
             arrow, cls = ("▬", "fl") if abs(l10 - ytd) < THRESH[k] else (("▲", "up") if d > 0 else ("▼", "dn"))
             out += f'<span class="g"><b>{f(ytd)}</b><span class="l10 {cls}">{f(l10)} <i>{arrow}</i></span></span>'

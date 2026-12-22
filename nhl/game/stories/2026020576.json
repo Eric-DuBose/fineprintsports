@@ -1,0 +1,25 @@
+{
+ "fine_print": "Expected goals (xG, a measure of shot quality) had Philadelphia ahead 3.58 to 2.36. Aleksei Kolosov saved 1.36 goals above expected, while J. Swayman was at -0.36 for Boston.",
+ "vt": "Replaying every shot at league-average goaltending, Philadelphia wins 54.5% of the time. Boston scored 1 goal on 2.36 expected, and Kolosov's 1.36 goals saved above expected kept Philadelphia ahead.",
+ "post": "Our model had Boston at 60% before puck drop. Noah Cates scored twice in the first period. Open the graphic to see how the goalies compared.",
+ "alt": "Recap graphic for Philadelphia's 4-1 win at Boston. Shows expected goals (xG) of 3.58 for Philadelphia and 2.36 for Boston, shots on goal 30-24, and faceoffs won 37-22. Also shows Aleksei Kolosov at 1.36 goals saved above expected and J. Swayman at -0.36 for Boston. Philadelphia's Deserve to Win is 54.5%.",
+ "calls": [
+  [
+   "1.36",
+   "Goals saved above expected for Kolosov, on 24 shots"
+  ],
+  [
+   "37-22",
+   "Faceoffs won, Philadelphia over Boston"
+  ],
+  [
+   "55%",
+   "Estimated offensive-zone time for Philadelphia"
+  ],
+  [
+   "3.58",
+   "Expected goals for Philadelphia, to Boston's 2.36"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

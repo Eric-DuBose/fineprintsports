@@ -1,0 +1,154 @@
+{
+ "text": "Rams 30, Cowboys 23\n\nDak Prescott ran for three touchdowns, and the Cowboys still lost. Myles Garrett's third-quarter strip-sack flipped it. The graphic shows what that one snap was worth.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #RamsHouse #DallasCowboys",
+ "alt": "The Fine Print NFL recap: Rams 30, Cowboys 23, Week 15. Win-probability chart, key plays, rarity meter, position-by-position matchups, unit-by-unit stats, and the verdict. Dak Prescott ran for three touchdowns, and the Cowboys still lost. Matthew Stafford completed 24 of 28 passes, and Blake Corum ran for 149 yards on 27 carries.",
+ "facts": {
+  "win": "LA",
+  "lose": "DAL",
+  "score": {
+   "LA": 30,
+   "DAL": 23
+  },
+  "pre_w": 0.639417742665999,
+  "upset_rank": 147,
+  "min_w": 0.35688038936382216,
+  "colors": {
+   "LA": "#002044",
+   "DAL": "#54717a"
+  },
+  "hero_auto": [
+   [
+    "+8",
+    "QB EDGE",
+    "Biggest gap at any position",
+    "LA"
+   ],
+   [
+    "21%",
+    "SWING ON ONE SNAP",
+    "Converts 4th & 1",
+    "DAL"
+   ],
+   [
+    "149",
+    "CORUM RUSHING YARDS",
+    "27 carries, 149 yds, 1 TD · 2 rec, 5 yds",
+    "LA"
+   ],
+   [
+    "90%",
+    "DESERVE-TO-WIN",
+    "Rams play this game out 90 times in 100",
+    "LA"
+   ]
+  ],
+  "turning": [
+   [
+    "Q1 10:39",
+    "Penalty on DAL: running into the kicker",
+    0.595,
+    0.074353295398222
+   ],
+   [
+    "Q2 3:56",
+    "Converts 4th & 1",
+    0.711,
+    -0.20726906914033516
+   ],
+   [
+    "Q3 8:32",
+    "DAL fumble lost",
+    0.387,
+    0.2014103541408021
+   ],
+   [
+    "Q3 6:22",
+    "Penalty on DAL: unnecessary roughness",
+    0.586,
+    0.0858052607786941
+   ],
+   [
+    "Q4 14:27",
+    "Prescott to Pickens, 41 yds",
+    0.877,
+    -0.083579292473418
+   ]
+  ],
+  "tp_title": "THE TAKEAWAY",
+  "tp_cap": "<b>The biggest swing:</b> with the Cowboys up 13-10 in the third quarter, Myles Garrett sacked Prescott and forced a fumble that Trent McDuffie recovered. The Rams' win chance went from 39% to 59%. Less than three minutes later, Smith's 5-yard touchdown run gave the Rams their first lead.",
+  "phases": {
+   "OFFENSE": "LA",
+   "DEFENSE": "LA",
+   "SPECIAL TEAMS": "DAL"
+  },
+  "offe": {
+   "LA": 0.27084569236286443,
+   "DAL": 0.1313090680701111
+  },
+  "defe": {
+   "LA": 0.1313090680701111,
+   "DAL": 0.27084569236286443
+  },
+  "DW": 0.89975,
+  "potg": [
+   "Myles Garrett",
+   "LA",
+   0.276718506906632,
+   8.699989033986242,
+   "most impact on the winning side"
+  ],
+  "best_in_loss": [
+   "Javonte Williams",
+   "DAL",
+   0.3143182054662559,
+   4.5792977443028375
+  ],
+  "records": {
+   "LA": "8-6",
+   "DAL": "5-9"
+  },
+  "streaks": {
+   "LA": [
+    "L",
+    2
+   ],
+   "DAL": [
+    "L",
+    2
+   ]
+  },
+  "qc": {
+   "pass": true,
+   "fails": [],
+   "warns": []
+  },
+  "swing_ids": [
+   225,
+   1453,
+   2196,
+   2322,
+   2868
+  ],
+  "dtw": {
+   "winner": 0.89975,
+   "xpts": {
+    "LA": 33.8976650583056,
+    "DAL": 25.049375183568298
+   },
+   "margin_sd": 6.583794588988937,
+   "n_poss": 15
+  },
+  "deck": "Dak Prescott ran for three touchdowns, and the Cowboys still lost. Matthew Stafford completed 24 of 28 passes, and Blake Corum ran for 149 yards on 27 carries.",
+  "verdict": "The Rams' offense won this game."
+ },
+ "headline": "Rams 30, Cowboys 23",
+ "qc": {
+  "pass": true,
+  "fails": [],
+  "warns": []
+ },
+ "game_id": "2026_15_DAL_LA",
+ "status": "auto",
+ "png": "NFL Recap DAL at LA.png",
+ "png2": "NFL Eric Equation DAL at LA.png",
+ "alt2": "The Eric Equation vs. The Math for Cowboys at Rams: the model picked Rams 27, Cowboys 20; Eric picked Rams 31, Cowboys 27; the final was Rams 30, Cowboys 23. Season, same games: Math 10-3, Eric 9-4."
+}

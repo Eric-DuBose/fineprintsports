@@ -1,0 +1,25 @@
+{
+ "fine_print": "Islanders won the expected goals (xG) battle 4.07 to 2.90 after trailing 2-0. Rangers had an 84% win chance with 14:00 left in the second, and Matthew Schaefer scored at 6:06 of that period.",
+ "vt": "Replaying every shot at league-average goaltending, Islanders win 69.1% of the time. Both teams finished close to their expected goals: Rangers scored 3 on 2.90, and Islanders scored 4 on 4.07.",
+ "post": "Rangers had an 84% win chance with 14:00 left in the second. Matthew Schaefer scored twice, including the overtime goal.",
+ "alt": "Game of the Night graphic for Islanders 4, Rangers 3 in overtime. It shows each team's win chance through the game, with the Rangers peaking at 84% with 14:00 left in the second. Key numbers: expected goals 4.07 for the Islanders and 2.90 for the Rangers; shots on goal 30 to 27 Islanders; Deserve to Win meter 69.1% Islanders and 30.9% Rangers. Matthew Schaefer scored twice, including the overtime winner.",
+ "calls": [
+  [
+   "84%",
+   "Rangers' best win chance, with 14:00 left in the second"
+  ],
+  [
+   "4.07",
+   "Islanders' expected goals, to Rangers' 2.90"
+  ],
+  [
+   "2",
+   "Goals for Matthew Schaefer, on 0.76 expected goals"
+  ],
+  [
+   "26-30",
+   "Saves for Rangers' D. Garand, on 30 shots"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

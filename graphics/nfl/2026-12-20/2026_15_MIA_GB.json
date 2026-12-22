@@ -1,0 +1,163 @@
+{
+ "text": "Packers 28, Dolphins 7\n\nMiami's returners gained 145 yards to Green Bay's 37. The Dolphins still lost on special teams, one of three units the Packers won. The full breakdown is in the graphic.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #GoPackGo #FinsUp",
+ "alt": "The Fine Print NFL recap: Packers 28, Dolphins 7, Week 15. Win-probability chart, key plays, rarity meter, position-by-position matchups, unit-by-unit stats, and the verdict. Green Bay scored the last 21 points after Willis hit Kevin Coleman Jr. for a 38-yard touchdown. Jordan Love threw two touchdowns, ran for another, and Green Bay's win chance never fell below 82%.",
+ "facts": {
+  "win": "GB",
+  "lose": "MIA",
+  "score": {
+   "GB": 28,
+   "MIA": 7
+  },
+  "pre_w": 0.8906736590655242,
+  "upset_rank": 207,
+  "min_w": 0.8246622553207311,
+  "colors": {
+   "GB": "#203731",
+   "MIA": "#007982"
+  },
+  "hero_auto": [
+   [
+    "+20",
+    "QB EDGE",
+    "Biggest gap at any position",
+    "GB"
+   ],
+   [
+    "+21",
+    "MARGIN OF VICTORY",
+    "Packers never trailed",
+    "GB"
+   ],
+   [
+    "100%",
+    "DESERVE-TO-WIN",
+    "Packers play this game out 100 times in 100",
+    "GB"
+   ],
+   [
+    "3/3",
+    "PHASES WON",
+    "by the Packers",
+    "GB"
+   ]
+  ],
+  "turning": [
+   [
+    "Q1 8:32",
+    "Wright 5-yd run",
+    0.87,
+    -0.026499679714767077
+   ],
+   [
+    "Q1 6:35",
+    "Punt",
+    0.873,
+    0.028784214430047417
+   ],
+   [
+    "Q2 11:35",
+    "Love 12-yd TD run",
+    0.911,
+    0.028187263929994266
+   ],
+   [
+    "Q2 9:32",
+    "Willis to Coleman, 38-yd TD",
+    0.932,
+    -0.04723245018036648
+   ],
+   [
+    "Q2 :43",
+    "Love to Brooks, 11-yd TD",
+    0.913,
+    0.03369856482288336
+   ]
+  ],
+  "tp_title": "THE ROUT",
+  "tp_cap": "<b>The biggest swing:</b> Willis's 38-yard touchdown to Coleman was Miami's only score, and it moved Green Bay's win chance from 93% to 89%. The Packers answered with Love's 11-yard throw to Chris Brooks 43 seconds before halftime and never fell below 82% all game.",
+  "phases": {
+   "OFFENSE": "GB",
+   "DEFENSE": "GB",
+   "SPECIAL TEAMS": "GB"
+  },
+  "offe": {
+   "GB": 0.2236412229400832,
+   "MIA": -0.21869910522578978
+  },
+  "defe": {
+   "GB": -0.21869910522578978,
+   "MIA": 0.2236412229400832
+  },
+  "DW": 0.9988,
+  "potg": [
+   "Jordan Love",
+   "GB",
+   0.04965819264551885,
+   14.82508882935053,
+   "most impact on the winning side"
+  ],
+  "best_in_loss": [
+   "Kevin Coleman Jr.",
+   "MIA",
+   0.056759185627974586,
+   3.804298812749055
+  ],
+  "ann": [
+   [
+    1204,
+    2,
+    "09:32",
+    -0.047,
+    "(9:32) (No Huddle) 2-M.Willis pass deep left to 21-K.Coleman for 38 yards, TOUCHDOWN."
+   ]
+  ],
+  "records": {
+   "GB": "8-6",
+   "MIA": "1-13"
+  },
+  "streaks": {
+   "GB": [
+    "L",
+    1
+   ],
+   "MIA": [
+    "L",
+    7
+   ]
+  },
+  "qc": {
+   "pass": true,
+   "fails": [],
+   "warns": []
+  },
+  "swing_ids": [
+   374,
+   466,
+   1058,
+   1204,
+   1790
+  ],
+  "dtw": {
+   "winner": 0.9988,
+   "xpts": {
+    "GB": 23.90706778775103,
+    "MIA": 4.282331659464186
+   },
+   "margin_sd": 5.614820486667406,
+   "n_poss": 19
+  },
+  "deck": "Green Bay scored the last 21 points after Willis hit Kevin Coleman Jr. for a 38-yard touchdown. Jordan Love threw two touchdowns, ran for another, and Green Bay's win chance never fell below 82%.",
+  "verdict": "Green Bay won all three units, led by Jordan Love."
+ },
+ "headline": "Packers 28, Dolphins 7",
+ "qc": {
+  "pass": true,
+  "fails": [],
+  "warns": []
+ },
+ "game_id": "2026_15_MIA_GB",
+ "status": "auto",
+ "png": "NFL Recap MIA at GB.png",
+ "png2": "NFL Eric Equation MIA at GB.png",
+ "alt2": "The Eric Equation vs. The Math for Dolphins at Packers: the model picked Packers 27, Dolphins 17; Eric picked Packers 24, Dolphins 13; the final was Packers 28, Dolphins 7. Season, same games: Math 4-0, Eric 4-0."
+}

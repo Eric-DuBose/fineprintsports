@@ -1,0 +1,75 @@
+{
+  "x": [
+    "https://x.com/i/status/2135122041259061524",
+    "https://x.com/i/status/2135122046623621217",
+    "https://x.com/i/status/2135122051694493929",
+    "https://x.com/i/status/2135122057176526968"
+  ],
+  "x_done": true,
+  "bluesky": [
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n57hi6jvkk23",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n57hiag3dd2c",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n57hic2k7g2z",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n57hidti222v"
+  ],
+  "bsky_refs": [
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n57hi6jvkk23",
+      "cid": "bafyreif57wknawj6f7eeuicavddmgpugbpd2gflo3v3l5otalxm3ecmla4"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n57hiag3dd2c",
+      "cid": "bafyreibxfqh4xm5ef673x5o4bsbwo3dztlr4bsoy4fnp5se2l42bjqfedi"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n57hic2k7g2z",
+      "cid": "bafyreielda6mzfseddqwyjec4gg5gw57jiolq5juumf5uj7wszppgqhejy"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n57hidti222v",
+      "cid": "bafyreie5dq6qqkln4fvzyh3fhg677ba4zrohtfaegjx2zgdx74tsp55iai"
+    }
+  ],
+  "bluesky_done": true,
+  "updated_at": "2026-12-21T21:15:49.247746+00:00",
+  "copy_editor": [
+    {
+      "verdict": "PASS",
+      "problems": [],
+      "before": "🧵 1/4\nBlues at Panthers, 7:00 PM ET at Amerant Bank Arena. St. Louis is 14-0-0 when it leads after two periods, best in the NHL. Florida won 4-1 in St. Louis on Nov 14.\n#STLBlues #TimeToHunt #NHL",
+      "after": "🧵 1/4\nBlues at Panthers, 7:00 PM ET at Amerant Bank Arena. St. Louis is 14-0-0 when it leads after two periods, best in the NHL. Florida won 4-1 in St. Louis on Nov 14.\n#STLBlues #TimeToHunt #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "FIX",
+      "problems": [
+        "The story repeats the graphic's subhead almost word for word (+9 in the first 5 minutes, 2nd in the NHL; Florida's 11 wins after trailing, also 2nd). The rules allow repeating headline numbers, but the story is two sentences of restatement and then a third sentence.",
+        "Three sentences make this longer than the one-or-two sentence story, and it is over 200 characters.",
+        "\"Behind after two periods, St. Louis is 2-13-1\" is true, but it is a clumsy fragment. It also leaves out the 14-0-0 record leading after two, which is the real hook in the graphic.",
+        "Nothing is wrong factually. The 2-13-1 record, 14-0-0, +9 and 11 wins all match the facts. No pick, odds or model is named, which fits the preview rules."
+      ],
+      "before": "🧵 2/4\nSt. Louis is +9 in the first 5 minutes of games, 2nd in the NHL. Florida has 11 wins after trailing, also 2nd. Behind after two periods, St. Louis is 2-13-1.\n#STLBlues #TimeToHunt #NHL",
+      "after": "🧵 2/4\n\nSt. Louis is 14-0-0 when it leads after two periods and 2-13-1 when it trails. Florida has 11 wins after trailing, 2nd in the NHL.\n\n#STLBlues #TimeToHunt #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "FIX",
+      "problems": [
+        "Story repeats the card's subhead and headline (Florida's goalies 4th, St. Louis 19th, 11.8 saved above what the shots produce) instead of giving a fresh hook.",
+        "\"4th in the NHL\" and \"let in 11.8 fewer goals than the shots they face usually produce\" is the model-style saves-vs-expected idea explained in a caption, and the phrasing is long and clumsy.",
+        "The high-quality shot share sentence is jargon a casual fan can't read without the footnote, and it undercuts the goalie headline by mixing two ideas.",
+        "Graphic check: the card's dot for Florida in saves vs. expected is rank 4 and St. Louis 19, which matches the facts. The 5-on-5 shot share rank for Florida is 13th, not shown in the story, so nothing is wrong there, but the story's focus does not match the one clear point of the card."
+      ],
+      "before": "🧵 3/4\nFlorida's goalies have let in 11.8 fewer goals than the shots they face usually produce, 4th in the NHL. St. Louis's are 19th. At 5-on-5, Florida is 25th in high-quality shot share and St. Louis 12th.\n#STLBlues #TimeToHunt #NHL",
+      "after": "🧵 3/4\n\nFlorida's goalies have saved 11.8 more goals than the shots usually produce, 4th best in the league. St. Louis is 19th at -0.3. The Blues take fewer shots at 5-on-5, 27th in share.\n\n#STLBlues #TimeToHunt #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "PASS",
+      "problems": [],
+      "before": "🧵 4/4\nSt. Louis's power play ranks 21st and meets Florida's kill, 4th. Florida's power play is 11th and meets St. Louis's kill, 18th. Over the last 10, St. Louis has killed 64% of penalties. Florida's power play is at 17%.\n#STLBlues #TimeToHunt #NHL",
+      "after": "🧵 4/4\nSt. Louis's power play ranks 21st and meets Florida's kill, 4th. Florida's power play is 11th and meets St. Louis's kill, 18th. Over the last 10, St. Louis has killed 64% of penalties. Florida's power play is at 17%.\n#STLBlues #TimeToHunt #NHL",
+      "model": "claude-sonnet-5-5"
+    }
+  ]
+}

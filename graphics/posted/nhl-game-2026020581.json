@@ -1,0 +1,14 @@
+{
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n55jfzy5cl2v",
+  "updated_at": "2026-12-21T03:41:28.847195+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Closer 'Open for the shot totals.' is a filler call to action and gives the reader nothing. The shot totals (29-21 on goal) are in the facts, so say them directly."
+    ],
+    "before": "Predators 3, Devils 2\n\nNew Jersey was a 66% pregame favorite and led 2-1 after two periods. Nashville scored twice in the third. Open for the shot totals.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Smashville #NJDevils",
+    "after": "Predators 3, Devils 2\n\nNew Jersey was a 66% pregame favorite and led 2-1 after two periods. Nashville scored twice in the third and outshot the Devils 29-21 on goal.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Smashville #NJDevils",
+    "model": "claude-sonnet-5-5"
+  },
+  "x": "https://x.com/i/status/2134856753640841495"
+}

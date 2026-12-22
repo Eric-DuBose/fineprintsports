@@ -1,0 +1,20 @@
+{
+ "kicker": "ATLANTA CAME BACK FROM A 3% WIN CHANCE",
+ "deck": "Atlanta trailed 21-14 and fell to a 3% win chance before Andy Dalton's 29-yard touchdown to Zachariah Branch with 31 seconds left. DeMarcco Hellams then intercepted Jayden Daniels for the second time.",
+ "post": "Atlanta had lost six straight and fell to a 3% win chance. Dalton then hit Branch for 29 yards with 31 seconds left. One defender was behind all three of its takeaways.",
+ "verdict": "Atlanta won on takeaways and one late throw.",
+ "turning_caption": "<b>The biggest swing:</b> down 21-14, Dalton hit Branch for a 29-yard touchdown with 31 seconds left. Atlanta's win chance went from 7% to 54% (+47 points). Seventeen seconds later, Hellams intercepted Daniels for the second time.",
+ "phase": {
+  "OFFENSE": "Washington averaged +0.00 EPA per play to Atlanta's −0.06. Daniels was +6.8, Dalton −1.8.",
+  "DEFENSE": "Washington held Atlanta to −0.06 per play, but Atlanta won takeaways 3 to 2. Each side had 2 sacks.",
+  "SPECIAL TEAMS": "Stevens missed wide left from 54, Washington's only field goal try. Washington had 100 return yards to 69."
+ },
+ "written_by": "claude-opus-5-5",
+ "swing_ids": [
+  1138,
+  2584,
+  2815,
+  3049,
+  4022
+ ]
+}

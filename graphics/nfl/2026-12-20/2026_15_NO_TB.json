@@ -1,0 +1,177 @@
+{
+ "text": "Saints 32, Buccaneers 20\n\nNew Orleans fell to a 7% win chance and still won by 12. Chase Young had a hand in three Tampa Bay turnovers. One of them moved the win chance 35 points.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #Saints #GoBucs",
+ "alt": "The Fine Print NFL recap: Saints 32, Buccaneers 20, Week 15. Win-probability chart, key plays, rarity meter, position-by-position matchups, unit-by-unit stats, and the verdict. New Orleans trailed Tampa Bay 17-6 in the third quarter, then scored three touchdowns in its final 4:09. Chase Young had an interception, a strip-sack and a fumble recovery as New Orleans took the ball away five times.",
+ "facts": {
+  "win": "NO",
+  "lose": "TB",
+  "score": {
+   "TB": 20,
+   "NO": 32
+  },
+  "pre_w": 0.24149727332844384,
+  "upset_rank": 4,
+  "min_w": 0.07378554959877814,
+  "colors": {
+   "TB": "#d50808",
+   "NO": "#776742"
+  },
+  "hero_auto": [
+   [
+    "4th",
+    "BIGGEST UPSET OF 2026",
+    "NO had a 24% pregame chance",
+    "NO"
+   ],
+   [
+    "35%",
+    "SWING ON ONE SNAP",
+    "Young INT of Mayfield",
+    "NO"
+   ],
+   [
+    "7%",
+    "SAINTS’ LOW POINT",
+    "Win chance before the comeback",
+    "NO"
+   ],
+   [
+    "+18",
+    "QB EDGE",
+    "Biggest gap at any position",
+    "NO"
+   ]
+  ],
+  "turning": [
+   [
+    "Q3 1:05",
+    "Young INT of Mayfield",
+    0.257,
+    0.34755210213227017
+   ],
+   [
+    "Q4 13:24",
+    "McLaughlin 50-yd FG",
+    0.73,
+    -0.10583619175525921
+   ],
+   [
+    "Q4 10:29",
+    "TB fumble lost",
+    0.68,
+    0.09828608294286018
+   ],
+   [
+    "Q4 8:52",
+    "Smyth misses from 51",
+    0.757,
+    -0.18334416075412613
+   ],
+   [
+    "Q4 2:19",
+    "NO fumble lost",
+    0.76,
+    0.17867481555377684
+   ]
+  ],
+  "tp_title": "THE COMEBACK",
+  "tp_cap": "<b>The biggest swing:</b> with 1:05 left in the third, Chase Young picked off Baker Mayfield and returned it 38 yards to the Tampa Bay 2. New Orleans went from a 26% to a 60% win chance (+35 points), and Travis Etienne scored 55 seconds later. Young’s strip-sack with 10:29 left added 10 more.",
+  "phases": {
+   "OFFENSE": "NO",
+   "DEFENSE": "NO",
+   "SPECIAL TEAMS": "TB"
+  },
+  "offe": {
+   "NO": 0.05790240193836603,
+   "TB": -0.2583363327322998
+  },
+  "defe": {
+   "NO": -0.2583363327322998,
+   "TB": 0.05790240193836603
+  },
+  "DW": 0.37565000000000004,
+  "potg": [
+   "Chase Young",
+   "NO",
+   0.4779959650063665,
+   14.241514752185381,
+   "most impact on the winning side"
+  ],
+  "best_in_loss": [
+   "Yaya Diaby",
+   "TB",
+   0.11972011206370758,
+   4.854092513039151
+  ],
+  "ann": [
+   [
+    3160,
+    3,
+    "01:05",
+    -0.348,
+    "(1:05) 6-B.Mayfield pass short left intended for 44-S.Tucker INTERCEPTED by 99-C.Young at TB 40. 99-"
+   ],
+   [
+    3833,
+    4,
+    "08:52",
+    0.183,
+    "(8:52) 39-C.Smyth 51 yard field goal is No Good, Wide Right, Center-49-Z.Wood, Holder-17-R.Wright."
+   ],
+   [
+    4077,
+    4,
+    "02:19",
+    -0.179,
+    "(2:19) 17-R.Wright punts 56 yards to TB 23, Center-49-Z.Wood. 15-T.Johnson MUFFS catch, RECOVERED by"
+   ]
+  ],
+  "records": {
+   "TB": "5-9",
+   "NO": "4-10"
+  },
+  "streaks": {
+   "TB": [
+    "W",
+    2
+   ],
+   "NO": [
+    "L",
+    5
+   ]
+  },
+  "qc": {
+   "pass": true,
+   "fails": [],
+   "warns": []
+  },
+  "swing_ids": [
+   3160,
+   3487,
+   3727,
+   3833,
+   4077
+  ],
+  "dtw": {
+   "winner": 0.37565000000000004,
+   "xpts": {
+    "TB": 31.030871256750224,
+    "NO": 29.447596104939805
+   },
+   "margin_sd": 10.247762508957749,
+   "n_poss": 26
+  },
+  "deck": "New Orleans trailed Tampa Bay 17-6 in the third quarter, then scored three touchdowns in its final 4:09. Chase Young had an interception, a strip-sack and a fumble recovery as New Orleans took the ball away five times.",
+  "verdict": "New Orleans won on five takeaways."
+ },
+ "headline": "Saints 32, Buccaneers 20",
+ "qc": {
+  "pass": true,
+  "fails": [],
+  "warns": []
+ },
+ "game_id": "2026_15_NO_TB",
+ "status": "auto",
+ "png": "NFL Recap NO at TB.png",
+ "png2": "NFL Eric Equation NO at TB.png",
+ "alt2": "The Eric Equation vs. The Math for Saints at Buccaneers: the model picked Buccaneers 27, Saints 17; Eric picked Buccaneers 31, Saints 14; the final was Saints 32, Buccaneers 20. Season, same games: Math 7-3, Eric 6-4."
+}

@@ -1,0 +1,89 @@
+{
+ "text": "Cavaliers 119, Jazz 115\n\nCleveland had a 15% chance with 4:13 left in the third quarter. Donovan Mitchell finished with 28 points.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #LetEmKnow #TakeNote",
+ "alt": "The Fine Print NBA recap: Cavaliers 119, Jazz 115. Win-chance chart with the biggest swings, how rare the game was this season, every shot in order by quarter, deserved-to-win from shot quality, and each team's rotation. Cleveland beat Utah 119-115 and is now 12-17. Its win chance bottomed at 15% in the third quarter, when it trailed by 10, and Donovan Mitchell finished with 28 points.",
+ "gotn": false,
+ "facts": {
+  "game": "401910152",
+  "date": "2026-12-20",
+  "score": {
+   "CLE": 119,
+   "UTAH": 115
+  },
+  "pregame_home": 0.57,
+  "pregame_margin_home": 2,
+  "pregame_injuries": {
+   "CLE": [],
+   "UTAH": []
+  },
+  "low": [
+   0.15252458687742293,
+   "Q3 4:13",
+   -10
+  ],
+  "four_factors": {
+   "efg": 11.794762969498182,
+   "tovr": -0.8963523529685469,
+   "orbr": -10.247483113332837,
+   "ftr": 2.9191611527978347
+  },
+  "fine_print_margin": {
+   "team": "UTAH",
+   "points": 12.9
+  },
+  "luck3": {
+   "CLE": 12.618632105735918,
+   "UTAH": -4.7121134351340945
+  },
+  "luckft": {
+   "CLE": 1.1856123693931373,
+   "UTAH": -2.33390833735551
+  },
+  "win": "CLE",
+  "lose": "UTAH",
+  "nick": {
+   "CLE": "Cavaliers",
+   "UTAH": "Jazz"
+  },
+  "gotn": false,
+  "records": {
+   "CLE": "12-17",
+   "UTAH": "7-23"
+  },
+  "line_scores": {
+   "CLE": "25|40|23|31",
+   "UTAH": "33|29|28|25"
+  },
+  "biggest_runs": [
+   "12-0 CLE Q2 10:55 to Q2 9:10",
+   "12-0 UTAH Q2 0:20 to Q3 9:26",
+   "8-0 UTAH Q1 11:28 to Q1 10:19"
+  ],
+  "cold_spells": {
+   "CLE": [
+    5,
+    "Q3 7:19",
+    "Q3 6:07"
+   ],
+   "UTAH": [
+    8,
+    "Q3 2:52",
+    "Q4 10:24"
+   ]
+  },
+  "expected_points": {
+   "CLE": 109.3,
+   "UTAH": 122.3
+  },
+  "rarity_top_pct": {
+   "p_low": 21.7,
+   "p_late": 15.9,
+   "p_big": 17.3,
+   "p_swing": 6.0
+  },
+  "deck": "Cleveland beat Utah 119-115 and is now 12-17. Its win chance bottomed at 15% in the third quarter, when it trailed by 10, and Donovan Mitchell finished with 28 points.",
+  "kicker": "Mitchell's late threes put Cleveland ahead"
+ },
+ "headline": "Cavaliers 119, Jazz 115",
+ "png": "NBA Recap UTAH at CLE.png",
+ "status": "auto"
+}

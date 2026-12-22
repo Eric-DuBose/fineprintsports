@@ -1,0 +1,16 @@
+{
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n55exlqknj23",
+  "updated_at": "2026-12-21T01:42:16.524743+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "The graphic's 'Cardinals win chance' chart and knockout text conflict with the claim: the Jets' biggest win-chance gain (54% to 63%) came on a Slovis incompletion, but the story says 'first-quarter incompletion' with no context, so a casual fan can't tell whose incompletion or why it mattered.",
+      "Story line ends on an obscure detail instead of the one thing worth opening the graphic for. The tight end night (9 catches, 144 yards, 2 TDs) is the clearer, checkable hook and the biggest edge in the matchups.",
+      "Sentence one and two restate the graphic's deck nearly word for word, so the hook is not the story's own."
+    ],
+    "before": "Jets 35, Cardinals 14\n\nBoth defenses forced three turnovers. The Cardinals scored no points off theirs. The Jets' biggest jump in win chance came on a first-quarter incompletion.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #JetUp #RiseUpRedSea",
+    "after": "Jets 35, Cardinals 14\n\nThe Cardinals scored no points off their three takeaways. Jets tight ends caught 9 passes for 144 yards and 2 touchdowns, the biggest gap at any position.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #JetUp #RiseUpRedSea",
+    "model": "claude-sonnet-5-5"
+  },
+  "x": "https://x.com/i/status/2134826754313277595"
+}

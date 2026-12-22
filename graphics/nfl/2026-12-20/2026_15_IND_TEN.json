@@ -1,0 +1,154 @@
+{
+ "text": "Titans 20, Colts 14\n\nTennessee has three wins this season, and two are against Indianapolis. Pollard ran for 143 yards. Taylor got 16. Inside: the stop that ended it.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #Titans #ForTheShoe",
+ "alt": "The Fine Print NFL recap: Titans 20, Colts 14, Week 15. Win-probability chart, key plays, rarity meter, position-by-position matchups, unit-by-unit stats, and the verdict. Tennessee led 20–0 in the second quarter, then gave up the next 14 points. Indianapolis's last drive ended when Richardson's 4th-and-18 pass fell incomplete with 27 seconds left.",
+ "facts": {
+  "win": "TEN",
+  "lose": "IND",
+  "score": {
+   "TEN": 20,
+   "IND": 14
+  },
+  "pre_w": 0.5707902507747181,
+  "upset_rank": 70,
+  "min_w": 0.5707902507747181,
+  "colors": {
+   "TEN": "#246db8",
+   "IND": "#002b5f"
+  },
+  "hero_auto": [
+   [
+    "0–2",
+    "COLTS VS. TITANS",
+    "4–8 against everyone else",
+    "IND"
+   ],
+   [
+    "+14",
+    "QB EDGE",
+    "Biggest gap at any position",
+    "TEN"
+   ],
+   [
+    "143",
+    "POLLARD RUSHING YARDS",
+    "25 carries, 143 yds · 2 rec, 15 yds",
+    "TEN"
+   ],
+   [
+    "91%",
+    "DESERVE-TO-WIN",
+    "Titans play this game out 91 times in 100",
+    "TEN"
+   ]
+  ],
+  "turning": [
+   [
+    "Q1 10:25",
+    "IND fumble lost",
+    0.692,
+    0.08535255610230918
+   ],
+   [
+    "Q1 8:20",
+    "Ward to Helm, 9-yd TD",
+    0.788,
+    0.08622067528963895
+   ],
+   [
+    "Q3 2:23",
+    "McGowan 57-yd TD run",
+    0.917,
+    -0.09785192838630541
+   ],
+   [
+    "Q4 1:52",
+    "Converts 4th & 6",
+    0.911,
+    -0.13456325762449062
+   ],
+   [
+    "Q4 :27",
+    "Stopped on 4th & 18: Richardson",
+    0.813,
+    0.1567096763397804
+   ]
+  ],
+  "tp_title": "THE KNOCKOUT",
+  "tp_cap": "<b>The biggest swing:</b> Indianapolis converted a 4th-and-6 with 1:52 left, cutting Tennessee's win chance from 91% to 78%. With 27 seconds left, Richardson's 4th-and-18 pass deep right to Dulin fell incomplete. Tennessee went from 81% to 97% (+16 points).",
+  "phases": {
+   "OFFENSE": "TEN",
+   "DEFENSE": "TEN",
+   "SPECIAL TEAMS": "IND"
+  },
+  "offe": {
+   "TEN": 0.08563505576900618,
+   "IND": -0.17037940407843333
+  },
+  "defe": {
+   "TEN": -0.17037940407843333,
+   "IND": 0.08563505576900618
+  },
+  "DW": 0.906925,
+  "potg": [
+   "Cam Ward",
+   "TEN",
+   0.17920337413272347,
+   5.860216241554431,
+   "most impact on the winning side"
+  ],
+  "best_in_loss": [
+   "Bryce Boettcher",
+   "IND",
+   0.07745894551165727,
+   3.7307824477398714
+  ],
+  "records": {
+   "TEN": "3-11",
+   "IND": "4-10"
+  },
+  "streaks": {
+   "TEN": [
+    "L",
+    1
+   ],
+   "IND": [
+    "W",
+    1
+   ]
+  },
+  "qc": {
+   "pass": true,
+   "fails": [],
+   "warns": []
+  },
+  "swing_ids": [
+   406,
+   542,
+   3144,
+   4249,
+   4408
+  ],
+  "dtw": {
+   "winner": 0.906925,
+   "xpts": {
+    "TEN": 19.62604953885559,
+    "IND": 10.153772763867446
+   },
+   "margin_sd": 6.424806985233098,
+   "n_poss": 23
+  },
+  "deck": "Tennessee led 20–0 in the second quarter, then gave up the next 14 points. Indianapolis's last drive ended when Richardson's 4th-and-18 pass fell incomplete with 27 seconds left.",
+  "verdict": "Tennessee won with Ward and its defense."
+ },
+ "headline": "Titans 20, Colts 14",
+ "qc": {
+  "pass": true,
+  "fails": [],
+  "warns": []
+ },
+ "game_id": "2026_15_IND_TEN",
+ "status": "auto",
+ "png": "NFL Recap IND at TEN.png",
+ "png2": "NFL Eric Equation IND at TEN.png",
+ "alt2": "The Eric Equation vs. The Math for Colts at Titans: the model picked Titans 24, Colts 23; Eric picked Titans 27, Colts 21; the final was Titans 20, Colts 14. Season, same games: Math 6-2, Eric 5-3."
+}

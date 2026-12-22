@@ -47,11 +47,11 @@ def caption(gid):
     tags = f"#FinePrintSports #NFL #{TAG.get(w, w)} #{TAG.get(l, l)}"
     text = "\n\n".join(x for x in [line1, hook, "Today's Fine Print ⬇️", tags] if x)
     alt = (f"The Fine Print NFL recap: {line1}, Week {int(g.week)}. Win-probability chart, key plays, rarity meter, "
-           f"position-by-position matchups, unit-by-unit stats, and the verdict. "
+           f"position-by-position matchups, who won it, and Deserve to win. {f.get('verdict', '')} "
            + (st.get("deck") or ""))
     sys.path.insert(0, str(ROOT.parent / "social"))
     from copyedit import compact
-    facts = {**compact(f), **{k: st[k] for k in ("deck", "verdict") if st.get(k)}}
+    facts = {**compact(f), **{k: st[k] for k in ("deck",) if st.get(k)}}
     return {"text": text, "alt": alt[:1000], "facts": facts, "headline": line1}
 
 
@@ -112,6 +112,10 @@ def main():
             continue
         c = caption(gid)
         qcr = json.loads((ROOT / f"raw/facts/{gid}.json").read_text()).get("qc", {"pass": False, "fails": ["no QC result"], "warns": []})
+        d = json.loads((ROOT / f"raw/facts/{gid}.json").read_text())   # the number this recap prints, kept for good (play_replay.posted)
+        hm = games.loc[gid, "home_team"]
+        c["deserve"] = {"model": "3.0", "home": round(d["DW"] if d["win"] == hm else 1 - d["DW"], 4), "edge_home": round(d["dtw"]["edge_home"], 2),
+                        "xpts": {k: round(v, 1) for k, v in d["dtw"]["xpts"].items()}, "n_poss": d["dtw"]["n_poss"], "verdict": d["verdict"]}
         c["qc"] = qcr   # social/post.py refuses to post a recap whose model QC failed
         c.update({"game_id": gid, "status": "draft" if qcr["pass"] else "held: model QC", "png": f"NFL Recap {games.loc[gid, 'away_team']} at {games.loc[gid, 'home_team']}.png"})
         try:

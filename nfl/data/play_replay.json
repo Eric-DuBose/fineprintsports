@@ -1,0 +1,10 @@
+{
+ "fumble_lost": 0.437,
+ "fumble_cost": 4.4,
+ "sack_fumble_lost": 0.514,
+ "sack_fumble_cost": 3.842,
+ "fg_swing": 4.381,
+ "kickoff": 1.335,
+ "fit_on": "2019 to 2025, house EPA",
+ "version": "3.0"
+}

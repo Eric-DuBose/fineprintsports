@@ -45,7 +45,7 @@ improvement list for each sport are in `review/nhl-findings.md`, `review/nba-fin
 |---|---|---|---|---|
 | 22 | Expected points (EP/EPA, regularized v2), field goal make model | `nfl/models.py` | recap EPA, player lines, kicks | [nfl-expected-points.md](nfl-expected-points.md) |
 | 23 | FP-WP, house win probability | `nfl/wp_model.py` | recap swing chart, WPA | [nfl-win-probability.md](nfl-win-probability.md) |
-| 24 | Deserve to Win, possession replay | `nfl/dtw_model.py` | recap Deserve to Win | [nfl-deserve-to-win.md](nfl-deserve-to-win.md) |
+| 24 | Deserve to Win, play replay (v3) | `nfl/play_replay.py` | recap Deserve to Win, modeled final, The Verdict | [nfl-deserve-to-win.md](nfl-deserve-to-win.md) |
 | 25 | Player credit and Player of the Game | `nfl/credit.py` | recap Player of the Game, player EPA and WPA | [nfl-player-credit.md](nfl-player-credit.md) |
 | 26 | Recap QC gate | `nfl/qc.py`, `nfl/validate.py` | holds a recap that fails | [nfl-recap-qc.md](nfl-recap-qc.md) |
 | 27 | Season simulation (ratings, playoff odds, seeds, likely scores, leverage, clinch flags) | `nfl/sim.py` (ratings carry-over in PR 91, QB-change flag, full NFL tiebreaks; per-quarterback value in shadow, Dec 12), `nfl/availability.py`, `nfl/pick_record.py` (write-once pick ledger) | Tuesday and Wednesday graphics, standings | [nfl-season-simulation.md](nfl-season-simulation.md) |

@@ -17,5 +17,5 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: pip install pandas==2.2.3 pytest
+      - run: pip install pandas==2.2.3 pillow pytest
       - run: python -m pytest -q tests/test_team_colors.py

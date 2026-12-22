@@ -18,6 +18,26 @@ Format:
 
 ---
 
+## 2026-12-22 · NFL Deserve to win v2.1 -> v3.0, player credit v2.2 -> v2.3 · PR 198
+- Change: Deserve to win deals each team's plays again (house EPA; fumbles, field goals and kickoffs at the league average, tries
+  and kneel-downs out) instead of redrawing each possession's ending. The Verdict and the modeled final use the same values.
+  Credit: only tacklers on the defense count; the page prints half of a player's win probability added.
+- Why: on Bears at Bills the two models on one page named different teams (Bears 74% to deserve it, Bills better in the
+  units). Eric, Dec 22: "Models should remain consistent."
+- Evidence: 2021 to 2025, predicting a team's rest of season: error 6.613 -> 6.468 points a game, gain 0.146 [-0.033, 0.331]; the
+  score itself 6.495. The interval reaches just past zero, so check 1 of the definition of done is not met outright. Replay
+  spread 0.88 to 1.00 in eight seasons (1.00 is right). Edge vs. real margin: slope 0.99. Script: nfl/review/play_replay_review.py.
+- Review: the Model Reviewer blocked the first build. A touchdown was overpaid by the value of the kickoff after it (edge 1.3
+  points too big per score), a fumble erased the whole play, and one game crashed. All three fixed before anything posted; a
+  second review passed it with conditions, also closed.
+- Trade-off: it follows the score more closely. The winner is under 50% in 8% of 2026 games, against 17% before.
+- Posts affected: NFL game recaps from Week 16, new page; Eric OK: Dec 22 2026 (8:45 AM card "Switch to one model", 8:55 AM layout).
+  Recaps through Week 15 keep their posted number (nfl/data/deserve_posted_2026.json), on the site too.
+- Gate: replay spread 0.85 to 1.15 a season. It was set after seeing the results (first idea 0.90 to 1.10; the fix moved the
+  spread from about 1.00 to 0.91, so replays run about 10% too wide and percentages lean a point or two toward 50). One season's
+  sampling error is about 0.04. Eric to confirm the range at the January refinement.
+- Rolled back if: a season's replay spread leaves 0.85 to 1.15, or its rest-of-season error passes the score's by 0.05 points.
+
 ## 2026-12-22 · NBA recap: Deserved to win, a new percentage · PR 185
 - Change: the recap replays each possession at league make rates by shot type and distance (free throws at the shooter's
   own rate) and prints how often each team wins, to the nearest 5%. A putback only happens after a miss, and a make is

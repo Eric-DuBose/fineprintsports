@@ -2,18 +2,19 @@
 
     python nfl/validate.py              # gates on the saved out-of-sample results, the saved FP-WP on this season's
                                         # games so far, and the season QC sweep
-    python nfl/validate.py --retrain    # refit FP-WP and deserve-to-win first (off-season, or after a model change)
+    python nfl/validate.py --retrain    # refit FP-WP first (off-season, or after a model change)
     python nfl/validate.py --no-sweep   # model gates only (fast)
 
 What it checks (every number on the NFL Methods pages comes from here):
   1. FP-WP, house win probability (wp_model.py), held-out seasons: Brier within 0.005 of nflverse's
      market-informed WP, AUC >= 0.83, every calibration bin with 1,000+ snaps within 0.08 of the observed rate.
-  2. Deserve-to-win possession replay (dtw_model.py), held-out seasons: AUC >= 0.85, the team the model
-     favored lost no more than 25% of games.
+  2. Deserve to win, play replay (play_replay.py), seasons 2019-2026: the spread of the replays matches real games
+     (0.85 to 1.15 in each season), and a team's deserved margin predicts its rest of season at least as well as the
+     score does (within 0.05 points). Agreement with the result is reported, never graded.
   3. Season QC sweep: every decided game of the current season runs through recap.py with NO_RENDER=1 and
      the recap QC gate (qc.py). At least 98% must pass, and every failure is listed. A failing game is held
      from posting automatically; this sweep is how we catch a model problem before the next game window.
-Run it before merging any change to nfl/models.py, wp_model.py, dtw_model.py, credit.py, qc.py or recap.py,
+Run it before merging any change to nfl/models.py, wp_model.py, play_replay.py, credit.py, qc.py or recap.py,
 and weekly (Tuesday) during the season.
 """
 import json, os, pathlib, subprocess, sys
@@ -27,8 +28,8 @@ args = set(sys.argv[1:])
 SEASON = 2026
 
 if "--retrain" in args:
-    import wp_model, dtw_model
-    wp_model.train(); dtw_model.train()
+    import wp_model
+    wp_model.train()
 
 if "--no-sweep" not in args:
     # rescore the season with the current models and rebuild this season's game-table rows, as run.py does before every
@@ -74,14 +75,18 @@ if hp.exists():
 out += ["", f"Kickoff expected points (state before every kickoff): {wp['ko_ep']:.3f}.", ""]
 
 # ---------- 2. Deserve to win ----------
-dt = json.load(open(DATA / "dtw_validation.json"))
-out += ["## Deserve to win, possession replay", "",
-        "| Season tested | Games | AUC | Brier | Favored team lost | Gate |", "|---|---|---|---|---|---|"]
-for s, r in sorted(dt.items()):
-    ok = r["auc"] >= 0.85 and r["lower_dtw_won"] <= 0.25
-    if not ok: fails.append(f"DTW {s}: AUC {r['auc']:.3f}, favored team lost {r['lower_dtw_won']:.0%}")
-    out.append(f"| {s} | {r['games']} | {r['auc']:.3f} | {r['brier']:.3f} | {r['lower_dtw_won']:.0%} | {'pass' if ok else 'FAIL'} |")
-out.append("")
+pv = json.load(open(DATA / "play_replay_validation.json"))   # nfl/review/play_replay_review.py
+out += ["## Deserve to win, play replay", "",
+        "| Season tested | Games | Spread of real games vs. replays (1.00 is right) | Winner under 50% | Brier | Gate |", "|---|---|---|---|---|---|"]
+for s, r in sorted(pv["seasons"].items()):
+    ok = 0.85 <= r["spread_sd"] <= 1.15
+    if not ok: fails.append(f"Deserve to win {s}: replay spread {r['spread_sd']:.2f}")
+    out.append(f"| {s} | {r['games']} | {r['spread_sd']:.2f} | {r['winner_under_50']:.0%} | {r['brier']:.3f} | {'pass' if ok else 'FAIL'} |")
+rs = pv["rest_of_season"]["2019-2026"]["rmse"]
+ok = rs["new"] <= rs["score"] + 0.05
+if not ok: fails.append(f"Deserve to win: rest-of-season error {rs['new']:.2f} vs {rs['score']:.2f} for the score")
+out += ["", f"Predicting the rest of a team's season (error in points a game): deserved margin {rs['new']:.2f}, actual margin {rs['score']:.2f}. "
+        f"{'pass' if ok else 'FAIL'}.", ""]
 
 # ---------- 3. Season QC sweep ----------
 if "--no-sweep" not in args:

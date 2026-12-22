@@ -1,0 +1,180 @@
+{
+ "seasons": {
+  "2019": {
+   "games": 266,
+   "spread_sd": 0.89,
+   "outside_90": 0.067,
+   "winner_under_50": 0.098,
+   "brier": 0.1,
+   "slope": [
+    5.03,
+    3.47,
+    6.58
+   ],
+   "intercept": [
+    0.33,
+    -0.19,
+    0.85
+   ],
+   "corr_margin": 0.967
+  },
+  "2020": {
+   "games": 268,
+   "spread_sd": 0.909,
+   "outside_90": 0.071,
+   "winner_under_50": 0.075,
+   "brier": 0.099,
+   "slope": [
+    5.39,
+    3.75,
+    7.02
+   ],
+   "intercept": [
+    -0.17,
+    -0.7,
+    0.36
+   ],
+   "corr_margin": 0.96
+  },
+  "2021": {
+   "games": 284,
+   "spread_sd": 0.943,
+   "outside_90": 0.063,
+   "winner_under_50": 0.095,
+   "brier": 0.095,
+   "slope": [
+    4.63,
+    3.28,
+    5.97
+   ],
+   "intercept": [
+    -0.47,
+    -1.0,
+    0.05
+   ],
+   "corr_margin": 0.968
+  },
+  "2022": {
+   "games": 282,
+   "spread_sd": 0.996,
+   "outside_90": 0.099,
+   "winner_under_50": 0.078,
+   "brier": 0.107,
+   "slope": [
+    3.96,
+    2.92,
+    4.99
+   ],
+   "intercept": [
+    -0.06,
+    -0.51,
+    0.39
+   ],
+   "corr_margin": 0.949
+  },
+  "2023": {
+   "games": 285,
+   "spread_sd": 0.881,
+   "outside_90": 0.067,
+   "winner_under_50": 0.091,
+   "brier": 0.104,
+   "slope": [
+    4.39,
+    3.14,
+    5.64
+   ],
+   "intercept": [
+    -0.03,
+    -0.48,
+    0.42
+   ],
+   "corr_margin": 0.965
+  },
+  "2024": {
+   "games": 285,
+   "spread_sd": 0.892,
+   "outside_90": 0.06,
+   "winner_under_50": 0.091,
+   "brier": 0.105,
+   "slope": [
+    4.21,
+    3.02,
+    5.4
+   ],
+   "intercept": [
+    -0.01,
+    -0.46,
+    0.43
+   ],
+   "corr_margin": 0.965
+  },
+  "2025": {
+   "games": 284,
+   "spread_sd": 0.878,
+   "outside_90": 0.053,
+   "winner_under_50": 0.137,
+   "brier": 0.114,
+   "slope": [
+    3.16,
+    2.3,
+    4.02
+   ],
+   "intercept": [
+    -0.1,
+    -0.49,
+    0.29
+   ],
+   "corr_margin": 0.962
+  },
+  "2026": {
+   "games": 222,
+   "spread_sd": 0.904,
+   "outside_90": 0.049,
+   "winner_under_50": 0.077,
+   "brier": 0.098,
+   "slope": [
+    4.84,
+    3.14,
+    6.54
+   ],
+   "intercept": [
+    -0.01,
+    -0.55,
+    0.53
+   ],
+   "corr_margin": 0.965
+  }
+ },
+ "rest_of_season": {
+  "2019-2026": {
+   "cuts": 2784,
+   "rmse": {
+    "score": 6.581,
+    "new": 6.565
+   },
+   "new_minus_score": [
+    -0.015,
+    -0.085,
+    0.055
+   ]
+  },
+  "2021-2025": {
+   "cuts": 1760,
+   "rmse": {
+    "score": 6.495,
+    "new": 6.468,
+    "old": 6.613
+   },
+   "new_minus_score": [
+    -0.027,
+    -0.115,
+    0.061
+   ],
+   "new_minus_old": [
+    -0.146,
+    -0.331,
+    0.033
+   ]
+  }
+ }
+}

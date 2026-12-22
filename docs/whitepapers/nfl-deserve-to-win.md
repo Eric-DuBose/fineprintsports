@@ -1,9 +1,125 @@
-# NFL Deserve to Win: possession replay
+# NFL Deserve to Win: play replay
 
-Version 2.1 (review of December 9, 2026). Registry entry 24. Code: `nfl/dtw_model.py`, called from `nfl/recap.py`
-(lines 691 to 694). Review script: `nfl/review/dtw_review.py`.
+Version 3.0 (December 22, 2026). Registry entry 24. Code: `nfl/play_replay.py`, called from `nfl/recap.py`. League averages:
+`nfl/data/play_replay.json`. Review script: `nfl/review/play_replay_review.py`, results in
+`nfl/data/play_replay_validation.json`. The possession replay it replaced (v2) is described at the end.
 
 ## Summary
+
+Deserve to Win deals each team's plays from the game again, 20,000 times, and counts how often each team comes out ahead.
+Every play is worth its house expected points added (EPA). Before the deal, four kinds of luck are set to the league
+average: who falls on a fumble, whether a field goal goes in, extra points and two-point tries, and kneel-downs are dropped.
+
+The same play values add up to The Verdict and the modeled final on the recap. Version 2 used possessions for Deserve to Win
+and plays for The Verdict, and on December 19 the two disagreed on one page: Bears 74% to deserve it, Bills better in the
+units. With one set of values the boxes cannot name different teams, and `nfl/qc.py` holds a recap if they ever do.
+
+## The model
+
+For each play $i$ with the ball belonging to team $t_i$ (the receiving team on a kickoff), the value $v_i$ is
+
+* its house EPA, for a normal run, pass or punt (interceptions and sacks included);
+* on a fumbled run or pass, house EPA with the bounce evened out: $e_i + (\text{lost}_i - q) \times c$. The yards gained stay. $q$ is the
+  share of fumbles lost ($0.437$, on sacks $0.514$) and $c$ the average price of losing one ($4.40$ points, on sacks $3.84$);
+* on a field goal, $e_i - (\text{made}_i - \hat p_i) \times 4.381$, with $\hat p_i$ the house make chance from that distance. The
+  slope is how many points of EPA a make is worth over a miss, by regression;
+* on a kickoff, the expected points of the next snap for the receiving team (or $\pm 7$ when the kick is run in) minus the
+  league-average kickoff, $\kappa = 1.335$;
+* the team that has to kick off pays $\kappa$ on the play before: a touchdown is $7 - 1.335$, a field goal try pays
+  $\hat p_i \kappa$, and a team that gives up a safety pays it too. A punt already pays for handing the ball over;
+* nothing for tries after touchdowns and kneel-downs.
+
+The edge is $m = \sum_{i: t_i = H} v_i - \sum_{i: t_i = A} v_i$. It splits exactly into home with the ball, away with the ball and
+special teams (punts, kicks, field goals), which are the three numbers in The Verdict. A replay draws each team's plays
+with replacement, as many as it ran, and takes the new edge $m^{(s)}$. Then $\mathrm{DTW}_H = \Pr(m^{(s)} > 0)$, ties split.
+
+The replayed score uses the same draws around the points the game produced: total points plus the change that evening out luck
+makes. The page rounds each replay to a score football produces (20 or more finals since 1999) for the grid; the modeled
+final is the average replay rounded the same way, with the winner Deserve to Win favors.
+
+With the luck adjustments switched off, these values add back up to the real margin: 222 of 224 games of 2026 land within 3 points,
+the median is exact, and the rest is extra points, two-point tries and overtime kickoffs. The slope of the edge on the real margin is 0.99.
+
+The averages are fixed for the season and tested in `tests/test_nfl_recap.py`. The fumble and field goal numbers come from
+2019 to 2025 on the house EPA scale. The kickoff number comes from 2025 alone, because rule changes moved it from about 1.07
+(2019 to 2023) to 1.25 in 2024 and 1.34 in 2025; 2026 so far is 1.30.
+
+## Validation
+
+`python nfl/review/play_replay_review.py PBP_DIR`, 2,176 decided games, 2019 to 2026. The averages are refit without the season
+being tested, and the kickoff average is the season before it, as in production. The expected points model was fit on 2022 to 2025, so 2019 to 2021 and 2026 are the seasons it never saw.
+
+Is the spread of the replays right? Split each game's possessions into odd and even ones. The gap between the two halves,
+divided by the replay's standard deviation, should have a standard deviation of 1.00 and pass 1.645 in 10% of games.
+
+| Season | Games | Spread (1.00 is right) | Past the 90% range (10% is right) | Winner under 50% | Brier vs. result | Corr. of edge and margin |
+|---|---|---|---|---|---|---|
+| 2019 | 266 | 0.89 | 6.7% | 10% | 0.100 | 0.97 |
+| 2020 | 268 | 0.91 | 7.1% | 8% | 0.099 | 0.96 |
+| 2021 | 284 | 0.94 | 6.3% | 10% | 0.095 | 0.97 |
+| 2022 | 282 | 1.00 | 9.9% | 8% | 0.107 | 0.95 |
+| 2023 | 285 | 0.88 | 6.7% | 9% | 0.104 | 0.96 |
+| 2024 | 285 | 0.89 | 6.0% | 9% | 0.105 | 0.96 |
+| 2025 | 284 | 0.88 | 5.3% | 14% | 0.114 | 0.96 |
+| 2026 | 222 | 0.90 | 4.9% | 8% | 0.098 | 0.96 |
+
+The replays move a little more than real games do, by about 10% (pooled spread 0.913, 95% interval 0.886 to 0.939), because good and bad plays within a drive partly offset
+each other and a deal of single plays loses that. It pulls percentages a point or two toward 50%.
+
+Does the deserved edge say something about the team? After 3 to 13 games, a team's average so far predicts its average margin
+the rest of the season (each season predicted from the others; intervals from 4,000 resamples of team-seasons):
+
+| Error, points a game | Play replay (v3) | Actual margin | Possession replay (v2) |
+|---|---|---|---|
+| 2021 to 2025 (1,760 cuts) | 6.468 | 6.495 | 6.613 |
+| 2019 to 2026 (2,784 cuts) | 6.565 | 6.581 | |
+
+New minus old: -0.146 points [-0.331, 0.033]. The new number was closer, but the 95% interval still reaches
+just past zero, so this is a likely gain and not a proven one. New minus the score: -0.015 [-0.085, 0.055], a tie.
+
+## What it is not
+
+* It is not a forecast and not a calibrated chance of having won. Its inputs include the plays that decided the game, so teams
+  above 50% win far more often than the number says: the logistic slope against results is 3.1 to 5.4 by season (intercepts within 0.2 of zero except 2019, +0.33, and 2021, −0.47; every interval holds 0), where a
+  forecast would be 1. Read 60% as "wins 60 of 100 re-deals of these same plays", which is how the page words it.
+* It follows the score more closely than v2 did. The winner is under 50% in 8% of 2026 games, against 17% before. Version 1.0
+  was retired on December 8 for this property. We brought the approach back because v2 judged a possession only by where it
+  ended up, gave a team no credit for finishing it, and predicted the rest of a season worse than the plain score did. Fumble
+  bounces and kicking luck, which v1.0 kept, are now removed.
+
+## Known weaknesses
+
+* Interceptions stay at full value. Some of that is luck too.
+* Plays are dealt independently, with no memory of score, clock or field position. A big play late in a blowout counts in full.
+* Opponent strength is not included. The number describes this game only.
+* The replayed total is an approximation used for the score grid. Across 2026 it averages 0.2 points below the real total.
+* A number within about 1 point of 50% can depend on the draw (standard error 0.35 points at 20,000 replays). The seed is fixed.
+* The edge prints to a tenth so that The Verdict's three numbers add up on the page. The replay's own standard deviation is about
+  15.5 points, so a tenth is arithmetic, not precision.
+* One 2026 game (Jets at Patriots, Week 6) has a penalty out of order in the play-by-play, a 2.6-point error in the edge.
+
+## Numbers already posted
+
+Every decided game through Week 15 of 2026 keeps the number it was posted with, or would have been posted with, from v2:
+`nfl/data/deserve_posted_2026.json`, 224 games with two ties, used by the website. Eric's decision, December 22: recaps already posted stay as
+they are. Version 3 starts with Week 16, and
+each recap saves its number in its own post file (`deserve`), which the website reads, so a later stat correction does not move it unless someone
+rebuilds that recap by hand.
+
+## Version history
+
+* 1.0 (December 2026): resampled play EPA (retired; it tracked the result too closely, AUC 0.953 on 2026).
+* 2.0 (December 8, 2026): possession replay. 2.1 (December 9): full review.
+* 3.0 (December 22, 2026): play replay with fumble, field goal and kickoff luck evened out; one set of values for Deserve to
+  Win, the modeled final and The Verdict.
+
+---
+
+# Version 2.1, the possession replay (retired December 22, 2026)
+
+Code: `nfl/dtw_model.py`, kept for the comparison above. Review script: `nfl/review/dtw_review.py`.
+
+### Summary
 
 Deserve to Win (DTW) asks how often each team would win if every possession kept the situation it reached and only
 the finish were re-rolled. A drive-outcome model turns each possession's last snap into chances of a touchdown, a
@@ -14,18 +130,18 @@ team-season cuts from 2020 to 2026, a team's season-to-date deserved margin pred
 worse than its actual margin does (out-of-sample RMSE 7.06 vs 6.97 points), and adds a little when used together with
 it (6.94). DTW is a fair description of how a game's chances were split. It is not a better forecast than the score.
 
-## What it feeds
+### What it feeds
 
 The recap's Deserve to Win meter and verdict line, the hero callout "DESERVE-TO-WIN, {team} play this game out N
 times in 100" (`recap.py` 902), and the facts file (`facts["dtw"]`) the story writer reads.
 
-## Data
+### Data
 
 nflverse play-by-play 2016 to 2026: every snap with a down, the offense, nflverse's `fixed_drive` possession number and
 `fixed_drive_result`. Drive results seen in 2016 to 2026: punt, touchdown, field goal, turnover, end of half,
 turnover on downs, missed field goal, opponent touchdown, safety.
 
-## The model
+### The model
 
 For a game with possessions $j = 1, \dots, J$, let $x_j$ be the pre-snap state of the possession's last real snap
 (pass, run, punt, field goal, kneel or spike; plays wiped out by penalty do not count): yards to the end zone, down,
@@ -53,14 +169,14 @@ nothing. Why a classifier on five outcomes rather than expected points: the repl
 because the win chance depends on how points are lumped. The approach is the NFL counterpart of shot-based replays in
 hockey and soccer, where each chance is re-rolled from its expected value.
 
-## Assumptions
+### Assumptions
 
 * Possessions are independent. A replayed touchdown does not change the field position, clock or play-calling of
   what follows, and the number of possessions is held fixed.
 * League-average finishing: the model does not know the kicker, the quarterback or the defense.
 * The state at the last snap is taken as earned. Most of a drive's value is credited before its final play.
 
-## Validation
+### Validation
 
 Walk-forward (`python nfl/review/dtw_review.py`): each season 2020 to 2026 is scored by a model fit on 2016 through the
 season before, replaying each decided game 5,000 times. The 2025 and 2026 rows reproduce `nfl/data/dtw_validation.json`
@@ -111,7 +227,7 @@ margin was regressed on season-to-date means; the regressions were fit on 2020 t
 The same order holds for the next game's margin (correlations 0.252 actual, 0.247 deserved, 0.252 EPA) and by
 number of games played. DTW alone does not beat the scoreboard as a forecast; combined with it, it lowers the RMSE by about 0.03 points. Turnover luck, which DTW forgives, seems to carry some real team quality.
 
-## Sanity checks
+### Sanity checks
 
 * Possessions per game: 12 to 35, median 21; the QC gate holds a game with fewer than 12.
 * $\mathrm{DTW}_H + \mathrm{DTW}_A = 1$ by construction, ties split.
@@ -121,7 +237,7 @@ number of games played. DTW alone does not beat the scoreboard as a forecast; co
 * The deserved margin's spread (sd 11.9 points) is smaller than the actual margin's (14.1), as a measure that removes
   finishing noise should be.
 
-## Errors found in this review
+### Errors found in this review
 
 | # | Severity | Where | What | Status |
 |---|---|---|---|---|
@@ -132,7 +248,7 @@ number of games played. DTW alone does not beat the scoreboard as a forecast; co
 No error was found in the replay itself: the class draw, the sign handling for safeties and defensive touchdowns,
 and the residual points all check out on the reproduced numbers.
 
-## Limitations
+### Limitations
 
 * The deserved margin is not a better predictor of a team's future than its actual margin.
 * Independence of possessions ignores game state. A team that leads plays differently, and the replay keeps those
@@ -140,7 +256,7 @@ and the residual points all check out on the reproduced numbers.
 * End-of-half possessions are judged on their last snap like any other, so a kneel-down counts as a possession with
   almost no value.
 
-## Improvements
+### Improvements
 
 | Idea | Measured | Verdict |
 |---|---|---|
@@ -149,20 +265,20 @@ and the residual points all check out on the reproduced numbers.
 | Add EPA margin to that blend | 6.91 | small gain |
 | Raise $S$ or fix the seed for re-renders | seed range up to 1.3 points | fix the seed per game (already 7) and keep 20,000 |
 
-## Reproduce
+### Reproduce
 
 ```
 python nfl/review/common.py
 python nfl/review/dtw_review.py        # writes /tmp/nfl-review/dtw_review.json, dtw_games.pkl, dtw_predict.pkl
 ```
 
-## Version history
+### Version history
 
 * 1.0 (December 2026): resampled play EPA (retired; it tracked the result too closely, AUC 0.953 on 2026).
 * 2.0 (December 8, 2026): possession replay.
 * 2.1 (December 9, 2026): full review; predictive test added; D1 to D3 logged.
 
-## References
+### References
 
 * Carl, S. and Baldwin, B. nflfastR (drive and play data), nflverse.
 * Yurko, R., Ventura, S. and Horowitz, M. (2019). nflWAR: a reproducible method for offensive player evaluation in

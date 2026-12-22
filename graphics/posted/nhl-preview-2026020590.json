@@ -1,9 +1,9 @@
 {
   "x": [
-    "https://x.com/i/status/",
-    "https://x.com/i/status/2135484385033908299",
-    "https://x.com/i/status/2135484390616498250",
-    "https://x.com/i/status/2135484396417298918"
+    "https://x.com/i/status/2135493810809438664",
+    "https://x.com/i/status/2135493812663239164",
+    "https://x.com/i/status/2135493814471082026",
+    "https://x.com/i/status/2135493816572330436"
   ],
   "x_done": true,
   "bluesky": [
@@ -44,7 +44,7 @@
       "before": "🧵 1/4\nBlues at Lightning, 7:00 PM ET in Tampa. St. Louis has won 3 straight, including 7-5 in Florida last night. Tampa Bay won 7-2 when these teams met Dec 13. Both have 44 points.\n#STLBlues #GoBolts #NHL",
       "after": "🧵 1/4\n\nThe Blues have won 3 straight, including 7-5 in Florida last night. Tampa Bay won 7-2 when they met Dec 13. Both teams have 44 points.\n\n#STLBlues #GoBolts #NHL",
       "model": "claude-sonnet-5-5",
-      "corrected_at": "2026-12-22T21:50:40.015414+00:00"
+      "corrected_at": "2026-12-22T21:52:57.714228+00:00"
     },
     {
       "verdict": "PASS",

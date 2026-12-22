@@ -69,6 +69,7 @@ How they post: NHL and NBA Tonight and the NHL, NBA and NFL standings cards are 
 `visual/phone/live.py` in the posting workflows, from the same numbers as the full page.
 - X and Bluesky: `PHONE_MODE` in `social/post.py` decides. "reply": the first card alone in the post, the other cards and the
   full graphic in a reply. "album": all in one post, phone cards first. "cards": phone cards only.
+  Eric chose "cards" on Dec 22 2026: the full page goes to the website and is not posted.
 - If a card can't be built, the full graphic posts alone and the run shows a warning.
 Still a suggestion, nothing wired up:
 - Instagram: a carousel, phone cards first and the full graphic last, all in the same shape. JPEG files.

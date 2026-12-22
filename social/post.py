@@ -272,7 +272,7 @@ def bsky_post(png, text, alt, live, extra=None, reply=None):
 # ---------- phone cards ----------
 # How the phone cards go out: "reply" = the first card alone in the post, the other cards and the full graphic in a reply to it;
 # "album" = all in one post, phone cards first; "cards" = phone cards only; "off" = the full graphic posts alone, as before.
-PHONE_MODE = "off"   # Eric approved the cards Dec 22 2026; he is choosing how they go out
+PHONE_MODE = "cards"   # Eric, Dec 22 2026: phone cards only; the full page goes to the website
 REPLY_TEXT = {"standings": "The other conference, and the full page with every division.", "tonight": "The rest of tonight, and the full page.",
               "nba-standings": "The other conference, and the full page.", "nba-tonight": "The rest of tonight, and the full page.",
               "nfl-standings": "The other conference, and the full page with every division."}

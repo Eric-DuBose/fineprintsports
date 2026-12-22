@@ -8,6 +8,8 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "social")); sys.path.insert(0, str(ROOT))
 import post as P   # noqa: E402
 
+LIVE_MODE = P.PHONE_MODE
+
 DAY = "2026-12-22"
 
 
@@ -85,3 +87,7 @@ def test_long_slates_leave_no_single_game_card():
     for n in range(0, 16):
         parts = split(list(range(n)))
         assert sum(map(len, parts)) == n and all(len(p) <= 10 for p in parts) and (len(parts) < 2 or min(map(len, parts)) > 1)
+
+
+def test_eric_chose_phone_cards_only():
+    assert LIVE_MODE == "cards"   # Dec 22 2026; the full page goes to the website

@@ -1,0 +1,95 @@
+{
+ "text": "Grizzlies 102, Pelicans 90\n\nMemphis's lowest win chance was 59%, and it still won by 12. Cedric Coward had 18 points, 9 rebounds and 6 turnovers.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #GrindCity #Pelicans",
+ "alt": "The Fine Print NBA recap: Grizzlies 102, Pelicans 90. Win-chance chart with the biggest swings, how rare the game was this season, every shot in order by quarter, deserved-to-win from shot quality, and each team's rotation. Memphis beat New Orleans 102-90 and is now 20-11. Its lowest win chance was 59%, at 4:40 of the first quarter, and Cedric Coward scored 18 with 9 rebounds.",
+ "gotn": false,
+ "facts": {
+  "game": "401910165",
+  "date": "2026-12-21",
+  "score": {
+   "NO": 90,
+   "MEM": 102
+  },
+  "pregame_home": 0.39,
+  "pregame_margin_home": -3,
+  "pregame_injuries": {
+   "NO": [],
+   "MEM": [
+    [
+     "Ty Jerome",
+     "out",
+     1
+    ]
+   ]
+  },
+  "low": [
+   0.5902418215283592,
+   "Q1 4:40",
+   1
+  ],
+  "four_factors": {
+   "efg": 14.55109976161554,
+   "tovr": -6.513858735760216,
+   "orbr": 5.257943356544279,
+   "ftr": 0.9615540198587673
+  },
+  "fine_print_margin": {
+   "team": "NO",
+   "points": 5.3
+  },
+  "luck3": {
+   "NO": -5.192506015812993,
+   "MEM": -1.724022625707054
+  },
+  "luckft": {
+   "NO": 0.048085613795443294,
+   "MEM": -1.9456107848903983
+  },
+  "win": "MEM",
+  "lose": "NO",
+  "nick": {
+   "NO": "Pelicans",
+   "MEM": "Grizzlies"
+  },
+  "gotn": false,
+  "records": {
+   "NO": "8-23",
+   "MEM": "20-11"
+  },
+  "line_scores": {
+   "NO": "26|17|15|32",
+   "MEM": "30|22|20|30"
+  },
+  "biggest_runs": [
+   "11-0 NO Q4 6:57 to Q4 5:32",
+   "8-0 MEM Q3 5:18 to Q3 2:52",
+   "7-0 MEM Q2 8:21 to Q2 6:21"
+  ],
+  "cold_spells": {
+   "NO": [
+    9,
+    "Q2 10:56",
+    "Q2 5:57"
+   ],
+   "MEM": [
+    6,
+    "Q3 9:54",
+    "Q3 8:02"
+   ]
+  },
+  "expected_points": {
+   "NO": 118.1,
+   "MEM": 112.9
+  },
+  "rarity_top_pct": {
+   "p_low": 84.5,
+   "p_late": 52.8,
+   "p_big": 82.6,
+   "p_swing": 63.6
+  },
+  "deck": "Memphis beat New Orleans 102-90 and is now 20-11. Its lowest win chance was 59%, at 4:40 of the first quarter, and Cedric Coward scored 18 with 9 rebounds.",
+  "kicker": "An 8-0 Grizzlies run in the third quarter"
+ },
+ "headline": "Grizzlies 102, Pelicans 90",
+ "png": "NBA Recap MEM at NO.png",
+ "status": "auto"
+}

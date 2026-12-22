@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2135205442296914378",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n57zyoqr3e2n",
+  "updated_at": "2026-12-22T02:47:05.009504+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Story repeats the graphic's headline and deck almost word for word instead of giving a fresh hook.",
+      "\"Hornets' final 12 points\" is wrong. The source says 10 of Charlotte's last 12 points, so it is not their final 12 points of the game.",
+      "\"Then\" implies Coby White scored those points right after the 32% low in the first quarter, which the facts don't show. The 10 of 12 comes late in the game."
+    ],
+    "before": "Hornets 107, 76ers 96\n\nCharlotte's win chance bottomed out at 32% in the first quarter. Then Coby White scored 10 of the Hornets' final 12 points.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #HiveMentality #MadeForThis",
+    "after": "Hornets 107, 76ers 96\n\nCharlotte was down 10 in the first quarter and had a 32% win chance. The Hornets outscored Philadelphia 34-25 in the second quarter and won by 11 with 14 offensive rebounds to 6.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #HiveMentality #MadeForThis",
+    "model": "claude-sonnet-5-5"
+  }
+}

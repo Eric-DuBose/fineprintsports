@@ -126,3 +126,16 @@ def test_checked_preview_caption_stands_when_the_editor_is_down(monkeypatch):
     monkeypatch.setenv("ANTHROPIC_API_KEY", "test")
     x, b, rep = post.copy_edit(text, "t", {"alt": "", "facts": {}}, None, "nhl-preview", text, keep_on_fail=True)
     assert "winless in their last 4" in x and "winless in their last 4" in b and rep["verdict"] == "UNCHECKED"
+
+
+def test_a_goalie_with_too_few_games_to_rank_does_not_stop_the_preview():
+    """Dec 22 2026: Detroit's starter had 6 games and no league rank, and the whole Toronto at Detroit preview failed."""
+    from types import SimpleNamespace as NS
+    from visual.phone import nhl_preview_cards as K
+    F = backup_facts(); gk = dict(name="Michal Postava", sv=.948, gsax=7.5, rank=None, of=64, last10_gsax=7.5, ga=6, gp=6)
+    for T in F["teams"].values():
+        T["metrics"] = {k: dict(season=50.0, last10=50.0, rank=3, trend="up") for k, *_ in K.LADDER}
+    p = NS(a="CBJ", h="VGK", T=F["teams"], G=dict(CBJ=gk, VGK={**gk, "rank": 4}), final=(3, 2), wp=60.0, w="VGK", ink=dict(CBJ="#000", VGK="#111"))
+    assert "too few games to rank" in K.alts(p, dict(little_keys=WT.LITTLE[:8]))["goalies"]
+    page = K.goalies_card(p, dict(v2_goalies_title="T"), dict(goalies=dict(CBJ=[1.0] * 9, VGK=[2.0] * 9)), "")
+    assert "None" not in page and "4th" in page

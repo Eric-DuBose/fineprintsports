@@ -1,0 +1,17 @@
+{
+  "x": "https://x.com/i/status/2135238810220855690",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5abfrhecu2n",
+  "updated_at": "2026-12-22T04:59:40.202868+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Hook is true but misses the surprise: Utah was the 77% pregame favorite and Vancouver (8-29-2) won 5-1. The story only restates shots and zone time.",
+      "\"Time in the attacking zone\" is slightly loose; \"offensive-zone time\" matches the graphic.",
+      "Story says Vancouver's goalie stopped 31 of 32 but never mentions Utah's goalie Vejmelka, who stopped 12 of 16 and is the other half of the story in the graphic.",
+      "Does not give the reason to open the graphic."
+    ],
+    "before": "Canucks 5, Mammoth 1\n\nUtah had 32 shots on goal to 21 and 70% of the time in the attacking zone. Vancouver's goalie stopped 31 of 32 shots.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #TusksUp #Canucks",
+    "after": "Canucks 5, Mammoth 1\n\nUtah had 32 shots to 21 and was the 77% pregame favorite. Vancouver still won 5-1 behind Meriläinen's 31 saves, while Vejmelka stopped 12 of 16.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #TusksUp #Canucks",
+    "model": "claude-sonnet-5-5"
+  }
+}

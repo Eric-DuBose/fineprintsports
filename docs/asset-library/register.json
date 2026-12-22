@@ -334,7 +334,7 @@
   "name": "NFL Weekly Preview, page 1",
   "group": "NFL",
   "state": "live",
-  "what": "Wednesday slate with the model pick, your pick and the line.",
+  "what": "Wednesday slate with the model pick, your pick and the line. Website only since Dec 23 2026; the post uses the phone cards.",
   "script": "nfl/weekly.py",
   "runs": "daily-graphics.yml",
   "size": [
@@ -349,7 +349,7 @@
   "name": "NFL Weekly Preview, page 2",
   "group": "NFL",
   "state": "live",
-  "what": "Second half of the Wednesday slate.",
+  "what": "Second half of the Wednesday slate. Website only since Dec 23 2026; the post uses the phone cards.",
   "script": "nfl/weekly.py",
   "runs": "daily-graphics.yml",
   "size": [
@@ -358,6 +358,51 @@
   ],
   "locked": true,
   "latest_seen": "graphics/nfl/weekly/nfl_schedule_2026-12-16_2.png"
+ },
+ {
+  "id": "nfl-schedule-phone-gotw",
+  "name": "NFL Schedule Card 1: Game of the Week",
+  "group": "NFL",
+  "state": "live",
+  "what": "Matchup, modeled winner, final score, what a win or loss is worth, and four season stats with NFL rank.",
+  "script": "visual/phone/nfl_week.py",
+  "runs": "daily-graphics.yml",
+  "size": [
+   1080,
+   1440
+  ],
+  "locked": true,
+  "latest_seen": "project files"
+ },
+ {
+  "id": "nfl-schedule-phone-games",
+  "name": "NFL Schedule Cards 2 and 3: Every Game",
+  "group": "NFL",
+  "state": "live",
+  "what": "Kickoff, modeled winner with win chance, and final score for the whole week, half on each card.",
+  "script": "visual/phone/nfl_week.py",
+  "runs": "daily-graphics.yml",
+  "size": [
+   1080,
+   1440
+  ],
+  "locked": true,
+  "latest_seen": "project files"
+ },
+ {
+  "id": "nfl-schedule-phone-need",
+  "name": "NFL Schedule Card 4: Who Needs It Most",
+  "group": "NFL",
+  "state": "live",
+  "what": "The teams whose playoff chance moves most this week: now, with a win, with a loss.",
+  "script": "visual/phone/nfl_week.py",
+  "runs": "daily-graphics.yml",
+  "size": [
+   1080,
+   1440
+  ],
+  "locked": true,
+  "latest_seen": "project files"
  },
  {
   "id": "nfl-scenarios",

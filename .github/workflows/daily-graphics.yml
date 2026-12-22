@@ -107,7 +107,7 @@ jobs:
           esac
 
       - name: Phone cards (visual/phone/live.py)   # a failure here warns and the full graphic posts alone
-        if: steps.plan.outputs.kind == 'nfl-standings'
+        if: steps.plan.outputs.kind != 'skip'
         continue-on-error: true
         run: python -m visual.phone.live ${{ steps.plan.outputs.kind }} ${{ steps.plan.outputs.date }}
 

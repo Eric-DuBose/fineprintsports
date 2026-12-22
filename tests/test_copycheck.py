@@ -84,3 +84,34 @@ def test_fix_rounds_win_chance():
     from copycheck import fix
     t, left = fix("Title\n\nCarolina is a 65.7% favorite and Buffalo has a 20.4% chance to win the division.\n\n#NHL")
     assert not left and "66% favorite" in t and "20% chance" in t, t
+
+
+# What went out on X and Bluesky on Dec 22 2026.
+REWRITE_BELOW = ("🧵 1/4\n\nThe Blues have won 3 straight, 7-5 in Florida last night. Tampa Bay won 7-2 when they met Dec 13. "
+                 "Both teams have 44 points.\n\nRewrite below.\n\nSt. Louis is 14-0 when leading after two periods. Tampa Bay won "
+                 "7-2 on Dec 13.\n\n#STLBlues #GoBolts #NHL")
+
+
+def test_editor_notes_hold_the_post():
+    from copycheck import fix
+    new, left = fix(REWRITE_BELOW)
+    assert left and new == REWRITE_BELOW   # held, not patched: dropping the note would leave both versions in
+    for note in ("Rewrite below.", "Revised version:", "Here's the revised story:", "Option 2:", "Story: Boston won.", "FIX",
+                 "Note: kept the streak.", "I removed the jargon.", "New caption below:", "This is under 200 characters."):
+        assert fix(f"NHL tonight\n\nBoston has won 3 straight.\n\n{note}\n\n#NHL")[1], note
+
+
+def test_two_versions_hold_the_post():
+    from copycheck import notes
+    assert notes("🧵 1/4\n\nThe Blues have won 3 straight and Tampa Bay won 7-2 on Dec 13.\n\n"
+                 "The Blues have won 3 straight. Tampa Bay beat them 7-2 on Dec 13.\n\n#NHL")
+    for ok in ("Model pick: Chiefs 24, Patriots 17.\nMy pick: Chiefs 24, Patriots 20.",
+               "Title\n\nBoston was below .500 and the Rangers sat above them.\n\n#NHL",
+               "Title\n\nThe Kings made a new line of Kopitar and Byfield work.\n\n#NHL"):
+        assert not notes(ok), ok
+
+
+def test_committed_captions_have_no_notes():
+    from copycheck import notes
+    bad = [(f, t) for f, t in captions() if notes(t)]
+    assert not bad, bad[:3]

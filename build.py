@@ -10,7 +10,7 @@ Ties break NHL-style (official_key / key_321): fewer games played, then regulati
 wins (ROW), then total wins; the 3-2-1 table puts official points after regulation wins. Head-to-head points and goal
 differential, the NHL's later tiebreakers, are not modeled.
 """
-import argparse, csv, datetime as dt, html, json, subprocess, pathlib, urllib.request
+import argparse, csv, datetime as dt, html, json, re, subprocess, pathlib, urllib.request
 
 ROOT = pathlib.Path(__file__).parent
 DIV_ORDER = ["Atlantic", "Metropolitan", "Central", "Pacific"]
@@ -230,7 +230,7 @@ def panel(div, teams):
         rows.append(f"""
         <tr class="{cls}">
           <td class="rk">{t['rank']}</td>
-          <td class="tm">{_logo("nhl", t["team"], 32)}<span class="city" style="margin-left:8px;color:{team_ink(t['team'])}">{html.escape(t['name'])}</span>{flag}</td>
+          <td class="tm">{_logo("nhl", t["team"], 28)}<span class="city" style="margin-left:6px;color:{team_ink(t['team'])}">{html.escape(t['name'])}</span>{flag}</td>
           <td class="rec">{t['w']}-{t['l']}-{t['otl']}</td>
           <td class="num">{t['rw']}</td>
           <td class="pts" style="--h:{t['h_pts']:.3f}">{t['pts']}</td>
@@ -269,6 +269,32 @@ def movers(divs):
     fmt = lambda t: f'<b style="color:{team_ink(t["team"])}">{html.escape(t["name"])}</b>&nbsp;{t["rank"]}→{t["adj"]}'
     return (" ".join(f'<span class="mvr">{fmt(t)}</span>' for t in up),
             " ".join(f'<span class="mvr">{fmt(t)}</span>' for t in dn))
+
+
+FIT_JS = """<script>addEventListener('load',()=>setTimeout(()=>{const bad=[];
+document.querySelectorAll('.panel').forEach(p=>{const r=p.getBoundingClientRect(),name=p.querySelector('.big').textContent;
+p.querySelectorAll('td,th').forEach(c=>{const e=document.createRange();e.selectNodeContents(c);const b=e.getBoundingClientRect();
+if(b.right>r.right+1||b.bottom>r.bottom+1)bad.push(name+': '+c.textContent.trim())})});
+document.querySelectorAll('.movers,footer').forEach(e=>{if(e.getBoundingClientRect().bottom>1500)bad.push('page: '+e.className+e.tagName)});
+document.body.setAttribute('data-fit-problems',bad.join('; '))},300))</script>"""
+
+
+def check_fit(html_path):
+    """Stop the render if any standings cell falls outside its panel or the page runs past the bottom edge."""
+    page = html_path.read_text()
+    probe = html_path.with_suffix(".fit.html")
+    probe.write_text(page.replace("</body>", FIT_JS + "</body>"))
+    try:
+        dom = subprocess.run(["google-chrome", "--headless=new", "--no-sandbox", "--disable-gpu", "--virtual-time-budget=2000",
+                              "--window-size=1200,1500", "--dump-dom", probe.as_uri()],
+                             check=True, capture_output=True, text=True).stdout
+    finally:
+        probe.unlink()
+    m = re.search(r'data-fit-problems="([^"]*)"', dom)
+    if not m:
+        raise SystemExit("Standings layout check did not run")
+    if m.group(1):
+        raise SystemExit(f"Standings layout check failed, text cut off: {m.group(1)[:400]}")
 
 
 def render(divs, through, out_png, theme="midnight"):
@@ -324,6 +350,7 @@ def render(divs, through, out_png, theme="midnight"):
     </div></body></html>"""
     html_path = out_png.with_suffix(".html")
     html_path.write_text(body)
+    check_fit(html_path)
     subprocess.run([
         "google-chrome", "--headless=new", "--no-sandbox", "--disable-gpu", "--hide-scrollbars",
         "--force-device-scale-factor=2", "--window-size=1200,1500",

@@ -1,7 +1,66 @@
 {
  "game_id": 2026020595,
  "date": "2026-12-22",
- "status": "failed",
- "error": "unsupported operand type(s) for %: 'NoneType' and 'int'",
- "built_utc": "2026-12-22T23:10:49.103792+00:00"
+ "game": "TOR@DET",
+ "platforms": [
+  "bluesky"
+ ],
+ "start_utc": "2026-12-23 00:00:00+00:00",
+ "posts": [
+  {
+   "png": "out/preview/2026-12-22_TOR_at_DET/cards/pick_1.png",
+   "alt": "Toronto 12-20-6 at Detroit 13-18-5. Modeled winner: Detroit, 65.4%. Likeliest final: Detroit 3-2. Grid of every final score per 100 simulated games.",
+   "text": "Toronto at Detroit, 7:00 PM ET at Little Caesars Arena. Toronto has 7 goals in its last 5 games and has lost 3 straight. Detroit has won the last 4 meetings, two in overtime.\n#LeafsForever #LGRW #NHL",
+   "text_bsky": "Toronto at Detroit, 7:00 PM ET at Little Caesars Arena. Toronto has 7 goals in its last 5 games and has lost 3 straight. Detroit has won the last 4 meetings, two in overtime.\n#LeafsForever #LGRW #NHL",
+   "more": [
+    [
+     "out/preview/2026-12-22_TOR_at_DET/cards/little_1.png",
+     "This season, Toronto then Detroit, with league rank. Losses after leading: 13 (31st), 12 (29th); Record in one-goal games: 5-10-6 (31st), 3-7-4 (32nd); Record trailing after 2: 2-17-0 (29th), 1-14-4 (21st); Record scoring first: 6-5-4 (28th), 8-8-1 (30th); Home record: 6-14-2 (31st), 7-10-3 (29th); 3rd-period goal margin: -4 (20th), +6 (11th); Net power plays drawn: -23 (30th), -1 (17th); Margin, first 5 minutes: +1 (13th), +3 (8th)."
+    ],
+    [
+     "out/preview/2026-12-22_TOR_at_DET/cards/ladder_1.png",
+     "League rank of 32, Toronto then Detroit. Shots: 49.4% (19th), 52.1% (10th); Chances: 47.6% (24th), 48.7% (21st); Best chances: 49.1% (19th), 46.0% (24th); Goals: 44.8% (28th), 45.3% (26th); Power play: 25.0% (10th), 23.0% (18th); Penalty kill: 79.7% (12th), 73.0% (29th); Goals saved: -1.5 (20th), +1.3 (17th)."
+    ],
+    [
+     "out/preview/2026-12-22_TOR_at_DET/cards/goalies_1.png",
+     "The goalies. Expected starters, not confirmed. Anthony Stolarz, Toronto: save percentage 0.906, +2.9 goals saved vs. expected (26th of 64), +2.3 over the last 10 games. Michal Postava, Detroit: save percentage 0.948, +7.3 goals saved vs. expected (too few games to rank), +7.3 over the last 10 games."
+    ]
+   ]
+  }
+ ],
+ "built_utc": "2026-12-22T23:21:46.952630+00:00",
+ "status": "auto",
+ "needs_review": [],
+ "facts": {
+  "pick": "DET 65%",
+  "final": "3-2",
+  "model": "v3"
+ },
+ "copy": {
+  "day": "Tue Dec 22",
+  "when": "Tonight · 7:00 PM ET · Detroit · ESPN+",
+  "headline_card": "Toronto has 7 goals in 5 games, no wins",
+  "v2_pick_line": "Toronto is 0-4-1 in that stretch and sits a point behind Detroit, 30 to 31, with 2 more games played. Detroit has won the last 4 meetings.",
+  "little_keys": [
+   "blown_leads",
+   "one_goal",
+   "trailed_after_2",
+   "win_scoring_first",
+   "home",
+   "p3_diff",
+   "pen_diff",
+   "first5_diff"
+  ],
+  "v2_little_title": "Toronto has blown 13 leads. Detroit has blown 12.",
+  "v2_little_line": "In one-goal games Detroit is 3-7-4, 32nd. Toronto is 5-10-6, 31st.",
+  "v2_ladder_title": "Detroit is 10th in shots, 26th in goals",
+  "v2_ladder_line": "Detroit has 52.1% of 5-on-5 shots but 45.3% of the goals. Toronto's power play is 10th, Detroit's penalty kill 29th.",
+  "v2_goalies_title": "Postava has saved 7.3 more than average",
+  "post": {
+   "text": "Toronto at Detroit, 7:00 PM ET at Little Caesars Arena. Toronto has 7 goals in its last 5 games and has lost 3 straight. Detroit has won the last 4 meetings, two in overtime.",
+   "text_bsky": "Toronto at Detroit, 7:00 PM ET at Little Caesars Arena. Toronto has 7 goals in its last 5 games and has lost 3 straight. Detroit has won the last 4 meetings, two in overtime."
+  },
+  "hashtags": "#LeafsForever #LGRW",
+  "written_by": "claude-sonnet-5-5"
+ }
 }

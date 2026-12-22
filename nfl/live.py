@@ -111,6 +111,8 @@ def publish():
 
 def next_post():
     """The oldest auto-built recap not yet posted (one per run, so a busy window posts ~10 minutes apart)."""
+    sys.path.insert(0, str(ROOT.parent / "social"))
+    from fresh import finished, pick
     due = []
     for c in sorted(GFX.glob("*/*.json")):
         cap = json.loads(c.read_text())
@@ -119,12 +121,12 @@ def next_post():
             done = json.loads(mk.read_text()) if mk.exists() else {}
         except json.JSONDecodeError:
             done = {}
-        if cap.get("status") != "auto" or (done.get("x") and done.get("bluesky")):
-            continue   # a recap missing one platform stays due: post.py only fills the missing one
+        if cap.get("status") != "auto" or finished(done, c.parent.name):
+            continue   # a recap missing one platform stays due (X only while it's current): post.py fills the missing one
         if dt.date.fromisoformat(c.parent.name) < dt.date.today() - dt.timedelta(days=3):
             continue
-        due.append((not done, c.parent.name, c.stem))  # half-posted first, so a held new game cannot starve a missing X post
-    print(f"{min(due)[2]} {min(due)[1]}" if due else "")
+        due.append((bool(done), c.parent.name, c.stem))  # never-posted first; pick() also gives the others turns
+    print("{2} {1}".format(*pick(due)) if due else "")
 
 
 if __name__ == "__main__":

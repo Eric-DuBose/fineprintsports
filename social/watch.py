@@ -1,66 +1,179 @@
-"""Post watchdog: exits 1 (so the workflow goes red and GitHub emails Eric) when a sport that had games has gone quiet.
+"""Post watch: what should have gone out against what did, every sport, X and Bluesky. Reads files only: no paid calls, no sign-ins.
 
-NBA checks (the sport that went silent on Dec 16-17 without anyone noticing):
-  1. every recap that is HELD (page did not fit, play-by-play mismatch, ...) and older than GRACE_H hours
-  2. every checked recap ("auto") with no X+Bluesky marker older than GRACE_H hours
-  3. zero NBA posts of any kind in the last 24 hours while the slate files show games on those days
-A held recap is retried by nba-live.yml; this only reports what is still stuck.
+    python social/watch.py [--now ISO] [--report FILE]     exits 1 when anything is at risk or missing
+
+Three kinds of line:
+  AT RISK  a post that is still ahead but in trouble: a preview not out an hour before puck drop, the Claude API out of credit,
+           X refusing our posts
+  MISSING  a post that should be out by now, with what is known about why
+  HELD     a recap our own checks stopped
+Schedule: NHL nhl/game/data/games_<season>.csv, NBA nba/data/slate_<date>.csv, NFL the nflverse schedule. The daily and weekly
+graphics are DAILY below. What went out: graphics/posted/. .github/workflows/post-watch.yml runs it every 15 minutes and keeps
+one GitHub issue open while something is wrong.
 """
-import datetime as dt, json, pathlib, sys, zoneinfo
+import argparse, datetime as dt, json, pathlib, re, sys
+from zoneinfo import ZoneInfo
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-GFX = ROOT / "graphics/nba"
-POSTED = ROOT / "graphics/posted"
-ET = zoneinfo.ZoneInfo("America/New_York")
-GRACE_H = 3
+sys.path[:0] = [str(ROOT / "social"), str(ROOT / "nhl/game")]
+from fresh import x_too_old   # noqa: E402
+
+ET, UTC = ZoneInfo("America/New_York"), dt.timezone.utc
+NFL_GAMES = "https://github.com/nflverse/nfldata/raw/master/data/games.csv"
+RISK_MIN = 60                                     # a preview not out this close to puck drop is at risk
+RECAP_H = {"NHL": 4.25, "NBA": 4.0, "NFL": 5.0}   # start of the game to "the recap should be out"
+LOOK_H = 26                                       # how far back a missing recap is still reported
+DAILY = [  # marker kind, weekday (None = every day), ET time it must be out by
+    ("standings", None, "11:45"), ("tonight", None, "17:15"), ("nba-standings", None, "12:30"), ("nba-tonight", None, "18:30"),
+    ("nfl-standings", 1, "14:30"), ("nfl-schedule", 2, "12:30")]
+NBA_ABBR = {"NY": "NYK", "NO": "NOP", "SA": "SAS", "GS": "GSW", "UTAH": "UTA", "WSH": "WAS"}
 
 
-def posted_at(p):
+def read(p):
     try:
-        d = json.loads(p.read_text())
+        return json.loads(p.read_text())
     except (OSError, json.JSONDecodeError):
-        return None, {}
-    return d.get("updated_at"), d
+        return {}
 
 
-def main():
-    now = dt.datetime.now(dt.timezone.utc)
+def posted(name):
+    return read(ROOT / f"graphics/posted/{name}.json")
+
+
+def lacking(done, day, now, where=("x", "bluesky")):
+    """Platforms a post is still missing from. X stops counting once a recap is too old for it."""
+    return [p for p in where if not (done.get(p) or done.get(f"{p}_done") or (p == "x" and x_too_old(day, now)))]
+
+
+def names(ps):
+    return " and ".join({"x": "X", "bluesky": "Bluesky"}[p] for p in ps)
+
+
+def nhl_games(day):
+    import preview_thread as T
+    G = T.games(day)
+    own = T.full_games(day, G) if len(G) else set()
+    return [(int(g.game_id), f"{g.away} at {g.home}", g.start.to_pydatetime(), T.platforms(int(g.game_id), own)) for g in G.itertuples()
+            if getattr(g, "state", "FUT") not in ("PPD", "CNCL")]
+
+
+def nba_games(day):
+    import pandas as pd
+    f = ROOT / f"nba/data/slate_{day}.csv"
+    if not f.exists(): return []
+    out = []
+    for g in pd.read_csv(f).itertuples():
+        m = re.match(r"(\d+):(\d+)", str(g.time_et))
+        if not m: continue
+        h = int(m[1]) + (12 if int(m[1]) < 11 else 0)   # 11 and 12 are morning and noon tips; the rest are PM
+        out.append((f"{g.away} at {g.home}", dt.datetime(day.year, day.month, day.day, h, int(m[2]), tzinfo=ET)))
+    return out
+
+
+def nfl_games(now):
+    import pandas as pd
+    G = pd.read_csv(NFL_GAMES)
+    G = G[pd.to_datetime(G.gameday).between(pd.Timestamp(now.date()) - pd.Timedelta(days=3), pd.Timestamp(now.date()) + pd.Timedelta(days=1))]
+    return [(g.game_id, f"{g.away_team} at {g.home_team}", dt.datetime.fromisoformat(f"{g.gameday} {g.gametime}").replace(tzinfo=ET), g.gameday)
+            for g in G.itertuples() if isinstance(g.gametime, str)]
+
+
+def previews(now, day):
+    out = []
+    for gid, who, start, where in nhl_games(day):
+        mins = (start - now).total_seconds() / 60
+        if not -180 <= mins <= RISK_MIN: continue
+        miss = lacking(posted(f"nhl-preview-{gid}"), day, now, where)
+        if not miss: continue
+        r = read(ROOT / f"graphics/nhl/previews/{day}/{gid}.json")
+        why = r.get("error") or "; ".join(r.get("needs_review") or [])
+        clock = start.astimezone(ET).strftime("%-I:%M PM ET")
+        head = f"AT RISK: NHL preview {who} ({clock}) is not on {names(miss)} yet" if mins > 10 else f"MISSING: NHL preview {who} ({clock}) never went out on {names(miss)}"
+        out.append(head + (f". Last try: {why[:200]}" if why else ""))
+    return out
+
+
+def recap(sport, who, start, day, marker, cap, now):
+    since = (now - start).total_seconds() / 3600
+    if not RECAP_H[sport] <= since <= LOOK_H: return []
+    st = str(cap.get("status", ""))
+    if st.startswith("held"): return [f"HELD: {sport} recap {who} ({day}): {st[:200]}"]
+    miss = lacking(posted(marker) if marker else {}, day, now)
+    if not miss: return []
+    return [f"MISSING: {sport} recap {who} ({day}) is not on {names(miss)}" + ("" if cap else ". It was never built")]
+
+
+def recaps(now, today):
+    out = []
+    for day in (today - dt.timedelta(days=1), today):
+        for gid, who, start, _ in nhl_games(day):
+            out += recap("NHL", who, start, day, f"nhl-game-{gid}", read(ROOT / f"graphics/nhl/recaps/{day}/{gid}.json"), now)
+        built = {}
+        for f in (ROOT / f"graphics/nba/{day}").glob("*.json"):
+            c = read(f); m = re.search(r"NBA Recap (\w+) at (\w+)", c.get("png", ""))
+            if m: built[" at ".join(NBA_ABBR.get(t, t) for t in m.groups())] = (f.stem, c)
+        for who, start in nba_games(day):
+            gid, cap = built.get(who, (None, {}))
+            out += recap("NBA", who, start, day, gid and f"nba-{gid}", cap, now)
+    try:
+        slate = nfl_games(now.astimezone(ET))
+    except Exception as e:  # noqa: BLE001
+        print(f"::warning::NFL schedule not read ({type(e).__name__}): NFL recaps not checked this time"); slate = []
+    for gid, who, start, day in slate:
+        out += recap("NFL", who, start, day, f"nfl-{gid}", read(ROOT / f"graphics/nfl/{day}/{gid}.json"), now)
+    return out
+
+
+def daily(now, today):
+    out, clock = [], now.astimezone(ET).strftime("%H:%M")
+    has = {"tonight": lambda: nhl_games(today), "nba-tonight": lambda: nba_games(today),
+           "standings": lambda: nhl_games(today - dt.timedelta(days=1)), "nba-standings": lambda: nba_games(today - dt.timedelta(days=1))}
+    for kind, wd, by in DAILY:
+        if clock < by or (wd is not None and today.weekday() != wd) or (kind in has and not has[kind]()): continue
+        if kind.startswith("nfl") and not (today.month >= 9 or today <= dt.date(today.year, 1, 7)): continue
+        miss = lacking(posted(f"{today}-{kind}"), today, now)
+        if miss: out.append(f"MISSING: {kind.replace('-', ' ')} graphic for {today} is not on {names(miss)} (due by {by} ET)")
+    return out
+
+
+def health(now):
+    """What the last few hours of posts say about the two things that stop everything: API credit and the X sign-in."""
+    rows = []
+    for p in (ROOT / "graphics/posted").glob("*.json"):
+        d = read(p)
+        if not isinstance(d, dict) or not d.get("updated_at"): continue
+        t = dt.datetime.fromisoformat(d["updated_at"])
+        if dt.timedelta(0) <= now - t <= dt.timedelta(hours=14): rows.append((t, p.stem, d))
+    rows.sort(key=lambda r: r[0])
+    out, credit = [], []   # credit: (time, was the API out of credit)
+    for t, _, d in rows:
+        for r in d["copy_editor"] if isinstance(d.get("copy_editor"), list) else [d.get("copy_editor") or {}]:
+            if r.get("verdict") in ("PASS", "FIX", "FAIL", "HOLD"): credit.append((t, False))
+            if "credit balance" in " ".join(map(str, r.get("problems") or [])): credit.append((t, True))
+    if credit and max(credit)[1]:
+        out.append("AT RISK: the Claude API is out of credit, so captions are the plain backup ones. Add credit at https://platform.claude.com/settings/billing")
+    both = [(stem, d) for _, stem, d in rows if d.get("x") or d.get("x_done") or not stem.startswith("nhl-preview")]
+    if len(both) >= 2 and all((d.get("bluesky") or d.get("bluesky_done")) and not (d.get("x") or d.get("x_done")) for _, d in both[-2:]):
+        out.append("AT RISK: the last 2 posts reached Bluesky but not X. Check the X sign-in (python3 social/x_auth.py) and X API credits (https://console.x.com)")
+    return out
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(); ap.add_argument("--now"); ap.add_argument("--report")
+    a = ap.parse_args(argv)
+    now = dt.datetime.fromisoformat(a.now) if a.now else dt.datetime.now(UTC)
     today = now.astimezone(ET).date()
-    problems = []
-    # 1 + 2: recaps stuck held or unposted
-    for f in sorted(GFX.glob("20*/*.json")):
-        day = dt.date.fromisoformat(f.parent.name)
-        if day < today - dt.timedelta(days=2):
-            continue
+    out = []
+    for check in (lambda: health(now), lambda: previews(now, today), lambda: daily(now, today), lambda: recaps(now, today)):
         try:
-            cap = json.loads(f.read_text())
-        except json.JSONDecodeError:
-            continue
-        age_h = (now - dt.datetime.combine(day + dt.timedelta(days=1), dt.time(3), tzinfo=ET).astimezone(dt.timezone.utc)).total_seconds() / 3600
-        mk = POSTED / f"nba-{f.stem}.json"
-        done = posted_at(mk)[1] if mk.exists() else {}
-        st = cap.get("status", "")
-        if st.startswith("held") and age_h > GRACE_H:
-            problems.append(f"NBA recap {f.stem} ({day}) is HELD: {st}")
-        elif st == "auto" and not (done.get("x") and done.get("bluesky")) and age_h > GRACE_H + 3:
-            problems.append(f"NBA recap {f.stem} ({day}) is ready but not on both platforms yet (x={bool(done.get('x'))}, bluesky={bool(done.get('bluesky'))})")
-    # 3: a day with games and no NBA post at all in 24h
-    days = [today - dt.timedelta(days=1), today]
-    games = [d for d in days if (ROOT / f"nba/data/slate_{d}.csv").exists()]
-    recent = 0
-    for p in POSTED.glob("*nba*.json"):
-        ts = posted_at(p)[0]
-        if ts and (now - dt.datetime.fromisoformat(ts)).total_seconds() < 24 * 3600:
-            recent += 1
-    if games and recent == 0:
-        problems.append(f"NBA had games on {', '.join(map(str, games))} but nothing posted in the last 24 hours")
-    print(f"NBA posts in the last 24h: {recent}; slate days: {[str(d) for d in games]}")
-    for p in problems:
-        print(f"::error::{p}")
-    if problems:
-        sys.exit(1)
-    print("watch: ok")
+            out += check()
+        except Exception as e:  # noqa: BLE001  one broken check never hides the others, and is itself reported
+            out.append(f"AT RISK: part of the post watch itself failed: {type(e).__name__}: {str(e)[:200]}")
+    if a.report: pathlib.Path(a.report).write_text("".join(f"- {p}\n" for p in out))
+    for p in out: print(f"::error::{p}")
+    print(f"post watch, {now.astimezone(ET):%a %b %-d %-I:%M %p} ET: " + (f"{len(out)} to look at" if out else "everything due is out"))
+    return 1 if out else 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

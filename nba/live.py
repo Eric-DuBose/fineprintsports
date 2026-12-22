@@ -191,6 +191,8 @@ def publish(ids):
 
 def next_post():
     """Oldest checked recap not yet posted, Game of the Night first within a day. One per run."""
+    sys.path.insert(0, str(REPO / "social"))
+    from fresh import finished, pick
     due = []
     for c in sorted(GFX.glob("20*/*.json")):
         try:
@@ -202,12 +204,12 @@ def next_post():
             done = json.loads(mk.read_text()) if mk.exists() else {}
         except json.JSONDecodeError:
             done = {}
-        if cap.get("status") != "auto" or (done.get("x") and done.get("bluesky")):
-            continue   # a recap missing one platform stays due: post.py only fills the missing one
+        if cap.get("status") != "auto" or finished(done, c.parent.name):
+            continue   # a recap missing one platform stays due (X only while it's current): post.py fills the missing one
         if dt.date.fromisoformat(c.parent.name) < dt.date.today() - dt.timedelta(days=2):
             continue
         due.append((bool(done), c.parent.name, not cap.get("gotn"), c.stem))  # never-posted first
-    print(f"{min(due)[3]} {min(due)[1]}" if due else "")
+    print("{3} {1}".format(*pick(due)) if due else "")
 
 
 if __name__ == "__main__":

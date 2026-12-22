@@ -175,18 +175,20 @@ def publish(ids):
 
 def next_post():
     """Oldest queued recap not yet posted. Game of the Night goes first within a day. One per run spaces posts out."""
+    sys.path.insert(0, str(ROOT / "social"))
+    from fresh import finished, pick
     due = []
     for c in sorted(GFX.glob("*/*.json")):
         cap = json.loads(c.read_text())
         mk = ROOT / f"graphics/posted/nhl-game-{c.stem}.json"
         done = json.loads(mk.read_text()) if mk.exists() else {}
-        if cap.get("status") != "auto" or (done.get("x") and done.get("bluesky")):
-            continue   # a recap missing one platform stays due: post.py only fills the missing one
+        if cap.get("status") != "auto" or finished(done, c.parent.name):
+            continue   # a recap missing one platform stays due (X only while it's current): post.py fills the missing one
         if dt.date.fromisoformat(c.parent.name) < dt.datetime.now(ET).date() - dt.timedelta(days=2):
             continue
         due.append((bool(done), c.parent.name, not cap.get("gotn"), c.stem))  # never-posted first
     if due:
-        _, d, _, gid = min(due); print(f"{gid} {d}")
+        _, d, _, gid = pick(due); print(f"{gid} {d}")
     else:
         print("")
 

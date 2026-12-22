@@ -171,8 +171,9 @@ def fpct(p): return f"{p:.3f}".lstrip("0") if p < 1 else "1.000"
 def signed(x, nd=0): return f"{x:+.{nd}f}".replace("-", "−") if round(x, nd) else "0"
 LOGO_DIR = REPO / "assets/logos/nfl"
 USE_LOGOS = __import__("os").environ.get("FP_LOGOS", "1") != "0"   # FP_LOGOS=0 renders the old no-logo look for before/after
-def logo(t):
-    f = LOGO_DIR / f"{t}.png"
+def logo(t, full=False):
+    """full=True: the uncropped logo (the standings, approved by Eric Dec 22 2026)."""
+    f = (REPO / "assets/logos/nfl_full" if full else LOGO_DIR) / f"{t}.png"
     return f'<img class="lg" src="{f.as_uri()}" alt="">' if USE_LOGOS and f.exists() else ""
 def nm(t, italic=True):
     return f'<b class="tn" style="color:{ink(t)}">{html.escape(NICK[t])}</b>'
@@ -269,7 +270,19 @@ footer{font-size:12px;color:#3B342C;margin-top:auto;padding-top:10px;border-top:
 .sb.out{border-color:transparent;color:#8A8074;font-weight:700}
 """
 
-ST_CSS = """
+ST_CSS = """/* one font, dark text on every row, plain Super Bowl odds (approved by Eric, Dec 22 2026) */
+.card *{font-family:Inter,sans-serif}.mast *,.wm{font-family:inherit}
+b.tn{font-family:Inter,sans-serif!important}
+.oh span{font-family:Inter,sans-serif!important}
+.card td{letter-spacing:-.025em}td.tm{padding-right:8px!important}.card tr.out td:first-child,.card tr.out td:first-child *{color:#1A1612!important;opacity:1!important}.sbn{font-weight:800!important;font-size:19px!important}
+tr td.dif.pos,tr td.stk.w{color:#1E7A4C!important}tr td.dif.neg,tr td.stk.l,tr td.prj,tr.out td.prj{color:#B4361B!important}
+td.num,td.rec,td.po,.dh .eyebrow,th,.conf,tr.out td,footer{color:#1A1612!important}
+th.fp{color:#B4361B!important}
+tr.lead td.tm b.tn{font-style:normal!important}
+b.tn{letter-spacing:-.01em}td.tm b.tn{font-size:16px!important}
+.mid{font-size:34px!important}h1{letter-spacing:-.03em!important}
+.odds .oh span{font-style:normal!important}
+
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:0 26px}
 .conf{font:800 13px Inter;letter-spacing:.16em;color:#3B342C;border-top:4px solid var(--ink);padding:8px 2px 0}
 .dh{display:flex;justify-content:space-between;align-items:flex-end;padding:5px 2px 3px;border-bottom:1px solid var(--ink);margin-top:4px}
@@ -299,9 +312,6 @@ tr.out td{background-color:#1A16120D}
 .ocols table td{font-size:14.5px}
 .ocols td.tm b.tn{font-size:15.5px}
 .ocols th.l{text-align:left;padding-left:4px}
-.dot{position:relative;height:14px;width:150px;margin:0 auto;border-bottom:1px solid #1A161240}
-.dot i{position:absolute;top:1px;width:11px;height:11px;border-radius:50%;margin-left:-5px}
-.dot em{position:absolute;right:0;top:-3px;font:800 13px Inter;font-style:normal;color:var(--ink)}
 .k1,.k5{display:inline-block;min-width:16px;text-align:center;font:800 10px Inter;border:1.5px solid var(--ink);margin-right:5px}
 .k5{border-color:#A87A12;color:#7A5A0E;background:#D4A02A26}
 """
@@ -449,7 +459,7 @@ def standings(games_csv, date, out):
         s = R["seed"]; t = TM[R["team"]]
         dcls = "pos" if R["diff"] > 0 else "neg" if R["diff"] < 0 else ""
         scls = "w" if R["streak"].startswith("W") else "l" if R["streak"].startswith("L") else ""
-        return (f'<tr class="{"lead" if first else ""}{"" if s and s <= 7 else " out"}"><td class="sd">{badge(R)}</td><td class="tm"><span class="tw">{logo(R["team"])}{nm(R["team"])}</span></td>'
+        return (f'<tr class="{"lead" if first else ""}{"" if s and s <= 7 else " out"}"><td class="sd">{badge(R)}</td><td class="tm"><span class="tw">{logo(R["team"], full=True)}{nm(R["team"])}</span></td>'
                 f'<td class="rec">{wl(R)}</td><td class="pct">{fpct(R["pct"])}</td>'
                 f'<td class="num">{R["dw"]}-{R["dl"]}{"-" + str(R["dt"]) if R["dt"] else ""}</td>'
                 f'<td class="num">{R["pf"]:.0f}</td><td class="num">{R["pa"]:.0f}</td>'
@@ -464,14 +474,15 @@ def standings(games_csv, date, out):
                 f'<th>W-L</th><th>PCT</th><th>DIV</th><th>PF</th><th>PA</th><th>DIFF</th><th>STRK</th>'
                 f'<th class="fp">PROJ</th><th class="fp">PLAYOFFS</th></tr></thead><tbody>{"".join(row(R, i == 0) for i, R in enumerate(rows))}</tbody></table>')
 
+    # nine rows a side, fewer once a conference has fewer teams that can still win it (never a row of zeros)
+    n_odds = min(9, *(sum(TM[t]["sb"] > 0 for t in TM if CONF_OF[t] == c) for c in ("AFC", "NFC")))
+
     def odds(c):
-        ts = sorted([t for t in TM if CONF_OF[t] == c], key=lambda t: -TM[t]["sb"])[:9]
-        mx = max(TM[t]["sb"] for t in ts) or 1
+        ts = sorted([t for t in TM if CONF_OF[t] == c], key=lambda t: -TM[t]["sb"])[:n_odds]
         rows = "".join(
-            f'<tr><td class="tm">{nm(t)}</td><td class="num">{pc(TM[t]["playoffs"])}</td><td class="num">{pc(TM[t]["division"])}</td>'
+            f'<tr><td class="tm"><span class="tw">{logo(t, full=True)}{nm(t)}</span></td><td class="num">{pc(TM[t]["playoffs"])}</td><td class="num">{pc(TM[t]["division"])}</td>'
             f'<td class="num">{pc(TM[t]["seed1"])}</td><td class="num">{pc(TM[t]["conf"])}</td>'
-            f'<td><div class="dot"><i style="left:{TM[t]["sb"] / mx * 62:.0f}%;background:{ink(t)}"></i>'
-            f'<em>{pc(TM[t]["sb"])}</em></div></td></tr>' for t in ts)
+            f'<td class="sbn" style="color:{ink(t)}!important">{pc(TM[t]["sb"])}</td></tr>' for t in ts)
         return (f'<div><table><thead><tr><th class="l">{c}</th><th>PLAYOFFS</th><th>DIVISION</th><th>#1 SEED</th><th>CONF.</th>'
                 f'<th class="fp">SUPER BOWL</th></tr></thead><tbody>{rows}</tbody></table></div>')
 

@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2135219026699669614",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5a4z7lqh52h",
+  "updated_at": "2026-12-22T03:41:03.959168+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Story repeats the graphic's deck nearly word for word and gives no hook: 'had an 8% chance' is vague (it was the Suns' lowest point, down 109-103) and the Booker line is a generic stat dump.",
+      "The two sentences don't connect, so a casual fan doesn't get one simple story.",
+      "Misses the surprising true thing in the numbers: the Suns trailed by 6 late and won on a 10-0 run."
+    ],
+    "before": "Suns 119, Timberwolves 113\n\nPhoenix had an 8% chance with 4:18 left in the fourth quarter. Devin Booker finished with 40 points and 7 assists.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #SunsUp #TakeRoot",
+    "after": "Suns 119, Timberwolves 113\n\nPhoenix trailed 109-103 with 4:18 left and had an 8% chance. A 10-0 run turned it around. Devin Booker scored 40.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #SunsUp #TakeRoot",
+    "model": "claude-sonnet-5-5"
+  }
+}

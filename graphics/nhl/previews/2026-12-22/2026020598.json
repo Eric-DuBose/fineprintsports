@@ -1,0 +1,67 @@
+{
+ "game_id": 2026020598,
+ "date": "2026-12-22",
+ "game": "LAK@MIN",
+ "platforms": [
+  "x",
+  "bluesky"
+ ],
+ "start_utc": "2026-12-23 01:00:00+00:00",
+ "posts": [
+  {
+   "png": "out/preview/2026-12-22_LAK_at_MIN/cards/pick_1.png",
+   "alt": "Los Angeles 14-17-3 at Minnesota 24-7-7. Modeled winner: Minnesota, 61.1%. Likeliest final: Minnesota 3-2. Grid of every final score per 100 simulated games.",
+   "text": "Los Angeles at Minnesota, 8:00 PM ET at Grand Casino Arena. Minnesota is 19-0-6 when it scores first and has done it in 25 of 38 games. Los Angeles has scored first in 13 of 34.\n#GoKingsGo #MNWild #NHL",
+   "text_bsky": "Los Angeles at Minnesota, 8:00 PM ET at Grand Casino Arena. Minnesota is 19-0-6 when it scores first and has done it in 25 of 38 games. Los Angeles has scored first in 13 of 34.\n#GoKingsGo #MNWild #NHL",
+   "more": [
+    [
+     "out/preview/2026-12-22_LAK_at_MIN/cards/little_1.png",
+     "This season, Los Angeles then Minnesota, with league rank. Games scoring first: 13 of 34 (29th), 25 of 38 (2nd); Record scoring first: 6-5-2 (27th), 19-0-6 (5th); Time spent leading: 31% (23rd), 48% (2nd); Record trailing after 2: 1-11-1 (27th), 1-6-2 (12th); 3rd-period goal margin: -21 (32nd), +12 (6th); Margin, first 5 minutes: +4 (6th), +7 (3rd); Net power plays drawn: +0 (15th), +21 (3rd); Home record: 6-10-0 (30th), 10-2-4 (4th)."
+    ],
+    [
+     "out/preview/2026-12-22_LAK_at_MIN/cards/ladder_1.png",
+     "League rank of 32, Los Angeles then Minnesota. Shots: 49.4% (20th), 53.3% (6th); Chances: 50.7% (13th), 54.7% (5th); Best chances: 56.8% (5th), 50.6% (15th); Goals: 47.3% (20th), 60.1% (2nd); Power play: 23.5% (14th), 24.8% (11th); Penalty kill: 73.3% (28th), 76.0% (21st); Goals saved: -9.6 (29th), +3.1 (14th)."
+    ],
+    [
+     "out/preview/2026-12-22_LAK_at_MIN/cards/goalies_1.png",
+     "The goalies. Expected starters, not confirmed. Anton Forsberg, Los Angeles: save percentage 0.901, -2.0 goals saved vs. expected (39th of 64), -0.9 over the last 10 games. Jesper Wallstedt, Minnesota: save percentage 0.907, +8.9 goals saved vs. expected (7th of 64), -8.8 over the last 10 games."
+    ]
+   ]
+  }
+ ],
+ "built_utc": "2026-12-22T23:26:35.733190+00:00",
+ "status": "auto",
+ "needs_review": [],
+ "facts": {
+  "pick": "MIN 61%",
+  "final": "3-2",
+  "model": "v3"
+ },
+ "copy": {
+  "day": "Tue Dec 22",
+  "when": "Tonight · 8:00 PM ET · Minnesota · ESPN+",
+  "headline_card": "Minnesota is 19-0-6 when it scores first.",
+  "v2_pick_line": "Minnesota has 55 points and Los Angeles 31, a gap of 24. Minnesota won 5-3 in Los Angeles on Dec 3.",
+  "little_keys": [
+   "first_goal_pct",
+   "win_scoring_first",
+   "lead_pct",
+   "trailed_after_2",
+   "p3_diff",
+   "first5_diff",
+   "pen_diff",
+   "home"
+  ],
+  "v2_little_title": "Los Angeles is -21 in third periods",
+  "v2_little_line": "Minnesota is +12 in the third, 6th best. Los Angeles is 1-11-1 when trailing after two periods, 27th.",
+  "v2_ladder_title": "LA goalies are 9.6 goals below average",
+  "v2_ladder_line": "Los Angeles is 5th in best chances at 5-on-5 and 20th in goal share. Minnesota is 6th in shots, 5th in chances and 2nd in goal share.",
+  "v2_goalies_title": "Wallstedt is +8.9 this year, Forsberg -2.0",
+  "post": {
+   "text": "Los Angeles at Minnesota, 8:00 PM ET at Grand Casino Arena. Minnesota is 19-0-6 when it scores first and has done it in 25 of 38 games. Los Angeles has scored first in 13 of 34.",
+   "text_bsky": "Los Angeles at Minnesota, 8:00 PM ET at Grand Casino Arena. Minnesota is 19-0-6 when it scores first and has done it in 25 of 38 games. Los Angeles has scored first in 13 of 34."
+  },
+  "hashtags": "#GoKingsGo #MNWild",
+  "written_by": "claude-sonnet-5-5"
+ }
+}

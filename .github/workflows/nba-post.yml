@@ -83,7 +83,7 @@ jobs:
               *) KIND=skip ;;
             esac
           fi
-          if [ -f "graphics/posted/$D-$KIND.json" ] && python -c "import json,sys;d=json.load(open('graphics/posted/$D-$KIND.json'));sys.exit(0 if d.get('x') and d.get('bluesky') else 1)"; then
+          if [ -f "graphics/posted/$D-$KIND.json" ] && python -c "import json,sys;d=json.load(open('graphics/posted/$D-$KIND.json'));sys.exit(0 if d.get('x') and d.get('bluesky') and (not d.get('phone') or (d.get('x_reply') and d.get('bluesky_reply'))) else 1)"; then
             echo "$KIND for $D already posted on both platforms"; KIND=skip
           fi
           echo "date=$D" >> "$GITHUB_OUTPUT"; echo "kind=$KIND" >> "$GITHUB_OUTPUT"; echo "mode=$MODE" >> "$GITHUB_OUTPUT"
@@ -113,6 +113,11 @@ jobs:
           case "${{ steps.plan.outputs.kind }}" in
             nba-*) python nba/caption.py --date $D ;;
           esac
+
+      - name: Phone cards (visual/phone/live.py)   # a failure here warns and the full graphic posts alone
+        if: steps.plan.outputs.kind != 'skip'
+        continue-on-error: true
+        run: python -m visual.phone.live ${{ steps.plan.outputs.kind }} ${{ steps.plan.outputs.date }}
 
       - name: Post
         if: steps.plan.outputs.kind != 'skip'

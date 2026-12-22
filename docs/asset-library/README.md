@@ -39,12 +39,10 @@ and update `register.json` and this table in the same pull request.
 | phone-nhl-preview-2 | NHL Phone Preview 2 | phone test | `visual/phone/nhl_preview.py` | test only |  |
 | phone-nhl-recap-1 | NHL Phone Recap 1 | phone test |  |  |  |
 | phone-nhl-recap-2 | NHL Phone Recap 2 | phone test |  |  |  |
-| phone-nhl-standings-1 | NHL Phone Standings 1 | phone test | `visual/phone/nhl_standings.py` | test only |  |
-| phone-nhl-standings-2 | NHL Phone Standings 2 | phone test | `visual/phone/nhl_standings.py` | test only |  |
-| phone-nhl-standings-3 | NHL Phone Standings 3 | phone test | `visual/phone/nhl_standings.py` | test only |  |
-| phone-nhl-tonight-1 | NHL Phone Tonight 1 | phone test | `visual/phone/nhl_tonight.py` | test only |  |
-| phone-nhl-tonight-2 | NHL Phone Tonight 2 | phone test | `visual/phone/nhl_tonight.py` | test only |  |
-| phone-nhl-tonight-3 | NHL Phone Tonight 3 | phone test | `visual/phone/nhl_tonight.py` | test only |  |
+| phone-nhl-standings-1 | NHL Phone Standings 1 | live | `visual/phone/live.py` | post.yml |  |
+| phone-nhl-standings-2 | NHL Phone Standings 2 | live | `visual/phone/live.py` | post.yml |  |
+| phone-nhl-tonight-1 | NHL Phone Tonight 1 | live | `visual/phone/live.py` | post.yml |  |
+| phone-nhl-tonight-2 | NHL Phone Tonight 2 | live | `visual/phone/live.py` | post.yml |  |
 
 ## NBA
 
@@ -62,11 +60,10 @@ and update `register.json` and this table in the same pull request.
 | phone-nba-recap-DAL-PHI-2 | NBA Phone Recap 2, DAL at PHI | phone test | `visual/phone/nba_recap.py` | test only |  |
 | phone-nba-recap-POR-IND-1 | NBA Phone Recap 1, POR at IND | phone test | `visual/phone/nba_recap.py` | test only |  |
 | phone-nba-recap-POR-IND-2 | NBA Phone Recap 2, POR at IND | phone test | `visual/phone/nba_recap.py` | test only |  |
-| phone-nba-standings-1 | NBA Phone Standings 1 | phone test | `visual/phone/ on the NBA phone branch` | test only |  |
-| phone-nba-standings-2 | NBA Phone Standings 2 | phone test | `visual/phone/ on the NBA phone branch` | test only |  |
-| phone-nba-standings-3 | NBA Phone Standings 3 | phone test | `visual/phone/ on the NBA phone branch` | test only |  |
-| phone-nba-tonight-1 | NBA Phone Tonight 1 | phone test | `visual/phone/ on the NBA phone branch` | test only |  |
-| phone-nba-tonight-2 | NBA Phone Tonight 2 | phone test | `visual/phone/ on the NBA phone branch` | test only |  |
+| phone-nba-standings-1 | NBA Phone Standings 1 | live | `visual/phone/live.py` | nba-post.yml |  |
+| phone-nba-standings-2 | NBA Phone Standings 2 | live | `visual/phone/live.py` | nba-post.yml |  |
+| phone-nba-tonight-1 | NBA Phone Tonight 1 | live | `visual/phone/live.py` | nba-post.yml |  |
+| phone-nba-tonight-2 | NBA Phone Tonight 2 | live | `visual/phone/live.py` | nba-post.yml |  |
 
 ## NFL
 
@@ -106,10 +103,8 @@ and update `register.json` and this table in the same pull request.
 | phone-nfl-recap-2 | NFL Phone Recap 2 | phone test | `visual/phone/ in draft PR 141` | test only |  |
 | phone-nfl-recap-3 | NFL Phone Recap 3 | phone test | `visual/phone/ in draft PR 141` | test only |  |
 | phone-nfl-recap-4 | NFL Phone Recap 4 | phone test | `visual/phone/ in draft PR 141` | test only |  |
-| phone-nfl-standings-1 | NFL Phone Standings 1 | phone test | `visual/phone/ in draft PR 141` | test only |  |
-| phone-nfl-standings-2 | NFL Phone Standings 2 | phone test | `visual/phone/ in draft PR 141` | test only |  |
-| phone-nfl-standings-3 | NFL Phone Standings 3 | phone test | `visual/phone/ in draft PR 141` | test only |  |
-| phone-nfl-standings-4 | NFL Phone Standings 4 | phone test | `visual/phone/ in draft PR 141` | test only |  |
+| phone-nfl-standings-1 | NFL Phone Standings 1 | live | `visual/phone/live.py` | daily-graphics.yml |  |
+| phone-nfl-standings-2 | NFL Phone Standings 2 | live | `visual/phone/live.py` | daily-graphics.yml |  |
 
 ## Brand
 

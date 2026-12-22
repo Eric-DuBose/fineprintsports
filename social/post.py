@@ -269,6 +269,47 @@ def bsky_post(png, text, alt, live, extra=None, reply=None):
     return url
 
 
+# ---------- phone cards ----------
+# How the phone cards go out: "reply" = the first card alone in the post, the other cards and the full graphic in a reply to it;
+# "album" = all in one post, phone cards first; "cards" = phone cards only.
+PHONE_MODE = "reply"
+REPLY_TEXT = {"standings": "The other conference, and the full page with every division.", "tonight": "The rest of tonight, and the full page.",
+              "nba-standings": "The other conference, and the full page.", "nba-tonight": "The rest of tonight, and the full page.",
+              "nfl-standings": "The other conference, and the full page with every division."}
+
+
+def phone_cards(kind, date):
+    """[(png, alt)] built by visual/phone/live.py in this job. Empty when it wrote nothing: the full graphic then posts alone, as before."""
+    f = ROOT / f"out/phone/{date}-{kind}.json"
+    cards = [(ROOT / c["png"], c["alt"]) for c in json.load(open(f))] if f.exists() else []
+    return cards if cards and all(p.exists() for p, _ in cards) else []
+
+
+def with_phone(kind, date, png, alt, extra=None):
+    """(lead image, its alt, more images in the same post, images for the reply)."""
+    cards = phone_cards(kind, date); full = [(png, alt)] + list(extra or [])
+    if not cards: return png, alt, extra, []
+    log(f"phone cards: {len(cards)}, mode {PHONE_MODE}")
+    (lead, lead_alt), rest = cards[0], cards[1:]
+    if PHONE_MODE == "cards": return lead, lead_alt, rest[:3], []
+    if PHONE_MODE == "album": return lead, lead_alt, (rest[:3 - len(full)] + full)[:3], []
+    return lead, lead_alt, [], (rest[:4 - len(full)] + full)[:4]
+
+
+def phone_reply(done, kind, images):
+    """The reply under a phone card, on each platform whose main post is out. Returns what failed, so the run turns red; the main
+    post is already recorded and is never sent twice."""
+    text = guard_copy(REPLY_TEXT[kind], f"{kind} reply"); (png, alt), extra = images[0], images[1:]; bad = []
+    ref = done.get("bsky_ref")
+    for name, main, send in (("x", done.get("x"), lambda: x_post(png, text, alt, True, extra=extra, reply_to=done["x"].rsplit("/", 1)[-1])),
+                             ("bluesky", ref, lambda: bsky_post(png, text, alt, True, extra=extra, reply={"root": ref, "parent": ref}))):
+        if not main or done.get(f"{name}_reply"): continue
+        try: done[f"{name}_reply"] = send()
+        except Exception as e:
+            log(f"[{name}] main post is out, but the reply with the full page FAILED: {e!r}"); bad.append(f"{name} reply")
+    return bad
+
+
 # ---------- main ----------
 WEEKLY = ("nba-standings", "nba-tonight", "nfl-standings", "nfl-schedule")
 
@@ -298,7 +339,7 @@ def post_graphic(a, live):
     if extra and not extra[0][0].exists():
         sys.exit(f"second image missing: {extra[0][0].relative_to(ROOT)}")
     failed = post_one(png, cap["text"], cap["alt"], ROOT / f"graphics/posted/{a.date}-{a.kind}.json", live, extra=extra,
-                      cap=cap, kind=a.kind)
+                      cap=cap, kind=a.kind, date=a.date)
     if failed:
         sys.exit(f"failed: {', '.join(failed)}")
 
@@ -332,55 +373,27 @@ def main():
     cap = json.load(open(cap_path))[a.kind]
     if done.get("x") and done.get("bluesky"):
         log(f"already posted on both platforms: {mark.relative_to(ROOT)}"); return
-    text, alt = no_mentions(cap["text"]), cap["alt"]
-    text_bsky = no_mentions(cap["text_bsky"]) if cap.get("text_bsky") else None
     if not cap.get("facts"):  # hand-written NHL captions: give the editor last night's results, streaks and the day's log
         sys.path.insert(0, str(ROOT))
         import captions
         cap = {**cap, "facts": captions.facts(a.date)}
-    text, text_bsky, edited = copy_edit(text, a.kind, cap, png, a.kind, text_bsky, a.date)
-    if len(text) + text.count("⬇") > 280:  # X counts most emoji as 2
-        sys.exit(f"caption is {len(text)} chars; X allows 280")
-    # each platform on its own: one failing never blocks the other, and a platform already
-    # recorded in the marker file is never posted twice
-    failed, new = [], False
-    for name, fn in (("x", x_post), ("bluesky", bsky_post)):
-        if done.get(name):
-            log(f"[{name}] already posted: {done[name]}")
-            continue
-        try:
-            url = fn(png, text if name == "x" else (text_bsky or text), alt, live)
-            if url:
-                done[name] = url
-                new = True
-        except requests.HTTPError as e:
-            r = e.response
-            if r is not None and r.status_code == 402:
-                log(f"[{name}] not posted: X API credits are used up. Add credits at https://console.x.com")
-            else:
-                log(f"[{name}] FAILED: {e} {r.text[:300] if r is not None else ''}")
-                failed.append(name)
-        except Exception as e:
-            log(f"[{name}] FAILED: {e!r}")
-            failed.append(name)
-    if live and new:
-        done["updated_at"] = dt.datetime.now(dt.timezone.utc).isoformat()
-        done["copy_editor"] = edited
-        mark.parent.mkdir(parents=True, exist_ok=True)
-        mark.write_text(json.dumps(done, indent=2, ensure_ascii=False) + "\n")
-        log(f"wrote {mark.relative_to(ROOT)}")
+    failed = post_one(png, cap["text"], cap["alt"], mark, live, text_bsky=cap.get("text_bsky"), cap=cap, kind=a.kind, date=a.date)
     if failed:
         sys.exit(f"failed: {', '.join(failed)}")
 
 
-def post_one(png, text, alt, mark, live, text_bsky=None, extra=None, cap=None, kind="post"):
+def post_one(png, text, alt, mark, live, text_bsky=None, extra=None, cap=None, kind="post", date=None):
     """Post one graphic to each platform, skipping any platform already recorded in `mark`. Returns failed platforms.
     Every caption goes through the Copy Editor gate first (cap = the caption dict, for its facts/headline)."""
     done = json.load(open(mark)) if mark.exists() else {}
+    full = png; png, lead_alt, extra, reply = with_phone(kind, date, png, alt, extra) if date and kind in REPLY_TEXT else (png, alt, extra, [])
     if done.get("x") and done.get("bluesky"):
-        log(f"already posted on both platforms: {mark.relative_to(ROOT)}"); return []
+        if not (live and reply and done.get("phone") and not (done.get("x_reply") and done.get("bluesky_reply"))):
+            log(f"already posted on both platforms: {mark.relative_to(ROOT)}"); return []
+        failed = phone_reply(done, kind, reply)   # catch-up run: only the reply is missing
+        mark.write_text(json.dumps(done, indent=2, ensure_ascii=False) + "\n"); return failed
     text = no_mentions(text); text_bsky = no_mentions(text_bsky) if text_bsky else None
-    text, text_bsky, edited = copy_edit(text, mark.stem, {**(cap or {}), "alt": alt}, png, kind, text_bsky)
+    text, text_bsky, edited = copy_edit(text, mark.stem, {**(cap or {}), "alt": alt}, full, kind, text_bsky, date)
     if len(text) + text.count("⬇") > 280:  # X counts most emoji as 2
         sys.exit(f"caption is {len(text)} chars; X allows 280")
     failed, new = [], False
@@ -389,9 +402,12 @@ def post_one(png, text, alt, mark, live, text_bsky=None, extra=None, cap=None, k
             log(f"[{name}] already posted: {done[name]}")
             continue
         try:
-            url = fn(png, text if name == "x" else (text_bsky or text), alt, live, extra=extra)
+            url = fn(png, text if name == "x" else (text_bsky or text), lead_alt, live, extra=extra)
             if url:
                 done[name] = url; new = True
+                if live and reply:
+                    done["phone"] = True
+                    if name == "bluesky": done["bsky_ref"] = dict(BSKY_LAST)
         except requests.HTTPError as e:
             r = e.response
             if r is not None and r.status_code == 402:
@@ -400,11 +416,16 @@ def post_one(png, text, alt, mark, live, text_bsky=None, extra=None, cap=None, k
                 log(f"[{name}] FAILED: {e} {r.text[:300] if r is not None else ''}"); failed.append(name)
         except Exception as e:
             log(f"[{name}] FAILED: {e!r}"); failed.append(name)
+    def save():
+        mark.parent.mkdir(parents=True, exist_ok=True)
+        mark.write_text(json.dumps(done, indent=2, ensure_ascii=False) + "\n")
+    if live and reply and done.get("phone"):
+        save()   # the main post is on record before the reply is tried
+        failed += phone_reply(done, kind, reply); new = True
     if live and new:
         done["updated_at"] = dt.datetime.now(dt.timezone.utc).isoformat()
         done["copy_editor"] = edited
-        mark.parent.mkdir(parents=True, exist_ok=True)
-        mark.write_text(json.dumps(done, indent=2, ensure_ascii=False) + "\n")
+        save()
         log(f"wrote {mark.relative_to(ROOT)}")
     return failed
 

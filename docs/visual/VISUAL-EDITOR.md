@@ -65,8 +65,12 @@ A phone card is 1080 x 1350 (4:5), or 1080 x 1440 (3:4) when a table needs the r
 - `visual/cards.py` refuses any card with text under 16 px or anything past the edge, the same way the NFL
   renderer refuses overlaps.
 
-How to post them (a suggestion for Eric, nothing is wired up):
-- X and Bluesky: the best phone card alone in the post, and the full graphic as the first reply ("Full breakdown").
+How they post: NHL and NBA Tonight and the NHL, NBA and NFL standings cards are approved (Eric, Dec 22) and built by
+`visual/phone/live.py` in the posting workflows, from the same numbers as the full page.
+- X and Bluesky: `PHONE_MODE` in `social/post.py` decides. "reply": the first card alone in the post, the other cards and the
+  full graphic in a reply. "album": all in one post, phone cards first. "cards": phone cards only.
+- If a card can't be built, the full graphic posts alone and the run shows a warning.
+Still a suggestion, nothing wired up:
 - Instagram: a carousel, phone cards first and the full graphic last, all in the same shape. JPEG files.
 - Reels and TikTok: `visual.loop` also writes 9:16 frames with each card inside the safe area (the top 220 px and
   bottom 420 px are covered by app buttons).

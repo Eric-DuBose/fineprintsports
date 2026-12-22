@@ -87,6 +87,26 @@ jobs:
           echo "game=${GAME:-${{ inputs.game }}}" >> "$GITHUB_OUTPUT"
           echo "Plan: $KIND for $D in $MODE mode"
 
+      - name: Fonts (Lora, Inter)
+        if: steps.plan.outputs.kind == 'standings' || steps.plan.outputs.kind == 'tonight'
+        run: |
+          mkdir -p ~/.local/share/fonts
+          cd ~/.local/share/fonts
+          for f in "Lora%5Bwght%5D.ttf" "Lora-Italic%5Bwght%5D.ttf"; do
+            curl -fsSL -o "${f//%5B/[}" "https://github.com/google/fonts/raw/main/ofl/lora/$f"
+          done
+          curl -fsSL -o inter.zip https://github.com/rsms/inter/releases/download/v4.1/Inter-4.1.zip
+          unzip -qo inter.zip -d inter && find inter -name "*.ttf" -path "*extras/ttf*" -exec cp {} . \; ; rm -rf inter inter.zip
+          fc-cache -f >/dev/null
+
+      - run: pip install pandas==2.2.3 numpy
+        if: steps.plan.outputs.kind == 'standings' || steps.plan.outputs.kind == 'tonight'
+
+      - name: Phone cards (visual/phone/live.py)   # a failure here warns and the full graphic posts alone
+        if: steps.plan.outputs.kind == 'standings' || steps.plan.outputs.kind == 'tonight'
+        continue-on-error: true
+        run: python -m visual.phone.live ${{ steps.plan.outputs.kind }} ${{ steps.plan.outputs.date }}
+
       - name: Post
         if: steps.plan.outputs.kind != 'skip'
         env:

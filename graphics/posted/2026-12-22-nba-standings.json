@@ -1,0 +1,12 @@
+{
+  "x": "https://x.com/i/status/2135406935147221146",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5bgqem4yc2q",
+  "updated_at": "2026-12-22T16:07:44.199280+00:00",
+  "copy_editor": {
+    "verdict": "PASS",
+    "problems": [],
+    "before": "NBA standings through Dec 21\n\nThe Spurs (25-6) lead the West, and the Celtics (21-8) lead the East. Boston has won nine straight, the hottest run in the league.\n\n#FinePrintSports #NBA #DifferentHere #PorVida",
+    "after": "NBA standings through Dec 21\n\nThe Spurs (25-6) lead the West, and the Celtics (21-8) lead the East. Boston has won nine straight, the hottest run in the league.\n\n#FinePrintSports #NBA #DifferentHere #PorVida",
+    "model": "claude-sonnet-5-5"
+  }
+}

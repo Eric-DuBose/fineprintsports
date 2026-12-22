@@ -235,7 +235,7 @@ def panel(div, teams):
         <thead><tr>
           <th>#</th><th class="tm">Team</th><th>W-L-OTL</th><th>RW</th>
           <th class="pts">PTS</th><th class="p321">3-2-1</th>
-          <th>REG</th><th>OT</th><th>SO</th><th>3-2-1 #</th>
+          <th>REG</th><th>OT</th><th>SO</th><th>RANK</th>
         </tr></thead>
         <tbody>{''.join(rows)}</tbody>
       </table>
@@ -284,6 +284,8 @@ def render(divs, through, out_png, theme="midnight"):
     css = (ROOT / "templates" / "style.css").read_text()  # base layout
     if th["css"] != "style.css":
         css += "\n" + (ROOT / "templates" / th["css"]).read_text()  # theme overrides
+    if theme == "pressbox":
+        css += "\n" + (ROOT / "templates/nhl_standings.css").read_text()   # this graphic only; NBA and NFL share pressbox.css
     allt = [t for ts in divs.values() for t in ts]
     for key, hk in (("pts", "h_pts"), ("p321", "h_321")):
         lo, hi = min(t[key] for t in allt), max(t[key] for t in allt)

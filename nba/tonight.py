@@ -130,7 +130,8 @@ XM = ROOT / "data" / "xmargin.csv"
 
 
 def xmargins():
-    """Expected margin from shots taken, per final (cached in nba/data/xmargin.csv, only new games are computed)."""
+    """Expected margin per final, the same number the game recap prints (models.replay_points; cached in nba/data/xmargin.csv,
+    only new games are computed)."""
     import models as M
     done = {}
     if XM.exists():
@@ -138,8 +139,8 @@ def xmargins():
     new = [g for g in M.GAMES.itertuples() if str(g.game_id) not in done]
     for g in new:
         try:
-            e = M.expected_points(g.game_id)
-            done[str(g.game_id)] = e[g.home]["xpts"] - e[g.away]["xpts"]
+            e = M.replay_points(g.game_id)
+            done[str(g.game_id)] = e[g.home] - e[g.away]
         except Exception as err:  # noqa: BLE001  (a game with no shot data is skipped, and the skip is logged)
             print(f"xmargin: skipped {g.game_id} ({g.away} at {g.home}, {g.date_et}): {type(err).__name__} {err}")
     if new:

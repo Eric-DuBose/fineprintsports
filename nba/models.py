@@ -10,7 +10,7 @@
   game_score          Hollinger Game Score
 Run `python nba/models.py` to print the validation report (rating accuracy walk-forward, WP calibration, box checks).
 """
-import re, math, pathlib
+import json, re, math, pathlib
 import numpy as np, pandas as pd
 
 ROOT = pathlib.Path(__file__).resolve().parent
@@ -330,27 +330,45 @@ def shots():
     return sh
 
 
-_XFG = None
-def xfg_table(k=40):
+def fit_xfg(k=40):
     """Expected FG% by shot family and distance band, shrunk toward the distance band's rate (k shots of prior)."""
+    sh = shots(); band = sh.groupby("db").made.mean()
+    c = sh.groupby(["db", "fam"]).made.agg(["sum", "count"]).reset_index()
+    c["xfg"] = (c["sum"] + k * c.db.map(band)) / (c["count"] + k)
+    return c.set_index(["db", "fam"]).xfg, band
+
+
+# The rates behind expected points are locked for the season, so a finished game's number never changes as later games
+# are added (nba/replay_rates.py writes the file; no file, no number: it stops with an error).
+SEASON = "2026-27"
+RATES_FILE = ROOT / "ref" / f"replay_rates_{SEASON.replace('-', '_')}.json"
+_RATES = None
+def rates():
+    global _RATES
+    if _RATES is None: _RATES = json.loads(RATES_FILE.read_text())
+    return _RATES
+
+
+_XFG = None
+def xfg_table():
+    """The season's locked expected FG%: ({(distance band, shot family): rate}, {distance band: rate})."""
     global _XFG
-    if _XFG is None:
-        sh = shots(); band = sh.groupby("db").made.mean()
-        c = sh.groupby(["db", "fam"]).made.agg(["sum", "count"]).reset_index()
-        c["xfg"] = (c["sum"] + k * c.db.map(band)) / (c["count"] + k)
-        _XFG = (c.set_index(["db", "fam"]).xfg, band)
+    if _XFG is None: _XFG = ({(d, f): v for d, f, v in rates()["cells"]}, rates()["band"])
     return _XFG
 
 
+def ft_rates():
+    """The season's locked free throw rates: ({player_id: rate}, league rate for anyone not listed)."""
+    return rates()["ft"], rates()["ft_league"]
+
+
 def expected_points(gid):
-    """Points each team 'should' have scored from the shots it took (house xFG) and its free throws (shooters' season FT%)."""
+    """Points each team 'should' have scored from the shots it took (house xFG) and its free throws (each shooter's locked FT%)."""
     tab, band = xfg_table()
     sh = shots(); sh = sh[sh.game_id == str(gid)].copy()
     sh["xfg"] = [tab.get((d, f), band[d]) for d, f in zip(sh.db, sh.fam)]
     sh["xpts"] = sh.xfg * sh.pts_att
-    global _FTP
-    if _FTP is None: _FTP = ft_pct_season()
-    ftp, lgft = _FTP
+    ftp, lgft = ft_rates()
     pb = PB[(PB.game_id == str(gid)) & PB.FT.notna()].copy()
     pb[["ftm", "fta"]] = pb.FT.apply(lambda s_: pd.Series(mk(s_)))
     pb["xft"] = pb.fta * pb.player_id.map(ftp).fillna(lgft)
@@ -374,7 +392,7 @@ def chances():
     """{game_id: {team: [possession, ...]}}, each possession a list of (kind, make rate, points, made) in order."""
     global _CH
     if _CH is not None: return _CH
-    tab, band = xfg_table(); ftp, lgft = ft_pct_season(); sh = shots()
+    tab, band = xfg_table(); ftp, lgft = ft_rates(); sh = shots()
     xf = {i: tab.get((d, f), band[d]) for i, d, f in zip(sh.index, sh.db, sh.fam)}
     out, gid, cur, orb = {}, None, None, None; p = plays()
     for ix, g, t, ty, who, v, made in zip(p.index, p.game_id, p.team, p.type.astype(str), p.p1, p.pts_att, p.scoring):
@@ -392,18 +410,14 @@ def chances():
     _CH = out; return out
 
 
-_SCV = None
-def second_chance():
+def fit_second_chance():
     """League points scored later in the same possession after a missed shot, per miss."""
-    global _SCV
-    if _SCV is None:
-        n = pts = 0
-        for g in chances().values():
-            for poss in (q for t in g.values() for q in t):
-                for k, z in enumerate(poss):
-                    if z[0] == "s" and not z[3]: n += 1; pts += sum(y[2] for y in poss[k + 1:] if y[3])
-        _SCV = pts / n
-    return _SCV
+    n = pts = 0
+    for g in chances().values():
+        for poss in (q for t in g.values() for q in t):
+            for k, z in enumerate(poss):
+                if z[0] == "s" and not z[3]: n += 1; pts += sum(y[2] for y in poss[k + 1:] if y[3])
+    return pts / n
 
 
 def _replay(poss, extra):
@@ -428,14 +442,14 @@ def _replay(poss, extra):
 
 def replay_points(gid):
     """Average points each team scores when the game's shots are replayed possession by possession."""
-    ex = second_chance()
+    ex = rates()["second_chance"]
     return {t: float(sum((d := _replay(q, ex)) @ np.arange(len(d)) for q in qs)) for t, qs in chances()[str(gid)].items()}
 
 
 def replay_margin(gid, team):
     """Every final margin the replay can produce and its exact chance, from `team`'s side, and the share of replays `team`
     wins (ties count half)."""
-    ex = second_chance(); score = {}
+    ex = rates()["second_chance"]; score = {}
     for t, qs in chances()[str(gid)].items():
         tot = np.array([1.0])
         for q in qs: tot = np.convolve(tot, _replay(q, ex))

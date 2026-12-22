@@ -28,8 +28,11 @@ Format:
   points a game against 225.4 real. In-sample make rates; season-to-date rates gave 1.06 [0.79, 1.34] before the last fix.
 - Known exception: two of four bins miss by more than 5 points (50 to 60% won 47% of 150 games; 70 to 80% won 82% of
   107). Review read it as noise. Recheck at about 600 games.
+- Locked: the make rates used to be refitted whenever games were added. Of 226 games through Nov 19, 37 would print a
+  different percentage today and 4 would favor the other team. The rates now sit in nba/ref/replay_rates_2026_27.json
+  for the whole season (424 games, through Dec 21); a finished game's number cannot move. tests/test_replay_locked.py.
 - Posts affected: NBA game recap, new layout; Eric OK: Dec 22 2026. No percentage prints before 50 games are played.
-  The tonight card and website still use the older shot-by-shot expected points.
+  Tonight card, "Shot quality" row: now averages the recap's own expected margins (was the older shot-by-shot count).
 - Rolled back if: at 600 games the slope interval no longer contains 1.
 
 ## 2026-12-22 · NHL recap: faceoff chances counted within 10 seconds · PR 173

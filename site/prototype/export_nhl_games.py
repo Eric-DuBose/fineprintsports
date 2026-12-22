@@ -10,14 +10,16 @@ import json, math, os, pathlib, pickle, runpy, sys
 import pandas as pd
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT)); sys.path.insert(0, str(ROOT / "nhl/game"))
+sys.path.insert(0, str(ROOT)); sys.path.insert(0, str(ROOT / "nhl/game")); sys.path.insert(0, str(ROOT / "site/scripts/export"))
 import xg, pregame, gamedata  # noqa: E402
+import nhl_recap  # noqa: E402  (the posted recap's panels and their deeper layers: site/scripts/export/nhl_recap.py)
 
 d0, d1, out = sys.argv[1], sys.argv[2], pathlib.Path(sys.argv[3])
 (out / "games").mkdir(parents=True, exist_ok=True)
 G = pd.read_csv(ROOT / "nhl/game/data/games_20262027.csv")
+DATES = dict(zip(G.game_id.astype(int), G.date))
 G = G[(G.date >= d0) & (G.date <= d1) & (G.state == "OFF")].sort_values(["date", "start_utc"])
-FIRST = int(G.game_id.min())
+FIRST = int(G.game_id.min()); LAST = int(G.game_id.max())
 
 EV = xg.load(); xg.load = lambda *a, **k: EV
 _F = {}; _of = xg.features
@@ -91,6 +93,10 @@ for gm in G.itertuples():
         linescore={ab[k]: v for k, v in F["linescore"].items()}, league_gsax=[r(v, 2) for v in F["league_gsax"]],
         facts=facts, copy=M["COPY"], auto=M["auto_copy"](), auto_verdict=M["verdict_line"](), zones=ZONES,
         posted=dict(text=pc.get("text"), headline=pc.get("headline")) if pc else None)
+    try:
+        rec["v10"] = nhl_recap.extras(M, F, SH, LAST, DATES)
+    except Exception as e:   # the page falls back to its older sections for this game
+        import traceback; traceback.print_exc(); print(gid, "v10 sections FAILED", repr(e))
     (out / "games" / f"{gid}.json").write_text(json.dumps(rec, separators=(",", ":"), default=str))
     index.append(dict(id=gid, date=gm.date, home=h, away=a, hs=F["H"]["score"], as_=F["A"]["score"], ot=F["outcome"],
                       pre_home=r(F["pre_home"]), dtw_home=r(F["dtw_home"]), xg={h: r(sum(x[3] for x in F["SH"]), 2), a: r(sum(x[3] for x in F["SA"]), 2)},

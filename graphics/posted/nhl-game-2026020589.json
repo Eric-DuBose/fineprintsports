@@ -1,0 +1,19 @@
+{
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5aeraixrv2z",
+  "updated_at": "2026-12-22T05:59:46.213016+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "The story gives the result a rationale but never says what happened: Vegas won 4-1 with a 3-0 lead after the first period, which is the hook the graphic is built around.",
+      "The closing sentence is filler that just describes the graphic and doesn't give a casual fan a reason to open it.",
+      "The 61% pregame favorite figure checks against the facts, but it is leading with a number that's only meaningful with the upset framing, which the draft doesn't state.",
+      "rewrite rejected: over length: 288 > 280",
+      "rewrite rejected: over 280 characters",
+      "Earlier rewrite was over the length limit (288 characters).",
+      "Original story only restates the shot count and pregame odds and says nothing about what happened. The hook should be the 3-0 first period and Hill's 34 saves."
+    ],
+    "before": "Game of the Night: Golden Knights 4, Hurricanes 1\n\nCarolina outshot Vegas 35-25 and was the 61% pregame favorite. The graphic shows every shot in order and how the win chance moved.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #CarolinaCulture #VegasBorn",
+    "after": "Game of the Night: Golden Knights 4, Hurricanes 1\n\nVegas led 3-0 after the first period and never trailed. Carolina outshot them 35-25, but Adin Hill stopped 34 of 35.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #CarolinaCulture #VegasBorn",
+    "model": "claude-sonnet-5-5"
+  }
+}

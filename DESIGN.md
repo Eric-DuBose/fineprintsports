@@ -21,6 +21,8 @@ The list of every graphic, with its script and whether Eric has locked the layou
 
 Team names: each team's primary color, darkened in HSL only until it reaches 4.5:1 contrast on Paper
 (`team_ink()` in `build.py`). Black/white primaries fall back to the secondary color.
+Two teams on one graphic never print in lookalike colors: `team_colors.py` swaps one or both to another brand color, a brighter
+shade or black, and `tests/test_team_colors.py` checks every NHL, NBA and NFL matchup.
 
 ## Type
 - **Display serif:** Lora 700 — headline, division names, team names. Leaders and the hero name in *italic*.

@@ -34,6 +34,7 @@ CONF_OF = {t: d[:3] for t, d in DIV_OF.items()}
 # official team slogan hashtags: one table for every NFL post (nfl/run.py)
 sys.path.insert(0, str(ROOT))
 from run import TAG  # noqa: E402
+from inks import game_inks  # noqa: E402
 
 PAPER, INK = "#F4EFE6", "#1A1612"
 TEAMS = pd.read_csv(ROOT / "ref/teams.csv").sort_values("season").drop_duplicates("team", keep="last").set_index("team")
@@ -48,47 +49,10 @@ def _lum(rgb):
     r, g, b = map(f, rgb); return .2126 * r + .7152 * g + .0722 * b
 def _con(a, b): la, lb = sorted([_lum(_hx(a)), _lum(_hx(b))], reverse=True); return (la + .05) / (lb + .05)
 def _hued(c): r, g, b = _hx(c); return max(r, g, b) - min(r, g, b) >= .08
-def _lab(c):
-    r, g, b = [(v / 12.92 if v <= .04045 else ((v + .055) / 1.055) ** 2.4) for v in _hx(c)]
-    x, y, z = (.4124 * r + .3576 * g + .1805 * b) / .95047, .2126 * r + .7152 * g + .0722 * b, (.0193 * r + .1192 * g + .9505 * b) / 1.08883
-    f = lambda t: t ** (1 / 3) if t > .008856 else 7.787 * t + 16 / 116
-    return (116 * f(y) - 16, 500 * (f(x) - f(y)), 200 * (f(y) - f(z)))
-def delta_e(a, b): return math.dist(_lab(a), _lab(b))
 
-
-def ink_hex(c):
-    if not _hued(c):
-        return INK
-    r, g, b = _hx(c); h, l, s = colorsys.rgb_to_hls(r, g, b)
-    if _lum((r, g, b)) < .012 and s > .15: l = max(l, .26)
-    hexc = lambda: "#%02x%02x%02x" % tuple(int(v * 255) for v in colorsys.hls_to_rgb(h, l, s))
-    while _con(hexc(), PAPER) < 4.5 and l > .05: l -= .02
-    return hexc()
-
-
-def pair_colors(a, h, min_de=32):
-    """Display colors for the two teams in one game. When their usual colors look alike (Chiefs and Bengals, Falcons and
-    Browns), switch the team that needs the smaller change to one of its secondary colors so the two can be told apart."""
-    def opts(t):
-        o = [ink(t)]
-        for k in ("color2", "color3", "color4"):
-            c = TC[k].get(t)
-            if isinstance(c, str) and c.startswith("#"):
-                v = ink_hex(c)
-                if v not in o: o.append(v)
-        if INK not in o: o.append(INK)
-        return o
-    A, H = opts(a), opts(h)
-    if delta_e(A[0], H[0]) >= min_de:
-        return A[0], H[0]
-    best = None
-    for i, ca in enumerate(A):
-        for j, ch in enumerate(H):
-            de = delta_e(ca, ch)
-            if de >= min_de:
-                key = ((i > 0) + (j > 0), i + j, -de)
-                if best is None or key < best[0]: best = (key, ca, ch)
-    return (best[1], best[2]) if best else (A[0], H[-1] if delta_e(A[0], H[-1]) > delta_e(A[0], H[0]) else H[0])
+def pair_colors(a, h):
+    """Display colors for the two teams in one game: their usual colors unless those clash (team_colors.py has the rule)."""
+    return game_inks(a, h, usual=ink)
 
 
 def ink(t):

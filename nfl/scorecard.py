@@ -31,11 +31,9 @@ logo=lambda t,h:f'<img src="{(R/"assets/logos/nfl_full"/(t+".png")).as_uri()}" s
 AB=lambda t:'LAR' if t=='LA' else t
 f1=lambda v:'pick' if v==0 else f'{v:+g}'.replace('-','\u2212')
 def ats(p,x):
-    """side taken = score pick's home margin against the closing line; None when they are equal"""
+    """the score pick against the closing line; None when they are equal"""
     m=(p[1]-p[3])*(1 if p[0]==x.home else -1)
-    if m==x.line: return None,None
-    home=m>x.line; c=x.fh-x.fa-x.line
-    return ((x.home,-x.line) if home else (x.away,x.line)),('P' if c==0 else 'W' if (c>0)==home else 'L')
+    return PR.spread_result(m,x.line,x.fh-x.fa) or None
 COL={'W':'#45AD72','L':'#B3261E'}
 def light(r): return f'<svg class=sh width=24 height=24 viewBox="0 0 24 24"><circle cx=12 cy=12 r=11 fill="{COL.get(r,"#CFC6B5")}"/></svg>'
 tot={k:{'su':[],'ats':[]} for k in 'me'}; rows=''; led=L.set_index('game_id')
@@ -44,7 +42,7 @@ for x in X.itertuples():
     ep=(x.home,int(x.home_score),x.away,int(x.away_score)) if x.home_score>x.away_score else (x.away,int(x.away_score),x.home,int(x.home_score))
     cells=''
     for k,p in (('m',E.model_score_pick(x.game_id)),('e',ep)):
-        su='T' if tie else 'W' if p[0]==win else 'L'; side,a=ats(p,x); tot[k]['su'].append(su); tot[k]['ats'].append(a)
+        su='T' if tie else 'W' if p[0]==win else 'L'; a=ats(p,x); tot[k]['su'].append(su); tot[k]['ats'].append(a)
         assert k=='e' or led.loc[x.game_id,'pick']==p[0]
         cells+=f'<td class=b>{logo(p[0],32)}<span class=p>{p[1]}-{p[3]}</span></td><td class=c>{light(su)}</td><td class=c>{light(a)}</td>'
     fav,ln=(x.home,-x.line) if x.line>0 else (x.away,x.line)
@@ -58,6 +56,10 @@ n0=len(D[D.week<TRACKED]); e0=round(PRIOR*n0); e0=(e0,n0-e0)          # his perc
 XA=E.grade(E.load(2026),G,L); XA=XA[(XA.week<=wk)&XA.eric_su.notna()]; ew=int(XA.eric_su.sum()); eall=(e0[0]+ew,e0[1]+len(XA)-ew)
 mall,mpr=rec(D[D.week<=wk]),rec(D[D.week<TRACKED])
 su={k:cnt(tot[k]['su']) for k in 'me'}; at={k:cnt(tot[k]['ats']) for k in 'me'}
+# the Wednesday preview prints the same record (pick_record.posted_record): stop if the two ever differ
+R_=PR.posted_record(G,2026,wk+1)["last"]
+for mine,theirs in ((su['m'][2],R_["su"]),(at['m'][2],R_["ats"].removesuffix("-0"))):
+    if mine!=theirs: sys.exit(f'Week {wk}: the scorecard has the model at {mine}, the pick record has {theirs}')
 def box(t,a,b,wa,wb,sub=('','')):
     q=lambda n,v,w,s:f'<div><span class=who>{n}</span><b class="{"up" if w else ""}">{v}</b><span class=pc>{s}</span></div>'
     return f'<div class=x><h2>{t}</h2><div class=two>{q("Model",a,wa>=wb,sub[0])}{q("Eric",b,wb>=wa,sub[1])}</div></div>'

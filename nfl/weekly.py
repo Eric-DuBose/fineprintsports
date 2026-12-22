@@ -662,6 +662,7 @@ def eric_for_week(wk):
 
 def schedule(games_csv, date, out):
     global SIM_NOW, STATS
+    from visual.phone import nfl_week as NW
     g = load(games_csv)
     d0 = dt.date.fromisoformat(date)
     up = g[~g.done & (pd.to_datetime(g.gameday).dt.date >= d0)]
@@ -685,6 +686,7 @@ def schedule(games_csv, date, out):
 
     SP = {}   # model score pick per game, saved in the JSON so recaps can show it next to Eric's (nfl/eric_picks.py)
     rows, cur, picks, games_html = [], None, [], []
+    card_games = []   # what the phone cards print (visual/phone/nfl_week.py)
     posted = []   # the lines this preview prints; locked into the pick ledger the first time it posts live (pick_record.lock_posted)
 
     def rk(r_):
@@ -730,6 +732,8 @@ def schedule(games_csv, date, out):
         ca, ch = pair_colors(x.away_team, x.home_team)
         cols = {x.away_team: ca, x.home_team: ch}
         teams = (x.away_team, x.home_team)
+        card_games.append({"game_id": x.game_id, "date": x.gameday, "time": f"{t12} {'PM' if hh >= 12 else 'AM'}", "away": x.away_team, "home": x.home_team, "pick": fav, "p": round(max(p, 1 - p), 4),
+                           "score": [int(w_), int(l_)], "ours": posted[-1]["our_line"], "market": posted[-1]["market_line"], "swing": gm["swing"]})
         tl = "".join(f'<div>{badge(rec[t])}{logo(t)}<b class="tn" style="color:{cols[t]}">{html.escape(NICK[t])}</b><span class="rc">({wl(rec[t])})</span></div>' for t in teams)
         fl = "".join(f"<div>{pill(t, gm)}</div>" for t in teams)
         sx = "".join(f'<div class="sx">{"".join(cell(t, k, nd) for t in teams)}</div>' for k, nd in
@@ -821,7 +825,8 @@ def schedule(games_csv, date, out):
            f"Game of the Week: {NICK[A]} at {NICK[H]}, {gday:%A}.")
     alt2 = (f"The Fine Print Week {wk} playoff scenarios: which teams can clinch a playoff spot or be eliminated with this week's results.")
     res = {"text": text, "alt": alt[:1000], "facts": facts, "headline": headline, "plain": plain,
-           "model": model_note(R_), "posted_picks": posted, "score_picks": SP}
+           "model": model_note(R_), "posted_picks": posted, "score_picks": SP,
+           "cards": NW.data(card_games, SIM_NOW, rec, STATS, best_id, lev)}
     if R_.get("shadow") is not None:   # availability model in shadow: its lines for the same games, never printed
         res["shadow"] = R_["shadow"]
     if parts[1]:

@@ -79,6 +79,11 @@ Weekly, Tuesday 11:00 AM ET, regular season only; the playoff version needs its 
 - Both final scores are heavy; the winner's is in the team color, the other in black. Column headers are centered.
 - The footnote does not print Eric's record from before Week 15 (his ask).
 
+## NFL Wednesday schedule phone cards (picked by Eric Dec 22 2026)
+- Four cards in his order: Game of the Week, every game (two cards), who needs it most. The full pages go to the website only.
+- `visual/phone/nfl_week.py` draws them from the numbers the full page saved, so the two always agree. Win chance prints as xx.x%.
+- "Who needs it most" lists up to eight teams by the gap between playoff chance with a win and with a loss; it is left out when fewer than three teams have a gap of 2 points.
+
 ## NFL phone cards: odds and clinching (approved Dec 22 2026)
 - "Who wins the Super Bowl?" prints the chances from Tuesday's standings page (`title_odds` in its JSON), never a new run.
 - "Who can clinch today" lists teams that today's games can settle first, then teams whose own game today is step one. It prints up to

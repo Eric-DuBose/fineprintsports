@@ -275,7 +275,7 @@ def bsky_post(png, text, alt, live, extra=None, reply=None):
 PHONE_MODE = "cards"   # Eric, Dec 22 2026: phone cards only; the full page goes to the website
 REPLY_TEXT = {"standings": "The other conference, and the full page with every division.", "tonight": "The rest of tonight, and the full page.",
               "nba-standings": "The other conference, and the full page.", "nba-tonight": "The rest of tonight, and the full page.",
-              "nfl-standings": "The other conference, and the full page with every division."}
+              "nfl-standings": "The other conference, and the full page with every division.", "nfl-schedule": "The rest of the week, and the full pages."}
 
 
 def phone_cards(kind, date):

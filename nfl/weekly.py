@@ -254,14 +254,21 @@ def team_stats(stats_csv, games):
     return out
 
 
-FIT_JS = """<script>addEventListener('load',()=>setTimeout(()=>{const bad=[];
+# Long names ("Commanders by 5.5", "Commanders (6-6-1)") step down in size until they fit their column; the schedule page
+# then fails the render if any still touches the next one.
+FIT_JS = """<script>addEventListener('load',()=>{const cells=[...document.querySelectorAll('.g .tl>div,.g .stk>div,.g .pk')];
+const wide=e=>{const c=(e.closest('.stk,.tl')||e).getBoundingClientRect(),r=document.createRange();r.selectNodeContents(e);
+const b=r.getBoundingClientRect();return b.width&&(b.right>c.right-3||b.left<c.left+(e.closest('.tl')?0:3))};
+cells.forEach(e=>{const parts=[e,...e.querySelectorAll('b,.rc')];for(let k=0;k<14&&wide(e);k++)
+parts.forEach(p=>{p.style.fontSize=(parseFloat(getComputedStyle(p).fontSize)*.98)+'px'})});
+setTimeout(()=>{const bad=cells.filter(wide).map(e=>'cell too wide '+e.textContent.slice(0,30));
 document.querySelectorAll('.top').forEach(t=>{const k=[...t.children].filter(e=>e.getBoundingClientRect().width>0);
 for(let i=0;i<k.length;i++){const a=k[i].getBoundingClientRect();
 if(a.right>t.getBoundingClientRect().right+1||a.left<t.getBoundingClientRect().left-1)bad.push('overflow '+k[i].className+k[i].tagName);
 if(k[i].scrollWidth>k[i].clientWidth+1)bad.push('clipped '+k[i].tagName);
 for(let j=i+1;j<k.length;j++){const b=k[j].getBoundingClientRect();
 if(a.left<b.right-1&&b.left<a.right-1&&a.top<b.bottom-1&&b.top<a.bottom-1)bad.push('overlap '+k[i].tagName+'/'+k[j].tagName+' '+k[i].textContent.slice(0,20))}}});
-document.body.setAttribute('data-fit-problems',bad.join('; '))},300))</script>"""
+document.body.setAttribute('data-fit-problems',bad.join('; '))},300)})</script>"""
 
 
 def shot(body, out, css_extra="", h_px=1500, w_px=1200):
@@ -449,7 +456,7 @@ def model_note(R):
 
 def pc(x, nd=0):
     v = x * 100
-    if v >= 99.95: return "100%" if nd == 0 and v >= 99.5 else ">99.9%"
+    if x < 1 and v >= (99.5 if nd == 0 else 99.95): return ">99%" if nd == 0 else ">99.9%"   # 100% only when every simulation agrees
     if 0 < v < (0.5 if nd == 0 else 0.05): return "<1%" if nd == 0 else "<0.1%"
     return f"{v:.{nd}f}%"
 
@@ -513,7 +520,7 @@ def standings(games_csv, date, out):
         <span>Odds from {N_SIM:,} simulations of the rest of the season and the playoffs</span></div>
         <div class="ocols">{odds("AFC")}{odds("NFC")}</div></div>
       <footer><div><span class="sb" style="margin-right:4px">1</span>division winner (seeds 1-4)<span style="margin:0 7px">·</span><span class="sb wc" style="margin-right:4px">5</span>wild card (5-7)
-          <span style="margin:0 7px">·</span><b>PROJ</b> most likely final record<br>
+          <span style="margin:0 7px">·</span><b>PROJ</b> average final record, rounded<br>
           <b>Ties in record</b> are broken by the NFL's procedure: head-to-head, division and conference record, common games, strength of victory and schedule, then points. Net touchdowns and the coin toss are left out.<br>
           Playoffs, #1 seed, conference and Super Bowl odds come from the same simulation.{('<br>' + FALLBACK_NOTE) if fallback(R_) else ''}</div>
         <div style="text-align:right;white-space:nowrap"><b>PROJ, odds</b> Fine Print season simulation<br>Data: nflverse</div></footer>
@@ -555,7 +562,7 @@ def standings(games_csv, date, out):
     except Exception as ex:
         print(f"Eric Equation line skipped ({ex})")
     alt = (f"The Fine Print NFL standings through Week {wk}: all eight divisions with record, win percentage, division record, "
-           f"points for and against, differential, streak, most likely final record and playoff odds, plus a Super Bowl odds table "
+           f"points for and against, differential, streak, average projected final record and playoff odds, plus a Super Bowl odds table "
            f"for each conference from {N_SIM:,} simulations. Top Super Bowl odds: "
            + ", ".join(f"{NICK[t]} {v['sb'] * 100:.0f} percent" for t, v in top) + "." + eq_alt)
     return {"text": text, "alt": alt[:1000], "facts": facts, "headline": headline, "plain": plain, "model": model_note(R_)}

@@ -1,7 +1,7 @@
 """NBA game recap one-pager (Press Box style), built on the house models in models.py.
 Usage: python3 nba/recap.py GAME_ID      (story copy from nba/stories/GAME_ID.json if present)
 Writes graphics/nba/<date>/NBA Recap AWAY at HOME.png and nba/raw/facts/GAME_ID.json (for the Reporter)."""
-import sys, json, math, colorsys, subprocess, pathlib
+import re, sys, json, math, colorsys, subprocess, pathlib
 import numpy as np, pandas as pd
 ROOT = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT)); sys.path.insert(0, str(ROOT.parent))
@@ -114,7 +114,6 @@ svg.append(f'<path d="{area_top}" fill="{COL[H]}" fill-opacity=".22"/><path d="{
 svg.append(f'<polyline points="{pts}" fill="none" stroke="{INK}" stroke-width="1.6" stroke-linejoin="round"/>')
 lx, ly = X(LOW.mins), Y(LOW.hwp)
 svg.append(f'<circle cx="{lx}" cy="{ly}" r="5" fill="none" stroke="{ACCENT}" stroke-width="2"/>')
-svg.append(f'<text x="{lx-8 if lx > 220 else lx+8}" y="{ly + (16 if LOW.hwp > .5 else -9)}" text-anchor="{'end' if lx > 220 else 'start'}" class="lowl" fill="{ACCENT}">{NICK[WIN]} low: {pct(low_w)}</text>')
 # numbered swings, nudged apart
 placed = []
 for k, (_, r) in enumerate(swings.iterrows(), 1):
@@ -123,13 +122,33 @@ for k, (_, r) in enumerate(swings.iterrows(), 1):
     placed.append((x, y))
     if abs(y - Y(r.hwp)) > 1: svg.append(f'<line x1="{x}" x2="{x}" y1="{Y(r.hwp)}" y2="{y}" stroke="{INK}" stroke-width="1.2"/><circle cx="{x}" cy="{Y(r.hwp)}" r="2.5" fill="{INK}"/>')
     svg.append(f'<circle cx="{x}" cy="{y}" r="10" fill="{INK}"/><text x="{x}" y="{y+4}" text-anchor="middle" class="num">{k}</text>')
+# the low-point label goes where it covers the fewest swing markers and the least of the line
+def _low_label():
+    txt = f"{NICK[WIN]} low: {pct(low_w)}"; w = 7.6 * len(txt); best = None
+    curve = [(X(m), Y(v)) for m, v in zip(CH.mins, CH.hwp)]
+    for i, (dx, dy) in enumerate(((-8, 0), (8, 0), (-8, -1), (8, -1), (-8, 1), (8, 1), (-8, 2), (8, 2), (-8, -2), (8, -2))):
+        x0 = lx + dx - (w if dx < 0 else 0); base = ly + {0: 4, -1: -14, 1: 22, 2: 52, -2: -44}[dy]
+        x1, y0, y1 = x0 + w, base - 12, base + 3
+        if x0 < PADL + 2 or x1 > W_ - PADR or y0 < PADT or y1 > H_ - PADB: continue
+        hits = sum(x0 - 12 < px < x1 + 12 and y0 - 11 < py < y1 + 11 for px, py in placed)
+        over = sum(x0 < px < x1 and y0 < py < y1 for px, py in curve)
+        key = (hits, over, i)
+        if best is None or key < best[0]: best = (key, lx + dx, base, "end" if dx < 0 else "start")
+    _, x, y, anchor = best or (None, lx - 8, ly - 14, "end")
+    return f'<text x="{x:.1f}" y="{y:.1f}" text-anchor="{anchor}" class="lowl" fill="{ACCENT}">{txt}</text>'
+svg.append(_low_label())
 svg.append("</svg>")
 CHART = "".join(svg)
 
 def _ck(c): c = str(c); return c if ":" in c else f"0:{int(float(c)):02d}"
 def _pl(p): return f"Q{p}" if p <= 4 else f"OT{p-4 if p > 5 else ''}"
 def clock(r): return f"{_pl(r.period)} {_ck(r.clock)}"
-def short(t): t = str(t).replace("\n", " "); return t if len(t) < 52 else t[:50].rsplit(" ", 1)[0] + "…"
+def short(t):
+    """A play in full, never cut off: the assist and filler words go first, then the line wraps."""
+    t = re.sub(r"\s+", " ", str(t)).replace(" 's ", "'s ").strip()
+    if len(t) > 36: t = re.sub(r"\s*\([^)]* assists?\)", "", t)
+    t = t.replace("three point jumper", "three").replace("three point ", "three ").replace("jump shot", "jumper")
+    return t.replace("-foot", "\u2011foot")   # keeps "24-foot" on one line
 swing_rows = []
 for k, (_, r) in enumerate(swings.iterrows(), 1):
     before = r.hwp - r.dwp
@@ -161,9 +180,10 @@ SHG = M.shots(); SHG = SHG[SHG.game_id == GID]
 CHN = {t: tw.loc[t, "fga"] + 0.44 * tw.loc[t, "fta"] for t in (H, A)}      # scoring chances: shots plus trips to the line
 PPC = {t: SC[t] / CHN[t] for t in (H, A)}
 more = max((H, A), key=lambda t: CHN[t]); better = max((H, A), key=lambda t: PPC[t])
-if more == better: where_head = f"{NICK[more]} got more shots and made them count."
-elif more == WIN: where_head = "More shots beat better shots."
-else: where_head = "Better shots beat more shots."
+if abs(PPC[H] - PPC[A]) < .015: where_head = f"{NICK[more]} got more chances. Both teams scored at the same rate."
+elif more == better: where_head = f"{NICK[more]} got more chances and made more of them count."
+elif more == WIN: where_head = "More chances beat better shooting."
+else: where_head = "Better shooting beat more chances."
 def dots(t):
     s_ = SHG[SHG.team == t].sort_values(["is3", "made"], ascending=[True, False]); c = COL[t]
     per, r_, gap = 43, 4.6, 12.1; out = []
@@ -221,7 +241,7 @@ def sequence():
             out.append(f'<rect x="{x0:.1f}" y="{yc-OFF-R-3:.1f}" width="{x1-x0:.1f}" height="{2*(OFF+R+3):.1f}" fill="{COL[rt]}" fill-opacity=".14"/>')
             if rb.mins <= q0 + qlen + 1e-6:   # label where the run ends: the score margin it left
                 m1, o1 = _sc(rb, rt); d = int(m1 - o1)
-                out.append(f'<text x="{x1:.1f}" y="{yc-OFF-R-5:.1f}" text-anchor="end" class="rl" fill="{COL[rt]}">{n_}–0 run · {rt} {"+" if d > 0 else "−" if d < 0 else ""}{abs(d) if d else "tied"}</text>')
+                out.append(f'<text x="{max(x1, X0 + 104):.1f}" y="{yc-OFF-R-5:.1f}" text-anchor="end" class="rl" fill="{COL[rt]}">{n_}–0 run · {rt} {"+" if d > 0 else "−" if d < 0 else ""}{abs(d) if d else "tied"}</text>')
         out.append(f'<line x1="{X0-4}" x2="{X1+4}" y1="{yc:.1f}" y2="{yc:.1f}" stroke="{INK}" stroke-opacity=".14"/>')
         for r in qd.itertuples():
             t = r.team; c = COL[t]; x = X[r.Index]; yy = yc + rail[t]
@@ -253,8 +273,8 @@ TGc = TG.assign(ch=TG.fga + 0.44 * TG.fta)
 dch = TGc.merge(TGc[["game_id", "team", "ch"]], on="game_id").query("team_x != team_y")
 gap_ch = CHN[more] - CHN[oth]; p_gap = float(((dch.ch_x - dch.ch_y).abs() >= gap_ch).mean())
 why = []
-if dto > 0: why.append(f"{dto} fewer turnovers ({int(tw.loc[more,'tov'])} to {int(tw.loc[oth,'tov'])})")
-if dorb > 0: why.append(f"{dorb} more offensive rebounds ({int(tw.loc[more,'orb'])} to {int(tw.loc[oth,'orb'])})")
+if dto > 0: why.append(f"{dto} fewer turnover{'s' if dto != 1 else ''} ({int(tw.loc[more,'tov'])} to {int(tw.loc[oth,'tov'])})")
+if dorb > 0: why.append(f"{dorb} more offensive rebound{'s' if dorb != 1 else ''} ({int(tw.loc[more,'orb'])} to {int(tw.loc[oth,'orb'])})")
 where_note = (f"<b>{NICK[more]} had {gap_ch:.0f} more scoring chances</b>" + (f" from {' and '.join(why)}" if why else "") +
               f", a bigger edge than in {100*(1-p_gap):.0f}% of games. "
               + (f"<b>{NICK[better]} scored {PPC[better]-PPC[more if better != more else oth]:.2f} more per chance.</b>" if better != more else ""))
@@ -331,7 +351,7 @@ def rotation(t):
     share = starters.mins.sum() / 240
     q = (M.PB.assign(m=pd.to_numeric(M.PB.MIN, errors="coerce").fillna(0)).groupby(["game_id", "team"])
          .apply(lambda x: x[x.starter == True].m.sum() / max(1, x.m.sum())))
-    return (f'<table class="rt"><colgroup><col style="width:158px"><col style="width:32px"><col style="width:32px"><col style="width:238px"><col><col></colgroup><tr><th style="color:{c}">{NICK[t].upper()}</th><th>MIN</th><th>PTS</th>'
+    return (f'<table class="rt"><colgroup><col style="width:148px"><col style="width:32px"><col style="width:32px"><col style="width:238px"><col style="width:40px"><col></colgroup><tr><th style="color:{c}">{NICK[t].upper()}</th><th>MIN</th><th>PTS</th>'
             f'<th class="tl"><span>1ST</span><span>2ND</span><span>3RD</span><span>4TH</span></th><th>+/−</th><th>WPA</th></tr>{"".join(rows)}</table>'), share, float((q < share).mean())
 ROT_W, SH_W, Q_W = rotation(WIN); ROT_L, SH_L, Q_L = rotation(LOSE)
 best = pb.sort_values("wpa", ascending=False).iloc[0]
@@ -435,7 +455,7 @@ svg text.num{{font:800 11px Inter;fill:{PAPER}}} svg text.lowl{{font:800 12px In
 .ffr{{padding:4px 0 3px;border-bottom:1px solid {INK}20}} .fq{{font-size:12.5px;margin-top:1px}} svg text.sl{{font:800 11.5px Inter}} svg text.nl{{font:800 13px Inter;fill:{INK}}} svg text.axl{{font:800 10.5px Inter;letter-spacing:.08em}}
 .rt{{width:100%;border-collapse:collapse;table-layout:fixed}} .rt td{{padding-top:2px!important;padding-bottom:2px!important}} .rt th{{font-size:11px;font-weight:800;letter-spacing:.05em;text-align:right;padding:2px 4px 4px;border-bottom:1.5px solid {INK};white-space:nowrap}} .rt th:first-child{{text-align:left}}
 .rt th.tl span{{display:inline-block;width:25%;text-align:center;color:{MUTED}}} .rt td{{padding:2px 4px;border-bottom:1px solid {INK}20;vertical-align:middle}}
-.rt .pn{{font-size:16px;overflow:hidden;text-overflow:ellipsis}} .rt .pn span{{display:inline;font-family:Inter;font-size:12px;font-weight:500}} .mn{{text-align:right;font-weight:700;font-size:14px}} .rt .wv{{font-size:14px;text-align:right}} .rt tr.bn td{{border-top:1.5px solid {INK}60;background:{INK}06}}
+.rt .pn{{font-size:15px;white-space:normal;line-height:1.05}} .rt .pn span{{display:inline;font-family:Inter;font-size:12px;font-weight:500}} .mn{{text-align:right;font-weight:700;font-size:14px}} .rt .wv{{font-size:14px;text-align:right}} .rt tr.bn td{{border-top:1.5px solid {INK}60;background:{INK}06}}
 .foot{{position:absolute;left:48px;right:48px;bottom:16px;border-top:1px solid {INK};padding-top:7px;display:flex;justify-content:space-between;gap:30px;font-size:11.5px;line-height:1.4}}
 </style></head><body>
 {masthead_html("basketball", right=None, center=when)}

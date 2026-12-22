@@ -71,6 +71,7 @@ def swing_html():
             p = wp_at(m + 0.02)
         else:  # non-goal swing (penalty, major, disallowed goal...): shown only when it moves win chance 4+ points
             p = wp_at(m + 0.02)
+            if abs(p - prev) < .04: continue   # a penalty on a goal's own clock time borrowed the goal's jump
         rows.append((clock(m), who if kind == "G" else f'<span class="pen">{who}</span>', f"{ga}-{gh}", p, tm, (p - prev) * 100))
         prev = p
     if F["outcome"] == "SO":   # a shootout winner is not a goal in the list: close the chart with the result
@@ -293,7 +294,7 @@ h1 .ot b{font-weight:900;font-size:30px;letter-spacing:.04em;margin-top:2px}
 .fp{background:#1A1612;color:#F4EFE6;padding:12px 16px;margin-top:10px}
 .fp h3{font-size:12px;letter-spacing:.2em;font-weight:800;color:#F2B8A8}.fp p{font-family:Lora,serif;font-size:18px;line-height:1.35;margin-top:5px}
 .sw-axis{display:grid;grid-template-columns:1fr auto 1fr;font-size:11px;font-weight:800;letter-spacing:.12em;margin:2px 0 4px 320px}
-.sw-axis span:nth-child(3){text-align:right}.sw-axis span:nth-child(2){color:#3B342C}
+.sw-axis span{white-space:nowrap}.sw-axis span:nth-child(3){text-align:right}.sw-axis span:nth-child(2){color:#3B342C}
 .sw-row{display:grid;grid-template-columns:78px 196px 40px 1fr 40px;align-items:center;min-height:31px;flex:1;border-bottom:1px solid #1A16121F;font-size:14px;font-weight:600}
 .sw-t{font-size:12.5px;font-weight:700;color:#3B342C}.sw-s{font-family:Lora,serif;font-weight:700;font-size:17px;text-align:center}
 .sw-bar{position:relative;height:16px;margin:0 6px}.sw-bar i{position:absolute;top:0;height:100%}.sw-bar i.mid{left:50%;width:1.5px;background:#1A1612;top:-9px;height:34px}
@@ -305,7 +306,7 @@ h1 .ot b{font-weight:900;font-size:30px;letter-spacing:.04em;margin-top:2px}
 .fpband{border-bottom:1px solid #1A1612;padding:10px 0 10px;margin:0;display:flex;gap:18px;align-items:baseline}
 .fpband h3{font-size:12px;letter-spacing:.2em;font-weight:800;color:#B4361B;white-space:nowrap}.fpband p{font-family:Lora,serif;font-size:19px;line-height:1.35;color:#1A1612}
 .calls{margin-top:10px}
-.pen{font-style:italic;font-weight:700;color:#1A1612}
+.pen{font-style:italic;font-weight:700;color:#1A1612;display:block;font-size:12.5px;line-height:1.12;padding:2px 0}
 .fo{display:grid;grid-template-columns:1fr;gap:3px;padding:6px 0;border-bottom:1px solid #1A161226}
 .fo-t{font-size:13.5px;font-weight:600}.fo-t b{font-weight:800}
 .fo-bar{display:flex;height:12px;background:#1A161210}.fo-bar i{display:block;height:100%}
@@ -461,6 +462,7 @@ _lw = (lambda m: 1 - wp_at(m)) if WIN_HOME else wp_at      # loser's win chance
 _first = -int(-GOALS[0][0] * 10 // 1) if GOALS else None   # first tenth of a minute at or after the first goal
 peak_m, peak = (max(((m / 10, _lw(m / 10)) for m in range(_first, max(_first + 1, int(min(END, 65) * 10) - 1))), key=lambda q: q[1])
                 if GOALS else (0.0, 0.0))
+PRE_L = _lw(0)   # the loser's chance at puck drop
 NUM = {0: "zero", 1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight", 9: "nine"}
 GSTAR = F["stars"][0]
 WHEN = {"OT": " in overtime", "SO": " in a shootout"}.get(F["outcome"], "")
@@ -480,7 +482,8 @@ def auto_copy():
     for pl, g, x in ((WP_, GW, XGW), (LP_, GL, XGL)):
         if g - x >= 1.0: fin.append(f"{pl} turned {x:.2f} expected goals into {NUM.get(g, g)}")
     s2 = (" and ".join(fin) + ". ") if fin else ""
-    peak_story = peak >= .65   # a loser who never got past two-in-three has no comeback story to tell
+    # a loser who never got past two-in-three has no comeback story; one who stood higher at puck drop has no "best" to claim
+    peak_story = peak >= .65 and peak > PRE_L
     gk = max((g for t in F["goalies"] for g in F["goalies"][t]), key=lambda g: abs(g["gsax"]))
     gk_story = abs(gk["gsax"]) >= 1.5
     s3 = (f"{LP_}'s win chance peaked at {peak * 100:.0f}% with {left_txt(peak_m)}." if peak_story else
@@ -625,7 +628,9 @@ def facts():
             "xg_5v5": {AP: round(sum(x[3] for x in F["SA"] if x[4] == "5v5"), 2), HP: round(sum(x[3] for x in F["SH"] if x[4] == "5v5"), 2)},
             "deserve_to_win_pct": {AP: DTW_A, HP: round(100 - DTW_A, 1)},
             "pregame_win_chance_pct": {AP: 100 - _pre_h, HP: _pre_h},   # as printed on the chart's puck-drop row
-            "loser_peak_win_chance": {"pct": round(peak * 100), "when": left_txt(peak_m)},
+            # only a true high for the whole game, puck drop included, is called a peak
+            **({"loser_peak_win_chance": {"pct": round(peak * 100), "when": left_txt(peak_m)}} if peak > PRE_L else
+               {"loser_never_topped_its_pregame_win_chance_pct": round(PRE_L * 100)}),
             "win_chance_after_each_goal_home_pct": [round(wp_at(m + .02) * 100) for m, _ in GOALS],
             "offensive_zone_time_pct": {AP: round(OZ_A), HP: round(100 - OZ_A)},
             "faceoffs_won": {AP: F["fo_wins"][aid], HP: F["fo_wins"][hid]},

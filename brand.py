@@ -79,10 +79,18 @@ def _hockey_alt(style, ink=INK, paper=PAPER, blue=BLUE, red=RED):
 def mark(size=40, sport="lens", **kw):
     body = _hockey_alt(sport.split(":")[1], **kw) if sport.startswith("hockey:") else shape(sport, **kw)
     return f'<svg width="{size*1.25:.0f}" height="{size}" viewBox="-62 -52 124 104" style="flex:none">{body}</svg>'
+def wordmark_font():
+    """The wordmark's typeface, carried in the page: "Lora" when the machine has it, this copy (FinePrintLora) when
+    it does not. Without it the wordmark fell back to a Times-style font on the Week 15 NFL previews."""
+    import base64, pathlib
+    d = pathlib.Path(__file__).resolve().parent / "assets/fonts"
+    face = lambda style: (f'@font-face{{font-family:"FinePrintLora";font-weight:400 700;font-style:{style};src:url(data:font/woff2;base64,'
+                          f'{base64.b64encode((d / f"lora-latin-wght-{style}.woff2").read_bytes()).decode()}) format("woff2")}}')
+    return f'<style>{face("normal")}{face("italic")}</style>'
 def brand_html(size=36, sport="lens", ink=INK, paper=PAPER, tagline=True, word=21):
-    tl = (f'<div style="font:italic 400 {word*0.55:.1f}px Lora,serif;color:{ink};line-height:1.15;white-space:nowrap">The story behind the score</div>' if tagline else "")
+    tl = (f'<div style="font:italic 400 {word*0.55:.1f}px Lora,FinePrintLora,serif;color:{ink};line-height:1.15;white-space:nowrap">The story behind the score</div>' if tagline else "")
     return (f'<div style="display:flex;align-items:center;gap:8px;flex:none">{mark(size, sport, ink=ink, paper=paper)}'
-            f'<div><div style="font:700 {word}px Lora,serif;color:{ink};line-height:1.05;white-space:nowrap">The Fine Print</div>{tl}</div></div>')
+            f'<div>{wordmark_font()}<div style="font:700 {word}px Lora,FinePrintLora,serif;color:{ink};line-height:1.05;white-space:nowrap">The Fine Print</div>{tl}</div></div>')
 XICON = '<svg width="15" height="15" viewBox="0 0 24 24" style="vertical-align:-2px"><path fill="currentColor" d="M18.9 2H22l-7.6 8.7L23 22h-6.8l-5.3-6.9L4.8 22H1.7l8.1-9.3L1 2h7l4.8 6.3L18.9 2zm-1.2 18h1.9L7.4 4H5.4l12.3 16z"/></svg>'
 BSKY = '<svg width="16" height="15" viewBox="0 0 64 57" style="vertical-align:-2px"><path fill="currentColor" d="M13.9 3.8C21.2 9.3 29.1 20.5 32 26.5c2.9-6 10.8-17.2 18.1-22.7C55.4-.2 64-3.2 64 6.6c0 2-1.1 16.4-1.8 18.8-2.4 8.2-10.8 10.3-18.3 9 13.1 2.2 16.4 9.6 9.2 17-13.7 14-19.7-3.5-21.2-8-.3-.8-.4-1.2-.4-.9 0-.3-.1.1-.4.9-1.5 4.5-7.5 22-21.2 8-7.2-7.4-3.9-14.8 9.2-17-7.5 1.3-15.9-.8-18.3-9C1.1 23 0 8.6 0 6.6 0-3.2 8.6-.2 13.9 3.8z"/></svg>'
 def handles_html(ink=INK, size=15):

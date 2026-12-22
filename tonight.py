@@ -352,7 +352,10 @@ h1 em{color:var(--red);font-style:normal}
 .cl{display:flex;align-items:baseline;gap:9px;font-size:15px}.mr .cl:last-child{justify-content:flex-end}
 .cl b{font-size:19px;font-weight:800;min-width:50px}.cl .rk{font-size:13px;font-weight:700;color:var(--mute);min-width:30px}
 .cl .tr{font-size:13px;font-weight:700}.tr.up{color:var(--green)}.tr.down{color:var(--red)}.tr.flat{color:var(--mute)}
-.trows{display:flex;flex-direction:column;flex:1;justify-content:space-between;margin-top:4px}
+.trows{display:flex;flex-direction:column;flex:1;margin-top:4px}.trows .trow{flex:1}.trows .thead{flex:none}
+/* five games: the room left by two short rows goes to the full cards, not to blank bands */
+.snug:not(.snug6) .gotn-big .mr{padding:9px 0}
+.crow .tag{white-space:nowrap;flex:none}
 .trow{display:grid;grid-template-columns:96px 290px 190px 1fr;align-items:center;border-top:1px solid #1A161230;padding:4px 0}
 .thead{border-top:none;padding:2px 0 0}.thead .tc b{font-size:10px;letter-spacing:.1em;color:var(--mute)}
 .tt{display:flex;align-items:baseline;gap:4px;flex-wrap:wrap}.tt b{font-size:17px;font-weight:800}.tt em{font-style:normal;font-size:10px;color:var(--mute);font-weight:700}

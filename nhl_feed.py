@@ -41,7 +41,8 @@ def write(path, rows):
 
 
 def official(date):
-    with urllib.request.urlopen(f"https://api-web.nhle.com/v1/standings/{date}", timeout=20) as f:
+    req = urllib.request.Request(f"https://api-web.nhle.com/v1/standings/{date}", headers={"User-Agent": "fineprint-stats/0.1"})
+    with urllib.request.urlopen(req, timeout=20) as f:
         rows, got = build.parse_live(json.load(f))
     if len(rows) != 32: raise SystemExit(f"NHL standings for {date} came back with {len(rows)} teams")
     known = {t["team"]: t["name"] for t in build.load_csv(sorted(ROOT.glob("data/standings_*.csv"))[-1])}

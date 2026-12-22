@@ -49,14 +49,14 @@
   "name": "NHL Preview 1: The Pick",
   "group": "NHL",
   "state": "live",
-  "what": "Featured game card with the pick and a grid of simulated finals.",
-  "script": "visual/phone/nhl_preview_xg.py",
+  "what": "Modeled winner, win chance, likeliest final, and every final per 100 simulated games.",
+  "script": "visual/phone/nhl_preview_cards.py",
   "runs": "nhl-preview.yml",
   "size": [
    1080,
    1350
   ],
-  "locked": false,
+  "locked": true,
   "latest_seen": "project files"
  },
  {
@@ -64,39 +64,54 @@
   "name": "NHL Preview 2: Little Things",
   "group": "NHL",
   "state": "live",
-  "what": "Second card of the featured game thread.",
-  "script": "visual/phone/nhl_preview_xg.py",
+  "what": "Eight habits that tell this game's story, with league ranks.",
+  "script": "visual/phone/nhl_preview_cards.py",
   "runs": "nhl-preview.yml",
   "size": [
    1080,
    1350
   ],
-  "locked": false,
+  "locked": true,
   "latest_seen": "project files"
  },
  {
   "id": "nhl-preview-ladder",
-  "name": "NHL Preview 3: Rank Ladder",
+  "name": "NHL Preview 3: Where They Rank",
   "group": "NHL",
   "state": "live",
-  "what": "League ranks for both teams on a ladder.",
-  "script": "visual/phone/nhl_preview_xg.py",
+  "what": "League rank for seven stats, with the number and last-10 arrow.",
+  "script": "visual/phone/nhl_preview_cards.py",
   "runs": "nhl-preview.yml",
   "size": [
    1080,
    1350
   ],
-  "locked": false,
+  "locked": true,
+  "latest_seen": "project files"
+ },
+ {
+  "id": "nhl-preview-goalies",
+  "name": "NHL Preview 4: The Goalies",
+  "group": "NHL",
+  "state": "live",
+  "what": "Goals saved against an average goalie, start by start, plus four season numbers.",
+  "script": "visual/phone/nhl_preview_cards.py",
+  "runs": "nhl-preview.yml",
+  "size": [
+   1080,
+   1350
+  ],
+  "locked": true,
   "latest_seen": "project files"
  },
  {
   "id": "nhl-preview-special",
-  "name": "NHL Preview 4: Special Teams",
+  "name": "NHL Preview: Special Teams",
   "group": "NHL",
-  "state": "live",
+  "state": "retired",
   "what": "Power play against penalty kill for both teams.",
   "script": "visual/phone/nhl_preview_xg.py",
-  "runs": "nhl-preview.yml",
+  "runs": "replaced by The Goalies, Dec 22 2026",
   "size": [
    1080,
    1350
@@ -109,7 +124,7 @@
   "name": "NHL Roundup",
   "group": "NHL",
   "state": "live",
-  "what": "Text card with picks for the rest of the night's games.",
+  "what": "X only: the pick for each of the rest of the night's games.",
   "script": "visual/phone/nhl_roundup.py",
   "runs": "nhl-preview.yml",
   "size": [

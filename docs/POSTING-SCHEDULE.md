@@ -24,11 +24,11 @@ Every caption now goes through the copy check (`social/copycheck.py`) before pos
 | 5:00 PM | NBA tonight preview | NBA | `nba-post.yml` | X + Bluesky |
 | 6:00 PM | NBA tonight catch-up | NBA | `nba-post.yml` | Only if missed |
 
-## Game preview threads (NHL, X and Bluesky)
+## Game previews (NHL)
 
 | Sport | When | Workflow |
 |---|---|---|
-| NHL | Up to 5 games a night get their own 4-post thread, one card per post (pick, little things, ladder, special teams): any Lightning or Wild game, then Game of the Night and the next-ranked games. Every other game goes into one roundup post with up to 4 cards, posted once when its first game is 3 hours out. Each thread posts once, 10 minutes to 3 hours before puck drop; checks every 15 min, 10 AM to 9:45 PM. Team slogan hashtags plus #NHL (roundup: #NHL). Copy tells the story; "our pick", no model or method talk | `nhl-preview.yml` |
+| NHL | One post per game with four phone cards (the pick, little things, where they rank, the goalies). Bluesky: every game. X: up to 5 featured games (any Lightning or Wild game, then Game of the Night and the next-ranked games) plus one roundup post with up to 4 cards for the rest (Eric, Dec 22 2026). Each posts once, 10 minutes to 3 hours before puck drop, earliest start first; checks every 15 min, 10 AM to 9:45 PM. Team slogan hashtags plus #NHL (roundup: #NHL). Copy tells the story; no pick, model or method talk | `nhl-preview.yml` |
 
 ## Game recaps (each game as it ends, one post per run, oldest first)
 

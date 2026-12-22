@@ -482,9 +482,8 @@ PICK_TALK = re.compile(r"\b(?:model\w*|simulat\w*|sims?|10,?000|probabilit\w*|xG
 def preview_facts(folder, th):
     """What the Copy Editor may check a preview caption against: records, recent results, stakes, the card stats.
     No pick, win chance or projected score (Eric, Dec 12: captions never say who we think wins)."""
-    out = {"rules": "Game preview thread. Captions must NOT name a pick, favorite, odds, win chance, projected score or "
-                    "the model. A caption may repeat its card's headline numbers. Posts after the first need not repeat "
-                    "the game or start time.", "game": th.get("game")}
+    out = {"rules": "Game preview, one caption for four cards. Captions must NOT name a pick, favorite, odds, win chance, projected score or "
+                    "the model. A caption may repeat its card's headline numbers.", "game": th.get("game")}
     f = folder / "facts.json"
     if f.exists():
         F = json.loads(f.read_text())
@@ -495,25 +494,28 @@ def preview_facts(folder, th):
                       "stats": {k: {"value": m.get("season"), "last10": m.get("last10"), "rank": m.get("rank")} for k, m in T.get("metrics", {}).items()},
                       "little": {k: {"value": v.get("disp"), "rank": v.get("rank"), "label": v.get("label")} for k, v in T.get("little", {}).items()}}
         out["h2h"] = F.get("h2h")
+        out["goalies"] = {t: g for t, g in F.get("goalies", {}).items() if g}
     return out
 
 
 def post_nhl_preview(a, live):
-    """NHL game preview thread (nhl/game/preview_thread.py): out/preview/<date>_<A>_at_<H>/thread.json, built in the same job.
-    Every post passes the Copy Editor and mechanical gates BEFORE the first one goes out, so a thread never stops halfway
-    on a held caption. Then X and Bluesky each post the thread in order, each post replying to the one before.
+    """NHL game preview (nhl/game/preview_thread.py): out/preview/<date>_<A>_at_<H>/thread.json, built in the same run.
+    One post with up to four cards, on the platforms the file names (Eric, Dec 22: every game on Bluesky, featured games on X).
+    Every post passes the Copy Editor and mechanical gates BEFORE the first one goes out, so it never stops halfway
+    on a held caption. More than one post would go out as a thread, each replying to the one before.
     graphics/posted/nhl-preview-<game_id>.json records every post, so a rerun picks up where a failure stopped."""
     hits = [t for t in (ROOT / "out/preview").glob(f"{a.date}_*/thread.json") if json.load(open(t))["game_id"] == int(a.game)]
     if not hits:
-        sys.exit(f"no preview thread built for game {a.game} on {a.date}")
+        sys.exit(f"no preview built for game {a.game} on {a.date}")
     th = json.load(open(hits[0]))
     log(f"== nhl-preview {th['game']} ({a.game}) mode={a.mode}, {len(th['posts'])} posts")
     if th.get("status") != "auto":
         sys.exit(f"{th['game']}: preview HELD, not posting: {'; '.join(th.get('needs_review', []))}")
     mark = ROOT / f"graphics/posted/nhl-preview-{a.game}.json"
     done = json.load(open(mark)) if mark.exists() else {}
-    if done.get("x_done") and done.get("bluesky_done"):
-        log(f"already posted on both platforms: {mark.relative_to(ROOT)}"); return
+    where = th.get("platforms") or ["x", "bluesky"]
+    if all(done.get(f"{n}_done") for n in where):
+        log(f"already posted on {' and '.join(where)}: {mark.relative_to(ROOT)}"); return
     facts = preview_facts(hits[0].parent, th)
     ready, reports = [], []
     for i, p in enumerate(th["posts"], 1):
@@ -523,8 +525,12 @@ def post_nhl_preview(a, live):
         cap = {"alt": p["alt"], "facts": facts, "headline": None}
         if th.get("copy_approved"):
             cap["copy_approved"] = th["copy_approved"]
-        tx, tb, rep = copy_edit(no_mentions(p["text"]), f"{th['game']} post {i}", cap, png, "nhl-preview", no_mentions(p["text_bsky"]),
-                                keep_on_fail=True)
+        if th["game"] == "roundup":   # a fixed sentence written from the schedule: mechanical checks only
+            t = guard_copy(no_mentions(p["text"]), "roundup")
+            tx, tb, rep = t, t, {"verdict": "TEMPLATE", "before": t, "after": t, "problems": []}
+        else:
+            tx, tb, rep = copy_edit(no_mentions(p["text"]), f"{th['game']} post {i}", cap, png, "nhl-preview",
+                                    no_mentions(p["text_bsky"]), keep_on_fail=True)
         if PICK_TALK.search(tx) or PICK_TALK.search(tb or ""):   # the editor put a pick or the model back in: keep the checked original
             log(f"[copy-editor] {th['game']} post {i}: rewrite names a pick or the model; posting the checked original")
             tx = guard_copy(no_mentions(p["text"]), f"{th['game']} post {i}")
@@ -539,15 +545,15 @@ def post_nhl_preview(a, live):
             if not (ROOT / p["png2"]).exists():
                 sys.exit(f"missing card {p['png2']}: nothing posted")
             extra = [(ROOT / p["png2"], p.get("alt2") or p["alt"])]
-        for m, al in p.get("more", []):   # roundup: up to 4 cards in one post
+        for m, al in p.get("more", []):   # up to 4 cards in one post
             if not (ROOT / m).exists():
                 sys.exit(f"missing card {m}: nothing posted")
             extra.append((ROOT / m, al))
         ready.append((png, tx, tb or tx, p["alt"], extra)); reports.append(rep)
     failed, new = [], False
-    for name in ("x", "bluesky"):
+    for name in where:
         if done.get(f"{name}_done"):
-            log(f"[{name}] thread already posted"); continue
+            log(f"[{name}] already posted"); continue
         urls = done.setdefault(name, [])
         refs = done.setdefault("bsky_refs", []) if name == "bluesky" else None
         try:

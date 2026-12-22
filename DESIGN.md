@@ -84,6 +84,12 @@ Weekly, Tuesday 11:00 AM ET, regular season only; the playoff version needs its 
 - `visual/phone/nfl_week.py` draws them from the numbers the full page saved, so the two always agree. Win chance prints as xx.x%.
 - "Who needs it most" lists up to eight teams by the gap between playoff chance with a win and with a loss; it is left out when fewer than three teams have a gap of 2 points.
 
+## NHL game preview phone cards (picked by Eric Dec 22 2026)
+- One post, four cards, his order: the pick, little things, where they rank, the goalies (`visual/phone/nhl_preview_cards.py`).
+- The pick prints the number of finals per 100 simulated games in a 0 to 7 grid, darker where likelier, with the likeliest final boxed.
+- The goalies may be expected starters if the card says so. With fewer than three starts for either one, the post goes with three cards.
+- Alt text is written from the facts by code, so it always matches the card.
+
 ## NFL phone cards: odds and clinching (approved Dec 22 2026)
 - "Who wins the Super Bowl?" prints the chances from Tuesday's standings page (`title_odds` in its JSON), never a new run.
 - "Who can clinch today" lists teams that today's games can settle first, then teams whose own game today is step one. It prints up to

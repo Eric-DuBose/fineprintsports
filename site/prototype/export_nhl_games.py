@@ -45,6 +45,36 @@ for name in ("games", "walk_forward"):
 
 r = lambda v, n=3: None if v is None else round(float(v), n)
 ZONES = None
+
+def match_posted(rec, pf, place):
+    """Where we posted this game, show the numbers the graphic printed (graphics/nhl/recaps/<date>/<id>.json "facts"), so
+    the page and the post never disagree. Each key falls back to the page's own number when it is missing, since compact()
+    drops long entries in busy games and older files lack the newer keys."""
+    if not pf: return
+    h = rec["home"]
+    try:
+        d = pf.get("deserve_to_win_pct") or {}
+        hp = next((v for k, v in d.items() if place.get(k) == h), None)
+        if hp is not None: rec["dtw_home"] = round(hp / 100, 3)
+    except Exception: pass
+    wp = pf.get("win_chance_after_each_goal_home_pct")
+    if isinstance(wp, list) and len(wp) == len(rec["goals"]):
+        for g, v in zip(rec["goals"], wp): g["wp"] = round(v / 100, 3)
+    xg = pf.get("xg_no_empty_net")
+    if isinstance(xg, dict) and all(k in place for k in xg): rec["xg_posted"] = {place[k]: v for k, v in xg.items()}
+    gl = pf.get("goalies")
+    if isinstance(gl, dict):
+        for t, lst in gl.items():
+            mine = rec["goalies"].get(t) or []
+            if len(mine) == len(lst):
+                for q, pq in zip(mine, lst):
+                    if pq.get("gsax") is not None: q["gsax"] = pq["gsax"]
+    sg = pf.get("story_on_graphic")
+    st = (rec.get("v10") or {}).get("story")
+    if isinstance(sg, dict) and st is not None and sg.get("headline") and sg.get("sentence"):
+        st["head"], st["body"] = sg["headline"], sg["sentence"]
+    rec["matched_post"] = True
+
 index = []
 for gm in G.itertuples():
     gid = int(gm.game_id)
@@ -97,6 +127,7 @@ for gm in G.itertuples():
         rec["v10"] = nhl_recap.extras(M, F, SH, LAST, DATES)
     except Exception as e:   # the page falls back to its older sections for this game
         import traceback; traceback.print_exc(); print(gid, "v10 sections FAILED", repr(e))
+    match_posted(rec, (pc or {}).get("facts") or {}, {M["AP"]: a, M["HP"]: h})
     (out / "games" / f"{gid}.json").write_text(json.dumps(rec, separators=(",", ":"), default=str))
     index.append(dict(id=gid, date=gm.date, home=h, away=a, hs=F["H"]["score"], as_=F["A"]["score"], ot=F["outcome"],
                       pre_home=r(F["pre_home"]), dtw_home=r(F["dtw_home"]), xg={h: r(sum(x[3] for x in F["SH"]), 2), a: r(sum(x[3] for x in F["SA"]), 2)},

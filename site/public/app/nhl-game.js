@@ -83,7 +83,7 @@ export function renderGame(G, P, X) {
 
   /* ---------- header ---------- */
   const teamHead = (t, tail) => `<div class="rc-tm">${lg(t, "lg big")}<div><div class="rc-nm" style="color:${gc(t)}">${esc(nm(t))} ${G.score[t]}${tail}</div><div class="rc-rec" style="color:${gc(t)}">${esc(rec(t))}</div></div></div>`;
-  const ls = `<table class="rc-ls"><thead><tr><th></th>${lsIdx.map((i) => `<th>${lsLab[i]}</th>`).join("")}<th>F</th><th>Shots</th><th>xG</th></tr></thead><tbody>${[a, h].map((t) => `<tr><td class="l"><b style="color:${gc(t)}">${esc(t)}</b></td>${lsIdx.map((i) => `<td>${G.linescore[t][i]}</td>`).join("")}<td><b class="rc-f">${G.score[t]}</b></td><td>${G.sog[t]}</td><td>${f2(xgT(t))}</td></tr>`).join("")}</tbody></table>`;
+  const ls = `<table class="rc-ls"><thead><tr><th></th>${lsIdx.map((i) => `<th>${lsLab[i]}</th>`).join("")}<th>F</th><th>Shots</th><th>xG</th></tr></thead><tbody>${[a, h].map((t) => `<tr><td class="l"><b style="color:${gc(t)}">${esc(t)}</b></td>${lsIdx.map((i) => `<td>${G.linescore[t][i]}</td>`).join("")}<td><b class="rc-f">${G.score[t]}</b></td><td>${G.sog[t]}</td><td>${f2(G.xg_posted && G.xg_posted[t] != null ? G.xg_posted[t] : xgT(t))}</td></tr>`).join("")}</tbody></table>`;
 
   /* ---------- how it swung ---------- */
   let ga = 0, gh = 0, prev = wv(V.swings.start);
@@ -233,7 +233,7 @@ export function renderGame(G, P, X) {
     ${section("s-said", "What we said before the game", P ? `<a href="${href.preview(G.game_id)}">Open the preview</a>` : "",
       `${pickT ? `<p class="said">Our pick was <b style="color:${gc(pickT)}">${esc(nm(pickT))} ${pc(pickP)}</b>. ${pickT === win ? `The ${esc(nm(win))} won, so the pick landed.` : `The ${esc(nm(win))} won. A ${pc(pickP)} pick should miss about ${Math.round(100 * (1 - pickP))} times in 100.`}</p>` : `<p class="said">The pregame model had <b style="color:${gc(preW)}">${esc(nm(preW))} ${pc(preP)}</b>.</p>`}
        ${G.posted && G.posted.text ? `<details class="more"><summary>What we posted</summary><div class="posted">${esc(G.posted.text)}</div></details>` : ""}`)}
-    ${note(`<b>xG</b>: the goals an average team scores on those shots (FP-xG, fit only on games before this two-week window, so a number can differ by a hundredth or two from the posted graphic). <b>Deserve to win</b>: every shot replayed at its xG, no empty net; ties go to overtime. <b>Inner slot</b>: the dashed box, 20 feet out from the net. Data: NHL play-by-play. Methods: <a href="/nhl/models/">NHL models</a>.`)}`);
+    ${note(`<b>xG</b>: the goals an average team scores on those shots (FP-xG, fit only on games before this two-week window${G.matched_post ? "; the score line, Deserve to win, win chance after each goal, goalie GSAE and the story line are the numbers we posted, while the shot-level panels use this fit and can differ by a hundredth or two" : ", so a number can differ by a hundredth or two from the posted graphic"}). <b>Deserve to win</b>: every shot replayed at its xG, no empty net; ties go to overtime. <b>Inner slot</b>: the dashed box, 20 feet out from the net. Data: NHL play-by-play. Methods: <a href="/nhl/models/">NHL models</a>.`)}`);
 
   /* ---------- draw: win chance ---------- */
   const read = (s, t) => { const gs = goals.filter((g) => g.m <= t + 0.01); const last = gs[gs.length - 1]; const p = s[1]; const g = goals.find((q) => Math.abs(q.m - t) < 0.35);

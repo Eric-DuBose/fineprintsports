@@ -55,6 +55,15 @@ a callout for both teams; the page stops if one is missing. Full cards: every ga
 - Panel headers 19 px, content 14.5 px, column headers 13 px, notes 12 to 13 px. No oversized stats except the Deserve to win percentage.
 - Never write that a team deserved or did not deserve the result.
 
+## NFL game recap (approved by Eric, Dec 22 2026)
+
+- One 2400 x 3106 page. Inter only (the logo keeps Lora). `nfl/recap.py`, Deserve to win from `nfl/play_replay.py`.
+- One text scale on the whole page: 14 px notes, 17 px names and values, 22 px callouts, 34 px hero numbers, 44 px title. When a game runs long only the spacing gives way, never the text. `nfl/qc.py` holds a page with cut-off or smaller text.
+- Order: headline and line, one story sentence or two, four callouts (one short line each), How it swung, Deserve to win (score grid, modeled final shaded, real final outlined), Drive by drive, the swing plays, How rare (top three), The matchups (QB, RB, WR1, WR2, TE, DEF, ST), Who won it (Player of the Game, three biggest win-chance movers per team), The Verdict.
+- Deserve to win, the modeled final and The Verdict come from one set of play values. Never two models on one page.
+- Team text in exact logo colors (`logo_ink.py`); clashes use the second logo color, then black.
+- No "everyone else" row for the rest of the team: a balancing number reads as if teammates hurt the team.
+
 ## NBA game recap (approved by Eric, Dec 22 2026)
 
 - One 2400 x 3000 page. Inter only (the logo keeps Lora). `nba/recap.py`, percentages from `nba/models.py`.

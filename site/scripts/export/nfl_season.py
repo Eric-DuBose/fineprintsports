@@ -3,8 +3,8 @@ the next week (the content of Eric's approved full-page preview, Dec 19, for eac
 
     python3 site/scripts/export/nfl_season.py OUT_DIR      (after python3 nfl/refresh.py and export_nfl_games.py)
 
-Reads nfl/raw/games.csv, nfl/data/pbp_2026_house.pkl (house EPA and win probability), nfl/data/house_dtw.pkl
-(deserve to win), nfl/data/pick_ledger_2026.csv (our picks as posted or replayed), nfl/data/eric_picks_2026.csv,
+Reads nfl/raw/games.csv, nfl/data/pbp_2026_house.pkl (house EPA and win probability), nfl/play_replay.py
+(deserve to win; games through Week 15 keep the number they were posted with), nfl/data/pick_ledger_2026.csv (our picks as posted or replayed), nfl/data/eric_picks_2026.csv,
 OUT_DIR/weeks/<w>.json (standings, odds and the week's model lines from export_nfl_games.py) and the nflverse injury and
 snap files in nfl/raw/avail/. Writes OUT_DIR/teams/<TEAM>.json, OUT_DIR/season.json and OUT_DIR/previews/<game_id>.json.
 
@@ -67,8 +67,7 @@ def st_points(P_, t):
 
 
 rows, logs = {}, {}
-M_DTW = pickle.load(open(NFL / "data/house_dtw.pkl", "rb"))
-import dtw_model  # noqa: E402
+import play_replay  # noqa: E402
 import pick_record as PR  # noqa: E402  (the posted record: same grading as the Wednesday preview and The Scorecard)
 ledger = PR.ledger(SEASON)
 try:   # live-posted weeks the ledger workflow has not locked yet, read without writing (as posted_record does)
@@ -109,7 +108,7 @@ for t in TEAMS:
     for gid in gl:
         gr = done[done.game_id == gid].iloc[0]; home = gr.home_team == t
         if gid not in dtw_cache:
-            try: dtw_cache[gid] = dtw_model.game_dtw(D[D.game_id == gid], M_DTW, n=5000)[0]
+            try: dtw_cache[gid] = play_replay.home_share(D[D.game_id == gid])
             except Exception as e: print("dtw failed", gid, e); dtw_cache[gid] = None
         dh = dtw_cache[gid]
         led = LED.get(gid)

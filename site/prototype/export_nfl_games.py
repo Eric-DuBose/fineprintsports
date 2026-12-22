@@ -21,6 +21,33 @@ GAMES = pd.read_csv(NFL / "raw/games.csv", low_memory=False)
 wk = GAMES[(GAMES.season == 2026) & GAMES.week.between(w0, w1) & GAMES.home_score.notna()].sort_values(["gameday", "gametime"])
 
 ONLY = [x for x in os.environ.get("ONLY", "").split(",") if x]   # rerun just these games
+sys.path.insert(0, str(NFL))
+import play_replay  # noqa: E402
+
+
+def posted_numbers(gid, M):
+    """Games through Week 15 2026 went out with the possession replay. Their page keeps the numbers and the lines that were
+    posted (nfl/data/deserve_posted_2026.json); later games keep the number their recap was drafted with."""
+    lk = play_replay.posted(gid)
+    if not lk: return
+    W_, L_, N_, T_ = M["WIN"], M["LOSE"], M["NICK"], M["TEAMS2"]; off, de, st, sg = M["offe"], M["defe"], M["ste"], M["sg"]; g = M["g"]
+    M["DW"] = lk["home"] if W_ == M["HOME"] else 1 - lk["home"]
+    M["DTI"] = {"xpts": lk["xpts"], "n_poss": lk["n_poss"]}
+    if lk.get("verdict"): M["auto_head"] = lk["verdict"]; return   # play replay: the units come from the same recap code
+    e = {"OFFENSE": max(T_, key=lambda t: off[t]), "DEFENSE": min(T_, key=lambda t: de[t]), "SPECIAL TEAMS": max(T_, key=lambda t: st[t])}
+    M["ph_w"] = e; story = M["STORY"]; won = sum(v == W_ for v in e.values())
+    M["auto_head"] = story.get("verdict") or {3: f"{N_[W_]} won all three units.", 2: f"{N_[W_]} won two of three units.",
+                                              1: f"{N_[W_]} won one unit, and the scoreboard.", 0: f"{N_[L_]} won every unit and still lost."}[won]
+    def text(ph):
+        if story.get("phase", {}).get(ph): return story["phase"][ph]
+        w = e[ph]; o = next(t for t in T_ if t != w)
+        if ph == "OFFENSE": return f"{N_[w]} averaged {sg(off[w], 2)} EPA per play to {N_[o]}\u2019 {sg(off[o], 2)}."
+        if ph == "DEFENSE":
+            x = g[g.defteam == w]; return f"{N_[w]} allowed {sg(de[w], 2)} EPA per play. {int(x.sack.sum())} sacks, {int(x.interception.sum() + x.fumble_lost.sum())} takeaways."
+        return f"Field goals {sg(M['CT'][w]['s_fg'][0])} points vs. expected; drives started at own {M['CT'][w]['s_fp'][0]:.0f} vs. {M['CT'][o]['s_fp'][0]:.0f}."
+    M["ph_text"] = text
+
+
 index = []
 for gid in wk.game_id:
     if ONLY and gid not in ONLY:
@@ -32,6 +59,7 @@ for gid in wk.game_id:
         print(gid, "HOLD", e); continue
     except Exception as e:
         print(gid, "FAILED", repr(e)); continue
+    posted_numbers(gid, M)
     HOME, AWAY, WIN, LOSE = M["HOME"], M["AWAY"], M["WIN"], M["LOSE"]
     T2 = M["TEAMS2"]; NICK = M["NICK"]; g = M["g"]
     plays = [dict(t=r(x.t, 0), q=int(x.qtr), clock=str(x.time), pos=x.posteam if isinstance(x.posteam, str) else None, wp=r(x.home_wp_h),
@@ -71,7 +99,7 @@ for gid in wk.game_id:
             rk, _ = M["season_ctx"](ph, t)
             v = tg[tg.team == t].assign(gd=lambda x: x.game_id.map(M["_gd"])).sort_values("gd").v.values[-10:]
             per[t] = dict(rank=rk, last10=[r(-x if low else x) for x in v], stats=[(lab, M["tstat"](t, k)) for lab, k in M["PHM"][ph]])
-        phases[ph] = dict(edge=M["ph_w"][ph], text=M["STORY"].get("phase", {}).get(ph) or M["ph_text"](ph), teams=per)
+        phases[ph] = dict(edge=M["ph_w"][ph], text=M["ph_text"](ph), teams=per)
     CT = M["CT"]
     units = [dict(group=gname, mets=[dict(label=lab, key=k, **{t: [r(CT[t][k][0], 4), r(CT[t][k][1], 1)] for t in T2}) for lab, k, _ in mets]) for gname, mets in M["groups"]]
     gm = M["gm"]
@@ -80,7 +108,7 @@ for gid in wk.game_id:
     rec = dict(game_id=gid, week=int(gm.week), day=str(gm.gameday), time=str(gm.gametime), home=HOME, away=AWAY, win=WIN, lose=LOSE,
                names=NICK, places=M["LOC"], colors=M["COL"], score=M["SC"], qsc=M["qsc"], cond=M["cond_s"], scorigami=M["sgm"], vline=strip(M["vline"]),
                records={t: M["rec"](t) for t in (HOME, AWAY)}, kicker=M["STORY"].get("kicker"), deck=M["STORY"].get("deck"),
-               verdict=M["STORY"].get("verdict") or M["auto_head"], hero=[list(h) for h in M["hero"][:4]],
+               verdict=M["auto_head"], hero=[list(h) for h in M["hero"][:4]],
                pre_w=r(M["pre_w"]), min_w=r(M["min_w"]), upset_rank=M["upset_rank"], ng=M["NG"],
                plays=plays, drives=drives, turning=[[s[0], s[1], r(s[2]), r(s[3])] for s in M["steps"]], tp_title=M["tp_title"], tp_cap=strip(M["tp_cap"]),
                rarity=rare, rows=[[pn, {t: [fix_name(v[0], t), v[1], r(v[2], 2)] for t, v in d.items()}] for pn, d in M["rows"]],

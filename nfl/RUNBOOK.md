@@ -20,9 +20,11 @@ player of the game) and write `nfl/stories/<game_id>.json` with:
 |---|---|
 | `kicker` | ≤ 45 chars, ALL CAPS on the page. A statement by default; a question only when the game really poses one |
 | `deck` | 2 sentences, ≤ 230 chars, real numbers. First sentence also becomes the post hook |
-| `verdict` | one line, ≤ 55 chars ("Chicago's defense won this game.") |
 | `turning_title` / `turning_caption` | only if the automatic ones read badly |
 | `post` | optional custom post hook (else the deck's first sentence) |
+
+The Verdict line and the three units are computed from the same values as Deserve to win (nfl/play_replay.py) and cannot be
+written by hand (Eric, Dec 22 2026: one model, no boxes that disagree).
 
 House style: neutral (no team's side), plain words, numbers over adjectives, no "phases" (say units),
 spell out what a stat means the first time. Then re-render: `python nfl/run.py --game <id> --force --no-download`.
@@ -60,7 +62,7 @@ go ahead. The next run tries again, so the recap builds once the line is in the 
 `python nfl/validate.py` re-checks the recap models and writes `nfl/VALIDATION.md`:
 house win probability (FP-WP) and deserve-to-win against held-out seasons, then every decided game of the
 season through recap.py with `NO_RENDER=1` and the QC gate (qc.py). Gates: FP-WP Brier within 0.005 of
-nflverse, AUC >= 0.83, calibration within 0.08; deserve-to-win AUC >= 0.85, favored team loses <= 25%;
+nflverse, AUC >= 0.83, calibration within 0.08; deserve-to-win replay spread 0.85 to 1.15 and rest-of-season error within 0.05 of the score;
 at least 98% of games pass QC. It exits 1 on any failed gate. Run it weekly (Tuesday) and before merging
 a change to any NFL model file; use `--retrain` after a model change. A game that fails QC live is held
 from posting automatically (live.py, post.py). The run leaves no tracked file changed except `nfl/VALIDATION.md`

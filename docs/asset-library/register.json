@@ -394,14 +394,14 @@
   "name": "NFL Game Recap",
   "group": "NFL",
   "state": "live",
-  "what": "One page per final: win chance, big plays, standouts and rarity.",
+  "what": "One page per final: win chance, Deserve to win, every drive, rarity, matchups and who won it.",
   "script": "nfl/recap.py",
   "runs": "nfl-live.yml",
   "size": [
    2400,
-   3000
+   3106
   ],
-  "locked": false,
+  "locked": true,
   "latest_seen": "graphics/nfl/2026-12-20/NFL Recap DET at MIN.png"
  },
  {

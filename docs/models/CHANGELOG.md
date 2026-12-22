@@ -18,6 +18,14 @@ Format:
 
 ---
 
+## 2026-12-22 · NHL recap: faceoff chances counted within 10 seconds · PR 173
+- Change: the recap graphic and caption facts credit a draw's winner with its shots within 10 seconds (was 20), stopping
+  when the other team gets the puck. Goalie shots against are never below saves plus goals allowed.
+- Why: over 106,872 draws (2025-26 and 2026-27) the winner's extra xG peaks 4 to 9 seconds after the draw, then levels off.
+- Evidence: a counting rule, no fitted model changed. FP-xG, win chance and Deserve to Win are as before.
+- Posts affected: NHL game recap, new layout; Eric OK: Dec 22 2026.
+- Rolled back if: a recap's faceoff xG is ever higher than that team's total xG.
+
 ## 2026-12-12 · NBA models 13-15 v3: injuries and availability · PR 126
 - Team rating is now a full-strength rating: each past game's margin is corrected for the players each team was
   missing (models.AVAILABILITY, K_R 0.95). Tonight's absences are charged once, in predict.py (K_T 0.7; gap cap 12

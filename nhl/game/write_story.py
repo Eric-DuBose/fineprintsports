@@ -30,7 +30,9 @@ Fields:
   and giving the Deserve to Win percentage for one team, then what the finishing or goaltending did.
 - post: the social post hook, at most 150 characters. Lead with the most surprising true fact, then a reason to open
   the image. Not clickbait. Do not repeat the final score (it is added above the hook). No hashtags or @handles.
-- alt: alt text for the image, at most 420 characters: what the graphic shows and the key numbers."""
+- alt: alt text for the image, at most 420 characters: what the graphic shows and the key numbers. The graphic has the
+  final score, win chance after every goal, Deserve to Win with a grid of simulated scores, a rink map of goals and
+  chances, a table of team chances, every shot in order, three stars and goaltenders."""
 
 sys.path.insert(0, str(HERE.parent.parent / "social"))
 from story_rules import STORY_RULES  # noqa: E402

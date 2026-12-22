@@ -13,7 +13,7 @@ and update `register.json` and this table in the same pull request.
 |---|---|---|---|---|---|
 | nhl-standings | NHL Standings vs 3-2-1 | live | `build.py` | post.yml (built in chat) |  |
 | nhl-tonight | NHL Tonight | live | `tonight.py` | post.yml (built in chat) |  |
-| nhl-recap | NHL Game Recap | live | `nhl/game/recap.py` | nhl-live.yml |  |
+| nhl-recap | NHL Game Recap | live | `nhl/game/recap.py` | nhl-live.yml | yes |
 | nhl-preview-pick | NHL Preview 1: The Pick | live | `visual/phone/nhl_preview_xg.py` | nhl-preview.yml |  |
 | nhl-preview-little | NHL Preview 2: Little Things | live | `visual/phone/nhl_preview_xg.py` | nhl-preview.yml |  |
 | nhl-preview-ladder | NHL Preview 3: Rank Ladder | live | `visual/phone/nhl_preview_xg.py` | nhl-preview.yml |  |

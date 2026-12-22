@@ -37,3 +37,12 @@ shade or black, and `tests/test_team_colors.py` checks every NHL, NBA and NFL ma
 - Panel header: group name left, leader name right at the same size, stat line under the leader.
 - Team logos (NFL first; Eric accepted the trademark risk, Dec 12 2026) sit beside the team name, never replacing it, at 22-28 px in tables. Files: assets/logos/nfl/ (nflverse squared_logos). No other icons. Set FP_LOGOS=0 to render without them. NHL and NBA logos (official league files) were added Dec 12 to standings and tonight graphics via `brand.team_logo(sport, abbr, px)`; files in assets/logos/nhl and assets/logos/nba. NFL, NHL and NBA recaps carry them in the record line under the headline.
 - Footer: legend/method on the left, column key + data source on the right, small muted Inter.
+
+## NHL game recap (approved by Eric, Dec 22 2026)
+
+- One 8.5 x 11 page (2400 x 3106 px), never longer. Inter only (the logo keeps Lora). `nhl/game/recap.py`, comparisons from `nhl/game/league.py`.
+- Winner first in the headline with record and points centered under each name; away on the left or in rows, home on the right or in columns everywhere else.
+- Order: headline, winner's logo with one story sentence, How it swung, Deserve to win (score grid), Where they scored (rink), The chances, Every shot in order, Three stars, Goaltenders.
+- The chances: each number gets one comparison that suits it. Percentile among all team games this season (xG, zone time, time in the lead); whole numbers above or below an average game (high-quality chances, inner-slot shots); share of that team's own goals or xG (power play, faceoffs); the team's own season average (faceoffs won, win impact). A darker chip is a better number.
+- Panel headers 19 px, content 14.5 px, column headers 13 px, notes 12 to 13 px. No oversized stats except the Deserve to win percentage.
+- Never write that a team deserved or did not deserve the result.

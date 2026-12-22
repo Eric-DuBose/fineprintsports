@@ -34,14 +34,14 @@
   "name": "NHL Game Recap",
   "group": "NHL",
   "state": "live",
-  "what": "One page per final: win chance, shots, deserve to win, three stars and goalies.",
+  "what": "One 8.5 x 11 page per final: how it swung, Deserve to win grid, shot rink, team chances, every shot, three stars, goaltenders. Layout approved Dec 22 2026.",
   "script": "nhl/game/recap.py",
   "runs": "nhl-live.yml",
   "size": [
    2400,
-   3327
+   3106
   ],
-  "locked": false,
+  "locked": true,
   "latest_seen": "graphics/nhl/recaps/2026-12-20/2026020580.png"
  },
  {

@@ -6,7 +6,7 @@ GitHub Actions posts the daily graphics (`.github/workflows/post.yml`):
 |---|---|
 | Standings graphic | As soon as the morning run pushes it |
 | Tonight preview | 4:30 PM ET; ~10:30 AM ET when the first game starts before 5 PM |
-| NHL game previews: 4-post threads for up to 5 games (Lightning and Wild always), one roundup post for the rest | Each game, 10 minutes to 3 hours before puck drop, one thread per 15-minute run (`nhl-preview.yml`) |
+| NHL game previews: one post with four phone cards. Bluesky: every game. X: up to 5 featured games (Lightning and Wild always) | Each game, 10 minutes to 3 hours before puck drop (`nhl-preview.yml`) |
 | Anything, on demand | Actions tab → **Post graphics** → **Run workflow** |
 
 Post text and alt text come from `graphics/captions/D.json` (written by `captions.py`, editable by hand).

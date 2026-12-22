@@ -16,7 +16,7 @@ on:
     - cron: "7,22,37,52 0-7 * * *"
   workflow_dispatch:
   pull_request:
-    paths: ["nhl/game/live.py", "nhl/game/recap.py", "nhl/game/gamedata.py", "nhl/game/league.py", "nhl/game/write_story.py", ".github/workflows/nhl-live.yml"]
+    paths: ["nhl/game/live.py", "nhl/game/recap.py", "nhl/game/gamedata.py", "nhl/game/league.py", "nhl/game/write_story.py", "visual/cards.py", "visual/phone/nhl_recap_cards.py", "visual/phone/recap_cards.py", ".github/workflows/nhl-live.yml"]
 
 permissions:
   contents: write
@@ -74,9 +74,12 @@ jobs:
           NHL_TAG_STYLE: ${{ vars.NHL_TAG_STYLE || 'hashtags' }}
         run: |
           python nhl/game/live.py publish ${{ steps.c.outputs.ids }} 2>&1 | tee publish.log
-          echo "::notice title=publish::$(grep -E 'ready|HELD|wrote|no Claude|failed|retrying|fetched|  20' publish.log | tr '\n' ' ' | cut -c1-900)"
+          echo "::notice title=publish::$(grep -E 'ready|HELD|Phone cards|phone cards|wrote|no Claude|failed|retrying|fetched|  20' publish.log | tr '\n' ' ' | cut -c1-900)"
           if [ "${{ github.event_name }}" = pull_request ] && ! grep -q "^  2026020470" publish.log; then
             echo "::error title=publish::check game not ready: $(tail -c 900 publish.log | tr '\n' ' ')"; exit 1
+          fi
+          if [ "${{ github.event_name }}" = pull_request ]; then
+            python -c "import json;c=json.load(open('graphics/nhl/recaps/2026-12-05/2026020470.json'))['cards'];assert len(c)==4,c;print('4 phone cards')"
           fi
 
       - uses: actions/upload-artifact@v4

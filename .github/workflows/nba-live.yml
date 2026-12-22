@@ -16,7 +16,7 @@ on:
     - cron: "*/10 0-8 * * *"     # 7 PM-3 AM ET: the night slate
   workflow_dispatch:
   pull_request:
-    paths: ["nba/live.py", "nba/write_story.py", "nba/recap.py", "nba/models.py", "nba/parse.py", "nba/tonight.py", "nba/ref/replay_rates_*.json", "nba/data/xmargin.csv", ".github/workflows/nba-live.yml"]
+    paths: ["nba/live.py", "nba/write_story.py", "nba/recap.py", "nba/models.py", "nba/parse.py", "nba/tonight.py", "nba/ref/replay_rates_*.json", "nba/data/xmargin.csv", "visual/cards.py", "visual/phone/nba_recap_cards.py", "visual/phone/recap_cards.py", ".github/workflows/nba-live.yml"]
 
 permissions:
   contents: write
@@ -81,9 +81,12 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |
           python nba/live.py publish ${{ steps.c.outputs.ids }} 2>&1 | tee publish.log
-          echo "::notice title=publish::$(grep -E 'ready|HELD|wrote|overlap|no Claude|failed|retrying' publish.log | tr '\n' ' ' | cut -c1-900)"
+          echo "::notice title=publish::$(grep -E 'ready|HELD|Phone cards|phone cards|wrote|overlap|no Claude|failed|retrying' publish.log | tr '\n' ' ' | cut -c1-900)"
           if [ "${{ github.event_name }}" = pull_request ] && ! grep -q "^  401937099" publish.log; then
             echo "::error title=publish::check game not ready: $(tail -c 900 publish.log | tr '\n' ' ')"; exit 1
+          fi
+          if [ "${{ github.event_name }}" = pull_request ]; then
+            python -c "import json,glob;c=json.load(open(glob.glob('graphics/nba/20*/401937099.json')[0]))['cards'];assert len(c)==4,c;print('4 phone cards')"
           fi
           git checkout -- nba/data
 
@@ -93,6 +96,7 @@ jobs:
           name: nba-live-${{ github.run_id }}
           path: |
             graphics/nba/20*/*.png
+            graphics/nba/20*/cards/*.png
             graphics/nba/20*/*.json
             nba/stories/*.json
           if-no-files-found: ignore

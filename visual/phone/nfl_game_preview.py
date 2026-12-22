@@ -1,4 +1,4 @@
-"""NFL single-game preview, phone-first: 6 story cards (3:4) from Eric's standard full-page game preview.
+"""NFL single-game preview, phone-first: 5 story cards (3:4) from Eric's standard full-page game preview.
 
     python3 -m visual.phone.nfl_game_preview --out out/visual/nfl_game_preview
 
@@ -6,7 +6,7 @@ Each card opens with one bold story sentence in team color (the style of Eric's 
 the numbers or one small line chart that prove it. Away team first everywhere.
   1 The pick: matchup, kickoff and weather, Model Pick / Eric's Pick / The Betting Market split by bars.
   2 How they got here: margin of every game as a line, one per team.
-  3 How they play a game: offense rank by quarter, and how each team finishes.
+  (3 How they play a game: shelved with that page, Dec 22; the code stays for reference.)
   4 Where the game is won: each offense against the other defense by league rank.
   5 Who is hot and the hidden edge.
   6 What is on the line (loss / now / win, with an arrow from loss to win) and who is missing.
@@ -22,8 +22,9 @@ from visual.phone import nfl as _nfl   # noqa: E402
 
 A, H = "CHI", "BUF"
 INK, PAPER = "#1A1612", "#F4EFE6"
-# The full page's colors (Bears orange beside Bills blue, the alternate color because the two navies clash)
-INKS = {"CHI": "#C83803", "BUF": "#00338D"}
+sys.path.insert(0, str(ROOT / "nfl"))
+from inks import game_inks   # noqa: E402  (the one clash rule for two-team NFL graphics)
+INKS = dict(zip((A, H), game_inks(A, H)))
 def ink(t): return INKS.get(t) or _nfl.ink(t)
 
 
@@ -54,10 +55,10 @@ G = {
              H: [("AFC No. 1 seed", 56, 69, 78), ("Super Bowl", 15, 16, 17)]},
     "inj": {A: [("Colston Loveland", "TE, out", -1.0), ("Cam Lewis", "S, out", -0.9)],
             H: [("Greg Rousseau", "edge, questionable", -1.2), ("Keleki Latu", "TE, out", -0.3)]},
+    "qb_change": {A: None, H: None},   # points the Model Pick takes off for a new starting QB; other positions get no number
 }
 
 CSS = """
-.mh .wm{font:800 20px Inter,sans-serif !important}
 h1{font:800 30px/1.08 Inter;letter-spacing:-.02em;margin:12px 0 6px}
 .story{font:500 19px/1.38 Inter;margin:0 0 4px}
 .story b{font-weight:800}
@@ -157,7 +158,9 @@ def stakes_svg(rows):
 # ---------------------------------------------------------------- cards
 def cards():
     m, e = G["math"], G["eric"]
-    pick = lambda d: f'<div class="s">{tc(A, f"{nick(A)} {d[A]},")}</div><div class="s">{tc(H, f"{nick(H)} {d[H]}")}</div>'
+    def pick(d):   # the picked winner's score goes first (Eric, Dec 20)
+        w, l = sorted(d, key=lambda t: -d[t])
+        return f'<div class="s">{tc(w, f"{nick(w)} {d[w]},")}</div><div class="s">{tc(l, f"{nick(l)} {d[l]}")}</div>'
     c1 = c(f'<div class="hd">{logo(A, 44)}{tc(A)}<span style="font-weight:600;font-size:20px">at</span>{tc(H)}{logo(H, 44)}</div>'
            f'<div class="meta">{G["rec"][A]} at {G["rec"][H]} · {G["when"]}<br>{G["sky"]}</div>'
            f'<p class="story"><b>Two 11-2 teams, and everybody has Buffalo.</b> My model and the betting market both have the '
@@ -168,8 +171,8 @@ def cards():
            f'<div class="pc"><span class="k">The Betting Market</span><div class="s">{G["market"]}</div>'
            f'<div class="s2">Total {G["total"]}</div></div></div>'
            f'<div class="lab">Swipe for the story</div>'
-           f'<div class="g" style="grid-template-columns:1fr;padding:3px 0"><span><b style="color:{ink(A)}">The Bears</b> start fast and have won eight straight.</span></div>'
-           f'<div class="g" style="grid-template-columns:1fr;padding:3px 0"><span><b style="color:{ink(H)}">The Bills</b> finish: 5 wins after trailing in the 4th.</span></div>'
+           f'<div class="g" style="grid-template-columns:1fr;padding:3px 0"><span><b style="color:{ink(A)}">The Bears</b> have won eight straight.</span></div>'
+           f'<div class="g" style="grid-template-columns:1fr;padding:3px 0"><span><b style="color:{ink(H)}">The Bills</b> have the No. 1 seed in reach: 78% with a win.</span></div>'
            f'<div class="g" style="grid-template-columns:1fr;padding:3px 0"><span><b>The widest gap</b> is special teams, 2nd vs 16th.</span></div>',
            "The Fine Print is not a betting service · Full preview on fineprintsports.com")
 
@@ -226,9 +229,11 @@ def cards():
     labels = "".join(f'<div class="g" style="grid-template-columns:1fr 62px 62px 62px;padding:3px 0"><span style="color:{ink(t)};font-weight:800">{w}</span>'
                      f'<span class="t">{lo}%</span><span class="r" style="color:{ink(t)}">{now}%</span><span class="t">{win}%</span></div>'
                      for t, w, lo, now, win in rows)
-    inj = "".join(f'<div class="g" style="grid-template-columns:1fr 60px;padding:3px 0"><span><b style="color:{ink(t)}">{n}</b> '
-                  f'<span style="font-size:17px">{p}</span></span><span class="r" style="color:{ink(t)}">{v:+.1f}</span></div>'
-                  for t in (A, H) for n, p, v in G["inj"][t])
+    inj = "".join(f'<div class="g" style="grid-template-columns:1fr;padding:3px 0"><span><b style="color:{ink(t)}">{n}</b> '
+                  f'<span style="font-size:17px">{p}</span></span></div>' for t in (A, H) for n, p, _ in G["inj"][t])
+    qb = [t for t in (A, H) if G["qb_change"][t]]
+    inj += (f'<div class="sub" style="margin-top:4px">{" ".join(f"New {nick(t)} starting QB: the Model Pick takes off {G["qb_change"][t]} points." for t in qb)}</div>' if qb
+            else '<div class="sub" style="margin-top:4px">Both starting quarterbacks play, so the injury report doesn\'t move the Model Pick.</div>')
     c6 = c(f'<h1>What is on the line</h1>'
            f'<p class="story"><b style="color:{ink(A)}">This game swings the NFC North.</b> A Bears win lifts their title chances '
            f'from 47% to 62%. A loss drops them to 36%.</p>'
@@ -236,9 +241,9 @@ def cards():
            f'{stakes_svg([r for r in rows if r[1] != "Super Bowl"])}'
            f'<div class="g" style="grid-template-columns:1fr;padding:2px 0"><span><b>Super Bowl</b> with a loss, now, with a win: '
            f'{tc(A, "Bears 7%, 8%, 9%")}. {tc(H, "Bills 15%, 16%, 17%")}.</span></div>'
-           f'<div class="lab" style="margin-top:4px">Who moves the needle</div><div class="sub">Points of win chance his team loses without him.</div>{inj}',
+           f'<div class="lab" style="margin-top:4px">Injury report</div>{inj}',
            "10,000 season simulations · Full preview on fineprintsports.com")
-    return [c1, c2, c3, c4, c5, c6]
+    return [c1, c2, c4, c5, c6]   # c3 (How they play a game) is shelved with that page (Eric, Dec 22)
 
 
 def main(argv=None):

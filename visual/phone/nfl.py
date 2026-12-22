@@ -62,9 +62,9 @@ def tn(t, h=24): return f'{logo(t, h)}<span style="color:{ink(t)}">{html.escape(
 def md(iso): d = dt.date.fromisoformat(iso); return f"{d:%b} {d.day}"
 def nth(n): return ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"][n] if n <= 10 else str(n)
 def ah(x, away):
-    """(team, pts, team, pts) reordered away team first."""
+    """(team, pts, team, pts) with the picked winner first (Eric, Dec 20: picks and finals lead with the winner's score)."""
     x = tuple(x)
-    return x if x[0] == away else (x[2], x[3], x[0], x[1])
+    return x if x[1] >= x[3] else (x[2], x[3], x[0], x[1])
 def card(body, eyebrow, source): return shell("football", body, eyebrow=eyebrow, source=source, size=CARD_TALL, css=CSS)
 
 
@@ -189,7 +189,7 @@ def preview(d):
                        + "".join(f'<span style="color:{ink(t) if t == w else "#1A1612"}">{nick(t)} {q}{"," if i == 0 else mark}</span>'
                                  for i, (t, q) in enumerate(((s[0], s[1]), (s[2], s[3])))) + '</span>'
                        f'<span class="r">{p["win_pct"]}%</span></div>')
-        return card(f'<h1 style="font-size:28px">{title}</h1><div class="deck" style="margin:0">Away team first. The Math\'s score pick, its winner in team color, and that winner\'s win chance.</div>' + "".join(out), eb,
+        return card(f'<h1 style="font-size:28px">{title}</h1><div class="deck" style="margin:0">The Math\'s score pick, winner first and in team color, with the winner\'s win chance.</div>' + "".join(out), eb,
                     ("* Eric picks the other side · " if any(p in split for p in ps) else "") + "Score picks: the Math")
     c2 = slate(order[:8], f"Week {wk} picks, part 1")
     c3 = slate(order[8:], f"Week {wk} picks, part 2")

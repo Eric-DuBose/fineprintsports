@@ -7,7 +7,7 @@ A game is a dict:
   box {'title', 'sub', 'rows': [(name, ink, html)]}             goalies in hockey, who is out in basketball
   stats [(label, short label, cell, cell)] with cell = {v, rank, l10, cls, arrow}
 """
-import html, pathlib, subprocess
+import datetime, html, json, pathlib, subprocess
 
 import brand
 
@@ -129,6 +129,11 @@ def check(games):
         raise SystemExit("Tonight page: " + "; ".join(bad))
 
 
+def saved(lg, day):
+    """Where the games behind one night's page are kept, so the phone cards print exactly the same numbers."""
+    return ROOT / ("nba/data" if lg == "nba" else "data") / f"tonight/{lg}_{day}.json"
+
+
 def render(out, lg, sport, kicker, headline, date, through, strip, games, foot, right, nbig=None):
     """games: strongest first (Game of the Night on top). The first few get full cards, the rest one row each."""
     n = len(games)
@@ -150,4 +155,7 @@ def render(out, lg, sport, kicker, headline, date, through, strip, games, foot, 
     out = pathlib.Path(out).resolve(); f = out.with_suffix(".html"); f.write_text(page)
     subprocess.run(["google-chrome", "--headless=new", "--no-sandbox", "--disable-gpu", "--hide-scrollbars", "--force-device-scale-factor=2",
                     f"--window-size=1200,{tall}", f"--screenshot={out}", f.as_uri()], check=True, capture_output=True)
+    day = datetime.datetime.strptime(date.replace(".", ""), "%b %d, %Y" if len(date.split()[0]) == 3 else "%B %d, %Y").date()
+    s = saved(lg, day); s.parent.mkdir(parents=True, exist_ok=True)
+    s.write_text(json.dumps({"date": date, "games": games}, ensure_ascii=False) + "\n")
     return out, f

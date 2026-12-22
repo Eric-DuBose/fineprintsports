@@ -48,6 +48,8 @@ A recap posts about 15 minutes after the game is final at the earliest (NFL wait
 | Tuesday 11:00 AM | Model vs Eric: The Scorecard, regular season only (catch-ups 11:20 AM, 12:30 PM, 3:30 PM) | `nfl-scorecard.yml` | X + Bluesky |
 | Tuesday 12:00 PM | NFL standings (catch-up 2:00 PM) | `daily-graphics.yml` | X + Bluesky |
 | Wednesday 10:00 AM | NFL weekly schedule and preview (catch-up 12:00 PM) | `daily-graphics.yml` | X + Bluesky |
+| Thursday 4:00 PM | Who wins the Super Bowl? (phone card, regular season; catch-up about 4:40 PM) | `nfl-cards.yml` | X + Bluesky |
+| Gamedays 11:00 AM | Who can clinch today (phone card, regular season, from Dec 25 2026; no post when nothing can be clinched; catch-up about 11:40 AM) | `nfl-cards.yml` | X + Bluesky |
 
 ## Monthly and quarterly (no posting)
 

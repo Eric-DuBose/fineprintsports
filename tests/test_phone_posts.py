@@ -1,0 +1,87 @@
+"""How the approved phone cards go out (social/post.py): one readable card leads, nothing from the full page is lost, and no
+platform ever gets the same post twice."""
+import json, pathlib, sys
+
+import pytest
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "social")); sys.path.insert(0, str(ROOT))
+import post as P   # noqa: E402
+
+DAY = "2026-12-22"
+
+
+@pytest.fixture
+def desk(tmp_path, monkeypatch):
+    sent = []; fail = set()
+    monkeypatch.setattr(P, "ROOT", tmp_path)
+    monkeypatch.setattr(P, "copy_edit", lambda text, *a, **k: (text, None, {"verdict": "PASS"}))
+    (tmp_path / "out/phone").mkdir(parents=True)
+
+    def sender(name):
+        def send(png, text, alt, live, extra=None, reply_to=None, reply=None):
+            who = name + ("_reply" if reply_to or reply else "")
+            if who in fail: raise RuntimeError("down")
+            sent.append((who, [pathlib.Path(png).name] + [pathlib.Path(p).name for p, _ in extra or []], alt))
+            P.BSKY_LAST.update(uri="at://1", cid="c1")
+            return f"https://{name}/status/{len(sent)}"
+        return send
+    monkeypatch.setattr(P, "x_post", sender("x")); monkeypatch.setattr(P, "bsky_post", sender("bluesky"))
+    full = tmp_path / "full.png"; full.write_bytes(b"p"); mark = tmp_path / "posted/m.json"
+
+    def cards(n, kind="tonight"):
+        c = [{"png": f"out/phone/{DAY}-{kind}_{i + 1}.png", "alt": f"card {i + 1}"} for i in range(n)]
+        for x in c: (tmp_path / x["png"]).write_bytes(b"p")
+        (tmp_path / f"out/phone/{DAY}-{kind}.json").write_text(json.dumps(c))
+    run = lambda live=True, kind="tonight": P.post_one(full, "Caption", "full page", mark, live, kind=kind, date=DAY)
+    return dict(sent=sent, fail=fail, cards=cards, run=run, mark=mark)
+
+
+@pytest.fixture(autouse=True)
+def reply_mode(monkeypatch): monkeypatch.setattr(P, "PHONE_MODE", "reply")
+
+
+def test_first_card_leads_and_the_rest_follow_in_a_reply(desk, monkeypatch):
+    monkeypatch.setattr(P, "PHONE_MODE", "reply"); desk["cards"](3)
+    assert desk["run"]() == []
+    names = {w: imgs for w, imgs, _ in desk["sent"]}
+    assert names["x"] == names["bluesky"] == [f"{DAY}-tonight_1.png"]
+    assert names["x_reply"] == names["bluesky_reply"] == [f"{DAY}-tonight_2.png", f"{DAY}-tonight_3.png", "full.png"]
+    assert next(a for w, _, a in desk["sent"] if w == "x") == "card 1"
+    desk["run"](); assert len(desk["sent"]) == 4   # a second run sends nothing
+
+
+def test_failed_reply_is_reported_and_only_the_reply_is_retried(desk, monkeypatch):
+    monkeypatch.setattr(P, "PHONE_MODE", "reply"); desk["cards"](2); desk["fail"].add("bluesky_reply")
+    assert desk["run"]() == ["bluesky reply"]
+    desk["fail"].clear(); n = len(desk["sent"])
+    assert desk["run"]() == [] and [w for w, *_ in desk["sent"][n:]] == ["bluesky_reply"]
+
+
+def test_post_without_phone_cards_is_unchanged(desk):
+    assert desk["run"]() == []
+    assert [(w, i) for w, i, _ in desk["sent"]] == [("x", ["full.png"]), ("bluesky", ["full.png"])]
+    desk["cards"](2); desk["run"](); assert len(desk["sent"]) == 2   # an older post never gets a late reply
+
+
+@pytest.mark.parametrize("mode,images", [("album", [f"{DAY}-tonight_1.png", f"{DAY}-tonight_2.png", f"{DAY}-tonight_3.png", "full.png"]),
+                                         ("cards", [f"{DAY}-tonight_1.png", f"{DAY}-tonight_2.png", f"{DAY}-tonight_3.png"])])
+def test_other_modes(desk, monkeypatch, mode, images):
+    monkeypatch.setattr(P, "PHONE_MODE", mode); desk["cards"](3); desk["run"]()
+    assert [i for _, i, _ in desk["sent"]] == [images, images]
+
+
+def test_dry_run_records_nothing(desk):
+    desk["cards"](2); desk["run"](live=False)
+    assert not desk["mark"].exists() and not [w for w, *_ in desk["sent"] if w.endswith("reply")]
+
+
+def test_reply_words_pass_the_caption_gate():
+    for k, t in P.REPLY_TEXT.items(): assert P.guard_copy(t, k) == t
+
+
+def test_long_slates_leave_no_single_game_card():
+    from visual.phone.live import split
+    for n in range(0, 16):
+        parts = split(list(range(n)))
+        assert sum(map(len, parts)) == n and all(len(p) <= 10 for p in parts) and (len(parts) < 2 or min(map(len, parts)) > 1)

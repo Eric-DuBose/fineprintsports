@@ -76,6 +76,15 @@ class Oracle:
 
     def __init__(self, season, seed=7, sets=None):
         self.s = season; self.rng = random.Random(seed); self.cache = {}; self.sets = sets
+        self.broken = {}   # (team, goal, mode) -> finishes already found where the claim fails
+
+    def _remember(self, t, goal, mode, res):
+        self.broken.setdefault((t, goal, mode), {})["".join(res)] = res
+        return True
+
+    def _known_break(self, t, goal, mode, forced):
+        """A finish that broke one scenario breaks every other scenario it also satisfies, so there is no need to search again."""
+        return any(all(res[k] in v for k, v in forced.items()) for res in reversed(list(self.broken.get((t, goal, mode), {}).values())))
 
     def _build(self, forced_choice, t, mode, group, order_seed):
         """One full season. clinch: t loses all it can, `group` (the rivals we push past t) beats everyone outside it.
@@ -145,7 +154,7 @@ class Oracle:
             k = rng.choice(movable)
             old = res[k]; res[k] = rng.choice([r for r in "WLT" if r != old])   # ties count: a tie can lift two rivals
             p2, broke = self._score(res, t, goal, mode)
-            if broke: return True
+            if broke: return self._remember(t, goal, mode, res)
             if p2 >= pos: pos = p2
             else: res[k] = old
         return False
@@ -153,6 +162,7 @@ class Oracle:
     def holds(self, t, goal, mode, forced):
         key = (t, goal, mode, tuple(sorted(forced.items())))
         if key in self.cache: return self.cache[key]
+        if self._known_break(t, goal, mode, forced): self.cache[key] = False; return False
         s = self.s
         conf = [i for i in range(32) if CONF_ID[i] == CONF_ID[t] and i != t]
         mates = [i for i in conf if DIV_ID[i] == DIV_ID[t]]
@@ -185,7 +195,7 @@ class Oracle:
                 for rep in range(2):
                     res = self._build(fc, t, mode, grp, gi * 7 + rep)
                     pos, broke = self._score(res, t, goal, mode)
-                    if broke: ok = False; break
+                    if broke: self._remember(t, goal, mode, res); ok = False; break
                     near.append((pos, gi * 7 + rep, res, fc))
                 if not ok: break
             if not ok: break

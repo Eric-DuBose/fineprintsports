@@ -903,90 +903,60 @@
   "id": "phone-nhl-standings-1",
   "name": "NHL Phone Standings 1",
   "group": "NHL",
-  "state": "phone test",
-  "what": "Phone-size card, 1080 x 1440. Phone reading score 86 of 100.",
-  "script": "visual/phone/nhl_standings.py",
-  "runs": "test only",
+  "state": "live",
+  "what": "Phone card 1, 1080 x 1440: one card per conference. Approved Dec 22 2026.",
+  "script": "visual/phone/live.py",
+  "runs": "post.yml",
   "size": [
    1080,
    1440
   ],
-  "locked": false,
+  "locked": true,
   "latest_seen": "project files"
  },
  {
   "id": "phone-nhl-standings-2",
   "name": "NHL Phone Standings 2",
   "group": "NHL",
-  "state": "phone test",
-  "what": "Phone-size card, 1080 x 1440. Phone reading score 58 of 100.",
-  "script": "visual/phone/nhl_standings.py",
-  "runs": "test only",
+  "state": "live",
+  "what": "Phone card 2, 1080 x 1440: one card per conference. Approved Dec 22 2026.",
+  "script": "visual/phone/live.py",
+  "runs": "post.yml",
   "size": [
    1080,
    1440
   ],
-  "locked": false,
-  "latest_seen": "project files"
- },
- {
-  "id": "phone-nhl-standings-3",
-  "name": "NHL Phone Standings 3",
-  "group": "NHL",
-  "state": "phone test",
-  "what": "Phone-size card, 1080 x 1440. Phone reading score 57 of 100.",
-  "script": "visual/phone/nhl_standings.py",
-  "runs": "test only",
-  "size": [
-   1080,
-   1440
-  ],
-  "locked": false,
+  "locked": true,
   "latest_seen": "project files"
  },
  {
   "id": "phone-nhl-tonight-1",
   "name": "NHL Phone Tonight 1",
   "group": "NHL",
-  "state": "phone test",
-  "what": "Phone-size card, 1080 x 1350. Phone reading score 84 of 100.",
-  "script": "visual/phone/nhl_tonight.py",
-  "runs": "test only",
+  "state": "live",
+  "what": "Phone card 1, 1080 x 1350: Game of the Night, then the rest of the slate. Approved Dec 22 2026.",
+  "script": "visual/phone/live.py",
+  "runs": "post.yml",
   "size": [
    1080,
    1350
   ],
-  "locked": false,
+  "locked": true,
   "latest_seen": "project files"
  },
  {
   "id": "phone-nhl-tonight-2",
   "name": "NHL Phone Tonight 2",
   "group": "NHL",
-  "state": "phone test",
-  "what": "Phone-size card, 1080 x 1350. Phone reading score 65 of 100.",
-  "script": "visual/phone/nhl_tonight.py",
-  "runs": "test only",
+  "state": "live",
+  "what": "Phone card 2, 1080 x 1350: Game of the Night, then the rest of the slate. Approved Dec 22 2026.",
+  "script": "visual/phone/live.py",
+  "runs": "post.yml",
   "size": [
    1080,
    1350
   ],
-  "locked": false,
-  "latest_seen": "project files"
- },
- {
-  "id": "phone-nhl-tonight-3",
-  "name": "NHL Phone Tonight 3",
-  "group": "NHL",
-  "state": "phone test",
-  "what": "Phone-size card, 1080 x 1350. Phone reading score 85 of 100.",
-  "script": "visual/phone/nhl_tonight.py",
-  "runs": "test only",
-  "size": [
-   1080,
-   1350
-  ],
-  "locked": false,
+  "locked": true,
   "latest_seen": "project files"
  },
  {
@@ -1083,75 +1053,60 @@
   "id": "phone-nba-standings-1",
   "name": "NBA Phone Standings 1",
   "group": "NBA",
-  "state": "phone test",
-  "what": "Phone-size card, 1080 x 1440. Phone reading score 72 of 100.",
-  "script": "visual/phone/ on the NBA phone branch",
-  "runs": "test only",
+  "state": "live",
+  "what": "Phone card 1, 1080 x 1440: one card per conference. Approved Dec 22 2026.",
+  "script": "visual/phone/live.py",
+  "runs": "nba-post.yml",
   "size": [
    1080,
    1440
   ],
-  "locked": false,
+  "locked": true,
   "latest_seen": "project files"
  },
  {
   "id": "phone-nba-standings-2",
   "name": "NBA Phone Standings 2",
   "group": "NBA",
-  "state": "phone test",
-  "what": "Phone-size card, 1080 x 1440. Phone reading score 81 of 100.",
-  "script": "visual/phone/ on the NBA phone branch",
-  "runs": "test only",
+  "state": "live",
+  "what": "Phone card 2, 1080 x 1440: one card per conference. Approved Dec 22 2026.",
+  "script": "visual/phone/live.py",
+  "runs": "nba-post.yml",
   "size": [
    1080,
    1440
   ],
-  "locked": false,
-  "latest_seen": "project files"
- },
- {
-  "id": "phone-nba-standings-3",
-  "name": "NBA Phone Standings 3",
-  "group": "NBA",
-  "state": "phone test",
-  "what": "Phone-size card, 1080 x 1440. Phone reading score 76 of 100.",
-  "script": "visual/phone/ on the NBA phone branch",
-  "runs": "test only",
-  "size": [
-   1080,
-   1440
-  ],
-  "locked": false,
+  "locked": true,
   "latest_seen": "project files"
  },
  {
   "id": "phone-nba-tonight-1",
   "name": "NBA Phone Tonight 1",
   "group": "NBA",
-  "state": "phone test",
-  "what": "Phone-size card, 1080 x 1440. Phone reading score 70 of 100.",
-  "script": "visual/phone/ on the NBA phone branch",
-  "runs": "test only",
+  "state": "live",
+  "what": "Phone card 1, 1080 x 1350: Game of the Night, then the rest of the slate. Approved Dec 22 2026.",
+  "script": "visual/phone/live.py",
+  "runs": "nba-post.yml",
   "size": [
    1080,
-   1440
+   1350
   ],
-  "locked": false,
+  "locked": true,
   "latest_seen": "project files"
  },
  {
   "id": "phone-nba-tonight-2",
   "name": "NBA Phone Tonight 2",
   "group": "NBA",
-  "state": "phone test",
-  "what": "Phone-size card, 1080 x 1440. Phone reading score 80 of 100.",
-  "script": "visual/phone/ on the NBA phone branch",
-  "runs": "test only",
+  "state": "live",
+  "what": "Phone card 2, 1080 x 1350: Game of the Night, then the rest of the slate. Approved Dec 22 2026.",
+  "script": "visual/phone/live.py",
+  "runs": "nba-post.yml",
   "size": [
    1080,
-   1440
+   1350
   ],
-  "locked": false,
+  "locked": true,
   "latest_seen": "project files"
  },
  {
@@ -1368,60 +1323,60 @@
   "id": "phone-nfl-standings-1",
   "name": "NFL Phone Standings 1",
   "group": "NFL",
-  "state": "phone test",
-  "what": "Phone-size card, 1080 x 1440. Phone reading score 79 of 100.",
-  "script": "visual/phone/ in draft PR 141",
-  "runs": "test only",
+  "state": "live",
+  "what": "Phone card 1, 1080 x 1440: one card per conference. Approved Dec 22 2026.",
+  "script": "visual/phone/live.py",
+  "runs": "daily-graphics.yml",
   "size": [
    1080,
    1440
   ],
-  "locked": false,
+  "locked": true,
   "latest_seen": "project files"
  },
  {
   "id": "phone-nfl-standings-2",
   "name": "NFL Phone Standings 2",
   "group": "NFL",
-  "state": "phone test",
-  "what": "Phone-size card, 1080 x 1440. Phone reading score 77 of 100.",
-  "script": "visual/phone/ in draft PR 141",
-  "runs": "test only",
+  "state": "live",
+  "what": "Phone card 2, 1080 x 1440: one card per conference. Approved Dec 22 2026.",
+  "script": "visual/phone/live.py",
+  "runs": "daily-graphics.yml",
   "size": [
    1080,
    1440
   ],
-  "locked": false,
+  "locked": true,
   "latest_seen": "project files"
  },
  {
-  "id": "phone-nfl-standings-3",
-  "name": "NFL Phone Standings 3",
-  "group": "NFL",
-  "state": "phone test",
-  "what": "Phone-size card, 1080 x 1440. Phone reading score 78 of 100.",
-  "script": "visual/phone/ in draft PR 141",
-  "runs": "test only",
+  "id": "phone-nfl-odds",
+  "name": "Who wins the Super Bowl?",
+  "what": "Phone card, 1080 x 1350: ten best title chances, exactly as Tuesday's standings page printed them, and the change since last week. Thursdays, 4 PM ET. Approved Dec 22 2026.",
   "size": [
    1080,
-   1440
+   1350
   ],
-  "locked": false,
-  "latest_seen": "project files"
+  "group": "NFL",
+  "state": "live",
+  "script": "visual/phone/nfl_playoffs.py",
+  "runs": "nfl-cards.yml",
+  "locked": true,
+  "latest_seen": "graphics/nfl/weekly"
  },
  {
-  "id": "phone-nfl-standings-4",
-  "name": "NFL Phone Standings 4",
-  "group": "NFL",
-  "state": "phone test",
-  "what": "Phone-size card, 1080 x 1440. Phone reading score 81 of 100.",
-  "script": "visual/phone/ in draft PR 141",
-  "runs": "test only",
+  "id": "phone-nfl-clinch",
+  "name": "Who can clinch today",
+  "what": "Phone card, 1080 x 1440, up to four on a busy Sunday: what each team needs today. Gamedays, 11 AM ET, from Dec 25 2026. Every claim is checked by nfl/clinch_check.py. Approved Dec 22 2026.",
   "size": [
    1080,
    1440
   ],
-  "locked": false,
-  "latest_seen": "project files"
+  "group": "NFL",
+  "state": "live",
+  "script": "visual/phone/nfl_playoffs.py",
+  "runs": "nfl-cards.yml",
+  "locked": true,
+  "latest_seen": "graphics/nfl/weekly"
  }
 ]

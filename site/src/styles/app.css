@@ -166,3 +166,96 @@
   #app .numgrid .gc { min-width: 40px; font-size: 13px; }
   .sportbar nav a { font-size: 14px; padding: 6px 8px; min-height: 36px; }
 }
+
+/* NHL game page, recap v10 layout (site/public/app/nhl-game.js). Panel headers one size, content one size. */
+#app .rc-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 28px; border-top: 2px solid var(--ink); border-bottom: 3px double var(--ink); padding: 12px 0; margin-top: 8px; }
+#app .rc-score { display: flex; flex-wrap: wrap; gap: 8px 26px; align-items: center; }
+#app .rc-tm { display: flex; align-items: center; gap: 12px; }
+#app .rc-nm { font-size: clamp(28px, 4.4vw, 46px); font-weight: 700; line-height: 1.05; letter-spacing: -0.01em; }
+#app .rc-nm small { font-size: 0.55em; color: var(--ink); }
+#app .rc-rec { font-size: 17px; font-weight: 700; margin-top: 4px; }
+#app .rc-ls { width: auto; font-size: 17px; }
+#app .rc-ls th { font-size: 13px; color: var(--ink); text-align: center; padding: 2px 10px; }
+#app .rc-ls td { text-align: center; padding: 6px 10px; }
+#app .rc-ls .rc-f { font-size: 22px; }
+#app .rc-story { display: flex; gap: 16px; align-items: center; padding: 14px 0 4px; }
+#app .rc-story h1 { font-size: clamp(24px, 3.2vw, 34px); margin: 0 0 6px; }
+#app .rc-story p { margin: 0; font-size: 17px; max-width: 80ch; }
+#app .lg.rc-wl { width: 64px; height: 64px; }
+#app .lg.tx { width: 20px; height: 20px; }
+#app .rc-mh { font-size: 16px; margin: 18px 0 4px; }
+#app .rc-t { font-size: 15px; }
+#app .rc-t td { padding: 6px 6px; }
+#app .rc-t th { color: var(--ink); }
+#app .disc { display: inline-flex; width: 22px; height: 22px; border-radius: 50%; color: #fbf8f2; font-size: 13px; font-weight: 700; align-items: center; justify-content: center; vertical-align: -3px; }
+#app .rc-leg { font-size: 13px; color: var(--ink); margin: 6px 0 0; display: flex; gap: 6px 10px; flex-wrap: wrap; align-items: center; }
+#app .rc-leg .sw { display: inline-block; width: 18px; height: 12px; border: 1px solid var(--hair); margin-left: 6px; }
+#app .rc-dw { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+#app .rc-dw > b { font-size: 44px; line-height: 1; font-weight: 700; }
+#app .rc-dw span { font-size: 15px; line-height: 1.35; }
+#app .rc-grid { width: auto; border-collapse: collapse; }
+#app .rc-grid th { text-align: center; border-bottom: 1px solid var(--hair); font-size: 14px; padding: 3px 6px; background: none; }
+#app .rc-grid tbody th { border-bottom: 1px solid #e3dbcc; }
+#app .rc-grid td { padding: 0; border-bottom: 1px solid #e3dbcc; text-align: center; }
+#app .rc-grid .rc-vl { writing-mode: vertical-rl; transform: rotate(180deg); padding: 0 4px; border: 0; white-space: nowrap; }
+#app .gc2 { border: 0; background: none; min-width: 48px; min-height: 34px; padding: 2px 6px; cursor: pointer; font-weight: 700; font-size: 15px; }
+#app .gc2.fin { outline: 2.5px solid var(--ink); outline-offset: -4px; }
+#app .gc2.sel { box-shadow: inset 0 -3px 0 var(--acc); }
+#app .gc2:focus-visible { outline: 3px solid var(--acc); outline-offset: -2px; }
+#app .math { font-size: 15px; max-width: 86ch; margin-top: 10px; border-left: 3px solid var(--hair); padding-left: 12px; }
+#app .math p { margin: 6px 0; }
+#app .rc-chw { max-width: 760px; }
+#app .rc-ch { font-size: 15px; }
+#app .rc-cr { display: grid; grid-template-columns: 76px minmax(0, 1fr) minmax(150px, 1.6fr) minmax(0, 1fr) 76px; align-items: center; width: 100%; border: 0; background: none; padding: 3px 0; text-align: center; cursor: pointer; font-size: 15px; }
+#app button.rc-cr:hover { background: #ece5d8; }
+#app .rc-cr b { white-space: nowrap; }
+#app .rc-cr span { white-space: nowrap; }
+#app .rc-cr.rc-hd { cursor: default; font-size: 13px; font-weight: 700; padding-bottom: 4px; }
+#app .rc-cr.rc-hd span { font-weight: 700; }
+#app .rk2 { font-style: normal; font-weight: 700; border-radius: 4px; padding: 1px 0; display: block; margin: 0 6px; }
+#app .rc-cg { border-top: 1.5px solid var(--ink); padding: 2px 0; }
+#app .rc-gt { font-size: 13px; font-weight: 700; text-align: center; padding: 4px 0 2px; }
+#app .rc-fn { font-size: 13px; color: var(--ink); margin: 8px 0 0; max-width: 90ch; line-height: 1.4; }
+#app .rc-g th { text-align: right; }
+#app .rc-g td:not(.l) { font-weight: 700; }
+#app .rc-g .rk { font-weight: 400; }
+#app .gn { display: inline-flex; align-items: center; gap: 6px; }
+#app .rc-stars { max-width: 760px; }
+#app .rc-s3 { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--hair); font-size: 15px; line-height: 1.4; }
+#app .rc-s3 > b { font-size: 15px; }
+#app .rc-star { display: block; }
+@media (max-width: 600px) {
+  #app .rc-cr { grid-template-columns: 50px minmax(0, 1fr) minmax(118px, 1.7fr) minmax(0, 1fr) 50px; font-size: 13px; }
+  #app .rk2 { margin: 0 2px; font-size: 12px; }
+  #app .rc-cr span { white-space: normal; line-height: 1.2; }
+  #app .rc-ls { font-size: 15px; } #app .rc-ls td, #app .rc-ls th { padding: 4px 6px; }
+  #app .gc2 { min-width: 36px; font-size: 13px; padding: 2px 2px; }
+  #app .lg.rc-wl { width: 44px; height: 44px; }
+  #app .rc-story { align-items: flex-start; }
+}
+#app .pn { font-weight: 700; }
+#app .rc-split { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px 40px; }
+#app .rc-chside h3 { margin-top: 0; }
+#app button.rc-cr[aria-pressed="true"] { background: #e8dfcf; box-shadow: inset 3px 0 0 var(--acc); }
+#app .rc-pair { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 40px; }
+#app .rc-cap { max-width: 900px; }
+#app .rc-rink { max-width: 1000px; margin: 0 auto; }
+#app .rc-g th { font-size: 15px; color: var(--ink); }
+@media (min-width: 1000px) {
+  #app .rc-split { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); }
+  #app .rc-pair { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+#app .mob { display: none; }
+#app .rc-dw > b { flex: none; }
+@media (max-width: 600px) {
+  #app .dsk { display: none; }
+  #app .mob { display: inline; }
+  #app .rc-t { font-size: 14px; }
+  #app .rc-t td { padding: 6px 4px; }
+  #app .rc-g td, #app .rc-g th { white-space: normal; font-size: 13px; }
+  #app .rc-g td.l { min-width: 92px; }
+  #app .rc-cr { grid-template-columns: 58px minmax(0, 1fr) minmax(110px, 1.6fr) minmax(0, 1fr) 58px; }
+  #app .rc-cr.rc-hd { font-size: 11px; }
+  #app .rc-dw > b { font-size: 36px; }
+}
+#app .rc-figs b { color: var(--ink); }

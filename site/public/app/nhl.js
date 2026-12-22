@@ -4,6 +4,7 @@ import {
   el, txt, responsive, svgIn, path, hoverable, arrow, spark, statCell, toc, seg, section, note, table, wpChart, lines, bump, scatter, strip, slope,
   mount, fail, bindSeg, dayStrip, scrollStripToEnd, empty, numGrid,
 } from "./core.js";
+import { renderGame } from "./nhl-game.js";
 
 const S = "nhl";
 let IX = null;
@@ -218,6 +219,7 @@ async function games() {
 async function gamePage(id) {
   const G = await get(S, `games/${id}.json`);
   const P = (!IX || ixGame(id)?.preview) ? await tryGet(S, `previews/${id}.json`) : null;
+  if (G.v10) return renderGame(G, P, { lg, href, heat, teamFile, perGame, clk, STR });   // the posted recap's layout, with deeper layers
   const h = G.home, a = G.away, ca = G.ink[a], ch = G.ink[h];
   const gc = (t) => G.ink[t];
   const gn = (t) => { const p = t === h ? G.home_place : G.away_place; return p === "New York" ? (t === h ? G.home_name : G.away_name) : p; };

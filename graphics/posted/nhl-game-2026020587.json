@@ -1,14 +1,15 @@
 {
   "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n57ztzorqq2v",
-  "updated_at": "2026-12-22T02:44:28.547152+00:00",
+  "updated_at": "2026-12-22T03:28:35.228763+00:00",
   "copy_editor": {
     "verdict": "FIX",
     "problems": [
-      "Closer \"The graphic tracks every swing.\" is filler and says nothing a fan can check.",
-      "\"Columbus still won, in overtime\" repeats the headline's OT result without adding the detail that makes the hook land (the late tying goal and who won it)."
+      "The last sentence, \"The graphic tracks every swing,\" is filler and a closer that adds no fact. The caption has room for the real turn: Columbus tied it, then Fantilli won it.",
+      "\"Columbus still won, in overtime\" repeats the head (4-3 OT) and names no player."
     ],
     "before": "Blue Jackets 4, Flyers 3 (OT)\n\nPhiladelphia's win chance hit 98% with 0:42 left. Columbus still won, in overtime. The graphic tracks every swing.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #CBJ #LetsGoFlyers",
-    "after": "Blue Jackets 4, Flyers 3 (OT)\n\nPhiladelphia's win chance hit 98% with 0:42 left. Monahan tied it at 3-3 late in the third, and Adam Fantilli won it 2:17 into overtime.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #CBJ #LetsGoFlyers",
+    "after": "Blue Jackets 4, Flyers 3 (OT)\n\nPhiladelphia's win chance hit 98% with 0:42 left. Columbus tied it anyway, and Adam Fantilli won it 2:17 into overtime.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #CBJ #LetsGoFlyers",
     "model": "claude-sonnet-5-5"
-  }
+  },
+  "x": "https://x.com/i/status/2135215896062820582"
 }

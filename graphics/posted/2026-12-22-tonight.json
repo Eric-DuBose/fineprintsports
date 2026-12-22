@@ -1,0 +1,17 @@
+{
+  "x": "https://x.com/i/status/2135489280990482547",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5byzi3xt623",
+  "updated_at": "2026-12-22T21:34:57.271251+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Story line opens by restating the matchup and time already in the graphic, so it adds no hook.",
+      "'A Kraken regulation win swaps them' is checkable only through the points (39 vs 37 pts). A regulation win gives Seattle 2 points and would put them at 39 to San Jose's 39 with no point, so it is a tie, not a swap. The claim is wrong or at best unverifiable.",
+      "Oct-Dec rule: 'for 3rd' is fine but 'swaps them' reads as settled. Needs positioning language such as 'holds 3rd for now'.",
+      "The graphic's stronger hook is that San Jose has won 4 straight while Seattle has lost 3 straight in overtime or a shootout. That is checkable and was skipped."
+    ],
+    "before": "NHL tonight: 11 games, Tuesday Dec 22\n\nGame of the Night: San Jose at Seattle, 9:40 ET. San Jose leads Seattle by 2 points for 3rd in the Pacific. A Kraken regulation win swaps them.\n\nTonight's Fine Print ⬇️\n#FinePrintSports #NHL #TheFutureIsTeal #SeaKraken",
+    "after": "NHL tonight: 11 games, Tuesday Dec 22\n\nSan Jose has won 4 straight and holds 3rd in the Pacific for now, 2 points ahead of Seattle. The Kraken have lost 3 straight in overtime or a shootout.\n\nTonight's Fine Print ⬇️\n#FinePrintSports #NHL #TheFutureIsTeal #SeaKraken",
+    "model": "claude-sonnet-5-5"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "bluesky": [
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5c7254hhs2v"
+  ],
+  "bsky_refs": [
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n5c7254hhs2v",
+      "cid": "bafyreid37jrpdyyr52lqh2kzvnt2vr4efm4x6ry66klxmvpi6b3ncvmfw4"
+    }
+  ],
+  "bluesky_done": true,
+  "updated_at": "2026-12-22T23:22:41.849922+00:00",
+  "copy_editor": [
+    {
+      "verdict": "FIX",
+      "problems": [
+        "Story repeats the head info (teams, time) and the HEAD is blank, so the caption opens with a bare matchup line instead of a hook.",
+        "Toronto has 7 goals in its last 5 games (0-4-1): recent games show 4 regulation losses and 1 OTL, so 'lost 3 straight' is wrong: the listing says 3 straight but the log shows 5 straight without a win, with the last 4 being plain losses. Use the checkable 0-4-1 line.",
+        "'Detroit has won the last 4 meetings, two in overtime' is wrong: the last 4 meetings (6-3, 3-2, 3-2 OT, 2-1 OT) are Detroit wins, but only two are OT, which is right; still, the venue 'Little Caesars Arena' and time repeat the card header and add clutter.",
+        "Preview rules say captions must not name a pick, win chance or the model; the caption avoids those, which is fine."
+      ],
+      "before": "Toronto at Detroit, 7:00 PM ET at Little Caesars Arena. Toronto has 7 goals in its last 5 games and has lost 3 straight. Detroit has won the last 4 meetings, two in overtime.\n#LeafsForever #LGRW #NHL",
+      "after": "Toronto has 7 goals in its last 5 games and no wins in that stretch (0-4-1). Detroit has won the last 4 meetings, two of them in overtime.\n\n#LeafsForever #LGRW #NHL",
+      "model": "claude-sonnet-5-5"
+    }
+  ]
+}

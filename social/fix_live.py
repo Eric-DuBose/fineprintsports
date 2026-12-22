@@ -35,27 +35,50 @@ def bsky():
 def fix_x(d, n, text, thread, save, dry):
     h = x_headers()
     ids = [u.rsplit("/", 1)[-1] for u in d["x"]]
+    lookup = [i for i in ids if i]
     r = requests.get(f"{post.X_API}/tweets", headers=h, timeout=30,
-                     params={"ids": ",".join(ids), "tweet.fields": "edit_controls,public_metrics,text"})
+                     params={"ids": ",".join(lookup), "tweet.fields": "edit_controls,public_metrics,text"})
     print("[X] live now:", r.status_code, r.text[:3000])
+    r.raise_for_status()
+    live = {t["id"]: t["text"] for t in r.json().get("data", [])}
     if dry: return
+    if len(live) == len(ids) and live[ids[n - 1]].startswith(text):
+        print("[X] already correct"); return
+    if ids[n - 1] in live and edit_x(h, d, n, text, thread, ids, save): return
+    repost_x(h, d, n, text, thread, ids, live, save)
+
+
+def edit_x(h, d, n, text, thread, ids, save):
+    """True when X edited the post in place; False when it refused."""
     p = thread["posts"][n - 1]
     pics = [(p["png"], p["alt"])] + ([(p["png2"], p.get("alt2") or p["alt"])] if p.get("png2") else []) + list(p.get("more", []))
     r = requests.post(f"{post.X_API}/tweets", headers=h, timeout=30, json={
         "text": text, "edit_options": {"previous_post_id": ids[n - 1]},
         "media": {"media_ids": [upload(h, *im) for im in pics]}})
     print("[X] edit:", r.status_code, r.text[:500])
-    if r.ok:
-        d["x"][n - 1] = f"https://x.com/i/status/{r.json()['data']['id']}"; save(); return
-    if r.status_code >= 500:   # the edit may have gone through: never repost on a guess
+    if r.ok and r.json().get("data", {}).get("id"):
+        d["x"][n - 1] = f"https://x.com/i/status/{r.json()['data']['id']}"; save(); return True
+    if r.ok or r.status_code >= 500:   # an empty answer or a server error: the edit may have gone through: never repost on a guess
         raise RuntimeError("X did not say whether the edit went through; look before trying again")
-    # edit refused: take the thread down and post it again, images uploaded first
+    return False
+
+
+def repost_x(h, d, n, text, thread, ids, live, save):
+    """The post can't be edited, or is gone and left its replies hanging: upload every image, take down what is left
+    of the thread (newest first) and post it again in order. Stops if someone already reposted it by hand."""
+    me = requests.get(f"{post.X_API}/users/me", headers=h, timeout=30); me.raise_for_status()
+    r = requests.get(f"{post.X_API}/users/{me.json()['data']['id']}/tweets", headers=h, timeout=30, params={"max_results": 20}); r.raise_for_status()
+    first, tags = text.split("\n")[0], text.split("\n")[-1]
+    again = [t["id"] for t in r.json().get("data", []) if t["id"] not in ids and tags in t["text"] and (first in t["text"] or int(t["id"]) > int(max(live or ids)))]
+    if again: raise RuntimeError(f"this game already has another live post: {again}")
     texts = [text if i == n else c["after"] for i, c in enumerate(d["copy_editor"], 1)]
     media = []
     for q in thread["posts"]:
         media.append([upload(h, *im) for im in [(q["png"], q["alt"])] + ([(q["png2"], q.get("alt2") or q["alt"])] if q.get("png2") else []) + list(q.get("more", []))])
     assert len(texts) == len(media) == len(ids)
     for tid in reversed(ids):
+        if tid not in live:
+            d["x"].pop(); d["x_done"] = False; save(); continue
         r = requests.delete(f"{post.X_API}/tweets/{tid}", headers=h, timeout=30)
         print(f"[X] delete {tid}: {r.status_code} {r.text[:120]}")
         if r.status_code not in (200, 404):
@@ -88,6 +111,8 @@ def fix_bsky(d, n, text, save, dry):
     if r.ok:
         for v in r.json()["posts"]: print("[Bluesky] live now:", v["uri"], {k: v.get(k) for k in ("likeCount", "replyCount", "repostCount", "quoteCount")})
     if dry: return
+    if recs[n - 1]["text"] == text:
+        print("[Bluesky] already correct"); return
     new = []
     try:
         for i, rec in enumerate(recs, 1):

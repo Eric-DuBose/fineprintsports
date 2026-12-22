@@ -417,29 +417,40 @@ def zone_line(sh, team):
 
 
 
-def _post_game_standings():
+def _records():
+    """{team: (w, l, otl, points)} after this game. The NHL standings feed can lag the final by an hour, so its row only
+    counts when it shows one more game than yesterday's snapshot; otherwise this result is added to that snapshot."""
+    import csv, datetime as dt
     f = HERE / "data" / "target" / f"{GAME_ID}_standings.json"   # written by live.py right after the final
-    if not f.exists(): return None
-    return {t["teamAbbrev"]["default"]: (t["wins"], t["losses"], t["otLosses"], t["points"]) for t in json.loads(f.read_text()).get("standings", [])}
+    feed = {t["teamAbbrev"]["default"]: t for t in json.loads(f.read_text()).get("standings", [])} if f.exists() else {}
+    row = lambda p: {r["team"]: r for r in csv.DictReader(open(p))} if p.exists() else {}
+    before = row(ROOT / f"data/standings_{dt.date.fromisoformat(str(F['date'])) - dt.timedelta(days=1)}.csv")
+    after = row(ROOT / f"data/standings_{F['date']}.csv")
+    out = {}
+    for me, other in ((F["A"], F["H"]), (F["H"], F["A"])):
+        t = A if me is F["A"] else H
+        if t in feed and (t not in before or feed[t]["gamesPlayed"] == int(before[t]["gp"]) + 1):
+            w, l, o = (feed[t][k] for k in ("wins", "losses", "otLosses"))
+        elif t in before:
+            w, l, o = (int(before[t][k]) for k in ("w", "l", "otl"))
+            if me["score"] > other["score"]: w += 1
+            elif F["outcome"] in ("OT", "SO"): o += 1
+            else: l += 1
+        elif t in after:
+            w, l, o = (int(after[t][k]) for k in ("w", "l", "otl"))
+        else: continue
+        out[t] = (w, l, o, 2 * w + o)
+    return out
 
 
 def record(abbr):
-    import csv
-    pg = _post_game_standings()
-    if pg and abbr in pg: return "{}-{}-{}".format(*pg[abbr][:3])
-    snap = ROOT / f"data/standings_{F['date']}.csv"
-    for r in csv.DictReader(open(snap)):
-        if r["team"] == abbr: return f'{r["w"]}-{r["l"]}-{r["otl"]}'
-    return ""
+    r = _records().get(abbr)
+    return "{}-{}-{}".format(*r[:3]) if r else ""
 
 
 def points(abbr):
-    import csv
-    pg = _post_game_standings()
-    if pg and abbr in pg: return pg[abbr][3]
-    for r in csv.DictReader(open(ROOT / f"data/standings_{F['date']}.csv")):
-        if r["team"] == abbr: return 2 * int(r["w"]) + int(r["otl"])
-    return ""
+    r = _records().get(abbr)
+    return r[3] if r else ""
 
 
 def hd(sh):  # inner-slot unblocked shots

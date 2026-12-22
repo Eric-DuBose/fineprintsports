@@ -77,6 +77,15 @@ try:   # live-posted weeks the ledger workflow has not locked yet, read without 
 except Exception as e: print("pending ledger weeks skipped", repr(e))
 ledger = PR.grade(ledger, G)
 LED = {x.game_id: x for x in ledger.itertuples()}
+import eric_picks as EP  # noqa: E402
+_close = G.set_index("game_id").spread_line.to_dict()   # closing line, positive = home favored (what the grade uses from Week 15)
+def _sp(gid, week):
+    """From Week 15 on the spread grade is the posted score pick against the closing line (pick_record.grade)."""
+    if week < 15: return None, None
+    try: sp = EP.model_score_pick(gid, SEASON)
+    except Exception: sp = None
+    c = _close.get(gid)
+    return sp, (None if c is None or c != c else r(float(c), 1))
 dtw_cache = {}
 for t in TEAMS:
     gl = gids(t); last = set(gl[-LAST_N:])
@@ -115,6 +124,7 @@ for t in TEAMS:
                       qb=(gr.home_qb_name if home else gr.away_qb_name) if "home_qb_name" in gr else None,
                       pick=led.pick if led is not None else None, line=r(led.our_line, 1) if led is not None else None,
                       ats=(led.ats or None) if led is not None else None,
+                      score_pick=_sp(gid, int(gr.week))[0] if led is not None else None, closing=_sp(gid, int(gr.week))[1] if led is not None else None,
                       market=r(led.market_line, 1) if led is not None else None))
     logs[t] = L
 T = pd.DataFrame(rows).T.astype(float)
@@ -283,7 +293,8 @@ fpjson.dump(OUT / "season.json", dict(season=SEASON, last_week=LAST_WK, next_wee
                                       rank_hist=rank_hist, rating=dict(now={t: r(v, 2) for t, v in rt_now.items()}, hfa=r(hfa_now, 2)),
                                       metrics=metrics, metric_labels={k: dict(label=l, hi=hi) for k, l, hi, _ in MET}, units=unit,
                                       ledger=[dict(week=int(x.week), gid=x.game_id, away=x.away, home=x.home, pick=x.pick, line=r(x.our_line, 1), market=r(x.market_line, 1),
-                                                   source=x.source, ats=x.ats or None) for x in ledger.itertuples()],
+                                                   source=x.source, ats=x.ats or None,
+                                                   score_pick=_sp(x.game_id, int(x.week))[0], closing=_sp(x.game_id, int(x.week))[1]) for x in ledger.itertuples()],
                                       record=_record(),
                                       results={x.game_id: [int(x.away_score), int(x.home_score)] for x in done.itertuples()},
                                       schedule=[dict(gid=x.game_id, week=int(x.week), date=str(x.gameday), time=str(x.gametime), away=x.away_team, home=x.home_team,

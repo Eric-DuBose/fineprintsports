@@ -23,5 +23,7 @@
       "after": "Two 7:00 PM ET games are on this card: Boston at the NY Islanders and Buffalo at Pittsburgh. The other games tonight are on the next cards.\n\n#NHL",
       "model": "claude-sonnet-5-5"
     }
-  ]
+  ],
+  "x_done": true,
+  "x_skipped": "Eric, Dec 22 2026: highlighted games only, no roundup on X"
 }

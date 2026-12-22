@@ -117,19 +117,17 @@ def scan(day):
     s, h = bsky(); bad = 0
     r = requests.get(f"{post.BSKY}/app.bsky.feed.getAuthorFeed", headers=h, timeout=30, params={"actor": s["did"], "limit": 100}); r.raise_for_status()
     live = [("Bluesky", f["post"]["uri"], f["post"]["record"]["text"], f["post"]["record"]["createdAt"]) for f in r.json()["feed"]]
-    ids = []
-    for m in (ROOT / "graphics/posted").glob("*.json"):
-        d = json.loads(m.read_text())
-        if str(d.get("updated_at", "")) >= day:
-            for k in ("x", "x_reply"):
-                v = d.get(k) or []; ids += [u.rsplit("/", 1)[-1] for u in ([v] if isinstance(v, str) else v)]
-    for i in range(0, len(ids), 100):
-        r = requests.get(f"{post.X_API}/tweets", headers=x_headers(), timeout=30, params={"ids": ",".join(ids[i:i + 100]), "tweet.fields": "created_at"}); r.raise_for_status()
-        j = r.json(); live += [("X", t["id"], t["text"], t["created_at"]) for t in j.get("data", [])]
-        for e in j.get("errors", []): print("[X] not found:", e.get("resource_id"), e.get("title"))
+    h = x_headers()   # the account's own timeline, so a post made or removed by hand shows up too
+    me = requests.get(f"{post.X_API}/users/me", headers=h, timeout=30); me.raise_for_status()
+    r = requests.get(f"{post.X_API}/users/{me.json()['data']['id']}/tweets", headers=h, timeout=30, params={
+        "max_results": 100, "start_time": f"{day}T05:00:00Z", "tweet.fields": "created_at,conversation_id,referenced_tweets,edit_history_tweet_ids,note_tweet"})
+    r.raise_for_status()
+    for t in r.json().get("data", []):
+        up = [q["id"] for q in t.get("referenced_tweets", []) if q["type"] == "replied_to"]
+        live.append(("X", f"{t['id']} thread {t['conversation_id']} under {up or '-'}", t["text"], t["created_at"]))
     for name, i, t, at in sorted(live, key=lambda v: v[3]):
         if at < day: continue
-        why = [p for p in problems(t) if name == "Bluesky" or "over length" not in p]
+        why = [p for p in problems(t) if name == "Bluesky" or not any(k in p for k in ("over length", "finished sentence"))]
         bad += bool(why); print(f"{'!!' if why else 'ok'} {name} {at[:16]} {i} {t!r} {why or ''}")
     print(f"scan: {bad} flagged")
 

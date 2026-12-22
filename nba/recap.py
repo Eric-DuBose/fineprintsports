@@ -344,7 +344,7 @@ def rotation(t):
     bmins = pd.to_numeric(bench.MIN, errors="coerce").fillna(0)
     bst = st[~st.starter]
     lead_b = bench.sort_values("wpa", ascending=False).iloc[0] if len(bench) else None
-    bpm = int((bst.pf - bst.pa).sum()) if len(bst) else 0
+    bpm = int(sum(pm.get(i, 0) for i in bench.player_id))   # box score, like the starters, so the column adds up to five times the margin
     who = f'({len(bench)})'
     rows.append(f'<tr class="bn"><td class="pn" style="color:{c}">Bench <span>{who}</span></td><td class="mn">{int(bmins.sum())}</td><td class="mn">{int(bench.PTS.sum())}</td>'
                 f'<td>{timeline(bst, bench=True, c=c)}</td><td class="wv">{sg(bpm,0)}</td><td class="wv" style="color:{c}">{sg(100*bench.wpa.sum(),0)}%</td></tr>')

@@ -413,7 +413,10 @@ def _replay(poss, extra):
     k = 0
     while k < len(poss):
         kind, x, v, made = poss[k]
-        if kind == "f": live = live * (1 - x) + up(live, 1) * x; k += 1; continue
+        if kind == "f":
+            if k + 1 < len(poss) and poss[k + 1][0] == "s": done += up(live, 1) * x; live = live * (1 - x)      # a putback needs the miss
+            else: live = live * (1 - x) + up(live, 1) * x
+            k += 1; continue
         hit, live = up(live, v) * x, live * (1 - x)
         if made:
             if k + 1 < len(poss) and poss[k + 1][0] == "f":            # and-one: the free throw comes with the make

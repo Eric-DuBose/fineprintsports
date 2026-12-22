@@ -128,7 +128,7 @@ def caption(gid):
     tags = f"#FinePrintSports #NBA {tag(WT, W)} {tag(LT, L)}"
     text = "\n\n".join(x for x in ["NBA Cup final" if cupf else "Game of the Night" if feat else "", line1, hook, "The Fine Print ⬇️", tags] if x)
     alt = (f"The Fine Print NBA recap: {line1}. Win-chance chart with the biggest swings, how rare the game was this season, "
-           f"every shot in order by quarter, deserved-to-win from shot quality, and each team's rotation. " + st.get("deck", ""))
+           f"how often each team wins with average shooting, how rare the game was, a court map of where the points came from, and each team's rotation. " + st.get("deck", ""))
     sys.path.insert(0, str(ROOT.parent / "social"))
     from copyedit import compact
     ff = ROOT / f"raw/facts/{gid}.json"

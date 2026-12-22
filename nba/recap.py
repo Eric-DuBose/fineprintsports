@@ -379,7 +379,7 @@ def dtw_line():
     exp = f"Expected: {NICK[x_lead]} by {abs(xm):.0f}" if round(abs(xm)) >= 1 else "Expected: even"; end = f"{exp} · Final: {NICK[WIN]} by {act_w}"
     nm = f'<b style="color:{COL[DTW_T]}">{NICK[DTW_T]}</b>'
     if len(M.GAMES) < 50: return "", f"Percentages start once 50 games are in.<br>{end}"
-    if DTW5 == 50: return f'<b style="color:{INK}">Even</b>', f"A toss-up if both teams shot at average rates<br>{end}"
+    if DTW5 == 50: return f'<b style="color:{INK}">Even</b>', f"A toss-up if both teams shot at average rates<br>Expected: even · Final: {NICK[WIN]} by {act_w}"
     return f'<b style="color:{COL[DTW_T]}">{min(95, DTW5)}%{"+" if DTW5 > 95 else ""}</b>', f"{nm}, if both teams shot at average rates<br>{end}"
 def replay_curve(w=476, h=142):
     """How the final margin spreads out when the same shots are replayed: the winner's side on the left, the real final marked."""
@@ -585,7 +585,7 @@ svg text.num{{font:800 11px Inter;fill:{PAPER}}} svg text.lowl{{font:800 12px In
   <div class="dt">{dtw_line()[0]}<div>{dtw_line()[1]}</div></div>
   {replay_curve()}
   <table class="ex" style="table-layout:fixed;margin-top:8px"><tr><th style="width:120px"></th><th>EXPECTED</th><th>FINAL</th><th>FG%</th><th>EXP. FG%</th></tr>{exrow(WIN)}{exrow(LOSE)}</table>
-  <div class="lk1"><b>{abs(luck_g):.0f}-point</b> shot-making swing, {luck_txt}</div></div>
+  <div class="lk1"><b>{abs(luck_g):.0f}-point</b> shooting swing to the {NICK[WIN] if luck_g > 0 else NICK[LOSE]}, {luck_txt}</div></div>
 </div>
 <div class="sec"><div class="sh"><h2>HOW RARE<span class="rh2">{rare_head()}</span></h2><span>Rank among {RR['n']} games this season · red = top 10%</span></div>
  <div class="rp">{rare_panel()}</div></div>
@@ -596,8 +596,8 @@ svg text.num{{font:800 11px Inter;fill:{PAPER}}} svg text.lowl{{font:800 12px In
 {f'<div class="note" style="margin-bottom:6px">{twist}</div>' if twist else ""}
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:28px">{ROT_W}{ROT_L}</div>
 </div>
-<div class="foot"><div><b>Win chance</b>: score, time, possession and ratings. <b>WPA</b>: win chance a player's plays added. <b>+/−</b>: margin with the player on. <b>Chances</b>: shots + 0.44 × FTA.<br>
-<b>Expected</b>: the same shots at league make rates, own FT%. <b>Deserved to win</b>: share of replays won, nearest 5%, ignoring who shot and how open.</div>
+<div class="foot"><div><b>Win chance</b>: score, time, possession, ratings. <b>WPA</b>: win chance a player's plays added. <b>+/−</b>: margin with the player on. <b>Chances</b>: shots + .44 FTA.<br>
+<b>Expected</b>: the same shots at league make rates, own FT%. <b>Deserved to win</b>: replays won, nearest 5%. Putbacks need a miss; shooter skill ignored.</div>
 <div style="text-align:right;white-space:nowrap">Data: ESPN · NBA play-by-play<br>Models: The Fine Print · {len(M.GAMES)} games, 2026–27</div></div>
 </body></html>'''
 

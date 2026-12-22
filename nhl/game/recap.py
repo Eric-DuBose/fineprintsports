@@ -45,10 +45,11 @@ wp_at = F["wp_at"]
 
 
 def clock(m):
-    if m >= 60: return f"OT {int(m-60)}:{int((m-60)%1*60):02d}"
-    per = ["1st", "2nd", "3rd"][int(m // 20)]
-    r = m % 20
-    return f"{per} {int(r)}:{int(r%1*60):02d}"
+    """Game minute as period and time, to the second. A shot at the buzzer belongs to the period that just ended."""
+    s = round(m * 60)
+    per = min(max(s - 1, 0) // 1200, 3)
+    t = s - per * 1200
+    return f"{['1st', '2nd', '3rd', 'OT'][per]} {t // 60}:{t % 60:02d}"
 
 
 ZONES = [  # (name, label anchor ft (x, y), test(x_ft, y_ft)) — y = feet out from the goal line, x = feet from center

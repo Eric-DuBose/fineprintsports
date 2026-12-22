@@ -45,10 +45,11 @@ wp_at = F["wp_at"]
 
 
 def clock(m):
-    if m >= 60: return f"OT {int(m-60)}:{int((m-60)%1*60):02d}"
-    per = ["1st", "2nd", "3rd"][int(m // 20)]
-    r = m % 20
-    return f"{per} {int(r)}:{int(r%1*60):02d}"
+    """Game minute as period and time, to the second. A shot at the buzzer belongs to the period that just ended."""
+    s = round(m * 60)
+    per = min(max(s - 1, 0) // 1200, 3)
+    t = s - per * 1200
+    return f"{['1st', '2nd', '3rd', 'OT'][per]} {t // 60}:{t % 60:02d}"
 
 
 ZONES = [  # (name, label anchor ft (x, y), test(x_ft, y_ft)) — y = feet out from the goal line, x = feet from center
@@ -510,18 +511,24 @@ def summary(W, L, ahead, behind):
     return head, body
 
 
-def page():
-    ET = chances()
-    G4, NGOAL, NCOL = goalies4()
-    ls = F["linescore"]; ot = F["ot"]
+def headline():
+    """Winner, loser, and the printed headline and sentence."""
     wh = F["H"]["score"] > F["A"]["score"]
     W, L = ((HN, HC, F["H"]["score"], H), (AN, AC, F["A"]["score"], A)) if wh else ((AN, AC, F["A"]["score"], A), (HN, HC, F["H"]["score"], H))
-    dw = 100 - DTW_A if wh else DTW_A; fav = W if dw >= 50 else L
-    xw, xl = (XGH, XGA) if wh else (XGA, XGH)
     marks = sorted(GOALS) + [(END, None)]; d = 0; behind = 0; ahead = 0
     for (m, t), (m2, _) in zip(marks, marks[1:]):
         d += 1 if t == W[3] else -1; behind += (m2 - m) * (d < 0); ahead += (m2 - m) * (d > 0)
     story, body = summary(W, L, ahead, behind)
+    return W, L, story, body
+
+
+def page():
+    ET = chances()
+    G4, NGOAL, NCOL = goalies4()
+    ls = F["linescore"]; ot = F["ot"]
+    W, L, story, body = headline(); wh = W[3] == H
+    dw = 100 - DTW_A if wh else DTW_A; fav = W if dw >= 50 else L
+    xw, xl = (XGH, XGA) if wh else (XGA, XGH)
     stars = "".join(f'<div class="s3">{star(i+1, INK[F["ab"][s["team"]]])}<div><b style="color:{INK[F["ab"][s["team"]]]}">{s["name"]}</b>{POS.get(s.get("pos", ""), ", goalie" if s["goalie"] else "")}<br>{star_note(s)}<br>{star_more(s).split(" · goal")[0]}</div><b>{s["gs"]:.2f}</b></div>' for i, s in enumerate(F["stars"][:3]))
     tm = lambda T, tail: (f'<div class="tm" style="color:{T[1]}">{brand.team_logo("nhl", T[3], 58)}<h1>{T[0]} {T[2]}<span style="color:#1A1612">{tail}</span></h1>'
                           f'<div class="rec">{record(T[3])}, {points(T[3])} points</div></div>')
@@ -574,6 +581,8 @@ def facts():
                       for (m, _), g in zip(GOALS, F["goals"])],
             "shots_on_goal": {AP: F["A"]["sog"], HP: F["H"]["sog"]}, "unblocked_shots": {AP: len(SA), HP: len(SH)},
             "xg_all": {AP: round(XGA, 2), HP: round(XGH, 2)},
+            "xg_no_empty_net": {AP: round(sum(x[3] for x in F["SA"] if x[4] != "EN"), 2), HP: round(sum(x[3] for x in F["SH"] if x[4] != "EN"), 2)},
+            "story_on_graphic": dict(zip(("headline", "sentence"), headline()[2:])),
             "xg_5v5": {AP: round(sum(x[3] for x in F["SA"] if x[4] == "5v5"), 2), HP: round(sum(x[3] for x in F["SH"] if x[4] == "5v5"), 2)},
             "deserve_to_win_pct": {AP: DTW_A, HP: round(100 - DTW_A, 1)},
             "pregame_win_chance_pct": {AP: 100 - _pre_h, HP: _pre_h},   # as printed on the chart's puck-drop row

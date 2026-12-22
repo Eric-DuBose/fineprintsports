@@ -1,0 +1,81 @@
+{
+  "x": [
+    "https://x.com/i/status/2135484378889310239",
+    "https://x.com/i/status/2135484385033908299",
+    "https://x.com/i/status/2135484390616498250",
+    "https://x.com/i/status/2135484396417298918"
+  ],
+  "x_done": true,
+  "bluesky": [
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5bxwr2tbk2z",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5bxwsh22a2v",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5bxwtrssu23",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5bxwvicra2j"
+  ],
+  "bsky_refs": [
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n5bxwr2tbk2z",
+      "cid": "bafyreighi66lb2b7dpgczfidn7d6myvkaehcfku3pn2huhhg5rk55cs7wy"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n5bxwsh22a2v",
+      "cid": "bafyreicl4gwzhtzm2yuaqjvzgzsnxdf4ehhi3gnt2oxqcyvdgng6rzvxci"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n5bxwtrssu23",
+      "cid": "bafyreie2slabyturcevwkpmwlhh37hf5hiui3uq25ietn7m2bt7gsjhtba"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n5bxwvicra2j",
+      "cid": "bafyreihqqflc4uy4cxkzm65czm4ubia4mbmdtldsjc4labxsxgkutb2ple"
+    }
+  ],
+  "bluesky_done": true,
+  "updated_at": "2026-12-22T21:15:36.888563+00:00",
+  "copy_editor": [
+    {
+      "verdict": "FIX",
+      "problems": [
+        "Opening line repeats the game and start time, but the facts say posts after the first need not repeat the game or start time; this is the first post, so that is fine, but the story is a bare list of facts with no hook.",
+        "The graphic's headline hook (St. Louis has led 14 games after two periods and won all 14) is a specific, checkable story (led_after_2 14-0-0) that the story line ignores. The headline is on the card, so the caption can repeat it.",
+        "The 'Both have 44 points' line is true but a generic standings restatement; the 3rd-in-the-division stakes are a better hook.",
+        "Story runs four short sentences when one or two are wanted, and the 200-character limit is exceeded."
+      ],
+      "before": "🧵 1/4\nBlues at Lightning, 7:00 PM ET in Tampa. St. Louis has won 3 straight, including 7-5 in Florida last night. Tampa Bay won 7-2 when these teams met Dec 13. Both have 44 points.\n#STLBlues #GoBolts #NHL",
+      "after": "🧵 1/4\n\nThe Blues have won 3 straight, 7-5 in Florida last night. Tampa Bay won 7-2 when they met Dec 13. Both teams have 44 points.\n\nRewrite below.\n\nSt. Louis is 14-0 when leading after two periods. Tampa Bay won 7-2 on Dec 13.\n\n#STLBlues #GoBolts #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "PASS",
+      "problems": [],
+      "before": "🧵 2/4\nTampa Bay is 17-2-1 when it scores first and 3-10-3 when the other team does, 28th in the league. St. Louis has not lost this season when leading after two periods: 14-0-0.\n#STLBlues #GoBolts #NHL",
+      "after": "🧵 2/4\nTampa Bay is 17-2-1 when it scores first and 3-10-3 when the other team does, 28th in the league. St. Louis has not lost this season when leading after two periods: 14-0-0.\n#STLBlues #GoBolts #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "FIX",
+      "problems": [
+        "\"Saves above average\" is not how the graphic labels it (\"Saves vs. expected\") and reads as jargon. Say it plainly: goalies' saves compared with expected.",
+        "\"High-quality shots\" is ambiguous: the graphic ranks high-quality shot share (HQ shot share), not raw shot counts.",
+        "Three stats in two sentences is a flat restatement of the card with no hook. The card's one real contrast is shot share: Tampa Bay 3rd, St. Louis 27th. The story should lead with that.",
+        "Ranks are correct against the facts and the graphic (TBL 3/4/11, STL 27/11/19), so the numbers stay."
+      ],
+      "before": "🧵 3/4\nAt 5-on-5, Tampa Bay is 3rd in the league in shot share and 4th in high-quality shots. St. Louis is 27th and 11th. Tampa Bay's goalies rank 11th in saves above average, St. Louis's 19th.\n#STLBlues #GoBolts #NHL",
+      "after": "🧵 3/4\n\nTampa Bay is 3rd in 5-on-5 shot share and St. Louis is 27th. St. Louis is 11th in high-quality shot share, though, and Tampa Bay's goalies are 11th in saves vs. expected, St. Louis's 19th.\n\n#STLBlues #GoBolts #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "FIX",
+      "problems": [
+        "The story repeats the graphic's headline (62.5%) and subhead almost word for word, and gives no hook of its own.",
+        "The line 'Tampa Bay's power play is 24th in the league' is a bare rank with no point attached, so a casual fan gets nothing from it.",
+        "Three ranks in three sentences read like a table dump. Only the St. Louis kill is the story.",
+        "The story never says what the 62.5% means for a fan. St. Louis is at 76% for the season, so the drop is the hook.",
+        "'stopped 62.5%' is clumsy phrasing for a kill rate. 'Killed off' is plainer."
+      ],
+      "before": "🧵 4/4\nSt. Louis's penalty kill has stopped 62.5% over the last 10 games. Tampa Bay's power play is 24th in the league. St. Louis's power play is 17th, and Tampa Bay's kill is 19th.\n#STLBlues #GoBolts #NHL",
+      "after": "🧵 4/4\n\nSt. Louis has killed off 62.5% of penalties over its last 10, down from 76% for the season. Tampa Bay's power play is 24th, at 17% in that stretch.\n\n#STLBlues #GoBolts #NHL",
+      "model": "claude-sonnet-5-5"
+    }
+  ]
+}

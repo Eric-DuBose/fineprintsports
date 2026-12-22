@@ -33,7 +33,7 @@ from teams import team_inks   # house team colours: exact brand hexes, perceptua
 _ca, _ch = team_inks(A, H)
 COL = {H: _ch, A: _ca}; COL.update(STORY.get("colors", {}))
 sg = lambda x, d=1: (f"{x:+.{d}f}" if round(x, d) != 0 else f"{0:.{d}f}").replace("-", "−")
-pct = lambda x: f"{100 * x:.0f}%"
+pct = lambda x: "&gt;99%" if .995 <= x < 1 else "&lt;1%" if 0 < x < .005 else f"{100 * x:.0f}%"
 
 # ---------------------------------------------------------------- hold: play-by-play must add up to the official final
 # Every running score below comes from models.plays(), which rebuilds it from the scoring plays. If that rebuilt final
@@ -88,27 +88,77 @@ top = lambda q: f"No. {max(1, round(RR['n'] * q))}"
 rare = lambda q: f'<em style="color:{ACCENT if q <= .10 else INK}">{top(q)}</em>'
 _nth = lambda k: f"{k}{'th' if 10 <= k % 100 <= 20 else {1: 'st', 2: 'nd', 3: 'rd'}.get(k % 10, 'th')}"
 SWG = M.season_swings()
+_per = lambda q: {1: "the first", 2: "the second", 3: "the third", 4: "the fourth"}.get(q) or ("overtime" if int(P.period.max()) == 5 else {5: "the first overtime", 6: "the second overtime", 7: "the third overtime"}.get(q, f"overtime {q-4}"))
+_when = lambda r: f"with {_mmss(r.clock)} left in {_per(int(r.period))}"
+def _mmss(c): c = str(c); return c if ":" in c else f"0:{int(float(c)):02d}"
+def told(t):
+    """ESPN's play wording as a past-tense sentence: "Trae Young makes 29-foot three point step back jumpshot" becomes
+    "Trae Young made a 29-foot step back three"."""
+    t = re.sub(r"\s*\([^)]*\)", "", re.sub(r"\s+", " ", str(t))).strip().rstrip(".")
+    an = lambda x: ("an " if re.match(r"(?:[aeio]|8|11|18)(?!\d)", x) else "a ") + x
+    k = re.match(r"(.+?) (makes|misses) (.+)", t)
+    if k:
+        x = k[3]
+        if "free throw" in x: x = f"{'technical ' if 'technical' in x else 'flagrant ' if 'flagrant' in x else ''}free throw"
+        for a_, b_ in ((r"jump ?shot", "jumper"), ("pullup", "pull-up"), ("fade away", "fadeaway"), ("floating jumper", "floater"), ("tip shot", "tip-in"), ("tip in dunk", "tip dunk"),
+                       (r"three point (step back|pull-up|running|fadeaway|turnaround|hook) (?:jumper|shot)", r"\1 three"), (r"three point\w* ?\w*", "three"), ("two point shot", "two")): x = re.sub(a_, b_, x)
+        return f"{k[1]} {'made' if k[2] == 'makes' else 'missed'} {an(x)}".replace("-foot", "\u2011foot")
+    for end_, verb in (("rebound", "grabbed"), ("bad pass turnover", "threw"), ("turnover", "committed"), ("violation", "was called for"), ("foul", "was called for"), ("charge", "was called for")):
+        k = re.match(r"((?:[^a-z\s]\S*\s+)+)([a-z].*" + end_ + r")$", t)
+        if k: return f"{k[1].strip()} {verb} {an(k[2])}".replace("threw an out of bounds bad pass turnover", "threw a pass out of bounds").replace("threw a bad pass turnover", "threw a bad pass")
+    return t
+def game_story():
+    """What happened, in plain sentences, for each How rare measure. Everything is counted from the scoring plays."""
+    sc = P[P.scoring == True]; m = (sc.home_score - sc.away_score) * (1 if WIN == H else -1); m = m.astype(int).tolist(); R = list(sc.itertuples())
+    end = M.elapsed(int(P.period.max()), 0); t = [r.mins for r in R]; w_, l_ = NICK[WIN], NICK[LOSE]; won = m[-1]; OT = int(P.period.max()) - 4
+    s_ = [0] + m; led = sum((b - a) for a, b, v in zip([0] + t, t + [end], s_) if v > 0)
+    sign, changes, ch_i = 0, 0, []                          # a lead change: the other team goes ahead (ties in between don't count)
+    for k, v in enumerate(m):
+        if v and np.sign(v) != sign:
+            if sign: changes += 1; ch_i.append(k)
+            sign = np.sign(v)
+    ties = sum(1 for v in m if v == 0)
+    good = max([k for k, v in enumerate(m) if v <= 0], default=-1) + 1      # the basket that put the winner ahead to stay
+    times = lambda n: {1: "once", 2: "twice"}.get(n, f"{n} times")
+    stay = f"They went ahead for good {_when(R[good])}."
+    worst = min(m); wk = m.index(worst); lm = int(LOW.home_score - LOW.away_score) * (1 if WIN == H else -1)
+    if worst >= 0: back = f"The {w_} never trailed. They led by as many as {max(m)}."
+    elif lm >= 0: back = f"The {w_} never trailed by more than {-worst}. {stay}"
+    else: back = f"The {w_} were down {-lm} {_when(LOW)}. " + ("That was their biggest deficit." if lm == worst else f"Their biggest deficit was {-worst}, in {_per(int(R[wk].period))}.")
+    i5 = [k for k, a in enumerate(t) if a <= 43]; m5 = m[i5[-1]] if i5 else 0; after = [v for a, v in zip(t, m) if a > 43]
+    lch = sum(1 for k in ch_i if t[k] > 43)
+    if OT > 0: late = f"It took {'overtime' if OT == 1 else f'{ {2: "two", 3: "three", 4: "four"}.get(OT, OT)} overtimes'}. The lead changed hands {times(lch)} after the 5:00 mark of the fourth." if lch else f"It took {'overtime' if OT == 1 else f'{OT} overtimes'}. {stay}"
+    elif lch: late = f"The lead changed hands {times(lch)} in the last 5 minutes. {stay}"
+    elif m5 <= 0: late = f"{'Tied' if m5 == 0 else f'The {w_} trailed by {-m5}'} with 5:00 left. {stay}"
+    else:
+        lo = min([m5] + after)
+        late = f"The {w_} were up {m5} with 5:00 left. " + ("The " + l_ + (f" tied it, but never led again." if lo == 0 else f" never got closer than {lo}." if lo < m5 else " never cut into it."))
+    b = lead.sort_values("a", ascending=False).iloc[0]; tx_ = told(b.text)
+    pre = b.hwp - b.dwp; wb, wa = (pre, b.hwp) if WIN == H else (1 - pre, 1 - b.hwp)
+    big = f"{tx_} {_when(b)}. The {w_} went from {pct(wb)} to {pct(wa)} to win."
+    see = (f"The lead changed hands {times(changes)}" if changes else "The lead never changed hands") + (f", with {ties} tie{'s' if ties != 1 else ''}." if ties else ".")
+    see += f" The {w_} led nearly wire to wire." if round(led) >= round(end) else f" The {w_} led for {led:.0f} of the {end:.0f} minutes."
+    return {"p_low": back, "p_late": late, "p_big": big, "p_swing": see}
 def rare_panel():
-    """Each measure in a plain sentence, over a curve of every game this season (further right = rarer), with the games that
-    beat this one shaded. The curves are drawn on stretched scales so the crowded low end stays readable; order is unchanged."""
-    w, h = 258, 40; med = SWG[["low", "late", "big", "swing"]].median()      # "usual" = the season's middle game
-    x_ = lambda k: (lambda q: f"{q:.0f}x" if q >= 10 else f"{q:.1f}x")(RR[k] / med[k])
-    late = f"<b>{x_('late')}</b> the usual swings after 5:00 left" if RR["late"] >= .1 * med["late"] else "Almost no swings after 5:00 left"
-    items = [("Comeback", "p_low", 1 - SWG.low, 1 - RR["low"], lambda v: v, f"Low: <b>{pct(RR['low'])}</b> win chance (usual: {pct(med.low)})"),
-             ("Late drama", "p_late", SWG.late, RR["late"], np.sqrt, late),
-             ("Biggest play", "p_big", SWG.big, RR["big"], np.log, f"Moved the win chance <b>{pct(RR['big'])}</b> (usual: {pct(med.big)})"),
-             ("Seesaw", "p_swing", SWG.swing, RR["swing"], lambda v: v, f"<b>{x_('swing')}</b> the usual swings, start to finish")]
+    """What happened, then a season curve only where the game ranks in the top 10% (further right = rarer). The curves are
+    drawn on stretched scales so the crowded low end stays readable; order is unchanged."""
+    w, h = 258, 40; story = game_story()
+    items = [("Comeback", "p_low", 1 - SWG.low, 1 - RR["low"], lambda v: v), ("Late drama", "p_late", SWG.late, RR["late"], np.sqrt),
+             ("Biggest play", "p_big", SWG.big, RR["big"], np.log), ("Seesaw", "p_swing", SWG.swing, RR["swing"], lambda v: v)]
     out = []
-    for name, k, col, val, f, txt in items:
-        v = f(col.to_numpy(float)); x0 = float(f(val)); lo, hi = v.min(), v.max(); pad = .06 * (hi - lo); lo -= pad; hi += pad
-        xs = np.linspace(lo, hi, 160); bw = 1.06 * v.std() * len(v) ** -.2; ys = np.exp(-.5 * ((xs[:, None] - v[None]) / bw) ** 2).sum(1); ys /= ys.max()
-        X_ = lambda a: w * (a - lo) / (hi - lo); Y_ = lambda b: h - 1.5 - b * (h - 9); poly = lambda z: " ".join(f"{X_(a):.1f},{Y_(b):.1f}" for a, b in z)
-        c = [(a, b) for a, b in zip(xs, ys)]; yv = float(np.interp(x0, xs, ys)); rt = [(x0, yv)] + [z for z in c if z[0] > x0]; hot = RR[k] <= .10
-        out.append(f'<div><div class="rr"><b>{name}</b><span>{rare(RR[k])} of {RR["n"]}</span></div><div class="rt_">{txt}</div>'
-                   f'<svg width="{w}" height="{h}" viewBox="0 0 {w} {h}" style="display:block"><polygon points="0,{h-1.5} {poly(c)} {w},{h-1.5}" fill="{INK}" fill-opacity=".08"/>'
-                   f'<polygon points="{X_(x0):.1f},{h-1.5} {poly(rt)} {w},{h-1.5}" fill="{ACCENT}" fill-opacity=".32"/><polyline points="{poly(c)}" fill="none" stroke="{INK}" stroke-opacity=".6" stroke-width="1.3"/>'
-                   f'<line x1="0" x2="{w}" y1="{h-1}" y2="{h-1}" stroke="{INK}" stroke-opacity=".4"/><line x1="{X_(x0):.1f}" x2="{X_(x0):.1f}" y1="{max(5, Y_(yv)-5):.1f}" y2="{h-1}" stroke="{ACCENT}" stroke-width="3"/><circle cx="{X_(x0):.1f}" cy="{max(5, Y_(yv)-5):.1f}" r="4" fill="{ACCENT}"/></svg></div>')
+    for name, k, col, val, f in items:
+        svg_ = ""
+        if RR[k] <= .10:
+            v = f(col.to_numpy(float)); x0 = float(f(val)); lo, hi = v.min(), v.max(); pad = .06 * (hi - lo); lo -= pad; hi += pad
+            xs = np.linspace(lo, hi, 160); bw = 1.06 * v.std() * len(v) ** -.2; ys = np.exp(-.5 * ((xs[:, None] - v[None]) / bw) ** 2).sum(1); ys /= ys.max()
+            X_ = lambda a: w * (a - lo) / (hi - lo); Y_ = lambda b: h - 1.5 - b * (h - 9); poly = " ".join(f"{X_(a):.1f},{Y_(b):.1f}" for a, b in zip(xs, ys))
+            yv = max(5, Y_(float(np.interp(x0, xs, ys))) - 5)
+            svg_ = (f'<svg width="{w}" height="{h}" viewBox="0 0 {w} {h}" style="display:block;margin-top:auto"><polygon points="0,{h-1.5} {poly} {w},{h-1.5}" fill="{INK}" fill-opacity=".1"/>'
+                    f'<polyline points="{poly}" fill="none" stroke="{INK}" stroke-opacity=".6" stroke-width="1.3"/><line x1="0" x2="{w}" y1="{h-1}" y2="{h-1}" stroke="{INK}" stroke-opacity=".4"/>'
+                    f'<line x1="{X_(x0):.1f}" x2="{X_(x0):.1f}" y1="{yv:.1f}" y2="{h-1}" stroke="{ACCENT}" stroke-width="3"/><circle cx="{X_(x0):.1f}" cy="{yv:.1f}" r="4" fill="{ACCENT}"/></svg>')
+        out.append(f'<div><div class="rr"><b>{name}</b><span>{rare(RR[k])} of {RR["n"]}</span></div><div class="rt_">{story[k]}</div>{svg_}</div>')
     return "".join(out)
+RARE_ANY = min(RR[k] for k in ("p_low", "p_late", "p_big", "p_swing")) <= .10
 def rare_head():
     """The one line to take away: the measure where this game stood out most."""
     k = min(("p_low", "p_late", "p_big", "p_swing"), key=lambda z: RR[z]); n_ = max(1, round(RR["n"] * RR[k]))
@@ -245,7 +295,7 @@ def cold(t):
     return best, out
 COLD = {t: cold(t) for t in (H, A)}
 # the floor as a heatmap: where each team's points came from
-COURT_W, COURT_H = 1104, 216
+COURT_W, COURT_H = 1104, 204 if RARE_ANY else 226
 HREF = 14.0      # smoothed points per spot that print as full color; fixed, so every recap reads on the same scale
 halo = f"paint-order:stroke;stroke:{PAPER};stroke-width:5px;stroke-linejoin:round"
 T = lambda x, y, s, px, c=INK, a="middle", w=800, ex="": f'<text x="{x:.1f}" y="{y:.1f}" text-anchor="{a}" style="font:{w} {px}px Inter;{ex}" fill="{c}">{s}</text>'
@@ -407,7 +457,7 @@ if gsl["name"] != best["name"]:
              + (f'and the worst WPA ({sg(100*worst.wpa,0)}).' if worst["name"] == gsl["name"] else
                 f'yet {best["name"]} moved the win chance most ({sg(100*best.wpa,0)} points).'))
 ext_rot = (WIN, SH_W, Q_W) if abs(Q_W - .5) >= abs(Q_L - .5) else (LOSE, SH_L, Q_L)
-rot_note = (f"{NICK[ext_rot[0]]}' starters played {100*ext_rot[1]:.0f}% of the minutes, "
+rot_note = (f"{NICK[ext_rot[0]]}{chr(39) if NICK[ext_rot[0]].endswith('s') else chr(39) + 's'} starters played {100*ext_rot[1]:.0f}% of the minutes, "
             + (f"more than in {min(99, 100*ext_rot[2]):.0f}% of games." if ext_rot[2] >= .5 else f"less than in {min(99, 100*(1-ext_rot[2])):.0f}% of games."))
 
 # ---------------------------------------------------------------- chips
@@ -454,7 +504,7 @@ deck = STORY.get("deck", "")
 head = f'<span style="color:{COL[WIN]}"><i>{team_logo_em("nba", ESPN_ABBR.get(WIN, WIN))}{NICK[WIN]} {SC[WIN]}</i></span>, <span style="color:{COL[LOSE]}">{team_logo_em("nba", ESPN_ABBR.get(LOSE, LOSE))}{NICK[LOSE]} {SC[LOSE]}</span>'
 
 rot_head = f' <span class="rh2">{rot_note}</span>'
-luck_txt = f"bigger than in {100*(1-p_luck):.0f}% of games" if p_luck < .5 else f"smaller than in {100*p_luck:.0f}% of games"
+luck_txt = f"bigger than in {min(99, 100*(1-p_luck)):.0f}% of games" if p_luck < .5 else f"smaller than in {min(99, 100*p_luck):.0f}% of games"
 def edge_table():
     """The two teams' scoring chances side by side, the better number in heavy type."""
     cols = [("SHOTS", "fga", 1), ("FREE THROWS", "fta", 1), ("OFF. REBOUNDS", "orb", 1), ("TURNOVERS", "tov", -1)]
@@ -486,7 +536,7 @@ h1{{font-family:Inter,sans-serif;font-weight:800;font-size:50px;letter-spacing:-
 .sec{{border-top:4px solid {INK};padding:9px 0 0;margin-top:14px}}
 .sh{{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}} .sh h2{{font-weight:800;letter-spacing:.12em;font-size:14px}} .sh span{{font-size:12.5px}}
 .two{{display:grid;grid-template-columns:600px 1fr;gap:28px}}
-.rp{{display:grid;grid-template-columns:repeat(4,258px);justify-content:space-between}} .rr{{display:flex;justify-content:space-between;align-items:baseline;font-size:15px}} .rr b{{font-weight:800}} .rr span{{font-size:12.5px}} .rr em{{font-style:normal;font-weight:800;font-size:17px}} .rt_{{font-size:13.5px;margin:1px 0 3px;white-space:nowrap}}
+.rp{{display:grid;grid-template-columns:repeat(4,258px);justify-content:space-between}} .rr{{display:flex;justify-content:space-between;align-items:baseline;font-size:15px}} .rr b{{font-weight:800}} .rr span{{font-size:12.5px}} .rr em{{font-style:normal;font-weight:800;font-size:17px}} .rt_{{font-size:13.5px;line-height:1.3;margin:2px 0 4px}} .rp>div{{display:flex;flex-direction:column}}
 .wh .ex td{{font-size:20px;padding:2px 0}} .wh .ex td:first-child{{font-size:17px}}
 .big{{font-weight:800;font-size:29px;letter-spacing:-.03em;line-height:1.08;margin-bottom:7px}}
 .wh{{display:grid;grid-template-columns:1fr 590px;gap:30px;align-items:center;margin:2px 0 8px}} .dw{{display:grid;grid-template-columns:1fr 372px 330px;gap:28px;align-items:center}}
@@ -540,7 +590,7 @@ svg text.num{{font:800 11px Inter;fill:{PAPER}}} svg text.lowl{{font:800 12px In
   <table class="ex" style="table-layout:fixed;margin-top:8px"><tr><th style="width:120px"></th><th>EXPECTED</th><th>FINAL</th><th>FG%</th><th>EXP. FG%</th></tr>{exrow(WIN)}{exrow(LOSE)}</table>
   <div class="lk1"><b>{abs(luck_g):.0f}-point</b> shot-making swing, {luck_txt}</div></div>
 </div>
-<div class="sec"><div class="sh"><h2>HOW RARE<span class="rh2">{rare_head()}</span></h2><span>Curve = every game this season · red line = this game · red area = games that beat it</span></div>
+<div class="sec"><div class="sh"><h2>HOW RARE<span class="rh2">{rare_head()}</span></h2><span>{"Curve = every game this season, red line = this one · top 10% only" if RARE_ANY else f"Rank among {RR['n']} games this season"}</span></div>
  <div class="rp">{rare_panel()}</div></div>
 <div class="sec"><div class="sh"><h2>WHERE IT WAS WON</h2><span>Where the points came from · deeper color = more points · free throws listed at the side</span></div>
  <div class="wh"><div><div class="big">{where_head}</div><div class="note">{where_note}</div></div>{edge_table()}</div>
@@ -550,7 +600,7 @@ svg text.num{{font:800 11px Inter;fill:{PAPER}}} svg text.lowl{{font:800 12px In
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:28px">{ROT_W}{ROT_L}</div>
 </div>
 <div class="foot"><div><b>Win probability</b>: from score, time, possession and ratings. <b>WPA</b>: win chance added by a player's plays.
-<b>+/−</b>: margin with the player on. <b>Chances</b>: shots + 0.44 × FTA. <b>Expected</b>: the same shots at league make rates, by type and distance. <b>Deserved to win</b>: share of replays won. <b>Usual</b>: median game.</div>
+<b>+/−</b>: margin with the player on. <b>Chances</b>: shots + 0.44 × FTA. <b>Expected</b>: the same shots at league make rates, by type and distance. <b>Deserved to win</b>: share of replays won.</div>
 <div style="text-align:right;white-space:nowrap">Data: ESPN · NBA play-by-play<br>Models: The Fine Print · {len(M.GAMES)} games, 2026–27</div></div>
 </body></html>'''
 
@@ -568,11 +618,12 @@ for(const css of ['.rt td{{padding-top:1px!important;padding-bottom:1px!importan
  if(ov<=-3)break; await p.addStyleTag({{content:css}}); ov=await measure();}}
 console.log('overlap px',ov.toFixed(1));await p.screenshot({{path:{json.dumps(str(OUT))}}});await b.close();}})();'''
 subprocess.run(["node", "-e", js], check=True)
+html_text = lambda v: v.replace("&gt;", ">").replace("&lt;", "<")
 facts = {"game": GID, "date": DATE, "score": SC, "pregame_home": round(pre_h, 2), "pregame_margin_home": int(round(pre_m)),
          # pregame_margin_home in whole points, like every number the card prints (Model Reviewer C4, Dec 12 2026)
          "pregame_injuries": {H: PRE["inj_home"], A: PRE["inj_away"]}, "low": [low_w, clock(LOW), int(LOW.margin)],
          "swings": [(clock(r), r.text, round(r.dwp, 3)) for _, r in swings5.iterrows()], "four_factors": ff,
-         "fine_print_margin": {"team": fpm_lead, "points": round(abs(float(xm)), 1)}, "luck3": luck3, "luckft": luckft, "win": WIN, "lose": LOSE, "nick": NICK, "gotn": GOTN,
+         "fine_print_margin": {"team": fpm_lead, "points": round(abs(float(xm)), 1)}, "luck3": luck3, "luckft": luckft, "win": WIN, "lose": LOSE, "how_rare": {k: html_text(v) for k, v in game_story().items()}, "nick": NICK, "gotn": GOTN,
          "records": {H: g.home_record, A: g.away_record}, "line_scores": {H: g.home_lines, A: g.away_lines},
          "biggest_runs": [f"{n}-0 {t} {clock(a)} to {clock(b)}" for n, t, a, b in runs],
          "cold_spells": {t: [COLD[t][0], clock(COLD[t][1][0]), clock(COLD[t][1][1])] for t in (H, A) if COLD[t][1]},

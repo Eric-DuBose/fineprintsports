@@ -25,7 +25,9 @@ jobs:
           X_CLIENT_SECRET: ${{ secrets.X_CLIENT_SECRET }}
           X_REFRESH_TOKEN: ${{ secrets.X_REFRESH_TOKEN }}
           X_REFRESH_TOKEN_FRESH: ${{ secrets.X_REFRESH_TOKEN_FRESH }}   # newest copy, read when the job starts
+          CAN_SAVE_TOKEN: ${{ secrets.GH_PAT != '' && '1' || '0' }}
           NEW_REFRESH_FILE: ${{ runner.temp }}/x_refresh
+          X_SAVE_GH_TOKEN: ${{ secrets.GH_PAT }}   # saves X's new code the moment it is issued
         run: python social/x_diag.py "${{ inputs.image }}"
       - name: Save X's new refresh token
         if: always()

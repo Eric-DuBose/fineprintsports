@@ -83,3 +83,14 @@ doesn't change what the daily runs use.
 Rules: hashtags only, never @mentions (`no_mentions` in post.py strips any, for every kind). Nothing posts to X unless the
 image upload is confirmed. Markers in graphics/posted/ stop a second post. Hooks come from Claude when ANTHROPIC_API_KEY is
 set (social/hook.py); NFL copy (standings, preview, recaps) uses claude-opus-5-5, NBA/NHL use claude-haiku-5-5; otherwise a plain data line is used. Everything is a dry run until the repo variable POST_MODE is "live".
+
+## Safeguards against missed posts (Dec 22 2026)
+- **X sign-in:** only a posting run on main can use it. The run first proves it can save (`save_x_token.sh --check`), then signs in and saves
+  the new code before it posts anything. Pull requests, branches, tests and dry runs never sign in.
+- **No writer, no problem:** NHL previews fall back to copy built from the facts (`nhl/game/plain_copy.py`) from 90 minutes before puck
+  drop. Every other graphic already carries a plain caption or its headline.
+- **After an X outage:** recaps go to X until noon ET the next day; older ones stay on Bluesky only (`social/fresh.py`). A recap that keeps
+  failing can't hold up the others.
+- **Paid calls:** none on pull requests (`tests/test_safeguards.py` checks every workflow). The caption test is by hand, 25 captions at most.
+- **Post watch** (`social/watch.py`, every 15 minutes): checks every scheduled post against what went out and keeps one GitHub issue open
+  while something is at risk or missing.

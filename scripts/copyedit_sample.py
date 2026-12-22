@@ -1,13 +1,13 @@
-"""Run the new caption writers and the Copy Editor gate over every caption committed this week; write before/after.
+"""Run the caption writers and the Copy Editor gate over the newest committed captions; write before/after.
 
-Usage: python scripts/copyedit_sample.py        (needs ANTHROPIC_API_KEY; posts nothing)
+Usage: python scripts/copyedit_sample.py [--limit 10]     (paid calls; never more than MAX captions; needs ANTHROPIC_API_KEY; posts nothing)
 Writes docs/copy/COPY-EDITOR-SAMPLES.md and .json. Runs in Actions (.github/workflows/copyedit-samples.yml).
 
 Before = the caption as committed (most of these went out this week).
 After  = for NBA standings/tonight and NFL standings, the rewritten caption writer (social/story_rules.py) and then
          the Copy Editor; for everything else (NHL desk captions, recaps), the Copy Editor on the committed caption.
 """
-import datetime as dt, glob, json, os, pathlib, sys, traceback
+import datetime as dt, glob, json, os, pathlib, re, sys, traceback
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT / "social"), str(ROOT / "nba"), str(ROOT)]
@@ -15,6 +15,7 @@ import copyedit  # noqa: E402
 from hook import hook, TOP_MODEL  # noqa: E402
 
 OUT = ROOT / "docs/copy"
+MAX = 25   # most captions one run may send, whatever --limit says
 
 
 def items():
@@ -74,7 +75,9 @@ def rewrite(sport, kind, rel, c):
 
 def main():
     rows = []
-    for rel, k, c in items():
+    n = int(sys.argv[sys.argv.index("--limit") + 1]) if "--limit" in sys.argv else 10
+    day = lambda it: (re.findall(r"20\d\d-\d\d-\d\d", it[0]) or [""])[-1]
+    for rel, k, c in sorted(items(), key=day, reverse=True)[:max(0, min(n, MAX))]:
         sport, kind, png, extra = classify(rel, k, c)
         print(f"== {sport} {kind} {rel} {k}", flush=True)
         rep = None
@@ -96,7 +99,7 @@ def main():
     (OUT / "COPY-EDITOR-SAMPLES.json").write_text(json.dumps(rows, indent=1, ensure_ascii=False) + "\n")
     order = {"standings": 0, "tonight": 1, "schedule": 2, "recap": 3}
     md = ["# Copy Editor samples", "",
-          f"Every caption committed this week, run through the new caption writers and the Copy Editor gate "
+          f"The newest committed captions, run through the new caption writers and the Copy Editor gate "
           f"({copyedit.MODEL}). Generated {dt.datetime.now(dt.timezone.utc):%Y-%m-%d %H:%M} UTC by scripts/copyedit_sample.py.", "",
           "| Verdict | Count |", "|---|---|"]
     for v in sorted({r["verdict"] for r in rows}):

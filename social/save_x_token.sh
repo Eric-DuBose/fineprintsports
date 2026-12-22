@@ -6,7 +6,15 @@
 #   X_REFRESH_TOKEN        in the repository: the fallback
 # post.x_token tries the fresh one first. The environment copy needs "Environments: write" on the GH_PAT token; until it
 # has that, only the repository copy is saved and posting works as before (a job that signs in with a used token retries).
+#   save_x_token.sh --check   proves the save works, with a harmless value; post.py runs it before it uses the old code
 set -uo pipefail
+if [ "${1:-}" = --check ]; then
+  for n in 1 2 3; do
+    date -u | gh secret set X_SAVE_CHECK --repo "$GITHUB_REPOSITORY" && { echo "Saving X's code works."; exit 0; }
+    sleep $((n * 3))
+  done
+  echo "::error::a test save to the repository secrets failed: X was not touched"; exit 1
+fi
 for F in "$@"; do
   [ -s "$F" ] || continue
   gh secret set X_REFRESH_TOKEN_FRESH --env social-post --repo "$GITHUB_REPOSITORY" < "$F" 2> /dev/null \

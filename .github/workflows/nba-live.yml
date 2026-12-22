@@ -79,7 +79,7 @@ jobs:
       - name: Render, write copy, check
         if: steps.c.outputs.ids != ''
         env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ github.event_name != 'pull_request' && secrets.ANTHROPIC_API_KEY || '' }}   # no paid calls on PR checks
         run: |
           python nba/live.py publish ${{ steps.c.outputs.ids }} 2>&1 | tee publish.log
           echo "::notice title=publish::$(grep -E 'ready|HELD|Phone cards|phone cards|wrote|overlap|no Claude|failed|retrying' publish.log | tr '\n' ' ' | cut -c1-900)"
@@ -156,6 +156,7 @@ jobs:
           BSKY_APP_PASSWORD: ${{ secrets.BSKY_APP_PASSWORD }}
           CAN_SAVE_TOKEN: ${{ secrets.GH_PAT != '' && '1' || '0' }}
           NEW_REFRESH_FILE: ${{ runner.temp }}/x_refresh
+          X_SAVE_GH_TOKEN: ${{ secrets.GH_PAT }}   # saves X's new code the moment it is issued
         run: python social/post.py --kind nba --date ${{ steps.n.outputs.date }} --game ${{ steps.n.outputs.game }} --mode ${{ vars.POST_MODE || 'dry' }}
 
       - name: Save X's new refresh token

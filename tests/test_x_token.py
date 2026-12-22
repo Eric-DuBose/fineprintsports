@@ -16,6 +16,7 @@ def x(monkeypatch, tmp_path):
     def go(good, repo="old", fresh="new"):
         for k, v in {"X_CLIENT_ID": "i", "X_CLIENT_SECRET": "s", "CAN_SAVE_TOKEN": "1", "X_REFRESH_TOKEN": repo, "X_REFRESH_TOKEN_FRESH": fresh,
                      "NEW_REFRESH_FILE": str(tmp_path / "rt"), "RUNNER_TEMP": str(tmp_path)}.items(): monkeypatch.setenv(k, v)
+        monkeypatch.delenv("GITHUB_ACTIONS", raising=False)   # the rules for a posting run are in test_safeguards.py
         monkeypatch.setattr(post, "_X_ACCESS", None)
         monkeypatch.setattr(post.requests, "post", lambda u, auth, data, timeout: tried.append(data["refresh_token"]) or R(data["refresh_token"] == good))
         return post.x_token(), tried, tmp_path

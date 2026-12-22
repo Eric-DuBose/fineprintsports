@@ -121,6 +121,7 @@ jobs:
           BSKY_APP_PASSWORD: ${{ secrets.BSKY_APP_PASSWORD }}
           CAN_SAVE_TOKEN: ${{ secrets.GH_PAT != '' && '1' || '0' }}
           NEW_REFRESH_FILE: ${{ runner.temp }}/x_refresh
+          X_SAVE_GH_TOKEN: ${{ secrets.GH_PAT }}   # saves X's new code the moment it is issued
         run: python social/post.py --kind ${{ steps.plan.outputs.kind }} --date ${{ steps.plan.outputs.date }} --mode ${{ steps.plan.outputs.mode }} ${{ steps.plan.outputs.game && format('--game {0}', steps.plan.outputs.game) || '' }}
 
       - name: Save X's new refresh token

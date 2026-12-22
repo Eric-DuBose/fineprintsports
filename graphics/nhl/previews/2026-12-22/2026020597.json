@@ -1,0 +1,66 @@
+{
+ "game_id": 2026020597,
+ "date": "2026-12-22",
+ "game": "CGY@DAL",
+ "platforms": [
+  "bluesky"
+ ],
+ "start_utc": "2026-12-23 01:00:00+00:00",
+ "posts": [
+  {
+   "png": "out/preview/2026-12-22_CGY_at_DAL/cards/pick_1.png",
+   "alt": "Calgary 14-19-4 at Dallas 21-12-2. Modeled winner: Dallas, 64.3%. Likeliest final: Dallas 3-2. Grid of every final score per 100 simulated games.",
+   "text": "Flames at Stars, 8:00 PM ET at American Airlines Center. The Flames are winless in their last 4 games. The Stars have allowed 12 goals in their last 3 games.\n#Flames #TexasHockey #NHL",
+   "text_bsky": "Flames at Stars, 8:00 PM ET at American Airlines Center. The Flames are winless in their last 4 games. The Stars have allowed 12 goals in their last 3 games.\n#Flames #TexasHockey #NHL",
+   "more": [
+    [
+     "out/preview/2026-12-22_CGY_at_DAL/cards/little_1.png",
+     "This season, Calgary then Dallas, with league rank. Record leading after 2: 11-3-1 (31st), 14-0-0 (1st); Record in OT and shootouts: 1-0-4 (31st), 6-0-2 (5th); Shorthanded goals allowed: 5 (26th), 0 (1st); 1st-period goal margin: -12 (28th), +8 (6th); Games scoring first: 14 of 37 (30th), 21 of 35 (8th); 3rd-period goal margin: -16 (30th), +4 (13th); Road record: 7-11-3 (27th), 9-5-2 (11th); Home record: 7-8-1 (27th), 12-7-0 (13th)."
+    ],
+    [
+     "out/preview/2026-12-22_CGY_at_DAL/cards/ladder_1.png",
+     "League rank of 32, Calgary then Dallas. Shots: 49.8% (17th), 51.5% (11th); Chances: 45.8% (29th), 51.9% (10th); Best chances: 43.0% (31st), 52.7% (9th); Goals: 39.5% (30th), 50.4% (17th); Power play: 19.3% (26th), 25.6% (5th); Penalty kill: 81.5% (7th), 86.8% (2nd); Goals saved: -2.6 (22nd), +6.7 (8th)."
+    ],
+    [
+     "out/preview/2026-12-22_CGY_at_DAL/cards/goalies_1.png",
+     "The goalies. Expected starters, not confirmed. Dustin Wolf, Calgary: save percentage 0.882, -2.7 goals saved vs. expected (43rd of 64), +1.9 over the last 10 games. Jake Oettinger, Dallas: save percentage 0.907, +12.5 goals saved vs. expected (4th of 64), +5.6 over the last 10 games."
+    ]
+   ]
+  }
+ ],
+ "built_utc": "2026-12-22T22:43:04.100777+00:00",
+ "status": "auto",
+ "needs_review": [],
+ "facts": {
+  "pick": "DAL 64%",
+  "final": "3-2",
+  "model": "v3"
+ },
+ "copy": {
+  "day": "Tue Dec 22",
+  "when": "Tonight · 8:00 PM ET · Dallas · ESPN+",
+  "headline_card": "The Flames are winless in their last 4 games",
+  "v2_pick_line": "The Stars have allowed 12 goals in their last 3 games.",
+  "little_keys": [
+   "led_after_2",
+   "past_reg",
+   "shg_against",
+   "p1_diff",
+   "first_goal_pct",
+   "p3_diff",
+   "road",
+   "home"
+  ],
+  "v2_little_title": "The Flames are 11-3-1 when they lead after 2 periods",
+  "v2_little_line": "The Stars are 14-0-0 when they lead after 2 periods.",
+  "v2_ladder_title": "The Flames rank 32nd in goals per game",
+  "v2_ladder_line": "They are at 2.49 a game. The Stars rank 19th at 3.03 a game.",
+  "v2_goalies_title": "Oettinger is 12.5 above average, Wolf 2.7 below",
+  "post": {
+   "text": "Flames at Stars, 8:00 PM ET at American Airlines Center. The Flames are winless in their last 4 games. The Stars have allowed 12 goals in their last 3 games.",
+   "text_bsky": "Flames at Stars, 8:00 PM ET at American Airlines Center. The Flames are winless in their last 4 games. The Stars have allowed 12 goals in their last 3 games."
+  },
+  "hashtags": "#Flames #TexasHockey",
+  "written_by": "plain_copy"
+ }
+}

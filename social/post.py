@@ -20,11 +20,13 @@ dry mode: checks the image and caption, signs in to each platform that has secre
           (proves the keys work) and prints exactly what would be posted. Posts nothing.
 live mode: posts, then writes graphics/posted/D-KIND.json so it never posts twice.
 """
-import argparse, base64, datetime as dt, io, json, os, pathlib, re, sys
+import argparse, base64, datetime as dt, io, json, os, pathlib, re, subprocess, sys
 import requests
 from PIL import Image
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "social"))
+from fresh import x_too_old   # noqa: E402
 X_API = "https://api.x.com/2"
 BSKY = "https://bsky.social/xrpc"
 BSKY_MAX = 950_000  # Bluesky rejects images over ~976 KB
@@ -94,6 +96,28 @@ def copy_edit(text, label, cap, png, kind, text_bsky=None, date=None, keep_on_fa
 _X_ACCESS = None   # one refresh per run: X refresh tokens are single use, so a thread must reuse the access token
 
 
+def save_token(*args):
+    """Run social/save_x_token.sh. True when it worked."""
+    r = subprocess.run(["bash", str(ROOT / "social/save_x_token.sh"), *args], capture_output=True, text=True, timeout=120,
+                       env={**os.environ, "GH_TOKEN": os.environ.get("X_SAVE_GH_TOKEN", "")})
+    log((r.stdout + r.stderr).strip())
+    return r.returncode == 0
+
+
+def signin_unsafe():
+    """Why this run must not touch the X sign-in, or None. Using it kills the old code, and only Eric can make a new one, so a
+    test, a pull request or a branch never gets that far, and the save has to work BEFORE the old code is given up (Dec 22 2026)."""
+    if not os.environ.get("GITHUB_ACTIONS"):
+        return None
+    if os.environ.get("GITHUB_EVENT_NAME") == "pull_request" or os.environ.get("GITHUB_REF") != "refs/heads/main":
+        return "only runs on the main branch may sign in to X"
+    if not os.environ.get("NEW_REFRESH_FILE") or not os.environ.get("X_SAVE_GH_TOKEN"):
+        return "this job can't save the new code"
+    if not save_token("--check"):
+        return "a test save to GitHub failed, so the new code could be lost"
+    return None
+
+
 def x_token():
     """Trade the stored refresh token for an access token. X rotates refresh tokens on every use,
     so the new one is written to NEW_REFRESH_FILE for the workflow to save as the repo secret.
@@ -109,6 +133,9 @@ def x_token():
         return None, "missing secret(s): " + ", ".join(missing)
     if os.environ.get("CAN_SAVE_TOKEN") != "1":
         return None, "GH_PAT secret not set, so a rotated X token could not be saved; not touching X"
+    why = signin_unsafe()
+    if why:
+        return None, f"X sign-in not used: {why}"
     for t in dict.fromkeys(v for v in (fresh, rt) if v):
         r = requests.post(f"{X_API}/oauth2/token", auth=(cid, sec),
                           data={"grant_type": "refresh_token", "refresh_token": t}, timeout=30)
@@ -126,6 +153,8 @@ def x_token():
     if new_rt:
         os.environ["X_REFRESH_TOKEN"] = new_rt
         os.environ.pop("X_REFRESH_TOKEN_FRESH", None)
+        if os.environ.get("GITHUB_ACTIONS"):   # saved before anything is posted; the workflow's own save step is the second try
+            save_token(os.environ["NEW_REFRESH_FILE"])
     _X_ACCESS = tok["access_token"]
     return _X_ACCESS, None
 
@@ -183,17 +212,15 @@ def x_upload(h, png):
 
 
 def x_post(png, text, alt, live, extra=None, reply_to=None):
+    if not live:   # a dry run never touches the sign-in
+        log(f"[X] DRY RUN, would post {png.name} with:\n{text}\n[alt] {alt[:200]}...")
+        return None
     at, err = x_token()
     if err:
         log(f"[X] skipped: {err}")
-        if live and err.startswith("token refresh failed"):
-            raise RuntimeError(f"X sign-in failed: {err}")  # never a silent green run: the retry job picks it up
-        return None
+        raise RuntimeError(f"X sign-in failed: {err}")  # never a silent green run: the retry job picks it up
     h = {"Authorization": f"Bearer {at}"}
     log("[X] signed in (token refreshed)")  # no users/me lookup: X bills it per call
-    if not live:
-        log(f"[X] DRY RUN, would post {png.name} with:\n{text}\n[alt] {alt[:200]}...")
-        return None
     mids = []
     for im, al in [(png, alt)] + list(extra or []):   # every image must upload before anything is posted
         mid = x_upload(h, im)
@@ -414,6 +441,9 @@ def post_one(png, text, alt, mark, live, text_bsky=None, extra=None, cap=None, k
         failed = phone_reply(done, kind, reply)   # catch-up run: only the reply is missing
         mark.write_text(json.dumps(done, indent=2, ensure_ascii=False) + "\n"); return failed
     text = no_mentions(text); text_bsky = no_mentions(text_bsky) if text_bsky else None
+    said = (done.get("copy_editor") or {}).get("after")
+    if said and (done.get("x") or done.get("bluesky")):   # out on one platform: the other gets the same checked words, no second paid edit
+        text, text_bsky, cap = said, None, {**(cap or {}), "copy_approved": "the first platform's Copy Editor pass"}
     text, text_bsky, edited = copy_edit(text, mark.stem, {**(cap or {}), "alt": alt}, full, kind, text_bsky, date)
     if len(text) + text.count("⬇") > 280:  # X counts most emoji as 2
         sys.exit(f"caption is {len(text)} chars; X allows 280")
@@ -422,6 +452,9 @@ def post_one(png, text, alt, mark, live, text_bsky=None, extra=None, cap=None, k
         if done.get(name):
             log(f"[{name}] already posted: {done[name]}")
             continue
+        day = re.fullmatch(r"\d{4}-\d\d-\d\d", full.parent.name)   # recaps live in graphics/<sport>/.../<game date>/
+        if name == "x" and kind.endswith("-recap") and day and x_too_old(day[0]):
+            log("[x] this recap is too old for X now; Bluesky only"); continue
         try:
             url = fn(png, text if name == "x" else (text_bsky or text), lead_alt, live, extra=extra)
             if url:
@@ -434,7 +467,8 @@ def post_one(png, text, alt, mark, live, text_bsky=None, extra=None, cap=None, k
             if r is not None and r.status_code == 402:
                 log(f"[{name}] not posted: X API credits are used up. Add credits at https://console.x.com")
             else:
-                log(f"[{name}] FAILED: {e} {r.text[:300] if r is not None else ''}"); failed.append(name)
+                log(f"[{name}] FAILED: {e} {r.text[:300] if r is not None else ''}")
+            failed.append(name)   # an empty balance is a missed post too, never a green run
         except Exception as e:
             log(f"[{name}] FAILED: {e!r}"); failed.append(name)
     def save():
@@ -538,6 +572,10 @@ def post_nhl_preview(a, live):
         log(f"already posted on {' and '.join(where)}: {mark.relative_to(ROOT)}"); return
     facts = preview_facts(hits[0].parent, th)
     ready, reports = [], []
+    said = done.get("copy_editor") if any(done.get(f"{n}_done") for n in ("x", "bluesky")) else None
+    if said and len(said) == len(th["posts"]) and all(r.get("after") for r in said):   # out on one platform: same checked words on the other
+        th = {**th, "copy_approved": "the first platform's Copy Editor pass",
+              "posts": [{**p, "text": r["after"], "text_bsky": r["after"]} for p, r in zip(th["posts"], said)]}
     for i, p in enumerate(th["posts"], 1):
         png = ROOT / p["png"]
         if not png.exists():

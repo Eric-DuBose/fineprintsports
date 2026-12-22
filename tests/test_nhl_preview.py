@@ -70,6 +70,16 @@ def test_one_platform_failed_is_due_again_right_away(slate, tmp_path):
     assert T.taken(slate[0], DAY, now + dt.timedelta(minutes=5), ["bluesky"])   # a Bluesky-only game is finished
 
 
+def test_x_down_does_not_starve_the_bluesky_games(slate, tmp_path):
+    """Dec 22 2026: X sign-in was down. The five featured games keep retrying X, and every other game still posts."""
+    now, seen = EVENING - dt.timedelta(minutes=T.OPEN_MIN), set()
+    while now < EVENING - dt.timedelta(minutes=T.CLOSE_MIN):
+        for i in map(int, (T.due(now) or " ").split(" ")[0].split(",") if T.due(now) else []):
+            seen.add(i); built(tmp_path, i, now); posted(tmp_path, i, now + dt.timedelta(minutes=2), bluesky_done=True)
+        now += dt.timedelta(minutes=15)
+    assert set(slate[:12]) <= seen
+
+
 def draft():
     c = json.loads((ROOT / "nhl/game/previews/2026-12-12_PIT_at_TBL.thread.copy.json").read_text())
     return {**{k: c.get(k) or c[f"v2_{k}"] for k in WT.TEXT}, "little_keys": c["little_keys"], "post": c["post"]}

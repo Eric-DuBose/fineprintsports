@@ -98,7 +98,6 @@ assumes he plays every game.
 4. `04_shot_maps`: shaded 6x6 ft zones, peak window vs this season, per game, in-tight box drawn. NBA: half-court
    zone map. NFL: the field-position or throw-depth map that fits the role (pass depth by left/middle/right for QBs
    and receivers, run gaps or yards-before-contact zones for backs).
-5. `05_shot_mix`: wrist, snap, wrist+snap shares vs the league line.
 6. `06_usage`: linemates and usage table by season.
 
 ## NHL metrics (all situations unless named; empty-net shots excluded)

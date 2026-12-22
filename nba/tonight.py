@@ -549,7 +549,7 @@ def render(date, headline, out, source):
       <div><b>Model:</b> Fine Print team ratings (scoring margin against the schedule, adjusted for who played; last season's rating early on), home court (none in the neutral-site Cup final), back-to-backs{', injuries' if priced else ''};
         projected score from pace, offense and defense. <b>Rank:</b> among 30 teams, 1st is best (lowest for defense and turnovers). <b>Last 10:</b> the arrow shows better or worse than the season.
         <b>Shot-quality margin:</b> expected margin from the shots taken.{inj_txt}</div>
-      <div style="text-align:right;white-space:nowrap">Standings through {last:%b} {last.day}<br>Data: {html.escape(source)}</div>
+      <div style="text-align:right;white-space:nowrap">Standings through {last:%b} {last.day}<br>Data: {html.escape(source)}{'<br>Gamble responsibly. 21+.' if 'ESPN line:' in cards else ''}</div>
     </footer></div></body></html>"""
     out.parent.mkdir(parents=True, exist_ok=True)
     h = out.with_suffix(".html")

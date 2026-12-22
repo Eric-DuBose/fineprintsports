@@ -326,9 +326,9 @@ def goal_shots():
     return [(n + 1, m, t, who, shot.get((round(m, 3), t))) for n, ((m, t), who) in enumerate(zip(GOALS, SCORERS))]
 
 
-def disc(n, c, r=10):
+def disc(n, c, r=10, fs=13):
     return (f'<svg width="{2*r}" height="{2*r}" style="vertical-align:-2px;margin:-3px 0"><circle cx="{r}" cy="{r}" r="{r}" fill="{c}"/>'
-            f'<text x="{r}" y="{r+4.6}" text-anchor="middle" font-size="13" font-weight="800" fill="#F4EFE6">{n}</text></svg>')
+            f'<text x="{r}" y="{r+4.6*fs/13:.1f}" text-anchor="middle" font-size="{fs}" font-weight="800" fill="#F4EFE6">{n}</text></svg>')
 
 
 def swing4():
@@ -357,7 +357,7 @@ def swing4():
     return out
 
 
-def grid4(w=476):
+def grid4(w=476, ch=25.5, y0=39, fs=(13.5, 15, 16, 12)):   # fs: team names, goal counts, percentages, the dot for under 0.5%
     """Deserve to Win as a score grid: every goalie-faced shot replayed, exact chance of each score after 60 minutes (or OT shots taken)."""
     pa = gamedata._pmf([x[3] for x in F["SA"] if x[4] != "EN"]); ph = gamedata._pmf([x[3] for x in F["SH"] if x[4] != "EN"])
     fa, fh = F["A"]["score"], F["H"]["score"]
@@ -366,29 +366,29 @@ def grid4(w=476):
     top = lambda p, k: [p[i] if i < len(p) else 0 for i in range(k - 1)] + [sum(p[k - 1:])]
     a, h = top(pa, R), top(ph, C)
     J = [[a[r] * h[c] for c in range(C)] for r in range(R)]; mx = max(map(max, J))
-    cw, ch, x0, y0 = (w - 62) / C, 25.5, 62, 39
+    cw, x0 = (w - 62) / C, 62
     mix = lambda c, k: "#" + "".join(f"{round(int(c[i:i+2], 16) * k + v * (1 - k)):02x}" for i, v in ((1, 0xF4), (3, 0xEF), (5, 0xE6)))
-    o = f'<text x="{x0 + cw*C/2}" y="13" text-anchor="middle" font-size="13.5" font-weight="800" fill="{HC}">{HN} goals</text>'
-    o += f'<text transform="translate(13,{y0 + ch*R/2}) rotate(-90)" text-anchor="middle" font-size="13.5" font-weight="800" fill="{AC}">{AN} goals</text>'
+    o = f'<text x="{x0 + cw*C/2}" y="13" text-anchor="middle" font-size="{fs[0]}" font-weight="800" fill="{HC}">{HN} goals</text>'
+    o += f'<text transform="translate(13,{y0 + ch*R/2}) rotate(-90)" text-anchor="middle" font-size="{fs[0]}" font-weight="800" fill="{AC}">{AN} goals</text>'
     win = [(J[r][c], r, c) for r in range(R - 1) for c in range(C - 1) if (r > c if DTW_A >= 50 else c > r)]
     _, r_, c_ = max(win)   # the likeliest score that has the Deserve to win team ahead
     o += f'<rect x="{x0+cw*c_+4:.1f}" y="{y0+ch*r_+2}" width="{cw-8:.1f}" height="{ch-4}" fill="{AC if DTW_A >= 50 else HC}" fill-opacity=".2"/>'
-    for c in range(C): o += f'<text x="{x0+cw*(c+.5)}" y="{y0-7}" text-anchor="middle" font-size="15" font-weight="800" fill="{HC}">{c}{"+" if c == C-1 else ""}</text>'
+    for c in range(C): o += f'<text x="{x0+cw*(c+.5)}" y="{y0-7}" text-anchor="middle" font-size="{fs[1]}" font-weight="800" fill="{HC}">{c}{"+" if c == C-1 else ""}</text>'
     for r in range(R):
         y = y0 + ch * r
-        o += f'<text x="{x0-14}" y="{y+ch/2+5.5}" text-anchor="middle" font-size="15" font-weight="800" fill="{AC}">{r}{"+" if r == R-1 else ""}</text><line x1="{x0-28}" x2="{w}" y1="{y}" y2="{y}" stroke="#1A1612" stroke-opacity=".13"/>'
+        o += f'<text x="{x0-14}" y="{y+ch/2+5.5}" text-anchor="middle" font-size="{fs[1]}" font-weight="800" fill="{AC}">{r}{"+" if r == R-1 else ""}</text><line x1="{x0-28}" x2="{w}" y1="{y}" y2="{y}" stroke="#1A1612" stroke-opacity=".13"/>'
         for c in range(C):
             v = J[r][c]; col = AC if r > c else HC if c > r else "#1A1612"
-            if v >= .005: o += f'<text x="{x0+cw*(c+.5):.1f}" y="{y+ch/2+6}" text-anchor="middle" font-size="16" font-weight="700" fill="{mix(col, .6 + .4 * v / mx)}">{v*100:.0f}%</text>'
-            else: o += f'<text x="{x0+cw*(c+.5):.1f}" y="{y+ch/2+5}" text-anchor="middle" font-size="12" fill="#1A1612" fill-opacity=".35">·</text>'
+            if v >= .005: o += f'<text x="{x0+cw*(c+.5):.1f}" y="{y+ch/2+6}" text-anchor="middle" font-size="{fs[2]}" font-weight="700" fill="{mix(col, .6 + .4 * v / mx)}">{v*100:.0f}%</text>'
+            else: o += f'<text x="{x0+cw*(c+.5):.1f}" y="{y+ch/2+5}" text-anchor="middle" font-size="{fs[3]}" fill="#1A1612" fill-opacity=".35">·</text>'
     r, c = min(fa, R - 1), min(fh, C - 1)
     o += f'<rect x="{x0+cw*c+4:.1f}" y="{y0+ch*r+2}" width="{cw-8:.1f}" height="{ch-4}" fill="none" stroke="#1A1612" stroke-width="2.6"/>'
     return f'<svg width="{w}" height="{y0+ch*R+3}" viewBox="0 0 {w} {y0+ch*R+3}">{o}</svg>'
 
 
-def rink4(w=700, k=3.5):
+def rink4(w=700, k=3.5, fs=15, slot=True):   # fs: team labels; slot: name the dashed box
     """The sheet, away net left and home net right: heat = where the chances came from, numbered pucks = goals, rings = big chances that stayed out."""
-    if F['ot']: k = 3.15; w = 652   # an overtime row needs the room
+    if F['ot'] and w == 700: k = 3.15; w = 652   # an overtime row needs the room
     hh = 85 * k; cy = hh / 2
     gl = 11 * k; blue = 75 * k; cxm = w / 2      # goal line and blue line, feet from the end boards
     def pt(x, t):   # shot tuple -> pixels; away attacks left, home attacks right
@@ -442,14 +442,14 @@ def rink4(w=700, k=3.5):
         x_ = gl + 10 * k if t == A else w - gl - 10 * k
         room = lambda y_: min([math.hypot((mx - x_) * .5, my - y_) for tt, mx, my in marks if tt == t] or [99])
         return max((cy + 11 * k + 15, cy - 11 * k - 7), key=lambda y_: room(y_ - 4))
-    for t in (A, H):
+    for t in (A, H) if slot else ():
         o += f'<text x="{gl + 10*k if t == A else w - gl - 10*k:.1f}" y="{slot_y(t):.1f}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1A1612" paint-order="stroke" stroke="#FBF8F2" stroke-width="3.5">Inner slot</text>'
     o += f'<rect x="2" y="2" width="{w-4}" height="{hh-4}" rx="{26*k}" fill="none" stroke="#1A1612" stroke-width="3"/>'
     for t, nm_, c, x, an in ((A, AN, AC, blue - 12, "end"), (H, HN, HC, w - blue + 12, "start")):
-        wd = 8.6 * len(nm_ + " shots"); mid = x - wd / 2 if an == "end" else x + wd / 2
+        wd = 8.6 * fs / 15 * len(nm_ + " shots"); mid = x - wd / 2 if an == "end" else x + wd / 2
         clear = lambda y_: min([math.hypot(max(abs(q_[5] - mid) - wd / 2, 0), q_[6] - y_) for q_ in pk] or [999])   # keep the label off every puck
         low = clear(hh - 19) < 22 and clear(19) > clear(hh - 19)
-        o += f'<text x="{x}" y="{24 if low else hh-14}" text-anchor="{an}" font-size="15" font-weight="800" fill="{c}" paint-order="stroke" stroke="#FBF8F2" stroke-width="4">{nm_} shots</text>'
+        o += f'<text x="{x}" y="{24 if low else hh-14}" text-anchor="{an}" font-size="{fs}" font-weight="800" fill="{c}" paint-order="stroke" stroke="#FBF8F2" stroke-width="4">{nm_} shots</text>'
     return f'<svg width="{w}" height="{hh:.0f}" viewBox="0 0 {w} {hh:.0f}">{o}</svg>'
 
 
@@ -620,3 +620,7 @@ if __name__ == "__main__":
         if box and box[3] <= 3100: break
     im.crop((0, 0, 2400, min(im.height, max(3106, box[3] + 12 if box[3] > 3100 else 3106)))).save(OUT)
     print("wrote", OUT, f"(drawn at {z:.0%})" if z < 1 else "")
+    if "--cards" in sys.argv:   # the four phone cards, from this same run so every number matches the page
+        sys.path.insert(0, str(ROOT))
+        from visual.phone import nhl_recap_cards, recap_cards
+        recap_cards.attempt(nhl_recap_cards.cards, globals(), OUT.with_name(OUT.stem + "_cards.json"))

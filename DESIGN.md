@@ -84,6 +84,13 @@ Weekly, Tuesday 11:00 AM ET, regular season only; the playoff version needs its 
 - `visual/phone/nfl_week.py` draws them from the numbers the full page saved, so the two always agree. Win chance prints as xx.x%.
 - "Who needs it most" lists up to eight teams by the gap between playoff chance with a win and with a loss; it is left out when fewer than three teams have a gap of 2 points.
 
+## NHL and NBA recap phone cards (picked by Eric Dec 22 2026)
+- One post, four cards, his order. NHL: Deserve to win, where they scored, the chances, every shot in order. NBA: score and story, where the points
+  came from, the biggest swings, Deserved to win. Every card carries the final score at the top.
+- `nhl/game/recap.py --cards` and `nba/recap.py --cards` draw them in the same run as the full page, so the numbers can't differ.
+- All four are 1080 x 1440. Goal tables tighten for a high-scoring game and stop spreading at 46 px a row for a quiet one.
+- A missing logo, cut-off text or type under 16 px stops the cards, and the full page posts alone.
+
 ## NHL game preview phone cards (picked by Eric Dec 22 2026)
 - One post, four cards, his order: the pick, little things, where they rank, the goalies (`visual/phone/nhl_preview_cards.py`).
 - The pick prints the number of finals per 100 simulated games in a 0 to 7 grid, darker where likelier, with the likeliest final boxed.

@@ -117,7 +117,7 @@ def divs(a, h):
 def bar(a, h, hp):
     if hp is None:
         return '<div class="nobar">Fine Print win chance unavailable</div>'
-    ca, ch = build.team_ink(a), build.team_ink(h)
+    ca, ch = inks(a, h)
     return (f'<div class="bar"><i style="width:{100 - hp}%;background:{ca}"></i><i style="width:{hp}%;background:{ch}"></i></div>'
             f'<div class="pct"><span style="color:{ca}">{100 - hp:.0f}%</span><span class="lab">FINE PRINT WIN CHANCE</span>'
             f'<span style="color:{ch}">{hp:.0f}%</span></div>')
@@ -128,7 +128,7 @@ METRICS = [("gf", "Goals for / game", "{:.2f}", False), ("ga", "Goals against / 
            ("pk", "Penalty kill %", "{:.1f}", False), ("xg", "xG share (5v5)", "{:.1f}", False)]
 
 
-inks = build.team_inks   # shared close-colour handling (alternate brand colour, else lightened)
+inks = build.team_inks   # usual colours unless two teams clash (team_colors.py)
 
 
 def modeled(a, h, hp):
@@ -176,7 +176,8 @@ def xgline(a, h):
     m = MODEL.get(f"{a}@{h}")
     if not m: return ""
     _, ra, rh = m
-    f = lambda t, r: (f'<span class="xs" style="color:{build.team_ink(t)}"><b>{100 * r[1]:.0f}%</b> season'
+    ink = dict(zip((a, h), inks(a, h)))
+    f = lambda t, r: (f'<span class="xs" style="color:{ink[t]}"><b>{100 * r[1]:.0f}%</b> season'
                       f' <i>·</i> <b>{100 * r[2]:.0f}%</b> last 10</span>')
     return f'<div class="xg">{f(a, ra)}<span class="lab">5V5 xG SHARE</span>{f(h, rh)}</div>'
 
@@ -197,14 +198,15 @@ def head(a, h, tm, tv):
 
 def card(g):
     a, h, tm, tv, hp, i, w, n, s = g
+    ca, ch = inks(a, h)
     g_on = f"{a}@{h}" in GOTN
     hd = head(a, h, tm, tv).replace('<span class="tag">', '<span class="tag big">GAME OF THE NIGHT</span><span class="tag">', 1) if g_on else head(a, h, tm, tv)
     ifs = i if isinstance(i, list) else [i]
     li = "".join(f"<li>{x}</li>" for x in ifs + [x for x in (w, n) if x])
     return f"""<div class="card{' gotn' if g_on else ''}"><div class="info">{hd}
-      <div class="tm"><span class="tn" style="color:{build.team_ink(a)}">{LG(a,34)}{nm(a)}</span><span class="ts"><span style="color:{build.team_ink(a)}">{sub(a)}</span></span></div>
+      <div class="tm"><span class="tn" style="color:{ca}">{LG(a,34)}{nm(a)}</span><span class="ts"><span style="color:{ca}">{sub(a)}</span></span></div>
       <div class="at">at</div>
-      <div class="tm"><span class="tn" style="color:{build.team_ink(h)}">{LG(h,34)}{nm(h)}</span><span class="ts"><span style="color:{build.team_ink(h)}">{sub(h)}</span></span></div>
+      <div class="tm"><span class="tn" style="color:{ch}">{LG(h,34)}{nm(h)}</span><span class="ts"><span style="color:{ch}">{sub(h)}</span></span></div>
       <ul class="bl">{li}</ul></div>
       <div class="stat-side">{modeled(a, h, hp)}{dots(a, h)}</div></div>"""
 
@@ -227,7 +229,7 @@ def trow(g):
         return out
     g_on = f"{a}@{h}" in GOTN
     return f"""<div class="trow"><div class="tt"><b>{tm}</b><em>ET</em><span class="tv">{tv}</span></div>
-      <div class="tms"><span class="tl"><b style="color:{ca}">{LG(a,28)}{nm(a)}</b><i><span style="color:{build.team_ink(a)}">{sub(a)}</span></i></span><span class="tl"><b style="color:{ch}">{LG(h,28)}{nm(h)}</b><i><span style="color:{build.team_ink(h)}">{sub(h)}</span></i></span></div>
+      <div class="tms"><span class="tl"><b style="color:{ca}">{LG(a,28)}{nm(a)}</b><i><span style="color:{ca}">{sub(a)}</span></i></span><span class="tl"><b style="color:{ch}">{LG(h,28)}{nm(h)}</b><i><span style="color:{ch}">{sub(h)}</span></i></span></div>
       <div class="twin"><span class="k">MODELED WINNER</span>{win_cell}</div>
       <div class="tcs"><div class="tl2">{cells(a, ca)}</div><div class="tl2">{cells(h, ch)}</div></div></div>"""
 
@@ -240,12 +242,13 @@ def thead():
 
 def hero():
     a, h, tm, tv, hp, i, w, n, s = HERO
+    ca, ch = inks(a, h)
     return f"""<section class="hero">
       <div class="crow"><span class="tag big">GAME OF THE NIGHT</span><span class="tag">{divs(a, h)}</span>
         <span class="time">{tm} <em>ET</em><span class="tv">{tv}</span></span></div>
-      <div class="hm"><div><div class="tn" style="color:{build.team_ink(a)}">{LG(a,48)}{nm(a)}</div><div class="ts"><span style="color:{build.team_ink(a)}">{sub(a)}</span> {DIV[teams[a]['division']].title()}</div></div>
+      <div class="hm"><div><div class="tn" style="color:{ca}">{LG(a,48)}{nm(a)}</div><div class="ts"><span style="color:{ca}">{sub(a)}</span> {DIV[teams[a]['division']].title()}</div></div>
         <div class="at">at</div>
-        <div class="r"><div class="tn" style="color:{build.team_ink(h)}">{LG(h,48)}{nm(h)}</div><div class="ts"><span style="color:{build.team_ink(h)}">{sub(h)}</span> {DIV[teams[h]['division']].title()}</div></div></div>
+        <div class="r"><div class="tn" style="color:{ch}">{LG(h,48)}{nm(h)}</div><div class="ts"><span style="color:{ch}">{sub(h)}</span> {DIV[teams[h]['division']].title()}</div></div></div>
       {bar(a, h, hp)}{bullets(i, w, n, s)}</section>"""
 
 

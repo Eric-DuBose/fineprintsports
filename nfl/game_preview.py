@@ -6,13 +6,14 @@ Needs nfl/raw (python nfl/refresh.py) and a per-game inputs JSON (picks, market,
 Team-level numbers (ranks, last-4 trends, special teams, game log) are computed once for all 32 teams and cached.
 Any section without real data is left out or says so; nothing is invented. Layout: 8.5 x 11 (1200x1553 css @2x), Inter only, away first.
 """
-import sys, json, math, pickle, pathlib, argparse, colorsys, statistics
+import sys, json, math, pickle, pathlib, argparse, statistics
 import numpy as np, pandas as pd
 
 ROOT = pathlib.Path(__file__).resolve().parent
 REPO = ROOT.parent
 sys.path.insert(0, str(REPO)); sys.path.insert(0, str(ROOT))
 from visual.cards import shell, render, XICON, BSKY   # noqa: E402
+from inks import game_inks   # noqa: E402
 
 RAW = ROOT / 'raw'
 LOGOS = REPO / 'assets/logos'
@@ -37,40 +38,8 @@ STATS = {  # key: (label, fmt, higher_is_better, eps, last-4 key)
     'st': ('Special teams points added per game', lambda v: "0.0" if abs(v) < .05 else f"{v:+.1f}".replace('-', '−'), True, .5, 'st4'),
 }
 
-# ---------------------------------------------------------------- colors (same palette rules as nfl/recap.py)
-TC = pd.read_csv(ROOT / 'ref/teamcolors.csv').drop_duplicates('team').set_index('team')
+# ---------------------------------------------------------------- colors (pair colors come from inks.py)
 TN = pd.read_csv(ROOT / 'ref/teams.csv').sort_values('season').drop_duplicates('team', keep='last').set_index('team')
-def hx(c): c = c.lstrip('#'); return tuple(int(c[i:i + 2], 16) / 255 for i in (0, 2, 4))
-def lum(rgb):
-    f = lambda v: v / 12.92 if v <= .03928 else ((v + .055) / 1.055) ** 2.4
-    r, g_, b = map(f, rgb); return .2126 * r + .7152 * g_ + .0722 * b
-def contrast(a, b): la, lb = sorted([lum(hx(a)), lum(hx(b))], reverse=True); return (la + .05) / (lb + .05)
-def _hex(h, l, s): return "#%02x%02x%02x" % tuple(int(v * 255) for v in colorsys.hls_to_rgb(h, l, s))
-def ink_(c):
-    r, g_, b = hx(c); h_, l, s = colorsys.rgb_to_hls(r, g_, b)
-    while contrast(_hex(h_, l, s), PAPER) < 4.5 and l > .05: l -= .02
-    return _hex(h_, l, s)
-def lift(c):
-    r, g_, b = hx(c); h_, l, s_ = colorsys.rgb_to_hls(r, g_, b)
-    if lum((r, g_, b)) < .012 and s_ > .15: l = max(l, .26)
-    return _hex(h_, l, s_)
-def hued(c): r, g_, b = hx(c); return max(r, g_, b) - min(r, g_, b) >= .08
-def palette(t):
-    out = []
-    for k in ('color', 'color2', 'color3', 'color4'):
-        c = TC.loc[t, k]
-        if isinstance(c, str) and hued(c):
-            c = ink_(lift(c))
-            if c not in out: out.append(c)
-    return out or [INK]
-def dist(a, b):
-    (r1, g1, b1), (r2, g2, b2) = [tuple(v * 255 for v in hx(x)) for x in (a, b)]; rm = (r1 + r2) / 2
-    return (((512 + rm) * (r1 - r2) ** 2 / 256) + 4 * (g1 - g2) ** 2 + ((767 - rm) * (b1 - b2) ** 2 / 256)) ** .5
-def game_colors(home, away):
-    """Home keeps its primary when possible; the away team moves first, then the home team, until the pair is clearly distinct."""
-    HP, AP = palette(home), palette(away)
-    h, a = next(((h, a) for h in HP for a in AP if dist(h, a) >= 150), (HP[0], AP[-1]))
-    return a, h
 def rgb(c): return tuple(int(c.lstrip('#')[i:i + 2], 16) for i in (0, 2, 4))
 
 # ---------------------------------------------------------------- team data (all 32 teams, cached)
@@ -180,7 +149,7 @@ def build(game_id, inputs_dir, out_dir, cache):
     TD = team_data(cache)
     A, H = I['away'], I['home']
     L, RK, REC = TD['L'], TD['ranks'], TD['rec']
-    AC, HC = game_colors(H, A)
+    AC, HC = game_inks(A, H)
     nick = lambda t, k: I.get(k) or TN.nickname.get(t, t)
     AN, HN = nick(A, 'away_name'), nick(H, 'home_name')
     G = pd.read_csv(RAW / 'games.csv', low_memory=False); gm = G[G.game_id == game_id].iloc[0]

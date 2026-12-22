@@ -25,7 +25,7 @@ Two teams on one graphic never print in lookalike colors: `team_colors.py` swaps
 shade or black, and `tests/test_team_colors.py` checks every NHL, NBA and NFL matchup.
 
 ## Type
-- **NHL standings** (Eric, Dec 22 2026) are Inter throughout, with dark text on every row: `templates/nhl_standings.css`.
+- **NHL and NFL standings** (Eric, Dec 22 2026) are Inter throughout, with dark text on every row: `templates/nhl_standings.css` and `ST_CSS` in `nfl/weekly.py`. The NFL standings use the uncropped logos (`assets/logos/nfl_full`) and print odds as plain numbers.
 - **Display serif:** Lora 700 — headline, division names, team names. Leaders and the hero name in *italic*.
 - **Body sans:** Inter — kicker, numbers, labels, footer. Tabular numerals for every stat column.
 - Kicker: Inter 800, letter-spaced caps in Accent red, phrased as a question ("What if…?").

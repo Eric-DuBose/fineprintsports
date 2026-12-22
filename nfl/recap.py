@@ -1,6 +1,6 @@
 """Generic NFL game recap one-pager (Press Box style).
 Usage: python3 recap.py GAME_ID   (story overrides read from stories/GAME_ID.json if present)"""
-import sys, json, re, asyncio, colorsys, warnings, pickle
+import sys, json, re, asyncio, warnings, pickle
 import numpy as np, pandas as pd
 from pathlib import Path
 warnings.filterwarnings("ignore")
@@ -25,7 +25,6 @@ if not cache.exists() or cache.stat().st_mtime < (ROOT / "data/pbp_2026_house.pk
 D = pd.read_pickle(cache)
 D["li"] = D.li.clip(lower=0)
 GAMES = pd.read_csv(ROOT / "raw/games.csv")
-TC = pd.read_csv(ROOT / "ref/teamcolors.csv").drop_duplicates("team").set_index("team")
 TEAMS = pd.read_csv(ROOT / "ref/teams.csv").sort_values("season").drop_duplicates("team", keep="last").set_index("team")
 RO = pd.read_csv(ROOT / "raw/rosters/rosters_2026.csv", low_memory=False).drop_duplicates("gsis_id").set_index("gsis_id")
 M = pickle.load(open(ROOT / "data/house_models.pkl", "rb"))
@@ -49,32 +48,10 @@ def hx(c): c = c.lstrip("#"); return tuple(int(c[i:i + 2], 16) / 255 for i in (0
 def lum(rgb):
     f = lambda v: v / 12.92 if v <= .03928 else ((v + .055) / 1.055) ** 2.4
     r, g_, b = map(f, rgb); return .2126 * r + .7152 * g_ + .0722 * b
-def contrast(a, b): la, lb = sorted([lum(hx(a)), lum(hx(b))], reverse=True); return (la + .05) / (lb + .05)
-def ink(c):
-    r, g_, b = hx(c); h_, l, s = colorsys.rgb_to_hls(r, g_, b)
-    while contrast("#%02x%02x%02x" % tuple(int(v * 255) for v in colorsys.hls_to_rgb(h_, l, s)), PAPER) < 4.5 and l > .05: l -= .02
-    return "#%02x%02x%02x" % tuple(int(v * 255) for v in colorsys.hls_to_rgb(h_, l, s))
-def lift(c):
-    """Very dark but colored (e.g. Browns brown, Bears navy): lighten until it reads as a color, not black."""
-    r, g_, b = hx(c); h_, l, s_ = colorsys.rgb_to_hls(r, g_, b)
-    if lum((r, g_, b)) < .012 and s_ > .15: l = max(l, .26)
-    return "#%02x%02x%02x" % tuple(int(v * 255) for v in colorsys.hls_to_rgb(h_, l, s_))
-def hued(c): r, g_, b = hx(c); return max(r, g_, b) - min(r, g_, b) >= .08   # not black / white / gray
-def palette(t):
-    out = []
-    for k in ("color", "color2", "color3", "color4"):
-        c = TC.loc[t, k]
-        if isinstance(c, str) and hued(c):
-            c = ink(lift(c))
-            if c not in out: out.append(c)
-    return out or [INK]
-def dist(a, b):  # "redmean" perceptual approximation
-    (r1, g1, b1), (r2, g2, b2) = [tuple(v * 255 for v in hx(x)) for x in (a, b)]; rm = (r1 + r2) / 2
-    return (((512 + rm) * (r1 - r2) ** 2 / 256) + 4 * (g1 - g2) ** 2 + ((767 - rm) * (b1 - b2) ** 2 / 256)) ** .5
-# Home keeps its primary when possible; the away team moves first, then the home team, until the pair is clearly distinct.
-HP, AP = palette(HOME), palette(AWAY)
-pair = next(((h, a) for h in HP for a in AP if dist(h, a) >= 150), (HP[0], AP[-1]))
-COL = {HOME: pair[0], AWAY: pair[1]}
+# Both teams keep their usual color unless the two clash (team_colors.py has the rule)
+sys.path.insert(0, str(ROOT.resolve()))
+from inks import game_inks   # noqa: E402
+COL = dict(zip((AWAY, HOME), game_inks(AWAY, HOME)))
 COL.update(STORY.get("colors", {}))
 sg = lambda x, d=1: f"{x:+.{d}f}".replace("-", "−")
 def last(n): n = str(n).replace(" Jr.", "").replace(" III", "").replace(" II", "").replace(" IV", ""); return n.split(" ")[-1]
@@ -179,7 +156,7 @@ P_GAME = {}
 hero = []
 if pre_w < .45:
     hero.append((100 - upset_rank, (ordn(upset_rank),
-                 "BIGGEST UPSET OF 2026", f"{WIN} had a {pre_w*100:.0f}% pregame chance", WIN)))
+                 "BIGGEST UPSET OF 2026", f"{WIN} had a {pre_w*100:.0f}% chance by the betting line", WIN)))
 sw = g.loc[g.hwpa.abs().idxmax()]
 sw_rank = int((season_swings > abs(sw.hwpa) + 1e-9).sum()) + 1
 if abs(sw.hwpa) >= .2:
@@ -839,7 +816,7 @@ def share_of(col, v, low_rare):
     return ((vals <= v + 1e-12).mean() if low_rare else (vals >= v - 1e-12).mean()), vals
 if me_.winner_pre < .5:
     sh_, vals = share_of("winner_pre", me_.winner_pre, True)
-    cands.append(("UPSET", sh_, vals, me_.winner_pre, True, f"{NICK[WIN]} won with a {me_.winner_pre*100:.0f}% pregame chance. Only {sh_*100:.0f}% of games were bigger upsets."))
+    cands.append(("UPSET", sh_, vals, me_.winner_pre, True, f"{NICK[WIN]} won with a {me_.winner_pre*100:.0f}% chance by the betting line. Only {sh_*100:.0f}% of games were bigger upsets."))
 sh_, vals = share_of("off_line", me_.off_line, False)
 line_txt = f"Line: {NICK[fav]} by {abs(me_.spread):g}" if me_.spread != 0 else "Line: pick’em"
 cands.append(("VS. THE SPREAD", sh_, vals, me_.off_line, False, f"{line_txt}. Final: {NICK[WIN]} by {abs(HS-AS)}. Missed by {me_.off_line:.0f}; {sh_*100:.0f}% of games missed by that much."))
@@ -1059,7 +1036,7 @@ svg text.rmt{{font:600 8px Inter;fill:{MUTED};letter-spacing:.06em}}
 </div>
 <div class="foot">
  <div><b>EPA</b> = points a play was worth vs. an average play from the same down, distance and spot. <b>Win prob.</b>: score, clock, field position, expected points and pregame spread. Both are house models. Receivers pay only an incompletion’s cost on an interception. <b>Player of the Game</b> = winner’s best EPA + win prob. added. <b>Deserve to win</b> = possession replay.</div>
- <div style="text-align:right;white-space:nowrap">Data: nflverse · FiveThirtyEight · ESPN<br>Ranks: {NG} decided 2026 games · Scorigami since 1920</div>
+ <div style="text-align:right;white-space:nowrap">Data: nflverse · FiveThirtyEight · ESPN · Gamble responsibly. 21+.<br>Ranks: {NG} decided 2026 games · Scorigami since 1920</div>
 </div>
 {LABEL_JS}</body></html>'''
 OUT = ROOT.parent / f"graphics/nfl/{gm.gameday}/NFL Recap {AWAY} at {HOME}"; OUT.parent.mkdir(parents=True, exist_ok=True)

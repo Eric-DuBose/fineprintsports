@@ -1,0 +1,114 @@
+{
+ "text": "Game of the Night: Canadiens 4, Wild 3 (OT)\n\nMinnesota fired 45 shots and lost in overtime. Jacob Fowler stopped 42 of them. Our model's chance-by-chance view of the game is in the graphic.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #MNWild",
+ "text_bsky": "Game of the Night: Canadiens 4, Wild 3 (OT)\n\nMinnesota fired 45 shots and lost in overtime. Jacob Fowler stopped 42 of them. Our model's chance-by-chance view of the game is in the graphic.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #MNWild",
+ "alt": "Game recap graphic for Montréal 4, Minnesota 3 in overtime. Shows Minnesota with 45 shots on goal to Montréal's 20, and expected goals of 3.78 for Minnesota to 1.54 for Montréal. Deserve to Win meter: Minnesota 85%, Montréal 15%. Jacob Fowler saved 42 of 45 for Montréal, 0.78 goals above expected. J. Wallstedt saved 16 of 20 for Minnesota, 2.46 goals below expected. Unblocked shot attempts 63 to 29 for Minnesota.",
+ "game_id": "2026020573",
+ "png": "2026020573.png",
+ "facts": {
+  "game_id": 2026020573,
+  "final": "Canadiens 4, Wild 3 (OT)",
+  "winner": "Montréal",
+  "loser": "Minnesota",
+  "home": "Minnesota",
+  "away": "Montréal",
+  "game_of_the_night": true,
+  "records_after": {
+   "Montréal": "18-12-7, 43 pts",
+   "Minnesota": "24-7-7, 55 pts"
+  },
+  "shots_on_goal": {
+   "Montréal": 20,
+   "Minnesota": 45
+  },
+  "unblocked_shots": {
+   "Montréal": 29,
+   "Minnesota": 63
+  },
+  "xg_all": {
+   "Montréal": 1.54,
+   "Minnesota": 3.78
+  },
+  "xg_5v5": {
+   "Montréal": 1.18,
+   "Minnesota": 2.2
+  },
+  "deserve_to_win_pct": {
+   "Montréal": 15.0,
+   "Minnesota": 85.0
+  },
+  "pregame_win_chance_pct": {
+   "Montréal": 41,
+   "Minnesota": 59
+  },
+  "loser_peak_win_chance": {
+   "pct": 59,
+   "when": "8:54 left"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   42,
+   25,
+   33,
+   56,
+   26,
+   59,
+   0
+  ],
+  "offensive_zone_time_pct": {
+   "Montréal": 35,
+   "Minnesota": 65
+  },
+  "faceoffs_won": {
+   "Montréal": 28,
+   "Minnesota": 25
+  },
+  "faceoff_impact_win_chance_points_to_away": -1.3,
+  "power_plays_goals": {
+   "Montréal": "1 (0)",
+   "Minnesota": "6 (2)"
+  },
+  "goalies": {
+   "MIN": [
+    {
+     "name": "J. Wallstedt",
+     "saves": 16,
+     "shots": 20,
+     "gsax": -2.46,
+     "pctile_vs_nhl_starts": 6
+    }
+   ],
+   "MTL": [
+    {
+     "name": "J. Fowler",
+     "saves": 42,
+     "shots": 45,
+     "gsax": 0.78,
+     "pctile_vs_nhl_starts": 68
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Jacob Fowler",
+    "team": "MTL",
+    "game_score": 1.95,
+    "line": "42 saves on 45 shots, +0.8 goals saved above expected"
+   },
+   {
+    "name": "Cole Caufield",
+    "team": "MTL",
+    "game_score": 1.82,
+    "line": "1 goal, 1 assist, 0.03 individual xG, 1 shot"
+   },
+   {
+    "name": "Nick Suzuki",
+    "team": "MTL",
+    "game_score": 1.77,
+    "line": "1 goal, 1 assist, 0.05 individual xG, 2 shots"
+   }
+  ]
+ },
+ "headline": "Game of the Night: Canadiens 4, Wild 3 (OT)",
+ "gotn": true,
+ "status": "auto",
+ "copy": "claude"
+}

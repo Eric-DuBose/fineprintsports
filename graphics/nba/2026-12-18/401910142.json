@@ -1,0 +1,128 @@
+{
+ "text": "Lakers 131, Timberwolves 116\n\nOur model gave the Lakers an 18% chance in the first quarter. Luka Doncic then scored 12 of their final 16 points.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #LakeShow #TakeRoot",
+ "alt": "The Fine Print NBA recap: Lakers 131, Timberwolves 116. Win-chance chart with the biggest swings, how rare the game was this season, every shot in order by quarter, deserved-to-win from shot quality, and each team's rotation. Luka Doncic finished with 42 points, 11 assists and 6 turnovers. Our model gave the Lakers a 62% chance before tip, and their lowest win chance was 18% in the first quarter.",
+ "gotn": false,
+ "facts": {
+  "game": "401910142",
+  "date": "2026-12-18",
+  "score": {
+   "MIN": 116,
+   "LAL": 131
+  },
+  "pregame_home": 0.62,
+  "pregame_margin_home": 4,
+  "pregame_injuries": {
+   "MIN": [
+    [
+     "Anthony Edwards",
+     "out",
+     2
+    ]
+   ],
+   "LAL": [
+    [
+     "Luka Doncic",
+     "day-to-day",
+     2
+    ]
+   ]
+  },
+  "low": [
+   0.17516241390888831,
+   "Q1 1:14",
+   10
+  ],
+  "swings": [
+   [
+    "Q3 2:55",
+    "Jaden McDaniels makes 25-foot three point jumper (Trey Lyles assists)",
+    0.073
+   ],
+   [
+    "Q3 2:34",
+    "Jake LaRavia makes 24-foot three point jumper (Austin Reaves assists)",
+    -0.073
+   ],
+   [
+    "Q4 11:41",
+    "Austin Reaves makes 25-foot three pointer",
+    -0.098
+   ],
+   [
+    "Q4 9:17",
+    "Ziaire Williams shooting foul",
+    0.073
+   ],
+   [
+    "Q4 4:00",
+    "Luka Doncic makes 25-foot three pointer",
+    -0.098
+   ]
+  ],
+  "four_factors": {
+   "efg": 18.634884728907558,
+   "tovr": -0.18051245486804565,
+   "orbr": -7.211229750971615,
+   "ftr": 3.8166417547856115
+  },
+  "fine_print_margin": {
+   "team": "MIN",
+   "points": 2.6
+  },
+  "luck3": {
+   "MIN": -5.129667053172103,
+   "LAL": 13.35405002484678
+  },
+  "luckft": {
+   "MIN": 0.9843707063557581,
+   "LAL": -2.327173025431737
+  },
+  "win": "LAL",
+  "lose": "MIN",
+  "nick": {
+   "MIN": "Timberwolves",
+   "LAL": "Lakers"
+  },
+  "gotn": false,
+  "records": {
+   "MIN": "20-9",
+   "LAL": "21-6"
+  },
+  "line_scores": {
+   "MIN": "34|26|34|22",
+   "LAL": "30|36|33|32"
+  },
+  "biggest_runs": [
+   "16-0 MIN Q1 8:35 to Q1 5:06",
+   "12-0 LAL Q2 3:01 to Q2 1:28",
+   "11-0 LAL Q3 2:06 to Q4 11:41"
+  ],
+  "cold_spells": {
+   "MIN": [
+    7,
+    "Q1 0:21",
+    "Q2 10:54"
+   ],
+   "LAL": [
+    7,
+    "Q1 7:34",
+    "Q1 5:24"
+   ]
+  },
+  "expected_points": {
+   "MIN": 120.1,
+   "LAL": 117.5
+  },
+  "rarity_top_pct": {
+   "p_low": 24.1,
+   "p_late": 41.0,
+   "p_big": 38.8,
+   "p_swing": 20.4
+  },
+  "deck": "Luka Doncic finished with 42 points, 11 assists and 6 turnovers. Our model gave the Lakers a 62% chance before tip, and their lowest win chance was 18% in the first quarter.",
+  "kicker": "Luka Doncic scored 12 of the Lakers' last 16"
+ },
+ "headline": "Lakers 131, Timberwolves 116",
+ "png": "NBA Recap LAL at MIN.png",
+ "status": "auto"
+}

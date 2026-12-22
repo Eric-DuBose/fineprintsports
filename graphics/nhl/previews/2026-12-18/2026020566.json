@@ -1,0 +1,122 @@
+{
+ "game_id": 2026020566,
+ "date": "2026-12-18",
+ "game": "NYI@VGK",
+ "start_utc": "2026-12-19 03:00:00+00:00",
+ "posts": [
+  {
+   "png": "out/preview/2026-12-18_NYI_at_VGK/inventory/01_pick.png",
+   "text": "🧵 1/4\nIslanders at Vegas, 10:00 PM ET at T-Mobile Arena. The Islanders' goalies have saved 23.3 more goals than an average goalie would, most in the NHL. Vegas is winless in 3.\n#Isles #VegasBorn #NHL",
+   "text_bsky": "🧵 1/4\nIslanders at Vegas, 10:00 PM ET at T-Mobile Arena. The Islanders' goalies have saved 23.3 more goals than an average goalie would, most in the NHL. Vegas is winless in 3.\n#Isles #VegasBorn #NHL",
+   "alt": "Grid of the most likely final scores for NY Islanders at Vegas."
+  },
+  {
+   "png": "out/preview/2026-12-18_NYI_at_VGK/inventory/08_little.png",
+   "text": "🧵 2/4\nVegas has drawn 24 more penalties than it has taken, the most in the NHL. The Islanders are 2-9-3 when they allow the first goal, 29th, and have 4 wins after trailing, 30th.\n#Isles #VegasBorn #NHL",
+   "text_bsky": "🧵 2/4\nVegas has drawn 24 more penalties than it has taken, the most in the NHL. The Islanders are 2-9-3 when they allow the first goal, 29th, and have 4 wins after trailing, 30th.\n#Isles #VegasBorn #NHL",
+   "alt": "Eight season stats with league ranks. Vegas is +24 in power plays drawn minus given, 1st, and the Islanders are -6, 21st. Vegas is +12 in 3rd-period goals, 4th. The Islanders are 2-9-3 when allowing the first goal, 29th, and have 4 wins after trailing, 30th."
+  },
+  {
+   "png": "out/preview/2026-12-18_NYI_at_VGK/inventory/05_ladder.png",
+   "text": "🧵 3/4\nAt 5-on-5, Vegas is 9th in shot share and the Islanders 21st. The Islanders' goalies have saved the most goals above average in the NHL, and their share of goals ranks 13th to Vegas's 18th.\n#Isles #VegasBorn #NHL",
+   "text_bsky": "🧵 3/4\nAt 5-on-5, Vegas is 9th in shot share and the Islanders 21st. The Islanders' goalies have saved the most goals above average in the NHL, and their share of goals ranks 13th to Vegas's 18th.\n#Isles #VegasBorn #NHL",
+   "alt": "League ranks out of 32 for both teams. 5-on-5 shot share: Vegas 9th, Islanders 21st. High-quality shot share: Vegas 6th, Islanders 15th. Goal share: Islanders 13th, Vegas 18th. Goals saved above average: Islanders 1st, Vegas 14th."
+  },
+  {
+   "png": "out/preview/2026-12-18_NYI_at_VGK/inventory/06_special.png",
+   "text": "🧵 4/4\nVegas's power play is 2nd in the league. The Islanders' kill is 7th for the season but 74% over the last 10. At the other end, the Islanders' power play is 30th and Vegas's kill is 11th.\n#Isles #VegasBorn #NHL",
+   "text_bsky": "🧵 4/4\nVegas's power play is 2nd in the league. The Islanders' kill is 7th for the season but 74% over the last 10. At the other end, the Islanders' power play is 30th and Vegas's kill is 11th.\n#Isles #VegasBorn #NHL",
+   "alt": "Each power play against the penalty kill it meets. Vegas's power play ranks 2nd at 30.9% and 37.1% over the last 10. The Islanders' kill ranks 7th and is 74.1% over the last 10. The Islanders' power play ranks 30th and Vegas's kill 11th."
+  }
+ ],
+ "built_utc": "2026-12-19T00:34:56.203438+00:00",
+ "status": "auto",
+ "needs_review": [],
+ "facts": {
+  "pick": "VGK 66%",
+  "final": "3-2",
+  "model": "v3"
+ },
+ "copy": {
+  "day": "Fri Dec 18",
+  "through_day": 17,
+  "when": "Tonight · 10:00 PM ET · Vegas · ESPN+",
+  "headline": "Top NHL goalies face the No. 2 power play",
+  "storyline": "Vegas's power play is 2nd in the NHL at 30.9%. The Islanders' is 30th at 14.6%, and their goalies have saved more goals above average than any other team's.",
+  "stakes": "An Islanders point would put them past the Rangers into 3rd in the Metro if the Rangers lose. Either way, Vegas stays 2nd in the Pacific.",
+  "context": "<p>Vegas is winless in 3: a 5-2 loss in Ottawa, an overtime loss in Toronto and a shootout loss to San Jose Wednesday.</p><p>The Islanders lost 5-3 in Colorado Wednesday and are 3-5-2 in their last 10.</p><p>The Islanders have won the last 4 meetings, including both games last season, and this is the first meeting this season.</p>",
+  "headline_card": "Islanders' goalies have saved 23 extra goals",
+  "v2_pick_line": "That is 23.3 more than an average goalie would stop, most in the NHL. Vegas is winless in 3. The Islanders lost 5-3 in Colorado Wednesday.",
+  "storyline_card": "That is 23.3 more than an average goalie would stop, most in the NHL. Vegas is winless in 3. The Islanders lost 5-3 in Colorado Wednesday.",
+  "xg_title": "Islanders' goalies steal 0.65 goals a game",
+  "xg_line": "The Islanders have allowed 2.82 goals a game on chances worth 3.47. Vegas has created chances worth 3.47 a game and scored 3.43.",
+  "little_keys": [
+   "pen_diff",
+   "shg_for",
+   "p3_diff",
+   "win_allowing_first",
+   "comeback_wins",
+   "after_loss",
+   "home",
+   "past_reg"
+  ],
+  "x_thread": [
+   [
+    "pick"
+   ],
+   [
+    "little"
+   ],
+   [
+    "ladder"
+   ],
+   [
+    "special"
+   ]
+  ],
+  "posts": [
+   {
+    "text": "Islanders at Vegas, 10:00 PM ET at T-Mobile Arena. The Islanders' goalies have saved 23.3 more goals than an average goalie would, most in the NHL. Vegas is winless in 3.",
+    "text_bsky": "Islanders at Vegas, 10:00 PM ET at T-Mobile Arena. The Islanders' goalies have saved 23.3 more goals than an average goalie would, most in the NHL. Vegas is winless in 3.",
+    "alt": "Grid of the most likely final scores for NY Islanders at Vegas."
+   },
+   {
+    "text": "Vegas has drawn 24 more penalties than it has taken, the most in the NHL. The Islanders are 2-9-3 when they allow the first goal, 29th, and have 4 wins after trailing, 30th.",
+    "text_bsky": "Vegas has drawn 24 more penalties than it has taken, the most in the NHL. The Islanders are 2-9-3 when they allow the first goal, 29th, and have 4 wins after trailing, 30th.",
+    "alt": "Eight season stats with league ranks. Vegas is +24 in power plays drawn minus given, 1st, and the Islanders are -6, 21st. Vegas is +12 in 3rd-period goals, 4th. The Islanders are 2-9-3 when allowing the first goal, 29th, and have 4 wins after trailing, 30th."
+   },
+   {
+    "text": "At 5-on-5, Vegas is 9th in shot share and the Islanders 21st. The Islanders' goalies have saved the most goals above average in the NHL, and their share of goals ranks 13th to Vegas's 18th.",
+    "text_bsky": "At 5-on-5, Vegas is 9th in shot share and the Islanders 21st. The Islanders' goalies have saved the most goals above average in the NHL, and their share of goals ranks 13th to Vegas's 18th.",
+    "alt": "League ranks out of 32 for both teams. 5-on-5 shot share: Vegas 9th, Islanders 21st. High-quality shot share: Vegas 6th, Islanders 15th. Goal share: Islanders 13th, Vegas 18th. Goals saved above average: Islanders 1st, Vegas 14th."
+   },
+   {
+    "text": "Vegas's power play is 2nd in the league. The Islanders' kill is 7th for the season but 74% over the last 10. At the other end, the Islanders' power play is 30th and Vegas's kill is 11th.",
+    "text_bsky": "Vegas's power play is 2nd in the league. The Islanders' kill is 7th for the season but 74% over the last 10. At the other end, the Islanders' power play is 30th and Vegas's kill is 11th.",
+    "alt": "Each power play against the penalty kill it meets. Vegas's power play ranks 2nd at 30.9% and 37.1% over the last 10. The Islanders' kill ranks 7th and is 74.1% over the last 10. The Islanders' power play ranks 30th and Vegas's kill 11th."
+   }
+  ],
+  "hashtags": "#Isles #VegasBorn",
+  "written_by": "claude-sonnet-5-5",
+  "v2_ladder_title": "Vegas has the shots, the Islanders the saves",
+  "v2_ladder_line": "At 5-on-5, Vegas is 9th in shot share and 6th in high-quality shots. The Islanders are 21st and 15th, but their goalies rank 1st in saves.",
+  "v2_little_title": "Vegas has 24 more power plays than penalties",
+  "v2_little_line": "The Islanders are -6, 21st. Vegas is also +12 in the 3rd period, 4th.",
+  "v2_finish_title": "Islanders are 4.9 goals short in December",
+  "v2_finish_line": "Goals scored minus the goals their chances usually produce, month by month. The Islanders are at -4.9 in December and Vegas at +1.4.",
+  "v2_funnel_title": "Vegas has more shots, Islanders better ones",
+  "v2_funnel_line": "At 5-on-5, Vegas takes 33.7 shot attempts a game and the Islanders 32.8. Of those, 12.5% are high-quality for the Islanders and 11.0% for Vegas.",
+  "v2_special_title": "Vegas's power play is at 37% in its last 10",
+  "v2_special_line": "Vegas's power play is 2nd at 30.9%. The Islanders' kill is 7th but 74.1% over the last 10, and their own power play is 30th.",
+  "v2_goalies_title": "Hill is hotter, Sorokin is better all year",
+  "v2_goalies_line": "Over the last 10, Hill has saved 6.2 more goals than an average goalie would on the same shots, and Sorokin 5.8. Neither start is confirmed.",
+  "card2_title": "",
+  "card2_line": "",
+  "card3_title": "",
+  "card3_line": "",
+  "card4_title": "",
+  "card4_line": "",
+  "card5_title": "",
+  "card5_line": ""
+ }
+}

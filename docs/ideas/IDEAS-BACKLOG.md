@@ -7,16 +7,25 @@ Status: new, picked, building, shipped, parked, dropped. Newest memo at the bott
 ## The board
 | # | Idea | Lane | Score | Status |
 |---|---|---|---|---|
-| 1 | The Luck Ledger | Graphic + Substack | 22 | new |
-| 2 | The model's report card | Website + Substack | 21 | new |
+| 1 | The Luck Ledger | Graphic + Substack | 22 | shipped once (NFL, Substack issue 1); weekly version still new |
+| 2 | The model's report card | Website + Substack | 21 | building (NFL record runs weekly on the Scorecard; calibration graphics on call for all three sports); see 19 |
 | 3 | Sunday "Fine Print Weekly" issue | Substack | 21 | new |
-| 4 | Team pages | Website | 20 | new |
-| 5 | Comeback of the Week | Graphic | 20 | new |
+| 4 | Team pages | Website | 20 | shipped (private site) |
+| 5 | Comeback of the Week | Graphic | 20 | new, sharpened as 18 |
 | 6 | "Grading the game" essays from a math teacher | Writing | 19 | new |
 | 7 | Never Happened Before (scorigami) log | Graphic + Website | 18 | new |
 | 8 | My Team card | App (first step) | 17 | new |
 | 9 | 3-2-1 shadow standings, all season | Website | 17 | new |
 | 10 | Game Day companion app | App | 14 | parked until 4, 8 ship |
+| 11 | Run-lane gap diagram (NFL preview) | NFL preview | 18 | new |
+| 12 | Pass rush vs the QB (NFL preview) | NFL preview | 15 | new |
+| 13 | Weather twin (NFL preview) | NFL preview | 19 | new |
+| 14 | Kickoff-to-final weather timeline (NFL preview) | NFL preview | 17 | new |
+| 15 | Series history line (NFL preview) | NFL preview | 19 | new |
+| 16 | Readers vs the model vs Eric | Substack + graphic | 21 | new |
+| 17 | How far back is too far? | Graphic + Website | 23 | new, recommended Dec 22 |
+| 18 | The Comeback Board | Website + Substack | 22 | new (sharpens 5) |
+| 19 | Where we were wrong | Substack + Website | 21 | new (sharpens 2) |
 
 ## Seed memo, Dec 9 2026 (written on the top model when the role was created)
 
@@ -77,6 +86,93 @@ Status: new, picked, building, shipped, parked, dropped. Newest memo at the bott
 - Pitch: open the app during a game and see live win chance, deserve-to-win so far, and the moment that swung it.
 - Why parked: needs team pages (4) and team cards (8) first, a live data feed Rights has cleared, and hosting that costs money. Revisit in the spring with the Strategist.
 - Score: 5, 4, 1, 2, 2 = 14.
+
+## Memo, Dec 20 2026 (ideas Eric collected from another creator's page)
+Source: Ray Carpenter's Week 15 Panthers vs Bengals preview page (raycarp.com, TheSpade.Substack.com), shared by Eric as inspiration. We borrow the questions it answers, not its layout, colors or wording. Eric's design rules still apply (no bar charts, no busy dot plots, one font, number plus league rank plus last-10 trend).
+
+**11. Run-lane gap diagram** (NFL preview box)
+- Pitch: which gap (left end through right end) each offense runs best through, against how the opposing defense does on that gap. The football-fan version of "can they run on them".
+- First version: seven text cells per team with EPA per carry and carries by gap from nflverse run_location and run_gap, best gap named in plain words, away team first. No arrows or bars.
+- Score: pull 4, fit 4, effort 3, cost 5, compounding 2 = 18. Risk: small samples by gap; show carries and hide gaps under a minimum.
+
+**12. Pass rush vs the QB** (NFL preview box)
+- Pitch: pressure rate, blitz rate, time to pressure and sack rate for the rush, against how often the QB is pressured and how he does when blitzed.
+- Risk: nflverse play by play has no pressure data. The source page uses a licensed provider, so Rights must clear a data source first (docs/data/SOURCES.md) before this is built. Free substitutes: sack rate, QB hits and scrambles from play by play.
+- Score: 4, 4, 2, 3, 2 = 15.
+
+**13. Weather twin** (NFL preview line)
+- Pitch: the closest past game by temperature, wind and rain, and what happened there (total vs the closing total, run share).
+- First version: nflverse games.csv already carries temp, wind and roof for 2000 on. Match on forecast temperature and wind, show one line. Needs a forecast feed that works from Actions (the forecast host was blocked in the sandbox on Dec 20).
+- Score: 4, 5, 3, 5, 2 = 19.
+
+**14. Kickoff-to-final weather timeline** (NFL preview, outdoor games)
+- Pitch: hourly temperature, wind and rain chance with markers for kickoff, halftime and the final whistle.
+- First version: one text row per hour, no radar maps. Same forecast feed as 13.
+- Score: 3, 4, 3, 5, 2 = 17.
+
+**15. Series history line** (NFL preview)
+- Pitch: "Series since 1999: Bengals lead 4 to 3, one tie". Easy from games.csv. Eric's header rule says no subtext there, so it goes in a box, not the header.
+- Score: 3, 5, 5, 5, 1 = 19.
+
+Also noted and not recommended: last-five-games net EPA bars (bar chart, banned), 32-tick rank strips (busy dot plot, banned; our rank radars already cover this), precipitation radar maps (heavy, little fan value).
+Recommendation: 15 and 13 first, they use data we already have.
+
+## Memo, Dec 22 2026
+What changed since last memo:
+- Shipped: Model vs Eric, The Scorecard (first run today, then every Tuesday in the regular season). Team pages are on the private site (idea 4).
+- Partly done: the Luck Ledger ran once for the NFL on Substack (idea 1). The report card has its calibration graphics and a weekly NFL record, with no page that collects them (idea 2).
+- Off the table: Eric retired Shot Mix and NFL Playoff Scenarios, and shelved the Halftime Review and How They Play (docs/ideas/SHELF.md). Nothing below brings them back.
+- Picked from the backlog: none on record since Dec 20.
+
+**17. How far back is too far?** (graphic, then a site page) RECOMMENDED
+- Pitch: your team is five points out in December. How often does a team in that spot still make the playoffs?
+- Why now: the NHL has no games Dec 23, 24 or 25, so the standings freeze. We counted the last five seasons from our own game files, using the standings after Dec 20 each year. 67 of the 80 teams holding a playoff spot kept it (84%). Last season only 11 of 16 did, the fewest of the five.
+
+| Points out of a spot on Dec 20 (2021-22 to 2025-26) | Teams | Made the playoffs |
+|---|---|---|
+| 0 to 2 | 13 | 3 |
+| 3 to 5 | 31 | 8 |
+| 6 or 7 | 11 | 2 |
+| 8 or more | 25 | 0 |
+
+- Through Dec 20 this season, seven teams were 8 or more back: Pittsburgh, Los Angeles, Columbus, Detroit, Toronto, Chicago and Vancouver. Boston, the Rangers, Seattle, St. Louis and Anaheim were all 2 back.
+- First version: one text card with the four rows above and this year's teams named beside their row in team color, each with points, league rank and last-10 record. The NHL desk builds it, the Statistician reruns the count with games through Dec 22, the Art Director checks style. Proposed slot: the NHL standings post on Dec 24 or 25, when the table would be the same as the day before. It replaces that post, so the load stays flat. The swap needs Eric's OK.
+- Asset: a lookup table that works on any date. Rerun it at the end of January and at the trade deadline, then build the same page for the NBA and NFL. "Can my team still make it" is a question people type into search. Earning later: a free search page that leads to the email list.
+- Score: pull 4, fit 5, effort 5, cost 5, compounding 4 = 23.
+- Risks: five seasons is a small sample, so print the counts beside any percent. "0 of 25" means it has not happened in these five seasons, and the card must say that. "Points out" is measured to the nearest open spot (division top three or wild card) and ignores games in hand. This season is 84 games against 82 before, so teams have a little more time.
+
+**18. The Comeback Board** (website list plus a Substack box; sharpens idea 5)
+- Pitch: one running list of the wins that looked impossible, all three sports together, ranked by how low the winner's chance got.
+- Why now: December has been full of them. Our recap files hold 12 wins from under a 5% chance this month: six NBA, three NHL, three NFL. Utah beat the Lakers 120-119 from under 1% with 10 seconds left. Columbus beat Philadelphia in overtime last night from 2% with 42 seconds left. New England won in Kansas City last night from 3%.
+- First version: a text table of the ten lowest for December (game, date, lowest chance, when, what turned it), run as a box in the last Substack issue before New Year. NBA and NHL recaps already save the low point. NFL recaps save it only in the story text, so the Data Engineer adds one field. The Analyst builds the list and the Statistician checks it.
+- Asset: a list that grows every night with no extra writing, and a ready "ten wildest wins of the season" piece for each sport. Earning later: a named series a sponsor could attach to.
+- Score: pull 5, fit 5, effort 3, cost 5, compounding 4 = 22.
+- Risks: the order depends on how each model handles the last minute, so the Statistician checks late-game chances first and anything under 1% prints as "under 1%". It covers games we recapped, so call it "our board" until every final is in. No new daily post.
+
+**16. Readers vs the model vs Eric** (Substack, then a line on the playoff Scorecard)
+- Pitch: email readers pick every NFL playoff game. We score them as one team against the model and Eric.
+- Why now: wild card weekend starts Jan 16 with six games, and the playoff Scorecard still has to be designed. The Week 15 Scorecard has the model at 139-83 picking winners and Eric at 124-98. Its caption asks "Whose picks would you take in Week 16?" and readers have no way to put their own picks on the board.
+- First version: six polls in the Substack issue that week, one per wild card game. The majority pick is the readers' pick. Eric or the Storyteller copies the totals before the first kickoff. The Art Director leaves a third column in the playoff Scorecard design. The Social Producer adds one line to the caption saying where to vote.
+- Asset: a reason to join the email list that comes back every week, and by next season a third record to follow from Week 1. Earning later: a sponsor for the readers' column.
+- Score: pull 4, fit 5, effort 3, cost 5, compounding 4 = 21.
+- Risks: a small vote can look silly, so print the number of voters and skip the column under 25 votes (a judgment call). No prizes and no entry fee, which keeps it a poll; Rights and Compliance confirms. I could not find Substack's own rules on who can vote or when a poll closes, so test one in a draft first. It adds a few minutes to a week Eric already spends on picks.
+- Decision needed by Jan 6, before the playoff Scorecard is drawn.
+
+**19. Where we were wrong** (Substack box, then a site page; sharpens idea 2)
+- Pitch: once a month, the model's worst calls, what it missed, and whether anything changed because of it.
+- Why now: a year-end list is natural and the misses are on file. In the NFL's Week 15 the model had Tampa Bay at 75% and New Orleans won 32-20. It had Kansas City at 68% and New England won 23-20. In the NHL the favorite has won 41 of the 74 games logged and matched to a final since Dec 11 (55%). The largest miss was Vegas at 74% on Dec 16, a shootout loss to San Jose.
+- First version: about 200 words and a five-row text table in one January issue. The Statistician pulls the misses from the pick ledgers, the Storyteller drafts, Eric edits in his own voice.
+- Asset: a dated public record of misses beside the model changelog, which readers and sponsors can check. Earning later: trust, which any paid tier will need.
+- Score: pull 4, fit 5, effort 4, cost 5, compounding 3 = 21.
+- Risks: one upset does not make a 75% call wrong, so each row needs the full record beside it. NBA picks need a proper ledger before they can join.
+
+Lanes with nothing new: the app. The My Team card (8) is still the right first step.
+
+One thing I looked at outside The Fine Print:
+- The Sports Geek runs "Beat the Geek", where fans pick against its AI model for prizes ([playoff contest](https://www.prnewswire.com/news-releases/the-sports-geek-launches-second-annual-beat-the-geek-pro-football-playoff-pickem-contest-with-10-000-in-prizes-302657359.html), [this season](https://www.sportsgrid.com/nfl/article/think-you-know-the-nfl-better-than-an-ai)). It ran for a second straight postseason and now covers the regular season too, so the format has held up for them. Theirs is a betting contest with individual leaderboards. Idea 16 has no prizes or betting, and scores readers as one group.
+- [HockeyBuzz](https://www.hockeybuzz.com/2025/12/22/nhl-playoff-predictions-christmas-standings) ran a Christmas standings check last December: 53 of 64 teams (83%) over four seasons. Our counts differ from theirs in three of those seasons. We cut off at Dec 20, and their piece lists the same standings for two seasons, so we use our own count. The part we add is how far back each team is.
+
+Recommendation: pick 17 this week. The count is done, the NHL break gives it a slot that adds no post, and the same table can run again in January and at the deadline. If only one more is picked, make it 16, because the playoff Scorecard design needs to know by Jan 6.
 
 ## Weekly memo format (copy for each new memo)
 ```

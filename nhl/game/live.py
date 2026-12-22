@@ -139,16 +139,21 @@ def publish(ids):
         story = json.loads(sf.read_text()) if sf.exists() else {}
         x_text, bsky_text = caption(facts, story, pbp, gotn, style)
         alt = story.get("alt") or (f"The Fine Print NHL recap: {facts['final']}. Win-chance swings, Deserve to Win "
-                                   f"({', '.join(f'{k} {v}%' for k, v in facts['deserve_to_win_pct'].items())}), cumulative expected goals, "
-                                   f"shot heat maps, goalies' goals saved above expected, three stars and faceoffs.")
+                                   f"({', '.join(f'{k} {v}%' for k, v in facts['deserve_to_win_pct'].items())}) with a grid of likely scores, "
+                                   f"a rink map of the goals and chances, team chances against the rest of the season, every shot in order, "
+                                   f"three stars and goaltenders.")
         out = GFX / date
         out.mkdir(parents=True, exist_ok=True)
         shutil.copy(png, out / f"{gid}.png")
-        from PIL import Image
-        w, h = Image.open(out / f"{gid}.png").size
+        from PIL import Image, ImageChops
+        im = Image.open(out / f"{gid}.png").convert("RGB")
+        w, h = im.size
+        ink = ImageChops.difference(im, Image.new("RGB", im.size, im.getpixel((2, 2)))).getbbox() or (0, 0, w, h)
         scores = (str(pbp["homeTeam"]["score"]), str(pbp["awayTeam"]["score"]))
         checks = {
             "graphic exists": (out / f"{gid}.png").stat().st_size > 200_000 and w == 2400,
+            "fits the 8.5 x 11 page": h <= 3106,
+            "nothing past the side margins": ink[0] >= 80 and ink[2] <= w - 80,
             "caption fits X": len(x_text) + x_text.count("⬇") <= 280,
             "final score in caption": all(s in x_text.split("\n")[0] for s in scores),
         }

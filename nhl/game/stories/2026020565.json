@@ -1,0 +1,25 @@
+{
+ "fine_print": "Carolina took 54 unblocked shot attempts to Colorado's 46 and had a 4.26 to 3.70 edge in expected goals (xG). Colorado won 43 faceoffs to Carolina's 29 and had one more shot on goal, 35 to 34.",
+ "vt": "Replaying every shot at league-average goaltending, Carolina wins 42.9% of the time. Carolina scored 4 on 4.26 expected goals, and Kochetkov stopped 32 of 35 shots, 0.70 goals above expected.",
+ "post": "Colorado's win chance peaked at 71% with 19:12 left. Shayne Gostisbehere ended it 4:46 into overtime. Shot and goalie numbers are in the graphic.",
+ "alt": "Game of the Night recap graphic: Carolina 4, Colorado 3 in overtime, Carolina at Colorado. Colorado's win chance peaked at 71% with 19:12 left. Carolina had 54 unblocked shot attempts to Colorado's 46, and 4.26 to 3.70 expected goals. Colorado won 43 faceoffs to 29. Deserve to Win meter: Carolina 42.9%, Colorado 57.1%.",
+ "calls": [
+  [
+   "71%",
+   "Colorado's peak win chance, with 19:12 left"
+  ],
+  [
+   "54-46",
+   "Unblocked shot attempts, Carolina over Colorado"
+  ],
+  [
+   "43-29",
+   "Faceoffs won, Colorado over Carolina"
+  ],
+  [
+   "57.1%",
+   "Colorado's Deserve to Win share, Carolina at 42.9%"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

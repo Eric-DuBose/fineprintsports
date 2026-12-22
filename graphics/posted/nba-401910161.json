@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2135207683418435805",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5a2ime7cj2v",
+  "updated_at": "2026-12-22T02:55:59.274600+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Story is a generic restatement. It leaves out the 16-0 third-quarter run, which the graphic's kicker says decided the game and which is checkable in the facts.",
+      "Opens with Sacramento's 4-24 record. The record is true, but it doesn't say what happened in the game.",
+      "Desmond Bane's 30 points and Jalen Suggs' 11 assists are checkable, but they just repeat the deck. The run is the better reason to open the graphic."
+    ],
+    "before": "Magic 136, Kings 103\n\nSacramento came in 4-24. Desmond Bane scored 30 for Orlando, and Jalen Suggs added 11 assists.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #MakeItMagic #LightTheBeam",
+    "after": "Magic 136, Kings 103\n\nOrlando led by 10 only after a 16-0 run in the third quarter. Desmond Bane scored 30 and Jalen Suggs had 11 assists. Sacramento fell to 4-24.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #MakeItMagic #LightTheBeam",
+    "model": "claude-sonnet-5-5"
+  }
+}

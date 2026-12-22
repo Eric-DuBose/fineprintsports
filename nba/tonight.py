@@ -3,23 +3,19 @@
   python3 nba/tonight.py --date 2026-12-07            # reads nba/data/standings_<D-1>.csv + slate_<D>.csv
   python3 nba/tonight.py --date 2026-12-07 --headline 'The <em>Play-In</em> Shuffle'
 
-Each card: tag, tip time and TV, both teams (record and seed), the Fine Print win probability bar, then:
-  - seeding: every win/loss combination of tonight's games run through the conference table (exhaustive),
-    so "Win → 9th" is true whatever else happens tonight; ranges mean it depends on other games
-  - our line (nba/model.py) next to ESPN's when one is posted
-  - form: streaks, last 10, and the record-vs-margin note when it's big
+The page is tonight_page.py, shared with the NHL (approved by Eric, Dec 22 2026). Each game: modeled winner (logo, full name,
+xx.x%), a callout for both teams, the season series, a seeding line only when tonight moves a team (every win/loss combination
+run through the conference table), who is out and what it costs, and six numbers with league rank and last 10.
 Game of the Night: the highest score for quality + closeness + seeding stakes (see gotn_score).
 Wording follows Eric's rule: positioning, not verdicts, early in the season.
 """
-import argparse, json, csv, datetime as dt, html, itertools, pathlib, subprocess, sys
+import argparse, json, csv, datetime as dt, html, itertools, pathlib, re, sys
 import numpy as np
 
 ROOT = pathlib.Path(__file__).resolve().parent
 REPO = ROOT.parent
 sys.path.insert(0, str(REPO))
 sys.path.insert(0, str(ROOT))
-from brand import masthead_html, team_logo  # noqa: E402
-from teams import team_ink, team_inks  # noqa: E402
 from teams import ESPN_ABBR  # noqa: E402
 
 SLATE = None
@@ -64,73 +60,14 @@ def scenarios(rows, games):
     return res
 
 
-def seed_txt(s):
-    lo, hi = min(s), max(s)
-    return ORD(lo) if lo == hi else f"{ORD(lo)}–{ORD(hi)}"
-
-
-def zone(seed):
-    return "playoff position" if seed <= 6 else "play-in position" if seed <= 10 else "outside the play-in"
-
-
-def seed_bullet(t, sc, conf):
-    w, l = sc[t["team"]][1], sc[t["team"]][-1]
-    nm = f"<b>{html.escape(t['name'])}</b>"
-    if w == l and len(w) == 1:
-        return f"{nm} stays {ORD(t['seed'])} in the {conf} either way"
-    win = f"win → {seed_txt(w)}"
-    if zone(min(w)) != zone(t["seed"]):
-        win += f" (can climb into {zone(min(w))})"
-    loss = f"loss → {seed_txt(l)}"
-    if zone(max(l)) != zone(t["seed"]):
-        loss += f" (can drop {'out of the play-in' if max(l) > 10 else 'into the play-in'})"
-    bits = [win, loss]
-    return f"{nm} ({ORD(t['seed'])}): " + " · ".join(bits)
-
-
 # ---------- notes ----------
-def form_note(t):
-    n = int(t["streak"][1:]) if t["streak"][1:].isdigit() else 0
-    nm = f"<b>{html.escape(t['name'])}</b>"
-    if n >= 4:
-        return f"{nm} {'has won' if t['streak'][0] == 'W' else 'has lost'} {n} straight"
-    w10 = int(t["l10"].split("-")[0])
-    if w10 >= 8:
-        return f"{nm} is {t['l10']} in its last 10"
-    if w10 <= 2:
-        return f"{nm} is {t['l10']} in its last 10"
-    return None
-
-
-def luck_note(t):
-    luck = t["luck"]
-    if abs(luck) < 2.5:
-        return None
-    nm = f"<b>{html.escape(t['name'])}</b>"
-    rec = f"{round(t['xw'])}-{t['gp'] - round(t['xw'])}"
-    if luck > 0:
-        return f"<b>Fine print:</b> {nm} is {t['w']}-{t['l']}, but its margin says {rec}"
-    return f"<b>Fine print:</b> {nm} is {t['w']}-{t['l']}; its margin says {rec}, better than the record"
-
-
-def line_note(g, A, H):
-    m = g["margin"]
-    fav, by = (H, m) if m >= 0 else (A, -m)
-    by = round(by * 2) / 2
-    ours = "<b>Our line:</b> pick'em" if by < 1 else f"<b>Our line:</b> {html.escape(fav['name'])} by {by:g}"
-    if g.get("line"):
-        ours += f" · ESPN: {html.escape(g['line'])}"
-    return ours
-
-
-
-
 # ---------- shot-quality form (Fine Print Margin) ----------
 XM = ROOT / "data" / "xmargin.csv"
 
 
 def xmargins():
-    """Expected margin from shots taken, per final (cached in nba/data/xmargin.csv, only new games are computed)."""
+    """Expected margin per final, the same number the game recap prints (models.replay_points; cached in nba/data/xmargin.csv,
+    only new games are computed)."""
     import models as M
     done = {}
     if XM.exists():
@@ -138,8 +75,8 @@ def xmargins():
     new = [g for g in M.GAMES.itertuples() if str(g.game_id) not in done]
     for g in new:
         try:
-            e = M.expected_points(g.game_id)
-            done[str(g.game_id)] = e[g.home]["xpts"] - e[g.away]["xpts"]
+            e = M.replay_points(g.game_id)
+            done[str(g.game_id)] = e[g.home] - e[g.away]
         except Exception as err:  # noqa: BLE001  (a game with no shot data is skipped, and the skip is logged)
             print(f"xmargin: skipped {g.game_id} ({g.away} at {g.home}, {g.date_et}): {type(err).__name__} {err}")
     if new:
@@ -164,11 +101,6 @@ def fpm_table(date, n=None):
 
 
 # ---------- the comparison panel ----------
-ROWS = [("ortg", "Offense", True, "{:.1f}"), ("drtg", "Defense", False, "{:.1f}"),
-        ("fpm", "Shot quality", True, "{:+.1f}"), ("efg", "Shooting eFG%", True, "{:.1%}"),
-        ("tovr", "Turnover %", False, "{:.1%}"), ("orbr", "Off. rebound %", True, "{:.1%}"),
-        ("net", "Net rating", True, "{:+.1f}")]
-NROWS = {"full": 7, "mid": 4, "dense": 3, "tiny": 2}
 
 
 def stat_tables(date):
@@ -186,74 +118,7 @@ def stat_tables(date):
 THRESH = {"net": 1.0, "ortg": 1.0, "drtg": 1.0, "fpm": 1.0, "efg": 0.01, "tovr": 0.01, "orbr": 0.01}
 
 
-def ordinal(n):
-    return f"{n}{'th' if 10 <= n % 100 <= 20 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')}"
-
-
-def cells(stat, tabs, code, better_hi, fmt):
-    """HTML for one team on one stat row: the number (year to date), rank in the league (1 = best), last-10 number with a trend arrow."""
-    ytd, l10 = tabs["ytd"][stat], tabs["l10"][stat]
-    if code not in ytd:
-        return '<span></span><span></span><span></span>'
-    order = sorted(ytd, key=lambda t: -ytd[t] if better_hi else ytd[t])
-    rank = order.index(code) + 1
-    f = lambda v: fmt.format(v).replace("-", "−")
-    out = f'<span class="n">{f(ytd[code])}</span><span class="rk">{ordinal(rank)}</span>'
-    if code in l10:
-        d = (l10[code] - ytd[code]) * (1 if better_hi else -1)
-        if abs(l10[code] - ytd[code]) < THRESH[stat]:
-            arrow, cls = "▬", "fl"
-        else:
-            arrow, cls = ("▲", "up") if d > 0 else ("▼", "dn")
-        out += f'<span class="l10 {cls}">{f(l10[code])} <i>{arrow}</i></span>'
-    else:
-        out += '<span></span>'
-    return out
-
-
 # ---------- notes for the card ----------
-def inj_note(team_name, rows, cost):
-    """'Hawks without CJ McCollum (out, −2)'. Labels come from predict.py: out, suspended, day-to-day, or
-    'missed last N' for a player not on the report who sat his team's recent games (availability.py)."""
-    if not rows:
-        return None
-    def lab(s):
-        s = s.lower()
-        return ("out" if s == "out" or s.startswith("out") else "suspended" if "suspen" in s
-                else s if s.startswith("missed") else "day-to-day")
-    bits = ", ".join(f"{html.escape(n)} ({lab(s)}, −{p:.0f})" for n, s, p in rows[:3])   # whole points
-    sure = all(lab(s) in ("out", "suspended") for _, s, _ in rows[:3])
-    return f"<b>{html.escape(team_name)}</b> without {bits}" if sure else f"<b>{html.escape(team_name)}</b>: {bits}"
-
-
-def h2h_note(A, H, date):
-    import predict as P
-    gs = P.head_to_head(A["code"], H["code"], str(date))
-    if not gs:
-        return f"<b>First meeting</b> of the season"
-    w = {A["code"]: 0, H["code"]: 0}
-    for _, h, a, hs, as_ in gs:
-        w[h if hs > as_ else a] += 1
-    d, h, a, hs, as_ = gs[-1]
-    win, los = (h, a) if hs > as_ else (a, h)
-    nm = lambda c: A["name"] if c == A["code"] else H["name"]
-    day = dt.date.fromisoformat(d)
-    lead = f"{nm(A['code'])} {w[A['code']]}-{w[H['code']]}" if w[A["code"]] >= w[H["code"]] else f"{nm(H['code'])} {w[H['code']]}-{w[A['code']]}"
-    return (f"<b>Season series:</b> {html.escape(lead)} · last: {html.escape(nm(win))} {max(hs, as_)}-{min(hs, as_)}, {day:%b} {day.day}")
-
-
-def situation_notes(g, A, H):
-    out = []
-    for t in g.get("b2b", []):
-        nm = A["name"] if t == A["team"] else H["name"]
-        out.append(f"<b>{html.escape(nm)}</b> is on the second night of a back-to-back")
-    for t in (A, H):
-        n = form_note(t)
-        if n:
-            out.append(n)
-    return out
-
-
 # ---------- Game of the Night: modeled, with the reason on the card ----------
 def gotn_score(g, A, H, sc, rk):
     """0-100. Quality 40 (how good both teams are by our net-rating rank), closeness 30 (our projected margin),
@@ -272,7 +137,7 @@ def gotn_score(g, A, H, sc, rk):
         why.append("two top-5 teams by net rating")
     elif worst < 10:
         why.append("two top-10 teams by net rating")
-    elif q >= 20:
+    elif worst < n / 2:
         why.append("two teams from the top half by net rating")
     if close >= 18:
         why.append(f"a projected {m:.0f}-point game" if m >= 1 else "a projected toss-up")
@@ -361,200 +226,172 @@ def shadow_log(date, games, inj):
         w = csv.DictWriter(f, fieldnames=cols); w.writeheader(); w.writerows(old)
 
 
-def card(g, A, H, sc, date, tabs, dens, rk, n_games=0):
-    pr = g["pred"]
-    ph = pr["p_home"]
-    fav, dog = (H, A) if ph >= 0.5 else (A, H)
-    pf = max(ph, 1 - ph)
-    sf, sd = (pr["score_home"], pr["score_away"]) if fav is H else (pr["score_away"], pr["score_home"])
-    sub = (lambda t: f'{t["w"]}-{t["l"]} · {ORD(t["seed"])} {t["conf"]}') if dens == "full" else (lambda t: f'{t["w"]}-{t["l"]}')
-    tag = ('<span class="tag big">' + ("NBA CUP FINAL" if g.get("cup") else "GAME OF THE NIGHT") + '</span>' if g.get("gotn") else "") + \
-        ""
-    whyl = f'<div class="why">Why: {html.escape(g["why"])}</div>' if g.get("gotn") and g.get("why") else ""
-    notes = []
-    for t, rows_ in ((A, pr["inj_away"]), (H, pr["inj_home"])):
-        n = inj_note(t["name"], rows_, 0)
-        if n:
-            notes.append(n)
-    notes.append(h2h_note(A, H, date))
-    notes += situation_notes(g, A, H)
-    if g.get("line"):
-        notes.append(f"<b>ESPN line:</b> {html.escape(g['line'])}")
-    seed = seed_bullet(A, sc, A["conf"]) if abs(A["seed"] - 8) <= 4 or abs(H["seed"] - 8) <= 4 else None
-    if seed and dens == "full":
-        notes.append(seed_bullet(H, sc, H["conf"]))
-    cap = {"full": 3, "mid": 1, "dense": 1, "tiny": 0}[dens]
-    bl = "".join(f"<li>{b}</li>" for b in notes[:cap])
-    nrows = [r for r in ROWS][:(3 if dens == "tiny" and n_games <= 10 else NROWS[dens])]
-    ca, ch = team_inks(A["team"], H["team"])
-    panel = "".join(
-        f'<div class="sr"><span class="sl">{lab}</span><div class="tb">{cells(k, tabs, A["code"], hi, fmt)}</div><div class="tb">{cells(k, tabs, H["code"], hi, fmt)}</div></div>'
-        for k, lab, hi, fmt in nrows)
-    return f"""<div class="card{' gotn' if g.get('gotn') else ''}">
-      <div class="lc">
-        <div class="crow">{tag}<span class="time">{g['time_et']} <em>ET</em><span class="tv">{html.escape(g['tv'])}</span></span></div>{whyl}
-        <div class="match"><div><span class="tn" style="color:{ca}">{team_logo("nba", A["team"], 30)} {html.escape(A['name'])}</span> <span class="ts">{sub(A)}</span></div>
-          <div class="at">{"vs" if g.get("cup") else "at"}</div>
-          <div><span class="tn" style="color:{ch}">{team_logo("nba", H["team"], 30)} {html.escape(H['name'])}</span> <span class="ts">{sub(H)}</span></div></div>
-        <div class="pred" style="color:{ch if fav is H else ca}">Modeled winner: <b>{html.escape(fav['name'])}</b> {pf * 100:.0f}% · projected {sf}-{sd}</div>
-        <ul class="bl">{bl}</ul></div>
-      <div class="rc"><div class="sh"><span></span><div class="tb"><b class="tnm" style="color:{ca}">{html.escape(A['name'])}</b><span>YTD</span><span>RANK</span><span>LAST 10</span></div><div class="tb"><b class="tnm" style="color:{ch}">{html.escape(H['name'])}</b><span>YTD</span><span>RANK</span><span>LAST 10</span></div></div>{panel}</div></div>"""
+def tv(g):
+    """National games only; a local broadcast needs no label."""
+    return "" if "local" in g["tv"].lower() else g["tv"]
 
 
-def row(g, A, H, tabs):
-    """Compact game row (slates with many games): matchup and modeled winner on the left; each team's season number
-    and last-10 number with a trend arrow for four stats on the right. Real values, no ranks."""
-    pr = g["pred"]; ph = pr["p_home"]
-    fav = H if ph >= 0.5 else A
-    pf = max(ph, 1 - ph)
-    sf, sd = (pr["score_home"], pr["score_away"]) if fav is H else (pr["score_away"], pr["score_home"])
-    ca, ch = team_inks(A["team"], H["team"])
-    stats = [r for r in ROWS if r[0] in ("net", "ortg", "drtg", "fpm")]
-
-    def line(t, col):
-        out = f'<span class="rc2" style="color:{col}">{html.escape(t["name"])}</span>'
-        for k, lab, hi, fmt in stats:
-            ytd, l10 = tabs["ytd"][k].get(t["code"]), tabs["l10"][k].get(t["code"])
-            if ytd is None or l10 is None:
-                out += '<span></span>'
-                continue
-            f = lambda v: fmt.format(v).replace("-", "−")
-            d = (l10 - ytd) * (1 if hi else -1)
-            arrow, cls = ("▬", "fl") if abs(l10 - ytd) < THRESH[k] else (("▲", "up") if d > 0 else ("▼", "dn"))
-            out += f'<span class="g"><b>{f(ytd)}</b><span class="l10 {cls}">{f(l10)} <i>{arrow}</i></span></span>'
-        return f'<div class="rln">{out}</div>'
-    return f"""<div class="crow2"><div class="rl"><div class="rt">{g['time_et']} ET · {html.escape(g['tv'])}</div>
-      <div class="rm"><b style="color:{ca}">{html.escape(A['name'])}</b> {A['w']}-{A['l']} <i>at</i> <b style="color:{ch}">{html.escape(H['name'])}</b> {H['w']}-{H['l']}</div>
-      <div class="rw" style="color:{ch if fav is H else ca}">Modeled winner: <b>{html.escape(fav['name'])}</b> {pf * 100:.0f}% · projected {sf}-{sd}</div></div>
-      <div class="rr2">{line(A, ca)}{line(H, ch)}</div></div>"""
+# ---------- the shared Tonight page (tonight_page.py) ----------
+import pandas as pd
+import tonight_page as TP
+import logo_ink
+FULL = {t: v[2] for t, v in __import__("teams").TEAMS.items()}
+NICK = {t: ("Trail Blazers" if t == "POR" else v.split()[-1]) for t, v in FULL.items()}
+PB = pd.read_csv(ROOT / "data" / "player_box.csv", dtype={"game_id": str})
 
 
-CSS = """
-:root{--paper:#F4EFE6;--ink:#1A1612;--red:#B4361B;--mute:#3B342C;--up:#1E7A4C;--dn:#B4361B}
-*{box-sizing:border-box;margin:0;padding:0}
-html,body{width:1200px;height:1500px;background:var(--paper)}
-body{font-family:Inter,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
-.page{width:1200px;height:1500px;padding:16px 46px 12px;display:flex;flex-direction:column}
-.top{border-bottom:3px double var(--ink);padding-bottom:10px}
-.kicker{font-size:13px;font-weight:800;letter-spacing:.22em;color:var(--red)}
-h1{font-weight:800;font-size:46px;line-height:1.02;margin-top:2px;letter-spacing:-.01em}
-.stats{display:grid;grid-template-columns:1fr 1fr 1fr;border-bottom:1px solid var(--ink)}
-.stat{display:flex;align-items:center;gap:12px;padding:9px 16px 9px 0}
-.stat+.stat{border-left:1px solid #1A161230;padding-left:16px}
-.stat b{font-weight:800;font-size:36px;line-height:1;color:var(--red);white-space:nowrap}
-.stat span{font-size:13.5px;line-height:1.3;color:var(--mute)}.stat span strong{color:var(--ink)}
-.grid{display:flex;flex-direction:column;flex:1;margin-top:4px}.grid.allfull>.card{flex:1 1 auto}.grid>.crow2{flex:1 1 0}.grid>.card:not(:last-of-type){}
-.card{border-top:2px solid var(--ink);padding:10px 0 8px;display:grid;grid-template-columns:400px 1fr;column-gap:26px;align-items:center}
-.card.gotn{border-top:5px solid var(--ink);background:linear-gradient(180deg,#B4361B0D,transparent 75%)}
-.crow{display:flex;align-items:center;gap:10px}
-.tag{font-size:12px;font-weight:800;letter-spacing:.16em;color:#fff;background:var(--red);border-radius:3px;padding:3px 8px;white-space:nowrap}
-.why{font-size:13px;font-weight:600;color:var(--mute);margin-top:4px}
-.time{margin-left:auto;font-weight:800;font-size:20px;display:flex;align-items:baseline;gap:6px;white-space:nowrap}
-.time em{font-style:normal;font-size:11px;color:var(--mute);font-weight:700;letter-spacing:.1em}
-.tv{font-size:11.5px;font-weight:800;letter-spacing:.1em;color:#fff;background:var(--ink);border-radius:3px;padding:3px 7px;margin-left:4px;align-self:center}
-.match{margin-top:5px}.match>div{white-space:nowrap}
-.match .tn{font-weight:800;font-size:28px;line-height:1.08;letter-spacing:-.01em}
-.match .ts{font-size:13px;font-weight:700;letter-spacing:.04em;color:var(--mute);margin-left:6px}
-.match .at{font-size:13px;font-weight:600;color:var(--mute);line-height:1.2}
-.pred{font-size:14px;font-weight:500;white-space:nowrap;margin-top:8px;padding:8px 0;border-top:1px solid #1A161230;border-bottom:1px solid #1A161230}
-.pred b{font-weight:800}
-.bl{list-style:none;margin-top:7px}
-.bl li{position:relative;font-size:13.5px;line-height:1.32;padding:1.5px 0 1.5px 15px;color:var(--mute)}
-.bl li::before{content:"";position:absolute;left:0;top:7px;width:7px;height:7px;background:var(--red)}
-.bl li b{color:var(--ink)}
-.sh,.sr{display:grid;grid-template-columns:108px 1fr 1fr;column-gap:16px;align-items:center}
-.tb{display:grid;grid-template-columns:76px 42px 1fr;align-items:baseline;column-gap:6px;padding-left:12px}.tb+.tb{border-left:2px solid var(--ink)}.tb .tnm{grid-column:1/-1;font-size:16px;font-weight:800;text-align:left;padding-bottom:3px}
-.sh{font-size:10.5px;font-weight:800;letter-spacing:.12em;color:var(--mute);padding-bottom:5px;border-bottom:1.5px solid var(--ink)}
-.sh .tb span{white-space:nowrap}
-.sr{padding:var(--rp,7px) 0;border-bottom:1px solid #1A161220}
-.sl{font-size:14px;font-weight:700}
-.n{font-size:18px;font-weight:800;text-align:right}
-.rk{font-size:12.5px;font-weight:600;color:var(--mute)}
-.l10{font-size:14.5px;font-weight:600}
-.l10 i{font-style:normal;font-size:11px;margin-left:2px}
-.up i{color:var(--up)}.dn i{color:var(--dn)}.fl i{color:#6E655A}
-.mid .match .tn{font-size:23px}.mid .pred{font-size:14px;padding:6px 0;margin-top:5px}.mid .why,.dense .why,.tiny .why{margin-top:2px}.mid{--rp:5px}
-.mid .match,.dense .match,.tiny .match{display:flex;align-items:baseline;gap:7px;margin-top:3px}
-.mid .match .ts{font-size:12px}.mid .match .at,.dense .match .at,.tiny .match .at{font-size:12px}
-.mid .n{font-size:16px}.mid .l10{font-size:13.5px}.mid .sl{font-size:13px}
-.dense .match .tn{font-size:19px}.dense .match .ts,.tiny .match .ts{font-size:11px;margin-left:3px}
-.dense .pred{font-size:13px;margin-top:4px;padding:4px 0}.dense .bl li{font-size:12px}.dense{--rp:3.5px}
-.dense .n{font-size:14px}.dense .l10{font-size:12.5px}.dense .sl{font-size:12px}.dense .rk{font-size:11.5px}
-.dense .card,.mid .card{padding:6px 0 5px}
-.tiny .match .tn{font-size:16px}.tiny .pred{border:0;padding:1px 0;margin-top:1px;font-size:12px}
-.tiny{--rp:2.5px}.tiny .card{padding:4px 0 3px}.tiny .sh{padding-bottom:3px}.tiny .sl{font-size:12px}.tiny .n{font-size:13px}.tiny .l10{font-size:12px}.tiny .rk{font-size:11px}
-.tiny .why{display:none}.micro .stats{display:none}.micro .top{padding-bottom:4px}.micro h1{font-size:32px}
-.tiny .time{font-size:14px}.tiny .tv{font-size:10px;padding:2px 5px}.tiny .tag{font-size:10px;padding:2px 6px}.tiny .crow{gap:6px}
-.top{display:flex;align-items:baseline;gap:18px;padding-bottom:6px}.top h1{font-size:34px;margin-top:0}.top .kicker{order:2}
-.sect{font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--mute);border-top:2px solid var(--ink);padding:8px 0 3px;display:grid;grid-template-columns:400px 1fr;column-gap:26px}
-.sect .cols{display:grid;grid-template-columns:112px repeat(4,1fr);column-gap:8px}.sect .cols span{white-space:nowrap}
-.crow2{border-top:1px solid #1A161230;padding:5px 0;display:grid;grid-template-columns:400px 1fr;column-gap:26px;align-items:center}
-.rt{font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--mute)}
-.rm{font-size:15px;font-weight:600;color:var(--mute);white-space:nowrap}.rm b{font-weight:800;font-size:16px}.rm i{font-style:normal;font-size:12px}
-.rw{font-size:12.5px;white-space:nowrap}.rw b{font-weight:800}
-.rln{display:grid;grid-template-columns:112px repeat(4,1fr);column-gap:8px;align-items:baseline;padding:2px 0}.rln+.rln{border-top:1.5px solid var(--ink)}
-.rc2{font-size:13px;font-weight:800;text-align:left;white-space:nowrap}
-.rln .g{display:flex;gap:8px;align-items:baseline;white-space:nowrap}.rln .g b{font-size:14.5px;font-weight:800}.rln .l10{font-size:12.5px}
-footer{display:flex;justify-content:space-between;gap:24px;border-top:1px solid var(--ink);padding-top:8px;margin-top:6px;font-size:11px;color:var(--mute);line-height:1.5}
-footer b{color:var(--ink)}
-"""
+METRICS = [("ortg", "Points per 100", "OFFENSE", True, "{:.1f}"), ("drtg", "Allowed per 100", "DEFENSE", False, "{:.1f}"), ("fpm", "Shot quality", "SHOT QUAL", True, "{:+.1f}"),
+           ("efg", "Shooting eFG%", "eFG%", True, "{:.1f}"), ("tovr", "Turnover %", "TOV%", False, "{:.1f}"), ("orbr", "Off. rebound %", "REB%", True, "{:.1f}")]
+
+
+def tcell(k, code, hi, fmt, tabs):
+    ytd, l10 = tabs["ytd"][k], tabs["l10"][k]; m = 100 if k in ("efg", "tovr", "orbr") else 1
+    r = 1 + sorted(ytd, key=lambda t: -ytd[t] if hi else ytd[t]).index(code); d = (l10[code] - ytd[code]) * (1 if hi else -1)
+    cls, ar = ("fl", "▬") if abs(d) < THRESH[k] else ("up", "▲") if d > 0 else ("dn", "▼")
+    z = lambda v: fmt.format(m * v) if any(c in "123456789" for c in fmt.format(m * v)) else "0.0"
+    return dict(v=z(ytd[code]), rank=ORD(r), l10=z(l10[code]), cls=cls, arrow=ar)
+
+
+def recent(code, date):
+    import models as M
+    g = M.GAMES[(M.GAMES.date_et < str(date)) & ((M.GAMES.home == code) | (M.GAMES.away == code))].sort_values("date")
+    return [dict(gid=r.game_id, day=r.date_et, home=r.home == code, opp=r.away if r.home == code else r.home,
+                 pf=int(r.home_score if r.home == code else r.away_score), pa=int(r.away_score if r.home == code else r.home_score)) for r in g.itertuples()]
+
+
+def form(t, date, b2b):
+    n = int(t["streak"][1:]) if t["streak"][1:].isdigit() else 0
+    if n >= 4: return f"{'has won' if t['streak'][0] == 'W' else 'has lost'} {n} straight" + (" and played last night" if b2b else "")
+    w10 = int(t["l10"].split("-")[0])
+    if w10 >= 7 or w10 <= 3: return f"is {t['l10']} in its last 10" + (" and played last night" if b2b else "")
+    x = recent(t["code"], date)[-1]; d = (date - dt.date.fromisoformat(x["day"])).days
+    dy = "last night" if d == 1 else f"on {dt.date.fromisoformat(x['day']):%A}"
+    opp = __import__("teams").TEAMS[__import__("teams").abbr(x["opp"])][0].replace("LA Lakers", "the Lakers").replace("LA Clippers", "the Clippers")
+    return f"{'beat' if x['pf'] > x['pa'] else 'lost to'} {opp} {max(x['pf'], x['pa'])}-{min(x['pf'], x['pa'])} {dy}"
+
+
+def star(t, date, out, least=25):
+    """The player carrying the team right now: 25+ points a game over the team's last 5 (4 or more played, not on the out list)."""
+    ids = [g["gid"] for g in recent(t["code"], date)[-5:]]
+    b = PB[PB.game_id.isin(ids) & (PB.team == t["code"]) & (PB.dnp != True)]   # noqa: E712
+    b = b.assign(PTS=pd.to_numeric(b.PTS, errors="coerce")).groupby("name").PTS.agg(["mean", "size"])
+    b = b[(b["size"] >= 4) & ~b.index.isin(out)].sort_values("mean", ascending=False)
+    if len(b) and b["mean"].iloc[0] >= least:
+        n = int(b["size"].iloc[0]); return f"{b.index[0]} has averaged {b['mean'].iloc[0]:.0f} points in {'the last 5' if n == 5 else '4 of the last 5'}"
+    return None
+
+
+def trait(t, rows, home, lead):
+    """Home or road record, or scoring, whichever sits closest to the top or bottom of the league."""
+    nk, best = NICK[TK(t)], []
+    pct = lambda r: (lambda w, l: w / max(w + l, 1))(*map(int, r.split("-")))
+    for f, lab, v, hi in (("home" if home else "away", "at home" if home else "on the road", lambda x: pct(x["home" if home else "away"]), True),
+                          ("ppg", None, lambda x: float(x["ppg"]), True), ("opp_ppg", None, lambda x: float(x["opp_ppg"]), False)):
+        o = sorted((v(x) for x in rows), reverse=hi); r = 1 + o.index(v(t)); tie = o.count(v(t)) > 1; n = len(rows)
+        lo = n + 1 - (r + o.count(v(t)) - 1)
+        good = r <= lo; k = min(r, lo); pl = ("tied for " if tie else "") + (ORD(k) + "-" if k > 1 else "")
+        if lab: s = f"The {nk} are {t[f]} {lab}, {pl}{'best' if good else 'worst'} in the NBA"
+        elif f == "ppg": s = f"The {nk} score {float(t[f]):.1f} points a game, {pl if pl else 'the '}{'most' if good else 'fewest'} in the NBA"
+        else: s = f"The {nk} allow {float(t[f]):.1f} points a game, {pl if pl else 'the '}{'fewest' if good else 'most'} in the NBA"
+        best.append((k, s))
+    k, s = min(best, key=lambda x: x[0])
+    return (star(t, *lead, least=15) if k > 6 else None) or s   # a middle-of-the-pack rank is no story: name the leading scorer
+
+
+TK = lambda t: ESPN_ABBR.get(t["team"], t["team"])
+
+
+def series(A, H, date):
+    import predict as P
+    gs = P.head_to_head(A["code"], H["code"], str(date))
+    if not gs: return "First meeting this season."
+    w = {A["code"]: 0, H["code"]: 0}
+    for _, h, a, hs, as_ in gs: w[h if hs > as_ else a] += 1
+    wa, wh = w[A["code"]], w[H["code"]]
+    if len(gs) == 1: return f"{(A if wa else H)['name']} won the first meeting {max(gs[0][3:])}-{min(gs[0][3:])}."
+    if wa == wh: return f"The season series is tied {wa}-{wh}."
+    return f"{(A if wa > wh else H)['name']} leads the season series {max(wa, wh)}-{min(wa, wh)}."
+
+
+def stakes(A, H, sc):
+    """What tonight does to the seeding, only when a win or a loss moves a team."""
+    out = []
+    for t in (A, H):
+        w, l = sc[t["team"]][1], sc[t["team"]][-1]
+        if len(w) != 1 or len(l) != 1 or w == l: continue
+        up, dn, nm = min(w), max(l), html.escape(t["name"])
+        if up < t["seed"] and dn > t["seed"]: out.append(f"{nm} is {ORD(t['seed'])} in the {t['conf']}: {ORD(up)} with a win, {ORD(dn)} with a loss.")
+        elif up < t["seed"]: out.append(f"A win moves {nm} from {ORD(t['seed'])} to {ORD(up)} in the {t['conf']}.")
+        elif dn > t["seed"]: out.append(f"A loss drops {nm} from {ORD(t['seed'])} to {ORD(dn)} in the {t['conf']}.")
+    return out[:1]
+
+
+def who_is_out(t, rows_, ink):
+    lab = lambda s: "missed last game" if s == "missed last 1" else s.lower().replace("day-to-day", "day to day") + (" games" if s.startswith("missed") else "")
+    if not rows_: return (html.unescape(t["name"]), ink, '<span style="color:#6E655A;font-weight:600">no key player out</span>')
+    n, s, p = rows_[0]; more = f' <span style="color:#6E655A;font-weight:600">+{len(rows_) - 1} more</span>' if len(rows_) > 1 else ""
+    tot = max(1, round(sum(r[2] for r in rows_)))
+    return (n, ink, f'<span style="display:flex;gap:14px;align-items:baseline"><span style="color:#6E655A;font-weight:600">{lab(s)}{more}</span><b style="color:{ink};font-size:19px">\u2212{tot}</b></span>')
+
+
+def game(g, T, rows, sc, date, tabs):
+    A, H = T[g["away"]], T[g["home"]]; pr = g["pred"]; ca, ch = logo_ink.inks("nba", TK(A), TK(H))
+    b2b = lambda t: t["team"] in g.get("b2b", [])
+    side = lambda t, c: dict(abbr=TK(t), city=t["name"], full=FULL[TK(t)], ink=c, sub=f'{t["w"]}-{t["l"]} · {ORD(t["seed"])} {t["conf"]}', subs=f'{t["w"]}-{t["l"]}')
+    def note(t, home, out):
+        o = [r[0] for r in out]; f = form(t, date, b2b(t))
+        if t["name"].startswith("LA "): f = re.sub("^is ", "are ", re.sub("^has ", "have ", f)).replace("its last", "their last")
+        return f"<b>{html.escape(t['name'].replace('LA ', 'The ', 1) if t['name'].startswith('LA ') else t['name'])}</b> {f}. {star(t, date, o) or trait(t, rows, home, (date, o))}."
+    st = [(l, s, tcell(k, A["code"], hi, f, tabs), tcell(k, H["code"], hi, f, tabs)) for k, l, s, hi, f in METRICS]
+    conf = f'{A["conf"].upper()} VS {H["conf"].upper()}' if A["conf"] != H["conf"] else f'{A["conf"].upper()}ERN CONFERENCE'
+    hh, mm = map(int, g["time_et"].split(":")); p = pr["p_home"]
+    return dict(time=g["time_et"], order=(hh + (12 if hh < 11 else 0), mm), tv=tv(g), gotn=bool(g.get("gotn")),
+                tags=(["NBA CUP FINAL" if g.get("cup") else "GAME OF THE NIGHT"] if g.get("gotn") else []) + [conf], away=side(A, ca), home=side(H, ch),
+                fav="home" if p >= .5 else "away", pct=100 * max(p, 1 - p),
+                notes=dict(away=note(A, False, pr["inj_away"]), home=note(H, True, pr["inj_home"]), both=[series(A, H, date)] + stakes(A, H, sc)),
+                box=dict(title="WHO IS OUT", sub="POINTS IT COSTS THE TEAM", rows=[who_is_out(A, pr["inj_away"], ca), who_is_out(H, pr["inj_home"], ch)]), stats=st, short=st)
+
+
+NUM = {1: "One", 2: "Two", 3: "Three", 4: "Four", 5: "Five", 6: "Six", 7: "Seven", 8: "Eight", 9: "Nine", 10: "Ten", 11: "Eleven", 12: "Twelve", 13: "Thirteen", 14: "Fourteen", 15: "Fifteen"}
+
+
+def strip(rows, playing):
+    """Three numbers under the headline, from tonight's teams: the longest win streak, the best record, the longest losing streak."""
+    P_ = [t for t in rows if t["team"] in playing]; n = lambda t, k: int(t["streak"][1:]) if t["streak"][0] == k else 0
+    w, l = max(P_, key=lambda t: n(t, "W")), max(P_, key=lambda t: n(t, "L")); b = max(P_, key=lambda t: t["w"] / (t["w"] + t["l"]))
+    top = max(t["w"] / (t["w"] + t["l"]) for t in rows) == b["w"] / (b["w"] + b["l"])
+    def who(k, m):
+        ts = [t["name"].replace("LA ", "the ") for t in P_ if n(t, k) == m]
+        return " and ".join(ts) if len(ts) < 3 else f"{len(ts)} teams"
+    won, lost = who("W", n(w, "W")), who("L", n(l, "L"))
+    return [(n(w, "W"), f"<strong>Straight wins</strong> for {won}, the longest streak playing tonight."),
+            (f"{b['w']}-{b['l']}", f"<strong>{b['name']}'s record</strong>, the best {'in the NBA' if top else 'of any team tonight'}."),
+            (n(l, "L"), f"<strong>Straight losses</strong> for {lost}, the longest skid tonight.")]
 
 
 def render(date, headline, out, source):
-    import predict as P
-    T, rows, games, rk, inj, tabs = prepare(date)
-    if not headline and cup.cup_final_on(date, games):
-        headline = 'NBA Cup <em>Final</em>'   # one-off title; the game is at a neutral site, so no home-court edge
-    sc = scenarios(rows, games)
+    T, rows, games, rk, inj, tabs = prepare(date); sc = scenarios(rows, games)
     for g in games:
-        g["cup"] = cup.neutral(date, g["away"], g["home"])
-        g["score"], g["why"] = gotn_score(g, T[g["away"]], T[g["home"]], sc, rk)
-    best = max(games, key=lambda g: g["score"])
-    best["gotn"] = True
+        g["cup"] = cup.neutral(date, g["away"], g["home"]); g["score"], g["why"] = gotn_score(g, T[g["away"]], T[g["home"]], sc, rk)
+    best = max(games, key=lambda g: g["score"]); best["gotn"] = True
     gf = ROOT / "data" / f"gotn_{date}.json"   # read by nba/live.py: that game's recap gets the Game of the Night treatment
     gf.write_text(json.dumps({"date": str(date), "away": best["away"], "home": best["home"]}) + "\n")
-    n = len(games)
-    nfull = 4 if n <= 4 else 3 if n <= 7 else 2 if n <= 11 else 1   # same volume rule as the NHL card
-    ranked = sorted(games, key=lambda g: (not g.get("gotn"), -g["score"]))
-    feat = ranked[:nfull]
-    feat.sort(key=lambda g: (not g.get("gotn"), g.get("start", ""), g["time_et"]))
-    rest = [g for g in games if g not in feat]
-    cards = ''.join(card(g, T[g['away']], T[g['home']], sc, date, tabs, "full", rk, n) for g in feat)
-    if rest:
-        heads = "".join(f"<span>{h}</span>" for h in ("OFFENSE", "DEFENSE", "SHOT QUALITY", "NET RATING"))
-        cards += (f'<div class="sect"><span>ALSO TONIGHT · SEASON, LAST 10, TREND</span>'
-                  f'<div class="cols"><span></span>{heads}</div></div>' + ''.join(row(g, T[g['away']], T[g['home']], tabs) for g in rest))
-    dens = "full"
-    day = f"{date:%A}, {date:%B} {date.day}, {date.year}"
-    last = date - dt.timedelta(days=1)
-    # say injuries were counted only when at least one reported player was actually priced into a win chance
-    priced = any(g["pred"]["inj_home"] or g["pred"]["inj_away"] for g in games)
-    inj_txt = (" Injuries: ESPN report at the time of publishing and recent games missed; each absence is priced by the"
-               " player's box-score value (Game Score) and the minutes his replacements take." if priced else "")
-    tall = 580 if n == 1 else 1500   # a one-game card (the Cup final) would leave the page empty
-    page = f"""<!doctype html><html><head><meta charset="utf-8"><style>{CSS}.page{{height:{tall}px}}{'.grid.allfull>.card{flex:0 0 auto}' if n == 1 else ''}</style></head><body><div class="page full">
-    {masthead_html("basketball", size=40, word=24, center=day)}
-    <header class="top"><div class="kicker">TONIGHT · {n} GAME{'' if n == 1 else 'S'}</div><h1>{headline or 'NBA Schedule'}</h1></header>
-    <div class="grid{" allfull" if not rest else ""}">{cards}</div>
-    <footer>
-      <div><b>Model:</b> Fine Print team ratings (scoring margin against the schedule, adjusted for who played; last season's rating early on), home court (none in the neutral-site Cup final), back-to-backs{', injuries' if priced else ''};
-        projected score from pace, offense and defense. <b>Rank:</b> among 30 teams, 1st is best (lowest for defense and turnovers). <b>Last 10:</b> the arrow shows better or worse than the season.
-        <b>Shot-quality margin:</b> expected margin from the shots taken.{inj_txt}</div>
-      <div style="text-align:right;white-space:nowrap">Standings through {last:%b} {last.day}<br>Data: {html.escape(source)}</div>
-    </footer></div></body></html>"""
+    if not headline and cup.cup_final_on(date, games): headline = "NBA Cup <em>Final</em>"
+    gs = [game(g, T, rows, sc, date, tabs) for g in sorted(games, key=lambda g: (not g.get("gotn"), -g["score"]))]
+    n = len(gs); first = min(gs, key=lambda g: g["order"])["time"]; last = date - dt.timedelta(days=1)
     out.parent.mkdir(parents=True, exist_ok=True)
-    h = out.with_suffix(".html")
-    h.write_text(page)
-    subprocess.run(["google-chrome", "--headless=new", "--no-sandbox", "--disable-gpu", "--hide-scrollbars",
-                    "--force-device-scale-factor=2", f"--window-size=1200,{tall}", f"--screenshot={out}", h.as_uri()],
-                   check=True, capture_output=True)
+    TP.render(out, "nba", "basketball", f"TONIGHT IN THE NBA · {date:%A}, {date:%b} {date.day} · {n} GAME{'' if n == 1 else 'S'}".upper(),
+          headline or f"{NUM[n]} Game{'' if n == 1 else 's'}, Starting at <em>{first}</em>", f"{date:%b} {date.day}, {date.year}", f"{last:%b} {last.day}",
+          strip(rows, {t for g in games for t in (g["away"], g["home"])}), gs,
+          "<b>Win chance</b> is our model: scoring margin against the schedule, home court, back-to-backs, injuries. <b>Last 10</b>: ▲ better than the season, ▼ worse, ▬ about the same. "
+          "<b>Shot quality</b>: the margin a team's shots usually produce. <b>Who is out</b>: ESPN report and recent games missed.", f"<b>TV</b> national only<br>Data: {html.escape(source)}")
     print("wrote", out, "· GOTN", best["away"], "@", best["home"], "·", best["why"])
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--date", required=True)
-    ap.add_argument("--headline", help="optional; default is 'NBA Schedule'")
+    ap.add_argument("--headline", help="optional; default is 'Ten Games, Starting at 7:00'")
     ap.add_argument("--source", default="ESPN")
     ap.add_argument("--out")
     ap.add_argument("--slate", help=argparse.SUPPRESS)  # layout tests with a longer slate

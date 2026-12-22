@@ -1,0 +1,89 @@
+{
+ "text": "Heat 119, Kings 107\n\nOur model never had Miami below a 77% chance. Klay Thompson made three 24-foot threes for Miami.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #HeatNation #LightTheBeam",
+ "alt": "The Fine Print NBA recap: Heat 119, Kings 107. Win-chance chart with the biggest swings, how rare the game was this season, every shot in order by quarter, deserved-to-win from shot quality, and each team's rotation. Miami beat Sacramento 119-107 to go to 19-9. Giannis Antetokounmpo scored 33 and Bam Adebayo had 30 points and 15 rebounds. Darius Acuff Jr. had 25 points and 13 assists for Sacramento.",
+ "gotn": false,
+ "facts": {
+  "game": "401910153",
+  "date": "2026-12-20",
+  "score": {
+   "MIA": 119,
+   "SAC": 107
+  },
+  "pregame_home": 0.8,
+  "pregame_margin_home": 10,
+  "pregame_injuries": {
+   "MIA": [],
+   "SAC": []
+  },
+  "low": [
+   0.7682963750786629,
+   "Q1 10:03",
+   -1
+  ],
+  "four_factors": {
+   "efg": 1.5565258985841226,
+   "tovr": -0.802016679338461,
+   "orbr": 1.6549861360038784,
+   "ftr": 5.4045530876286305
+  },
+  "fine_print_margin": {
+   "team": "MIA",
+   "points": 9.8
+  },
+  "luck3": {
+   "MIA": -8.758583071295643,
+   "SAC": 2.095264069819672
+  },
+  "luckft": {
+   "MIA": 2.4624157086009575,
+   "SAC": 0.3469134692646456
+  },
+  "win": "MIA",
+  "lose": "SAC",
+  "nick": {
+   "MIA": "Heat",
+   "SAC": "Kings"
+  },
+  "gotn": false,
+  "records": {
+   "MIA": "19-9",
+   "SAC": "4-23"
+  },
+  "line_scores": {
+   "MIA": "36|30|29|24",
+   "SAC": "23|34|25|25"
+  },
+  "biggest_runs": [
+   "10-0 MIA Q1 8:59 to Q1 7:57",
+   "8-0 MIA Q3 3:47 to Q3 2:31",
+   "7-0 MIA Q2 9:01 to Q2 8:07"
+  ],
+  "cold_spells": {
+   "MIA": [
+    9,
+    "Q4 6:06",
+    "Q4 1:26"
+   ],
+   "SAC": [
+    6,
+    "Q3 3:25",
+    "Q3 2:00"
+   ]
+  },
+  "expected_points": {
+   "MIA": 125.0,
+   "SAC": 115.1
+  },
+  "rarity_top_pct": {
+   "p_low": 95.7,
+   "p_late": 54.5,
+   "p_big": 96.6,
+   "p_swing": 88.9
+  },
+  "deck": "Miami beat Sacramento 119-107 to go to 19-9. Giannis Antetokounmpo scored 33 and Bam Adebayo had 30 points and 15 rebounds. Darius Acuff Jr. had 25 points and 13 assists for Sacramento.",
+  "kicker": "Miami's 10-0 run in the first quarter"
+ },
+ "headline": "Heat 119, Kings 107",
+ "png": "NBA Recap SAC at MIA.png",
+ "status": "auto"
+}

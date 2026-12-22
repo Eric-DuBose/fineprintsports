@@ -1,0 +1,16 @@
+{
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n54qeccrkb2z",
+  "updated_at": "2026-12-20T19:27:44.013295+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Story line says \"go from a 19% peak to 0%\", but the facts show the win chance hit 0% only after Ottawa's fourth goal. It was 3% after the third goal. 19% to 0% is fine as a range, but the framing as one smooth drop is loose.",
+      "\"More chances at even strength\" is a model claim (5-on-5 expected goals) said vaguely. The graphic shows Chicago led 5-on-5 xG 2.04 to 1.65 and had 55% of the 5-on-5 share, so the phrase is checkable but unclear to a casual fan and Ottawa won the full-game total 4.44 to 2.64, so it overstates Chicago's edge.",
+      "Sentence is a mild rebuttal setup (Chicago outshot them yet lost) with a bare \"Open the graphic\" instruction. The hook should name the surprising true thing plainly: Chicago outshot Ottawa and led at 5-on-5 but the game was out of reach early."
+    ],
+    "before": "Senators 5, Blackhawks 2\n\nChicago had more shots on goal, 29-28, and more chances at even strength. Open the graphic to see Chicago's win chance go from a 19% peak to 0%.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #GoSensGo #Blackhawks",
+    "after": "Senators 5, Blackhawks 2\n\nChicago outshot Ottawa 29-28, but never got better than a 19% win chance. It was down to 3% after Ottawa's third goal in the second period.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #GoSensGo #Blackhawks",
+    "model": "claude-sonnet-5-5"
+  },
+  "x": "https://x.com/i/status/2134732498085319095"
+}

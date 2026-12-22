@@ -1,0 +1,25 @@
+{
+ "fine_print": "Columbus outshot Philadelphia 29-20 and won the expected goals (xG) battle 2.43 to 2.27. Philadelphia's win chance peaked at 98% with 0:42 left, and Adam Fantilli won it 2:17 into overtime.",
+ "vt": "Replaying every shot at league-average goaltending, Columbus wins 52.5% of the time. Columbus turned 2.43 expected goals into four. Philadelphia scored three on 2.27.",
+ "post": "Philadelphia's win chance hit 98% with 0:42 left. Columbus still won, in overtime. The graphic tracks every swing.",
+ "alt": "Recap graphic for Blue Jackets 4, Flyers 3 (OT). It charts Philadelphia's win chance, which peaked at 98% with 0:42 left. Columbus wins 52.5% of the time when every shot is replayed at league-average goaltending. Columbus had 29 shots on goal to 20 and 2.43 expected goals to 2.27. Adam Fantilli scored twice, including the overtime winner.",
+ "calls": [
+  [
+   "98%",
+   "Philadelphia's peak win chance, with 0:42 left"
+  ],
+  [
+   "29-20",
+   "Shots on goal for Columbus"
+  ],
+  [
+   "2.43",
+   "Expected goals for Columbus, to Philadelphia's 2.27"
+  ],
+  [
+   "2",
+   "Goals for Adam Fantilli, including the overtime winner"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

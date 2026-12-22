@@ -1,0 +1,17 @@
+{
+  "x": "https://x.com/i/status/2134762231665680637",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n54xlieis723",
+  "updated_at": "2026-12-20T21:25:55.289119+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "\"Atlanta had lost six straight\": the facts show ATL on a 6-game losing streak entering this game, but that streak is not in the graphic or deck and the sentence implies the streak was part of the comeback story. It is checkable from the facts (streaks ATL L6, which is after the win, so it is ambiguous). Safer to cut it.",
+      "\"One defender was behind all three of its takeaways\": unchecked. The graphic shows Atlanta had 3 takeaways, but nothing says one defender made all three. Hellams has 2 interceptions in the facts, so the claim is wrong or unverifiable.",
+      "Awkward 'its' with no clear referent, and the sentence needs a second read.",
+      "The 3% low point is true, but the hook should lead with the comeback and the one-point finish."
+    ],
+    "before": "Falcons 22, Commanders 21\n\nAtlanta had lost six straight and fell to a 3% win chance. Dalton then hit Branch for 29 yards with 31 seconds left. One defender was behind all three of its takeaways.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #DirtyBirds #RaiseHail",
+    "after": "Falcons 22, Commanders 21\n\nAtlanta trailed 21-14 and dropped to a 3% win chance. Dalton hit Branch for a 29-yard touchdown with 31 seconds left, and Hellams then intercepted Daniels for the second time.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #DirtyBirds #RaiseHail",
+    "model": "claude-sonnet-5-5"
+  }
+}

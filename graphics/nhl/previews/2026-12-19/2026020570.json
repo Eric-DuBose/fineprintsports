@@ -1,0 +1,122 @@
+{
+ "game_id": 2026020570,
+ "date": "2026-12-19",
+ "game": "TBL@TOR",
+ "start_utc": "2026-12-20 00:00:00+00:00",
+ "posts": [
+  {
+   "png": "out/preview/2026-12-19_TBL_at_TOR/inventory/01_pick.png",
+   "text": "🧵 1/4\nTampa Bay at Toronto, 7:00 PM ET at Scotiabank Arena. Toronto has won 6 of its 20 home games, 31st in the NHL. Tampa Bay holds 3rd in the Atlantic for now.\n#GoBolts #LeafsForever #NHL",
+   "text_bsky": "🧵 1/4\nTampa Bay at Toronto, 7:00 PM ET at Scotiabank Arena. Toronto has won 6 of its 20 home games, 31st in the NHL. Tampa Bay holds 3rd in the Atlantic for now.\n#GoBolts #LeafsForever #NHL",
+   "alt": "Grid of the most likely final scores for Tampa Bay at Toronto, with the modeled winner and projected final score. Toronto is 6-12-2 at home, 31st in the NHL."
+  },
+  {
+   "png": "out/preview/2026-12-19_TBL_at_TOR/inventory/08_little.png",
+   "text": "🧵 2/4\nToronto has blown 13 leads this season, second most in the NHL. Tampa Bay has blown 3, the fewest, and is 16-1-1 when it scores first.\n#GoBolts #LeafsForever #NHL",
+   "text_bsky": "🧵 2/4\nToronto has blown 13 leads this season, second most in the NHL. Tampa Bay has blown 3, the fewest, and is 16-1-1 when it scores first.\n#GoBolts #LeafsForever #NHL",
+   "alt": "Eight season stats with league ranks. Toronto has lost 13 games after leading, 31st, and is 6-5-4 when scoring first, 28th. Tampa Bay has lost 3 after leading, 1st, and is 16-1-1 when scoring first, 2nd. Toronto is 6-12-2 at home, 31st."
+  },
+  {
+   "png": "out/preview/2026-12-19_TBL_at_TOR/inventory/05_ladder.png",
+   "text": "🧵 3/4\nTampa Bay gets more of the 5-on-5 shots than all but one team and is 7th in 5-on-5 goal share. Toronto is 20th in shot share and 24th in goal share.\n#GoBolts #LeafsForever #NHL",
+   "text_bsky": "🧵 3/4\nTampa Bay gets more of the 5-on-5 shots than all but one team and is 7th in 5-on-5 goal share. Toronto is 20th in shot share and 24th in goal share.\n#GoBolts #LeafsForever #NHL",
+   "alt": "League ranks out of 32 for both teams. Tampa Bay is 2nd in 5-on-5 shot share and 7th in goal share. Toronto is 20th in shot share and 24th in goal share, with the 6th-ranked power play."
+  },
+  {
+   "png": "out/preview/2026-12-19_TBL_at_TOR/inventory/06_special.png",
+   "text": "🧵 4/4\nToronto's power play ranks 6th, Tampa Bay's kill 17th. Tampa Bay's power play ranks 25th and is at 9% over the last 10 games. Toronto's kill is 10th, at 76% over that stretch.\n#GoBolts #LeafsForever #NHL",
+   "text_bsky": "🧵 4/4\nToronto's power play ranks 6th, Tampa Bay's kill 17th. Tampa Bay's power play ranks 25th and is at 9% over the last 10 games. Toronto's kill is 10th, at 76% over that stretch.\n#GoBolts #LeafsForever #NHL",
+   "alt": "Each power play against the kill it meets. Toronto's power play ranks 6th against Tampa Bay's kill, 17th. Tampa Bay's power play ranks 25th, at 9% over the last 10, against Toronto's kill, 10th, at 76% over the last 10."
+  }
+ ],
+ "built_utc": "2026-12-19T21:25:29.361578+00:00",
+ "status": "auto",
+ "needs_review": [],
+ "facts": {
+  "pick": "TBL 66%",
+  "final": "1-4",
+  "model": "v3"
+ },
+ "copy": {
+  "day": "Sat Dec 19",
+  "through_day": 18,
+  "when": "Tonight · 7:00 PM ET · Toronto · ESPN+",
+  "headline": "Toronto has blown 13 leads. Tampa Bay, 3.",
+  "storyline": "Tampa Bay is 16-1-1 when it scores first. Toronto is 6-12-2 at home, 31st in the NHL, and has lost 13 games after leading.",
+  "stakes": "A Tampa Bay point holds 3rd in the Atlantic for now. Toronto stays 7th either way.",
+  "context": "<p>Tampa Bay tied Calgary with 56 seconds left Thursday and won in overtime.</p><p>Toronto lost 2-1 at New Jersey Thursday and is 3-4-3 in its last 10.</p><p>A Tampa Bay point holds 3rd in the Atlantic. Toronto stays 7th either way.</p>",
+  "headline_card": "Toronto is 6-12-2 at home, 31st in the NHL",
+  "v2_pick_line": "Tampa Bay has 12 more points, 42 to 30. Toronto is 3-4-3 in its last 10 and lost 2-1 at New Jersey Thursday. It is the first meeting this season.",
+  "storyline_card": "Tampa Bay has 12 more points, 42 to 30. Toronto is 3-4-3 in its last 10 and lost 2-1 at New Jersey Thursday. It is the first meeting this season.",
+  "xg_title": "Tampa Bay is 5.7 goals short of its chances",
+  "xg_line": "Over the last 10 games, Tampa Bay's chances were worth 2.92 goals a game and it scored 2.30. Toronto's were worth 2.62 and it scored 2.20.",
+  "little_keys": [
+   "blown_leads",
+   "win_scoring_first",
+   "home",
+   "one_goal",
+   "pen_diff",
+   "lead_pct",
+   "after_loss",
+   "win_allowing_first"
+  ],
+  "x_thread": [
+   [
+    "pick"
+   ],
+   [
+    "little"
+   ],
+   [
+    "ladder"
+   ],
+   [
+    "special"
+   ]
+  ],
+  "posts": [
+   {
+    "text": "Tampa Bay at Toronto, 7:00 PM ET at Scotiabank Arena. Toronto has won 6 of its 20 home games, 31st in the NHL. Tampa Bay holds 3rd in the Atlantic for now.",
+    "text_bsky": "Tampa Bay at Toronto, 7:00 PM ET at Scotiabank Arena. Toronto has won 6 of its 20 home games, 31st in the NHL. Tampa Bay holds 3rd in the Atlantic for now.",
+    "alt": "Grid of the most likely final scores for Tampa Bay at Toronto, with the modeled winner and projected final score. Toronto is 6-12-2 at home, 31st in the NHL."
+   },
+   {
+    "text": "Toronto has blown 13 leads this season, second most in the NHL. Tampa Bay has blown 3, the fewest, and is 16-1-1 when it scores first.",
+    "text_bsky": "Toronto has blown 13 leads this season, second most in the NHL. Tampa Bay has blown 3, the fewest, and is 16-1-1 when it scores first.",
+    "alt": "Eight season stats with league ranks. Toronto has lost 13 games after leading, 31st, and is 6-5-4 when scoring first, 28th. Tampa Bay has lost 3 after leading, 1st, and is 16-1-1 when scoring first, 2nd. Toronto is 6-12-2 at home, 31st."
+   },
+   {
+    "text": "Tampa Bay gets more of the 5-on-5 shots than all but one team and is 7th in 5-on-5 goal share. Toronto is 20th in shot share and 24th in goal share.",
+    "text_bsky": "Tampa Bay gets more of the 5-on-5 shots than all but one team and is 7th in 5-on-5 goal share. Toronto is 20th in shot share and 24th in goal share.",
+    "alt": "League ranks out of 32 for both teams. Tampa Bay is 2nd in 5-on-5 shot share and 7th in goal share. Toronto is 20th in shot share and 24th in goal share, with the 6th-ranked power play."
+   },
+   {
+    "text": "Toronto's power play ranks 6th, Tampa Bay's kill 17th. Tampa Bay's power play ranks 25th and is at 9% over the last 10 games. Toronto's kill is 10th, at 76% over that stretch.",
+    "text_bsky": "Toronto's power play ranks 6th, Tampa Bay's kill 17th. Tampa Bay's power play ranks 25th and is at 9% over the last 10 games. Toronto's kill is 10th, at 76% over that stretch.",
+    "alt": "Each power play against the kill it meets. Toronto's power play ranks 6th against Tampa Bay's kill, 17th. Tampa Bay's power play ranks 25th, at 9% over the last 10, against Toronto's kill, 10th, at 76% over the last 10."
+   }
+  ],
+  "hashtags": "#GoBolts #LeafsForever",
+  "written_by": "claude-sonnet-5-5",
+  "v2_ladder_title": "Tampa Bay has 5-on-5, Toronto the power play",
+  "v2_ladder_line": "Tampa Bay is 2nd in 5-on-5 shot share and 7th in goal share. Toronto is 20th and 24th, but its power play ranks 6th.",
+  "v2_little_title": "Tampa Bay is 16-1-1 when it scores first",
+  "v2_little_line": "Tampa Bay is 2nd in the NHL when it scores first. Toronto is 6-5-4, 28th, and has lost 13 games after leading.",
+  "v2_finish_title": "Tampa Bay is 4.4 goals short in December",
+  "v2_finish_line": "Goals scored minus the goals their chances usually produce, month by month. Toronto was 11.0 ahead in October and is 7.0 behind since.",
+  "v2_funnel_title": "Tampa Bay takes about 3 more shots a game",
+  "v2_funnel_line": "At 5-on-5, Tampa Bay takes 34.7 shot attempts a game and 11% are high-quality. Toronto takes 31.9 and 9%. Goals a game: 2.26 to 1.89.",
+  "v2_special_title": "Tampa Bay's power play has cooled to 9%",
+  "v2_special_line": "Toronto's power play is 6th against a Tampa Bay kill ranked 17th. Tampa Bay's is 25th, at 9% over the last 10, against Toronto's 10th-ranked kill.",
+  "v2_goalies_title": "Stolarz has saved 2.8 more than average",
+  "v2_goalies_line": "Over 10 starts Stolarz saved 2.8 more goals than an average goalie would on the same shots. Hildeby has let in 4.6 more. Neither start is confirmed.",
+  "card2_title": "",
+  "card2_line": "",
+  "card3_title": "",
+  "card3_line": "",
+  "card4_title": "",
+  "card4_line": "",
+  "card5_title": "",
+  "card5_line": ""
+ }
+}

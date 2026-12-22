@@ -1,0 +1,21 @@
+{
+  "x": "https://x.com/i/status/2134430937236865518",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n52nzipwmm2h",
+  "updated_at": "2026-12-19T23:29:28.536908+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Story line says Marino scored both of Utah's goals and still lost, which repeats the headline's result and adds nothing a fan can't see in the score; the facts do check out (3rd 4:20 and 3rd 12:36).",
+      "Second sentence is a generic 'open the graphic' prompt that says nothing and hints at a question without giving the hook.",
+      "The graphic's own 'deserve to win' framing (Utah 51%) is a model number; it is allowed as a whole percent but the story should give a concrete hook, such as Edmonton outshooting Utah 27-20 while the unblocked attempts were even at 38 each.",
+      "rewrite rejected: jargon a casual fan won't get (Unblocked): 'John Marino scored both Utah goals in the third period to ti'",
+      "rewrite rejected: jargon: Unblocked",
+      "Story says Marino scored both goals and \"still lost\", which is fine, but the second sentence is a generic teaser and doesn't give a reason to open the graphic.",
+      "Earlier rewrite used the jargon phrase \"unblocked shot attempts\", which casual fans won't follow.",
+      "Score and the facts allow a specific hook: Marino's two third-period goals tied it before McDavid won it in overtime."
+    ],
+    "before": "Oilers 3, Mammoth 2 (OT)\n\nJohn Marino scored both of Utah's goals and still lost. Open the graphic to see which team had the better chances.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #TusksUp #LetsGoOilers",
+    "after": "Oilers 3, Mammoth 2 (OT)\n\nJohn Marino scored both Utah goals in the third period to tie it at 2-2. Connor McDavid won it 46 seconds into overtime. Edmonton had 27 shots to Utah's 20.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #TusksUp #LetsGoOilers",
+    "model": "claude-sonnet-5-5"
+  }
+}

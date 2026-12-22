@@ -1,0 +1,154 @@
+{
+ "text": "Jaguars 16, Texans 10\n\nEwers threw for 80 yards, and Jacksonville still won in Houston. Houston's interception was undone 76 seconds later when Josh Hines-Allen forced and recovered a fumble.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #DUUUVAL #HTownMade",
+ "alt": "The Fine Print NFL recap: Jaguars 16, Texans 10, Week 15. Win-probability chart, key plays, rarity meter, position-by-position matchups, unit-by-unit stats, and the verdict. Ewers threw for 80 yards, and Jacksonville still won in Houston after starting with a 39% pregame win chance. Tuten and Dobbins ran 35 times for 123 yards, and the defense forced two interceptions and a fumble.",
+ "facts": {
+  "win": "JAX",
+  "lose": "HOU",
+  "score": {
+   "HOU": 10,
+   "JAX": 16
+  },
+  "pre_w": 0.3936639613819568,
+  "upset_rank": 33,
+  "min_w": 0.3739833993079045,
+  "colors": {
+   "HOU": "#03202f",
+   "JAX": "#006578"
+  },
+  "hero_auto": [
+   [
+    "33rd",
+    "BIGGEST UPSET OF 2026",
+    "JAX had a 39% pregame chance",
+    "JAX"
+   ],
+   [
+    "+7",
+    "TE EDGE",
+    "Biggest gap at any position",
+    "JAX"
+   ],
+   [
+    "85%",
+    "DESERVE-TO-WIN",
+    "Jaguars play this game out 85 times in 100",
+    "JAX"
+   ],
+   [
+    "2/3",
+    "PHASES WON",
+    "by the Jaguars",
+    "JAX"
+   ]
+  ],
+  "turning": [
+   [
+    "Q1 11:57",
+    "Ewers to Strange, 10 yds",
+    0.375,
+    0.12022961399882559
+   ],
+   [
+    "Q2 10:44",
+    "Brown INT of Stroud",
+    0.561,
+    0.1240104158940879
+   ],
+   [
+    "Q2 7:30",
+    "Bullock INT of Ewers",
+    0.692,
+    -0.1757010230618397
+   ],
+   [
+    "Q2 6:14",
+    "HOU fumble lost",
+    0.541,
+    0.1808155574184237
+   ],
+   [
+    "Q3 1:21",
+    "Stroud to Harrison, 27-yd TD",
+    0.869,
+    -0.11841133923391886
+   ]
+  ],
+  "tp_title": "THE KNOCKOUT",
+  "tp_cap": "<b>The biggest swing:</b> Calen Bullock's interception dropped Jacksonville's win chance from 69% to 52%. Seventy-six seconds later, Hines-Allen sacked Stroud at the Jacksonville 37, forced a fumble and recovered it, moving Jacksonville from 54% to 72%.",
+  "phases": {
+   "OFFENSE": "JAX",
+   "DEFENSE": "JAX",
+   "SPECIAL TEAMS": "HOU"
+  },
+  "offe": {
+   "JAX": -0.25611658595183123,
+   "HOU": -0.4655028220378774
+  },
+  "defe": {
+   "JAX": -0.4655028220378774,
+   "HOU": -0.25611658595183123
+  },
+  "DW": 0.85065,
+  "potg": [
+   "Josh Hines-Allen",
+   "JAX",
+   0.29155366508830055,
+   10.936619825237681,
+   "most impact on the winning side"
+  ],
+  "best_in_loss": [
+   "Calen Bullock",
+   "HOU",
+   0.1819872993779968,
+   6.903169637509272
+  ],
+  "records": {
+   "HOU": "5-9",
+   "JAX": "10-4"
+  },
+  "streaks": {
+   "HOU": [
+    "L",
+    2
+   ],
+   "JAX": [
+    "W",
+    1
+   ]
+  },
+  "qc": {
+   "pass": true,
+   "fails": [],
+   "warns": []
+  },
+  "swing_ids": [
+   277,
+   1429,
+   1716,
+   1795,
+   3244
+  ],
+  "dtw": {
+   "winner": 0.85065,
+   "xpts": {
+    "HOU": 9.894435687939161,
+    "JAX": 18.887117766684195
+   },
+   "margin_sd": 8.339002203501328,
+   "n_poss": 26
+  },
+  "deck": "Ewers threw for 80 yards, and Jacksonville still won in Houston after starting with a 39% pregame win chance. Tuten and Dobbins ran 35 times for 123 yards, and the defense forced two interceptions and a fumble.",
+  "verdict": "Jacksonville's defense won this game."
+ },
+ "headline": "Jaguars 16, Texans 10",
+ "qc": {
+  "pass": true,
+  "fails": [],
+  "warns": []
+ },
+ "game_id": "2026_15_JAX_HOU",
+ "status": "auto",
+ "png": "NFL Recap JAX at HOU.png",
+ "png2": "NFL Eric Equation JAX at HOU.png",
+ "alt2": "The Eric Equation vs. The Math for Jaguars at Texans: the model picked Jaguars 23, Texans 20; Eric picked Jaguars 24, Texans 21; the final was Jaguars 16, Texans 10. Season, same games: Math 7-3, Eric 6-4."
+}

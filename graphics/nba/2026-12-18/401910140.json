@@ -1,0 +1,95 @@
+{
+ "text": "Game of the Night\n\nRockets 131, Grizzlies 104\n\nCam Spencer scored 25 for Memphis. He also turned the ball over 5 times. Alperen Sengun had 25 points and 7 assists for Houston.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #AllFire #GrindCity",
+ "alt": "The Fine Print NBA recap: Rockets 131, Grizzlies 104. Win-chance chart with the biggest swings, how rare the game was this season, every shot in order by quarter, deserved-to-win from shot quality, and each team's rotation. Houston won 131-104 and scored 35 points in the first quarter. Alperen Sengun had 25 points and 7 assists, and Memphis's Cam Spencer scored 25 with 5 turnovers.",
+ "gotn": true,
+ "facts": {
+  "game": "401910140",
+  "date": "2026-12-18",
+  "score": {
+   "MEM": 104,
+   "HOU": 131
+  },
+  "pregame_home": 0.51,
+  "pregame_margin_home": 0,
+  "pregame_injuries": {
+   "MEM": [
+    [
+     "Ty Jerome",
+     "out",
+     1
+    ]
+   ],
+   "HOU": []
+  },
+  "low": [
+   0.48610280507814774,
+   "Q1 12:00",
+   0
+  ],
+  "four_factors": {
+   "efg": 18.33749261892188,
+   "tovr": 13.763323600092521,
+   "orbr": 0.03690838998413912,
+   "ftr": -3.912154043644319
+  },
+  "fine_print_margin": {
+   "team": "HOU",
+   "points": 11.4
+  },
+  "luck3": {
+   "MEM": -5.317359885444072,
+   "HOU": 0.8757534383429348
+  },
+  "luckft": {
+   "MEM": 3.38170189399451,
+   "HOU": 1.8731078356152295
+  },
+  "win": "HOU",
+  "lose": "MEM",
+  "nick": {
+   "MEM": "Grizzlies",
+   "HOU": "Rockets"
+  },
+  "gotn": true,
+  "records": {
+   "MEM": "19-10",
+   "HOU": "21-7"
+  },
+  "line_scores": {
+   "MEM": "19|30|27|28",
+   "HOU": "35|32|36|28"
+  },
+  "biggest_runs": [
+   "10-0 HOU Q1 6:44 to Q1 4:12",
+   "10-0 HOU Q2 7:40 to Q2 6:17",
+   "8-0 MEM Q4 9:20 to Q4 8:26"
+  ],
+  "cold_spells": {
+   "MEM": [
+    10,
+    "Q1 6:28",
+    "Q1 3:56"
+   ],
+   "HOU": [
+    5,
+    "Q4 9:08",
+    "Q4 7:06"
+   ]
+  },
+  "expected_points": {
+   "MEM": 110.5,
+   "HOU": 121.9
+  },
+  "rarity_top_pct": {
+   "p_low": 72.5,
+   "p_late": 84.0,
+   "p_big": 71.5,
+   "p_swing": 89.2
+  },
+  "deck": "Houston won 131-104 and scored 35 points in the first quarter. Alperen Sengun had 25 points and 7 assists, and Memphis's Cam Spencer scored 25 with 5 turnovers.",
+  "kicker": "Two 10-0 Houston runs decided it"
+ },
+ "headline": "Rockets 131, Grizzlies 104",
+ "png": "NBA Recap HOU at MEM.png",
+ "status": "auto"
+}

@@ -1,0 +1,122 @@
+{
+ "text": "Bulls 111, Spurs 107\n\nChicago's win chance was 14% late in the third quarter. Norman Powell finished with 24 points and the Bulls won 111-107 anyway.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #SeeRed #PorVida",
+ "alt": "The Fine Print NBA recap: Bulls 111, Spurs 107. Win-chance chart with the biggest swings, how rare the game was this season, every shot in order by quarter, deserved-to-win from shot quality, and each team's rotation. Chicago trailed 105-108 after Norman Powell's three with 49 seconds left and won 111-107. Josh Giddey and Stephon Castle each lost the ball in the final 30 seconds.",
+ "gotn": false,
+ "facts": {
+  "game": "401910144",
+  "date": "2026-12-18",
+  "score": {
+   "SA": 107,
+   "CHI": 111
+  },
+  "pregame_home": 0.69,
+  "pregame_margin_home": 6,
+  "pregame_injuries": {
+   "SA": [
+    [
+     "De'Aaron Fox",
+     "out",
+     1
+    ]
+   ],
+   "CHI": []
+  },
+  "low": [
+   0.13863424140701675,
+   "Q3 0:32",
+   8
+  ],
+  "swings": [
+   [
+    "Q4 1:01",
+    "Dylan Harper makes 26-foot running pullup jump shot",
+    0.223
+   ],
+   [
+    "Q4 0:49",
+    "Norman Powell makes 26-foot three pointer",
+    -0.263
+   ],
+   [
+    "Q4 0:28",
+    "Josh Giddey lost ball turnover (Stephon Castle steals)",
+    0.162
+   ],
+   [
+    "Q4 0:24",
+    "Stephon Castle lost ball turnover (Josh Giddey steals)",
+    -0.212
+   ],
+   [
+    "Q4 0:10",
+    "Julian Champagnie personal foul",
+    -0.195
+   ]
+  ],
+  "four_factors": {
+   "efg": 18.650849156837353,
+   "tovr": -2.3443277580644453,
+   "orbr": -9.84338306911308,
+   "ftr": -0.8841787127550398
+  },
+  "fine_print_margin": {
+   "team": "SA",
+   "points": 10.2
+  },
+  "luck3": {
+   "SA": -5.323273148915021,
+   "CHI": 11.128474407818453
+  },
+  "luckft": {
+   "SA": 0.1363464418292395,
+   "CHI": -2.2496384982038222
+  },
+  "win": "CHI",
+  "lose": "SA",
+  "nick": {
+   "SA": "Spurs",
+   "CHI": "Bulls"
+  },
+  "gotn": false,
+  "records": {
+   "SA": "23-6",
+   "CHI": "12-15"
+  },
+  "line_scores": {
+   "SA": "20|30|31|26",
+   "CHI": "22|24|29|36"
+  },
+  "biggest_runs": [
+   "10-0 CHI Q4 7:41 to Q4 6:09",
+   "9-0 SA Q2 2:04 to Q2 0:45",
+   "7-0 CHI Q2 5:28 to Q2 4:03"
+  ],
+  "cold_spells": {
+   "SA": [
+    7,
+    "Q1 3:35",
+    "Q1 0:01"
+   ],
+   "CHI": [
+    6,
+    "Q1 2:29",
+    "Q2 11:36"
+   ]
+  },
+  "expected_points": {
+   "SA": 117.2,
+   "CHI": 107.0
+  },
+  "rarity_top_pct": {
+   "p_low": 18.9,
+   "p_late": 8.7,
+   "p_big": 8.5,
+   "p_swing": 4.2
+  },
+  "deck": "Chicago trailed 105-108 after Norman Powell's three with 49 seconds left and won 111-107. Josh Giddey and Stephon Castle each lost the ball in the final 30 seconds.",
+  "kicker": "Norman Powell's 26-footer with 49 seconds left"
+ },
+ "headline": "Bulls 111, Spurs 107",
+ "png": "NBA Recap CHI at SA.png",
+ "status": "auto"
+}

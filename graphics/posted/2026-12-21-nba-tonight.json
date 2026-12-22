@@ -1,0 +1,23 @@
+{
+  "x": "https://x.com/i/status/2135133780243333613",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n57k3i5iqm2z",
+  "updated_at": "2026-12-21T22:02:18.863799+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Story is generic: it restates the records and the matchup already in the graphic and says nothing a fan would open the graphic for.",
+      "'it is playing on the road' is filler; 'visit' already says that.",
+      "The story repeats the matchup and time given in the headline and graphic instead of giving a hook.",
+      "Cleveland's 12-17 record in the caption does not match the graphic, which shows Cleveland at 12-17 on the facts but the 'Why' line and graphic say two top-half net-rating teams; the real hook is the toss-up and Cleveland's back-to-back, which the graphic shows.",
+      "rewrite rejected: number 50 not in the caption, facts or alt text",
+      "rewrite rejected: number 113 not in the caption, facts or alt text",
+      "rewrite rejected: number 112 not in the caption, facts or alt text",
+      "Story restates the record and adds a filler point (\"it is playing on the road\") that is obvious from the word \"visit\" and gives a casual fan no hook.",
+      "Earlier rewrite used 50%, 113 and 112, which are not in the caption, facts or alt text, so the code rejected it.",
+      "Facts do not list a reason for the pick, so the hook has to come from what the graphic shows and the alt text supports: Cleveland is on the second night of a back-to-back, and the model calls it a toss-up."
+    ],
+    "before": "NBA tonight: 10 games, Monday Dec 21\n\nThe Knicks (15-13) visit the Cavaliers (12-17) at 7:00 ET. New York has the better record, and it is playing on the road.\n\n#FinePrintSports #NBA #NewYorkForever #LetEmKnow",
+    "after": "NBA tonight: 10 games, Monday Dec 21\n\nOur model calls this one a toss-up. Cleveland is on the second night of a back-to-back, and New York is without Jalen Brunson.\n\n#FinePrintSports #NBA #NewYorkForever #LetEmKnow",
+    "model": "claude-sonnet-5-5"
+  }
+}

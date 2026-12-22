@@ -6,7 +6,6 @@ Reads DIR/facts.json and DIR/shots.csv.gz from deep_dive.py. Writes 1200 px wide
   02_stat_sheet.png  number, league rank and last-10 trend for each window (house stat rule)
   03_engines.png     three small line charts by season: chances, finishing, trips to the slot, league median dashed
   04_shot_maps.png   where his unblocked shots came from: peak window vs this season (per game, shaded zones)
-  05_shot_mix.png    wrist and wrist+snap share vs league by season (the scorer-tagging check)
   06_usage.png       linemates, 5v5 and PP time, on-ice 5v5 xG share by season
 """
 import argparse, asyncio, base64, glob, json, math, pathlib, sys
@@ -173,17 +172,6 @@ def shot_maps(sh, F, C, peak, cur):
     return f'<div style="display:flex;justify-content:space-around;margin-top:18px">{m1}{m2}</div>{key}'
 
 
-# ---------------------------------------------------------------- 5. shot mix
-def shot_mix(F, C):
-    S = F["seasons"]; ks = sorted(S); lab = [ss(k) for k in ks]
-    a = small_line([S[k]["wrist"] * 100 for k in ks], [S[k]["league_wrist"] * 100 for k in ks], lab, "Wrist shots", "Share of unblocked shots, %", "{:.0f}%", C, ylo=30, yhi=70, medlab="NHL, all shooters")
-    b = small_line([(S[k]["wrist"] + S[k]["snap"]) * 100 for k in ks], [(S[k]["league_wrist"] + S[k]["league_snap"]) * 100 for k in ks], lab,
-                   "Wrist + snap shots", "Share of unblocked shots, %", "{:.0f}%", C, ylo=30, yhi=80, medlab="NHL, all shooters")
-    c = small_line([S[k]["snap"] * 100 for k in ks], [S[k]["league_snap"] * 100 for k in ks], lab, "Snap shots", "Share of unblocked shots, %", "{:.0f}%", C, ylo=0, yhi=40, medlab="NHL, all shooters")
-    
-    return f'<div style="display:flex;justify-content:space-between;margin-top:20px">{a}{c}{b}</div>'
-
-
 # ---------------------------------------------------------------- 6. usage
 def usage(F, C):
     U = F["usage"]; S = F["seasons"]
@@ -241,9 +229,6 @@ def main():
         "04_shot_maps.png": page("Player deep dive", "He's shooting from farther out",
             "Where his unblocked shots came from, per game. The dashed box is the in-tight area right in front of the net, where his goals used to come from.",
             shot_maps(sh, F, C, peak, cur), "Unblocked shots (on goal, missed, goals), all situations, empty-net shots left out. Shots are drawn on one end, net at top."),
-        "05_shot_mix.png": page("Player deep dive", "Fewer wrist shots? Check the label first",
-            "His wrist-shot share fell. So did the whole league's, as scorers started calling more shots snap shots. Put wrist and snap together and his mix has barely moved.",
-            shot_mix(F, C), "Share of unblocked shots by the shot type the NHL scorer recorded. NHL line covers every shooter that season."),
         "06_usage.png": page("Player deep dive", "Same linemates, same power-play job",
             "His 5-on-5 minutes dipped about a minute and a half a game from his peak. Otherwise the role is the same: top wingers, about three quarters of the power-play time, and the puck goes the right way when he is out there.",
             usage(F, C), "5-on-5 and power-play time from NHL shift charts. On-ice xG share: house xG for vs against while he is on the ice at 5-on-5. Some games have no shift chart from the NHL."),

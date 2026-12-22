@@ -1,0 +1,25 @@
+{
+ "fine_print": "Minnesota's three goals all came on the power play, and at 5-on-5 it had 2.11 expected goals (xG) to Anaheim's 1.30.",
+ "vt": "Replaying every shot at league-average goaltending, Minnesota wins 58.8% of the time. Anaheim's Husso finished at -0.58 goals saved above expected, and the Wild scored 3 on 2.42 expected goals.",
+ "post": "Every Minnesota goal came on the power play. Anaheim's lone even-strength goal came in the first period. Open the graphic for the faceoff count.",
+ "alt": "Stats graphic for Minnesota 3, Anaheim 2. Deserve to Win model: Minnesota 58.8%, Anaheim 41.2%. Shots on goal 25-22 Minnesota. Expected goals 2.42 to 2.00 overall and 2.11 to 1.30 at 5-on-5. Faceoffs 42-20 Minnesota. All three Minnesota goals came on the power play. Anaheim scored 2, one on the power play. Husso saved 22 of 25 shots for Anaheim. Anaheim's win chance peaked at 58% with 9:48 left in the second.",
+ "calls": [
+  [
+   "3 of 3",
+   "Minnesota goals that came on the power play"
+  ],
+  [
+   "42-20",
+   "Faceoffs won, Minnesota over Anaheim"
+  ],
+  [
+   "58%",
+   "Anaheim's peak win chance, with 9:48 left in the second"
+  ],
+  [
+   "-0.58",
+   "Goals saved above expected for Anaheim's Husso"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

@@ -1,0 +1,77 @@
+{
+  "x": [
+    "https://x.com/i/status/2134745719680696683",
+    "https://x.com/i/status/2134745723845710181",
+    "https://x.com/i/status/2134745728220348509",
+    "https://x.com/i/status/2134745732695687595"
+  ],
+  "bluesky": [
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n54qzqg6472n",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n54qzrki4t2d",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n54qzstlnl2j",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n54qztzcrh23"
+  ],
+  "bsky_refs": [
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n54qzqg6472n",
+      "cid": "bafyreihnzdxzhba4wsotepq56z3q5iqojws2jvq7wtxszvl6qgmsvfmye4"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n54qzrki4t2d",
+      "cid": "bafyreigg4lagjj6zvvwmv4eh7u4ungr2xoe5uzmytclrrnwjpwbmsg3gty"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n54qzstlnl2j",
+      "cid": "bafyreidw5pajrkwbccekvczmpy4zwjj3y33wodendsidilmtezeq33odza"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n54qztzcrh23",
+      "cid": "bafyreig3rpogxsdxdok5m4sntdzkwa2zpg7tvk2bjd6alvpup7fa3ordei"
+    }
+  ],
+  "bluesky_done": true,
+  "updated_at": "2026-12-20T20:20:19.244206+00:00",
+  "copy_editor": [
+    {
+      "verdict": "FIX",
+      "problems": [
+        "Dallas's last three games were 2-4, 1-5 and 1-3, which is 4 goals total. The 4-goal claim is true, but the story's other claims need checking against the 2026-27 meetings in h2h.",
+        "The 'took 2 of 3 meetings this season' claim is right: Dallas won 3-2 in OT, Winnipeg won 3-8 on the road, then Winnipeg won 4-2. That is 2 of 3 for Winnipeg, so it checks out. However, the 3-2 OT game was a Dallas win, so the thread-opening post is overloaded.",
+        "The story repeats the matchup and start time already in the graphic subhead, and it packs 4 separate facts into one post. A casual fan won't read it as one story.",
+        "It also repeats 'Winnipeg won 4-2 last night', which is already in the graphic text, and the lead hook (13-0-0) duplicates the headline."
+      ],
+      "before": "🧵 1/4\nStars at Jets, 5:00 PM ET at Canada Life Centre. Dallas has lost 3 straight and scored 4 goals in them. The Stars are 13-0-0 when they lead after two periods. Winnipeg won 4-2 last night and has taken 2 of 3 meetings this season.\n#TexasHockey #GoJetsGo #NHL",
+      "after": "🧵 1/4\n\nDallas has lost 3 straight and scored just 4 goals in them. The Stars are still 13-0-0 when they lead after two periods, so an early lead matters.\n\n#TexasHockey #GoJetsGo #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "PASS",
+      "problems": [],
+      "before": "🧵 2/4\nWinnipeg's first-period goal difference is -11, 28th in the NHL. Dallas has scored first in 20 of 34 games and is 15-4-1 when it does. Winnipeg is 9-8-5 in one-goal games, 28th.\n#TexasHockey #GoJetsGo #NHL",
+      "after": "🧵 2/4\nWinnipeg's first-period goal difference is -11, 28th in the NHL. Dallas has scored first in 20 of 34 games and is 15-4-1 when it does. Winnipeg is 9-8-5 in one-goal games, 28th.\n#TexasHockey #GoJetsGo #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "FIX",
+      "problems": [
+        "Story says Winnipeg is 28th in both shot share and high-quality shots, but the graphic's subhead and numbers match (28 and 28), so that part is fine. The claim 'two spots ahead of Dallas's' is checkable (5th vs 7th) but 'goals saved above average' is jargon-adjacent and the clause is clumsy with the possessive 'Dallas's' dangling.",
+        "Story is 'Dallas ... high-quality shots' fine, but the last sentence is a long, awkward comparison that needs a second read; simpler wording is better for a casual fan."
+      ],
+      "before": "🧵 3/4\nDallas is 11th in 5-on-5 shot share and 9th in high-quality shots. Winnipeg is 28th in both. Its goalies rank 5th in goals saved above average, two spots ahead of Dallas's.\n#TexasHockey #GoJetsGo #NHL",
+      "after": "🧵 3/4\n\nDallas is 11th in 5-on-5 shot share and 9th in high-quality shots. Winnipeg is 28th in both. The Jets' goalies still rank 5th in saves above average, ahead of Dallas's 7th.\n\n#TexasHockey #GoJetsGo #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "FIX",
+      "problems": [
+        "The story restates the graphic's subhead nearly word for word, so it has no hook of its own.",
+        "It runs three sentences, and the last one is long and packs in both teams' last-10 numbers.",
+        "Winnipeg's recent kill rank is 81% L10 on the graphic, which is higher than its season 75%. That is the odd detail a fan would open the card for, and the story leaves it out."
+      ],
+      "before": "🧵 4/4\nDallas has the 6th-best power play and meets Winnipeg's 23rd-ranked kill. Winnipeg's power play is 21st and meets Dallas's kill, 2nd in the league. Over the last 10, Dallas has scored on 34% of power plays and Winnipeg on 13%.\n#TexasHockey #GoJetsGo #NHL",
+      "after": "🧵 4/4\n\nDallas has scored on 34% of its power plays over the last 10. Winnipeg is at 13%. Dallas's kill is 2nd in the league, and Winnipeg's is 23rd.\n\n#TexasHockey #GoJetsGo #NHL",
+      "model": "claude-sonnet-5-5"
+    }
+  ],
+  "x_done": true
+}

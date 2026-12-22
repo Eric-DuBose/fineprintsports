@@ -1,0 +1,116 @@
+{
+ "text": "Warriors 116, Bucks 101\n\nGolden State had a 36% chance at one point in the second quarter. Stephen Curry finished with 31 points and 4 turnovers.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #DubNation #FearTheDeer",
+ "alt": "The Fine Print NBA recap: Warriors 116, Bucks 101. Win-chance chart with the biggest swings, how rare the game was this season, every shot in order by quarter, deserved-to-win from shot quality, and each team's rotation. Golden State led 83-75 after three quarters and won 116-101. Stephen Curry scored 31 with 4 turnovers, and Gary Trent Jr. led Milwaukee with 26 points.",
+ "gotn": false,
+ "facts": {
+  "game": "401910157",
+  "date": "2026-12-20",
+  "score": {
+   "MIL": 101,
+   "GS": 116
+  },
+  "pregame_home": 0.32,
+  "pregame_margin_home": -5,
+  "pregame_injuries": {
+   "MIL": [
+    [
+     "Jaime Jaquez Jr.",
+     "out",
+     1
+    ],
+    [
+     "Tyler Herro",
+     "missed last 1",
+     1
+    ],
+    [
+     "Myles Turner",
+     "out",
+     1
+    ]
+   ],
+   "GS": [
+    [
+     "Stephen Curry",
+     "day-to-day",
+     1
+    ],
+    [
+     "De'Anthony Melton",
+     "day-to-day",
+     1
+    ]
+   ]
+  },
+  "low": [
+   0.35917879831127886,
+   "Q2 0:26",
+   8
+  ],
+  "four_factors": {
+   "efg": 10.774233564404822,
+   "tovr": -3.7423361295670428,
+   "orbr": 2.131236650533914,
+   "ftr": 3.0299569404728306
+  },
+  "fine_print_margin": {
+   "team": "GS",
+   "points": 4.6
+  },
+  "luck3": {
+   "MIL": 1.3097941119876833,
+   "GS": -10.018279776794305
+  },
+  "luckft": {
+   "MIL": -0.09862283601241018,
+   "GS": -1.6280981866296358
+  },
+  "win": "GS",
+  "lose": "MIL",
+  "nick": {
+   "MIL": "Bucks",
+   "GS": "Warriors"
+  },
+  "gotn": false,
+  "records": {
+   "MIL": "5-25",
+   "GS": "15-13"
+  },
+  "line_scores": {
+   "MIL": "25|28|22|26",
+   "GS": "21|26|36|33"
+  },
+  "biggest_runs": [
+   "11-0 GS Q3 7:57 to Q3 6:23",
+   "8-0 MIL Q1 11:19 to Q1 10:19",
+   "7-0 GS Q1 9:57 to Q1 8:27"
+  ],
+  "cold_spells": {
+   "MIL": [
+    12,
+    "Q3 10:33",
+    "Q3 5:55"
+   ],
+   "GS": [
+    6,
+    "Q1 2:44",
+    "Q1 0:00"
+   ]
+  },
+  "expected_points": {
+   "MIL": 113.7,
+   "GS": 118.3
+  },
+  "rarity_top_pct": {
+   "p_low": 53.7,
+   "p_late": 48.2,
+   "p_big": 37.3,
+   "p_swing": 29.9
+  },
+  "deck": "Golden State led 83-75 after three quarters and won 116-101. Stephen Curry scored 31 with 4 turnovers, and Gary Trent Jr. led Milwaukee with 26 points.",
+  "kicker": "Warriors' 11-0 third-quarter run decided it"
+ },
+ "headline": "Warriors 116, Bucks 101",
+ "png": "NBA Recap GS at MIL.png",
+ "status": "auto"
+}

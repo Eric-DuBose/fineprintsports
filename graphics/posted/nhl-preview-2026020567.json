@@ -1,0 +1,74 @@
+{
+  "x": [
+    "https://x.com/i/status/2134309639869321387",
+    "https://x.com/i/status/2134309644353060876",
+    "https://x.com/i/status/2134309648664809902",
+    "https://x.com/i/status/2134309652909470155"
+  ],
+  "x_done": true,
+  "bluesky": [
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4zt3p2r5o2c",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4zt3qk5u32v",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4zt3s3ipm2t",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4zt3thpvg2c"
+  ],
+  "bsky_refs": [
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4zt3p2r5o2c",
+      "cid": "bafyreiav3pwy33mhkfqfhgpqovf7c3vegw2cuxbje6mi5ayafbu65zxqqq"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4zt3qk5u32v",
+      "cid": "bafyreihqvia4ggql7k6nms3wtyg37sh37w2pwwav4lkl3tgcz7bnhk7iky"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4zt3s3ipm2t",
+      "cid": "bafyreiakllasrfbed2qsjldgmirsxihulvnj2tpmnhcsndzpupar4uoloq"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4zt3thpvg2c",
+      "cid": "bafyreia43lfxsceir55anzeuoiljoyb4qfbugtb3gpdcdvq2su42xs5334"
+    }
+  ],
+  "bluesky_done": true,
+  "updated_at": "2026-12-19T15:27:35.859466+00:00",
+  "copy_editor": [
+    {
+      "verdict": "FIX",
+      "problems": [
+        "Facts rule says a preview caption must not name a pick, win chance, projected score or the model; the graphic shows them, but the story doesn't, so that is fine. The story is the problem: it repeats the headline and the card's body line almost word for word.",
+        "Game, time and venue are repeated in a post 1/4 where the head is only the thread marker, which is fine, but the story is three sentences and over 200 characters.",
+        "25 goals in the last 5 games checks out (2+2+5+7+9 = 25). The Dec 12 5-3 win and the 4-6 last-10 record check out against the facts.",
+        "The story does not use the stakes from the facts (New Jersey stays 2nd in the Metro either way) or say why the game matters."
+      ],
+      "before": "🧵 1/4\nBruins at Devils, 12:00 PM ET at Prudential Center. New Jersey scored 25 goals in its last 5 games, including a 5-3 win over Boston on Dec 12. The Bruins are 4-6 in their last 10.\n#NHLBruins #NJDevils #NHL",
+      "after": "🧵 1/4\n\nNew Jersey scored 25 goals in its last 5 games, 5 of them in a 5-3 win at Boston on Dec 12. The Devils lead the Metro race at 26-9-0. Boston is 4-6 in its last 10.\n\n#NHLBruins #NJDevils #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "PASS",
+      "problems": [],
+      "before": "🧵 2/4\nNew Jersey is +16 in first-period goals, the best in the NHL. Boston is 11-0-1 when it leads after two periods and 3-13-0 when it trails.\n#NHLBruins #NJDevils #NHL",
+      "after": "🧵 2/4\nNew Jersey is +16 in first-period goals, the best in the NHL. Boston is 11-0-1 when it leads after two periods and 3-13-0 when it trails.\n#NHLBruins #NJDevils #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "FIX",
+      "problems": [
+        "\"saves above average\" is jargon-adjacent and not a plain fan term; the graphic itself says \"saves vs. expected\" and the alt text says \"goals saved compared with average\". Rewrite in plain words.",
+        "The story only restates the graphic subtitle and headline (New Jersey 4th in shot and goal share), which the rules say not to repeat. It also leaves out the one useful hook: the goalie gap between Boston (6th) and New Jersey (27th).",
+        "Three rank numbers in a row (4th, 4th, 18th and 8th, 6th, 27th) make it hard for a casual fan to read in one pass."
+      ],
+      "before": "🧵 3/4\nAt 5-on-5, New Jersey is 4th in shot share and 4th in goal share. Boston is 18th and 8th. Boston's goalies rank 6th in saves above average, New Jersey's 27th.\n#NHLBruins #NJDevils #NHL",
+      "after": "🧵 3/4\n\nNew Jersey is 4th in the league in both shots and goals at 5-on-5. Boston's goalies are 6th at stopping more than expected. New Jersey's are 27th.\n\n#NHLBruins #NJDevils #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "PASS",
+      "problems": [],
+      "before": "🧵 4/4\nBoston's power play scored on 30% over the last 10 and meets a New Jersey kill that ranks 27th. That kill has stopped 88% over the last 10. New Jersey's power play is 17th, Boston's kill 11th.\n#NHLBruins #NJDevils #NHL",
+      "after": "🧵 4/4\nBoston's power play scored on 30% over the last 10 and meets a New Jersey kill that ranks 27th. That kill has stopped 88% over the last 10. New Jersey's power play is 17th, Boston's kill 11th.\n#NHLBruins #NJDevils #NHL",
+      "model": "claude-sonnet-5-5"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+name: Team colors
+
+# Every possible NHL, NBA and NFL matchup must print in two colors a reader can tell apart (team_colors.py).
+on:
+  pull_request:
+    paths: ["team_colors.py", "logo_ink.py", "assets/logos/**", "assets/logos_tight/**", "build.py", "nba/teams.py", "nfl/inks.py", "nfl/ref/teamcolors.csv", "tests/test_team_colors.py", ".github/workflows/team-colors.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  matchups:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install pandas==2.2.3 pytest
+      - run: python -m pytest -q tests/test_team_colors.py

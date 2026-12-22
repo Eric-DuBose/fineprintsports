@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2135036300256506362",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n56ugu7sqn23",
+  "updated_at": "2026-12-21T15:34:58.228898+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Carolina is 1st in the Metropolitan Division, not 'the East'. The East lead is unchecked, and the story line would be wrong if another Eastern team had more points. Pacific/Metro wording should match the facts.",
+      "The streak is inconsistent. The facts list Vegas as 'lost 4 straight', while the graphic and daily log say 'lost 3 straight in overtime or a shootout'. Saying '3 straight' without the qualifier is okay, but the sentence is clumsy and the hook is unclear to a casual fan.",
+      "Story repeats the time and the Game of the Night label, which are already in the graphic. It also never says why to open the graphic (Carolina 64% win chance, 8-2 in last 10)."
+    ],
+    "before": "NHL today: 5 games, Monday Dec 21\n\nGame of the Night: Carolina at Vegas, 10:00 ET. Carolina leads the East with 57 points. Vegas, 2nd in the Pacific, has lost 3 straight in overtime or a shootout.\n\nTonight's Fine Print ⬇️\n#FinePrintSports #NHL #CarolinaCulture #VegasBorn",
+    "after": "NHL today: 5 games, Monday Dec 21\n\nCarolina leads the Metro with 57 points and is 8-2 in its last 10. Vegas has lost 3 straight in overtime or a shootout. Our model gives Carolina a 64% chance.\n\nTonight's Fine Print ⬇️\n#FinePrintSports #NHL #CarolinaCulture #VegasBorn",
+    "model": "claude-sonnet-5-5"
+  }
+}

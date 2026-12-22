@@ -1,0 +1,144 @@
+{
+ "text": "Oilers 3, Ducks 2\n\nAnaheim outshot Edmonton 36-23 and had 65% of the offensive zone time. Devon Levi stopped 34 of 36 for the Oilers.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #FlyTogether #LetsGoOilers",
+ "text_bsky": "Oilers 3, Ducks 2\n\nAnaheim outshot Edmonton 36-23 and had 65% of the offensive zone time. Devon Levi stopped 34 of 36 for the Oilers.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #FlyTogether #LetsGoOilers",
+ "alt": "Graphic for the Anaheim Ducks at Edmonton Oilers game, which Edmonton won 3-2. It shows Anaheim with 36 shots on goal to Edmonton's 23, and Anaheim's 4.98 expected goals (xG) to Edmonton's 3.64. Devon Levi's save total of 34 of 36 is shown at +3.0 goals saved above expected. Anaheim's offensive zone time share is 65% to Edmonton's 35%. The Deserve to Win meter gives Anaheim 75.6%.",
+ "game_id": "2026020583",
+ "png": "2026020583.png",
+ "facts": {
+  "game_id": 2026020583,
+  "final": "Ducks 2, Oilers 3",
+  "winner": "Edmonton",
+  "loser": "Anaheim",
+  "home": "Edmonton",
+  "away": "Anaheim",
+  "game_of_the_night": false,
+  "records_after": {
+   "Anaheim": "17-18-3, 37 pts",
+   "Edmonton": "27-8-4, 58 pts"
+  },
+  "goals": [
+   {
+    "time": "2nd 9:52",
+    "team": "EDM",
+    "scorer": "Leon Draisaitl",
+    "tag": ""
+   },
+   {
+    "time": "2nd 14:09",
+    "team": "ANA",
+    "scorer": "Mikael Granlund",
+    "tag": ""
+   },
+   {
+    "time": "3rd 3:50",
+    "team": "EDM",
+    "scorer": "Connor McDavid",
+    "tag": ""
+   },
+   {
+    "time": "3rd 11:34",
+    "team": "EDM",
+    "scorer": "Kasperi Kapanen",
+    "tag": "(SH)"
+   },
+   {
+    "time": "3rd 19:17",
+    "team": "ANA",
+    "scorer": "Judd Caulfield",
+    "tag": ""
+   }
+  ],
+  "shots_on_goal": {
+   "Anaheim": 36,
+   "Edmonton": 23
+  },
+  "unblocked_shots": {
+   "Anaheim": 55,
+   "Edmonton": 41
+  },
+  "xg_all": {
+   "Anaheim": 4.98,
+   "Edmonton": 3.64
+  },
+  "xg_5v5": {
+   "Anaheim": 2.63,
+   "Edmonton": 2.01
+  },
+  "deserve_to_win_pct": {
+   "Anaheim": 75.6,
+   "Edmonton": 24.4
+  },
+  "pregame_win_chance_pct": {
+   "Anaheim": 44,
+   "Edmonton": 56
+  },
+  "loser_peak_win_chance": {
+   "pct": 46,
+   "when": "16:12 left"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   74,
+   54,
+   79,
+   96,
+   99
+  ],
+  "offensive_zone_time_pct": {
+   "Anaheim": 65,
+   "Edmonton": 35
+  },
+  "faceoffs_won": {
+   "Anaheim": 24,
+   "Edmonton": 50
+  },
+  "faceoff_impact_win_chance_points_to_away": -5.0,
+  "power_plays_goals": {
+   "Anaheim": "6 (0)",
+   "Edmonton": "3 (0)"
+  },
+  "goalies": {
+   "EDM": [
+    {
+     "name": "D. Levi",
+     "saves": 34,
+     "shots": 36,
+     "gsax": 2.98,
+     "pctile_vs_nhl_starts": 98
+    }
+   ],
+   "ANA": [
+    {
+     "name": "L. Dostal",
+     "saves": 20,
+     "shots": 23,
+     "gsax": 0.12,
+     "pctile_vs_nhl_starts": 50
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Connor McDavid",
+    "team": "EDM",
+    "game_score": 2.62,
+    "line": "1 goal, 1 assist, 0.34 individual xG, 4 shots"
+   },
+   {
+    "name": "Leon Draisaitl",
+    "team": "EDM",
+    "game_score": 1.99,
+    "line": "1 goal, 1 assist, 0.59 individual xG, 2 shots"
+   },
+   {
+    "name": "Devon Levi",
+    "team": "EDM",
+    "game_score": 1.9,
+    "line": "34 saves on 36 shots, +3.0 goals saved above expected"
+   }
+  ]
+ },
+ "headline": "Oilers 3, Ducks 2",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude"
+}

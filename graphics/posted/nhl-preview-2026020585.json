@@ -1,0 +1,78 @@
+{
+  "x": [
+    "https://x.com/i/status/2135047122949197873",
+    "https://x.com/i/status/2135047128284299399",
+    "https://x.com/i/status/2135047133791396311",
+    "https://x.com/i/status/2135047141781545450"
+  ],
+  "x_done": true,
+  "bluesky": [
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n56wtuymxz2q",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n56wtwua3d2d",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n56wtybjgb2q",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n56wtzt5mb2v"
+  ],
+  "bsky_refs": [
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n56wtuymxz2q",
+      "cid": "bafyreiaihnvzc4imjhp3f5wrbbj43eit37ylj36ggujbdmwr4lprm5jgdm"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n56wtwua3d2d",
+      "cid": "bafyreiauduf7tsoob3hazzoldjpma7osvcxvxgxbv5hl5sr3wuiscbpdry"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n56wtybjgb2q",
+      "cid": "bafyreierkchdsfi6xqfrie52xxrhr22nn5ygbilyzmeswxn5kkukxwfoey"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n56wtzt5mb2v",
+      "cid": "bafyreic4pacl72bfu3dbbkyr6g6rqsbbv3luse3wjjdmwhrzmuliyffnga"
+    }
+  ],
+  "bluesky_done": true,
+  "updated_at": "2026-12-21T16:18:07.741441+00:00",
+  "copy_editor": [
+    {
+      "verdict": "FIX",
+      "problems": [
+        "Story names the start time and venue, but the head is a thread opener (1/4) and the time is already in the graphic. The venue Scotiabank Arena is in the facts, so it checks out, but the line reads like a listing instead of a hook.",
+        "\"Toronto has blown 13 leads this season, second most in the NHL\": facts show 13 blown leads ranked 31st, which is second most only if the rank counts from the worst end. It is checkable as 13 but the 'second most in the NHL' wording is an inference from a rank of 31 out of 32. Safer to state the number without the league ranking.",
+        "Two sentences plus a listing sentence make three, over the one-or-two sentence limit."
+      ],
+      "before": "🧵 1/4\nCapitals at Maple Leafs, 2:00 PM ET at Scotiabank Arena. Washington is 16-0 when it leads after two periods. Toronto has blown 13 leads this season, second most in the NHL.\n#ALLCAPS #LeafsForever #NHL",
+      "after": "🧵 1/4\n\nWashington is 16-0 when it leads after two periods. Toronto has lost 13 games after leading this season.\n\n#ALLCAPS #LeafsForever #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "PASS",
+      "problems": [],
+      "before": "🧵 2/4\nToronto is 6-13-2 at home and 5-10-6 in one-goal games, both 31st in the NHL. Washington has allowed 13 empty-net goals, the most in the league.\n#ALLCAPS #LeafsForever #NHL",
+      "after": "🧵 2/4\nToronto is 6-13-2 at home and 5-10-6 in one-goal games, both 31st in the NHL. Washington has allowed 13 empty-net goals, the most in the league.\n#ALLCAPS #LeafsForever #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "FIX",
+      "problems": [
+        "\"Allowed 6.2 more goals than those shots usually produce\" is a model explanation: it leans on expected goals (gsax -6.2) and a casual fan can't read it.",
+        "The sentence is also about 25 words and needs a second read.",
+        "\"High-quality shots\" is not defined in the story. The graphic footnote defines it, so it is fine to keep, but it should be stated simply.",
+        "The graphic's headline is about Washington leading in chances, so the story should lead with that and then give the goalie caveat in plain words."
+      ],
+      "before": "🧵 3/4\nAt 5-on-5, Washington is 2nd in shot share and 1st in high-quality shots. Its goalies have allowed 6.2 more goals than those shots usually produce, 26th in the league.\n#ALLCAPS #LeafsForever #NHL",
+      "after": "🧵 3/4\n\nWashington is 2nd in 5-on-5 shot share and 1st in high-quality shots. Its goalies rank 26th in the league in saves compared with what was expected.\n\n#ALLCAPS #LeafsForever #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "FIX",
+      "problems": [
+        "The story restates the graphic's subhead and headline almost word for word instead of giving a fresh hook.",
+        "\"Toronto's penalty kill has slipped to 72%\" is the card's headline, and a caption may repeat headline numbers, but the whole story is only a repeat. The other side of the matchup (Washington's kill at 88% over the last 10, up from 78% on the season) is in the graphic and facts and is a better hook.",
+        "Ordering is slightly misleading: the story gives Toronto's kill slump with no comparison, so a casual fan can't tell why 72% matters (it is 79% on the season, 12th)."
+      ],
+      "before": "🧵 4/4\nWashington's power play is 5th in the league and has scored on 31% over the last 10. Toronto's penalty kill has slipped to 72% over that stretch.\n#ALLCAPS #LeafsForever #NHL",
+      "after": "🧵 4/4\n\nToronto's penalty kill is at 72% over the last 10, down from 79% on the season. Washington's power play has scored on 31% of its chances in that stretch.\n\n#ALLCAPS #LeafsForever #NHL",
+      "model": "claude-sonnet-5-5"
+    }
+  ]
+}

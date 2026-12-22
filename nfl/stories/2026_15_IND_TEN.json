@@ -1,0 +1,20 @@
+{
+ "kicker": "A 4TH-AND-18 STOP SECURED TENNESSEE'S SWEEP",
+ "deck": "Tennessee led 20–0 in the second quarter, then gave up the next 14 points. Indianapolis's last drive ended when Richardson's 4th-and-18 pass fell incomplete with 27 seconds left.",
+ "post": "Tennessee has three wins this season, and two are against Indianapolis. Pollard ran for 143 yards. Taylor got 16. Inside: the stop that ended it.",
+ "verdict": "Tennessee won with Ward and its defense.",
+ "turning_caption": "<b>The biggest swing:</b> Indianapolis converted a 4th-and-6 with 1:52 left, cutting Tennessee's win chance from 91% to 78%. With 27 seconds left, Richardson's 4th-and-18 pass deep right to Dulin fell incomplete. Tennessee went from 81% to 97% (+16 points).",
+ "phase": {
+  "OFFENSE": "Tennessee averaged +0.09 EPA (expected points added) per play to Indianapolis's −0.17. Pollard ran for 143.",
+  "DEFENSE": "Hill forced the game's only turnover, which led to a touchdown. Indianapolis had 4 sacks to Tennessee's 2.",
+  "SPECIAL TEAMS": "Indianapolis had 107 return yards to Tennessee's 80. Slye made field goals from 33 and 23 yards."
+ },
+ "written_by": "claude-opus-5-5",
+ "swing_ids": [
+  406,
+  542,
+  3144,
+  4249,
+  4408
+ ]
+}

@@ -4,7 +4,7 @@ export const SITE = {
   tagline: "The story behind the score",
   url: "https://fineprintsports.com",
   description:
-    "Sports graphics with the fine print: NHL 3-2-1 standings and nightly previews, a story-of-the-game recap for every NFL game, and more sports on the way.",
+    "Sports graphics with the fine print: schedules, previews, game breakdowns and season-long team pages for the NHL, NFL and NBA, with every model explained.",
   email: "editor@fineprintsports.com",
   x: { handle: "@FinePrintSports", url: "https://x.com/FinePrintSports" },
   bluesky: { handle: "@fineprintsports.bsky.social", url: "https://bsky.app/profile/fineprintsports.bsky.social" },
@@ -15,9 +15,10 @@ export const SITE = {
   sponsor: null as null | { name: string; url: string; line: string },
   credits: [
     { label: "NHL play-by-play, box scores and schedules: the NHL's public stats feed" },
-    { label: "NHL standings history: Hockey-Reference, checked against the official standings" },
-    { label: "NFL play-by-play, schedules and betting lines: nflverse (open data)" },
-    { label: "Team names, logos and colors belong to their teams and leagues. They appear only to identify teams; The Fine Print is not affiliated with or endorsed by the NHL, the NFL or any team." },
+    { label: "NHL standings: the NHL feed, checked against the official standings" },
+    { label: "NFL play-by-play, schedules, injury reports and betting lines: nflverse (open data)" },
+    { label: "NBA play-by-play, box scores, schedules and injury reports: ESPN's public scoreboard feed" },
+    { label: "Team names, logos and colors belong to their teams and leagues. They appear only to identify teams; The Fine Print is not affiliated with or endorsed by the NHL, the NFL, the NBA or any team." },
   ],
 };
 

@@ -1,0 +1,100 @@
+{
+ "text": "Pistons 118, Cavaliers 109\n\nDetroit's win chance bottomed at 47% in the first quarter. Ausar Thompson finished with 18 points and 13 rebounds.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #DetroitBasketball #LetEmKnow",
+ "alt": "The Fine Print NBA recap: Pistons 118, Cavaliers 109. Win-chance chart with the biggest swings, how rare the game was this season, every shot in order by quarter, deserved-to-win from shot quality, and each team's rotation. Detroit beat Cleveland 118-109 and moved to 16-11. Ausar Thompson had 18 points and 13 rebounds, and Donovan Mitchell scored 26 for Cleveland. Our model had Detroit at 47% at its lowest, in the first quarter.",
+ "gotn": false,
+ "facts": {
+  "game": "401910138",
+  "date": "2026-12-18",
+  "score": {
+   "DET": 118,
+   "CLE": 109
+  },
+  "pregame_home": 0.61,
+  "pregame_margin_home": 3,
+  "pregame_injuries": {
+   "DET": [
+    [
+     "Cade Cunningham",
+     "out",
+     2
+    ],
+    [
+     "Paul Reed",
+     "out",
+     1
+    ]
+   ],
+   "CLE": []
+  },
+  "low": [
+   0.47097717700653285,
+   "Q1 10:43",
+   -5
+  ],
+  "four_factors": {
+   "efg": 1.2195623984836894,
+   "tovr": -0.4610621436109374,
+   "orbr": 0.03528993996539717,
+   "ftr": -1.6720807807007307
+  },
+  "fine_print_margin": {
+   "team": "DET",
+   "points": 0.8
+  },
+  "luck3": {
+   "DET": 12.870223671947814,
+   "CLE": 5.128378378378379
+  },
+  "luckft": {
+   "DET": 1.550349622403857,
+   "CLE": -3.8240413494611936
+  },
+  "win": "DET",
+  "lose": "CLE",
+  "nick": {
+   "DET": "Pistons",
+   "CLE": "Cavaliers"
+  },
+  "gotn": false,
+  "records": {
+   "DET": "16-11",
+   "CLE": "11-17"
+  },
+  "line_scores": {
+   "DET": "33|27|30|28",
+   "CLE": "26|27|27|29"
+  },
+  "biggest_runs": [
+   "10-0 DET Q1 10:09 to Q1 8:10",
+   "9-0 DET Q2 8:39 to Q2 6:52",
+   "8-0 CLE Q4 1:29 to Q4 0:32"
+  ],
+  "cold_spells": {
+   "DET": [
+    5,
+    "Q3 7:28",
+    "Q3 6:04"
+   ],
+   "CLE": [
+    5,
+    "Q3 1:46",
+    "Q4 10:58"
+   ]
+  },
+  "expected_points": {
+   "DET": 98.3,
+   "CLE": 97.5
+  },
+  "rarity_top_pct": {
+   "p_low": 70.8,
+   "p_late": 60.2,
+   "p_big": 72.8,
+   "p_swing": 62.3
+  },
+  "deck": "Detroit beat Cleveland 118-109 and moved to 16-11. Ausar Thompson had 18 points and 13 rebounds, and Donovan Mitchell scored 26 for Cleveland. Our model had Detroit at 47% at its lowest, in the first quarter.",
+  "kicker": "Detroit's 10-0 start and 9-0 run carried it"
+ },
+ "headline": "Pistons 118, Cavaliers 109",
+ "png": "NBA Recap CLE at DET.png",
+ "status": "auto"
+}

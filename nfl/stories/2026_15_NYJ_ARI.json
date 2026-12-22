@@ -1,0 +1,20 @@
+{
+ "kicker": "CARDINALS GOT THREE TAKEAWAYS AND NO POINTS",
+ "deck": "Both defenses forced three turnovers, and the Cardinals scored no points off theirs. The Jets never trailed, and their tight ends caught 9 passes for 144 yards and 2 touchdowns.",
+ "post": "Both defenses forced three turnovers. The Cardinals scored no points off theirs. The Jets' biggest jump in win chance came on a first-quarter incompletion.",
+ "verdict": "The Jets won all three units, led by the defense.",
+ "turning_caption": "<b>The play nobody will remember:</b> Garrett Williams intercepted Smith 42 seconds in, giving the Cardinals the ball at the Jets 30. At 10:41, Slovis threw deep to Wallace under pressure from Enagbare and missed. The Jets' win chance went from 54% to 63%, their biggest gain of the day.",
+ "phase": {
+  "OFFENSE": "Jets +0.00 expected points added per play, Cardinals −0.22. Jets tight ends: 9 catches, 144 yards, 2 TDs.",
+  "DEFENSE": "Each side had 2 sacks and 3 takeaways. The Cardinals scored no points after any of theirs.",
+  "SPECIAL TEAMS": "Sanders went 2 for 2 and Enagbare blocked Ryland's 22-yarder at the half. The Cardinals had 152 return yards."
+ },
+ "written_by": "claude-opus-5-5",
+ "swing_ids": [
+  84,
+  314,
+  699,
+  1151,
+  1303
+ ]
+}

@@ -1,0 +1,117 @@
+{
+ "text": "Blue Jackets 6, Kings 5 (SO)\n\nLos Angeles had a 91% win chance with 16:18 left, then lost in a shootout. Goalie A. Forsberg allowed 2.23 more goals than expected.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #GoKingsGo #CBJ",
+ "text_bsky": "Blue Jackets 6, Kings 5 (SO)\n\nLos Angeles had a 91% win chance with 16:18 left, then lost in a shootout. Goalie A. Forsberg allowed 2.23 more goals than expected.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #GoKingsGo #CBJ",
+ "alt": "Scoreboard graphic for Kings 5, Blue Jackets 6 (SO), a Columbus win in a shootout. It shows Los Angeles won the expected-goals battle 4.63 to 2.77. Key numbers: Los Angeles peak win chance 91% with 16:18 left; shots on goal 37-31 Los Angeles; unblocked shot attempts 57-46 Los Angeles; Deserve to Win meter 76.2% Los Angeles, 23.8% Columbus; goals saved above expected for A. Forsberg -2.23 on 27 of 31 saves.",
+ "game_id": "2026020572",
+ "png": "2026020572.png",
+ "facts": {
+  "game_id": 2026020572,
+  "final": "Kings 5, Blue Jackets 6 (SO)",
+  "winner": "Columbus",
+  "loser": "Los Angeles",
+  "home": "Columbus",
+  "away": "Los Angeles",
+  "game_of_the_night": false,
+  "records_after": {
+   "Los Angeles": "14-16-3, 31 pts",
+   "Columbus": "16-17-1, 33 pts"
+  },
+  "shots_on_goal": {
+   "Los Angeles": 37,
+   "Columbus": 31
+  },
+  "unblocked_shots": {
+   "Los Angeles": 57,
+   "Columbus": 46
+  },
+  "xg_all": {
+   "Los Angeles": 4.63,
+   "Columbus": 2.77
+  },
+  "xg_5v5": {
+   "Los Angeles": 3.8,
+   "Columbus": 2.25
+  },
+  "deserve_to_win_pct": {
+   "Los Angeles": 76.2,
+   "Columbus": 23.8
+  },
+  "pregame_win_chance_pct": {
+   "Los Angeles": 52,
+   "Columbus": 48
+  },
+  "loser_peak_win_chance": {
+   "pct": 91,
+   "when": "16:18 left"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   32,
+   19,
+   30,
+   12,
+   24,
+   9,
+   23,
+   49,
+   15,
+   50
+  ],
+  "offensive_zone_time_pct": {
+   "Los Angeles": 50,
+   "Columbus": 50
+  },
+  "faceoffs_won": {
+   "Los Angeles": 38,
+   "Columbus": 37
+  },
+  "faceoff_impact_win_chance_points_to_away": 10.0,
+  "power_plays_goals": {
+   "Los Angeles": "2 (1)",
+   "Columbus": "1 (0)"
+  },
+  "goalies": {
+   "CBJ": [
+    {
+     "name": "J. Greaves",
+     "saves": 32,
+     "shots": 37,
+     "gsax": -0.37,
+     "pctile_vs_nhl_starts": 36
+    }
+   ],
+   "LAK": [
+    {
+     "name": "A. Forsberg",
+     "saves": 27,
+     "shots": 31,
+     "gsax": -2.23,
+     "pctile_vs_nhl_starts": 7
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Valeri Nichushkin",
+    "team": "CBJ",
+    "game_score": 3.15,
+    "line": "4 assists, 0.53 individual xG, 4 shots"
+   },
+   {
+    "name": "Artemi Panarin",
+    "team": "LAK",
+    "game_score": 2.87,
+    "line": "4 assists, 0.61 individual xG, 3 shots"
+   },
+   {
+    "name": "Alex Laferriere",
+    "team": "LAK",
+    "game_score": 2.34,
+    "line": "3 goals, 0.70 individual xG, 3 shots"
+   }
+  ]
+ },
+ "headline": "Blue Jackets 6, Kings 5 (SO)",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude"
+}

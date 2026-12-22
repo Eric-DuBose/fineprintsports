@@ -1,0 +1,16 @@
+{
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n537xgiciv2z",
+  "updated_at": "2026-12-20T04:56:31.070294+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "The story line repeats the deck word for word in its first sentence, and it gives no reason to open the graphic beyond Williams' stat line.",
+      "\"The biggest swing\" is vague. The facts show the 4-yard touchdown to Moore moved Buffalo's win chance from 43% to 70%, and that is the hook with a checkable number.",
+      "The 25% low point and the comeback are the surprising part, and the story leaves them out."
+    ],
+    "before": "Bills 34, Bears 28\n\nCaleb Williams threw for 391 yards and ran for a score, and Chicago still lost. The biggest swing came on a 4-yard touchdown to DJ Moore.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #BillsMafia #DaBears",
+    "after": "Bills 34, Bears 28\n\nBuffalo's win chance fell to 25% before Josh Allen's 4-yard touchdown to DJ Moore. It lifted the Bills from 43% to 70% and gave them their first lead.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #BillsMafia #DaBears",
+    "model": "claude-sonnet-5-5"
+  },
+  "x": "https://x.com/i/status/2134513248896532970"
+}

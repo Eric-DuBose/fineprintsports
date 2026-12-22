@@ -1,0 +1,25 @@
+{
+ "fine_print": "Minnesota outshot Montréal 45-20 and won the expected goals battle 3.78 to 1.54. Montréal scored four goals on 1.54 expected, and Jacob Fowler stopped 42 of 45 shots.",
+ "vt": "Replaying every shot at league-average goaltending, Minnesota wins 85.0% of the time. Montréal's four goals came on 1.54 expected, and Jacob Fowler saved 0.78 goals above expected.",
+ "post": "Minnesota fired 45 shots and lost in overtime. Jacob Fowler stopped 42 of them. Our model's chance-by-chance view of the game is in the graphic.",
+ "alt": "Game recap graphic for Montréal 4, Minnesota 3 in overtime. Shows Minnesota with 45 shots on goal to Montréal's 20, and expected goals of 3.78 for Minnesota to 1.54 for Montréal. Deserve to Win meter: Minnesota 85%, Montréal 15%. Jacob Fowler saved 42 of 45 for Montréal, 0.78 goals above expected. J. Wallstedt saved 16 of 20 for Minnesota, 2.46 goals below expected. Unblocked shot attempts 63 to 29 for Minnesota.",
+ "calls": [
+  [
+   "85%",
+   "Minnesota's Deserve to Win percentage"
+  ],
+  [
+   "45-20",
+   "Shots on goal for Minnesota"
+  ],
+  [
+   "-2.46",
+   "Goals saved above expected for J. Wallstedt, 16 of 20"
+  ],
+  [
+   "63-29",
+   "Unblocked shot attempts, Minnesota over Montréal"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

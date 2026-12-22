@@ -1,0 +1,22 @@
+{
+  "x": "https://x.com/i/status/2134511283776938462",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n537uf5vgn2v",
+  "updated_at": "2026-12-20T04:48:44.459895+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "The story line repeats the graphic's kicker and deck almost word for word, so it adds nothing new.",
+      "\"Los Angeles had a 24% chance\" is loose. The graphic says it was the Lakers' low point in the third quarter, and a fan could read it as the pregame odds.",
+      "\"Denver turned the ball over three times in the final 1:46\" is not supported. The deck says Jokic and Murray combined for three turnovers, and the graphic says three Nuggets turnovers. The swings list shows only one Jokic bad pass in that stretch, so the count and who committed them can't be verified.",
+      "The caption never says the Lakers came back and won, and that is the hook.",
+      "rewrite rejected: number 8 not in the caption, facts or alt text",
+      "rewrite rejected: number 76 not in the caption, facts or alt text",
+      "Story restates the headline's teams loosely and says Denver turned the ball over three times, but the graphic and deck say Jokic and Murray combined for three turnovers. The graphic's swings list shows only one turnover (Jokic's bad pass at 1:46) in the final stretch, so 'three times' for the team is not checked.",
+      "The earlier rewrite used numbers (8, 76) that are not in the caption, facts or alt text, so they must be cut.",
+      "Story should use only checkable numbers: 24%, 1:48 left in the third, 22-6 record, and the 34% to 46% swing in the swings list."
+    ],
+    "before": "Game of the Night\n\nLakers 114, Nuggets 106\n\nLos Angeles had a 24% chance with 1:48 left in the third quarter. Then Denver turned the ball over three times in the final 1:46.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #LakeShow #MileHighBasketball",
+    "after": "Game of the Night\n\nLakers 114, Nuggets 106\n\nLos Angeles had a 24% win chance with 1:48 left in the third. Three Nuggets turnovers in the final 1:46 helped close it out, and the Lakers moved to 22-6.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #LakeShow #MileHighBasketball",
+    "model": "claude-sonnet-5-5"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4ymmumacm2c",
+  "updated_at": "2026-12-19T04:16:02.978807+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Anaheim's one even-strength goal is wrong as written: Myatovic's goal at 1st 19:22 was Anaheim's only even-strength goal, which is true, but the sentence adds nothing a fan can use and repeats the same point in a weaker form.",
+      "Calling it Anaheim's 'lone even-strength goal' reads as filler next to the stronger hook (all 3 Minnesota goals on the power play).",
+      "The closer 'Open the graphic for the faceoff count' is a generic call to action and does not give the surprising thing: Minnesota won 42 of 62 faceoffs, yet the graphic says the draws did not decide a game Anaheim led at one point.",
+      "Better hook available and checkable: Anaheim led the win chance at 58% in the second, and Minnesota's power play scored every goal."
+    ],
+    "before": "Wild 3, Ducks 2\n\nEvery Minnesota goal came on the power play. Anaheim's lone even-strength goal came in the first period. Open the graphic for the faceoff count.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #FlyTogether #MNWild",
+    "after": "Wild 3, Ducks 2\n\nAll three Minnesota goals came on the power play. Anaheim's win chance peaked at 58% in the second period before Boldy tied it and Eriksson Ek won it.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #FlyTogether #MNWild",
+    "model": "claude-sonnet-5-5"
+  },
+  "x": "https://x.com/i/status/2134140676958781653"
+}

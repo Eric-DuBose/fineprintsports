@@ -1,0 +1,177 @@
+{
+ "text": "Panthers 45, Bengals 20\n\nBryce Young threw four touchdowns on 31 passes. Tetairoa McMillan turned five catches into 171 yards. Cincinnati's tight ends had one catch for 4.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #KeepPounding #RuleTheJungle",
+ "alt": "The Fine Print NFL recap: Panthers 45, Bengals 20, Week 15. Win-probability chart, key plays, rarity meter, position-by-position matchups, unit-by-unit stats, and the verdict. Bryce Young threw for 340 yards and four touchdowns on 31 passes, two of them to Tetairoa McMillan in the first quarter. Given a 39% chance before kickoff, Carolina led 31-13 at halftime.",
+ "facts": {
+  "win": "CAR",
+  "lose": "CIN",
+  "score": {
+   "CAR": 45,
+   "CIN": 20
+  },
+  "pre_w": 0.3936639613819568,
+  "upset_rank": 33,
+  "min_w": 0.3500196765513285,
+  "colors": {
+   "CAR": "#0070ab",
+   "CIN": "#c23404"
+  },
+  "hero_auto": [
+   [
+    "+30",
+    "QB EDGE",
+    "Biggest gap at any position",
+    "CAR"
+   ],
+   [
+    "340",
+    "YOUNG PASSING YARDS",
+    "23 of 31, 340 yds, 4 TD",
+    "CAR"
+   ],
+   [
+    "33rd",
+    "BIGGEST UPSET OF 2026",
+    "CAR had a 39% pregame chance",
+    "CAR"
+   ],
+   [
+    "+25",
+    "MARGIN OF VICTORY",
+    "",
+    "CAR"
+   ]
+  ],
+  "turning": [
+   [
+    "Q1 10:41",
+    "Young to McMillan, 56-yd TD",
+    0.484,
+    0.10145333687144559
+   ],
+   [
+    "Q1 7:54",
+    "Burrow to Higgins, 42-yd TD",
+    0.556,
+    -0.11059511541004013
+   ],
+   [
+    "Q1 5:29",
+    "Young to McMillan, 19 yds",
+    0.459,
+    0.07635684692523464
+   ],
+   [
+    "Q1 4:15",
+    "Young to McMillan, 36-yd TD",
+    0.491,
+    0.10506553541561725
+   ],
+   [
+    "Q2 12:59",
+    "Burrow to Chase, 47 yds",
+    0.704,
+    -0.09364276160992757
+   ]
+  ],
+  "tp_title": "THE KNOCKOUT",
+  "tp_cap": "<b>The biggest swing:</b> with the game tied 7-7 in the first quarter, Young hit McMillan for a 36-yard touchdown, his second of the day. Carolina's win chance went from 49% to 60%, and the Panthers led the rest of the way.",
+  "phases": {
+   "OFFENSE": "CAR",
+   "DEFENSE": "CAR",
+   "SPECIAL TEAMS": "CAR"
+  },
+  "offe": {
+   "CAR": 0.49796947175879935,
+   "CIN": 0.08105270925559228
+  },
+  "defe": {
+   "CAR": 0.08105270925559228,
+   "CIN": 0.49796947175879935
+  },
+  "DW": 0.6723750000000001,
+  "potg": [
+   "Bryce Young",
+   "CAR",
+   0.5407015325260743,
+   31.64453813129,
+   "most impact on the winning side"
+  ],
+  "best_in_loss": [
+   "Tee Higgins",
+   "CIN",
+   0.13300768202739194,
+   6.218001949787142
+  ],
+  "ann": [
+   [
+    500,
+    1,
+    "07:54",
+    -0.111,
+    "(7:54) (Shotgun) 9-J.Burrow pass deep left to 5-T.Higgins for 42 yards, TOUCHDOWN."
+   ],
+   [
+    1214,
+    2,
+    "12:59",
+    -0.094,
+    "(12:59) (Shotgun) 9-J.Burrow pass deep right to 1-J.Chase to CAR 19 for 47 yards (24-W.Lee)."
+   ],
+   [
+    1842,
+    2,
+    "03:59",
+    0.06,
+    "(3:59) (Shotgun) 9-B.Young scrambles up the middle to CIN 3 for 9 yards (27-J.Battle; 6-B.Cook)."
+   ]
+  ],
+  "records": {
+   "CAR": "8-6",
+   "CIN": "9-5"
+  },
+  "streaks": {
+   "CAR": [
+    "W",
+    1
+   ],
+   "CIN": [
+    "W",
+    1
+   ]
+  },
+  "qc": {
+   "pass": true,
+   "fails": [],
+   "warns": []
+  },
+  "swing_ids": [
+   310,
+   500,
+   698,
+   792,
+   1214
+  ],
+  "dtw": {
+   "winner": 0.6723750000000001,
+   "xpts": {
+    "CAR": 22.398778003030053,
+    "CIN": 18.47885042390004
+   },
+   "margin_sd": 9.126490568531805,
+   "n_poss": 20
+  },
+  "deck": "Bryce Young threw for 340 yards and four touchdowns on 31 passes, two of them to Tetairoa McMillan in the first quarter. Given a 39% chance before kickoff, Carolina led 31-13 at halftime.",
+  "verdict": "Carolina won all three units, special teams barely."
+ },
+ "headline": "Panthers 45, Bengals 20",
+ "qc": {
+  "pass": true,
+  "fails": [],
+  "warns": []
+ },
+ "game_id": "2026_15_CIN_CAR",
+ "status": "auto",
+ "png": "NFL Recap CIN at CAR.png",
+ "png2": "NFL Eric Equation CIN at CAR.png",
+ "alt2": "The Eric Equation vs. The Math for Bengals at Panthers: the model picked Bengals 27, Panthers 24; Eric picked Bengals 41, Panthers 34; the final was Panthers 45, Bengals 20. Season, same games: Math 6-2, Eric 5-3."
+}

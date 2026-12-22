@@ -1,0 +1,79 @@
+{
+  "x": [
+    "https://x.com/i/status/2134785571327205533",
+    "https://x.com/i/status/2134785575890604431",
+    "https://x.com/i/status/2134785580164600304",
+    "https://x.com/i/status/2134785584447008851"
+  ],
+  "bluesky": [
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n54xqnwfkg2d",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n54xqpt4yh2l",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n54xqrhsjk2c",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n54xqtjpvk2c"
+  ],
+  "bsky_refs": [
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n54xqnwfkg2d",
+      "cid": "bafyreibggxsdlno54it6ykkw7w7kylwqr3c34dgajok5vgkqdkbesfpk6u"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n54xqpt4yh2l",
+      "cid": "bafyreiafio3sc6tlwdwzwbj43nmf4l5ey7kylwchxvm2fvilmrft6q43re"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n54xqrhsjk2c",
+      "cid": "bafyreidat6cefddq5dzcvup5t3ks7uavdoi355loum2duca763dzs7dumq"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n54xqtjpvk2c",
+      "cid": "bafyreibidye2v656ofd3klaq37bljlzwt4yhjxycfp47hg47agmndygxwa"
+    }
+  ],
+  "bluesky_done": true,
+  "updated_at": "2026-12-20T22:58:40.733332+00:00",
+  "copy_editor": [
+    {
+      "verdict": "FIX",
+      "problems": [
+        "Story says \"chances worth 33\", which is expected-goals jargon from the card headline that a casual fan can't read in one pass. \"Chances worth 33\" needs unpacking, so it should go.",
+        "Story opens by repeating the game and start time, which the head thread format doesn't need to restate and which duplicates the graphic's subhead.",
+        "The \"has scored 47 goals in December\" figure sits in the graphic headline, but the 47-and-33 pairing is a model comparison. The 33 is not backed by any fact in the table and can't be checked.",
+        "Story mixes the New Jersey 9-1 run with Nashville's 5-1 win, which is fine, but the stakes (Nashville can pass Utah into 3rd in the Central) is the real hook and is missing.",
+        "Early-season-style positioning language needed: Dec is positioning, so the stakes should be framed as 'would move into 3rd', not settled."
+      ],
+      "before": "🧵 1/4\nNashville at New Jersey, 7:00 PM ET at Prudential Center. New Jersey is 9-1 in its last 10 and has scored 47 goals in December from chances worth 33. Nashville won 5-1 at the Rangers on Friday.\n#Smashville #NJDevils #NHL",
+      "after": "🧵 1/4\n\nNew Jersey is 9-1 in its last 10 and has scored 47 goals in December. Nashville won 5-1 at the Rangers on Friday and can move past Utah into 3rd in the Central with a win.\n\n#Smashville #NJDevils #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "FIX",
+      "problems": [
+        "Story repeats the card's headline and subhead almost word for word, so it adds no hook beyond what the graphic already says.",
+        "\"Drawn 27 more power plays than it has taken penalties\" is a heavy sentence for a casual fan to parse in one read.",
+        "\"27th\" after Nashville's 11 blown leads is unclear. A fan may not know it means 27th of 32 and near the bottom."
+      ],
+      "before": "🧵 2/4\nNew Jersey is +17 in first-period goals, the best in the NHL, and has drawn 27 more power plays than it has taken penalties, also 1st. Nashville has lost 11 games after leading, 27th.\n#Smashville #NJDevils #NHL",
+      "after": "🧵 2/4\n\nNew Jersey is 10-2-0 in one-goal games, the best record in the NHL. Nashville has lost 11 games after leading, 27th in the league.\n\n#Smashville #NJDevils #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "FIX",
+      "problems": [
+        "Caption explains the model's metric as \"saves compared with the shots faced\", which is jargon-adjacent and wordy; the graphic's metric is saves versus expected, which a casual fan won't read from this phrasing.",
+        "The story restates the card's ranks and subtitle, so it has no hook of its own. The facts offer a checkable, surprising angle: New Jersey is 27-9-0 and 9-1 in its last 10, with goalies ranked 24th.",
+        "\"chance share\" is unclear to a casual fan and stands in for the xG model term."
+      ],
+      "before": "🧵 3/4\nNew Jersey ranks 4th in 5-on-5 shot share, chance share and goal share. Nashville is 25th, 19th and 22nd. Nashville's goalies are 14th in saves compared with the shots faced, New Jersey's 24th.\n#Smashville #NJDevils #NHL",
+      "after": "🧵 3/4\n\nNew Jersey is 4th in 5-on-5 shots and goals and is 9-1 in its last 10. Nashville is 25th in shot share and 22nd in goal share. Nashville's penalty kill is 1st at 90.0%, New Jersey's 28th.\n\n#Smashville #NJDevils #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "PASS",
+      "problems": [],
+      "before": "🧵 4/4\nNashville's penalty kill is 1st at 90%. New Jersey's is 28th at 73%. The power plays are even over the last 10, both at 30%, with Nashville's 8th this season and New Jersey's 17th.\n#Smashville #NJDevils #NHL",
+      "after": "🧵 4/4\nNashville's penalty kill is 1st at 90%. New Jersey's is 28th at 73%. The power plays are even over the last 10, both at 30%, with Nashville's 8th this season and New Jersey's 17th.\n#Smashville #NJDevils #NHL",
+      "model": "claude-sonnet-5-5"
+    }
+  ],
+  "x_done": true
+}

@@ -1,0 +1,113 @@
+{
+ "text": "Lightning 5, Maple Leafs 1\n\nToronto had more shots on goal, 34-31. Dennis Hildeby stopped 33 of 34 for Tampa Bay, and the graphic shows how far above expected that was.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #GoBolts #LeafsForever",
+ "text_bsky": "Lightning 5, Maple Leafs 1\n\nToronto had more shots on goal, 34-31. Dennis Hildeby stopped 33 of 34 for Tampa Bay, and the graphic shows how far above expected that was.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #GoBolts #LeafsForever",
+ "alt": "Scoreboard graphic for Tampa Bay at Toronto, final Tampa Bay 5, Toronto 1. Toronto had 34 shots on goal to Tampa Bay's 31. At 5-on-5, expected goals were 3.30 for Toronto and 2.09 for Tampa Bay. Dennis Hildeby saved 33 of 34 shots, 3.1 goals above expected. Deserve to Win meter: Toronto 56.1%, Tampa Bay 43.9%. Toronto's win chance peaked at 24% with 5:48 left in the first period.",
+ "game_id": "2026020570",
+ "png": "2026020570.png",
+ "facts": {
+  "game_id": 2026020570,
+  "final": "Lightning 5, Maple Leafs 1",
+  "winner": "Tampa Bay",
+  "loser": "Toronto",
+  "home": "Toronto",
+  "away": "Tampa Bay",
+  "game_of_the_night": false,
+  "records_after": {
+   "Tampa Bay": "20-11-4, 44 pts",
+   "Toronto": "12-19-6, 30 pts"
+  },
+  "shots_on_goal": {
+   "Tampa Bay": 31,
+   "Toronto": 34
+  },
+  "unblocked_shots": {
+   "Tampa Bay": 43,
+   "Toronto": 58
+  },
+  "xg_all": {
+   "Tampa Bay": 4.24,
+   "Toronto": 4.12
+  },
+  "xg_5v5": {
+   "Tampa Bay": 2.09,
+   "Toronto": 3.3
+  },
+  "deserve_to_win_pct": {
+   "Tampa Bay": 43.9,
+   "Toronto": 56.1
+  },
+  "pregame_win_chance_pct": {
+   "Tampa Bay": 62,
+   "Toronto": 38
+  },
+  "loser_peak_win_chance": {
+   "pct": 24,
+   "when": "5:48 left in the first"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   24,
+   13,
+   23,
+   9,
+   0,
+   0
+  ],
+  "offensive_zone_time_pct": {
+   "Tampa Bay": 48,
+   "Toronto": 52
+  },
+  "faceoffs_won": {
+   "Tampa Bay": 28,
+   "Toronto": 30
+  },
+  "faceoff_impact_win_chance_points_to_away": 0.8,
+  "power_plays_goals": {
+   "Tampa Bay": "5 (2)",
+   "Toronto": "2 (0)"
+  },
+  "goalies": {
+   "TOR": [
+    {
+     "name": "A. Stolarz",
+     "saves": 26,
+     "shots": 30,
+     "gsax": -0.25,
+     "pctile_vs_nhl_starts": 39
+    }
+   ],
+   "TBL": [
+    {
+     "name": "D. Hildeby",
+     "saves": 33,
+     "shots": 34,
+     "gsax": 3.12,
+     "pctile_vs_nhl_starts": 99
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Nikita Kucherov",
+    "team": "TBL",
+    "game_score": 2.8,
+    "line": "2 goals, 1 assist, 1.15 individual xG, 6 shots"
+   },
+   {
+    "name": "Dennis Hildeby",
+    "team": "TBL",
+    "game_score": 2.55,
+    "line": "33 saves on 34 shots, +3.1 goals saved above expected"
+   },
+   {
+    "name": "Victor Hedman",
+    "team": "TBL",
+    "game_score": 1.8,
+    "line": "2 goals, 0.50 individual xG, 2 shots"
+   }
+  ]
+ },
+ "headline": "Lightning 5, Maple Leafs 1",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude"
+}

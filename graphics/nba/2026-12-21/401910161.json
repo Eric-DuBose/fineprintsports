@@ -1,0 +1,100 @@
+{
+ "text": "Magic 136, Kings 103\n\nSacramento came in 4-24. Desmond Bane scored 30 for Orlando, and Jalen Suggs added 11 assists.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #MakeItMagic #LightTheBeam",
+ "alt": "The Fine Print NBA recap: Magic 136, Kings 103. Win-chance chart with the biggest swings, how rare the game was this season, every shot in order by quarter, deserved-to-win from shot quality, and each team's rotation. Orlando outscored Sacramento 41-27 in the third quarter, including a 16-0 run, and won 136-103. Desmond Bane scored 30 and Jalen Suggs had 11 assists, while our model had Orlando at an 81% chance before tip.",
+ "gotn": false,
+ "facts": {
+  "game": "401910161",
+  "date": "2026-12-21",
+  "score": {
+   "ORL": 136,
+   "SAC": 103
+  },
+  "pregame_home": 0.81,
+  "pregame_margin_home": 10,
+  "pregame_injuries": {
+   "ORL": [
+    [
+     "Franz Wagner",
+     "out",
+     1
+    ],
+    [
+     "Paolo Banchero",
+     "out",
+     1
+    ]
+   ],
+   "SAC": []
+  },
+  "low": [
+   0.7611159716933753,
+   "Q1 10:48",
+   -2
+  ],
+  "four_factors": {
+   "efg": 28.96589331447702,
+   "tovr": 3.9240894948124194,
+   "orbr": -4.0877428125171615,
+   "ftr": 4.430732387218426
+  },
+  "fine_print_margin": {
+   "team": "ORL",
+   "points": 6.9
+  },
+  "luck3": {
+   "ORL": 12.376578036844242,
+   "SAC": -4.816215205261678
+  },
+  "luckft": {
+   "ORL": -0.6258331031967721,
+   "SAC": -1.8500349706299453
+  },
+  "win": "ORL",
+  "lose": "SAC",
+  "nick": {
+   "ORL": "Magic",
+   "SAC": "Kings"
+  },
+  "gotn": false,
+  "records": {
+   "ORL": "15-13",
+   "SAC": "4-24"
+  },
+  "line_scores": {
+   "ORL": "38|32|41|25",
+   "SAC": "24|25|27|27"
+  },
+  "biggest_runs": [
+   "16-0 ORL Q3 5:36 to Q3 2:31",
+   "8-0 ORL Q1 9:03 to Q1 7:56",
+   "8-0 ORL Q1 3:33 to Q1 2:21"
+  ],
+  "cold_spells": {
+   "ORL": [
+    4,
+    "Q2 3:05",
+    "Q2 0:31"
+   ],
+   "SAC": [
+    6,
+    "Q3 5:20",
+    "Q3 2:16"
+   ]
+  },
+  "expected_points": {
+   "ORL": 119.2,
+   "SAC": 112.2
+  },
+  "rarity_top_pct": {
+   "p_low": 95.3,
+   "p_late": 96.3,
+   "p_big": 96.7,
+   "p_swing": 97.9
+  },
+  "deck": "Orlando outscored Sacramento 41-27 in the third quarter, including a 16-0 run, and won 136-103. Desmond Bane scored 30 and Jalen Suggs had 11 assists, while our model had Orlando at an 81% chance before tip.",
+  "kicker": "Orlando's 16-0 run in the third decided it"
+ },
+ "headline": "Magic 136, Kings 103",
+ "png": "NBA Recap SAC at ORL.png",
+ "status": "auto"
+}

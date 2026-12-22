@@ -1,7 +1,7 @@
 """Season history: replay every game from opening night and store a daily snapshot.
 
 Inputs
-  data/raw/hr_games_*.psv   full-season log (Date|Visitor|G|Home|G|OT/SO), plus data/games_*.csv daily files
+  nhl/game/data/games_<season>.csv   every game, from the NHL feed (refreshed each morning by the NHL daily data workflow)
 Outputs
   data/history/games.csv           one row per game (date, away, home, goals, decision)
   data/history/daily_standings.csv one row per team per date: official + 3-2-1 standings, playoff status, streak, L10
@@ -15,32 +15,12 @@ import build
 
 ROOT = pathlib.Path(__file__).parent
 OUT = ROOT / "data/history"
-NAMES = {
-    "Anaheim Ducks": "ANA", "Boston Bruins": "BOS", "Buffalo Sabres": "BUF", "Calgary Flames": "CGY",
-    "Carolina Hurricanes": "CAR", "Chicago Blackhawks": "CHI", "Colorado Avalanche": "COL",
-    "Columbus Blue Jackets": "CBJ", "Dallas Stars": "DAL", "Detroit Red Wings": "DET", "Edmonton Oilers": "EDM",
-    "Florida Panthers": "FLA", "Los Angeles Kings": "LAK", "Minnesota Wild": "MIN", "Montreal Canadiens": "MTL",
-    "Nashville Predators": "NSH", "New Jersey Devils": "NJD", "New York Islanders": "NYI",
-    "New York Rangers": "NYR", "Ottawa Senators": "OTT", "Philadelphia Flyers": "PHI",
-    "Pittsburgh Penguins": "PIT", "San Jose Sharks": "SJS", "Seattle Kraken": "SEA", "St. Louis Blues": "STL",
-    "Tampa Bay Lightning": "TBL", "Toronto Maple Leafs": "TOR", "Utah Mammoth": "UTA",
-    "Vancouver Canucks": "VAN", "Vegas Golden Knights": "VGK", "Washington Capitals": "WSH", "Winnipeg Jets": "WPG",
-}
 
 
-def load_games():
-    games = {}
-    for p in sorted(glob.glob(str(ROOT / "data/raw/hr_games_*.psv"))):
-        for line in open(p):
-            d, v, vg, h, hg, x = line.rstrip("\n").split("|")
-            games[(d, NAMES[v], NAMES[h])] = dict(date=d, away=NAMES[v], home=NAMES[h], ag=int(vg), hg=int(hg),
-                                                  dec=x or "REG")
-    for p in sorted(glob.glob(str(ROOT / "data/games_*.csv"))):  # daily files fill in anything newer
-        for r in csv.DictReader(open(p)):
-            games.setdefault((r["date"], r["away"], r["home"]), dict(
-                date=r["date"], away=r["away"], home=r["home"], ag=int(r["away_goals"]),
-                hg=int(r["home_goals"]), dec=r["decision"]))
-    return sorted(games.values(), key=lambda g: g["date"])
+def load_games(through=None):
+    """Every finished game of the season, from the NHL feed (nhl_feed.py)."""
+    import nhl_feed
+    return nhl_feed.feed_games(through)
 
 
 def blank_rows(template):
@@ -67,7 +47,7 @@ def main():
     official = {t["team"]: t for t in build.load_csv(latest)}
     rows = blank_rows(official.values())
     by = {t["team"]: t for t in rows}
-    games = load_games()
+    games = load_games(pathlib.Path(latest).stem[-10:])      # no further than the newest snapshot
     results = defaultdict(list)  # team -> list of 'W'/'L'/'O' in order
     OUT.mkdir(parents=True, exist_ok=True)
     with open(OUT / "games.csv", "w", newline="") as f:

@@ -1,0 +1,20 @@
+{
+ "kicker": "THE GIANTS SCORED 21 STRAIGHT AFTER HALFTIME",
+ "deck": "Down 10–0, the Giants saw their win chance fall to 12%. They scored 21 straight after halftime, and their defense took the ball from Sanders three times, twice at or inside the Giants' 21.",
+ "post": "Down 10–0, the Giants' win chance fell to 12%. They scored the next 21 points. A 32-yard catch late in the third quarter moved it more than any touchdown.",
+ "verdict": "The Giants' defense and run game won this one.",
+ "turning_caption": "<b>The biggest swing:</b> down 10–7 late in the third, McCarthy hit Nabers for 32 yards to the Cleveland 23. The Giants' win chance went from 41% to 60% (+19 points). Tracy's 13-yard touchdown run early in the fourth gave them the lead for good.",
+ "phase": {
+  "OFFENSE": "Giants added +0.27 expected points per play to the Browns' −0.14. Skattebo and Tracy ran 30 times for 169 yards.",
+  "DEFENSE": "Giants had 3 takeaways and 2 sacks. Two takeaways came at or inside their own 21, one at the goal line.",
+  "SPECIAL TEAMS": "Szmyt went 2 for 2; Sauls had a 40-yard try blocked. Giants had 77 return yards to the Browns' 11."
+ },
+ "written_by": "claude-opus-5-5",
+ "swing_ids": [
+  108,
+  1080,
+  2812,
+  2980,
+  3171
+ ]
+}

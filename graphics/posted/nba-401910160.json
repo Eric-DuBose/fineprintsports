@@ -1,0 +1,22 @@
+{
+  "x": "https://x.com/i/status/2135204088640110593",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n57zp2kk4p2v",
+  "updated_at": "2026-12-22T02:41:41.825138+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Story is two stat lines with no hook and doesn't say what happened or why to open the graphic.",
+      "Merrill's 26 points is checkable in the graphic, but the story gives no reason it matters. The graphic shows he moved the win chance most (+35 points).",
+      "Towns line is accurate (22 pts, 19 reb, 4 TO) but reads as a box score, and the 4 turnovers add nothing without context.",
+      "rewrite rejected: over length: 283 > 280",
+      "rewrite rejected: number 35 not in the caption, facts or alt text",
+      "rewrite rejected: over 280 characters",
+      "Story is a stat line with no hook. It never says why the game is worth opening.",
+      "Earlier rewrite used 35, which is not in the caption, facts or alt text, and ran over the length limit.",
+      "Towns line (22 points, 19 rebounds, 4 turnovers) is correct, but the turnovers are already in the graphic's deck, so it adds little."
+    ],
+    "before": "Game of the Night\n\nCavaliers 107, Knicks 100\n\nSam Merrill scored 26 points for Cleveland. Karl-Anthony Towns had 22 points, 19 rebounds and 4 turnovers for New York.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #LetEmKnow #NewYorkForever",
+    "after": "Game of the Night\n\nCavaliers 107, Knicks 100\n\nSam Merrill scored 26 for Cleveland, the most on either side. Karl-Anthony Towns had 22 points and 19 rebounds for New York, but the Cavaliers pulled away late.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #LetEmKnow #NewYorkForever",
+    "model": "claude-sonnet-5-5"
+  }
+}

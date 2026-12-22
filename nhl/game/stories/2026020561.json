@@ -1,0 +1,25 @@
+{
+ "fine_print": "New York had 58% of the offensive-zone time and took as many unblocked shot attempts as Nashville, 34 each. Nashville turned 3.48 expected goals (xG) into five goals.",
+ "vt": "Replaying every shot at league-average goaltending, Nashville wins 56.3% of the time. The Predators turned 3.48 expected goals into five, and Saros stopped 18 of 19 shots.",
+ "post": "New York's win chance was 58% with 4:30 left in the second. Nashville scored the next four goals. The graphic shows how fast it flipped.",
+ "alt": "Recap graphic for Nashville 5, New York 1. The Deserve to Win meter gives Nashville 56.3% and New York 43.7%. Expected goals are 3.48 for Nashville and 2.19 for New York. Unblocked shot attempts are tied at 34 each. New York had 58% of offensive-zone time. Korpisalo made 18 saves on 22 shots, and Saros made 18 on 19.",
+ "calls": [
+  [
+   "58%",
+   "New York's share of offensive-zone time"
+  ],
+  [
+   "34-34",
+   "Unblocked shot attempts, dead even"
+  ],
+  [
+   "-1.45",
+   "Goals saved above expected, Korpisalo on 22 shots"
+  ],
+  [
+   "3.48",
+   "Expected goals for Nashville, vs. 2.19 for New York"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

@@ -1,0 +1,114 @@
+{
+ "text": "Blue Jackets 4, Flyers 3 (OT)\n\nPhiladelphia's win chance hit 98% with 0:42 left. Columbus still won, in overtime. The graphic tracks every swing.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #CBJ #LetsGoFlyers",
+ "text_bsky": "Blue Jackets 4, Flyers 3 (OT)\n\nPhiladelphia's win chance hit 98% with 0:42 left. Columbus still won, in overtime. The graphic tracks every swing.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #CBJ #LetsGoFlyers",
+ "alt": "Recap graphic for Blue Jackets 4, Flyers 3 (OT). It charts Philadelphia's win chance, which peaked at 98% with 0:42 left. Columbus wins 52.5% of the time when every shot is replayed at league-average goaltending. Columbus had 29 shots on goal to 20 and 2.43 expected goals to 2.27. Adam Fantilli scored twice, including the overtime winner.",
+ "game_id": "2026020587",
+ "png": "2026020587.png",
+ "facts": {
+  "game_id": 2026020587,
+  "final": "Blue Jackets 4, Flyers 3 (OT)",
+  "winner": "Columbus",
+  "loser": "Philadelphia",
+  "home": "Philadelphia",
+  "away": "Columbus",
+  "game_of_the_night": false,
+  "records_after": {
+   "Columbus": "16-17-1, 33 pts",
+   "Philadelphia": "15-17-6, 36 pts"
+  },
+  "shots_on_goal": {
+   "Columbus": 29,
+   "Philadelphia": 20
+  },
+  "unblocked_shots": {
+   "Columbus": 37,
+   "Philadelphia": 31
+  },
+  "xg_all": {
+   "Columbus": 2.43,
+   "Philadelphia": 2.27
+  },
+  "xg_5v5": {
+   "Columbus": 2.04,
+   "Philadelphia": 1.72
+  },
+  "deserve_to_win_pct": {
+   "Columbus": 52.5,
+   "Philadelphia": 47.5
+  },
+  "pregame_win_chance_pct": {
+   "Columbus": 47,
+   "Philadelphia": 53
+  },
+  "loser_peak_win_chance": {
+   "pct": 98,
+   "when": "0:42 left"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   68,
+   85,
+   72,
+   89,
+   81,
+   52,
+   0
+  ],
+  "offensive_zone_time_pct": {
+   "Columbus": 48,
+   "Philadelphia": 52
+  },
+  "faceoffs_won": {
+   "Columbus": 25,
+   "Philadelphia": 27
+  },
+  "faceoff_impact_win_chance_points_to_away": 12.3,
+  "power_plays_goals": {
+   "Columbus": "1 (0)",
+   "Philadelphia": "1 (1)"
+  },
+  "goalies": {
+   "PHI": [
+    {
+     "name": "J. Woll",
+     "saves": 25,
+     "shots": 29,
+     "gsax": -1.57,
+     "pctile_vs_nhl_starts": 14
+    }
+   ],
+   "CBJ": [
+    {
+     "name": "C. Talbot",
+     "saves": 17,
+     "shots": 20,
+     "gsax": -0.73,
+     "pctile_vs_nhl_starts": 28
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Adam Fantilli",
+    "team": "CBJ",
+    "game_score": 2.0,
+    "line": "2 goals, 0.45 individual xG, 3 shots"
+   },
+   {
+    "name": "Denton Mateychuk",
+    "team": "CBJ",
+    "game_score": 1.7,
+    "line": "2 assists, 0.04 individual xG, 2 shots"
+   },
+   {
+    "name": "Christian Dvorak",
+    "team": "PHI",
+    "game_score": 1.51,
+    "line": "1 goal, 1 assist, 0.25 individual xG, 2 shots"
+   }
+  ]
+ },
+ "headline": "Blue Jackets 4, Flyers 3 (OT)",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude"
+}

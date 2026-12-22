@@ -1,0 +1,17 @@
+{
+  "x": "https://x.com/i/status/2134888649099735476",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n55tnpw4jt2z",
+  "updated_at": "2026-12-21T05:48:15.045271+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "\"Max Strus hit back-to-back 23-foot threes in the third quarter\" is wrong. The graphic's swings list shows Strus's 23-foot threes at Q3 5:14 and Q3 4:24, and between them the Clippers had their own 9-0 run to 5:14. They were not back-to-back, and they moved the Pacers' win chance down (73% to 66%, then 70% to 63%), which the line does not make clear.",
+      "The strus shots were Clippers-side swings against Indiana, so leading with them buries the real hook and misleads a casual fan.",
+      "\"Indiana answered\" implies the 9-0 run was a reply to Strus, which the data does not support.",
+      "The story repeats the headline run from the graphic kicker without adding the one open-the-graphic detail, such as the Pacers' lowest win chance of 54% at Q2 1:00 or Siakam's 24 points."
+    ],
+    "before": "Pacers 132, Clippers 124\n\nMax Strus hit back-to-back 23-foot threes in the third quarter. Indiana answered with a 9-0 run late in the fourth.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #YesCers #ClipperNation",
+    "after": "Pacers 132, Clippers 124\n\nIndiana trailed in the third, then closed on a 9-0 run from 4:28 to 1:35 of the fourth. Pascal Siakam led the Pacers with 24 points.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #YesCers #ClipperNation",
+    "model": "claude-sonnet-5-5"
+  }
+}

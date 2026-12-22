@@ -1,0 +1,116 @@
+{
+ "text": "Trail Blazers 119, Hornets 108\n\nPortland's win chance was 1% with 7 seconds left. Toumani Camara hit a three with 3 seconds left to tie it, then another in overtime.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #RipCity #HiveMentality",
+ "alt": "The Fine Print NBA recap: Trail Blazers 119, Hornets 108. Win-chance chart with the biggest swings, how rare the game was this season, every shot in order by quarter, deserved-to-win from shot quality, and each team's rotation. Portland beat Charlotte 119-108 in overtime after its win chance fell to 1% with 7 seconds left in regulation. Toumani Camara scored 23 and made four threes from the last 4:04 of regulation through overtime.",
+ "gotn": false,
+ "facts": {
+  "game": "401910145",
+  "date": "2026-12-19",
+  "score": {
+   "CHA": 108,
+   "POR": 119
+  },
+  "pregame_home": 0.39,
+  "pregame_margin_home": -3,
+  "pregame_injuries": {
+   "CHA": [
+    [
+     "Kon Knueppel",
+     "out",
+     1
+    ],
+    [
+     "Coby White",
+     "missed last 1",
+     1
+    ],
+    [
+     "Brandon Miller",
+     "day-to-day",
+     1
+    ]
+   ],
+   "POR": [
+    [
+     "Jrue Holiday",
+     "out",
+     1
+    ],
+    [
+     "Damian Lillard",
+     "out",
+     1
+    ]
+   ]
+  },
+  "low": [
+   0.007721281609367692,
+   "Q4 0:07",
+   3
+  ],
+  "four_factors": {
+   "efg": 13.340225548558214,
+   "tovr": -10.89987990289154,
+   "orbr": 11.900083244627712,
+   "ftr": -0.43504925643074094
+  },
+  "fine_print_margin": {
+   "team": "POR",
+   "points": 6.2
+  },
+  "luck3": {
+   "CHA": -1.504003859141342,
+   "POR": 10.298311625663288
+  },
+  "luckft": {
+   "CHA": 1.6588980142266436,
+   "POR": -3.700755939287191
+  },
+  "win": "POR",
+  "lose": "CHA",
+  "nick": {
+   "CHA": "Hornets",
+   "POR": "Trail Blazers"
+  },
+  "gotn": false,
+  "records": {
+   "CHA": "9-18",
+   "POR": "17-11"
+  },
+  "line_scores": {
+   "CHA": "20|36|27|23|2",
+   "POR": "26|23|32|25|13"
+  },
+  "biggest_runs": [
+   "10-0 POR OT 4:07 to OT 0:26",
+   "8-0 CHA Q4 2:49 to Q4 0:07",
+   "7-0 CHA Q1 6:45 to Q1 5:52"
+  ],
+  "cold_spells": {
+   "CHA": [
+    7,
+    "Q1 9:50",
+    "Q1 6:47"
+   ],
+   "POR": [
+    7,
+    "Q1 10:26",
+    "Q1 4:26"
+   ]
+  },
+  "expected_points": {
+   "CHA": 113.7,
+   "POR": 119.9
+  },
+  "rarity_top_pct": {
+   "p_low": 1.0,
+   "p_late": 3.1,
+   "p_big": 3.4,
+   "p_swing": 1.0
+  },
+  "deck": "Portland beat Charlotte 119-108 in overtime after its win chance fell to 1% with 7 seconds left in regulation. Toumani Camara scored 23 and made four threes from the last 4:04 of regulation through overtime.",
+  "kicker": "Toumani Camara's late threes decided it"
+ },
+ "headline": "Trail Blazers 119, Hornets 108",
+ "png": "NBA Recap POR at CHA.png",
+ "status": "held: fits on the page"
+}

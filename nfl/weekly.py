@@ -34,6 +34,7 @@ CONF_OF = {t: d[:3] for t, d in DIV_OF.items()}
 # official team slogan hashtags: one table for every NFL post (nfl/run.py)
 sys.path.insert(0, str(ROOT))
 from run import TAG  # noqa: E402
+from inks import game_inks  # noqa: E402
 
 PAPER, INK = "#F4EFE6", "#1A1612"
 TEAMS = pd.read_csv(ROOT / "ref/teams.csv").sort_values("season").drop_duplicates("team", keep="last").set_index("team")
@@ -48,47 +49,10 @@ def _lum(rgb):
     r, g, b = map(f, rgb); return .2126 * r + .7152 * g + .0722 * b
 def _con(a, b): la, lb = sorted([_lum(_hx(a)), _lum(_hx(b))], reverse=True); return (la + .05) / (lb + .05)
 def _hued(c): r, g, b = _hx(c); return max(r, g, b) - min(r, g, b) >= .08
-def _lab(c):
-    r, g, b = [(v / 12.92 if v <= .04045 else ((v + .055) / 1.055) ** 2.4) for v in _hx(c)]
-    x, y, z = (.4124 * r + .3576 * g + .1805 * b) / .95047, .2126 * r + .7152 * g + .0722 * b, (.0193 * r + .1192 * g + .9505 * b) / 1.08883
-    f = lambda t: t ** (1 / 3) if t > .008856 else 7.787 * t + 16 / 116
-    return (116 * f(y) - 16, 500 * (f(x) - f(y)), 200 * (f(y) - f(z)))
-def delta_e(a, b): return math.dist(_lab(a), _lab(b))
 
-
-def ink_hex(c):
-    if not _hued(c):
-        return INK
-    r, g, b = _hx(c); h, l, s = colorsys.rgb_to_hls(r, g, b)
-    if _lum((r, g, b)) < .012 and s > .15: l = max(l, .26)
-    hexc = lambda: "#%02x%02x%02x" % tuple(int(v * 255) for v in colorsys.hls_to_rgb(h, l, s))
-    while _con(hexc(), PAPER) < 4.5 and l > .05: l -= .02
-    return hexc()
-
-
-def pair_colors(a, h, min_de=32):
-    """Display colors for the two teams in one game. When their usual colors look alike (Chiefs and Bengals, Falcons and
-    Browns), switch the team that needs the smaller change to one of its secondary colors so the two can be told apart."""
-    def opts(t):
-        o = [ink(t)]
-        for k in ("color2", "color3", "color4"):
-            c = TC[k].get(t)
-            if isinstance(c, str) and c.startswith("#"):
-                v = ink_hex(c)
-                if v not in o: o.append(v)
-        if INK not in o: o.append(INK)
-        return o
-    A, H = opts(a), opts(h)
-    if delta_e(A[0], H[0]) >= min_de:
-        return A[0], H[0]
-    best = None
-    for i, ca in enumerate(A):
-        for j, ch in enumerate(H):
-            de = delta_e(ca, ch)
-            if de >= min_de:
-                key = ((i > 0) + (j > 0), i + j, -de)
-                if best is None or key < best[0]: best = (key, ca, ch)
-    return (best[1], best[2]) if best else (A[0], H[-1] if delta_e(A[0], H[-1]) > delta_e(A[0], H[0]) else H[0])
+def pair_colors(a, h):
+    """Display colors for the two teams in one game: their usual colors unless those clash (team_colors.py has the rule)."""
+    return game_inks(a, h, usual=ink)
 
 
 def ink(t):
@@ -207,8 +171,9 @@ def fpct(p): return f"{p:.3f}".lstrip("0") if p < 1 else "1.000"
 def signed(x, nd=0): return f"{x:+.{nd}f}".replace("-", "−") if round(x, nd) else "0"
 LOGO_DIR = REPO / "assets/logos/nfl"
 USE_LOGOS = __import__("os").environ.get("FP_LOGOS", "1") != "0"   # FP_LOGOS=0 renders the old no-logo look for before/after
-def logo(t):
-    f = LOGO_DIR / f"{t}.png"
+def logo(t, full=False):
+    """full=True: the uncropped logo (the standings, approved by Eric Dec 22 2026)."""
+    f = (REPO / "assets/logos/nfl_full" if full else LOGO_DIR) / f"{t}.png"
     return f'<img class="lg" src="{f.as_uri()}" alt="">' if USE_LOGOS and f.exists() else ""
 def nm(t, italic=True):
     return f'<b class="tn" style="color:{ink(t)}">{html.escape(NICK[t])}</b>'
@@ -254,14 +219,21 @@ def team_stats(stats_csv, games):
     return out
 
 
-FIT_JS = """<script>addEventListener('load',()=>setTimeout(()=>{const bad=[];
+# Long names ("Commanders by 5.5", "Commanders (6-6-1)") step down in size until they fit their column; the schedule page
+# then fails the render if any still touches the next one.
+FIT_JS = """<script>addEventListener('load',()=>{const cells=[...document.querySelectorAll('.g .tl>div,.g .stk>div,.g .pk')];
+const wide=e=>{const c=(e.closest('.stk,.tl')||e).getBoundingClientRect(),r=document.createRange();r.selectNodeContents(e);
+const b=r.getBoundingClientRect();return b.width&&(b.right>c.right-3||b.left<c.left+(e.closest('.tl')?0:3))};
+cells.forEach(e=>{const parts=[e,...e.querySelectorAll('b,.rc')];for(let k=0;k<14&&wide(e);k++)
+parts.forEach(p=>{p.style.fontSize=(parseFloat(getComputedStyle(p).fontSize)*.98)+'px'})});
+setTimeout(()=>{const bad=cells.filter(wide).map(e=>'cell too wide '+e.textContent.slice(0,30));
 document.querySelectorAll('.top').forEach(t=>{const k=[...t.children].filter(e=>e.getBoundingClientRect().width>0);
 for(let i=0;i<k.length;i++){const a=k[i].getBoundingClientRect();
 if(a.right>t.getBoundingClientRect().right+1||a.left<t.getBoundingClientRect().left-1)bad.push('overflow '+k[i].className+k[i].tagName);
 if(k[i].scrollWidth>k[i].clientWidth+1)bad.push('clipped '+k[i].tagName);
 for(let j=i+1;j<k.length;j++){const b=k[j].getBoundingClientRect();
 if(a.left<b.right-1&&b.left<a.right-1&&a.top<b.bottom-1&&b.top<a.bottom-1)bad.push('overlap '+k[i].tagName+'/'+k[j].tagName+' '+k[i].textContent.slice(0,20))}}});
-document.body.setAttribute('data-fit-problems',bad.join('; '))},300))</script>"""
+document.body.setAttribute('data-fit-problems',bad.join('; '))},300)})</script>"""
 
 
 def shot(body, out, css_extra="", h_px=1500, w_px=1200):
@@ -298,7 +270,19 @@ footer{font-size:12px;color:#3B342C;margin-top:auto;padding-top:10px;border-top:
 .sb.out{border-color:transparent;color:#8A8074;font-weight:700}
 """
 
-ST_CSS = """
+ST_CSS = """/* one font, dark text on every row, plain Super Bowl odds (approved by Eric, Dec 22 2026) */
+.card *{font-family:Inter,sans-serif}.mast *,.wm{font-family:inherit}
+b.tn{font-family:Inter,sans-serif!important}
+.oh span{font-family:Inter,sans-serif!important}
+.card td{letter-spacing:-.025em}td.tm{padding-right:8px!important}.card tr.out td:first-child,.card tr.out td:first-child *{color:#1A1612!important;opacity:1!important}.sbn{font-weight:800!important;font-size:19px!important}
+tr td.dif.pos,tr td.stk.w{color:#1E7A4C!important}tr td.dif.neg,tr td.stk.l,tr td.prj,tr.out td.prj{color:#B4361B!important}
+td.num,td.rec,td.po,.dh .eyebrow,th,.conf,tr.out td,footer{color:#1A1612!important}
+th.fp{color:#B4361B!important}
+tr.lead td.tm b.tn{font-style:normal!important}
+b.tn{letter-spacing:-.01em}td.tm b.tn{font-size:16px!important}
+.mid{font-size:34px!important}h1{letter-spacing:-.03em!important}
+.odds .oh span{font-style:normal!important}
+
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:0 26px}
 .conf{font:800 13px Inter;letter-spacing:.16em;color:#3B342C;border-top:4px solid var(--ink);padding:8px 2px 0}
 .dh{display:flex;justify-content:space-between;align-items:flex-end;padding:5px 2px 3px;border-bottom:1px solid var(--ink);margin-top:4px}
@@ -328,9 +312,6 @@ tr.out td{background-color:#1A16120D}
 .ocols table td{font-size:14.5px}
 .ocols td.tm b.tn{font-size:15.5px}
 .ocols th.l{text-align:left;padding-left:4px}
-.dot{position:relative;height:14px;width:150px;margin:0 auto;border-bottom:1px solid #1A161240}
-.dot i{position:absolute;top:1px;width:11px;height:11px;border-radius:50%;margin-left:-5px}
-.dot em{position:absolute;right:0;top:-3px;font:800 13px Inter;font-style:normal;color:var(--ink)}
 .k1,.k5{display:inline-block;min-width:16px;text-align:center;font:800 10px Inter;border:1.5px solid var(--ink);margin-right:5px}
 .k5{border-color:#A87A12;color:#7A5A0E;background:#D4A02A26}
 """
@@ -399,7 +380,7 @@ ST2_CSS = """
 """
 
 N_SIM = 10000
-SCENARIOS_LIVE = False
+SCENARIOS_LIVE = False      # retired by Eric, Dec 22 2026: keep off
 BIG_CSS = """
 .card{width:1440px;height:1800px}
 .hdr,.g{grid-template-columns:52px 270px repeat(6,76px) 124px 160px 150px 148px}
@@ -449,7 +430,7 @@ def model_note(R):
 
 def pc(x, nd=0):
     v = x * 100
-    if v >= 99.95: return "100%" if nd == 0 and v >= 99.5 else ">99.9%"
+    if x < 1 and v >= (99.5 if nd == 0 else 99.95): return ">99%" if nd == 0 else ">99.9%"   # 100% only when every simulation agrees
     if 0 < v < (0.5 if nd == 0 else 0.05): return "<1%" if nd == 0 else "<0.1%"
     return f"{v:.{nd}f}%"
 
@@ -478,7 +459,7 @@ def standings(games_csv, date, out):
         s = R["seed"]; t = TM[R["team"]]
         dcls = "pos" if R["diff"] > 0 else "neg" if R["diff"] < 0 else ""
         scls = "w" if R["streak"].startswith("W") else "l" if R["streak"].startswith("L") else ""
-        return (f'<tr class="{"lead" if first else ""}{"" if s and s <= 7 else " out"}"><td class="sd">{badge(R)}</td><td class="tm"><span class="tw">{logo(R["team"])}{nm(R["team"])}</span></td>'
+        return (f'<tr class="{"lead" if first else ""}{"" if s and s <= 7 else " out"}"><td class="sd">{badge(R)}</td><td class="tm"><span class="tw">{logo(R["team"], full=True)}{nm(R["team"])}</span></td>'
                 f'<td class="rec">{wl(R)}</td><td class="pct">{fpct(R["pct"])}</td>'
                 f'<td class="num">{R["dw"]}-{R["dl"]}{"-" + str(R["dt"]) if R["dt"] else ""}</td>'
                 f'<td class="num">{R["pf"]:.0f}</td><td class="num">{R["pa"]:.0f}</td>'
@@ -493,14 +474,15 @@ def standings(games_csv, date, out):
                 f'<th>W-L</th><th>PCT</th><th>DIV</th><th>PF</th><th>PA</th><th>DIFF</th><th>STRK</th>'
                 f'<th class="fp">PROJ</th><th class="fp">PLAYOFFS</th></tr></thead><tbody>{"".join(row(R, i == 0) for i, R in enumerate(rows))}</tbody></table>')
 
+    # nine rows a side, fewer once a conference has fewer teams that can still win it (never a row of zeros)
+    n_odds = min(9, *(sum(TM[t]["sb"] > 0 for t in TM if CONF_OF[t] == c) for c in ("AFC", "NFC")))
+
     def odds(c):
-        ts = sorted([t for t in TM if CONF_OF[t] == c], key=lambda t: -TM[t]["sb"])[:9]
-        mx = max(TM[t]["sb"] for t in ts) or 1
+        ts = sorted([t for t in TM if CONF_OF[t] == c], key=lambda t: -TM[t]["sb"])[:n_odds]
         rows = "".join(
-            f'<tr><td class="tm">{nm(t)}</td><td class="num">{pc(TM[t]["playoffs"])}</td><td class="num">{pc(TM[t]["division"])}</td>'
+            f'<tr><td class="tm"><span class="tw">{logo(t, full=True)}{nm(t)}</span></td><td class="num">{pc(TM[t]["playoffs"])}</td><td class="num">{pc(TM[t]["division"])}</td>'
             f'<td class="num">{pc(TM[t]["seed1"])}</td><td class="num">{pc(TM[t]["conf"])}</td>'
-            f'<td><div class="dot"><i style="left:{TM[t]["sb"] / mx * 62:.0f}%;background:{ink(t)}"></i>'
-            f'<em>{pc(TM[t]["sb"])}</em></div></td></tr>' for t in ts)
+            f'<td class="sbn" style="color:{ink(t)}!important">{pc(TM[t]["sb"])}</td></tr>' for t in ts)
         return (f'<div><table><thead><tr><th class="l">{c}</th><th>PLAYOFFS</th><th>DIVISION</th><th>#1 SEED</th><th>CONF.</th>'
                 f'<th class="fp">SUPER BOWL</th></tr></thead><tbody>{rows}</tbody></table></div>')
 
@@ -513,7 +495,7 @@ def standings(games_csv, date, out):
         <span>Odds from {N_SIM:,} simulations of the rest of the season and the playoffs</span></div>
         <div class="ocols">{odds("AFC")}{odds("NFC")}</div></div>
       <footer><div><span class="sb" style="margin-right:4px">1</span>division winner (seeds 1-4)<span style="margin:0 7px">·</span><span class="sb wc" style="margin-right:4px">5</span>wild card (5-7)
-          <span style="margin:0 7px">·</span><b>PROJ</b> most likely final record<br>
+          <span style="margin:0 7px">·</span><b>PROJ</b> average final record, rounded<br>
           <b>Ties in record</b> are broken by the NFL's procedure: head-to-head, division and conference record, common games, strength of victory and schedule, then points. Net touchdowns and the coin toss are left out.<br>
           Playoffs, #1 seed, conference and Super Bowl odds come from the same simulation.{('<br>' + FALLBACK_NOTE) if fallback(R_) else ''}</div>
         <div style="text-align:right;white-space:nowrap"><b>PROJ, odds</b> Fine Print season simulation<br>Data: nflverse</div></footer>
@@ -555,7 +537,7 @@ def standings(games_csv, date, out):
     except Exception as ex:
         print(f"Eric Equation line skipped ({ex})")
     alt = (f"The Fine Print NFL standings through Week {wk}: all eight divisions with record, win percentage, division record, "
-           f"points for and against, differential, streak, most likely final record and playoff odds, plus a Super Bowl odds table "
+           f"points for and against, differential, streak, average projected final record and playoff odds, plus a Super Bowl odds table "
            f"for each conference from {N_SIM:,} simulations. Top Super Bowl odds: "
            + ", ".join(f"{NICK[t]} {v['sb'] * 100:.0f} percent" for t, v in top) + "." + eq_alt)
     return {"text": text, "alt": alt[:1000], "facts": facts, "headline": headline, "plain": plain, "model": model_note(R_)}
@@ -615,7 +597,10 @@ def season_record(games_csv, wk):
     writing: a render never changes a tracked file outside graphics/. None when there is nothing to report yet."""
     import pick_record as PR
     G = pd.read_csv(games_csv, low_memory=False)
-    return PR.posted_record(G, SEASON, wk)
+    REC = PR.posted_record(G, SEASON, wk)
+    for k in ("all", "last"):   # "7-8", as the Scorecard prints it; pushes only when there are some
+        if REC: REC[k]["ats"] = REC[k]["ats"].removesuffix("-0")
+    return REC
 
 
 def record_note(REC):
@@ -625,7 +610,7 @@ def record_note(REC):
         return "Record: our picks as posted; spread record is W-L-push."
     span = f"Week {bt[0]}" if bt[0] == bt[1] else f"Weeks {bt[0]}-{bt[1]}"
     return (f"Record: {span} replay the model as it stood at launch, each week from earlier games only; later weeks are "
-            f"our picks as posted. Spread record is W-L-push.")
+            f"our picks as posted. Spread record is W-L-push; from Week 15 it grades our score picks, as on the Scorecard.")
 
 
 def team_flags(tm, sw, now):
@@ -801,7 +786,7 @@ def schedule(games_csv, date, out):
       <div class="rows">{''.join(rws)}</div></div>
       <footer><div>Per-game averages this season with NFL rank (<span style="color:#1E7A4C;font-weight:700">top 8</span>, <span style="color:#B4361B;font-weight:700">bottom 8</span>; allowed stats rank low to high).<br>
           Fine Print line: our expected margin. Score pick: the real NFL final closest to our line and total. {record_note(REC)}<br>
-          Badge = seed today. All times ET. The Fine Print is not a betting service.{(' ' + FALLBACK_NOTE) if fallback(R_) else ''}</div>
+          Badge = seed today. All times ET. The Fine Print is not a betting service. Gamble responsibly. 21+.{(' ' + FALLBACK_NOTE) if fallback(R_) else ''}</div>
         <div style="text-align:right;white-space:nowrap">Data: nflverse</div></footer>
     </div>"""
 

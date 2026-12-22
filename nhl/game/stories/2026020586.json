@@ -1,0 +1,25 @@
+{
+ "fine_print": "Florida took 39 shots and held 65% of offensive-zone time. St. Louis still had more expected goals (xG), 4.95 to 4.23, and turned that into seven goals.",
+ "vt": "Replaying every shot at league-average goaltending, St. Louis wins 50.4% of the time. St. Louis scored seven on 4.95 expected goals, and Florida scored five on 4.23.",
+ "post": "Florida had 39 shots and spent 65% of its time in the attacking zone. St. Louis still got the better looks.",
+ "alt": "Win chance graphic for the St. Louis at Florida game, which ended St. Louis 7, Florida 5. Florida's win chance peaked at 78% with 16:54 left and fell to 0% after the final goal. Florida took 39 shots on goal to St. Louis's 28 and held 65% of offensive-zone time. Expected goals were 4.95 for St. Louis and 4.23 for Florida. Florida goalie J. Markstrom made 21 saves on 27 shots, with goals saved above expected at -1.72.",
+ "calls": [
+  [
+   "78%",
+   "Florida's peak win chance, with 16:54 left"
+  ],
+  [
+   "39-28",
+   "Shots on goal for Florida, against 28 for St. Louis"
+  ],
+  [
+   "65%",
+   "Florida's share of offensive-zone time"
+  ],
+  [
+   "-1.72",
+   "Markstrom's goals saved above expected, on 21 of 27 shots"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

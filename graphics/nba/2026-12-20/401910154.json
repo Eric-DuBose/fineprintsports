@@ -1,0 +1,116 @@
+{
+ "text": "Game of the Night\n\nThunder 120, Hawks 110\n\nOklahoma City's win chance dropped to 37% with 6:21 left in the third quarter. Shai Gilgeous-Alexander finished with 34 points.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #ThunderUp #TrueToAtlanta",
+ "alt": "The Fine Print NBA recap: Thunder 120, Hawks 110. Win-chance chart with the biggest swings, how rare the game was this season, every shot in order by quarter, deserved-to-win from shot quality, and each team's rotation. Down 4 with 6:21 left in the third, Oklahoma City's win chance fell to 37%. Shai Gilgeous-Alexander scored 34 and Jared McCain added 25 as the Thunder beat the Hawks.",
+ "gotn": true,
+ "facts": {
+  "game": "401910154",
+  "date": "2026-12-20",
+  "score": {
+   "ATL": 110,
+   "OKC": 120
+  },
+  "pregame_home": 0.51,
+  "pregame_margin_home": 0,
+  "pregame_injuries": {
+   "ATL": [
+    [
+     "Jalen Johnson",
+     "out",
+     2
+    ],
+    [
+     "CJ McCollum",
+     "out",
+     1
+    ]
+   ],
+   "OKC": [
+    [
+     "Chet Holmgren",
+     "out",
+     1
+    ],
+    [
+     "Jalen Williams",
+     "out",
+     1
+    ],
+    [
+     "Ajay Mitchell",
+     "out",
+     1
+    ]
+   ]
+  },
+  "low": [
+   0.3661404656241718,
+   "Q3 6:21",
+   4
+  ],
+  "four_factors": {
+   "efg": 8.275141809152395,
+   "tovr": -3.101541589626032,
+   "orbr": 3.3306778593441333,
+   "ftr": 4.231542091868439
+  },
+  "fine_print_margin": {
+   "team": "ATL",
+   "points": 2.4
+  },
+  "luck3": {
+   "ATL": -6.152555399000896,
+   "OKC": 10.620757012937108
+  },
+  "luckft": {
+   "ATL": 0.45450002230782793,
+   "OKC": 2.624371025429202
+  },
+  "win": "OKC",
+  "lose": "ATL",
+  "nick": {
+   "ATL": "Hawks",
+   "OKC": "Thunder"
+  },
+  "gotn": true,
+  "records": {
+   "ATL": "17-11",
+   "OKC": "15-13"
+  },
+  "line_scores": {
+   "ATL": "24|28|31|27",
+   "OKC": "29|25|37|29"
+  },
+  "biggest_runs": [
+   "17-0 OKC Q1 11:18 to Q1 7:10",
+   "10-0 ATL Q1 5:21 to Q1 3:50",
+   "9-0 OKC Q3 2:10 to Q3 0:33"
+  ],
+  "cold_spells": {
+   "ATL": [
+    12,
+    "Q1 11:43",
+    "Q1 7:51"
+   ],
+   "OKC": [
+    5,
+    "Q1 5:28",
+    "Q1 3:24"
+   ]
+  },
+  "expected_points": {
+   "ATL": 114.6,
+   "OKC": 112.3
+  },
+  "rarity_top_pct": {
+   "p_low": 53.8,
+   "p_late": 45.2,
+   "p_big": 52.2,
+   "p_swing": 21.9
+  },
+  "deck": "Down 4 with 6:21 left in the third, Oklahoma City's win chance fell to 37%. Shai Gilgeous-Alexander scored 34 and Jared McCain added 25 as the Thunder beat the Hawks.",
+  "kicker": "Thunder pulled away with a 9-0 run in the third"
+ },
+ "headline": "Thunder 120, Hawks 110",
+ "png": "NBA Recap OKC at ATL.png",
+ "status": "auto"
+}

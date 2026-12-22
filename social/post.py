@@ -430,7 +430,7 @@ def post_nfl(a, live, sport="nfl"):
         if not png.exists():
             log(f"missing {png.relative_to(ROOT)}"); failed.append(c.stem); continue
         failed += [f"{c.stem}:{p}" for p in post_one(png, cap["text"], cap["alt"], ROOT / f"graphics/posted/{sport}-{c.stem}.json", live,
-                                                       cap=cap, kind=f"{sport}-recap")]
+                                                       text_bsky=cap.get("text_bsky"), cap=cap, kind=f"{sport}-recap")]
     if failed:
         sys.exit(f"failed: {', '.join(failed)}")
 

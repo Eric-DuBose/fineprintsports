@@ -1,0 +1,25 @@
+{
+ "fine_print": "Detroit had 30 shots and 58% of offensive zone time. Philadelphia still won the expected-goals (xG) battle, 2.60 to 1.95, and turned it into five goals.",
+ "vt": "Replaying every shot at league-average goaltending, Detroit wins 36.9% of the time. Philadelphia's finishing turned 2.60 expected goals into five.",
+ "post": "Our model gave Detroit a 74% chance to win with 4:54 left in the first. Philadelphia still won, and the graphic shows how the game turned.",
+ "alt": "Recap graphic for Philadelphia's 5-2 win over Detroit. It shows Detroit's win chance peaking at 74% with 4:54 left in the first period, then falling as Philadelphia scored. Callouts list 43 unblocked shot attempts for Detroit to 26 for Philadelphia, Denver Barkey's two second-period goals, and goalie J. Gibson's 2.4 goals saved below expected on 20 shots. Deserve to Win: Philadelphia 63.1%, Detroit 36.9%.",
+ "calls": [
+  [
+   "74%",
+   "Detroit's best win chance, with 4:54 left in the first"
+  ],
+  [
+   "43-26",
+   "Unblocked shot attempts, Detroit over Philadelphia"
+  ],
+  [
+   "-2.4",
+   "Goals saved above expected by J. Gibson (15 of 20)"
+  ],
+  [
+   "2",
+   "Goals for Denver Barkey, both in the second period"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

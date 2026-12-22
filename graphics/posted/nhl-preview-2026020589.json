@@ -1,0 +1,84 @@
+{
+  "x": [
+    "https://x.com/i/status/2135199857887379758",
+    "https://x.com/i/status/2135199862853398900",
+    "https://x.com/i/status/2135199868008223047",
+    "https://x.com/i/status/2135199873200697748"
+  ],
+  "x_done": true,
+  "bluesky": [
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n57yr3qut72d",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n57yr4ziom2z",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n57yr65jtb2c",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n57yr7rfly2v"
+  ],
+  "bsky_refs": [
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n57yr3qut72d",
+      "cid": "bafyreidpngni2264jgavdek6pmpuceupjd5t7s4xx7ij2jkzewwe7upuyy"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n57yr4ziom2z",
+      "cid": "bafyreih6bdzkmphqonrzh3bv424k7le6qm6hf3ru52fm2wzwtzots5savq"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n57yr65jtb2c",
+      "cid": "bafyreieywofx7m2fvobipxmgdwuwxqrnoh7ybh322aegoqm5p5ycuiqxo4"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n57yr7rfly2v",
+      "cid": "bafyreia3vfqsctj4gyjcqcbep2q4lk3axquvf3xgdw7tgtr5sx5nadcse4"
+    }
+  ],
+  "bluesky_done": true,
+  "updated_at": "2026-12-22T02:25:00.873555+00:00",
+  "copy_editor": [
+    {
+      "verdict": "FIX",
+      "problems": [
+        "Story repeats the game and start time from the head/headline context; the facts say posts after the first need not repeat it, and this thread opener already has the time on the graphic, so it is redundant filler.",
+        "Story leads with logistics instead of one hook; the 15% trailing number is the card headline, so keep it but state it simply.",
+        "Venue (T-Mobile Arena) is in the facts, but the sentence is a fragment-style list rather than a plain story.",
+        "Vegas 'lost 3 straight past regulation' is checkable (OTL, OTL, OTL) but is clearer as '3 straight overtime or shootout losses'; 'lost 3 straight' alone would read as regulation losses.",
+        "8-2 in last 10 and the 15% trail figure are both fine against the facts and graphic."
+      ],
+      "before": "🧵 1/4\nCarolina at Vegas, 10:00 PM ET at T-Mobile Arena. Carolina has trailed for just 15% of game time, the least in the NHL, and is 8-2 in its last 10. Vegas has lost 3 straight past regulation.\n#CarolinaCulture #VegasBorn #NHL",
+      "after": "🧵 1/4\n\nCarolina has trailed for just 15% of game time, the least in the NHL, and is 8-2 in its last 10. Vegas has lost 3 straight in overtime or a shootout.\n\n#CarolinaCulture #VegasBorn #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "FIX",
+      "problems": [
+        "Story repeats the card's headline (+11 and -2 in the first 5 minutes) almost word for word instead of giving a different hook.",
+        "The graphic's subhead says Carolina's 4-3-0 when trailing after two periods is the best in the NHL, but the story drops that and leaves the Vegas comparison flat.",
+        "'Goal difference' framing is fine, but 'of games' phrasing is slightly unclear; a casual fan needs the trailing-after-two point stated plainly."
+      ],
+      "before": "🧵 2/4\nCarolina is +11 in the first 5 minutes of games, 1st in the NHL. Vegas is -2, 22nd. When trailing after two periods, Vegas is 1-8-3 and Carolina is 4-3-0.\n#CarolinaCulture #VegasBorn #NHL",
+      "after": "🧵 2/4\n\nVegas is 1-8-3 when trailing after two periods. Carolina is 4-3-0 in that spot, the best in the NHL, and has spent just 15% of game time trailing.\n\n#CarolinaCulture #VegasBorn #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "FIX",
+      "problems": [
+        "\"Goals saved above average\" is not the graphic's label (\"Saves vs. expected\") and is jargon-adjacent; a fan can't match it to the graphic.",
+        "\"Chances\" is vague next to the graphic's labels, and the sentence has 3 stats stacked, which is a lot for one read.",
+        "The story repeats the card's headline instead of one clear hook, and a list of ranks is dense for a casual fan."
+      ],
+      "before": "🧵 3/4\nAt 5-on-5, Carolina is 1st in shot share, chances and goal share, and 2nd in high-quality shots. Vegas is 18th in goal share. Carolina's goalies are 2nd in goals saved above average, Vegas's 16th.\n#CarolinaCulture #VegasBorn #NHL",
+      "after": "🧵 3/4\n\nCarolina is 1st in 5-on-5 shot share, chances and goal share. Vegas is 18th in 5-on-5 goal share, but 2nd on the power play. Carolina's goalies rank 2nd in saves vs. expected, Vegas's 16th.\n\n#CarolinaCulture #VegasBorn #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "FIX",
+      "problems": [
+        "Story repeats the graphic's headline and subhead almost word for word instead of giving a hook.",
+        "Three stat sentences in a row with no point; a casual fan can't tell why it matters.",
+        "Graphic has CAR PP and VGK PK in the top rows, but the story only briefly lists them without any framing.",
+        "Vegas's lost-3-straight-in-overtime-or-shootout is in the facts (3 straight OTLs, 3-0-9 past regulation) and is a real hook, but the rule says a caption may repeat card numbers and should not imply a pick."
+      ],
+      "before": "🧵 4/4\nVegas has the NHL's 2nd-best power play at 31%, and 36% over the last 10. Carolina has the 3rd-best kill at 84%. Carolina's power play is 8th, Vegas's kill 14th.\n#CarolinaCulture #VegasBorn #NHL",
+      "after": "🧵 4/4\n\nVegas's power play scores 31% of the time, 2nd in the NHL, and 36% over the last 10. Carolina's kill stops 84%, 3rd best. Vegas's own kill is 14th.\n\n#CarolinaCulture #VegasBorn #NHL",
+      "model": "claude-sonnet-5-5"
+    }
+  ]
+}

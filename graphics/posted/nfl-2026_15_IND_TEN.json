@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2134767347718385948",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n54yptv5sf2c",
+  "updated_at": "2026-12-20T21:46:15.534397+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Records are wrong. The graphic and facts show Tennessee at 3-11 after this game, so 'three wins this season' is arguably right, but 'two are against Indianapolis' is a claim the data doesn't support: the hero stat says Colts are 0-2 vs. Titans, which means Tennessee's two wins over Indianapolis are the only thing shown, but 'two of three wins' can't be derived from the facts beyond TEN 3-11 plus 0-2 head-to-head, and it's a stretch to lead with.",
+      "'Taylor got 16' is vague and drops the unit (16 rushing yards on 11 carries); a fan can't tell what it means without the graphic.",
+      "'Inside: the stop that ended it' is a staged teaser and doesn't name the play. The 4th-and-18 stop with 27 seconds left is the checkable hook."
+    ],
+    "before": "Titans 20, Colts 14\n\nTennessee has three wins this season, and two are against Indianapolis. Pollard ran for 143 yards. Taylor got 16. Inside: the stop that ended it.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #Titans #ForTheShoe",
+    "after": "Titans 20, Colts 14\n\nTennessee led 20-0, then Indianapolis scored 14 straight. The Colts' last drive died on a 4th-and-18 incomplete pass with 27 seconds left. Pollard ran for 143 yards.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #Titans #ForTheShoe",
+    "model": "claude-sonnet-5-5"
+  }
+}

@@ -1,0 +1,114 @@
+{
+ "text": "Flyers 5, Red Wings 2\n\nOur model gave Detroit a 74% chance to win with 4:54 left in the first. Philadelphia still won, and the graphic shows how the game turned.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #LGRW #LetsGoFlyers",
+ "text_bsky": "Flyers 5, Red Wings 2\n\nOur model gave Detroit a 74% chance to win with 4:54 left in the first. Philadelphia still won, and the graphic shows how the game turned.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #LGRW #LetsGoFlyers",
+ "alt": "Recap graphic for Philadelphia's 5-2 win over Detroit. It shows Detroit's win chance peaking at 74% with 4:54 left in the first period, then falling as Philadelphia scored. Callouts list 43 unblocked shot attempts for Detroit to 26 for Philadelphia, Denver Barkey's two second-period goals, and goalie J. Gibson's 2.4 goals saved below expected on 20 shots. Deserve to Win: Philadelphia 63.1%, Detroit 36.9%.",
+ "game_id": "2026020562",
+ "png": "2026020562.png",
+ "facts": {
+  "game_id": 2026020562,
+  "final": "Red Wings 2, Flyers 5",
+  "winner": "Philadelphia",
+  "loser": "Detroit",
+  "home": "Philadelphia",
+  "away": "Detroit",
+  "game_of_the_night": false,
+  "records_after": {
+   "Detroit": "12-18-5, 29 pts",
+   "Philadelphia": "14-17-6, 34 pts"
+  },
+  "shots_on_goal": {
+   "Detroit": 30,
+   "Philadelphia": 20
+  },
+  "unblocked_shots": {
+   "Detroit": 43,
+   "Philadelphia": 26
+  },
+  "xg_all": {
+   "Detroit": 1.95,
+   "Philadelphia": 2.6
+  },
+  "xg_5v5": {
+   "Detroit": 1.55,
+   "Philadelphia": 1.73
+  },
+  "deserve_to_win_pct": {
+   "Detroit": 36.9,
+   "Philadelphia": 63.1
+  },
+  "pregame_win_chance_pct": {
+   "Detroit": 50,
+   "Philadelphia": 50
+  },
+  "loser_peak_win_chance": {
+   "pct": 74,
+   "when": "4:54 left in the first"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   35,
+   51,
+   70,
+   86,
+   73,
+   90,
+   100
+  ],
+  "offensive_zone_time_pct": {
+   "Detroit": 58,
+   "Philadelphia": 42
+  },
+  "faceoffs_won": {
+   "Detroit": 29,
+   "Philadelphia": 25
+  },
+  "faceoff_impact_win_chance_points_to_away": 9.1,
+  "power_plays_goals": {
+   "Detroit": "1 (0)",
+   "Philadelphia": "3 (0)"
+  },
+  "goalies": {
+   "PHI": [
+    {
+     "name": "J. Woll",
+     "saves": 28,
+     "shots": 30,
+     "gsax": -0.05,
+     "pctile_vs_nhl_starts": 46
+    }
+   ],
+   "DET": [
+    {
+     "name": "J. Gibson",
+     "saves": 15,
+     "shots": 20,
+     "gsax": -2.4,
+     "pctile_vs_nhl_starts": 7
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Denver Barkey",
+    "team": "PHI",
+    "game_score": 2.76,
+    "line": "2 goals, 1 assist, 0.55 individual xG, 3 shots"
+   },
+   {
+    "name": "Cole Knuble",
+    "team": "PHI",
+    "game_score": 2.58,
+    "line": "3 assists, 0.11 individual xG, 1 shot"
+   },
+   {
+    "name": "Christian Dvorak",
+    "team": "PHI",
+    "game_score": 1.69,
+    "line": "1 goal, 1 assist, 0.14 individual xG, 1 shot"
+   }
+  ]
+ },
+ "headline": "Flyers 5, Red Wings 2",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude"
+}

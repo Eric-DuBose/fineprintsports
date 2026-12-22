@@ -1,0 +1,170 @@
+{
+ "text": "Patriots 23, Chiefs 20\n\nMahomes threw for 109 yards on 27 passes. New England's tight ends had 115 yards and both touchdowns. The 9-yard one moved the win chance 46 points.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #ForeverNE #ChiefsKingdom",
+ "alt": "The Fine Print NFL recap: Patriots 23, Chiefs 20, Week 15. Win-probability chart, key plays, rarity meter, position-by-position matchups, unit-by-unit stats, and the verdict. New England, a 17% chance by the betting line, fell to a 3% win chance before Tommy DeVito found Hunter Henry for a 9-yard touchdown with 13 seconds left. Tucker's 68-yard try to tie fell short in the year's second-biggest upset.",
+ "facts": {
+  "win": "NE",
+  "lose": "KC",
+  "score": {
+   "KC": 20,
+   "NE": 23
+  },
+  "pre_w": 0.17109833635786342,
+  "upset_rank": 2,
+  "min_w": 0.028782249080388733,
+  "colors": {
+   "NE": "#002244",
+   "KC": "#D11633"
+  },
+  "hero_auto": [
+   [
+    "46%",
+    "SWING ON ONE SNAP",
+    "DeVito to Henry, 9-yd TD",
+    "NE"
+   ],
+   [
+    "2nd",
+    "BIGGEST UPSET OF 2026",
+    "NE had a 17% chance by the betting line",
+    "NE"
+   ],
+   [
+    "3%",
+    "PATRIOTS’ LOW POINT",
+    "Win chance before the comeback",
+    "NE"
+   ],
+   [
+    "+15",
+    "QB EDGE",
+    "Biggest gap at any position",
+    "NE"
+   ]
+  ],
+  "turning": [
+   [
+    "Q1 9:57",
+    "DeVito to Raridon, 49-yd TD",
+    0.198,
+    0.12326016484230806
+   ],
+   [
+    "Q1 5:54",
+    "NE fumble lost",
+    0.42,
+    -0.16711393372959016
+   ],
+   [
+    "Q1 4:12",
+    "Walker 2-yd TD run",
+    0.271,
+    -0.06522476361695606
+   ],
+   [
+    "Q4 1:34",
+    "Stopped on 4th & 1: Mahomes",
+    0.043,
+    0.07440050375217977
+   ],
+   [
+    "Q4 :13",
+    "DeVito to Henry, 9-yd TD",
+    0.238,
+    0.4567237044795834
+   ]
+  ],
+  "tp_title": "THE COMEBACK",
+  "tp_cap": "<b>The biggest swing:</b> DeVito's 9-yard touchdown to Henry with 13 seconds left took New England from 24% to 70% (+46 points). Before that, Borregales's 56-yard field goal at 2:14 cut the lead to 20-16, and a 4th-and-1 stop on Mahomes at 1:34 lifted New England from 4% to 12%.",
+  "phases": {
+   "OFFENSE": "NE",
+   "DEFENSE": "NE",
+   "SPECIAL TEAMS": "NE"
+  },
+  "offe": {
+   "NE": 0.0041797476100650845,
+   "KC": -0.06353312739782106
+  },
+  "defe": {
+   "NE": -0.06353312739782106,
+   "KC": 0.0041797476100650845
+  },
+  "DW": 0.24205,
+  "potg": [
+   "Tommy DeVito",
+   "NE",
+   0.521338434507479,
+   4.526930686960667,
+   "most impact on the winning side"
+  ],
+  "best_in_loss": [
+   "Jared Wilson",
+   "KC",
+   0.16711393372959016,
+   6.3071378120816775
+  ],
+  "ann": [
+   [
+    620,
+    1,
+    "05:54",
+    0.167,
+    "(5:54) 16-T.DeVito FUMBLES (Aborted) at NE 34, touched at NE 34, RECOVERED by KC-23-D.Tranquill at N"
+   ],
+   [
+    4374,
+    4,
+    "00:13",
+    -0.457,
+    "(:13) (Shotgun) 16-T.DeVito pass short right to 85-H.Henry for 9 yards, TOUCHDOWN."
+   ]
+  ],
+  "records": {
+   "KC": "9-5",
+   "NE": "8-6"
+  },
+  "streaks": {
+   "KC": [
+    "L",
+    1
+   ],
+   "NE": [
+    "L",
+    1
+   ]
+  },
+  "qc": {
+   "pass": true,
+   "fails": [],
+   "warns": []
+  },
+  "swing_ids": [
+   329,
+   620,
+   719,
+   4037,
+   4374
+  ],
+  "dtw": {
+   "winner": 0.24205,
+   "xpts": {
+    "KC": 18.122074935427502,
+    "NE": 12.705782861247606
+   },
+   "margin_sd": 7.690061429533577,
+   "n_poss": 20
+  },
+  "deck": "New England, a 17% chance by the betting line, fell to a 3% win chance before Tommy DeVito found Hunter Henry for a 9-yard touchdown with 13 seconds left. Tucker's 68-yard try to tie fell short in the year's second-biggest upset.",
+  "verdict": "New England won all three units, led by its tight ends."
+ },
+ "headline": "Patriots 23, Chiefs 20",
+ "qc": {
+  "pass": true,
+  "fails": [],
+  "warns": []
+ },
+ "game_id": "2026_15_NE_KC",
+ "status": "auto",
+ "png": "NFL Recap NE at KC.png",
+ "png2": "NFL Eric Equation NE at KC.png",
+ "alt2": "The Eric Equation vs. The Math for Patriots at Chiefs: the model picked Chiefs 24, Patriots 17; Eric picked Chiefs 24, Patriots 20; the final was Patriots 23, Chiefs 20. Season, same games: Math 11-4, Eric 10-5."
+}

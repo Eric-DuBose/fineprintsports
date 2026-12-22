@@ -1,0 +1,137 @@
+{
+ "text": "Sharks 2, Canucks 1\n\nVancouver took 28 shots to San Jose's 21. San Jose still had the better chances. Open it to see Vancouver's win chance peak late in the second.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #TheFutureIsTeal #Canucks",
+ "text_bsky": "Sharks 2, Canucks 1\n\nVancouver took 28 shots to San Jose's 21. San Jose still had the better chances. Open it to see Vancouver's win chance peak late in the second.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #TheFutureIsTeal #Canucks",
+ "alt": "Recap graphic for the Sharks and Canucks game. The meter shows Deserve to Win at 58.0% for San Jose and 42.0% for Vancouver. Key numbers: expected goals 3.26 for San Jose and 2.54 for Vancouver. Shots on goal 21 for San Jose and 28 for Vancouver. Alex Nedeljkovic made 26 saves on 27 shots, 1.5 goals saved above expected. Vancouver's win chance peaked at 45% with 1:00 left in the second.",
+ "game_id": "2026020575",
+ "png": "2026020575.png",
+ "facts": {
+  "game_id": 2026020575,
+  "final": "Sharks 2, Canucks 1",
+  "winner": "San Jose",
+  "loser": "Vancouver",
+  "home": "Vancouver",
+  "away": "San Jose",
+  "game_of_the_night": false,
+  "records_after": {
+   "San Jose": "18-18-3, 39 pts",
+   "Vancouver": "7-29-2, 16 pts"
+  },
+  "goals": [
+   {
+    "time": "1st 9:58",
+    "team": "SJS",
+    "scorer": "Ivar Stenberg",
+    "tag": ""
+   },
+   {
+    "time": "2nd 6:00",
+    "team": "VAN",
+    "scorer": "Brendan Gallagher",
+    "tag": ""
+   },
+   {
+    "time": "2nd 19:02",
+    "team": "SJS",
+    "scorer": "Cam Lund",
+    "tag": ""
+   }
+  ],
+  "shots_on_goal": {
+   "San Jose": 21,
+   "Vancouver": 28
+  },
+  "unblocked_shots": {
+   "San Jose": 37,
+   "Vancouver": 33
+  },
+  "xg_all": {
+   "San Jose": 3.26,
+   "Vancouver": 2.54
+  },
+  "xg_5v5": {
+   "San Jose": 2.79,
+   "Vancouver": 1.62
+  },
+  "deserve_to_win_pct": {
+   "San Jose": 58.0,
+   "Vancouver": 42.0
+  },
+  "pregame_win_chance_pct": {
+   "San Jose": 59,
+   "Vancouver": 41
+  },
+  "loser_peak_win_chance": {
+   "pct": 45,
+   "when": "1:00 left in the second"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   26,
+   43,
+   22
+  ],
+  "offensive_zone_time_pct": {
+   "San Jose": 51,
+   "Vancouver": 49
+  },
+  "faceoffs_won": {
+   "San Jose": 31,
+   "Vancouver": 35
+  },
+  "faceoff_impact_win_chance_points_to_away": -0.4,
+  "power_plays_goals": {
+   "San Jose": "2 (0)",
+   "Vancouver": "1 (0)"
+  },
+  "goalies": {
+   "VAN": [
+    {
+     "name": "L. Meriläinen",
+     "saves": 19,
+     "shots": 21,
+     "gsax": 1.01,
+     "pctile_vs_nhl_starts": 74
+    }
+   ],
+   "SJS": [
+    {
+     "name": "Y. Askarov",
+     "saves": 1,
+     "shots": 1,
+     "gsax": 0.02,
+     "pctile_vs_nhl_starts": null
+    },
+    {
+     "name": "A. Nedeljkovic",
+     "saves": 26,
+     "shots": 27,
+     "gsax": 1.52,
+     "pctile_vs_nhl_starts": 85
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Alex Nedeljkovic",
+    "team": "SJS",
+    "game_score": 1.85,
+    "line": "26 saves on 27 shots, +1.5 goals saved above expected"
+   },
+   {
+    "name": "Brendan Gallagher",
+    "team": "VAN",
+    "game_score": 1.17,
+    "line": "1 goal, 0.24 individual xG, 3 shots"
+   },
+   {
+    "name": "Jacob Quillan",
+    "team": "VAN",
+    "game_score": 1.02,
+    "line": "1 assist, 0.03 individual xG, 1 shot"
+   }
+  ]
+ },
+ "headline": "Sharks 2, Canucks 1",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude"
+}

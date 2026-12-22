@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2134135683660849292",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4ymhllbka2q",
+  "updated_at": "2026-12-19T03:56:14.356436+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Bridges 'scored 9 of Phoenix's last 13 points' is garbled: the graphic kicker says 9 of PHX's last 13 (in a stretch), not the last 13 points of the game. Phoenix scored 30 in Q4 and 119 total, so 'last 13 points' as written is checkable only as the graphic kicker, and the story reads as a bare repeat of the kicker, which is fine but ambiguous about the stretch.",
+      "Kel'el Ware's 27 is a Bucks loss detail; the Bucks' 5-24 record is correct but the story is a flat list of two unrelated facts with no hook a fan can open the graphic for.",
+      "Booker's 34 points led Phoenix and is the bigger scoring story; the Bucks being a 34% underdog who held a lead through the game is the surprising fact, and Milwaukee's lead in the win-chance chart is checkable: the Suns' low point was 59% in Q1."
+    ],
+    "before": "Suns 119, Bucks 113\n\nMiles Bridges scored 9 of Phoenix's last 13 points. Kel'el Ware had 27 for Milwaukee, which is now 5-24 on the season.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #SunsUp #FearTheDeer",
+    "after": "Suns 119, Bucks 113\n\nPhoenix never trailed in the model's eyes by much: the Suns' win chance bottomed out at 59% early. Miles Bridges scored 9 of their last 13 as they pulled away from a 5-24 Bucks team.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #SunsUp #FearTheDeer",
+    "model": "claude-sonnet-5-5"
+  }
+}

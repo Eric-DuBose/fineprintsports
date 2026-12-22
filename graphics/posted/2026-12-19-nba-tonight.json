@@ -1,0 +1,12 @@
+{
+  "x": "https://x.com/i/status/2134408832054948053",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n52j4gbb6i2v",
+  "updated_at": "2026-12-19T22:01:37.968255+00:00",
+  "copy_editor": {
+    "verdict": "PASS",
+    "problems": [],
+    "before": "NBA tonight: 4 games, Saturday Dec 19\n\nThe Lakers have won 3 straight and own the better record, 21-6 to Denver's 14-11. They visit the Nuggets at 9:00 ET.\n\n#FinePrintSports #NBA #LakeShow #MileHighBasketball",
+    "after": "NBA tonight: 4 games, Saturday Dec 19\n\nThe Lakers have won 3 straight and own the better record, 21-6 to Denver's 14-11. They visit the Nuggets at 9:00 ET.\n\n#FinePrintSports #NBA #LakeShow #MileHighBasketball",
+    "model": "claude-sonnet-5-5"
+  }
+}

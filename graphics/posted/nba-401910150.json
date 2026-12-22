@@ -1,0 +1,12 @@
+{
+  "x": "https://x.com/i/status/2134788876019413323",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n555iryfqp23",
+  "updated_at": "2026-12-20T23:11:47.115171+00:00",
+  "copy_editor": {
+    "verdict": "PASS",
+    "problems": [],
+    "before": "Raptors 108, Rockets 106\n\nToronto's chance was 3% with 8:12 left in the third quarter. Its last four points came from free throws.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #WeTheNorth #AllFire",
+    "after": "Raptors 108, Rockets 106\n\nToronto's chance was 3% with 8:12 left in the third quarter. Its last four points came from free throws.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #WeTheNorth #AllFire",
+    "model": "claude-sonnet-5-5"
+  }
+}

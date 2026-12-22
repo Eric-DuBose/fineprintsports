@@ -1,0 +1,122 @@
+{
+ "game_id": 2026020569,
+ "date": "2026-12-19",
+ "game": "UTA@EDM",
+ "start_utc": "2026-12-19 20:30:00+00:00",
+ "posts": [
+  {
+   "png": "out/preview/2026-12-19_UTA_at_EDM/inventory/01_pick.png",
+   "text": "🧵 1/4\nUtah at Edmonton, 3:30 PM ET at Rogers Place. Edmonton's first-period goal difference is +16, best in the NHL. Utah has won 6 of its last 10 and shut out Carolina 1-0 on Thursday.\n#TusksUp #LetsGoOilers #NHL",
+   "text_bsky": "🧵 1/4\nUtah at Edmonton, 3:30 PM ET at Rogers Place. Edmonton's first-period goal difference is +16, best in the NHL. Utah has won 6 of its last 10 and shut out Carolina 1-0 on Thursday.\n#TusksUp #LetsGoOilers #NHL",
+   "alt": "Card showing the most likely final scores for Utah at Edmonton, with the headline that Edmonton's first-period goal difference is +16, first in the NHL. Edmonton leads Utah by 10 points in the standings."
+  },
+  {
+   "png": "out/preview/2026-12-19_UTA_at_EDM/inventory/08_little.png",
+   "text": "🧵 2/4\nUtah is 0-11-0 when it trails after two periods. Edmonton has scored first in 24 of 37 games and is 20-1-3 when it does. Utah has scored first in 15 of 36.\n#TusksUp #LetsGoOilers #NHL",
+   "text_bsky": "🧵 2/4\nUtah is 0-11-0 when it trails after two periods. Edmonton has scored first in 24 of 37 games and is 20-1-3 when it does. Utah has scored first in 15 of 36.\n#TusksUp #LetsGoOilers #NHL",
+   "alt": "Eight season stats with league ranks. Utah is 0-11-0 when trailing after two periods, 32nd. Edmonton's first-period goal difference is +16, 1st, and it is 20-1-3 when scoring first, 3rd. Utah is 12-1-3 in one-goal games, 1st."
+  },
+  {
+   "png": "out/preview/2026-12-19_UTA_at_EDM/inventory/05_ladder.png",
+   "text": "🧵 3/4\nUtah ranks 5th in 5-on-5 shot share and 4th in high-quality shots. Its goalies have let in 13.8 more goals than the shots usually produce, 30th. Edmonton's have saved 9.9 more, 3rd.\n#TusksUp #LetsGoOilers #NHL",
+   "text_bsky": "🧵 3/4\nUtah ranks 5th in 5-on-5 shot share and 4th in high-quality shots. Its goalies have let in 13.8 more goals than the shots usually produce, 30th. Edmonton's have saved 9.9 more, 3rd.\n#TusksUp #LetsGoOilers #NHL",
+   "alt": "League ranks out of 32. Utah is 5th in 5-on-5 shot share, 4th in high-quality shot share and 20th in goal share. Edmonton is 22nd in shot share and 6th in goal share. Goals saved compared with expected: Utah 30th at -13.8, Edmonton 3rd at +9.9."
+  },
+  {
+   "png": "out/preview/2026-12-19_UTA_at_EDM/inventory/06_special.png",
+   "text": "🧵 4/4\nUtah's power play ranks 4th and Edmonton's 3rd. Over the last 10 games, Utah is at 15% and Edmonton at 21%. Utah's penalty kill ranks 24th, Edmonton's 14th.\n#TusksUp #LetsGoOilers #NHL",
+   "text_bsky": "🧵 4/4\nUtah's power play ranks 4th and Edmonton's 3rd. Over the last 10 games, Utah is at 15% and Edmonton at 21%. Utah's penalty kill ranks 24th, Edmonton's 14th.\n#TusksUp #LetsGoOilers #NHL",
+   "alt": "Each power play against the penalty kill it meets. Utah's power play ranks 4th at 28.3% and Edmonton's 3rd at 29.9%. Over the last 10, Utah is at 14.8% and Edmonton at 20.7%. Utah's penalty kill ranks 24th and Edmonton's 14th."
+  }
+ ],
+ "built_utc": "2026-12-19T17:41:31.545110+00:00",
+ "status": "auto",
+ "needs_review": [],
+ "facts": {
+  "pick": "UTA 60%",
+  "final": "2-3",
+  "model": "v3"
+ },
+ "copy": {
+  "day": "Sat Dec 19",
+  "through_day": 18,
+  "when": "Today · 3:30 PM ET · Edmonton · ESPN+",
+  "headline": "Utah has the chances. Edmonton has the goals.",
+  "storyline": "Edmonton has scored 20.5 more goals than its chances usually produce. Utah has scored 7.9 fewer.",
+  "stakes": "A point keeps Utah 3rd in the Central, a playoff position for now. Edmonton stays 1st in the Pacific either way.",
+  "context": "<p>Utah has won 6 of its last 10 and shut out Carolina 1-0 on Thursday. Edmonton is 8-2-0 in its last 10 and beat Dallas 5-1 in its last game.</p><p>A point keeps Utah 3rd in the Central, a playoff position for now. Dallas can take 3rd with a win if Utah loses in regulation.</p><p>Each team won once on the road in October.</p>",
+  "headline_card": "Edmonton is +16 in first periods, tops in NHL",
+  "v2_pick_line": "Edmonton is 20-1-3 when it scores first and leads Utah by 10 points. Each team won once on the road in October.",
+  "storyline_card": "Edmonton is 20-1-3 when it scores first and leads Utah by 10 points. Each team won once on the road in October.",
+  "xg_title": "Utah's chances have not turned into goals",
+  "xg_line": "Utah has scored 7.9 fewer goals than its chances usually produce. Edmonton has scored 20.5 more.",
+  "little_keys": [
+   "p1_diff",
+   "first_goal_pct",
+   "win_scoring_first",
+   "lead_pct",
+   "trailed_after_2",
+   "first5_diff",
+   "p3_diff",
+   "one_goal"
+  ],
+  "x_thread": [
+   [
+    "pick"
+   ],
+   [
+    "little"
+   ],
+   [
+    "ladder"
+   ],
+   [
+    "special"
+   ]
+  ],
+  "posts": [
+   {
+    "text": "Utah at Edmonton, 3:30 PM ET at Rogers Place. Edmonton's first-period goal difference is +16, best in the NHL. Utah has won 6 of its last 10 and shut out Carolina 1-0 on Thursday.",
+    "text_bsky": "Utah at Edmonton, 3:30 PM ET at Rogers Place. Edmonton's first-period goal difference is +16, best in the NHL. Utah has won 6 of its last 10 and shut out Carolina 1-0 on Thursday.",
+    "alt": "Card showing the most likely final scores for Utah at Edmonton, with the headline that Edmonton's first-period goal difference is +16, first in the NHL. Edmonton leads Utah by 10 points in the standings."
+   },
+   {
+    "text": "Utah is 0-11-0 when it trails after two periods. Edmonton has scored first in 24 of 37 games and is 20-1-3 when it does. Utah has scored first in 15 of 36.",
+    "text_bsky": "Utah is 0-11-0 when it trails after two periods. Edmonton has scored first in 24 of 37 games and is 20-1-3 when it does. Utah has scored first in 15 of 36.",
+    "alt": "Eight season stats with league ranks. Utah is 0-11-0 when trailing after two periods, 32nd. Edmonton's first-period goal difference is +16, 1st, and it is 20-1-3 when scoring first, 3rd. Utah is 12-1-3 in one-goal games, 1st."
+   },
+   {
+    "text": "Utah ranks 5th in 5-on-5 shot share and 4th in high-quality shots. Its goalies have let in 13.8 more goals than the shots usually produce, 30th. Edmonton's have saved 9.9 more, 3rd.",
+    "text_bsky": "Utah ranks 5th in 5-on-5 shot share and 4th in high-quality shots. Its goalies have let in 13.8 more goals than the shots usually produce, 30th. Edmonton's have saved 9.9 more, 3rd.",
+    "alt": "League ranks out of 32. Utah is 5th in 5-on-5 shot share, 4th in high-quality shot share and 20th in goal share. Edmonton is 22nd in shot share and 6th in goal share. Goals saved compared with expected: Utah 30th at -13.8, Edmonton 3rd at +9.9."
+   },
+   {
+    "text": "Utah's power play ranks 4th and Edmonton's 3rd. Over the last 10 games, Utah is at 15% and Edmonton at 21%. Utah's penalty kill ranks 24th, Edmonton's 14th.",
+    "text_bsky": "Utah's power play ranks 4th and Edmonton's 3rd. Over the last 10 games, Utah is at 15% and Edmonton at 21%. Utah's penalty kill ranks 24th, Edmonton's 14th.",
+    "alt": "Each power play against the penalty kill it meets. Utah's power play ranks 4th at 28.3% and Edmonton's 3rd at 29.9%. Over the last 10, Utah is at 14.8% and Edmonton at 20.7%. Utah's penalty kill ranks 24th and Edmonton's 14th."
+   }
+  ],
+  "hashtags": "#TusksUp #LetsGoOilers",
+  "written_by": "claude-sonnet-5-5",
+  "v2_ladder_title": "Utah ranks top 5 in chances, 30th in saves",
+  "v2_ladder_line": "Utah is top 5 in 5-on-5 shots and good looks. Its goalies have let in 13.8 more goals than usual, 30th. Edmonton's have saved 9.9 more, 3rd.",
+  "v2_little_title": "Utah is 0-11-0 when trailing after two",
+  "v2_little_line": "Edmonton scores first in 24 of 37 games and is 20-1-3 when it does. Utah is 12-1-3 in one-goal games, best in the NHL.",
+  "v2_finish_title": "Edmonton's finishing is down from +15 to -3",
+  "v2_finish_line": "Goals scored minus the goals their chances usually produce. Edmonton was +15.0 in October and -2.8 in December. Utah was -5.9 in November.",
+  "v2_funnel_title": "Utah takes 6 more shots a game, same goals",
+  "v2_funnel_line": "At 5-on-5, Utah takes 34.9 shot attempts a game and Edmonton 29.0. Both score about 1.9 goals a game.",
+  "v2_special_title": "Both top-4 power plays have cooled",
+  "v2_special_line": "Utah's power play is 4th and Edmonton's 3rd, but over the last 10 they are at 15% and 21%. Utah's kill is 24th, Edmonton's 14th.",
+  "v2_goalies_title": "Vejmelka is hotter over the last 10 games",
+  "v2_goalies_line": "Vejmelka has saved 4.2 more goals than an average goalie would on the same shots in his last 10, Levi 2.2. Both are likely starters, not confirmed.",
+  "card2_title": "",
+  "card2_line": "",
+  "card3_title": "",
+  "card3_line": "",
+  "card4_title": "",
+  "card4_line": "",
+  "card5_title": "",
+  "card5_line": ""
+ }
+}

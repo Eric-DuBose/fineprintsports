@@ -1,0 +1,34 @@
+{
+ "game_id": 20261220,
+ "date": "2026-12-20",
+ "game": "roundup",
+ "start_utc": "2026-12-20 18:00:00+00:00",
+ "posts": [
+  {
+   "png": "out/preview/2026-12-20_roundup/cards/roundup_1.png",
+   "text": "The rest of tonight's NHL games: Philadelphia at Boston, Los Angeles at Buffalo, Seattle at Colorado.\n#NHL",
+   "text_bsky": "The rest of tonight's NHL games: Philadelphia at Boston, Los Angeles at Buffalo, Seattle at Colorado.\n#NHL",
+   "alt": "Philadelphia at Boston, 1:00 PM ET: our pick Philadelphia 55%, projected final Boston 2, Philadelphia 3.",
+   "more": [
+    [
+     "out/preview/2026-12-20_roundup/cards/roundup_2.png",
+     "Los Angeles at Buffalo, 6:00 PM ET: our pick Buffalo 52%, projected final Buffalo 3, Los Angeles 2."
+    ],
+    [
+     "out/preview/2026-12-20_roundup/cards/roundup_3.png",
+     "Seattle at Colorado, 8:00 PM ET: our pick Colorado 75%, projected final Colorado 5, Seattle 2."
+    ]
+   ]
+  }
+ ],
+ "built_utc": "2026-12-20T15:10:03.066453+00:00",
+ "status": "auto",
+ "needs_review": [],
+ "facts": {
+  "games": [
+   "PHI@BOS",
+   "LAK@BUF",
+   "SEA@COL"
+  ]
+ }
+}

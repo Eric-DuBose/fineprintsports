@@ -1,0 +1,25 @@
+{
+ "fine_print": "New Jersey beat Boston 5-2 and led expected goals (xG) 6.15 to 3.91. At 5-on-5 the two teams were close, 2.78 to 2.65, so most of the gap came in other situations.",
+ "vt": "Replaying every shot at league-average goaltending, New Jersey wins 66.9% of the time. The Devils scored five on 6.15 expected goals, and Allen stopped 27 of 29, 1.9 goals above expected.",
+ "post": "At 5-on-5, both teams had about the same scoring chances. Open the graphic to see where New Jersey's edge came from.",
+ "alt": "Recap graphic for New Jersey's win over Boston. Bars show New Jersey at 66.9% Deserve to Win and Boston at 33.1%. Callouts: 55-42 unblocked shot attempts, New Jersey to Boston; J. Allen's +1.9 goals saved above expected on 27 of 29 saves; Arseny Gritsyuk's 2.45 Game Score as first star.",
+ "calls": [
+  [
+   "55-42",
+   "Unblocked shot attempts, New Jersey to Boston"
+  ],
+  [
+   "66.9%",
+   "Deserve to Win for New Jersey, Boston at 33.1%"
+  ],
+  [
+   "+1.9",
+   "Goals saved above expected by J. Allen (27 of 29)"
+  ],
+  [
+   "2.45",
+   "Game Score for Arseny Gritsyuk, the first star"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

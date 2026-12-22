@@ -1,0 +1,16 @@
+{
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5aeraixrv2z",
+  "updated_at": "2026-12-22T06:23:25.928463+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "The story gives 61% as Carolina's pregame favorite status, which is checkable in the facts, but it leaves out the surprising hook: Vegas led 3-0 by the 10th minute and Adin Hill stopped 34 of 35.",
+      "The second sentence only describes the graphic and is generic. It gives a casual fan no reason to open it.",
+      "The facts' shots_on_goal total does not match the graphic's shot column for Carolina (35) and Vegas (25), but they agree, so the 35-25 figure is fine. The story still repeats a number already in the graphic without saying who won."
+    ],
+    "before": "Game of the Night: Golden Knights 4, Hurricanes 1\n\nCarolina outshot Vegas 35-25 and was the 61% pregame favorite. The graphic shows every shot in order and how the win chance moved.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #CarolinaCulture #VegasBorn",
+    "after": "Game of the Night: Golden Knights 4, Hurricanes 1\n\nVegas led 3-0 before the first period was ten minutes old. Adin Hill stopped 34 of 35 shots as Carolina, the 61% pregame favorite, outshot Vegas 35-25.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #CarolinaCulture #VegasBorn",
+    "model": "claude-sonnet-5-5"
+  },
+  "x": "https://x.com/i/status/2135259897801437337"
+}

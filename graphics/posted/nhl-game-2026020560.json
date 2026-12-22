@@ -1,0 +1,16 @@
+{
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4xw3ioydf2c",
+  "updated_at": "2026-12-18T21:26:12.098026+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Story ends on a generic pointer (\"the graphic has the numbers behind it\") instead of a specific hook, and it never says what happened.",
+      "\"Created far more chances\" is vague when the facts give checkable numbers (30-23 shots on goal, 46-31 unblocked attempts).",
+      "\"Our model had Ottawa at 78%\" is fine but the story should turn it into the surprise: the favorite lost badly."
+    ],
+    "before": "Blackhawks 5, Senators 1\n\nOur model had Ottawa at 78% before puck drop. Chicago still created far more chances, and the graphic has the numbers behind it.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Blackhawks #GoSensGo",
+    "after": "Blackhawks 5, Senators 1\n\nOttawa was a 78% favorite before puck drop. Chicago outshot them 30-23, and Oliver Moore scored twice in the third.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Blackhawks #GoSensGo",
+    "model": "claude-sonnet-5-5"
+  },
+  "x": "https://x.com/i/status/2134037535668232539"
+}

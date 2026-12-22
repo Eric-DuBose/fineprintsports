@@ -4,6 +4,9 @@ Every graphic in this project (NHL and, later, MLB) uses this look. The source o
 `templates/style.css` + `templates/pressbox.css`; this page is the summary for anyone (or any agent)
 building a new chart.
 
+The list of every graphic, with its script and whether Eric has locked the layout, is in
+[docs/asset-library/README.md](docs/asset-library/README.md).
+
 ## Palette
 | Token | Hex | Use |
 |---|---|---|
@@ -16,10 +19,20 @@ building a new chart.
 | Green | `#1E7A4C` | Climb arrows / positive change |
 | Out shade | `#1A16120B` + 3px `#1A161299` left edge | Teams outside a playoff spot (official) |
 
-Team names: each team's primary color, darkened in HSL only until it reaches 4.5:1 contrast on Paper
-(`team_ink()` in `build.py`). Black/white primaries fall back to the secondary color.
+Team names, NHL and NBA (Eric, Dec 22 2026): only exact colors a reader can see in that team's logo, never a darkened, brightened
+or borrowed shade. The lists and the rule are in `logo_ink.py`. Two teams that would look alike: one takes its second logo color, or black
+if it has none; when both would be black, one uses its logo's gold, silver or ice blue, darkened until it reads.
+NFL names keep `nfl/inks.py` and `team_colors.py`. `tests/test_team_colors.py` checks every NHL, NBA and NFL matchup.
+Logos beside names on the Tonight pages are drawn from `assets/logos_tight` (empty border cut off, `scripts/tight_logos.py`) at 40 px on a
+full card, so thin outlines don't gray the main color. A mark that is too small stops matching its text (St. Louis).
+
+## Tonight pages (NHL and NBA)
+One layout, `tonight_page.py` (approved Dec 22 2026). Modeled winner: logo, full name, xx.x%. Small rows: logo and city. Every full card has
+a callout for both teams; the page stops if one is missing. Full cards: every game up to 4, 3 for 5 or 6 games, 2 for 7 to 11, 1 for 12 or more.
 
 ## Type
+- **NHL and NFL standings** (Eric, Dec 22 2026) are Inter throughout, with dark text on every row: `templates/nhl_standings.css` and `ST_CSS` in `nfl/weekly.py`. The NFL standings use the uncropped logos (`assets/logos/nfl_full`) and print odds as plain numbers.
+- **NBA standings** player rows (Eric, Dec 22 2026): the player's team logo, large stat line, a small season curve with the game marked, and its rank and percentile large beside it.
 - **Display serif:** Lora 700 — headline, division names, team names. Leaders and the hero name in *italic*.
 - **Body sans:** Inter — kicker, numbers, labels, footer. Tabular numerals for every stat column.
 - Kicker: Inter 800, letter-spaced caps in Accent red, phrased as a question ("What if…?").
@@ -32,3 +45,27 @@ Team names: each team's primary color, darkened in HSL only until it reaches 4.5
 - Panel header: group name left, leader name right at the same size, stat line under the leader.
 - Team logos (NFL first; Eric accepted the trademark risk, Dec 12 2026) sit beside the team name, never replacing it, at 22-28 px in tables. Files: assets/logos/nfl/ (nflverse squared_logos). No other icons. Set FP_LOGOS=0 to render without them. NHL and NBA logos (official league files) were added Dec 12 to standings and tonight graphics via `brand.team_logo(sport, abbr, px)`; files in assets/logos/nhl and assets/logos/nba. NFL, NHL and NBA recaps carry them in the record line under the headline.
 - Footer: legend/method on the left, column key + data source on the right, small muted Inter.
+
+## NHL game recap (approved by Eric, Dec 22 2026)
+
+- One 8.5 x 11 page (2400 x 3106 px), never longer. Inter only (the logo keeps Lora). `nhl/game/recap.py`, comparisons from `nhl/game/league.py`.
+- Winner first in the headline with record and points centered under each name; away on the left or in rows, home on the right or in columns everywhere else.
+- Order: headline, winner's logo with one story sentence, How it swung, Deserve to win (score grid), Where they scored (rink), The chances, Every shot in order, Three stars, Goaltenders.
+- The chances: each number gets one comparison that suits it. Percentile among all team games this season (xG, zone time, time in the lead); whole numbers above or below an average game (high-quality chances, inner-slot shots); share of that team's own goals or xG (power play, faceoffs); the team's own season average (faceoffs won, win impact). A darker chip is a better number.
+- Panel headers 19 px, content 14.5 px, column headers 13 px, notes 12 to 13 px. No oversized stats except the Deserve to win percentage.
+- Never write that a team deserved or did not deserve the result.
+
+## NBA game recap (approved by Eric, Dec 22 2026)
+
+- One 2400 x 3000 page. Inter only (the logo keeps Lora). `nba/recap.py`, percentages from `nba/models.py`.
+- Order: headline, How it swung (small chart, four biggest swings) beside Deserved to win, How rare, Where it was won (court heatmap with points by spot), The rotation.
+- How rare: the same visual for all four measures on every game, a common-to-rare line with a dot, red for the top 10%. Rank, then one or two short sentences on what happened in the game. No distribution curves here.
+- Court: deeper color means more points. Threes are split into corner, wing and top.
+- Deserved to win prints to the nearest 5%, and a toss-up names no team. Never write that a team deserved or did not deserve the result.
+
+## Model vs Eric: The Scorecard (approved by Eric, Dec 22 2026)
+Weekly, Tuesday 11:00 AM ET, regular season only; the playoff version needs its own design. Code: `nfl/scorecard.py`.
+- Every game in one table: final, closing line stated once, model pick, Eric's pick. No single game is highlighted.
+- Results are lights: green #45AD72 hit, red #B3261E missed, neutral #CFC6B5 no result. No checkmarks, x marks, "Even" or "Tie".
+- Both final scores are heavy; the winner's is in the team color, the other in black. Column headers are centered.
+- The footnote does not print Eric's record from before Week 15 (his ask).

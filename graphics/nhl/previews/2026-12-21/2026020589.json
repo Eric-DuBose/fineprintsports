@@ -1,0 +1,122 @@
+{
+ "game_id": 2026020589,
+ "date": "2026-12-21",
+ "game": "CAR@VGK",
+ "start_utc": "2026-12-22 03:00:00+00:00",
+ "posts": [
+  {
+   "png": "out/preview/2026-12-21_CAR_at_VGK/inventory/01_pick.png",
+   "text": "🧵 1/4\nCarolina at Vegas, 10:00 PM ET at T-Mobile Arena. Carolina has trailed for just 15% of game time, the least in the NHL, and is 8-2 in its last 10. Vegas has lost 3 straight past regulation.\n#CarolinaCulture #VegasBorn #NHL",
+   "text_bsky": "🧵 1/4\nCarolina at Vegas, 10:00 PM ET at T-Mobile Arena. Carolina has trailed for just 15% of game time, the least in the NHL, and is 8-2 in its last 10. Vegas has lost 3 straight past regulation.\n#CarolinaCulture #VegasBorn #NHL",
+   "alt": "Grid of the most likely final scores for Carolina at Vegas. Our pick is Carolina at 64%, and the most likely final is Carolina 3, Vegas 2."
+  },
+  {
+   "png": "out/preview/2026-12-21_CAR_at_VGK/inventory/08_little.png",
+   "text": "🧵 2/4\nCarolina is +11 in the first 5 minutes of games, 1st in the NHL. Vegas is -2, 22nd. When trailing after two periods, Vegas is 1-8-3 and Carolina is 4-3-0.\n#CarolinaCulture #VegasBorn #NHL",
+   "text_bsky": "🧵 2/4\nCarolina is +11 in the first 5 minutes of games, 1st in the NHL. Vegas is -2, 22nd. When trailing after two periods, Vegas is 1-8-3 and Carolina is 4-3-0.\n#CarolinaCulture #VegasBorn #NHL",
+   "alt": "Eight season stats with league ranks. Carolina has trailed for 15% of game time, 1st, and is +11 in the first 5 minutes, 1st. Vegas is -2 in the first 5 minutes, 22nd, and 1-8-3 when trailing after two periods."
+  },
+  {
+   "png": "out/preview/2026-12-21_CAR_at_VGK/inventory/05_ladder.png",
+   "text": "🧵 3/4\nAt 5-on-5, Carolina is 1st in shot share, chances and goal share, and 2nd in high-quality shots. Vegas is 18th in goal share. Carolina's goalies are 2nd in goals saved above average, Vegas's 16th.\n#CarolinaCulture #VegasBorn #NHL",
+   "text_bsky": "🧵 3/4\nAt 5-on-5, Carolina is 1st in shot share, chances and goal share, and 2nd in high-quality shots. Vegas is 18th in goal share. Carolina's goalies are 2nd in goals saved above average, Vegas's 16th.\n#CarolinaCulture #VegasBorn #NHL",
+   "alt": "League ranks out of 32. Carolina is 1st in 5-on-5 shot share, chance share and goal share, 2nd in high-quality shot share, 8th on the power play, 3rd on the penalty kill and 2nd in goals saved above expected. Vegas is 8th, 9th, 18th, 5th, 2nd, 14th and 16th in the same order."
+  },
+  {
+   "png": "out/preview/2026-12-21_CAR_at_VGK/inventory/06_special.png",
+   "text": "🧵 4/4\nVegas has the NHL's 2nd-best power play at 31%, and 36% over the last 10. Carolina has the 3rd-best kill at 84%. Carolina's power play is 8th, Vegas's kill 14th.\n#CarolinaCulture #VegasBorn #NHL",
+   "text_bsky": "🧵 4/4\nVegas has the NHL's 2nd-best power play at 31%, and 36% over the last 10. Carolina has the 3rd-best kill at 84%. Carolina's power play is 8th, Vegas's kill 14th.\n#CarolinaCulture #VegasBorn #NHL",
+   "alt": "Each power play against the kill it meets. Vegas's power play ranks 2nd at 31%, 36% over the last 10. Carolina's kill ranks 3rd at 84%, 88% over the last 10. Carolina's power play ranks 8th and Vegas's kill 14th."
+  }
+ ],
+ "built_utc": "2026-12-22T02:23:54.776114+00:00",
+ "status": "auto",
+ "needs_review": [],
+ "facts": {
+  "pick": "CAR 64%",
+  "final": "2-3",
+  "model": "v3"
+ },
+ "copy": {
+  "day": "Mon Dec 21",
+  "through_day": 20,
+  "when": "Tonight · 10:00 PM ET · Vegas · ESPN+",
+  "headline": "Carolina has trailed just 15% of game time",
+  "storyline": "Carolina scores 4.06 goals a game and allows 2.06, both best in the NHL. Vegas has lost its last 3 in overtime or a shootout.",
+  "stakes": "Either result keeps Carolina 1st in the Metro and Vegas 2nd in the Pacific.",
+  "context": "<p>Carolina is 8-2 in its last 10 and won 4-3 in overtime at Colorado on Dec 18.</p><p>Vegas has lost 3 straight in overtime or a shootout, most recently 3-2 to the Islanders at home.</p><p>Either result keeps Carolina 1st in the Metro and Vegas 2nd in the Pacific.</p>",
+  "headline_card": "Carolina has trailed 15% of game time, fewest in the NHL",
+  "v2_pick_line": "Carolina is 8-2 in its last 10 and sits 10 points ahead of Vegas. Vegas is 4-2-4 over that stretch, with its last 3 games decided past regulation.",
+  "storyline_card": "Carolina is 8-2 in its last 10 and sits 10 points ahead of Vegas. Vegas is 4-2-4 over that stretch, with its last 3 games decided past regulation.",
+  "xg_title": "Carolina allows a goal a game less than its chances",
+  "xg_line": "Over the last 10 games, Carolina's chances against were worth 2.66 goals a game and it allowed 1.70. Vegas's chances were worth 3.35 goals a game and it scored 3.40.",
+  "little_keys": [
+   "trail_pct",
+   "first5_diff",
+   "p3_diff",
+   "blown_leads",
+   "trailed_after_2",
+   "past_reg",
+   "pen_diff",
+   "after_loss"
+  ],
+  "x_thread": [
+   [
+    "pick"
+   ],
+   [
+    "little"
+   ],
+   [
+    "ladder"
+   ],
+   [
+    "special"
+   ]
+  ],
+  "posts": [
+   {
+    "text": "Carolina at Vegas, 10:00 PM ET at T-Mobile Arena. Carolina has trailed for just 15% of game time, the least in the NHL, and is 8-2 in its last 10. Vegas has lost 3 straight past regulation.",
+    "text_bsky": "Carolina at Vegas, 10:00 PM ET at T-Mobile Arena. Carolina has trailed for just 15% of game time, the least in the NHL, and is 8-2 in its last 10. Vegas has lost 3 straight past regulation.",
+    "alt": "Grid of the most likely final scores for Carolina at Vegas. Our pick is Carolina at 64%, and the most likely final is Carolina 3, Vegas 2."
+   },
+   {
+    "text": "Carolina is +11 in the first 5 minutes of games, 1st in the NHL. Vegas is -2, 22nd. When trailing after two periods, Vegas is 1-8-3 and Carolina is 4-3-0.",
+    "text_bsky": "Carolina is +11 in the first 5 minutes of games, 1st in the NHL. Vegas is -2, 22nd. When trailing after two periods, Vegas is 1-8-3 and Carolina is 4-3-0.",
+    "alt": "Eight season stats with league ranks. Carolina has trailed for 15% of game time, 1st, and is +11 in the first 5 minutes, 1st. Vegas is -2 in the first 5 minutes, 22nd, and 1-8-3 when trailing after two periods."
+   },
+   {
+    "text": "At 5-on-5, Carolina is 1st in shot share, chances and goal share, and 2nd in high-quality shots. Vegas is 18th in goal share. Carolina's goalies are 2nd in goals saved above average, Vegas's 16th.",
+    "text_bsky": "At 5-on-5, Carolina is 1st in shot share, chances and goal share, and 2nd in high-quality shots. Vegas is 18th in goal share. Carolina's goalies are 2nd in goals saved above average, Vegas's 16th.",
+    "alt": "League ranks out of 32. Carolina is 1st in 5-on-5 shot share, chance share and goal share, 2nd in high-quality shot share, 8th on the power play, 3rd on the penalty kill and 2nd in goals saved above expected. Vegas is 8th, 9th, 18th, 5th, 2nd, 14th and 16th in the same order."
+   },
+   {
+    "text": "Vegas has the NHL's 2nd-best power play at 31%, and 36% over the last 10. Carolina has the 3rd-best kill at 84%. Carolina's power play is 8th, Vegas's kill 14th.",
+    "text_bsky": "Vegas has the NHL's 2nd-best power play at 31%, and 36% over the last 10. Carolina has the 3rd-best kill at 84%. Carolina's power play is 8th, Vegas's kill 14th.",
+    "alt": "Each power play against the kill it meets. Vegas's power play ranks 2nd at 31%, 36% over the last 10. Carolina's kill ranks 3rd at 84%, 88% over the last 10. Carolina's power play ranks 8th and Vegas's kill 14th."
+   }
+  ],
+  "hashtags": "#CarolinaCulture #VegasBorn",
+  "written_by": "claude-sonnet-5-5",
+  "v2_ladder_title": "Carolina ranks 1st or 2nd in five areas",
+  "v2_ladder_line": "Carolina is 1st in 5-on-5 shot share, chances and goal share. Vegas is 18th in 5-on-5 goal share and 2nd on the power play.",
+  "v2_little_title": "Carolina is +11 in the first 5 minutes. Vegas is -2.",
+  "v2_little_line": "Vegas is 1-8-3 when trailing after two periods. Carolina is 4-3-0 in that spot, the best in the NHL.",
+  "v2_finish_title": "Vegas is 4.1 goals short of its chances this season",
+  "v2_finish_line": "Goals scored minus the goals their chances usually produce, month by month. Vegas is behind in all three months, Carolina 0.6 ahead overall.",
+  "v2_funnel_title": "Carolina takes about 7 more shots a game at 5-on-5",
+  "v2_funnel_line": "At 5-on-5, Carolina takes 40.6 shot attempts a game to Vegas's 33.8. High-quality shots are 4.5 a game to 3.6, and goals 2.8 to 1.9.",
+  "v2_special_title": "Vegas's power play is 2nd. Carolina's kill is 3rd.",
+  "v2_special_line": "Vegas's power play is 2nd at 31% and 36% over the last 10. Carolina's kill is 3rd at 84% and 88% over the last 10.",
+  "v2_goalies_title": "Hill is hotter than Kochetkov lately",
+  "v2_goalies_line": "Over the last 10 starts Hill saved 6.2 more goals than an average goalie would on the same shots, Kochetkov 2.7. Both are expected starters, not confirmed.",
+  "card2_title": "",
+  "card2_line": "",
+  "card3_title": "",
+  "card3_line": "",
+  "card4_title": "",
+  "card4_line": "",
+  "card5_title": "",
+  "card5_line": ""
+ }
+}

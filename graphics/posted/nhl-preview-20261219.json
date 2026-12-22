@@ -1,0 +1,35 @@
+{
+  "x": [
+    "https://x.com/i/status/2134321641517674884"
+  ],
+  "bluesky": [
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4ztteba5r2c"
+  ],
+  "bsky_refs": [
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4ztteba5r2c",
+      "cid": "bafyreide34b3m6otsqel63vc7fczculcjgj3lmhlsvg4gycu37d677weou"
+    }
+  ],
+  "bluesky_done": true,
+  "updated_at": "2026-12-19T16:15:08.102814+00:00",
+  "copy_editor": [
+    {
+      "verdict": "FIX",
+      "problems": [
+        "The story lists four games, but the graphic shows only one (1 of 4) and the facts give no other game details, so the other three matchups (St. Louis at Washington, Los Angeles at Columbus, San Jose at Vancouver) can't be checked against the data or graphic.",
+        "Headline says 'The rest of tonight' but the card is Sat Dec 19 with a 1:00 PM ET start, so 'tonight' is wrong for an afternoon game.",
+        "The facts say captions must not name a pick, win chance or projected score, so the story should stick to the game and the goals-per-game ranks shown on the card.",
+        "rewrite rejected: number 11 not in the caption, facts or alt text",
+        "rewrite rejected: number 31 not in the caption, facts or alt text",
+        "The earlier rewrite used the ranks 11th and 31st, which are not in the caption, facts or alt text, so the code can't check them. They are also stat framing that the thread rules don't need.",
+        "The story names three other matchups (St. Louis at Washington, Los Angeles at Columbus, San Jose at Vancouver) that none of the facts, alt text or graphic confirm, so they can't be checked.",
+        "The story doesn't mention the game on this card or its start time, which the alt text confirms. The thread rules say not to name a pick, win chance, projected score or the model, so the rewrite leaves those out."
+      ],
+      "before": "The rest of tonight's NHL games: Calgary at Florida, St. Louis at Washington, Los Angeles at Columbus, San Jose at Vancouver.\n#NHL",
+      "after": "Calgary visits Florida at 1:00 PM ET. The rest of the day's games follow in this thread.\n\n#NHL",
+      "model": "claude-sonnet-5-5"
+    }
+  ],
+  "x_done": true
+}

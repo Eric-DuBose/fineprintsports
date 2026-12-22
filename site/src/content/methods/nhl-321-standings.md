@@ -50,6 +50,6 @@ league should award points. Early in the season the gaps are small and positions
 them as positioning, not as a decided race.
 
 ## Data
-Official results from the NHL (via Hockey-Reference). Changelog: v1.0, November 2026. v1.1, December 9, 2026: ROW and
+Official results from the NHL feed, checked every morning against the NHL's standings. Changelog: v1.0, November 2026. v1.1, December 9, 2026: ROW and
 total wins added as tiebreakers; before this, teams level on points, games played and regulation wins kept file order,
 which put the wrong team ahead on four division-days in October, all before the daily graphic started.

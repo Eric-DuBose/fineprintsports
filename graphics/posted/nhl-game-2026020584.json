@@ -1,0 +1,12 @@
+{
+  "x": "https://x.com/i/status/2134861278200082710",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n55nlba7sm2c",
+  "updated_at": "2026-12-21T03:59:30.149576+00:00",
+  "copy_editor": {
+    "verdict": "PASS",
+    "problems": [],
+    "before": "Avalanche 5, Kraken 4 (OT)\n\nSeattle's win chance hit 98% with 0:24 left. Colorado tied it, and Nazem Kadri won it in overtime. The graphic shows the win chance after each goal.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #SeaKraken #GoAvsGo",
+    "after": "Avalanche 5, Kraken 4 (OT)\n\nSeattle's win chance hit 98% with 0:24 left. Colorado tied it, and Nazem Kadri won it in overtime. The graphic shows the win chance after each goal.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #SeaKraken #GoAvsGo",
+    "model": "claude-sonnet-5-5"
+  }
+}

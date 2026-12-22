@@ -1,0 +1,1427 @@
+[
+ {
+  "id": "nhl-standings",
+  "name": "NHL Standings vs 3-2-1",
+  "group": "NHL",
+  "state": "live",
+  "what": "Daily standings with official points beside a 3-2-1 points system.",
+  "script": "build.py",
+  "runs": "post.yml (built in chat)",
+  "size": [
+   2400,
+   3000
+  ],
+  "locked": true,
+  "latest_seen": "graphics/standings/nhl_321_2026-12-21.png"
+ },
+ {
+  "id": "nhl-tonight",
+  "name": "NHL Tonight",
+  "group": "NHL",
+  "state": "live",
+  "what": "Every NHL game tonight: modeled winner, a callout for both teams, goalies and six numbers. One layout for both leagues (tonight_page.py). Approved Dec 22 2026.",
+  "script": "tonight.py",
+  "runs": "post.yml (built in chat)",
+  "size": [
+   2400,
+   3000
+  ],
+  "locked": true,
+  "latest_seen": "graphics/tonight/tonight_2026-12-21.png"
+ },
+ {
+  "id": "nhl-recap",
+  "name": "NHL Game Recap",
+  "group": "NHL",
+  "state": "live",
+  "what": "One 8.5 x 11 page per final: how it swung, Deserve to win grid, shot rink, team chances, every shot, three stars, goaltenders. Layout approved Dec 22 2026.",
+  "script": "nhl/game/recap.py",
+  "runs": "nhl-live.yml",
+  "size": [
+   2400,
+   3106
+  ],
+  "locked": true,
+  "latest_seen": "graphics/nhl/recaps/2026-12-20/2026020580.png"
+ },
+ {
+  "id": "nhl-preview-pick",
+  "name": "NHL Preview 1: The Pick",
+  "group": "NHL",
+  "state": "live",
+  "what": "Featured game card with the pick and a grid of simulated finals.",
+  "script": "visual/phone/nhl_preview_xg.py",
+  "runs": "nhl-preview.yml",
+  "size": [
+   1080,
+   1350
+  ],
+  "locked": false,
+  "latest_seen": "project files"
+ },
+ {
+  "id": "nhl-preview-little",
+  "name": "NHL Preview 2: Little Things",
+  "group": "NHL",
+  "state": "live",
+  "what": "Second card of the featured game thread.",
+  "script": "visual/phone/nhl_preview_xg.py",
+  "runs": "nhl-preview.yml",
+  "size": [
+   1080,
+   1350
+  ],
+  "locked": false,
+  "latest_seen": "project files"
+ },
+ {
+  "id": "nhl-preview-ladder",
+  "name": "NHL Preview 3: Rank Ladder",
+  "group": "NHL",
+  "state": "live",
+  "what": "League ranks for both teams on a ladder.",
+  "script": "visual/phone/nhl_preview_xg.py",
+  "runs": "nhl-preview.yml",
+  "size": [
+   1080,
+   1350
+  ],
+  "locked": false,
+  "latest_seen": "project files"
+ },
+ {
+  "id": "nhl-preview-special",
+  "name": "NHL Preview 4: Special Teams",
+  "group": "NHL",
+  "state": "live",
+  "what": "Power play against penalty kill for both teams.",
+  "script": "visual/phone/nhl_preview_xg.py",
+  "runs": "nhl-preview.yml",
+  "size": [
+   1080,
+   1350
+  ],
+  "locked": false,
+  "latest_seen": "project files"
+ },
+ {
+  "id": "nhl-roundup",
+  "name": "NHL Roundup",
+  "group": "NHL",
+  "state": "live",
+  "what": "Text card with picks for the rest of the night's games.",
+  "script": "visual/phone/nhl_roundup.py",
+  "runs": "nhl-preview.yml",
+  "size": [
+   1080,
+   1350
+  ],
+  "locked": false,
+  "latest_seen": "project files"
+ },
+ {
+  "id": "nhl-deepdive-streak",
+  "name": "Deep Dive: Streak",
+  "group": "NHL",
+  "state": "on call",
+  "what": "Goals and chances over a player's season (Brayden Point, Dec 12).",
+  "script": "nhl/players/visuals.py",
+  "runs": "by hand",
+  "size": [
+   2400,
+   1606
+  ],
+  "locked": false,
+  "latest_seen": "project files"
+ },
+ {
+  "id": "nhl-deepdive-stats",
+  "name": "Deep Dive: Stat Sheet",
+  "group": "NHL",
+  "state": "on call",
+  "what": "Player numbers with league rank and last 10.",
+  "script": "nhl/players/visuals.py",
+  "runs": "by hand",
+  "size": [
+   2400,
+   2044
+  ],
+  "locked": false,
+  "latest_seen": "project files"
+ },
+ {
+  "id": "nhl-deepdive-engines",
+  "name": "Deep Dive: Engines",
+  "group": "NHL",
+  "state": "on call",
+  "what": "What drives the player's scoring, in three charts.",
+  "script": "nhl/players/visuals.py",
+  "runs": "by hand",
+  "size": [
+   2400,
+   1438
+  ],
+  "locked": false,
+  "latest_seen": "project files"
+ },
+ {
+  "id": "nhl-deepdive-shotmaps",
+  "name": "Deep Dive: Shot Maps",
+  "group": "NHL",
+  "state": "on call",
+  "what": "Where the player shoots from, this season against last.",
+  "script": "nhl/players/visuals.py",
+  "runs": "by hand",
+  "size": [
+   2400,
+   1880
+  ],
+  "locked": false,
+  "latest_seen": "project files"
+ },
+ {
+  "id": "nhl-deepdive-shotmix",
+  "name": "Deep Dive: Shot Mix",
+  "group": "NHL",
+  "state": "retired",
+  "what": "Share of shots by type.",
+  "script": "nhl/players/visuals.py",
+  "runs": "",
+  "size": [
+   2400,
+   1438
+  ],
+  "locked": false,
+  "latest_seen": "project files"
+ },
+ {
+  "id": "nhl-deepdive-usage",
+  "name": "Deep Dive: Usage",
+  "group": "NHL",
+  "state": "on call",
+  "what": "Linemates and ice time.",
+  "script": "nhl/players/visuals.py",
+  "runs": "by hand",
+  "size": [
+   2400,
+   1574
+  ],
+  "locked": false,
+  "latest_seen": "project files"
+ },
+ {
+  "id": "nhl-team-card",
+  "name": "NHL Team Card",
+  "group": "NHL",
+  "state": "on call",
+  "what": "One-page team profile made for the Substack NHL issue. Stays until the NHL East article (Dec 28 2026) settles its visuals.",
+  "script": "",
+  "runs": "",
+  "size": [
+   2200,
+   2426
+  ],
+  "locked": false,
+  "latest_seen": "project files"
+ },
+ {
+  "id": "nhl-team-tide",
+  "name": "NHL Team Tide",
+  "group": "NHL",
+  "state": "on call",
+  "what": "Goals against chances across a team's season.",
+  "script": "",
+  "runs": "",
+  "size": [
+   2200,
+   1840
+  ],
+  "locked": false,
+  "latest_seen": "project files"
+ },
+ {
+  "id": "nhl-team-lines",
+  "name": "NHL Team Lines",
+  "group": "NHL",
+  "state": "on call",
+  "what": "How each forward line does with each defense pair. Stays until the NHL East article (Dec 28 2026) settles its visuals.",
+  "script": "",
+  "runs": "",
+  "size": [
+   2200,
+   2510
+  ],
+  "locked": false,
+  "latest_seen": "project files"
+ },
+ {
+  "id": "nhl-player-card",
+  "name": "NHL Player Card",
+  "group": "NHL",
+  "state": "on call",
+  "what": "Player number, rank and last 10 on one card.",
+  "script": "",
+  "runs": "",
+  "size": [
+   2400,
+   2344
+  ],
+  "locked": false,
+  "latest_seen": "project files"
+ },
+ {
+  "id": "nba-standings",
+  "name": "NBA Standings",
+  "group": "NBA",
+  "state": "live",
+  "what": "Daily standings with projected records and the top performances.",
+  "script": "nba/standings.py",
+  "runs": "nba-daily.yml, nba-post.yml",
+  "size": [
+   2400,
+   3000
+  ],
+  "locked": true,
+  "latest_seen": "graphics/nba/standings/nba_standings_2026-12-21.png"
+ },
+ {
+  "id": "nba-tonight",
+  "name": "NBA Tonight",
+  "group": "NBA",
+  "state": "live",
+  "what": "Every NBA game tonight: modeled winner, a callout for both teams, who is out and six numbers. One layout for both leagues (tonight_page.py). Approved Dec 22 2026.",
+  "script": "nba/tonight.py",
+  "runs": "nba-daily.yml, nba-post.yml",
+  "size": [
+   2400,
+   3000
+  ],
+  "locked": true,
+  "latest_seen": "graphics/nba/tonight/nba_tonight_2026-12-21.png"
+ },
+ {
+  "id": "nba-recap",
+  "name": "NBA Game Recap",
+  "group": "NBA",
+  "state": "live",
+  "what": "One page per final: swings, Deserved to win, how rare the game was, court heatmap and rotation.",
+  "script": "nba/recap.py",
+  "runs": "nba-live.yml",
+  "size": [
+   2400,
+   3000
+  ],
+  "locked": true,
+  "latest_seen": "graphics/nba/2026-12-20/NBA Recap OKC at ATL.png"
+ },
+ {
+  "id": "nfl-standings",
+  "name": "NFL Standings",
+  "group": "NFL",
+  "state": "live",
+  "what": "Tuesday standings, projected records and Super Bowl odds.",
+  "script": "nfl/weekly.py",
+  "runs": "daily-graphics.yml",
+  "size": [
+   2400,
+   3000
+  ],
+  "locked": true,
+  "latest_seen": "graphics/nfl/weekly/nfl_standings_2026-12-15.png"
+ },
+ {
+  "id": "nfl-schedule",
+  "name": "NFL Weekly Preview, page 1",
+  "group": "NFL",
+  "state": "live",
+  "what": "Wednesday slate with the model pick, your pick and the line.",
+  "script": "nfl/weekly.py",
+  "runs": "daily-graphics.yml",
+  "size": [
+   2880,
+   3600
+  ],
+  "locked": true,
+  "latest_seen": "graphics/nfl/weekly/nfl_schedule_2026-12-16.png"
+ },
+ {
+  "id": "nfl-schedule-2",
+  "name": "NFL Weekly Preview, page 2",
+  "group": "NFL",
+  "state": "live",
+  "what": "Second half of the Wednesday slate.",
+  "script": "nfl/weekly.py",
+  "runs": "daily-graphics.yml",
+  "size": [
+   2880,
+   3600
+  ],
+  "locked": true,
+  "latest_seen": "graphics/nfl/weekly/nfl_schedule_2026-12-16_2.png"
+ },
+ {
+  "id": "nfl-scenarios",
+  "name": "NFL Playoff Scenarios",
+  "group": "NFL",
+  "state": "retired",
+  "what": "What each team needs to clinch, in text.",
+  "script": "nfl/weekly.py",
+  "runs": "",
+  "size": [
+   2400,
+   1696
+  ],
+  "locked": false,
+  "latest_seen": "project files"
+ },
+ {
+  "id": "nfl-preview",
+  "name": "NFL Game Preview",
+  "group": "NFL",
+  "state": "live",
+  "what": "Full page for one game: picks, radars, score grid and stakes.",
+  "script": "nfl/game_preview.py",
+  "runs": "by hand, posted by post.yml",
+  "size": [
+   2400,
+   3106
+  ],
+  "locked": true,
+  "latest_seen": "graphics/nfl/2026-12-21/2026_15_NE_KC_preview.png"
+ },
+ {
+  "id": "nfl-recap",
+  "name": "NFL Game Recap",
+  "group": "NFL",
+  "state": "live",
+  "what": "One page per final: win chance, big plays, standouts and rarity.",
+  "script": "nfl/recap.py",
+  "runs": "nfl-live.yml",
+  "size": [
+   2400,
+   3000
+  ],
+  "locked": false,
+  "latest_seen": "graphics/nfl/2026-12-20/NFL Recap DET at MIN.png"
+ },
+ {
+  "id": "nfl-scorecard",
+  "name": "Model vs Eric: The Scorecard",
+  "group": "NFL",
+  "state": "live",
+  "what": "The week's finals with both score picks graded on the winner and the spread.",
+  "script": "nfl/scorecard.py",
+  "runs": "nfl-scorecard.yml, Tuesday 11:00 AM ET, regular season",
+  "size": [
+   2160,
+   2700
+  ],
+  "locked": true,
+  "latest_seen": "graphics/nfl/2026-12-22/2026_15_scorecard.png"
+ },
+ {
+  "id": "nfl-equation",
+  "name": "The Eric Equation",
+  "group": "NFL",
+  "state": "not posting",
+  "what": "Your pick against the model pick after each NFL game.",
+  "script": "nfl/eric_strip.py",
+  "runs": "nfl-live.yml draws it, nothing posts it",
+  "size": [
+   2880,
+   1040
+  ],
+  "locked": false,
+  "latest_seen": "graphics/nfl/2026-12-20/NFL Eric Equation DET at MIN.png"
+ },
+ {
+  "id": "nfl-halftime",
+  "name": "NFL Halftime Review",
+  "group": "NFL",
+  "state": "shelved",
+  "what": "Bears at Bills at the half, Dec 19.",
+  "script": "",
+  "runs": "",
+  "size": [
+   2400,
+   3106
+  ],
+  "locked": false,
+  "latest_seen": "project files"
+ },
+ {
+  "id": "nfl-howtheyplay",
+  "name": "NFL How They Play",
+  "group": "NFL",
+  "state": "shelved",
+  "what": "Bears and Bills by quarter and score, Dec 19.",
+  "script": "",
+  "runs": "",
+  "size": [
+   2400,
+   4078
+  ],
+  "locked": false,
+  "latest_seen": "project files"
+ },
+ {
+  "id": "nfl-denver",
+  "name": "Denver Close Games",
+  "group": "NFL",
+  "state": "one-off",
+  "what": "One claim, one line chart, one reason: Denver is 11-3 and its scoring says 8-6. Not a series (Eric, Dec 22 2026).",
+  "script": "",
+  "runs": "",
+  "size": [
+   2040,
+   2640
+  ],
+  "locked": false,
+  "latest_seen": "project files"
+ },
+ {
+  "id": "sub-rankings",
+  "name": "NFL Power Rankings",
+  "group": "NFL",
+  "state": "substack",
+  "what": "All 32 teams ranked, from issue 1.",
+  "script": "",
+  "runs": "",
+  "size": [
+   2400,
+   3698
+  ],
+  "locked": false,
+  "latest_seen": "project files"
+ },
+ {
+  "id": "sub-teamcard",
+  "name": "NFL Team Card",
+  "group": "NFL",
+  "state": "substack",
+  "what": "One strip per team, 32 in the set.",
+  "script": "",
+  "runs": "",
+  "size": [
+   2400,
+   1018
+  ],
+  "locked": false,
+  "latest_seen": "project files"
+ },
+ {
+  "id": "sub-luck",
+  "name": "NFL Luck Ledger",
+  "group": "NFL",
+  "state": "substack",
+  "what": "Teams whose record and play disagree.",
+  "script": "",
+  "runs": "",
+  "size": [
+   2400,
+   1624
+  ],
+  "locked": false,
+  "latest_seen": "project files"
+ },
+ {
+  "id": "sub-denver",
+  "name": "Denver Game by Game",
+  "group": "NFL",
+  "state": "substack",
+  "what": "Every Broncos game with margin and win chance.",
+  "script": "",
+  "runs": "",
+  "size": [
+   2400,
+   1870
+  ],
+  "locked": false,
+  "latest_seen": "project files"
+ },
+ {
+  "id": "calib-nhl",
+  "name": "NHL Calibration",
+  "group": "NHL",
+  "state": "on call",
+  "what": "Did teams we gave 60% win 60% of the time?",
+  "script": "",
+  "runs": "",
+  "size": [
+   2400,
+   3000
+  ],
+  "locked": false,
+  "latest_seen": "project files"
+ },
+ {
+  "id": "calib-nba",
+  "name": "NBA Calibration",
+  "group": "NBA",
+  "state": "on call",
+  "what": "Same check for the NBA model.",
+  "script": "",
+  "runs": "",
+  "size": [
+   2400,
+   3000
+  ],
+  "locked": false,
+  "latest_seen": "project files"
+ },
+ {
+  "id": "calib-nfl",
+  "name": "NFL Calibration",
+  "group": "NFL",
+  "state": "on call",
+  "what": "Same check for the NFL model.",
+  "script": "",
+  "runs": "",
+  "size": [
+   2400,
+   3000
+  ],
+  "locked": false,
+  "latest_seen": "project files"
+ },
+ {
+  "id": "armynavy",
+  "name": "Army-Navy Preview",
+  "group": "Other",
+  "state": "archived",
+  "what": "One-page preview for your colleagues, Dec 12.",
+  "script": "",
+  "runs": "",
+  "size": [
+   2550,
+   3300
+  ],
+  "locked": false,
+  "latest_seen": "project files"
+ },
+ {
+  "id": "brand-icon",
+  "name": "Profile Icon",
+  "group": "Brand and merch",
+  "state": "live",
+  "what": "Lens mark used as the avatar.",
+  "script": "brand.py",
+  "runs": "by hand",
+  "size": [
+   1000,
+   1000
+  ],
+  "locked": false,
+  "latest_seen": "assets/brand/profile-icon.png"
+ },
+ {
+  "id": "brand-xheader",
+  "name": "X Header",
+  "group": "Brand and merch",
+  "state": "live",
+  "what": "Banner on the X profile: cream, the logo and wordmark, NHL, NFL and NBA marks.",
+  "script": "assets/brand/make_x_header.py",
+  "runs": "by hand",
+  "size": [
+   3000,
+   1000
+  ],
+  "locked": false,
+  "latest_seen": "assets/brand/x-header.png"
+ },
+ {
+  "id": "brand-subbanner",
+  "name": "Substack Banner",
+  "group": "Brand and merch",
+  "state": "live",
+  "what": "Banner on the Substack page.",
+  "script": "",
+  "runs": "",
+  "size": [
+   2200,
+   440
+  ],
+  "locked": false,
+  "latest_seen": "project files"
+ },
+ {
+  "id": "brand-sublogo",
+  "name": "Substack Logo",
+  "group": "Brand and merch",
+  "state": "live",
+  "what": "Square logo on Substack.",
+  "script": "",
+  "runs": "",
+  "size": [
+   1024,
+   1024
+  ],
+  "locked": false,
+  "latest_seen": "project files"
+ },
+ {
+  "id": "brand-og",
+  "name": "Link Preview Card",
+  "group": "Brand and merch",
+  "state": "site",
+  "what": "The image that shows when someone shares a site link: cream, same lockup as the X header, NHL, NFL and NBA marks.",
+  "script": "",
+  "runs": "",
+  "size": [
+   1200,
+   630
+  ],
+  "locked": false,
+  "latest_seen": "site/public/og-default.png"
+ },
+ {
+  "id": "site-nhl-today",
+  "name": "Site: NHL Home",
+  "group": "NHL",
+  "state": "site",
+  "what": "Tonight's NHL games on the private site.",
+  "script": "site/public/app/",
+  "runs": "site-live.yml",
+  "size": [
+   1280,
+   1588
+  ],
+  "locked": false,
+  "latest_seen": "project files"
+ },
+ {
+  "id": "site-nhl-standings",
+  "name": "Site: NHL Standings",
+  "group": "NHL",
+  "state": "site",
+  "what": "Interactive standings.",
+  "script": "site/public/app/",
+  "runs": "site-live.yml",
+  "size": [
+   1280,
+   5479
+  ],
+  "locked": false,
+  "latest_seen": "project files"
+ },
+ {
+  "id": "site-nhl-game",
+  "name": "Site: NHL Game",
+  "group": "NHL",
+  "state": "site",
+  "what": "Full game page.",
+  "script": "site/public/app/",
+  "runs": "site-live.yml",
+  "size": [
+   1280,
+   7138
+  ],
+  "locked": false,
+  "latest_seen": "project files"
+ },
+ {
+  "id": "site-nhl-team",
+  "name": "Site: NHL Team",
+  "group": "NHL",
+  "state": "site",
+  "what": "Season page for each team.",
+  "script": "site/public/app/",
+  "runs": "site-live.yml",
+  "size": [
+   1280,
+   7976
+  ],
+  "locked": false,
+  "latest_seen": "project files"
+ },
+ {
+  "id": "site-nba-game",
+  "name": "Site: NBA Game",
+  "group": "NBA",
+  "state": "site",
+  "what": "Full game page.",
+  "script": "site/public/app/",
+  "runs": "site-live.yml",
+  "size": [
+   1280,
+   5618
+  ],
+  "locked": false,
+  "latest_seen": "project files"
+ },
+ {
+  "id": "site-nba-standings",
+  "name": "Site: NBA Standings",
+  "group": "NBA",
+  "state": "site",
+  "what": "Interactive standings.",
+  "script": "site/public/app/",
+  "runs": "site-live.yml",
+  "size": [
+   1280,
+   4228
+  ],
+  "locked": false,
+  "latest_seen": "project files"
+ },
+ {
+  "id": "site-nfl-game",
+  "name": "Site: NFL Game",
+  "group": "NFL",
+  "state": "site",
+  "what": "Full game page.",
+  "script": "site/public/app/",
+  "runs": "site-live.yml",
+  "size": [
+   1280,
+   6638
+  ],
+  "locked": false,
+  "latest_seen": "project files"
+ },
+ {
+  "id": "site-nfl-preview",
+  "name": "Site: NFL Preview",
+  "group": "NFL",
+  "state": "site",
+  "what": "Game preview page.",
+  "script": "site/public/app/",
+  "runs": "site-live.yml",
+  "size": [
+   1280,
+   5050
+  ],
+  "locked": false,
+  "latest_seen": "project files"
+ },
+ {
+  "id": "site-nfl-standings",
+  "name": "Site: NFL Standings",
+  "group": "NFL",
+  "state": "site",
+  "what": "Interactive standings and logo scatter.",
+  "script": "site/public/app/",
+  "runs": "site-live.yml",
+  "size": [
+   1280,
+   5232
+  ],
+  "locked": false,
+  "latest_seen": "project files"
+ },
+ {
+  "id": "site-nfl-today",
+  "name": "Site: NFL Home",
+  "group": "NFL",
+  "state": "site",
+  "what": "This week's NFL games.",
+  "script": "site/public/app/",
+  "runs": "site-live.yml",
+  "size": [
+   1280,
+   2610
+  ],
+  "locked": false,
+  "latest_seen": "project files"
+ },
+ {
+  "id": "site-model",
+  "name": "Site: Model Page",
+  "group": "Other",
+  "state": "site",
+  "what": "How the expected goals model works.",
+  "script": "site/public/app/",
+  "runs": "site-live.yml",
+  "size": [
+   1280,
+   16293
+  ],
+  "locked": false,
+  "latest_seen": "project files"
+ },
+ {
+  "id": "phone-nhl-preview-1",
+  "name": "NHL Phone Preview 1",
+  "group": "NHL",
+  "state": "phone test",
+  "what": "Phone-size card, 1080 x 1350. Phone reading score 66 of 100.",
+  "script": "visual/phone/nhl_preview.py",
+  "runs": "test only",
+  "size": [
+   1080,
+   1350
+  ],
+  "locked": false,
+  "latest_seen": "project files"
+ },
+ {
+  "id": "phone-nhl-preview-2",
+  "name": "NHL Phone Preview 2",
+  "group": "NHL",
+  "state": "phone test",
+  "what": "Phone-size card, 1080 x 1350. Phone reading score 71 of 100.",
+  "script": "visual/phone/nhl_preview.py",
+  "runs": "test only",
+  "size": [
+   1080,
+   1350
+  ],
+  "locked": false,
+  "latest_seen": "project files"
+ },
+ {
+  "id": "phone-nhl-recap-1",
+  "name": "NHL Phone Recap 1",
+  "group": "NHL",
+  "state": "phone test",
+  "what": "Phone-size card, 1080 x 1350. Phone reading score 86 of 100.",
+  "script": "",
+  "runs": "",
+  "size": [
+   1080,
+   1350
+  ],
+  "locked": false,
+  "latest_seen": "project files"
+ },
+ {
+  "id": "phone-nhl-recap-2",
+  "name": "NHL Phone Recap 2",
+  "group": "NHL",
+  "state": "phone test",
+  "what": "Phone-size card, 1080 x 1350. Phone reading score 69 of 100.",
+  "script": "",
+  "runs": "",
+  "size": [
+   1080,
+   1350
+  ],
+  "locked": false,
+  "latest_seen": "project files"
+ },
+ {
+  "id": "phone-nhl-standings-1",
+  "name": "NHL Phone Standings 1",
+  "group": "NHL",
+  "state": "phone test",
+  "what": "Phone-size card, 1080 x 1440. Phone reading score 86 of 100.",
+  "script": "visual/phone/nhl_standings.py",
+  "runs": "test only",
+  "size": [
+   1080,
+   1440
+  ],
+  "locked": false,
+  "latest_seen": "project files"
+ },
+ {
+  "id": "phone-nhl-standings-2",
+  "name": "NHL Phone Standings 2",
+  "group": "NHL",
+  "state": "phone test",
+  "what": "Phone-size card, 1080 x 1440. Phone reading score 58 of 100.",
+  "script": "visual/phone/nhl_standings.py",
+  "runs": "test only",
+  "size": [
+   1080,
+   1440
+  ],
+  "locked": false,
+  "latest_seen": "project files"
+ },
+ {
+  "id": "phone-nhl-standings-3",
+  "name": "NHL Phone Standings 3",
+  "group": "NHL",
+  "state": "phone test",
+  "what": "Phone-size card, 1080 x 1440. Phone reading score 57 of 100.",
+  "script": "visual/phone/nhl_standings.py",
+  "runs": "test only",
+  "size": [
+   1080,
+   1440
+  ],
+  "locked": false,
+  "latest_seen": "project files"
+ },
+ {
+  "id": "phone-nhl-tonight-1",
+  "name": "NHL Phone Tonight 1",
+  "group": "NHL",
+  "state": "phone test",
+  "what": "Phone-size card, 1080 x 1350. Phone reading score 84 of 100.",
+  "script": "visual/phone/nhl_tonight.py",
+  "runs": "test only",
+  "size": [
+   1080,
+   1350
+  ],
+  "locked": false,
+  "latest_seen": "project files"
+ },
+ {
+  "id": "phone-nhl-tonight-2",
+  "name": "NHL Phone Tonight 2",
+  "group": "NHL",
+  "state": "phone test",
+  "what": "Phone-size card, 1080 x 1350. Phone reading score 65 of 100.",
+  "script": "visual/phone/nhl_tonight.py",
+  "runs": "test only",
+  "size": [
+   1080,
+   1350
+  ],
+  "locked": false,
+  "latest_seen": "project files"
+ },
+ {
+  "id": "phone-nhl-tonight-3",
+  "name": "NHL Phone Tonight 3",
+  "group": "NHL",
+  "state": "phone test",
+  "what": "Phone-size card, 1080 x 1350. Phone reading score 85 of 100.",
+  "script": "visual/phone/nhl_tonight.py",
+  "runs": "test only",
+  "size": [
+   1080,
+   1350
+  ],
+  "locked": false,
+  "latest_seen": "project files"
+ },
+ {
+  "id": "phone-nba-recap-ATL-DEN-1",
+  "name": "NBA Phone Recap 1, ATL at DEN",
+  "group": "NBA",
+  "state": "phone test",
+  "what": "Phone-size card, 1080 x 1350. Phone reading score 81 of 100.",
+  "script": "visual/phone/nba_recap.py",
+  "runs": "test only",
+  "size": [
+   1080,
+   1350
+  ],
+  "locked": false,
+  "latest_seen": "project files"
+ },
+ {
+  "id": "phone-nba-recap-ATL-DEN-2",
+  "name": "NBA Phone Recap 2, ATL at DEN",
+  "group": "NBA",
+  "state": "phone test",
+  "what": "Phone-size card, 1080 x 1350. Phone reading score 78 of 100.",
+  "script": "visual/phone/nba_recap.py",
+  "runs": "test only",
+  "size": [
+   1080,
+   1350
+  ],
+  "locked": false,
+  "latest_seen": "project files"
+ },
+ {
+  "id": "phone-nba-recap-DAL-PHI-1",
+  "name": "NBA Phone Recap 1, DAL at PHI",
+  "group": "NBA",
+  "state": "phone test",
+  "what": "Phone-size card, 1080 x 1350. Phone reading score 81 of 100.",
+  "script": "visual/phone/nba_recap.py",
+  "runs": "test only",
+  "size": [
+   1080,
+   1350
+  ],
+  "locked": false,
+  "latest_seen": "project files"
+ },
+ {
+  "id": "phone-nba-recap-DAL-PHI-2",
+  "name": "NBA Phone Recap 2, DAL at PHI",
+  "group": "NBA",
+  "state": "phone test",
+  "what": "Phone-size card, 1080 x 1350. Phone reading score 79 of 100.",
+  "script": "visual/phone/nba_recap.py",
+  "runs": "test only",
+  "size": [
+   1080,
+   1350
+  ],
+  "locked": false,
+  "latest_seen": "project files"
+ },
+ {
+  "id": "phone-nba-recap-POR-IND-1",
+  "name": "NBA Phone Recap 1, POR at IND",
+  "group": "NBA",
+  "state": "phone test",
+  "what": "Phone-size card, 1080 x 1350. Phone reading score 82 of 100.",
+  "script": "visual/phone/nba_recap.py",
+  "runs": "test only",
+  "size": [
+   1080,
+   1350
+  ],
+  "locked": false,
+  "latest_seen": "project files"
+ },
+ {
+  "id": "phone-nba-recap-POR-IND-2",
+  "name": "NBA Phone Recap 2, POR at IND",
+  "group": "NBA",
+  "state": "phone test",
+  "what": "Phone-size card, 1080 x 1350. Phone reading score 78 of 100.",
+  "script": "visual/phone/nba_recap.py",
+  "runs": "test only",
+  "size": [
+   1080,
+   1350
+  ],
+  "locked": false,
+  "latest_seen": "project files"
+ },
+ {
+  "id": "phone-nba-standings-1",
+  "name": "NBA Phone Standings 1",
+  "group": "NBA",
+  "state": "phone test",
+  "what": "Phone-size card, 1080 x 1440. Phone reading score 72 of 100.",
+  "script": "visual/phone/ on the NBA phone branch",
+  "runs": "test only",
+  "size": [
+   1080,
+   1440
+  ],
+  "locked": false,
+  "latest_seen": "project files"
+ },
+ {
+  "id": "phone-nba-standings-2",
+  "name": "NBA Phone Standings 2",
+  "group": "NBA",
+  "state": "phone test",
+  "what": "Phone-size card, 1080 x 1440. Phone reading score 81 of 100.",
+  "script": "visual/phone/ on the NBA phone branch",
+  "runs": "test only",
+  "size": [
+   1080,
+   1440
+  ],
+  "locked": false,
+  "latest_seen": "project files"
+ },
+ {
+  "id": "phone-nba-standings-3",
+  "name": "NBA Phone Standings 3",
+  "group": "NBA",
+  "state": "phone test",
+  "what": "Phone-size card, 1080 x 1440. Phone reading score 76 of 100.",
+  "script": "visual/phone/ on the NBA phone branch",
+  "runs": "test only",
+  "size": [
+   1080,
+   1440
+  ],
+  "locked": false,
+  "latest_seen": "project files"
+ },
+ {
+  "id": "phone-nba-tonight-1",
+  "name": "NBA Phone Tonight 1",
+  "group": "NBA",
+  "state": "phone test",
+  "what": "Phone-size card, 1080 x 1440. Phone reading score 70 of 100.",
+  "script": "visual/phone/ on the NBA phone branch",
+  "runs": "test only",
+  "size": [
+   1080,
+   1440
+  ],
+  "locked": false,
+  "latest_seen": "project files"
+ },
+ {
+  "id": "phone-nba-tonight-2",
+  "name": "NBA Phone Tonight 2",
+  "group": "NBA",
+  "state": "phone test",
+  "what": "Phone-size card, 1080 x 1440. Phone reading score 80 of 100.",
+  "script": "visual/phone/ on the NBA phone branch",
+  "runs": "test only",
+  "size": [
+   1080,
+   1440
+  ],
+  "locked": false,
+  "latest_seen": "project files"
+ },
+ {
+  "id": "phone-nfl-game-preview-1",
+  "name": "NFL Phone Game Preview 1",
+  "group": "NFL",
+  "state": "phone test",
+  "what": "Phone-size card, 1080 x 1440. Phone reading score 74 of 100.",
+  "script": "visual/phone/ in draft PR 141",
+  "runs": "test only",
+  "size": [
+   1080,
+   1440
+  ],
+  "locked": false,
+  "latest_seen": "project files"
+ },
+ {
+  "id": "phone-nfl-game-preview-2",
+  "name": "NFL Phone Game Preview 2",
+  "group": "NFL",
+  "state": "phone test",
+  "what": "Phone-size card, 1080 x 1440. Phone reading score 71 of 100.",
+  "script": "visual/phone/ in draft PR 141",
+  "runs": "test only",
+  "size": [
+   1080,
+   1440
+  ],
+  "locked": false,
+  "latest_seen": "project files"
+ },
+ {
+  "id": "phone-nfl-game-preview-3",
+  "name": "NFL Phone Game Preview 3",
+  "group": "NFL",
+  "state": "phone test",
+  "what": "Phone-size card, 1080 x 1440. Phone reading score 70 of 100.",
+  "script": "visual/phone/ in draft PR 141",
+  "runs": "test only",
+  "size": [
+   1080,
+   1440
+  ],
+  "locked": false,
+  "latest_seen": "project files"
+ },
+ {
+  "id": "phone-nfl-game-preview-4",
+  "name": "NFL Phone Game Preview 4",
+  "group": "NFL",
+  "state": "phone test",
+  "what": "Phone-size card, 1080 x 1440. Phone reading score 75 of 100.",
+  "script": "visual/phone/ in draft PR 141",
+  "runs": "test only",
+  "size": [
+   1080,
+   1440
+  ],
+  "locked": false,
+  "latest_seen": "project files"
+ },
+ {
+  "id": "phone-nfl-game-preview-5",
+  "name": "NFL Phone Game Preview 5",
+  "group": "NFL",
+  "state": "phone test",
+  "what": "Phone-size card, 1080 x 1440. Phone reading score 70 of 100.",
+  "script": "visual/phone/ in draft PR 141",
+  "runs": "test only",
+  "size": [
+   1080,
+   1440
+  ],
+  "locked": false,
+  "latest_seen": "project files"
+ },
+ {
+  "id": "phone-nfl-game-preview-6",
+  "name": "NFL Phone Game Preview 6",
+  "group": "NFL",
+  "state": "phone test",
+  "what": "Phone-size card, 1080 x 1440. Phone reading score 69 of 100.",
+  "script": "visual/phone/ in draft PR 141",
+  "runs": "test only",
+  "size": [
+   1080,
+   1440
+  ],
+  "locked": false,
+  "latest_seen": "project files"
+ },
+ {
+  "id": "phone-nfl-preview-1",
+  "name": "NFL Phone Preview 1",
+  "group": "NFL",
+  "state": "phone test",
+  "what": "Phone-size card, 1080 x 1440. Phone reading score 75 of 100.",
+  "script": "visual/phone/ in draft PR 141",
+  "runs": "test only",
+  "size": [
+   1080,
+   1440
+  ],
+  "locked": false,
+  "latest_seen": "project files"
+ },
+ {
+  "id": "phone-nfl-preview-2",
+  "name": "NFL Phone Preview 2",
+  "group": "NFL",
+  "state": "phone test",
+  "what": "Phone-size card, 1080 x 1440. Phone reading score 83 of 100.",
+  "script": "visual/phone/ in draft PR 141",
+  "runs": "test only",
+  "size": [
+   1080,
+   1440
+  ],
+  "locked": false,
+  "latest_seen": "project files"
+ },
+ {
+  "id": "phone-nfl-preview-3",
+  "name": "NFL Phone Preview 3",
+  "group": "NFL",
+  "state": "phone test",
+  "what": "Phone-size card, 1080 x 1440. Phone reading score 86 of 100.",
+  "script": "visual/phone/ in draft PR 141",
+  "runs": "test only",
+  "size": [
+   1080,
+   1440
+  ],
+  "locked": false,
+  "latest_seen": "project files"
+ },
+ {
+  "id": "phone-nfl-preview-4",
+  "name": "NFL Phone Preview 4",
+  "group": "NFL",
+  "state": "phone test",
+  "what": "Phone-size card, 1080 x 1440. Phone reading score 81 of 100.",
+  "script": "visual/phone/ in draft PR 141",
+  "runs": "test only",
+  "size": [
+   1080,
+   1440
+  ],
+  "locked": false,
+  "latest_seen": "project files"
+ },
+ {
+  "id": "phone-nfl-recap-1",
+  "name": "NFL Phone Recap 1",
+  "group": "NFL",
+  "state": "phone test",
+  "what": "Phone-size card, 1080 x 1440. Phone reading score 83 of 100.",
+  "script": "visual/phone/ in draft PR 141",
+  "runs": "test only",
+  "size": [
+   1080,
+   1440
+  ],
+  "locked": false,
+  "latest_seen": "project files"
+ },
+ {
+  "id": "phone-nfl-recap-2",
+  "name": "NFL Phone Recap 2",
+  "group": "NFL",
+  "state": "phone test",
+  "what": "Phone-size card, 1080 x 1440. Phone reading score 68 of 100.",
+  "script": "visual/phone/ in draft PR 141",
+  "runs": "test only",
+  "size": [
+   1080,
+   1440
+  ],
+  "locked": false,
+  "latest_seen": "project files"
+ },
+ {
+  "id": "phone-nfl-recap-3",
+  "name": "NFL Phone Recap 3",
+  "group": "NFL",
+  "state": "phone test",
+  "what": "Phone-size card, 1080 x 1440. Phone reading score 64 of 100.",
+  "script": "visual/phone/ in draft PR 141",
+  "runs": "test only",
+  "size": [
+   1080,
+   1440
+  ],
+  "locked": false,
+  "latest_seen": "project files"
+ },
+ {
+  "id": "phone-nfl-recap-4",
+  "name": "NFL Phone Recap 4",
+  "group": "NFL",
+  "state": "phone test",
+  "what": "Phone-size card, 1080 x 1440. Phone reading score 66 of 100.",
+  "script": "visual/phone/ in draft PR 141",
+  "runs": "test only",
+  "size": [
+   1080,
+   1440
+  ],
+  "locked": false,
+  "latest_seen": "project files"
+ },
+ {
+  "id": "phone-nfl-standings-1",
+  "name": "NFL Phone Standings 1",
+  "group": "NFL",
+  "state": "phone test",
+  "what": "Phone-size card, 1080 x 1440. Phone reading score 79 of 100.",
+  "script": "visual/phone/ in draft PR 141",
+  "runs": "test only",
+  "size": [
+   1080,
+   1440
+  ],
+  "locked": false,
+  "latest_seen": "project files"
+ },
+ {
+  "id": "phone-nfl-standings-2",
+  "name": "NFL Phone Standings 2",
+  "group": "NFL",
+  "state": "phone test",
+  "what": "Phone-size card, 1080 x 1440. Phone reading score 77 of 100.",
+  "script": "visual/phone/ in draft PR 141",
+  "runs": "test only",
+  "size": [
+   1080,
+   1440
+  ],
+  "locked": false,
+  "latest_seen": "project files"
+ },
+ {
+  "id": "phone-nfl-standings-3",
+  "name": "NFL Phone Standings 3",
+  "group": "NFL",
+  "state": "phone test",
+  "what": "Phone-size card, 1080 x 1440. Phone reading score 78 of 100.",
+  "script": "visual/phone/ in draft PR 141",
+  "runs": "test only",
+  "size": [
+   1080,
+   1440
+  ],
+  "locked": false,
+  "latest_seen": "project files"
+ },
+ {
+  "id": "phone-nfl-standings-4",
+  "name": "NFL Phone Standings 4",
+  "group": "NFL",
+  "state": "phone test",
+  "what": "Phone-size card, 1080 x 1440. Phone reading score 81 of 100.",
+  "script": "visual/phone/ in draft PR 141",
+  "runs": "test only",
+  "size": [
+   1080,
+   1440
+  ],
+  "locked": false,
+  "latest_seen": "project files"
+ }
+]

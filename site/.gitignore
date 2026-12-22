@@ -4,4 +4,6 @@ dist/
 public/g/
 src/data/feed.json
 public/live/data/
+public/data/
+public/logos/
 public/live/logos/

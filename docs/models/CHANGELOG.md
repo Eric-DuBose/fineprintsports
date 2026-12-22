@@ -18,6 +18,31 @@ Format:
 
 ---
 
+## 2026-12-22 · NBA recap: Deserved to win, a new percentage · PR 185
+- Change: the recap replays each possession at league make rates by shot type and distance (free throws at the shooter's
+  own rate) and prints how often each team wins, to the nearest 5%. A putback only happens after a miss, and a make is
+  given the league's second-chance value (0.38 points). Expected points in this panel come from the same replay.
+- Why: Eric asked for the NHL recap's structure on the NBA page. A first version replayed every shot separately, counted
+  a miss and its putback as two full shots, and was blocked in review (calibration slope 0.54 [0.34, 0.74]).
+- Evidence: 424 games of 2026-27: calibration slope 1.10 [0.82, 1.37], intercept -0.04 [-0.25, 0.17], 223.2 expected
+  points a game against 225.4 real. In-sample make rates; season-to-date rates gave 1.06 [0.79, 1.34] before the last fix.
+- Known exception: two of four bins miss by more than 5 points (50 to 60% won 47% of 150 games; 70 to 80% won 82% of
+  107). Review read it as noise. Recheck at about 600 games.
+- Locked: the make rates used to be refitted whenever games were added. Of 226 games through Nov 19, 37 would print a
+  different percentage today and 4 would favor the other team. The rates now sit in nba/ref/replay_rates_2026_27.json
+  for the whole season (424 games, through Dec 21); a finished game's number cannot move. tests/test_replay_locked.py.
+- Posts affected: NBA game recap, new layout; Eric OK: Dec 22 2026. No percentage prints before 50 games are played.
+  Tonight card, "Shot quality" row: now averages the recap's own expected margins (was the older shot-by-shot count).
+- Rolled back if: at 600 games the slope interval no longer contains 1.
+
+## 2026-12-22 · NHL recap: faceoff chances counted within 10 seconds · PR 173
+- Change: the recap graphic and caption facts credit a draw's winner with its shots within 10 seconds (was 20), stopping
+  when the other team gets the puck. Goalie shots against are never below saves plus goals allowed.
+- Why: over 106,872 draws (2025-26 and 2026-27) the winner's extra xG peaks 4 to 9 seconds after the draw, then levels off.
+- Evidence: a counting rule, no fitted model changed. FP-xG, win chance and Deserve to Win are as before.
+- Posts affected: NHL game recap, new layout; Eric OK: Dec 22 2026.
+- Rolled back if: a recap's faceoff xG is ever higher than that team's total xG.
+
 ## 2026-12-12 · NBA models 13-15 v3: injuries and availability · PR 126
 - Team rating is now a full-strength rating: each past game's margin is corrected for the players each team was
   missing (models.AVAILABILITY, K_R 0.95). Tonight's absences are charged once, in predict.py (K_T 0.7; gap cap 12

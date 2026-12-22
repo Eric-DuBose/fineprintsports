@@ -1,6 +1,6 @@
 {
  "date": "2026-12-18",
- "fetched_utc": "2026-12-18T16:32:56Z",
+ "fetched_utc": "2026-12-18T22:34:11Z",
  "source": "ESPN injury report; NHL rosters",
  "injuries": [
   {
@@ -20,6 +20,18 @@
    "name": "Tim Washe",
    "status": "Injured Reserve",
    "fantasy": "IR"
+  },
+  {
+   "team": "BOS",
+   "name": "Charlie McAvoy",
+   "status": "Day-To-Day",
+   "fantasy": "Day-To-Day"
+  },
+  {
+   "team": "BOS",
+   "name": "Will Borgen",
+   "status": "Out",
+   "fantasy": "OUT"
   },
   {
    "team": "BOS",
@@ -56,6 +68,12 @@
    "name": "Matt Grzelcyk",
    "status": "Injured Reserve",
    "fantasy": "IR"
+  },
+  {
+   "team": "CGY",
+   "name": "Zayne Parekh",
+   "status": "Out",
+   "fantasy": "OUT"
   },
   {
    "team": "CGY",
@@ -222,8 +240,8 @@
   {
    "team": "LAK",
    "name": "Darcy Kuemper",
-   "status": "Day-To-Day",
-   "fantasy": "Day-To-Day"
+   "status": "Injured Reserve",
+   "fantasy": "IR"
   },
   {
    "team": "MIN",
@@ -371,15 +389,15 @@
   },
   {
    "team": "PIT",
-   "name": "Blake Lizotte",
-   "status": "Day-To-Day",
-   "fantasy": "Day-To-Day"
+   "name": "Rickard Rakell",
+   "status": "Injured Reserve",
+   "fantasy": "IR"
   },
   {
    "team": "PIT",
-   "name": "Rickard Rakell",
-   "status": "Day-To-Day",
-   "fantasy": "Day-To-Day"
+   "name": "Blake Lizotte",
+   "status": "Injured Reserve",
+   "fantasy": "IR"
   },
   {
    "team": "PIT",
@@ -396,12 +414,6 @@
   {
    "team": "PIT",
    "name": "Trevor van Riemsdyk",
-   "status": "Injured Reserve",
-   "fantasy": "IR"
-  },
-  {
-   "team": "PIT",
-   "name": "Elmer Soderblom",
    "status": "Injured Reserve",
    "fantasy": "IR"
   },
@@ -432,12 +444,6 @@
   {
    "team": "SEA",
    "name": "Berkly Catton",
-   "status": "Injured Reserve",
-   "fantasy": "IR"
-  },
-  {
-   "team": "SEA",
-   "name": "Jared McCann",
    "status": "Injured Reserve",
    "fantasy": "IR"
   },
@@ -599,12 +605,6 @@
   },
   {
    "team": "VGK",
-   "name": "Victor Olofsson",
-   "status": "Day-To-Day",
-   "fantasy": "Day-To-Day"
-  },
-  {
-   "team": "VGK",
    "name": "Brett Howden",
    "status": "Injured Reserve",
    "fantasy": "IR-LT"
@@ -676,6 +676,7 @@
    8479987,
    8479999,
    8480022,
+   8480035,
    8480280,
    8480355,
    8480887,
@@ -683,7 +684,6 @@
    8482175,
    8482177,
    8482511,
-   8482634,
    8483017,
    8483489,
    8483505,
@@ -845,6 +845,7 @@
    8480448,
    8481186,
    8482742,
+   8482763,
    8482768,
    8484258,
    8484996,
@@ -981,7 +982,8 @@
    8482124,
    8482155,
    8482726,
-   8482730
+   8482730,
+   8484857
   ],
   "MIN": [
    8473422,
@@ -1252,7 +1254,6 @@
    8482874,
    8483442,
    8483570,
-   8484168,
    8484241,
    8484800
   ],
@@ -1288,6 +1289,7 @@
    8476892,
    8477402,
    8477527,
+   8477573,
    8478443,
    8479346,
    8480023,

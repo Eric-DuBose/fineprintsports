@@ -1,0 +1,74 @@
+{
+  "x": [
+    "https://x.com/i/status/2134034692542218580",
+    "https://x.com/i/status/2134034697801879568",
+    "https://x.com/i/status/2134034702931472623",
+    "https://x.com/i/status/2134034708342177810"
+  ],
+  "x_done": true,
+  "bluesky": [
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4xw23zgxt2d",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4xw25mor22t",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4xw26wxmr2h",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4xw27xmjj2l"
+  ],
+  "bsky_refs": [
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4xw23zgxt2d",
+      "cid": "bafyreigpz3mc6h76l272by5eukhbithmret5v3dikm33kdmnmtekn3lzyy"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4xw25mor22t",
+      "cid": "bafyreie2berfh4wud44jtqq6eh4rvn4daz4lwsaqyybo6jpvtx5xw4vbqi"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4xw26wxmr2h",
+      "cid": "bafyreib5yguowje5i3a6dbuuwphf2vzawcpiwwy4ce3cqufatftj5pam3q"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4xw27xmjj2l",
+      "cid": "bafyreihokb57ehn7x66wicgno7rdm3o2g4enqo25vtwbtjv3ycc7o6ketm"
+    }
+  ],
+  "bluesky_done": true,
+  "updated_at": "2026-12-18T21:15:03.703848+00:00",
+  "copy_editor": [
+    {
+      "verdict": "PASS",
+      "problems": [],
+      "before": "🧵 1/4\nPredators at Rangers, 7:00 PM ET at Madison Square Garden. The Rangers are 14-1-0 when they score first and 4-14-2 when the other team does. Nashville has scored first in 21 of 34 games.\n#Smashville #NYR #NHL",
+      "after": "🧵 1/4\nPredators at Rangers, 7:00 PM ET at Madison Square Garden. The Rangers are 14-1-0 when they score first and 4-14-2 when the other team does. Nashville has scored first in 21 of 34 games.\n#Smashville #NYR #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "FIX",
+      "problems": [
+        "Nashville's last 10 (4-4-2) is checkable in the facts, but the Rangers' 5-4-1 last-10 record appears nowhere in the facts, graphic or alt text, so it can't be verified.",
+        "The story restates the graphic's headline (11 blown leads vs 3) and then adds an unverifiable record. It needs one clean hook from the card.",
+        "\"27th in the NHL\" is awkward for a casual fan. It is better to say how many leads each team has blown and tie it to the Rangers' 14-1-0 record when they score first."
+      ],
+      "before": "🧵 2/4\nNashville has lost 11 games after leading, 27th in the NHL. The Rangers have lost 3, the fewest in the league. Nashville is 4-4-2 in its last 10 and the Rangers are 5-4-1.\n#Smashville #NYR #NHL",
+      "after": "🧵 2/4\n\nNashville has blown 11 leads, 27th in the NHL. The Rangers have blown 3, the fewest. New York is 14-1-0 when it scores first and 4-14-2 when it doesn't.\n\n#Smashville #NYR #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "FIX",
+      "problems": [
+        "\"They have scored 12 fewer goals than their chances usually produce\" cannot be checked. The 12 appears nowhere in the facts, the alt text or the graphic, so it is an invented number that also leans on the expected-goals model.",
+        "The story repeats the headline and the graphic subtitle (5th in good looks, 26th in goal share, Nashville 25th and 22nd) instead of adding a hook.",
+        "\"Good looks\" is not clearly defined in the story without the graphic, and the story ignores the 4-2 loss that adds context.",
+        "Thread rules: no pick, odds or model mention. The rewrite stays with records and results."
+      ],
+      "before": "🧵 3/4\nThe Rangers rank 5th in good looks at 5-on-5 but 26th in goal share, and they have scored 12 fewer goals than their chances usually produce. Nashville is 25th in shot share and 22nd in goal share.\n#Smashville #NYR #NHL",
+      "after": "🧵 3/4\n\nThe Rangers are 5th in high-quality shots at 5-on-5 but 26th in goal share. They scored first in only 15 of 35 games and are 14-1-0 when they do.\n\n#Smashville #NYR #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "PASS",
+      "problems": [],
+      "before": "🧵 4/4\nNashville's penalty kill is 1st in the NHL at 89%. The Rangers' kill has dropped to 73% over the last 10, while their power play has scored on 31% in that stretch.\n#Smashville #NYR #NHL",
+      "after": "🧵 4/4\nNashville's penalty kill is 1st in the NHL at 89%. The Rangers' kill has dropped to 73% over the last 10, while their power play has scored on 31% in that stretch.\n#Smashville #NYR #NHL",
+      "model": "claude-sonnet-5-5"
+    }
+  ]
+}

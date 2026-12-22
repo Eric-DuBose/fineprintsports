@@ -1,5 +1,6 @@
-# Rebuilds fineprintsports.com every morning: the interactive /live/ pages (last two weeks of NHL and NFL games,
-# tonight's NHL previews) plus the rest of the site, then deploys to Cloudflare Pages.
+# Rebuilds fineprintsports.com every morning: the sport sections (/nhl/, /nfl/, /nba/ with today, previews, game pages,
+# team seasons and standings; NHL game pages for the last two weeks, every NFL and NBA game this season) plus the rest
+# of the site, then deploys to Cloudflare Pages.
 # Deploys only when the CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID secrets exist and repo variable SITE_DEPLOY is
 # "on"; otherwise it builds and
 # uploads the site as a workflow artifact. The Pages address stays private behind Cloudflare Access until Eric says go.
@@ -32,6 +33,7 @@ jobs:
     timeout-minutes: 240
     env:
       CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      OMP_NUM_THREADS: "1"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -40,7 +42,7 @@ jobs:
           cache: pip
           cache-dependency-path: nfl/requirements.txt
       - run: pip install -r nfl/requirements.txt
-      - name: Build the live data (NHL + NFL, two weeks)
+      - name: Build the sport data (NHL, NFL, NBA, season to date plus game pages)
         run: python3 site/scripts/build_live.py ${{ inputs.end && format('--end {0}', inputs.end) || '' }}
       - uses: actions/setup-node@v4
         with:

@@ -1,0 +1,39 @@
+{
+ "game_id": 20261219,
+ "date": "2026-12-19",
+ "game": "roundup",
+ "start_utc": "2026-12-19 18:00:00+00:00",
+ "posts": [
+  {
+   "png": "out/preview/2026-12-19_roundup/cards/roundup_1.png",
+   "text": "The rest of tonight's NHL games: Calgary at Florida, St. Louis at Washington, Los Angeles at Columbus, San Jose at Vancouver.\n#NHL",
+   "text_bsky": "The rest of tonight's NHL games: Calgary at Florida, St. Louis at Washington, Los Angeles at Columbus, San Jose at Vancouver.\n#NHL",
+   "alt": "Calgary at Florida, 1:00 PM ET: our pick Florida 59%, projected final Florida 3, Calgary 2.",
+   "more": [
+    [
+     "out/preview/2026-12-19_roundup/cards/roundup_2.png",
+     "St. Louis at Washington, 7:00 PM ET: our pick Washington 61%, projected final Washington 3, St. Louis 2."
+    ],
+    [
+     "out/preview/2026-12-19_roundup/cards/roundup_3.png",
+     "Los Angeles at Columbus, 7:00 PM ET: our pick Los Angeles 55%, projected final Columbus 2, Los Angeles 3."
+    ],
+    [
+     "out/preview/2026-12-19_roundup/cards/roundup_4.png",
+     "San Jose at Vancouver, 10:00 PM ET: our pick San Jose 57%, projected final Vancouver 2, San Jose 3."
+    ]
+   ]
+  }
+ ],
+ "built_utc": "2026-12-19T16:11:23.918163+00:00",
+ "status": "auto",
+ "needs_review": [],
+ "facts": {
+  "games": [
+   "CGY@FLA",
+   "STL@WSH",
+   "LAK@CBJ",
+   "SJS@VAN"
+  ]
+ }
+}

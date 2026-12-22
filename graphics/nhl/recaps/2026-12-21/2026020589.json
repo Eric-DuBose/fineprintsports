@@ -1,0 +1,141 @@
+{
+ "text": "Game of the Night: Golden Knights 4, Hurricanes 1\n\nCarolina outshot Vegas 35-25 and was the 61% pregame favorite. The graphic shows every shot in order and how the win chance moved.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #CarolinaCulture #VegasBorn",
+ "text_bsky": "Game of the Night: Golden Knights 4, Hurricanes 1\n\nCarolina outshot Vegas 35-25 and was the 61% pregame favorite. The graphic shows every shot in order and how the win chance moved.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #CarolinaCulture #VegasBorn",
+ "alt": "Vegas 4, Carolina 1. Win chance after each goal, and a Deserve to Win meter (Vegas 59.3%, Carolina 40.7%) with a grid of simulated scores. Rink map of goals and chances, table of team chances, every shot in order. Three stars: Adin Hill, Mitch Marner (2 goals), Mark Stone (1 goal). Goalies: Adin Hill 34 of 35, B. Bussi 21 of 24.",
+ "game_id": "2026020589",
+ "png": "2026020589.png",
+ "facts": {
+  "game_id": 2026020589,
+  "final": "Hurricanes 1, Golden Knights 4",
+  "winner": "Vegas",
+  "loser": "Carolina",
+  "home": "Vegas",
+  "away": "Carolina",
+  "game_of_the_night": true,
+  "records_after": {
+   "Carolina": "27-6-3, 57 pts",
+   "Vegas": "20-8-9, 49 pts"
+  },
+  "goals": [
+   {
+    "time": "1st 2:06",
+    "team": "VGK",
+    "scorer": "Mitch Marner",
+    "tag": ""
+   },
+   {
+    "time": "1st 7:59",
+    "team": "VGK",
+    "scorer": "Mark Stone",
+    "tag": ""
+   },
+   {
+    "time": "1st 9:52",
+    "team": "VGK",
+    "scorer": "Braeden Bowman",
+    "tag": ""
+   },
+   {
+    "time": "3rd 11:06",
+    "team": "CAR",
+    "scorer": "Seth Jarvis",
+    "tag": "(PP)"
+   },
+   {
+    "time": "3rd 19:46",
+    "team": "VGK",
+    "scorer": "Mitch Marner",
+    "tag": "(EN)"
+   }
+  ],
+  "shots_on_goal": {
+   "Carolina": 35,
+   "Vegas": 25
+  },
+  "unblocked_shots": {
+   "Carolina": 53,
+   "Vegas": 40
+  },
+  "xg_all": {
+   "Carolina": 2.92,
+   "Vegas": 4.65
+  },
+  "xg_5v5": {
+   "Carolina": 2.37,
+   "Vegas": 2.92
+  },
+  "deserve_to_win_pct": {
+   "Carolina": 40.7,
+   "Vegas": 59.3
+  },
+  "pregame_win_chance_pct": {
+   "Carolina": 61,
+   "Vegas": 39
+  },
+  "loser_never_topped_its_pregame_win_chance_pct": 61,
+  "win_chance_after_each_goal_home_pct": [
+   55,
+   72,
+   84,
+   95,
+   100
+  ],
+  "offensive_zone_time_pct": {
+   "Carolina": 60,
+   "Vegas": 40
+  },
+  "faceoffs_won": {
+   "Carolina": 32,
+   "Vegas": 36
+  },
+  "faceoff_impact_win_chance_points_to_away": 0.2,
+  "power_plays_goals": {
+   "Carolina": "2 (1)",
+   "Vegas": "3 (0)"
+  },
+  "goalies": {
+   "VGK": [
+    {
+     "name": "A. Hill",
+     "saves": 34,
+     "shots": 35,
+     "gsax": 1.92,
+     "pctile_vs_nhl_starts": 91
+    }
+   ],
+   "CAR": [
+    {
+     "name": "B. Bussi",
+     "saves": 21,
+     "shots": 24,
+     "gsax": 0.45,
+     "pctile_vs_nhl_starts": 59
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Adin Hill",
+    "team": "VGK",
+    "game_score": 2.65,
+    "line": "34 saves on 35 shots, +1.9 goals saved above expected"
+   },
+   {
+    "name": "Mitch Marner",
+    "team": "VGK",
+    "game_score": 1.88,
+    "line": "2 goals, 0.84 individual xG, 3 shots"
+   },
+   {
+    "name": "Mark Stone",
+    "team": "VGK",
+    "game_score": 1.3,
+    "line": "1 goal, 0.42 individual xG, 2 shots"
+   }
+  ]
+ },
+ "headline": "Game of the Night: Golden Knights 4, Hurricanes 1",
+ "gotn": true,
+ "status": "auto",
+ "copy": "claude"
+}

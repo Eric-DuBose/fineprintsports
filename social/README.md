@@ -47,7 +47,8 @@ is for). If X posting ever says the token is invalid, run `x_auth.py` again.
 ### GH_PAT (lets the workflow save X's rotating token)
 GitHub → Settings → Developer settings → Personal access tokens → **Fine-grained tokens** → Generate new token.
 Repository access: **Only select repositories** → `fineprintsports`. Permissions → Repository → **Secrets: Read and
-write**. Expiration: up to 1 year (set a reminder to renew). Save it as the `GH_PAT` secret.
+write** and **Environments: Read and write** (the newest X token is kept in the `social-post` environment, which a job reads
+when it starts, so two posting jobs in a row never use the same one). Expiration: up to 1 year (set a reminder to renew). Save it as the `GH_PAT` secret.
 
 ## Posting lineup (all times ET, winter; crons are UTC so they run an hour early in summer)
 | Sport | What | When | Workflow |

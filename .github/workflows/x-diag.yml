@@ -12,6 +12,7 @@ concurrency:
 jobs:
   diag:
     runs-on: ubuntu-latest
+    environment: social-post   # its secrets are read when the job starts, not when the run was queued
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -23,6 +24,7 @@ jobs:
           X_CLIENT_ID: ${{ secrets.X_CLIENT_ID }}
           X_CLIENT_SECRET: ${{ secrets.X_CLIENT_SECRET }}
           X_REFRESH_TOKEN: ${{ secrets.X_REFRESH_TOKEN }}
+          X_REFRESH_TOKEN_FRESH: ${{ secrets.X_REFRESH_TOKEN_FRESH }}   # newest copy, read when the job starts
           NEW_REFRESH_FILE: ${{ runner.temp }}/x_refresh
         run: python social/x_diag.py "${{ inputs.image }}"
       - name: Save X's new refresh token
@@ -30,5 +32,4 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GH_PAT }}
           F: ${{ runner.temp }}/x_refresh
-        run: |
-          if [ -s "$F" ]; then gh secret set X_REFRESH_TOKEN --repo "$GITHUB_REPOSITORY" < "$F"; echo saved; fi
+        run: bash social/save_x_token.sh "$F"

@@ -102,14 +102,22 @@ def x_token():
     if _X_ACCESS:
         return _X_ACCESS, None
     cid, sec, rt = (os.environ.get(k) for k in ("X_CLIENT_ID", "X_CLIENT_SECRET", "X_REFRESH_TOKEN"))
+    fresh = os.environ.get("X_REFRESH_TOKEN_FRESH")   # newest copy (social/save_x_token.sh); the other one is the fallback
+    rt = rt or fresh
     missing = [k for k, v in zip(("X_CLIENT_ID", "X_CLIENT_SECRET", "X_REFRESH_TOKEN"), (cid, sec, rt)) if not v]
     if missing:
         return None, "missing secret(s): " + ", ".join(missing)
     if os.environ.get("CAN_SAVE_TOKEN") != "1":
         return None, "GH_PAT secret not set, so a rotated X token could not be saved; not touching X"
-    r = requests.post(f"{X_API}/oauth2/token", auth=(cid, sec),
-                      data={"grant_type": "refresh_token", "refresh_token": rt}, timeout=30)
+    for t in dict.fromkeys(v for v in (fresh, rt) if v):
+        r = requests.post(f"{X_API}/oauth2/token", auth=(cid, sec),
+                          data={"grant_type": "refresh_token", "refresh_token": t}, timeout=30)
+        if r.status_code == 200:
+            break
+        log(f"[X] sign-in token refused ({r.status_code})")
     if r.status_code != 200:
+        if os.environ.get("RUNNER_TEMP"):   # the workflow starts one new run, which reads the newest token
+            pathlib.Path(os.environ["RUNNER_TEMP"], "x_signin_failed").touch()
         return None, f"token refresh failed {r.status_code}: {r.text[:300]}"
     tok = r.json()
     new_rt = tok.get("refresh_token")
@@ -117,6 +125,7 @@ def x_token():
         pathlib.Path(os.environ["NEW_REFRESH_FILE"]).write_text(new_rt)
     if new_rt:
         os.environ["X_REFRESH_TOKEN"] = new_rt
+        os.environ.pop("X_REFRESH_TOKEN_FRESH", None)
     _X_ACCESS = tok["access_token"]
     return _X_ACCESS, None
 

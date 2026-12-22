@@ -38,6 +38,7 @@ on:
 
 permissions:
   contents: write
+  actions: write   # to start one retry after an X sign-in clash
 
 concurrency:
   group: social-post        # one at a time: X refresh tokens are single-use
@@ -46,6 +47,7 @@ concurrency:
 jobs:
   post:
     runs-on: ubuntu-latest
+    environment: social-post   # its secrets are read when the job starts, not when the run was queued
     steps:
       - uses: actions/checkout@v4
         with:
@@ -126,6 +128,7 @@ jobs:
           X_CLIENT_ID: ${{ secrets.X_CLIENT_ID }}
           X_CLIENT_SECRET: ${{ secrets.X_CLIENT_SECRET }}
           X_REFRESH_TOKEN: ${{ secrets.X_REFRESH_TOKEN }}
+          X_REFRESH_TOKEN_FRESH: ${{ secrets.X_REFRESH_TOKEN_FRESH }}   # newest copy, read when the job starts
           BSKY_HANDLE: ${{ secrets.BSKY_HANDLE }}
           BSKY_APP_PASSWORD: ${{ secrets.BSKY_APP_PASSWORD }}
           CAN_SAVE_TOKEN: ${{ secrets.GH_PAT != '' && '1' || '0' }}
@@ -137,13 +140,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GH_PAT }}
           F: ${{ runner.temp }}/x_refresh
-        run: |
-          if [ -s "$F" ]; then
-            gh secret set X_REFRESH_TOKEN --repo "$GITHUB_REPOSITORY" < "$F"
-            echo "X refresh token rotated and saved."
-          else
-            echo "No new X token to save."
-          fi
+        run: bash social/save_x_token.sh "$F"
 
       - name: Record what went out
         # always(): a run where one platform failed must still record the platform that posted
@@ -160,3 +157,13 @@ jobs:
             sleep $((n * 4))
           done
           [ "$ok" = 1 ]
+
+      - name: X sign-in clash, go again now
+        # The sign-in token was already used by a job that posted while this run waited. A new run reads the new one.
+        # Once only: a retry (started by hand or by this step) never starts another.
+        if: failure() && github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -f "$RUNNER_TEMP/x_signin_failed" ] || exit 0
+          gh workflow run nba-post.yml --repo "$GITHUB_REPOSITORY" --ref main -f kind=${{ steps.plan.outputs.kind }} -f date=${{ steps.plan.outputs.date }} && echo "::notice::X sign-in clash: started a new run"

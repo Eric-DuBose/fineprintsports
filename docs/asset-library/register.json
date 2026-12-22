@@ -405,6 +405,21 @@
   "latest_seen": "graphics/nfl/2026-12-20/NFL Recap DET at MIN.png"
  },
  {
+  "id": "nfl-scorecard",
+  "name": "Model vs Eric: The Scorecard",
+  "group": "NFL",
+  "state": "live",
+  "what": "The week's finals with both score picks graded on the winner and the spread.",
+  "script": "nfl/scorecard.py",
+  "runs": "nfl-scorecard.yml, Tuesday 11:00 AM ET, regular season",
+  "size": [
+   2160,
+   2700
+  ],
+  "locked": true,
+  "latest_seen": "graphics/nfl/2026-12-22/2026_15_scorecard.png"
+ },
+ {
   "id": "nfl-equation",
   "name": "The Eric Equation",
   "group": "NFL",

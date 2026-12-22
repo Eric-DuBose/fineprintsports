@@ -46,3 +46,10 @@ shade or black, and `tests/test_team_colors.py` checks every NHL, NBA and NFL ma
 - The chances: each number gets one comparison that suits it. Percentile among all team games this season (xG, zone time, time in the lead); whole numbers above or below an average game (high-quality chances, inner-slot shots); share of that team's own goals or xG (power play, faceoffs); the team's own season average (faceoffs won, win impact). A darker chip is a better number.
 - Panel headers 19 px, content 14.5 px, column headers 13 px, notes 12 to 13 px. No oversized stats except the Deserve to win percentage.
 - Never write that a team deserved or did not deserve the result.
+
+## Model vs Eric: The Scorecard (approved by Eric, Dec 22 2026)
+Weekly, Tuesday 11:00 AM ET, regular season only; the playoff version needs its own design. Code: `nfl/scorecard.py`.
+- Every game in one table: final, closing line stated once, model pick, Eric's pick. No single game is highlighted.
+- Results are lights: green #45AD72 hit, red #B3261E missed, neutral #CFC6B5 no result. No checkmarks, x marks, "Even" or "Tie".
+- Both final scores are heavy; the winner's is in the team color, the other in black. Column headers are centered.
+- The footnote does not print Eric's record from before Week 15 (his ask).

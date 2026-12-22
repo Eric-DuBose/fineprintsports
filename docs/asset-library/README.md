@@ -77,6 +77,7 @@ and update `register.json` and this table in the same pull request.
 | nfl-scenarios | NFL Playoff Scenarios | off | `nfl/weekly.py` | off |  |
 | nfl-preview | NFL Game Preview | live | `nfl/game_preview.py` | by hand, posted by post.yml | yes |
 | nfl-recap | NFL Game Recap | live | `nfl/recap.py` | nfl-live.yml |  |
+| nfl-scorecard | Model vs Eric: The Scorecard | live | `nfl/scorecard.py` | nfl-scorecard.yml, Tuesday 11:00 AM ET | yes |
 | nfl-equation | The Eric Equation | not posting | `nfl/eric_strip.py` | nfl-live.yml draws it, nothing posts it |  |
 | nfl-halftime | NFL Halftime Review | one-off |  |  |  |
 | nfl-howtheyplay | NFL How They Play | one-off |  |  |  |

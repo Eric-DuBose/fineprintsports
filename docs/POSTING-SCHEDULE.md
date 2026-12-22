@@ -45,6 +45,7 @@ A recap posts about 15 minutes after the game is final at the earliest (NFL wait
 | When (ET) | What | Workflow / task | Posts? |
 |---|---|---|---|
 | Tuesday 8:55 AM | Staff meeting with cost look-back | Scheduled task "Tuesday staff meeting" | No (message to Eric) |
+| Tuesday 11:00 AM | Model vs Eric: The Scorecard, regular season only (catch-ups 11:20 AM, 12:30 PM, 3:30 PM) | `nfl-scorecard.yml` | X + Bluesky |
 | Tuesday 12:00 PM | NFL standings (catch-up 2:00 PM) | `daily-graphics.yml` | X + Bluesky |
 | Wednesday 10:00 AM | NFL weekly schedule and preview (catch-up 12:00 PM) | `daily-graphics.yml` | X + Bluesky |
 

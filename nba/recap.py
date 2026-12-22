@@ -86,6 +86,37 @@ comeback = M.comeback(GID)
 RR = M.rarity(GID)
 top = lambda q: f"No. {max(1, round(RR['n'] * q))}"
 rare = lambda q: f'<em style="color:{ACCENT if q <= .10 else INK}">{top(q)}</em>'
+_nth = lambda k: f"{k}{'th' if 10 <= k % 100 <= 20 else {1: 'st', 2: 'nd', 3: 'rd'}.get(k % 10, 'th')}"
+SWG = M.season_swings()
+def rare_panel():
+    """Each measure in a plain sentence, over a curve of every game this season (further right = rarer), with the games that
+    beat this one shaded. The curves are drawn on stretched scales so the crowded low end stays readable; order is unchanged."""
+    w, h = 258, 40; med = SWG[["low", "late", "big", "swing"]].median()      # "usual" = the season's middle game
+    x_ = lambda k: (lambda q: f"{q:.0f}x" if q >= 10 else f"{q:.1f}x")(RR[k] / med[k])
+    late = f"<b>{x_('late')}</b> the usual swings after 5:00 left" if RR["late"] >= .1 * med["late"] else "Almost no swings after 5:00 left"
+    items = [("Comeback", "p_low", 1 - SWG.low, 1 - RR["low"], lambda v: v, f"Low: <b>{pct(RR['low'])}</b> win chance (usual: {pct(med.low)})"),
+             ("Late drama", "p_late", SWG.late, RR["late"], np.sqrt, late),
+             ("Biggest play", "p_big", SWG.big, RR["big"], np.log, f"Moved the win chance <b>{pct(RR['big'])}</b> (usual: {pct(med.big)})"),
+             ("Seesaw", "p_swing", SWG.swing, RR["swing"], lambda v: v, f"<b>{x_('swing')}</b> the usual swings, start to finish")]
+    out = []
+    for name, k, col, val, f, txt in items:
+        v = f(col.to_numpy(float)); x0 = float(f(val)); lo, hi = v.min(), v.max(); pad = .06 * (hi - lo); lo -= pad; hi += pad
+        xs = np.linspace(lo, hi, 160); bw = 1.06 * v.std() * len(v) ** -.2; ys = np.exp(-.5 * ((xs[:, None] - v[None]) / bw) ** 2).sum(1); ys /= ys.max()
+        X_ = lambda a: w * (a - lo) / (hi - lo); Y_ = lambda b: h - 1.5 - b * (h - 9); poly = lambda z: " ".join(f"{X_(a):.1f},{Y_(b):.1f}" for a, b in z)
+        c = [(a, b) for a, b in zip(xs, ys)]; yv = float(np.interp(x0, xs, ys)); rt = [(x0, yv)] + [z for z in c if z[0] > x0]; hot = RR[k] <= .10
+        out.append(f'<div><div class="rr"><b>{name}</b><span>{rare(RR[k])} of {RR["n"]}</span></div><div class="rt_">{txt}</div>'
+                   f'<svg width="{w}" height="{h}" viewBox="0 0 {w} {h}" style="display:block"><polygon points="0,{h-1.5} {poly(c)} {w},{h-1.5}" fill="{INK}" fill-opacity=".08"/>'
+                   f'<polygon points="{X_(x0):.1f},{h-1.5} {poly(rt)} {w},{h-1.5}" fill="{ACCENT}" fill-opacity=".32"/><polyline points="{poly(c)}" fill="none" stroke="{INK}" stroke-opacity=".6" stroke-width="1.3"/>'
+                   f'<line x1="0" x2="{w}" y1="{h-1}" y2="{h-1}" stroke="{INK}" stroke-opacity=".4"/><line x1="{X_(x0):.1f}" x2="{X_(x0):.1f}" y1="{max(5, Y_(yv)-5):.1f}" y2="{h-1}" stroke="{ACCENT}" stroke-width="3"/><circle cx="{X_(x0):.1f}" cy="{max(5, Y_(yv)-5):.1f}" r="4" fill="{ACCENT}"/></svg></div>')
+    return "".join(out)
+def rare_head():
+    """The one line to take away: the measure where this game stood out most."""
+    k = min(("p_low", "p_late", "p_big", "p_swing"), key=lambda z: RR[z]); n_ = max(1, round(RR["n"] * RR[k]))
+    what = {"p_low": "biggest comeback", "p_late": "most late drama", "p_big": "biggest single play", "p_swing": "most back and forth"}[k]
+    if n_ == 1: return f"The {what} of any game this season."
+    if RR[k] <= .10: return f"The {_nth(n_)} {what} this season." if k in ("p_low", "p_big") else f"{_nth(n_)} in the league for {what.replace('most ', '')} this season."
+    if RR[k] <= .25: return f"Stood out most for {({'p_low': 'the comeback', 'p_late': 'late drama', 'p_big': 'its biggest play', 'p_swing': 'back and forth'})[k]}: top {100*RR[k]:.0f}% this season."
+    return "Nothing here reached the top quarter of this season's games."
 # season context for the chips
 def season_rank(col, team, val):
     s = TG[TG.team == team][col]; return int((s > val).sum()) + 1, len(s)
@@ -110,10 +141,10 @@ if tmax > 48: svg.append(f'<text x="{X((48 + tmax) / 2)}" y="{H_-8}" text-anchor
 for w in (.25, .5, .75):
     svg.append(f'<line x1="{PADL}" x2="{W_-PADR}" y1="{Y(w)}" y2="{Y(w)}" stroke="{INK}" stroke-opacity="{.5 if w == .5 else .15}" stroke-dasharray="{"" if w == .5 else "2 3"}"/>')
 svg.append(f'<text x="{PADL-6}" y="{Y(.75)+4}" text-anchor="end" class="ax">75%</text><text x="{PADL-6}" y="{Y(.25)+4}" text-anchor="end" class="ax">75%</text>')
-svg.append(f'<text x="{PADL+6}" y="{PADT+12}" class="side" fill="{COL[H]}">▲ {NICK[H].upper()}</text>')
-svg.append(f'<text x="{PADL+6}" y="{H_-PADB-8}" class="side" fill="{COL[A]}">▼ {NICK[A].upper()}</text>')
 svg.append(f'<path d="{area_top}" fill="{COL[H]}" fill-opacity=".22"/><path d="{area_bot}" fill="{COL[A]}" fill-opacity=".22"/>')
 svg.append(f'<polyline points="{pts}" fill="none" stroke="{INK}" stroke-width="1.6" stroke-linejoin="round"/>')
+svg.append(f'<text x="{PADL+6}" y="{PADT+12}" class="side" fill="{COL[H]}">▲ {NICK[H].upper()}</text>')
+svg.append(f'<text x="{PADL+6}" y="{H_-PADB-8}" class="side" fill="{COL[A]}">▼ {NICK[A].upper()}</text>')
 lx, ly = X(LOW.mins), Y(LOW.hwp)
 svg.append(f'<circle cx="{lx}" cy="{ly}" r="5" fill="none" stroke="{ACCENT}" stroke-width="2"/>')
 # numbered swings, nudged apart
@@ -214,7 +245,7 @@ def cold(t):
     return best, out
 COLD = {t: cold(t) for t in (H, A)}
 # the floor as a heatmap: where each team's points came from
-COURT_W, COURT_H = 1104, {4: 264, 5: 270}.get(int(P.period.max()), 276)
+COURT_W, COURT_H = 1104, 216
 HREF = 14.0      # smoothed points per spot that print as full color; fixed, so every recap reads on the same scale
 halo = f"paint-order:stroke;stroke:{PAPER};stroke-width:5px;stroke-linejoin:round"
 T = lambda x, y, s, px, c=INK, a="middle", w=800, ex="": f'<text x="{x:.1f}" y="{y:.1f}" text-anchor="{a}" style="font:{w} {px}px Inter;{ex}" fill="{c}">{s}</text>'
@@ -455,14 +486,15 @@ h1{{font-family:Inter,sans-serif;font-weight:800;font-size:50px;letter-spacing:-
 .sec{{border-top:4px solid {INK};padding:9px 0 0;margin-top:14px}}
 .sh{{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}} .sh h2{{font-weight:800;letter-spacing:.12em;font-size:14px}} .sh span{{font-size:12.5px}}
 .two{{display:grid;grid-template-columns:600px 1fr;gap:28px}}
-.rare1{{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid {INK}40;margin-top:8px;padding-top:7px;font-size:14px;font-weight:600;white-space:nowrap}} .rare1 .k{{font-weight:800;letter-spacing:.12em;font-size:14px}} .rare1 em{{font-style:normal;font-weight:800;font-size:17px;margin-left:4px}} .rare1 i{{font-style:normal;font-weight:500;font-size:12.5px}}
+.rp{{display:grid;grid-template-columns:repeat(4,258px);justify-content:space-between}} .rr{{display:flex;justify-content:space-between;align-items:baseline;font-size:15px}} .rr b{{font-weight:800}} .rr span{{font-size:12.5px}} .rr em{{font-style:normal;font-weight:800;font-size:17px}} .rt_{{font-size:13.5px;margin:1px 0 3px;white-space:nowrap}}
+.wh .ex td{{font-size:20px;padding:2px 0}} .wh .ex td:first-child{{font-size:17px}}
 .big{{font-weight:800;font-size:29px;letter-spacing:-.03em;line-height:1.08;margin-bottom:7px}}
 .wh{{display:grid;grid-template-columns:1fr 590px;gap:30px;align-items:center;margin:2px 0 8px}} .dw{{display:grid;grid-template-columns:1fr 372px 330px;gap:28px;align-items:center}}
 .ex{{width:100%;border-collapse:collapse}} .ex th{{font-size:11.5px;font-weight:800;letter-spacing:.05em;text-align:right;padding:0 0 4px 6px;border-bottom:1.5px solid {INK}}} .ex td{{font-size:23px;font-weight:500;text-align:right;padding:4px 0;border-bottom:1px solid {INK}20}} .ex td:first-child{{text-align:left;font-weight:800;font-size:18px;white-space:nowrap}} .ex .up{{font-weight:800}}
 .swh{{display:flex;justify-content:space-between;font-size:12.5px;padding:4px 0 3px;border-bottom:1.5px solid {INK}}} .swh b{{font-size:14px;font-weight:800}}
 .dt{{display:flex;gap:14px;align-items:center;font-size:14.5px;line-height:1.4;margin-bottom:8px}} .dt>b{{font-size:50px;font-weight:800;letter-spacing:-.04em;line-height:1}} .lk1{{font-size:14px;margin-top:7px}} .lk1 b{{font-weight:800}}
 .lk{{display:flex;gap:10px;align-items:baseline;font-size:13.5px;line-height:1.25}} .lk b{{font-size:27px;font-weight:800;letter-spacing:-.03em;white-space:nowrap}}
-h2 .rh2{{font-weight:600;letter-spacing:0;font-size:14px;margin-left:12px}} svg text.ax{{font:700 10.5px Inter;fill:{MUTED};letter-spacing:.06em}} svg text.side{{font:800 11px Inter;letter-spacing:.12em}}
+.sh h2 .rh2{{font-weight:600;letter-spacing:0;font-size:14px;margin-left:12px}} svg text.ax{{font:700 10.5px Inter;fill:{MUTED};letter-spacing:.06em}} svg text.side{{font:800 11px Inter;letter-spacing:.12em;paint-order:stroke;stroke:{PAPER};stroke-width:3px}}
 svg text.num{{font:800 11px Inter;fill:{PAPER}}} svg text.lowl{{font:800 12px Inter;paint-order:stroke;stroke:{PAPER};stroke-width:4px}}
 .sw{{display:grid;grid-template-columns:26px 1fr auto;gap:8px;align-items:center;padding:5px 0;border-bottom:1px solid {INK}25;font-size:14px;line-height:1.3}}
 .sw .n{{width:22px;height:22px;border-radius:50%;background:{INK};color:{PAPER};font-weight:800;font-size:11.5px;display:flex;align-items:center;justify-content:center}}
@@ -508,7 +540,8 @@ svg text.num{{font:800 11px Inter;fill:{PAPER}}} svg text.lowl{{font:800 12px In
   <table class="ex" style="table-layout:fixed;margin-top:8px"><tr><th style="width:120px"></th><th>EXPECTED</th><th>FINAL</th><th>FG%</th><th>EXP. FG%</th></tr>{exrow(WIN)}{exrow(LOSE)}</table>
   <div class="lk1"><b>{abs(luck_g):.0f}-point</b> shot-making swing, {luck_txt}</div></div>
 </div>
-<div class="rare1"><b class="k">HOW RARE</b><span>Comeback {rare(RR['p_low'])}</span><span>Late drama {rare(RR['p_late'])}</span><span>Biggest play {rare(RR['p_big'])}</span><span>Seesaw {rare(RR['p_swing'])}</span><i>of {RR['n']} games, No. 1 is the rarest</i></div>
+<div class="sec"><div class="sh"><h2>HOW RARE<span class="rh2">{rare_head()}</span></h2><span>Curve = every game this season · red line = this game · red area = games that beat it</span></div>
+ <div class="rp">{rare_panel()}</div></div>
 <div class="sec"><div class="sh"><h2>WHERE IT WAS WON</h2><span>Where the points came from · deeper color = more points · free throws listed at the side</span></div>
  <div class="wh"><div><div class="big">{where_head}</div><div class="note">{where_note}</div></div>{edge_table()}</div>
  {court()}</div>
@@ -516,8 +549,8 @@ svg text.num{{font:800 11px Inter;fill:{PAPER}}} svg text.lowl{{font:800 12px In
 {f'<div class="note" style="margin-bottom:6px">{twist}</div>' if twist else ""}
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:28px">{ROT_W}{ROT_L}</div>
 </div>
-<div class="foot"><div><b>Win probability</b>: from score, time, possession and pregame ratings. <b>WPA</b>: win-chance points added by a player's plays.
-<b>+/−</b>: margin with the player on. <b>Expected</b>: the same shots at this season's make rate by type and distance. <b>Deserved to win</b>: share of replays won. <b>Chances</b> = shots + 0.44 × FTA.</div>
+<div class="foot"><div><b>Win probability</b>: from score, time, possession and ratings. <b>WPA</b>: win chance added by a player's plays.
+<b>+/−</b>: margin with the player on. <b>Chances</b>: shots + 0.44 × FTA. <b>Expected</b>: the same shots at league make rates, by type and distance. <b>Deserved to win</b>: share of replays won. <b>Usual</b>: median game.</div>
 <div style="text-align:right;white-space:nowrap">Data: ESPN · NBA play-by-play<br>Models: The Fine Print · {len(M.GAMES)} games, 2026–27</div></div>
 </body></html>'''
 

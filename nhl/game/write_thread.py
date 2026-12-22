@@ -9,6 +9,8 @@ Every number must be in the facts. Hashtags (official team slogans) are added he
 (visual/phone/nhl_preview_cards.py), never from the model.
 One retry with the problems listed; copy that still fails is written with "needs_review" and does not post.
 An existing copy.json is never overwritten (hand edits win).
+Backup: with PLAIN_OK=1 (preview_thread.py sets it when puck drop is near), a failed Claude call or copy that fails its
+checks is replaced by copy built straight from the facts (plain_copy.py), held to the same checks.
 """
 import datetime as dt, json, os, pathlib, re, sys
 
@@ -135,14 +137,29 @@ def to_copy(d, F):
             "post": d["post"], "hashtags": tags(F), "written_by": MODEL}
 
 
+def plain(folder, F):
+    """The no-model backup. 0 when it wrote copy.json, 1 when it isn't time for it yet or it fails the checks."""
+    if os.environ.get("PLAIN_OK") != "1":
+        return 1
+    import plain_copy
+    d = plain_copy.draft(F)
+    bad = problems(d, F)
+    if bad:
+        print("plain copy failed its checks:", "; ".join(bad)); return 1
+    (folder / "draft.json").write_text(json.dumps(d, indent=1, ensure_ascii=False) + "\n")
+    (folder / "copy.json").write_text(json.dumps({**to_copy(d, F), "written_by": "plain_copy"}, indent=1, ensure_ascii=False) + "\n")
+    print("::warning title=NHL preview used backup copy::Claude did not write it; the caption was built from the facts")
+    return 0
+
+
 def write(folder):
     folder = pathlib.Path(folder); out = folder / "copy.json"
     if out.exists():
         print(f"{out} exists: keeping it"); return 0
-    if not os.environ.get("ANTHROPIC_API_KEY"):
-        print("ANTHROPIC_API_KEY is not set: no copy written"); return 1
-    import anthropic
     F = json.loads((folder / "facts.json").read_text())
+    if not os.environ.get("ANTHROPIC_API_KEY"):
+        print("ANTHROPIC_API_KEY is not set: no copy from Claude"); return plain(folder, F)
+    import anthropic
     ex = EXAMPLE.read_text() if EXAMPLE.exists() else ""
     user = ("Copy Eric approved for a different game (tone, length, how the headlines read together):\n" + ex
             + "\n\nWrite the preview for this game. Facts (every number you use must be here):\n" + json.dumps(F))
@@ -166,6 +183,8 @@ def write(folder):
         print("retrying:", "; ".join(bad))
         messages += [{"role": "assistant", "content": text},
                      {"role": "user", "content": "Fix these and return the full JSON again: " + "; ".join(bad)}]
+    if (bad or not best) and plain(folder, F) == 0:
+        return 0
     if not best:
         return 1
     c = to_copy(best, F)

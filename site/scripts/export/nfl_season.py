@@ -69,7 +69,13 @@ def st_points(P_, t):
 rows, logs = {}, {}
 M_DTW = pickle.load(open(NFL / "data/house_dtw.pkl", "rb"))
 import dtw_model  # noqa: E402
-ledger = pd.read_csv(NFL / "data/pick_ledger_2026.csv")
+import pick_record as PR  # noqa: E402  (the posted record: same grading as the Wednesday preview and The Scorecard)
+ledger = PR.ledger(SEASON)
+try:   # live-posted weeks the ledger workflow has not locked yet, read without writing (as posted_record does)
+    _add = PR.lock_posted(SEASON, dry=True, quiet=True)
+    if _add: ledger = pd.concat([ledger, *_add.values()], ignore_index=True)
+except Exception as e: print("pending ledger weeks skipped", repr(e))
+ledger = PR.grade(ledger, G)
 LED = {x.game_id: x for x in ledger.itertuples()}
 dtw_cache = {}
 for t in TEAMS:
@@ -108,6 +114,7 @@ for t in TEAMS:
                       sr=r(S[(S.game_id == gid) & (S.posteam == t)].success.mean()),
                       qb=(gr.home_qb_name if home else gr.away_qb_name) if "home_qb_name" in gr else None,
                       pick=led.pick if led is not None else None, line=r(led.our_line, 1) if led is not None else None,
+                      ats=(led.ats or None) if led is not None else None,
                       market=r(led.market_line, 1) if led is not None else None))
     logs[t] = L
 T = pd.DataFrame(rows).T.astype(float)
@@ -266,11 +273,18 @@ for gm in week_games:
     fpjson.dump(OUT / "previews" / f"{gm['game_id']}.json", pv)
     prev_out.append(gm["game_id"])
 
+def _record():
+    """The model's record exactly as the Wednesday preview and The Scorecard print it (pick_record.posted_record)."""
+    try: return PR.posted_record(G, SEASON, (NEXT or LAST_WK + 1), pending=True)
+    except Exception as e: print("posted record skipped", repr(e)); return None
+
+
 fpjson.dump(OUT / "season.json", dict(season=SEASON, last_week=LAST_WK, next_week=NEXT, teams={t: dict(name=W.NICK[t], ink=INK[t], div=W.DIV_OF[t], conf=W.CONF_OF[t]) for t in TEAMS},
                                       rank_hist=rank_hist, rating=dict(now={t: r(v, 2) for t, v in rt_now.items()}, hfa=r(hfa_now, 2)),
                                       metrics=metrics, metric_labels={k: dict(label=l, hi=hi) for k, l, hi, _ in MET}, units=unit,
                                       ledger=[dict(week=int(x.week), gid=x.game_id, away=x.away, home=x.home, pick=x.pick, line=r(x.our_line, 1), market=r(x.market_line, 1),
-                                                   source=x.source) for x in ledger.itertuples()],
+                                                   source=x.source, ats=x.ats or None) for x in ledger.itertuples()],
+                                      record=_record(),
                                       results={x.game_id: [int(x.away_score), int(x.home_score)] for x in done.itertuples()},
                                       schedule=[dict(gid=x.game_id, week=int(x.week), date=str(x.gameday), time=str(x.gametime), away=x.away_team, home=x.home_team,
                                                      as_=None if x.away_score != x.away_score else int(x.away_score), hs=None if x.home_score != x.home_score else int(x.home_score))

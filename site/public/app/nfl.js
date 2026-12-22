@@ -24,6 +24,11 @@ const scase = (x) => { const t = String(x || "").toLowerCase(); const fix = (w) 
   const out = t.replace(/[a-z0-9][a-z0-9'’\-]*/g, fix).replace(/(\d)–(\d)/g, "$1-$2"); return out.charAt(0).toUpperCase() + out.slice(1); };
 const ixGame = (id) => Object.values(IX.games || {}).flat().find((g) => g.id === id);
 const loadBase = async () => { IX = IX || (await get(S, "index.json")); SN = SN || (await get(S, "season.json")); };
+/* The model's record exactly as the Wednesday preview and The Scorecard print it (nfl/pick_record.posted_record). */
+const recordLine = () => { const R = SN && SN.record; if (!R) return "";
+  return `<p class="sub">The Math this season, through Week ${R.through}: <b>${esc(R.all.su)}</b> picking winners, <b>${esc(R.all.ats)}</b> against the spread. Week ${R.through}: ${esc(R.last.su)} and ${esc(R.last.ats)}.${R.backtest_weeks ? ` Weeks ${R.backtest_weeks[0]} to ${R.backtest_weeks[1]} are a backtest of the model as it stood at launch.` : ""}</p>`; };
+const ledOf = (id) => (SN && SN.ledger || []).find((l) => l.gid === id);
+const atsTxt = (v) => (v === "W" ? "covered" : v === "L" ? "missed" : v === "P" ? "push" : "");
 const weekLabel = (w) => (w <= 18 ? `Week ${w}` : ["Wild Card", "Divisional", "Conference", "Super Bowl"][w - 19] || `Week ${w}`);
 
 /* ================= TODAY: the week ================= */
@@ -36,7 +41,7 @@ function card(g) {
       ${m.fav ? `<p>Modeled winner: <b style="color:${inkOf(m.fav, g)}">${esc(nick(m.fav))} ${pc(p)}</b> · Fine Print line ${favTxt(m.fav, m.line)}${m.market != null ? ` · Market ${mktTxt(g, m.market)}` : ""}</p>` : ""}</a>`;
   }
   const hw = g.hs > g.as_;
-  const fav = m.fav, right = fav ? (fav === (hw ? g.home : g.away)) : null;
+  const fav = (ledOf(g.id) || {}).pick || m.fav, right = fav ? (fav === (hw ? g.home : g.away)) : null;
   return `<a class="card" href="${g.recap ? href.game(g.id) : href.team(g.home)}"><div class="lg2"><span>${esc(fmtDate(g.date, { weekday: "short", month: "short", day: "numeric" }))}</span><span>FINAL${g.recap ? "" : " · results only"}</span></div>
     <div class="tr${hw ? " lose" : ""}">${lg(g.away)}${tn(g.away, g)}<span class="sc">${g.as_}</span></div>
     <div class="tr${hw ? "" : " lose"}">${lg(g.home)}${tn(g.home, g)}<span class="sc">${g.hs}</span></div>
@@ -48,9 +53,10 @@ async function today() {
   let w = +qs("w"); if (!IX.games[w]) w = IX.next_week || IX.last_week;
   const gs = IX.games[w] || [];
   const byDay = {}; gs.forEach((g) => (byDay[g.date] = byDay[g.date] || []).push(g));
-  const done = gs.filter((g) => g.hs != null && g.model && g.model.fav), hit = done.filter((g) => g.model.fav === (g.hs > g.as_ ? g.home : g.away));
+  const pickOf = (g) => (ledOf(g.id) || {}).pick || (g.model && g.model.fav);   // the pick as posted (ledger), as the Scorecard grades it
+  const done = gs.filter((g) => g.hs != null && g.hs !== g.as_ && pickOf(g)), hit = done.filter((g) => pickOf(g) === (g.hs > g.as_ ? g.home : g.away));
   mount(`<p class="kick">NFL · ${w === IX.next_week ? "This week" : "Schedule"}</p><h1>${esc(weekLabel(w))}</h1>
-    <p class="dek">${plural(gs.length, "game")}. ${done.length ? `Our picks so far: ${hit.length} of ${done.length} right.` : ""} Previews have the modeled winner, the Fine Print line, every simulated final and the matchups by league rank.</p>
+    <p class="dek">${plural(gs.length, "game")}. ${done.length ? `Our picks so far: ${hit.length} of ${done.length} right.` : ""} Previews have the modeled winner, the Fine Print line, every simulated final and the matchups by league rank.</p>${recordLine()}
     <nav class="daystrip" aria-label="Pick a week">${IX.weeks.map((k) => `<a href="${href.week(k)}" ${k === w ? 'aria-current="true"' : ""}><small>${k <= 18 ? "Week" : ""}</small><b>${k <= 18 ? k : esc(weekLabel(k))}</b><small>${(IX.games[k] || []).length} games</small></a>`).join("")}</nav>
     ${Object.keys(byDay).sort().map((d) => `<section class="blk"><div class="bh"><h2>${esc(longDate(d))}</h2></div><div class="cards">${byDay[d].sort((a, b) => a.time.localeCompare(b.time)).map(card).join("")}</div></section>`).join("") || empty("No games this week.")}
     ${note("Modeled winner and Fine Print line: house ratings and simulation, published before kickoff. Market: the consensus closing spread, shown for comparison only. Deserved: the winner's chance to win when every possession is replayed from where it started.")}`);
@@ -64,7 +70,7 @@ async function previews() {
   if (id) return previewPage(id);
   const ids = new Set(SN.previews);
   const ws = IX.weeks.filter((w) => (IX.games[w] || []).some((g) => ids.has(g.id) || g.preview));
-  mount(`<p class="kick">NFL · Previews</p><h1>Game previews</h1><p class="dek">One page per game: our pick and line against the market and Eric's call, how each team got here, both offenses against both defenses by league rank, the full grid of 10,000 simulated finals, who is hot, what is on the line and who is hurt.</p>
+  mount(`<p class="kick">NFL · Previews</p><h1>Game previews</h1><p class="dek">One page per game: our pick and line against the market and Eric's call, how each team got here, both offenses against both defenses by league rank, the full grid of 10,000 simulated finals, who is hot, what is on the line and who is hurt.</p>${recordLine()}
     ${ws.map((w) => `<section class="blk"><div class="bh"><h2>${esc(weekLabel(w))}</h2></div><div class="cards">${IX.games[w].filter((g) => ids.has(g.id) || g.preview).map((g) => card({ ...g, preview: true })).join("")}</div></section>`).join("") || empty("No previews yet this week.")}`);
 }
 
@@ -187,7 +193,7 @@ async function gamePage(id) {
       ${bil ? `<div><b class="tn" style="color:${nc(bil[1])}">${esc(bil[0])}</b><span>Best in a loss: ${sgn(bil[3])} EPA, ${sgn(bil[2] * 100, 1)}% win added</span></div>` : ""}</div>
       <div class="two">${[a, h].map((t) => `<div><h3>${tn(t, N, nn(t) + ": most impact")}</h3><div class="scroll"><table><thead><tr><th class="l">Player</th><th>EPA</th><th>Win % added</th></tr></thead><tbody>${imp(t)}</tbody></table></div></div>`).join("")}</div>`)}
     ${section("n-ctx", "This game in each team's season", "Offense and defense EPA per play for every game this season. The big dot is this game.", `<div class="two"><div><h3>${tn(a, N, nn(a))}</h3><div class="svgbox" id="cx-a"></div></div><div><h3>${tn(h, N, nn(h))}</h3><div class="svgbox" id="cx-h"></div></div></div>`)}
-    ${section("n-said", "What we said before the game", P ? `<a href="${href.preview(id)}">Open the preview</a>` : "", led ? `<p class="said">Our pick was <b style="color:${nc(led.pick)}">${esc(nn(led.pick))}</b>, with a Fine Print line of ${favTxt(led.pick, led.line)}${led.market != null ? ` (market ${mktTxt(N, led.market)})` : ""}. ${led.pick === win ? "The pick landed." : `${esc(nn(win))} won, so the pick missed.`} ${P && P.eric ? `Eric had ${esc(nn(a))} ${P.eric.away}, ${esc(nn(h))} ${P.eric.home}.` : ""}</p>` : `<p class="sub">No pick on record for this game.</p>`)}
+    ${section("n-said", "What we said before the game", P ? `<a href="${href.preview(id)}">Open the preview</a>` : "", led ? `<p class="said">Our pick was <b style="color:${nc(led.pick)}">${esc(nn(led.pick))}</b>, with a Fine Print line of ${favTxt(led.pick, led.line)}${led.market != null ? ` (market ${mktTxt(N, led.market)})` : ""}. ${led.pick === win ? "The pick landed." : `${esc(nn(win))} won, so the pick missed.`}${led.ats ? ` Against the spread: ${atsTxt(led.ats)}.` : ""} ${P && P.eric ? `Eric had ${esc(nn(a))} ${P.eric.away}, ${esc(nn(h))} ${P.eric.home}.` : ""}</p>` : `<p class="sub">No pick on record for this game.</p>`)}
     ${note("EPA and win probability are house models on nflverse play-by-play. Deserve to win replays each possession from where it started. Percentiles compare with every team game this season. <a href=\"/nfl/models/\">NFL models</a>.")}`);
   // win chance through the game, with drives
   const PL = N.plays, end = Math.max(3600, PL[PL.length - 1].t);
@@ -287,7 +293,7 @@ async function teamPage(t) {
   const recaps = new Set(Object.values(IX.games).flat().filter((g) => g.recap).map((g) => g.id));
   table($("#pk"), [{ k: "week", label: "Wk", cls: "l" }, { k: "opp", label: "Game", cls: "l", fmt: (g) => `${g.home ? "vs" : "at"} ${esc(nick(g.opp))}` }, { k: "pick", label: "Our pick", fmt: (g) => `<b style="color:${inkOf(g.pick)}">${esc(nick(g.pick))}</b>` },
     { k: "line", label: "Our line", fmt: (g) => favTxt(g.pick, g.line), sort: (g) => Math.abs(g.line) }, { k: "market", label: "Market", fmt: (g) => mktTxt(g.home ? { home: t, away: g.opp } : { home: g.opp, away: t }, g.market), sort: (g) => g.market },
-    { k: "res", label: "Result", fmt: (g) => `${wl(g)} ${g.pf}-${g.pa} ${(g.pick === t) === (wl(g) === "W") ? "(right)" : "(missed)"}`, sort: (g) => g.pf - g.pa }], picks, { caption: "Picks" });
+    { k: "res", label: "Result", fmt: (g) => `${wl(g)} ${g.pf}-${g.pa} ${(g.pick === t) === (wl(g) === "W") ? "(right)" : "(missed)"}`, sort: (g) => g.pf - g.pa }, { k: "ats", label: "Spread", fmt: (g) => atsTxt(g.ats) || "\u2013" }], picks, { caption: "Picks" });
   table($("#log"), [{ k: "week", label: "Wk", cls: "l", fmt: (g) => (recaps.has(g.gid) ? `<a href="${href.game(g.gid)}">${g.week}</a>` : g.week) }, { k: "opp", label: "Opponent", cls: "l", fmt: (g) => `${g.home ? "vs" : "at"} ${esc(nick(g.opp))}` },
     { k: "res", label: "Result", fmt: (g) => `<b>${wl(g)}</b> ${g.pf}-${g.pa}`, sort: (g) => g.pf - g.pa }, { k: "off", label: "Off EPA", fmt: (g) => sgn(g.off, 2) }, { k: "deff", label: "Def EPA", fmt: (g) => sgn(g.deff, 2) },
     { k: "sr", label: "Success", fmt: (g) => pc(g.sr) }, { k: "dtw", label: "Deserved", fmt: (g) => pc(g.dtw) }, { k: "qb", label: "QB", cls: "l", fmt: (g) => esc(g.qb || "") }], [...gs].reverse(), { caption: "Game log" });

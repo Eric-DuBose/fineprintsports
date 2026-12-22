@@ -40,9 +40,27 @@ def write(path, rows):
         w = csv.DictWriter(f, fieldnames=COLS, extrasaction="ignore"); w.writeheader(); w.writerows(rows)
 
 
+def fetch_json(url, tries=3):
+    """GET json with a plain browser-style header and a few retries (the NHL answered 403 to a bare urllib call, Dec 22)."""
+    import time
+    err = None
+    for i in range(tries):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; FinePrintSports/1.0)", "Accept": "application/json"})
+            with urllib.request.urlopen(req, timeout=20) as f: return json.load(f)
+        except Exception as e:
+            err = e; print(f"{url}: {e} (try {i + 1} of {tries})"); time.sleep(5 * (i + 1))
+    raise err
+
+
 def official(date):
-    with urllib.request.urlopen(f"https://api-web.nhle.com/v1/standings/{date}", timeout=20) as f:
-        rows, got = build.parse_live(json.load(f))
+    try:
+        rows, got = build.parse_live(fetch_json(f"https://api-web.nhle.com/v1/standings/{date}"))
+    except Exception:
+        # Dated table unavailable: the live table is the same thing before tonight's puck drops. day() still checks every
+        # team against our own replay of the finished games, so a table that is not through `date` stops with an error.
+        print("Dated standings unavailable; using standings/now")
+        rows, got = build.parse_live(fetch_json("https://api-web.nhle.com/v1/standings/now"))
     if len(rows) != 32: raise SystemExit(f"NHL standings for {date} came back with {len(rows)} teams")
     known = {t["team"]: t["name"] for t in build.load_csv(sorted(ROOT.glob("data/standings_*.csv"))[-1])}
     for t in rows: t["name"] = known.get(t["team"], t["name"])      # our spelling of the place names

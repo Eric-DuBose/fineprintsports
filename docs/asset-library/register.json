@@ -304,7 +304,7 @@
   "name": "NBA Game Recap",
   "group": "NBA",
   "state": "live",
-  "what": "One page per final: swings, every shot in order, deserved score and rotation.",
+  "what": "One page per final: swings, Deserved to win, how rare the game was, court heatmap and rotation.",
   "script": "nba/recap.py",
   "runs": "nba-live.yml",
   "size": [
@@ -619,7 +619,7 @@
   "name": "X Header",
   "group": "Brand and merch",
   "state": "live",
-  "what": "Banner on the X profile.",
+  "what": "Banner on the X profile: cream, the logo and wordmark, NHL, NFL and NBA marks.",
   "script": "assets/brand/make_x_header.py",
   "runs": "by hand",
   "size": [

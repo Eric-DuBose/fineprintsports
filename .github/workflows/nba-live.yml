@@ -16,7 +16,7 @@ on:
     - cron: "*/10 0-8 * * *"     # 7 PM-3 AM ET: the night slate
   workflow_dispatch:
   pull_request:
-    paths: ["nba/live.py", "nba/write_story.py", "nba/recap.py", "nba/parse.py", ".github/workflows/nba-live.yml"]
+    paths: ["nba/live.py", "nba/write_story.py", "nba/recap.py", "nba/models.py", "nba/parse.py", "nba/tonight.py", "nba/ref/replay_rates_*.json", "nba/data/xmargin.csv", ".github/workflows/nba-live.yml"]
 
 permissions:
   contents: write
@@ -38,7 +38,11 @@ jobs:
         with:
           python-version: "3.12"
 
-      - run: pip install pandas==2.2.3 numpy anthropic==2.17.0
+      - run: pip install pandas==2.2.3 numpy anthropic==2.17.0 pillow==11.0.0
+
+      - name: Published numbers have not moved
+        if: github.event_name == 'pull_request'
+        run: pip install -q pytest && python -m pytest -q tests/test_replay_locked.py
 
       - name: Games that just ended
         id: c

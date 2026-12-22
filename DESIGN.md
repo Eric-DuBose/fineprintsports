@@ -49,6 +49,14 @@ shade or black, and `tests/test_team_colors.py` checks every NHL, NBA and NFL ma
 - Panel headers 19 px, content 14.5 px, column headers 13 px, notes 12 to 13 px. No oversized stats except the Deserve to win percentage.
 - Never write that a team deserved or did not deserve the result.
 
+## NBA game recap (approved by Eric, Dec 22 2026)
+
+- One 2400 x 3000 page. Inter only (the logo keeps Lora). `nba/recap.py`, percentages from `nba/models.py`.
+- Order: headline, How it swung (small chart, four biggest swings) beside Deserved to win, How rare, Where it was won (court heatmap with points by spot), The rotation.
+- How rare: the same visual for all four measures on every game, a common-to-rare line with a dot, red for the top 10%. Rank, then one or two short sentences on what happened in the game. No distribution curves here.
+- Court: deeper color means more points. Threes are split into corner, wing and top.
+- Deserved to win prints to the nearest 5%, and a toss-up names no team. Never write that a team deserved or did not deserve the result.
+
 ## Model vs Eric: The Scorecard (approved by Eric, Dec 22 2026)
 Weekly, Tuesday 11:00 AM ET, regular season only; the playoff version needs its own design. Code: `nfl/scorecard.py`.
 - Every game in one table: final, closing line stated once, model pick, Eric's pick. No single game is highlighted.

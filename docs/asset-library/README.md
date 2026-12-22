@@ -5,6 +5,7 @@ and update `register.json` and this table in the same pull request.
 
 - **Locked** means Eric approved the layout. Repair defects freely; a design change needs his OK first.
 - Shared parts: `brand.py` (masthead, marks), `templates/pressbox.css`, `visual/cards.py` (phone cards), `assets/logos/`, `assets/fonts/`.
+- **Retired** and **archived** are done with; don't draw them again. **Shelved** pages may lend parts later: `docs/ideas/SHELF.md`.
 - Images on file in the project (previews, Substack, phone tests) are marked "project files".
 
 ## NHL
@@ -23,7 +24,7 @@ and update `register.json` and this table in the same pull request.
 | nhl-deepdive-stats | Deep Dive: Stat Sheet | on call | `nhl/players/visuals.py` | by hand |  |
 | nhl-deepdive-engines | Deep Dive: Engines | on call | `nhl/players/visuals.py` | by hand |  |
 | nhl-deepdive-shotmaps | Deep Dive: Shot Maps | on call | `nhl/players/visuals.py` | by hand |  |
-| nhl-deepdive-shotmix | Deep Dive: Shot Mix | on call | `nhl/players/visuals.py` | by hand |  |
+| nhl-deepdive-shotmix | Deep Dive: Shot Mix | retired | `nhl/players/visuals.py` |  |  |
 | nhl-deepdive-usage | Deep Dive: Usage | on call | `nhl/players/visuals.py` | by hand |  |
 | nhl-team-card | NHL Team Card | on call |  |  |  |
 | nhl-team-tide | NHL Team Tide | on call |  |  |  |
@@ -74,13 +75,13 @@ and update `register.json` and this table in the same pull request.
 | nfl-standings | NFL Standings | live | `nfl/weekly.py` | daily-graphics.yml | yes |
 | nfl-schedule | NFL Weekly Preview, page 1 | live | `nfl/weekly.py` | daily-graphics.yml | yes |
 | nfl-schedule-2 | NFL Weekly Preview, page 2 | live | `nfl/weekly.py` | daily-graphics.yml | yes |
-| nfl-scenarios | NFL Playoff Scenarios | off | `nfl/weekly.py` | off |  |
+| nfl-scenarios | NFL Playoff Scenarios | retired | `nfl/weekly.py` |  |  |
 | nfl-preview | NFL Game Preview | live | `nfl/game_preview.py` | by hand, posted by post.yml | yes |
 | nfl-recap | NFL Game Recap | live | `nfl/recap.py` | nfl-live.yml |  |
 | nfl-scorecard | Model vs Eric: The Scorecard | live | `nfl/scorecard.py` | nfl-scorecard.yml, Tuesday 11:00 AM ET | yes |
 | nfl-equation | The Eric Equation | not posting | `nfl/eric_strip.py` | nfl-live.yml draws it, nothing posts it |  |
-| nfl-halftime | NFL Halftime Review | one-off |  |  |  |
-| nfl-howtheyplay | NFL How They Play | one-off |  |  |  |
+| nfl-halftime | NFL Halftime Review | shelved |  |  |  |
+| nfl-howtheyplay | NFL How They Play | shelved |  |  |  |
 | nfl-denver | Denver Close Games | one-off |  |  |  |
 | sub-rankings | NFL Power Rankings | substack |  |  |  |
 | sub-teamcard | NFL Team Card | substack |  |  |  |
@@ -124,5 +125,5 @@ and update `register.json` and this table in the same pull request.
 
 | Id | Name | Status | Drawn by | Runs in | Locked |
 |---|---|---|---|---|---|
-| armynavy | Army-Navy Preview | one-off |  |  |  |
+| armynavy | Army-Navy Preview | archived |  |  |  |
 | site-model | Site: Model Page | site | `site/public/app/` | site-live.yml |  |

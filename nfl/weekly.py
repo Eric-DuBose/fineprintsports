@@ -380,7 +380,7 @@ ST2_CSS = """
 """
 
 N_SIM = 10000
-SCENARIOS_LIVE = False
+SCENARIOS_LIVE = False      # retired by Eric, Dec 22 2026: keep off
 BIG_CSS = """
 .card{width:1440px;height:1800px}
 .hdr,.g{grid-template-columns:52px 270px repeat(6,76px) 124px 160px 150px 148px}

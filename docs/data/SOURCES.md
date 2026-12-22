@@ -54,7 +54,7 @@ Actions artifacts by `.github/workflows/data-pull.yml`, never committed.
 
 ## Live feeds, shadow week (added Dec 22, 2026; paper: live-game-results.md in project files)
 
-Rights and Compliance verdict, research only (ESPN's own terms page not read). Nothing posts; raw files stay in Actions artifacts.
+Rights and Compliance verdict, research only (ESPN's own terms page not read). Nothing posts. The raw feed is not stored: artifacts on a public repo are downloadable by any signed-in GitHub user, so only our own measurements (status, clock, score, timing, field-layout hash) are kept.
 
 | Source | Used for | Terms, in short | Status |
 |---|---|---|---|

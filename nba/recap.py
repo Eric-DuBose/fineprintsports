@@ -87,7 +87,6 @@ RR = M.rarity(GID)
 top = lambda q: f"No. {max(1, round(RR['n'] * q))}"
 rare = lambda q: f'<em style="color:{ACCENT if q <= .10 else INK}">{top(q)}</em>'
 _nth = lambda k: f"{k}{'th' if 10 <= k % 100 <= 20 else {1: 'st', 2: 'nd', 3: 'rd'}.get(k % 10, 'th')}"
-SWG = M.season_swings()
 _per = lambda q: {1: "the first", 2: "the second", 3: "the third", 4: "the fourth"}.get(q) or ("overtime" if int(P.period.max()) == 5 else {5: "the first overtime", 6: "the second overtime", 7: "the third overtime"}.get(q, f"overtime {q-4}"))
 _when = lambda r: f"with {_mmss(r.clock)} left in {_per(int(r.period))}"
 def _mmss(c): c = str(c); return c if ":" in c else f"0:{int(float(c)):02d}"
@@ -139,25 +138,15 @@ def game_story():
     see = f"{n_s(changes, 'lead change')} and {n_s(ties, 'tie').lower()}. {w_} led " + ("nearly wire to wire." if round(led) >= round(end) else f"for {led:.0f} of {end:.0f} minutes.")
     return {"p_low": back, "p_late": late, "p_big": big, "p_swing": see}
 def rare_panel():
-    """What happened, then a season curve only where the game ranks in the top 10% (further right = rarer). The curves are
-    drawn on stretched scales so the crowded low end stays readable; order is unchanged."""
-    w, h = 258, 40; story = game_story()
-    items = [("Comeback", "p_low", 1 - SWG.low, 1 - RR["low"], lambda v: v), ("Late drama", "p_late", SWG.late, RR["late"], np.sqrt),
-             ("Biggest play", "p_big", SWG.big, RR["big"], np.log), ("Seesaw", "p_swing", SWG.swing, RR["swing"], lambda v: v)]
-    out = []
-    for name, k, col, val, f in items:
-        svg_ = ""
-        if RR[k] <= .10:
-            v = f(col.to_numpy(float)); x0 = float(f(val)); lo, hi = v.min(), v.max(); pad = .06 * (hi - lo); lo -= pad; hi += pad
-            xs = np.linspace(lo, hi, 160); bw = 1.06 * v.std() * len(v) ** -.2; ys = np.exp(-.5 * ((xs[:, None] - v[None]) / bw) ** 2).sum(1); ys /= ys.max()
-            X_ = lambda a: w * (a - lo) / (hi - lo); Y_ = lambda b: h - 1.5 - b * (h - 9); poly = " ".join(f"{X_(a):.1f},{Y_(b):.1f}" for a, b in zip(xs, ys))
-            yv = max(5, Y_(float(np.interp(x0, xs, ys))) - 5)
-            svg_ = (f'<svg width="{w}" height="{h}" viewBox="0 0 {w} {h}" style="display:block;margin-top:auto"><polygon points="0,{h-1.5} {poly} {w},{h-1.5}" fill="{INK}" fill-opacity=".1"/>'
-                    f'<polyline points="{poly}" fill="none" stroke="{INK}" stroke-opacity=".6" stroke-width="1.3"/><line x1="0" x2="{w}" y1="{h-1}" y2="{h-1}" stroke="{INK}" stroke-opacity=".4"/>'
-                    f'<line x1="{X_(x0):.1f}" x2="{X_(x0):.1f}" y1="{yv:.1f}" y2="{h-1}" stroke="{ACCENT}" stroke-width="3"/><circle cx="{X_(x0):.1f}" cy="{yv:.1f}" r="4" fill="{ACCENT}"/></svg>')
-        out.append(f'<div><div class="rr"><b>{name}</b><span>{rare(RR[k])} of {RR["n"]}</span></div><div class="rt_">{story[k]}</div>{svg_}</div>')
+    """What happened, then where it ranks on one common-to-rare scale. Same picture for every measure and every game."""
+    w, story, out = 258, game_story(), []
+    for name, k in (("Comeback", "p_low"), ("Late drama", "p_late"), ("Biggest play", "p_big"), ("Seesaw", "p_swing")):
+        x = 6 + (w - 12) * (1 - (max(1, round(RR["n"] * RR[k])) - 1) / max(1, RR["n"] - 1)); x9 = 6 + (w - 12) * .9; c = ACCENT if RR[k] <= .10 else INK
+        out.append(f'<div><div class="rr"><b>{name}</b><span>{rare(RR[k])} of {RR["n"]}</span></div><div class="rt_">{story[k]}</div>'
+                   f'<svg width="{w}" height="30" viewBox="0 0 {w} 30" style="display:block;margin-top:auto"><line x1="6" x2="{x9:.1f}" y1="9" y2="9" stroke="{INK}" stroke-opacity=".3" stroke-width="2"/>'
+                   f'<line x1="{x9:.1f}" x2="{w-6}" y1="9" y2="9" stroke="{ACCENT}" stroke-width="4"/><circle cx="{x:.1f}" cy="9" r="6.5" fill="{c}" stroke="{PAPER}" stroke-width="2"/>'
+                   f'<text x="0" y="27" class="ax">COMMON</text><text x="{w}" y="27" text-anchor="end" class="ax" style="fill:{ACCENT}">RARE</text></svg></div>')
     return "".join(out)
-RARE_ANY = min(RR[k] for k in ("p_low", "p_late", "p_big", "p_swing")) <= .10
 def rare_head():
     """The one line to take away: the measure where this game stood out most."""
     k = min(("p_low", "p_late", "p_big", "p_swing"), key=lambda z: RR[z]); n_ = max(1, round(RR["n"] * RR[k]))
@@ -294,7 +283,7 @@ def cold(t):
     return best, out
 COLD = {t: cold(t) for t in (H, A)}
 # the floor as a heatmap: where each team's points came from
-COURT_W, COURT_H = 1104, 214 if RARE_ANY else 238
+COURT_W, COURT_H = 1104, 208
 HREF = 14.0      # smoothed points per spot that print as full color; fixed, so every recap reads on the same scale
 halo = f"paint-order:stroke;stroke:{PAPER};stroke-width:5px;stroke-linejoin:round"
 T = lambda x, y, s, px, c=INK, a="middle", w=800, ex="": f'<text x="{x:.1f}" y="{y:.1f}" text-anchor="{a}" style="font:{w} {px}px Inter;{ex}" fill="{c}">{s}</text>'
@@ -360,7 +349,8 @@ where_note = (f"<b>{NICK[more]} had {gap_ch:.0f} more scoring chance{'s' if roun
               + (f"<b>{NICK[better]} scored {PPC[better]-PPC[more if better != more else oth]:.2f} more per chance.</b>" if better != more else ""))
 
 # ---------------------------------------------------------------- deserve-to-win: expected points from the shots each team took
-EXP = M.expected_points(GID)
+EXP = M.expected_points(GID)          # FG% and expected FG%; the points come from the possession replay
+for _t, _v in M.replay_points(GID).items(): EXP[_t]["xpts"] = _v
 xm = EXP[WIN]["xpts"] - EXP[LOSE]["xpts"]; act_w = SC[WIN] - SC[LOSE]
 x_lead = WIN if xm >= 0 else LOSE
 verdict = STORY.get("verdict", (f"On the shots they took, {NICK[x_lead]} by {abs(xm):.0f}." if round(abs(xm)) >= 1 else "On the shots they took, a coin flip."))
@@ -376,13 +366,21 @@ def board():
                 f'<span style="color:{COL[LOSE]}">{LOSE} <b>{b_}</b></span></div></div>')
     return (one("FINAL SCORE", SC[WIN], SC[LOSE], True) +
             one("EXPECTED FROM SHOTS TAKEN", f"{EXP[WIN]['xpts']:.1f}", f"{EXP[LOSE]['xpts']:.1f}", False))
-LUCK = M.season_luck()
+LUCK = M.replay_luck()
 luck_g = act_w - xm
 p_luck = float((LUCK.luck.abs() >= abs(luck_g)).mean())
 margins = (M.GAMES.home_score - M.GAMES.away_score).values
 flips = float((np.sign(margins - LUCK.luck.values) != np.sign(margins)).mean())
 RM, RPROB, DTW = M.replay_margin(GID, WIN)      # the same shots replayed at average shooting: every final margin and its chance
 DTW_T = WIN if DTW >= .5 else LOSE
+DTW5 = int(5 * round(20 * max(DTW, 1 - DTW)))      # to the nearest 5: the replay ignores who shot and how open the shot was
+def dtw_line():
+    """Percentage and what it means. Even games name no team, and the season's first week (shaky make rates) shows the margin."""
+    exp = f"Expected: {NICK[x_lead]} by {abs(xm):.0f}" if round(abs(xm)) >= 1 else "Expected: even"; end = f"{exp} · Final: {NICK[WIN]} by {act_w}"
+    nm = f'<b style="color:{COL[DTW_T]}">{NICK[DTW_T]}</b>'
+    if len(M.GAMES) < 50: return "", f"Percentages start once 50 games are in.<br>{end}"
+    if DTW5 == 50: return f'<b style="color:{INK}">Even</b>', f"A toss-up if both teams shot at average rates<br>{end}"
+    return f'<b style="color:{COL[DTW_T]}">{min(95, DTW5)}%{"+" if DTW5 > 95 else ""}</b>', f"{nm}, if both teams shot at average rates<br>{end}"
 def replay_curve(w=476, h=142):
     """How the final margin spreads out when the same shots are replayed: the winner's side on the left, the real final marked."""
     lim = 45; X_ = lambda v: w / 2 - (w / 2 - 6) * v / lim; base = h - 20
@@ -584,12 +582,12 @@ svg text.num{{font:800 11px Inter;fill:{PAPER}}} svg text.lowl{{font:800 12px In
  <div class="sec"><div class="sh"><h2>HOW IT SWUNG</h2><span>{NICK[H]} win chance after every play</span></div>{CHART}
   <div class="swh"><b>The biggest swings</b><span>{NICK[WIN]} win chance</span></div>{"".join(swing_rows)}</div>
  <div class="sec"><div class="sh"><h2>DESERVED TO WIN?</h2><span>The same shots, average shooting</span></div>
-  <div class="dt"><b style="color:{COL[DTW_T]}">{100*max(DTW, 1-DTW):.0f}%</b><div><b style="color:{COL[DTW_T]}">{NICK[DTW_T]}</b>, based on the shots both teams took<br>{f"Expected: {NICK[x_lead]} by {abs(xm):.0f}" if round(abs(xm)) >= 1 else "Expected: even"} · Final: {NICK[WIN]} by {act_w}</div></div>
+  <div class="dt">{dtw_line()[0]}<div>{dtw_line()[1]}</div></div>
   {replay_curve()}
   <table class="ex" style="table-layout:fixed;margin-top:8px"><tr><th style="width:120px"></th><th>EXPECTED</th><th>FINAL</th><th>FG%</th><th>EXP. FG%</th></tr>{exrow(WIN)}{exrow(LOSE)}</table>
   <div class="lk1"><b>{abs(luck_g):.0f}-point</b> shot-making swing, {luck_txt}</div></div>
 </div>
-<div class="sec"><div class="sh"><h2>HOW RARE<span class="rh2">{rare_head()}</span></h2><span>{"Curve = every game this season, red line = this one · top 10% only" if RARE_ANY else f"Rank among {RR['n']} games this season"}</span></div>
+<div class="sec"><div class="sh"><h2>HOW RARE<span class="rh2">{rare_head()}</span></h2><span>Rank among {RR['n']} games this season · red = top 10%</span></div>
  <div class="rp">{rare_panel()}</div></div>
 <div class="sec"><div class="sh"><h2>WHERE IT WAS WON</h2><span>Where the points came from · deeper color = more points · free throws listed at the side</span></div>
  <div class="wh"><div><div class="big">{where_head}</div><div class="note">{where_note}</div></div>{edge_table()}</div>
@@ -598,8 +596,8 @@ svg text.num{{font:800 11px Inter;fill:{PAPER}}} svg text.lowl{{font:800 12px In
 {f'<div class="note" style="margin-bottom:6px">{twist}</div>' if twist else ""}
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:28px">{ROT_W}{ROT_L}</div>
 </div>
-<div class="foot"><div><b>Win probability</b>: from score, time, possession and ratings. <b>WPA</b>: win chance added by a player's plays.
-<b>+/−</b>: margin with the player on. <b>Chances</b>: shots + 0.44 × FTA. <b>Expected</b>: the same shots at league make rates, by type and distance. <b>Deserved to win</b>: share of replays won.</div>
+<div class="foot"><div><b>Win chance</b>: score, time, possession and ratings. <b>WPA</b>: win chance a player's plays added. <b>+/−</b>: margin with the player on. <b>Chances</b>: shots + 0.44 × FTA.<br>
+<b>Expected</b>: the same shots at league make rates, own FT%. <b>Deserved to win</b>: share of replays won, nearest 5%, ignoring who shot and how open.</div>
 <div style="text-align:right;white-space:nowrap">Data: ESPN · NBA play-by-play<br>Models: The Fine Print · {len(M.GAMES)} games, 2026–27</div></div>
 </body></html>'''
 

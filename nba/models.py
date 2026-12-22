@@ -364,23 +364,90 @@ def expected_points(gid):
     return out
 
 
+# ---------------------------------------------------------------- the replay: a finished game's shots at average shooting
+# Second chances only exist if the first try misses, so the game is replayed possession by possession: a putback counts
+# only in replays where the shot before it missed. When a shot that really went in misses in the replay, its team gets the
+# league's average second chance (points scored after a real miss). Model Reviewer, Dec 22 2026: replaying every shot
+# separately counted both and was overconfident (calibration slope 0.54).
+_CH = None
+def chances():
+    """{game_id: {team: [possession, ...]}}, each possession a list of (kind, make rate, points, made) in order."""
+    global _CH
+    if _CH is not None: return _CH
+    tab, band = xfg_table(); ftp, lgft = ft_pct_season(); sh = shots()
+    xf = {i: tab.get((d, f), band[d]) for i, d, f in zip(sh.index, sh.db, sh.fam)}
+    out, gid, cur, orb = {}, None, None, None; p = plays()
+    for ix, g, t, ty, who, v, made in zip(p.index, p.game_id, p.team, p.type.astype(str), p.p1, p.pts_att, p.scoring):
+        if g != gid: gid, cur, orb = g, None, None; out[g] = {}
+        if ty == "Offensive Rebound": orb = t; continue
+        if ty == "Defensive Rebound" or "Turnover" in ty: cur = orb = None; continue
+        if ix in xf:
+            if cur is None or orb != t or cur[0] != t: cur = (t, []); out[g].setdefault(t, []).append(cur[1])
+            cur[1].append(("s", xf[ix], int(v), made == True)); orb = None
+        elif "Free Throw" in ty and t:
+            it = ("f", float(ftp.get(who, lgft)), 1, made == True)
+            if "Technical" in ty or "Flagrant" in ty: out[g].setdefault(t, []).append([it])
+            elif cur is None or cur[0] != t: cur = (t, [it]); out[g].setdefault(t, []).append(cur[1])
+            else: cur[1].append(it)
+    _CH = out; return out
+
+
+_SCV = None
+def second_chance():
+    """League points scored later in the same possession after a missed shot, per miss."""
+    global _SCV
+    if _SCV is None:
+        n = pts = 0
+        for g in chances().values():
+            for poss in (q for t in g.values() for q in t):
+                for k, z in enumerate(poss):
+                    if z[0] == "s" and not z[3]: n += 1; pts += sum(y[2] for y in poss[k + 1:] if y[3])
+        _SCV = pts / n
+    return _SCV
+
+
+def _replay(poss, extra):
+    """Exact chance of 0, 1, 2 ... points from one possession when its tries are replayed at their make rates."""
+    size = sum(z[2] for z in poss) + 4; done = np.zeros(size); live = np.zeros(size); live[0] = 1
+    up = lambda q, v: np.concatenate([np.zeros(v), q[:-v]])
+    k = 0
+    while k < len(poss):
+        kind, x, v, made = poss[k]
+        if kind == "f": live = live * (1 - x) + up(live, 1) * x; k += 1; continue
+        hit, live = up(live, v) * x, live * (1 - x)
+        if made:
+            if k + 1 < len(poss) and poss[k + 1][0] == "f":            # and-one: the free throw comes with the make
+                f = poss[k + 1][1]; hit = hit * (1 - f) + up(hit, 1) * f; k += 1
+            e = extra / 2.1; live = live * (1 - e) + up(live, 2) * e * .9 + up(live, 3) * e * .1      # an average second chance
+        done += hit; k += 1
+    return done + live
+
+
+def replay_points(gid):
+    """Average points each team scores when the game's shots are replayed possession by possession."""
+    ex = second_chance()
+    return {t: float(sum((d := _replay(q, ex)) @ np.arange(len(d)) for q in qs)) for t, qs in chances()[str(gid)].items()}
+
+
 def replay_margin(gid, team):
-    """Every shot and free throw of a finished game replayed at its expected make rate (the same rates as expected_points):
-    the exact chance of each final margin, from `team`'s side, and the share of replays `team` wins (ties count half)."""
-    tab, band = xfg_table(); ftp, lgft = ft_pct_season()
-    sh = shots(); sh = sh[sh.game_id == str(gid)]
-    pb = PB[(PB.game_id == str(gid)) & PB.FT.notna()]
-    def add(q, p, v):
-        o = np.zeros(len(q) + v); o[:len(q)] += q * (1 - p); o[v:] += q * p; return o
-    def scores(rows, box):
-        q = np.array([1.0])
-        for z in rows.itertuples(): q = add(q, tab.get((z.db, z.fam), band[z.db]), int(z.pts_att))
-        for z in box.itertuples():
-            for _ in range(int(mk(z.FT)[1])): q = add(q, float(ftp.get(z.player_id, lgft)), 1)
-        return q
-    me, op = scores(sh[sh.team == team], pb[pb.team == team]), scores(sh[(sh.team != team) & (sh.team != "")], pb[pb.team != team])
+    """Every final margin the replay can produce and its exact chance, from `team`'s side, and the share of replays `team`
+    wins (ties count half)."""
+    ex = second_chance(); score = {}
+    for t, qs in chances()[str(gid)].items():
+        tot = np.array([1.0])
+        for q in qs: tot = np.convolve(tot, _replay(q, ex))
+        score[t] = np.trim_zeros(tot, "b")
+    me = score[team]; op = next(v for t, v in score.items() if t != team)
     prob = np.convolve(me, op[::-1]); margin = np.arange(len(prob)) - (len(op) - 1)
     return margin, prob, float(prob[margin > 0].sum() + .5 * prob[margin == 0].sum())
+
+
+def replay_luck():
+    """Actual margin minus replayed margin, from the home side, for every final."""
+    rows = []
+    for r in GAMES.itertuples():
+        e = replay_points(r.game_id); rows.append((r.game_id, (r.home_score - r.away_score) - (e[r.home] - e[r.away])))
+    return pd.DataFrame(rows, columns=["game_id", "luck"])
 
 
 def season_luck():

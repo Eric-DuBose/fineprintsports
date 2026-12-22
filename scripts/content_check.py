@@ -12,7 +12,7 @@ import argparse, collections, glob, json, os, subprocess, sys
 from datetime import datetime, timedelta, timezone
 
 REPO = "Eric-DuBose/fineprintsports"
-POSTING = ("live recaps", "post graphics", "daily graphics", "nba daily", "nba post", "nhl daily", "nfl live", "nba live", "nhl live")
+POSTING = ("live recaps", "post graphics", "daily graphics", "nba daily", "nba post", "nhl daily", "nfl live", "nba live", "nhl live", "nfl scorecard")
 
 ap = argparse.ArgumentParser(); ap.add_argument("--hours", type=int, default=24); a = ap.parse_args()
 now = datetime.now(timezone.utc); since = now - timedelta(hours=a.hours)

@@ -29,10 +29,16 @@ def test_no_matchup_clashes(league):
 
 
 def test_known_lookalikes_are_flagged():
-    assert C.clash("#003E7E", "#002868")   # Maple Leafs, Lightning
-    assert C.clash("#B72B35", "#6F263D")   # Hurricanes, Avalanche
+    assert C.clash("#00205B", "#00205B")   # Maple Leafs, Lightning
+    assert C.clash("#CD001A", "#862633")   # Hurricanes, Avalanche
     assert C.clash("#111111", "#041E42")   # Kings, Panthers
 
 
 def test_teams_keep_their_usual_colors_when_they_can():
     assert build.team_inks("DAL", "DET") == (build.team_ink("DAL"), build.team_ink("DET"))
+
+
+def test_nhl_colors_come_from_the_logo_files():
+    for t, colors in build.COLORS.items():
+        svg = (ROOT / f"assets/logos/nhl/{t}.svg").read_text().upper()
+        assert colors[0] in svg, t

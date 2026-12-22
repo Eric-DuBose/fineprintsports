@@ -7,6 +7,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).parent))
 import post
 
 cid, sec, rt = (os.environ[k] for k in ("X_CLIENT_ID", "X_CLIENT_SECRET", "X_REFRESH_TOKEN"))
+rt = os.environ.get("X_REFRESH_TOKEN_FRESH") or rt
 r = requests.post(f"{post.X_API}/oauth2/token", auth=(cid, sec),
                   data={"grant_type": "refresh_token", "refresh_token": rt}, timeout=30)
 print("token:", r.status_code)

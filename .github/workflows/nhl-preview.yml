@@ -33,6 +33,7 @@ on:
 
 permissions:
   contents: write
+  actions: write   # to start one retry after an X sign-in clash
 
 concurrency:
   group: nhl-preview-${{ github.ref }}   # one build at a time, so two runs never pick the same game
@@ -138,6 +139,7 @@ jobs:
     needs: build
     if: needs.build.outputs.game != '' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
+    environment: social-post   # its secrets are read when the job starts, not when the run was queued
     timeout-minutes: 20
     concurrency:
       group: social-post        # shared with every posting workflow: X refresh tokens are single-use
@@ -164,6 +166,7 @@ jobs:
           X_CLIENT_ID: ${{ secrets.X_CLIENT_ID }}
           X_CLIENT_SECRET: ${{ secrets.X_CLIENT_SECRET }}
           X_REFRESH_TOKEN: ${{ secrets.X_REFRESH_TOKEN }}
+          X_REFRESH_TOKEN_FRESH: ${{ secrets.X_REFRESH_TOKEN_FRESH }}   # newest copy, read when the job starts
           BSKY_HANDLE: ${{ secrets.BSKY_HANDLE }}
           BSKY_APP_PASSWORD: ${{ secrets.BSKY_APP_PASSWORD }}
           CAN_SAVE_TOKEN: ${{ secrets.GH_PAT != '' && '1' || '0' }}
@@ -175,8 +178,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GH_PAT }}
           F: ${{ runner.temp }}/x_refresh
-        run: |
-          if [ -s "$F" ]; then gh secret set X_REFRESH_TOKEN --repo "$GITHUB_REPOSITORY" < "$F"; echo "X token rotated and saved."; fi
+        run: bash social/save_x_token.sh "$F"
 
       - name: Record what went out
         if: always()
@@ -193,3 +195,13 @@ jobs:
             done
             [ "$ok" = 1 ]
           fi
+
+      - name: X sign-in clash, go again now
+        # The sign-in token was already used by a job that posted while this run waited. A new run reads the new one.
+        # Once only: a retry (started by hand or by this step) never starts another.
+        if: failure() && github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -f "$RUNNER_TEMP/x_signin_failed" ] || exit 0
+          gh workflow run nhl-preview.yml --repo "$GITHUB_REPOSITORY" --ref main && echo "::notice::X sign-in clash: started a new run"

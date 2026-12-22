@@ -1,0 +1,27 @@
+{
+  "bluesky": [
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5c3bmrz6r2z"
+  ],
+  "bsky_refs": [
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n5c3bmrz6r2z",
+      "cid": "bafyreif5nmtagqo5rwacy2l72anvpnfbxw3ek6spazenw6pntmwjt6sxim"
+    }
+  ],
+  "bluesky_done": true,
+  "updated_at": "2026-12-22T22:15:18.138191+00:00",
+  "copy_editor": [
+    {
+      "verdict": "FIX",
+      "problems": [
+        "The story line restates the matchup and time, which the head and graphic already carry.",
+        "\"Goals saved\" figure of 25.7 above average is a model number (goals saved vs. expected) that a casual fan can't read and the caption would need to explain. The 25.7 is also a team figure while the goalie page lists Sorokin at 17.3, so the sentence is easy to misread.",
+        "\"Allowed 14 goals in them\" is correct (4+5+5 = 14 in the last 3), but \"lost 3 straight\" and the 14 goals repeat the card headline, so keep one clear hook and add the stakes from the facts.",
+        "Preview rules: no pick, favorite, odds, win chance, projected score or model mention. The rewrite avoids all of these."
+      ],
+      "before": "Bruins at Islanders, 7:00 PM ET at UBS Arena. Boston has lost 3 straight and allowed 14 goals in them. The Islanders' goalies have stopped 25.7 more goals than average, best in the league.\n#NHLBruins #Isles #NHL",
+      "after": "Boston has lost 3 straight and is 3-7 in its last 10. The Islanders stay 3rd in the Metro either way, and a Bruins win could put Boston back in the last wild-card spot if Buffalo loses in regulation.\n\n#NHLBruins #Isles #NHL",
+      "model": "claude-sonnet-5-5"
+    }
+  ]
+}

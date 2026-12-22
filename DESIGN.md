@@ -4,6 +4,9 @@ Every graphic in this project (NHL and, later, MLB) uses this look. The source o
 `templates/style.css` + `templates/pressbox.css`; this page is the summary for anyone (or any agent)
 building a new chart.
 
+The list of every graphic, with its script and whether Eric has locked the layout, is in
+[docs/asset-library/README.md](docs/asset-library/README.md).
+
 ## Palette
 | Token | Hex | Use |
 |---|---|---|

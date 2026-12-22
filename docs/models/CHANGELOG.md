@@ -18,6 +18,13 @@ Format:
 
 ---
 
+## 2026-12-22 · NHL recap: one expected-goals total, empty net left out
+- Change: the header, the period totals and the caption facts now leave out shots at an empty net, as the story line, the chances
+  table, the goalie table and Deserve to win already did. No model changed.
+- Why: one page could print two totals. Golden Knights 4, Hurricanes 1 showed Vegas at 4.65 in the header and 3.45 in the table.
+  On Canucks 5, Mammoth 1 the caption facts had Vancouver ahead 2.88 to 2.65; without the empty net Utah led 2.65 to 2.56.
+- Posts affected: NHL recaps from the next game on. Recaps already posted stay as they are.
+
 ## 2026-12-22 · NFL Deserve to win v2.1 -> v3.0, player credit v2.2 -> v2.3 · PR 198
 - Change: Deserve to win deals each team's plays again (house EPA; fumbles, field goals and kickoffs at the league average, tries
   and kneel-downs out) instead of redrawing each possession's ending. The Verdict and the modeled final use the same values.

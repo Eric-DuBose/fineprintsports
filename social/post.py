@@ -271,8 +271,8 @@ def bsky_post(png, text, alt, live, extra=None, reply=None):
 
 # ---------- phone cards ----------
 # How the phone cards go out: "reply" = the first card alone in the post, the other cards and the full graphic in a reply to it;
-# "album" = all in one post, phone cards first; "cards" = phone cards only.
-PHONE_MODE = "reply"
+# "album" = all in one post, phone cards first; "cards" = phone cards only; "off" = the full graphic posts alone, as before.
+PHONE_MODE = "off"   # Eric approved the cards Dec 22 2026; he is choosing how they go out
 REPLY_TEXT = {"standings": "The other conference, and the full page with every division.", "tonight": "The rest of tonight, and the full page.",
               "nba-standings": "The other conference, and the full page.", "nba-tonight": "The rest of tonight, and the full page.",
               "nfl-standings": "The other conference, and the full page with every division."}
@@ -288,7 +288,7 @@ def phone_cards(kind, date):
 def with_phone(kind, date, png, alt, extra=None):
     """(lead image, its alt, more images in the same post, images for the reply)."""
     cards = phone_cards(kind, date); full = [(png, alt)] + list(extra or [])
-    if not cards: return png, alt, extra, []
+    if not cards or PHONE_MODE == "off": return png, alt, extra, []
     log(f"phone cards: {len(cards)}, mode {PHONE_MODE}")
     (lead, lead_alt), rest = cards[0], cards[1:]
     if PHONE_MODE == "cards": return lead, lead_alt, rest[:3], []
@@ -311,13 +311,13 @@ def phone_reply(done, kind, images):
 
 
 # ---------- main ----------
-WEEKLY = ("nba-standings", "nba-tonight", "nfl-standings", "nfl-schedule")
+WEEKLY = ("nba-standings", "nba-tonight", "nfl-standings", "nfl-schedule", "nfl-odds", "nfl-clinch")
 
 
 def post_graphic(a, live):
     """NBA daily and NFL weekly graphics. Caption + alt + png name live in a JSON beside the graphic:
     nba: graphics/nba/captions/<date>.json[kind]  (nba/caption.py; png path is relative to graphics/nba/)
-    nfl: graphics/nfl/weekly/nfl_<standings|schedule>_<date>.json (nfl/weekly.py)
+    nfl: graphics/nfl/weekly/nfl_<standings|schedule>_<date>.json (nfl/weekly.py), nfl_<odds|clinch>_<date>.json (nfl/playoff_post.py)
     Marker graphics/posted/<date>-<kind>.json blocks a second post on each platform."""
     if a.kind.startswith("nba"):
         cf = ROOT / f"graphics/nba/captions/{a.date}.json"
@@ -336,8 +336,9 @@ def post_graphic(a, live):
         cap = {**cap, "text": r_["text"], **({"copy_approved": r_["copy_approved"]} if r_.get("copy_approved") else {})}
         log(f"using the caption from {rp.relative_to(ROOT)}")
     extra = [(png.parent / cap["png2"], cap.get("alt2", cap["alt"]))] if cap.get("png2") else None
-    if extra and not extra[0][0].exists():
-        sys.exit(f"second image missing: {extra[0][0].relative_to(ROOT)}")
+    extra = (extra or []) + [(png.parent / m, al) for m, al in cap.get("more", [])] or None   # a busy clinching Sunday takes several cards
+    for p, _ in extra or []:
+        if not p.exists(): sys.exit(f"image missing: {p.relative_to(ROOT)}")
     failed = post_one(png, cap["text"], cap["alt"], ROOT / f"graphics/posted/{a.date}-{a.kind}.json", live, extra=extra,
                       cap=cap, kind=a.kind, date=a.date)
     if failed:

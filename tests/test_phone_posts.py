@@ -37,6 +37,10 @@ def desk(tmp_path, monkeypatch):
     return dict(sent=sent, fail=fail, cards=cards, run=run, mark=mark)
 
 
+@pytest.fixture(autouse=True)
+def reply_mode(monkeypatch): monkeypatch.setattr(P, "PHONE_MODE", "reply")
+
+
 def test_first_card_leads_and_the_rest_follow_in_a_reply(desk, monkeypatch):
     monkeypatch.setattr(P, "PHONE_MODE", "reply"); desk["cards"](3)
     assert desk["run"]() == []

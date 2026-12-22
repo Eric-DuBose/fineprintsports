@@ -1348,5 +1348,35 @@
   ],
   "locked": true,
   "latest_seen": "project files"
+ },
+ {
+  "id": "phone-nfl-odds",
+  "name": "Who wins the Super Bowl?",
+  "what": "Phone card, 1080 x 1350: ten best title chances, exactly as Tuesday's standings page printed them, and the change since last week. Thursdays, 4 PM ET. Approved Dec 22 2026.",
+  "size": [
+   1080,
+   1350
+  ],
+  "group": "NFL",
+  "state": "live",
+  "script": "visual/phone/nfl_playoffs.py",
+  "runs": "nfl-cards.yml",
+  "locked": true,
+  "latest_seen": "graphics/nfl/weekly"
+ },
+ {
+  "id": "phone-nfl-clinch",
+  "name": "Who can clinch today",
+  "what": "Phone card, 1080 x 1440, up to four on a busy Sunday: what each team needs today. Gamedays, 11 AM ET, from Dec 25 2026. Every claim is checked by nfl/clinch_check.py. Approved Dec 22 2026.",
+  "size": [
+   1080,
+   1440
+  ],
+  "group": "NFL",
+  "state": "live",
+  "script": "visual/phone/nfl_playoffs.py",
+  "runs": "nfl-cards.yml",
+  "locked": true,
+  "latest_seen": "graphics/nfl/weekly"
  }
 ]

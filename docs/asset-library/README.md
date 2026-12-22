@@ -105,6 +105,8 @@ and update `register.json` and this table in the same pull request.
 | phone-nfl-recap-4 | NFL Phone Recap 4 | phone test | `visual/phone/ in draft PR 141` | test only |  |
 | phone-nfl-standings-1 | NFL Phone Standings 1 | live | `visual/phone/live.py` | daily-graphics.yml |  |
 | phone-nfl-standings-2 | NFL Phone Standings 2 | live | `visual/phone/live.py` | daily-graphics.yml |  |
+| phone-nfl-odds | Who wins the Super Bowl? | live | `visual/phone/nfl_playoffs.py` | nfl-cards.yml |  |
+| phone-nfl-clinch | Who can clinch today | live | `visual/phone/nfl_playoffs.py` | nfl-cards.yml |  |
 
 ## Brand
 

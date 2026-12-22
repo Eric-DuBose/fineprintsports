@@ -540,7 +540,8 @@ def standings(games_csv, date, out):
            f"points for and against, differential, streak, average projected final record and playoff odds, plus a Super Bowl odds table "
            f"for each conference from {N_SIM:,} simulations. Top Super Bowl odds: "
            + ", ".join(f"{NICK[t]} {v['sb'] * 100:.0f} percent" for t, v in top) + "." + eq_alt)
-    return {"text": text, "alt": alt[:1000], "facts": facts, "headline": headline, "plain": plain, "model": model_note(R_)}
+    return {"text": text, "alt": alt[:1000], "facts": facts, "headline": headline, "plain": plain, "model": model_note(R_),
+            "title_odds": {k: round(v["sb"] * 100, 2) for k, v in TM.items()}}   # Thursday's Super Bowl card prints these (nfl/playoff_post.py)
 
 
 # ---------------------------------------------------------------- schedule (Wednesday)

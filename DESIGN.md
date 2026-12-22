@@ -78,3 +78,10 @@ Weekly, Tuesday 11:00 AM ET, regular season only; the playoff version needs its 
 - Results are lights: green #45AD72 hit, red #B3261E missed, neutral #CFC6B5 no result. No checkmarks, x marks, "Even" or "Tie".
 - Both final scores are heavy; the winner's is in the team color, the other in black. Column headers are centered.
 - The footnote does not print Eric's record from before Week 15 (his ask).
+
+## NFL phone cards: odds and clinching (approved Dec 22 2026)
+- "Who wins the Super Bowl?" prints the chances from Tuesday's standings page (`title_odds` in its JSON), never a new run.
+- "Who can clinch today" lists teams that today's games can settle first, then teams whose own game today is step one. It prints up to
+  the three simplest paths for a goal and says "or other results" when there are more. A clinching claim needs both `nfl/clinch.py`
+  and the separate `nfl/clinch_check.py` to agree.
+- A quiet gameday gets larger type; a busy one is split evenly over up to four cards, with the playoff chances and "Already in" on the last.

@@ -1,0 +1,12 @@
+{
+  "x": "https://x.com/i/status/2135422606832783702",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5bk7pzagk2z",
+  "updated_at": "2026-12-22T17:10:01.049922+00:00",
+  "copy_editor": {
+    "verdict": "PASS",
+    "problems": [],
+    "before": "NFL standings through Week 15\n\nThe Bills (12-2) lead the AFC and the 49ers (13-1) lead the NFC. San Francisco has won seven straight, and our model gives them the best Super Bowl chance at 21%.\n\n#FinePrintSports #NFL #BillsMafia #FTTB",
+    "after": "NFL standings through Week 15\n\nThe Bills (12-2) lead the AFC and the 49ers (13-1) lead the NFC. San Francisco has won seven straight, and our model gives them the best Super Bowl chance at 21%.\n\n#FinePrintSports #NFL #BillsMafia #FTTB",
+    "model": "claude-sonnet-5-5"
+  }
+}

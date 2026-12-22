@@ -1,0 +1,117 @@
+{
+ "text": "Canucks 5, Mammoth 1\n\nUtah had 32 shots on goal to 21 and 70% of the time in the attacking zone. Vancouver's goalie stopped 31 of 32 shots.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #TusksUp #Canucks",
+ "text_bsky": "Canucks 5, Mammoth 1\n\nUtah had 32 shots on goal to 21 and 70% of the time in the attacking zone. Vancouver's goalie stopped 31 of 32 shots.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #TusksUp #Canucks",
+ "alt": "Recap graphic for Utah at Vancouver, a 5-1 Vancouver win. Utah had 32 shots on goal to 21 and 70% of offensive-zone time. Expected goals (xG): Vancouver 2.88, Utah 2.65. Vejmelka saved 12 of 16, 2.15 goals below expected. Utah's pregame win chance was 77%, Vancouver's 23%. Deserve to Win meter: Utah 50.8%, Vancouver 49.2%.",
+ "game_id": "2026020588",
+ "png": "2026020588.png",
+ "facts": {
+  "game_id": 2026020588,
+  "final": "Mammoth 1, Canucks 5",
+  "winner": "Vancouver",
+  "loser": "Utah",
+  "home": "Vancouver",
+  "away": "Utah",
+  "game_of_the_night": false,
+  "records_after": {
+   "Utah": "20-14-5, 45 pts",
+   "Vancouver": "8-29-2, 18 pts"
+  },
+  "shots_on_goal": {
+   "Utah": 32,
+   "Vancouver": 21
+  },
+  "unblocked_shots": {
+   "Utah": 51,
+   "Vancouver": 25
+  },
+  "xg_all": {
+   "Utah": 2.65,
+   "Vancouver": 2.88
+  },
+  "xg_5v5": {
+   "Utah": 1.72,
+   "Vancouver": 1.72
+  },
+  "deserve_to_win_pct": {
+   "Utah": 50.8,
+   "Vancouver": 49.2
+  },
+  "pregame_win_chance_pct": {
+   "Utah": 77,
+   "Vancouver": 23
+  },
+  "loser_never_topped_its_pregame_win_chance_pct": 77,
+  "win_chance_after_each_goal_home_pct": [
+   39,
+   68,
+   91,
+   98,
+   96,
+   100
+  ],
+  "offensive_zone_time_pct": {
+   "Utah": 70,
+   "Vancouver": 30
+  },
+  "faceoffs_won": {
+   "Utah": 25,
+   "Vancouver": 28
+  },
+  "faceoff_impact_win_chance_points_to_away": 2.0,
+  "power_plays_goals": {
+   "Utah": "3 (0)",
+   "Vancouver": "1 (1)"
+  },
+  "goalies": {
+   "VAN": [
+    {
+     "name": "L. Meriläinen",
+     "saves": 31,
+     "shots": 32,
+     "gsax": 1.65,
+     "pctile_vs_nhl_starts": 86
+    }
+   ],
+   "UTA": [
+    {
+     "name": "S. Cossa",
+     "saves": 4,
+     "shots": 4,
+     "gsax": 0.71,
+     "pctile_vs_nhl_starts": null
+    },
+    {
+     "name": "K. Vejmelka",
+     "saves": 12,
+     "shots": 16,
+     "gsax": -2.15,
+     "pctile_vs_nhl_starts": 8
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Leevi Meriläinen",
+    "team": "VAN",
+    "game_score": 2.35,
+    "line": "31 saves on 32 shots, +1.6 goals saved above expected"
+   },
+   {
+    "name": "Marco Rossi",
+    "team": "VAN",
+    "game_score": 1.97,
+    "line": "1 goal, 1 assist, 0.69 individual xG, 2 shots"
+   },
+   {
+    "name": "Liam Ohgren",
+    "team": "VAN",
+    "game_score": 1.48,
+    "line": "2 assists, 0.17 individual xG, 1 shot"
+   }
+  ]
+ },
+ "headline": "Canucks 5, Mammoth 1",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude"
+}

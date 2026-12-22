@@ -45,13 +45,17 @@ def load_csv(path):
 def load_live():
     """Pull from api-web.nhle.com. standings/now gives the RW / ROW / SO splits we need."""
     with urllib.request.urlopen("https://api-web.nhle.com/v1/standings/now", timeout=20) as f:
-        js = json.load(f)
+        return parse_live(json.load(f))
+
+
+def parse_live(js):
+    """(rows, date) from the NHL's standings JSON."""
     rows = []
     for s in js["standings"]:
         rw, row, w = s["regulationWins"], s["regulationPlusOtWins"], s["wins"]
         so_w, so_l = s.get("shootoutWins", w - row), s.get("shootoutLosses", 0)
         rows.append(dict(
-            team=s["teamAbbrev"]["default"], name=s["teamPlaceName"]["default"],
+            team=s["teamAbbrev"]["default"], name=s["placeName"]["default"],
             division=s["divisionName"], gp=s["gamesPlayed"], w=w, l=s["losses"],
             otl=s["otLosses"], pts=s["points"], rw=rw, ot_w=row - rw, so_w=so_w,
             ot_l=s["otLosses"] - so_l, so_l=so_l,
@@ -327,7 +331,7 @@ def render(divs, through, out_png, theme="midnight"):
       <footer>
         <div><b>3-2-1:</b> Regulation W = 3 · OT/SO W = 2 · OT/SO L = 1 · Regulation L = 0<br>
           <span class="outkey"></span>Outside a playoff spot (official) · <span class="flipkey">★</span>Playoff status flips under 3-2-1 ({n_out})</div>
-        <div style="text-align:right"><b>RW</b> regulation wins · <b>REG/OT/SO</b> W-L in each game state<br>Data: NHL via Hockey-Reference</div>
+        <div style="text-align:right"><b>RW</b> regulation wins · <b>REG/OT/SO</b> W-L in each game state<br>Data: NHL</div>
       </footer>
     </div></body></html>"""
     html_path = out_png.with_suffix(".html")

@@ -37,7 +37,8 @@ Actions artifacts by `.github/workflows/data-pull.yml`, never committed.
   say "Data: The Odds API" (not required, appreciated).
 - Betting lines are a benchmark only (Eric, Dec 12): they never go inside a posted win chance.
 - Never post raw betting prices as a feed or table dump. A model number informed by the market is fine.
-- If we show odds or picks next to sportsbook prices, the post carries "Gamble responsibly. 21+." (The Odds API
+- Every graphic that shows a betting line carries "Gamble responsibly. 21+." in its footer (Eric, Dec 22 2026): NFL game
+  preview, weekly preview, Scorecard and recap today, and any new one (tests/test_betting_line_note.py). (The Odds API
   suggests 18+; US legal age is 21 in most states.)
 - Re-check these terms in every monthly refinement (docs/models/REFINEMENT.md, step 2): free tiers change.
 

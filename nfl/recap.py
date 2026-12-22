@@ -1036,7 +1036,7 @@ svg text.rmt{{font:600 8px Inter;fill:{MUTED};letter-spacing:.06em}}
 </div>
 <div class="foot">
  <div><b>EPA</b> = points a play was worth vs. an average play from the same down, distance and spot. <b>Win prob.</b>: score, clock, field position, expected points and pregame spread. Both are house models. Receivers pay only an incompletion’s cost on an interception. <b>Player of the Game</b> = winner’s best EPA + win prob. added. <b>Deserve to win</b> = possession replay.</div>
- <div style="text-align:right;white-space:nowrap">Data: nflverse · FiveThirtyEight · ESPN<br>Ranks: {NG} decided 2026 games · Scorigami since 1920</div>
+ <div style="text-align:right;white-space:nowrap">Data: nflverse · FiveThirtyEight · ESPN · Gamble responsibly. 21+.<br>Ranks: {NG} decided 2026 games · Scorigami since 1920</div>
 </div>
 {LABEL_JS}</body></html>'''
 OUT = ROOT.parent / f"graphics/nfl/{gm.gameday}/NFL Recap {AWAY} at {HOME}"; OUT.parent.mkdir(parents=True, exist_ok=True)

@@ -786,7 +786,7 @@ def schedule(games_csv, date, out):
       <div class="rows">{''.join(rws)}</div></div>
       <footer><div>Per-game averages this season with NFL rank (<span style="color:#1E7A4C;font-weight:700">top 8</span>, <span style="color:#B4361B;font-weight:700">bottom 8</span>; allowed stats rank low to high).<br>
           Fine Print line: our expected margin. Score pick: the real NFL final closest to our line and total. {record_note(REC)}<br>
-          Badge = seed today. All times ET. The Fine Print is not a betting service.{(' ' + FALLBACK_NOTE) if fallback(R_) else ''}</div>
+          Badge = seed today. All times ET. The Fine Print is not a betting service. Gamble responsibly. 21+.{(' ' + FALLBACK_NOTE) if fallback(R_) else ''}</div>
         <div style="text-align:right;white-space:nowrap">Data: nflverse</div></footer>
     </div>"""
 

@@ -17,8 +17,8 @@ The daily standings graphic (official table, 3-2-1 table, the ★ flag where pla
 (model 10).
 
 ## Data
-Daily standings snapshots `data/standings_YYYY-MM-DD.csv` (NHL standings, via Hockey-Reference), daily results
-`data/games_YYYY-MM-DD.csv` and the season log `data/raw/hr_games_*.psv`. For this review we also used the NHL API's
+Daily standings snapshots `data/standings_YYYY-MM-DD.csv` (since Dec 22 2026 replayed from the NHL feed and checked against the NHL standings; before that, Hockey-Reference), daily results
+`data/games_YYYY-MM-DD.csv` and the season log `nhl/game/data/games_20262027.csv`. For this review we also used the NHL API's
 own standings, saved by `nhl/game/live.py` with each recap (`nhl/game/data/target/*_standings.json`, ten snapshots on
 December 7 and 8), and NHL play-by-play for every 2026-27 game.
 
@@ -83,8 +83,9 @@ tables (`nhl/review/scenarios_review.py`), so the two files sort identically.
   wins added, the remaining ties are very rare, but a three-way tie can still come out in file order.
 - The table answers "what if" about the scoring rule. Teams would play differently under a different rule, most of all
   late in tied games, and the table cannot model that.
-- The source is Hockey-Reference's copy of NHL results. The review found no disagreement with NHL play-by-play or the
-  NHL API, but it checked only the dates available offline.
+- The source is the NHL feed (since December 22, 2026). All 584 games through December 20 match the Hockey-Reference log it
+  replaced, and the replayed table matches the NHL's own on every field for 13 of 14 saved days; December 9 was saved
+  before the last game ended.
 
 ## Improvements
 1. Add ROW and total wins to every sort key (`build.py`, `scenarios.py`), and goal differential once it is added to

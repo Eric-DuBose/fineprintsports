@@ -406,7 +406,7 @@ def render(out):
     <footer>
       <div><b>Standings impact</b> comes from every regulation and OT result of tonight's games run through the standings (NHL tiebreaks).
         <b>▲▼</b> last 10 better or worse than year to date. {MODEL_NOTE}</div>
-      <div style="text-align:right;white-space:nowrap"><b>TV</b> US national<br>Standings: NHL via Hockey-Reference</div>
+      <div style="text-align:right;white-space:nowrap"><b>TV</b> US national<br>Standings: NHL</div>
     </footer></div></body></html>"""
     h = out.with_suffix(".html"); h.write_text(page)
     subprocess.run(["google-chrome", "--headless=new", "--no-sandbox", "--disable-gpu", "--hide-scrollbars",

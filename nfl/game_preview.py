@@ -18,7 +18,6 @@ from inks import game_inks   # noqa: E402
 RAW = ROOT / 'raw'
 LOGOS = REPO / 'assets/logos'
 PAPER, INK, MUTE, GRAY, GOOD = '#F4EFE6', '#1A1612', '#4A4239', '#B9AE9C', '#1F7A3A'
-PTS_TO_WP = 2.9
 DIVS = {
     'AFC East': ['BUF', 'MIA', 'NE', 'NYJ'], 'AFC North': ['BAL', 'CIN', 'CLE', 'PIT'],
     'AFC South': ['HOU', 'IND', 'JAX', 'TEN'], 'AFC West': ['DEN', 'KC', 'LV', 'LAC'],
@@ -144,6 +143,23 @@ def team_data(cache):
     return d
 
 # ---------------------------------------------------------------- page
+def qb_cost(G, gm, p_home):
+    """{team: (usual quarterback, points of win chance)} for a side whose listed starter is not its usual one: the pick's
+    own win chance with the usual quarterback back, minus the posted one. Same rule and size as sim.expected_margins."""
+    import sim as SIM
+    if p_home is None: raise SystemExit('the inputs need model.home_win_pct: the injury numbers are read off it')
+    if SIM.AVAIL: raise SystemExit('the pick now prices every absence (sim.AVAIL): show those numbers in the injury box first')
+    p = p_home / 100 if p_home > 1 else p_home
+    S = G[(G.season == gm.season) & (G.week < gm.week)]; usual = SIM.usual_qb(S[S.home_score.notna()])
+    names = {q: n for a, b in (('home_qb_id', 'home_qb_name'), ('away_qb_id', 'away_qb_name')) for q, n in zip(S[a], S[b])}
+    m = statistics.NormalDist().inv_cdf(min(max(p, .001), .999)) * SIM.SD_MARGIN; out = {}
+    for t, q, sign in ((gm.home_team, gm.home_qb_id, 1), (gm.away_team, gm.away_qb_id, -1)):
+        if SIM.qb_change(usual, t, q):
+            full = statistics.NormalDist().cdf((m + sign * SIM.QB_PTS) / SIM.SD_MARGIN)
+            out[t] = (names.get(usual[t][0]), 100 * abs(full - p))
+    return out
+
+
 def build(game_id, inputs_dir, out_dir, cache):
     I = json.load(open(pathlib.Path(inputs_dir) / f'{game_id}.json'))
     TD = team_data(cache)
@@ -334,14 +350,19 @@ def build(game_id, inputs_dir, out_dir, cache):
         return f'<div style="flex:1;min-width:0;{pad}">{g}</div></div>'
     linebox = f'<div class="fill"><div style="display:flex">{oddhalf(A, AC, True)}{oddhalf(H, HC, False)}</div></div>'
 
-    # ---- injuries
+    # ---- injuries: the number is what his absence takes off the Model Pick, so the box and the pick always agree
+    qb_out = qb_cost(G, gm, I['model'].get('home_win_pct'))
+    for t, (nm, _) in qb_out.items():
+        if nm not in [e[0] for e in (I.get('injuries') or {}).get(t, [])]:
+            raise SystemExit(f'{t}: the pick takes points off for {nm} not starting, so he has to be in the injury list')
     def injcol(t, col):
-        rows = ''
-        for e in (I.get('injuries') or {}).get(t, [])[:2]:
-            nm, lab, stt = e[0], e[1], e[2]
-            wp = e[3] if len(e) == 4 else e[3] * e[4] * PTS_TO_WP
+        rows = ''; mine = (I.get('injuries') or {}).get(t, [])
+        for e in sorted(mine, key=lambda e: t not in qb_out or e[0] != qb_out[t][0])[:2]:      # the one the pick counts goes first
+            nm, lab, stt = e[0], e[1], e[2]      # any typed-in value after these is ignored
+            hit = qb_out.get(t) if qb_out.get(t) and nm == qb_out[t][0] else None
+            num = f'<div style="font:800 20px Inter;color:{col};white-space:nowrap">−{hit[1]:.0f}</div>' if hit else ''
             rows += (f'<div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px"><div><div style="font:700 17px/1.2 Inter">{nm}</div>'
-                     f'<div style="font:500 16px/1.25 Inter;color:{MUTE}">{lab}, {stt}</div></div><div style="font:800 20px Inter;color:{col}">−{wp:.1f}</div></div>')
+                     f'<div style="font:500 16px/1.25 Inter;color:{MUTE}">{lab}, {stt}</div></div>{num}</div>')
         if not rows: rows = f'<div style="font:500 16px/1.3 Inter;color:{MUTE};margin-top:8px">No key injuries listed.</div>'
         return f'<div style="flex:1"><div>{logo(t, 30)}</div>{rows}</div>'
     injbox = f'<div class="fill"><div style="display:flex;gap:36px;margin-top:8px">{injcol(A, AC)}{injcol(H, HC)}</div></div>'
@@ -394,7 +415,7 @@ def build(game_id, inputs_dir, out_dir, cache):
 .ki{display:flex;align-items:center;gap:5px}.ki svg{width:22px;height:22px}
 """
     last_day = pd.Timestamp(TD['last_day']).strftime('%b %-d')
-    FOOT = (f'<div style="display:flex;justify-content:space-between;align-items:center;width:100%"><span style="font:500 16px Inter;color:{MUTE}">Data: nflverse through games of {last_day} · market line: nflverse</span>'
+    FOOT = (f'<div style="display:flex;justify-content:space-between;align-items:center;width:100%"><span style="font:500 16px Inter;color:{MUTE}">Data: nflverse through games of {last_day} · market line: nflverse · Gamble responsibly. 21+.</span>'
             f'<span>{XICON}&nbsp;@FinePrintSports&nbsp;&nbsp;&nbsp;{BSKY}&nbsp;@fineprintsports.bsky.social</span></div>')
     body = f"""
 <div style="display:flex;align-items:center;justify-content:space-between;margin-top:14px">
@@ -425,7 +446,7 @@ def build(game_id, inputs_dir, out_dir, cache):
  <div class="cell"><div class="h3">What is on the line</div>
   <div class="tk">Each team's odds today, and where they go with a loss or a win {when}.</div>{linebox}</div>
  <div class="cell"><div class="h3">Injury report: who moves the needle</div>
-  <div class="tk">Estimated points of win chance his team loses without him.</div>{injbox}</div>
+  <div class="tk">Win chance points the Model Pick takes off, quarterbacks only.</div>{injbox}</div>
 </div>
 """
     SIZE = {'w': 1200, 'h': 1553, 'scale': 2, 'min_font': 16}

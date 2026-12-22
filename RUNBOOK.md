@@ -9,15 +9,15 @@ was reset), attach the repo (add_repo, push access), clone it to /home/claude/nh
 `ln -s /home/claude/nhlnewspaper /home/claude/nhl321`. Always `git pull --rebase origin main` before starting.
 
 ## 1. Last night's results → morning recap
-1. `fetch_sports_data scores nhl` → every game with start date D-1 (ET) and status closed.
-   - If there were no games on D-1: skip the recap (standings unchanged); say so.
-2. Decision for each game: margin ≥2 → REG. One-goal games → `game_stats`:
-   overtime_goals=1 → OT; tied team goals + shootout entries → SO; else REG.
-3. Write `data/games_D-1.csv` (abbrevs: TB→TBL, NJ→NJD, SJ→SJS, LA→LAK).
-4. `python3 build.py --csv data/standings_<last>.csv --games data/games_D-1.csv --through D-1 --out out/nhl_321_D.png`
-   then save `data/standings_D-1.csv` from out/nhl_321_D.json (same columns), assert W/L/OTL/PTS identities.
-5. `python3 history.py` — must print "Validated". If it fails, STOP and report; do not post.
-6. Read the PNG; check ★ flags and layout.
+1. Results and standings come from the NHL's own feed (Eric, Dec 22 2026). The "NHL daily data" workflow (4:30 AM ET)
+   commits `data/games_D-1.csv` and `data/standings_D-1.csv` after checking all 32 teams against the NHL's standings.
+   Never use Hockey-Reference. If there were no games on D-1, skip the recap (standings unchanged) and say so.
+2. If either file is missing, run `python3 nhl_feed.py day D-1`. If that stops with an error, run the workflow again
+   (Actions > NHL daily data), pull, and retry. Do not type results in by hand.
+3. `python3 build.py --csv data/standings_D-1.csv --through D-1 --out out/nhl_321_D.png` (no `--games`: the file already
+   includes last night).
+4. `python3 history.py` — must print "Validated". If it fails, STOP and report; do not post.
+5. Read the PNG; check ★ flags and layout.
 
 ## 2. Tonight's preview (skip if no games on D)
 1. Games on D from the scores feed: away, home, ET start, home win %.

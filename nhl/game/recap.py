@@ -34,7 +34,10 @@ PPS = [(s, A if t == aid else H, e) for s, t, e in F["pps"]]
 SA = [(t, d, a, x) for t, d, a, x, st, g in F["SA"]]
 SH = [(t, d, a, x) for t, d, a, x, st, g in F["SH"]]
 GOAL_SHOT = {A: [g[0] for g in GOALS if g[1] == A], H: [g[0] for g in GOALS if g[1] == H]}
-XGA, XGH = sum(s[3] for s in SA), sum(s[3] for s in SH)
+# one xG total everywhere on the page and in the caption: shots at an empty net are left out, as in Deserve to win
+XGA, XGH = (sum(x[3] for x in F[k] if x[4] != "EN") for k in ("SA", "SH"))
+EN_SHOT = {A: {x[0] for x in F["SA"] if x[4] == "EN"}, H: {x[0] for x in F["SH"] if x[4] == "EN"}}
+ENG = {t: sum(g["tag"] == " (EN)" for g in F["goals"] if F["ab"][g["team"]] == t) for t in (A, H)}
 DTW_A = round((1 - F["dtw_home"]) * 100, 1)
 import datetime as _dt, brand  # noqa: E402
 from zoneinfo import ZoneInfo  # noqa: E402
@@ -178,8 +181,9 @@ def auto_copy():
     s1 = (f"{WP_} beat {LP_} {GW}-{GL}{WHEN}" + (f" and won the expected-goals battle {XGW:.2f} to {XGL:.2f}." if XGW >= XGL
           else f", even though {LP_} won the expected-goals battle {XGL:.2f} to {XGW:.2f}."))
     fin = []
-    for pl, g, x in ((WP_, GW, XGW), (LP_, GL, XGL)):
-        if g - x >= 1.0: fin.append(f"{pl} turned {x:.2f} expected goals into {NUM.get(g, g)}")
+    gw, gl = GW - ENG[WT], GL - ENG[LT]   # finishing is judged on goals scored with a goalie in net
+    for pl, g, x, en in ((WP_, gw, XGW, ENG[WT]), (LP_, gl, XGL, ENG[LT])):
+        if g - x >= 1.0: fin.append(f"{pl} turned {x:.2f} expected goals into {NUM.get(g, g)}" + (", before the empty net" if en else ""))
     s2 = (" and ".join(fin) + ". ") if fin else ""
     # a loser who never got past two-in-three has no comeback story; one who stood higher at puck drop has no "best" to claim
     peak_story = peak >= .65 and peak > PRE_L
@@ -198,7 +202,7 @@ def auto_copy():
     cands.append((f"{GSTAR['gs']:.2f}", f"Game Score for {GSTAR['name']}, the first star"))
     cands.append((f"{max(OZ_A, 100 - OZ_A):.0f}%", f"Estimated offensive-zone time for {AP if OZ_A >= 50 else HP}"))
     calls = cands[:4]
-    lucky = max(((pl, g, x) for pl, g, x in ((WP_, GW, XGW), (LP_, GL, XGL))), key=lambda t: t[1] - t[2])
+    lucky = max(((pl, g, x) for pl, g, x in ((WP_, gw, XGW), (LP_, gl, XGL))), key=lambda t: t[1] - t[2])
     vt = f"Replaying every shot at league-average goaltending, {AP} wins {DTW_A:.1f}% of the time."
     if lucky[1] - lucky[2] >= 0.75:
         vt += f" {lucky[0]}'s finishing made the difference: {NUM.get(lucky[1], lucky[1])} goals on {lucky[2]:.2f} expected."
@@ -264,7 +268,7 @@ def seq_svg(w=1112):
                 if xg >= .15: out += f'<polygon points="{px:.1f},{yc+dy-4.6} {px-4.6:.1f},{yc+dy+3.6} {px+4.6:.1f},{yc+dy+3.6}" fill="{c}"/>'
                 else: out += f'<circle cx="{px:.1f}" cy="{yc+dy}" r="2.4" fill="{c}" fill-opacity=".6"/>'
             for px in gx: out += f'<text x="{px:.1f}" y="{yc+dy+7}" text-anchor="middle" font-size="20" font-weight="900" fill="{c}" stroke="#F4EFE6" stroke-width="4" paint-order="stroke">G</text>'
-            out += f'<text x="{w}" y="{yc+dy+5}" text-anchor="end" font-size="14.5" font-weight="800" fill="{c}">{tm} {sum(x for _, x in rows):.2f}</text>'
+            out += f'<text x="{w}" y="{yc+dy+5}" text-anchor="end" font-size="14.5" font-weight="800" fill="{c}">{tm} {sum(x for t, x in rows if t not in EN_SHOT[tm]):.2f}</text>'
         y += pitch
     return f'<svg width="{w}" height="{y+4}" viewBox="0 0 {w} {y+4}">{out}</svg>'
 
@@ -564,7 +568,7 @@ sup{font-size:.68em;font-weight:700;line-height:0;margin:0 1px}.sum{display:flex
   <div class="row"><div class="panel" style="flex:1"><div class="ph"><h2>Every shot, in order</h2><em><b>G</b> goal · <svg width="11" height="10"><polygon points="5.5,0.5 0.5,9.5 10.5,9.5" fill="#1A1612"/></svg> high-quality chance · dot = any other try · shaded = power play · right: xG</em></div>{seq_svg()}</div></div>
   <div class="row"><div class="panel" style="flex:1"><div class="ph"><h2>Three stars</h2><em>By Game Score</em></div>{stars}</div>
    <div class="panel" style="flex:0 0 {620 if NCOL > 3 else 560}px"><div class="ph"><h2>Goaltenders</h2><em>Season rank: {NGOAL} goalies, 10+ starts</em></div>{G4}</div></div>
-  <footer><div><b>xG</b>: the goals an average team scores on those shots. <b>Deserve to win</b>: every shot replayed at its xG, no empty net; ties go to overtime. <b>Inner slot</b>: the dashed box, 20 feet out from the net.<br><sup>1</sup>No empty net. <sup>2</sup>15%+ to score. <sup>3</sup>Shots within {gamedata.FO_DIRECT} seconds by the team that won the draw. Win impact is their effect on Deserve to win. <sup>4</sup>Goals saved above expected. Data: NHL play-by-play.</div></footer>
+  <footer><div><b>xG</b>: the goals an average team scores on those shots, empty net left out. <b>Deserve to win</b>: every shot replayed at its xG; ties go to overtime. <b>Inner slot</b>: the dashed box, 20 feet out from the net.<br><sup>1</sup>No empty net. <sup>2</sup>15%+ to score. <sup>3</sup>Shots within {gamedata.FO_DIRECT} seconds by the team that won the draw. Win impact is their effect on Deserve to win. <sup>4</sup>Goals saved above expected. Data: NHL play-by-play.</div></footer>
 </div></body></html>"""
 
 
@@ -580,8 +584,7 @@ def facts():
             "goals": [{"time": clock(m), "team": F["ab"][g["team"]], "scorer": F["full"](g["scorer"]), "tag": g["tag"].strip()}
                       for (m, _), g in zip(GOALS, F["goals"])],
             "shots_on_goal": {AP: F["A"]["sog"], HP: F["H"]["sog"]}, "unblocked_shots": {AP: len(SA), HP: len(SH)},
-            "xg_all": {AP: round(XGA, 2), HP: round(XGH, 2)},
-            "xg_no_empty_net": {AP: round(sum(x[3] for x in F["SA"] if x[4] != "EN"), 2), HP: round(sum(x[3] for x in F["SH"] if x[4] != "EN"), 2)},
+            "xg_no_empty_net": {AP: round(XGA, 2), HP: round(XGH, 2)}, "empty_net_goals": {AP: ENG[A], HP: ENG[H]},
             "story_on_graphic": dict(zip(("headline", "sentence"), headline()[2:])),
             "xg_5v5": {AP: round(sum(x[3] for x in F["SA"] if x[4] == "5v5"), 2), HP: round(sum(x[3] for x in F["SH"] if x[4] == "5v5"), 2)},
             "deserve_to_win_pct": {AP: DTW_A, HP: round(100 - DTW_A, 1)},

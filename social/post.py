@@ -66,7 +66,7 @@ HEADLINES = {"standings": lambda d: f"NHL standings through {(d - dt.timedelta(d
 def copy_edit(text, label, cap, png, kind, text_bsky=None, date=None, keep_on_fail=False):
     """The Copy Editor gate (social/copyedit.py), then the mechanical gate. Returns (x_text, bsky_text, report).
     Exits (nothing posted) when the editor holds the post or no safe caption is left."""
-    import copyedit
+    import copycheck, copyedit
     headline = cap.get("headline") or (HEADLINES[kind](dt.date.fromisoformat(date)) if kind in HEADLINES and date else None)
     if cap.get("copy_approved"):  # Eric approved these exact words in chat: mechanical checks only
         log(f"[copy-editor] {label}: skipped, words approved by {cap['copy_approved']}")
@@ -74,7 +74,7 @@ def copy_edit(text, label, cap, png, kind, text_bsky=None, date=None, keep_on_fa
     else:
         new, rep = copyedit.edit(text, kind, cap.get("facts"), cap.get("alt", ""), png, headline, cap.get("plain"))
         log(copyedit.show(rep))
-        if new is None and keep_on_fail and rep.get("verdict") == "FAIL":   # editor couldn't improve it: the checked original stands
+        if keep_on_fail and rep.get("verdict") == "FAIL" and not copycheck.problems(text):   # editor couldn't improve it: the checked original stands
             log(f"[copy-editor] {label}: no better version; posting the checked original")
             new = text
         if new is None:
@@ -520,7 +520,12 @@ def post_nhl_preview(a, live):
         png = ROOT / p["png"]
         if not png.exists():
             sys.exit(f"missing card {p['png']}: nothing posted")
-        cap = {"alt": p["alt"], "facts": facts, "headline": None}
+        # every card's alt text: the editor sees one image, and must not write about "this card" when the post carries several
+        alt = " ".join([p["alt"]] + [al for _, al in p.get("more", [])])
+        cap = {"alt": alt, "facts": facts, "headline": None}
+        if p.get("more"):
+            cap["facts"] = {**facts, "images": f"One post with {len(p['more']) + 1} images side by side; the alt text covers all of them. "
+                                               "Write about the games, never about cards or which card a game is on."}
         if th.get("copy_approved"):
             cap["copy_approved"] = th["copy_approved"]
         tx, tb, rep = copy_edit(no_mentions(p["text"]), f"{th['game']} post {i}", cap, png, "nhl-preview", no_mentions(p["text_bsky"]),

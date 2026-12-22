@@ -145,6 +145,11 @@ for g in G.itertuples():
         print(gid, "stints failed", repr(e)[:100]); stints = []
     try: ep = M.expected_points(gid)
     except Exception: ep = {}
+    try:   # expected points = the possession replay, as the recap and tonight card print it (models.replay_points, PR 185)
+        for t, v in M.replay_points(gid).items():
+            if t in ep: ep[t]["shot_count_xpts"] = ep[t]["xpts"]; ep[t]["xpts"] = v
+            else: ep[t] = {"xpts": v}
+    except Exception as e: print(gid, "replay_points failed", repr(e)[:100])
     try: ff = {t: {k: r(v, 1) for k, v in M.four_factor_points(gid, t).items()} for t in (h, a)}
     except Exception: ff = {}
     try: rar = {k: r(v) for k, v in M.rarity(gid).items() if k != "game_id"}

@@ -1,0 +1,9 @@
+/* NHL standings look approved by Eric, Dec 22 2026: one font, dark text on every row, no dash on unchanged ranks. */
+td.p321,tr.out td.p321,tr.out td.p321 *{opacity:1!important}
+.grid th.pts,.grid tr:not(.out) td.pts{background:none!important}
+.grid,.grid *,.top h1,.top .date,.top .vs,.top .hl,.movers *{font-family:Inter,sans-serif!important;font-style:normal!important}
+.top h1{letter-spacing:-.03em}.top .vs{color:var(--ink)!important;font-size:40px!important}
+td,td.rec,td.num,td.sub,td.rk,th,.eyebrow.gold,tr.out td,footer,.meta .thr{color:var(--ink)!important}
+th.p321,td.p321,tr.out td.p321{color:var(--gold)!important}th.pts,td.pts,tr.out td.pts{color:var(--ice)!important;opacity:1!important}
+td.tm .city{font-size:15.5px;font-weight:700;letter-spacing:-.01em;word-spacing:0}.big{font-size:28px}
+.mv.eq{visibility:hidden}

@@ -11,7 +11,7 @@ and update `register.json` and this table in the same pull request.
 
 | Id | Name | Status | Drawn by | Runs in | Locked |
 |---|---|---|---|---|---|
-| nhl-standings | NHL Standings vs 3-2-1 | live | `build.py` | post.yml (built in chat) |  |
+| nhl-standings | NHL Standings vs 3-2-1 | live | `build.py` | post.yml (built in chat) | yes |
 | nhl-tonight | NHL Tonight | live | `tonight.py` | post.yml (built in chat) |  |
 | nhl-recap | NHL Game Recap | live | `nhl/game/recap.py` | nhl-live.yml | yes |
 | nhl-preview-pick | NHL Preview 1: The Pick | live | `visual/phone/nhl_preview_xg.py` | nhl-preview.yml |  |

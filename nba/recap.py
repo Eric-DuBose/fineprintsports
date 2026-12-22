@@ -119,25 +119,24 @@ def game_story():
             sign = np.sign(v)
     ties = sum(1 for v in m if v == 0)
     good = max([k for k, v in enumerate(m) if v <= 0], default=-1) + 1      # the basket that put the winner ahead to stay
-    times = lambda n: {1: "once", 2: "twice"}.get(n, f"{n} times")
-    stay = f"They went ahead for good {_when(R[good])}."
+    n_s = lambda n, a: f"{n or 'No'} {a}{'' if n == 1 else 's'}"
     worst = min(m); wk = m.index(worst); lm = int(LOW.home_score - LOW.away_score) * (1 if WIN == H else -1)
-    if worst >= 0: back = f"The {w_} never trailed. They led by as many as {max(m)}."
-    elif lm >= 0: back = f"The {w_} never trailed by more than {-worst}. {stay}"
-    else: back = f"The {w_} were down {-lm} {_when(LOW)}. " + ("That was their biggest deficit." if lm == worst else f"Their biggest deficit was {-worst}, in {_per(int(R[wk].period))}.")
+    if worst >= 0: back = f"{w_} never trailed and led by as many as {max(m)}."
+    elif lm >= 0: back = f"{w_} never trailed by more than {-worst}."
+    else: back = f"{w_} down {-lm} {_when(LOW)}" + (", their biggest deficit." if lm == worst else f". Biggest deficit: {-worst}, in {_per(int(R[wk].period))}.")
     i5 = [k for k, a in enumerate(t) if a <= 43]; m5 = m[i5[-1]] if i5 else 0; after = [v for a, v in zip(t, m) if a > 43]
     lch = sum(1 for k in ch_i if t[k] > 43)
-    if OT > 0: late = f"It took {'overtime' if OT == 1 else f'{ {2: "two", 3: "three", 4: "four"}.get(OT, OT)} overtimes'}. The lead changed hands {times(lch)} after the 5:00 mark of the fourth." if lch else f"It took {'overtime' if OT == 1 else f'{OT} overtimes'}. {stay}"
-    elif lch: late = f"The lead changed hands {times(lch)} in the last 5 minutes. {stay}"
-    elif m5 <= 0: late = f"{'Tied' if m5 == 0 else f'The {w_} trailed by {-m5}'} with 5:00 left. {stay}"
+    if OT > 0: late = f"{ {1: 'Overtime', 2: 'Two overtimes', 3: 'Three overtimes'}.get(OT, f'{OT} overtimes')} and {n_s(lch, 'lead change').lower()} after 5:00 left in the fourth."
+    elif lch: late = f"{n_s(lch, 'lead change')} in the last 5 minutes. {w_} ahead for good {_when(R[good])}."
+    elif m5 <= 0: late = f"{'Tied' if m5 == 0 else f'{w_} down {-m5}'} with 5:00 left. {w_} ahead for good {_when(R[good])}."
     else:
         lo = min([m5] + after)
-        late = f"The {w_} were up {m5} with 5:00 left. " + ("The " + l_ + (f" tied it, but never led again." if lo == 0 else f" never got closer than {lo}." if lo < m5 else " never cut into it."))
+        late = f"{w_} up {m5} with 5:00 left. {l_} " + ("tied it but never led again." if lo == 0 else f"got no closer than {lo}." if lo < m5 else "never cut into it.")
     b = lead.sort_values("a", ascending=False).iloc[0]; tx_ = told(b.text)
     pre = b.hwp - b.dwp; wb, wa = (pre, b.hwp) if WIN == H else (1 - pre, 1 - b.hwp)
-    big = f"{tx_} {_when(b)}. The {w_} went from {pct(wb)} to {pct(wa)} to win."
-    see = (f"The lead changed hands {times(changes)}" if changes else "The lead never changed hands") + (f", with {ties} tie{'s' if ties != 1 else ''}." if ties else ".")
-    see += f" The {w_} led nearly wire to wire." if round(led) >= round(end) else f" The {w_} led for {led:.0f} of the {end:.0f} minutes."
+    tx_ = re.sub(r"^(.+?) made an? ", lambda z: f"{z[1]}'s ", tx_)
+    big = f"{tx_} {_when(b)}. {w_}: {pct(wb)} to {pct(wa)}."
+    see = f"{n_s(changes, 'lead change')} and {n_s(ties, 'tie').lower()}. {w_} led " + ("nearly wire to wire." if round(led) >= round(end) else f"for {led:.0f} of {end:.0f} minutes.")
     return {"p_low": back, "p_late": late, "p_big": big, "p_swing": see}
 def rare_panel():
     """What happened, then a season curve only where the game ranks in the top 10% (further right = rarer). The curves are
@@ -295,7 +294,7 @@ def cold(t):
     return best, out
 COLD = {t: cold(t) for t in (H, A)}
 # the floor as a heatmap: where each team's points came from
-COURT_W, COURT_H = 1104, 204 if RARE_ANY else 226
+COURT_W, COURT_H = 1104, 214 if RARE_ANY else 238
 HREF = 14.0      # smoothed points per spot that print as full color; fixed, so every recap reads on the same scale
 halo = f"paint-order:stroke;stroke:{PAPER};stroke-width:5px;stroke-linejoin:round"
 T = lambda x, y, s, px, c=INK, a="middle", w=800, ex="": f'<text x="{x:.1f}" y="{y:.1f}" text-anchor="{a}" style="font:{w} {px}px Inter;{ex}" fill="{c}">{s}</text>'

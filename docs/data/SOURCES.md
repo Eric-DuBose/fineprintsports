@@ -51,3 +51,13 @@ Actions artifacts by `.github/workflows/data-pull.yml`, never committed.
 | NHL game center boxscore starter flag; ESPN scoreboard probables | confirmed starting goalies | NHL public API; ESPN public feed | **Off** (news.GOALIES_NHL, GOALIES_ESPN) until the model-review "nhl-news-sample" job shows the format before puck drop |
 | Daily Faceoff starting goalies | confirmed starting goalies | no terms of use page found on the site (Dec 12) | **Skip** until Rights and Compliance clears it |
 | NHL shift charts (api.nhle.com/stats/rest/en/shiftcharts) | on-ice players for a skater defensive rating | NHL public API; not yet reviewed | Proposed for the Jan 2 refinement; terms check first |
+
+## Live feeds, shadow week (added Dec 22, 2026; paper: live-game-results.md in project files)
+
+Rights and Compliance verdict, research only (ESPN's own terms page not read). Nothing posts. The raw feed is not stored: artifacts on a public repo are downloadable by any signed-in GitHub user, so only our own measurements (status, clock, score, timing, field-layout hash) are kept.
+
+| Source | Used for | Terms, in short | Status |
+|---|---|---|---|
+| ESPN site API scoreboard and summary (NBA, NFL, NHL) | measure in-game lag and field stability | undocumented, unlicensed; gray but low risk at one call per league every 2.5 min | **Shadow only, no posting.** Posting live numbers needs a licensed feed or ESPN's written OK. Credit "Data: ESPN" |
+| NHL api-web.nhle.com score and gamecenter | same | NHL terms bar unauthorized scraping, unreasonable load and non-commercial-only use; API not mentioned | **Shadow only, no posting.** Posting live once we earn revenue needs NHL permission or a licensed provider. Credit "Data: NHL" |
+| cdn.nba.com liveData | live NBA | nba.com terms of use section 9 bars a live or near-live account of games | **Off.** NBA live uses ESPN only |

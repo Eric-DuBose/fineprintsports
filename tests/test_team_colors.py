@@ -38,6 +38,12 @@ def test_teams_keep_their_usual_colors_when_they_can():
     assert build.team_inks("DAL", "DET") == (build.team_ink("DAL"), build.team_ink("DET"))
 
 
+def test_pittsburgh_prints_black():
+    assert build.team_ink("PIT") == "#010101"
+    assert build.team_inks("NYR", "PIT")[1] == "#010101"
+    assert build.team_inks("TBL", "PIT")[1] != "#010101"   # navy and black are too close
+
+
 def test_nhl_colors_come_from_the_logo_files():
     for t, colors in build.COLORS.items():
         svg = (ROOT / f"assets/logos/nhl/{t}.svg").read_text().upper()

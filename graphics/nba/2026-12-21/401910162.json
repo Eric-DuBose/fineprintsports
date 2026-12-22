@@ -1,0 +1,101 @@
+{
+ "text": "Nets 112, Trail Blazers 95\n\nBrooklyn had a 31% chance in the first quarter. Tyler Bilodeau had 19 points and Jordan Poole had 17.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #NetsWorld #RipCity",
+ "alt": "The Fine Print NBA recap: Nets 112, Trail Blazers 95. Win-chance chart with the biggest swings, how rare the game was this season, every shot in order by quarter, deserved-to-win from shot quality, and each team's rotation. Brooklyn's win chance dropped to 31% in the first quarter, from 33% before tip. Tyler Bilodeau scored 19 and Jordan Poole added 17, while Portland's Jrue Holiday had 14 points and 6 assists.",
+ "gotn": false,
+ "facts": {
+  "game": "401910162",
+  "date": "2026-12-21",
+  "score": {
+   "BKN": 112,
+   "POR": 95
+  },
+  "pregame_home": 0.33,
+  "pregame_margin_home": -5,
+  "pregame_injuries": {
+   "BKN": [
+    [
+     "Nolan Traore",
+     "out",
+     1
+    ]
+   ],
+   "POR": [
+    [
+     "Damian Lillard",
+     "out",
+     1
+    ]
+   ]
+  },
+  "low": [
+   0.3066514307518525,
+   "Q1 7:25",
+   -2
+  ],
+  "four_factors": {
+   "efg": 13.678337068794107,
+   "tovr": -13.199981843224268,
+   "orbr": 0.7577482490545671,
+   "ftr": 6.45088969831709
+  },
+  "fine_print_margin": {
+   "team": "POR",
+   "points": 13.0
+  },
+  "luck3": {
+   "BKN": 8.334836951414346,
+   "POR": -15.865050277229582
+  },
+  "luckft": {
+   "BKN": 2.8743106669116543,
+   "POR": -4.937627768794172
+  },
+  "win": "BKN",
+  "lose": "POR",
+  "nick": {
+   "BKN": "Nets",
+   "POR": "Trail Blazers"
+  },
+  "gotn": false,
+  "records": {
+   "BKN": "11-18",
+   "POR": "17-12"
+  },
+  "line_scores": {
+   "BKN": "32|31|33|16",
+   "POR": "26|23|26|20"
+  },
+  "biggest_runs": [
+   "7-0 BKN Q2 2:22 to Q2 1:21",
+   "7-0 BKN Q3 0:50 to Q4 9:48",
+   "6-0 BKN Q1 3:13 to Q1 2:15"
+  ],
+  "cold_spells": {
+   "BKN": [
+    6,
+    "Q3 2:41",
+    "Q4 10:24"
+   ],
+   "POR": [
+    8,
+    "Q3 1:33",
+    "Q4 10:10"
+   ]
+  },
+  "expected_points": {
+   "BKN": 110.0,
+   "POR": 123.0
+  },
+  "rarity_top_pct": {
+   "p_low": 45.4,
+   "p_late": 77.2,
+   "p_big": 55.5,
+   "p_swing": 64.7
+  },
+  "deck": "Brooklyn's win chance dropped to 31% in the first quarter, from 33% before tip. Tyler Bilodeau scored 19 and Jordan Poole added 17, while Portland's Jrue Holiday had 14 points and 6 assists.",
+  "kicker": "Brooklyn's 33-point third quarter decided it"
+ },
+ "headline": "Nets 112, Trail Blazers 95",
+ "png": "NBA Recap POR at BKN.png",
+ "status": "auto"
+}

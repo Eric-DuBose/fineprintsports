@@ -34,11 +34,10 @@ def posted(root, gid, when, **done):
     f.write_text(json.dumps(dict(updated_at=when.isoformat(), **done)))
 
 
-def test_featured_on_both_the_rest_on_bluesky_roundup_on_x():
+def test_featured_on_both_the_rest_on_bluesky():
     own = {2026020701}
     assert T.platforms(2026020701, own) == ["x", "bluesky"]
     assert T.platforms(2026020702, own) == ["bluesky"]
-    assert T.platforms(20270109, own) == ["x"]
 
 
 @pytest.mark.parametrize("every", [15, 30])
@@ -53,8 +52,8 @@ def test_a_full_slate_all_posts_before_puck_drop(slate, tmp_path, every):
                 built(tmp_path, i, now); posted(tmp_path, i, now, x_done=True, bluesky_done=True)
             seen += ids
         now += dt.timedelta(minutes=every)
-    assert sorted(seen) == sorted(slate + [20270109]) and len(set(seen)) == len(seen)
-    assert set(seen[:5]) == set(slate[:5]) and seen[5] == 20270109   # featured games, then the roundup, then Bluesky only
+    assert sorted(seen) == sorted(slate) and len(set(seen)) == len(seen)
+    assert set(seen[:5]) == set(slate[:5])   # featured games first
 
 
 def test_a_failed_game_waits_and_does_not_hold_up_the_rest(slate, tmp_path):

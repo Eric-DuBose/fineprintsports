@@ -25,8 +25,8 @@ who follows docs/players/DEEP-DIVE-TEMPLATE.md. Never scheduled, never posted; E
 Game previews (Eric, Dec 12 2026; automated by .github/workflows/nhl-preview.yml, see docs/POSTING-SCHEDULE.md):
 - Eric, Dec 22 2026: one post per game with four phone cards: the pick, little things, where they rank, the goalies.
 - Bluesky gets every game. X gets up to 5 featured games (any Lightning or Wild game always, then Game of the Night, then
-  most combined standings points) plus one roundup post (up to 4 cards) for the rest. 10 minutes to 3 hours before puck drop.
+  most combined standings points) and no post for the rest. 10 minutes to 3 hours before puck drop.
 - Captions tell the story of the game in plain words. They never say who we think wins (no pick, favorite, odds or
   projected score) and never mention the model or the sims. The pick lives only on the cards, as "Our pick".
-- Hashtags: both teams' slogan tags plus #NHL (roundup: #NHL). Never @-tag anyone.
+- Hashtags: both teams' slogan tags plus #NHL. Never @-tag anyone.
 - Hand copy Eric approved goes in nhl/game/previews/<date>_<A>_at_<H>.thread.copy.json and is used instead of Claude's.

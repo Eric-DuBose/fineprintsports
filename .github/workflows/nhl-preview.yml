@@ -1,5 +1,5 @@
 # NHL game previews on X and Bluesky. Eric, Dec 22 2026: one post per game with four phone cards (the pick, little things,
-#   where they rank, the goalies); "Bluesky gets em all. X gets the highlights": up to 5 featured games plus one roundup post.
+#   where they rank, the goalies); "Bluesky gets em all. X gets the highlights": up to 5 featured games.
 #   Every 15 minutes from late morning to evening ET, take the games whose puck drop is 10 minutes to 3 hours away and that
 #   haven't posted (nhl/game/preview_thread.py decides which, and how many this run), then:
 #   1. build the facts from the committed NHL data (house pregame model, 10,000 simulated finals)
@@ -28,7 +28,7 @@ on:
         options: [auto, dry, live]
         default: auto
   pull_request:
-    paths: ["nhl/game/preview_thread.py", "nhl/game/write_thread.py", "nhl/game/previews/**", "visual/phone/nhl_preview_cards.py", "visual/phone/nhl_preview_xg.py", "visual/phone/nhl_preview_v2.py", "visual/phone/nhl_roundup.py", ".github/workflows/nhl-preview.yml"]
+    paths: ["nhl/game/preview_thread.py", "nhl/game/write_thread.py", "nhl/game/previews/**", "visual/phone/nhl_preview_cards.py", "visual/phone/nhl_preview_xg.py", "visual/phone/nhl_preview_v2.py", ".github/workflows/nhl-preview.yml"]
 
 permissions:
   contents: write

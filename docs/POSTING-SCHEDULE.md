@@ -28,7 +28,7 @@ Every caption now goes through the copy check (`social/copycheck.py`) before pos
 
 | Sport | When | Workflow |
 |---|---|---|
-| NHL | One post per game with four phone cards (the pick, little things, where they rank, the goalies). Bluesky: every game. X: up to 5 featured games (any Lightning or Wild game, then Game of the Night and the next-ranked games) plus one roundup post with up to 4 cards for the rest (Eric, Dec 22 2026). Each posts once, 10 minutes to 3 hours before puck drop, earliest start first; checks every 15 min, 10 AM to 9:45 PM. Team slogan hashtags plus #NHL (roundup: #NHL). Copy tells the story; no pick, model or method talk | `nhl-preview.yml` |
+| NHL | One post per game with four phone cards (the pick, little things, where they rank, the goalies). Bluesky: every game. X: up to 5 featured games (any Lightning or Wild game, then Game of the Night and the next-ranked games) (Eric, Dec 22 2026). Each posts once, 10 minutes to 3 hours before puck drop, earliest start first; checks every 15 min, 10 AM to 9:45 PM. Team slogan hashtags plus #NHL. Copy tells the story; no pick, model or method talk | `nhl-preview.yml` |
 
 ## Game recaps (each game as it ends, one post per run, oldest first)
 

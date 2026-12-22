@@ -530,12 +530,8 @@ def post_nhl_preview(a, live):
                                                "Write about the games, never about cards or which card a game is on."}
         if th.get("copy_approved"):
             cap["copy_approved"] = th["copy_approved"]
-        if th["game"] == "roundup":   # a fixed sentence written from the schedule: mechanical checks only
-            t = guard_copy(no_mentions(p["text"]), "roundup")
-            tx, tb, rep = t, t, {"verdict": "TEMPLATE", "before": t, "after": t, "problems": []}
-        else:
-            tx, tb, rep = copy_edit(no_mentions(p["text"]), f"{th['game']} post {i}", cap, png, "nhl-preview",
-                                    no_mentions(p["text_bsky"]), keep_on_fail=True)
+        tx, tb, rep = copy_edit(no_mentions(p["text"]), f"{th['game']} post {i}", cap, png, "nhl-preview", no_mentions(p["text_bsky"]),
+                                keep_on_fail=True)
         if PICK_TALK.search(tx) or PICK_TALK.search(tb or ""):   # the editor put a pick or the model back in: keep the checked original
             log(f"[copy-editor] {th['game']} post {i}: rewrite names a pick or the model; posting the checked original")
             tx = guard_copy(no_mentions(p["text"]), f"{th['game']} post {i}")

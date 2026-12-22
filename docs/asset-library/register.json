@@ -123,10 +123,10 @@
   "id": "nhl-roundup",
   "name": "NHL Roundup",
   "group": "NHL",
-  "state": "live",
-  "what": "X only: the pick for each of the rest of the night's games.",
+  "state": "not posting",
+  "what": "The pick for each of the rest of the night's games. Left out by Eric Dec 22 2026.",
   "script": "visual/phone/nhl_roundup.py",
-  "runs": "nhl-preview.yml",
+  "runs": "was nhl-preview.yml",
   "size": [
    1080,
    1350

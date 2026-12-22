@@ -20,7 +20,7 @@ and update `register.json` and this table in the same pull request.
 | nhl-preview-ladder | NHL Preview 3: Where They Rank | live | `visual/phone/nhl_preview_cards.py` | nhl-preview.yml | yes |
 | nhl-preview-goalies | NHL Preview 4: The Goalies | live | `visual/phone/nhl_preview_cards.py` | nhl-preview.yml | yes |
 | nhl-preview-special | NHL Preview: Special Teams | retired | `visual/phone/nhl_preview_xg.py` | replaced by The Goalies, Dec 22 2026 |  |
-| nhl-roundup | NHL Roundup | live | `visual/phone/nhl_roundup.py` | nhl-preview.yml |  |
+| nhl-roundup | NHL Roundup | not posting | `visual/phone/nhl_roundup.py` | was nhl-preview.yml |  |
 | nhl-deepdive-streak | Deep Dive: Streak | on call | `nhl/players/visuals.py` | by hand |  |
 | nhl-deepdive-stats | Deep Dive: Stat Sheet | on call | `nhl/players/visuals.py` | by hand |  |
 | nhl-deepdive-engines | Deep Dive: Engines | on call | `nhl/players/visuals.py` | by hand |  |

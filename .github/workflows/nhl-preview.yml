@@ -197,7 +197,7 @@ jobs:
           rc=0
           for g in $GAMES; do
             # X's sign-in token is single use: each game signs in with the one the game before it was given
-            if [ -s "$NEW_REFRESH_FILE" ]; then X_REFRESH_TOKEN="$(cat "$NEW_REFRESH_FILE")"; echo "::add-mask::$X_REFRESH_TOKEN"; export X_REFRESH_TOKEN; fi
+            if [ -s "$NEW_REFRESH_FILE" ]; then X_REFRESH_TOKEN="$(cat "$NEW_REFRESH_FILE")"; echo "::add-mask::$X_REFRESH_TOKEN"; export X_REFRESH_TOKEN X_REFRESH_TOKEN_FRESH=; fi
             python social/post.py --kind nhl-preview --date ${{ needs.build.outputs.date }} --game "$g" --mode ${{ needs.build.outputs.mode }} || rc=1
           done
           exit $rc

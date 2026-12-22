@@ -1,6 +1,6 @@
 {
  "nba-standings": {
-  "text": "NBA standings through Dec 21\n\nThe Spurs (25-6) lead the West, and the Celtics (21-8) lead the East. Boston has won nine straight, the hottest run in the league.\n\n#FinePrintSports #NBA #DifferentHere #PorVida",
+  "text": "NBA standings through Dec 21\n\nThe Celtics have won nine straight and gone 9-1 in their last 10. The Spurs, at 25-6, sit atop the West.\n\n#FinePrintSports #NBA #DifferentHere #PorVida",
   "alt": "The Fine Print NBA standings through Dec 21: both conferences with record, win percentage, games back, points for and against, differential, last 10, streak, wins above or below what the margin predicts, and projected wins. Play-in seeds 7 to 10 are shaded gold, teams outside are gray. Boston lead the East at 21-8; San Antonio lead the West at 25-6.",
   "png": "standings/nba_standings_2026-12-22.png",
   "headline": "NBA standings through Dec 21",
@@ -23,7 +23,7 @@
   "plain": "The Celtics (21-8) lead the East and the Spurs (25-6) lead the West. The Celtics (21-8) have won 9 straight, the best run in the league right now."
  },
  "nba-tonight": {
-  "text": "NBA tonight: 3 games, Tuesday Dec 22\n\nThree games are on tonight, and this is the one to watch. Detroit visits Oklahoma City at 8:00 ET, with both teams above .500.\n\n#FinePrintSports #NBA #DetroitBasketball #ThunderUp",
+  "text": "NBA tonight: 3 games, Tuesday Dec 22\n\nDetroit visits Oklahoma City at 8:00 ET, and both teams are above .500. The Pistons have one more win than the Thunder.\n\n#FinePrintSports #NBA #DetroitBasketball #ThunderUp",
   "alt": "The Fine Print NBA schedule for Tuesday, Dec 22: 3 games with tip times (ET), records and seeds. Each featured game lists both teams' season numbers, their rank among the 30 teams, and a last-10 trend arrow, with a one-line modeled winner and projected score. Game of the Night: Detroit at Oklahoma City.",
   "png": "tonight/nba_tonight_2026-12-22.png",
   "headline": "NBA tonight: 3 games, Tuesday Dec 22",

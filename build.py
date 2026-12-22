@@ -158,12 +158,17 @@ def _is_neutral(hx):
     return max(c) - min(c) < 24  # white / black / grey carry no team identity
 
 
+PRINTS_BLACK = {"PIT"}   # on paper the logo gold turns brown, so Eric wants these teams in their logo black
+
+
 def team_ink(abbr, target=4.5, alt=False):
     """Team's primary colour, made legible on the theme's panel: keep its hue and saturation,
     move lightness (up on dark panels, down on light ones) only until it clears WCAG AA (4.5:1).
     Neutral primaries (black/white) fall back to the secondary colour."""
     import colorsys
     prim, sec = COLORS.get(abbr, ("#94A3B8", "#94A3B8"))
+    if abbr in PRINTS_BLACK and not alt and _lum(PANEL_BG) > 0.2:
+        return prim
     base = sec if (_is_neutral(prim) or alt) and not _is_neutral(sec) else prim
     r, g, b = (int(base[i:i + 2], 16) / 255 for i in (1, 3, 5))
     h, l, sat = colorsys.rgb_to_hls(r, g, b)

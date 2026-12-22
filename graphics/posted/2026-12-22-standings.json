@@ -1,0 +1,23 @@
+{
+  "x": "https://x.com/i/status/2135394863214391353",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5be2loc4x2c",
+  "updated_at": "2026-12-22T15:19:45.898480+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Calendar: this is December, so positioning language is required. \"tied Dallas ... for the West's last wild card\" reads as settled and needs \"for now\" framing.",
+      "\"3rd in the Central\" is true under 3-2-1 (rank 3 in the graphic), but the line should say that St. Louis would move up to 3rd, and the graphic also shows it is in a playoff spot only under 3-2-1.",
+      "The first sentence repeats the score and the Florida result already covered in the facts. The hook is better as the streak and the 3-2-1 jump.",
+      "The tie claim at 44 points is checkable (both 44 PTS in the graphic), but a wild card tie with Dallas 5th and St. Louis 6th is confusing in one read, since St. Louis is shaded as outside a playoff spot.",
+      "rewrite rejected: over length: 307 > 280",
+      "rewrite rejected: over 280 characters",
+      "Earlier rewrite ran 307 characters, over the 280 limit, and the story must be at most 200 characters.",
+      "Original says St. Louis 'tied Dallas at 44 points for the West's last wild card', but the graphic shades St. Louis (6th in the Central) as outside a playoff spot, so the wild card claim is unclear and unverifiable.",
+      "Original repeats the score from the head context (7-5 in Florida) instead of using a fresh hook; the 3-game win streak is checkable and a better hook.",
+      "Playoff wording must stay positional in December: 'would be in' framing only, with no settled language."
+    ],
+    "before": "NHL standings through Dec 21\n\nSt. Louis won 7-5 in Florida and tied Dallas at 44 points for the West's last wild card.\n\nWith regulation wins worth 3, St. Louis would be 3rd in the Central.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #STLBlues #TimeToHunt #TexasHockey",
+    "after": "NHL standings through Dec 21\n\nSt. Louis has won 3 straight and sits level with Dallas at 44 points. If regulation wins counted 3, the Blues would move from 6th to 3rd in the Central.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #STLBlues #TimeToHunt #TexasHockey",
+    "model": "claude-sonnet-5-5"
+  }
+}

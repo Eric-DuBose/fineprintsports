@@ -1,6 +1,6 @@
 """Phone cards for the regular posts, approved by Eric Dec 22 2026: NHL and NBA Tonight, NHL, NBA and NFL standings.
 
-    python -m visual.phone.live KIND DATE        # KIND: standings, tonight, nba-standings, nba-tonight, nfl-standings
+    python -m visual.phone.live KIND DATE        # KIND: standings, tonight, nba-standings, nba-tonight, nfl-standings, nfl-schedule
 
 Run by the posting workflows just before social/post.py. Writes out/phone/<DATE>-<KIND>_<n>.png and out/phone/<DATE>-<KIND>.json
 ([{"png", "alt"}], first card leads the post). Tonight cards are drawn from the games the full page printed (tonight_page.py saves
@@ -148,6 +148,10 @@ def build(kind, date):
         if not f.exists(): raise FileNotFoundError(f"{f.relative_to(ROOT)}: the full page saved no games")
         d = json.loads(f.read_text()); pages = tonight(lg, "basketball" if lg == "nba" else "hockey", d["games"], d["date"].rsplit(",", 1)[0])
         alts = tonight_alts(lg.upper(), d["games"])
+    elif kind == "nfl-schedule":   # drawn from the numbers the full page saved
+        from visual.phone import nfl_week
+        d = json.loads((ROOT / f"graphics/nfl/weekly/nfl_schedule_{date}.json").read_text()); size = CARD_TALL
+        pages, alts = zip(*nfl_week.cards(d["facts"]["week"], d["cards"]))
     else:
         size = CARD_TALL
         pages = nhl_standings(prev) if kind == "standings" else nba_standings(prev) if kind == "nba-standings" else nfl_standings(str(ROOT / "nfl/raw/games.csv"))

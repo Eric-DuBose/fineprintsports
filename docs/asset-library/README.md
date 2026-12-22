@@ -72,6 +72,9 @@ and update `register.json` and this table in the same pull request.
 | nfl-standings | NFL Standings | live | `nfl/weekly.py` | daily-graphics.yml | yes |
 | nfl-schedule | NFL Weekly Preview, page 1 | live | `nfl/weekly.py` | daily-graphics.yml | yes |
 | nfl-schedule-2 | NFL Weekly Preview, page 2 | live | `nfl/weekly.py` | daily-graphics.yml | yes |
+| nfl-schedule-phone-gotw | NFL Schedule Card 1: Game of the Week | live | `visual/phone/nfl_week.py` | daily-graphics.yml | yes |
+| nfl-schedule-phone-games | NFL Schedule Cards 2 and 3: Every Game | live | `visual/phone/nfl_week.py` | daily-graphics.yml | yes |
+| nfl-schedule-phone-need | NFL Schedule Card 4: Who Needs It Most | live | `visual/phone/nfl_week.py` | daily-graphics.yml | yes |
 | nfl-scenarios | NFL Playoff Scenarios | retired | `nfl/weekly.py` |  |  |
 | nfl-preview | NFL Game Preview | live | `nfl/game_preview.py` | by hand, posted by post.yml | yes |
 | nfl-recap | NFL Game Recap | live | `nfl/recap.py` | nfl-live.yml |  |

@@ -91,3 +91,10 @@ def test_long_slates_leave_no_single_game_card():
 
 def test_eric_chose_phone_cards_only():
     assert LIVE_MODE == "cards"   # Dec 22 2026; the full page goes to the website
+
+
+def test_nfl_schedule_posts_its_four_cards_and_not_the_full_pages(desk, monkeypatch, tmp_path):
+    monkeypatch.setattr(P, "PHONE_MODE", "cards"); desk["cards"](4, "nfl-schedule")
+    page2 = tmp_path / "full_2.png"; page2.write_bytes(b"p")
+    P.post_one(tmp_path / "full.png", "Caption", "full page", desk["mark"], True, extra=[(page2, "page 2")], kind="nfl-schedule", date=DAY)
+    assert desk["sent"][0][1] == [f"{DAY}-nfl-schedule_{i}.png" for i in (1, 2, 3, 4)]

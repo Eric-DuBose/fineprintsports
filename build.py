@@ -16,19 +16,20 @@ import argparse, csv, datetime as dt, html, json, re, subprocess, pathlib, urlli
 ROOT = pathlib.Path(__file__).parent
 DIV_ORDER = ["Atlantic", "Metropolitan", "Central", "Pacific"]
 
-# Team colours (primary, secondary) — used only to tint each division leader's name.
+# Team colours (primary, secondary), taken from the fills in each team's own logo file (assets/logos/nhl), so a name printed in
+# the team's colour matches the mark beside it (Eric, Dec 21 2026). tests/test_team_colors.py checks the two stay in step.
 COLORS = {
-    "ANA": ("#F95602", "#111111"), "BOS": ("#111111", "#FCB514"), "BUF": ("#002654", "#FCB514"),
-    "CAR": ("#B72B35", "#111111"), "CBJ": ("#002654", "#CE1126"), "CGY": ("#B72B35", "#F1BE48"),
-    "CHI": ("#CF0A2C", "#111111"), "COL": ("#6F263D", "#236192"), "DAL": ("#006847", "#8F8F8C"),
-    "DET": ("#CE1126", "#FFFFFF"), "EDM": ("#041E41", "#FF4C00"), "FLA": ("#041E42", "#C8102E"),
-    "LAK": ("#111111", "#A2AAAD"), "MIN": ("#004F30", "#C51230"), "MTL": ("#C51230", "#192168"),
-    "NJD": ("#CE1126", "#111111"), "NSH": ("#041E42", "#FFB81C"), "NYI": ("#00529B", "#F47920"),
-    "NYR": ("#0038A8", "#CE1126"), "OTT": ("#E31837", "#111111"), "PHI": ("#F74902", "#111111"),
-    "PIT": ("#111111", "#FCB514"), "SEA": ("#001628", "#E9072B"), "SJS": ("#006D75", "#EA7200"),
-    "STL": ("#002F87", "#FCB514"), "TBL": ("#002868", "#FFFFFF"), "TOR": ("#003E7E", "#FFFFFF"),
-    "UTA": ("#6CACE4", "#010101"), "VAN": ("#001F5C", "#00843D"), "VGK": ("#B4975A", "#333F42"),
-    "WPG": ("#041E41", "#AC162C"), "WSH": ("#041E41", "#CF0A2C"),
+    "ANA": ("#CF4520", "#010101"), "BOS": ("#010101", "#FFB81C"), "BUF": ("#003087", "#FFB81C"),
+    "CAR": ("#CD001A", "#010101"), "CBJ": ("#041E42", "#C8102E"), "CGY": ("#C8102E", "#F1BE48"),
+    "CHI": ("#C8102E", "#010101"), "COL": ("#862633", "#236192"), "DAL": ("#00843D", "#010101"),
+    "DET": ("#C8102E", "#FFFFFF"), "EDM": ("#00205B", "#CF4520"), "FLA": ("#041E42", "#C8102E"),
+    "LAK": ("#010101", "#A2AAAD"), "MIN": ("#154734", "#A6192E"), "MTL": ("#A6192E", "#001E62"),
+    "NJD": ("#CD001A", "#010101"), "NSH": ("#041E42", "#FFB81C"), "NYI": ("#003087", "#FC4C02"),
+    "NYR": ("#0033A0", "#C8102E"), "OTT": ("#C8102E", "#010101"), "PHI": ("#DC4405", "#010101"),
+    "PIT": ("#010101", "#FFB81C"), "SEA": ("#041C2C", "#C8102E"), "SJS": ("#00778B", "#E57200"),
+    "STL": ("#006AC6", "#FFB81C"), "TBL": ("#00205B", "#FFFFFF"), "TOR": ("#00205B", "#FFFFFF"),
+    "UTA": ("#6CACE4", "#010101"), "VAN": ("#00205B", "#00843D"), "VGK": ("#B9975B", "#333F48"),
+    "WPG": ("#041E42", "#A6192E"), "WSH": ("#041E42", "#C8102E"),
 }
 
 

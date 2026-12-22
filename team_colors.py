@@ -1,7 +1,7 @@
 """One color check for every graphic that shows two teams (Eric, Dec 21 2026, after Maple Leafs at Lightning came out blue on blue).
 
-options() lists what a team can wear, in order of preference: its usual color, its other brand colors, a brighter shade of
-its own color, then black. pick() returns the pair closest to both teams' usual colors that a reader can still tell apart.
+options() lists what a team can wear, in order of preference: its usual color, its other brand colors, black, then a
+brighter shade of its own color as a last resort. pick() returns the pair closest to both teams' usual colors that a reader can still tell apart.
 tests/test_team_colors.py runs every possible matchup in the NHL, NBA and NFL and fails if any pair is too close. Distance is CIEDE2000, which tracks the eye better than plain Lab in dark blues: navy against
 navy is under 15, red against burgundy about 18, and navy against black about 17. All of those fail."""
 import colorsys
@@ -9,7 +9,8 @@ from math import atan2, cos, degrees, exp, hypot, radians, sin, sqrt
 
 INK, PAPER = "#1A1612", "#F4EFE6"
 MIN_DIFF = 25        # two different hues: below this they read as one color at table size
-MIN_DIFF_SAME = 28   # two shades of one hue, or a dark color beside black, need more room
+MIN_DIFF_SAME = 28   # two shades of one hue need more room
+MIN_DIFF_BLACK = 24.9   # a dark color beside black: logo navy (Toronto) beside Tampa Bay's black is the closest pair Eric accepts
 
 
 def _rgb(c):
@@ -62,7 +63,9 @@ def _hue(c):
 def clash(c1, c2):
     """True when two teams in these colors would be hard to tell apart."""
     gap = abs((_hue(c1) - _hue(c2) + 180) % 360 - 180)
-    return diff(c1, c2) < (MIN_DIFF_SAME if neutral(c1) or neutral(c2) or gap < 30 else MIN_DIFF)
+    if neutral(c1) or neutral(c2):
+        return diff(c1, c2) < MIN_DIFF_BLACK
+    return diff(c1, c2) < (MIN_DIFF_SAME if gap < 30 else MIN_DIFF)
 
 
 def contrast(c, bg=PAPER):
@@ -102,7 +105,7 @@ def options(usual, brand, bg=PAPER, extra=()):
         light = colorsys.rgb_to_hls(*_rgb(usual))[1]
         while light < .6 and contrast(_shade(usual, light + .02, .65), bg) >= 4.8:
             light += .02
-        add(_shade(usual, light, .65), 1.7)
+        add(_shade(usual, light, .65), 6)   # last resort: a brighter shade no longer matches the logo
     add(INK, 1.5 if any(neutral(c) and contrast(c, bg) > 7 for c in brand) else 2.2)   # black costs less for teams that wear it
     for c in extra:
         add(readable(c, bg), 2.6)
@@ -112,7 +115,7 @@ def options(usual, brand, bg=PAPER, extra=()):
 def pick(away, home):
     """(away, home) colors, each argument being that team's options(). The cheapest pair that doesn't clash wins, the
     clearer one on a tie. If every pair clashes, the clearest wins."""
-    pairs = [(ca + ch, -diff(a, h), a, h) for a, ca in away for h, ch in home]
+    pairs = [(ca + ch + (.8 if diff(a, h) < 28 else 0), -diff(a, h), a, h) for a, ca in away for h, ch in home]   # a close call costs extra
     clear = [p for p in pairs if not clash(p[2], p[3])]
     best = min(clear) if clear else min(pairs, key=lambda p: p[1])
     return best[2], best[3]

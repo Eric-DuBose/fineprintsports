@@ -448,7 +448,7 @@ def build(game_id, inputs_dir, out_dir, cache):
  <div class="cell"><div class="h3">10,000 simulated finals (% of sims)</div>
   <div class="tk" style="margin-bottom:0">Share of sims by winning margin (rows) and total points (columns).</div>
   <table style="width:100%;flex:1;border-collapse:separate;border-spacing:2px;margin-top:4px"><tr><th></th>{gh}</tr>{gr}</table>
-  <div style="font:500 16px/1.4 Inter;color:{MUTE};margin-top:6px">Solid box: Model Pick. Dashed box: Eric's Pick. Ties not shown.</div></div>
+  <div style="font:500 16px/1.4 Inter;color:{MUTE};margin-top:6px">{"Solid box: Model Pick and Eric's Pick, in the same cell." if mc == ec else "Solid box: Model Pick. Dashed box: Eric's Pick."} Ties not shown.</div></div>
  <div class="cell"><div class="h3">Who is hot right now</div>
   <div class="tk">Season league rank, next to the rank over the last 4 games.</div>{hotbox}</div>
  <div class="cell"><div class="h3">The hidden edge: biggest gaps {when}</div>

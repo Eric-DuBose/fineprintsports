@@ -34,3 +34,17 @@ tr.out td:first-child{box-shadow:inset 3px 0 0 #1A161299}
 footer{color:var(--mute)} footer b{color:var(--ink)}
 td.tm .city,.big{word-spacing:-.08em}
 td,th{white-space:nowrap}
+
+/* Team logos (Dec 12) made the tables wider than their panels and cut off the 3-2-1 # column. Panels now hold their
+   width, and render() in build.py stops if any table is wider than its panel. */
+.grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+td,th{padding-left:2px;padding-right:2px}
+th{letter-spacing:.02em}
+td.rec,td.num,td.sub{letter-spacing:-.02em}
+td.rk{width:20px}
+td.tm,th.tm{padding-left:4px}
+td.rec,td.num{font-size:15.5px}
+td.sub{font-size:13.5px}
+.flip{margin-left:4px;font-size:13px}
+td.adj{width:44px}
+.mv{margin-left:2px;width:22px}

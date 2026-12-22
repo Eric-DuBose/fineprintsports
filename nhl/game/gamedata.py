@@ -365,8 +365,13 @@ def build(game_id):
 
     # winning goal off a draw?
     if goals:
-        wg = goals[-1]
-        prior = [f for f in fo_log if f[0] <= wg["m"]]
+        # the winner is the goal that put the winning team one past the loser's final total, not the last goal scored;
+        # a draw at the goal's own clock time is the restart after it, so only earlier draws count
+        won = hid if sum(g["team"] == hid for g in goals) > sum(g["team"] == aid for g in goals) else aid
+        lost_n = sum(g["team"] != won for g in goals)
+        mine = [g for g in goals if g["team"] == won]
+        wg = mine[lost_n] if len(mine) > lost_n else goals[-1]
+        prior = [f for f in fo_log if f[0] < wg["m"]]
         if prior and prior[-1][1] == wg["team"] and (wg["m"] - prior[-1][0]) * 60 <= 20:
             secs = round((wg["m"] - prior[-1][0]) * 60)
             decider = f" The winner came {secs} seconds after a won draw."

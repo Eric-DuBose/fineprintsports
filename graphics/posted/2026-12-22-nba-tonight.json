@@ -1,0 +1,21 @@
+{
+  "x": "https://x.com/i/status/2135496234462761120",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5c2kue67d2n",
+  "updated_at": "2026-12-22T22:02:34.434443+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Story is generic: it restates the records and the 'one more win' line adds nothing a fan can use.",
+      "The graphic has a better hook: the model has this game almost even (Detroit 50.4%), and both teams have a key player out (Cunningham, Holmgren).",
+      "'Detroit visits Oklahoma City at 8:00 ET' repeats the head and graphic timing; 'above .500' is true (16-12, 15-13) but weak.",
+      "rewrite rejected: win chance with a decimal: use a whole-number percent",
+      "rewrite rejected: number 50.4 not in the caption, facts or alt text",
+      "Earlier rewrite used 50.4%, a decimal. Win chance must be a whole-number percent, and 50.4 is not in the caption, facts or alt text.",
+      "Original story is flat: it restates the records, and 'one more win' is a weak hook. The graphic has a better true hook.",
+      "Cunningham and Chet Holmgren being out is checkable in the graphic, but numbers like 50 are not in the facts or alt text, so skip the win chance and use the injuries and records."
+    ],
+    "before": "NBA tonight: 3 games, Tuesday Dec 22\n\nDetroit visits Oklahoma City at 8:00 ET, and both teams are above .500. The Pistons have one more win than the Thunder.\n\n#FinePrintSports #NBA #DetroitBasketball #ThunderUp",
+    "after": "NBA tonight: 3 games, Tuesday Dec 22\n\nBoth stars are out in Detroit at Oklahoma City: Cade Cunningham for the Pistons and Chet Holmgren for the Thunder. Detroit is 16-12 and Oklahoma City is 15-13.\n\n#FinePrintSports #NBA #DetroitBasketball #ThunderUp",
+    "model": "claude-sonnet-5-5"
+  }
+}

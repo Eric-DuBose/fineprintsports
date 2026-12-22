@@ -19,10 +19,16 @@ The list of every graphic, with its script and whether Eric has locked the layou
 | Green | `#1E7A4C` | Climb arrows / positive change |
 | Out shade | `#1A16120B` + 3px `#1A161299` left edge | Teams outside a playoff spot (official) |
 
-Team names: each team's primary color, darkened in HSL only until it reaches 4.5:1 contrast on Paper
-(`team_ink()` in `build.py`). Black/white primaries fall back to the secondary color.
-Two teams on one graphic never print in lookalike colors: `team_colors.py` swaps one or both to another brand color, a brighter
-shade or black, and `tests/test_team_colors.py` checks every NHL, NBA and NFL matchup.
+Team names, NHL and NBA (Eric, Dec 22 2026): only exact colors a reader can see in that team's logo, never a darkened, brightened
+or borrowed shade. The lists and the rule are in `logo_ink.py`. Two teams that would look alike: one takes its second logo color, or black
+if it has none; when both would be black, one uses its logo's gold, silver or ice blue, darkened until it reads.
+NFL names keep `nfl/inks.py` and `team_colors.py`. `tests/test_team_colors.py` checks every NHL, NBA and NFL matchup.
+Logos beside names on the Tonight pages are drawn from `assets/logos_tight` (empty border cut off, `scripts/tight_logos.py`) at 40 px on a
+full card, so thin outlines don't gray the main color. A mark that is too small stops matching its text (St. Louis).
+
+## Tonight pages (NHL and NBA)
+One layout, `tonight_page.py` (approved Dec 22 2026). Modeled winner: logo, full name, xx.x%. Small rows: logo and city. Every full card has
+a callout for both teams; the page stops if one is missing. Full cards: every game up to 4, 3 for 5 or 6 games, 2 for 7 to 11, 1 for 12 or more.
 
 ## Type
 - **NHL and NFL standings** (Eric, Dec 22 2026) are Inter throughout, with dark text on every row: `templates/nhl_standings.css` and `ST_CSS` in `nfl/weekly.py`. The NFL standings use the uncropped logos (`assets/logos/nfl_full`) and print odds as plain numbers.

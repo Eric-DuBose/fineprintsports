@@ -19,14 +19,14 @@
   "name": "NHL Tonight",
   "group": "NHL",
   "state": "live",
-  "what": "Every NHL game tonight with the modeled winner and the top matchups.",
+  "what": "Every NHL game tonight: modeled winner, a callout for both teams, goalies and six numbers. One layout for both leagues (tonight_page.py). Approved Dec 22 2026.",
   "script": "tonight.py",
   "runs": "post.yml (built in chat)",
   "size": [
    2400,
    3000
   ],
-  "locked": false,
+  "locked": true,
   "latest_seen": "graphics/tonight/tonight_2026-12-21.png"
  },
  {
@@ -289,7 +289,7 @@
   "name": "NBA Tonight",
   "group": "NBA",
   "state": "live",
-  "what": "Every NBA game tonight with the modeled winner and rank matchups.",
+  "what": "Every NBA game tonight: modeled winner, a callout for both teams, who is out and six numbers. One layout for both leagues (tonight_page.py). Approved Dec 22 2026.",
   "script": "nba/tonight.py",
   "runs": "nba-daily.yml, nba-post.yml",
   "size": [

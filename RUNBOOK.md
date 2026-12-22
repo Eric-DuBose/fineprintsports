@@ -27,8 +27,10 @@ was reset), attach the repo (add_repo, push access), clone it to /home/claude/nh
 4. Streaks/form from data/history (games.csv); milestones only from sourced previews (NHL On Tap, team sites).
 5. Edit the config block in tonight.py (dates, SNAP, HEADLINE, GOTN, GAMES, STATS, BUZZ, and STARTERS once the NHL.com
    game center confirms a starting goalie, e.g. {"BOS": "Michael DiPietro"}; anyone missing is projected) and render
-   `out/tonight_D.png`. Cards: 1–2 outcome bullets → watch bullet → reason-to-watch note; buzzword tag;
-   start-time order; GOTN marked in place. Every claim must match the scenario output or a source.
+   `out/tonight_D.png`. The page writes a callout for both teams, the season series and the goalies itself (tonight_notes.py),
+   and prints one line from the config: the first outcome bullet that isn't "Either result". Keep filling in WATCH, NOTE and ★;
+   gotn.py and the log read them. HEADLINE says how many games, so no STATS number repeats that. Rendering takes about a minute.
+   Every claim must match the scenario output or a source.
 6. Read the PNG; fix overlaps; verify every IF/WATCH line against scenarios output.
 7. Game of the Night: `cp out/scenarios.json data/scenarios/D.json`, then `python3 gotn.py` and set GOTN to
    the top score (formula in GOTN.md: quality, stakes, cross-conference, closeness, narrative, TV).

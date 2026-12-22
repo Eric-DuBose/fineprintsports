@@ -1,4 +1,4 @@
-import team_colors
+import logo_ink
 from brand import brand_html as _bh, masthead_html as _mh, team_logo as _logo
 """NHL Official vs 3-2-1 standings graphic.
 
@@ -162,36 +162,36 @@ def _is_neutral(hx):
     return max(c) - min(c) < 24  # white / black / grey carry no team identity
 
 
-PRINTS_BLACK = {"PIT"}   # on paper the logo gold turns brown, so Eric wants these teams in their logo black
-
-
-def team_ink(abbr, target=4.5, alt=False):
-    """Team's primary colour, made legible on the theme's panel: keep its hue and saturation,
-    move lightness (up on dark panels, down on light ones) only until it clears WCAG AA (4.5:1).
+def _dark_ink(abbr, target=4.5, alt=False):
+    """Team's primary colour, for the old dark themes only: keep its hue and saturation, move
+    lightness up only until it clears WCAG AA (4.5:1).
     Neutral primaries (black/white) fall back to the secondary colour."""
     import colorsys
     prim, sec = COLORS.get(abbr, ("#94A3B8", "#94A3B8"))
-    if abbr in PRINTS_BLACK and not alt and _lum(PANEL_BG) > 0.2:
-        return prim
     base = sec if (_is_neutral(prim) or alt) and not _is_neutral(sec) else prim
     r, g, b = (int(base[i:i + 2], 16) / 255 for i in (1, 3, 5))
     h, l, sat = colorsys.rgb_to_hls(r, g, b)
-    if _lum(PANEL_BG) < 0.2 and sat > 0.15: sat = max(sat, 0.55)   # dark panels only; on paper keep the brand colour as is
+    if sat > 0.15: sat = max(sat, 0.55)
     hexof = lambda L: "#" + "".join(f"{round(v * 255):02X}" for v in colorsys.hls_to_rgb(h, L, sat))
     c = base
-    step = 0.02 if _lum(PANEL_BG) < 0.2 else -0.02
     while _contrast(c) < target and 0.05 < l < 0.95:
-        l += step
+        l += 0.02
         c = hexof(l)
     return c
 
 
+def team_ink(abbr, target=4.5, alt=False):
+    """The exact logo color a team's name prints in (logo_ink.py); alt=True is its second logo color, if it has one."""
+    if _lum(PANEL_BG) < 0.2: return _dark_ink(abbr, target, alt)
+    p = logo_ink.NHL.get(abbr, ("#94A3B8",))
+    return p[-1 if alt else 0]
+
+
 def team_inks(a, h):
-    """(away, home) text colours for one game: both teams' usual colours unless they clash (team_colors.py has the rule)."""
-    if _lum(PANEL_BG) < 0.2:   # the old dark theme never pairs teams on black, so it keeps the usual colours
+    """(away, home) text colors for one game, both from the two logos and never too close (logo_ink.py has the rule)."""
+    if _lum(PANEL_BG) < 0.2 or a not in logo_ink.NHL or h not in logo_ink.NHL:
         return team_ink(a), team_ink(h)
-    worn = lambda t: COLORS.get(t, ("#94A3B8",) * 2) + (("#000000",) if t == "TBL" else ())   # Tampa Bay's third jersey is black
-    return team_colors.pick(*(team_colors.options(team_ink(t), worn(t), PANEL_BG) for t in (a, h)))
+    return logo_ink.inks("nhl", a, h)
 
 
 def move_html(m):
@@ -214,7 +214,7 @@ def panel(div, teams):
         rows.append(f"""
         <tr class="{cls}">
           <td class="rk">{t['rank']}</td>
-          <td class="tm">{_logo("nhl", t["team"], 28)}<span class="city" style="margin-left:6px;color:{team_ink(t['team'])}">{html.escape(t['name'])}</span>{flag}</td>
+          <td class="tm">{_logo("nhl", t["team"], 26, tight=True)}<span class="city" style="margin-left:6px;color:{team_ink(t['team'])}">{html.escape(t['name'])}</span>{flag}</td>
           <td class="rec">{t['w']}-{t['l']}-{t['otl']}</td>
           <td class="num">{t['rw']}</td>
           <td class="pts" style="--h:{t['h_pts']:.3f}">{t['pts']}</td>

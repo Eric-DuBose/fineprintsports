@@ -1,0 +1,106 @@
+{
+ "text": "Heat 128, Bulls 122\n\nMiami had a 29% chance with 2:20 left in the fourth. Klay Thompson's 25-foot three at 2:07 tied the game.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #HeatNation #SeeRed",
+ "alt": "The Fine Print NBA recap: Heat 128, Bulls 122. Win-chance chart with the biggest swings, how rare the game was this season, every shot in order by quarter, deserved-to-win from shot quality, and each team's rotation. Trailing 120-117 with 2:20 left, Miami had a 29% chance of winning by our model. Klay Thompson's 25-foot three at 2:07 tied it, and Patrick Williams's two late threes for Chicago were not enough.",
+ "gotn": false,
+ "facts": {
+  "game": "401910163",
+  "date": "2026-12-21",
+  "score": {
+   "MIA": 128,
+   "CHI": 122
+  },
+  "pregame_home": 0.6,
+  "pregame_margin_home": 3,
+  "pregame_injuries": {
+   "MIA": [
+    [
+     "Andrew Wiggins",
+     "out",
+     1
+    ]
+   ],
+   "CHI": [
+    [
+     "Jalen Smith",
+     "out",
+     1
+    ],
+    [
+     "Nic Claxton",
+     "day-to-day",
+     1
+    ]
+   ]
+  },
+  "low": [
+   0.29188289885375973,
+   "Q4 2:20",
+   -3
+  ],
+  "four_factors": {
+   "efg": 12.728411808220498,
+   "tovr": -2.354528052168744,
+   "orbr": -6.310850818439863,
+   "ftr": 3.2859503012312388
+  },
+  "fine_print_margin": {
+   "team": "MIA",
+   "points": 3.7
+  },
+  "luck3": {
+   "MIA": 2.5186461924161705,
+   "CHI": 3.7869006581009064
+  },
+  "luckft": {
+   "MIA": -2.4091472367694244,
+   "CHI": -1.3468648173033628
+  },
+  "win": "MIA",
+  "lose": "CHI",
+  "nick": {
+   "MIA": "Heat",
+   "CHI": "Bulls"
+  },
+  "gotn": false,
+  "records": {
+   "MIA": "20-9",
+   "CHI": "12-17"
+  },
+  "line_scores": {
+   "MIA": "40|25|30|33",
+   "CHI": "28|25|29|40"
+  },
+  "biggest_runs": [
+   "9-0 CHI Q4 8:48 to Q4 6:53",
+   "8-0 MIA Q3 2:00 to Q3 0:28",
+   "8-0 CHI Q4 5:58 to Q4 4:49"
+  ],
+  "cold_spells": {
+   "MIA": [
+    7,
+    "Q4 8:43",
+    "Q4 5:13"
+   ],
+   "CHI": [
+    10,
+    "Q2 2:20",
+    "Q3 11:14"
+   ]
+  },
+  "expected_points": {
+   "MIA": 121.7,
+   "CHI": 118.0
+  },
+  "rarity_top_pct": {
+   "p_low": 43.5,
+   "p_late": 7.8,
+   "p_big": 16.2,
+   "p_swing": 20.2
+  },
+  "deck": "Trailing 120-117 with 2:20 left, Miami had a 29% chance of winning by our model. Klay Thompson's 25-foot three at 2:07 tied it, and Patrick Williams's two late threes for Chicago were not enough.",
+  "kicker": "HEAT CAME BACK FROM A 29% CHANCE WITH 2:20 LEFT"
+ },
+ "headline": "Heat 128, Bulls 122",
+ "png": "NBA Recap CHI at MIA.png",
+ "status": "auto"
+}

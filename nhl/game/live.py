@@ -129,7 +129,7 @@ def publish(ids):
         flag = ["--gotn"] if gotn else []
         r = run([sys.executable, "nhl/game/write_story.py", gid] + flag, env)
         if r.returncode: print(f"{gid}: no Claude copy, using the automatic copy")
-        r = run([sys.executable, "nhl/game/recap.py", gid] + flag, env)
+        r = run([sys.executable, "nhl/game/recap.py", gid, "--cards"] + flag, env)
         png = HERE / "drafts" / f"recap_{gid}.png"
         if r.returncode or not png.exists():
             print(f"{gid}: render failed"); continue
@@ -158,12 +158,14 @@ def publish(ids):
             "final score in caption": all(s in x_text.split("\n")[0] for s in scores),
         }
         bad = [k for k, ok in checks.items() if not ok]
-        sys.path.insert(0, str(HERE.parent.parent / "social"))
+        sys.path[:0] = [str(HERE.parent.parent / "social"), str(HERE.parent.parent)]
         from copyedit import compact
         cap = {"text": x_text, "text_bsky": bsky_text, "alt": alt[:1000], "game_id": gid, "png": f"{gid}.png",
                "facts": compact(facts), "headline": x_text.split("\n")[0],
                "gotn": gotn, "status": ("held: " + ", ".join(bad)) if bad else "auto",
                "copy": "claude" if story.get("written_by", "").startswith("claude") else "automatic"}
+        from visual.phone import recap_cards
+        cap["cards"] = recap_cards.publish(HERE / "drafts" / f"recap_{gid}_cards.json", out, gid)   # these post; the full page is still saved
         (out / f"{gid}.json").write_text(json.dumps(cap, indent=1, ensure_ascii=False) + "\n")
         if bad:
             print(f"{gid}: HELD, failed checks: {', '.join(bad)}"); continue

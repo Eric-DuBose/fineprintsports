@@ -122,10 +122,11 @@ def due(now=None):
         mins = (g.start - now).total_seconds() / 60
         if getattr(g, "state", "FUT") in ("FUT", "PRE") and CLOSE_MIN <= mins <= OPEN_MIN \
                 and not taken(g.game_id, day, now, platforms(g.game_id, own)):
-            todo.append((g.start, g.game_id not in own, int(g.game_id), mins))
-    todo.sort()   # earliest start first; at the same start, featured games before the rest
-    pick = todo[:batch([t[3] for t in todo])]
-    return f"{','.join(str(t[2]) for t in pick)} {day}" if pick else None
+            half = (ROOT / f"graphics/posted/nhl-preview-{g.game_id}.json").exists()   # out on one platform, only the other is missing
+            todo.append((half, g.start, g.game_id not in own, int(g.game_id), mins))
+    todo.sort()   # games nobody has seen yet come before retries for one platform; then earliest start first; at the same start, featured games before the rest
+    pick = todo[:batch([t[-1] for t in todo])]
+    return f"{','.join(str(t[-2]) for t in pick)} {day}" if pick else None
 
 
 def build(day, gid):

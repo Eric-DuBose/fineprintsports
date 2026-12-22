@@ -40,6 +40,7 @@ while(n=tw.nextNode()){const t=n.textContent.trim();if(!t)continue;const el=n.pa
  const r=document.createRange();r.selectNodeContents(n);const b=r.getBoundingClientRect();
  if(b.width&&(b.right>W+0.5||b.bottom>H+0.5||b.left<-0.5))bad.push('outside "'+t.slice(0,24)+'"');}
 document.querySelectorAll('.card *').forEach(e=>{if(e.scrollWidth>e.clientWidth+1&&getComputedStyle(e).overflow!='visible')bad.push('clipped '+e.className)});
+document.querySelectorAll('img').forEach(e=>{if(e.complete&&!e.naturalWidth)bad.push('missing image '+e.src.split('/').pop().slice(0,40))});
 document.body.setAttribute('data-card-problems',bad.join('; '))},250)</script>"""
 
 

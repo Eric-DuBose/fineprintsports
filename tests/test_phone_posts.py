@@ -98,3 +98,38 @@ def test_nfl_schedule_posts_its_four_cards_and_not_the_full_pages(desk, monkeypa
     page2 = tmp_path / "full_2.png"; page2.write_bytes(b"p")
     P.post_one(tmp_path / "full.png", "Caption", "full page", desk["mark"], True, extra=[(page2, "page 2")], kind="nfl-schedule", date=DAY)
     assert desk["sent"][0][1] == [f"{DAY}-nfl-schedule_{i}.png" for i in (1, 2, 3, 4)]
+
+
+# ---- recaps: the caption file lists its own cards (visual/phone/recap_cards.py)
+def recap(tmp_path, n, missing=False):
+    from visual.phone import recap_cards
+    drafts = tmp_path / "drafts"; drafts.mkdir(); man = drafts / "g.json"
+    for i in range(n): (drafts / f"g_{i + 1}.png").write_bytes(b"p")
+    if n: man.write_text(json.dumps([{"png": f"g_{i + 1}.png", "alt": f"card {i + 1}"} for i in range(n)]))
+    cap = {"text": "Caption", "alt": "full page", "cards": recap_cards.publish(man, tmp_path, "g")}
+    if missing: (tmp_path / "cards/g_2.png").unlink()
+    return cap
+
+
+@pytest.mark.parametrize("kind", ["nhl-recap", "nba-recap"])
+@pytest.mark.parametrize("n,missing,want", [(4, False, ["g_1.png", "g_2.png", "g_3.png", "g_4.png"]), (0, False, ["full.png"]), (4, True, ["full.png"])])
+def test_recap_posts_its_four_cards_or_the_full_page(desk, monkeypatch, tmp_path, kind, n, missing, want):
+    monkeypatch.setattr(P, "PHONE_MODE", LIVE_MODE); cap = recap(tmp_path, n, missing)
+    assert P.post_one(tmp_path / "full.png", cap["text"], cap["alt"], desk["mark"], True, cap=cap, kind=kind) == []
+    assert [(w, i) for w, i, _ in desk["sent"]] == [("x", want), ("bluesky", want)]
+    assert desk["sent"][0][2] == ("card 1" if len(want) == 4 else "full page")
+
+
+def test_a_failed_card_never_stops_the_recap(tmp_path, capsys):
+    from visual.phone import recap_cards
+    man = tmp_path / "g.json"; man.write_text("[]")
+    recap_cards.attempt(lambda R: 1 / 0, {}, man)
+    assert not man.exists() and "::warning title=Phone cards not built::g: ZeroDivisionError" in capsys.readouterr().out
+    assert recap_cards.publish(man, tmp_path, "g") == []
+
+
+def test_every_nba_team_has_a_logo():
+    import re, pandas as pd, tonight_page as TP
+    for t in set(pd.read_csv(ROOT / "nba/data/games.csv").home):
+        f = re.search(r'src="file://([^"]+)"', TP.logo("nba", t, 30, 24))[1]
+        assert pathlib.Path(f).exists(), t

@@ -74,9 +74,12 @@ footer b{color:var(--ink)}
 """
 
 
+ESPN_NBA = {"GS": "GSW", "NO": "NOP", "NY": "NYK", "SA": "SAS", "UTAH": "UTA", "WSH": "WAS"}   # box-score codes -> our logo files
+
+
 def logo(lg, t, w, h):
     """The mark, drawn from a copy with the empty border cut off (assets/logos_tight), so its colors show at this size."""
-    f = ROOT / "assets/logos_tight" / lg / f"{t}.svg"
+    f = ROOT / "assets/logos_tight" / lg / f"{ESPN_NBA.get(t, t) if lg == 'nba' else t}.svg"
     return f'<span style="width:{w}px;height:{h}px;display:inline-flex;align-items:center;justify-content:center;flex:none"><img src="{f.as_uri()}" alt="" style="width:100%;height:100%;object-fit:contain"></span>'
 
 

@@ -1,0 +1,66 @@
+{
+ "game_id": 2026020593,
+ "date": "2026-12-22",
+ "game": "BUF@PIT",
+ "platforms": [
+  "bluesky"
+ ],
+ "start_utc": "2026-12-23 00:00:00+00:00",
+ "posts": [
+  {
+   "png": "out/preview/2026-12-22_BUF_at_PIT/cards/pick_1.png",
+   "alt": "Buffalo 18-13-5 at Pittsburgh 15-18-3. Modeled winner: Pittsburgh, 50.9%. Likeliest final: Pittsburgh 3-2. Grid of every final score per 100 simulated games.",
+   "text": "Sabres at Penguins, 7:00 PM ET at PPG Paints Arena. Buffalo has won 5 straight, 4 of them in overtime. Pittsburgh won 6-3 in Buffalo on Nov 27 and is 6-3-1 in its last 10.\n#Sabrehood #LetsGoPens #NHL",
+   "text_bsky": "Sabres at Penguins, 7:00 PM ET at PPG Paints Arena. Buffalo has won 5 straight, 4 of them in overtime. Pittsburgh won 6-3 in Buffalo on Nov 27 and is 6-3-1 in its last 10.\n#Sabrehood #LetsGoPens #NHL",
+   "more": [
+    [
+     "out/preview/2026-12-22_BUF_at_PIT/cards/little_1.png",
+     "This season, Buffalo then Pittsburgh, with league rank. 3rd-period goal margin: +3 (14th), -11 (26th); Losses after leading: 11 (27th), 13 (31st); Record trailing after 2: 5-10-3 (2nd), 2-14-2 (17th); 1st-period goal margin: -5 (25th), +3 (12th); Margin, first 5 minutes: +1 (13th), -3 (24th); Record scoring first: 12-5-5 (19th), 11-10-1 (29th); Goals with goalie pulled: 0 (31st), 6 (4th); Road record: 9-5-5 (13th), 6-10-1 (30th)."
+    ],
+    [
+     "out/preview/2026-12-22_BUF_at_PIT/cards/ladder_1.png",
+     "League rank of 32, Buffalo then Pittsburgh. Shots: 49.8% (16th), 51.3% (13th); Chances: 50.1% (17th), 51.3% (11th); Best chances: 48.0% (21st), 49.6% (17th); Goals: 52.9% (10th), 46.2% (23rd); Power play: 14.3% (31st), 17.7% (27th); Penalty kill: 74.3% (27th), 77.9% (15th); Goals saved: +2.0 (16th), -5.6 (26th)."
+    ],
+    [
+     "out/preview/2026-12-22_BUF_at_PIT/cards/goalies_1.png",
+     "The goalies. Expected starters, not confirmed. Ukko-Pekka Luukkonen, Buffalo: save percentage 0.888, +3.2 goals saved vs. expected (24th of 64), +3.4 over the last 10 games. Arturs Silovs, Pittsburgh: save percentage 0.880, -5.6 goals saved vs. expected (53rd of 64), -4.4 over the last 10 games."
+    ]
+   ]
+  }
+ ],
+ "built_utc": "2026-12-22T22:14:18.431227+00:00",
+ "status": "auto",
+ "needs_review": [],
+ "facts": {
+  "pick": "PIT 51%",
+  "final": "3-2",
+  "model": "v3"
+ },
+ "copy": {
+  "day": "Tue Dec 22",
+  "when": "Tonight · 7:00 PM ET · Pittsburgh · ESPN+",
+  "headline_card": "Buffalo has won 5 straight, 4 in overtime",
+  "v2_pick_line": "Pittsburgh won 6-3 in Buffalo on Nov 27. Buffalo has 41 points to Pittsburgh's 33 and is 7-2-1 in its last 10.",
+  "little_keys": [
+   "p3_diff",
+   "blown_leads",
+   "trailed_after_2",
+   "p1_diff",
+   "first5_diff",
+   "win_scoring_first",
+   "extra_attacker_for",
+   "road"
+  ],
+  "v2_little_title": "Pittsburgh is outscored 11 in third periods",
+  "v2_little_line": "Buffalo is +3 in the third. Pittsburgh is 2-14-2 when trailing after two periods and has 13 losses after leading, 31st.",
+  "v2_ladder_title": "Pittsburgh's chances rank 11th, goals 23rd",
+  "v2_ladder_line": "Buffalo is 17th in 5-on-5 chances and 10th in goals. Neither power play is good: Buffalo is 31st, Pittsburgh 27th.",
+  "v2_goalies_title": "Luukkonen is +3.2 on saves, Silovs is -5.6",
+  "post": {
+   "text": "Sabres at Penguins, 7:00 PM ET at PPG Paints Arena. Buffalo has won 5 straight, 4 of them in overtime. Pittsburgh won 6-3 in Buffalo on Nov 27 and is 6-3-1 in its last 10.",
+   "text_bsky": "Sabres at Penguins, 7:00 PM ET at PPG Paints Arena. Buffalo has won 5 straight, 4 of them in overtime. Pittsburgh won 6-3 in Buffalo on Nov 27 and is 6-3-1 in its last 10."
+  },
+  "hashtags": "#Sabrehood #LetsGoPens",
+  "written_by": "claude-sonnet-5-5"
+ }
+}

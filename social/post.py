@@ -284,7 +284,8 @@ def bsky_post(png, text, alt, live, extra=None, reply=None):
 PHONE_MODE = "cards"   # Eric, Dec 22 2026: phone cards only; the full page goes to the website
 REPLY_TEXT = {"standings": "The other conference, and the full page with every division.", "tonight": "The rest of tonight, and the full page.",
               "nba-standings": "The other conference, and the full page.", "nba-tonight": "The rest of tonight, and the full page.",
-              "nfl-standings": "The other conference, and the full page with every division.", "nfl-schedule": "The rest of the week, and the full pages."}
+              "nfl-standings": "The other conference, and the full page with every division.", "nfl-schedule": "The rest of the week, and the full pages.",
+              "nhl-recap": "The full page from this game.", "nba-recap": "The full page from this game."}
 
 
 def phone_cards(kind, date):
@@ -294,9 +295,17 @@ def phone_cards(kind, date):
     return cards if cards and all(p.exists() for p, _ in cards) else []
 
 
-def with_phone(kind, date, png, alt, extra=None):
+def recap_cards(cap, folder):
+    """[(png, alt)] a recap's caption file lists (visual/phone/recap_cards.py). Empty when none were built or one is missing: the full
+    page then posts alone, as before."""
+    cards = [(folder / c["png"], c["alt"]) for c in (cap or {}).get("cards") or []]
+    if all(p.exists() for p, _ in cards): return cards
+    log("phone cards: a file is missing, posting the full page"); return []
+
+
+def with_phone(kind, date, png, alt, extra=None, cards=None):
     """(lead image, its alt, more images in the same post, images for the reply)."""
-    cards = phone_cards(kind, date); full = [(png, alt)] + list(extra or [])
+    cards = phone_cards(kind, date) if cards is None else cards; full = [(png, alt)] + list(extra or [])
     if not cards or PHONE_MODE == "off": return png, alt, extra, []
     log(f"phone cards: {len(cards)}, mode {PHONE_MODE}")
     (lead, lead_alt), rest = cards[0], cards[1:]
@@ -396,7 +405,9 @@ def post_one(png, text, alt, mark, live, text_bsky=None, extra=None, cap=None, k
     """Post one graphic to each platform, skipping any platform already recorded in `mark`. Returns failed platforms.
     Every caption goes through the Copy Editor gate first (cap = the caption dict, for its facts/headline)."""
     done = json.load(open(mark)) if mark.exists() else {}
-    full = png; png, lead_alt, extra, reply = with_phone(kind, date, png, alt, extra) if date and kind in REPLY_TEXT else (png, alt, extra, [])
+    full = png; png, lead_alt, extra, reply = (
+        with_phone(kind, date, png, alt, extra, recap_cards(cap, png.parent) if kind.endswith("-recap") else None)
+        if kind in REPLY_TEXT and (date or kind.endswith("-recap")) else (png, alt, extra, []))
     if done.get("x") and done.get("bluesky"):
         if not (live and reply and done.get("phone") and not (done.get("x_reply") and done.get("bluesky_reply"))):
             log(f"already posted on both platforms: {mark.relative_to(ROOT)}"); return []

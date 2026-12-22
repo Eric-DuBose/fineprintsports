@@ -38,6 +38,10 @@ Every caption now goes through the copy check (`social/copycheck.py`) before pos
 | NBA | Every 10 min, 2:00 PM to 3:50 AM | `nba-live.yml` |
 | NFL | Every 10 min in game windows: Thu night 11 PM to 1:50 AM (Fri early morning); Sat and Sun 12 PM to 6:50 PM, and 7 PM to 8:50 PM; Sat, Sun and Mon nights 11 PM to 1:50 AM; Dec 25 12 PM to 6:50 PM | `nfl-live.yml` |
 
+NHL and NBA recaps post four phone cards in one post (Eric, Dec 22 2026). NHL: Deserve to win, where they scored, the chances, every
+shot in order. NBA: score and story, where the points came from, the biggest swings, Deserved to win. The full page is still built and
+saved, and posts alone if a card fails its check.
+
 A recap posts about 15 minutes after the game is final at the earliest (NFL waits for the play-by-play feed).
 
 ## Weekly

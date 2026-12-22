@@ -1,8 +1,9 @@
 """NBA game recap one-pager (Press Box style), built on the house models in models.py.
 Usage: python3 nba/recap.py GAME_ID      (story copy from nba/stories/GAME_ID.json if present)
 Writes graphics/nba/<date>/NBA Recap AWAY at HOME.png and nba/raw/facts/GAME_ID.json (for the Reporter)."""
-import re, sys, json, math, colorsys, subprocess, pathlib
+import re, io, sys, json, math, base64, colorsys, subprocess, pathlib
 import numpy as np, pandas as pd
+from PIL import Image
 ROOT = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT)); sys.path.insert(0, str(ROOT.parent))
 import models as M
@@ -212,54 +213,50 @@ def cold(t):
         if cur > best: best, out = cur, (start, r)
     return best, out
 COLD = {t: cold(t) for t in (H, A)}
-def sequence():
-    """One back-and-forth row per quarter, every shot in actual game order and placed by game clock: winner's shots on the
-    upper rail, loser's on the lower. A made shot is the points it scored (1, 2 or 3), a miss is a small dot, so a run reads
-    as a stretch of numbers on one rail and a drought as dots or empty space. Biggest runs are shaded and labeled with the margin."""
-    LBL, W5, RW = 38, 1104, 88
-    R = 7.6; OFF = 11.5; GAP = 12.4; FS = 20
-    X0, X1 = LBL + 6, W5 - RW - 6
-    nper = int(P.period.max())
-    qs = [(q, ("Q%d" % q) if q <= 4 else ("OT" if nper == 5 else f"OT{q-4}")) for q in range(1, nper + 1)]
-    lines = {H: g.home_lines.split("|"), A: g.away_lines.split("|")}
-    rail = {WIN: -OFF, LOSE: OFF}
-    def place(qd, q0, qlen):
-        """x by game clock, nudged right so marks on the same rail never touch; squeeze the clock if that overflows."""
-        for s in np.linspace(1, .5, 26):
-            last, xs = {}, []
-            for r in qd.itertuples():
-                x = X0 + (X1 - X0) * ((12 - qlen) + s * (r.mins - q0)) / 12   # overtime sits on the last 5 minutes of the clock
-                x = max(x, last.get(r.team, -1e9) + GAP); last[r.team] = x; xs.append(x)
-            if not xs or xs[-1] <= X1 + .5 and max(xs) <= X1 + .5: break
-        return dict(zip(qd.index, xs))
-    ROW = {4: 60, 5: 55}.get(nper, 50); PITCH = ROW - 11; y = 18; out = []
-    for q, lab in qs:
-        q0 = (q - 1) * 12 if q <= 4 else 48 + 5 * (q - 5); qlen = 12 if q <= 4 else 5
-        qd = SEQ[SEQ.period == q].sort_values("seq"); X = place(qd, q0, qlen); yc = y + PITCH / 2
-        out.append(f'<text x="0" y="{yc+6:.1f}" class="ql2">{lab}</text>')
-        for n_, rt, ra, rb in runs:   # shade the biggest runs across both rails, in the scoring team's color
-            inr = [i for i in qd.index if ra.mins - 1e-6 <= qd.mins[i] <= rb.mins + 1e-6]
-            if not inr: continue
-            x0 = min(X[i] for i in inr) - 7; x1 = max(X[i] for i in inr) + 7
-            out.append(f'<rect x="{x0:.1f}" y="{yc-OFF-R-3:.1f}" width="{x1-x0:.1f}" height="{2*(OFF+R+3):.1f}" fill="{COL[rt]}" fill-opacity=".14"/>')
-            if rb.mins <= q0 + qlen + 1e-6:   # label where the run ends: the score margin it left
-                m1, o1 = _sc(rb, rt); d = int(m1 - o1)
-                if nper <= 4: out.append(f'<text x="{max(x1, X0 + 140):.1f}" y="{yc-OFF-R-5:.1f}" text-anchor="end" class="rl" fill="{COL[rt]}">{n_}–0 run · {rt} {"+" if d > 0 else "−" if d < 0 else ""}{abs(d) if d else "tied"}</text>')
-        out.append(f'<line x1="{X0-4}" x2="{X1+4}" y1="{yc:.1f}" y2="{yc:.1f}" stroke="{INK}" stroke-opacity=".14"/>')
-        for r in qd.itertuples():
-            t = r.team; c = COL[t]; x = X[r.Index]; yy = yc + rail[t]
-            if r.made: out.append(f'<text x="{x:.1f}" y="{yy+FS*.36:.1f}" text-anchor="middle" class="pt_" fill="{c}">{r.kind}</text>')
-            else: out.append(f'<circle cx="{x:.1f}" cy="{yy:.1f}" r="2.6" fill="{c}" fill-opacity=".5"/>')
-        for t, dy in ((WIN, -5), (LOSE, 17)):
-            q_pts = lines[t][q - 1] if q - 1 < len(lines[t]) else ""
-            out.append(f'<text x="{W5}" y="{yc+dy:.1f}" text-anchor="end" class="qs" fill="{COL[t]}">{t} {q_pts}</text>')
-        y += PITCH + 11
-        if q != nper: out.append(f'<line x1="0" x2="{W5}" y1="{y-9:.1f}" y2="{y-9:.1f}" stroke="{INK}" stroke-opacity=".18"/>')
-    for k, lab in ((0, "12:00"), (.25, "9:00"), (.5, "6:00"), (.75, "3:00"), (1, "0:00")):
-        out.append(f'<text x="{X0 + k*(X1-X0):.1f}" y="{y+6:.1f}" text-anchor="middle" class="ax">{lab}</text>')
-    y += 10
-    return f'<svg width="{W5}" height="{y:.0f}" viewBox="0 0 {W5} {y:.0f}">{"".join(out)}</svg>'
-
+# the floor as a heatmap: where each team's points came from
+COURT_W, COURT_H = 1104, {4: 264, 5: 270}.get(int(P.period.max()), 276)
+HREF = 14.0      # smoothed points per spot that print as full color; fixed, so every recap reads on the same scale
+halo = f"paint-order:stroke;stroke:{PAPER};stroke-width:5px;stroke-linejoin:round"
+T = lambda x, y, s, px, c=INK, a="middle", w=800, ex="": f'<text x="{x:.1f}" y="{y:.1f}" text-anchor="{a}" style="font:{w} {px}px Inter;{ex}" fill="{c}">{s}</text>'
+def spot(S):
+    """Which part of the floor each try came from."""
+    ang = np.degrees(np.arctan2(S.x - 25, S.y.clip(lower=.1)))
+    return np.select([~S.is3 & (S.dist < 4), ~S.is3, (S.corner == True) & (S.x < 25), S.corner == True, ang < -22, ang > 22],
+                     ["rim", "two", "cl", "cr", "wl", "wr"], "top")
+def heat(S, c, side_):
+    """Points scored per square foot, smoothed, in the team's color: the deeper the color, the more points came from there."""
+    mk_ = S[S.made & (S.y <= 44)]; res = 4; gx = (np.arange(47 * res) + .5) / res; gy = (np.arange(50 * res) + .5) / res
+    d = np.zeros((len(gy), len(gx))); bw = 2.3
+    for r in mk_.itertuples():
+        d += r.pts_att * np.exp(-((gx - (r.y + 5.25)) ** 2)[None] / (2 * bw ** 2)) * np.exp(-((gy - r.x) ** 2)[:, None] / (2 * bw ** 2))
+    v = np.clip(d / HREF, 0, 1) ** .62
+    rgb = np.array([int(c[i:i+2], 16) for i in (1, 3, 5)], float); deep = rgb * .62
+    t_ = np.clip((v - .7) / .3, 0, 1)[..., None]; col = rgb * (1 - t_) + deep * t_
+    im = np.dstack([col, 255 * np.clip(v * 1.08, 0, .95)]).astype("uint8")
+    if side_ == -1: im = im[::-1, ::-1]
+    b = io.BytesIO(); Image.fromarray(im, "RGBA").save(b, "PNG"); return base64.b64encode(b.getvalue()).decode()
+def court():
+    """The floor as a heatmap: where each team's points came from, one team per end, points printed at each spot."""
+    h = COURT_H - 6; k = (h - 4) / 50; cw = 94 * k; cx0 = (COURT_W - cw) / 2; out = []; hoop = 5.25
+    for t, sd in ((WIN, 1), (LOSE, -1)):
+        px = (lambda f: cx0 + f * k) if sd == 1 else (lambda f: cx0 + cw - f * k); py = (lambda f: 2 + f * k) if sd == 1 else (lambda f: 2 + (50 - f) * k)
+        c = COL[t]; S = SHG[SHG.team == t].copy(); S["spot"] = spot(S); Z = {z: S[S.spot == z] for z in ("rim", "two", "cl", "cr", "wl", "wr", "top")}
+        P_ = {z: int((v.made * v.pts_att).sum()) for z, v in Z.items()}; ft = int(pb[pb.team == t].ftm.sum()); fta = int(pb[pb.team == t].fta.sum())
+        out.append(f'<image href="data:image/png;base64,{heat(S, c, sd)}" x="{min(px(0), px(47)):.1f}" y="2" width="{47*k:.1f}" height="{50*k:.1f}" preserveAspectRatio="none"/>')
+        xa = hoop + math.sqrt(23.75**2 - 22**2); r3 = 23.75 * k; ln = f'fill="none" stroke="{INK}" stroke-opacity=".6" stroke-width="1.4"'
+        out.append(f'<path d="M{px(0):.1f},{py(3):.1f}L{px(xa):.1f},{py(3):.1f}A{r3:.1f},{r3:.1f} 0 0 1 {px(xa):.1f},{py(47):.1f}L{px(0):.1f},{py(47):.1f}" {ln}/>')
+        out.append(f'<rect x="{min(px(0), px(19)):.1f}" y="{min(py(17), py(33)):.1f}" width="{19*k:.1f}" height="{16*k:.1f}" {ln}/><path d="M{px(19):.1f},{py(19):.1f}A{6*k:.1f},{6*k:.1f} 0 0 1 {px(19):.1f},{py(31):.1f}" {ln}/>')
+        for z, (a, b) in {"rim": (hoop, 25), "two": (15, 25), "cl": (7, 1.9), "cr": (7, 48.1), "wl": (27.5, 9.5), "wr": (27.5, 40.5), "top": (34, 25)}.items():
+            if P_[z]: out.append(T(px(a), min(max(py(b) + 7, 17), h - 3), P_[z], 18 if z in ("cl", "cr") else 21, INK, ex=halo))
+        w = cx0 - 22; xl = 0 if sd == 1 else COURT_W - w; yy = 18; j = lambda *z: pd.concat([Z[q] for q in z])
+        out.append(T(xl, yy, NICK[t], 19, c, "start") + T(xl + w - 46, yy, "MADE", 11, MUTED, "end") + T(xl + w, yy, "PTS", 11, MUTED, "end")); lh = (h - 26) / 6; tot = 0
+        for lab, z in (("At the rim", j("rim")), ("Other twos", j("two")), ("Corner threes", j("cl", "cr")), ("Wing threes", j("wl", "wr")), ("Top threes", j("top")), ("Free throws", None)):
+            md, v = (f"{ft} of {fta}", ft) if z is None else (f"{int(z.made.sum())} of {len(z)}", int((z.made * z.pts_att).sum())); tot += v
+            out.append(f'<line x1="{xl:.1f}" x2="{xl+w:.1f}" y1="{yy+8:.1f}" y2="{yy+8:.1f}" stroke="{INK}" stroke-opacity=".2"/>'); yy += lh
+            out.append(T(xl, yy, lab, 14.5, INK, "start", 600) + T(xl + w - 46, yy, md, 14.5, INK, "end", 600) + T(xl + w, yy, v, 19, c, "end"))
+        assert tot == SC[t], (t, tot, SC[t])
+    out.append(f'<rect x="{cx0:.1f}" y="2" width="{cw:.1f}" height="{50*k:.1f}" fill="none" stroke="{INK}" stroke-width="2"/><line x1="{COURT_W/2}" x2="{COURT_W/2}" y1="2" y2="{2+50*k:.1f}" stroke="{INK}" stroke-width="2"/><circle cx="{COURT_W/2}" cy="{2+25*k:.1f}" r="{6*k:.1f}" fill="none" stroke="{INK}" stroke-opacity=".6" stroke-width="1.4"/>')
+    return f'<svg width="{COURT_W}" height="{COURT_H}" viewBox="0 0 {COURT_W} {COURT_H}" style="display:block;margin-top:6px">{"".join(out)}</svg>'
 
 def side(t):
     n3 = int(tw.loc[t, "tpa"]); m = int(tw.loc[t, "fgm"])
@@ -304,15 +301,26 @@ luck_g = act_w - xm
 p_luck = float((LUCK.luck.abs() >= abs(luck_g)).mean())
 margins = (M.GAMES.home_score - M.GAMES.away_score).values
 flips = float((np.sign(margins - LUCK.luck.values) != np.sign(margins)).mean())
-def luck_curve(w=330, h=62):
-    """Every game's shot-making swing this season as a smooth curve, with this game marked."""
-    v = LUCK.luck.abs().to_numpy(float); hi = max(np.percentile(v, 99.5), abs(luck_g)) * 1.03; xs = np.linspace(0, hi, 140)
-    ys = (np.exp(-.5 * ((xs[:, None] - v[None]) / 1.8) ** 2) + np.exp(-.5 * ((xs[:, None] + v[None]) / 1.8) ** 2)).sum(1); ys /= ys.max()
-    X_ = lambda a: 4 + (w - 8) * a / hi; Y_ = lambda b: h - 2 - b * (h - 14)
-    p_ = " ".join(f"{X_(a):.1f},{Y_(b):.1f}" for a, b in zip(xs, ys)); m = X_(abs(luck_g))
-    return (f'<svg width="{w}" height="{h}" viewBox="0 0 {w} {h}" style="display:block"><polygon points="{X_(0)},{h-2} {p_} {X_(hi)},{h-2}" fill="{INK}" fill-opacity=".09"/>'
-            f'<polyline points="{p_}" fill="none" stroke="{INK}" stroke-opacity=".55" stroke-width="1.3"/><line x1="4" x2="{w-4}" y1="{h-1.5}" y2="{h-1.5}" stroke="{INK}" stroke-opacity=".35"/>'
-            f'<line x1="{m:.1f}" x2="{m:.1f}" y1="5" y2="{h-1.5}" stroke="{ACCENT}" stroke-width="3.5"/><circle cx="{m:.1f}" cy="5" r="4.5" fill="{ACCENT}"/></svg>')
+RM, RPROB, DTW = M.replay_margin(GID, WIN)      # the same shots replayed at average shooting: every final margin and its chance
+DTW_T = WIN if DTW >= .5 else LOSE
+def replay_curve(w=476, h=142):
+    """How the final margin spreads out when the same shots are replayed: the winner's side on the left, the real final marked."""
+    lim = 45; X_ = lambda v: w / 2 - (w / 2 - 6) * v / lim; base = h - 20
+    sm = np.convolve(RPROB, np.exp(-.5 * (np.arange(-6, 7) / 2.0) ** 2), "same"); top_ = sm.max(); Y_ = lambda q: base - (base - 30) * q / top_
+    pt = [(X_(m), Y_(q), m) for m, q in zip(RM, sm) if -lim <= m <= lim]; out = []
+    for t, f in ((WIN, lambda m: m >= 0), (LOSE, lambda m: m <= 0)):
+        z = [(x, y) for x, y, m in pt if f(m)]
+        out.append(f'<polygon points="{z[0][0]:.1f},{base} {" ".join(f"{x:.1f},{y:.1f}" for x, y in z)} {z[-1][0]:.1f},{base}" fill="{COL[t]}" fill-opacity=".3"/>')
+    out.append(f'<polyline points="{" ".join(f"{x:.1f},{y:.1f}" for x, y, _ in pt)}" fill="none" stroke="{INK}" stroke-width="1.6"/><line x1="0" x2="{w}" y1="{base}" y2="{base}" stroke="{INK}" stroke-opacity=".5"/>')
+    out.append(f'<line x1="{w/2}" x2="{w/2}" y1="{Y_(sm[list(RM).index(0)]):.1f}" y2="{base}" stroke="{INK}" stroke-opacity=".4"/>')
+    for v in (40, 20, 0, -20, -40): out.append(f'<text x="{X_(v):.1f}" y="{h-5}" text-anchor="middle" class="ax">{abs(v) or "EVEN"}</text>')
+    out.append(f'<text x="0" y="12" class="side" fill="{COL[WIN]}">◀ {NICK[WIN].upper()} BY</text><text x="{w}" y="12" text-anchor="end" class="side" fill="{COL[LOSE]}">{NICK[LOSE].upper()} BY ▶</text>')
+    x = X_(min(act_w, lim)); y = float(np.interp(min(act_w, lim), [m for *_, m in pt], [b for _, b, _ in pt]))
+    ht = lambda lo, hi: min(b for a, b, _ in pt if lo <= a <= hi)      # the curve's highest point under a label there
+    near = x > 100 and (x + 100 > w - 6 or ht(x - 95, x - 8) >= ht(x + 8, x + 95))      # the label goes on the side where the curve is lower
+    out.append(f'<line x1="{x:.1f}" x2="{x:.1f}" y1="{y-10:.1f}" y2="{base}" stroke="{ACCENT}" stroke-width="3"/><circle cx="{x:.1f}" cy="{y-10:.1f}" r="4.5" fill="{ACCENT}"/>')
+    out.append(f'<text x="{x + (-9 if near else 9):.1f}" y="{y-6:.1f}" text-anchor="{"end" if near else "start"}" class="lowl" fill="{ACCENT}">Final: by {act_w}</text>')
+    return f'<svg width="{w}" height="{h}" viewBox="0 0 {w} {h}" style="display:block">{"".join(out)}</svg>'
 
 # ---------------------------------------------------------------- the rotation: who played when, starters one by one, bench as a group
 ST = M.stints(GID, pre_m)
@@ -414,7 +422,7 @@ elif GOTN: kicker = f'<span style="background:{ACCENT};color:{PAPER};padding:2px
 deck = STORY.get("deck", "")
 head = f'<span style="color:{COL[WIN]}"><i>{team_logo_em("nba", ESPN_ABBR.get(WIN, WIN))}{NICK[WIN]} {SC[WIN]}</i></span>, <span style="color:{COL[LOSE]}">{team_logo_em("nba", ESPN_ABBR.get(LOSE, LOSE))}{NICK[LOSE]} {SC[LOSE]}</span>'
 
-rot_head = f' <span class="rh2">{rot_note}</span>' if twist else ""
+rot_head = f' <span class="rh2">{rot_note}</span>'
 luck_txt = f"bigger than in {100*(1-p_luck):.0f}% of games" if p_luck < .5 else f"smaller than in {100*p_luck:.0f}% of games"
 def edge_table():
     """The two teams' scoring chances side by side, the better number in heavy type."""
@@ -451,6 +459,8 @@ h1{{font-family:Inter,sans-serif;font-weight:800;font-size:50px;letter-spacing:-
 .big{{font-weight:800;font-size:29px;letter-spacing:-.03em;line-height:1.08;margin-bottom:7px}}
 .wh{{display:grid;grid-template-columns:1fr 590px;gap:30px;align-items:center;margin:2px 0 8px}} .dw{{display:grid;grid-template-columns:1fr 372px 330px;gap:28px;align-items:center}}
 .ex{{width:100%;border-collapse:collapse}} .ex th{{font-size:11.5px;font-weight:800;letter-spacing:.05em;text-align:right;padding:0 0 4px 6px;border-bottom:1.5px solid {INK}}} .ex td{{font-size:23px;font-weight:500;text-align:right;padding:4px 0;border-bottom:1px solid {INK}20}} .ex td:first-child{{text-align:left;font-weight:800;font-size:18px;white-space:nowrap}} .ex .up{{font-weight:800}}
+.swh{{display:flex;justify-content:space-between;font-size:12.5px;padding:4px 0 3px;border-bottom:1.5px solid {INK}}} .swh b{{font-size:14px;font-weight:800}}
+.dt{{display:flex;gap:14px;align-items:center;font-size:14.5px;line-height:1.4;margin-bottom:8px}} .dt>b{{font-size:50px;font-weight:800;letter-spacing:-.04em;line-height:1}} .lk1{{font-size:14px;margin-top:7px}} .lk1 b{{font-weight:800}}
 .lk{{display:flex;gap:10px;align-items:baseline;font-size:13.5px;line-height:1.25}} .lk b{{font-size:27px;font-weight:800;letter-spacing:-.03em;white-space:nowrap}}
 h2 .rh2{{font-weight:600;letter-spacing:0;font-size:14px;margin-left:12px}} svg text.ax{{font:700 10.5px Inter;fill:{MUTED};letter-spacing:.06em}} svg text.side{{font:800 11px Inter;letter-spacing:.12em}}
 svg text.num{{font:800 11px Inter;fill:{PAPER}}} svg text.lowl{{font:800 12px Inter;paint-order:stroke;stroke:{PAPER};stroke-width:4px}}
@@ -490,22 +500,24 @@ svg text.num{{font:800 11px Inter;fill:{PAPER}}} svg text.lowl{{font:800 12px In
 <div class="dbl"></div>
 <div class="deck">{deck}</div>
 <div class="two">
- <div class="sec"><div class="sh"><h2>HOW IT SWUNG</h2><span>{NICK[H]} win chance after every play</span></div>{CHART}</div>
- <div class="sec"><div class="sh"><h2>THE BIGGEST SWINGS</h2><span>{NICK[WIN]} win chance</span></div>{"".join(swing_rows)}</div>
+ <div class="sec"><div class="sh"><h2>HOW IT SWUNG</h2><span>{NICK[H]} win chance after every play</span></div>{CHART}
+  <div class="swh"><b>The biggest swings</b><span>{NICK[WIN]} win chance</span></div>{"".join(swing_rows)}</div>
+ <div class="sec"><div class="sh"><h2>DESERVED TO WIN?</h2><span>The same shots, average shooting</span></div>
+  <div class="dt"><b style="color:{COL[DTW_T]}">{100*max(DTW, 1-DTW):.0f}%</b><div><b style="color:{COL[DTW_T]}">{NICK[DTW_T]}</b>, based on the shots both teams took<br>{f"Expected: {NICK[x_lead]} by {abs(xm):.0f}" if round(abs(xm)) >= 1 else "Expected: even"} · Final: {NICK[WIN]} by {act_w}</div></div>
+  {replay_curve()}
+  <table class="ex" style="table-layout:fixed;margin-top:8px"><tr><th style="width:120px"></th><th>EXPECTED</th><th>FINAL</th><th>FG%</th><th>EXP. FG%</th></tr>{exrow(WIN)}{exrow(LOSE)}</table>
+  <div class="lk1"><b>{abs(luck_g):.0f}-point</b> shot-making swing, {luck_txt}</div></div>
 </div>
 <div class="rare1"><b class="k">HOW RARE</b><span>Comeback {rare(RR['p_low'])}</span><span>Late drama {rare(RR['p_late'])}</span><span>Biggest play {rare(RR['p_big'])}</span><span>Seesaw {rare(RR['p_swing'])}</span><i>of {RR['n']} games, No. 1 is the rarest</i></div>
-<div class="sec"><div class="sh"><h2>WHERE IT WAS WON</h2><span>Every shot in game order · number = points scored · dot = miss · shaded = biggest runs</span></div>
+<div class="sec"><div class="sh"><h2>WHERE IT WAS WON</h2><span>Where the points came from · deeper color = more points · free throws listed at the side</span></div>
  <div class="wh"><div><div class="big">{where_head}</div><div class="note">{where_note}</div></div>{edge_table()}</div>
- {sequence()}</div>
-<div class="sec"><div class="sh"><h2>DESERVED TO WIN?</h2><span>What an average shooting night would have scored on the same shots</span></div>
- <div class="dw"><div><div class="big">{verdict}</div><div class="note">{twist or rot_note}</div></div>
-  <table class="ex" style="table-layout:fixed"><tr><th style="width:92px"></th><th>EXPECTED</th><th>FINAL</th><th>FG%</th><th>EXP. FG%</th></tr>{exrow(WIN)}{exrow(LOSE)}</table>
-  <div><div class="lk"><b>{abs(luck_g):.1f} pts</b><span>shot-making swing, {luck_txt}</span></div>{luck_curve()}</div></div></div>
+ {court()}</div>
 <div class="sec"><div class="sh"><h2>THE ROTATION{rot_head}</h2><span>Solid = outscored the other team in that stint, faded = outscored by them</span></div>
+{f'<div class="note" style="margin-bottom:6px">{twist}</div>' if twist else ""}
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:28px">{ROT_W}{ROT_L}</div>
 </div>
-<div class="foot"><div><b>Win probability</b>: house model from score, time, possession and pregame ratings. <b>WPA</b>: win-chance points a player's own plays added or cost.
-<b>+/−</b>: score margin with the player on. <b>Expected</b>: the same shots at this season's make rate by type and distance. <b>Chances</b> = shots + 0.44 × FTA.</div>
+<div class="foot"><div><b>Win probability</b>: from score, time, possession and pregame ratings. <b>WPA</b>: win-chance points added by a player's plays.
+<b>+/−</b>: margin with the player on. <b>Expected</b>: the same shots at this season's make rate by type and distance. <b>Deserved to win</b>: share of replays won. <b>Chances</b> = shots + 0.44 × FTA.</div>
 <div style="text-align:right;white-space:nowrap">Data: ESPN · NBA play-by-play<br>Models: The Fine Print · {len(M.GAMES)} games, 2026–27</div></div>
 </body></html>'''
 

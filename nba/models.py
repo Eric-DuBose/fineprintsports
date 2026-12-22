@@ -364,6 +364,25 @@ def expected_points(gid):
     return out
 
 
+def replay_margin(gid, team):
+    """Every shot and free throw of a finished game replayed at its expected make rate (the same rates as expected_points):
+    the exact chance of each final margin, from `team`'s side, and the share of replays `team` wins (ties count half)."""
+    tab, band = xfg_table(); ftp, lgft = ft_pct_season()
+    sh = shots(); sh = sh[sh.game_id == str(gid)]
+    pb = PB[(PB.game_id == str(gid)) & PB.FT.notna()]
+    def add(q, p, v):
+        o = np.zeros(len(q) + v); o[:len(q)] += q * (1 - p); o[v:] += q * p; return o
+    def scores(rows, box):
+        q = np.array([1.0])
+        for z in rows.itertuples(): q = add(q, tab.get((z.db, z.fam), band[z.db]), int(z.pts_att))
+        for z in box.itertuples():
+            for _ in range(int(mk(z.FT)[1])): q = add(q, float(ftp.get(z.player_id, lgft)), 1)
+        return q
+    me, op = scores(sh[sh.team == team], pb[pb.team == team]), scores(sh[(sh.team != team) & (sh.team != "")], pb[pb.team != team])
+    prob = np.convolve(me, op[::-1]); margin = np.arange(len(prob)) - (len(op) - 1)
+    return margin, prob, float(prob[margin > 0].sum() + .5 * prob[margin == 0].sum())
+
+
 def season_luck():
     """Home-side shot-making luck (actual margin minus expected margin from shots taken) for every final."""
     rows = []

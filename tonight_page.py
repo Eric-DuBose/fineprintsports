@@ -140,7 +140,7 @@ def render(out, lg, sport, kicker, headline, date, through, strip, games, foot, 
         hd = ('<div class="row hd"><span></span><span></span><span></span><div class="gs">' +
               "".join(f'<span class="g"><b>{esc(s[1])}</b></span>' for s in rest[0]["short"]) + "</div></div>")
     tall = {1: 640, 2: 1060}.get(n, 1500)
-    page = f"""<!doctype html><html><head><meta charset="utf-8"><style>{CSS}.page{{height:{tall}px;--rh:{66 if len(rest) <= 8 else 58}px}}</style></head><body><div class="page">
+    page = f"""<!doctype html><html><head><meta charset="utf-8"><style>{CSS}.page{{height:{tall}px;--rh:{66 if len(rest) <= 8 else 54}px}}</style></head><body><div class="page">
     {brand.masthead_html(sport, size=40, word=24)}
     <header class="top"><div><div class="kicker">{kicker}</div><h1>{headline}</h1></div><div class="meta"><div class="d">{date}</div><div class="s">Standings through {through}</div></div></header>
     <div class="strip">{"".join(f"<div><b>{v}</b><span>{t}</span></div>" for v, t in strip)}</div>

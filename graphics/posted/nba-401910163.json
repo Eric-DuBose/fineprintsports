@@ -1,0 +1,12 @@
+{
+  "x": "https://x.com/i/status/2135214515977679209",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5a3z5zopb2h",
+  "updated_at": "2026-12-22T03:23:08.509889+00:00",
+  "copy_editor": {
+    "verdict": "PASS",
+    "problems": [],
+    "before": "Heat 128, Bulls 122\n\nMiami had a 29% chance with 2:20 left in the fourth. Klay Thompson's 25-foot three at 2:07 tied the game.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #HeatNation #SeeRed",
+    "after": "Heat 128, Bulls 122\n\nMiami had a 29% chance with 2:20 left in the fourth. Klay Thompson's 25-foot three at 2:07 tied the game.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #HeatNation #SeeRed",
+    "model": "claude-sonnet-5-5"
+  }
+}

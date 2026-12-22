@@ -28,7 +28,10 @@ jobs:
         with:
           ref: main
       - name: The fix script, from the branch this run was started on (when main does not have it yet)
-        run: test -f social/fix_live.py || { git fetch -q --depth 1 origin "$GITHUB_REF_NAME" && git show FETCH_HEAD:social/fix_live.py > social/fix_live.py; }
+        run: |
+          for f in social/fix_live.py social/save_x_token.sh; do
+            test -f $f || { git fetch -q --depth 1 origin "$GITHUB_REF_NAME" && git show FETCH_HEAD:$f > $f; }
+          done
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"

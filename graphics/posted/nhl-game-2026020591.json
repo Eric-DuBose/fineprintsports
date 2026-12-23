@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2135570199550013931",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5ckyhgwwt2v",
+  "updated_at": "2026-12-23T02:56:30.354277+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "\"Boston had the slightly better chances\" rests on xG (2.33 to 2.20), which is model language. The 5-on-5 xG actually favors New York (1.73 to 1.66), so the claim is shaky and hard for a fan to check.",
+      "\"Open the graphic for the goalie numbers\" is a generic closer that doesn't say what is in them.",
+      "Missed the real hook: Islanders led for 59 minutes and never trailed, and Swayman saved 19 of 24 shots, which is checkable in the facts and graphic."
+    ],
+    "before": "Islanders 5, Bruins 2\n\nNew York scored five times on 24 shots, and Boston had the slightly better chances. Open the graphic for the goalie numbers.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #NHLBruins #Isles",
+    "after": "Islanders 5, Bruins 2\n\nThe Islanders never trailed and led for 59 minutes. Matthew Schaefer scored twice, and Bruins goalie Jeremy Swayman stopped 19 of 24 shots.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #NHLBruins #Isles",
+    "model": "claude-sonnet-5-5"
+  }
+}

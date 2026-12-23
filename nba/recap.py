@@ -629,3 +629,6 @@ facts = {"game": GID, "date": DATE, "score": SC, "pregame_home": round(pre_h, 2)
 (ROOT / "raw/facts").mkdir(parents=True, exist_ok=True)
 json.dump(facts, open(ROOT / f"raw/facts/{GID}.json", "w"), indent=1, default=float)
 print(OUT)
+if "--cards" in sys.argv:   # the four phone cards, from this same run so every number matches the page
+    from visual.phone import nba_recap_cards, recap_cards
+    recap_cards.attempt(nba_recap_cards.cards, globals(), ROOT / f"raw/cards/{GID}.json")

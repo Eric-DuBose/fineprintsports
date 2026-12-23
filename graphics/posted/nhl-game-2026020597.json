@@ -1,0 +1,21 @@
+{
+  "x": "https://x.com/i/status/2135596558720876947",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5cqtrps2t23",
+  "updated_at": "2026-12-23T04:41:15.809114+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "\"More than twice Calgary's good chances at even strength\" is unsupported: the graphic shows high-quality chances 13 to 6 across all strengths, not at even strength, and the even-strength figure is not in the facts.",
+      "The second sentence only describes the graphic and gives no hook. It also repeats the generic pitch to open it.",
+      "The graphic headline already says the Stars never trailed, so the better hook is the shot and chance gap, which is checkable: 36 shots to 25 and 13 high-quality chances to 6.",
+      "rewrite rejected: number 13 not in the caption, facts or alt text",
+      "Original story claims Dallas made more than twice Calgary's good chances at even strength. The graphic's 5-on-5 xG is 3.70 to 1.67 and high-quality chances are 13 to 6 overall, so the claim is not checkable from the allowed numbers.",
+      "Second sentence only describes the graphic and gives a casual fan no reason to open it.",
+      "Previous rewrite used 13, which is not in the caption, facts or alt text, and 3-0 in the second was also not checkable as stated.",
+      "Fix uses only facts-supported numbers: shots 36-25 and the 52-minute lead from the graphic headline."
+    ],
+    "before": "Stars 5, Flames 2\n\nDallas made more than twice Calgary's good chances at even strength. The graphic shows every shot in order, and where each one came from.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Flames #TexasHockey",
+    "after": "Stars 5, Flames 2\n\nDallas outshot Calgary 36-25 and never trailed. The Stars led for 52 minutes, and Joel Kiviranta scored the winner in the second.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Flames #TexasHockey",
+    "model": "claude-sonnet-5-5"
+  }
+}

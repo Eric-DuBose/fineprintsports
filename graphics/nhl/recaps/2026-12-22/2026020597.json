@@ -1,0 +1,137 @@
+{
+ "text": "Stars 5, Flames 2\n\nDallas made more than twice Calgary's good chances at even strength. The graphic shows every shot in order, and where each one came from.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Flames #TexasHockey",
+ "text_bsky": "Stars 5, Flames 2\n\nDallas made more than twice Calgary's good chances at even strength. The graphic shows every shot in order, and where each one came from.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Flames #TexasHockey",
+ "alt": "Graphic shows the final score, Stars 5, Flames 2, and Dallas's win chance after each goal, ranging from 78% to 99%. It also has Deserve to Win (Dallas 81.7%, Calgary 18.3%), a grid of simulated scores, a rink map of goals and chances, a table of team chances, every shot in order, three stars and goaltenders.",
+ "game_id": "2026020597",
+ "png": "2026020597.png",
+ "facts": {
+  "game_id": 2026020597,
+  "final": "Flames 2, Stars 5",
+  "winner": "Dallas",
+  "loser": "Calgary",
+  "home": "Dallas",
+  "away": "Calgary",
+  "game_of_the_night": false,
+  "records_after": {
+   "Calgary": "14-20-4, 32 pts",
+   "Dallas": "22-12-2, 46 pts"
+  },
+  "shots_on_goal": {
+   "Calgary": 25,
+   "Dallas": 36
+  },
+  "unblocked_shots": {
+   "Calgary": 38,
+   "Dallas": 56
+  },
+  "xg_no_empty_net": {
+   "Calgary": 2.89,
+   "Dallas": 5.26
+  },
+  "empty_net_goals": {
+   "Calgary": 0,
+   "Dallas": 0
+  },
+  "story_on_graphic": {
+   "headline": "The Stars never trailed and led for 52 minutes",
+   "sentence": "The Stars had the better chances, 5.26 xG to 2.89, and Joel Kiviranta scored the winner in the second."
+  },
+  "xg_5v5": {
+   "Calgary": 1.67,
+   "Dallas": 3.7
+  },
+  "deserve_to_win_pct": {
+   "Calgary": 18.3,
+   "Dallas": 81.7
+  },
+  "pregame_win_chance_pct": {
+   "Calgary": 34,
+   "Dallas": 66
+  },
+  "loser_never_topped_its_pregame_win_chance_pct": 34,
+  "win_chance_after_each_goal_home_pct": [
+   78,
+   88,
+   96,
+   91,
+   97,
+   99,
+   99
+  ],
+  "offensive_zone_time_pct": {
+   "Calgary": 50,
+   "Dallas": 50
+  },
+  "faceoffs_won": {
+   "Calgary": 29,
+   "Dallas": 30
+  },
+  "faceoff_impact_win_chance_points_to_away": 1.9,
+  "power_plays_goals": {
+   "Calgary": "4 (1)",
+   "Dallas": "4 (0)"
+  },
+  "goalies": {
+   "DAL": [
+    {
+     "name": "J. Oettinger",
+     "saves": 23,
+     "shots": 25,
+     "gsax": 0.89,
+     "pctile_vs_nhl_starts": 71
+    }
+   ],
+   "CGY": [
+    {
+     "name": "D. Wolf",
+     "saves": 31,
+     "shots": 36,
+     "gsax": 0.26,
+     "pctile_vs_nhl_starts": 54
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Thomas Harley",
+    "team": "DAL",
+    "game_score": 2.0,
+    "line": "2 assists, 0.06 individual xG, 2 shots"
+   },
+   {
+    "name": "Wyatt Johnston",
+    "team": "DAL",
+    "game_score": 1.87,
+    "line": "1 goal, 1 assist, 0.72 individual xG, 2 shots"
+   },
+   {
+    "name": "Lian Bichsel",
+    "team": "DAL",
+    "game_score": 1.7,
+    "line": "2 assists, 0.36 individual xG, 2 shots"
+   }
+  ]
+ },
+ "headline": "Stars 5, Flames 2",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude",
+ "cards": [
+  {
+   "png": "cards/2026020597_1.png",
+   "alt": "Stars 5, Flames 2. Deserve to win: Stars, 82%, with every shot replayed at its chance of going in. Grid of how often each score came up."
+  },
+  {
+   "png": "cards/2026020597_2.png",
+   "alt": "Stars 5, Flames 2. Rink map of every goal and big chance. Goals: Johnston (Stars), 1st 7:47, 5 feet, 21% chance; Robertson (Stars), 1st 14:36, 17 feet, 17% chance; Kiviranta (Stars), 2nd 9:51, 19 feet, 21% chance; Middleton (Flames), 2nd 13:59, 9 feet, 31% chance; Benn (Stars), 2nd 19:07, 25 feet, 18% chance; Bäck (Stars), 3rd 2:12, 23 feet, 12% chance; Gridin (PP) (Flames), 3rd 8:51, 11 feet, 17% chance."
+  },
+  {
+   "png": "cards/2026020597_3.png",
+   "alt": "Stars 5, Flames 2. The chances, Flames then Stars: xG (5-on-5) 1.67 to 3.70; xG (all) 2.89 to 5.26; Offensive zone 49.5% to 50.5%; Time in the lead 0:00 to 52:13; Best chances 6 to 13; Inner-slot shots 12 to 22; Power-play goals 1 for 4 to 0 for 4; Power-play xG 0.70 to 1.38; xG off faceoffs 0.38 to 0.30; Faceoffs won 29 (49%) to 30 (51%); Faceoff impact +1.9% to −1.9%."
+  },
+  {
+   "png": "cards/2026020597_4.png",
+   "alt": "Stars 5, Flames 2. Every unblocked shot in order by period: Flames 38, Stars 56, with goals, best chances and power plays marked, and the score and win chance after each goal."
+  }
+ ]
+}

@@ -1,0 +1,140 @@
+{
+ "text": "Sabres 4, Penguins 3\n\nPittsburgh had 34 shots on goal to Buffalo's 21 and a 78% win chance late in the second. Open the graphic to see every shot in order.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Sabrehood #LetsGoPens",
+ "text_bsky": "Sabres 4, Penguins 3\n\nPittsburgh had 34 shots on goal to Buffalo's 21 and a 78% win chance late in the second. Open the graphic to see every shot in order.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Sabrehood #LetsGoPens",
+ "alt": "Graphic for Sabres 4, Penguins 3. Win chance after each goal, peaking at 78% for Pittsburgh with 1:42 left in the second. Deserve to Win grid of simulated scores: Pittsburgh 78.1%, Buffalo 21.9%. Rink map of goals and chances, team chance table, every shot in order. Three stars: Josh Doan, Rasmus Dahlin, Rutger McGroarty. Goalies: S. Murashov 17 of 21 saves, C. Ellis 31 of 34.",
+ "game_id": "2026020593",
+ "png": "2026020593.png",
+ "facts": {
+  "game_id": 2026020593,
+  "final": "Sabres 4, Penguins 3",
+  "winner": "Buffalo",
+  "loser": "Pittsburgh",
+  "home": "Pittsburgh",
+  "away": "Buffalo",
+  "game_of_the_night": false,
+  "records_after": {
+   "Buffalo": "19-13-5, 43 pts",
+   "Pittsburgh": "15-19-3, 33 pts"
+  },
+  "shots_on_goal": {
+   "Buffalo": 21,
+   "Pittsburgh": 34
+  },
+  "unblocked_shots": {
+   "Buffalo": 27,
+   "Pittsburgh": 49
+  },
+  "xg_no_empty_net": {
+   "Buffalo": 1.8,
+   "Pittsburgh": 3.49
+  },
+  "empty_net_goals": {
+   "Buffalo": 0,
+   "Pittsburgh": 0
+  },
+  "story_on_graphic": {
+   "headline": "The Sabres trailed for 9 minutes and came back to win",
+   "sentence": "The Penguins had the better chances, 3.49 xG to 1.80, but the Sabres scored four times on just 21 shots."
+  },
+  "xg_5v5": {
+   "Buffalo": 1.8,
+   "Pittsburgh": 2.07
+  },
+  "deserve_to_win_pct": {
+   "Buffalo": 21.9,
+   "Pittsburgh": 78.1
+  },
+  "pregame_win_chance_pct": {
+   "Buffalo": 44,
+   "Pittsburgh": 56
+  },
+  "loser_peak_win_chance": {
+   "pct": 78,
+   "when": "1:42 left in the second"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   71,
+   56,
+   36,
+   55,
+   76,
+   54,
+   17
+  ],
+  "offensive_zone_time_pct": {
+   "Buffalo": 33,
+   "Pittsburgh": 67
+  },
+  "faceoffs_won": {
+   "Buffalo": 26,
+   "Pittsburgh": 31
+  },
+  "faceoff_impact_win_chance_points_to_away": 2.1,
+  "power_plays_goals": {
+   "Buffalo": "2 (0)",
+   "Pittsburgh": "4 (0)"
+  },
+  "goalies": {
+   "PIT": [
+    {
+     "name": "S. Murashov",
+     "saves": 17,
+     "shots": 21,
+     "gsax": -2.2,
+     "pctile_vs_nhl_starts": 8
+    }
+   ],
+   "BUF": [
+    {
+     "name": "C. Ellis",
+     "saves": 31,
+     "shots": 34,
+     "gsax": 0.49,
+     "pctile_vs_nhl_starts": 60
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Josh Doan",
+    "team": "BUF",
+    "game_score": 1.86,
+    "line": "1 goal, 1 assist, 0.33 individual xG, 3 shots"
+   },
+   {
+    "name": "Rasmus Dahlin",
+    "team": "BUF",
+    "game_score": 1.52,
+    "line": "2 assists, 0.02 individual xG, 1 shot"
+   },
+   {
+    "name": "Rutger McGroarty",
+    "team": "PIT",
+    "game_score": 1.24,
+    "line": "1 goal, 0.57 individual xG, 3 shots"
+   }
+  ]
+ },
+ "headline": "Sabres 4, Penguins 3",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude",
+ "cards": [
+  {
+   "png": "cards/2026020593_1.png",
+   "alt": "Sabres 4, Penguins 3. Deserve to win: Penguins, 78%, with every shot replayed at its chance of going in. Grid of how often each score came up."
+  },
+  {
+   "png": "cards/2026020593_2.png",
+   "alt": "Sabres 4, Penguins 3. Rink map of every goal and big chance. Goals: McGroarty (Penguins), 1st 1:29, 18 feet, 14% chance; Zellweger (Sabres), 1st 5:24, 49 feet, 3% chance; Polin (Sabres), 2nd 3:02, 24 feet, 13% chance; Soderblom (Penguins), 2nd 4:31, 33 feet, 13% chance; Blankenburg (Penguins), 2nd 14:39, 58 feet, 3% chance; Doan (Sabres), 2nd 19:50, 18 feet, 20% chance; Benson (Sabres), 3rd 12:59, 11 feet, 19% chance."
+  },
+  {
+   "png": "cards/2026020593_3.png",
+   "alt": "Sabres 4, Penguins 3. The chances, Sabres then Penguins: xG (5-on-5) 1.80 to 2.07; xG (all) 1.80 to 3.49; Offensive zone 33.0% to 67.0%; Time in the lead 8:30 to 9:06; Best chances 2 to 3; Inner-slot shots 9 to 13; Power-play goals 0 for 2 to 0 for 4; Power-play xG 0.00 to 0.87; xG off faceoffs 0.23 to 0.13; Faceoffs won 26 (46%) to 31 (54%); Faceoff impact +2.1% to −2.1%."
+  },
+  {
+   "png": "cards/2026020593_4.png",
+   "alt": "Sabres 4, Penguins 3. Every unblocked shot in order by period: Sabres 27, Penguins 49, with goals, best chances and power plays marked, and the score and win chance after each goal."
+  }
+ ]
+}

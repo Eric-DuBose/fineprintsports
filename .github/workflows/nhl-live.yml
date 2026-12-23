@@ -16,10 +16,11 @@ on:
     - cron: "7,22,37,52 0-7 * * *"
   workflow_dispatch:
   pull_request:
-    paths: ["nhl/game/live.py", "nhl/game/recap.py", "nhl/game/gamedata.py", "nhl/game/league.py", "nhl/game/write_story.py", ".github/workflows/nhl-live.yml"]
+    paths: ["nhl/game/live.py", "nhl/game/recap.py", "nhl/game/gamedata.py", "nhl/game/league.py", "nhl/game/write_story.py", "visual/cards.py", "visual/phone/nhl_recap_cards.py", "visual/phone/recap_cards.py", ".github/workflows/nhl-live.yml"]
 
 permissions:
   contents: write
+  actions: write   # to start one retry after an X sign-in clash
 
 concurrency:
   group: nhl-live-${{ github.ref }}
@@ -33,6 +34,8 @@ jobs:
       next: ${{ steps.next.outputs.next }}
     steps:
       - uses: actions/checkout@v4
+        with:   # the newest main, not main as it was when this run was queued: else it rebuilds what the run before it just built
+          ref: ${{ github.event_name == 'pull_request' && github.ref || 'main' }}
 
       - uses: actions/setup-python@v5
         with:
@@ -74,9 +77,12 @@ jobs:
           NHL_TAG_STYLE: ${{ vars.NHL_TAG_STYLE || 'hashtags' }}
         run: |
           python nhl/game/live.py publish ${{ steps.c.outputs.ids }} 2>&1 | tee publish.log
-          echo "::notice title=publish::$(grep -E 'ready|HELD|wrote|no Claude|failed|retrying|fetched|  20' publish.log | tr '\n' ' ' | cut -c1-900)"
+          echo "::notice title=publish::$(grep -E 'ready|HELD|Phone cards|phone cards|wrote|no Claude|failed|retrying|fetched|  20' publish.log | tr '\n' ' ' | cut -c1-900)"
           if [ "${{ github.event_name }}" = pull_request ] && ! grep -q "^  2026020470" publish.log; then
             echo "::error title=publish::check game not ready: $(tail -c 900 publish.log | tr '\n' ' ')"; exit 1
+          fi
+          if [ "${{ github.event_name }}" = pull_request ]; then
+            python -c "import json;c=json.load(open('graphics/nhl/recaps/2026-12-05/2026020470.json'))['cards'];assert len(c)==4,c;print('4 phone cards')"
           fi
 
       - uses: actions/upload-artifact@v4
@@ -113,6 +119,7 @@ jobs:
     needs: build
     if: needs.build.outputs.next != ''
     runs-on: ubuntu-latest
+    environment: social-post   # its secrets are read when the job starts, not when the run was queued
     concurrency:
       group: social-post        # shared with post.yml and nfl-live.yml: X refresh tokens are single-use
       cancel-in-progress: false
@@ -141,10 +148,12 @@ jobs:
           X_CLIENT_ID: ${{ secrets.X_CLIENT_ID }}
           X_CLIENT_SECRET: ${{ secrets.X_CLIENT_SECRET }}
           X_REFRESH_TOKEN: ${{ secrets.X_REFRESH_TOKEN }}
+          X_REFRESH_TOKEN_FRESH: ${{ secrets.X_REFRESH_TOKEN_FRESH }}   # newest copy, read when the job starts
           BSKY_HANDLE: ${{ secrets.BSKY_HANDLE }}
           BSKY_APP_PASSWORD: ${{ secrets.BSKY_APP_PASSWORD }}
           CAN_SAVE_TOKEN: ${{ secrets.GH_PAT != '' && '1' || '0' }}
           NEW_REFRESH_FILE: ${{ runner.temp }}/x_refresh
+          X_SAVE_GH_TOKEN: ${{ secrets.GH_PAT }}   # saves X's new code the moment it is issued
         run: python social/post.py --kind nhl-game --date ${{ steps.n.outputs.date }} --game ${{ steps.n.outputs.game }} --mode ${{ vars.POST_MODE || 'dry' }}
 
       - name: Save X's new refresh token
@@ -152,8 +161,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GH_PAT }}
           F: ${{ runner.temp }}/x_refresh
-        run: |
-          if [ -s "$F" ]; then gh secret set X_REFRESH_TOKEN --repo "$GITHUB_REPOSITORY" < "$F"; echo "X token rotated and saved."; fi
+        run: bash social/save_x_token.sh "$F"
 
       - name: Record what went out
         if: always() && steps.n.outputs.game != '' && vars.POST_MODE == 'live'
@@ -170,3 +178,13 @@ jobs:
             done
             [ "$ok" = 1 ]
           fi
+
+      - name: X sign-in clash, go again now
+        # The sign-in token was already used by a job that posted while this run waited. A new run reads the new one.
+        # Once only: a retry (started by hand or by this step) never starts another.
+        if: failure() && github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -f "$RUNNER_TEMP/x_signin_failed" ] || exit 0
+          gh workflow run nhl-live.yml --repo "$GITHUB_REPOSITORY" --ref main && echo "::notice::X sign-in clash: started a new run"

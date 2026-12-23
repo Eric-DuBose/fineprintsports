@@ -15,11 +15,16 @@ and update `register.json` and this table in the same pull request.
 | nhl-standings | NHL Standings vs 3-2-1 | live | `build.py` | post.yml (built in chat) | yes |
 | nhl-tonight | NHL Tonight | live | `tonight.py` | post.yml (built in chat) | yes |
 | nhl-recap | NHL Game Recap | live | `nhl/game/recap.py` | nhl-live.yml | yes |
-| nhl-preview-pick | NHL Preview 1: The Pick | live | `visual/phone/nhl_preview_xg.py` | nhl-preview.yml |  |
-| nhl-preview-little | NHL Preview 2: Little Things | live | `visual/phone/nhl_preview_xg.py` | nhl-preview.yml |  |
-| nhl-preview-ladder | NHL Preview 3: Rank Ladder | live | `visual/phone/nhl_preview_xg.py` | nhl-preview.yml |  |
-| nhl-preview-special | NHL Preview 4: Special Teams | live | `visual/phone/nhl_preview_xg.py` | nhl-preview.yml |  |
-| nhl-roundup | NHL Roundup | live | `visual/phone/nhl_roundup.py` | nhl-preview.yml |  |
+| nhl-recap-card-1 | NHL Recap Card 1: Deserve to Win | live | `visual/phone/nhl_recap_cards.py` | nhl-live.yml | yes |
+| nhl-recap-card-2 | NHL Recap Card 2: Where They Scored | live | `visual/phone/nhl_recap_cards.py` | nhl-live.yml | yes |
+| nhl-recap-card-3 | NHL Recap Card 3: The Chances | live | `visual/phone/nhl_recap_cards.py` | nhl-live.yml | yes |
+| nhl-recap-card-4 | NHL Recap Card 4: Every Shot in Order | live | `visual/phone/nhl_recap_cards.py` | nhl-live.yml | yes |
+| nhl-preview-pick | NHL Preview 1: The Pick | live | `visual/phone/nhl_preview_cards.py` | nhl-preview.yml | yes |
+| nhl-preview-little | NHL Preview 2: Little Things | live | `visual/phone/nhl_preview_cards.py` | nhl-preview.yml | yes |
+| nhl-preview-ladder | NHL Preview 3: Where They Rank | live | `visual/phone/nhl_preview_cards.py` | nhl-preview.yml | yes |
+| nhl-preview-goalies | NHL Preview 4: The Goalies | live | `visual/phone/nhl_preview_cards.py` | nhl-preview.yml | yes |
+| nhl-preview-special | NHL Preview: Special Teams | retired | `visual/phone/nhl_preview_xg.py` | replaced by The Goalies, Dec 22 2026 |  |
+| nhl-roundup | NHL Roundup | not posting | `visual/phone/nhl_roundup.py` | was nhl-preview.yml |  |
 | nhl-deepdive-streak | Deep Dive: Streak | on call | `nhl/players/visuals.py` | by hand |  |
 | nhl-deepdive-stats | Deep Dive: Stat Sheet | on call | `nhl/players/visuals.py` | by hand |  |
 | nhl-deepdive-engines | Deep Dive: Engines | on call | `nhl/players/visuals.py` | by hand |  |
@@ -51,6 +56,10 @@ and update `register.json` and this table in the same pull request.
 | nba-standings | NBA Standings | live | `nba/standings.py` | nba-daily.yml, nba-post.yml | yes |
 | nba-tonight | NBA Tonight | live | `nba/tonight.py` | nba-daily.yml, nba-post.yml | yes |
 | nba-recap | NBA Game Recap | live | `nba/recap.py` | nba-live.yml | yes |
+| nba-recap-card-1 | NBA Recap Card 1: Score and Story | live | `visual/phone/nba_recap_cards.py` | nba-live.yml | yes |
+| nba-recap-card-2 | NBA Recap Card 2: Where the Points Came From | live | `visual/phone/nba_recap_cards.py` | nba-live.yml | yes |
+| nba-recap-card-3 | NBA Recap Card 3: Biggest Swings | live | `visual/phone/nba_recap_cards.py` | nba-live.yml | yes |
+| nba-recap-card-4 | NBA Recap Card 4: Deserved to Win | live | `visual/phone/nba_recap_cards.py` | nba-live.yml | yes |
 | calib-nba | NBA Calibration | on call |  |  |  |
 | site-nba-game | Site: NBA Game | site | `site/public/app/` | site-live.yml |  |
 | site-nba-standings | Site: NBA Standings | site | `site/public/app/` | site-live.yml |  |

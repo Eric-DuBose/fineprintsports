@@ -1,0 +1,149 @@
+{
+ "text": "Kings 9, Wild 3\n\nOur model had Minnesota at 61% before puck drop. After each goal, its win chance never got past that number. Open the graphic to see every swing.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #GoKingsGo #MNWild",
+ "text_bsky": "Kings 9, Wild 3\n\nOur model had Minnesota at 61% before puck drop. After each goal, its win chance never got past that number. Open the graphic to see every swing.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #GoKingsGo #MNWild",
+ "alt": "Kings 9, Wild 3 graphic. Los Angeles won. Minnesota's win chance after each goal, from 61% pregame to 0% at the end. Deserve to Win: Minnesota 79.3%, Los Angeles 20.7%, with a grid of simulated scores. Rink map of goals and chances, team chances table, every shot in order, three stars and both goalies.",
+ "game_id": "2026020598",
+ "png": "2026020598.png",
+ "facts": {
+  "game_id": 2026020598,
+  "final": "Kings 9, Wild 3",
+  "winner": "Los Angeles",
+  "loser": "Minnesota",
+  "home": "Minnesota",
+  "away": "Los Angeles",
+  "game_of_the_night": false,
+  "records_after": {
+   "Los Angeles": "15-17-3, 33 pts",
+   "Minnesota": "24-8-7, 55 pts"
+  },
+  "shots_on_goal": {
+   "Los Angeles": 25,
+   "Minnesota": 30
+  },
+  "unblocked_shots": {
+   "Los Angeles": 31,
+   "Minnesota": 52
+  },
+  "xg_no_empty_net": {
+   "Los Angeles": 2.12,
+   "Minnesota": 3.88
+  },
+  "empty_net_goals": {
+   "Los Angeles": 0,
+   "Minnesota": 0
+  },
+  "story_on_graphic": {
+   "headline": "The Kings never trailed and led for 54 minutes",
+   "sentence": "The Wild had the better chances, 3.88 xG to 2.12, but the Kings scored nine times on just 25 shots."
+  },
+  "xg_5v5": {
+   "Los Angeles": 1.55,
+   "Minnesota": 3.3
+  },
+  "deserve_to_win_pct": {
+   "Los Angeles": 20.7,
+   "Minnesota": 79.3
+  },
+  "pregame_win_chance_pct": {
+   "Los Angeles": 39,
+   "Minnesota": 61
+  },
+  "loser_never_topped_its_pregame_win_chance_pct": 61,
+  "win_chance_after_each_goal_home_pct": [
+   44,
+   60,
+   43,
+   27,
+   42,
+   25,
+   41,
+   24,
+   11,
+   3,
+   1,
+   0
+  ],
+  "offensive_zone_time_pct": {
+   "Los Angeles": 29,
+   "Minnesota": 71
+  },
+  "faceoffs_won": {
+   "Los Angeles": 24,
+   "Minnesota": 43
+  },
+  "faceoff_impact_win_chance_points_to_away": -1.5,
+  "power_plays_goals": {
+   "Los Angeles": "3 (3)",
+   "Minnesota": "2 (0)"
+  },
+  "goalies": {
+   "MIN": [
+    {
+     "name": "J. Wallstedt",
+     "saves": 12,
+     "shots": 16,
+     "gsax": -3.06,
+     "pctile_vs_nhl_starts": 2
+    },
+    {
+     "name": "F. Gustavsson",
+     "saves": 4,
+     "shots": 9,
+     "gsax": -3.82,
+     "pctile_vs_nhl_starts": null
+    }
+   ],
+   "LAK": [
+    {
+     "name": "A. Forsberg",
+     "saves": 27,
+     "shots": 30,
+     "gsax": 0.88,
+     "pctile_vs_nhl_starts": 70
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Adrian Kempe",
+    "team": "LAK",
+    "game_score": 4.22,
+    "line": "3 goals, 2 assists, 0.32 individual xG, 4 shots"
+   },
+   {
+    "name": "Alex Laferriere",
+    "team": "LAK",
+    "game_score": 3.54,
+    "line": "1 goal, 3 assists, 0.40 individual xG, 3 shots"
+   },
+   {
+    "name": "Artemi Panarin",
+    "team": "LAK",
+    "game_score": 3.22,
+    "line": "1 goal, 3 assists, 0.06 individual xG, 1 shot"
+   }
+  ]
+ },
+ "headline": "Kings 9, Wild 3",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude",
+ "cards": [
+  {
+   "png": "cards/2026020598_1.png",
+   "alt": "Kings 9, Wild 3. Deserve to win: Wild, 79%, with every shot replayed at its chance of going in. Grid of how often each score came up."
+  },
+  {
+   "png": "cards/2026020598_2.png",
+   "alt": "Kings 9, Wild 3. Rink map of every goal and big chance. Goals: Kempe (Kings), 1st 4:21, 32 feet, 6% chance; Hughes (Wild), 1st 7:19, 40 feet, 5% chance; Lee (Kings), 1st 9:12, 7 feet, 15% chance; Armia (Kings), 1st 13:00, 26 feet, 20% chance; Foligno (Wild), 1st 13:20, 1 feet, 86% chance; Laferriere (PP) (Kings), 1st 17:14, 22 feet, 13% chance; Bogosian (Wild), 1st 17:24, 69 feet, 1% chance; Kempe (PP) (Kings), 2nd 0:34, 7 feet, 17% chance; Byfield (Kings), 2nd 6:11, 8 feet, 17% chance; Perry (PP) (Kings), 2nd 14:51, 20 feet, 22% chance; Panarin (Kings), 2nd 19:15, 13 feet, 6% chance; Kempe (Kings), 3rd 3:34, 32 feet, 9% chance."
+  },
+  {
+   "png": "cards/2026020598_3.png",
+   "alt": "Kings 9, Wild 3. The chances, Kings then Wild: xG (5-on-5) 1.55 to 3.30; xG (all) 2.12 to 3.88; Offensive zone 29.2% to 70.8%; Time in the lead 53:46 to 0:00; Best chances 7 to 7; Inner-slot shots 6 to 13; Power-play goals 3 for 3 to 0 for 2; Power-play xG 0.51 to 0.47; xG off faceoffs 0.03 to 0.17; Faceoffs won 24 (36%) to 43 (64%); Faceoff impact −1.5% to +1.5%."
+  },
+  {
+   "png": "cards/2026020598_4.png",
+   "alt": "Kings 9, Wild 3. Every unblocked shot in order by period: Kings 31, Wild 52, with goals, best chances and power plays marked, and the score and win chance after each goal."
+  }
+ ]
+}

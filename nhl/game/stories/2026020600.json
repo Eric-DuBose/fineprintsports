@@ -1,0 +1,25 @@
+{
+ "fine_print": "Anaheim had the better chances, 3.07 expected goals (xG) to 2.77, and Ville Husso stopped 23 of 24 shots. The box score shows a 3-1 win, but the chances were closer than that margin.",
+ "vt": "Replaying every shot at league-average goaltending, Anaheim wins 55.6% of the time. The Ducks scored twice on 3.07 expected goals, and Husso saved 1.8 goals above expected.",
+ "post": "Our model had Vegas at 58% before puck drop. Vegas never topped that during the game. Cutter Gauthier scored twice in the first period.",
+ "alt": "Recap graphic for Anaheim 3, Vegas 1. Win chance for Anaheim (home) after each goal: 60%, 77%, 62%, then 100% after the empty-net goal. Deserve to Win: Anaheim 55.6%, Vegas 44.4%, with a grid of simulated scores. Also shown: a rink map of goals and chances, a table of team chances, every shot in order, three stars (Cutter Gauthier, Ville Husso, Carter Hart), and goalie lines: Husso 23 of 24, Hart 27 of 29.",
+ "calls": [
+  [
+   "58%",
+   "Vegas pregame win chance, never topped during the game"
+  ],
+  [
+   "47-34",
+   "Unblocked shot attempts, Anaheim over Vegas"
+  ],
+  [
+   "+1.8",
+   "Goals saved above expected by Ville Husso, 23 of 24 shots"
+  ],
+  [
+   "3",
+   "Anaheim goals: Gauthier 2, Leo Carlsson 1 into an empty net"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

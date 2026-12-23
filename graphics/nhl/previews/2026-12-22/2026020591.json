@@ -1,0 +1,66 @@
+{
+ "game_id": 2026020591,
+ "date": "2026-12-22",
+ "game": "BOS@NYI",
+ "platforms": [
+  "bluesky"
+ ],
+ "start_utc": "2026-12-23 00:00:00+00:00",
+ "posts": [
+  {
+   "png": "out/preview/2026-12-22_BOS_at_NYI/cards/pick_1.png",
+   "alt": "Boston 19-16-1 at NY Islanders 17-12-7. Modeled winner: Boston, 52.3%. Likeliest final: Boston 3-2. Grid of every final score per 100 simulated games.",
+   "text": "Bruins at Islanders, 7:00 PM ET at UBS Arena. Boston has lost 3 straight and allowed 14 goals in them. The Islanders' goalies have stopped 25.7 more goals than average, best in the league.\n#NHLBruins #Isles #NHL",
+   "text_bsky": "Bruins at Islanders, 7:00 PM ET at UBS Arena. Boston has lost 3 straight and allowed 14 goals in them. The Islanders' goalies have stopped 25.7 more goals than average, best in the league.\n#NHLBruins #Isles #NHL",
+   "more": [
+    [
+     "out/preview/2026-12-22_BOS_at_NYI/cards/little_1.png",
+     "This season, Boston then NY Islanders, with league rank. Wins after trailing: 10 (5th), 5 (27th); Record allowing first: 9-11-0 (7th), 3-9-3 (27th); Record scoring first: 10-5-1 (20th), 14-3-4 (13th); 3rd-period goal margin: +13 (4th), -2 (18th); Record in one-goal games: 5-1-1 (3rd), 11-3-7 (14th); Record after a loss: 8-8-0 (21st), 12-3-4 (5th); Shorthanded goals: 0 (29th), 7 (1st); Net power plays drawn: -17 (28th), -6 (20th)."
+    ],
+    [
+     "out/preview/2026-12-22_BOS_at_NYI/cards/ladder_1.png",
+     "League rank of 32, Boston then NY Islanders. Shots: 49.4% (18th), 48.7% (21st); Chances: 50.1% (15th), 48.7% (19th); Best chances: 50.9% (13th), 50.5% (16th); Goals: 52.3% (11th), 51.5% (14th); Power play: 23.8% (13th), 15.8% (30th); Penalty kill: 79.2% (13th), 80.8% (8th); Goals saved: +8.9 (6th), +25.7 (1st)."
+    ],
+    [
+     "out/preview/2026-12-22_BOS_at_NYI/cards/goalies_1.png",
+     "The goalies. Expected starters, not confirmed. Jeremy Swayman, Boston: save percentage 0.886, +0.5 goals saved vs. expected (31st of 64), -6.2 over the last 10 games. Ilya Sorokin, NY Islanders: save percentage 0.918, +17.3 goals saved vs. expected (1st of 64), +8.1 over the last 10 games."
+    ]
+   ]
+  }
+ ],
+ "built_utc": "2026-12-22T22:14:18.754334+00:00",
+ "status": "auto",
+ "needs_review": [],
+ "facts": {
+  "pick": "BOS 52%",
+  "final": "3-2",
+  "model": "v3"
+ },
+ "copy": {
+  "day": "Tue Dec 22",
+  "when": "Tonight · 7:00 PM ET · NY Islanders · ESPN+",
+  "headline_card": "Boston has allowed 14 goals in its last 3",
+  "v2_pick_line": "All 3 were losses, and Boston is 3-7 in its last 10. It won all 3 meetings with the Islanders last season.",
+  "little_keys": [
+   "comeback_wins",
+   "win_allowing_first",
+   "win_scoring_first",
+   "p3_diff",
+   "one_goal",
+   "after_loss",
+   "shg_for",
+   "pen_diff"
+  ],
+  "v2_little_title": "Boston has 10 comeback wins, NYI has 5",
+  "v2_little_line": "The Islanders are 3-9-3 when they allow the first goal, 27th. Boston is 9-11-0 in that spot.",
+  "v2_ladder_title": "NYI goalies rank 1st, power play ranks 30th",
+  "v2_ladder_line": "The Islanders are 19th in share of 5-on-5 chances but 14th in share of goals. Their power play is 30th at 15.8%, Boston's 13th at 23.8%.",
+  "v2_goalies_title": "Sorokin is 17.3 above average, Swayman 0.5",
+  "post": {
+   "text": "Bruins at Islanders, 7:00 PM ET at UBS Arena. Boston has lost 3 straight and allowed 14 goals in them. The Islanders' goalies have stopped 25.7 more goals than average, best in the league.",
+   "text_bsky": "Bruins at Islanders, 7:00 PM ET at UBS Arena. Boston has lost 3 straight and allowed 14 goals in them. The Islanders' goalies have stopped 25.7 more goals than average, best in the league."
+  },
+  "hashtags": "#NHLBruins #Isles",
+  "written_by": "claude-sonnet-5-5"
+ }
+}

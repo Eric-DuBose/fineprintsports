@@ -1,0 +1,20 @@
+{
+  "x": "https://x.com/i/status/2135578869704876126",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5cmw25ox42d",
+  "updated_at": "2026-12-23T03:30:56.889692+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Story says \"the better chances\" but the graphic's own headline already covers that, and the closer \"Open the graphic for...\" is a generic call to action rather than a hook.",
+      "The facts hold a more specific, checkable hook: the Blues led for 52 minutes and never trailed, Tampa Bay outshot nothing but tied it at 19:09 of the third, and both goalies were strong (Hofer 29 of 30, Vasilevskiy 31 of 32).",
+      "Rewrote to give a specific hook with checkable numbers and to avoid restating the head, expected goals, or model terms.",
+      "rewrite rejected: number 51 not in the caption, facts or alt text",
+      "Earlier rewrite used '51 seconds left', which is not in the facts. The goal time is 3rd 19:09, so that number can't be used.",
+      "Original story is generic and its second sentence is a to-do ('Open the graphic for...') rather than a hook. 'Tampa Bay had the better chances and still lost' is true, but the better hook is the goalies: Hofer stopped 29 of 30 and Vasilevskiy 31 of 32, and the Blues led from the 1st period until the late tying goal.",
+      "Facts support Tampa Bay as the team with the better chances (68% in the graphic, 4.55 to 3.41 xG); that stays out of the story as model numbers."
+    ],
+    "before": "Blues 2, Lightning 1 (SO)\n\nTampa Bay had the better chances and still lost. Open the graphic for the rink map of every shot and both goalies' numbers.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #STLBlues #GoBolts",
+    "after": "Blues 2, Lightning 1 (SO)\n\nJoel Hofer stopped 29 of 30 shots and Andrei Vasilevskiy stopped 31 of 32. Tampa Bay tied it late in the third, but St. Louis won the shootout.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #STLBlues #GoBolts",
+    "model": "claude-sonnet-5-5"
+  }
+}

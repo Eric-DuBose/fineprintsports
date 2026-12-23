@@ -34,7 +34,7 @@
   "name": "NHL Game Recap",
   "group": "NHL",
   "state": "live",
-  "what": "One 8.5 x 11 page per final: how it swung, Deserve to win grid, shot rink, team chances, every shot, three stars, goaltenders. Layout approved Dec 22 2026.",
+  "what": "One 8.5 x 11 page per final: how it swung, Deserve to win grid, shot rink, team chances, every shot, three stars, goaltenders. Layout approved Dec 22 2026. Saved for every game; the four cards post.",
   "script": "nhl/game/recap.py",
   "runs": "nhl-live.yml",
   "size": [
@@ -45,18 +45,78 @@
   "latest_seen": "graphics/nhl/recaps/2026-12-20/2026020580.png"
  },
  {
+  "id": "nhl-recap-card-1",
+  "name": "NHL Recap Card 1: Deserve to Win",
+  "group": "NHL",
+  "state": "live",
+  "what": "Percentage and the grid of simulated scores, real final boxed.",
+  "script": "visual/phone/nhl_recap_cards.py",
+  "runs": "nhl-live.yml",
+  "size": [
+   1080,
+   1440
+  ],
+  "locked": true,
+  "latest_seen": "project files"
+ },
+ {
+  "id": "nhl-recap-card-2",
+  "name": "NHL Recap Card 2: Where They Scored",
+  "group": "NHL",
+  "state": "live",
+  "what": "Rink map and every goal with distance and chance.",
+  "script": "visual/phone/nhl_recap_cards.py",
+  "runs": "nhl-live.yml",
+  "size": [
+   1080,
+   1440
+  ],
+  "locked": true,
+  "latest_seen": "project files"
+ },
+ {
+  "id": "nhl-recap-card-3",
+  "name": "NHL Recap Card 3: The Chances",
+  "group": "NHL",
+  "state": "live",
+  "what": "Eleven team numbers, each with one comparison.",
+  "script": "visual/phone/nhl_recap_cards.py",
+  "runs": "nhl-live.yml",
+  "size": [
+   1080,
+   1440
+  ],
+  "locked": true,
+  "latest_seen": "project files"
+ },
+ {
+  "id": "nhl-recap-card-4",
+  "name": "NHL Recap Card 4: Every Shot in Order",
+  "group": "NHL",
+  "state": "live",
+  "what": "Shots by period, then score and win chance after each goal.",
+  "script": "visual/phone/nhl_recap_cards.py",
+  "runs": "nhl-live.yml",
+  "size": [
+   1080,
+   1440
+  ],
+  "locked": true,
+  "latest_seen": "project files"
+ },
+ {
   "id": "nhl-preview-pick",
   "name": "NHL Preview 1: The Pick",
   "group": "NHL",
   "state": "live",
-  "what": "Featured game card with the pick and a grid of simulated finals.",
-  "script": "visual/phone/nhl_preview_xg.py",
+  "what": "Modeled winner, win chance, likeliest final, and every final per 100 simulated games.",
+  "script": "visual/phone/nhl_preview_cards.py",
   "runs": "nhl-preview.yml",
   "size": [
    1080,
    1350
   ],
-  "locked": false,
+  "locked": true,
   "latest_seen": "project files"
  },
  {
@@ -64,39 +124,54 @@
   "name": "NHL Preview 2: Little Things",
   "group": "NHL",
   "state": "live",
-  "what": "Second card of the featured game thread.",
-  "script": "visual/phone/nhl_preview_xg.py",
+  "what": "Eight habits that tell this game's story, with league ranks.",
+  "script": "visual/phone/nhl_preview_cards.py",
   "runs": "nhl-preview.yml",
   "size": [
    1080,
    1350
   ],
-  "locked": false,
+  "locked": true,
   "latest_seen": "project files"
  },
  {
   "id": "nhl-preview-ladder",
-  "name": "NHL Preview 3: Rank Ladder",
+  "name": "NHL Preview 3: Where They Rank",
   "group": "NHL",
   "state": "live",
-  "what": "League ranks for both teams on a ladder.",
-  "script": "visual/phone/nhl_preview_xg.py",
+  "what": "League rank for seven stats, with the number and last-10 arrow.",
+  "script": "visual/phone/nhl_preview_cards.py",
   "runs": "nhl-preview.yml",
   "size": [
    1080,
    1350
   ],
-  "locked": false,
+  "locked": true,
+  "latest_seen": "project files"
+ },
+ {
+  "id": "nhl-preview-goalies",
+  "name": "NHL Preview 4: The Goalies",
+  "group": "NHL",
+  "state": "live",
+  "what": "Goals saved against an average goalie, start by start, plus four season numbers.",
+  "script": "visual/phone/nhl_preview_cards.py",
+  "runs": "nhl-preview.yml",
+  "size": [
+   1080,
+   1350
+  ],
+  "locked": true,
   "latest_seen": "project files"
  },
  {
   "id": "nhl-preview-special",
-  "name": "NHL Preview 4: Special Teams",
+  "name": "NHL Preview: Special Teams",
   "group": "NHL",
-  "state": "live",
+  "state": "retired",
   "what": "Power play against penalty kill for both teams.",
   "script": "visual/phone/nhl_preview_xg.py",
-  "runs": "nhl-preview.yml",
+  "runs": "replaced by The Goalies, Dec 22 2026",
   "size": [
    1080,
    1350
@@ -108,10 +183,10 @@
   "id": "nhl-roundup",
   "name": "NHL Roundup",
   "group": "NHL",
-  "state": "live",
-  "what": "Text card with picks for the rest of the night's games.",
+  "state": "not posting",
+  "what": "The pick for each of the rest of the night's games. Left out by Eric Dec 22 2026.",
   "script": "visual/phone/nhl_roundup.py",
-  "runs": "nhl-preview.yml",
+  "runs": "was nhl-preview.yml",
   "size": [
    1080,
    1350
@@ -304,7 +379,7 @@
   "name": "NBA Game Recap",
   "group": "NBA",
   "state": "live",
-  "what": "One page per final: swings, Deserved to win, how rare the game was, court heatmap and rotation.",
+  "what": "One page per final: swings, Deserved to win, how rare the game was, court heatmap and rotation. Saved for every game; the four cards post.",
   "script": "nba/recap.py",
   "runs": "nba-live.yml",
   "size": [
@@ -313,6 +388,66 @@
   ],
   "locked": true,
   "latest_seen": "graphics/nba/2026-12-20/NBA Recap OKC at ATL.png"
+ },
+ {
+  "id": "nba-recap-card-1",
+  "name": "NBA Recap Card 1: Score and Story",
+  "group": "NBA",
+  "state": "live",
+  "what": "Score, story, win chance, Deserved to win and best games.",
+  "script": "visual/phone/nba_recap_cards.py",
+  "runs": "nba-live.yml",
+  "size": [
+   1080,
+   1440
+  ],
+  "locked": true,
+  "latest_seen": "project files"
+ },
+ {
+  "id": "nba-recap-card-2",
+  "name": "NBA Recap Card 2: Where the Points Came From",
+  "group": "NBA",
+  "state": "live",
+  "what": "Court map and points by zone.",
+  "script": "visual/phone/nba_recap_cards.py",
+  "runs": "nba-live.yml",
+  "size": [
+   1080,
+   1440
+  ],
+  "locked": true,
+  "latest_seen": "project files"
+ },
+ {
+  "id": "nba-recap-card-3",
+  "name": "NBA Recap Card 3: Biggest Swings",
+  "group": "NBA",
+  "state": "live",
+  "what": "Win chance chart and the four plays that moved it most.",
+  "script": "visual/phone/nba_recap_cards.py",
+  "runs": "nba-live.yml",
+  "size": [
+   1080,
+   1440
+  ],
+  "locked": true,
+  "latest_seen": "project files"
+ },
+ {
+  "id": "nba-recap-card-4",
+  "name": "NBA Recap Card 4: Deserved to Win",
+  "group": "NBA",
+  "state": "live",
+  "what": "Replay curve, expected points and shooting swing.",
+  "script": "visual/phone/nba_recap_cards.py",
+  "runs": "nba-live.yml",
+  "size": [
+   1080,
+   1440
+  ],
+  "locked": true,
+  "latest_seen": "project files"
  },
  {
   "id": "nfl-standings",

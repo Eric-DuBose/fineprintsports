@@ -16,10 +16,11 @@ on:
     - cron: "*/10 0-8 * * *"     # 7 PM-3 AM ET: the night slate
   workflow_dispatch:
   pull_request:
-    paths: ["nba/live.py", "nba/write_story.py", "nba/recap.py", "nba/models.py", "nba/parse.py", "nba/tonight.py", "nba/ref/replay_rates_*.json", "nba/data/xmargin.csv", ".github/workflows/nba-live.yml"]
+    paths: ["nba/live.py", "nba/write_story.py", "nba/recap.py", "nba/models.py", "nba/parse.py", "nba/tonight.py", "nba/ref/replay_rates_*.json", "nba/data/xmargin.csv", "visual/cards.py", "visual/phone/nba_recap_cards.py", "visual/phone/recap_cards.py", ".github/workflows/nba-live.yml"]
 
 permissions:
   contents: write
+  actions: write   # to start one retry after an X sign-in clash
 
 concurrency:
   group: nba-live-${{ github.ref }}
@@ -33,6 +34,8 @@ jobs:
       next: ${{ steps.next.outputs.next }}
     steps:
       - uses: actions/checkout@v4
+        with:   # the newest main, not main as it was when this run was queued: else it rebuilds what the run before it just built
+          ref: ${{ github.event_name == 'pull_request' && github.ref || 'main' }}
 
       - uses: actions/setup-python@v5
         with:
@@ -78,12 +81,15 @@ jobs:
       - name: Render, write copy, check
         if: steps.c.outputs.ids != ''
         env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ github.event_name != 'pull_request' && secrets.ANTHROPIC_API_KEY || '' }}   # no paid calls on PR checks
         run: |
           python nba/live.py publish ${{ steps.c.outputs.ids }} 2>&1 | tee publish.log
-          echo "::notice title=publish::$(grep -E 'ready|HELD|wrote|overlap|no Claude|failed|retrying' publish.log | tr '\n' ' ' | cut -c1-900)"
+          echo "::notice title=publish::$(grep -E 'ready|HELD|Phone cards|phone cards|wrote|overlap|no Claude|failed|retrying' publish.log | tr '\n' ' ' | cut -c1-900)"
           if [ "${{ github.event_name }}" = pull_request ] && ! grep -q "^  401937099" publish.log; then
             echo "::error title=publish::check game not ready: $(tail -c 900 publish.log | tr '\n' ' ')"; exit 1
+          fi
+          if [ "${{ github.event_name }}" = pull_request ]; then
+            python -c "import json,glob;c=json.load(open(glob.glob('graphics/nba/20*/401937099.json')[0]))['cards'];assert len(c)==4,c;print('4 phone cards')"
           fi
           git checkout -- nba/data
 
@@ -93,6 +99,7 @@ jobs:
           name: nba-live-${{ github.run_id }}
           path: |
             graphics/nba/20*/*.png
+            graphics/nba/20*/cards/*.png
             graphics/nba/20*/*.json
             nba/stories/*.json
           if-no-files-found: ignore
@@ -105,7 +112,12 @@ jobs:
           git add graphics/nba/20* nba/stories
           if ! git diff --cached --quiet; then
             git commit -m "NBA live recaps $(TZ=America/New_York date +%F)"
-            for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && break; sleep 5; done
+            ok=0
+            for n in 1 2 3 4 5 6; do   # main moves fast (many workflows push); retry so a record is never lost
+              if git pull --rebase origin main && git push origin HEAD:main; then ok=1; break; fi
+              sleep $((n * 4))
+            done
+            [ "$ok" = 1 ]
           fi
 
       - name: Anything waiting to post?
@@ -117,6 +129,7 @@ jobs:
     needs: build
     if: needs.build.outputs.next != ''
     runs-on: ubuntu-latest
+    environment: social-post   # its secrets are read when the job starts, not when the run was queued
     concurrency:
       group: social-post        # shared with post.yml and nfl-live.yml: X refresh tokens are single-use
       cancel-in-progress: false
@@ -145,10 +158,12 @@ jobs:
           X_CLIENT_ID: ${{ secrets.X_CLIENT_ID }}
           X_CLIENT_SECRET: ${{ secrets.X_CLIENT_SECRET }}
           X_REFRESH_TOKEN: ${{ secrets.X_REFRESH_TOKEN }}
+          X_REFRESH_TOKEN_FRESH: ${{ secrets.X_REFRESH_TOKEN_FRESH }}   # newest copy, read when the job starts
           BSKY_HANDLE: ${{ secrets.BSKY_HANDLE }}
           BSKY_APP_PASSWORD: ${{ secrets.BSKY_APP_PASSWORD }}
           CAN_SAVE_TOKEN: ${{ secrets.GH_PAT != '' && '1' || '0' }}
           NEW_REFRESH_FILE: ${{ runner.temp }}/x_refresh
+          X_SAVE_GH_TOKEN: ${{ secrets.GH_PAT }}   # saves X's new code the moment it is issued
         run: python social/post.py --kind nba --date ${{ steps.n.outputs.date }} --game ${{ steps.n.outputs.game }} --mode ${{ vars.POST_MODE || 'dry' }}
 
       - name: Save X's new refresh token
@@ -156,8 +171,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GH_PAT }}
           F: ${{ runner.temp }}/x_refresh
-        run: |
-          if [ -s "$F" ]; then gh secret set X_REFRESH_TOKEN --repo "$GITHUB_REPOSITORY" < "$F"; echo "X token rotated and saved."; fi
+        run: bash social/save_x_token.sh "$F"
 
       - name: Record what went out
         if: always() && steps.n.outputs.game != '' && vars.POST_MODE == 'live'
@@ -167,5 +181,20 @@ jobs:
             git config user.email "actions@users.noreply.github.com"
             git add graphics/posted
             git commit -m "Posted nba ${{ steps.n.outputs.game }}"
-            for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && break; sleep 5; done
+            ok=0
+            for n in 1 2 3 4 5 6; do   # main moves fast (many workflows push); retry so a record is never lost
+              if git pull --rebase origin main && git push origin HEAD:main; then ok=1; break; fi
+              sleep $((n * 4))
+            done
+            [ "$ok" = 1 ]
           fi
+
+      - name: X sign-in clash, go again now
+        # The sign-in token was already used by a job that posted while this run waited. A new run reads the new one.
+        # Once only: a retry (started by hand or by this step) never starts another.
+        if: failure() && github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -f "$RUNNER_TEMP/x_signin_failed" ] || exit 0
+          gh workflow run nba-live.yml --repo "$GITHUB_REPOSITORY" --ref main && echo "::notice::X sign-in clash: started a new run"

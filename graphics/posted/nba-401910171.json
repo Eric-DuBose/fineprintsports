@@ -1,0 +1,22 @@
+{
+  "x": "https://x.com/i/status/2135620720105271330",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5cw7haw7m2n",
+  "updated_at": "2026-12-23T06:17:16.275293+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "The story repeats the deck almost word for word, so it adds nothing beyond what the graphic already says.",
+      "\"Then it led for 43 of 48 minutes\" matches the kicker, but the 34% chance and 4-point deficit come from the graphic's own deck. The story should open the graphic with a fresh, checkable detail.",
+      "The graphic shows a stronger hook that a fan can check: Dallas shot 54% to Golden State's 45% and made 16 of 22 free throws, while Golden State took 100 shots to Dallas's 87.",
+      "rewrite rejected: number 54 not in the caption, facts or alt text",
+      "rewrite rejected: number 45 not in the caption, facts or alt text",
+      "Story repeats the deck almost word for word (down 4 with 10:15 left, 34%, led 43 of 48 minutes), so it adds no hook beyond the graphic's own summary line.",
+      "The earlier rewrite used 54% and 45%, which are in the graphic but not in the caption, facts or alt text, so code rejected them. This rewrite uses only numbers from the caption, facts and alt text.",
+      "Facts show Warriors had 100 shots and 18 offensive rebounds, but those are not in the facts file, so they are not used. The new hook uses the 22 to 16 free throw edge only if checkable; it is not in facts, so it is left out.",
+      "Hook now uses the fact that this was Dallas's biggest deficit of the night, which is in the facts (how_rare: biggest deficit was 4) and the 8-point lead with 5:00 left, which Golden State never cut into."
+    ],
+    "before": "Mavericks 128, Warriors 118\n\nDallas was down 4 with 10:15 left in the first, and our model gave it a 34% chance. Then it led for 43 of 48 minutes.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #MFFL #DubNation",
+    "after": "Mavericks 128, Warriors 118\n\nFour points was the most Dallas trailed all night, and that was early in the first. The Mavericks were up 8 with 5:00 left and the Warriors never cut into it.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #MFFL #DubNation",
+    "model": "claude-sonnet-5-5"
+  }
+}

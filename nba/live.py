@@ -149,7 +149,7 @@ def publish(ids):
     for gid in ids:
         if gid not in games.index:
             print(f"{gid}: not in the season tables (download failed?)"); continue
-        r = run([sys.executable, "nba/recap.py", gid])
+        r = run([sys.executable, "nba/recap.py", gid, "--cards"])
         if r.returncode == 3:   # recap.py held it: the play-by-play does not add up to the official final
             day = str((pd.to_datetime(games.loc[gid, "date"]) - pd.Timedelta(hours=5)).date())
             (GFX / day).mkdir(parents=True, exist_ok=True)
@@ -162,7 +162,7 @@ def publish(ids):
         hand = (ROOT / f"stories/{gid}.json").exists()
         if not hand:
             if run([sys.executable, "nba/write_story.py", gid]).returncode == 0:
-                r = run([sys.executable, "nba/recap.py", gid])
+                r = run([sys.executable, "nba/recap.py", gid, "--cards"])
             else:
                 print(f"{gid}: no Claude copy, posting with the automatic copy")
         cap = caption(gid)
@@ -179,6 +179,9 @@ def publish(ids):
         bad = [k for k, ok in checks.items() if not ok]
         cap.update(png=png.name, status="held: " + ", ".join(bad) if bad else "auto")
         (GFX / day).mkdir(parents=True, exist_ok=True)
+        sys.path.insert(0, str(REPO))
+        from visual.phone import recap_cards
+        cap["cards"] = recap_cards.publish(ROOT / f"raw/cards/{gid}.json", GFX / day, gid)   # these post; the full page is still saved
         (GFX / day / f"{gid}.json").write_text(json.dumps(cap, indent=1, ensure_ascii=False) + "\n")
         if bad:
             print(f"{gid}: HELD, failed checks: {', '.join(bad)}"); continue
@@ -188,6 +191,8 @@ def publish(ids):
 
 def next_post():
     """Oldest checked recap not yet posted, Game of the Night first within a day. One per run."""
+    sys.path.insert(0, str(REPO / "social"))
+    from fresh import finished, pick
     due = []
     for c in sorted(GFX.glob("20*/*.json")):
         try:
@@ -199,12 +204,12 @@ def next_post():
             done = json.loads(mk.read_text()) if mk.exists() else {}
         except json.JSONDecodeError:
             done = {}
-        if cap.get("status") != "auto" or (done.get("x") and done.get("bluesky")):
-            continue   # a recap missing one platform stays due: post.py only fills the missing one
+        if cap.get("status") != "auto" or finished(done, c.parent.name):
+            continue   # a recap missing one platform stays due (X only while it's current): post.py fills the missing one
         if dt.date.fromisoformat(c.parent.name) < dt.date.today() - dt.timedelta(days=2):
             continue
         due.append((bool(done), c.parent.name, not cap.get("gotn"), c.stem))  # never-posted first
-    print(f"{min(due)[3]} {min(due)[1]}" if due else "")
+    print("{3} {1}".format(*pick(due)) if due else "")
 
 
 if __name__ == "__main__":

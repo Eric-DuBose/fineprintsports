@@ -1,11 +1,10 @@
-# Builds fineprintsports.com and checks every internal link. Deploys nothing (the site isn't live yet).
+# Builds fineprintsports.com and checks every internal link on pull requests (the merge check). Deploys nothing.
+# No push trigger (Eric, Dec 22 2026): the site is built and published once a day by site-live.yml at 11 AM ET, plus a
+# manual run of site-live.yml when Eric asks to see a change sooner. Desk graphics committed to main no longer start builds.
 name: Website build
 
 on:
   pull_request:
-    paths: ["site/**", "graphics/**", "brand.py", ".github/workflows/site.yml"]
-  push:
-    branches: [main]
     paths: ["site/**", "graphics/**", "brand.py", ".github/workflows/site.yml"]
   workflow_dispatch:
 

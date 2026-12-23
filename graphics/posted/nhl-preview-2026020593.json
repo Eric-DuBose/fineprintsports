@@ -1,0 +1,28 @@
+{
+  "bluesky": [
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5c3bv6qzk2q"
+  ],
+  "bsky_refs": [
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n5c3bv6qzk2q",
+      "cid": "bafyreif4nl5zfejpo3rporuuubnlke6n5v5qnhe3wt6artfjwjj6naxnqq"
+    }
+  ],
+  "bluesky_done": true,
+  "updated_at": "2026-12-22T22:15:27.048213+00:00",
+  "copy_editor": [
+    {
+      "verdict": "FIX",
+      "problems": [
+        "Pittsburgh's '6-3-1 in its last 10' is not in the facts or the graphic. Pittsburgh's record is 15-18-3 and no last-10 record is given, so it can't be checked. The graphic gives Buffalo's last 10 as 7-2-1, not Pittsburgh's.",
+        "Story repeats the matchup and time already in the graphic subhead ('Sabres at Penguins, 7:00 PM ET'), and the venue/time belong in the head or foot.",
+        "'4 of them in overtime' is not supported by the recent results: the five wins are 5-2, 4-3, 4-3, 4-3 and 3-2 and none is marked as overtime. It is only in the graphic headline, so it can't be checked against the facts and is cut here.",
+        "The Nov 27 6-3 result repeats the graphic's own subhead line, so it adds nothing new for the reader.",
+        "Preview rules say no pick, favorite, odds or model, so the story keeps to streak, stakes and the schedule."
+      ],
+      "before": "Sabres at Penguins, 7:00 PM ET at PPG Paints Arena. Buffalo has won 5 straight, 4 of them in overtime. Pittsburgh won 6-3 in Buffalo on Nov 27 and is 6-3-1 in its last 10.\n#Sabrehood #LetsGoPens #NHL",
+      "after": "Buffalo has won 5 straight and is 7-2-1 in its last 10. A win would put the Sabres past Montreal into 4th in the Atlantic if the Canadiens lose. Pittsburgh won 6-3 in Buffalo on Nov 27.\n\n#Sabrehood #LetsGoPens #NHL",
+      "model": "claude-sonnet-5-5"
+    }
+  ]
+}

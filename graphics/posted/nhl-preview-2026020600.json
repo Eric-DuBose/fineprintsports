@@ -1,0 +1,28 @@
+{
+  "bluesky": [
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5caqfcxiy2j"
+  ],
+  "bsky_refs": [
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n5caqfcxiy2j",
+      "cid": "bafyreifkdq6yjpdemog7enocgxlfoamwjid2lm4dpmfpgkzkgbxofcurmi"
+    }
+  ],
+  "bluesky_done": true,
+  "updated_at": "2026-12-22T23:53:02.446872+00:00",
+  "copy_editor": [
+    {
+      "verdict": "FIX",
+      "problems": [
+        "The graphic shows a modeled winner, 54.1% and a likeliest final, but the facts' preview rules say captions must not name a pick, favorite, odds, win chance, projected score or the model. The story itself avoids these, so that part is fine.",
+        "'Anaheim has scored 18 more goals than its chances suggest' is model-derived. The 18 comes from the graphic headline but is not in the facts, so it can't be checked as a plain stat. The headline also reads oddly for a casual fan.",
+        "'its goalies are 31st in saves' is wrong. The 31st rank is for goals saved above expected (-20.1), not saves. It reads as a plain save ranking, which the data does not show.",
+        "'Vegas has drawn 25 more power plays than it has given' is correct (+25, 1st), but the story has no stakes or start hook, and the opener 'Vegas at Anaheim, 9:30 ET at Honda Center' repeats the head and listing.",
+        "Rewrite uses checkable facts: Anaheim won 4-3 in Vegas on Oct 2, Vegas beat Carolina 4-1 last night, Ducks need a point to pass Seattle for 4th in the Pacific."
+      ],
+      "before": "Vegas at Anaheim, 9:30 ET at Honda Center. Anaheim has scored 18 more goals than its chances suggest, and its goalies are 31st in saves. Vegas has drawn 25 more power plays than it has given.\n#VegasBorn #FlyTogether #NHL",
+      "after": "Anaheim won 4-3 in Vegas on Oct 2 but has lost its last two. Vegas has drawn 25 more power plays than it has taken penalties, most in the league. A point would put the Ducks level with Seattle for 4th.\n\n#VegasBorn #FlyTogether #NHL",
+      "model": "claude-sonnet-5-5"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+ "fine_print": "Tampa Bay won the expected goals (xG) battle 4.55 to 3.41, and Joel Hofer stopped 29 of 30, 3.5 goals better than expected. St. Louis won it in the shootout.",
+ "vt": "Replaying every shot at league-average goaltending, Tampa Bay wins 67.7% of the time. Joel Hofer's 3.5 goals saved above expected is what kept St. Louis in it.",
+ "post": "Tampa Bay had the better chances and still lost. Open the graphic for the rink map of every shot and both goalies' numbers.",
+ "alt": "Scorecard for St. Louis 2, Tampa Bay 1 in a shootout. Win chance after each goal: Tampa Bay 45% after Pius Suter's first period goal, 57% after Jake Guentzel's third period tie. Deserve to Win grid: Tampa Bay 67.7%, St. Louis 32.3%. Rink map and chance table: 4.55 expected goals for Tampa Bay, 3.41 for St. Louis. Three stars and goalies: Vasilevskiy 31 of 32, Hofer 29 of 30.",
+ "calls": [
+  [
+   "67.7%",
+   "Tampa Bay's Deserve to Win share, from replayed shots"
+  ],
+  [
+   "4.55",
+   "Expected goals for Tampa Bay, to 3.41 for St. Louis"
+  ],
+  [
+   "+3.5",
+   "Goals saved above expected by Joel Hofer, 29 of 30"
+  ],
+  [
+   "57%",
+   "Tampa Bay's win chance after Guentzel's third-period goal"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

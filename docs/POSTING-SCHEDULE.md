@@ -24,11 +24,11 @@ Every caption now goes through the copy check (`social/copycheck.py`) before pos
 | 5:00 PM | NBA tonight preview | NBA | `nba-post.yml` | X + Bluesky |
 | 6:00 PM | NBA tonight catch-up | NBA | `nba-post.yml` | Only if missed |
 
-## Game preview threads (NHL, X and Bluesky)
+## Game previews (NHL)
 
 | Sport | When | Workflow |
 |---|---|---|
-| NHL | Up to 5 games a night get their own 4-post thread, one card per post (pick, little things, ladder, special teams): any Lightning or Wild game, then Game of the Night and the next-ranked games. Every other game goes into one roundup post with up to 4 cards, posted once when its first game is 3 hours out. Each thread posts once, 10 minutes to 3 hours before puck drop; checks every 15 min, 10 AM to 9:45 PM. Team slogan hashtags plus #NHL (roundup: #NHL). Copy tells the story; "our pick", no model or method talk | `nhl-preview.yml` |
+| NHL | One post per game with four phone cards (the pick, little things, where they rank, the goalies). Bluesky: every game. X: up to 5 featured games (any Lightning or Wild game, then Game of the Night and the next-ranked games) (Eric, Dec 22 2026). Each posts once, 10 minutes to 3 hours before puck drop, earliest start first; checks every 15 min, 10 AM to 9:45 PM. Team slogan hashtags plus #NHL. Copy tells the story; no pick, model or method talk | `nhl-preview.yml` |
 
 ## Game recaps (each game as it ends, one post per run, oldest first)
 
@@ -37,6 +37,10 @@ Every caption now goes through the copy check (`social/copycheck.py`) before pos
 | NHL | Every 15 min (:07 :22 :37 :52), 2:07 PM to 2:52 AM | `nhl-live.yml` |
 | NBA | Every 10 min, 2:00 PM to 3:50 AM | `nba-live.yml` |
 | NFL | Every 10 min in game windows: Thu night 11 PM to 1:50 AM (Fri early morning); Sat and Sun 12 PM to 6:50 PM, and 7 PM to 8:50 PM; Sat, Sun and Mon nights 11 PM to 1:50 AM; Dec 25 12 PM to 6:50 PM | `nfl-live.yml` |
+
+NHL and NBA recaps post four phone cards in one post (Eric, Dec 22 2026). NHL: Deserve to win, where they scored, the chances, every
+shot in order. NBA: score and story, where the points came from, the biggest swings, Deserved to win. The full page is still built and
+saved, and posts alone if a card fails its check.
 
 A recap posts about 15 minutes after the game is final at the earliest (NFL waits for the play-by-play feed).
 

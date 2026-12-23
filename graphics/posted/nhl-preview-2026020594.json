@@ -1,0 +1,28 @@
+{
+  "bluesky": [
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5c5fit4kz2t"
+  ],
+  "bsky_refs": [
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n5c5fit4kz2t",
+      "cid": "bafyreigmv7u4yhyyo2uxu5ta2qb4eqan3ckh7lwlvw2x7wf4g5yaxxmitu"
+    }
+  ],
+  "bluesky_done": true,
+  "updated_at": "2026-12-22T22:53:15.586410+00:00",
+  "copy_editor": [
+    {
+      "verdict": "FIX",
+      "problems": [
+        "Head is '(none)', so the code adds nothing; the story carries the matchup, which is acceptable, but it spends its words on a time and venue line instead of a hook.",
+        "'Won 3 straight, all in overtime or a shootout' is not supported. Columbus's last 3 results are W, W, W but the facts do not say how they were decided. The graphic says 'won its last 3 in overtime or a shootout', but the recent log shows 5-5 vs LAK and 4-3 vs SEA with no decision type, so this can't be checked beyond the graphic. The checkable fact is the 9-0-1 record past regulation, plus the Philadelphia comeback in the facts.",
+        "Venue and time are fine per the listing, but no stakes or hook beyond the card; the Philadelphia comeback from 3-1 down is a true, specific hook from the facts.",
+        "Rules for previews say do not name a pick, odds, win chance or model; the rewrite avoids all of them.",
+        "Nationwide Arena detail is dropped to fit the length limit; time is in the graphic."
+      ],
+      "before": "Canadiens at Blue Jackets, 7:00 PM ET at Nationwide Arena in Columbus. The Blue Jackets have won 3 straight, all in overtime or a shootout, and are 9-0-1 past regulation. Montreal won 5-2 in Columbus on Dec 12.\n#GoHabsGo #CBJ #NHL",
+      "after": "Columbus trailed 3-1 in Philadelphia last night and won in overtime. The Blue Jackets are 9-0-1 past regulation. Montreal won 5-2 in Columbus on Dec 12.\n\n#GoHabsGo #CBJ #NHL",
+      "model": "claude-sonnet-5-5"
+    }
+  ]
+}

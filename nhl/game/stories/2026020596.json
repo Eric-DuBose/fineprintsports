@@ -1,0 +1,25 @@
+{
+ "fine_print": "Winnipeg had 5.25 expected goals (xG) to Nashville's 4.29, and scored twice in regulation. J. Saros stopped 37 of 39 shots, 3.25 goals above expected.",
+ "vt": "Replaying every shot at league-average goaltending, Winnipeg wins 63.1% of the time. Winnipeg scored twice on 5.25 expected goals, and Saros stopped the rest, 3.25 goals above expected.",
+ "post": "Winnipeg was a 41% pregame underdog and outshot Nashville 39-31. The graphic shows where the chances came from.",
+ "alt": "Graphic for Winnipeg 3, Nashville 2 (SO). Nashville's win chance after each goal: 42%, 14%, 31%, then 56% after the tying goal. Deserve to Win gives Winnipeg 63.1%, with a grid of simulated scores. Rink map of goals and chances, a team chance table (5.25 expected goals for Winnipeg, 4.29 for Nashville), every shot in order, and three stars and goaltenders: J. Saros 37 of 39, Stuart Skinner 29 of 31.",
+ "calls": [
+  [
+   "5.25",
+   "Expected goals (xG) for Winnipeg, to 4.29 for Nashville"
+  ],
+  [
+   "58-44",
+   "Unblocked shot attempts, Winnipeg to Nashville"
+  ],
+  [
+   "+3.25",
+   "Goals saved above expected by J. Saros, who stopped 37 of 39"
+  ],
+  [
+   "59%",
+   "Nashville's pregame win chance, which it never topped in-game"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

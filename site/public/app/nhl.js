@@ -57,8 +57,11 @@ function card(g) {
     ${pW ? `<span>Pregame: <b style="color:${inkOf(pW, g)}">${esc(place(pW))} ${pc(Math.max(g.pre_home, 1 - g.pre_home))}</b></span>` : ""}</div>
     ${g.verdict ? `<p>${esc(g.verdict)}</p>` : ""}</a>`;
 }
-/* Live scores: the NHL's public score feed, read in the browser. If the browser cannot reach it (network or CORS),
+/* Live scores: the NHL's public score feed, read in the browser. Off (LIVE_ON) because the feed sends no
+   Access-Control-Allow-Origin header (checked from CI, Dec 23 2026), so browsers block the read. Turning it on needs a
+   same-origin relay on the host, which is Eric's call (docs/data/SOURCES.md). Until then, and whenever the read fails,
    the page keeps the scores from the last site build and says when that was. */
+const LIVE_ON = false;
 const LIVE_URL = (d) => `https://api-web.nhle.com/v1/score/${d}`;
 let LIVE = null, liveAt = null, liveTimer = null;
 async function fetchLive(d) {
@@ -110,7 +113,7 @@ async function today() {
       ${dayStrip(recent, d, href.day, (x) => `${(IX.games[x] || []).length} games`)}
       <div class="ctl">${seg("sort", [["time", "By start"], ["upset", "Biggest upsets"], ["close", "Closest on merit"]], st.sort, "Order")}
         <label class="pick">Any date <input type="date" id="dpick" min="${days[0]}" max="${days[days.length - 1]}" value="${d}"></label></div>
-      ${d === IX.today && gs.length ? `<p class="sub" id="liveNote">${LIVE ? `Live scores from the NHL's public score feed, updated ${esc(asOf(liveAt))}. Refreshes every minute while games are on.` : IX.built ? `Scores as of the last site build, ${esc(asOf(IX.built))}. Live scores could not be loaded in this browser.` : "Scores as of the last site build."}</p>` : ""}
+      ${d === IX.today && gs.length ? `<p class="sub" id="liveNote">${LIVE ? `Live scores from the NHL's public score feed, updated ${esc(asOf(liveAt))}. Refreshes every minute while games are on.` : IX.built ? `Scores as of the last site build, ${esc(asOf(IX.built))}.${LIVE_ON ? " Live scores could not be loaded in this browser." : " The site rebuilds once a day."}` : "Scores as of the last site build."}</p>` : ""}
       <div class="cards">${gs.map(cardNow).join("") || empty("No NHL games this day.")}</div>
       ${note("Deserved: each team's chance to win if every unblocked shot were replayed with league-average finishing and goaltending. Pregame: the house model's win chance that morning. Full game pages exist for the most recent two weeks; earlier dates show results and the season numbers.")}`);
     scrollStripToEnd();
@@ -118,7 +121,7 @@ async function today() {
     $("#dpick").addEventListener("change", (e) => { if (days.includes(e.target.value)) location.href = href.day(e.target.value); });
   };
   draw();
-  if (d === IX.today && (IX.games[d] || []).some((g) => !g.final)) {
+  if (LIVE_ON && d === IX.today && (IX.games[d] || []).some((g) => !g.final)) {
     const tick = async () => {
       if (document.hidden) return;
       await fetchLive(d); draw();

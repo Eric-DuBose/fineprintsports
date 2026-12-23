@@ -28,10 +28,6 @@ jobs:
           node-version: 22
           cache: npm
           cache-dependency-path: site/package-lock.json
-      - name: "TEMP probe: does the NHL score feed allow browser reads (CORS)? Removed before merge"
-        continue-on-error: true
-        run: |
-          curl -sS -D - -o /dev/null -H "Origin: https://example.com" https://api-web.nhle.com/v1/score/2026-12-22 | grep -i -E "^HTTP|access-control|content-type" || true
       - run: npm ci
       - run: npm run build
       - run: npm run check

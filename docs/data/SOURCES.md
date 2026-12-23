@@ -96,8 +96,12 @@ Later seasons in the sample use $113.5M, the top of the NHL projection for 2027-
 
 ## Live scores on the site (added Dec 23, 2026)
 
-The NHL Today page reads `api-web.nhle.com/v1/score/{date}` **from the reader's browser** once a minute while games are
-on. Nothing is stored or committed, nothing posts, and the page credits the NHL feed. If the browser cannot reach the
-feed (blocked, or the NHL stops allowing cross-site reads), the page shows the scores from the last site build with
-that build's time. Same risk note as the live feeds table above: before the site earns money, ask the NHL or move to a
-licensed feed.
+The NHL Today page has code to read `api-web.nhle.com/v1/score/{date}` from the reader's browser once a minute while
+games are on, but it is **off** (`LIVE_ON` in `site/public/app/nhl.js`). Checked from GitHub Actions on Dec 23, 2026: the
+feed answers 200 with `content-type: application/json` and **no `Access-Control-Allow-Origin` header**, so browsers
+block a cross-site read. The page shows the scores from the last site build with that build's time.
+
+Turning live scores on needs a same-origin relay (for example a small Cloudflare Pages Function that fetches the feed
+and caches it for 30 to 60 seconds). That is a hosting change and Eric's call. Same risk note as the live feeds table
+above: the NHL terms bar unauthorized automated use, so before the site earns money, ask the NHL or move to a licensed
+feed.

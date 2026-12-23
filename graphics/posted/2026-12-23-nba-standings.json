@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2135769477195182091",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5dxaf5j3u2j",
+  "updated_at": "2026-12-23T16:08:21.090274+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "\"The hottest team in the league\" is a claim the data doesn't fully back. The facts list Boston as hottest, but the graphic shows the Lakers on W5 and Boston's nine-game streak is the longest, so the safer wording is the streak itself: nine straight wins.",
+      "The story leaves out the East leader's role. Boston is the top team in the East, and saying so makes the two sentences parallel and clear to a casual fan.",
+      "Early-season positioning is fine here (Dec), and no playoff language is used, so no calendar problem."
+    ],
+    "before": "NBA standings through Dec 22\n\nThe Spurs lead the West at 25-6. The Celtics, at 21-8, are the hottest team in the league with nine straight wins.\n\n#FinePrintSports #NBA #DifferentHere #PorVida",
+    "after": "NBA standings through Dec 22\n\nThe Spurs lead the West at 25-6. The Celtics lead the East at 21-8 and have won nine straight, the longest streak in the league.\n\n#FinePrintSports #NBA #DifferentHere #PorVida",
+    "model": "claude-sonnet-5-5"
+  }
+}

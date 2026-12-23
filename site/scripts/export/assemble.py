@@ -7,7 +7,7 @@ nfl/ (season.json from nfl_season.py, games/ and weeks/ from export_nfl_games.py
 Writes nhl/index.json (every date of the season with every game: result, xG, deserve to win, pregame chance, and
 whether a full game page or preview exists) and nfl/index.json (every week with every game).
 """
-import csv, json, pathlib, sys
+import csv, datetime, json, pathlib, sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
@@ -51,7 +51,8 @@ if (N / "season.json").exists():
     for v in days.values(): v.sort(key=lambda x: (x["start"], x["id"]))
     rd = sorted(G["date"] for G in recaps.values())
     fpjson.dump(N / "index.json", dict(sport="nhl", today=TODAY, through=S["through"], days=sorted(days), games=days, teams=teams,
-                                       recaps=[rd[0], rd[-1]] if rd else None, n_previews=len(previews)))
+                                       recaps=[rd[0], rd[-1]] if rd else None, n_previews=len(previews),
+                                       built=datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")))
     print("nhl index:", len(days), "days,", len(recaps), "game pages,", len(previews), "previews")
 
 # ---------- NFL

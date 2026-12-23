@@ -1,0 +1,83 @@
+{
+ "date": "2026-12-23",
+ "standings": {
+  "text": "NHL standings through Dec 22\n\nDallas won 5-2 and jumped from 5th to 3rd in the Central going into the holiday break.\n\nWith regulation wins worth 3, Anaheim would be 3rd in the Pacific.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #TexasHockey #FlyTogether",
+  "alt": "Newspaper-style table of NHL standings through Dec 22, 2026, in four division panels (Atlantic, Metropolitan, Central, Pacific). Each row lists the team's record, regulation wins, points, 3-2-1 points (3 for a regulation win, 2 for an overtime or shootout win, 1 for an overtime or shootout loss) and its rank under 3-2-1. Shaded rows are outside a playoff spot. Division leaders: Ottawa (51 pts), Carolina (57 pts), Minnesota (55 pts), Edmonton (58 pts). A star marks teams whose playoff status would flip under 3-2-1. In under 3-2-1: NY Rangers, Anaheim. Out under 3-2-1: NY Islanders, San Jose.",
+  "headline": "NHL standings through Dec 22",
+  "plain": "Edmonton leads the NHL with 58 points. Count a regulation win as 3 points and NY Rangers and Anaheim would hold a playoff spot instead of NY Islanders and San Jose.",
+  "facts": {
+   "last_night": [
+    "St. Louis 2, Tampa Bay 1 (SO)",
+    "NY Islanders 5, Boston 2",
+    "NY Rangers 3, New Jersey 2",
+    "Buffalo 4, Pittsburgh 3",
+    "Columbus 4, Montreal 3 (OT)",
+    "Detroit 6, Toronto 3",
+    "Winnipeg 3, Nashville 2 (SO)",
+    "Dallas 5, Calgary 2",
+    "Los Angeles 9, Minnesota 3",
+    "San Jose 5, Seattle 2",
+    "Anaheim 3, Vegas 1"
+   ],
+   "streaks_3_plus": {
+    "Seattle": "lost 4 straight",
+    "Edmonton": "won 3 straight",
+    "Toronto": "lost 6 straight",
+    "Boston": "lost 4 straight",
+    "St. Louis": "won 4 straight",
+    "Columbus": "won 4 straight",
+    "Buffalo": "won 6 straight",
+    "San Jose": "won 5 straight",
+    "Calgary": "lost 5 straight",
+    "NY Islanders": "won 3 straight"
+   },
+   "division_moves": {
+    "Columbus": "7th to 6th in the Metropolitan",
+    "Philadelphia": "6th to 7th in the Metropolitan",
+    "Dallas": "5th to 3rd in the Central",
+    "Nashville": "3rd to 4th in the Central",
+    "St. Louis": "6th to 5th in the Central",
+    "Utah": "4th to 6th in the Central",
+    "Anaheim": "5th to 4th in the Pacific",
+    "Seattle": "4th to 5th in the Pacific",
+    "Los Angeles": "7th to 6th in the Pacific",
+    "Calgary": "6th to 7th in the Pacific"
+   },
+   "division_places_now": {
+    "Ottawa": "1st in the Atlantic",
+    "Florida": "2nd in the Atlantic",
+    "Tampa Bay": "3rd in the Atlantic",
+    "Montreal": "4th in the Atlantic",
+    "Buffalo": "5th in the Atlantic",
+    "Boston": "6th in the Atlantic",
+    "Detroit": "7th in the Atlantic",
+    "Toronto": "8th in the Atlantic",
+    "Carolina": "1st in the Metropolitan",
+    "New Jersey": "2nd in the Metropolitan",
+    "NY Islanders": "3rd in the Metropolitan",
+    "NY Rangers": "4th in the Metropolitan",
+    "Washington": "5th in the Metropolitan",
+    "Columbus": "6th in the Metropolitan",
+    "Philadelphia": "7th in the Metropolitan",
+    "Pittsburgh": "8th in the Metropolitan",
+    "Minnesota": "1st in the Central",
+    "Colorado": "2nd in the Central",
+    "Dallas": "3rd in the Central",
+    "Nashville": "4th in the Central",
+    "St. Louis": "5th in the Central",
+    "Utah": "6th in the Central",
+    "Winnipeg": "7th in the Central",
+    "Chicago": "8th in the Central",
+    "Edmonton": "1st in the Pacific",
+    "Vegas": "2nd in the Pacific",
+    "San Jose": "3rd in the Pacific",
+    "Anaheim": "4th in the Pacific",
+    "Seattle": "5th in the Pacific",
+    "Los Angeles": "6th in the Pacific",
+    "Calgary": "7th in the Pacific",
+    "Vancouver": "8th in the Pacific"
+   },
+   "daily_log": "# Wednesday, December 23, 2026\n\n### Last night (2026-12-22)\n- St. Louis 2, Tampa Bay 1 (SO) — **St. Louis**\n- Boston 2, NY Islanders 5 — **NY Islanders**\n- New Jersey 2, NY Rangers 3 — **NY Rangers**\n- Buffalo 4, Pittsburgh 3 — **Buffalo**\n- Montreal 3, Columbus 4 (OT) — **Columbus**\n- Toronto 3, Detroit 6 — **Detroit**\n- Winnipeg 3, Nashville 2 (SO) — **Winnipeg**\n- Calgary 2, Dallas 5 — **Dallas**\n- Los Angeles 9, Minnesota 3 — **Los Angeles**\n- San Jose 5, Seattle 2 — **San Jose**\n- Vegas 1, Anaheim 3 — **Anaheim**\n\n### Standings snapshot\n- **Atlantic:** Ottawa leads (51 pts, 71 under 3-2-1)\n- **Metropolitan:** Carolina leads (57 pts, 80 under 3-2-1)\n- **Central:** Minnesota leads (55 pts, 76 under 3-2-1)\n- **Pacific:** Edmonton leads (58 pts, 78 under 3-2-1)\n- **★ 3-2-1 flips:** NY Islanders out under 3-2-1; NY Rangers in under 3-2-1; San Jose out under 3-2-1; Anaheim in under 3-2-1\n- **Biggest 3-2-1 movers:** NY Islanders 3→5, St. Louis 5→3, Montreal 4→5, Buffalo 5→4, NY Rangers 4→3, Washington 5→4\n\n### Tonight\n- No games scheduled.\n"
+  }
+ }
+}

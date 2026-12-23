@@ -1,0 +1,45 @@
+{
+ "nba-standings": {
+  "text": "NBA standings through Dec 22\n\nThe Spurs lead the West at 25-6. The Celtics, at 21-8, are the hottest team in the league with nine straight wins.\n\n#FinePrintSports #NBA #DifferentHere #PorVida",
+  "alt": "The Fine Print NBA standings through Dec 22: both conferences with record, win percentage, games back, points for and against, differential, last 10, streak, wins above or below what the margin predicts, and projected wins. Play-in seeds 7 to 10 are shaded gold, teams outside are gray. Boston lead the East at 21-8; San Antonio lead the West at 25-6.",
+  "png": "standings/nba_standings_2026-12-23.png",
+  "headline": "NBA standings through Dec 22",
+  "facts": {
+   "east_leader": [
+    "Celtics",
+    "21-8"
+   ],
+   "west_leader": [
+    "Spurs",
+    "25-6"
+   ],
+   "hottest": [
+    "Celtics",
+    "21-8",
+    "W9",
+    "9-1"
+   ]
+  },
+  "plain": "The Celtics (21-8) lead the East and the Spurs (25-6) lead the West. The Celtics (21-8) have won 9 straight, the best run in the league right now."
+ },
+ "nba-tonight": {
+  "text": "NBA tonight: 15 games, Wednesday Dec 23\n\nThe Suns have won 5 straight and are now 15-14. The Pacers, at 12-17, make the trip for a 9:00 ET start.\n\n#FinePrintSports #NBA #YesCers #SunsUp",
+  "alt": "The Fine Print NBA schedule for Wednesday, Dec 23: 15 games with tip times (ET), records and seeds. Each featured game lists both teams' season numbers, their rank among the 30 teams, and a last-10 trend arrow, with a one-line modeled winner and projected score. Game of the Night: Indiana at Phoenix.",
+  "png": "tonight/nba_tonight_2026-12-23.png",
+  "headline": "NBA tonight: 15 games, Wednesday Dec 23",
+  "facts": {
+   "games": 15,
+   "game_of_the_night": [
+    "Pacers",
+    "12-17",
+    "Suns",
+    "15-14",
+    "9:00 ET"
+   ],
+   "why": [
+    "The Suns have won 5 straight."
+   ]
+  },
+  "plain": "Game of the Night: the Pacers (12-17) at the Suns (15-14), 9:00 ET. The Suns have won 5 straight."
+ }
+}

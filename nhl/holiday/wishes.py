@@ -37,7 +37,7 @@ W = {
          lambda t, s, g: (f"Better nights at home, where they're {R(t['home'])}", t["home"][1] >= 14)),
  "CAR": (lambda t, s, g: (f"The fewest goals allowed in the NHL, {t['ga']:.2f} a game", t["gar"] == 1),
          lambda t, s, g: (f"More overtime wins. They're only {P60(t['past60'])} past regulation.", t["past60"][0] <= t["past60"][2] + 1)),
- "NJD": (lambda t, s, g: (f"The most goals in the NHL, {t['gf']:.2f} a game", t["gfr"] == 1),
+ "NJD": (lambda t, s, g: (f"Jack Hughes has {s['J. Hughes']['p']} points in {s['J. Hughes']['gp']} games", top(t) == "J. Hughes"),
          lambda t, s, g: (f"A better penalty kill. It's {o(t['pkr'])} at {t['pk']:.1f}%.", t["pkr"] >= 22)),
  "NYI": (lambda t, s, g: (f"Matthew Schaefer, 19, leads them with {s['M. Schaefer']['p']} points", top(t) == "M. Schaefer"),
          lambda t, s, g: (f"Ilya Sorokin back soon. He stops {100 * g['I. Sorokin']['pct']:.1f}% of shots.", g["I. Sorokin"]["r"] <= 5)),

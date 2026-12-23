@@ -467,7 +467,8 @@ def post_one(png, text, alt, mark, live, text_bsky=None, extra=None, cap=None, k
     said = (done.get("copy_editor") or {}).get("after")
     if said and (done.get("x") or done.get("bluesky")):   # out on one platform: the other gets the same checked words, no second paid edit
         text, text_bsky, cap = said, None, {**(cap or {}), "copy_approved": "the first platform's Copy Editor pass"}
-    text, text_bsky, edited = copy_edit(text, mark.stem, {**(cap or {}), "alt": alt}, full, kind, text_bsky, date)
+    text, text_bsky, edited = copy_edit(text, mark.stem, {**(cap or {}), "alt": alt}, full, kind, text_bsky, date,
+                                        keep_on_fail=kind == "nhl-special")   # Eric saw this caption: it stands if the editor is down
     if len(text) + text.count("⬇") > 280:  # X counts most emoji as 2
         sys.exit(f"caption is {len(text)} chars; X allows 280")
     failed, new = [], False

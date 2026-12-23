@@ -68,7 +68,7 @@ W = {
  "CHI": (lambda t, s, g: (f"Roman Kantserov's team-high {s['R. Kantserov']['g']} goals", s["R. Kantserov"]["g"] == max(x["g"] for x in s.values())),
          lambda t, s, g: (f"Connor Bedard healthy. He had {s['C. Bedard']['p']} points in {s['C. Bedard']['gp']} games.", s["C. Bedard"]["gp"] == 15)),
  "EDM": (lambda t, s, g: (f"Connor McDavid's {s['C. McDavid']['p']} points in {s['C. McDavid']['gp']} games", s["C. McDavid"]["pr"] == 1),
-         lambda t, s, g: (f"200 points for McDavid, who is on pace for {82 * s['C. McDavid']['p'] / s['C. McDavid']['gp']:.0f}", s["C. McDavid"]["gp"] == t["w"] + t["l"] + t["otl"])),
+         lambda t, s, g: (f"200 points for McDavid, who is on pace for {84 * s['C. McDavid']['p'] / s['C. McDavid']['gp']:.0f}", s["C. McDavid"]["gp"] == t["w"] + t["l"] + t["otl"])),
  "VGK": (lambda t, s, g: (f"Jack Eichel and Mitch Marner: {s['J. Eichel']['p'] + s['M. Marner']['p']} points together", True),
          lambda t, s, g: (f"Overtime wins. They're {P60(t['past60'])} past regulation.", t["past60"][0] < t["past60"][2])),
  "SJS": (lambda t, s, g: (f"Macklin Celebrini, 20, has {s['M. Celebrini']['p']} points in {s['M. Celebrini']['gp']} games", top(t) == "M. Celebrini"),

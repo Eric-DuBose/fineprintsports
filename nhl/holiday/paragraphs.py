@@ -65,7 +65,7 @@ def fill(text, t):
         k, _, n = m.group(1).partition(" ")
         if k == "p" and "+" in n: return str(sum(one("p", x)["p"] for x in n.split("+")))
         if k in ("p", "g", "a", "gp", "w"): return str(one(k, n)[k])
-        if k == "pace": return f"{82 * one('p', n)['p'] / one('p', n)['gp']:.0f}"
+        if k == "pace": return f"{84 * one('p', n)['p'] / one('p', n)['gp']:.0f}"
         if k == "sv": return f"{100 * one('sv', n)['pct']:.1f}"
         if k == "past": return WI.P60(r["past60"])
         if k in ("home", "road", "l10", "one"): return WI.R(r[k])

@@ -1,4 +1,4 @@
-"""NHL Christmas wishes, the Dec 25 post: a tree with all 32 teams (the lead card), then one card per division with the wishes.
+"""NHL Christmas wishes, the Dec 25 post: four equal trees, one per division (the lead card), then one card per division with the wishes.
 
     python3 nhl/holiday/cards.py 2026-12-22      # numbers through that date -> out/holiday/nhl_wishes_<date>_1..5.png + .json
 
@@ -29,44 +29,40 @@ CSS = f"""
 """
 
 
-def tree(teams):
-    """Four tiers, one per division from the top: eight ornaments each, left to right in standings order."""
-    w, cx, r, P = 488, 250, 20.5, 44.5
-    tiers = [((1, 3, 4), 16, 122), ((3, 5), 84, 158), ((3, 5), 100, 190), ((3, 5), 116, 226)]
-    y, back, front = 42, [], []
-    label = lambda s, yy: f'<text x="0" y="{yy}" style="font:800 17px Inter" fill="{INK}">{s}</text>'
-    for d, (rows, a, b) in zip(DIVS, tiers):
-        h = P * len(rows) + 6; y1 = y + h; n = 6 if b < 150 else 8
-        scal = "".join(f"Q{cx + b - (i + .5) * 2 * b / n:.1f},{y1 + 13} {cx + b - (i + 1) * 2 * b / n:.1f},{y1}" for i in range(n))
-        back.insert(0, f'<path d="M{cx - a},{y - (24 if len(rows) == 3 else 10)} L{cx + a},{y - (24 if len(rows) == 3 else 10)} L{cx + b},{y1} {scal}Z" fill="{GREEN if DIVS.index(d) % 2 == 0 else DEEP}" stroke="{PAPER}" stroke-width="2.5"/>')
-        front.append(label(d, y + (62 if len(rows) == 3 else 20)))
-        it = iter(teams[d])
-        for i, k in enumerate(rows):
-            yy = y + 25 + i * P; step = {1: 0, 3: 60, 4: 56, 5: {158: 57, 190: 68, 226: 80}.get(b, 56)}[k]
-            if k == 3 and len(rows) == 2: step = {158: 58, 190: 68, 226: 80}[b]
-            xs = [cx + (j - (k - 1) / 2) * step for j in range(k)]
-            if k > 1:   # a string of lights sagging behind the ornaments
-                for j in range(k - 1):
-                    m = (xs[j] + xs[j + 1]) / 2
-                    front.append(f'<path d="M{xs[j]},{yy + 8} Q{m},{yy + 26} {xs[j + 1]},{yy + 8}" fill="none" stroke="#E9DDBE" stroke-width="1.4"/><circle cx="{m}" cy="{yy + 18}" r="3.4" fill="{[GOLD, "#E5533A", "#F7F2E6"][(i + j) % 3]}"/>')
-            for x in xs:
-                t = next(it); f = (ROOT / f"assets/logos_tight/nhl/{t}.svg").as_uri()
-                front.append(f'<rect x="{x - 4}" y="{yy - r - 5}" width="8" height="7" rx="1.5" fill="{GOLD}"/><circle cx="{x}" cy="{yy}" r="{r}" fill="#FFFDF8" stroke="{GOLD}" stroke-width="2.2"/>'
-                             f'<image href="{f}" x="{x - 15.5}" y="{yy - 13.5}" width="31" height="27" preserveAspectRatio="xMidYMid meet"/>')
-        y = y1 + 6
-    base = y + 30
-    box = lambda x, bw, bh, c, rb: f'<rect x="{x}" y="{base - bh}" width="{bw}" height="{bh}" fill="{c}"/><rect x="{x + bw / 2 - 3}" y="{base - bh}" width="6" height="{bh}" fill="{rb}"/><path d="M{x + bw / 2},{base - bh} q-13,-13 -13,-3 q0,4 13,3 q13,-13 13,-3 q0,4 -13,3" fill="none" stroke="{rb}" stroke-width="3"/>'
-    stem = f'<rect x="{cx - 20}" y="{y - 14}" width="40" height="44" fill="#6B4423"/>'
-    gifts = box(96, 46, 20, RED, GOLD) + box(148, 34, 15, "#1F3A5F", GOLD) + box(306, 40, 18, GOLD, RED) + box(352, 52, 22, "#1F3A5F", GOLD)
-    top = f'<g transform="translate({cx},20) scale(1.9)"><path d="{STAR}" fill="{GOLD}" stroke="#8A6210" stroke-width=".8"/></g>'
-    return f'<svg width="{w}" height="{base + 2}" viewBox="0 0 {w} {base + 2}" style="display:block">{stem}{"".join(back)}{"".join(front)}{gifts}{top}<path d="M0,{base} H{w}" stroke="{INK}" stroke-width="2"/></svg>'
+def tree(teams, x0=0, W=122, label="", seed=0):
+    """One division's tree, W wide: eight ornaments, top to bottom and left to right in standings order. Every division gets the same tree (Eric, Dec 22 2026)."""
+    cx, r, P, y0 = x0 + W / 2, 24.5, 74, 74
+    out, orn = [], []
+    tiers = [(20, 111, 3, 35), (88, 186, 13, 44), (162, 262, 21, 52), (236, 337, 28, 57), (310, 417, 33, 60)]   # top y, bottom y, half-width at each
+    for i, (y1, y2, a, b) in reversed(list(enumerate(tiers))):
+        n = 4; sc = "".join(f"Q{cx + b - (j + .5) * 2 * b / n:.1f},{y2 + 11} {cx + b - (j + 1) * 2 * b / n:.1f},{y2}" for j in range(n))
+        out.append(f'<path d="M{cx - a},{y1} L{cx + a},{y1} L{cx + b},{y2} {sc}Z" fill="{GREEN if i % 2 == 0 else DEEP}" stroke="{PAPER}" stroke-width="2"/>')
+    it = iter(teams)
+    for i, k in enumerate((1, 1, 2, 2, 2)):
+        y = y0 + i * P; dx = {2: 26, 3: 28, 4: 31}.get(i, 0); xs = [cx] if k == 1 else [cx - dx, cx + dx]
+        if k == 2: orn.append(f'<path d="M{xs[0]},{y + 12} Q{cx},{y + 34} {xs[1]},{y + 12}" fill="none" stroke="#E9DDBE" stroke-width="1.4"/><circle cx="{cx}" cy="{y + 23}" r="3.6" fill="{[GOLD, "#E5533A", "#F7F2E6"][(i + seed) % 3]}"/>')
+        for x in xs:
+            f = (ROOT / f"assets/logos_tight/nhl/{next(it)}.svg").as_uri()
+            orn.append(f'<rect x="{x - 4}" y="{y - r - 5}" width="8" height="7" rx="1.5" fill="{GOLD}"/><circle cx="{x}" cy="{y}" r="{r}" fill="#FFFDF8" stroke="{GOLD}" stroke-width="2.2"/>'
+                       f'<image href="{f}" x="{x - 18.5}" y="{y - 16}" width="37" height="32" preserveAspectRatio="xMidYMid meet"/>')
+    base = 456
+    box = lambda x, bw, bh, c, rb: f'<rect x="{x}" y="{base - bh}" width="{bw}" height="{bh}" fill="{c}"/><rect x="{x + bw / 2 - 2.5}" y="{base - bh}" width="5" height="{bh}" fill="{rb}"/><path d="M{x + bw / 2},{base - bh} q-10,-10 -10,-2 q0,3 10,2 q10,-10 10,-2 q0,3 -10,2" fill="none" stroke="{rb}" stroke-width="2.4"/>'
+    cs = [(RED, GOLD), ("#1F3A5F", GOLD), (GOLD, RED)]; g = [cs[(seed + j) % 3] for j in (0, 1)]
+    return (f'<rect x="{cx - 10}" y="415" width="20" height="{base - 415}" fill="#6B4423"/>' + "".join(out) + "".join(orn) + box(cx - 46, 28, 17, *g[0]) + box(cx + 17, 32, 14, *g[1])
+            + f'<g transform="translate({cx},17) scale(1.5)"><path d="{STAR}" fill="{GOLD}" stroke="#8A6210" stroke-width=".8"/></g>'
+            + (f'<text x="{cx}" y="{base + 25}" text-anchor="middle" style="font:800 17px Inter;letter-spacing:-.01em" fill="{INK}">{label}</text>' if label else ""))
+
+
+def grove(by):
+    return (f'<svg width="488" height="486" viewBox="0 0 488 486" style="display:block">' + "".join(tree(by[d], i * 122, label=d, seed=i) for i, d in enumerate(DIVS))
+            + f'<path d="M0,456 H488" stroke="{INK}" stroke-width="2"/></svg>')
 
 
 def pages(rows, day):
     D = dt.date.fromisoformat(day)
     by = {d: [r for r in rows if r[2] == d] for d in DIVS}
     lead = (f'<div class="hero"><h1>32 Christmas wishes</h1><div class="deck">One for every NHL team, plus a reason to celebrate.</div></div>'
-            f'<div style="margin-top:4px">{tree({d: [r[0] for r in v] for d, v in by.items()})}</div>')
+            f'<div style="margin:auto 0">{grove({d: [r[0] for r in v] for d, v in by.items()})}</div>')
     out = [shell("hockey", lead, eyebrow="NHL · Dec 25", css=CSS, size=CARD_TALL)]
     for d in DIVS:
         b = "".join(f'<div class="row">{TP.logo("nhl", t, 52, 42)}<div><div class="n" style="color:{logo_ink.PAL["nhl"][t][0]}">{n}<i>{rec}</i></div>'

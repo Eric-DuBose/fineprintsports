@@ -23,9 +23,9 @@ def build(day):
         b.append(f'<h3 style="color:{logo_ink.PAL["nhl"][k][0]}"><img src="data:image/svg+xml;base64,{logo}" alt=""><span>{PG.FULL[k]} <small>{t["record"]}</small></span></h3>\n<p>{html.escape(PG.fill(PG.T[k], t), quote=False)}</p>')
     (out / "index.html").write_text(
         '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>32 Christmas wishes for the NHL</title>'
-        '<meta name="claude:search" content="A hockey article with a short paragraph on each of the 32 NHL teams: what to celebrate at Christmas and one wish. Grouped by division, with team logos and a Christmas tree graphic.">'
+        '<meta name="claude:search" content="A hockey article with a short paragraph on each of the 32 NHL teams: what to celebrate at Christmas and one wish. Grouped by division, with team logos and a graphic of four Christmas trees.">'
         '<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap">'
-        f'<style>{CSS}</style></head><body><main><h1>32 Christmas wishes for the NHL</h1><p>{INTRO}</p><img src="tree.png" alt="A Christmas tree with all 32 NHL team logos as ornaments, grouped by division">\n' + "\n".join(b) + "\n</main></body></html>\n")
+        f'<style>{CSS}</style></head><body><main><h1>32 Christmas wishes for the NHL</h1><p>{INTRO}</p><img src="tree.png" alt="Four equal Christmas trees, one per NHL division, with the team logos as ornaments">\n' + "\n".join(b) + "\n</main></body></html>\n")
     return out
 
 

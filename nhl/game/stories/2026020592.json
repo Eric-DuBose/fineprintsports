@@ -1,0 +1,25 @@
+{
+ "fine_print": "New Jersey won the expected-goals (xG) battle 2.56 to 1.96. New York turned 1.96 expected goals into three, and that was enough to win 3-2.",
+ "vt": "Replaying every shot at league-average goaltending, New Jersey wins 60.6% of the time. New York scored three goals on 1.96 expected, and Korpisalo stopped 24 of 26 shots.",
+ "post": "New Jersey had 26 shots to New York's 20, and more chances. The Rangers still won. Open the graphic to see the win chance after each goal.",
+ "alt": "Graphic shows the final score, win chance after every goal, a Deserve to Win grid of simulated scores, a rink map of goals and chances, team chances, every shot in order, three stars and both goalies. New Jersey had 26 shots and 2.56 expected goals to New York's 20 and 1.96. Deserve to Win: New Jersey 60.6%, New York 39.4%. Korpisalo made 24 saves on 26 shots. Hellebuyck made 17 on 20.",
+ "calls": [
+  [
+   "26-20",
+   "Shots on goal for New Jersey, New York 20"
+  ],
+  [
+   "48-33",
+   "Unblocked shot attempts, New Jersey over New York"
+  ],
+  [
+   "-1.04",
+   "Hellebuyck's goals saved above expected, 17 on 20 shots"
+  ],
+  [
+   "58%",
+   "Estimated offensive-zone time for New Jersey"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

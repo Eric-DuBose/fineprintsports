@@ -1,0 +1,25 @@
+{
+ "fine_print": "New York scored five on 24 shots, and Boston had the slightly better expected-goals (xG) total, 2.33 to 2.20. Boston goalie J. Swayman allowed 2.8 more goals than expected.",
+ "vt": "Replaying every shot at league-average goaltending, Boston wins 51.6% of the time. New York's finishing decided it: five goals on 2.20 expected.",
+ "post": "New York scored five times on 24 shots, and Boston had the slightly better chances. Open the graphic for the goalie numbers.",
+ "alt": "Graphic for Islanders 5, Bruins 2. Shows the final score, New York's win chance after each goal (ending at 100%), and a Deserve to Win meter: Boston 51.6%, New York 48.4%, with a grid of simulated scores. Also a rink map of goals and chances, team chances table (xG Boston 2.33, New York 2.20), every shot in order, three stars, and both goalies. Swayman: 19 of 24 saves, 2.8 below expected.",
+ "calls": [
+  [
+   "2.33",
+   "Boston's expected goals (xG), ahead of New York's 2.20"
+  ],
+  [
+   "24-19",
+   "Shots on goal for New York, to Boston's 19"
+  ],
+  [
+   "-2.8",
+   "Goals saved above expected by J. Swayman, 19 of 24"
+  ],
+  [
+   "2.37",
+   "Game Score for Matthew Schaefer, 2 goals on 7 shots"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

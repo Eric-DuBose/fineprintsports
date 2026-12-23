@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2135590574560543131",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5cpjav2pc23",
+  "updated_at": "2026-12-23T04:17:28.996436+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Story is generic: 'The graphic shows where the chances came from' is filler and adds no hook.",
+      "The 41% pregame figure is in the facts, but the story leaves out the better hooks: Winnipeg never trailed in regulation and won the shootout, and Saros made 37 saves in the loss.",
+      "Nashville led on no goal, yet the graphic headline says 'led for 40 minutes', which is slightly off since Winnipeg led 2-0 then 2-1 and tied at 2-2 in the 3rd. Avoid repeating it."
+    ],
+    "before": "Jets 3, Predators 2 (SO)\n\nWinnipeg was a 41% pregame underdog and outshot Nashville 39-31. The graphic shows where the chances came from.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #GoJetsGo #Smashville",
+    "after": "Jets 3, Predators 2 (SO)\n\nWinnipeg was the 41% underdog and never trailed, then won the shootout. Juuse Saros stopped 37 of 39 shots for Nashville in the loss.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #GoJetsGo #Smashville",
+    "model": "claude-sonnet-5-5"
+  }
+}

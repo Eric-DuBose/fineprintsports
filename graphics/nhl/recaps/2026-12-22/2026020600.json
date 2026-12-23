@@ -1,0 +1,160 @@
+{
+ "text": "Ducks 3, Golden Knights 1\n\nOur model had Vegas at 58% before puck drop. Vegas never topped that during the game. Cutter Gauthier scored twice in the first period.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #VegasBorn #FlyTogether",
+ "text_bsky": "Ducks 3, Golden Knights 1\n\nOur model had Vegas at 58% before puck drop. Vegas never topped that during the game. Cutter Gauthier scored twice in the first period.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #VegasBorn #FlyTogether",
+ "alt": "Recap graphic for Anaheim 3, Vegas 1. Win chance for Anaheim (home) after each goal: 60%, 77%, 62%, then 100% after the empty-net goal. Deserve to Win: Anaheim 55.6%, Vegas 44.4%, with a grid of simulated scores. Also shown: a rink map of goals and chances, a table of team chances, every shot in order, three stars (Cutter Gauthier, Ville Husso, Carter Hart), and goalie lines: Husso 23 of 24, Hart 27 of 29.",
+ "game_id": "2026020600",
+ "png": "2026020600.png",
+ "facts": {
+  "game_id": 2026020600,
+  "final": "Golden Knights 1, Ducks 3",
+  "winner": "Anaheim",
+  "loser": "Vegas",
+  "home": "Anaheim",
+  "away": "Vegas",
+  "game_of_the_night": false,
+  "records_after": {
+   "Vegas": "20-9-9, 49 pts",
+   "Anaheim": "18-18-3, 39 pts"
+  },
+  "goals": [
+   {
+    "time": "1st 8:11",
+    "team": "ANA",
+    "scorer": "Cutter Gauthier",
+    "tag": ""
+   },
+   {
+    "time": "1st 15:54",
+    "team": "ANA",
+    "scorer": "Cutter Gauthier",
+    "tag": ""
+   },
+   {
+    "time": "1st 16:54",
+    "team": "VGK",
+    "scorer": "Tomas Hertl",
+    "tag": "(PP)"
+   },
+   {
+    "time": "3rd 18:12",
+    "team": "ANA",
+    "scorer": "Leo Carlsson",
+    "tag": "(EN)"
+   }
+  ],
+  "shots_on_goal": {
+   "Vegas": 24,
+   "Anaheim": 30
+  },
+  "unblocked_shots": {
+   "Vegas": 34,
+   "Anaheim": 47
+  },
+  "xg_no_empty_net": {
+   "Vegas": 2.77,
+   "Anaheim": 3.07
+  },
+  "empty_net_goals": {
+   "Vegas": 0,
+   "Anaheim": 1
+  },
+  "story_on_graphic": {
+   "headline": "The Ducks never trailed and led for 52 minutes",
+   "sentence": "The Ducks had the better chances, 3.07 xG to 2.77, and Ville Husso stopped 23 of 24 shots."
+  },
+  "xg_5v5": {
+   "Vegas": 1.68,
+   "Anaheim": 2.17
+  },
+  "deserve_to_win_pct": {
+   "Vegas": 44.4,
+   "Anaheim": 55.6
+  },
+  "pregame_win_chance_pct": {
+   "Vegas": 58,
+   "Anaheim": 42
+  },
+  "loser_never_topped_its_pregame_win_chance_pct": 58,
+  "win_chance_after_each_goal_home_pct": [
+   60,
+   77,
+   62,
+   100
+  ],
+  "offensive_zone_time_pct": {
+   "Vegas": 48,
+   "Anaheim": 52
+  },
+  "faceoffs_won": {
+   "Vegas": 25,
+   "Anaheim": 18
+  },
+  "faceoff_impact_win_chance_points_to_away": 11.6,
+  "power_plays_goals": {
+   "Vegas": "2 (1)",
+   "Anaheim": "2 (0)"
+  },
+  "goalies": {
+   "ANA": [
+    {
+     "name": "V. Husso",
+     "saves": 23,
+     "shots": 24,
+     "gsax": 1.77,
+     "pctile_vs_nhl_starts": 89
+    }
+   ],
+   "VGK": [
+    {
+     "name": "C. Hart",
+     "saves": 27,
+     "shots": 29,
+     "gsax": 1.07,
+     "pctile_vs_nhl_starts": 75
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Cutter Gauthier",
+    "team": "ANA",
+    "game_score": 2.99,
+    "line": "2 goals, 1 assist, 0.73 individual xG, 4 shots"
+   },
+   {
+    "name": "Ville Husso",
+    "team": "ANA",
+    "game_score": 1.55,
+    "line": "23 saves on 24 shots, +1.8 goals saved above expected"
+   },
+   {
+    "name": "Carter Hart",
+    "team": "VGK",
+    "game_score": 1.2,
+    "line": "27 saves on 29 shots, +1.1 goals saved above expected"
+   }
+  ]
+ },
+ "headline": "Ducks 3, Golden Knights 1",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude",
+ "cards": [
+  {
+   "png": "cards/2026020600_1.png",
+   "alt": "Ducks 3, Golden Knights 1. Deserve to win: Ducks, 56%, with every shot replayed at its chance of going in. Grid of how often each score came up."
+  },
+  {
+   "png": "cards/2026020600_2.png",
+   "alt": "Ducks 3, Golden Knights 1. Rink map of every goal and big chance. Goals: Gauthier (Ducks), 1st 8:11, 37 feet, 8% chance; Gauthier (Ducks), 1st 15:54, 22 feet, 28% chance; Hertl (PP) (Golden Knights), 1st 16:54, 7 feet, 57% chance; Carlsson (EN) (Ducks), 3rd 18:12, 9 feet, 97% chance."
+  },
+  {
+   "png": "cards/2026020600_3.png",
+   "alt": "Ducks 3, Golden Knights 1. The chances, Golden Knights then Ducks: xG (5-on-5) 1.68 to 2.17; xG (all) 2.77 to 3.07; Offensive zone 48.0% to 52.0%; Time in the lead 0:00 to 51:49; Best chances 4 to 6; Inner-slot shots 11 to 16; Power-play goals 1 for 2 to 0 for 2; Power-play xG 1.03 to 0.20; xG off faceoffs 0.69 to 0.06; Faceoffs won 25 (58%) to 18 (42%); Faceoff impact +11.6% to −11.6%."
+  },
+  {
+   "png": "cards/2026020600_4.png",
+   "alt": "Ducks 3, Golden Knights 1. Every unblocked shot in order by period: Golden Knights 34, Ducks 47, with goals, best chances and power plays marked, and the score and win chance after each goal."
+  }
+ ]
+}

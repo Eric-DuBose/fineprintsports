@@ -104,12 +104,18 @@ def inputs(B, D, season=None):
     for side, col in (("h", "H"), ("a", "A")):
         for gid, t in zip(list(rest.gid) + list(ph.gid), list(rest[col]) + list(ph[side].map(ABBR))):
             nxt.setdefault(t, (gid, side))
+    # the goalie term uses the team's 20-start mix (as far_inputs does past the next game), not tonight's probable
+    # starter, so a backup's start tonight does not swing the whole bracket (Model Reviewer finding 3, Dec 23 2026)
+    mix = goalie_mix(F, Bm, rest)[1] if len(rest) else {}
     s_t = np.zeros(len(TEAMS))
     for t in TEAMS:
         if t in nxt:
             gid, side = nxt[t]
-            s_t[TI[t]] = sum(coef[f] * float(F.loc[gid, {"xg_gap": "shr", "gk_gap": "gk", "st_gap": "st"}[f] + "_" + side])
-                             for f in STRENGTH_FEATS)
+            tid = next((x for x in (G.loc[G.gid == gid, side].tolist()[:1])), None)
+            def val(f):
+                if f == "gk_gap" and tid in mix: return mix[tid]
+                return float(F.loc[gid, {"xg_gap": "shr", "gk_gap": "gk", "st_gap": "st"}[f] + "_" + side])
+            s_t[TI[t]] = sum(coef[f] * val(f) for f in STRENGTH_FEATS)
     s_t -= s_t.mean()
     return dict(asof=D.date().isoformat(), season=season, table=table(done), h2h=h2h(done), rest=rest[["gid", "day", "H", "A", "p"]].reset_index(drop=True),
                 strength=s_t, home=float(model.intercept_nat), ends=ends, n_train=n_train, coef={k: float(v) for k, v in coef.items()},
@@ -147,6 +153,21 @@ def far_inputs(F, Bm, rest, D, feats):
     goalie input is the team's mix, each goalie's rating weighted by his share of the team's last GK_WINDOW starts.
     Without this, one night's scratches or a backup's start would be copied into all of a team's remaining games."""
     X = F.loc[rest.gid, feats].copy()
+    first, mix = goalie_mix(F, Bm, rest)
+    for i, (gid, h, a) in enumerate(zip(rest.gid, rest.h, rest.a)):
+        hn, an = first[h] == gid, first[a] == gid
+        if "lu_gap" in X:
+            X.iat[i, X.columns.get_loc("lu_gap")] = (F.at[gid, "lu_d_h"] if hn else 0.0) - (F.at[gid, "lu_d_a"] if an else 0.0)
+        if "gk_gap" in X:
+            gh = F.at[gid, "gk_h"] if hn or h not in mix else mix[h]
+            ga = F.at[gid, "gk_a"] if an or a not in mix else mix[a]
+            X.iat[i, X.columns.get_loc("gk_gap")] = gh - ga
+    return X
+
+
+def goalie_mix(F, Bm, rest):
+    """Each team's first remaining game, and its goalie input as a mix: each goalie's rating weighted by his share of
+    the team's last GK_WINDOW starts (games past the next one, and the playoff strength, use it)."""
     first = {}
     for gid, h, a in zip(rest.gid, rest.h, rest.a):
         first.setdefault(h, gid); first.setdefault(a, gid)
@@ -162,15 +183,7 @@ def far_inputs(F, Bm, rest, D, feats):
         w = last.player_id.value_counts(normalize=True)
         ref = first[team]
         mix[team] = sum(wt * V.starter_rating(Gi, idx, {(ref, team): g})[(ref, team)] for g, wt in w.items()) * V.UNBLK_PER_GAME
-    for i, (gid, h, a) in enumerate(zip(rest.gid, rest.h, rest.a)):
-        hn, an = first[h] == gid, first[a] == gid
-        if "lu_gap" in X:
-            X.iat[i, X.columns.get_loc("lu_gap")] = (F.at[gid, "lu_d_h"] if hn else 0.0) - (F.at[gid, "lu_d_a"] if an else 0.0)
-        if "gk_gap" in X:
-            gh = F.at[gid, "gk_h"] if hn or h not in mix else mix[h]
-            ga = F.at[gid, "gk_a"] if an or a not in mix else mix[a]
-            X.iat[i, X.columns.get_loc("gk_gap")] = gh - ga
-    return X
+    return first, mix
 
 
 def game_endings(hist):

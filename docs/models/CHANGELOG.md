@@ -18,6 +18,12 @@ Format:
 
 ---
 
+## 2026-12-23 · NHL season simulation, playoff strength goalie mix · PR 223
+- Change: a team's playoff strength now uses its goalie mix (each goalie's rating weighted by his share of the last 20 starts) in place of tonight's probable starter. Games past each team's next one already used the mix.
+- Why: Model Reviewer finding 3. One night's backup start moved a team's whole bracket (goalie input gaps up to 0.07 logit, TOR, STL, NYR, CBJ, COL).
+- Evidence: a consistency fix with no fitted parameter. Regular-season playoff odds unchanged on Dec 23 (largest change 0.0 points). Cup odds move up to 0.8 points (UTA 5.5% -> 4.7%, CAR 35.7% -> 36.6%). Tests: tests/test_nhl_season_sim.py, 9 of 9.
+- Site: any Cup chance above 25% now carries a caveat line (never tested past 25%; best-record teams won 2 Cups in 20 seasons). Posts must not use a Cup number above 25% until the 2025-26 playoffs are in the backtest. Site only, nothing posted.
+
 ## 2026-12-23 · NHL season simulation: playoff rounds backtested, playoff scale kept at 1, end-of-season strength fixed · PR 223
 - Change: `PO_SCALE` (a multiplier on every playoff game's log odds) added to `nhl/game/season_sim.py` and the browser copy
   `site/public/app/nhl-sim.js`, exported in playoffs.json, shipped at 1 (no change to any number today). Teams with no

@@ -28,6 +28,9 @@ const heatCell = (x, color) => `<td class="hm" style="background:${x > 0.005 ? m
 const schedule = async () => (SC = SC || (await tryGet(S, "schedule.json")));
 
 /* ================= PLAYOFFS ================= */
+/* Cup chances above 25% are past anything the season sim has been tested on (Model Reviewer, Dec 23 2026). */
+const CUP_TESTED = 0.25;
+const cupCaveat = (names) => `A Cup chance above 25% (${names}) is beyond anything this model has been tested on: in the backtest the top team never went past 25%. For scale, the team with the best regular-season record won the Cup 2 times in the 20 seasons from 2005-06 to 2024-25. <a href="/nhl/models/season-simulation/">How the simulation works</a>.`;
 async function playoffs() {
   await ix(); await schedule();
   const P = await get(S, "playoffs.json");
@@ -78,9 +81,11 @@ async function playoffs() {
         { k: "r2", label: "2nd round", fmt: (r) => odd(r.o.r2), sort: (r) => r.o.r2 },
         { k: "r3", label: "Conf. final", fmt: (r) => odd(r.o.r3), sort: (r) => r.o.r3 },
         { k: "fin", label: "Cup final", fmt: (r) => odd(r.o.final), sort: (r) => r.o.final },
-        { k: "cup", label: "Cup", fmt: (r) => `<b>${odd(r.o.cup)}</b>`, sort: (r) => r.o.cup },
+        { k: "cup", label: "Cup", fmt: (r) => `<b>${odd(r.o.cup)}</b>${r.o.cup > CUP_TESTED ? "<sup>*</sup>" : ""}`, sort: (r) => r.o.cup },
       ], rows, { sort: "po", caption: `${g} playoff odds` });
     });
+    const hot = Object.entries(P.odds).filter(([, o]) => o.cup > CUP_TESTED).map(([t]) => t);
+    if (hot.length) $("#oddsT").insertAdjacentHTML("beforeend", note("* " + cupCaveat(hot.map((t) => esc(t)).join(", "))));
   };
   drawOdds();
   bindSeg("group", (v) => { st.group = v; drawOdds(); });
@@ -411,7 +416,7 @@ export async function teamExtras(t, T, c, IXr) {
     top.push(section("t-odds", "Playoff odds", `From ${P.n.toLocaleString()} simulated seasons as of ${esc(longDate(P.asof))}. <a href="/nhl/playoffs/?t=${t}">All 32 teams, the rooting guide and the what-if tool</a>.`,
       `<div class="figs"><div><b style="color:${c}">${odd(o.playoffs)}</b><span>Make the playoffs ${y1 ? chg(dpts(o.playoffs, y1[0])) + " since yesterday" : ""}${y7 ? `, ${chg(dpts(o.playoffs, y7[0]))} in a week` : ""}</span></div>
         <div><b style="color:${c}">${Math.round(o.pts)}</b><span>Projected points, middle 80% ${Math.round(o.p10)} to ${Math.round(o.p90)}</span></div>
-        <div><b style="color:${c}">${odd(o.division)}</b><span>Win the division</span></div><div><b style="color:${c}">${odd(o.cup)}</b><span>Win the Stanley Cup</span></div></div>
+        <div><b style="color:${c}">${odd(o.division)}</b><span>Win the division</span></div><div><b style="color:${c}">${odd(o.cup)}</b><span>Win the Stanley Cup</span></div></div>${o.cup > CUP_TESTED ? note(cupCaveat(esc(t))) : ""}
         <div class="two"><div><h3>The last 30 mornings</h3><div class="svgbox" id="tOddsTr"></div></div><div><h3>Round by round</h3><div class="scroll"><table><tbody>${[["Make the playoffs", o.playoffs], ["Reach the 2nd round", o.r2], ["Reach the conference final", o.r3], ["Reach the Cup final", o.final], ["Win the Cup", o.cup], ["Best record in the league", o.presidents]].map(([l, v]) => `<tr><td class="l">${l}</td><td><b>${odd(v)}</b></td></tr>`).join("")}</tbody></table></div>
         <h3>Final place in the conference</h3><div class="scroll"><table class="heat"><thead><tr>${o.confp.map((_, i) => `<th>${i + 1}</th>`).join("")}</tr></thead><tbody><tr>${o.confp.map((x) => heatCell(x, c)).join("")}</tr></tbody></table></div></div></div>`));
   }

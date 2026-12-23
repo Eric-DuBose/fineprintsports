@@ -1,13 +1,13 @@
 {
  "date": "2026-12-23",
- "fetched_utc": "2026-12-23T16:33:15Z",
+ "fetched_utc": "2026-12-23T22:34:29Z",
  "source": "ESPN injury report; NHL rosters",
  "injuries": [
   {
    "team": "ANA",
    "name": "Troy Terry",
-   "status": "Day-To-Day",
-   "fantasy": "Day-To-Day"
+   "status": "Out",
+   "fantasy": "OUT"
   },
   {
    "team": "ANA",
@@ -102,8 +102,8 @@
   {
    "team": "CHI",
    "name": "Spencer Knight",
-   "status": "Out",
-   "fantasy": "OUT"
+   "status": "Day-To-Day",
+   "fantasy": "Day-To-Day"
   },
   {
    "team": "CHI",
@@ -560,12 +560,6 @@
    "name": "Max Domi",
    "status": "Injured Reserve",
    "fantasy": "IR-LT"
-  },
-  {
-   "team": "TOR",
-   "name": "Cade Webber",
-   "status": "Injured Reserve",
-   "fantasy": "IR-NR"
   },
   {
    "team": "TOR",

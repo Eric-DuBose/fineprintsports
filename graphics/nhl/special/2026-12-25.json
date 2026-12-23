@@ -1,0 +1,196 @@
+{
+ "what": "NHL Christmas wishes",
+ "approved": "Eric, Dec 23 2026: all five cards, trees first, then the four divisions",
+ "png": "2026-12-25_1_trees.png",
+ "alt": "32 Christmas wishes, one for every NHL team. Four Christmas trees in the snow, one per division, with team logos as ornaments from first place at the top to eighth. Atlantic: Ottawa, Florida, Tampa Bay, Montreal, Buffalo, Boston, Detroit, Toronto. Metropolitan: Carolina, New Jersey, NY Islanders, NY Rangers, Washington, Columbus, Philadelphia, Pittsburgh. Central: Minnesota, Colorado, Dallas, Nashville, St. Louis, Utah, Winnipeg, Chicago. Pacific: Edmonton, Vegas, San Jose, Anaheim, Seattle, Los Angeles, Calgary, Vancouver.",
+ "text": "Merry Christmas from The Fine Print\n\nEvery NHL team gets one thing to celebrate and one wish. Edmonton's wish is 200 points for Connor McDavid, who is on pace for 177. What's on your team's list?\n\n#FinePrintSports #NHL #LetsGoOilers",
+ "headline": "Merry Christmas from The Fine Print",
+ "plain": "Every NHL team gets one thing to celebrate and one wish.",
+ "facts": {
+  "post": "A Christmas Day greeting. The first image shows the teams in division standings order; the wishes are on four more cards in a reply right below.",
+  "games": "There are no NHL games on Dec 23, 24 or 25.",
+  "stats_through": "2026-12-22",
+  "season_games": 84,
+  "lines": {
+   "Ottawa": {
+    "record": "23-10-5",
+    "celebrate": "Linus Ullmark's NHL-best .928 save percentage",
+    "wish": "A power play that scores. It's last at 12.1%."
+   },
+   "Florida": {
+    "record": "21-11-5",
+    "celebrate": "Brady and Matthew Tkachuk: 80 points together",
+    "wish": "Overtime wins. They're 3-5 past regulation."
+   },
+   "Tampa Bay": {
+    "record": "20-12-5",
+    "celebrate": "Nikita Kucherov's 39 points in 30 games",
+    "wish": "More goals from Brayden Point, who has 7"
+   },
+   "Montreal": {
+    "record": "18-12-8",
+    "celebrate": "A road record of 11-4-4",
+    "wish": "More wins at home, where they're 7-8-4"
+   },
+   "Buffalo": {
+    "record": "19-13-5",
+    "celebrate": "Six straight wins going into the break",
+    "wish": "A better power play. It's 31st at 14.0%."
+   },
+   "Boston": {
+    "record": "19-17-1",
+    "celebrate": "David Pastrnak's 36 points in 31 games",
+    "wish": "A better January. They're 3-7 in their last 10."
+   },
+   "Detroit": {
+    "record": "14-18-5",
+    "celebrate": "Lucas Raymond's 37 points in 37 games",
+    "wish": "More goals. They're 29th at 2.68 a game."
+   },
+   "Toronto": {
+    "record": "12-21-6",
+    "celebrate": "Auston Matthews leads the team with 40 points",
+    "wish": "Better nights at home, where they're 6-14-2"
+   },
+   "Carolina": {
+    "record": "27-6-3",
+    "celebrate": "The fewest goals allowed in the NHL, 2.11 a game",
+    "wish": "More overtime wins. They're only 4-3 past regulation."
+   },
+   "New Jersey": {
+    "record": "27-11-0",
+    "celebrate": "Jack Hughes has 51 points in 38 games",
+    "wish": "A better penalty kill. It's 26th at 73.9%."
+   },
+   "NY Islanders": {
+    "record": "18-12-7",
+    "celebrate": "Matthew Schaefer, 19, leads them with 35 points",
+    "wish": "Ilya Sorokin back soon. He stops 91.8% of shots."
+   },
+   "NY Rangers": {
+    "record": "19-16-3",
+    "celebrate": "Alexis Lafrenière's team-high 16 goals",
+    "wish": "More road wins. They're 6-10-2 away from home."
+   },
+   "Washington": {
+    "record": "19-15-0",
+    "celebrate": "Rookie Cole Hutson leads them with 33 points",
+    "wish": "More goals from Alex Ovechkin, who has 3"
+   },
+   "Columbus": {
+    "record": "18-17-1",
+    "celebrate": "A 10-1 record past regulation",
+    "wish": "More wins in 60 minutes. They have only 8."
+   },
+   "Philadelphia": {
+    "record": "15-17-7",
+    "celebrate": "Matvei Michkov's 16 goals, most on the team",
+    "wish": "More close wins. They're 6-9-7 in one-goal games."
+   },
+   "Pittsburgh": {
+    "record": "15-19-3",
+    "celebrate": "Crosby and Malkin, still going: 56 points together",
+    "wish": "Fewer goals against. They allow 3.41 a game, 26th."
+   },
+   "Minnesota": {
+    "record": "24-8-7",
+    "celebrate": "Kirill Kaprizov's 55 points, 4th in the NHL",
+    "wish": "Better overtimes. They're 3-7 past regulation."
+   },
+   "Colorado": {
+    "record": "22-9-5",
+    "celebrate": "Artturi Lehkonen's 21 goals, tied for 6th in the NHL",
+    "wish": "A healthy Nathan MacKinnon, who missed 15 games"
+   },
+   "Dallas": {
+    "record": "22-12-2",
+    "celebrate": "Jason Robertson's 45 points in 36 games",
+    "wish": "A quick recovery for Mikko Rantanen's injured hand"
+   },
+   "Nashville": {
+    "record": "19-10-8",
+    "celebrate": "The NHL's best penalty kill at 89.2%",
+    "wish": "Younger scorers. Their top four are all 32 or older."
+   },
+   "St. Louis": {
+    "record": "21-14-4",
+    "celebrate": "Jimmy Snuggerud's team-high 21 goals",
+    "wish": "A rebound for Jordan Binnington, stopping 85.0%"
+   },
+   "Utah": {
+    "record": "20-14-5",
+    "celebrate": "Hosting the Winter Classic on New Year's Eve",
+    "wish": "More road wins. They're 10-11-2 away from Utah."
+   },
+   "Winnipeg": {
+    "record": "19-15-5",
+    "celebrate": "Kyle Connor's 27 goals, 3rd in the NHL",
+    "wish": "A better penalty kill. It's 21st at 75.7%."
+   },
+   "Chicago": {
+    "record": "13-21-2",
+    "celebrate": "Roman Kantserov's team-high 15 goals",
+    "wish": "Connor Bedard healthy. He had 18 points in 15 games."
+   },
+   "Edmonton": {
+    "record": "27-8-4",
+    "celebrate": "Connor McDavid's 82 points in 39 games",
+    "wish": "200 points for McDavid, who is on pace for 177"
+   },
+   "Vegas": {
+    "record": "20-9-9",
+    "celebrate": "Jack Eichel and Mitch Marner: 88 points together",
+    "wish": "Overtime wins. They're 3-9 past regulation."
+   },
+   "San Jose": {
+    "record": "19-18-3",
+    "celebrate": "Macklin Celebrini, 20, has 54 points in 38 games",
+    "wish": "A better penalty kill. It's 30th at 68.7%."
+   },
+   "Anaheim": {
+    "record": "18-18-3",
+    "celebrate": "The NHL's best power play at 32.2%",
+    "wish": "More saves. Lukas Dostal is stopping 84.8% of shots."
+   },
+   "Seattle": {
+    "record": "15-14-7",
+    "celebrate": "The No. 9 offense in the NHL at 3.33 goals a game",
+    "wish": "Fewer goals against. They allow 3.69 a game, 30th."
+   },
+   "Los Angeles": {
+    "record": "15-17-3",
+    "celebrate": "Artemi Panarin's 42 points in 31 games",
+    "wish": "More home wins. They're 6-10 in Los Angeles."
+   },
+   "Calgary": {
+    "record": "14-20-4",
+    "celebrate": "One last season at the Saddledome, home since 1983",
+    "wish": "More goals. Their 2.47 a game is last in the NHL."
+   },
+   "Vancouver": {
+    "record": "8-29-2",
+    "celebrate": "A 5-1 win over Utah going into the break",
+    "wish": "A better penalty kill. It's last at 58.0%."
+   }
+  }
+ },
+ "reply_text": "The full list, by division in standings order.",
+ "reply": [
+  [
+   "2026-12-25_2_atlantic.png",
+   "Atlantic Division wishes. Ottawa (23-10-5): Linus Ullmark's NHL-best .928 save percentage. Wish: A power play that scores. It's last at 12.1%. Florida (21-11-5): Brady and Matthew Tkachuk: 80 points together. Wish: Overtime wins. They're 3-5 past regulation. Tampa Bay (20-12-5): Nikita Kucherov's 39 points in 30 games. Wish: More goals from Brayden Point, who has 7. Montreal (18-12-8): A road record of 11-4-4. Wish: More wins at home, where they're 7-8-4. Buffalo (19-13-5): Six straight wins going into the break. Wish: A better power play. It's 31st at 14.0%. Boston (19-17-1): David Pastrnak's 36 points in 31 games. Wish: A better January. They're 3-7 in their last 10. Detroit (14-18-5): Lucas Raymond's 37 points in 37 games. Wish: More goals. They're 29th at 2.68 a game. Toronto (12-21-6): Auston Matthews leads the team with 40 points. Wish: Better nights at home, where they're 6-14-2."
+  ],
+  [
+   "2026-12-25_3_metropolitan.png",
+   "Metropolitan Division wishes. Carolina (27-6-3): The fewest goals allowed in the NHL, 2.11 a game. Wish: More overtime wins. They're only 4-3 past regulation. New Jersey (27-11-0): Jack Hughes has 51 points in 38 games. Wish: A better penalty kill. It's 26th at 73.9%. NY Islanders (18-12-7): Matthew Schaefer, 19, leads them with 35 points. Wish: Ilya Sorokin back soon. He stops 91.8% of shots. NY Rangers (19-16-3): Alexis Lafrenière's team-high 16 goals. Wish: More road wins. They're 6-10-2 away from home. Washington (19-15-0): Rookie Cole Hutson leads them with 33 points. Wish: More goals from Alex Ovechkin, who has 3. Columbus (18-17-1): A 10-1 record past regulation. Wish: More wins in 60 minutes. They have only 8. Philadelphia (15-17-7): Matvei Michkov's 16 goals, most on the team. Wish: More close wins. They're 6-9-7 in one-goal games. Pittsburgh (15-19-3): Crosby and Malkin, still going: 56 points together. Wish: Fewer goals against. They allow 3.41 a game, 26th."
+  ],
+  [
+   "2026-12-25_4_central.png",
+   "Central Division wishes. Minnesota (24-8-7): Kirill Kaprizov's 55 points, 4th in the NHL. Wish: Better overtimes. They're 3-7 past regulation. Colorado (22-9-5): Artturi Lehkonen's 21 goals, tied for 6th in the NHL. Wish: A healthy Nathan MacKinnon, who missed 15 games. Dallas (22-12-2): Jason Robertson's 45 points in 36 games. Wish: A quick recovery for Mikko Rantanen's injured hand. Nashville (19-10-8): The NHL's best penalty kill at 89.2%. Wish: Younger scorers. Their top four are all 32 or older. St. Louis (21-14-4): Jimmy Snuggerud's team-high 21 goals. Wish: A rebound for Jordan Binnington, stopping 85.0%. Utah (20-14-5): Hosting the Winter Classic on New Year's Eve. Wish: More road wins. They're 10-11-2 away from Utah. Winnipeg (19-15-5): Kyle Connor's 27 goals, 3rd in the NHL. Wish: A better penalty kill. It's 21st at 75.7%. Chicago (13-21-2): Roman Kantserov's team-high 15 goals. Wish: Connor Bedard healthy. He had 18 points in 15 games."
+  ],
+  [
+   "2026-12-25_5_pacific.png",
+   "Pacific Division wishes. Edmonton (27-8-4): Connor McDavid's 82 points in 39 games. Wish: 200 points for McDavid, who is on pace for 177. Vegas (20-9-9): Jack Eichel and Mitch Marner: 88 points together. Wish: Overtime wins. They're 3-9 past regulation. San Jose (19-18-3): Macklin Celebrini, 20, has 54 points in 38 games. Wish: A better penalty kill. It's 30th at 68.7%. Anaheim (18-18-3): The NHL's best power play at 32.2%. Wish: More saves. Lukas Dostal is stopping 84.8% of shots. Seattle (15-14-7): The No. 9 offense in the NHL at 3.33 goals a game. Wish: Fewer goals against. They allow 3.69 a game, 30th. Los Angeles (15-17-3): Artemi Panarin's 42 points in 31 games. Wish: More home wins. They're 6-10 in Los Angeles. Calgary (14-20-4): One last season at the Saddledome, home since 1983. Wish: More goals. Their 2.47 a game is last in the NHL. Vancouver (8-29-2): A 5-1 win over Utah going into the break. Wish: A better penalty kill. It's last at 58.0%."
+  ]
+ ]
+}

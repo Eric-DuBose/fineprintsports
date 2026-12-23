@@ -141,3 +141,13 @@ def test_a_queued_recap_run_starts_from_the_newest_main(sport):
     w = yaml.safe_load((ROOT / f".github/workflows/{sport}-live.yml").read_text())
     first = next(s for s in w["jobs"]["build"]["steps"] if "checkout" in str(s.get("uses")))
     assert "'main'" in first["with"]["ref"]
+
+
+def test_watch_expects_a_one_off_instead_of_standings(board, tmp_path):
+    put, _ = board
+    day = dt.date(2026, 12, 23); noon = dt.datetime(2026, 12, 23, 17, tzinfo=dt.timezone.utc)   # noon ET, a game the night before
+    assert any("standings graphic" in x for x in watch.daily(noon, day))
+    (tmp_path / "graphics/nhl/special").mkdir(parents=True); (tmp_path / f"graphics/nhl/special/{day}.json").write_text("{}")
+    assert [x for x in watch.daily(noon, day) if "NHL" in x or x.startswith("MISSING: standings")] == [f"MISSING: the one-off NHL post for {day} is not on X and Bluesky and X (the reply) and Bluesky (the reply) (due by 11:45 ET)"]
+    put(f"{day}-nhl-special", x="u", bluesky="u", x_reply="u", bluesky_reply="u")
+    assert not [x for x in watch.daily(noon, day) if "NHL" in x or x.startswith("MISSING: standings")]

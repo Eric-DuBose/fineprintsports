@@ -405,6 +405,8 @@ def main():
         return post_nhl_game(a, live)
     if a.kind == "nhl-preview":
         return post_nhl_preview(a, live)
+    if a.kind == "standings" and special(a.date):
+        return post_special(a, live)
     png = ROOT / (f"graphics/standings/nhl_321_{a.date}.png" if a.kind == "standings"
                   else f"graphics/tonight/tonight_{a.date}.png")
     cap_path = ROOT / f"graphics/captions/{a.date}.json"
@@ -428,13 +430,34 @@ def main():
         sys.exit(f"failed: {', '.join(failed)}")
 
 
-def post_one(png, text, alt, mark, live, text_bsky=None, extra=None, cap=None, kind="post", date=None):
+def special(date):
+    """A one-off NHL post Eric approved for this date (graphics/nhl/special/<date>.json). It takes the standings slot that day."""
+    f = ROOT / f"graphics/nhl/special/{date}.json"
+    return f if f.exists() else None
+
+
+def post_special(a, live):
+    """The one-off instead of standings: one lead image, then up to four more in a reply. Marker: graphics/posted/<date>-nhl-special.json."""
+    f = special(a.date); cap = json.load(open(f)); png = f.parent / cap["png"]
+    reply = [(f.parent / p, al) for p, al in cap.get("reply", [])]
+    log(f"== {cap['what']} {a.date} mode={a.mode} (in place of the standings graphic)")
+    for p, _ in [(png, "")] + reply:
+        if not p.exists(): sys.exit(f"image missing: {p.relative_to(ROOT)}")
+    if reply: REPLY_TEXT["nhl-special"] = cap["reply_text"]
+    failed = post_one(png, cap["text"], cap["alt"], ROOT / f"graphics/posted/{a.date}-nhl-special.json", live, cap=cap, kind="nhl-special",
+                      date=a.date, reply_images=reply)
+    if failed:
+        sys.exit(f"failed: {', '.join(failed)}")
+
+
+def post_one(png, text, alt, mark, live, text_bsky=None, extra=None, cap=None, kind="post", date=None, reply_images=None):
     """Post one graphic to each platform, skipping any platform already recorded in `mark`. Returns failed platforms.
     Every caption goes through the Copy Editor gate first (cap = the caption dict, for its facts/headline)."""
     done = json.load(open(mark)) if mark.exists() else {}
     full = png; png, lead_alt, extra, reply = (
         with_phone(kind, date, png, alt, extra, recap_cards(cap, png.parent) if kind.endswith("-recap") else None)
         if kind in REPLY_TEXT and (date or kind.endswith("-recap")) else (png, alt, extra, []))
+    reply = reply_images or reply
     if done.get("x") and done.get("bluesky"):
         if not (live and reply and done.get("phone") and not (done.get("x_reply") and done.get("bluesky_reply"))):
             log(f"already posted on both platforms: {mark.relative_to(ROOT)}"); return []
@@ -444,7 +467,8 @@ def post_one(png, text, alt, mark, live, text_bsky=None, extra=None, cap=None, k
     said = (done.get("copy_editor") or {}).get("after")
     if said and (done.get("x") or done.get("bluesky")):   # out on one platform: the other gets the same checked words, no second paid edit
         text, text_bsky, cap = said, None, {**(cap or {}), "copy_approved": "the first platform's Copy Editor pass"}
-    text, text_bsky, edited = copy_edit(text, mark.stem, {**(cap or {}), "alt": alt}, full, kind, text_bsky, date)
+    text, text_bsky, edited = copy_edit(text, mark.stem, {**(cap or {}), "alt": alt}, full, kind, text_bsky, date,
+                                        keep_on_fail=kind == "nhl-special")   # Eric saw this caption: it stands if the editor is down
     if len(text) + text.count("⬇") > 280:  # X counts most emoji as 2
         sys.exit(f"caption is {len(text)} chars; X allows 280")
     failed, new = [], False

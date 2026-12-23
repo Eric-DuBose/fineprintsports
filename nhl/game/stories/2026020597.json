@@ -1,0 +1,25 @@
+{
+ "fine_print": "Dallas outshot Calgary 36-25 and won the expected goals (xG) battle 5.26 to 2.89. At 5-on-5, Dallas had 3.70 xG to Calgary's 1.67, so the edge came at even strength.",
+ "vt": "Replaying every shot at league-average goaltending, Dallas wins 81.7% of the time. Dallas scored five on 5.26 expected goals, and J. Oettinger saved 0.89 goals above expected.",
+ "post": "Dallas made more than twice Calgary's good chances at even strength. The graphic shows every shot in order, and where each one came from.",
+ "alt": "Graphic shows the final score, Stars 5, Flames 2, and Dallas's win chance after each goal, ranging from 78% to 99%. It also has Deserve to Win (Dallas 81.7%, Calgary 18.3%), a grid of simulated scores, a rink map of goals and chances, a table of team chances, every shot in order, three stars and goaltenders.",
+ "calls": [
+  [
+   "81.7%",
+   "Dallas Deserve to Win. Calgary's share was 18.3%."
+  ],
+  [
+   "36-25",
+   "Shots on goal, Dallas to Calgary"
+  ],
+  [
+   "3.70",
+   "Dallas expected goals at 5-on-5, to Calgary's 1.67"
+  ],
+  [
+   "0.89",
+   "Goals saved above expected for Dallas goalie J. Oettinger"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

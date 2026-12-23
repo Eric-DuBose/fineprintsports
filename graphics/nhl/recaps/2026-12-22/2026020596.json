@@ -1,0 +1,160 @@
+{
+ "text": "Jets 3, Predators 2 (SO)\n\nWinnipeg was a 41% pregame underdog and outshot Nashville 39-31. The graphic shows where the chances came from.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #GoJetsGo #Smashville",
+ "text_bsky": "Jets 3, Predators 2 (SO)\n\nWinnipeg was a 41% pregame underdog and outshot Nashville 39-31. The graphic shows where the chances came from.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #GoJetsGo #Smashville",
+ "alt": "Graphic for Winnipeg 3, Nashville 2 (SO). Nashville's win chance after each goal: 42%, 14%, 31%, then 56% after the tying goal. Deserve to Win gives Winnipeg 63.1%, with a grid of simulated scores. Rink map of goals and chances, a team chance table (5.25 expected goals for Winnipeg, 4.29 for Nashville), every shot in order, and three stars and goaltenders: J. Saros 37 of 39, Stuart Skinner 29 of 31.",
+ "game_id": "2026020596",
+ "png": "2026020596.png",
+ "facts": {
+  "game_id": 2026020596,
+  "final": "Jets 3, Predators 2 (SO)",
+  "winner": "Winnipeg",
+  "loser": "Nashville",
+  "home": "Nashville",
+  "away": "Winnipeg",
+  "game_of_the_night": false,
+  "records_after": {
+   "Winnipeg": "19-15-5, 43 pts",
+   "Nashville": "19-10-8, 46 pts"
+  },
+  "goals": [
+   {
+    "time": "1st 3:55",
+    "team": "WPG",
+    "scorer": "Kyle Connor",
+    "tag": "(PP)"
+   },
+   {
+    "time": "2nd 18:32",
+    "team": "WPG",
+    "scorer": "Morgan Barron",
+    "tag": ""
+   },
+   {
+    "time": "2nd 19:31",
+    "team": "NSH",
+    "scorer": "Ryan O'Reilly",
+    "tag": ""
+   },
+   {
+    "time": "3rd 3:35",
+    "team": "NSH",
+    "scorer": "Nino Niederreiter",
+    "tag": ""
+   }
+  ],
+  "shots_on_goal": {
+   "Winnipeg": 39,
+   "Nashville": 31
+  },
+  "unblocked_shots": {
+   "Winnipeg": 58,
+   "Nashville": 44
+  },
+  "xg_no_empty_net": {
+   "Winnipeg": 5.25,
+   "Nashville": 4.29
+  },
+  "empty_net_goals": {
+   "Winnipeg": 0,
+   "Nashville": 0
+  },
+  "story_on_graphic": {
+   "headline": "The Jets never trailed and led for 40 minutes",
+   "sentence": "The Jets had the better chances, 5.25 xG to 4.29, and won the shootout."
+  },
+  "xg_5v5": {
+   "Winnipeg": 4.76,
+   "Nashville": 2.39
+  },
+  "deserve_to_win_pct": {
+   "Winnipeg": 63.1,
+   "Nashville": 36.9
+  },
+  "pregame_win_chance_pct": {
+   "Winnipeg": 41,
+   "Nashville": 59
+  },
+  "loser_never_topped_its_pregame_win_chance_pct": 59,
+  "win_chance_after_each_goal_home_pct": [
+   42,
+   14,
+   31,
+   56
+  ],
+  "offensive_zone_time_pct": {
+   "Winnipeg": 53,
+   "Nashville": 47
+  },
+  "faceoffs_won": {
+   "Winnipeg": 34,
+   "Nashville": 31
+  },
+  "faceoff_impact_win_chance_points_to_away": -3.0,
+  "power_plays_goals": {
+   "Winnipeg": "1 (1)",
+   "Nashville": "2 (0)"
+  },
+  "goalies": {
+   "NSH": [
+    {
+     "name": "J. Saros",
+     "saves": 37,
+     "shots": 39,
+     "gsax": 3.25,
+     "pctile_vs_nhl_starts": 99
+    }
+   ],
+   "WPG": [
+    {
+     "name": "S. Skinner",
+     "saves": 29,
+     "shots": 31,
+     "gsax": 2.29,
+     "pctile_vs_nhl_starts": 94
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Juuse Saros",
+    "team": "NSH",
+    "game_score": 2.2,
+    "line": "37 saves on 39 shots, +3.3 goals saved above expected"
+   },
+   {
+    "name": "Morgan Barron",
+    "team": "WPG",
+    "game_score": 1.41,
+    "line": "1 goal, 1.54 individual xG, 8 shots"
+   },
+   {
+    "name": "Stuart Skinner",
+    "team": "WPG",
+    "game_score": 1.4,
+    "line": "29 saves on 31 shots, +2.3 goals saved above expected"
+   }
+  ]
+ },
+ "headline": "Jets 3, Predators 2 (SO)",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude",
+ "cards": [
+  {
+   "png": "cards/2026020596_1.png",
+   "alt": "Jets 3, Predators 2 (SO). Deserve to win: Jets, 63%, with every shot replayed at its chance of going in. Grid of how often each score came up."
+  },
+  {
+   "png": "cards/2026020596_2.png",
+   "alt": "Jets 3, Predators 2 (SO). Rink map of every goal and big chance. Goals: Connor (PP) (Jets), 1st 3:55, 40 feet, 5% chance; Barron (Jets), 2nd 18:32, 8 feet, 49% chance; O'Reilly (Predators), 2nd 19:31, 34 feet, 9% chance; Niederreiter (Predators), 3rd 3:35, 9 feet, 26% chance."
+  },
+  {
+   "png": "cards/2026020596_3.png",
+   "alt": "Jets 3, Predators 2 (SO). The chances, Jets then Predators: xG (5-on-5) 4.76 to 2.39; xG (all) 5.25 to 4.29; Offensive zone 53.0% to 47.0%; Time in the lead 39:40 to 0:00; Best chances 11 to 12; Inner-slot shots 16 to 14; Power-play goals 1 for 1 to 0 for 2; Power-play xG 0.14 to 0.64; xG off faceoffs 0.06 to 0.26; Faceoffs won 34 (52%) to 31 (48%); Faceoff impact −3.0% to +3.0%."
+  },
+  {
+   "png": "cards/2026020596_4.png",
+   "alt": "Jets 3, Predators 2 (SO). Every unblocked shot in order by period: Jets 58, Predators 44, with goals, best chances and power plays marked, and the score and win chance after each goal."
+  }
+ ]
+}

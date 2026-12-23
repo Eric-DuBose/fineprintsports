@@ -133,3 +133,11 @@ def test_the_caption_test_is_manual_and_capped():
     assert triggers(w) == {"workflow_dispatch"}
     src = (ROOT / "scripts/copyedit_sample.py").read_text()
     assert "MAX = 25 " in src and "min(n, MAX)" in src
+
+
+@pytest.mark.parametrize("sport", ["nhl", "nba", "nfl"])
+def test_a_queued_recap_run_starts_from_the_newest_main(sport):
+    """Dec 22 2026: a run that waited in line rebuilt two recaps the run before it had just built, and its commit was refused."""
+    w = yaml.safe_load((ROOT / f".github/workflows/{sport}-live.yml").read_text())
+    first = next(s for s in w["jobs"]["build"]["steps"] if "checkout" in str(s.get("uses")))
+    assert "'main'" in first["with"]["ref"]

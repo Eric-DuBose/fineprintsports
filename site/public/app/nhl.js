@@ -5,6 +5,7 @@ import {
   mount, fail, bindSeg, dayStrip, scrollStripToEnd, empty, numGrid,
 } from "./core.js";
 import { renderGame } from "./nhl-game.js";
+import { teamExtras, views as deep } from "./nhl-deep.js";
 
 const S = "nhl";
 let IX = null;
@@ -56,6 +57,40 @@ function card(g) {
     ${pW ? `<span>Pregame: <b style="color:${inkOf(pW, g)}">${esc(place(pW))} ${pc(Math.max(g.pre_home, 1 - g.pre_home))}</b></span>` : ""}</div>
     ${g.verdict ? `<p>${esc(g.verdict)}</p>` : ""}</a>`;
 }
+/* Live scores: the NHL's public score feed, read in the browser. If the browser cannot reach it (network or CORS),
+   the page keeps the scores from the last site build and says when that was. */
+const LIVE_URL = (d) => `https://api-web.nhle.com/v1/score/${d}`;
+let LIVE = null, liveAt = null, liveTimer = null;
+async function fetchLive(d) {
+  try {
+    const r = await fetch(LIVE_URL(d), { cache: "no-store" });
+    if (!r.ok) throw new Error(r.status);
+    const J = await r.json();
+    LIVE = new Map((J.games || []).map((g) => [String(g.id), g])); liveAt = new Date();
+    return true;
+  } catch (e) { LIVE = null; return false; }
+}
+const liveOf = (g) => (LIVE ? LIVE.get(String(g.id)) : null);
+const liveState = (L) => (["LIVE", "CRIT"].includes(L.gameState) ? "live" : ["FINAL", "OFF"].includes(L.gameState) ? "final" : "pre");
+function liveLine(L) {
+  const pd = L.periodDescriptor || {}, n = pd.number || L.period;
+  const name = pd.periodType === "SO" ? "Shootout" : pd.periodType === "OT" ? (n > 4 ? `${n - 3}OT` : "OT") : ["1st", "2nd", "3rd"][n - 1] || "";
+  if (liveState(L) === "final") { const end = (L.gameOutcome && L.gameOutcome.lastPeriodType) || pd.periodType; return `FINAL${end && end !== "REG" ? " / " + esc(end) : ""}`; }
+  const c = L.clock || {};
+  return c.inIntermission ? `${name} INTERMISSION` : `LIVE · ${name} ${esc(c.timeRemaining || "")}`;
+}
+function liveCard(g, L) {
+  const as = L.awayTeam && L.awayTeam.score, hs = L.homeTeam && L.homeTeam.score;
+  const lead = hs > as ? "home" : as > hs ? "away" : null;
+  return `<a class="card" href="${g.preview ? href.preview(g.id) : href.team(g.home)}"><div class="lg2"><span>${esc(etTime(g.start))}</span><span>${liveLine(L)}</span></div>
+    <div class="tr${lead === "home" ? " lose" : ""}">${lg(g.away)}${tn(g.away, g)}<span class="sc">${as ?? ""}</span></div>
+    <div class="tr${lead === "away" ? " lose" : ""}">${lg(g.home)}${tn(g.home, g)}<span class="sc">${hs ?? ""}</span></div>
+    <div class="meta">${L.awayTeam && L.awayTeam.sog != null ? `<span>Shots <b>${L.awayTeam.sog}</b>-<b>${L.homeTeam.sog}</b></span>` : ""}
+    ${g.pick_home != null ? `<span>Pregame pick: <b style="color:${inkOf(g.pick_home >= 0.5 ? g.home : g.away, g)}">${esc(place(g.pick_home >= 0.5 ? g.home : g.away))} ${pc(Math.max(g.pick_home, 1 - g.pick_home))}</b></span>` : ""}</div></a>`;
+}
+const cardNow = (g) => { const L = !g.final && liveOf(g); return L && liveState(L) !== "pre" ? liveCard(g, L) : card(g); };
+const asOf = (iso) => new Date(iso).toLocaleString("en-US", { weekday: "short", hour: "numeric", minute: "2-digit", timeZone: "America/New_York" }) + " ET";
+
 async function today() {
   IX = await get(S, "index.json");
   const days = IX.days;
@@ -75,13 +110,24 @@ async function today() {
       ${dayStrip(recent, d, href.day, (x) => `${(IX.games[x] || []).length} games`)}
       <div class="ctl">${seg("sort", [["time", "By start"], ["upset", "Biggest upsets"], ["close", "Closest on merit"]], st.sort, "Order")}
         <label class="pick">Any date <input type="date" id="dpick" min="${days[0]}" max="${days[days.length - 1]}" value="${d}"></label></div>
-      <div class="cards">${gs.map(card).join("") || empty("No NHL games this day.")}</div>
+      ${d === IX.today && gs.length ? `<p class="sub" id="liveNote">${LIVE ? `Live scores from the NHL's public score feed, updated ${esc(asOf(liveAt))}. Refreshes every minute while games are on.` : IX.built ? `Scores as of the last site build, ${esc(asOf(IX.built))}. Live scores could not be loaded in this browser.` : "Scores as of the last site build."}</p>` : ""}
+      <div class="cards">${gs.map(cardNow).join("") || empty("No NHL games this day.")}</div>
       ${note("Deserved: each team's chance to win if every unblocked shot were replayed with league-average finishing and goaltending. Pregame: the house model's win chance that morning. Full game pages exist for the most recent two weeks; earlier dates show results and the season numbers.")}`);
     scrollStripToEnd();
     bindSeg("sort", (v) => { st.sort = v; draw(); });
     $("#dpick").addEventListener("change", (e) => { if (days.includes(e.target.value)) location.href = href.day(e.target.value); });
   };
   draw();
+  if (d === IX.today && (IX.games[d] || []).some((g) => !g.final)) {
+    const tick = async () => {
+      if (document.hidden) return;
+      await fetchLive(d); draw();
+      const left = (IX.games[d] || []).some((g) => { const L = liveOf(g); return !g.final && (!L || liveState(L) !== "final"); });
+      if (!LIVE || !left) { clearInterval(liveTimer); liveTimer = null; }
+    };
+    await tick();
+    if (LIVE && !liveTimer) liveTimer = setInterval(tick, 60000);
+  }
 }
 
 /* ================= PREVIEWS ================= */
@@ -382,6 +428,7 @@ async function teamPage(t) {
   const divRows = SN.table.filter((r) => r.division === T.division).sort((x, y) => y.pts - x.pts);
   const won = gs.filter((g) => g.res === "W"), stole = won.filter((g) => g.dtw != null && g.dtw < 0.5), robbed = gs.filter((g) => g.res !== "W" && g.dtw != null && g.dtw >= 0.5);
   const xw = gs.reduce((s, g) => s + (g.dtw ?? 0), 0);
+  const X = await teamExtras(t, T, c, IX).catch((e) => { console.error(e); return { topToc: [], top: "", tocs: [], html: "", draw: () => {} }; });
   mount(`<p class="crumb"><a href="/nhl/teams/">Teams</a> · <a href="/nhl/standings/">Standings</a></p>
     <div class="teamhead">${lg(t, "lg huge")}<div><p class="kick">${esc(T.division)} Division</p><h1 style="color:${c}">${esc(T.place)}</h1>
       <p class="lines">${row.w}-${row.l}-${row.otl} · ${row.pts} points (${ord(last[4])} in the NHL) · 3-2-1: ${row.p321} (${ord(last[5])}) · last 10 ${esc(row.l10)} · streak ${esc(row.streak)}</p></div></div>
@@ -389,17 +436,19 @@ async function teamPage(t) {
       <div><b style="color:${c}">${sgn(T.metrics.gsax.v, 1)}</b><span>Goals saved above expected, ${ord(T.metrics.gsax.rank)}</span></div>
       <div><b style="color:${c}">${won.length} / ${f1(xw)}</b><span>Wins, and wins the play deserved (sum of deserve-to-win)</span></div>
       <div><b style="color:${c}">${stole.length} · ${robbed.length}</b><span>Wins it deserved to lose · losses it deserved to win</span></div></div>
-    ${toc([["t-num", "The numbers"], ["t-race", "Points race"], ["t-rank", "Rank over time"], ["t-proc", "Process vs results"], ["t-luck", "Finishing and goaltending"], ["t-dtw", "Game by game"], ["t-heat", "Where they shoot"], ["t-play", "Players"], ["t-log", "Game log"], ["t-next", "Next up"]])}
+    ${toc([["t-num", "The numbers"], ...X.topToc, ["t-race", "Points race"], ["t-rank", "Rank over time"], ["t-proc", "Process vs results"], ["t-luck", "Finishing and goaltending"], ["t-dtw", "Game by game"], ["t-heat", "Where they shoot"], ...(X.hasRoster ? [] : [["t-play", "Players"]]), ...X.tocs, ["t-log", "Game log"]])}
     ${section("t-num", "The numbers", "Season value, league rank out of 32, the last 10 games with the trend arrow (▲ better lately), and each of the last 10 games.", `<div id="mtab"></div>`)}
+    ${X.top}
     ${section("t-race", "The points race", `Points after every game date, ${esc(T.division)} Division. Pick a team to bring it forward.`, `<div class="svgbox" id="race"></div>`)}
     ${section("t-rank", "League rank over the season", "Rank among all 32 teams by points after each date (ties broken by points percentage, then regulation wins). Pick any line.", `<div class="svgbox" id="bump"></div>`)}
     ${section("t-proc", "Process against results", "Rolling 10-game shares at 5-on-5. Expected goals describe the chances; goals are what went in. A gap that lasts usually closes.", `<div class="svgbox" id="proc"></div>`)}
     ${section("t-luck", "Finishing and goaltending", "Running totals over the season: goals scored minus expected goals (shooters), and expected goals against minus goals against (goalies). Above zero = better than the chances.", `<div class="svgbox" id="luck"></div>`)}
     ${section("t-dtw", "Did the result match the play?", "Deserve to win for every game: the chance to win with every shot replayed at average finishing and goaltending. Filled = won, open = lost.", `<div class="svgbox" id="dtw"></div><div class="two"><div><h3>Won while deserving to lose</h3><div id="stole"></div></div><div><h3>Lost while deserving to win</h3><div id="robbed"></div></div></div>`)}
     ${section("t-heat", "Where they shoot from, and where they allow", "Season 5-on-5 expected goals per game by area, compared with the league average.", `<div class="two"><div><h3>Shooting</h3><div class="svgbox" id="hx"></div></div><div><h3>Allowing</h3><div class="svgbox" id="ha"></div></div></div>`)}
-    ${section("t-play", "Players", "Skaters by individual expected goals (all situations) and goalies by goals saved above expected, season to date.", `<div class="two"><div id="sk"></div><div id="gk"></div></div>`)}
+    ${X.hasRoster ? "" : section("t-play", "Players", "Skaters by individual expected goals (all situations) and goalies by goals saved above expected, season to date.", `<div class="two"><div id="sk"></div><div id="gk"></div></div>`)}
+    ${X.html}
     ${section("t-log", "Every game", "Sort any column. Game pages exist for the last two weeks.", `<div id="log"></div>`)}
-    ${section("t-next", "Next up", "", `<div class="scroll"><table><tbody>${T.schedule.map((g) => `<tr><td class="l">${esc(fmtDate(g.date, { weekday: "short", month: "short", day: "numeric" }))}</td><td class="l">${g.home ? "vs" : "at"} ${lg(g.opp)} <a href="${href.team(g.opp)}">${esc(place(g.opp) || g.opp)}</a></td><td>${esc(etTime(g.start))}</td></tr>`).join("") || '<tr><td class="l">No games left.</td></tr>'}</tbody></table></div>`)}
+    ${X.html ? "" : section("t-next", "Next up", "", `<div class="scroll"><table><tbody>${T.schedule.map((g) => `<tr><td class="l">${esc(fmtDate(g.date, { weekday: "short", month: "short", day: "numeric" }))}</td><td class="l">${g.home ? "vs" : "at"} ${lg(g.opp)} <a href="${href.team(g.opp)}">${esc(place(g.opp) || g.opp)}</a></td><td>${esc(etTime(g.start))}</td></tr>`).join("") || '<tr><td class="l">No games left.</td></tr>'}</tbody></table></div>`)}
     ${note("Expected goals: FP-xG v1. Deserve to win: exact replay of every unblocked, non-empty-net shot. Pregame: house walk-forward win chance (the recap model). Standings rebuilt from final scores. <a href=\"/nhl/models/\">NHL models</a>.")}`);
   // numbers table
   const rows = METRICS.map(([k, lab, fmt]) => ({ k, lab, fmt, m: T.metrics[k] })).filter((r) => r.m);
@@ -434,8 +483,9 @@ async function teamPage(t) {
   const gl = (arr) => (arr.length ? `<div class="scroll"><table><tbody>${arr.map((g) => `<tr><td class="l">${esc(fmtDate(g.date))}</td><td class="l">${g.home ? "vs" : "at"} ${esc(place(g.opp))}</td><td>${g.gf}-${g.ga}${g.dec !== "REG" ? " " + g.dec : ""}</td><td>${pc(g.dtw)}</td></tr>`).join("")}</tbody></table></div>` : `<p class="sub">None.</p>`);
   $("#stole").innerHTML = gl(stole); $("#robbed").innerHTML = gl(robbed);
   heat($("#hx"), T.heat, "xf", c, "Shooting heat map"); heat($("#ha"), T.heat, "xa", c, "Allowed heat map");
-  table($("#sk"), [{ k: "name", label: "Skater", cls: "l", fmt: (s) => `<b>${esc(s.name)}</b> <span class="sub">${esc(s.pos)}</span>`, sort: (s) => s.name }, { k: "g", label: "G" }, { k: "ixg", label: "ixG", fmt: (s) => f1(s.ixg) }, { k: "d", label: "G − ixG", fmt: (s) => sgn(s.g - s.ixg, 1), sort: (s) => s.g - s.ixg }, { k: "shots", label: "Shots" }], T.skaters, { sort: "ixg", caption: "Skaters" });
-  table($("#gk"), [{ k: "name", label: "Goalie", cls: "l", fmt: (s) => `<b>${esc(s.name)}</b>`, sort: (s) => s.name }, { k: "faced", label: "Unblocked shots" }, { k: "ga", label: "GA" }, { k: "xga", label: "xGA", fmt: (s) => f1(s.xga) }, { k: "gsax", label: "GSAx", fmt: (s) => `<b>${sgn(s.gsax, 1)}</b>` }], T.goalies, { sort: "faced", caption: "Goalies" });
+  await X.draw();
+  if ($("#sk")) table($("#sk"), [{ k: "name", label: "Skater", cls: "l", fmt: (s) => `<b>${esc(s.name)}</b> <span class="sub">${esc(s.pos)}</span>`, sort: (s) => s.name }, { k: "g", label: "G" }, { k: "ixg", label: "ixG", fmt: (s) => f1(s.ixg) }, { k: "d", label: "G − ixG", fmt: (s) => sgn(s.g - s.ixg, 1), sort: (s) => s.g - s.ixg }, { k: "shots", label: "Shots" }], T.skaters, { sort: "ixg", caption: "Skaters" });
+  if ($("#gk")) table($("#gk"), [{ k: "name", label: "Goalie", cls: "l", fmt: (s) => `<b>${esc(s.name)}</b>`, sort: (s) => s.name }, { k: "faced", label: "Unblocked shots" }, { k: "ga", label: "GA" }, { k: "xga", label: "xGA", fmt: (s) => f1(s.xga) }, { k: "gsax", label: "GSAx", fmt: (s) => `<b>${sgn(s.gsax, 1)}</b>` }], T.goalies, { sort: "faced", caption: "Goalies" });
   IX = IX || (await get(S, "index.json"));
   const recapIds = new Set(Object.values(IX.games).flat().filter((g) => g.recap).map((g) => g.id));
   table($("#log"), [
@@ -513,4 +563,4 @@ async function standings() {
   draw();
 }
 
-export const views = { today, previews, games, teams, standings };
+export const views = { today, previews, games, teams, standings, ...deep };

@@ -10,6 +10,8 @@ Windows (defaults keep the daily workflow well under its time limit):
   NFL  season to date for teams, ranks and standings; full game pages for every week with results (--nfl-weeks N keeps
        only the last N, about 4 s a game); standings, odds and model lines entering each of those weeks and the next; a full-depth
        preview for every game of the next week.
+       Deep pages (site/scripts/export/nhl_deep.py, about 7 minutes): players, Fine Print metrics, the season simulation
+       with 30 mornings of history, the rooting guide and the what-if inputs.
   NBA  every final this season gets a full game page (--nba-days N keeps only the last N days), team seasons,
        standings with the season simulation, tonight's previews.
 Every step is house code (site/prototype/ exporters and site/scripts/export/). Outside data such as MoneyPuck or the
@@ -28,6 +30,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--end"); ap.add_argument("--days", type=int, default=14); ap.add_argument("--preview-days", type=int, default=7)
 ap.add_argument("--nfl-weeks", type=int, default=0); ap.add_argument("--nba-days", type=int, default=0)
 ap.add_argument("--no-today", action="store_true")
+ap.add_argument("--nhl-history", type=int, default=30)   # mornings of playoff odds rerun for the 30-day trend lines
 ap.add_argument("--skip-nfl", action="store_true"); ap.add_argument("--skip-nhl", action="store_true"); ap.add_argument("--skip-nba", action="store_true")
 A = ap.parse_args()
 today = datetime.now(ZoneInfo("America/New_York")).date()
@@ -68,6 +71,7 @@ def nhl():
     run(EXP / "nhl_season.py", OUT / "nhl", end)
     run(PROTO / "export_nhl_previews.py", pstart, tonight if not A.no_today else end, OUT / "nhl")
     paint_nhl_inks()
+    step("NHL deep pages", lambda: run(EXP / "nhl_deep.py", OUT / "nhl", tonight, "--history", A.nhl_history))
 
 
 def paint_nhl_inks():

@@ -1,15 +1,12 @@
 {
   "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5ckmbmdag2j",
-  "updated_at": "2026-12-23T02:49:41.621882+00:00",
+  "updated_at": "2026-12-23T04:29:37.603327+00:00",
   "copy_editor": {
-    "verdict": "FIX",
-    "problems": [
-      "The story repeats the shot disparity but frames it as a Pittsburgh win-chance fact; \"34 shots on goal to Buffalo's 21\" is correct, but the 78% peak is a peak after Pittsburgh took the lead, not clearly stated, so a casual fan can't tell what it means.",
-      "The second sentence, \"Open the graphic to see every shot in order,\" is a filler closer with no hook and no new information.",
-      "The story misses the real hook: Buffalo trailed and came back to win despite being outshot 34-21."
-    ],
-    "before": "Sabres 4, Penguins 3\n\nPittsburgh had 34 shots on goal to Buffalo's 21 and a 78% win chance late in the second. Open the graphic to see every shot in order.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Sabrehood #LetsGoPens",
+    "verdict": "APPROVED",
+    "problems": [],
+    "before": "Sabres 4, Penguins 3\n\nBuffalo was outshot 34-21 and trailed Pittsburgh, who had a 78% win chance with 1:42 left in the second. Buffalo scored twice after that to win.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Sabrehood #LetsGoPens",
     "after": "Sabres 4, Penguins 3\n\nBuffalo was outshot 34-21 and trailed Pittsburgh, who had a 78% win chance with 1:42 left in the second. Buffalo scored twice after that to win.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Sabrehood #LetsGoPens",
-    "model": "claude-sonnet-5-5"
-  }
+    "model": null
+  },
+  "x": "https://x.com/i/status/2135593646334574836"
 }

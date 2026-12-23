@@ -37,6 +37,8 @@ jobs:
       next: ${{ steps.next.outputs.next }}
     steps:
       - uses: actions/checkout@v4
+        with:   # the newest main, not main as it was when this run was queued: else it rebuilds what the run before it just built
+          ref: ${{ github.event_name == 'pull_request' && github.ref || 'main' }}
 
       - uses: actions/setup-python@v5
         with:

@@ -1,0 +1,17 @@
+{
+  "x": "https://x.com/i/status/2135600438959538547",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5crpe5uyp23",
+  "updated_at": "2026-12-23T04:56:41.159616+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "The claim that Minnesota's win chance 'never got past' 61% is wrong. The graphic shows 61% pregame for Minnesota (39% Kings), and Minnesota peaked at 60% after the Wild's 1-1 goal, so it did stay under 61%, but the wording 'never got past that number' is confusing and reads like a puzzle.",
+      "The story gives the reader no sense of the result: a lopsided Kings win after Minnesota was the favorite. The hook is oddly stated and needs a second read.",
+      "'Open the graphic to see every swing' is a filler closer.",
+      "The simpler true hook is that the Kings scored nine times on 25 shots, but that repeats the graphic sentence. A better hook is that Minnesota was the pregame favorite at 61% and the Kings led from the first goal."
+    ],
+    "before": "Kings 9, Wild 3\n\nOur model had Minnesota at 61% before puck drop. After each goal, its win chance never got past that number. Open the graphic to see every swing.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #GoKingsGo #MNWild",
+    "after": "Kings 9, Wild 3\n\nOur model gave Minnesota a 61% chance before puck drop. The Kings scored first, never trailed and scored nine times on 25 shots.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #GoKingsGo #MNWild",
+    "model": "claude-sonnet-5-5"
+  }
+}

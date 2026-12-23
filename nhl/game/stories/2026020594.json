@@ -1,0 +1,25 @@
+{
+ "fine_print": "Montréal had the better 5-on-5 expected goals (xG), 1.82 to 1.56. Columbus's full-game edge of 2.56 to 2.06 came from time outside 5-on-5 play.",
+ "vt": "Replaying every shot at league-average goaltending, Columbus wins 59.8% of the time. Columbus turned 2.56 expected goals into four, and Fowler finished at -1.44 goals saved above expected.",
+ "post": "Montréal had the better chances at even strength. Columbus had more shots and more chances overall, and Charlie Coyle won it in overtime.",
+ "alt": "Game graphic for Columbus 4, Montréal 3 in overtime. Win chance after each goal, with Montréal's peak at 71% with 13:18 left in the second. Deserve to Win gives Columbus 59.8% and Montréal 40.2%, with a grid of simulated scores. Rink map of goals and chances, team chances table, every shot in order, three stars and goalies. Shots on goal 28-20 Columbus. Expected goals 2.56 Columbus to 2.06 Montréal.",
+ "calls": [
+  [
+   "71%",
+   "Montréal's best win chance, with 13:18 left in the second"
+  ],
+  [
+   "1.82",
+   "Montréal's expected goals at 5-on-5, to Columbus's 1.56"
+  ],
+  [
+   "28-20",
+   "Shots on goal for Columbus, to Montréal's 20"
+  ],
+  [
+   "24-28",
+   "Fowler's saves on 28 shots, 16th percentile for NHL starts"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

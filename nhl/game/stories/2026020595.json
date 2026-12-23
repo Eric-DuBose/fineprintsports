@@ -1,0 +1,25 @@
+{
+ "fine_print": "Two of Detroit's six goals went into an empty net, 40 seconds apart. Leaving out empty-net shots, Detroit had 4.50 expected goals (xG) to Toronto's 2.13.",
+ "vt": "Replaying every shot at league-average goaltending, Detroit wins 84.8% of the time. Toronto finished three goals on 2.13 expected, and Postava's goals saved above expected was -0.87.",
+ "post": "Two of Detroit's goals went into an empty net, 40 seconds apart. The chances favored Detroit even without them. Open the graphic for every shot.",
+ "alt": "Recap graphic for Detroit 6-3 over Toronto. Shows the final score, win chance after every goal (Detroit reached 100% late in the third), Deserve to Win with a grid of simulated scores (Detroit 84.8%, Toronto 15.2%), a rink map of goals and chances, a table of team chances, every shot in order, three stars and goaltenders (Postava 21 of 24 for Detroit, Bobrovsky 26 of 30 for Toronto).",
+ "calls": [
+  [
+   "84.8%",
+   "Deserve to Win for Detroit, at league-average goaltending"
+  ],
+  [
+   "4.50",
+   "Expected goals for Detroit, to Toronto's 2.13"
+  ],
+  [
+   "-0.87",
+   "Goals saved above expected for Postava, on 21 of 24"
+  ],
+  [
+   "2",
+   "Empty-net goals for Detroit, both in the third"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

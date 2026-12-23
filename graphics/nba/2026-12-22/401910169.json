@@ -1,0 +1,151 @@
+{
+ "text": "Wizards 109, Raptors 102\n\nWashington trailed by 7 with 10:46 left and had an 18% chance. Then Bilal Coulibaly hit a 24-foot three.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #ForTheDistrict #WeTheNorth",
+ "alt": "The Fine Print NBA recap: Wizards 109, Raptors 102. Win-chance chart with the biggest swings, how rare the game was this season, how often each team wins with average shooting, how rare the game was, a court map of where the points came from, and each team's rotation. Washington was down 7 with 10:46 left in the fourth, and our model gave it an 18% chance then. The Wizards led 100-95 after Bilal Coulibaly's 24-foot three with 1:33 left and won 109-102.",
+ "gotn": false,
+ "facts": {
+  "game": "401910169",
+  "date": "2026-12-22",
+  "score": {
+   "WSH": 109,
+   "TOR": 102
+  },
+  "pregame_home": 0.51,
+  "pregame_margin_home": 0,
+  "pregame_injuries": {
+   "WSH": [],
+   "TOR": [
+    [
+     "Scottie Barnes",
+     "out",
+     2
+    ],
+    [
+     "Kawhi Leonard",
+     "out",
+     2
+    ]
+   ]
+  },
+  "low": [
+   0.17971898847637385,
+   "Q4 10:46",
+   -7
+  ],
+  "swings": [
+   [
+    "Q2 1:02",
+    "Immanuel Quickley makes 24-foot three pointer",
+    -0.092
+   ],
+   [
+    "Q3 0:53",
+    "Tre Johnson makes 27-foot three point jumper (Trae Young assists)",
+    0.084
+   ],
+   [
+    "Q4 8:28",
+    "Kyshawn George makes 27-foot three point step back jumpshot",
+    0.1
+   ],
+   [
+    "Q4 7:18",
+    "AJ Dybantsa makes driving layup",
+    0.108
+   ],
+   [
+    "Q4 1:33",
+    "Bilal Coulibaly makes 24-foot three point jumper (Kyshawn George assists)",
+    0.148
+   ]
+  ],
+  "four_factors": {
+   "efg": 24.390159826479657,
+   "tovr": -9.220992233849774,
+   "orbr": -3.820679428163489,
+   "ftr": -0.7818469462356038
+  },
+  "fine_print_margin": {
+   "team": "TOR",
+   "points": 8.5
+  },
+  "luck3": {
+   "WSH": 2.2684181517545454,
+   "TOR": -2.197776961234613
+  },
+  "luckft": {
+   "WSH": -1.7525398488504926,
+   "TOR": 2.938689190159309
+  },
+  "win": "WSH",
+  "lose": "TOR",
+  "how_rare": {
+   "p_low": "Wizards down 7 with 10:46 left in the fourth, their biggest deficit.",
+   "p_late": "Wizards up 7 with 5:00 left. Raptors got no closer than 2.",
+   "p_big": "Bilal Coulibaly's 24‑foot three with 1:33 left in the fourth. Wizards: 76% to 90%.",
+   "p_swing": "4 lead changes and 6 ties. Wizards led for 28 of 48 minutes."
+  },
+  "nick": {
+   "WSH": "Wizards",
+   "TOR": "Raptors"
+  },
+  "gotn": false,
+  "records": {
+   "WSH": "11-19",
+   "TOR": "12-17"
+  },
+  "line_scores": {
+   "WSH": "29|25|24|31",
+   "TOR": "21|35|27|19"
+  },
+  "biggest_runs": [
+   "15-0 TOR Q1 0:55 to Q2 9:21",
+   "11-0 TOR Q2 4:44 to Q2 2:02",
+   "10-0 WSH Q1 6:51 to Q1 4:51"
+  ],
+  "cold_spells": {
+   "WSH": [
+    8,
+    "Q1 1:16",
+    "Q2 9:27"
+   ],
+   "TOR": [
+    5,
+    "Q1 6:33",
+    "Q1 4:40"
+   ]
+  },
+  "expected_points": {
+   "WSH": 101.1,
+   "TOR": 109.6
+  },
+  "rarity_top_pct": {
+   "p_low": 25.1,
+   "p_late": 25.1,
+   "p_big": 21.8,
+   "p_swing": 13.1
+  },
+  "deck": "Washington was down 7 with 10:46 left in the fourth, and our model gave it an 18% chance then. The Wizards led 100-95 after Bilal Coulibaly's 24-foot three with 1:33 left and won 109-102.",
+  "kicker": "Wizards erased a 7-point deficit in the fourth"
+ },
+ "headline": "Wizards 109, Raptors 102",
+ "png": "NBA Recap TOR at WSH.png",
+ "status": "auto",
+ "cards": [
+  {
+   "png": "cards/401910169_1.png",
+   "alt": "Wizards 109, Raptors 102. Washington was down 7 with 10:46 left in the fourth, and our model gave it an 18% chance then. The Wizards led 100-95 after Bilal Coulibaly's 24-foot three with 1:33 left and won 109-102. Win chance by minute, Wizards low 18%. Deserved to win: 75% Raptors, if both teams shot at average rates. Expected: Raptors by 8. Final: Wizards by 7. Best games: Immanuel Quickley 40 pts, 3 reb, 6 ast; Collin Murray-Boyles 22 pts, 11 reb, 4 ast."
+  },
+  {
+   "png": "cards/401910169_2.png",
+   "alt": "Wizards 109, Raptors 102. Court map of where the points came from. Wizards: at the rim 28, other twos 34, corner threes 6, other threes 24, free throws 17. Raptors: at the rim 22, other twos 24, corner threes 12, other threes 21, free throws 23."
+  },
+  {
+   "png": "cards/401910169_3.png",
+   "alt": "Wizards 109, Raptors 102. The four biggest swings, with the Wizards win chance before and after: Q2 1:02, Immanuel Quickley makes a 24-foot three pointer, 42% to 33%; Q4 8:28, Kyshawn George makes a 27-foot three step back jumpshot, 37% to 47%; Q4 7:18, AJ Dybantsa makes a driving layup, 53% to 64%; Q4 1:33, Bilal Coulibaly makes a 24-foot three, 76% to 90%."
+  },
+  {
+   "png": "cards/401910169_4.png",
+   "alt": "Wizards 109, Raptors 102. Deserved to win: 75% Raptors, if both teams shot at average rates. Expected: Raptors by 8. Final: Wizards by 7. Expected points: Wizards 101, Raptors 110. 15-point shooting swing to the Wizards, bigger than in 77% of games."
+  }
+ ]
+}

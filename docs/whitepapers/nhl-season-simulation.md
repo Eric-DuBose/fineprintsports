@@ -161,10 +161,12 @@ did not help either: sd 0.2 worse by 0.0008 [-0.0003 to +0.0020 over seasons], s
 **The shipped value, a judgment call.** No playoff scale clears the house rule (better on unseen data with a 95%
 paired interval excluding a loss): values below 1 lose on both tests, values above 1 win by amounts the intervals
 cannot separate from zero. The cross-validated point estimate is above 1. We keep $\lambda = 1$ rather than ship a
-sharper playoff: four playoffs cannot support it, and the outside evidence (best regular-season teams win the Cup
-roughly 15 to 25% of the time; heavy series favorites rarely go past 70 to 75%) points the other way. On the past
-mornings the shipped model already lands inside that range: top Cup chances averaged 17.7%, and the highest series
-chance at the end of a regular season was 80% (Carolina against the Islanders, 2024; Carolina won 4-1).
+sharper playoff: four playoffs cannot support it, and the outside evidence points the other way. The Presidents'
+Trophy winner won the Cup in 2 of the 20 seasons from 2005-06 to 2024-25 (Detroit 2008, Chicago 2013): 10%, with a
+95% interval of 3% to 30% (Wilson). On the past mornings the shipped model's top Cup chance averaged 17.7% and never
+went above 24.8%, and the highest series chance at the end of a regular season was 80% (Carolina against the
+Islanders, 2024; Carolina won 4-1). (Corrected Dec 23 by the Model Reviewer: an earlier draft gave an unsourced 15 to
+25% for the best team's Cup rate.)
 
 **Why Carolina is at 36% on Dec 23, 2026.** It is the team, not the playoff math. Carolina's strength is 0.91 in log
 odds (5-on-5 xG share rating 0.590 after shrinkage, goal differential +66 in 36 games), 0.34 clear of New Jersey.
@@ -249,4 +251,4 @@ the Python and browser simulations (1, so today's numbers do not change), and `t
 moving Cup odds the right way, exact series math, Python against the browser within 1.5 points on every round in
 two synthetic leagues at 20,000 runs (largest gap 0.95 points), and the browser against the published playoff and Cup
 odds within 1.5 points (largest gap on Dec 23: 1.05 points)).
-A full review by the Model Reviewer is the next step before anything outside the website uses these numbers.
+Dec 23, 2026, Model Reviewer: independent review in [the reviewer's verdict](review/nhl-season-sim-review.md). Nothing outside the website uses these numbers until Eric decides on the conditions listed there.

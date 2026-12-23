@@ -61,9 +61,10 @@ def cup(I, n=6000, **kw):
 
 
 def test_top_team_cup_in_sane_band():
-    """Past best regular-season teams win the Cup about 15-25% of the time; on the backtest mornings the model's Cup
-    favorite averaged about 18% (docs/whitepapers/review/nhl-season-sim-backtest.md). A league shaped like those
-    seasons must give its best team 10-30%, and nobody else more than the best team."""
+    """The Presidents' Trophy winner won the Cup in 2 of 20 seasons, 2005-06 to 2024-25 (10%, 95% interval 3-30%); on
+    the backtest mornings the model's Cup favorite averaged about 18% and never passed 25%
+    (docs/whitepapers/review/nhl-season-sim-backtest.md). A league shaped like those seasons must give its best team
+    10-30%, and nobody else more than the best team."""
     I = league(typical())
     c, _ = cup(I)
     top = int(np.argmax(I["strength"]))

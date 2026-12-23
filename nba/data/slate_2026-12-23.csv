@@ -1,0 +1,16 @@
+away,home,time_et,tv,line
+DET,ATL,7:00,Local TV,ATL -1.5
+CHA,ORL,7:00,Local TV,ORL -3.5
+CLE,WAS,7:00,Local TV,CLE -7.5
+POR,BOS,7:30,Local TV,BOS -9.5
+SAS,BKN,7:30,Local TV,SA -11.5
+CHI,MIA,7:30,Local TV,MIA -8.5
+UTA,NYK,7:30,Local TV,NY -7.5
+HOU,PHI,7:30,Prime Video,HOU -6.5
+TOR,MEM,8:00,Local TV,MEM -6.5
+MIN,MIL,8:00,Local TV,MIN -10.5
+OKC,NOP,8:00,Local TV,NO -1.5
+IND,PHX,9:00,Local TV,PHX -3.5
+DEN,LAL,10:00,Prime Video,LAL -4.5
+DAL,SAC,10:00,Local TV,DAL -5.5
+GSW,LAC,10:30,Local TV,GS -5.5

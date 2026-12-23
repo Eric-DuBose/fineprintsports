@@ -407,6 +407,9 @@ game_id,date,home_id,home,home_name,home_nick,home_color,home_alt,home_score,hom
 401910166,2026-12-22T01:00,24,SA,San Antonio Spurs,Spurs,000000,c4ced4,118,25-6,31|19|28|40,15,MIL,Milwaukee Bucks,Bucks,00471b,eee1c6,103,5-26,19|28|28|28
 401910167,2026-12-22T03:00,13,LAL,Los Angeles Lakers,Lakers,552583,fdb927,109,23-6,32|23|29|25,11,IND,Indiana Pacers,Pacers,0c2340,ffd520,108,12-17,20|35|26|27
 401910168,2026-12-22T03:30,12,LAC,LA Clippers,Clippers,12173f,c8102e,88,5-23,20|26|16|26,7,DEN,Denver Nuggets,Nuggets,0e2240,fec524,126,15-12,32|29|33|32
+401910169,2026-12-23T00:00,27,WSH,Washington Wizards,Wizards,e31837,002b5c,109,11-19,29|25|24|31,28,TOR,Toronto Raptors,Raptors,d91244,000000,102,12-17,21|35|27|19
+401910170,2026-12-23T01:00,25,OKC,Oklahoma City Thunder,Thunder,007ac1,ef3b24,117,15-14,32|28|35|22,8,DET,Detroit Pistons,Pistons,1d428a,c8102e,127,17-12,32|37|35|23
+401910171,2026-12-23T03:30,9,GS,Golden State Warriors,Warriors,fdb927,1d428a,118,15-14,32|26|32|28,6,DAL,Dallas Mavericks,Mavericks,0064b1,bbc4ca,128,17-11,34|32|37|25
 401937079,2026-12-09T00:00,1,ATL,Atlanta Hawks,Hawks,c8102e,fdb927,97,14-9,23|22|38|14,2,BOS,Boston Celtics,Celtics,008348,ffffff,111,16-8,32|30|27|22
 401937080,2026-12-09T02:30,29,MEM,Memphis Grizzlies,Grizzlies,5d76a9,12173f,91,16-9,19|30|21|21,24,SA,San Antonio Spurs,Spurs,000000,c4ced4,109,20-5,28|34|26|21
 401937096,2026-12-06T20:30,10,HOU,Houston Rockets,Rockets,ce0e2d,000000,121,18-5,31|41|22|27,21,PHX,Phoenix Suns,Suns,29127a,e56020,110,10-12,25|26|26|33

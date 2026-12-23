@@ -13,7 +13,9 @@ to a regulation, overtime or shootout finish, builds the standings with the NHL'
 current format and plays best-of-seven series. Rerun from 16 past mornings (four seasons, four dates each) using only
 the games before each, the playoff chances score a Brier of 0.0988 against 0.1201 for a coin-flip schedule, final
 points miss by 5.57 on average against 6.98 for each team keeping its points pace, and the middle-80% points range
-holds the real total 80.7% of the time.
+holds the real total 80.7% of the time. Round and Cup chances were backtested on Dec 23, 2026 against the 60 playoff
+series of 2021-22 to 2024-25: they beat every-series-50/50 and home-ice-only baselines, and no playoff shrinkage beat
+the regular-season chances out of sample (section "Playoff rounds: backtest" below).
 
 ## What it feeds
 The /nhl/playoffs/ page (odds table, 30 mornings of trend lines, final-place heat table, the rooting guide, the
@@ -90,10 +92,89 @@ exactly the 16 playoff teams and the four division winners of each season.
 Top three in each division and two wild cards per conference. The division winner with the better record plays the
 second wild card, the other winner plays the first; second plays third in each division; winners meet within the
 division bracket, then the conference final and the Cup final. Home ice goes to the better regular season. A playoff
-game's home win chance is $\mathrm{logistic}(c\,(\beta_0 + s_h - s_a) + \delta_h - \delta_a)$ with team strength
-$s_t = \sum_{f \in \{\mathrm{xg},\,\mathrm{gk},\,\mathrm{st}\}} \beta_f\,x_{f,t}$ (the model's team terms at the
-team's next game, centered), and a series is solved exactly for the 2-2-1-1-1 format given the chances at home and on
-the road.
+game's home win chance is
+
+$$p^{\mathrm{po}}_{k} = \mathrm{logistic}\Big(\lambda\,\big[c\,(\beta_0 + s_h - s_a) + \delta_{h,k} - \delta_{a,k}\big]\Big)$$
+
+with team strength $s_t = \sum_{f \in \{\mathrm{xg},\,\mathrm{gk},\,\mathrm{st}\}} \beta_f\,x_{f,t}$ (the model's
+team terms at the team's next game, centered), the same run's shifts $\delta$ as its regular-season games (so a run
+where a team's rating ran high in the standings also runs high in the playoffs), and the playoff scale
+$\lambda$ = `PO_SCALE` = 1: playoff games use the regular-season chance as it stands. A series is solved exactly for
+the 2-2-1-1-1 format given the chances at home and on the road.
+
+A team with no regular-season game left (the last days of a season, and every team after the final day) is read at a
+placeholder game after its last one (`placeholders()`), so its strength counts every game it played. Before Dec 23,
+2026 such a team got strength 0, an average team, in the bracket; that affected only the last mornings of a season.
+
+## Playoff rounds: backtest
+Full tables: [the backtest report](review/nhl-season-sim-backtest.md), sections "Playoff series" and "Playoff rounds
+and the Cup from in-season mornings". Results: `nhl/game/data/playoff_series.csv`, the 60 series of the 2021-22 to
+2024-25 playoffs. The 2025-26 playoffs are not on disk yet (the game files hold regular-season games only, and this
+workspace cannot reach the NHL API); `nhl/game/fetch_playoffs.py` pulls and checks them where the API is reachable.
+`playoff_truth()` refuses the file unless all 32 first-round pairings are the ones the final standings in the game
+files give, and every later round holds the previous round's winners; all four seasons pass.
+
+**What was tested.** The playoff scale $\lambda$ above, on a grid from 0 (every playoff game a coin flip) to 2, and
+an extra playoff-only strength shift (sd 0.2 or 0.4 on top of $\tau$, the case that a December rating says less about
+April than $\tau$ allows). Baselines: every series 50/50 ($\lambda = 0$), home ice only (both teams even, home ice as
+fit), and a coin-flip season (every remaining game and every playoff game a coin flip with home ice).
+
+**Series, scored from the morning after each regular season** (60 series, log loss per series, lower is better):
+
+| | Log loss | Brier | Highest series chance |
+|---|---|---|---|
+| Every series 50/50 | 0.6931 | 0.2500 | 50% |
+| Home ice only | 0.6902 | 0.2485 | 51% |
+| $\lambda = 0.7$ | 0.6292 | 0.2191 | 73% |
+| $\lambda = 1$ (shipped) | 0.6155 | 0.2134 | 80% |
+| $\lambda = 1.5$ | 0.6048 | 0.2098 | 88% |
+
+The shipped model beats every-series-50/50 by 0.078 per series [0.015 to 0.140, resampling whole seasons] and home
+ice only by 0.075 [0.010 to 0.139]. Its favorites were, if anything, too cautious: the 11 favorites at 70% or more
+(mean 74.7%) won 10, and the 20 at 60 to 70% (mean 63.1%) won 15. Fit of $\lambda$ on all 60 series: 2.0, the top
+of the grid; the 95% likelihood interval runs from 0.7 to past 2. Leave one season out, the $\lambda$ picked on the
+other three seasons was 2, 2, 1.2 and 1.5, and that procedure scored +0.0044 per series against $\lambda = 1$
+[-0.025 to +0.034]: no better on unseen seasons. Split by round, the first round (32 series) favors a larger
+$\lambda$ and the later rounds (28) a smaller one, with log loss at $\lambda = 1$ of 0.6965 against 0.6931 for a coin
+flip there; the later-round likelihood interval covers the whole grid, so that split is noise at this sample size.
+
+**Rounds and the Cup from in-season mornings** (16 mornings: Nov 15, Dec 23, Feb 1 and Mar 15 of four seasons; each
+team scored on won round 1, won round 2, won the conference final, won the Cup):
+
+| | Log loss, four events | Cup log loss | Top team's Cup chance (average) |
+|---|---|---|---|
+| Coin-flip season | 0.2631 | 0.1219 | 6.6% |
+| Every series 50/50 | 0.2473 | 0.1193 | 6.7% |
+| Home ice only | 0.2459 | 0.1186 | 6.8% |
+| $\lambda = 0.7$ | 0.2292 | 0.1131 | 14.4% |
+| $\lambda = 1$ (shipped) | 0.2253 | 0.1124 | 17.7% |
+| $\lambda = 1.5$ | 0.2226 | 0.1139 | 22.3% |
+
+Paired against the shipped model, per team and event: $\lambda = 0.7$ is worse by 0.0039 [0.0012 to 0.0064 over
+mornings; -0.0004 to +0.0081 over whole seasons], $\lambda = 0.5$ worse by 0.0076 [0.0002 to 0.0150 over seasons],
+and the leave-one-season-out pick (2, 2, 1.5, 1.5) better by 0.0007 [-0.0085 to +0.0075]. An extra playoff-only shift
+did not help either: sd 0.2 worse by 0.0008 [-0.0003 to +0.0020 over seasons], sd 0.4 worse by 0.0034 [0.0002 to
+0.0067]. Cup chances were calibrated where the data are thick: 35 team-mornings at 10 to
+20% (mean 13.2%) produced 5 Cups (14.3%); the 7 at 20% or more (mean 21.3%) produced none, which is what 7 draws at
+21% give about a fifth of the time. On every one of the 16 mornings the model's Cup favorite was between 6% and 25%.
+
+**The shipped value, a judgment call.** No playoff scale clears the house rule (better on unseen data with a 95%
+paired interval excluding a loss): values below 1 lose on both tests, values above 1 win by amounts the intervals
+cannot separate from zero. The cross-validated point estimate is above 1. We keep $\lambda = 1$ rather than ship a
+sharper playoff: four playoffs cannot support it, and the outside evidence points the other way. The Presidents'
+Trophy winner won the Cup in 2 of the 20 seasons from 2005-06 to 2024-25 (Detroit 2008, Chicago 2013): 10%, with a
+95% interval of 3% to 30% (Wilson). On the past mornings the shipped model's top Cup chance averaged 17.7% and never
+went above 24.8%, and the highest series chance at the end of a regular season was 80% (Carolina against the
+Islanders, 2024; Carolina won 4-1). (Corrected Dec 23 by the Model Reviewer: an earlier draft gave an unsourced 15 to
+25% for the best team's Cup rate.)
+
+**Why Carolina is at 36% on Dec 23, 2026.** It is the team, not the playoff math. Carolina's strength is 0.91 in log
+odds (5-on-5 xG share rating 0.590 after shrinkage, goal differential +66 in 36 games), 0.34 clear of New Jersey.
+On the 20 backtest mornings of 2021-22 to 2025-26 the best team was never above 0.71 and never more than 0.23 clear
+of the next. The 36% is four series it is favored in (86% to win round 1, then about 70%, 78% and 76% given it gets
+there). It moves 35.7% to 37.0% across five random seeds, and to 27.6% with $\tau = 0.4$, which scores worse in the
+regular-season backtest (Brier 0.1020 against 0.0988). With $\lambda = 0.7$ it would be 26.7%, at the out-of-sample
+cost above. Read it as a team further ahead of the field than any the backtest has seen.
 
 ## Outputs
 For each team: chance of a playoff spot, of winning the division, of first in the conference, of the best record in
@@ -152,14 +233,22 @@ from the play. Pooled calibration (512 team-mornings, not independent):
 - **Injuries past the next game** are not modeled: everyone is assumed back. A star out for months makes the team's
   odds a little too high.
 - **No schedule changes.** Postponed games are played on their listed date.
-- **Playoff rounds and the Cup are not backtested.** The backtest scores making the playoffs and final points. Round and
-  Cup chances come from the same team strengths run through best-of-seven series, with no extra shrinkage for playoff
-  hockey. They run hot for a team far above the field: on Dec 23, 2026 Carolina (projected 128 points) is at 36% to win
-  the Cup, a number to read with care. Read round and Cup numbers as "how the regular
-  season says they would do", and treat a backtest of rounds (needs more seasons of playoff results) as open work.
+- **Playoff rounds rest on four playoffs.** 60 series and 16 mornings: enough to beat coin-flip and home-ice
+  baselines, not enough to pin the playoff scale (95% interval 0.7 to past 2). A team far outside the range the
+  backtest saw, like Carolina on Dec 23, 2026, is an extrapolation: the model has no past team that far ahead to check
+  it against. Add the 2025-26 playoffs (`nhl/game/fetch_playoffs.py`) and refit after each Cup final.
+- **Playoff strengths stop at the regular season.** The bracket does not update a team's strength with its own playoff
+  games, and playoff injuries are unknown.
 
 ## Review
 No separate Statistician or Model Reviewer agent was available in the session that built this; the checks above were
 run by the Webmaster as a self-review: the backtest, the tiebreaker rebuild of two past seasons, the forced-result
-average check, the browser-against-Python check and the day-to-day stability check. A full review by the Model
-Reviewer is the next step before anything outside the website uses these numbers.
+average check, the browser-against-Python check and the day-to-day stability check.
+
+Dec 23, 2026, Statistician: playoff rounds backtested (above), the end-of-season strength fixed, `PO_SCALE` added to
+the Python and browser simulations (1, so today's numbers do not change), and `tests/test_nhl_season_sim.py` added
+(top team's Cup chance 10 to 30% in a league shaped like the past seasons, an even league with no favorite, the scale
+moving Cup odds the right way, exact series math, Python against the browser within 1.5 points on every round in
+two synthetic leagues at 20,000 runs (largest gap 0.95 points), and the browser against the published playoff and Cup
+odds within 1.5 points (largest gap on Dec 23: 1.05 points)).
+Dec 23, 2026, Model Reviewer: independent review in [the reviewer's verdict](review/nhl-season-sim-review.md). Nothing outside the website uses these numbers until Eric decides on the conditions listed there.

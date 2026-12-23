@@ -18,6 +18,33 @@ Format:
 
 ---
 
+## 2026-12-23 · NHL season simulation, playoff strength goalie mix · PR 223
+- Change: a team's playoff strength now uses its goalie mix (each goalie's rating weighted by his share of the last 20 starts) in place of tonight's probable starter. Games past each team's next one already used the mix.
+- Why: Model Reviewer finding 3. One night's backup start moved a team's whole bracket (goalie input gaps up to 0.07 logit, TOR, STL, NYR, CBJ, COL).
+- Evidence: a consistency fix with no fitted parameter. Regular-season playoff odds unchanged on Dec 23 (largest change 0.0 points). Cup odds move up to 0.8 points (UTA 5.5% -> 4.7%, CAR 35.7% -> 36.6%). Tests: tests/test_nhl_season_sim.py, 9 of 9.
+- Site: any Cup chance above 25% now carries a caveat line (never tested past 25%; best-record teams won 2 Cups in 20 seasons). Posts must not use a Cup number above 25% until the 2025-26 playoffs are in the backtest. Site only, nothing posted.
+
+## 2026-12-23 · NHL season simulation: playoff rounds backtested, playoff scale kept at 1, end-of-season strength fixed · PR 223
+- Change: `PO_SCALE` (a multiplier on every playoff game's log odds) added to `nhl/game/season_sim.py` and the browser copy
+  `site/public/app/nhl-sim.js`, exported in playoffs.json, shipped at 1 (no change to any number today). Teams with no
+  regular-season game left now get their strength after all of their games (`placeholders()`); before, they entered the
+  bracket at 0, an average team, on the last mornings of a season. `--backtest` now also scores playoff series and round
+  odds; results file `nhl/game/data/playoff_series.csv` (2021-22 to 2024-25, checked against the standings in the game
+  files) with `nhl/game/fetch_playoffs.py` to pull and check it against the NHL API.
+- Why: Carolina at 36% to win the Cup on Dec 23 looked hot against history. Question: do the playoff odds run hot?
+- Evidence: 60 series from the morning after each regular season: log loss 0.6155 shipped, 0.6931 every series 50/50, 0.6902
+  home ice only (shipped better by 0.078 [0.015, 0.140] over whole seasons). Shrinking playoff games toward 50% lost on unseen
+  seasons: scale 0.7 worse by 0.0137 per series [-0.004, +0.031] and by 0.0039 per team-round on 16 in-season mornings
+  [0.0012, 0.0064 over mornings; -0.0004, +0.0081 over seasons]. Fitted scale 2.0 (top of the grid), 95% likelihood
+  interval 0.7 to past 2; leave one season out picked 1.2 to 2 and did not beat 1 (+0.0044 [-0.025, +0.034]). Kept at 1 as a
+  judgment call: four playoffs cannot support a sharper playoff, and outside evidence points the other way. Carolina's 36%
+  comes from its strength (0.91 in log odds, 0.34 clear of the next team; no team on 20 past mornings was above 0.71).
+  Regular-season playoff odds unchanged (Brier 0.0988, the backtest reproduces to four places). Script:
+  `python3 nhl/game/season_sim.py --backtest`; report docs/whitepapers/review/nhl-season-sim-backtest.md.
+- Posts affected: none. Site only (/nhl/playoffs/, team pages); Eric OK: not needed for the fix; a playoff scale below 1
+  (for example 0.7, Carolina 27%) would be a method change against the backtest and is Eric's call.
+- Rolled back if: the 2025-26 playoffs (or any later one) added to the backtest make a scale below 1 win on unseen seasons.
+
 ## 2026-12-22 · NHL recap: one expected-goals total, empty net left out
 - Change: the header, the period totals and the caption facts now leave out shots at an empty net, as the story line, the chances
   table, the goalie table and Deserve to win already did. No model changed.

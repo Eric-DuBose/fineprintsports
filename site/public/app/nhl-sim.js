@@ -2,7 +2,8 @@
    Same rules as nhl/game/season_sim.py (docs/whitepapers/nhl-season-simulation.md): each run draws a shift per team,
    every remaining game gets the model's win chance moved by the two shifts, the game ends in regulation or past it as
    the paper describes, standings use points, regulation wins, regulation plus overtime wins, wins, head-to-head points,
-   goal differential, then a coin flip; then four best-of-seven rounds. Only the random numbers differ from the site's
+   goal differential, then a coin flip; then four best-of-seven rounds, each playoff game's log odds times po_scale
+   (season_sim.PO_SCALE, exported in playoffs.json). Only the random numbers differ from the site's
    published run, so compare a scenario with the "no changes" run made here, on the same draws. */
 
 const OUT = ["HR", "HO", "AO", "AR"];
@@ -32,7 +33,8 @@ export function prepare(P) {
   });
   const cm = []; let c = 0; const tot = S.ends.margin.reduce((s, x) => s + x, 0);
   S.ends.margin.forEach((x) => { c += x / tot; cm.push(c); });
-  return { k, P, T, TI, n, divOf, confOf, divNames, confNames, g, gh, ga, lp, pairs, cm, e: S.ends, tau: P.tau, home: S.home,
+  const po = P.po_scale == null ? 1 : P.po_scale;   // season_sim.PO_SCALE: playoff game log odds multiplier
+  return { k, po, P, T, TI, n, divOf, confOf, divNames, confNames, g, gh, ga, lp, pairs, cm, e: S.ends, tau: P.tau, home: S.home,
     str: Float64Array.from(T.map((t) => S.strength[t] || 0)), base: S.table, h2h: S.h2h, gidIndex: new Map(S.games.map((x, j) => [x[0], j])) };
 }
 
@@ -132,7 +134,7 @@ export function run(X, forced = new Map(), { n = 5000, seed = 20262027 } = {}) {
     const play = (x, y) => {
       const top = val[x] >= val[y] ? x : y, low = top === x ? y : x;
       const dd = X.k * (str[top] - str[low]) + d[top] - d[low];
-      return R() < seriesWin(sig(X.k * home + dd), sig(-X.k * home + dd)) ? top : low;
+      return R() < seriesWin(sig(X.po * (X.k * home + dd)), sig(X.po * (-X.k * home + dd))) ? top : low;
     };
     const finals = [];
     for (let c = 0; c < X.confNames.length; c++) {

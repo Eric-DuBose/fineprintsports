@@ -72,7 +72,7 @@ hist.append(dict(asof=A.asof, odds={t: [r(v["playoffs"], 4), r(v["division"], 4)
 rest = I["rest"]
 po_ends = I["ends"]
 playoffs = dict(
-    asof=A.asof, season=SEASON, n=A.n, seed=SS.SEED, tau=SS.TAU, n_train=I["n_train"], teams=SS.TEAMS,
+    asof=A.asof, season=SEASON, n=A.n, seed=SS.SEED, tau=SS.TAU, po_scale=SS.PO_SCALE, n_train=I["n_train"], teams=SS.TEAMS,
     divisions=SS.DIV, conferences=SS.CONF,
     odds={t: {k: (r(v, 4) if not isinstance(v, list) else [r(x, 4) for x in v]) for k, v in d.items()} for t, d in odds.items()},
     history=hist,

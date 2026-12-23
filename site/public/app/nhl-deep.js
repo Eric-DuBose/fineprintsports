@@ -55,7 +55,7 @@ async function playoffs() {
       <p><b>Uncertainty.</b> Each run moves every team's rating by a random amount (standard deviation ${P.tau} in log odds), the same for all of its games in that run. Chosen on four past seasons: smaller made the ranges too narrow, larger made the odds worse.</p>
       <p><b>How it ends.</b> Overtime or a shootout in about ${Math.round(100 * sig(P.sim.ends.ot_a))}% of even games and fewer in mismatches; ${Math.round(100 * P.sim.ends.so)}% of those go to a shootout (it matters for the regulation-plus-overtime-wins tiebreaker).</p>
       <p><b>Standings.</b> Points, then regulation wins, regulation plus overtime wins, wins, head-to-head points, goal differential, then a coin flip. Top three in each division plus two wild cards per conference.</p>
-      <p><b>Playoffs.</b> Best of seven, 2-2-1-1-1, home ice to the better regular season, each game from the two teams' strengths and the same run's shifts.</p>
+      <p><b>Playoffs.</b> Best of seven, 2-2-1-1-1, home ice to the better regular season, each game from the two teams' strengths and the same run's shifts. Checked against the last four playoffs (60 series): these series chances beat a coin flip, and pulling them closer to 50% made them worse.</p>
       <p>Backtested on 2022-23 to 2025-26 from four dates each season. The math, the backtest and the review: <a href="/nhl/models/season-simulation/">Season simulation</a>.</p></div>`)}
     ${note(`Through ${esc(longDate(H.length ? H[H.length - 1].asof : P.asof))}. Model: <a href="/nhl/models/pregame-win-chance/">pregame win chance</a> and <a href="/nhl/models/season-simulation/">season simulation</a>. Schedule and results: NHL.`)}`);
 

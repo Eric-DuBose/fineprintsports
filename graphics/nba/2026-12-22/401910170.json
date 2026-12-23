@@ -1,0 +1,140 @@
+{
+ "text": "Game of the Night\n\nPistons 127, Thunder 117\n\nDetroit had a 37% chance to win with 8:45 left in the first quarter. Duncan Robinson hit two late threes, and Detroit led for 37 of 48 minutes.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #DetroitBasketball #ThunderUp",
+ "alt": "The Fine Print NBA recap: Pistons 127, Thunder 117. Win-chance chart with the biggest swings, how rare the game was this season, how often each team wins with average shooting, how rare the game was, a court map of where the points came from, and each team's rotation. Detroit beat Oklahoma City 127-117 and led for 37 of 48 minutes. Duncan Robinson's 28-foot three with 7:30 left in the fourth lifted Detroit's win chance from 64% to 74%.",
+ "gotn": true,
+ "facts": {
+  "game": "401910170",
+  "date": "2026-12-22",
+  "score": {
+   "OKC": 117,
+   "DET": 127
+  },
+  "pregame_home": 0.5,
+  "pregame_margin_home": 0,
+  "pregame_injuries": {
+   "OKC": [
+    [
+     "Chet Holmgren",
+     "out",
+     2
+    ],
+    [
+     "Jalen Williams",
+     "out",
+     1
+    ],
+    [
+     "Ajay Mitchell",
+     "out",
+     1
+    ]
+   ],
+   "DET": [
+    [
+     "Cade Cunningham",
+     "out",
+     2
+    ],
+    [
+     "Jalen Duren",
+     "out",
+     2
+    ]
+   ]
+  },
+  "low": [
+   0.36627725292025026,
+   "Q1 8:45",
+   6
+  ],
+  "four_factors": {
+   "efg": 5.533709041675133,
+   "tovr": 6.796111072574331,
+   "orbr": -2.815441717502172,
+   "ftr": -1.2311610445228174
+  },
+  "fine_print_margin": {
+   "team": "DET",
+   "points": 4.6
+  },
+  "luck3": {
+   "OKC": 9.518201022563757,
+   "DET": 15.17111104307626
+  },
+  "luckft": {
+   "OKC": 0.9803663797056998,
+   "DET": 2.921775968999757
+  },
+  "win": "DET",
+  "lose": "OKC",
+  "how_rare": {
+   "p_low": "Pistons down 6 with 8:45 left in the first, their biggest deficit.",
+   "p_late": "Pistons up 10 with 5:00 left. Thunder got no closer than 8.",
+   "p_big": "Duncan Robinson's 28‑foot three with 7:30 left in the fourth. Pistons: 64% to 74%.",
+   "p_swing": "7 lead changes and 8 ties. Pistons led for 37 of 48 minutes."
+  },
+  "nick": {
+   "OKC": "Thunder",
+   "DET": "Pistons"
+  },
+  "gotn": true,
+  "records": {
+   "OKC": "15-14",
+   "DET": "17-12"
+  },
+  "line_scores": {
+   "OKC": "32|28|35|22",
+   "DET": "32|37|35|23"
+  },
+  "biggest_runs": [
+   "8-0 OKC Q3 0:09 to Q4 9:11",
+   "7-0 DET Q2 7:25 to Q2 5:23",
+   "7-0 OKC Q3 2:45 to Q3 2:08"
+  ],
+  "cold_spells": {
+   "OKC": [
+    4,
+    "Q2 6:58",
+    "Q2 5:36"
+   ],
+   "DET": [
+    8,
+    "Q2 10:14",
+    "Q2 7:50"
+   ]
+  },
+  "expected_points": {
+   "OKC": 103.5,
+   "DET": 108.1
+  },
+  "rarity_top_pct": {
+   "p_low": 54.3,
+   "p_late": 48.0,
+   "p_big": 40.0,
+   "p_swing": 33.1
+  },
+  "deck": "Detroit beat Oklahoma City 127-117 and led for 37 of 48 minutes. Duncan Robinson's 28-foot three with 7:30 left in the fourth lifted Detroit's win chance from 64% to 74%.",
+  "kicker": "Duncan Robinson's two late threes decided it"
+ },
+ "headline": "Pistons 127, Thunder 117",
+ "png": "NBA Recap DET at OKC.png",
+ "status": "auto",
+ "cards": [
+  {
+   "png": "cards/401910170_1.png",
+   "alt": "Pistons 127, Thunder 117. Detroit beat Oklahoma City 127-117 and led for 37 of 48 minutes. Duncan Robinson's 28-foot three with 7:30 left in the fourth lifted Detroit's win chance from 64% to 74%. Win chance by minute, Pistons low 37%. Deserved to win: 65% Pistons, if both teams shot at average rates. Expected: Pistons by 5. Final: Pistons by 10. Best games: Ausar Thompson 12 pts, 5 reb, 13 ast; Shai Gilgeous-Alexander 31 pts, 2 reb, 4 ast."
+  },
+  {
+   "png": "cards/401910170_2.png",
+   "alt": "Pistons 127, Thunder 117. Court map of where the points came from. Pistons: at the rim 30, other twos 22, corner threes 15, other threes 45, free throws 15. Thunder: at the rim 34, other twos 32, corner threes 12, other threes 21, free throws 18."
+  },
+  {
+   "png": "cards/401910170_3.png",
+   "alt": "Pistons 127, Thunder 117. The four biggest swings, with the Pistons win chance before and after: Q3 11:46, Jared McCain makes a 24-foot three, 78% to 72%; Q4 7:55, Nikola Topic makes a 24-foot three, 73% to 64%; Q4 7:30, Duncan Robinson makes a 28-foot three, 64% to 74%; Q4 6:11, Duncan Robinson makes a 25-foot three, 81% to 88%."
+  },
+  {
+   "png": "cards/401910170_4.png",
+   "alt": "Pistons 127, Thunder 117. Deserved to win: 65% Pistons, if both teams shot at average rates. Expected: Pistons by 5. Final: Pistons by 10. Expected points: Pistons 108, Thunder 104. 5-point shooting swing to the Pistons, smaller than in 69% of games."
+  }
+ ]
+}

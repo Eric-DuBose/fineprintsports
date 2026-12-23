@@ -1,5 +1,5 @@
 """Private reading copy of the article: the tree, then each division's paragraphs. python3 nhl/holiday/page.py 2026-12-22 -> out/holiday/page/"""
-import html, pathlib, re, shutil, sys
+import base64, html, pathlib, shutil, sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import facts, logo_ink, paragraphs as PG, wishes as WI   # noqa: E402
@@ -14,13 +14,13 @@ h3{display:flex;align-items:center;gap:12px;font-size:21px;line-height:1.2;margi
 
 def build(day):
     F = facts.facts(day); WI.wishes(F, strict=False)
-    out = facts.ROOT / "out/holiday/page"; shutil.rmtree(out, ignore_errors=True); (out / "logos").mkdir(parents=True)
+    out = facts.ROOT / "out/holiday/page"; shutil.rmtree(out, ignore_errors=True); out.mkdir(parents=True)
     shutil.copy(facts.ROOT / f"out/holiday/nhl_wishes_{day}_1.png", out / "tree.png")
     b, d = [], None
     for k, t in F.items():
-        shutil.copy(facts.ROOT / f"assets/logos_tight/nhl/{k}.svg", out / "logos")
+        logo = base64.b64encode((facts.ROOT / f"assets/logos_tight/nhl/{k}.svg").read_bytes()).decode()
         if t["division"] != d: d = t["division"]; b.append(f"<h2>{d} Division</h2>")
-        b.append(f'<h3 style="color:{logo_ink.PAL["nhl"][k][0]}"><img src="logos/{k}.svg" alt=""><span>{PG.FULL[k]} <small>{t["record"]}</small></span></h3>\n<p>{html.escape(PG.fill(PG.T[k], t), quote=False)}</p>')
+        b.append(f'<h3 style="color:{logo_ink.PAL["nhl"][k][0]}"><img src="data:image/svg+xml;base64,{logo}" alt=""><span>{PG.FULL[k]} <small>{t["record"]}</small></span></h3>\n<p>{html.escape(PG.fill(PG.T[k], t), quote=False)}</p>')
     (out / "index.html").write_text(
         '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>32 Christmas wishes for the NHL</title>'
         '<meta name="claude:search" content="A hockey article with a short paragraph on each of the 32 NHL teams: what to celebrate at Christmas and one wish. Grouped by division, with team logos and a Christmas tree graphic.">'

@@ -46,7 +46,7 @@ def lacking(done, day, now, where=("x", "bluesky")):
 
 
 def names(ps):
-    return " and ".join({"x": "X", "bluesky": "Bluesky"}[p] for p in ps)
+    return " and ".join({"x": "X", "bluesky": "Bluesky", "x_reply": "X (the reply)", "bluesky_reply": "Bluesky (the reply)"}[p] for p in ps)
 
 
 def nhl_games(day):
@@ -128,6 +128,10 @@ def daily(now, today):
     out, clock = [], now.astimezone(ET).strftime("%H:%M")
     has = {"tonight": lambda: nhl_games(today), "nba-tonight": lambda: nba_games(today),
            "standings": lambda: nhl_games(today - dt.timedelta(days=1)), "nba-standings": lambda: nba_games(today - dt.timedelta(days=1))}
+    if (ROOT / f"graphics/nhl/special/{today}.json").exists():   # a one-off in the standings slot (post.py special())
+        has["standings"] = lambda: False
+        miss = lacking(posted(f"{today}-nhl-special"), today, now, ("x", "bluesky", "x_reply", "bluesky_reply")) if clock >= "11:45" else []
+        if miss: out.append(f"MISSING: the one-off NHL post for {today} is not on {names(miss)} (due by 11:45 ET)")
     for kind, wd, by in DAILY:
         if clock < by or (wd is not None and today.weekday() != wd) or (kind in has and not has[kind]()): continue
         if kind.startswith("nfl") and not (today.month >= 9 or today <= dt.date(today.year, 1, 7)): continue

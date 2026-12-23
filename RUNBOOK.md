@@ -16,6 +16,8 @@ was reset), attach the repo (add_repo, push access), clone it to /home/claude/nh
    (Actions > NHL daily data), pull, and retry. Do not type results in by hand.
 3. `python3 build.py --csv data/standings_D-1.csv --through D-1 --out out/nhl_321_D.png` (no `--games`: the file already
    includes last night).
+   If `graphics/nhl/special/D.json` exists, Eric approved a one-off post for that day (Dec 25 2026: Christmas wishes). It goes
+   out in the standings slot and social/post.py leaves the standings graphic out, so skip steps 3 to 5.
 4. `python3 history.py` — must print "Validated". If it fails, STOP and report; do not post.
 5. Read the PNG; check ★ flags and layout.
 

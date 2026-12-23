@@ -53,8 +53,8 @@ def toi_report(game_id, side):
     text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", raw)))
     sec = lambda t: int(t.split(":")[0]) * 60 + int(t.split(":")[1])
     out = {}
-    for part in re.split(r"(?= \d+ [A-Z][A-Z'.\-, ]+? Shift # Per)", text):
-        h = re.match(r" ?(\d+) [A-Z][A-Z'.\-, ]+? Shift # Per", part)
+    for part in re.split(r"(?= \d+ [A-Z][^\d=/:]{2,40}? Shift # Per)", text):
+        h = re.match(r" ?(\d+) [A-Z][^\d=/:]{2,40}? Shift # Per", part)
         if not h: continue
         body = part.split("G=Goal P=Penalty")[-1].split(" Per SHF AVG")[0]
         out[int(h.group(1))] = [(4 if m.group(1) == "OT" else int(m.group(1)), sec(m.group(2)), sec(m.group(3)))
@@ -89,6 +89,8 @@ def build(game_id, pbp, shifts_h, shifts_v, m):
     for tid, rep in ((hid, shifts_h), (aid, shifts_v)):
         for p, r in ros.items():
             if r["teamId"] == tid and pos[p] != "G" and rep.get(r["sweaterNumber"]): shifts[p] = rep[r["sweaterNumber"]]
+    missing = [last(p) for p, r in ros.items() if pos[p] != "G" and p not in shifts]
+    if len(missing) > 4: print("  no shifts yet for", ", ".join(missing))
     end = (int(ev.period.max()), int(ev[ev.period == ev.period.max()].sec.max()))
     byt = {t: [p for p in shifts if team[p] == t] for t in (hid, aid)}
     ons = {}

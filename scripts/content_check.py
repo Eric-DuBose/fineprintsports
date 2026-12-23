@@ -26,7 +26,15 @@ for f in sorted(glob.glob("graphics/posted/*.json")):
     n = os.path.basename(f)[:-5]
     desk = "NFL" if n.startswith("nfl") else "NBA" if n.startswith("nba") else "NHL"
     counts[desk] += 1
-    for plat in ("x", "bluesky"):
+    # Bluesky-only by design: a single-game NHL preview whose build file lists only bluesky (Eric, Dec 22), or a record with x_skipped
+    want = ["x", "bluesky"]
+    if n.startswith("nhl-preview-"):
+        if d.get("x_skipped"): want = ["bluesky"]
+        else:
+            for c in glob.glob(f"graphics/nhl/previews/*/{n[len('nhl-preview-'):]}.json"):
+                try: want = json.load(open(c)).get("platforms") or want
+                except ValueError: pass
+    for plat in want:
         raw = d.get(plat, "")
         vals = raw if isinstance(raw, list) else [raw]  # multi-post records store a list of links
         if not vals or not all(str(v).startswith("http") for v in vals):

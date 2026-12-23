@@ -1,0 +1,140 @@
+{
+ "text": "Game of the Night: Sharks 5, Kraken 2\n\nSeattle's win chance peaked at 70% with 13:42 left in the second. San Jose scored four times after that. Open the graphic to see every shot in order.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #TheFutureIsTeal #SeaKraken",
+ "text_bsky": "Game of the Night: Sharks 5, Kraken 2\n\nSeattle's win chance peaked at 70% with 13:42 left in the second. San Jose scored four times after that. Open the graphic to see every shot in order.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #TheFutureIsTeal #SeaKraken",
+ "alt": "Final score graphic, Sharks 5, Kraken 2. Win chance after every goal, starting at 50% and peaking at 70% for Seattle with 13:42 left in the second. Deserve to Win gives Seattle 57.1% and San Jose 42.9%, with a grid of simulated scores. Also a rink map of goals and chances, a team chances table, every shot in order, three stars and both goalies.",
+ "game_id": "2026020599",
+ "png": "2026020599.png",
+ "facts": {
+  "game_id": 2026020599,
+  "final": "Sharks 5, Kraken 2",
+  "winner": "San Jose",
+  "loser": "Seattle",
+  "home": "Seattle",
+  "away": "San Jose",
+  "game_of_the_night": true,
+  "records_after": {
+   "San Jose": "19-18-3, 41 pts",
+   "Seattle": "15-14-7, 37 pts"
+  },
+  "shots_on_goal": {
+   "San Jose": 22,
+   "Seattle": 27
+  },
+  "unblocked_shots": {
+   "San Jose": 32,
+   "Seattle": 36
+  },
+  "xg_no_empty_net": {
+   "San Jose": 1.42,
+   "Seattle": 1.71
+  },
+  "empty_net_goals": {
+   "San Jose": 1,
+   "Seattle": 0
+  },
+  "story_on_graphic": {
+   "headline": "The Sharks won it late",
+   "sentence": "The Kraken had the better chances, 1.71 xG to 1.42, but the Sharks scored five times on just 22 shots."
+  },
+  "xg_5v5": {
+   "San Jose": 1.26,
+   "Seattle": 0.96
+  },
+  "deserve_to_win_pct": {
+   "San Jose": 42.9,
+   "Seattle": 57.1
+  },
+  "pregame_win_chance_pct": {
+   "San Jose": 50,
+   "Seattle": 50
+  },
+  "loser_peak_win_chance": {
+   "pct": 70,
+   "when": "13:42 left in the second"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   66,
+   49,
+   69,
+   50,
+   26,
+   1,
+   0
+  ],
+  "offensive_zone_time_pct": {
+   "San Jose": 45,
+   "Seattle": 55
+  },
+  "faceoffs_won": {
+   "San Jose": 31,
+   "Seattle": 36
+  },
+  "faceoff_impact_win_chance_points_to_away": -2.3,
+  "power_plays_goals": {
+   "San Jose": "2 (2)",
+   "Seattle": "3 (1)"
+  },
+  "goalies": {
+   "SEA": [
+    {
+     "name": "P. Grubauer",
+     "saves": 17,
+     "shots": 21,
+     "gsax": -2.58,
+     "pctile_vs_nhl_starts": 5
+    }
+   ],
+   "SJS": [
+    {
+     "name": "A. Nedeljkovic",
+     "saves": 25,
+     "shots": 27,
+     "gsax": -0.29,
+     "pctile_vs_nhl_starts": 38
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Kiefer Sherwood",
+    "team": "SJS",
+    "game_score": 2.21,
+    "line": "2 goals, 0.49 individual xG, 3 shots"
+   },
+   {
+    "name": "Jacob Trouba",
+    "team": "SJS",
+    "game_score": 1.75,
+    "line": "1 goal, 1 assist, 0.02 individual xG, 2 shots"
+   },
+   {
+    "name": "Chandler Stephenson",
+    "team": "SEA",
+    "game_score": 1.69,
+    "line": "1 goal, 1 assist, 0.20 individual xG, 2 shots"
+   }
+  ]
+ },
+ "headline": "Game of the Night: Sharks 5, Kraken 2",
+ "gotn": true,
+ "status": "auto",
+ "copy": "claude",
+ "cards": [
+  {
+   "png": "cards/2026020599_1.png",
+   "alt": "Sharks 5, Kraken 2. Deserve to win: Kraken, 57%, with every shot replayed at its chance of going in. Grid of how often each score came up."
+  },
+  {
+   "png": "cards/2026020599_2.png",
+   "alt": "Sharks 5, Kraken 2. Rink map of every goal and big chance. Goals: Stephenson (Kraken), 1st 7:12, 24 feet, 15% chance; Trouba (Sharks), 1st 8:24, 53 feet, 1% chance; Eberle (PP) (Kraken), 2nd 4:28, 5 feet, 24% chance; Celebrini (PP) (Sharks), 2nd 7:58, 31 feet, 7% chance; Sherwood (PP) (Sharks), 2nd 18:45, 35 feet, 6% chance; Smith (Sharks), 3rd 16:57, 36 feet, 5% chance; Sherwood (EN) (Sharks), 3rd 19:30, 166 feet, 37% chance."
+  },
+  {
+   "png": "cards/2026020599_3.png",
+   "alt": "Sharks 5, Kraken 2. The chances, Sharks then Kraken: xG (5-on-5) 1.26 to 0.96; xG (all) 1.42 to 1.71; Offensive zone 44.7% to 55.3%; Time in the lead 21:15 to 4:42; Best chances 1 to 2; Inner-slot shots 2 to 3; Power-play goals 2 for 2 to 1 for 3; Power-play xG 0.16 to 0.66; xG off faceoffs 0.02 to 0.12; Faceoffs won 31 (46%) to 36 (54%); Faceoff impact −2.3% to +2.3%."
+  },
+  {
+   "png": "cards/2026020599_4.png",
+   "alt": "Sharks 5, Kraken 2. Every unblocked shot in order by period: Sharks 32, Kraken 36, with goals, best chances and power plays marked, and the score and win chance after each goal."
+  }
+ ]
+}

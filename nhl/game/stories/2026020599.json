@@ -1,0 +1,25 @@
+{
+ "fine_print": "Seattle had the better expected goals (xG) at 1.71 to 1.42, and 27 shots on goal to 22. San Jose scored four times on 1.42 xG and added an empty-net goal.",
+ "vt": "Replaying every shot at league-average goaltending, Seattle wins 57.1% of the time. San Jose turned 1.42 expected goals into four, and Grubauer allowed 2.58 more goals than expected.",
+ "post": "Seattle's win chance peaked at 70% with 13:42 left in the second. San Jose scored four times after that. Open the graphic to see every shot in order.",
+ "alt": "Final score graphic, Sharks 5, Kraken 2. Win chance after every goal, starting at 50% and peaking at 70% for Seattle with 13:42 left in the second. Deserve to Win gives Seattle 57.1% and San Jose 42.9%, with a grid of simulated scores. Also a rink map of goals and chances, a team chances table, every shot in order, three stars and both goalies.",
+ "calls": [
+  [
+   "70%",
+   "Seattle's win chance with 13:42 left in the second"
+  ],
+  [
+   "27-22",
+   "Shots on goal for Seattle, to San Jose's 22"
+  ],
+  [
+   "1.71",
+   "Expected goals for Seattle, to San Jose's 1.42"
+  ],
+  [
+   "-2.58",
+   "Goals saved above expected for P. Grubauer, 17 of 21 shots"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

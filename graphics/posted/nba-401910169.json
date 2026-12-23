@@ -1,0 +1,20 @@
+{
+  "x": "https://x.com/i/status/2135568216428630284",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5ckkeeeli2l",
+  "updated_at": "2026-12-23T02:48:37.375323+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Story repeats the deck almost word for word and ends on a one-line closer that only restates the swing; it doesn't point to anything in the graphic.",
+      "The hook leaves out what makes this game unusual: the Raptors had the better chances (15 more scoring chances) and the Wizards shot 53% to 37%.",
+      "Hook leaves out that the Wizards won, so the reader has to infer how the game ended.",
+      "rewrite rejected: number 37 not in the caption, facts or alt text",
+      "Original story repeats the headline idea and is clear, but 'Bilal Coulibaly hit a 24-foot three' omits the time and result, so the hook is thin.",
+      "The earlier rewrite used 53% and 37% shooting. Those numbers are in the graphic but not in the caption, facts or alt text, so the code rejected them. Removed.",
+      "Story must use only numbers from the caption, facts or alt text: 7, 10:46, 18%, 24-foot, 1:33, 100-95, 109-102 are all safe."
+    ],
+    "before": "Wizards 109, Raptors 102\n\nWashington trailed by 7 with 10:46 left and had an 18% chance. Then Bilal Coulibaly hit a 24-foot three.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #ForTheDistrict #WeTheNorth",
+    "after": "Wizards 109, Raptors 102\n\nWashington trailed by 7 with 10:46 left and had an 18% chance. Bilal Coulibaly's 24-foot three with 1:33 left made it 100-95.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #ForTheDistrict #WeTheNorth",
+    "model": "claude-sonnet-5-5"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5gqvaby4a2l",
+  "updated_at": "2026-12-24T18:52:43.625209+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Story says 'Utah was down 5 with 4:34 left in the first, and our model gave the Jazz a 28% chance.' This is clumsy and says the same thing twice. 'Then Utah led for 38 of 48 minutes' also repeats the deck and implies the lead began after the low, which the facts do not support.",
+      "The story ignores the graphic's own hook, the 10-0 fourth-quarter run that sealed the win. That run is in the facts (Q4 3:12 to Q4 1:54) and in the kicker."
+    ],
+    "before": "Jazz 127, Knicks 114\n\nUtah was down 5 with 4:34 left in the first, and our model gave the Jazz a 28% chance. Then Utah led for 38 of 48 minutes.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #TakeNote #NewYorkForever",
+    "after": "Jazz 127, Knicks 114\n\nUtah trailed by 5 in the first quarter and its win chance fell to 28%. The Jazz led for 38 of 48 minutes and closed with a 10-0 run in the fourth.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #TakeNote #NewYorkForever",
+    "model": "claude-sonnet-5-5"
+  }
+}

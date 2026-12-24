@@ -1,0 +1,130 @@
+{
+ "text": "Mavericks 117, Kings 111\n\nDallas had only a 42% chance with 8:08 left in the fourth. Caleb Martin finished with 26 points, and Dallas led for 40 of 48 minutes.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #MFFL #LightTheBeam",
+ "alt": "The Fine Print NBA recap: Mavericks 117, Kings 111. Win-chance chart with the biggest swings, how rare the game was this season, how often each team wins with average shooting, how rare the game was, a court map of where the points came from, and each team's rotation. Dallas trailed by 3 with 8:08 left in the fourth, when its win chance bottomed out at 42%. Caleb Martin scored 26 points, including a 9-0 run that put Dallas up 5 late in the game.",
+ "gotn": false,
+ "facts": {
+  "game": "401910185",
+  "date": "2026-12-23",
+  "score": {
+   "SAC": 111,
+   "DAL": 117
+  },
+  "pregame_home": 0.35,
+  "pregame_margin_home": -5,
+  "pregame_injuries": {
+   "SAC": [
+    [
+     "Domantas Sabonis",
+     "day-to-day",
+     1
+    ]
+   ],
+   "DAL": [
+    [
+     "Kyrie Irving",
+     "out",
+     2
+    ],
+    [
+     "P.J. Washington",
+     "out",
+     1
+    ]
+   ]
+  },
+  "low": [
+   0.4242851654657266,
+   "Q4 8:08",
+   3
+  ],
+  "four_factors": {
+   "efg": 2.0610889641509105,
+   "tovr": -2.8476808541600684,
+   "orbr": 10.99121983385752,
+   "ftr": 5.009377990114977
+  },
+  "fine_print_margin": {
+   "team": "DAL",
+   "points": 10.2
+  },
+  "luck3": {
+   "SAC": 1.8334296929677745,
+   "DAL": -2.8957490186531967
+  },
+  "luckft": {
+   "SAC": 1.736391191117125,
+   "DAL": -3.191251554483962
+  },
+  "win": "DAL",
+  "lose": "SAC",
+  "how_rare": {
+   "p_low": "Mavericks down 3 with 8:08 left in the fourth, their biggest deficit.",
+   "p_late": "Mavericks up 5 with 5:00 left. Kings got no closer than 3.",
+   "p_big": "Caleb Martin's 25‑foot three with 7:56 left in the fourth. Mavericks: 42% to 53%.",
+   "p_swing": "14 lead changes and 9 ties. Mavericks led for 40 of 48 minutes."
+  },
+  "nick": {
+   "SAC": "Kings",
+   "DAL": "Mavericks"
+  },
+  "gotn": false,
+  "records": {
+   "SAC": "4-25",
+   "DAL": "18-11"
+  },
+  "line_scores": {
+   "SAC": "21|38|30|22",
+   "DAL": "31|31|28|27"
+  },
+  "biggest_runs": [
+   "10-0 DAL Q2 5:27 to Q2 4:16",
+   "9-0 SAC Q2 0:36 to Q3 11:23",
+   "9-0 DAL Q4 7:56 to Q4 5:43"
+  ],
+  "cold_spells": {
+   "SAC": [
+    4,
+    "Q3 7:55",
+    "Q3 6:08"
+   ],
+   "DAL": [
+    5,
+    "Q1 4:23",
+    "Q1 1:11"
+   ]
+  },
+  "expected_points": {
+   "SAC": 103.9,
+   "DAL": 114.1
+  },
+  "rarity_top_pct": {
+   "p_low": 63.5,
+   "p_late": 29.9,
+   "p_big": 36.5,
+   "p_swing": 27.2
+  },
+  "deck": "Dallas trailed by 3 with 8:08 left in the fourth, when its win chance bottomed out at 42%. Caleb Martin scored 26 points, including a 9-0 run that put Dallas up 5 late in the game.",
+  "kicker": "Caleb Martin's 9-0 run turned the fourth"
+ },
+ "headline": "Mavericks 117, Kings 111",
+ "png": "NBA Recap DAL at SAC.png",
+ "status": "auto",
+ "cards": [
+  {
+   "png": "cards/401910185_1.png",
+   "alt": "Mavericks 117, Kings 111. Dallas trailed by 3 with 8:08 left in the fourth, when its win chance bottomed out at 42%. Caleb Martin scored 26 points, including a 9-0 run that put Dallas up 5 late in the game. Win chance by minute, Mavericks low 42%. Deserved to win: 75% Mavericks, if both teams shot at average rates. Expected: Mavericks by 10. Final: Mavericks by 6. Best games: Cooper Flagg 39 pts, 7 reb, 15 ast; Darius Acuff Jr. 28 pts, 3 reb, 11 ast."
+  },
+  {
+   "png": "cards/401910185_2.png",
+   "alt": "Mavericks 117, Kings 111. Court map of where the points came from. Mavericks: at the rim 40, other twos 22, corner threes 6, other threes 21, free throws 28. Kings: at the rim 40, other twos 20, corner threes 0, other threes 36, free throws 15."
+  },
+  {
+   "png": "cards/401910185_3.png",
+   "alt": "Mavericks 117, Kings 111. The four biggest swings, with the Mavericks win chance before and after: Q3 1:19, Darius Acuff Jr. makes a 27-foot three, 60% to 51%; Q4 9:35, Malik Monk makes a 26-foot three pointer, 59% to 49%; Q4 7:56, Caleb Martin makes a 25-foot three, 42% to 53%; Q4 0:56, Caleb Martin makes a 26-foot three, 89% to 98%."
+  },
+  {
+   "png": "cards/401910185_4.png",
+   "alt": "Mavericks 117, Kings 111. Deserved to win: 75% Mavericks, if both teams shot at average rates. Expected: Mavericks by 10. Final: Mavericks by 6. Expected points: Mavericks 114, Kings 104. 4-point shooting swing to the Kings, smaller than in 78% of games."
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2135936905057305078",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5f4g2pkpa2q",
+  "updated_at": "2026-12-24T03:13:39.877818+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Wembanyama's 16 rebounds appear nowhere in the facts, graphic or alt text. The graphic shows 25 points and no rebound total, so the stat can't be checked and has to be cut.",
+      "The story repeats the 15-down and 21% line from the graphic deck, so it adds little. A better hook is the rally itself, with Wembanyama's 25 points, which are on the graphic, and the Spurs leading for 28 of 48 minutes.",
+      "Neutral recap voice: 'Our model gave them a 21% chance at that point' is fine, but the story should not read as three disconnected facts."
+    ],
+    "before": "Spurs 94, Nets 90\n\nThe Spurs trailed by 15 in the second quarter. Our model gave them a 21% chance at that point. Victor Wembanyama had 25 points and 16 rebounds.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #PorVida #NetsWorld",
+    "after": "Spurs 94, Nets 90\n\nSan Antonio was down 15 in the second quarter and still led for 28 of 48 minutes. Victor Wembanyama scored 25 and the Spurs improved to 26-6.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #PorVida #NetsWorld",
+    "model": "claude-sonnet-5-5"
+  }
+}

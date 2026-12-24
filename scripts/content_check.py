@@ -5,6 +5,7 @@ Usage: python3 -I scripts/content_check.py [--hours 24]
 
 Looks at the last N hours and prints one line per problem, or "ALL OK" with counts. Exit code 0 = all OK, 1 = problems.
 Checks: every posted record in graphics/posted/ has a link on BOTH X and Bluesky (or is flagged broken / by hand);
+the post watch (social/watch.py) has no open "Posts at risk or missing" issue, which is how a post that was never built shows up;
 a failed posting workflow is a PROBLEM only if it has not succeeded since (recovered failures are printed as notes).
 It cannot see images or the live posts; that stays a human spot check.
 """
@@ -12,7 +13,7 @@ import argparse, collections, glob, json, os, subprocess, sys
 from datetime import datetime, timedelta, timezone
 
 REPO = "Eric-DuBose/fineprintsports"
-POSTING = ("live recaps", "post graphics", "daily graphics", "nba daily", "nba post", "nhl daily", "nfl live", "nba live", "nhl live", "nfl scorecard")
+POSTING = ("live recaps", "post graphics", "daily graphics", "nba daily", "nba post", "nhl daily", "nfl live", "nba live", "nhl live", "nfl scorecard", "post watch")
 
 ap = argparse.ArgumentParser(); ap.add_argument("--hours", type=int, default=24); a = ap.parse_args()
 now = datetime.now(timezone.utc); since = now - timedelta(hours=a.hours)
@@ -34,11 +35,26 @@ for f in sorted(glob.glob("graphics/posted/*.json")):
     if d.get("x_broken") or d.get("bluesky_broken"):
         problems.append(f"{desk} {n}: a broken post is still live ({d.get('x_broken') or d.get('bluesky_broken')})")
 
+def gh(path, jq):
+    r = subprocess.run(["gh", "api", f"repos/{REPO}/{path}", "--jq", jq], capture_output=True, text=True, timeout=60)
+    if r.returncode: raise RuntimeError(r.stderr.strip()[:200] or "gh api failed")
+    return [l for l in r.stdout.splitlines() if l.strip()]
+
+
+# A post that was never built leaves no record above, so ask the post watch, which compares the schedule with what went out
 try:
-    out = subprocess.run(["gh", "api", f"repos/{REPO}/actions/runs?per_page=100&created=>={since:%Y-%m-%dT%H:%M:%SZ}",
-                          "--jq", '.workflow_runs[]|[.name,.conclusion,.created_at,.head_branch,.event]|@tsv'],
-                         capture_output=True, text=True, timeout=60).stdout
-    runs = [l.split("\t") for l in out.splitlines() if l.strip()]
+    for l in gh("issues?state=open&per_page=100", '.[]|select(.title=="Posts at risk or missing")|"post watch issue \\(.number):\\n\\(.body)"'):
+        problems.append(l.strip().lstrip("- "))
+except Exception as e:
+    problems.append(f"could not read the post watch issue: {e}")
+
+try:
+    runs = []
+    for page in range(1, 11):   # a busy day has several hundred runs
+        rows = gh(f"actions/runs?per_page=100&page={page}&created=>={since:%Y-%m-%dT%H:%M:%SZ}",
+                  '.workflow_runs[]|[.name,.conclusion,.created_at,.head_branch,.event]|@tsv')
+        runs += [l.split("\t") for l in rows]
+        if len(rows) < 100: break
     by = collections.defaultdict(list)
     for name, concl, created, branch, event in runs:
         if branch == "main" and any(p in name.lower() for p in POSTING):

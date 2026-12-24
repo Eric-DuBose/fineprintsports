@@ -16,7 +16,7 @@ CSS = BASE + """
 .sw td{font:600 18px/1.2 Inter;border-bottom:1px solid #1A161226;text-align:right;white-space:nowrap}.sw th:first-child,.sw td:first-child,.sw .l{text-align:left}.sw b{font-weight:800}.sw .w{white-space:normal}
 .ax{font:700 16px Inter;fill:#4A4239}.side,.lowl{font:800 16px Inter;paint-order:stroke;stroke:#F4EFE6;stroke-width:4px}
 """
-ZONES = ("At the rim", "Other twos", "Corner threes", "Other threes", "Free throws")
+ZONES = ("At the rim", "Other twos", "Corner threes", "Other threes", "Threes, spot not listed", "Free throws")
 QUARTERS = ((6, "Q1"), (18, "Q2"), (30, "Q3"), (42, "Q4"))
 
 
@@ -41,7 +41,7 @@ def court(R, W, L):
         ln = f'fill="none" stroke="{INK}" stroke-opacity=".55" stroke-width="1.4"'; xa = hoop + math.sqrt(23.75 ** 2 - 22 ** 2); r3 = 23.75 * k
         o += f'<path d="M{px(0):.1f},{py(3):.1f}L{px(xa):.1f},{py(3):.1f}A{r3:.1f},{r3:.1f} 0 0 1 {px(xa):.1f},{py(47):.1f}L{px(0):.1f},{py(47):.1f}" {ln}/><rect x="{min(px(0), px(19)):.1f}" y="{17 * k:.1f}" width="{19 * k:.1f}" height="{16 * k:.1f}" {ln}/>'
         box = R["pb"][R["pb"].team == t]; f = lambda *z: S[S.spot.isin(z)]; ft = int(box.ftm.sum())
-        zs[t] = [(int(q.made.sum()), len(q), int((q.made * q.pts_att).sum())) for q in (f("rim"), f("two"), f("cl", "cr"), f("wl", "wr", "top"))] + [(ft, int(box.fta.sum()), ft)]
+        zs[t] = [(int(q.made.sum()), len(q), int((q.made * q.pts_att).sum())) for q in (f("rim"), f("two"), f("cl", "cr"), f("wl", "wr", "top"), f("unk"))] + [(ft, int(box.fta.sum()), ft)]
         if sum(z[2] for z in zs[t]) != R["SC"][t]:
             raise ValueError(f"{t}: points by zone {zs[t]} do not add up to {R['SC'][t]}")
     o += f'<rect x="{3 * k:.1f}" y="1" width="{94 * k:.1f}" height="{hh - 2:.1f}" fill="none" stroke="{INK}" stroke-width="2"/><line x1="244" x2="244" y1="0" y2="{hh:.1f}" stroke="{INK}" stroke-width="2"/>'
@@ -76,13 +76,15 @@ def cards(R):
         + "; ".join(f'{r["name"]} {line(r)}' for _, r in best.iterrows()) + "."))
 
     svg, zs = court(R, W, L)
+    keep = [i for i in range(len(ZONES)) if i != 4 or zs[W][4][1] + zs[L][4][1]]   # the no-spot row only in a game that needs it
+    zones, zs = [ZONES[i] for i in keep], {t: [z[i] for i in keep] for t, z in zs.items()}
     cell = lambda t, z: f'<td style="text-align:right;color:{COL[t]};font-size:22px;font-weight:800">{z[2]}</td><td style="text-align:right;font-weight:600;font-size:17px;width:92px">{z[0]} of {z[1]}</td>'
-    rows = "".join(f"<tr><td>{lab}</td>{cell(W, zs[W][i])}{cell(L, zs[L][i])}</tr>" for i, lab in enumerate(ZONES))
+    rows = "".join(f"<tr><td>{lab}</td>{cell(W, zs[W][i])}{cell(L, zs[L][i])}</tr>" for i, lab in enumerate(zones))
     out.append(("points", mk(
         f'{head}<div class="sec f">Where the points came from<i>darker = more points</i></div><div style="display:flex;justify-content:space-between;margin:3px 14px">{team("nba", W, NICK[W], COL[W], 21)}{team("nba", L, NICK[L], COL[L], 21)}</div>{svg}'
         f'<table class="sch" style="flex:1;margin-top:6px"><tr><td></td><td colspan="2" style="text-align:right;color:{COL[W]}">{NICK[W]}</td><td colspan="2" style="text-align:right;color:{COL[L]}">{NICK[L]}</td></tr>{rows}</table>',
         "Points, then shots made of shots taken"),
-        f"{final}. Court map of where the points came from. " + " ".join(f"{NICK[t]}: " + ", ".join(f"{lab.lower()} {z[2]}" for lab, z in zip(ZONES, zs[t])) + "." for t in (W, L))))
+        f"{final}. Court map of where the points came from. " + " ".join(f"{NICK[t]}: " + ", ".join(f"{lab.lower()} {z[2]}" for lab, z in zip(zones, zs[t])) + "." for t in (W, L))))
 
     rows, said = "", []
     for _, r in R["swings"].iterrows():

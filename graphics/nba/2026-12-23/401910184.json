@@ -1,0 +1,140 @@
+{
+ "text": "Nuggets 132, Lakers 110\n\nDenver had a 13% chance after trailing by 10 early in the first quarter. Jamal Murray finished with 39 points, 7 rebounds and 7 assists.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #MileHighBasketball #LakeShow",
+ "alt": "The Fine Print NBA recap: Nuggets 132, Lakers 110. Win-chance chart with the biggest swings, how rare the game was this season, how often each team wins with average shooting, how rare the game was, a court map of where the points came from, and each team's rotation. Denver trailed by 10 with 8:46 left in the first, when its win chance fell to 13%. Jamal Murray scored 39 points, and the Nuggets led for 41 of 48 minutes.",
+ "gotn": false,
+ "facts": {
+  "game": "401910184",
+  "date": "2026-12-23",
+  "score": {
+   "LAL": 110,
+   "DEN": 132
+  },
+  "pregame_home": 0.7,
+  "pregame_margin_home": 6,
+  "pregame_injuries": {
+   "LAL": [],
+   "DEN": []
+  },
+  "low": [
+   0.1332614060818722,
+   "Q1 8:46",
+   10
+  ],
+  "swings": [
+   [
+    "Q1 5:40",
+    "Jamal Murray makes 25-foot three pointer (Kris Dunn assists)",
+    -0.071
+   ],
+   [
+    "Q1 0:00",
+    "Nikola Jokic makes 26-foot turnaround jump shot (DeMar DeRozan assists)",
+    -0.081
+   ],
+   [
+    "Q2 10:11",
+    "Austin Reaves makes two point shot",
+    0.069
+   ],
+   [
+    "Q3 11:35",
+    "Jake LaRavia makes 25-foot three point jumper (Luka Doncic assists)",
+    0.064
+   ],
+   [
+    "Q3 8:28",
+    "Jamal Murray makes 25-foot three pointer",
+    -0.085
+   ]
+  ],
+  "four_factors": {
+   "efg": 20.504196330538825,
+   "tovr": 5.7848468919725144,
+   "orbr": -1.8204779376235067,
+   "ftr": -2.390385405684439
+  },
+  "fine_print_margin": {
+   "team": "DEN",
+   "points": 4.9
+  },
+  "luck3": {
+   "LAL": 9.328377268995709,
+   "DEN": 15.780352093405092
+  },
+  "luckft": {
+   "LAL": 0.5324238610606926,
+   "DEN": -0.42633420538069267
+  },
+  "win": "DEN",
+  "lose": "LAL",
+  "how_rare": {
+   "p_low": "Nuggets down 10 with 8:46 left in the first, their biggest deficit.",
+   "p_late": "Nuggets up 27 with 5:00 left. Lakers got no closer than 22.",
+   "p_big": "Jamal Murray's 25‑foot three with 8:28 left in the third. Nuggets: 78% to 86%.",
+   "p_swing": "3 lead changes and 1 tie. Nuggets led for 41 of 48 minutes."
+  },
+  "nick": {
+   "LAL": "Lakers",
+   "DEN": "Nuggets"
+  },
+  "gotn": false,
+  "records": {
+   "LAL": "23-7",
+   "DEN": "16-12"
+  },
+  "line_scores": {
+   "LAL": "37|21|24|28",
+   "DEN": "41|30|36|25"
+  },
+  "biggest_runs": [
+   "12-0 DEN Q1 7:53 to Q1 5:40",
+   "12-0 LAL Q1 2:54 to Q1 0:46",
+   "8-0 DEN Q3 2:13 to Q3 1:01"
+  ],
+  "cold_spells": {
+   "LAL": [
+    8,
+    "Q3 1:33",
+    "Q4 9:15"
+   ],
+   "DEN": [
+    5,
+    "Q1 2:41",
+    "Q1 0:25"
+   ]
+  },
+  "expected_points": {
+   "LAL": 112.3,
+   "DEN": 117.2
+  },
+  "rarity_top_pct": {
+   "p_low": 17.6,
+   "p_late": 92.0,
+   "p_big": 53.0,
+   "p_swing": 60.0
+  },
+  "deck": "Denver trailed by 10 with 8:46 left in the first, when its win chance fell to 13%. Jamal Murray scored 39 points, and the Nuggets led for 41 of 48 minutes.",
+  "kicker": "Denver led for 41 of 48 minutes"
+ },
+ "headline": "Nuggets 132, Lakers 110",
+ "png": "NBA Recap DEN at LAL.png",
+ "status": "auto",
+ "cards": [
+  {
+   "png": "cards/401910184_1.png",
+   "alt": "Nuggets 132, Lakers 110. Denver trailed by 10 with 8:46 left in the first, when its win chance fell to 13%. Jamal Murray scored 39 points, and the Nuggets led for 41 of 48 minutes. Win chance by minute, Nuggets low 13%. Deserved to win: 65% Nuggets, if both teams shot at average rates. Expected: Nuggets by 5. Final: Nuggets by 22. Best games: Jamal Murray 39 pts, 7 reb, 7 ast; Luka Doncic 24 pts, 2 reb, 8 ast."
+  },
+  {
+   "png": "cards/401910184_2.png",
+   "alt": "Nuggets 132, Lakers 110. Court map of where the points came from. Nuggets: at the rim 26, other twos 26, corner threes 12, other threes 54, free throws 14. Lakers: at the rim 20, other twos 18, corner threes 9, other threes 42, free throws 21."
+  },
+  {
+   "png": "cards/401910184_3.png",
+   "alt": "Nuggets 132, Lakers 110. The four biggest swings, with the Nuggets win chance before and after: Q1 5:40, Jamal Murray makes a 25-foot three pointer, 30% to 37%; Q1 0:00, Nikola Jokic makes a 26-foot turnaround jumper, 34% to 42%; Q2 10:11, Austin Reaves makes a two point shot, 44% to 37%; Q3 8:28, Jamal Murray makes a 25-foot three pointer, 78% to 86%."
+  },
+  {
+   "png": "cards/401910184_4.png",
+   "alt": "Nuggets 132, Lakers 110. Deserved to win: 65% Nuggets, if both teams shot at average rates. Expected: Nuggets by 5. Final: Nuggets by 22. Expected points: Nuggets 117, Lakers 112. 17-point shooting swing to the Nuggets, bigger than in 81% of games."
+  }
+ ]
+}

@@ -1,0 +1,129 @@
+{
+ "text": "Thunder 108, Pelicans 98\n\nOklahoma City led for 41 of 48 minutes, even without Chet Holmgren. Aday Mara had 25 points and 7 assists.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #ThunderUp #Pelicans",
+ "alt": "The Fine Print NBA recap: Thunder 108, Pelicans 98. Win-chance chart with the biggest swings, how rare the game was this season, how often each team wins with average shooting, how rare the game was, a court map of where the points came from, and each team's rotation. Oklahoma City beat New Orleans 108-98 after trailing by 3 with 9:10 left in the first. The Thunder led for 41 of 48 minutes, and Aday Mara had 25 points, 7 rebounds and 7 assists.",
+ "gotn": false,
+ "facts": {
+  "game": "401910182",
+  "date": "2026-12-23",
+  "score": {
+   "NO": 98,
+   "OKC": 108
+  },
+  "pregame_home": 0.57,
+  "pregame_margin_home": 2,
+  "pregame_injuries": {
+   "NO": [],
+   "OKC": [
+    [
+     "Chet Holmgren",
+     "out",
+     2
+    ],
+    [
+     "Jalen Williams",
+     "out",
+     1
+    ],
+    [
+     "Ajay Mitchell",
+     "out",
+     1
+    ]
+   ]
+  },
+  "low": [
+   0.34649166992233016,
+   "Q1 9:10",
+   3
+  ],
+  "four_factors": {
+   "efg": 14.669699817016767,
+   "tovr": -5.507934659958422,
+   "orbr": -0.14719179664477935,
+   "ftr": -0.716865302292468
+  },
+  "fine_print_margin": {
+   "team": "NO",
+   "points": 2.7
+  },
+  "luck3": {
+   "NO": -5.02761627906977,
+   "OKC": 1.8372093023255793
+  },
+  "luckft": {
+   "NO": -1.0760526183048924,
+   "OKC": -0.1986276580872648
+  },
+  "win": "OKC",
+  "lose": "NO",
+  "how_rare": {
+   "p_low": "Thunder down 3 with 9:10 left in the first, their biggest deficit.",
+   "p_late": "Thunder up 6 with 5:00 left. Pelicans got no closer than 3.",
+   "p_big": "Kenrich Williams's 11‑foot pull-up jumper with 7:37 left in the fourth. Thunder: 61% to 72%.",
+   "p_swing": "10 lead changes and 8 ties. Thunder led for 41 of 48 minutes."
+  },
+  "nick": {
+   "NO": "Pelicans",
+   "OKC": "Thunder"
+  },
+  "gotn": false,
+  "records": {
+   "NO": "8-24",
+   "OKC": "16-14"
+  },
+  "line_scores": {
+   "NO": "28|25|27|18",
+   "OKC": "30|30|23|25"
+  },
+  "biggest_runs": [
+   "10-0 OKC Q2 1:31 to Q3 11:01",
+   "9-0 OKC Q4 1:40 to Q4 0:44",
+   "8-0 NO Q3 8:06 to Q3 7:06"
+  ],
+  "cold_spells": {
+   "NO": [
+    6,
+    "Q2 1:09",
+    "Q3 9:53"
+   ],
+   "OKC": [
+    6,
+    "Q3 2:45",
+    "Q3 0:03"
+   ]
+  },
+  "expected_points": {
+   "NO": 105.7,
+   "OKC": 103.0
+  },
+  "rarity_top_pct": {
+   "p_low": 51.4,
+   "p_late": 29.5,
+   "p_big": 36.1,
+   "p_swing": 21.8
+  },
+  "deck": "Oklahoma City beat New Orleans 108-98 after trailing by 3 with 9:10 left in the first. The Thunder led for 41 of 48 minutes, and Aday Mara had 25 points, 7 rebounds and 7 assists.",
+  "kicker": "A 9-0 Thunder run in the fourth decided it"
+ },
+ "headline": "Thunder 108, Pelicans 98",
+ "png": "NBA Recap OKC at NO.png",
+ "status": "auto",
+ "cards": [
+  {
+   "png": "cards/401910182_1.png",
+   "alt": "Thunder 108, Pelicans 98. Oklahoma City beat New Orleans 108-98 after trailing by 3 with 9:10 left in the first. The Thunder led for 41 of 48 minutes, and Aday Mara had 25 points, 7 rebounds and 7 assists. Win chance by minute, Thunder low 35%. Deserved to win: 60% Pelicans, if both teams shot at average rates. Expected: Pelicans by 3. Final: Thunder by 10. Best games: Aday Mara 25 pts, 7 reb, 7 ast; Jeremiah Fears 24 pts, 5 reb, 6 ast."
+  },
+  {
+   "png": "cards/401910182_2.png",
+   "alt": "Thunder 108, Pelicans 98. Court map of where the points came from. Thunder: at the rim 42, other twos 22, corner threes 3, other threes 33, free throws 8. Pelicans: at the rim 34, other twos 26, corner threes 9, other threes 18, free throws 11."
+  },
+  {
+   "png": "cards/401910182_3.png",
+   "alt": "Thunder 108, Pelicans 98. The four biggest swings, with the Thunder win chance before and after: Q4 11:19, Derik Queen makes a 24-foot three, 67% to 59%; Q4 9:20, Jalen Green makes a 22-foot three, 55% to 45%; Q4 7:37, Kenrich Williams makes a 11-foot pullup jumper, 61% to 72%; Q4 3:32, Kenrich Williams makes a 28-foot three, 80% to 90%."
+  },
+  {
+   "png": "cards/401910182_4.png",
+   "alt": "Thunder 108, Pelicans 98. Deserved to win: 60% Pelicans, if both teams shot at average rates. Expected: Pelicans by 3. Final: Thunder by 10. Expected points: Thunder 103, Pelicans 106. 13-point shooting swing to the Thunder, bigger than in 68% of games."
+  }
+ ]
+}

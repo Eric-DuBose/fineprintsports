@@ -1,0 +1,162 @@
+{
+ "text": "Grizzlies 141, Raptors 104\n\nMemphis led for 47 of 48 minutes. Cam Spencer had 11 assists, and Cedric Coward scored 24. Our model gave Memphis a 78% chance before tip.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #GrindCity #WeTheNorth",
+ "alt": "The Fine Print NBA recap: Grizzlies 141, Raptors 104. Win-chance chart with the biggest swings, how rare the game was this season, how often each team wins with average shooting, how rare the game was, a court map of where the points came from, and each team's rotation. Cam Spencer had 21 points and 11 assists, and the Grizzlies were up 38 with 5:00 left. Toronto was missing Scottie Barnes, Kawhi Leonard and Jakob Poeltl, and Memphis had a 78% pregame chance.",
+ "gotn": false,
+ "facts": {
+  "game": "401910180",
+  "date": "2026-12-23",
+  "score": {
+   "MEM": 141,
+   "TOR": 104
+  },
+  "pregame_home": 0.78,
+  "pregame_margin_home": 9,
+  "pregame_injuries": {
+   "MEM": [
+    [
+     "Ty Jerome",
+     "out",
+     1
+    ]
+   ],
+   "TOR": [
+    [
+     "Scottie Barnes",
+     "out",
+     2
+    ],
+    [
+     "Kawhi Leonard",
+     "out",
+     2
+    ],
+    [
+     "Jakob Poeltl",
+     "out",
+     1
+    ]
+   ]
+  },
+  "low": [
+   0.7659670753289027,
+   "Q1 11:00",
+   0
+  ],
+  "swings": [
+   [
+    "Q1 11:37",
+    "Jamal Shead shooting foul",
+    0.025
+   ],
+   [
+    "Q1 10:31",
+    "Jaylen Wells makes 25-foot three point jumper (Cam Spencer assists)",
+    0.033
+   ],
+   [
+    "Q1 10:14",
+    "Cam Spencer makes 25-foot three pointer (Jaylen Wells assists)",
+    0.031
+   ],
+   [
+    "Q1 9:41",
+    "Kris Murray makes 24-foot three point jumper (Cam Spencer assists)",
+    0.026
+   ],
+   [
+    "Q1 6:17",
+    "Cam Spencer makes 25-foot running pullup jump shot",
+    0.046
+   ]
+  ],
+  "four_factors": {
+   "efg": 38.57718569714038,
+   "tovr": -0.09787912407552742,
+   "orbr": -3.4649370513865883,
+   "ftr": 2.4283602391174615
+  },
+  "fine_print_margin": {
+   "team": "MEM",
+   "points": 5.1
+  },
+  "luck3": {
+   "MEM": 23.296511627906977,
+   "TOR": 3.161337209302321
+  },
+  "luckft": {
+   "MEM": 0.25778237805938886,
+   "TOR": -0.3235476591402602
+  },
+  "win": "MEM",
+  "lose": "TOR",
+  "how_rare": {
+   "p_low": "Grizzlies never trailed and led by as many as 42.",
+   "p_late": "Grizzlies up 38 with 5:00 left. Raptors got no closer than 37.",
+   "p_big": "Cam Spencer's 25‑foot running pull-up jumper with 6:17 left in the first. Grizzlies: 88% to 92%.",
+   "p_swing": "No lead changes and 1 tie. Grizzlies led for 47 of 48 minutes."
+  },
+  "nick": {
+   "MEM": "Grizzlies",
+   "TOR": "Raptors"
+  },
+  "gotn": false,
+  "records": {
+   "MEM": "21-11",
+   "TOR": "12-18"
+  },
+  "line_scores": {
+   "MEM": "41|34|33|33",
+   "TOR": "28|24|24|28"
+  },
+  "biggest_runs": [
+   "10-0 MEM Q4 8:34 to Q4 7:07",
+   "9-0 MEM Q1 10:14 to Q1 8:58",
+   "8-0 MEM Q1 6:17 to Q1 5:43"
+  ],
+  "cold_spells": {
+   "MEM": [
+    2,
+    "Q1 3:18",
+    "Q1 2:45"
+   ],
+   "TOR": [
+    8,
+    "Q4 4:52",
+    "Q4 2:57"
+   ]
+  },
+  "expected_points": {
+   "MEM": 109.4,
+   "TOR": 104.3
+  },
+  "rarity_top_pct": {
+   "p_low": 95.7,
+   "p_late": 98.2,
+   "p_big": 90.2,
+   "p_swing": 97.3
+  },
+  "deck": "Cam Spencer had 21 points and 11 assists, and the Grizzlies were up 38 with 5:00 left. Toronto was missing Scottie Barnes, Kawhi Leonard and Jakob Poeltl, and Memphis had a 78% pregame chance.",
+  "kicker": "Memphis never trailed and led by as many as 42"
+ },
+ "headline": "Grizzlies 141, Raptors 104",
+ "png": "NBA Recap TOR at MEM.png",
+ "status": "auto",
+ "cards": [
+  {
+   "png": "cards/401910180_1.png",
+   "alt": "Grizzlies 141, Raptors 104. Cam Spencer had 21 points and 11 assists, and the Grizzlies were up 38 with 5:00 left. Toronto was missing Scottie Barnes, Kawhi Leonard and Jakob Poeltl, and Memphis had a 78% pregame chance. Win chance by minute, Grizzlies low 77%. Deserved to win: 65% Grizzlies, if both teams shot at average rates. Expected: Grizzlies by 5. Final: Grizzlies by 37. Best games: Cam Spencer 21 pts, 2 reb, 11 ast; Cedric Coward 24 pts, 3 reb, 2 ast."
+  },
+  {
+   "png": "cards/401910180_2.png",
+   "alt": "Grizzlies 141, Raptors 104. Court map of where the points came from. Grizzlies: at the rim 34, other twos 16, corner threes 21, other threes 45, free throws 25. Raptors: at the rim 26, other twos 10, corner threes 12, other threes 36, free throws 20."
+  },
+  {
+   "png": "cards/401910180_3.png",
+   "alt": "Grizzlies 141, Raptors 104. The four biggest swings, with the Grizzlies win chance before and after: Q1 10:31, Jaylen Wells makes a 25-foot three, 79% to 82%; Q1 10:14, Cam Spencer makes a 25-foot three pointer, 80% to 83%; Q1 9:41, Kris Murray makes a 24-foot three, 85% to 88%; Q1 6:17, Cam Spencer makes a 25-foot running pullup jumper, 88% to 92%."
+  },
+  {
+   "png": "cards/401910180_4.png",
+   "alt": "Grizzlies 141, Raptors 104. Deserved to win: 65% Grizzlies, if both teams shot at average rates. Expected: Grizzlies by 5. Final: Grizzlies by 37. Expected points: Grizzlies 109, Raptors 104. 32-point shooting swing to the Grizzlies, bigger than in 98% of games."
+  }
+ ]
+}

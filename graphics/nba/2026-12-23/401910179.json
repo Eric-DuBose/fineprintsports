@@ -1,4 +1,130 @@
 {
- "status": "held: play-by-play final does not match the official final",
- "detail": "HELD 401910179: the play-by-play adds up to HOU 124, PHI 96 but the official final is HOU 124, PHI 97. No recap rendered; check ESPN's play-by-play before posting."
+ "text": "Rockets 124, 76ers 97\n\nOur model gave the 76ers a 25% chance before tipoff. The Rockets' chance never fell below 72%, even at their lowest point.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #AllFire #MadeForThis",
+ "alt": "The Fine Print NBA recap: Rockets 124, 76ers 97. Win-chance chart with the biggest swings, how rare the game was this season, how often each team wins with average shooting, how rare the game was, a court map of where the points came from, and each team's rotation. Houston's win chance fell to 72% when it trailed by 2 with 9:15 left in the first quarter. It led for 45 of 48 minutes, and Alperen Sengun finished with 27 points and 11 rebounds.",
+ "gotn": false,
+ "facts": {
+  "game": "401910179",
+  "date": "2026-12-23",
+  "score": {
+   "PHI": 97,
+   "HOU": 124
+  },
+  "pregame_home": 0.25,
+  "pregame_margin_home": -8,
+  "pregame_injuries": {
+   "PHI": [
+    [
+     "Joel Embiid",
+     "out",
+     3
+    ],
+    [
+     "LeBron James",
+     "out",
+     3
+    ]
+   ],
+   "HOU": [
+    [
+     "Jabari Smith Jr.",
+     "out",
+     1
+    ]
+   ]
+  },
+  "low": [
+   0.7166695845563857,
+   "Q1 9:15",
+   2
+  ],
+  "four_factors": {
+   "efg": 20.675078083779198,
+   "tovr": -6.359562986538723,
+   "orbr": 7.2182941932262175,
+   "ftr": 2.4521978603366406
+  },
+  "fine_print_margin": {
+   "team": "HOU",
+   "points": 5.1
+  },
+  "luck3": {
+   "PHI": 0.9383446691988357,
+   "HOU": 15.732179136118717
+  },
+  "luckft": {
+   "PHI": -0.368560395167993,
+   "HOU": -0.9087454148483296
+  },
+  "win": "HOU",
+  "lose": "PHI",
+  "how_rare": {
+   "p_low": "Rockets down 2 with 9:15 left in the first, their biggest deficit.",
+   "p_late": "Rockets up 26 with 5:00 left. 76ers got no closer than 25.",
+   "p_big": "Tari Eason's 24‑foot three with 11:50 left in the second. Rockets: 86% to 90%.",
+   "p_swing": "1 lead change and 2 ties. Rockets led for 45 of 48 minutes."
+  },
+  "nick": {
+   "PHI": "76ers",
+   "HOU": "Rockets"
+  },
+  "gotn": false,
+  "records": {
+   "PHI": "19-11",
+   "HOU": "22-8"
+  },
+  "line_scores": {
+   "PHI": "20|27|20|30",
+   "HOU": "27|38|32|27"
+  },
+  "biggest_runs": [
+   "8-0 HOU Q2 1:01 to Q2 0:25",
+   "8-0 HOU Q3 3:37 to Q3 2:47",
+   "8-0 HOU Q4 5:08 to Q4 3:54"
+  ],
+  "cold_spells": {
+   "PHI": [
+    8,
+    "Q2 0:50",
+    "Q3 8:33"
+   ],
+   "HOU": [
+    5,
+    "Q2 0:00",
+    "Q3 9:36"
+   ]
+  },
+  "expected_points": {
+   "PHI": 106.9,
+   "HOU": 112.1
+  },
+  "rarity_top_pct": {
+   "p_low": 93.1,
+   "p_late": 92.5,
+   "p_big": 96.2,
+   "p_swing": 93.1
+  },
+  "deck": "Houston's win chance fell to 72% when it trailed by 2 with 9:15 left in the first quarter. It led for 45 of 48 minutes, and Alperen Sengun finished with 27 points and 11 rebounds.",
+  "kicker": "Rockets led 45 of 48 minutes and won by 27"
+ },
+ "headline": "Rockets 124, 76ers 97",
+ "png": "NBA Recap HOU at PHI.png",
+ "status": "auto",
+ "cards": [
+  {
+   "png": "cards/401910179_1.png",
+   "alt": "Rockets 124, 76ers 97. Houston's win chance fell to 72% when it trailed by 2 with 9:15 left in the first quarter. It led for 45 of 48 minutes, and Alperen Sengun finished with 27 points and 11 rebounds. Win chance by minute, Rockets low 72%. Deserved to win: 65% Rockets, if both teams shot at average rates. Expected: Rockets by 5. Final: Rockets by 27. Best games: Alperen Sengun 27 pts, 11 reb, 7 ast; Kevin Durant 26 pts, 6 reb, 3 ast."
+  },
+  {
+   "png": "cards/401910179_2.png",
+   "alt": "Rockets 124, 76ers 97. Court map of where the points came from. Rockets: at the rim 34, other twos 16, corner threes 15, other threes 36, free throws 23. 76ers: at the rim 32, other twos 16, corner threes 9, other threes 24, free throws 16."
+  },
+  {
+   "png": "cards/401910179_3.png",
+   "alt": "Rockets 124, 76ers 97. The four biggest swings, with the Rockets win chance before and after: Q1 8:07, Marcus Smart makes a 26-foot three, 79% to 83%; Q1 0:38, Marcus Smart makes a 25-foot three, 82% to 85%; Q2 11:50, Tari Eason makes a 24-foot three, 86% to 90%; Q2 1:31, Alperen Sengun makes a free throw 1 of 2, 89% to 92%."
+  },
+  {
+   "png": "cards/401910179_4.png",
+   "alt": "Rockets 124, 76ers 97. Deserved to win: 65% Rockets, if both teams shot at average rates. Expected: Rockets by 5. Final: Rockets by 27. Expected points: Rockets 112, 76ers 107. 22-point shooting swing to the Rockets, bigger than in 87% of games."
+  }
+ ]
 }

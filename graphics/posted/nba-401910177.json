@@ -1,0 +1,12 @@
+{
+  "x": "https://x.com/i/status/2135943272065335619",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5f5tcixmr2v",
+  "updated_at": "2026-12-24T03:38:58.045133+00:00",
+  "copy_editor": {
+    "verdict": "PASS",
+    "problems": [],
+    "before": "Bulls 143, Heat 110\n\nChicago's win chance was 24% with 3:38 left in the first quarter. The Bulls led for 40 of 48 minutes.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #SeeRed #HeatNation",
+    "after": "Bulls 143, Heat 110\n\nChicago's win chance was 24% with 3:38 left in the first quarter. The Bulls led for 40 of 48 minutes.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #SeeRed #HeatNation",
+    "model": "claude-sonnet-5-5"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5gqrr22ba2z",
+  "updated_at": "2026-12-24T18:50:46.989769+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "The story repeats the 72% low from the deck and graphic but never says what the Rockets actually did. A casual fan gets nothing to open the graphic for.",
+      "\"Even at their lowest point\" is redundant with \"never fell below 72%\".",
+      "The 25% pregame figure is the 76ers' chance, and the pregame line is already in the graphic. The better hook is that Houston trailed only briefly, led 45 of 48 minutes and won by 27.",
+      "Sengun's 27 points and 11 rebounds appear in the facts and the graphic, so they can anchor the hook."
+    ],
+    "before": "Rockets 124, 76ers 97\n\nOur model gave the 76ers a 25% chance before tipoff. The Rockets' chance never fell below 72%, even at their lowest point.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #AllFire #MadeForThis",
+    "after": "Rockets 124, 76ers 97\n\nHouston trailed by 2 early in the first quarter and led for 45 of the 48 minutes after that. Alperen Sengun had 27 points and 11 rebounds.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #AllFire #MadeForThis",
+    "model": "claude-sonnet-5-5"
+  }
+}

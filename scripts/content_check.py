@@ -30,6 +30,7 @@ for f in sorted(glob.glob("graphics/posted/*.json")):
     for plat in ("x", "bluesky"):
         raw = d.get(plat, "")
         vals = raw if isinstance(raw, list) else [raw]  # multi-post records store a list of links
+        if plat == "x" and d.get("x_skipped"): continue   # left off X on purpose
         if not vals or not all(str(v).startswith("http") for v in vals):
             problems.append(f"{desk} {n}: {plat} {'missing' if not raw else str(raw)[:60]}")
     if d.get("x_broken") or d.get("bluesky_broken"):

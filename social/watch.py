@@ -156,7 +156,7 @@ def health(now):
             if "credit balance" in " ".join(map(str, r.get("problems") or [])): credit.append((t, True))
     if credit and max(credit)[1]:
         out.append("AT RISK: the Claude API is out of credit, so captions are the plain backup ones. Add credit at https://platform.claude.com/settings/billing")
-    both = [(stem, d) for _, stem, d in rows if d.get("x") or d.get("x_done") or not stem.startswith("nhl-preview")]
+    both = [(stem, d) for _, stem, d in rows if not d.get("x_skipped") and (d.get("x") or d.get("x_done") or not stem.startswith("nhl-preview"))]
     if len(both) >= 2 and all((d.get("bluesky") or d.get("bluesky_done")) and not (d.get("x") or d.get("x_done")) for _, d in both[-2:]):
         out.append("AT RISK: the last 2 posts reached Bluesky but not X. Check the X sign-in (python3 social/x_auth.py) and X API credits (https://console.x.com)")
     return out

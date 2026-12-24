@@ -120,6 +120,8 @@ def test_watch_flags_a_missing_recap_and_an_x_outage(board):
     assert watch.recap("NHL", "BOS at NYI", start, day, "nhl-game-1", {}, night) == ["MISSING: NHL recap BOS at NYI (2026-12-22) is not on X and Bluesky. It was never built"]
     for i in (1, 2): put(f"nhl-game-{i}", bluesky="u", updated_at=(night - dt.timedelta(minutes=10 * i)).isoformat())
     assert "not X" in watch.health(night)[0]
+    for i in (1, 2): put(f"nhl-game-{i}", bluesky="u", x_skipped="too old for X", updated_at=(night - dt.timedelta(minutes=10 * i)).isoformat())
+    assert watch.health(night) == []   # late recaps left off X on purpose are not an outage
 
 
 def test_watch_flags_an_empty_api_balance(board):

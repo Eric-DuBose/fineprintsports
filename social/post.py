@@ -478,7 +478,8 @@ def post_one(png, text, alt, mark, live, text_bsky=None, extra=None, cap=None, k
             continue
         day = re.fullmatch(r"\d{4}-\d\d-\d\d", full.parent.name)   # recaps live in graphics/<sport>/.../<game date>/
         if name == "x" and kind.endswith("-recap") and day and x_too_old(day[0]):
-            log("[x] this recap is too old for X now; Bluesky only"); continue
+            log("[x] this recap is too old for X now; Bluesky only")
+            done["x_skipped"] = "too old for X"; continue   # on purpose, so the post watch doesn't read it as an X outage
         try:
             url = fn(png, text if name == "x" else (text_bsky or text), lead_alt, live, extra=extra)
             if url:

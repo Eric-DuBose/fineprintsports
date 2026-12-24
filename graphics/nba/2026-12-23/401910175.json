@@ -1,0 +1,124 @@
+{
+ "text": "Celtics 107, Trail Blazers 104\n\nBoston had a 3% chance with 67 seconds left in the fourth. Then Derrick White made six free throws in overtime.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #DifferentHere #RipCity",
+ "alt": "The Fine Print NBA recap: Celtics 107, Trail Blazers 104. Win-chance chart with the biggest swings, how rare the game was this season, how often each team wins with average shooting, how rare the game was, a court map of where the points came from, and each team's rotation. Celtics were down 5 with 1:07 left in the fourth, and their win chance fell to 3%. Jayson Tatum's two-point shot with 2.8 seconds left tied it at 90, and Boston won 107-104 in overtime.",
+ "gotn": false,
+ "facts": {
+  "game": "401910175",
+  "date": "2026-12-23",
+  "score": {
+   "BOS": 107,
+   "POR": 104
+  },
+  "pregame_home": 0.78,
+  "pregame_margin_home": 9,
+  "pregame_injuries": {
+   "BOS": [],
+   "POR": [
+    [
+     "Damian Lillard",
+     "out",
+     1
+    ],
+    [
+     "Ja Morant",
+     "day-to-day",
+     1
+    ]
+   ]
+  },
+  "low": [
+   0.02643948401724061,
+   "Q4 1:07",
+   -5
+  ],
+  "four_factors": {
+   "efg": -12.513679618755566,
+   "tovr": 0.7188611639382213,
+   "orbr": 13.116208744801016,
+   "ftr": 1.0802356798723058
+  },
+  "fine_print_margin": {
+   "team": "BOS",
+   "points": 6.1
+  },
+  "luck3": {
+   "BOS": -14.348729792147804,
+   "POR": -10.683602771362583
+  },
+  "luckft": {
+   "BOS": 1.867541195248723,
+   "POR": 0.5685572547667199
+  },
+  "win": "BOS",
+  "lose": "POR",
+  "how_rare": {
+   "p_low": "Celtics down 5 with 1:07 left in the fourth. Biggest deficit: 12, in the third.",
+   "p_late": "Overtime and 1 lead change after 5:00 left in the fourth.",
+   "p_big": "Jayson Tatum's two with 0:02 left in the fourth. Celtics: 9% to 40%.",
+   "p_swing": "16 lead changes and 13 ties. Celtics led for 15 of 53 minutes."
+  },
+  "nick": {
+   "BOS": "Celtics",
+   "POR": "Trail Blazers"
+  },
+  "gotn": false,
+  "records": {
+   "BOS": "22-8",
+   "POR": "17-13"
+  },
+  "line_scores": {
+   "BOS": "29|11|28|22|17",
+   "POR": "31|20|15|24|14"
+  },
+  "biggest_runs": [
+   "16-0 POR Q2 4:01 to Q2 0:32",
+   "14-0 BOS Q1 1:09 to Q2 8:15",
+   "11-0 BOS Q3 6:40 to Q3 4:39"
+  ],
+  "cold_spells": {
+   "BOS": [
+    13,
+    "Q2 5:08",
+    "Q3 10:53"
+   ],
+   "POR": [
+    9,
+    "Q1 0:54",
+    "Q2 7:36"
+   ]
+  },
+  "expected_points": {
+   "BOS": 121.2,
+   "POR": 115.1
+  },
+  "rarity_top_pct": {
+   "p_low": 3.2,
+   "p_late": 2.3,
+   "p_big": 6.4,
+   "p_swing": 0.7
+  },
+  "deck": "Celtics were down 5 with 1:07 left in the fourth, and their win chance fell to 3%. Jayson Tatum's two-point shot with 2.8 seconds left tied it at 90, and Boston won 107-104 in overtime.",
+  "kicker": "Boston won from a 3% chance in overtime"
+ },
+ "headline": "Celtics 107, Trail Blazers 104",
+ "png": "NBA Recap POR at BOS.png",
+ "status": "auto",
+ "cards": [
+  {
+   "png": "cards/401910175_1.png",
+   "alt": "Celtics 107, Trail Blazers 104 (OT). Celtics were down 5 with 1:07 left in the fourth, and their win chance fell to 3%. Jayson Tatum's two-point shot with 2.8 seconds left tied it at 90, and Boston won 107-104 in overtime. Win chance by minute, Celtics low 3%. Deserved to win: 65% Celtics, if both teams shot at average rates. Expected: Celtics by 6. Final: Celtics by 3. Best games: Deni Avdija 27 pts, 12 reb, 9 ast; Derrick White 15 pts, 9 reb, 6 ast."
+  },
+  {
+   "png": "cards/401910175_2.png",
+   "alt": "Celtics 107, Trail Blazers 104 (OT). Court map of where the points came from. Celtics: at the rim 22, other twos 26, corner threes 3, other threes 36, free throws 20. Trail Blazers: at the rim 28, other twos 14, corner threes 18, other threes 30, free throws 14."
+  },
+  {
+   "png": "cards/401910175_3.png",
+   "alt": "Celtics 107, Trail Blazers 104 (OT). The four biggest swings, with the Celtics win chance before and after: Q4 0:02, Jayson Tatum makes a two point shot, 9% to 40%; OT 4:41, Sidy Cissoko makes a 25-foot three, 59% to 41%; OT 3:52, Derrick White makes a 25-foot three, 26% to 38%; OT 1:34, Baylor Scheierman makes a 23-foot three, 61% to 80%."
+  },
+  {
+   "png": "cards/401910175_4.png",
+   "alt": "Celtics 107, Trail Blazers 104 (OT). Deserved to win: 65% Celtics, if both teams shot at average rates. Expected: Celtics by 6. Final: Celtics by 3. Expected points: Celtics 121, Trail Blazers 115. 3-point shooting swing to the Trail Blazers, smaller than in 85% of games."
+  }
+ ]
+}

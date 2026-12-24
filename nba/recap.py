@@ -290,8 +290,9 @@ T = lambda x, y, s, px, c=INK, a="middle", w=800, ex="": f'<text x="{x:.1f}" y="
 def spot(S):
     """Which part of the floor each try came from."""
     ang = np.degrees(np.arctan2(S.x - 25, S.y.clip(lower=.1)))
-    return np.select([~S.is3 & (S.dist < 4), ~S.is3, (S.corner == True) & (S.x < 25), S.corner == True, ang < -22, ang > 22],
-                     ["rim", "two", "cl", "cr", "wl", "wr"], "top")
+    no_xy = pd.to_numeric(S.x, errors="coerce").isna()   # a made-up spot would be wrong, so a three without one gets its own row
+    return np.select([~S.is3 & (S.dist < 4), ~S.is3, no_xy, (S.corner == True) & (S.x < 25), S.corner == True, ang < -22, ang > 22],
+                     ["rim", "two", "unk", "cl", "cr", "wl", "wr"], "top")
 def heat(S, c, side_):
     """Points scored per square foot, smoothed, in the team's color: the deeper the color, the more points came from there."""
     mk_ = S[S.made & (S.y <= 44)]; res = 4; gx = (np.arange(47 * res) + .5) / res; gy = (np.arange(50 * res) + .5) / res
@@ -309,7 +310,7 @@ def court():
     h = COURT_H - 6; k = (h - 4) / 50; cw = 94 * k; cx0 = (COURT_W - cw) / 2; out = []; hoop = 5.25
     for t, sd in ((WIN, 1), (LOSE, -1)):
         px = (lambda f: cx0 + f * k) if sd == 1 else (lambda f: cx0 + cw - f * k); py = (lambda f: 2 + f * k) if sd == 1 else (lambda f: 2 + (50 - f) * k)
-        c = COL[t]; S = SHG[SHG.team == t].copy(); S["spot"] = spot(S); Z = {z: S[S.spot == z] for z in ("rim", "two", "cl", "cr", "wl", "wr", "top")}
+        c = COL[t]; S = SHG[SHG.team == t].copy(); S["spot"] = spot(S); Z = {z: S[S.spot == z] for z in ("rim", "two", "cl", "cr", "wl", "wr", "top", "unk")}
         P_ = {z: int((v.made * v.pts_att).sum()) for z, v in Z.items()}; ft = int(pb[pb.team == t].ftm.sum()); fta = int(pb[pb.team == t].fta.sum())
         out.append(f'<image href="data:image/png;base64,{heat(S, c, sd)}" x="{min(px(0), px(47)):.1f}" y="2" width="{47*k:.1f}" height="{50*k:.1f}" preserveAspectRatio="none"/>')
         xa = hoop + math.sqrt(23.75**2 - 22**2); r3 = 23.75 * k; ln = f'fill="none" stroke="{INK}" stroke-opacity=".6" stroke-width="1.4"'
@@ -318,8 +319,9 @@ def court():
         for z, (a, b) in {"rim": (hoop, 25), "two": (15, 25), "cl": (7, 1.9), "cr": (7, 48.1), "wl": (27.5, 9.5), "wr": (27.5, 40.5), "top": (34, 25)}.items():
             if P_[z]: out.append(T(px(a), min(max(py(b) + 7, 17), h - 3), P_[z], 18 if z in ("cl", "cr") else 21, INK, ex=halo))
         w = cx0 - 22; xl = 0 if sd == 1 else COURT_W - w; yy = 18; j = lambda *z: pd.concat([Z[q] for q in z])
-        out.append(T(xl, yy, NICK[t], 19, c, "start") + T(xl + w - 46, yy, "MADE", 11, MUTED, "end") + T(xl + w, yy, "PTS", 11, MUTED, "end")); lh = (h - 26) / 6; tot = 0
-        for lab, z in (("At the rim", j("rim")), ("Other twos", j("two")), ("Corner threes", j("cl", "cr")), ("Wing threes", j("wl", "wr")), ("Top threes", j("top")), ("Free throws", None)):
+        out.append(T(xl, yy, NICK[t], 19, c, "start") + T(xl + w - 46, yy, "MADE", 11, MUTED, "end") + T(xl + w, yy, "PTS", 11, MUTED, "end")); no_spot = (spot(SHG) == "unk").any(); lh = (h - 26) / (6 + no_spot)   # both sides get the row, so they line up
+        tot = 0
+        for lab, z in (("At the rim", j("rim")), ("Other twos", j("two")), ("Corner threes", j("cl", "cr")), ("Wing threes", j("wl", "wr")), ("Top threes", j("top")), *([("Threes, spot not listed", j("unk"))] if no_spot else []), ("Free throws", None)):
             md, v = (f"{ft} of {fta}", ft) if z is None else (f"{int(z.made.sum())} of {len(z)}", int((z.made * z.pts_att).sum())); tot += v
             out.append(f'<line x1="{xl:.1f}" x2="{xl+w:.1f}" y1="{yy+8:.1f}" y2="{yy+8:.1f}" stroke="{INK}" stroke-opacity=".2"/>'); yy += lh
             out.append(T(xl, yy, lab, 14.5, INK, "start", 600) + T(xl + w - 46, yy, md, 14.5, INK, "end", 600) + T(xl + w, yy, v, 19, c, "end"))

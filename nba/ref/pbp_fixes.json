@@ -1,0 +1,12 @@
+{
+ "401910178": {
+  "why": "Jazz at Knicks, Dec 23 2026: ESPN's play-by-play lacks two Cam Thomas makes (4 points). Its own running score jumps by 3 and by 1 where they belong, its box score has him at 2-5 threes and 4-4 free throws with 16 points, and CBS Sports' play-by-play lists both plays. No source gives the spot of the three, so x and y stay empty and the court map says so.",
+  "source": "https://www.cbssports.com/nba/gametracker/boxscore/NBA_20261223_UTA@NY",
+  "plays": [
+   {"after": "117", "seq": "118", "period": 1, "clock": "1:48", "team": "UTAH", "type": "Jump Shot", "text": "Cam Thomas makes three point jumper (Josh Okogie assists)",
+    "home_score": 21, "away_score": 24, "scoring": true, "value": 3, "shooting": true, "pts_att": 3, "p1": "4432174", "p2": "4065663"},
+   {"after": "189", "seq": "190", "period": 2, "clock": "9:11", "team": "UTAH", "type": "Free Throw - 2 of 3", "text": "Cam Thomas makes free throw 2 of 3",
+    "home_score": 32, "away_score": 36, "scoring": true, "value": 1, "shooting": true, "pts_att": 1, "p1": "4432174", "p2": ""}
+  ]
+ }
+}

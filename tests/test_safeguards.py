@@ -173,3 +173,16 @@ def test_a_held_nba_recap_is_tried_again_and_turns_the_run_red(monkeypatch, tmp_
 def test_the_daily_check_reads_the_post_watch():
     src = (ROOT / "scripts/content_check.py").read_text()
     assert "Posts at risk or missing" in src and '"post watch"' in src
+
+
+def test_missing_nba_plays_are_added_only_when_they_make_the_final_right(monkeypatch):
+    """Jazz at Knicks, Dec 23 2026: ESPN's feed lacked a three and a free throw."""
+    monkeypatch.syspath_prepend(str(ROOT / "nba")); import parse
+    row = dict(game_id="401910178", home="NY", away="UTAH", home_score=0, away_score=6)
+    play = lambda seq, v: dict(game_id="401910178", seq=seq, team="UTAH", scoring=True, value=v, x=1, y=1)
+    short = [play("117", 1), play("189", 1)]
+    fixed = parse.fix_plays(row, short)
+    assert [p["seq"] for p in fixed] == ["117", "118", "189", "190"] and fixed[1]["x"] == ""
+    assert parse.fix_plays(row, fixed) is fixed                                  # ESPN caught up: nothing added twice
+    assert parse.fix_plays({**row, "away_score": 9}, short) is short             # still not right: stays held
+    assert parse.fix_plays({**row, "game_id": "1"}, short) is short

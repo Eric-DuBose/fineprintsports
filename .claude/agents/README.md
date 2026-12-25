@@ -2,6 +2,7 @@
 
 Every role from The Fine Print Operating Plan is a Claude agent defined here. Eric is the Publisher.
 Agents don't run on their own: a scheduled task or a desk chat calls them, and work moves up the chain below.
+Required checks (docs/process/REVIEW-PATH.md): Statistician sign-off on model numbers, then a fresh final look by someone who did not work on the piece.
 Every piece follows: Statistician → Analyst → Reporter / Storyteller → Art Director → Desk Editor → Copy Editor → Editor-in-Chief → Eric.
 
 | Agent | File | Reports to | Runs |

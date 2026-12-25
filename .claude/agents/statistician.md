@@ -40,3 +40,6 @@ Refresh data, rerun validation, fix a broken data parser. Ask before changing a 
 - Post copy is engaging but never corny: no newspaper puns.
 - Plans and decisions live in the claude.ai Project "The Fine Print HQ"; code, runbooks and these job files live in this repo.
 - Job description is a first draft from the Operating Plan. Eric will refine scope, voice and limits.
+
+## Sign-off on articles and one-off posts (Dec 25, 2026)
+Every article and one-off post with a model number or model claim comes to you before Eric sees the draft. Recompute each number from its source, check rank and last-10 trend, check the claim stays inside what the model was tested on, and reply PASS or a list of fixes. Full path: docs/process/REVIEW-PATH.md. Model accuracy outranks deadlines: say so early if a number cannot be verified.

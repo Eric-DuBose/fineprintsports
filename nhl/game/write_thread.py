@@ -19,7 +19,7 @@ ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT / "social")); sys.path.insert(0, str(ROOT))
 from story_rules import HUMAN_RULES, STORY_RULES, jargon, tells, dedash  # noqa: E402
 
-MODEL = "claude-sonnet-5-5"
+MODEL = "claude-sonnet-5-6"
 EXAMPLE = HERE / "previews/2026-12-12_PIT_at_TBL.thread.copy.json"
 LITTLE = ["lead_pct", "trail_pct", "first_goal_pct", "win_scoring_first", "win_allowing_first", "comeback_wins", "blown_leads",
           "led_after_2", "trailed_after_2", "p1_diff", "p3_diff", "first5_diff", "past_reg", "one_goal", "after_loss",
@@ -169,10 +169,10 @@ def write(folder):
     for _ in range(2):
         try:
             resp = client.messages.create(model=MODEL, max_tokens=16000, system=SYSTEM, messages=messages,
-                                          output_config={"format": {"type": "json_schema", "schema": SCHEMA}})
+                                          output_config={"effort": "high", "format": {"type": "json_schema", "schema": SCHEMA}})
         except anthropic.APIError as e:
             print(f"Claude error: {e}"); break
-        if resp.stop_reason in ("refusal", "max_tokens"):
+        if resp.stop_reason in ("refusal", "max_tokens", "schema_enforcement_failed"):
             print(f"Claude stopped: {resp.stop_reason}"); break
         text = next(b.text for b in resp.content if b.type == "text")
         raw = json.loads(text)

@@ -80,7 +80,7 @@ def pick_card(p, C, G, eb):
     else:
         side = (f'<div class="k">Modeled winner</div><div style="margin:4px 0 0 -8px">{x.logo(p.w, 44)}</div><div class="v" style="font-size:{fit(18, p.nm(p.w), NICK[p.w])}px">{p.col(p.w, f"{p.nm(p.w)}<br>{NICK[p.w]}")}</div><div class="v">{p.col(p.w, f"{p.wp:.1f}%")}</div>'
                 f'<div class="k" style="margin-top:18px">Projected final</div><div class="v" style="font-size:{fit(23, p.nm(p.a) + " 0", p.nm(p.h) + " 0")}px">{p.final_line().replace(", ", "<br>")}</div>'
-                f'<div class="n">One simulated game<br>our pick wins</div>')
+                f'<div class="n">One simulated<br>game our pick<br>wins</div>')
     body = (f'<h1 style="font-size:29px;margin-top:10px">{C["headline_card"]}</h1>'
             f'<div class="when">{p.nm(p.a)} {p.T[p.a]["record"]} at {p.nm(p.h)} {p.T[p.h]["record"]} · {esc(when)}</div>'
             f'<div class="deck" style="font-size:18px;line-height:1.25">{C["v2_pick_line"]}</div>'

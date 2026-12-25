@@ -1,0 +1,358 @@
+{
+ "text": "Bills at Broncos, 4:30 PM ET\n\nOur model has the Bills by 3, 27-24. The Bills get the AFC's No. 1 seed 99% of the time with a win today and 41% with a loss. The Broncos go to 57% with a win.\n\n#FinePrintSports #NFL #BillsMafia #BroncosCountry",
+ "alt": "The Fine Print game preview: Bills at Broncos, NFL Week 16, Fri, Dec 25 · 4:30 PM ET. Model pick: Bills 27, Broncos 24. Eric's pick: Bills 31, Broncos 21. Betting market: Bills by 3. Records: Bills 12-2, Broncos 11-3. The widest gap: Bills running vs Broncos run defense, 6th vs 27th.",
+ "png": "2026_16_BUF_DEN_preview_1.png",
+ "more": [
+  [
+   "2026_16_BUF_DEN_preview_2.png",
+   "Bills at Broncos, NFL Week 16: what is on the line. Bills, AFC No. 1 seed: 41% with a loss, 76% now, 99% with a win. Bills, Super Bowl: 14% with a loss, 17% now, 19% with a win. Bills injuries: Greg Rousseau, linebacker, questionable. Broncos, AFC No. 1 seed: 0% with a loss, 23% now, 57% with a win. Broncos, Super Bowl: 4% with a loss, 6% now, 9% with a win. Broncos injuries: Alex Singleton, linebacker, out; Jonathon Cooper, linebacker, out."
+  ],
+  [
+   "2026_16_BUF_DEN_preview_3.png",
+   "Bills at Broncos, NFL Week 16: how they got here, the margin of every game. The Bills have lost twice, by 3 and by 2, both to the Patriots. The Broncos have lost three times, by 21, by 10 and by 22. Bills: +5, +10, +8, −3, +3, +3, +26, +17, +19, +17, +3, −2, +3, +6. Broncos: −21, +7, +4, −10, +6, +3, +14, +4, +5, +14, −22, +31, +2, +1."
+  ],
+  [
+   "2026_16_BUF_DEN_preview_4.png",
+   "Bills at Broncos, NFL Week 16: where the game is won, by league rank. Bills offense vs Broncos defense: EPA per play 2nd vs 13th, passing 2nd vs 12th, running 6th vs 27th, third downs 4th vs 15th, red zone 8th vs 5th. Broncos offense vs Bills defense: EPA per play 15th vs 20th, passing 18th vs 15th, running 15th vs 23rd, third downs 25th vs 9th, red zone 4th vs 19th."
+  ]
+ ],
+ "headline": "Bills at Broncos, 4:30 PM ET",
+ "plain": "Our model has the Bills by 3, 27-24. The Bills get the AFC's No. 1 seed 99% of the time with a win today and 41% with a loss. The Broncos go to 57% with a win.",
+ "facts": {
+  "rules": "Never change a score, a percent, or which result (win or loss) a percent goes with.",
+  "game_id": "2026_16_BUF_DEN",
+  "week": 16,
+  "away": "BUF",
+  "home": "DEN",
+  "why": "Game of the Week",
+  "when": "today",
+  "kick": "Fri, Dec 25 · 4:30 PM ET",
+  "clock": "4:30 PM ET",
+  "stadium": "Empower Field at Mile High",
+  "rec": {
+   "BUF": "12-2",
+   "DEN": "11-3"
+  },
+  "pick": {
+   "team": "BUF",
+   "pts": [
+    27,
+    24
+   ],
+   "p": 0.5862
+  },
+  "eric": {
+   "team": "BUF",
+   "pts": [
+    31,
+    21
+   ]
+  },
+  "market": {
+   "line": -3.0,
+   "total": 53.5
+  },
+  "chance": {
+   "BUF": {
+    "playoffs": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "division": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "seed1": [
+     0.7559,
+     0.9919137466307277,
+     0.4111712598425197
+    ],
+    "sb": [
+     0.1686,
+     0.19137466307277629,
+     0.13533464566929135
+    ]
+   },
+   "DEN": {
+    "playoffs": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "division": [
+     0.9239,
+     0.969242125984252,
+     0.8928571428571429
+    ],
+    "seed1": [
+     0.2332,
+     0.5738188976377953,
+     0.0
+    ],
+    "sb": [
+     0.0591,
+     0.08562992125984252,
+     0.0409366576819407
+    ]
+   }
+  },
+  "log": {
+   "BUF": [
+    {
+     "week": 1,
+     "opp": "HOU",
+     "home": false,
+     "m": 5
+    },
+    {
+     "week": 2,
+     "opp": "DET",
+     "home": true,
+     "m": 10
+    },
+    {
+     "week": 3,
+     "opp": "LAC",
+     "home": true,
+     "m": 8
+    },
+    {
+     "week": 4,
+     "opp": "NE",
+     "home": true,
+     "m": -3
+    },
+    {
+     "week": 5,
+     "opp": "LA",
+     "home": false,
+     "m": 3
+    },
+    {
+     "week": 6,
+     "opp": "LV",
+     "home": false,
+     "m": 3
+    },
+    {
+     "week": 8,
+     "opp": "BAL",
+     "home": true,
+     "m": 26
+    },
+    {
+     "week": 9,
+     "opp": "MIN",
+     "home": false,
+     "m": 17
+    },
+    {
+     "week": 10,
+     "opp": "NYJ",
+     "home": false,
+     "m": 19
+    },
+    {
+     "week": 11,
+     "opp": "MIA",
+     "home": true,
+     "m": 17
+    },
+    {
+     "week": 12,
+     "opp": "KC",
+     "home": true,
+     "m": 3
+    },
+    {
+     "week": 13,
+     "opp": "NE",
+     "home": false,
+     "m": -2
+    },
+    {
+     "week": 14,
+     "opp": "GB",
+     "home": false,
+     "m": 3
+    },
+    {
+     "week": 15,
+     "opp": "CHI",
+     "home": true,
+     "m": 6
+    }
+   ],
+   "DEN": [
+    {
+     "week": 1,
+     "opp": "KC",
+     "home": false,
+     "m": -21
+    },
+    {
+     "week": 2,
+     "opp": "JAX",
+     "home": true,
+     "m": 7
+    },
+    {
+     "week": 3,
+     "opp": "LA",
+     "home": true,
+     "m": 4
+    },
+    {
+     "week": 4,
+     "opp": "SF",
+     "home": false,
+     "m": -10
+    },
+    {
+     "week": 5,
+     "opp": "LAC",
+     "home": false,
+     "m": 6
+    },
+    {
+     "week": 6,
+     "opp": "SEA",
+     "home": true,
+     "m": 3
+    },
+    {
+     "week": 7,
+     "opp": "ARI",
+     "home": false,
+     "m": 14
+    },
+    {
+     "week": 8,
+     "opp": "KC",
+     "home": true,
+     "m": 4
+    },
+    {
+     "week": 9,
+     "opp": "CAR",
+     "home": false,
+     "m": 5
+    },
+    {
+     "week": 11,
+     "opp": "LV",
+     "home": true,
+     "m": 14
+    },
+    {
+     "week": 12,
+     "opp": "PIT",
+     "home": false,
+     "m": -22
+    },
+    {
+     "week": 13,
+     "opp": "MIA",
+     "home": true,
+     "m": 31
+    },
+    {
+     "week": 14,
+     "opp": "NYJ",
+     "home": false,
+     "m": 2
+    },
+    {
+     "week": 15,
+     "opp": "LV",
+     "home": false,
+     "m": 1
+    }
+   ]
+  },
+  "ball": {
+   "BUF": [
+    [
+     "EPA per play",
+     2,
+     13
+    ],
+    [
+     "Passing",
+     2,
+     12
+    ],
+    [
+     "Running",
+     6,
+     27
+    ],
+    [
+     "Third downs",
+     4,
+     15
+    ],
+    [
+     "Red zone",
+     8,
+     5
+    ]
+   ],
+   "DEN": [
+    [
+     "EPA per play",
+     15,
+     20
+    ],
+    [
+     "Passing",
+     18,
+     15
+    ],
+    [
+     "Running",
+     15,
+     23
+    ],
+    [
+     "Third downs",
+     25,
+     9
+    ],
+    [
+     "Red zone",
+     4,
+     19
+    ]
+   ]
+  },
+  "st": {
+   "BUF": 2,
+   "DEN": 12
+  },
+  "injuries": {
+   "BUF": [
+    [
+     "Greg Rousseau",
+     "linebacker",
+     "questionable"
+    ]
+   ],
+   "DEN": [
+    [
+     "Alex Singleton",
+     "linebacker",
+     "out"
+    ],
+    [
+     "Jonathon Cooper",
+     "linebacker",
+     "out"
+    ]
+   ]
+  },
+  "new_qb": {}
+ }
+}

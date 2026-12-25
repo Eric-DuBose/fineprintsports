@@ -1,0 +1,33 @@
+{
+ "date": "2026-12-24",
+ "png": "substack-nfl-wk16.png",
+ "text": "Denver is 11-3 and 8-0 in one-score games. Through three quarters, it ranks 21st.\n\nMy model still has the Broncos 10th, behind the 8-6 Rams. The case, and every Week 16 pick, is in the new Fine Print.\n\n#GoBills #BroncosCountry",
+ "link": "https://fineprintsports.substack.com/p/christmas-day-decides-the-afc",
+ "headline": "Christmas Day decides the AFC",
+ "alt": "Promo card for The Fine Print's Week 16 NFL article, Christmas Day decides the AFC. Bills at Broncos, Friday 4:30 PM ET. Denver, 11-3: 21st in net efficiency through three quarters, 4th in the fourth quarter, 8-0 in one-score games. Buffalo, 12-2: 1st in the fourth quarter, 7-2 in one-score games, 2nd on offense per play. Below, a faded peek at the top of the rankings table and the line: All 32 teams ranked, why the model still has Denver 10th, and every Week 16 pick.",
+ "facts": {
+  "article": "The Fine Print Substack, Week 16 NFL rankings and picks, posted Dec 24 2026 by Eric",
+  "records_through_week_15": {
+   "DEN": "11-3",
+   "BUF": "12-2",
+   "LA": "8-6"
+  },
+  "DEN": {
+   "net_efficiency_rank_quarters_1_to_3": 21,
+   "net_efficiency_rank_4th_quarter": 4,
+   "one_score_record": "8-0",
+   "fine_print_rank": 10
+  },
+  "BUF": {
+   "net_efficiency_rank_4th_quarter": 1,
+   "one_score_record": "7-2",
+   "offense_per_play_rank": 2,
+   "fine_print_rank": 2
+  },
+  "LA": {
+   "fine_print_rank": 8
+  },
+  "game": "Bills at Broncos, Friday Dec 25, 4:30 PM ET",
+  "source": "nflverse play-by-play through Week 15"
+ }
+}

@@ -1,16 +1,21 @@
-"""Playoff path trees for any NFL team: every branch ends in CLINCH or MISS (Eric, Dec 25 2026).
+"""One-screen playoff picture for any NFL team (Eric approved both layouts, Dec 25 2026).
 
-    python nfl/playoff_paths.py GB                                  # one image per result of the team's next game
-    python nfl/playoff_paths.py GB --result 2026_16_LA_SEA=SEA      # a result the games file doesn't have yet
+    python nfl/playoff_paths.py GB                              # one 1080x1350 image
+    python nfl/playoff_paths.py GB --result 2026_16_LA_SEA=SEA  # a final the games file doesn't have yet
 
-How it works. Plays out the remaining schedule hundreds of thousands of times with every game a coin flip (this maps
-what is possible; it is not a forecast), seeds each finish with the tiebreakers in nfl/sim.py, then grows a yes/no tree
-on the games that decide the team's fate. A branch is CLINCH only if the team got in every time it was tried, MISS only
-if it never did. CLINCH* got in at least 99 times in 100. A branch the tree cannot settle within its size limit says so
-and gives the share of finishes that get in: never read that as a clinch. Ties are not drawn. Nothing here posts.
+Which picture you get depends on the team:
+  timeline  few ways in: the results that must happen, in date order, with the odds at each step
+  grid      many ways in: every way the team's own games can finish, read across to the two outside results that matter most
+  records   more than three weeks left: the odds of each final record and of getting in with it
+  clinched / out
+
+"Must", IN and OUT come from playing out the remaining games hundreds of thousands of times with every game a coin flip
+(that maps what is possible), seeded with the tiebreakers in nfl/sim.py. Every percent is the house model's, before the
+next game. Ties are not included. Nothing here posts.
 """
-import argparse, base64, collections, html, math, pathlib, sys
+import argparse, base64, collections, datetime, itertools, pathlib, sys
 from multiprocessing import Pool
+from zoneinfo import ZoneInfo
 import numpy as np, pandas as pd
 
 ROOT = pathlib.Path(__file__).resolve().parent
@@ -23,9 +28,10 @@ NICK = dict(ARI="Cardinals", ATL="Falcons", BAL="Ravens", BUF="Bills", CAR="Pant
             JAX="Jaguars", KC="Chiefs", LA="Rams", LAC="Chargers", LV="Raiders", MIA="Dolphins", MIN="Vikings",
             NE="Patriots", NO="Saints", NYG="Giants", NYJ="Jets", PHI="Eagles", PIT="Steelers", SEA="Seahawks",
             SF="49ers", TB="Buccaneers", TEN="Titans", WAS="Commanders")
-CLINCH_AT = 0.99       # below 1.0 and at least this: CLINCH* (a deep tiebreaker can still knock them out)
-MIN_ROWS = 300         # a branch is split further only while at least this many finishes are in it
-Game = collections.namedtuple("Game", "game_id week home_team away_team")   # plain, so worker processes can get it
+SURE = 0.99            # a two-game rule must get the team in this often when met ...
+NEVER = 0.005          # ... and no more often than this when not met
+MAX_STEPS = 6          # more than this does not fit a timeline on one phone screen
+Game = collections.namedtuple("Game", "game_id week home_team away_team gameday")   # plain, so worker processes can get it
 
 
 class Season:
@@ -40,7 +46,8 @@ class Season:
             g.loc[m, ["home_score", "away_score"]] = [24, 17] if home else [17, 24]
         done = g[g.home_score.notna() & g.away_score.notna()]
         left = g[~g.index.isin(done.index)].sort_values(["week", "gameday", "gametime"])
-        self.games = [Game(x.game_id, int(x.week), x.home_team, x.away_team) for x in left.itertuples()]
+        self.games = [Game(x.game_id, int(x.week), x.home_team, x.away_team, str(x.gameday)) for x in left.itertuples()]
+        self.done = done
         self.h = np.array([S.IX[x.home_team] for x in self.games], int)
         self.a = np.array([S.IX[x.away_team] for x in self.games], int)
         base = S.Standings.from_games(done.home_team.map(S.IX), done.away_team.map(S.IX), done.home_score, done.away_score)
@@ -76,116 +83,6 @@ def sample(pool, season, t, fixed, n, seed):
     return np.vstack([x for x, _ in parts]), np.concatenate([m for _, m in parts])
 
 
-def _entropy(p):
-    return 0.0 if p <= 0 or p >= 1 else -(p * math.log2(p) + (1 - p) * math.log2(1 - p))
-
-
-def features(season, t):
-    """Yes/no questions a branch can ask: who wins a game, and whether a team wins at least k of its games left."""
-    out = []
-    for i, x in enumerate(season.games):
-        conf = S.CONF_ID[S.IX[x.home_team]] == S.CONF_ID[t]
-        fan = x.home_team if conf or S.CONF_ID[S.IX[x.away_team]] != S.CONF_ID[t] else x.away_team
-        other = x.away_team if fan == x.home_team else x.home_team
-        out.append(("game", f"{NICK[fan]} and {NICK[other]} play (Week {x.week})", [i], [fan == x.home_team], 1,
-                    f"{NICK[fan]} beat the {NICK[other]}", f"{NICK[other]} beat the {NICK[fan]}"))
-    for team, i in S.IX.items():
-        if S.CONF_ID[i] != S.CONF_ID[t] or i == t:
-            continue
-        idx = [j for j, x in enumerate(season.games) if team in (x.home_team, x.away_team)]
-        wins_if = [season.games[j].home_team == team for j in idx]
-        for k in range(1, len(idx) + 1):
-            if len(idx) < 2:
-                break
-            n, name = len(idx), NICK[team]
-            against = ", ".join(NICK[x.away_team if x.home_team == team else x.home_team] for x in (season.games[j] for j in idx))
-            yes = f"{name} win all {n}" if k == n else f"{name} win {k} or more of {n}"
-            no = f"{name} lose all {n}" if k == 1 else f"{name} win {k - 1} or fewer of {n}"
-            out.append(("count", f"{name} have {n} left: {against}", idx, wins_if, k, yes, no))
-    return out
-
-
-def answers(f, X):
-    idx, wins_if, k = f[2:5]
-    return (X[:, idx] == np.array(wins_if)).sum(1) >= k
-
-
-def grow(F, X, m, max_leaves):
-    """Best-first: keep splitting the most mixed, most common branch until all are settled or the tree is full."""
-    A = np.stack([answers(f, X) for f in F], 1)
-    root = dict(rows=np.arange(len(m)), depth=0)
-    leaves = [root]
-    cache = {}
-
-    def best(node):
-        r = node["rows"]
-        p = m[r].mean()
-        if p >= CLINCH_AT or p == 0 or len(r) < MIN_ROWS:
-            return None
-        a, y = A[r], m[r]
-        n1 = a.sum(0)
-        n0 = len(r) - n1
-        p1 = (a & y[:, None]).sum(0) / np.maximum(n1, 1)
-        p0 = (y.sum() - (a & y[:, None]).sum(0)) / np.maximum(n0, 1)
-        ent = lambda q: -(np.clip(q, 1e-12, 1) * np.log2(np.clip(q, 1e-12, 1)) +
-                          np.clip(1 - q, 1e-12, 1) * np.log2(np.clip(1 - q, 1e-12, 1)))
-        gain = _entropy(p) - (n1 * ent(p1) + n0 * ent(p0)) / len(r)
-        gain[(n1 == 0) | (n0 == 0)] = -1
-        j = int(gain.argmax())
-        return (j, float(gain[j]) * len(r)) if gain[j] > 1e-6 else None
-
-    while len(leaves) < max_leaves:
-        cands = []
-        for node in leaves:
-            key = id(node)
-            if key not in cache:
-                cache[key] = best(node)
-            if cache[key]:
-                cands.append((cache[key][1], -node["depth"], key, node))
-        if not cands:
-            break
-        _, _, key, node = max(cands, key=lambda c: c[:2])
-        j = cache[key][0]
-        r = node["rows"]
-        node["j"], node["q"] = j, F[j][1]
-        node["yes"] = dict(rows=r[A[r, j]], depth=node["depth"] + 1)
-        node["no"] = dict(rows=r[~A[r, j]], depth=node["depth"] + 1)
-        leaves.remove(node)
-        leaves += [node["yes"], node["no"]]
-    def keep(node):
-        node["first"] = m[node["rows"]]
-        if "q" in node:
-            keep(node["yes"])
-            keep(node["no"])
-    keep(root)
-    return root
-
-
-def verdict(p):
-    return "CLINCH" if p == 1 else "CLINCH*" if p >= CLINCH_AT else "MISS" if p == 0 else None
-
-
-def recheck(node, F, X, m, rows):
-    """Run a second, unseen batch of finishes down the grown tree; each branch is judged on both batches together."""
-    node["seen"] = np.r_[m[rows], node.get("first")]
-    if "q" in node:
-        yes = answers(F[node["j"]], X[rows])
-        recheck(node["yes"], F, X, m, rows[yes])
-        recheck(node["no"], F, X, m, rows[~yes])
-
-
-def prune(node, F):
-    """Tree -> (question, yes, no) or a verdict string / mixed share; twin branches collapse."""
-    if "q" not in node:
-        p = float(node["seen"].mean()) if len(node["seen"]) else 0.0
-        v = verdict(p)
-        return v if v else p
-    y, n = prune(node["yes"], F), prune(node["no"], F)
-    if isinstance(y, str) and y == n:
-        return y
-    return (F[node["j"]], y, n)
-
-
 def model_draws(games_csv, season, n=1_000_000, seed=5):
     """The house model's odds for every game left (ratings, home edge, rest, QB rule, season-long rating doubt), pregame."""
     allg = pd.read_csv(games_csv, low_memory=False)
@@ -201,50 +98,210 @@ def model_draws(games_csv, season, n=1_000_000, seed=5):
     return X
 
 
-def value(tree, X):
-    """Chance of getting in from this point, finish by finish: 1 for CLINCH, 0 for MISS, the share where unsettled."""
-    if not isinstance(tree, tuple):
-        v = tree if not isinstance(tree, str) else 0.0 if tree == "MISS" else 1.0
-        return np.full(len(X), v, np.float32)
-    f, y, n = tree
-    return np.where(answers(f, X), value(y, X), value(n, X))
+def _made_chunk(args):
+    season, t, X, seed = args
+    rng = np.random.default_rng(seed)
+    k = len(season.games)
+    return np.array([season.made(t, row, rng.integers(1, 28, k), rng.integers(30, 60, k)) for row in X], bool)
+
+
+def evaluate(pool, season, t, X, seed):
+    """In or out for each given finish."""
+    return np.concatenate(pool.map(_made_chunk, [(season, t, part, seed * 100 + j) for j, part in enumerate(np.array_split(X, 8))]))
 
 
 def pct(x):
-    return "<1%" if 0 < x < .01 else ">99%" if .99 < x < 1 else f"{x:.0%}"
+    return "0%" if x == 0 else "<1%" if x < .01 else ">99%" if .99 < x < 1 else f"{x:.0%}"
 
 
-def paths(season, t, pool, n=240_000, max_leaves=24, seed=1):
-    """[(headline, tree)] per own remaining record, grouped under the next game's result when the team has one."""
-    own = [i for i, x in enumerate(season.games) if S.TEAMS[t] in (x.home_team, x.away_team)]
-    F = features(season, t)
-    win_is = {i: season.games[i].home_team == S.TEAMS[t] for i in own}
+def _team_wins(season, X, team):
+    """Games left that `team` wins, finish by finish."""
+    n = np.zeros(len(X), np.int16)
+    for i, x in enumerate(season.games):
+        if team in (x.home_team, x.away_team):
+            n += X[:, i] == (x.home_team == team)
+    return n
 
-    def opp(i):
+
+def _won(season, X, i, team):
+    return X[:, i] == (season.games[i].home_team == team)
+
+
+def _share(a, mask, otherwise=0.0):
+    return float(a[mask].mean()) if mask.any() else otherwise
+
+
+def timeline(season, team, X, m, M, mm):
+    """The one-way-in picture, or None when the team's ways in don't reduce to "these results, plus at most one pair"."""
+    share = X[m].mean(0)
+    must = {i: (x.home_team if share[i] == 1 else x.away_team) for i, x in enumerate(season.games) if share[i] in (0, 1)}
+    if not must:
+        return None
+    base = np.ones(len(X), bool)
+    for i, w in must.items():
+        base &= _won(season, X, i, w)
+    pair, allowed, sure = None, None, _share(m, base)
+    if sure < SURE:
+        best = None
+        rest = [i for i in range(len(season.games)) if i not in must]
+        for i, j in itertools.combinations(rest, 2):
+            gi, gj = season.games[i], season.games[j]
+            ok, good, inside = {}, 0, np.zeros(len(X), bool)
+            for a in (gi.away_team, gi.home_team):
+                ok[a] = []
+                for b in (gj.away_team, gj.home_team):
+                    cell = base & _won(season, X, i, a) & _won(season, X, j, b)
+                    p = _share(m, cell, .5)
+                    if p >= SURE:
+                        ok[a].append(b)
+                        inside |= cell
+                        good += 1
+                    elif p > NEVER:
+                        break
+                else:
+                    continue
+                break
+            else:
+                if 2 <= good <= 3 and all(ok.values()):
+                    p = _share(m, inside)
+                    if best is None or p > best[0]:
+                        best = (p, i, j, ok)
+        if best is None:
+            return None
+        sure, pair, allowed = best[0], (best[1], best[2]), best[3]
+    n_steps = len(must) + (2 if pair else 0)
+    if n_steps > MAX_STEPS:
+        return None
+
+    # odds: the model's, each step given the steps above it
+    order = sorted(list(must) + list(pair or ()))
+    groups = {a: np.ones(len(M), bool) for a in (allowed or {None: None})}
+    steps = []
+    for i in order:
         x = season.games[i]
-        return NICK[x.away_team if x.home_team == S.TEAMS[t] else x.home_team]
+        total = sum(int(g.sum()) for g in groups.values())
+        if pair and i == pair[0]:
+            odds = {}
+            for a in list(groups):
+                hit = _won(season, M, i, a)
+                odds[a] = _share(hit, np.logical_or.reduce(list(groups.values())))
+                groups[a] &= hit
+            steps.append(dict(kind="either", game=i, odds=odds))
+        elif pair and i == pair[1]:
+            odds = {}
+            for a in list(groups):
+                hit = np.logical_or.reduce([_won(season, M, i, b) for b in allowed[a]])
+                odds[a] = _share(hit, groups[a])
+                groups[a] &= hit
+            steps.append(dict(kind="then", game=i, first=pair[0], allowed=allowed, odds=odds))
+        else:
+            winner = must[i]
+            hit = _won(season, M, i, winner)
+            odds = sum(int((g & hit).sum()) for g in groups.values()) / max(total, 1)
+            for a in groups:
+                groups[a] &= hit
+            steps.append(dict(kind="must", game=i, winner=winner, loser=x.away_team if winner == x.home_team else x.home_team, odds=odds))
+    alive = {}
+    if pair:
+        alive = {a: _share(mm, _won(season, M, pair[0], a)) for a in allowed}
+    return dict(kind="timeline", steps=steps, sure=sure, alive=alive)
 
-    def one(fixed_results, step):
-        """Trees for every result of the team's own games still open after fixed_results."""
-        rest = [i for i in own if i not in fixed_results]
-        branches = []
-        for code in range(2 ** len(rest) - 1, -1, -1):
-            won = {i: bool(code >> (len(rest) - 1 - k) & 1) for k, i in enumerate(rest)}
-            fixed = {i: (w == win_is[i]) for i, w in {**fixed_results, **won}.items()}
-            X, m = sample(pool, season, t, fixed, max(n // 2 ** len(rest), 24_000), seed * 37 + step * 16 + code)
-            label = " and ".join(f"{'beat' if w else 'lose to'} the {opp(i)}" for i, w in won.items())
-            label = f"{NICK[S.TEAMS[t]]} {label}" if label else "No games left"
-            tree = grow(F, X, m, max_leaves)
-            X2, m2 = sample(pool, season, t, fixed, len(m), seed * 37 + step * 16 + code + 5000)
-            recheck(tree, F, X2, m2, np.arange(len(m2)))
-            branches.append((label, prune(tree, F), {i: fixed[i] for i in rest}))
-        return branches
 
-    if len(own) < 2:
-        return [(None, one({}, 0))]
-    nxt = own[0]
-    return [(f"If the {NICK[S.TEAMS[t]]} {'win' if w else 'lose'} against the {opp(nxt)}", one({nxt: w}, int(w) + 1))
-            for w in (True, False)]
+def _conditions(season, X, team):
+    """(team, k) -> "that team wins at least k of its games left", for the other teams in the conference."""
+    out = {}
+    for other, i in S.IX.items():
+        if other == team or S.CONF_ID[i] != S.CONF_ID[S.IX[team]]:
+            continue
+        n = sum(other in (x.home_team, x.away_team) for x in season.games)
+        wins = _team_wins(season, X, other)
+        for k in range(1, n + 1):
+            out[(other, k)] = wins >= k
+    return out
+
+
+def grid(season, team, X, m, M, mm):
+    """Rows: every way the team's own games can go. Columns: the two outside results that tell the most, merged if alike."""
+    own = [i for i, x in enumerate(season.games) if team in (x.home_team, x.away_team)]
+    F = _conditions(season, X, team)
+    row_of = lambda Y: sum((_won(season, Y, i, team).astype(np.int16) << (len(own) - 1 - k)) for k, i in enumerate(own)) \
+        if own else np.zeros(len(Y), np.int16)
+    R = row_of(X)
+
+    def doubt(a, b):   # entropy left in "do they get in" once the row and both conditions are known
+        key = R.astype(np.int32) * 4 + F[a] * 2 + F[b]
+        n = np.bincount(key, minlength=4 << len(own))
+        p = np.bincount(key, weights=m, minlength=len(n)) / np.maximum(n, 1)
+        q = np.clip(p, 1e-12, 1 - 1e-12)
+        return float(-(n * (q * np.log2(q) + (1 - q) * np.log2(1 - q))).sum() / len(X))
+
+    a, b = min((p for p in itertools.combinations(F, 2) if p[0][0] != p[1][0]), key=lambda p: doubt(*p))
+    G = _conditions(season, M, team)
+    RM = row_of(M)
+    combos = [(True, True), (True, False), (False, True), (False, False)]
+    rows = list(range((1 << len(own)) - 1, -1, -1))
+
+    def cell(r, cs):
+        u = (R == r) & np.logical_or.reduce([(F[a] == va) & (F[b] == vb) for va, vb in cs])
+        v = (RM == r) & np.logical_or.reduce([(G[a] == va) & (G[b] == vb) for va, vb in cs])
+        if not u.any():
+            return ("none", None, int(v.sum()))
+        share = float(m[u].mean())
+        if share in (0, 1):
+            return ("IN" if share else "OUT", share, int(v.sum()))
+        return ("chance", _share(mm, v, share), int(v.sum()))
+
+    def alike(x, y):
+        return all(cx[0] == cy[0] and (cx[0] != "chance" or abs(cx[1] - cy[1]) <= .03)
+                   for cx, cy in ((cell(r, x), cell(r, y)) for r in rows))
+
+    columns = []
+    for c in combos:
+        for col in columns:
+            if alike(col, [c]):
+                col.append(c)
+                break
+        else:
+            columns.append([c])
+    table = []
+    for r in rows:
+        results = [bool(r >> (len(own) - 1 - k) & 1) for k in range(len(own))]
+        table.append(dict(results=results, odds=float((RM == r).mean()), cells=[cell(r, col)[:2] for col in columns]))
+    likely = [float(np.logical_or.reduce([(G[a] == va) & (G[b] == vb) for va, vb in col]).mean()) for col in columns]
+    return dict(kind="grid", own=own, conditions=(a, b), columns=columns, likely=likely, rows=table)
+
+
+def records(season, team, M, mm):
+    w = _team_wins(season, M, team)
+    left = sum(team in (x.home_team, x.away_team) for x in season.games)
+    won, lost, tied = _tally(season, team)
+    rows = [dict(record=_record(won + k, lost + left - k, tied), odds=float((w == k).mean()), chance=_share(mm, w == k))
+            for k in range(left, -1, -1) if (w == k).mean() >= .005]
+    return dict(kind="records", rows=rows)
+
+
+def _tally(season, team):
+    """Wins, losses and ties so far."""
+    d = season.done
+    diff = np.r_[(d.home_score - d.away_score)[d.home_team == team], (d.away_score - d.home_score)[d.away_team == team]]
+    return int((diff > 0).sum()), int((diff < 0).sum()), int((diff == 0).sum())
+
+
+def _record(w, l, t):
+    return f"{w}-{l}-{t}" if t else f"{w}-{l}"
+
+
+def analyze(season, team, X, m, M, mm):
+    """What to draw. X, m: coin-flip finishes and in/out; M, mm: the model's."""
+    chance = float(mm.mean())
+    if m.all() or not m.any():
+        d = dict(kind="clinched" if m.all() else "out")
+        chance = 1.0 if m.all() else 0.0
+    else:
+        d = timeline(season, team, X, m, M, mm)
+        if d is None:
+            d = grid(season, team, X, m, M, mm) if len({x.week for x in season.games}) <= 3 else records(season, team, M, mm)
+    return dict(d, team=team, chance=chance)
 
 
 # ---- drawing ---------------------------------------------------------------------------------------------------------
@@ -253,110 +310,210 @@ def _b64(p):
     return base64.b64encode((ROOT.parent / p).read_bytes()).decode()
 
 
-def _ink(text):
-    out = html.escape(text, quote=False)
-    for team, name in NICK.items():
-        out = out.replace(name, f'<b style="color:{logo_ink.NFL[team][0]}">{name}</b>')
-    return out
+def _t(team):
+    return f'<b style="color:{logo_ink.NFL[team][0]}">{NICK[team]}</b>'
 
 
-def _end(v):
-    if isinstance(v, str):
-        return f'<span class="end {"miss" if v == "MISS" else "in"}">{v}</span>'
-    return f'<span class="end open">In {v:.0%}<small>tiebreakers</small></span>'
+_LOGOS = {}
 
 
-def _node(label, tree, X, share):
-    """X: the model's finishes that reach the line above; share: which of them take this answer."""
-    here = X[share]
-    odds = f"{pct(share.mean())} chance"
-    if not isinstance(tree, tuple):
-        return (f'<li><div class="row"><div class="box">{_ink(label)}<div class="odds">{odds}</div></div>'
-                f'{_end(tree)}</div></li>')
-    f, y, n = tree
-    if len(here):
-        odds += f" <i>· then they get in {pct(float(value(tree, here).mean()))} of the time</i>"
-    a = answers(f, here)
-    return (f'<li><div class="row"><div class="box">{_ink(label)}<div class="odds">{odds}</div></div></div>'
-            f'<div class="q">{_ink(f[1])}</div><ul>{_node(f[5], y, here, a)}{_node(f[6], n, here, ~a)}</ul></li>')
+def _logo(team, h):
+    src = _LOGOS.setdefault(team, _b64(f"assets/logos/nfl_full/{team}.png"))
+    return f'<span class="lg" style="width:{h}px;height:{h}px;background-image:url(data:image/png;base64,{src})"></span>'
+
+
+def _day(x, today, short=False):
+    if x.week >= 18:
+        return "Week 18"
+    try:
+        d = datetime.date.fromisoformat(x.gameday)
+    except ValueError:
+        return f"Week {x.week}"
+    date = f"{d:%b} {d.day}"
+    return date if short else f"{'Tonight' if d == today else f'{d:%a}'}<br>{date}"
+
+
+def _where(x, team):
+    return f"at home vs the {_t(x.away_team)}" if x.home_team == team else f"at the {_t(x.home_team)}"
+
+
+def _now(season, team):
+    """"8-7 after losing 21-19 to the Bears"."""
+    d = season.done[(season.done.home_team == team) | (season.done.away_team == team)].sort_values(["week", "gameday"])
+    mine = np.where(d.home_team == team, d.home_score, d.away_score)
+    theirs = np.where(d.home_team == team, d.away_score, d.home_score)
+    record = _record(*_tally(season, team))
+    if not len(d):
+        return record
+    last = d.iloc[-1]
+    opp = last.away_team if last.home_team == team else last.home_team
+    a, b = int(mine[-1]), int(theirs[-1])
+    verb = f"beating the {_t(opp)} {a}-{b}" if a > b else f"losing {b}-{a} to the {_t(opp)}" if a < b else f"tying the {_t(opp)} {a}-{b}"
+    return f"{record} after {verb}"
+
+
+def _timeline_html(d, season, today):
+    team, games = d["team"], season.games
+    out = [f'<div class=why>Other games count too: they change who the {_t(team)} are competing with, or who wins a tiebreaker.</div><div class=tl>']
+    either = any(s["kind"] == "either" for s in d["steps"])
+    headed = False
+    for n, s in enumerate(d["steps"]):
+        x = games[s["game"]]
+        day = f"<div class=d>{_day(x, today)}</div>"
+        if s["kind"] != "either" and not headed:
+            out.append(f'<div class=sec>{"Then all" if either and n else "All"} of these must happen</div>')
+            headed = True
+        if s["kind"] == "must":
+            w, l = s["winner"], s["loser"]
+            out.append(f'<div class=r>{day}<div class=c>{_logo(w, 72)}<div class=x><b class=n>{_t(w)} must win</b><span>{_where(x, w)}</span></div>'
+                       f'<b class=o>{pct(s["odds"])}</b></div><div class=ar></div><div class=ms><span>{_t(l)} win</span><i>MISS</i></div></div>')
+        elif s["kind"] == "either":
+            boxes = "".join(f'<div class="c a">{_logo(a, 64)}<div class=x><b class=n>{_t(a)} win</b></div><b class=o>{pct(p)}</b></div>'
+                            for a, p in s["odds"].items())
+            alive = " or ".join(dict.fromkeys(pct(p) for p in d["alive"].values()))
+            out.append(f'<div class=r>{day}<div class=two>{boxes}</div></div><div class=nt>{_t(x.away_team)} at {_t(x.home_team)}. '
+                       f'Either way, the {_t(team)} are still alive at {alive}.</div>')
+        else:
+            first = games[s["first"]]
+            when = "tonight" if first.gameday == today.isoformat() else f"on {_day(first, today, True)}"
+            boxes = ""
+            for a, winners in s["allowed"].items():
+                inner = (f'{_logo(winners[0], 50)}<b class=n>{_t(winners[0])} must win</b><b class=o>{pct(s["odds"][a])}</b>'
+                         if len(winners) == 1 else '<b class=n>Either winner works</b>')
+                boxes += f'<div class="c a2"><span>If the {_t(a)} won {when}</span><div>{inner}</div></div>'
+                
+            out.append(f'<div class=r>{day}<div class=two>{boxes}</div></div><div class=nt>{_t(x.away_team)} at {_t(x.home_team)}. '
+                       f'Any other result: <b class=no>MISS</b></div>')
+    out.append(f'<div class=end>All of it happens: {NICK[team]} are IN</div></div>')
+    note = "Each percent assumes the steps before it happened, so they multiply."
+    if d["sure"] < 1:
+        miss = 1 - d["sure"]
+        note += f"<br>A deep tiebreaker can still knock them out, about 1 in {max(2, round(1 / miss)):,}."
+    return f"the one way left into the playoffs", "".join(out), note
+
+
+def _need(cond, yes):
+    team, k = cond
+    if yes:
+        return f"{_t(team)} win at least {k}"
+    return f"{_t(team)} win none" if k == 1 else f"{_t(team)} win fewer than {k}"
+
+
+def _column_label(conds, combos):
+    a, b = conds
+    have = set(combos)
+    if len(have) == 4:
+        return "Whatever happens elsewhere"
+    if have == {(True, True)} and a[1] == b[1]:
+        return f"{_t(a[0])} and {_t(b[0])} each win at least {a[1]}"
+    if len(have) == 3:
+        (va, vb), = {(True, True), (True, False), (False, True), (False, False)} - have
+        return f"{_need(a, not va)} or {_need(b, not vb)} (or both)"
+    for k, c in enumerate((a, b)):
+        vals = {x[k] for x in have}
+        if len(have) == 2 and len(vals) == 1:
+            return _need(c, vals.pop())
+    return ", or ".join(f"{_need(a, va)} and {_need(b, vb)}" for va, vb in combos)
+
+
+def _grid_html(d, season, today):
+    team, own = d["team"], [season.games[i] for i in d["own"]]
+    a, b = d["conditions"]
+    n, k = len(d["columns"]), len(own)
+    cols = f"repeat({k},104px) 96px repeat({n},1fr)"
+    head = "".join(f'<div class=h>{_logo(o, 54)}<span>{"vs" if x.home_team == team else "at"} {_t(o)}</span><em>{_day(x, today, True)}</em></div>'
+                   for x, o in ((x, x.away_team if x.home_team == team else x.home_team) for x in own))
+    head += "<div class=h><span>How likely</span></div>"
+    for col, p in zip(d["columns"], d["likely"]):
+        logos = f"<div>{_logo(a[0], 46)} {_logo(b[0], 46)}</div>" if len(col) < 4 else ""
+        head += f'<div class=h>{logos}<span>{_column_label((a, b), col)}</span><em>{pct(p)} likely</em></div>'
+    body = ""
+    height = min(70, max(44, 590 // len(d["rows"]) - 10))
+    for row in d["rows"]:
+        body += "".join(f'<div class="g {"W" if w else "L"}">{"W" if w else "L"}</div>' for w in row["results"])
+        body += f'<div class=ro>{pct(row["odds"])}</div>'
+        body += "".join(f'<div class="v {v}">{pct(p) if v == "chance" else "-" if v == "none" else v}</div>' for v, p in row["cells"])
+    out = (f'<style>.g,.v,.ro{{height:{height}px}}</style><div class=gr style="grid-template-columns:{cols}">'
+           f'<div class=sp style="grid-column:1/{k + 1}">{_t(team)} results</div><div></div>'
+           f'<div class=sp style="grid-column:{k + 2}/-1">{_t(a[0])} and {_t(b[0])}, games left</div>{head}{body}</div>'
+           f'<div class=k>A percent is the {_t(team)}\' chance when it is not settled: other games and tiebreakers still decide.</div>')
+    return "what each finish means for the playoffs", out, ""
+
+
+def _records_html(d, season, today):
+    team = d["team"]
+    body = "".join(f'<div class=rc><b>{r["record"]}</b><span>{pct(r["odds"])}</span><b>{pct(min(r["chance"], .999) if r["chance"] else 0)}</b></div>' for r in d["rows"])
+    height = min(84, max(40, 800 // max(len(d["rows"]), 1) - 8))
+    out = (f'<style>.rc{{height:{height}px}}</style><div><div class="rc top"><span>Final record</span><span>How likely</span>'
+           f'<span>Playoff chance</span></div>{body}</div><div class=k>The same record can end either way: other games and '
+           f'tiebreakers decide.</div>')
+    return "playoff odds by final record", out, "Records under 1 in 200 are left off."
 
 
 CSS = """
-*{box-sizing:border-box;margin:0;padding:0;font-family:Lora}
-body{width:1080px;background:#FBF8F1;color:#1a1a1a;padding:52px 46px 40px}
-header{display:flex;align-items:center;gap:26px;border-bottom:3px solid #1a1a1a;padding-bottom:24px;margin-bottom:12px}
-h1{font-size:48px;line-height:1.15}.dek{font-size:29px;color:#4a4a4a;margin-top:6px}
-.q{font-size:29px;color:#4a4a4a;margin:12px 0 0}
-ul{list-style:none}li{position:relative;padding:12px 0 0 38px}
-li:before{content:"";position:absolute;left:8px;top:0;bottom:0;border-left:4px solid #9a958a}
-li:last-child:before{bottom:auto;height:44px}
-li:after{content:"";position:absolute;left:8px;top:42px;width:24px;border-top:4px solid #9a958a}
-.row{display:flex;align-items:center;gap:16px}
-.box{flex:1;background:#fff;border:2px solid #d9d3c4;border-radius:14px;padding:11px 18px;font-size:30px;line-height:1.25;min-height:62px}
-.end{font-size:31px;font-weight:700;border-radius:14px;width:184px;text-align:center;padding:13px 0;flex:none}
-.odds{font-size:25px;margin-top:4px}.odds i{font-style:normal;color:#57534a}
-.end small{display:block;font-size:19px;font-weight:400}
-.in{background:#1F6B3A;color:#fff}.miss{background:#fff;color:#A12622;border:4px solid #A12622;padding:9px 0}
-.open{background:#EEE8DA}
-footer{margin-top:30px;border-top:2px solid #d9d3c4;padding-top:16px;font-size:23px;color:#57534a}
+*{box-sizing:border-box;margin:0;padding:0}body{width:1080px;background:#FBF8F1;font:400 30px/1.25 Lora;color:#1a1a1a}
+#p{width:1080px;min-height:1350px;padding:40px 44px 32px;display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+b{font-weight:700}.lg{display:inline-block;background-size:contain;background-position:center;background-repeat:no-repeat;flex:none}
+.hd{display:flex;align-items:center;gap:26px;border-bottom:3px solid #1a1a1a;padding-bottom:20px}.hd h1{font-size:50px;line-height:1.12}.hd p{font-size:30px;margin-top:8px;color:#444}
+.big{margin-left:auto;text-align:center;flex:none;font-size:26px;line-height:1.1;color:#444}.big b{display:block;font-size:84px;line-height:1;color:#1a1a1a}
+.ft{border-top:2px solid #d9d3c4;padding-top:14px;font-size:25px;color:#555;line-height:1.35}
+.why{font-size:29px;color:#333}.tl{display:flex;flex-direction:column;gap:14px}
+.r{display:flex;align-items:center}.d{width:124px;flex:none;font-weight:700;font-size:28px;line-height:1.15}
+.c{flex:1;background:#fff;border:2px solid #d9d3c4;border-radius:14px;display:flex;align-items:center;gap:16px;padding:12px 18px;min-height:104px}
+.x{flex:1}.x span{display:block;font-size:26px;color:#444}.n{font-size:33px;line-height:1.15;display:block}.o{font-size:44px}
+.ar{width:28px;height:4px;background:#A32020;flex:none}
+.ms{width:206px;flex:none;border:3px solid #A32020;border-radius:14px;text-align:center;padding:9px 4px;font-size:24px;line-height:1.2}.ms span{display:block}.ms i{font-style:normal;font-weight:700;font-size:32px;color:#A32020}
+.two{flex:1;display:flex;gap:14px}.a{padding:12px 14px;gap:12px}.a .n{font-size:30px}.a .o{font-size:40px}
+.a2{display:block;padding:12px 14px}.a2 span:first-child{font-size:26px;color:#444}.a2 div{display:flex;align-items:center;gap:9px;margin-top:2px}.a2 .n{font-size:28px;flex:1;white-space:nowrap}.a2 .o{font-size:38px}
+.sec{background:#1a1a1a;color:#fff;font-weight:700;font-size:31px;text-align:center;border-radius:10px;padding:8px}
+.nt{font-size:27px;color:#333;margin-left:124px}.no{color:#A32020}
+.end{background:#1F6B3A;color:#fff;border-radius:14px;text-align:center;font-size:33px;font-weight:700;padding:12px}
+.gr{display:grid;gap:10px}
+.h{text-align:center;font-size:25px;line-height:1.15;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:5px}.h em{font-style:normal;font-size:24px;color:#555}
+.g,.v,.ro{display:flex;align-items:center;justify-content:center;border-radius:10px;font-weight:700}
+.g{font-size:38px;background:#fff;border:2px solid #d9d3c4}.g.L{color:#8a8478;background:#F1ECDF}
+.ro{font-size:32px;font-weight:400}.v{font-size:38px}.IN{background:#1F6B3A;color:#fff}.OUT{border:3px solid #A32020;color:#A32020;background:#fff}
+.chance{background:#F6DD9B;border:3px dashed #8A6410;font-size:42px}
+.sp{text-align:center;font-weight:700;font-size:29px;border-bottom:2px solid #1a1a1a}.k{font-size:28px;color:#333}
+.rc{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;text-align:center;background:#fff;border:2px solid #d9d3c4;border-radius:12px;margin-top:8px;font-size:38px}
+.rc.top{background:none;border:0;border-bottom:2px solid #1a1a1a;border-radius:0;font-size:28px;font-weight:700;height:auto;padding-bottom:8px}
+.done{font-size:64px;font-weight:700;text-align:center}
 """
 
 
-def _leaves(tree):
-    return _leaves(tree[1]) + _leaves(tree[2]) if isinstance(tree, tuple) else 1
-
-
-def draw(team, groups, outdir, season, M):
-    from playwright.sync_api import sync_playwright
+def page(d, season, today=None):
+    """The whole picture as HTML."""
+    team = d["team"]
+    today = today or datetime.datetime.now(ZoneInfo("America/New_York")).date()
+    if d["kind"] in ("clinched", "out"):
+        title = "in the playoffs" if d["kind"] == "clinched" else "out of the playoffs"
+        body = f'<div class=done>The {_t(team)} are {title}.</div>'
+        note = ""
+    else:
+        title, body, note = dict(timeline=_timeline_html, grid=_grid_html, records=_records_html)[d["kind"]](d, season, today)
     font = f"@font-face{{font-family:Lora;font-weight:400 700;src:url(data:font/woff2;base64,{_b64('assets/fonts/lora-latin-wght-normal.woff2')})}}"
-    logo = f'<img src="data:image/png;base64,{_b64(f"assets/logos/nfl_full/{team}.png")}" style="height:104px;max-width:160px;object-fit:contain">'
+    foot = "<br>".join(x for x in (note, "Odds are our model's. Ties are not included.", "The Fine Print · fineprintsports.com") if x)
+    return (f'<!doctype html><meta charset=utf-8><style>{font}{CSS}</style><div id=p><div class=hd>{_logo(team, 120)}<div>'
+            f'<h1>{_t(team)}: {title}</h1><p>{_now(season, team)}</p></div><div class=big><b>{pct(d["chance"])}</b>playoff<br>chance</div></div>'
+            f'{body}<div class=ft>{foot}</div></div>')
+
+
+def draw(d, season, outdir):
+    from playwright.sync_api import sync_playwright
     outdir.mkdir(parents=True, exist_ok=True)
-    files = []
+    f = outdir / f"{d['team'].lower()}-{d['kind']}.png"
     with sync_playwright() as p:
         chrome = pathlib.Path("/opt/pw-browsers/chromium")
         b = p.chromium.launch(**({"executable_path": str(chrome)} if chrome.exists() else {}))
-        pg = b.new_page(viewport={"width": 1080, "height": 800}, device_scale_factor=2)
-        pages = []
-        for title, branches in groups:   # a tall tree is unreadable on a phone: one image per own-record line
-            chunk, size = [], 0
-            for x in branches:   # neighbors share an image until it holds more than 14 endings
-                n = _leaves(x[1])
-                if chunk and size + n > 14:
-                    pages.append((title, chunk, branches))
-                    chunk, size = [], 0
-                chunk.append(x)
-                size += n
-            pages.append((title, chunk, branches))
-        for k, (title, branches, group) in enumerate(pages, 1):
-            title = title or f"{NICK[team]} playoff paths"
-            why = f"Why other games count: they change who the {NICK[team]} are competing with for a playoff spot, or who wins a tiebreaker."
-            own = [i for i, x in enumerate(season.games) if team in (x.home_team, x.away_team)]
-            start = np.ones(len(M), bool)
-            if title and title.startswith("If the"):
-                start = M[:, own[0]] == ((season.games[own[0]].home_team == team) == (" win " in title))
-            G = M[start]
-            body, overall = "", np.zeros(len(G), np.float32)
-            for label, tree, fixed in group:
-                mine = np.ones(len(G), bool)
-                for i, v in fixed.items():
-                    mine &= G[:, i] == v
-                if any(label == x[0] for x in branches):
-                    body += _node(label, tree, G, mine)
-                overall[mine] = value(tree, G[mine])
-            chance = pct(float(overall.mean()))
-            notes = ["Odds are our model's, before the next game. Each chance assumes the lines above it happened.", "Ties are not drawn."]
-            if "CLINCH*" in body:
-                notes.insert(0, "*A deep tiebreaker can still knock them out, under 1 in 100.")
-            pg.set_content(f'<!doctype html><meta charset="utf-8"><style>{font}{CSS}</style><body><header>{logo}<div><h1>{_ink(title)}</h1>'
-                           f'<div class="dek">Playoff chance: {chance}. Every way their games can go.</div></div></header>'
-                           f'<div class="q">{_ink(why)}</div><ul>{body}</ul>'
-                           f'<footer>{"<br>".join(notes)}<br>The Fine Print · fineprintsports.com</footer></body>')
-            pg.evaluate("document.fonts.ready")
-            f = outdir / f"{team.lower()}-{k}.png"
-            pg.screenshot(path=str(f), full_page=True)
-            files.append(f)
+        pg = b.new_page(viewport={"width": 1080, "height": 1350}, device_scale_factor=2)
+        pg.set_content(page(d, season))
+        pg.evaluate("document.fonts.ready")
+        height = pg.evaluate("document.documentElement.scrollHeight")
+        if height > 1350:
+            print(f"warning: the picture is {height}px tall, over one phone screen", file=sys.stderr)
+        pg.screenshot(path=str(f), full_page=True)
         b.close()
-    return files
+    return f
 
 
 def main(argv=None):
@@ -365,18 +522,21 @@ def main(argv=None):
     ap.add_argument("--games", default=str(ROOT / "raw/games.csv"))
     ap.add_argument("--result", action="append", default=[], metavar="GAME_ID=WINNER")
     ap.add_argument("--out", default=str(ROOT.parent / "out/playoff_paths"))
-    ap.add_argument("--samples", type=int, default=240_000)
-    ap.add_argument("--leaves", type=int, default=24, help="largest tree per own-record branch")
+    ap.add_argument("--samples", type=int, default=480_000, help="coin-flip finishes behind must / IN / OUT")
+    ap.add_argument("--model-samples", type=int, default=400_000, help="model finishes behind every percent")
     a = ap.parse_args(argv)
     team = a.team.upper()
     if team not in S.IX:
         ap.error(f"unknown team {a.team}")
     season = Season(a.games, results=[r.split("=") for r in a.result])
+    t = S.IX[team]
+    M = model_draws(a.games, season, n=a.model_samples)   # ratings come from the games file
     with Pool() as pool:
-        groups = paths(season, S.IX[team], pool, n=a.samples, max_leaves=a.leaves)
-    M = model_draws(a.games, season)   # ratings come from the games file, so --result games don't move them
-    for f in draw(team, groups, pathlib.Path(a.out), season, M):
-        print(f)
+        X, m = sample(pool, season, t, {}, a.samples, 1)
+        mm = evaluate(pool, season, t, M, 2)
+    d = analyze(season, team, X, m, M, mm)
+    print(d["kind"], f"playoff chance {pct(d['chance'])}")
+    print(draw(d, season, pathlib.Path(a.out)))
 
 
 if __name__ == "__main__":

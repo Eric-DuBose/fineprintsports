@@ -6,6 +6,7 @@ Grades are on a curve against the other 31 teams. Each subject's z-score turns i
 half the average of the other six, curved again. Subjects: record (points %), scoring (goals a game), control of play (5v5 share of expected goals), defense
 (5v5 expected goals allowed a game), goaltending (goals saved above average a game), power play %, penalty kill %. No model decides the record half.
 Lines: same three forwards or two defensemen, five-on-five with both goalies in. net60 = expected goals for minus against per 60 minutes together.
+Shown: a team's most-used groups with 40 minutes or more together, each player once, current players only.
 """
 import bisect, collections, json, pathlib, sys
 import numpy as np, pandas as pd
@@ -89,7 +90,6 @@ def season(day):
     Z = pd.DataFrame({k: (Y[k] - Y[k].mean()) / Y[k].std(ddof=0) * (-1 if low else 1) for k, _, low in SUBJ}); six = Z.drop(columns="rec").mean(axis=1)
     std = lambda s: (s - s.mean()) / s.std(ddof=0); ov = std(.5 * std(Z.rec) + .5 * std(six)); rk = lambda s, low: s.rank(ascending=bool(low), method="min").astype(int)
     U, P = lines(day, sh, L, G); nm = L.drop_duplicates("player_id", keep="last").set_index("player_id"); team_of = nm.team_id.map(ids).to_dict(); name, pos = nm.name.to_dict(), nm.pos.to_dict()
-    recent = {}   # still with the team and dressed in its last 20 games, or hurt since
     out = {}
     for t in Y.index:
         s = {k: dict(v=float(Y[k][t]), r=int(rk(Y[k], low)[t]), l10=float(X[k][t]), l10r=int(rk(X[k], low)[t]), g=letter(Z[k][t]), z=round(float(Z[k][t]), 2)) for k, _, low in SUBJ}
@@ -97,7 +97,7 @@ def season(day):
         for kind, n in (("F", 4), ("D", 3)):
             used, got = set(), []
             for (tt, (kk, u)), v in sorted(((a, b) for a, b in U.items() if a[0] == t and a[1][0] == kind), key=lambda z: -z[1][0]):
-                if used & set(u) or v[0] < 1500 or any(team_of.get(p) != t for p in u): continue
+                if used & set(u) or v[0] < 2400 or any(team_of.get(p) != t for p in u): continue
                 used |= set(u); got.append(dict(p=[name[p] for p in sorted(u, key=lambda p: "LCRD".find(pos[p]))], min=round(v[0] / 60), xgf=round(v[1], 2), xga=round(v[2], 2), gf=int(v[3]), ga=int(v[4]), net60=round((v[1] - v[2]) / v[0] * 3600, 2)))
                 if len(got) == n: break
             pick[kind] = got

@@ -267,6 +267,7 @@ def grid(season, team, X, m, M, mm):
     for r in rows:
         results = [bool(r >> (len(own) - 1 - k) & 1) for k in range(len(own))]
         table.append(dict(results=results, odds=float((RM == r).mean()), cells=[cell(r, col)[:2] for col in columns]))
+    table.sort(key=lambda row: -row["odds"])   # most likely finish on top (Eric, Dec 25 2026)
     likely = [float(np.logical_or.reduce([(G[a] == va) & (G[b] == vb) for va, vb in col]).mean()) for col in columns]
     return dict(kind="grid", own=own, conditions=(a, b), columns=columns, likely=likely, rows=table)
 

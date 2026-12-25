@@ -22,3 +22,9 @@ team logos beside team names are fine (Eric, Dec 12 2026), no league logos; cred
 
 Player evaluations (Eric, Dec 17 2026): on call only. When Eric names a player from this sport, hand it to the Analyst,
 who follows docs/players/DEEP-DIVE-TEMPLATE.md. Never scheduled, never posted; Eric reviews and publishes.
+
+Playoff paths on request (Eric, Dec 25 2026): when Eric names a team and asks for its playoff chances, scenarios or path,
+run `python nfl/refresh.py` then `python nfl/playoff_paths.py <ABBR>` and send him the images (Rams are LA; needs
+playwright; add `--result GAME_ID=WINNER` for a final the schedule file does not have yet). Every line ends in CLINCH or
+MISS with our model's odds at each step. A line marked "In NN% tiebreakers" is not settled: say so, never call it a clinch.
+Open each image before sending it. Ties are not drawn, so "the only way" means leaving out ties. Never posted without his OK.

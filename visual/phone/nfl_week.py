@@ -14,7 +14,7 @@ from visual.phone.live import CSS, logo   # noqa: E402
 sys.path.insert(0, str(ROOT / "nfl"))   # live.py puts nba/ first, and both folders have an availability.py
 
 N, UP, DN = W.NICK, "#1E7A4C", "#B4361B"
-LEGAL = "Gamble responsibly. 21+."
+LEGAL = "21+. Not a betting service."
 GOALS = {"playoffs": "Playoff chance", "division": "Division chance", "seed1": "Chance at the No. 1 seed", "sb": "Super Bowl chance"}
 WEEK_CSS = CSS + """
 h1{font-size:33px;margin:8px 0 2px}.d{font:500 18px/1.3 Inter;margin:0 0 6px}

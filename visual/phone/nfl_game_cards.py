@@ -11,7 +11,7 @@ import weekly as W   # noqa: E402
 from visual.cards import shell   # noqa: E402
 from visual.platforms import CARD_TALL   # noqa: E402
 
-N, INK, PAPER, LEGAL = W.NICK, "#1A1612", "#F4EFE6", "Not a betting service. Gamble responsibly. 21+."
+N, INK, PAPER, LEGAL = W.NICK, "#1A1612", "#F4EFE6", "21+. Not a betting service."
 CSS = """
 .card{padding:20px 26px 12px}
 h1{font:800 30px/1.08 Inter;letter-spacing:-.02em;margin:12px 0 6px}
@@ -233,7 +233,7 @@ def won(D):
             k = {o: ro, d: rd}; r += f'<div class="g"><span>{st}</span>' + "".join(f'<span class="r" style="color:{c[t] if k[t] < k[other(D, t)] else INK}">{ordn(k[t])}</span>' for t in (a, h)) + "</div>"
         return r
     story = " ".join(f'<b style="color:{c.get(t, INK)}">{x}</b> {z}' for t, x, z in won_line(D))
-    return _card(D, f'<h1>Where the game is won</h1><p class="story">{story}</p>{side(a)}{side(h)}', "League rank, 1st is best. EPA: expected points added")
+    return _card(D, f'<h1>Where the game is won</h1><p class="story">{story}</p>{side(a)}{side(h)}', "EPA: expected points added")
 
 
 def alts(D):

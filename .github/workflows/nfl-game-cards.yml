@@ -10,7 +10,7 @@ on:
     - cron: "5,35 0 * 1,2,9-12 *"
   workflow_dispatch:
   pull_request:
-    paths: ["nfl/game_cards.py", "nfl/game_preview.py", "visual/phone/nfl_game_cards.py", ".github/workflows/nfl-game-cards.yml"]
+    paths: ["nfl/game_cards.py", "nfl/game_preview.py", "visual/cards.py", "visual/phone/nfl_game_cards.py", ".github/workflows/nfl-game-cards.yml"]
 
 permissions:
   contents: write

@@ -2,7 +2,7 @@
 
 The 3D parts need `npm i three` once (THREE_DIR points at node_modules/three, default /tmp/three/node_modules/three). Everything is cached in out/holiday/trees.
 """
-import hashlib, json, pathlib, random, subprocess
+import hashlib, json, os, pathlib, random, subprocess
 
 from PIL import Image
 
@@ -28,7 +28,8 @@ def bake(jobs):
         p = OUT / f"{name}_{hashlib.md5(json.dumps(j, sort_keys=True).encode() + src).hexdigest()[:8]}.png"; out[name] = p
         if not p.exists(): todo.append({**j, "out": str(p)})
     if todo:
-        f = OUT / "jobs.json"; f.write_text(json.dumps(todo)); subprocess.run(["node", str(ROOT / "nhl/holiday/game3d/render.js"), str(f)], check=True)
+        f = OUT / f"jobs_{os.getpid()}.json"; f.write_text(json.dumps(todo)); subprocess.run(["node", str(ROOT / "nhl/holiday/game3d/render.js"), str(f)], check=True); f.unlink()   # own file per run, so two runs can't swap jobs
+    gone = [n for n, p in out.items() if not p.exists()]; assert not gone, f"3D art missing: {gone}"
     return out
 
 
@@ -52,7 +53,7 @@ def lights(path, x, y, w, h, n, seed, balls=(), rb=6):
     """Warm string lights, and plain glass balls in the given colors, set inside the tree's own outline."""
     im = Image.open(path).getchannel("A"); r = random.Random(seed); out, pts = [], []
     while len(pts) < n + len(balls):
-        u, v = r.random(), r.uniform(.06, .88); px = im.getpixel((int(u * (im.width - 1)), int(v * (im.height - 1))))
+        u, v = r.random(), r.uniform(.06, .8 if len(pts) < len(balls) else .88); px = im.getpixel((int(u * (im.width - 1)), int(v * (im.height - 1))))
         gap = rb * 3 if len(pts) < len(balls) else 7
         if px > 200 and all(abs(u * w - a) + abs(v * h - b) > gap for a, b in pts): pts.append((u * w, v * h))
     for i, (a, b) in enumerate(pts):

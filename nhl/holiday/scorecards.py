@@ -147,7 +147,7 @@ def wishcard(k, n):
     pic = art.bake({f"gift_{k}": wishpile(k, n)})[f"gift_{k}"]
     body = (f'<svg width="540" height="{H}" viewBox="0 0 540 {H}" style="display:block">{art.DEFS}<rect width="540" height="{H}" fill="url(#night)"/>{art.flakes(90, 540, 170, n)}<path d="M0,166 Q140,146 290,160 T540,152 V{H} H0Z" fill="#C6D8E8"/>{art.woods(-10, 545, 168, n, (42, 84))}'
             f'<path d="M0,172 Q170,158 330,174 T540,166 V{H} H0Z" fill="url(#snowb)"/><circle cx="{tx + tw / 2}" cy="104" r="120" fill="url(#halo)" opacity=".5"/>{art.img(fir, tx, -2, tw, th)}{art.lights(fir, tx, -2, tw, th, 38, n, [c[0], c[1]] * 6, 5)}{art.star(tx + tw / 2, 9, 9)}'
-            f'{art.img(pic, tx + tw / 2 - 150, 112, 300, 100)}</svg>')
+            f'{art.img(pic, tx + tw / 2 - 150, 122, 300, 100)}</svg>')
     css = BASE_CSS % dict(w=540, h=H, ink=INK, paper=SNOW, red=RED) + ".card{padding:0}"
     return f'<!doctype html><html><head><meta charset="utf-8"><style>{css}</style></head><body><div class="card">{body}</div></body></html>', H
 

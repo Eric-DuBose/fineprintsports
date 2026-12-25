@@ -1,0 +1,161 @@
+{
+ "text": "Bears 21, Packers 19\n\nChicago won with its quarterback throwing for only 120 yards. The play that helped the Bears most was a third-quarter interception, before either Swift touchdown.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #DaBears #GoPackGo",
+ "alt": "The Fine Print NFL recap: Bears 21, Packers 19, Week 16. Win-probability chart, key plays, rarity meter, position-by-position matchups, who won it, and Deserve to win. Bears graded 2.1 points better and won by 2. Chicago trailed 10-7 at halftime, then Swift ran for two touchdowns in a 21-19 win over Green Bay. He and Kyle Monangai combined for 117 rushing yards, while Green Bay's Jacobs had 29 on 16 carries.",
+ "facts": {
+  "win": "CHI",
+  "lose": "GB",
+  "score": {
+   "CHI": 21,
+   "GB": 19
+  },
+  "pre_w": 0.6307984403862388,
+  "upset_rank": 139,
+  "min_w": 0.4095264553760365,
+  "colors": {
+   "GB": "#1F3630",
+   "CHI": "#C73702"
+  },
+  "hero_auto": [
+   [
+    "+16",
+    "RB EDGE",
+    "Top offensive edge",
+    "CHI"
+   ],
+   [
+    "57%",
+    "DESERVE TO WIN",
+    "Replays the Bears won",
+    "CHI"
+   ],
+   [
+    "12%",
+    "BIGGEST SWING ON ONE SNAP",
+    "CHI fumble lost",
+    "GB"
+   ]
+  ],
+  "turning": [
+   [
+    "Q2 5:49",
+    "CHI fumble lost",
+    0.851,
+    -0.11628195514790518
+   ],
+   [
+    "Q2 :20",
+    "Love to Golden, 14 yds",
+    0.506,
+    -0.09685146075275763
+   ],
+   [
+    "Q3 11:42",
+    "Lewis INT of Love",
+    0.461,
+    0.11224440925282086
+   ],
+   [
+    "Q3 4:02",
+    "Swift 1-yd TD run",
+    0.653,
+    0.08800258760062207
+   ],
+   [
+    "Q4 1:21",
+    "Love to Williams, 14-yd TD",
+    0.837,
+    0.07897054468481501
+   ]
+  ],
+  "tp_title": "THE TAKEAWAY",
+  "tp_cap": "<b>The biggest swing:</b> Micah Parsons forced a fumble on a second-quarter sack, cutting Chicago's win chance from 85% to 73%. Green Bay scored 43 seconds later. Chicago's best swing came while down 10-7 in the third, when Cam Lewis intercepted Jordan Love and raised it from 46% to 57%.",
+  "phases": {
+   "OFFENSE": "GB",
+   "DEFENSE": "GB",
+   "SPECIAL TEAMS": "CHI"
+  },
+  "offe": {
+   "CHI": -0.0662934283448303,
+   "GB": -0.01906973927527944
+  },
+  "defe": {
+   "CHI": -0.01906973927527944,
+   "GB": -0.0662934283448303
+  },
+  "DW": 0.5667,
+  "potg": [
+   "Kyle Monangai",
+   "CHI",
+   0.12113861815386018,
+   5.716786080809297,
+   "most impact on the winning side"
+  ],
+  "best_in_loss": [
+   "Micah Parsons",
+   "GB",
+   0.24349203228472466,
+   8.567140206617783
+  ],
+  "records": {
+   "CHI": "12-3",
+   "GB": "8-7"
+  },
+  "streaks": {
+   "CHI": [
+    "L",
+    1
+   ],
+   "GB": [
+    "W",
+    1
+   ]
+  },
+  "qc": {
+   "pass": true,
+   "fails": [],
+   "warns": []
+  },
+  "verdict": "Bears graded 2.1 points better and won by 2.",
+  "swing_ids": [
+   1657,
+   2118,
+   2394,
+   2795,
+   4242
+  ],
+  "dtw": {
+   "winner": 0.5667,
+   "xpts": {
+    "CHI": 20.605045556304162,
+    "GB": 18.535653282220835
+   },
+   "margin_sd": 13.383702912014561,
+   "n_poss": 18,
+   "n_plays": 153,
+   "edge_home": 2.069392274083326
+  },
+  "deck": "Chicago trailed 10-7 at halftime, then Swift ran for two touchdowns in a 21-19 win over Green Bay. He and Kyle Monangai combined for 117 rushing yards, while Green Bay's Jacobs had 29 on 16 carries."
+ },
+ "headline": "Bears 21, Packers 19",
+ "deserve": {
+  "model": "3.0",
+  "home": 0.5667,
+  "edge_home": 2.07,
+  "xpts": {
+   "CHI": 20.6,
+   "GB": 18.5
+  },
+  "n_poss": 18,
+  "verdict": "Bears graded 2.1 points better and won by 2."
+ },
+ "qc": {
+  "pass": true,
+  "fails": [],
+  "warns": []
+ },
+ "game_id": "2026_16_GB_CHI",
+ "status": "auto",
+ "png": "NFL Recap GB at CHI.png",
+ "png2": "NFL Eric Equation GB at CHI.png",
+ "alt2": "The Eric Equation vs. The Math for Packers at Bears: the model picked Bears 24, Packers 20; Eric picked Bears 38, Packers 17; the final was Bears 21, Packers 19. Season, same games: Math 13-4, Eric 12-5."
+}

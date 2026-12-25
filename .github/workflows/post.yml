@@ -4,6 +4,7 @@
 #   Manual: Actions tab > "Post graphics" > Run workflow (pick kind, date, mode).
 #   NFL release: a push that adds graphics/nfl/release/<game_id>.json ({"date": "YYYY-MM-DD"}) posts that one
 #   game (live only if POST_MODE is live). Claude adds these one at a time, on Eric's approval, to space out posts.
+#   Substack promo: a push that adds graphics/promo/<name>.json posts it once (Eric asks for these in chat).
 #   NFL recaps are draft-and-approve: the NFL desk commits drafts to graphics/nfl/<date>/ and nothing
 #   posts until you run this workflow with kind = nfl (game blank = every draft that day; already-posted ones are skipped).
 # Nothing goes live until the repo variable POST_MODE is set to "live"; until then every run is a dry run.
@@ -12,7 +13,7 @@ name: Post graphics
 on:
   push:
     branches: [main]
-    paths: ["graphics/nfl/release/**"]
+    paths: ["graphics/nfl/release/**", "graphics/promo/*.json"]
   schedule:
     - cron: "15 15 * * *"   # 10:15 AM ET (EST): standings
     - cron: "15 16 * * *"   # 11:15 AM ET (EST): standings catch-up (skips if already posted)
@@ -23,7 +24,7 @@ on:
       kind:
         description: "Which graphic"
         type: choice
-        options: [standings, tonight, nfl, nba, nhl-game]
+        options: [standings, tonight, nfl, nba, nhl-game, promo]
         default: standings
       date:
         description: "Date (YYYY-MM-DD, ET). Blank = today"
@@ -74,6 +75,11 @@ jobs:
               if [ -n "$REL" ]; then
                 KIND=nfl; GAME=$(basename "$REL" .json)
                 D=$(python -c "import json;print(json.load(open('$REL'))['date'])")
+              fi
+              PRO=$(git diff --name-only --diff-filter=A HEAD^ HEAD -- 'graphics/promo/*.json' | head -1)
+              if [ -n "$PRO" ]; then   # a Substack promo Eric asked for: posts once, when its file lands on main
+                KIND=promo; GAME=$(basename "$PRO" .json)
+                D=$(python -c "import json;print(json.load(open('$PRO'))['date'])")
               fi ;;
             schedule)
               KIND=tonight

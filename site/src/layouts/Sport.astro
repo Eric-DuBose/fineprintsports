@@ -3,12 +3,12 @@
 // Data views render into <div id="app"> from /app/main.js, which reads /data/<sport>/ (built daily by scripts/build_live.py).
 import "../styles/app.css";
 import Base from "./Base.astro";
-import { type Sport } from "../data/sports";
+import { type Sport, DEEP } from "../data/sports";
 import { MODELS } from "../data/models.mjs";
 
 interface Props {
   s: Sport;
-  section: "today" | "previews" | "games" | "teams" | "standings" | "models" | "graphics";
+  section: "today" | "previews" | "games" | "teams" | "players" | "standings" | "playoffs" | "metrics" | "cap" | "models" | "graphics";
   title: string;
   description?: string;
   view?: string; // the app view to draw; omit for pages that render their own content (models, graphics)
@@ -21,7 +21,9 @@ const sectionsFor = (s: Sport) => [
         ["previews", "Previews", `/${s.slug}/previews/`],
         ["games", "Games", `/${s.slug}/games/`],
         ["teams", "Teams", `/${s.slug}/teams/`],
+        ...(s.app.deep?.includes("players") ? [["players", DEEP.players.label, `/${s.slug}/players/`]] : []),
         ["standings", "Standings", `/${s.slug}/standings/`],
+        ...(s.app.deep ?? []).filter((k) => k !== "players").map((k) => [k, DEEP[k].label, `/${s.slug}/${k}/`]),
       ]
     : []),
   ...(MODELS[s.slug] ? [["models", "Models", `/${s.slug}/models/`]] : []),

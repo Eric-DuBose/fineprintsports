@@ -1,0 +1,130 @@
+{
+ "text": "Game of the Night\n\nPacers 111, Suns 82\n\nIndiana's win chance fell to 8% with 1:09 left in the first quarter. Dejounte Murray finished with 6 turnovers for Phoenix.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #YesCers #SunsUp",
+ "alt": "The Fine Print NBA recap: Pacers 111, Suns 82. Win-chance chart with the biggest swings, how rare the game was this season, how often each team wins with average shooting, how rare the game was, a court map of where the points came from, and each team's rotation. Our model gave Indiana an 8% chance at its low point. Obi Toppin scored 25 and Aaron Nesmith 24 for the Pacers, while Dejounte Murray had 6 turnovers for Phoenix.",
+ "gotn": true,
+ "facts": {
+  "game": "401910183",
+  "date": "2026-12-23",
+  "score": {
+   "PHX": 82,
+   "IND": 111
+  },
+  "pregame_home": 0.54,
+  "pregame_margin_home": 1,
+  "pregame_injuries": {
+   "PHX": [
+    [
+     "Dillon Brooks",
+     "out",
+     1
+    ],
+    [
+     "Collin Gillespie",
+     "out",
+     1
+    ]
+   ],
+   "IND": [
+    [
+     "Tyrese Haliburton",
+     "out",
+     1
+    ]
+   ]
+  },
+  "low": [
+   0.08279915280185568,
+   "Q1 1:09",
+   19
+  ],
+  "four_factors": {
+   "efg": 22.000775616354574,
+   "tovr": 0.0680033904487081,
+   "orbr": 6.845414647669213,
+   "ftr": -0.6527367022828221
+  },
+  "fine_print_margin": {
+   "team": "IND",
+   "points": 2.8
+  },
+  "luck3": {
+   "PHX": -6.76082060023133,
+   "IND": 6.3069032690083375
+  },
+  "luckft": {
+   "PHX": 0.4297354410209273,
+   "IND": -0.461056810671284
+  },
+  "win": "IND",
+  "lose": "PHX",
+  "how_rare": {
+   "p_low": "Pacers down 19 with 1:09 left in the first, their biggest deficit.",
+   "p_late": "Pacers up 26 with 5:00 left. Suns got no closer than 24.",
+   "p_big": "Aaron Nesmith's flagrant free throw with 0:26 left in the second. Pacers: 37% to 52%.",
+   "p_swing": "1 lead change and 1 tie. Pacers led for 24 of 48 minutes."
+  },
+  "nick": {
+   "PHX": "Suns",
+   "IND": "Pacers"
+  },
+  "gotn": true,
+  "records": {
+   "PHX": "15-15",
+   "IND": "13-17"
+  },
+  "line_scores": {
+   "PHX": "35|14|18|15",
+   "IND": "20|32|38|21"
+  },
+  "biggest_runs": [
+   "11-0 IND Q3 4:15 to Q3 2:33",
+   "9-0 PHX Q1 2:39 to Q1 1:43",
+   "9-0 IND Q2 1:36 to Q2 0:05"
+  ],
+  "cold_spells": {
+   "PHX": [
+    9,
+    "Q3 7:22",
+    "Q3 2:50"
+   ],
+   "IND": [
+    4,
+    "Q1 7:32",
+    "Q1 5:40"
+   ]
+  },
+  "expected_points": {
+   "PHX": 99.7,
+   "IND": 102.5
+  },
+  "rarity_top_pct": {
+   "p_low": 10.0,
+   "p_late": 92.7,
+   "p_big": 36.5,
+   "p_swing": 75.1
+  },
+  "deck": "Our model gave Indiana an 8% chance at its low point. Obi Toppin scored 25 and Aaron Nesmith 24 for the Pacers, while Dejounte Murray had 6 turnovers for Phoenix.",
+  "kicker": "Pacers erased a 19-point first-quarter deficit"
+ },
+ "headline": "Pacers 111, Suns 82",
+ "png": "NBA Recap IND at PHX.png",
+ "status": "auto",
+ "cards": [
+  {
+   "png": "cards/401910183_1.png",
+   "alt": "Pacers 111, Suns 82. Our model gave Indiana an 8% chance at its low point. Obi Toppin scored 25 and Aaron Nesmith 24 for the Pacers, while Dejounte Murray had 6 turnovers for Phoenix. Win chance by minute, Pacers low 8%. Deserved to win: 60% Pacers, if both teams shot at average rates. Expected: Pacers by 3. Final: Pacers by 29. Best games: Aaron Nesmith 24 pts, 3 reb, 2 ast; Obi Toppin 25 pts, 5 reb, 0 ast."
+  },
+  {
+   "png": "cards/401910183_2.png",
+   "alt": "Pacers 111, Suns 82. Court map of where the points came from. Pacers: at the rim 30, other twos 32, corner threes 9, other threes 24, free throws 16. Suns: at the rim 30, other twos 14, corner threes 3, other threes 18, free throws 17."
+  },
+  {
+   "png": "cards/401910183_3.png",
+   "alt": "Pacers 111, Suns 82. The four biggest swings, with the Pacers win chance before and after: Q1 1:43, Devin Booker makes a free throw flagrant 1 of 3, 17% to 8%; Q2 0:26, Aaron Nesmith makes a free throw flagrant 1 of 2, 37% to 52%; Q3 11:07, Kelly Oubre Jr. makes a 23-foot three, 53% to 59%; Q3 10:30, Aaron Nesmith makes a 22-foot three, 63% to 72%."
+  },
+  {
+   "png": "cards/401910183_4.png",
+   "alt": "Pacers 111, Suns 82. Deserved to win: 60% Pacers, if both teams shot at average rates. Expected: Pacers by 3. Final: Pacers by 29. Expected points: Pacers 103, Suns 100. 26-point shooting swing to the Pacers, bigger than in 93% of games."
+  }
+ ]
+}

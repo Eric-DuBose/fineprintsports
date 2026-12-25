@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2135939383681507804",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5f4xpzcs72z",
+  "updated_at": "2026-12-24T03:23:32.720975+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "The story says Derrick White made six free throws in overtime. Nothing in the facts or graphic supports it. The graphic shows White's overtime three (26% to 38%) and a team total of 20 of 23 free throws, with no per-player free throw line. A claim that can't be checked has to go.",
+      "The story's first sentence repeats the deck and kicker (3% chance, down 5 late in the fourth), so it adds nothing new for a reader.",
+      "Tatum's shot to tie it with 2.8 seconds left, the win chance going from 9% to 40%, and the overtime threes are all in the facts. Use one of those as the hook."
+    ],
+    "before": "Celtics 107, Trail Blazers 104\n\nBoston had a 3% chance with 67 seconds left in the fourth. Then Derrick White made six free throws in overtime.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #DifferentHere #RipCity",
+    "after": "Celtics 107, Trail Blazers 104\n\nJayson Tatum's two with 2.8 seconds left tied it at 90. Boston then hit threes from Derrick White and Baylor Scheiman in overtime.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #DifferentHere #RipCity",
+    "model": "claude-sonnet-5-5"
+  }
+}

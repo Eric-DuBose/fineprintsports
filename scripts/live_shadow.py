@@ -68,7 +68,34 @@ def summarize(path):
         out.append(f"{'/'.join(k)}: {len(v)} polls, {ok} ok, median {ms[len(ms)//2] if ms else '-'} ms, layouts {sorted({x['layout'] for x in v if x['layout']})}")
     live = [r for r in rows if r["kind"].endswith("_game") and r["state"] in ("in", "LIVE", "CRIT")]
     out.append(f"live game rows seen: {len(live)}")
+    out += score_lag(rows)
     return "\n".join(out)
+
+
+def score_lag(rows):
+    """For NHL games seen by both api-web and ESPN: when each feed first showed each score. Positive = ESPN later.
+    Resolution is one poll interval, so only gaps well above it mean anything."""
+    first = {}
+    for r in rows:
+        if r["kind"].endswith("_game") and r["state"] in ("in", "LIVE", "CRIT", "OFF", "FINAL", "post") and r["away"] != "":
+            src = "nhl" if r["source"] == "nhl" else ("espn" if r["league"] == "nhl_espn" else None)
+            if src:
+                first.setdefault((src, r["game"]), {}).setdefault((r["away"], r["home"]), r["ts_utc"])
+    nhl = {k[1]: v for k, v in first.items() if k[0] == "nhl"}
+    espn = {k[1]: v for k, v in first.items() if k[0] == "espn"}
+    gaps = []
+    for gv in nhl.values():
+        for ev in espn.values():
+            common = set(gv) & set(ev)
+            if len(common) >= 3 and max(gv) in ev:
+                for sc in common:
+                    a = dt.datetime.fromisoformat(gv[sc]); b = dt.datetime.fromisoformat(ev[sc])
+                    gaps.append((b - a).total_seconds())
+                break
+    if not gaps:
+        return ["score lag NHL vs ESPN: no comparable games"]
+    gaps.sort()
+    return [f"score lag ESPN minus NHL feed (s, poll step {150}): n={len(gaps)} median {gaps[len(gaps)//2]:.0f} min {gaps[0]:.0f} max {gaps[-1]:.0f}"]
 
 
 def main():

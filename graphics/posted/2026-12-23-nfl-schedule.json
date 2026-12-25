@@ -1,0 +1,24 @@
+{
+  "x": "https://x.com/i/status/2135755283255202222",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5du3kioy72q",
+  "updated_at": "2026-12-23T15:11:57.673446+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Story says 'Six of this week's 16 games have spreads inside a field goal', but the graphic's own label is 'Close games within a field goal' and the facts say games_inside_field_goal is 6. That count matches, but it covers all 16 games, while this image shows only 8 (part 1 of 2). A fan may count the graphic and get a different number, so say it is across the week's slate.",
+      "'does more than any other game to shape the playoff picture' is a claim the facts don't support. The facts only say Bills at Broncos is the Game of the Week (score 131). It is also stated flatly, which is a hype-style overreach.",
+      "The story never gives a reason a casual fan can check. The graphic shows Bills 12-2 and Broncos 11-3, seeds 1 and 2, and a 59% Bills win chance, so use those.",
+      "Calendar: Week 16 in late December is the full-stakes stretch, but the seeds are still moving. Say 'No. 1 seed vs No. 2 seed' as it stands today, not a settled outcome.",
+      "rewrite rejected: number 12 not in the caption, facts or alt text",
+      "rewrite rejected: number 3 not in the caption, facts or alt text",
+      "rewrite rejected: number 59 not in the caption, facts or alt text",
+      "Story claims Bills at Broncos does more than any other game to shape the playoff picture. The facts only mark it as Game of the Week, so that claim can't be checked.",
+      "'Six of this week's 16 games have spreads inside a field goal' is wrong for the full slate. The graphic is part 1 of 2 and the facts say 6 games are inside a field goal, but the graphic's header calls them 'close games within a field goal', so the line is fine only if it isn't tied to the graphic's eight games. Reworded to match the graphic label.",
+      "Earlier rewrite used numbers (12, 3, 59) that the code checks could not find in the caption, facts or alt text, so they are removed.",
+      "Playoff-picture framing in December should be positioning, so the stakes claim is dropped."
+    ],
+    "before": "NFL Week 16: our picks and final scores\n\nBills at Broncos does more than any other game to shape the playoff picture. Six of this week's 16 games have spreads inside a field goal.\n\n#FinePrintSports #NFL #BillsMafia #BroncosCountry",
+    "after": "NFL Week 16: our picks and final scores\n\nBills at Broncos is the Game of the Week on Friday. Six of the 16 games this week have a spread inside a field goal.\n\n#FinePrintSports #NFL #BillsMafia #BroncosCountry",
+    "model": "claude-sonnet-5-5"
+  }
+}

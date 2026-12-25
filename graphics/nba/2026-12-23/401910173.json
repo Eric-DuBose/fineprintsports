@@ -1,0 +1,135 @@
+{
+ "text": "Hornets 129, Magic 114\n\nOur model gave Charlotte a 31% chance with 1:20 left in the first quarter. The Hornets led for 45 of the 48 minutes.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #HiveMentality #MakeItMagic",
+ "alt": "The Fine Print NBA recap: Hornets 129, Magic 114. Win-chance chart with the biggest swings, how rare the game was this season, how often each team wins with average shooting, how rare the game was, a court map of where the points came from, and each team's rotation. Charlotte trailed by 3 with 1:20 left in the first and still led for 45 of 48 minutes. Miller's 25-foot three with 7:39 left in the fourth moved the Hornets' win chance from 70% to 79%.",
+ "gotn": false,
+ "facts": {
+  "game": "401910173",
+  "date": "2026-12-23",
+  "score": {
+   "ORL": 114,
+   "CHA": 129
+  },
+  "pregame_home": 0.63,
+  "pregame_margin_home": 4,
+  "pregame_injuries": {
+   "ORL": [
+    [
+     "Franz Wagner",
+     "out",
+     1
+    ],
+    [
+     "Paolo Banchero",
+     "out",
+     1
+    ]
+   ],
+   "CHA": [
+    [
+     "Moussa Diabate",
+     "out",
+     1
+    ],
+    [
+     "Kon Knueppel",
+     "out",
+     1
+    ]
+   ]
+  },
+  "low": [
+   0.3103478108836072,
+   "Q1 1:20",
+   3
+  ],
+  "four_factors": {
+   "efg": 11.572325432065414,
+   "tovr": 3.5525056490904467,
+   "orbr": -1.7418688800160083,
+   "ftr": -0.49244530384964746
+  },
+  "fine_print_margin": {
+   "team": "CHA",
+   "points": 4.0
+  },
+  "luck3": {
+   "ORL": 4.179407034260917,
+   "CHA": 15.523381786180318
+  },
+  "luckft": {
+   "ORL": 0.24262027394125596,
+   "CHA": 0.7336357352621654
+  },
+  "win": "CHA",
+  "lose": "ORL",
+  "how_rare": {
+   "p_low": "Hornets down 3 with 1:20 left in the first, their biggest deficit.",
+   "p_late": "Hornets up 6 with 5:00 left. Magic never cut into it.",
+   "p_big": "Brandon Miller's 25‑foot three with 7:39 left in the fourth. Hornets: 70% to 79%.",
+   "p_swing": "4 lead changes and 3 ties. Hornets led for 45 of 48 minutes."
+  },
+  "nick": {
+   "ORL": "Magic",
+   "CHA": "Hornets"
+  },
+  "gotn": false,
+  "records": {
+   "ORL": "15-14",
+   "CHA": "11-18"
+  },
+  "line_scores": {
+   "ORL": "30|25|30|29",
+   "CHA": "31|29|39|30"
+  },
+  "biggest_runs": [
+   "13-0 ORL Q4 10:46 to Q4 7:59",
+   "6-0 CHA Q1 11:42 to Q1 10:05",
+   "6-0 ORL Q1 2:16 to Q1 1:40"
+  ],
+  "cold_spells": {
+   "ORL": [
+    6,
+    "Q2 1:44",
+    "Q3 11:09"
+   ],
+   "CHA": [
+    4,
+    "Q1 6:50",
+    "Q1 5:53"
+   ]
+  },
+  "expected_points": {
+   "ORL": 107.5,
+   "CHA": 111.5
+  },
+  "rarity_top_pct": {
+   "p_low": 45.3,
+   "p_late": 44.4,
+   "p_big": 43.3,
+   "p_swing": 32.3
+  },
+  "deck": "Charlotte trailed by 3 with 1:20 left in the first and still led for 45 of 48 minutes. Miller's 25-foot three with 7:39 left in the fourth moved the Hornets' win chance from 70% to 79%.",
+  "kicker": "Brandon Miller's 35 points carried the Hornets"
+ },
+ "headline": "Hornets 129, Magic 114",
+ "png": "NBA Recap CHA at ORL.png",
+ "status": "auto",
+ "cards": [
+  {
+   "png": "cards/401910173_1.png",
+   "alt": "Hornets 129, Magic 114. Charlotte trailed by 3 with 1:20 left in the first and still led for 45 of 48 minutes. Miller's 25-foot three with 7:39 left in the fourth moved the Hornets' win chance from 70% to 79%. Win chance by minute, Hornets low 31%. Deserved to win: 60% Hornets, if both teams shot at average rates. Expected: Hornets by 4. Final: Hornets by 15. Best games: Brandon Miller 35 pts, 3 reb, 3 ast; Naz Reid 23 pts, 9 reb, 4 ast."
+  },
+  {
+   "png": "cards/401910173_2.png",
+   "alt": "Hornets 129, Magic 114. Court map of where the points came from. Hornets: at the rim 26, other twos 26, corner threes 9, other threes 45, free throws 23. Magic: at the rim 24, other twos 18, corner threes 15, other threes 33, free throws 24."
+  },
+  {
+   "png": "cards/401910173_3.png",
+   "alt": "Hornets 129, Magic 114. The four biggest swings, with the Hornets win chance before and after: Q2 11:45, Nikola Vucevic makes a 22-foot three, 42% to 35%; Q3 6:01, Naz Reid makes a 25-foot three, 60% to 67%; Q3 4:46, Brandon Miller makes a 26-foot three pointer, 71% to 78%; Q4 7:39, Brandon Miller makes a 25-foot three pointer, 70% to 79%."
+  },
+  {
+   "png": "cards/401910173_4.png",
+   "alt": "Hornets 129, Magic 114. Deserved to win: 60% Hornets, if both teams shot at average rates. Expected: Hornets by 4. Final: Hornets by 15. Expected points: Hornets 112, Magic 108. 11-point shooting swing to the Hornets, bigger than in 58% of games."
+  }
+ ]
+}

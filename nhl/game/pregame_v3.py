@@ -61,6 +61,10 @@ P = dict(m_prior=20.0, regress=0.5,          # v2 xG rating (kept: no setting be
 # Inputs. FEATS passed the review's gate (a 95% interval excluding a loss on BOTH 2025-26 and 2026-27); FEATS_ERIC
 # is the five-input model Eric asked for (xG, goalie, special teams, lineup, back-to-back), better on all seasons
 # together and on 2026-27 but worse on 2025-26. Which one ships is Eric's call: docs/whitepapers/review/nhl-pregame-v3.md
+# RELEASE is the exact version stamped on every logged post (ledger column "model"). Bump it in the same PR as the
+# CHANGELOG entry that changes the posted number (tests/test_model_versions.py checks the registry and changelog agree).
+RELEASE = "v3.1"
+RELEASES = {"v3": RELEASE, "v2": "v2"}   # tonight.py MODEL_V (which path made the number) -> release name
 FEATS = ["xg_gap"]
 FEATS_ERIC = ["xg_gap", "gk_gap", "st_gap", "lu_gap", "b2b_gap"]
 C = 0.01             # L2 strength on standardized inputs (the review's fixed-C check: same log loss as per-season tuning)

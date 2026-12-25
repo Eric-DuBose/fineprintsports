@@ -8,7 +8,7 @@ Three kinds of line:
   MISSING  a post that should be out by now, with what is known about why
   HELD     a recap our own checks stopped
 Schedule: NHL nhl/game/data/games_<season>.csv, NBA nba/data/slate_<date>.csv, NFL the nflverse schedule. The daily and weekly
-graphics are DAILY below. What went out: graphics/posted/. .github/workflows/post-watch.yml runs it every 15 minutes and keeps
+graphics are DAILY below, plus nfl_cards(). What went out: graphics/posted/. .github/workflows/post-watch.yml runs it every 15 minutes and keeps
 one GitHub issue open while something is wrong.
 """
 import argparse, datetime as dt, json, pathlib, re, sys
@@ -46,7 +46,7 @@ def lacking(done, day, now, where=("x", "bluesky")):
 
 
 def names(ps):
-    return " and ".join({"x": "X", "bluesky": "Bluesky"}[p] for p in ps)
+    return " and ".join({"x": "X", "bluesky": "Bluesky", "x_reply": "X (the reply)", "bluesky_reply": "Bluesky (the reply)"}[p] for p in ps)
 
 
 def nhl_games(day):
@@ -76,6 +76,31 @@ def nfl_games(now):
     G = G[pd.to_datetime(G.gameday).between(pd.Timestamp(now.date()) - pd.Timedelta(days=3), pd.Timestamp(now.date()) + pd.Timedelta(days=1))]
     return [(g.game_id, f"{g.away_team} at {g.home_team}", dt.datetime.fromisoformat(f"{g.gameday} {g.gametime}").replace(tzinfo=ET), g.gameday)
             for g in G.itertuples() if isinstance(g.gametime, str)]
+
+
+def nfl_cards(now, today, G=None):
+    """The weekly NFL posts that hang on the schedule: Thursday's Super Bowl odds, Tuesday's Scorecard, and the gameday clinch
+    card. No clinch card is built on a day that can settle nothing, so only a card that was built and not posted counts as
+    missing; a clinch run that fails is caught by the morning check (scripts/content_check.py)."""
+    import pandas as pd
+    clock = now.astimezone(ET).strftime("%H:%M")
+    if clock < "11:55": return []
+    G = pd.read_csv(NFL_GAMES, low_memory=False) if G is None else G
+    G = G[G.game_type == "REG"]; G = G.assign(day=pd.to_datetime(G.gameday).dt.date)
+    G = G[G.season == G[G.day <= today].season.max()]   # the latest season that has started
+    done, left, out = G[G.day < today], G[G.day >= today], []
+    if today.weekday() == 3 and clock >= "17:15" and len(done) and len(left):
+        miss = lacking(posted(f"{today}-nfl-odds"), today, now)
+        if miss: out.append(f"MISSING: the Super Bowl odds card for {today} is not on {names(miss)} (due by 17:15 ET)")
+    if today.weekday() == 1 and clock >= "13:00":
+        for wk, g in G.groupby("week"):
+            if not 0 < (today - g.day.max()).days <= 6: continue
+            miss = lacking(posted(f"nfl-{g.season.iloc[0]}_{int(wk):02d}_scorecard"), today, now)
+            if miss: out.append(f"MISSING: Model vs Eric: The Scorecard, Week {int(wk)}, is not on {names(miss)} (due by 13:00 ET)")
+    if (ROOT / f"graphics/nfl/weekly/nfl_clinch_{today}.json").exists():
+        miss = lacking(posted(f"{today}-nfl-clinch"), today, now)
+        if miss: out.append(f"MISSING: Who can clinch today ({today}) is built but not on {names(miss)} (due by 11:55 ET)")
+    return out
 
 
 def previews(now, day):
@@ -128,6 +153,10 @@ def daily(now, today):
     out, clock = [], now.astimezone(ET).strftime("%H:%M")
     has = {"tonight": lambda: nhl_games(today), "nba-tonight": lambda: nba_games(today),
            "standings": lambda: nhl_games(today - dt.timedelta(days=1)), "nba-standings": lambda: nba_games(today - dt.timedelta(days=1))}
+    if (ROOT / f"graphics/nhl/special/{today}.json").exists():   # a one-off in the standings slot (post.py special())
+        has["standings"] = lambda: False
+        miss = lacking(posted(f"{today}-nhl-special"), today, now, ("x", "bluesky", "x_reply", "bluesky_reply")) if clock >= "11:45" else []
+        if miss: out.append(f"MISSING: the one-off NHL post for {today} is not on {names(miss)} (due by 11:45 ET)")
     for kind, wd, by in DAILY:
         if clock < by or (wd is not None and today.weekday() != wd) or (kind in has and not has[kind]()): continue
         if kind.startswith("nfl") and not (today.month >= 9 or today <= dt.date(today.year, 1, 7)): continue
@@ -152,7 +181,7 @@ def health(now):
             if "credit balance" in " ".join(map(str, r.get("problems") or [])): credit.append((t, True))
     if credit and max(credit)[1]:
         out.append("AT RISK: the Claude API is out of credit, so captions are the plain backup ones. Add credit at https://platform.claude.com/settings/billing")
-    both = [(stem, d) for _, stem, d in rows if d.get("x") or d.get("x_done") or not stem.startswith("nhl-preview")]
+    both = [(stem, d) for _, stem, d in rows if not d.get("x_skipped") and (d.get("x") or d.get("x_done") or not stem.startswith("nhl-preview"))]
     if len(both) >= 2 and all((d.get("bluesky") or d.get("bluesky_done")) and not (d.get("x") or d.get("x_done")) for _, d in both[-2:]):
         out.append("AT RISK: the last 2 posts reached Bluesky but not X. Check the X sign-in (python3 social/x_auth.py) and X API credits (https://console.x.com)")
     return out
@@ -164,7 +193,7 @@ def main(argv=None):
     now = dt.datetime.fromisoformat(a.now) if a.now else dt.datetime.now(UTC)
     today = now.astimezone(ET).date()
     out = []
-    for check in (lambda: health(now), lambda: previews(now, today), lambda: daily(now, today), lambda: recaps(now, today)):
+    for check in (lambda: health(now), lambda: previews(now, today), lambda: daily(now, today), lambda: nfl_cards(now, today), lambda: recaps(now, today)):
         try:
             out += check()
         except Exception as e:  # noqa: BLE001  one broken check never hides the others, and is itself reported

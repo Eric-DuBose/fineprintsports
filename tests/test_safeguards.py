@@ -1,6 +1,6 @@
 """Eric, Dec 22 2026: "This can never happen again." No test, pull request or branch may use the live X sign-in, no pull request
 may make a paid call, X never gets old recaps, and the post watch notices anything missing."""
-import datetime as dt, json, pathlib, sys
+import datetime as dt, json, pathlib, re, sys
 
 import pytest, yaml
 
@@ -120,6 +120,8 @@ def test_watch_flags_a_missing_recap_and_an_x_outage(board):
     assert watch.recap("NHL", "BOS at NYI", start, day, "nhl-game-1", {}, night) == ["MISSING: NHL recap BOS at NYI (2026-12-22) is not on X and Bluesky. It was never built"]
     for i in (1, 2): put(f"nhl-game-{i}", bluesky="u", updated_at=(night - dt.timedelta(minutes=10 * i)).isoformat())
     assert "not X" in watch.health(night)[0]
+    for i in (1, 2): put(f"nhl-game-{i}", bluesky="u", x_skipped="too old for X", updated_at=(night - dt.timedelta(minutes=10 * i)).isoformat())
+    assert watch.health(night) == []   # late recaps left off X on purpose are not an outage
 
 
 def test_watch_flags_an_empty_api_balance(board):
@@ -141,3 +143,72 @@ def test_a_queued_recap_run_starts_from_the_newest_main(sport):
     w = yaml.safe_load((ROOT / f".github/workflows/{sport}-live.yml").read_text())
     first = next(s for s in w["jobs"]["build"]["steps"] if "checkout" in str(s.get("uses")))
     assert "'main'" in first["with"]["ref"]
+
+
+def test_watch_expects_a_one_off_instead_of_standings(board, tmp_path):
+    put, _ = board
+    day = dt.date(2026, 12, 23); noon = dt.datetime(2026, 12, 23, 17, tzinfo=dt.timezone.utc)   # noon ET, a game the night before
+    assert any("standings graphic" in x for x in watch.daily(noon, day))
+    (tmp_path / "graphics/nhl/special").mkdir(parents=True); (tmp_path / f"graphics/nhl/special/{day}.json").write_text("{}")
+    assert [x for x in watch.daily(noon, day) if "NHL" in x or x.startswith("MISSING: standings")] == [f"MISSING: the one-off NHL post for {day} is not on X and Bluesky and X (the reply) and Bluesky (the reply) (due by 11:45 ET)"]
+    put(f"{day}-nhl-special", x="u", bluesky="u", x_reply="u", bluesky_reply="u")
+    assert not [x for x in watch.daily(noon, day) if "NHL" in x or x.startswith("MISSING: standings")]
+
+
+def test_a_held_nba_recap_is_tried_again_and_turns_the_run_red(monkeypatch, tmp_path):
+    """Dec 23 2026: Jazz at Knicks and Rockets at 76ers were held once at 10:12 PM (ESPN's play-by-play was short), never tried again,
+    and every run after that was green."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("nba_live", ROOT / "nba/live.py"); live = importlib.util.module_from_spec(spec)
+    monkeypatch.syspath_prepend(str(ROOT / "nba")); spec.loader.exec_module(live)
+    monkeypatch.setattr(live, "GFX", tmp_path); day = dt.date(2026, 12, 23); (tmp_path / str(day)).mkdir()
+    put = lambda gid, **d: (tmp_path / f"{day}/{gid}.json").write_text(json.dumps(d))
+    put("1", status="held: play-by-play final does not match the official final", detail="short by 4"); put("2", status="auto")
+    put("3", status="held: caption fits X")
+    assert [live.has_recap(g, str(day)) for g in "1234"] == [False, True, True, False]
+    assert [x[:12] for x in live.held(day)] == ["1 2026-12-23", "3 2026-12-23"] == [x[:12] for x in live.held(day + dt.timedelta(days=1))]
+    assert live.held(day + dt.timedelta(days=2)) == []
+    w = yaml.safe_load((ROOT / ".github/workflows/nba-live.yml").read_text())["jobs"]
+    assert "exit 1" in w["alarm"]["steps"][0]["run"] and w["post"]["needs"] == "build"   # red, but the other games still post
+
+
+def test_the_daily_check_reads_the_post_watch():
+    src = (ROOT / "scripts/content_check.py").read_text()
+    assert "Posts at risk or missing" in src and '"post watch"' in src
+
+
+def test_missing_nba_plays_are_added_only_when_they_make_the_final_right(monkeypatch):
+    """Jazz at Knicks, Dec 23 2026: ESPN's feed lacked a three and a free throw."""
+    monkeypatch.syspath_prepend(str(ROOT / "nba")); import parse
+    row = dict(game_id="401910178", home="NY", away="UTAH", home_score=0, away_score=6)
+    play = lambda seq, v: dict(game_id="401910178", seq=seq, team="UTAH", scoring=True, value=v, x=1, y=1)
+    short = [play("117", 1), play("189", 1)]
+    fixed = parse.fix_plays(row, short)
+    assert [p["seq"] for p in fixed] == ["117", "118", "189", "190"] and fixed[1]["x"] == ""
+    assert parse.fix_plays(row, fixed) is fixed                                  # ESPN caught up: nothing added twice
+    assert parse.fix_plays({**row, "away_score": 9}, short) is short             # still not right: stays held
+    assert parse.fix_plays({**row, "game_id": "1"}, short) is short
+
+
+def test_watch_covers_the_weekly_nfl_cards(board, tmp_path):
+    pd = pytest.importorskip("pandas")
+    G = pd.DataFrame([dict(season=2026, game_type="REG", week=w, gameday=d) for w, d in ((15, "2026-12-21"), (16, "2026-12-24"), (16, "2026-12-28"))])
+    at = lambda d, h, m=0: dt.datetime(2026, 12, d, h, m, tzinfo=watch.ET)
+    look = lambda t: watch.nfl_cards(t, t.date(), G)
+    put = lambda n, **k: (tmp_path / f"graphics/posted/{n}.json").write_text(json.dumps(k))
+    assert look(at(24, 16, 30)) == [] and "Super Bowl odds card for 2026-12-24" in look(at(24, 17, 30))[0]
+    put("2026-12-24-nfl-odds", x="u", bluesky="u"); assert look(at(24, 17, 30)) == []
+    assert "Scorecard, Week 15," in look(at(22, 13, 5))[0] and look(at(22, 12)) == []
+    put("nfl-2026_15_scorecard", bluesky="u"); assert "not on X" in look(at(22, 13, 5))[0]
+    assert look(at(28, 12)) == []   # nothing to clinch, so no card was built
+    (tmp_path / "graphics/nfl/weekly").mkdir(parents=True); (tmp_path / "graphics/nfl/weekly/nfl_clinch_2026-12-28.json").write_text("{}")
+    assert "built but not on X and Bluesky" in look(at(28, 12))[0]
+
+
+def test_every_posting_workflow_is_in_the_daily_check():
+    """A workflow that posts (it signs in to X or Bluesky) must be one the morning check looks at."""
+    src = (ROOT / "scripts/content_check.py").read_text()
+    words = re.findall(r'"([^"]+)"', src.split("POSTING = (")[1].split(")")[0])
+    for f in FLOWS:
+        t = f.read_text(); name = re.search(r"^name: (.+)$", t, re.M)[1].lower()
+        if "environment: social-post" in t and "schedule:" in t: assert any(w in name for w in words), name

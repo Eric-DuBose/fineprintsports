@@ -259,3 +259,23 @@
   #app .rc-dw > b { font-size: 36px; }
 }
 #app .rc-figs b { color: var(--ink); }
+
+/* Deep NHL pages (public/app/nhl-deep.js): playoff odds, what-if, players, metrics, cap. */
+#app table.heat td.hm { text-align: center; min-width: 30px; padding: 6px 2px; font-size: 13px; font-weight: 700; border-left: 1px solid var(--bg); }
+#app table.heat th { text-align: center; }
+#app table.heat td.tm, #app table.heat th.l { text-align: left; }
+#app td select, #app .ctl select { font: inherit; font-size: 14px; padding: 5px 6px; border: 1.5px solid var(--ink); border-radius: 6px; background: #f9f6f0; min-height: 36px; max-width: 100%; }
+#app #wfGames td.l { white-space: normal; }
+#app #wfGames select { width: 100%; min-width: 180px; }
+#app .math { color: var(--ink); }
+#app .figs a { font-weight: 700; }
+@media (max-width: 600px) {
+  #app #wfGames select { min-width: 150px; font-size: 13px; }
+  #app table.heat td.hm { min-width: 24px; font-size: 12px; }
+}
+@media (min-width: 900px) {
+  #app #wfGames { position: sticky; top: 52px; align-self: start; max-height: calc(100vh - 70px); }
+}
+#app .figs span span, #app .figs span a { display: inline; margin-top: 0; font-size: inherit; }
+#app .figs span .ar { font-size: 11px; }
+#app button.showall { font: inherit; font-size: 14px; font-weight: 700; border: 1.5px solid var(--ink); border-radius: 18px; background: var(--bg); color: var(--ink); padding: 6px 16px; cursor: pointer; margin-top: 10px; }

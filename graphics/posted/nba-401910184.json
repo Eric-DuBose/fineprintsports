@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2135974004447953084",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5fenoolf423",
+  "updated_at": "2026-12-24T05:41:05.663829+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Murray's 7 rebounds and 7 assists appear in no fact, alt text or graphic, so they can't be checked. Only his 39 points is supported.",
+      "\"Trailing by 10 early in the first quarter\" is vague. The facts say Denver trailed by 10 with 8:46 left in the first.",
+      "The story gives no hook for why to open the graphic. The comeback and the 41 of 48 minutes led are checkable and make a stronger hook."
+    ],
+    "before": "Nuggets 132, Lakers 110\n\nDenver had a 13% chance after trailing by 10 early in the first quarter. Jamal Murray finished with 39 points, 7 rebounds and 7 assists.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #MileHighBasketball #LakeShow",
+    "after": "Nuggets 132, Lakers 110\n\nDenver trailed by 10 with 8:46 left in the first and had a 13% win chance. Jamal Murray scored 39, and the Nuggets led for 41 of 48 minutes.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #MileHighBasketball #LakeShow",
+    "model": "claude-sonnet-5-5"
+  }
+}

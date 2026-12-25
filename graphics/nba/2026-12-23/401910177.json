@@ -1,0 +1,119 @@
+{
+ "text": "Bulls 143, Heat 110\n\nChicago's win chance was 24% with 3:38 left in the first quarter. The Bulls led for 40 of 48 minutes.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #SeeRed #HeatNation",
+ "alt": "The Fine Print NBA recap: Bulls 143, Heat 110. Win-chance chart with the biggest swings, how rare the game was this season, how often each team wins with average shooting, how rare the game was, a court map of where the points came from, and each team's rotation. Chicago beat Miami 143-110 and led for 40 of 48 minutes. The Bulls were up 24 with 5:00 left, and Miami never cut into the lead. Giannis Antetokounmpo scored 28 for Miami.",
+ "gotn": false,
+ "facts": {
+  "game": "401910177",
+  "date": "2026-12-23",
+  "score": {
+   "MIA": 110,
+   "CHI": 143
+  },
+  "pregame_home": 0.67,
+  "pregame_margin_home": 5,
+  "pregame_injuries": {
+   "MIA": [],
+   "CHI": [
+    [
+     "Jalen Smith",
+     "out",
+     1
+    ]
+   ]
+  },
+  "low": [
+   0.24013629364758504,
+   "Q1 3:38",
+   4
+  ],
+  "four_factors": {
+   "efg": 14.317066192018935,
+   "tovr": 6.1061154578871415,
+   "orbr": 6.31538353170116,
+   "ftr": 0.623080458215261
+  },
+  "fine_print_margin": {
+   "team": "CHI",
+   "points": 7.6
+  },
+  "luck3": {
+   "MIA": 3.133971436335637,
+   "CHI": 19.202210211660976
+  },
+  "luckft": {
+   "MIA": -1.7245781496273125,
+   "CHI": -0.05522777733302675
+  },
+  "win": "CHI",
+  "lose": "MIA",
+  "how_rare": {
+   "p_low": "Bulls down 4 with 3:38 left in the first, their biggest deficit.",
+   "p_late": "Bulls up 24 with 5:00 left. Heat never cut into it.",
+   "p_big": "Norman Powell's 25‑foot three with 8:20 left in the third. Bulls: 41% to 52%.",
+   "p_swing": "10 lead changes and 5 ties. Bulls led for 40 of 48 minutes."
+  },
+  "nick": {
+   "MIA": "Heat",
+   "CHI": "Bulls"
+  },
+  "gotn": false,
+  "records": {
+   "MIA": "20-10",
+   "CHI": "13-17"
+  },
+  "line_scores": {
+   "MIA": "24|31|28|27",
+   "CHI": "26|38|35|44"
+  },
+  "biggest_runs": [
+   "15-0 CHI Q3 1:21 to Q4 11:05",
+   "12-0 CHI Q4 10:35 to Q4 8:50",
+   "10-0 CHI Q4 2:18 to Q4 0:54"
+  ],
+  "cold_spells": {
+   "MIA": [
+    7,
+    "Q3 1:05",
+    "Q4 8:17"
+   ],
+   "CHI": [
+    5,
+    "Q1 5:54",
+    "Q1 3:38"
+   ]
+  },
+  "expected_points": {
+   "MIA": 116.2,
+   "CHI": 123.9
+  },
+  "rarity_top_pct": {
+   "p_low": 34.5,
+   "p_late": 89.8,
+   "p_big": 36.1,
+   "p_swing": 44.4
+  },
+  "deck": "Chicago beat Miami 143-110 and led for 40 of 48 minutes. The Bulls were up 24 with 5:00 left, and Miami never cut into the lead. Giannis Antetokounmpo scored 28 for Miami.",
+  "kicker": "A 15-0 Bulls run starting in the third"
+ },
+ "headline": "Bulls 143, Heat 110",
+ "png": "NBA Recap CHI at MIA.png",
+ "status": "auto",
+ "cards": [
+  {
+   "png": "cards/401910177_1.png",
+   "alt": "Bulls 143, Heat 110. Chicago beat Miami 143-110 and led for 40 of 48 minutes. The Bulls were up 24 with 5:00 left, and Miami never cut into the lead. Giannis Antetokounmpo scored 28 for Miami. Win chance by minute, Bulls low 24%. Deserved to win: 70% Bulls, if both teams shot at average rates. Expected: Bulls by 8. Final: Bulls by 33. Best games: Giannis Antetokounmpo 28 pts, 9 reb, 3 ast; Buddy Hield 25 pts, 4 reb, 3 ast."
+  },
+  {
+   "png": "cards/401910177_2.png",
+   "alt": "Bulls 143, Heat 110. Court map of where the points came from. Bulls: at the rim 42, other twos 18, corner threes 15, other threes 48, free throws 20. Heat: at the rim 36, other twos 10, corner threes 12, other threes 36, free throws 16."
+  },
+  {
+   "png": "cards/401910177_3.png",
+   "alt": "Bulls 143, Heat 110. The four biggest swings, with the Bulls win chance before and after: Q3 11:44, Giannis Antetokounmpo makes a 24-foot three, 68% to 60%; Q3 8:37, Pelle Larsson makes a 25-foot running jumper, 48% to 41%; Q3 8:20, Norman Powell makes a 25-foot three, 41% to 52%; Q3 3:37, Leonard Miller makes a 24-foot three, 67% to 74%."
+  },
+  {
+   "png": "cards/401910177_4.png",
+   "alt": "Bulls 143, Heat 110. Deserved to win: 70% Bulls, if both teams shot at average rates. Expected: Bulls by 8. Final: Bulls by 33. Expected points: Bulls 124, Heat 116. 25-point shooting swing to the Bulls, bigger than in 93% of games."
+  }
+ ]
+}

@@ -1,0 +1,119 @@
+{
+ "text": "Jazz 127, Knicks 114\n\nUtah was down 5 with 4:34 left in the first, and our model gave the Jazz a 28% chance. Then Utah led for 38 of 48 minutes.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #TakeNote #NewYorkForever",
+ "alt": "The Fine Print NBA recap: Jazz 127, Knicks 114. Win-chance chart with the biggest swings, how rare the game was this season, how often each team wins with average shooting, how rare the game was, a court map of where the points came from, and each team's rotation. Utah beat New York 127-114 and led for 38 of 48 minutes, after its win chance bottomed at 28% in the first quarter. Lauri Markkanen had 30 points and Ace Bailey 22, while Jalen Brunson scored 29 for the Knicks.",
+ "gotn": false,
+ "facts": {
+  "game": "401910178",
+  "date": "2026-12-23",
+  "score": {
+   "NY": 114,
+   "UTAH": 127
+  },
+  "pregame_home": 0.59,
+  "pregame_margin_home": 3,
+  "pregame_injuries": {
+   "NY": [
+    [
+     "Jalen Brunson",
+     "day-to-day",
+     1
+    ]
+   ],
+   "UTAH": []
+  },
+  "low": [
+   0.28232542816045525,
+   "Q1 4:34",
+   5
+  ],
+  "four_factors": {
+   "efg": 4.801404688808927,
+   "tovr": -0.6729746129357023,
+   "orbr": 0.22301155768978057,
+   "ftr": 3.3812566306232275
+  },
+  "fine_print_margin": {
+   "team": "UTAH",
+   "points": 6.6
+  },
+  "luck3": {
+   "NY": -5.023761151841709,
+   "UTAH": 1.8387951594382166
+  },
+  "luckft": {
+   "NY": 2.185273378265741,
+   "UTAH": 4.291398028682053
+  },
+  "win": "UTAH",
+  "lose": "NY",
+  "how_rare": {
+   "p_low": "Jazz down 5 with 4:34 left in the first, their biggest deficit.",
+   "p_late": "Jazz up 10 with 5:00 left. Knicks got no closer than 6.",
+   "p_big": "Keyonte George's 25‑foot three with 6:01 left in the third. Jazz: 62% to 69%.",
+   "p_swing": "3 lead changes and 7 ties. Jazz led for 38 of 48 minutes."
+  },
+  "nick": {
+   "NY": "Knicks",
+   "UTAH": "Jazz"
+  },
+  "gotn": false,
+  "records": {
+   "NY": "15-15",
+   "UTAH": "8-23"
+  },
+  "line_scores": {
+   "NY": "23|36|31|24",
+   "UTAH": "30|35|38|24"
+  },
+  "biggest_runs": [
+   "10-0 UTAH Q4 3:12 to Q4 1:54",
+   "7-0 UTAH Q3 4:58 to Q3 3:31",
+   "6-0 UTAH Q1 9:47 to Q1 9:14"
+  ],
+  "cold_spells": {
+   "NY": [
+    8,
+    "Q4 6:39",
+    "Q4 4:11"
+   ],
+   "UTAH": [
+    10,
+    "Q3 0:40",
+    "Q4 8:08"
+   ]
+  },
+  "expected_points": {
+   "NY": 107.6,
+   "UTAH": 114.2
+  },
+  "rarity_top_pct": {
+   "p_low": 40.5,
+   "p_late": 45.8,
+   "p_big": 64.4,
+   "p_swing": 35.4
+  },
+  "deck": "Utah beat New York 127-114 and led for 38 of 48 minutes, after its win chance bottomed at 28% in the first quarter. Lauri Markkanen had 30 points and Ace Bailey 22, while Jalen Brunson scored 29 for the Knicks.",
+  "kicker": "Utah's 10-0 fourth-quarter run sealed the win"
+ },
+ "headline": "Jazz 127, Knicks 114",
+ "png": "NBA Recap UTAH at NY.png",
+ "status": "auto",
+ "cards": [
+  {
+   "png": "cards/401910178_1.png",
+   "alt": "Jazz 127, Knicks 114. Utah beat New York 127-114 and led for 38 of 48 minutes, after its win chance bottomed at 28% in the first quarter. Lauri Markkanen had 30 points and Ace Bailey 22, while Jalen Brunson scored 29 for the Knicks. Win chance by minute, Jazz low 28%. Deserved to win: 65% Jazz, if both teams shot at average rates. Expected: Jazz by 7. Final: Jazz by 13. Best games: Lauri Markkanen 30 pts, 5 reb, 1 ast; Karl-Anthony Towns 22 pts, 15 reb, 3 ast."
+  },
+  {
+   "png": "cards/401910178_2.png",
+   "alt": "Jazz 127, Knicks 114. Court map of where the points came from. Jazz: at the rim 32, other twos 16, corner threes 15, other threes 33, threes, spot not listed 3, free throws 28. Knicks: at the rim 24, other twos 30, corner threes 9, other threes 33, threes, spot not listed 0, free throws 18."
+  },
+  {
+   "png": "cards/401910178_3.png",
+   "alt": "Jazz 127, Knicks 114. The four biggest swings, with the Jazz win chance before and after: Q3 9:49, Jalen Brunson makes a 24-foot three, 70% to 64%; Q3 9:00, Brice Sensabaugh makes a 25-foot three pointer, 64% to 70%; Q3 6:01, Keyonte George makes a 25-foot three, 62% to 69%; Q3 4:58, Lauri Markkanen makes a 23-foot three, 70% to 76%."
+  },
+  {
+   "png": "cards/401910178_4.png",
+   "alt": "Jazz 127, Knicks 114. Deserved to win: 65% Jazz, if both teams shot at average rates. Expected: Jazz by 7. Final: Jazz by 13. Expected points: Jazz 114, Knicks 108. 6-point shooting swing to the Jazz, smaller than in 65% of games."
+  }
+ ]
+}

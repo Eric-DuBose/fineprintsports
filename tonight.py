@@ -228,6 +228,12 @@ def render(out):
 LEDGER = ROOT / "data" / "models" / "nhl_pregame_ledger.csv"
 
 
+def _release():
+    """Exact model version for the ledger (v3.1, not just v3); v2 when the card fell back to it."""
+    pv = globals().get("pregame_v3")
+    return (pv.RELEASES if pv else {"v2": "v2"}).get(MODEL_V, "none")
+
+
 def log_model():
     """Record the win chances this card shows (data/models/nhl_pregame_ledger.csv), one row per game, replacing any
     earlier rows for the date. scripts/model_watch.py grades them against results and the market the next morning."""
@@ -237,7 +243,7 @@ def log_model():
     now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     for g in GAMES + ([HERO] if HERO else []):
         k = f"{g[0]}@{g[1]}"
-        rows.append(dict(date=date, game=k, model=MODEL_V or "none", p_home="" if g[4] is None else f"{g[4] / 100:.4f}",
+        rows.append(dict(date=date, game=k, model=_release(), p_home="" if g[4] is None else f"{g[4] / 100:.4f}",
                          starters=";".join(f"{t}={STARTERS[t]}" for t in (g[0], g[1]) if STARTERS.get(t)) or "projected",
                          logged_utc=now))
     LEDGER.parent.mkdir(parents=True, exist_ok=True)

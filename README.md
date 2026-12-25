@@ -4,10 +4,10 @@
 | Desk | Status | Start here |
 |---|---|---|
 | NHL | live, auto-posts | `RUNBOOK.md` |
-| NFL | draft-and-approve | `nfl/RUNBOOK.md` |
-| NBA | standings preview + recap prototype, not live | `nba/RUNBOOK.md` |
+| NFL | live, auto-posts | `nfl/RUNBOOK.md` |
+| NBA | live, auto-posts | `nba/RUNBOOK.md` |
 | MLB, MLS | planned | `.claude/agents/` |
-| Website (fineprintsports.com) | built, not deployed | `site/README.md` |
+| Website (fineprintsports.com) | live at a private address, Eric only | `site/README.md` |
 
 ## NHL 3-2-1
 

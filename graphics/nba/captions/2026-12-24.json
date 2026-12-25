@@ -1,0 +1,25 @@
+{
+ "nba-standings": {
+  "text": "NBA standings through Dec 23\n\nThe Celtics have won 10 straight and are the hottest team in the standings. The Spurs own the better record and lead the West.\n\n#FinePrintSports #NBA #DifferentHere #PorVida",
+  "alt": "The Fine Print NBA standings through Dec 23: both conferences with record, win percentage, games back, points for and against, differential, last 10, streak, wins above or below what the margin predicts, and projected wins. Play-in seeds 7 to 10 are shaded gold, teams outside are gray. Boston lead the East at 22-8; San Antonio lead the West at 26-6.",
+  "png": "standings/nba_standings_2026-12-24.png",
+  "headline": "NBA standings through Dec 23",
+  "facts": {
+   "east_leader": [
+    "Celtics",
+    "22-8"
+   ],
+   "west_leader": [
+    "Spurs",
+    "26-6"
+   ],
+   "hottest": [
+    "Celtics",
+    "22-8",
+    "W10",
+    "10-0"
+   ]
+  },
+  "plain": "The Celtics (22-8) lead the East and the Spurs (26-6) lead the West. The Celtics (22-8) have won 10 straight, the best run in the league right now."
+ }
+}

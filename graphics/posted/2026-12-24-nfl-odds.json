@@ -1,0 +1,12 @@
+{
+  "x": "https://x.com/i/status/2136205498714316916",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5gy2ilr322v",
+  "updated_at": "2026-12-24T21:00:56.225861+00:00",
+  "copy_editor": {
+    "verdict": "PASS",
+    "problems": [],
+    "before": "Super Bowl odds, Week 16\n\nOur model gives the 49ers (13-1) the best chance at 21%. The Bills (12-2) are next at 18%, up from 16% last week.\n\nWhich team is too low?\n\n#FinePrintSports #NFL #FTTB #BillsMafia",
+    "after": "Super Bowl odds, Week 16\n\nOur model gives the 49ers (13-1) the best chance at 21%. The Bills (12-2) are next at 18%, up from 16% last week.\n\nWhich team is too low?\n\n#FinePrintSports #NFL #FTTB #BillsMafia",
+    "model": "claude-sonnet-5-5"
+  }
+}

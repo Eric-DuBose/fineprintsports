@@ -36,7 +36,8 @@ for p in sorted((ROOT / "data").glob("standings_*.csv")):
     for row in csv.DictReader(open(p)):
         NAMES[row["team"]] = dict(place=row["name"], division=row["division"])
 CONF = {"Atlantic": "Eastern", "Metropolitan": "Eastern", "Central": "Western", "Pacific": "Western"}
-INK = json.load(open(ROOT / "site/prototype/data/colors.json"))["pressbox"]["nhl"]
+import logo_ink  # noqa: E402  (every team name prints in its logo's first color: logo_ink.py, Dec 22)
+INK = {t: c[0] for t, c in logo_ink.NHL.items()}
 
 # ---------- events, xG, pregame
 EV = xg.load()

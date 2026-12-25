@@ -13,6 +13,27 @@ ROOT = pathlib.Path(__file__).resolve().parent
 RAW, OUT = ROOT / "raw/espn", ROOT / "data"
 
 
+FIXES = ROOT / "ref/pbp_fixes.json"
+
+
+def fix_plays(row, plays):
+    """Add plays ESPN's feed left out (ref/pbp_fixes.json: each one checked by hand against the box score and a second source).
+    Used only when the feed is still short and the added plays make it match the official final exactly; else the feed stands."""
+    fx = json.loads(FIXES.read_text()).get(str(row["game_id"])) if FIXES.exists() else None
+    total = lambda ps: tuple(sum(int(p["value"] or 0) for p in ps if p["scoring"] and p["team"] == row[k]) for k in ("home", "away"))
+    want = (row["home_score"], row["away_score"])
+    if not fx or total(plays) == want:
+        return plays
+    out = list(plays)
+    for a in fx["plays"]:
+        i = next((i for i, p in enumerate(out) if str(p["seq"]) == a["after"]), None)
+        if i is None: return plays
+        out.insert(i + 1, {**{k: "" for k in plays[0]}, **{k: v for k, v in a.items() if k != "after"}, "game_id": row["game_id"]})
+    if total(out) != want: return plays
+    print(f"{row['game_id']}: added {len(fx['plays'])} plays missing from ESPN's feed")
+    return out
+
+
 def main(files=None):
     """Rebuild every table from raw/espn, or with `files`, add just those games to the existing tables."""
     OUT.mkdir(exist_ok=True)
@@ -48,9 +69,10 @@ def main(files=None):
                     r.update(dict(zip(labels, a.get("stats", []))))
                     P.append(r)
         tid = {row["home_id"]: row["home"], row["away_id"]: row["away"]}
+        game = []
         for p in s.get("plays", []):
             parts = [x.get("athlete", {}).get("id") for x in p.get("participants", [])]
-            PL.append({"game_id": gid, "seq": p.get("sequenceNumber"), "period": (p.get("period") or {}).get("number"),
+            game.append({"game_id": gid, "seq": p.get("sequenceNumber"), "period": (p.get("period") or {}).get("number"),
                        "clock": (p.get("clock") or {}).get("displayValue"), "team": tid.get((p.get("team") or {}).get("id"), ""),
                        "type": (p.get("type") or {}).get("text"), "text": p.get("text"),
                        "home_score": p.get("homeScore"), "away_score": p.get("awayScore"),
@@ -58,6 +80,7 @@ def main(files=None):
                        "pts_att": p.get("pointsAttempted"), "p1": parts[0] if parts else "", "p2": parts[1] if len(parts) > 1 else "",
                        "x": (p.get("coordinate") or {}).get("x"), "y": (p.get("coordinate") or {}).get("y"),
                        "wallclock": p.get("wallclock", "")})
+        PL += fix_plays(row, game)
     new = {"games.csv": G, "team_box.csv": T, "player_box.csv": P, "plays.csv.gz": PL}
     for name, rows in new.items():
         df = pd.DataFrame(rows)

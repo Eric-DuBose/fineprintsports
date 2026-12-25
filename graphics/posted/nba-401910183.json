@@ -1,0 +1,21 @@
+{
+  "x": "https://x.com/i/status/2135958156157088064",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5fb52qctb2v",
+  "updated_at": "2026-12-24T04:38:06.554498+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "The story repeats the deck and graphic subtitle almost word for word and leads with the model number instead of the comeback hook. Restated as a plain fact: Pacers were down 19 and won by 29.",
+      "Murray's 6 turnovers is a minor detail and the graphic shows Suns had 17 turnovers vs Pacers 18, so it does not explain the win. Cut it.",
+      "Win chance falling to 8% is a model number the fan reads as a model claim; keep it plain with the 19-point deficit, which is in the facts.",
+      "rewrite rejected: number 91 not in the caption, facts or alt text",
+      "rewrite rejected: number 47 not in the caption, facts or alt text",
+      "Story repeats the deck almost word for word and only restates the win chance. The comeback from 19 down is the hook and should lead.",
+      "The earlier rewrite used 91-47, which is not in the facts, so it was cut.",
+      "The graphic shows Murray's 6 turnovers, but the story should lead with the comeback."
+    ],
+    "before": "Game of the Night\n\nPacers 111, Suns 82\n\nIndiana's win chance fell to 8% with 1:09 left in the first quarter. Dejounte Murray finished with 6 turnovers for Phoenix.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #YesCers #SunsUp",
+    "after": "Game of the Night\n\nPacers 111, Suns 82\n\nIndiana trailed by 19 late in the first quarter and its win chance fell to 8%. The Pacers then led by as many as 26 with 5:00 left.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #YesCers #SunsUp",
+    "model": "claude-sonnet-5-5"
+  }
+}

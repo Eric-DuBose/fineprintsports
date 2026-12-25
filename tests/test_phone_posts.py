@@ -8,7 +8,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "social")); sys.path.insert(0, str(ROOT))
 import post as P   # noqa: E402
 
-LIVE_MODE = P.PHONE_MODE
+LIVE_MODE, LIVE_ROOT = P.PHONE_MODE, P.ROOT
 
 DAY = "2026-12-22"
 
@@ -133,3 +133,23 @@ def test_every_nba_team_has_a_logo():
     for t in set(pd.read_csv(ROOT / "nba/data/games.csv").home):
         f = re.search(r'src="file://([^"]+)"', TP.logo("nba", t, 30, 24))[1]
         assert pathlib.Path(f).exists(), t
+
+
+def test_a_one_off_takes_the_standings_slot(desk, monkeypatch, tmp_path):
+    """Christmas wishes, Dec 25 2026: trees card alone, the four divisions in a reply, no standings graphic, never twice."""
+    d = tmp_path / "graphics/nhl/special"; d.mkdir(parents=True); (tmp_path / "graphics/standings").mkdir(parents=True)
+    (tmp_path / f"graphics/standings/nhl_321_{DAY}.png").write_bytes(b"p")
+    for n in "abcde": (d / f"{n}.png").write_bytes(b"p")
+    (d / f"{DAY}.json").write_text(json.dumps(dict(what="Wishes", png="a.png", alt="trees", text="Caption", reply_text="The full list.", reply=[[f"{n}.png", n] for n in "bcde"])))
+    monkeypatch.setattr(sys, "argv", ["post.py", "--kind", "standings", "--date", DAY, "--mode", "live"])
+    desk["fail"].add("x_reply")
+    with pytest.raises(SystemExit): P.main()
+    desk["fail"].clear(); P.main(); P.main()
+    assert [(w, i) for w, i, _ in desk["sent"]] == [("x", ["a.png"]), ("bluesky", ["a.png"]), ("bluesky_reply", ["b.png", "c.png", "d.png", "e.png"]), ("x_reply", ["b.png", "c.png", "d.png", "e.png"])]
+
+
+def test_the_christmas_post_is_ready():
+    f = LIVE_ROOT / "graphics/nhl/special/2026-12-25.json"; c = json.loads(f.read_text())
+    import copycheck
+    assert copycheck.problems(c["text"]) == [] and copycheck.problems(c["reply_text"]) == []
+    assert "@" not in c["text"] and len(c["reply"]) == 4 and all((f.parent / p).exists() for p in [c["png"], *(p for p, _ in c["reply"])])

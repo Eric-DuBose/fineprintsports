@@ -1,0 +1,12 @@
+{
+  "x": "https://x.com/i/status/2136503175331123673",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5j25mw2zf2t",
+  "updated_at": "2026-12-25T16:43:48.354234+00:00",
+  "copy_editor": {
+    "verdict": "PASS",
+    "problems": [],
+    "before": "Who can clinch today\n\nThe Broncos clinch a playoff spot with a win or tie against the Bills. The Bears and Lions can clinch today too.\n\n#FinePrintSports #NFL #BroncosCountry #DaBears #OnePride",
+    "after": "Who can clinch today\n\nThe Broncos clinch a playoff spot with a win or tie against the Bills. The Bears and Lions can clinch today too.\n\n#FinePrintSports #NFL #BroncosCountry #DaBears #OnePride",
+    "model": "claude-sonnet-5-6"
+  }
+}

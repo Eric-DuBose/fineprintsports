@@ -49,6 +49,8 @@ Webmaster and Web Designer work on fineprintsports.com (`site/`); the site rebui
 
 ## Model policy (Eric, Dec 8 2026)
 Run everything on the cheapest model that works; raise quality only when something breaks, then drop back.
+Versions (Eric, Dec 24): Opus is claude-opus-5-6, Sonnet is claude-sonnet-5-6, Haiku is claude-haiku-5-5 (the newest Haiku).
+Fable 5.2 only where a task names it; none does today. Agent files with no model line use the session's model.
 | Work | Model |
 |---|---|
 | Morning note, desk logging, recap copy, routine posting | Haiku |

@@ -13,7 +13,7 @@ import pandas as pd
 import anthropic
 
 ROOT = pathlib.Path(__file__).resolve().parent
-MODEL = "claude-opus-5-5"   # NFL gets the top model (Eric, Dec 8); NBA/NHL recaps stay on haiku
+MODEL = "claude-opus-5-6"   # NFL gets the top model (Eric, Dec 8); NBA/NHL recaps stay on haiku
 LIMITS = {"kicker": 45, "deck": 230, "post": 170, "turning_caption": 330}
 EXAMPLES = ["2026_13_BUF_NE", "2026_13_HOU_PIT", "2026_13_JAX_CHI"]
 
@@ -102,7 +102,7 @@ def main(gid):
             print(f"Claude rate-limited: {e}"); break
         except anthropic.APIStatusError as e:
             print(f"Claude error {e.status_code}: {e.message}"); break
-        if r.stop_reason in ("refusal", "max_tokens"):
+        if r.stop_reason in ("refusal", "max_tokens", "schema_enforcement_failed"):
             print(f"Claude stopped: {r.stop_reason}"); break
         text = next(b.text for b in r.content if b.type == "text")
         d = json.loads(text)

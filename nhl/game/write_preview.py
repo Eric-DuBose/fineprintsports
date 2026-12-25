@@ -15,7 +15,7 @@ ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT / "social"))
 from story_rules import HUMAN_RULES, STORY_RULES, jargon, tells, dedash  # noqa: E402
 
-MODEL = "claude-sonnet-5-5"
+MODEL = "claude-sonnet-5-6"
 EXAMPLE = HERE / "previews/2026-12-10_BOS_at_TBL.copy.json"
 TEXT = ["headline", "storyline", "stakes", "headline_card", "storyline_card", "card2_title", "card2_line", "card3_title",
         "card3_line", "card4_title", "card4_line", "card5_title", "card5_line", "ig_caption"]
@@ -77,10 +77,10 @@ def main(path):
     for _ in range(2):
         try:
             resp = client.messages.create(model=MODEL, max_tokens=8000, system=SYSTEM, messages=messages,
-                                          output_config={"format": {"type": "json_schema", "schema": SCHEMA}})
+                                          output_config={"effort": "high", "format": {"type": "json_schema", "schema": SCHEMA}})
         except anthropic.APIError as e:
             print(f"Claude error: {e}"); break
-        if resp.stop_reason in ("refusal", "max_tokens"):
+        if resp.stop_reason in ("refusal", "max_tokens", "schema_enforcement_failed"):
             print(f"Claude stopped: {resp.stop_reason}"); break
         text = next(b.text for b in resp.content if b.type == "text")
         best = {k: (dedash(v) if isinstance(v, str) else v) for k, v in json.loads(text).items()}

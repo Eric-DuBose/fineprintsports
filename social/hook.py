@@ -10,7 +10,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from story_rules import STORY_RULES, dedash  # noqa: E402
 
 
-TOP_MODEL = "claude-opus-5-5"
+TOP_MODEL = "claude-opus-5-6"
 
 
 def scrub(s):
@@ -24,7 +24,7 @@ def hook(plain, facts, what, max_chars=170, model="claude-haiku-5-5"):
     try:
         import anthropic
         r = anthropic.Anthropic().messages.create(
-            model=model, max_tokens=2000,
+            model=model, max_tokens=8000,
             system=("You write the story line under the headline of a sports graphic post for The Fine Print. "
                     "Use ONLY the facts given; do not invent numbers.\n\n" + STORY_RULES +
                     "\n\nReply with the story line only: one or two short sentences."),

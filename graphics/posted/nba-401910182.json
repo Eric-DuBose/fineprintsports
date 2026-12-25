@@ -1,0 +1,12 @@
+{
+  "x": "https://x.com/i/status/2135947370152259830",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5f6qgf23c2z",
+  "updated_at": "2026-12-24T03:55:15.175554+00:00",
+  "copy_editor": {
+    "verdict": "PASS",
+    "problems": [],
+    "before": "Thunder 108, Pelicans 98\n\nOklahoma City led for 41 of 48 minutes, even without Chet Holmgren. Aday Mara had 25 points and 7 assists.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #ThunderUp #Pelicans",
+    "after": "Thunder 108, Pelicans 98\n\nOklahoma City led for 41 of 48 minutes, even without Chet Holmgren. Aday Mara had 25 points and 7 assists.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #ThunderUp #Pelicans",
+    "model": "claude-sonnet-5-5"
+  }
+}

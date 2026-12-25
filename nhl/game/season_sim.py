@@ -2,7 +2,8 @@
 
     OMP_NUM_THREADS=1 python3 nhl/game/season_sim.py                 # as of today's morning (games before today)
     OMP_NUM_THREADS=1 python3 nhl/game/season_sim.py --asof 2026-12-01
-    OMP_NUM_THREADS=1 python3 nhl/game/season_sim.py --backtest      # past seasons; writes docs/whitepapers/review/nhl-season-sim-backtest.md
+    OMP_NUM_THREADS=1 python3 nhl/game/season_sim.py --backtest      # past seasons (regular season, playoff series and rounds);
+                                                                      # writes docs/whitepapers/review/nhl-season-sim-backtest.md
 
 Paper: docs/whitepapers/nhl-season-simulation.md. Site-only (the /nhl/playoffs/ page and the team pages); nothing
 posted reads it.
@@ -25,7 +26,9 @@ As of a date D (a morning: every game that started on an earlier date is final, 
   5. Playoffs in the current format: top three in each division plus two wild cards per conference; division
      winners meet the wild cards (the better winner plays the second wild card), second meets third; best of seven,
      2-2-1-1-1, home ice to the better regular season. Playoff games use each team's strength (the model's
-     xG, goalie and special-teams terms) plus home ice and the same run's shift; no ties.
+     xG, goalie and special-teams terms) plus home ice and the same run's shift, all times PO_SCALE (1: the backtest
+     of 60 past series and of round odds found no shrinkage toward 50% that helps); no ties. A team with no regular-
+     season game left is read at a placeholder game after its last one (placeholders()).
 """
 import argparse, json, pathlib, sys
 from datetime import date, timedelta
@@ -40,6 +43,7 @@ ROOT = HERE.parents[1]
 N_SIMS = 10000
 SEED = 20262027
 TAU = 0.20          # team shift sd, log odds (picked on 2022-23 to 2025-26, see --backtest)
+PO_SCALE = 1.0      # playoff game log odds multiplier; 1 kept on 2021-22 to 2024-25 playoffs (see --backtest)
 STRENGTH_FEATS = ("xg_gap", "gk_gap", "st_gap")   # the terms that describe a team rather than a night
 DIV = {"Atlantic": ["BOS", "BUF", "DET", "FLA", "MTL", "OTT", "TBL", "TOR"],
        "Metropolitan": ["CAR", "CBJ", "NJD", "NYI", "NYR", "PHI", "PIT", "WSH"],
@@ -78,11 +82,12 @@ def inputs(B, D, season=None):
     the table so far, head-to-head points so far, team strengths and how games end. B from pregame_v3.build()."""
     D = pd.Timestamp(D)
     Bm = masked(B, D)
-    F = V.features_v3(Bm)
-    model, n_train = V.fit(F, V.SHIP, before=D)
     G = Bm["G"]
     season = season or int(G[G.day <= D].season.max() if (G.day <= D).any() else G.season.min())
-    S = G[G.season == season].copy()
+    Bm["G"] = G = placeholders(G, season, D)
+    F = V.features_v3(Bm)
+    model, n_train = V.fit(F, V.SHIP, before=D)
+    S = G[(G.season == season) & (G.gid < PH_GID)].copy()
     S["H"] = S.h.map(ABBR); S["A"] = S.a.map(ABBR)
     done = S[S.hw.notna()]
     rest = S[S.hw.isna() & (S.day >= D)].copy()
@@ -91,22 +96,52 @@ def inputs(B, D, season=None):
     wf = V.walk_forward(F, V.SHIP, refit_days=7)
     hist = F.assign(p=wf)[wf.notna() & F.hw.notna() & (F.day < D)]
     ends = game_endings(hist)
-    # strength per team: the model's team terms at the team's next game (or its last, when the season is over)
+    # strength per team: the model's team terms at the team's next game; a team with no regular-season game left is
+    # read at a placeholder game after D (placeholders()), so its strength counts every game it played
     coef = model.coef_nat
     nxt = {}
+    ph = G[G.gid >= PH_GID]
     for side, col in (("h", "H"), ("a", "A")):
-        for gid, t in zip(rest.gid, rest[col]):
+        for gid, t in zip(list(rest.gid) + list(ph.gid), list(rest[col]) + list(ph[side].map(ABBR))):
             nxt.setdefault(t, (gid, side))
+    # the goalie term uses the team's 20-start mix (as far_inputs does past the next game), not tonight's probable
+    # starter, so a backup's start tonight does not swing the whole bracket (Model Reviewer finding 3, Dec 23 2026)
+    mix = goalie_mix(F, Bm, rest)[1] if len(rest) else {}
     s_t = np.zeros(len(TEAMS))
     for t in TEAMS:
         if t in nxt:
             gid, side = nxt[t]
-            s_t[TI[t]] = sum(coef[f] * float(F.loc[gid, {"xg_gap": "shr", "gk_gap": "gk", "st_gap": "st"}[f] + "_" + side])
-                             for f in STRENGTH_FEATS)
+            tid = next((x for x in (G.loc[G.gid == gid, side].tolist()[:1])), None)
+            def val(f):
+                if f == "gk_gap" and tid in mix: return mix[tid]
+                return float(F.loc[gid, {"xg_gap": "shr", "gk_gap": "gk", "st_gap": "st"}[f] + "_" + side])
+            s_t[TI[t]] = sum(coef[f] * val(f) for f in STRENGTH_FEATS)
     s_t -= s_t.mean()
     return dict(asof=D.date().isoformat(), season=season, table=table(done), h2h=h2h(done), rest=rest[["gid", "day", "H", "A", "p"]].reset_index(drop=True),
                 strength=s_t, home=float(model.intercept_nat), ends=ends, n_train=n_train, coef={k: float(v) for k, v in coef.items()},
                 done=done, wf=wf, F=F)
+
+
+PH_GID = 9_000_000_000   # placeholder game ids start here (never a real NHL id)
+
+
+def placeholders(G, season, D):
+    """G plus one unplayed placeholder game, dated after D and after the season's last game, for every team of `season`
+    with no regular-season game left on or after D. features_v3 then gives each such team its inputs after every game
+    it played (the playoff strengths at the end of a season, and the backtest of playoff series). Placeholders are never
+    simulated: inputs() drops them from the schedule."""
+    S = G[G.season == season]
+    ids = sorted(set(S.h) | set(S.a))
+    left = S[S.day >= D]
+    need = [t for t in ids if not ((left.h == t) | (left.a == t)).any()]
+    if not need:
+        return G
+    day = max(pd.Timestamp(D), S.day.max() + pd.Timedelta(days=1))
+    if len(need) % 2: need = need + [next(t for t in ids if t not in need)]
+    rows = [dict(gid=PH_GID + season % 10000 * 100 + i, season=season, day=day, t=pd.Timestamp(day, tz="UTC") + pd.Timedelta(hours=23),
+                 h=need[2 * i], a=need[2 * i + 1], venue="", state="FUT", hg=np.nan, ag=np.nan, hw=np.nan, decision="")
+            for i in range(len(need) // 2)]
+    return pd.concat([G, pd.DataFrame(rows)], ignore_index=True).sort_values(["t", "gid"]).reset_index(drop=True)
 
 
 GK_WINDOW = 20      # starts that set a team's goalie mix for games past its next one
@@ -118,6 +153,21 @@ def far_inputs(F, Bm, rest, D, feats):
     goalie input is the team's mix, each goalie's rating weighted by his share of the team's last GK_WINDOW starts.
     Without this, one night's scratches or a backup's start would be copied into all of a team's remaining games."""
     X = F.loc[rest.gid, feats].copy()
+    first, mix = goalie_mix(F, Bm, rest)
+    for i, (gid, h, a) in enumerate(zip(rest.gid, rest.h, rest.a)):
+        hn, an = first[h] == gid, first[a] == gid
+        if "lu_gap" in X:
+            X.iat[i, X.columns.get_loc("lu_gap")] = (F.at[gid, "lu_d_h"] if hn else 0.0) - (F.at[gid, "lu_d_a"] if an else 0.0)
+        if "gk_gap" in X:
+            gh = F.at[gid, "gk_h"] if hn or h not in mix else mix[h]
+            ga = F.at[gid, "gk_a"] if an or a not in mix else mix[a]
+            X.iat[i, X.columns.get_loc("gk_gap")] = gh - ga
+    return X
+
+
+def goalie_mix(F, Bm, rest):
+    """Each team's first remaining game, and its goalie input as a mix: each goalie's rating weighted by his share of
+    the team's last GK_WINDOW starts (games past the next one, and the playoff strength, use it)."""
     first = {}
     for gid, h, a in zip(rest.gid, rest.h, rest.a):
         first.setdefault(h, gid); first.setdefault(a, gid)
@@ -133,15 +183,7 @@ def far_inputs(F, Bm, rest, D, feats):
         w = last.player_id.value_counts(normalize=True)
         ref = first[team]
         mix[team] = sum(wt * V.starter_rating(Gi, idx, {(ref, team): g})[(ref, team)] for g, wt in w.items()) * V.UNBLK_PER_GAME
-    for i, (gid, h, a) in enumerate(zip(rest.gid, rest.h, rest.a)):
-        hn, an = first[h] == gid, first[a] == gid
-        if "lu_gap" in X:
-            X.iat[i, X.columns.get_loc("lu_gap")] = (F.at[gid, "lu_d_h"] if hn else 0.0) - (F.at[gid, "lu_d_a"] if an else 0.0)
-        if "gk_gap" in X:
-            gh = F.at[gid, "gk_h"] if hn or h not in mix else mix[h]
-            ga = F.at[gid, "gk_a"] if an or a not in mix else mix[a]
-            X.iat[i, X.columns.get_loc("gk_gap")] = gh - ga
-    return X
+    return first, mix
 
 
 def game_endings(hist):
@@ -215,7 +257,7 @@ def outcome_probs(p, e):
     return hr / s, ho / s, ao / s, ar / s
 
 
-def simulate(I, n=N_SIMS, seed=SEED, tau=TAU, playoffs=True, R=None):
+def simulate(I, n=N_SIMS, seed=SEED, tau=TAU, playoffs=True, R=None, po_scale=None):
     """Run the rest of the season n times (force() then fixes one game's ending in the same runs: common random
     numbers, so a difference is that game's effect and not simulation noise). Returns per-run arrays: pts, final order inside the league, playoff seed, division and conference place, rounds."""
     rest, e = I["rest"], I["ends"]
@@ -245,7 +287,8 @@ def simulate(I, n=N_SIMS, seed=SEED, tau=TAU, playoffs=True, R=None):
     rw = T["rw"] + add((res == 0) * 1.0, (res == 3) * 1.0)
     row = T["row"] + add(((res == 0) | ((res == 1) & ~so)) * 1.0, ((res == 3) | ((res == 2) & ~so)) * 1.0)
     gd = T["gd"] + add(hgd * 1.0, -hgd * 1.0)
-    comp = dict(pts=pts, w=w, rw=rw, row=row, gd=gd, res=res, so=so, margin=margin, hi=hi, ai=ai, R=R, dl=dl, tau=tau)
+    comp = dict(pts=pts, w=w, rw=rw, row=row, gd=gd, res=res, so=so, margin=margin, hi=hi, ai=ai, R=R, dl=dl, tau=tau,
+                po_scale=PO_SCALE if po_scale is None else po_scale)
     return finish(I, comp, playoffs)
 
 
@@ -255,7 +298,7 @@ def finish(I, c, playoffs=True):
     out = dict(pts=c["pts"], w=c["w"], rw=c["rw"], val=val, res=c["res"], comp=c)
     out.update(seeding(val))
     if playoffs:
-        out.update(bracket(out, I, c["dl"], c["R"]["po"], c["tau"]))
+        out.update(bracket(out, I, c["dl"], c["R"]["po"], c["tau"], c.get("po_scale", PO_SCALE)))
     return out
 
 
@@ -351,7 +394,7 @@ def series_win(ph, pa):
     return win
 
 
-def bracket(o, I, dl, po, tau=TAU):
+def bracket(o, I, dl, po, tau=TAU, po_scale=PO_SCALE):
     """Four rounds per run. Returns rounds won per team (0 = lost in round 1, ... 4 = Stanley Cup)."""
     n = o["val"].shape[0]
     k_ = stretch(tau)
@@ -366,7 +409,7 @@ def bracket(o, I, dl, po, tau=TAU):
         xh = val[rows, x] >= val[rows, y]
         top = np.where(xh, x, y); low = np.where(xh, y, x)
         d = s[rows, top] - s[rows, low]
-        ph, pa = expit(k_ * I["home"] + d), expit(-k_ * I["home"] + d)
+        ph, pa = expit(po_scale * (k_ * I["home"] + d)), expit(po_scale * (-k_ * I["home"] + d))
         w = series_win(ph, pa)
         u = po[:, k[0], 0]; k[0] += 1
         return np.where(u < w, top, low)
@@ -459,15 +502,23 @@ def final_truth(B, season):
 
 
 def backtest(B, n=4000):
-    rows, naive = [], []
-    for season in BT_SEASONS:
+    """Regular season (BT_SEASONS) and playoff rounds (every season in PLAYOFF_CSV) from the same mornings."""
+    rows, naive, rounds = [], [], []
+    po_seasons = playoff_seasons()
+    for season in sorted(set(BT_SEASONS) | set(po_seasons)):
         truth = final_truth(B, season)
+        won = playoff_truth(B, season) if season in po_seasons else None
         y0 = season // 10000
         for md in BT_DATES:
             D = f"{y0 + (md < '07')}-{md}"
             I = inputs(B, D, season)
             R = draws(len(I["rest"]), n, SEED)
             gp = I["table"]["gp"]; left = np.array([((I["rest"].H == t) | (I["rest"].A == t)).sum() for t in TEAMS])
+            if won is not None:
+                rounds += round_odds(I, R, n, season, D, won)
+            if season not in BT_SEASONS:
+                print(season, D, "done (playoff rounds only)", flush=True)
+                continue
             for tau in BT_TAUS:
                 o = simulate(I, n, SEED, tau, playoffs=False, R=R)
                 pp = (o["seed"] > 0).mean(0); pdv = (o["divp"] == 1).mean(0)
@@ -487,11 +538,252 @@ def backtest(B, n=4000):
                               mae_coin=float(np.mean(np.abs(oc["pts"].mean(0) - truth["pts"]))),
                               mae_pace=float(np.mean(np.abs(pace - truth["pts"])))))
             print(season, D, "done", flush=True)
-    return pd.DataFrame(rows), pd.DataFrame(naive)
+    return pd.DataFrame(rows), pd.DataFrame(naive), pd.DataFrame(rounds)
+
+
+# ---------- playoff backtest ----------
+PLAYOFF_CSV = HERE / "data/playoff_series.csv"
+BT_PO_SCALES = [0.0, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0, 1.2, 1.5, 2.0]
+BT_PO_NOISE = [0.2, 0.4]
+_GH = np.polynomial.hermite_e.hermegauss(41)
+
+
+def playoff_seasons():
+    return sorted(pd.read_csv(PLAYOFF_CSV).season.unique().tolist()) if PLAYOFF_CSV.exists() else []
+
+
+def final_val(B, season):
+    """Final regular-season standings value per team (points, then the tiebreakers), as in finish()."""
+    G = B["G"]; S = G[(G.season == season) & G.hw.notna()].copy()
+    S["H"] = S.h.map(ABBR); S["A"] = S.a.map(ABBR)
+    T = table(S)
+    key = T["pts"] * 1e9 + T["rw"] * 1e7 + T["row"] * 1e5 + T["w"] * 1e3
+    return key + tiebreak(key[None, :], T["gd"][None, :], dict(h2h=h2h(S)), np.zeros((1, 0), np.int8), np.array([], int), np.array([], int), np.full((1, 32), .5))[0]
+
+
+def playoff_truth(B, season):
+    """Rounds won per team (-1 missed, 0 lost in round 1, ... 4 Stanley Cup) from PLAYOFF_CSV. Checks the file against
+    the regular-season games on disk first: the eight first-round pairings must be exactly the ones the final standings
+    give (seeding() and the bracket rules), and each later round must hold the previous round's winners. Raises on a
+    mismatch, so a typo in the file cannot reach a backtest."""
+    P = pd.read_csv(PLAYOFF_CSV); P = P[P.season == season]
+    val = final_val(B, season)
+    seed = seeding(val[None, :])["seed"][0]
+    want = set()
+    for c in range(2):
+        d0, d1 = [d for d in range(4) if CONF_OF[DIV_OF == d][0] == c]
+        pick = lambda code, dv=None: next(i for i in range(len(TEAMS)) if CONF_OF[i] == c and seed[i] == code and (dv is None or DIV_OF[i] == dv))
+        w0, w1 = pick(1, d0), pick(1, d1); best0 = val[w0] >= val[w1]
+        for x, y in ((w0, pick(5) if best0 else pick(4)), (w1, pick(4) if best0 else pick(5)), (pick(2, d0), pick(3, d0)), (pick(2, d1), pick(3, d1))):
+            want.add(frozenset((TEAMS[x], TEAMS[y])))
+    got = set(frozenset(x) for x in zip(P[P["round"] == 1].winner, P[P["round"] == 1].loser))
+    if got != want:
+        raise ValueError(f"{PLAYOFF_CSV.name} {season}: first round {sorted(map(sorted, got))} is not what the standings give {sorted(map(sorted, want))}")
+    for r in (2, 3, 4):
+        if set(P[P["round"] == r - 1].winner) != set(P[P["round"] == r].winner) | set(P[P["round"] == r].loser):
+            raise ValueError(f"{PLAYOFF_CSV.name} {season}: round {r} teams are not round {r - 1}'s winners")
+    won = np.where(seed > 0, 0, -1)
+    for x in P.itertuples(): won[TI[x.winner]] = max(won[TI[x.winner]], x.round)
+    return won
+
+
+def series_prob(ds, home, tau=TAU, po_scale=PO_SCALE):
+    """Chance the team with home ice wins a best of seven, as bracket() plays it, averaged over the run shifts: ds is
+    the strength gap (home-ice team minus the other), home the model's home-ice log odds. Exact up to 41-point
+    Gauss-Hermite quadrature over delta_top - delta_low ~ N(0, 2 tau^2)."""
+    k = stretch(tau); ds = np.asarray(ds, float); home = np.asarray(home, float); out = 0.0
+    for x, w in zip(_GH[0], _GH[1] / _GH[1].sum()):
+        m = k * ds + x * np.sqrt(2) * tau
+        out = out + w * series_win(expit(po_scale * (m + k * home)), expit(po_scale * (m - k * home)))
+    return out
+
+
+def round_odds(I, R, n, season, D, won):
+    """One morning: chance of winning at least r rounds (r = 1..4) per team under each playoff scale and two
+    baselines, with the regular season run once (same draws) and only the bracket replayed."""
+    base = simulate(I, n, SEED, playoffs=False, R=R)
+    dl = base["comp"]["dl"]
+    I0 = dict(I, strength=np.zeros(len(TEAMS)))
+    variants = {f"scale {lam:g}": _replay(base, I, dl, R, lam) for lam in BT_PO_SCALES}
+    eps = np.random.default_rng(SEED + 1).standard_normal(dl.shape)
+    for sg in BT_PO_NOISE:       # extra strength drift between the morning and the playoffs, playoff games only
+        variants[f"extra noise {sg:g}"] = _replay(base, I, dl + sg * eps, R, 1.0)
+    variants["home ice only"] = _replay(base, I0, dl * 0, R, 1.0)
+    oc = simulate(dict(I0, rest=I["rest"].assign(p=float(expit(I["home"])))), n, SEED, 0.0, R=R)
+    variants["coin-flip season"] = oc["rounds"]
+    out = []
+    for v, rd in variants.items():
+        for r in range(1, 5):
+            p = (rd >= r).mean(0); y = (won >= r).astype(float)
+            out.append(dict(season=season, asof=D, v=v, r=r, p=p, y=y))
+    return out
+
+
+def _replay(base, I, dl, R, lam):
+    return bracket(base, I, dl, R["po"], TAU, lam)["rounds"]
+
+
+def series_backtest(B):
+    """Every past playoff series, scored from the morning after that regular season ended (placeholders() gives every
+    team its strength after all of its games): the model's pre-series chance for the home-ice team under each playoff
+    scale, plus the two baselines."""
+    G = B["G"]; rows = []
+    for season in playoff_seasons():
+        playoff_truth(B, season)
+        D = (G[(G.season == season) & G.hw.notna()].day.max() + pd.Timedelta(days=1)).date().isoformat()
+        I = inputs(B, D, season)
+        val = final_val(B, season)
+        for x in pd.read_csv(PLAYOFF_CSV).query("season == @season").itertuples():
+            a, b = TI[x.winner], TI[x.loser]
+            top, low = (a, b) if val[a] >= val[b] else (b, a)
+            rows.append(dict(season=season, round=x.round, top=TEAMS[top], low=TEAMS[low], y=float(top == a), ds=float(I["strength"][top] - I["strength"][low]),
+                             home=I["home"], games=x.winner_wins + x.loser_wins))
+        print(season, "series", D, flush=True)
+    S = pd.DataFrame(rows)
+    for lam in BT_PO_SCALES:
+        S[f"scale {lam:g}"] = series_prob(S.ds.values, S.home.values, TAU, lam)
+    S["home ice only"] = series_prob(0 * S.ds.values, S.home.values, 0.0, 1.0)
+    S["coin flips"] = 0.5
+    return S
+
+
+def _ll(p, y):
+    p = np.clip(np.asarray(p, float), 1e-3, 1 - 1e-3); return -(y * np.log(p) + (1 - y) * np.log(1 - p))
+
+
+def _boot(d, cl=None, B=20000, seed=SEED):
+    """Mean of d with a 95% bootstrap interval; resamples whole clusters when cl is given."""
+    d = np.asarray(d, float); rng = np.random.default_rng(seed)
+    if cl is None:
+        m = d[rng.integers(0, len(d), (B, len(d)))].mean(1)
+    else:
+        u = np.unique(cl); g = [np.where(cl == c)[0] for c in u]
+        m = np.array([d[np.concatenate([g[j] for j in rng.integers(0, len(u), len(u))])].mean() for _ in range(B)])
+    return float(d.mean()), float(np.percentile(m, 2.5)), float(np.percentile(m, 97.5))
+
+
+def _loso(score, units, cols):
+    """Leave one season out: for each season, the column with the lowest mean score on the other seasons. score: a
+    DataFrame of per-unit losses with a season column. Returns (per-unit loss of the picked columns, picks)."""
+    out = pd.Series(np.nan, index=score.index); picks = {}
+    for s in sorted(units.unique()):
+        tr = units != s
+        b = min(cols, key=lambda c: score.loc[tr, c].mean()); picks[int(s)] = b
+        out[~tr] = score.loc[~tr, b]
+    return out, picks
+
+
+def playoff_report(S, RD):
+    """Markdown lines for the playoff sections of the backtest report."""
+    scales = [f"scale {lam:g}" for lam in BT_PO_SCALES]
+    cur = f"scale {PO_SCALE:g}"
+    y = S.y.values
+    L = pd.DataFrame({c: _ll(S[c].values, y) for c in scales + ["home ice only", "coin flips"]})
+    L["season"] = S.season.values
+    seasons = sorted(S.season.unique())
+    span = f"{seasons[0] // 10000}-{str(seasons[0] % 10000)[2:]} to {seasons[-1] // 10000}-{str(seasons[-1] % 10000)[2:]}"
+    lines = ["", "## Playoff series", "",
+             f"Every series of the {len(seasons)} playoffs from {span} ({len(S)} series, results in "
+             "`nhl/game/data/playoff_series.csv`, checked against the standings on disk: every first-round pairing is the "
+             "one the final regular-season table gives). Each series is scored from the morning after that regular "
+             "season ended, with every team's strength after all of its games: the model's chance that the team with home "
+             "ice wins, averaged over the run shifts as `bracket()` plays it. Playoff scale: every playoff game's log "
+             "odds multiplied by this number (1 = the regular-season chance; 0 = every game a coin flip). Home ice only: "
+             "both teams even, home ice as fit on the regular season. Coin flips: every series 50%.", "",
+             f"The home-ice team won {S.y.mean():.1%} of these series.", "",
+             "| Model | Log loss | Brier | Mean chance, home-ice team | Highest chance |", "|---|---|---|---|---|"]
+    for c in ["coin flips", "home ice only"] + scales:
+        lines.append(f"| {c}{' (shipped)' if c == cur else ''} | {L[c].mean():.4f} | {np.mean((S[c] - y) ** 2):.4f} | {S[c].mean():.1%} | {S[c].max():.1%} |")
+    tot = np.array([L[c].sum() for c in scales]); grid = np.array(BT_PO_SCALES)
+    inside = grid[tot - tot.min() <= 1.92]
+    lo_s, picks = _loso(L, L.season, scales)
+    lines += ["", f"Best scale on all {len(S)} series: {grid[tot.argmin()]:g}. Values within the 95% likelihood interval (log "
+              f"likelihood within 1.92 of the best, on this grid): {inside.min():g} to {inside.max():g}"
+              f"{' (the top of the grid)' if inside.max() == grid.max() else ''}. "
+              f"Leave one season out, the scale picked on the other seasons: "
+              + ", ".join(f"{s // 10000}-{str(s % 10000)[2:]} {v.split()[1]}" for s, v in picks.items()) + ".", "",
+              "Paired differences in log loss per series against the shipped scale (negative = better than shipped), "
+              "with 95% bootstrap intervals over series and over whole seasons:", "",
+              "| Against the shipped model | Difference | 95% interval, series | 95% interval, seasons |", "|---|---|---|---|"]
+    for nm, d in [("leave one season out", lo_s.values - L[cur].values)] + [(c, L[c].values - L[cur].values) for c in scales if c != cur] + \
+            [("home ice only", L["home ice only"].values - L[cur].values), ("coin flips", L["coin flips"].values - L[cur].values)]:
+        m, a, b = _boot(d); _, ca, cb = _boot(d, L.season.values, B=4000)
+        lines.append(f"| {nm} | {m:+.4f} | {a:+.4f} to {b:+.4f} | {ca:+.4f} to {cb:+.4f} |")
+    fav = np.maximum(S[cur], 1 - S[cur]); yf = np.where(S[cur] >= .5, y, 1 - y)
+    cal = pd.DataFrame(dict(b=pd.cut(fav, [.5, .6, .7, 1.0001], right=False), p=fav, y=yf)).groupby("b", observed=True).agg(n=("y", "size"), p=("p", "mean"), y=("y", "mean"))
+    lines += ["", "Calibration at the shipped scale (the model's favorite in each series):", "",
+              "| Favorite's chance | Series | Mean chance | Favorite won |", "|---|---|---|---|"]
+    lines += [f"| {b} | {int(r.n)} | {r.p:.1%} | {r.y:.1%} |" for b, r in cal.iterrows()]
+    by_r = []
+    for nm, m in (("first round", S["round"] == 1), ("later rounds", S["round"] > 1)):
+        by_r.append(f"{nm} ({int(m.sum())} series): " + ", ".join(f"scale {lam:g} {L.loc[m.values, f'scale {lam:g}'].mean():.4f}" for lam in (0.5, 1.0, 1.5))
+                    + f", coin flips {L.loc[m.values, 'coin flips'].mean():.4f}")
+    lines += ["", "Log loss by round: " + "; ".join(by_r) + "."]
+    # rounds from in-season mornings
+    if len(RD):
+        RD = RD.assign(ll=[_ll(p, y_).mean() for p, y_ in zip(RD.p, RD.y)], br=[float(np.mean((p - y_) ** 2)) for p, y_ in zip(RD.p, RD.y)],
+                       top=[float(np.max(p)) for p in RD.p])
+        rs = sorted(RD.season.unique())
+        lines += ["", "## Playoff rounds and the Cup from in-season mornings", "",
+                  f"The same four mornings per season as above, {len(rs)} seasons with playoff results ({len(rs) * 4} mornings; "
+                  "2021-22 runs on a model fit on that season's games alone). Each morning plays the rest of the regular "
+                  "season once (4,000 runs, the same draws) and replays the bracket under each playoff scale. Extra noise: the "
+                  "scale stays 1 and every team gets a second shift, sd 0.2 or 0.4, for its playoff games only (the case that "
+                  "a December rating says less about April than TAU allows). Scored per team: "
+                  "won round 1, won round 2, reached and won the conference final, won the Cup (yes or no), against what "
+                  "happened. Scale 0 is the every-series-50/50 baseline (the model's regular season, then coin-flip series). Home "
+                  "ice only: the model's regular season, then both teams even in every series with home ice. Coin-flip "
+                  "season: every remaining regular-season game and every playoff game a coin flip with home ice. Log loss "
+                  "averaged over 32 teams and the mornings; Brier in brackets.", "",
+                  "| Model | Won round 1 | Won round 2 | Won conference final | Won the Cup | All four | Top team's Cup chance (avg) |", "|---|---|---|---|---|---|---|"]
+        noise = [f"extra noise {sg:g}" for sg in BT_PO_NOISE]
+        order = ["coin-flip season", "home ice only"] + scales + noise
+        for v in order:
+            d = RD[RD.v == v]
+            cells = [f"{d[d.r == r].ll.mean():.4f} ({d[d.r == r].br.mean():.4f})" for r in range(1, 5)]
+            lines.append(f"| {v}{' (shipped)' if v == cur else ''} | " + " | ".join(cells) + f" | {d.ll.mean():.4f} | {d[d.r == 4].top.mean():.1%} |")
+        K = RD.pivot_table(index=["season", "asof"], columns="v", values="ll", aggfunc="mean")
+        lo_r, picks_r = _loso(K.reset_index(), K.reset_index().season, scales)
+        lo_r.index = K.index
+        cl = K.index.get_level_values(0).values
+        lines += ["", "Leave one season out, the scale picked on the other seasons' mornings: "
+                  + ", ".join(f"{s // 10000}-{str(s % 10000)[2:]} {v.split()[1]}" for s, v in picks_r.items()) + ".", "",
+                  "Paired differences against the shipped scale, log loss per team and round, averaged per morning "
+                  "(negative = better than shipped), 95% bootstrap intervals over mornings and over whole seasons:", "",
+                  "| Against the shipped model | Difference | 95% interval, mornings | 95% interval, seasons |", "|---|---|---|---|"]
+        for nm, d in [("leave one season out", lo_r.values - K[cur].values)] + [(c, K[c].values - K[cur].values) for c in scales + noise if c != cur] + \
+                [("home ice only", K["home ice only"].values - K[cur].values), ("coin-flip season", K["coin-flip season"].values - K[cur].values)]:
+            m, a, b = _boot(d); _, ca, cb = _boot(d, cl, B=4000)
+            lines.append(f"| {nm} | {m:+.5f} | {a:+.5f} to {b:+.5f} | {ca:+.5f} to {cb:+.5f} |")
+        sel = RD[(RD.v == cur) & (RD.r == 4)]
+        p = np.concatenate(sel.p.values); yy = np.concatenate(sel.y.values)
+        cal = pd.DataFrame(dict(b=pd.cut(p, [0, .02, .05, .1, .2, 1.0001], right=False), p=p, y=yy)).groupby("b", observed=True).agg(n=("y", "size"), p=("p", "mean"), y=("y", "mean"))
+        lines += ["", "Calibration of Cup chances at the shipped scale (team-mornings pooled):", "",
+                  "| Cup chance | Team-mornings | Mean chance | Won the Cup |", "|---|---|---|---|"]
+        lines += [f"| {b} | {int(r.n)} | {r.p:.1%} | {r.y:.1%} |" for b, r in cal.iterrows()]
+        sel = RD[(RD.v == cur)]
+        p = np.concatenate(sel.p.values); yy = np.concatenate(sel.y.values)
+        cal = pd.DataFrame(dict(b=pd.cut(p, [0, .05, .1, .2, .35, .5, .7, 1.0001], right=False), p=p, y=yy)).groupby("b", observed=True).agg(n=("y", "size"), p=("p", "mean"), y=("y", "mean"))
+        lines += ["", "All four round events pooled:", "", "| Chance | Team-rounds | Mean chance | Happened |", "|---|---|---|---|"]
+        lines += [f"| {b} | {int(r.n)} | {r.p:.1%} | {r.y:.1%} |" for b, r in cal.iterrows()]
+        top = []
+        for (s, d), g in RD[RD.v == cur].groupby(["season", "asof"]):
+            p = g[g.r == 4].p.iloc[0]; i = int(np.argmax(p))
+            top.append(f"| {s} | {d} | {TEAMS[i]} | {p[i]:.1%} | {int(sum(y_[i] for y_ in g.y))} |")
+        lines += ["", "The model's Cup favorite on each morning (rounds won: 0 = out in round 1 or missed the playoffs, 4 = Cup):", "",
+                  "| Season | As of | Favorite | Cup chance | Rounds won |", "|---|---|---|---|---|"] + top
+    lines += ["", "Series within a playoff year share teams, and mornings within a season share the same playoffs, so the "
+              "season-level intervals are the honest ones. With four playoffs they are wide."]
+    return lines
 
 
 def backtest_report(B, path):
-    R, N = backtest(B)
+    R, N, RD = backtest(B)
+    S = series_backtest(B) if playoff_seasons() else pd.DataFrame()
+    return write_report(R, N, RD, S, path)
+
+
+def write_report(R, N, RD, S, path):
     by = R.groupby("tau")[["brier", "ll", "brier_div", "mae", "cover"]].mean()
     best = float(by.ll.idxmin())
     # calibration of playoff chances at the chosen tau, pooled
@@ -499,9 +791,7 @@ def backtest_report(B, path):
     pp = np.concatenate(sel.pp.values); y = np.concatenate(sel.y.values)
     bins = [0, .05, .2, .4, .6, .8, .95, 1.0001]
     cal = pd.DataFrame(dict(pp=pp, y=y)).assign(b=lambda d: pd.cut(d.pp, bins, right=False)).groupby("b", observed=True).agg(n=("y", "size"), mean_pred=("pp", "mean"), observed=("y", "mean"))
-    per = sel.groupby("asof")[["brier", "mae", "cover", "left"]].mean() if False else sel.set_index(["season", "asof"])[["brier", "mae", "cover", "left"]]
-    nv = N.set_index(["season", "asof"])
-    per = per.join(nv)
+    per = sel.set_index(["season", "asof"])[["brier", "mae", "cover", "left"]].join(N.set_index(["season", "asof"]))
     lines = ["# NHL season simulation: backtest", "",
              f"Generated by `python3 nhl/game/season_sim.py --backtest` ({n_label()}). Each row reruns the simulation as of that "
              "morning using only games played before it (results, shots and lineups of later games hidden), then compares "
@@ -513,18 +803,23 @@ def backtest_report(B, path):
     lines += [f"| {t:.1f} | {r.brier:.4f} | {r.ll:.4f} | {r.brier_div:.4f} | {r.mae:.2f} | {r.cover:.1%} |" for t, r in by.iterrows()]
     lines += ["", f"Lowest log loss: TAU = {best:.1f}. The shipped value is `TAU = {TAU}` in nhl/game/season_sim.py.", "",
               f"## Every date at TAU = {best:.1f}, with baselines", "",
-              "Coin flip: every remaining game a coin flip with home ice (the same OT, tiebreak and playoff rules). "
-              "Pace: each team keeps its points per game.", "",
+              "Coin flip: every remaining game a coin flip with home ice (the same OT, tiebreak and playoff rules), added to "
+              "the real standings so far. It is a standings-aware baseline, not a flat 50% guess for every team: a flat "
+              "50% would score a Brier of 0.25 on every date. Pace: each team keeps its points per game.", "",
               "| Season | As of | Games left (avg) | Brier | Brier, coin flip | Points MAE | MAE, coin flip | MAE, pace | 80% cover |", "|---|---|---|---|---|---|---|---|---|"]
     lines += [f"| {s} | {d} | {r.left:.0f} | {r.brier:.4f} | {r.brier_coin:.4f} | {r.mae:.2f} | {r.mae_coin:.2f} | {r.mae_pace:.2f} | {r.cover:.0%} |" for (s, d), r in per.iterrows()]
-    lines += ["", f"## Calibration of playoff chances at TAU = {best:.1f} (all 512 team-dates pooled)", "",
+    lines += ["", f"Averages: Brier {per.brier.mean():.4f} against {per.brier_coin.mean():.4f} for the coin-flip schedule; points MAE "
+              f"{per.mae.mean():.2f} against {per.mae_coin.mean():.2f} (coin flip) and {per.mae_pace.mean():.2f} (pace).", "",
+              f"## Calibration of playoff chances at TAU = {best:.1f} (all {len(pp)} team-dates pooled)", "",
               "| Predicted | Teams | Mean predicted | Made the playoffs |", "|---|---|---|---|"]
     lines += [f"| {b} | {int(r.n)} | {r.mean_pred:.1%} | {r.observed:.1%} |" for b, r in cal.iterrows()]
     lines += ["", "Team-dates within a season are not independent (the same 32 teams, four dates), so read the bins as a check, "
               "not a test."]
+    if len(S):
+        lines += playoff_report(S, RD)
     pathlib.Path(path).write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
-    return R, N
+    return R, N, RD, S
 
 
 def n_label():

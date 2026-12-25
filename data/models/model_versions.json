@@ -1,0 +1,117 @@
+{
+ "note": "Effective time is the PR merge time (UTC). A graphic uses the version in force when it was RENDERED, not when it was posted. Source of truth for what changed: docs/models/CHANGELOG.md.",
+ "versions": [
+  {
+   "sport": "nba",
+   "model": "pregame",
+   "version": "v2",
+   "effective_utc": "2026-12-09T20:01:22Z",
+   "pr": 100,
+   "summary": "One shared rating for card, recap and season sim, plus the Dec 9 Game Score injury cost. Numbers on the NBA Tonight cards before Dec 13 were not logged."
+  },
+  {
+   "sport": "nba",
+   "model": "pregame",
+   "version": "v3",
+   "effective_utc": "2026-12-13T01:07:59Z",
+   "pr": 126,
+   "summary": "Injury and availability-aware team rating, tonight's absences charged once. Posted path from the first card after the merge (the availability log marks every Dec 13 to 23 game as v3). Changelog marked Eric's OK as pending at merge."
+  },
+  {
+   "sport": "nba",
+   "model": "recap_deserve",
+   "version": "v1",
+   "effective_utc": "2026-12-22T07:36:19Z",
+   "pr": 185,
+   "summary": "NBA recap Deserved to win percentage (possession replay); rates locked for the season."
+  },
+  {
+   "sport": "nfl",
+   "model": "deserve",
+   "version": "v3.0",
+   "effective_utc": "2026-12-22T14:51:40Z",
+   "pr": 198,
+   "summary": "NFL Deserve to win replays each team's plays; one model on the recap page."
+  },
+  {
+   "sport": "nfl",
+   "model": "pregame_picks",
+   "version": "v1.5",
+   "effective_utc": "2026-12-13T01:07:59Z",
+   "pr": 126,
+   "summary": "Whole percents, frozen pick ledger, QB value in shadow only."
+  },
+  {
+   "sport": "nfl",
+   "model": "pregame_picks",
+   "version": "v1.4",
+   "effective_utc": "unknown, before 2026-12-09T17:26:00Z",
+   "pr": null,
+   "summary": "Launch model for the Wednesday preview picks: ratings only, no quarterback adjustment. Week 14 (Dec 9) is this version. Date of first use before Week 14 unknown (Weeks 1 to 13 in the pick ledger are a backtest, never posted)."
+  },
+  {
+   "sport": "nhl",
+   "model": "pregame",
+   "version": "v1.0",
+   "effective_utc": "2026-12-08T03:10:30Z",
+   "pr": 47,
+   "summary": "First posted win chance: 5v5 FP-xG share (60% season, 40% last 10) plus home ice, with a ridge penalty that shrank every number toward 50%. First appeared on the Dec 8 Tonight card; no model number was posted before."
+  },
+  {
+   "sport": "nhl",
+   "model": "pregame",
+   "version": "v1.1",
+   "effective_utc": "2026-12-09T19:03:04Z",
+   "pr": 99,
+   "summary": "Removed the ridge penalty (C 1.0 to 1e6) found in the full model review. Live 58 minutes before v2; no Tonight card was rendered in that window."
+  },
+  {
+   "sport": "nhl",
+   "model": "pregame",
+   "version": "v2",
+   "effective_utc": "2026-12-09T20:01:22Z",
+   "pr": 100,
+   "summary": "Shrinks each team toward last season's level early on and uses every earlier game."
+  },
+  {
+   "sport": "nhl",
+   "model": "pregame",
+   "version": "v3",
+   "effective_utc": "2026-12-11T03:19:43Z",
+   "pr": 104,
+   "summary": "Adds starting goalie GSAx, special teams xG, lineup vs usual and back-to-back."
+  },
+  {
+   "sport": "nhl",
+   "model": "pregame",
+   "version": "v3.1",
+   "effective_utc": "2026-12-12T07:37:52Z",
+   "pr": 111,
+   "summary": "Whole-percent display, back-to-back backup goalie projection, stale-data guard. Same fitted model as v3."
+  },
+  {
+   "sport": "nhl",
+   "model": "recap",
+   "version": "recap-layout-2",
+   "effective_utc": "2026-12-22T05:26:14Z",
+   "pr": 173,
+   "summary": "New recap layout and 10-second faceoff window; no model refit."
+  },
+  {
+   "sport": "nhl",
+   "model": "season_sim",
+   "version": "sim-playoff-scale-1",
+   "effective_utc": "2026-12-23T16:54:07Z",
+   "pr": 223,
+   "summary": "Playoff rounds backtested; goalie mix for playoff strength. Site only."
+  },
+  {
+   "sport": "nhl",
+   "model": "recap",
+   "version": "recap-card-prior",
+   "effective_utc": "2026-12-25T04:09:39Z",
+   "pr": 235,
+   "summary": "NHL recaps for games from Dec 26 start their win chance from the number the Tonight card posted; live model unchanged. Eric approved Dec 24."
+  }
+ ]
+}

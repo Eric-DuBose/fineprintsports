@@ -21,7 +21,7 @@ Fallback (last resort, Eric wants a real hook on every post): the plain data sto
 (from the caption file) is used; with neither, the post is held.
 No ANTHROPIC_API_KEY, or any API error: the caption can't be checked, so the same fallback applies.
 
-Model: claude-sonnet-5-5 (one call per post, roughly 1 to 2 cents with the image). Routine runs stay on cheap models;
+Model: claude-sonnet-5-6 (one call per post, roughly 1 to 2 cents with the image). Routine runs stay on cheap models;
 see "Models" in social/README.md.
 
 Try it:  python social/copyedit.py "caption text" [--png path] [--facts file.json]
@@ -32,7 +32,7 @@ from copycheck import problems, _is_tags, _is_footer, _lines  # noqa: E402
 from story_rules import STORY_RULES, jargon  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-MODEL = "claude-sonnet-5-5"
+MODEL = "claude-sonnet-5-6"
 LIMIT = 280
 
 SCHEMA = {

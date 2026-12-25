@@ -17,6 +17,7 @@ on:
     - cron: "*/10 0-1 * * 0,1"    # Sat/Sun late afternoon
     - cron: "*/10 4-6 * * 0,1,2"  # Sat/Sun/Mon night games
     - cron: "*/10 17-23 25 12 *"  # Christmas Day games
+    - cron: "*/10 0-6 26 12 *"   # Christmas night, 7 PM to 2 AM ET (Bills at Broncos, Rams at Seahawks)
   workflow_dispatch:
   pull_request:
     paths: ["nfl/live.py", "nfl/build_pbp.R", "nfl/write_story.py", "nfl/recap.py", "nfl/play_replay.py", "nfl/qc.py", "nfl/credit.py", "nfl/data/play_replay.json", "logo_ink.py", ".github/workflows/nfl-live.yml"]

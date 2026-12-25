@@ -1,0 +1,119 @@
+{
+ "text": "Cavaliers 125, Wizards 112\n\nCleveland's win chance dipped to 48% in the second quarter. Then Evan Mobley made 5 free throws in the final 1:25.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #LetEmKnow #ForTheDistrict",
+ "alt": "The Fine Print NBA recap: Cavaliers 125, Wizards 112. Win-chance chart with the biggest swings, how rare the game was this season, how often each team wins with average shooting, how rare the game was, a court map of where the points came from, and each team's rotation. Cleveland beat Washington 125-112 and led for 45 of 48 minutes. Cleveland's lowest win chance was 48%, down 4 in the second quarter. Evan Mobley made 5 free throws in the final 1:25.",
+ "gotn": false,
+ "facts": {
+  "game": "401910174",
+  "date": "2026-12-23",
+  "score": {
+   "WSH": 112,
+   "CLE": 125
+  },
+  "pregame_home": 0.39,
+  "pregame_margin_home": -3,
+  "pregame_injuries": {
+   "WSH": [
+    [
+     "Justin Champagnie",
+     "out",
+     1
+    ]
+   ],
+   "CLE": []
+  },
+  "low": [
+   0.47583102619843487,
+   "Q2 5:22",
+   4
+  ],
+  "four_factors": {
+   "efg": 7.147765845407,
+   "tovr": 0.43931891230348635,
+   "orbr": 7.163144580324327,
+   "ftr": 1.9737677040582908
+  },
+  "fine_print_margin": {
+   "team": "CLE",
+   "points": 8.1
+  },
+  "luck3": {
+   "WSH": 9.523381786180318,
+   "CLE": 5.4545868357964356
+  },
+  "luckft": {
+   "WSH": -2.3193525794333496,
+   "CLE": -1.6865243834313368
+  },
+  "win": "CLE",
+  "lose": "WSH",
+  "how_rare": {
+   "p_low": "Cavaliers down 4 with 5:22 left in the second, their biggest deficit.",
+   "p_late": "Cavaliers up 10 with 5:00 left. Wizards got no closer than 6.",
+   "p_big": "Meleek Thomas's 24‑foot three with 7:00 left in the fourth. Cavaliers: 63% to 73%.",
+   "p_swing": "6 lead changes and 3 ties. Cavaliers led for 45 of 48 minutes."
+  },
+  "nick": {
+   "WSH": "Wizards",
+   "CLE": "Cavaliers"
+  },
+  "gotn": false,
+  "records": {
+   "WSH": "11-20",
+   "CLE": "14-17"
+  },
+  "line_scores": {
+   "WSH": "25|36|28|23",
+   "CLE": "40|29|27|29"
+  },
+  "biggest_runs": [
+   "13-0 CLE Q1 4:44 to Q1 2:06",
+   "12-0 WSH Q2 8:13 to Q2 5:22",
+   "11-0 CLE Q1 11:43 to Q1 9:10"
+  ],
+  "cold_spells": {
+   "WSH": [
+    5,
+    "Q1 11:21",
+    "Q1 9:21"
+   ],
+   "CLE": [
+    5,
+    "Q1 1:05",
+    "Q2 11:24"
+   ]
+  },
+  "expected_points": {
+   "WSH": 107.6,
+   "CLE": 115.7
+  },
+  "rarity_top_pct": {
+   "p_low": 71.8,
+   "p_late": 45.6,
+   "p_big": 37.4,
+   "p_swing": 45.3
+  },
+  "deck": "Cleveland beat Washington 125-112 and led for 45 of 48 minutes. Cleveland's lowest win chance was 48%, down 4 in the second quarter. Evan Mobley made 5 free throws in the final 1:25.",
+  "kicker": "Cleveland led for 45 of 48 minutes"
+ },
+ "headline": "Cavaliers 125, Wizards 112",
+ "png": "NBA Recap CLE at WSH.png",
+ "status": "auto",
+ "cards": [
+  {
+   "png": "cards/401910174_1.png",
+   "alt": "Cavaliers 125, Wizards 112. Cleveland beat Washington 125-112 and led for 45 of 48 minutes. Cleveland's lowest win chance was 48%, down 4 in the second quarter. Evan Mobley made 5 free throws in the final 1:25. Win chance by minute, Cavaliers low 48%. Deserved to win: 70% Cavaliers, if both teams shot at average rates. Expected: Cavaliers by 8. Final: Cavaliers by 13. Best games: James Harden 26 pts, 2 reb, 11 ast; Jarrett Allen 19 pts, 11 reb, 2 ast."
+  },
+  {
+   "png": "cards/401910174_2.png",
+   "alt": "Cavaliers 125, Wizards 112. Court map of where the points came from. Cavaliers: at the rim 34, other twos 26, corner threes 21, other threes 24, free throws 20. Wizards: at the rim 26, other twos 24, corner threes 6, other threes 42, free throws 14."
+  },
+  {
+   "png": "cards/401910174_3.png",
+   "alt": "Cavaliers 125, Wizards 112. The four biggest swings, with the Cavaliers win chance before and after: Q3 5:34, Sam Merrill makes a 24-foot three, 66% to 72%; Q4 7:57, Kyshawn George makes a 25-foot running jumper, 77% to 68%; Q4 7:00, Meleek Thomas makes a 24-foot three, 63% to 73%; Q4 6:04, James Harden makes a 25-foot three step back jumpshot, 79% to 87%."
+  },
+  {
+   "png": "cards/401910174_4.png",
+   "alt": "Cavaliers 125, Wizards 112. Deserved to win: 70% Cavaliers, if both teams shot at average rates. Expected: Cavaliers by 8. Final: Cavaliers by 13. Expected points: Cavaliers 116, Wizards 108. 5-point shooting swing to the Cavaliers, smaller than in 72% of games."
+  }
+ ]
+}

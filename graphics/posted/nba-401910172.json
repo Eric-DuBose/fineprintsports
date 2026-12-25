@@ -1,0 +1,23 @@
+{
+  "x": "https://x.com/i/status/2135926165491916861",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5ezzqwh3t2z",
+  "updated_at": "2026-12-24T02:30:59.486840+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "The story line repeats the biggest-play detail from the graphic's 'How rare' box and says nothing about the game. A casual fan learns nothing about why Hawks 129-102 is worth opening, and a 5-point win chance bump in the first quarter is not the hook.",
+      "Inconsistent data: the facts say the Hawks never trailed and led by 30, yet the graphic's 'Hawks led for 46 of 48 minutes' and 'No lead changes and 2 ties' are consistent, but the story picks a minor first-quarter moment over the stronger, checkable hook.",
+      "The graphic shows Detroit had 12 more scoring chances (92 vs 74 shots) yet lost by 27 because Atlanta shot 59% to 41%. That is the surprising true thing and it is in the graphic, so it makes a better hook.",
+      "rewrite rejected: number 92 not in the caption, facts or alt text",
+      "rewrite rejected: number 74 not in the caption, facts or alt text",
+      "rewrite rejected: number 27 not in the caption, facts or alt text",
+      "rewrite rejected: number 59 not in the caption, facts or alt text",
+      "The current story is a small play from the first quarter in a 27-point blowout. It does not tell a casual fan what happened or why to open the graphic.",
+      "The earlier rewrite used numbers (92, 74, 27, 59) that are not in the caption, facts or alt text, so it was rejected. This version uses only numbers from the caption, facts and alt text.",
+      "Do not use model numbers like expected points or the 65% deserved-to-win figure."
+    ],
+    "before": "Hawks 129, Pistons 102\n\nCorey Kispert's 24-foot three with 3 seconds left in the first quarter moved Atlanta's win chance from 58% to 63%.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #TrueToAtlanta #DetroitBasketball",
+    "after": "Hawks 129, Pistons 102\n\nAtlanta never trailed and led by as many as 30. Detroit played without Cade Cunningham and Jalen Duren. The Hawks led for 46 of 48 minutes.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #TrueToAtlanta #DetroitBasketball",
+    "model": "claude-sonnet-5-5"
+  }
+}

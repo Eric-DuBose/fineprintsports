@@ -39,6 +39,6 @@ on its own: a new format or a change to what posts goes to Eric with before and 
 ## Ground rules (every role)
 - Neutral voice, plain words, real numbers only. Never invent or estimate a stat and present it as fact.
 - Never post, publish, spend money, sign anything or contact anyone outside The Fine Print without Eric's approval in chat.
-- No league or team logos, ever. Team names and scores are fine. Credit every data source.
+- Team logos are fine on NFL, NHL and NBA graphics, beside the team name (Eric, Dec 12 2026; DESIGN.md). No league logos. Credit every data source.
 - Never @-tag anyone. Use each team's official slogan hashtag.
 - Model: top model (Opus) for design work; the audit itself is a script and needs no model.

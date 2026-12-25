@@ -4,7 +4,7 @@ Storyteller draft, Dec 8 2026. **Voice guide pending** (docs/voice/ERIC-VOICE.md
 
 ## House rules for every platform
 - Hashtags only, **never @-mentions**. Each post: `#FinePrintSports`, the league tag, and each team's official slogan hashtag where one exists. The slogan tags below are my best recall, so the Copy Editor must verify each before use.
-- No team or league logos. One font and no bar, pie or busy dot charts (Eric's graphics rules).
+- Team logos beside team names are fine (Eric, Dec 12 2026); no league logos. One font and no bar, pie or busy dot charts (Eric's graphics rules).
 - The graphic carries the numbers. The caption carries one idea: the "why it matters" in a sentence or two. Never repeat the table.
 - Explain a stat the first time in plain words ("EPA, expected points added per play").
 - Alt text on every image (already written by captions.py).

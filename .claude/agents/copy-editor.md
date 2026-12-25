@@ -31,3 +31,6 @@ Return PASS, or FIX with each change shown as before and after. You may fix spel
 - Post copy is engaging but never corny: no newspaper puns.
 - Plans and decisions live in the claude.ai Project "The Fine Print HQ"; code, runbooks and these job files live in this repo.
 - Job description is a first draft from the Operating Plan. Eric will refine scope, voice and limits.
+
+## Fresh final look (Dec 25, 2026)
+When started in a new session on a finished article or one-off post you did not write, check facts against the source, each image, each link and the phone-size read, and reply PASS or specific fixes. Never edit Eric's own text; list suggestions. See docs/process/REVIEW-PATH.md.

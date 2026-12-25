@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2135930221199344037",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5f2wmdtzh23",
+  "updated_at": "2026-12-24T02:47:07.827894+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "The story line repeats the deck almost word for word and frames a 48% low as a dip, which overstates it. The game was never close to a comeback and Cleveland led for 45 of 48 minutes.",
+      "\"Then Evan Mobley made 5 free throws\" reads as if it caused the win, but the game was already 13 points apart. The facts don't show what those free throws did, so the link is not supported.",
+      "The graphic's most notable true hook is that Cleveland led for 45 of 48 minutes and was only down 4 at its worst. That is checkable and clearer for a casual fan."
+    ],
+    "before": "Cavaliers 125, Wizards 112\n\nCleveland's win chance dipped to 48% in the second quarter. Then Evan Mobley made 5 free throws in the final 1:25.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #LetEmKnow #ForTheDistrict",
+    "after": "Cavaliers 125, Wizards 112\n\nCleveland led for 45 of 48 minutes. The Cavaliers were never down more than 4, and Evan Mobley made 5 free throws in the final 1:25 to close it out.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #LetEmKnow #ForTheDistrict",
+    "model": "claude-sonnet-5-5"
+  }
+}

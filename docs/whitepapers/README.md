@@ -23,6 +23,7 @@ improvement list for each sport are in `review/nhl-findings.md`, `review/nba-fin
 | 9 | 3-2-1 standings | `build.py`, `history.py` | daily standings | [nhl-321-standings.md](nhl-321-standings.md) |
 | 10 | Tonight scenarios (exhaustive what-can-change) | `scenarios.py` | tonight bullets, Game of the Night stakes | [nhl-tonight-scenarios.md](nhl-tonight-scenarios.md) |
 | 11 | Game of the Night score | `gotn.py` | tonight card order and label | [nhl-game-of-the-night.md](nhl-game-of-the-night.md) |
+| 11b | Season simulation and playoff odds (pregame v3 chances, rating shifts TAU 0.2, NHL tiebreakers, best-of-seven bracket, playoff scale 1; regular season backtested on 16 mornings, playoff series and rounds on 2021-22 to 2024-25, Dec 23) | `nhl/game/season_sim.py`, `site/scripts/export/nhl_deep.py`, `site/public/app/nhl-sim.js` | site /nhl/playoffs/ and team pages (no posts) | [nhl-season-simulation.md](nhl-season-simulation.md), backtest [review/nhl-season-sim-backtest.md](review/nhl-season-sim-backtest.md) |
 
 ## NBA
 

@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2135928742933365126",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5f2m2ulgt2d",
+  "updated_at": "2026-12-24T02:41:13.870054+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "The 31% figure is wrong in context. The facts show Charlotte's low was 31% (low: 0.31 at Q1 1:20), but the graphic's pregame win chance is 37% for the Hornets, and the chart's 'Hornets low: 31%' is the lowest point. 'Our model gave Charlotte a 31% chance' is checkable but reads as a one-moment number. It should say it was their low point.",
+      "'Led for 45 of the 48 minutes' is checkable, but 'the 48 minutes' reads awkwardly, and the story repeats the deck almost word for word.",
+      "The story never says why to open the graphic. The Hornets won by 15 on a 17-point margin over expected shooting, and Brandon Miller scored 35, both checkable in the graphic."
+    ],
+    "before": "Hornets 129, Magic 114\n\nOur model gave Charlotte a 31% chance with 1:20 left in the first quarter. The Hornets led for 45 of the 48 minutes.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #HiveMentality #MakeItMagic",
+    "after": "Hornets 129, Magic 114\n\nCharlotte's win chance bottomed out at 31% early in the first quarter, then the Hornets led for 45 of 48 minutes. Brandon Miller scored 35 and Charlotte shot 53% to Orlando's 46%.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #HiveMentality #MakeItMagic",
+    "model": "claude-sonnet-5-5"
+  }
+}

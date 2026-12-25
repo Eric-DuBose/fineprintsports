@@ -1,0 +1,17 @@
+{
+  "x": "https://x.com/i/status/2135983291635573159",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5fgpo4gtj23",
+  "updated_at": "2026-12-24T06:17:59.643882+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Facts list Stephen Curry as out (pregame_injuries), yet the box score and deck show him scoring 32, so the injury list looks stale; the 32 points are checkable in the graphic and deck, so keep that.",
+      "'37% chance to win with 7:26 left in the first' is misleading: 37% is the Clippers' lowest win chance, a minor early dip when they were down 5. It reads like a big comeback and is not the real hook.",
+      "'still lost' is wrong in tone: it implies Curry's night should have won it, which edges toward deserved-to-win framing.",
+      "The graphic's own point is that the Clippers led for 41 of 48 minutes and held off a late push, which is the checkable hook; the comeback angle is not."
+    ],
+    "before": "Clippers 114, Warriors 109\n\nThe Clippers had a 37% chance to win with 7:26 left in the first. Stephen Curry scored 32 for Golden State and still lost.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #ClipperNation #DubNation",
+    "after": "Clippers 114, Warriors 109\n\nThe Clippers led for 41 of 48 minutes and were up 11 with 5:00 left. Golden State got no closer than 2 after that, even with Stephen Curry's 32 points.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #ClipperNation #DubNation",
+    "model": "claude-sonnet-5-5"
+  }
+}

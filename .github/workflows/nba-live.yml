@@ -14,6 +14,7 @@ on:
   schedule:
     - cron: "*/10 19-23 * * *"   # 2-7 PM ET (UTC-5): afternoon and early-evening finals
     - cron: "*/10 0-8 * * *"     # 7 PM-3 AM ET: the night slate
+    - cron: "*/20 11-16 * * *"   # 6 AM-noon ET: catch-up for a recap held overnight (X takes last night's recaps until noon)
   workflow_dispatch:
   pull_request:
     paths: ["nba/live.py", "nba/write_story.py", "nba/recap.py", "nba/models.py", "nba/parse.py", "nba/tonight.py", "nba/ref/replay_rates_*.json", "nba/data/xmargin.csv", "visual/cards.py", "visual/phone/nba_recap_cards.py", "visual/phone/recap_cards.py", ".github/workflows/nba-live.yml"]
@@ -32,6 +33,7 @@ jobs:
     timeout-minutes: 25
     outputs:
       next: ${{ steps.next.outputs.next }}
+      trouble: ${{ steps.trouble.outputs.list }}
     steps:
       - uses: actions/checkout@v4
         with:   # the newest main, not main as it was when this run was queued: else it rebuilds what the run before it just built
@@ -124,6 +126,25 @@ jobs:
         id: next
         if: github.event_name != 'pull_request'
         run: echo "next=$(python nba/live.py next-post)" >> "$GITHUB_OUTPUT"
+
+      - name: Any final without a recap?
+        id: trouble
+        if: github.event_name != 'pull_request'
+        run: |
+          L=$(python nba/live.py held)
+          [ ! -f publish.log ] || L="$L $(grep -E 'render failed|not in the season tables' publish.log || true)"
+          echo "list=$(echo "$L" | tr '\n' ' ' | sed 's/^ *//; s/ *$//' | cut -c1-900)" >> "$GITHUB_OUTPUT"
+
+  alarm:   # its own job, so a held game turns the run red without stopping the other games from posting
+    needs: build
+    if: needs.build.outputs.trouble != ''
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          L: ${{ needs.build.outputs.trouble }}
+        run: |
+          echo "::error title=NBA recap not built::$L (tried again on the next run)"
+          exit 1
 
   post:
     needs: build

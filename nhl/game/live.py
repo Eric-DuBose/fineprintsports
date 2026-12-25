@@ -13,6 +13,8 @@ import csv, datetime as dt, gzip, json, os, pathlib, pickle, re, shutil, subproc
 from zoneinfo import ZoneInfo
 
 HERE = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import card_prior  # noqa: E402
 ROOT = HERE.parents[1]
 DATA = HERE / "data"
 GFX = ROOT / "graphics/nhl/recaps"
@@ -135,6 +137,9 @@ def publish(ids):
             print(f"{gid}: render failed"); continue
         fr = run([sys.executable, "nhl/game/recap.py", gid, "--facts"] + flag, env)
         facts = json.loads(fr.stdout.strip().splitlines()[-1])
+        pre_src = facts.pop("pregame_source", "v2")
+        if pre_src != "card" and date >= card_prior.FROM:   # shows on the run page: the card and recap may differ
+            print(f"::warning::{gid}: no Tonight card number; the recap opens on pregame v2")
         sf = HERE / "stories" / f"{gid}.json"
         story = json.loads(sf.read_text()) if sf.exists() else {}
         x_text, bsky_text = caption(facts, story, pbp, gotn, style)
@@ -162,6 +167,7 @@ def publish(ids):
         from copyedit import compact
         cap = {"text": x_text, "text_bsky": bsky_text, "alt": alt[:1000], "game_id": gid, "png": f"{gid}.png",
                "facts": compact(facts), "headline": x_text.split("\n")[0],
+               "pregame_source": pre_src,
                "gotn": gotn, "status": ("held: " + ", ".join(bad)) if bad else "auto",
                "copy": "claude" if story.get("written_by", "").startswith("claude") else "automatic"}
         from visual.phone import recap_cards

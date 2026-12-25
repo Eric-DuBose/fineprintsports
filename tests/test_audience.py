@@ -1,0 +1,82 @@
+"""The audience scoreboard never passes Eric's $5 a month for X reads, and never touches X from a test or at a posting hour."""
+import csv, datetime as dt, pathlib, sys
+import pytest
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "social"))
+import audience as A
+
+TUE = dt.datetime(2026, 12, 29, 11, 40, tzinfo=dt.timezone.utc)   # 6:40 AM ET
+
+
+def test_every_record_has_a_type():
+    assert not [f.stem for f in (ROOT / "graphics/posted").glob("*.json") if A.kind(f.stem) == "Other"]
+    want = {"2026-12-22-standings": "NHL standings", "2026-12-22-nba-standings": "NBA standings", "nfl-2026_15_scorecard": "NFL Scorecard",
+            "nfl-2026_15_CHI_BUF_preview": "NFL single-game preview", "nfl-2026_15_CHI_BUF": "NFL recap", "nba-401909088": "NBA recap"}
+    assert {k: A.kind(k) for k in want} == want
+
+
+def test_five_weekly_reads_stay_under_the_cap():
+    rows, t, posts = [], dt.datetime(2027, 6, 1, 11, 0, tzinfo=dt.timezone.utc), 0   # June 2027 has five Tuesdays
+    while t.month == 6:
+        n, why = A.x_budget(t, rows)
+        rows.append(dict(date=str(t.date()), counted_usd=str(n * A.POST_READ + (A.USER_READ if n else 0)))); posts += n
+        t += dt.timedelta(days=7)
+    assert len(rows) == 5 and sum(float(r["counted_usd"]) for r in rows) <= A.CAP == 5
+    assert A.x_budget(t, rows)[0] == A.MAX_POSTS   # a new month starts over
+
+
+@pytest.mark.parametrize("hour", [15, 21, 0, 4])
+def test_x_is_left_alone_at_posting_hours(hour):
+    assert A.x_budget(TUE.replace(hour=hour), [])[0] == 0
+
+
+def test_x_is_read_once_a_week():
+    assert A.x_budget(TUE, []) == (A.MAX_POSTS, "")
+    assert A.x_budget(TUE, [dict(date="2026-12-29", counted_usd="0")])[0] == 0
+
+
+def test_window_is_seven_settled_days():
+    s, e = A.window(TUE)
+    assert (str(s.date()), str(e.date())) == ("2026-12-21", "2026-12-28") and TUE - e > dt.timedelta(days=1)
+
+
+def fake_x(monkeypatch, per_page):
+    seen = []
+    def get(url, headers=None, **q):
+        seen.append((url, q))
+        if url.endswith("/users/me"): return {"data": {"id": "7", "public_metrics": {"followers_count": 100}}}
+        m = dict(impression_count=50, like_count=2, reply_count=1, retweet_count=0, quote_count=0)
+        return {"data": [{"id": f"{len(seen)}{i}", "public_metrics": m} for i in range(min(per_page, q["max_results"]))], "meta": {"next_token": "t"}}
+    monkeypatch.setattr(A, "get", get); return seen
+
+
+def test_x_read_stops_at_the_number_it_was_given(monkeypatch):
+    seen = fake_x(monkeypatch, 100); billed = []
+    rows, fol, more = A.x_read(*A.window(TUE), {}, 130, {}, lambda p, u: billed.append((p, u)))
+    assert len(rows) == 130 and more and fol == 100 and billed == [(0, 1), (100, 0), (30, 0)]
+
+
+def test_a_failed_read_is_still_counted(monkeypatch, tmp_path):
+    monkeypatch.setattr(A, "DATA", tmp_path / "d"); monkeypatch.setattr(A, "LOGS", tmp_path / "l")
+    import post
+    monkeypatch.setattr(post, "x_token", lambda: ("acc", None))
+    monkeypatch.setattr(A, "get", lambda *a, **k: (_ for _ in ()).throw(RuntimeError("down")))
+    assert A.main(["--now", TUE.isoformat()]) == 1
+    row = list(csv.DictReader((tmp_path / "d/x_spend.csv").open()))[0]
+    assert float(row["counted_usd"]) == A.USER_READ
+    assert "Not read: RuntimeError: down" in (tmp_path / "l/2026-12-29.md").read_text()
+
+
+def test_the_report_names_best_and_weakest_types_only_with_enough_posts():
+    row = lambda k, v: dict(id="1", kind=k, views=v, likes=1, replies=0, reposts=0)
+    text = "\n".join(A.section("X", [row("NHL recap", 100)] * 5 + [row("NBA recap", 40)] * 6 + [row("NFL Scorecard", 9000)], 120, ("2026-12-22", 100)))
+    assert "Followers: 120 (+20 since 2026-12-22)" in text
+    assert "Best: NHL recap (100" in text and "Weakest: NBA recap (40)" in text
+
+
+def test_our_own_thread_replies_are_not_counted_as_the_audience(monkeypatch, tmp_path):
+    (tmp_path / "graphics/posted").mkdir(parents=True); monkeypatch.setattr(A, "ROOT", tmp_path)
+    (tmp_path / "graphics/posted/nhl-preview-1.json").write_text('{"x": ["https://x.com/i/status/1", "https://x.com/i/status/2"], "bluesky": "https://b/post/z"}')
+    T = A.records()
+    assert T == {"1": ("NHL preview", 1), "2": ("NHL preview", 0), "z": ("NHL preview", 0)}
+    assert A.row("1", T, 10, 0, 1, 0)["replies"] == 0 and A.row("2", T, 10, 0, 1, 0)["replies"] == 1 and A.row("9", T, 1, 0, 2, 0)["kind"] == A.OWN

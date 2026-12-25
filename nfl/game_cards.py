@@ -1,4 +1,5 @@
-"""Single-game NFL preview cards: the Game of the Week plus Thursday, Sunday and Monday night (Eric, Dec 24 2026). Run by
+"""Single-game NFL preview cards: the Game of the Week, Thursday, Sunday and
+Monday night, and every Saturday and holiday game (Eric, Dec 25 2026). Run by
 .github/workflows/nfl-game-cards.yml. Design and wording: visual/phone/nfl_game_cards.py.
 
     python nfl/game_cards.py due                  # prints the game id to build now, or nothing
@@ -43,13 +44,25 @@ def posted_week(week):
     return None
 
 
+def holiday(day):
+    """The name of the holiday on this date, or None: Thanksgiving and the Friday after, Christmas Eve and Day, New Year's Eve and Day."""
+    d = pd.Timestamp(day)
+    thursday = d - pd.Timedelta(days=1) if d.weekday() == 4 else d
+    if d.month == 11 and d.weekday() in (3, 4) and 22 <= thursday.day <= 28: return "Thanksgiving"
+    return {(12, 24): "Christmas Eve", (12, 25): "Christmas", (12, 31): "New Year's Eve", (1, 1): "New Year's Day"}.get((d.month, d.day))
+
+
 def featured(g, week):
-    """[(game_id, why)] in kickoff order: the Game of the Week, and the last game on Thursday, Sunday and Monday nights."""
+    """[(game_id, why)] in kickoff order: the Game of the Week, the last game on Thursday, Sunday and Monday nights,
+    and every Saturday and holiday game (Eric, Dec 25)."""
     w = g[g.week == week].sort_values(["gameday", "gametime"]); P = posted_week(week); out = {}
     if P: out[P["cards"]["gotw"]["game_id"]] = "Game of the Week"
     for day, name in ((3, "Thursday night"), (6, "Sunday night"), (0, "Monday night")):
         x = w[(pd.to_datetime(w.gameday).dt.weekday == day) & (w.gametime >= "19:00")]
         if len(x): out.setdefault(x.iloc[-1].game_id, name)
+    for r in w.itertuples():
+        name = holiday(r.gameday) or ("Saturday" if pd.Timestamp(r.gameday).weekday() == 5 else None)
+        if name: out.setdefault(r.game_id, name)
     return [(i, out[i]) for i in w.game_id if i in out]
 
 

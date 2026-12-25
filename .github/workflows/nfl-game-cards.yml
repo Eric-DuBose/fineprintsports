@@ -1,4 +1,4 @@
-# Single-game NFL previews, four phone cards: the Game of the Week plus Thursday, Sunday and Monday night (Eric, Dec 24 2026).
+# Single-game NFL previews, four phone cards: the Game of the Week, Thursday, Sunday and Monday night, and every Saturday and holiday game (Eric, Dec 25 2026).
 # Code: nfl/game_cards.py (which game, when, numbers, checks), visual/phone/nfl_game_cards.py (design and wording).
 # Posts about 3 hours before kickoff; a 1 PM game at 11:30 AM ET. Looks every half hour, so a late or failed run is retried until 30 minutes before kickoff.
 # Nothing posts before nfl/game_cards.py LIVE_FROM. Any failed check (late scores, layout, caption, a pick that moved) turns the run red.

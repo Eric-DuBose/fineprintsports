@@ -50,7 +50,7 @@ def test_quarterback_note():
 
 @pytest.fixture
 def week(monkeypatch, tmp_path):
-    rows = [("HOU_PHI", "2026-12-24", "20:15"), ("BUF_DEN", "2026-12-25", "16:30"), ("SF_KC", "2026-12-27", "16:25"), ("JAX_DAL", "2026-12-27", "20:20"), ("TB_ATL", "2026-12-27", "13:00"), ("NYG_DET", "2026-12-28", "20:15")]
+    rows = [("HOU_PHI", "2026-12-24", "20:15"), ("GB_CHI", "2026-12-25", "13:00"), ("BUF_DEN", "2026-12-25", "16:30"), ("LA_SEA", "2026-12-25", "20:15"), ("CIN_IND", "2026-12-26", "16:30"), ("WAS_MIN", "2026-12-26", "20:00"), ("SF_KC", "2026-12-27", "16:25"), ("JAX_DAL", "2026-12-27", "20:20"), ("TB_ATL", "2026-12-27", "13:00"), ("NYG_DET", "2026-12-28", "20:15")]
     g = pd.DataFrame([dict(game_id=f"2026_16_{a}", season=2026, game_type="REG", week=16, gameday=d, gametime=t, away_team=a.split("_")[0], home_team=a.split("_")[1], home_score=None, away_score=None) for a, d, t in rows])
     f = tmp_path / "games.csv"; g.to_csv(f, index=False); (tmp_path / "graphics/posted").mkdir(parents=True)
     monkeypatch.setattr(C, "ROOT", tmp_path); monkeypatch.setattr(C, "LIVE_FROM", "2026-12-25")
@@ -59,9 +59,10 @@ def week(monkeypatch, tmp_path):
 
 def test_the_right_games_at_the_right_time(week, tmp_path, monkeypatch):
     import weekly as W
-    assert [i[8:] for i, _ in C.featured(W.load(week), 16)] == ["HOU_PHI", "BUF_DEN", "JAX_DAL", "NYG_DET"]
+    assert [i[8:] for i, _ in C.featured(W.load(week), 16)] == ["HOU_PHI", "GB_CHI", "BUF_DEN", "LA_SEA", "CIN_IND", "WAS_MIN", "JAX_DAL", "NYG_DET"]   # + Christmas and Saturday
     at = lambda s: C.due(dt.datetime.fromisoformat(s).replace(tzinfo=C.ET), week)
-    assert at("2026-12-25T12:30") is None and at("2026-12-25T12:50") == "2026_16_BUF_DEN" == at("2026-12-25T15:55") and at("2026-12-25T16:05") is None
+    assert at("2026-12-25T11:00") == "2026_16_GB_CHI" and at("2026-12-25T12:35") is None and at("2026-12-25T12:50") == "2026_16_BUF_DEN" == at("2026-12-25T15:55") and at("2026-12-25T16:05") is None
+    assert at("2026-12-25T17:15") == "2026_16_LA_SEA" and at("2026-12-26T13:30") == "2026_16_CIN_IND" and at("2026-12-26T17:00") == "2026_16_WAS_MIN"
     assert at("2026-12-24T17:10") is None                                          # before it went live
     assert at("2026-12-27T11:30") is None and at("2026-12-27T17:00") == "2026_16_JAX_DAL"
     (tmp_path / "graphics/posted/nfl-2026_16_BUF_DEN_preview.json").write_text(json.dumps({"x": "u", "bluesky": "u"})); assert at("2026-12-25T13:30") is None
@@ -77,6 +78,7 @@ def test_watch_reports_a_missing_preview(week, tmp_path, monkeypatch):
     import watch
     monkeypatch.setattr(watch, "ROOT", tmp_path); G = pd.read_csv(week); now = lambda h, m: dt.datetime(2026, 12, 25, h, m, tzinfo=watch.ET)
     look = lambda t: watch.nfl_game_cards(t, t.date(), G)
+    (tmp_path / "graphics/posted/nfl-2026_16_GB_CHI_preview.json").write_text(json.dumps({"x": "u", "bluesky": "u"}))
     assert look(now(13, 40)) == [] and "BUF at DEN (Game of the Week) is not on X and Bluesky (due by 13:30 ET)" in look(now(13, 55))[0]
 
 
@@ -107,3 +109,8 @@ def test_injuries_need_the_final_report_and_match_on_ids(tmp_path):
 def test_no_injury_box_without_a_final_report():
     page, alt = V.cards(D(injuries=None))[1]
     assert "Injury report" not in page and "njur" not in alt
+
+
+def test_holidays():
+    assert [C.holiday(d) for d in ("2026-11-26", "2026-11-27", "2026-12-24", "2026-12-25", "2027-01-01")] == ["Thanksgiving", "Thanksgiving", "Christmas Eve", "Christmas", "New Year's Day"]
+    assert not any(C.holiday(d) for d in ("2026-11-19", "2026-11-20", "2026-12-27", "2027-01-02"))

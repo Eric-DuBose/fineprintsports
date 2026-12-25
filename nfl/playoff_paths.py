@@ -314,10 +314,15 @@ def draw(team, groups, outdir, season, M):
         pg = b.new_page(viewport={"width": 1080, "height": 800}, device_scale_factor=2)
         pages = []
         for title, branches in groups:   # a tall tree is unreadable on a phone: one image per own-record line
-            if len(branches) > 1 and sum(_leaves(t) for _, t, _ in branches) > 14:
-                pages += [(title, [x], branches) for x in branches]
-            else:
-                pages.append((title, branches, branches))
+            chunk, size = [], 0
+            for x in branches:   # neighbors share an image until it holds more than 14 endings
+                n = _leaves(x[1])
+                if chunk and size + n > 14:
+                    pages.append((title, chunk, branches))
+                    chunk, size = [], 0
+                chunk.append(x)
+                size += n
+            pages.append((title, chunk, branches))
         for k, (title, branches, group) in enumerate(pages, 1):
             title = title or f"{NICK[team]} playoff paths"
             own = [i for i, x in enumerate(season.games) if team in (x.home_team, x.away_team)]

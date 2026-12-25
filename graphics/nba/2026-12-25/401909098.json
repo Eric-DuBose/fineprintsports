@@ -1,0 +1,113 @@
+{
+ "text": "Celtics 131, Heat 85\n\nOur model had Boston at a 75% chance before tip. Its lowest win chance in the game was still 72%. Jayson Tatum had 30 points and 9 assists.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #DifferentHere #HeatNation",
+ "alt": "The Fine Print NBA recap: Celtics 131, Heat 85. Win-chance chart with the biggest swings, how rare the game was this season, how often each team wins with average shooting, how rare the game was, a court map of where the points came from, and each team's rotation. Boston led for 47 of 48 minutes and won 131-85. Its 17-0 run ran from the second quarter into the third, and Jayson Tatum finished with 30 points and 9 assists.",
+ "gotn": false,
+ "facts": {
+  "game": "401909098",
+  "date": "2026-12-25",
+  "score": {
+   "BOS": 131,
+   "MIA": 85
+  },
+  "pregame_home": 0.75,
+  "pregame_margin_home": 8,
+  "pregame_injuries": {
+   "BOS": [],
+   "MIA": []
+  },
+  "low": [
+   0.7179606868268192,
+   "Q1 10:49",
+   -2
+  ],
+  "four_factors": {
+   "efg": 31.89047937311737,
+   "tovr": 5.168249340582326,
+   "orbr": 8.874799264447697,
+   "ftr": -1.812369251599077
+  },
+  "fine_print_margin": {
+   "team": "BOS",
+   "points": 12.6
+  },
+  "luck3": {
+   "BOS": 12.763522640512122,
+   "MIA": -8.029893698243965
+  },
+  "luckft": {
+   "BOS": -1.234817549258901,
+   "MIA": -0.08119725501619257
+  },
+  "win": "BOS",
+  "lose": "MIA",
+  "how_rare": {
+   "p_low": "Celtics down 2 with 10:49 left in the first, their biggest deficit.",
+   "p_late": "Celtics up 41 with 5:00 left. Heat never cut into it.",
+   "p_big": "Jayson Tatum's 25‑foot three with 2:53 left in the first. Celtics: 85% to 89%.",
+   "p_swing": "2 lead changes and no ties. Celtics led for 47 of 48 minutes."
+  },
+  "nick": {
+   "BOS": "Celtics",
+   "MIA": "Heat"
+  },
+  "gotn": false,
+  "records": {
+   "BOS": "23-8",
+   "MIA": "20-11"
+  },
+  "line_scores": {
+   "BOS": "33|27|33|38",
+   "MIA": "24|17|18|26"
+  },
+  "biggest_runs": [
+   "17-0 BOS Q2 1:15 to Q3 7:53",
+   "9-0 BOS Q3 6:51 to Q3 5:41",
+   "8-0 BOS Q1 10:34 to Q1 8:40"
+  ],
+  "cold_spells": {
+   "BOS": [
+    4,
+    "Q1 8:08",
+    "Q1 7:15"
+   ],
+   "MIA": [
+    11,
+    "Q2 0:58",
+    "Q3 5:49"
+   ]
+  },
+  "expected_points": {
+   "BOS": 111.4,
+   "MIA": 98.7
+  },
+  "rarity_top_pct": {
+   "p_low": 93.2,
+   "p_late": 98.9,
+   "p_big": 92.9,
+   "p_swing": 93.6
+  },
+  "deck": "Boston led for 47 of 48 minutes and won 131-85. Its 17-0 run ran from the second quarter into the third, and Jayson Tatum finished with 30 points and 9 assists.",
+  "kicker": "Boston's 17-0 run broke open a close game"
+ },
+ "headline": "Celtics 131, Heat 85",
+ "png": "NBA Recap MIA at BOS.png",
+ "status": "auto",
+ "cards": [
+  {
+   "png": "cards/401909098_1.png",
+   "alt": "Celtics 131, Heat 85. Boston led for 47 of 48 minutes and won 131-85. Its 17-0 run ran from the second quarter into the third, and Jayson Tatum finished with 30 points and 9 assists. Win chance by minute, Celtics low 72%. Deserved to win: 80% Celtics, if both teams shot at average rates. Expected: Celtics by 13. Final: Celtics by 46. Best games: Jayson Tatum 30 pts, 4 reb, 9 ast; Derrick White 20 pts, 6 reb, 2 ast."
+  },
+  {
+   "png": "cards/401909098_2.png",
+   "alt": "Celtics 131, Heat 85. Court map of where the points came from. Celtics: at the rim 22, other twos 34, corner threes 18, other threes 45, free throws 12. Heat: at the rim 12, other twos 18, corner threes 9, other threes 30, free throws 16."
+  },
+  {
+   "png": "cards/401909098_3.png",
+   "alt": "Celtics 131, Heat 85. The four biggest swings, with the Celtics win chance before and after: Q1 11:27, Paul George makes a 24-foot three, 76% to 80%; Q1 10:49, Giannis Antetokounmpo makes a 25-foot three, 76% to 72%; Q1 10:34, Jordan Walsh makes a 23-foot three, 72% to 76%; Q1 2:53, Jayson Tatum makes a 25-foot three, 85% to 89%."
+  },
+  {
+   "png": "cards/401909098_4.png",
+   "alt": "Celtics 131, Heat 85. Deserved to win: 80% Celtics, if both teams shot at average rates. Expected: Celtics by 13. Final: Celtics by 46. Expected points: Celtics 111, Heat 99. 33-point shooting swing to the Celtics, bigger than in 99% of games."
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+# Pulls the shifts of every finished NHL game (nhl/holiday/fetch_shifts.py) for season line sheets and commits them to the
+# branch that ran it. Posts nothing, uses no secrets and makes no paid calls.
+name: NHL season shifts
+
+on:
+  push:
+    branches: ["claude/**"]
+    paths: ["nhl/holiday/fetch_shifts.py", ".github/workflows/nhl-season-shifts.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q pandas numpy scikit-learn
+      - run: python3 nhl/holiday/fetch_shifts.py
+      - name: Commit data
+        run: |
+          git config user.name "fineprint-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add nhl/holiday/data
+          git commit -m "NHL season shifts [skip ci]" || exit 0
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"

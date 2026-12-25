@@ -109,7 +109,7 @@
   "name": "NHL Preview 1: The Pick",
   "group": "NHL",
   "state": "live",
-  "what": "Modeled winner, win chance, likeliest final, and every final per 100 simulated games.",
+  "what": "Modeled winner, win chance, projected final, and every final per 100 simulated games.",
   "script": "visual/phone/nhl_preview_cards.py",
   "runs": "nhl-preview.yml",
   "size": [

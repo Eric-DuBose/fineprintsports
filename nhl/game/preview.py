@@ -17,9 +17,11 @@ Score simulation (new, for review by the Statistician):
      scoring pace, first goal wins, split by the two rates; still tied, a shootout at 50/50.
   4. Empty-net goals: the leader adds 0, 1 or 2 by the regulation margin (1, 2, 3+), with the shares seen in the last
      three seasons. Tied cells of the regulation score are raised so league-average teams tie as often as the data.
-  10,000 runs with a fixed seed. The projected final is the most frequent final score in the runs.
+  10,000 runs with a fixed seed. The projected final is one seeded draw from the runs where the modeled winner wins by 1 to
+  3 goals with 8 or fewer total goals (Eric, Dec 13: too many 3-2s when the pick was always the most frequent score). The
+  most frequent score stays in the facts as most_common, and the score grid shows every final.
 """
-import argparse, json, pathlib, pickle, sys
+import argparse, json, pathlib, pickle, sys, zlib
 import numpy as np, pandas as pd
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 import xg, pregame, pregame_v3
@@ -258,6 +260,20 @@ def sim(lh, la, n, rng, infl, en):
     return hg, ag, hw, dec
 
 
+def draw_final(hg, ag, hw, p_home, date, away, home):
+    """The projected final "home-away" (Eric, Dec 13): one draw, weighted by how often each score came up, from the sims
+    where the modeled winner wins by 1 to 3 goals with 8 or fewer total goals. Seeded by date and teams, so the same
+    inputs give the same score (the posted card reads the saved facts.json). The pick never loses or wins by a blowout."""
+    home_pick = round(p_home, 4) >= .5   # same rounding the cards use to name the pick
+    margin = (hg - ag) if home_pick else (ag - hg)
+    ok = np.flatnonzero((margin >= 1) & (margin <= 3) & (hg + ag <= 8))
+    if ok.size:
+        j = int(np.random.default_rng([SEED, zlib.crc32(f"{date}|{away}|{home}".encode())]).choice(ok))
+        return f"{hg[j]}-{ag[j]}"
+    # practically unreachable (about 40% of sims qualify): the winner's most common score
+    return pd.Series([f"{h}-{a}" for h, a, w in zip(hg, ag, hw) if w == home_pick]).value_counts().index[0]
+
+
 def p_home_analytic(lh, la, infl):
     """Home win chance of the sim, exactly (empty-net goals never change the winner)."""
     J = reg_pmf(lh, la, infl)
@@ -477,6 +493,10 @@ def build(away, home, date, standings, starters=None):
     finals = pd.Series([f"{h}-{a}" for h, a in zip(hg, ag)]).value_counts()
     top = finals.index[0]; th, ta = map(int, top.split("-"))
     w_home = hw.mean()
+    pick_final = draw_final(hg, ag, hw, p_home, date, away, home)
+    pick_final_any = pick_final   # kept for older readers; a coin-flip pick shows the same score
+    h_, a_ = map(int, pick_final.split("-"))
+    pick_final_pct = round(100 * float(((hg == h_) & (ag == a_)).mean()), 1)   # share of ALL sims at this exact score
     win_scores = pd.Series([f"{h}-{a}" for h, a, w in zip(hg, ag, hw) if w == (w_home >= .5)]).value_counts()
     sim_out = dict(n=N_SIMS, seed=SEED, home_win=round(float(w_home), 4), model_home_win=round(p_home, 4),
                    lam_home=round(float(lh), 3), lam_away=round(float(la), 3), tilt=round(float(k), 4),
@@ -486,6 +506,7 @@ def build(away, home, date, standings, starters=None):
                    ot_share=round(float((dec != "REG").mean()), 4), so_share=round(float((dec == "SO").mean()), 4),
                    mean_home=round(float(hg.mean()), 2), mean_away=round(float(ag.mean()), 2),
                    mean_total=round(float((hg + ag).mean()), 2), median_total=float(np.median(hg + ag)),
+                   pick_final=pick_final, pick_final_any=pick_final_any, pick_final_pct=pick_final_pct,
                    most_common=top, most_common_pct=round(100 * finals.iloc[0] / N_SIMS, 1),
                    top5=[(s_, round(100 * c / N_SIMS, 1)) for s_, c in finals.head(6).items()],
                    winner_top=win_scores.index[0], winner_top_pct=round(100 * win_scores.iloc[0] / N_SIMS, 1),

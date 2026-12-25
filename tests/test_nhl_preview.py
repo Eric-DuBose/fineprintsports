@@ -139,3 +139,24 @@ def test_a_goalie_with_too_few_games_to_rank_does_not_stop_the_preview():
     assert "too few games to rank" in K.alts(p, dict(little_keys=WT.LITTLE[:8]))["goalies"]
     page = K.goalies_card(p, dict(v2_goalies_title="T"), dict(goalies=dict(CBJ=[1.0] * 9, VGK=[2.0] * 9)), "")
     assert "None" not in page and "4th" in page
+
+
+def test_projected_final_is_a_normal_win_for_the_pick_and_repeats():
+    """Eric, Dec 13: a drawn score, never a loss or a blowout for the pick, and the same inputs give the same one."""
+    import numpy as np, preview
+    rng = np.random.default_rng(1)
+    hg, ag = rng.poisson(3.2, 5000), rng.poisson(2.9, 5000)
+    for p_home, sign in ((.62, 1), (.38, -1)):
+        seen = set()
+        for i in range(40):
+            h, a = map(int, preview.draw_final(hg, ag, hg > ag, p_home, "2026-12-27", "AAA", f"B{i}").split("-"))
+            assert 1 <= sign * (h - a) <= 3 and h + a <= 8
+            seen.add((h, a))
+        assert len(seen) > 3
+    args = (hg, ag, hg > ag, .62, "2026-12-27", "AAA", "BBB")
+    assert preview.draw_final(*args) == preview.draw_final(*args)
+
+
+def test_pick_card_does_not_call_the_drawn_score_likeliest():
+    src = (ROOT / "visual/phone/nhl_preview_cards.py").read_text()
+    assert "Likeliest final" not in src and "Projected final" in src

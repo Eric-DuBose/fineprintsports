@@ -93,7 +93,7 @@ Weekly, Tuesday 11:00 AM ET, regular season only; the playoff version needs its 
 
 ## NHL game preview phone cards (picked by Eric Dec 22 2026)
 - One post, four cards, his order: the pick, little things, where they rank, the goalies (`visual/phone/nhl_preview_cards.py`).
-- The pick prints the number of finals per 100 simulated games in a 0 to 7 grid, darker where likelier, with the likeliest final boxed.
+- The pick prints the number of finals per 100 simulated games in a 0 to 7 grid, darker where likelier, with the projected final boxed. The projected final is one simulated game the pick wins (by 1 to 3 goals, 8 or fewer total), so it is never labeled likeliest.
 - The goalies may be expected starters if the card says so. With fewer than three starts for either one, the post goes with three cards.
 - Alt text is written from the facts by code, so it always matches the card.
 

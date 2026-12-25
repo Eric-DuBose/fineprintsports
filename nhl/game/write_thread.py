@@ -54,6 +54,8 @@ The preview is one post carrying four cards, in this order: pick, little, ladder
   about the pick and nothing about how it is made: never "model", "simulated", "sims", "10,000", "win probability",
   "expected goals", "xG", "percent chance". On the cards it is "our pick", never "my". Plain hockey words a casual fan uses
   (chances, good looks, finishing, power play, kills, saves); no stat jargon.
+Win chance: always the whole percent of sim.model_home_win (home) or 1 minus it (away). Projected final score: sim.pick_final
+(one seeded draw from simulated games the pick wins by 1 to 3 goals; it is not the most likely score, so never call it that).
 Never say "deserve". Home team is listed second ("X at Y").
 
 """ + HUMAN_RULES + "\n" + STORY_RULES)

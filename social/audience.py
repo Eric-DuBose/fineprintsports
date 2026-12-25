@@ -25,7 +25,7 @@ CAP, POST_READ, USER_READ, MAX_POSTS = 5.00, 0.005, 0.010, 200   # dollars a mon
 DAYS, SETTLE = 7, 2
 MIN_POSTS = 5   # a type needs this many posts before it can be called best or worst
 KINDS = [  # record name in graphics/posted, post type; the first match wins
-    (r"^promo-", "Substack promo"), (r"_scorecard$", "NFL Scorecard"), (r"^nfl-.*_preview$", "NFL single-game preview"),
+    (r"^(promo|scheduled-substack)-", "Substack promo"), (r"_scorecard$", "NFL Scorecard"), (r"^nfl-.*_preview$", "NFL single-game preview"),
     (r"^nfl-", "NFL recap"), (r"^nhl-preview-", "NHL preview"), (r"^nhl-game-", "NHL recap"), (r"^nba-", "NBA recap"),
     (r"-nba-standings$", "NBA standings"), (r"-nba-tonight$", "NBA Tonight"), (r"-nfl-standings$", "NFL standings"),
     (r"-nfl-schedule$", "NFL weekly preview"), (r"-nfl-odds$", "NFL Super Bowl odds"), (r"-nfl-clinch$", "NFL clinch card"),

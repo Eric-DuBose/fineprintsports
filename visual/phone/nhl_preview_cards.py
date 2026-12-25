@@ -75,13 +75,12 @@ def pick_card(p, C, G, eb):
     when = C["when"].split(" · ")[1] if " · " in C["when"] else C["when"]
     even = round(p.wp) == 50
     sh, sa = p.final
-    share = round(100 * G[sa][sh] / p.S["n"])
     if even:
         side = '<div class="k">Our pick</div><div class="v">Too close<br>to call</div><div class="n">50-50 in 10,000 simulated games</div>'
     else:
         side = (f'<div class="k">Modeled winner</div><div style="margin:4px 0 0 -8px">{x.logo(p.w, 44)}</div><div class="v" style="font-size:{fit(18, p.nm(p.w), NICK[p.w])}px">{p.col(p.w, f"{p.nm(p.w)}<br>{NICK[p.w]}")}</div><div class="v">{p.col(p.w, f"{p.wp:.1f}%")}</div>'
-                f'<div class="k" style="margin-top:18px">Likeliest final</div><div class="v" style="font-size:{fit(23, p.nm(p.a) + " 0", p.nm(p.h) + " 0")}px">{p.final_line().replace(", ", "<br>")}</div>'
-                f'<div class="n">{share} of every 100 games</div>')
+                f'<div class="k" style="margin-top:18px">Projected final</div><div class="v" style="font-size:{fit(23, p.nm(p.a) + " 0", p.nm(p.h) + " 0")}px">{p.final_line().replace(", ", "<br>")}</div>'
+                f'<div class="n">One simulated<br>game our pick<br>wins</div>')
     body = (f'<h1 style="font-size:29px;margin-top:10px">{C["headline_card"]}</h1>'
             f'<div class="when">{p.nm(p.a)} {p.T[p.a]["record"]} at {p.nm(p.h)} {p.T[p.h]["record"]} · {esc(when)}</div>'
             f'<div class="deck" style="font-size:18px;line-height:1.25">{C["v2_pick_line"]}</div>'
@@ -163,7 +162,7 @@ def alts(p, C):
     """Alt text written from the facts, so it always says what the card shows."""
     a, h = p.a, p.h; name = lambda t: p.T[t]["name"]; M = {t: p.T[t]["metrics"] for t in (a, h)}; sh, sa = p.final
     rk = lambda r: f" ({ordinal(r)})" if r else ""
-    pick = "Too close to call, 50-50" if round(p.wp) == 50 else f"Modeled winner: {name(p.w)}, {p.wp:.1f}%. Likeliest final: {name(p.w)} {max(sh, sa)}-{min(sh, sa)}"
+    pick = "Too close to call, 50-50" if round(p.wp) == 50 else f"Modeled winner: {name(p.w)}, {p.wp:.1f}%. Projected final, one simulated game our pick wins: {name(p.w)} {max(sh, sa)}-{min(sh, sa)}"
     num = lambda k, m: f'{m["season"]:+.1f}' if k == "gsax" else f'{m["season"]:.1f}%'
     out = {"pick": f'{name(a)} {p.T[a]["record"]} at {name(h)} {p.T[h]["record"]}. {pick}. Grid of every final score per 100 simulated games.',
            "little": f"This season, {name(a)} then {name(h)}, with league rank. " + "; ".join(

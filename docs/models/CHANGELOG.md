@@ -18,6 +18,16 @@ Format:
 
 ---
 
+## 2026-12-25 · NHL preview projected final: display rule · PR 132
+- Change: the projected final is one seeded draw from the sims the modeled winner wins by 1 to 3 goals (8 or fewer total),
+  in place of the most common score. Win chances and the score grid are unchanged, so no version bump.
+- Why: Eric (Dec 13): too many previews showed 3-2.
+- Evidence: 17 games on Dec 11 and 12, 3-2 as the pick went from 14 to 3. Exact-score hit chance falls from about 7% to
+  4.5%, picks average about a goal under the model's mean total, and margins of 4 or more never show.
+- Review: Model Reviewer PASS WITH CONDITIONS (code conditions fixed). Eric OK: Dec 14 by card, merge Dec 25.
+- Posts affected: NHL game preview pick card and its alt text.
+- Rolled back if: Eric wants the most common score back.
+
 ## 2026-12-24 · NHL recap: puck-drop win chance is the card's posted number · PR 235
 - Change: the recap's live win probability starts from the win chance the Tonight card posted (nhl/game/card_prior.py
   reads nhl_pregame_ledger.csv) in place of pregame v2. The live model itself is not refit. With no card row it falls

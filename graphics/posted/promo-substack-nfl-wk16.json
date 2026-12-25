@@ -1,0 +1,18 @@
+{
+  "x": "https://x.com/i/status/2136258954610999521",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5hdwcv4rd2q",
+  "updated_at": "2026-12-25T00:33:20.872272+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Jargon: \"net efficiency\" is a model term, and the story says \"ranks 21st\" without saying what is ranked, so a casual fan can't tell what it means.",
+      "\"My model\" is first person, but house voice is neutral and the model is mentioned plainly as \"our model\".",
+      "Three sentences with one point each is fine, but the story runs about 200 characters and should be one or two short sentences. The Rams' 8-6 record is checkable, but the \"behind\" comparison is a stretch because the graphic shows the Rams 8th and Denver 10th in the Fine Print ranking.",
+      "Graphic table is faded and shows Denver nowhere, so the 10th rank rests on the facts file only, which is acceptable.",
+      "The Christmas Day hook (Bills at Broncos, 4:30 PM ET) is the best reason to open the post and is missing from the story."
+    ],
+    "before": "Denver is 11-3 and 8-0 in one-score games. Through three quarters, it ranks 21st.\n\nMy model still has the Broncos 10th, behind the 8-6 Rams. The case, and every Week 16 pick, is in the new Fine Print.\n\n#GoBills #BroncosCountry",
+    "after": "Denver is 11-3 and 8-0 in one-score games, but our model still has the Broncos 10th. Bills at Broncos is Friday at 4:30 PM ET. Every Week 16 pick is in the new Fine Print.\n\n#GoBills #BroncosCountry",
+    "model": "claude-sonnet-5-5"
+  }
+}

@@ -1,0 +1,146 @@
+{
+ "text": "Spurs 93, Knicks 91\n\nThe Spurs led for 41 of 48 minutes. Their win chance was 70% with 1:03 left in the fourth, and Victor Wembanyama's three pushed it to 94%.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #PorVida #NewYorkForever",
+ "alt": "The Fine Print NBA recap: Spurs 93, Knicks 91. Win-chance chart with the biggest swings, how rare the game was this season, how often each team wins with average shooting, how rare the game was, a court map of where the points came from, and each team's rotation. Victor Wembanyama scored 41 points, and the Spurs led for 41 of 48 minutes. Their win chance was 70% before his 24-foot three with 1:03 left in the fourth and 94% after it.",
+ "gotn": false,
+ "facts": {
+  "game": "401909097",
+  "date": "2026-12-25",
+  "score": {
+   "NY": 91,
+   "SA": 93
+  },
+  "pregame_home": 0.42,
+  "pregame_margin_home": -2,
+  "pregame_injuries": {
+   "NY": [],
+   "SA": [
+    [
+     "De'Aaron Fox",
+     "out",
+     1
+    ]
+   ]
+  },
+  "low": [
+   0.4121159715460687,
+   "Q1 6:57",
+   7
+  ],
+  "swings": [
+   [
+    "Q3 5:10",
+    "Victor Wembanyama makes free throw flagrant 1 of 2",
+    -0.094
+   ],
+   [
+    "Q4 2:41",
+    "Stephon Castle shooting foul",
+    0.156
+   ],
+   [
+    "Q4 2:25",
+    "Jordan Clarkson personal foul",
+    -0.084
+   ],
+   [
+    "Q4 1:46",
+    "Jalen Brunson lost ball turnover (Stephon Castle steals)",
+    -0.103
+   ],
+   [
+    "Q4 1:03",
+    "Victor Wembanyama makes 24-foot three point jumper",
+    -0.247
+   ]
+  ],
+  "four_factors": {
+   "efg": -7.916669716919938,
+   "tovr": 1.9512488963801025,
+   "orbr": -0.2147156904004845,
+   "ftr": 4.1414019825851085
+  },
+  "fine_print_margin": {
+   "team": "SA",
+   "points": 6.4
+  },
+  "luck3": {
+   "NY": -12.97355430183357,
+   "SA": -9.722143864598024
+  },
+  "luckft": {
+   "NY": -0.23507186857778528,
+   "SA": -0.37686313637423297
+  },
+  "win": "SA",
+  "lose": "NY",
+  "how_rare": {
+   "p_low": "Spurs down 7 with 6:57 left in the first, their biggest deficit.",
+   "p_late": "Spurs up 5 with 5:00 left. Knicks tied it but never led again.",
+   "p_big": "Victor Wembanyama's 24‑foot three with 1:03 left in the fourth. Spurs: 70% to 94%.",
+   "p_swing": "1 lead change and 2 ties. Spurs led for 41 of 48 minutes."
+  },
+  "nick": {
+   "NY": "Knicks",
+   "SA": "Spurs"
+  },
+  "gotn": false,
+  "records": {
+   "NY": "15-16",
+   "SA": "27-6"
+  },
+  "line_scores": {
+   "NY": "18|24|19|30",
+   "SA": "21|33|14|25"
+  },
+  "biggest_runs": [
+   "14-0 SA Q1 6:34 to Q1 2:03",
+   "10-0 SA Q2 10:39 to Q2 9:00",
+   "9-0 NY Q2 0:38 to Q3 10:05"
+  ],
+  "cold_spells": {
+   "NY": [
+    9,
+    "Q1 6:12",
+    "Q1 3:04"
+   ],
+   "SA": [
+    9,
+    "Q4 5:41",
+    "Q4 1:26"
+   ]
+  },
+  "expected_points": {
+   "NY": 105.2,
+   "SA": 111.6
+  },
+  "rarity_top_pct": {
+   "p_low": 61.4,
+   "p_late": 17.7,
+   "p_big": 8.4,
+   "p_swing": 30.7
+  },
+  "deck": "Victor Wembanyama scored 41 points, and the Spurs led for 41 of 48 minutes. Their win chance was 70% before his 24-foot three with 1:03 left in the fourth and 94% after it.",
+  "kicker": "Wembanyama's 24-footer with 1:03 left sealed it"
+ },
+ "headline": "Spurs 93, Knicks 91",
+ "png": "NBA Recap SA at NY.png",
+ "status": "auto",
+ "cards": [
+  {
+   "png": "cards/401909097_1.png",
+   "alt": "Spurs 93, Knicks 91. Victor Wembanyama scored 41 points, and the Spurs led for 41 of 48 minutes. Their win chance was 70% before his 24-foot three with 1:03 left in the fourth and 94% after it. Win chance by minute, Spurs low 41%. Deserved to win: 65% Spurs, if both teams shot at average rates. Expected: Spurs by 6. Final: Spurs by 2. Best games: Victor Wembanyama 41 pts, 13 reb, 0 ast; Jalen Brunson 32 pts, 7 reb, 5 ast."
+  },
+  {
+   "png": "cards/401909097_2.png",
+   "alt": "Spurs 93, Knicks 91. Court map of where the points came from. Spurs: at the rim 20, other twos 14, corner threes 15, other threes 18, free throws 26. Knicks: at the rim 40, other twos 20, corner threes 9, other threes 9, free throws 13."
+  },
+  {
+   "png": "cards/401909097_3.png",
+   "alt": "Spurs 93, Knicks 91. The four biggest swings, with the Spurs win chance before and after: Q3 5:10, Victor Wembanyama makes a free throw flagrant 1 of 2, 76% to 86%; Q4 2:41, Stephon Castle shooting foul, 72% to 57%; Q4 1:46, Jalen Brunson lost ball turnover (Stephon Castle steals), 67% to 77%; Q4 1:03, Victor Wembanyama makes a 24-foot three, 70% to 94%."
+  },
+  {
+   "png": "cards/401909097_4.png",
+   "alt": "Spurs 93, Knicks 91. Deserved to win: 65% Spurs, if both teams shot at average rates. Expected: Spurs by 6. Final: Spurs by 2. Expected points: Spurs 112, Knicks 105. 4-point shooting swing to the Knicks, smaller than in 76% of games."
+  }
+ ]
+}

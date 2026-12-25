@@ -1,13 +1,13 @@
-"""The Substack article two ways: a reading preview, and a paste kit for posting from a phone (copy buttons for the text, numbered images to save).
+"""Four Substack articles, one per division (Eric, Dec 24), two ways: a reading preview, and a paste kit (whole-article copy buttons, with text pieces and numbered images as a backup).
 
     python3 nhl/holiday/page.py 2026-12-22     # after cards.py and pictures.py -> out/holiday/page/ and out/holiday/kit/
 """
-import html, json, pathlib, shutil, subprocess, sys
+import html, json, pathlib, re, shutil, subprocess, sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import deepdive as DD, facts, paragraphs as PG, pictures, players, wishes as WI   # noqa: E402
 
-TITLE, SUB = "32 Christmas wishes for the NHL", "A season grade, a scorecard and a wish for every team, plus a deeper look at 12 of them"
+DIVS = list(DD.PARTS)
 P = {n: f"pic_{{day}}_{i}.png" for i, n in enumerate(pictures.NAMES, 1)}
 # where each picture goes: after a team's paragraphs, or after a closer look (team + "+")
 AFTER = {"TBL": "droughts", "STL": "blues", "EDM": "mcdavid", "ANA": "gauthier"}
@@ -19,25 +19,29 @@ ALT = dict(tree="Four Christmas trees in the snow, one per NHL division, with te
 
 
 def flow(day):
-    """The article in order: ("h2"|"h3"|"p", text) and ("img", name). Team images are ("img", "score:TBL") and ("img", "players:TBL")."""
-    F, R = PG.load(day); S = json.loads((facts.ROOT / f"out/holiday/season_{day}.json").read_text()); WI.wishes(F, strict=False)
-    out, d = [("img", "tree")] + [("p", x) for x in PG.INTRO] + [("img", "score:ALL")], None
-    for k, t in F.items():
-        if t["division"] != d: d = t["division"]; out += [("h2", f"{d} Division")]
-        g = {"ov": S[k]["overall"], **{a: b["g"] for a, b in S[k]["s"].items()}}
-        out += [("h3", f"{PG.FULL[k]} ({t['record']})"), ("p", DD.WHY[k].format(**g)), ("img", f"score:{k}")] + [("p", x) for x in PG.paras(k, t, R[k])]
-        if k in players.DIVE: out.append(("img", f"players:{k}"))
-        elif k in AFTER: out.append(("img", AFTER[k]))
-        for h, b in PG.looks(k, t, R[k]): out += [("h3", h)] + [("p", x) for x in b]
-        if k in players.DIVE and k in AFTER: out.append(("img", AFTER[k]))
-        for h, b in DD.DIVE.get(k, []): out += [("h3", h)] + [("p", x) for x in b.split("\n\n")]
-    return out + [("p", x) for x in PG.CLOSE]
+    """One article per division: ("h2"|"h3"|"p", text), ("gift", (label, text)) and ("img", name). Team images are "score:TBL" and "players:TBL"."""
+    F, R = PG.load(day); S = json.loads((facts.ROOT / f"out/holiday/season_{day}.json").read_text()); W = {w[0]: w[4:] for w in WI.wishes(F, strict=False)}; arts = {}
+    for d, (_, _, intro, close) in DD.PARTS.items():
+        out = [("img", f"score:{d}")] + [("p", x) for x in intro + DD.HOW]
+        for k, t in F.items():
+            if t["division"] != d: continue
+            g = {"ov": S[k]["overall"], **{a: b["g"] for a, b in S[k]["s"].items()}}
+            cel, wish = (PG.fill(own, t, R[k]) if own else old for own, old in zip(DD.TREE[k], W[k])); dot = lambda x: x if x.endswith(".") else x + "."
+            out += [("h2", f"{PG.FULL[k]} ({t['record']})"), ("p", DD.WHY[k].format(**g)), ("img", f"score:{k}"), ("gift", ("Celebrate", dot(cel))), ("gift", ("Under the tree", dot(wish)))] + [("p", x) for x in PG.paras(k, t, R[k])]
+            if k in players.DIVE: out.append(("img", f"players:{k}"))
+            elif k in AFTER: out.append(("img", AFTER[k]))
+            for h, b in PG.looks(k, t, R[k]): out += [("h3", h)] + [("p", x) for x in b]
+            if k in players.DIVE and k in AFTER: out.append(("img", AFTER[k]))
+            for h, b in DD.DIVE.get(k, []): out += [("h3", h)] + [("p", x) for x in b.split("\n\n")]
+        arts[d] = out + [("img", "score:ALL") if x == "@ALL" else ("p", x) for x in close]
+    return arts
 
 
 def alt(n):
     if n == "score:ALL": return "Season grades for all 32 NHL teams, from Carolina's A+ to Vancouver's F"
     kind, _, k = n.partition(":")
-    return ALT[n] if not k else f"{PG.FULL[k]} season scorecard: grades, lines and pairs, scorers, goalies and a Christmas wish" if kind == "score" else f"{PG.FULL[k]} player breakdown: this season against last season"
+    if k in DIVS: return f"A Christmas tree with the eight {k} Division teams in order of the standings, each with its record and season grade"
+    return ALT[n] if not k else f"{PG.FULL[k]} season scorecard: grades, scoring leaders, lines and goalies" if kind == "score" else f"{PG.FULL[k]} player breakdown: this season against last season"
 
 
 ROOT_CSS = """:root{color-scheme:light dark;--bg:light-dark(#fff,#141210);--ink:light-dark(#1a1612,#eee9e1);--mute:light-dark(#5f564c,#a69d92);--rule:light-dark(#e4ddd2,#34302b);--acc:#B4361B}
@@ -46,6 +50,7 @@ main{max-width:680px;margin:0 auto;padding:24px 18px 64px}h1{font-size:clamp(30p
 HEAD = '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>{t}</title><meta name="claude:search" content="{s}"><meta name="viewport" content="width=device-width,initial-scale=1"><style>{c}</style></head><body><main>'
 KIT_CSS = """.steps{background:light-dark(#f4efe6,#221f1b);padding:14px 16px;border-radius:8px;font-size:16px}.steps ol{margin:6px 0 8px;padding-left:22px}section{border-top:2px solid var(--ink);margin-top:24px;padding-top:12px}.lab{font-weight:800;font-size:16px;color:light-dark(#B4361B,#F08A70);margin:10px 0 6px}
 button{font:700 17px Inter,system-ui,sans-serif;min-height:48px;padding:10px 16px;border-radius:8px;border:0;background:var(--acc);color:#fff;width:100%}button.ok{background:#1E7A46}.txt{max-height:150px;overflow:auto;border:1px solid var(--rule);border-radius:8px;padding:8px 12px;margin-top:8px;font-size:15px}.txt h2{font-size:18px;margin:12px 0 4px}.txt h3{font-size:16px;margin:12px 0 4px}.hint{font-size:15px;color:var(--mute);margin:0 0 8px}"""
+NAV_CSS = """nav{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 22px;font-weight:700}nav a{color:light-dark(#B4361B,#F08A70)}details{margin-top:14px}summary{cursor:pointer;font-weight:700;min-height:44px;padding:10px 0}"""
 JS = """<script>{const copy=async(el,b)=>{const tpl=el.tagName==='TEMPLATE',plain=(tpl?el.content.textContent:el.innerText).trim(),done=m=>{b.textContent=m;b.classList.add('ok')};
 try{await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([el.innerHTML],{type:'text/html'}),'text/plain':new Blob([plain],{type:'text/plain'})})]);done('Copied')}
 catch(e){let set=false;const on=v=>{v.clipboardData.setData('text/html',el.innerHTML);v.clipboardData.setData('text/plain',plain);v.preventDefault();set=true};
@@ -66,35 +71,39 @@ def small(a, b):
 
 
 def build(day):
-    items = flow(day); esc = lambda x: html.escape(x, quote=False); H = facts.ROOT / "out/holiday"; names = {}
+    arts = flow(day); esc = lambda x: html.escape(x, quote=False); H = facts.ROOT / "out/holiday"; names = {}
     for sub in ("page", "kit"): shutil.rmtree(H / sub, ignore_errors=True); (H / sub).mkdir(parents=True)
-    for i, (_, n) in enumerate([x for x in items if x[0] == "img"], 1):
-        src = f"nhl_wishes_{day}_1.png" if n == "tree" else P[n].format(day=day) if ":" not in n else f"{n.split(':')[0]}_{day}_{n.split(':')[1]}.png"; names[n] = (i, f"{i:02d}-{n.replace(':', '-').lower()}.png")
-        small(H / src, H / "page" / names[n][1]); shutil.copy(H / "page" / names[n][1], H / "kit" / names[n][1])
-    tag = lambda k, x: f'<img src="{names[x][1]}" alt="{html.escape(alt(x))}">' if k == "img" else f"<{k}>{esc(x)}</{k}>"
-    (H / "page/index.html").write_text(HEAD.format(t=TITLE, s="A hockey article with stats and pictures on all 32 NHL teams at Christmas: what to celebrate, one wish each, plus a season grade and scorecard for each and deeper looks at 12 teams. Grouped by division.", c=ROOT_CSS + "main>img{width:100%;margin:22px 0;border-radius:6px}")
-                                       + f'<h1>{TITLE}</h1><p style="color:var(--mute)">{SUB}</p>' + "\n".join(tag(*x) for x in items) + "</main></body></html>\n")
+    for d in DIVS:
+        for i, n in enumerate([x for k, x in arts[d] if k == "img"], 1):
+            src = P[n].format(day=day) if ":" not in n else f"{n.split(':')[0]}_{day}_{n.split(':')[1]}.png"; names[n] = (i, f"{d.lower()}-{i:02d}-{n.replace(':', '-').lower()}.png")
+            small(H / src, H / "page" / names[n][1]); shutil.copy(H / "page" / names[n][1], H / "kit" / names[n][1])
+    def tag(k, x, base=""):
+        if k == "img": return f'<img src="{base}{names[x][1]}" alt="{html.escape(alt(x))}">'
+        return f"<p><strong>{x[0]}:</strong> {esc(x[1])}</p>" if k == "gift" else f"<{k}>{esc(x)}</{k}>"
+    nav = '<nav>' + "".join(f'<a href="#{d.lower()}">{d}</a>' for d in DIVS) + "</nav>"
+    (H / "page/index.html").write_text(HEAD.format(t="NHL Christmas wishes in four parts", s="Four hockey articles, one per NHL division, with a season grade, a scorecard, something to celebrate and one wish for every team, plus a longer look at 12 of them.", c=ROOT_CSS + NAV_CSS + "article>img{width:100%;margin:22px 0;border-radius:6px}article+article{border-top:3px solid var(--ink);margin-top:64px;padding-top:28px}")
+                                       + nav + "\n".join(f'<article id="{d.lower()}"><h1>{DD.PARTS[d][0]}</h1><p style="color:var(--mute)">{DD.PARTS[d][1]}</p>' + "\n".join(tag(*x) for x in arts[d]) + "</article>" for d in DIVS) + "</main></body></html>\n")
     sha = subprocess.run(["git", "log", "-1", "--format=%H", "--", "nhl/holiday/article"], cwd=facts.ROOT, capture_output=True, text=True).stdout.strip()   # commit HOSTED first; the whole-article button points at that commit
-    web = "\n".join(tag(k, x) if k != "img" else f'<img src="{RAW}/{sha}/nhl/holiday/article/{names[x][1]}" alt="{html.escape(alt(x))}">' for k, x in items)
-    blocks, cur = [], []
-    for k, x in items + [("img", None)]:
-        if k != "img": cur.append(tag(k, x)); continue
-        if cur: blocks.append(("txt", "".join(cur))); cur = []
-        if x: blocks.append(("img", x))
-    n = 0; b = [f'<section><div class="lab">Title</div><button data-t="ti">Copy title</button><div class="txt" id="ti">{TITLE}</div><div class="lab">Subtitle</div><button data-t="su">Copy subtitle</button><div class="txt" id="su">{SUB}</div></section>']
-    for k, x in blocks:
-        if k == "txt": n += 1; b.append(f'<section><div class="lab">Text {n}</div><button data-t="t{n}">Copy text {n}</button><div class="txt" id="t{n}">{x}</div></section>')
-        else: b.append(f'<section><div class="lab">Image {names[x][0]}</div>{tag("img", x)}</section>')
-    m = len(names)
-    b[0] = b[0].replace("</section>", f'<div class="lab">The whole article, pictures included</div><button data-t="all">Copy the whole article</button><template id="all">{web}</template></section><section><h2 style="margin-top:8px">If the pictures don\'t come through</h2><p>Copy the text in pieces and add the images by number.</p></section>')
-    (H / "kit/index.html").write_text(HEAD.format(t="NHL Christmas article paste kit", s="A kit for posting the NHL Christmas article: one button that copies the whole article with its pictures, and separate text blocks and numbered images as a backup.", c=ROOT_CSS + KIT_CSS)
-        + f'<h1>NHL Christmas article paste kit</h1><div class="steps"><b>How to post it, best on a computer</b><ol><li>Start a new post at substack.com and copy the title and subtitle into their fields.</li><li>Tap Copy the whole article, click in the body of the post and paste.</li>'
-          f'<li>Give it a minute, then scroll down and check that the {m} pictures and the headings are there.</li><li>Send yourself a test email, look at it on your phone, then publish.</li></ol></div>' + "\n".join(b) + "</main>" + JS + "</body></html>\n")
-    return names, n
+    b = []
+    for j, d in enumerate(DIVS, 1):
+        web = "\n".join(tag(k, x, f"{RAW}/{sha}/nhl/holiday/article/") for k, x in arts[d]); m = sum(k == "img" for k, _ in arts[d]); L = d.lower(); cur, n, pieces = [], 0, []
+        for k, x in arts[d] + [("img", None)]:
+            if k != "img": cur.append(tag(k, x)); continue
+            if cur: n += 1; pieces.append(f'<div class="lab">Text {n}</div><button data-t="{L}{n}">Copy text {n}</button><div class="txt" id="{L}{n}">{"".join(cur)}</div>'); cur = []
+            if x: pieces.append(f'<div class="lab">Image {names[x][0]}</div>{tag("img", x)}')
+        b.append(f'<section id="{L}"><h2>Part {j}: {d}</h2><div class="lab">Title</div><button data-t="ti{j}">Copy title</button><div class="txt" id="ti{j}">{DD.PARTS[d][0]}</div><div class="lab">Subtitle</div><button data-t="su{j}">Copy subtitle</button><div class="txt" id="su{j}">{DD.PARTS[d][1]}</div>'
+                 f'<div class="lab">The whole article, with {m} pictures</div><button data-t="all{j}">Copy the whole article</button><template id="all{j}">{web}</template><details><summary>Pictures didn\'t come through? Post it in pieces</summary>{"".join(pieces)}</details></section>')
+    (H / "kit/index.html").write_text(HEAD.format(t="NHL Christmas article paste kit", s="A kit for posting the four NHL Christmas articles: for each one, a button that copies the whole article with its pictures, and text pieces and numbered images as a backup.", c=ROOT_CSS + NAV_CSS + KIT_CSS)
+        + f'<h1>NHL Christmas article paste kit</h1>{nav}<div class="steps"><b>How to post each part, best on a computer</b><ol><li>Start a new post at substack.com and copy the title and subtitle into their fields.</li><li>Tap Copy the whole article, click in the body of the post and paste.</li>'
+          '<li>Give it a minute, then scroll down and check that the pictures and headings are there.</li><li>Before you publish, choose whether this part goes out by email or only on the site.</li></ol></div>' + "\n".join(b) + "</main>" + JS + "</body></html>\n")
+    md = "\n\n".join(f"# {DD.PARTS[d][0]}\n{DD.PARTS[d][1]}\n\n" + "\n\n".join({"img": f"[IMAGE] {x}", "h2": f"## {x}", "h3": f"### {x}", "p": x}[k] if k != "gift" else f"**{x[0]}:** {x[1]}" for k, x in arts[d]) for d in DIVS)
+    (H / "article-paragraphs.md").write_text(md + "\n")
+    return names, {d: (sum(k == "img" for k, _ in a), len(re.findall(r"\S+", " ".join(x if k != "gift" else " ".join(x) for k, x in a if k != "img")))) for d, a in arts.items()}
 
 
 if __name__ == "__main__":
-    if "--host" in sys.argv:   # copy the pictures into the repo so the whole-article button can link to them; commit and push, then run again without it
-        names, n = build(sys.argv[1]); D = facts.ROOT / "nhl/holiday/article"; shutil.rmtree(D, ignore_errors=True); D.mkdir()
+    names, n = build(sys.argv[1])
+    if "--host" in sys.argv:   # copy the pictures into the repo so the whole-article buttons can link to them; commit and push, then run again without it
+        D = facts.ROOT / "nhl/holiday/article"; shutil.rmtree(D, ignore_errors=True); D.mkdir()
         [shutil.copy(facts.ROOT / "out/holiday/page" / f, D / f) for _, f in names.values()]
-    names, n = build(sys.argv[1]); print(n, "text blocks"); [print(i, f) for i, f in names.values()]
+    print("pictures, words:", n)

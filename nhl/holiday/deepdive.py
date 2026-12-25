@@ -89,3 +89,41 @@ The assists have vanished. He had 25 last season and has 5 now while playing the
 
 Brandt Clarke and Erik Gustafsson have been terrific on the back end at 59%. The drop comes after that, with Drew Doughty and Mikey Anderson outscored 11-6. Kevin Fiala has played only 18 games and missed Tuesday's. His line with Byfield and Mats Zuccarello is up 7-5, so getting him back matters.""")],
 }
+
+
+# Celebrate and "under the tree", printed under every card (Eric, Dec 24: every team gets both, in the writeup). None = the line from wishes.py, which is tested there.
+TREE = dict(
+OTT=(None, "A power play that scores"), FLA=("Brady and Matthew Tkachuk on the same team, with 80 points between them", "A full second half from Aleksander Barkov"), TBL=(None, "Peace with Kucherov, and a second half from Brayden Point"),
+MTL=("Lane Hutson's [a L. Hutson] assists", "A healthy Ivan Demidov by January"), BUF=(None, "A healthy Ukko-Pekka Luukkonen and a power play that uses Tage Thompson"), BOS=(None, "Hampus Lindholm back on defense, and more starts for Michael DiPietro"),
+DET=(None, "Michal Postava in net, and shots that start going in"), TOR=("Auston Matthews, who has [p Matthews] points in [gp Matthews] games", "A second line that scores"),
+CAR=(None, "Seth Jarvis finding his goals. He has [g Jarvis]."), NJD=("Jack Hughes, with [p J. Hughes] points in [gp J. Hughes] games", "A steadier Jake Allen on the nights Connor Hellebuyck sits"), NYI=("Matthew Schaefer, who leads the team in points at 19", "Ilya Sorokin back in net on Saturday"),
+NYR=(None, "A Pavel Dorofeyev hot streak"), WSH=("Rookie Cole Hutson, who leads the team with [p C. Hutson] points", "More third-period leads, and one more big Ovechkin run"), CBJ=(None, "A big second half from Adam Fantilli, and good health for Rick Bowness"),
+PHI=(None, "Goals from Travis Konecny and Trevor Zegras"), PIT=(None, "League-average goaltending and a healthy Evgeni Malkin"), MIN=(None, "A Quinn Hughes contract extension"), COL=(None, "A quick recovery for Mackenzie Blackwood"),
+DAL=(None, "Good news on Jason Robertson, and a quick return for Mikko Rantanen"), NSH=(None, "Mavrik Bourque growing into a scorer"), STL=("Joel Hofer, who has saved the most goals above average in the NHL", "A settled answer behind him in net"),
+UTA=(None, "League-average goaltending"), WPG=(None, "Better first periods, and another scorer behind the top line"), CHI=(None, "Patience with Connor Bedard's shoulder"), EDM=(None, "A healthy Zach Hyman, and 200 points for McDavid"),
+VGK=(None, "A few overtime bounces. They're [past] past regulation."), SJS=("Macklin Celebrini, who is 20 and has [p Celebrini] points in [gp Celebrini] games", "A penalty kill they can trust"), ANA=(None, "A reset for Lukas Dostal"), SEA=("Jordan Eberle's team-high [g Eberle] goals", "Joey Daccord looking like himself again"),
+LAK=(None, "Anton Forsberg running with the job, and some wins at home"), CGY=(None, "A Matt Coronato hot streak"), VAN=("Jonathan Lekkerimäki's [g Lekkerimäki] goals in his first full season", "The first pick in the draft"))
+
+HOW = ["Here's how to read the cards. Each team is graded in seven subjects against the rest of the league. The record counts for half of the season grade, and the average of the other six is the other half. An average team lands right around a B- or a C+.",
+       "xG is my expected goals model. It looks at every shot and asks how often an average NHL shooter would score on it, so it tells you what a player's or a team's chances were worth. Goalies are graded the same way, by how many goals they've saved compared with an average goalie facing the same shots.",
+       "The lines are each team's most-used groups at five-on-five, and net xG/60 is how much better their chances were than the other team's per 60 minutes. Each player is listed once, and a row marked \"Also\" is another regular line that shares some of the same players. \"Need more\" is the one skater I'd ask for more from.",
+       "The player breakdowns use an 84-game pace, so this season and last season compare fairly. Stats are through December 22. Data: NHL. The expected goals and the grades are mine."]
+# one article per division: title, subtitle, opening, closing
+PARTS = {
+"Atlantic": ("Christmas wishes for the Atlantic Division", "A season grade, a scorecard and a gift for all eight teams, with a longer look at Tampa Bay, Montreal and Toronto",
+  ["Merry Christmas! The NHL is off until Saturday, which makes this a good time to look under the hood of all 32 teams. I'm going one division at a time today, starting with the Atlantic. Every team gets a season grade, a scorecard, something to celebrate and something under the tree, in the order of the standings. Tampa Bay, Montreal and Toronto get a longer look at their players and their lines."],
+  ["If I could only hand out one gift in this division, it would be a healthy second half in Tampa Bay, because I want to see what that team looks like with Kucherov settled and Point scoring.",
+   "The Metropolitan is next, with the only A+ in the league. Tell me in the comments what's on your team's list, especially if you think I got it wrong."]),
+"Metropolitan": ("Christmas wishes for the Metropolitan Division", "A season grade, a scorecard and a gift for all eight teams, with a longer look at the Rangers, Washington and Philadelphia",
+  ["This is the second stop on my Christmas trip around the NHL, and it has the best team in the league. All eight Metropolitan teams get a season grade, a scorecard, something to celebrate and something under the tree, in the order of the standings. The Rangers, Washington and Philadelphia get a longer look at their players and their lines."],
+  ["My one gift here goes to Alex Ovechkin. He's earned a few more goals before he says goodbye, and his chances say they should come.",
+   "The Central is next, where three points separate third place from seventh. Tell me in the comments what's on your team's list."]),
+"Central": ("Christmas wishes for the Central Division", "A season grade, a scorecard and a gift for all eight teams, with a longer look at Colorado, St. Louis and Utah",
+  ["We're out West now for the third part of my Christmas trip around the NHL. All eight Central teams get a season grade, a scorecard, something to celebrate and something under the tree, in the order of the standings. Colorado, St. Louis and Utah get a longer look at their players and their lines."],
+  ["If I had one gift for the Central, Utah would get a goalie. That team has played well enough to be in a playoff spot.",
+   "The Pacific is the last stop, with Connor McDavid's chase for 200 points. Tell me in the comments what's on your team's list."]),
+"Pacific": ("Christmas wishes for the Pacific Division", "A season grade, a scorecard and a gift for all eight teams, with a longer look at Anaheim, Seattle and Los Angeles",
+  ["This is the last stop on my Christmas trip around the NHL. All eight Pacific teams get a season grade, a scorecard, something to celebrate and something under the tree, in the order of the standings. Anaheim, Seattle and Los Angeles get a longer look at their players and their lines, and the grades for all 32 teams are at the end."],
+  ["My gift for the Pacific goes to all of us: a McDavid run at 200 points that lasts into April.",
+   "That's all 32. Here's how the whole league grades out at Christmas.", "@ALL",
+   "The games start again on Saturday, and some of these wishes will look silly by New Year's. Enjoy your families, and Merry Christmas, friends."])}

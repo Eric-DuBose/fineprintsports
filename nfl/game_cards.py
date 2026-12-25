@@ -75,31 +75,24 @@ POS = {"DE": "D-line", "DT": "D-line", "NT": "D-line", "T": "tackle", "OT": "tac
 
 
 def regulars(week, folder=ROOT / "nfl/raw/avail", season=2026):
-    """{(team, name): snap share when he plays}, for players in on at least half the snaps over their last four games."""
-    import availability as AV
+    """{gsis_id: snap share} for players in on at least half the snaps over the last four games they played. Matched on player ids:
+    the two files spell names differently (Greg and Gregory Rousseau)."""
     s = pd.read_csv(folder / f"snap_counts_{season}.csv"); s = s[(s.week < week) & (s.game_type == "REG")].sort_values("week")
     s["pct"] = s[["offense_pct", "defense_pct"]].max(axis=1); s = s[s.pct > 0]
-    m = s.groupby(["team", "player"]).pct.apply(lambda x: x.tail(4).mean())
-    return {(t, key(p)): v for (t, p), v in m.items() if v >= .5}
+    r = pd.read_csv(folder / f"roster_weekly_{season}.csv", low_memory=False, usecols=["gsis_id", "pfr_id"]).dropna().drop_duplicates("pfr_id").set_index("pfr_id").gsis_id
+    m = s.groupby("pfr_player_id").pct.apply(lambda x: x.tail(4).mean())
+    return {r[i]: v for i, v in m.items() if v >= .5 and i in r.index}
 
 
-def key(name):
-    import re
-    return re.sub(r"[^a-z ]", "", re.sub(r"\s+(jr|sr|ii|iii|iv)\.?$", "", name.lower())).strip()
-
-
-def injuries(team, week, folder=ROOT / "nfl/raw/avail", season=2026):
-    """Up to two regulars who may not play: [(name, position, status)]. None when the week's report has no lines for the team yet.
-    Before the final report names a status, only a missed practice counts."""
-    x = pd.read_csv(folder / f"injuries_{season}.csv", low_memory=False); x = x[(x.week == week) & (x.team == team)]
-    if not len(x): return None
-    R = regulars(week, folder, season); final = x.report_status.notna().any(); out = []
-    for r in x.itertuples():
-        st = r.report_status.lower() if isinstance(r.report_status, str) else None
-        if not final and str(r.practice_status).startswith("Did Not"): st = "missed practice"
-        share = R.get((team, key(r.full_name)))
-        if st in ("out", "doubtful", "questionable", "missed practice") and share: out.append((("out", "doubtful", "missed practice", "questionable").index(st), -share, r.full_name, POS.get(r.position, r.position), st))
-    return [o[2:] for o in sorted(out)[:2]]
+def injuries(teams, week, folder=ROOT / "nfl/raw/avail", season=2026):
+    """{team: up to two regulars who may not play, [(name, position, status)]}, from the final report only. None when the feed has no
+    final report for either team yet: practice notes mix in rest days, so they never stand in for it."""
+    x = pd.read_csv(folder / f"injuries_{season}.csv", low_memory=False); x = x[(x.week == week) & x.team.isin(teams)]
+    if not x.report_status.notna().any(): return None
+    R = regulars(week, folder, season); order = ("Out", "Doubtful", "Questionable"); out = {t: [] for t in teams}
+    for r in x[x.report_status.isin(order) & x.gsis_id.isin(R)].itertuples():
+        out[r.team].append((order.index(r.report_status), -R[r.gsis_id], r.full_name, POS.get(r.position, r.position), r.report_status.lower()))
+    return {t: [o[2:] for o in sorted(v)[:2]] for t, v in out.items()}
 
 
 def new_qbs(g, r):
@@ -134,7 +127,7 @@ def collect(gid, games=GAMES, cache=ROOT / "out/nfl-team-data", check=True):
             "rec": {t: W.wl(W.records(g)[t]) for t in (a, h)}, "pick": {"team": c["pick"], "pts": c["score"], "p": c["p"]},
             "eric": {"team": e[0], "pts": [e[1], e[3]]} if e else None, "market": {"line": num(r.spread_line), "total": num(r.total_line)}, "chance": chance,
             "log": {t: [{"week": x["week"], "opp": x["opp"], "home": x["home"], "m": x["pf"] - x["pa"]} for x in TD["logs"][t]] for t in (a, h)},
-            "ball": ball, "st": {t: int(RK["st"][t]) for t in (a, h)}, "injuries": {t: injuries(t, wk) for t in (a, h)}, "new_qb": new_qbs(g, r)}
+            "ball": ball, "st": {t: int(RK["st"][t]) for t in (a, h)}, "injuries": injuries((a, h), wk), "new_qb": new_qbs(g, r)}
 
 
 # ---------------------------------------------------------------- caption and files
@@ -146,7 +139,7 @@ def caption(D):
     if not _: rest = " ".join(" ".join(x[1:]) for x in V.won_line(D)[:1])   # nothing on the line: lead with the matchup
     s = f"{first} {rest}"; head = f"{N[a]} at {N[h]}, {D['clock']}"
     tags = " ".join(["#FinePrintSports", "#NFL", f"#{TAG[a]}", f"#{TAG[h]}"])
-    if len(f"{head}\n\n{s}\n\n{tags}") > 275: s = f"{first} {rest.split('. ')[0].rstrip('.')}."
+    if len(f"{head}\n\n{s}\n\n{tags}") > 275: s = f"{first} {rest[:rest.index(' with a loss.') + 13]}"
     return f"{head}\n\n{s}\n\n{tags}", s, head
 
 

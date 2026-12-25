@@ -35,7 +35,7 @@ def test_words_follow_the_numbers():
 
 def test_nothing_on_the_line_says_so():
     flat = {t: {"playoffs": [0, 0, 0], "division": [0, 0, 0], "seed1": [0, 0, 0], "sb": [0, 0, 0]} for t in ("BUF", "DEN")}
-    d = D(chance=flat); assert V.stake_line(d)[0] is None and V.line(d).count("Under 1% to make the playoffs") == 2 and "running game" in C.caption(d)[0]
+    d = D(chance=flat); assert V.stake_line(d)[0] is None and V.line(d).count("0% to make the playoffs, win or lose") == 2 and "running game" in C.caption(d)[0]
 
 
 def test_captions_pass_the_checks():
@@ -84,3 +84,26 @@ def test_late_season_columns_fit(tmp_path):
     from visual.cards import render
     from visual.platforms import CARD_TALL
     d = D(week=18, log={"BUF": LOG([-24, -21, -10, -33] * 4 + [-10], "TB"), "DEN": LOG([21, 28, 10, 33] * 4 + [10], "WAS")}); render([p for p, _ in V.cards(d)], tmp_path / "wk18", size=CARD_TALL)
+
+
+def _feed(folder, status):
+    import pandas as pd
+    pd.DataFrame([dict(week=w, game_type="REG", player=n, pfr_player_id=i, offense_pct=0, defense_pct=.7) for w in (1, 2) for n, i in
+                  (("Gregory Rousseau", "R"), ("Ed Oliver", "O"))]).to_csv(folder / "snap_counts_2026.csv", index=False)
+    pd.DataFrame([dict(gsis_id="g1", pfr_id="R"), dict(gsis_id="g2", pfr_id="O")]).to_csv(folder / "roster_weekly_2026.csv", index=False)
+    pd.DataFrame([dict(week=3, team="BUF", full_name="Greg Rousseau", gsis_id="g1", position="DE", report_status=status, practice_status="Limited Participation in Practice"),
+                  dict(week=3, team="BUF", full_name="Ed Oliver", gsis_id="g2", position="DT", report_status=None, practice_status="Did Not Participate In Practice")
+                  ]).to_csv(folder / "injuries_2026.csv", index=False)
+
+
+def test_injuries_need_the_final_report_and_match_on_ids(tmp_path):
+    _feed(tmp_path, None)
+    assert C.injuries(("BUF", "DEN"), 3, tmp_path) is None        # practice notes alone: a rest day is not an injury
+    _feed(tmp_path, "Questionable")
+    x = C.injuries(("BUF", "DEN"), 3, tmp_path)
+    assert [p[0] for p in x["BUF"]] == ["Greg Rousseau"] and x["BUF"][0][2] == "questionable" and x["DEN"] == []
+
+
+def test_no_injury_box_without_a_final_report():
+    page, alt = V.cards(D(injuries=None))[1]
+    assert "Injury report" not in page and "njur" not in alt

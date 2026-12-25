@@ -116,10 +116,10 @@ def stake_line(D):
     """(team, lead, rest) for card 2, from the team whose chances move most."""
     S = {t: swing(D, t) for t in (D["away"], D["home"])}; live = [t for t in S if S[t]]
     if not live or max(S[t][2] - S[t][3] for t in live) < .05:
-        return None, "This one won't move the standings much.", "Neither team's chances change by five points with a win or a loss."
+        return None, "This one won't move the standings much.", "A win or a loss changes neither team's chances by even five percentage points."
     t = max(live, key=lambda t: S[t][2] - S[t][3]); k, now, w, l = S[t]; pc = W.pc; day = D["when"]
     what = {"playoffs": "make the playoffs", "division": f"win the {W.DIV_OF[t]}", "seed1": f"get the {W.CONF_OF[t]}'s No. 1 seed"}[k]
-    lead = {"playoffs": f"The {N[t]}' season rides on this one.", "division": f"This game swings the {W.DIV_OF[t]}.",
+    lead = {"playoffs": f"The {N[t]}' season rides on this one." if l < .15 else f"The {N[t]}' playoff chances swing on this one.", "division": f"This game swings the {W.DIV_OF[t]}.",
             "seed1": f"This game swings the {W.CONF_OF[t]}'s No. 1 seed."}[k] if w - l >= .25 else f"The {N[t]} have the most riding on this one."
     o = other(D, t); s = f"The {N[t]} {what} {pc(w)} of the time with a win {day} and {pc(l)} with a loss."
     if S[o] and S[o][0] == k and W.CONF_OF[o] == W.CONF_OF[t] and S[o][2] - S[o][3] >= .1: s += f" The {N[o]} go to {pc(S[o][2])} with a win."
@@ -143,7 +143,7 @@ def won_line(D):
     if rd - ro >= 5 and ro <= 16: out.append((o, f"The {N[o]}' {UNIT[st][0]} ranks {ordn(ro)}.", f"The {N[d]} rank {ordn(rd)} {UNIT[st][1]}."))
     o, d, st, ro, rd = max(E, key=lambda e: (e[4] <= 16, e[3] - e[4]))
     if ro - rd >= 5 and rd <= 16: out.append((d, f"The {N[d]}' defense ranks {ordn(rd)} {UNIT[st][1]}.", f"The {N[o]}' offense ranks {ordn(ro)}."))
-    return out or [(None, "These two match up about even.", "No offense has a big edge on the defense across from it.")]
+    return out or [(None, "Neither side brings a clear strength against a weakness.", "The rankings are below.")]
 
 
 def gap_line(D):
@@ -182,17 +182,17 @@ def line(D):
             r += (f'<div class="sr{" top1" if i == 0 else ""}"><span class="wt">{lab}</span><span class="v">{W.pc(l)}</span>'
                   f'<span class="v nw" style="color:{c[t]}">{W.pc(now)}</span><span class="v">{W.pc(w)}</span></div>')
         if not rows: r = (f'<div class="tm">{logo(t, 34)}<span style="color:{c[t]}">{N[t]}</span></div><div class="sub" style="margin:10px 0 0">'
-                          + ("In the playoffs in every simulation." if D["chance"][t]["playoffs"][0] >= .9995 else "Under 1% to make the playoffs.") + "</div>")
+                          + f'{W.pc(D["chance"][t]["playoffs"][0])} to make the playoffs, win or lose.' + "</div>")
         return f'<div class="tb">{r}</div>'
     def hurt(t):
-        x = D["injuries"][t]
-        return "<div>" + ("".join(f'<div class="pn" style="color:{c[t]}">{n}</div><div class="pq">{p}, {s}</div>' for n, p, s in x) if x
-                          else f'<div class="pn" style="color:{c[t]}">{N[t]}</div><div class="pq">{"No regulars listed" if x is not None else "Report not out yet"}</div>') + "</div>"
+        x = D["injuries"][t] or [(N[t], "No regulars listed", None)]
+        return "<div>" + "".join(f'<div class="pn" style="color:{c[t]}">{n}</div><div class="pq">{p}{f", {s}" if s else ""}</div>' for n, p, s in x) + "</div>"
+    hurts = f'<div class="ij">{hurt(D["away"])}{hurt(D["home"])}</div>' if D["injuries"] else ""   # no final report yet: no box
     Q = D["new_qb"]; off = f"{next(iter(Q.values()))[2]:g} points" if Q else ""
     if len(Q) == 2: qb = f"Both teams have a backup listed at quarterback. The Model Pick takes {off} off each."
     else: qb = "".join((f"{n} is listed at quarterback for the {N[t]}, not {old}." if n else f"The {N[t]} are down to a backup quarterback.") + f" The Model Pick takes off {off}." for t, (n, old, _) in Q.items())
     body = (f'<h1>What is on the line</h1><p class="story" style="margin-bottom:14px"><b style="color:{c.get(t0, INK)}">{lead}</b> {rest}</p>{block(D["away"])}{block(D["home"])}'
-            f'<div class="tb" style="padding-bottom:0"><div class="lab" style="margin:0">Injury report</div><div class="ij">{hurt(D["away"])}{hurt(D["home"])}</div>'
+            f'<div class="tb" style="padding-bottom:0">' + ('<div class="lab" style="margin:0">Injury report</div>' + hurts if hurts else "")
             + (f'<div class="sub" style="margin:8px 0 0">{qb}</div>' if qb else "") + "</div>")
     return _card(D, body, "Chances from 10,000 season simulations")
 
@@ -246,7 +246,7 @@ def alts(D):
         s = swing(D, t)
         for lab, v in ([(goal(t, s[0]), s[1:])] if s else []) + ([("Super Bowl", D["chance"][t]["sb"])] if max(D["chance"][t]["sb"]) >= .005 else []):
             B.append(f"{N[t]}, {lab}: {W.pc(v[2])} with a loss, {W.pc(v[0])} now, {W.pc(v[1])} with a win.")
-        if D["injuries"][t]: B.append(f"{N[t]} injuries: " + "; ".join(f"{n}, {p}, {s_}" for n, p, s_ in D["injuries"][t]) + ".")
+        if D["injuries"] and D["injuries"][t]: B.append(f"{N[t]} injuries: " + "; ".join(f"{n}, {p}, {s_}" for n, p, s_ in D["injuries"][t]) + ".")
     C = [f"{who}: how they got here, the margin of every game."] + [f"The {' '.join(x for x in road_line(t, D['log'][t]) if x)}" for t in (a, h)]
     C += [f"{N[t]}: " + ", ".join(signed(g["m"]) for g in D["log"][t]) + "." for t in (a, h)]
     F = [f"{who}: where the game is won, by league rank."] + [f"{N[o]} offense vs {N[other(D, o)]} defense: " + ", ".join(f"{st.lower() if st[0] != 'E' else st} {ordn(ro)} vs {ordn(rd)}" for st, ro, rd in D["ball"][o]) + "." for o in (a, h)]

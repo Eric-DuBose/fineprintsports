@@ -5,7 +5,7 @@
 import html, json, pathlib, re, shutil, subprocess, sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-import deepdive as DD, facts, paragraphs as PG, pictures, players, wishes as WI   # noqa: E402
+import deepdive as DD, facts, paragraphs as PG, pictures, players, scorecards as SC   # noqa: E402
 
 DIVS = list(DD.PARTS)
 P = {n: f"pic_{{day}}_{i}.png" for i, n in enumerate(pictures.NAMES, 1)}
@@ -20,14 +20,13 @@ ALT = dict(tree="Four Christmas trees in the snow, one per NHL division, with te
 
 def flow(day):
     """One article per division: ("h2"|"h3"|"p", text), ("gift", (label, text)) and ("img", name). Team images are "score:TBL" and "players:TBL"."""
-    F, R = PG.load(day); S = json.loads((facts.ROOT / f"out/holiday/season_{day}.json").read_text()); W = {w[0]: w[4:] for w in WI.wishes(F, strict=False)}; arts = {}
+    F, R = PG.load(day); S = json.loads((facts.ROOT / f"out/holiday/season_{day}.json").read_text()); GIFTS.update(SC.gifts(F, R)); arts = {}
     for d, (_, _, intro, close) in DD.PARTS.items():
         out = [("img", f"score:{d}")] + [("p", x) for x in intro + DD.HOW]
         for k, t in F.items():
             if t["division"] != d: continue
             g = {"ov": S[k]["overall"], **{a: b["g"] for a, b in S[k]["s"].items()}}
-            cel, wish = (PG.fill(own, t, R[k]) if own else old for own, old in zip(DD.TREE[k], W[k])); dot = lambda x: x if x.endswith(".") else x + "."
-            out += [("h2", f"{PG.FULL[k]} ({t['record']})"), ("p", DD.WHY[k].format(**g)), ("img", f"score:{k}"), ("gift", ("Celebrate", dot(cel))), ("gift", ("Under the tree", dot(wish)))] + [("p", x) for x in PG.paras(k, t, R[k])]
+            out += [("h2", f"{PG.FULL[k]}: {SC.rec(t)}"), ("p", DD.WHY[k].format(**g)), ("img", f"score:{k}"), ("img", f"wish:{k}")] + [("p", x) for x in PG.paras(k, t, R[k])]
             if k in players.DIVE: out.append(("img", f"players:{k}"))
             elif k in AFTER: out.append(("img", AFTER[k]))
             for h, b in PG.looks(k, t, R[k]): out += [("h3", h), ("p", b[0])] + ([("img", "droughts")] if k == "MTL" else []) + [("p", x) for x in b[1:]]   # Point and Caufield side by side, once both have been introduced
@@ -37,10 +36,14 @@ def flow(day):
     return arts
 
 
+GIFTS = {}   # team -> (celebrate, wish), for the alt text
+
+
 def alt(n):
     if n == "score:ALL": return "Season grades for all 32 NHL teams, from Carolina's A+ to Vancouver's F"
     kind, _, k = n.partition(":")
     if k in DIVS: return f"A Christmas tree with the eight {k} Division teams in order of the standings, each with its record and season grade"
+    if kind == "wish": return f"{PG.FULL[k]}, under the tree. Celebrate: {GIFTS[k][0]} Christmas wish: {GIFTS[k][1]}"
     return ALT[n] if not k else f"{PG.FULL[k]} season scorecard: grades, scoring leaders, lines and goalies" if kind == "score" else f"{PG.FULL[k]} player breakdown: this season against last season"
 
 

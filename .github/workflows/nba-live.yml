@@ -70,9 +70,10 @@ jobs:
           mkdir -p ~/.local/share/fonts
           cd ~/.local/share/fonts
           for f in "Lora%5Bwght%5D.ttf" "Lora-Italic%5Bwght%5D.ttf"; do
-            curl -fsSL -o "${f//%5B/[}" "https://github.com/google/fonts/raw/main/ofl/lora/$f"
+            curl -fsSL --retry 3 --retry-all-errors -o "${f//%5B/[}" "https://github.com/google/fonts/raw/main/ofl/lora/$f" \
+              || cp "$GITHUB_WORKSPACE"/assets/fonts/lora-latin-wght-*.woff2 .   # our own copy, so a GitHub outage never holds a post
           done
-          curl -fsSL -o inter.zip https://github.com/rsms/inter/releases/download/v4.1/Inter-4.1.zip
+          curl -fsSL --retry 5 --retry-all-errors -o inter.zip https://github.com/rsms/inter/releases/download/v4.1/Inter-4.1.zip
           unzip -qo inter.zip -d inter && find inter -name "*.ttf" -path "*extras/ttf*" -exec cp {} . \; ; rm -rf inter inter.zip
           sudo apt-get install -y -qq fonts-liberation >/dev/null
           fc-cache -f >/dev/null

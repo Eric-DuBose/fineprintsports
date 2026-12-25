@@ -1,11 +1,12 @@
 {
   "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5iy7iks2y2v",
-  "updated_at": "2026-12-25T16:09:03.406413+00:00",
+  "updated_at": "2026-12-25T16:09:48.476519+00:00",
   "copy_editor": {
-    "verdict": "PASS",
+    "verdict": "APPROVED",
     "problems": [],
     "before": "Christmas wishes for the Metropolitan Division are live.\n\nAlex Ovechkin says this is his last season. He has 3 goals after 32 last season. Part 2 looks at where the goals went, and grades all eight teams.\n\n#ALLCAPS #NHL",
     "after": "Christmas wishes for the Metropolitan Division are live.\n\nAlex Ovechkin says this is his last season. He has 3 goals after 32 last season. Part 2 looks at where the goals went, and grades all eight teams.\n\n#ALLCAPS #NHL",
-    "model": "claude-sonnet-5-6"
-  }
+    "model": null
+  },
+  "x": "https://x.com/i/status/2136494627402248318"
 }

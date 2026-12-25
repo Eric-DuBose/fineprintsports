@@ -19,12 +19,16 @@ on:
     - cron: "15 16 * * *"   # 11:15 AM ET (EST): standings catch-up (skips if already posted)
     - cron: "30 15 * * *"   # ~10:30 AM ET (EST): early-slate previews only
     - cron: "30 21 * * *"   # ~4:30 PM ET (EST): tonight preview
+    # Timed one-off posts (graphics/scheduled/*.json). Dates come around every year; with nothing due the run posts nothing.
+    - cron: "0,20 14,16,21 25 12 *"   # Dec 25, 9 AM, 11 AM and 4 PM ET, each with a catch-up 20 minutes later
+    - cron: "45 0 26 12 *"            # Dec 25, 7:45 PM ET
+    - cron: "5 1 26 12 *"             # its catch-up
   workflow_dispatch:
     inputs:
       kind:
         description: "Which graphic"
         type: choice
-        options: [standings, tonight, nfl, nba, nhl-game, promo]
+        options: [standings, tonight, nfl, nba, nhl-game, promo, scheduled]
         default: standings
       date:
         description: "Date (YYYY-MM-DD, ET). Blank = today"
@@ -83,7 +87,7 @@ jobs:
               fi ;;
             schedule)
               KIND=tonight
-              case "${{ github.event.schedule }}" in "15 15 * * *"|"15 16 * * *") KIND=standings ;; esac
+              case "${{ github.event.schedule }}" in "15 15 * * *"|"15 16 * * *") KIND=standings ;; *" 12 *") KIND=scheduled ;; esac
               if [ "${{ github.event.schedule }}" = "30 15 * * *" ]; then
                 EARLY=$(python -c "import json,sys;d=json.load(open('graphics/captions/$D.json'));print(d.get('tonight',{}).get('early',False))" 2>/dev/null || echo False)
                 [ "$EARLY" = "True" ] || KIND=skip

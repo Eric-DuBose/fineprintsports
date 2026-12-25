@@ -1,0 +1,31 @@
+# Pulls NHL shift charts for every finished game of the season (nhl/team/fetch_team_shifts.py), for team cards and
+# line-combo breakdowns, and commits them to the branch that ran it. Posts nothing.
+name: NHL team shift pull
+
+on:
+  push:
+    branches: ["claude/**"]
+    paths: ["nhl/team/fetch_team_shifts.py", ".github/workflows/nhl-team-shifts.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Pull
+        run: python3 nhl/team/fetch_team_shifts.py
+      - name: Commit data
+        run: |
+          git config user.name "fineprint-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add nhl/team/data
+          git commit -m "NHL team shift pull [skip ci]" || exit 0
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"

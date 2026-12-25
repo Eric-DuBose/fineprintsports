@@ -26,13 +26,13 @@ def flow(day):
         for k, t in F.items():
             if t["division"] != d: continue
             g = {"ov": S[k]["overall"], **{a: b["g"] for a, b in S[k]["s"].items()}}
-            out += [("h2", f"{PG.FULL[k]}: {SC.rec(t)}"), ("p", DD.WHY[k].format(**g)), ("img", f"score:{k}")] + [("p", x) for x in PG.paras(k, t, R[k])]
+            out += [("h2", f"{PG.FULL[k]}: {SC.rec(t)}"), ("why", DD.WHY[k].format(**g)), ("img", f"score:{k}")] + [("p", x) for x in PG.paras(k, t, R[k])]
             if k in players.DIVE: out.append(("img", f"players:{k}"))
             elif k in AFTER: out.append(("img", AFTER[k]))
             for h, b in PG.looks(k, t, R[k]): out += [("h3", h), ("p", b[0])] + ([("img", "droughts")] if k == "MTL" else []) + [("p", x) for x in b[1:]]   # Point and Caufield side by side, once both have been introduced
             if k in players.DIVE and k in AFTER: out.append(("img", AFTER[k]))
             for h, b in DD.DIVE.get(k, []): out += [("h3", h)] + [("p", x) for x in b.split("\n\n")]
-            out += [("img", f"wish:{k}"), ("gift", ("Celebrate", GIFTS[k][0])), ("gift", ("Christmas wish", GIFTS[k][1]))]   # the last thing in every team's writeup, at the article's own text size
+            out += [("gift", ("Celebrate", GIFTS[k][0])), ("gift", ("Christmas wish", GIFTS[k][1]))]   # the last thing in every team's writeup, at the article's own text size
         arts[d] = out + [("hr", "")] + [("img", "score:ALL") if x == "@ALL" else ("p", x) for x in close]
     return arts
 
@@ -86,7 +86,9 @@ def build(day):
     def tag(k, x, base=""):
         if k == "img": return f'<img src="{base}{names[x][1]}" alt="{html.escape(alt(x))}">'
         if k == "hr": return "<hr>"
-        return f"<p><strong>{x[0]}:</strong> {esc(x[1])}</p>" if k == "gift" else f"<{k}>{esc(x)}</{k}>"
+        if k == "gift": return f"<p><strong><em>{x[0]}: {esc(x[1])}</em></strong></p>"   # Eric, Dec 25: the whole line bold italic
+        if k == "why": return re.sub(r"^<p>(Grade: [A-F][+-]?)\.", r"<p><strong>\1.</strong>", f"<p>{esc(x)}</p>")   # his too: the grade in bold
+        return f"<{k}>{esc(x)}</{k}>"
     nav = '<nav>' + "".join(f'<a href="#{d.lower()}">{d}</a>' for d in DIVS) + "</nav>"
     (H / "page/index.html").write_text(HEAD.format(t="NHL Christmas wishes in four parts", s="Four hockey articles, one per NHL division, with a season grade, a scorecard, something to celebrate and one wish for every team, plus a longer look at 12 of them.", c=ROOT_CSS + NAV_CSS + "article>img{width:100%;margin:22px 0;border-radius:6px}article+article{border-top:3px solid var(--ink);margin-top:64px;padding-top:28px}")
                                        + nav + "\n".join(f'<article id="{d.lower()}"><h1>{DD.PARTS[d][0]}</h1><p style="color:var(--mute)">{DD.PARTS[d][1]}</p>' + "\n".join(tag(*x) for x in arts[d]) + "</article>" for d in DIVS) + "</main></body></html>\n")
@@ -106,7 +108,7 @@ def build(day):
     for sub in ("page", "kit"):   # one self-contained file each, for the artifacts
         uri = lambda m: f'src="data:image/{"jpeg" if m[1].endswith("jpg") else "png"};base64,{base64.b64encode((H / sub / m[1]).read_bytes()).decode()}"'
         (H / f"{sub}-one.html").write_text(re.sub(r'src="([a-z]+-\d\d-[^"/]+)"', uri, (H / sub / "index.html").read_text()))
-    md = "\n\n".join(f"# {DD.PARTS[d][0]}\n{DD.PARTS[d][1]}\n\n" + "\n\n".join({"img": f"[IMAGE] {x}", "h2": f"## {x}", "h3": f"### {x}", "p": x, "hr": "---"}[k] if k != "gift" else f"**{x[0]}:** {x[1]}" for k, x in arts[d]) for d in DIVS)
+    md = "\n\n".join(f"# {DD.PARTS[d][0]}\n{DD.PARTS[d][1]}\n\n" + "\n\n".join({"img": f"[IMAGE] {x}", "h2": f"## {x}", "h3": f"### {x}", "p": x, "why": re.sub(r"^(Grade: [A-F][+-]?\.)", r"**\1**", x) if k == "why" else "", "hr": "---"}[k] if k != "gift" else f"***{x[0]}: {x[1]}***" for k, x in arts[d]) for d in DIVS)
     (H / "article-paragraphs.md").write_text(md + "\n")
     return names, {d: (sum(k == "img" for k, _ in a), len(re.findall(r"\S+", " ".join(x if k != "gift" else " ".join(x) for k, x in a if k != "img")))) for d, a in arts.items()}
 

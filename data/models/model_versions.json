@@ -1,0 +1,93 @@
+{
+ "note": "Effective time is the PR merge time (UTC). A graphic uses the version in force when it was RENDERED, not when it was posted. Source of truth for what changed: docs/models/CHANGELOG.md.",
+ "versions": [
+  {
+   "sport": "nhl",
+   "model": "pregame",
+   "version": "v1.0",
+   "effective_utc": "2026-12-08T03:10:30Z",
+   "pr": 47,
+   "summary": "First posted win chance: 5v5 FP-xG share (60% season, 40% last 10) plus home ice, with a ridge penalty that shrank every number toward 50%. First appeared on the Dec 8 Tonight card; no model number was posted before."
+  },
+  {
+   "sport": "nhl",
+   "model": "pregame",
+   "version": "v1.1",
+   "effective_utc": "2026-12-09T19:03:04Z",
+   "pr": 99,
+   "summary": "Removed the ridge penalty (C 1.0 to 1e6) found in the full model review. Live 58 minutes before v2; no Tonight card was rendered in that window."
+  },
+  {
+   "sport": "nhl",
+   "model": "pregame",
+   "version": "v2",
+   "effective_utc": "2026-12-09T20:01:22Z",
+   "pr": 100,
+   "summary": "Shrinks each team toward last season's level early on and uses every earlier game."
+  },
+  {
+   "sport": "nhl",
+   "model": "pregame",
+   "version": "v3",
+   "effective_utc": "2026-12-11T03:19:43Z",
+   "pr": 104,
+   "summary": "Adds starting goalie GSAx, special teams xG, lineup vs usual and back-to-back."
+  },
+  {
+   "sport": "nhl",
+   "model": "pregame",
+   "version": "v3.1",
+   "effective_utc": "2026-12-12T07:37:52Z",
+   "pr": 111,
+   "summary": "Whole-percent display, back-to-back backup goalie projection, stale-data guard. Same fitted model as v3."
+  },
+  {
+   "sport": "nhl",
+   "model": "recap",
+   "version": "recap-layout-2",
+   "effective_utc": "2026-12-22T05:26:14Z",
+   "pr": 173,
+   "summary": "New recap layout and 10-second faceoff window; no model refit."
+  },
+  {
+   "sport": "nhl",
+   "model": "season_sim",
+   "version": "sim-playoff-scale-1",
+   "effective_utc": "2026-12-23T16:54:07Z",
+   "pr": 223,
+   "summary": "Playoff rounds backtested; goalie mix for playoff strength. Site only."
+  },
+  {
+   "sport": "nba",
+   "model": "recap_deserve",
+   "version": "v1",
+   "effective_utc": "2026-12-22T07:36:19Z",
+   "pr": 185,
+   "summary": "NBA recap Deserved to win percentage (possession replay); rates locked for the season."
+  },
+  {
+   "sport": "nba",
+   "model": "pregame",
+   "version": "v3-availability",
+   "effective_utc": "2026-12-13T01:07:59Z",
+   "pr": 126,
+   "summary": "Injury and availability-aware rating. Changelog says Eric OK was pending at merge; confirm go-live date before quoting it."
+  },
+  {
+   "sport": "nfl",
+   "model": "deserve",
+   "version": "v3.0",
+   "effective_utc": "2026-12-22T14:51:40Z",
+   "pr": 198,
+   "summary": "NFL Deserve to win replays each team's plays; one model on the recap page."
+  },
+  {
+   "sport": "nfl",
+   "model": "season_sim",
+   "version": "v1.5",
+   "effective_utc": "2026-12-13T01:07:59Z",
+   "pr": 126,
+   "summary": "Whole percents, frozen pick ledger, QB value in shadow only."
+  }
+ ]
+}

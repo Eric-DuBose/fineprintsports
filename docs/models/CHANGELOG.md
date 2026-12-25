@@ -162,7 +162,7 @@ Format:
 - Shadow review: the monthly scorecard compares shadow lines with posted ones on posted games; the quarterback
   value is proposed again only if it passes the Wednesday-listing test with 2026-27 games added.
 
-## 2026-12-12 · NHL pregame v3.1: injury report and lineup availability (shadow) · PR 126
+## 2026-12-12 · NHL pregame news model, injury report and lineup availability (shadow only, no posted number changes) · PR 126
 - Change: no posted number changes. New nhl/game/news.py (ESPN injury report, NHL rosters; goalie sources behind
   flags, off) and nhl/game/availability.py (ice-time skater value, tonight's projected lineup, season lineup
   reference). pregame_v3.slate() computes a news-aware number next to the posted one; tonight.py logs it to

@@ -48,7 +48,9 @@ KIT_CSS = """.steps{background:light-dark(#f4efe6,#221f1b);padding:14px 16px;bor
 button{font:700 17px Inter,system-ui,sans-serif;min-height:48px;padding:10px 16px;border-radius:8px;border:0;background:var(--acc);color:#fff;width:100%}button.ok{background:#1E7A46}.txt{max-height:150px;overflow:auto;border:1px solid var(--rule);border-radius:8px;padding:8px 12px;margin-top:8px;font-size:15px}.txt h2{font-size:18px;margin:12px 0 4px}.txt h3{font-size:16px;margin:12px 0 4px}.hint{font-size:15px;color:var(--mute);margin:0 0 8px}"""
 JS = """<script>{const copy=async(el,b)=>{const tpl=el.tagName==='TEMPLATE',plain=(tpl?el.content.textContent:el.innerText).trim(),done=m=>{b.textContent=m;b.classList.add('ok')};
 try{await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([el.innerHTML],{type:'text/html'}),'text/plain':new Blob([plain],{type:'text/plain'})})]);done('Copied')}
-catch(e){const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);let ok=false;try{ok=document.execCommand('copy')}catch(e2){}if(ok){s.removeAllRanges();done('Copied')}else b.textContent='Copy was blocked. The text is selected, so press and hold it to copy.'}};
+catch(e){let set=false;const on=v=>{v.clipboardData.setData('text/html',el.innerHTML);v.clipboardData.setData('text/plain',plain);v.preventDefault();set=true};
+const r=document.createRange();r.selectNodeContents(tpl?b:el);const s=getSelection();s.removeAllRanges();s.addRange(r);document.addEventListener('copy',on,{once:true});let ok=false;try{ok=document.execCommand('copy')}catch(e2){}document.removeEventListener('copy',on);
+if(ok&&set){s.removeAllRanges();done('Copied')}else b.textContent=tpl?'Copy was blocked. Use the pieces below.':'Copy was blocked. Select the text and copy it.'}};
 document.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>copy(document.getElementById(b.dataset.t),b)))}</script>"""
 
 

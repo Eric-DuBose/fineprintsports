@@ -9,7 +9,7 @@ from sklearn.linear_model import LogisticRegression
 
 HERE = pathlib.Path(__file__).parent
 sys.path.insert(0, str(HERE))
-import xg, pregame  # noqa: E402
+import xg, pregame, card_prior  # noqa: E402
 
 DATA = HERE / "data"
 DOTS = [(69, -22), (69, 22), (-69, -22), (-69, 22), (20, -22), (20, 22), (-20, -22), (-20, 22), (0, 0)]
@@ -168,10 +168,13 @@ def build(game_id):
     gs["xg"] = xg.predict(model, gs)
     H, A = pbp["homeTeam"], pbp["awayTeam"]
     hid, aid = H["id"], A["id"]
-    # pregame chance from the games before this one (same model as the tonight card, on this run's xG); every earlier
-    # game's walk-forward pregame chance is the live model's prior in training
+    # Puck-drop number: what the Tonight card posted (card_prior.py). Without a card row, pregame v2 from the games
+    # before this one. The live model is fit on every earlier game's walk-forward v2 chance either way.
     T = pregame.games(ev_all, shots_all)
-    pre_home = pregame.chance_before(T, game_id, hid, aid, season)
+    pre_card = card_prior.card_pregame(pbp["gameDate"], A["abbrev"], H["abbrev"])
+    if pre_card is None and pbp["gameDate"] >= card_prior.FROM:
+        print(f"WARNING: no card number for {A['abbrev']}@{H['abbrev']} {pbp['gameDate']}; recap opens on pregame v2", file=sys.stderr)
+    pre_home = pregame.chance_before(T, game_id, hid, aid, season) if pre_card is None else pre_card
     wpm, ot_home = fit_wp(ev_all[ev_all.game_id != game_id], pregame.walk_forward(pregame.features(T)))
     lpre = float(logit_pre(pre_home))
     ab = {hid: H["abbrev"], aid: A["abbrev"]}
@@ -421,7 +424,7 @@ def build(game_id):
                 fo_wins=fo_wins, decider=decider, ppo=ppo, ppg=ppg, linescore=linescore, big=big, ot=end_m > 60,
                 outcome=pbp.get("gameOutcome", {}).get("lastPeriodType", "REG"), gs=gs, start_utc=pbp.get("startTimeUTC"),
                 league_gsax=[float(v) for v in gg_gsax], dtw_home_nofo=dtw_home_nofo, fo_impact_home=fo_impact_home, oz=oz, last=last, full=full, ot_home=ot_home,
-                pre_home=pre_home)
+                pre_home=pre_home, pre_from_card=pre_card is not None)
 
 
 if __name__ == "__main__":

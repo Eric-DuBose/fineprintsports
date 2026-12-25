@@ -53,16 +53,18 @@ def build_team_data():
     S = D[D.play_type.isin(['pass', 'run']) & (D.qb_kneel != 1) & (D.qb_spike != 1) & D.epa_h.notna()].copy()
     S['expl'] = ((S.play_type == 'pass') & (S.yards_gained >= 20)) | ((S.play_type == 'run') & (S.yards_gained >= 10))
     S['dropback'] = S.qb_dropback == 1
-    S['third'] = S.down == 3
-    S['conv'] = S.yards_gained >= S.ydstogo
+    # third downs the league's way: converted over converted plus failed, kneels and spikes included, first downs by penalty not
+    T3 = pd.read_csv(RAW / 'pbp_2026.csv.gz', low_memory=False, usecols=['game_id', 'posteam', 'defteam', 'third_down_converted', 'third_down_failed'])
+    T3 = T3[T3.game_id.isin(done.game_id) & ((T3.third_down_converted == 1) | (T3.third_down_failed == 1))]
+    def third(side, t, gids): return T3[(T3[side] == t) & T3.game_id.isin(gids)].third_down_converted.mean()
 
     def team_games(t):
         return list(done[(done.home_team == t) | (done.away_team == t)].sort_values('week').game_id)
 
     def off_stats(df):
-        db = df[df.dropback]; ru = df[(df.play_type == 'run') & (df.qb_scramble != 1)]; th = df[df.third]
+        db = df[df.dropback]; ru = df[(df.play_type == 'run') & (df.qb_scramble != 1)]
         return dict(epa=df.epa_h.mean(), sr=df.success.mean(), pass_epa=db.epa_h.mean(), rush_epa=ru.epa_h.mean(),
-                    expl=df.expl.mean(), sack=db.sack.mean(), third=(th.first_down if 'first_down' in th else th.conv).mean())
+                    expl=df.expl.mean(), sack=db.sack.mean())
     TEAMS = sorted(set(done.home_team) | set(done.away_team))
     rows = {}
     for t in TEAMS:
@@ -70,6 +72,7 @@ def build_team_data():
         o = S[S.posteam == t]; d = S[S.defteam == t]
         so, sd = off_stats(o), off_stats(d)
         so10, sd10 = off_stats(o[o.game_id.isin(l10)]), off_stats(d[d.game_id.isin(l10)])
+        for x, side, g in ((so, 'posteam', gids), (sd, 'defteam', gids), (so10, 'posteam', l10), (sd10, 'defteam', l10)): x['third'] = third(side, t, g)
         tg = done[done.game_id.isin(gids)]
         pf = np.where(tg.home_team == t, tg.home_score, tg.away_score); pa = np.where(tg.home_team == t, tg.away_score, tg.home_score)
         l10m = tg.game_id.isin(l10).values

@@ -104,6 +104,14 @@
    "effective_utc": "2026-12-23T16:54:07Z",
    "pr": 223,
    "summary": "Playoff rounds backtested; goalie mix for playoff strength. Site only."
+  },
+  {
+   "sport": "nhl",
+   "model": "recap",
+   "version": "recap-card-prior",
+   "effective_utc": "2026-12-25T04:09:39Z",
+   "pr": 235,
+   "summary": "NHL recaps for games from Dec 26 start their win chance from the number the Tonight card posted; live model unchanged. Eric approved Dec 24."
   }
  ]
 }

@@ -1,6 +1,6 @@
 # Monthly deep model refinement
 
-Runs on the 2nd of each month at 1:35 PM ET (scheduled task "Monthly model refinement", Opus; first run Jan 2, 2027). Eric's brief (Dec 12):
+Runs on the 2nd of each month at 1:35 PM ET (scheduled task "Monthly model refinement", Claude Opus 5.6; first run Jan 2, 2027). Eric's brief (Dec 12):
 nothing is off the table, including new datasets and ideas copied from others or invented here, every revision gets
 patch notes, and every run ends with decisions for Eric.
 
@@ -54,7 +54,7 @@ Market checks need the ODDS_API_KEY secret.
 
 ## Cost
 
-Modeling, design of experiments and the write-up run on Opus (Eric's rule: top model for modeling). Data pulls and the
+Modeling, design of experiments and the write-up run on Claude Opus 5.6 (Eric's rule: top model for modeling). Data pulls and the
 scorecard's number crunching are plain scripts with no model calls.
 
 ## Standing backlog (add to it every run)

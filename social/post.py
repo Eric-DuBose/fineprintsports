@@ -394,7 +394,7 @@ def post_graphic(a, live):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--kind", choices=["standings", "tonight", "nfl", "nba", "nhl-game", "nhl-preview", "promo", *WEEKLY], required=True)
+    ap.add_argument("--kind", choices=["standings", "tonight", "nfl", "nba", "nhl-game", "nhl-preview", "nfl-preview", "promo", *WEEKLY], required=True)
     ap.add_argument("--game", default="")
     ap.add_argument("--date", required=True)
     ap.add_argument("--mode", choices=["dry", "live"], default="dry")
@@ -408,6 +408,8 @@ def main():
         return post_nhl_game(a, live)
     if a.kind == "nhl-preview":
         return post_nhl_preview(a, live)
+    if a.kind == "nfl-preview":
+        return post_nfl_preview(a, live)
     if a.kind == "promo":
         return post_promo(a, live)
     if a.kind == "standings" and special(a.date):
@@ -451,6 +453,19 @@ def post_special(a, live):
     if reply: REPLY_TEXT["nhl-special"] = cap["reply_text"]
     failed = post_one(png, cap["text"], cap["alt"], ROOT / f"graphics/posted/{a.date}-nhl-special.json", live, cap=cap, kind="nhl-special",
                       date=a.date, reply_images=reply)
+    if failed:
+        sys.exit(f"failed: {', '.join(failed)}")
+
+
+def post_nfl_preview(a, live):
+    """A single-game NFL preview, four phone cards (nfl/game_cards.py): graphics/nfl/games/<game>_preview.json. Marker: graphics/posted/nfl-<game>_preview.json."""
+    f = ROOT / f"graphics/nfl/games/{a.game}_preview.json"
+    if not f.exists(): sys.exit(f"no preview at {f.relative_to(ROOT)}")
+    cap = json.load(open(f)); png = f.parent / cap["png"]; extra = [(f.parent / p, al) for p, al in cap["more"]]
+    log(f"== nfl preview {a.game} mode={a.mode}")
+    for p, _ in [(png, "")] + extra:
+        if not p.exists(): sys.exit(f"image missing: {p.relative_to(ROOT)}")
+    failed = post_one(png, cap["text"], cap["alt"], ROOT / f"graphics/posted/nfl-{a.game}_preview.json", live, extra=extra, cap=cap, kind="nfl-preview", date=a.date)
     if failed:
         sys.exit(f"failed: {', '.join(failed)}")
 

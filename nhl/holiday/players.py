@@ -21,6 +21,9 @@ DIVE = dict(TBL=["N. Kucherov", "J. Guentzel", "B. Hagel", "B. Point", "A. Cirel
             SEA=["J. Eberle", "M. Beniers", "B. Montour", "K. Kakko", "V. Dunn", "C. Stephenson"], LAK=["A. Panarin", "A. Laferriere", "A. Kempe", "Q. Byfield", "E. Haula", "B. Clarke"])
 
 
+up = lambda v, n=0: f"{int(v * 10 ** n + .5 + 1e-9) / 10 ** n:.{n}f}"   # halves round up
+
+
 def verdict(p):
     a, b = p["this"], p["last"]; d = a["g_ne"] - a["xg"]
     if d >= 5: return "Running hot", SC.RED
@@ -43,7 +46,7 @@ def data(day, S):
                 l = L[(L.player_id == pid) & (L.s == sea)]; q = s[s.game_id.isin(set(l.game_id))]; ne = ~q.empty_net.astype(bool); N = len(l)
                 row[tag] = None if N < 20 else dict(gp=N, g=int(l.goals.sum()), a=int(l.assists.sum()), sog=l.sog.sum() / N, xg=float(q[ne].xg.sum()), g_ne=int((q[ne].goal).sum()), sh=100 * l.goals.sum() / max(l.sog.sum(), 1), toi=l.toi_sec.mean() / 60)
             on = next((x for x in S[k]["skaters"] if x["n"] == n and (x["pos"] == "D") == (row["pos"] == "D")), None)
-            row["on"] = 100 * on["xgf60"] / (on["xgf60"] + on["xga60"]) if on else None; row["read"] = verdict(row); out[k].append(row)
+            row["on"] = on["on"] if on else None; row["read"] = verdict(row); out[k].append(row)
     return out
 
 
@@ -53,8 +56,8 @@ def card(k, R, F):
     y = lambda a, b, f: f'<td class="c"><b>{f(a)}</b><span>{f(b) if b else "-"}</span></td>'; r = ""
     for p in R:
         a, b = p["this"], p["last"]
-        r += (f'<tr><td><b class="nm">{p["n"]}</b><span style="color:{p["read"][1]};font-weight:700">{p["read"][0]}</span></td>' + y(a, b, lambda z: f'{84 * z["g"] / z["gp"]:.0f}') + y(a, b, lambda z: f'{84 * z["xg"] / z["gp"]:.0f}')
-              + y(a, b, lambda z: f'{z["sog"]:.1f}') + y(a, b, lambda z: f'{z["sh"]:.0f}%') + f'<td class="c"><b>{p["on"]:.0f}%</b><span>&nbsp;</span></td></tr>')
+        r += (f'<tr><td><b class="nm">{p["n"]}</b><span style="color:{p["read"][1]};font-weight:700">{p["read"][0]}</span></td>' + y(a, b, lambda z: up(84 * z["g"] / z["gp"])) + y(a, b, lambda z: up(84 * z["xg"] / z["gp"]))
+              + y(a, b, lambda z: up(z["sog"], 1)) + y(a, b, lambda z: up(z["sh"]) + "%") + f'<td class="c"><b>{up(p["on"])}%</b><span>&nbsp;</span></td></tr>')
     css = "<style>.pb td{padding:8px 0;font-size:16px}.pb td span{display:block;font:500 16px/1 Inter;margin-top:5px;color:#4A4239}.pb .c{text-align:right}.pb .c b{font:800 21px/1 Inter}.pb .nm{font:800 19px/1.1 Inter}.pb th{line-height:1.12;vertical-align:bottom}</style>"
     foot = '<div style="font:500 16px/1.3 Inter;color:#4A4239;margin-top:10px">Goals and xG are 84-game paces. xG is what his chances were worth, empty nets left out. On ice is his team\'s share of 5v5 xG with him out there.</div>'
     return SC.page(head + css + f'<div class="bd" style="top:120px"><table class="pb"><tr><th></th><th>Goals<br>per 84</th><th>xG<br>per 84</th><th>Shots<br>a game</th><th>Shooting</th><th>On ice</th></tr>{r}</table>{foot}</div><div class="by">Stats through Dec 22</div>', 660)

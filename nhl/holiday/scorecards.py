@@ -27,7 +27,7 @@ NEED = dict(OTT="F. Zetterlund", FLA="A. Barkov", TBL="B. Point", MTL="C. Caufie
             EDM="R. Nugent-Hopkins", VGK="I. Barbashev", SJS="C. Graf", ANA="L. Carlsson", SEA="C. Stephenson", LAK="Q. Byfield", CGY="M. Backlund", VAN="J. DeBrusk")
 # the wish as the article tells it, where that differs from the social card's
 WISH = dict(COL="A quick recovery for Mackenzie Blackwood", FLA="A full second half from Aleksander Barkov", MTL="A healthy Ivan Demidov by January", TOR="A second line that scores", CAR="More goals from Seth Jarvis, who has 6",
-            NJD="A steadier Jake Allen behind Connor Hellebuyck", MIN="A Quinn Hughes contract extension", UTA="League-average goaltending", WPG="Better starts and more scoring depth", VAN="The first pick in the draft")
+            NJD="A steadier Jake Allen behind Connor Hellebuyck", MIN="A Quinn Hughes contract extension", UTA="League-average goaltending", WPG="Better starts and more scoring depth", VAN="The first pick in the draft", STL="A settled answer in net behind Joel Hofer")
 tone = lambda g: {"A": GREEN, "B": "#1F3A5F", "C": "#7A5200"}.get(g[0], RED)
 last = lambda n: n.split(". ", 1)[-1].split(".", 1)[-1] if n[1:2] == "." else n
 
@@ -45,6 +45,7 @@ nz = lambda s: s[1:] if s.strip("+-0.%") == "" else s   # no "-0.00"
 def names(u, team):
     """Surnames, with an initial when two teammates share one, and (D) when even the initial matches (Vancouver's two E. Petterssons)."""
     out = []
+    if [p[0] for p in u] == ["A. Johansson"] * 2: return "Albert Johansson, Anton Johansson"   # Detroit has both
     for p in u:
         same = {q for q in team if last(q[0]) == last(p[0])}
         out.append(p[0] if u.count(p) > 1 else last(p[0]) if len(same) < 2 else f"{last(p[0])} ({p[1]})" if len({q[0] for q in same}) < 2 else p[0])

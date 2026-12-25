@@ -107,7 +107,7 @@ def season(day):
             if any(team_of.get(p) != t for p in u) or {name[p] for p in u} in shown: continue
             if v[0] >= 6000: also = unit(u, v)
             break
-        sk = [dict(n=name[p], pos=pos[p], min=round(v[0] / 60), xgf60=round(v[1] / v[0] * 3600, 2), xga60=round(v[2] / v[0] * 3600, 2), gf=int(v[3]), ga=int(v[4])) for (tt, p), v in P.items() if tt == t and v[0] >= 60 * 100 and team_of.get(p) == t]
+        sk = [dict(n=name[p], pos=pos[p], min=round(v[0] / 60), on=100 * v[1] / (v[1] + v[2]), xgf60=round(v[1] / v[0] * 3600, 2), xga60=round(v[2] / v[0] * 3600, 2), gf=int(v[3]), ga=int(v[4])) for (tt, p), v in P.items() if tt == t and v[0] >= 60 * 100 and team_of.get(p) == t]
         out[t] = dict(overall=letter(ov[t]), oz=round(float(ov[t]), 2), orank=int(rk(ov, 0)[t]), s=s, F=pick["F"], D=pick["D"], also=also, skaters=sorted(sk, key=lambda q: -q["min"]))
     return out
 

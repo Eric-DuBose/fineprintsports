@@ -87,8 +87,8 @@ def features(season, t):
         conf = S.CONF_ID[S.IX[x.home_team]] == S.CONF_ID[t]
         fan = x.home_team if conf or S.CONF_ID[S.IX[x.away_team]] != S.CONF_ID[t] else x.away_team
         other = x.away_team if fan == x.home_team else x.home_team
-        where = "beat the" if fan == x.home_team else "win at the"
-        out.append(("game", f"Do the {NICK[fan]} {where} {NICK[other]} (Week {x.week})?", [i], [fan == x.home_team], 1))
+        out.append(("game", f"{NICK[fan]} and {NICK[other]} play (Week {x.week})", [i], [fan == x.home_team], 1,
+                    f"{NICK[fan]} beat the {NICK[other]}", f"{NICK[other]} beat the {NICK[fan]}"))
     for team, i in S.IX.items():
         if S.CONF_ID[i] != S.CONF_ID[t] or i == t:
             continue
@@ -97,13 +97,16 @@ def features(season, t):
         for k in range(1, len(idx) + 1):
             if len(idx) < 2:
                 break
-            need = f"all {len(idx)}" if k == len(idx) else f"at least {k} of their last {len(idx)}"
-            out.append(("count", f"Do the {NICK[team]} win {need}?", idx, wins_if, k))
+            n, name = len(idx), NICK[team]
+            against = ", ".join(NICK[x.away_team if x.home_team == team else x.home_team] for x in (season.games[j] for j in idx))
+            yes = f"{name} win all {n}" if k == n else f"{name} win {k} or more of {n}"
+            no = f"{name} lose all {n}" if k == 1 else f"{name} win {k - 1} or fewer of {n}"
+            out.append(("count", f"{name} have {n} left: {against}", idx, wins_if, k, yes, no))
     return out
 
 
 def answers(f, X):
-    _, _, idx, wins_if, k = f
+    idx, wins_if, k = f[2:5]
     return (X[:, idx] == np.array(wins_if)).sum(1) >= k
 
 
@@ -229,11 +232,12 @@ def paths(season, t, pool, n=240_000, max_leaves=24, seed=1):
             won = {i: bool(code >> (len(rest) - 1 - k) & 1) for k, i in enumerate(rest)}
             fixed = {i: (w == win_is[i]) for i, w in {**fixed_results, **won}.items()}
             X, m = sample(pool, season, t, fixed, max(n // 2 ** len(rest), 24_000), seed * 37 + step * 16 + code)
-            label = " and ".join(f"{'beat' if w else 'lose to'} the {opp(i)}" for i, w in won.items()) or "No games left"
+            label = " and ".join(f"{'beat' if w else 'lose to'} the {opp(i)}" for i, w in won.items())
+            label = f"{NICK[S.TEAMS[t]]} {label}" if label else "No games left"
             tree = grow(F, X, m, max_leaves)
             X2, m2 = sample(pool, season, t, fixed, len(m), seed * 37 + step * 16 + code + 5000)
             recheck(tree, F, X2, m2, np.arange(len(m2)))
-            branches.append((label[0].upper() + label[1:], prune(tree, F), {i: fixed[i] for i in rest}))
+            branches.append((label, prune(tree, F), {i: fixed[i] for i in rest}))
         return branches
 
     if len(own) < 2:
@@ -274,7 +278,7 @@ def _node(label, tree, X, share):
         odds += f" <i>· then they get in {pct(float(value(tree, here).mean()))} of the time</i>"
     a = answers(f, here)
     return (f'<li><div class="row"><div class="box">{_ink(label)}<div class="odds">{odds}</div></div></div>'
-            f'<div class="q">{_ink(f[1])}</div><ul>{_node("Yes", y, here, a)}{_node("No", n, here, ~a)}</ul></li>')
+            f'<div class="q">{_ink(f[1])}</div><ul>{_node(f[5], y, here, a)}{_node(f[6], n, here, ~a)}</ul></li>')
 
 
 CSS = """
@@ -325,6 +329,7 @@ def draw(team, groups, outdir, season, M):
             pages.append((title, chunk, branches))
         for k, (title, branches, group) in enumerate(pages, 1):
             title = title or f"{NICK[team]} playoff paths"
+            why = f"Why other games count: they change who the {NICK[team]} are competing with for a playoff spot, or who wins a tiebreaker."
             own = [i for i, x in enumerate(season.games) if team in (x.home_team, x.away_team)]
             start = np.ones(len(M), bool)
             if title and title.startswith("If the"):
@@ -343,7 +348,8 @@ def draw(team, groups, outdir, season, M):
             if "CLINCH*" in body:
                 notes.insert(0, "*A deep tiebreaker can still knock them out, under 1 in 100.")
             pg.set_content(f'<!doctype html><meta charset="utf-8"><style>{font}{CSS}</style><body><header>{logo}<div><h1>{_ink(title)}</h1>'
-                           f'<div class="dek">Playoff chance: {chance}. Every way their games can go.</div></div></header><ul>{body}</ul>'
+                           f'<div class="dek">Playoff chance: {chance}. Every way their games can go.</div></div></header>'
+                           f'<div class="q">{_ink(why)}</div><ul>{body}</ul>'
                            f'<footer>{"<br>".join(notes)}<br>The Fine Print · fineprintsports.com</footer></body>')
             pg.evaluate("document.fonts.ready")
             f = outdir / f"{team.lower()}-{k}.png"

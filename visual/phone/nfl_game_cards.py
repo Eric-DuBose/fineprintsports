@@ -142,7 +142,7 @@ def won_line(D):
     o, d, st, ro, rd = max(E, key=lambda e: (e[3] <= 16, e[4] - e[3]))
     if rd - ro >= 5 and ro <= 16: out.append((o, f"The {N[o]}' {UNIT[st][0]} ranks {ordn(ro)}.", f"The {N[d]} rank {ordn(rd)} {UNIT[st][1]}."))
     o, d, st, ro, rd = max(E, key=lambda e: (e[4] <= 16, e[3] - e[4]))
-    if ro - rd >= 5 and rd <= 16: out.append((d, f"The {N[d]}' defense ranks {ordn(rd)} {UNIT[st][1]}.", f"The {N[o]}' offense ranks {ordn(ro)}."))
+    if ro - rd >= 5 and rd <= 16: out.append((d, f"The {N[d]}' defense ranks {ordn(rd)} {UNIT[st][1]}.", f"The {N[o]}' offense ranks {ordn(ro)}{ {'Third downs': ' there', 'Red zone': ' there', 'Passing': ' passing', 'Running': ' running'}.get(st, '')}."))
     return out or [(None, "Neither side brings a clear strength against a weakness.", "The rankings are below.")]
 
 
@@ -233,14 +233,15 @@ def won(D):
             k = {o: ro, d: rd}; r += f'<div class="g"><span>{st}</span>' + "".join(f'<span class="r" style="color:{c[t] if k[t] < k[other(D, t)] else INK}">{ordn(k[t])}</span>' for t in (a, h)) + "</div>"
         return r
     story = " ".join(f'<b style="color:{c.get(t, INK)}">{x}</b> {z}' for t, x, z in won_line(D))
-    return _card(D, f'<h1>Where the game is won</h1><p class="story">{story}</p>{side(a)}{side(h)}', "League rank, 1st is best. EPA: points added per play")
+    return _card(D, f'<h1>Where the game is won</h1><p class="story">{story}</p>{side(a)}{side(h)}', "League rank, 1st is best. EPA: expected points added")
 
 
 def alts(D):
     a, h = D["away"], D["home"]; who = f"{N[a]} at {N[h]}, NFL Week {D['week']}"; E, K = D["eric"], D["market"]
     sc = lambda p: f"{N[p['team']]} {p['pts'][0]}, {N[other(D, p['team'])]} {p['pts'][1]}"
     A = [f"The Fine Print game preview: {who}, {D['kick']}. Model pick: {sc(D['pick'])}." + (f" Eric's pick: {sc(E)}." if E else "")
-         + (f" Betting market: {'even' if K['line'] == 0 else N[h if K['line'] > 0 else a] + f' by {abs(K["line"]):g}'}." if K["line"] is not None else "")]
+         + (f" Betting market: {'even' if K['line'] == 0 else N[h if K['line'] > 0 else a] + f' by {abs(K["line"]):g}'}." if K["line"] is not None else "")
+         + f" Records: {N[a]} {D['rec'][a]}, {N[h]} {D['rec'][h]}. The widest gap: {gap_line(D)}"]
     B = [f"{who}: what is on the line."]
     for t in (a, h):
         s = swing(D, t)

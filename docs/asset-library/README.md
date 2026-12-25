@@ -35,7 +35,7 @@ and update `register.json` and this table in the same pull request.
 | nhl-team-tide | NHL Team Tide | on call |  |  |  |
 | nhl-team-lines | NHL Team Lines | on call |  |  |  |
 | nhl-player-card | NHL Player Card | on call |  |  |  |
-| nhl-player-card | NHL Player Card | on call | `nhl/players/card.py` | when Eric names a player | no |
+| nhl-player-page-card | NHL Player Card, Full Page | on call | `nhl/players/card.py` | when Eric names a player | no |
 | calib-nhl | NHL Calibration | on call |  |  |  |
 | site-nhl-today | Site: NHL Home | site | `site/public/app/` | site-live.yml |  |
 | site-nhl-standings | Site: NHL Standings | site | `site/public/app/` | site-live.yml |  |

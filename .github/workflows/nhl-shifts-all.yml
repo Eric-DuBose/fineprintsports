@@ -1,0 +1,30 @@
+# One-off pull of every game's NHL shift chart for the player-level model experiment (nhl/review/shifts/fetch.py).
+# Commits to the branch that ran it. Posts nothing.
+name: NHL all-shifts pull (model research)
+
+on:
+  push:
+    branches: ["claude/**"]
+    paths: ["nhl/review/shifts/fetch.py", ".github/workflows/nhl-shifts-all.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: python3 nhl/review/shifts/fetch.py
+      - name: Commit data
+        run: |
+          git config user.name "fineprint-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add nhl/review/shifts
+          git commit -m "NHL shift charts, all games [skip ci]" || exit 0
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"

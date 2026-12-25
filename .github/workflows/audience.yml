@@ -1,0 +1,69 @@
+# Weekly audience scoreboard (social/audience.py): views, likes, replies and followers by post type. Tuesdays 6:40 AM ET, before the
+# staff meeting reads it. Posts nothing. Bluesky is free; X reads are capped at $5 a month in the script (Eric, Dec 24 2026).
+# It shares the posting lock because X's sign-in code is single use, and runs at an hour when nothing is due to post.
+# On a pull request it reads Bluesky only, with no secrets.
+name: Audience scoreboard
+
+on:
+  schedule:
+    - cron: "40 11 * * 2"
+  workflow_dispatch:
+  pull_request:
+    paths: ["social/audience.py", "tests/test_audience.py", ".github/workflows/audience.yml"]
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q requests==2.32.3
+      - run: python social/audience.py --no-x | tee -a "$GITHUB_STEP_SUMMARY"
+        shell: bash
+
+  read:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: social-post   # its secrets are read when the job starts, not when the run was queued
+    concurrency:
+      group: social-post        # shared with every posting job: X refresh tokens are single-use
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q requests==2.32.3 pillow==11.0.0 anthropic==2.17.0
+      - name: Read and write the scoreboard
+        env:
+          X_CLIENT_ID: ${{ secrets.X_CLIENT_ID }}
+          X_CLIENT_SECRET: ${{ secrets.X_CLIENT_SECRET }}
+          X_REFRESH_TOKEN: ${{ secrets.X_REFRESH_TOKEN }}
+          X_REFRESH_TOKEN_FRESH: ${{ secrets.X_REFRESH_TOKEN_FRESH }}   # newest copy, read when the job starts
+          CAN_SAVE_TOKEN: ${{ secrets.GH_PAT != '' && '1' || '0' }}
+          NEW_REFRESH_FILE: ${{ runner.temp }}/x_refresh
+          X_SAVE_GH_TOKEN: ${{ secrets.GH_PAT }}   # saves X's new code the moment it is issued
+        run: python social/audience.py
+      - name: Save X's new refresh token
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GH_PAT }}
+          F: ${{ runner.temp }}/x_refresh
+        run: bash social/save_x_token.sh "$F"
+      - name: Commit the scoreboard and the spend count
+        if: always()
+        run: |
+          git config user.name "fineprint-bot"
+          git config user.email "actions@users.noreply.github.com"
+          mkdir -p data/audience logs/audience; git add data/audience logs/audience
+          git diff --cached --quiet && exit 0
+          git commit -m "Audience scoreboard $(TZ=America/New_York date +%F) [skip ci]"
+          for n in 1 2 3 4 5; do git pull --rebase origin main && git push origin HEAD:main && exit 0; sleep $((n * 4)); done
+          exit 1

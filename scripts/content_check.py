@@ -14,7 +14,7 @@ from datetime import datetime, timedelta, timezone
 
 REPO = "Eric-DuBose/fineprintsports"
 POSTING = ("live recaps", "post graphics", "daily graphics", "nba daily", "nba post", "nhl daily", "nfl live", "nba live", "nhl live", "nfl scorecard", "post watch",
-           "nfl odds", "nfl weekly graphics", "nhl game previews", "model watch")
+           "nfl odds", "nfl weekly graphics", "nhl game previews", "model watch", "audience")
 
 ap = argparse.ArgumentParser(); ap.add_argument("--hours", type=int, default=24); a = ap.parse_args()
 now = datetime.now(timezone.utc); since = now - timedelta(hours=a.hours)

@@ -260,7 +260,10 @@ def bsky_facets(text):
     import re
     b = text.encode()
     out = []
-    for m in re.finditer(rb"#(\w+)", b):
+    for m in re.finditer(rb"https://\S+", b):   # links (Substack promos) clickable too
+        out.append({"index": {"byteStart": m.start(), "byteEnd": m.end()},
+                    "features": [{"$type": "app.bsky.richtext.facet#link", "uri": m.group(0).decode()}]})
+    for m in re.finditer(rb"(?<![\w/])#(\w+)", b):
         out.append({"index": {"byteStart": m.start(), "byteEnd": m.end()},
                     "features": [{"$type": "app.bsky.richtext.facet#tag", "tag": m.group(1).decode()}]})
     return out
@@ -391,7 +394,7 @@ def post_graphic(a, live):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--kind", choices=["standings", "tonight", "nfl", "nba", "nhl-game", "nhl-preview", *WEEKLY], required=True)
+    ap.add_argument("--kind", choices=["standings", "tonight", "nfl", "nba", "nhl-game", "nhl-preview", "promo", *WEEKLY], required=True)
     ap.add_argument("--game", default="")
     ap.add_argument("--date", required=True)
     ap.add_argument("--mode", choices=["dry", "live"], default="dry")
@@ -405,6 +408,8 @@ def main():
         return post_nhl_game(a, live)
     if a.kind == "nhl-preview":
         return post_nhl_preview(a, live)
+    if a.kind == "promo":
+        return post_promo(a, live)
     if a.kind == "standings" and special(a.date):
         return post_special(a, live)
     png = ROOT / (f"graphics/standings/nhl_321_{a.date}.png" if a.kind == "standings"
@@ -450,6 +455,27 @@ def post_special(a, live):
         sys.exit(f"failed: {', '.join(failed)}")
 
 
+def with_link(text, link):
+    lines = text.rstrip().split("\n")
+    if lines and lines[-1].lstrip().startswith("#"):
+        return "\n".join(lines[:-1]).rstrip() + f"\n\n{link}\n\n" + lines[-1]
+    return text.rstrip() + f"\n\n{link}"
+
+
+def post_promo(a, live):
+    """A one-off post that points to a new Substack article, on Eric's ask: graphics/promo/<name>.json
+    ({"date", "png", "text", "alt", "link", "facts"}) and its PNG. The link is added after the caption checks."""
+    f = ROOT / f"graphics/promo/{a.game}.json"
+    if not f.exists():
+        sys.exit(f"no promo at {f.relative_to(ROOT)}")
+    cap = json.load(open(f)); png = f.parent / cap["png"]
+    log(f"== promo {a.game} mode={a.mode}")
+    if not png.exists(): sys.exit(f"image missing: {png.relative_to(ROOT)}")
+    failed = post_one(png, cap["text"], cap["alt"], ROOT / f"graphics/posted/promo-{a.game}.json", live, cap=cap, kind="promo")
+    if failed:
+        sys.exit(f"failed: {', '.join(failed)}")
+
+
 def post_one(png, text, alt, mark, live, text_bsky=None, extra=None, cap=None, kind="post", date=None, reply_images=None):
     """Post one graphic to each platform, skipping any platform already recorded in `mark`. Returns failed platforms.
     Every caption goes through the Copy Editor gate first (cap = the caption dict, for its facts/headline)."""
@@ -469,7 +495,9 @@ def post_one(png, text, alt, mark, live, text_bsky=None, extra=None, cap=None, k
         text, text_bsky, cap = said, None, {**(cap or {}), "copy_approved": "the first platform's Copy Editor pass"}
     text, text_bsky, edited = copy_edit(text, mark.stem, {**(cap or {}), "alt": alt}, full, kind, text_bsky, date,
                                         keep_on_fail=kind == "nhl-special")   # Eric saw this caption: it stands if the editor is down
-    if len(text) + text.count("⬇") > 280:  # X counts most emoji as 2
+    if cap and cap.get("link"):   # a promo's link goes in after the checks, above the hashtags
+        text, text_bsky = with_link(text, cap["link"]), with_link(text_bsky, cap["link"]) if text_bsky else None
+    if len(re.sub(r"https://\S+", "x" * 23, text)) + text.count("⬇") > 280:  # X counts most emoji as 2, any link as 23
         sys.exit(f"caption is {len(text)} chars; X allows 280")
     failed, new = [], False
     for name, fn in (("x", x_post), ("bluesky", bsky_post)):

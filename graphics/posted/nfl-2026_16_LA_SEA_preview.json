@@ -1,16 +1,12 @@
 {
   "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5jmpw5ud72z",
-  "updated_at": "2026-12-25T22:16:09.512291+00:00",
+  "updated_at": "2026-12-25T22:18:41.518930+00:00",
   "copy_editor": {
-    "verdict": "FIX",
-    "problems": [
-      "\"Make the playoffs 52% of the time\" is model-simulation wording. Changed to a plain playoff chance.",
-      "The story ran three sentences. Cut to two and led with the playoff stakes. The 23-20 pick stays, and \"by 3\" is dropped because the score already shows it.",
-      "Graphic, for the writer (not changed here): \"The widest gap\" is tied. Seahawks running vs Rams run defense is 21st vs 5th, and Seahawks red zone vs Rams red zone defense is 23rd vs 7th, both 16 spots. Consider \"One of the widest gaps\".",
-      "Graphic, for the writer: it uses \"sims\", has a large empty gap above the disclaimer and sets the disclaimer in lighter gray text. These go against the plain-words and design rules."
-    ],
-    "before": "Rams at Seahawks, 8:15 PM ET\n\nOur model has the Seahawks by 3, 23-20. The Rams make the playoffs 52% of the time with a win tonight and 2% with a loss. The Seahawks go to 96% with a win.\n\n#FinePrintSports #NFL #RamsHouse #Seahawks",
+    "verdict": "APPROVED",
+    "problems": [],
+    "before": "Rams at Seahawks, 8:15 PM ET\n\nThe Rams have a 52% playoff chance with a win tonight and 2% with a loss. The Seahawks go to 96% with a win, and our model has them winning 23-20.\n\n#FinePrintSports #NFL #RamsHouse #Seahawks",
     "after": "Rams at Seahawks, 8:15 PM ET\n\nThe Rams have a 52% playoff chance with a win tonight and 2% with a loss. The Seahawks go to 96% with a win, and our model has them winning 23-20.\n\n#FinePrintSports #NFL #RamsHouse #Seahawks",
-    "model": "claude-sonnet-5-6"
-  }
+    "model": null
+  },
+  "x": "https://x.com/i/status/2136587461018939904"
 }

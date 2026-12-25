@@ -395,7 +395,7 @@ def post_graphic(a, live):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--kind", choices=["standings", "tonight", "nfl", "nba", "nhl-game", "nhl-preview", "promo", *WEEKLY], required=True)
+    ap.add_argument("--kind", choices=["standings", "tonight", "nfl", "nba", "nhl-game", "nhl-preview", "nfl-preview", "promo", "scheduled", *WEEKLY], required=True)
     ap.add_argument("--game", default="")
     ap.add_argument("--date", required=True)
     ap.add_argument("--mode", choices=["dry", "live"], default="dry")
@@ -409,8 +409,12 @@ def main():
         return post_nhl_game(a, live)
     if a.kind == "nhl-preview":
         return post_nhl_preview(a, live)
+    if a.kind == "nfl-preview":
+        return post_nfl_preview(a, live)
     if a.kind == "promo":
         return post_promo(a, live)
+    if a.kind == "scheduled":
+        return post_scheduled(a, live)
     if a.kind == "standings" and special(a.date):
         return post_special(a, live)
     png = ROOT / (f"graphics/standings/nhl_321_{a.date}.png" if a.kind == "standings"
@@ -456,11 +460,33 @@ def post_special(a, live):
         sys.exit(f"failed: {', '.join(failed)}")
 
 
+def post_nfl_preview(a, live):
+    """A single-game NFL preview, four phone cards (nfl/game_cards.py): graphics/nfl/games/<game>_preview.json. Marker: graphics/posted/nfl-<game>_preview.json."""
+    f = ROOT / f"graphics/nfl/games/{a.game}_preview.json"
+    if not f.exists(): sys.exit(f"no preview at {f.relative_to(ROOT)}")
+    cap = json.load(open(f)); png = f.parent / cap["png"]; extra = [(f.parent / p, al) for p, al in cap["more"]]
+    log(f"== nfl preview {a.game} mode={a.mode}")
+    for p, _ in [(png, "")] + extra:
+        if not p.exists(): sys.exit(f"image missing: {p.relative_to(ROOT)}")
+    failed = post_one(png, cap["text"], cap["alt"], ROOT / f"graphics/posted/nfl-{a.game}_preview.json", live, extra=extra, cap=cap, kind="nfl-preview", date=a.date)
+    if failed:
+        sys.exit(f"failed: {', '.join(failed)}")
+
+
 def with_link(text, link):
     lines = text.rstrip().split("\n")
     if lines and lines[-1].lstrip().startswith("#"):
         return "\n".join(lines[:-1]).rstrip() + f"\n\n{link}\n\n" + lines[-1]
     return text.rstrip() + f"\n\n{link}"
+
+
+def with_cta(text, cta):
+    """The closing line, cut to its last sentence and then without the last hashtag if the Copy Editor's version left too little room."""
+    short = re.split(r"(?<=[.!?])\s+", cta)[-1]
+    for t, c in ((text, cta), (text, short), (re.sub(r"\s+#\w+\s*$", "", text), short)):
+        out = with_link(t, c)
+        if len(out) <= 280: break
+    return out
 
 
 def post_promo(a, live):
@@ -473,6 +499,32 @@ def post_promo(a, live):
     log(f"== promo {a.game} mode={a.mode}")
     if not png.exists(): sys.exit(f"image missing: {png.relative_to(ROOT)}")
     failed = post_one(png, cap["text"], cap["alt"], ROOT / f"graphics/posted/promo-{a.game}.json", live, cap=cap, kind="promo")
+    if failed:
+        sys.exit(f"failed: {', '.join(failed)}")
+
+
+SCHEDULED_FOR = dt.timedelta(hours=3)   # a timed post still goes out this long after its time, never before it and never later
+
+
+def due(now=None):
+    """Names of the timed posts to send now: graphics/scheduled/<name>.json with "at" (ISO time with its offset). Already sent on both platforms: left out."""
+    now = now or dt.datetime.now(dt.timezone.utc); out = []
+    for f in (ROOT / "graphics/scheduled").glob("*.json"):
+        at = dt.datetime.fromisoformat(json.loads(f.read_text())["at"]); mark = ROOT / f"graphics/posted/scheduled-{f.stem}.json"
+        done = json.loads(mark.read_text()) if mark.exists() else {}
+        if at <= now <= at + SCHEDULED_FOR and not (done.get("x") and done.get("bluesky")): out.append((at, f.stem))
+    return [n for _, n in sorted(out)]
+
+
+def post_scheduled(a, live):
+    """Timed one-off posts Eric asked for: the ones due now, or --game NAME to preview one early in dry mode. "cta" (say, "Link in bio.") goes in
+    after the caption checks, above the hashtags. Marker: graphics/posted/scheduled-<name>.json. The clock is in .github/workflows/post.yml."""
+    ready = due(); names = [a.game] if a.game and (not live or a.game in ready) else [] if a.game else ready; failed = []
+    log(f"== scheduled mode={a.mode}: {', '.join(names) or 'nothing due'}")
+    for n in names:
+        f = ROOT / f"graphics/scheduled/{n}.json"; cap = json.loads(f.read_text()); png = f.parent / cap["png"]
+        if not png.exists(): sys.exit(f"image missing: {png.relative_to(ROOT)}")
+        failed += [f"{n}:{p}" for p in post_one(png, cap["text"], cap["alt"], ROOT / f"graphics/posted/scheduled-{n}.json", live, cap=cap, kind="promo")]
     if failed:
         sys.exit(f"failed: {', '.join(failed)}")
 
@@ -497,9 +549,11 @@ def post_one(png, text, alt, mark, live, text_bsky=None, extra=None, cap=None, k
     if said and (done.get("x") or done.get("bluesky")):   # out on one platform: the other gets the same checked words, no second paid edit
         text, text_bsky, cap = said, None, {**(cap or {}), "copy_approved": "the first platform's Copy Editor pass"}
     text, text_bsky, edited = copy_edit(text, mark.stem, {**(cap or {}), "alt": alt}, full, kind, text_bsky, date,
-                                        keep_on_fail=kind == "nhl-special")   # Eric saw this caption: it stands if the editor is down
+                                        keep_on_fail=kind == "nhl-special" or bool((cap or {}).get("at")))   # a caption checked ahead of time stands if the editor is down
     if cap and cap.get("link"):   # a promo's link goes in after the checks, above the hashtags
         text, text_bsky = with_link(text, cap["link"]), with_link(text_bsky, cap["link"]) if text_bsky else None
+    if cap and cap.get("cta"):
+        text, text_bsky = with_cta(text, cap["cta"]), with_cta(text_bsky, cap["cta"]) if text_bsky else None
     if len(re.sub(r"https://\S+", "x" * 23, text)) + text.count("⬇") > 280:  # X counts most emoji as 2, any link as 23
         sys.exit(f"caption is {len(text)} chars; X allows 280")
     failed, new = [], False

@@ -103,6 +103,23 @@ def nfl_cards(now, today, G=None):
     return out
 
 
+def nfl_game_cards(now, today, G=None):
+    """The single-game previews (nfl/game_cards.py), 20 minutes after each one was due. Nothing before they go live."""
+    import pandas as pd
+    sys.path.insert(0, str(ROOT / "nfl"))
+    import game_cards as C
+    if C.LIVE_FROM is None or str(today) < C.LIVE_FROM: return []
+    G = pd.read_csv(NFL_GAMES, low_memory=False) if G is None else G
+    G = G[(G.game_type == "REG") & (G.season == today.year - (today.month < 3))]; out = []
+    for wk in G[G.gameday == str(today)].week.unique():
+        on = dict(C.featured(G, int(wk)))
+        for r in G[(G.gameday == str(today)) & G.game_id.isin(on)].itertuples():
+            if now < C.post_at(r) + dt.timedelta(minutes=20): continue
+            miss = lacking(posted(f"nfl-{r.game_id}_preview"), today, now)
+            if miss: out.append(f"MISSING: NFL preview {r.away_team} at {r.home_team} ({on[r.game_id]}) is not on {names(miss)} (due by {C.post_at(r):%H:%M} ET)")
+    return out
+
+
 def previews(now, day):
     out = []
     for gid, who, start, where in nhl_games(day):
@@ -187,13 +204,24 @@ def health(now):
     return out
 
 
+def scheduled(now):
+    """Timed one-off posts (graphics/scheduled/<name>.json) that aren't out 40 minutes after their time."""
+    out = []
+    for f in sorted((ROOT / "graphics/scheduled").glob("*.json")):
+        at = dt.datetime.fromisoformat(read(f)["at"])
+        if at + dt.timedelta(minutes=40) < now < at + dt.timedelta(hours=LOOK_H):
+            miss = lacking(posted(f"scheduled-{f.stem}"), at.date(), at)
+            if miss: out.append(f"MISSING: timed post {f.stem}, due {at.astimezone(ET):%-I:%M %p} ET, not on {names(miss)}")
+    return out
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(); ap.add_argument("--now"); ap.add_argument("--report")
     a = ap.parse_args(argv)
     now = dt.datetime.fromisoformat(a.now) if a.now else dt.datetime.now(UTC)
     today = now.astimezone(ET).date()
     out = []
-    for check in (lambda: health(now), lambda: previews(now, today), lambda: daily(now, today), lambda: nfl_cards(now, today), lambda: recaps(now, today)):
+    for check in (lambda: health(now), lambda: previews(now, today), lambda: daily(now, today), lambda: nfl_cards(now, today), lambda: nfl_game_cards(now, today), lambda: recaps(now, today), lambda: scheduled(now)):
         try:
             out += check()
         except Exception as e:  # noqa: BLE001  one broken check never hides the others, and is itself reported

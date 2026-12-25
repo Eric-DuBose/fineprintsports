@@ -1,6 +1,6 @@
 # Monthly deep model refinement
 
-Runs on the 2nd of each month at 1:35 PM ET (scheduled task "Monthly model refinement", Opus; first run Jan 2, 2027). Eric's brief (Dec 12):
+Runs on the 2nd of each month at 1:35 PM ET (scheduled task "Monthly model refinement", Claude Opus 5.6; first run Jan 2, 2027). Eric's brief (Dec 12):
 nothing is off the table, including new datasets and ideas copied from others or invented here, every revision gets
 patch notes, and every run ends with decisions for Eric.
 
@@ -54,7 +54,7 @@ Market checks need the ODDS_API_KEY secret.
 
 ## Cost
 
-Modeling, design of experiments and the write-up run on Opus (Eric's rule: top model for modeling). Data pulls and the
+Modeling, design of experiments and the write-up run on Claude Opus 5.6 (Eric's rule: top model for modeling). Data pulls and the
 scorecard's number crunching are plain scripts with no model calls.
 
 ## Standing backlog (add to it every run)
@@ -79,3 +79,9 @@ scorecard's number crunching are plain scripts with no model calls.
   Gen Stats for expected points.
 - NBA: player on/off from ESPN play-by-play for injury adjustments.
 - College basketball: only if Eric opens a desk (hoopR, SportsDataverse NCAA MBB, CollegeBasketballData).
+
+## Running shadow tests (check at every monthly refinement)
+
+- NHL player on-ice ratings, from Dec 25 2026: `python3 nhl/shadow/grade.py` (log `data/models/nhl_pregame_rapm_shadow.csv`,
+  plan and frozen settings in `nhl/shadow/README.md`). Report it to Eric; a switch needs his yes, the Statistician and the
+  Model Reviewer.

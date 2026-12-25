@@ -76,13 +76,13 @@ Samples on this week's captions: `docs/copy/COPY-EDITOR-SAMPLES.md` (`python scr
 
 ## Models
 Routine runs stay on cheap models (Eric's model policy, .claude/agents/README.md): standings/preview hooks and NBA/NHL
-recap copy on claude-haiku-5-5, the Copy Editor gate on claude-sonnet-5-5, NFL copy on claude-opus-5-5 as Eric set it
+recap copy on claude-haiku-5-5, the Copy Editor gate on claude-sonnet-5-6, NFL copy on claude-opus-5-6 as Eric set it
 on Dec 8. The caption rules and the gate were written on the top model after bad captions reached the public; that
 doesn't change what the daily runs use.
 
 Rules: hashtags only, never @mentions (`no_mentions` in post.py strips any, for every kind). Nothing posts to X unless the
 image upload is confirmed. Markers in graphics/posted/ stop a second post. Hooks come from Claude when ANTHROPIC_API_KEY is
-set (social/hook.py); NFL copy (standings, preview, recaps) uses claude-opus-5-5, NBA/NHL use claude-haiku-5-5; otherwise a plain data line is used. Everything is a dry run until the repo variable POST_MODE is "live".
+set (social/hook.py); NFL copy (standings, preview, recaps) uses claude-opus-5-6, NBA/NHL use claude-haiku-5-5; otherwise a plain data line is used. Everything is a dry run until the repo variable POST_MODE is "live".
 
 ## Safeguards against missed posts (Dec 22 2026)
 - **X sign-in:** only a posting run on main can use it. The run first proves it can save (`save_x_token.sh --check`), then signs in and saves

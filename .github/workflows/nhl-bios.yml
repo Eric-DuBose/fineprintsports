@@ -1,0 +1,33 @@
+# Player bios and career totals for the NHL player cards (nhl/players/fetch_bios.py). Posts nothing.
+# Runs when the fetcher changes on a branch, by hand, and once a week for trades, call-ups and number changes.
+name: NHL player bios
+
+on:
+  push:
+    branches: ["claude/**"]
+    paths: ["nhl/players/fetch_bios.py", ".github/workflows/nhl-bios.yml"]
+  schedule:
+    - cron: "20 13 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Pull
+        run: python3 nhl/players/fetch_bios.py
+      - name: Commit data
+        run: |
+          git config user.name "fineprint-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add nhl/players/data/bios.csv nhl/players/data/careers.csv
+          git commit -m "NHL player bios [skip ci]" || exit 0
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"

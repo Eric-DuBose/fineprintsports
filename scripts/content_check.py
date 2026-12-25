@@ -14,7 +14,7 @@ from datetime import datetime, timedelta, timezone
 
 REPO = "Eric-DuBose/fineprintsports"
 POSTING = ("live recaps", "post graphics", "daily graphics", "nba daily", "nba post", "nhl daily", "nfl live", "nba live", "nhl live", "nfl scorecard", "post watch",
-           "nfl odds", "nfl weekly graphics", "nhl game previews", "model watch", "audience")
+           "nfl odds", "nfl game cards", "nfl weekly graphics", "nhl game previews", "model watch", "audience")
 
 ap = argparse.ArgumentParser(); ap.add_argument("--hours", type=int, default=24); a = ap.parse_args()
 now = datetime.now(timezone.utc); since = now - timedelta(hours=a.hours)
@@ -28,7 +28,15 @@ for f in sorted(glob.glob("graphics/posted/*.json")):
     n = os.path.basename(f)[:-5]
     desk = "NFL" if n.startswith("nfl") else "NBA" if n.startswith("nba") else "NHL"
     counts[desk] += 1
-    for plat in ("x", "bluesky"):
+    # Bluesky-only by design: a single-game NHL preview whose build file lists only bluesky (Eric, Dec 22), or a record with x_skipped
+    want = ["x", "bluesky"]
+    if n.startswith("nhl-preview-"):
+        if d.get("x_skipped"): want = ["bluesky"]
+        else:
+            for c in glob.glob(f"graphics/nhl/previews/*/{n[len('nhl-preview-'):]}.json"):
+                try: want = json.load(open(c)).get("platforms") or want
+                except ValueError: pass
+    for plat in want:
         raw = d.get(plat, "")
         vals = raw if isinstance(raw, list) else [raw]  # multi-post records store a list of links
         if plat == "x" and d.get("x_skipped"): continue   # left off X on purpose

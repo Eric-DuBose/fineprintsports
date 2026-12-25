@@ -27,6 +27,7 @@ from PIL import Image
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "social"))
 from fresh import x_too_old   # noqa: E402
+import gotn_thread   # noqa: E402
 X_API = "https://api.x.com/2"
 BSKY = "https://bsky.social/xrpc"
 BSKY_MAX = 950_000  # Bluesky rejects images over ~976 KB
@@ -528,9 +529,11 @@ def post_scheduled(a, live):
         sys.exit(f"failed: {', '.join(failed)}")
 
 
-def post_one(png, text, alt, mark, live, text_bsky=None, extra=None, cap=None, kind="post", date=None, reply_images=None):
+def post_one(png, text, alt, mark, live, text_bsky=None, extra=None, cap=None, kind="post", date=None, reply_images=None, under=None):
     """Post one graphic to each platform, skipping any platform already recorded in `mark`. Returns failed platforms.
-    Every caption goes through the Copy Editor gate first (cap = the caption dict, for its facts/headline)."""
+    Every caption goes through the Copy Editor gate first (cap = the caption dict, for its facts/headline).
+    under = {"x": tweet id, "bluesky": reply refs} from social/gotn_thread.parent: the post goes out as a reply under that preview
+    on the platforms listed (the Game of the Night thread test); a platform not listed posts on its own."""
     done = json.load(open(mark)) if mark.exists() else {}
     full = png; png, lead_alt, extra, reply = (
         with_phone(kind, date, png, alt, extra, recap_cards(cap, png.parent) if kind.endswith("-recap") else None)
@@ -563,9 +566,17 @@ def post_one(png, text, alt, mark, live, text_bsky=None, extra=None, cap=None, k
             log("[x] this recap is too old for X now; Bluesky only")
             done["x_skipped"] = "too old for X"; continue   # on purpose, so the post watch doesn't read it as an X outage
         try:
-            url = fn(png, text if name == "x" else (text_bsky or text), lead_alt, live, extra=extra)
+            ru = {"reply_to": under[name]} if name == "x" and under and under.get("x") else \
+                 {"reply": under[name]} if name == "bluesky" and under and under.get("bluesky") else {}
+            try:
+                url = fn(png, text if name == "x" else (text_bsky or text), lead_alt, live, extra=extra, **ru)
+            except requests.HTTPError as e:
+                if not ru: raise
+                log(f"[{name}] reply under the preview failed ({e}); posting on its own so the recap is not lost")
+                ru = {}; url = fn(png, text if name == "x" else (text_bsky or text), lead_alt, live, extra=extra)
             if url:
                 done[name] = url; new = True
+                if ru: done[f"{name}_thread"] = True
                 if live and reply:
                     done["phone"] = True
                     if name == "bluesky": done["bsky_ref"] = dict(BSKY_LAST)
@@ -629,8 +640,12 @@ def post_nhl_game(a, live):
     log(f"== nhl-game {a.game} mode={a.mode}")
     if cap.get("status") != "auto":
         sys.exit(f"{a.game} is not cleared to post: status {cap.get('status')}")
+    under = {}   # Game of the Night thread test: on a thread day the recap replies under that game's preview (gotn_thread.py)
+    if cap.get("gotn") and gotn_thread.is_thread_day("nhl", a.date):
+        under = gotn_thread.parent("nhl", a.game, ROOT)
+        log(f"[thread] Game of the Night thread day: replying under the preview on {', '.join(under) or 'no platform (posting on its own)'}")
     failed = post_one(png, cap["text"], cap["alt"], ROOT / f"graphics/posted/nhl-game-{a.game}.json", live, cap.get("text_bsky"),
-                      cap=cap, kind="nhl-recap")
+                      cap=cap, kind="nhl-recap", under=under)
     if failed:
         sys.exit(f"failed: {', '.join(failed)}")
 
@@ -677,6 +692,13 @@ def post_nhl_preview(a, live):
     where = th.get("platforms") or ["x", "bluesky"]
     if all(done.get(f"{n}_done") for n in where):
         log(f"already posted on {' and '.join(where)}: {mark.relative_to(ROOT)}"); return
+    if th.get("gotn") and gotn_thread.is_thread_day("nhl", a.date):   # Game of the Night thread test: the approved question, if any
+        q = gotn_thread.question("nhl", a.date, ROOT, bad=PICK_TALK)
+        p0 = th["posts"][0]; tx0, tb0 = gotn_thread.with_question(p0["text"], q), gotn_thread.with_question(p0["text_bsky"], q)
+        if q and (len(tx0) + tx0.count("⬇") > 280 or len(tb0) > 300):   # a question must never cost the preview its post
+            q, tx0, tb0 = "", p0["text"], p0["text_bsky"]; log("[thread] question would not fit; posting the preview without it")
+        th = {**th, "posts": [{**p0, "text": tx0, "text_bsky": tb0}] + th["posts"][1:]}
+        log(f"[thread] Game of the Night thread day; question: {q or 'none approved, posting without one'}")
     facts = preview_facts(hits[0].parent, th)
     ready, reports = [], []
     said = done.get("copy_editor") if any(done.get(f"{n}_done") for n in ("x", "bluesky")) else None

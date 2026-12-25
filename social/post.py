@@ -514,7 +514,12 @@ def post_one(png, text, alt, mark, live, text_bsky=None, extra=None, cap=None, k
         try:
             ru = {"reply_to": under[name]} if name == "x" and under and under.get("x") else \
                  {"reply": under[name]} if name == "bluesky" and under and under.get("bluesky") else {}
-            url = fn(png, text if name == "x" else (text_bsky or text), lead_alt, live, extra=extra, **ru)
+            try:
+                url = fn(png, text if name == "x" else (text_bsky or text), lead_alt, live, extra=extra, **ru)
+            except requests.HTTPError as e:
+                if not ru: raise
+                log(f"[{name}] reply under the preview failed ({e}); posting on its own so the recap is not lost")
+                ru = {}; url = fn(png, text if name == "x" else (text_bsky or text), lead_alt, live, extra=extra)
             if url:
                 done[name] = url; new = True
                 if ru: done[f"{name}_thread"] = True
@@ -634,9 +639,11 @@ def post_nhl_preview(a, live):
     if all(done.get(f"{n}_done") for n in where):
         log(f"already posted on {' and '.join(where)}: {mark.relative_to(ROOT)}"); return
     if th.get("gotn") and gotn_thread.is_thread_day("nhl", a.date):   # Game of the Night thread test: the approved question, if any
-        q = gotn_thread.question("nhl", a.date, ROOT)
-        th = {**th, "posts": [{**p, "text": gotn_thread.with_question(p["text"], q), "text_bsky": gotn_thread.with_question(p["text_bsky"], q)}
-                              if i == 0 else p for i, p in enumerate(th["posts"])]}
+        q = gotn_thread.question("nhl", a.date, ROOT, bad=PICK_TALK)
+        p0 = th["posts"][0]; tx0, tb0 = gotn_thread.with_question(p0["text"], q), gotn_thread.with_question(p0["text_bsky"], q)
+        if q and (len(tx0) + tx0.count("⬇") > 280 or len(tb0) > 300):   # a question must never cost the preview its post
+            q, tx0, tb0 = "", p0["text"], p0["text_bsky"]; log("[thread] question would not fit; posting the preview without it")
+        th = {**th, "posts": [{**p0, "text": tx0, "text_bsky": tb0}] + th["posts"][1:]}
         log(f"[thread] Game of the Night thread day; question: {q or 'none approved, posting without one'}")
     facts = preview_facts(hits[0].parent, th)
     ready, reports = [], []

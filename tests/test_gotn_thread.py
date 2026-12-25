@@ -80,3 +80,25 @@ def test_recap_replies_under_the_preview(tmp_path, sent):
 def test_recap_posts_alone_when_the_preview_is_missing(tmp_path, sent):
     assert recap(tmp_path, {}) == []
     assert sent == [("x", None, None), ("bluesky", None, None)]
+
+
+def test_unusable_questions_fall_back_to_none(tmp_path):
+    import re
+    day = "2026-12-30"
+    for body in ('{"question": "See https://x.co/a?", "approved": "Eric"}', '{"question": null, "approved": "Eric"}', "not json",
+                 '{"question": "Who is the favorite?", "approved": "Eric"}', '{"question": "Who wins?", "approved": "Eric"}'):
+        (tmp_path / "graphics/gotn").mkdir(parents=True, exist_ok=True); (tmp_path / f"graphics/gotn/{day}.json").write_text(body)
+        assert G.question("nhl", day, tmp_path, bad=re.compile(r"favorite", re.I)) == ("Who wins?" if "Who wins" in body else ""), body
+
+
+def test_failed_reply_falls_back_to_a_standalone_recap(tmp_path, monkeypatch):
+    import requests
+    calls = []
+    monkeypatch.setattr(P, "ROOT", tmp_path)
+    monkeypatch.setattr(P, "copy_edit", lambda text, *a, **k: (text, None, {"verdict": "PASS"}))
+    def x(png, text, alt, live, extra=None, reply_to=None):
+        calls.append(reply_to)
+        if reply_to: raise requests.HTTPError("403")
+        return "https://x/1"
+    monkeypatch.setattr(P, "x_post", x); monkeypatch.setattr(P, "bsky_post", lambda *a, **k: "https://b/1")
+    assert recap(tmp_path, {"x": "111"}) == [] and calls == ["111", None]

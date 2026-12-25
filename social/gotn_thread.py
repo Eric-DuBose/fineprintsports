@@ -32,19 +32,28 @@ def is_thread_day(sport, day):
     return bool(start and start <= day <= END and (day - start).days % 2 == 0)
 
 
-def question(sport, day, root=ROOT):
+BAD_LINE = re.compile(r"https?:|www\.|\.\w{2,}/|@|[\u2013\u2014]", re.I)   # no link (X charges $0.20 for one), no @-tag, no dashes
+
+
+def question(sport, day, root=ROOT, bad=None):
     """graphics/gotn/<date>.json: {"question": "Who wins in regulation?", "approved": "Eric, 2026-12-29"}. Returns "" unless this is a
-    thread day and the question is approved (or approval is no longer needed)."""
+    thread day and the question is approved (or approval is no longer needed). Anything unusable (missing, unreadable, a link, an
+    @-tag, matching `bad`, such as the preview rule against naming a pick) also returns "": the preview then posts without one."""
     day = _day(day)
     f = root / f"graphics/gotn/{day}.json"
     if not (is_thread_day(sport, day) and f.exists()):
         return ""
-    d = json.load(open(f))
-    q = (d.get(sport, d) if isinstance(d.get(sport, d), dict) else d).get("question", "").strip()
-    approved = (d.get(sport, d) if isinstance(d.get(sport, d), dict) else d).get("approved")
+    try:
+        d = json.load(open(f))
+        d = d[sport] if isinstance(d.get(sport), dict) else d
+        q, approved = str(d.get("question") or "").strip(), d.get("approved")
+    except (ValueError, AttributeError, OSError):
+        return ""
     if APPROVAL_UNTIL and day <= APPROVAL_UNTIL and not approved:
         return ""
-    return q if q.endswith("?") and len(q) <= 80 else ""
+    if not (q.endswith("?") and len(q) <= 80) or BAD_LINE.search(q) or (bad and bad.search(q)):
+        return ""
+    return q
 
 
 def with_question(text, q):

@@ -572,8 +572,8 @@ sup{font-size:.68em;font-weight:700;line-height:0;margin:0 1px}.sum{display:flex
 </div></body></html>"""
 
 
-# pregame home chance as the swing chart prints it at puck drop (within a point of even it reads 50%)
-_pre_h = 50 if abs(F["pre_home"] - .5) * 100 < 1 else round(100 * F["pre_home"])
+# pregame home chance as the swing chart prints it at puck drop (the card's own number; with no card row, within a point of even reads 50%)
+_pre_h = 50 if not F["pre_from_card"] and abs(F["pre_home"] - .5) * 100 < 1 else round(100 * F["pre_home"])
 
 
 def facts():

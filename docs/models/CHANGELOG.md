@@ -18,6 +18,20 @@ Format:
 
 ---
 
+## 2026-12-24 · NHL recap: puck-drop win chance is the card's posted number · PR (draft, not merged)
+- Change: the recap's live win probability starts from the win chance the Tonight card posted (nhl/game/card_prior.py
+  reads nhl_pregame_ledger.csv) in place of pregame v2. The live model itself is not refit. With no card row it falls
+  back to v2 and prints a warning. Games before 2026-12-26 keep v2, so a rerender never moves a posted recap.
+- Why: Eric (Dec 24). On 90 posted games the recap differed from the card by 4 points on average and named a different
+  favorite in 14.
+- Evidence: live log loss per game-minute, leave one season out, 7,000 games: -3.05e-3 [-4.58, -1.41] against today.
+  2025-26 +0.97e-3 [-2.54, +4.31], 2026-27 -4.25e-3 [-8.67, +0.11]. Refitting the live model on v3.1 numbers added
+  nothing (-3.10e-3), so it was not done. The pooled figure includes seasons v3's inputs were chosen on, so read it as
+  optimistic. Script: nhl/review/recap_prior_review.py.
+- Posts affected: NHL game recaps from Dec 26. Eric OK: build and test Dec 24; posting not yet approved.
+- Rolled back if: a recap's puck-drop chance ever differs from that day's card, or the next monthly refinement shows the
+  live model worse than with v2 with an interval excluding zero.
+
 ## 2026-12-23 · NHL season simulation, playoff strength goalie mix · PR 223
 - Change: a team's playoff strength now uses its goalie mix (each goalie's rating weighted by his share of the last 20 starts) in place of tonight's probable starter. Games past each team's next one already used the mix.
 - Why: Model Reviewer finding 3. One night's backup start moved a team's whole bracket (goalie input gaps up to 0.07 logit, TOR, STL, NYR, CBJ, COL).

@@ -22,12 +22,14 @@ Format:
 - Change: the recap's live win probability starts from the win chance the Tonight card posted (nhl/game/card_prior.py
   reads nhl_pregame_ledger.csv) in place of pregame v2. The live model itself is not refit. With no card row it falls
   back to v2 and prints a warning. Games before 2026-12-26 keep v2, so a rerender never moves a posted recap.
-- Why: Eric (Dec 24). On 90 posted games the recap differed from the card by 4 points on average and named a different
-  favorite in 14.
+- Why: Eric (Dec 24). On 90 posted games the recap's underlying number differed from the card by 4 points on average and
+  favored the other team in 14 (as printed: 10 opposite, 8 shown as 50-50).
 - Evidence: live log loss per game-minute, leave one season out, 7,000 games: -3.05e-3 [-4.58, -1.41] against today.
   2025-26 +0.97e-3 [-2.54, +4.31], 2026-27 -4.25e-3 [-8.67, +0.11]. Refitting the live model on v3.1 numbers added
   nothing (-3.10e-3), so it was not done. The pooled figure includes seasons v3's inputs were chosen on, so read it as
   optimistic. Script: nhl/review/recap_prior_review.py.
+- Review: Model Reviewer PASS WITH CONDITIONS; on the two newest seasons alone -0.67e-3 [-3.41, +2.06] (no sign of
+  harm, gain unproven). At merge: set card_prior.FROM to the first slate after the merge and date the registry entry.
 - Posts affected: NHL game recaps from Dec 26. Eric OK: build and test Dec 24; posting not yet approved.
 - Rolled back if: a recap's puck-drop chance ever differs from that day's card, or the next monthly refinement shows the
   live model worse than with v2 with an interval excluding zero.

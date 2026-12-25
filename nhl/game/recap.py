@@ -589,6 +589,7 @@ def facts():
             "xg_5v5": {AP: round(sum(x[3] for x in F["SA"] if x[4] == "5v5"), 2), HP: round(sum(x[3] for x in F["SH"] if x[4] == "5v5"), 2)},
             "deserve_to_win_pct": {AP: DTW_A, HP: round(100 - DTW_A, 1)},
             "pregame_win_chance_pct": {AP: 100 - _pre_h, HP: _pre_h},   # as printed on the chart's puck-drop row
+            "pregame_source": "card" if F["pre_from_card"] else "v2",   # live.py takes it out before the copy writer
             # only a true high for the whole game, puck drop included, is called a peak
             **({"loser_peak_win_chance": {"pct": round(peak * 100), "when": left_txt(peak_m)}} if peak > PRE_L else
                {"loser_never_topped_its_pregame_win_chance_pct": round(PRE_L * 100)}),

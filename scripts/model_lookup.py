@@ -41,6 +41,59 @@ def post_links(date):
     d = json.load(open(f)); return {k: d.get(k) for k in ("x", "bluesky", "updated_at")}
 
 
+def nba_rows(R_end=None):
+    """NBA Tonight cards Dec 13 on: availability_shadow.csv logs the version that posted ("posted") and both numbers."""
+    S = pd.read_csv(ROOT / "nba/data/availability_shadow.csv")
+    G = pd.read_csv(ROOT / "nba/data/games.csv")
+    G["d"] = (pd.to_datetime(G.date) - pd.Timedelta(hours=5)).dt.strftime("%Y-%m-%d"); G = G[G.home_score.notna()]   # start times are UTC; slate date is Eastern
+    fix = {"GS": "GSW", "NO": "NOP", "NY": "NYK", "SA": "SAS", "UTAH": "UTA", "WSH": "WAS"}   # ESPN abbreviations to ours
+    S["away"], S["home"] = S.away.replace({"WSH": "WAS"}), S.home.replace({"WSH": "WAS"})
+    G["away"], G["home"] = G.away.replace(fix), G.home.replace(fix)
+    res = {(r.d, r.away, r.home): f"{r.away} {int(r.away_score)}, {r.home} {int(r.home_score)}" for r in G.itertuples()}
+    out = []
+    for r in S.itertuples():
+        p = r.p_v3 if r.posted == "v3" else r.p_v2
+        out.append(dict(date=r.date, game=f"{r.away}@{r.home}", version=r.posted, p_home=round(float(p), 3),
+                        shown=f"{round(100 * float(p))}% home", result=res.get((r.date, r.away, r.home), ""),
+                        links=nba_links(r.date), basis="availability log (posted path)"))
+    return out
+
+
+def nba_links(date):
+    f = ROOT / f"graphics/posted/{date}-nba-tonight.json"
+    if not f.exists(): return {}
+    d = json.load(open(f)); return {k: d.get(k) for k in ("x", "bluesky", "updated_at")}
+
+
+def nfl_links(date):
+    f = ROOT / f"graphics/posted/{date}-nfl-schedule.json"
+    if not f.exists(): return {}
+    d = json.load(open(f)); return {k: d.get(k) for k in ("x", "bluesky", "updated_at")}
+
+
+def nfl_rows():
+    """NFL Wednesday preview picks that were posted (Weeks 14 to 16), frozen in the pick ledger; results from nflverse
+    (data/history is NHL; fetched at build time into /tmp, not committed)."""
+    import urllib.request
+    f = pathlib.Path("/tmp/nflverse_games.csv")
+    if not f.exists():
+        urllib.request.urlretrieve("https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv", f)
+    G = pd.read_csv(f).set_index("game_id")
+    out = []
+    for r in csv.DictReader(open(ROOT / "nfl/data/pick_ledger_2026.csv")):
+        if not r["posted"]: continue
+        wk = int(r["week"]); ver = "v1.4" if wk == 14 else "v1.5"
+        g = G.loc[r["game_id"]] if r["game_id"] in G.index else None
+        res = ""
+        if g is not None and pd.notna(g.home_score):
+            res = f"{g.away_team} {int(g.away_score)}, {g.home_team} {int(g.home_score)}"
+        out.append(dict(date=r["posted"], week=wk, game=f'{r["away"]}@{r["home"]}', version=ver, pick=r["pick"],
+                        win_pct=r["win_pct"] or None, our_line=r["our_line"], result=res,
+                        links=nfl_links(r["posted"]),
+                        basis="frozen pick ledger", model_note=r["model"]))
+    return out
+
+
 def main(out):
     out_prev = []
     R = MW.results().rename(columns={"final": "result"})
@@ -68,11 +121,13 @@ def main(out):
     out_rows = json.loads(D.sort_values(["date", "game"]).to_json(orient="records"))
     res = {(r.date, r.game): r.result for r in R.itertuples()}
     for q in out_prev: q["result"] = res.get((q["date"], q["game"]), "")
-    json.dump(dict(versions=versions(), games=out_rows, previews=out_prev,
+    json.dump(dict(versions=versions(), games=out_rows, previews=out_prev, nba=nba_rows(), nfl=nfl_rows(),
                    gaps=["No model win chance was posted before Dec 8. This file covers Tonight cards and previews through Dec 22.",
                          "Dec 8 and 9 cards are v1.0. v1.1 was live only from Dec 9 14:03 ET to 15:01 ET (no card rendered then); whether a recap used it is unknown.",
                          "Recaps: the puck-drop chance on a recap swing chart comes from the older pregame.py (v2), not v3.1, so it can differ from that day's card. Recaps before Dec 9 15:01 ET used v1.",
-                         "Preview rows: 7 previews have no ledger row; their number is the pick shown on the post.",
+                         "NBA: Tonight card win chances are logged from Dec 13 (availability log, posted path v3). Cards Dec 7 to 12 were not logged and are not in this file; version by time is v1 before Dec 9 3:01 PM ET and v2 after.",
+                         "NFL: only the Wednesday preview picks that were posted (Weeks 14 to 16, frozen pick ledger) are covered. Weeks 1 to 13 in the ledger are a backtest and were never posted. NFL recap Deserve-to-win percentages are not in this file: Week 15 and earlier carry v2.1 numbers, Week 16 on carry v3.0 (nfl/data/deserve_posted_2026.json).",
+                         "Preview rows use the pick printed on the post (the preview file), which matches that day's card number.",
                          "Dec 8 to 10 numbers were read off the posted graphics, not from a log.",
                          "Dec 11 ledger rows are v3 by time; ledger rows were labeled just v3 until Dec 24 and are re-derived here."]),
               open(out, "w"), indent=1)

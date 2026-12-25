@@ -453,27 +453,45 @@ LETTERS = "ABCDEFGH"
 
 def _phrase(side, k, n):
     """"lose all 3" / "win no more than 1" / "win at least 2" / "win any game", of n games left."""
+    every = "both" if n == 2 else f"all {n}"
     if side == "most":
         if k == 0:
-            return f"lose all {n}" if n > 1 else "lose"
-        return f"don't win all {n}" if k == n - 1 else f"win no more than {k} of {n}"
+            return f"lose {every}" if n > 1 else "lose"
+        return f"don't win {every}" if k == n - 1 else f"win no more than {k} of {n}"
     if k == n:
-        return f"win all {n}" if n > 1 else "win"
+        return f"win {every}" if n > 1 else "win"
     return "win any game" if k == 1 else f"win at least {k} of {n}"
 
 
-def _tag(n, f):
+def _teams(f):
+    """The other teams a flag needs help from, in the order its key line names them."""
+    order = sorted(f["rule"], key=lambda x: x[0] != "IN")
+    return list(dict.fromkeys(x[1] for x in order))
+
+
+def _letters(flags):
+    """A letter only for a flag that names more than one team (Eric, Dec 25 2026): one logo says it all otherwise."""
+    many = [n for n, f in enumerate(flags) if len(_teams(f)) > 1]
+    return {n: LETTERS[i] for i, n in enumerate(many)}
+
+
+def _tag(n, flags):
+    f = flags[n]
     kinds = {x[0] for x in f["rule"]}
-    return f'<i class="tag {kinds.pop() if len(kinds) == 1 else "BOTH"}">{LETTERS[n]}</i>'
+    kind = kinds.pop() if len(kinds) == 1 else "BOTH"
+    letter = _letters(flags).get(n)
+    logos = "".join(_logo(o, 28 if letter else 32) for o in _teams(f)[:2])
+    return f'<i class="tag {kind}">{logos}{f"<u>{letter}</u>" if letter else ""}</i>'
 
 
-def _flag_line(n, f):
+def _flag_line(n, flags):
+    f = flags[n]
     said = []
     for verdict in ("IN", "OUT"):
         parts = ", or ".join(f"the {_t(o)} {_phrase(side, k, f['games'][o])}" for v, o, side, k in f["rule"] if v == verdict)
         if parts:
             said.append(f'<b class="w {verdict}">{verdict}</b> if {parts}')
-    return f'<div class=fl>{_tag(n, f)}<span>{". ".join(said)}</span></div>'
+    return f'<div class=fl>{_tag(n, flags)}<span>{". ".join(said)}</span></div>'
 
 
 def _column_label(conds, combos):
@@ -497,7 +515,10 @@ def _grid_html(d, season, today):
     team, own = d["team"], [season.games[i] for i in d["own"]]
     a, b = d["conditions"]
     n, k = len(d["columns"]), len(own)
-    cols = f"repeat({k},104px) 96px repeat({n},minmax(0,1fr))"
+    wide = [any(len(_teams(d["flags"][i])) > 1 for r in d["rows"] for i in r["flags"][c]) for c in range(n)]
+    small = sum(wide) > 1   # flags in more than one column: even columns, everything a size down
+    cols = (f"repeat({k},90px) 76px repeat({n},minmax(0,1fr))" if small else
+            f"repeat({k},100px) 90px " + " ".join(f"minmax(0,{1.45 if w else 1}fr)" for w in wide))
     head = "".join(f'<div class="h own">{_logo(o, 54)}<span>{"vs" if x.home_team == team else "at"} {_t(o)}</span><em>{_day(x, today, True)}</em></div>'
                    for x, o in ((x, x.away_team if x.home_team == team else x.home_team) for x in own))
     head += "<div class=h><span>How likely</span></div>"
@@ -511,17 +532,21 @@ def _grid_html(d, season, today):
         body += "".join(f'<div class="g {"W" if w else "L"}">{"W" if w else "L"}</div>' for w in row["results"])
         body += f'<div class=ro>{pct(row["odds"])}</div>'
         for (v, p), marks in zip(row["cells"], row.get("flags") or [[]] * len(row["cells"])):
-            tags = "".join(_tag(i, flags[i]) for i in marks)
+            tags = "".join(_tag(i, flags) for i in marks)
             body += f'<div class="v {v}">{pct(p) if v == "chance" else "-" if v == "none" else v}{tags}</div>'
-    out = (f'<style>.g,.v,.ro{{height:{height}px}}</style><div class=gr style="grid-template-columns:{cols}">'
+    out = (f'<style>.g,.v,.ro{{height:{height}px}}</style><div class="gr{' small' if small else ''}" style="grid-template-columns:{cols}">'
            f'<div class=sp style="grid-column:1/{k + 1}">{_t(team)} results</div><div></div>'
            f'<div class=sp style="grid-column:{k + 2}/-1">{_t(a[0])} and {_t(b[0])}, games left</div>{head}{body}</div>'
-           + ('<div class=k>A dash means that mix cannot happen.</div>' if any(v == "none" for r in d["rows"] for v, _ in r["cells"]) else "")
-           + (f'<div class=k>A percent is not settled yet. A letter shows what can settle it.</div>'
-              f'<div>{"".join(_flag_line(i, f) for i, f in enumerate(flags))}</div>' if flags else
+           
+           + (f'<div class=k>A percent is not settled yet. A logo shows which team can settle it.</div>'
+              f'<div>{"".join(_flag_line(i, flags) for i in range(len(flags)))}</div>' if flags else
               f'<div class=k>A percent is the {_t(team)}\' chance when it is not settled: other games and tiebreakers still decide.</div>'
               if any(v == "chance" for r in d["rows"] for v, _ in r["cells"]) else ""))
-    return "what each finish means for the playoffs", out, ""
+    if any(v == "none" for r in d["rows"] for v, _ in r["cells"]):
+        note = "A dash means that mix cannot happen."
+    else:
+        note = ""
+    return "what each finish means for the playoffs", out, note
 
 
 def _records_html(d, season, today):
@@ -557,10 +582,13 @@ b{font-weight:700}.lg{display:inline-block;background-size:contain;background-po
 .g,.v,.ro{display:flex;align-items:center;justify-content:center;border-radius:10px;font-weight:700}
 .g{font-size:38px;background:#fff;border:2px solid #d9d3c4}.g.L{color:#8a8478;background:#F1ECDF}
 .ro{font-size:32px;font-weight:400}.v{font-size:38px}.IN{background:#1F6B3A;color:#fff}.OUT{border:3px solid #A32020;color:#A32020;background:#fff}
-.chance{background:#F6DD9B;border:3px dashed #8A6410;font-size:40px;gap:8px}
-.tag{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;font-style:normal;font-weight:700;font-size:22px;color:#fff;flex:none}
-.tag.IN{background:#1F6B3A}.tag.OUT{background:#A32020;border:0;color:#fff}.tag.BOTH{background:#1a1a1a}
-.h.own{font-size:21px}
+.chance{background:#F6DD9B;border:3px dashed #8A6410;font-size:36px;gap:6px}
+.tag{display:inline-flex;align-items:center;justify-content:center;gap:3px;height:38px;min-width:38px;padding:0 4px;border:3px solid;border-radius:19px;background:#fff;font-style:normal;flex:none}
+.tag u{text-decoration:none;font-weight:700;font-size:21px;line-height:1;padding:0 3px;color:#1a1a1a}
+.tag.IN{background:#fff;border-color:#1F6B3A}.tag.OUT{background:#fff;border:3px solid #A32020}.tag.BOTH{border-color:#1a1a1a}
+.gr{column-gap:8px}
+.small .chance{font-size:31px;gap:3px;border-width:2px}.small .h{font-size:23px}.small .h.own{font-size:18px}.small .h em{font-size:21px}
+.small .tag{gap:1px;padding:0 1px;height:34px;min-width:34px;border-width:2px}.small .tag .lg{width:23px!important;height:23px!important}.small .tag u{font-size:18px;padding:0 2px}
 .fl{display:flex;align-items:center;gap:12px;font-size:27px;margin-top:5px}.w{font-weight:700}.w.IN{background:none;color:#1F6B3A}.w.OUT{background:none;border:0;color:#A32020}
 .sp{text-align:center;font-weight:700;font-size:29px;border-bottom:2px solid #1a1a1a}.k{font-size:28px;color:#333}
 .rc{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;text-align:center;background:#fff;border:2px solid #d9d3c4;border-radius:12px;margin-top:8px;font-size:38px}

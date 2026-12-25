@@ -1,0 +1,12 @@
+{
+  "x": "https://x.com/i/status/2136551829836288495",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5jexelh5q2q",
+  "updated_at": "2026-12-25T19:57:09.538880+00:00",
+  "copy_editor": {
+    "verdict": "PASS",
+    "problems": [],
+    "before": "Spurs 93, Knicks 91\n\nThe Spurs led for 41 of 48 minutes. Their win chance was 70% with 1:03 left in the fourth, and Victor Wembanyama's three pushed it to 94%.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #PorVida #NewYorkForever",
+    "after": "Spurs 93, Knicks 91\n\nThe Spurs led for 41 of 48 minutes. Their win chance was 70% with 1:03 left in the fourth, and Victor Wembanyama's three pushed it to 94%.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #PorVida #NewYorkForever",
+    "model": "claude-sonnet-5-6"
+  }
+}

@@ -17,14 +17,17 @@ from season import SUBJ   # noqa: E402
 from visual.cards import BASE_CSS, CHECK_JS, render   # noqa: E402
 import wishes as WI   # noqa: E402
 
-SIZE = {"w": 540, "h": 1122, "scale": 2, "min_font": 16, "body_font": 17}
+SIZE = {"w": 540, "h": 1146, "scale": 2, "min_font": 16, "body_font": 17}
 INK, MUTE, RED, GREEN, GOLD, SNOW = "#1A1612", "#4A4239", "#B4361B", "#1E7A4C", "#FFC93C", "#FBF7EF"
-FMT = dict(rec="{:.0f}% of points", gf="{:.2f} goals a game", xg5="{:.1f}% of 5v5 xG", xga="{:.2f} 5v5 xG against", gsax="{:+.2f} saved a game", pp="{:.1f}%", pk="{:.1f}%")
+FMT = dict(rec="{:.0f}% of points", gf="{:.2f} goals a game", xg5="{:.1f}% of 5v5 xG", xga="{:.2f} 5v5 xG against", gsax="{:+.2f} goals a game", pp="{:.1f}%", pk="{:.1f}%")
 L10 = dict(rec="{:.0f}%", gf="{:.2f}", xg5="{:.1f}%", xga="{:.2f}", gsax="{:+.2f}", pp="{:.1f}%", pk="{:.1f}%")
 # one skater each team needs more from; the numbers on the card make the case (goals against xG, or against last season)
 NEED = dict(OTT="F. Zetterlund", FLA="A. Barkov", TBL="B. Point", MTL="C. Caufield", BUF="J. Doan", BOS="P. Zacha", DET="A. DeBrincat", TOR="D. Raddysh", CAR="S. Jarvis", NJD="J. Bratt", NYI="M. Barzal", NYR="P. Dorofeyev",
             WSH="A. Ovechkin", CBJ="A. Fantilli", PHI="T. Zegras", PIT="B. Kindel", MIN="R. Hartman", COL="M. Necas", DAL="J. Hryckowian", NSH="M. Bourque", STL="P. Buchnevich", UTA="D. Guenther", WPG="G. Vilardi", CHI="R. Donato",
             EDM="R. Nugent-Hopkins", VGK="I. Barbashev", SJS="C. Graf", ANA="L. Carlsson", SEA="C. Stephenson", LAK="Q. Byfield", CGY="M. Backlund", VAN="J. DeBrusk")
+# the wish as the article tells it, where that differs from the social card's
+WISH = dict(COL="A quick recovery for Mackenzie Blackwood", FLA="A full second half from Aleksander Barkov", MTL="A healthy Ivan Demidov by January", TOR="A second line that scores", CAR="More goals from Seth Jarvis, who has 6",
+            NJD="A steadier Jake Allen behind Connor Hellebuyck", MIN="A Quinn Hughes contract extension", UTA="League-average goaltending", WPG="Better starts and more scoring depth", VAN="The first pick in the draft")
 tone = lambda g: {"A": GREEN, "B": "#1F3A5F", "C": "#7A5200"}.get(g[0], RED)
 last = lambda n: n.split(". ", 1)[-1].split(".", 1)[-1] if n[1:2] == "." else n
 
@@ -79,10 +82,10 @@ def scorecard(k, T, D, S, wish):
         rows += f'<tr><td><b>{label}</b></td><td class="m">{FMT[key].format(s["v"])}</td><td class="n">{WI.o(s["r"])}</td><td class="n" style="color:{c}">{nz(L10[key].format(s["l10"]))}</td><td class="g" style="color:{tone(s["g"])}">{s["g"]}</td></tr>'
     grades = f'<h2>Report card</h2><table><tr><th></th><th></th><th>NHL</th><th>Last 10</th><th>Grade</th></tr>{rows}</table>'
     crew = {(p["n"], "D" if p["pos"] == "D" else "F") for p in D["players"]} | {(p, kind) for kind in "FD" for u in S[kind] for p in u["p"]}
-    def ln(u, kind):
+    def ln(u, kind, also=False):
         c = GREEN if u["net60"] > .005 else RED if u["net60"] < -.005 else MUTE
-        return f'<tr><td><b class="{"long" if len(nm := names([(p, kind) for p in u["p"]], crew)) > 34 else ""}">{nm}</b></td><td class="n" style="font-weight:500">{u["min"]}</td><td class="n" style="font-weight:500">{u["gf"]}-{u["ga"]}</td><td class="n" style="color:{c}">{nz(format(u["net60"], "+.2f"))}</td></tr>'
-    lines = f'<h2>Line sheet <span>most-used at 5v5</span></h2><table><tr><th></th><th>Min</th><th>Goals</th><th>Net xG/60</th></tr>{"".join(ln(u, kind) for kind in "FD" for u in S[kind])}</table>'
+        return f'<tr><td>{"Also: " if also else ""}<b class="{"long" if len(nm := names([(p, kind) for p in u["p"]], crew)) > (24 if also else 34) else ""}">{nm}</b></td><td class="n" style="font-weight:500">{u["min"]}</td><td class="n" style="font-weight:500">{u["gf"]}-{u["ga"]}</td><td class="n" style="color:{c}">{nz(format(u["net60"], "+.2f"))}</td></tr>'
+    lines = f'<h2>Line sheet <span>most-used at 5v5, each player once</span></h2><table><tr><th></th><th>Min</th><th>Goals</th><th>Net xG/60</th></tr>{"".join(ln(u, kind) for kind in "FD" for u in S[kind])}{ln(S["also"], "F", True) if S["also"] else ""}</table>'
     P = {p["n"]: p for p in D["players"]}; need = P[NEED[k]]; top = [p for p in D["players"] if p is not need][:4]
     def pl(p, cls=""):
         z = p["last"].split("G ")[0] if "G " in p["last"] else "-"
@@ -90,7 +93,7 @@ def scorecard(k, T, D, S, wish):
     players = f'<h2>Scorers</h2><table><tr><th></th><th>GP</th><th>G</th><th>xG</th><th>A</th><th>Pts</th><th>Last yr G</th></tr>{"".join(pl(p) for p in top)}{pl(need, "need")}</table>'
     gl = "".join(f'<tr><td><b>{g["n"]}</b></td><td class="n" style="font-weight:500">{g["gp"]}</td><td class="n" style="font-weight:500">{100 * g["sv"]:.1f}%</td><td class="n" style="color:{GREEN if g["gsax"] > 0 else RED}">{g["gsax"]:+.1f}</td></tr>' for g in D["goalies"][:2])
     goalies = f'<h2>Goalies</h2><table><tr><th></th><th>GP</th><th>Save %</th><th>Goals saved vs average</th></tr>{gl}</table>'
-    w = f'<div class="w"><div><b style="color:{GREEN}">Celebrate</b><span>{wish[0]}</span></div><div><b style="color:{RED}">Wish</b><span>{wish[1]}</span></div></div>'
+    w = f'<div class="w"><div><b style="color:{GREEN}">Celebrate</b><span>{wish[0]}</span></div><div><b style="color:{RED}">Wish</b><span>{WISH.get(k, wish[1])}</span></div></div>'
     return page(head + f'<div class="bd">{grades}{lines}{players}{goalies}{w}</div><div class="by">Stats through Dec 22. xG: Fine Print model</div>', SIZE["h"])
 
 

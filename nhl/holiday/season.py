@@ -48,10 +48,10 @@ def lines(day, sh, L, G):
     for r in G.itertuples():
         g = S[S.game_id == r.game_id]
         if g.empty: continue
-        cuts = sorted(set(g.a) | set(g.b)); on = {t: [[] for _ in cuts] for t in (r.home, r.away)}
+        cuts = sorted(set(g.a) | set(g.b)); on = {t: [set() for _ in cuts] for t in (r.home, r.away)}   # sets: some reports list a player in two overlapping shifts
         for x in g.itertuples():
             if x.team not in on: continue
-            for i in range(bisect.bisect_left(cuts, x.a), bisect.bisect_left(cuts, x.b)): on[x.team][i].append(x.player_id)
+            for i in range(bisect.bisect_left(cuts, x.a), bisect.bisect_left(cuts, x.b)): on[x.team][i].add(x.player_id)
         def units(t, i):
             pl = on[t][i]; f = tuple(sorted(p for p in pl if pos[p] != "D")); d = tuple(sorted(p for p in pl if pos[p] == "D"))
             return pl, [("F", f)] * (len(f) == 3) + [("D", d)] * (len(d) == 2)
@@ -90,6 +90,7 @@ def season(day):
     Z = pd.DataFrame({k: (Y[k] - Y[k].mean()) / Y[k].std(ddof=0) * (-1 if low else 1) for k, _, low in SUBJ}); six = Z.drop(columns="rec").mean(axis=1)
     std = lambda s: (s - s.mean()) / s.std(ddof=0); ov = std(.5 * std(Z.rec) + .5 * std(six)); rk = lambda s, low: s.rank(ascending=bool(low), method="min").astype(int)
     U, P = lines(day, sh, L, G); nm = L.drop_duplicates("player_id", keep="last").set_index("player_id"); team_of = nm.team_id.map(ids).to_dict(); name, pos = nm.name.to_dict(), nm.pos.to_dict()
+    unit = lambda u, v: dict(p=[name[p] for p in sorted(u, key=lambda p: "LCRD".find(pos[p]))], min=round(v[0] / 60), xgf=round(v[1], 2), xga=round(v[2], 2), gf=int(v[3]), ga=int(v[4]), net60=round((v[1] - v[2]) / v[0] * 3600, 2))
     out = {}
     for t in Y.index:
         s = {k: dict(v=float(Y[k][t]), r=int(rk(Y[k], low)[t]), l10=float(X[k][t]), l10r=int(rk(X[k], low)[t]), g=letter(Z[k][t]), z=round(float(Z[k][t]), 2)) for k, _, low in SUBJ}
@@ -98,11 +99,16 @@ def season(day):
             used, got = set(), []
             for (tt, (kk, u)), v in sorted(((a, b) for a, b in U.items() if a[0] == t and a[1][0] == kind), key=lambda z: -z[1][0]):
                 if used & set(u) or v[0] < 2400 or any(team_of.get(p) != t for p in u): continue
-                used |= set(u); got.append(dict(p=[name[p] for p in sorted(u, key=lambda p: "LCRD".find(pos[p]))], min=round(v[0] / 60), xgf=round(v[1], 2), xga=round(v[2], 2), gf=int(v[3]), ga=int(v[4]), net60=round((v[1] - v[2]) / v[0] * 3600, 2)))
+                used |= set(u); got.append(unit(u, v))
                 if len(got) == n: break
             pick[kind] = got
+        shown = [set(u["p"]) for u in pick["F"]]; also = None   # the most-used trio the once-per-player rule left out
+        for (tt, (kk, u)), v in sorted(((a, b) for a, b in U.items() if a[0] == t and a[1][0] == "F"), key=lambda z: -z[1][0]):
+            if any(team_of.get(p) != t for p in u) or {name[p] for p in u} in shown: continue
+            if v[0] >= 6000: also = unit(u, v)
+            break
         sk = [dict(n=name[p], pos=pos[p], min=round(v[0] / 60), xgf60=round(v[1] / v[0] * 3600, 2), xga60=round(v[2] / v[0] * 3600, 2), gf=int(v[3]), ga=int(v[4])) for (tt, p), v in P.items() if tt == t and v[0] >= 60 * 100 and team_of.get(p) == t]
-        out[t] = dict(overall=letter(ov[t]), oz=round(float(ov[t]), 2), orank=int(rk(ov, 0)[t]), s=s, F=pick["F"], D=pick["D"], skaters=sorted(sk, key=lambda q: -q["min"]))
+        out[t] = dict(overall=letter(ov[t]), oz=round(float(ov[t]), 2), orank=int(rk(ov, 0)[t]), s=s, F=pick["F"], D=pick["D"], also=also, skaters=sorted(sk, key=lambda q: -q["min"]))
     return out
 
 

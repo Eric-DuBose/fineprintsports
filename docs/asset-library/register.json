@@ -1140,6 +1140,21 @@
   "latest_seen": "project files"
  },
  {
+  "id": "nhl-player-card",
+  "name": "NHL Player Card",
+  "group": "NHL",
+  "state": "on call",
+  "what": "One page on any player who has played this season: four stats with rank and last 10, running total by season, goals by area, year by year, last 10 games. Goalie and skater versions. Design waiting on Eric's OK.",
+  "script": "nhl/players/card.py",
+  "runs": "when Eric names a player",
+  "size": [
+   2400,
+   3000
+  ],
+  "locked": false,
+  "latest_seen": "project files"
+ },
+ {
   "id": "phone-nba-recap-ATL-DEN-1",
   "name": "NBA Phone Recap 1, ATL at DEN",
   "group": "NBA",

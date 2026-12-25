@@ -1,0 +1,42 @@
+"""NHL player cards: name lookup, formatting, and the check that holds a card whose numbers disagree with the NHL's."""
+import math, pathlib, sys
+
+import pytest
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(ROOT), str(ROOT / "nhl/players")]
+import card, card_facts  # noqa: E402
+
+
+def test_formats():
+    assert [card.ordinal(n) for n in (1, 2, 3, 11, 12, 21, 113)] == ["1st", "2nd", "3rd", "11th", "12th", "21st", "113th"]
+    assert card.pct3(.9004) == ".900" and card.pct3(1.0) == "1.000" and card.pct3(math.nan) == "–"
+    assert card.signed(-.04) == "0.0" and card.signed(7.9) == "+7.9" and card.signed(-10.7) == "−10.7"
+
+
+def test_arrow_compares_pace():
+    assert card_facts.arrow("g", 10, 5, 20) == "flat"      # 5 in 10 games is the same pace as 10 in 20
+    assert card_facts.arrow("g", 10, 8, 20) == "up"
+    assert card_facts.arrow("svp", .900, .890, 30) == "down"
+    assert card_facts.arrow("g", 3, 3, 10) is None         # too few games for a trend
+
+
+def test_labels_are_spread_and_keep_their_order():
+    y = card.spread([50, 51, 52, 200], 19, 0, 300)
+    assert y == sorted(y) and all(b - a >= 18.5 for a, b in zip(y, y[1:]))
+
+
+def test_card_is_held_when_the_nhl_disagrees():
+    F = dict(name="Test Skater", goalie=False, line=dict(gp=10, g=4, a=5), last=[{}] * 10, official=dict(gp=10, goals=4, assists=6))
+    with pytest.raises(SystemExit): card.check(F)
+    F["official"]["assists"] = 5
+    card.check(F)
+
+
+def test_every_team_has_a_name_and_colors():
+    assert set(card.TEAM) == set(card.logo_ink.NHL)
+
+
+def test_zone_sides_are_the_shooters():
+    import numpy as np
+    assert list(card_facts.zone(np.array([10., 10., 5., 30., 50.]).view(), np.array([25., -25., 0., 0., 0.]))) == ["Left side", "Right side", "Inner slot", "High slot", "Point"]

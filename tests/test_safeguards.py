@@ -1,6 +1,6 @@
 """Eric, Dec 22 2026: "This can never happen again." No test, pull request or branch may use the live X sign-in, no pull request
 may make a paid call, X never gets old recaps, and the post watch notices anything missing."""
-import datetime as dt, json, pathlib, sys
+import datetime as dt, json, pathlib, re, sys
 
 import pytest, yaml
 
@@ -188,3 +188,27 @@ def test_missing_nba_plays_are_added_only_when_they_make_the_final_right(monkeyp
     assert parse.fix_plays(row, fixed) is fixed                                  # ESPN caught up: nothing added twice
     assert parse.fix_plays({**row, "away_score": 9}, short) is short             # still not right: stays held
     assert parse.fix_plays({**row, "game_id": "1"}, short) is short
+
+
+def test_watch_covers_the_weekly_nfl_cards(board, tmp_path):
+    pd = pytest.importorskip("pandas")
+    G = pd.DataFrame([dict(season=2026, game_type="REG", week=w, gameday=d) for w, d in ((15, "2026-12-21"), (16, "2026-12-24"), (16, "2026-12-28"))])
+    at = lambda d, h, m=0: dt.datetime(2026, 12, d, h, m, tzinfo=watch.ET)
+    look = lambda t: watch.nfl_cards(t, t.date(), G)
+    put = lambda n, **k: (tmp_path / f"graphics/posted/{n}.json").write_text(json.dumps(k))
+    assert look(at(24, 16, 30)) == [] and "Super Bowl odds card for 2026-12-24" in look(at(24, 17, 30))[0]
+    put("2026-12-24-nfl-odds", x="u", bluesky="u"); assert look(at(24, 17, 30)) == []
+    assert "Scorecard, Week 15," in look(at(22, 13, 5))[0] and look(at(22, 12)) == []
+    put("nfl-2026_15_scorecard", bluesky="u"); assert "not on X" in look(at(22, 13, 5))[0]
+    assert look(at(28, 12)) == []   # nothing to clinch, so no card was built
+    (tmp_path / "graphics/nfl/weekly").mkdir(parents=True); (tmp_path / "graphics/nfl/weekly/nfl_clinch_2026-12-28.json").write_text("{}")
+    assert "built but not on X and Bluesky" in look(at(28, 12))[0]
+
+
+def test_every_posting_workflow_is_in_the_daily_check():
+    """A workflow that posts (it signs in to X or Bluesky) must be one the morning check looks at."""
+    src = (ROOT / "scripts/content_check.py").read_text()
+    words = re.findall(r'"([^"]+)"', src.split("POSTING = (")[1].split(")")[0])
+    for f in FLOWS:
+        t = f.read_text(); name = re.search(r"^name: (.+)$", t, re.M)[1].lower()
+        if "environment: social-post" in t and "schedule:" in t: assert any(w in name for w in words), name

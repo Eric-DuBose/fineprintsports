@@ -35,7 +35,7 @@ Refresh data, rerun validation, fix a broken data parser. Ask before changing a 
 ## Ground rules (every role)
 - Neutral voice, plain words, real numbers only. Never invent or estimate a stat and present it as fact.
 - Never post, publish, spend money, sign anything or contact anyone outside The Fine Print without Eric's approval in chat.
-- No league or team logos, ever. Team names and scores are fine. Credit every data source.
+- Team logos are fine on NFL, NHL and NBA graphics, beside the team name (Eric, Dec 12 2026; DESIGN.md). No league logos. Credit every data source.
 - Graphics: fill the page (no empty gaps), dark legible text (no light or gray body text), masthead from brand.py on every graphic.
 - Post copy is engaging but never corny: no newspaper puns.
 - Plans and decisions live in the claude.ai Project "The Fine Print HQ"; code, runbooks and these job files live in this repo.

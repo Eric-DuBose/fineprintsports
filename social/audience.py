@@ -38,16 +38,22 @@ def kind(name):
 
 
 def records():
-    """Post id (the last part of its link) to post type, for every post our own runs made."""
+    """Post id (the last part of its link) to (post type, our own replies under it), for every post our own runs made. A thread
+    is a list of links, each one a reply to the one before, and those replies are ours, not the audience's."""
     out = {}
     for f in (ROOT / "graphics/posted").glob("*.json"):
         try: d = json.loads(f.read_text())
         except json.JSONDecodeError: continue
         for p in ("x", "bluesky"):
             v = d.get(p)
-            for u in v if isinstance(v, list) else [v]:
-                if isinstance(u, str) and u.startswith("http"): out[u.rstrip("/").rsplit("/", 1)[-1]] = kind(f.stem)
+            v = [u for u in (v if isinstance(v, list) else [v]) if isinstance(u, str) and u.startswith("http")]
+            for i, u in enumerate(v): out[u.rstrip("/").rsplit("/", 1)[-1]] = (kind(f.stem), int(i < len(v) - 1 or bool(d.get(f"{p}_reply"))))
     return out
+
+
+def row(i, types, views, likes, replies, reposts):
+    k, ours = types.get(i, (OWN, 0))
+    return dict(id=i, kind=k, views=views, likes=likes, replies=max(replies - ours, 0), reposts=reposts)
 
 
 def window(now):
@@ -75,8 +81,7 @@ def bluesky(start, end, types):
             if t < start: old = True
             elif t < end:
                 i = p["uri"].rsplit("/", 1)[-1]
-                rows.append(dict(id=i, kind=types.get(i, OWN), views=None, likes=p.get("likeCount", 0), replies=p.get("replyCount", 0),
-                                 reposts=p.get("repostCount", 0) + p.get("quoteCount", 0)))
+                rows.append(row(i, types, None, p.get("likeCount", 0), p.get("replyCount", 0), p.get("repostCount", 0) + p.get("quoteCount", 0)))
         cur = d.get("cursor")
         if old or not cur: break
     return rows, get(f"{BSKY}/app.bsky.actor.getProfile", actor=HANDLE)["followersCount"]
@@ -110,8 +115,7 @@ def x_read(start, end, types, n, headers, note):
                 **{"tweet.fields": "public_metrics"}, **({"pagination_token": tok} if tok else {}))
         for p in d.get("data", []):
             m = p["public_metrics"]
-            rows.append(dict(id=p["id"], kind=types.get(p["id"], OWN), views=m.get("impression_count"), likes=m["like_count"],
-                             replies=m["reply_count"], reposts=m["retweet_count"] + m.get("quote_count", 0)))
+            rows.append(row(p["id"], types, m.get("impression_count"), m["like_count"], m["reply_count"], m["retweet_count"] + m.get("quote_count", 0)))
         tok = d.get("meta", {}).get("next_token")
         if not tok: return rows, me["public_metrics"]["followers_count"], False
     return rows, me["public_metrics"]["followers_count"], True   # more posts than we may read: the newest are in

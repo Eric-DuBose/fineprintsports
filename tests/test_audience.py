@@ -72,3 +72,11 @@ def test_the_report_names_best_and_weakest_types_only_with_enough_posts():
     text = "\n".join(A.section("X", [row("NHL recap", 100)] * 5 + [row("NBA recap", 40)] * 6 + [row("NFL Scorecard", 9000)], 120, ("2026-12-22", 100)))
     assert "Followers: 120 (+20 since 2026-12-22)" in text
     assert "Best: NHL recap (100" in text and "Weakest: NBA recap (40)" in text
+
+
+def test_our_own_thread_replies_are_not_counted_as_the_audience(monkeypatch, tmp_path):
+    (tmp_path / "graphics/posted").mkdir(parents=True); monkeypatch.setattr(A, "ROOT", tmp_path)
+    (tmp_path / "graphics/posted/nhl-preview-1.json").write_text('{"x": ["https://x.com/i/status/1", "https://x.com/i/status/2"], "bluesky": "https://b/post/z"}')
+    T = A.records()
+    assert T == {"1": ("NHL preview", 1), "2": ("NHL preview", 0), "z": ("NHL preview", 0)}
+    assert A.row("1", T, 10, 0, 1, 0)["replies"] == 0 and A.row("2", T, 10, 0, 1, 0)["replies"] == 1 and A.row("9", T, 1, 0, 2, 0)["kind"] == A.OWN

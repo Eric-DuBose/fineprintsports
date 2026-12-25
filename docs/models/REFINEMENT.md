@@ -79,3 +79,9 @@ scorecard's number crunching are plain scripts with no model calls.
   Gen Stats for expected points.
 - NBA: player on/off from ESPN play-by-play for injury adjustments.
 - College basketball: only if Eric opens a desk (hoopR, SportsDataverse NCAA MBB, CollegeBasketballData).
+
+## Running shadow tests (check at every monthly refinement)
+
+- NHL player on-ice ratings, from Dec 25 2026: `python3 nhl/shadow/grade.py` (log `data/models/nhl_pregame_rapm_shadow.csv`,
+  plan and frozen settings in `nhl/shadow/README.md`). Report it to Eric; a switch needs his yes, the Statistician and the
+  Model Reviewer.

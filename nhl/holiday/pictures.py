@@ -38,7 +38,7 @@ def pine(x, y, s, c=GREEN):
 def scene(title, deck, art, ground=70, seed=1, source=""):
     """The night sky with a headline, the art (an SVG string on a 540 x 540 canvas) and a snow bank that holds the credit line."""
     r = random.Random(seed); g = 540 - ground
-    snow = "".join(f'<circle cx="{q[0]:.0f}" cy="{q[1]:.0f}" r="{r.choice((1, 1.4, 1.9))}" fill="#fff" opacity="{r.choice((.25, .4, .6))}"/>' for _ in range(150) for q in [(r.uniform(0, 540), r.uniform(4, g))] if q[0] < 20 or q[0] > 526 or q[1] > g - 34)
+    snow = "".join(f'<circle cx="{q[0]:.0f}" cy="{q[1]:.0f}" r="{r.choice((1, 1.4, 1.9))}" fill="#fff" opacity="{r.choice((.25, .4, .6))}"/>' for _ in range(260) for q in [(r.uniform(0, 540), r.uniform(4, g))] if q[0] < 20 or q[0] > 526 or q[1] > g - 14)
     body = (f'<svg width="540" height="540" viewBox="0 0 540 540" style="position:absolute;inset:0"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#12264A"/><stop offset="1" stop-color="#2B5480"/></linearGradient></defs>'
             f'<rect width="540" height="540" fill="url(#sky)"/>{snow}<path d="M0,{g + 8} Q135,{g - 14} 270,{g + 4} T540,{g} V540 H0Z" fill="{SNOW}"/>{art}'
             f'{t(520, 524, source, 17, 500, "#3B4A5A", "end")}</svg>'

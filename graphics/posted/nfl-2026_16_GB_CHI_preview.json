@@ -1,0 +1,17 @@
+{
+  "x": "https://x.com/i/status/2136520415971352983",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5j5y5dcad2z",
+  "updated_at": "2026-12-25T17:52:19.778304+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "\"Make the playoffs 27% of the time\" reads like simulation output. A playoff chance is plainer for a casual fan.",
+      "The playoff stakes are the hook, so they now lead. The 24-20 score is dropped because the graphic already shows it and \"by 4\" covers the pick.",
+      "Graphic note, not changed: \"10,000 sims\" uses a term the caption rules bar.",
+      "Graphic note, not changed: there is a visible empty gap above the betting disclaimer, and the disclaimer text looks lighter than the body text. Check both against Eric's design standards."
+    ],
+    "before": "Packers at Bears, 1:00 PM ET\n\nOur model has the Bears by 4, 24-20. The Packers make the playoffs 27% of the time with a win today and 4% with a loss.\n\n#FinePrintSports #NFL #GoPackGo #DaBears",
+    "after": "Packers at Bears, 1:00 PM ET\n\nOur model gives the Packers a 27% playoff chance with a win today and 4% with a loss. It has the Bears winning by 4.\n\n#FinePrintSports #NFL #GoPackGo #DaBears",
+    "model": "claude-sonnet-5-6"
+  }
+}

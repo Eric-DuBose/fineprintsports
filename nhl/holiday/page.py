@@ -2,7 +2,7 @@
 
     python3 nhl/holiday/page.py 2026-12-22     # after cards.py and pictures.py -> out/holiday/page/ and out/holiday/kit/
 """
-import html, json, pathlib, re, shutil, subprocess, sys
+import base64, html, json, pathlib, re, shutil, subprocess, sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import deepdive as DD, facts, paragraphs as PG, pictures, players, scorecards as SC   # noqa: E402
@@ -26,24 +26,25 @@ def flow(day):
         for k, t in F.items():
             if t["division"] != d: continue
             g = {"ov": S[k]["overall"], **{a: b["g"] for a, b in S[k]["s"].items()}}
-            out += [("h2", f"{PG.FULL[k]}: {SC.rec(t)}"), ("p", DD.WHY[k].format(**g)), ("img", f"score:{k}"), ("img", f"wish:{k}")] + [("p", x) for x in PG.paras(k, t, R[k])]
+            out += [("h2", f"{PG.FULL[k]}: {SC.rec(t)}"), ("p", DD.WHY[k].format(**g)), ("img", f"score:{k}")] + [("p", x) for x in PG.paras(k, t, R[k])]
             if k in players.DIVE: out.append(("img", f"players:{k}"))
             elif k in AFTER: out.append(("img", AFTER[k]))
             for h, b in PG.looks(k, t, R[k]): out += [("h3", h), ("p", b[0])] + ([("img", "droughts")] if k == "MTL" else []) + [("p", x) for x in b[1:]]   # Point and Caufield side by side, once both have been introduced
             if k in players.DIVE and k in AFTER: out.append(("img", AFTER[k]))
             for h, b in DD.DIVE.get(k, []): out += [("h3", h)] + [("p", x) for x in b.split("\n\n")]
+            out += [("img", f"wish:{k}"), ("gift", ("Celebrate", GIFTS[k][0])), ("gift", ("Christmas wish", GIFTS[k][1]))]   # the last thing in every team's writeup, at the article's own text size
         arts[d] = out + [("hr", "")] + [("img", "score:ALL") if x == "@ALL" else ("p", x) for x in close]
     return arts
 
 
-GIFTS = {}   # team -> (celebrate, wish), for the alt text
+GIFTS = {}   # team -> (celebrate, wish)
 
 
 def alt(n):
     if n == "score:ALL": return "Season grades for all 32 NHL teams, from Carolina's A+ to Vancouver's F"
     kind, _, k = n.partition(":")
     if k in DIVS: return f"A Christmas tree with the eight {k} Division teams in order of the standings, each with its record and season grade"
-    if kind == "wish": return f"{PG.FULL[k]}, under the tree. Celebrate: {GIFTS[k][0]} Christmas wish: {GIFTS[k][1]}"
+    if kind == "wish": return f"A lit Christmas tree in the snow with presents in {PG.FULL[k]} colors"
     return ALT[n] if not k else f"{PG.FULL[k]} season scorecard: grades, scoring leaders, lines and goalies" if kind == "score" else f"{PG.FULL[k]} player breakdown: this season against last season"
 
 
@@ -68,7 +69,9 @@ RAW = "https://raw.githubusercontent.com/Eric-DuBose/fineprintsports"
 def small(a, b):
     """256 colors cuts each picture to about a third. The house colors go in exactly, so a C never turns from gold to red and the cream stays cream."""
     from PIL import Image
-    im = Image.open(a).convert("RGB"); q = im.quantize(240, method=Image.Quantize.MEDIANCUT, kmeans=1, dither=Image.Dither.NONE).getpalette()[:720]
+    im = Image.open(a).convert("RGB")
+    if str(b).endswith(".jpg"): im.save(b, quality=88, subsampling=0); return   # the painted scenes; 256 colors would band their skies
+    q = im.quantize(240, method=Image.Quantize.MEDIANCUT, kmeans=1, dither=Image.Dither.NONE).getpalette()[:720]
     keep = [int(c[n:n + 2], 16) for c in ("FBF7EF", "1A1612", "4A4239", "B4361B", "1E7A4C", "FFC93C", "7A5200", "1F3A5F", "C8402A", "FBE9DF", "FFFFFF", "FFFDF8", "E3DACB", "DCE8F3", "F4F8FB", "1E5B3E") for n in (0, 2, 4)]
     pal = Image.new("P", (1, 1)); pal.putpalette(keep + q); im.quantize(palette=pal, dither=Image.Dither.NONE).save(b)
 
@@ -78,7 +81,7 @@ def build(day):
     for sub in ("page", "kit"): shutil.rmtree(H / sub, ignore_errors=True); (H / sub).mkdir(parents=True)
     for d in DIVS:
         for i, n in enumerate([x for k, x in arts[d] if k == "img"], 1):
-            src = P[n].format(day=day) if ":" not in n else f"{n.split(':')[0]}_{day}_{n.split(':')[1]}.png"; names[n] = (i, f"{d.lower()}-{i:02d}-{n.replace(':', '-').lower()}.png")
+            src = P[n].format(day=day) if ":" not in n else f"{n.split(':')[0]}_{day}_{n.split(':')[1]}.png"; names[n] = (i, f"{d.lower()}-{i:02d}-{n.replace(':', '-').lower()}.{'jpg' if n.startswith('wish:') or n.split(':')[-1] in DIVS else 'png'}")
             small(H / src, H / "page" / names[n][1]); shutil.copy(H / "page" / names[n][1], H / "kit" / names[n][1])
     def tag(k, x, base=""):
         if k == "img": return f'<img src="{base}{names[x][1]}" alt="{html.escape(alt(x))}">'
@@ -100,6 +103,9 @@ def build(day):
     (H / "kit/index.html").write_text(HEAD.format(t="NHL Christmas article paste kit", s="A kit for posting the four NHL Christmas articles: for each one, a button that copies the whole article with its pictures, and text pieces and numbered images as a backup.", c=ROOT_CSS + NAV_CSS + KIT_CSS)
         + f'<h1>NHL Christmas article paste kit</h1>{nav}<div class="steps"><b>How to post each part, best on a computer</b><ol><li>Start a new post at substack.com and copy the title and subtitle into their fields.</li><li>Tap Copy the whole article, click in the body of the post and paste.</li>'
           '<li>Give it a minute, then scroll down and check that the pictures and headings are there.</li><li>Before you publish, choose whether this part goes out by email or only on the site.</li></ol></div>' + "\n".join(b) + "</main>" + JS + "</body></html>\n")
+    for sub in ("page", "kit"):   # one self-contained file each, for the artifacts
+        uri = lambda m: f'src="data:image/{"jpeg" if m[1].endswith("jpg") else "png"};base64,{base64.b64encode((H / sub / m[1]).read_bytes()).decode()}"'
+        (H / f"{sub}-one.html").write_text(re.sub(r'src="([a-z]+-\d\d-[^"/]+)"', uri, (H / sub / "index.html").read_text()))
     md = "\n\n".join(f"# {DD.PARTS[d][0]}\n{DD.PARTS[d][1]}\n\n" + "\n\n".join({"img": f"[IMAGE] {x}", "h2": f"## {x}", "h3": f"### {x}", "p": x, "hr": "---"}[k] if k != "gift" else f"**{x[0]}:** {x[1]}" for k, x in arts[d]) for d in DIVS)
     (H / "article-paragraphs.md").write_text(md + "\n")
     return names, {d: (sum(k == "img" for k, _ in a), len(re.findall(r"\S+", " ".join(x if k != "gift" else " ".join(x) for k, x in a if k != "img")))) for d, a in arts.items()}

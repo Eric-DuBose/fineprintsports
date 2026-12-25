@@ -9,7 +9,7 @@ import concurrent.futures as cf, json, pathlib, random, shutil, sys, tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT), str(ROOT / "nhl/holiday")]
-import logo_ink   # noqa: E402
+import art, logo_ink, tree   # noqa: E402
 from brand import mark, wordmark_font   # noqa: E402
 from paragraphs import FULL   # noqa: E402
 from pictures import ball, pine, t   # noqa: E402
@@ -121,110 +121,39 @@ def report(F, S):
 rec = lambda T: f'{T["record"]} ({T["pts"]} Pts)'   # Eric, Dec 24: points after every record
 
 
-def gift(x, y, w, h, c, rb, k=None):
-    """A wrapped present sitting on (x, y), the middle of its bottom edge; a team's logo on the front when k is given."""
-    logo = ""
-    if k: r = h * .34; logo = f'<circle cx="{x}" cy="{y - h / 2 + 1}" r="{r}" fill="#FFFDF8" stroke="{rb}" stroke-width="1.5"/><image href="{(ROOT / f"assets/logos_tight/nhl/{k}.svg").as_uri()}" x="{x - r * .72}" y="{y - h / 2 + 1 - r * .66}" width="{r * 1.44}" height="{r * 1.32}"/>'
-    return (f'<rect x="{x - w / 2}" y="{y - h}" width="{w}" height="{h}" rx="2" fill="{c}" stroke="#fff" stroke-opacity=".55"/><rect x="{x - w / 2 - 2}" y="{y - h - 5}" width="{w + 4}" height="7" rx="2" fill="{c}" stroke="#fff" stroke-opacity=".55"/>'
-            f'<rect x="{x - 3}" y="{y - h - 5}" width="6" height="{h + 5}" fill="{rb}"/><path d="M{x},{y - h - 5} q-13,-13 -12,-2 q2,4 12,2 q13,-13 12,-2 q-2,4 -12,2" fill="none" stroke="{rb}" stroke-width="3"/>{logo}')
-
-
-def colors(k):
-    """(box, ribbon): the team's primary color, with the logo's own second color or gold on black, else white."""
-    c = logo_ink.PAL["nhl"][k][0]; return c, logo_ink.PALE["nhl"].get(k) or ("#FFFFFF" if k not in ("STL", "BUF") else GOLD)
-
-
-def bigtree(cx, top, bottom, half):
-    """A wide fir in four tiers with snow on each hem."""
-    out = []; n = 4; step = (bottom - top) / n
-    for i in reversed(range(n)):
-        y1, y2 = top + i * step - (26 if i else 0), top + (i + 1) * step; a, b = (4 if not i else half * (.2 + .13 * i)), half * (.52 + .16 * i)
-        pts = [cx + b - j * 2 * b / 5 for j in range(6)]; sc = "".join(f"Q{(p + q) / 2:.1f},{y2 + 15} {q:.1f},{y2}" for p, q in zip(pts, pts[1:]))
-        out.append(f'<path d="M{cx - a},{y1} L{cx + a},{y1} Q{cx + a + (b - a) * .3:.1f},{y1 + (y2 - y1) * .65:.0f} {cx + b},{y2} {sc} Q{cx - a - (b - a) * .3:.1f},{y1 + (y2 - y1) * .65:.0f} {cx - a},{y1}Z" fill="{"#1E5B3E" if i % 2 == 0 else "#17462F"}"/>'
-                   f'<path d="M{cx + b},{y2} {sc}" fill="none" stroke="#F4F8FB" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>')
-    return "".join(out)
-
-
-def skater(x, y, k, face=1, pose=0):
-    """A cartoon skater in k's colors, feet at (x, y), facing right when face=1."""
-    c, rb = colors(k); logo = (ROOT / f"assets/logos_tight/nhl/{k}.svg").as_uri()
-    leg = [("M-10,-44 L-22,-22 L-30,-8", "M8,-44 L20,-26 L22,-8", -30, 22), ("M-10,-44 L-16,-24 L-14,-8", "M8,-44 L24,-28 L36,-12", -14, 36)][pose]
-    skate = lambda sx, sy: f'<path d="M{sx - 9},{sy - 6} h14 q8,0 8,7 h-22z" fill="#1A1612"/><path d="M{sx - 12},{sy + 5} h30 q3,0 3,-4" fill="none" stroke="#9AA7B5" stroke-width="2.4" stroke-linecap="round"/>'
-    g = (f'<ellipse cx="2" cy="7" rx="40" ry="5" fill="#8FB3D4" opacity=".55"/><path d="{leg[0]}" fill="none" stroke="#23211F" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path d="{leg[1]}" fill="none" stroke="#23211F" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>'
-         f'<path d="{leg[0]}" fill="none" stroke="{c}" stroke-width="12" stroke-dasharray="0 24 9 99" stroke-linejoin="round"/>{skate(leg[2], -6)}{skate(leg[3], -6 if pose == 0 else -12)}'
-         f'<path d="M-18,-50 h34 l-3,14 h-28z" fill="#23211F"/>'
-         f'<path d="M-20,-92 q18,-10 36,0 l2,46 h-40z" fill="{c}" stroke="#fff" stroke-width="1.5"/><path d="M-21,-57 h39 M-21,-51 h39" stroke="{rb}" stroke-width="3.5"/>'
-         f'<path d="M-17,-86 q-16,12 -6,26 q10,8 30,6" fill="none" stroke="{c}" stroke-width="11" stroke-linecap="round"/>'
-         f'<path d="M12,-86 q18,10 16,28" fill="none" stroke="{c}" stroke-width="11" stroke-linecap="round"/>'
-         f'<path d="M2,-62 L46,0 q4,6 14,4" fill="none" stroke="#B98A4E" stroke-width="4.5" stroke-linecap="round"/><path d="M44,0 q5,6 18,4" fill="none" stroke="#1A1612" stroke-width="5.5" stroke-linecap="round"/>'
-         f'<circle cx="8" cy="-54" r="6" fill="{rb}" stroke="#1A1612" stroke-width="1"/><circle cx="28" cy="-56" r="6" fill="{rb}" stroke="#1A1612" stroke-width="1"/>'
-         f'<g transform="translate(-1,-75) scale({face},1)"><circle r="12" fill="#FFFDF8"/><image href="{logo}" x="-9" y="-8" width="18" height="16"/></g>'
-         f'<circle cx="0" cy="-111" r="18" fill="#F2C9A0"/><path d="M-19,-112 q0,-22 19,-22 t20,20 q-10,-7 -22,-6 t-17,8z" fill="{c}" stroke="#fff" stroke-width="1.5"/>'
-         f'<circle cx="4" cy="-108" r="2.4" fill="#1A1612"/><circle cx="14" cy="-108" r="2.4" fill="#1A1612"/><path d="M4,-101 q6,6 12,0" fill="none" stroke="#1A1612" stroke-width="2" stroke-linecap="round"/><circle cx="-1" cy="-102" r="3.5" fill="#E8897A" opacity=".6"/>')
-    return f'<g transform="translate({x},{y}) scale({face},1)">{g}</g>'
-
-
-def rink(y, h, teams):
-    x, w = 14, 512
-    return (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="54" fill="#DCEBF7" stroke="#B4361B" stroke-width="6"/><rect x="{x + 6}" y="{y + 6}" width="{w - 12}" height="{h - 12}" rx="48" fill="none" stroke="#FFC93C" stroke-width="3"/>'
-            f'<path d="M270,{y + 8} V{y + h - 8}" stroke="#C8402A" stroke-width="4"/><path d="M170,{y + 8} V{y + h - 8} M370,{y + 8} V{y + h - 8}" stroke="#2E6FB0" stroke-width="4"/>'
-            f'<circle cx="270" cy="{y + h / 2}" r="34" fill="none" stroke="#2E6FB0" stroke-width="3"/>'
-            + skater(128, y + h - 20, teams[0], 1, 1) + skater(408, y + h - 26, teams[1], -1, 0)
-            + f'<ellipse cx="270" cy="{y + h - 30}" rx="11" ry="4.5" fill="#1A1612"/>')
-
-
 def cover(d, F, S):
-    """One division's lead picture: a wide tree, one team per level, eight presents in team colors and a rink (Eric, Dec 24)."""
-    import cards
-    ks = [k for k in F if F[k]["division"] == d]; H = 960; seed = cards.DIVS.index(d); g = {k: S[k]["overall"] for k in ks}
-    Y = [146 + 62 * i for i in range(8)]; X = [126, 106, 150, 88, 164, 70, 172, 74]; cx = 124
-    body = sky(H, "", 25 + seed).replace(f"M0,{H - 10} Q135,{H - 24} 270,{H - 11} T540,{H - 14}", f"M0,690 Q135,664 270,684 T540,672").replace("</svg>", "", 1)
-    body += f'<rect x="{cx - 14}" y="620" width="28" height="44" fill="#6B4423"/>' + bigtree(cx, 112, 632, 122)
-    body += f'<path d="M{X[0]},{Y[0]} ' + " ".join(f"Q{(X[i] + X[i + 1]) / 2 + (-38 if i % 2 else 38)},{(Y[i] + Y[i + 1]) / 2 + 12} {X[i + 1]},{Y[i + 1]}" for i in range(7)) + '" fill="none" stroke="#F3D88A" stroke-width="2"/>'
-    body += f'<g transform="translate({cx},100) scale(2.2)"><path d="{cards.STAR}" fill="#FFC93C" stroke="#8A6210" stroke-width=".6"/></g>'
+    """One division's lead picture: a real-looking fir with the teams on it in order, eight presents in team colors, and a live shift between two of them (Eric, Dec 24)."""
+    ks = [k for k in F if F[k]["division"] == d]; H = 1010; seed = ["Atlantic", "Metropolitan", "Central", "Pacific"].index(d) + 1
+    Y = [150 + 62 * i for i in range(8)]; X = [131, 112, 156, 92, 168, 76, 182, 104]; cx, tw, th, ty = 132, 296, 604, 88
+    fir = tree.fir(tw, th, seed + 2)
+    pic = art.bake({f"presents_{d}": art.pile([art.colors(k) for k in ks], seed, w=1140, h=480, pos=[0, 5.8, 17], at=[0, .8, .6], fov=22), f"game_{d}": art.game(d)})
+    body = (f'<svg class="hd" width="540" height="{H}" viewBox="0 0 540 {H}">{art.DEFS}<rect width="540" height="{H}" fill="url(#night)"/>{art.flakes(190, 540, 640, seed, (274, 118, 540, 612))}'
+            f'<path d="M0,668 Q150,640 300,656 T540,646 V{H} H0Z" fill="#C6D8E8"/>{art.woods(268, 540, 668, seed, (30, 58))}<path d="M0,676 Q170,654 330,674 T540,664 V{H} H0Z" fill="url(#snowb)"/>'
+            f'<ellipse cx="{cx}" cy="664" rx="120" ry="12" fill="#17304F" opacity=".35"/>{art.img(fir, cx - tw / 2, ty, tw, th)}{art.lights(fir, cx - tw / 2, ty, tw, th, 85, seed)}{art.star(cx, ty + 8, 21)}')
     for i, k in enumerate(ks):
-        x, y = X[i], Y[i]; city = {"NYI": "NY Islanders", "NYR": "NY Rangers"}.get(k, F[k]["name"])
-        body += ball(k, x, y, 27) + t(248, y + 1, city, 24, 800, a="start") + t(248, y + 23, rec(F[k]), 17, 500, "#DCE8F3", "start") + t(466, y + 14, g[k], 36, 800, GOLD, "start")
-        body += f'<path d="M248,{y + 34} H524" stroke="#fff" stroke-opacity=".14"/>' if i < 7 else ""
-    for i, k in enumerate(ks):   # presents under the tree, back row then front, in standings order
-        c, rb = colors(k); col, row = i % 4, i // 4
-        body += gift(cx - 93 + 62 * col, 698 + 54 * row, 50, 40, c, rb, k)
-    R = random.Random(d); pair = R.sample(ks, 2)
-    body += rink(778, 140, pair) + t(24, 48, f"{d} Division", 36, 800, a="start") + t(24, 76, "Season grades at Christmas", 20, 500, "#DCE8F3", "start") + "</svg>"
+        x, y = X[i], Y[i]; r = 25; f = (ROOT / f"assets/logos_tight/nhl/{k}.svg").as_uri(); city = {"NYI": "NY Islanders", "NYR": "NY Rangers"}.get(k, F[k]["name"])
+        body += (f'<circle cx="{x + 2}" cy="{y + 4}" r="{r + 1}" fill="#04140E" opacity=".45"/><rect x="{x - 4}" y="{y - r - 6}" width="8" height="8" rx="1.5" fill="#D9A93A"/><circle cx="{x}" cy="{y}" r="{r}" fill="#FDFBF5"/>'
+                 f'<image href="{f}" x="{x - r * .76}" y="{y - r * .66}" width="{r * 1.52}" height="{r * 1.32}"/><circle cx="{x}" cy="{y}" r="{r}" fill="url(#pearl)" stroke="#D9A93A" stroke-width="1.6"/><ellipse cx="{x - 9}" cy="{y - 14}" rx="7" ry="3.6" transform="rotate(-35 {x - 9} {y - 14})" fill="#fff" opacity=".5"/>')
+        body += t(282, y - 1, city, 24, 800, a="start") + t(282, y + 21, rec(F[k]), 17, 500, "#DCE8F3", "start") + t(474, y + 12, S[k]["overall"], 36, 800, GOLD, "start")
+        if i < 7: body += f'<path d="M282,{y + 32} H526" stroke="#fff" stroke-opacity=".16"/>'
+    body += art.img(pic[f"presents_{d}"], -14, 612, 312, 131) + art.img(pic[f"game_{d}"], 0, 690, 540, 290) + f'<rect y="979" width="540" height="31" fill="{SNOW}"/>'
+    body += t(24, 48, f"{d} Division", 36, 800, a="start") + t(24, 76, "Season grades at Christmas", 20, 500, "#DCE8F3", "start") + "</svg>"
     return page(body + '<div class="by">Through Dec 22</div>', H)
 
 
-# the picture for each team's wish: what kind of present it is (stocking = get healthy, letter = a signature or a pick, cane = goals, globe = goaltending, bell = the rest)
-ICON = dict(OTT="cane", FLA="stocking", TBL="letter", MTL="stocking", BUF="stocking", BOS="stocking", DET="globe", TOR="cane", CAR="cane", NJD="globe", NYI="stocking", NYR="cane", WSH="cane", CBJ="stocking",
-            PHI="cane", PIT="globe", MIN="letter", COL="stocking", DAL="stocking", NSH="cane", STL="globe", UTA="globe", WPG="bell", CHI="stocking", EDM="stocking", VGK="bell", SJS="bell", ANA="globe",
-            SEA="globe", LAK="globe", CGY="cane", VAN="letter")
+def wishcard(k, n):
+    """The small picture over each team's Celebrate and Christmas wish lines: a lit fir, glass balls and presents in the team's colors. No words on it; those are in the article at its own text size."""
+    c = art.colors(k); H = 210; sd = n % 4 + 1; tw, th = 150, 206; tx = (60, 200, 320, 120)[n % 4]; fir = tree.fir(tw, th, sd + 6)
+    pic = art.bake({f"gift_{k}": wishpile(k, n)})[f"gift_{k}"]
+    body = (f'<svg width="540" height="{H}" viewBox="0 0 540 {H}" style="display:block">{art.DEFS}<rect width="540" height="{H}" fill="url(#night)"/>{art.flakes(90, 540, 170, n)}<path d="M0,166 Q140,146 290,160 T540,152 V{H} H0Z" fill="#C6D8E8"/>{art.woods(-10, 545, 168, n, (42, 84))}'
+            f'<path d="M0,172 Q170,158 330,174 T540,166 V{H} H0Z" fill="url(#snowb)"/><circle cx="{tx + tw / 2}" cy="104" r="120" fill="url(#halo)" opacity=".5"/>{art.img(fir, tx, -2, tw, th)}{art.lights(fir, tx, -2, tw, th, 38, n, [c[0], c[1]] * 6, 5)}{art.star(tx + tw / 2, 9, 9)}'
+            f'{art.img(pic, tx + tw / 2 - 150, 112, 300, 100)}</svg>')
+    css = BASE_CSS % dict(w=540, h=H, ink=INK, paper=SNOW, red=RED) + ".card{padding:0}"
+    return f'<!doctype html><html><head><meta charset="utf-8"><style>{css}</style></head><body><div class="card">{body}</div></body></html>', H
 
 
-def icon(kind):
-    """A 64 x 64 Christmas icon."""
-    if kind == "stocking": a = f'<path d="M20,8 h22 v26 q0,6 6,10 q10,8 2,16 q-8,6 -18,-2 l-10,-9 q-4,-4 -2,-10z" fill="#C8402A"/><rect x="17" y="4" width="28" height="12" rx="3" fill="#FFFDF8" stroke="#1A1612" stroke-width="1.5"/><path d="M25,30 h10 M30,25 v10" stroke="#fff" stroke-width="4" stroke-linecap="round"/>'
-    elif kind == "cane": a = "".join(f'<path d="M20,58 V20 a14,14 0 0 1 28,0 v8" fill="none" stroke="{c}" stroke-width="{w}" stroke-linecap="round"{d}/>' for c, w, d in (("#1A1612", 14, ""), ("#FFFDF8", 11, ""), ("#C8402A", 11, ' stroke-dasharray="6 14"'))) + '<ellipse cx="46" cy="54" rx="13" ry="7" fill="#1A1612"/>'
-    elif kind == "globe": a = ('<circle cx="32" cy="28" r="25" fill="#CFE6F7" stroke="#1F3A5F" stroke-width="2.5"/><path d="M14,40 q18,-10 36,0" fill="#fff"/><path d="M20,38 v-18 h24 v18" fill="none" stroke="#C8402A" stroke-width="3.5"/><path d="M26,20 v18 M32,20 v18 M38,20 v18 M20,29 h24" stroke="#9AA7B5" stroke-width="1"/><ellipse cx="32" cy="38" rx="6" ry="3" fill="#1A1612"/>'
-                              + "".join(f'<circle cx="{x}" cy="{y}" r="1.8" fill="#fff"/>' for x, y in ((18, 18), (46, 16), (32, 9), (50, 30), (13, 30))) + '<path d="M12,48 h40 l5,12 h-50z" fill="#1E5B3E"/>')
-    elif kind == "letter": a = '<rect x="5" y="14" width="54" height="40" rx="3" fill="#FFFDF8" stroke="#1A1612" stroke-width="2"/><path d="M5,16 L32,38 L59,16" fill="none" stroke="#1A1612" stroke-width="2"/><circle cx="32" cy="38" r="9" fill="#C8402A"/><path d="M32,32 l2,4 4.5,.5 -3.4,3 1,4.5 -4.1,-2.4 -4.1,2.4 1,-4.5 -3.4,-3 4.500,-.5z" fill="#FFC93C"/>'
-    else: a = '<path d="M32,8 q18,0 18,24 q0,12 8,18 h-52 q8,-6 8,-18 q0,-24 18,-24z" fill="#FFC93C" stroke="#8A6210" stroke-width="2"/><circle cx="32" cy="56" r="6" fill="#8A6210"/><path d="M32,10 q-14,-12 -16,0 q4,7 16,0 q14,-12 16,0 q-4,7 -16,0" fill="#C8402A"/>'
-    return f'<svg width="54" height="54" viewBox="0 0 64 64">{a}</svg>'
-
-
-def wishcard(k, cel, wish):
-    """Under the tree: the team's present, what to celebrate and the Christmas wish."""
-    c, rb = colors(k); H = 270
-    star = f'<svg width="54" height="54" viewBox="-11 -11 22 22"><path d="M0,-10 L2.9,-3.6 9.8,-3 4.6,1.6 6.2,8.4 0,4.8 -6.2,8.4 -4.6,1.6 -9.8,-3 -2.9,-3.6Z" fill="#FFC93C" stroke="#8A6210" stroke-width=".8"/></svg>'
-    art = (f'<svg width="164" height="{H}" viewBox="0 0 164 {H}" style="position:absolute;left:0;top:0"><rect width="164" height="{H}" fill="#163258"/>'
-           + "".join(f'<circle cx="{x}" cy="{y}" r="1.4" fill="#fff" opacity=".5"/>' for x, y in ((14, 24), (40, 60), (132, 30), (150, 92), (20, 120), (112, 14), (146, 160), (10, 186)))
-           + f'<path d="M0,{H - 40} q82,-18 164,0 V{H} H0Z" fill="#F4F8FB"/><rect x="75" y="178" width="14" height="24" fill="#6B4423"/>{bigtree(82, 30, 186, 62)}<g transform="translate(82,28) scale(1.6)"><path d="M0,-10 L2.9,-3.6 9.8,-3 4.6,1.6 6.2,8.4 0,4.8 -6.2,8.4 -4.6,1.6 -9.8,-3 -2.9,-3.6Z" fill="#FFC93C"/></g>'
-           + gift(82, H - 16, 84, 60, c, rb, k) + "</svg>")
-    row = lambda ic, lab, col, txt: f'<div style="display:flex;gap:12px;align-items:center"><div style="flex:none;width:54px">{ic}</div><div><div style="font:800 17px Inter;color:{col};margin-bottom:2px">{lab}</div><div style="font:600 20px/1.24 Inter">{txt}</div></div></div>'
-    body = (art + f'<div style="position:absolute;left:178px;right:14px;top:0;height:{H - 6}px;display:flex;flex-direction:column;justify-content:center;gap:20px">'
-            + row(star, "Celebrate", GREEN, cel) + row(icon(ICON[k]), "Christmas wish", RED, wish) + "</div>")
-    css = BASE_CSS % dict(w=540, h=H, ink=INK, paper=SNOW, red=RED) + ".card{position:relative;padding:0}"
-    return (f'<!doctype html><html><head><meta charset="utf-8"><style>{css}</style></head><body><div class="card">{body}</div>'
-            + CHECK_JS.replace("if(!t)continue;const el=n.parentElement;", "const el=n.parentElement;if(!t||el.tagName=='SCRIPT')continue;") % dict(min=16, w=540, h=H) + "</body></html>"), H
+def wishpile(k, n):
+    a, b = art.colors(k); return art.pile([(a, b), (b, a), (a, b), (a, b), (b, a)], n + 40, [(-3.6, .6, .5), (-1.7, 1.7, -.6), (1.5, 1.4, .4), (3.4, .3, -.5), (.1, 2.5, .9)], w=900, h=300, pos=[0, 5.2, 17], at=[0, .8, 1], fov=18)
 
 
 def gifts(F, R):
@@ -248,8 +177,7 @@ if __name__ == "__main__":
     for k, v in F.items(): n[v["division"]] = n.get(v["division"], 0) + 1; v["place"] = n[v["division"]]
     jobs = [(*scorecard(k, F[k], D[k], S[k]), O / f"score_{day}_{k}.png") for k in F if not only or k in only]
     if not only or "WISH" in only:
-        import paragraphs as PG
-        F2, R = PG.load(day); jobs += [(*wishcard(k, *g), O / f"wish_{day}_{k}.png") for k, g in gifts(F2, R).items()]
+        art.bake({f"gift_{k}": wishpile(k, n) for n, k in enumerate(F)}); jobs += [(*wishcard(k, n), O / f"wish_{day}_{k}.png") for n, k in enumerate(F)]
     if not only or "ALL" in only: jobs.append((report(F, S), 930, O / f"score_{day}_ALL.png"))
-    if not only or "DIV" in only: jobs += [(cover(d, F, S), 960, O / f"score_{day}_{d}.png") for d in ("Atlantic", "Metropolitan", "Central", "Pacific")]
+    if not only or "DIV" in only: jobs += [(cover(d, F, S), 1010, O / f"score_{day}_{d}.png") for d in ("Atlantic", "Metropolitan", "Central", "Pacific")]
     with cf.ThreadPoolExecutor(4) as ex: [print(p.name) for p in ex.map(one, jobs)]

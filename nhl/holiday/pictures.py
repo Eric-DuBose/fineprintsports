@@ -31,8 +31,10 @@ def ball(tm, x, y, r=24, ring=GOLD):
             f'<image href="{f}" x="{x - w / 2}" y="{y - h / 2}" width="{w}" height="{h}" preserveAspectRatio="xMidYMid meet"/>')
 
 
-def pine(x, y, s, c=GREEN):
-    return f'<g transform="translate({x},{y}) scale({s})"><rect x="-4" y="-8" width="8" height="12" fill="#5B3A20"/>' + "".join(f'<path d="M0,{-90 + 22 * i} L{16 + 7 * i},{-46 + 19 * i} H{-16 - 7 * i}Z" fill="{c}"/><path d="M{16 + 7 * i},{-46 + 19 * i} H{-16 - 7 * i}" stroke="{SNOW}" stroke-width="3" stroke-linecap="round"/>' for i in (2, 1, 0)) + "</g>"
+def pine(x, y, s, c=None):
+    """A needled fir standing on (x, y); s=1 is about 100 px tall."""
+    import tree
+    w, h = round(66 * s), round(110 * s); return f'<image href="{tree.fir(w, h, 1 + int(x) % 4).as_uri()}" x="{x - w / 2}" y="{y + 5 - h}" width="{w}" height="{h}"/>'
 
 
 def scene(title, deck, art, ground=70, seed=1, source=""):

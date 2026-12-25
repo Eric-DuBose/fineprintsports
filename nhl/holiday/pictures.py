@@ -38,7 +38,7 @@ def pine(x, y, s, c=GREEN):
 def scene(title, deck, art, ground=70, seed=1, source=""):
     """The night sky with a headline, the art (an SVG string on a 540 x 540 canvas) and a snow bank that holds the credit line."""
     r = random.Random(seed); g = 540 - ground
-    snow = "".join(f'<circle cx="{r.uniform(0, 540):.0f}" cy="{r.uniform(4, g):.0f}" r="{r.choice((1, 1.4, 1.9))}" fill="#fff" opacity="{r.choice((.25, .4, .6))}"/>' for _ in range(80))
+    snow = "".join(f'<circle cx="{q[0]:.0f}" cy="{q[1]:.0f}" r="{r.choice((1, 1.4, 1.9))}" fill="#fff" opacity="{r.choice((.25, .4, .6))}"/>' for _ in range(150) for q in [(r.uniform(0, 540), r.uniform(4, g))] if q[0] < 20 or q[0] > 526 or q[1] > g - 34)
     body = (f'<svg width="540" height="540" viewBox="0 0 540 540" style="position:absolute;inset:0"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#12264A"/><stop offset="1" stop-color="#2B5480"/></linearGradient></defs>'
             f'<rect width="540" height="540" fill="url(#sky)"/>{snow}<path d="M0,{g + 8} Q135,{g - 14} 270,{g + 4} T540,{g} V540 H0Z" fill="{SNOW}"/>{art}'
             f'{t(520, 524, source, 17, 500, "#3B4A5A", "end")}</svg>'
@@ -111,8 +111,8 @@ def pages(day):
     a = '<path d="M270,142 V452" stroke="#fff" stroke-opacity=".25"/>'
     for x, (tm, _, full, (b, m_, z_, _n, g_)) in zip((140, 400), D):
         a += ball(tm, x, 164, 32) + t(x, 226, full, 24, 800) + "".join(t(x - 8, y, f"{v:.1f}", 44, 800, GOLD, "end") + t(x + 4, y - 5, lab, 19, 700, a="start") for y, v, lab in ((284, b, "before"), (344, m_, "during"), (404, z_, "since"))) + t(x, 446, f"{g_} goals this season", 18, 500, "#DCE8F3")
-    out0 = scene("Same drought, different problem", "Both went 14 games without a goal. Here are their shots on goal per game, around it.", a, 62, 10, by).replace("h1{font-size:36px", "h1{font-size:31px")
-    out = [out0, scene("Missing: a few good scorers", "Goals so far this season. Santa, please return.", rows([(tm, full, f"{a} last season. {gp} games this year.", b) for a, b, gp, tm, full in z], 146, 66), 56, 1, by)]
+    out0 = scene("Same drought, different problem", "Both went 14 games without a goal. Shots on goal per game before, during and since.", a, 62, 10, by).replace("h1{font-size:36px", "h1{font-size:31px")
+    out = [out0, scene("Missing: a few good scorers", "Goals so far this season. Santa, please send the rest.", rows([(tm, full, f"{a} last season. {gp} games this year.", b) for a, b, gp, tm, full in z], 146, 66), 56, 1, by)]
     # 2 and 9: goals against what the chances were worth
     fin = sorted(R, key=lambda k: R[k]["finish"]); cold, hot = fin[:5], fin[::-1][:5]
     assert cold[0] == "DET" and hot[0] == "SEA"

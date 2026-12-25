@@ -64,7 +64,7 @@ def build(day):
     m = len(names)
     (H / "kit/index.html").write_text(HEAD.format(t="NHL Christmas article paste kit", s="A phone-friendly kit for posting the NHL Christmas article: copy buttons for the title, subtitle and each block of text, with numbered images to save, in posting order.", c=ROOT_CSS + KIT_CSS)
         + f'<h1>NHL Christmas article paste kit</h1><div class="steps"><b>How to post from your phone</b><ol><li>Save the {m} images to Photos in order. Press and hold each one, then tap Save to Photos.</li><li>Start a new post in the Substack app. Copy the title and subtitle into their fields.</li>'
-          f'<li>Work down this page: add Image 1, paste Text 1, add Image 2, and so on.</li><li>Check that the headings came through, then publish.</li></ol>Short on time? Keep images 1, 2, 3, 5, 9 and 13. The text reads fine without the others.</div>' + "\n".join(b) + "</main>" + JS + "</body></html>\n")
+          f'<li>Work down this page: add Image 1, paste Text 1, add Image 2, and so on.</li><li>Check that the headings came through, then publish. If one pasted as plain text, select it and set it as a heading.</li></ol>Short on time? Keep images 1, 2, 3, 5, 9 and 13. The text reads fine without the others.</div>' + "\n".join(b) + "</main>" + JS + "</body></html>\n")
     return names, n
 
 

@@ -51,7 +51,7 @@ def flow(parts, T, S):
 
 
 def tag(k, x, src, alt):
-    e = lambda v: html.escape(v, quote=False)
+    e = lambda v: re.sub(r"\b\d+-\d+\b", r'<span style="white-space:nowrap">\g<0></span>', html.escape(v, quote=False))   # a record never breaks across lines
     if k == "img": return f'<img src="{src(x)}" alt="{html.escape(alt(x))}">'
     if k == "hr": return "<hr>"
     if k == "gift": return f"<p><strong><em>{x[0]}: {e(x[1])}</em></strong></p>"   # Eric, Dec 25: the whole line bold italic
@@ -77,7 +77,7 @@ def build(path):
             if cur: n += 1; pieces.append(f'<div class="lab">Text {n}</div><button data-t="t{n}">Copy text {n}</button><div class="txt" id="t{n}">{"".join(cur)}</div>'); cur = []
             if x: pieces.append(f'<div class="lab">Picture {name[x]}</div>{tag("img", x, lambda k: "images/" + name[k], alt)}')
         page = (HEAD.format(t=f"Part {j}: the {c}", s="Posting kit", c=ROOT_CSS + NAV_CSS + KIT_CSS) + f'<h1>Part {j}: the {c}</h1><div class="steps"><b>How to post it, on a computer</b><ol><li>Start a new post at substack.com and copy the title and subtitle into their fields.</li><li>Press Copy the whole article, click in the body of the post and paste.</li>'
-                '<li>Give the pictures a minute, then scroll down and check that they are all there.</li><li>If a picture is missing, drag it in from the images folder. They are numbered in order.</li></ol></div>'
+                '<li>Give the pictures a minute, then scroll down and check that they are all there.</li><li>If a picture is missing, drag it in from the images folder. They are numbered in order.</li><li>Once both parts are posted, link the line about the other article at the top to it.</li></ol></div>'
                 f'<section><div class="lab">Title</div><button data-t="ti">Copy title</button><div class="txt" id="ti">{html.escape(P["title"])}</div><div class="lab">Subtitle</div><button data-t="su">Copy subtitle</button><div class="txt" id="su">{html.escape(P["sub"])}</div>'
                 f'<div class="lab">The whole article, with {stats[c][0]} pictures</div><button data-t="all">Copy the whole article</button><template id="all">{web}</template><details><summary>Pictures didn\'t come through? Post it in pieces</summary>{"".join(pieces)}</details></section></main>' + JS + "</body></html>\n")
         f = z / f"{j}-nba-{c.lower()}.zip"; files.append(f)

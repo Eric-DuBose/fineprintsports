@@ -61,7 +61,7 @@ def tag(k, x, src, alt):
 
 def build(path):
     parts, T = load(path); S = json.loads((H / "season.json").read_text()); arts = flow(parts, T, S); img = H / "img"; shutil.rmtree(img, ignore_errors=True); img.mkdir(); name, stats = {}, {}
-    alt = lambda k: f"{S[k]['name']} season scorecard: grades, leaders, lineups and scoring margin" if k in S else f"A Christmas tree with the five {k} Division teams in order of the standings, each with its record and season grade"
+    alt = lambda k: f"{S[k]['name']} season scorecard: grades, leaders, starting five and bench" if k in S else f"A Christmas tree with the five {k} Division teams in order of the standings, each with its record and season grade"
     for c, a in arts.items():
         for i, k in enumerate([x for t, x in a if t == "img"], 1): name[k] = f"{c.lower()}-{i:02d}-{k.lower()}.{'png' if k in S else 'jpg'}"; small(H / f"score_{k}.png", img / name[k])
         stats[c] = (sum(t == "img" for t, _ in a), len(re.findall(r"\S+", " ".join(x if isinstance(x, str) else " ".join(x) for t, x in a if t != "img"))))

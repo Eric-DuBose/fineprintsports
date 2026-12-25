@@ -18,6 +18,7 @@ LAST = O / "player_box_2026.csv"   # github.com/sportsdataverse/sportsdataverse-
 CUTS = [(1.6, "A+"), (1.15, "A"), (.8, "A-"), (.5, "B+"), (.2, "B"), (-.05, "B-"), (-.3, "C+"), (-.6, "C"), (-.9, "C-"), (-1.2, "D+"), (-1.6, "D"), (-99, "F")]
 SUBJ = [("rec", "Record", 0), ("off", "Offense", 0), ("dfn", "Defense", 1), ("sq", "Shot quality", 0), ("efg", "Shooting", 0), ("tov", "Turnovers", 0), ("reb", "Rebounding", 0)]   # 1 = low is good
 DIV = {"Atlantic": "BOS BKN NYK PHI TOR", "Central": "CHI CLE DET IND MIL", "Southeast": "ATL CHA MIA ORL WAS", "Northwest": "DEN MIN OKC POR UTA", "Pacific": "GSW LAC LAL PHX SAC", "Southwest": "DAL HOU MEM NOP SAS"}
+SWAP = dict(CHA=("Sion James", "Grayson Allen"), POR=("Sidy Cissoko", "Ja Morant"), UTA=("Jaxson Hayes", "Jaren Jackson Jr."), IND=("Kelly Oubre Jr.", "Tyrese Haliburton"))   # starters when healthy whom games missed push out of the five (Dec 25 review)
 letter = lambda z: next(g for c, g in CUTS if z >= c)
 code = lambda s: TM.ESPN_ABBR.get(s, s)
 
@@ -80,6 +81,28 @@ def line(d, tm=None):
     return dict(gp=n, mpg=round(s.MIN / n + 1e-9, 1), pts=round(s.PTS / n + 1e-9, 1), reb=round(s.REB / n + 1e-9, 1), ast=round(s.AST / n + 1e-9, 1), to=round(s.TO / n + 1e-9, 1), stl=round(s.STL / n + 1e-9, 1), blk=round(s.BLK / n + 1e-9, 1), ts=f(s.PTS, 2 * (s.fga + .44 * s.fta)), efg=f(s.fgm + .5 * s.tpm, s.fga), tp=f(s.tpm, s.tpa), tpa=round(s.tpa / n + 1e-9, 1), tpm=round(s.tpm / n + 1e-9, 1), fga=round(s.fga / n + 1e-9, 1), fta=round(s.fta / n + 1e-9, 1), ftp=f(s.ftm, s.fta), tpatt=int(s.tpa), tot=int(s.PTS))
 
 
+def starters(b, team_of):
+    """The regular starting five of each team, everyone else's best scorers off the bench, and starters against bench: points a game and true shooting, NBA rank, last 10.
+
+    Regular = started the largest share of the team's games since he joined, at least twice, still on the team. A traded player's points are his whole season, as in the rest of the article. Starter and bench points go by who started each game."""
+    b = b.assign(st=b.starter.astype(str) == "True"); ts = lambda d: 100 * d.PTS.sum() / (2 * (d.fga.sum() + .44 * d.fta.sum())); T = {t: d.sort_values(["date", "game_id"]) for t, d in b.groupby("team")}; A, F = {}, {}
+    for t, d in T.items():
+        dates = d.drop_duplicates("game_id").set_index("game_id").date; last = set(dates.index[-10:]); c = {}
+        for k, x in (("st", d[d.st]), ("bn", d[~d.st])):
+            y = x[x.game_id.isin(last)]; c |= {k + "_pts": (x.PTS.sum() / len(dates), y.PTS.sum() / 10), k + "_ts": (ts(x), ts(y))}
+        A[t] = c; ps = []
+        for pid, e in d.groupby("player_id"):
+            if team_of[pid] != t: continue
+            came = e.date.min() if b[b.player_id == pid].team.nunique() > 1 else dates.min(); s, n = e[e.st], e[~e.st]
+            ps.append(dict(n=e.name.iloc[-1], starts=len(s), of=int((dates >= came).sum()), bench=len(n), pts=line(b[b.player_id == pid])["pts"], ts=line(b[b.player_id == pid])["ts"], bpts=line(n)["pts"] if len(n) else 0, bts=line(n)["ts"] if len(n) else None))
+        five = sorted((p for p in ps if p["starts"] > 1), key=lambda p: (-p["starts"] / p["of"], -p["starts"], -p["pts"]))[:5]; out, inn = SWAP.get(t, (0, 0)); five = [next(q for q in ps if q["n"] == inn) if p["n"] == out else p for p in five]; who = {p["n"] for p in five}
+        F[t] = dict(five=sorted(five, key=lambda p: -p["pts"]), subs=sorted((p for p in ps if p["n"] not in who and p["bench"] >= 10), key=lambda p: -p["bpts"])[:2])
+    for k in next(iter(A.values())):
+        rank = pd.Series({t: A[t][k][0] for t in A}).rank(ascending=False, method="min")
+        for t in A: F[t][k] = dict(v=float(A[t][k][0]), l10=float(A[t][k][1]), r=int(rank[t]))
+    return F
+
+
 def last_season():
     b = pd.read_csv(LAST, dtype={"athlete_id": str}, low_memory=False); b = b[(b.season_type == 2) & (b.minutes > 0) & ~b.team_abbreviation.isin(["STARS", "STRIPES", "WORLD"]) & (b.game_date != "2025-12-16")]   # no All-Star games, no Cup final
     b = b.rename(columns=dict(minutes="MIN", points="PTS", rebounds="REB", assists="AST", turnovers="TO", steals="STL", blocks="BLK", field_goals_made="fgm", field_goals_attempted="fga", three_point_field_goals_made="tpm", three_point_field_goals_attempted="tpa", free_throws_made="ftm", free_throws_attempted="fta"))
@@ -93,7 +116,7 @@ def main():
     Z = pd.DataFrame({k: (Y[k] - Y[k].mean()) / Y[k].std(ddof=0) * (-1 if low else 1) for k, _, low in SUBJ}); std = lambda s: (s - s.mean()) / s.std(ddof=0)
     ov = std(.5 * std(Z.rec) + .5 * std(Z.drop(columns="rec").mean(axis=1))); rk = lambda s, low: s.rank(ascending=bool(low), method="min").astype(int)
     net = Y.off - Y.dfn; b = box(g); b = b[b.MIN > 0]
-    now = b.sort_values("date").drop_duplicates("player_id", keep="last").set_index("player_id"); team_of, name = now.team.to_dict(), now.name.to_dict(); old = last_season()
+    now = b.sort_values("date").drop_duplicates("player_id", keep="last").set_index("player_id"); team_of, name = now.team.to_dict(), now.name.to_dict(); old = last_season(); ST = starters(b, team_of)
     U = collections.defaultdict(lambda: np.zeros(2)); GT = {(r.team, r.game_id): (b[(b.game_id == r.game_id) & (b.team == r.team)].MIN.sum() / 5, r.pts - r.pa) for r in L.itertuples()}
     for _, t, u, mins, mar in fives(g, b):
         if len(u) == 5: U[t, u] += (mins, mar)
@@ -110,7 +133,7 @@ def main():
         un = sorted((dict(p=[name[p] for p in u], ids=list(u), min=round(v[0]), pm=int(v[1]), net48=per48(*v)) for (tt, u), v in U.items() if tt == t and all(team_of.get(p) == t for p in u)), key=lambda z: -z["min"])[:8]
         cl = d[(d.pts - d.pa).abs() <= 5]; vg = d[d.opp.isin(good)]
         R[t] = dict(name=TM.TEAMS[t][2], conf=TM.TEAMS[t][1], division=dv, w=int(d.w.sum()), l=int((~d.w).sum()), record=wl(d.w), home=wl(d[d.home == 1].w), road=wl(d[d.home == 0].w), l10=wl(d.tail(10).w), streak=("W" if w[0] else "L") + str(n), close=wl(cl.w), vsgood=wl(vg.w),
-                    overall=letter(ov[t]), oz=round(float(ov[t]), 2), orank=int(rk(ov, 0)[t]), net=float(net[t]), netr=int(rk(net, 0)[t]), s=s, more={k: [round(float(M[k][t]), 1), int(rk(M[k], k in LOW)[t])] for k in M}, players=sorted(ps, key=lambda p: -p["pts"]), units=un, inj=[i for i in inj if code(i["team"]) == t], games=[[r.date[:10], r.opp, r.home, r.pts, r.pa] for r in d.tail(6).itertuples()])
+                    overall=letter(ov[t]), oz=round(float(ov[t]), 2), orank=int(rk(ov, 0)[t]), net=float(net[t]), netr=int(rk(net, 0)[t]), s=s, more={k: [round(float(M[k][t]), 1), int(rk(M[k], k in LOW)[t])] for k in M}, players=sorted(ps, key=lambda p: -p["pts"]), units=un, starters=ST[t], inj=[i for i in inj if code(i["team"]) == t], games=[[r.date[:10], r.opp, r.home, r.pts, r.pa] for r in d.tail(6).itertuples()])
     for c in ("East", "West"):
         for i, t in enumerate(sorted((t for t in R if R[t]["conf"] == c), key=lambda t: (-R[t]["w"] / (R[t]["w"] + R[t]["l"]), -R[t]["w"])), 1): R[t]["seed"] = i
     for dv in DIV:

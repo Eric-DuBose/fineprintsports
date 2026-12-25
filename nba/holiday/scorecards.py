@@ -2,8 +2,8 @@
 
     python3 nba/holiday/scorecards.py [BOS NYK ...] [DIV]     # after season.py -> out/nbaholiday/score_<TEAM>.png and score_<Division>.png
 
-Card order: season grade, seven graded subjects (number, league rank, last 10), two leaders and the player they need more from, most-used
-five-man lineups, the margin with and without the busiest players. 1080 px wide, smallest text 32 px. Every number comes from season.json.
+Card order: season grade, seven graded subjects (number, league rank, last 10), two leaders and the player they need more from, the
+regular starting five, the top two scorers off the bench, and starters against bench (Eric, Dec 25: no lineup combinations on NBA cards). 1080 px wide, smallest text 32 px. Every number comes from season.json.
 """
 import concurrent.futures as cf, json, pathlib, random, re, shutil, sys, tempfile
 
@@ -15,7 +15,7 @@ from season import SUBJ   # noqa: E402
 from visual.cards import BASE_CSS, CHECK_JS, render   # noqa: E402
 
 O = ROOT / "out/nbaholiday"; THRU = "Through Dec 23"
-SIZE = {"w": 540, "h": 834, "scale": 2, "min_font": 16, "body_font": 17}
+SIZE = {"w": 540, "h": 940, "scale": 2, "min_font": 16, "body_font": 17}
 INK, MUTE, RED, GREEN, GOLD, SNOW = "#1A1612", "#4A4239", "#B4361B", "#1E7A4C", "#FFC93C", "#FBF7EF"
 DIVS = ["Atlantic", "Central", "Southeast", "Northwest", "Pacific", "Southwest"]
 FMT = dict(rec="{:.0f}% of games won", off="{:.1f} per 100 poss.", dfn="{:.1f} per 100 allowed", sq="{:+.1f} points a game", efg="{:.1f}% effective", tov="{:+.1f} a game", reb="{:.1f}% of boards")
@@ -45,7 +45,7 @@ def logo(k): return (ROOT / f"assets/logos_tight/nba/{k}.svg").as_uri()
 
 CSS = """.card{position:relative;padding:0}.hd{position:absolute;inset:0 0 auto 0}.bd{position:absolute;left:18px;right:18px;top:136px}
 table{width:100%;border-collapse:collapse;font:500 17px/1 Inter;font-variant-numeric:tabular-nums;margin-bottom:13px}td{padding:4px 0;height:26px;border-bottom:1px solid #E3DACB;white-space:nowrap}td.n{text-align:right;font-weight:700;padding-left:12px}td b{font-weight:800}td.m{color:#4A4239}td.u{height:46px;white-space:normal;font:700 16px/1.22 Inter;padding:5px 0 6px;text-wrap:balance}
-tr:last-child td{border-bottom:0}.h th{font:600 16px/1 Inter;color:#4A4239;text-align:right;padding:0 0 5px 12px;white-space:nowrap;border-bottom:2px solid #1A1612}.h th:first-child{text-align:left;padding-left:0;font:800 18px/1 Inter;color:#B4361B}.g{text-align:right;font-weight:800;font-size:19px}
+tr:last-child td{border-bottom:0}.h th{font:600 16px/1 Inter;color:#4A4239;text-align:right;padding:0 0 5px 12px;white-space:nowrap;border-bottom:2px solid #1A1612}.h th:first-child{text-align:left;padding-left:0;font:800 18px/1 Inter;color:#B4361B}.p{table-layout:fixed}.p th:first-child{width:236px}td.q{font-weight:500}.g{text-align:right;font-weight:800;font-size:19px}
 .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:15px}.tiles div{background:#F0E8DA;border-radius:8px;padding:7px 9px 8px}.tiles h4{margin:0 0 -3px;font:800 18px/1 Inter;color:#B4361B}.tiles p{margin:0;font:500 16px/1.25 Inter;color:#4A4239;white-space:nowrap}.tiles p b{font:800 27px/1 Inter;color:#1A1612;letter-spacing:-.02em}.tiles .who{font-weight:800;color:#1A1612;letter-spacing:-.02em}.tiles .need{background:#FBE0D3}.tiles .need p b{color:#B4361B}
 .wm{position:absolute;left:18px;bottom:9px;display:flex;align-items:center;gap:7px;font:700 18px Lora,FinePrintLora,serif}.by{position:absolute;right:18px;bottom:11px;font:500 16px Inter;color:#4A4239}"""
 
@@ -104,16 +104,14 @@ def scorecard(k, S):
     short = lambda n: dict([("Karl-Anthony Towns", "K.-A. Towns"), ("Wendell Carter Jr.", "Wendell Carter")]).get(n) or (n if len(n) < 17 else f"{n[0]}. {bare(n).split(' ', 1)[1]}" if len(bare(n).split(" ", 1)[1]) < 16 else bare(n).split(" ", 1)[1])
     tiles = (f'<div class="tiles"><h4 style="grid-column:span 2">Leaders, per game</h4><h4>Need more</h4>{tile(f"{a["pts"]:.1f}", "points", short(a["n"]), f"in {a["gp"]} games")}'
              f'{tile(f"{b[bk]:.1f}", bw, short(b["n"]), f"in {b["gp"]} games")}{tile(fmt.format(now), what if kind not in ("ts", "lg") else "shooting*", short(who), f"{fmt.format(was)} {tail}", "need")}</div>')
-    col = lambda v: GREEN if v > .05 else RED if v < -.05 else MUTE
-    U = [u for u in S["units"] if u["min"] >= 25][:3]
-    lines = "".join(f'<tr><td class="u">{", ".join(last(n, names) for n in u["p"])}</td><td class="n" style="font-weight:500">{u["min"]}</td><td class="n" style="color:{col(u["pm"])}">{f"{u['pm']:+d}" if u["pm"] else "0"}</td></tr>' for u in U)
-    lines = f'<table><tr class="h"><th>Top lineups, current roster</th><th>Minutes</th><th>Plus-minus</th></tr>{lines}</table>'
-    W = sorted((p for p in P if not p["moved"] and p["on"] is not None and p["off"] is not None and p["offmin"] >= 150 and p["onmin"] >= 300), key=lambda p: -p["onmin"])[:3]
-    onoff = "".join(f'<tr><td><b>{p["n"]}</b></td><td class="n" style="color:{col(p["on"])}">{nz(format(p["on"], "+.1f"))}</td><td class="n" style="color:{col(p["off"])}">{nz(format(p["off"], "+.1f"))}</td></tr>' for p in W)
-    onoff = f'<table><tr class="h"><th>Team margin per 48 minutes</th><th>He plays</th><th>He sits</th></tr>{onoff}</table>'
-    note = '<p style="position:absolute;left:18px;bottom:36px;margin:0;font:500 16px Inter;color:#4A4239">*True shooting: twos, threes and free throws in one number</p>' if kind in ("ts", "lg") else ""
-    return page(head + f'<div class="bd">{grades}{tiles}{lines}{onoff}</div>{note}<div class="by">{THRU}</div>', h := 694 + 47 * len(U) + (24 if note else 0)), h
-
+    ST = S["starters"]; pct = lambda v: f"{v:.1f}%"; row = lambda n, g, pts, ts: f'<tr><td><b>{n}</b></td><td class="n q">{g}</td><td class="n">{pts:.1f}</td><td class="n">{pct(ts)}</td></tr>'
+    five = f'<table class="p"><tr class="h"><th>Starting five</th><th>Starts</th><th>Points</th><th>Shooting*</th></tr>{"".join(row(p["n"], f"{p['starts']} of {p['of']}", p["pts"], p["ts"]) for p in ST["five"])}</table>'
+    subs = f'<table class="p"><tr class="h"><th>Off the bench</th><th>Games</th><th>Points</th><th>Shooting*</th></tr>{"".join(row(p["n"], p["bench"], p["bpts"], p["bts"]) for p in ST["subs"])}</table>'; vs = ""
+    for key, label, f in (("st_pts", "Starters, points", "{:.1f}"), ("bn_pts", "Bench, points", "{:.1f}"), ("st_ts", "Starters, shooting*", "{:.1f}%"), ("bn_ts", "Bench, shooting*", "{:.1f}%")):
+        s = ST[key]; v, l = f.format(s["v"]), f.format(s["l10"]); vs += f'<tr><td><b>{label}</b></td><td class="n">{v}</td><td class="n">{o(s["r"])}</td><td class="n" style="color:{MUTE if v == l else GREEN if s["l10"] > s["v"] else RED}">{l}</td></tr>'
+    vs = f'<table class="p"><tr class="h"><th>Starters vs. bench</th><th>Season</th><th>NBA</th><th>Last 10</th></tr>{vs}</table>'
+    note = '<p style="position:absolute;left:18px;bottom:36px;margin:0;font:500 16px Inter;color:#4A4239">*True shooting: twos, threes and free throws in one number</p>'
+    return page(head + f'<div class="bd">{grades}{tiles}{five}{subs}{vs}</div>{note}<div class="by">{THRU}</div>', h := 940), h
 
 def cover(d, S):
     """One division's lead picture: a real-looking fir with the five teams on it in order, a present in each team's colors, and a live 5-on-5 between two of them."""

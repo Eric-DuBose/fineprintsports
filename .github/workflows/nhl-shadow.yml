@@ -1,0 +1,51 @@
+# NHL shadow test (nhl/shadow/README.md): each morning, pull yesterday's shifts and log the posted model (v3) next to the
+# version with player on-ice ratings for today's games. Posts nothing and changes no posted number.
+name: NHL shadow test
+
+on:
+  schedule:
+    - cron: "15 11 * * *"   # 6:15 AM ET, after the 4:30 AM data pull and before any puck drop
+  workflow_dispatch:
+  pull_request:
+    paths: ["nhl/shadow/**", ".github/workflows/nhl-shadow.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nhl-shadow-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  log:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q pandas==2.2.3 numpy==2.1.3 scikit-learn==1.5.2 scipy==1.14.1
+      - name: Shifts for finished games
+        run: python3 nhl/shadow/fetch_shifts.py
+      - name: House xG model
+        run: python3 nhl/game/xg.py > /dev/null && git checkout -- nhl/game/XG_REPORT.md
+      - name: Log both numbers
+        if: github.event_name != 'pull_request'
+        run: python3 nhl/shadow/shadow.py
+      - name: Check run (pull requests write nothing)
+        if: github.event_name == 'pull_request'
+        run: python3 nhl/shadow/shadow.py --check 2026-12-27
+      - name: Commit
+        if: github.event_name != 'pull_request'
+        run: |
+          git config user.name "fineprint-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add nhl/shadow/data/shifts
+          [ -f data/models/nhl_pregame_rapm_shadow.csv ] && git add data/models/nhl_pregame_rapm_shadow.csv
+          git diff --cached --quiet && exit 0
+          git commit -m "NHL shadow log $(TZ=America/New_York date +%F) [skip ci]"
+          for n in 1 2 3 4 5 6; do
+            git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0
+            sleep $((n * 4))
+          done
+          exit 1

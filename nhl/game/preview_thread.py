@@ -173,7 +173,7 @@ def build(day, gid):
     tags = " ".join(x for x in (cp.get("hashtags", ""), "#NHL") if x)
     text, bsky = (f"{cp['post'][k]}\n{tags}" for k in ("text", "text_bsky"))
     posts = [dict(png=imgs[0][0], alt=imgs[0][1], text=text, text_bsky=bsky, more=[list(i) for i in imgs[1:]])]
-    thread = dict(game_id=int(gid), date=str(day), game=key, platforms=platforms(int(gid), full_games(day, slate, C)), start_utc=str(g.start), posts=posts,
+    thread = dict(game_id=int(gid), date=str(day), game=key, platforms=platforms(int(gid), full_games(day, slate, C)), start_utc=str(g.start), gotn=key in C["gotn"], posts=posts,
                   built_utc=dt.datetime.now(dt.timezone.utc).isoformat(),
                   **({"copy_approved": f"Eric, {day}"} if approved else {}),
                   status="auto" if not cp.get("needs_review") else "needs_review", needs_review=cp.get("needs_review", []),

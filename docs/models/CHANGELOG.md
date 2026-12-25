@@ -18,7 +18,7 @@ Format:
 
 ---
 
-## 2026-12-24 · NHL recap: puck-drop win chance is the card's posted number · PR (draft, not merged)
+## 2026-12-24 · NHL recap: puck-drop win chance is the card's posted number · PR 235
 - Change: the recap's live win probability starts from the win chance the Tonight card posted (nhl/game/card_prior.py
   reads nhl_pregame_ledger.csv) in place of pregame v2. The live model itself is not refit. With no card row it falls
   back to v2 and prints a warning. Games before 2026-12-26 keep v2, so a rerender never moves a posted recap.
@@ -29,8 +29,8 @@ Format:
   nothing (-3.10e-3), so it was not done. The pooled figure includes seasons v3's inputs were chosen on, so read it as
   optimistic. Script: nhl/review/recap_prior_review.py.
 - Review: Model Reviewer PASS WITH CONDITIONS; on the two newest seasons alone -0.67e-3 [-3.41, +2.06] (no sign of
-  harm, gain unproven). At merge: set card_prior.FROM to the first slate after the merge and date the registry entry.
-- Posts affected: NHL game recaps from Dec 26. Eric OK: build and test Dec 24; posting not yet approved.
+  harm, gain unproven). Start date Dec 26 is the first slate after the merge.
+- Posts affected: NHL game recaps from Dec 26. Eric OK: Dec 24, 11:07 PM ET.
 - Rolled back if: a recap's puck-drop chance ever differs from that day's card, or the next monthly refinement shows the
   live model worse than with v2 with an interval excluding zero.
 

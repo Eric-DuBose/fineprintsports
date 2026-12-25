@@ -109,9 +109,9 @@
    "sport": "nhl",
    "model": "recap",
    "version": "recap-card-prior",
-   "effective_utc": "pending merge",
-   "pr": null,
-   "summary": "Recap win chance starts from the number the Tonight card posted; live model unchanged. Not live until merged."
+   "effective_utc": "2026-12-25T04:09:39Z",
+   "pr": 235,
+   "summary": "NHL recaps for games from Dec 26 start their win chance from the number the Tonight card posted; live model unchanged. Eric approved Dec 24."
   }
  ]
 }

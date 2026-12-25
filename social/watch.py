@@ -204,13 +204,24 @@ def health(now):
     return out
 
 
+def scheduled(now):
+    """Timed one-off posts (graphics/scheduled/<name>.json) that aren't out 40 minutes after their time."""
+    out = []
+    for f in sorted((ROOT / "graphics/scheduled").glob("*.json")):
+        at = dt.datetime.fromisoformat(read(f)["at"])
+        if at + dt.timedelta(minutes=40) < now < at + dt.timedelta(hours=LOOK_H):
+            miss = lacking(posted(f"scheduled-{f.stem}"), at.date(), at)
+            if miss: out.append(f"MISSING: timed post {f.stem}, due {at.astimezone(ET):%-I:%M %p} ET, not on {names(miss)}")
+    return out
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(); ap.add_argument("--now"); ap.add_argument("--report")
     a = ap.parse_args(argv)
     now = dt.datetime.fromisoformat(a.now) if a.now else dt.datetime.now(UTC)
     today = now.astimezone(ET).date()
     out = []
-    for check in (lambda: health(now), lambda: previews(now, today), lambda: daily(now, today), lambda: nfl_cards(now, today), lambda: nfl_game_cards(now, today), lambda: recaps(now, today)):
+    for check in (lambda: health(now), lambda: previews(now, today), lambda: daily(now, today), lambda: nfl_cards(now, today), lambda: nfl_game_cards(now, today), lambda: recaps(now, today), lambda: scheduled(now)):
         try:
             out += check()
         except Exception as e:  # noqa: BLE001  one broken check never hides the others, and is itself reported

@@ -1,0 +1,25 @@
+{
+ "fine_print": "Toronto had the better 5-on-5 expected goals (xG), 3.30 to 2.09, and 58 unblocked shot attempts to 43. Tampa Bay's 4.24 expected goals in all situations was close to Toronto's 4.12, so the 5-1 score came from finishing and goaltending.",
+ "vt": "Replaying every shot at league-average goaltending, Toronto wins 56.1% of the time. Tampa Bay's finishing turned 4.24 expected goals into five goals, and D. Hildeby stopped 33 of 34.",
+ "post": "Toronto had more shots on goal, 34-31. Dennis Hildeby stopped 33 of 34 for Tampa Bay, and the graphic shows how far above expected that was.",
+ "alt": "Scoreboard graphic for Tampa Bay at Toronto, final Tampa Bay 5, Toronto 1. Toronto had 34 shots on goal to Tampa Bay's 31. At 5-on-5, expected goals were 3.30 for Toronto and 2.09 for Tampa Bay. Dennis Hildeby saved 33 of 34 shots, 3.1 goals above expected. Deserve to Win meter: Toronto 56.1%, Tampa Bay 43.9%. Toronto's win chance peaked at 24% with 5:48 left in the first period.",
+ "calls": [
+  [
+   "3.30",
+   "Toronto's 5-on-5 expected goals, to Tampa Bay's 2.09"
+  ],
+  [
+   "+3.1",
+   "Goals saved above expected by Dennis Hildeby (33 of 34)"
+  ],
+  [
+   "58-43",
+   "Unblocked shot attempts, Toronto over Tampa Bay"
+  ],
+  [
+   "24%",
+   "Toronto's peak win chance, at 5:48 left in the first"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

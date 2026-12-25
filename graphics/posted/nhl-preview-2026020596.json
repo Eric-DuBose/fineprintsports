@@ -1,0 +1,30 @@
+{
+  "x": [
+    "https://x.com/i/status/2135513699570135385"
+  ],
+  "x_done": true,
+  "bluesky": [
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5c6h2f5ms2j"
+  ],
+  "bsky_refs": [
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n5c6h2f5ms2j",
+      "cid": "bafyreiasicwwyxvfutrfnlpdzplo4qvoviuviwgguxi6nswtnlzv4ne3a4"
+    }
+  ],
+  "bluesky_done": true,
+  "updated_at": "2026-12-22T23:12:01.331028+00:00",
+  "copy_editor": [
+    {
+      "verdict": "FIX",
+      "problems": [
+        "Story repeats the matchup and start time already in the head and listing instead of giving a hook.",
+        "\"13 goals down in first periods\" is awkward and unclear to a casual fan; the fact is a -13 first-period goal difference, 29th in the league.",
+        "Venue is in the facts, but the sentence is a flat info dump; Nashville's penalty kill hook is good and checkable, so keep it, and tighten the rest."
+      ],
+      "before": "Winnipeg at Nashville, 8:00 PM ET at Bridgestone Arena. Nashville has the league's best penalty kill at 90.2%. Winnipeg is 21st on the power play and is 13 goals down in first periods.\n#GoJetsGo #Smashville #NHL",
+      "after": "Nashville has the league's best penalty kill at 90.2%. Winnipeg is 21st on the power play and has been outscored by 13 goals in the first period this season, 29th in the NHL.\n\n#GoJetsGo #Smashville #NHL",
+      "model": "claude-sonnet-5-5"
+    }
+  ]
+}

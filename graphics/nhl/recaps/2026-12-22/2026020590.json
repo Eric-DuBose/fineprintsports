@@ -1,0 +1,146 @@
+{
+ "text": "Blues 2, Lightning 1 (SO)\n\nTampa Bay had the better chances and still lost. Open the graphic for the rink map of every shot and both goalies' numbers.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #STLBlues #GoBolts",
+ "text_bsky": "Blues 2, Lightning 1 (SO)\n\nTampa Bay had the better chances and still lost. Open the graphic for the rink map of every shot and both goalies' numbers.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #STLBlues #GoBolts",
+ "alt": "Scorecard for St. Louis 2, Tampa Bay 1 in a shootout. Win chance after each goal: Tampa Bay 45% after Pius Suter's first period goal, 57% after Jake Guentzel's third period tie. Deserve to Win grid: Tampa Bay 67.7%, St. Louis 32.3%. Rink map and chance table: 4.55 expected goals for Tampa Bay, 3.41 for St. Louis. Three stars and goalies: Vasilevskiy 31 of 32, Hofer 29 of 30.",
+ "game_id": "2026020590",
+ "png": "2026020590.png",
+ "facts": {
+  "game_id": 2026020590,
+  "final": "Blues 2, Lightning 1 (SO)",
+  "winner": "St. Louis",
+  "loser": "Tampa Bay",
+  "home": "Tampa Bay",
+  "away": "St. Louis",
+  "game_of_the_night": false,
+  "records_after": {
+   "St. Louis": "21-14-4, 46 pts",
+   "Tampa Bay": "20-12-5, 45 pts"
+  },
+  "goals": [
+   {
+    "time": "1st 7:04",
+    "team": "STL",
+    "scorer": "Pius Suter",
+    "tag": ""
+   },
+   {
+    "time": "3rd 19:09",
+    "team": "TBL",
+    "scorer": "Jake Guentzel",
+    "tag": ""
+   }
+  ],
+  "shots_on_goal": {
+   "St. Louis": 32,
+   "Tampa Bay": 30
+  },
+  "unblocked_shots": {
+   "St. Louis": 42,
+   "Tampa Bay": 43
+  },
+  "xg_no_empty_net": {
+   "St. Louis": 3.41,
+   "Tampa Bay": 4.55
+  },
+  "empty_net_goals": {
+   "St. Louis": 0,
+   "Tampa Bay": 0
+  },
+  "story_on_graphic": {
+   "headline": "The Blues never trailed and led for 52 minutes",
+   "sentence": "The Lightning had the better chances, 4.55 xG to 3.41, but the Blues won the shootout."
+  },
+  "xg_5v5": {
+   "St. Louis": 2.58,
+   "Tampa Bay": 1.99
+  },
+  "deserve_to_win_pct": {
+   "St. Louis": 32.3,
+   "Tampa Bay": 67.7
+  },
+  "pregame_win_chance_pct": {
+   "St. Louis": 37,
+   "Tampa Bay": 63
+  },
+  "loser_never_topped_its_pregame_win_chance_pct": 63,
+  "win_chance_after_each_goal_home_pct": [
+   45,
+   57
+  ],
+  "offensive_zone_time_pct": {
+   "St. Louis": 40,
+   "Tampa Bay": 60
+  },
+  "faceoffs_won": {
+   "St. Louis": 23,
+   "Tampa Bay": 39
+  },
+  "faceoff_impact_win_chance_points_to_away": -2.2,
+  "power_plays_goals": {
+   "St. Louis": "1 (0)",
+   "Tampa Bay": "2 (0)"
+  },
+  "goalies": {
+   "TBL": [
+    {
+     "name": "A. Vasilevskiy",
+     "saves": 31,
+     "shots": 32,
+     "gsax": 2.41,
+     "pctile_vs_nhl_starts": 95
+    }
+   ],
+   "STL": [
+    {
+     "name": "J. Hofer",
+     "saves": 29,
+     "shots": 30,
+     "gsax": 3.55,
+     "pctile_vs_nhl_starts": 99
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Andrei Vasilevskiy",
+    "team": "TBL",
+    "game_score": 2.35,
+    "line": "31 saves on 32 shots, +2.4 goals saved above expected"
+   },
+   {
+    "name": "Joel Hofer",
+    "team": "STL",
+    "game_score": 2.15,
+    "line": "29 saves on 30 shots, +3.5 goals saved above expected"
+   },
+   {
+    "name": "Jake Guentzel",
+    "team": "TBL",
+    "game_score": 1.21,
+    "line": "1 goal, 0.36 individual xG, 3 shots"
+   }
+  ]
+ },
+ "headline": "Blues 2, Lightning 1 (SO)",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude",
+ "cards": [
+  {
+   "png": "cards/2026020590_1.png",
+   "alt": "Blues 2, Lightning 1 (SO). Deserve to win: Lightning, 68%, with every shot replayed at its chance of going in. Grid of how often each score came up."
+  },
+  {
+   "png": "cards/2026020590_2.png",
+   "alt": "Blues 2, Lightning 1 (SO). Rink map of every goal and big chance. Goals: Suter (Blues), 1st 7:04, 5 feet, 49% chance; Guentzel (Lightning), 3rd 19:09, 6 feet, 3% chance."
+  },
+  {
+   "png": "cards/2026020590_3.png",
+   "alt": "Blues 2, Lightning 1 (SO). The chances, Blues then Lightning: xG (5-on-5) 2.58 to 1.99; xG (all) 3.41 to 4.55; Offensive zone 39.5% to 60.5%; Time in the lead 52:05 to 0:00; Best chances 5 to 10; Inner-slot shots 7 to 14; Power-play goals 0 for 1 to 0 for 2; Power-play xG 0.08 to 0.58; xG off faceoffs 0.01 to 0.18; Faceoffs won 23 (37%) to 39 (63%); Faceoff impact −2.2% to +2.2%."
+  },
+  {
+   "png": "cards/2026020590_4.png",
+   "alt": "Blues 2, Lightning 1 (SO). Every unblocked shot in order by period: Blues 42, Lightning 43, with goals, best chances and power plays marked, and the score and win chance after each goal."
+  }
+ ]
+}

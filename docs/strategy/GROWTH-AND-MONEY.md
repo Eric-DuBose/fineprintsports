@@ -24,6 +24,35 @@ Rule: nothing premium until free email list passes ~2,000 and the site has ~60 d
 - Email (first thing to build): one weekly digest per sport in season. This is the only audience you own.
 - Dilution guard: one voice, one look, one font, no bar/pie charts. A sport joins the daily lineup only when it can match NHL quality. MLB/MLS wait for spring.
 
+## Platform roles and the link problem (Eric, Dec 13, 2026)
+Each platform gets its own version of a story. The website, and later an app, holds the depth and the volume.
+Both will have a free and a paid tier, like the Substack, under the free/paid line above.
+
+| Where | Its job | Format |
+|---|---|---|
+| X | Discovery, daily habit | Phone-first hook card, breakdown cards in replies, no links in automated posts |
+| Bluesky | Same audience type, links are free | Same cards; the real link can go in the last reply |
+| Instagram | Discovery, visual | Carousel of the same cards (JPEG, 4:5), Reels |
+| Threads | Discovery, conversation | Short text plus one card; links are fine here |
+| Substack | The list we own, Eric's voice | Weekly issue, Saturday anchor |
+| Website, then app | Everything: archive, interactive game pages, tools | Free and paid tiers |
+
+Why links stay out of X posts:
+- X's API charges $0.015 a post and $0.20 a post with a URL (since Apr 20, 2026; docs.x.com pricing). A bare
+  domain in the text gets auto-linked. Posts made by hand in the X app cost nothing.
+- X ranks by engagement and a link sends people away, so link posts tend to get less reach even after X said in
+  July 2026 it no longer penalizes them. Nieman Lab (Apr 2026, 18 publishers): Fox News links in 9% of posts and had
+  the third-best engagement; the NYT links in 88% and got a median of 383 engagements on 53M followers.
+
+What we do:
+1. Every automated post is complete on its own (the graphic is the value) and carries no link.
+2. fineprintsports.com goes in the image footer once the site is public; the bio link and a pinned post carry the
+   click. "Link in bio" in the copy.
+3. Eric posts the few posts that must link (the Saturday Substack issue) by hand from the X app.
+4. One deep piece becomes a week of native posts (chart, hook card, thread), each pointing to the bio.
+5. Links go where they are free: Bluesky, Threads, Substack Notes, the newsletter.
+6. Traffic that doesn't depend on social: search on the public site, cross-recommendations with other sports Substacks.
+
 ## Stage plan with realistic numbers (est.)
 Eric must approve each step that spends money or posts.
 
@@ -68,4 +97,5 @@ Domain (owned), hosting $0 on Cloudflare Pages or Netlify free tier, newsletter 
 4. Rule out sportsbook affiliate for now?
 
 ## Sources checked
+Dec 13: docs.x.com/x-api/getting-started/pricing; gigazine.net (Apr 22 2026, link price change); niemanlab.org (Apr 2026, links and publishers); ppc.land (Jul 2026, Musk on link penalty).
 Substack paid conversion median ~3% (reallygoodbusinessideas.com); X revenue-share eligibility (coingate.com summary, unverified, check X's Creator Dashboard); X gambling-partnership ban (headlines, Feb 2026; pages did not load for me); HockeyStats revenue claim (starterstory.com, unverified). Everything else is judgment and should be re-checked.

@@ -1,0 +1,25 @@
+{
+ "fine_print": "Columbus beat Seattle 4-3 in overtime and won the expected goals (xG) battle 4.65 to 2.79. Grubauer stopped 33 of 37 shots and saved 0.65 goals above expected, so the gap came from chances.",
+ "vt": "Replaying every shot at league-average goaltending, Columbus wins 77.0% of the time. Columbus scored four goals on 4.65 expected goals, and Seattle scored three on 2.79.",
+ "post": "Seattle had a 65% win chance in the second and still lost in overtime. Grubauer made 33 saves, and the graphic shows how fast the odds moved.",
+ "alt": "Recap graphic for Columbus 4, Seattle 3 in overtime. Shows shots on goal of 37-26 for Columbus and expected goals of 4.65 for Columbus to 2.79 for Seattle. Grubauer made 33 saves on 37 shots and finished 0.65 goals above expected. Deserve to Win meter: Columbus 77%, Seattle 23%.",
+ "calls": [
+  [
+   "37-26",
+   "Shots on goal for Columbus"
+  ],
+  [
+   "4.65",
+   "Expected goals for Columbus, to Seattle's 2.79"
+  ],
+  [
+   "61-42",
+   "Unblocked shot attempts, Columbus first"
+  ],
+  [
+   "+0.65",
+   "Goals saved above expected for Grubauer, on 37 shots"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

@@ -1,0 +1,25 @@
+{
+ "fine_print": "Vancouver outshot San Jose 28-21, but San Jose won the expected goals battle 3.26 to 2.54. Alex Nedeljkovic saved 26 of 27 shots, 1.5 goals better than expected.",
+ "vt": "Replaying every shot at league-average goaltending, San Jose wins 58.0% of the time. Nedeljkovic stopped 26 of 27 shots, 1.52 goals better than expected, against Vancouver's 28.",
+ "post": "Vancouver took 28 shots to San Jose's 21. San Jose still had the better chances. Open it to see Vancouver's win chance peak late in the second.",
+ "alt": "Recap graphic for the Sharks and Canucks game. The meter shows Deserve to Win at 58.0% for San Jose and 42.0% for Vancouver. Key numbers: expected goals 3.26 for San Jose and 2.54 for Vancouver. Shots on goal 21 for San Jose and 28 for Vancouver. Alex Nedeljkovic made 26 saves on 27 shots, 1.5 goals saved above expected. Vancouver's win chance peaked at 45% with 1:00 left in the second.",
+ "calls": [
+  [
+   "3.26",
+   "Expected goals for San Jose, to Vancouver's 2.54"
+  ],
+  [
+   "+1.5",
+   "Goals saved above expected by A. Nedeljkovic (26 of 27)"
+  ],
+  [
+   "45%",
+   "Vancouver's peak win chance, 1:00 left in the second"
+  ],
+  [
+   "28-21",
+   "Shots on goal for Vancouver, 7 more than San Jose"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

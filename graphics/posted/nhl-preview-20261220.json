@@ -1,0 +1,35 @@
+{
+  "x": [
+    "https://x.com/i/status/2134668435711787490"
+  ],
+  "x_done": true,
+  "bluesky": [
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n54cqzxqke2z"
+  ],
+  "bsky_refs": [
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n54cqzxqke2z",
+      "cid": "bafyreiawxqxjythf3wxy6y6yjvp3tl7ja2d3mdlli7z6pzdkvglizdfyy4"
+    }
+  ],
+  "bluesky_done": true,
+  "updated_at": "2026-12-20T15:13:12.979887+00:00",
+  "copy_editor": [
+    {
+      "verdict": "FIX",
+      "problems": [
+        "The story line names three games (Los Angeles at Buffalo, Seattle at Colorado) that are not in the facts, the alt text or the graphic, so they can't be checked. The graphic is card 1 of 3 and shows only Philadelphia at Boston.",
+        "The sentence is a flat list of matchups with no hook. The graphic has a checkable odd detail: Boston ranks 8th in goals per game and Philadelphia ranks 27th.",
+        "Layout: the card has a large empty gap below the one game, which breaks Eric's no-empty-gaps standard. Flag to the designer, not fixable in the story line.",
+        "rewrite rejected: number 8 not in the caption, facts or alt text",
+        "rewrite rejected: number 27 not in the caption, facts or alt text",
+        "The story lists three games, but this card (1 of 3) shows only Philadelphia at Boston, so the other two matchups can't be checked against the graphic, facts or alt text.",
+        "The earlier rewrite used the 8th and 27th goals-per-game ranks, which appear only in the graphic and not in the caption, facts or alt text, so code rejected them.",
+        "The facts say not to name a pick, win chance, projected score or the model, so the story has to stick to the game and start time."
+      ],
+      "before": "The rest of tonight's NHL games: Philadelphia at Boston, Los Angeles at Buffalo, Seattle at Colorado.\n#NHL",
+      "after": "Philadelphia visits Boston at 1:00 PM ET. It is the first of three games on tonight's NHL slate without its own preview.\n\n#NHL",
+      "model": "claude-sonnet-5-5"
+    }
+  ]
+}

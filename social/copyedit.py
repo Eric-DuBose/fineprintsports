@@ -21,7 +21,7 @@ Fallback (last resort, Eric wants a real hook on every post): the plain data sto
 (from the caption file) is used; with neither, the post is held.
 No ANTHROPIC_API_KEY, or any API error: the caption can't be checked, so the same fallback applies.
 
-Model: claude-sonnet-5-5 (one call per post, roughly 1 to 2 cents with the image). Routine runs stay on cheap models;
+Model: claude-sonnet-5-6 (one call per post, roughly 1 to 2 cents with the image). Routine runs stay on cheap models;
 see "Models" in social/README.md.
 
 Try it:  python social/copyedit.py "caption text" [--png path] [--facts file.json]
@@ -32,7 +32,7 @@ from copycheck import problems, _is_tags, _is_footer, _lines  # noqa: E402
 from story_rules import STORY_RULES, jargon  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-MODEL = "claude-sonnet-5-5"
+MODEL = "claude-sonnet-5-6"
 LIMIT = 280
 
 SCHEMA = {
@@ -80,6 +80,9 @@ How to edit:
 - Don't explain our models ("replaying every shot", "based on the shots alone") and don't quote model numbers a fan
   can't read (expected goals like 3.58 to 3.42, expected points). Shots, scores, streaks, records and a win chance
   as a whole percent are fine.
+"story" is published exactly as you return it, word for word. Put only the finished caption line in it: one version,
+one paragraph, no notes to anyone, no labels, no "rewrite below", no copy of the old story above the new one. Anything
+you want to say about the edit goes in "problems".
 List each problem you found in "problems" (empty for PASS). For PASS, return the story unchanged."""
 
 
@@ -217,6 +220,8 @@ def check_story(text, head, foot, new_story, facts, alt):
     guard = problems(new) + [f"jargon: {j}" for j in jargon(" ".join(new_story))]
     guard += [f"number {n} not in the caption, facts or alt text" for n in
               untraceable(" ".join(new_story), allowed_numbers(text, facts or {}, alt or ""))]
+    if len(new_story) > max(1, len(split(text)[1])):   # an extra paragraph is a note or a second version (Dec 22 2026)
+        guard.append("the story must be one paragraph: return only the finished caption line, one version, no notes")
     if re.search(r"[#@]\w", " ".join(new_story)):
         guard.append("hashtag or @ in the story")
     if len(new) + new.count("⬇") > LIMIT:

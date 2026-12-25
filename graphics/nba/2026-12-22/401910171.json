@@ -1,0 +1,130 @@
+{
+ "text": "Mavericks 128, Warriors 118\n\nDallas was down 4 with 10:15 left in the first, and our model gave it a 34% chance. Then it led for 43 of 48 minutes.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #MFFL #DubNation",
+ "alt": "The Fine Print NBA recap: Mavericks 128, Warriors 118. Win-chance chart with the biggest swings, how rare the game was this season, how often each team wins with average shooting, how rare the game was, a court map of where the points came from, and each team's rotation. Dallas trailed by 4 with 10:15 left in the first, when our model gave it a 34% chance. It led for 43 of 48 minutes and beat Golden State 128-118, with Cooper Flagg scoring 29.",
+ "gotn": false,
+ "facts": {
+  "game": "401910171",
+  "date": "2026-12-22",
+  "score": {
+   "GS": 118,
+   "DAL": 128
+  },
+  "pregame_home": 0.58,
+  "pregame_margin_home": 2,
+  "pregame_injuries": {
+   "GS": [
+    [
+     "De'Anthony Melton",
+     "out",
+     1
+    ]
+   ],
+   "DAL": [
+    [
+     "Kyrie Irving",
+     "out",
+     2
+    ],
+    [
+     "P.J. Washington",
+     "out",
+     1
+    ]
+   ]
+  },
+  "low": [
+   0.33901452332768045,
+   "Q1 10:15",
+   4
+  ],
+  "four_factors": {
+   "efg": 17.01645621516825,
+   "tovr": -7.831250090133719,
+   "orbr": 3.506522156267859,
+   "ftr": 1.4199200275373633
+  },
+  "fine_print_margin": {
+   "team": "GS",
+   "points": 2.4
+  },
+  "luck3": {
+   "GS": 3.38639493252548,
+   "DAL": 10.252363903424222
+  },
+  "luckft": {
+   "GS": 0.9447678205941177,
+   "DAL": -1.2334663933635284
+  },
+  "win": "DAL",
+  "lose": "GS",
+  "how_rare": {
+   "p_low": "Mavericks down 4 with 10:15 left in the first, their biggest deficit.",
+   "p_late": "Mavericks up 8 with 5:00 left. Warriors never cut into it.",
+   "p_big": "Cooper Flagg's two with 4:42 left in the first. Mavericks: 35% to 41%.",
+   "p_swing": "7 lead changes and 3 ties. Mavericks led for 43 of 48 minutes."
+  },
+  "nick": {
+   "GS": "Warriors",
+   "DAL": "Mavericks"
+  },
+  "gotn": false,
+  "records": {
+   "GS": "15-14",
+   "DAL": "17-11"
+  },
+  "line_scores": {
+   "GS": "32|26|32|28",
+   "DAL": "34|32|37|25"
+  },
+  "biggest_runs": [
+   "7-0 DAL Q2 10:33 to Q2 9:15",
+   "6-0 GS Q1 5:59 to Q1 4:58",
+   "6-0 DAL Q1 4:42 to Q1 3:24"
+  ],
+  "cold_spells": {
+   "GS": [
+    7,
+    "Q1 0:02",
+    "Q2 8:49"
+   ],
+   "DAL": [
+    3,
+    "Q1 3:48",
+    "Q1 2:43"
+   ]
+  },
+  "expected_points": {
+   "GS": 108.2,
+   "DAL": 105.8
+  },
+  "rarity_top_pct": {
+   "p_low": 50.3,
+   "p_late": 51.3,
+   "p_big": 46.9,
+   "p_swing": 42.1
+  },
+  "deck": "Dallas trailed by 4 with 10:15 left in the first, when our model gave it a 34% chance. It led for 43 of 48 minutes and beat Golden State 128-118, with Cooper Flagg scoring 29.",
+  "kicker": "Dallas led for 43 of 48 minutes"
+ },
+ "headline": "Mavericks 128, Warriors 118",
+ "png": "NBA Recap DAL at GS.png",
+ "status": "auto",
+ "cards": [
+  {
+   "png": "cards/401910171_1.png",
+   "alt": "Mavericks 128, Warriors 118. Dallas trailed by 4 with 10:15 left in the first, when our model gave it a 34% chance. It led for 43 of 48 minutes and beat Golden State 128-118, with Cooper Flagg scoring 29. Win chance by minute, Mavericks low 34%. Deserved to win: 55% Warriors, if both teams shot at average rates. Expected: Warriors by 2. Final: Mavericks by 10. Best games: Brandin Podziemski 29 pts, 4 reb, 11 ast; Cooper Flagg 29 pts, 8 reb, 7 ast."
+  },
+  {
+   "png": "cards/401910171_2.png",
+   "alt": "Mavericks 128, Warriors 118. Court map of where the points came from. Mavericks: at the rim 16, other twos 42, corner threes 12, other threes 42, free throws 16. Warriors: at the rim 14, other twos 46, corner threes 9, other threes 36, free throws 13."
+  },
+  {
+   "png": "cards/401910171_3.png",
+   "alt": "Mavericks 128, Warriors 118. The four biggest swings, with the Mavericks win chance before and after: Q1 4:42, Cooper Flagg makes a two point shot, 35% to 41%; Q2 5:09, Caleb Martin makes a 24-foot three, 61% to 67%; Q2 2:03, Naji Marshall makes a 23-foot three, 62% to 68%; Q2 1:10, Max Christie makes a 26-foot three, 66% to 71%."
+  },
+  {
+   "png": "cards/401910171_4.png",
+   "alt": "Mavericks 128, Warriors 118. Deserved to win: 55% Warriors, if both teams shot at average rates. Expected: Warriors by 2. Final: Mavericks by 10. Expected points: Mavericks 106, Warriors 108. 12-point shooting swing to the Mavericks, bigger than in 66% of games."
+  }
+ ]
+}

@@ -1,0 +1,122 @@
+{
+ "game_id": 2026020582,
+ "date": "2026-12-20",
+ "game": "NYR@NYI",
+ "start_utc": "2026-12-21 00:00:00+00:00",
+ "posts": [
+  {
+   "png": "out/preview/2026-12-20_NYR_at_NYI/inventory/01_pick.png",
+   "text": "🧵 1/4\nRangers at Islanders, 7:00 PM ET at UBS Arena. The Rangers have allowed 43 goals in their last 10 games and are 4-5-1. The Islanders are 4-4-2 and have scored 2.4 a game over those 10.\n#NYR #Isles #NHL",
+   "text_bsky": "🧵 1/4\nRangers at Islanders, 7:00 PM ET at UBS Arena. The Rangers have allowed 43 goals in their last 10 games and are 4-5-1. The Islanders are 4-4-2 and have scored 2.4 a game over those 10.\n#NYR #Isles #NHL",
+   "alt": "Grid of the most likely final scores for NY Rangers at NY Islanders. The game is close to even."
+  },
+  {
+   "png": "out/preview/2026-12-20_NYR_at_NYI/inventory/08_little.png",
+   "text": "🧵 2/4\nThe Rangers are 14-1-0 when they score first, best in the NHL, and 4-15-2 when the other team does, 31st. The Islanders have scored first in 21 of 35 games, 7th. The Rangers have done it in 15 of 36.\n#NYR #Isles #NHL",
+   "text_bsky": "🧵 2/4\nThe Rangers are 14-1-0 when they score first, best in the NHL, and 4-15-2 when the other team does, 31st. The Islanders have scored first in 21 of 35 games, 7th. The Rangers have done it in 15 of 36.\n#NYR #Isles #NHL",
+   "alt": "Eight season stats with league ranks. The Rangers are 14-1-0 when scoring first, 1st, and 4-15-2 when allowing the first goal, 31st. They have lost 3 games after leading, 1st, and are 6-10-1 on the road, 29th. The Islanders scored first in 21 of 35 games, 7th, are 6-8-3 at home, 28th, and have 4 wins after trailing, 31st."
+  },
+  {
+   "png": "out/preview/2026-12-20_NYR_at_NYI/inventory/05_ladder.png",
+   "text": "🧵 3/4\nThe Islanders' goalies have saved 25.3 more goals than the shots they face usually produce, 1st in the NHL. The Rangers rank 7th in high-quality shot share at 5-on-5 and 27th in share of goals.\n#NYR #Isles #NHL",
+   "text_bsky": "🧵 3/4\nThe Islanders' goalies have saved 25.3 more goals than the shots they face usually produce, 1st in the NHL. The Rangers rank 7th in high-quality shot share at 5-on-5 and 27th in share of goals.\n#NYR #Isles #NHL",
+   "alt": "League ranks for both teams. Rangers: 5-on-5 shot share 24th, chance share 14th, high-quality shot share 7th, goal share 27th, power play 16th, penalty kill 6th, goalie saves compared with expected 11th. Islanders: 21st, 21st, 15th, 15th, power play 30th, penalty kill 8th, goalies 1st."
+  },
+  {
+   "png": "out/preview/2026-12-20_NYR_at_NYI/inventory/06_special.png",
+   "text": "🧵 4/4\nThe Islanders' power play ranks 30th. The Rangers' kill ranks 6th this season but has stopped 70% of penalties over the last 10 games. The Rangers' power play is at 30% over those 10, the Islanders' kill at 75%.\n#NYR #Isles #NHL",
+   "text_bsky": "🧵 4/4\nThe Islanders' power play ranks 30th. The Rangers' kill ranks 6th this season but has stopped 70% of penalties over the last 10 games. The Rangers' power play is at 30% over those 10, the Islanders' kill at 75%.\n#NYR #Isles #NHL",
+   "alt": "Each power play against the penalty kill it meets. The Islanders' power play ranks 30th at 16.3%. The Rangers' kill ranks 6th at 82.3% and has stopped 70.3% over the last 10. The Rangers' power play ranks 16th at 22.9%, and the Islanders' kill ranks 8th at 81.4%."
+  }
+ ],
+ "built_utc": "2026-12-20T23:27:41.582845+00:00",
+ "status": "auto",
+ "needs_review": [],
+ "facts": {
+  "pick": "NYR 51%",
+  "final": "3-2",
+  "model": "v3"
+ },
+ "copy": {
+  "day": "Sun Dec 20",
+  "through_day": 19,
+  "when": "Tonight · 7:00 PM ET · NY Islanders · ESPN+",
+  "headline": "Rangers have allowed 43 goals in 10 games",
+  "storyline": "The Rangers are 4-5-1 and one point behind the Islanders, who have played one fewer game. Sorokin has saved 7.2 more goals than an average goalie in his last 10 starts.",
+  "stakes": "A Rangers regulation win puts them back past the Islanders into 3rd in the Metro. An Islanders point holds 3rd, a playoff position for now.",
+  "context": "<p>The Rangers lost 5-1 to Nashville in their last game and are 4-5-1 over their last 10.</p><p>The Islanders won 3-2 in overtime in Vegas on Friday and are 4-4-2 over their last 10.</p><p>A Rangers regulation win puts them back past the Islanders into 3rd in the Metro. An Islanders point holds 3rd, a playoff position for now.</p>",
+  "headline_card": "Rangers have allowed 43 goals in 10 games",
+  "v2_pick_line": "The Rangers lost their last two, 5-1 to Nashville and 4-2 at Philadelphia. They beat the Islanders 5-2 on Oct 6 in their only meeting so far.",
+  "storyline_card": "The Rangers lost their last two, 5-1 to Nashville and 4-2 at Philadelphia. They beat the Islanders 5-2 on Oct 6 in their only meeting so far.",
+  "xg_title": "The Rangers are 13 goals short of their chances",
+  "xg_line": "The Rangers have scored 12.9 fewer goals than their chances usually produce this season. The Islanders are 3.5 short.",
+  "little_keys": [
+   "first_goal_pct",
+   "win_scoring_first",
+   "win_allowing_first",
+   "blown_leads",
+   "comeback_wins",
+   "road",
+   "home",
+   "after_loss"
+  ],
+  "x_thread": [
+   [
+    "pick"
+   ],
+   [
+    "little"
+   ],
+   [
+    "ladder"
+   ],
+   [
+    "special"
+   ]
+  ],
+  "posts": [
+   {
+    "text": "Rangers at Islanders, 7:00 PM ET at UBS Arena. The Rangers have allowed 43 goals in their last 10 games and are 4-5-1. The Islanders are 4-4-2 and have scored 2.4 a game over those 10.",
+    "text_bsky": "Rangers at Islanders, 7:00 PM ET at UBS Arena. The Rangers have allowed 43 goals in their last 10 games and are 4-5-1. The Islanders are 4-4-2 and have scored 2.4 a game over those 10.",
+    "alt": "Grid of the most likely final scores for NY Rangers at NY Islanders. The game is close to even."
+   },
+   {
+    "text": "The Rangers are 14-1-0 when they score first, best in the NHL, and 4-15-2 when the other team does, 31st. The Islanders have scored first in 21 of 35 games, 7th. The Rangers have done it in 15 of 36.",
+    "text_bsky": "The Rangers are 14-1-0 when they score first, best in the NHL, and 4-15-2 when the other team does, 31st. The Islanders have scored first in 21 of 35 games, 7th. The Rangers have done it in 15 of 36.",
+    "alt": "Eight season stats with league ranks. The Rangers are 14-1-0 when scoring first, 1st, and 4-15-2 when allowing the first goal, 31st. They have lost 3 games after leading, 1st, and are 6-10-1 on the road, 29th. The Islanders scored first in 21 of 35 games, 7th, are 6-8-3 at home, 28th, and have 4 wins after trailing, 31st."
+   },
+   {
+    "text": "The Islanders' goalies have saved 25.3 more goals than the shots they face usually produce, 1st in the NHL. The Rangers rank 7th in high-quality shot share at 5-on-5 and 27th in share of goals.",
+    "text_bsky": "The Islanders' goalies have saved 25.3 more goals than the shots they face usually produce, 1st in the NHL. The Rangers rank 7th in high-quality shot share at 5-on-5 and 27th in share of goals.",
+    "alt": "League ranks for both teams. Rangers: 5-on-5 shot share 24th, chance share 14th, high-quality shot share 7th, goal share 27th, power play 16th, penalty kill 6th, goalie saves compared with expected 11th. Islanders: 21st, 21st, 15th, 15th, power play 30th, penalty kill 8th, goalies 1st."
+   },
+   {
+    "text": "The Islanders' power play ranks 30th. The Rangers' kill ranks 6th this season but has stopped 70% of penalties over the last 10 games. The Rangers' power play is at 30% over those 10, the Islanders' kill at 75%.",
+    "text_bsky": "The Islanders' power play ranks 30th. The Rangers' kill ranks 6th this season but has stopped 70% of penalties over the last 10 games. The Rangers' power play is at 30% over those 10, the Islanders' kill at 75%.",
+    "alt": "Each power play against the penalty kill it meets. The Islanders' power play ranks 30th at 16.3%. The Rangers' kill ranks 6th at 82.3% and has stopped 70.3% over the last 10. The Rangers' power play ranks 16th at 22.9%, and the Islanders' kill ranks 8th at 81.4%."
+   }
+  ],
+  "hashtags": "#NYR #Isles",
+  "written_by": "claude-sonnet-5-5",
+  "v2_ladder_title": "Islanders have the league's best goaltending",
+  "v2_ladder_line": "Islanders' goalies have saved 25.3 more goals than the shots usually produce, 1st. Rangers are 7th in good looks but 27th in goal share.",
+  "v2_little_title": "The Rangers are 14-1-0 when they score first",
+  "v2_little_line": "They are 4-15-2 when the other team scores first, 31st. The Islanders scored first in 21 of 35 games, 7th.",
+  "v2_finish_title": "The Rangers were 15 goals short in November",
+  "v2_finish_line": "Goals scored minus the goals their chances usually produce, by month. The Rangers are +4.2 in December, the Islanders -4.1.",
+  "v2_funnel_title": "Islanders get more shots and goals at 5-on-5",
+  "v2_funnel_line": "At 5-on-5 the Islanders take 32.7 shot attempts a game to the Rangers' 30.3. Both make about 4 high-quality shots a game, and goals are 1.89 to 1.72.",
+  "v2_special_title": "Rangers' kill has slipped to 70% in 10 games",
+  "v2_special_line": "Islanders' power play is 30th, against a Rangers kill that is 6th but 70% over the last 10. Rangers' power play is 16th, against the Islanders' 8th-ranked kill.",
+  "v2_goalies_title": "Sorokin has saved 7.2 more goals than average",
+  "v2_goalies_line": "In his last 10 starts Sorokin has saved 7.2 more goals than an average goalie would on the same shots, Korpisalo 2.2 fewer. Both are expected starters.",
+  "card2_title": "",
+  "card2_line": "",
+  "card3_title": "",
+  "card3_line": "",
+  "card4_title": "",
+  "card4_line": "",
+  "card5_title": "",
+  "card5_line": ""
+ }
+}

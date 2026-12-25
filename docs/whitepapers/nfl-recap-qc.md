@@ -51,14 +51,16 @@ Game $j^\*$, scrimmage plays $\mathcal K$ and FP-WP series $\{W_t\}$, the post i
    fewer than 60 points.
 6. Swing plays (63 to 65): not 3 to 5, or a kneel among them.
 7. Drive strip (68): a possession without an outcome label.
-8. Deserve to win (71 to 72): outside $[0,1]$ or fewer than 12 possessions.
+8. Deserve to win (71 to 72): outside $[0,1]$ or fewer than 12 possessions. Since Dec 22, 2026 also: Deserve to win, The Verdict
+   and the modeled final must favor the same team.
+9. The rendered page (`page()`, Dec 22, 2026): no cut-off text, nothing over the footer, no text under 14 px.
 
 Warnings (logged, not held): a big receiving or rushing line with a touchdown and negative EPA and no lost fumble,
 no play moving WP by 2 points, a winner's deserve-to-win under 5%, a tie.
 
 `validate.py` adds three season gates: FP-WP held-out Brier within 0.005 of nflverse's market WP, AUC at least 0.83
-and calibration within 0.08 (lines 37 to 46); DTW held-out AUC at least 0.85 and the favored team losing at most 25%
-(lines 50 to 56); and at least 98% of the season's decided games passing the gate above (line 81).
+and calibration within 0.08 (lines 37 to 46); Deserve to Win replay spread 0.85 to 1.15 per season and rest-of-season
+error within 0.05 points of the score (Dec 22, 2026; before that, agreement with the result); and at least 98% of the season's decided games passing the gate above (line 81).
 
 The design follows a simple principle: test what would be embarrassing in public, and compare the house numbers with
 an independent public model where one exists (nflverse EPA, Baldwin 2021), since a large disagreement on the same

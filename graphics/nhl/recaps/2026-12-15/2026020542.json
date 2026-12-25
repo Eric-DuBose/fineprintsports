@@ -1,0 +1,123 @@
+{
+ "text": "Jets 2, Blues 1 (SO)\n\nSt. Louis had more shots and the better chances. Stuart Skinner stopped 34 of 35 for Winnipeg, and the Jets won in a shootout.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #GoJetsGo #STLBlues",
+ "text_bsky": "Jets 2, Blues 1 (SO)\n\nSt. Louis had more shots and the better chances. Stuart Skinner stopped 34 of 35 for Winnipeg, and the Jets won in a shootout.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #GoJetsGo #STLBlues",
+ "alt": "Graphic for the Winnipeg Jets' shootout win over St. Louis. Shots on goal were 35 for St. Louis and 32 for Winnipeg. Expected goals were 3.35 for St. Louis and 2.84 for Winnipeg. Stuart Skinner saved 34 of 35 shots, 2.4 goals above expected. Deserve to Win gives St. Louis 59.0%.",
+ "game_id": "2026020542",
+ "png": "2026020542.png",
+ "facts": {
+  "game_id": 2026020542,
+  "final": "Jets 2, Blues 1 (SO)",
+  "winner": "Winnipeg",
+  "loser": "St. Louis",
+  "home": "St. Louis",
+  "away": "Winnipeg",
+  "game_of_the_night": false,
+  "records_after": {
+   "Winnipeg": "17-14-5, 39 pts",
+   "St. Louis": "17-14-4, 38 pts"
+  },
+  "goals": [
+   {
+    "time": "2nd 8:14",
+    "team": "WPG",
+    "scorer": "Alex Iafallo",
+    "tag": ""
+   },
+   {
+    "time": "2nd 13:15",
+    "team": "STL",
+    "scorer": "Jonatan Berggren",
+    "tag": ""
+   }
+  ],
+  "shots_on_goal": {
+   "Winnipeg": 32,
+   "St. Louis": 35
+  },
+  "unblocked_shots": {
+   "Winnipeg": 48,
+   "St. Louis": 50
+  },
+  "xg_all": {
+   "Winnipeg": 2.84,
+   "St. Louis": 3.35
+  },
+  "xg_5v5": {
+   "Winnipeg": 2.39,
+   "St. Louis": 2.28
+  },
+  "deserve_to_win_pct": {
+   "Winnipeg": 41.0,
+   "St. Louis": 59.0
+  },
+  "pregame_win_chance_pct": {
+   "Winnipeg": 38,
+   "St. Louis": 62
+  },
+  "loser_peak_win_chance": {
+   "pct": 59,
+   "when": "6:42 left in the second"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   38,
+   59
+  ],
+  "offensive_zone_time_pct": {
+   "Winnipeg": 48,
+   "St. Louis": 52
+  },
+  "faceoffs_won": {
+   "Winnipeg": 18,
+   "St. Louis": 22
+  },
+  "faceoff_impact_win_chance_points_to_away": 3.5,
+  "power_plays_goals": {
+   "Winnipeg": "1 (0)",
+   "St. Louis": "1 (0)"
+  },
+  "goalies": {
+   "STL": [
+    {
+     "name": "J. Hofer",
+     "saves": 31,
+     "shots": 32,
+     "gsax": 1.84,
+     "pctile_vs_nhl_starts": 90
+    }
+   ],
+   "WPG": [
+    {
+     "name": "S. Skinner",
+     "saves": 34,
+     "shots": 35,
+     "gsax": 2.35,
+     "pctile_vs_nhl_starts": 95
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Stuart Skinner",
+    "team": "WPG",
+    "game_score": 2.65,
+    "line": "34 saves on 35 shots, +2.4 goals saved above expected"
+   },
+   {
+    "name": "Joel Hofer",
+    "team": "STL",
+    "game_score": 2.35,
+    "line": "31 saves on 32 shots, +1.8 goals saved above expected"
+   },
+   {
+    "name": "Jonatan Berggren",
+    "team": "STL",
+    "game_score": 1.05,
+    "line": "1 goal, 0.28 individual xG, 2 shots"
+   }
+  ]
+ },
+ "headline": "Jets 2, Blues 1 (SO)",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude"
+}

@@ -1,0 +1,95 @@
+{
+ "text": "Bulls 115, Rockets 107\n\nChicago's win chance fell to 12% in the first quarter, per our model. Then the Bulls went on a 9-0 run in the fourth quarter.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #SeeRed #AllFire",
+ "alt": "The Fine Print NBA recap: Bulls 115, Rockets 107. Win-chance chart with the biggest swings, how rare the game was this season, every shot in order by quarter, deserved-to-win from shot quality, and each team's rotation. Our model gave Chicago a 25% chance before tip and 12% at its lowest. A 9-0 run in the fourth, capped by Buddy Hield's three at 8:31, carried the Bulls past Houston (19-6).",
+ "gotn": false,
+ "facts": {
+  "game": "401910101",
+  "date": "2026-12-13",
+  "score": {
+   "CHI": 115,
+   "HOU": 107
+  },
+  "pregame_home": 0.25,
+  "pregame_margin_home": -8,
+  "pregame_injuries": {
+   "CHI": [
+    [
+     "Norman Powell",
+     "out",
+     2
+    ]
+   ],
+   "HOU": []
+  },
+  "low": [
+   0.11732673713676517,
+   "Q1 3:08",
+   -9
+  ],
+  "four_factors": {
+   "efg": 14.62322737745407,
+   "tovr": -8.428022043711929,
+   "orbr": -1.2134152528239124,
+   "ftr": 0.35254459350566125
+  },
+  "fine_print_margin": {
+   "team": "HOU",
+   "points": 12.8
+  },
+  "luck3": {
+   "CHI": 2.551467367498905,
+   "HOU": -15.775186158563294
+  },
+  "luckft": {
+   "CHI": 1.8749010744155221,
+   "HOU": 0.5271561384641004
+  },
+  "win": "CHI",
+  "lose": "HOU",
+  "nick": {
+   "CHI": "Bulls",
+   "HOU": "Rockets"
+  },
+  "gotn": false,
+  "records": {
+   "CHI": "10-14",
+   "HOU": "19-6"
+  },
+  "line_scores": {
+   "CHI": "25|30|35|25",
+   "HOU": "29|24|36|18"
+  },
+  "biggest_runs": [
+   "9-0 CHI Q2 11:42 to Q2 10:04",
+   "9-0 HOU Q3 7:50 to Q3 6:19",
+   "9-0 CHI Q4 11:28 to Q4 8:31"
+  ],
+  "cold_spells": {
+   "CHI": [
+    4,
+    "Q2 7:40",
+    "Q2 6:22"
+   ],
+   "HOU": [
+    6,
+    "Q4 11:17",
+    "Q4 8:48"
+   ]
+  },
+  "expected_points": {
+   "CHI": 103.2,
+   "HOU": 115.9
+  },
+  "rarity_top_pct": {
+   "p_low": 16.8,
+   "p_late": 42.0,
+   "p_big": 42.9,
+   "p_swing": 29.9
+  },
+  "deck": "Our model gave Chicago a 25% chance before tip and 12% at its lowest. A 9-0 run in the fourth, capped by Buddy Hield's three at 8:31, carried the Bulls past Houston (19-6).",
+  "kicker": "Bulls' 9-0 fourth-quarter run flipped the game"
+ },
+ "headline": "Bulls 115, Rockets 107",
+ "png": "NBA Recap HOU at CHI.png",
+ "status": "auto"
+}

@@ -67,7 +67,7 @@ class Season:
 
 def _holds(goal, mode, div_won, seed):
     """goal 'berth'/'division'; mode 'clinch' (must be in) or 'elim' (must be out)."""
-    ok = seed is not None if goal == "berth" else div_won
+    ok = seed == 1 if goal == "seed1" else seed is not None if goal == "berth" else div_won
     return ok if mode == "clinch" else not ok
 
 
@@ -76,6 +76,15 @@ class Oracle:
 
     def __init__(self, season, seed=7, sets=None):
         self.s = season; self.rng = random.Random(seed); self.cache = {}; self.sets = sets
+        self.broken = {}   # (team, goal, mode) -> finishes already found where the claim fails
+
+    def _remember(self, t, goal, mode, res):
+        self.broken.setdefault((t, goal, mode), {})["".join(res)] = res
+        return True
+
+    def _known_break(self, t, goal, mode, forced):
+        """A finish that broke one scenario breaks every other scenario it also satisfies, so there is no need to search again."""
+        return any(all(res[k] in v for k, v in forced.items()) for res in reversed(list(self.broken.get((t, goal, mode), {}).values())))
 
     def _build(self, forced_choice, t, mode, group, order_seed):
         """One full season. clinch: t loses all it can, `group` (the rivals we push past t) beats everyone outside it.
@@ -125,6 +134,9 @@ class Oracle:
         if goal == "division":
             pos = divs[DIV_ID[t]].index(t)
             peers = [i for i in divs[DIV_ID[t]] if i != t]
+        elif goal == "seed1":
+            pos = order.index(t)
+            peers = [i for i in order if i != t]
         else:
             pos = order[4:].index(t) if t in order[4:] else -1
             peers = [i for i in order if i != t]
@@ -142,7 +154,7 @@ class Oracle:
             k = rng.choice(movable)
             old = res[k]; res[k] = rng.choice([r for r in "WLT" if r != old])   # ties count: a tie can lift two rivals
             p2, broke = self._score(res, t, goal, mode)
-            if broke: return True
+            if broke: return self._remember(t, goal, mode, res)
             if p2 >= pos: pos = p2
             else: res[k] = old
         return False
@@ -150,6 +162,7 @@ class Oracle:
     def holds(self, t, goal, mode, forced):
         key = (t, goal, mode, tuple(sorted(forced.items())))
         if key in self.cache: return self.cache[key]
+        if self._known_break(t, goal, mode, forced): self.cache[key] = False; return False
         s = self.s
         conf = [i for i in range(32) if CONF_ID[i] == CONF_ID[t] and i != t]
         mates = [i for i in conf if DIV_ID[i] == DIV_ID[t]]
@@ -160,6 +173,8 @@ class Oracle:
         if mode == "clinch":
             if goal == "division":
                 groups += [{m} for m in mates] + [set(mates)]
+            if goal == "seed1":
+                groups += [{m} for m in strong] + [set(c) for c in itertools.combinations([i for i in strong if i in rel][:6], 2)]
             top = [i for i in strong if i in rel][:11]
             for k in (7, 6, 8, 5):
                 for c in itertools.combinations(top, k):
@@ -180,7 +195,7 @@ class Oracle:
                 for rep in range(2):
                     res = self._build(fc, t, mode, grp, gi * 7 + rep)
                     pos, broke = self._score(res, t, goal, mode)
-                    if broke: ok = False; break
+                    if broke: self._remember(t, goal, mode, res); ok = False; break
                     near.append((pos, gi * 7 + rep, res, fc))
                 if not ok: break
             if not ok: break
@@ -217,13 +232,15 @@ def _atomic(season, oracle, t, goal, mode, max_len, skip=None):
     return found
 
 
-def _merge(found):
-    """Join scenarios that differ only in one game's result: loss + tie -> 'loss or tie', win + tie -> 'win or tie'."""
+def _merge(found, own=None):
+    """Join scenarios that differ only in one game's result: loss + tie -> 'loss or tie', win + tie -> 'win or tie'.
+    A rival's game (not `own`) is joined first: "win + SEA loss or tie, or tie + SEA loss", as the league writes it."""
     items = [{k: {v} for k, v in f.items()} for f in found]
     changed = True
     while changed:
         changed = False
-        for i, j in itertools.combinations(range(len(items)), 2):
+        pairs = [(i, j) for i, j in itertools.combinations(range(len(items)), 2) if items[i].keys() == items[j].keys()]
+        for i, j in sorted(pairs, key=lambda p: [k for k in items[p[0]] if items[p[0]][k] != items[p[1]][k]] == [own]):
             A, B = items[i], items[j]
             if A.keys() != B.keys(): continue
             diff = [k for k in A if A[k] != B[k]]
@@ -239,7 +256,10 @@ def _words(season, t, sc):
     out = []
     for k, rs in sc.items():
         h, a = season.now[k]
-        side = t if t in (h, a) else (h if CONF_ID[h] == CONF_ID[t] else a)
+        side = t if t in (h, a) else h if CONF_ID[h] == CONF_ID[t] else a
+        if t not in (h, a) and CONF_ID[h] == CONF_ID[a]:   # told as the rival's bad result, the way the league writes it
+            side = h if "W" not in rs else a if "L" not in rs else h
+            if rs == {"T"}: side = next((x for x in (h, a) if DIV_ID[x] == DIV_ID[t]), side)
         mine = rs if side == h else {FLIP[r] for r in rs}
         name = {frozenset("W"): "win", frozenset("L"): "loss", frozenset("T"): "tie",
                 frozenset("LT"): "loss or tie", frozenset("WT"): "win or tie", frozenset("WL"): "win or loss"}[frozenset(mine)]
@@ -254,7 +274,8 @@ def scenarios(season, oracle, t, goal, mode="clinch", max_len=4):
     if goal == "berth" and mode == "clinch":   # the league lists berth paths that do not already win the division
         skip = lambda sc: oracle.holds(t, "division", "clinch", {k: (v,) for k, v in sc.items()})
     found = _atomic(season, oracle, t, goal, mode, max_len, skip)
-    return [_words(season, t, sc) for sc in _merge(found)]
+    own = next((k for k, g in enumerate(season.now) if t in g), None)
+    return [_words(season, t, sc) for sc in _merge(found, own)]
 
 
 def week(season, oracle=None, teams=None, odds=None, log=None, elim=False):

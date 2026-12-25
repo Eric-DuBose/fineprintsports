@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2134144042091040923",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4yocxtluv2l",
+  "updated_at": "2026-12-19T04:29:26.894488+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "The story repeats the 111-107 score from the headline, which the caption rules forbid.",
+      "The hook is true but flat. The 8-point deficit and Powell's 26-footer with 49 seconds left are checkable in the graphic and make a sharper hook.",
+      "\"anyway\" reads as a quip."
+    ],
+    "before": "Bulls 111, Spurs 107\n\nChicago's win chance was 14% late in the third quarter. Norman Powell finished with 24 points and the Bulls won 111-107 anyway.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #SeeRed #PorVida",
+    "after": "Bulls 111, Spurs 107\n\nChicago's win chance fell to 14% when it trailed by 8 late in the third quarter. Norman Powell hit a 26-foot three with 49 seconds left, and the Bulls finished the comeback.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #SeeRed #PorVida",
+    "model": "claude-sonnet-5-5"
+  }
+}

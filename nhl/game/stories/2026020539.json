@@ -1,0 +1,25 @@
+{
+ "fine_print": "New York had 3.15 expected goals (xG) to New Jersey's 2.02 and outshot the Devils 31-21. It trailed 2-0 until 4:25 of the third, then scored three times to win 3-2.",
+ "vt": "Replaying every shot at league-average goaltending, New York wins 69.5% of the time. Its three goals came on 3.15 expected goals, and Korpisalo stopped 19 of 21 shots.",
+ "post": "Our model gave New Jersey a 94% win chance with 15:36 left. New York then scored all three of its goals in the third period.",
+ "alt": "Recap graphic for Rangers 3, Devils 2. New Jersey led 2-0 after the first period, and New York scored three times in the third to win. Key numbers: expected goals (xG) 3.15 for New York and 2.02 for New Jersey; shots on goal 31-21 New York; New Jersey peaked at a 94% win chance with 15:36 left; New York's pregame win chance was 36%; New York's Deserve to Win was 69.5%.",
+ "calls": [
+  [
+   "94%",
+   "New Jersey's best win chance, with 15:36 left"
+  ],
+  [
+   "31-21",
+   "Shots on goal for New York"
+  ],
+  [
+   "36%",
+   "New York's pregame win chance, before the puck dropped"
+  ],
+  [
+   "1%",
+   "New Jersey's win chance after Zibanejad's go-ahead goal"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

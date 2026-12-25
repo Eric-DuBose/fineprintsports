@@ -1,0 +1,119 @@
+{
+ "text": "Blues 7, Panthers 5\n\nFlorida had 39 shots and spent 65% of its time in the attacking zone. St. Louis still got the better looks.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #STLBlues #TimeToHunt",
+ "text_bsky": "Blues 7, Panthers 5\n\nFlorida had 39 shots and spent 65% of its time in the attacking zone. St. Louis still got the better looks.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #STLBlues #TimeToHunt",
+ "alt": "Win chance graphic for the St. Louis at Florida game, which ended St. Louis 7, Florida 5. Florida's win chance peaked at 78% with 16:54 left and fell to 0% after the final goal. Florida took 39 shots on goal to St. Louis's 28 and held 65% of offensive-zone time. Expected goals were 4.95 for St. Louis and 4.23 for Florida. Florida goalie J. Markstrom made 21 saves on 27 shots, with goals saved above expected at -1.72.",
+ "game_id": "2026020586",
+ "png": "2026020586.png",
+ "facts": {
+  "game_id": 2026020586,
+  "final": "Blues 7, Panthers 5",
+  "winner": "St. Louis",
+  "loser": "Florida",
+  "home": "Florida",
+  "away": "St. Louis",
+  "game_of_the_night": false,
+  "records_after": {
+   "St. Louis": "20-14-4, 44 pts",
+   "Florida": "21-11-5, 47 pts"
+  },
+  "shots_on_goal": {
+   "St. Louis": 28,
+   "Florida": 39
+  },
+  "unblocked_shots": {
+   "St. Louis": 46,
+   "Florida": 58
+  },
+  "xg_all": {
+   "St. Louis": 4.95,
+   "Florida": 4.23
+  },
+  "xg_5v5": {
+   "St. Louis": 1.89,
+   "Florida": 1.61
+  },
+  "deserve_to_win_pct": {
+   "St. Louis": 50.4,
+   "Florida": 49.6
+  },
+  "pregame_win_chance_pct": {
+   "St. Louis": 47,
+   "Florida": 53
+  },
+  "loser_peak_win_chance": {
+   "pct": 78,
+   "when": "16:54 left"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   37,
+   53,
+   70,
+   53,
+   34,
+   17,
+   31,
+   52,
+   77,
+   50,
+   11,
+   0
+  ],
+  "offensive_zone_time_pct": {
+   "St. Louis": 35,
+   "Florida": 65
+  },
+  "faceoffs_won": {
+   "St. Louis": 35,
+   "Florida": 32
+  },
+  "faceoff_impact_win_chance_points_to_away": -1.1,
+  "power_plays_goals": {
+   "St. Louis": "5 (3)",
+   "Florida": "7 (3)"
+  },
+  "goalies": {
+   "FLA": [
+    {
+     "name": "J. Markstrom",
+     "saves": 21,
+     "shots": 27,
+     "gsax": -1.72,
+     "pctile_vs_nhl_starts": 12
+    }
+   ],
+   "STL": [
+    {
+     "name": "J. Binnington",
+     "saves": 34,
+     "shots": 39,
+     "gsax": -0.77,
+     "pctile_vs_nhl_starts": 27
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Pavel Buchnevich",
+    "team": "STL",
+    "game_score": 2.77,
+    "line": "1 goal, 2 assists, 0.48 individual xG, 3 shots"
+   },
+   {
+    "name": "Jimmy Snuggerud",
+    "team": "STL",
+    "game_score": 2.52,
+    "line": "1 goal, 2 assists, 0.81 individual xG, 7 shots"
+   },
+   {
+    "name": "Dylan Holloway",
+    "team": "STL",
+    "game_score": 1.99,
+    "line": "1 goal, 1 assist, 0.35 individual xG, 4 shots"
+   }
+  ]
+ },
+ "headline": "Blues 7, Panthers 5",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude"
+}

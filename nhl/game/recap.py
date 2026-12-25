@@ -1,7 +1,7 @@
 """NHL post-game recap, built from real play-by-play and The Fine Print's house models (nhl/game/SPEC.md, item 2).
 
 python3 nhl/game/recap.py GAME_ID   ->  nhl/game/drafts/recap_GAME_ID.png
-Data: NHL play-by-play (nhl/game/fetch_pbp.py). xG: FP-xG v1 (nhl/game/xg.py). Not for posting until approved.
+Data: NHL play-by-play (nhl/game/fetch_pbp.py). xG: FP-xG v1 (nhl/game/xg.py). Layout approved by Eric Dec 22 2026 (rules in DESIGN.md).
 Copy lines (fine print, callouts, verdict, star notes) live in COPY below and are checked against the facts printed by gamedata.py.
 """
 import json, math, pathlib, subprocess, sys
@@ -10,7 +10,7 @@ HERE = pathlib.Path(__file__).parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT)); sys.path.insert(0, str(HERE))
 import build  # noqa: E402
-import gamedata  # noqa: E402
+import gamedata, league, team_colors  # noqa: E402
 
 GAME_ID = int(next((x for x in sys.argv[1:] if x.isdigit()), 2026020470))
 F = gamedata.build(GAME_ID)
@@ -22,118 +22,37 @@ AN, HN = F["A"]["commonName"]["default"], F["H"]["commonName"]["default"]
 AP, HP = F["A"]["placeName"]["default"], F["H"]["placeName"]["default"]
 if AP == HP: AP, HP = AN, HN   # Rangers vs. Islanders: both "New York"
 build.PANEL_BG = "#F4EFE6"   # recap is on paper: keep brand colours, only darken for contrast (was tuned for a dark panel = neon blues)
+for _t, _o in ((aid, hid), (hid, aid)):   # a goal the feed leaves out of the shot count still counts as a shot
+    _s = F["A" if _t == aid else "H"]
+    _s["sog"] = max(_s["sog"], sum(g["sa"] for g in F["goalies"][_o]) + sum(g["team"] == _t and g["tag"] == " (EN)" for g in F["goals"]))
 AC, HC = build.team_inks(A, H)   # close primaries (CBJ/TBL) switch one team to an alternate brand colour
 INK = {A: AC, H: HC}
 END = F["end_m"]
-TMAX = 65 if F["ot"] else 60
 GOALS = [(g["m"], A if g["team"] == aid else H) for g in F["goals"]]
 SCORERS = [F["last"](g["scorer"]) + g["tag"] for g in F["goals"]]
 PPS = [(s, A if t == aid else H, e) for s, t, e in F["pps"]]
-BIG = [(m, A if t == aid else H, txt) for m, t, txt in F["big"]]
 SA = [(t, d, a, x) for t, d, a, x, st, g in F["SA"]]
 SH = [(t, d, a, x) for t, d, a, x, st, g in F["SH"]]
-_STR = {(A, s[0]): s[4] for s in F["SA"]} | {(H, s[0]): s[4] for s in F["SH"]}
 GOAL_SHOT = {A: [g[0] for g in GOALS if g[1] == A], H: [g[0] for g in GOALS if g[1] == H]}
-XGA, XGH = sum(s[3] for s in SA), sum(s[3] for s in SH)
+# one xG total everywhere on the page and in the caption: shots at an empty net are left out, as in Deserve to win
+XGA, XGH = (sum(x[3] for x in F[k] if x[4] != "EN") for k in ("SA", "SH"))
+EN_SHOT = {A: {x[0] for x in F["SA"] if x[4] == "EN"}, H: {x[0] for x in F["SH"] if x[4] == "EN"}}
+ENG = {t: sum(g["tag"] == " (EN)" for g in F["goals"] if F["ab"][g["team"]] == t) for t in (A, H)}
 DTW_A = round((1 - F["dtw_home"]) * 100, 1)
 import datetime as _dt, brand  # noqa: E402
 from zoneinfo import ZoneInfo  # noqa: E402
 _start = _dt.datetime.fromisoformat(F["start_utc"].replace("Z", "+00:00")).astimezone(ZoneInfo("America/New_York"))   # EST or EDT
-START_ET = _start.strftime("%-I:%M %p ET")
 DATELINE = _start.strftime("%A, %B %-d, %Y").upper()
 OZ_A = F["oz"][aid] / (F["oz"][aid] + F["oz"][hid]) * 100
-FO_IMP_A = -F["fo_impact_home"] * 100   # win-chance points the away team gained from chances off won draws (net)
 wp_at = F["wp_at"]
-FOP_A = F["fo_wins"][aid] / (F["fo_wins"][aid] + F["fo_wins"][hid]) * 100
-FO_DOTS = [(x, y, v[0], v[1], v[2], v[3]) for (x, y), v in F["fo_dots"].items()]
-DECIDER = F["decider"]
-
-
-def state(t, team):
-    return _STR.get((team, t), "5v5")
 
 
 def clock(m):
-    if m >= 60: return f"OT {int(m-60)}:{int((m-60)%1*60):02d}"
-    per = ["1st", "2nd", "3rd"][int(m // 20)]
-    r = m % 20
-    return f"{per} {int(r)}:{int(r%1*60):02d}"
-
-
-def swing_html():
-    """Goal-by-goal win chance: one row per goal, a bar that leans toward the favored team."""
-    rows, ga, gh, prev = [], 0, 0, wp_at(0)
-    rows.append(("Puck drop", "", "0-0", prev, None, None))
-    events = [(gm, "G", tm, who) for (gm, tm), who in zip(GOALS, SCORERS)] + [(m, "P", tm, txt) for m, tm, txt in BIG]
-    for m, kind, tm, who in sorted(events):
-        if kind == "G":
-            ga += tm == A; gh += tm == H
-            p = wp_at(m + 0.02)
-        else:  # non-goal swing (penalty, major, disallowed goal...): shown only when it moves win chance 4+ points
-            p = wp_at(m + 0.02)
-        rows.append((clock(m), who if kind == "G" else f'<span class="pen">{who}</span>', f"{ga}-{gh}", p, tm, (p - prev) * 100))
-        prev = p
-    if F["outcome"] == "SO":   # a shootout winner is not a goal in the list: close the chart with the result
-        win_home = F["H"]["score"] > F["A"]["score"]
-        rows.append(("Shootout", f'{(HP if win_home else AP)} wins', f"{F['A']['score']}-{F['H']['score']}" if False else f"{ga}-{gh}", 1.0 if win_home else 0.0, H if win_home else A, None))
-    out = (f'<div class="sw-axis"><span style="color:{AC}">◀ {AN.upper()} FAVORED</span><span>EVEN</span>'
-           f'<span style="color:{HC}">{HN.upper()} FAVORED ▶</span></div>')
-    for when, who, sc, p, tm, d in rows:
-        lean = (p - .5) * 100            # + = home favored
-        c = HC if lean >= 0 else AC
-        fav = max(p, 1 - p) * 100
-        w = abs(lean)
-        left = 50 if lean >= 0 else 50 - w
-        who_c = HC if tm == H else AC if tm == A else "#1A1612"
-        chg = "" if d is None else f'<em style="color:{who_c}">{"+" if (d > 0) == (tm == H) else "+"}{abs(d):.0f}</em>'
-        lab = f'{fav:.0f}%' if w >= 1 else "50%"
-        if w > 38:
-            pos = f"right:calc({50 - w}% + 6px)" if lean >= 0 else f"left:calc({50 - w}% + 6px)"
-            pc = "#fff"
-        else:
-            pos = f"left:calc({50 + w}% + 6px)" if lean >= 0 else f"right:calc({50 + w}% + 6px)"
-            pc = c
-        out += (f'<div class="sw-row"><span class="sw-t">{when}</span>'
-                f'<span class="sw-e"><b style="color:{who_c}">{who}</b></span>'
-                f'<span class="sw-s">{sc}</span>'
-                f'<span class="sw-bar"><i class="mid"></i><i style="left:{left}%;width:{max(w,.6)}%;background:{c}"></i>'
-                f'<span class="sw-p" style="{pos};color:{pc}">{lab}</span></span>'
-                f'<span class="sw-d">{chg}</span></div>')
-    return out
-
-
-def xg_svg(w=520, h=350):
-    pl, pr, pt, pb = 34, 118, 12, 26
-    X = lambda m: pl + (w - pl - pr) * m / TMAX
-    top = max(XGA, XGH) * 1.08
-    Y = lambda v: pt + (h - pt - pb) * (1 - v / top)
-    out, labels = "", []
-    for sh, c, team in ((SA, AC, A), (SH, HC, H)):
-        for mode in ("all", "5v5"):
-            acc, pts = 0, [(0, 0)]
-            for t, *_, xg in sh:
-                if mode == "5v5" and state(t, team) != "5v5": continue
-                pts.append((t, acc)); acc += xg; pts.append((t, acc))
-            pts.append((END, acc))
-            dash = "" if mode == "all" else ' stroke-dasharray="6 4"'
-            out += f'<polyline points="{" ".join(f"{X(m):.1f},{Y(v):.1f}" for m, v in pts)}" fill="none" stroke="{c}" stroke-width="{3 if mode == "all" else 2}"{dash}/>'
-            if mode == "all":
-                for g in GOAL_SHOT[team]:
-                    v = max(v for m, v in pts if m <= g + .01)
-                    out += f'<circle cx="{X(g)}" cy="{Y(v)}" r="5.5" fill="{c}" stroke="#F4EFE6" stroke-width="2"/>'
-            labels.append((Y(acc), c, f'{acc:.2f} {"all" if mode == "all" else "5v5"}', mode))
-    labels.sort()
-    last = -99
-    for y, c, t, mode in labels:
-        y = max(y, last + 16); last = y
-        out += f'<text x="{X(END)+8}" y="{y+4}" font-size="13" font-weight="{800 if mode == "all" else 700}" fill="{c}">{t}</text>'
-    pp = "".join(f'<rect x="{X(m)}" y="{pt}" width="{X(e)-X(m)}" height="{h-pt-pb}" fill="{HC if t==H else AC}" fill-opacity=".10"/>' for m, t, e in PPS)
-    grid = "".join(f'<line x1="{X(m)}" x2="{X(m)}" y1="{pt}" y2="{h-pb}" stroke="#1A1612" stroke-opacity=".25" stroke-dasharray="3 3"/>'
-                   f'<text x="{X(m)}" y="{h-8}" font-size="12" font-weight="700" text-anchor="middle" fill="#3B342C">{lab}</text>'
-                   for m, lab in ((0, "1st"), (20, "2nd"), (40, "3rd"), (60, "OT")))
-    yax = "".join(f'<text x="{pl-6}" y="{Y(v)+4}" font-size="11.5" font-weight="700" text-anchor="end" fill="#3B342C">{v}</text>'
-                  f'<line x1="{pl}" x2="{w-pr}" y1="{Y(v)}" y2="{Y(v)}" stroke="#1A1612" stroke-opacity=".12"/>' for v in (0, 1, 2, 3, 4) if v < top)
-    return f'<svg width="{w}" height="{h}" viewBox="0 0 {w} {h}">{pp}{yax}{grid}{out}</svg>'
+    """Game minute as period and time, to the second. A shot at the buzzer belongs to the period that just ended."""
+    s = round(m * 60)
+    per = min(max(s - 1, 0) // 1200, 3)
+    t = s - per * 1200
+    return f"{['1st', '2nd', '3rd', 'OT'][per]} {t // 60}:{t % 60:02d}"
 
 
 ZONES = [  # (name, label anchor ft (x, y), test(x_ft, y_ft)) — y = feet out from the goal line, x = feet from center
@@ -149,92 +68,15 @@ def zone_of(x, y):
     return next(n for n, _, f in ZONES if f(x, y))
 
 
-def rink_svg(sh, team, c, w=276, h=240):
-    """Offensive half: blurred xG heat, five zones shaded by xG per shot, each labeled with total xG and shots."""
-    k, cx, gy = 3.2, w / 2, 22                    # 3 px per foot, goal line at y=22
-    P = lambda x, y: (cx + x * k, gy + y * k)
-    pts = [(d * math.sin(math.radians(a)), d * math.cos(math.radians(a)), xg) for t, d, a, xg in sh]
-    pts = [(max(-41, min(41, x)), max(0, min(62, y)), xg) for x, y, xg in pts]
-    agg = {n: [0, 0.0] for n, *_ in ZONES}
-    for x, y, xg in pts:
-        z = agg[zone_of(x, y)]; z[0] += 1; z[1] += xg
-    tot = sum(v[1] for v in agg.values()) or 1
-    fid, cid = f"blur{team}", f"clip{team}"
-    shapes = {
-        "Inner slot": f"M{P(-9,0)[0]},{P(-9,0)[1]} L{P(9,0)[0]},{P(9,0)[1]} L{P(11,20)[0]},{P(11,20)[1]} L{P(-11,20)[0]},{P(-11,20)[1]} Z",
-        "High slot": f"M{P(-11,20)[0]},{P(-11,20)[1]} L{P(11,20)[0]},{P(11,20)[1]} L{P(14,38)[0]},{P(14,38)[1]} L{P(-14,38)[0]},{P(-14,38)[1]} Z",
-        "Left circle": f"M{P(-42.5,0)[0]},{P(-42.5,0)[1]} L{P(-9,0)[0]},{P(-9,0)[1]} L{P(-11,20)[0]},{P(-11,20)[1]} L{P(-14,38)[0]},{P(-14,38)[1]} L{P(-42.5,38)[0]},{P(-42.5,38)[1]} Z",
-        "Right circle": f"M{P(42.5,0)[0]},{P(42.5,0)[1]} L{P(9,0)[0]},{P(9,0)[1]} L{P(11,20)[0]},{P(11,20)[1]} L{P(14,38)[0]},{P(14,38)[1]} L{P(42.5,38)[0]},{P(42.5,38)[1]} Z",
-        "Point": f"M{P(-42.5,38)[0]},{P(-42.5,38)[1]} L{P(42.5,38)[0]},{P(42.5,38)[1]} L{P(42.5,64)[0]},{P(42.5,64)[1]} L{P(-42.5,64)[0]},{P(-42.5,64)[1]} Z",
-    }
-    s = (f'<defs><filter id="{fid}" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="9"/></filter>'
-         f'<clipPath id="{cid}"><rect x="2" y="2" width="{w-4}" height="{h-4}" rx="40"/></clipPath></defs>'
-         f'<rect x="2" y="2" width="{w-4}" height="{h-4}" rx="40" fill="#FBF8F2"/>')
-    # zone fill: share of the team's xG from that zone
-    s += f'<g clip-path="url(#{cid})">'
-    for n, poly in shapes.items():
-        share = agg[n][1] / tot
-        s += f'<path d="{poly}" fill="{c}" fill-opacity="{0.06 + share * 0.55:.2f}"/>'
-    # heat: blurred dots weighted by xG
-    s += f'<g filter="url(#{fid})">' + "".join(
-        f'<circle cx="{P(x, y)[0]:.1f}" cy="{P(x, y)[1]:.1f}" r="{6 + 40 * xg:.1f}" fill="{c}" fill-opacity="{min(.9, .25 + xg * 2.2):.2f}"/>' for x, y, xg in pts) + '</g>'
-    for n, poly in shapes.items():
-        s += f'<path d="{poly}" fill="none" stroke="#1A1612" stroke-width="1.1" stroke-dasharray="4 3" stroke-opacity=".55"/>'
-    s += (f'<line x1="2" x2="{w-2}" y1="{gy}" y2="{gy}" stroke="#B4361B" stroke-width="1.5"/>'
-          f'<path d="M{cx-18},{gy} A18 18 0 0 0 {cx+18},{gy}" fill="#9CC3F5" fill-opacity=".5" stroke="#B4361B" stroke-width="1.2"/>'
-          f'<rect x="{cx-9}" y="{gy-8}" width="18" height="8" fill="none" stroke="#1A1612" stroke-width="1.5"/>'
-          f'<line x1="2" x2="{w-2}" y1="{P(0,64)[1]}" y2="{P(0,64)[1]}" stroke="#7FA6D9" stroke-width="3"/></g>')
-    s += f'<rect x="2" y="2" width="{w-4}" height="{h-4}" rx="40" fill="none" stroke="#1A1612" stroke-width="2.5"/>'
-    # labels: total xG big, shots and per-shot small
-    top_zone = max(agg, key=lambda n: agg[n][1])
-    for n, (lx, ly), _ in ZONES:
-        cnt, xg = agg[n]
-        if not cnt: continue
-        X, Y = P(lx, ly)
-        big = 19 if n == top_zone else 15
-        s += (f'<text x="{X}" y="{Y}" text-anchor="middle" font-family="Lora,serif" font-weight="700" font-size="{big}" fill="#1A1612" '
-              f'paint-order="stroke" stroke="#FBF8F2" stroke-width="4">{xg:.2f}</text>'
-              f'<text x="{X}" y="{Y+13}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1A1612" '
-              f'paint-order="stroke" stroke="#FBF8F2" stroke-width="3">{cnt} shot{"s" if cnt != 1 else ""}</text>'
-              f'<text x="{X}" y="{Y+25}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1A1612" '
-              f'paint-order="stroke" stroke="#FBF8F2" stroke-width="3">{xg/cnt:.2f} per shot</text>')
-    return f'<svg width="{w}" height="{h}" viewBox="0 0 {w} {h}">{s}</svg>'
-
-
-def meter(pct_a):
-    return (f'<div class="meter"><div class="mbar"><i style="width:{pct_a}%;background:{AC}"></i><i style="width:{100-pct_a}%;background:{HC}"></i></div>'
-            f'<div class="mlab"><span style="color:{AC}">{AN} <b>{pct_a:.1f}%</b></span><span style="color:{HC}"><b>{100-pct_a:.1f}%</b> {HN}</span></div></div>')
-
-
 def ordinal(n):
-    return f"{n}{'th' if 10 <= n % 100 <= 20 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')}"
+    return f"{n:,}{'th' if 10 <= n % 100 <= 20 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')}"
 
 
-def ridge(g, c, w=210, h=40, lo=-4.0, hi=4.0):
-    """League distribution of single-start GSAx (gray), the goalie's own starts (dots), tonight (line)."""
-    import numpy as np
-    L = np.clip(np.array(F["league_gsax"]), lo, hi)
-    xs = np.linspace(lo, hi, 120); bw = 0.45
-    dens = np.exp(-0.5 * ((xs[:, None] - L[None, :]) / bw) ** 2).sum(1); dens /= dens.max()
-    X = lambda v: 4 + (min(max(v, lo), hi) - lo) / (hi - lo) * (w - 8)
-    base = h - 9
-    path = f"M{X(lo)},{base} " + " ".join(f"L{X(x):.1f},{base - d * (base - 4):.1f}" for x, d in zip(xs, dens)) + f" L{X(hi)},{base} Z"
-    s = f'<path d="{path}" fill="#1A1612" fill-opacity=".13" stroke="#1A1612" stroke-opacity=".35" stroke-width="1"/>'
-    s += f'<line x1="{X(0)}" x2="{X(0)}" y1="3" y2="{base}" stroke="#1A1612" stroke-opacity=".35" stroke-dasharray="2 2"/>'
-    s += "".join(f'<circle cx="{X(v):.1f}" cy="{base + 4}" r="3" fill="{c}" fill-opacity=".45"/>' for v in g["mine"])
-    tx = X(g["gsax"])
-    s += f'<line x1="{tx:.1f}" x2="{tx:.1f}" y1="2" y2="{base + 6}" stroke="{c}" stroke-width="2.5"/><circle cx="{tx:.1f}" cy="{base + 4}" r="4.5" fill="{c}" stroke="#F4EFE6" stroke-width="1.5"/>'
-    s += (f'<text x="4" y="{h}" font-size="9" font-weight="700" fill="#3B342C">{lo:+.0f}</text>'
-          f'<text x="{w-4}" y="{h}" font-size="9" font-weight="700" fill="#3B342C" text-anchor="end">{hi:+.0f}</text>')
-    return f'<svg width="{w}" height="{h+2}" viewBox="0 0 {w} {h+2}">{s}</svg>'
-
-
-STAR = ('<svg width="46" height="46" viewBox="0 0 24 24"><path fill="{c}" d="M12 1.2l3.2 6.9 7.5.9-5.5 5.2 1.5 7.4L12 17.9l-6.7 3.7 1.5-7.4L1.3 9l7.5-.9z"/>'
-        '<text x="12" y="15.6" text-anchor="middle" font-family="Lora,serif" font-weight="700" font-size="8.5" fill="#FBF8F2">{n}</text></svg>')
-
-
-def bar(v, c):  # percentile bar 0-100
-    return f'<span class="pbar"><i style="width:{v}%;background:{c}"></i></span><b class="pv">{v}</b>'
+def star(n, c, r=21):
+    """Five-point star, sharp corners, with the rank inside."""
+    p = " ".join(f"{r + q * math.sin(math.pi * k / 5):.2f},{r + 1 - q * math.cos(math.pi * k / 5):.2f}" for k in range(10) for q in ((r - .5) if k % 2 == 0 else (r - .5) * .5,))
+    return (f'<svg width="{2*r}" height="{2*r}" viewBox="0 0 {2*r} {2*r}"><polygon points="{p}" fill="{c}"/>'
+            f'<text x="{r}" y="{r+7}" text-anchor="middle" font-size="15.5" font-weight="800" fill="#F4EFE6">{n}</text></svg>')
 
 
 CSS = """
@@ -243,202 +85,63 @@ CSS = """
 html,body{width:1200px;background:var(--paper)}
 body{font-family:Inter,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
 .page{width:1200px;min-height:1640px;padding:14px 44px 10px;display:flex;flex-direction:column;position:relative}
-.mock{background:var(--red);color:#fff;font-weight:800;font-size:11px;letter-spacing:.14em;padding:3px 8px;border-radius:3px;margin-left:10px}
 h1,.lora,.ls td.t,.cn{font-family:Lora,serif}
 .mast{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding-bottom:8px;margin-bottom:10px;border-bottom:2px solid var(--ink)}
 .mast>div:last-child{justify-self:end}
 .dateline{font-size:12.5px;font-weight:800;letter-spacing:.24em;color:var(--ink)}
-.recs{display:flex;gap:22px;font-size:15px;font-weight:700;margin-top:6px}.recs span b{font-family:Lora,serif;font-size:17px}.recs em{font-style:normal;font-weight:600}
 .top{display:flex;justify-content:space-between;align-items:center;border-bottom:3px double var(--ink);padding-bottom:10px;margin-top:4px}
-.kicker{font-size:13px;font-weight:800;letter-spacing:.22em;color:var(--red)}
 h1{font-weight:700;font-size:var(--h1,50px);line-height:1.04;margin-top:4px;white-space:nowrap}
-h1 .v{color:var(--ink)}
-h1 .ot{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;vertical-align:middle;margin-left:18px;padding:5px 12px 4px;border:3px solid var(--red);border-radius:4px;color:var(--red);font-family:Inter,sans-serif;line-height:1;transform:rotate(-4deg) translateY(-2px);box-shadow:inset 0 0 0 1.5px var(--paper),inset 0 0 0 3px var(--red)}
-h1 .ot i{font-style:normal;font-weight:800;font-size:11px;letter-spacing:.28em;margin-right:-.28em}
-h1 .ot b{font-weight:900;font-size:30px;letter-spacing:.04em;margin-top:2px}
-.sub{font-size:14.5px;font-weight:600;margin-top:4px;color:#2A241E}
 .ls{border-collapse:collapse;font-size:18px;font-weight:700}
 .ls th{font-size:12.5px;letter-spacing:.14em;color:var(--mute);padding:0 9px 3px;text-align:center}
 .ls td{padding:5px 10px;text-align:center;border-top:1px solid #1A161230}.ls td.t{text-align:left;font-size:21px}
 .ls td.f{font-size:25px;font-weight:800}.ls th small{display:block;font-size:9px;letter-spacing:.1em;margin-top:1px}
-.deck{font-family:Lora,serif;font-size:19px;line-height:1.35;padding:10px 0 8px}
-.calls{display:grid;grid-template-columns:repeat(4,1fr);border-top:4px solid var(--ink);border-bottom:1px solid var(--ink)}
-.call{padding:9px 14px 10px 0}.call+.call{border-left:1px solid #1A161230;padding-left:14px}
-.call b{display:block;font-family:Lora,serif;font-size:34px;line-height:1;color:var(--red)}
-.call span{font-size:13px;line-height:1.3;font-weight:600;display:block;margin-top:4px}
 .row{display:flex;gap:26px;margin-top:12px}
 .panel{border-top:4px solid var(--ink);padding-top:6px}
 .ph{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px}
 .ph h2{font-size:12.5px;font-weight:800;letter-spacing:.18em}.ph em{font-style:normal;font-size:12.5px;font-weight:700;color:var(--mute)}
-.meter{margin-top:6px}.mbar{display:flex;height:22px;gap:3px}.mbar i{display:block;height:100%}
-.mlab{display:flex;justify-content:space-between;font-size:14px;font-weight:700;margin-top:5px}.mlab b{font-size:22px;font-family:Lora,serif}
-.verdict{font-family:Lora,serif;font-size:21px;font-weight:700;line-height:1.25;margin-top:12px}
-.vt{font-size:13.5px;line-height:1.4;margin-top:8px;font-weight:500}
-.kv{display:grid;grid-template-columns:1fr auto auto;gap:4px 14px;font-size:14px;margin-top:10px;font-weight:600}
-.kv .h{font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--mute)}
-.kv b{font-weight:800;text-align:right}
-.rinks{display:flex;gap:14px}.rinks .cap{font-size:12.5px;font-weight:800;letter-spacing:.1em;text-align:center;margin:0 0 3px}
-.stars{flex:1;display:flex;flex-direction:column}.star{flex:1;display:grid;grid-template-columns:50px 1fr auto;align-items:center;align-content:center;gap:3px 12px;padding:10px 0;border-bottom:1px solid #1A161230}
-.star .n{grid-row:1/4}.star .more{grid-column:2/4;font-size:13px;font-weight:600;color:#3B342C}
-.star .n{font-family:Lora,serif;font-size:26px;font-weight:700;color:var(--red)}
-.star .cn{font-size:20px;font-weight:700}.star .gs{font-family:Lora,serif;font-size:26px;font-weight:700}
-.star .why{grid-column:2/4;font-size:14.5px;font-weight:600}
-.pbar{display:inline-block;width:90px;height:9px;background:#1A161214;vertical-align:middle;margin-right:6px}.pbar i{display:block;height:100%}
-.pv{font-size:13px}
-.st td{padding:6px 6px;font-size:15px;font-weight:600;border-bottom:1px solid #1A161230;vertical-align:middle}
-.st td small{display:block;font-size:12px;font-weight:600;color:#3B342C;margin-top:2px}
-.st td.gx{font-family:Lora,serif;font-size:24px;font-weight:700}.st td.gp{font-family:Lora,serif;font-size:22px;font-weight:700;text-align:center}
-.gnote{font-size:11px;line-height:1.35;font-weight:600;color:#3B342C;margin-top:5px}.st{border-collapse:collapse;width:100%}
-.st th{font-size:11px;letter-spacing:.12em;color:var(--mute);text-align:left;padding:0 6px 3px}
-.fp{background:#1A1612;color:#F4EFE6;padding:12px 16px;margin-top:10px}
-.fp h3{font-size:12px;letter-spacing:.2em;font-weight:800;color:#F2B8A8}.fp p{font-family:Lora,serif;font-size:18px;line-height:1.35;margin-top:5px}
-.sw-axis{display:grid;grid-template-columns:1fr auto 1fr;font-size:11px;font-weight:800;letter-spacing:.12em;margin:2px 0 4px 320px}
-.sw-axis span:nth-child(3){text-align:right}.sw-axis span:nth-child(2){color:#3B342C}
-.sw-row{display:grid;grid-template-columns:78px 196px 40px 1fr 40px;align-items:center;min-height:31px;flex:1;border-bottom:1px solid #1A16121F;font-size:14px;font-weight:600}
-.sw-t{font-size:12.5px;font-weight:700;color:#3B342C}.sw-s{font-family:Lora,serif;font-weight:700;font-size:17px;text-align:center}
-.sw-bar{position:relative;height:16px;margin:0 6px}.sw-bar i{position:absolute;top:0;height:100%}.sw-bar i.mid{left:50%;width:1.5px;background:#1A1612;top:-9px;height:34px}
-.sw-p{position:absolute;top:-1px;font-size:13.5px;font-weight:800}
-.sw-d{font-size:13px;font-weight:800;text-align:right}.sw-d em{font-style:normal}
-.zone{font-size:13px;font-weight:600;line-height:1.45;margin-top:4px;text-align:left;padding:0 4px}.zone b{font-weight:800}
-.ssplit{display:grid;grid-template-columns:auto 1fr 1fr 1fr 1fr 1fr;gap:2px 14px;font-size:13.5px;font-weight:600;margin-top:4px}
-.ssplit .h{font-size:11px;font-weight:800;letter-spacing:.12em;color:#3B342C}.ssplit b{font-weight:800}.ssplit span{font-weight:500}.ssplit .lead{font-weight:900}
-.fpband{border-bottom:1px solid #1A1612;padding:10px 0 10px;margin:0;display:flex;gap:18px;align-items:baseline}
-.fpband h3{font-size:12px;letter-spacing:.2em;font-weight:800;color:#B4361B;white-space:nowrap}.fpband p{font-family:Lora,serif;font-size:19px;line-height:1.35;color:#1A1612}
-.calls{margin-top:10px}
-.pen{font-style:italic;font-weight:700;color:#1A1612}
-.fo{display:grid;grid-template-columns:1fr;gap:3px;padding:6px 0;border-bottom:1px solid #1A161226}
-.fo-t{font-size:13.5px;font-weight:600}.fo-t b{font-weight:800}
-.fo-bar{display:flex;height:12px;background:#1A161210}.fo-bar i{display:block;height:100%}
-.fo-v{font-size:13px;font-weight:600}.fo-v b{font-weight:800}
-.fo-wrap{display:flex;gap:14px;align-items:center;margin-top:2px}
-.fo-side{flex:1}.fo-big,.fo-big2{font-family:Lora,serif;font-weight:700;font-size:30px;line-height:1;display:flex;gap:6px;align-items:baseline}
-.fo-big2{font-size:24px;margin-top:8px}.fo-big span,.fo-big2 span{color:#1A1612;font-size:.7em}
-.fo-lab{font-size:11.5px;font-weight:700;line-height:1.3;margin-top:2px}
-.fo-side .fo-note{font-size:12.5px;margin-top:8px}
-.fo-head{display:flex;justify-content:space-between;font-size:13px;font-weight:600;margin:2px 0 0}.fo-head b{font-weight:800}
-.fo-bottom{display:flex;gap:12px;align-items:center;border-top:1px solid var(--ink);margin-top:6px;padding-top:7px;font-size:13px;line-height:1.35;font-weight:600}
-.fo-bottom>b{font-size:11px;letter-spacing:.16em;color:var(--red);white-space:nowrap}.fo-bottom b{font-weight:800}
-.fo-score{font-family:Lora,serif;font-size:30px;font-weight:700;line-height:1}
-.fo-note{font-size:13.5px;line-height:1.4;font-weight:600;margin-top:7px}.fo-note b{font-weight:800}
 footer{display:flex;justify-content:space-between;gap:24px;border-top:1px solid var(--ink);padding-top:7px;margin-top:auto;font-size:11px;color:#3B342C;line-height:1.5}
 footer b{color:var(--ink)}
 """
 
 
-def fo_story(imp, an, hn, a_score, h_score, dtw_a, dtw_a_nofo):
-    """Plain-words faceoff bottom line. imp = win-chance points the AWAY team gained from chances off won draws
-    (negative = home gained). Returns (headline, sentence). Says whether draws helped the winner or the loser,
-    how much it moved the chance to win, and what the Deserve to Win would be without them."""
-    away_led = imp >= 0
-    lead, other = (an, hn) if away_led else (hn, an)
-    m = abs(imp)
-    dtw, dtw0 = (dtw_a, dtw_a_nofo) if away_led else (100 - dtw_a, 100 - dtw_a_nofo)
-    winner = an if a_score > h_score else hn
-    pts = f"{m:.1f} points"
-    poss = lead + ("'" if lead.endswith("s") else "'s")
-    drop = f"Without them, {poss} Deserve to Win would be {dtw0:.1f}%, not {dtw:.1f}%."
-    if m < 2:
-        return ("Faceoffs didn't matter much.",
-                f"Neither team got much from the draws. They moved {poss} chance to win by only {m:.1f} points, too little to change the story.")
-    if lead == winner:
-        if m < 5:
-            return (f"Faceoffs helped {lead} a little.",
-                    f"Chances off won draws added {pts} to {poss} chance to win and cost {other} the same. {drop}")
-        return (f"Faceoffs helped {lead} and hurt {other}.",
-                f"Chances off won draws added {pts} to {poss} chance to win and cost {other} the same. {drop}")
-    if m < 5:
-        return (f"Faceoffs helped {lead}, who still lost.",
-                f"The draws added {pts} to {poss} chance to win, but not enough. {drop}")
-    return (f"Faceoffs favored {lead}, but {winner} won anyway.",
-            f"The draws added {pts} to {poss} chance to win, but it wasn't enough. {drop}")
-
-
 # sample faceoffs by dot: (x ft, y ft, CAR wins, TBL wins, CAR xG within 20s of its wins, TBL xG ...). Carolina attacks right.
 
 
-def faceoffs(w=392, h=188):
-    k = (w - 8) / 200
-    rh = 85 * k
-    top = 3
-    P = lambda x, y: (w / 2 + x * k, top + rh / 2 + y * k)
-    s = (f'<clipPath id="forink"><rect x="4" y="{top}" width="{w-8}" height="{rh}" rx="{28*k}"/></clipPath>'
-         f'<rect x="4" y="{top}" width="{w-8}" height="{rh}" rx="{28*k}" fill="#FBF8F2"/><g clip-path="url(#forink)">'
-         + "".join(f'<line x1="{P(x,0)[0]}" x2="{P(x,0)[0]}" y1="{top}" y2="{top+rh}" stroke="{col}" stroke-width="{sw}"/>'
-                   for x, col, sw in ((-89, "#B4361B", 1.2), (89, "#B4361B", 1.2), (-25, "#7FA6D9", 3), (25, "#7FA6D9", 3), (0, "#B4361B", 2.5)))
-         + f'</g><rect x="4" y="{top}" width="{w-8}" height="{rh}" rx="{28*k}" fill="none" stroke="#1A1612" stroke-width="2.5"/>'
-         + f'<text x="{P(-57,0)[0]}" y="{top+rh+14}" text-anchor="middle" font-size="10.5" font-weight="800" letter-spacing="1" fill="{HC}">{H} O-ZONE</text>'
-         + f'<text x="{P(57,0)[0]}" y="{top+rh+14}" text-anchor="middle" font-size="10.5" font-weight="800" letter-spacing="1" fill="{AC}">{A} O-ZONE</text>')
-    for x, y, cw, tw, cx_, tx_ in FO_DOTS:
-        X, Y = P(x, y); n = cw + tw
-        r = 5 + 2.4 * math.sqrt(n)
-        if abs(x) > 50:
-            s += f'<circle cx="{X}" cy="{Y}" r="{15*k}" fill="none" stroke="#B4361B" stroke-opacity=".45"/>'
-        if n == 0:
-            s += f'<circle cx="{X}" cy="{Y}" r="3" fill="#B4361B" fill-opacity=".6"/>'
-            continue
-        a = 2 * math.pi * cw / n
-        x1, y1 = X + r * math.sin(a), Y - r * math.cos(a)
-        large = 1 if cw / n > .5 else 0
-        wedge = (f'<circle cx="{X}" cy="{Y}" r="{r:.1f}" fill="{AC}"/>' if cw == n else "" if cw == 0 else
-                 f'<path d="M{X},{Y} L{X},{Y-r} A{r},{r} 0 {large} 1 {x1:.1f},{y1:.1f} Z" fill="{AC}"/>')
-        s += (f'<circle cx="{X}" cy="{Y}" r="{r:.1f}" fill="{HC}"/>{wedge}'
-              f'<circle cx="{X}" cy="{Y}" r="{r:.1f}" fill="none" stroke="#FBF8F2" stroke-width="1.5"/>')
-        lab_y = Y + r + 11 if y >= 0 else Y - r - 4
-        s += (f'<text x="{X}" y="{lab_y}" text-anchor="middle" font-size="10.5" font-weight="800" paint-order="stroke" stroke="#FBF8F2" stroke-width="3">'
-              f'<tspan fill="{AC}">{cw}</tspan><tspan fill="#1A1612">-</tspan><tspan fill="{HC}">{tw}</tspan></text>')
-        big = max(cx_, tx_)
-        if big >= .08:
-            team_c = AC if cx_ >= tx_ else HC
-            s += (f'<text x="{X + (r + 6) * (-1 if x > 0 else 1)}" y="{Y+4}" text-anchor="{"end" if x > 0 else "start"}" font-family="Lora,serif" font-size="12" font-weight="700" '
-                  f'fill="{team_c}" paint-order="stroke" stroke="#FBF8F2" stroke-width="3">{big:.2f} xG</text>')
-    cw_, tw_ = sum(d[2] for d in FO_DOTS), sum(d[3] for d in FO_DOTS)
-    cx_t, tx_t = sum(d[4] for d in FO_DOTS), sum(d[5] for d in FO_DOTS)
-    d = cw_ - tw_
-    side = (f'<div class="fo-side"><div class="fo-big"><b style="color:{AC}">{cw_}</b><span>–</span><b style="color:{HC}">{tw_}</b></div>'
-            f'<div class="fo-lab">draws won</div>'
-            f'<div class="fo-big2"><b style="color:{AC}">{cx_t:.2f}</b><span>–</span><b style="color:{HC}">{tx_t:.2f}</b></div>'
-            f'<div class="fo-lab">xG off won draws ({cx_t/XGA*100:.0f}% and {tx_t/XGH*100:.0f}% of each team\'s total)</div>'
-            f'<div class="fo-note">{AN if d > 0 else HN} won {abs(d)} more draws, an edge worth about <b>{abs(d)/gamedata.FO_WINS_PER_GOAL:.2f} goals</b>.{DECIDER}</div></div>')
-    imp = FO_IMP_A
-    dtw_nofo = (1 - F["dtw_home_nofo"]) * 100
-    head, body = fo_story(imp, AN, HN, F["A"]["score"], F["H"]["score"], DTW_A, dtw_nofo)
-    bottom = (f'<div class="fo-bottom"><b>BOTTOM LINE</b><span class="fo-score" style="color:{AC if imp >= 0 else HC}">{abs(imp):.1f}</span>'
-              f'<span><b>{head}</b> {body}</span></div>')
-    return f'<div class="fo-wrap"><svg width="{w}" height="{h}" viewBox="0 0 {w} {h}">{s}</svg>{side}</div>{bottom}'
-
-
-def zone_line(sh, team):
-    n = len(sh); tot = sum(x for *_, x in sh)
-    slot = sum(x for t, d, a, x in sh if zone_of(d * math.sin(math.radians(a)), d * math.cos(math.radians(a))) in ("Inner slot", "High slot"))
-    return (f'<b>{n}</b> unblocked shots · <b>{tot/n:.3f}</b> xG per shot<br>'
-            f'From the slot: <b>{slot:.2f}</b> xG (<b>{slot/tot*100:.0f}%</b>)')
-
-
-
-
-def _post_game_standings():
+def _records():
+    """{team: (w, l, otl, points)} after this game. The NHL standings feed can lag the final by an hour, so its row only
+    counts when it shows one more game than yesterday's snapshot; otherwise this result is added to that snapshot."""
+    import csv, datetime as dt
     f = HERE / "data" / "target" / f"{GAME_ID}_standings.json"   # written by live.py right after the final
-    if not f.exists(): return None
-    return {t["teamAbbrev"]["default"]: (t["wins"], t["losses"], t["otLosses"], t["points"]) for t in json.loads(f.read_text()).get("standings", [])}
+    feed = {t["teamAbbrev"]["default"]: t for t in json.loads(f.read_text()).get("standings", [])} if f.exists() else {}
+    row = lambda p: {r["team"]: r for r in csv.DictReader(open(p))} if p.exists() else {}
+    before = row(ROOT / f"data/standings_{dt.date.fromisoformat(str(F['date'])) - dt.timedelta(days=1)}.csv")
+    after = row(ROOT / f"data/standings_{F['date']}.csv")
+    out = {}
+    regular = str(GAME_ID)[4:6] == "02"
+    for me, other in ((F["A"], F["H"]), (F["H"], F["A"])):
+        t = A if me is F["A"] else H
+        if t in feed and (not regular or t not in before or feed[t]["gamesPlayed"] == int(before[t]["gp"]) + 1):
+            w, l, o = (feed[t][k] for k in ("wins", "losses", "otLosses"))
+        elif t in before:
+            w, l, o = (int(before[t][k]) for k in ("w", "l", "otl"))
+            if me["score"] > other["score"]: w += 1
+            elif F["outcome"] in ("OT", "SO"): o += 1
+            else: l += 1
+        elif t in after:
+            w, l, o = (int(after[t][k]) for k in ("w", "l", "otl"))
+        else: continue
+        out[t] = (w, l, o, 2 * w + o)
+    return out
 
 
 def record(abbr):
-    import csv
-    pg = _post_game_standings()
-    if pg and abbr in pg: return "{}-{}-{}".format(*pg[abbr][:3])
-    snap = ROOT / f"data/standings_{F['date']}.csv"
-    for r in csv.DictReader(open(snap)):
-        if r["team"] == abbr: return f'{r["w"]}-{r["l"]}-{r["otl"]}'
-    return ""
+    r = _records().get(abbr)
+    return "{}-{}-{}".format(*r[:3]) if r else ""
 
 
 def points(abbr):
-    import csv
-    pg = _post_game_standings()
-    if pg and abbr in pg: return pg[abbr][3]
-    for r in csv.DictReader(open(ROOT / f"data/standings_{F['date']}.csv")):
-        if r["team"] == abbr: return 2 * int(r["w"]) + int(r["otl"])
-    return ""
+    r = _records().get(abbr)
+    return r[3] if r else ""
 
 
 def hd(sh):  # inner-slot unblocked shots
@@ -461,6 +164,7 @@ _lw = (lambda m: 1 - wp_at(m)) if WIN_HOME else wp_at      # loser's win chance
 _first = -int(-GOALS[0][0] * 10 // 1) if GOALS else None   # first tenth of a minute at or after the first goal
 peak_m, peak = (max(((m / 10, _lw(m / 10)) for m in range(_first, max(_first + 1, int(min(END, 65) * 10) - 1))), key=lambda q: q[1])
                 if GOALS else (0.0, 0.0))
+PRE_L = _lw(0)   # the loser's chance at puck drop
 NUM = {0: "zero", 1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight", 9: "nine"}
 GSTAR = F["stars"][0]
 WHEN = {"OT": " in overtime", "SO": " in a shootout"}.get(F["outcome"], "")
@@ -477,10 +181,12 @@ def auto_copy():
     s1 = (f"{WP_} beat {LP_} {GW}-{GL}{WHEN}" + (f" and won the expected-goals battle {XGW:.2f} to {XGL:.2f}." if XGW >= XGL
           else f", even though {LP_} won the expected-goals battle {XGL:.2f} to {XGW:.2f}."))
     fin = []
-    for pl, g, x in ((WP_, GW, XGW), (LP_, GL, XGL)):
-        if g - x >= 1.0: fin.append(f"{pl} turned {x:.2f} expected goals into {NUM.get(g, g)}")
+    gw, gl = GW - ENG[WT], GL - ENG[LT]   # finishing is judged on goals scored with a goalie in net
+    for pl, g, x, en in ((WP_, gw, XGW, ENG[WT]), (LP_, gl, XGL, ENG[LT])):
+        if g - x >= 1.0: fin.append(f"{pl} turned {x:.2f} expected goals into {NUM.get(g, g)}" + (", before the empty net" if en else ""))
     s2 = (" and ".join(fin) + ". ") if fin else ""
-    peak_story = peak >= .65   # a loser who never got past two-in-three has no comeback story to tell
+    # a loser who never got past two-in-three has no comeback story; one who stood higher at puck drop has no "best" to claim
+    peak_story = peak >= .65 and peak > PRE_L
     gk = max((g for t in F["goalies"] for g in F["goalies"][t]), key=lambda g: abs(g["gsax"]))
     gk_story = abs(gk["gsax"]) >= 1.5
     s3 = (f"{LP_}'s win chance peaked at {peak * 100:.0f}% with {left_txt(peak_m)}." if peak_story else
@@ -496,7 +202,7 @@ def auto_copy():
     cands.append((f"{GSTAR['gs']:.2f}", f"Game Score for {GSTAR['name']}, the first star"))
     cands.append((f"{max(OZ_A, 100 - OZ_A):.0f}%", f"Estimated offensive-zone time for {AP if OZ_A >= 50 else HP}"))
     calls = cands[:4]
-    lucky = max(((pl, g, x) for pl, g, x in ((WP_, GW, XGW), (LP_, GL, XGL))), key=lambda t: t[1] - t[2])
+    lucky = max(((pl, g, x) for pl, g, x in ((WP_, gw, XGW), (LP_, gl, XGL))), key=lambda t: t[1] - t[2])
     vt = f"Replaying every shot at league-average goaltending, {AP} wins {DTW_A:.1f}% of the time."
     if lucky[1] - lucky[2] >= 0.75:
         vt += f" {lucky[0]}'s finishing made the difference: {NUM.get(lucky[1], lucky[1])} goals on {lucky[2]:.2f} expected."
@@ -520,7 +226,7 @@ KICKER = STORY.get("kicker") or ("GAME OF THE NIGHT" if GOTN else "")
 
 def star_note(s):
     if s["goalie"]:
-        return f'{s["saves"]} saves on {s["sa"]} shots, {s["gsax"]:+.1f} goals saved above expected'
+        return f'{s["saves"]} saves on {s["sa"]} shots, {s["gsax"]:+.1f} GSAE'.replace("-", "\u2212")
     bits = []
     if s["g"]: bits.append(f'{s["g"]} goal{"s" if s["g"] > 1 else ""}')
     if s["a"]: bits.append(f'{s["a"]} assist{"s" if s["a"] > 1 else ""}')
@@ -529,88 +235,345 @@ def star_note(s):
     return ", ".join(bits)
 
 
+POS = {"C": ", center", "L": ", left wing", "R": ", right wing", "D": ", defense"}
+
+
 def star_more(s):
     if s["goalie"]:
         ga_ = s["sa"] - s["saves"]
-        return f'{ga_} goal{"" if ga_ == 1 else "s"} allowed · {s["saves"] / max(s["sa"], 1):.3f} save percentage'
-    pos = {"C": "Center", "L": "Left wing", "R": "Right wing", "D": "Defense"}.get(s.get("pos", ""), "")
-    bits = [pos, f'{s["toi"]} TOI', (f'{s["pm"]:+d} on ice' if s['pm'] else 'even on ice'), f'{s["hits"]} hit{"s" if s["hits"] != 1 else ""}',
-            f'{s["blk"]} block{"s" if s["blk"] != 1 else ""}']
-    if s.get("tk"): bits.append(f'{s["tk"]} takeaway{"s" if s["tk"] != 1 else ""}')
-    if s.get("goal_times"): bits.append("goal" + ("s" if len(s["goal_times"]) > 1 else "") + " " + " & ".join(clock(m) for m in s["goal_times"]))
-    return " · ".join(b for b in bits if b)
+        return f'{ga_} goal{"" if ga_ == 1 else "s"} allowed · {s["saves"] / max(s["sa"], 1):.3f} save percentage'.replace(" 0.", " .")
+    n = lambda k, w: [f'{s[k]} {w}{"s" if s[k] != 1 else ""}'] if s.get(k) else []
+    return " · ".join([f'{s["toi"]} played', (f'{s["pm"]:+d} on ice' if s["pm"] else "even on ice").replace("-", "\u2212")] + n("hits", "hit") + n("blk", "block") + n("tk", "takeaway"))
+
+
+def seq_svg(w=1112):
+    """Every unblocked shot in game order, by period: G = goal, small triangle = a high-quality chance (15%+ to score), small dot = any other try."""
+    lb, rw = 44, 92; x0, x1 = lb, w - rw; pitch, off = (46 if F["ot"] else 52), 11; out = ""; y = 8
+    pers = [("1st", 0, 20), ("2nd", 20, 40), ("3rd", 40, 60)] + ([("OT", 60, 65)] if F["ot"] else [])
+    for lab, a, b in pers:
+        yc = y + pitch / 2
+        X = lambda m: x0 + (x1 - x0) * (m - a) / 20
+        for s, t, e in PPS:
+            lo, hi = max(s, a), min(e, b)
+            if hi > lo: out += f'<rect x="{X(lo):.1f}" y="{yc-off-10}" width="{X(hi)-X(lo):.1f}" height="{2*off+20}" fill="{HC if t == H else AC}" fill-opacity=".10"/>'
+        if a: out += f'<line x1="0" x2="{w}" y1="{y}" y2="{y}" stroke="#1A1612" stroke-width="1.2"/>'
+        out += f'<text x="0" y="{yc+5}" font-size="14.5" font-weight="800" fill="#1A1612">{lab}</text><line x1="{x0}" x2="{X(b)}" y1="{yc}" y2="{yc}" stroke="#1A1612" stroke-opacity=".2"/>'
+        for sh, c, tm, dy in ((SA, AC, A, -off), (SH, HC, H, off)):
+            rows = [(t, xg) for t, d, ang, xg in sh if a <= t < b or (b == 60 and t == 60) or (lab == "OT" and t >= 60)]
+            goals = GOAL_SHOT[tm]; gx = [X(g) for g in goals if a <= g < b]
+            for t, xg in rows:
+                isg = any(abs(t - g) < .012 for g in goals); px = X(t)
+                if isg: continue
+                if any(abs(px - q) < 11 for q in gx): continue
+                if xg >= .15: out += f'<polygon points="{px:.1f},{yc+dy-4.6} {px-4.6:.1f},{yc+dy+3.6} {px+4.6:.1f},{yc+dy+3.6}" fill="{c}"/>'
+                else: out += f'<circle cx="{px:.1f}" cy="{yc+dy}" r="2.4" fill="{c}" fill-opacity=".6"/>'
+            for px in gx: out += f'<text x="{px:.1f}" y="{yc+dy+7}" text-anchor="middle" font-size="20" font-weight="900" fill="{c}" stroke="#F4EFE6" stroke-width="4" paint-order="stroke">G</text>'
+            out += f'<text x="{w}" y="{yc+dy+5}" text-anchor="end" font-size="14.5" font-weight="800" fill="{c}">{tm} {sum(x for t, x in rows if t not in EN_SHOT[tm]):.2f}</text>'
+        y += pitch
+    return f'<svg width="{w}" height="{y+4}" viewBox="0 0 {w} {y+4}">{out}</svg>'
+
+def chances():
+    """Tonight's numbers mirrored around their names, each with one comparison that suits it (Eric, Dec 21-22 2026): a percentile
+    among every team game this season, the gap to an average game in whole numbers, the share of the team's own offense, or
+    the team's own season average. A darker chip is a better number."""
+    def inner(dp, la):   # same distance-and-angle placement as the rink map, so the counts agree
+        an, q = math.atan2(la, max(dp, .1)), math.hypot(dp, la)
+        return zone_of(max(-41, min(41, q * math.sin(an))), max(0, min(62, q * math.cos(an)))) == "Inner slot"
+    T = league.table(F, inner); N = len(T)
+    T = T.round(6); PCT = (T.rank(method="min") - 1) / N   # share of team games with a lower number
+    AVG = T.mean()
+    v = {t: T.loc[(GAME_ID, t)] for t in (aid, hid)}
+    mm = lambda x: f"{int(round(x)) // 60}:{int(round(x)) % 60:02d}"
+    sg = lambda x: "0.0%" if abs(x) < .0005 else f"{x*100:+.1f}%".replace("-", "\u2212")
+    R = {"xg5": ("xG (5-on-5)", lambda t: f"{v[t].xg5:.2f}"), "xg": ("xG (all)<sup>1</sup>", lambda t: f"{v[t].xg:.2f}"),
+         "hq": ("High-quality chances<sup>2</sup>", lambda t: f"{v[t].hq:.0f}"), "slot": ("Inner-slot shots", lambda t: f"{v[t].slot:.0f}"),
+         "ppg": ("Power-play goals", lambda t: f'{F["ppg"][t]} for {F["ppo"][t]}'), "ppxg": ("Power-play xG", lambda t: f"{v[t].ppxg:.2f}"),
+         "lead": ("Time in the lead", lambda t: mm(v[t].lead)), "oz": ("Off. zone time (est.)", lambda t: f"{v[t].oz*100:.1f}%"),
+         "fo": ("Faceoffs won", lambda t: f'{F["fo_wins"][t]} ({v[t].fo*100:.0f}%)'), "foxg": ("xG off faceoffs<sup>3</sup>", lambda t: f"{v[t].foxg:.2f}"),
+         "imp": ("Faceoff win impact<sup>3</sup>", lambda t: sg(v[t].imp))}
+    G = [("Percentile", ["xg5", "xg", "oz", "lead"]), ("vs. avg", ["hq", "slot"]), ("Share", ["ppg", "ppxg", "foxg"]), ("Usual", ["fo", "imp"])]
+
+    def tint(c, a, txt):
+        mix = "#" + "".join(f"{round(int(c[n:n+2], 16) * a + p * (1 - a)):02x}" for n, p in ((1, 0xF4), (3, 0xEF), (5, 0xE6)))
+        ink = max(("#F4EFE6", "#1A1612"), key=lambda o: team_colors.contrast(o, mix))
+        return f'<i style="background:{mix};color:{ink}">{txt}</i>'
+
+    def chip(h, k, t, c):
+        if h == "Usual":   # the team's own season average; shaded when this game beat it
+            u = T.xs(t, level="team_id")[k].mean(); return tint(c, .38 if v[t][k] > u else .07, f"{u*100:.0f}%" if k == "fo" else sg(u))
+        if h == "Percentile":
+            q = PCT.loc[(GAME_ID, t), k]; return tint(c, .07 + .85 * q ** 2.2, ordinal(int(q * 100)))
+        if h == "Share":   # how much of the team's own goals (or xG) came this way
+            of = sum(g["team"] == t for g in F["goals"]) if k == "ppg" else v[t].xg
+            return tint(c, .07 + .85 * min(v[t][k] / of, 1), f"{v[t][k] / of * 100:.0f}%") if of else tint(c, .07, "\u2013")
+        if h == "vs. avg":
+            d = v[t][k] - AVG[k]; z = max(-1, min(1, d / T[k].std() / 2)); dp = 2 if k in ("ppxg", "foxg") else 0
+            if dp == 0: d = v[t][k] - round(AVG[k])   # counts compare whole to whole: 7 against a typical 5 is +2
+            return tint(c, .07 + .85 * max(z, 0) ** .8, "0" if abs(d) < .5 * 10 ** -dp else f"{d:+.{dp}f}".replace("-", "\u2212"))
+
+    TITLE = {"vs. avg": "Above or below an average NHL game", "Share": "Share of that team's own goals or xG", "Usual": "That team's season average"}
+    out = ""
+    for n, (h, ks) in enumerate(G):
+        out += f'<div class="gt">{TITLE[h]}</div>' if n else (
+            f'<div class="ch hd2" style="height:24px"><span>{h}</span><b style="color:{AC}">{A}</b><span></span><b style="color:{HC}">{H}</b><span>{h}</span></div>')
+        out += '<div class="cg">' + "".join(f'<div class="ch r-{k}">{chip(h, k, aid, AC)}<b>{R[k][1](aid)}</b><span>{R[k][0]}</span><b>{R[k][1](hid)}</b>{chip(h, k, hid, HC)}</div>' for k in ks) + "</div>"
+    return out
+
+
+def goal_shots():
+    """Goals in order with their shot: (no., minute, team, scorer, shot tuple or None)."""
+    shot = {(round(x[0], 3), t): x for t, L in ((A, F["SA"]), (H, F["SH"])) for x in L if x[5]}
+    return [(n + 1, m, t, who, shot.get((round(m, 3), t))) for n, ((m, t), who) in enumerate(zip(GOALS, SCORERS))]
+
+
+def disc(n, c, r=10, fs=13):
+    return (f'<svg width="{2*r}" height="{2*r}" style="vertical-align:-2px;margin:-3px 0"><circle cx="{r}" cy="{r}" r="{r}" fill="{c}"/>'
+            f'<text x="{r}" y="{r+4.6*fs/13:.1f}" text-anchor="middle" font-size="{fs}" font-weight="800" fill="#F4EFE6">{n}</text></svg>')
+
+
+def swing4():
+    gs_, kind = goal_shots(), {round(g["m"], 3): g["shot"] for g in F["goals"]}
+    wh = F["H"]["score"] > F["A"]["score"]; WC, WN = (HC, HN) if wh else (AC, AN)
+    f = lambda v: "<1%" if 0 < v < .005 else ">99%" if .995 <= v < 1 else f"{v*100:.0f}%"
+    w = lambda m: wp_at(m) if wh else 1 - wp_at(m)
+    ga = gh = 0; prev = w(0)
+    pad = max(1.4, min(7.5, (274 / (len(gs_) + 1 + (F["outcome"] == "SO")) - 21) / 2))
+    out = (f'<table class="swt sw4" style="--p:{pad:.1f}px"><tr><th></th><th></th><th style="text-align:left">Shot</th><th>xG</th><th>{A}-{H}</th><th style="color:{WC}">{WN} win</th><th>Move</th></tr>'
+           f'<tr><td>Puck drop</td><td></td><td></td><td></td><td><b>0-0</b></td><td style="color:{WC}"><b>{f(prev)}</b></td><td></td></tr>')
+    for n, m, t, who, q in gs_:
+        ga += t == A; gh += t == H; p = w(m + .02); d = abs(p - prev); prev = p; c = HC if t == H else AC
+        kd = {"wrist": "Wrist/snap", "snap": "Wrist/snap"}.get(kind.get(round(m, 3), ""), kind.get(round(m, 3), "").replace("-", " ").capitalize())
+        what = (f"{kd}, " if kd else "") + f"{q[1]:.0f} ft" if q else ""
+        out += (f'<tr><td>{clock(m)}</td><td style="color:{c}">{disc(n, c)} <b>{who}</b></td><td style="text-align:left">{what}</td><td>{f"{q[3]:.2f}" if q else ""}</td><td><b>{ga}-{gh}</b></td>'
+                f'<td style="color:{WC}"><b>{f(p)}</b></td><td><b style="color:{c}">{f"+{d*100:.0f}" if round(d*100) else "<1"}</b></td></tr>')
+    if F["outcome"] == "SO":
+        out += f'<tr><td>Shootout</td><td style="color:{WC}"><b>{WN}</b></td><td></td><td></td><td><b>{F["A"]["score"]}-{F["H"]["score"]}</b></td><td style="color:{WC}"><b>100%</b></td><td></td></tr>'
+    out += "</table>"
+    if len(gs_) <= 5:   # quiet scoreboard: the best chances that stayed out fill the room
+        miss = sorted([(x, t) for t, L in ((A, F["SA"]), (H, F["SH"])) for x in L if not x[5] and x[4] != "EN"], key=lambda z: -z[0][3])[:6 - len(gs_)]
+        names = {round(m_, 3): F["last"](p_) for m_, p_ in zip(F["gs"].minute, F["gs"].p1)}
+        out += f'<div class="mh">Best chances kept out</div><table class="swt sw4" style="--p:5px">' + "".join(
+            f'<tr><td>{clock(x[0])}</td><td style="color:{HC if t == H else AC}"><b>{names.get(round(x[0], 3), "")}</b></td><td style="text-align:left">{x[1]:.0f} ft</td><td><b>{x[3]*100:.0f}% to score</b></td></tr>' for x, t in miss) + "</table>"
+    return out
+
+
+def grid4(w=476, ch=25.5, y0=39, fs=(13.5, 15, 16, 12)):   # fs: team names, goal counts, percentages, the dot for under 0.5%
+    """Deserve to Win as a score grid: every goalie-faced shot replayed, exact chance of each score after 60 minutes (or OT shots taken)."""
+    pa = gamedata._pmf([x[3] for x in F["SA"] if x[4] != "EN"]); ph = gamedata._pmf([x[3] for x in F["SH"] if x[4] != "EN"])
+    fa, fh = F["A"]["score"], F["H"]["score"]
+    if F["outcome"] == "SO": fa = fh = min(fa, fh)
+    R, C = 8, 7
+    top = lambda p, k: [p[i] if i < len(p) else 0 for i in range(k - 1)] + [sum(p[k - 1:])]
+    a, h = top(pa, R), top(ph, C)
+    J = [[a[r] * h[c] for c in range(C)] for r in range(R)]; mx = max(map(max, J))
+    cw, x0 = (w - 62) / C, 62
+    mix = lambda c, k: "#" + "".join(f"{round(int(c[i:i+2], 16) * k + v * (1 - k)):02x}" for i, v in ((1, 0xF4), (3, 0xEF), (5, 0xE6)))
+    o = f'<text x="{x0 + cw*C/2}" y="13" text-anchor="middle" font-size="{fs[0]}" font-weight="800" fill="{HC}">{HN} goals</text>'
+    o += f'<text transform="translate(13,{y0 + ch*R/2}) rotate(-90)" text-anchor="middle" font-size="{fs[0]}" font-weight="800" fill="{AC}">{AN} goals</text>'
+    win = [(J[r][c], r, c) for r in range(R - 1) for c in range(C - 1) if (r > c if DTW_A >= 50 else c > r)]
+    _, r_, c_ = max(win)   # the likeliest score that has the Deserve to win team ahead
+    o += f'<rect x="{x0+cw*c_+4:.1f}" y="{y0+ch*r_+2}" width="{cw-8:.1f}" height="{ch-4}" fill="{AC if DTW_A >= 50 else HC}" fill-opacity=".2"/>'
+    for c in range(C): o += f'<text x="{x0+cw*(c+.5)}" y="{y0-7}" text-anchor="middle" font-size="{fs[1]}" font-weight="800" fill="{HC}">{c}{"+" if c == C-1 else ""}</text>'
+    for r in range(R):
+        y = y0 + ch * r
+        o += f'<text x="{x0-14}" y="{y+ch/2+5.5}" text-anchor="middle" font-size="{fs[1]}" font-weight="800" fill="{AC}">{r}{"+" if r == R-1 else ""}</text><line x1="{x0-28}" x2="{w}" y1="{y}" y2="{y}" stroke="#1A1612" stroke-opacity=".13"/>'
+        for c in range(C):
+            v = J[r][c]; col = AC if r > c else HC if c > r else "#1A1612"
+            if v >= .005: o += f'<text x="{x0+cw*(c+.5):.1f}" y="{y+ch/2+6}" text-anchor="middle" font-size="{fs[2]}" font-weight="700" fill="{mix(col, .6 + .4 * v / mx)}">{v*100:.0f}%</text>'
+            else: o += f'<text x="{x0+cw*(c+.5):.1f}" y="{y+ch/2+5}" text-anchor="middle" font-size="{fs[3]}" fill="#1A1612" fill-opacity=".35">·</text>'
+    r, c = min(fa, R - 1), min(fh, C - 1)
+    o += f'<rect x="{x0+cw*c+4:.1f}" y="{y0+ch*r+2}" width="{cw-8:.1f}" height="{ch-4}" fill="none" stroke="#1A1612" stroke-width="2.6"/>'
+    return f'<svg width="{w}" height="{y0+ch*R+3}" viewBox="0 0 {w} {y0+ch*R+3}">{o}</svg>'
+
+
+def rink4(w=700, k=3.5, fs=15, slot=True):   # fs: team labels; slot: name the dashed box
+    """The sheet, away net left and home net right: heat = where the chances came from, numbered pucks = goals, rings = big chances that stayed out."""
+    if F['ot'] and w == 700: k = 3.15; w = 652   # an overtime row needs the room
+    hh = 85 * k; cy = hh / 2
+    gl = 11 * k; blue = 75 * k; cxm = w / 2      # goal line and blue line, feet from the end boards
+    def pt(x, t):   # shot tuple -> pixels; away attacks left, home attacks right
+        dp, la = x[1] * math.cos(math.radians(x[2])), x[1] * math.sin(math.radians(x[2]))
+        px, py = gl + dp * k, cy + la * k
+        py = max(20, min(hh - 20, py))
+        return (px, py) if t == A else (w - px, hh - py)
+    o = ('<defs><filter id="hb" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="15"/></filter>'
+         f'<clipPath id="ice"><rect x="2" y="2" width="{w-4}" height="{hh-4}" rx="{26*k}"/></clipPath></defs>'
+         f'<rect x="2" y="2" width="{w-4}" height="{hh-4}" rx="{26*k}" fill="#FBF8F2"/><g clip-path="url(#ice)"><g filter="url(#hb)">')
+    for t, L, c in ((A, F["SA"], AC), (H, F["SH"], HC)):
+        for x in L:
+            if x[4] == "EN": continue
+            px, py = pt(x, t); o += f'<circle cx="{px:.1f}" cy="{py:.1f}" r="{9+30*min(1, x[3])**.5:.1f}" fill="{c}" fill-opacity="{min(.95, .05+2.6*x[3]):.2f}"/>'
+    o += '</g>'
+    ln = lambda x, c, sw, d="": f'<line x1="{x:.1f}" x2="{x:.1f}" y1="0" y2="{hh}" stroke="{c}" stroke-width="{sw}" {d}/>'
+    o += ln(cxm, "#B4361B", 4, 'stroke-dasharray="12 7"') + ln(blue, "#5E8FCB", 5) + ln(w - blue, "#5E8FCB", 5) + ln(gl, "#B4361B", 1.6) + ln(w - gl, "#B4361B", 1.6)
+    for ex, sg in ((gl, 1), (w - gl, -1)):
+        o += f'<path d="M{ex},{cy-6*k} A{6*k},{6*k} 0 0 {1 if sg > 0 else 0} {ex},{cy+6*k}" fill="#9CC3F5" fill-opacity=".55" stroke="#B4361B" stroke-width="1.3"/>'
+        o += f'<rect x="{ex - (3.6*k if sg > 0 else 0):.1f}" y="{cy-3*k}" width="{3.6*k:.1f}" height="{6*k}" rx="3" fill="#F4EFE6" stroke="#1A1612" stroke-width="2"/>'
+        sl = [(ex + sg * d_ * k, cy + l_ * k) for d_, l_ in ((0, -9), (20, -11), (20, 11), (0, 9))]
+        o += f'<polyline points="{" ".join(f"{a_:.1f},{b_:.1f}" for a_, b_ in sl)}" fill="none" stroke="#1A1612" stroke-width="1.5" stroke-dasharray="5 4"/>'
+        for q in (-22, 22):
+            o += f'<circle cx="{ex+sg*20*k:.1f}" cy="{cy+q*k:.1f}" r="{15*k:.1f}" fill="none" stroke="#B4361B" stroke-opacity=".35" stroke-width="1.2"/>'
+    o += '</g>'
+    rings = []; pk = []
+    for t, L, c in ((A, F["SA"], AC), (H, F["SH"], HC)):
+        for x in L:
+            if not x[5] and x[4] != "EN" and x[3] >= .15:
+                px, py = pt(x, t); rings.append((t, px, py)); o += f'<circle cx="{px:.1f}" cy="{py:.1f}" r="{4+13*x[3]:.1f}" fill="none" stroke="{c}" stroke-width="2.6"/>'
+    for n, m, t, who, q in goal_shots():
+        if not q: continue
+        px, py = pt(q, t); pk.append([n, who, t, px, py, px, py])
+    RR_ = 13
+    for _ in range(200):   # nudge crowded pucks apart; a short line runs back to the true spot
+        for i_, a_ in enumerate(pk):
+            for b_ in pk[i_+1:]:
+                dx, dy = b_[5] - a_[5], b_[6] - a_[6]; dd = math.hypot(dx, dy) or .01
+                if dd < 2 * RR_ + 3:
+                    if dd < .5: dx, dy, dd = 0, 1, 1
+                    mv = (2 * RR_ + 3 - dd) / 2; a_[5] -= dx/dd*mv; a_[6] -= dy/dd*mv; b_[5] += dx/dd*mv; b_[6] += dy/dd*mv
+    for n, who, t, px, py, x, y in pk:   # flight of the puck into the net
+        c = AC if t == A else HC; nx = gl if t == A else w - gl
+        o += f'<line x1="{px:.1f}" y1="{py:.1f}" x2="{nx}" y2="{cy + max(-2.4*k, min(2.4*k, (py-cy)*.12)):.1f}" stroke="{c}" stroke-width="2.4" stroke-dasharray="1 5" stroke-linecap="round"/>'
+        if math.hypot(x-px, y-py) > 3: o += f'<line x1="{px:.1f}" y1="{py:.1f}" x2="{x:.1f}" y2="{y:.1f}" stroke="{c}" stroke-width="2"/>'
+    for n, who, t, px, py, x, y in pk:
+        c = AC if t == A else HC
+        o += f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{RR_}" fill="{c}" stroke="#FBF8F2" stroke-width="2.5"/><text x="{x:.1f}" y="{y+5.6:.1f}" text-anchor="middle" font-size="16" font-weight="800" fill="#FBF8F2">{n}</text>'
+    marks = [(q_[2], q_[5], q_[6]) for q_ in pk] + rings
+    def slot_y(t):   # above or below the box, whichever is clearer of pucks and rings
+        x_ = gl + 10 * k if t == A else w - gl - 10 * k
+        room = lambda y_: min([math.hypot((mx - x_) * .5, my - y_) for tt, mx, my in marks if tt == t] or [99])
+        return max((cy + 11 * k + 15, cy - 11 * k - 7), key=lambda y_: room(y_ - 4))
+    for t in (A, H) if slot else ():
+        o += f'<text x="{gl + 10*k if t == A else w - gl - 10*k:.1f}" y="{slot_y(t):.1f}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1A1612" paint-order="stroke" stroke="#FBF8F2" stroke-width="3.5">Inner slot</text>'
+    o += f'<rect x="2" y="2" width="{w-4}" height="{hh-4}" rx="{26*k}" fill="none" stroke="#1A1612" stroke-width="3"/>'
+    for t, nm_, c, x, an in ((A, AN, AC, blue - 12, "end"), (H, HN, HC, w - blue + 12, "start")):
+        wd = 8.6 * fs / 15 * len(nm_ + " shots"); mid = x - wd / 2 if an == "end" else x + wd / 2
+        clear = lambda y_: min([math.hypot(max(abs(q_[5] - mid) - wd / 2, 0), q_[6] - y_) for q_ in pk] or [999])   # keep the label off every puck
+        low = clear(hh - 19) < 22 and clear(19) > clear(hh - 19)
+        o += f'<text x="{x}" y="{24 if low else hh-14}" text-anchor="{an}" font-size="{fs}" font-weight="800" fill="{c}" paint-order="stroke" stroke="#FBF8F2" stroke-width="4">{nm_} shots</text>'
+    return f'<svg width="{w}" height="{hh:.0f}" viewBox="0 0 {w} {hh:.0f}">{o}</svg>'
+
+
+def goalies4():
+    """One column per goalie who played: tonight, where it ranks, then the season."""
+    z = F["szn"]; z = z[z.goalie_id.notna()].copy()
+    z["inner"] = [zone_of(max(-41, min(41, math.hypot(d_, l_) * math.sin(math.atan2(l_, max(d_, .1))))), max(0, min(62, math.hypot(d_, l_) * math.cos(math.atan2(l_, max(d_, .1)))))) == "Inner slot" for d_, l_ in zip(z.depth, z.lat)]
+    g = z.groupby(["goalie_id", "game_id"]).agg(x=("xg", "sum"), ga=("goal", "sum"), n=("goal", "size")).reset_index()
+    g = g[g.n >= gamedata.MIN_SHOTS_PCT].sort_values("game_id"); g["s"] = g.x - g.ga
+    tot = g.groupby("goalie_id").s.agg(["sum", "size"]); tot = tot[tot["size"] >= 10]["sum"]
+    sg_ = lambda v: f"{v:+.1f}".replace("-", "\u2212") if abs(v) >= .05 else "0.0"
+    rk = lambda s_, i: f"{sg_(s_[i])} <span>({ordinal(int((s_ > s_[i] + 1e-9).sum()) + 1)})</span>" if i in s_.index else short(i)
+    allg = g.groupby("goalie_id").s.agg(["sum", "size"])
+    short = lambda i: f"{sg_(allg['sum'][i])} <span>({int(allg['size'][i])} start{"s" if allg['size'][i] > 1 else ""})</span>" if i in allg.index else "–"
+    def rank_in(d_, q):   # this start among every start of 15+ unblocked shots faced, season to date
+        return f"{ordinal(int((d_.s > q['gsax'] + 1e-9).sum()) + 1)} of {len(d_):,}" if q["n"] >= gamedata.MIN_SHOTS_PCT else "–"
+    own_, lg_ = (lambda q: rank_in(g[g.goalie_id == q["pid"]], q)), (lambda q: rank_in(g, q))
+    cols = []
+    for t, c in ((aid, AC), (hid, HC)):
+        for q in F["goalies"][t]:   # everyone who played, in the order the box score lists them
+            if not (q["sa"] or q["n"]): continue
+            me = z[(z.game_id == GAME_ID) & (z.goalie_id == q["pid"])]; big = me[me.xg >= .15]; inn = me[me.inner]
+            st = lambda d_: f"{int((d_.goal == 0).sum())} of {len(d_)}" if len(d_) else "–"
+            sv = f'{q["saves"]/max(q["sa"],1):.3f}'; sv = sv[1:] if sv[0] == "0" else sv
+            cols.append((q, t, c, me, [f'<span class="gn" style="color:{c}">{brand.team_logo("nhl", F["ab"][t], 30)}<b>{q["name"]}</b></span>', f'{sv} ({q["saves"]} of {q["sa"]})', f'{q["xga"]:.2f}',
+                         f'<b style="color:{c}">{sg_(q["gsax"])}</b>', own_(q), lg_(q),
+                         st(big), st(inn), rk(tot, q["pid"])]))
+    cols.sort(key=lambda v: (v[1] != aid, v[3].minute.min() if len(v[3]) else 99))   # starter before reliever
+    lab = ["", "Saves", "xGA", "GSAE<sup>4</sup>", "Rank (own starts)", "Rank (leaguewide)", "High-quality saves", "Slot saves", "GSAE (season)"]
+    out = f'<table class="kt g4 n{len(cols)}">' + "".join("<tr>" + f"<td>{l}</td>" + "".join(f"<td>{v[4][i]}</td>" for v in cols) + "</tr>" for i, l in enumerate(lab)) + "</table>"
+    return out, len(tot), len(cols)
+
+
+def summary(W, L, ahead, behind):
+    """Headline and one sentence: who made the better chances, then what settled it. xG leaves out empty-net shots."""
+    wt, lt = (hid, aid) if W[3] == H else (aid, hid)
+    nx = {aid: sum(x[3] for x in F["SA"] if x[4] != "EN"), hid: sum(x[3] for x in F["SH"] if x[4] != "EN")}
+    xw, xl = nx[wt], nx[lt]; so, ot = F["outcome"] == "SO", F["ot"]
+    head = (f"The {W[0]} never trailed and led for {ahead:.0f} minutes" if behind == 0 and ahead >= 15 else
+            f"The {W[0]} trailed for {behind:.0f} minutes and came back to win" if behind >= 5 else
+            f"The {W[0]} won it {'in a shootout' if so else 'in overtime' if ot else 'late'}")
+    g = max(F["goalies"][wt], key=lambda q: q["sa"]); mine = [q for q in F["stars"] if q["team"] == wt and not q["goalie"]]
+    top = max(mine, key=lambda q: (q["g"], q["a"], q["gs"])); helper = max(mine, key=lambda q: (q["a"], q["gs"]))
+    did = ({2: "scored twice", 3: "had a hat trick"}.get(top["g"], f'scored {NUM.get(top["g"], top["g"])} times'))
+    mygoals = [q for q in F["goals"] if q["team"] == wt]
+    gw = mygoals[min(L[2], len(mygoals) - 1)] if mygoals else None   # the goal that put them past the loser's total (none: a 1-0 shootout)
+    PER, sec = ("first", "second", "third"), round((60 - gw["m"]) * 60) if gw else -1
+    if so: tail, plus = "won the shootout", False
+    elif ot: tail, plus = f"{F['full'](F['goals'][-1]['scorer'])} won it in overtime", True
+    elif 0 <= sec <= 300: tail, plus = f"{F['full'](gw['scorer'])} won it with " + (f"{sec} seconds left" if sec < 60 else f"{sec // 60}:{sec % 60:02d} left"), True
+    elif g["gsax"] >= 1.5: tail, plus = f"{F['full'](g['pid'])} stopped " + (f"all {g['sa']} shots" if g["saves"] == g["sa"] else f"{g['saves']} of {g['sa']} shots"), True
+    elif xl > xw and W[2] / max(F['H' if wt == hid else 'A']['sog'], 1) >= .16: tail, plus = f"scored {NUM.get(W[2], W[2])} times on just {F['H' if wt == hid else 'A']['sog']} shots", False
+    elif top["g"] >= 2: tail, plus = f"{top['name']} {did}", True
+    elif helper["a"] >= 3: tail, plus = f"{helper['name']} had {NUM[helper['a']]} assists", True
+    else: tail, plus = f"{F['full'](gw['scorer'])} scored the winner in the {PER[int(gw['m'] // 20)]}", True
+    said = head.endswith(("shootout", "overtime"))   # don't say it twice
+    if said and ot and not so: tail = f"{F['full'](F['goals'][-1]['scorer'])} scored the winner"
+    edge = f"{max(xw, xl):.2f} xG to {min(xw, xl):.2f}"
+    if said and so: body = f"The chances were nearly even, {edge}." if abs(xw - xl) < .25 else f"The {(W if xw > xl else L)[0]} had the better chances, {edge}."
+    elif abs(xw - xl) < .25: body = f"The chances were nearly even, {edge}, and {tail if plus else f'the {W[0]} {tail}'}."
+    elif xl > xw: body = f"The {L[0]} had the better chances, {edge}, but {tail if plus else f'the {W[0]} {tail}'}."
+    else: body = f"The {W[0]} had the better chances, {edge}, and {tail}."
+    return head, body
+
+
+def headline():
+    """Winner, loser, and the printed headline and sentence."""
+    wh = F["H"]["score"] > F["A"]["score"]
+    W, L = ((HN, HC, F["H"]["score"], H), (AN, AC, F["A"]["score"], A)) if wh else ((AN, AC, F["A"]["score"], A), (HN, HC, F["H"]["score"], H))
+    marks = sorted(GOALS) + [(END, None)]; d = 0; behind = 0; ahead = 0
+    for (m, t), (m2, _) in zip(marks, marks[1:]):
+        d += 1 if t == W[3] else -1; behind += (m2 - m) * (d < 0); ahead += (m2 - m) * (d > 0)
+    story, body = summary(W, L, ahead, behind)
+    return W, L, story, body
 
 
 def page():
-    top3 = F["stars"][:3]
-    stars_html = "".join(f'<div class="star"><span class="n">{STAR.format(c=INK[F["ab"][s["team"]]], n=i + 1)}</span><span class="cn" style="color:{INK[F["ab"][s["team"]]]}">{s["name"]}</span>'
-                         f'<span class="gs">{s["gs"]:.2f}</span><span class="why">{star_note(s)}</span><span class="more">{star_more(s)}</span></div>' for i, s in enumerate(top3))
-    def per(sh):
-        b = [0.0] * 4
-        for t, *_, x in sh: b[min(3, int(t // 20))] += x
-        return b
-    pa, ph_ = per(SA), per(SH)
-    cell = lambda v, o: f'<span class="{"lead" if v > o else ""}">{v:.2f}</span>'
-    ssplit = (f'<div class="ssplit"><span class="h">XG BY PERIOD</span><span class="h">1ST</span><span class="h">2ND</span><span class="h">3RD</span><span class="h">OT</span><span class="h">TOTAL</span>'
-              f'<span style="color:{AC}"><b>{A}</b></span>' + "".join(cell(v, o) for v, o in zip(pa, ph_)) + f'<b>{XGA:.2f}</b>'
-              f'<span style="color:{HC}"><b>{H}</b></span>' + "".join(cell(v, o) for v, o in zip(ph_, pa)) + f'<b>{XGH:.2f}</b></div>')
-    ls = F["linescore"]
-    a5 = sum(s[3] for s in F["SA"] if s[4] == "5v5"); h5 = sum(s[3] for s in F["SH"] if s[4] == "5v5")
-    gl = lambda t, c: "".join(f'<tr><td style="color:{c}"><b>{g["name"]}</b><small>{g["saves"]} saves on {g["sa"]}</small></td>'
-                              f'<td class="gx" style="color:{c}">{(g["gsax"] if abs(g["gsax"]) >= .05 else 0):+.1f}</td><td>{ridge(g, c)}</td>'
-                              f'<td class="gp" style="color:{c}">{ordinal(g["pct"]) if g["pct"] is not None else "–"}</td><td class="gp" style="color:{c}">{ordinal(g["own_pct"]) if g["own_pct"] is not None and len(g["mine"]) >= 4 else "–"}</td></tr>' for g in F["goalies"][t])
-    winner_home = F["H"]["score"] > F["A"]["score"]
-    W, L = ((HN, HC, F["H"]["score"], H), (AN, AC, F["A"]["score"], A)) if winner_home else ((AN, AC, F["A"]["score"], A), (HN, HC, F["H"]["score"], H))
-    _n = len(f"{W[0]} {W[2]}, {L[0]} {L[2]}" + (f" ({FINAL_TAG})" if FINAL_TAG else "")) + 7   # +7 chars of room for the two headline logos
-    H1_PX = max(32, min(46, int(535 / (0.465 * _n))))   # one line, never wrapping into the scorebug
-    calls = "".join(f'<div class="call"><b>{n}</b><span>{t}</span></div>' for n, t in COPY["calls"])
-    return f"""<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body><div class="page">
-  <div class="mast">{brand.brand_html(40, "hockey", tagline=True, word=24)}<div class="dateline">{DATELINE}</div>{brand.handles_html()}</div>
-  <header class="top">
-    <div>{f'<div class="kicker">{KICKER}</div>' if KICKER else ''}
-      <h1 style="--h1:{H1_PX}px"><span style="color:{W[1]}">{brand.team_logo_em("nhl", W[3])}{W[0]} {W[2]}</span><span class="v">,</span> <span style="color:{L[1]}">{brand.team_logo_em("nhl", L[3])}{L[0]} {L[2]}</span>{f' <span style="color:{L[1]}">({FINAL_TAG})</span>' if FINAL_TAG else ''}</h1>
-      <div class="recs"><span style="color:{AC}">{AP} <b>{record(A)}</b> <em>· {points(A)} pts</em></span><span style="color:{HC}">{HP} <b>{record(H)}</b> <em>· {points(H)} pts</em></span></div>
-      <div class="sub">{F["H"]["placeName"]["default"]} · {START_ET}</div></div>
-    <table class="ls"><tr><th></th><th>1</th><th>2</th><th>3</th>{"<th>OT</th>" if F["ot"] else ""}<th>F</th><th>SOG</th><th>FO%</th><th>xG<small>ALL</small></th><th>xG<small>5v5</small></th></tr>
-      <tr><td class="t" style="color:{AC}">{A}</td>{"".join(f"<td>{v}</td>" for v in ls[aid][:4 if F["ot"] else 3])}<td class="f">{F["A"]["score"]}</td><td>{F["A"]["sog"]}</td><td>{FOP_A:.0f}%</td><td>{XGA:.2f}</td><td>{a5:.2f}</td></tr>
-      <tr><td class="t" style="color:{HC}">{H}</td>{"".join(f"<td>{v}</td>" for v in ls[hid][:4 if F["ot"] else 3])}<td class="f">{F["H"]["score"]}</td><td>{F["H"]["sog"]}</td><td>{100-FOP_A:.0f}%</td><td>{XGH:.2f}</td><td>{h5:.2f}</td></tr></table>
-  </header>
-  <div class="fpband"><h3>THE FINE PRINT</h3><p>{COPY["fine_print"]}</p></div>
-  <div class="calls">{calls}</div>
-  <div class="row">
-    <div class="panel" style="flex:0 0 700px;display:flex;flex-direction:column"><div class="ph"><h2>HOW IT SWUNG</h2><em>Win chance after every goal and big moment</em></div>{swing_html()}</div>
-    <div class="panel" style="flex:1"><div class="ph"><h2>DESERVE TO WIN</h2><em>Every shot replayed</em></div>
-      {meter(DTW_A)}
-      <div class="verdict">{COPY["verdict"]}</div>
-      <div class="vt">{COPY["vt"]}</div>
-      <div class="kv"><span class="h"></span><span class="h" style="color:{AC}">{A}</span><span class="h" style="color:{HC}">{H}</span>
-        <span>5-on-5 xG share</span><b>{a5/(a5+h5)*100:.0f}%</b><b>{h5/(a5+h5)*100:.0f}%</b><span>Offensive-zone time<sup>*</sup></span><b>{OZ_A:.0f}%</b><b>{100-OZ_A:.0f}%</b><span>Inner-slot chances</span><b>{hd(SA)}</b><b>{hd(SH)}</b>
-        <span>Power plays (goals)</span><b>{F["ppo"][aid]} ({F["ppg"][aid]})</b><b>{F["ppo"][hid]} ({F["ppg"][hid]})</b></div>
-    </div>
-  </div>
-  <div class="row">
-    <div style="flex:0 0 520px;display:flex;flex-direction:column">
-      <div class="panel"><div class="ph"><h2>TILTING THE ICE</h2><em>Cumulative xG · dashed = 5v5 · shaded = power plays</em></div>{xg_svg()}{ssplit}</div>
-      <div class="panel stars" style="margin-top:14px"><div class="ph"><h2>FINE PRINT THREE STARS</h2><em>By Game Score</em></div>{stars_html}</div>
-    </div>
-    <div style="flex:1">
-      <div class="panel"><div class="ph"><h2>WHERE THEY CAME FROM</h2><em>Heat = xG · each zone: total xG, shots, xG per shot</em></div>
-        <div class="rinks"><div><div class="cap" style="color:{AC}">{AP.upper()}</div>{rink_svg(SA, A, AC)}<div class="zone">{zone_line(SA, A)}</div></div>
-        <div><div class="cap" style="color:{HC}">{HN.upper()}</div>{rink_svg(SH, H, HC)}<div class="zone">{zone_line(SH, H)}</div></div></div></div>
-      <div class="panel" style="margin-top:14px"><div class="ph"><h2>IN GOAL: GOALS SAVED ABOVE EXPECTED</h2><em>Percentile of tonight's start</em></div>
-        <table class="st"><tr><th>Goalie</th><th>GSAx</th><th>Tonight vs. this season</th><th>vs. NHL</th><th>vs. own</th></tr>{gl(hid, HC)}{gl(aid, AC)}</table>
-        <div class="gnote">GSAx = goals saved above expected: the FP-xG of shots faced minus goals allowed. Gray: every NHL start this season (15+ shots; no percentile under 15). Dots: his own starts. Line: tonight.</div></div>
-      <div class="panel" style="margin-top:14px"><div class="ph"><h2>FACEOFFS: DID THE DRAW DRIVE IT?</h2><em>Dot = draws won · xG within 20 sec</em></div>{faceoffs()}</div>
-    </div>
-  </div>
-  <footer><div><b>Expected goals (xG)</b>: chance an unblocked shot scores, from FP-xG v1, The Fine Print's own shot model (trained on the last three seasons and this season to date, validated on seasons it never saw). <b>Deserve to win</b>: each team's chance to win if every shot were replayed at average goaltending.
-    <b>*Offensive-zone time</b>: estimated from the gaps between play-by-play events, credited to the zone of the earlier event. <b>Game Score</b>: published weights (Luszczyszyn), on-ice goals via +/-; goalies by saves and goals against.</div>
-    <div style="text-align:right;white-space:nowrap"><b>Data</b>: NHL play-by-play<br>Models: The Fine Print</div></footer>
+    ET = chances()
+    G4, NGOAL, NCOL = goalies4()
+    ls = F["linescore"]; ot = F["ot"]
+    W, L, story, body = headline(); wh = W[3] == H
+    dw = 100 - DTW_A if wh else DTW_A; fav = W if dw >= 50 else L
+    xw, xl = (XGH, XGA) if wh else (XGA, XGH)
+    stars = "".join(f'<div class="s3">{star(i+1, INK[F["ab"][s["team"]]])}<div><b style="color:{INK[F["ab"][s["team"]]]}">{s["name"]}</b>{POS.get(s.get("pos", ""), ", goalie" if s["goalie"] else "")}<br>{star_note(s)}<br>{star_more(s).split(" · goal")[0]}</div><b>{s["gs"]:.2f}</b></div>' for i, s in enumerate(F["stars"][:3]))
+    tm = lambda T, tail: (f'<div class="tm" style="color:{T[1]}">{brand.team_logo("nhl", T[3], 58)}<h1>{T[0]} {T[2]}<span style="color:#1A1612">{tail}</span></h1>'
+                          f'<div class="rec">{record(T[3])}, {points(T[3])} points</div></div>')
+    css = CSS + """
+.page{height:1553px;min-height:0;padding:14px 44px 10px} .page,.page *{font-family:Inter,sans-serif;font-feature-settings:normal!important;font-variant-numeric:normal!important}
+.mast .wmk *{font-family:Lora,serif}
+h1{letter-spacing:-.03em}.ph{margin-bottom:4px}.ph h2{font-size:19px;letter-spacing:0}.ph em{font-size:13px;color:#1A1612;font-weight:500}
+.story{font-size:26px;font-weight:800;letter-spacing:-.02em;padding:8px 0 2px}.body{font-size:16px;line-height:1.35}
+.swt,.kt{width:100%;border-collapse:collapse;font-size:14.5px}.swt td,.kt td{border-bottom:1px solid #1A161222;white-space:nowrap}.swt th,.kt th{font-size:13px;font-weight:800;text-align:right;padding:2px 4px}
+.sw4 th{white-space:nowrap;padding:2px 3px}.sw4 td{padding:var(--p) 3px}.sw4 td:first-child{width:80px!important}.swt td:nth-child(n+3),.kt td:nth-child(n+2){text-align:right}.swt td:first-child{width:86px}
+.mh{font-weight:800;font-size:14.5px;margin:12px 0 2px}
+.dw{display:flex;align-items:center;gap:12px;margin:0 0 2px}.dw b{font-size:48px;line-height:1;letter-spacing:-.04em}.dw span{font-size:14.5px;line-height:1.3;font-weight:500}
+.ls td.t{font-family:Inter!important}.s3{display:grid;grid-template-columns:42px 1fr auto;gap:10px;padding:5px 0;border-bottom:1px solid #1A161222;font-size:14.5px;line-height:1.3;align-items:center}.s3 .no{font-size:26px;font-weight:900}
+.row{margin-top:auto;padding-top:13px;gap:44px} footer{margin-top:auto;font-size:12px;line-height:1.4;color:#1A1612!important}footer *{color:#1A1612!important}
+.ls th,.ls th small{color:#1A1612}.ed td{padding:{ED}px 3px;font-size:14px}.ed th{padding:2px 3px}
+.tm small{font-size:.62em}.hd{display:flex;gap:22px;align-items:flex-start}.tm{display:grid;grid-template-columns:auto auto;column-gap:12px;align-items:center;justify-content:start}.tm>:first-child{grid-row:1/3}.tm h1,.hd .tag{margin-top:0}.top{align-items:stretch!important;padding-bottom:0!important;gap:24px}.top .ls{margin-bottom:10px}.hd{align-items:stretch!important}.tm{grid-template-rows:auto 1fr;height:100%}.tm>:first-child{grid-row:1!important}.tm h1{padding-top:8px}.rec{grid-column:2;align-self:center;white-space:nowrap;font-size:21px;font-weight:700;text-align:center;padding-right:.4em;line-height:1}
+sup{font-size:.68em;font-weight:700;line-height:0;margin:0 1px}.sum{display:flex;align-items:center;gap:6px;padding-top:4px}.sum img{margin:-6px 0 -8px -14px}.sum .story{padding:0 0 3px}.ch{display:grid;grid-template-columns:70px 1fr {LW}px 1fr 70px;align-items:center;font-size:14.5px;height:{CH}px}.ch b{text-align:center;white-space:nowrap}.ch span{text-align:center;white-space:nowrap}.ch>i{line-height:1.3!important}.ch i{font-style:normal;font-weight:700;text-align:center;border-radius:4px;line-height:1.38}.ch.r-fo{grid-template-columns:70px minmax(0,1fr) 90px minmax(0,1fr) 70px}.ch u{display:block}.r-fo b{letter-spacing:-.02em}.gt{font-size:13px;font-weight:800;text-align:center;height:19px;line-height:21px}.ch .w{padding:0 7px}.ch>i{margin:0 7px 0 3px}.ch>i:last-child{margin:0 3px 0 7px}.hd2,.hd2 *{font-size:13px;font-weight:800}.cg{border-top:1.5px solid #1A1612;padding:{CP}px 0}.fn{font-size:12px;text-align:right;line-height:1.3;margin-top:2px}.n4 td{padding-left:0!important;padding-right:0!important}
+.g4 td{padding:{GP}px 3px;font-size:14.5px}.gn{display:inline-flex;align-items:center;gap:5px;font-weight:700!important}.gn img{margin:-9px 0}.n4 td:nth-child(n+2){letter-spacing:-.02em}.g4 td:nth-child(n+2){font-weight:700}.g4 td span{font-weight:500}.gx{font-size:17px}.ex{font-size:13px;margin-top:4px}"""
+    css = css.replace("{ED}", "2.3" if ot else "4.3").replace("{GP}", "1.5" if ot else "2.4").replace("{LW}", "140").replace("{CH}", "18.4" if ot else "20.6").replace("{CP}", "2")
+    return f"""<!doctype html><html><head><meta charset="utf-8"><style>{css}</style></head><body><div class="page">
+  <div class="mast"><div class="wmk">{brand.brand_html(40, "hockey", tagline=True, word=24)}</div><div class="dateline" style="letter-spacing:0;font-size:16px">{DATELINE.title()}</div>{brand.handles_html()}</div>
+  <header class="top"><div class="hd" style="--h1:{(36 if ot else 43) if len(W[0]+L[0]) + 5*bool(FINAL_TAG) > 16 else 46}px">{tm(W, ",")}{tm(L, f'<small> ({FINAL_TAG})</small>' if FINAL_TAG else "")}</div>
+   <table class="ls"><tr><th></th><th>1</th><th>2</th><th>3</th>{"<th>OT</th>" if ot else ""}<th>F</th><th>Shots</th><th>xG</th></tr>
+   <tr><td class="t" style="color:{AC}">{A}</td>{"".join(f"<td>{v}</td>" for v in ls[aid][:4 if ot else 3])}<td class="f">{F["A"]["score"]}</td><td>{F["A"]["sog"]}</td><td>{XGA:.2f}</td></tr>
+   <tr><td class="t" style="color:{HC}">{H}</td>{"".join(f"<td>{v}</td>" for v in ls[hid][:4 if ot else 3])}<td class="f">{F["H"]["score"]}</td><td>{F["H"]["sog"]}</td><td>{XGH:.2f}</td></tr></table></header>
+  <script>{{const t=document.querySelector(".top"),h=t.firstElementChild;let s=parseFloat(h.style.getPropertyValue("--h1"));while(t.scrollWidth>t.clientWidth&&s>28)h.style.setProperty("--h1",(s-=.5)+"px")}}</script>
+  <div class="sum">{brand.team_logo("nhl", W[3], 74)}<div><div class="story">{story}</div><div class="body">{body}</div></div></div>
+  <div class="row"><div class="panel" style="flex:0 0 592px"><div class="ph"><h2>How it swung</h2><em>Win chance after every goal</em></div>{swing4()}</div>
+   <div class="panel" style="flex:1"><div class="ph"><h2>Deserve to win</h2></div>
+    <div class="dw"><b style="color:{fav[1]}">{round(max(dw, 100-dw))}%</b><span><b style="font-size:14.5px;letter-spacing:0;color:{fav[1]}">{fav[0]}</b>, based on xG<br>Shaded = likeliest winning score · box = {"tied before the shootout" if F["outcome"] == "SO" else "real final"}</span></div>{grid4(476)}<div class="fn">Simulated scores</div></div></div>
+  <div class="row" style="gap:28px"><div class="panel" style="flex:0 0 {652 if ot else 700}px"><div class="ph"><h2>Where they scored</h2><em>Shading = xG · number = goal · ring = high-quality chance kept out</em></div>{rink4()}</div>
+   <div class="panel" style="flex:1;min-width:0"><div class="ph"><h2>The chances</h2><em>90th = better than 90% of games</em></div>{ET}</div></div>
+  <div class="row"><div class="panel" style="flex:1"><div class="ph"><h2>Every shot, in order</h2><em><b>G</b> goal · <svg width="11" height="10"><polygon points="5.5,0.5 0.5,9.5 10.5,9.5" fill="#1A1612"/></svg> high-quality chance · dot = any other try · shaded = power play · right: xG</em></div>{seq_svg()}</div></div>
+  <div class="row"><div class="panel" style="flex:1"><div class="ph"><h2>Three stars</h2><em>By Game Score</em></div>{stars}</div>
+   <div class="panel" style="flex:0 0 {620 if NCOL > 3 else 560}px"><div class="ph"><h2>Goaltenders</h2><em>Season rank: {NGOAL} goalies, 10+ starts</em></div>{G4}</div></div>
+  <footer><div><b>xG</b>: the goals an average team scores on those shots, empty net left out. <b>Deserve to win</b>: every shot replayed at its xG; ties go to overtime. <b>Inner slot</b>: the dashed box, 20 feet out from the net.<br><sup>1</sup>No empty net. <sup>2</sup>15%+ to score. <sup>3</sup>Shots within {gamedata.FO_DIRECT} seconds by the team that won the draw. Win impact is their effect on Deserve to win. <sup>4</sup>Goals saved above expected. Data: NHL play-by-play.</div></footer>
 </div></body></html>"""
 
 
-# pregame home chance as the swing chart prints it at puck drop (within a point of even it reads 50%)
-_pre_h = 50 if abs(F["pre_home"] - .5) * 100 < 1 else round(100 * F["pre_home"])
+# pregame home chance as the swing chart prints it at puck drop (the card's own number; with no card row, within a point of even reads 50%)
+_pre_h = 50 if not F["pre_from_card"] and abs(F["pre_home"] - .5) * 100 < 1 else round(100 * F["pre_home"])
 
 
 def facts():
@@ -621,20 +584,24 @@ def facts():
             "goals": [{"time": clock(m), "team": F["ab"][g["team"]], "scorer": F["full"](g["scorer"]), "tag": g["tag"].strip()}
                       for (m, _), g in zip(GOALS, F["goals"])],
             "shots_on_goal": {AP: F["A"]["sog"], HP: F["H"]["sog"]}, "unblocked_shots": {AP: len(SA), HP: len(SH)},
-            "xg_all": {AP: round(XGA, 2), HP: round(XGH, 2)},
+            "xg_no_empty_net": {AP: round(XGA, 2), HP: round(XGH, 2)}, "empty_net_goals": {AP: ENG[A], HP: ENG[H]},
+            "story_on_graphic": dict(zip(("headline", "sentence"), headline()[2:])),
             "xg_5v5": {AP: round(sum(x[3] for x in F["SA"] if x[4] == "5v5"), 2), HP: round(sum(x[3] for x in F["SH"] if x[4] == "5v5"), 2)},
             "deserve_to_win_pct": {AP: DTW_A, HP: round(100 - DTW_A, 1)},
             "pregame_win_chance_pct": {AP: 100 - _pre_h, HP: _pre_h},   # as printed on the chart's puck-drop row
-            "loser_peak_win_chance": {"pct": round(peak * 100), "when": left_txt(peak_m)},
+            "pregame_source": "card" if F["pre_from_card"] else "v2",   # live.py takes it out before the copy writer
+            # only a true high for the whole game, puck drop included, is called a peak
+            **({"loser_peak_win_chance": {"pct": round(peak * 100), "when": left_txt(peak_m)}} if peak > PRE_L else
+               {"loser_never_topped_its_pregame_win_chance_pct": round(PRE_L * 100)}),
             "win_chance_after_each_goal_home_pct": [round(wp_at(m + .02) * 100) for m, _ in GOALS],
             "offensive_zone_time_pct": {AP: round(OZ_A), HP: round(100 - OZ_A)},
             "faceoffs_won": {AP: F["fo_wins"][aid], HP: F["fo_wins"][hid]},
-            "faceoff_impact_win_chance_points_to_away": round(FO_IMP_A, 1),
+            "faceoff_impact_win_chance_points_to_away": round(-F["fo_direct_home"] * 100, 1),
             "power_plays_goals": {AP: f"{F['ppo'][aid]} ({F['ppg'][aid]})", HP: f"{F['ppo'][hid]} ({F['ppg'][hid]})"},
             "goalies": {F["ab"][t]: [{"name": g["name"], "saves": g["saves"], "shots": g["sa"], "gsax": round(g["gsax"], 2),
                                        "pctile_vs_nhl_starts": g["pct"]} for g in F["goalies"][t]] for t in F["goalies"]},
             "three_stars_by_game_score": [{"name": s_["name"], "team": F["ab"][s_["team"]], "game_score": round(s_["gs"], 2),
-                                           "line": star_note(s_)} for s_ in F["stars"][:3]],
+                                           "line": star_note(s_).replace("GSAE", "goals saved above expected")} for s_ in F["stars"][:3]],
             "automatic_copy": {k: COPY[k] for k in ("fine_print", "calls", "vt", "verdict")}}
 
 
@@ -642,13 +609,19 @@ if __name__ == "__main__":
     if "--facts" in sys.argv:
         print(json.dumps(facts(), ensure_ascii=False, default=str)); sys.exit()
     OUT.parent.mkdir(exist_ok=True)
-    h = OUT.with_suffix(".html"); h.write_text(page())
-    subprocess.run(["google-chrome", "--headless=new", "--no-sandbox", "--disable-gpu", "--hide-scrollbars",
-                    "--force-device-scale-factor=2", "--window-size=1200,2200", f"--screenshot={OUT}", h.as_uri()],
-                   check=True, capture_output=True)
-    # the page grows with its content; trim the empty paper below the footer (always at least 1640 css px tall)
     from PIL import Image, ImageChops
-    im = Image.open(OUT).convert("RGB")
-    bbox = ImageChops.difference(im, Image.new("RGB", im.size, (0xF4, 0xEF, 0xE6))).getbbox()
-    im.crop((0, 0, im.width, min(im.height, max(3280, (bbox[3] + 22) if bbox else 3280)))).save(OUT)
-    print("wrote", OUT)
+    h, html = OUT.with_suffix(".html"), page()
+    for z in (1, .98, .96, .94, .92, .9, .87, .84):   # 8.5 x 11 always: a very busy game is drawn slightly smaller, never on a longer page
+        h.write_text(html.replace("</style>", f".page{{zoom:{z};width:{1200 / z:.1f}px;height:{1553 / z:.1f}px}}</style>", 1) if z < 1 else html)
+        subprocess.run(["google-chrome", "--headless=new", "--no-sandbox", "--disable-gpu", "--hide-scrollbars",
+                        "--force-device-scale-factor=2", "--window-size=1200,2200", f"--screenshot={OUT}", h.as_uri()],
+                       check=True, capture_output=True)
+        im = Image.open(OUT).convert("RGB")
+        box = ImageChops.difference(im, Image.new("RGB", im.size, (0xF4, 0xEF, 0xE6))).getbbox()
+        if box and box[3] <= 3100: break
+    im.crop((0, 0, 2400, min(im.height, max(3106, box[3] + 12 if box[3] > 3100 else 3106)))).save(OUT)
+    print("wrote", OUT, f"(drawn at {z:.0%})" if z < 1 else "")
+    if "--cards" in sys.argv:   # the four phone cards, from this same run so every number matches the page
+        sys.path.insert(0, str(ROOT))
+        from visual.phone import nhl_recap_cards, recap_cards
+        recap_cards.attempt(nhl_recap_cards.cards, globals(), OUT.with_name(OUT.stem + "_cards.json"))

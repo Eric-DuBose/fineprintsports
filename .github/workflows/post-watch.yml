@@ -1,0 +1,53 @@
+# Post watch (social/watch.py): every 15 minutes while posts are due, checks what should have gone out against what did, for
+# NHL, NBA and NFL on X and Bluesky. While something is wrong it keeps one GitHub issue open ("Posts at risk or missing"),
+# assigned to Eric, and comments only when the list changes; it closes the issue when everything is out.
+# Reads files only: posts nothing, makes no paid calls, never touches the X sign-in.
+name: Post watch
+on:
+  schedule:
+    - cron: "12,27,42,57 15-23 * * *"   # 10 AM to 7 PM ET (EST)
+    - cron: "12,27,42,57 0-8 * * *"     # 7 PM to 4 AM ET (EST)
+    - cron: "30 13 * * *"               # 8:30 AM ET: the morning after
+  workflow_dispatch:
+  pull_request:
+    paths: ["social/watch.py", "social/fresh.py", ".github/workflows/post-watch.yml"]
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: post-watch-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q pandas==2.2.3
+      - name: Compare what was due with what went out
+        id: w
+        run: |
+          python social/watch.py --report "$RUNNER_TEMP/report.md" && echo "ok=1" >> "$GITHUB_OUTPUT" || true
+          test -f "$RUNNER_TEMP/report.md"
+      - name: Open, update or close the alert
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OK: ${{ steps.w.outputs.ok }}
+        run: |
+          F="$RUNNER_TEMP/report.md"; R="repos/$GITHUB_REPOSITORY"; T="Posts at risk or missing"
+          N=$(gh api "$R/issues?state=open&creator=github-actions%5Bbot%5D&per_page=50" --jq "[.[]|select(.title==\"$T\")][0].number // empty")
+          if [ "$OK" = 1 ]; then
+            [ -z "$N" ] || { gh api "$R/issues/$N/comments" -f body="All clear: everything due is out." >/dev/null; gh api -X PATCH "$R/issues/$N" -f state=closed >/dev/null; }
+            exit 0
+          fi
+          if [ -z "$N" ]; then
+            gh api "$R/issues" -f title="$T" -F body=@"$F" -f "assignees[]=$GITHUB_REPOSITORY_OWNER" --jq .html_url
+          elif [ "$(gh api "$R/issues/$N" --jq .body | tr -d '\r')" != "$(cat "$F")" ]; then
+            gh api -X PATCH "$R/issues/$N" -F body=@"$F" >/dev/null
+            gh api "$R/issues/$N/comments" -F body=@"$F" --jq .html_url
+          fi
+          exit 1   # a red run too, so it is never missed

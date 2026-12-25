@@ -18,7 +18,8 @@ const posts = defineCollection({
   }),
 });
 
-// Model whitepapers ("Methods"). One Markdown file per model in src/content/methods/; equations in $...$ / $$...$$ (KaTeX).
+// Short public explanations of each model ("the short version"). Shown at the top of the model's page; the full
+// technical paper follows. Which page carries which file is set in src/data/models.mjs.
 const methods = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/methods" }),
   schema: z.object({
@@ -31,4 +32,18 @@ const methods = defineCollection({
   }),
 });
 
-export const collections = { posts, methods };
+// The full technical papers, read straight from docs/ so the repo keeps one copy: docs/whitepapers/*.md,
+// docs/whitepapers/review/*.md and docs/models/CHANGELOG.md. They have no front matter; titles and tiers come
+// from src/data/models.mjs. Links between papers are rewritten to site URLs by remarkPapers (same file).
+const papers = defineCollection({
+  loader: glob({ pattern: ["whitepapers/**/*.md", "models/CHANGELOG.md"], base: "../docs" }),
+  schema: z.object({}).passthrough(),
+});
+
+// One overview per sport (/<sport>/models/): how the numbers fit together, notation, how we test, results at a glance.
+const guides = defineCollection({
+  loader: glob({ pattern: "*.md", base: "./src/content/model-guides" }),
+  schema: z.object({ title: z.string(), dek: z.string(), updated: z.coerce.date() }),
+});
+
+export const collections = { posts, methods, papers, guides };

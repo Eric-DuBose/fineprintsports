@@ -1,0 +1,12 @@
+{
+  "x": "https://x.com/i/status/2134529109946470505",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n53dt2b4ga2z",
+  "updated_at": "2026-12-20T05:59:34.278162+00:00",
+  "copy_editor": {
+    "verdict": "PASS",
+    "problems": [],
+    "before": "Sharks 2, Canucks 1\n\nVancouver took 28 shots to San Jose's 21. San Jose still had the better chances. Open it to see Vancouver's win chance peak late in the second.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #TheFutureIsTeal #Canucks",
+    "after": "Sharks 2, Canucks 1\n\nVancouver took 28 shots to San Jose's 21. San Jose still had the better chances. Open it to see Vancouver's win chance peak late in the second.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #TheFutureIsTeal #Canucks",
+    "model": "claude-sonnet-5-5"
+  }
+}

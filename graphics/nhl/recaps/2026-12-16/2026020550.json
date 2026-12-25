@@ -1,0 +1,113 @@
+{
+ "text": "Sharks 4, Golden Knights 3 (SO)\n\nVegas had 33 shots to San Jose's 18 and an 82% win chance with 0:42 left in the second. The graphic tracks every swing.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #TheFutureIsTeal #VegasBorn",
+ "text_bsky": "Sharks 4, Golden Knights 3 (SO)\n\nVegas had 33 shots to San Jose's 18 and an 82% win chance with 0:42 left in the second. The graphic tracks every swing.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #TheFutureIsTeal #VegasBorn",
+ "alt": "Recap graphic for Sharks vs Golden Knights. Vegas had 33 shots on goal to San Jose's 18 and led expected goals 3.26 to 1.77. Vegas's win chance peaked at 82% with 0:42 left in the second. Deserve to Win gives Vegas 75.8% and San Jose 24.2%. Hill made 15 saves on 18 shots, Askarov made 30 on 33.",
+ "game_id": "2026020550",
+ "png": "2026020550.png",
+ "facts": {
+  "game_id": 2026020550,
+  "final": "Sharks 4, Golden Knights 3 (SO)",
+  "winner": "San Jose",
+  "loser": "Vegas",
+  "home": "Vegas",
+  "away": "San Jose",
+  "game_of_the_night": false,
+  "records_after": {
+   "San Jose": "17-18-3, 37 pts",
+   "Vegas": "19-8-8, 46 pts"
+  },
+  "shots_on_goal": {
+   "San Jose": 18,
+   "Vegas": 33
+  },
+  "unblocked_shots": {
+   "San Jose": 27,
+   "Vegas": 51
+  },
+  "xg_all": {
+   "San Jose": 1.77,
+   "Vegas": 3.26
+  },
+  "xg_5v5": {
+   "San Jose": 1.38,
+   "Vegas": 2.03
+  },
+  "deserve_to_win_pct": {
+   "San Jose": 24.2,
+   "Vegas": 75.8
+  },
+  "pregame_win_chance_pct": {
+   "San Jose": 32,
+   "Vegas": 68
+  },
+  "loser_peak_win_chance": {
+   "pct": 82,
+   "when": "0:42 left in the second"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   80,
+   67,
+   80,
+   64,
+   81,
+   62
+  ],
+  "offensive_zone_time_pct": {
+   "San Jose": 42,
+   "Vegas": 58
+  },
+  "faceoffs_won": {
+   "San Jose": 18,
+   "Vegas": 23
+  },
+  "faceoff_impact_win_chance_points_to_away": -8.3,
+  "power_plays_goals": {
+   "San Jose": "1 (1)",
+   "Vegas": "3 (2)"
+  },
+  "goalies": {
+   "VGK": [
+    {
+     "name": "A. Hill",
+     "saves": 15,
+     "shots": 18,
+     "gsax": -1.23,
+     "pctile_vs_nhl_starts": 19
+    }
+   ],
+   "SJS": [
+    {
+     "name": "Y. Askarov",
+     "saves": 30,
+     "shots": 33,
+     "gsax": 0.26,
+     "pctile_vs_nhl_starts": 54
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Ivar Stenberg",
+    "team": "SJS",
+    "game_score": 1.4,
+    "line": "2 assists, 0.00 individual xG, 0 shots"
+   },
+   {
+    "name": "Trevor Connelly",
+    "team": "VGK",
+    "game_score": 1.27,
+    "line": "1 goal, 0.80 individual xG, 7 shots"
+   },
+   {
+    "name": "Braeden Bowman",
+    "team": "VGK",
+    "game_score": 1.18,
+    "line": "2 assists, 0.07 individual xG, 1 shot"
+   }
+  ]
+ },
+ "headline": "Sharks 4, Golden Knights 3 (SO)",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude"
+}

@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2133594996863648072",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4uufrorju2v",
+  "updated_at": "2026-12-17T16:07:44.708747+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Claim that Boston's seven straight wins is the hottest run in the league is shaky. San Antonio has won six straight with a 23-5 record, and the facts list Boston as hottest, but 'hottest run in the league' reads as an overreach beyond W7 being the longest streak shown.",
+      "Story just restates the leaders already in the headline graphic and facts (East and West leader sentence), which is generic filler rather than a hook.",
+      "Calling Boston the 'Celtics' is fine, but the second sentence adds nothing beyond the standings table."
+    ],
+    "before": "NBA standings through Dec 16\n\nThe Celtics have won seven straight, the hottest run in the league right now. Boston leads the East, and San Antonio leads the West.\n\n#FinePrintSports #NBA #DifferentHere #PorVida",
+    "after": "NBA standings through Dec 16\n\nBoston has won seven straight, the longest active streak in the league. San Antonio has the best record in the NBA at 23-5.\n\n#FinePrintSports #NBA #DifferentHere #PorVida",
+    "model": "claude-sonnet-5-5"
+  }
+}

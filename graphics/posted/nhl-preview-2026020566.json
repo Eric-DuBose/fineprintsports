@@ -1,0 +1,78 @@
+{
+  "x": [
+    "https://x.com/i/status/2134085238510817383",
+    "https://x.com/i/status/2134085243913052187",
+    "https://x.com/i/status/2134085249441186048",
+    "https://x.com/i/status/2134085255329964445"
+  ],
+  "x_done": true,
+  "bluesky": [
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4ybbardwn2j",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4ybbbygnv2v",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4ybbd3uml2d",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4ybbe7fhp2n"
+  ],
+  "bsky_refs": [
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4ybbardwn2j",
+      "cid": "bafyreieejh3j72wa6gzrsuzenccs32h5cuffqeyql5iduamng5uar6vvim"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4ybbbygnv2v",
+      "cid": "bafyreigjeu4fep7qowvm4kgjgign2ibdx27motn5h57eb4z6qzeslsoaki"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4ybbd3uml2d",
+      "cid": "bafyreif6aigdqhdgfjp4p65cufrnu3xlvuo7uzdniws2d5zjej53nfp5cq"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4ybbe7fhp2n",
+      "cid": "bafyreietnjrtka4gvoeifrvs323zi72f6n7oqg32gyxh6zzoyyk4ohqfqe"
+    }
+  ],
+  "bluesky_done": true,
+  "updated_at": "2026-12-19T00:35:54.089901+00:00",
+  "copy_editor": [
+    {
+      "verdict": "FIX",
+      "problems": [
+        "The graphic shows OUR PICK Vegas 66% and a projected final score of Vegas 3, NY Islanders 2. The thread rules say captions must not name a pick, favorite, odds, win chance, projected score or the model. The story itself does not name any of these, so it does not break the rule. The graphic does, which is a problem for the graphics desk to look at, not for the caption.",
+        "The story line is clear but repeats the headline (23 extra goals) and the graphic body (23.3 more than an average goalie, most in the NHL, Vegas winless in 3). It also repeats the game and start time, which the head and card already give. Cutting the repeats and adding the one checkable fact from the stakes (the Rangers race) gives a better hook.",
+        "The phrase 'saved 23.3 more goals than an average goalie would' is model-flavored. 'Goals saved above average' is jargon-adjacent, but the card headline uses it. A plain version is fine.",
+        "Dec 18 is early season, so standings talk must be positioning. 'Past the Rangers into 3rd in the Metro if the Rangers lose' is stated as a conditional and is fine."
+      ],
+      "before": "🧵 1/4\nIslanders at Vegas, 10:00 PM ET at T-Mobile Arena. The Islanders' goalies have saved 23.3 more goals than an average goalie would, most in the NHL. Vegas is winless in 3.\n#Isles #VegasBorn #NHL",
+      "after": "🧵 1/4\n\nThe Islanders' goalies have saved 23 more goals than an average goalie would, most in the NHL. A point tonight would move them past the Rangers into 3rd in the Metro if the Rangers lose.\n\n#Isles #VegasBorn #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "FIX",
+      "problems": [
+        "Story says Vegas has \"drawn 24 more penalties than it has taken\" but the graphic and facts say power plays drawn minus given. It repeats the headline (24 more power plays than penalties), which the rules say not to do.",
+        "The story picks two Islanders stats (2-9-3 allowing first, 4 wins after trailing) that the card's headline and subhead do not feature, so it does not match the graphic's hook. The subhead's real hook is the Islanders at -6 (21st) and Vegas +12 in the 3rd period (4th)."
+      ],
+      "before": "🧵 2/4\nVegas has drawn 24 more penalties than it has taken, the most in the NHL. The Islanders are 2-9-3 when they allow the first goal, 29th, and have 4 wins after trailing, 30th.\n#Isles #VegasBorn #NHL",
+      "after": "🧵 2/4\n\nThe Islanders are 2-9-3 when they allow the first goal, 29th in the NHL. Vegas is +12 in the 3rd period, 4th in the league.\n\n#Isles #VegasBorn #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "FIX",
+      "problems": [
+        "\"Saved the most goals above average\" is a model-style stat phrase a casual fan may not parse; plainer wording is better.",
+        "Story restates the standings table (ranks) instead of giving one hook; the graphic's own hook is Vegas gets the shots while the Islanders' goalies are 1st in saves.",
+        "\"Vegas's\" and the second sentence run long and cram two ranks, which takes a second read.",
+        "Preview rules say no pick or model mention; the story is fine there, but it should stay neutral and simple."
+      ],
+      "before": "🧵 3/4\nAt 5-on-5, Vegas is 9th in shot share and the Islanders 21st. The Islanders' goalies have saved the most goals above average in the NHL, and their share of goals ranks 13th to Vegas's 18th.\n#Isles #VegasBorn #NHL",
+      "after": "🧵 3/4\n\nVegas takes more of the 5-on-5 shots, 9th in the league to the Islanders' 21st. But the Islanders have the NHL's top-ranked goalies in saves, and their goal share is 13th to Vegas's 18th.\n\n#Isles #VegasBorn #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "PASS",
+      "problems": [],
+      "before": "🧵 4/4\nVegas's power play is 2nd in the league. The Islanders' kill is 7th for the season but 74% over the last 10. At the other end, the Islanders' power play is 30th and Vegas's kill is 11th.\n#Isles #VegasBorn #NHL",
+      "after": "🧵 4/4\nVegas's power play is 2nd in the league. The Islanders' kill is 7th for the season but 74% over the last 10. At the other end, the Islanders' power play is 30th and Vegas's kill is 11th.\n#Isles #VegasBorn #NHL",
+      "model": "claude-sonnet-5-5"
+    }
+  ]
+}

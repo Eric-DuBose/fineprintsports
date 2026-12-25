@@ -1,0 +1,114 @@
+{
+ "text": "Sharks 5, Canucks 2\n\nVancouver had 63% of the offensive zone time and 52 shot attempts to San Jose's 32. San Jose scored five anyway. The graphic breaks down the rest.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Canucks #TheFutureIsTeal",
+ "text_bsky": "Sharks 5, Canucks 2\n\nVancouver had 63% of the offensive zone time and 52 shot attempts to San Jose's 32. San Jose scored five anyway. The graphic breaks down the rest.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Canucks #TheFutureIsTeal",
+ "alt": "Recap graphic for Canucks 2, Sharks 5, won by San Jose. Deserve to Win meter: Vancouver 65.2%, San Jose 34.8%. Expected goals: Vancouver 3.37, San Jose 2.79. Shots on goal: Vancouver 31, San Jose 24. Unblocked shot attempts: Vancouver 52, San Jose 32. Vancouver held 63% of offensive zone time. K. Lankinen saved 19 of 23, 1.5 goals worse than expected.",
+ "game_id": "2026020535",
+ "png": "2026020535.png",
+ "facts": {
+  "game_id": 2026020535,
+  "final": "Canucks 2, Sharks 5",
+  "winner": "San Jose",
+  "loser": "Vancouver",
+  "home": "San Jose",
+  "away": "Vancouver",
+  "game_of_the_night": false,
+  "records_after": {
+   "Vancouver": "7-27-2, 16 pts",
+   "San Jose": "16-18-3, 35 pts"
+  },
+  "shots_on_goal": {
+   "Vancouver": 31,
+   "San Jose": 24
+  },
+  "unblocked_shots": {
+   "Vancouver": 52,
+   "San Jose": 32
+  },
+  "xg_all": {
+   "Vancouver": 3.37,
+   "San Jose": 2.79
+  },
+  "xg_5v5": {
+   "Vancouver": 1.71,
+   "San Jose": 1.57
+  },
+  "deserve_to_win_pct": {
+   "Vancouver": 65.2,
+   "San Jose": 34.8
+  },
+  "pregame_win_chance_pct": {
+   "Vancouver": 33,
+   "San Jose": 67
+  },
+  "loser_peak_win_chance": {
+   "pct": 36,
+   "when": "0:48 left in the first"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   79,
+   65,
+   79,
+   90,
+   98,
+   100,
+   100
+  ],
+  "offensive_zone_time_pct": {
+   "Vancouver": 63,
+   "San Jose": 37
+  },
+  "faceoffs_won": {
+   "Vancouver": 38,
+   "San Jose": 17
+  },
+  "faceoff_impact_win_chance_points_to_away": 12.6,
+  "power_plays_goals": {
+   "Vancouver": "3 (1)",
+   "San Jose": "3 (1)"
+  },
+  "goalies": {
+   "SJS": [
+    {
+     "name": "Y. Askarov",
+     "saves": 29,
+     "shots": 31,
+     "gsax": 1.37,
+     "pctile_vs_nhl_starts": 82
+    }
+   ],
+   "VAN": [
+    {
+     "name": "K. Lankinen",
+     "saves": 19,
+     "shots": 23,
+     "gsax": -1.54,
+     "pctile_vs_nhl_starts": 15
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Ivar Stenberg",
+    "team": "SJS",
+    "game_score": 2.17,
+    "line": "1 goal, 1 assist, 0.35 individual xG, 3 shots"
+   },
+   {
+    "name": "Will Smith",
+    "team": "SJS",
+    "game_score": 2.0,
+    "line": "2 goals, 0.70 individual xG, 3 shots"
+   },
+   {
+    "name": "Macklin Celebrini",
+    "team": "SJS",
+    "game_score": 1.89,
+    "line": "2 assists, 0.35 individual xG, 3 shots"
+   }
+  ]
+ },
+ "headline": "Sharks 5, Canucks 2",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude"
+}

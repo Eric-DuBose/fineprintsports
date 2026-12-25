@@ -1,0 +1,15 @@
+{
+  "x": "https://x.com/i/status/2135606042549530720",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5csx5xpcp2t",
+  "updated_at": "2026-12-23T05:18:56.908060+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "\"Vegas never topped that during the game\" is true only because Vegas started at 58% and fell after the first goal. A casual fan needs a second read to see it, and it adds nothing.",
+      "The story has no clear takeaway. The strongest checkable hook is that the underdog Ducks never trailed after Gauthier's two first-period goals. The graphic headline supports this."
+    ],
+    "before": "Ducks 3, Golden Knights 1\n\nOur model had Vegas at 58% before puck drop. Vegas never topped that during the game. Cutter Gauthier scored twice in the first period.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #VegasBorn #FlyTogether",
+    "after": "Ducks 3, Golden Knights 1\n\nVegas was the 58% favorite by our model. Cutter Gauthier scored twice in the first period and the Ducks never trailed.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #VegasBorn #FlyTogether",
+    "model": "claude-sonnet-5-5"
+  }
+}

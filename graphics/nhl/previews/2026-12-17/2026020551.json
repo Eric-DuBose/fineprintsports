@@ -1,0 +1,122 @@
+{
+ "game_id": 2026020551,
+ "date": "2026-12-17",
+ "game": "STL@BOS",
+ "start_utc": "2026-12-18 00:00:00+00:00",
+ "posts": [
+  {
+   "png": "out/preview/2026-12-17_STL_at_BOS/inventory/01_pick.png",
+   "text": "🧵 1/4\nBlues at Bruins, 7:00 PM ET at TD Garden. Boston has scored 11 more goals than its chances usually produce and is 4-6 in its last 10. St. Louis won 4-1 when they met on Oct 29.\n#STLBlues #NHLBruins #NHL",
+   "text_bsky": "🧵 1/4\nBlues at Bruins, 7:00 PM ET at TD Garden. Boston has scored 11 more goals than its chances usually produce and is 4-6 in its last 10. St. Louis won 4-1 when they met on Oct 29.\n#STLBlues #NHLBruins #NHL",
+   "alt": "Pick card for St. Louis at Boston. Boston has scored 11.2 more goals than its chances usually produce this season. Boston is 4-6 in its last 10 and St. Louis is 4-5-1."
+  },
+  {
+   "png": "out/preview/2026-12-17_STL_at_BOS/inventory/08_little.png",
+   "text": "🧵 2/4\nSt. Louis is 13-0-0 when it leads after two periods, best in the NHL. The Blues are 4-8-2 on the road, 30th. Boston is 5-1-1 in one-goal games, 4th.\n#STLBlues #NHLBruins #NHL",
+   "text_bsky": "🧵 2/4\nSt. Louis is 13-0-0 when it leads after two periods, best in the NHL. The Blues are 4-8-2 on the road, 30th. Boston is 5-1-1 in one-goal games, 4th.\n#STLBlues #NHLBruins #NHL",
+   "alt": "Eight season stats with league ranks. St. Louis is 13-0-0 when leading after two periods, 1st, 4-8-2 on the road, 30th, and +7 in the first five minutes, 2nd. Boston is +13 in the third period, 3rd, 5-1-1 in one-goal games, 4th, and has drawn 15 fewer power plays than it has given, 28th."
+  },
+  {
+   "png": "out/preview/2026-12-17_STL_at_BOS/inventory/05_ladder.png",
+   "text": "🧵 3/4\nBoston's goalies have saved 10 more goals than an average goalie would on the same shots, 3rd in the league. St. Louis gets 47% of 5-on-5 shots, 27th, but 52% of the high-quality ones, 11th.\n#STLBlues #NHLBruins #NHL",
+   "text_bsky": "🧵 3/4\nBoston's goalies have saved 10 more goals than an average goalie would on the same shots, 3rd in the league. St. Louis gets 47% of 5-on-5 shots, 27th, but 52% of the high-quality ones, 11th.\n#STLBlues #NHLBruins #NHL",
+   "alt": "League ranks out of 32 for both teams. Boston's goalies are 3rd in goals saved compared with average, at plus 10.1. St. Louis is 19th at minus 1.6, 27th in 5-on-5 shot share and 11th in high-quality shot share."
+  },
+  {
+   "png": "out/preview/2026-12-17_STL_at_BOS/inventory/06_special.png",
+   "text": "🧵 4/4\nBoston's power play has scored on 32% of chances over the last 10 games. The Blues have killed 58% over that stretch and rank 19th on the season. St. Louis's power play is 21st.\n#STLBlues #NHLBruins #NHL",
+   "text_bsky": "🧵 4/4\nBoston's power play has scored on 32% of chances over the last 10 games. The Blues have killed 58% over that stretch and rank 19th on the season. St. Louis's power play is 21st.\n#STLBlues #NHLBruins #NHL",
+   "alt": "Each power play against the penalty kill it meets. Boston's power play is 32% over the last 10 and ranks 12th on the season. St. Louis's kill is 58% over the last 10 and ranks 19th. St. Louis's power play ranks 21st and Boston's kill 13th."
+  }
+ ],
+ "built_utc": "2026-12-17T21:13:40.675011+00:00",
+ "status": "auto",
+ "needs_review": [],
+ "facts": {
+  "pick": "STL 50%",
+  "final": "3-2",
+  "model": "v3"
+ },
+ "copy": {
+  "day": "Thu Dec 17",
+  "through_day": 16,
+  "when": "Tonight · 7:00 PM ET · Boston · ESPN+",
+  "headline": "Boston has scored 11 goals above its chances",
+  "storyline": "Boston has scored 11.2 more goals than its chances usually produce, yet its high-quality shot share over the last 10 games is 34%. St. Louis is 13-0-0 when it leads after two periods.",
+  "stakes": "A point for Boston moves it past Montreal into 4th in the Atlantic. A point for St. Louis moves it past Winnipeg into 6th in the Central.",
+  "context": "<p>Boston is 4-6 in its last 10 and beat Florida 4-3 in overtime Tuesday.</p><p>St. Louis is 4-5-1 in its last 10 and lost in a shootout to Winnipeg Tuesday.</p><p>A point moves Boston past Montreal into 4th in the Atlantic, or St. Louis past Winnipeg into 6th in the Central. St. Louis won 4-1 when they met on Oct 29.</p>",
+  "headline_card": "Boston has scored 11 more goals than its chances were worth.",
+  "v2_pick_line": "Boston is 4-6 in its last 10 and beat Florida 4-3 in overtime Tuesday. St. Louis is 4-5-1 and won 4-1 when the teams met on Oct 29.",
+  "storyline_card": "Boston is 4-6 in its last 10 and beat Florida 4-3 in overtime Tuesday. St. Louis is 4-5-1 and won 4-1 when the teams met on Oct 29.",
+  "xg_title": "Boston has scored 11 goals above its chances",
+  "xg_line": "Boston has scored 11.2 more goals than its chances usually produce. St. Louis is 1.6 above. In December Boston is +5.6 and St. Louis is -3.1.",
+  "little_keys": [
+   "led_after_2",
+   "road",
+   "first5_diff",
+   "p3_diff",
+   "past_reg",
+   "one_goal",
+   "pen_diff",
+   "shg_for"
+  ],
+  "x_thread": [
+   [
+    "pick"
+   ],
+   [
+    "little"
+   ],
+   [
+    "ladder"
+   ],
+   [
+    "special"
+   ]
+  ],
+  "posts": [
+   {
+    "text": "Blues at Bruins, 7:00 PM ET at TD Garden. Boston has scored 11 more goals than its chances usually produce and is 4-6 in its last 10. St. Louis won 4-1 when they met on Oct 29.",
+    "text_bsky": "Blues at Bruins, 7:00 PM ET at TD Garden. Boston has scored 11 more goals than its chances usually produce and is 4-6 in its last 10. St. Louis won 4-1 when they met on Oct 29.",
+    "alt": "Pick card for St. Louis at Boston. Boston has scored 11.2 more goals than its chances usually produce this season. Boston is 4-6 in its last 10 and St. Louis is 4-5-1."
+   },
+   {
+    "text": "St. Louis is 13-0-0 when it leads after two periods, best in the NHL. The Blues are 4-8-2 on the road, 30th. Boston is 5-1-1 in one-goal games, 4th.",
+    "text_bsky": "St. Louis is 13-0-0 when it leads after two periods, best in the NHL. The Blues are 4-8-2 on the road, 30th. Boston is 5-1-1 in one-goal games, 4th.",
+    "alt": "Eight season stats with league ranks. St. Louis is 13-0-0 when leading after two periods, 1st, 4-8-2 on the road, 30th, and +7 in the first five minutes, 2nd. Boston is +13 in the third period, 3rd, 5-1-1 in one-goal games, 4th, and has drawn 15 fewer power plays than it has given, 28th."
+   },
+   {
+    "text": "Boston's goalies have saved 10 more goals than an average goalie would on the same shots, 3rd in the league. St. Louis gets 47% of 5-on-5 shots, 27th, but 52% of the high-quality ones, 11th.",
+    "text_bsky": "Boston's goalies have saved 10 more goals than an average goalie would on the same shots, 3rd in the league. St. Louis gets 47% of 5-on-5 shots, 27th, but 52% of the high-quality ones, 11th.",
+    "alt": "League ranks out of 32 for both teams. Boston's goalies are 3rd in goals saved compared with average, at plus 10.1. St. Louis is 19th at minus 1.6, 27th in 5-on-5 shot share and 11th in high-quality shot share."
+   },
+   {
+    "text": "Boston's power play has scored on 32% of chances over the last 10 games. The Blues have killed 58% over that stretch and rank 19th on the season. St. Louis's power play is 21st.",
+    "text_bsky": "Boston's power play has scored on 32% of chances over the last 10 games. The Blues have killed 58% over that stretch and rank 19th on the season. St. Louis's power play is 21st.",
+    "alt": "Each power play against the penalty kill it meets. Boston's power play is 32% over the last 10 and ranks 12th on the season. St. Louis's kill is 58% over the last 10 and ranks 19th. St. Louis's power play ranks 21st and Boston's kill 13th."
+   }
+  ],
+  "hashtags": "#STLBlues #NHLBruins",
+  "written_by": "claude-sonnet-5-5",
+  "v2_ladder_title": "Boston's goalies rank 3rd. St. Louis's 19th.",
+  "v2_ladder_line": "Boston's goalies have saved 10 more goals than average, 3rd. St. Louis gets 47% of the 5-on-5 shots, 27th.",
+  "v2_little_title": "St. Louis is 13-0-0 when leading after two",
+  "v2_little_line": "The Blues are 4-8-2 on the road, 30th. Boston has drawn 15 fewer power plays than it has taken penalties, 28th.",
+  "v2_finish_title": "Boston is 11 goals above its chances",
+  "v2_finish_line": "Goals scored minus the goals their chances usually produce, month by month. Boston is +6.6 in October and +5.6 in December.",
+  "v2_funnel_title": "Blues get better looks. Boston scores more.",
+  "v2_funnel_line": "Both teams take about 31 shot attempts a game at 5-on-5. St. Louis makes 4.4 high-quality shots a game to Boston's 3.7, and Boston scores 2.27 goals to 2.14.",
+  "v2_special_title": "St. Louis has killed 58% of penalties lately",
+  "v2_special_line": "Boston's power play is at 32% over the last 10. The Blues' kill is at 58% (19th on the season). St. Louis's power play is 21st, Boston's kill 13th.",
+  "v2_goalies_title": "Hofer has saved 5.9 more than average lately",
+  "v2_goalies_line": "Hofer has saved 5.9 more goals than an average goalie would on the same shots over his last 10 starts. Swayman is at minus 4.3. Neither start is confirmed.",
+  "card2_title": "",
+  "card2_line": "",
+  "card3_title": "",
+  "card3_line": "",
+  "card4_title": "",
+  "card4_line": "",
+  "card5_title": "",
+  "card5_line": ""
+ }
+}

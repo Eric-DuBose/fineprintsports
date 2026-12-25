@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2134116377271410946",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4yi6flqmw2c",
+  "updated_at": "2026-12-19T02:39:31.065179+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Brunson's 28 points matches the graphic, but the line only restates box score facts and skips the hook (George's block at 0.4 kept the lead).",
+      "Trae Young's 10 assists and 3 turnovers appear nowhere in the facts or graphic (the graphic shows 13 points and -16% WPA), so they cannot be checked and must be cut.",
+      "Neither sentence tells a casual fan why to open the graphic."
+    ],
+    "before": "Wizards 108, Knicks 105\n\nJalen Brunson scored 28 points for New York. Trae Young had 10 assists and 3 turnovers for Washington.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #ForTheDistrict #NewYorkForever",
+    "after": "Wizards 108, Knicks 105\n\nWashington led 104-101 late. Kyshawn George blocked Jalen Brunson's three with 0.4 seconds left to hold the lead. The Wizards had only a 35% chance before tip.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #ForTheDistrict #NewYorkForever",
+    "model": "claude-sonnet-5-5"
+  }
+}

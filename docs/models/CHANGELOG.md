@@ -18,6 +18,111 @@ Format:
 
 ---
 
+## 2026-12-25 · NHL preview projected final: display rule · PR 132
+- Change: the projected final is one seeded draw from the sims the modeled winner wins by 1 to 3 goals (8 or fewer total),
+  in place of the most common score. Win chances and the score grid are unchanged, so no version bump.
+- Why: Eric (Dec 13): too many previews showed 3-2.
+- Evidence: 17 games on Dec 11 and 12, 3-2 as the pick went from 14 to 3. Exact-score hit chance falls from about 7% to
+  4.5%, picks average about a goal under the model's mean total, and margins of 4 or more never show.
+- Review: Model Reviewer PASS WITH CONDITIONS (code conditions fixed). Eric OK: Dec 14 by card, merge Dec 25.
+- Posts affected: NHL game preview pick card and its alt text.
+- Rolled back if: Eric wants the most common score back.
+
+## 2026-12-24 · NHL recap: puck-drop win chance is the card's posted number · PR 235
+- Change: the recap's live win probability starts from the win chance the Tonight card posted (nhl/game/card_prior.py
+  reads nhl_pregame_ledger.csv) in place of pregame v2. The live model itself is not refit. With no card row it falls
+  back to v2 and prints a warning. Games before 2026-12-26 keep v2, so a rerender never moves a posted recap.
+- Why: Eric (Dec 24). On 90 posted games the recap's underlying number differed from the card by 4 points on average and
+  favored the other team in 14 (as printed: 10 opposite, 8 shown as 50-50).
+- Evidence: live log loss per game-minute, leave one season out, 7,000 games: -3.05e-3 [-4.58, -1.41] against today.
+  2025-26 +0.97e-3 [-2.54, +4.31], 2026-27 -4.25e-3 [-8.67, +0.11]. Refitting the live model on v3.1 numbers added
+  nothing (-3.10e-3), so it was not done. The pooled figure includes seasons v3's inputs were chosen on, so read it as
+  optimistic. Script: nhl/review/recap_prior_review.py.
+- Review: Model Reviewer PASS WITH CONDITIONS; on the two newest seasons alone -0.67e-3 [-3.41, +2.06] (no sign of
+  harm, gain unproven). Start date Dec 26 is the first slate after the merge.
+- Posts affected: NHL game recaps from Dec 26. Eric OK: Dec 24, 11:07 PM ET.
+- Rolled back if: a recap's puck-drop chance ever differs from that day's card, or the next monthly refinement shows the
+  live model worse than with v2 with an interval excluding zero.
+
+## 2026-12-23 · NHL season simulation, playoff strength goalie mix · PR 223
+- Change: a team's playoff strength now uses its goalie mix (each goalie's rating weighted by his share of the last 20 starts) in place of tonight's probable starter. Games past each team's next one already used the mix.
+- Why: Model Reviewer finding 3. One night's backup start moved a team's whole bracket (goalie input gaps up to 0.07 logit, TOR, STL, NYR, CBJ, COL).
+- Evidence: a consistency fix with no fitted parameter. Regular-season playoff odds unchanged on Dec 23 (largest change 0.0 points). Cup odds move up to 0.8 points (UTA 5.5% -> 4.7%, CAR 35.7% -> 36.6%). Tests: tests/test_nhl_season_sim.py, 9 of 9.
+- Site: any Cup chance above 25% now carries a caveat line (never tested past 25%; best-record teams won 2 Cups in 20 seasons). Posts must not use a Cup number above 25% until the 2025-26 playoffs are in the backtest. Site only, nothing posted.
+
+## 2026-12-23 · NHL season simulation: playoff rounds backtested, playoff scale kept at 1, end-of-season strength fixed · PR 223
+- Change: `PO_SCALE` (a multiplier on every playoff game's log odds) added to `nhl/game/season_sim.py` and the browser copy
+  `site/public/app/nhl-sim.js`, exported in playoffs.json, shipped at 1 (no change to any number today). Teams with no
+  regular-season game left now get their strength after all of their games (`placeholders()`); before, they entered the
+  bracket at 0, an average team, on the last mornings of a season. `--backtest` now also scores playoff series and round
+  odds; results file `nhl/game/data/playoff_series.csv` (2021-22 to 2024-25, checked against the standings in the game
+  files) with `nhl/game/fetch_playoffs.py` to pull and check it against the NHL API.
+- Why: Carolina at 36% to win the Cup on Dec 23 looked hot against history. Question: do the playoff odds run hot?
+- Evidence: 60 series from the morning after each regular season: log loss 0.6155 shipped, 0.6931 every series 50/50, 0.6902
+  home ice only (shipped better by 0.078 [0.015, 0.140] over whole seasons). Shrinking playoff games toward 50% lost on unseen
+  seasons: scale 0.7 worse by 0.0137 per series [-0.004, +0.031] and by 0.0039 per team-round on 16 in-season mornings
+  [0.0012, 0.0064 over mornings; -0.0004, +0.0081 over seasons]. Fitted scale 2.0 (top of the grid), 95% likelihood
+  interval 0.7 to past 2; leave one season out picked 1.2 to 2 and did not beat 1 (+0.0044 [-0.025, +0.034]). Kept at 1 as a
+  judgment call: four playoffs cannot support a sharper playoff, and outside evidence points the other way. Carolina's 36%
+  comes from its strength (0.91 in log odds, 0.34 clear of the next team; no team on 20 past mornings was above 0.71).
+  Regular-season playoff odds unchanged (Brier 0.0988, the backtest reproduces to four places). Script:
+  `python3 nhl/game/season_sim.py --backtest`; report docs/whitepapers/review/nhl-season-sim-backtest.md.
+- Posts affected: none. Site only (/nhl/playoffs/, team pages); Eric OK: not needed for the fix; a playoff scale below 1
+  (for example 0.7, Carolina 27%) would be a method change against the backtest and is Eric's call.
+- Rolled back if: the 2025-26 playoffs (or any later one) added to the backtest make a scale below 1 win on unseen seasons.
+
+## 2026-12-22 · NHL recap: one expected-goals total, empty net left out
+- Change: the header, the period totals and the caption facts now leave out shots at an empty net, as the story line, the chances
+  table, the goalie table and Deserve to win already did. No model changed.
+- Why: one page could print two totals. Golden Knights 4, Hurricanes 1 showed Vegas at 4.65 in the header and 3.45 in the table.
+  On Canucks 5, Mammoth 1 the caption facts had Vancouver ahead 2.88 to 2.65; without the empty net Utah led 2.65 to 2.56.
+- Posts affected: NHL recaps from the next game on. Recaps already posted stay as they are.
+
+## 2026-12-22 · NFL Deserve to win v2.1 -> v3.0, player credit v2.2 -> v2.3 · PR 198
+- Change: Deserve to win deals each team's plays again (house EPA; fumbles, field goals and kickoffs at the league average, tries
+  and kneel-downs out) instead of redrawing each possession's ending. The Verdict and the modeled final use the same values.
+  Credit: only tacklers on the defense count; the page prints half of a player's win probability added.
+- Why: on Bears at Bills the two models on one page named different teams (Bears 74% to deserve it, Bills better in the
+  units). Eric, Dec 22: "Models should remain consistent."
+- Evidence: 2021 to 2025, predicting a team's rest of season: error 6.613 -> 6.468 points a game, gain 0.146 [-0.033, 0.331]; the
+  score itself 6.495. The interval reaches just past zero, so check 1 of the definition of done is not met outright. Replay
+  spread 0.88 to 1.00 in eight seasons (1.00 is right). Edge vs. real margin: slope 0.99. Script: nfl/review/play_replay_review.py.
+- Review: the Model Reviewer blocked the first build. A touchdown was overpaid by the value of the kickoff after it (edge 1.3
+  points too big per score), a fumble erased the whole play, and one game crashed. All three fixed before anything posted; a
+  second review passed it with conditions, also closed.
+- Trade-off: it follows the score more closely. The winner is under 50% in 8% of 2026 games, against 17% before.
+- Posts affected: NFL game recaps from Week 16, new page; Eric OK: Dec 22 2026 (8:45 AM card "Switch to one model", 8:55 AM layout).
+  Recaps through Week 15 keep their posted number (nfl/data/deserve_posted_2026.json), on the site too.
+- Gate: replay spread 0.85 to 1.15 a season. It was set after seeing the results (first idea 0.90 to 1.10; the fix moved the
+  spread from about 1.00 to 0.91, so replays run about 10% too wide and percentages lean a point or two toward 50). One season's
+  sampling error is about 0.04. Eric to confirm the range at the January refinement.
+- Rolled back if: a season's replay spread leaves 0.85 to 1.15, or its rest-of-season error passes the score's by 0.05 points.
+
+## 2026-12-22 · NBA recap: Deserved to win, a new percentage · PR 185
+- Change: the recap replays each possession at league make rates by shot type and distance (free throws at the shooter's
+  own rate) and prints how often each team wins, to the nearest 5%. A putback only happens after a miss, and a make is
+  given the league's second-chance value (0.38 points). Expected points in this panel come from the same replay.
+- Why: Eric asked for the NHL recap's structure on the NBA page. A first version replayed every shot separately, counted
+  a miss and its putback as two full shots, and was blocked in review (calibration slope 0.54 [0.34, 0.74]).
+- Evidence: 424 games of 2026-27: calibration slope 1.10 [0.82, 1.37], intercept -0.04 [-0.25, 0.17], 223.2 expected
+  points a game against 225.4 real. In-sample make rates; season-to-date rates gave 1.06 [0.79, 1.34] before the last fix.
+- Known exception: two of four bins miss by more than 5 points (50 to 60% won 47% of 150 games; 70 to 80% won 82% of
+  107). Review read it as noise. Recheck at about 600 games.
+- Locked: the make rates used to be refitted whenever games were added. Of 226 games through Nov 19, 37 would print a
+  different percentage today and 4 would favor the other team. The rates now sit in nba/ref/replay_rates_2026_27.json
+  for the whole season (424 games, through Dec 21); a finished game's number cannot move. tests/test_replay_locked.py.
+- Posts affected: NBA game recap, new layout; Eric OK: Dec 22 2026. No percentage prints before 50 games are played.
+  Tonight card, "Shot quality" row: now averages the recap's own expected margins (was the older shot-by-shot count).
+- Rolled back if: at 600 games the slope interval no longer contains 1.
+
+## 2026-12-22 · NHL recap: faceoff chances counted within 10 seconds · PR 173
+- Change: the recap graphic and caption facts credit a draw's winner with its shots within 10 seconds (was 20), stopping
+  when the other team gets the puck. Goalie shots against are never below saves plus goals allowed.
+- Why: over 106,872 draws (2025-26 and 2026-27) the winner's extra xG peaks 4 to 9 seconds after the draw, then levels off.
+- Evidence: a counting rule, no fitted model changed. FP-xG, win chance and Deserve to Win are as before.
+- Posts affected: NHL game recap, new layout; Eric OK: Dec 22 2026.
+- Rolled back if: a recap's faceoff xG is ever higher than that team's total xG.
+
 ## 2026-12-12 · NBA models 13-15 v3: injuries and availability · PR 126
 - Team rating is now a full-strength rating: each past game's margin is corrected for the players each team was
   missing (models.AVAILABILITY, K_R 0.95). Tonight's absences are charged once, in predict.py (K_T 0.7; gap cap 12
@@ -83,7 +188,7 @@ Format:
 - Shadow review: the monthly scorecard compares shadow lines with posted ones on posted games; the quarterback
   value is proposed again only if it passes the Wednesday-listing test with 2026-27 games added.
 
-## 2026-12-12 · NHL pregame v3.1: injury report and lineup availability (shadow) · PR 126
+## 2026-12-12 · NHL pregame news model, injury report and lineup availability (shadow only, no posted number changes) · PR 126
 - Change: no posted number changes. New nhl/game/news.py (ESPN injury report, NHL rosters; goalie sources behind
   flags, off) and nhl/game/availability.py (ice-time skater value, tonight's projected lineup, season lineup
   reference). pregame_v3.slate() computes a news-aware number next to the posted one; tonight.py logs it to

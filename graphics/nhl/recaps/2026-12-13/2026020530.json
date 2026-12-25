@@ -1,0 +1,116 @@
+{
+ "text": "Game of the Night: Lightning 7, Blues 2\n\nSix straight goals for Tampa Bay came after St. Louis led 2-1. Open the graphic to see how the Blues' goalie did against the shots he faced.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #GoBolts #STLBlues",
+ "text_bsky": "Game of the Night: Lightning 7, Blues 2\n\nSix straight goals for Tampa Bay came after St. Louis led 2-1. Open the graphic to see how the Blues' goalie did against the shots he faced.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #GoBolts #STLBlues",
+ "alt": "Recap graphic for Lightning 7, Blues 2. Deserve to Win meter: Tampa Bay 52%, St. Louis 48%. Shots on goal: Tampa Bay 31, St. Louis 18. St. Louis win chance peaked at 64% with 0:24 left in the first, after a 2-1 lead. Tampa Bay then scored six straight goals. J. Binnington saved 25 of 31 shots, 3.96 goals worse than expected, 1st percentile of NHL starts.",
+ "game_id": "2026020530",
+ "png": "2026020530.png",
+ "facts": {
+  "game_id": 2026020530,
+  "final": "Lightning 7, Blues 2",
+  "winner": "Tampa Bay",
+  "loser": "St. Louis",
+  "home": "St. Louis",
+  "away": "Tampa Bay",
+  "game_of_the_night": true,
+  "records_after": {
+   "Tampa Bay": "18-10-4, 40 pts",
+   "St. Louis": "17-14-3, 37 pts"
+  },
+  "shots_on_goal": {
+   "Tampa Bay": 31,
+   "St. Louis": 18
+  },
+  "unblocked_shots": {
+   "Tampa Bay": 45,
+   "St. Louis": 34
+  },
+  "xg_all": {
+   "Tampa Bay": 3.04,
+   "St. Louis": 2.89
+  },
+  "xg_5v5": {
+   "Tampa Bay": 2.3,
+   "St. Louis": 2.65
+  },
+  "deserve_to_win_pct": {
+   "Tampa Bay": 52.0,
+   "St. Louis": 48.0
+  },
+  "pregame_win_chance_pct": {
+   "Tampa Bay": 58,
+   "St. Louis": 42
+  },
+  "loser_peak_win_chance": {
+   "pct": 64,
+   "when": "0:24 left in the first"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   28,
+   42,
+   60,
+   44,
+   26,
+   13,
+   3,
+   1,
+   0
+  ],
+  "offensive_zone_time_pct": {
+   "Tampa Bay": 51,
+   "St. Louis": 49
+  },
+  "faceoffs_won": {
+   "Tampa Bay": 33,
+   "St. Louis": 31
+  },
+  "faceoff_impact_win_chance_points_to_away": -8.9,
+  "power_plays_goals": {
+   "Tampa Bay": "4 (2)",
+   "St. Louis": "2 (0)"
+  },
+  "goalies": {
+   "STL": [
+    {
+     "name": "J. Binnington",
+     "saves": 25,
+     "shots": 31,
+     "gsax": -3.96,
+     "pctile_vs_nhl_starts": 1
+    }
+   ],
+   "TBL": [
+    {
+     "name": "D. Hildeby",
+     "saves": 16,
+     "shots": 18,
+     "gsax": 0.89,
+     "pctile_vs_nhl_starts": 71
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Brayden Point",
+    "team": "TBL",
+    "game_score": 3.35,
+    "line": "2 goals, 2 assists, 0.19 individual xG, 2 shots"
+   },
+   {
+    "name": "John Carlson",
+    "team": "TBL",
+    "game_score": 2.3,
+    "line": "1 goal, 2 assists, 0.24 individual xG, 2 shots"
+   },
+   {
+    "name": "Gage Goncalves",
+    "team": "TBL",
+    "game_score": 2.0,
+    "line": "1 goal, 2 assists, 0.21 individual xG, 2 shots"
+   }
+  ]
+ },
+ "headline": "Game of the Night: Lightning 7, Blues 2",
+ "gotn": true,
+ "status": "auto",
+ "copy": "claude"
+}

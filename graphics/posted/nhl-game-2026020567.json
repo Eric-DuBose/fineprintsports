@@ -1,0 +1,20 @@
+{
+  "x": "https://x.com/i/status/2134378112926572883",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n52cc6qttm2v",
+  "updated_at": "2026-12-19T19:59:35.210624+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "\"Scoring chances\" is not a number in the facts or graphic; the story rests on the model's 5-on-5 xG (2.78 to 2.65), which captions should not quote or explain, and it undersells the story.",
+      "\"Open the graphic to see where the edge came from\" is a filler teaser and gives the casual fan nothing to hold onto.",
+      "A stronger, checkable hook is in the facts: Boston won 35 of 59 faceoffs but lost, and New Jersey had 55 unblocked shots to 42 and 39 shots on goal to 29.",
+      "rewrite rejected: number 59 not in the caption, facts or alt text",
+      "The original hook is a generic 5-on-5 restatement that says nothing specific about the game and just points to the graphic.",
+      "The earlier rewrite used 59 (total faceoffs), which is not in the caption, facts or alt text and was rejected by the code checks.",
+      "The faceoff story is true and checkable: Boston won 35 draws to New Jersey's 24, and the graphic says faceoffs favored the Bruins."
+    ],
+    "before": "Devils 5, Bruins 2\n\nAt 5-on-5, both teams had about the same scoring chances. Open the graphic to see where New Jersey's edge came from.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #NHLBruins #NJDevils",
+    "after": "Devils 5, Bruins 2\n\nBoston won the faceoffs 35-24. New Jersey still outshot the Bruins 39-29, and J. Allen stopped 27 of 29 shots.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #NHLBruins #NJDevils",
+    "model": "claude-sonnet-5-5"
+  }
+}

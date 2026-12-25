@@ -1,0 +1,154 @@
+# Model vs Eric: The Scorecard. Tuesdays 11:00 AM ET, regular season only (Eric, Dec 22 2026). Code: nfl/scorecard_post.py.
+# The first run starts early and waits for 11:00, because scheduled runs often start late. Two crons cover summer and winter
+# time. Later runs do nothing once the post is on both platforms; the last one fails if the week still has no final scores.
+name: NFL scorecard
+
+on:
+  schedule:
+    - cron: "40 14 * * 2"
+    - cron: "40 15 * * 2"
+    - cron: "20 16 * * 2"
+    - cron: "30 17 * * 2"
+    - cron: "30 20 * * 2"
+  workflow_dispatch:
+  pull_request:
+    paths: ["nfl/scorecard.py", "nfl/scorecard_post.py", ".github/workflows/nfl-scorecard.yml"]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    outputs:
+      game: ${{ steps.d.outputs.game }}
+      date: ${{ steps.d.outputs.date }}
+    steps:
+      - name: Wait for 11:00 AM ET
+        id: t
+        if: github.event_name != 'pull_request'
+        run: |
+          export TZ=America/New_York
+          LEFT=$(( $(date -d "11:00" +%s) - $(date +%s) ))
+          if [ "$LEFT" -gt 3600 ]; then echo "Too early; the next run posts."; echo "skip=1" >> "$GITHUB_OUTPUT"
+          elif [ "$LEFT" -gt 0 ]; then echo "Waiting $LEFT seconds"; sleep "$LEFT"; fi
+
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.ref || 'main' }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install requests==2.32.3 pillow==11.0.0 pandas numpy anthropic==2.17.0
+
+      - name: Scores and closing lines
+        run: |
+          mkdir -p nfl/raw
+          curl -fsSL --retry 3 -o nfl/raw/games.csv https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv \
+            || curl -fsSL --retry 3 -o nfl/raw/games.csv https://github.com/nflverse/nfldata/raw/master/data/games.csv
+
+      - name: Is a scorecard due?
+        id: d
+        if: github.event_name != 'pull_request' && steps.t.outputs.skip != '1'
+        run: |
+          R=$(python nfl/scorecard_post.py due ${{ github.event.schedule == '30 20 * * 2' && '--strict' || '' }})
+          echo "Due: ${R:-nothing}"
+          if [ -n "$R" ]; then
+            W=${R% *}; echo "week=$W" >> "$GITHUB_OUTPUT"; echo "date=${R#* }" >> "$GITHUB_OUTPUT"
+            echo "game=2026_$(printf %02d "$W")_scorecard" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Fonts (Lora, Inter)
+        if: github.event_name == 'pull_request' || steps.d.outputs.week != ''
+        run: |
+          mkdir -p ~/.local/share/fonts
+          cd ~/.local/share/fonts
+          for f in "Lora%5Bwght%5D.ttf" "Lora-Italic%5Bwght%5D.ttf"; do
+            curl -fsSL -o "${f//%5B/[}" "https://github.com/google/fonts/raw/main/ofl/lora/$f"
+          done
+          curl -fsSL -o inter.zip https://github.com/rsms/inter/releases/download/v4.1/Inter-4.1.zip
+          unzip -qo inter.zip -d inter && find inter -name "*.ttf" -path "*extras/ttf*" -exec cp {} . \; ; rm -rf inter inter.zip
+          fc-cache -f >/dev/null
+
+      - name: Check against the approved Week 15 card
+        if: github.event_name == 'pull_request'
+        run: python nfl/scorecard_post.py check
+
+      - name: Build this week's card and caption
+        if: steps.d.outputs.week != ''
+        run: python nfl/scorecard_post.py build ${{ steps.d.outputs.week }} ${{ steps.d.outputs.date }}
+
+      - name: Commit the draft
+        if: steps.d.outputs.week != ''
+        run: |
+          git config user.name "fineprint-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add graphics/nfl
+          if ! git diff --cached --quiet; then
+            git commit -m "NFL scorecard Week ${{ steps.d.outputs.week }}"
+            ok=0
+            for n in 1 2 3 4 5 6; do   # main moves fast (many workflows push)
+              if git pull --rebase origin main && git push origin HEAD:main; then ok=1; break; fi
+              sleep $((n * 4))
+            done
+            [ "$ok" = 1 ]
+          fi
+
+  post:
+    needs: build
+    if: github.event_name != 'pull_request' && needs.build.outputs.game != ''
+    runs-on: ubuntu-latest
+    environment: social-post   # its secrets are read when the job starts, not when the run was queued
+    concurrency:
+      group: social-post        # shared with post.yml: X refresh tokens are single-use
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install requests==2.32.3 pillow==11.0.0 pandas numpy anthropic==2.17.0
+
+      - name: Post
+        env:
+          ANTHROPIC_API_KEY: ${{ github.event_name != 'pull_request' && secrets.ANTHROPIC_API_KEY || '' }}   # Copy Editor gate (social/copyedit.py)
+          X_CLIENT_ID: ${{ secrets.X_CLIENT_ID }}
+          X_CLIENT_SECRET: ${{ secrets.X_CLIENT_SECRET }}
+          X_REFRESH_TOKEN: ${{ secrets.X_REFRESH_TOKEN }}
+          X_REFRESH_TOKEN_FRESH: ${{ secrets.X_REFRESH_TOKEN_FRESH }}   # newest copy, read when the job starts
+          BSKY_HANDLE: ${{ secrets.BSKY_HANDLE }}
+          BSKY_APP_PASSWORD: ${{ secrets.BSKY_APP_PASSWORD }}
+          CAN_SAVE_TOKEN: ${{ secrets.GH_PAT != '' && '1' || '0' }}
+          NEW_REFRESH_FILE: ${{ runner.temp }}/x_refresh
+          X_SAVE_GH_TOKEN: ${{ secrets.GH_PAT }}   # saves X's new code the moment it is issued
+        run: python social/post.py --kind nfl --date ${{ needs.build.outputs.date }} --game ${{ needs.build.outputs.game }} --mode ${{ vars.POST_MODE || 'dry' }}
+
+      - name: Save X's new refresh token
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GH_PAT }}
+          F: ${{ runner.temp }}/x_refresh
+        run: bash social/save_x_token.sh "$F"
+
+      - name: Record what went out
+        if: always() && vars.POST_MODE == 'live'
+        run: |
+          if [ -n "$(git status --porcelain graphics/posted)" ]; then
+            git config user.name "fineprint-bot"
+            git config user.email "actions@users.noreply.github.com"
+            git add graphics/posted
+            git commit -m "Posted ${{ needs.build.outputs.game }}"
+            ok=0
+            for n in 1 2 3 4 5 6; do   # main moves fast (many workflows push); retry so a record is never lost
+              if git pull --rebase origin main && git push origin HEAD:main; then ok=1; break; fi
+              sleep $((n * 4))
+            done
+            [ "$ok" = 1 ]
+          fi

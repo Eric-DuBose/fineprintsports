@@ -1,16 +1,15 @@
-# Runs the new caption writers and the Copy Editor gate over every caption committed this week and commits
-# docs/copy/COPY-EDITOR-SAMPLES.md (before/after) to the branch. Posts nothing. About 40 Sonnet calls, under a dollar.
-# Runs on a PR that changes the caption rules or the gate, or by hand (Actions > "Copy Editor samples").
+# Runs the caption writers and the Copy Editor gate over the newest captions and commits docs/copy/COPY-EDITOR-SAMPLES.md
+# (before/after) to the branch. Posts nothing. By hand only, 10 captions unless told otherwise, never more than 25: on
+# Dec 22 2026 it ran by itself on two PRs, sent about 340 captions each time and emptied the API credit.
 name: Copy Editor samples
 on:
   workflow_dispatch:
-  pull_request:
-    paths: ["social/copyedit.py", "social/story_rules.py", "scripts/copyedit_sample.py", ".github/workflows/copyedit-samples.yml"]
+    inputs:
+      limit: { description: "How many captions, newest first (25 at most; each one is a paid call or two)", default: "10" }
 permissions:
   contents: write
 jobs:
   samples:
-    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -25,7 +24,7 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |
           [ -n "$ANTHROPIC_API_KEY" ] || { echo "::error::ANTHROPIC_API_KEY is not set"; exit 1; }
-          python scripts/copyedit_sample.py | tee "$RUNNER_TEMP/samples.log"
+          python scripts/copyedit_sample.py --limit "${{ inputs.limit }}" | tee "$RUNNER_TEMP/samples.log"
           python - <<'PY'
           import json
           rows = json.load(open("docs/copy/COPY-EDITOR-SAMPLES.json"))

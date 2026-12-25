@@ -1,0 +1,20 @@
+{
+ "kicker": "THE RAMS ARE 0–2 AGAINST SAN FRANCISCO",
+ "deck": "The Rams went 4 for 4 on field goals and never reached the end zone. Brock Purdy threw two touchdown passes as the 49ers moved to 12-1, and their win chance never dropped below 50%.",
+ "post": "The Rams went 4 for 4 on field goals and never reached the end zone. Our model says the 49ers win this game 98 times in 100. One deep ball set the tone.",
+ "verdict": "Purdy and the 49ers' defense won this game.",
+ "turning_caption": "<b>The biggest swing:</b> with the Rams up 3–0 in the first quarter, Purdy hit Samuel deep for 52 yards. The 49ers' win chance went from 55% to 67% (+12 points). Kittle's 13-yard touchdown at 4:21 pushed it to 75%.",
+ "phase": {
+  "OFFENSE": "The 49ers averaged +0.23 EPA per play to the Rams' −0.10. Purdy went 20 of 28 for 217 yards and 2 TDs.",
+  "DEFENSE": "The 49ers had 4 sacks and intercepted Stafford twice. The Rams had 1 sack and no takeaways.",
+  "SPECIAL TEAMS": "McManus went 4 for 4, and the Rams had 144 return yards to 54. Pineiro missed from 45."
+ },
+ "written_by": "claude-opus-5-5",
+ "swing_ids": [
+  85,
+  242,
+  524,
+  646,
+  764
+ ]
+}

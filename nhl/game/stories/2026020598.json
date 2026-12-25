@@ -1,0 +1,25 @@
+{
+ "fine_print": "Minnesota had the better chances, 3.88 expected goals (xG) to 2.12. Los Angeles scored nine on 25 shots, and F. Gustavsson stopped 4 of 9, 3.8 goals worse than expected.",
+ "vt": "Replaying every shot at league-average goaltending, Minnesota wins 79.3% of the time. Los Angeles's finishing made the difference: nine goals on 2.12 expected.",
+ "post": "Our model had Minnesota at 61% before puck drop. After each goal, its win chance never got past that number. Open the graphic to see every swing.",
+ "alt": "Kings 9, Wild 3 graphic. Los Angeles won. Minnesota's win chance after each goal, from 61% pregame to 0% at the end. Deserve to Win: Minnesota 79.3%, Los Angeles 20.7%, with a grid of simulated scores. Rink map of goals and chances, team chances table, every shot in order, three stars and both goalies.",
+ "calls": [
+  [
+   "79.3%",
+   "Minnesota's Deserve to Win, from replaying every shot"
+  ],
+  [
+   "3.88",
+   "Expected goals (xG) for Minnesota, to 2.12 for the Kings"
+  ],
+  [
+   "-3.8",
+   "Goals saved above expected by F. Gustavsson, on 4 of 9"
+  ],
+  [
+   "52-31",
+   "Unblocked shot attempts, Minnesota to the Kings' 31"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

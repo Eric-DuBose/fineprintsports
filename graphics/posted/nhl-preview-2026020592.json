@@ -1,0 +1,77 @@
+{
+  "x": [
+    "https://x.com/i/status/2135487322653167941",
+    "https://x.com/i/status/2135487327778550202",
+    "https://x.com/i/status/2135487332333543437",
+    "https://x.com/i/status/2135487336875978986"
+  ],
+  "x_done": true,
+  "bluesky": [
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5byln7p4j23",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5bylocafe2j",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5bylpeal62d",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5bylqgdfg2d"
+  ],
+  "bsky_refs": [
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n5byln7p4j23",
+      "cid": "bafyreiffhbsdvya2yuybg4lsgd7ranipi7fqluftdxqvtddcnmniomuvfq"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n5bylocafe2j",
+      "cid": "bafyreift5s23ersjix2agzrk3avtrlahejkualdfxzbv3b23ttl5hagj2m"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n5bylpeal62d",
+      "cid": "bafyreigbp7j7bdzshqbzepmjtvqcnxu47soyb7yr4yn52yg2doev77fg44"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n5bylqgdfg2d",
+      "cid": "bafyreichgvxhoqcllaafaplbf7xoijjjjc35zp3uqm3uo5cnrrbwesov34"
+    }
+  ],
+  "bluesky_done": true,
+  "updated_at": "2026-12-22T21:27:16.096697+00:00",
+  "copy_editor": [
+    {
+      "verdict": "FIX",
+      "problems": [
+        "Thread rule in the facts: captions must not name a pick, favorite, odds, win chance, projected score or the model. The graphic shows a pick and projected score, so the caption must not lean on it, and the story should stick to checkable facts.",
+        "The story is a list of fragments. The start time and venue are not in the graphic, but they are in the facts, so they are fine. The 'beat them' wording has an unclear 'them' since the Rangers aren't named in the sentence.",
+        "Dec 15 game was in New Jersey, and the story leaves that out. The 'fourth meeting' line is fine but reads as a choppy closer."
+      ],
+      "before": "🧵 1/4\nNew Jersey at the Rangers, 7:00 PM ET at Madison Square Garden. New Jersey beat them 7-1 and 9-2 this season. The Rangers won 3-2 on Dec 15. This is the fourth meeting.\n#NJDevils #NYR #NHL",
+      "after": "🧵 1/4\n\nNew Jersey won 7-1 and 9-2 against the Rangers this season. New York took the last one 3-2 in New Jersey on Dec 15. Tonight is the fourth meeting, 7:00 PM ET at Madison Square Garden.\n\n#NJDevils #NYR #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "FIX",
+      "problems": [
+        "The story restates the graphic's subhead and table almost line for line instead of giving a fresh hook.",
+        "\"best in the NHL\" and \"4th\" are used loosely. The ranks are checkable (1st and 4th), but the sentence runs to a long list of numbers, so a casual fan can't take it in at a glance.",
+        "The story's 4th-place rank for New Jersey is bare and unexplained, so a fan has no idea what it means."
+      ],
+      "before": "🧵 2/4\nThe Rangers are 14-1-1 when they score first, best in the NHL, and 4-15-2 when the other team does. New Jersey has scored first in 23 of 37 games, 4th, and leads the league with 12 wins after trailing.\n#NJDevils #NYR #NHL",
+      "after": "🧵 2/4\n\nThe Rangers are 14-1-1 when they score first and 4-15-2 when they don't. New Jersey has 12 wins after trailing, the most in the NHL.\n\n#NJDevils #NYR #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "FIX",
+      "problems": [
+        "\"On goals it is 4th to 26th\" is unclear in one read: it doesn't say which team is which or that it is 5-on-5 goal share.",
+        "\"saves compared with what the shots usually produce\" is a clumsy way to explain the model stat, which the rules say not to do.",
+        "The story runs three sentences. The rule is one or two short ones."
+      ],
+      "before": "🧵 3/4\nNew Jersey is 5th in 5-on-5 shot share, the Rangers 24th. On goals it is 4th to 26th. New Jersey's goalies are 25th in saves compared with what the shots usually produce, the Rangers' 10th.\n#NJDevils #NYR #NHL",
+      "after": "🧵 3/4\n\nNew Jersey is 5th in 5-on-5 shot share and 4th in goal share. The Rangers are 24th and 26th. New Jersey's goalies rank 25th in saves above average, the Rangers' 10th.\n\n#NJDevils #NYR #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "PASS",
+      "problems": [],
+      "before": "🧵 4/4\nThe Rangers' power play is at 33% over the last 10 and meets a New Jersey kill ranked 25th. New Jersey's power play is at 29% over its last 10. The Rangers' kill ranks 5th but has stopped 74% lately.\n#NJDevils #NYR #NHL",
+      "after": "🧵 4/4\nThe Rangers' power play is at 33% over the last 10 and meets a New Jersey kill ranked 25th. New Jersey's power play is at 29% over its last 10. The Rangers' kill ranks 5th but has stopped 74% lately.\n#NJDevils #NYR #NHL",
+      "model": "claude-sonnet-5-5"
+    }
+  ]
+}

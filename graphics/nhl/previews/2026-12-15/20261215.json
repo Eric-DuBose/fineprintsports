@@ -1,0 +1,37 @@
+{
+ "game_id": 20261215,
+ "date": "2026-12-15",
+ "game": "roundup",
+ "start_utc": "2026-12-16 00:00:00+00:00",
+ "posts": [
+  {
+   "png": "out/preview/2026-12-15_roundup/cards/roundup_1.png",
+   "text": "The rest of tonight's NHL games: Florida at Boston, Calgary at Buffalo, Los Angeles at Detroit, Winnipeg at St. Louis, Seattle at Nashville, NY Islanders at Utah.\n#NHL",
+   "text_bsky": "The rest of tonight's NHL games: Florida at Boston, Calgary at Buffalo, Los Angeles at Detroit, Winnipeg at St. Louis, Seattle at Nashville, NY Islanders at Utah.\n#NHL",
+   "alt": "Florida at Boston, 7:00 PM ET: our pick Boston 58%, projected final Boston 3, Florida 2. Calgary at Buffalo, 7:00 PM ET: our pick even, 50-50, projected final Buffalo 3, Calgary 2.",
+   "more": [
+    [
+     "out/preview/2026-12-15_roundup/cards/roundup_2.png",
+     "Los Angeles at Detroit, 7:30 PM ET: our pick even, 50-50, projected final Detroit 3, Los Angeles 2. Winnipeg at St. Louis, 8:00 PM ET: our pick St. Louis 59%, projected final St. Louis 3, Winnipeg 2."
+    ],
+    [
+     "out/preview/2026-12-15_roundup/cards/roundup_3.png",
+     "Seattle at Nashville, 8:00 PM ET: our pick Nashville 66%, projected final Nashville 3, Seattle 2. NY Islanders at Utah, 9:00 PM ET: our pick Utah 58%, projected final Utah 3, NY Islanders 2."
+    ]
+   ]
+  }
+ ],
+ "built_utc": "2026-12-15T21:52:23.436096+00:00",
+ "status": "auto",
+ "needs_review": [],
+ "facts": {
+  "games": [
+   "FLA@BOS",
+   "CGY@BUF",
+   "LAK@DET",
+   "WPG@STL",
+   "SEA@NSH",
+   "NYI@UTA"
+  ]
+ }
+}

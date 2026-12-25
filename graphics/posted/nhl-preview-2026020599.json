@@ -1,0 +1,31 @@
+{
+  "x": [
+    "https://x.com/i/status/2135533976240427273"
+  ],
+  "x_done": true,
+  "bluesky": [
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5ccx2w3oi2v"
+  ],
+  "bsky_refs": [
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n5ccx2w3oi2v",
+      "cid": "bafyreigg6kva4fvkwhuub3nrmlrwd4v75rxmbklulniwpctrouefi2sm24"
+    }
+  ],
+  "bluesky_done": true,
+  "updated_at": "2026-12-23T00:32:33.888975+00:00",
+  "copy_editor": [
+    {
+      "verdict": "FIX",
+      "problems": [
+        "The headline says Seattle has lost 4 of its last 5 in overtime, but the recent games show 4 OTL in the last 5 games overall. That matches the graphic headline, so it is fine to repeat, but the story should not restate the headline.",
+        "The story line is too long and the date/time restates the head. The 3rd-place claim 'holds 3rd in the Pacific' is backed only by the stakes line, and 'would move Seattle past the Sharks' is correct only for a regulation win, which the story says.",
+        "Playoff framing: 'holds 3rd ... for now' is acceptable for December, but the story packs in too many points. The better hook is San Jose's 4 straight wins and two home wins over Seattle this season.",
+        "The preview rules forbid naming a pick, odds, win chance or the model. The story does not do so, but the stakes should be stated in plain words."
+      ],
+      "before": "San Jose at Seattle, 9:40 PM ET. Seattle has lost 4 of its last 5 in overtime. San Jose has won 4 straight and holds 3rd in the Pacific for now. A Kraken win in regulation would move Seattle past the Sharks.\n#TheFutureIsTeal #SeaKraken #NHL",
+      "after": "San Jose has won 4 straight and beat Seattle twice at home this season. The Sharks hold 3rd in the Pacific for now, and a Kraken win in regulation would move Seattle past them.\n\n#TheFutureIsTeal #SeaKraken #NHL",
+      "model": "claude-sonnet-5-5"
+    }
+  ]
+}

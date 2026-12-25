@@ -1,0 +1,20 @@
+{
+ "kicker": "BUFFALO WAS DOWN 17 AND WON BY 3",
+ "deck": "Buffalo trailed 30-13 in the third quarter, and its win chance fell as low as 6%. Josh Allen threw four touchdown passes and ran in the winner from the 1 with 24 seconds left.",
+ "post": "Buffalo's win chance hit 6%. The Bills won anyway. The biggest swing was a DJ Moore catch, and he had lost a fumble in the game's first minute.",
+ "verdict": "Green Bay won two of three units and lost by 3.",
+ "turning_caption": "<b>The biggest swing:</b> trailing with 2:45 left, Allen hit DJ Moore for 15 yards to the Green Bay 13, and Buffalo's win chance went from 53% to 66%. Moore had lost a fumble in the game's first minute, which cut Buffalo's chances from 61% to 49%.",
+ "phase": {
+  "OFFENSE": "Green Bay averaged +0.37 EPA per play to Buffalo's +0.22. Golden scored twice on 4 catches.",
+  "DEFENSE": "Green Bay held Buffalo to +0.22 EPA per play and took the ball away twice. Neither team had a sack.",
+  "SPECIAL TEAMS": "Smack went 1 for 2 and missed from 59. Buffalo had 170 return yards to Green Bay's 111."
+ },
+ "written_by": "claude-opus-5-5",
+ "swing_ids": [
+  62,
+  1739,
+  3997,
+  4074,
+  4218
+ ]
+}

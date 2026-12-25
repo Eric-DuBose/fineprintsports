@@ -4,10 +4,10 @@
 | Desk | Status | Start here |
 |---|---|---|
 | NHL | live, auto-posts | `RUNBOOK.md` |
-| NFL | draft-and-approve | `nfl/RUNBOOK.md` |
-| NBA | standings preview + recap prototype, not live | `nba/RUNBOOK.md` |
+| NFL | live, auto-posts | `nfl/RUNBOOK.md` |
+| NBA | live, auto-posts | `nba/RUNBOOK.md` |
 | MLB, MLS | planned | `.claude/agents/` |
-| Website (fineprintsports.com) | built, not deployed | `site/README.md` |
+| Website (fineprintsports.com) | live at a private address, Eric only | `site/README.md` |
 
 ## NHL 3-2-1
 
@@ -33,7 +33,7 @@ Daily NHL graphics and a validated season database, built around one question:
 ## Daily run
 See `RUNBOOK.md`. Short version:
 ```
-python3 build.py --csv data/standings_<D-2>.csv --games data/games_<D-1>.csv --through <D-1> --out out/nhl_321_<D>.png
+python3 build.py --csv data/standings_<D-1>.csv --through <D-1> --out out/nhl_321_<D>.png
 python3 history.py            # must print "Validated"
 python3 scenarios.py data/standings_<D-1>.csv AWAY@HOME ...
 python3 tonight.py
@@ -41,6 +41,5 @@ python3 tonight.py
 Requires Python 3 and Google Chrome (headless) for rendering; fonts Lora + Inter.
 
 ## Data notes
-Season results transcribed from Hockey-Reference and nightly scores from Sportradar; every replay is validated
-against the official standings. For an automated public pipeline, move to the NHL's own feed (`api-web.nhle.com`)
-or a licensed provider.
+NHL results come from the NHL's own feed (`nhl_feed.py`, refreshed each morning by the NHL daily data workflow). Every
+replay is checked against the NHL's standings before anything is drawn.

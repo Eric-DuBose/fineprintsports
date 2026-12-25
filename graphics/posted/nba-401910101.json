@@ -1,0 +1,12 @@
+{
+  "x": "https://x.com/i/status/2132286661971300648",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4lrvitla62l",
+  "updated_at": "2026-12-14T01:28:53.712812+00:00",
+  "copy_editor": {
+    "verdict": "PASS",
+    "problems": [],
+    "before": "Bulls 115, Rockets 107\n\nChicago's win chance fell to 12% in the first quarter, per our model. Then the Bulls went on a 9-0 run in the fourth quarter.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #SeeRed #AllFire",
+    "after": "Bulls 115, Rockets 107\n\nChicago's win chance fell to 12% in the first quarter, per our model. Then the Bulls went on a 9-0 run in the fourth quarter.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #SeeRed #AllFire",
+    "model": "claude-sonnet-5-5"
+  }
+}

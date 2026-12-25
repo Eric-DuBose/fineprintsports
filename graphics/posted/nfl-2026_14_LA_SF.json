@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2132284941476266191",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4lrjbfodc2b",
+  "updated_at": "2026-12-14T01:22:02.952889+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "\"The 49ers win this game 98 times in 100\" explains the model as a replay, which the caption rules say not to do in a caption. It also repeats the graphic's deserve-to-win number.",
+      "\"One deep ball set the tone\" is vague and a stock phrase. The graphic names the play: Purdy's 52-yard pass to Samuel, the biggest swing of the game.",
+      "Not in the story, but the graphic says 6 straight 49ers wins while the facts file says a 5-game win streak. Check that before the graphic goes out."
+    ],
+    "before": "49ers 27, Rams 12\n\nThe Rams went 4 for 4 on field goals and never reached the end zone. Our model says the 49ers win this game 98 times in 100. One deep ball set the tone.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #FTTB #RamsHouse",
+    "after": "49ers 27, Rams 12\n\nThe Rams kicked four field goals and never reached the end zone. Purdy's 52-yard pass to Samuel with the Rams up 3-0 was the biggest swing of the game.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #FTTB #RamsHouse",
+    "model": "claude-sonnet-5-5"
+  }
+}

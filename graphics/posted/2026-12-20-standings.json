@@ -1,0 +1,12 @@
+{
+  "x": "https://x.com/i/status/2134669822550257794",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n54d2ujptl2c",
+  "updated_at": "2026-12-20T15:18:42.791079+00:00",
+  "copy_editor": {
+    "verdict": "PASS",
+    "problems": [],
+    "before": "NHL standings through Dec 19\n\nSan Jose won 2-1 in Vancouver and passed Anaheim for 3rd in the Pacific.\n\nWith regulation wins worth 3 points, Anaheim would hold that spot instead.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #TheFutureIsTeal #Canucks #FlyTogether",
+    "after": "NHL standings through Dec 19\n\nSan Jose won 2-1 in Vancouver and passed Anaheim for 3rd in the Pacific.\n\nWith regulation wins worth 3 points, Anaheim would hold that spot instead.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #TheFutureIsTeal #Canucks #FlyTogether",
+    "model": "claude-sonnet-5-5"
+  }
+}

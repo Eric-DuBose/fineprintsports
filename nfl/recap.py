@@ -1,6 +1,6 @@
 """Generic NFL game recap one-pager (Press Box style).
 Usage: python3 recap.py GAME_ID   (story overrides read from stories/GAME_ID.json if present)"""
-import sys, json, re, asyncio, colorsys, warnings, pickle
+import os as _os, sys, json, re, asyncio, warnings, pickle
 import numpy as np, pandas as pd
 from pathlib import Path
 warnings.filterwarnings("ignore")
@@ -18,14 +18,15 @@ if not cache.exists() or cache.stat().st_mtime < (ROOT / "data/pbp_2026_house.pk
              "assist_tackle_1_player_id", "assist_tackle_2_player_id", "tackle_with_assist_1_player_id", "tackle_with_assist_2_player_id",
              "pass_defense_1_player_id", "qb_hit", "return_team", "yards_after_catch", "first_down",
              "third_down_converted", "third_down_failed", "fumble_recovery_1_team", "stadium", "fumbled_1_player_name", "fumbled_1_team",
-             "kicker_player_id", "punter_player_id", "punt_returner_player_id", "kickoff_returner_player_id", "fumbled_1_player_id"]
+             "kicker_player_id", "punter_player_id", "punt_returner_player_id", "kickoff_returner_player_id", "fumbled_1_player_id",
+             "solo_tackle_1_team", "solo_tackle_2_team", "assist_tackle_1_team", "assist_tackle_2_team", "tackle_with_assist_1_team",
+             "tackle_with_assist_2_team", "forced_fumble_player_1_team", "forced_fumble_player_1_player_id", "fumble_recovery_1_player_id"]
     f = pd.read_csv(ROOT / "raw/pbp_2026.csv.gz", low_memory=False, usecols=["game_id", "play_id"] + extra)
     h = h.drop(columns=[c for c in extra if c in h.columns]).merge(f, on=["game_id", "play_id"], how="left")
     h.to_pickle(cache)
 D = pd.read_pickle(cache)
 D["li"] = D.li.clip(lower=0)
 GAMES = pd.read_csv(ROOT / "raw/games.csv")
-TC = pd.read_csv(ROOT / "ref/teamcolors.csv").drop_duplicates("team").set_index("team")
 TEAMS = pd.read_csv(ROOT / "ref/teams.csv").sort_values("season").drop_duplicates("team", keep="last").set_index("team")
 RO = pd.read_csv(ROOT / "raw/rosters/rosters_2026.csv", low_memory=False).drop_duplicates("gsis_id").set_index("gsis_id")
 M = pickle.load(open(ROOT / "data/house_models.pkl", "rb"))
@@ -49,34 +50,14 @@ def hx(c): c = c.lstrip("#"); return tuple(int(c[i:i + 2], 16) / 255 for i in (0
 def lum(rgb):
     f = lambda v: v / 12.92 if v <= .03928 else ((v + .055) / 1.055) ** 2.4
     r, g_, b = map(f, rgb); return .2126 * r + .7152 * g_ + .0722 * b
-def contrast(a, b): la, lb = sorted([lum(hx(a)), lum(hx(b))], reverse=True); return (la + .05) / (lb + .05)
-def ink(c):
-    r, g_, b = hx(c); h_, l, s = colorsys.rgb_to_hls(r, g_, b)
-    while contrast("#%02x%02x%02x" % tuple(int(v * 255) for v in colorsys.hls_to_rgb(h_, l, s)), PAPER) < 4.5 and l > .05: l -= .02
-    return "#%02x%02x%02x" % tuple(int(v * 255) for v in colorsys.hls_to_rgb(h_, l, s))
-def lift(c):
-    """Very dark but colored (e.g. Browns brown, Bears navy): lighten until it reads as a color, not black."""
-    r, g_, b = hx(c); h_, l, s_ = colorsys.rgb_to_hls(r, g_, b)
-    if lum((r, g_, b)) < .012 and s_ > .15: l = max(l, .26)
-    return "#%02x%02x%02x" % tuple(int(v * 255) for v in colorsys.hls_to_rgb(h_, l, s_))
-def hued(c): r, g_, b = hx(c); return max(r, g_, b) - min(r, g_, b) >= .08   # not black / white / gray
-def palette(t):
-    out = []
-    for k in ("color", "color2", "color3", "color4"):
-        c = TC.loc[t, k]
-        if isinstance(c, str) and hued(c):
-            c = ink(lift(c))
-            if c not in out: out.append(c)
-    return out or [INK]
-def dist(a, b):  # "redmean" perceptual approximation
-    (r1, g1, b1), (r2, g2, b2) = [tuple(v * 255 for v in hx(x)) for x in (a, b)]; rm = (r1 + r2) / 2
-    return (((512 + rm) * (r1 - r2) ** 2 / 256) + 4 * (g1 - g2) ** 2 + ((767 - rm) * (b1 - b2) ** 2 / 256)) ** .5
-# Home keeps its primary when possible; the away team moves first, then the home team, until the pair is clearly distinct.
-HP, AP = palette(HOME), palette(AWAY)
-pair = next(((h, a) for h in HP for a in AP if dist(h, a) >= 150), (HP[0], AP[-1]))
-COL = {HOME: pair[0], AWAY: pair[1]}
+# Both teams keep their usual color unless the two clash (team_colors.py has the rule)
+sys.path.insert(0, str(ROOT.resolve()))
+sys.path.insert(0, str(ROOT.resolve().parent))
+import logo_ink   # noqa: E402  (team text prints in exact logo colors; clashes go to the second color, then black)
+game_inks = lambda a, h: logo_ink.inks("nfl", a, h)
+COL = dict(zip((AWAY, HOME), game_inks(AWAY, HOME)))
 COL.update(STORY.get("colors", {}))
-sg = lambda x, d=1: f"{x:+.{d}f}".replace("-", "−")
+sg = lambda x, d=1: f"{0:.{d}f}" if round(float(x), d) == 0 else f"{x:+.{d}f}".replace("-", "−")
 def last(n): n = str(n).replace(" Jr.", "").replace(" III", "").replace(" II", "").replace(" IV", ""); return n.split(" ")[-1]
 def full(pid, fallback=""): return RO.full_name.get(pid, fallback) if isinstance(pid, str) else fallback
 def pos_of(pid): return RO.position.get(pid, "?") if isinstance(pid, str) else "?"
@@ -179,14 +160,14 @@ P_GAME = {}
 hero = []
 if pre_w < .45:
     hero.append((100 - upset_rank, (ordn(upset_rank),
-                 "BIGGEST UPSET OF 2026", f"{WIN} had a {pre_w*100:.0f}% pregame chance", WIN)))
+                 "BIGGEST UPSET OF 2026", f"{pre_w*100:.0f}% by the betting line", WIN)))
 sw = g.loc[g.hwpa.abs().idxmax()]
 sw_rank = int((season_swings > abs(sw.hwpa) + 1e-9).sum()) + 1
 if abs(sw.hwpa) >= .2:
     ben = HOME if sw.hwpa > 0 else AWAY
     hero.append((60 + abs(sw.hwpa) * 100 - sw_rank / 10, (f"{abs(sw.hwpa)*100:.0f}%", "SWING ON ONE SNAP", ptitle(sw, True), ben)))
 if min_w < .25:
-    hero.append((70 + (25 - min_w * 100), (f"{min_w*100:.0f}%", f"{NICK[WIN].upper()}’ LOW POINT", "Win chance before the comeback", WIN)))
+    hero.append((70 + (25 - min_w * 100), (f"{min_w*100:.0f}%", f"{NICK[WIN].upper()}’ LOW POINT", "Before the comeback", WIN)))
 h2h = [r for r in RES[WIN] if r[1] == LOSE]
 if len(h2h) >= 2 and all(r[0] == "W" for r in h2h):
     others = [r for r in RES[LOSE] if r[1] != WIN]
@@ -200,7 +181,7 @@ margin = abs(HS - AS)
 if margin >= 17: hero.append((40 + margin, (f"+{margin}", "MARGIN OF VICTORY", f"{NICK[WIN]} never trailed" if min_w > .5 else "", WIN)))
 
 # ================================================================ WP CHART
-W_, H_ = 736, 196
+W_, H_ = 640, 240
 PADL, PADR, PADT, PADB = 40, 6, 10, 22
 cw, ch = W_ - PADL - PADR, H_ - PADT - PADB
 OT = g.qtr.max() >= 5
@@ -351,29 +332,49 @@ dr["t1"] = list(dr.t0.values[1:]) + [TMAX]
 RM = {"Touchdown": ("TD", "TD", 1), "Field goal": ("FG", "FG", .7), "Punt": ("Punt", "P", .25), "Turnover": ("TO", "TO", .25), "Turnover on downs": ("Downs", "D", .25),
       "Missed field goal": ("Miss FG", "MF", .25), "Safety": ("Safety", "S", .25), "End of half": ("Half", "H", .12), "Opp touchdown": ("TO", "TO", .25)}
 BAD = ("TO", "Downs", "Miss FG", "Safety")
-segs = []; DR_LABELS = []
-for r in dr.itertuples():
-    lab, code, op = RM.get(r.res, ("?", "?", .2)); DR_LABELS.append(code)
-    if lab == "TO": lab = "INT" if r.to_int == 1 else "Fumble" if r.to_fum == 1 else "TO"
-    x0, x1 = X(r.t0), X(r.t1); yy = 2 + (0 if r.team == HOME else 1) * 18; wseg = x1 - x0 - 2
-    segs.append(f'<rect x="{x0+1:.1f}" y="{yy}" width="{max(wseg,1):.1f}" height="15" fill="{COL[r.team]}" fill-opacity="{op}"/>')
-    if lab in BAD or code == "TO":
-        segs.append(f'<rect x="{x0+1.5:.1f}" y="{yy+.5}" width="{max(wseg-1,1):.1f}" height="14" fill="none" stroke="{ACCENT}" stroke-width="1.5"/>')
-    txt = lab if wseg >= len(lab) * 5.6 + 4 else code if wseg >= len(code) * 5.2 + 2 else None
-    fs = 9 if txt == lab else 8
-    cx = (x0 + x1) / 2
-    if txt is None:  # too narrow: label just outside the strip, above SEA's row or below the other's
-        txt, fs = code, 8
-        ty = yy - 2 if r.team == HOME else yy + 24
-        segs.append(f'<text x="{cx:.1f}" y="{ty}" text-anchor="middle" style="font:800 {fs}px Inter" fill="{INK}">{txt}</text>')
-    else:
-        segs.append(f'<text x="{cx:.1f}" y="{yy+11}" text-anchor="middle" style="font:700 {fs}px Inter" fill="{PAPER if op>=.7 else INK}">{txt}</text>')
-segs.append(f'<text x="{PADL-6}" y="13" text-anchor="end" class="ax" style="fill:{COL[HOME]};font-weight:800">{HOME}</text>')
-segs.append(f'<text x="{PADL-6}" y="31" text-anchor="end" class="ax" style="fill:{COL[AWAY]};font-weight:800">{AWAY}</text>')
-used = {RM.get(r.res, ("", "?", 0))[1] for r in dr.itertuples()}
-LEG = [("TD", "touchdown"), ("FG", "field goal"), ("P", "punt"), ("TO", "turnover"), ("D", "on downs"), ("MF", "missed FG"), ("S", "safety"), ("H", "half over")]
-strip_leg = " · ".join(f"<b>{c}</b> {w}" for c, w in LEG if c in used)
-strip_svg = f'<svg viewBox="0 -9 {W_} 56" width="{W_}" height="56" style="overflow:visible">{"".join(segs)}</svg><div class="sleg">How each possession ended: {strip_leg}</div>'
+DR_LABELS = [RM.get(r.res, ("?", "?", .2))[1] for r in dr.itertuples()]
+def drive_line():
+    """Every possession in order across the page: who had it, how it ended, yards, and the score after each scoring drive.
+    Width is time on the clock with a floor, so a 10-second drive can still be read. Circles are the numbered plays above."""
+    W3, LW, top_, bh = 1072, 88, 26, 42
+    d = dr[dr.res.notna()].copy()
+    yd = g[g.fixed_drive.notna() & g.play_type.isin(["pass", "run"]) & (g.posteam == g.groupby("fixed_drive").posteam.transform("first"))].groupby("fixed_drive").yards_gained.sum()
+    sc_ = g[g.total_home_score.notna()].groupby("fixed_drive")[["total_home_score", "total_away_score"]].max()
+    secs = (d.t1 - d.t0).clip(lower=0).values; floor_ = min(50.0, .96 * (W3 - LW) / max(len(d), 1)); room = W3 - LW
+    k = max(room - floor_ * len(d), 0) / max(secs.sum(), 1); wd = floor_ + secs * k; wd *= room / wd.sum()
+    x0 = LW + np.concatenate([[0], np.cumsum(wd)[:-1]]); el = []; at = {}
+    for i, t in enumerate((AWAY, HOME)):
+        yy = top_ + i * (bh + 4)
+        el.append(f'<text x="0" y="{yy + bh / 2 + 5}" style="font:800 17px Inter" fill="{COL[t]}">{NICK[t]}</text><line x1="{LW}" x2="{W3}" y1="{yy + bh / 2}" y2="{yy + bh / 2}" stroke="{INK}" stroke-opacity=".12"/>')
+    q_seen = 1; ph = pa = 0
+    qf = g[g.fixed_drive.notna()].groupby("fixed_drive").qtr.min()
+    for r, x, w in zip(d.itertuples(), x0, wd):
+        lab, code, _ = RM.get(r.res, ("?", "?", 0)); lab = {"Punt": "PUNT", "Downs": "4TH", "Miss FG": "MISS", "Half": "END", "Safety": "SAFETY"}.get(lab, lab)
+        if lab == "TO": lab = "INT" if r.to_int == 1 else "FUM" if r.to_fum == 1 else "TO"
+        home = r.team == HOME; yy = top_ + (1 if home else 0) * (bh + 4); at[r.fixed_drive] = (x, w, yy)
+        big_ = code in ("TD", "FG"); bad = code in ("TO", "D", "MF", "S")
+        fill, op = (COL[r.team], 1 if code == "TD" else .72) if big_ else (INK, .07)
+        q = int(qf.get(r.fixed_drive, q_seen))
+        if q > q_seen:
+            el.append(f'<line x1="{x:.1f}" x2="{x:.1f}" y1="14" y2="{top_ + 2 * bh + 4}" stroke="{INK}" stroke-width="1.5" stroke-dasharray="3 3"/>'); q_seen = q
+            el.append(f'<text x="{x + 4:.1f}" y="10" class="ax">{"Q" + str(q) if q < 5 else "OT"}</text>')
+        el.append(f'<rect x="{x + 1:.1f}" y="{yy}" width="{w - 2:.1f}" height="{bh}" rx="3" fill="{fill}" fill-opacity="{op}"' + (f' stroke="{ACCENT}" stroke-width="1.6"' if bad else "") + '/>')
+        c = PAPER if big_ else ACCENT if bad else INK; fs = 14
+        el.append(f'<text x="{x + w / 2:.1f}" y="{yy + 20}" text-anchor="middle" style="font:800 {fs}px Inter" fill="{c}">{lab}</text>')
+        el.append(f'<text x="{x + w / 2:.1f}" y="{yy + 35}" text-anchor="middle" style="font:600 14px Inter" fill="{PAPER if big_ else INK}">{str(int(yd.get(r.fixed_drive, 0))).replace("-", "−")}</text>')
+        if r.fixed_drive in sc_.index:
+            h_, a_ = sc_.loc[r.fixed_drive]
+            if (h_, a_) != (ph, pa):
+                el.append(f'<text x="{x + w / 2:.1f}" y="{top_ + 2 * bh + 19}" text-anchor="middle" style="font:700 14px Inter" fill="{INK}"><tspan fill="{COL[AWAY]}">{int(a_)}</tspan>-<tspan fill="{COL[HOME]}">{int(h_)}</tspan></text>'); ph, pa = h_, a_
+    el.append(f'<text x="{LW + 4}" y="10" class="ax">Q1</text><text x="0" y="{top_ + 2 * bh + 19}" style="font:600 14px Inter" fill="{MUTED}">Score</text>')
+    seen = {}; tot = pd.Series([getattr(r, "fixed_drive", None) for r in kp.itertuples()]).value_counts()
+    for n, r in enumerate(kp.itertuples(), 1):
+        fd = getattr(r, "fixed_drive", None)
+        if fd in at:
+            x, w, yy = at[fd]; j = tot[fd] - 1 - seen.get(fd, 0); seen[fd] = seen.get(fd, 0) + 1
+            el.append(f'<circle cx="{x + w - 7 - 16 * j:.1f}" cy="{yy - 1}" r="8" fill="{INK}" stroke="#F8F4EC" stroke-width="1.5"/><text x="{x + w - 7 - 16 * j:.1f}" y="{yy + 2.6}" text-anchor="middle" class="znum">{n}</text>')
+    H3 = top_ + 2 * bh + 25
+    return f'<svg viewBox="0 0 {W3} {H3}" width="{W3}" height="{H3}">{"".join(el)}</svg>'
 
 # ================================================================ PLAYER CREDIT (EPA + win prob added) -- see credit.py
 import credit as CR
@@ -464,7 +465,7 @@ for t in TEAMS2:
         ids = list(rb.index[:2]); rbrow[t] = (" + ".join(last(rb.loc[i, "name"]) for i in ids), fmt_line(sum_box(ids), "RB"), rb.loc[ids, "epa"].sum())
     elif len(rb): rbrow[t] = (last(rb.iloc[0]["name"]), fmt_line(box(rb.index[0]), "RB"), rb.iloc[0].epa)
     else: rbrow[t] = ("—", "—", 0.0)
-rows.append(("RB" if not any("+" in rbrow[t][0] for t in TEAMS2) else "RBs", rbrow))
+rows.append(("RB", rbrow))
 wrs = {t: grp(t, "WR").sort_values(["tgt", "epa"], ascending=False) for t in TEAMS2}
 for k in range(2):
     rr = {}
@@ -481,6 +482,8 @@ for t in TEAMS2:
     elif len(te): terow[t] = (last(te.iloc[0]["name"]), fmt_line(box(te.index[0]), "TE"), te.iloc[0].epa)
     else: terow[t] = ("—", "—", 0.0)
 rows.append(("TE", terow))
+import play_replay as PR   # noqa: E402  (one set of math: Deserve to win, the modeled final and The Verdict)
+RP = PR.replay(g)
 defr = {}
 for t in TEAMS2:
     o = gp[gp.defteam == t]; gg = g[g.defteam == t]
@@ -488,8 +491,8 @@ for t in TEAMS2:
     fds = int(((gg.down == 4) & gg.play_type.isin(["pass", "run"]) & (gg.yards_gained < gg.ydstogo) & (gg.touchdown != 1)).sum())
     bits = [f"{sacks} sack{'s' if sacks!=1 else ''}"]
     if ints + fl: bits.append(f"{ints + fl} takeaway{'s' if ints + fl != 1 else ''}")
-    if fds: bits.append(f"{fds} 4th-down stop{'s' if fds>1 else ''}")
-    defr[t] = ("Defense", " · ".join(bits), -o.epa_h.sum())
+    if fds: bits.append(f"{fds} 4th stop{'s' if fds>1 else ''}")
+    defr[t] = ("Defense", " · ".join(bits), -RP["u"][OPP[t], "ball"])
 rows.append(("DEF", defr))
 kr = {}
 for t in TEAMS2:
@@ -501,7 +504,7 @@ for t in TEAMS2:
     first = [kk.iloc[0]] if len(kk) else []
     names = [last(full(i)) for i in (first + [i for i in st_.index if i not in first])[:2]] or ["Special teams"]
     bits = ([f"{mk} of {len(f_)} FG"] if len(f_) else []) + [f"{ret_y} ret yds"]
-    kr[t] = (" + ".join(names), " · ".join(bits), float(st_.epa.sum()) if len(st_) else 0.0)
+    kr[t] = (" + ".join(names), " · ".join(bits), RP["u"][t, "st"])
 rows.append(("ST", kr))
 edges = [abs(r[1][WIN][2] - r[1][LOSE][2]) for r in rows[:-2]]
 star_i = int(np.argmax(edges))
@@ -511,15 +514,19 @@ def short(st):
     st = _re.sub(r"^(\d+) of (\d+), ", r"\1/\2, ", st)
     st = st.replace(" carries, ", " car, ")
     st = _re.sub(r" \((\d+) tgt\)", "", st)
-    parts = st.split(" · ")
+    parts = [p_ for p_ in st.split(" · ") if p_]
     fum = [p_ for p_ in parts if p_.endswith(" fum")]; parts = [p_ for p_ in parts if p_ not in fum]
+    if not parts: return fum[0] if fum else "key plays"   # e.g. a returner whose only play has no line of its own
     return parts[0] + (" · " + parts[1] if len(parts) > 1 and len(parts[0]) + len(parts[1]) < 34 else "") + (" · " + fum[0] if fum else "")
 rows = [(pn, {t: (v[0], short(v[1]), v[2]) for t, v in d.items()}) for pn, d in rows]
 PB = [f'<div class="tr th"><span></span><span class="r" style="color:{COL[WIN]}">{NICK[WIN].upper()}</span><span class="r">EPA</span><span>EDGE</span><span>EPA</span><span style="color:{COL[LOSE]}">{NICK[LOSE].upper()}</span></div>']
 for i, (posn, d) in enumerate(rows):
     a, b = d[WIN], d[LOSE]; diff = a[2] - b[2]; wn = WIN if diff > 0 else LOSE
-    fit = lambda t: (t.split(' · ')[0] + (' · ' + t.split(' · ')[-1] if t.endswith(' fum') else '')) if len(t) > 26 else t
-    nfit = lambda n: (n.split(' + ')[0] + f" + {n.count(' + ')}") if len(n) > 17 and ' + ' in n and not n.split(' + ')[-1].isdigit() else n
+    fit = lambda t: (t.split(' · ')[0] + (' · ' + t.split(' · ')[-1] if t.endswith(' fum') else '')) if len(t) > 23 else t
+    fit0 = fit; fit = lambda t: fit0(t).replace(' yds', '') if len(fit0(t)) > 21 else fit0(t)
+    # an interception and a lost fumble together are "2 TO": the line keeps every turnover and still fits the column
+    fit1 = fit; fit = lambda t: _re.sub(r"(\d+) INT · (\d+) fum$", lambda m_: f"{int(m_[1]) + int(m_[2])} TO", fit1(t))
+    nfit = lambda n: (n.split(' + ')[0] + f" + {n.count(' + ')}") if len(n) > 15 and ' + ' in n and not n.split(' + ')[-1].isdigit() else n
     a = (nfit(a[0]),) + tuple(a[1:]); b = (nfit(b[0]),) + tuple(b[1:])
     a = (a[0], fit(a[1]), a[2]); b = (b[0], fit(b[1]), b[2])
     ea = f'<span class="ev r" style="color:{COL[WIN] if wn==WIN else MUTED};font-weight:{800 if wn==WIN else 500}">{sg(a[2])}</span>'
@@ -532,7 +539,7 @@ for i, (posn, d) in enumerate(rows):
 pb_html = "".join(PB)
 pos_edge = rows[star_i]
 pe_diff = pos_edge[1][WIN][2] - pos_edge[1][LOSE][2]
-hero.append((52 + abs(pe_diff) * 2, (f"+{abs(pe_diff):.0f}", f"{pos_edge[0]} EDGE", "Biggest gap at any position", WIN if pe_diff > 0 else LOSE)))
+hero.append((52 + abs(pe_diff) * 2, (f"+{abs(pe_diff):.0f}", f"{pos_edge[0]} EDGE", "Top offensive edge", WIN if pe_diff > 0 else LOSE)))
 
 # ================================================================ SCATTER (vs. league: EPA percentile × win-prob-added percentile, both at position)
 SW_, SH_ = 520, 236
@@ -698,24 +705,24 @@ for gname, mets in groups:
 pct_svg = f'<svg viewBox="0 0 {PW} {yy+8}" width="{PW}" height="{yy+8}">{"".join(pc)}</svg>'
 
 # ================================================================ VERDICT
-import dtw_model
-DTWM = pickle.load(open(ROOT / "data/house_dtw.pkl", "rb"))
-_dh, DTI = dtw_model.game_dtw(g, DTWM)
-DW = _dh if WIN == HOME else 1 - _dh          # winner's deserve-to-win (possession replay)
+_dh = RP["p"]
+DTI = {"xpts": {HOME: (RP["tot"] + RP["m"]) / 2, AWAY: (RP["tot"] - RP["m"]) / 2}, "margin_sd": RP["sd"], "n_poss": int(g.fixed_drive.nunique()), "n_plays": RP["n"], "edge_home": RP["m"]}
+DW = _dh if WIN == HOME else 1 - _dh          # winner's deserve-to-win (play replay, play_replay.py)
 XPTS = DTI.get("xpts", {})
 offe = {t: gp[gp.posteam == t].epa_h.mean() for t in TEAMS2}
 defe = {t: gp[gp.defteam == t].epa_h.mean() for t in TEAMS2}
 ste = {t: float(PST[PST.team == t].epa.sum()) for t in TEAMS2}
-ph_w = {"OFFENSE": max(TEAMS2, key=lambda t: offe[t]), "DEFENSE": min(TEAMS2, key=lambda t: defe[t]), "SPECIAL TEAMS": max(TEAMS2, key=lambda t: ste[t])}
-won = sum(v == WIN for v in ph_w.values())
-auto_head = {3: f"{NICK[WIN]} won all three units.", 2: f"{NICK[WIN]} won two of three units.", 1: f"{NICK[WIN]} won one unit, and the scoreboard.", 0: f"{NICK[LOSE]} won every unit and still lost."}[won]
+_ball = {t: RP["u"][t, "ball"] for t in TEAMS2}
+ph_w = {"OFFENSE": max(TEAMS2, key=lambda t: _ball[t]), "DEFENSE": min(TEAMS2, key=lambda t: _ball[OPP[t]]), "SPECIAL TEAMS": max(TEAMS2, key=lambda t: RP["u"][t, "st"])}   # same replay numbers as The Verdict
+_edge = (RP["m"] if WIN == HOME else -RP["m"]); _mar = abs(HS - AS)
+auto_head = (f"Dead even play for play. {NICK[WIN]} won by {_mar}." if abs(_edge) < .75 else f"{NICK[WIN]} graded {_edge:.1f} points better and won by {_mar}." if _edge > 0
+             else f"{NICK[LOSE]} graded {-_edge:.1f} points better and lost by {_mar}.")
 def ph_text(ph):
-    w = ph_w[ph]; o = OPP[w]
-    if ph == "OFFENSE":
-        if abs(offe[w] - offe[o]) < .01: return f"Dead even: both offenses averaged {sg(offe[w],2)} EPA per play. {NICK[w]} by a hair."
-        return f"{NICK[w]} averaged {sg(offe[w],2)} EPA per play to {NICK[o]}’ {sg(offe[o],2)}."
-    if ph == "DEFENSE": return f"{NICK[w]} allowed {sg(defe[w],2)} EPA per play. {int(g[g.defteam==w].sack.sum())} sacks, {int(g[g.defteam==w].interception.sum()+g[g.defteam==w].fumble_lost.sum())} takeaways."
-    return f"Field goals {sg(CT[w]['s_fg'][0])} points vs. expected; drives started at own {CT[w]['s_fp'][0]:.0f} vs. {CT[o]['s_fp'][0]:.0f}."
+    """One line per unit for the website, from the same replay numbers as The Verdict."""
+    w = ph_w[ph]; o = OPP[w]; pts_ = lambda v: f"{sg(v, 1)} points"
+    if ph == "OFFENSE": return f"With the ball, plays were worth {pts_(_ball[w])} to the {NICK[w]} and {pts_(_ball[o])} to the {NICK[o]}, luck evened out."
+    if ph == "DEFENSE": return f"{NICK[w]} held the {NICK[o]} to {pts_(_ball[o])} with the ball. {int(g[g.defteam==w].sack.sum())} sacks, {int(g[g.defteam==w].interception.sum()+g[g.defteam==w].fumble_lost.sum())} takeaways."
+    return f"Kicks and returns were worth {pts_(RP['u'][w, 'st'])} to the {NICK[w]} and {pts_(RP['u'][o, 'st'])} to the {NICK[o]}."
 DFMT = {"o_edb": lambda d: f"{d:.2f}", "o_erun": lambda d: f"{d:.2f}", "o_sr": lambda d: f"{d*100:.0f}%", "d_topts": lambda d: f"{d:.1f}", "o_pass": lambda d: f"{d:.1f}", "o_ypc": lambda d: f"{d:.1f}", "o_yac": lambda d: f"{d:.1f}", "d_sack": lambda d: f"{d*100:.0f}%",
         "d_stuff": lambda d: f"{d*100:.0f}%", "d_to": lambda d: f"{d:.0f}", "s_fg": lambda d: f"{d:.1f}", "s_fp": lambda d: f"{d:.0f}", "s_ret": lambda d: f"{d:.0f}"}
 PH = [f'<div class="qr th"><span></span><span class="r" style="color:{COL[WIN]}">{NICK[WIN].upper()}</span><span>EDGE</span><span style="color:{COL[LOSE]}">{NICK[LOSE].upper()}</span></div>']
@@ -735,7 +742,7 @@ for gname, mets in groups:
         st_ = '<i class="st">★</i>' if k == star_k else ""
         PH.append(f'<div class="qr{" hl" if k==star_k else ""}"><span class="ql2">{st_}{lab}</span><span class="r qv" style="{sa}">{fmt(va)}</span>{pill}<span class="qv" style="{sb}">{fmt(vb)}</span></div>')
 pct_svg = "".join(PH)
-# ---------------------------------------------------------------- THE THREE PHASES (bottom left)
+# ---------------------------------------------------------------- THE THREE UNITS (bottom left)
 _gd = GAMES.set_index("game_id").gameday
 _Ps = P[P.game_id.map(_gd) <= gm.gameday]
 _og = _Ps.groupby(["posteam", "game_id"]).epa_h.mean().rename("v").reset_index().rename(columns={"posteam": "team"})
@@ -787,7 +794,7 @@ def phase_block(ph):
                 extra = f'<i>season {_ord(rk)}</i>{sp}' if rk else ""
             cells.append(f'<span class="p3v"><b{" class=s" if j else ""}>{tstat(t, k)}</b>{extra}</span>')
         rows3.append(f'<div class="p3r"><span class="p3l">{lab}</span>{"".join(cells)}</div>')
-    txt = STORY.get("phase", {}).get(ph) or ph_text(ph)
+    txt = ph_text(ph)
     return (f'<div class="p3"><div class="p3h"><span class="p3k">{ph}</span><span class="p3e">Edge: <b style="color:{COL[w]}">{NICK[w]}</b></span></div>'
             f'{"".join(rows3)}<div class="p3t">{txt}</div></div>')
 phases_html = (f'<div class="p3r p3c"><span></span>' + "".join(f'<span style="color:{COL[t]}">{NICK[t].upper()}</span>' for t in TEAMS2) + '</div>'
@@ -825,6 +832,59 @@ def wcol(t):
             f'<div class="wl"><span class="wk" style="color:{MUTED}">{t} ▼</span>' + "".join(it(r) for _, r in bot.iterrows()) + pad(len(bot)) + '</div>')
 wtab_html = wcol(WIN) + wcol(LOSE)
 
+import sys as _s1; _s1.path.insert(0, str(ROOT.parent)); from brand import team_logo_em as _tl1  # noqa: E402
+team_logo_em = lambda sp, t: _tl1(sp, t).replace("/logos/nfl/", "/logos/nfl_full/").replace("width:0.95em", "width:1.3em")
+# ================================================================ WHO WON IT
+def def_line(pid):
+    sk_ = float((g.sack_player_id == pid).sum() + .5 * ((g.half_sack_1_player_id == pid).sum() + (g.half_sack_2_player_id == pid).sum()))
+    it_ = int((g.interception_player_id == pid).sum())
+    tk_ = int(sum((g[c] == pid).sum() for c in ("solo_tackle_1_player_id", "solo_tackle_2_player_id", "assist_tackle_1_player_id", "assist_tackle_2_player_id",
+                                                "tackle_with_assist_1_player_id", "tackle_with_assist_2_player_id") if c in g))
+    pd_ = int((g.pass_defense_1_player_id == pid).sum())
+    b = ([f"{it_} INT"] if it_ else []) + ([f"{sk_:g} sack{'s' if sk_ != 1 else ''}"] if sk_ else []) + ([f"{tk_} tackle{'s' if tk_ != 1 else ''}"] if tk_ else []) + ([f"{pd_} pass{'es' if pd_ != 1 else ''} defended"] if pd_ else [])
+    return (", ".join(b[:2]) if len(", ".join(b[:2])) < 27 else b[1]) or "key stops"
+def pline(pid):
+    p = PLY.loc[pid]
+    if p.side == "D": return def_line(pid)
+    if p.pos in ("K", "P") or p.side == "S":
+        f_ = g[(g.kicker_player_id == pid) & (g.field_goal_attempt == 1)]
+        if len(f_):
+            ok_ = f_[f_.field_goal_result == "made"]
+            return f"{len(ok_)} of {len(f_)} FG" + (f", long {int(ok_.kick_distance.max())}" if len(ok_) else "")
+        return "special teams"
+    o_ = short(fmt_line(box(pid), "QB" if p.pos == "QB" else "RB" if p.pos in ("RB", "FB") else "WR")); o_ = o_ if len(o_) <= 28 else o_.split(" · ")[0]; return o_ if len(o_) <= 25 else o_.replace(" yds", "")
+def posn(p):
+    return {"OL": "OLB", "DL": "DL", "DB": "DB"}.get(p.pos, p.pos) if p.side == "D" else p.pos
+START = float(ser[0][1]) / (100 if ser[0][1] > 1 else 1)
+CHG = {HOME: (1. if HS > AS else 0.) - START}; CHG[AWAY] = -CHG[HOME]
+def carried(t):
+    x = PLY[(PLY.team == t) & (PLY.index != potg_id)].sort_values("wpa", key=abs, ascending=False).head(3).sort_values("wpa", ascending=False)
+    shown = [round(v * 50) for v in x.wpa] + ([round(potg.wpa * 50)] if potg.team == t else []); tot_ = round(CHG[t] * 100); rest = tot_ - sum(shown)
+    out = "".join(f'<div class="cy"><span class="cw" style="color:{COL[t]}">{sg(r.wpa * 50, 0)}%</span><span><b>{r["name"]}</b> <i>{posn(r)}</i><em>{pline(i)}</em></span></div>' for i, r in x.iterrows())
+    return out
+who_html = (f'<div class="pg" style="--c:{COL[potg.team]}"><div class="pgk">★ PLAYER OF THE GAME</div><div class="pgr"><span class="pgw">{sg(potg.wpa * 50, 0)}%</span><span><b>{potg["name"]}</b> <i>{potg.pos}</i><em>{potg_stat}</em></span></div></div>'
+            f'<div class="cyk">MOST IMPACT ON WIN CHANCE</div><div class="cy2">' + "".join(f'<div><div class="cyh" style="color:{COL[t]}">{team_logo_em("nfl", t)}{NICK[t]}</div>{carried(t)}</div>' for t in TEAMS2) + '</div>')
+
+# ================================================================ THE VERDICT, by unit
+def last4(ph, t):
+    """Average of the last four games against the season: better, worse or about the same."""
+    tg, low = SEAS[ph]; v_ = tg[tg.team == t].assign(gd=lambda x: x.game_id.map(_gd)).sort_values("gd").v
+    d_ = (v_.tail(4).mean() - v_.mean()) * (-1 if low else 1); th = .15 * v_.std()
+    return v_.tail(4).mean(), ("▬", MUTED) if abs(d_) < th else ("▲", "#1E7A4C") if d_ > 0 else ("▼", ACCENT)
+z0 = lambda v, d: f"{0:.{d}f}" if round(float(v), d) == 0 else sg(v, d)
+UNIT = {"OFFENSE": ("Offense", "points per play"), "DEFENSE": ("Defense", "points allowed per play"), "SPECIAL TEAMS": ("Special teams", "vs. average")}
+def _tr(ph, t):
+    rk, _ = season_ctx(ph, t); _, (ar, ac) = last4(ph, t)
+    return f'{_ord(rk)} <span style="color:{ac}">{ar}</span>'
+def ball_col(t):
+    o = OPP[t]; v = RP["u"][t, "ball"]
+    return (f'<div class="uc"><div class="uh"><b>{NICK[t]} with the ball</b></div><div class="bv" style="color:{COL[t]}">{z0(v, 1)}<i>points for the {NICK[t]}</i></div>'
+            f'<div class="ur2"><span style="color:{COL[t]}">{NICK[t]} offense</span><span>{_tr("OFFENSE", t)}</span></div><div class="ur2"><span style="color:{COL[o]}">{NICK[o]} defense</span><span>{_tr("DEFENSE", o)}</span></div></div>')
+def st_col():
+    b_ = HOME if RP["st"] >= 0 else AWAY
+    return (f'<div class="uc"><div class="uh"><b>Special teams</b></div><div class="bv" style="color:{COL[b_]}">{z0(abs(RP["st"]), 1)}<i>points for the {NICK[b_]}</i></div>'
+            + "".join(f'<div class="ur2"><span style="color:{COL[t]}">{NICK[t]} special teams</span><span>{_tr("SPECIAL TEAMS", t)}</span></div>' for t in TEAMS2) + '</div>')
+_b = HOME if RP["m"] >= 0 else AWAY
 # ================================================================ RARITY METER (this game vs. every game since 2022)
 GT = pd.read_pickle(ROOT / "data/game_table.pkl")   # house win probability (build_game_table.py), same model as the hero and chart
 GT = GT[GT.game_id.isin(ASOF)]   # games that kicked off no later than this one
@@ -839,16 +899,16 @@ def share_of(col, v, low_rare):
     return ((vals <= v + 1e-12).mean() if low_rare else (vals >= v - 1e-12).mean()), vals
 if me_.winner_pre < .5:
     sh_, vals = share_of("winner_pre", me_.winner_pre, True)
-    cands.append(("UPSET", sh_, vals, me_.winner_pre, True, f"{NICK[WIN]} won with a {me_.winner_pre*100:.0f}% pregame chance. Only {sh_*100:.0f}% of games were bigger upsets."))
+    cands.append(("UPSET", sh_, vals, me_.winner_pre, True, f"{NICK[WIN]} had a {me_.winner_pre*100:.0f}% chance by the betting line. {sh_*100:.0f}% were bigger upsets."))
 sh_, vals = share_of("off_line", me_.off_line, False)
 line_txt = f"Line: {NICK[fav]} by {abs(me_.spread):g}" if me_.spread != 0 else "Line: pick’em"
-cands.append(("VS. THE SPREAD", sh_, vals, me_.off_line, False, f"{line_txt}. Final: {NICK[WIN]} by {abs(HS-AS)}. Missed by {me_.off_line:.0f}; {sh_*100:.0f}% of games missed by that much."))
+cands.append(("VS. THE SPREAD", sh_, vals, me_.off_line, False, f"{line_txt}. Final: {NICK[WIN]} by {abs(HS-AS)}. {sh_*100:.0f}% missed by that much."))
 if low_v < me_.winner_pre - .05:
     sh_, vals = share_of("winner_low_ingame", low_v, True)
     cands.append(("COMEBACK", sh_, vals, low_v, True, f"{NICK[WIN]} fell to {low_v*100:.0f}% ({qlab(lr)}). Only {sh_*100:.0f}% of winners came back from that low."))
 if me_.flips >= 1:
     sh_, vals = share_of("flips", me_.flips, False)
-    cands.append(("BACK-AND-FORTH", sh_, vals, me_.flips, False, f"The favorite in win chance changed {int(me_.flips)} times. {sh_*100:.0f}% of games flipped that often."))
+    cands.append(("BACK-AND-FORTH", sh_, vals, me_.flips, False, f"The win-chance favorite changed {int(me_.flips)} times, as in {sh_*100:.0f}% of games."))
 if me_.margin >= 14:
     sh_, vals = share_of("margin", me_.margin, False)
     cands.append(("BLOWOUT", sh_, vals, me_.margin, False, f"Won by {int(me_.margin)}. {sh_*100:.0f}% of games were decided by that much or more."))
@@ -856,7 +916,8 @@ sh_, vals = share_of("total", me_.total, False)
 cands.append(("SHOOTOUT", sh_, vals, me_.total, False, f"{int(me_.total)} combined points. {sh_*100:.0f}% of games scored that many."))
 sh2, vals2 = share_of("total", me_.total, True)
 cands.append(("DEFENSIVE SLOG", sh2, vals2, me_.total, True, f"Just {int(me_.total)} combined points. {sh2*100:.0f}% of games scored that few."))
-cands = sorted(cands, key=lambda c: c[1])[:4]
+_ex = {"DEFENSIVE SLOG"} if sh_ <= sh2 else {"SHOOTOUT"}
+cands = sorted([c for c in cands if c[0] not in _ex], key=lambda c: c[1])[:3]
 DARKT = min(TEAMS2, key=lambda t_: lum(hx(COL[t_])))
 rm_cells = []
 for lab, share, vals, v, low_rare, sent in cands:
@@ -867,10 +928,44 @@ for lab, share, vals, v, low_rare, sent in cands:
     mk = f'<line x1="{sx_(v):.1f}" x2="{sx_(v):.1f}" y1="0" y2="22" stroke="{COL[WIN]}" stroke-width="3"/>'
     hot = share <= .1
     big_ = f"Top {max(1, round(share*100))}%" if share < .5 else "Typical"
-    rm_cells.append(f'''<div class="rmc"><div class="rmk">{lab} <span class="rmv" style="color:{COL[WIN] if hot else INK}">{big_}</span></div>
-<svg width="230" height="22" viewBox="0 0 230 22">{ticks}{mk}</svg>
-<div class="rms" style="color:{COL[WIN] if hot else COL[DARKT]}">{sent}</div></div>''')
+    rm_cells.append(f'''<div class="rw"><div class="rmk">{lab} <span class="rmv" style="color:{COL[WIN] if hot else INK}">{big_}</span></div>
+<div class="rms">{sent}</div></div>''')
 rarity_html = "".join(rm_cells)
+
+
+def replay_grid():
+    """Every replayed final, winning margin by total points, share of 20,000 (same draws as Deserve to win)."""
+    _g0 = GAMES[GAMES.home_score.notna() & GAMES.game_id.isin(ASOF)]
+    _f = pd.Series(list(zip(_g0[["home_score", "away_score"]].max(axis=1).astype(int), _g0[["home_score", "away_score"]].min(axis=1).astype(int)))).value_counts()
+    _f = _f[(_f.values >= 20) & np.array([a != b for a, b in _f.index])]; _hi, _lo = np.array([k[0] for k in _f.index]), np.array([k[1] for k in _f.index]); _lw = np.log(_f.values)
+    rh, ra = np.maximum(RP["h"], 0), np.maximum(RP["a"], 0); hw = RP["h"] - RP["a"] > 0; up, dn = np.where(hw, rh, ra), np.where(hw, ra, rh)
+    gum = np.random.default_rng(11).gumbel(size=(len(rh), len(_hi)))
+    ix = (_lw[None] - ((up[:, None] - _hi) ** 2 + (dn[:, None] - _lo) ** 2) / (2 * 2.5 ** 2) + gum).argmax(1)
+    h_, a_ = np.where(hw, _hi[ix], _lo[ix]), np.where(hw, _lo[ix], _hi[ix]); m_, t_ = h_ - a_, h_ + a_
+    rows = [(AWAY, "8+", -99, -8), (AWAY, "4-7", -7, -4), (AWAY, "1-3", -3, -1),
+            (HOME, "1-3", 1, 3), (HOME, "4-7", 4, 7), (HOME, "8+", 8, 99)]
+    cols = [("≤20", -9, 20), ("21-30", 21, 30), ("31-40", 31, 40), ("41-50", 41, 50), ("51+", 51, 999)]
+    v = np.array([[100 * ((m_ >= lo) & (m_ <= hi) & (t_ >= a) & (t_ <= b)).mean() for _, a, b in cols] for _, _, lo, hi in rows])
+    fm, ft = HS - AS, HS + AS; out = ""
+    fvh = _dh >= .5; own = [i for i, r_ in enumerate(rows) if (r_[0] == HOME) == fvh]   # the likeliest box belongs to the team that won more replays
+    # the modeled final: the average replay, rounded to the nearest final football actually produces (20+ since 1999), same winner
+    eh, ea = max(RP["tot"] + RP["m"], 0) / 2, max(RP["tot"] - RP["m"], 0) / 2; fu, fd = (eh, ea) if fvh else (ea, eh)
+    k_ = int(np.argmin((fu - _hi) ** 2 + (fd - _lo) ** 2 - .8 * _lw)); mf = (int(_hi[k_]), int(_lo[k_])) if fvh else (int(_lo[k_]), int(_hi[k_]))
+    bi = next(i for i, r_ in enumerate(rows) if r_[2] <= mf[0] - mf[1] <= r_[3]); bj = next(j for j, c_ in enumerate(cols) if c_[1] <= sum(mf) <= c_[2])
+    MF.update(home=mf[0], away=mf[1], n=int(_f.iloc[k_]))
+    for i, ((tm, lab, lo, hi), vals) in enumerate(zip(rows, v)):
+        tds = ""
+        for j, ((_, a, b), x) in enumerate(zip(cols, vals)):
+            k = .5 + .5 * x / v.max(); st_ = f"color:{COL[tm]};"
+            if (i, j) == (bi, bj): st_ = f"background:{COL[tm]};color:{PAPER};border-radius:3px;"; k = 1
+            if lo <= fm <= hi and a <= ft <= b: st_ += f"outline:2.5px solid {INK};outline-offset:-2px;"
+            tds += f'<td style="{st_}"><span style="opacity:{k:.2f}">{x:.1f}</span></td>'
+        out += f'<tr><th style="color:{COL[tm]}">{NICK[tm]} by {lab}</th>{tds}</tr>'
+    tie = 100 * (m_ == 0).mean(); ft_ = HOME if mf[0] > mf[1] else AWAY; ot_ = OPP[ft_]
+    chip = (f'<div class="mfin"><span class="mfk">MODELED FINAL</span><span class="mfs" style="background:{COL[ft_]}">{NICK[ft_]} {max(mf)}, {NICK[ot_]} {min(mf)}</span></div>')
+    return (f'<table class="rg"><tr><th>Total points</th>{"".join(f"<th class=c>{c[0]}</th>" for c in cols)}</tr>{out}</table>{chip}'
+            f'<div class="rgn">% of 20,000 replays, field goal and fumble luck evened out. Shaded: modeled final. Outlined: real final.</div>')
+MF = {}
 
 # ================================================================ HEADER bits
 qsc = {}
@@ -910,15 +1005,16 @@ if len(sk):
     if cnt.max() >= 2.5:
         pid = cnt.idxmax(); tm = g[(g.sack_player_id == pid) | (g.half_sack_1_player_id == pid) | (g.half_sack_2_player_id == pid)].defteam.iloc[0]
         hero.append((60 + cnt.max(), (f"{cnt.max():g}", f"SACKS FOR {last(full(pid)).upper()}", "", tm)))
-hero.append((30 + abs(DW - .5) * 40, (f"{DW*100:.0f}%", "DESERVE-TO-WIN", f"{NICK[WIN]} play this game out {DW*100:.0f} times in 100", WIN)))
-hero.append((25, (f"{won}/3", "PHASES WON", f"by the {NICK[WIN]}", WIN)))
+hero.append((30 + abs(DW - .5) * 40, (f"{DW*100:.0f}%", "DESERVE-TO-WIN", f"Replays the {NICK[WIN]} won", WIN)))
 if abs(sw.hwpa) < .2: hero.append((20, (f"{abs(sw.hwpa)*100:.0f}%", "BIGGEST SWING ON ONE SNAP", ptitle(sw, True), HOME if sw.hwpa > 0 else AWAY)))
-if nscore <= 1: hero.append((200, (f"{max(HS,AS)}–{min(HS,AS)}", "SCORIGAMI", "First time this final score has happened (NFL and AFL since 1920)", WIN)))
+if nscore <= 1: hero.append((200, (f"{max(HS,AS)}–{min(HS,AS)}", "SCORIGAMI", "First time since 1920", WIN)))
 hero = [h for _, h in sorted(hero, key=lambda x: -x[0])]
 hero = [tuple(h) for h in STORY.get("hero", [])] or hero[:4]
+hero = [(n, k.replace("PASSING YARDS", "PASS YARDS").replace("RECEIVING YARDS", "REC YARDS").replace("RUSHING YARDS", "RUSH YARDS").replace("DESERVE-TO-WIN", "DESERVE TO WIN").replace("BIGGEST UPSET OF 2026", "BIGGEST UPSET, 2026"), " · ".join(x_.split(" · ")[:1]).split(", 0 TD")[0], c) for n, k, x_, c in hero]
 hero_html = "".join(f'<div class="hc"><div class="hn" style="color:{COL[c]}">{n}</div><div><div class="hk">{k}</div><div class="hs">{s}</div></div></div>' for n, k, s, c in hero[:4])
 date_s = pd.to_datetime(gm.gameday).strftime("%A, %B %-d, %Y")
-import sys as _s0; _s0.path.insert(0, str(ROOT.parent)); from brand import team_logo_em  # noqa: E402
+from brand import team_logo_em as _tle  # noqa: E402
+team_logo_em = lambda sp, t: _tle(sp, t).replace("/logos/nfl/", "/logos/nfl_full/").replace("width:0.95em", "width:1.3em")
 headline = (f'<span class="w" style="color:{COL[WIN]}">{team_logo_em("nfl", WIN)}{NICK[WIN]} {SC[WIN]}</span>, <span style="color:{COL[LOSE]}">{team_logo_em("nfl", LOSE)}{NICK[LOSE]} {SC[LOSE]}</span>')
 sp_ = float(gm.spread_line); fav_ = HOME if sp_ > 0 else AWAY; dog_ = OPP[fav_]
 res_fav = SC[fav_] - SC[dog_]
@@ -935,103 +1031,117 @@ MAST = masthead_html('football')
 # ================================================================ HTML
 html = f'''<!doctype html><html><head><meta charset="utf-8"><style>
 *{{box-sizing:border-box;margin:0;padding:0}}
-body{{width:1200px;height:1500px;background:{PAPER};color:{INK};font-family:Inter,sans-serif;padding:20px 48px 0;position:relative}}
+body{{width:1200px;height:1553px;background:{PAPER};color:{INK};font-family:Inter,sans-serif;padding:20px 48px 0;position:relative}}
 table,.chip,.sl{{font-variant-numeric:tabular-nums}}
 .hdr{{display:flex;justify-content:space-between;align-items:flex-start}}
-.kick{{font-weight:800;letter-spacing:.14em;font-size:13px;color:{ACCENT};margin:2px 0 6px}}
-h1{{font-family:Lora,serif;font-weight:700;font-size:48px;line-height:1}} h1 .w{{font-style:italic}}
-.meta{{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:4px}} .dline{{position:absolute;left:0;right:0;top:37px;text-align:center;font-family:Lora,serif;font-size:19px;font-weight:700;pointer-events:none}} .cond{{font-size:13px;color:{INK};margin-top:4px}}
-.sub{{font-size:13px;color:{INK};font-weight:600}}
-.ls{{border-collapse:collapse;font-size:17px;margin-left:auto;line-height:1.25}} .ls th{{color:{MUTED};font-weight:700;padding:0 8px;font-size:11.5px}}
+.kick{{font-weight:800;letter-spacing:.14em;font-size:14px;color:{ACCENT};margin:2px 0 6px}}
+h1{{font-family:Inter,sans-serif;font-weight:800;font-size:44px;letter-spacing:-.03em;line-height:1}} 
+.meta{{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:4px}} .dline{{position:absolute;left:0;right:0;top:37px;text-align:center;font-family:Inter,sans-serif;font-size:17px;font-weight:700;pointer-events:none}} .cond{{font-size:14px;color:{INK};margin-top:4px}}
+.sub{{font-size:14px;color:{INK};font-weight:600}}
+.ls{{border-collapse:collapse;font-size:17px;margin-left:auto;line-height:1.25}} .ls th{{color:{MUTED};font-weight:700;padding:0 8px;font-size:14px}}
 .ls td{{padding:0 8px;text-align:center}} .ls td:first-child{{font-weight:800;text-align:left;padding-left:0}} .ls .t{{font-weight:800;border-left:1px solid {INK}33}}
-.sgm{{font-size:12px;font-weight:800;letter-spacing:.1em;color:{INK}}} .sgm.yes{{color:{ACCENT}}}
+.sgm{{font-size:14px;font-weight:800;letter-spacing:.1em;color:{INK}}} .sgm.yes{{color:{ACCENT}}}
 .dbl{{border-top:3px solid {INK};border-bottom:1px solid {INK};height:7px;margin:10px 0 10px}}
-.deck{{font-family:Lora,serif;font-style:italic;font-size:18px;line-height:1.35}}
+.deck{{font-family:Inter,sans-serif;font-weight:500;font-size:17px;line-height:1.35}}
 .hero{{display:grid;grid-template-columns:repeat(4,1fr);margin-top:10px;border-top:1px solid {INK}40;border-bottom:1px solid {INK}40}}
 .hc{{display:flex;gap:12px;align-items:center;padding:5px 14px;border-left:1px solid {INK}22}} .hc:first-child{{border-left:0;padding-left:0}}
-.hn{{white-space:nowrap;font-family:Lora,serif;font-weight:700;font-size:34px;line-height:.95;letter-spacing:-.02em}}
-.hk{{font-size:12.5px;font-weight:800;letter-spacing:.08em;line-height:1.2}} .hs{{font-size:12.5px;color:{INK};line-height:1.3;margin-top:2px}}
+.hn{{white-space:nowrap;font-family:Inter,sans-serif;font-weight:700;font-size:34px;line-height:.95;letter-spacing:-.02em}}
+.hk{{font-size:14px;font-weight:800;letter-spacing:.08em;line-height:1.2}} .hs{{font-size:14px;color:{INK};line-height:1.3;margin-top:2px}}
 .sec{{border:1px solid {INK}40;border-top:4px solid {INK};background:#F8F4EC;margin-top:14px;padding:8px 14px 10px}} .sec svg{{max-width:100%;height:auto;display:block}}
 .sh{{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;gap:14px}}
-.sh h2{{font-weight:800;letter-spacing:.12em;font-size:12.5px;white-space:nowrap}} .sh span{{font-size:11.5px;color:{INK};text-align:right;line-height:1.3}}
-svg text.ax{{font:600 10px Inter;fill:{MUTED};letter-spacing:.05em}} svg text.side{{font:800 10px Inter;letter-spacing:.12em}}
-svg text.seg{{font:700 9px Inter}} svg text.at{{font:800 10.5px Inter;letter-spacing:.04em}} svg text.as{{font:500 10px Inter;fill:{INK}}}
-svg text.lt{{font:500 11.5px Inter;fill:{INK}}} svg text.lv{{font:700 15px Lora}} svg text.ld{{font-family:Inter;font-size:12.5px}}
-svg text.axt{{font:800 10.5px Inter;fill:{MUTED};letter-spacing:.08em}} svg text.ql{{font:800 10.5px Inter;fill:{INK};fill-opacity:.55;letter-spacing:.12em}}
-svg text.sn{{font:700 12px Inter;paint-order:stroke;stroke:#F8F4EC;stroke-width:3px;stroke-linejoin:round}} svg text.sn tspan.rk{{font-weight:500;font-size:10.5px}} svg text.axd{{font:800 10px Inter;fill:{INK};letter-spacing:.08em}}
-svg text.pt{{font:700 9.5px Inter;fill:{MUTED};letter-spacing:.08em}} svg text.pg{{font:800 11px Inter;fill:{ACCENT};letter-spacing:.12em}}
-svg text.pl{{font:600 12px Inter;fill:{INK}}} svg text.pv{{font:800 11px Inter}}
-.sleg{{font-size:10.5px;color:{INK};margin-top:1px}} .sleg b{{font-weight:800}}
+.sh h2{{font-weight:800;letter-spacing:.12em;font-size:14px;white-space:nowrap}} .sh span{{font-size:14px;color:{INK};text-align:right;line-height:1.3}}
+svg text.ax{{font:600 14px Inter;fill:{MUTED};letter-spacing:.05em}} svg text.side{{font:800 14px Inter;letter-spacing:.12em}}
+svg text.seg{{font:700 14px Inter}} svg text.at{{font:800 14px Inter;letter-spacing:.04em}} svg text.as{{font:500 14px Inter;fill:{INK}}}
+svg text.lt{{font:500 14px Inter;fill:{INK}}} svg text.lv{{font:800 17px Inter}} svg text.ld{{font-family:Inter;font-size:14px}}
+svg text.axt{{font:800 14px Inter;fill:{MUTED};letter-spacing:.08em}} svg text.ql{{font:800 14px Inter;fill:{INK};fill-opacity:.55;letter-spacing:.12em}}
+svg text.sn{{font:700 14px Inter;paint-order:stroke;stroke:#F8F4EC;stroke-width:3px;stroke-linejoin:round}} svg text.sn tspan.rk{{font-weight:500;font-size:14px}} svg text.axd{{font:800 14px Inter;fill:{INK};letter-spacing:.08em}}
+svg text.pt{{font:700 14px Inter;fill:{MUTED};letter-spacing:.08em}} svg text.pg{{font:800 14px Inter;fill:{ACCENT};letter-spacing:.12em}}
+svg text.pl{{font:600 14px Inter;fill:{INK}}} svg text.pv{{font:800 14px Inter}}
+.sleg{{font-size:14px;color:{INK};margin-top:1px}} .sleg b{{font-weight:800}}
 .top{{display:grid;grid-template-columns:1fr 340px;gap:14px}}
 .mid2{{display:grid;grid-template-columns:640px 432px;gap:32px}}
-.cap{{font-size:11.5px;line-height:1.38;margin-top:6px}} .cap b{{font-weight:800}}
+.cap{{font-size:14px;line-height:1.38;margin-top:6px}} .cap b{{font-weight:800}}
 .dr{{display:grid;grid-template-columns:1fr 300px 1fr;gap:10px;align-items:center;padding:3px 6px;border-bottom:1px solid {INK}14}} .dr:last-child{{border-bottom:0}} .dr.hl{{background:{INK}0a}}
-.dn{{display:flex;flex-direction:column;min-width:0}} .dn .sl{{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}} .dn.r{{text-align:right}} .dm{{text-align:center}} .dp{{font-size:10px;font-weight:800;letter-spacing:.1em;line-height:1.1}} .dp b{{letter-spacing:.02em;margin-left:4px}} .st{{color:{ACCENT};margin-right:4px}}
-svg text.dv{{font:800 11.5px Inter}}
+.dn{{display:flex;flex-direction:column;min-width:0}} .dn .sl{{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}} .dn.r{{text-align:right}} .dm{{text-align:center}} .dp{{font-size:14px;font-weight:800;letter-spacing:.1em;line-height:1.1}} .dp b{{letter-spacing:.02em;margin-left:4px}} .st{{color:{ACCENT};margin-right:4px}}
+svg text.dv{{font:800 14px Inter}}
 .tr{{display:grid;grid-template-columns:34px 1fr 44px 60px 44px 1fr;gap:8px;align-items:center;padding:5px 4px;border-bottom:1px solid {INK}14}} .tr:last-child{{border-bottom:0}} .tr.hl{{background:{INK}0b}}
-.tr.th{{height:26px;align-items:end;font-size:10px;font-weight:800;letter-spacing:.1em;color:{MUTED};padding:0 4px 4px;border-bottom:1.5px solid {INK}}} .tr .r{{text-align:right}}
-.tr b{{font-family:Lora,serif;font-size:15px;display:block;line-height:1.1}} .tr em{{font-style:normal;font-size:11px;color:{INK};display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}} .tr>span{{min-width:0}} .tr b{{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
-.tp{{font-size:11px;font-weight:800;letter-spacing:.1em}} .st{{font-style:normal;color:{ACCENT};margin-right:3px}} .ev{{font-size:15px;font-variant-numeric:tabular-nums}}
-.pill{{justify-self:center;color:{PAPER};font-size:11.5px;font-weight:800;padding:3px 7px;border-radius:10px;white-space:nowrap;font-variant-numeric:tabular-nums}}
+.tr.th{{height:26px;align-items:end;font-size:14px;font-weight:800;letter-spacing:.1em;color:{MUTED};padding:0 4px 4px;border-bottom:1.5px solid {INK}}} .tr .r{{text-align:right}}
+.tr b{{font-family:Inter,sans-serif;font-size:17px;display:block;line-height:1.1}} .tr em{{font-style:normal;font-size:14px;color:{INK};display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}} .tr>span{{min-width:0}} .tr b{{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+.tp{{font-size:14px;font-weight:800;letter-spacing:.1em}} .st{{font-style:normal;color:{ACCENT};margin-right:3px}} .ev{{font-size:17px;font-variant-numeric:tabular-nums}}
+.pill{{justify-self:center;color:{PAPER};font-size:14px;font-weight:800;padding:3px 7px;border-radius:10px;white-space:nowrap;font-variant-numeric:tabular-nums}}
 .qr{{display:grid;grid-template-columns:34px 1fr 44px 60px 44px 1fr;gap:8px;align-items:center;padding:1px 4px;border-bottom:1px solid {INK}14}} .qr.hl{{background:{INK}0b}}
 .qr>.ql2{{grid-column:1/3}} .qr>*:nth-child(2){{grid-column:3}}
-.qr.th{{height:22px;align-items:end;font-size:10px;font-weight:800;letter-spacing:.1em;color:{MUTED};padding:0 4px 4px;border-bottom:1.5px solid {INK}}} .qr.th>span:first-child{{grid-column:1/3}} .qr .r{{text-align:right}}
+.qr.th{{height:22px;align-items:end;font-size:14px;font-weight:800;letter-spacing:.1em;color:{MUTED};padding:0 4px 4px;border-bottom:1.5px solid {INK}}} .qr.th>span:first-child{{grid-column:1/3}} .qr .r{{text-align:right}}
 .qr.th>span{{white-space:nowrap}} .qr.th>span:nth-child(3){{text-align:center}}
-.ql2{{font-size:12.5px;font-weight:600;white-space:nowrap}} .qv{{font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}}
-.qr.qg{{padding:4px 4px 1px;border-bottom:0}} .qr.qg>span{{grid-column:3/6;text-align:center;font-size:10.5px;font-weight:800;letter-spacing:.14em;color:{ACCENT};white-space:nowrap}}
-.mx{{display:grid;grid-template-columns:1fr 2px 1fr;gap:16px}} .mx .dv{{background:{INK};margin:-2px 0}} .sc svg{{width:100%!important;height:auto}} .sct{{height:26px;display:flex;align-items:flex-end;font-size:12.5px;font-weight:800;letter-spacing:.12em;color:{INK};padding-bottom:3px;border-bottom:1.5px solid {INK}}} .scn{{font-size:11px;color:{INK};line-height:1.35;margin:4px 0 2px}} .scn i{{font-style:normal;font-weight:700}}
+.ql2{{font-size:14px;font-weight:600;white-space:nowrap}} .qv{{font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}}
+.qr.qg{{padding:4px 4px 1px;border-bottom:0}} .qr.qg>span{{grid-column:3/6;text-align:center;font-size:14px;font-weight:800;letter-spacing:.14em;color:{ACCENT};white-space:nowrap}}
+.mx{{display:grid;grid-template-columns:1fr 2px 1fr;gap:16px}} .mx .dv{{background:{INK};margin:-2px 0}} .sc svg{{width:100%!important;height:auto}} .sct{{height:26px;display:flex;align-items:flex-end;font-size:14px;font-weight:800;letter-spacing:.12em;color:{INK};padding-bottom:3px;border-bottom:1.5px solid {INK}}} .scn{{font-size:14px;color:{INK};line-height:1.35;margin:4px 0 2px}} .scn i{{font-style:normal;font-weight:700}}
 .pr{{display:grid;grid-template-columns:1fr 46px 104px 46px 1fr;align-items:center;gap:8px;padding:3px 0;border-bottom:1px solid {INK}1a}} .pr:last-child{{border-bottom:0}}
 .pr.hl{{background:{INK}0d}}
 .pn{{display:flex;flex-direction:column}} .pn.r{{text-align:right}}
-.nm{{font-family:Lora,serif;font-weight:700;font-size:15px;line-height:1.1}} .sl{{font-size:10.5px;color:{INK};font-weight:500;line-height:1.25}}
+.nm{{font-family:Inter,sans-serif;font-weight:700;font-size:17px;line-height:1.1}} .sl{{font-size:14px;color:{INK};font-weight:500;line-height:1.25}}
 .chip{{text-align:center;font-weight:800;font-size:14px;padding:4px 0;border:1.5px solid var(--c);color:var(--c)}} .chip.w{{background:var(--c);color:{PAPER}}}
-.mid{{text-align:center}} .pos{{font-size:10px;font-weight:800;letter-spacing:.1em;line-height:1.3;white-space:nowrap}} .edge{{font-size:10px;font-weight:800}}
-.star{{display:block;font-size:8.5px;font-weight:800;letter-spacing:.12em;color:{ACCENT}}}
-.leg{{display:flex;gap:12px;font-size:11px;color:{MUTED};margin-top:2px}} .leg i{{display:inline-block;width:9px;height:9px;border-radius:50%;background:{INK}99;margin-right:4px;vertical-align:-1px}}
+.mid{{text-align:center}} .pos{{font-size:14px;font-weight:800;letter-spacing:.1em;line-height:1.3;white-space:nowrap}} .edge{{font-size:14px;font-weight:800}}
+.star{{display:block;font-size:14px;font-weight:800;letter-spacing:.12em;color:{ACCENT}}}
+.leg{{display:flex;gap:12px;font-size:14px;color:{MUTED};margin-top:2px}} .leg i{{display:inline-block;width:9px;height:9px;border-radius:50%;background:{INK}99;margin-right:4px;vertical-align:-1px}}
 .leg i.d{{border-radius:0;transform:rotate(45deg);background:none;border:1.8px solid {INK}99;width:8px;height:8px}}
 .two{{display:grid;grid-template-columns:550px 1fr;gap:14px}} .two>.sec:last-child{{display:flex;flex-direction:column}} .two>.sec:last-child .ph{{flex:1;align-content:center}} .potg2{{margin-top:6px}}
-.verdict{{font-family:Lora,serif;font-weight:700;font-size:20px;line-height:1.1}}
-.meter{{margin-top:8px}} .mk{{display:flex;justify-content:space-between;font-size:10.5px;font-weight:800;letter-spacing:.1em}}
-.mbar{{display:flex;height:22px;margin-top:3px}} .mbar div{{display:flex;align-items:center;padding:0 8px;color:{PAPER};font-weight:800;font-size:13px;overflow:hidden;white-space:nowrap}}
-.mnote{{font-size:11px;color:{MUTED};margin-top:4px}}
+.verdict{{font-family:Inter,sans-serif;font-weight:700;font-size:17px;line-height:1.1}}
+.meter{{margin-top:8px}} .mk{{display:flex;justify-content:space-between;font-size:14px;font-weight:800;letter-spacing:.1em}}
+.mbar{{display:flex;height:22px;margin-top:3px}} .mbar div{{display:flex;align-items:center;padding:0 8px;color:{PAPER};font-weight:800;font-size:14px;overflow:hidden;white-space:nowrap}}
+.mnote{{font-size:14px;color:{MUTED};margin-top:4px}}
 .ph{{display:grid;grid-template-columns:104px 1fr;gap:10px;align-items:start;padding:4px 0;border-top:1px solid {INK}22}} .ph:first-of-type{{margin-top:8px}}
-.pk{{font-size:10.5px;font-weight:800;letter-spacing:.1em;display:flex;flex-direction:column;gap:2px;align-items:flex-start}} .pe{{color:{PAPER};font-size:9.5px;padding:1px 6px;letter-spacing:.08em}}
-.pt2{{font-size:13px;line-height:1.4}}
+.pk{{font-size:14px;font-weight:800;letter-spacing:.1em;display:flex;flex-direction:column;gap:2px;align-items:flex-start}} .pe{{color:{PAPER};font-size:14px;padding:1px 6px;letter-spacing:.08em}}
+.pt2{{font-size:14px;line-height:1.4}}
 .potg{{display:flex;gap:12px;align-items:center;padding-top:6px;border-top:1px solid {INK}33}}
-.potg .big{{font-family:Lora,serif;font-weight:700;font-size:32px;line-height:1}}
-.potg .k{{font-size:10px;font-weight:800;letter-spacing:.12em;color:{ACCENT}}} .potg .n{{font-family:Lora,serif;font-weight:700;font-style:italic;font-size:18px}}
-.potg .s{{font-size:11.5px;color:{MUTED};line-height:1.35}}
-.wtab{{margin-top:6px;padding-top:7px;border-top:1px solid {INK}33}} .wh{{display:flex;justify-content:space-between;align-items:baseline;font-size:10.5px;font-weight:800;letter-spacing:.1em;color:{ACCENT}}}
-.wst{{font-size:11.5px;color:{INK};letter-spacing:0;font-weight:500}}
-.wgrid{{margin-top:4px}} .wl{{display:flex;gap:8px;font-size:11.5px;line-height:1.45;white-space:nowrap;border-bottom:1px solid {INK}14}} .wk{{width:44px;flex:none;font-weight:800;font-size:11px;letter-spacing:.04em}}
-.wi{{flex:1;white-space:nowrap}} .wi i{{font-style:normal;color:{MUTED};font-size:10px}} .wi em{{font-style:normal;font-weight:800;font-variant-numeric:tabular-nums}} .wnote{{font-size:10px;color:{MUTED};margin-top:4px}}
-.wt{{font-size:10px;font-weight:800;letter-spacing:.1em;padding:3px 0 2px;border-bottom:1px solid {INK}22}}
-.wr{{display:grid;grid-template-columns:1fr 34px 46px;font-size:12px;line-height:1.5}} .wr .p{{color:{MUTED};font-size:10.5px}} .wr .v{{text-align:right;font-weight:800;font-variant-numeric:tabular-nums}}
-.top>.sec:last-child{{display:flex;flex-direction:column}} .pbw{{flex:1;display:flex;flex-direction:column;justify-content:space-between}} .klist{{margin-top:4px;flex:1;display:flex;flex-direction:column;justify-content:space-between}} .kr{{display:grid;grid-template-columns:20px 1fr auto;gap:6px;align-items:baseline;font-size:12px;line-height:1.3;padding:3px 0;border-top:1px solid {INK}18}}
-.kn{{width:16px;height:16px;border-radius:50%;background:{INK};color:{PAPER};font-size:10px;font-weight:800;display:inline-flex;align-items:center;justify-content:center}} .kc{{white-space:nowrap;color:{MUTED};font-variant-numeric:tabular-nums}} .kc b{{color:{INK}}}
-svg text.znum{{font:800 9.5px Inter;fill:{PAPER}}}
+.potg .big{{font-family:Inter,sans-serif;font-weight:700;font-size:34px;line-height:1}}
+.potg .k{{font-size:14px;font-weight:800;letter-spacing:.12em;color:{ACCENT}}} .potg .n{{font-family:Inter,sans-serif;font-weight:800;font-size:17px}}
+.potg .s{{font-size:14px;color:{MUTED};line-height:1.35}}
+.wtab{{margin-top:6px;padding-top:7px;border-top:1px solid {INK}33}} .wh{{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;font-weight:800;letter-spacing:.1em;color:{ACCENT}}}
+.wst{{font-size:14px;color:{INK};letter-spacing:0;font-weight:500}}
+.wgrid{{margin-top:4px}} .wl{{display:flex;gap:8px;font-size:14px;line-height:1.45;white-space:nowrap;border-bottom:1px solid {INK}14}} .wk{{width:44px;flex:none;font-weight:800;font-size:14px;letter-spacing:.04em}}
+.wi{{flex:1;white-space:nowrap}} .wi i{{font-style:normal;color:{MUTED};font-size:14px}} .wi em{{font-style:normal;font-weight:800;font-variant-numeric:tabular-nums}} .wnote{{font-size:14px;color:{MUTED};margin-top:4px}}
+.wt{{font-size:14px;font-weight:800;letter-spacing:.1em;padding:3px 0 2px;border-bottom:1px solid {INK}22}}
+.wr{{display:grid;grid-template-columns:1fr 34px 46px;font-size:14px;line-height:1.5}} .wr .p{{color:{MUTED};font-size:14px}} .wr .v{{text-align:right;font-weight:800;font-variant-numeric:tabular-nums}}
+.top>.sec:last-child{{display:flex;flex-direction:column}} .pbw{{flex:1;display:flex;flex-direction:column;justify-content:space-between}} .klist{{margin-top:4px;flex:1;display:flex;flex-direction:column;justify-content:space-between}} .kr{{display:grid;grid-template-columns:20px 1fr auto;gap:6px;align-items:baseline;font-size:14px;line-height:1.3;padding:3px 0;border-top:1px solid {INK}18}}
+.kn{{width:16px;height:16px;border-radius:50%;background:{INK};color:{PAPER};font-size:14px;font-weight:800;display:inline-flex;align-items:center;justify-content:center}} .kc{{white-space:nowrap;color:{MUTED};font-variant-numeric:tabular-nums}} .kc b{{color:{INK}}}
+svg text.znum{{font:800 14px Inter;fill:{PAPER}}}
 .rm{{display:grid;grid-template-columns:repeat(4,1fr);gap:0 24px}} .rmc{{display:flex;flex-direction:column}}
-.rmk{{font-size:10.5px;font-weight:800;letter-spacing:.12em;color:{MUTED};display:flex;justify-content:space-between;align-items:baseline}} .rmv{{font-family:Lora,serif;font-weight:700;font-size:19px;letter-spacing:0;white-space:nowrap}} .rms{{font-size:11.5px;font-weight:500;line-height:1.3;margin-top:1px}}
-svg text.rmt{{font:600 8px Inter;fill:{MUTED};letter-spacing:.06em}}
- .kr{{grid-template-columns:24px 1fr auto;font-size:13px;padding:6px 0;align-items:center}} .kq{{font-size:12px;font-weight:800;color:{INK};margin-right:6px}} .kn{{width:20px;height:20px;font-size:11px}}
-.potg2{{margin-top:8px;border-top:1px solid {INK}33;padding-top:7px}} .pk2{{font-size:10.5px;font-weight:800;letter-spacing:.12em;color:{ACCENT}}} .pk2 span{{color:{MUTED};font-weight:600;letter-spacing:.02em;margin-left:6px}}
+.rmk{{font-size:14px;font-weight:800;letter-spacing:.12em;color:{MUTED};display:flex;justify-content:space-between;align-items:baseline}} .rmv{{font-family:Inter,sans-serif;font-weight:700;font-size:17px;letter-spacing:0;white-space:nowrap}} .rms{{font-size:14px;font-weight:500;line-height:1.3;margin-top:1px}}
+svg text.rmt{{font:600 14px Inter;fill:{MUTED};letter-spacing:.06em}}
+ .kr{{grid-template-columns:24px 1fr auto;font-size:14px;padding:6px 0;align-items:center}} .kq{{font-size:14px;font-weight:800;color:{INK};margin-right:6px}} .kn{{width:20px;height:20px;font-size:14px}}
+.potg2{{margin-top:8px;border-top:1px solid {INK}33;padding-top:7px}} .pk2{{font-size:14px;font-weight:800;letter-spacing:.12em;color:{ACCENT}}} .pk2 span{{color:{MUTED};font-weight:600;letter-spacing:.02em;margin-left:6px}}
 .pg2{{display:flex;justify-content:space-between;align-items:center;border-left:5px solid var(--c);padding:3px 0 3px 10px;margin-top:3px;background:{INK}08}}
-.pn2{{font-family:Lora,serif;font-weight:700;font-style:italic;font-size:23px;color:var(--c);line-height:1.1}} .ps2{{font-size:12px;color:{INK}}}
-.ssn{{margin-top:6px;border-top:1.5px solid {INK};padding-top:5px;display:flex;align-items:center;justify-content:space-between;gap:14px}} .ssk{{white-space:nowrap;line-height:1.15;font-size:9.5px!important}} .ssk span{{display:block;margin-left:0!important;font-size:10.5px!important}} .ssk{{font-size:10.5px;font-weight:800;letter-spacing:.12em;color:{ACCENT}}} .ssk span{{color:{INK};font-weight:500;letter-spacing:0;margin-left:6px;font-size:11px}}
-.ssr{{display:inline-flex;align-items:center;gap:7px;font-size:14px}} .ssr b{{font-weight:800}} .ssv{{font-weight:800;font-variant-numeric:tabular-nums}} .ssp{{font-size:12px}}
+.pn2{{font-family:Inter,sans-serif;font-weight:800;font-size:22px;color:var(--c);line-height:1.1}} .ps2{{font-size:14px;color:{INK}}}
+.ssn{{margin-top:6px;border-top:1.5px solid {INK};padding-top:5px;display:flex;align-items:center;justify-content:space-between;gap:14px}} .ssk{{white-space:nowrap;line-height:1.15;font-size:14px!important}} .ssk span{{display:block;margin-left:0!important;font-size:14px!important}} .ssk{{font-size:14px;font-weight:800;letter-spacing:.12em;color:{ACCENT}}} .ssk span{{color:{INK};font-weight:500;letter-spacing:0;margin-left:6px;font-size:14px}}
+.ssr{{display:inline-flex;align-items:center;gap:7px;font-size:14px}} .ssr b{{font-weight:800}} .ssv{{font-weight:800;font-variant-numeric:tabular-nums}} .ssp{{font-size:14px}}
 .two>.sec{{display:flex;flex-direction:column}} .two>.sec:last-child{{justify-content:space-between}} .two>.sec:first-child{{justify-content:space-between}}
 .p3{{padding:4px 0 4px;border-top:1px solid {INK}55}} .p3c+.p3{{border-top:0}}
-.p3h{{display:flex;gap:14px;align-items:baseline}} .p3k{{font-size:11.5px;font-weight:800;letter-spacing:.12em;color:{ACCENT}}} .p3e{{font-size:13px}} .p3e b{{font-weight:800}}
-.p3r{{display:grid;grid-template-columns:172px 1fr 1fr;gap:10px;align-items:center;font-size:13px;padding:0;border-bottom:1px solid {INK}14}} .p3c{{height:18px;font-size:10.5px;font-weight:800;letter-spacing:.1em;border-bottom:1.5px solid {INK}}} .p3c span:first-child{{font-weight:500;letter-spacing:0;font-size:10.5px}}
-.p3l em{{display:block;font-style:normal;font-size:10px;color:{INK};line-height:1.1}} .p3v{{display:flex;align-items:center;gap:7px;white-space:nowrap}} .p3v b.s{{font-size:13.5px}} .p3v b{{font-size:15px;font-weight:800;font-variant-numeric:tabular-nums}} .p3v i{{font-style:normal;font-size:11.5px}}
-.p3t{{font-size:11.5px;line-height:1.28;margin-top:1px}}
-.vd{{border-top:1px solid {INK}33;padding-top:5px;margin-top:7px}} .vk{{font-size:10.5px;font-weight:800;letter-spacing:.12em;color:{ACCENT}}} .vd p{{font-size:13px;line-height:1.4;margin-top:2px}} .vd p b{{font-weight:800}}
-.pn3{{font-family:Lora,serif;font-style:italic;font-size:19px}} .pp3{{font-size:11px;font-weight:700}}
-.im{{display:grid;grid-template-columns:44px 1fr 1fr 1fr;gap:6px;font-size:12.5px;line-height:1.5;border-bottom:1px solid {INK}14}} .im b{{font-weight:800}} .im i{{font-style:normal;font-size:10.5px}}
-.bl{{font-size:11.5px;margin-top:4px;color:{INK}}} .bl b{{font-weight:800}}
-.pc2{{display:flex;gap:6px;padding-right:8px}} .pc2 div{{background:var(--c);color:{PAPER};text-align:center;padding:4px 9px;min-width:62px}} .pc2 b{{display:block;font-size:17px;line-height:1.1}} .pc2 span{{font-size:9px;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}}
+.p3h{{display:flex;gap:14px;align-items:baseline}} .p3k{{font-size:14px;font-weight:800;letter-spacing:.12em;color:{ACCENT}}} .p3e{{font-size:14px}} .p3e b{{font-weight:800}}
+.p3r{{display:grid;grid-template-columns:172px 1fr 1fr;gap:10px;align-items:center;font-size:14px;padding:0;border-bottom:1px solid {INK}14}} .p3c{{height:18px;font-size:14px;font-weight:800;letter-spacing:.1em;border-bottom:1.5px solid {INK}}} .p3c span:first-child{{font-weight:500;letter-spacing:0;font-size:14px}}
+.p3l em{{display:block;font-style:normal;font-size:14px;color:{INK};line-height:1.1}} .p3v{{display:flex;align-items:center;gap:7px;white-space:nowrap}} .p3v b.s{{font-size:14px}} .p3v b{{font-size:17px;font-weight:800;font-variant-numeric:tabular-nums}} .p3v i{{font-style:normal;font-size:14px}}
+.p3t{{font-size:14px;line-height:1.28;margin-top:1px}}
+.vd{{border-top:1px solid {INK}33;padding-top:5px;margin-top:7px}} .vk{{font-size:14px;font-weight:800;letter-spacing:.12em;color:{ACCENT}}} .vd p{{font-size:14px;line-height:1.4;margin-top:2px}} .vd p b{{font-weight:800}}
+.pn3{{font-family:Inter,sans-serif;font-weight:800;font-size:17px}} .pp3{{font-size:14px;font-weight:700}}
+.im{{display:grid;grid-template-columns:44px 1fr 1fr 1fr;gap:6px;font-size:14px;line-height:1.5;border-bottom:1px solid {INK}14}} .im b{{font-weight:800}} .im i{{font-style:normal;font-size:14px}}
+.bl{{font-size:14px;margin-top:4px;color:{INK}}} .bl b{{font-weight:800}}
+.pc2{{display:flex;gap:6px;padding-right:8px}} .pc2 div{{background:var(--c);color:{PAPER};text-align:center;padding:4px 9px;min-width:62px}} .pc2 b{{display:block;font-size:17px;line-height:1.1}} .pc2 span{{font-size:14px;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}}
 .vline{{font-size:14px;color:{INK};margin-top:8px}} .vline b{{font-weight:800}}
-.foot{{align-items:center;position:absolute;bottom:8px;left:48px;right:48px;display:flex;justify-content:space-between;gap:24px;font-size:9.2px;color:{MUTED};line-height:1.4;border-top:1px solid {INK}44;padding-top:6px}}
+.foot{{align-items:center;position:absolute;bottom:8px;left:48px;right:48px;display:flex;justify-content:space-between;gap:24px;font-size:14px;color:{MUTED};line-height:1.4;border-top:1px solid {INK}44;padding-top:6px}}
+.rg{{width:100%;border-collapse:collapse;font-size:14px;line-height:1.42;font-variant-numeric:tabular-nums}} .rg th{{text-align:left;font-weight:700;white-space:nowrap}} .rg th.c{{text-align:center;color:{INK}}} .rg td{{text-align:center;font-weight:700}}
+.rgn{{font-size:14px;margin-top:3px}} .sc svg{{width:83%!important;margin:0 auto}} body>.rep>.sec{{padding-bottom:6px!important}} .rw4{{flex:1;display:flex;flex-direction:column;justify-content:space-between}} .rw{{border-top:1px solid {INK}22;padding-top:5px}} .rw:first-child{{border-top:0;padding-top:0}} .rw .rmk{{color:{INK}}} .rw .rms{{font-size:14px;color:{INK}}}
+.top{{grid-template-columns:1fr 432px}} .eq{{grid-template-columns:1fr 1fr!important}} .two.eq>.sec{{justify-content:flex-start!important}} .rg{{font-size:14px;line-height:1.52}} .rg th.c{{font-size:14px}} .dw .rgn{{font-size:14px;line-height:1.3;margin-top:5px}}
+.mfin{{display:flex;align-items:center;justify-content:space-between;margin-top:7px}} .mfk{{font-size:14px;font-weight:800;letter-spacing:.1em}} .mfs{{color:{PAPER};font-weight:800;font-size:17px;padding:4px 11px;border-radius:4px}}
+.drv .sh{{margin-bottom:4px}} .cy2{{display:grid;grid-template-columns:1fr 1fr;gap:18px;flex:1}} .cy2>div{{display:flex;flex-direction:column;justify-content:space-between}}
+.pg{{border-left:5px solid var(--c);background:{INK}0a;padding:6px 12px 7px}} .pgk,.cyk{{font-size:14px;font-weight:800;letter-spacing:.12em;color:{ACCENT}}} .cyk{{margin:9px 0 3px}}
+.pgr{{display:grid;grid-template-columns:104px 1fr;align-items:center;margin-top:2px}} .pgw{{font-size:34px;font-weight:800;color:var(--c);letter-spacing:-.02em}} .pgr b{{font-size:22px;color:var(--c)}} .pgr i,.cy i{{font-style:normal;font-size:14px;color:{MUTED};font-weight:600}} .pgr em,.cy em{{display:block;font-style:normal;font-size:14px;line-height:1.25}}
+.cyh{{display:flex;align-items:center;gap:4px;white-space:nowrap}} .chg{{margin-left:auto;font-size:14px;font-weight:500;color:{INK}}} .chg b{{font-size:17px;font-weight:800}} .ce{{color:{MUTED};font-size:14px}} .ct{{border-bottom:0!important;border-top:1.5px solid {INK}}} .cyh{{font-size:14px;font-weight:800;border-bottom:1.5px solid {INK};padding-bottom:3px}} .cy{{display:grid;grid-template-columns:62px 1fr;align-items:center;padding:2px 0;border-bottom:1px solid {INK}14;white-space:nowrap}} .cy>span:last-child{{overflow:hidden}} .cy b{{font-size:14px}} .cw{{font-size:17px;font-weight:800;font-variant-numeric:tabular-nums}} .cy em{{font-size:14px;overflow:hidden;text-overflow:ellipsis}}
+.bv{{font-size:34px;font-weight:800;letter-spacing:-.02em;line-height:1.25}} .bv i{{font-style:normal;font-size:14px;font-weight:600;letter-spacing:0;margin-left:8px}} .ur2{{display:flex;justify-content:space-between;font-size:14px;font-weight:700;padding:2px 0;border-bottom:1px solid {INK}14}} .vv .verdict{{font-size:17px}} .u3{{display:grid;grid-template-columns:1fr 1fr 1fr;margin-top:8px}} .uc{{padding:0 16px}} .uc:first-child{{padding-left:0}} .uc:last-child{{padding-right:0}} .uc+.uc{{border-left:1px solid {INK}33}}
+.uh{{display:flex;justify-content:space-between;align-items:baseline;font-size:14px}} .uh>b{{font-size:17px}} .uh i{{font-style:normal;font-size:14px;font-weight:500;color:{MUTED}}} .uh{{white-space:nowrap;border-bottom:1px solid {INK}33;padding-bottom:3px}} .us{{font-size:14px;color:{MUTED};border-bottom:1px solid {INK}33;padding-bottom:3px}}
+.ur{{display:grid;grid-template-columns:78px 52px 1fr auto;align-items:baseline;font-size:14px;padding:3px 0;border-bottom:1px solid {INK}14;white-space:nowrap}} .ur b{{font-size:17px;font-weight:800;font-variant-numeric:tabular-nums}} .un{{font-weight:800;font-size:14px}} .uc p{{font-size:14px;line-height:1.32;margin-top:4px}}
+.klist .kr{{font-size:14px}}
+.foot{{white-space:nowrap;color:{INK}}} .bv,.bv i{{line-height:1.3}} .bv{{font-size:22px}} .tr{{grid-template-columns:52px 1fr 50px 60px 50px 1fr;gap:4px}} .tr em,.cy em{{letter-spacing:-.018em}} .tp .st{{margin-right:1px;letter-spacing:0}} .tr .tp{{white-space:nowrap}} .hk{{white-space:nowrap}} .pgr{{grid-template-columns:112px 1fr}} .two.mw{{grid-template-columns:1.05fr .95fr!important}} .deck{{line-height:1.3}} .cy{{align-items:center}} .sh h2,.kick,.hk,.sgm,.tp,.rmk,.pgk,.cyk,.mfk{{letter-spacing:.06em!important}} .sh{{margin-bottom:4px}}
+.tr em{{line-height:1.2}} .hs{{line-height:1.2}} .rgn{{line-height:1.25}} .cy i,.pgr i{{font-weight:600}}
 </style></head><body>
 {MAST}<div class="dline">{date_s}</div><div class="hdr"><div><div class="kick">{kicker}</div><h1>{headline}</h1><div class="vline">{vline}</div><div class="cond">{cond_s}</div></div>
 <div class="meta"><div class="sgm{' yes' if nscore <= 1 else ''}">{sgm}</div>{lines_html}<div class="sub">{HOME} {rec(HOME)} · {AWAY} {rec(AWAY)}</div></div></div>
@@ -1039,52 +1149,38 @@ svg text.rmt{{font:600 8px Inter;fill:{MUTED};letter-spacing:.06em}}
 <p class="deck">{deck}</p>
 <div class="hero">{hero_html}</div>
 <div class="top">
- <div class="sec"><div class="sh"><h2>HOW IT SWUNG</h2><span>{NICK[HOME]} win chance after every play · numbered plays explained at right · drives below</span></div>{wp_svg}{strip_svg}</div>
- <div class="sec"><div class="sh"><h2>{tp_title}</h2><span>{NICK[WIN]} win chance, before → after</span></div>{stand_svg}<p class="cap">{tp_cap}</p></div>
+ <div class="sec"><div class="sh"><h2>HOW IT SWUNG</h2><span>{NICK[HOME]} win chance after every play.{' Numbers match the plays below.' if len(NICK[HOME]) <= 7 else ''}</span></div>{wp_svg}</div>
+ <div class="sec dw"><div class="sh"><h2>DESERVE TO WIN</h2><span><b style="color:{COL[WIN] if DW >= .5 else COL[LOSE]};font-size:22px">{NICK[WIN] if DW >= .5 else NICK[LOSE]} {max(DW, 1-DW)*100:.0f}%</b></span></div>{replay_grid()}</div>
 </div>
-<div class="sec"><div class="sh"><h2>RARITY METER</h2><span>How unusual this game was, vs. all {len(GT):,} decided games since 2022 · each tick is one game · rarer to the right</span></div><div class="rm">{rarity_html}</div></div>
-<div class="sec"><div class="sh"><h2>THE MATCHUPS</h2></div>
- <div class="mx"><div class="pbw">{pb_html}</div><div class="dv"></div>
-  <div class="sc"><div class="sct">WHO WON IT</div><div class="scn">EPA = expected points added · arrows = side that won · ★ biggest edge<br>{scat_note} · <i>●</i> offense <i>◆</i> defense</div>{scat_svg}</div></div></div>
-<div class="two">
- <div class="sec"><div class="sh"><h2>THE THREE PHASES</h2><span>First line of each: tonight · season rank · last 10 games</span></div>{phases_html}</div>
- <div class="sec"><div class="sh"><h2>THE VERDICT</h2></div>
-  <div class="verdict">{STORY.get("verdict", auto_head)}</div>
-  <div class="vd"><span class="vk">DESERVE TO WIN</span><p><b style="color:{COL[WIN] if DW >= .5 else COL[LOSE]}">{NICK[WIN] if DW >= .5 else NICK[LOSE]} {max(DW, 1-DW)*100:.0f}%</b>, {NICK[LOSE] if DW >= .5 else NICK[WIN]} {min(DW, 1-DW)*100:.0f}%. All {DTI.get("n_poss", 0)} possessions replayed 20,000 times from where each one got to. Expected points: {NICK[WIN]} {XPTS.get(WIN, 0):.1f}, {NICK[LOSE]} {XPTS.get(LOSE, 0):.1f}.</p></div>
-  <div class="vd"><span class="vk">★ PLAYER OF THE GAME</span>
-   <p><b class="pn3" style="color:{COL[potg.team]}">{potg['name']}</b> <span class="pp3">{potg.pos}</span> · {potg_stat}</p>
-   <p>{sg(potg.epa)} expected points added · {sg(potg.wpa*100,0)}% win probability added</p>{best_loss_html}</div>
-  <div class="vd"><span class="vk">MOST IMPACT</span>{impact_html}</div>
- </div>
-</div>
-<div class="foot">
- <div><b>EPA</b> = points a play was worth vs. an average play from the same down, distance and spot. <b>Win prob.</b>: score, clock, field position, expected points and pregame spread. Both are house models. Receivers pay only an incompletion’s cost on an interception. <b>Player of the Game</b> = winner’s best EPA + win prob. added. <b>Deserve to win</b> = possession replay.</div>
- <div style="text-align:right;white-space:nowrap">Data: nflverse · FiveThirtyEight · ESPN<br>Ranks: {NG} decided 2026 games · Scorigami since 1920</div>
-</div>
-{LABEL_JS}</body></html>'''
-OUT = ROOT.parent / f"graphics/nfl/{gm.gameday}/NFL Recap {AWAY} at {HOME}"; OUT.parent.mkdir(parents=True, exist_ok=True)
+<div class="sec drv"><div class="sh"><h2>DRIVE BY DRIVE</h2><span>Yards under each result. Red outline: turnover, stopped on 4th down or missed kick.</span></div>{drive_line()}</div>
+<div class="two eq"><div class="sec"><div class="sh"><h2>{tp_title}</h2><span>{NICK[WIN]} win chance, before and after the play</span></div>{stand_svg}</div>
+<div class="sec"><div class="sh"><h2>HOW RARE</h2><span>Against all {len(GT):,} decided games since 2022</span></div><div class="rw4">{rarity_html}</div></div></div>
+<div class="two eq mw"><div class="sec"><div class="sh"><h2>THE MATCHUPS</h2><span>EPA: expected points added · ★ biggest edge</span></div><div class="pbw">{pb_html}</div></div>
+<div class="sec"><div class="sh"><h2>WHO WON IT</h2><span>Half of each play goes to the player, half to teammates</span></div>{who_html}</div></div>
+<div class="sec vv"><div class="sh"><h2>THE VERDICT</h2><span>Same math as Deserve to win. Points vs. an average team. Season rank, arrow: last 4 games.</span></div>
+ <div class="verdict">{auto_head}</div><div class="u3">{ball_col(AWAY)}{ball_col(HOME)}{st_col()}</div></div>
+<div class="foot"><div><b>EPA</b>: points added vs. an average play. Win chance and Deserve to win are our own models.</div><div>Data: nflverse, FiveThirtyEight, ESPN · Gamble responsibly. 21+.</div></div>
+</body></html>'''
+OUT = Path(_os.environ.get("RECAP_OUT") or ROOT.parent / f"graphics/nfl/{gm.gameday}") / f"NFL Recap {AWAY} at {HOME}"; OUT.parent.mkdir(parents=True, exist_ok=True)
 HT = ROOT / "raw/html" / f"{GID}.html"; HT.parent.mkdir(parents=True, exist_ok=True)
 HT.write_text(html)
-TIERS = ["", ".deck{font-size:16.5px!important} .pt2{font-size:12px!important}",
-         ".hc{padding:3px 14px!important} .kr{padding:3px 0!important} .wl{line-height:1.3!important}",
-         ".sec{margin-top:9px!important} .pr{padding:1px 0!important} .dbl{margin:8px 0!important}",
-         ".pt2{font-size:11.5px!important;line-height:1.3!important} .ph{padding:2px 0!important} .verdict{font-size:18px!important}",
-         ".rms{font-size:10.5px!important} .hn{font-size:32px!important} .vline{margin-top:4px!important}",
-         ".dr{padding:1px 6px!important} .dr .nm{font-size:14px!important} .kr{padding:3px 0!important;font-size:12px!important}",
-         ".cap{font-size:10.8px!important;line-height:1.3!important} .sec{padding:6px 12px 8px!important;margin-top:10px!important}",
-         ".deck{font-size:15.5px!important} .pt2{font-size:11px!important} .ps2{font-size:11px!important} .pn2{font-size:20px!important}",
-         ".tr{padding:3px 4px!important} .qr{padding:0 4px!important} .qr.qg{padding:2px 4px 0!important}",
-         ".cap{font-size:10.3px!important} .hs{font-size:11.5px!important} .rms{font-size:10px!important} .sec{padding:5px 12px 6px!important}",
-         ".tr b{font-size:14px!important} .tr em{font-size:10.5px!important} .tr{padding:2px 4px!important} .deck{font-size:15px!important;line-height:1.3!important}"]
+# only spacing gives way when a game runs long; text sizes never change (Eric, Dec 22: one text scale on the whole page)
+TIERS = ["", ".dbl{margin:7px 0!important} .hc{padding:3px 14px!important} .sec{margin-top:9px!important}",
+         ".sec{padding:6px 14px 7px!important} .kr{padding:3px 0!important}", ".tr{padding:2px 4px!important} .cy{padding:1px 0!important} .sec{margin-top:8px!important}",
+         ".vline{margin-top:4px!important} .sh{margin-bottom:2px!important} .sec{margin-top:7px!important} .dbl{margin:5px 0!important}",
+         ".tr{padding:0 4px!important} .sec{padding:5px 14px 5px!important;margin-top:6px!important} .rgn,.rms{line-height:1.15!important}",
+         ".tr b,.tr em{line-height:1.12!important} .ur2{padding:0!important} .bv{line-height:1.12!important} .uh{line-height:1.2!important} .deck{line-height:1.25!important;margin:0!important}"]
+PAGE = {}   # what the rendered page measured: cut-off text, text sizes, overlap (qc.page fails the recap on any of them)
+HEROFIT = """() => {const h = document.querySelector('.hero'); if (h && h.scrollWidth > h.clientWidth + 1) for (const e of h.querySelectorAll('.hk')) { e.style.whiteSpace = 'normal'; e.style.lineHeight = '1.15'; }}"""
 async def shot():
     from playwright.async_api import async_playwright   # imported here so NO_RENDER=1 runs without playwright
     async with async_playwright() as p:
-        b = await p.chromium.launch(); pg = await b.new_page(viewport={"width": 1200, "height": 1500}, device_scale_factor=2)
+        b = await p.chromium.launch(); pg = await b.new_page(viewport={"width": 1200, "height": 1553}, device_scale_factor=2)
         css = ""
         for t in TIERS:
             css += t
             HT.write_text(html.replace("</style>", css + "</style>", 1))
-            await pg.goto(HT.resolve().as_uri()); await pg.wait_for_timeout(250)
+            await pg.goto(HT.resolve().as_uri()); await pg.wait_for_timeout(250); await pg.evaluate(HEROFIT)
             ov = await pg.evaluate("Math.max(...[...document.querySelectorAll('.sec')].map(e=>e.getBoundingClientRect().bottom)) - document.querySelector('.foot').getBoundingClientRect().top")
             if ov <= -6: break
         if ov < -8:
@@ -1093,11 +1189,17 @@ async def shot():
             extra = (-ov - 7) / max(n_, 1)
             css2 = css + f" body > .sec, body > .top, body > .two{{margin-top:{mt+extra:.1f}px!important}} body > .top > .sec, body > .two > .sec{{margin-top:0!important}}"
             HT.write_text(html.replace("</style>", css2 + "</style>", 1))
-            await pg.goto(HT.resolve().as_uri()); await pg.wait_for_timeout(250)
+            await pg.goto(HT.resolve().as_uri()); await pg.wait_for_timeout(250); await pg.evaluate(HEROFIT)
             ov = await pg.evaluate("Math.max(...[...document.querySelectorAll('.sec')].map(e=>e.getBoundingClientRect().bottom)) - document.querySelector('.foot').getBoundingClientRect().top")
+        # a long name or stat line: tighten the letters a little, then shorten the first name; never a smaller size, never cut off
+        await pg.evaluate("""() => {const over = e => e.scrollWidth > e.clientWidth + 1 && e.clientWidth > 0;
+          for (const e of document.querySelectorAll('.tr em, .tr b, .tr span, .cy span, .cy em, .pgr span, .hs, .rms')) if (over(e)) e.style.letterSpacing = '-.035em';
+          for (const e of document.querySelectorAll('.cy span')) if (over(e)) { const b = e.querySelector('b'); if (b && b.textContent.includes(' ')) b.textContent = b.textContent.replace(/^(\\S)\\S*\\s+/, '$1. '); }}""")
+        clip = await pg.evaluate("[...document.querySelectorAll('body *')].filter(e=>e.scrollWidth>e.clientWidth+1&&e.clientWidth>0&&['SPAN','EM','B','DIV','P','TD'].includes(e.tagName)&&getComputedStyle(e).display!='inline').map(e=>e.className+':'+e.textContent.slice(0,40)+' '+e.scrollWidth+'>'+e.clientWidth)")
+        sizes = await pg.evaluate("(()=>{const o={};const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){if(!n.textContent.trim())continue;const e=n.parentElement;if(e.closest('style'))continue;let k=1;const s=e.closest('svg');if(s&&s.viewBox.baseVal&&s.viewBox.baseVal.width)k=s.getBoundingClientRect().width/s.viewBox.baseVal.width;const f=(parseFloat(getComputedStyle(e).fontSize)*k).toFixed(1);(o[f]=o[f]||[]).push(n.textContent.trim().slice(0,14))}return Object.entries(o).map(([k,v])=>k+' x'+v.length+' '+v.slice(0,3).join('|'))})()")
+        PAGE.update(clip=clip, sizes=sorted({float(x.split(" x")[0]) for x in sizes}), overlap=round(ov, 1))
         print(GID, "overlap px:", round(ov, 1), "tiers", TIERS.index(t))
         await pg.screenshot(path=str(OUT) + ".png"); await b.close()
-import os as _os
 if not _os.environ.get("NO_RENDER"): asyncio.run(shot())   # NO_RENDER=1: models + QC only (season sweeps)
 # facts dump for story writing
 facts = {"win": WIN, "lose": LOSE, "score": SC, "pre_w": pre_w, "upset_rank": upset_rank, "min_w": min_w, "colors": COL,
@@ -1110,8 +1212,10 @@ facts = {"win": WIN, "lose": LOSE, "score": SC, "pre_w": pre_w, "upset_rank": up
          "records": {t: rec(t) for t in (HOME, AWAY)}, "streaks": {t: streak_before(t) for t in (HOME, AWAY)}}
 import qc as QC
 facts["qc"] = QC.run(GID=GID, WIN=WIN, LOSE=LOSE, HOME=HOME, AWAY=AWAY, HS=HS, AS=AS, g=g, gp=gp, PLY=PLY, potg_id=potg_id, kp=kp,
-                     dr_labels=DR_LABELS, DW=DW, DTI=DTI, box=box, wp_series=ser, final_home_wp=ser[-1][1])
+                     dr_labels=DR_LABELS, DW=DW, DTI=DTI, box=box, wp_series=ser, final_home_wp=ser[-1][1], edge=_edge, modeled=MF)
+if PAGE: QC.page(facts["qc"], **PAGE)
 print(GID, "QC", "PASS" if facts["qc"]["pass"] else "FAIL", *facts["qc"]["fails"], *("warn: " + w for w in facts["qc"]["warns"]), sep="\n  ")
+facts["verdict"] = auto_head   # The Verdict line, computed
 facts["swing_ids"] = SWING_IDS
 facts["dtw"] = {"winner": DW, **{k: v for k, v in DTI.items() if k != "drive_xp"}}
 (ROOT / "raw/facts").mkdir(parents=True, exist_ok=True); json.dump(facts, open(ROOT / f"raw/facts/{GID}.json", "w"), indent=1, default=str)

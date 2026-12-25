@@ -9,13 +9,14 @@ from sklearn.linear_model import LogisticRegression
 
 HERE = pathlib.Path(__file__).parent
 sys.path.insert(0, str(HERE))
-import xg, pregame  # noqa: E402
+import xg, pregame, card_prior  # noqa: E402
 
 DATA = HERE / "data"
 DOTS = [(69, -22), (69, 22), (-69, -22), (-69, 22), (20, -22), (20, 22), (-20, -22), (-20, 22), (0, 0)]
 # Wins per goal for a faceoff edge on the recap: nhl/game/VALIDATION.md, "Faceoff value", all draws (2026-27 to Dec 8,
 # shots in the draw's own second excluded). Update it when validate.py is rerun.
 FO_WINS_PER_GOAL = 66
+FO_DIRECT = 10   # seconds after a won draw that count as "direct"
 MIN_SHOTS_PCT = 15   # goalie percentiles only for appearances with 15+ unblocked shots faced (the league pool's floor)
 
 
@@ -167,10 +168,13 @@ def build(game_id):
     gs["xg"] = xg.predict(model, gs)
     H, A = pbp["homeTeam"], pbp["awayTeam"]
     hid, aid = H["id"], A["id"]
-    # pregame chance from the games before this one (same model as the tonight card, on this run's xG); every earlier
-    # game's walk-forward pregame chance is the live model's prior in training
+    # Puck-drop number: what the Tonight card posted (card_prior.py). Without a card row, pregame v2 from the games
+    # before this one. The live model is fit on every earlier game's walk-forward v2 chance either way.
     T = pregame.games(ev_all, shots_all)
-    pre_home = pregame.chance_before(T, game_id, hid, aid, season)
+    pre_card = card_prior.card_pregame(pbp["gameDate"], A["abbrev"], H["abbrev"])
+    if pre_card is None and pbp["gameDate"] >= card_prior.FROM:
+        print(f"WARNING: no card number for {A['abbrev']}@{H['abbrev']} {pbp['gameDate']}; recap opens on pregame v2", file=sys.stderr)
+    pre_home = pregame.chance_before(T, game_id, hid, aid, season) if pre_card is None else pre_card
     wpm, ot_home = fit_wp(ev_all[ev_all.game_id != game_id], pregame.walk_forward(pregame.features(T)))
     lpre = float(logit_pre(pre_home))
     ab = {hid: H["abbrev"], aid: A["abbrev"]}
@@ -257,7 +261,7 @@ def build(game_id):
         for g in gl:
             faced = opp_shots[opp_shots.goalie_id == g["playerId"]]
             gsax = faced.xg.sum() - faced.goal.sum()
-            out.append(dict(pid=g["playerId"], name=g["name"]["default"], saves=g["saves"], sa=g["shotsAgainst"], ga=g["goalsAgainst"],
+            out.append(dict(pid=g["playerId"], name=g["name"]["default"], saves=g["saves"], sa=max(g["shotsAgainst"], g["saves"] + g["goalsAgainst"]), ga=g["goalsAgainst"],
                             gsax=float(gsax), n=int(len(faced))))
         return out
 
@@ -314,7 +318,7 @@ def build(game_id):
             if g.get("toi", "00:00") == "00:00": continue
             gl = next(x for x in goalies[team] if x["pid"] == g["playerId"])
             stars.append(dict(pid=g["playerId"], team=team, name=full(g["playerId"]), gs=-0.75 * g["goalsAgainst"] + 0.1 * g["saves"],
-                              goalie=True, saves=g["saves"], sa=g["shotsAgainst"], gsax=gl["gsax"]))
+                              goalie=True, saves=g["saves"], sa=gl["sa"], gsax=gl["gsax"]))
     # Game Score, then (on an exact tie) goals, points, shots on goal, then the winning team's player
     won = hid if box["homeTeam"]["score"] > box["awayTeam"]["score"] else aid
     stars.sort(key=lambda s: (-round(s["gs"], 6), -s.get("g", 0), -s.get("a", 0) - s.get("g", 0), -s.get("sog", 0), s["team"] != won))
@@ -348,6 +352,24 @@ def build(game_id):
     dtw_home_nofo = replay([s_ for s_ in SH if not off_draw(hid, s_[0])], [s_ for s_ in SA if not off_draw(aid, s_[0])])
     fo_impact_home = dtw_home - dtw_home_nofo   # win-chance points home gained from chances off its own won draws, net of the away team's
 
+    # Direct faceoff chances: the draw winner's own shots within FO_DIRECT seconds, stopping at the next draw or stoppage or as
+    # soon as the other team has the puck (its shot or takeaway, or the winner's giveaway). Over 106,872 draws (2025-26 and
+    # 2026-27) the winner's extra offensive-zone xG peaks 4 to 9 seconds after the draw and then levels off.
+    fo_direct = {hid: set(), aid: set()}
+    for i, p in enumerate(plays):
+        if p["typeDescKey"] != "faceoff" or p["periodDescriptor"].get("periodType") == "SO": continue
+        w = p["details"]["eventOwnerTeamId"]
+        for q in plays[i + 1:]:
+            t, own = q["typeDescKey"], (q.get("details") or {}).get("eventOwnerTeamId")
+            if t in ("faceoff", "stoppage", "period-end") or q["periodDescriptor"]["number"] != p["periodDescriptor"]["number"]: break
+            if (minute(q) - minute(p)) * 60 > FO_DIRECT + 1e-6: break
+            if t in ("shot-on-goal", "missed-shot", "goal", "takeaway") and own != w or t == "giveaway" and own == w: break
+            if t in ("shot-on-goal", "missed-shot", "goal"): fo_direct[w].add(round(minute(q), 4))
+            if t == "goal": break
+    isd = lambda team, s_: round(s_[0], 4) in fo_direct[team] and s_[4] != "EN"
+    fo_direct_xg = {hid: sum(s_[3] for s_ in SH if isd(hid, s_)), aid: sum(s_[3] for s_ in SA if isd(aid, s_))}
+    fo_direct_home = dtw_home - replay([s_ for s_ in SH if not isd(hid, s_)], [s_ for s_ in SA if not isd(aid, s_)])
+
     # offensive-zone time (estimate): time between consecutive live events, credited to the zone the earlier event happened in
     oz = {hid: 0.0, aid: 0.0, "N": 0.0}
     live = [p for p in plays if p["periodDescriptor"].get("periodType") != "SO"]
@@ -365,8 +387,13 @@ def build(game_id):
 
     # winning goal off a draw?
     if goals:
-        wg = goals[-1]
-        prior = [f for f in fo_log if f[0] <= wg["m"]]
+        # the winner is the goal that put the winning team one past the loser's final total, not the last goal scored;
+        # a draw at the goal's own clock time is the restart after it, so only earlier draws count
+        won = hid if sum(g["team"] == hid for g in goals) > sum(g["team"] == aid for g in goals) else aid
+        lost_n = sum(g["team"] != won for g in goals)
+        mine = [g for g in goals if g["team"] == won]
+        wg = mine[lost_n] if len(mine) > lost_n else goals[-1]
+        prior = [f for f in fo_log if f[0] < wg["m"]]
         if prior and prior[-1][1] == wg["team"] and (wg["m"] - prior[-1][0]) * 60 <= 20:
             secs = round((wg["m"] - prior[-1][0]) * 60)
             decider = f" The winner came {secs} seconds after a won draw."
@@ -391,12 +418,13 @@ def build(game_id):
             big.append((p["m"], helped, f"{who} {p['desc']}, {ab[helped]} power play"))
     big = sorted(big, key=lambda b: -abs(wp_at(b[0] + .02) - wp_at(b[0] - .01)))[:3]
 
-    return dict(game_id=game_id, date=pbp["gameDate"], hid=hid, aid=aid, H=H, A=A, ab=ab, names=names, goals=goals, pens=pens, pps=pps,
+    szn = shots_all[(shots_all.season == season) & (shots_all.game_id <= game_id) & (~shots_all.empty_net)]
+    return dict(szn=szn, fo_direct_xg=fo_direct_xg, fo_direct_home=fo_direct_home, game_id=game_id, date=pbp["gameDate"], hid=hid, aid=aid, H=H, A=A, ab=ab, names=names, goals=goals, pens=pens, pps=pps,
                 SH=SH, SA=SA, end_m=end_m, wp_at=wp_at, dtw_home=dtw_home, goalies=goalies, stars=stars, fo_dots=fo_dots,
                 fo_wins=fo_wins, decider=decider, ppo=ppo, ppg=ppg, linescore=linescore, big=big, ot=end_m > 60,
                 outcome=pbp.get("gameOutcome", {}).get("lastPeriodType", "REG"), gs=gs, start_utc=pbp.get("startTimeUTC"),
                 league_gsax=[float(v) for v in gg_gsax], dtw_home_nofo=dtw_home_nofo, fo_impact_home=fo_impact_home, oz=oz, last=last, full=full, ot_home=ot_home,
-                pre_home=pre_home)
+                pre_home=pre_home, pre_from_card=pre_card is not None)
 
 
 if __name__ == "__main__":

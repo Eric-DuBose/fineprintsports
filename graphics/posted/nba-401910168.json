@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2135253353743495176",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5aen3yv642z",
+  "updated_at": "2026-12-22T05:57:27.445925+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Win-chance claim is backwards. The graphic's 64% is the Clippers' win-chance chart and the Nuggets' low point (Tied, Q1 11:47). It is stated as the Nuggets' lowest, but 'at least a 64% chance at every point' is a clumsy way to put it, and the Nuggets started at 65% pregame, so the low of 64% is barely a dip. It reads as a weak hook.",
+      "The Jokic assists sentence is a bare stat that repeats the deck and gives no reason to open the graphic.",
+      "A stronger true hook is in the graphic: two first-quarter 12-0 runs, with Hachimura's 23 points and the Nuggets leading from early on."
+    ],
+    "before": "Nuggets 126, Clippers 88\n\nOur model gave the Nuggets at least a 64% chance at every point of the game. Nikola Jokic had 12 assists.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #MileHighBasketball #ClipperNation",
+    "after": "Nuggets 126, Clippers 88\n\nDenver ran off two 12-0 runs in the first quarter and never gave the lead back. Rui Hachimura led the way with 23 points, and Nikola Jokic had 12 assists.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #MileHighBasketball #ClipperNation",
+    "model": "claude-sonnet-5-5"
+  }
+}

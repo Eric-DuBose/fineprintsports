@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2134139378494472346",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4ynbt5v4e2h",
+  "updated_at": "2026-12-19T04:10:54.819045+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "The story says the model gave the Lakers an 18% chance in the first quarter. That was their lowest point (Q1 1:14, down 10), not their chance for the whole quarter.",
+      "\"then scored 12 of their final 16 points\" implies the 16 points came right after the 18% low. The late-game scoring is unrelated to that moment in time.",
+      "The graphic's italic deck and the alt text say the model gave the Lakers a 62% chance before tip. The pregame line on the graphic says Lakers 38%, Timberwolves 62%. The 62% belongs to Minnesota. Fix the deck and alt text at the source before posting; the story line avoids the error."
+    ],
+    "before": "Lakers 131, Timberwolves 116\n\nOur model gave the Lakers an 18% chance in the first quarter. Luka Doncic then scored 12 of their final 16 points.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #LakeShow #TakeRoot",
+    "after": "Lakers 131, Timberwolves 116\n\nThe Lakers were down 10 with an 18% win chance in the first quarter. Luka Doncic scored 12 of their last 16 points.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #LakeShow #TakeRoot",
+    "model": "claude-sonnet-5-5"
+  }
+}

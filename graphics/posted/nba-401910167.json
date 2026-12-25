@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2135248213032714633",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5adilo3wy2c",
+  "updated_at": "2026-12-22T05:37:02.245627+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "The story says Doncic had 7 assists, but no source shows that number. The graphic and facts list his 39 points only, so the assists figure can't be checked and has to be cut.",
+      "The 30% opener repeats the deck and the graphic's headline stat, and it doesn't give a casual fan a clear hook about how the game ended.",
+      "The graphic does show the late turnover and the missed fadeaway, so the story can use them as the hook."
+    ],
+    "before": "Lakers 109, Pacers 108\n\nThe Lakers had a 30% chance to win with 8:11 left in the fourth. Luka Doncic finished with 39 points and 7 assists.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #LakeShow #YesCers",
+    "after": "Lakers 109, Pacers 108\n\nThe Lakers trailed by 6 in the fourth and still won. Luka Doncic scored 39. Pascal Siakam missed an 11-foot fadeaway with 0:31 left.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #LakeShow #YesCers",
+    "model": "claude-sonnet-5-5"
+  }
+}

@@ -1,0 +1,100 @@
+{
+ "text": "Mavericks 128, Bulls 107\n\nDallas's win chance never dropped below 63%. Cooper Flagg finished with 48 points and 8 assists.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #MFFL #SeeRed",
+ "alt": "The Fine Print NBA recap: Mavericks 128, Bulls 107. Win-chance chart with the biggest swings, how rare the game was this season, every shot in order by quarter, deserved-to-win from shot quality, and each team's rotation. Cooper Flagg had 48 points, 8 assists and 4 turnovers. Dallas opened with an 11-0 run in the first quarter, and its win chance never dropped below 63%.",
+ "gotn": false,
+ "facts": {
+  "game": "401910147",
+  "date": "2026-12-19",
+  "score": {
+   "DAL": 128,
+   "CHI": 107
+  },
+  "pregame_home": 0.63,
+  "pregame_margin_home": 4,
+  "pregame_injuries": {
+   "DAL": [
+    [
+     "Kyrie Irving",
+     "out",
+     2
+    ],
+    [
+     "P.J. Washington",
+     "out",
+     1
+    ]
+   ],
+   "CHI": []
+  },
+  "low": [
+   0.6281519914922374,
+   "Q1 12:00",
+   0
+  ],
+  "four_factors": {
+   "efg": 10.512659553386143,
+   "tovr": 2.7382240754809057,
+   "orbr": 7.133617407441974,
+   "ftr": -1.0349976204517863
+  },
+  "fine_print_margin": {
+   "team": "DAL",
+   "points": 12.3
+  },
+  "luck3": {
+   "DAL": -2.6595029570500603,
+   "CHI": -3.4560643764340853
+  },
+  "luckft": {
+   "DAL": -0.6296002615258018,
+   "CHI": 0.6453726607668031
+  },
+  "win": "DAL",
+  "lose": "CHI",
+  "nick": {
+   "DAL": "Mavericks",
+   "CHI": "Bulls"
+  },
+  "gotn": false,
+  "records": {
+   "DAL": "16-11",
+   "CHI": "12-16"
+  },
+  "line_scores": {
+   "DAL": "33|27|30|38",
+   "CHI": "19|26|31|31"
+  },
+  "biggest_runs": [
+   "11-0 DAL Q1 11:42 to Q1 9:22",
+   "9-0 DAL Q1 8:53 to Q1 7:05",
+   "8-0 DAL Q4 7:54 to Q4 6:56"
+  ],
+  "cold_spells": {
+   "DAL": [
+    4,
+    "Q2 10:49",
+    "Q2 8:56"
+   ],
+   "CHI": [
+    5,
+    "Q1 11:32",
+    "Q1 9:06"
+   ]
+  },
+  "expected_points": {
+   "DAL": 125.5,
+   "CHI": 113.2
+  },
+  "rarity_top_pct": {
+   "p_low": 87.6,
+   "p_late": 91.0,
+   "p_big": 96.4,
+   "p_swing": 84.7
+  },
+  "deck": "Cooper Flagg had 48 points, 8 assists and 4 turnovers. Dallas opened with an 11-0 run in the first quarter, and its win chance never dropped below 63%.",
+  "kicker": "Cooper Flagg scored 48 in a 21-point win"
+ },
+ "headline": "Mavericks 128, Bulls 107",
+ "png": "NBA Recap CHI at DAL.png",
+ "status": "auto"
+}

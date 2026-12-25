@@ -1,0 +1,25 @@
+{
+ "fine_print": "Montréal won the expected goals (xG) battle 3.39 to 2.79, and its win chance peaked at 97% with 1:06 left. Buffalo turned its 2.79 xG into four goals, and Zach Benson's winner came 13 seconds into overtime.",
+ "vt": "Replaying every shot at league-average goaltending, Montréal wins 59.9% of the time. Buffalo scored four goals on 2.79 expected goals, while Montréal's Dobes stopped 30 of 34 shots.",
+ "post": "Montréal's win chance hit 97% with 1:06 left. Buffalo tied it, then won 13 seconds into overtime. The graphic shows how the chances added up.",
+ "alt": "Recap graphic for Buffalo 4, Montréal 3 in overtime. Montréal's win chance peaked at 97% with 1:06 left in regulation. Buffalo had 34 shots on goal to Montréal's 26, and 2.79 expected goals to Montréal's 3.39. Replaying every shot at league-average goaltending, Montréal wins 59.9% of the time. Dobes saved 30 of 34 shots for -1.21 goals saved above expected. Ellis saved 23 of 26 for Buffalo.",
+ "calls": [
+  [
+   "97%",
+   "Montréal's peak win chance, with 1:06 left in the third"
+  ],
+  [
+   "-1.21",
+   "Dobes's goals saved above expected, 30 saves on 34 shots"
+  ],
+  [
+   "34-26",
+   "Shots on goal for Buffalo, ahead of Montréal's 26"
+  ],
+  [
+   "3.39",
+   "Expected goals (xG) for Montréal, ahead of Buffalo's 2.79"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

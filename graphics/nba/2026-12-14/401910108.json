@@ -1,0 +1,122 @@
+{
+ "text": "Heat 125, Bulls 120\n\nChicago did not score in the final 74 seconds. Bam Adebayo finished with 30 points, and Giannis Antetokounmpo had 28, 14 rebounds and 10 assists.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #HeatNation #SeeRed",
+ "alt": "The Fine Print NBA recap: Heat 125, Bulls 120. Win-chance chart with the biggest swings, how rare the game was this season, every shot in order by quarter, deserved-to-win from shot quality, and each team's rotation. Miami led 125-120 after Bam Adebayo's 25-footer with 1:14 left, and Chicago did not score again. Adebayo finished with 30 points, and Giannis Antetokounmpo had 28, 14 rebounds and 10 assists.",
+ "gotn": false,
+ "facts": {
+  "game": "401910108",
+  "date": "2026-12-14",
+  "score": {
+   "CHI": 120,
+   "MIA": 125
+  },
+  "pregame_home": 0.33,
+  "pregame_margin_home": -5,
+  "pregame_injuries": {
+   "CHI": [
+    [
+     "Norman Powell",
+     "out",
+     2
+    ]
+   ],
+   "MIA": []
+  },
+  "low": [
+   0.4378699919344984,
+   "Q2 11:32",
+   8
+  ],
+  "swings": [
+   [
+    "Q4 4:49",
+    "Pelle Larsson makes 9-foot jumper",
+    -0.079
+   ],
+   [
+    "Q4 2:47",
+    "Jalen Smith defensive rebound",
+    0.078
+   ],
+   [
+    "Q4 2:29",
+    "Jalen Smith misses 24-foot three point jumper",
+    -0.093
+   ],
+   [
+    "Q4 1:43",
+    "Bam Adebayo makes 10-foot turnaround jump shot",
+    -0.079
+   ],
+   [
+    "Q4 1:14",
+    "Bam Adebayo makes 25-foot three point jumper (Davion Mitchell assists)",
+    -0.139
+   ]
+  ],
+  "four_factors": {
+   "efg": 1.7054144001820186,
+   "tovr": 2.4745429789829383,
+   "orbr": -2.6620941345723086,
+   "ftr": 1.25076071104203
+  },
+  "fine_print_margin": {
+   "team": "MIA",
+   "points": 4.8
+  },
+  "luck3": {
+   "CHI": -4.569205950887261,
+   "MIA": 2.3054669295572676
+  },
+  "luckft": {
+   "CHI": 0.38652310927720634,
+   "MIA": 0.5478306911787527
+  },
+  "win": "MIA",
+  "lose": "CHI",
+  "nick": {
+   "CHI": "Bulls",
+   "MIA": "Heat"
+  },
+  "gotn": false,
+  "records": {
+   "CHI": "10-15",
+   "MIA": "17-8"
+  },
+  "line_scores": {
+   "CHI": "33|24|34|29",
+   "MIA": "27|47|28|23"
+  },
+  "biggest_runs": [
+   "11-0 MIA Q2 4:12 to Q2 2:46",
+   "7-0 MIA Q3 10:12 to Q3 8:43",
+   "6-0 CHI Q1 5:21 to Q1 4:38"
+  ],
+  "cold_spells": {
+   "CHI": [
+    5,
+    "Q3 10:19",
+    "Q3 8:28"
+   ],
+   "MIA": [
+    10,
+    "Q3 3:35",
+    "Q3 1:38"
+   ]
+  },
+  "expected_points": {
+   "CHI": 119.4,
+   "MIA": 124.2
+  },
+  "rarity_top_pct": {
+   "p_low": 66.0,
+   "p_late": 25.3,
+   "p_big": 22.9,
+   "p_swing": 54.7
+  },
+  "deck": "Miami led 125-120 after Bam Adebayo's 25-footer with 1:14 left, and Chicago did not score again. Adebayo finished with 30 points, and Giannis Antetokounmpo had 28, 14 rebounds and 10 assists.",
+  "kicker": "Bam Adebayo's 3 with 1:14 left put Miami up 5"
+ },
+ "headline": "Heat 125, Bulls 120",
+ "png": "NBA Recap MIA at CHI.png",
+ "status": "held: fits on the page"
+}

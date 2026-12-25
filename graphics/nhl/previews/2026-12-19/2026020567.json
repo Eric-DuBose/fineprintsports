@@ -1,0 +1,122 @@
+{
+ "game_id": 2026020567,
+ "date": "2026-12-19",
+ "game": "BOS@NJD",
+ "start_utc": "2026-12-19 17:00:00+00:00",
+ "posts": [
+  {
+   "png": "out/preview/2026-12-19_BOS_at_NJD/inventory/01_pick.png",
+   "text": "🧵 1/4\nBruins at Devils, 12:00 PM ET at Prudential Center. New Jersey scored 25 goals in its last 5 games, including a 5-3 win over Boston on Dec 12. The Bruins are 4-6 in their last 10.\n#NHLBruins #NJDevils #NHL",
+   "text_bsky": "🧵 1/4\nBruins at Devils, 12:00 PM ET at Prudential Center. New Jersey scored 25 goals in its last 5 games, including a 5-3 win over Boston on Dec 12. The Bruins are 4-6 in their last 10.\n#NHLBruins #NJDevils #NHL",
+   "alt": "Grid of the most likely final scores for Boston at New Jersey. The card shows our pick, its win chance and the most likely final score."
+  },
+  {
+   "png": "out/preview/2026-12-19_BOS_at_NJD/inventory/08_little.png",
+   "text": "🧵 2/4\nNew Jersey is +16 in first-period goals, the best in the NHL. Boston is 11-0-1 when it leads after two periods and 3-13-0 when it trails.\n#NHLBruins #NJDevils #NHL",
+   "text_bsky": "🧵 2/4\nNew Jersey is +16 in first-period goals, the best in the NHL. Boston is 11-0-1 when it leads after two periods and 3-13-0 when it trails.\n#NHLBruins #NJDevils #NHL",
+   "alt": "Eight season stats with league ranks. New Jersey is +16 in first-period goals, 1st, and +24 in power plays drawn minus given, 1st. Boston is 11-0-1 leading after two periods and 3-13-0 trailing, and +14 in third-period goals, 3rd."
+  },
+  {
+   "png": "out/preview/2026-12-19_BOS_at_NJD/inventory/05_ladder.png",
+   "text": "🧵 3/4\nAt 5-on-5, New Jersey is 4th in shot share and 4th in goal share. Boston is 18th and 8th. Boston's goalies rank 6th in saves above average, New Jersey's 27th.\n#NHLBruins #NJDevils #NHL",
+   "text_bsky": "🧵 3/4\nAt 5-on-5, New Jersey is 4th in shot share and 4th in goal share. Boston is 18th and 8th. Boston's goalies rank 6th in saves above average, New Jersey's 27th.\n#NHLBruins #NJDevils #NHL",
+   "alt": "League ranks for both teams. New Jersey is 4th in 5-on-5 shot share and 4th in goal share. Boston is 18th in shot share and 8th in goal share. Boston's goalies are 6th in goals saved compared with average, New Jersey's 27th."
+  },
+  {
+   "png": "out/preview/2026-12-19_BOS_at_NJD/inventory/06_special.png",
+   "text": "🧵 4/4\nBoston's power play scored on 30% over the last 10 and meets a New Jersey kill that ranks 27th. That kill has stopped 88% over the last 10. New Jersey's power play is 17th, Boston's kill 11th.\n#NHLBruins #NJDevils #NHL",
+   "text_bsky": "🧵 4/4\nBoston's power play scored on 30% over the last 10 and meets a New Jersey kill that ranks 27th. That kill has stopped 88% over the last 10. New Jersey's power play is 17th, Boston's kill 11th.\n#NHLBruins #NJDevils #NHL",
+   "alt": "Each power play against the penalty kill it meets. Boston's power play is 13th and scored on 30% over the last 10. New Jersey's kill is 27th and stopped 88% over the last 10. New Jersey's power play is 17th and Boston's kill is 11th."
+  }
+ ],
+ "built_utc": "2026-12-19T15:26:16.474132+00:00",
+ "status": "auto",
+ "needs_review": [],
+ "facts": {
+  "pick": "NJD 70%",
+  "final": "4-1",
+  "model": "v3"
+ },
+ "copy": {
+  "day": "Sat Dec 19",
+  "through_day": 18,
+  "when": "Today · 12:00 PM ET · New Jersey · ESPN+",
+  "headline": "New Jersey is 9-1 and scoring 4.9 a game",
+  "storyline": "New Jersey has won 9 of its last 10 and scored 4.9 goals a game. Boston is 4-6 in that span and has allowed 4.0 a game.",
+  "stakes": "Boston passes Montreal for 4th in the Atlantic with a win and a Montreal regulation loss. New Jersey stays 2nd in the Metro either way.",
+  "context": "<p>New Jersey is 9-1 in its last 10. Boston is 4-6 and lost 5-3 to St. Louis on Dec 17.</p><p>A Bruins win would move them past Montreal into 4th in the Atlantic if the Canadiens lose in regulation. New Jersey stays 2nd in the Metro either way.</p><p>New Jersey won 5-3 in Boston on Dec 12.</p>",
+  "headline_card": "New Jersey scored 25 goals in its last 5 games",
+  "v2_pick_line": "Five came in a 5-3 win over Boston on Dec 12. New Jersey is 13 points ahead of Boston in the standings, and the Bruins are 4-6 in their last 10.",
+  "storyline_card": "Five came in a 5-3 win over Boston on Dec 12. New Jersey is 13 points ahead of Boston in the standings, and the Bruins are 4-6 in their last 10.",
+  "xg_title": "Both teams are scoring more than their chances",
+  "xg_line": "Over the last 10, New Jersey scored 4.9 goals a game on chances worth 3.46. Boston scored 3.3 on chances worth 2.81.",
+  "little_keys": [
+   "p1_diff",
+   "first5_diff",
+   "first_goal_pct",
+   "led_after_2",
+   "trailed_after_2",
+   "p3_diff",
+   "pen_diff",
+   "one_goal"
+  ],
+  "x_thread": [
+   [
+    "pick"
+   ],
+   [
+    "little"
+   ],
+   [
+    "ladder"
+   ],
+   [
+    "special"
+   ]
+  ],
+  "posts": [
+   {
+    "text": "Bruins at Devils, 12:00 PM ET at Prudential Center. New Jersey scored 25 goals in its last 5 games, including a 5-3 win over Boston on Dec 12. The Bruins are 4-6 in their last 10.",
+    "text_bsky": "Bruins at Devils, 12:00 PM ET at Prudential Center. New Jersey scored 25 goals in its last 5 games, including a 5-3 win over Boston on Dec 12. The Bruins are 4-6 in their last 10.",
+    "alt": "Grid of the most likely final scores for Boston at New Jersey. The card shows our pick, its win chance and the most likely final score."
+   },
+   {
+    "text": "New Jersey is +16 in first-period goals, the best in the NHL. Boston is 11-0-1 when it leads after two periods and 3-13-0 when it trails.",
+    "text_bsky": "New Jersey is +16 in first-period goals, the best in the NHL. Boston is 11-0-1 when it leads after two periods and 3-13-0 when it trails.",
+    "alt": "Eight season stats with league ranks. New Jersey is +16 in first-period goals, 1st, and +24 in power plays drawn minus given, 1st. Boston is 11-0-1 leading after two periods and 3-13-0 trailing, and +14 in third-period goals, 3rd."
+   },
+   {
+    "text": "At 5-on-5, New Jersey is 4th in shot share and 4th in goal share. Boston is 18th and 8th. Boston's goalies rank 6th in saves above average, New Jersey's 27th.",
+    "text_bsky": "At 5-on-5, New Jersey is 4th in shot share and 4th in goal share. Boston is 18th and 8th. Boston's goalies rank 6th in saves above average, New Jersey's 27th.",
+    "alt": "League ranks for both teams. New Jersey is 4th in 5-on-5 shot share and 4th in goal share. Boston is 18th in shot share and 8th in goal share. Boston's goalies are 6th in goals saved compared with average, New Jersey's 27th."
+   },
+   {
+    "text": "Boston's power play scored on 30% over the last 10 and meets a New Jersey kill that ranks 27th. That kill has stopped 88% over the last 10. New Jersey's power play is 17th, Boston's kill 11th.",
+    "text_bsky": "Boston's power play scored on 30% over the last 10 and meets a New Jersey kill that ranks 27th. That kill has stopped 88% over the last 10. New Jersey's power play is 17th, Boston's kill 11th.",
+    "alt": "Each power play against the penalty kill it meets. Boston's power play is 13th and scored on 30% over the last 10. New Jersey's kill is 27th and stopped 88% over the last 10. New Jersey's power play is 17th and Boston's kill is 11th."
+   }
+  ],
+  "hashtags": "#NHLBruins #NJDevils",
+  "written_by": "claude-sonnet-5-5",
+  "v2_ladder_title": "New Jersey is 4th in shots and goals",
+  "v2_ladder_line": "New Jersey is 4th in 5-on-5 shot share and goal share. Boston is 18th and 8th. Boston's goalies are 6th in saves above average, New Jersey's 27th.",
+  "v2_little_title": "New Jersey's first periods lead the league",
+  "v2_little_line": "The Devils are +16 in first-period goals, 1st in the NHL. Boston is 3-13-0 when trailing after two periods.",
+  "v2_finish_title": "New Jersey beat its chances by 15 goals in December",
+  "v2_finish_line": "Goals scored minus the goals their chances usually produce, month by month. Boston is 6 goals ahead in December.",
+  "v2_funnel_title": "New Jersey takes about 5 more shots a game",
+  "v2_funnel_line": "At 5-on-5, New Jersey takes 36 shot attempts a game and Boston 31. Each gets about 3.7 high-quality shots a game. Goals are 2.8 and 2.3.",
+  "v2_special_title": "Boston's power play meets a 27th-ranked kill",
+  "v2_special_line": "Boston's power play is 13th and scored on 30% over the last 10. New Jersey's kill is 27th, though it has stopped 88% over the last 10.",
+  "v2_goalies_title": "Hellebuyck is +8.5 over 10 starts, Swayman -4.9",
+  "v2_goalies_line": "Over 10 starts, Hellebuyck saved 8.5 more goals than an average goalie would on the same shots. Swayman allowed 4.9 more. Neither start is confirmed.",
+  "card2_title": "",
+  "card2_line": "",
+  "card3_title": "",
+  "card3_line": "",
+  "card4_title": "",
+  "card4_line": "",
+  "card5_title": "",
+  "card5_line": ""
+ }
+}

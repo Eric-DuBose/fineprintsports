@@ -1,0 +1,144 @@
+{
+ "text": "Islanders 3, Golden Knights 2 (OT)\n\nOur model had Vegas at 63% before puck drop. Vegas outshot New York 38-30 and still lost in overtime. The graphic breaks down the chances.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Isles #VegasBorn",
+ "text_bsky": "Islanders 3, Golden Knights 2 (OT)\n\nOur model had Vegas at 63% before puck drop. Vegas outshot New York 38-30 and still lost in overtime. The graphic breaks down the chances.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Isles #VegasBorn",
+ "alt": "Recap graphic for Islanders 3, Golden Knights 2 (OT), played in Vegas. Shows Vegas 68.9% Deserve to Win vs New York 31.1%, expected goals 3.56 for Vegas and 2.45 for New York, shots on goal 38-30 Vegas, Ilya Sorokin 36 saves on 38 shots, +1.6 goals saved above expected, and Vegas win chance peaking at 59% with 19:36 left.",
+ "game_id": "2026020566",
+ "png": "2026020566.png",
+ "facts": {
+  "game_id": 2026020566,
+  "final": "Islanders 3, Golden Knights 2 (OT)",
+  "winner": "New York",
+  "loser": "Vegas",
+  "home": "Vegas",
+  "away": "New York",
+  "game_of_the_night": false,
+  "records_after": {
+   "New York": "16-12-7, 39 pts",
+   "Vegas": "19-8-9, 47 pts"
+  },
+  "goals": [
+   {
+    "time": "1st 11:03",
+    "team": "NYI",
+    "scorer": "Emil Heineman",
+    "tag": "(PP)"
+   },
+   {
+    "time": "3rd 0:22",
+    "team": "VGK",
+    "scorer": "Tomas Hertl",
+    "tag": "(PP)"
+   },
+   {
+    "time": "3rd 10:51",
+    "team": "NYI",
+    "scorer": "Quinn Finley",
+    "tag": "(PP)"
+   },
+   {
+    "time": "3rd 14:19",
+    "team": "VGK",
+    "scorer": "Mitch Marner",
+    "tag": ""
+   },
+   {
+    "time": "OT 2:40",
+    "team": "NYI",
+    "scorer": "Mathew Barzal",
+    "tag": ""
+   }
+  ],
+  "shots_on_goal": {
+   "New York": 30,
+   "Vegas": 38
+  },
+  "unblocked_shots": {
+   "New York": 41,
+   "Vegas": 48
+  },
+  "xg_all": {
+   "New York": 2.45,
+   "Vegas": 3.56
+  },
+  "xg_5v5": {
+   "New York": 1.58,
+   "Vegas": 2.15
+  },
+  "deserve_to_win_pct": {
+   "New York": 31.1,
+   "Vegas": 68.9
+  },
+  "pregame_win_chance_pct": {
+   "New York": 37,
+   "Vegas": 63
+  },
+  "loser_peak_win_chance": {
+   "pct": 59,
+   "when": "19:36 left"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   44,
+   59,
+   21,
+   57,
+   0
+  ],
+  "offensive_zone_time_pct": {
+   "New York": 45,
+   "Vegas": 55
+  },
+  "faceoffs_won": {
+   "New York": 36,
+   "Vegas": 25
+  },
+  "faceoff_impact_win_chance_points_to_away": 2.6,
+  "power_plays_goals": {
+   "New York": "3 (2)",
+   "Vegas": "3 (1)"
+  },
+  "goalies": {
+   "VGK": [
+    {
+     "name": "C. Hart",
+     "saves": 27,
+     "shots": 30,
+     "gsax": -0.55,
+     "pctile_vs_nhl_starts": 32
+    }
+   ],
+   "NYI": [
+    {
+     "name": "I. Sorokin",
+     "saves": 36,
+     "shots": 38,
+     "gsax": 1.56,
+     "pctile_vs_nhl_starts": 86
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Mitch Marner",
+    "team": "VGK",
+    "game_score": 2.12,
+    "line": "1 goal, 1 assist, 0.55 individual xG, 7 shots"
+   },
+   {
+    "name": "Ilya Sorokin",
+    "team": "NYI",
+    "game_score": 2.1,
+    "line": "36 saves on 38 shots, +1.6 goals saved above expected"
+   },
+   {
+    "name": "Quinn Finley",
+    "team": "NYI",
+    "game_score": 1.67,
+    "line": "1 goal, 1 assist, 0.30 individual xG, 3 shots"
+   }
+  ]
+ },
+ "headline": "Islanders 3, Golden Knights 2 (OT)",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude"
+}

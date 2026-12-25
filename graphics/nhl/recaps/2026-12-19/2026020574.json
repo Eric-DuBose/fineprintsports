@@ -1,0 +1,120 @@
+{
+ "text": "Jets 4, Stars 2\n\nDallas outshot Winnipeg 32-28 and had a 72% win chance early in the first period. The graphic shows how Winnipeg's goalies stopped 30 of 32.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #TexasHockey #GoJetsGo",
+ "text_bsky": "Jets 4, Stars 2\n\nDallas outshot Winnipeg 32-28 and had a 72% win chance early in the first period. The graphic shows how Winnipeg's goalies stopped 30 of 32.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #TexasHockey #GoJetsGo",
+ "alt": "Recap graphic for Winnipeg 4, Dallas 2. It shows Dallas's Deserve to Win share at 58.4% under league-average goaltending, Dallas's peak win chance of 72% with 7:48 left in the first period, unblocked shot attempts of 47 for Dallas to 42 for Winnipeg, and Dallas goalie J. Oettinger saving 0.33 fewer than expected. Records after the game: Dallas 20-12-2, Winnipeg 18-14-5.",
+ "game_id": "2026020574",
+ "png": "2026020574.png",
+ "facts": {
+  "game_id": 2026020574,
+  "final": "Stars 2, Jets 4",
+  "winner": "Winnipeg",
+  "loser": "Dallas",
+  "home": "Winnipeg",
+  "away": "Dallas",
+  "game_of_the_night": false,
+  "records_after": {
+   "Dallas": "20-12-2, 42 pts",
+   "Winnipeg": "18-14-5, 41 pts"
+  },
+  "shots_on_goal": {
+   "Dallas": 32,
+   "Winnipeg": 28
+  },
+  "unblocked_shots": {
+   "Dallas": 47,
+   "Winnipeg": 42
+  },
+  "xg_all": {
+   "Dallas": 3.16,
+   "Winnipeg": 3.41
+  },
+  "xg_5v5": {
+   "Dallas": 1.56,
+   "Winnipeg": 1.61
+  },
+  "deserve_to_win_pct": {
+   "Dallas": 58.4,
+   "Winnipeg": 41.6
+  },
+  "pregame_win_chance_pct": {
+   "Dallas": 57,
+   "Winnipeg": 43
+  },
+  "loser_peak_win_chance": {
+   "pct": 72,
+   "when": "7:48 left in the first"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   28,
+   44,
+   66,
+   83,
+   76,
+   100
+  ],
+  "offensive_zone_time_pct": {
+   "Dallas": 54,
+   "Winnipeg": 46
+  },
+  "faceoffs_won": {
+   "Dallas": 25,
+   "Winnipeg": 30
+  },
+  "faceoff_impact_win_chance_points_to_away": 8.5,
+  "power_plays_goals": {
+   "Dallas": "3 (2)",
+   "Winnipeg": "3 (0)"
+  },
+  "goalies": {
+   "WPG": [
+    {
+     "name": "N. Daws",
+     "saves": 11,
+     "shots": 12,
+     "gsax": 0.41,
+     "pctile_vs_nhl_starts": 58
+    },
+    {
+     "name": "S. Skinner",
+     "saves": 19,
+     "shots": 20,
+     "gsax": 0.75,
+     "pctile_vs_nhl_starts": 67
+    }
+   ],
+   "DAL": [
+    {
+     "name": "J. Oettinger",
+     "saves": 24,
+     "shots": 27,
+     "gsax": -0.33,
+     "pctile_vs_nhl_starts": 37
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Dylan Samberg",
+    "team": "WPG",
+    "game_score": 1.78,
+    "line": "2 assists, 0.01 individual xG, 1 shot"
+   },
+   {
+    "name": "Wyatt Johnston",
+    "team": "DAL",
+    "game_score": 1.74,
+    "line": "2 goals, 0.74 individual xG, 3 shots"
+   },
+   {
+    "name": "Alex Iafallo",
+    "team": "WPG",
+    "game_score": 1.54,
+    "line": "1 goal, 1 assist, 0.20 individual xG, 2 shots"
+   }
+  ]
+ },
+ "headline": "Jets 4, Stars 2",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude"
+}

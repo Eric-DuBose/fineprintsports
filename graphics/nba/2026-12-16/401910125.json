@@ -1,0 +1,95 @@
+{
+ "text": "Grizzlies 113, Heat 106\n\nMemphis had only a 31% chance with 3:14 left in the first quarter. Cedric Coward scored 27 points in the end.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #GrindCity #HeatNation",
+ "alt": "The Fine Print NBA recap: Grizzlies 113, Heat 106. Win-chance chart with the biggest swings, how rare the game was this season, every shot in order by quarter, deserved-to-win from shot quality, and each team's rotation. Cedric Coward scored 27 with 10 rebounds as Memphis beat Miami 113-106. Miami opened with a 14-0 run in the first quarter, then Memphis won the fourth 33-31.",
+ "gotn": false,
+ "facts": {
+  "game": "401910125",
+  "date": "2026-12-16",
+  "score": {
+   "MEM": 113,
+   "MIA": 106
+  },
+  "pregame_home": 0.6,
+  "pregame_margin_home": 3,
+  "pregame_injuries": {
+   "MEM": [
+    [
+     "Ty Jerome",
+     "out",
+     1
+    ]
+   ],
+   "MIA": []
+  },
+  "low": [
+   0.3109914535023246,
+   "Q1 3:14",
+   -10
+  ],
+  "four_factors": {
+   "efg": -0.18112975635880185,
+   "tovr": -0.12712060378292478,
+   "orbr": 1.9973063446691683,
+   "ftr": 0.7380516118334646
+  },
+  "fine_print_margin": {
+   "team": "MEM",
+   "points": 8.6
+  },
+  "luck3": {
+   "MEM": -0.7718271224994986,
+   "MIA": 3.0992506857563384
+  },
+  "luckft": {
+   "MEM": -1.1359021475043214,
+   "MIA": -0.004404892383501391
+  },
+  "win": "MEM",
+  "lose": "MIA",
+  "nick": {
+   "MEM": "Grizzlies",
+   "MIA": "Heat"
+  },
+  "gotn": false,
+  "records": {
+   "MEM": "19-9",
+   "MIA": "17-9"
+  },
+  "line_scores": {
+   "MEM": "29|28|23|33",
+   "MIA": "36|23|16|31"
+  },
+  "biggest_runs": [
+   "14-0 MIA Q1 9:08 to Q1 6:15",
+   "8-0 MEM Q3 2:27 to Q3 0:43",
+   "7-0 MEM Q3 9:29 to Q3 8:08"
+  ],
+  "cold_spells": {
+   "MEM": [
+    7,
+    "Q1 8:57",
+    "Q1 6:02"
+   ],
+   "MIA": [
+    6,
+    "Q2 2:30",
+    "Q2 1:01"
+   ]
+  },
+  "expected_points": {
+   "MEM": 115.0,
+   "MIA": 106.5
+  },
+  "rarity_top_pct": {
+   "p_low": 45.7,
+   "p_late": 20.4,
+   "p_big": 23.1,
+   "p_swing": 8.5
+  },
+  "deck": "Cedric Coward scored 27 with 10 rebounds as Memphis beat Miami 113-106. Miami opened with a 14-0 run in the first quarter, then Memphis won the fourth 33-31.",
+  "kicker": "Coward's 3 at 3:44 put Memphis ahead for good"
+ },
+ "headline": "Grizzlies 113, Heat 106",
+ "png": "NBA Recap MIA at MEM.png",
+ "status": "skipped: too old to post (Eric, Dec 18)"
+}

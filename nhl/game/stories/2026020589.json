@@ -1,0 +1,25 @@
+{
+ "fine_print": "Carolina outshot Vegas 35-25 and held 60% of offensive-zone time. Vegas still had more expected goals (xG), 4.65 to 2.92, and Adin Hill stopped 34 of 35.",
+ "vt": "Replaying every shot at league-average goaltending, Carolina wins 40.7% of the time. Carolina scored once on 2.92 expected goals, and Adin Hill stopped 1.9 more goals than expected.",
+ "post": "Carolina outshot Vegas 35-25 and was the 61% pregame favorite. The graphic shows every shot in order and how the win chance moved.",
+ "alt": "Vegas 4, Carolina 1. Win chance after each goal, and a Deserve to Win meter (Vegas 59.3%, Carolina 40.7%) with a grid of simulated scores. Rink map of goals and chances, table of team chances, every shot in order. Three stars: Adin Hill, Mitch Marner (2 goals), Mark Stone (1 goal). Goalies: Adin Hill 34 of 35, B. Bussi 21 of 24.",
+ "calls": [
+  [
+   "61%",
+   "Carolina's pregame win chance, never topped during the game"
+  ],
+  [
+   "35-25",
+   "Shots on goal, Carolina over Vegas"
+  ],
+  [
+   "53-40",
+   "Unblocked shot attempts, Carolina over Vegas"
+  ],
+  [
+   "4.65",
+   "Expected goals for Vegas, to 2.92 for Carolina"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

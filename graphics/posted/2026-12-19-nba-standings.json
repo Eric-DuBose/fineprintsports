@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2134319643217015199",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4zvcoy2sg2d",
+  "updated_at": "2026-12-19T16:07:13.482392+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Story only restates the leaders, which the headline and graphic already show. The post needs its own hook.",
+      "\"Hottest team right now\" is a judgment the facts don't support. Boston's W8 is the longest streak in the graphic, but \"hottest\" is not a checked claim.",
+      "Facts and graphic show Boston is 8-2 in its last 10 with an eight-game streak, a specific and checkable hook the story should lead with."
+    ],
+    "before": "NBA standings through Dec 18\n\nThe Spurs lead the West and the Celtics lead the East. Boston is the hottest team right now, riding an eight-game win streak.\n\n#FinePrintSports #NBA #DifferentHere #PorVida",
+    "after": "NBA standings through Dec 18\n\nBoston has won eight straight and leads the East at 20-8. San Antonio is 23-6 in the West, but has lost its last game.\n\n#FinePrintSports #NBA #DifferentHere #PorVida",
+    "model": "claude-sonnet-5-5"
+  }
+}

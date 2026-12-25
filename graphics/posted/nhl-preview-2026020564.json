@@ -1,0 +1,76 @@
+{
+  "x": [
+    "https://x.com/i/status/2134050185554821613",
+    "https://x.com/i/status/2134050189837246683",
+    "https://x.com/i/status/2134050194048397360",
+    "https://x.com/i/status/2134050198284575189"
+  ],
+  "x_done": true,
+  "bluesky": [
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4xzi5uqbo2v",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4xzi7bf622h",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4xziaq3zu2c",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4xzic54pl2l"
+  ],
+  "bsky_refs": [
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4xzi5uqbo2v",
+      "cid": "bafyreiai7is2nmcyd7jqginzymrezmw5e7f2kptsaq4mqq5zxqy5wgl5um"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4xzi7bf622h",
+      "cid": "bafyreifvdat7kzotcfigepmzy4xfetyvf6gnmojmix33n7koxmashfomry"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4xziaq3zu2c",
+      "cid": "bafyreien6qx6hsjrpkfpvsoaq4qwqsrzrt2is72fwnmxnq6czcwyvenlbm"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4xzic54pl2l",
+      "cid": "bafyreicfwvxwvsuwhwlnwhtguxc6kbe6krqecsugtveg5l6kpt3opop2w4"
+    }
+  ],
+  "bluesky_done": true,
+  "updated_at": "2026-12-18T22:16:36.942975+00:00",
+  "copy_editor": [
+    {
+      "verdict": "FIX",
+      "problems": [
+        "Story says Anaheim has won 2 straight, but the recent results show wins on Dec 13 and Dec 16 with a loss in between? Actually Dec 12 was an OTL, so Dec 13 and Dec 16 are consecutive wins. This is correct and checkable.",
+        "Story repeats the headline (25 of 36, most in the NHL) and the 19-0-6 record, both already in the graphic's headline and subhead. Per the rules, the story should not repeat the headline.",
+        "Story opens by restating the matchup and time, which the thread's first post head handles, and the sentence runs long and packs several facts. Needs a single clear hook.",
+        "The 3-12-0 figure when trailing after two periods is checkable, but 'but' twist needs a second read.",
+        "Em dash/jargon check passed, but 'Ducks at Wild, 8:00 ET at Grand Casino Arena' is fine to keep as game info for the first post of a thread."
+      ],
+      "before": "🧵 1/4\nDucks at Wild, 8:00 ET at Grand Casino Arena. Minnesota has scored first in 25 of 36 games, most in the NHL, and is 19-0-6 in them. Anaheim has won 2 straight but is 3-12-0 when trailing after two periods.\n#FlyTogether #MNWild #NHL",
+      "after": "🧵 1/4\n\nDucks at Wild, 8:00 ET at Grand Casino Arena. Anaheim has won 2 straight, but it is 3-12-0 when trailing after two periods. Minnesota is 18-0-4 when leading after two.\n\n#FlyTogether #MNWild #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "PASS",
+      "problems": [],
+      "before": "🧵 2/4\nMinnesota has led for 50% of its game time, most in the NHL, and is +7 in the first five minutes. Anaheim has lost 11 games after leading and has scored 7 goals with its goalie pulled, 2nd.\n#FlyTogether #MNWild #NHL",
+      "after": "🧵 2/4\nMinnesota has led for 50% of its game time, most in the NHL, and is +7 in the first five minutes. Anaheim has lost 11 games after leading and has scored 7 goals with its goalie pulled, 2nd.\n#FlyTogether #MNWild #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "FIX",
+      "problems": [
+        "Story line repeats the card's headline (Anaheim 30th in high-quality shots) and the graphic's subhead (19.2 more goals than the shots usually produce, 31st), so it adds no hook.",
+        "Second sentence is 31 words, over the 25-word limit.",
+        "\"19.2 more goals than the shots usually produce\" is a model-derived number a fan can't read, and the graphic labels it saves vs. expected.",
+        "Anaheim being 14th in shot share is left out, so the story overstates Minnesota's edge on shots; the gap is narrow at 52.9% vs 50.6%."
+      ],
+      "before": "🧵 3/4\nMinnesota is 8th in 5-on-5 shot share and 2nd in goal share. Anaheim is 30th in high-quality shots, and its goalies have let in 19.2 more goals than the shots usually produce, 31st in the league.\n#FlyTogether #MNWild #NHL",
+      "after": "🧵 3/4\n\nMinnesota is 8th in 5-on-5 shot share and 2nd in goal share. Anaheim is 14th in shot share, but its goalies are 31st in saves compared with expected.\n\n#FlyTogether #MNWild #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "PASS",
+      "problems": [],
+      "before": "🧵 4/4\nAnaheim's power play is the league's best at 34.3%. Minnesota's kill is 21st and has dropped to 65% over the last 10, while its own power play is at 8.3% in that stretch.\n#FlyTogether #MNWild #NHL",
+      "after": "🧵 4/4\nAnaheim's power play is the league's best at 34.3%. Minnesota's kill is 21st and has dropped to 65% over the last 10, while its own power play is at 8.3% in that stretch.\n#FlyTogether #MNWild #NHL",
+      "model": "claude-sonnet-5-5"
+    }
+  ]
+}

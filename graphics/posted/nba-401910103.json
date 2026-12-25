@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2132334082092667251",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4m4ggfavj2j",
+  "updated_at": "2026-12-14T04:37:18.638654+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "The story line says 'Darius Acuff Jr. scored 36 for Sacramento, with 3 turnovers.' The 3 turnovers appear in no facts, alt text or graphic (the graphic shows Kings had 18 turnovers as a team), so it can't be checked and must be cut.",
+      "The 34% claim is stated as 'early in the first quarter' but the facts put the low at Q1 9:16 when down 11. It is true but reads as a flat stat with no payoff, and the story never says what the Pelicans did about it.",
+      "The story misses the headline hook: New Orleans scored 41 in the second quarter and won after being down 11 early. The 41-point quarter is in the kicker, so it can't be dropped in as a repeat of the headline, but the comeback from 11 down is a checkable hook."
+    ],
+    "before": "Pelicans 122, Kings 110\n\nThe Pelicans had a 34% chance early in the first quarter. Darius Acuff Jr. scored 36 for Sacramento, with 3 turnovers.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #Pelicans #LightTheBeam",
+    "after": "Pelicans 122, Kings 110\n\nNew Orleans was down 11 in the first quarter and had just a 34% chance then. The Pelicans came back to win, and Acuff's 36 points for Sacramento were not enough.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #Pelicans #LightTheBeam",
+    "model": "claude-sonnet-5-5"
+  }
+}

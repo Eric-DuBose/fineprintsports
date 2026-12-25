@@ -1,0 +1,16 @@
+{
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5a2nicf2r2z",
+  "updated_at": "2026-12-22T03:16:30.923667+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "\"The better looks\" is vague and only restates the model's xG idea. The graphic's more checkable hook is that St. Louis scored seven on 28 shots while Florida peaked at a 78% win chance.",
+      "\"Time in the attacking zone\" is fine, but 65% is an estimate; the graphic says offensive-zone time is estimated, so it should be framed plainly as share of zone time.",
+      "The story never says what happened or why to open the graphic."
+    ],
+    "before": "Blues 7, Panthers 5\n\nFlorida had 39 shots and spent 65% of its time in the attacking zone. St. Louis still got the better looks.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #STLBlues #TimeToHunt",
+    "after": "Blues 7, Panthers 5\n\nFlorida had 39 shots to St. Louis's 28 and 65% of the zone time. The Blues still scored seven, and Florida's win chance peaked at 78% with 16:54 left.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #STLBlues #TimeToHunt",
+    "model": "claude-sonnet-5-5"
+  },
+  "x": "https://x.com/i/status/2135212858099032197"
+}

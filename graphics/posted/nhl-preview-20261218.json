@@ -1,0 +1,34 @@
+{
+  "x": [
+    "https://x.com/i/status/2133943864704524388"
+  ],
+  "x_done": true,
+  "bluesky": [
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4xbun5bab23"
+  ],
+  "bsky_refs": [
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4xbun5bab23",
+      "cid": "bafyreiawt5zcxgua7whje7qhvpml322inehblauvxryrs2b2fr64ujdqwa"
+    }
+  ],
+  "bluesky_done": true,
+  "updated_at": "2026-12-18T15:14:01.322460+00:00",
+  "copy_editor": [
+    {
+      "verdict": "FIX",
+      "problems": [
+        "The caption says tonight, but the graphic shows Chicago at Ottawa at 1:00 PM ET, so the 'tonight' framing is shaky for an afternoon start. It also says 'The rest of tonight's NHL games' when the card is 1 of 3 and covers only the games without their own preview.",
+        "Detroit at Philadelphia and Seattle at Pittsburgh appear in the caption but not on this card, the facts or the alt text, so they can't be checked. Only Chicago at Ottawa is verifiable.",
+        "The caption lists three matchups, but the card only shows one (1 of 3), so it doesn't match the graphic.",
+        "rewrite rejected: number 30 not in the caption, facts or alt text",
+        "Story lists three games, but the graphic (1 of 3) shows only Chicago at Ottawa. Detroit at Philadelphia and Seattle at Pittsburgh are not on this card and can't be checked against it.",
+        "Earlier rewrite used 30th and 1st ranks that are not in the caption, facts or alt text, so the code rejected it.",
+        "Facts say captions must not name a pick, favorite, odds, win chance, projected score or the model, so the rewrite can't use those either."
+      ],
+      "before": "The rest of tonight's NHL games: Chicago at Ottawa, Detroit at Philadelphia, Seattle at Pittsburgh.\n#NHL",
+      "after": "Chicago visits Ottawa at 1:00 PM ET. It is the first of three games on tonight's list without their own preview.\n\n#NHL",
+      "model": "claude-sonnet-5-5"
+    }
+  ]
+}

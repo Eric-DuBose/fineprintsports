@@ -1,0 +1,23 @@
+{
+  "x": "https://x.com/i/status/2135582980714242120",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5cntbi3gf2d",
+  "updated_at": "2026-12-23T03:47:17.562814+00:00",
+  "copy_editor": {
+    "verdict": "FAIL",
+    "problems": [
+      "The story says Detroit had a 37% chance with 8:45 left in the first quarter. The graphic and facts show the 37% Pistons low came at Q1 8:45 on the Thunder-win-chance chart, where the Pistons were down 6. That is a misleading framing. Rephrase it as the lowest point of the game.",
+      "'Two late threes decided it' is a claim about what decided the game. The graphic lists the late threes as the biggest swings (64% to 74%, 81% to 88%), so it can be said as a checkable swing, but the story should not mix two time frames in one sentence or imply the 37% was in the late stretch.",
+      "Duncan Robinson hitting two late threes is checkable (Q4 7:30 and Q4 6:11). The 37% low at Q1 8:45 is checkable. Both are kept but clarified with exact numbers from the facts.",
+      "rewrite rejected: number 88 not in the caption, facts or alt text",
+      "Original story says Detroit had a 37% chance with 8:45 left in the first, but the graphic shows 37% was the Pistons' low point (Thunder win chance chart). It is also muddled to read, and 'two late threes' is vague.",
+      "The graphic's 37% is a Pistons win chance low at Q1 8:45 after being down 6. The 88% figure is not in the caption, facts or alt text, so it cannot be used.",
+      "'led for 37 of 48 minutes' sits oddly next to the claim of trailing; keep it as a plain fact from the facts file.",
+      "Rewritten using only numbers found in the facts and alt text (6, 37%, 64%, 74%, 37 of 48).",
+      "rewrite rejected: over length: 293 > 280",
+      "rewrite rejected: over 280 characters"
+    ],
+    "before": "Game of the Night\n\nPistons 127, Thunder 117\n\nDetroit had a 37% chance to win with 8:45 left in the first quarter. Duncan Robinson hit two late threes, and Detroit led for 37 of 48 minutes.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #DetroitBasketball #ThunderUp",
+    "after": "Game of the Night\n\nPistons 127, Thunder 117\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #DetroitBasketball #ThunderUp",
+    "model": "claude-sonnet-5-5"
+  }
+}

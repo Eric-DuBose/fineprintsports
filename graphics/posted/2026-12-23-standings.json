@@ -1,0 +1,17 @@
+{
+  "x": "https://x.com/i/status/2135757040505311342",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5duhziiwj2d",
+  "updated_at": "2026-12-23T15:18:55.971118+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "\"going into the holiday break\" is not in the facts; the daily log says no games tonight but nothing about a break, so it can't be checked.",
+      "\"jumped from 5th to 3rd in the Central\" is correct per division_moves, but the move is described as a result of the 5-2 win with no other support. Keep the move, drop the unverifiable break claim.",
+      "\"Anaheim would be 3rd in the Pacific\" is right under 3-2-1 per the graphic (rank 3), but it reads as the regular standings and a fan will not know what the 3-2-1 change means. It also does not say Anaheim is 4th now, which is what makes it interesting. Add the real current place.",
+      "Early-season playoff framing is fine here since the line talks about division place only."
+    ],
+    "before": "NHL standings through Dec 22\n\nDallas won 5-2 and jumped from 5th to 3rd in the Central going into the holiday break.\n\nWith regulation wins worth 3, Anaheim would be 3rd in the Pacific.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #TexasHockey #FlyTogether",
+    "after": "NHL standings through Dec 22\n\nDallas beat Calgary and moved from 5th to 3rd in the Central. If regulation wins counted for 3 points, Anaheim would be 3rd in the Pacific instead of 4th.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #TexasHockey #FlyTogether",
+    "model": "claude-sonnet-5-5"
+  }
+}

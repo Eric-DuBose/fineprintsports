@@ -13,6 +13,8 @@ import csv, datetime as dt, gzip, json, os, pathlib, pickle, re, shutil, subproc
 from zoneinfo import ZoneInfo
 
 HERE = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import card_prior  # noqa: E402
 ROOT = HERE.parents[1]
 DATA = HERE / "data"
 GFX = ROOT / "graphics/nhl/recaps"
@@ -129,36 +131,47 @@ def publish(ids):
         flag = ["--gotn"] if gotn else []
         r = run([sys.executable, "nhl/game/write_story.py", gid] + flag, env)
         if r.returncode: print(f"{gid}: no Claude copy, using the automatic copy")
-        r = run([sys.executable, "nhl/game/recap.py", gid] + flag, env)
+        r = run([sys.executable, "nhl/game/recap.py", gid, "--cards"] + flag, env)
         png = HERE / "drafts" / f"recap_{gid}.png"
         if r.returncode or not png.exists():
             print(f"{gid}: render failed"); continue
         fr = run([sys.executable, "nhl/game/recap.py", gid, "--facts"] + flag, env)
         facts = json.loads(fr.stdout.strip().splitlines()[-1])
+        pre_src = facts.pop("pregame_source", "v2")
+        if pre_src != "card" and date >= card_prior.FROM:   # shows on the run page: the card and recap may differ
+            print(f"::warning::{gid}: no Tonight card number; the recap opens on pregame v2")
         sf = HERE / "stories" / f"{gid}.json"
         story = json.loads(sf.read_text()) if sf.exists() else {}
         x_text, bsky_text = caption(facts, story, pbp, gotn, style)
         alt = story.get("alt") or (f"The Fine Print NHL recap: {facts['final']}. Win-chance swings, Deserve to Win "
-                                   f"({', '.join(f'{k} {v}%' for k, v in facts['deserve_to_win_pct'].items())}), cumulative expected goals, "
-                                   f"shot heat maps, goalies' goals saved above expected, three stars and faceoffs.")
+                                   f"({', '.join(f'{k} {v}%' for k, v in facts['deserve_to_win_pct'].items())}) with a grid of likely scores, "
+                                   f"a rink map of the goals and chances, team chances against the rest of the season, every shot in order, "
+                                   f"three stars and goaltenders.")
         out = GFX / date
         out.mkdir(parents=True, exist_ok=True)
         shutil.copy(png, out / f"{gid}.png")
-        from PIL import Image
-        w, h = Image.open(out / f"{gid}.png").size
+        from PIL import Image, ImageChops
+        im = Image.open(out / f"{gid}.png").convert("RGB")
+        w, h = im.size
+        ink = ImageChops.difference(im, Image.new("RGB", im.size, im.getpixel((2, 2)))).getbbox() or (0, 0, w, h)
         scores = (str(pbp["homeTeam"]["score"]), str(pbp["awayTeam"]["score"]))
         checks = {
             "graphic exists": (out / f"{gid}.png").stat().st_size > 200_000 and w == 2400,
+            "fits the 8.5 x 11 page": h <= 3106,
+            "nothing past the side margins": ink[0] >= 80 and ink[2] <= w - 80,
             "caption fits X": len(x_text) + x_text.count("⬇") <= 280,
             "final score in caption": all(s in x_text.split("\n")[0] for s in scores),
         }
         bad = [k for k, ok in checks.items() if not ok]
-        sys.path.insert(0, str(HERE.parent.parent / "social"))
+        sys.path[:0] = [str(HERE.parent.parent / "social"), str(HERE.parent.parent)]
         from copyedit import compact
         cap = {"text": x_text, "text_bsky": bsky_text, "alt": alt[:1000], "game_id": gid, "png": f"{gid}.png",
                "facts": compact(facts), "headline": x_text.split("\n")[0],
+               "pregame_source": pre_src,
                "gotn": gotn, "status": ("held: " + ", ".join(bad)) if bad else "auto",
                "copy": "claude" if story.get("written_by", "").startswith("claude") else "automatic"}
+        from visual.phone import recap_cards
+        cap["cards"] = recap_cards.publish(HERE / "drafts" / f"recap_{gid}_cards.json", out, gid)   # these post; the full page is still saved
         (out / f"{gid}.json").write_text(json.dumps(cap, indent=1, ensure_ascii=False) + "\n")
         if bad:
             print(f"{gid}: HELD, failed checks: {', '.join(bad)}"); continue
@@ -168,18 +181,20 @@ def publish(ids):
 
 def next_post():
     """Oldest queued recap not yet posted. Game of the Night goes first within a day. One per run spaces posts out."""
+    sys.path.insert(0, str(ROOT / "social"))
+    from fresh import finished, pick
     due = []
     for c in sorted(GFX.glob("*/*.json")):
         cap = json.loads(c.read_text())
         mk = ROOT / f"graphics/posted/nhl-game-{c.stem}.json"
         done = json.loads(mk.read_text()) if mk.exists() else {}
-        if cap.get("status") != "auto" or (done.get("x") and done.get("bluesky")):
-            continue   # a recap missing one platform stays due: post.py only fills the missing one
+        if cap.get("status") != "auto" or finished(done, c.parent.name):
+            continue   # a recap missing one platform stays due (X only while it's current): post.py fills the missing one
         if dt.date.fromisoformat(c.parent.name) < dt.datetime.now(ET).date() - dt.timedelta(days=2):
             continue
         due.append((bool(done), c.parent.name, not cap.get("gotn"), c.stem))  # never-posted first
     if due:
-        _, d, _, gid = min(due); print(f"{gid} {d}")
+        _, d, _, gid = pick(due); print(f"{gid} {d}")
     else:
         print("")
 

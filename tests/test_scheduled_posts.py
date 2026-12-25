@@ -1,0 +1,55 @@
+"""Timed one-off posts: never early, never twice, and the workflow clock reaches the right kind."""
+import datetime as dt, json, pathlib, sys
+
+import pytest, yaml
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "social"))
+import copycheck, post, watch   # noqa: E402
+
+FILES = sorted((ROOT / "graphics/scheduled").glob("*.json"))
+AT = lambda s: dt.datetime.fromisoformat(s)
+
+
+@pytest.fixture
+def one(tmp_path, monkeypatch):
+    for m in (post, watch): monkeypatch.setattr(m, "ROOT", tmp_path)
+    (tmp_path / "graphics/scheduled").mkdir(parents=True); (tmp_path / "graphics/posted").mkdir()
+    (tmp_path / "graphics/scheduled/a.json").write_text(json.dumps({"at": "2026-12-25T09:00:00-05:00"}))
+    return tmp_path
+
+
+@pytest.mark.parametrize("now,want", [("2026-12-25T08:59:00-05:00", []), ("2026-12-25T09:03:00-05:00", ["a"]), ("2026-12-25T12:01:00-05:00", []), ("2027-12-25T09:03:00-05:00", [])])
+def test_due_window(one, now, want): assert post.due(AT(now)) == want
+
+
+def test_not_twice_but_finishes_the_other_platform(one):
+    m = one / "graphics/posted/scheduled-a.json"; now = AT("2026-12-25T09:20:00-05:00")
+    m.write_text('{"x": "u"}'); assert post.due(now) == ["a"]
+    m.write_text('{"x": "u", "bluesky": "u"}'); assert post.due(now) == []
+
+
+def test_watch_flags_a_miss(one):
+    assert watch.scheduled(AT("2026-12-25T09:30:00-05:00")) == []
+    assert "a" in watch.scheduled(AT("2026-12-25T09:45:00-05:00"))[0]
+    (one / "graphics/posted/scheduled-a.json").write_text('{"x": "u", "bluesky": "u"}'); assert watch.scheduled(AT("2026-12-25T09:45:00-05:00")) == []
+
+
+@pytest.mark.parametrize("f", FILES, ids=lambda f: f.stem)
+def test_queued_posts_are_fit_to_post(f):
+    c = json.loads(f.read_text()); full = post.with_link(c["text"], c["cta"])
+    assert (f.parent / c["png"]).exists() and not copycheck.problems(c["text"]) and len(full) <= 280 and "http" not in full and "@" not in full
+    assert AT(c["at"]).utcoffset() is not None
+
+
+def test_closing_line_always_fits():
+    tags = "\n\n#GoBolts #NHL"; cta = "Read it on Substack. Link in bio."
+    for n in (150, 230, 245, 252):
+        out = post.with_cta("a" * n + "." + tags, cta); assert len(out) <= 280 and "Link in bio." in out and "#GoBolts" in out, n
+
+
+def test_every_queued_post_has_a_run_within_15_minutes():
+    crons = [c["cron"].split() for c in yaml.safe_load((ROOT / ".github/workflows/post.yml").read_text())[True]["schedule"]]
+    for f in FILES:
+        at = AT(json.loads(f.read_text())["at"]).astimezone(dt.timezone.utc)
+        assert any(str(at.minute) in m.split(",") and str(at.hour) in h.split(",") and (d, mo) == (str(at.day), str(at.month)) for m, h, d, mo, _ in crons), f.stem

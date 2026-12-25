@@ -1,0 +1,95 @@
+{
+ "text": "Hornets 109, Clippers 86\n\nCharlotte's win chance bottomed out at 29% with 1:57 left in the second quarter. Brandon Miller finished with 23 points and 13 rebounds.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #HiveMentality #ClipperNation",
+ "alt": "The Fine Print NBA recap: Hornets 109, Clippers 86. Win-chance chart with the biggest swings, how rare the game was this season, every shot in order by quarter, deserved-to-win from shot quality, and each team's rotation. Charlotte beat the Clippers 109-86 and is now 8-17. Its win chance fell to 29% with 1:57 left in the second quarter, down 8, before a 19-0 run from that point into the third.",
+ "gotn": false,
+ "facts": {
+  "game": "401910118",
+  "date": "2026-12-16",
+  "score": {
+   "CHA": 109,
+   "LAC": 86
+  },
+  "pregame_home": 0.53,
+  "pregame_margin_home": 1,
+  "pregame_injuries": {
+   "CHA": [
+    [
+     "Kon Knueppel",
+     "out",
+     1
+    ]
+   ],
+   "LAC": []
+  },
+  "low": [
+   0.2884517725977386,
+   "Q2 1:57",
+   -8
+  ],
+  "four_factors": {
+   "efg": 17.744327439708044,
+   "tovr": -4.702803474025851,
+   "orbr": 6.882695232381366,
+   "ftr": 0.649020178026501
+  },
+  "fine_print_margin": {
+   "team": "CHA",
+   "points": 3.1
+  },
+  "luck3": {
+   "CHA": 5.617482372459561,
+   "LAC": -4.446909995852339
+  },
+  "luckft": {
+   "CHA": -0.1222705987132997,
+   "LAC": -2.6008123631450495
+  },
+  "win": "CHA",
+  "lose": "LAC",
+  "nick": {
+   "CHA": "Hornets",
+   "LAC": "Clippers"
+  },
+  "gotn": false,
+  "records": {
+   "CHA": "8-17",
+   "LAC": "5-20"
+  },
+  "line_scores": {
+   "CHA": "35|13|32|29",
+   "LAC": "27|20|16|23"
+  },
+  "biggest_runs": [
+   "19-0 CHA Q2 1:46 to Q3 8:29",
+   "11-0 CHA Q1 6:47 to Q1 4:41",
+   "9-0 CHA Q1 2:45 to Q1 1:12"
+  ],
+  "cold_spells": {
+   "CHA": [
+    6,
+    "Q2 5:58",
+    "Q2 2:18"
+   ],
+   "LAC": [
+    7,
+    "Q2 0:56",
+    "Q3 9:35"
+   ]
+  },
+  "expected_points": {
+   "CHA": 108.7,
+   "LAC": 105.6
+  },
+  "rarity_top_pct": {
+   "p_low": 42.6,
+   "p_late": 79.2,
+   "p_big": 53.0,
+   "p_swing": 66.2
+  },
+  "deck": "Charlotte beat the Clippers 109-86 and is now 8-17. Its win chance fell to 29% with 1:57 left in the second quarter, down 8, before a 19-0 run from that point into the third.",
+  "kicker": "A 19-0 run late in the second quarter"
+ },
+ "headline": "Hornets 109, Clippers 86",
+ "png": "NBA Recap LAC at CHA.png",
+ "status": "auto"
+}

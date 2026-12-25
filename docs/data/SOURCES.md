@@ -37,7 +37,8 @@ Actions artifacts by `.github/workflows/data-pull.yml`, never committed.
   say "Data: The Odds API" (not required, appreciated).
 - Betting lines are a benchmark only (Eric, Dec 12): they never go inside a posted win chance.
 - Never post raw betting prices as a feed or table dump. A model number informed by the market is fine.
-- If we show odds or picks next to sportsbook prices, the post carries "Gamble responsibly. 21+." (The Odds API
+- Every graphic that shows a betting line carries "Gamble responsibly. 21+." in its footer (Eric, Dec 22 2026): NFL game
+  preview, weekly preview, Scorecard and recap, NBA tonight when it prints the ESPN line, and any new one (tests/test_betting_line_note.py). (The Odds API
   suggests 18+; US legal age is 21 in most states.)
 - Re-check these terms in every monthly refinement (docs/models/REFINEMENT.md, step 2): free tiers change.
 
@@ -50,3 +51,57 @@ Actions artifacts by `.github/workflows/data-pull.yml`, never committed.
 | NHL game center boxscore starter flag; ESPN scoreboard probables | confirmed starting goalies | NHL public API; ESPN public feed | **Off** (news.GOALIES_NHL, GOALIES_ESPN) until the model-review "nhl-news-sample" job shows the format before puck drop |
 | Daily Faceoff starting goalies | confirmed starting goalies | no terms of use page found on the site (Dec 12) | **Skip** until Rights and Compliance clears it |
 | NHL shift charts (api.nhle.com/stats/rest/en/shiftcharts) | on-ice players for a skater defensive rating | NHL public API; not yet reviewed | Proposed for the Jan 2 refinement; terms check first |
+
+## Live feeds, shadow week (added Dec 22, 2026; paper: live-game-results.md in project files)
+
+Rights and Compliance verdict, research only (ESPN's own terms page not read). Nothing posts. The raw feed is not stored: artifacts on a public repo are downloadable by any signed-in GitHub user, so only our own measurements (status, clock, score, timing, field-layout hash) are kept.
+
+| Source | Used for | Terms, in short | Status |
+|---|---|---|---|
+| ESPN site API scoreboard and summary (NBA, NFL, NHL) | measure in-game lag and field stability | undocumented, unlicensed; gray but low risk at one call per league every 2.5 min | **Shadow only, no posting.** Posting live numbers needs a licensed feed or ESPN's written OK. Credit "Data: ESPN" |
+| NHL api-web.nhle.com score and gamecenter | same | NHL terms bar unauthorized scraping, unreasonable load and non-commercial-only use; API not mentioned | **Shadow only, no posting.** Posting live once we earn revenue needs NHL permission or a licensed provider. Credit "Data: NHL" |
+| cdn.nba.com liveData | live NBA | nba.com terms of use section 9 bars a live or near-live account of games | **Off.** NBA live uses ESPN only |
+
+## NHL contracts and the salary cap (added Dec 23, 2026; Webmaster, for the site's Cap page)
+
+Ask: a Cap page with every team's contracts, a cap sheet, year-by-year space and a roster planner, from free data only.
+Terms read on Dec 23, 2026. Nothing below is pulled or committed. The Cap page runs on a clearly labeled sample team
+(invented names and numbers, built into `site/public/app/nhl-deep.js`) until Eric picks a source.
+
+| Source | Free? | Terms, in short | Verdict |
+|---|---|---|---|
+| PuckPedia (puckpedia.com) | site free to browse; "Data API" with a free non-commercial Starter key; commercial use is a custom quote | Terms of Use bar robots, spiders and any automated or manual copying or scraping; use is personal and non-commercial; no reproducing, compiling into a database or republishing; quoting a single player or team is allowed only with credit and not in aggregate; links to the home page only | **No scrape.** The free API key is for non-commercial projects, and a public site with sponsor plans is a commercial product, so the honest path is PuckPedia's commercial licence (paid, needs Eric). |
+| CapWages (capwages.com) | site free; API by key | "No Scraping" section bars bots, scrapers, headless browsers and building a dataset from their pages; API data stays theirs and cannot be reposted or redistributed, and no product that competes with CapWages | **No.** Even the API forbids reposting, which is exactly what a Cap page does. |
+| Spotrac (spotrac.com) | site free; paid premium | Terms bar systematic extraction with data mining, robots or similar tools, republishing on the internet, putting the material in any database, and any revenue-generating use | **No.** |
+| NHL.com and the NHL public API | free | Terms bar unauthorized scraping and commercial reuse (see the live feeds table above); the API has no contract or cap-hit endpoint anyway | **No contract data here.** Usable for the league-wide numbers the NHL announces in its own news releases (see next row). |
+| NHL and NHLPA news releases (nhl.com/news) | free | facts, quoted with credit | **Use for the ceiling only.** 2026-27 Upper Limit $104.0M, Lower Limit $76.9M, Midpoint $90.4M (NHL release, May 6, 2026). These numbers are facts we can type in with a credit line; the Cap page's sample already uses $104.0M for 2026-27. Club and league releases also state individual contract terms when a deal is signed, but collecting them for 32 teams by hand is a full-time job and still not a complete book. |
+| opensport/hockey.db (GitHub) | free | public domain | **No.** Historical schema and stats; no current contracts. |
+| Kaggle and other community datasets | free | most are copied from the sites above, so their terms carry over no matter what licence the uploader picked | **No.** A licence on a copy does not clean the source. |
+
+**Recommendation.** There is no free source whose terms allow automated use and republishing of NHL contracts. Two
+honest options for Eric:
+
+1. **License it.** Ask PuckPedia (or CapWages) for a quote on a commercial data licence that allows display on our
+   site. This costs money and needs Eric's OK before any contact. The Cap page is built to swap in a real
+   `cap.json` (schema below) with no page changes.
+2. **Keep the page as a tool, not a database.** Leave the sample team, let readers type their own team's contracts into
+   the planner, and show only the league numbers the NHL publishes (ceiling, floor). No contract data is stored.
+
+Until one is chosen the page says "Sample data" at the top and every name and number on it is invented.
+
+`cap.json` schema the page reads (`site/public/data/nhl/cap.json`, git-ignored like every data file):
+`{seasons: ["2026-27", ...], ceiling: [104000000, ...], source: "credit line", teams: {TEAM: {name, contracts: [{name,
+pos, age, hits: [cap hit per season, null after it ends], expiry: "UFA|RFA", clause: "No-move|No-trade|"}]}}}`.
+Later seasons in the sample use $113.5M, the top of the NHL projection for 2027-28 as reported by theScore, held flat; it is a placeholder.
+
+## Live scores on the site (added Dec 23, 2026)
+
+The NHL Today page has code to read `api-web.nhle.com/v1/score/{date}` from the reader's browser once a minute while
+games are on, but it is **off** (`LIVE_ON` in `site/public/app/nhl.js`). Checked from GitHub Actions on Dec 23, 2026: the
+feed answers 200 with `content-type: application/json` and **no `Access-Control-Allow-Origin` header**, so browsers
+block a cross-site read. The page shows the scores from the last site build with that build's time.
+
+Turning live scores on needs a same-origin relay (for example a small Cloudflare Pages Function that fetches the feed
+and caches it for 30 to 60 seconds). That is a hosting change and Eric's call. Same risk note as the live feeds table
+above: the NHL terms bar unauthorized automated use, so before the site earns money, ask the NHL or move to a licensed
+feed.

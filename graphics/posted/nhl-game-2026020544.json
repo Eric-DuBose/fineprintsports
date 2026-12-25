@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2133059833381175401",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4r5l7gm5f2d",
+  "updated_at": "2026-12-16T04:41:11.538040+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Story says Toronto led 2-1 after one period. The goals list shows Toronto led 2-1 after the 1st (Cowan at 1st 17:19), which checks out, but the story never says the game was tied 2-2 late. That is fine, but it is a stale, generic setup and does not give the real hook: Minnesota outshot Toronto 44-14.",
+      "'Open the graphic to see how Minnesota still won' is a staged, teaser-style line that tells the reader nothing and reads like a one-line closer.",
+      "Hook can be sharper and fully checkable: Toronto's 93% win chance with 1:30 left, then Hartman tied it at 3rd 18:32 and Coleman won it in OT, with Minnesota outshooting Toronto 44-14."
+    ],
+    "before": "Wild 3, Maple Leafs 2 (OT)\n\nToronto led 2-1 after one period and had a 93% win chance with 1:30 left. Open the graphic to see how Minnesota still won.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #LeafsForever #MNWild",
+    "after": "Wild 3, Maple Leafs 2 (OT)\n\nToronto had a 93% win chance with 1:30 left. Ryan Hartman tied it, and Blake Coleman won it in overtime. Minnesota outshot Toronto 44-14.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #LeafsForever #MNWild",
+    "model": "claude-sonnet-5-5"
+  }
+}

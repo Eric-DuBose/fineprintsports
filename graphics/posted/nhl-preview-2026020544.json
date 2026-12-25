@@ -1,0 +1,70 @@
+{
+  "x": [
+    "https://x.com/i/status/2132963108692078888",
+    "https://x.com/i/status/2132963112978645118",
+    "https://x.com/i/status/2132963117273678166",
+    "https://x.com/i/status/2132963121509912657"
+  ],
+  "x_done": true,
+  "bluesky": [
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4qi3zxsaq2n",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4qi43z53k23",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4qi45yzkt2c",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4qi47spra2v"
+  ],
+  "bsky_refs": [
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4qi3zxsaq2n",
+      "cid": "bafyreibtut6qbavhawbphtkevec7d5ml7uayx7kn2ntq4fdu5x5c5dpyoi"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4qi43z53k23",
+      "cid": "bafyreiauog4yvdzv4swzmecm276d7dsbagsv7otbpuaqheslfc72f5yx2e"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4qi45yzkt2c",
+      "cid": "bafyreigzubfi2mj7ca4kskkt5cnngi7kimdhwbjgvhnaeehnkze7wdzwru"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4qi47spra2v",
+      "cid": "bafyreihyshy5obwkq6dmwnpbxehlgblu7x6rdqfjykdu23vkbjfruthoci"
+    }
+  ],
+  "bluesky_done": true,
+  "updated_at": "2026-12-15T22:17:00.079503+00:00",
+  "copy_editor": [
+    {
+      "verdict": "PASS",
+      "problems": [],
+      "before": "🧵 1/4\nToronto at Minnesota, 8:00 PM ET at Grand Casino Arena. Minnesota has scored first in 24 of 35 games and is 18-0-6 in them. Toronto is 6-12-1 when it allows the first goal.\n#LeafsForever #MNWild #NHL",
+      "after": "🧵 1/4\nToronto at Minnesota, 8:00 PM ET at Grand Casino Arena. Minnesota has scored first in 24 of 35 games and is 18-0-6 in them. Toronto is 6-12-1 when it allows the first goal.\n#LeafsForever #MNWild #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "FIX",
+      "problems": [
+        "Toronto's 12 losses after leading is ranked 31st in the facts, but the graphic subtitle and the caption call it 'second most'. 31st in a 32-team league is second most, so this is correct, but 'second most' and '31st' sit side by side in one sentence and a casual fan has to work out that they match.",
+        "Two ranking styles are mixed in one story: 'most in the NHL', 'second most' and '31st'. That takes extra effort to read.",
+        "The caption is two long, stat-stuffed sentences with no hook. It restates the card instead of saying the one surprising thing: Minnesota has never lost when scoring first in regulation (18-0-6), while Toronto has blown 12 leads.",
+        "'Led for 51% of its game time' is awkward. 'Led for 51% of game time' is plainer."
+      ],
+      "before": "🧵 2/4\nMinnesota has led for 51% of its game time, most in the NHL, and is +15 in first periods. Toronto has lost 12 games after leading, second most, and is 6-12-2 at home, 31st.\n#LeafsForever #MNWild #NHL",
+      "after": "🧵 2/4\n\nMinnesota is 18-0-6 when it scores first and has led for 51% of game time, the most in the NHL. Toronto has lost 12 games after leading, second most, and is 6-12-2 at home.\n\n#LeafsForever #MNWild #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "PASS",
+      "problems": [],
+      "before": "🧵 3/4\nMinnesota is 2nd in the NHL in 5-on-5 goal share and 8th to 10th in shot share and good looks. Toronto ranks 17th to 24th in all four.\n#LeafsForever #MNWild #NHL",
+      "after": "🧵 3/4\nMinnesota is 2nd in the NHL in 5-on-5 goal share and 8th to 10th in shot share and good looks. Toronto ranks 17th to 24th in all four.\n#LeafsForever #MNWild #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "PASS",
+      "problems": [],
+      "before": "🧵 4/4\nToronto's power play is 6th and meets a Minnesota kill that has stopped 65% of penalties over the last 10, 22nd for the season. Minnesota's power play is 17th and has scored on 12% lately.\n#LeafsForever #MNWild #NHL",
+      "after": "🧵 4/4\nToronto's power play is 6th and meets a Minnesota kill that has stopped 65% of penalties over the last 10, 22nd for the season. Minnesota's power play is 17th and has scored on 12% lately.\n#LeafsForever #MNWild #NHL",
+      "model": "claude-sonnet-5-5"
+    }
+  ]
+}

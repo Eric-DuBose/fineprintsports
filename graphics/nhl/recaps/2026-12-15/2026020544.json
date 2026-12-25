@@ -1,0 +1,144 @@
+{
+ "text": "Wild 3, Maple Leafs 2 (OT)\n\nToronto led 2-1 after one period and had a 93% win chance with 1:30 left. Open the graphic to see how Minnesota still won.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #LeafsForever #MNWild",
+ "text_bsky": "Wild 3, Maple Leafs 2 (OT)\n\nToronto led 2-1 after one period and had a 93% win chance with 1:30 left. Open the graphic to see how Minnesota still won.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #LeafsForever #MNWild",
+ "alt": "Recap graphic for Minnesota 3, Toronto 2 in overtime. It shows Toronto's win chance peaking at 93% with 1:30 left, Minnesota with 44 shots on goal to Toronto's 14, Anthony Stolarz at 1.1 goals saved above expected on 41 saves, and Minnesota with 63 unblocked shot attempts to Toronto's 20. The Deserve to Win meter reads Minnesota 83.9%, Toronto 16.1%.",
+ "game_id": "2026020544",
+ "png": "2026020544.png",
+ "facts": {
+  "game_id": 2026020544,
+  "final": "Maple Leafs 2, Wild 3 (OT)",
+  "winner": "Minnesota",
+  "loser": "Toronto",
+  "home": "Minnesota",
+  "away": "Toronto",
+  "game_of_the_night": false,
+  "records_after": {
+   "Toronto": "12-17-6, 30 pts",
+   "Minnesota": "23-7-6, 52 pts"
+  },
+  "goals": [
+   {
+    "time": "1st 1:23",
+    "team": "MIN",
+    "scorer": "Ryan Hartman",
+    "tag": ""
+   },
+   {
+    "time": "1st 9:05",
+    "team": "TOR",
+    "scorer": "John Tavares",
+    "tag": ""
+   },
+   {
+    "time": "1st 17:19",
+    "team": "TOR",
+    "scorer": "Easton Cowan",
+    "tag": ""
+   },
+   {
+    "time": "3rd 18:32",
+    "team": "MIN",
+    "scorer": "Ryan Hartman",
+    "tag": ""
+   },
+   {
+    "time": "OT 4:17",
+    "team": "MIN",
+    "scorer": "Blake Coleman",
+    "tag": ""
+   }
+  ],
+  "shots_on_goal": {
+   "Toronto": 14,
+   "Minnesota": 44
+  },
+  "unblocked_shots": {
+   "Toronto": 20,
+   "Minnesota": 63
+  },
+  "xg_all": {
+   "Toronto": 1.84,
+   "Minnesota": 4.08
+  },
+  "xg_5v5": {
+   "Toronto": 1.46,
+   "Minnesota": 2.57
+  },
+  "deserve_to_win_pct": {
+   "Toronto": 16.1,
+   "Minnesota": 83.9
+  },
+  "pregame_win_chance_pct": {
+   "Toronto": 34,
+   "Minnesota": 66
+  },
+  "loser_peak_win_chance": {
+   "pct": 93,
+   "when": "1:30 left"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   79,
+   65,
+   46,
+   59,
+   100
+  ],
+  "offensive_zone_time_pct": {
+   "Toronto": 30,
+   "Minnesota": 70
+  },
+  "faceoffs_won": {
+   "Toronto": 23,
+   "Minnesota": 25
+  },
+  "faceoff_impact_win_chance_points_to_away": -6.1,
+  "power_plays_goals": {
+   "Toronto": "1 (0)",
+   "Minnesota": "2 (0)"
+  },
+  "goalies": {
+   "MIN": [
+    {
+     "name": "J. Wallstedt",
+     "saves": 12,
+     "shots": 14,
+     "gsax": -0.16,
+     "pctile_vs_nhl_starts": 42
+    }
+   ],
+   "TOR": [
+    {
+     "name": "A. Stolarz",
+     "saves": 41,
+     "shots": 44,
+     "gsax": 1.08,
+     "pctile_vs_nhl_starts": 75
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Ryan Hartman",
+    "team": "MIN",
+    "game_score": 2.43,
+    "line": "2 goals, 0.55 individual xG, 7 shots"
+   },
+   {
+    "name": "Anthony Stolarz",
+    "team": "TOR",
+    "game_score": 1.85,
+    "line": "41 saves on 44 shots, +1.1 goals saved above expected"
+   },
+   {
+    "name": "Quinn Hughes",
+    "team": "MIN",
+    "game_score": 1.53,
+    "line": "1 assist, 0.60 individual xG, 7 shots"
+   }
+  ]
+ },
+ "headline": "Wild 3, Maple Leafs 2 (OT)",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude"
+}

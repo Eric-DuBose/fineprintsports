@@ -1,0 +1,25 @@
+{
+ "fine_print": "Utah outshot Vancouver 32-21 and had 70% of the offensive-zone time. Vancouver still won the expected goals (xG) count 2.88 to 2.65, then scored five goals on it.",
+ "vt": "Replaying every shot at league-average goaltending, Utah wins 50.8% of the time. Vancouver scored five goals on 2.88 expected, and Vejmelka's 12 saves on 16 shots sat 2.15 goals below expected.",
+ "post": "Utah had 32 shots on goal to 21 and 70% of the time in the attacking zone. Vancouver's goalie stopped 31 of 32 shots.",
+ "alt": "Recap graphic for Utah at Vancouver, a 5-1 Vancouver win. Utah had 32 shots on goal to 21 and 70% of offensive-zone time. Expected goals (xG): Vancouver 2.88, Utah 2.65. Vejmelka saved 12 of 16, 2.15 goals below expected. Utah's pregame win chance was 77%, Vancouver's 23%. Deserve to Win meter: Utah 50.8%, Vancouver 49.2%.",
+ "calls": [
+  [
+   "32-21",
+   "Shots on goal for Utah, to Vancouver's 21"
+  ],
+  [
+   "2.88",
+   "Expected goals (xG) for Vancouver, to Utah's 2.65"
+  ],
+  [
+   "-2.15",
+   "Goals saved above expected by Vejmelka, 12 of 16 stopped"
+  ],
+  [
+   "77%",
+   "Utah's pregame win chance, Vancouver's was 23%"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

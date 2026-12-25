@@ -2,15 +2,15 @@
 title: "Deserve to Win"
 dek: "Replay the game thousands of times from what each team created, and count who wins."
 sport: all
-version: "1.2"
-updated: 2026-12-09
+version: "2.0"
+updated: 2026-12-22
 order: 5
 ---
 
 ## Summary
 The final score is one draw from a game full of luck: a post, a bounce, a 50-yard field goal into the wind. Deserve to
 Win asks how often each team wins if we keep everything a team *created* and re-roll how it turned out. We publish it
-for the NHL (from expected goals) and the NFL (from where each possession got to). It does not say a result was wrong. It says
+for the NHL (from expected goals) and the NFL (from what each play was worth). It does not say a result was wrong. It says
 how the chances were split.
 
 ## NHL: shot replay
@@ -77,36 +77,54 @@ gain over points percentage that just reaches zero.
 
 For reference only: in 2026-27 the team under 50% won 37% of games.
 
+## NFL: play replay
+From Week 16 of 2026 the NFL version deals each team's plays again. Every play is worth its house expected points added
+$v_i$, with the luckiest parts set to the league average: a fumble costs the same whoever falls on it (the yards still count), a field goal is worth
+what an average kicker would get from there, a kickoff is measured against an average one, which the kicking team pays for on the score before it, and extra points, two-point
+tries and kneel-downs count for nothing. A replay draws as many plays as each team ran, with replacement, and
+$$
+\mathrm{DTW}_H = P\Big(\sum_{i \in H} v_i^{(s)} > \sum_{i \in A} v_i^{(s)}\Big), \qquad S = 20{,}000 .
+$$
+The Verdict on the recap adds up the same values: each team with the ball, plus special teams. Games through Week 15 keep the
+number we posted, from the possession replay we used before.
+
 ### Validation (NFL)
+We split each game's possessions into odd and even ones. If the replays move as much as real games do, the gap between the halves,
+divided by the replay's standard deviation, has a standard deviation of 1.00.
 
-| Home Deserve to Win | 2025 games | Mean | Home won | 2026 games | Mean | Home won |
-|---|---|---|---|---|---|---|
-| Under 20% | 71 | 0.077 | 0.141 | 50 | 0.086 | 0.080 |
-| 20 to 35% | 38 | 0.285 | 0.316 | 19 | 0.271 | 0.105 |
-| 35 to 50% | 21 | 0.408 | 0.429 | 17 | 0.426 | 0.412 |
-| 50 to 65% | 27 | 0.576 | 0.481 | 26 | 0.565 | 0.654 |
-| 65 to 80% | 35 | 0.736 | 0.686 | 20 | 0.730 | 0.800 |
-| Over 80% | 92 | 0.931 | 0.913 | 60 | 0.927 | 0.917 |
+| Season | Games | Spread (1.00 is right) | Winner under 50% |
+|---|---|---|---|
+| 2019 | 266 | 0.89 | 10% |
+| 2020 | 268 | 0.91 | 8% |
+| 2021 | 284 | 0.94 | 10% |
+| 2022 | 282 | 1.00 | 8% |
+| 2023 | 285 | 0.88 | 9% |
+| 2024 | 285 | 0.89 | 9% |
+| 2025 | 284 | 0.88 | 14% |
+| 2026 | 222 | 0.90 | 8% |
 
-2025: AUC 0.867, Brier 0.149, 284 games (playoffs included); the team with the lower DTW won 21% of games.
-2026 to Week 13: AUC 0.896, Brier 0.128, 192 games; lower-DTW team won 17%. For comparison, v1 (resampling each
-team's play EPA) scored AUC 0.953 on 2026: it tracks the result more closely because EPA already contains the
-touchdowns and turnovers that happened. That is the wrong property for this measure, which is meant to strip out how
-possessions *finished*.
+The replays move about 10% more than real games, which pulls the percentages a point or two toward 50%.
+
+Over 2021 to 2025 a team's average edge so far missed its rest-of-season margin by 6.47 points a game. The actual margin missed by 6.50
+and our earlier possession replay by 6.61. The gain over the possession replay is likely but not certain: its 95% interval runs
+from -0.331 to +0.033.
+
+The new version follows the score more closely than the old one, because a team now gets credit for finishing its drives. Read 60%
+as "ahead in 60 of 100 re-deals of these plays". It is no forecast.
 
 ## Limitations
 - Shots (and plays) are treated as independent. In hockey a rebound only exists because the first shot was saved, so
   replaying both slightly overstates the spread of outcomes.
 - Score effects are baked in: a team that leads early tends to give up more shots later. Deserve to Win does not undo
   that.
-- NFL possessions are replayed independently: a replayed touchdown does not change the field position or clock of
-  the possessions after it.
-- The NFL drive model does not know who the kicker or quarterback is; it is a league-average finish.
+- NFL plays are dealt independently, with no memory of score, clock or field position. Interceptions stay at full value, and
+  opponent strength is not included.
 
 ## Reproduce
-NHL: `nhl/game/gamedata.py` (`deserve`, `build`), checks in `nhl/game/validate.py`. NFL: `nfl/dtw_model.py` (train, validate, replay).
+NHL: `nhl/game/gamedata.py` (`deserve`, `build`), checks in `nhl/game/validate.py`. NFL: `nfl/play_replay.py`, checks in `nfl/review/play_replay_review.py`.
 
 ## Changelog
+- **2.0 (Dec 22, 2026):** NFL version replaced by the play replay, so Deserve to Win and The Verdict use the same numbers.
 - **1.2 (Dec 9, 2026):** NHL value computed exactly instead of from 10,000 simulated replays; NHL xG now from the
   documented training window; the NHL validation table, which had shown NFL numbers, replaced with the NHL checks
   above, and the NFL table moved under its own heading.

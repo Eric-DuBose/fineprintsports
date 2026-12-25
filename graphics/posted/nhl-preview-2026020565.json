@@ -1,0 +1,79 @@
+{
+  "x": [
+    "https://x.com/i/status/2134065000188608696",
+    "https://x.com/i/status/2134065005305700753",
+    "https://x.com/i/status/2134065010406039990",
+    "https://x.com/i/status/2134065015883743300"
+  ],
+  "x_done": true,
+  "bluesky": [
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4y4rgugw42c",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4y4ribxrs2d",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4y4rjvugz2n",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4y4rlbwjc2l"
+  ],
+  "bsky_refs": [
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4y4rgugw42c",
+      "cid": "bafyreicdr27stc4utmlfq5ggshouig7pearkfxdr4yiyavdkrediqzei2y"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4y4ribxrs2d",
+      "cid": "bafyreiaxksp2e746va7v34uodvtlszr5tts3e3zovidkkjlsxp7em7n4bm"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4y4rjvugz2n",
+      "cid": "bafyreihyjzomkyfvplkzu4bgtpz2n3o7iwuaenppwv6tl5qzwodnztvm3i"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4y4rlbwjc2l",
+      "cid": "bafyreihfail6hvsha7pq3afre2qiziwi4mgfj2qt4lpw2dsjzolersdsti"
+    }
+  ],
+  "bluesky_done": true,
+  "updated_at": "2026-12-18T23:15:29.695501+00:00",
+  "copy_editor": [
+    {
+      "verdict": "FIX",
+      "problems": [
+        "Story repeats the matchup and start time, but this is post 1/4 of a preview thread, so the game and time are fine; the problem is the rest of the story.",
+        "Colorado 7-2-1 in its last 10 is in the facts, but it is a stray detail with no link to the headline and gives no hook.",
+        "The stat line is checkable (4.06 GF, 2.03 GA, both rank 1), but 'best in the NHL' for goals scored is fine; the story omits the card's hook, that Carolina's 5-game win streak ended in a 1-0 loss at Utah last night.",
+        "The graphic shows a pick, projected score and win chance, but the thread rules say the caption must not name them. The story correctly avoids them, so keep it that way."
+      ],
+      "before": "🧵 1/4\nCarolina at Colorado, 9:00 PM ET at Ball Arena. Carolina scores 4.06 goals a game and allows 2.03, both best in the NHL. Colorado is 7-2-1 in its last 10.\n#CarolinaCulture #GoAvsGo #NHL",
+      "after": "🧵 1/4\n\nCarolina at Colorado, 9:00 PM ET. Carolina allows 2.03 goals a game, the fewest in the NHL. Its 5-game win streak ended in a 1-0 loss at Utah last night.\n\n#CarolinaCulture #GoAvsGo #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "PASS",
+      "problems": [],
+      "before": "🧵 2/4\nCarolina is +11 in the first 5 minutes of games, best in the NHL. Colorado is -3, 25th. Colorado has not lost when leading after two periods: 16-0-0. Carolina is 17-1-1.\n#CarolinaCulture #GoAvsGo #NHL",
+      "after": "🧵 2/4\nCarolina is +11 in the first 5 minutes of games, best in the NHL. Colorado is -3, 25th. Colorado has not lost when leading after two periods: 16-0-0. Carolina is 17-1-1.\n#CarolinaCulture #GoAvsGo #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "FIX",
+      "problems": [
+        "\"Goals saved above average\" is jargon-heavy and clumsy for a casual fan; the graphic labels it saves vs. expected and the sentence is long and repetitive.",
+        "The story restates the graphic's headline and subhead (1st in shots and goals; Colorado 5th, 5th) rather than giving a fresh hook. Carolina's 8-2 and 6-0 wins in the recent games or the 26-5-3 record are checkable alternatives.",
+        "Colorado \"5th in both\" and \"15th in goals saved\" is a wordy rank list that needs a second read."
+      ],
+      "before": "🧵 3/4\nCarolina is 1st in the NHL in 5-on-5 shot share and goal share, and its goalies rank 2nd in goals saved above average. Colorado is 5th in both shot share and goal share and 15th in goals saved.\n#CarolinaCulture #GoAvsGo #NHL",
+      "after": "🧵 3/4\n\nCarolina leads the NHL in 5-on-5 shot share and goal share, and its goalies rank 2nd in saves vs. expected. Colorado is 5th in both shot share and goal share and 15th in goalie saves.\n\n#CarolinaCulture #GoAvsGo #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "FIX",
+      "problems": [
+        "Story says Colorado has allowed 5 shorthanded goals, 27th. The facts list shg_against 5, rank 27, but that rank means 27th of 32 by the table's ordering, so a casual fan can read '27th' as good or bad. Carolina's '3rd' for 5 shorthanded goals is clear, but the pairing is confusing.",
+        "The shorthanded-goal line is not on the graphic, which is about power-play and kill rates. The graphic's own hook (all four units in the top 8, Carolina's kill at 87% over the last 10) is skipped.",
+        "Third sentence is a stat pile-up that does not match the headline, so the story does not match the graphic.",
+        "'Colorado's power play is 8th, facing a Carolina kill that is 3rd' is a clumsy sentence, and it repeats the graphic's subhead nearly word for word."
+      ],
+      "before": "🧵 4/4\nCarolina's power play is 5th in the NHL and Colorado's penalty kill is 6th. Colorado's power play is 8th, facing a Carolina kill that is 3rd. Carolina has 5 shorthanded goals, 3rd, and Colorado has allowed 5, 27th.\n#CarolinaCulture #GoAvsGo #NHL",
+      "after": "🧵 4/4\n\nAll four units rank in the top 8. Carolina's kill is 3rd and has stopped 87% of power plays over its last 10 games, the best mark in the matchup.\n\n#CarolinaCulture #GoAvsGo #NHL",
+      "model": "claude-sonnet-5-5"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+ "fine_print": "Shots were tied 30-30, but expected goals (xG) had Buffalo at 6.12 and Calgary at 3.36.",
+ "vt": "Replaying every shot at league-average goaltending, Buffalo wins 66.6% of the time. Buffalo scored 4 goals on 6.12 expected, so its finishing ran below its chances.",
+ "post": "Both teams had 30 shots on goal, but Buffalo got the better looks. Open the graphic to see how big the gap was.",
+ "alt": "Recap graphic for Buffalo 4, Calgary 3 in overtime. Both teams had 30 shots on goal. Expected goals (xG) had Buffalo at 6.12 and Calgary at 3.36. Deserve to Win share: Buffalo 66.6%, Calgary 33.4%. Buffalo's win chance was 56% after Calgary tied it at 3-3 in the third period. Calgary's peak win chance was 47% at the start of overtime.",
+ "calls": [
+  [
+   "56%",
+   "Buffalo's win chance after Suniev tied it, 3rd 19:55"
+  ],
+  [
+   "47%",
+   "Calgary's peak win chance, at the start of overtime"
+  ],
+  [
+   "59%",
+   "Offensive zone time for Buffalo, Calgary at 41%"
+  ],
+  [
+   "0.45",
+   "Goals saved above expected for Wolf, Calgary's goalie"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

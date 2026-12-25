@@ -1,0 +1,78 @@
+# Rebuilds fineprintsports.com every morning: the sport sections (/nhl/, /nfl/, /nba/ with today, previews, game pages,
+# team seasons and standings; NHL game pages for the last two weeks, every NFL and NBA game this season) plus the rest
+# of the site, then deploys to Cloudflare Pages.
+# Deploys only when the CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID secrets exist and repo variable SITE_DEPLOY is
+# "on"; otherwise it builds and
+# uploads the site as a workflow artifact. The Pages address stays private behind Cloudflare Access until Eric says go.
+# Posts nothing and changes no posting schedule.
+name: Website daily build
+
+on:
+  schedule:
+    - cron: "0 16 * * *"   # 11:00 AM ET (EST): after the morning NHL data and standings runs
+  workflow_dispatch:
+    inputs:
+      end:
+        description: "Last day of the window (YYYY-MM-DD, default yesterday ET)"
+        required: false
+      deploy:
+        description: "Deploy to Cloudflare Pages"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-live
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    env:
+      CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      OMP_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: nfl/requirements.txt
+      - run: pip install -r nfl/requirements.txt
+      - name: Build the sport data (NHL, NFL, NBA, season to date plus game pages)
+        run: python3 site/scripts/build_live.py ${{ inputs.end && format('--end {0}', inputs.end) || '' }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - name: Build the site
+        working-directory: site
+        run: |
+          npm ci
+          npm run build
+          npm run check
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site-dist
+          path: site/dist
+          retention-days: 7
+      - name: Create the Cloudflare Pages project (empty, nothing published) so Access can be set on its address
+        if: env.CF_TOKEN != ''
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          npx --yes wrangler@4 pages project create fineprintsports --production-branch main || true
+          npx --yes wrangler@4 pages project list
+      - name: Deploy to Cloudflare Pages
+        # SITE_DEPLOY=on is set by Eric only after Cloudflare Access locks the pages.dev address (the site stays private)
+        if: env.CF_TOKEN != '' && vars.SITE_DEPLOY == 'on' && (github.event_name == 'schedule' || inputs.deploy)
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        working-directory: site
+        run: npx --yes wrangler@4 pages deploy dist --project-name fineprintsports --branch main --commit-dirty=true

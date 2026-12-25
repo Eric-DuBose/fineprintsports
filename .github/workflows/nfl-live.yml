@@ -17,12 +17,14 @@ on:
     - cron: "*/10 0-1 * * 0,1"    # Sat/Sun late afternoon
     - cron: "*/10 4-6 * * 0,1,2"  # Sat/Sun/Mon night games
     - cron: "*/10 17-23 25 12 *"  # Christmas Day games
+    - cron: "*/10 0-6 26 12 *"   # Christmas night, 7 PM to 2 AM ET (Bills at Broncos, Rams at Seahawks)
   workflow_dispatch:
   pull_request:
-    paths: ["nfl/live.py", "nfl/build_pbp.R", "nfl/write_story.py", ".github/workflows/nfl-live.yml"]
+    paths: ["nfl/live.py", "nfl/build_pbp.R", "nfl/write_story.py", "nfl/recap.py", "nfl/play_replay.py", "nfl/qc.py", "nfl/credit.py", "nfl/data/play_replay.json", "logo_ink.py", ".github/workflows/nfl-live.yml"]
 
 permissions:
   contents: write
+  actions: write   # to start one retry after an X sign-in clash
 
 concurrency:
   group: nfl-live-${{ github.ref }}
@@ -36,6 +38,8 @@ jobs:
       next: ${{ steps.next.outputs.next }}
     steps:
       - uses: actions/checkout@v4
+        with:   # the newest main, not main as it was when this run was queued: else it rebuilds what the run before it just built
+          ref: ${{ github.event_name == 'pull_request' && github.ref || 'main' }}
 
       - uses: actions/setup-python@v5
         with:
@@ -44,6 +48,10 @@ jobs:
           cache-dependency-path: nfl/requirements.txt
 
       - run: pip install -r nfl/requirements.txt anthropic==2.17.0
+
+      - name: Published numbers have not moved, page checks work
+        if: github.event_name == 'pull_request'
+        run: pip install -q pytest && python -m pytest -q tests/test_nfl_recap.py
 
       - name: Games that just ended
         id: c
@@ -94,7 +102,7 @@ jobs:
         id: pub
         if: steps.c.outputs.ids != ''
         env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ github.event_name != 'pull_request' && secrets.ANTHROPIC_API_KEY || '' }}   # no paid calls on PR checks
         run: |
           python nfl/live.py publish 2>&1 | tee publish.log
           echo "::notice title=publish::$(grep -E 'ready|HELD|wrote|overlap|no Claude|failed|retrying' publish.log | tr '\n' ' ' | cut -c1-900)"
@@ -138,6 +146,7 @@ jobs:
     needs: build
     if: needs.build.outputs.next != ''
     runs-on: ubuntu-latest
+    environment: social-post   # its secrets are read when the job starts, not when the run was queued
     concurrency:
       group: social-post        # shared with post.yml: X refresh tokens are single-use
       cancel-in-progress: false
@@ -166,10 +175,12 @@ jobs:
           X_CLIENT_ID: ${{ secrets.X_CLIENT_ID }}
           X_CLIENT_SECRET: ${{ secrets.X_CLIENT_SECRET }}
           X_REFRESH_TOKEN: ${{ secrets.X_REFRESH_TOKEN }}
+          X_REFRESH_TOKEN_FRESH: ${{ secrets.X_REFRESH_TOKEN_FRESH }}   # newest copy, read when the job starts
           BSKY_HANDLE: ${{ secrets.BSKY_HANDLE }}
           BSKY_APP_PASSWORD: ${{ secrets.BSKY_APP_PASSWORD }}
           CAN_SAVE_TOKEN: ${{ secrets.GH_PAT != '' && '1' || '0' }}
           NEW_REFRESH_FILE: ${{ runner.temp }}/x_refresh
+          X_SAVE_GH_TOKEN: ${{ secrets.GH_PAT }}   # saves X's new code the moment it is issued
         run: python social/post.py --kind nfl --date ${{ steps.n.outputs.date }} --game ${{ steps.n.outputs.game }} --mode ${{ vars.POST_MODE || 'dry' }}
 
       - name: Save X's new refresh token
@@ -177,8 +188,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GH_PAT }}
           F: ${{ runner.temp }}/x_refresh
-        run: |
-          if [ -s "$F" ]; then gh secret set X_REFRESH_TOKEN --repo "$GITHUB_REPOSITORY" < "$F"; echo "X token rotated and saved."; fi
+        run: bash social/save_x_token.sh "$F"
 
       - name: Record what went out
         if: always() && steps.n.outputs.game != '' && vars.POST_MODE == 'live'
@@ -195,3 +205,13 @@ jobs:
             done
             [ "$ok" = 1 ]
           fi
+
+      - name: X sign-in clash, go again now
+        # The sign-in token was already used by a job that posted while this run waited. A new run reads the new one.
+        # Once only: a retry (started by hand or by this step) never starts another.
+        if: failure() && github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -f "$RUNNER_TEMP/x_signin_failed" ] || exit 0
+          gh workflow run nfl-live.yml --repo "$GITHUB_REPOSITORY" --ref main && echo "::notice::X sign-in clash: started a new run"

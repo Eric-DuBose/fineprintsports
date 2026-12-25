@@ -1,0 +1,74 @@
+{
+  "x": [
+    "https://x.com/i/status/2134041663521620173",
+    "https://x.com/i/status/2134041669028696255",
+    "https://x.com/i/status/2134041674925965722",
+    "https://x.com/i/status/2134041680617611709"
+  ],
+  "x_done": true,
+  "bluesky": [
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4xxlnj52s23",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4xxlospgr23",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4xxlqpsfu2q",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4xxlsg6vd2n"
+  ],
+  "bsky_refs": [
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4xxlnj52s23",
+      "cid": "bafyreigf2gmv55wskbns2i7cyva2mdphnrsuzmgeqbo27chilavixrorpm"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4xxlospgr23",
+      "cid": "bafyreibafss6gjhmznqjnklwm3pd4jjxiiyrmaaf6etawi64bzs6y2p3ii"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4xxlqpsfu2q",
+      "cid": "bafyreihoqiqipcup3vjixaoznzaqxkymt6qkykimmex6zi2pwenfae5pb4"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4xxlsg6vd2n",
+      "cid": "bafyreiasjjzprgwrzd75kxeyjq5cvctynpywv4ktllpnx4uyzsjrfakrfy"
+    }
+  ],
+  "bluesky_done": true,
+  "updated_at": "2026-12-18T21:42:47.111079+00:00",
+  "copy_editor": [
+    {
+      "verdict": "FIX",
+      "problems": [
+        "Story repeats the card's headline and subhead (both meetings went past regulation, Montreal won 4-3 each time, Buffalo won 3 straight in overtime) instead of adding a new hook.",
+        "Facts say 'Buffalo has won 3 straight, all in overtime', but the recent results list Buffalo's last three wins as 4-3, 4-3 and 3-2 with no overtime flag, so 'all in overtime' can't be checked and looks wrong. Cut it.",
+        "Thread rule: captions must not name a pick, win chance, projected score or the model. The graphic shows them, but the story correctly avoids them, so keep it that way.",
+        "KeyBank Center and 7:30 PM ET are in the facts, so they are fine, but the first post of the thread should lead with the game and a hook rather than a bare listing."
+      ],
+      "before": "🧵 1/4\nMontreal at Buffalo, 7:30 PM ET at KeyBank Center. The teams have met twice this season and both went past regulation, Montreal winning 4-3 each time. Buffalo has won 3 straight, all in overtime.\n#GoHabsGo #Sabrehood #NHL",
+      "after": "🧵 1/4\n\nMontreal at Buffalo, 7:30 PM ET. Montreal won both meetings this season 4-3, in a shootout and in overtime. Buffalo has won 3 straight and sits 3 points back, 37 to 40.\n\n#GoHabsGo #Sabrehood #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "PASS",
+      "problems": [],
+      "before": "🧵 2/4\nBuffalo has scored first in 21 of 34 games, 5th in the NHL. Montreal has in 13, 29th, and is outscored by 16 in third periods, 30th. Montreal's road record is 10-4-2, 4th.\n#GoHabsGo #Sabrehood #NHL",
+      "after": "🧵 2/4\nBuffalo has scored first in 21 of 34 games, 5th in the NHL. Montreal has in 13, 29th, and is outscored by 16 in third periods, 30th. Montreal's road record is 10-4-2, 4th.\n#GoHabsGo #Sabrehood #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "FIX",
+      "problems": [
+        "\"saves above average\" is a model-flavored term; the graphic says \"Saves vs. expected\" and a casual fan won't read it in one read.",
+        "Story is three flat sentences that just restate the graphic rows with no hook. It also leaves out Montreal's power play (29th), so Buffalo's 31st power play looks like the only weak spot.",
+        "Rank-only listing with no hook for a casual fan; two rank pairs and a special-teams line is a lot to take in at a glance."
+      ],
+      "before": "🧵 3/4\nAt 5-on-5, Montreal is 7th in shot share and Buffalo 17th. Montreal's goalies are 8th in saves above average, Buffalo's 18th. Buffalo's power play is 31st and its kill 26th.\n#GoHabsGo #Sabrehood #NHL",
+      "after": "🧵 3/4\n\nMontreal is 7th in 5-on-5 shot share and Buffalo 17th. Both power plays are near the bottom: Buffalo's is 31st and Montreal's 29th. Buffalo's penalty kill is 26th.\n\n#GoHabsGo #Sabrehood #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "PASS",
+      "problems": [],
+      "before": "🧵 4/4\nMontreal's power play is 29th for the season but has converted 28% over the last 10. Buffalo's is 31st and at 7% in that time. Buffalo's kill is 26th, Montreal's 14th.\n#GoHabsGo #Sabrehood #NHL",
+      "after": "🧵 4/4\nMontreal's power play is 29th for the season but has converted 28% over the last 10. Buffalo's is 31st and at 7% in that time. Buffalo's kill is 26th, Montreal's 14th.\n#GoHabsGo #Sabrehood #NHL",
+      "model": "claude-sonnet-5-5"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2134129122217509228",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4ykyxtclz2c",
+  "updated_at": "2026-12-19T03:30:10.163575+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "The story says Buffalo tied it, but the graphic's log shows Thompson's goal at 3rd 19:00 made it 3-3. That is correct, but the 1:06 timing is the peak and the tie came after it; the caption never says when, so a casual fan can't connect the two.",
+      "The last sentence, 'The graphic shows how the chances added up', is filler that points at the graphic and gives no hook.",
+      "Sentences need a concrete reason to open the graphic. A true, checkable hook is that Buffalo outshot Montréal 34-26 and still trailed late."
+    ],
+    "before": "Sabres 4, Canadiens 3 (OT)\n\nMontréal's win chance hit 97% with 1:06 left. Buffalo tied it, then won 13 seconds into overtime. The graphic shows how the chances added up.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Sabrehood",
+    "after": "Sabres 4, Canadiens 3 (OT)\n\nMontréal's win chance hit 97% with 1:06 left in the third. Buffalo tied it, then Zach Benson scored 13 seconds into overtime. The Sabres outshot Montréal 34-26.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Sabrehood",
+    "model": "claude-sonnet-5-5"
+  }
+}

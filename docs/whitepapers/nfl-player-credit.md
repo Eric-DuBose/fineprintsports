@@ -51,7 +51,8 @@ For a play $k$ with house EPA $e_k$ and offense WPA $w_k$:
   minus the opponent's EP for first and ten at that spot (lines 32 to 47).
 * The ball carrier gets $(e_k, w_k)$ on designed runs (line 81).
 * When $e_k < 0$, the defenders who ended the play share $(-e_k, -w_k)$ evenly: the interceptor, else the sacker or
-  half-sackers, else the tacklers and the first pass defender (lines 82 to 88). Defenders get nothing on plays the
+  half-sackers, else the tacklers on the defense and the first pass defender; if that leaves nobody, whoever forced or
+  recovered the fumble for the defense (`defenders()`, Dec 22, 2026). Defenders get nothing on plays the
   offense won.
 
 Each play also gets a competitive-time weight $c_k = 1$ when the offense's pre-snap FP-WP is between 0.05 and 0.95
@@ -206,6 +207,10 @@ python nfl/review/credit_extra.py      # /tmp/nfl-review/credit_extra.json
 
 ## Version history
 
+* 2.3 (Dec 22, 2026): only tacklers on the defense get defensive credit. The play-by-play also lists the offensive player who
+  tackles a returner, so a Patriots lineman was credited as a Chiefs defender in Week 15; 30 plays in 28 games of 2026 had
+  this. The recap now prints half of a player's win probability added, since a passer and his receiver were each given the whole
+  play and the numbers on one side could pass 100. The credit behind the Player of the Game pick is unchanged.
 * 2.2 (Dec 9, 2026): EP retrained with candidate B and FP-WP refit on it (EP and FP-WP papers); Player of the Game
   changes on rebuild counted above. No change to the credit formulas.
 * 2.1 (Dec 9, 2026): C1, C2, C3 fixed; C4 held for Eric; methods page corrected for C5.

@@ -1,0 +1,41 @@
+# Live feed shadow week (Eric green light, Dec 22 2026; paper: position-papers/live-game-results.md).
+# Records ESPN and NHL feeds while games are on, to measure lag and field stability. POSTS NOTHING, COMMITS NOTHING.
+# The raw feed is not stored (artifacts on a public repo can be downloaded by any signed-in GitHub user). Only our own
+# summary.csv (status, clock, score, timing, field-layout hash) is uploaded, and a lag summary prints to the job log.
+# cdn.nba.com is not polled. Nightly 6:30 PM ET (EST) Dec 22-24 and 27-29 for 5.5 h; Dec 25 and 26 start 12:30 PM ET
+# for 5.7 h to cover the NFL games. Stops itself after Dec 29.
+name: Live shadow log
+
+on:
+  schedule:
+    - cron: "30 23 22-24,27-29 12 *"
+    - cron: "30 17 25,26 12 *"
+  workflow_dispatch:
+    inputs:
+      leagues: { description: "nba,nhl,nfl", required: false, default: "nba,nhl,nfl" }
+      minutes: { description: "How long to poll", required: false, default: "330" }
+
+permissions:
+  contents: read
+
+concurrency:
+  group: live-shadow
+  cancel-in-progress: false
+
+jobs:
+  log:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q requests==2.32.3
+      - name: Poll feeds
+        run: python scripts/live_shadow.py --minutes "${{ inputs.minutes || (github.event.schedule == '30 17 25,26 12 *' && '340' || '330') }}" --leagues "${{ inputs.leagues || 'nba,nhl,nfl' }}" --out live-shadow
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: live-shadow-${{ github.run_id }}
+          path: live-shadow
+          retention-days: 30

@@ -1,0 +1,67 @@
+{
+ "game_id": 2026020599,
+ "date": "2026-12-22",
+ "game": "SJS@SEA",
+ "platforms": [
+  "x",
+  "bluesky"
+ ],
+ "start_utc": "2026-12-23 02:40:00+00:00",
+ "posts": [
+  {
+   "png": "out/preview/2026-12-22_SJS_at_SEA/cards/pick_1.png",
+   "alt": "San Jose 18-18-3 at Seattle 15-13-7. Modeled winner: Seattle, 51.4%. Likeliest final: Seattle 3-2. Grid of every final score per 100 simulated games.",
+   "text": "San Jose at Seattle, 9:40 PM ET. Seattle has lost 4 of its last 5 in overtime. San Jose has won 4 straight and holds 3rd in the Pacific for now. A Kraken win in regulation would move Seattle past the Sharks.\n#TheFutureIsTeal #SeaKraken #NHL",
+   "text_bsky": "San Jose at Seattle, 9:40 PM ET. Seattle has lost 4 of its last 5 in overtime. San Jose has won 4 straight and holds 3rd in the Pacific for now. A Kraken win in regulation would move Seattle past the Sharks.\n#TheFutureIsTeal #SeaKraken #NHL",
+   "more": [
+    [
+     "out/preview/2026-12-22_SJS_at_SEA/cards/little_1.png",
+     "This season, San Jose then Seattle, with league rank. Games scoring first: 12 of 39 (31st), 18 of 35 (15th); Record allowing first: 10-14-3 (14th), 3-11-3 (29th); Wins after trailing: 11 (2nd), 5 (27th); Time spent trailing: 47% (31st), 34% (18th); 1st-period goal margin: -24 (31st), +1 (16th); Margin, first 5 minutes: -5 (28th), +2 (10th); Record in one-goal games: 13-2-3 (2nd), 6-2-7 (20th); Record in OT and shootouts: 9-0-3 (5th), 3-0-7 (26th)."
+    ],
+    [
+     "out/preview/2026-12-22_SJS_at_SEA/cards/ladder_1.png",
+     "League rank of 32, San Jose then Seattle. Shots: 47.8% (26th), 42.9% (32nd); Chances: 46.2% (28th), 44.3% (30th); Best chances: 47.8% (22nd), 44.5% (28th); Goals: 43.0% (29th), 52.0% (13th); Power play: 23.1% (16th), 20.2% (23rd); Penalty kill: 68.8% (31st), 69.5% (30th); Goals saved: -2.3 (21st), -7.6 (27th)."
+    ],
+    [
+     "out/preview/2026-12-22_SJS_at_SEA/cards/goalies_1.png",
+     "The goalies. Expected starters, not confirmed. Yaroslav Askarov, San Jose: save percentage 0.887, -1.5 goals saved vs. expected (38th of 64), -3.9 over the last 10 games. Philipp Grubauer, Seattle: save percentage 0.894, +1.2 goals saved vs. expected (28th of 64), +1.8 over the last 10 games."
+    ]
+   ]
+  }
+ ],
+ "built_utc": "2026-12-23T00:31:37.665376+00:00",
+ "status": "auto",
+ "needs_review": [],
+ "facts": {
+  "pick": "SEA 51%",
+  "final": "3-2",
+  "model": "v3"
+ },
+ "copy": {
+  "day": "Tue Dec 22",
+  "when": "Tonight · 9:40 PM ET · Seattle · ESPN+",
+  "headline_card": "Seattle has lost 4 of its last 5 in overtime",
+  "v2_pick_line": "San Jose has won 4 straight and took both meetings this season at home, 4-3 and 5-4 in overtime.",
+  "little_keys": [
+   "first_goal_pct",
+   "win_allowing_first",
+   "comeback_wins",
+   "trail_pct",
+   "p1_diff",
+   "first5_diff",
+   "one_goal",
+   "past_reg"
+  ],
+  "v2_little_title": "San Jose has scored first in only 12 of 39",
+  "v2_little_line": "Seattle is 3-11-3 when it allows the first goal, 29th. San Jose has 11 wins after trailing, 2nd in the league.",
+  "v2_ladder_title": "Both penalty kills rank 30th or worse",
+  "v2_ladder_line": "San Jose kills 68.8% of penalties, 31st, and 53.3% over its last 10. Seattle is 30th at 69.5%.",
+  "v2_goalies_title": "Grubauer is above average, Askarov below",
+  "post": {
+   "text": "San Jose at Seattle, 9:40 PM ET. Seattle has lost 4 of its last 5 in overtime. San Jose has won 4 straight and holds 3rd in the Pacific for now. A Kraken win in regulation would move Seattle past the Sharks.",
+   "text_bsky": "San Jose at Seattle, 9:40 PM ET. Seattle has lost 4 of its last 5 in overtime. San Jose has won 4 straight and holds 3rd in the Pacific for now. A Kraken win in regulation would move Seattle past the Sharks."
+  },
+  "hashtags": "#TheFutureIsTeal #SeaKraken",
+  "written_by": "claude-sonnet-5-5"
+ }
+}

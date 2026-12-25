@@ -1,0 +1,154 @@
+{
+ "text": "Bills 34, Bears 28\n\nCaleb Williams threw for 391 yards and ran for a score, and Chicago still lost. The biggest swing came on a 4-yard touchdown to DJ Moore.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #BillsMafia #DaBears",
+ "alt": "The Fine Print NFL recap: Bills 34, Bears 28, Week 15. Win-probability chart, key plays, rarity meter, position-by-position matchups, unit-by-unit stats, and the verdict. Caleb Williams threw for 391 yards and ran for a score, and Chicago still lost. Josh Allen threw four touchdowns, two to DJ Moore, after the Bills' win chance fell to 25%.",
+ "facts": {
+  "win": "BUF",
+  "lose": "CHI",
+  "score": {
+   "BUF": 34,
+   "CHI": 28
+  },
+  "pre_w": 0.60618309107474,
+  "upset_rank": 101,
+  "min_w": 0.2450701837648914,
+  "colors": {
+   "BUF": "#00338d",
+   "CHI": "#c83701"
+  },
+  "hero_auto": [
+   [
+    "391",
+    "WILLIAMS PASSING YARDS",
+    "26 of 36, 391 yds, 1 TD · 5 carries, 48 yds, 1 TD · sacked 5×",
+    "CHI"
+   ],
+   [
+    "27%",
+    "SWING ON ONE SNAP",
+    "Allen to Moore, 4-yd TD",
+    "BUF"
+   ],
+   [
+    "25%",
+    "BILLS’ LOW POINT",
+    "Win chance before the comeback",
+    "BUF"
+   ],
+   [
+    "+6",
+    "WR1 EDGE",
+    "Biggest gap at any position",
+    "BUF"
+   ]
+  ],
+  "turning": [
+   [
+    "Q2 2:00",
+    "Williams to Walker, 39 yds",
+    0.445,
+    -0.16539341553683706
+   ],
+   [
+    "Q2 :34",
+    "Santos misses from 50",
+    0.342,
+    0.150085053344291
+   ],
+   [
+    "Q3 3:14",
+    "Allen to Shakir, 33 yds",
+    0.357,
+    0.18282621500095103
+   ],
+   [
+    "Q3 1:18",
+    "Allen to Moore, 4-yd TD",
+    0.434,
+    0.2680386898798375
+   ],
+   [
+    "Q4 13:05",
+    "Allen to Shakir, 50 yds",
+    0.684,
+    0.09165847966003071
+   ]
+  ],
+  "tp_title": "THE DRIVE",
+  "tp_cap": "<b>The play nobody will remember:</b> Allen's 4-yard touchdown to Moore late in the third quarter gave Buffalo its first lead. Win chance went from 43% to 70% (+27 points). Allen's 50-yard throw to Shakir early in the fourth added 9, so the short score counted about three times as much.",
+  "phases": {
+   "OFFENSE": "BUF",
+   "DEFENSE": "BUF",
+   "SPECIAL TEAMS": "BUF"
+  },
+  "offe": {
+   "BUF": 0.30013981985164284,
+   "CHI": 0.23382575653587534
+  },
+  "defe": {
+   "BUF": 0.23382575653587534,
+   "CHI": 0.30013981985164284
+  },
+  "DW": 0.263025,
+  "potg": [
+   "Josh Allen",
+   "BUF",
+   0.606087992681105,
+   16.424129751482575,
+   "most impact on the winning side"
+  ],
+  "best_in_loss": [
+   "Caleb Williams",
+   "CHI",
+   0.22508233263895483,
+   15.017669985399499
+  ],
+  "records": {
+   "BUF": "12-2",
+   "CHI": "11-3"
+  },
+  "streaks": {
+   "BUF": [
+    "W",
+    1
+   ],
+   "CHI": [
+    "W",
+    8
+   ]
+  },
+  "qc": {
+   "pass": true,
+   "fails": [],
+   "warns": []
+  },
+  "swing_ids": [
+   1744,
+   1852,
+   2754,
+   2849,
+   3143
+  ],
+  "dtw": {
+   "winner": 0.263025,
+   "xpts": {
+    "BUF": 23.80729362347422,
+    "CHI": 28.938024861282393
+   },
+   "margin_sd": 8.992956436984446,
+   "n_poss": 21
+  },
+  "deck": "Caleb Williams threw for 391 yards and ran for a score, and Chicago still lost. Josh Allen threw four touchdowns, two to DJ Moore, after the Bills' win chance fell to 25%.",
+  "verdict": "Buffalo won all three units."
+ },
+ "headline": "Bills 34, Bears 28",
+ "qc": {
+  "pass": true,
+  "fails": [],
+  "warns": []
+ },
+ "game_id": "2026_15_CHI_BUF",
+ "status": "auto",
+ "png": "NFL Recap CHI at BUF.png",
+ "png2": "NFL Eric Equation CHI at BUF.png",
+ "alt2": "The Eric Equation vs. The Math for Bears at Bills: the model picked Bills 27, Bears 24; Eric picked Bills 38, Bears 34; the final was Bills 34, Bears 28. Season, same games: Math 3-0, Eric 3-0."
+}

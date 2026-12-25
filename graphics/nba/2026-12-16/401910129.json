@@ -1,0 +1,128 @@
+{
+ "text": "Lakers 121, Timberwolves 118\n\nThe Lakers had a 26% chance with 10:21 left in the fourth. Quentin Grimes made three free throws in a row, and Austin Reaves hit the last two.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #LakeShow #TakeRoot",
+ "alt": "The Fine Print NBA recap: Lakers 121, Timberwolves 118. Win-chance chart with the biggest swings, how rare the game was this season, every shot in order by quarter, deserved-to-win from shot quality, and each team's rotation. The Lakers had a 26% chance with 10:21 left in the fourth. Austin Reaves scored 35 points, and his two free throws with 12.6 seconds left were the final points.",
+ "gotn": false,
+ "facts": {
+  "game": "401910129",
+  "date": "2026-12-16",
+  "score": {
+   "MIN": 118,
+   "LAL": 121
+  },
+  "pregame_home": 0.69,
+  "pregame_margin_home": 6,
+  "pregame_injuries": {
+   "MIN": [
+    [
+     "Anthony Edwards",
+     "out",
+     2
+    ]
+   ],
+   "LAL": [
+    [
+     "Luka Doncic",
+     "day-to-day",
+     4
+    ]
+   ]
+  },
+  "low": [
+   0.25842308508775824,
+   "Q4 10:21",
+   4
+  ],
+  "swings": [
+   [
+    "Q4 2:39",
+    "Ayo Dosunmu shooting foul",
+    -0.164
+   ],
+   [
+    "Q4 1:43",
+    "LaMelo Ball makes 30-foot three point jumper (Ayo Dosunmu assists)",
+    0.199
+   ],
+   [
+    "Q4 1:05",
+    "LaMelo Ball steps out of bounds turnover",
+    -0.154
+   ],
+   [
+    "Q4 0:39",
+    "Ayo Dosunmu defensive rebound",
+    0.159
+   ],
+   [
+    "Q4 0:14",
+    "Ayo Dosunmu misses 5-foot two point shot",
+    -0.162
+   ]
+  ],
+  "four_factors": {
+   "efg": -2.6989712590929344,
+   "tovr": -3.7706145106283744,
+   "orbr": -0.8556670139370118,
+   "ftr": 4.308582800679327
+  },
+  "fine_print_margin": {
+   "team": "MIN",
+   "points": 0.5
+  },
+  "luck3": {
+   "MIN": 3.4860172609888274,
+   "LAL": 8.421556165116746
+  },
+  "luckft": {
+   "MIN": -1.570710983864526,
+   "LAL": 2.2869985869372442
+  },
+  "win": "LAL",
+  "lose": "MIN",
+  "nick": {
+   "MIN": "Timberwolves",
+   "LAL": "Lakers"
+  },
+  "gotn": false,
+  "records": {
+   "MIN": "20-8",
+   "LAL": "20-6"
+  },
+  "line_scores": {
+   "MIN": "30|27|36|25",
+   "LAL": "49|18|28|26"
+  },
+  "biggest_runs": [
+   "13-0 MIN Q2 3:27 to Q2 1:01",
+   "11-0 LAL Q1 11:42 to Q1 10:04",
+   "10-0 LAL Q3 7:33 to Q3 5:49"
+  ],
+  "cold_spells": {
+   "MIN": [
+    6,
+    "Q3 7:09",
+    "Q3 5:19"
+   ],
+   "LAL": [
+    8,
+    "Q2 4:06",
+    "Q2 0:12"
+   ]
+  },
+  "expected_points": {
+   "MIN": 116.6,
+   "LAL": 116.1
+  },
+  "rarity_top_pct": {
+   "p_low": 37.4,
+   "p_late": 8.5,
+   "p_big": 8.8,
+   "p_swing": 5.0
+  },
+  "deck": "The Lakers had a 26% chance with 10:21 left in the fourth. Austin Reaves scored 35 points, and his two free throws with 12.6 seconds left were the final points.",
+  "kicker": "Reaves's last two free throws settled it"
+ },
+ "headline": "Lakers 121, Timberwolves 118",
+ "png": "NBA Recap LAL at MIN.png",
+ "status": "skipped: too old to post (Eric, Dec 18)"
+}

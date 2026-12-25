@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2135129352539185185",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n57j3zjnvh2v",
+  "updated_at": "2026-12-21T21:44:43.219054+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Story repeats the headline result by restating the shutout detail and ends with a filler closer ('Open the graphic for the full shot breakdown') that adds no information.",
+      "Two disconnected facts, with no single hook that explains why Toronto lost despite owning the zone time.",
+      "Caption says Thompson 'stopped all 24 shots he faced', which is fine, but the story never says Washington still outshot Toronto 34-24, the surprising part that makes the zone-time stat interesting."
+    ],
+    "before": "Capitals 3, Maple Leafs 0\n\nToronto had 58% of the offensive zone time. Logan Thompson stopped all 24 shots he faced. Open the graphic for the full shot breakdown.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #ALLCAPS #LeafsForever",
+    "after": "Capitals 3, Maple Leafs 0\n\nToronto had 58% of the offensive zone time and won 28 faceoffs to 15, but Washington outshot them 34-24. Logan Thompson saved all 24 shots he faced.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #ALLCAPS #LeafsForever",
+    "model": "claude-sonnet-5-5"
+  }
+}

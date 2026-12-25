@@ -1,15 +1,16 @@
-"""Write the copy for one NHL game preview thread on X (and Bluesky) with Claude.
+"""Write the copy for one NHL game preview post (X and Bluesky) with Claude.
 
     python3 nhl/game/write_thread.py <folder with facts.json>          (needs ANTHROPIC_API_KEY)
-    python3 nhl/game/write_thread.py --check <folder>                  (same checks on an existing copy.json)
+    python3 nhl/game/write_thread.py --check <folder>                  (same checks on an existing draft.json)
 
-Eric's format (Dec 12 2026, final): four posts, one phone card each: 1 pick  2 little  3 ladder  4 special.
-Up to 5 games a night get one (Lightning and Wild always). The other four cards (xg, funnel, finish, goalies) are still
-written and rendered for the full image and for later use, but do not post.
+Eric's format (Dec 22 2026): one post with four phone cards: the pick, little things, where they rank, the goalies.
 Copy rules: Storyteller brief (nhl/game/previews/BRIEF.md) + house humanizer and caption rules (social/story_rules.py).
-Every number must be in the facts. Hashtags (official team slogans) are added to post 1 here, never by the model.
+Every number must be in the facts. Hashtags (official team slogans) are added here and alt text comes from the facts
+(visual/phone/nhl_preview_cards.py), never from the model.
 One retry with the problems listed; copy that still fails is written with "needs_review" and does not post.
 An existing copy.json is never overwritten (hand edits win).
+Backup: with PLAIN_OK=1 (preview_thread.py sets it when puck drop is near), a failed Claude call or copy that fails its
+checks is replaced by copy built straight from the facts (plain_copy.py), held to the same checks.
 """
 import datetime as dt, json, os, pathlib, re, sys
 
@@ -18,56 +19,44 @@ ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT / "social")); sys.path.insert(0, str(ROOT))
 from story_rules import HUMAN_RULES, STORY_RULES, jargon, tells, dedash  # noqa: E402
 
-MODEL = "claude-sonnet-5-5"
+MODEL = "claude-sonnet-5-6"
 EXAMPLE = HERE / "previews/2026-12-12_PIT_at_TBL.thread.copy.json"
-ORDER = ["pick", "little", "ladder", "special", "xg", "funnel", "finish", "goalies"]
 LITTLE = ["lead_pct", "trail_pct", "first_goal_pct", "win_scoring_first", "win_allowing_first", "comeback_wins", "blown_leads",
           "led_after_2", "trailed_after_2", "p1_diff", "p3_diff", "first5_diff", "past_reg", "one_goal", "after_loss",
           "shg_for", "shg_against", "pen_diff", "extra_attacker_for", "en_against", "home", "road"]
 TEXT = {  # key: character limit (cards are phone-first: short headlines, one or two lines of deck)
-    "headline": 80, "storyline": 230, "stakes": 140, "headline_card": 60, "pick_line": 150,
-    "xg_title": 52, "xg_line": 190, "ladder_title": 52, "ladder_line": 150, "little_title": 60, "little_line": 120,
-    "finish_title": 52, "finish_line": 150, "funnel_title": 52, "funnel_line": 190, "special_title": 52,
-    "special_line": 160, "goalies_title": 52, "goalies_line": 160}
-POST = {"type": "object", "additionalProperties": False, "required": ["text", "text_bsky", "alt"],
-        "properties": {"text": {"type": "string"}, "text_bsky": {"type": "string"}, "alt": {"type": "string"}}}
-SCHEMA = {"type": "object", "additionalProperties": False,
-          "required": list(TEXT) + ["context", "little_keys", "posts"],
+    "headline_card": 60, "pick_line": 150, "little_title": 60, "little_line": 120, "ladder_title": 52, "ladder_line": 150,
+    "goalies_title": 52}
+POST = {"type": "object", "additionalProperties": False, "required": ["text", "text_bsky"],
+        "properties": {"text": {"type": "string"}, "text_bsky": {"type": "string"}}}
+SCHEMA = {"type": "object", "additionalProperties": False, "required": list(TEXT) + ["little_keys", "post"],
           "properties": {**{k: {"type": "string"} for k in TEXT},
-                         "context": {"type": "array", "items": {"type": "string"}},
-                         "little_keys": {"type": "array", "items": {"type": "string", "enum": LITTLE}},
-                         "posts": {"type": "array", "items": POST}}}
+                         "little_keys": {"type": "array", "items": {"type": "string", "enum": LITTLE}}, "post": POST}}
 
-SYSTEM = ("You write The Fine Print's NHL game preview thread for X. Return JSON only.\n\n"
+SYSTEM = ("You write The Fine Print's NHL game preview for X and Bluesky. Return JSON only.\n\n"
           + (HERE / "previews/BRIEF.md").read_text() + """
 
-The thread is four posts, one card each, in this order: pick, little, ladder, special. Every card's title and line
-is still written (xg, funnel, finish and goalies feed the full image and later use).
+The preview is one post carrying four cards, in this order: pick, little, ladder, goalies.
 - pick: headline_card is the hook. It is the most surprising true fact in the facts, stated plainly with a number,
   the way a sharp beat writer would lead. pick_line backs it in one or two sentences (recent results, next meeting).
   The card already shows the modeled winner, the win chance and the projected final score, so do not repeat them there.
 - little: little_keys = exactly 8 of the "little" stats, the ones that tell this game's story (extreme ranks, big gaps).
-- ladder: league ranks for 5-on-5 shot share, xG share, goal share, high-quality shot share, power play, penalty kill and
-  team goals saved above expected (metrics key gsax: positive means the goalies saved more than expected).
-- special: each power play against the kill it meets, with where both sit in the league.
-- xg: goals against expected goals, for and against, both teams. xg_title is that card's story.
-- funnel: at 5-on-5, shot attempts a game, the share that are high-quality, high-quality shots a game, goals a game.
-- finish: goals minus expected goals by month. goals: the expected starters (facts.goalies), saved vs. expected, save %.
-- headline, storyline, context, stakes are for the full image. context: 2 or 3 short sentences of what's riding on the
-  game (recent form from teams.*.recent, standings stakes from listing.stakes, the next meeting if the facts show one).
-- posts: exactly 4, one per posted card in the order above. text (X, max 235 characters, no hashtags, no @), text_bsky (Bluesky, max 245,
-  may be the same), alt (screen-reader text for the card's main numbers, max 450). Post 1 says who plays, where and
-  the start time (listing.time, ET), then tells the story of the game.
-  Eric, Dec 12: the captions never say who we think wins. No pick, favorite, prediction or projected score in any
-  post's text (the pick card shows it; that is enough). Tell the story without telling us who wins.
+- ladder: league ranks for 5-on-5 shot share, chance share, best-chance share and goal share, power play, penalty kill and
+  team goals saved against an average goalie (metrics key gsax: positive means the goalies saved more than average).
+- goalies: goalies_title compares the two goalies in facts.goalies, by last name, on goals saved against an average
+  goalie, save percentage or the last 10. The card says whether they are confirmed, so never write that either one starts.
+- post: the caption for all four cards. text (X, max 235 characters, no hashtags, no @), text_bsky (Bluesky, max 245, may be
+  the same). Say who plays, where and the start time (listing.time, ET), then tell the one story of the game.
+  Eric, Dec 12: the caption never says who we think wins. No pick, favorite, prediction or projected score
+  (the pick card shows it; that is enough). Tell the story without telling us who wins.
   The same goes for every title and line on the cards: the story in plain words, not the method.
   Eric, Dec 12: tell the story of the game (form, streaks, what's at stake, the matchup that decides it). Say little
   about the pick and nothing about how it is made: never "model", "simulated", "sims", "10,000", "win probability",
   "expected goals", "xG", "percent chance". On the cards it is "our pick", never "my". Plain hockey words a casual fan uses
-  (chances, good looks, finishing, power play, kills, saves); no stat jargon. Each post's text speaks to its card and
-  adds something new; together they read as one story.
+  (chances, good looks, finishing, power play, kills, saves); no stat jargon.
 Win chance: always the whole percent of sim.model_home_win (home) or 1 minus it (away). Projected final score: sim.pick_final
-(one seeded draw from simulated games the pick wins by 1 to 3 goals; it is not the most likely score, so never call it that). Never say "deserve". Home team is listed second ("X at Y").
+(one seeded draw from simulated games the pick wins by 1 to 3 goals; it is not the most likely score, so never call it that).
+Never say "deserve". Home team is listed second ("X at Y").
 
 """ + HUMAN_RULES + "\n" + STORY_RULES)
 
@@ -112,95 +101,92 @@ def problems(d, F):
     out = [f"{k} is {len(d.get(k, ''))} characters; limit {n}" for k, n in TEXT.items() if len(d.get(k, "")) > n]
     known = known_numbers(F)
     texts = {k: d.get(k, "") for k in TEXT}
-    texts.update({f"context{i}": c for i, c in enumerate(d.get("context", []))})
-    for i, p in enumerate(d.get("posts", []), 1):
-        texts.update({f"post{i}": p["text"], f"post{i}_bsky": p["text_bsky"], f"post{i}_alt": p["alt"]})
-        if len(p.get("alt", "")) > 450: out.append(f"post{i} alt is {len(p.get('alt', ''))} characters; limit 450")
-        if len(p["text"]) > 235: out.append(f"post{i} text is {len(p['text'])} characters; limit 235")
-        if len(p["text_bsky"]) > 245: out.append(f"post{i} text_bsky is {len(p['text_bsky'])} characters; limit 245")
-        if "@" in p["text"] or "@" in p["text_bsky"]: out.append(f"post{i}: no @ mentions")
-        if "#" in p["text"]: out.append(f"post{i}: no hashtags (they are added automatically)")
+    p = d.get("post") or {"text": "", "text_bsky": ""}
+    texts.update(post=p["text"], post_bsky=p["text_bsky"])
+    for k, n in (("text", 235), ("text_bsky", 245)):
+        if not p[k]: out.append(f"post {k} is empty")
+        if len(p[k]) > n: out.append(f"post {k} is {len(p[k])} characters; limit {n}")
+        if "@" in p[k]: out.append(f"post {k}: no @ mentions")
+        if "#" in p[k]: out.append(f"post {k}: no hashtags (they are added automatically)")
     for k, v in texts.items():
         # jargon is for captions; the cards themselves are about expected goals and say so, with a footnote
-        out += [f"{k}: {w}" for w in tells(v)] + ([f"{k}: jargon '{w}'" for w in jargon(v)] if k.startswith("post") and "_alt" not in k else [])
+        out += [f"{k}: {w}" for w in tells(v)] + ([f"{k}: jargon '{w}'" for w in jargon(v)] if k.startswith("post") else [])
         miss = [n for n in numbers(v) if n not in known and n.rstrip("0").rstrip(".") not in known]
         if miss: out.append(f"{k}: numbers not in the facts {miss}")
         if re.search(r"\bdeserv", v, re.I): out.append(f"{k}: says deserve")
     if len(set(d.get("little_keys", []))) != 8: out.append("little_keys must be 8 different stats")
-    if len(d.get("posts", [])) != 4: out.append("posts must have 4 entries (one per card)")
-    pw = str(round(100 * max(F["sim"]["model_home_win"], 1 - F["sim"]["model_home_win"])))
-    for i, p in enumerate(d.get("posts", []), 1):   # Eric, Dec 12: captions never say who we think wins
-        for x in (p["text"], p["text_bsky"]):
-            hit = re.findall(r"\b(?:picks?|picked|favou?rites?|favored|predict\w*|projected|projection|odds|underdogs?|will win|should win|expect(?:s|ed)? to win)\b", x, re.I)
-            if hit: out.append(f"post{i}: names a pick {sorted(set(hit))}")
-    for k in TEXT:   # cards too (Eric, Dec 12): no process talk in the card titles and lines
-        hit = re.findall(r"\b(?:model\w*|simulat\w*|sims?\b|10,?000|probabilit\w*|xG|my pick)", d.get(k, ""), re.I)
+    for x in (p["text"], p["text_bsky"]):   # Eric, Dec 12: captions never say who we think wins
+        hit = re.findall(r"\b(?:picks?|picked|favou?rites?|favored|predict\w*|projected|projection|odds|underdogs?|will win|should win|expect(?:s|ed)? to win)\b", x, re.I)
+        if hit: out.append(f"post: names a pick {sorted(set(hit))}")
+    for k, v in texts.items():   # Eric, Dec 12: the story, not how the sausage is made (captions and card text)
+        hit = re.findall(r"\b(?:model\w*|simulat\w*|sims?\b|10,?000|probabilit\w*|xG|expected goals|my pick)", v, re.I)
         if hit: out.append(f"{k}: process talk {sorted(set(hit))}")
-    for i, p in enumerate(d.get("posts", []), 1):   # Eric, Dec 12: the story, not how the sausage is made
-        for x in (p["text"], p["text_bsky"]):
-            hit = re.findall(r"\b(?:model\w*|simulat\w*|sims?\b|10,?000|probabilit\w*|expected goals|xG|my pick)", x, re.I)
-            if hit: out.append(f"post{i}: process talk {sorted(set(hit))}")
     return out
 
 
-def thread_order(d):
-    return [[k] for k in ORDER[:4]]
-
-
 def to_copy(d, F):
-    """Model JSON -> the renderer's copy.json keys (visual/phone/nhl_preview_xg.py)."""
+    """Model JSON -> the copy.json keys the cards read (visual/phone/nhl_preview_cards.py)."""
     L = F.get("listing", {})
     day = dt.date.fromisoformat(F["date"])
     t = L.get("time", "")
     hour = int(t.split(":")[0]) if t[:1].isdigit() else 7
-    home = F["teams"][F["home"]]["name"]
-    c = {"day": day.strftime("%a %b ") + str(day.day), "through_day": (day - dt.timedelta(days=1)).day,
-         "when": " · ".join(x for x in ("Today" if 0 < hour < 5 or hour == 12 else "Tonight", f"{t} PM ET" if t else "", home, L.get("tv", "")) if x),
-         "headline": d["headline"], "storyline": d["storyline"], "stakes": d["stakes"],
-         "context": "".join(f"<p>{x}</p>" for x in d["context"]),
-         "headline_card": d["headline_card"], "v2_pick_line": d["pick_line"], "storyline_card": d["pick_line"],
-         "xg_title": d["xg_title"], "xg_line": d["xg_line"], "little_keys": d["little_keys"],
-         "x_thread": thread_order(d),
-         "posts": d["posts"], "hashtags": tags(F), "written_by": MODEL}
-    for k in ("ladder", "little", "finish", "funnel", "special", "goalies"):
-        c[f"v2_{k}_title"], c[f"v2_{k}_line"] = d[f"{k}_title"], d[f"{k}_line"]
-    for i in range(2, 6):
-        c.setdefault(f"card{i}_title", ""); c.setdefault(f"card{i}_line", "")
-    return c
+    return {"day": day.strftime("%a %b ") + str(day.day),
+            "when": " · ".join(x for x in ("Today" if 0 < hour < 5 or hour == 12 else "Tonight", f"{t} PM ET" if t else "",
+                                           F["teams"][F["home"]]["name"], L.get("tv", "")) if x),
+            "headline_card": d["headline_card"], "v2_pick_line": d["pick_line"], "little_keys": d["little_keys"],
+            "v2_little_title": d["little_title"], "v2_little_line": d["little_line"], "v2_ladder_title": d["ladder_title"],
+            "v2_ladder_line": d["ladder_line"], "v2_goalies_title": d["goalies_title"],
+            "post": d["post"], "hashtags": tags(F), "written_by": MODEL}
+
+
+def plain(folder, F):
+    """The no-model backup. 0 when it wrote copy.json, 1 when it isn't time for it yet or it fails the checks."""
+    if os.environ.get("PLAIN_OK") != "1":
+        return 1
+    import plain_copy
+    d = plain_copy.draft(F)
+    bad = problems(d, F)
+    if bad:
+        print("plain copy failed its checks:", "; ".join(bad)); return 1
+    (folder / "draft.json").write_text(json.dumps(d, indent=1, ensure_ascii=False) + "\n")
+    (folder / "copy.json").write_text(json.dumps({**to_copy(d, F), "written_by": "plain_copy"}, indent=1, ensure_ascii=False) + "\n")
+    print("::warning title=NHL preview used backup copy::Claude did not write it; the caption was built from the facts")
+    return 0
 
 
 def write(folder):
     folder = pathlib.Path(folder); out = folder / "copy.json"
     if out.exists():
         print(f"{out} exists: keeping it"); return 0
-    if not os.environ.get("ANTHROPIC_API_KEY"):
-        print("ANTHROPIC_API_KEY is not set: no copy written"); return 1
-    import anthropic
     F = json.loads((folder / "facts.json").read_text())
+    if not os.environ.get("ANTHROPIC_API_KEY"):
+        print("ANTHROPIC_API_KEY is not set: no copy from Claude"); return plain(folder, F)
+    import anthropic
     ex = EXAMPLE.read_text() if EXAMPLE.exists() else ""
     user = ("Copy Eric approved for a different game (tone, length, how the headlines read together):\n" + ex
-            + "\n\nWrite the thread for this game. Facts (every number you use must be here):\n" + json.dumps(F))
+            + "\n\nWrite the preview for this game. Facts (every number you use must be here):\n" + json.dumps(F))
     client = anthropic.Anthropic()
     messages = [{"role": "user", "content": user}]
     best, bad = None, []
     for _ in range(2):
         try:
             resp = client.messages.create(model=MODEL, max_tokens=16000, system=SYSTEM, messages=messages,
-                                          output_config={"format": {"type": "json_schema", "schema": SCHEMA}})
+                                          output_config={"effort": "high", "format": {"type": "json_schema", "schema": SCHEMA}})
         except anthropic.APIError as e:
             print(f"Claude error: {e}"); break
-        if resp.stop_reason in ("refusal", "max_tokens"):
+        if resp.stop_reason in ("refusal", "max_tokens", "schema_enforcement_failed"):
             print(f"Claude stopped: {resp.stop_reason}"); break
         text = next(b.text for b in resp.content if b.type == "text")
         raw = json.loads(text)
         best = {k: (dedash(v) if isinstance(v, str) else v) for k, v in raw.items()}
-        best["context"] = [dedash(x) for x in best["context"]]
-        best["posts"] = [{k: dedash(v) for k, v in p.items()} for p in best["posts"]]
+        best["post"] = {k: dedash(v) for k, v in best["post"].items()}
         bad = problems(best, F)
         if not bad: break
         print("retrying:", "; ".join(bad))
         messages += [{"role": "assistant", "content": text},
                      {"role": "user", "content": "Fix these and return the full JSON again: " + "; ".join(bad)}]
+    if (bad or not best) and plain(folder, F) == 0:
+        return 0
     if not best:
         return 1
     c = to_copy(best, F)

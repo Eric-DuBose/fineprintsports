@@ -1,0 +1,79 @@
+{
+  "x": [
+    "https://x.com/i/status/2133672268777885826",
+    "https://x.com/i/status/2133672272925958297",
+    "https://x.com/i/status/2133672277179003244",
+    "https://x.com/i/status/2133672281436299688"
+  ],
+  "x_done": true,
+  "bluesky": [
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4vfkvr4b42d",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4vfkxlyna2z",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4vfkzc6ge2d",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4vfl2trl32j"
+  ],
+  "bsky_refs": [
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4vfkvr4b42d",
+      "cid": "bafyreignz3olyqzzt5u4dxjytholm3pn3b6z2qxpitpbbc7z2m3xewg3pu"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4vfkxlyna2z",
+      "cid": "bafyreiahei4lagtemdyrbgwdt5sbhhjiaumue7n3ytjggit3vwk5ubfthe"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4vfkzc6ge2d",
+      "cid": "bafyreig3gpe2u7ltoey3qdabryaa4vrrn2xlujpbnqkp5ujjafumasboiq"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4vfl2trl32j",
+      "cid": "bafyreignjpsii3dof7jdhfol3fj255jsgceeunmggshieszlpwxb3bgps4"
+    }
+  ],
+  "bluesky_done": true,
+  "updated_at": "2026-12-17T21:14:55.742137+00:00",
+  "copy_editor": [
+    {
+      "verdict": "PASS",
+      "problems": [],
+      "before": "🧵 1/4\nBlues at Bruins, 7:00 PM ET at TD Garden. Boston has scored 11 more goals than its chances usually produce and is 4-6 in its last 10. St. Louis won 4-1 when they met on Oct 29.\n#STLBlues #NHLBruins #NHL",
+      "after": "🧵 1/4\nBlues at Bruins, 7:00 PM ET at TD Garden. Boston has scored 11 more goals than its chances usually produce and is 4-6 in its last 10. St. Louis won 4-1 when they met on Oct 29.\n#STLBlues #NHLBruins #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "FIX",
+      "problems": [
+        "The story line repeats the headline (13-0-0 when leading after two) and the subhead (4-8-2 on the road, 30th), so it adds nothing new.",
+        "The three-fact list reads like a stat dump and has no single hook. The Boston one-goal record is a side point that doesn't connect to the other two.",
+        "\"Best in the NHL\" is supported by the 1st rank, but it is not needed once the line is rewritten."
+      ],
+      "before": "🧵 2/4\nSt. Louis is 13-0-0 when it leads after two periods, best in the NHL. The Blues are 4-8-2 on the road, 30th. Boston is 5-1-1 in one-goal games, 4th.\n#STLBlues #NHLBruins #NHL",
+      "after": "🧵 2/4\n\nBoston has drawn 15 fewer power plays than it has taken, 28th in the NHL. St. Louis has scored 4 shorthanded goals, 6th, and Boston has none, 29th.\n\n#STLBlues #NHLBruins #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "FIX",
+      "problems": [
+        "\"than an average goalie would on the same shots\" explains the model's saves-vs-expected stat, which captions must not do. The headline already says Boston's goalies rank 3rd, so the first sentence mostly repeats it.",
+        "\"52% of the high-quality ones\" is rounded from 52.4%, which is fine, but \"high-quality\" is shorthand the graphic defines only as a 15%+ chance. Keep it short and plain.",
+        "The second sentence is a \"but\" twist that needs a second read. St. Louis's weak shot share and strong high-quality share are two separate facts and read better as two short sentences.",
+        "Both sentences are long and carry many numbers, so it is not clear in one read."
+      ],
+      "before": "🧵 3/4\nBoston's goalies have saved 10 more goals than an average goalie would on the same shots, 3rd in the league. St. Louis gets 47% of 5-on-5 shots, 27th, but 52% of the high-quality ones, 11th.\n#STLBlues #NHLBruins #NHL",
+      "after": "🧵 3/4\n\nBoston's goalies have saved 10 more goals than average, 3rd in the league. St. Louis gets just 47% of 5-on-5 shots, 27th, but 52% of the high-quality ones, 11th.\n\n#STLBlues #NHLBruins #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "FIX",
+      "problems": [
+        "Story repeats the graphic's headline and subhead almost word for word (58% kill, 32% power play, 19th, 21st) and gives no hook.",
+        "Wording is confusing: the 58% is over the last 10 and the 19th is the season rank, but 'over that stretch and rank 19th' can read as one number.",
+        "'Boston's power play has scored on 32% of chances' is awkward for a casual fan.",
+        "The graphic has overlapping labels in the chart, which is a layout issue outside the story line but should go back to the designer."
+      ],
+      "before": "🧵 4/4\nBoston's power play has scored on 32% of chances over the last 10 games. The Blues have killed 58% over that stretch and rank 19th on the season. St. Louis's power play is 21st.\n#STLBlues #NHLBruins #NHL",
+      "after": "🧵 4/4\n\nBoston's power play is hot at 32% over its last 10 games. St. Louis has killed only 58% of penalties in that stretch, though its season kill rate is 77%.\n\n#STLBlues #NHLBruins #NHL",
+      "model": "claude-sonnet-5-5"
+    }
+  ]
+}

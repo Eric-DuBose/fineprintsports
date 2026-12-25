@@ -1,0 +1,20 @@
+{
+ "kicker": "340 YARDS AND 4 TOUCHDOWNS ON 31 THROWS",
+ "deck": "Bryce Young threw for 340 yards and four touchdowns on 31 passes, two of them to Tetairoa McMillan in the first quarter. Given a 39% chance before kickoff, Carolina led 31-13 at halftime.",
+ "post": "Bryce Young threw four touchdowns on 31 passes. Tetairoa McMillan turned five catches into 171 yards. Cincinnati's tight ends had one catch for 4.",
+ "verdict": "Carolina won all three units, special teams barely.",
+ "turning_caption": "<b>The biggest swing:</b> with the game tied 7-7 in the first quarter, Young hit McMillan for a 36-yard touchdown, his second of the day. Carolina's win chance went from 49% to 60%, and the Panthers led the rest of the way.",
+ "phase": {
+  "OFFENSE": "Carolina averaged +0.50 expected points added per play to Cincinnati's +0.08. Young alone was worth +31.6.",
+  "DEFENSE": "Smith-Wade's interception of Burrow was the game's only takeaway. Each defense had one sack.",
+  "SPECIAL TEAMS": "Close to even: Fitzgerald went 1 for 1, McPherson 2 for 2. Cincinnati had 187 return yards to Carolina's 121."
+ },
+ "written_by": "claude-opus-5-5",
+ "swing_ids": [
+  310,
+  500,
+  698,
+  792,
+  1214
+ ]
+}

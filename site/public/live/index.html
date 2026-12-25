@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Moved · The Fine Print</title>
+<link rel="canonical" href="/nhl/">
+<noscript><meta http-equiv="refresh" content="0; url=/nhl/"></noscript>
+<script>
+// The old one-page scores app (/live/#...) became the sport sections (Dec 20, 2026). Send old links to their new page.
+(function () {
+  var p = decodeURIComponent(location.hash.slice(1)).split("/"), to = "/nhl/";
+  var sp = p[0] === "nhl" || p[0] === "nfl" || p[0] === "nba" ? p[0] : null;
+  if (sp && p[1] === "g" && p[2]) to = "/" + sp + "/" + (p[3] === "preview" ? "previews" : "games") + "/?id=" + encodeURIComponent(p[2]);
+  else if (sp && p[1] === "team" && p[2]) to = "/" + sp + "/teams/?t=" + encodeURIComponent(p[2]);
+  else if (sp && p[1] === "league") to = "/" + sp + "/standings/";
+  else if (p[0] === "teams") to = "/nhl/teams/";
+  else if (p[0] === "day" && p[1]) to = "/nhl/?d=" + encodeURIComponent(p[1]);
+  location.replace(to);
+})();
+</script>
+</head>
+<body><p>This page moved. <a href="/nhl/">Go to the NHL pages</a>.</p></body>
+</html>

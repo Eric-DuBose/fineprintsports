@@ -1,0 +1,82 @@
+{
+  "x": [
+    "https://x.com/i/status/2132985356706336871",
+    "https://x.com/i/status/2132985361965916399",
+    "https://x.com/i/status/2132985367137521738",
+    "https://x.com/i/status/2132985372393062724"
+  ],
+  "x_done": true,
+  "bluesky": [
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4qn24mdaa23",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4qn263r522l",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4qn27ehzu2d",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4qn2av4ca23"
+  ],
+  "bsky_refs": [
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4qn24mdaa23",
+      "cid": "bafyreig644gztqx7rqv4acyombalsm5r5bmzmkxaub5punrtwrcce2qbgi"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4qn263r522l",
+      "cid": "bafyreifzcxjo56jh6ny7efrvjmd2hyewg3efe7l52qqct5rhn45nlm53me"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4qn27ehzu2d",
+      "cid": "bafyreienflfhehe6rpcusxjimymrekz2uxyho5qlg6kp5ujmj7gyi22wra"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4qn2av4ca23",
+      "cid": "bafyreifgxuj7n6c6fqattv6oihls5xz7nvieohfepvavescdjv4xoli3pm"
+    }
+  ],
+  "bluesky_done": true,
+  "updated_at": "2026-12-15T23:45:22.772635+00:00",
+  "copy_editor": [
+    {
+      "verdict": "FIX",
+      "problems": [
+        "Caption never mentions the card's hook (neither team has lost when leading after two periods: WSH 15-0, DAL 13-0), so the story is a generic schedule line that doesn't match the graphic's headline.",
+        "Head is '1/4' thread marker and the story repeats game and start time, which the rules say later posts need not do; also the story is a list of facts with no single hook.",
+        "Washington's 4 straight wins is wrong: the recent list shows W, W, W, W then an L, so 4 straight is right, but 'scored 24 goals in 5 games' is wrong. 2+6+4+10+2 = 24 is correct only if the EDM loss (2) is included, yet 4 straight wins and 5 games mix windows and read confusingly.",
+        "Dallas 'won 3 straight' is wrong: recent games are W, W, W, L, W, so the current streak is 3 straight (STL, TOR, VAN). That one is right, but the wording is a cluttered stat dump rather than one story."
+      ],
+      "before": "🧵 1/4\nWashington at Dallas, 9:30 ET on TNT from American Airlines Center. The Capitals have won 4 straight and scored 24 goals in 5 games. Dallas has won 3 straight and beat Washington 6-5 on Nov 3.\n#ALLCAPS #TexasHockey #NHL",
+      "after": "🧵 1/4\n\nNeither team has lost when leading after two periods. Washington is 15-0 in those games and Dallas is 13-0. Dallas won the Nov 3 meeting 6-5.\n\n#ALLCAPS #TexasHockey #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "FIX",
+      "problems": [
+        "The story repeats the headline (minus-10 in third periods) and the card's subhead, and it skips the one detail in the graphic worth opening it for: both teams are unbeaten when leading after two periods (15-0 and 13-0).",
+        "It lists two trailing-after-two records, which is a flat restatement of the table with no hook, and it leaves out that Washington's 1-8 ranks 25th while Dallas's 3-8 ranks 8th.",
+        "The first sentence is long and packs three stats together, so it takes more than one read."
+      ],
+      "before": "🧵 2/4\nWashington is outscored by 10 in third periods, 24th in the NHL, and is 1-8 when trailing after two. Dallas is +6 in third periods and 3-8 when trailing after two.\n#ALLCAPS #TexasHockey #NHL",
+      "after": "🧵 2/4\n\nNeither team has lost after leading through two periods. Washington is 15-0 and Dallas is 13-0. Trailing after two, Washington is 1-8 and Dallas is 3-8.\n\n#ALLCAPS #TexasHockey #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "FIX",
+      "problems": [
+        "Story says Dallas's goalies saved 9.0 more goals \"than the shots usually produce\" and Washington's \"let in 6.7 more\". This is a model-style number (saves above expected) a fan can't easily read, and it explains the model. The wording is also clumsy.",
+        "\"6th\" and \"26th\" trail the sentences as fragments, so a casual fan has to reread to connect them.",
+        "The shot-quality line is fine, but the story reads as a stat list with no clear hook. It should tell one simple story: Washington drives play, Dallas's goaltending ranks far higher."
+      ],
+      "before": "🧵 3/4\nAt 5-on-5, Washington is 4th in shot share and 5th in high-quality shots. Dallas's goalies have saved 9.0 more goals than the shots usually produce, 6th. Washington's have let in 6.7 more, 26th.\n#ALLCAPS #TexasHockey #NHL",
+      "after": "🧵 3/4\n\nAt 5-on-5, Washington is 4th in shot share and 5th in high-quality shots. Dallas's goalies rank 6th in goals saved above expected. Washington's rank 26th.\n\n#ALLCAPS #TexasHockey #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "FIX",
+      "problems": [
+        "The story repeats the card's headline and subhead almost word for word (35% power play, 5th, 2nd-best kill at 87%, 82% over its last 10) and adds no hook. It doesn't say what the matchup means for the game or point to the other half of the graphic.",
+        "\"Over the last 10 games\" is a little off: the graphic says L10, and the facts give last10 as a stat, so it checks out, but the sentence is stacked with numbers and reads as a data dump for a casual fan.",
+        "The graphic's other two units, Dallas power play and Washington kill, both rank 14th, and that is the angle worth opening the graphic for. The story leaves it out."
+      ],
+      "before": "🧵 4/4\nWashington's power play has hit 35% over the last 10 games and ranks 5th. Dallas has the 2nd-best penalty kill at 87% and is at 82% over its last 10.\n#ALLCAPS #TexasHockey #NHL",
+      "after": "🧵 4/4\n\nWashington's power play is hitting 35% over its last 10 games. Dallas has the 2nd-best kill in the league. The other two units, Dallas's power play and Washington's kill, both rank 14th.\n\n#ALLCAPS #TexasHockey #NHL",
+      "model": "claude-sonnet-5-5"
+    }
+  ]
+}

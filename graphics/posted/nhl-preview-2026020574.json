@@ -1,0 +1,82 @@
+{
+  "x": [
+    "https://x.com/i/status/2134403799930511650",
+    "https://x.com/i/status/2134403805102113194",
+    "https://x.com/i/status/2134403810328211866",
+    "https://x.com/i/status/2134403815478857763"
+  ],
+  "x_done": true,
+  "bluesky": [
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n52hyrbboa2j",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n52hytekyi2j",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n52hyv2p7523",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n52hywxriw2d"
+  ],
+  "bsky_refs": [
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n52hyrbboa2j",
+      "cid": "bafyreiau442ewne7fhvm6qnbpjs7kvz3lpwfl3uaujd6jpjjev7lavozwu"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n52hytekyi2j",
+      "cid": "bafyreiba2vph2jnpcg6yd4madhe7izss266z3cvw2iy6kinloxsmzwhqay"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n52hyv2p7523",
+      "cid": "bafyreigy23a4azzyabrhbmk4mjzkbwpz2wtzxjm4xzgssrie74yqatoosu"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n52hywxriw2d",
+      "cid": "bafyreicubaju4xqbl7goxwmosxapvhmzskntx53dt5z3e4ii6vuqfzg4hi"
+    }
+  ],
+  "bluesky_done": true,
+  "updated_at": "2026-12-19T21:41:47.600544+00:00",
+  "copy_editor": [
+    {
+      "verdict": "FIX",
+      "problems": [
+        "The story repeats the game and start time, but this is post 1/4 of a thread so that is fine; the real problem is the opening line is a bare listing rather than a hook, and it restates the headline's 13-0-0 plainly without the one surprising thing.",
+        "'Dallas is 13-0-0 when it leads after two periods and has lost its last two' reads as a clumsy run-on of two unrelated facts; the two losses (5-1 at Edmonton, 3-1 to Washington) are checkable in the recent results and make the hook clearer.",
+        "Nov 12 game (8-3 Winnipeg in Dallas) is verified in the h2h list; 'meet again Sunday' is supported by the listing stakes, so these are fine.",
+        "The 'Sunday' rematch phrasing is fine, but the sentences should be shorter and avoid repeating the venue/time string in a single list-like opener."
+      ],
+      "before": "🧵 1/4\nDallas at Winnipeg, 7:00 PM ET at Canada Life Centre. Dallas is 13-0-0 when it leads after two periods and has lost its last two. Winnipeg won 8-3 in Dallas on Nov 12, and they meet again Sunday.\n#TexasHockey #GoJetsGo #NHL",
+      "after": "🧵 1/4\n\nDallas is 13-0-0 when it leads after two periods, but it has lost its last two, 5-1 at Edmonton and 3-1 to Washington. Winnipeg won 8-3 in Dallas on Nov 12, and the teams meet again Sunday.\n\n#TexasHockey #GoJetsGo #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "PASS",
+      "problems": [],
+      "before": "🧵 2/4\nWinnipeg is +5 in the first 5 minutes of games, 5th in the NHL, and -11 over the full first period, 28th. Dallas has lost two straight and is 7-5-0 in the game after a loss.\n#TexasHockey #GoJetsGo #NHL",
+      "after": "🧵 2/4\nWinnipeg is +5 in the first 5 minutes of games, 5th in the NHL, and -11 over the full first period, 28th. Dallas has lost two straight and is 7-5-0 in the game after a loss.\n#TexasHockey #GoJetsGo #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "FIX",
+      "problems": [
+        "\"all but four teams, 28th\" is clumsy and repeats the headline rank; it needs a second read.",
+        "\"Saves above average\" is the graphic's own phrasing but the story is a flat list of ranks with no hook for a casual fan.",
+        "Story repeats the graphic subhead almost word for word instead of giving the one surprising true thing: Winnipeg is bad at shots but has a top-6 goalie group.",
+        "rewrite rejected: number 46.2 not in the caption, facts or alt text",
+        "Story repeats the graphic headline almost word for word (28th in 5-on-5 shot share), and the line about \"all but four teams\" restates the same rank. That is filler.",
+        "\"Saves above average\" is stat jargon a casual fan may not get in one read. Plain words like \"goalies have stolen goals\" would be clearer, but the rank is checkable and fine to keep.",
+        "The previous rewrite used 46.2, which is not in the caption, facts or alt text as written, so it was rejected. Use only whole ranks or numbers that appear in the facts."
+      ],
+      "before": "🧵 3/4\nAt 5-on-5, Winnipeg gets a smaller share of the shots than all but four teams, 28th. Dallas is 11th. Winnipeg's goalies rank 6th in saves above average, and Dallas' goalies 7th.\n#TexasHockey #GoJetsGo #NHL",
+      "after": "🧵 3/4\n\nWinnipeg is 28th in 5-on-5 shot share, but its goalies rank 6th in saves above average. Dallas is 11th in shots and its goalies are 7th.\n\n#TexasHockey #GoJetsGo #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "FIX",
+      "problems": [
+        "The story line opens with Dallas' 2nd-best penalty kill, but the graphic's headline is the penalty gap. The caption should lead with the headline point, and it restates the headline's 25-penalty gap as the second sentence.",
+        "It is three facts packed in, with the Winnipeg ranks repeated from the card's subhead. A casual fan needs one clear hook.",
+        "\"Biggest gap in the league\" is correct (32nd, -25), but \"25 more penalties than it has drawn\" duplicates the graphic text almost word for word. The Winnipeg line adds nothing a fan can use."
+      ],
+      "before": "🧵 4/4\nDallas has the NHL's 2nd-best penalty kill at 87%. It has also taken 25 more penalties than it has drawn, the biggest gap in the league. Winnipeg's power play is 19th, its kill 20th.\n#TexasHockey #GoJetsGo #NHL",
+      "after": "🧵 4/4\n\nDallas has the NHL's 2nd-best penalty kill at 87%, but it has taken 25 more penalties than it has drawn, the most in the league. Winnipeg's power play is 19th.\n\n#TexasHockey #GoJetsGo #NHL",
+      "model": "claude-sonnet-5-5"
+    }
+  ]
+}

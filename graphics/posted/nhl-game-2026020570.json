@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2134488898201932255",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n532vdjmn32t",
+  "updated_at": "2026-12-20T03:19:47.551304+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Story says \"the graphic shows how far above expected that was\", which is vague and teases instead of telling the fan the one surprising thing.",
+      "Story leads with a minor stat (shots on goal) and buries the real hook: Hildeby stopped 33 of 34 and was 3.1 goals better than expected, while Toronto had more shots and more chances.",
+      "Vague \"expected\" without a plain-word explanation reads as jargon to a casual fan."
+    ],
+    "before": "Lightning 5, Maple Leafs 1\n\nToronto had more shots on goal, 34-31. Dennis Hildeby stopped 33 of 34 for Tampa Bay, and the graphic shows how far above expected that was.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #GoBolts #LeafsForever",
+    "after": "Lightning 5, Maple Leafs 1\n\nToronto outshot Tampa Bay 34-31, but Dennis Hildeby stopped 33 of 34. He saved 3.1 more goals than an average goalie would have on those shots.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #GoBolts #LeafsForever",
+    "model": "claude-sonnet-5-5"
+  }
+}

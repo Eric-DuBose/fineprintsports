@@ -1,0 +1,114 @@
+{
+ "text": "Bruins 4, Panthers 3 (OT)\n\nFlorida's win chance hit 92% with 13:30 left. Boston then scored the game's last three goals, and the final one came in overtime.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #TimeToHunt #NHLBruins",
+ "text_bsky": "Bruins 4, Panthers 3 (OT)\n\nFlorida's win chance hit 92% with 13:30 left. Boston then scored the game's last three goals, and the final one came in overtime.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #TimeToHunt #NHLBruins",
+ "alt": "Recap graphic for Boston 4, Florida 3 in overtime. It tracks Florida's win chance, which peaked at 92% with 13:30 left, and shows Florida ahead on expected goals 3.80 to 3.34. Shots on goal: Boston 36, Florida 31. Markstrom stopped 32 of 36 shots and Swayman stopped 28 of 31. Deserve to Win: Florida 56.7%, Boston 43.3%.",
+ "game_id": "2026020536",
+ "png": "2026020536.png",
+ "facts": {
+  "game_id": 2026020536,
+  "final": "Panthers 3, Bruins 4 (OT)",
+  "winner": "Boston",
+  "loser": "Florida",
+  "home": "Boston",
+  "away": "Florida",
+  "game_of_the_night": false,
+  "records_after": {
+   "Florida": "20-10-4, 44 pts",
+   "Boston": "18-13-1, 37 pts"
+  },
+  "shots_on_goal": {
+   "Florida": 31,
+   "Boston": 36
+  },
+  "unblocked_shots": {
+   "Florida": 44,
+   "Boston": 46
+  },
+  "xg_all": {
+   "Florida": 3.8,
+   "Boston": 3.34
+  },
+  "xg_5v5": {
+   "Florida": 2.0,
+   "Boston": 2.09
+  },
+  "deserve_to_win_pct": {
+   "Florida": 56.7,
+   "Boston": 43.3
+  },
+  "pregame_win_chance_pct": {
+   "Florida": 44,
+   "Boston": 56
+  },
+  "loser_peak_win_chance": {
+   "pct": 92,
+   "when": "13:30 left"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   40,
+   55,
+   37,
+   12,
+   27,
+   58,
+   100
+  ],
+  "offensive_zone_time_pct": {
+   "Florida": 54,
+   "Boston": 46
+  },
+  "faceoffs_won": {
+   "Florida": 27,
+   "Boston": 36
+  },
+  "faceoff_impact_win_chance_points_to_away": 0.4,
+  "power_plays_goals": {
+   "Florida": "2 (1)",
+   "Boston": "2 (1)"
+  },
+  "goalies": {
+   "BOS": [
+    {
+     "name": "J. Swayman",
+     "saves": 28,
+     "shots": 31,
+     "gsax": 0.8,
+     "pctile_vs_nhl_starts": 69
+    }
+   ],
+   "FLA": [
+    {
+     "name": "J. Markstrom",
+     "saves": 32,
+     "shots": 36,
+     "gsax": -0.66,
+     "pctile_vs_nhl_starts": 30
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Brady Tkachuk",
+    "team": "FLA",
+    "game_score": 1.87,
+    "line": "1 goal, 1 assist, 0.12 individual xG, 3 shots"
+   },
+   {
+    "name": "Charlie McAvoy",
+    "team": "BOS",
+    "game_score": 1.75,
+    "line": "1 goal, 1 assist, 0.16 individual xG, 2 shots"
+   },
+   {
+    "name": "Sandis Vilmanis",
+    "team": "FLA",
+    "game_score": 1.25,
+    "line": "1 goal, 0.19 individual xG, 2 shots"
+   }
+  ]
+ },
+ "headline": "Bruins 4, Panthers 3 (OT)",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude"
+}

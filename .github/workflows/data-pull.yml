@@ -30,7 +30,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
-      ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+      ODDS_API_KEY: ${{ github.event_name != 'pull_request' && secrets.ODDS_API_KEY || '' }}   # no paid calls on PR checks
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4

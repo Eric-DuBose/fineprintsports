@@ -1,0 +1,106 @@
+{
+ "text": "Hawks 99, Magic 91\n\nAtlanta's win chance fell to 42% in the first quarter. Nickeil Alexander-Walker finished with 24 points and 6 assists.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #TrueToAtlanta #MakeItMagic",
+ "alt": "The Fine Print NBA recap: Hawks 99, Magic 91. Win-chance chart with the biggest swings, how rare the game was this season, every shot in order by quarter, deserved-to-win from shot quality, and each team's rotation. Atlanta beat Orlando 99-91. Nickeil Alexander-Walker scored 24 with 6 assists, and Orlando played without Franz Wagner and Paolo Banchero, both listed out.",
+ "gotn": false,
+ "facts": {
+  "game": "401910146",
+  "date": "2026-12-19",
+  "score": {
+   "ATL": 99,
+   "ORL": 91
+  },
+  "pregame_home": 0.64,
+  "pregame_margin_home": 4,
+  "pregame_injuries": {
+   "ATL": [
+    [
+     "Jalen Johnson",
+     "out",
+     1
+    ]
+   ],
+   "ORL": [
+    [
+     "Franz Wagner",
+     "out",
+     1
+    ],
+    [
+     "Paolo Banchero",
+     "out",
+     1
+    ]
+   ]
+  },
+  "low": [
+   0.42482644588650537,
+   "Q1 6:23",
+   -8
+  ],
+  "four_factors": {
+   "efg": 4.790954056242036,
+   "tovr": 9.328594826256946,
+   "orbr": -6.261584559332281,
+   "ftr": -0.9834065616494858
+  },
+  "fine_print_margin": {
+   "team": "ATL",
+   "points": 3.7
+  },
+  "luck3": {
+   "ATL": -6.83815551537071,
+   "ORL": -10.904159132007234
+  },
+  "luckft": {
+   "ATL": -2.986834659271967,
+   "ORL": -0.2465171130335282
+  },
+  "win": "ATL",
+  "lose": "ORL",
+  "nick": {
+   "ATL": "Hawks",
+   "ORL": "Magic"
+  },
+  "gotn": false,
+  "records": {
+   "ATL": "17-10",
+   "ORL": "14-13"
+  },
+  "line_scores": {
+   "ATL": "18|39|20|22",
+   "ORL": "22|28|21|20"
+  },
+  "biggest_runs": [
+   "9-0 ORL Q1 7:26 to Q1 6:34",
+   "8-0 ATL Q1 0:47 to Q2 10:17",
+   "6-0 ATL Q2 9:34 to Q2 8:55"
+  ],
+  "cold_spells": {
+   "ATL": [
+    6,
+    "Q3 10:27",
+    "Q3 8:18"
+   ],
+   "ORL": [
+    6,
+    "Q1 3:53",
+    "Q1 2:10"
+   ]
+  },
+  "expected_points": {
+   "ATL": 109.6,
+   "ORL": 105.9
+  },
+  "rarity_top_pct": {
+   "p_low": 63.8,
+   "p_late": 38.3,
+   "p_big": 37.1,
+   "p_swing": 29.6
+  },
+  "deck": "Atlanta beat Orlando 99-91. Nickeil Alexander-Walker scored 24 with 6 assists, and Orlando played without Franz Wagner and Paolo Banchero, both listed out.",
+  "kicker": "Alexander-Walker's threes turned the fourth"
+ },
+ "headline": "Hawks 99, Magic 91",
+ "png": "NBA Recap ORL at ATL.png",
+ "status": "auto"
+}

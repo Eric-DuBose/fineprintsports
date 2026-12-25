@@ -1,0 +1,27 @@
+{
+  "bluesky": [
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5c7xgvuhp2n"
+  ],
+  "bsky_refs": [
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n5c7xgvuhp2n",
+      "cid": "bafyreicugbjnlm3pw644dmk7kkf2yyp5jyyqawp2dsaena33i3pq2ycmeu"
+    }
+  ],
+  "bluesky_done": true,
+  "updated_at": "2026-12-22T23:39:05.119030+00:00",
+  "copy_editor": [
+    {
+      "verdict": "FIX",
+      "problems": [
+        "Story line opens with the matchup, time and venue, which the head and foot already cover, and the venue is not in the graphic.",
+        "The story says Calgary is 1-14-2 when it trails after two and has scored first in 14 of 37 games. That repeats the graphic subhead word for word and reads as a stat dump rather than one simple story.",
+        "Preview rules: the caption must not name a pick, favorite, odds, win chance, projected score or the model. This story does not, so keep it that way.",
+        "The graphic's own numbers do not conflict with the facts. Dallas 14-0 leading after two, Calgary 1-14-2 trailing after two, and 14 of 37 first goals all match."
+      ],
+      "before": "Calgary at Dallas, 8:00 PM ET at American Airlines Center. Dallas is 14-0 when it leads after two periods. Calgary is 1-14-2 when it trails after two and has scored first in 14 of 37 games.\n#Flames #TexasHockey #NHL",
+      "after": "Dallas is 14-0 when it leads after two periods. Calgary is 1-14-2 when it trails and has scored first in only 14 of 37 games.\n\n#Flames #TexasHockey #NHL",
+      "model": "claude-sonnet-5-5"
+    }
+  ]
+}

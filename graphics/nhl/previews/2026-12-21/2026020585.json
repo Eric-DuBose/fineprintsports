@@ -1,0 +1,122 @@
+{
+ "game_id": 2026020585,
+ "date": "2026-12-21",
+ "game": "WSH@TOR",
+ "start_utc": "2026-12-21 19:00:00+00:00",
+ "posts": [
+  {
+   "png": "out/preview/2026-12-21_WSH_at_TOR/inventory/01_pick.png",
+   "text": "🧵 1/4\nCapitals at Maple Leafs, 2:00 PM ET at Scotiabank Arena. Washington is 16-0 when it leads after two periods. Toronto has blown 13 leads this season, second most in the NHL.\n#ALLCAPS #LeafsForever #NHL",
+   "text_bsky": "🧵 1/4\nCapitals at Maple Leafs, 2:00 PM ET at Scotiabank Arena. Washington is 16-0 when it leads after two periods. Toronto has blown 13 leads this season, second most in the NHL.\n#ALLCAPS #LeafsForever #NHL",
+   "alt": "Grid of the most likely final scores for Washington at Toronto. Our pick is Washington, and the most likely final is Washington 3, Toronto 2."
+  },
+  {
+   "png": "out/preview/2026-12-21_WSH_at_TOR/inventory/08_little.png",
+   "text": "🧵 2/4\nToronto is 6-13-2 at home and 5-10-6 in one-goal games, both 31st in the NHL. Washington has allowed 13 empty-net goals, the most in the league.\n#ALLCAPS #LeafsForever #NHL",
+   "text_bsky": "🧵 2/4\nToronto is 6-13-2 at home and 5-10-6 in one-goal games, both 31st in the NHL. Washington has allowed 13 empty-net goals, the most in the league.\n#ALLCAPS #LeafsForever #NHL",
+   "alt": "Eight season stats with league ranks. Toronto has lost 13 games after leading, 31st, is 6-13-2 at home, 31st, and 5-10-6 in one-goal games, 31st. Washington is 16-0-0 when leading after two periods, 1st, and has allowed 13 empty-net goals, 32nd."
+  },
+  {
+   "png": "out/preview/2026-12-21_WSH_at_TOR/inventory/05_ladder.png",
+   "text": "🧵 3/4\nAt 5-on-5, Washington is 2nd in shot share and 1st in high-quality shots. Its goalies have allowed 6.2 more goals than those shots usually produce, 26th in the league.\n#ALLCAPS #LeafsForever #NHL",
+   "text_bsky": "🧵 3/4\nAt 5-on-5, Washington is 2nd in shot share and 1st in high-quality shots. Its goalies have allowed 6.2 more goals than those shots usually produce, 26th in the league.\n#ALLCAPS #LeafsForever #NHL",
+   "alt": "League ranks out of 32 for both teams. Washington is 2nd in 5-on-5 shot share, 1st in high-quality shot share and 26th in goals saved compared with expected. Toronto is 18th in shot share, 20th in high-quality shot share and 21st in goals saved."
+  },
+  {
+   "png": "out/preview/2026-12-21_WSH_at_TOR/inventory/06_special.png",
+   "text": "🧵 4/4\nWashington's power play is 5th in the league and has scored on 31% over the last 10. Toronto's penalty kill has slipped to 72% over that stretch.\n#ALLCAPS #LeafsForever #NHL",
+   "text_bsky": "🧵 4/4\nWashington's power play is 5th in the league and has scored on 31% over the last 10. Toronto's penalty kill has slipped to 72% over that stretch.\n#ALLCAPS #LeafsForever #NHL",
+   "alt": "Each power play against the penalty kill it meets. Washington's power play ranks 5th and has scored on 31% over the last 10. Toronto's kill has stopped 72% over the last 10. Toronto's power play ranks 7th and Washington's kill ranks 16th, at 88% over the last 10."
+  }
+ ],
+ "built_utc": "2026-12-21T16:17:06.294128+00:00",
+ "status": "auto",
+ "needs_review": [],
+ "facts": {
+  "pick": "WSH 63%",
+  "final": "2-3",
+  "model": "v3"
+ },
+ "copy": {
+  "day": "Mon Dec 21",
+  "through_day": 20,
+  "when": "Today · 2:00 PM ET · Toronto · ESPN+",
+  "headline": "Washington is 16-0 when it leads after two",
+  "storyline": "Toronto has blown 13 leads, second most in the NHL, and is 2-5-3 in its last 10. Washington has allowed 2.3 goals a game over its last 10.",
+  "stakes": "A Capitals win gets them within 1 point of the Rangers. A Maple Leafs point moves them past Detroit into 7th in the Atlantic.",
+  "context": "<p>Washington lost 5-2 to St. Louis on Saturday after wins over Dallas, Colorado and Seattle.</p><p>Toronto is 2-5-3 in its last 10 and lost 5-1 to Tampa Bay in its last game.</p><p>Philadelphia can pass Washington with a point if the Capitals lose in regulation.</p>",
+  "headline_card": "Washington is 16-0 when it leads after two",
+  "v2_pick_line": "Washington has lost 2 straight after winning 3, the latest 5-2 to St. Louis. It won all 3 meetings with Toronto last season, 12-2 on goals.",
+  "storyline_card": "Washington has lost 2 straight after winning 3, the latest 5-2 to St. Louis. It won all 3 meetings with Toronto last season, 12-2 on goals.",
+  "xg_title": "Toronto is 7 goals short of its chances",
+  "xg_line": "In December Toronto's chances were worth 22 goals and it scored 15. Washington has scored 33 on chances worth 31.",
+  "little_keys": [
+   "blown_leads",
+   "led_after_2",
+   "lead_pct",
+   "one_goal",
+   "home",
+   "p3_diff",
+   "first5_diff",
+   "en_against"
+  ],
+  "x_thread": [
+   [
+    "pick"
+   ],
+   [
+    "little"
+   ],
+   [
+    "ladder"
+   ],
+   [
+    "special"
+   ]
+  ],
+  "posts": [
+   {
+    "text": "Capitals at Maple Leafs, 2:00 PM ET at Scotiabank Arena. Washington is 16-0 when it leads after two periods. Toronto has blown 13 leads this season, second most in the NHL.",
+    "text_bsky": "Capitals at Maple Leafs, 2:00 PM ET at Scotiabank Arena. Washington is 16-0 when it leads after two periods. Toronto has blown 13 leads this season, second most in the NHL.",
+    "alt": "Grid of the most likely final scores for Washington at Toronto. Our pick is Washington, and the most likely final is Washington 3, Toronto 2."
+   },
+   {
+    "text": "Toronto is 6-13-2 at home and 5-10-6 in one-goal games, both 31st in the NHL. Washington has allowed 13 empty-net goals, the most in the league.",
+    "text_bsky": "Toronto is 6-13-2 at home and 5-10-6 in one-goal games, both 31st in the NHL. Washington has allowed 13 empty-net goals, the most in the league.",
+    "alt": "Eight season stats with league ranks. Toronto has lost 13 games after leading, 31st, is 6-13-2 at home, 31st, and 5-10-6 in one-goal games, 31st. Washington is 16-0-0 when leading after two periods, 1st, and has allowed 13 empty-net goals, 32nd."
+   },
+   {
+    "text": "At 5-on-5, Washington is 2nd in shot share and 1st in high-quality shots. Its goalies have allowed 6.2 more goals than those shots usually produce, 26th in the league.",
+    "text_bsky": "At 5-on-5, Washington is 2nd in shot share and 1st in high-quality shots. Its goalies have allowed 6.2 more goals than those shots usually produce, 26th in the league.",
+    "alt": "League ranks out of 32 for both teams. Washington is 2nd in 5-on-5 shot share, 1st in high-quality shot share and 26th in goals saved compared with expected. Toronto is 18th in shot share, 20th in high-quality shot share and 21st in goals saved."
+   },
+   {
+    "text": "Washington's power play is 5th in the league and has scored on 31% over the last 10. Toronto's penalty kill has slipped to 72% over that stretch.",
+    "text_bsky": "Washington's power play is 5th in the league and has scored on 31% over the last 10. Toronto's penalty kill has slipped to 72% over that stretch.",
+    "alt": "Each power play against the penalty kill it meets. Washington's power play ranks 5th and has scored on 31% over the last 10. Toronto's kill has stopped 72% over the last 10. Toronto's power play ranks 7th and Washington's kill ranks 16th, at 88% over the last 10."
+   }
+  ],
+  "hashtags": "#ALLCAPS #LeafsForever",
+  "written_by": "claude-sonnet-5-5",
+  "v2_ladder_title": "Washington is top 2 in chances at 5-on-5",
+  "v2_ladder_line": "Washington is 2nd in 5-on-5 shot share and 1st in high-quality shots. Toronto is 18th and 20th. Washington's goalies are 26th in saves above average.",
+  "v2_little_title": "Toronto has blown 13 leads, Washington 7",
+  "v2_little_line": "Toronto is 5-10-6 in one-goal games and 6-13-2 at home, both 31st. Washington has let in 13 empty-net goals, the most.",
+  "v2_finish_title": "Toronto's finishing has fallen every month",
+  "v2_finish_line": "Goals minus what its chances usually produce: Toronto +10.7 in October, -2.7 in November, -7.1 in December. Washington is +2.0 in December.",
+  "v2_funnel_title": "Washington takes more shots and better ones",
+  "v2_funnel_line": "At 5-on-5, Washington takes 35 shot attempts a game and 4.9 are high-quality. Toronto takes 32 and 2.8. Goals a game: 2.48 against 1.86.",
+  "v2_special_title": "Toronto's penalty kill has slipped to 72%",
+  "v2_special_line": "Washington's power play is 5th and has scored on 31% over the last 10. Toronto's is 7th, and Washington's kill is 16th at 88% over the last 10.",
+  "v2_goalies_title": "Stolarz edges Thompson, 2.2 to 2.0, over 10 games",
+  "v2_goalies_line": "Over the last 10 games, Stolarz has saved 2.2 more goals than an average goalie would on the same shots, Thompson 2.0. Both are expected, not confirmed.",
+  "card2_title": "",
+  "card2_line": "",
+  "card3_title": "",
+  "card3_line": "",
+  "card4_title": "",
+  "card4_line": "",
+  "card5_title": "",
+  "card5_line": ""
+ }
+}

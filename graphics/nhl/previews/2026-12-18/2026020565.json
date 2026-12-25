@@ -1,0 +1,122 @@
+{
+ "game_id": 2026020565,
+ "date": "2026-12-18",
+ "game": "CAR@COL",
+ "start_utc": "2026-12-19 02:00:00+00:00",
+ "posts": [
+  {
+   "png": "out/preview/2026-12-18_CAR_at_COL/inventory/01_pick.png",
+   "text": "🧵 1/4\nCarolina at Colorado, 9:00 PM ET at Ball Arena. Carolina scores 4.06 goals a game and allows 2.03, both best in the NHL. Colorado is 7-2-1 in its last 10.\n#CarolinaCulture #GoAvsGo #NHL",
+   "text_bsky": "🧵 1/4\nCarolina at Colorado, 9:00 PM ET at Ball Arena. Carolina scores 4.06 goals a game and allows 2.03, both best in the NHL. Colorado is 7-2-1 in its last 10.\n#CarolinaCulture #GoAvsGo #NHL",
+   "alt": "Grid of the most likely final scores for Carolina at Colorado. Our pick is Carolina, and the most likely final is Carolina 3, Colorado 2."
+  },
+  {
+   "png": "out/preview/2026-12-18_CAR_at_COL/inventory/08_little.png",
+   "text": "🧵 2/4\nCarolina is +11 in the first 5 minutes of games, best in the NHL. Colorado is -3, 25th. Colorado has not lost when leading after two periods: 16-0-0. Carolina is 17-1-1.\n#CarolinaCulture #GoAvsGo #NHL",
+   "text_bsky": "🧵 2/4\nCarolina is +11 in the first 5 minutes of games, best in the NHL. Colorado is -3, 25th. Colorado has not lost when leading after two periods: 16-0-0. Carolina is 17-1-1.\n#CarolinaCulture #GoAvsGo #NHL",
+   "alt": "Eight season stats with league ranks. Carolina is +11 in the first 5 minutes, 1st, and +16 in first periods, 1st. Colorado is -3 in the first 5 minutes, 25th, and 16-0-0 when leading after two periods, 1st."
+  },
+  {
+   "png": "out/preview/2026-12-18_CAR_at_COL/inventory/05_ladder.png",
+   "text": "🧵 3/4\nCarolina is 1st in the NHL in 5-on-5 shot share and goal share, and its goalies rank 2nd in goals saved above average. Colorado is 5th in both shot share and goal share and 15th in goals saved.\n#CarolinaCulture #GoAvsGo #NHL",
+   "text_bsky": "🧵 3/4\nCarolina is 1st in the NHL in 5-on-5 shot share and goal share, and its goalies rank 2nd in goals saved above average. Colorado is 5th in both shot share and goal share and 15th in goals saved.\n#CarolinaCulture #GoAvsGo #NHL",
+   "alt": "League ranks for both teams. Carolina is 1st in 5-on-5 shot share and goal share, 3rd in high-quality shot share and 2nd in goals saved above expected. Colorado is 5th, 5th, 12th and 15th."
+  },
+  {
+   "png": "out/preview/2026-12-18_CAR_at_COL/inventory/06_special.png",
+   "text": "🧵 4/4\nCarolina's power play is 5th in the NHL and Colorado's penalty kill is 6th. Colorado's power play is 8th, facing a Carolina kill that is 3rd. Carolina has 5 shorthanded goals, 3rd, and Colorado has allowed 5, 27th.\n#CarolinaCulture #GoAvsGo #NHL",
+   "text_bsky": "🧵 4/4\nCarolina's power play is 5th in the NHL and Colorado's penalty kill is 6th. Colorado's power play is 8th, facing a Carolina kill that is 3rd. Carolina has 5 shorthanded goals, 3rd, and Colorado has allowed 5, 27th.\n#CarolinaCulture #GoAvsGo #NHL",
+   "alt": "Each power play against the penalty kill it meets. Carolina's power play ranks 5th and Colorado's kill 6th. Colorado's power play ranks 8th and Carolina's kill 3rd, at 87% over the last 10."
+  }
+ ],
+ "built_utc": "2026-12-18T23:14:27.334736+00:00",
+ "status": "auto",
+ "needs_review": [],
+ "facts": {
+  "pick": "CAR 54%",
+  "final": "3-2",
+  "model": "v3"
+ },
+ "copy": {
+  "day": "Fri Dec 18",
+  "through_day": 17,
+  "when": "Tonight · 9:00 PM ET · Colorado · ESPN+",
+  "headline": "Carolina scores the most, allows the fewest",
+  "storyline": "Carolina scores 4.06 goals a game and allows 2.03, both first in the NHL. Colorado is 3rd in goals scored at 3.79 and is 7-2-1 in its last 10.",
+  "stakes": "Either result keeps Carolina 1st in the Metro and Colorado 2nd in the Central.",
+  "context": "<p>Carolina's 5-game win streak ended with a 1-0 loss at Utah last night.</p><p>Colorado is 7-2-1 in its last 10 and beat the Islanders 5-3 in its last game.</p><p>Either result keeps Carolina 1st in the Metro and Colorado 2nd in the Central.</p>",
+  "headline_card": "Carolina allows 2.03 goals a game, the fewest",
+  "v2_pick_line": "Carolina has 55 points to Colorado's 46. Its 5-game win streak ended in a 1-0 loss at Utah last night. Colorado beat the Islanders 5-3.",
+  "storyline_card": "Carolina has 55 points to Colorado's 46. Its 5-game win streak ended in a 1-0 loss at Utah last night. Colorado beat the Islanders 5-3.",
+  "xg_title": "Colorado is 6.6 goals shy of its December chances",
+  "xg_line": "Colorado has scored 24 goals this month on chances worth 30.6, after beating its chances by 10.2 in October. Carolina is +0.5 for the season.",
+  "little_keys": [
+   "first5_diff",
+   "p1_diff",
+   "p3_diff",
+   "led_after_2",
+   "trailed_after_2",
+   "win_allowing_first",
+   "after_loss",
+   "one_goal"
+  ],
+  "x_thread": [
+   [
+    "pick"
+   ],
+   [
+    "little"
+   ],
+   [
+    "ladder"
+   ],
+   [
+    "special"
+   ]
+  ],
+  "posts": [
+   {
+    "text": "Carolina at Colorado, 9:00 PM ET at Ball Arena. Carolina scores 4.06 goals a game and allows 2.03, both best in the NHL. Colorado is 7-2-1 in its last 10.",
+    "text_bsky": "Carolina at Colorado, 9:00 PM ET at Ball Arena. Carolina scores 4.06 goals a game and allows 2.03, both best in the NHL. Colorado is 7-2-1 in its last 10.",
+    "alt": "Grid of the most likely final scores for Carolina at Colorado. Our pick is Carolina, and the most likely final is Carolina 3, Colorado 2."
+   },
+   {
+    "text": "Carolina is +11 in the first 5 minutes of games, best in the NHL. Colorado is -3, 25th. Colorado has not lost when leading after two periods: 16-0-0. Carolina is 17-1-1.",
+    "text_bsky": "Carolina is +11 in the first 5 minutes of games, best in the NHL. Colorado is -3, 25th. Colorado has not lost when leading after two periods: 16-0-0. Carolina is 17-1-1.",
+    "alt": "Eight season stats with league ranks. Carolina is +11 in the first 5 minutes, 1st, and +16 in first periods, 1st. Colorado is -3 in the first 5 minutes, 25th, and 16-0-0 when leading after two periods, 1st."
+   },
+   {
+    "text": "Carolina is 1st in the NHL in 5-on-5 shot share and goal share, and its goalies rank 2nd in goals saved above average. Colorado is 5th in both shot share and goal share and 15th in goals saved.",
+    "text_bsky": "Carolina is 1st in the NHL in 5-on-5 shot share and goal share, and its goalies rank 2nd in goals saved above average. Colorado is 5th in both shot share and goal share and 15th in goals saved.",
+    "alt": "League ranks for both teams. Carolina is 1st in 5-on-5 shot share and goal share, 3rd in high-quality shot share and 2nd in goals saved above expected. Colorado is 5th, 5th, 12th and 15th."
+   },
+   {
+    "text": "Carolina's power play is 5th in the NHL and Colorado's penalty kill is 6th. Colorado's power play is 8th, facing a Carolina kill that is 3rd. Carolina has 5 shorthanded goals, 3rd, and Colorado has allowed 5, 27th.",
+    "text_bsky": "Carolina's power play is 5th in the NHL and Colorado's penalty kill is 6th. Colorado's power play is 8th, facing a Carolina kill that is 3rd. Carolina has 5 shorthanded goals, 3rd, and Colorado has allowed 5, 27th.",
+    "alt": "Each power play against the penalty kill it meets. Carolina's power play ranks 5th and Colorado's kill 6th. Colorado's power play ranks 8th and Carolina's kill 3rd, at 87% over the last 10."
+   }
+  ],
+  "hashtags": "#CarolinaCulture #GoAvsGo",
+  "written_by": "claude-sonnet-5-5",
+  "v2_ladder_title": "Carolina is 1st in shots and goals at 5-on-5",
+  "v2_ladder_line": "Carolina is 1st in 5-on-5 shots and goals, 3rd in good looks. Colorado is 5th, 5th, 12th. Goalie saves above average: Carolina 2nd, Colorado 15th.",
+  "v2_little_title": "Carolina is +11 in the first 5 minutes. Colorado is -3.",
+  "v2_little_line": "Carolina's +11 start is best in the NHL and Colorado's -3 is 25th. Colorado is 16-0-0 when it leads after two periods.",
+  "v2_finish_title": "Colorado's finishing has slipped each month",
+  "v2_finish_line": "Goals scored minus what their chances usually produce: Colorado +10.2 in October, +4.1 in November, -6.6 in December. Carolina stayed within 3.",
+  "v2_funnel_title": "Carolina takes 4 more shot attempts a game",
+  "v2_funnel_line": "At 5-on-5, Carolina takes 40.7 shot attempts a game to Colorado's 36.3, and 4.5 of them are high-quality to 3.9. Carolina scores 2.79 goals a game, Colorado 2.56.",
+  "v2_special_title": "Both power plays and both kills rank in the top 8",
+  "v2_special_line": "Carolina's power play is 5th and Colorado's kill 6th. Colorado's power play is 8th and Carolina's kill 3rd, at 87% over the last 10.",
+  "v2_goalies_title": "Nabokov has saved 2.0 more than average in 4 starts",
+  "v2_goalies_line": "Each saved more goals than an average goalie would on the same shots: Nabokov 2.0 in 4 starts, Kochetkov 1.9 in his last 10. Neither is confirmed.",
+  "card2_title": "",
+  "card2_line": "",
+  "card3_title": "",
+  "card3_line": "",
+  "card4_title": "",
+  "card4_line": "",
+  "card5_title": "",
+  "card5_line": ""
+ }
+}

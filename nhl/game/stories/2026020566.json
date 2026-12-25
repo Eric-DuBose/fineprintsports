@@ -1,0 +1,25 @@
+{
+ "fine_print": "Vegas had 3.56 expected goals to New York's 2.45, and the Islanders won 3-2 in overtime. Ilya Sorokin stopped 36 of 38 shots, 1.6 goals better than expected.",
+ "vt": "Replaying every shot at league-average goaltending, Vegas wins 68.9% of the time. Ilya Sorokin's 1.6 goals saved above expected and Mathew Barzal's overtime goal at 2:40 decided it.",
+ "post": "Our model had Vegas at 63% before puck drop. Vegas outshot New York 38-30 and still lost in overtime. The graphic breaks down the chances.",
+ "alt": "Recap graphic for Islanders 3, Golden Knights 2 (OT), played in Vegas. Shows Vegas 68.9% Deserve to Win vs New York 31.1%, expected goals 3.56 for Vegas and 2.45 for New York, shots on goal 38-30 Vegas, Ilya Sorokin 36 saves on 38 shots, +1.6 goals saved above expected, and Vegas win chance peaking at 59% with 19:36 left.",
+ "calls": [
+  [
+   "3.56",
+   "Expected goals for Vegas, against 2.45 for New York"
+  ],
+  [
+   "38-30",
+   "Shots on goal, Vegas to New York"
+  ],
+  [
+   "+1.6",
+   "Goals saved above expected for Ilya Sorokin, 36 of 38"
+  ],
+  [
+   "59%",
+   "Vegas win chance at its peak, with 19:36 left"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

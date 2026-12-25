@@ -1,0 +1,163 @@
+{
+ "text": "49ers 31, Chargers 21\n\nThe 49ers never trailed and won their seventh straight. Their kicker made just one of three field goals, and the graphic shows the one unit the Chargers won.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #FTTB #BoltUp",
+ "alt": "The Fine Print NFL recap: 49ers 31, Chargers 21, Week 15. Win-probability chart, key plays, rarity meter, position-by-position matchups, unit-by-unit stats, and the verdict. The 49ers never trailed, and their win chance never fell below 82% all game. Brock Purdy threw for 327 yards and 3 touchdowns as they built a 28-7 lead early in the third quarter.",
+ "facts": {
+  "win": "SF",
+  "lose": "LAC",
+  "score": {
+   "LAC": 21,
+   "SF": 31
+  },
+  "pre_w": 0.8451187411024772,
+  "upset_rank": 195,
+  "min_w": 0.8265011357437044,
+  "colors": {
+   "LAC": "#002044",
+   "SF": "#aa0000"
+  },
+  "hero_auto": [
+   [
+    "+21",
+    "QB EDGE",
+    "Biggest gap at any position",
+    "SF"
+   ],
+   [
+    "327",
+    "PURDY PASSING YARDS",
+    "24 of 33, 327 yds, 3 TD, 1 INT · 1 fum",
+    "SF"
+   ],
+   [
+    "7",
+    "STRAIGHT 49ERS WINS",
+    "and counting",
+    "SF"
+   ],
+   [
+    "99%",
+    "DESERVE-TO-WIN",
+    "49ers play this game out 99 times in 100",
+    "SF"
+   ]
+  ],
+  "turning": [
+   [
+    "Q1 11:56",
+    "LAC fumble lost",
+    0.847,
+    0.06256845842310033
+   ],
+   [
+    "Q1 10:46",
+    "Purdy to McCaffrey, 50-yd TD",
+    0.898,
+    0.02992451089877536
+   ],
+   [
+    "Q1 5:14",
+    "Herbert to Kolar, 1-yd TD",
+    0.869,
+    0.021973415076422947
+   ],
+   [
+    "Q2 15:00",
+    "Punt",
+    0.936,
+    0.021830582260641218
+   ],
+   [
+    "Q2 2:56",
+    "Hart INT of Purdy",
+    0.979,
+    -0.023558801888389116
+   ]
+  ],
+  "tp_title": "THE KNOCKOUT",
+  "tp_cap": "<b>The biggest swing:</b> with the Chargers at the 49ers' 34, Nate Hobbs forced a Hampton fumble and Nick Bosa recovered. Win chance went from 85% to 91%. Seventy seconds later, Purdy hit McCaffrey for a 50-yard touchdown.",
+  "phases": {
+   "OFFENSE": "SF",
+   "DEFENSE": "SF",
+   "SPECIAL TEAMS": "LAC"
+  },
+  "offe": {
+   "SF": 0.1328954570234303,
+   "LAC": -0.2502214659548404
+  },
+  "defe": {
+   "SF": -0.2502214659548404,
+   "LAC": 0.1328954570234303
+  },
+  "DW": 0.991225,
+  "potg": [
+   "Brock Purdy",
+   "SF",
+   0.06011206080182062,
+   11.129261575371798,
+   "most impact on the winning side"
+  ],
+  "best_in_loss": [
+   "Cam Hart",
+   "LAC",
+   0.023558801888389116,
+   3.8830803444491413
+  ],
+  "ann": [
+   [
+    193,
+    1,
+    "11:56",
+    -0.063,
+    "(11:56) (Shotgun) 8-O.Hampton up the middle to SF 34 for 4 yards (22-N.Hobbs; 36-M.Sigle). FUMBLES ("
+   ]
+  ],
+  "records": {
+   "LAC": "2-12",
+   "SF": "13-1"
+  },
+  "streaks": {
+   "LAC": [
+    "W",
+    1
+   ],
+   "SF": [
+    "W",
+    6
+   ]
+  },
+  "qc": {
+   "pass": true,
+   "fails": [],
+   "warns": []
+  },
+  "swing_ids": [
+   193,
+   331,
+   649,
+   1021,
+   1781
+  ],
+  "dtw": {
+   "winner": 0.991225,
+   "xpts": {
+    "LAC": 15.92236891406355,
+    "SF": 38.62449431957115
+   },
+   "margin_sd": 8.971581378859582,
+   "n_poss": 25
+  },
+  "deck": "The 49ers never trailed, and their win chance never fell below 82% all game. Brock Purdy threw for 327 yards and 3 touchdowns as they built a 28-7 lead early in the third quarter.",
+  "verdict": "The 49ers' offense and defense won this game."
+ },
+ "headline": "49ers 31, Chargers 21",
+ "qc": {
+  "pass": true,
+  "fails": [],
+  "warns": []
+ },
+ "game_id": "2026_15_SF_LAC",
+ "status": "auto",
+ "png": "NFL Recap SF at LAC.png",
+ "png2": "NFL Eric Equation SF at LAC.png",
+ "alt2": "The Eric Equation vs. The Math for 49ers at Chargers: the model picked 49ers 27, Chargers 17; Eric picked 49ers 27, Chargers 17; the final was 49ers 31, Chargers 21. Season, same games: Math 1-0, Eric 1-0."
+}

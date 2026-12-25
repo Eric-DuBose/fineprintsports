@@ -1,0 +1,111 @@
+{
+ "text": "Game of the Night\n\nPacers 122, Pistons 108\n\nThe 10-15 Pacers beat the 15-9 Pistons. Aaron Nesmith scored 32 points, and Ivica Zubac had 28 points and 16 rebounds.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #YesCers #DetroitBasketball",
+ "alt": "The Fine Print NBA recap: Pacers 122, Pistons 108. Win-chance chart with the biggest swings, how rare the game was this season, every shot in order by quarter, deserved-to-win from shot quality, and each team's rotation. Indiana beat Detroit 122-108 after a 10-0 run in the second quarter. Aaron Nesmith scored 32, and Ivica Zubac had 28 points and 16 rebounds.",
+ "gotn": true,
+ "facts": {
+  "game": "401910100",
+  "date": "2026-12-13",
+  "score": {
+   "IND": 122,
+   "DET": 108
+  },
+  "pregame_home": 0.55,
+  "pregame_margin_home": 1,
+  "pregame_injuries": {
+   "IND": [
+    [
+     "Tyrese Haliburton",
+     "day-to-day",
+     1
+    ]
+   ],
+   "DET": [
+    [
+     "Cade Cunningham",
+     "out",
+     2
+    ],
+    [
+     "Jalen Duren",
+     "out",
+     1
+    ],
+    [
+     "Paul Reed",
+     "out",
+     1
+    ]
+   ]
+  },
+  "low": [
+   0.4559187652863488,
+   "Q1 7:23",
+   -3
+  ],
+  "four_factors": {
+   "efg": 0.030242067054325496,
+   "tovr": 6.093660746493518,
+   "orbr": 4.849129441756502,
+   "ftr": -1.9952774107774085
+  },
+  "fine_print_margin": {
+   "team": "IND",
+   "points": 6.2
+  },
+  "luck3": {
+   "IND": 9.951051248357425,
+   "DET": 0.7647831800262832
+  },
+  "luckft": {
+   "IND": 3.837775957452269,
+   "DET": -1.7471385542533717
+  },
+  "win": "IND",
+  "lose": "DET",
+  "nick": {
+   "IND": "Pacers",
+   "DET": "Pistons"
+  },
+  "gotn": true,
+  "records": {
+   "IND": "10-15",
+   "DET": "15-9"
+  },
+  "line_scores": {
+   "IND": "23|41|29|29",
+   "DET": "24|29|28|27"
+  },
+  "biggest_runs": [
+   "10-0 IND Q2 11:28 to Q2 10:23",
+   "9-0 DET Q1 2:16 to Q1 0:28",
+   "7-0 DET Q1 9:23 to Q1 8:20"
+  ],
+  "cold_spells": {
+   "IND": [
+    4,
+    "Q2 10:15",
+    "Q2 8:11"
+   ],
+   "DET": [
+    7,
+    "Q4 6:13",
+    "Q4 4:01"
+   ]
+  },
+  "expected_points": {
+   "IND": 116.3,
+   "DET": 110.1
+  },
+  "rarity_top_pct": {
+   "p_low": 68.4,
+   "p_late": 56.0,
+   "p_big": 79.9,
+   "p_swing": 63.2
+  },
+  "deck": "Indiana beat Detroit 122-108 after a 10-0 run in the second quarter. Aaron Nesmith scored 32, and Ivica Zubac had 28 points and 16 rebounds.",
+  "kicker": "Aaron Nesmith's 32 points and a 10-0 run"
+ },
+ "headline": "Pacers 122, Pistons 108",
+ "png": "NBA Recap DET at IND.png",
+ "status": "auto"
+}

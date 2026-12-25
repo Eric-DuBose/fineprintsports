@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2135576183266029738",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5cmcy7zeq2v",
+  "updated_at": "2026-12-23T03:20:17.313797+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Story is generic: it restates shots and 'more chances' and then points to the graphic without a real hook. The sentence 'Open the graphic to see...' is filler.",
+      "The Rangers hook in the facts is checkable and specific: they never trailed and led for 35 minutes (graphic headline). Also the Devils had 61% deserve-to-win, a whole-number percent a fan can read.",
+      "Shots on goal (26-20) are in the facts, but 'The Rangers still won' is a mild 'despite' framing; keep it plain and neutral."
+    ],
+    "before": "Rangers 3, Devils 2\n\nNew Jersey had 26 shots to New York's 20, and more chances. The Rangers still won. Open the graphic to see the win chance after each goal.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #NJDevils #NYR",
+    "after": "Rangers 3, Devils 2\n\nNew Jersey outshot New York 26-20 and had a 61% chance to win by our model. The Rangers never trailed, and Mika Zibanejad scored the winner in the second.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #NJDevils #NYR",
+    "model": "claude-sonnet-5-5"
+  }
+}

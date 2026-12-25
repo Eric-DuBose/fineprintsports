@@ -1,0 +1,15 @@
+{
+  "x": "https://x.com/i/status/2133430674640048396",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4tpw6zlu32l",
+  "updated_at": "2026-12-17T05:14:47.081458+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "The second sentence is a generic teaser ('Open the graphic to see how many chances each side got') and gives no hook or checkable fact.",
+      "The first sentence only restates the graphic's Fine Print line, and it never says what the numbers show: Anaheim's 30-19 shot edge and 59% offensive zone time."
+    ],
+    "before": "Ducks 4, Canucks 2\n\nAnaheim led 3-2 from early in the third until an empty-net goal. Open the graphic to see how many chances each side got.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Canucks #FlyTogether",
+    "after": "Ducks 4, Canucks 2\n\nAnaheim outshot Vancouver 30-19 and had 59% of the offensive zone time. Cutter Gauthier's goal early in the third put the Ducks up 3-2.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Canucks #FlyTogether",
+    "model": "claude-sonnet-5-5"
+  }
+}

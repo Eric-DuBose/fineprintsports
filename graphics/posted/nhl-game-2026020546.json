@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2133072157529735539",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4racrnuwv2v",
+  "updated_at": "2026-12-16T05:30:09.850530+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Story line says Logan Thompson stopped 23 of 24 shots, which repeats the graphic's key stat but is fine; the main issue is that 'better chances' is a vague claim and the last sentence 'The graphic shows when Dallas's win chance peaked' is filler that gives a casual fan no reason to open it.",
+      "The hook is generic. The surprising true thing is that Dallas outshot Washington 24-22 and still lost, with Dallas's win chance peaking at 66% in the second period before Washington scored three straight.",
+      "Not clear that Thompson played for the winning team without reading closely; 'Washington's Logan Thompson' is fine but the story never says Washington won on the strength of him."
+    ],
+    "before": "Game of the Night: Capitals 3, Stars 1\n\nDallas had more shots and the better chances. Washington's Logan Thompson stopped 23 of 24 shots. The graphic shows when Dallas's win chance peaked.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #ALLCAPS #TexasHockey",
+    "after": "Game of the Night: Capitals 3, Stars 1\n\nDallas outshot Washington 24-22 and had a 66% win chance in the second period. Then Washington scored three straight, and Logan Thompson stopped 23 of 24 shots.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #ALLCAPS #TexasHockey",
+    "model": "claude-sonnet-5-5"
+  }
+}

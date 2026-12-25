@@ -1,0 +1,122 @@
+{
+ "game_id": 2026020586,
+ "date": "2026-12-21",
+ "game": "STL@FLA",
+ "start_utc": "2026-12-22 00:00:00+00:00",
+ "posts": [
+  {
+   "png": "out/preview/2026-12-21_STL_at_FLA/inventory/01_pick.png",
+   "text": "🧵 1/4\nBlues at Panthers, 7:00 PM ET at Amerant Bank Arena. St. Louis is 14-0-0 when it leads after two periods, best in the NHL. Florida won 4-1 in St. Louis on Nov 14.\n#STLBlues #TimeToHunt #NHL",
+   "text_bsky": "🧵 1/4\nBlues at Panthers, 7:00 PM ET at Amerant Bank Arena. St. Louis is 14-0-0 when it leads after two periods, best in the NHL. Florida won 4-1 in St. Louis on Nov 14.\n#STLBlues #TimeToHunt #NHL",
+   "alt": "Grid of the most likely final scores for St. Louis at Florida, with the modeled winner, win chance and projected final score shown on the card."
+  },
+  {
+   "png": "out/preview/2026-12-21_STL_at_FLA/inventory/08_little.png",
+   "text": "🧵 2/4\nSt. Louis is +9 in the first 5 minutes of games, 2nd in the NHL. Florida has 11 wins after trailing, also 2nd. Behind after two periods, St. Louis is 2-13-1.\n#STLBlues #TimeToHunt #NHL",
+   "text_bsky": "🧵 2/4\nSt. Louis is +9 in the first 5 minutes of games, 2nd in the NHL. Florida has 11 wins after trailing, also 2nd. Behind after two periods, St. Louis is 2-13-1.\n#STLBlues #TimeToHunt #NHL",
+   "alt": "Eight season stats with league ranks. St. Louis is 14-0-0 leading after two periods, 1st, and 2-13-1 trailing, 22nd. St. Louis is +9 in the first 5 minutes, 2nd. Florida has 11 wins after trailing, 2nd."
+  },
+  {
+   "png": "out/preview/2026-12-21_STL_at_FLA/inventory/05_ladder.png",
+   "text": "🧵 3/4\nFlorida's goalies have let in 11.8 fewer goals than the shots they face usually produce, 4th in the NHL. St. Louis's are 19th. At 5-on-5, Florida is 25th in high-quality shot share and St. Louis 12th.\n#STLBlues #TimeToHunt #NHL",
+   "text_bsky": "🧵 3/4\nFlorida's goalies have let in 11.8 fewer goals than the shots they face usually produce, 4th in the NHL. St. Louis's are 19th. At 5-on-5, Florida is 25th in high-quality shot share and St. Louis 12th.\n#STLBlues #TimeToHunt #NHL",
+   "alt": "League ranks out of 32 for both teams. Florida is 13th in 5-on-5 shot share, 25th in high-quality shot share and 4th in goals saved compared with average. St. Louis is 27th in shot share, 12th in high-quality shot share and 19th in goals saved."
+  },
+  {
+   "png": "out/preview/2026-12-21_STL_at_FLA/inventory/06_special.png",
+   "text": "🧵 4/4\nSt. Louis's power play ranks 21st and meets Florida's kill, 4th. Florida's power play is 11th and meets St. Louis's kill, 18th. Over the last 10, St. Louis has killed 64% of penalties. Florida's power play is at 17%.\n#STLBlues #TimeToHunt #NHL",
+   "text_bsky": "🧵 4/4\nSt. Louis's power play ranks 21st and meets Florida's kill, 4th. Florida's power play is 11th and meets St. Louis's kill, 18th. Over the last 10, St. Louis has killed 64% of penalties. Florida's power play is at 17%.\n#STLBlues #TimeToHunt #NHL",
+   "alt": "Each power play against the penalty kill it meets. St. Louis's power play ranks 21st against Florida's kill, 4th. Florida's power play ranks 11th against St. Louis's kill, 18th. Over the last 10, St. Louis has killed 64% of penalties and Florida's power play is at 17%."
+  }
+ ],
+ "built_utc": "2026-12-21T21:14:48.637528+00:00",
+ "status": "auto",
+ "needs_review": [],
+ "facts": {
+  "pick": "FLA 56%",
+  "final": "3-2",
+  "model": "v3"
+ },
+ "copy": {
+  "day": "Mon Dec 21",
+  "through_day": 20,
+  "when": "Tonight · 7:00 PM ET · Florida · ESPN+",
+  "headline": "St. Louis is 14-0-0 when ahead after two",
+  "storyline": "Florida is 13-0-1 in the same spot. Behind after two periods, St. Louis is 2-13-1 and Florida is 3-7-2.",
+  "stakes": "Either result keeps Florida 2nd in the Atlantic and St. Louis 6th in the Central. Florida has 47 points in 36 games, St. Louis 42 in 37.",
+  "context": "<p>St. Louis has won 2 in a row, 5-3 in Boston and 5-2 in Washington.</p><p>Florida is 7-2-1 in its last 10 and won 4-1 in St. Louis on Nov 14.</p><p>Either result keeps Florida 2nd in the Atlantic and St. Louis 6th in the Central.</p>",
+  "headline_card": "St. Louis is 14-0-0 when ahead after two",
+  "v2_pick_line": "St. Louis has won 2 in a row, 5-3 at Boston and 5-2 at Washington. Florida beat Calgary 4-1 on Saturday and won 4-1 in St. Louis on Nov 14.",
+  "storyline_card": "St. Louis has won 2 in a row, 5-3 at Boston and 5-2 at Washington. Florida beat Calgary 4-1 on Saturday and won 4-1 in St. Louis on Nov 14.",
+  "xg_title": "Florida's goalies are 0.85 goals a game ahead",
+  "xg_line": "Over the last 10 games, Florida's chances against were worth 3.35 goals a game and it allowed 2.50. St. Louis scored 3.30 on chances worth 3.33.",
+  "little_keys": [
+   "led_after_2",
+   "trailed_after_2",
+   "first5_diff",
+   "p3_diff",
+   "blown_leads",
+   "comeback_wins",
+   "win_scoring_first",
+   "road"
+  ],
+  "x_thread": [
+   [
+    "pick"
+   ],
+   [
+    "little"
+   ],
+   [
+    "ladder"
+   ],
+   [
+    "special"
+   ]
+  ],
+  "posts": [
+   {
+    "text": "Blues at Panthers, 7:00 PM ET at Amerant Bank Arena. St. Louis is 14-0-0 when it leads after two periods, best in the NHL. Florida won 4-1 in St. Louis on Nov 14.",
+    "text_bsky": "Blues at Panthers, 7:00 PM ET at Amerant Bank Arena. St. Louis is 14-0-0 when it leads after two periods, best in the NHL. Florida won 4-1 in St. Louis on Nov 14.",
+    "alt": "Grid of the most likely final scores for St. Louis at Florida, with the modeled winner, win chance and projected final score shown on the card."
+   },
+   {
+    "text": "St. Louis is +9 in the first 5 minutes of games, 2nd in the NHL. Florida has 11 wins after trailing, also 2nd. Behind after two periods, St. Louis is 2-13-1.",
+    "text_bsky": "St. Louis is +9 in the first 5 minutes of games, 2nd in the NHL. Florida has 11 wins after trailing, also 2nd. Behind after two periods, St. Louis is 2-13-1.",
+    "alt": "Eight season stats with league ranks. St. Louis is 14-0-0 leading after two periods, 1st, and 2-13-1 trailing, 22nd. St. Louis is +9 in the first 5 minutes, 2nd. Florida has 11 wins after trailing, 2nd."
+   },
+   {
+    "text": "Florida's goalies have let in 11.8 fewer goals than the shots they face usually produce, 4th in the NHL. St. Louis's are 19th. At 5-on-5, Florida is 25th in high-quality shot share and St. Louis 12th.",
+    "text_bsky": "Florida's goalies have let in 11.8 fewer goals than the shots they face usually produce, 4th in the NHL. St. Louis's are 19th. At 5-on-5, Florida is 25th in high-quality shot share and St. Louis 12th.",
+    "alt": "League ranks out of 32 for both teams. Florida is 13th in 5-on-5 shot share, 25th in high-quality shot share and 4th in goals saved compared with average. St. Louis is 27th in shot share, 12th in high-quality shot share and 19th in goals saved."
+   },
+   {
+    "text": "St. Louis's power play ranks 21st and meets Florida's kill, 4th. Florida's power play is 11th and meets St. Louis's kill, 18th. Over the last 10, St. Louis has killed 64% of penalties. Florida's power play is at 17%.",
+    "text_bsky": "St. Louis's power play ranks 21st and meets Florida's kill, 4th. Florida's power play is 11th and meets St. Louis's kill, 18th. Over the last 10, St. Louis has killed 64% of penalties. Florida's power play is at 17%.",
+    "alt": "Each power play against the penalty kill it meets. St. Louis's power play ranks 21st against Florida's kill, 4th. Florida's power play ranks 11th against St. Louis's kill, 18th. Over the last 10, St. Louis has killed 64% of penalties and Florida's power play is at 17%."
+   }
+  ],
+  "hashtags": "#STLBlues #TimeToHunt",
+  "written_by": "claude-sonnet-5-5",
+  "v2_ladder_title": "Florida's goalies rank 4th, St. Louis's 19th",
+  "v2_ladder_line": "Florida's goalies have saved 11.8 more goals than the shots usually produce, 4th. At 5-on-5, St. Louis is 27th in shot share.",
+  "v2_little_title": "St. Louis starts fast and Florida comes back",
+  "v2_little_line": "St. Louis is +9 in the first 5 minutes, 2nd in the NHL. Florida has 11 wins after trailing, also 2nd.",
+  "v2_finish_title": "St. Louis is 3.9 goals ahead of its chances",
+  "v2_finish_line": "Goals scored minus the goals their chances usually produce, month by month. St. Louis was +3.3 in November and Florida +2.9 in December.",
+  "v2_funnel_title": "St. Louis gets more good looks per shot",
+  "v2_funnel_line": "At 5-on-5, both teams take 31 to 32 shot attempts a game. St. Louis makes 13.5% of them high-quality, Florida 10.3%. Florida scores 2.8 a game over the last 10.",
+  "v2_special_title": "St. Louis has killed 64% of penalties lately",
+  "v2_special_line": "St. Louis's power play ranks 21st against Florida's 4th-ranked kill. Florida's power play is 11th against a kill that is 18th, and 64% over the last 10.",
+  "v2_goalies_title": "Markstrom has the hotter last 10, 7.4 to 6.6",
+  "v2_goalies_line": "Hofer has saved 14.4 more goals than an average goalie would on the same shots, Markstrom 9.0. Last 10: Hofer 6.6, Markstrom 7.4. Neither start is confirmed.",
+  "card2_title": "",
+  "card2_line": "",
+  "card3_title": "",
+  "card3_line": "",
+  "card4_title": "",
+  "card4_line": "",
+  "card5_title": "",
+  "card5_line": ""
+ }
+}

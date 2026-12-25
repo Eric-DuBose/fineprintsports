@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2135976175877103752",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5ff55hasi2j",
+  "updated_at": "2026-12-24T05:49:44.422872+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "\"Dallas led for 40 of 48 minutes\" sits badly beside a 42% low and a 3-point deficit in the fourth. The line scores show Dallas trailing late in the third (Kings 9-0 run) and in the fourth, so a casual fan will question it. The hook can't be reconciled with the rest of the story.",
+      "The story leaves out Martin's 9-0 run, which is the actual turning point and the one specific thing in the graphic worth opening it for.",
+      "The 42% sentence reads as a bare stat. It needs the deficit and the time for context."
+    ],
+    "before": "Mavericks 117, Kings 111\n\nDallas had only a 42% chance with 8:08 left in the fourth. Caleb Martin finished with 26 points, and Dallas led for 40 of 48 minutes.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #MFFL #LightTheBeam",
+    "after": "Mavericks 117, Kings 111\n\nDallas trailed by 3 with 8:08 left and had a 42% chance. Caleb Martin's 9-0 run put the Mavericks up 5, and he finished with 26 points.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #MFFL #LightTheBeam",
+    "model": "claude-sonnet-5-5"
+  }
+}

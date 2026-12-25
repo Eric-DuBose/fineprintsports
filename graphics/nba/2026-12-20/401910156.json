@@ -1,0 +1,132 @@
+{
+ "text": "Celtics 118, Pistons 115\n\nBoston had a 33% chance to win with 9:08 left in the fourth. Then Jayson Tatum hit two threes in the final 1:10.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #DifferentHere #DetroitBasketball",
+ "alt": "The Fine Print NBA recap: Celtics 118, Pistons 115. Win-chance chart with the biggest swings, how rare the game was this season, every shot in order by quarter, deserved-to-win from shot quality, and each team's rotation. Boston trailed by 5 with 9:08 left in the fourth, when its win chance bottomed out at 33%. Jayson Tatum made threes at 1:10 and 0:13 and finished with 35 points as Boston won 118-115.",
+ "gotn": false,
+ "facts": {
+  "game": "401910156",
+  "date": "2026-12-20",
+  "score": {
+   "BOS": 118,
+   "DET": 115
+  },
+  "pregame_home": 0.77,
+  "pregame_margin_home": 9,
+  "pregame_injuries": {
+   "BOS": [],
+   "DET": [
+    [
+     "Cade Cunningham",
+     "out",
+     2
+    ],
+    [
+     "Jalen Duren",
+     "day-to-day",
+     1
+    ],
+    [
+     "Paul Reed",
+     "out",
+     1
+    ]
+   ]
+  },
+  "low": [
+   0.3333510429461517,
+   "Q4 9:08",
+   -5
+  ],
+  "swings": [
+   [
+    "Q4 1:44",
+    "Kevin Huerter makes 22-foot three point jumper (Ausar Thompson assists)",
+    -0.177
+   ],
+   [
+    "Q4 1:27",
+    "Derrick White bad pass\nturnover (Kevin Huerter steals)",
+    -0.131
+   ],
+   [
+    "Q4 1:24",
+    "Ausar Thompson misses free throw 2 of 2",
+    0.172
+   ],
+   [
+    "Q4 1:10",
+    "Jayson Tatum makes 25-foot three pointer",
+    0.211
+   ],
+   [
+    "Q4 0:13",
+    "Jayson Tatum makes 26-foot three pointer (Payton Pritchard assists)",
+    0.203
+   ]
+  ],
+  "four_factors": {
+   "efg": 3.702024251797322,
+   "tovr": -4.908677948677601,
+   "orbr": 5.854371045109264,
+   "ftr": 1.1121167917291925
+  },
+  "fine_print_margin": {
+   "team": "DET",
+   "points": 7.2
+  },
+  "luck3": {
+   "BOS": 8.142527261064783,
+   "DET": 9.208980115458626
+  },
+  "luckft": {
+   "BOS": 0.056795376591804114,
+   "DET": -0.5750405409495798
+  },
+  "win": "BOS",
+  "lose": "DET",
+  "nick": {
+   "BOS": "Celtics",
+   "DET": "Pistons"
+  },
+  "gotn": false,
+  "records": {
+   "BOS": "21-8",
+   "DET": "16-12"
+  },
+  "line_scores": {
+   "BOS": "33|32|26|27",
+   "DET": "37|26|29|23"
+  },
+  "biggest_runs": [
+   "16-0 DET Q1 5:32 to Q1 2:34",
+   "8-0 DET Q3 8:50 to Q3 7:12",
+   "8-0 BOS Q4 8:33 to Q4 6:45"
+  ],
+  "cold_spells": {
+   "BOS": [
+    5,
+    "Q3 4:49",
+    "Q3 3:29"
+   ],
+   "DET": [
+    5,
+    "Q2 4:54",
+    "Q2 2:19"
+   ]
+  },
+  "expected_points": {
+   "BOS": 107.3,
+   "DET": 114.4
+  },
+  "rarity_top_pct": {
+   "p_low": 49.4,
+   "p_late": 12.5,
+   "p_big": 13.5,
+   "p_swing": 5.8
+  },
+  "deck": "Boston trailed by 5 with 9:08 left in the fourth, when its win chance bottomed out at 33%. Jayson Tatum made threes at 1:10 and 0:13 and finished with 35 points as Boston won 118-115.",
+  "kicker": "Jayson Tatum's two late threes decided it"
+ },
+ "headline": "Celtics 118, Pistons 115",
+ "png": "NBA Recap DET at BOS.png",
+ "status": "auto"
+}

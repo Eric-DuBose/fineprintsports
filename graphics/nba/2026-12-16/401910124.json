@@ -1,0 +1,89 @@
+{
+ "text": "Bulls 131, Jazz 96\n\nChicago's win chance dipped to 41% in the first quarter. Buddy Hield moved it more than any other player.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #SeeRed #TakeNote",
+ "alt": "The Fine Print NBA recap: Bulls 131, Jazz 96. Win-chance chart with the biggest swings, how rare the game was this season, every shot in order by quarter, deserved-to-win from shot quality, and each team's rotation. Chicago beat Utah 131-96 to move to 11-15, and Utah fell to 7-21. Buddy Hield scored 16 points with 5 rebounds and 3 assists, and Tre Jones had 11 assists. Keyonte George had 17 points for Utah but 5 turnovers.",
+ "gotn": false,
+ "facts": {
+  "game": "401910124",
+  "date": "2026-12-16",
+  "score": {
+   "CHI": 131,
+   "UTAH": 96
+  },
+  "pregame_home": 0.51,
+  "pregame_margin_home": 0,
+  "pregame_injuries": {
+   "CHI": [],
+   "UTAH": []
+  },
+  "low": [
+   0.41486665863269906,
+   "Q1 6:41",
+   -3
+  ],
+  "four_factors": {
+   "efg": 25.518761796429857,
+   "tovr": 3.5096864056547386,
+   "orbr": 4.948227780033892,
+   "ftr": 0.8346867251476886
+  },
+  "fine_print_margin": {
+   "team": "CHI",
+   "points": 6.5
+  },
+  "luck3": {
+   "CHI": 7.550478356860909,
+   "UTAH": -1.2561383555228467
+  },
+  "luckft": {
+   "CHI": 0.01809341219977867,
+   "UTAH": -4.807248895414407
+  },
+  "win": "CHI",
+  "lose": "UTAH",
+  "nick": {
+   "CHI": "Bulls",
+   "UTAH": "Jazz"
+  },
+  "gotn": false,
+  "records": {
+   "CHI": "11-15",
+   "UTAH": "7-21"
+  },
+  "line_scores": {
+   "CHI": "38|34|26|33",
+   "UTAH": "30|21|20|25"
+  },
+  "biggest_runs": [
+   "10-0 CHI Q2 0:48 to Q3 10:30",
+   "9-0 CHI Q1 2:12 to Q1 1:02",
+   "8-0 CHI Q4 6:01 to Q4 5:02"
+  ],
+  "cold_spells": {
+   "CHI": [
+    5,
+    "Q1 4:30",
+    "Q1 2:50"
+   ],
+   "UTAH": [
+    8,
+    "Q3 1:50",
+    "Q4 10:48"
+   ]
+  },
+  "expected_points": {
+   "CHI": 117.0,
+   "UTAH": 110.5
+  },
+  "rarity_top_pct": {
+   "p_low": 62.1,
+   "p_late": 97.5,
+   "p_big": 72.4,
+   "p_swing": 86.2
+  },
+  "deck": "Chicago beat Utah 131-96 to move to 11-15, and Utah fell to 7-21. Buddy Hield scored 16 points with 5 rebounds and 3 assists, and Tre Jones had 11 assists. Keyonte George had 17 points for Utah but 5 turnovers.",
+  "kicker": "Chicago's 10-0 run in Q2 and Q3 decided it"
+ },
+ "headline": "Bulls 131, Jazz 96",
+ "png": "NBA Recap UTAH at CHI.png",
+ "status": "skipped: too old to post (Eric, Dec 18)"
+}

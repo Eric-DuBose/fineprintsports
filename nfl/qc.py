@@ -8,7 +8,8 @@ with negative EPA (Week 13, CeeDee Lamb).
 import numpy as np, pandas as pd
 
 
-def run(*, GID, WIN, LOSE, HOME, AWAY, HS, AS, g, gp, PLY, potg_id, kp, dr_labels, DW, DTI, box, wp_series, final_home_wp):
+def run(*, GID, WIN, LOSE, HOME, AWAY, HS, AS, g, gp, PLY, potg_id, kp, dr_labels, DW, DTI, box, wp_series, final_home_wp,
+        edge=None, modeled=None):
     fails, warns = [], []
     F = fails.append; W = warns.append
 
@@ -77,6 +78,28 @@ def run(*, GID, WIN, LOSE, HOME, AWAY, HS, AS, g, gp, PLY, potg_id, kp, dr_label
     # 8. deserve to win
     if not 0 <= DW <= 1: F(f"deserve-to-win {DW} outside 0-1")
     if DTI.get("n_poss", 0) < 12: F(f"only {DTI.get('n_poss', 0)} possessions found for deserve-to-win")
+    # 8b. the boxes must agree: Deserve to win, The Verdict and the modeled final come from one replay (Eric, Dec 22 2026:
+    #     a page that names two different "better" teams should never get past review). A near coin flip is allowed to split
+    #     by simulation noise only: under 0.3 points.
+    if edge is not None and (DW > .5) != (edge > 0) and abs(edge) > .3:
+        F(f"Deserve to win ({DW*100:.0f}% for the winner) and The Verdict ({edge:+.1f} points) name different teams")
+    if modeled and (modeled["home"] > modeled["away"]) != ((DW > .5) == (WIN == HOME)) and abs(DW - .5) > .005:
+        F(f"modeled final {AWAY} {modeled['away']}, {HOME} {modeled['home']} does not match Deserve to win {DW*100:.0f}%")
     if DW < .05: W(f"winner deserve-to-win only {DW*100:.0f}% (check, but it can be real)")
 
     return {"pass": not fails, "fails": fails, "warns": warns}
+
+
+# Eric, Dec 22 2026: one text scale on the whole page. 14 notes, 17 names and values, 22 callouts, 34 hero numbers, 44 title;
+# the masthead has its own sizes.
+SCALE = (14, 17, 22, 34, 44)
+
+
+def page(res, *, clip, sizes, overlap):
+    """Checks on the rendered page, added to run()'s result: no cut-off text, nothing over the footer, nothing under 14."""
+    if clip: res["fails"].append(f"text cut off on the page: {'; '.join(clip[:3])}")
+    if overlap > 0: res["fails"].append(f"the page runs {overlap:.0f}px into the footer")
+    small = [x for x in sizes if x < SCALE[0] - .3]
+    if small: res["fails"].append(f"text smaller than {SCALE[0]}: {small}")
+    res["pass"] = not res["fails"]
+    return res

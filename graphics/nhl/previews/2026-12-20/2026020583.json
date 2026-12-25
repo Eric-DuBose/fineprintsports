@@ -1,0 +1,122 @@
+{
+ "game_id": 2026020583,
+ "date": "2026-12-20",
+ "game": "ANA@EDM",
+ "start_utc": "2026-12-21 00:00:00+00:00",
+ "posts": [
+  {
+   "png": "out/preview/2026-12-20_ANA_at_EDM/inventory/01_pick.png",
+   "text": "🧵 1/4\nAnaheim at Edmonton, 7:00 PM ET at Rogers Place. The Oilers are 9-1 in their last 10 and have allowed 1.7 goals a game in that run. The Ducks won the last meeting 5-4.\n#FlyTogether #LetsGoOilers #NHL",
+   "text_bsky": "🧵 1/4\nAnaheim at Edmonton, 7:00 PM ET at Rogers Place. The Oilers are 9-1 in their last 10 and have allowed 1.7 goals a game in that run. The Ducks won the last meeting 5-4.\n#FlyTogether #LetsGoOilers #NHL",
+   "alt": "Grid of the most likely final scores for Anaheim at Edmonton. The card shows our pick, the win chance and the most likely final score."
+  },
+  {
+   "png": "out/preview/2026-12-20_ANA_at_EDM/inventory/08_little.png",
+   "text": "🧵 2/4\nEdmonton has scored first in 25 of 38 games, the best rate in the NHL, and is 21-1-3 in those games. Anaheim has lost 12 games after leading, 29th.\n#FlyTogether #LetsGoOilers #NHL",
+   "text_bsky": "🧵 2/4\nEdmonton has scored first in 25 of 38 games, the best rate in the NHL, and is 21-1-3 in those games. Anaheim has lost 12 games after leading, 29th.\n#FlyTogether #LetsGoOilers #NHL",
+   "alt": "Eight season stats with league ranks for both teams. Edmonton scored first in 25 of 38 games, 1st, and is +17 in first-period goals, 1st. Anaheim is 12-8-2 when scoring first, 26th, and has lost 12 games after leading, 29th."
+  },
+  {
+   "png": "out/preview/2026-12-20_ANA_at_EDM/inventory/05_ladder.png",
+   "text": "🧵 3/4\nEdmonton's goalies have saved 10.6 more goals than the shots they face usually produce, 4th in the league. Anaheim's have let in 20.4 more, 31st. Anaheim still scores 3.65 a game, 4th.\n#FlyTogether #LetsGoOilers #NHL",
+   "text_bsky": "🧵 3/4\nEdmonton's goalies have saved 10.6 more goals than the shots they face usually produce, 4th in the league. Anaheim's have let in 20.4 more, 31st. Anaheim still scores 3.65 a game, 4th.\n#FlyTogether #LetsGoOilers #NHL",
+   "alt": "League ranks out of 32 for both teams. Edmonton is 22nd in 5-on-5 shot share, 3rd in power play, 13th in penalty kill and 4th in goals saved compared with expected. Anaheim is 14th in shot share, 30th in high-quality shot share, 1st in power play, 26th in penalty kill and 31st in goals saved."
+  },
+  {
+   "png": "out/preview/2026-12-20_ANA_at_EDM/inventory/06_special.png",
+   "text": "🧵 4/4\nAnaheim's power play is 1st at 34.6% and Edmonton's is 3rd at 30.0%. Anaheim's kill is 26th and has stopped 67% over its last 10. Edmonton's kill is 13th.\n#FlyTogether #LetsGoOilers #NHL",
+   "text_bsky": "🧵 4/4\nAnaheim's power play is 1st at 34.6% and Edmonton's is 3rd at 30.0%. Anaheim's kill is 26th and has stopped 67% over its last 10. Edmonton's kill is 13th.\n#FlyTogether #LetsGoOilers #NHL",
+   "alt": "Each power play against the penalty kill it meets. Anaheim's power play is 1st at 34.6% and Edmonton's kill is 13th at 78.8%. Edmonton's power play is 3rd at 30.0% and Anaheim's kill is 26th at 74.2%, 66.7% over the last 10."
+  }
+ ],
+ "built_utc": "2026-12-20T22:29:27.278343+00:00",
+ "status": "auto",
+ "needs_review": [],
+ "facts": {
+  "pick": "EDM 53%",
+  "final": "3-2",
+  "model": "v3"
+ },
+ "copy": {
+  "day": "Sun Dec 20",
+  "through_day": 19,
+  "when": "Tonight · 7:00 PM ET · Edmonton · ESPN+",
+  "headline": "Edmonton has allowed 1.7 goals a game in 10",
+  "storyline": "Anaheim scores 3.65 a game, 4th in the NHL, and allows 3.70, 30th. Edmonton is 19 points ahead, 56 to 37, with one more game played.",
+  "stakes": "A Ducks win would move them past San Jose into 3rd in the Pacific, a playoff position for now. Edmonton stays 1st in the Pacific either way.",
+  "context": "<p>Edmonton is 9-1 in its last 10. It beat Utah 3-2 in overtime in its last game, after a 5-1 win over Dallas.</p><p>Anaheim is 5-3-2 in its last 10 and lost 3-2 at Minnesota in its last game.</p><p>A Ducks win would move them past San Jose into 3rd in the Pacific, a playoff position for now. Edmonton stays 1st either way.</p>",
+  "headline_card": "Edmonton is 9-1 in 10. Anaheim won the last meeting.",
+  "v2_pick_line": "Anaheim lost 3-2 at Minnesota. Edmonton beat Utah 3-2 in overtime. The teams split two meetings this season, each winning on the road.",
+  "storyline_card": "Anaheim lost 3-2 at Minnesota. Edmonton beat Utah 3-2 in overtime. The teams split two meetings this season, each winning on the road.",
+  "xg_title": "Anaheim outscores its chances by 0.9 a game",
+  "xg_line": "Over the last 10, Anaheim's chances were worth 2.72 goals a game and it scored 3.60. Edmonton's were worth 3.36 and it scored 3.10, while allowing 1.70 on 2.74 against.",
+  "little_keys": [
+   "first_goal_pct",
+   "win_scoring_first",
+   "p1_diff",
+   "lead_pct",
+   "blown_leads",
+   "pen_diff",
+   "extra_attacker_for",
+   "road"
+  ],
+  "x_thread": [
+   [
+    "pick"
+   ],
+   [
+    "little"
+   ],
+   [
+    "ladder"
+   ],
+   [
+    "special"
+   ]
+  ],
+  "posts": [
+   {
+    "text": "Anaheim at Edmonton, 7:00 PM ET at Rogers Place. The Oilers are 9-1 in their last 10 and have allowed 1.7 goals a game in that run. The Ducks won the last meeting 5-4.",
+    "text_bsky": "Anaheim at Edmonton, 7:00 PM ET at Rogers Place. The Oilers are 9-1 in their last 10 and have allowed 1.7 goals a game in that run. The Ducks won the last meeting 5-4.",
+    "alt": "Grid of the most likely final scores for Anaheim at Edmonton. The card shows our pick, the win chance and the most likely final score."
+   },
+   {
+    "text": "Edmonton has scored first in 25 of 38 games, the best rate in the NHL, and is 21-1-3 in those games. Anaheim has lost 12 games after leading, 29th.",
+    "text_bsky": "Edmonton has scored first in 25 of 38 games, the best rate in the NHL, and is 21-1-3 in those games. Anaheim has lost 12 games after leading, 29th.",
+    "alt": "Eight season stats with league ranks for both teams. Edmonton scored first in 25 of 38 games, 1st, and is +17 in first-period goals, 1st. Anaheim is 12-8-2 when scoring first, 26th, and has lost 12 games after leading, 29th."
+   },
+   {
+    "text": "Edmonton's goalies have saved 10.6 more goals than the shots they face usually produce, 4th in the league. Anaheim's have let in 20.4 more, 31st. Anaheim still scores 3.65 a game, 4th.",
+    "text_bsky": "Edmonton's goalies have saved 10.6 more goals than the shots they face usually produce, 4th in the league. Anaheim's have let in 20.4 more, 31st. Anaheim still scores 3.65 a game, 4th.",
+    "alt": "League ranks out of 32 for both teams. Edmonton is 22nd in 5-on-5 shot share, 3rd in power play, 13th in penalty kill and 4th in goals saved compared with expected. Anaheim is 14th in shot share, 30th in high-quality shot share, 1st in power play, 26th in penalty kill and 31st in goals saved."
+   },
+   {
+    "text": "Anaheim's power play is 1st at 34.6% and Edmonton's is 3rd at 30.0%. Anaheim's kill is 26th and has stopped 67% over its last 10. Edmonton's kill is 13th.",
+    "text_bsky": "Anaheim's power play is 1st at 34.6% and Edmonton's is 3rd at 30.0%. Anaheim's kill is 26th and has stopped 67% over its last 10. Edmonton's kill is 13th.",
+    "alt": "Each power play against the penalty kill it meets. Anaheim's power play is 1st at 34.6% and Edmonton's kill is 13th at 78.8%. Edmonton's power play is 3rd at 30.0% and Anaheim's kill is 26th at 74.2%, 66.7% over the last 10."
+   }
+  ],
+  "hashtags": "#FlyTogether #LetsGoOilers",
+  "written_by": "claude-sonnet-5-5",
+  "v2_ladder_title": "The goalies are the widest gap between them",
+  "v2_ladder_line": "Edmonton's goalies rank 4th for goals saved above average and Anaheim's 31st. Anaheim's power play is 1st and Edmonton's is 3rd.",
+  "v2_little_title": "Edmonton has scored first in 25 of 38 games",
+  "v2_little_line": "That is 1st in the NHL, and the Oilers are 21-1-3 when they do. Anaheim is 12-8-2 when it scores first, 26th.",
+  "v2_finish_title": "Edmonton's finishing has dipped in December",
+  "v2_finish_line": "Goals scored minus the goals their chances usually produce. Edmonton was +14.8 in October and is -2.3 in December. Anaheim is +7.2 this month.",
+  "v2_funnel_title": "Anaheim takes 3 more shots a game than Edmonton",
+  "v2_funnel_line": "At 5-on-5, Anaheim takes 32.1 shot attempts a game and Edmonton 29.1. About 10% are high-quality for both, and Anaheim scores 2.24 a game to 1.89.",
+  "v2_special_title": "Both power plays rank in the top 3",
+  "v2_special_line": "Anaheim's power play is 1st and meets Edmonton's kill, 13th. Edmonton's is 3rd and meets Anaheim's kill, 26th, which is at 67% over the last 10.",
+  "v2_goalies_title": "Levi has the edge in goal over the last 10",
+  "v2_goalies_line": "Levi has saved 2.1 more goals than an average goalie would on the same shots over 10 games. Husso has let in 2.6 more. Both are likely starters, not confirmed.",
+  "card2_title": "",
+  "card2_line": "",
+  "card3_title": "",
+  "card3_line": "",
+  "card4_title": "",
+  "card4_line": "",
+  "card5_title": "",
+  "card5_line": ""
+ }
+}

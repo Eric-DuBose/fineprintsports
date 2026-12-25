@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2134824049930907949",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n55fcplacj2v",
+  "updated_at": "2026-12-21T01:31:33.261696+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "\"Our model never had Miami below a 77% chance\" is wrong. The pregame chance was 80% and the low was 77%, so it is confusing and reads as a model claim. Plainer: Miami's lowest point was a 77% win chance, early in Q1.",
+      "\"Klay Thompson made three 24-foot threes\" is incomplete. The graphic shows Thompson hitting three 24-foot threes among the swings, but it is a small detail and not the story. The 10-0 first-quarter run is the headline kicker and the better hook. Thompson's three threes are 24-foot shots in the swing list (Q1 10:55, Q1 8:59, Q3 10:30), so it is checkable, but it is weaker than the run.",
+      "Story ignores the graphic's kicker (the 10-0 first-quarter run) and the Thompson +20 night."
+    ],
+    "before": "Heat 119, Kings 107\n\nOur model never had Miami below a 77% chance. Klay Thompson made three 24-foot threes for Miami.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #HeatNation #LightTheBeam",
+    "after": "Heat 119, Kings 107\n\nMiami never fell below a 77% win chance. A 10-0 run in the first quarter got Klay Thompson going, and the Heat finished +20 with him on the floor.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #HeatNation #LightTheBeam",
+    "model": "claude-sonnet-5-5"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "x": "https://x.com/i/status/2135944844904210735",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5f66inw6c2h",
+  "updated_at": "2026-12-24T03:45:13.623006+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Story says Memphis led for 47 of 48 minutes, which repeats a stat the graphic already shows and is a weak hook for a 37-point blowout.",
+      "The line 'Our model gave Memphis a 78% chance before tip' is stale and flat. It is also stated in the graphic deck.",
+      "The facts do not give a clean hook for Coward's 24 beyond the box score, and three unrelated facts in a row read like a list.",
+      "The best hook is Memphis shooting 64% against Toronto's missing starters, which is checkable in the graphic.",
+      "rewrite rejected: number 64 not in the caption, facts or alt text",
+      "Story says Memphis led for 47 of 48 minutes, but the facts back that only as 'Grizzlies led for 47 of 48 minutes' with 1 tie; fine, but the story is a flat list of three unrelated facts with no single hook.",
+      "Cedric Coward scoring 24 is in the graphic but is not the hook; Cam Spencer's 21 points and 11 assists is the lead in the deck.",
+      "The 78% pregame chance is in the graphic's headline area and adds little as a closer; better to use the missing-starters context.",
+      "Earlier rewrite used 64%, which is not in the caption, facts or alt text, so it is dropped here. Only numbers from the caption, facts or alt text are used."
+    ],
+    "before": "Grizzlies 141, Raptors 104\n\nMemphis led for 47 of 48 minutes. Cam Spencer had 11 assists, and Cedric Coward scored 24. Our model gave Memphis a 78% chance before tip.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #GrindCity #WeTheNorth",
+    "after": "Grizzlies 141, Raptors 104\n\nMemphis never trailed and led by as many as 42. Cam Spencer had 21 points and 11 assists, and Toronto played without Scottie Barnes, Kawhi Leonard and Jakob Poeltl.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #GrindCity #WeTheNorth",
+    "model": "claude-sonnet-5-5"
+  }
+}

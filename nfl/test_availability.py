@@ -162,7 +162,8 @@ def repo(tmp_path):
     if shutil.which("git") is None: pytest.skip("no git")
     r = tmp_path / "repo"
     for d in ("graphics/nfl/weekly", "graphics/posted", "nfl/data"): (r / d).mkdir(parents=True)
-    shutil.copy(PR.SEED.parent / f"pick_ledger_{SEASON}.csv", r / "nfl/data" / f"pick_ledger_{SEASON}.csv")
+    rows = (PR.SEED.parent / f"pick_ledger_{SEASON}.csv").read_text().splitlines(True)   # through Week 14: the tests post Weeks 15 and 16
+    (r / "nfl/data" / f"pick_ledger_{SEASON}.csv").write_text("".join(x for x in rows if x.split(",")[1] in ("week", *map(str, range(1, 15)))))
     _git(r, "init", "-q"); _git(r, "add", "-A"); _git(r, "commit", "-qm", "start")
 
     class T:
@@ -281,6 +282,19 @@ def test_ats_grading_matches_record():
     G = pd.DataFrame({"game_id": list("abcd"), "home_score": P.result.clip(lower=0), "away_score": (-P.result).clip(lower=0)})
     r1, r2 = PR.record(P), PR.ledger_record(PR.grade(L, G))
     assert (r1["su"], r1["ats"]) == (r2["su"], r2["ats"])
+
+
+def test_spread_result():
+    """Home favored by 9.5: a predicted 10-point home win takes the home side."""
+    assert [PR.spread_result(m, 9.5, r) for m, r in ((10, 10), (10, 9), (7, 9), (7, 10))] == ["W", "L", "W", "L"]
+    assert PR.spread_result(3, 3, 6) == "" and PR.spread_result(4, 3, 3) == "P"
+
+
+@pytest.mark.skipif(not GAMES.exists(), reason="no nfl/raw/games.csv")
+def test_week_15_matches_the_scorecard():
+    """The preview's record and Model vs Eric: The Scorecard print the same model record (Eric, Dec 22 2026)."""
+    r = PR.posted_record(pd.read_csv(GAMES, low_memory=False), SEASON, 16)["last"]
+    assert (r["su"], r["ats"]) == ("11-4", "7-8-0")
 
 
 # ---------------------------------------------------------------- R3: a time limit on the shadow's pull

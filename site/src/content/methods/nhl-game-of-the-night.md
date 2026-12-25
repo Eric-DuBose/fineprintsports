@@ -37,7 +37,7 @@ logged.
 
 ## Limitations
 It is a ranking of interest, not a prediction. The stakes term depends on the scenario engine's tiebreakers (see
-[3-2-1 standings](/methods/nhl-321-standings/)).
+[3-2-1 standings](/nhl/models/321-standings/)).
 
 Changelog: v1 2026-11-21; v2 2026-11-25 (Marquee added, Stakes 30→20, Quality 30→20, Cross-conference 15→10);
 v2.1 2026-12-09 (closeness uses the corrected pregame model, whose chances are no longer squeezed toward 50%; a missing

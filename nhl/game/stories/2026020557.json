@@ -1,0 +1,25 @@
+{
+ "fine_print": "Edmonton's 5-1 win looks lopsided on the scoreboard. At 5-on-5, expected goals (xG) were nearly even, 1.72 to 1.71. The full-game gap, 3.97 to 1.79, came from other situations.",
+ "vt": "Replaying every shot at league-average goaltending, Edmonton wins 71.2% of the time. Edmonton scored five on 3.97 expected, and Dallas's DeSmith allowed 1.07 more goals than expected.",
+ "post": "Our model had Dallas at 54% before puck drop. Edmonton won going away. At 5-on-5 the chances were almost even. Open the graphic to see why.",
+ "alt": "Recap graphic for Edmonton 5, Dallas 1, with four callouts. Dallas had a 54% pregame win chance in our model. At 5-on-5, expected goals were 1.72 Edmonton, 1.71 Dallas. Dallas goalie C. DeSmith finished at -1.07 goals saved above expected. Shots on goal: Edmonton 27, Dallas 22. Deserve to Win meter: Edmonton 71.2%, Dallas 28.8%. Full-game expected goals: Edmonton 3.97, Dallas 1.79.",
+ "calls": [
+  [
+   "54%",
+   "Dallas's pregame win chance, from our model"
+  ],
+  [
+   "1.72",
+   "Edmonton expected goals at 5-on-5, Dallas 1.71"
+  ],
+  [
+   "-1.07",
+   "Goals saved above expected for Dallas's C. DeSmith"
+  ],
+  [
+   "27-22",
+   "Shots on goal for Edmonton, Dallas had 22"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

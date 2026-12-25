@@ -1,0 +1,86 @@
+{
+  "x": [
+    "https://x.com/i/status/2133683337936121962",
+    "https://x.com/i/status/2133683342470230196",
+    "https://x.com/i/status/2133683346761036181",
+    "https://x.com/i/status/2133683351085322589"
+  ],
+  "x_done": true,
+  "bluesky": [
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4vhzkizxb2j",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4vhzm7fk323",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4vhzntuvj2j",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4vhzpgnvy2v"
+  ],
+  "bsky_refs": [
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4vhzkizxb2j",
+      "cid": "bafyreiewnxflzafnqw5bsk4c3bs2jfktrfbn4vnhh2aw4gz3bsmvdyzplq"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4vhzm7fk323",
+      "cid": "bafyreidsth2spy75xiyyw6h7gmdmghp5ucl75qog7inm2vivdnhlhqh47q"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4vhzntuvj2j",
+      "cid": "bafyreiflvbigwdk6jt2go5z34tu5v5pp7wq6hxe5brkjlqdltk4k5o7we4"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4vhzpgnvy2v",
+      "cid": "bafyreiea27ahf4zmkxpmeg2kelpe46crr7npxpo2rb5mzdbiclo5uovcu4"
+    }
+  ],
+  "bluesky_done": true,
+  "updated_at": "2026-12-17T21:58:54.566614+00:00",
+  "copy_editor": [
+    {
+      "verdict": "FIX",
+      "problems": [
+        "Toronto's 4-3-3 record over the last 10 games is not in the facts, alt text or graphic. It can't be checked, so it has to be cut.",
+        "The facts' rule for this thread says a caption must not name a pick, win chance or projected score. The caption doesn't do that, but the graphic shows them, so the story should not point to them.",
+        "The story repeats the headline (49 goals in 10 games, 9-1-0) and the game and start time, which the graphic already shows. The line needs a fresh hook, and a 20-point gap and the Nov 8 4-0 win are both checkable.",
+        "Toronto is 12-17-6 with 30 points and New Jersey is 25-9-0 with 50 points, so the 20-point gap is correct. The Nov 8 4-0 New Jersey win is listed in the stakes and h2h data (the h2h row shows home TOR 0, away NJD 4 for 2026-27, so it was in Toronto)."
+      ],
+      "before": "🧵 1/4\nToronto at New Jersey, 7:30 PM ET at Prudential Center. The Devils have scored 49 goals in their last 10 games and are 9-1-0 in that stretch. Toronto is 4-3-3 over the same 10.\n#LeafsForever #NJDevils #NHL",
+      "after": "🧵 1/4\n\nThe Devils sit 20 points ahead of Toronto. They won 4-0 in Toronto on Nov 8 and lost Tuesday, ending a 10-game win streak.\n\n#LeafsForever #NJDevils #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "FIX",
+      "problems": [
+        "\"Most in the NHL\" is checkable (32nd of 32 in losses after leading), but the story repeats the headline and graphic subhead almost word for word, which is allowed in a preview thread. The real problem is the last sentence, which is clumsy: \"Toronto 5-9-6, 31st\" is a fragment with a stray rank and no label.",
+        "\"Blown 4\" is ambiguous on its own and reads as a headline echo; the two-team contrast should be plainer.",
+        "The rules for this thread say not to name a pick or favorite, and the story stays clear of that, so no change is needed there."
+      ],
+      "before": "🧵 2/4\nToronto has blown 13 leads this season, the most in the NHL. New Jersey has blown 4. The Devils are 9-2-0 in one-goal games, Toronto 5-9-6, 31st.\n#LeafsForever #NJDevils #NHL",
+      "after": "🧵 2/4\n\nToronto has lost 13 games after leading, the most in the NHL. New Jersey has lost 4. The Devils are 9-2-0 in one-goal games. Toronto is 5-9-6, 31st in the league.\n\n#LeafsForever #NJDevils #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "FIX",
+      "problems": [
+        "The last sentence says goalies \"let in 8 more goals than the shots they face usually produce\". That is a model figure (saves vs. expected, -8.0) explained in a clumsy way, and the sentence is a run-on fragment ending in \"28th.\"",
+        "The 28th rank is tacked on with no clear subject, so a casual fan has to read it twice.",
+        "The story repeats the graphic's subhead almost word for word and gives no distinct hook. The goalie angle is the surprising part: a team that ranks 3rd and 4th at 5-on-5 has goalies ranked 28th."
+      ],
+      "before": "🧵 3/4\nAt 5-on-5, New Jersey is 3rd in shot share and 4th in goal share. Toronto is 19th and 23rd. New Jersey's goalies have let in 8 more goals than the shots they face usually produce, 28th.\n#LeafsForever #NJDevils #NHL",
+      "after": "🧵 3/4\n\nNew Jersey is 3rd in 5-on-5 shot share and 4th in goal share, but its goalies rank 28th in saves vs. average. Toronto is 19th and 23rd.\n\n#LeafsForever #NJDevils #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "FIX",
+      "problems": [
+        "The story restates the graphic's subtitle almost word for word (6th, 27th, 89%, 31%), which the rules say not to do. It also doesn't say why a casual fan should open the card.",
+        "\"The Devils have improved lately\" is vague, and \"improved\" is a mild judgment. The graphic shows the kill at 89% over the last 10, up from 73% for the season, so the specific gap is the better hook.",
+        "The sentence about Toronto's kill at 74% is true but sits at the end with no connection to the rest of the story.",
+        "rewrite rejected: number 72.8 not in the caption, facts or alt text",
+        "Story says Toronto's kill is at 74% without saying it is over the last 10, so it reads as a season number. The graphic shows 79.8% for the season and 12th.",
+        "Story never ties the Toronto and New Jersey sides together. The hook is the top-6 power play against a bottom-6 kill, and it is not clear in one read.",
+        "The previous rewrite used 72.8, which is not in the caption or alt text, and added a 'though' twist that takes a second read."
+      ],
+      "before": "🧵 4/4\nToronto's power play ranks 6th and New Jersey's kill 27th. The Devils have improved lately: they have killed 89% over the last 10 and their power play is at 31%. Toronto's kill is at 74%.\n#LeafsForever #NJDevils #NHL",
+      "after": "🧵 4/4\n\nToronto's power play is 6th and New Jersey's kill is 27th. Over the last 10, the Devils have killed 89% of penalties, while Toronto's power play is at 23%.\n\n#LeafsForever #NJDevils #NHL",
+      "model": "claude-sonnet-5-5"
+    }
+  ]
+}

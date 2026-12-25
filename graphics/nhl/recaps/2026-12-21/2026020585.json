@@ -1,0 +1,130 @@
+{
+ "text": "Capitals 3, Maple Leafs 0\n\nToronto had 58% of the offensive zone time. Logan Thompson stopped all 24 shots he faced. Open the graphic for the full shot breakdown.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #ALLCAPS #LeafsForever",
+ "text_bsky": "Capitals 3, Maple Leafs 0\n\nToronto had 58% of the offensive zone time. Logan Thompson stopped all 24 shots he faced. Open the graphic for the full shot breakdown.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #ALLCAPS #LeafsForever",
+ "alt": "Recap graphic for Washington 3, Toronto 0. Washington scored in the second period at 7:30 and 11:37, and in the third at 14:00. Expected goals (xG) were 3.28 for Washington and 2.39 for Toronto. Toronto had 58% of offensive zone time and 28 faceoff wins to Washington's 15. Logan Thompson made 24 saves on 24 shots. Deserve to Win meter: Washington 64.7%, Toronto 35.3%.",
+ "game_id": "2026020585",
+ "png": "2026020585.png",
+ "facts": {
+  "game_id": 2026020585,
+  "final": "Capitals 3, Maple Leafs 0",
+  "winner": "Washington",
+  "loser": "Toronto",
+  "home": "Toronto",
+  "away": "Washington",
+  "game_of_the_night": false,
+  "records_after": {
+   "Washington": "19-15-0, 38 pts",
+   "Toronto": "12-20-6, 30 pts"
+  },
+  "goals": [
+   {
+    "time": "2nd 7:30",
+    "team": "WSH",
+    "scorer": "Ryan Leonard",
+    "tag": ""
+   },
+   {
+    "time": "2nd 11:37",
+    "team": "WSH",
+    "scorer": "Justin Sourdif",
+    "tag": ""
+   },
+   {
+    "time": "3rd 14:00",
+    "team": "WSH",
+    "scorer": "Ilya Protas",
+    "tag": ""
+   }
+  ],
+  "shots_on_goal": {
+   "Washington": 34,
+   "Toronto": 24
+  },
+  "unblocked_shots": {
+   "Washington": 47,
+   "Toronto": 44
+  },
+  "xg_all": {
+   "Washington": 3.28,
+   "Toronto": 2.39
+  },
+  "xg_5v5": {
+   "Washington": 3.27,
+   "Toronto": 2.16
+  },
+  "deserve_to_win_pct": {
+   "Washington": 64.7,
+   "Toronto": 35.3
+  },
+  "pregame_win_chance_pct": {
+   "Washington": 63,
+   "Toronto": 37
+  },
+  "loser_peak_win_chance": {
+   "pct": 23,
+   "when": "12:24 left in the second"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   23,
+   11,
+   0
+  ],
+  "offensive_zone_time_pct": {
+   "Washington": 42,
+   "Toronto": 58
+  },
+  "faceoffs_won": {
+   "Washington": 15,
+   "Toronto": 28
+  },
+  "faceoff_impact_win_chance_points_to_away": -4.5,
+  "power_plays_goals": {
+   "Washington": "1 (0)",
+   "Toronto": "1 (0)"
+  },
+  "goalies": {
+   "TOR": [
+    {
+     "name": "S. Bobrovsky",
+     "saves": 31,
+     "shots": 34,
+     "gsax": 0.28,
+     "pctile_vs_nhl_starts": 54
+    }
+   ],
+   "WSH": [
+    {
+     "name": "L. Thompson",
+     "saves": 24,
+     "shots": 24,
+     "gsax": 2.39,
+     "pctile_vs_nhl_starts": 95
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Logan Thompson",
+    "team": "WSH",
+    "game_score": 2.4,
+    "line": "24 saves on 24 shots, +2.4 goals saved above expected"
+   },
+   {
+    "name": "Ryan Leonard",
+    "team": "WSH",
+    "game_score": 1.72,
+    "line": "1 goal, 0.88 individual xG, 5 shots"
+   },
+   {
+    "name": "Vincent Desharnais",
+    "team": "WSH",
+    "game_score": 1.7,
+    "line": "2 assists, 0.00 individual xG, 0 shots"
+   }
+  ]
+ },
+ "headline": "Capitals 3, Maple Leafs 0",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude"
+}

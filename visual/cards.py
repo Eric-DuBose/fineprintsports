@@ -12,7 +12,7 @@ One typeface per card (Inter); the logo wordmark is part of the logo.
 import pathlib, re, subprocess, sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
-from brand import mark, INK, PAPER, BLUE, RED, XICON, BSKY   # noqa: E402
+from brand import mark, wordmark_font, INK, PAPER, BLUE, RED, XICON, BSKY   # noqa: E402
 from visual.platforms import CARD   # noqa: E402
 
 BASE_CSS = """
@@ -21,7 +21,7 @@ html,body{width:%(w)dpx;height:%(h)dpx;background:%(paper)s;color:%(ink)s;-webki
 body{font-family:Inter,sans-serif;font-feature-settings:"tnum" 1,"ss01" 1}
 .card{width:%(w)dpx;height:%(h)dpx;padding:22px 26px 16px;display:flex;flex-direction:column;overflow:hidden}
 .mh{display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid %(ink)s;padding-bottom:8px}
-.mh .wm{display:flex;align-items:center;gap:8px;font:700 20px Lora,serif;letter-spacing:-.01em}
+.mh .wm{display:flex;align-items:center;gap:8px;font:700 20px Lora,FinePrintLora,serif;letter-spacing:-.01em}
 .mh .eb{font:800 16px Inter;letter-spacing:.08em;color:%(red)s;text-transform:uppercase}
 .src{margin-top:auto;font:500 16px Inter;color:#4A4239;padding-bottom:6px}
 .ft{display:flex;justify-content:center;border-top:2px solid %(ink)s;padding-top:8px;font:600 16px Inter;color:%(ink)s;white-space:nowrap}
@@ -40,6 +40,7 @@ while(n=tw.nextNode()){const t=n.textContent.trim();if(!t)continue;const el=n.pa
  const r=document.createRange();r.selectNodeContents(n);const b=r.getBoundingClientRect();
  if(b.width&&(b.right>W+0.5||b.bottom>H+0.5||b.left<-0.5))bad.push('outside "'+t.slice(0,24)+'"');}
 document.querySelectorAll('.card *').forEach(e=>{if(e.scrollWidth>e.clientWidth+1&&getComputedStyle(e).overflow!='visible')bad.push('clipped '+e.className)});
+document.querySelectorAll('img').forEach(e=>{if(e.complete&&!e.naturalWidth)bad.push('missing image '+e.src.split('/').pop().slice(0,40))});
 document.body.setAttribute('data-card-problems',bad.join('; '))},250)</script>"""
 
 
@@ -48,7 +49,7 @@ def shell(sport, body, eyebrow="", footer_left=None, source="", size=CARD, css="
     fl = footer_left or f'{XICON}&nbsp;@FinePrintSports&nbsp;&nbsp;&nbsp;{BSKY}&nbsp;@fineprintsports.bsky.social'
     base = BASE_CSS % dict(w=size["w"], h=size["h"], ink=INK, paper=PAPER, red=RED)
     logo = mark(26, sport).replace("<svg ", '<svg class="logo" ', 1)
-    return (f'<!doctype html><html><head><meta charset="utf-8"><style>{base}{css}</style></head><body><div class="card">'
+    return (f'<!doctype html><html><head><meta charset="utf-8"><style>{base}{css}</style>{wordmark_font()}</head><body><div class="card">'
             f'<div class="mh"><div class="wm">{logo}The Fine Print</div><div class="eb">{eyebrow}</div></div>'
             f'{body}<div class="src">{source}</div><div class="ft">{fl}</div></div>'
             + CHECK_JS % dict(min=size["min_font"], w=size["w"], h=size["h"]) + "</body></html>")

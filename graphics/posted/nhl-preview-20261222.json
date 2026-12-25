@@ -1,0 +1,29 @@
+{
+  "x": [],
+  "bluesky": [
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5bzgcd3rv2v"
+  ],
+  "bsky_refs": [
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n5bzgcd3rv2v",
+      "cid": "bafyreifvsstzmpq7xfxqdhmzu4rnv6zaof4pcprii2y4q5hjr6sihleke4"
+    }
+  ],
+  "bluesky_done": true,
+  "updated_at": "2026-12-22T21:42:07.413270+00:00",
+  "copy_editor": [
+    {
+      "verdict": "FIX",
+      "problems": [
+        "The story lists six games, but this graphic (1 of 3) shows only two: Boston at NY Islanders and Buffalo at Pittsburgh. Montreal at Columbus, Toronto at Detroit, Calgary at Dallas and Vegas at Anaheim appear in neither the facts, the alt text nor the graphic, so they can't be checked.",
+        "The list reads as a flat roster, not a story with a hook, and it doesn't tell a fan what opens on this card.",
+        "Playing it safe: per the rules, the caption must not name a pick, odds, win chance or projected score, so the fix names only the two games and start time."
+      ],
+      "before": "The rest of tonight's NHL games: Boston at NY Islanders, Buffalo at Pittsburgh, Montreal at Columbus, Toronto at Detroit, Calgary at Dallas, Vegas at Anaheim.\n#NHL",
+      "after": "Two 7:00 PM ET games are on this card: Boston at the NY Islanders and Buffalo at Pittsburgh. The other games tonight are on the next cards.\n\n#NHL",
+      "model": "claude-sonnet-5-5"
+    }
+  ],
+  "x_done": true,
+  "x_skipped": "Eric, Dec 22 2026: highlighted games only, no roundup on X"
+}

@@ -1,0 +1,177 @@
+{
+ "text": "Seahawks 25, Eagles 17\n\nSeattle scored the last 16 points. Its biggest play came before halftime: a 4th-and-1 stop that did more for its win chance than either touchdown.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #Seahawks #FlyEaglesFly",
+ "alt": "The Fine Print NFL recap: Seahawks 25, Eagles 17, Week 15. Win-probability chart, key plays, rarity meter, position-by-position matchups, unit-by-unit stats, and the verdict. Philadelphia led 17-9 midway through the third quarter after DeVonta Smith's 73-yard touchdown. Sam Darnold threw two touchdown passes from there, and Seattle's defense ended it with an interception at its own 2.",
+ "facts": {
+  "win": "SEA",
+  "lose": "PHI",
+  "score": {
+   "PHI": 17,
+   "SEA": 25
+  },
+  "pre_w": 0.8451187411024772,
+  "upset_rank": 195,
+  "min_w": 0.4639176464157415,
+  "colors": {
+   "PHI": "#004953",
+   "SEA": "#437a19"
+  },
+  "hero_auto": [
+   [
+    "27%",
+    "SWING ON ONE SNAP",
+    "Milton to Smith, 73-yd TD",
+    "PHI"
+   ],
+   [
+    "+4",
+    "RBs EDGE",
+    "Biggest gap at any position",
+    "SEA"
+   ],
+   [
+    "3",
+    "STRAIGHT SEAHAWKS WINS",
+    "and counting",
+    "SEA"
+   ],
+   [
+    "89%",
+    "DESERVE-TO-WIN",
+    "Seahawks play this game out 89 times in 100",
+    "SEA"
+   ]
+  ],
+  "turning": [
+   [
+    "Q2 1:07",
+    "Stopped on 4th & 1: Milton",
+    0.629,
+    0.15749143579053326
+   ],
+   [
+    "Q2 :04",
+    "Milton sacked",
+    0.618,
+    0.11968264765251557
+   ],
+   [
+    "Q3 7:25",
+    "Milton to Smith, 73-yd TD",
+    0.744,
+    -0.27343555141825987
+   ],
+   [
+    "Q3 3:21",
+    "Darnold to Smith-Njigba, 11 yds",
+    0.475,
+    0.09006902803613048
+   ],
+   [
+    "Q3 1:33",
+    "Darnold to Smith-Njigba, 15-yd TD",
+    0.54,
+    0.14179610982102642
+   ]
+  ],
+  "tp_title": "THE STAND",
+  "tp_cap": "<b>The biggest swing:</b> down 10-6 with 1:07 left in the first half, Seattle stopped Milton on 4th-and-1 at its own 11, with Leonard Williams making the tackle. Win chance went from 63% to 79% (+16 points), more than either Darnold touchdown pass added.",
+  "phases": {
+   "OFFENSE": "SEA",
+   "DEFENSE": "SEA",
+   "SPECIAL TEAMS": "SEA"
+  },
+  "offe": {
+   "SEA": 0.22772310400723908,
+   "PHI": 0.13939997391476117
+  },
+  "defe": {
+   "SEA": 0.13939997391476117,
+   "PHI": 0.22772310400723908
+  },
+  "DW": 0.885775,
+  "potg": [
+   "Sam Darnold",
+   "SEA",
+   0.3632249687969282,
+   11.875404660351764,
+   "most impact on the winning side"
+  ],
+  "best_in_loss": [
+   "Joe Milton III",
+   "PHI",
+   0.30358901621522744,
+   11.1786058077795
+  ],
+  "ann": [
+   [
+    1502,
+    2,
+    "01:07",
+    -0.157,
+    "(1:07) 14-J.Milton up the middle to SEA 10 for 1 yard (99-L.Williams). The Replay Official reviewed "
+   ],
+   [
+    2242,
+    3,
+    "07:25",
+    0.273,
+    "(7:25) (Shotgun) 14-J.Milton pass short middle to 6-D.Smith for 73 yards, TOUCHDOWN."
+   ],
+   [
+    2576,
+    3,
+    "01:33",
+    -0.142,
+    "(1:33) (Shotgun) 14-S.Darnold pass short right to 11-J.Smith-Njigba for 15 yards, TOUCHDOWN."
+   ]
+  ],
+  "records": {
+   "PHI": "4-10",
+   "SEA": "9-5"
+  },
+  "streaks": {
+   "PHI": [
+    "L",
+    2
+   ],
+   "SEA": [
+    "W",
+    2
+   ]
+  },
+  "qc": {
+   "pass": true,
+   "fails": [],
+   "warns": []
+  },
+  "swing_ids": [
+   1502,
+   1754,
+   2242,
+   2471,
+   2576
+  ],
+  "dtw": {
+   "winner": 0.885775,
+   "xpts": {
+    "PHI": 13.095868217877317,
+    "SEA": 23.10983388290231
+   },
+   "margin_sd": 7.464193351595335,
+   "n_poss": 16
+  },
+  "deck": "Philadelphia led 17-9 midway through the third quarter after DeVonta Smith's 73-yard touchdown. Sam Darnold threw two touchdown passes from there, and Seattle's defense ended it with an interception at its own 2.",
+  "verdict": "Seattle won all three units."
+ },
+ "headline": "Seahawks 25, Eagles 17",
+ "qc": {
+  "pass": true,
+  "fails": [],
+  "warns": []
+ },
+ "game_id": "2026_15_SEA_PHI",
+ "status": "auto",
+ "png": "NFL Recap SEA at PHI.png",
+ "png2": "NFL Eric Equation SEA at PHI.png",
+ "alt2": "The Eric Equation vs. The Math for Seahawks at Eagles: the model picked Seahawks 27, Eagles 13; Eric picked Seahawks 34, Eagles 17; the final was Seahawks 25, Eagles 17. Season, same games: Math 2-0, Eric 2-0."
+}

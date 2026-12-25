@@ -1,0 +1,25 @@
+{
+ "fine_print": "Colorado had 64% of offensive zone time and 32 unblocked shot attempts to Utah's 28. Utah still won the expected goals (xG) battle, 2.09 to 1.93, and the game 3-2 in overtime.",
+ "vt": "Replaying every shot at league-average goaltending, Utah wins 52.8% of the time. Utah scored three goals on 2.09 expected, and Wedgewood saved 0.91 fewer goals than expected.",
+ "post": "Colorado had 64% of the offensive zone time and lost in overtime. Dmitri Simashev scored twice for Utah, including a power play goal.",
+ "alt": "Graphic for Utah 3, Colorado 2 in overtime. It shows Utah won the expected goals battle 2.09 to 1.93, and Colorado had 64% of offensive zone time. Shots on goal were 21 for Colorado and 17 for Utah. Colorado's win chance peaked at 64% at 0:18 left. Wedgewood saved 14 of 17 shots and Vejmelka saved 19 of 21. Dmitri Simashev is the first star with two goals.",
+ "calls": [
+  [
+   "64%",
+   "Offensive zone time for Colorado, Utah at 36%"
+  ],
+  [
+   "2.09",
+   "Expected goals for Utah, to 1.93 for Colorado"
+  ],
+  [
+   "-0.91",
+   "Wedgewood's goals saved above expected, 14 saves on 17 shots"
+  ],
+  [
+   "1.85",
+   "Game Score for Simashev, two of Utah's three goals"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

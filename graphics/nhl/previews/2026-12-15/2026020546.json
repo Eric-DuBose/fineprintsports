@@ -1,0 +1,122 @@
+{
+ "game_id": 2026020546,
+ "date": "2026-12-15",
+ "game": "WSH@DAL",
+ "start_utc": "2026-12-16 02:30:00+00:00",
+ "posts": [
+  {
+   "png": "out/preview/2026-12-15_WSH_at_DAL/inventory/01_pick.png",
+   "text": "🧵 1/4\nWashington at Dallas, 9:30 ET on TNT from American Airlines Center. The Capitals have won 4 straight and scored 24 goals in 5 games. Dallas has won 3 straight and beat Washington 6-5 on Nov 3.\n#ALLCAPS #TexasHockey #NHL",
+   "text_bsky": "🧵 1/4\nWashington at Dallas, 9:30 ET on TNT from American Airlines Center. The Capitals have won 4 straight and scored 24 goals in 5 games. Dallas has won 3 straight and beat Washington 6-5 on Nov 3.\n#ALLCAPS #TexasHockey #NHL",
+   "alt": "Card for Washington at Dallas. Neither team has lost when leading after two periods: Washington is 15-0 and Dallas 13-0. Dallas leads Washington by 8 points in the standings and won the Nov 3 meeting 6-5."
+  },
+  {
+   "png": "out/preview/2026-12-15_WSH_at_DAL/inventory/08_little.png",
+   "text": "🧵 2/4\nWashington is outscored by 10 in third periods, 24th in the NHL, and is 1-8 when trailing after two. Dallas is +6 in third periods and 3-8 when trailing after two.\n#ALLCAPS #TexasHockey #NHL",
+   "text_bsky": "🧵 2/4\nWashington is outscored by 10 in third periods, 24th in the NHL, and is 1-8 when trailing after two. Dallas is +6 in third periods and 3-8 when trailing after two.\n#ALLCAPS #TexasHockey #NHL",
+   "alt": "Eight season stats with league ranks. Washington's third-period goal difference is -10, 24th, and Dallas's is +6, 12th. Washington is 1-8 trailing after two periods, 25th. Dallas is 3-8, 8th. Both are unbeaten leading after two periods, 15-0 and 13-0."
+  },
+  {
+   "png": "out/preview/2026-12-15_WSH_at_DAL/inventory/05_ladder.png",
+   "text": "🧵 3/4\nAt 5-on-5, Washington is 4th in shot share and 5th in high-quality shots. Dallas's goalies have saved 9.0 more goals than the shots usually produce, 6th. Washington's have let in 6.7 more, 26th.\n#ALLCAPS #TexasHockey #NHL",
+   "text_bsky": "🧵 3/4\nAt 5-on-5, Washington is 4th in shot share and 5th in high-quality shots. Dallas's goalies have saved 9.0 more goals than the shots usually produce, 6th. Washington's have let in 6.7 more, 26th.\n#ALLCAPS #TexasHockey #NHL",
+   "alt": "League ranks for both teams. Washington is 4th in 5-on-5 shot share, 5th in high-quality shot share and 26th in goals saved compared with the shots faced. Dallas is 13th in shot share, 12th in high-quality share and 6th in goals saved."
+  },
+  {
+   "png": "out/preview/2026-12-15_WSH_at_DAL/inventory/06_special.png",
+   "text": "🧵 4/4\nWashington's power play has hit 35% over the last 10 games and ranks 5th. Dallas has the 2nd-best penalty kill at 87% and is at 82% over its last 10.\n#ALLCAPS #TexasHockey #NHL",
+   "text_bsky": "🧵 4/4\nWashington's power play has hit 35% over the last 10 games and ranks 5th. Dallas has the 2nd-best penalty kill at 87% and is at 82% over its last 10.\n#ALLCAPS #TexasHockey #NHL",
+   "alt": "Each power play against the penalty kill it meets. Washington's power play ranks 5th and is 35% over the last 10. Dallas's kill ranks 2nd at 87% and is 82% over the last 10. Dallas's power play and Washington's kill both rank 14th."
+  }
+ ],
+ "built_utc": "2026-12-15T23:44:25.836786+00:00",
+ "status": "auto",
+ "needs_review": [],
+ "facts": {
+  "pick": "DAL 51%",
+  "final": "3-2",
+  "model": "v3"
+ },
+ "copy": {
+  "day": "Tue Dec 15",
+  "through_day": 14,
+  "when": "Tonight · 9:30 PM ET · Dallas · TNT",
+  "headline": "Washington has scored 24 goals in 5 games",
+  "storyline": "The Capitals have won 4 straight and scored 24 goals in their last 5 games. Dallas has allowed 2.52 goals a game this season, 3rd fewest in the league.",
+  "stakes": "A Washington regulation win can climb as high as 3rd in the Metro. Both teams have won at least 3 straight.",
+  "context": "<p>Washington has won 4 straight and scored 24 goals in its last 5 games.</p><p>A Capitals regulation win can lift them as high as 3rd in the Metro.</p><p>Dallas has won 3 straight and won 6-5 in Washington on Nov 3.</p>",
+  "headline_card": "Neither team has lost when leading after two periods",
+  "v2_pick_line": "Washington is 15-0 and Dallas 13-0 in those games. Dallas is 8 points ahead in the standings with one more game played, and won the Nov 3 meeting 6-5.",
+  "storyline_card": "Washington is 15-0 and Dallas 13-0 in those games. Dallas is 8 points ahead in the standings with one more game played, and won the Nov 3 meeting 6-5.",
+  "xg_title": "Both teams outscore their chances lately",
+  "xg_line": "Over the last 10 games, Washington's chances were worth 3.69 goals a game and it scored 4.50. Dallas's were worth 3.12 and it scored 3.80.",
+  "little_keys": [
+   "led_after_2",
+   "trailed_after_2",
+   "p3_diff",
+   "first5_diff",
+   "pen_diff",
+   "blown_leads",
+   "win_scoring_first",
+   "extra_attacker_for"
+  ],
+  "x_thread": [
+   [
+    "pick"
+   ],
+   [
+    "little"
+   ],
+   [
+    "ladder"
+   ],
+   [
+    "special"
+   ]
+  ],
+  "posts": [
+   {
+    "text": "Washington at Dallas, 9:30 ET on TNT from American Airlines Center. The Capitals have won 4 straight and scored 24 goals in 5 games. Dallas has won 3 straight and beat Washington 6-5 on Nov 3.",
+    "text_bsky": "Washington at Dallas, 9:30 ET on TNT from American Airlines Center. The Capitals have won 4 straight and scored 24 goals in 5 games. Dallas has won 3 straight and beat Washington 6-5 on Nov 3.",
+    "alt": "Card for Washington at Dallas. Neither team has lost when leading after two periods: Washington is 15-0 and Dallas 13-0. Dallas leads Washington by 8 points in the standings and won the Nov 3 meeting 6-5."
+   },
+   {
+    "text": "Washington is outscored by 10 in third periods, 24th in the NHL, and is 1-8 when trailing after two. Dallas is +6 in third periods and 3-8 when trailing after two.",
+    "text_bsky": "Washington is outscored by 10 in third periods, 24th in the NHL, and is 1-8 when trailing after two. Dallas is +6 in third periods and 3-8 when trailing after two.",
+    "alt": "Eight season stats with league ranks. Washington's third-period goal difference is -10, 24th, and Dallas's is +6, 12th. Washington is 1-8 trailing after two periods, 25th. Dallas is 3-8, 8th. Both are unbeaten leading after two periods, 15-0 and 13-0."
+   },
+   {
+    "text": "At 5-on-5, Washington is 4th in shot share and 5th in high-quality shots. Dallas's goalies have saved 9.0 more goals than the shots usually produce, 6th. Washington's have let in 6.7 more, 26th.",
+    "text_bsky": "At 5-on-5, Washington is 4th in shot share and 5th in high-quality shots. Dallas's goalies have saved 9.0 more goals than the shots usually produce, 6th. Washington's have let in 6.7 more, 26th.",
+    "alt": "League ranks for both teams. Washington is 4th in 5-on-5 shot share, 5th in high-quality shot share and 26th in goals saved compared with the shots faced. Dallas is 13th in shot share, 12th in high-quality share and 6th in goals saved."
+   },
+   {
+    "text": "Washington's power play has hit 35% over the last 10 games and ranks 5th. Dallas has the 2nd-best penalty kill at 87% and is at 82% over its last 10.",
+    "text_bsky": "Washington's power play has hit 35% over the last 10 games and ranks 5th. Dallas has the 2nd-best penalty kill at 87% and is at 82% over its last 10.",
+    "alt": "Each power play against the penalty kill it meets. Washington's power play ranks 5th and is 35% over the last 10. Dallas's kill ranks 2nd at 87% and is 82% over the last 10. Dallas's power play and Washington's kill both rank 14th."
+   }
+  ],
+  "hashtags": "#ALLCAPS #TexasHockey",
+  "written_by": "claude-sonnet-5-5",
+  "v2_ladder_title": "Washington drives 5-on-5 play, Dallas saves more",
+  "v2_ladder_line": "Washington is 4th in 5-on-5 shot share and 5th in high-quality shots. Dallas's goalies are 6th in saves above the usual, Washington's 26th.",
+  "v2_little_title": "Washington is minus-10 in third periods",
+  "v2_little_line": "Washington's third-period goal difference is -10, 24th. Dallas is +6, 12th. Both are unbeaten leading after two.",
+  "v2_finish_title": "Both teams outscore their chances in December",
+  "v2_finish_line": "Goals scored minus the goals their chances usually produce. In December, Washington is +5.2 and Dallas +6.2.",
+  "v2_funnel_title": "Washington takes more shots at 5-on-5 than Dallas",
+  "v2_funnel_line": "At 5-on-5, Washington takes 34.7 shot attempts a game and Dallas 29.0. Washington has 4.53 high-quality shots a game to Dallas's 3.48, and scores 2.57 to 2.06.",
+  "v2_special_title": "A 35% power play meets a top-2 kill",
+  "v2_special_line": "Washington's power play is 5th and 35% over the last 10. Dallas's kill is 2nd at 87% and 82% over its last 10. The other two units are both 14th.",
+  "v2_goalies_title": "Oettinger has the hotter hand in goal",
+  "v2_goalies_line": "Oettinger has saved 7.1 more goals than an average goalie would on the same shots in his last 10. Thompson is 3.1 below. Neither start is confirmed.",
+  "card2_title": "",
+  "card2_line": "",
+  "card3_title": "",
+  "card3_line": "",
+  "card4_title": "",
+  "card4_line": "",
+  "card5_title": "",
+  "card5_line": ""
+ }
+}

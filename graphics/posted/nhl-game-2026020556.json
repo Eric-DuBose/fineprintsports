@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2133778478294057152",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4w55iidxz2h",
+  "updated_at": "2026-12-18T04:16:50.062353+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Wrong goalie credit. Grubauer played for Seattle and made 33 saves in a loss, so the line reads as if he helped Columbus or is unrelated to the swing. The sentence also says nothing about why to open the graphic.",
+      "The 65% peak is checkable (facts: 11:12 left in the second), but 'in the second' is vague and the graphic's chart shows 63% for Seattle after the 2-1 goal, so the story should use a figure that matches what a reader sees.",
+      "'The graphic shows how fast the odds moved' is filler that tells the fan nothing. The real hook is Columbus outshooting Seattle 37-26 and still trailing for stretches."
+    ],
+    "before": "Blue Jackets 4, Kraken 3 (OT)\n\nSeattle had a 65% win chance in the second and still lost in overtime. Grubauer made 33 saves, and the graphic shows how fast the odds moved.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #SeaKraken #CBJ",
+    "after": "Blue Jackets 4, Kraken 3 (OT)\n\nColumbus outshot Seattle 37-26 and won in overtime. Seattle had a 65% win chance midway through the second, but Grubauer's 33 saves could not hold the lead.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #SeaKraken #CBJ",
+    "model": "claude-sonnet-5-5"
+  }
+}

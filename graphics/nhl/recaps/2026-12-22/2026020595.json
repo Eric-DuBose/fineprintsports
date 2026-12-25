@@ -1,0 +1,142 @@
+{
+ "text": "Red Wings 6, Maple Leafs 3\n\nTwo of Detroit's goals went into an empty net, 40 seconds apart. The chances favored Detroit even without them. Open the graphic for every shot.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #LeafsForever #LGRW",
+ "text_bsky": "Red Wings 6, Maple Leafs 3\n\nTwo of Detroit's goals went into an empty net, 40 seconds apart. The chances favored Detroit even without them. Open the graphic for every shot.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #LeafsForever #LGRW",
+ "alt": "Recap graphic for Detroit 6-3 over Toronto. Shows the final score, win chance after every goal (Detroit reached 100% late in the third), Deserve to Win with a grid of simulated scores (Detroit 84.8%, Toronto 15.2%), a rink map of goals and chances, a table of team chances, every shot in order, three stars and goaltenders (Postava 21 of 24 for Detroit, Bobrovsky 26 of 30 for Toronto).",
+ "game_id": "2026020595",
+ "png": "2026020595.png",
+ "facts": {
+  "game_id": 2026020595,
+  "final": "Maple Leafs 3, Red Wings 6",
+  "winner": "Detroit",
+  "loser": "Toronto",
+  "home": "Detroit",
+  "away": "Toronto",
+  "game_of_the_night": false,
+  "records_after": {
+   "Toronto": "12-21-6, 30 pts",
+   "Detroit": "14-18-5, 33 pts"
+  },
+  "shots_on_goal": {
+   "Toronto": 24,
+   "Detroit": 32
+  },
+  "unblocked_shots": {
+   "Toronto": 41,
+   "Detroit": 48
+  },
+  "xg_no_empty_net": {
+   "Toronto": 2.13,
+   "Detroit": 4.5
+  },
+  "empty_net_goals": {
+   "Toronto": 0,
+   "Detroit": 2
+  },
+  "story_on_graphic": {
+   "headline": "The Red Wings won it late",
+   "sentence": "The Red Wings had the better chances, 4.50 xG to 2.13, and Andrew Copp scored the winner in the third."
+  },
+  "xg_5v5": {
+   "Toronto": 1.5,
+   "Detroit": 3.06
+  },
+  "deserve_to_win_pct": {
+   "Toronto": 15.2,
+   "Detroit": 84.8
+  },
+  "pregame_win_chance_pct": {
+   "Toronto": 44,
+   "Detroit": 56
+  },
+  "loser_peak_win_chance": {
+   "pct": 60,
+   "when": "18:12 left in the first"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   41,
+   56,
+   72,
+   89,
+   99,
+   98,
+   94,
+   100,
+   100
+  ],
+  "offensive_zone_time_pct": {
+   "Toronto": 49,
+   "Detroit": 51
+  },
+  "faceoffs_won": {
+   "Toronto": 23,
+   "Detroit": 26
+  },
+  "faceoff_impact_win_chance_points_to_away": 0.8,
+  "power_plays_goals": {
+   "Toronto": "2 (0)",
+   "Detroit": "2 (1)"
+  },
+  "goalies": {
+   "DET": [
+    {
+     "name": "M. Postava",
+     "saves": 21,
+     "shots": 24,
+     "gsax": -0.87,
+     "pctile_vs_nhl_starts": 25
+    }
+   ],
+   "TOR": [
+    {
+     "name": "S. Bobrovsky",
+     "saves": 26,
+     "shots": 30,
+     "gsax": 0.5,
+     "pctile_vs_nhl_starts": 60
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Alex DeBrincat",
+    "team": "DET",
+    "game_score": 1.9,
+    "line": "1 goal, 1 assist, 1.78 individual xG, 2 shots"
+   },
+   {
+    "name": "J.T. Compher",
+    "team": "DET",
+    "game_score": 1.84,
+    "line": "2 assists, 0.27 individual xG, 0 shots"
+   },
+   {
+    "name": "Simon Edvinsson",
+    "team": "DET",
+    "game_score": 1.8,
+    "line": "2 assists, 0.06 individual xG, 2 shots"
+   }
+  ]
+ },
+ "headline": "Red Wings 6, Maple Leafs 3",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude",
+ "cards": [
+  {
+   "png": "cards/2026020595_1.png",
+   "alt": "Red Wings 6, Maple Leafs 3. Deserve to win: Red Wings, 85%, with every shot replayed at its chance of going in. Grid of how often each score came up."
+  },
+  {
+   "png": "cards/2026020595_2.png",
+   "alt": "Red Wings 6, Maple Leafs 3. Rink map of every goal and big chance. Goals: Roslovic (Maple Leafs), 1st 0:35, 26 feet, 16% chance; Dach (Red Wings), 1st 1:49, 4 feet, 10% chance; Johansson (Red Wings), 1st 13:15, 36 feet, 5% chance; Kasper (PP) (Red Wings), 2nd 15:43, 2 feet, 67% chance; Copp (Red Wings), 3rd 11:00, 21 feet, 14% chance; Matthews (Maple Leafs), 3rd 15:03, 9 feet, 9% chance; Tavares (Maple Leafs), 3rd 17:30, 13 feet, 7% chance; DeBrincat (EN) (Red Wings), 3rd 19:08, 27 feet, 92% chance; Raymond (EN) (Red Wings), 3rd 19:48, 95 feet, 48% chance."
+  },
+  {
+   "png": "cards/2026020595_3.png",
+   "alt": "Red Wings 6, Maple Leafs 3. The chances, Maple Leafs then Red Wings: xG (5-on-5) 1.50 to 3.06; xG (all) 2.13 to 4.50; Offensive zone 48.8% to 51.2%; Time in the lead 1:14 to 46:45; Best chances 3 to 8; Inner-slot shots 9 to 12; Power-play goals 0 for 2 to 1 for 2; Power-play xG 0.15 to 1.44; xG off faceoffs 0.16 to 0.15; Faceoffs won 23 (47%) to 26 (53%); Faceoff impact +0.8% to −0.8%."
+  },
+  {
+   "png": "cards/2026020595_4.png",
+   "alt": "Red Wings 6, Maple Leafs 3. Every unblocked shot in order by period: Maple Leafs 41, Red Wings 48, with goals, best chances and power plays marked, and the score and win chance after each goal."
+  }
+ ]
+}

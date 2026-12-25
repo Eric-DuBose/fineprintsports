@@ -1,0 +1,50 @@
+---
+// A sport's model library: the overview (how the numbers fit together, notation, testing, results at a glance),
+// then every model grouped by depth.
+import "katex/dist/katex.min.css";
+import Sport from "../../../layouts/Sport.astro";
+import { getEntry, render } from "astro:content";
+import { SPORTS, type Sport as S } from "../../../data/sports";
+import { MODELS, TIERS } from "../../../data/models.mjs";
+
+export function getStaticPaths() {
+  return SPORTS.filter((s) => MODELS[s.slug]).map((s) => ({ params: { sport: s.slug }, props: { s } }));
+}
+const { s } = Astro.props as { s: S };
+const list = MODELS[s.slug];
+const guide = await getEntry("guides", s.slug);
+const Guide = guide ? (await render(guide)).Content : null;
+const tiers = Object.entries(TIERS).map(([k, t]) => ({ k, ...t, items: list.filter((m) => m.tier === k) })).filter((t) => t.items.length);
+---
+<Sport s={s} section="models" title={`${s.name} models`} description={`How every ${s.name} number on The Fine Print is made: the math, the data, and how well it holds up.`}>
+  <article class="prose wrap method models-hub">
+    <div class="kicker"><a href="/methods/">Models</a> · {s.name}</div>
+    <h1>{guide ? guide.data.title : `${s.name} models`}</h1>
+    {guide && <p class="dek">{guide.data.dek}</p>}
+    <nav class="tier-toc" aria-label="On this page">
+      {guide && <a href="#overview">Overview</a>}
+      {tiers.map((t) => <a href={`#${t.k}`}>{t.name}</a>)}
+      <a href="/methods/changelog/">Changelog</a>
+    </nav>
+    {tiers.map((t) => (
+      <section class="tier" id={t.k}>
+        <h2>{t.name}</h2>
+        <p class="tier-blurb">{t.blurb}</p>
+        <div class="post-list">
+          {t.items.map((m) => (
+            <a href={`/${s.slug}/models/${m.slug}/`}>
+              {m.feeds.length > 0 && <span class="kicker">{m.feeds.join(" · ")}</span>}
+              <h3>{m.title}</h3>
+              <p>{m.dek}</p>
+            </a>
+          ))}
+        </div>
+      </section>
+    ))}
+    {Guide && (
+      <section id="overview" class="body overview">
+        <Guide />
+      </section>
+    )}
+  </article>
+</Sport>

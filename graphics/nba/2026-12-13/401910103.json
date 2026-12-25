@@ -1,0 +1,95 @@
+{
+ "text": "Pelicans 122, Kings 110\n\nThe Pelicans had a 34% chance early in the first quarter. Darius Acuff Jr. scored 36 for Sacramento, with 3 turnovers.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #Pelicans #LightTheBeam",
+ "alt": "The Fine Print NBA recap: Pelicans 122, Kings 110. Win-chance chart with the biggest swings, how rare the game was this season, every shot in order by quarter, deserved-to-win from shot quality, and each team's rotation. New Orleans scored 41 points in the second quarter and beat Sacramento 122-110. Darius Acuff Jr. had 36 points for the Kings, and Michael Porter Jr. had 28 for the Pelicans.",
+ "gotn": false,
+ "facts": {
+  "game": "401910103",
+  "date": "2026-12-13",
+  "score": {
+   "SAC": 110,
+   "NO": 122
+  },
+  "pregame_home": 0.4,
+  "pregame_margin_home": -3,
+  "pregame_injuries": {
+   "SAC": [
+    [
+     "Zach LaVine",
+     "missed last 6",
+     1
+    ]
+   ],
+   "NO": []
+  },
+  "low": [
+   0.3371399516730833,
+   "Q1 9:16",
+   11
+  ],
+  "four_factors": {
+   "efg": 7.277804169303259,
+   "tovr": 5.193638561318471,
+   "orbr": 0.3241245670411084,
+   "ftr": 0.9304185927740981
+  },
+  "fine_print_margin": {
+   "team": "NO",
+   "points": 0.9
+  },
+  "luck3": {
+   "SAC": 9.943977795632165,
+   "NO": 6.629318530421446
+  },
+  "luckft": {
+   "SAC": 0.16723936209774237,
+   "NO": -0.13750985783135405
+  },
+  "win": "NO",
+  "lose": "SAC",
+  "nick": {
+   "SAC": "Kings",
+   "NO": "Pelicans"
+  },
+  "gotn": false,
+  "records": {
+   "SAC": "3-21",
+   "NO": "8-18"
+  },
+  "line_scores": {
+   "SAC": "27|27|24|32",
+   "NO": "27|41|24|30"
+  },
+  "biggest_runs": [
+   "10-0 SAC Q1 11:12 to Q1 9:48",
+   "10-0 NO Q1 4:15 to Q1 1:53",
+   "8-0 NO Q2 11:40 to Q2 10:01"
+  ],
+  "cold_spells": {
+   "SAC": [
+    5,
+    "Q1 4:25",
+    "Q1 2:09"
+   ],
+   "NO": [
+    4,
+    "Q1 11:26",
+    "Q1 9:56"
+   ]
+  },
+  "expected_points": {
+   "SAC": 117.1,
+   "NO": 118.0
+  },
+  "rarity_top_pct": {
+   "p_low": 48.9,
+   "p_late": 60.4,
+   "p_big": 57.4,
+   "p_swing": 67.3
+  },
+  "deck": "New Orleans scored 41 points in the second quarter and beat Sacramento 122-110. Darius Acuff Jr. had 36 points for the Kings, and Michael Porter Jr. had 28 for the Pelicans.",
+  "kicker": "Pelicans' 41-point second quarter decided it"
+ },
+ "headline": "Pelicans 122, Kings 110",
+ "png": "NBA Recap NO at SAC.png",
+ "status": "auto"
+}

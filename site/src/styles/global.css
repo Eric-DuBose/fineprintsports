@@ -1,13 +1,11 @@
 /* The Fine Print on the web. Extends the "Press Box" house style (DESIGN.md): cream newsprint, ink,
-   Lora for display, Inter for everything else, accent red for the kicker, rules instead of boxes. */
+   one font (Lora) for everything, accent red for the kicker, rules instead of boxes. */
+@import "@fontsource/lora/latin-400.css";
 @import "@fontsource/lora/latin-500.css";
+@import "@fontsource/lora/latin-600.css";
 @import "@fontsource/lora/latin-700.css";
 @import "@fontsource/lora/latin-700-italic.css";
 @import "@fontsource/lora/latin-400-italic.css";
-@import "@fontsource/inter/latin-400.css";
-@import "@fontsource/inter/latin-600.css";
-@import "@fontsource/inter/latin-700.css";
-@import "@fontsource/inter/latin-800.css";
 
 :root {
   --paper: #f4efe6;
@@ -20,7 +18,7 @@
   --blue: #1e7bff;
   --rule: #1a161233;
   --serif: "Lora", Georgia, serif;
-  --sans: "Inter", system-ui, -apple-system, sans-serif;
+  --sans: "Lora", Georgia, serif; /* one font per page: the whole site uses Lora */
   --wrap: 1240px;
   --accent: var(--red);
 }
@@ -201,6 +199,7 @@ details.alt p { font: 400 15px/1.55 var(--sans); color: var(--ink-2); }
 
 /* ---- Posts ---- */
 .prose { max-width: 720px; margin: 0 auto; padding: 30px 0 20px; }
+.prose.wrap { padding-left: 20px; padding-right: 20px; }
 .prose h1 { font-size: clamp(34px, 4.6vw, 54px); margin: 12px 0; }
 .prose .dek { font: italic 400 22px/1.45 var(--serif); color: var(--ink-2); margin: 0 0 18px; }
 .prose .byline { font: 600 14px/1.4 var(--sans); border-top: 1px solid var(--ink); border-bottom: 1px solid var(--rule); padding: 10px 0; margin-bottom: 26px; }
@@ -263,3 +262,28 @@ footer.site .fine { margin-top: 26px; padding-top: 14px; border-top: 1px solid v
 .method .body td, .method .body th { vertical-align: top; }
 .method .body ul { padding-left: 1.2em; }
 .method .body h2 { border-top: 1px solid var(--rule); padding-top: 18px; }
+
+/* Models by sport (/<sport>/models/ and each model page) */
+.method { max-width: 820px; }
+.method .tier-toc { display: flex; flex-wrap: wrap; gap: 6px 16px; font: 600 15px/1.4 var(--sans); border-bottom: 1px solid var(--rule); padding: 0 0 12px; margin: 0 0 18px; }
+.method .tier-toc a { text-decoration: none; color: var(--ink-2); }
+.method .tier-toc a:hover { color: var(--red); }
+.models-hub .tier { margin-top: 26px; }
+.models-hub .tier h2 { font-size: 26px; border-top: 3px solid var(--ink); padding-top: 12px; }
+.models-hub .tier-blurb { margin: 6px 0 0; color: var(--ink-2); }
+.models-hub .post-list .kicker { font-size: 11px; letter-spacing: 0.08em; line-height: 1.4; }
+.models-hub .overview { margin-top: 40px; border-top: 3px solid var(--ink); }
+.method h2.part { font-size: 32px; border-top: 3px solid var(--ink); padding-top: 14px; margin-top: 36px; }
+.method .paper-note { font-size: 16px; color: var(--ink-2); }
+.method .paper { font-size: 18px; }
+.method .paper > h1 { display: none; }
+.method .body pre { overflow-x: auto; font-size: 14px; background: var(--paper-2); padding: 10px 12px; }
+.method .body code { font-size: 0.88em; overflow-wrap: anywhere; }
+.method .body table { display: block; overflow-x: auto; }
+.sport-models { border-top: 3px solid var(--ink); padding-top: 12px; margin-top: 26px; }
+.sport-models h2 a { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-size: 30px; }
+.tier-line { margin: 8px 0; font-size: 17px; line-height: 1.6; }
+.quick { display: flex; flex-wrap: wrap; gap: 6px 8px; margin: 4px 0 16px; }
+.quick a { font: 700 14px/1 var(--sans); text-decoration: none; border: 1.5px solid var(--ink); border-radius: 999px; padding: 9px 14px; min-height: 38px; display: inline-flex; align-items: center; }
+.quick a:hover { background: var(--ink); color: var(--paper); }
+.method .body { overflow-x: clip; }

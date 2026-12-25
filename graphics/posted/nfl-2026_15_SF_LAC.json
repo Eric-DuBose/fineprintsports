@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2133784964470845625",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4w6lltfxt2n",
+  "updated_at": "2026-12-18T04:42:36.909059+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "The streak is wrong. The graphic's hero tile says 7 straight 49ers wins, but the facts' streaks list SF at W 6, and the 13-1 record is consistent with either. The two sources disagree, so the count can't be checked and \"seventh straight\" has to go.",
+      "\"Their kicker made just one of three field goals\" is wrong. The graphic's special teams line reads \"Pineiro made 1 of 3 field goals, one blocked\" and the matchup row says \"1 of 3 FG\". It is the right count, but a blocked kick is not a miss by the kicker, so blaming the kicker is misleading.",
+      "\"The one unit the Chargers won\" is vague. Naming special teams is clearer for a casual fan and matches the graphic's Edge: Chargers label."
+    ],
+    "before": "49ers 31, Chargers 21\n\nThe 49ers never trailed and won their seventh straight. Their kicker made just one of three field goals, and the graphic shows the one unit the Chargers won.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #FTTB #BoltUp",
+    "after": "49ers 31, Chargers 21\n\nThe 49ers never trailed and their win chance never dropped below 82%. Special teams was the one phase the Chargers won: Pineiro made 1 of 3 field goals and one was blocked.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #FTTB #BoltUp",
+    "model": "claude-sonnet-5-5"
+  }
+}

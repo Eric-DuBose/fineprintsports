@@ -1,0 +1,25 @@
+{
+ "fine_print": "Pittsburgh had 3.49 expected goals (xG) to Buffalo's 1.80 and held 67% of the offensive zone time. Buffalo took 21 shots on goal to Pittsburgh's 34 and still scored four goals.",
+ "vt": "Replaying every shot at league-average goaltending, Pittsburgh wins 78.1% of the time. Buffalo's finishing turned 1.80 expected goals into four, while Ellis made 31 saves on 34 shots.",
+ "post": "Pittsburgh had 34 shots on goal to Buffalo's 21 and a 78% win chance late in the second. Open the graphic to see every shot in order.",
+ "alt": "Graphic for Sabres 4, Penguins 3. Win chance after each goal, peaking at 78% for Pittsburgh with 1:42 left in the second. Deserve to Win grid of simulated scores: Pittsburgh 78.1%, Buffalo 21.9%. Rink map of goals and chances, team chance table, every shot in order. Three stars: Josh Doan, Rasmus Dahlin, Rutger McGroarty. Goalies: S. Murashov 17 of 21 saves, C. Ellis 31 of 34.",
+ "calls": [
+  [
+   "78%",
+   "Pittsburgh's peak win chance, with 1:42 left in the second"
+  ],
+  [
+   "34-21",
+   "Shots on goal for Pittsburgh, Buffalo had 21"
+  ],
+  [
+   "3.49",
+   "Expected goals for Pittsburgh, to Buffalo's 1.80"
+  ],
+  [
+   "-2.2",
+   "Goals saved above expected for S. Murashov (17 of 21)"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

@@ -1,0 +1,75 @@
+{
+  "x": [
+    "https://x.com/i/status/2132592236239958434",
+    "https://x.com/i/status/2132592241407381542",
+    "https://x.com/i/status/2132592246268551312",
+    "https://x.com/i/status/2132592251507183654"
+  ],
+  "x_done": true,
+  "bluesky": [
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4nvqswbdg23",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4nvquhlea2v",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4nvqvk2wv2h",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4nvqwxznz2j"
+  ],
+  "bsky_refs": [
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4nvqswbdg23",
+      "cid": "bafyreia6o2c3fjcnzspqzwgbbdvo6mrxaazihrovx7exut2nwio2ctkpd4"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4nvquhlea2v",
+      "cid": "bafyreicqws363hgapdx4rcsog7ou6je3oybgci37go6iih3xo3gi2pj3f4"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4nvqvk2wv2h",
+      "cid": "bafyreih5efgxa3srbm3ahgvcpr4al26h7t3paexnanwsug3au37nsy6zfe"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4nvqwxznz2j",
+      "cid": "bafyreiguohuxhxgo2knxalrqsezd733gqndxnjogfyeqozksq5lastlvmq"
+    }
+  ],
+  "bluesky_done": true,
+  "updated_at": "2026-12-14T21:43:14.799800+00:00",
+  "copy_editor": [
+    {
+      "verdict": "FIX",
+      "problems": [
+        "Story repeats the game and start time, which is the head's job and which posts after the first need not repeat; this is 1/4, so it's fine to set up the game, but the facts file rules say captions must not name a pick, odds, projected score or model. The story is clean on that, yet it duplicates the card's subhead line almost word for word.",
+        "Graphic headline says 'Edmonton scored 20 goals more than its chances were worth', a model-based claim that conflicts with the caption and is jargon-adjacent; the caption does not mention it, so the thread's hook is missing.",
+        "Graphic shows 'OUR PICK Montreal 56%' and a projected score, which the facts say captions must not name; the caption correctly avoids it, but the graphic and caption now disagree on emphasis. Flagging for the desk.",
+        "Long, flat sentence with a tacked-on clause ('and this is the first meeting between them this season'); no own hook.",
+        "Montreal's 2-6-2 last 10 and Edmonton's road record (15-2-2, best in the league) are checkable and give a sharper hook for a casual fan."
+      ],
+      "before": "🧵 1/4\nEdmonton at Montreal, 7:30 PM ET at Centre Bell. The Oilers have won 7 straight. The Canadiens are 2-6-2 in their last 10, and this is the first meeting between them this season.\n#LetsGoOilers #GoHabsGo #NHL",
+      "after": "🧵 1/4\n\nEdmonton at Montreal, 7:30 PM ET. The Oilers have won 7 straight and are 15-2-2 on the road. The Canadiens are 2-6-2 in their last 10 and haven't faced Edmonton yet this season.\n\n#LetsGoOilers #GoHabsGo #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "PASS",
+      "problems": [],
+      "before": "🧵 2/4\nMontreal has scored first in 12 of 33 games, 30th in the NHL. Edmonton is 19-1-3 when it scores first. Montreal's goal difference in third periods is -16, also 30th.\n#LetsGoOilers #GoHabsGo #NHL",
+      "after": "🧵 2/4\nMontreal has scored first in 12 of 33 games, 30th in the NHL. Edmonton is 19-1-3 when it scores first. Montreal's goal difference in third periods is -16, also 30th.\n#LetsGoOilers #GoHabsGo #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "FIX",
+      "problems": [
+        "Story repeats the graphic's headline and subhead almost word for word, so it gives a fan no new reason to open the card.",
+        "\"Saves above average\" is not the graphic's term (it says saves vs. expected) and reads as jargon. The 4th and 11th ranks come from the alt text, but the plainer wording is safer.",
+        "Three sentences with a repeated structure, and the thread's third card has a stronger hook available: Edmonton has won 7 straight, and Montreal is 2-6-2 in its last 10."
+      ],
+      "before": "🧵 3/4\nEdmonton is 24th in 5-on-5 shot share but 8th in goal share. Montreal is 7th in shot share and 12th in goal share. Edmonton's goalies rank 4th in saves above average, Montreal's 11th.\n#LetsGoOilers #GoHabsGo #NHL",
+      "after": "🧵 3/4\n\nEdmonton is 24th in shot share but 8th in goal share, and its goalies rank 4th in saves vs. expected. Montreal is 7th in shot share and 12th in goal share.\n\n#LetsGoOilers #GoHabsGo #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "PASS",
+      "problems": [],
+      "before": "🧵 4/4\nEdmonton's power play ranks 2nd at 30.9% but is at 18.5% over the last 10. Montreal's kill is 17th and at 73% lately. Montreal's power play is 29th against Edmonton's 13th-ranked kill.\n#LetsGoOilers #GoHabsGo #NHL",
+      "after": "🧵 4/4\nEdmonton's power play ranks 2nd at 30.9% but is at 18.5% over the last 10. Montreal's kill is 17th and at 73% lately. Montreal's power play is 29th against Edmonton's 13th-ranked kill.\n#LetsGoOilers #GoHabsGo #NHL",
+      "model": "claude-sonnet-5-5"
+    }
+  ]
+}

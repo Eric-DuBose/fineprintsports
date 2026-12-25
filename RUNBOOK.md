@@ -9,15 +9,17 @@ was reset), attach the repo (add_repo, push access), clone it to /home/claude/nh
 `ln -s /home/claude/nhlnewspaper /home/claude/nhl321`. Always `git pull --rebase origin main` before starting.
 
 ## 1. Last night's results → morning recap
-1. `fetch_sports_data scores nhl` → every game with start date D-1 (ET) and status closed.
-   - If there were no games on D-1: skip the recap (standings unchanged); say so.
-2. Decision for each game: margin ≥2 → REG. One-goal games → `game_stats`:
-   overtime_goals=1 → OT; tied team goals + shootout entries → SO; else REG.
-3. Write `data/games_D-1.csv` (abbrevs: TB→TBL, NJ→NJD, SJ→SJS, LA→LAK).
-4. `python3 build.py --csv data/standings_<last>.csv --games data/games_D-1.csv --through D-1 --out out/nhl_321_D.png`
-   then save `data/standings_D-1.csv` from out/nhl_321_D.json (same columns), assert W/L/OTL/PTS identities.
-5. `python3 history.py` — must print "Validated". If it fails, STOP and report; do not post.
-6. Read the PNG; check ★ flags and layout.
+1. Results and standings come from the NHL's own feed (Eric, Dec 22 2026). The "NHL daily data" workflow (4:30 AM ET)
+   commits `data/games_D-1.csv` and `data/standings_D-1.csv` after checking all 32 teams against the NHL's standings.
+   Never use Hockey-Reference. If there were no games on D-1, skip the recap (standings unchanged) and say so.
+2. If either file is missing, run `python3 nhl_feed.py day D-1`. If that stops with an error, run the workflow again
+   (Actions > NHL daily data), pull, and retry. Do not type results in by hand.
+3. `python3 build.py --csv data/standings_D-1.csv --through D-1 --out out/nhl_321_D.png` (no `--games`: the file already
+   includes last night).
+   If `graphics/nhl/special/D.json` exists, Eric approved a one-off post for that day (Dec 25 2026: Christmas wishes). It goes
+   out in the standings slot and social/post.py leaves the standings graphic out, so skip steps 3 to 5.
+4. `python3 history.py` — must print "Validated". If it fails, STOP and report; do not post.
+5. Read the PNG; check ★ flags and layout.
 
 ## 2. Tonight's preview (skip if no games on D)
 1. Games on D from the scores feed: away, home, ET start, home win %.
@@ -27,8 +29,10 @@ was reset), attach the repo (add_repo, push access), clone it to /home/claude/nh
 4. Streaks/form from data/history (games.csv); milestones only from sourced previews (NHL On Tap, team sites).
 5. Edit the config block in tonight.py (dates, SNAP, HEADLINE, GOTN, GAMES, STATS, BUZZ, and STARTERS once the NHL.com
    game center confirms a starting goalie, e.g. {"BOS": "Michael DiPietro"}; anyone missing is projected) and render
-   `out/tonight_D.png`. Cards: 1–2 outcome bullets → watch bullet → reason-to-watch note; buzzword tag;
-   start-time order; GOTN marked in place. Every claim must match the scenario output or a source.
+   `out/tonight_D.png`. The page writes a callout for both teams, the season series and the goalies itself (tonight_notes.py),
+   and prints one line from the config: the first outcome bullet that isn't "Either result". Keep filling in WATCH, NOTE and ★;
+   gotn.py and the log read them. HEADLINE says how many games, so no STATS number repeats that. Rendering takes about a minute.
+   Every claim must match the scenario output or a source.
 6. Read the PNG; fix overlaps; verify every IF/WATCH line against scenarios output.
 7. Game of the Night: `cp out/scenarios.json data/scenarios/D.json`, then `python3 gotn.py` and set GOTN to
    the top score (formula in GOTN.md: quality, stakes, cross-conference, closeness, narrative, TV).
@@ -64,7 +68,8 @@ and scale the language with the calendar:
      of every team named (TEAM_TAGS in captions.py).
    - `python3 captions.py --check D` must print OK (≤280 on X, tags exactly match the teams named).
 3. Commit ("Daily graphics D", including data/models/nhl_pregame_ledger.csv, which tonight.py writes with the win
-   chances the card shows; the 7:15 AM model watch grades them), then `git pull --rebase origin main` (the posting job commits
+   chances the card shows; the 7:15 AM model watch grades them; and data/tonight/nhl_D.json, which tonight.py also writes and
+   the phone cards are drawn from: without it only the full page posts), then `git pull --rebase origin main` (the posting job commits
    graphics/posted/ markers) and `git push origin main`. The push is what makes GitHub post the standings
    graphic; the preview posts itself at 4:30 PM ET (or ~10:30 AM on early-slate days). See social/README.md.
 SendUserFile both PNGs and logs/D.md (proactive) + 3–5 line summary of storylines; list sources used.

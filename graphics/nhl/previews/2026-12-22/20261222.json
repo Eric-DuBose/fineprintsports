@@ -1,0 +1,37 @@
+{
+ "game_id": 20261222,
+ "date": "2026-12-22",
+ "game": "roundup",
+ "start_utc": "2026-12-23 00:00:00+00:00",
+ "posts": [
+  {
+   "png": "out/preview/2026-12-22_roundup/cards/roundup_1.png",
+   "text": "The rest of tonight's NHL games: Boston at NY Islanders, Buffalo at Pittsburgh, Montreal at Columbus, Toronto at Detroit, Calgary at Dallas, Vegas at Anaheim.\n#NHL",
+   "text_bsky": "The rest of tonight's NHL games: Boston at NY Islanders, Buffalo at Pittsburgh, Montreal at Columbus, Toronto at Detroit, Calgary at Dallas, Vegas at Anaheim.\n#NHL",
+   "alt": "Boston at NY Islanders, 7:00 PM ET: our pick Boston 52%, projected final NY Islanders 2, Boston 3. Buffalo at Pittsburgh, 7:00 PM ET: our pick Pittsburgh 51%, projected final Pittsburgh 3, Buffalo 2.",
+   "more": [
+    [
+     "out/preview/2026-12-22_roundup/cards/roundup_2.png",
+     "Montreal at Columbus, 7:00 PM ET: our pick Montreal 60%, projected final Columbus 2, Montreal 3. Toronto at Detroit, 7:00 PM ET: our pick Detroit 65%, projected final Detroit 3, Toronto 2."
+    ],
+    [
+     "out/preview/2026-12-22_roundup/cards/roundup_3.png",
+     "Calgary at Dallas, 8:00 PM ET: our pick Dallas 64%, projected final Dallas 3, Calgary 2. Vegas at Anaheim, 9:30 PM ET: our pick Vegas 54%, projected final Anaheim 2, Vegas 3."
+    ]
+   ]
+  }
+ ],
+ "built_utc": "2026-12-22T21:38:28.440776+00:00",
+ "status": "auto",
+ "needs_review": [],
+ "facts": {
+  "games": [
+   "BOS@NYI",
+   "BUF@PIT",
+   "MTL@CBJ",
+   "TOR@DET",
+   "CGY@DAL",
+   "VGK@ANA"
+  ]
+ }
+}

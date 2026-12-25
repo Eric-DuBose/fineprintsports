@@ -17,6 +17,11 @@ period 0.6462 to 0.6258) and smallest in the last five minutes (0.2092 to 0.2082
 History: the review found v0 equal to a score-and-time baseline and its skater term overstated late power plays. v1
 (December 9) separated pulled goalies from power plays. v2 adds the pregame prior.
 
+## Puck-drop number on the recap (December 2026)
+For games from the date in `nhl/game/card_prior.py` on, the recap starts from the win chance the Tonight card posted
+(pregame model 2, version 3.1) in place of `pregame.py`. The weights above are unchanged and still fit on version 2
+chances. With no card number it falls back to version 2. Check: `nhl/review/recap_prior_review.py`.
+
 ## What it feeds
 The recap's swing chart (its "Puck drop" row is the pregame chance) and its per-goal numbers, the "big moments" list
 (penalties that move the chance by 4 points or more, at most three), the losing team's peak win chance in the automatic

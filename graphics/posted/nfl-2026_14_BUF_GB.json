@@ -1,0 +1,12 @@
+{
+  "x": "https://x.com/i/status/2132339010018083317",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4m5jh574p2r",
+  "updated_at": "2026-12-14T04:56:53.820238+00:00",
+  "copy_editor": {
+    "verdict": "PASS",
+    "problems": [],
+    "before": "Bills 40, Packers 37\n\nBuffalo's win chance hit 6%. The Bills won anyway. The biggest swing was a DJ Moore catch, and he had lost a fumble in the game's first minute.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #BillsMafia #GoPackGo",
+    "after": "Bills 40, Packers 37\n\nBuffalo's win chance hit 6%. The Bills won anyway. The biggest swing was a DJ Moore catch, and he had lost a fumble in the game's first minute.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #BillsMafia #GoPackGo",
+    "model": "claude-sonnet-5-5"
+  }
+}

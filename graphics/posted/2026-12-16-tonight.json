@@ -1,0 +1,12 @@
+{
+  "x": "https://x.com/i/status/2133314924575072533",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4sw7qfbyz2c",
+  "updated_at": "2026-12-16T21:34:50.197604+00:00",
+  "copy_editor": {
+    "verdict": "PASS",
+    "problems": [],
+    "before": "NHL tonight: 4 games, Wednesday Dec 16\n\nGame of the Night: The Rangers have won 3 straight and hold 3rd in the Metro. One point in Philadelphia keeps them there for now.\n\nTonight's Fine Print ⬇️\n#FinePrintSports #NHL #NYR #LetsGoFlyers",
+    "after": "NHL tonight: 4 games, Wednesday Dec 16\n\nGame of the Night: The Rangers have won 3 straight and hold 3rd in the Metro. One point in Philadelphia keeps them there for now.\n\nTonight's Fine Print ⬇️\n#FinePrintSports #NHL #NYR #LetsGoFlyers",
+    "model": "claude-sonnet-5-5"
+  }
+}

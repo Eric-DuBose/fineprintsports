@@ -1,0 +1,12 @@
+{
+  "x": "https://x.com/i/status/2132597351575674915",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4nwv356pr2l",
+  "updated_at": "2026-12-14T22:03:27.235405+00:00",
+  "copy_editor": {
+    "verdict": "PASS",
+    "problems": [],
+    "before": "NBA tonight: 11 games, Monday Dec 14\n\nThe Rockets have won 8 of their last 10 and come in at 19-6. The Knicks, at 13-12, visit at 8:30 ET.\n\n#FinePrintSports #NBA #NewYorkForever #AllFire",
+    "after": "NBA tonight: 11 games, Monday Dec 14\n\nThe Rockets have won 8 of their last 10 and come in at 19-6. The Knicks, at 13-12, visit at 8:30 ET.\n\n#FinePrintSports #NBA #NewYorkForever #AllFire",
+    "model": "claude-sonnet-5-5"
+  }
+}

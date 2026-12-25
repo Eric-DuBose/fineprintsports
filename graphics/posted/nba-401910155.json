@@ -1,0 +1,12 @@
+{
+  "x": "https://x.com/i/status/2134841466744680898",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n55j6hlzsg2v",
+  "updated_at": "2026-12-21T02:40:45.621246+00:00",
+  "copy_editor": {
+    "verdict": "PASS",
+    "problems": [],
+    "before": "Spurs 109, Pelicans 96\n\nOur model never had the Spurs' win chance below 59% in this game. Victor Wembanyama: 27 points, 12 rebounds.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #PorVida #Pelicans",
+    "after": "Spurs 109, Pelicans 96\n\nOur model never had the Spurs' win chance below 59% in this game. Victor Wembanyama: 27 points, 12 rebounds.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #PorVida #Pelicans",
+    "model": "claude-sonnet-5-5"
+  }
+}

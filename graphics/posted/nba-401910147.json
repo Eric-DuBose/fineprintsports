@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2134493491765899492",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n533vxkkd22n",
+  "updated_at": "2026-12-20T03:38:02.323673+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "The story repeats the deck and graphic almost word for word and leads with a weak, jargon-adjacent stat (win chance never below 63%) that is just the pregame number. It also gives no new hook.",
+      "The graphic's own kicker already says Flagg scored 48, so the story line repeats the headline material instead of giving a reason to open it.",
+      "Better hook is checkable in the facts: Dallas opened with an 11-0 run, and Flagg's 48 came with Kyrie Irving and P.J. Washington out."
+    ],
+    "before": "Mavericks 128, Bulls 107\n\nDallas's win chance never dropped below 63%. Cooper Flagg finished with 48 points and 8 assists.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #MFFL #SeeRed",
+    "after": "Mavericks 128, Bulls 107\n\nCooper Flagg had 48 points and 8 assists with Kyrie Irving and P.J. Washington out. Dallas opened with an 11-0 run and led the rest of the way.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #MFFL #SeeRed",
+    "model": "claude-sonnet-5-5"
+  }
+}

@@ -1,0 +1,111 @@
+{
+ "text": "Celtics 134, Wizards 103\n\nBoston went on a 16-0 run in the second quarter, its biggest of the night. Derrick White finished with 9 assists.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #DifferentHere #ForTheDistrict",
+ "alt": "The Fine Print NBA recap: Celtics 134, Wizards 103. Win-chance chart with the biggest swings, how rare the game was this season, every shot in order by quarter, deserved-to-win from shot quality, and each team's rotation. Boston led 71-47 at halftime after a 16-0 run in the second quarter. Derrick White had 23 points and 9 assists, and Baylor Scheierman had 25 points and 14 rebounds.",
+ "gotn": false,
+ "facts": {
+  "game": "401910107",
+  "date": "2026-12-14",
+  "score": {
+   "BOS": 134,
+   "WSH": 103
+  },
+  "pregame_home": 0.7,
+  "pregame_margin_home": 6,
+  "pregame_injuries": {
+   "BOS": [
+    [
+     "Paul George",
+     "out",
+     1
+    ],
+    [
+     "Payton Pritchard",
+     "out",
+     1
+    ],
+    [
+     "Neemias Queta",
+     "out",
+     1
+    ]
+   ],
+   "WSH": [
+    [
+     "Justin Champagnie",
+     "out",
+     1
+    ]
+   ]
+  },
+  "low": [
+   0.6992471289130179,
+   "Q1 10:55",
+   0
+  ],
+  "four_factors": {
+   "efg": 25.69719734007544,
+   "tovr": 1.5969348528801657,
+   "orbr": 3.2587678881022963,
+   "ftr": -2.713925247067724
+  },
+  "fine_print_margin": {
+   "team": "BOS",
+   "points": 3.0
+  },
+  "luck3": {
+   "BOS": 19.0394897592526,
+   "WSH": -7.582572763205178
+  },
+  "luckft": {
+   "BOS": -1.5054376575066009,
+   "WSH": 1.1325355756335647
+  },
+  "win": "BOS",
+  "lose": "WSH",
+  "nick": {
+   "BOS": "Celtics",
+   "WSH": "Wizards"
+  },
+  "gotn": false,
+  "records": {
+   "BOS": "18-8",
+   "WSH": "9-17"
+  },
+  "line_scores": {
+   "BOS": "40|31|33|30",
+   "WSH": "22|25|29|27"
+  },
+  "biggest_runs": [
+   "16-0 BOS Q2 9:21 to Q2 5:59",
+   "11-0 BOS Q3 11:32 to Q3 9:44",
+   "10-0 BOS Q1 8:49 to Q1 7:18"
+  ],
+  "cold_spells": {
+   "BOS": [
+    3,
+    "Q1 0:33",
+    "Q1 0:12"
+   ],
+   "WSH": [
+    7,
+    "Q3 4:41",
+    "Q3 2:23"
+   ]
+  },
+  "expected_points": {
+   "BOS": 111.0,
+   "WSH": 108.1
+  },
+  "rarity_top_pct": {
+   "p_low": 91.1,
+   "p_late": 94.1,
+   "p_big": 94.6,
+   "p_swing": 97.3
+  },
+  "deck": "Boston led 71-47 at halftime after a 16-0 run in the second quarter. Derrick White had 23 points and 9 assists, and Baylor Scheierman had 25 points and 14 rebounds.",
+  "kicker": "A 16-0 second-quarter run decided it"
+ },
+ "headline": "Celtics 134, Wizards 103",
+ "png": "NBA Recap WSH at BOS.png",
+ "status": "held: fits on the page"
+}

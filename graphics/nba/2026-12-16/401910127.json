@@ -1,0 +1,100 @@
+{
+ "text": "Thunder 113, Kings 102\n\nOklahoma City was a 77% chance before tip, with Chet Holmgren and Jalen Williams out. Aday Mara had 21 points and 8 rebounds.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #ThunderUp #LightTheBeam",
+ "alt": "The Fine Print NBA recap: Thunder 113, Kings 102. Win-chance chart with the biggest swings, how rare the game was this season, every shot in order by quarter, deserved-to-win from shot quality, and each team's rotation. Oklahoma City scored 33 in the third quarter, including a 13-0 run, and Shai Gilgeous-Alexander had 27 points and 5 assists. Its win chance had dipped to 58% while trailing by 5 in the second quarter.",
+ "gotn": false,
+ "facts": {
+  "game": "401910127",
+  "date": "2026-12-16",
+  "score": {
+   "OKC": 113,
+   "SAC": 102
+  },
+  "pregame_home": 0.77,
+  "pregame_margin_home": 8,
+  "pregame_injuries": {
+   "OKC": [
+    [
+     "Chet Holmgren",
+     "out",
+     2
+    ],
+    [
+     "Jalen Williams",
+     "out",
+     1
+    ]
+   ],
+   "SAC": []
+  },
+  "low": [
+   0.582995531713062,
+   "Q2 10:31",
+   -5
+  ],
+  "four_factors": {
+   "efg": 1.6483526915248357,
+   "tovr": 8.032876688338845,
+   "orbr": 0.19860743070104886,
+   "ftr": 1.2968423507201652
+  },
+  "fine_print_margin": {
+   "team": "OKC",
+   "points": 22.4
+  },
+  "luck3": {
+   "OKC": -13.256138355522847,
+   "SAC": -0.1916772596507652
+  },
+  "luckft": {
+   "OKC": -2.1625442970916,
+   "SAC": 1.0628324730876137
+  },
+  "win": "OKC",
+  "lose": "SAC",
+  "nick": {
+   "OKC": "Thunder",
+   "SAC": "Kings"
+  },
+  "gotn": false,
+  "records": {
+   "OKC": "14-12",
+   "SAC": "3-22"
+  },
+  "line_scores": {
+   "OKC": "26|30|33|24",
+   "SAC": "25|22|22|33"
+  },
+  "biggest_runs": [
+   "13-0 OKC Q3 10:42 to Q3 7:25",
+   "10-0 OKC Q3 3:42 to Q3 2:10",
+   "10-0 SAC Q4 2:50 to Q4 0:22"
+  ],
+  "cold_spells": {
+   "OKC": [
+    5,
+    "Q1 4:56",
+    "Q1 2:36"
+   ],
+   "SAC": [
+    8,
+    "Q2 2:36",
+    "Q3 11:43"
+   ]
+  },
+  "expected_points": {
+   "OKC": 125.4,
+   "SAC": 103.0
+  },
+  "rarity_top_pct": {
+   "p_low": 83.7,
+   "p_late": 84.7,
+   "p_big": 64.1,
+   "p_swing": 77.6
+  },
+  "deck": "Oklahoma City scored 33 in the third quarter, including a 13-0 run, and Shai Gilgeous-Alexander had 27 points and 5 assists. Its win chance had dipped to 58% while trailing by 5 in the second quarter.",
+  "kicker": "Thunder's 13-0 third-quarter run decided it"
+ },
+ "headline": "Thunder 113, Kings 102",
+ "png": "NBA Recap SAC at OKC.png",
+ "status": "skipped: too old to post (Eric, Dec 18)"
+}

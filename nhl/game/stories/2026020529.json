@@ -1,0 +1,25 @@
+{
+ "fine_print": "Toronto had the better even-strength chances, 2.35 expected goals (xG) to Anaheim's 1.51. Anaheim's total xG edge, 3.24 to 2.71, came from situations other than 5-on-5: 1.73 to 0.36.",
+ "vt": "Replaying every shot at league-average goaltending, Anaheim wins 52.2% of the time. Anaheim scored four on 3.24 expected goals, and Bobrovsky ran -1.13 goals saved above expected.",
+ "post": "Toronto's win chance hit 71% with 0:30 left in the first. Anaheim still won. Leo Carlsson scored twice. The graphic shows who had better chances.",
+ "alt": "Recap graphic for Anaheim 4, Toronto 3. Toronto's win chance peaked at 71% with 0:30 left in the first. Shots on goal were 33-23 for Anaheim. Expected goals were 3.24 for Anaheim and 2.71 for Toronto, but at 5-on-5 Toronto led 2.35 to 1.51. Deserve to Win gives Anaheim 52.2%. Callouts cover Bobrovsky at -1.13 goals saved above expected and Leo Carlsson's Game Score of 3.08.",
+ "calls": [
+  [
+   "71%",
+   "Toronto's peak win chance, with 0:30 left in the first"
+  ],
+  [
+   "2.35",
+   "Toronto's expected goals at 5-on-5, to Anaheim's 1.51"
+  ],
+  [
+   "-1.13",
+   "Bobrovsky's goals saved above expected, on 33 shots"
+  ],
+  [
+   "3.08",
+   "Game Score for Leo Carlsson, two goals and an assist"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

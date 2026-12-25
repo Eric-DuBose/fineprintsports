@@ -1,0 +1,101 @@
+{
+ "text": "Hornets 107, 76ers 96\n\nCharlotte's win chance bottomed out at 32% in the first quarter. Then Coby White scored 10 of the Hornets' final 12 points.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #HiveMentality #MadeForThis",
+ "alt": "The Fine Print NBA recap: Hornets 107, 76ers 96. Win-chance chart with the biggest swings, how rare the game was this season, every shot in order by quarter, deserved-to-win from shot quality, and each team's rotation. Our model gave Charlotte a 60% chance before tip, and it fell to 32% when the Hornets were down 10 in the first quarter. Coby White scored 10 of Charlotte's last 12 points.",
+ "gotn": false,
+ "facts": {
+  "game": "401910159",
+  "date": "2026-12-21",
+  "score": {
+   "CHA": 107,
+   "PHI": 96
+  },
+  "pregame_home": 0.6,
+  "pregame_margin_home": 3,
+  "pregame_injuries": {
+   "CHA": [
+    [
+     "Kon Knueppel",
+     "out",
+     1
+    ]
+   ],
+   "PHI": [
+    [
+     "Joel Embiid",
+     "out",
+     3
+    ]
+   ]
+  },
+  "low": [
+   0.32459717413828965,
+   "Q1 6:06",
+   -10
+  ],
+  "four_factors": {
+   "efg": 10.833219141531059,
+   "tovr": -14.02323571652249,
+   "orbr": 12.998097165339182,
+   "ftr": -2.4762946450653343
+  },
+  "fine_print_margin": {
+   "team": "PHI",
+   "points": 2.4
+  },
+  "luck3": {
+   "CHA": 7.645646956142265,
+   "PHI": -2.2198185842087206
+  },
+  "luckft": {
+   "CHA": -3.4589696931045406,
+   "PHI": -3.138181817227455
+  },
+  "win": "CHA",
+  "lose": "PHI",
+  "nick": {
+   "CHA": "Hornets",
+   "PHI": "76ers"
+  },
+  "gotn": false,
+  "records": {
+   "CHA": "10-18",
+   "PHI": "19-10"
+  },
+  "line_scores": {
+   "CHA": "27|34|26|20",
+   "PHI": "30|25|16|25"
+  },
+  "biggest_runs": [
+   "11-0 PHI Q4 11:24 to Q4 7:30",
+   "8-0 PHI Q1 11:22 to Q1 10:09",
+   "8-0 CHA Q3 5:42 to Q3 4:33"
+  ],
+  "cold_spells": {
+   "CHA": [
+    4,
+    "Q1 9:05",
+    "Q1 8:41"
+   ],
+   "PHI": [
+    10,
+    "Q3 6:06",
+    "Q3 0:32"
+   ]
+  },
+  "expected_points": {
+   "CHA": 102.2,
+   "PHI": 104.6
+  },
+  "rarity_top_pct": {
+   "p_low": 47.5,
+   "p_late": 46.6,
+   "p_big": 62.5,
+   "p_swing": 41.0
+  },
+  "deck": "Our model gave Charlotte a 60% chance before tip, and it fell to 32% when the Hornets were down 10 in the first quarter. Coby White scored 10 of Charlotte's last 12 points.",
+  "kicker": "Coby White: 10 of Charlotte's last 12 points"
+ },
+ "headline": "Hornets 107, 76ers 96",
+ "png": "NBA Recap PHI at CHA.png",
+ "status": "auto"
+}

@@ -1,0 +1,11 @@
+---
+// Cap section, for every sport whose registry entry lists "cap" in app.deep (src/data/sports.ts).
+import Sport from "../../layouts/Sport.astro";
+import { SPORTS, DEEP, type Sport as S } from "../../data/sports";
+
+export function getStaticPaths() {
+  return SPORTS.filter((s) => s.app?.deep?.includes("cap")).map((s) => ({ params: { sport: s.slug }, props: { s } }));
+}
+const { s } = Astro.props as { s: S };
+---
+<Sport s={s} section="cap" view="cap" title={`${s.name}: ${DEEP.cap.title}`} description={DEEP.cap.description} />

@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2132678536146141337",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4oivwwed52z",
+  "updated_at": "2026-12-15T03:26:03.876783+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Second sentence is vague filler ('Open the graphic to see why Montréal's chances counted for more') and 'chances counted for more' hints at an unstated model idea.",
+      "Hashtag #LetsGoOilers in the foot is a fan hashtag, not an official team tag, and the winner is Montréal (foot is added by code, flag for follow-up).",
+      "Hook is true (59% offensive-zone time) but 'still lost' leans toward implying Edmonton deserved better; add a concrete, checkable detail instead: Montréal scored on 2 of 3 power plays and led 4-1 by the 2nd period."
+    ],
+    "before": "Game of the Night: Canadiens 4, Oilers 1\n\nEdmonton had 59% of the offensive-zone time and still lost. Open the graphic to see why Montréal's chances counted for more.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #LetsGoOilers",
+    "after": "Game of the Night: Canadiens 4, Oilers 1\n\nEdmonton held 59% of the offensive-zone time. Montréal scored on 2 of its 3 power plays and Dobes made 19 saves on 20 shots.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #LetsGoOilers",
+    "model": "claude-sonnet-5-5"
+  }
+}

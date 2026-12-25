@@ -1,0 +1,25 @@
+{
+ "fine_print": "Dallas outshot Winnipeg 38-26 and scored 5 goals on 5.11 expected goals. Winnipeg's 3 goals came on 2.01 expected, and Dallas goalie C. DeSmith finished at -0.99 goals saved above expected.",
+ "vt": "Replaying every shot at league-average goaltending, Dallas wins 84.6% of the time. Winnipeg scored 3 on 2.01 expected, so the 5-3 score ended closer than the chances did.",
+ "post": "Winnipeg's best win chance all game was 29%. Dallas's goalie allowed more goals than expected. The graphic shows the shots behind that.",
+ "alt": "Recap graphic for Dallas 5, Winnipeg 3. The Deserve to Win meter shows Dallas at 84.6% and Winnipeg at 15.4%. Shots on goal were 38-26 for Dallas, and expected goals were 5.11 to 2.01. Dallas goalie C. DeSmith finished at -0.99 goals saved above expected. Winnipeg's highest win chance was 29%, at 10:06 left in the first period.",
+ "calls": [
+  [
+   "38-26",
+   "Shots on goal, Dallas over Winnipeg"
+  ],
+  [
+   "-0.99",
+   "Goals saved above expected for Dallas goalie C. DeSmith"
+  ],
+  [
+   "29%",
+   "Winnipeg's highest win chance, at 10:06 left in the first"
+  ],
+  [
+   "2.78",
+   "Game Score for Jamie Benn, 2 goals and an assist"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

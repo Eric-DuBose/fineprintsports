@@ -1,0 +1,135 @@
+{
+ "text": "Timberwolves 104, Bucks 96\n\nMinnesota's win chance fell to 66% in the second quarter. Rudy Gobert finished it at the free throw line.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #TakeRoot #FearTheDeer",
+ "alt": "The Fine Print NBA recap: Timberwolves 104, Bucks 96. Win-chance chart with the biggest swings, how rare the game was this season, how often each team wins with average shooting, how rare the game was, a court map of where the points came from, and each team's rotation. Rudy Gobert made Minnesota's last three points, all free throws, in a 104-96 win. Minnesota's chance bottomed at 66%, down 4 in the second, and Milwaukee had a 16% pregame chance.",
+ "gotn": false,
+ "facts": {
+  "game": "401910181",
+  "date": "2026-12-23",
+  "score": {
+   "MIL": 96,
+   "MIN": 104
+  },
+  "pregame_home": 0.16,
+  "pregame_margin_home": -11,
+  "pregame_injuries": {
+   "MIL": [
+    [
+     "Tyler Herro",
+     "out",
+     2
+    ],
+    [
+     "Jaime Jaquez Jr.",
+     "out",
+     1
+    ],
+    [
+     "Myles Turner",
+     "out",
+     1
+    ]
+   ],
+   "MIN": [
+    [
+     "Anthony Edwards",
+     "out",
+     2
+    ]
+   ]
+  },
+  "low": [
+   0.6599681025253497,
+   "Q2 4:34",
+   4
+  ],
+  "four_factors": {
+   "efg": 12.705590532070847,
+   "tovr": -0.18350979252407779,
+   "orbr": 0.557431408217402,
+   "ftr": -0.3566581805626633
+  },
+  "fine_print_margin": {
+   "team": "MIN",
+   "points": 0.1
+  },
+  "luck3": {
+   "MIL": -15.703488372093023,
+   "MIN": -12.50072674418605
+  },
+  "luckft": {
+   "MIL": 0.14229224621961123,
+   "MIN": -4.7698539491384455
+  },
+  "win": "MIN",
+  "lose": "MIL",
+  "how_rare": {
+   "p_low": "Timberwolves down 4 with 4:34 left in the second. Biggest deficit: 5, in the first.",
+   "p_late": "Timberwolves up 12 with 5:00 left. Bucks got no closer than 5.",
+   "p_big": "Rudy Gobert missed a flagrant free throw with 9:30 left in the first. Timberwolves: 79% to 87%.",
+   "p_swing": "12 lead changes and 5 ties. Timberwolves led for 32 of 48 minutes."
+  },
+  "nick": {
+   "MIL": "Bucks",
+   "MIN": "Timberwolves"
+  },
+  "gotn": false,
+  "records": {
+   "MIL": "5-27",
+   "MIN": "21-10"
+  },
+  "line_scores": {
+   "MIL": "31|16|24|25",
+   "MIN": "28|23|35|18"
+  },
+  "biggest_runs": [
+   "9-0 MIN Q2 3:33 to Q2 0:28",
+   "7-0 MIN Q3 10:56 to Q3 9:32",
+   "6-0 MIL Q3 4:30 to Q3 3:50"
+  ],
+  "cold_spells": {
+   "MIL": [
+    6,
+    "Q2 2:50",
+    "Q2 0:37"
+   ],
+   "MIN": [
+    4,
+    "Q2 9:34",
+    "Q2 7:59"
+   ]
+  },
+  "expected_points": {
+   "MIL": 112.9,
+   "MIN": 113.0
+  },
+  "rarity_top_pct": {
+   "p_low": 89.5,
+   "p_late": 50.7,
+   "p_big": 84.3,
+   "p_swing": 72.3
+  },
+  "deck": "Rudy Gobert made Minnesota's last three points, all free throws, in a 104-96 win. Minnesota's chance bottomed at 66%, down 4 in the second, and Milwaukee had a 16% pregame chance.",
+  "kicker": "Gobert's last three points were free throws"
+ },
+ "headline": "Timberwolves 104, Bucks 96",
+ "png": "NBA Recap MIN at MIL.png",
+ "status": "auto",
+ "cards": [
+  {
+   "png": "cards/401910181_1.png",
+   "alt": "Timberwolves 104, Bucks 96. Rudy Gobert made Minnesota's last three points, all free throws, in a 104-96 win. Minnesota's chance bottomed at 66%, down 4 in the second, and Milwaukee had a 16% pregame chance. Win chance by minute, Timberwolves low 66%. Deserved to win: Even A toss-up if both teams shot at average rates. Expected: even. Final: Timberwolves by 8. Best games: Rudy Gobert 23 pts, 18 reb, 3 ast; Kel'el Ware 19 pts, 19 reb, 1 ast."
+  },
+  {
+   "png": "cards/401910181_2.png",
+   "alt": "Timberwolves 104, Bucks 96. Court map of where the points came from. Timberwolves: at the rim 50, other twos 16, corner threes 9, other threes 18, free throws 11. Bucks: at the rim 44, other twos 12, corner threes 9, other threes 18, free throws 13."
+  },
+  {
+   "png": "cards/401910181_3.png",
+   "alt": "Timberwolves 104, Bucks 96. The four biggest swings, with the Timberwolves win chance before and after: Q1 9:30, Rudy Gobert misses free throw flagrant 1 of 2, 79% to 87%; Q1 2:06, Bones Hyland makes a 27-foot three, 72% to 76%; Q2 6:22, Brayden Burries makes a 27-foot three, 79% to 75%; Q2 3:33, Jonathan Kuminga makes a 25-foot three, 68% to 73%."
+  },
+  {
+   "png": "cards/401910181_4.png",
+   "alt": "Timberwolves 104, Bucks 96. Deserved to win: Even A toss-up if both teams shot at average rates. Expected: even. Final: Timberwolves by 8. Expected points: Timberwolves 113, Bucks 113. 8-point shooting swing to the Timberwolves, smaller than in 58% of games."
+  }
+ ]
+}

@@ -1,0 +1,52 @@
+---
+// One layout for every sport section page: the site masthead and sport nav (Base), then this sport's section bar.
+// Data views render into <div id="app"> from /app/main.js, which reads /data/<sport>/ (built daily by scripts/build_live.py).
+import "../styles/app.css";
+import Base from "./Base.astro";
+import { type Sport, DEEP } from "../data/sports";
+import { MODELS } from "../data/models.mjs";
+
+interface Props {
+  s: Sport;
+  section: "today" | "previews" | "games" | "teams" | "players" | "standings" | "playoffs" | "metrics" | "cap" | "models" | "graphics";
+  title: string;
+  description?: string;
+  view?: string; // the app view to draw; omit for pages that render their own content (models, graphics)
+}
+const { s, section, title, description, view } = Astro.props;
+const sectionsFor = (s: Sport) => [
+  ...(s.app
+    ? [
+        ["today", s.app.today, `/${s.slug}/`],
+        ["previews", "Previews", `/${s.slug}/previews/`],
+        ["games", "Games", `/${s.slug}/games/`],
+        ["teams", "Teams", `/${s.slug}/teams/`],
+        ...(s.app.deep?.includes("players") ? [["players", DEEP.players.label, `/${s.slug}/players/`]] : []),
+        ["standings", "Standings", `/${s.slug}/standings/`],
+        ...(s.app.deep ?? []).filter((k) => k !== "players").map((k) => [k, DEEP[k].label, `/${s.slug}/${k}/`]),
+      ]
+    : []),
+  ...(MODELS[s.slug] ? [["models", "Models", `/${s.slug}/models/`]] : []),
+  ["graphics", "Posted graphics", `/${s.slug}/graphics/`],
+];
+const links = sectionsFor(s);
+---
+<Base title={title} description={description ?? s.blurb} active={s.slug}>
+  <div class="sportbar" slot="bar">
+    <div class="wrap">
+      <a class="who" href={`/${s.slug}/`}><img src={`/brand/${s.mark}.svg`} alt="" width="30" height="25" />{s.name}</a>
+      <nav aria-label={`${s.name} sections`}>
+        {links.map(([key, label, href]) => <a href={href} aria-current={key === section ? "page" : undefined}>{label}</a>)}
+      </nav>
+    </div>
+  </div>
+  {view ? (
+    <div class="wrap">
+      <div id="app" data-sport={s.slug} data-view={view} aria-busy="true" aria-live="polite"><p class="load">Loading the numbers…</p></div>
+      <noscript><p>These pages draw their charts and tables in your browser, so they need JavaScript. The <a href={`/${s.slug}/graphics/`}>posted graphics</a> and the <a href={`/${s.slug}/models/`}>models</a> work without it.</p></noscript>
+    </div>
+    <script type="module" src="/app/main.js" is:inline></script>
+  ) : (
+    <slot />
+  )}
+</Base>

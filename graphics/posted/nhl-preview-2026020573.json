@@ -1,0 +1,80 @@
+{
+  "x": [
+    "https://x.com/i/status/2134397113081692301",
+    "https://x.com/i/status/2134397117213106451",
+    "https://x.com/i/status/2134397121243852892",
+    "https://x.com/i/status/2134397125542982134"
+  ],
+  "x_done": true,
+  "bluesky": [
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n52gjacdg62z",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n52gjbware2c",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n52gjdjjiq2l",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n52gjf3p4o2d"
+  ],
+  "bsky_refs": [
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n52gjacdg62z",
+      "cid": "bafyreidspz5scrgprbnzkkujkrqsg3kibenfotvxloot2k4nbont4gvq6q"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n52gjbware2c",
+      "cid": "bafyreibjeo2toziepmxvqj7ilhle5avyaf6rne27dbcnb6eybz3gpxbn5q"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n52gjdjjiq2l",
+      "cid": "bafyreig2htvcqucf6g3dbea2grc6v7czuq6tq6p5ezrd6rbctjumvalmxm"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n52gjf3p4o2d",
+      "cid": "bafyreigjnuiq5uhcelgteo7sbpxn7f4v4zykf7cvbmm2s44trzjzb6qn2a"
+    }
+  ],
+  "bluesky_done": true,
+  "updated_at": "2026-12-19T21:15:11.729670+00:00",
+  "copy_editor": [
+    {
+      "verdict": "PASS",
+      "problems": [],
+      "before": "🧵 1/4\nMontreal at Minnesota, 7:00 PM ET at Grand Casino Arena. Minnesota is 19-0-6 when it scores first and has done it in 25 of 37 games. Montreal has scored first in 14 of 35.\n#GoHabsGo #MNWild #NHL",
+      "after": "🧵 1/4\nMontreal at Minnesota, 7:00 PM ET at Grand Casino Arena. Minnesota is 19-0-6 when it scores first and has done it in 25 of 37 games. Montreal has scored first in 14 of 35.\n#GoHabsGo #MNWild #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "PASS",
+      "problems": [],
+      "before": "🧵 2/4\nMontreal has been outscored by 17 in third periods, 31st in the NHL. Minnesota is +11, 5th. Montreal has also been given 19 more power plays against than it has drawn, 29th.\n#GoHabsGo #MNWild #NHL",
+      "after": "🧵 2/4\nMontreal has been outscored by 17 in third periods, 31st in the NHL. Minnesota is +11, 5th. Montreal has also been given 19 more power plays against than it has drawn, 29th.\n#GoHabsGo #MNWild #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "FIX",
+      "problems": [
+        "\"saves above average\" is not the stat on the graphic or in the facts, which call it saves vs. expected / goals saved above expected. Wording is off and unverifiable as written.",
+        "Story repeats the graphic's headline and subhead almost word for word (Minnesota 2nd in 5-on-5 goal share, Montreal 10th), which the rules say not to do.",
+        "Hook is generic (restating ranks). A true, checkable hook from the numbers is available: Minnesota has outscored teams 61% to 39% at 5-on-5 while the shot share is nearly even (53.0% vs 52.8%).",
+        "rewrite rejected: number 52.8 not in the caption, facts or alt text",
+        "rewrite rejected: number 61.1 not in the caption, facts or alt text",
+        "rewrite rejected: number 52.6 not in the caption, facts or alt text",
+        "Story says 'saves above average', but the graphic and alt text say saves versus expected. A fan could misread it.",
+        "Shot share ranks are right (MIN 6th, MTL 9th), but 'closer' is vague and the goalie line adds little.",
+        "Earlier rewrite used 52.8, 61.1 and 52.6, which the checker could not match to the caption, facts or alt text. Facts list them as 52.75, 61.15 and 52.63, so use only ranks from the caption and alt text."
+      ],
+      "before": "🧵 3/4\nMinnesota is 2nd in 5-on-5 goal share and Montreal 10th. Shot share is closer, Minnesota 6th and Montreal 9th. The goalies are close too: Minnesota 9th in saves above average, Montreal 10th.\n#GoHabsGo #MNWild #NHL",
+      "after": "🧵 3/4\n\nMinnesota is 2nd in 5-on-5 goal share and Montreal 10th. Shot share is much closer, 6th and 9th. Goalies are close too, Minnesota 9th and Montreal 10th in goals saved above expected.\n\n#GoHabsGo #MNWild #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "FIX",
+      "problems": [
+        "Story restates the graphic's subhead nearly word for word, so it adds no hook beyond the card.",
+        "\"Has scored on 27.6%\" is awkward, and \"at 63.2% in that stretch\" does not say what the 63.2% measures, so a casual fan has to guess.",
+        "The last sentence is a flat list of ranks with no point. It is checkable but gives a fan nothing to open the graphic for.",
+        "Graphic headline says 63% and the story says 63.2%, which is consistent but unnecessarily precise."
+      ],
+      "before": "🧵 4/4\nMontreal's power play is 29th this season but has scored on 27.6% over the last 10. Minnesota's kill is 23rd and at 63.2% in that stretch. Minnesota's power play is 10th, Montreal's kill 15th.\n#GoHabsGo #MNWild #NHL",
+      "after": "🧵 4/4\n\nMontreal's power play ranks 29th overall but has scored on 28% of its chances over the last 10 games. Minnesota's penalty kill has stopped just 63% in that span.\n\n#GoHabsGo #MNWild #NHL",
+      "model": "claude-sonnet-5-5"
+    }
+  ]
+}

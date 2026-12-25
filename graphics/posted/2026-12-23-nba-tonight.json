@@ -1,0 +1,20 @@
+{
+  "x": "https://x.com/i/status/2135858596722163840",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5ekzn2zbs2q",
+  "updated_at": "2026-12-23T22:02:29.429161+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Story says Phoenix hosts Indiana, but the graphic lists Indiana first and the alt text says 'Indiana at Phoenix', so the home team is fine. However, the story restates '15 games tonight', which the headline already says.",
+      "Records are repeated in a flat way with no hook. The graphic's most checkable hook is the 5-game win streak plus Devin Booker averaging 36 points in the last 5, which is on the graphic.",
+      "The hashtag '#YesCers' looks like a misspelling, not an official team tag, and '#SunsUp' is a fan tag. Foot is outside the story I can edit, so flagging it for the code or writer to check against the official tags.",
+      "rewrite rejected: number 36 not in the caption, facts or alt text",
+      "The earlier rewrite used Devin Booker's 36-point average. It appears in the graphic, but not in the caption, facts or alt text, so the code can't check it. Cut it.",
+      "The original story repeats '15 games' from the headline. Removed.",
+      "The sentence 'one of 15 games tonight' is clumsy. Simplified to the 5-game win streak and the matchup."
+    ],
+    "before": "NBA tonight: 15 games, Wednesday Dec 23\n\nThe Suns have won 5 straight and host the Pacers at 9:00 ET, one of 15 games tonight. Phoenix is 15-14, while Indiana is 12-17.\n\n#FinePrintSports #NBA #YesCers #SunsUp",
+    "after": "NBA tonight: 15 games, Wednesday Dec 23\n\nPhoenix has won 5 straight and hosts Indiana at 9:00 ET. The Suns are 15-14 and the Pacers are 12-17.\n\n#FinePrintSports #NBA #YesCers #SunsUp",
+    "model": "claude-sonnet-5-5"
+  }
+}

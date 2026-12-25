@@ -1,0 +1,23 @@
+{
+  "x": "https://x.com/i/status/2133582379864539484",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4urm4k57l2d",
+  "updated_at": "2026-12-17T15:17:36.169872+00:00",
+  "copy_editor": {
+    "verdict": "FAIL",
+    "problems": [
+      "\"Washington takes Montreal's playoff spot\" reads as settled and breaks the Oct-Dec positioning rule. It should say \"would\" and make clear it is the 3-2-1 view.",
+      "\"Philadelphia won its third straight and passed Pittsburgh for 6th in the Metro\" is true: the facts list a 3-game streak, the Rangers win and a 7th-to-6th move. But the second sentence is vague about which table is meant, so a casual fan can't tell it is the 3-2-1 view.",
+      "The hashtags include #ALLCAPS, which is not a team tag, and #LetsGoFlyers, #LetsGoPens and #GoHabsGo are fan hashtags rather than the official team tags. The foot should be checked against the official tags. The story line itself can't carry hashtags.",
+      "rewrite rejected: over length: 306 > 280",
+      "rewrite rejected: over 280 characters",
+      "Previous rewrite was over the 280-character limit and the story must be 200 characters or less.",
+      "\"Washington takes Montreal's playoff spot\" reads as settled in December. Playoff talk this early should be positioning, so use \"would\" and \"for now\" language.",
+      "Philadelphia's third straight win and its move past Pittsburgh into 6th are supported by the facts. Keep that hook.",
+      "rewrite rejected: over length: 286 > 280",
+      "rewrite rejected: over 280 characters"
+    ],
+    "before": "NHL standings through Dec 16\n\nPhiladelphia won its third straight and passed Pittsburgh for 6th in the Metro.\n\nWith regulation wins worth 3, Washington takes Montreal's playoff spot.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #LetsGoFlyers #LetsGoPens #ALLCAPS #GoHabsGo",
+    "after": "NHL standings through Dec 16\n\nCarolina leads the NHL with 55 points. Count a regulation win as 3 points and Washington would hold a playoff spot instead of Montreal.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #LetsGoFlyers #LetsGoPens #ALLCAPS #GoHabsGo",
+    "model": "claude-sonnet-5-5"
+  }
+}

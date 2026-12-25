@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2132295430788751623",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4lttt4azw2l",
+  "updated_at": "2026-12-14T02:03:44.753496+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "\"Will Cuylle's goal flipped it\" reads like a question on first pass because \"Will\" is his first name, and the tense is clumsy.",
+      "\"Flipped it\" overstates the moment: the goal tied the game at 1-1 and New York became the favorite at 56%.",
+      "The closer \"Open the graphic to see how even-strength play split\" is vague and filler, and \"even-strength\" is jargon-adjacent. The story line has no concrete hook beyond the 68% peak."
+    ],
+    "before": "Rangers 2, Blue Jackets 1\n\nColumbus had a 68% win chance late in the second. Will Cuylle's goal flipped it. Open the graphic to see how even-strength play split.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #CBJ #NYR",
+    "after": "Rangers 2, Blue Jackets 1\n\nColumbus's win chance hit 68% late in the second. Will Cuylle tied it seconds later, and New York outshot the Blue Jackets 32-22.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #CBJ #NYR",
+    "model": "claude-sonnet-5-5"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2135212039794810944",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5a3hkhmhz2v",
+  "updated_at": "2026-12-22T03:13:17.499901+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Story just restates the deck and the box score. It gives no hook for why to open the graphic.",
+      "\"Brooklyn had a 31% chance in the first quarter\" is vague. It is the winner's low point (31% at Q1 7:25, down 2), and a fan can't tell the Nets won from this line.",
+      "The stronger, checkable hook is in the graphic: Nets shot 41% to Portland's 38% but Portland had 12 more scoring chances, yet Brooklyn won by 17 after a 33-point third quarter."
+    ],
+    "before": "Nets 112, Trail Blazers 95\n\nBrooklyn had a 31% chance in the first quarter. Tyler Bilodeau had 19 points and Jordan Poole had 17.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #NetsWorld #RipCity",
+    "after": "Nets 112, Trail Blazers 95\n\nBrooklyn was down 2 early and had just a 31% chance at its low point. The Nets then outscored Portland 33-26 in the third quarter, and Tyler Bilodeau led them with 19 points.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #NetsWorld #RipCity",
+    "model": "claude-sonnet-5-5"
+  }
+}

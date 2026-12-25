@@ -1,0 +1,29 @@
+{
+  "x": [
+    "https://x.com/i/status/2132957640237920387"
+  ],
+  "x_done": true,
+  "bluesky": [
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4qgv4lm3b2j"
+  ],
+  "bsky_refs": [
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4qgv4lm3b2j",
+      "cid": "bafyreifop5x3vejdalkj7uo3uhmnbxewx4datu3yxcrssh3jjeordkjydy"
+    }
+  ],
+  "bluesky_done": true,
+  "updated_at": "2026-12-15T21:55:08.231860+00:00",
+  "copy_editor": [
+    {
+      "verdict": "FIX",
+      "problems": [
+        "The story lists six games, but this graphic (1 of 3) shows only Florida at Boston and Calgary at Buffalo. The other four games (Los Angeles at Detroit, Winnipeg at St. Louis, Seattle at Nashville, NY Islanders at Utah) are not in the facts, alt text or this graphic, so they can't be checked here.",
+        "The story is a flat list of games with no hook and no start time. Both games on this card start at 7:00 PM ET, which is checkable from the graphic."
+      ],
+      "before": "The rest of tonight's NHL games: Florida at Boston, Calgary at Buffalo, Los Angeles at Detroit, Winnipeg at St. Louis, Seattle at Nashville, NY Islanders at Utah.\n#NHL",
+      "after": "Two 7:00 PM ET games on this card: Florida at Boston and Calgary at Buffalo. Swipe for the rest of tonight's NHL slate.\n\n#NHL",
+      "model": "claude-sonnet-5-5"
+    }
+  ]
+}

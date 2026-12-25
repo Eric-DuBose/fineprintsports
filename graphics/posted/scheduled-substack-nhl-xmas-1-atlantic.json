@@ -1,0 +1,12 @@
+{
+  "x": "https://x.com/i/status/2136468437090148853",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5isgrrgqk2z",
+  "updated_at": "2026-12-25T14:25:45.487805+00:00",
+  "copy_editor": {
+    "verdict": "PASS",
+    "problems": [],
+    "before": "Christmas wishes for the Atlantic Division are live.\n\nNikita Kucherov has 39 points in 30 games, and he has asked Tampa Bay for a trade. Part 1 looks at what he wants and what he's worth, and grades all eight teams.\n\n#GoBolts #NHL",
+    "after": "Christmas wishes for the Atlantic Division are live.\n\nNikita Kucherov has 39 points in 30 games, and he has asked Tampa Bay for a trade. Part 1 looks at what he wants and what he's worth, and grades all eight teams.\n\n#GoBolts #NHL",
+    "model": "claude-sonnet-5-6"
+  }
+}

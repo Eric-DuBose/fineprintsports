@@ -6,13 +6,19 @@ on:
     inputs:
       game: { description: "Game id, e.g. 2026020516", required: true }
       date: { description: "Date (YYYY-MM-DD, ET)", required: true }
+      action: { description: "takedown = delete the thread; fix = correct one caption in place; scan = read back live posts since the date", type: choice, options: [takedown, fix, scan], default: takedown }
+      post: { description: "fix: which post in the thread (1 to 5)", default: "1" }
+      text: { description: "fix: the full new caption, \\n for a new line", default: "" }
+      run: { description: "fix: id of the NHL preview threads run that posted it (its cards are reused)", default: "" }
 
 permissions:
   contents: write
+  actions: read
 
 jobs:
   unpost:
     runs-on: ubuntu-latest
+    environment: social-post   # its secrets are read when the job starts, not when the run was queued
     timeout-minutes: 10
     concurrency:
       group: social-post        # X refresh tokens are single-use: never two posting jobs at once
@@ -25,30 +31,50 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -q requests==2.32.3 pillow==11.0.0 anthropic==2.17.0
-      - name: Delete the posts
+      - uses: actions/download-artifact@v4
+        if: inputs.action == 'fix'
+        with:
+          name: nhl-preview-${{ inputs.game }}
+          path: out/preview/
+          run-id: ${{ inputs.run }}
+          github-token: ${{ github.token }}
+      - name: Take down, fix or scan
         env:
           X_CLIENT_ID: ${{ secrets.X_CLIENT_ID }}
           X_CLIENT_SECRET: ${{ secrets.X_CLIENT_SECRET }}
           X_REFRESH_TOKEN: ${{ secrets.X_REFRESH_TOKEN }}
+          X_REFRESH_TOKEN_FRESH: ${{ secrets.X_REFRESH_TOKEN_FRESH }}   # newest copy, read when the job starts
           BSKY_HANDLE: ${{ secrets.BSKY_HANDLE }}
           BSKY_APP_PASSWORD: ${{ secrets.BSKY_APP_PASSWORD }}
           CAN_SAVE_TOKEN: ${{ secrets.GH_PAT != '' && '1' || '0' }}
           NEW_REFRESH_FILE: ${{ runner.temp }}/x_refresh
-        run: python social/unpost.py ${{ inputs.game }} ${{ inputs.date }}
+          X_SAVE_GH_TOKEN: ${{ secrets.GH_PAT }}   # saves X's new code the moment it is issued
+          ACTION: ${{ inputs.action }}
+          GAME: ${{ inputs.game }}
+          DATE: ${{ inputs.date }}
+          POST: ${{ inputs.post }}
+          FIX_TEXT: ${{ inputs.text }}
+        run: |
+          case "$ACTION" in
+            fix)  python social/fix_live.py "$GAME" "$POST" ;;
+            scan) python social/fix_live.py --scan "$DATE" ;;
+            *)    python social/unpost.py "$GAME" "$DATE" ;;
+          esac
       - name: Save X's new refresh token
         if: always()
         env:
           GH_TOKEN: ${{ secrets.GH_PAT }}
           F: ${{ runner.temp }}/x_refresh
-        run: |
-          if [ -s "$F" ]; then gh secret set X_REFRESH_TOKEN --repo "$GITHUB_REPOSITORY" < "$F"; echo "X token rotated and saved."; fi
-      - name: Record the take-down
+        run: bash social/save_x_token.sh "$F"
+      - name: Record the change
+        if: always()
         run: |
           git config user.name "fineprint-bot"
           git config user.email "actions@users.noreply.github.com"
+          git checkout -q -- social 2>/dev/null || true
           git add -A graphics/posted graphics/nhl/previews
           if ! git diff --cached --quiet; then
-            git commit -m "Took down nhl preview ${{ inputs.game }} [skip ci]"
+            git commit -m "NHL preview ${{ inputs.action }} ${{ inputs.game }} [skip ci]"
             ok=0
             for n in 1 2 3 4 5 6; do   # main moves fast (many workflows push); retry so a record is never lost
               if git pull --rebase --autostash origin main && git push origin HEAD:main; then ok=1; break; fi

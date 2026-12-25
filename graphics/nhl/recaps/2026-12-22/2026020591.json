@@ -1,0 +1,137 @@
+{
+ "text": "Islanders 5, Bruins 2\n\nNew York scored five times on 24 shots, and Boston had the slightly better chances. Open the graphic for the goalie numbers.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #NHLBruins #Isles",
+ "text_bsky": "Islanders 5, Bruins 2\n\nNew York scored five times on 24 shots, and Boston had the slightly better chances. Open the graphic for the goalie numbers.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #NHLBruins #Isles",
+ "alt": "Graphic for Islanders 5, Bruins 2. Shows the final score, New York's win chance after each goal (ending at 100%), and a Deserve to Win meter: Boston 51.6%, New York 48.4%, with a grid of simulated scores. Also a rink map of goals and chances, team chances table (xG Boston 2.33, New York 2.20), every shot in order, three stars, and both goalies. Swayman: 19 of 24 saves, 2.8 below expected.",
+ "game_id": "2026020591",
+ "png": "2026020591.png",
+ "facts": {
+  "game_id": 2026020591,
+  "final": "Bruins 2, Islanders 5",
+  "winner": "New York",
+  "loser": "Boston",
+  "home": "New York",
+  "away": "Boston",
+  "game_of_the_night": false,
+  "records_after": {
+   "Boston": "19-17-1, 39 pts",
+   "New York": "18-12-7, 43 pts"
+  },
+  "shots_on_goal": {
+   "Boston": 19,
+   "New York": 24
+  },
+  "unblocked_shots": {
+   "Boston": 32,
+   "New York": 36
+  },
+  "xg_no_empty_net": {
+   "Boston": 2.33,
+   "New York": 2.2
+  },
+  "empty_net_goals": {
+   "Boston": 0,
+   "New York": 0
+  },
+  "story_on_graphic": {
+   "headline": "The Islanders never trailed and led for 59 minutes",
+   "sentence": "The chances were nearly even, 2.33 xG to 2.20, and the Islanders scored five times on just 24 shots."
+  },
+  "xg_5v5": {
+   "Boston": 1.66,
+   "New York": 1.73
+  },
+  "deserve_to_win_pct": {
+   "Boston": 51.6,
+   "New York": 48.4
+  },
+  "pregame_win_chance_pct": {
+   "Boston": 50,
+   "New York": 50
+  },
+  "loser_never_topped_its_pregame_win_chance_pct": 49,
+  "win_chance_after_each_goal_home_pct": [
+   66,
+   79,
+   69,
+   87,
+   95,
+   93,
+   100
+  ],
+  "offensive_zone_time_pct": {
+   "Boston": 51,
+   "New York": 49
+  },
+  "faceoffs_won": {
+   "Boston": 22,
+   "New York": 29
+  },
+  "faceoff_impact_win_chance_points_to_away": -0.6,
+  "power_plays_goals": {
+   "Boston": "2 (1)",
+   "New York": "2 (2)"
+  },
+  "goalies": {
+   "NYI": [
+    {
+     "name": "S. Varlamov",
+     "saves": 17,
+     "shots": 19,
+     "gsax": 0.33,
+     "pctile_vs_nhl_starts": 56
+    }
+   ],
+   "BOS": [
+    {
+     "name": "J. Swayman",
+     "saves": 19,
+     "shots": 24,
+     "gsax": -2.8,
+     "pctile_vs_nhl_starts": 3
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Matthew Schaefer",
+    "team": "NYI",
+    "game_score": 2.37,
+    "line": "2 goals, 0.51 individual xG, 7 shots"
+   },
+   {
+    "name": "Simon Holmstrom",
+    "team": "NYI",
+    "game_score": 1.9,
+    "line": "1 goal, 1 assist, 0.31 individual xG, 4 shots"
+   },
+   {
+    "name": "Quinn Finley",
+    "team": "NYI",
+    "game_score": 1.51,
+    "line": "1 goal, 1 assist, 0.04 individual xG, 1 shot"
+   }
+  ]
+ },
+ "headline": "Islanders 5, Bruins 2",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude",
+ "cards": [
+  {
+   "png": "cards/2026020591_1.png",
+   "alt": "Islanders 5, Bruins 2. Deserve to win: Bruins, 52%, with every shot replayed at its chance of going in. Grid of how often each score came up."
+  },
+  {
+   "png": "cards/2026020591_2.png",
+   "alt": "Islanders 5, Bruins 2. Rink map of every goal and big chance. Goals: Schaefer (Islanders), 1st 0:54, 7 feet, 23% chance; Schaefer (PP) (Islanders), 1st 2:32, 43 feet, 6% chance; Peterka (Bruins), 2nd 0:07, 32 feet, 9% chance; MacLean (Islanders), 2nd 13:14, 5 feet, 72% chance; Finley (PP) (Islanders), 2nd 15:44, 19 feet, 4% chance; Zacha (PP) (Bruins), 3rd 6:13, 11 feet, 20% chance; Holmstrom (Islanders), 3rd 16:52, 7 feet, 6% chance."
+  },
+  {
+   "png": "cards/2026020591_3.png",
+   "alt": "Islanders 5, Bruins 2. The chances, Bruins then Islanders: xG (5-on-5) 1.66 to 1.73; xG (all) 2.33 to 2.20; Offensive zone 51.2% to 48.8%; Time in the lead 0:00 to 59:06; Best chances 4 to 2; Inner-slot shots 10 to 8; Power-play goals 1 for 2 to 2 for 2; Power-play xG 0.58 to 0.34; xG off faceoffs 0.14 to 0.17; Faceoffs won 22 (43%) to 29 (57%); Faceoff impact −0.6% to +0.6%."
+  },
+  {
+   "png": "cards/2026020591_4.png",
+   "alt": "Islanders 5, Bruins 2. Every unblocked shot in order by period: Bruins 32, Islanders 36, with goals, best chances and power plays marked, and the score and win chance after each goal."
+  }
+ ]
+}

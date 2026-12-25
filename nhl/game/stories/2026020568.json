@@ -1,0 +1,25 @@
+{
+ "fine_print": "Calgary held 58% of the offensive zone time and took 54 unblocked shots to Florida's 45. Florida still had the better chances, 4.47 expected goals to 3.49.",
+ "vt": "Replaying every shot at league-average goaltending, Florida wins 65.2% of the time. Calgary scored once on 3.49 expected goals, and Markstrom's 30 saves on 31 shots kept the gap at three.",
+ "post": "Calgary held 58% of offensive zone time and still lost. Open the graphic to see where Florida's chances came from.",
+ "alt": "Graphic for Florida 4, Calgary 1. The Deserve to Win meter shows Florida at 65.2% and Calgary at 34.8%. Four callouts: Calgary had 58% of offensive zone time, Calgary took 54 unblocked shot attempts to Florida's 45, Calgary's peak win chance was 25% with 15:42 left in the first period, and Florida goalie Jacob Markstrom ranked in the 96th percentile of NHL starts.",
+ "calls": [
+  [
+   "58%",
+   "Offensive zone time for Calgary"
+  ],
+  [
+   "54-45",
+   "Unblocked shot attempts, Calgary ahead of Florida"
+  ],
+  [
+   "25%",
+   "Calgary's peak win chance, at 15:42 of the first"
+  ],
+  [
+   "96th",
+   "Markstrom's game, percentile among NHL starts"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

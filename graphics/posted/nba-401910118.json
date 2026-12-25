@@ -1,0 +1,15 @@
+{
+  "x": "https://x.com/i/status/2133389128398000451",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4tgoybdz32z",
+  "updated_at": "2026-12-17T02:29:41.330515+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Brandon Miller's 13 rebounds appear nowhere in the facts, alt text or graphic. The rotation shows 23 points and 32 minutes but no rebound column, so the claim can't be checked and must be cut.",
+      "The first sentence repeats the graphic's own deck (29% with 1:57 left in the second quarter) and leaves out the payoff. A casual fan needs the comeback itself: Charlotte was down 8, then went on a 19-0 run."
+    ],
+    "before": "Hornets 109, Clippers 86\n\nCharlotte's win chance bottomed out at 29% with 1:57 left in the second quarter. Brandon Miller finished with 23 points and 13 rebounds.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #HiveMentality #ClipperNation",
+    "after": "Hornets 109, Clippers 86\n\nCharlotte trailed by 8 late in the second quarter and its win chance dropped to 29%. Then the Hornets ripped off a 19-0 run. Brandon Miller led them with 23 points.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #HiveMentality #ClipperNation",
+    "model": "claude-sonnet-5-5"
+  }
+}

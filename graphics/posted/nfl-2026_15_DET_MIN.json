@@ -1,0 +1,23 @@
+{
+  "x": "https://x.com/i/status/2134872536739422239",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n55q3aat6j2j",
+  "updated_at": "2026-12-21T04:44:13.463863+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Cousins' line (35 of 44, 3 touchdowns) is wrong: the graphic shows 35/44, 262 yds, 3 TD, 2 INT, and the facts file doesn't verify passing touchdowns, and the story leaves out the two interceptions, which are the reason he lost.",
+      "The story repeats the 29-point swing and the 'biggest snap' hero stat without saying what happened, and the 29% swing is the Lions' win-chance change on one play; the graphic's takeaway lists Reed's INT as 47% to 75% (28 points), so '29 points' is a mismatch with the displayed numbers.",
+      "'Moved Detroit's win chance 29 points' is a figure the casual fan can't check against the takeaway panel, which shows 47% to 75%.",
+      "rewrite rejected: over length: 288 > 280",
+      "rewrite rejected: number 262 not in the caption, facts or alt text",
+      "rewrite rejected: over 280 characters",
+      "Earlier rewrite was over length and used 262, which is not in the caption, facts or alt text.",
+      "Original story says Cousins hit 35 of 44 for 3 touchdowns. That is on the graphic but not in the facts or alt text, so a code check may flag it.",
+      "Original says the pick-six moved win chance 29 points. The graphic shows 47% to 75%, which is 28 points, while the 29% swing tile uses unrounded values. Using 47% to 75% avoids the mismatch.",
+      "Original does not mention the seven sacks, the strongest hook and the reason Detroit won despite Cousins' numbers."
+    ],
+    "before": "Lions 27, Vikings 24\n\nKirk Cousins hit 35 of 44 passes for 3 touchdowns and lost. D.J. Reed's 32-yard pick-six moved Detroit's win chance 29 points, the biggest snap of the game.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #OnePride #Skol",
+    "after": "Lions 27, Vikings 24\n\nDetroit sacked Kirk Cousins seven times and picked him off twice. Reed's 32-yard pick-six broke a 17-17 tie and took the Lions from 47% to 75% to win.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #OnePride #Skol",
+    "model": "claude-sonnet-5-5"
+  }
+}

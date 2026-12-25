@@ -1,0 +1,122 @@
+{
+ "game_id": 2026020531,
+ "date": "2026-12-14",
+ "game": "BUF@OTT",
+ "start_utc": "2026-12-14 19:00:00+00:00",
+ "posts": [
+  {
+   "png": "out/preview/2026-12-14_BUF_at_OTT/inventory/01_pick.png",
+   "text": "🧵 1/4\nBuffalo at Ottawa, 2:00 PM ET at Canadian Tire Centre. Ottawa is 11-0-1 in the game after a loss, best in the NHL, and Edmonton beat it 1-0 in overtime Saturday. Ottawa won 2-1 in Buffalo on Nov 4.\n#Sabrehood #GoSensGo #NHL",
+   "text_bsky": "🧵 1/4\nBuffalo at Ottawa, 2:00 PM ET at Canadian Tire Centre. Ottawa is 11-0-1 in the game after a loss, best in the NHL, and Edmonton beat it 1-0 in overtime Saturday. Ottawa won 2-1 in Buffalo on Nov 4.\n#Sabrehood #GoSensGo #NHL",
+   "alt": "Card showing the most likely final scores for Buffalo at Ottawa, with the Ottawa record of 11-0-1 in the game after a loss, best in the NHL."
+  },
+  {
+   "png": "out/preview/2026-12-14_BUF_at_OTT/inventory/08_little.png",
+   "text": "🧵 2/4\nOttawa has 11 wins after trailing, most in the NHL. Buffalo has lost 11 games after leading, 28th. Ottawa is 10-1-4 in one-goal games, 3rd best, and Buffalo is 6-3-5.\n#Sabrehood #GoSensGo #NHL",
+   "text_bsky": "🧵 2/4\nOttawa has 11 wins after trailing, most in the NHL. Buffalo has lost 11 games after leading, 28th. Ottawa is 10-1-4 in one-goal games, 3rd best, and Buffalo is 6-3-5.\n#Sabrehood #GoSensGo #NHL",
+   "alt": "Eight season stats with league ranks. Ottawa has 11 wins after trailing, 1st, and is 11-0-1 after a loss, 1st. Buffalo has lost 11 games after leading, 28th, and is 6-8-0 at home, 27th."
+  },
+  {
+   "png": "out/preview/2026-12-14_BUF_at_OTT/inventory/05_ladder.png",
+   "text": "🧵 3/4\nOttawa is 1st in the NHL in share of high-quality shots at 5-on-5 and 3rd in share of goals. Buffalo ranks 22nd in good looks and 11th in goals.\n#Sabrehood #GoSensGo #NHL",
+   "text_bsky": "🧵 3/4\nOttawa is 1st in the NHL in share of high-quality shots at 5-on-5 and 3rd in share of goals. Buffalo ranks 22nd in good looks and 11th in goals.\n#Sabrehood #GoSensGo #NHL",
+   "alt": "League ranks out of 32 for both teams. Ottawa is 14th in 5-on-5 shot share, 1st in high-quality shot share and 3rd in goal share. Buffalo is 19th, 22nd and 11th."
+  },
+  {
+   "png": "out/preview/2026-12-14_BUF_at_OTT/inventory/06_special.png",
+   "text": "🧵 4/4\nOttawa's power play is last in the NHL at 12.4%. Buffalo's is 30th at 15.3%. Over the last 10 games, Ottawa has killed 95% of its penalties and Buffalo 77%.\n#Sabrehood #GoSensGo #NHL",
+   "text_bsky": "🧵 4/4\nOttawa's power play is last in the NHL at 12.4%. Buffalo's is 30th at 15.3%. Over the last 10 games, Ottawa has killed 95% of its penalties and Buffalo 77%.\n#Sabrehood #GoSensGo #NHL",
+   "alt": "Each power play against the penalty kill it meets. Ottawa's power play ranks 32nd and Buffalo's 30th. Over the last 10, Ottawa has killed 95% of penalties and Buffalo 77%."
+  }
+ ],
+ "built_utc": "2026-12-14T16:17:45.751455+00:00",
+ "status": "auto",
+ "needs_review": [],
+ "facts": {
+  "pick": "OTT 64%",
+  "final": "3-2",
+  "model": "v3"
+ },
+ "copy": {
+  "day": "Mon Dec 14",
+  "through_day": 13,
+  "when": "Today · 2:00 PM ET · Ottawa · NHLN",
+  "headline": "Ottawa is 11-0-1 after a loss, best in NHL",
+  "storyline": "Edmonton beat Ottawa 1-0 in overtime Saturday, and no team has been better the game after a loss. Ottawa's power play is last in the NHL at 12.4%.",
+  "stakes": "Either result keeps Ottawa 1st in the Atlantic. Ottawa leads Buffalo by 15 points, and Buffalo has played 3 fewer games.",
+  "context": "<p>Ottawa is 6-3-1 in its last 10 and lost 1-0 in overtime to Edmonton Saturday after 4 straight wins.</p><p>Buffalo is 5-4-1 in its last 10 and beat Anaheim 3-2 in overtime Saturday.</p><p>Either result keeps Ottawa 1st in the Atlantic. Ottawa won 2-1 in Buffalo on Nov 4.</p>",
+  "headline_card": "Ottawa is 11-0-1 the game after a loss, best in the NHL",
+  "v2_pick_line": "Ottawa lost 1-0 in overtime to Edmonton Saturday, ending a 4-game win streak. Ottawa won the only meeting this season, 2-1 in Buffalo on Nov 4.",
+  "storyline_card": "Ottawa lost 1-0 in overtime to Edmonton Saturday, ending a 4-game win streak. Ottawa won the only meeting this season, 2-1 in Buffalo on Nov 4.",
+  "xg_title": "Both teams have outscored their chances lately",
+  "xg_line": "Over the last 10, Buffalo scored 3.6 a game on chances worth 3.21. Ottawa scored 3.2 on 2.93 and allowed 2.2 on chances against worth 2.86.",
+  "little_keys": [
+   "after_loss",
+   "comeback_wins",
+   "p3_diff",
+   "one_goal",
+   "win_allowing_first",
+   "home",
+   "first_goal_pct",
+   "blown_leads"
+  ],
+  "x_thread": [
+   [
+    "pick"
+   ],
+   [
+    "little"
+   ],
+   [
+    "ladder"
+   ],
+   [
+    "special"
+   ]
+  ],
+  "posts": [
+   {
+    "text": "Buffalo at Ottawa, 2:00 PM ET at Canadian Tire Centre. Ottawa is 11-0-1 in the game after a loss, best in the NHL, and Edmonton beat it 1-0 in overtime Saturday. Ottawa won 2-1 in Buffalo on Nov 4.",
+    "text_bsky": "Buffalo at Ottawa, 2:00 PM ET at Canadian Tire Centre. Ottawa is 11-0-1 in the game after a loss, best in the NHL, and Edmonton beat it 1-0 in overtime Saturday. Ottawa won 2-1 in Buffalo on Nov 4.",
+    "alt": "Card showing the most likely final scores for Buffalo at Ottawa, with the Ottawa record of 11-0-1 in the game after a loss, best in the NHL."
+   },
+   {
+    "text": "Ottawa has 11 wins after trailing, most in the NHL. Buffalo has lost 11 games after leading, 28th. Ottawa is 10-1-4 in one-goal games, 3rd best, and Buffalo is 6-3-5.",
+    "text_bsky": "Ottawa has 11 wins after trailing, most in the NHL. Buffalo has lost 11 games after leading, 28th. Ottawa is 10-1-4 in one-goal games, 3rd best, and Buffalo is 6-3-5.",
+    "alt": "Eight season stats with league ranks. Ottawa has 11 wins after trailing, 1st, and is 11-0-1 after a loss, 1st. Buffalo has lost 11 games after leading, 28th, and is 6-8-0 at home, 27th."
+   },
+   {
+    "text": "Ottawa is 1st in the NHL in share of high-quality shots at 5-on-5 and 3rd in share of goals. Buffalo ranks 22nd in good looks and 11th in goals.",
+    "text_bsky": "Ottawa is 1st in the NHL in share of high-quality shots at 5-on-5 and 3rd in share of goals. Buffalo ranks 22nd in good looks and 11th in goals.",
+    "alt": "League ranks out of 32 for both teams. Ottawa is 14th in 5-on-5 shot share, 1st in high-quality shot share and 3rd in goal share. Buffalo is 19th, 22nd and 11th."
+   },
+   {
+    "text": "Ottawa's power play is last in the NHL at 12.4%. Buffalo's is 30th at 15.3%. Over the last 10 games, Ottawa has killed 95% of its penalties and Buffalo 77%.",
+    "text_bsky": "Ottawa's power play is last in the NHL at 12.4%. Buffalo's is 30th at 15.3%. Over the last 10 games, Ottawa has killed 95% of its penalties and Buffalo 77%.",
+    "alt": "Each power play against the penalty kill it meets. Ottawa's power play ranks 32nd and Buffalo's 30th. Over the last 10, Ottawa has killed 95% of penalties and Buffalo 77%."
+   }
+  ],
+  "hashtags": "#Sabrehood #GoSensGo",
+  "written_by": "claude-sonnet-5-5",
+  "v2_ladder_title": "Ottawa is 1st in the NHL in good looks",
+  "v2_ladder_line": "Ottawa is 1st in share of high-quality shots at 5-on-5 and 3rd in goal share. Buffalo is 22nd in good looks and 30th on the power play.",
+  "v2_little_title": "Ottawa has 11 comeback wins, most in the NHL",
+  "v2_little_line": "Buffalo has lost 11 games after leading, 28th. Ottawa is 9-5-2 when it allows the first goal, 2nd best.",
+  "v2_finish_title": "Neither team is scoring far from its chances",
+  "v2_finish_line": "Goals scored minus the goals their chances usually produce. Buffalo is 1.4 short this season and Ottawa is 1.0 short.",
+  "v2_funnel_title": "Ottawa turns more of its shots into good looks",
+  "v2_funnel_line": "At 5-on-5, Ottawa turns 13.2% of its shot attempts into high-quality shots and Buffalo 11.2%. They score 2.26 and 2.25 goals a game.",
+  "v2_special_title": "Both power plays rank in the bottom 3",
+  "v2_special_line": "Ottawa's power play is 32nd and Buffalo's is 30th. Over the last 10, Ottawa has killed 95% of penalties and Buffalo 77%.",
+  "v2_goalies_title": "Luukkonen has saved 4.7 more than average lately",
+  "v2_goalies_line": "Over the last 10 starts Luukkonen saved 4.7 more goals than an average goalie would on the same shots, Ullmark 3.3. Neither start is confirmed.",
+  "card2_title": "",
+  "card2_line": "",
+  "card3_title": "",
+  "card3_line": "",
+  "card4_title": "",
+  "card4_line": "",
+  "card5_title": "",
+  "card5_line": ""
+ }
+}

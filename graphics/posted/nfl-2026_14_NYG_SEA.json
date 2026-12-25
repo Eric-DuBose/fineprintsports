@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2132290097902973387",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4lsnvidre2e",
+  "updated_at": "2026-12-14T01:42:31.969453+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Story says the biggest swing 'came earlier' than the Darnold touchdowns, which is unclear and not supported. The swing was in the second quarter with Seattle up 10-7, and the 'earlier' framing is vague.",
+      "The sack and missed field goal are described as 'a Giants drive that ended in a 7-yard sack and a missed 47-yard field goal.' A sack is not how that drive ended: the field goal miss came 38 seconds later, so it reads as one drive when the facts show a sack and then a separate miss.",
+      "Seahawks sacked McCarthy, so the credit (Julian Love) is missing and the sentence is hard to follow in one read."
+    ],
+    "before": "Seahawks 38, Giants 10\n\nSam Darnold threw 5 touchdowns on 18 passes. The biggest swing came earlier: a Giants drive that ended in a 7-yard sack and a missed 47-yard field goal.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #Seahawks #TogetherBlue",
+    "after": "Seahawks 38, Giants 10\n\nSam Darnold threw 5 touchdowns on 18 passes. The biggest swing came with Seattle up 10-7: Julian Love sacked McCarthy, then Zvada missed a 47-yard field goal wide left.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #Seahawks #TogetherBlue",
+    "model": "claude-sonnet-5-5"
+  }
+}

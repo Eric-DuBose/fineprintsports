@@ -12,5 +12,10 @@ gets in one read; no jargon or model terms in captions; every number comes from 
 Every post passes the Copy Editor gate (social/copyedit.py) and the mechanical checks (social/copycheck.py) before it goes out.
 Caption rules live in one place: social/story_rules.py. Change them there, not in each writer.
 
+## Changing code
+Every pull request runs every test; merge only on green. On a day with games, nothing that affects posting merges after 3 PM ET
+unless something live is broken: docs/process/GAME-DAY-CHANGES.md. Anything public also follows docs/process/REVIEW-PATH.md.
+
 ## Design
 No bar, pie, ring or donut charts, no busy dot plots. One font per image. Stats show the number, league rank and last-10 trend.
+Team logos beside team names are fine on NFL, NHL and NBA graphics (Eric, Dec 12 2026); no league logos.

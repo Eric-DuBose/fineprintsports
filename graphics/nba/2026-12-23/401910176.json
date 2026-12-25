@@ -1,0 +1,140 @@
+{
+ "text": "Spurs 94, Nets 90\n\nThe Spurs trailed by 15 in the second quarter. Our model gave them a 21% chance at that point. Victor Wembanyama had 25 points and 16 rebounds.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #PorVida #NetsWorld",
+ "alt": "The Fine Print NBA recap: Spurs 94, Nets 90. Win-chance chart with the biggest swings, how rare the game was this season, how often each team wins with average shooting, how rare the game was, a court map of where the points came from, and each team's rotation. San Antonio trailed by 15 in the second quarter, when our model gave it a 21% chance. It led for 28 of 48 minutes and won 94-90 over Brooklyn, now 11-19.",
+ "gotn": false,
+ "facts": {
+  "game": "401910176",
+  "date": "2026-12-23",
+  "score": {
+   "BKN": 90,
+   "SA": 94
+  },
+  "pregame_home": 0.36,
+  "pregame_margin_home": -4,
+  "pregame_injuries": {
+   "BKN": [
+    [
+     "Trey Murphy III",
+     "missed last 1",
+     1
+    ],
+    [
+     "Day'Ron Sharpe",
+     "day-to-day",
+     1
+    ],
+    [
+     "Nolan Traore",
+     "out",
+     1
+    ]
+   ],
+   "SA": [
+    [
+     "Victor Wembanyama",
+     "missed last 1",
+     2
+    ],
+    [
+     "De'Aaron Fox",
+     "out",
+     1
+    ]
+   ]
+  },
+  "low": [
+   0.20666803068112238,
+   "Q2 10:57",
+   15
+  ],
+  "four_factors": {
+   "efg": 4.986102467931454,
+   "tovr": 3.4359327987253567,
+   "orbr": -2.20343380576046,
+   "ftr": 4.199660048231384
+  },
+  "fine_print_margin": {
+   "team": "SA",
+   "points": 3.8
+  },
+  "luck3": {
+   "BKN": -16.548416316917788,
+   "SA": -2.9106857091095755
+  },
+  "luckft": {
+   "BKN": -0.6395232112707525,
+   "SA": -5.730990323307935
+  },
+  "win": "SA",
+  "lose": "BKN",
+  "how_rare": {
+   "p_low": "Spurs down 15 with 10:57 left in the second, their biggest deficit.",
+   "p_late": "Spurs up 2 with 5:00 left. Nets never cut into it.",
+   "p_big": "Egor Demin's 25‑foot three with 6:57 left in the fourth. Spurs: 69% to 58%.",
+   "p_swing": "1 lead change and 4 ties. Spurs led for 28 of 48 minutes."
+  },
+  "nick": {
+   "BKN": "Nets",
+   "SA": "Spurs"
+  },
+  "gotn": false,
+  "records": {
+   "BKN": "11-19",
+   "SA": "26-6"
+  },
+  "line_scores": {
+   "BKN": "21|15|26|28",
+   "SA": "9|35|24|26"
+  },
+  "biggest_runs": [
+   "14-0 SA Q2 8:22 to Q2 5:27",
+   "10-0 BKN Q1 11:24 to Q1 7:57",
+   "9-0 BKN Q1 6:16 to Q1 4:23"
+  ],
+  "cold_spells": {
+   "BKN": [
+    8,
+    "Q1 3:52",
+    "Q1 0:27"
+   ],
+   "SA": [
+    11,
+    "Q1 6:34",
+    "Q1 1:39"
+   ]
+  },
+  "expected_points": {
+   "BKN": 104.7,
+   "SA": 108.5
+  },
+  "rarity_top_pct": {
+   "p_low": 29.5,
+   "p_late": 36.3,
+   "p_big": 36.5,
+   "p_swing": 30.6
+  },
+  "deck": "San Antonio trailed by 15 in the second quarter, when our model gave it a 21% chance. It led for 28 of 48 minutes and won 94-90 over Brooklyn, now 11-19.",
+  "kicker": "Spurs rallied from 15 down in the second"
+ },
+ "headline": "Spurs 94, Nets 90",
+ "png": "NBA Recap SA at BKN.png",
+ "status": "auto",
+ "cards": [
+  {
+   "png": "cards/401910176_1.png",
+   "alt": "Spurs 94, Nets 90. San Antonio trailed by 15 in the second quarter, when our model gave it a 21% chance. It led for 28 of 48 minutes and won 94-90 over Brooklyn, now 11-19. Win chance by minute, Spurs low 21%. Deserved to win: 60% Spurs, if both teams shot at average rates. Expected: Spurs by 4. Final: Spurs by 4. Best games: Victor Wembanyama 25 pts, 16 reb, 0 ast; Dylan Harper 21 pts, 8 reb, 2 ast."
+  },
+  {
+   "png": "cards/401910176_2.png",
+   "alt": "Spurs 94, Nets 90. Court map of where the points came from. Spurs: at the rim 28, other twos 14, corner threes 9, other threes 18, free throws 25. Nets: at the rim 16, other twos 20, corner threes 12, other threes 27, free throws 15."
+  },
+  {
+   "png": "cards/401910176_3.png",
+   "alt": "Spurs 94, Nets 90. The four biggest swings, with the Spurs win chance before and after: Q3 1:55, Julian Champagnie makes a 25-foot three, 72% to 78%; Q4 8:23, Egor Demin makes a 23-foot three, 84% to 78%; Q4 7:40, Mikel Brown Jr. makes a 25-foot three, 82% to 74%; Q4 6:57, Egor Demin makes a 25-foot three pointer, 69% to 58%."
+  },
+  {
+   "png": "cards/401910176_4.png",
+   "alt": "Spurs 94, Nets 90. Deserved to win: 60% Spurs, if both teams shot at average rates. Expected: Spurs by 4. Final: Spurs by 4. Expected points: Spurs 109, Nets 105. 0-point shooting swing to the Spurs, smaller than in 98% of games."
+  }
+ ]
+}

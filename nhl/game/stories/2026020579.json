@@ -1,0 +1,25 @@
+{
+ "fine_print": "Los Angeles put up more unblocked shot attempts, 47-45, but Buffalo won the expected goals (xG, the chance value of each shot) battle 5.79 to 3.24.",
+ "vt": "Replaying every shot at league-average goaltending, Buffalo wins 64.9% of the time. Buffalo scored 5 on 5.79 expected goals, and Los Angeles scored 2 on 3.24.",
+ "post": "Los Angeles had more shot attempts that were not blocked. Buffalo still had the better chances, by a wide margin. The graphic shows the gap.",
+ "alt": "Recap graphic for Buffalo and Los Angeles. Deserve to Win gives Buffalo 64.9% and Los Angeles 35.1%. Callouts: 31-28 shots on goal for Buffalo, 47-45 unblocked shot attempts with Los Angeles ahead, and two Buffalo empty-net goals in the final 1:06. Expected goals: Buffalo 5.79, Los Angeles 3.24.",
+ "calls": [
+  [
+   "64.9%",
+   "Buffalo's Deserve to Win share, Los Angeles at 35.1%"
+  ],
+  [
+   "31-28",
+   "Shots on goal, Buffalo to Los Angeles"
+  ],
+  [
+   "47-45",
+   "Unblocked shot attempts, Los Angeles narrowly ahead"
+  ],
+  [
+   "2",
+   "Buffalo empty-net goals, both in the final 1:06"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

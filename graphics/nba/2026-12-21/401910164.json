@@ -1,0 +1,106 @@
+{
+ "text": "Suns 119, Timberwolves 113\n\nPhoenix had an 8% chance with 4:18 left in the fourth quarter. Devin Booker finished with 40 points and 7 assists.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #SunsUp #TakeRoot",
+ "alt": "The Fine Print NBA recap: Suns 119, Timberwolves 113. Win-chance chart with the biggest swings, how rare the game was this season, every shot in order by quarter, deserved-to-win from shot quality, and each team's rotation. Phoenix beat Minnesota after a 10-0 run from the 4:18 mark to 2:40 in the fourth. Down 109-103 with 4:18 left, the Suns' win chance fell to 8%. Devin Booker finished with 40 points and 7 assists.",
+ "gotn": false,
+ "facts": {
+  "game": "401910164",
+  "date": "2026-12-21",
+  "score": {
+   "MIN": 113,
+   "PHX": 119
+  },
+  "pregame_home": 0.8,
+  "pregame_margin_home": 10,
+  "pregame_injuries": {
+   "MIN": [
+    [
+     "Anthony Edwards",
+     "out",
+     2
+    ]
+   ],
+   "PHX": [
+    [
+     "Dillon Brooks",
+     "out",
+     1
+    ],
+    [
+     "Collin Gillespie",
+     "out",
+     1
+    ]
+   ]
+  },
+  "low": [
+   0.07612753396948513,
+   "Q4 4:18",
+   6
+  ],
+  "four_factors": {
+   "efg": -6.067906342476666,
+   "tovr": 2.788218577679035,
+   "orbr": 1.2790029558445022,
+   "ftr": 3.6647832173217956
+  },
+  "fine_print_margin": {
+   "team": "PHX",
+   "points": 1.5
+  },
+  "luck3": {
+   "MIN": 5.4611381094215385,
+   "PHX": -4.141025239065684
+  },
+  "luckft": {
+   "MIN": -0.3256763076101521,
+   "PHX": 2.508120854112928
+  },
+  "win": "PHX",
+  "lose": "MIN",
+  "nick": {
+   "MIN": "Timberwolves",
+   "PHX": "Suns"
+  },
+  "gotn": false,
+  "records": {
+   "MIN": "20-10",
+   "PHX": "15-14"
+  },
+  "line_scores": {
+   "MIN": "26|32|27|28",
+   "PHX": "34|31|24|30"
+  },
+  "biggest_runs": [
+   "10-0 PHX Q4 4:18 to Q4 2:40",
+   "6-0 MIN Q4 10:51 to Q4 9:35",
+   "6-0 MIN Q4 5:06 to Q4 4:30"
+  ],
+  "cold_spells": {
+   "MIN": [
+    5,
+    "Q4 1:46",
+    "Q4 0:02"
+   ],
+   "PHX": [
+    7,
+    "Q3 4:57",
+    "Q3 0:10"
+   ]
+  },
+  "expected_points": {
+   "MIN": 119.2,
+   "PHX": 120.7
+  },
+  "rarity_top_pct": {
+   "p_low": 8.9,
+   "p_late": 14.4,
+   "p_big": 16.7,
+   "p_swing": 5.2
+  },
+  "deck": "Phoenix beat Minnesota after a 10-0 run from the 4:18 mark to 2:40 in the fourth. Down 109-103 with 4:18 left, the Suns' win chance fell to 8%. Devin Booker finished with 40 points and 7 assists.",
+  "kicker": "Suns' 10-0 run turned an 8% chance into a win"
+ },
+ "headline": "Suns 119, Timberwolves 113",
+ "png": "NBA Recap PHX at MIN.png",
+ "status": "auto"
+}

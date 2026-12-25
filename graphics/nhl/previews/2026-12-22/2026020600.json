@@ -1,0 +1,66 @@
+{
+ "game_id": 2026020600,
+ "date": "2026-12-22",
+ "game": "VGK@ANA",
+ "platforms": [
+  "bluesky"
+ ],
+ "start_utc": "2026-12-23 02:30:00+00:00",
+ "posts": [
+  {
+   "png": "out/preview/2026-12-22_VGK_at_ANA/cards/pick_1.png",
+   "alt": "Vegas 20-8-9 at Anaheim 17-18-3. Modeled winner: Vegas, 54.1%. Likeliest final: Vegas 3-2. Grid of every final score per 100 simulated games.",
+   "text": "Vegas at Anaheim, 9:30 ET at Honda Center. Anaheim has scored 18 more goals than its chances suggest, and its goalies are 31st in saves. Vegas has drawn 25 more power plays than it has given.\n#VegasBorn #FlyTogether #NHL",
+   "text_bsky": "Vegas at Anaheim, 9:30 ET at Honda Center. Anaheim has scored 18 more goals than its chances suggest, and its goalies are 31st in saves. Vegas has drawn 25 more power plays than it has given.\n#VegasBorn #FlyTogether #NHL",
+   "more": [
+    [
+     "out/preview/2026-12-22_VGK_at_ANA/cards/little_1.png",
+     "This season, Vegas then Anaheim, with league rank. Losses after leading: 7 (13th), 12 (29th); Record scoring first: 13-1-3 (8th), 12-8-2 (26th); Record allowing first: 7-7-6 (6th), 5-10-1 (23rd); Net power plays drawn: +25 (1st), -9 (26th); 3rd-period goal margin: +13 (4th), -1 (17th); Goals with goalie pulled: 2 (21st), 8 (1st); Shorthanded goals: 7 (1st), 2 (15th); Record after a loss: 8-2-7 (8th), 8-11-1 (27th)."
+    ],
+    [
+     "out/preview/2026-12-22_VGK_at_ANA/cards/ladder_1.png",
+     "League rank of 32, Vegas then Anaheim. Shots: 52.5% (8th), 50.6% (14th); Chances: 52.9% (9th), 47.3% (25th); Best chances: 55.2% (6th), 45.3% (27th); Goals: 50.0% (18th), 47.2% (21st); Power play: 30.2% (2nd), 32.7% (1st); Penalty kill: 77.8% (16th), 74.8% (23rd); Goals saved: +3.8 (12th), -20.1 (31st)."
+    ],
+    [
+     "out/preview/2026-12-22_VGK_at_ANA/cards/goalies_1.png",
+     "The goalies. Expected starters, not confirmed. Adin Hill, Vegas: save percentage 0.904, +5.8 goals saved vs. expected (14th of 64), +6.8 over the last 10 games. Ville Husso, Anaheim: save percentage 0.867, -4.7 goals saved vs. expected (50th of 64), -2.4 over the last 10 games."
+    ]
+   ]
+  }
+ ],
+ "built_utc": "2026-12-22T23:52:12.068662+00:00",
+ "status": "auto",
+ "needs_review": [],
+ "facts": {
+  "pick": "VGK 54%",
+  "final": "2-3",
+  "model": "v3"
+ },
+ "copy": {
+  "day": "Tue Dec 22",
+  "when": "Tonight · 9:30 PM ET · Anaheim · ESPN+",
+  "headline_card": "Anaheim has 18 more goals than its chances",
+  "v2_pick_line": "Anaheim won 4-3 in Vegas on Oct 2 and has lost its last two. Vegas beat Carolina 4-1 last night.",
+  "little_keys": [
+   "blown_leads",
+   "win_scoring_first",
+   "win_allowing_first",
+   "pen_diff",
+   "p3_diff",
+   "extra_attacker_for",
+   "shg_for",
+   "after_loss"
+  ],
+  "v2_little_title": "Anaheim has blown 12 leads. Vegas has 7.",
+  "v2_little_line": "Vegas is 13-1-3 when it scores first. Anaheim is 12-8-2, 26th in the league.",
+  "v2_ladder_title": "Two top-2 power plays meet in Anaheim",
+  "v2_ladder_line": "Anaheim is 1st on the power play at 32.7%, Vegas 2nd at 30.2%. Anaheim's goalies have let in 20 more goals than average goalies would, 31st.",
+  "v2_goalies_title": "Hill is 5.8 above average, Husso 4.7 below",
+  "post": {
+   "text": "Vegas at Anaheim, 9:30 ET at Honda Center. Anaheim has scored 18 more goals than its chances suggest, and its goalies are 31st in saves. Vegas has drawn 25 more power plays than it has given.",
+   "text_bsky": "Vegas at Anaheim, 9:30 ET at Honda Center. Anaheim has scored 18 more goals than its chances suggest, and its goalies are 31st in saves. Vegas has drawn 25 more power plays than it has given."
+  },
+  "hashtags": "#VegasBorn #FlyTogether",
+  "written_by": "claude-sonnet-5-5"
+ }
+}

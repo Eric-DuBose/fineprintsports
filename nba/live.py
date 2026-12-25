@@ -6,6 +6,7 @@ have Claude write the copy, check it, and queue it to post. Run by .github/workf
   python nba/live.py publish IDS    renders each recap, writes the copy, checks it, writes the caption
                                     graphics/nba/<date>/<id>.json with status "auto" or "held: <why>"
   python nba/live.py next-post      prints "<id> <date>" for the oldest checked recap not yet posted
+  python nba/live.py held           prints any recap from the last day still held, one per line (the workflow then ends red)
   python nba/live.py caption ID     prints the post text (for a look before anything goes out)
 
 Game of the Night: nba/tonight.py writes nba/data/gotn_<date>.json each morning; that game's recap gets the
@@ -23,6 +24,9 @@ RAW = ROOT / "raw/espn"
 ET = ZoneInfo("America/New_York")
 ESPN = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba"
 HDR = {"User-Agent": "Mozilla/5.0", "Accept": "application/json"}
+# A recap held for one of these is built again on every run until it passes: the page did not fit (recap.py now squeezes to
+# fit), or ESPN's play-by-play was missing plays, which ESPN often fills in within hours. Neither retry makes a paid call.
+RETRY = ("held: fits on the page", "held: play-by-play final")
 WAIT_MIN = 8          # minutes after the final before building: ESPN finishes its box score and play-by-play
 NORM = {"GSW": "GS", "NOP": "NO", "NYK": "NY", "SAS": "SA", "UTA": "UTAH", "WAS": "WSH", "PHO": "PHX", "BRK": "BKN"}
 
@@ -57,7 +61,13 @@ def finals():
 
 
 def has_recap(gid, day):
-    return (GFX / day / f"{gid}.json").exists()
+    f = GFX / day / f"{gid}.json"
+    if not f.exists():
+        return False
+    try:
+        return not json.loads(f.read_text()).get("status", "").startswith(RETRY)
+    except json.JSONDecodeError:
+        return True
 
 
 def candidates():
@@ -67,7 +77,7 @@ def candidates():
         # a final needs ~2h of game first; WAIT_MIN more lets ESPN settle the box score
         # ...and only games that tipped off in the last 7 hours, so a late start never back-fills a stale slate
         age = (now - start).total_seconds() / 60
-        if has_recap(gid, day) or age < 120 + WAIT_MIN or age > 7 * 60:
+        if has_recap(gid, day) or age < 120 + WAIT_MIN or age > 30 * 60:
             continue
         ids.append(gid)
     print(" ".join(ids))
@@ -122,7 +132,7 @@ def caption(gid):
     tags = f"#FinePrintSports #NBA {tag(WT, W)} {tag(LT, L)}"
     text = "\n\n".join(x for x in ["NBA Cup final" if cupf else "Game of the Night" if feat else "", line1, hook, "The Fine Print ⬇️", tags] if x)
     alt = (f"The Fine Print NBA recap: {line1}. Win-chance chart with the biggest swings, how rare the game was this season, "
-           f"every shot in order by quarter, deserved-to-win from shot quality, and each team's rotation. " + st.get("deck", ""))
+           f"how often each team wins with average shooting, how rare the game was, a court map of where the points came from, and each team's rotation. " + st.get("deck", ""))
     sys.path.insert(0, str(ROOT.parent / "social"))
     from copyedit import compact
     ff = ROOT / f"raw/facts/{gid}.json"
@@ -143,12 +153,13 @@ def publish(ids):
     for gid in ids:
         if gid not in games.index:
             print(f"{gid}: not in the season tables (download failed?)"); continue
-        r = run([sys.executable, "nba/recap.py", gid])
+        r = run([sys.executable, "nba/recap.py", gid, "--cards"])
         if r.returncode == 3:   # recap.py held it: the play-by-play does not add up to the official final
             day = str((pd.to_datetime(games.loc[gid, "date"]) - pd.Timedelta(hours=5)).date())
             (GFX / day).mkdir(parents=True, exist_ok=True)
             (GFX / day / f"{gid}.json").write_text(json.dumps(
-                {"status": "held: play-by-play final does not match the official final", "detail": (r.stderr or "").strip()[-400:]},
+                {"status": "held: play-by-play final does not match the official final",
+                 "png": f"NBA Recap {games.loc[gid, 'away']} at {games.loc[gid, 'home']}.png", "detail": (r.stderr or "").strip()[-400:]},
                 indent=1) + "\n")
             print(f"{gid}: HELD, play-by-play final does not match the official final"); continue
         if r.returncode:
@@ -156,7 +167,7 @@ def publish(ids):
         hand = (ROOT / f"stories/{gid}.json").exists()
         if not hand:
             if run([sys.executable, "nba/write_story.py", gid]).returncode == 0:
-                r = run([sys.executable, "nba/recap.py", gid])
+                r = run([sys.executable, "nba/recap.py", gid, "--cards"])
             else:
                 print(f"{gid}: no Claude copy, posting with the automatic copy")
         cap = caption(gid)
@@ -173,6 +184,9 @@ def publish(ids):
         bad = [k for k, ok in checks.items() if not ok]
         cap.update(png=png.name, status="held: " + ", ".join(bad) if bad else "auto")
         (GFX / day).mkdir(parents=True, exist_ok=True)
+        sys.path.insert(0, str(REPO))
+        from visual.phone import recap_cards
+        cap["cards"] = recap_cards.publish(ROOT / f"raw/cards/{gid}.json", GFX / day, gid)   # these post; the full page is still saved
         (GFX / day / f"{gid}.json").write_text(json.dumps(cap, indent=1, ensure_ascii=False) + "\n")
         if bad:
             print(f"{gid}: HELD, failed checks: {', '.join(bad)}"); continue
@@ -180,8 +194,22 @@ def publish(ids):
     print("ready:", *ready, sep="\n  ") if ready else print("nothing ready")
 
 
+def held(today=None):
+    """Recaps from today or yesterday (ET) that our own checks are still holding: ["<id> <day> <why>"]."""
+    today = today or dt.datetime.now(ET).date()
+    out = []
+    for d in (today - dt.timedelta(days=1), today):
+        for f in sorted((GFX / str(d)).glob("*.json")):
+            c = json.loads(f.read_text())
+            if str(c.get("status", "")).startswith("held"):
+                out.append(f"{f.stem} {d} {c.get('detail') or c['status']}")
+    return out
+
+
 def next_post():
     """Oldest checked recap not yet posted, Game of the Night first within a day. One per run."""
+    sys.path.insert(0, str(REPO / "social"))
+    from fresh import finished, pick
     due = []
     for c in sorted(GFX.glob("20*/*.json")):
         try:
@@ -193,12 +221,12 @@ def next_post():
             done = json.loads(mk.read_text()) if mk.exists() else {}
         except json.JSONDecodeError:
             done = {}
-        if cap.get("status") != "auto" or (done.get("x") and done.get("bluesky")):
-            continue   # a recap missing one platform stays due: post.py only fills the missing one
+        if cap.get("status") != "auto" or finished(done, c.parent.name):
+            continue   # a recap missing one platform stays due (X only while it's current): post.py fills the missing one
         if dt.date.fromisoformat(c.parent.name) < dt.date.today() - dt.timedelta(days=2):
             continue
         due.append((bool(done), c.parent.name, not cap.get("gotn"), c.stem))  # never-posted first
-    print(f"{min(due)[3]} {min(due)[1]}" if due else "")
+    print("{3} {1}".format(*pick(due)) if due else "")
 
 
 if __name__ == "__main__":
@@ -207,4 +235,5 @@ if __name__ == "__main__":
     elif cmd == "ingest": ingest(args)
     elif cmd == "publish": publish(args)
     elif cmd == "next-post": next_post()
+    elif cmd == "held": print("\n".join(held()))
     elif cmd == "caption": print(caption(args[0])["text"])

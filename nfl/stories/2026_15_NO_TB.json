@@ -1,0 +1,20 @@
+{
+ "kicker": "CHASE YOUNG HAD A HAND IN THREE TAKEAWAYS",
+ "deck": "New Orleans trailed Tampa Bay 17-6 in the third quarter, then scored three touchdowns in its final 4:09. Chase Young had an interception, a strip-sack and a fumble recovery as New Orleans took the ball away five times.",
+ "post": "New Orleans fell to a 7% win chance and still won by 12. Chase Young had a hand in three Tampa Bay turnovers. One of them moved the win chance 35 points.",
+ "verdict": "New Orleans won on five takeaways.",
+ "turning_caption": "<b>The biggest swing:</b> with 1:05 left in the third, Chase Young picked off Baker Mayfield and returned it 38 yards to the Tampa Bay 2. New Orleans went from a 26% to a 60% win chance (+35 points), and Travis Etienne scored 55 seconds later. Young’s strip-sack with 10:29 left added 10 more.",
+ "phase": {
+  "OFFENSE": "New Orleans averaged +0.06 EPA per play to Tampa Bay’s −0.26; Mayfield went 17 of 34 for 167 yards.",
+  "DEFENSE": "New Orleans took the ball away 4 times and had 3 sacks. Tampa Bay had 4 sacks and 2 takeaways.",
+  "SPECIAL TEAMS": "Smyth missed from 38 and 51; McLaughlin went 2 for 2. Tampa Bay’s muffed punt with 2:19 left set up the final TD."
+ },
+ "written_by": "claude-opus-5-5",
+ "swing_ids": [
+  3160,
+  3487,
+  3727,
+  3833,
+  4077
+ ]
+}

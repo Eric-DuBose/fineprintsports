@@ -3,7 +3,8 @@
 Usage: python nfl/write_story.py GAME_ID      (needs ANTHROPIC_API_KEY)
 
 Reads nfl/raw/facts/GAME_ID.json plus the game's scoring plays and turnovers from the play-by-play, and
-writes nfl/stories/GAME_ID.json with kicker, deck, verdict, post, phase lines and (if useful) turning_caption.
+writes nfl/stories/GAME_ID.json with kicker, deck, post and (if useful) turning_caption.
+The Verdict line on the page is computed (facts "verdict"), never written here, so it cannot disagree with Deserve to win.
 Every field is length-checked; a field that fails twice is dropped so the recap falls back to its automatic copy.
 Exit code 0 = story written (maybe partial), 1 = no story (the recap still renders with automatic copy).
 """
@@ -12,15 +13,15 @@ import pandas as pd
 import anthropic
 
 ROOT = pathlib.Path(__file__).resolve().parent
-MODEL = "claude-opus-5-5"   # NFL gets the top model (Eric, Dec 8); NBA/NHL recaps stay on haiku
-LIMITS = {"kicker": 45, "deck": 230, "verdict": 55, "post": 170, "turning_caption": 330, "phase": 120}
+MODEL = "claude-opus-5-6"   # NFL gets the top model (Eric, Dec 8); NBA/NHL recaps stay on haiku
+LIMITS = {"kicker": 45, "deck": 230, "post": 170, "turning_caption": 330}
 EXAMPLES = ["2026_13_BUF_NE", "2026_13_HOU_PIT", "2026_13_JAX_CHI"]
 
 SYSTEM = """You write the copy for The Fine Print's NFL game recap graphics (X and Bluesky: @FinePrintSports).
 House style:
 - Neutral. Never take either team's side, never "we", no fan voice, no puns, nothing corny.
 - Plain words, real numbers over adjectives. Spell out what a stat means the first time.
-- Say "units", never "phases". Use team city/region names or nicknames consistently.
+- Use team city/region names or nicknames consistently.
 - Every fact must come from the data you are given. Never guess a stat, a name, a time or a record.
   If you are not sure of something, leave it out.
 - Must not sound like an AI wrote it: no "a tale of", "in a game that", "showcased", "when it mattered most", em-dash flourishes, or rhetorical questions unless the game really poses one.
@@ -28,9 +29,9 @@ Fields:
 - kicker: at most 45 characters, shown in ALL CAPS above the headline. A statement by default.
 - deck: exactly 2 sentences, at most 230 characters, real numbers. The first sentence also opens the social post.
 - post: the social post hook, at most 170 characters. Lead with the most surprising true fact, then give people a reason to open the image (the swing, the play nobody will remember, the hidden edge). Not clickbait.
-- verdict: one line, at most 55 characters, e.g. "Chicago's defense won this game."
 - turning_caption: 1 to 3 sentences, at most 330 characters, starting with "<b>The biggest swing:</b> " or "<b>The play nobody will remember:</b> ", explaining the key play with the win-chance numbers given. Empty string if the automatic caption is fine.
-- phase: one line each (at most 120 characters) for OFFENSE, DEFENSE and SPECIAL TEAMS, using the unit numbers given."""
+Who played better is already decided by our model: "verdict" and "DW" (the winner's Deserve to win, 0-1) in the facts. Never
+write anything that says or implies a different team was better, and never say a team did or did not deserve the win."""
 
 sys.path.insert(0, str(ROOT.parent / "social"))
 from story_rules import STORY_RULES  # noqa: E402
@@ -41,12 +42,9 @@ SCHEMA = {
     "type": "object",
     "properties": {
         "kicker": {"type": "string"}, "deck": {"type": "string"}, "post": {"type": "string"},
-        "verdict": {"type": "string"}, "turning_caption": {"type": "string"},
-        "phase": {"type": "object", "properties": {"OFFENSE": {"type": "string"}, "DEFENSE": {"type": "string"},
-                                                   "SPECIAL TEAMS": {"type": "string"}},
-                  "required": ["OFFENSE", "DEFENSE", "SPECIAL TEAMS"], "additionalProperties": False},
+        "turning_caption": {"type": "string"},
     },
-    "required": ["kicker", "deck", "post", "verdict", "turning_caption", "phase"],
+    "required": ["kicker", "deck", "post", "turning_caption"],
     "additionalProperties": False,
 }
 
@@ -63,12 +61,9 @@ def key_plays(gid):
 
 def problems(d):
     out = []
-    for f in ("kicker", "deck", "post", "verdict", "turning_caption"):
+    for f in ("kicker", "deck", "post", "turning_caption"):
         if len(d.get(f, "")) > LIMITS[f]:
             out.append(f"{f} is {len(d[f])} characters; the limit is {LIMITS[f]}")
-    for u, t in d.get("phase", {}).items():
-        if len(t) > LIMITS["phase"]:
-            out.append(f"phase {u} is {len(t)} characters; the limit is {LIMITS['phase']}")
     if d.get("deck", "").count(". ") > 2:
         out.append("deck must be exactly 2 sentences")
     return out
@@ -85,7 +80,7 @@ def main(gid):
         f = ROOT / f"stories/{e}.json"
         if f.exists():
             s = json.loads(f.read_text())
-            ex.append(json.dumps({k: s[k] for k in ("kicker", "deck", "post", "verdict", "turning_caption", "phase") if k in s},
+            ex.append(json.dumps({k: s[k] for k in ("kicker", "deck", "post", "turning_caption") if k in s},
                                  ensure_ascii=False))
     user = ("Earlier recaps, for tone and length (different games):\n" + "\n".join(ex) +
             f"\n\nNow write the copy for {gid}.\nFacts (computed by our models; 'win'/'lose' are team codes, "
@@ -107,7 +102,7 @@ def main(gid):
             print(f"Claude rate-limited: {e}"); break
         except anthropic.APIStatusError as e:
             print(f"Claude error {e.status_code}: {e.message}"); break
-        if r.stop_reason in ("refusal", "max_tokens"):
+        if r.stop_reason in ("refusal", "max_tokens", "schema_enforcement_failed"):
             print(f"Claude stopped: {r.stop_reason}"); break
         text = next(b.text for b in r.content if b.type == "text")
         d = json.loads(text)
@@ -122,8 +117,6 @@ def main(gid):
         return 1
     bad = problems(best)
     story = {k: v for k, v in best.items() if v and not any(b.startswith(k) for b in bad)}
-    if "phase" in story:
-        story["phase"] = {u: t for u, t in story["phase"].items() if len(t) <= LIMITS["phase"]}
     story["written_by"] = MODEL
     out = ROOT / f"stories/{gid}.json"
     old = json.loads(out.read_text()) if out.exists() else {}

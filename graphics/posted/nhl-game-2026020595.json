@@ -1,0 +1,17 @@
+{
+  "x": "https://x.com/i/status/2135587156584480873",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5coqxriyt2d",
+  "updated_at": "2026-12-23T04:03:53.992884+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Story says two Detroit goals went into an empty net 40 seconds apart. The graphic shows them at 3rd 19:08 and 3rd 19:48, which is 40 seconds apart, so that part checks out.",
+      "Story says 'The chances favored Detroit even without them.' This is vague and does not point to a checkable number. Facts give 4.50 xG to 2.13 with empty nets already excluded, 32 shots to 24, and an 85% Deserve to Win, so a plain shots line is clearer.",
+      "'Open the graphic for every shot' is a filler closer and repeats the foot's call to action.",
+      "The headline on the graphic and the foot hint at the late win, but the story misses the Copp winner and the late 4-3 lead, which would make a stronger hook."
+    ],
+    "before": "Red Wings 6, Maple Leafs 3\n\nTwo of Detroit's goals went into an empty net, 40 seconds apart. The chances favored Detroit even without them. Open the graphic for every shot.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #LeafsForever #LGRW",
+    "after": "Red Wings 6, Maple Leafs 3\n\nDetroit scored twice into an empty net, 40 seconds apart, but led 32-24 in shots without them. Andrew Copp's goal in the third made it 4-1 before the Leafs cut it to 4-3.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #LeafsForever #LGRW",
+    "model": "claude-sonnet-5-5"
+  }
+}

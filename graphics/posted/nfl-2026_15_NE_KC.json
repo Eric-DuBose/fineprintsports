@@ -1,0 +1,12 @@
+{
+  "x": "https://x.com/i/status/2135234541971505286",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5aahhgzkj2d",
+  "updated_at": "2026-12-22T04:42:43.243451+00:00",
+  "copy_editor": {
+    "verdict": "PASS",
+    "problems": [],
+    "before": "Patriots 23, Chiefs 20\n\nMahomes threw for 109 yards on 27 passes. New England's tight ends had 115 yards and both touchdowns. The 9-yard one moved the win chance 46 points.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #ForeverNE #ChiefsKingdom",
+    "after": "Patriots 23, Chiefs 20\n\nMahomes threw for 109 yards on 27 passes. New England's tight ends had 115 yards and both touchdowns. The 9-yard one moved the win chance 46 points.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #ForeverNE #ChiefsKingdom",
+    "model": "claude-sonnet-5-5"
+  }
+}

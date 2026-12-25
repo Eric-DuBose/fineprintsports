@@ -1,0 +1,66 @@
+{
+ "game_id": 2026020597,
+ "date": "2026-12-22",
+ "game": "CGY@DAL",
+ "platforms": [
+  "bluesky"
+ ],
+ "start_utc": "2026-12-23 01:00:00+00:00",
+ "posts": [
+  {
+   "png": "out/preview/2026-12-22_CGY_at_DAL/cards/pick_1.png",
+   "alt": "Calgary 14-19-4 at Dallas 21-12-2. Modeled winner: Dallas, 63.9%. Likeliest final: Dallas 3-2. Grid of every final score per 100 simulated games.",
+   "text": "Calgary at Dallas, 8:00 PM ET at American Airlines Center. Dallas is 14-0 when it leads after two periods. Calgary is 1-14-2 when it trails after two and has scored first in 14 of 37 games.\n#Flames #TexasHockey #NHL",
+   "text_bsky": "Calgary at Dallas, 8:00 PM ET at American Airlines Center. Dallas is 14-0 when it leads after two periods. Calgary is 1-14-2 when it trails after two and has scored first in 14 of 37 games.\n#Flames #TexasHockey #NHL",
+   "more": [
+    [
+     "out/preview/2026-12-22_CGY_at_DAL/cards/little_1.png",
+     "This season, Calgary then Dallas, with league rank. Games scoring first: 14 of 37 (30th), 21 of 35 (8th); Record allowing first: 5-16-2 (30th), 5-8-1 (19th); Record scoring first: 9-3-2 (15th), 16-4-1 (10th); Record leading after 2: 11-3-1 (31st), 14-0-0 (1st); Record trailing after 2: 1-14-2 (25th), 3-11-0 (13th); Margin, first 5 minutes: -7 (31st), +0 (15th); 3rd-period goal margin: -16 (30th), +4 (13th); Net power plays drawn: -21 (29th), -24 (31st)."
+    ],
+    [
+     "out/preview/2026-12-22_CGY_at_DAL/cards/ladder_1.png",
+     "League rank of 32, Calgary then Dallas. Shots: 49.8% (17th), 51.5% (11th); Chances: 46.0% (29th), 51.9% (10th); Best chances: 43.9% (30th), 54.0% (10th); Goals: 39.5% (30th), 50.4% (17th); Power play: 19.3% (26th), 25.6% (5th); Penalty kill: 81.5% (7th), 86.8% (2nd); Goals saved: -2.7 (23rd), +7.2 (7th)."
+    ],
+    [
+     "out/preview/2026-12-22_CGY_at_DAL/cards/goalies_1.png",
+     "The goalies. Expected starters, not confirmed. Dustin Wolf, Calgary: save percentage 0.882, -2.7 goals saved vs. expected (43rd of 64), +2.0 over the last 10 games. Jake Oettinger, Dallas: save percentage 0.907, +12.9 goals saved vs. expected (4th of 64), +5.8 over the last 10 games."
+    ]
+   ]
+  }
+ ],
+ "built_utc": "2026-12-22T23:38:23.362009+00:00",
+ "status": "auto",
+ "needs_review": [],
+ "facts": {
+  "pick": "DAL 64%",
+  "final": "3-2",
+  "model": "v3"
+ },
+ "copy": {
+  "day": "Tue Dec 22",
+  "when": "Tonight · 8:00 PM ET · Dallas · ESPN+",
+  "headline_card": "Dallas is 14-0 when it leads after two.",
+  "v2_pick_line": "Dallas has 12 more points than Calgary in 2 fewer games. Calgary is 1-14-2 when trailing after two periods and has scored first in 14 of 37 games.",
+  "little_keys": [
+   "first_goal_pct",
+   "win_allowing_first",
+   "win_scoring_first",
+   "led_after_2",
+   "trailed_after_2",
+   "first5_diff",
+   "p3_diff",
+   "pen_diff"
+  ],
+  "v2_little_title": "Calgary has scored first in 14 of 37 games",
+  "v2_little_line": "Calgary is 5-16-2 when it allows the first goal, 30th. Dallas is 16-4-1 when it scores first.",
+  "v2_ladder_title": "Calgary ranks 29th in 5-on-5 chances",
+  "v2_ladder_line": "Calgary is 29th in 5-on-5 chances and 30th in goals. Dallas is 10th in chances and has the 5th best power play.",
+  "v2_goalies_title": "Oettinger is 12.9 saves up, Wolf 2.7 down",
+  "post": {
+   "text": "Calgary at Dallas, 8:00 PM ET at American Airlines Center. Dallas is 14-0 when it leads after two periods. Calgary is 1-14-2 when it trails after two and has scored first in 14 of 37 games.",
+   "text_bsky": "Calgary at Dallas, 8:00 PM ET at American Airlines Center. Dallas is 14-0 when it leads after two periods. Calgary is 1-14-2 when it trails after two and has scored first in 14 of 37 games."
+  },
+  "hashtags": "#Flames #TexasHockey",
+  "written_by": "claude-sonnet-5-5"
+ }
+}

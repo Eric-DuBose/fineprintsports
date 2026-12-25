@@ -1,0 +1,135 @@
+{
+ "text": "Hawks 129, Pistons 102\n\nCorey Kispert's 24-foot three with 3 seconds left in the first quarter moved Atlanta's win chance from 58% to 63%.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #TrueToAtlanta #DetroitBasketball",
+ "alt": "The Fine Print NBA recap: Hawks 129, Pistons 102. Win-chance chart with the biggest swings, how rare the game was this season, how often each team wins with average shooting, how rare the game was, a court map of where the points came from, and each team's rotation. Hawks never trailed and led by as many as 30, beating the Pistons 129-102. Cade Cunningham and Jalen Duren were out for Detroit.",
+ "gotn": false,
+ "facts": {
+  "game": "401910172",
+  "date": "2026-12-23",
+  "score": {
+   "ATL": 129,
+   "DET": 102
+  },
+  "pregame_home": 0.57,
+  "pregame_margin_home": 2,
+  "pregame_injuries": {
+   "ATL": [
+    [
+     "Jalen Johnson",
+     "out",
+     2
+    ],
+    [
+     "CJ McCollum",
+     "out",
+     1
+    ]
+   ],
+   "DET": [
+    [
+     "Cade Cunningham",
+     "out",
+     2
+    ],
+    [
+     "Jalen Duren",
+     "out",
+     2
+    ]
+   ]
+  },
+  "low": [
+   0.5499630226777217,
+   "Q1 1:10",
+   0
+  ],
+  "four_factors": {
+   "efg": 31.20937064549716,
+   "tovr": -5.2639264335950875,
+   "orbr": -1.8082720222275959,
+   "ftr": 5.3235330289546114
+  },
+  "fine_print_margin": {
+   "team": "DET",
+   "points": 4.9
+  },
+  "luck3": {
+   "ATL": 11.041029228382861,
+   "DET": -17.174883664345018
+  },
+  "luckft": {
+   "ATL": -0.35406020463941346,
+   "DET": -1.4809934052776157
+  },
+  "win": "ATL",
+  "lose": "DET",
+  "how_rare": {
+   "p_low": "Hawks never trailed and led by as many as 30.",
+   "p_late": "Hawks up 30 with 5:00 left. Pistons got no closer than 25.",
+   "p_big": "Corey Kispert's 24‑foot three with 0:03 left in the first. Hawks: 58% to 63%.",
+   "p_swing": "No lead changes and 2 ties. Hawks led for 46 of 48 minutes."
+  },
+  "nick": {
+   "ATL": "Hawks",
+   "DET": "Pistons"
+  },
+  "gotn": false,
+  "records": {
+   "ATL": "18-11",
+   "DET": "17-13"
+  },
+  "line_scores": {
+   "ATL": "39|41|28|21",
+   "DET": "36|29|19|18"
+  },
+  "biggest_runs": [
+   "9-0 ATL Q1 11:45 to Q1 10:25",
+   "9-0 ATL Q2 9:47 to Q2 7:47",
+   "8-0 ATL Q3 8:23 to Q3 6:56"
+  ],
+  "cold_spells": {
+   "ATL": [
+    5,
+    "Q4 6:07",
+    "Q4 3:20"
+   ],
+   "DET": [
+    10,
+    "Q4 9:18",
+    "Q4 4:49"
+   ]
+  },
+  "expected_points": {
+   "ATL": 113.7,
+   "DET": 118.6
+  },
+  "rarity_top_pct": {
+   "p_low": 79.7,
+   "p_late": 95.0,
+   "p_big": 83.8,
+   "p_swing": 82.2
+  },
+  "deck": "Hawks never trailed and led by as many as 30, beating the Pistons 129-102. Cade Cunningham and Jalen Duren were out for Detroit.",
+  "kicker": "Hawks led for 46 of 48 minutes"
+ },
+ "headline": "Hawks 129, Pistons 102",
+ "png": "NBA Recap DET at ATL.png",
+ "status": "auto",
+ "cards": [
+  {
+   "png": "cards/401910172_1.png",
+   "alt": "Hawks 129, Pistons 102. Hawks never trailed and led by as many as 30, beating the Pistons 129-102. Cade Cunningham and Jalen Duren were out for Detroit. Win chance by minute, Hawks low 55%. Deserved to win: 65% Pistons, if both teams shot at average rates. Expected: Pistons by 5. Final: Hawks by 27. Best games: Luguentz Dort 27 pts, 9 reb, 4 ast; Onyeka Okongwu 21 pts, 5 reb, 2 ast; Nickeil Alexander-Walker 19 pts, 2 reb, 5 ast."
+  },
+  {
+   "png": "cards/401910172_2.png",
+   "alt": "Hawks 129, Pistons 102. Court map of where the points came from. Hawks: at the rim 44, other twos 16, corner threes 3, other threes 39, free throws 27. Pistons: at the rim 44, other twos 10, corner threes 15, other threes 18, free throws 15."
+  },
+  {
+   "png": "cards/401910172_3.png",
+   "alt": "Hawks 129, Pistons 102. The four biggest swings, with the Hawks win chance before and after: Q1 1:34, Ronald Holland II makes a driving layup, 63% to 58%; Q1 0:03, Corey Kispert makes a 24-foot three shot, 58% to 63%; Q2 11:07, Corey Kispert makes a 25-foot running jumper, 66% to 71%; Q2 2:54, Daniss Jenkins makes a 23-foot three, 89% to 84%."
+  },
+  {
+   "png": "cards/401910172_4.png",
+   "alt": "Hawks 129, Pistons 102. Deserved to win: 65% Pistons, if both teams shot at average rates. Expected: Pistons by 5. Final: Hawks by 27. Expected points: Hawks 114, Pistons 119. 32-point shooting swing to the Hawks, bigger than in 98% of games."
+  }
+ ]
+}

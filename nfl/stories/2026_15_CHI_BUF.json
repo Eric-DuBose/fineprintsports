@@ -1,0 +1,20 @@
+{
+ "kicker": "BUFFALO RALLIED FROM 14-0 DOWN",
+ "deck": "Caleb Williams threw for 391 yards and ran for a score, and Chicago still lost. Josh Allen threw four touchdowns, two to DJ Moore, after the Bills' win chance fell to 25%.",
+ "post": "Caleb Williams threw for 391 yards and ran for a score, and Chicago still lost. The biggest swing came on a 4-yard touchdown to DJ Moore.",
+ "verdict": "Buffalo won all three units.",
+ "turning_caption": "<b>The play nobody will remember:</b> Allen's 4-yard touchdown to Moore late in the third quarter gave Buffalo its first lead. Win chance went from 43% to 70% (+27 points). Allen's 50-yard throw to Shakir early in the fourth added 9, so the short score counted about three times as much.",
+ "phase": {
+  "OFFENSE": "Buffalo averaged +0.30 EPA (expected points added) per play to Chicago's +0.23. Allen threw 4 TDs.",
+  "DEFENSE": "Buffalo sacked Williams 5 times and had a fourth-down stop. Chicago had 3 sacks and the only takeaway.",
+  "SPECIAL TEAMS": "Bass went 2 for 2, hitting from 45 with 27 seconds left. Santos missed from 50. Chicago had 170 return yards to 97."
+ },
+ "written_by": "claude-opus-5-5",
+ "swing_ids": [
+  1744,
+  1852,
+  2754,
+  2849,
+  3143
+ ]
+}

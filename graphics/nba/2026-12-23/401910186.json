@@ -1,0 +1,172 @@
+{
+ "text": "Clippers 114, Warriors 109\n\nThe Clippers had a 37% chance to win with 7:26 left in the first. Stephen Curry scored 32 for Golden State and still lost.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #ClipperNation #DubNation",
+ "alt": "The Fine Print NBA recap: Clippers 114, Warriors 109. Win-chance chart with the biggest swings, how rare the game was this season, how often each team wins with average shooting, how rare the game was, a court map of where the points came from, and each team's rotation. The Clippers led for 41 of 48 minutes and were up 11 with 5:00 left in the fourth. Golden State got no closer than 2 after that, and Stephen Curry finished with 32 points.",
+ "gotn": false,
+ "facts": {
+  "game": "401910186",
+  "date": "2026-12-23",
+  "score": {
+   "LAC": 114,
+   "GS": 109
+  },
+  "pregame_home": 0.51,
+  "pregame_margin_home": 0,
+  "pregame_injuries": {
+   "LAC": [
+    [
+     "Darius Garland",
+     "missed last 1",
+     1
+    ],
+    [
+     "Isaiah Jackson",
+     "out",
+     1
+    ]
+   ],
+   "GS": [
+    [
+     "Stephen Curry",
+     "out",
+     3
+    ],
+    [
+     "De'Anthony Melton",
+     "out",
+     1
+    ],
+    [
+     "Al Horford",
+     "out",
+     1
+    ],
+    [
+     "Draymond Green",
+     "out",
+     1
+    ]
+   ]
+  },
+  "low": [
+   0.3666196272764335,
+   "Q1 7:26",
+   -5
+  ],
+  "swings": [
+   [
+    "Q1 3:50",
+    "Kobe Sanders makes 25-foot three point jumper (Brandon Ingram assists)",
+    0.051
+   ],
+   [
+    "Q3 4:13",
+    "Max Strus makes 27-foot three point jumper (Jalen Pickett assists)",
+    0.066
+   ],
+   [
+    "Q3 3:08",
+    "Brook Lopez makes 29-foot three point jumper (Gradey Dick assists)",
+    0.059
+   ],
+   [
+    "Q4 1:37",
+    "Aaron Gordon makes free throw 1 of 2",
+    0.098
+   ],
+   [
+    "Q4 0:19",
+    "Brandin Podziemski personal take foul",
+    0.078
+   ]
+  ],
+  "four_factors": {
+   "efg": 13.99710170641245,
+   "tovr": -3.491935025165173,
+   "orbr": -3.8212079323632633,
+   "ftr": -1.029460295466396
+  },
+  "fine_print_margin": {
+   "team": "GS",
+   "points": 5.9
+  },
+  "luck3": {
+   "LAC": 8.094382637242388,
+   "GS": -13.513769834032463
+  },
+  "luckft": {
+   "LAC": 1.4483414702521067,
+   "GS": 2.502694323062123
+  },
+  "win": "LAC",
+  "lose": "GS",
+  "how_rare": {
+   "p_low": "Clippers down 5 with 7:26 left in the first, their biggest deficit.",
+   "p_late": "Clippers up 11 with 5:00 left. Warriors got no closer than 2.",
+   "p_big": "Aaron Gordon's free throw with 1:37 left in the fourth. Clippers: 87% to 97%.",
+   "p_swing": "5 lead changes and 2 ties. Clippers led for 41 of 48 minutes."
+  },
+  "nick": {
+   "LAC": "Clippers",
+   "GS": "Warriors"
+  },
+  "gotn": false,
+  "records": {
+   "LAC": "6-23",
+   "GS": "15-15"
+  },
+  "line_scores": {
+   "LAC": "30|28|31|25",
+   "GS": "22|24|26|37"
+  },
+  "biggest_runs": [
+   "12-0 LAC Q2 8:50 to Q2 6:41",
+   "9-0 LAC Q1 3:50 to Q1 1:44",
+   "9-0 GS Q3 10:58 to Q3 8:26"
+  ],
+  "cold_spells": {
+   "LAC": [
+    7,
+    "Q3 10:45",
+    "Q3 7:42"
+   ],
+   "GS": [
+    14,
+    "Q1 0:04",
+    "Q2 5:36"
+   ]
+  },
+  "expected_points": {
+   "LAC": 109.7,
+   "GS": 115.6
+  },
+  "rarity_top_pct": {
+   "p_low": 54.8,
+   "p_late": 32.2,
+   "p_big": 56.8,
+   "p_swing": 50.5
+  },
+  "deck": "The Clippers led for 41 of 48 minutes and were up 11 with 5:00 left in the fourth. Golden State got no closer than 2 after that, and Stephen Curry finished with 32 points.",
+  "kicker": "Clippers led for 41 of 48 minutes"
+ },
+ "headline": "Clippers 114, Warriors 109",
+ "png": "NBA Recap GS at LAC.png",
+ "status": "auto",
+ "cards": [
+  {
+   "png": "cards/401910186_1.png",
+   "alt": "Clippers 114, Warriors 109. The Clippers led for 41 of 48 minutes and were up 11 with 5:00 left in the fourth. Golden State got no closer than 2 after that, and Stephen Curry finished with 32 points. Win chance by minute, Clippers low 37%. Deserved to win: 65% Warriors, if both teams shot at average rates. Expected: Warriors by 6. Final: Clippers by 5. Best games: Stephen Curry 32 pts, 10 reb, 3 ast; Brook Lopez 18 pts, 7 reb, 3 ast."
+  },
+  {
+   "png": "cards/401910186_2.png",
+   "alt": "Clippers 114, Warriors 109. Court map of where the points came from. Clippers: at the rim 26, other twos 16, corner threes 27, other threes 27, free throws 18. Warriors: at the rim 28, other twos 16, corner threes 6, other threes 36, free throws 23."
+  },
+  {
+   "png": "cards/401910186_3.png",
+   "alt": "Clippers 114, Warriors 109. The four biggest swings, with the Clippers win chance before and after: Q3 4:13, Max Strus makes a 27-foot three, 68% to 75%; Q3 3:08, Brook Lopez makes a 29-foot three, 76% to 82%; Q4 1:37, Aaron Gordon makes a free throw 1 of 2, 87% to 97%; Q4 0:19, Brandin Podziemski personal take foul, 90% to 98%."
+  },
+  {
+   "png": "cards/401910186_4.png",
+   "alt": "Clippers 114, Warriors 109. Deserved to win: 65% Warriors, if both teams shot at average rates. Expected: Warriors by 6. Final: Clippers by 5. Expected points: Clippers 110, Warriors 116. 11-point shooting swing to the Clippers, bigger than in 57% of games."
+  }
+ ]
+}

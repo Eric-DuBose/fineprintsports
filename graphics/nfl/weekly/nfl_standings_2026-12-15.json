@@ -1,0 +1,67 @@
+{
+ "text": "NFL standings through Week 14\n\nThe Bears have won 8 straight to get to 11-2. The 49ers (12-1) and Bills (11-2) hold the top seeds for now, and our model gives the 49ers a 21% Super Bowl chance.\n\n#FinePrintSports #NFL #BillsMafia #FTTB",
+ "alt": "The Fine Print NFL standings through Week 14: all eight divisions with record, win percentage, division record, points for and against, differential, streak, most likely final record and playoff odds, plus a Super Bowl odds table for each conference from 10,000 simulations. Top Super Bowl odds: 49ers 21 percent, Bills 16 percent, Jaguars 14 percent.",
+ "facts": {
+  "week": 14,
+  "afc_1": [
+   "Bills",
+   "11-2"
+  ],
+  "nfc_1": [
+   "49ers",
+   "12-1"
+  ],
+  "super_bowl_favorite": [
+   "49ers",
+   "12-1",
+   "21%"
+  ],
+  "hottest": [
+   "Bears",
+   "11-2",
+   "W8"
+  ]
+ },
+ "headline": "NFL standings through Week 14",
+ "plain": "The Bills (11-2) and 49ers (12-1) hold the top seeds. Our model gives the 49ers the best Super Bowl chance, 21%. The Bears have won 8 straight.",
+ "model": {
+  "qb_rule": "flat",
+  "availability": "off (flat quarterback rule; sim.AVAIL is False)",
+  "fallback": false
+ },
+ "png": "nfl_standings_2026-12-15.png",
+ "title_odds": {
+  "ARI": 0,
+  "ATL": 0,
+  "BAL": 0,
+  "BUF": 16,
+  "CAR": 2,
+  "CHI": 8,
+  "CIN": 3,
+  "CLE": 1,
+  "DAL": 0,
+  "DEN": 6,
+  "DET": 5,
+  "GB": 0,
+  "HOU": 0.3,
+  "IND": 0,
+  "JAX": 14,
+  "KC": 6,
+  "LA": 1,
+  "LAC": 0,
+  "LV": 0,
+  "MIA": 0,
+  "MIN": 4,
+  "NE": 2,
+  "NO": 0,
+  "NYG": 1,
+  "NYJ": 0,
+  "PHI": 0,
+  "PIT": 2,
+  "SEA": 7,
+  "SF": 21,
+  "TB": 0,
+  "TEN": 0,
+  "WAS": 0.3
+ }
+}

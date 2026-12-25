@@ -1,0 +1,122 @@
+{
+ "game_id": 2026020533,
+ "date": "2026-12-14",
+ "game": "EDM@MTL",
+ "start_utc": "2026-12-15 00:30:00+00:00",
+ "posts": [
+  {
+   "png": "out/preview/2026-12-14_EDM_at_MTL/inventory/01_pick.png",
+   "text": "🧵 1/4\nEdmonton at Montreal, 7:30 PM ET at Centre Bell. The Oilers have won 7 straight. The Canadiens are 2-6-2 in their last 10, and this is the first meeting between them this season.\n#LetsGoOilers #GoHabsGo #NHL",
+   "text_bsky": "🧵 1/4\nEdmonton at Montreal, 7:30 PM ET at Centre Bell. The Oilers have won 7 straight. The Canadiens are 2-6-2 in their last 10, and this is the first meeting between them this season.\n#LetsGoOilers #GoHabsGo #NHL",
+   "alt": "Card for Edmonton at Montreal with a grid of possible final scores. Edmonton has won 7 straight. Montreal is 2-6-2 in its last 10."
+  },
+  {
+   "png": "out/preview/2026-12-14_EDM_at_MTL/inventory/08_little.png",
+   "text": "🧵 2/4\nMontreal has scored first in 12 of 33 games, 30th in the NHL. Edmonton is 19-1-3 when it scores first. Montreal's goal difference in third periods is -16, also 30th.\n#LetsGoOilers #GoHabsGo #NHL",
+   "text_bsky": "🧵 2/4\nMontreal has scored first in 12 of 33 games, 30th in the NHL. Edmonton is 19-1-3 when it scores first. Montreal's goal difference in third periods is -16, also 30th.\n#LetsGoOilers #GoHabsGo #NHL",
+   "alt": "Eight season stats with league ranks. Montreal has scored first in 12 of 33 games, 30th, and has a third-period goal difference of -16, 30th. Edmonton is 19-1-3 when scoring first, 4th."
+  },
+  {
+   "png": "out/preview/2026-12-14_EDM_at_MTL/inventory/05_ladder.png",
+   "text": "🧵 3/4\nEdmonton is 24th in 5-on-5 shot share but 8th in goal share. Montreal is 7th in shot share and 12th in goal share. Edmonton's goalies rank 4th in saves above average, Montreal's 11th.\n#LetsGoOilers #GoHabsGo #NHL",
+   "text_bsky": "🧵 3/4\nEdmonton is 24th in 5-on-5 shot share but 8th in goal share. Montreal is 7th in shot share and 12th in goal share. Edmonton's goalies rank 4th in saves above average, Montreal's 11th.\n#LetsGoOilers #GoHabsGo #NHL",
+   "alt": "League ranks out of 32 for both teams. Edmonton is 24th in 5-on-5 shot share, 8th in goal share and 4th in goals saved above expected. Montreal is 7th, 12th and 11th."
+  },
+  {
+   "png": "out/preview/2026-12-14_EDM_at_MTL/inventory/06_special.png",
+   "text": "🧵 4/4\nEdmonton's power play ranks 2nd at 30.9% but is at 18.5% over the last 10. Montreal's kill is 17th and at 73% lately. Montreal's power play is 29th against Edmonton's 13th-ranked kill.\n#LetsGoOilers #GoHabsGo #NHL",
+   "text_bsky": "🧵 4/4\nEdmonton's power play ranks 2nd at 30.9% but is at 18.5% over the last 10. Montreal's kill is 17th and at 73% lately. Montreal's power play is 29th against Edmonton's 13th-ranked kill.\n#LetsGoOilers #GoHabsGo #NHL",
+   "alt": "Each power play against the penalty kill it meets. Edmonton's power play ranks 2nd and is 18.5% over the last 10. Montreal's kill ranks 17th and is 73.3% over the last 10. Montreal's power play ranks 29th and Edmonton's kill 13th."
+  }
+ ],
+ "built_utc": "2026-12-14T21:42:19.884262+00:00",
+ "status": "auto",
+ "needs_review": [],
+ "facts": {
+  "pick": "MTL 56%",
+  "final": "3-2",
+  "model": "v3"
+ },
+ "copy": {
+  "day": "Mon Dec 14",
+  "through_day": 13,
+  "when": "Tonight · 7:30 PM ET · Montreal · ESPN+",
+  "headline": "Edmonton has scored 20 goals over its chances",
+  "storyline": "Edmonton has won 7 straight and is 15-2-2 on the road. Montreal is 2-6-2 in its last 10 and has scored 2.0 goals a game in that stretch.",
+  "stakes": "Either result keeps Edmonton 1st in the Pacific and Montreal in the first wild card spot.",
+  "context": "<p>Edmonton has won 7 straight, the last a 1-0 overtime win in Ottawa.</p><p>Montreal beat Columbus 5-2 in its last game after going 0-2-1 in the three before.</p><p>Either result keeps Edmonton 1st in the Pacific and Montreal in the first wild card spot. First meeting this season.</p>",
+  "headline_card": "Edmonton scored 20 goals more than its chances were worth.",
+  "v2_pick_line": "Edmonton has won 7 straight. Montreal is 2-6-2 in its last 10. First meeting this season, after the teams split last season's two games.",
+  "storyline_card": "Edmonton has won 7 straight. Montreal is 2-6-2 in its last 10. First meeting this season, after the teams split last season's two games.",
+  "xg_title": "Edmonton scores far more than its chances say",
+  "xg_line": "Edmonton creates 3.05 goals' worth of chances a game and scores 3.63. Montreal creates 3.25 and scores 2.79.",
+  "little_keys": [
+   "first_goal_pct",
+   "win_scoring_first",
+   "p1_diff",
+   "p3_diff",
+   "pen_diff",
+   "road",
+   "home",
+   "trailed_after_2"
+  ],
+  "x_thread": [
+   [
+    "pick"
+   ],
+   [
+    "little"
+   ],
+   [
+    "ladder"
+   ],
+   [
+    "special"
+   ]
+  ],
+  "posts": [
+   {
+    "text": "Edmonton at Montreal, 7:30 PM ET at Centre Bell. The Oilers have won 7 straight. The Canadiens are 2-6-2 in their last 10, and this is the first meeting between them this season.",
+    "text_bsky": "Edmonton at Montreal, 7:30 PM ET at Centre Bell. The Oilers have won 7 straight. The Canadiens are 2-6-2 in their last 10, and this is the first meeting between them this season.",
+    "alt": "Card for Edmonton at Montreal with a grid of possible final scores. Edmonton has won 7 straight. Montreal is 2-6-2 in its last 10."
+   },
+   {
+    "text": "Montreal has scored first in 12 of 33 games, 30th in the NHL. Edmonton is 19-1-3 when it scores first. Montreal's goal difference in third periods is -16, also 30th.",
+    "text_bsky": "Montreal has scored first in 12 of 33 games, 30th in the NHL. Edmonton is 19-1-3 when it scores first. Montreal's goal difference in third periods is -16, also 30th.",
+    "alt": "Eight season stats with league ranks. Montreal has scored first in 12 of 33 games, 30th, and has a third-period goal difference of -16, 30th. Edmonton is 19-1-3 when scoring first, 4th."
+   },
+   {
+    "text": "Edmonton is 24th in 5-on-5 shot share but 8th in goal share. Montreal is 7th in shot share and 12th in goal share. Edmonton's goalies rank 4th in saves above average, Montreal's 11th.",
+    "text_bsky": "Edmonton is 24th in 5-on-5 shot share but 8th in goal share. Montreal is 7th in shot share and 12th in goal share. Edmonton's goalies rank 4th in saves above average, Montreal's 11th.",
+    "alt": "League ranks out of 32 for both teams. Edmonton is 24th in 5-on-5 shot share, 8th in goal share and 4th in goals saved above expected. Montreal is 7th, 12th and 11th."
+   },
+   {
+    "text": "Edmonton's power play ranks 2nd at 30.9% but is at 18.5% over the last 10. Montreal's kill is 17th and at 73% lately. Montreal's power play is 29th against Edmonton's 13th-ranked kill.",
+    "text_bsky": "Edmonton's power play ranks 2nd at 30.9% but is at 18.5% over the last 10. Montreal's kill is 17th and at 73% lately. Montreal's power play is 29th against Edmonton's 13th-ranked kill.",
+    "alt": "Each power play against the penalty kill it meets. Edmonton's power play ranks 2nd and is 18.5% over the last 10. Montreal's kill ranks 17th and is 73.3% over the last 10. Montreal's power play ranks 29th and Edmonton's kill 13th."
+   }
+  ],
+  "hashtags": "#LetsGoOilers #GoHabsGo",
+  "written_by": "claude-sonnet-5-5",
+  "v2_ladder_title": "Edmonton wins goals, Montreal wins shots",
+  "v2_ladder_line": "Edmonton is 24th in 5-on-5 shot share but 8th in goal share. Montreal is 7th in shot share and 12th in goal share.",
+  "v2_little_title": "Montreal has scored first in only 12 of 33",
+  "v2_little_line": "Edmonton is 19-1-3 when it scores first, 4th best. Montreal's 3rd-period goal difference is -16, 30th.",
+  "v2_finish_title": "Edmonton is 20 goals ahead of its chances",
+  "v2_finish_line": "Edmonton was 14.7 goals over in October and 8.2 in November, then 2.5 under in December. Montreal has been under every month.",
+  "v2_funnel_title": "Montreal shoots more, both score 1.91 a game",
+  "v2_funnel_line": "At 5-on-5 Montreal takes 33.6 shot attempts a game to Edmonton's 28.9. Both turn about 11% into high-quality shots and both score 1.91 goals a game.",
+  "v2_special_title": "Edmonton's power play has cooled to 18.5%",
+  "v2_special_line": "Edmonton's power play is 2nd at 30.9% but is at 18.5% over the last 10. Montreal's kill is 17th and has stopped 73% over the last 10.",
+  "v2_goalies_title": "Fowler is down 1.0 over his last 10 starts",
+  "v2_goalies_line": "Levi has saved 2.3 more goals than an average goalie would on the same shots over his last 10 starts. Fowler is at -1.0. Neither start is confirmed.",
+  "card2_title": "",
+  "card2_line": "",
+  "card3_title": "",
+  "card3_line": "",
+  "card4_title": "",
+  "card4_line": "",
+  "card5_title": "",
+  "card5_line": ""
+ }
+}

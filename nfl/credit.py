@@ -52,6 +52,20 @@ def comp_weight(df):
     return np.where(np.isnan(wp) | ((wp >= .05) & (wp <= .95)), 1.0, GARBAGE_W)
 
 
+TACKLERS = ("solo_tackle_1", "solo_tackle_2", "assist_tackle_1", "assist_tackle_2", "tackle_with_assist_1", "tackle_with_assist_2")
+
+
+def defenders(r):
+    """Who ended the play for the defense. A lineman who runs down a fumble return is also listed as a tackler, so only
+    tacklers on the defense count; when that leaves nobody, the credit goes to whoever forced or recovered the fumble."""
+    ids = [getattr(r, f"{t}_player_id") for t in TACKLERS if getattr(r, f"{t}_team", r.defteam) == r.defteam]
+    ids = [x for x in ids + [r.pass_defense_1_player_id] if isinstance(x, str)]
+    if not ids:
+        ids = [getattr(r, f"{c}_player_id", None) for c in ("forced_fumble_player_1", "fumble_recovery_1") if getattr(r, f"{c}_team", None) == r.defteam]
+        ids = list(dict.fromkeys(x for x in ids if isinstance(x, str)))
+    return ids
+
+
 def credit(df, M, version=2):
     """df: scrimmage plays (pass/run, no kneels/spikes) with epa_h, wpa_h, wp_h, ep_h and player ids.
     Returns one row per (game, player): epa, wpa, epa_c (competitive-time EPA), n, side."""
@@ -83,8 +97,7 @@ def credit(df, M, version=2):
             if isinstance(r.interception_player_id, str): ids = [r.interception_player_id]
             elif isinstance(r.sack_player_id, str): ids = [r.sack_player_id]
             elif isinstance(r.half_sack_1_player_id, str): ids = [r.half_sack_1_player_id, r.half_sack_2_player_id]
-            else: ids = [x for x in [r.solo_tackle_1_player_id, r.solo_tackle_2_player_id, r.assist_tackle_1_player_id, r.assist_tackle_2_player_id,
-                                     r.tackle_with_assist_1_player_id, r.tackle_with_assist_2_player_id, r.pass_defense_1_player_id] if isinstance(x, str)]
+            else: ids = defenders(r)
             for x in ids: add(r.game_id, x, r.defteam, -r.epa_h / len(ids), -wpa / len(ids), r.w_x, "D")
     return pd.DataFrame(acc.values())
 

@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2135216913634709653",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5a4k72flr2d",
+  "updated_at": "2026-12-22T03:32:40.007960+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Cedric Coward's 6 turnovers appear nowhere in the facts, alt text or graphic. The graphic shows 6 turnovers for the Pelicans' side (\"Pelicans had 6 more scoring chances\") and 19 Pelicans turnovers, so the stat can't be checked and looks misattributed. Cut it.",
+      "\"Won by 12\" repeats the score in the head, so the story shouldn't restate it.",
+      "The hook is stronger when it uses the checkable 59% low point and Coward's verified 18 points and 9 rebounds."
+    ],
+    "before": "Grizzlies 102, Pelicans 90\n\nMemphis's lowest win chance was 59%, and it still won by 12. Cedric Coward had 18 points, 9 rebounds and 6 turnovers.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #GrindCity #Pelicans",
+    "after": "Grizzlies 102, Pelicans 90\n\nMemphis never fell below a 59% win chance, and that was early in the first quarter. Cedric Coward scored 18 with 9 rebounds.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #GrindCity #Pelicans",
+    "model": "claude-sonnet-5-5"
+  }
+}

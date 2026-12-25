@@ -1,0 +1,167 @@
+{
+ "text": "Rangers 3, Devils 2\n\nNew Jersey had 26 shots to New York's 20, and more chances. The Rangers still won. Open the graphic to see the win chance after each goal.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #NJDevils #NYR",
+ "text_bsky": "Rangers 3, Devils 2\n\nNew Jersey had 26 shots to New York's 20, and more chances. The Rangers still won. Open the graphic to see the win chance after each goal.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #NJDevils #NYR",
+ "alt": "Graphic shows the final score, win chance after every goal, a Deserve to Win grid of simulated scores, a rink map of goals and chances, team chances, every shot in order, three stars and both goalies. New Jersey had 26 shots and 2.56 expected goals to New York's 20 and 1.96. Deserve to Win: New Jersey 60.6%, New York 39.4%. Korpisalo made 24 saves on 26 shots. Hellebuyck made 17 on 20.",
+ "game_id": "2026020592",
+ "png": "2026020592.png",
+ "facts": {
+  "game_id": 2026020592,
+  "final": "Devils 2, Rangers 3",
+  "winner": "New York",
+  "loser": "New Jersey",
+  "home": "New York",
+  "away": "New Jersey",
+  "game_of_the_night": false,
+  "records_after": {
+   "New Jersey": "27-11-0, 54 pts",
+   "New York": "19-16-3, 41 pts"
+  },
+  "goals": [
+   {
+    "time": "2nd 4:41",
+    "team": "NYR",
+    "scorer": "Vladimir Tarasenko",
+    "tag": "(PP)"
+   },
+   {
+    "time": "2nd 10:28",
+    "team": "NYR",
+    "scorer": "Pavel Dorofeyev",
+    "tag": ""
+   },
+   {
+    "time": "2nd 10:58",
+    "team": "NJD",
+    "scorer": "Jack Hughes",
+    "tag": ""
+   },
+   {
+    "time": "2nd 15:19",
+    "team": "NYR",
+    "scorer": "Mika Zibanejad",
+    "tag": ""
+   },
+   {
+    "time": "3rd 6:42",
+    "team": "NJD",
+    "scorer": "Anton Silaev",
+    "tag": ""
+   }
+  ],
+  "shots_on_goal": {
+   "New Jersey": 26,
+   "New York": 20
+  },
+  "unblocked_shots": {
+   "New Jersey": 48,
+   "New York": 33
+  },
+  "xg_no_empty_net": {
+   "New Jersey": 2.56,
+   "New York": 1.96
+  },
+  "empty_net_goals": {
+   "New Jersey": 0,
+   "New York": 0
+  },
+  "story_on_graphic": {
+   "headline": "The Rangers never trailed and led for 35 minutes",
+   "sentence": "The Devils had the better chances, 2.56 xG to 1.96, but Mika Zibanejad scored the winner in the second."
+  },
+  "xg_5v5": {
+   "New Jersey": 1.46,
+   "New York": 0.9
+  },
+  "deserve_to_win_pct": {
+   "New Jersey": 60.6,
+   "New York": 39.4
+  },
+  "pregame_win_chance_pct": {
+   "New Jersey": 55,
+   "New York": 45
+  },
+  "loser_never_topped_its_pregame_win_chance_pct": 55,
+  "win_chance_after_each_goal_home_pct": [
+   66,
+   84,
+   68,
+   86,
+   77
+  ],
+  "offensive_zone_time_pct": {
+   "New Jersey": 58,
+   "New York": 42
+  },
+  "faceoffs_won": {
+   "New Jersey": 26,
+   "New York": 31
+  },
+  "faceoff_impact_win_chance_points_to_away": -2.9,
+  "power_plays_goals": {
+   "New Jersey": "5 (0)",
+   "New York": "2 (1)"
+  },
+  "goalies": {
+   "NYR": [
+    {
+     "name": "J. Korpisalo",
+     "saves": 24,
+     "shots": 26,
+     "gsax": 0.56,
+     "pctile_vs_nhl_starts": 62
+    }
+   ],
+   "NJD": [
+    {
+     "name": "C. Hellebuyck",
+     "saves": 17,
+     "shots": 20,
+     "gsax": -1.04,
+     "pctile_vs_nhl_starts": 22
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Pavel Dorofeyev",
+    "team": "NYR",
+    "game_score": 1.8,
+    "line": "1 goal, 1 assist, 0.46 individual xG, 2 shots"
+   },
+   {
+    "name": "Jack Hughes",
+    "team": "NJD",
+    "game_score": 1.22,
+    "line": "1 goal, 0.49 individual xG, 6 shots"
+   },
+   {
+    "name": "Luke Hughes",
+    "team": "NJD",
+    "game_score": 1.07,
+    "line": "1 assist, 0.19 individual xG, 1 shot"
+   }
+  ]
+ },
+ "headline": "Rangers 3, Devils 2",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude",
+ "cards": [
+  {
+   "png": "cards/2026020592_1.png",
+   "alt": "Rangers 3, Devils 2. Deserve to win: Devils, 61%, with every shot replayed at its chance of going in. Grid of how often each score came up."
+  },
+  {
+   "png": "cards/2026020592_2.png",
+   "alt": "Rangers 3, Devils 2. Rink map of every goal and big chance. Goals: Tarasenko (PP) (Rangers), 2nd 4:41, 18 feet, 31% chance; Dorofeyev (Rangers), 2nd 10:28, 35 feet, 8% chance; Hughes (Devils), 2nd 10:58, 36 feet, 7% chance; Zibanejad (Rangers), 2nd 15:19, 6 feet, 6% chance; Silaev (Devils), 3rd 6:42, 22 feet, 15% chance."
+  },
+  {
+   "png": "cards/2026020592_3.png",
+   "alt": "Rangers 3, Devils 2. The chances, Devils then Rangers: xG (5-on-5) 1.46 to 0.90; xG (all) 2.56 to 1.96; Offensive zone 58.1% to 41.9%; Time in the lead 0:00 to 35:19; Best chances 4 to 3; Inner-slot shots 11 to 8; Power-play goals 0 for 5 to 1 for 2; Power-play xG 1.09 to 1.03; xG off faceoffs 0.16 to 0.28; Faceoffs won 26 (46%) to 31 (54%); Faceoff impact −2.9% to +2.9%."
+  },
+  {
+   "png": "cards/2026020592_4.png",
+   "alt": "Rangers 3, Devils 2. Every unblocked shot in order by period: Devils 48, Rangers 33, with goals, best chances and power plays marked, and the score and win chance after each goal."
+  }
+ ]
+}

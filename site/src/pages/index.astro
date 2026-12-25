@@ -59,10 +59,18 @@ const ls = lead ? sport(lead.sport) : null;
         <section class="section sport-band" style={`--accent:${s.accent}`} aria-labelledby={`h-${s.slug}`}>
           <div class="section-head">
             <h2 id={`h-${s.slug}`}><img src={`/brand/${s.mark}.svg`} alt="" width="48" height="40" />{s.name} <span class="kicker" style="font-size:13px">{s.desk}</span></h2>
-            <a class="more" href={`/${s.slug}/`}>All {s.name}</a>
+            <a class="more" href={`/${s.slug}/graphics/`}>All {s.name} graphics</a>
           </div>
           <p class="blurb">{s.blurb}</p>
-          <div class="grid four">{latest.map((g) => <Card g={g} showSport={false} />)}</div>
+          <nav class="quick" aria-label={`${s.name} sections`}>
+            {s.app && <a href={`/${s.slug}/`}>{s.app.today}</a>}
+            {s.app && <a href={`/${s.slug}/previews/`}>Previews</a>}
+            {s.app && <a href={`/${s.slug}/games/`}>Games</a>}
+            {s.app && <a href={`/${s.slug}/teams/`}>Teams</a>}
+            {s.app && <a href={`/${s.slug}/standings/`}>Standings</a>}
+            <a href={`/${s.slug}/models/`}>Models</a>
+          </nav>
+          {latest.length > 0 && <div class="grid four">{latest.map((g) => <Card g={g} showSport={false} />)}</div>}
         </section>
       );
     })}

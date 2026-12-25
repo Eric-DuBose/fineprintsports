@@ -1,0 +1,122 @@
+{
+ "game_id": 2026020557,
+ "date": "2026-12-17",
+ "game": "DAL@EDM",
+ "start_utc": "2026-12-18 01:00:00+00:00",
+ "posts": [
+  {
+   "png": "out/preview/2026-12-17_DAL_at_EDM/inventory/01_pick.png",
+   "text": "🧵 1/4\nDallas at Edmonton, 8:00 PM ET at Rogers Place. Edmonton leads the Pacific at 24-8-4, and Dallas holds 3rd in the Central for now. Dallas won all three meetings last season, outscoring Edmonton 19-8.\n#TexasHockey #LetsGoOilers #NHL",
+   "text_bsky": "🧵 1/4\nDallas at Edmonton, 8:00 PM ET at Rogers Place. Edmonton leads the Pacific at 24-8-4, and Dallas holds 3rd in the Central for now. Dallas won all three meetings last season, outscoring Edmonton 19-8.\n#TexasHockey #LetsGoOilers #NHL",
+   "alt": "Card showing the most likely final scores for Dallas at Edmonton."
+  },
+  {
+   "png": "out/preview/2026-12-17_DAL_at_EDM/inventory/08_little.png",
+   "text": "🧵 2/4\nDallas is 13-0-0 when it leads after two periods, the best record in the NHL. Edmonton is 19-1-3 when it scores first and has outscored opponents by 14 in first periods, 3rd best.\n#TexasHockey #LetsGoOilers #NHL",
+   "text_bsky": "🧵 2/4\nDallas is 13-0-0 when it leads after two periods, the best record in the NHL. Edmonton is 19-1-3 when it scores first and has outscored opponents by 14 in first periods, 3rd best.\n#TexasHockey #LetsGoOilers #NHL",
+   "alt": "Eight season stats with league ranks. Dallas is 13-0-0 when leading after two periods, 1st. Edmonton is 19-1-3 when scoring first, 4th, and has a +14 first-period goal difference, 3rd. Dallas has drawn 22 fewer power plays than it has given, 31st."
+  },
+  {
+   "png": "out/preview/2026-12-17_DAL_at_EDM/inventory/05_ladder.png",
+   "text": "🧵 3/4\nDallas is 13th in 5-on-5 shot share and 9th in high-quality shots. Edmonton is 22nd and 13th, yet 9th in 5-on-5 goal share. Edmonton's goals have come from finishing more than from volume.\n#TexasHockey #LetsGoOilers #NHL",
+   "text_bsky": "🧵 3/4\nDallas is 13th in 5-on-5 shot share and 9th in high-quality shots. Edmonton is 22nd and 13th, yet 9th in 5-on-5 goal share. Edmonton's goals have come from finishing more than from volume.\n#TexasHockey #LetsGoOilers #NHL",
+   "alt": "League ranks out of 32 for both teams. Dallas is 13th in 5-on-5 shot share, 9th in high-quality shot share and 13th in goal share. Edmonton is 22nd, 13th and 9th. Dallas's penalty kill is 2nd and Edmonton's power play is 3rd."
+  },
+  {
+   "png": "out/preview/2026-12-17_DAL_at_EDM/inventory/06_special.png",
+   "text": "🧵 4/4\nEdmonton's power play is 3rd in the league at 30.1% but has cooled to 19.2% over the last 10. Dallas's penalty kill is 2nd at 87.5%, and its own power play is 11th.\n#TexasHockey #LetsGoOilers #NHL",
+   "text_bsky": "🧵 4/4\nEdmonton's power play is 3rd in the league at 30.1% but has cooled to 19.2% over the last 10. Dallas's penalty kill is 2nd at 87.5%, and its own power play is 11th.\n#TexasHockey #LetsGoOilers #NHL",
+   "alt": "Each power play against the penalty kill it meets. Edmonton's power play is 3rd at 30.1% and 19.2% over the last 10. Dallas's kill is 2nd at 87.5%. Dallas's power play is 11th at 24.4%, and Edmonton's kill is 15th at 78.2%."
+  }
+ ],
+ "built_utc": "2026-12-17T22:14:40.498170+00:00",
+ "status": "auto",
+ "needs_review": [],
+ "facts": {
+  "pick": "DAL 55%",
+  "final": "2-3",
+  "model": "v3"
+ },
+ "copy": {
+  "day": "Thu Dec 17",
+  "through_day": 16,
+  "when": "Tonight · 8:00 PM ET · Edmonton · ESPN+",
+  "headline": "Edmonton is 19 goals up on its chances",
+  "storyline": "Edmonton is 24-8-4 with the 22nd-best share of 5-on-5 shots, and has scored 19 more goals than its chances usually produce. Over the last 10 that edge has slipped. Dallas won all three meetings last season.",
+  "stakes": "A Dallas point holds 3rd in the Central for now. Edmonton stays 1st in the Pacific either way.",
+  "context": "<p>Edmonton won 7 straight before losing 4-1 in Montreal Monday. Dallas lost 3-1 to Washington Tuesday.</p><p>A Dallas point holds 3rd in the Central, a playoff position for now. Edmonton stays 1st in the Pacific either way.</p><p>Dallas won all three meetings last season, outscoring Edmonton 19-8.</p>",
+  "headline_card": "Edmonton is 24-8-4 with the 22nd-best shot share at 5-on-5.",
+  "v2_pick_line": "Edmonton won 7 straight before a 4-1 loss in Montreal Monday. Dallas lost 3-1 to Washington Tuesday.",
+  "storyline_card": "Edmonton won 7 straight before a 4-1 loss in Montreal Monday. Dallas lost 3-1 to Washington Tuesday.",
+  "xg_title": "Edmonton's goals have stopped outrunning its chances",
+  "xg_line": "Over the last 10, Edmonton's chances were worth 3.26 goals a game and it scored 2.80. Dallas's were worth 3.19 and it scored 3.60.",
+  "little_keys": [
+   "first_goal_pct",
+   "win_scoring_first",
+   "p1_diff",
+   "led_after_2",
+   "trailed_after_2",
+   "pen_diff",
+   "home",
+   "road"
+  ],
+  "x_thread": [
+   [
+    "pick"
+   ],
+   [
+    "little"
+   ],
+   [
+    "ladder"
+   ],
+   [
+    "special"
+   ]
+  ],
+  "posts": [
+   {
+    "text": "Dallas at Edmonton, 8:00 PM ET at Rogers Place. Edmonton leads the Pacific at 24-8-4, and Dallas holds 3rd in the Central for now. Dallas won all three meetings last season, outscoring Edmonton 19-8.",
+    "text_bsky": "Dallas at Edmonton, 8:00 PM ET at Rogers Place. Edmonton leads the Pacific at 24-8-4, and Dallas holds 3rd in the Central for now. Dallas won all three meetings last season, outscoring Edmonton 19-8.",
+    "alt": "Card showing the most likely final scores for Dallas at Edmonton."
+   },
+   {
+    "text": "Dallas is 13-0-0 when it leads after two periods, the best record in the NHL. Edmonton is 19-1-3 when it scores first and has outscored opponents by 14 in first periods, 3rd best.",
+    "text_bsky": "Dallas is 13-0-0 when it leads after two periods, the best record in the NHL. Edmonton is 19-1-3 when it scores first and has outscored opponents by 14 in first periods, 3rd best.",
+    "alt": "Eight season stats with league ranks. Dallas is 13-0-0 when leading after two periods, 1st. Edmonton is 19-1-3 when scoring first, 4th, and has a +14 first-period goal difference, 3rd. Dallas has drawn 22 fewer power plays than it has given, 31st."
+   },
+   {
+    "text": "Dallas is 13th in 5-on-5 shot share and 9th in high-quality shots. Edmonton is 22nd and 13th, yet 9th in 5-on-5 goal share. Edmonton's goals have come from finishing more than from volume.",
+    "text_bsky": "Dallas is 13th in 5-on-5 shot share and 9th in high-quality shots. Edmonton is 22nd and 13th, yet 9th in 5-on-5 goal share. Edmonton's goals have come from finishing more than from volume.",
+    "alt": "League ranks out of 32 for both teams. Dallas is 13th in 5-on-5 shot share, 9th in high-quality shot share and 13th in goal share. Edmonton is 22nd, 13th and 9th. Dallas's penalty kill is 2nd and Edmonton's power play is 3rd."
+   },
+   {
+    "text": "Edmonton's power play is 3rd in the league at 30.1% but has cooled to 19.2% over the last 10. Dallas's penalty kill is 2nd at 87.5%, and its own power play is 11th.",
+    "text_bsky": "Edmonton's power play is 3rd in the league at 30.1% but has cooled to 19.2% over the last 10. Dallas's penalty kill is 2nd at 87.5%, and its own power play is 11th.",
+    "alt": "Each power play against the penalty kill it meets. Edmonton's power play is 3rd at 30.1% and 19.2% over the last 10. Dallas's kill is 2nd at 87.5%. Dallas's power play is 11th at 24.4%, and Edmonton's kill is 15th at 78.2%."
+   }
+  ],
+  "hashtags": "#TexasHockey #LetsGoOilers",
+  "written_by": "claude-sonnet-5-5",
+  "v2_ladder_title": "Dallas gets more of the 5-on-5 play",
+  "v2_ladder_line": "Dallas is 13th in 5-on-5 shot share and 9th in high-quality shots. Edmonton is 22nd and 13th, but 9th in goal share.",
+  "v2_little_title": "Dallas is 13-0-0 when it leads after two",
+  "v2_little_line": "Edmonton is 19-1-3 when it scores first. Dallas has drawn 22 fewer power plays than it has given, 31st.",
+  "v2_finish_title": "Edmonton's finishing edge has turned negative",
+  "v2_finish_line": "Goals minus what chances usually produce. Edmonton: +15.0 in October, +7.9 in November, -3.8 in December. Dallas is +4.1 in December.",
+  "v2_funnel_title": "Similar shot totals, but Dallas's are better",
+  "v2_funnel_line": "At 5-on-5, both teams take about 29 shot attempts a game. Dallas turns 12.7% into high-quality shots and Edmonton 10.6%. Goals a game: Dallas 2.0, Edmonton 1.9.",
+  "v2_special_title": "Edmonton's power play meets the 2nd-best kill",
+  "v2_special_line": "Edmonton's power play is 3rd at 30.1%, but 19.2% over the last 10. Dallas kills 87.5%, 2nd. Dallas's power play is 11th, Edmonton's kill 15th.",
+  "v2_goalies_title": "Oettinger is hotter over the last 10 starts",
+  "v2_goalies_line": "Over the last 10 starts Oettinger saved 6.8 more goals than an average goalie would on the same shots. Levi saved 1.5. Neither start is confirmed.",
+  "card2_title": "",
+  "card2_line": "",
+  "card3_title": "",
+  "card3_line": "",
+  "card4_title": "",
+  "card4_line": "",
+  "card5_title": "",
+  "card5_line": ""
+ }
+}

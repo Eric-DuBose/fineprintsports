@@ -23,6 +23,7 @@ improvement list for each sport are in `review/nhl-findings.md`, `review/nba-fin
 | 9 | 3-2-1 standings | `build.py`, `history.py` | daily standings | [nhl-321-standings.md](nhl-321-standings.md) |
 | 10 | Tonight scenarios (exhaustive what-can-change) | `scenarios.py` | tonight bullets, Game of the Night stakes | [nhl-tonight-scenarios.md](nhl-tonight-scenarios.md) |
 | 11 | Game of the Night score | `gotn.py` | tonight card order and label | [nhl-game-of-the-night.md](nhl-game-of-the-night.md) |
+| 11b | Season simulation and playoff odds (pregame v3 chances, rating shifts TAU 0.2, NHL tiebreakers, best-of-seven bracket, playoff scale 1; regular season backtested on 16 mornings, playoff series and rounds on 2021-22 to 2024-25, Dec 23) | `nhl/game/season_sim.py`, `site/scripts/export/nhl_deep.py`, `site/public/app/nhl-sim.js` | site /nhl/playoffs/ and team pages (no posts) | [nhl-season-simulation.md](nhl-season-simulation.md), backtest [review/nhl-season-sim-backtest.md](review/nhl-season-sim-backtest.md) |
 
 ## NBA
 
@@ -45,7 +46,7 @@ improvement list for each sport are in `review/nhl-findings.md`, `review/nba-fin
 |---|---|---|---|---|
 | 22 | Expected points (EP/EPA, regularized v2), field goal make model | `nfl/models.py` | recap EPA, player lines, kicks | [nfl-expected-points.md](nfl-expected-points.md) |
 | 23 | FP-WP, house win probability | `nfl/wp_model.py` | recap swing chart, WPA | [nfl-win-probability.md](nfl-win-probability.md) |
-| 24 | Deserve to Win, possession replay | `nfl/dtw_model.py` | recap Deserve to Win | [nfl-deserve-to-win.md](nfl-deserve-to-win.md) |
+| 24 | Deserve to Win, play replay (v3) | `nfl/play_replay.py` | recap Deserve to Win, modeled final, The Verdict | [nfl-deserve-to-win.md](nfl-deserve-to-win.md) |
 | 25 | Player credit and Player of the Game | `nfl/credit.py` | recap Player of the Game, player EPA and WPA | [nfl-player-credit.md](nfl-player-credit.md) |
 | 26 | Recap QC gate | `nfl/qc.py`, `nfl/validate.py` | holds a recap that fails | [nfl-recap-qc.md](nfl-recap-qc.md) |
 | 27 | Season simulation (ratings, playoff odds, seeds, likely scores, leverage, clinch flags) | `nfl/sim.py` (ratings carry-over in PR 91, QB-change flag, full NFL tiebreaks; per-quarterback value in shadow, Dec 12), `nfl/availability.py`, `nfl/pick_record.py` (write-once pick ledger) | Tuesday and Wednesday graphics, standings | [nfl-season-simulation.md](nfl-season-simulation.md) |

@@ -6,7 +6,7 @@ GitHub Actions posts the daily graphics (`.github/workflows/post.yml`):
 |---|---|
 | Standings graphic | As soon as the morning run pushes it |
 | Tonight preview | 4:30 PM ET; ~10:30 AM ET when the first game starts before 5 PM |
-| NHL game previews: 4-post threads for up to 5 games (Lightning and Wild always), one roundup post for the rest | Each game, 10 minutes to 3 hours before puck drop, one thread per 15-minute run (`nhl-preview.yml`) |
+| NHL game previews: one post with four phone cards. Bluesky: every game. X: up to 5 featured games (Lightning and Wild always) | Each game, 10 minutes to 3 hours before puck drop (`nhl-preview.yml`) |
 | Anything, on demand | Actions tab → **Post graphics** → **Run workflow** |
 
 Post text and alt text come from `graphics/captions/D.json` (written by `captions.py`, editable by hand).
@@ -47,7 +47,8 @@ is for). If X posting ever says the token is invalid, run `x_auth.py` again.
 ### GH_PAT (lets the workflow save X's rotating token)
 GitHub → Settings → Developer settings → Personal access tokens → **Fine-grained tokens** → Generate new token.
 Repository access: **Only select repositories** → `fineprintsports`. Permissions → Repository → **Secrets: Read and
-write**. Expiration: up to 1 year (set a reminder to renew). Save it as the `GH_PAT` secret.
+write** and **Environments: Read and write** (the newest X token is kept in the `social-post` environment, which a job reads
+when it starts, so two posting jobs in a row never use the same one). Expiration: up to 1 year (set a reminder to renew). Save it as the `GH_PAT` secret.
 
 ## Posting lineup (all times ET, winter; crons are UTC so they run an hour early in summer)
 | Sport | What | When | Workflow |
@@ -75,10 +76,21 @@ Samples on this week's captions: `docs/copy/COPY-EDITOR-SAMPLES.md` (`python scr
 
 ## Models
 Routine runs stay on cheap models (Eric's model policy, .claude/agents/README.md): standings/preview hooks and NBA/NHL
-recap copy on claude-haiku-5-5, the Copy Editor gate on claude-sonnet-5-5, NFL copy on claude-opus-5-5 as Eric set it
+recap copy on claude-haiku-5-5, the Copy Editor gate on claude-sonnet-5-6, NFL copy on claude-opus-5-6 as Eric set it
 on Dec 8. The caption rules and the gate were written on the top model after bad captions reached the public; that
 doesn't change what the daily runs use.
 
 Rules: hashtags only, never @mentions (`no_mentions` in post.py strips any, for every kind). Nothing posts to X unless the
 image upload is confirmed. Markers in graphics/posted/ stop a second post. Hooks come from Claude when ANTHROPIC_API_KEY is
-set (social/hook.py); NFL copy (standings, preview, recaps) uses claude-opus-5-5, NBA/NHL use claude-haiku-5-5; otherwise a plain data line is used. Everything is a dry run until the repo variable POST_MODE is "live".
+set (social/hook.py); NFL copy (standings, preview, recaps) uses claude-opus-5-6, NBA/NHL use claude-haiku-5-5; otherwise a plain data line is used. Everything is a dry run until the repo variable POST_MODE is "live".
+
+## Safeguards against missed posts (Dec 22 2026)
+- **X sign-in:** only a posting run on main can use it. The run first proves it can save (`save_x_token.sh --check`), then signs in and saves
+  the new code before it posts anything. Pull requests, branches, tests and dry runs never sign in.
+- **No writer, no problem:** NHL previews fall back to copy built from the facts (`nhl/game/plain_copy.py`) from 90 minutes before puck
+  drop. Every other graphic already carries a plain caption or its headline.
+- **After an X outage:** recaps go to X until noon ET the next day; older ones stay on Bluesky only (`social/fresh.py`). A recap that keeps
+  failing can't hold up the others.
+- **Paid calls:** none on pull requests (`tests/test_safeguards.py` checks every workflow). The caption test is by hand, 25 captions at most.
+- **Post watch** (`social/watch.py`, every 15 minutes): checks every scheduled post against what went out and keeps one GitHub issue open
+  while something is at risk or missing.

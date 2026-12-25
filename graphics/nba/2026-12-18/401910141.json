@@ -1,0 +1,121 @@
+{
+ "text": "Suns 119, Bucks 113\n\nMiles Bridges scored 9 of Phoenix's last 13 points. Kel'el Ware had 27 for Milwaukee, which is now 5-24 on the season.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #SunsUp #FearTheDeer",
+ "alt": "The Fine Print NBA recap: Suns 119, Bucks 113. Win-chance chart with the biggest swings, how rare the game was this season, every shot in order by quarter, deserved-to-win from shot quality, and each team's rotation. Our model gave Milwaukee a 34% chance before tip. Devin Booker finished with 34 points and 4 turnovers, and Kel'el Ware scored 27 for the Bucks.",
+ "gotn": false,
+ "facts": {
+  "game": "401910141",
+  "date": "2026-12-18",
+  "score": {
+   "MIL": 113,
+   "PHX": 119
+  },
+  "pregame_home": 0.34,
+  "pregame_margin_home": -5,
+  "pregame_injuries": {
+   "MIL": [
+    [
+     "Jaime Jaquez Jr.",
+     "out",
+     1
+    ],
+    [
+     "Kyle Kuzma",
+     "out",
+     1
+    ],
+    [
+     "Tyler Herro",
+     "day-to-day",
+     1
+    ],
+    [
+     "Myles Turner",
+     "out",
+     1
+    ]
+   ],
+   "PHX": [
+    [
+     "Collin Gillespie",
+     "out",
+     1
+    ],
+    [
+     "Luke Kennard",
+     "out",
+     1
+    ]
+   ]
+  },
+  "low": [
+   0.5853477436080041,
+   "Q1 10:29",
+   2
+  ],
+  "four_factors": {
+   "efg": 8.542630499242163,
+   "tovr": -9.700404962168118,
+   "orbr": 5.763700270415213,
+   "ftr": 2.388569363418325
+  },
+  "fine_print_margin": {
+   "team": "MIL",
+   "points": 2.0
+  },
+  "luck3": {
+   "MIL": -7.446102101302078,
+   "PHX": 9.197608977987942
+  },
+  "luckft": {
+   "MIL": 2.04993245154151,
+   "PHX": -0.3114250894721522
+  },
+  "win": "PHX",
+  "lose": "MIL",
+  "nick": {
+   "MIL": "Bucks",
+   "PHX": "Suns"
+  },
+  "gotn": false,
+  "records": {
+   "MIL": "5-24",
+   "PHX": "13-14"
+  },
+  "line_scores": {
+   "MIL": "24|21|32|36",
+   "PHX": "24|36|29|30"
+  },
+  "biggest_runs": [
+   "10-0 PHX Q2 3:36 to Q2 1:24",
+   "10-0 MIL Q3 5:19 to Q3 2:31",
+   "7-0 PHX Q4 8:56 to Q4 8:03"
+  ],
+  "cold_spells": {
+   "MIL": [
+    10,
+    "Q2 4:43",
+    "Q2 0:18"
+   ],
+   "PHX": [
+    5,
+    "Q3 4:59",
+    "Q3 2:49"
+   ]
+  },
+  "expected_points": {
+   "MIL": 113.5,
+   "PHX": 111.5
+  },
+  "rarity_top_pct": {
+   "p_low": 83.8,
+   "p_late": 63.0,
+   "p_big": 87.2,
+   "p_swing": 71.8
+  },
+  "deck": "Our model gave Milwaukee a 34% chance before tip. Devin Booker finished with 34 points and 4 turnovers, and Kel'el Ware scored 27 for the Bucks.",
+  "kicker": "Miles Bridges scored 9 of Phoenix's last 13"
+ },
+ "headline": "Suns 119, Bucks 113",
+ "png": "NBA Recap PHX at MIL.png",
+ "status": "auto"
+}

@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2135581492285702601",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5cniqtq2v2h",
+  "updated_at": "2026-12-23T03:41:24.726417+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "The first sentence says Montréal had the better chances at even strength, then the second says Columbus had more chances overall. It reads as a contradiction, and the 5-on-5 xG is a model figure a fan can't read.",
+      "The story never gives the hook the graphic leads with: Columbus trailed and came back. The Montréal peak of 71% in the second period is in the facts.",
+      "\"More chances\" is vague. Shots on goal are checkable: 28-20 Columbus."
+    ],
+    "before": "Blue Jackets 4, Canadiens 3 (OT)\n\nMontréal had the better chances at even strength. Columbus had more shots and more chances overall, and Charlie Coyle won it in overtime.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #CBJ",
+    "after": "Blue Jackets 4, Canadiens 3 (OT)\n\nColumbus outshot Montréal 28-20 and came back from a 2-1 deficit. Charlie Coyle won it in overtime.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #CBJ",
+    "model": "claude-sonnet-5-5"
+  }
+}

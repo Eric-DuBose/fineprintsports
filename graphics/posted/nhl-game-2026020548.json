@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2133427306949447683",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4tp6bipza2n",
+  "updated_at": "2026-12-17T05:01:24.334564+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Roy's goals: facts and graphic show 3 goals, but only 2 were on the power play per the graphic (Roy PP twice), which matches. The story is accurate on that point.",
+      "Hook leans on a stat (54% offensive zone time) a casual fan may not read as meaningful, and it hints the Islanders were better without saying what happened. The Roy hat trick is the real story and the graphic's top star.",
+      "Colorado was outshot 32-42 in fact: Colorado had 42 shots on goal to 32. The story should lead with the surprising true contrast, that New York had more zone time but Colorado had more shots and won."
+    ],
+    "before": "Avalanche 5, Islanders 3\n\nThe Islanders spent 54% of the game in the offensive zone. Nicolas Roy had 3 goals for the Avalanche, two on the power play.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Isles #GoAvsGo",
+    "after": "Avalanche 5, Islanders 3\n\nNicolas Roy scored 3 goals for Colorado, two on the power play. New York had 54% of the offensive zone time, but Colorado had 42 shots to 32.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Isles #GoAvsGo",
+    "model": "claude-sonnet-5-5"
+  }
+}

@@ -1,0 +1,25 @@
+{
+ "fine_print": "Anaheim outshot Edmonton 36-23 and won the expected goals (xG) battle 4.98 to 3.64. Devon Levi stopped 34 of 36 shots, 3.0 goals more than expected, and the Oilers got the win.",
+ "vt": "Replaying every shot at league-average goaltending, Anaheim wins 75.6% of the time. Edmonton scored 3 goals on 3.64 expected, and Levi's 34 saves on 36 shots came in 3.0 goals above expected.",
+ "post": "Anaheim outshot Edmonton 36-23 and had 65% of the offensive zone time. Devon Levi stopped 34 of 36 for the Oilers.",
+ "alt": "Graphic for the Anaheim Ducks at Edmonton Oilers game, which Edmonton won 3-2. It shows Anaheim with 36 shots on goal to Edmonton's 23, and Anaheim's 4.98 expected goals (xG) to Edmonton's 3.64. Devon Levi's save total of 34 of 36 is shown at +3.0 goals saved above expected. Anaheim's offensive zone time share is 65% to Edmonton's 35%. The Deserve to Win meter gives Anaheim 75.6%.",
+ "calls": [
+  [
+   "36-23",
+   "Shots on goal for Anaheim, to Edmonton's 23"
+  ],
+  [
+   "4.98",
+   "Expected goals (xG) for Anaheim, Edmonton 3.64"
+  ],
+  [
+   "+3.0",
+   "Goals saved above expected by Devon Levi, on 34 of 36"
+  ],
+  [
+   "65%",
+   "Anaheim's share of offensive zone time, Edmonton 35%"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

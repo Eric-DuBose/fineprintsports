@@ -1,0 +1,20 @@
+{
+ "kicker": "HERBERT HAD A HAND IN FOUR TOUCHDOWNS",
+ "deck": "The Raiders kicked four field goals and scored no touchdown until 3:39 was left, already down 22. Justin Herbert threw three touchdown passes and ran for a fourth, and the Chargers' defense had seven sacks.",
+ "post": "The Raiders kicked four field goals and scored no touchdown until 3:39 was left. Quentin Johnston's 70-yard catch did the most to decide it.",
+ "verdict": "The Chargers won all three units behind Herbert.",
+ "turning_caption": "<b>The biggest swing:</b> up 7–3 late in the first quarter, Herbert hit Quentin Johnston deep for a 70-yard touchdown. The Chargers' win chance went from 56% to 73% (+16 points), and they led for the rest of the game.",
+ "phase": {
+  "OFFENSE": "The Chargers averaged +0.31 expected points per play (EPA) to the Raiders' −0.01. Herbert alone was +17.4.",
+  "DEFENSE": "The Chargers had 7 sacks and 3 fourth-down stops. The Raiders' only takeaway was an end-zone interception.",
+  "SPECIAL TEAMS": "Dye returned an onside kick 38 yards for a TD. Gay made 4 of 5 field goals but missed from 49."
+ },
+ "written_by": "claude-opus-5-5",
+ "swing_ids": [
+  151,
+  535,
+  765,
+  1117,
+  3078
+ ]
+}

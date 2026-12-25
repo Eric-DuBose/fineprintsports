@@ -1,0 +1,122 @@
+{
+ "text": "Avalanche 5, Islanders 3\n\nThe Islanders spent 54% of the game in the offensive zone. Nicolas Roy had 3 goals for the Avalanche, two on the power play.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Isles #GoAvsGo",
+ "text_bsky": "Avalanche 5, Islanders 3\n\nThe Islanders spent 54% of the game in the offensive zone. Nicolas Roy had 3 goals for the Avalanche, two on the power play.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Isles #GoAvsGo",
+ "alt": "Graphic for the Islanders 3, Avalanche 5 game. Deserve to Win meter: Colorado 67.3%, New York 32.7%. Shots on goal: Colorado 42, New York 32. Expected goals overall: Colorado 5.29, New York 3.58. At 5-on-5: New York 2.48, Colorado 2.38. New York had 54% of offensive zone time.",
+ "game_id": "2026020548",
+ "png": "2026020548.png",
+ "facts": {
+  "game_id": 2026020548,
+  "final": "Islanders 3, Avalanche 5",
+  "winner": "Colorado",
+  "loser": "New York",
+  "home": "Colorado",
+  "away": "New York",
+  "game_of_the_night": false,
+  "records_after": {
+   "New York": "15-12-7, 37 pts",
+   "Colorado": "21-9-4, 46 pts"
+  },
+  "shots_on_goal": {
+   "New York": 32,
+   "Colorado": 42
+  },
+  "unblocked_shots": {
+   "New York": 44,
+   "Colorado": 58
+  },
+  "xg_all": {
+   "New York": 3.58,
+   "Colorado": 5.29
+  },
+  "xg_5v5": {
+   "New York": 2.48,
+   "Colorado": 2.38
+  },
+  "deserve_to_win_pct": {
+   "New York": 32.7,
+   "Colorado": 67.3
+  },
+  "pregame_win_chance_pct": {
+   "New York": 33,
+   "Colorado": 67
+  },
+  "loser_peak_win_chance": {
+   "pct": 53,
+   "when": "4:42 left in the first"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   49,
+   65,
+   80,
+   91,
+   83,
+   97,
+   90,
+   100
+  ],
+  "offensive_zone_time_pct": {
+   "New York": 54,
+   "Colorado": 46
+  },
+  "faceoffs_won": {
+   "New York": 30,
+   "Colorado": 27
+  },
+  "faceoff_impact_win_chance_points_to_away": -6.7,
+  "power_plays_goals": {
+   "New York": "3 (0)",
+   "Colorado": "3 (2)"
+  },
+  "goalies": {
+   "COL": [
+    {
+     "name": "I. Nabokov",
+     "saves": 29,
+     "shots": 32,
+     "gsax": 0.58,
+     "pctile_vs_nhl_starts": 63
+    }
+   ],
+   "NYI": [
+    {
+     "name": "I. Sorokin",
+     "saves": 9,
+     "shots": 10,
+     "gsax": 0.4,
+     "pctile_vs_nhl_starts": null
+    },
+    {
+     "name": "S. Varlamov",
+     "saves": 28,
+     "shots": 31,
+     "gsax": 0.37,
+     "pctile_vs_nhl_starts": 57
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Nicolas Roy",
+    "team": "COL",
+    "game_score": 2.56,
+    "line": "3 goals, 1.29 individual xG, 4 shots"
+   },
+   {
+    "name": "Cale Makar",
+    "team": "COL",
+    "game_score": 2.47,
+    "line": "3 assists, 0.30 individual xG, 5 shots"
+   },
+   {
+    "name": "Ondrej Palat",
+    "team": "NYI",
+    "game_score": 1.7,
+    "line": "2 assists, 0.12 individual xG, 2 shots"
+   }
+  ]
+ },
+ "headline": "Avalanche 5, Islanders 3",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude"
+}

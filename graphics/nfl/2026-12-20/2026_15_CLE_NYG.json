@@ -1,0 +1,154 @@
+{
+ "text": "Giants 21, Browns 13\n\nDown 10–0, the Giants' win chance fell to 12%. They scored the next 21 points. A 32-yard catch late in the third quarter moved it more than any touchdown.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #TogetherBlue #DawgPound",
+ "alt": "The Fine Print NFL recap: Giants 21, Browns 13, Week 15. Win-probability chart, key plays, rarity meter, position-by-position matchups, unit-by-unit stats, and the verdict. Down 10–0, the Giants saw their win chance fall to 12%. They scored 21 straight after halftime, and their defense took the ball from Sanders three times, twice at or inside the Giants' 21.",
+ "facts": {
+  "win": "NYG",
+  "lose": "CLE",
+  "score": {
+   "NYG": 21,
+   "CLE": 13
+  },
+  "pre_w": 0.5857691337353338,
+  "upset_rank": 80,
+  "min_w": 0.1229892150602424,
+  "colors": {
+   "NYG": "#0b2163",
+   "CLE": "#c23404"
+  },
+  "hero_auto": [
+   [
+    "12%",
+    "GIANTS’ LOW POINT",
+    "Win chance before the comeback",
+    "NYG"
+   ],
+   [
+    "+15",
+    "QB EDGE",
+    "Biggest gap at any position",
+    "NYG"
+   ],
+   [
+    "117",
+    "SKATTEBO RUSHING YARDS",
+    "18 carries, 117 yds, 1 TD · 1 rec, 5 yds",
+    "NYG"
+   ],
+   [
+    "59%",
+    "DESERVE-TO-WIN",
+    "Giants play this game out 59 times in 100",
+    "NYG"
+   ]
+  ],
+  "turning": [
+   [
+    "Q1 13:38",
+    "Sanders to Fannin, 57 yds",
+    0.585,
+    -0.09626815082411277
+   ],
+   [
+    "Q2 12:30",
+    "Converts 4th & 1",
+    0.468,
+    -0.08627402779442628
+   ],
+   [
+    "Q3 :54",
+    "McCarthy to Nabers, 32 yds",
+    0.41,
+    0.18566804191070513
+   ],
+   [
+    "Q4 12:53",
+    "Tracy 13-yd TD run",
+    0.594,
+    0.1492264869561568
+   ],
+   [
+    "Q4 9:13",
+    "Hood INT of Sanders",
+    0.645,
+    0.15081603249540898
+   ]
+  ],
+  "tp_title": "THE TURN",
+  "tp_cap": "<b>The biggest swing:</b> down 10–7 late in the third, McCarthy hit Nabers for 32 yards to the Cleveland 23. The Giants' win chance went from 41% to 60% (+19 points). Tracy's 13-yard touchdown run early in the fourth gave them the lead for good.",
+  "phases": {
+   "OFFENSE": "NYG",
+   "DEFENSE": "NYG",
+   "SPECIAL TEAMS": "CLE"
+  },
+  "offe": {
+   "NYG": 0.2679701605647937,
+   "CLE": -0.13591506384997862
+  },
+  "defe": {
+   "NYG": -0.13591506384997862,
+   "CLE": 0.2679701605647937
+  },
+  "DW": 0.5941,
+  "potg": [
+   "Malik Nabers",
+   "NYG",
+   0.39088370275493045,
+   10.001175756297721,
+   "most impact on the winning side"
+  ],
+  "best_in_loss": [
+   "Harold Fannin Jr.",
+   "CLE",
+   0.1482793568229119,
+   9.085091726592614
+  ],
+  "records": {
+   "NYG": "8-5-1",
+   "CLE": "8-6"
+  },
+  "streaks": {
+   "NYG": [
+    "L",
+    2
+   ],
+   "CLE": [
+    "W",
+    2
+   ]
+  },
+  "qc": {
+   "pass": true,
+   "fails": [],
+   "warns": []
+  },
+  "swing_ids": [
+   108,
+   1080,
+   2812,
+   2980,
+   3171
+  ],
+  "dtw": {
+   "winner": 0.5941,
+   "xpts": {
+    "NYG": 23.74428189396696,
+    "CLE": 21.98918209753712
+   },
+   "margin_sd": 7.667412267349396,
+   "n_poss": 17
+  },
+  "deck": "Down 10–0, the Giants saw their win chance fall to 12%. They scored 21 straight after halftime, and their defense took the ball from Sanders three times, twice at or inside the Giants' 21.",
+  "verdict": "The Giants' defense and run game won this one."
+ },
+ "headline": "Giants 21, Browns 13",
+ "qc": {
+  "pass": true,
+  "fails": [],
+  "warns": []
+ },
+ "game_id": "2026_15_CLE_NYG",
+ "status": "auto",
+ "png": "NFL Recap CLE at NYG.png",
+ "png2": "NFL Eric Equation CLE at NYG.png",
+ "alt2": "The Eric Equation vs. The Math for Browns at Giants: the model picked Giants 24, Browns 20; Eric picked Browns 24, Giants 20; the final was Giants 21, Browns 13. Season, same games: Math 6-2, Eric 5-3."
+}

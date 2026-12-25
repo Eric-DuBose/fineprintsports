@@ -1,15 +1,16 @@
 {
   "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4lhv33vrx2e",
-  "updated_at": "2026-12-13T22:29:41.446343+00:00",
+  "updated_at": "2026-12-14T01:56:17.988342+00:00",
   "copy_editor": {
     "verdict": "FIX",
     "problems": [
-      "The story repeats the headline hook already in the deck (3% at 2:04, won with 7 seconds left) and the second sentence is wrong: the graphic's second-biggest swing is Brissett's 47-yd TD to Flowers (70% to 36%, a 34-point move) or the fumble at 43 points, so the 'second-biggest swing' claim is unclear and unchecked. Per the swing list the fumble (+43) is bigger than the INT or Flowers TD, but it is the third quarter play only if ranked; the claim can't be verified from the graphic.",
-      "The 3% point is accurate, but the story never mentions the real hook: the 79-point swing on one snap or that this is the 44th biggest upset of 2026 with a 41% pregame chance.",
-      "The first sentence reads as flat and gives away the score the headline already has."
+      "Second sentence says the forced fumble was the second-biggest swing. The facts list the fumble (27% to 70%, +43 points) as a turning point, but no ranking of swings is given, so it can't be checked. In the graphic, the Q3 fumble is a swing of 43 points, which is bigger than the 3% to 19% interception, but the claim of 'second-biggest' is unverified.",
+      "Also 'forced fumble' is not in the facts. They say only 'BAL fumble lost', so the cause can't be checked.",
+      "Story repeats the headline's result idea and the deck sentence nearly word for word, and leaves out a clear hook for the graphic. The 3% to win and the 4th 33-32 since 1920 are checkable, so a tighter hook can be used."
     ],
     "before": "Buccaneers 33, Ravens 32\n\nTampa Bay had a 3% win chance with 2:04 left and won with 7 seconds to go. The second-biggest swing came from a forced fumble in the third quarter.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #GoBucs #RavensFlock",
-    "after": "Buccaneers 33, Ravens 32\n\nTampa Bay was at 3% with 2:04 left. Muhammad picked off Brissett, and Mayfield hit Cade Otton with 7 seconds left. That one throw moved the Bucs from 21% to 100%.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #GoBucs #RavensFlock",
+    "after": "Buccaneers 33, Ravens 32\n\nTampa Bay was at a 3% win chance with 2:04 left. Mayfield hit Cade Otton for a 10-yard touchdown with 7 seconds to go. That one throw moved the win chance from 21% to 100%.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #GoBucs #RavensFlock",
     "model": "claude-sonnet-5-5"
-  }
+  },
+  "x": "https://x.com/i/status/2132293568366628957"
 }

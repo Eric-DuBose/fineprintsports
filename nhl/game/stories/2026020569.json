@@ -1,0 +1,25 @@
+{
+ "fine_print": "Utah won the expected goals (xG) battle 2.74 to 2.66, and John Marino scored both of its goals. Edmonton's Jarry saved 0.74 more goals than expected, and McDavid won it 46 seconds into overtime.",
+ "vt": "Replaying every shot at league-average goaltending, Utah wins 51.1% of the time. Jarry saved 0.74 more goals than expected, while Vejmelka allowed 0.34 more than expected.",
+ "post": "John Marino scored both of Utah's goals and still lost. Open the graphic to see which team had the better chances.",
+ "alt": "Recap graphic for Utah at Edmonton, decided 3-2 in overtime. Shows the Deserve to Win meter at 51.1% for Utah and 48.9% for Edmonton. Shots on goal were 20 for Utah and 27 for Edmonton. Expected goals were 2.74 for Utah and 2.66 for Edmonton. Unblocked shot attempts were even at 38 each. Edmonton goalie Jarry saved 0.74 more goals than expected, and Utah goalie Vejmelka allowed 0.34 more than expected.",
+ "calls": [
+  [
+   "27-20",
+   "Shots on goal, Edmonton 27 to Utah 20"
+  ],
+  [
+   "38-38",
+   "Unblocked shot attempts, even at 38 each"
+  ],
+  [
+   "0.74",
+   "Goals saved above expected for Edmonton's Jarry"
+  ],
+  [
+   "1.73",
+   "Game Score for John Marino, the first star"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

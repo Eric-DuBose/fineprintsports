@@ -1,0 +1,67 @@
+{
+ "game_id": 2026020596,
+ "date": "2026-12-22",
+ "game": "WPG@NSH",
+ "platforms": [
+  "x",
+  "bluesky"
+ ],
+ "start_utc": "2026-12-23 01:00:00+00:00",
+ "posts": [
+  {
+   "png": "out/preview/2026-12-22_WPG_at_NSH/cards/pick_1.png",
+   "alt": "Winnipeg 18-15-5 at Nashville 19-10-7. Modeled winner: Nashville, 58.8%. Likeliest final: Nashville 3-2. Grid of every final score per 100 simulated games.",
+   "text": "Winnipeg at Nashville, 8:00 PM ET at Bridgestone Arena. Nashville has the league's best penalty kill at 90.2%. Winnipeg is 21st on the power play and is 13 goals down in first periods.\n#GoJetsGo #Smashville #NHL",
+   "text_bsky": "Winnipeg at Nashville, 8:00 PM ET at Bridgestone Arena. Nashville has the league's best penalty kill at 90.2%. Winnipeg is 21st on the power play and is 13 goals down in first periods.\n#GoJetsGo #Smashville #NHL",
+   "more": [
+    [
+     "out/preview/2026-12-22_WPG_at_NSH/cards/little_1.png",
+     "This season, Winnipeg then Nashville, with league rank. 1st-period goal margin: -13 (29th), +6 (8th); Record allowing first: 8-10-2 (7th), 8-4-2 (1st); Net power plays drawn: -2 (18th), +18 (4th); Margin, first 5 minutes: +5 (4th), +5 (4th); Losses after leading: 9 (20th), 11 (27th); Record after a loss: 7-10-2 (28th), 10-4-3 (8th); Empty-net goals allowed: 4 (6th), 0 (1st); Time spent leading: 30% (24th), 40% (5th)."
+    ],
+    [
+     "out/preview/2026-12-22_WPG_at_NSH/cards/ladder_1.png",
+     "League rank of 32, Winnipeg then Nashville. Shots: 46.3% (28th), 47.8% (25th); Chances: 46.2% (27th), 48.7% (20th); Best chances: 44.3% (29th), 49.0% (20th); Goals: 51.2% (15th), 46.8% (22nd); Power play: 21.1% (21st), 23.9% (12th); Penalty kill: 75.2% (22nd), 90.2% (1st); Goals saved: +10.1 (4th), +2.6 (15th)."
+    ],
+    [
+     "out/preview/2026-12-22_WPG_at_NSH/cards/goalies_1.png",
+     "The goalies. Expected starters, not confirmed. Stuart Skinner, Winnipeg: save percentage 0.893, +3.3 goals saved vs. expected (22nd of 64), +4.7 over the last 10 games. Juuse Saros, Nashville: save percentage 0.908, +4.4 goals saved vs. expected (19th of 64), -4.0 over the last 10 games."
+    ]
+   ]
+  }
+ ],
+ "built_utc": "2026-12-22T23:11:02.279528+00:00",
+ "status": "auto",
+ "needs_review": [],
+ "facts": {
+  "pick": "NSH 59%",
+  "final": "3-2",
+  "model": "v3"
+ },
+ "copy": {
+  "day": "Tue Dec 22",
+  "when": "Tonight · 8:00 PM ET · Nashville · ESPN+",
+  "headline_card": "Nashville kills 90% of penalties, 1st in NHL",
+  "v2_pick_line": "Nashville is 4 points ahead, 45 to 41, with two fewer games played. Winnipeg's power play is 21st, and it is at 16.0% in its last 10.",
+  "little_keys": [
+   "p1_diff",
+   "win_allowing_first",
+   "pen_diff",
+   "first5_diff",
+   "blown_leads",
+   "after_loss",
+   "en_against",
+   "lead_pct"
+  ],
+  "v2_little_title": "Winnipeg is 13 goals down in first periods",
+  "v2_little_line": "Nashville is 8-4-2 when it allows the first goal, 1st in the NHL. Winnipeg is 8-10-2 in those games.",
+  "v2_ladder_title": "Winnipeg's goalies rank 4th, its chances 27th",
+  "v2_ladder_line": "Winnipeg is 28th in 5-on-5 shots and 27th in chances, yet 15th in goals. Its goalies have saved 10.1 goals more than average, 4th.",
+  "v2_goalies_title": "Skinner is +4.7 lately, Saros is -4.0",
+  "post": {
+   "text": "Winnipeg at Nashville, 8:00 PM ET at Bridgestone Arena. Nashville has the league's best penalty kill at 90.2%. Winnipeg is 21st on the power play and is 13 goals down in first periods.",
+   "text_bsky": "Winnipeg at Nashville, 8:00 PM ET at Bridgestone Arena. Nashville has the league's best penalty kill at 90.2%. Winnipeg is 21st on the power play and is 13 goals down in first periods."
+  },
+  "hashtags": "#GoJetsGo #Smashville",
+  "written_by": "claude-sonnet-5-5"
+ }
+}

@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2132508542863073498",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4nd626qlf2c",
+  "updated_at": "2026-12-14T16:10:33.439709+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "\"the hottest run in the league right now\" is wrong. The graphic shows Celtics W5, but San Antonio is on W4 with 8-2 in the last 10, and the facts only list the Celtics as the longest streak in the table; Boston is 6-4 in its last 10, so \"hottest\" overstates it. Say \"longest win streak\" only if checkable: W5 is the longest streak in the graphic.",
+      "The story restates the standings leaders (generic) and is two sentences of simple record listing; the 76ers' L3 skid is a more interesting, checkable hook.",
+      "The 76ers lead the East at 18-8 but have lost three straight, and Boston is only half a game back. That is the surprising true thing in the numbers."
+    ],
+    "before": "NBA standings through Dec 13\n\nThe Celtics (17-8) have won five straight, the hottest run in the league right now. The 76ers (18-8) lead the East, and the Spurs (21-5) lead the West.\n\n#FinePrintSports #NBA #MadeForThis #PorVida #DifferentHere",
+    "after": "NBA standings through Dec 13\n\nThe 76ers (18-8) lead the East but have lost three straight, and the Celtics (17-8) are half a game back on a five-game win streak. The Spurs (21-5) lead the West.\n\n#FinePrintSports #NBA #MadeForThis #PorVida #DifferentHere",
+    "model": "claude-sonnet-5-5"
+  }
+}

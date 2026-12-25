@@ -1,0 +1,114 @@
+{
+ "text": "Devils 5, Bruins 2\n\nAt 5-on-5, both teams had about the same scoring chances. Open the graphic to see where New Jersey's edge came from.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #NHLBruins #NJDevils",
+ "text_bsky": "Devils 5, Bruins 2\n\nAt 5-on-5, both teams had about the same scoring chances. Open the graphic to see where New Jersey's edge came from.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #NHLBruins #NJDevils",
+ "alt": "Recap graphic for New Jersey's win over Boston. Bars show New Jersey at 66.9% Deserve to Win and Boston at 33.1%. Callouts: 55-42 unblocked shot attempts, New Jersey to Boston; J. Allen's +1.9 goals saved above expected on 27 of 29 saves; Arseny Gritsyuk's 2.45 Game Score as first star.",
+ "game_id": "2026020567",
+ "png": "2026020567.png",
+ "facts": {
+  "game_id": 2026020567,
+  "final": "Bruins 2, Devils 5",
+  "winner": "New Jersey",
+  "loser": "Boston",
+  "home": "New Jersey",
+  "away": "Boston",
+  "game_of_the_night": false,
+  "records_after": {
+   "Boston": "19-15-1, 39 pts",
+   "New Jersey": "27-9-0, 54 pts"
+  },
+  "shots_on_goal": {
+   "Boston": 29,
+   "New Jersey": 39
+  },
+  "unblocked_shots": {
+   "Boston": 42,
+   "New Jersey": 55
+  },
+  "xg_all": {
+   "Boston": 3.91,
+   "New Jersey": 6.15
+  },
+  "xg_5v5": {
+   "Boston": 2.65,
+   "New Jersey": 2.78
+  },
+  "deserve_to_win_pct": {
+   "Boston": 33.1,
+   "New Jersey": 66.9
+  },
+  "pregame_win_chance_pct": {
+   "Boston": 37,
+   "New Jersey": 63
+  },
+  "loser_peak_win_chance": {
+   "pct": 55,
+   "when": "10:42 left in the first"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   47,
+   62,
+   77,
+   89,
+   97,
+   99,
+   100
+  ],
+  "offensive_zone_time_pct": {
+   "Boston": 45,
+   "New Jersey": 55
+  },
+  "faceoffs_won": {
+   "Boston": 35,
+   "New Jersey": 24
+  },
+  "faceoff_impact_win_chance_points_to_away": 8.2,
+  "power_plays_goals": {
+   "Boston": "3 (1)",
+   "New Jersey": "4 (2)"
+  },
+  "goalies": {
+   "NJD": [
+    {
+     "name": "J. Allen",
+     "saves": 27,
+     "shots": 29,
+     "gsax": 1.91,
+     "pctile_vs_nhl_starts": 91
+    }
+   ],
+   "BOS": [
+    {
+     "name": "M. DiPietro",
+     "saves": 34,
+     "shots": 38,
+     "gsax": 1.09,
+     "pctile_vs_nhl_starts": 76
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Arseny Gritsyuk",
+    "team": "NJD",
+    "game_score": 2.45,
+    "line": "1 goal, 2 assists, 0.18 individual xG, 4 shots"
+   },
+   {
+    "name": "Luke Hughes",
+    "team": "NJD",
+    "game_score": 2.32,
+    "line": "1 goal, 1 assist, 0.52 individual xG, 7 shots"
+   },
+   {
+    "name": "Timo Meier",
+    "team": "NJD",
+    "game_score": 1.69,
+    "line": "2 assists, 0.71 individual xG, 2 shots"
+   }
+  ]
+ },
+ "headline": "Devils 5, Bruins 2",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude"
+}

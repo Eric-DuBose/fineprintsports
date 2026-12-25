@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2133759221329973535",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4vyunov4t2n",
+  "updated_at": "2026-12-18T03:00:18.523563+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "The story repeats the graphic's own Fine Print line almost word for word and leaves out who scored. Cirelli's tying goal at 19:04 of the 3rd is checkable and is the hook.",
+      "\"Open the graphic for the shot numbers behind it\" is filler and a generic closer.",
+      "\"Tampa Bay tied it and won in overtime\" is accurate but vague. Girgensons' overtime winner is in the graphic and gives a specific name."
+    ],
+    "before": "Lightning 4, Flames 3 (OT)\n\nCalgary's win chance hit 95% with 1:00 left. Tampa Bay tied it and won in overtime. Open the graphic for the shot numbers behind it.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Flames #GoBolts",
+    "after": "Lightning 4, Flames 3 (OT)\n\nCalgary had a 95% win chance with 1:00 left. Anthony Cirelli tied it for Tampa Bay, and Zemgus Girgensons won it in overtime. The Lightning outshot Calgary 42-27.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Flames #GoBolts",
+    "model": "claude-sonnet-5-5"
+  }
+}

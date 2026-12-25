@@ -1,0 +1,20 @@
+{
+ "kicker": "DOWN TO 3%, NEW ENGLAND WON IN KANSAS CITY",
+ "deck": "New England, a 17% chance by the betting line, fell to a 3% win chance before Tommy DeVito found Hunter Henry for a 9-yard touchdown with 13 seconds left. Tucker's 68-yard try to tie fell short in the year's second-biggest upset.",
+ "post": "Mahomes threw for 109 yards on 27 passes. New England's tight ends had 115 yards and both touchdowns. The 9-yard one moved the win chance 46 points.",
+ "verdict": "New England won all three units, led by its tight ends.",
+ "turning_caption": "<b>The biggest swing:</b> DeVito's 9-yard touchdown to Henry with 13 seconds left took New England from 24% to 70% (+46 points). Before that, Borregales's 56-yard field goal at 2:14 cut the lead to 20-16, and a 4th-and-1 stop on Mahomes at 1:34 lifted New England from 4% to 12%.",
+ "phase": {
+  "OFFENSE": "New England averaged +0.00 EPA per play to Kansas City's −0.06. Mahomes went 13 of 27 for 109 yards.",
+  "DEFENSE": "Kansas City had 4 sacks and the only takeaway. New England had 2 sacks and two fourth-down stops.",
+  "SPECIAL TEAMS": "Borregales went 3 for 3, including a 56-yarder. Tucker made 2 of 3 and missed from 68 at the end."
+ },
+ "written_by": "claude-opus-5-5",
+ "swing_ids": [
+  329,
+  620,
+  719,
+  4037,
+  4374
+ ]
+}

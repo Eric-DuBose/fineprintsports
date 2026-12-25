@@ -41,14 +41,24 @@ jobs:
         with: { python-version: "3.12" }
       - name: Pull
         run: python3 nhl/game/fetch_games.py ${{ inputs.edge && '--edge' || '' }}
+      - name: Standings, checked against the NHL's own table
+        id: standings
+        continue-on-error: true      # the data below is still committed; the last step fails the run
+        run: |
+          D=$(TZ=America/New_York date -d yesterday +%F)
+          python3 nhl_feed.py official "$D" && python3 nhl_feed.py day "$D"
       - name: Commit data
         run: |
           git config user.name "fineprint-bot"
           git config user.email "actions@users.noreply.github.com"
           git add nhl/game/data/games_*.csv nhl/game/data/lineups_*.csv.gz nhl/game/data/scratches_*.csv.gz nhl/game/data/edge
+          for p in data/official data/games_*.csv data/standings_*.csv; do [ -e "$p" ] && git add "$p"; done   # data/official is missing when the check failed
           git commit -m "NHL daily data [skip ci]" || exit 0
           git pull --rebase origin "${GITHUB_REF_NAME}"
           git push origin "HEAD:${GITHUB_REF_NAME}"
+      - name: Stop if the standings did not check out
+        if: steps.standings.outcome == 'failure'
+        run: echo "::error::Our standings do not match the NHL's yet. Run this workflow again before the standings graphic is drawn."; exit 1
 
   news:
     if: (github.event_name == 'schedule' && github.event.schedule != '30 9 * * *') || (github.event_name == 'workflow_dispatch' && inputs.news_only)

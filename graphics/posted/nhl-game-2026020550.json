@@ -1,0 +1,15 @@
+{
+  "x": "https://x.com/i/status/2133441818000085193",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4tsff4dcd2z",
+  "updated_at": "2026-12-17T05:59:04.220520+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "The second sentence, \"The graphic tracks every swing.\", is filler and does not give a fan a reason to open the graphic.",
+      "\"Vegas had 33 shots ... and an 82% win chance\" is clumsy, and the story never says Vegas lost the game, which is the surprising part."
+    ],
+    "before": "Sharks 4, Golden Knights 3 (SO)\n\nVegas had 33 shots to San Jose's 18 and an 82% win chance with 0:42 left in the second. The graphic tracks every swing.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #TheFutureIsTeal #VegasBorn",
+    "after": "Sharks 4, Golden Knights 3 (SO)\n\nVegas outshot San Jose 33-18 and had an 82% win chance with 0:42 left in the second. San Jose still won it in a shootout.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #TheFutureIsTeal #VegasBorn",
+    "model": "claude-sonnet-5-5"
+  }
+}

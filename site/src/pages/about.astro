@@ -13,7 +13,8 @@ import { SPORTS } from "../data/sports";
       <h2>The desks</h2>
       <ul>{SPORTS.map((s) => <li><strong>{s.name}</strong>: {s.status === "live" ? s.blurb : "coming soon."}</li>)}</ul>
       <h2>How we work</h2>
-      <p>Every number comes from a real data source and is checked against the official record before a graphic is made. We use team names and scores, never league or team logos.</p>
+      <p>Every number comes from a real data source and is checked against the official record before a graphic is made. The models behind the numbers (expected goals, win chance, deserve to win, season odds) are explained in plain language in the <a href="/methods/">Models</a> pages, organized by sport.</p>
+      <h2>Data credits</h2>
       <ul>{SITE.credits.map((c) => <li>{c.label}</li>)}</ul>
       <h2>Contact</h2>
       <p>Corrections, ideas and partnership questions: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. Or find us on <a href={SITE.x.url}>X</a> and <a href={SITE.bluesky.url}>Bluesky</a>.</p>

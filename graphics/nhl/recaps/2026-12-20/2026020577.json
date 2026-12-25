@@ -1,0 +1,114 @@
+{
+ "text": "Senators 5, Blackhawks 2\n\nChicago had more shots on goal, 29-28, and more chances at even strength. Open the graphic to see Chicago's win chance go from a 19% peak to 0%.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #GoSensGo #Blackhawks",
+ "text_bsky": "Senators 5, Blackhawks 2\n\nChicago had more shots on goal, 29-28, and more chances at even strength. Open the graphic to see Chicago's win chance go from a 19% peak to 0%.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #GoSensGo #Blackhawks",
+ "alt": "Graphic for Ottawa 5, Chicago 2. Chicago's win chance peaked at 19% with 13:06 left in the first and hit 0% after Ottawa's fourth goal. Shots on goal were 29 for Chicago and 28 for Ottawa. Ottawa led the full-game expected goals 4.44 to 2.64, and Chicago led at 5-on-5, 2.04 to 1.65.",
+ "game_id": "2026020577",
+ "png": "2026020577.png",
+ "facts": {
+  "game_id": 2026020577,
+  "final": "Senators 5, Blackhawks 2",
+  "winner": "Ottawa",
+  "loser": "Chicago",
+  "home": "Chicago",
+  "away": "Ottawa",
+  "game_of_the_night": false,
+  "records_after": {
+   "Ottawa": "23-10-5, 51 pts",
+   "Chicago": "13-21-2, 28 pts"
+  },
+  "shots_on_goal": {
+   "Ottawa": 28,
+   "Chicago": 29
+  },
+  "unblocked_shots": {
+   "Ottawa": 48,
+   "Chicago": 53
+  },
+  "xg_all": {
+   "Ottawa": 4.44,
+   "Chicago": 2.64
+  },
+  "xg_5v5": {
+   "Ottawa": 1.65,
+   "Chicago": 2.04
+  },
+  "deserve_to_win_pct": {
+   "Ottawa": 54.3,
+   "Chicago": 45.7
+  },
+  "pregame_win_chance_pct": {
+   "Ottawa": 69,
+   "Chicago": 31
+  },
+  "loser_peak_win_chance": {
+   "pct": 19,
+   "when": "13:06 left in the first"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   19,
+   11,
+   3,
+   0,
+   1,
+   0,
+   0
+  ],
+  "offensive_zone_time_pct": {
+   "Ottawa": 53,
+   "Chicago": 47
+  },
+  "faceoffs_won": {
+   "Ottawa": 26,
+   "Chicago": 27
+  },
+  "faceoff_impact_win_chance_points_to_away": -1.2,
+  "power_plays_goals": {
+   "Ottawa": "4 (1)",
+   "Chicago": "2 (0)"
+  },
+  "goalies": {
+   "CHI": [
+    {
+     "name": "D. Commesso",
+     "saves": 23,
+     "shots": 27,
+     "gsax": -1.09,
+     "pctile_vs_nhl_starts": 21
+    }
+   ],
+   "OTT": [
+    {
+     "name": "L. Ullmark",
+     "saves": 27,
+     "shots": 29,
+     "gsax": 0.64,
+     "pctile_vs_nhl_starts": 64
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Drake Batherson",
+    "team": "OTT",
+    "game_score": 3.0,
+    "line": "2 goals, 1 assist, 0.29 individual xG, 4 shots"
+   },
+   {
+    "name": "Tim Stützle",
+    "team": "OTT",
+    "game_score": 1.97,
+    "line": "1 goal, 1 assist, 1.06 individual xG, 2 shots"
+   },
+   {
+    "name": "Tyler Kleven",
+    "team": "OTT",
+    "game_score": 1.6,
+    "line": "2 assists, 0.00 individual xG, 0 shots"
+   }
+  ]
+ },
+ "headline": "Senators 5, Blackhawks 2",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude"
+}

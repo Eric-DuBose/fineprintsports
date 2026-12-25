@@ -1,0 +1,12 @@
+{
+  "x": "https://x.com/i/status/2134682473481019409",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n54fuqsdo523",
+  "updated_at": "2026-12-20T16:08:58.745575+00:00",
+  "copy_editor": {
+    "verdict": "PASS",
+    "problems": [],
+    "before": "NBA standings through Dec 19\n\nThe Celtics have won eight straight and lead the East. The Spurs lead the West and have three more wins than Boston.\n\n#FinePrintSports #NBA #DifferentHere #PorVida",
+    "after": "NBA standings through Dec 19\n\nThe Celtics have won eight straight and lead the East. The Spurs lead the West and have three more wins than Boston.\n\n#FinePrintSports #NBA #DifferentHere #PorVida",
+    "model": "claude-sonnet-5-5"
+  }
+}

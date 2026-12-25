@@ -1,15 +1,14 @@
-# NHL game preview threads on X and Bluesky (Eric, Dec 12 2026: "Push the NHL game previews... as a thread").
-#   Every 15 minutes from late morning to evening ET, take the next game whose puck drop is 10 minutes to 3 hours
-#   away and has no thread yet (Game of the Night first among games that start together), then in one job:
-#   1. build its facts from the committed NHL data (house pregame model v3, 10,000 simulated finals)
-#   2. Claude writes the thread copy (nhl/game/write_thread.py, needs ANTHROPIC_API_KEY); copy that fails its checks is HELD
-#   3. render the phone cards (visual/phone/nhl_preview_xg.py) and the full image
-#   4. post the thread: four posts (pick, goals vs. expected goals, rank ladder, little things), or five when a rotating
-#      card carries the story; every caption passes the Copy Editor gate before the first post goes out
-#   One thread per run spreads a crowded 7 PM slate across the afternoon. Live only when the repo variable POST_MODE is live.
-#   Cards and the full image are kept as a workflow artifact for 14 days; the copy is committed in graphics/nhl/previews/.
-#   A held or failed thread turns the run red (never a silent green run).
-name: NHL preview threads
+# NHL game previews on X and Bluesky. Eric, Dec 22 2026: one post per game with four phone cards (the pick, little things,
+#   where they rank, the goalies); "Bluesky gets em all. X gets the highlights": up to 5 featured games.
+#   Every 15 minutes from late morning to evening ET, take the games whose puck drop is 10 minutes to 3 hours away and that
+#   haven't posted (nhl/game/preview_thread.py decides which, and how many this run), then:
+#   1. build the facts from the committed NHL data (house pregame model, 10,000 simulated finals)
+#   2. Claude writes the copy (nhl/game/write_thread.py, needs ANTHROPIC_API_KEY); copy that fails its checks is HELD
+#   3. render the cards (visual/phone/nhl_preview_cards.py)
+#   4. post; every caption passes the Copy Editor gate first. Live only when the repo variable POST_MODE is live.
+#   The cards are kept as a workflow artifact for 14 days; the copy is committed in graphics/nhl/previews/.
+#   A held or failed preview turns the run red (never a silent green run); the run's other games still post.
+name: NHL game previews
 
 on:
   schedule:
@@ -18,21 +17,22 @@ on:
   workflow_dispatch:
     inputs:
       game:
-        description: "One game id (e.g. 2026020516). Blank = the next game that is due"
+        description: "Game id (e.g. 2026020516), or several with commas. Blank = whatever is due"
         required: false
       date:
         description: "Date (YYYY-MM-DD, ET) for that game. Blank = today"
         required: false
       mode:
-        description: "auto = follow POST_MODE; dry = build and show the thread, post nothing; live = post"
+        description: "auto = follow POST_MODE; dry = build and show the post, post nothing; live = post"
         type: choice
         options: [auto, dry, live]
         default: auto
   pull_request:
-    paths: ["nhl/game/preview_thread.py", "nhl/game/write_thread.py", "visual/phone/nhl_preview_xg.py", "visual/phone/nhl_roundup.py", ".github/workflows/nhl-preview.yml"]
+    paths: ["nhl/game/preview_thread.py", "nhl/game/write_thread.py", "nhl/game/previews/**", "visual/phone/nhl_preview_cards.py", "visual/phone/nhl_preview_xg.py", "visual/phone/nhl_preview_v2.py", ".github/workflows/nhl-preview.yml"]
 
 permissions:
   contents: write
+  actions: write   # to start one retry after an X sign-in clash
 
 concurrency:
   group: nhl-preview-${{ github.ref }}   # one build at a time, so two runs never pick the same game
@@ -43,7 +43,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     outputs:
-      game: ${{ steps.g.outputs.game }}
+      built: ${{ steps.b.outputs.built }}
       date: ${{ steps.g.outputs.date }}
       mode: ${{ steps.g.outputs.mode }}
     steps:
@@ -55,7 +55,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Which game
+      - name: Which games
         id: g
         run: |
           pip install -q pandas==2.2.3
@@ -88,35 +88,53 @@ jobs:
           fc-cache -f >/dev/null
           google-chrome --version
 
+      - uses: actions/cache@v4        # the chance model takes about 3 minutes to fit: once per day's data
+        if: steps.g.outputs.game != ''
+        with:
+          path: nhl/game/data/xg_model.pkl
+          key: nhl-xg-${{ hashFiles('nhl/game/xg.py', 'nhl/game/data/*.csv*', 'nhl/game/data/**/*.gz') }}
+
       - name: xG model
         if: steps.g.outputs.game != ''
         run: test -f nhl/game/data/xg_model.pkl || python nhl/game/xg.py > /dev/null
 
-      - name: Build the thread (facts, copy, cards)
+      - name: Build the previews (facts, copy, cards)
+        id: b
         if: steps.g.outputs.game != ''
         env:
           ANTHROPIC_API_KEY: ${{ github.event_name != 'pull_request' && secrets.ANTHROPIC_API_KEY || '' }}
           OMP_NUM_THREADS: "1"
+          OPENBLAS_NUM_THREADS: "1"
+          GAMES: ${{ steps.g.outputs.game }}
         run: |
           if [ "${{ github.event_name }}" = pull_request ]; then
-            # no Claude on PR checks: use the hand-written Dec 12 copy so the render and thread steps still run
+            # no Claude on PR checks: use the hand-written Dec 12 copy so the render and post steps still run
             mkdir -p out/preview/2026-12-12_PIT_at_TBL
             cp nhl/game/previews/2026-12-12_PIT_at_TBL.thread.copy.json out/preview/2026-12-12_PIT_at_TBL/copy.json
           fi
-          python nhl/game/preview_thread.py build ${{ steps.g.outputs.date }} ${{ steps.g.outputs.game }} 2>&1 | tee build.log
-          echo "::notice title=preview::$(grep -E '^facts|^thread|retrying|needs review|Claude' build.log | tr '\n' ' ' | cut -c1-900)"
+          mkdir -p logs; built=""; failed=""
+          for g in ${GAMES//,/ }; do
+            ( python nhl/game/preview_thread.py build ${{ steps.g.outputs.date }} "$g" > "logs/$g.log" 2>&1; echo $? > "logs/$g.rc" ) &
+          done
+          wait
+          for g in ${GAMES//,/ }; do
+            echo "::group::$g"; cat "logs/$g.log"; echo "::endgroup::"
+            echo "::notice title=preview $g::$(grep -E '^facts|^thread|retrying|needs review|Claude|FAILED' "logs/$g.log" | tr '\n' ' ' | cut -c1-900)"
+            if [ "$(cat "logs/$g.rc")" = 0 ]; then built="$built $g"; else failed="$failed $g"; fi
+          done
+          echo "built=${built# }" >> "$GITHUB_OUTPUT"; echo "failed=${failed# }" >> "$GITHUB_OUTPUT"
 
       - uses: actions/upload-artifact@v4
         if: always() && steps.g.outputs.game != ''
         with:
-          name: nhl-preview-${{ steps.g.outputs.game }}
+          name: nhl-preview-${{ github.run_id }}
           path: out/preview/
           retention-days: 14
           if-no-files-found: ignore
 
       - name: Check run only (pull request)
         if: github.event_name == 'pull_request'
-        run: python -c "import json,glob;t=json.load(open(glob.glob('out/preview/2026-12-12_*/thread.json')[0]));assert t['status']=='auto',t;assert len(t['posts']) in (4,5),t;print('thread ok',len(t['posts']),'posts')"
+        run: python -c "import json,glob;t=json.load(open(glob.glob('out/preview/2026-12-12_*/thread.json')[0]));assert t['status']=='auto',t;assert len(t['posts'])==1 and len(t['posts'][0]['more'])==3,t;print('preview ok, 4 cards')"
 
       - name: Record the copy
         if: always() && steps.g.outputs.game != '' && github.event_name != 'pull_request'
@@ -134,10 +152,15 @@ jobs:
             [ "$ok" = 1 ]
           fi
 
+      - name: Fail if any preview failed to build
+        if: always() && steps.b.outputs.failed != ''
+        run: echo "::error title=NHL preview failed to build::${{ steps.b.outputs.failed }} (tried again in 25 minutes until puck drop)"; exit 1
+
   post:
     needs: build
-    if: needs.build.outputs.game != '' && github.event_name != 'pull_request'
+    if: ${{ !cancelled() && needs.build.outputs.built != '' && github.event_name != 'pull_request' }}   # a failed game doesn't hold back the others
     runs-on: ubuntu-latest
+    environment: social-post   # its secrets are read when the job starts, not when the run was queued
     timeout-minutes: 20
     concurrency:
       group: social-post        # shared with every posting workflow: X refresh tokens are single-use
@@ -155,28 +178,37 @@ jobs:
 
       - uses: actions/download-artifact@v4
         with:
-          name: nhl-preview-${{ needs.build.outputs.game }}
+          name: nhl-preview-${{ github.run_id }}
           path: out/preview/
 
-      - name: Post the thread
+      - name: Post
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}   # Copy Editor gate
           X_CLIENT_ID: ${{ secrets.X_CLIENT_ID }}
           X_CLIENT_SECRET: ${{ secrets.X_CLIENT_SECRET }}
           X_REFRESH_TOKEN: ${{ secrets.X_REFRESH_TOKEN }}
+          X_REFRESH_TOKEN_FRESH: ${{ secrets.X_REFRESH_TOKEN_FRESH }}   # newest copy, read when the job starts
           BSKY_HANDLE: ${{ secrets.BSKY_HANDLE }}
           BSKY_APP_PASSWORD: ${{ secrets.BSKY_APP_PASSWORD }}
           CAN_SAVE_TOKEN: ${{ secrets.GH_PAT != '' && '1' || '0' }}
           NEW_REFRESH_FILE: ${{ runner.temp }}/x_refresh
-        run: python social/post.py --kind nhl-preview --date ${{ needs.build.outputs.date }} --game ${{ needs.build.outputs.game }} --mode ${{ needs.build.outputs.mode }}
+          X_SAVE_GH_TOKEN: ${{ secrets.GH_PAT }}   # saves X's new code the moment it is issued
+          GAMES: ${{ needs.build.outputs.built }}
+        run: |
+          rc=0
+          for g in $GAMES; do
+            # X's sign-in token is single use: each game signs in with the one the game before it was given
+            if [ -s "$NEW_REFRESH_FILE" ]; then X_REFRESH_TOKEN="$(cat "$NEW_REFRESH_FILE")"; echo "::add-mask::$X_REFRESH_TOKEN"; export X_REFRESH_TOKEN X_REFRESH_TOKEN_FRESH=; fi
+            python social/post.py --kind nhl-preview --date ${{ needs.build.outputs.date }} --game "$g" --mode ${{ needs.build.outputs.mode }} || rc=1
+          done
+          exit $rc
 
       - name: Save X's new refresh token
         if: always()
         env:
           GH_TOKEN: ${{ secrets.GH_PAT }}
           F: ${{ runner.temp }}/x_refresh
-        run: |
-          if [ -s "$F" ]; then gh secret set X_REFRESH_TOKEN --repo "$GITHUB_REPOSITORY" < "$F"; echo "X token rotated and saved."; fi
+        run: bash social/save_x_token.sh "$F"
 
       - name: Record what went out
         if: always()
@@ -185,7 +217,7 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           git add graphics/posted 2>/dev/null || true
           if ! git diff --cached --quiet; then
-            git commit -m "Posted nhl preview ${{ needs.build.outputs.game }} [skip ci]"
+            git commit -m "Posted nhl preview ${{ needs.build.outputs.built }} [skip ci]"
             ok=0
             for n in 1 2 3 4 5 6; do   # main moves fast (many workflows push); retry so a record is never lost
               if git pull --rebase --autostash origin main && git push origin HEAD:main; then ok=1; break; fi
@@ -193,3 +225,13 @@ jobs:
             done
             [ "$ok" = 1 ]
           fi
+
+      - name: X sign-in clash, go again now
+        # The sign-in token was already used by a job that posted while this run waited. A new run reads the new one.
+        # Once only: a retry (started by hand or by this step) never starts another.
+        if: failure() && github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -f "$RUNNER_TEMP/x_signin_failed" ] || exit 0
+          gh workflow run nhl-preview.yml --repo "$GITHUB_REPOSITORY" --ref main && echo "::notice::X sign-in clash: started a new run"

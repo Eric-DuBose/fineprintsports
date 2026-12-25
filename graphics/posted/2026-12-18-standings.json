@@ -1,0 +1,24 @@
+{
+  "x": "https://x.com/i/status/2133944924772925620",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4xc45jlsh2j",
+  "updated_at": "2026-12-18T15:18:13.307523+00:00",
+  "copy_editor": {
+    "verdict": "FAIL",
+    "problems": [
+      "Story says Utah moved past Dallas into 3rd in the Central. The facts' division_moves confirm this, but the graphic shows Utah 44 pts and Dallas 42 pts, so the move is correct and checkable. No issue there.",
+      "\"Four teams would swap playoff positions\" is wrong or unclear. The graphic stars five teams (Montreal, Washington, Nashville, St. Louis) with the footer saying four, but those are four teams whose playoff status flips, and \"swap playoff positions\" is vague. It should say four teams would change playoff status, and stay in positioning language for December.",
+      "The 3-2-1 sentence needs plain framing: say who would be in or out as of now, not a bare \"swap\".",
+      "Story leads with the Utah-Carolina score, which is a recap detail unrelated to the 3-2-1 graphic, and the score is not in the head. Keep it short and tie the hook to the graphic.",
+      "rewrite rejected: over length: 290 > 280",
+      "rewrite rejected: over 280 characters",
+      "Earlier rewrite was over the 280-character limit and the story must be 200 characters or less.",
+      "\"In\" and \"out\" read as settled in December. Playoff talk needs positioning words such as \"would be in\".",
+      "Original said four teams would swap playoff positions without naming them, which is vague. The flips (Washington and St. Louis in, Montreal and Nashville out) are in the alt text and facts.",
+      "rewrite rejected: over length: 291 > 280",
+      "rewrite rejected: over 280 characters"
+    ],
+    "before": "NHL standings through Dec 17\n\nUtah shut out Carolina 1-0 and moved past Dallas into 3rd in the Central.\n\nWith regulation wins worth 3 points, four teams would swap playoff positions.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #TusksUp #CarolinaCulture #TexasHockey",
+    "after": "NHL standings through Dec 17\n\nCarolina leads the NHL with 55 points. Count a regulation win as 3 points and Washington and St. Louis would hold a playoff spot instead of Montreal and Nashville.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #TusksUp #CarolinaCulture #TexasHockey",
+    "model": "claude-sonnet-5-5"
+  }
+}

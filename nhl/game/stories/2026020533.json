@@ -1,0 +1,25 @@
+{
+ "fine_print": "Edmonton held 59% of the offensive-zone time. Montréal still won the expected goals (xG) battle, 3.07 to 1.96, and two of its four goals came on the power play.",
+ "vt": "Replaying every shot at league-average goaltending, Edmonton wins 29.1% of the time. Montréal scored four goals on 3.07 expected, and Dobes finished 0.96 goals saved above expected.",
+ "post": "Edmonton had 59% of the offensive-zone time and still lost. Open the graphic to see why Montréal's chances counted for more.",
+ "alt": "Game of the Night graphic for Montréal 4, Edmonton 1. Montréal's win chance reached 95% after Oliver Kapanen's goal in the 2nd period. Edmonton's win chance peaked at 40% with 5:48 left in the 1st. Expected goals: Montréal 3.07, Edmonton 1.96. Edmonton had 59% of offensive-zone time. Montréal's J. Dobes made 19 saves on 20 shots, 0.96 goals saved above expected.",
+ "calls": [
+  [
+   "95%",
+   "Montréal's win chance after Kapanen's goal, 2nd period"
+  ],
+  [
+   "40%",
+   "Edmonton's peak win chance, with 5:48 left in the 1st"
+  ],
+  [
+   "0.96",
+   "Goals saved above expected for Dobes, 73rd percentile"
+  ],
+  [
+   "2",
+   "Power-play goals for Montréal, from 3 power plays"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

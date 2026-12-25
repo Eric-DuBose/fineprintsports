@@ -1,0 +1,138 @@
+{
+ "text": "Rockets 122, Bucks 111\n\nHouston led by 21 with under five minutes left. Milwaukee cut the lead to 11 by the final buzzer.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #AllFire #FearTheDeer",
+ "alt": "The Fine Print NBA recap: Rockets 122, Bucks 111. Win-chance chart with the biggest swings, how rare the game was this season, every shot in order by quarter, deserved-to-win from shot quality, and each team's rotation. Houston improved to 20-7 and Milwaukee fell to 5-23. Houston led 109-88 with 4:50 left, and Milwaukee outscored it 23-13 the rest of the way.",
+ "gotn": false,
+ "facts": {
+  "game": "401910128",
+  "date": "2026-12-16",
+  "score": {
+   "HOU": 122,
+   "MIL": 111
+  },
+  "pregame_home": 0.89,
+  "pregame_margin_home": 14,
+  "pregame_injuries": {
+   "HOU": [
+    [
+     "Alperen Sengun",
+     "day-to-day",
+     1
+    ]
+   ],
+   "MIL": [
+    [
+     "Jaime Jaquez Jr.",
+     "out",
+     1
+    ],
+    [
+     "Myles Turner",
+     "out",
+     1
+    ],
+    [
+     "Kyle Kuzma",
+     "day-to-day",
+     1
+    ]
+   ]
+  },
+  "low": [
+   0.8801871177816797,
+   "Q1 11:39",
+   0
+  ],
+  "swings": [
+   [
+    "Q1 11:36",
+    "Caris LeVert bad pass\nturnover (Amen Thompson steals)",
+    0.013
+   ],
+   [
+    "Q1 11:10",
+    "Alperen Sengun defensive rebound",
+    0.011
+   ],
+   [
+    "Q1 10:12",
+    "Kevin Durant lost ball turnover (Caris LeVert steals)",
+    -0.01
+   ],
+   [
+    "Q1 10:05",
+    "Kel'el Ware misses 5-foot tip shot",
+    0.01
+   ],
+   [
+    "Q1 7:58",
+    "Fred VanVleet makes 26-foot running jump shot",
+    0.011
+   ]
+  ],
+  "four_factors": {
+   "efg": 16.968392914540868,
+   "tovr": 0.1844623686808611,
+   "orbr": -0.21993962058687347,
+   "ftr": 0.2454594984249871
+  },
+  "fine_print_margin": {
+   "team": "HOU",
+   "points": 5.4
+  },
+  "luck3": {
+   "HOU": 0.1950893155817237,
+   "MIL": 1.16371178162842
+  },
+  "luckft": {
+   "HOU": -3.541236851457402,
+   "MIL": 1.8792249210177445
+  },
+  "win": "HOU",
+  "lose": "MIL",
+  "nick": {
+   "HOU": "Rockets",
+   "MIL": "Bucks"
+  },
+  "gotn": false,
+  "records": {
+   "HOU": "20-7",
+   "MIL": "5-23"
+  },
+  "line_scores": {
+   "HOU": "35|34|33|20",
+   "MIL": "18|25|23|45"
+  },
+  "biggest_runs": [
+   "14-0 MIL Q4 9:00 to Q4 5:36",
+   "10-0 HOU Q1 0:57 to Q2 10:32",
+   "9-0 MIL Q3 7:04 to Q3 5:22"
+  ],
+  "cold_spells": {
+   "HOU": [
+    8,
+    "Q4 9:25",
+    "Q4 5:24"
+   ],
+   "MIL": [
+    11,
+    "Q1 11:42",
+    "Q1 8:04"
+   ]
+  },
+  "expected_points": {
+   "HOU": 125.8,
+   "MIL": 120.5
+  },
+  "rarity_top_pct": {
+   "p_low": 100.0,
+   "p_late": 78.9,
+   "p_big": 100.0,
+   "p_swing": 99.7
+  },
+  "deck": "Houston improved to 20-7 and Milwaukee fell to 5-23. Houston led 109-88 with 4:50 left, and Milwaukee outscored it 23-13 the rest of the way.",
+  "kicker": "Bruce Thornton's 10 late points held up"
+ },
+ "headline": "Rockets 122, Bucks 111",
+ "png": "NBA Recap MIL at HOU.png",
+ "status": "skipped: too old to post (Eric, Dec 18)"
+}

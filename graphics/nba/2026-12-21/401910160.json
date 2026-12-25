@@ -1,0 +1,95 @@
+{
+ "text": "Game of the Night\n\nCavaliers 107, Knicks 100\n\nSam Merrill scored 26 points for Cleveland. Karl-Anthony Towns had 22 points, 19 rebounds and 4 turnovers for New York.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #LetEmKnow #NewYorkForever",
+ "alt": "The Fine Print NBA recap: Cavaliers 107, Knicks 100. Win-chance chart with the biggest swings, how rare the game was this season, every shot in order by quarter, deserved-to-win from shot quality, and each team's rotation. Cleveland led 104-92 after James Harden's 37-foot three with 1:18 left. Karl-Anthony Towns scored 22 and grabbed 19 rebounds for New York, but he also committed 4 turnovers.",
+ "gotn": true,
+ "facts": {
+  "game": "401910160",
+  "date": "2026-12-21",
+  "score": {
+   "CLE": 107,
+   "NY": 100
+  },
+  "pregame_home": 0.5,
+  "pregame_margin_home": 0,
+  "pregame_injuries": {
+   "CLE": [],
+   "NY": [
+    [
+     "Jalen Brunson",
+     "out",
+     3
+    ]
+   ]
+  },
+  "low": [
+   0.5013114338011263,
+   "Q1 11:37",
+   0
+  ],
+  "four_factors": {
+   "efg": 6.645643132521045,
+   "tovr": 0.7847067665045607,
+   "orbr": -1.6580634005783812,
+   "ftr": 0.38079924021796635
+  },
+  "fine_print_margin": {
+   "team": "NY",
+   "points": 1.8
+  },
+  "luck3": {
+   "CLE": 2.367569589476645,
+   "NY": -2.5651631806988533
+  },
+  "luckft": {
+   "CLE": 0.7046666579571479,
+   "NY": 0.42699459873160706
+  },
+  "win": "CLE",
+  "lose": "NY",
+  "nick": {
+   "CLE": "Cavaliers",
+   "NY": "Knicks"
+  },
+  "gotn": true,
+  "records": {
+   "CLE": "13-17",
+   "NY": "15-14"
+  },
+  "line_scores": {
+   "CLE": "31|22|22|32",
+   "NY": "22|25|19|34"
+  },
+  "biggest_runs": [
+   "13-0 CLE Q1 8:57 to Q1 6:29",
+   "8-0 CLE Q1 0:31 to Q2 10:20",
+   "8-0 CLE Q4 8:20 to Q4 7:15"
+  ],
+  "cold_spells": {
+   "CLE": [
+    7,
+    "Q3 3:03",
+    "Q3 0:44"
+   ],
+   "NY": [
+    8,
+    "Q3 5:25",
+    "Q3 2:50"
+   ]
+  },
+  "expected_points": {
+   "CLE": 103.4,
+   "NY": 105.3
+  },
+  "rarity_top_pct": {
+   "p_low": 74.5,
+   "p_late": 52.9,
+   "p_big": 59.3,
+   "p_swing": 56.7
+  },
+  "deck": "Cleveland led 104-92 after James Harden's 37-foot three with 1:18 left. Karl-Anthony Towns scored 22 and grabbed 19 rebounds for New York, but he also committed 4 turnovers.",
+  "kicker": "Harden's 37-footer and free throws decided it"
+ },
+ "headline": "Cavaliers 107, Knicks 100",
+ "png": "NBA Recap NY at CLE.png",
+ "status": "auto"
+}

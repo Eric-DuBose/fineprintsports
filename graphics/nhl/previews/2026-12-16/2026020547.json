@@ -1,0 +1,122 @@
+{
+ "game_id": 2026020547,
+ "date": "2026-12-16",
+ "game": "NYR@PHI",
+ "start_utc": "2026-12-17 00:30:00+00:00",
+ "posts": [
+  {
+   "png": "out/preview/2026-12-16_NYR_at_PHI/inventory/01_pick.png",
+   "text": "🧵 1/4\nRangers at Flyers, 7:30 PM ET at Xfinity Mobile Arena on TNT. New York is 14-1-0 when it scores first, best in the NHL, and has won 3 straight. Philadelphia is 3-6-1 in its last 10.\n#NYR #LetsGoFlyers #NHL",
+   "text_bsky": "🧵 1/4\nRangers at Flyers, 7:30 PM ET at Xfinity Mobile Arena on TNT. New York is 14-1-0 when it scores first, best in the NHL, and has won 3 straight. Philadelphia is 3-6-1 in its last 10.\n#NYR #LetsGoFlyers #NHL",
+   "alt": "Grid of the most likely final scores for NY Rangers at Philadelphia. Our pick is Philadelphia, and the most likely final is Philadelphia 3, NY Rangers 2."
+  },
+  {
+   "png": "out/preview/2026-12-16_NYR_at_PHI/inventory/08_little.png",
+   "text": "🧵 2/4\nThe Rangers have lost only 3 games after leading, the fewest in the NHL. The Flyers have lost 9. Philadelphia is also 5-9-7 in one-goal games, 30th, and 1-0-7 in overtime and shootouts, 32nd.\n#NYR #LetsGoFlyers #NHL",
+   "text_bsky": "🧵 2/4\nThe Rangers have lost only 3 games after leading, the fewest in the NHL. The Flyers have lost 9. Philadelphia is also 5-9-7 in one-goal games, 30th, and 1-0-7 in overtime and shootouts, 32nd.\n#NYR #LetsGoFlyers #NHL",
+   "alt": "Eight season stats with league ranks. NY Rangers are 14-1-0 when scoring first, 1st, and have lost 3 games after leading, 1st. Philadelphia is 5-9-7 in one-goal games, 30th, and 1-0-7 in overtime and shootouts, 32nd."
+  },
+  {
+   "png": "out/preview/2026-12-16_NYR_at_PHI/inventory/05_ladder.png",
+   "text": "🧵 3/4\nThe Rangers rank ahead of the Flyers in all seven areas on the card. The widest gap is good looks at 5-on-5: the Rangers are 8th, the Flyers 25th. New York's penalty kill is 6th.\n#NYR #LetsGoFlyers #NHL",
+   "text_bsky": "🧵 3/4\nThe Rangers rank ahead of the Flyers in all seven areas on the card. The widest gap is good looks at 5-on-5: the Rangers are 8th, the Flyers 25th. New York's penalty kill is 6th.\n#NYR #LetsGoFlyers #NHL",
+   "alt": "League ranks out of 32. NY Rangers: 23rd in 5-on-5 shot share, 8th in high-quality shot share, 14th on the power play, 6th on the penalty kill. Philadelphia: 28th in shot share, 25th in high-quality shot share, 26th on the power play, 18th on the penalty kill."
+  },
+  {
+   "png": "out/preview/2026-12-16_NYR_at_PHI/inventory/06_special.png",
+   "text": "🧵 4/4\nThe Rangers' penalty kill is 6th this season but has stopped only 68% of power plays over the last 10. Philadelphia's power play ranks 26th and its kill is at 75% over the last 10.\n#NYR #LetsGoFlyers #NHL",
+   "text_bsky": "🧵 4/4\nThe Rangers' penalty kill is 6th this season but has stopped only 68% of power plays over the last 10. Philadelphia's power play ranks 26th and its kill is at 75% over the last 10.\n#NYR #LetsGoFlyers #NHL",
+   "alt": "Each power play against the penalty kill it meets. NY Rangers' power play ranks 14th and Philadelphia's 26th. NY Rangers' kill ranks 6th and has killed 68% over the last 10. Philadelphia's kill ranks 18th and is at 75% over the last 10."
+  }
+ ],
+ "built_utc": "2026-12-16T23:55:42.590589+00:00",
+ "status": "auto",
+ "needs_review": [],
+ "facts": {
+  "pick": "PHI 55%",
+  "final": "3-2",
+  "model": "v3"
+ },
+ "copy": {
+  "day": "Wed Dec 16",
+  "through_day": 15,
+  "when": "Tonight · 7:30 PM ET · Philadelphia · TNT",
+  "headline": "The Rangers are 14-1-0 when they score first",
+  "storyline": "The Rangers have won 3 straight and have lost only 3 games after leading. The Flyers are 3-6-1 in their last 10 and 6-7-4 at home.",
+  "stakes": "A Rangers point holds 3rd in the Metro, a playoff position for now. A Flyers point moves them past Pittsburgh into 6th.",
+  "context": "<p>The Rangers have won 3 straight, the last 3-2 in New Jersey.</p><p>A Rangers point holds 3rd in the Metro, a playoff position for now. A Flyers point moves them past Pittsburgh into 6th.</p><p>The Rangers won 3-2 at home against Philadelphia on Nov 5.</p>",
+  "headline_card": "Rangers are 14-1-0 when they score first.",
+  "v2_pick_line": "New York has won 3 straight, the last 3-2 in New Jersey, and beat these Flyers 3-2 at home on Nov 5.",
+  "storyline_card": "New York has won 3 straight, the last 3-2 in New Jersey, and beat these Flyers 3-2 at home on Nov 5.",
+  "xg_title": "Both teams are 12 goals shy of their chances",
+  "xg_line": "This season the Rangers' chances were worth 3.20 goals a game and they scored 2.85. The Flyers' were worth 2.93 and they scored 2.60.",
+  "little_keys": [
+   "win_scoring_first",
+   "win_allowing_first",
+   "blown_leads",
+   "led_after_2",
+   "first5_diff",
+   "one_goal",
+   "past_reg",
+   "after_loss"
+  ],
+  "x_thread": [
+   [
+    "pick"
+   ],
+   [
+    "little"
+   ],
+   [
+    "ladder"
+   ],
+   [
+    "special"
+   ]
+  ],
+  "posts": [
+   {
+    "text": "Rangers at Flyers, 7:30 PM ET at Xfinity Mobile Arena on TNT. New York is 14-1-0 when it scores first, best in the NHL, and has won 3 straight. Philadelphia is 3-6-1 in its last 10.",
+    "text_bsky": "Rangers at Flyers, 7:30 PM ET at Xfinity Mobile Arena on TNT. New York is 14-1-0 when it scores first, best in the NHL, and has won 3 straight. Philadelphia is 3-6-1 in its last 10.",
+    "alt": "Grid of the most likely final scores for NY Rangers at Philadelphia. Our pick is Philadelphia, and the most likely final is Philadelphia 3, NY Rangers 2."
+   },
+   {
+    "text": "The Rangers have lost only 3 games after leading, the fewest in the NHL. The Flyers have lost 9. Philadelphia is also 5-9-7 in one-goal games, 30th, and 1-0-7 in overtime and shootouts, 32nd.",
+    "text_bsky": "The Rangers have lost only 3 games after leading, the fewest in the NHL. The Flyers have lost 9. Philadelphia is also 5-9-7 in one-goal games, 30th, and 1-0-7 in overtime and shootouts, 32nd.",
+    "alt": "Eight season stats with league ranks. NY Rangers are 14-1-0 when scoring first, 1st, and have lost 3 games after leading, 1st. Philadelphia is 5-9-7 in one-goal games, 30th, and 1-0-7 in overtime and shootouts, 32nd."
+   },
+   {
+    "text": "The Rangers rank ahead of the Flyers in all seven areas on the card. The widest gap is good looks at 5-on-5: the Rangers are 8th, the Flyers 25th. New York's penalty kill is 6th.",
+    "text_bsky": "The Rangers rank ahead of the Flyers in all seven areas on the card. The widest gap is good looks at 5-on-5: the Rangers are 8th, the Flyers 25th. New York's penalty kill is 6th.",
+    "alt": "League ranks out of 32. NY Rangers: 23rd in 5-on-5 shot share, 8th in high-quality shot share, 14th on the power play, 6th on the penalty kill. Philadelphia: 28th in shot share, 25th in high-quality shot share, 26th on the power play, 18th on the penalty kill."
+   },
+   {
+    "text": "The Rangers' penalty kill is 6th this season but has stopped only 68% of power plays over the last 10. Philadelphia's power play ranks 26th and its kill is at 75% over the last 10.",
+    "text_bsky": "The Rangers' penalty kill is 6th this season but has stopped only 68% of power plays over the last 10. Philadelphia's power play ranks 26th and its kill is at 75% over the last 10.",
+    "alt": "Each power play against the penalty kill it meets. NY Rangers' power play ranks 14th and Philadelphia's 26th. NY Rangers' kill ranks 6th and has killed 68% over the last 10. Philadelphia's kill ranks 18th and is at 75% over the last 10."
+   }
+  ],
+  "hashtags": "#NYR #LetsGoFlyers",
+  "written_by": "claude-sonnet-5-5",
+  "v2_ladder_title": "The Rangers rank ahead of the Flyers in all 7",
+  "v2_ladder_line": "The Rangers are 6th on the penalty kill and 8th in good looks at 5-on-5. The Flyers are 28th in shot share and 26th on the power play.",
+  "v2_little_title": "Rangers have blown 3 leads, Flyers 9",
+  "v2_little_line": "Philadelphia is 5-9-7 in one-goal games, 30th, and 1-0-7 past regulation, 32nd. New York is 6-2-2 in one-goal games.",
+  "v2_finish_title": "Rangers are 5 goals up on chances in December",
+  "v2_finish_line": "Goals scored minus the goals their chances usually produce. New York is +5.2 in December after -15.2 in November. Philadelphia is -5.2 in December.",
+  "v2_funnel_title": "The Flyers' shots have been better lately",
+  "v2_funnel_line": "Season: New York turns 13.0% of its 5-on-5 attempts into high-quality shots, Philadelphia 10.7%. Last 10: Flyers 12.4%, Rangers 10.4%.",
+  "v2_special_title": "The Rangers' kill has fallen from 83% to 68%",
+  "v2_special_line": "New York's kill is 6th but is at 68% over the last 10. Philadelphia's power play is 26th. The Rangers' power play is 14th against a Flyers kill that is 18th.",
+  "v2_goalies_title": "Woll is 4.5 goals below average in 10 starts",
+  "v2_goalies_line": "Woll has saved 4.5 fewer goals than an average goalie would on the same shots over his last 10 starts. Korpisalo is 1.1 fewer. Neither start is confirmed.",
+  "card2_title": "",
+  "card2_line": "",
+  "card3_title": "",
+  "card3_line": "",
+  "card4_title": "",
+  "card4_line": "",
+  "card5_title": "",
+  "card5_line": ""
+ }
+}

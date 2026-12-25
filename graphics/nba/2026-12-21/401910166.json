@@ -1,0 +1,111 @@
+{
+ "text": "Spurs 118, Bucks 103\n\nOur model gave San Antonio a 59% chance with under 10 minutes left in the fourth, down 3. Dylan Harper: 30 points, 7 assists.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #PorVida #FearTheDeer",
+ "alt": "The Fine Print NBA recap: Spurs 118, Bucks 103. Win-chance chart with the biggest swings, how rare the game was this season, every shot in order by quarter, deserved-to-win from shot quality, and each team's rotation. San Antonio's win chance fell to 59% with 9:39 left in the fourth, when it trailed by 3. A 16-0 run from 6:37 to 2:47 decided it, and Dylan Harper finished with 30 points and 7 assists.",
+ "gotn": false,
+ "facts": {
+  "game": "401910166",
+  "date": "2026-12-21",
+  "score": {
+   "SA": 118,
+   "MIL": 103
+  },
+  "pregame_home": 0.91,
+  "pregame_margin_home": 15,
+  "pregame_injuries": {
+   "SA": [
+    [
+     "De'Aaron Fox",
+     "out",
+     1
+    ]
+   ],
+   "MIL": [
+    [
+     "Tyler Herro",
+     "out",
+     2
+    ],
+    [
+     "Jaime Jaquez Jr.",
+     "out",
+     1
+    ],
+    [
+     "Myles Turner",
+     "out",
+     1
+    ]
+   ]
+  },
+  "low": [
+   0.5917252362002394,
+   "Q4 9:39",
+   -3
+  ],
+  "four_factors": {
+   "efg": 10.584126155326544,
+   "tovr": -2.017041011859399,
+   "orbr": 2.979550964178153,
+   "ftr": 0.244644679920808
+  },
+  "fine_print_margin": {
+   "team": "SA",
+   "points": 4.1
+  },
+  "luck3": {
+   "SA": 4.275977374292946,
+   "MIL": -10.923341354417325
+  },
+  "luckft": {
+   "SA": 0.6431196917760289,
+   "MIL": 0.4949590097087384
+  },
+  "win": "SA",
+  "lose": "MIL",
+  "nick": {
+   "SA": "Spurs",
+   "MIL": "Bucks"
+  },
+  "gotn": false,
+  "records": {
+   "SA": "25-6",
+   "MIL": "5-26"
+  },
+  "line_scores": {
+   "SA": "31|19|28|40",
+   "MIL": "19|28|28|28"
+  },
+  "biggest_runs": [
+   "16-0 SA Q4 6:37 to Q4 2:47",
+   "13-0 MIL Q3 2:57 to Q4 11:20",
+   "12-0 SA Q3 7:01 to Q3 5:00"
+  ],
+  "cold_spells": {
+   "SA": [
+    7,
+    "Q2 7:42",
+    "Q2 5:16"
+   ],
+   "MIL": [
+    8,
+    "Q4 6:19",
+    "Q4 2:41"
+   ]
+  },
+  "expected_points": {
+   "SA": 115.6,
+   "MIL": 111.5
+  },
+  "rarity_top_pct": {
+   "p_low": 84.7,
+   "p_late": 56.6,
+   "p_big": 54.7,
+   "p_swing": 72.3
+  },
+  "deck": "San Antonio's win chance fell to 59% with 9:39 left in the fourth, when it trailed by 3. A 16-0 run from 6:37 to 2:47 decided it, and Dylan Harper finished with 30 points and 7 assists.",
+  "kicker": "Spurs' 16-0 run in the fourth decided it"
+ },
+ "headline": "Spurs 118, Bucks 103",
+ "png": "NBA Recap MIL at SA.png",
+ "status": "auto"
+}

@@ -1,0 +1,79 @@
+{
+  "x": [
+    "https://x.com/i/status/2132510662693957747",
+    "https://x.com/i/status/2132510668175888494",
+    "https://x.com/i/status/2132510673808875851",
+    "https://x.com/i/status/2132510679437594764"
+  ],
+  "x_done": true,
+  "bluesky": [
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4ndnaar6d2d",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4ndnbyvtp2v",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4ndndyi4s2z",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4ndnfxzae23"
+  ],
+  "bsky_refs": [
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4ndnaar6d2d",
+      "cid": "bafyreiati7m6yhnbz2q364mikx2vgetictshfxj4aiswvxna7uikv76lxq"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4ndnbyvtp2v",
+      "cid": "bafyreicmqxpyds6vfsdjzecjvcit3lp3qrt7yydzwsooar5veztk675ixq"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4ndndyi4s2z",
+      "cid": "bafyreighbmmydnv2h67xz3vregozr5whmlamcjusei5ubvdobsgsgue7pi"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4ndnfxzae23",
+      "cid": "bafyreigsuwcj74m4it5kf6uwghh4ovaylaces7emyltxperpec57tyzofq"
+    }
+  ],
+  "bluesky_done": true,
+  "updated_at": "2026-12-14T16:19:09.034281+00:00",
+  "copy_editor": [
+    {
+      "verdict": "FIX",
+      "problems": [
+        "The graphic shows our pick, win chance and projected score, but the rules for this thread forbid a pick, odds or projection in the caption. The caption itself doesn't name any, so the caption is fine on that point.",
+        "The story repeats the headline (11-0-1 in the game after a loss, best in the NHL), which the rules say not to do.",
+        "The story restates the game and start time in a post that is the first of the thread, which is fine, but it is three clunky sentences and the Edmonton line reads awkwardly: 'Edmonton beat it 1-0 in overtime' uses 'it' for a team.",
+        "The caption leaves out that the loss ended a 4-game win streak, which the facts support and is the hook for why the post-loss record matters."
+      ],
+      "before": "🧵 1/4\nBuffalo at Ottawa, 2:00 PM ET at Canadian Tire Centre. Ottawa is 11-0-1 in the game after a loss, best in the NHL, and Edmonton beat it 1-0 in overtime Saturday. Ottawa won 2-1 in Buffalo on Nov 4.\n#Sabrehood #GoSensGo #NHL",
+      "after": "🧵 1/4\n\nBuffalo is at Ottawa at 2:00 PM ET. The Senators lost 1-0 in overtime to Edmonton Saturday, ending a 4-game win streak. They beat Buffalo 2-1 on Nov 4.\n\n#Sabrehood #GoSensGo #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "FIX",
+      "problems": [
+        "Three sentences; the story line should be one or two short ones.",
+        "Bare \"28th\" and \"3rd best\" leave a casual fan unsure which end of the ranking is good. Say \"in the NHL\" or \"in the league\" so the rank has a reference.",
+        "The one-goal record sentence adds a third stat on top of the headline and subhead numbers, which makes the line cluttered."
+      ],
+      "before": "🧵 2/4\nOttawa has 11 wins after trailing, most in the NHL. Buffalo has lost 11 games after leading, 28th. Ottawa is 10-1-4 in one-goal games, 3rd best, and Buffalo is 6-3-5.\n#Sabrehood #GoSensGo #NHL",
+      "after": "🧵 2/4\n\nOttawa has 11 wins after trailing, most in the NHL. Buffalo has lost 11 games after leading, 28th in the league.\n\n#Sabrehood #GoSensGo #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "FIX",
+      "problems": [
+        "The story repeats the graphic's subhead almost word for word, so the post has no hook of its own.",
+        "\"Good looks\" in the headline is explained but \"share of goals\" and \"share of high-quality shots\" are clunky for a casual fan.",
+        "Buffalo's 11th in goals is accurate, but the more useful contrast is Ottawa's 1st vs Buffalo's 22nd in high-quality shots, and Ottawa's 60% share is checkable.",
+        "Ottawa's 1st-in-NHL claim is correct (hq5 rank 1) and 3rd in goal share is correct (gf5 rank 3), so the numbers are fine; only the wording needs work."
+      ],
+      "before": "🧵 3/4\nOttawa is 1st in the NHL in share of high-quality shots at 5-on-5 and 3rd in share of goals. Buffalo ranks 22nd in good looks and 11th in goals.\n#Sabrehood #GoSensGo #NHL",
+      "after": "🧵 3/4\n\nOttawa creates the best scoring chances in the league, with 60% of the high-quality shots at 5-on-5. Buffalo is 22nd at 47%. Both teams are near the bottom on the power play.\n\n#Sabrehood #GoSensGo #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "PASS",
+      "problems": [],
+      "before": "🧵 4/4\nOttawa's power play is last in the NHL at 12.4%. Buffalo's is 30th at 15.3%. Over the last 10 games, Ottawa has killed 95% of its penalties and Buffalo 77%.\n#Sabrehood #GoSensGo #NHL",
+      "after": "🧵 4/4\nOttawa's power play is last in the NHL at 12.4%. Buffalo's is 30th at 15.3%. Over the last 10 games, Ottawa has killed 95% of its penalties and Buffalo 77%.\n#Sabrehood #GoSensGo #NHL",
+      "model": "claude-sonnet-5-5"
+    }
+  ]
+}

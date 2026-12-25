@@ -1,0 +1,122 @@
+{
+ "game_id": 2026020544,
+ "date": "2026-12-15",
+ "game": "TOR@MIN",
+ "start_utc": "2026-12-16 01:00:00+00:00",
+ "posts": [
+  {
+   "png": "out/preview/2026-12-15_TOR_at_MIN/inventory/01_pick.png",
+   "text": "🧵 1/4\nToronto at Minnesota, 8:00 PM ET at Grand Casino Arena. Minnesota has scored first in 24 of 35 games and is 18-0-6 in them. Toronto is 6-12-1 when it allows the first goal.\n#LeafsForever #MNWild #NHL",
+   "text_bsky": "🧵 1/4\nToronto at Minnesota, 8:00 PM ET at Grand Casino Arena. Minnesota has scored first in 24 of 35 games and is 18-0-6 in them. Toronto is 6-12-1 when it allows the first goal.\n#LeafsForever #MNWild #NHL",
+   "alt": "Grid of the most likely final scores for Toronto at Minnesota. Our pick is Minnesota with a 65% win chance, and the most likely final is Minnesota 3, Toronto 2."
+  },
+  {
+   "png": "out/preview/2026-12-15_TOR_at_MIN/inventory/08_little.png",
+   "text": "🧵 2/4\nMinnesota has led for 51% of its game time, most in the NHL, and is +15 in first periods. Toronto has lost 12 games after leading, second most, and is 6-12-2 at home, 31st.\n#LeafsForever #MNWild #NHL",
+   "text_bsky": "🧵 2/4\nMinnesota has led for 51% of its game time, most in the NHL, and is +15 in first periods. Toronto has lost 12 games after leading, second most, and is 6-12-2 at home, 31st.\n#LeafsForever #MNWild #NHL",
+   "alt": "Eight season stats with league ranks. Minnesota has led for 51% of game time, 1st, scored first in 24 of 35 games, 2nd, and is +15 in first periods, 1st. Toronto has lost 12 games after leading, 31st, is 6-12-1 when allowing the first goal, and is 6-12-2 at home, 31st."
+  },
+  {
+   "png": "out/preview/2026-12-15_TOR_at_MIN/inventory/05_ladder.png",
+   "text": "🧵 3/4\nMinnesota is 2nd in the NHL in 5-on-5 goal share and 8th to 10th in shot share and good looks. Toronto ranks 17th to 24th in all four.\n#LeafsForever #MNWild #NHL",
+   "text_bsky": "🧵 3/4\nMinnesota is 2nd in the NHL in 5-on-5 goal share and 8th to 10th in shot share and good looks. Toronto ranks 17th to 24th in all four.\n#LeafsForever #MNWild #NHL",
+   "alt": "League ranks out of 32 at 5-on-5. Minnesota is 10th in shot share, 8th in chance share, 9th in high-quality shot share and 2nd in goal share. Toronto is 17th, 23rd, 24th and 24th. Power play ranks are Toronto 6th and Minnesota 17th; penalty kill ranks are Toronto 13th and Minnesota 22nd."
+  },
+  {
+   "png": "out/preview/2026-12-15_TOR_at_MIN/inventory/06_special.png",
+   "text": "🧵 4/4\nToronto's power play is 6th and meets a Minnesota kill that has stopped 65% of penalties over the last 10, 22nd for the season. Minnesota's power play is 17th and has scored on 12% lately.\n#LeafsForever #MNWild #NHL",
+   "text_bsky": "🧵 4/4\nToronto's power play is 6th and meets a Minnesota kill that has stopped 65% of penalties over the last 10, 22nd for the season. Minnesota's power play is 17th and has scored on 12% lately.\n#LeafsForever #MNWild #NHL",
+   "alt": "Each power play against the penalty kill it meets. Toronto's power play ranks 6th at 26.4% and Minnesota's kill ranks 22nd, at 65% over the last 10. Minnesota's power play ranks 17th, at 12% over the last 10, and Toronto's kill ranks 13th, at 71% over the last 10."
+  }
+ ],
+ "built_utc": "2026-12-15T22:16:05.950939+00:00",
+ "status": "auto",
+ "needs_review": [],
+ "facts": {
+  "pick": "MIN 65%",
+  "final": "3-2",
+  "model": "v3"
+ },
+ "copy": {
+  "day": "Tue Dec 15",
+  "through_day": 14,
+  "when": "Tonight · 8:00 PM ET · Minnesota · ESPN+",
+  "headline": "Minnesota is 18-0-6 when it scores first",
+  "storyline": "Minnesota has scored first in 24 of 35 games and has not lost one in regulation. Toronto is 6-12-1 when it allows the first goal and has lost 12 games after leading, second most in the league.",
+  "stakes": "Either result keeps Minnesota 1st in the Central. Minnesota leads Toronto by 21 points, 50 to 29, and Toronto is 7th in the Atlantic.",
+  "context": "<p>Toronto is 4-4-2 in its last 10 and lost 4-3 to Anaheim at home on Dec 13.</p><p>Minnesota is 5-4-1 in its last 10 and beat Winnipeg 3-1 on Dec 12 after allowing 12 goals in the two games before that.</p><p>Either result keeps Minnesota 1st in the Central. Minnesota won 5-2 in Toronto on Nov 12.</p>",
+  "headline_card": "Minnesota has scored first in 24 of 35 games",
+  "v2_pick_line": "Toronto is 6-12-1 when it allows the first goal. Minnesota won 5-2 in Toronto on Nov 12 and beat Winnipeg 3-1 on Dec 12.",
+  "storyline_card": "Toronto is 6-12-1 when it allows the first goal. Minnesota won 5-2 in Toronto on Nov 12 and beat Winnipeg 3-1 on Dec 12.",
+  "xg_title": "Toronto's goals run ahead of its chances",
+  "xg_line": "Toronto scores 2.97 a game on chances worth 2.82 and allows 3.29 on 3.20. Minnesota scores 3.51 on 3.49 and allows 2.51 on 2.69.",
+  "little_keys": [
+   "lead_pct",
+   "first_goal_pct",
+   "win_scoring_first",
+   "win_allowing_first",
+   "p1_diff",
+   "blown_leads",
+   "home",
+   "pen_diff"
+  ],
+  "x_thread": [
+   [
+    "pick"
+   ],
+   [
+    "little"
+   ],
+   [
+    "ladder"
+   ],
+   [
+    "special"
+   ]
+  ],
+  "posts": [
+   {
+    "text": "Toronto at Minnesota, 8:00 PM ET at Grand Casino Arena. Minnesota has scored first in 24 of 35 games and is 18-0-6 in them. Toronto is 6-12-1 when it allows the first goal.",
+    "text_bsky": "Toronto at Minnesota, 8:00 PM ET at Grand Casino Arena. Minnesota has scored first in 24 of 35 games and is 18-0-6 in them. Toronto is 6-12-1 when it allows the first goal.",
+    "alt": "Grid of the most likely final scores for Toronto at Minnesota. Our pick is Minnesota with a 65% win chance, and the most likely final is Minnesota 3, Toronto 2."
+   },
+   {
+    "text": "Minnesota has led for 51% of its game time, most in the NHL, and is +15 in first periods. Toronto has lost 12 games after leading, second most, and is 6-12-2 at home, 31st.",
+    "text_bsky": "Minnesota has led for 51% of its game time, most in the NHL, and is +15 in first periods. Toronto has lost 12 games after leading, second most, and is 6-12-2 at home, 31st.",
+    "alt": "Eight season stats with league ranks. Minnesota has led for 51% of game time, 1st, scored first in 24 of 35 games, 2nd, and is +15 in first periods, 1st. Toronto has lost 12 games after leading, 31st, is 6-12-1 when allowing the first goal, and is 6-12-2 at home, 31st."
+   },
+   {
+    "text": "Minnesota is 2nd in the NHL in 5-on-5 goal share and 8th to 10th in shot share and good looks. Toronto ranks 17th to 24th in all four.",
+    "text_bsky": "Minnesota is 2nd in the NHL in 5-on-5 goal share and 8th to 10th in shot share and good looks. Toronto ranks 17th to 24th in all four.",
+    "alt": "League ranks out of 32 at 5-on-5. Minnesota is 10th in shot share, 8th in chance share, 9th in high-quality shot share and 2nd in goal share. Toronto is 17th, 23rd, 24th and 24th. Power play ranks are Toronto 6th and Minnesota 17th; penalty kill ranks are Toronto 13th and Minnesota 22nd."
+   },
+   {
+    "text": "Toronto's power play is 6th and meets a Minnesota kill that has stopped 65% of penalties over the last 10, 22nd for the season. Minnesota's power play is 17th and has scored on 12% lately.",
+    "text_bsky": "Toronto's power play is 6th and meets a Minnesota kill that has stopped 65% of penalties over the last 10, 22nd for the season. Minnesota's power play is 17th and has scored on 12% lately.",
+    "alt": "Each power play against the penalty kill it meets. Toronto's power play ranks 6th at 26.4% and Minnesota's kill ranks 22nd, at 65% over the last 10. Minnesota's power play ranks 17th, at 12% over the last 10, and Toronto's kill ranks 13th, at 71% over the last 10."
+   }
+  ],
+  "hashtags": "#LeafsForever #MNWild",
+  "written_by": "claude-sonnet-5-5",
+  "v2_ladder_title": "Minnesota's 5-on-5 goal share ranks 2nd",
+  "v2_ladder_line": "At 5-on-5, Minnesota is 2nd in goal share and 8th to 10th in shots and good looks. Toronto is 17th to 24th in all four.",
+  "v2_little_title": "Minnesota has led for 51% of its game time",
+  "v2_little_line": "Minnesota is +15 in first periods, 1st. Toronto is -6, 24th, and has lost 12 games after leading, second most.",
+  "v2_finish_title": "Toronto has trailed its chances since October",
+  "v2_finish_line": "Goals minus what their chances usually produce. Toronto: +10.7 Oct, -2.4 Nov, -3.1 Dec. Minnesota: -11.0, +12.0, -0.3.",
+  "v2_funnel_title": "Minnesota takes more shots and better ones",
+  "v2_funnel_line": "Minnesota takes 33.6 shot attempts a game at 5-on-5 and 10.5% are high-quality. Toronto takes 32.3 and 8.3%. Goals: 2.40 a game to 1.94.",
+  "v2_special_title": "Minnesota's penalty kill has slipped to 65%",
+  "v2_special_line": "Toronto's power play is 6th and faces Minnesota's kill, 22nd and 65% over the last 10. Minnesota's power play is 17th against Toronto's kill, 13th.",
+  "v2_goalies_title": "Both goalies are cold, Bobrovsky more so",
+  "v2_goalies_line": "Over the last 10 starts, Bobrovsky has saved 7.4 fewer goals than an average goalie would on the same shots. Wallstedt is 4.9 below, but +11.5 for the season.",
+  "card2_title": "",
+  "card2_line": "",
+  "card3_title": "",
+  "card3_line": "",
+  "card4_title": "",
+  "card4_line": "",
+  "card5_title": "",
+  "card5_line": ""
+ }
+}

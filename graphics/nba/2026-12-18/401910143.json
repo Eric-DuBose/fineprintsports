@@ -1,0 +1,89 @@
+{
+ "text": "Kings 123, Pelicans 112\n\nSacramento's win chance was 17% in the first quarter. Zach LaVine hit three threes in the final four minutes.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #LightTheBeam #Pelicans",
+ "alt": "The Fine Print NBA recap: Kings 123, Pelicans 112. Win-chance chart with the biggest swings, how rare the game was this season, every shot in order by quarter, deserved-to-win from shot quality, and each team's rotation. Kings 123, Pelicans 112: Sacramento's model win chance bottomed at 17% in the first quarter. Zach LaVine made three threes in the last four minutes, and Sacramento led 107-103 at 4:51 before winning by 11.",
+ "gotn": false,
+ "facts": {
+  "game": "401910143",
+  "date": "2026-12-18",
+  "score": {
+   "NO": 112,
+   "SAC": 123
+  },
+  "pregame_home": 0.7,
+  "pregame_margin_home": 6,
+  "pregame_injuries": {
+   "NO": [],
+   "SAC": []
+  },
+  "low": [
+   0.17405755848452298,
+   "Q1 9:48",
+   6
+  ],
+  "four_factors": {
+   "efg": 18.829863578187318,
+   "tovr": -4.593861642932886,
+   "orbr": 7.678019705377231,
+   "ftr": -5.144339918558656
+  },
+  "fine_print_margin": {
+   "team": "NO",
+   "points": 4.9
+  },
+  "luck3": {
+   "NO": -7.258737783667383,
+   "SAC": -3.1942024184197457
+  },
+  "luckft": {
+   "NO": 5.191922742815574,
+   "SAC": -2.2475349827986797
+  },
+  "win": "SAC",
+  "lose": "NO",
+  "nick": {
+   "NO": "Pelicans",
+   "SAC": "Kings"
+  },
+  "gotn": false,
+  "records": {
+   "NO": "8-21",
+   "SAC": "4-22"
+  },
+  "line_scores": {
+   "NO": "24|33|26|29",
+   "SAC": "31|28|30|34"
+  },
+  "biggest_runs": [
+   "7-0 NO Q1 11:47 to Q1 10:20",
+   "7-0 SAC Q1 7:29 to Q1 6:13",
+   "7-0 NO Q2 6:08 to Q2 4:39"
+  ],
+  "cold_spells": {
+   "NO": [
+    5,
+    "Q1 9:38",
+    "Q1 8:09"
+   ],
+   "SAC": [
+    4,
+    "Q1 11:19",
+    "Q1 10:27"
+   ]
+  },
+  "expected_points": {
+   "NO": 126.0,
+   "SAC": 121.1
+  },
+  "rarity_top_pct": {
+   "p_low": 23.9,
+   "p_late": 37.3,
+   "p_big": 26.9,
+   "p_swing": 15.2
+  },
+  "deck": "Kings 123, Pelicans 112: Sacramento's model win chance bottomed at 17% in the first quarter. Zach LaVine made three threes in the last four minutes, and Sacramento led 107-103 at 4:51 before winning by 11.",
+  "kicker": "Three LaVine threes in the final four minutes"
+ },
+ "headline": "Kings 123, Pelicans 112",
+ "png": "NBA Recap SAC at NO.png",
+ "status": "auto"
+}

@@ -1,0 +1,25 @@
+{
+ "fine_print": "Nashville had 3.30 expected goals, a measure of shot quality, to New Jersey's 2.06. New Jersey led 2-1 after two periods, then Nashville scored twice in the third.",
+ "vt": "Replaying every shot at league-average goaltending, Nashville wins 70.9% of the time. The Predators scored 3 on 3.30 expected goals, and Hellebuyck stopped 26 of 29 for New Jersey.",
+ "post": "New Jersey was a 66% pregame favorite and led 2-1 after two periods. Nashville scored twice in the third. Open for the shot totals.",
+ "alt": "Graphic for the Predators 3, Devils 2 game. Nashville's Deserve to Win meter reads 70.9%, New Jersey 29.1%. Nashville had 3.30 expected goals to New Jersey's 2.06 and 29 shots on goal to 21. New Jersey was a 66% pregame favorite and peaked at 86% with 10:48 left. Goals: Meier (2), Wilsby, Hoglander, Wright.",
+ "calls": [
+  [
+   "86%",
+   "New Jersey's best win chance, with 10:48 left"
+  ],
+  [
+   "2.16",
+   "Nashville expected goals at 5-on-5, to New Jersey's 1.55"
+  ],
+  [
+   "29-21",
+   "Shots on goal, Nashville over New Jersey"
+  ],
+  [
+   "26-29",
+   "Hellebuyck saves on shots for New Jersey"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

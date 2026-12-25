@@ -1,0 +1,25 @@
+{
+ "fine_print": "Anaheim led 3-2 from 2:53 of the third until an empty-net goal at 18:23. The Ducks had 3.05 expected goals (xG) to Vancouver's 0.97, and 30 shots on goal to 19.",
+ "vt": "Replaying every shot at league-average goaltending, Anaheim wins 81.4% of the time. Anaheim scored four goals on 3.05 expected goals, and Vancouver's two came on 0.97.",
+ "post": "Anaheim led 3-2 from early in the third until an empty-net goal. Open the graphic to see how many chances each side got.",
+ "alt": "Recap graphic for Anaheim's win over Vancouver. Anaheim had 30 shots on goal to Vancouver's 19, 3.05 expected goals to 0.97, 59% of offensive zone time, and 40 unblocked shot attempts to 30. Deserve to Win: Anaheim 81.4%, Vancouver 18.6%. Beckett Sennecke was the first star with a Game Score of 1.82.",
+ "calls": [
+  [
+   "59%",
+   "Offensive zone time for Anaheim, Vancouver had 41%"
+  ],
+  [
+   "40-30",
+   "Unblocked shot attempts, Anaheim over Vancouver"
+  ],
+  [
+   "33-28",
+   "Faceoffs won, Anaheim over Vancouver"
+  ],
+  [
+   "1.82",
+   "Game Score for Beckett Sennecke, the first star"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

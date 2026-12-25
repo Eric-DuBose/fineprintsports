@@ -1,0 +1,175 @@
+{
+ "text": "Jaguars 27, Steelers 9\n\nAll of Pittsburgh's points came on Chris Boswell field goals. Our model has Jacksonville winning this one 98 times in 100. The biggest swing was a 9-yard catch.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #DUUUVAL #HereWeGo",
+ "alt": "The Fine Print NFL recap: Jaguars 27, Steelers 9, Week 14. Win-probability chart, key plays, rarity meter, position-by-position matchups, unit-by-unit stats, and the verdict. All of Pittsburgh's points came on three Chris Boswell field goals, including one from 54 yards. Jacksonville ran for two touchdowns, sacked Mason Rudolph three times and turned Travis Hunter's interception into a third.",
+ "facts": {
+  "win": "JAX",
+  "lose": "PIT",
+  "score": {
+   "JAX": 27,
+   "PIT": 9
+  },
+  "pre_w": 0.6762549360198425,
+  "upset_rank": 143,
+  "min_w": 0.5278393823833033,
+  "colors": {
+   "JAX": "#006578",
+   "PIT": "#8a6000"
+  },
+  "hero_auto": [
+   [
+    "+12",
+    "RBs EDGE",
+    "Biggest gap at any position",
+    "JAX"
+   ],
+   [
+    "+18",
+    "MARGIN OF VICTORY",
+    "Jaguars never trailed",
+    "JAX"
+   ],
+   [
+    "98%",
+    "DESERVE-TO-WIN",
+    "Jaguars play this game out 98 times in 100",
+    "JAX"
+   ],
+   [
+    "3/3",
+    "PHASES WON",
+    "by the Jaguars",
+    "JAX"
+   ]
+  ],
+  "turning": [
+   [
+    "Q1 14:17",
+    "Lawrence incomplete",
+    0.701,
+    -0.08164146415907159
+   ],
+   [
+    "Q1 10:02",
+    "JAX fumble lost",
+    0.729,
+    -0.17226161153479636
+   ],
+   [
+    "Q2 15:00",
+    "Rudolph to Metcalf, 54 yds",
+    0.632,
+    -0.09668642033652197
+   ],
+   [
+    "Q2 11:54",
+    "Lawrence to Cameron, 24 yds",
+    0.58,
+    0.07989116029236232
+   ],
+   [
+    "Q2 9:50",
+    "Lawrence to Meyers, 9 yds",
+    0.588,
+    0.10580829518250556
+   ]
+  ],
+  "tp_title": "THE KNOCKOUT",
+  "tp_cap": "<b>The biggest swing:</b> down 6-3 midway through the second quarter, Lawrence hit Meyers for 9 yards to the Pittsburgh 35. Win chance went from 59% to 69%. Dobbins scored from 8 yards out at 6:59, and Jacksonville led the rest of the way.",
+  "phases": {
+   "OFFENSE": "JAX",
+   "DEFENSE": "JAX",
+   "SPECIAL TEAMS": "JAX"
+  },
+  "offe": {
+   "JAX": 0.04606477621046877,
+   "PIT": -0.30457917098597287
+  },
+  "defe": {
+   "JAX": -0.30457917098597287,
+   "PIT": 0.04606477621046877
+  },
+  "DW": 0.98115,
+  "potg": [
+   "Jakobi Meyers",
+   "JAX",
+   0.18112761530062327,
+   7.768995468060867,
+   "most impact on the winning side"
+  ],
+  "best_in_loss": [
+   "Alex Highsmith",
+   "PIT",
+   0.1698834264520233,
+   7.359951018211135
+  ],
+  "ann": [
+   [
+    352,
+    1,
+    "10:02",
+    -0.172,
+    "(10:02) (Shotgun) 16-T.Lawrence to PIT 46 for -5 yards (56-A.Highsmith). FUMBLES (56-A.Highsmith), R"
+   ],
+   [
+    1169,
+    2,
+    "15:00",
+    -0.097,
+    "(15:00) (Shotgun) 2-M.Rudolph pass deep left to 4-D.Metcalf pushed ob at JAX 20 for 54 yards (12-T.H"
+   ],
+   [
+    1433,
+    2,
+    "09:50",
+    0.106,
+    "(9:50) (Shotgun) 16-T.Lawrence pass short left to 3-J.Meyers to PIT 35 for 9 yards (41-P.Wilson)."
+   ]
+  ],
+  "records": {
+   "JAX": "9-4",
+   "PIT": "8-5"
+  },
+  "streaks": {
+   "JAX": [
+    "L",
+    1
+   ],
+   "PIT": [
+    "W",
+    2
+   ]
+  },
+  "qc": {
+   "pass": true,
+   "fails": [],
+   "warns": []
+  },
+  "swing_ids": [
+   108,
+   352,
+   1169,
+   1361,
+   1433
+  ],
+  "dtw": {
+   "winner": 0.98115,
+   "xpts": {
+    "JAX": 31.875399725695853,
+    "PIT": 13.292712976474391
+   },
+   "margin_sd": 8.622131244506779,
+   "n_poss": 20
+  },
+  "deck": "All of Pittsburgh's points came on three Chris Boswell field goals, including one from 54 yards. Jacksonville ran for two touchdowns, sacked Mason Rudolph three times and turned Travis Hunter's interception into a third.",
+  "verdict": "Jacksonville won all three units, defense most."
+ },
+ "headline": "Jaguars 27, Steelers 9",
+ "qc": {
+  "pass": true,
+  "fails": [],
+  "warns": []
+ },
+ "game_id": "2026_14_PIT_JAX",
+ "status": "auto",
+ "png": "NFL Recap PIT at JAX.png"
+}

@@ -1,0 +1,12 @@
+{
+  "x": "https://x.com/i/status/2135609147487924501",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5ctn6syfp2l",
+  "updated_at": "2026-12-23T05:31:15.928274+00:00",
+  "copy_editor": {
+    "verdict": "PASS",
+    "problems": [],
+    "before": "Game of the Night: Sharks 5, Kraken 2\n\nSeattle's win chance peaked at 70% with 13:42 left in the second. San Jose scored four times after that. Open the graphic to see every shot in order.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #TheFutureIsTeal #SeaKraken",
+    "after": "Game of the Night: Sharks 5, Kraken 2\n\nSeattle's win chance peaked at 70% with 13:42 left in the second. San Jose scored four times after that. Open the graphic to see every shot in order.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #TheFutureIsTeal #SeaKraken",
+    "model": "claude-sonnet-5-5"
+  }
+}

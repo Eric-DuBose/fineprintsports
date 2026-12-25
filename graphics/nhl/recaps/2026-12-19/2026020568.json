@@ -1,0 +1,151 @@
+{
+ "text": "Panthers 4, Flames 1\n\nCalgary held 58% of offensive zone time and still lost. Open the graphic to see where Florida's chances came from.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Flames #TimeToHunt",
+ "text_bsky": "Panthers 4, Flames 1\n\nCalgary held 58% of offensive zone time and still lost. Open the graphic to see where Florida's chances came from.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Flames #TimeToHunt",
+ "alt": "Graphic for Florida 4, Calgary 1. The Deserve to Win meter shows Florida at 65.2% and Calgary at 34.8%. Four callouts: Calgary had 58% of offensive zone time, Calgary took 54 unblocked shot attempts to Florida's 45, Calgary's peak win chance was 25% with 15:42 left in the first period, and Florida goalie Jacob Markstrom ranked in the 96th percentile of NHL starts.",
+ "game_id": "2026020568",
+ "png": "2026020568.png",
+ "facts": {
+  "game_id": 2026020568,
+  "final": "Flames 1, Panthers 4",
+  "winner": "Florida",
+  "loser": "Calgary",
+  "home": "Florida",
+  "away": "Calgary",
+  "game_of_the_night": false,
+  "records_after": {
+   "Calgary": "14-18-4, 32 pts",
+   "Florida": "20-10-5, 45 pts"
+  },
+  "goals": [
+   {
+    "time": "1st 4:17",
+    "team": "FLA",
+    "scorer": "Matthew Tkachuk",
+    "tag": ""
+   },
+   {
+    "time": "1st 15:20",
+    "team": "FLA",
+    "scorer": "Carter Verhaeghe",
+    "tag": ""
+   },
+   {
+    "time": "1st 17:12",
+    "team": "FLA",
+    "scorer": "Sam Reinhart",
+    "tag": ""
+   },
+   {
+    "time": "2nd 1:59",
+    "team": "CGY",
+    "scorer": "Matvei Gridin",
+    "tag": ""
+   },
+   {
+    "time": "2nd 13:16",
+    "team": "FLA",
+    "scorer": "Seth Jones",
+    "tag": ""
+   }
+  ],
+  "shots_on_goal": {
+   "Calgary": 31,
+   "Florida": 30
+  },
+  "unblocked_shots": {
+   "Calgary": 54,
+   "Florida": 45
+  },
+  "xg_all": {
+   "Calgary": 3.49,
+   "Florida": 4.47
+  },
+  "xg_5v5": {
+   "Calgary": 2.88,
+   "Florida": 3.9
+  },
+  "deserve_to_win_pct": {
+   "Calgary": 34.8,
+   "Florida": 65.2
+  },
+  "pregame_win_chance_pct": {
+   "Calgary": 39,
+   "Florida": 61
+  },
+  "loser_peak_win_chance": {
+   "pct": 25,
+   "when": "15:42 left in the first"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   75,
+   86,
+   93,
+   87,
+   96
+  ],
+  "offensive_zone_time_pct": {
+   "Calgary": 58,
+   "Florida": 42
+  },
+  "faceoffs_won": {
+   "Calgary": 31,
+   "Florida": 26
+  },
+  "faceoff_impact_win_chance_points_to_away": -1.5,
+  "power_plays_goals": {
+   "Calgary": "3 (0)",
+   "Florida": "1 (0)"
+  },
+  "goalies": {
+   "FLA": [
+    {
+     "name": "J. Markstrom",
+     "saves": 30,
+     "shots": 31,
+     "gsax": 2.49,
+     "pctile_vs_nhl_starts": 96
+    }
+   ],
+   "CGY": [
+    {
+     "name": "D. Cooley",
+     "saves": 10,
+     "shots": 13,
+     "gsax": -0.36,
+     "pctile_vs_nhl_starts": 36
+    },
+    {
+     "name": "D. Wolf",
+     "saves": 16,
+     "shots": 17,
+     "gsax": 0.83,
+     "pctile_vs_nhl_starts": 69
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Jacob Markstrom",
+    "team": "FLA",
+    "game_score": 2.25,
+    "line": "30 saves on 31 shots, +2.5 goals saved above expected"
+   },
+   {
+    "name": "Sam Reinhart",
+    "team": "FLA",
+    "game_score": 1.96,
+    "line": "1 goal, 1 assist, 0.90 individual xG, 4 shots"
+   },
+   {
+    "name": "Seth Jones",
+    "team": "FLA",
+    "game_score": 1.85,
+    "line": "1 goal, 1 assist, 0.12 individual xG, 2 shots"
+   }
+  ]
+ },
+ "headline": "Panthers 4, Flames 1",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude"
+}

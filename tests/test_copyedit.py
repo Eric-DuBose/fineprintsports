@@ -122,3 +122,31 @@ def test_fail_gets_a_retry_for_a_new_hook():
                 {"verdict": "FIX", "story": "Colorado needed a shootout to get past New York.", "problems": []})
     out, rep = C.edit(NHL, _ask=ask)
     assert rep["verdict"] == "FIX" and len(n) == 2
+
+
+THREAD = ("🧵 1/4\nBlues at Lightning, 7:00 PM ET in Tampa. St. Louis has won 3 straight, including 7-5 in Florida last night. "
+          "Tampa Bay won 7-2 when these teams met Dec 13. Both have 44 points.\n#STLBlues #GoBolts #NHL")
+LEAK = ("The Blues have won 3 straight, 7-5 in Florida last night. Tampa Bay won 7-2 when they met Dec 13. Both teams have 44 points."
+        "\n\nRewrite below.\n\nSt. Louis is 14-0 when leading after two periods. Tampa Bay won 7-2 on Dec 13.")
+
+
+def test_rewrite_with_a_note_and_two_versions_is_retried_then_refused():
+    good = "St. Louis is 14-0 when leading after two periods. Tampa Bay won 7-2 on Dec 13."
+    facts = {"led_after_2": "14-0"}
+    answers = iter([fake("FIX", LEAK), fake("FIX", good)])
+    out, rep = C.edit(THREAD, "nhl-preview", facts, _ask=lambda *a: next(answers)(*a))
+    assert rep["verdict"] == "FIX" and good in out and "Rewrite" not in out and "44 points" not in out
+    out, rep = C.edit(THREAD, "nhl-preview", facts, _ask=fake("FIX", LEAK))
+    assert rep["verdict"] == "FAIL" and "Rewrite" not in out
+
+
+def test_two_plain_paragraphs_from_a_one_paragraph_story_are_refused():
+    out, rep = C.edit(THREAD, _ask=fake("FIX", "St. Louis has won 3 straight.\n\nBoth have 44 points."))
+    assert rep["verdict"] == "FAIL" and any("one paragraph" in p for p in rep["problems"])
+
+
+def test_thread_post_keeps_its_checked_words_when_the_editor_fails(monkeypatch):
+    import post
+    rep = {"verdict": "FAIL", "problems": [], "before": THREAD, "after": "🧵 1/4\n\n#NHL"}
+    monkeypatch.setattr(C, "edit", lambda *a, **k: ("🧵 1/4\n\n#NHL", rep))
+    assert post.copy_edit(THREAD, "t", {}, None, "nhl-preview", THREAD, keep_on_fail=True)[0] == THREAD

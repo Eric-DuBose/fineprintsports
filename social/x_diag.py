@@ -6,15 +6,10 @@ from PIL import Image
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 import post
 
-cid, sec, rt = (os.environ[k] for k in ("X_CLIENT_ID", "X_CLIENT_SECRET", "X_REFRESH_TOKEN"))
-r = requests.post(f"{post.X_API}/oauth2/token", auth=(cid, sec),
-                  data={"grant_type": "refresh_token", "refresh_token": rt}, timeout=30)
-print("token:", r.status_code)
-tok = r.json()
-if tok.get("refresh_token"):
-    pathlib.Path(os.environ["NEW_REFRESH_FILE"]).write_text(tok["refresh_token"])
-print("scopes granted:", tok.get("scope"))
-h = {"Authorization": f"Bearer {tok['access_token']}"}
+at, err = post.x_token()   # main branch only, and the new code is saved before anything else
+if err:
+    sys.exit(f"X sign-in failed: {err}")
+h = {"Authorization": f"Bearer {at}"}
 me = requests.get(f"{post.X_API}/users/me", headers=h, timeout=30)
 print("users/me:", me.status_code, me.text[:200])
 

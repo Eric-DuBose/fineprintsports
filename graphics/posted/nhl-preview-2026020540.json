@@ -1,0 +1,78 @@
+{
+  "x": [
+    "https://x.com/i/status/2132951510694998093",
+    "https://x.com/i/status/2132951516130771294",
+    "https://x.com/i/status/2132951521738494075",
+    "https://x.com/i/status/2132951527304413323"
+  ],
+  "x_done": true,
+  "bluesky": [
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4qfjnnwwp2h",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4qfjpj42o2z",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4qfjrjga723",
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n4qfjt3ath2h"
+  ],
+  "bsky_refs": [
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4qfjnnwwp2h",
+      "cid": "bafyreiekuhdxirycudawiyelf3fjylrcrcax5ychdecjdqu74h4hvz3ty4"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4qfjpj42o2z",
+      "cid": "bafyreifcfufmi6wzced5xwfwiaurqj3j4fzlryhp3wscz5d4gc4qrlzj4m"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4qfjrjga723",
+      "cid": "bafyreiexys4qungdauof4t5x3t6rjap2svjpjahhiu3hatjgw3oxtwfa4y"
+    },
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n4qfjt3ath2h",
+      "cid": "bafyreiawmu5qt44a5i7nv7vepu5ahql7nz4cdgydpq5flfrc3eoeogwmo4"
+    }
+  ],
+  "bluesky_done": true,
+  "updated_at": "2026-12-15T21:30:55.402640+00:00",
+  "copy_editor": [
+    {
+      "verdict": "FIX",
+      "problems": [
+        "Story repeats the game and start time from the head and graphic. Post 1/4 of the thread may state it, but the line runs long and is cluttered with venue and time.",
+        "\"Chances were worth 30 goals\" is model language (expected goals) restated as a stat a fan can't read. The graphic headline uses it, but the story should say it plainly with checkable numbers: Tampa Bay scored 20 goals in its last 10 games, 2.0 per game.",
+        "Pittsburgh's Saturday result is stated as a shootout win in Tampa, but the facts' recent list shows the Dec 12 game as 1-1 with Pittsburgh W and Tampa Bay OTL, which is consistent with a shootout. Fine, but the line has three unrelated facts and no single hook.",
+        "The graphic subhead says Tampa Bay is 3-5-2 and 12 points ahead; those are checkable (40 vs 28 pts), so the hook can use the record."
+      ],
+      "before": "🧵 1/4\nTampa Bay at Pittsburgh, 7:00 PM ET at PPG Paints Arena. Over the last 10 games Tampa Bay's chances were worth 30 goals and it scored 20. Pittsburgh won a shootout in Tampa on Saturday.\n#GoBolts #LetsGoPens #NHL",
+      "after": "🧵 1/4\n\nTampa Bay is 3-5-2 in its last 10 and has scored 20 goals in that stretch. It still sits 12 points ahead of Pittsburgh, which won a shootout in Tampa on Saturday.\n\n#GoBolts #LetsGoPens #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "FIX",
+      "problems": [
+        "Story repeats the graphic headline (12 losses after leading) nearly word for word, which the caption rules say to avoid.",
+        "\"Outscored by 11\" and \"outscores opponents by 8\" are third-period goal differences (-11 and +8), stated in a clumsy way; two sentences of rank and margin facts read like a table restatement.",
+        "The caption has no real hook that a casual fan gets at a glance; the 15-1-1 record when scoring first against Pittsburgh's 9-10-0 is the surprising true detail in the graphic."
+      ],
+      "before": "🧵 2/4\nPittsburgh has lost 12 games after holding a lead, 31st in the league. Tampa Bay has lost 3, the fewest. In the third period, Pittsburgh is outscored by 11 and Tampa Bay outscores opponents by 8.\n#GoBolts #LetsGoPens #NHL",
+      "after": "🧵 2/4\n\nPittsburgh is 9-10-0 when it scores first, 29th in the league. Tampa Bay is 15-1-1 in those games. The Penguins have also been outscored by 11 in the third period.\n\n#GoBolts #LetsGoPens #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "FIX",
+      "problems": [
+        "Story ends with a dangling \"25th\" after \"usually produce\" that reads as a stray fragment; a casual fan can't tell what it ranks.",
+        "\"6.1 more than the shots usually produce\" is a model-style figure (saves vs. expected) that a fan can't read, and the rules say not to quote those.",
+        "\"good looks\" for high-quality shots is slightly vague; the graphic calls it HQ shot share, so plain wording that matches is better."
+      ],
+      "before": "🧵 3/4\nAt 5-on-5, Tampa Bay ranks 2nd in shots, 3rd in good looks and 6th in goals. Pittsburgh is 26th in goals, and its goalies have let in 6.1 more than the shots usually produce, 25th.\n#GoBolts #LetsGoPens #NHL",
+      "after": "🧵 3/4\n\nAt 5-on-5, Tampa Bay ranks 2nd in shot share and 6th in goal share. Pittsburgh is 26th in goal share, and its goalies rank 25th in saves compared with the shots they face.\n\n#GoBolts #LetsGoPens #NHL",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "verdict": "PASS",
+      "problems": [],
+      "before": "🧵 4/4\nPittsburgh's penalty kill has stopped 67% of power plays over the last 10 games. Tampa Bay's has stopped 88%. Tampa Bay's power play ranks 25th in the league and Pittsburgh's 28th.\n#GoBolts #LetsGoPens #NHL",
+      "after": "🧵 4/4\nPittsburgh's penalty kill has stopped 67% of power plays over the last 10 games. Tampa Bay's has stopped 88%. Tampa Bay's power play ranks 25th in the league and Pittsburgh's 28th.\n#GoBolts #LetsGoPens #NHL",
+      "model": "claude-sonnet-5-5"
+    }
+  ]
+}

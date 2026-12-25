@@ -1,0 +1,95 @@
+{
+ "text": "Game of the Night\n\nKnicks 113, Rockets 107\n\nNew York had a 32% chance early in the first quarter and still won. Mikal Bridges scored 30, and Marcus Smart turned it over five times for Houston.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #NewYorkForever #AllFire",
+ "alt": "The Fine Print NBA recap: Knicks 113, Rockets 107. Win-chance chart with the biggest swings, how rare the game was this season, every shot in order by quarter, deserved-to-win from shot quality, and each team's rotation. Houston was a 65% pregame pick at home and entered 19-7. New York's win chance bottomed at 32% in the first quarter, then Mikal Bridges scored 30 and Marcus Smart committed five turnovers.",
+ "gotn": true,
+ "facts": {
+  "game": "401910111",
+  "date": "2026-12-14",
+  "score": {
+   "HOU": 107,
+   "NY": 113
+  },
+  "pregame_home": 0.65,
+  "pregame_margin_home": 4,
+  "pregame_injuries": {
+   "HOU": [],
+   "NY": [
+    [
+     "Jalen Brunson",
+     "day-to-day",
+     1
+    ]
+   ]
+  },
+  "low": [
+   0.31873170626804104,
+   "Q1 10:49",
+   1
+  ],
+  "four_factors": {
+   "efg": 17.3246546300049,
+   "tovr": 2.3256038378084067,
+   "orbr": -8.553140788935343,
+   "ftr": -2.6137694140921797
+  },
+  "fine_print_margin": {
+   "team": "HOU",
+   "points": 16.1
+  },
+  "luck3": {
+   "HOU": -18.842362408392006,
+   "NY": -2.9659433826699235
+  },
+  "luckft": {
+   "HOU": 2.6776223443769567,
+   "NY": 0.7756293950088047
+  },
+  "win": "NY",
+  "lose": "HOU",
+  "nick": {
+   "HOU": "Rockets",
+   "NY": "Knicks"
+  },
+  "gotn": true,
+  "records": {
+   "HOU": "19-7",
+   "NY": "14-12"
+  },
+  "line_scores": {
+   "HOU": "24|32|23|28",
+   "NY": "31|24|37|21"
+  },
+  "biggest_runs": [
+   "15-0 HOU Q2 3:21 to Q2 0:37",
+   "8-0 NY Q2 0:26 to Q3 10:59",
+   "8-0 NY Q3 8:49 to Q3 7:38"
+  ],
+  "cold_spells": {
+   "HOU": [
+    5,
+    "Q1 7:55",
+    "Q1 5:50"
+   ],
+   "NY": [
+    7,
+    "Q2 3:44",
+    "Q2 0:00"
+   ]
+  },
+  "expected_points": {
+   "HOU": 130.5,
+   "NY": 114.4
+  },
+  "rarity_top_pct": {
+   "p_low": 46.2,
+   "p_late": 31.1,
+   "p_big": 51.6,
+   "p_swing": 20.8
+  },
+  "deck": "Houston was a 65% pregame pick at home and entered 19-7. New York's win chance bottomed at 32% in the first quarter, then Mikal Bridges scored 30 and Marcus Smart committed five turnovers.",
+  "kicker": "Bridges' third-quarter threes turned the game"
+ },
+ "headline": "Knicks 113, Rockets 107",
+ "png": "NBA Recap NY at HOU.png",
+ "status": "held: fits on the page"
+}

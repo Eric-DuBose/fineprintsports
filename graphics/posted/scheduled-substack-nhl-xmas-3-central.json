@@ -1,0 +1,12 @@
+{
+  "x": "https://x.com/i/status/2136569476954862077",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5jiup7gz32c",
+  "updated_at": "2026-12-25T21:07:14.904682+00:00",
+  "copy_editor": {
+    "verdict": "PASS",
+    "problems": [],
+    "before": "Christmas wishes for the Central Division are live.\n\nBy our numbers, St. Louis has the NHL's best goalie this season, Joel Hofer, and its worst, Jordan Binnington. Part 3 looks at what went wrong for Binnington.\n\n#STLBlues #NHL",
+    "after": "Christmas wishes for the Central Division are live.\n\nBy our numbers, St. Louis has the NHL's best goalie this season, Joel Hofer, and its worst, Jordan Binnington. Part 3 looks at what went wrong for Binnington.\n\n#STLBlues #NHL",
+    "model": "claude-sonnet-5-6"
+  }
+}

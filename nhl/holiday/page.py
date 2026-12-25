@@ -10,7 +10,7 @@ import deepdive as DD, facts, paragraphs as PG, pictures, players, wishes as WI 
 DIVS = list(DD.PARTS)
 P = {n: f"pic_{{day}}_{i}.png" for i, n in enumerate(pictures.NAMES, 1)}
 # where each picture goes: after a team's paragraphs, or after a closer look (team + "+")
-AFTER = {"TBL": "droughts", "STL": "blues", "EDM": "mcdavid", "ANA": "gauthier"}
+AFTER = {"STL": "blues", "EDM": "mcdavid", "ANA": "gauthier"}
 ALT = dict(tree="Four Christmas trees in the snow, one per NHL division, with team logos as ornaments from first place at the top to eighth", Atlantic="Atlantic Division: one thing to celebrate and one wish for each team", Metropolitan="Metropolitan Division: one thing to celebrate and one wish for each team",
            Central="Central Division: one thing to celebrate and one wish for each team", Pacific="Pacific Division: one thing to celebrate and one wish for each team", droughts="Brayden Point kept shooting through his 14-game goal drought. Cole Caufield did not.",
            owed="Detroit, Calgary, the Rangers, Utah and Tampa Bay have scored 10 to 18 fewer goals than their chances were worth", goalies="The five goalies who have saved the most goals compared with average, led by Joel Hofer and Ilya Sorokin", chances="The best five-on-five teams by expected goals share. Washington and Utah are outside the playoffs.",
@@ -30,10 +30,10 @@ def flow(day):
             out += [("h2", f"{PG.FULL[k]} ({t['record']})"), ("p", DD.WHY[k].format(**g)), ("img", f"score:{k}"), ("gift", ("Celebrate", dot(cel))), ("gift", ("Under the tree", dot(wish)))] + [("p", x) for x in PG.paras(k, t, R[k])]
             if k in players.DIVE: out.append(("img", f"players:{k}"))
             elif k in AFTER: out.append(("img", AFTER[k]))
-            for h, b in PG.looks(k, t, R[k]): out += [("h3", h)] + [("p", x) for x in b]
+            for h, b in PG.looks(k, t, R[k]): out += [("h3", h), ("p", b[0])] + ([("img", "droughts")] if k == "MTL" else []) + [("p", x) for x in b[1:]]   # Point and Caufield side by side, once both have been introduced
             if k in players.DIVE and k in AFTER: out.append(("img", AFTER[k]))
             for h, b in DD.DIVE.get(k, []): out += [("h3", h)] + [("p", x) for x in b.split("\n\n")]
-        arts[d] = out + [("img", "score:ALL") if x == "@ALL" else ("p", x) for x in close]
+        arts[d] = out + [("hr", "")] + [("img", "score:ALL") if x == "@ALL" else ("p", x) for x in close]
     return arts
 
 
@@ -46,7 +46,7 @@ def alt(n):
 
 ROOT_CSS = """:root{color-scheme:light dark;--bg:light-dark(#fff,#141210);--ink:light-dark(#1a1612,#eee9e1);--mute:light-dark(#5f564c,#a69d92);--rule:light-dark(#e4ddd2,#34302b);--acc:#B4361B}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 Inter,system-ui,sans-serif}
-main{max-width:680px;margin:0 auto;padding:24px 18px 64px}h1{font-size:clamp(30px,8vw,44px);line-height:1.1;letter-spacing:-.02em;margin:0 0 8px}h2{font-size:29px;line-height:1.15;margin:48px 0 10px}h3{font-size:22px;line-height:1.25;margin:34px 0 6px}p{margin:0 0 16px}img{max-width:100%;height:auto;display:block}"""
+main{max-width:680px;margin:0 auto;padding:24px 18px 64px}h1{font-size:clamp(30px,8vw,44px);line-height:1.1;letter-spacing:-.02em;margin:0 0 8px}h2{font-size:29px;line-height:1.15;margin:48px 0 10px}h3{font-size:22px;line-height:1.25;margin:34px 0 6px}p{margin:0 0 16px}hr{border:0;border-top:2px solid var(--rule);margin:36px 0}img{max-width:100%;height:auto;display:block}"""
 HEAD = '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>{t}</title><meta name="claude:search" content="{s}"><meta name="viewport" content="width=device-width,initial-scale=1"><style>{c}</style></head><body><main>'
 KIT_CSS = """.steps{background:light-dark(#f4efe6,#221f1b);padding:14px 16px;border-radius:8px;font-size:16px}.steps ol{margin:6px 0 8px;padding-left:22px}section{border-top:2px solid var(--ink);margin-top:24px;padding-top:12px}.lab{font-weight:800;font-size:16px;color:light-dark(#B4361B,#F08A70);margin:10px 0 6px}
 button{font:700 17px Inter,system-ui,sans-serif;min-height:48px;padding:10px 16px;border-radius:8px;border:0;background:var(--acc);color:#fff;width:100%}button.ok{background:#1E7A46}.txt{max-height:150px;overflow:auto;border:1px solid var(--rule);border-radius:8px;padding:8px 12px;margin-top:8px;font-size:15px}.txt h2{font-size:18px;margin:12px 0 4px}.txt h3{font-size:16px;margin:12px 0 4px}.hint{font-size:15px;color:var(--mute);margin:0 0 8px}"""
@@ -79,6 +79,7 @@ def build(day):
             small(H / src, H / "page" / names[n][1]); shutil.copy(H / "page" / names[n][1], H / "kit" / names[n][1])
     def tag(k, x, base=""):
         if k == "img": return f'<img src="{base}{names[x][1]}" alt="{html.escape(alt(x))}">'
+        if k == "hr": return "<hr>"
         return f"<p><strong>{x[0]}:</strong> {esc(x[1])}</p>" if k == "gift" else f"<{k}>{esc(x)}</{k}>"
     nav = '<nav>' + "".join(f'<a href="#{d.lower()}">{d}</a>' for d in DIVS) + "</nav>"
     (H / "page/index.html").write_text(HEAD.format(t="NHL Christmas wishes in four parts", s="Four hockey articles, one per NHL division, with a season grade, a scorecard, something to celebrate and one wish for every team, plus a longer look at 12 of them.", c=ROOT_CSS + NAV_CSS + "article>img{width:100%;margin:22px 0;border-radius:6px}article+article{border-top:3px solid var(--ink);margin-top:64px;padding-top:28px}")
@@ -96,7 +97,7 @@ def build(day):
     (H / "kit/index.html").write_text(HEAD.format(t="NHL Christmas article paste kit", s="A kit for posting the four NHL Christmas articles: for each one, a button that copies the whole article with its pictures, and text pieces and numbered images as a backup.", c=ROOT_CSS + NAV_CSS + KIT_CSS)
         + f'<h1>NHL Christmas article paste kit</h1>{nav}<div class="steps"><b>How to post each part, best on a computer</b><ol><li>Start a new post at substack.com and copy the title and subtitle into their fields.</li><li>Tap Copy the whole article, click in the body of the post and paste.</li>'
           '<li>Give it a minute, then scroll down and check that the pictures and headings are there.</li><li>Before you publish, choose whether this part goes out by email or only on the site.</li></ol></div>' + "\n".join(b) + "</main>" + JS + "</body></html>\n")
-    md = "\n\n".join(f"# {DD.PARTS[d][0]}\n{DD.PARTS[d][1]}\n\n" + "\n\n".join({"img": f"[IMAGE] {x}", "h2": f"## {x}", "h3": f"### {x}", "p": x}[k] if k != "gift" else f"**{x[0]}:** {x[1]}" for k, x in arts[d]) for d in DIVS)
+    md = "\n\n".join(f"# {DD.PARTS[d][0]}\n{DD.PARTS[d][1]}\n\n" + "\n\n".join({"img": f"[IMAGE] {x}", "h2": f"## {x}", "h3": f"### {x}", "p": x, "hr": "---"}[k] if k != "gift" else f"**{x[0]}:** {x[1]}" for k, x in arts[d]) for d in DIVS)
     (H / "article-paragraphs.md").write_text(md + "\n")
     return names, {d: (sum(k == "img" for k, _ in a), len(re.findall(r"\S+", " ".join(x if k != "gift" else " ".join(x) for k, x in a if k != "img")))) for d, a in arts.items()}
 

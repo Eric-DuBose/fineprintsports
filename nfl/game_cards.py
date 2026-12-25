@@ -21,7 +21,7 @@ import pandas as pd   # noqa: E402
 
 GAMES, WEEKLY, OUT = ROOT / "nfl/raw/games.csv", ROOT / "graphics/nfl/weekly", ROOT / "graphics/nfl/games"
 ET = zoneinfo.ZoneInfo("America/New_York")
-LIVE_FROM = None         # first gameday that may post ("2026-12-27"); None = nothing posts. Set only on Eric's OK
+LIVE_FROM = "2026-12-25"   # first gameday that may post; None = nothing posts. Eric said go Dec 24 (Bills at Broncos first)
 LEAD, EARLY, LAST = 180, "11:30", 30   # post 3 hours before kickoff, never before 11:30 AM ET, never inside the last 30 minutes
 BUILD = 45               # a run may start this many minutes before the posting time
 MOVED = .08              # the pick is held if a new run of the model is this far from Wednesday's posted win chance

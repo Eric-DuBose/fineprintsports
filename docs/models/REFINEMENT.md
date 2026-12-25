@@ -44,9 +44,13 @@ fixed before a review starts and change only with Eric's OK (log the change in C
 | 9 | Open caveats listed | Every known weakness is written in plain words in the whitepaper and the verdict |
 
 **Daily model watch.** scripts/model_watch.py (.github/workflows/model-watch.yml, 7:15 AM ET, no model calls) grades
-the last posted slate against results and the market, keeps a rolling calibration, and writes logs/model-watch/.
-Flags (any game 8+ points away from the no-vig market, rolling 30-day calibration slope interval excluding 1, or
-log loss worse than the coin flip over 30 days) show up in the morning content check and call in the Model Reviewer.
+every posted NHL, NBA and NFL win chance against results and the market, each sport on its own, and writes
+logs/model-watch/. Only posted numbers count (Eric, Dec 24): the NHL backtest prints as context and never enters a rolling
+number, because mixing the two hid the Dec 11 to 22 slump. Flags show up in the morning note and call in the Model
+Reviewer: any game 8+ points away from the no-vig market; and, once a sport has 60 posted games in the last 30 days,
+a calibration slope interval excluding 1 or log loss worse than a coin flip. The report also says how often a gap between
+favorites expected and favorites won happens by luck. A flag asks for a look; it does not mean the model changes.
+Market checks need the ODDS_API_KEY secret.
 
 ## Cost
 

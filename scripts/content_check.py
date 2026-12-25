@@ -13,7 +13,8 @@ import argparse, collections, glob, json, os, subprocess, sys
 from datetime import datetime, timedelta, timezone
 
 REPO = "Eric-DuBose/fineprintsports"
-POSTING = ("live recaps", "post graphics", "daily graphics", "nba daily", "nba post", "nhl daily", "nfl live", "nba live", "nhl live", "nfl scorecard", "post watch")
+POSTING = ("live recaps", "post graphics", "daily graphics", "nba daily", "nba post", "nhl daily", "nfl live", "nba live", "nhl live", "nfl scorecard", "post watch",
+           "nfl odds", "nfl weekly graphics", "nhl game previews", "model watch", "audience")
 
 ap = argparse.ArgumentParser(); ap.add_argument("--hours", type=int, default=24); a = ap.parse_args()
 now = datetime.now(timezone.utc); since = now - timedelta(hours=a.hours)
@@ -73,7 +74,7 @@ except Exception as e:
 # Model watch (scripts/model_watch.py, 7:15 AM ET): its flags go to Eric with the morning check (Eric, Dec 12)
 mw = sorted(glob.glob("logs/model-watch/*.md"))
 if mw:
-    flags = [l[2:].strip() for l in open(mw[-1]) if l.startswith("- ") and l[2:].split(" ")[0] in ("GAP", "CALIB:", "WORSE:", "SHARP:")]
+    flags = [l[2:].strip() for l in open(mw[-1]) if l.startswith("- ") and l[2:].split(" ")[0] in ("GAP", "CALIB:", "WORSE:", "SHARP:", "BROKEN:")]
     mwline = (f" | MODEL WATCH FLAGS for Eric ({os.path.basename(mw[-1])[:-3]}): " + " / ".join(flags)) if flags else ""
 else:
     mwline = ""

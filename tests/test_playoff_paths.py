@@ -13,10 +13,11 @@ class Inline:   # a stand-in for the process pool
     map = staticmethod(lambda f, args: [f(a) for a in args])
 
 
-def test_pictures_hold_on_unseen_finishes():
+def test_pictures_hold_on_unseen_finishes(monkeypatch):
     np = pytest.importorskip("numpy")
     pytest.importorskip("pandas")
     import playoff_paths as P
+    monkeypatch.setattr(P, "MIN_SEEN", 40)   # this test plays out far fewer finishes than the real run
     full = P.Season(FIX)
     season = P.Season(FIX, results=[(x.game_id, x.home_team) for x in full.games if x.week <= 15])
     assert {x.week for x in season.games} == {16, 17} or len({x.week for x in season.games}) <= 3
@@ -42,6 +43,14 @@ def test_pictures_hold_on_unseen_finishes():
                     cell = (row == code) & np.logical_or.reduce([(F[a] == va) & (F[b] == vb) for va, vb in col])
                     if verdict in ("IN", "OUT") and cell.any():
                         assert abs(y[cell].mean() - (verdict == "IN")) <= 0.02
+                for marks, col in zip(r["flags"], d["columns"]):   # a flag holds on finishes it was not found in
+                    cell = (row == code) & np.logical_or.reduce([(F[a] == va) & (F[b] == vb) for va, vb in col])
+                    for f in (d["flags"][i] for i in marks):
+                        for verdict, other, side, k in f["rule"]:
+                            w = P._team_wins(season, Y, other)
+                            hit = cell & (w <= k if side == "most" else w >= k)
+                            if hit.sum() >= 20:
+                                assert abs(y[hit].mean() - (verdict == "IN")) <= 0.05
         html = P.page(d, season, datetime.date(2026, 12, 25))
         assert P.NICK[team] in html and "—" not in html and "–" not in html
     assert kinds & {"timeline", "grid"}

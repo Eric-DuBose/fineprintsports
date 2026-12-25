@@ -30,6 +30,8 @@ NICK = dict(ARI="Cardinals", ATL="Falcons", BAL="Ravens", BUF="Bills", CAR="Pant
             SF="49ers", TB="Buccaneers", TEN="Titans", WAS="Commanders")
 SURE = 0.99            # a two-game rule must get the team in this often when met ...
 NEVER = 0.005          # ... and no more often than this when not met
+MIN_SEEN = 500         # finishes a flag must hold on, every time, before it is printed
+MAX_FLAGS = 4          # lettered keys that fit under a grid
 MAX_STEPS = 6          # more than this does not fit a timeline on one phone screen
 Game = collections.namedtuple("Game", "game_id week home_team away_team gameday")   # plain, so worker processes can get it
 
@@ -220,6 +222,33 @@ def _conditions(season, X, team):
     return out
 
 
+def _settlers(wins, u, m):
+    """What settles an unsettled cell: up to two one-team results that always get them in, and up to two that never do.
+
+    wins: {team: games-left wins, finish by finish}; u: the cell's coin-flip finishes. Returns [(IN|OUT, team, side, k)]."""
+    total = int(u.sum())
+    found = {"IN": [], "OUT": []}
+    for other, w in wins.items():
+        have = w[u]
+        got = np.bincount(have, weights=m[u], minlength=int(w.max()) + 1)
+        seen = np.bincount(have, minlength=len(got))
+        for side in ("most", "least"):
+            # widest first: "win at most k" for the largest k, "win at least k" for the smallest
+            ks = range(len(seen) - 2, -1, -1) if side == "most" else range(1, len(seen))
+            for verdict in found:
+                for k in ks:
+                    part = slice(0, k + 1) if side == "most" else slice(k, None)
+                    n, ins = int(seen[part].sum()), float(got[part].sum())
+                    if n >= max(MIN_SEEN, total // 10) and ins == (n if verdict == "IN" else 0):
+                        found[verdict].append((n / total, other, side, k))
+                        break
+    out = []
+    for verdict, hits in found.items():
+        hits.sort(key=lambda h: -h[0])
+        out += [(verdict, other, side, k) for _, other, side, k in hits[:2]]
+    return tuple(out)
+
+
 def grid(season, team, X, m, M, mm):
     """Rows: every way the team's own games can go. Columns: the two outside results that tell the most, merged if alike."""
     own = [i for i, x in enumerate(season.games) if team in (x.home_team, x.away_team)]
@@ -268,8 +297,27 @@ def grid(season, team, X, m, M, mm):
         results = [bool(r >> (len(own) - 1 - k) & 1) for k in range(len(own))]
         table.append(dict(results=results, odds=float((RM == r).mean()), cells=[cell(r, col)[:2] for col in columns]))
     table.sort(key=lambda row: -row["odds"])   # most likely finish on top (Eric, Dec 25 2026)
+    wins = {o: _team_wins(season, X, o) for o, i in S.IX.items() if o != team and S.CONF_ID[i] == S.CONF_ID[S.IX[team]]}
+    wins = {o: w for o, w in wins.items() if w.max() > 0}
+    flags, weight = {}, collections.Counter()   # rule -> the cells it settles; most likely cells get the letters
+    for row in table:
+        r = int("".join("1" if w else "0" for w in row["results"]) or "0", 2)
+        for c, ((verdict, _), col) in enumerate(zip(row["cells"], columns)):
+            if verdict != "chance":
+                continue
+            u = (R == r) & np.logical_or.reduce([(F[a] == va) & (F[b] == vb) for va, vb in col])
+            rules = _settlers(wins, u, m)
+            if rules:
+                flags.setdefault(rules, []).append((r, c))
+                weight[rules] += row["odds"]
+    keys = sorted(sorted(flags, key=lambda k: -weight[k])[:MAX_FLAGS], key=lambda k: min((-weight[k], x) for x in flags[k]))
+    for row in table:
+        r = int("".join("1" if w else "0" for w in row["results"]) or "0", 2)
+        row["flags"] = [[n for n, rule in enumerate(keys) if (r, c) in flags[rule]] for c in range(len(columns))]
     likely = [float(np.logical_or.reduce([(G[a] == va) & (G[b] == vb) for va, vb in col]).mean()) for col in columns]
-    return dict(kind="grid", own=own, conditions=(a, b), columns=columns, likely=likely, rows=table)
+    return dict(kind="grid", own=own, conditions=(a, b), columns=columns, likely=likely, rows=table,
+                flags=[dict(rule=rule, games={x[1]: sum(x[1] in (g.home_team, g.away_team) for g in season.games) for x in rule})
+                       for rule in keys])
 
 
 def records(season, team, M, mm):
@@ -400,6 +448,34 @@ def _need(cond, yes):
     return f"{_t(team)} win none" if k == 1 else f"{_t(team)} win fewer than {k}"
 
 
+LETTERS = "ABCDEFGH"
+
+
+def _phrase(side, k, n):
+    """"lose all 3" / "win no more than 1" / "win at least 2" / "win any game", of n games left."""
+    if side == "most":
+        if k == 0:
+            return f"lose all {n}" if n > 1 else "lose"
+        return f"don't win all {n}" if k == n - 1 else f"win no more than {k} of {n}"
+    if k == n:
+        return f"win all {n}" if n > 1 else "win"
+    return "win any game" if k == 1 else f"win at least {k} of {n}"
+
+
+def _tag(n, f):
+    kinds = {x[0] for x in f["rule"]}
+    return f'<i class="tag {kinds.pop() if len(kinds) == 1 else "BOTH"}">{LETTERS[n]}</i>'
+
+
+def _flag_line(n, f):
+    said = []
+    for verdict in ("IN", "OUT"):
+        parts = ", or ".join(f"the {_t(o)} {_phrase(side, k, f['games'][o])}" for v, o, side, k in f["rule"] if v == verdict)
+        if parts:
+            said.append(f'<b class="w {verdict}">{verdict}</b> if {parts}')
+    return f'<div class=fl>{_tag(n, f)}<span>{". ".join(said)}</span></div>'
+
+
 def _column_label(conds, combos):
     a, b = conds
     have = set(combos)
@@ -421,23 +497,30 @@ def _grid_html(d, season, today):
     team, own = d["team"], [season.games[i] for i in d["own"]]
     a, b = d["conditions"]
     n, k = len(d["columns"]), len(own)
-    cols = f"repeat({k},104px) 96px repeat({n},1fr)"
-    head = "".join(f'<div class=h>{_logo(o, 54)}<span>{"vs" if x.home_team == team else "at"} {_t(o)}</span><em>{_day(x, today, True)}</em></div>'
+    cols = f"repeat({k},104px) 96px repeat({n},minmax(0,1fr))"
+    head = "".join(f'<div class="h own">{_logo(o, 54)}<span>{"vs" if x.home_team == team else "at"} {_t(o)}</span><em>{_day(x, today, True)}</em></div>'
                    for x, o in ((x, x.away_team if x.home_team == team else x.home_team) for x in own))
     head += "<div class=h><span>How likely</span></div>"
     for col, p in zip(d["columns"], d["likely"]):
         logos = f"<div>{_logo(a[0], 46)} {_logo(b[0], 46)}</div>" if len(col) < 4 else ""
         head += f'<div class=h>{logos}<span>{_column_label((a, b), col)}</span><em>{pct(p)} likely</em></div>'
     body = ""
-    height = min(70, max(44, 590 // len(d["rows"]) - 10))
+    flags = d.get("flags", [])
+    height = min(70, max(44, (590 - 44 * len(flags)) // len(d["rows"]) - 10))
     for row in d["rows"]:
         body += "".join(f'<div class="g {"W" if w else "L"}">{"W" if w else "L"}</div>' for w in row["results"])
         body += f'<div class=ro>{pct(row["odds"])}</div>'
-        body += "".join(f'<div class="v {v}">{pct(p) if v == "chance" else "-" if v == "none" else v}</div>' for v, p in row["cells"])
+        for (v, p), marks in zip(row["cells"], row.get("flags") or [[]] * len(row["cells"])):
+            tags = "".join(_tag(i, flags[i]) for i in marks)
+            body += f'<div class="v {v}">{pct(p) if v == "chance" else "-" if v == "none" else v}{tags}</div>'
     out = (f'<style>.g,.v,.ro{{height:{height}px}}</style><div class=gr style="grid-template-columns:{cols}">'
            f'<div class=sp style="grid-column:1/{k + 1}">{_t(team)} results</div><div></div>'
            f'<div class=sp style="grid-column:{k + 2}/-1">{_t(a[0])} and {_t(b[0])}, games left</div>{head}{body}</div>'
-           f'<div class=k>A percent is the {_t(team)}\' chance when it is not settled: other games and tiebreakers still decide.</div>')
+           + ('<div class=k>A dash means that mix cannot happen.</div>' if any(v == "none" for r in d["rows"] for v, _ in r["cells"]) else "")
+           + (f'<div class=k>A percent is not settled yet. A letter shows what can settle it.</div>'
+              f'<div>{"".join(_flag_line(i, f) for i, f in enumerate(flags))}</div>' if flags else
+              f'<div class=k>A percent is the {_t(team)}\' chance when it is not settled: other games and tiebreakers still decide.</div>'
+              if any(v == "chance" for r in d["rows"] for v, _ in r["cells"]) else ""))
     return "what each finish means for the playoffs", out, ""
 
 
@@ -474,7 +557,11 @@ b{font-weight:700}.lg{display:inline-block;background-size:contain;background-po
 .g,.v,.ro{display:flex;align-items:center;justify-content:center;border-radius:10px;font-weight:700}
 .g{font-size:38px;background:#fff;border:2px solid #d9d3c4}.g.L{color:#8a8478;background:#F1ECDF}
 .ro{font-size:32px;font-weight:400}.v{font-size:38px}.IN{background:#1F6B3A;color:#fff}.OUT{border:3px solid #A32020;color:#A32020;background:#fff}
-.chance{background:#F6DD9B;border:3px dashed #8A6410;font-size:42px}
+.chance{background:#F6DD9B;border:3px dashed #8A6410;font-size:40px;gap:8px}
+.tag{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;font-style:normal;font-weight:700;font-size:22px;color:#fff;flex:none}
+.tag.IN{background:#1F6B3A}.tag.OUT{background:#A32020;border:0;color:#fff}.tag.BOTH{background:#1a1a1a}
+.h.own{font-size:21px}
+.fl{display:flex;align-items:center;gap:12px;font-size:27px;margin-top:5px}.w{font-weight:700}.w.IN{background:none;color:#1F6B3A}.w.OUT{background:none;border:0;color:#A32020}
 .sp{text-align:center;font-weight:700;font-size:29px;border-bottom:2px solid #1a1a1a}.k{font-size:28px;color:#333}
 .rc{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;text-align:center;background:#fff;border:2px solid #d9d3c4;border-radius:12px;margin-top:8px;font-size:38px}
 .rc.top{background:none;border:0;border-bottom:2px solid #1a1a1a;border-radius:0;font-size:28px;font-weight:700;height:auto;padding-bottom:8px}
@@ -510,6 +597,9 @@ def draw(d, season, outdir):
         pg.set_content(page(d, season))
         pg.evaluate("document.fonts.ready")
         height = pg.evaluate("document.documentElement.scrollHeight")
+        if height > 1350:   # long keys under wide headings: the column logos go first, the names stay
+            pg.add_style_tag(content=".h>div{display:none}")
+            height = pg.evaluate("document.documentElement.scrollHeight")
         if height > 1350:
             print(f"warning: the picture is {height}px tall, over one phone screen", file=sys.stderr)
         pg.screenshot(path=str(f), full_page=True)

@@ -1,0 +1,22 @@
+{
+  "x": "https://x.com/i/status/2136510270872895491",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5j3q33rqm2d",
+  "updated_at": "2026-12-25T17:12:01.128912+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Story hook is generic: it lists records and a tip time. The graphic has a stronger checkable story, that Golden State leads the season series 2-0 and is 10-3 at home.",
+      "Story repeats the game count already in the head.",
+      "Graphic, for the designer: the 2:30 game's TV badge covers part of the team logos, and its text is partly hidden.",
+      "Graphic, for the writer: the 12:00 game's TV badge reads 'ERADM'. Check that this is a real national broadcaster label.",
+      "Alt text, for the writer: it mentions a projected score, but the graphic shows win percentages and no projected score.",
+      "rewrite rejected: number 3 not in the caption, facts or alt text",
+      "The story lists records and the tip time but has no hook. The graphic shows Golden State leads the season series against Denver, so the new story leads with that. It also drops the 10-3 home record that failed the code check.",
+      "Graphic, for the writer (not changed by this edit): in the 2:30 row, the TV badge overlaps the Boston logo and is hard to read.",
+      "Alt text, for the writer (not changed by this edit): it mentions a projected score, but the graphic shows win percentages and no projected score."
+    ],
+    "before": "NBA tonight: 5 games, Friday Dec 25\n\nFive games are on tonight, and Denver at Golden State is the one to watch. Denver comes in 16-12, Golden State 15-15, and tipoff is 10:30 ET.\n\n#FinePrintSports #NBA #MileHighBasketball #DubNation",
+    "after": "NBA tonight: 5 games, Friday Dec 25\n\nGolden State has won both games against Denver this season. They meet again tonight at 10:30 ET, and it's the one to watch.\n\n#FinePrintSports #NBA #MileHighBasketball #DubNation",
+    "model": "claude-sonnet-5-6"
+  }
+}

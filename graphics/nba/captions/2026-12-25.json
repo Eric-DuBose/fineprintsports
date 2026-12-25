@@ -1,0 +1,43 @@
+{
+ "nba-standings": {
+  "text": "NBA standings through Dec 24\n\nBoston has won 10 straight to lead the East at 22-8. San Antonio leads the West at 26-6.\n\n#FinePrintSports #NBA #DifferentHere #PorVida",
+  "alt": "The Fine Print NBA standings through Dec 24: both conferences with record, win percentage, games back, points for and against, differential, last 10, streak, wins above or below what the margin predicts, and projected wins. Play-in seeds 7 to 10 are shaded gold, teams outside are gray. Boston lead the East at 22-8; San Antonio lead the West at 26-6.",
+  "png": "standings/nba_standings_2026-12-25.png",
+  "headline": "NBA standings through Dec 24",
+  "facts": {
+   "east_leader": [
+    "Celtics",
+    "22-8"
+   ],
+   "west_leader": [
+    "Spurs",
+    "26-6"
+   ],
+   "hottest": [
+    "Celtics",
+    "22-8",
+    "W10",
+    "10-0"
+   ]
+  },
+  "plain": "The Celtics (22-8) lead the East and the Spurs (26-6) lead the West. The Celtics (22-8) have won 10 straight, the best run in the league right now."
+ },
+ "nba-tonight": {
+  "text": "NBA tonight: 5 games, Friday Dec 25\n\nFive games tonight, and the one to watch is Denver at Golden State. The Nuggets come in 16-12, the Warriors 15-15, with tip at 10:30 ET.\n\n#FinePrintSports #NBA #MileHighBasketball #DubNation",
+  "alt": "The Fine Print NBA schedule for Friday, Dec 25: 5 games with tip times (ET), records and seeds. Each featured game lists both teams' season numbers, their rank among the 30 teams, and a last-10 trend arrow, with a one-line modeled winner and projected score. Game of the Night: Denver at Golden State.",
+  "png": "tonight/nba_tonight_2026-12-25.png",
+  "headline": "NBA tonight: 5 games, Friday Dec 25",
+  "facts": {
+   "games": 5,
+   "game_of_the_night": [
+    "Nuggets",
+    "16-12",
+    "Warriors",
+    "15-15",
+    "10:30 ET"
+   ],
+   "why": []
+  },
+  "plain": "Game of the Night: the Nuggets (16-12) at the Warriors (15-15), 10:30 ET."
+ }
+}

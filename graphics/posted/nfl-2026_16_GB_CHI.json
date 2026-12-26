@@ -1,0 +1,15 @@
+{
+  "x": "https://x.com/i/status/2136572689930428651",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5jjlkoaz62t",
+  "updated_at": "2026-12-25T21:20:01.964632+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "\"Before either Swift touchdown\" is hard to follow because the caption never says Swift scored twice. The fix states that plainly.",
+      "The interception has no player name. Cam Lewis is in the data and on the graphic."
+    ],
+    "before": "Bears 21, Packers 19\n\nChicago won with its quarterback throwing for only 120 yards. The play that helped the Bears most was a third-quarter interception, before either Swift touchdown.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #DaBears #GoPackGo",
+    "after": "Bears 21, Packers 19\n\nChicago won with its quarterback throwing for only 120 yards. The play that helped the Bears most was Cam Lewis' third-quarter interception. Swift then ran for two touchdowns.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #DaBears #GoPackGo",
+    "model": "claude-sonnet-5-6"
+  }
+}

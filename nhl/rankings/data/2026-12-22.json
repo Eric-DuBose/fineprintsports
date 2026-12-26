@@ -1,0 +1,4334 @@
+{
+ "through": "2026-12-22",
+ "scores": {
+  "defense": {
+   "higher": {
+    "sog": false,
+    "hq": false,
+    "x5": false,
+    "xa": false,
+    "gs": true,
+    "gne": false
+   },
+   "average": {
+    "sog": 27.427885491069993,
+    "hq": 5.311552240632637,
+    "x5": 2.0801599410790046,
+    "xa": 2.9759449976413004,
+    "gs": 0.02252187047107586,
+    "gne": 2.9534231271702245
+   },
+   "score_average": 2.9534231271702245,
+   "teams": {
+    "CAR": {
+     "rank": 1,
+     "score": 2.456775177981185,
+     "lo": 2.1483360289676274,
+     "hi": 2.791098081615219,
+     "cols": {
+      "sog": {
+       "value": 22.97222222222222,
+       "rank": 1,
+       "last10": 25.1,
+       "last10_rank": 6
+      },
+      "hq": {
+       "value": 4.722222222222222,
+       "rank": 6,
+       "last10": 5.0,
+       "last10_rank": 13
+      },
+      "x5": {
+       "value": 1.8372786646185537,
+       "rank": 3,
+       "last10": 2.031401998068868,
+       "last10_rank": 11
+      },
+      "xa": {
+       "value": 2.5254219363797747,
+       "rank": 1,
+       "last10": 2.6850916190016423,
+       "last10_rank": 9
+      },
+      "gs": {
+       "value": 0.46986638082421894,
+       "rank": 2,
+       "last10": 0.8850916190016423,
+       "last10_rank": 4
+      },
+      "gne": {
+       "value": 2.0555555555555554,
+       "rank": 1,
+       "last10": 1.8,
+       "last10_rank": 2
+      }
+     },
+     "why": "Nobody allows fewer shots, and Pyotr Kochetkov and Brandon Bussi have both beaten expectations. The 5-on-5 shots they do allow are dangerous: 30th in average quality."
+    },
+    "DAL": {
+     "rank": 2,
+     "score": 2.585851309238393,
+     "lo": 2.272671101935539,
+     "hi": 2.9142416636072355,
+     "cols": {
+      "sog": {
+       "value": 24.083333333333332,
+       "rank": 2,
+       "last10": 22.4,
+       "last10_rank": 2
+      },
+      "hq": {
+       "value": 4.75,
+       "rank": 7,
+       "last10": 4.4,
+       "last10_rank": 5
+      },
+      "x5": {
+       "value": 1.8443111867256958,
+       "rank": 4,
+       "last10": 1.762887916536581,
+       "last10_rank": 3
+      },
+      "xa": {
+       "value": 2.6341858045671787,
+       "rank": 4,
+       "last10": 2.4567455106638367,
+       "last10_rank": 3
+      },
+      "gs": {
+       "value": 0.21751913790051228,
+       "rank": 6,
+       "last10": -0.24325448933616317,
+       "last10_rank": 22
+      },
+      "gne": {
+       "value": 2.4166666666666665,
+       "rank": 2,
+       "last10": 2.7,
+       "last10_rank": 10
+      }
+     },
+     "why": "The penalty kill ranks 2nd at 86.4%, and it works more than most. Miro Heiskanen allows the fewest expected goals per minute of any skater with 400 minutes at 5-on-5."
+    },
+    "OTT": {
+     "rank": 3,
+     "score": 2.6324304126957676,
+     "lo": 2.318718626355015,
+     "hi": 2.9579177404896617,
+     "cols": {
+      "sog": {
+       "value": 26.236842105263158,
+       "rank": 12,
+       "last10": 25.4,
+       "last10_rank": 8
+      },
+      "hq": {
+       "value": 4.552631578947368,
+       "rank": 3,
+       "last10": 4.3,
+       "last10_rank": 4
+      },
+      "x5": {
+       "value": 1.7453655952308684,
+       "rank": 1,
+       "last10": 1.827842943750944,
+       "last10_rank": 6
+      },
+      "xa": {
+       "value": 2.682650346439953,
+       "rank": 5,
+       "last10": 2.520659256868303,
+       "last10_rank": 5
+      },
+      "gs": {
+       "value": 0.18265034643995334,
+       "rank": 8,
+       "last10": 0.42065925686830286,
+       "last10_rank": 11
+      },
+      "gne": {
+       "value": 2.5,
+       "rank": 3,
+       "last10": 2.1,
+       "last10_rank": 4
+      }
+     },
+     "why": "Jake Sanderson and Artem Zub allow the fewest expected goals of any pair with 300 minutes together at 5-on-5. Linus Ullmark leads all goalies in 5-on-5 goals saved above expected."
+    },
+    "MIN": {
+     "rank": 4,
+     "score": 2.6910196160432767,
+     "lo": 2.3691656593904216,
+     "hi": 3.0153124837145,
+     "cols": {
+      "sog": {
+       "value": 25.0,
+       "rank": 5,
+       "last10": 22.3,
+       "last10_rank": 1
+      },
+      "hq": {
+       "value": 4.538461538461538,
+       "rank": 2,
+       "last10": 5.0,
+       "last10_rank": 13
+      },
+      "x5": {
+       "value": 1.7540870200747696,
+       "rank": 2,
+       "last10": 1.6576271421984736,
+       "last10_rank": 2
+      },
+      "xa": {
+       "value": 2.568030912846844,
+       "rank": 2,
+       "last10": 2.270366786688651,
+       "last10_rank": 1
+      },
+      "gs": {
+       "value": -0.09863575381982283,
+       "rank": 24,
+       "last10": -1.4296332133113487,
+       "last10_rank": 32
+      },
+      "gne": {
+       "value": 2.6666666666666665,
+       "rank": 7,
+       "last10": 3.7,
+       "last10_rank": 28
+      }
+     },
+     "why": "No team has allowed fewer expected goals over the last 10 games, yet Minnesota gave up 3.70 a game. The penalty kill allowed 9 goals on 18 chances."
+    },
+    "NJD": {
+     "rank": 5,
+     "score": 2.692726073351215,
+     "lo": 2.371573660096437,
+     "hi": 3.0091648524389076,
+     "cols": {
+      "sog": {
+       "value": 25.842105263157894,
+       "rank": 9,
+       "last10": 25.7,
+       "last10_rank": 10
+      },
+      "hq": {
+       "value": 4.7894736842105265,
+       "rank": 8,
+       "last10": 5.4,
+       "last10_rank": 21
+      },
+      "x5": {
+       "value": 1.8965950196418093,
+       "rank": 7,
+       "last10": 2.0391123789833605,
+       "last10_rank": 12
+      },
+      "xa": {
+       "value": 2.5746875424917275,
+       "rank": 3,
+       "last10": 2.761919219505854,
+       "last10_rank": 12
+      },
+      "gs": {
+       "value": -0.13583877329774585,
+       "rank": 25,
+       "last10": 0.46191921950585424,
+       "last10_rank": 9
+      },
+      "gne": {
+       "value": 2.710526315789474,
+       "rank": 9,
+       "last10": 2.3,
+       "last10_rank": 5
+      }
+     },
+     "why": "The penalty kill ranks 26th at 73.9%, but the chances it allows aren't the problem: it has given up 24 goals on shots worth about 17."
+    },
+    "TBL": {
+     "rank": 6,
+     "score": 2.7236868204974245,
+     "lo": 2.408568292502223,
+     "hi": 3.0431603979234,
+     "cols": {
+      "sog": {
+       "value": 24.91891891891892,
+       "rank": 3,
+       "last10": 25.4,
+       "last10_rank": 8
+      },
+      "hq": {
+       "value": 5.108108108108108,
+       "rank": 14,
+       "last10": 5.4,
+       "last10_rank": 21
+      },
+      "x5": {
+       "value": 1.9453441377404361,
+       "rank": 11,
+       "last10": 2.336828761434197,
+       "last10_rank": 26
+      },
+      "xa": {
+       "value": 2.783924878645652,
+       "rank": 9,
+       "last10": 2.9291347099653615,
+       "last10_rank": 18
+      },
+      "gs": {
+       "value": 0.18933028405105723,
+       "rank": 7,
+       "last10": 0.5291347099653614,
+       "last10_rank": 6
+      },
+      "gne": {
+       "value": 2.5945945945945947,
+       "rank": 5,
+       "last10": 2.4,
+       "last10_rank": 6
+      }
+     }
+    },
+    "COL": {
+     "rank": 7,
+     "score": 2.7250614369451935,
+     "lo": 2.4059608825142687,
+     "hi": 3.0438425761441277,
+     "cols": {
+      "sog": {
+       "value": 27.0,
+       "rank": 14,
+       "last10": 26.3,
+       "last10_rank": 13
+      },
+      "hq": {
+       "value": 4.916666666666667,
+       "rank": 11,
+       "last10": 5.0,
+       "last10_rank": 13
+      },
+      "x5": {
+       "value": 1.9319359178608637,
+       "rank": 9,
+       "last10": 1.8182608539879297,
+       "last10_rank": 5
+      },
+      "xa": {
+       "value": 2.6843856159775488,
+       "rank": 6,
+       "last10": 2.6216466055521956,
+       "last10_rank": 6
+      },
+      "gs": {
+       "value": -0.010058828466895701,
+       "rank": 18,
+       "last10": -0.07835339444780469,
+       "last10_rank": 18
+      },
+      "gne": {
+       "value": 2.6944444444444446,
+       "rank": 8,
+       "last10": 2.7,
+       "last10_rank": 10
+      }
+     }
+    },
+    "EDM": {
+     "rank": 8,
+     "score": 2.7553934970408465,
+     "lo": 2.4431596556967583,
+     "hi": 3.0834323254090785,
+     "cols": {
+      "sog": {
+       "value": 26.58974358974359,
+       "rank": 13,
+       "last10": 25.8,
+       "last10_rank": 11
+      },
+      "hq": {
+       "value": 5.0,
+       "rank": 12,
+       "last10": 5.2,
+       "last10_rank": 17
+      },
+      "x5": {
+       "value": 1.8702660749922502,
+       "rank": 6,
+       "last10": 1.93579268280626,
+       "last10_rank": 9
+      },
+      "xa": {
+       "value": 2.8796367909832368,
+       "rank": 12,
+       "last10": 2.9672049447363396,
+       "last10_rank": 20
+      },
+      "gs": {
+       "value": 0.366816278162724,
+       "rank": 3,
+       "last10": 1.2672049447363396,
+       "last10_rank": 1
+      },
+      "gne": {
+       "value": 2.5128205128205128,
+       "rank": 4,
+       "last10": 1.7,
+       "last10_rank": 1
+      }
+     }
+    },
+    "VGK": {
+     "rank": 9,
+     "score": 2.820369469950148,
+     "lo": 2.507326691588129,
+     "hi": 3.1416625969710057,
+     "cols": {
+      "sog": {
+       "value": 26.0,
+       "rank": 10,
+       "last10": 26.5,
+       "last10_rank": 14
+      },
+      "hq": {
+       "value": 4.605263157894737,
+       "rank": 4,
+       "last10": 5.2,
+       "last10_rank": 17
+      },
+      "x5": {
+       "value": 1.89956309935768,
+       "rank": 8,
+       "last10": 1.8015476747382941,
+       "last10_rank": 4
+      },
+      "xa": {
+       "value": 2.8341975327501787,
+       "rank": 11,
+       "last10": 3.0531321620475773,
+       "last10_rank": 22
+      },
+      "gs": {
+       "value": 0.12367121696070517,
+       "rank": 13,
+       "last10": 0.45313216204757706,
+       "last10_rank": 10
+      },
+      "gne": {
+       "value": 2.710526315789474,
+       "rank": 9,
+       "last10": 2.6,
+       "last10_rank": 9
+      }
+     }
+    },
+    "WSH": {
+     "rank": 10,
+     "score": 2.8511709322242154,
+     "lo": 2.532644752865783,
+     "hi": 3.166897763801122,
+     "cols": {
+      "sog": {
+       "value": 25.558823529411764,
+       "rank": 7,
+       "last10": 22.9,
+       "last10_rank": 3
+      },
+      "hq": {
+       "value": 4.794117647058823,
+       "rank": 9,
+       "last10": 3.6,
+       "last10_rank": 1
+      },
+      "x5": {
+       "value": 2.0003710231281704,
+       "rank": 14,
+       "last10": 1.6509940491576054,
+       "last10_rank": 1
+      },
+      "xa": {
+       "value": 2.8164946995360087,
+       "rank": 10,
+       "last10": 2.2772780324419895,
+       "last10_rank": 2
+      },
+      "gs": {
+       "value": -0.09527000634634405,
+       "rank": 23,
+       "last10": 0.47727803244198935,
+       "last10_rank": 8
+      },
+      "gne": {
+       "value": 2.911764705882353,
+       "rank": 16,
+       "last10": 1.8,
+       "last10_rank": 2
+      }
+     }
+    },
+    "LAK": {
+     "rank": 11,
+     "score": 2.854689021221417,
+     "lo": 2.5302039511892622,
+     "hi": 3.1732530419134597,
+     "cols": {
+      "sog": {
+       "value": 28.085714285714285,
+       "rank": 20,
+       "last10": 28.8,
+       "last10_rank": 22
+      },
+      "hq": {
+       "value": 4.371428571428571,
+       "rank": 1,
+       "last10": 4.7,
+       "last10_rank": 7
+      },
+      "x5": {
+       "value": 1.9717838549054685,
+       "rank": 13,
+       "last10": 2.2869024797964874,
+       "last10_rank": 24
+      },
+      "xa": {
+       "value": 2.7245720507289444,
+       "rank": 8,
+       "last10": 2.9194631705830445,
+       "last10_rank": 17
+      },
+      "gs": {
+       "value": -0.24685652069962752,
+       "rank": 28,
+       "last10": -0.18053682941695567,
+       "last10_rank": 19
+      },
+      "gne": {
+       "value": 2.9714285714285715,
+       "rank": 17,
+       "last10": 3.1,
+       "last10_rank": 19
+      }
+     }
+    },
+    "UTA": {
+     "rank": 12,
+     "score": 2.8768614421768093,
+     "lo": 2.552263208722712,
+     "hi": 3.190520899552862,
+     "cols": {
+      "sog": {
+       "value": 25.71794871794872,
+       "rank": 8,
+       "last10": 27.2,
+       "last10_rank": 17
+      },
+      "hq": {
+       "value": 4.82051282051282,
+       "rank": 10,
+       "last10": 5.2,
+       "last10_rank": 17
+      },
+      "x5": {
+       "value": 1.8528844392144117,
+       "rank": 5,
+       "last10": 2.0537386343457005,
+       "last10_rank": 13
+      },
+      "xa": {
+       "value": 2.684641650691733,
+       "rank": 7,
+       "last10": 2.8572858688307514,
+       "last10_rank": 15
+      },
+      "gs": {
+       "value": -0.39228142623134427,
+       "rank": 30,
+       "last10": 0.05728586883075097,
+       "last10_rank": 14
+      },
+      "gne": {
+       "value": 3.076923076923077,
+       "rank": 22,
+       "last10": 2.8,
+       "last10_rank": 14
+      }
+     }
+    },
+    "MTL": {
+     "rank": 13,
+     "score": 2.8862978430623327,
+     "lo": 2.5710686070079736,
+     "hi": 3.2085284534670455,
+     "cols": {
+      "sog": {
+       "value": 27.289473684210527,
+       "rank": 15,
+       "last10": 27.1,
+       "last10_rank": 16
+      },
+      "hq": {
+       "value": 5.7894736842105265,
+       "rank": 24,
+       "last10": 4.8,
+       "last10_rank": 9
+      },
+      "x5": {
+       "value": 1.9670559961385916,
+       "rank": 12,
+       "last10": 1.8642527815936567,
+       "last10_rank": 7
+      },
+      "xa": {
+       "value": 3.0148174033609783,
+       "rank": 17,
+       "last10": 2.8777678002856217,
+       "last10_rank": 16
+      },
+      "gs": {
+       "value": 0.14639635072939958,
+       "rank": 11,
+       "last10": 0.0777678002856221,
+       "last10_rank": 13
+      },
+      "gne": {
+       "value": 2.8684210526315788,
+       "rank": 13,
+       "last10": 2.8,
+       "last10_rank": 14
+      }
+     }
+    },
+    "NYR": {
+     "rank": 14,
+     "score": 2.9193231100193056,
+     "lo": 2.602466056715029,
+     "hi": 3.2360496140855615,
+     "cols": {
+      "sog": {
+       "value": 27.789473684210527,
+       "rank": 19,
+       "last10": 30.4,
+       "last10_rank": 25
+      },
+      "hq": {
+       "value": 5.631578947368421,
+       "rank": 21,
+       "last10": 7.6,
+       "last10_rank": 31
+      },
+      "x5": {
+       "value": 2.024072330257725,
+       "rank": 15,
+       "last10": 2.1898795478879824,
+       "last10_rank": 20
+      },
+      "xa": {
+       "value": 3.0040097598207525,
+       "rank": 16,
+       "last10": 3.650675509467855,
+       "last10_rank": 29
+      },
+      "gs": {
+       "value": 0.13558870718917349,
+       "rank": 12,
+       "last10": -0.24932449053214417,
+       "last10_rank": 23
+      },
+      "gne": {
+       "value": 2.8684210526315788,
+       "rank": 13,
+       "last10": 3.9,
+       "last10_rank": 29
+      }
+     }
+    },
+    "FLA": {
+     "rank": 15,
+     "score": 2.92670569317134,
+     "lo": 2.6147782827512724,
+     "hi": 3.249647927465801,
+     "cols": {
+      "sog": {
+       "value": 26.18918918918919,
+       "rank": 11,
+       "last10": 28.8,
+       "last10_rank": 22
+      },
+      "hq": {
+       "value": 5.972972972972973,
+       "rank": 27,
+       "last10": 6.3,
+       "last10_rank": 27
+      },
+      "x5": {
+       "value": 1.9344862897025288,
+       "rank": 10,
+       "last10": 2.2982458947081965,
+       "last10_rank": 25
+      },
+      "xa": {
+       "value": 3.038034996665249,
+       "rank": 20,
+       "last10": 3.3364538218800717,
+       "last10_rank": 26
+      },
+      "gs": {
+       "value": 0.28127823990849243,
+       "rank": 5,
+       "last10": 0.5364538218800723,
+       "last10_rank": 5
+      },
+      "gne": {
+       "value": 2.7567567567567566,
+       "rank": 11,
+       "last10": 2.8,
+       "last10_rank": 14
+      }
+     }
+    },
+    "NSH": {
+     "rank": 16,
+     "score": 2.9363563691209937,
+     "lo": 2.6224468449517913,
+     "hi": 3.257238802621984,
+     "cols": {
+      "sog": {
+       "value": 28.81081081081081,
+       "rank": 23,
+       "last10": 26.1,
+       "last10_rank": 12
+      },
+      "hq": {
+       "value": 5.054054054054054,
+       "rank": 13,
+       "last10": 5.0,
+       "last10_rank": 13
+      },
+      "x5": {
+       "value": 2.2764346324811147,
+       "rank": 25,
+       "last10": 2.1224521304737887,
+       "last10_rank": 17
+      },
+      "xa": {
+       "value": 3.0162794347671698,
+       "rank": 18,
+       "last10": 2.683911524916914,
+       "last10_rank": 8
+      },
+      "gs": {
+       "value": 0.15141456990230498,
+       "rank": 10,
+       "last10": -0.2160884750830861,
+       "last10_rank": 20
+      },
+      "gne": {
+       "value": 2.864864864864865,
+       "rank": 12,
+       "last10": 2.9,
+       "last10_rank": 17
+      }
+     }
+    },
+    "DET": {
+     "rank": 17,
+     "score": 2.939382183986608,
+     "lo": 2.6225973394149524,
+     "hi": 3.2587060271145525,
+     "cols": {
+      "sog": {
+       "value": 24.91891891891892,
+       "rank": 3,
+       "last10": 23.6,
+       "last10_rank": 4
+      },
+      "hq": {
+       "value": 5.378378378378378,
+       "rank": 19,
+       "last10": 5.4,
+       "last10_rank": 21
+      },
+      "x5": {
+       "value": 2.153737500071817,
+       "rank": 20,
+       "last10": 2.2113816956555032,
+       "last10_rank": 21
+      },
+      "xa": {
+       "value": 2.909841126158988,
+       "rank": 13,
+       "last10": 2.8092088672881506,
+       "last10_rank": 14
+      },
+      "gs": {
+       "value": 0.017949234267095656,
+       "rank": 17,
+       "last10": -0.6907911327118492,
+       "last10_rank": 29
+      },
+      "gne": {
+       "value": 2.891891891891892,
+       "rank": 15,
+       "last10": 3.5,
+       "last10_rank": 23
+      }
+     }
+    },
+    "PHI": {
+     "rank": 18,
+     "score": 2.9454334855028628,
+     "lo": 2.6295558410190782,
+     "hi": 3.26043919013859,
+     "cols": {
+      "sog": {
+       "value": 27.333333333333332,
+       "rank": 16,
+       "last10": 26.9,
+       "last10_rank": 15
+      },
+      "hq": {
+       "value": 5.230769230769231,
+       "rank": 16,
+       "last10": 4.1,
+       "last10_rank": 3
+      },
+      "x5": {
+       "value": 2.1622365384843216,
+       "rank": 21,
+       "last10": 2.100967378187092,
+       "last10_rank": 15
+      },
+      "xa": {
+       "value": 2.929608545404251,
+       "rank": 14,
+       "last10": 2.478191405250524,
+       "last10_rank": 4
+      },
+      "gs": {
+       "value": -0.0703914545957487,
+       "rank": 21,
+       "last10": 0.07819140525052423,
+       "last10_rank": 12
+      },
+      "gne": {
+       "value": 3.0,
+       "rank": 18,
+       "last10": 2.4,
+       "last10_rank": 6
+      }
+     }
+    },
+    "NYI": {
+     "rank": 19,
+     "score": 2.9522250239160077,
+     "lo": 2.635073428599862,
+     "hi": 3.28605713545306,
+     "cols": {
+      "sog": {
+       "value": 29.324324324324323,
+       "rank": 24,
+       "last10": 31.5,
+       "last10_rank": 27
+      },
+      "hq": {
+       "value": 6.1891891891891895,
+       "rank": 30,
+       "last10": 5.9,
+       "last10_rank": 25
+      },
+      "x5": {
+       "value": 2.2784855601416196,
+       "rank": 26,
+       "last10": 2.22504501355758,
+       "last10_rank": 22
+      },
+      "xa": {
+       "value": 3.308516841759198,
+       "rank": 28,
+       "last10": 3.447770111123707,
+       "last10_rank": 27
+      },
+      "gs": {
+       "value": 0.7139222471646031,
+       "rank": 1,
+       "last10": 0.9477701111237071,
+       "last10_rank": 3
+      },
+      "gne": {
+       "value": 2.5945945945945947,
+       "rank": 5,
+       "last10": 2.5,
+       "last10_rank": 8
+      }
+     }
+    },
+    "PIT": {
+     "rank": 20,
+     "score": 2.9962908689585057,
+     "lo": 2.6757387531514887,
+     "hi": 3.308184668661837,
+     "cols": {
+      "sog": {
+       "value": 27.783783783783782,
+       "rank": 18,
+       "last10": 28.3,
+       "last10_rank": 20
+      },
+      "hq": {
+       "value": 5.162162162162162,
+       "rank": 15,
+       "last10": 3.7,
+       "last10_rank": 2
+      },
+      "x5": {
+       "value": 2.110137572025301,
+       "rank": 18,
+       "last10": 2.020148768981772,
+       "last10_rank": 10
+      },
+      "xa": {
+       "value": 2.930890658581898,
+       "rank": 15,
+       "last10": 2.6872010379198663,
+       "last10_rank": 10
+      },
+      "gs": {
+       "value": -0.20424447655323705,
+       "rank": 26,
+       "last10": -0.012798962080133425,
+       "last10_rank": 17
+      },
+      "gne": {
+       "value": 3.135135135135135,
+       "rank": 25,
+       "last10": 2.7,
+       "last10_rank": 10
+      }
+     }
+    },
+    "CBJ": {
+     "rank": 21,
+     "score": 3.0178599895774556,
+     "lo": 2.7019592093213483,
+     "hi": 3.3336203943697544,
+     "cols": {
+      "sog": {
+       "value": 28.27777777777778,
+       "rank": 21,
+       "last10": 28.2,
+       "last10_rank": 19
+      },
+      "hq": {
+       "value": 5.638888888888889,
+       "rank": 22,
+       "last10": 5.3,
+       "last10_rank": 20
+      },
+      "x5": {
+       "value": 2.3114562449483453,
+       "rank": 27,
+       "last10": 2.3889826380475334,
+       "last10_rank": 28
+      },
+      "xa": {
+       "value": 3.1052870885310533,
+       "rank": 22,
+       "last10": 2.9550655407706294,
+       "last10_rank": 19
+      },
+      "gs": {
+       "value": 0.049731532975497456,
+       "rank": 16,
+       "last10": -0.5449344592293703,
+       "last10_rank": 28
+      },
+      "gne": {
+       "value": 3.0555555555555554,
+       "rank": 21,
+       "last10": 3.5,
+       "last10_rank": 23
+      }
+     }
+    },
+    "STL": {
+     "rank": 22,
+     "score": 3.025466268829788,
+     "lo": 2.7109464539901253,
+     "hi": 3.3405925550276514,
+     "cols": {
+      "sog": {
+       "value": 30.358974358974358,
+       "rank": 30,
+       "last10": 33.2,
+       "last10_rank": 30
+      },
+      "hq": {
+       "value": 5.82051282051282,
+       "rank": 25,
+       "last10": 6.4,
+       "last10_rank": 28
+      },
+      "x5": {
+       "value": 2.1990825530890894,
+       "rank": 23,
+       "last10": 2.276004793023058,
+       "last10_rank": 23
+      },
+      "xa": {
+       "value": 3.133084896020344,
+       "rank": 23,
+       "last10": 3.495578757963159,
+       "last10_rank": 28
+      },
+      "gs": {
+       "value": 0.05616181909726708,
+       "rank": 15,
+       "last10": -0.004421242036840622,
+       "last10_rank": 16
+      },
+      "gne": {
+       "value": 3.076923076923077,
+       "rank": 22,
+       "last10": 3.5,
+       "last10_rank": 23
+      }
+     }
+    },
+    "BOS": {
+     "rank": 23,
+     "score": 3.038174246646019,
+     "lo": 2.7180427699878233,
+     "hi": 3.3578722239975214,
+     "cols": {
+      "sog": {
+       "value": 28.594594594594593,
+       "rank": 22,
+       "last10": 31.3,
+       "last10_rank": 26
+      },
+      "hq": {
+       "value": 5.783783783783784,
+       "rank": 23,
+       "last10": 6.8,
+       "last10_rank": 29
+      },
+      "x5": {
+       "value": 2.104675928708605,
+       "rank": 17,
+       "last10": 2.5248470125792357,
+       "last10_rank": 30
+      },
+      "xa": {
+       "value": 3.170278198535644,
+       "rank": 24,
+       "last10": 3.7081396273730363,
+       "last10_rank": 30
+      },
+      "gs": {
+       "value": 0.17027819853564397,
+       "rank": 9,
+       "last10": -0.29186037262696424,
+       "last10_rank": 24
+      },
+      "gne": {
+       "value": 3.0,
+       "rank": 18,
+       "last10": 4.0,
+       "last10_rank": 30
+      }
+     }
+    },
+    "TOR": {
+     "rank": 24,
+     "score": 3.072030197977064,
+     "lo": 2.7532648225089744,
+     "hi": 3.3861905779861448,
+     "cols": {
+      "sog": {
+       "value": 29.58974358974359,
+       "rank": 26,
+       "last10": 31.5,
+       "last10_rank": 27
+      },
+      "hq": {
+       "value": 4.6923076923076925,
+       "rank": 5,
+       "last10": 4.7,
+       "last10_rank": 7
+      },
+      "x5": {
+       "value": 2.0808545343347666,
+       "rank": 16,
+       "last10": 2.0859186071226468,
+       "last10_rank": 14
+      },
+      "xa": {
+       "value": 3.095814937777993,
+       "rank": 21,
+       "last10": 3.2305070629650503,
+       "last10_rank": 25
+      },
+      "gs": {
+       "value": -0.03239019042713529,
+       "rank": 19,
+       "last10": 0.030507062965050125,
+       "last10_rank": 15
+      },
+      "gne": {
+       "value": 3.128205128205128,
+       "rank": 24,
+       "last10": 3.2,
+       "last10_rank": 22
+      }
+     }
+    },
+    "WPG": {
+     "rank": 25,
+     "score": 3.1026622420333396,
+     "lo": 2.789501698621457,
+     "hi": 3.42630908138314,
+     "cols": {
+      "sog": {
+       "value": 29.41025641025641,
+       "rank": 25,
+       "last10": 33.9,
+       "last10_rank": 31
+      },
+      "hq": {
+       "value": 5.9743589743589745,
+       "rank": 28,
+       "last10": 7.5,
+       "last10_rank": 30
+      },
+      "x5": {
+       "value": 2.319422840373588,
+       "rank": 29,
+       "last10": 2.845221114743151,
+       "last10_rank": 31
+      },
+      "xa": {
+       "value": 3.323526877455636,
+       "rank": 29,
+       "last10": 3.9686935149031113,
+       "last10_rank": 31
+      },
+      "gs": {
+       "value": 0.3235268774556363,
+       "rank": 4,
+       "last10": 1.0686935149031107,
+       "last10_rank": 2
+      },
+      "gne": {
+       "value": 3.0,
+       "rank": 18,
+       "last10": 2.9,
+       "last10_rank": 17
+      }
+     }
+    },
+    "BUF": {
+     "rank": 26,
+     "score": 3.1607129483334493,
+     "lo": 2.8454591759100056,
+     "hi": 3.4779163111087956,
+     "cols": {
+      "sog": {
+       "value": 27.7027027027027,
+       "rank": 17,
+       "last10": 27.5,
+       "last10_rank": 18
+      },
+      "hq": {
+       "value": 6.0,
+       "rank": 29,
+       "last10": 6.2,
+       "last10_rank": 26
+      },
+      "x5": {
+       "value": 2.1681206896019716,
+       "rank": 22,
+       "last10": 2.355125693774272,
+       "last10_rank": 27
+      },
+      "xa": {
+       "value": 3.2100202714048387,
+       "rank": 25,
+       "last10": 3.1867779442353448,
+       "last10_rank": 23
+      },
+      "gs": {
+       "value": 0.07488513626970301,
+       "rank": 14,
+       "last10": 0.4867779442353447,
+       "last10_rank": 7
+      },
+      "gne": {
+       "value": 3.135135135135135,
+       "rank": 25,
+       "last10": 2.7,
+       "last10_rank": 10
+      }
+     }
+    },
+    "ANA": {
+     "rank": 27,
+     "score": 3.2217425535200253,
+     "lo": 2.8905021363819094,
+     "hi": 3.5334281362513362,
+     "cols": {
+      "sog": {
+       "value": 25.384615384615383,
+       "rank": 6,
+       "last10": 23.9,
+       "last10_rank": 5
+      },
+      "hq": {
+       "value": 5.948717948717949,
+       "rank": 26,
+       "last10": 5.6,
+       "last10_rank": 24
+      },
+      "x5": {
+       "value": 2.2344882924097047,
+       "rank": 24,
+       "last10": 2.102427230756601,
+       "last10_rank": 16
+      },
+      "xa": {
+       "value": 3.032718408855018,
+       "rank": 19,
+       "last10": 2.7039870503547077,
+       "last10_rank": 11
+      },
+      "gs": {
+       "value": -0.4544610783244696,
+       "rank": 31,
+       "last10": -0.39601294964529243,
+       "last10_rank": 25
+      },
+      "gne": {
+       "value": 3.4871794871794872,
+       "rank": 30,
+       "last10": 3.1,
+       "last10_rank": 19
+      }
+     }
+    },
+    "CHI": {
+     "rank": 28,
+     "score": 3.2384150462495347,
+     "lo": 2.9147397707273703,
+     "hi": 3.5526985562698274,
+     "cols": {
+      "sog": {
+       "value": 30.0,
+       "rank": 28,
+       "last10": 28.5,
+       "last10_rank": 21
+      },
+      "hq": {
+       "value": 5.305555555555555,
+       "rank": 17,
+       "last10": 4.4,
+       "last10_rank": 5
+      },
+      "x5": {
+       "value": 2.3156516320966087,
+       "rank": 28,
+       "last10": 2.1550077706811397,
+       "last10_rank": 19
+      },
+      "xa": {
+       "value": 3.239992678780834,
+       "rank": 26,
+       "last10": 3.000375398245495,
+       "last10_rank": 21
+      },
+      "gs": {
+       "value": -0.23222954344138802,
+       "rank": 27,
+       "last10": -0.49962460175450507,
+       "last10_rank": 27
+      },
+      "gne": {
+       "value": 3.4722222222222223,
+       "rank": 28,
+       "last10": 3.5,
+       "last10_rank": 23
+      }
+     },
+     "why": "The most 5-on-5 goals allowed per game in the league, on chances that rank 28th. The penalty kill has been good: 8th at 80.4%."
+    },
+    "SJS": {
+     "rank": 29,
+     "score": 3.3262704239880483,
+     "lo": 3.002320007150122,
+     "hi": 3.6416518017568476,
+     "cols": {
+      "sog": {
+       "value": 30.175,
+       "rank": 29,
+       "last10": 29.1,
+       "last10_rank": 24
+      },
+      "hq": {
+       "value": 5.625,
+       "rank": 20,
+       "last10": 4.9,
+       "last10_rank": 12
+      },
+      "x5": {
+       "value": 2.148229144680421,
+       "rank": 19,
+       "last10": 1.8799017100444657,
+       "last10_rank": 8
+      },
+      "xa": {
+       "value": 3.333651748833418,
+       "rank": 30,
+       "last10": 2.7986364674757773,
+       "last10_rank": 13
+      },
+      "gs": {
+       "value": -0.06634825116658147,
+       "rank": 20,
+       "last10": -0.7013635325242227,
+       "last10_rank": 30
+      },
+      "gne": {
+       "value": 3.4,
+       "rank": 27,
+       "last10": 3.5,
+       "last10_rank": 23
+      }
+     },
+     "why": "The penalty kill ranks 30th at 68.7%, and it allowed 12 goals on 29 chances over the last 10 games. At 5-on-5, San Jose is closer to the middle."
+    },
+    "SEA": {
+     "rank": 30,
+     "score": 3.328890387931343,
+     "lo": 3.001361978199239,
+     "hi": 3.6448637071116834,
+     "cols": {
+      "sog": {
+       "value": 30.666666666666668,
+       "rank": 32,
+       "last10": 34.1,
+       "last10_rank": 32
+      },
+      "hq": {
+       "value": 5.361111111111111,
+       "rank": 18,
+       "last10": 4.8,
+       "last10_rank": 9
+      },
+      "x5": {
+       "value": 2.3441529287029996,
+       "rank": 30,
+       "last10": 2.4566017385120116,
+       "last10_rank": 29
+      },
+      "xa": {
+       "value": 3.2850689493102645,
+       "rank": 27,
+       "last10": 3.2106804621597655,
+       "last10_rank": 24
+      },
+      "gs": {
+       "value": -0.27048660624529103,
+       "rank": 29,
+       "last10": -1.1893195378402346,
+       "last10_rank": 31
+      },
+      "gne": {
+       "value": 3.5555555555555554,
+       "rank": 31,
+       "last10": 4.4,
+       "last10_rank": 32
+      }
+     },
+     "why": "Nobody allows more shots. Joey Daccord has given up about 7 more goals than expected, and the penalty kill ranks 31st at 68.0%."
+    },
+    "CGY": {
+     "rank": 31,
+     "score": 3.3746247271380216,
+     "lo": 3.051530779020741,
+     "hi": 3.6905228865749926,
+     "cols": {
+      "sog": {
+       "value": 30.394736842105264,
+       "rank": 31,
+       "last10": 32.5,
+       "last10_rank": 29
+      },
+      "hq": {
+       "value": 6.2368421052631575,
+       "rank": 32,
+       "last10": 8.0,
+       "last10_rank": 32
+      },
+      "x5": {
+       "value": 2.4593338498427486,
+       "rank": 32,
+       "last10": 2.952113268704651,
+       "last10_rank": 32
+      },
+      "xa": {
+       "value": 3.3995150590966277,
+       "rank": 32,
+       "last10": 4.0704165411500455,
+       "last10_rank": 32
+      },
+      "gs": {
+       "value": -0.07416915142968847,
+       "rank": 22,
+       "last10": -0.22958345884995385,
+       "last10_rank": 21
+      },
+      "gne": {
+       "value": 3.473684210526316,
+       "rank": 29,
+       "last10": 4.3,
+       "last10_rank": 31
+      }
+     },
+     "why": "The most high-quality chances allowed in the league. Jake Middleton and Zach Whitecloud allow the most expected goals of the 34 pairs with 300 minutes together at 5-on-5."
+    },
+    "VAN": {
+     "rank": 32,
+     "score": 3.48781141553397,
+     "lo": 3.149103675349419,
+     "hi": 3.8005851067722505,
+     "cols": {
+      "sog": {
+       "value": 29.692307692307693,
+       "rank": 27,
+       "last10": 25.2,
+       "last10_rank": 7
+      },
+      "hq": {
+       "value": 6.205128205128205,
+       "rank": 31,
+       "last10": 4.8,
+       "last10_rank": 9
+      },
+      "x5": {
+       "value": 2.4232170229453187,
+       "rank": 31,
+       "last10": 2.1240833301801136,
+       "last10_rank": 18
+      },
+      "xa": {
+       "value": 3.356452281362683,
+       "rank": 31,
+       "last10": 2.636831593803162,
+       "last10_rank": 7
+      },
+      "gs": {
+       "value": -0.5666246417142405,
+       "rank": 32,
+       "last10": -0.46316840619683797,
+       "last10_rank": 26
+      },
+      "gne": {
+       "value": 3.923076923076923,
+       "rank": 32,
+       "last10": 3.1,
+       "last10_rank": 19
+      }
+     },
+     "why": "The penalty kill is last at 58.0%, with 47 goals allowed on 112 chances. Kevin Lankinen has given up 15 more goals than expected in 15 games."
+    }
+   },
+   "close": [
+    "Spots 4 to 7 are nearly even.",
+    "Chicago and Anaheim are nearly even for 28th."
+   ]
+  },
+  "offense": {
+   "higher": {
+    "sog": true,
+    "hq": true,
+    "x5": true,
+    "xa": true,
+    "fin": true,
+    "gne": true
+   },
+   "average": {
+    "sog": 27.462681245721107,
+    "hq": 5.322738600104118,
+    "x5": 2.083655325628257,
+    "xa": 2.9809207328763243,
+    "fin": -0.021247918034681755,
+    "gne": 2.9596728148416425
+   },
+   "score_average": 2.9596728148416425,
+   "teams": {
+    "CAR": {
+     "rank": 1,
+     "score": 3.6204287341144727,
+     "lo": 3.316136304820688,
+     "hi": 3.9165694102449726,
+     "cols": {
+      "sog": {
+       "value": 33.97222222222222,
+       "rank": 1,
+       "last10": 35.2,
+       "last10_rank": 1
+      },
+      "hq": {
+       "value": 7.166666666666667,
+       "rank": 1,
+       "last10": 7.2,
+       "last10_rank": 1
+      },
+      "x5": {
+       "value": 2.7190158891336225,
+       "rank": 1,
+       "last10": 2.81076237838046,
+       "last10_rank": 1
+      },
+      "xa": {
+       "value": 3.8538239444062135,
+       "rank": 1,
+       "last10": 3.9811604827995133,
+       "last10_rank": 1
+      },
+      "fin": {
+       "value": -0.04826838885065868,
+       "rank": 15,
+       "last10": -0.28116048279951383,
+       "last10_rank": 25
+      },
+      "gne": {
+       "value": 3.8055555555555554,
+       "rank": 1,
+       "last10": 3.7,
+       "last10_rank": 3
+      }
+     },
+     "why": "First per game in shots, high-quality chances and 5-on-5 goals. The finishing is ordinary; Carolina just creates more than anyone. Sebastian Aho has 19 goals."
+    },
+    "COL": {
+     "rank": 2,
+     "score": 3.3153899726719516,
+     "lo": 3.0165035690576034,
+     "hi": 3.6115376163050863,
+     "cols": {
+      "sog": {
+       "value": 31.416666666666668,
+       "rank": 2,
+       "last10": 34.2,
+       "last10_rank": 2
+      },
+      "hq": {
+       "value": 5.972222222222222,
+       "rank": 4,
+       "last10": 6.8,
+       "last10_rank": 2
+      },
+      "x5": {
+       "value": 2.2854995580470225,
+       "rank": 4,
+       "last10": 2.4787897369387752,
+       "last10_rank": 5
+      },
+      "xa": {
+       "value": 3.3100543042163033,
+       "rank": 4,
+       "last10": 3.493926175714641,
+       "last10_rank": 2
+      },
+      "fin": {
+       "value": 0.27327902911703006,
+       "rank": 5,
+       "last10": -0.593926175714641,
+       "last10_rank": 29
+      },
+      "gne": {
+       "value": 3.5833333333333335,
+       "rank": 3,
+       "last10": 2.9,
+       "last10_rank": 15
+      }
+     },
+     "why": "Second in shots, and Artturi Lehkonen's 21 goals are tied for 6th in the league. The finishing has gone cold: 29th against expected over the last 10 games."
+    },
+    "NJD": {
+     "rank": 3,
+     "score": 3.289064316018191,
+     "lo": 2.993934395205714,
+     "hi": 3.5803422967885474,
+     "cols": {
+      "sog": {
+       "value": 31.289473684210527,
+       "rank": 3,
+       "last10": 27.6,
+       "last10_rank": 17
+      },
+      "hq": {
+       "value": 5.631578947368421,
+       "rank": 9,
+       "last10": 5.6,
+       "last10_rank": 12
+      },
+      "x5": {
+       "value": 2.3000015629044555,
+       "rank": 3,
+       "last10": 2.080012578536638,
+       "last10_rank": 18
+      },
+      "xa": {
+       "value": 3.293998225433019,
+       "rank": 5,
+       "last10": 2.9867317549572974,
+       "last10_rank": 16
+      },
+      "fin": {
+       "value": 0.3112649324617182,
+       "rank": 4,
+       "last10": 1.2132682450427028,
+       "last10_rank": 2
+      },
+      "gne": {
+       "value": 3.6052631578947367,
+       "rank": 2,
+       "last10": 4.2,
+       "last10_rank": 1
+      }
+     },
+     "why": "The most 5-on-5 goals in the league over the last 10 games, with 34. Connor Brown, Timo Meier and Jack Hughes lead the 43 lines with 150 minutes in expected goals per minute."
+    },
+    "WSH": {
+     "rank": 4,
+     "score": 3.275979088949058,
+     "lo": 2.969122403352841,
+     "hi": 3.5713208329415522,
+     "cols": {
+      "sog": {
+       "value": 28.91176470588235,
+       "rank": 7,
+       "last10": 28.1,
+       "last10_rank": 13
+      },
+      "hq": {
+       "value": 6.411764705882353,
+       "rank": 2,
+       "last10": 5.3,
+       "last10_rank": 18
+      },
+      "x5": {
+       "value": 2.531849604246374,
+       "rank": 2,
+       "last10": 2.5994212079189722,
+       "last10_rank": 2
+      },
+      "xa": {
+       "value": 3.3332184189698486,
+       "rank": 2,
+       "last10": 3.2141824517862565,
+       "last10_rank": 8
+      },
+      "fin": {
+       "value": 0.04913452220662228,
+       "rank": 11,
+       "last10": 0.08581754821374318,
+       "last10_rank": 14
+      },
+      "gne": {
+       "value": 3.3823529411764706,
+       "rank": 5,
+       "last10": 3.3,
+       "last10_rank": 9
+      }
+     },
+     "why": "Second in high-quality chances. Boone Jenner and Cole Hutson are each more than 5 goals above expected, while Alex Ovechkin is 6 below."
+    },
+    "UTA": {
+     "rank": 5,
+     "score": 3.1719718623354995,
+     "lo": 2.882978578563191,
+     "hi": 3.4600027185363453,
+     "cols": {
+      "sog": {
+       "value": 28.53846153846154,
+       "rank": 9,
+       "last10": 26.8,
+       "last10_rank": 21
+      },
+      "hq": {
+       "value": 5.615384615384615,
+       "rank": 10,
+       "last10": 4.7,
+       "last10_rank": 25
+      },
+      "x5": {
+       "value": 2.2760873564414217,
+       "rank": 5,
+       "last10": 1.9313455901975598,
+       "last10_rank": 27
+      },
+      "xa": {
+       "value": 3.316758471168097,
+       "rank": 3,
+       "last10": 2.9382413073427482,
+       "last10_rank": 19
+      },
+      "fin": {
+       "value": -0.29111744552707153,
+       "rank": 29,
+       "last10": -0.4382413073427484,
+       "last10_rank": 27
+      },
+      "gne": {
+       "value": 3.0256410256410255,
+       "rank": 13,
+       "last10": 2.5,
+       "last10_rank": 26
+      }
+     },
+     "why": "Third in expected goals, but 29th in turning them into goals. Logan Cooley has 18 goals. Barrett Hayton has 5 on shots worth about 10."
+    },
+    "VGK": {
+     "rank": 6,
+     "score": 3.1329701190284704,
+     "lo": 2.8422039085059048,
+     "hi": 3.423621081009117,
+     "cols": {
+      "sog": {
+       "value": 29.05263157894737,
+       "rank": 5,
+       "last10": 29.1,
+       "last10_rank": 11
+      },
+      "hq": {
+       "value": 6.2368421052631575,
+       "rank": 3,
+       "last10": 5.4,
+       "last10_rank": 15
+      },
+      "x5": {
+       "value": 2.102000420340105,
+       "rank": 16,
+       "last10": 2.070704340719874,
+       "last10_rank": 19
+      },
+      "xa": {
+       "value": 3.2423531227458406,
+       "rank": 6,
+       "last10": 3.172637108088174,
+       "last10_rank": 11
+      },
+      "fin": {
+       "value": -0.13708996485110372,
+       "rank": 22,
+       "last10": -0.2726371080881738,
+       "last10_rank": 24
+      },
+      "gne": {
+       "value": 3.1052631578947367,
+       "rank": 11,
+       "last10": 2.9,
+       "last10_rank": 15
+      }
+     }
+    },
+    "FLA": {
+     "rank": 7,
+     "score": 3.079047695416625,
+     "lo": 2.7905399818834566,
+     "hi": 3.3697529365643932,
+     "cols": {
+      "sog": {
+       "value": 28.945945945945947,
+       "rank": 6,
+       "last10": 29.7,
+       "last10_rank": 9
+      },
+      "hq": {
+       "value": 5.216216216216216,
+       "rank": 20,
+       "last10": 6.6,
+       "last10_rank": 3
+      },
+      "x5": {
+       "value": 1.8767090606608783,
+       "rank": 26,
+       "last10": 2.383307375308266,
+       "last10_rank": 8
+      },
+      "xa": {
+       "value": 3.1023266650489068,
+       "rank": 8,
+       "last10": 3.3924139628862404,
+       "last10_rank": 3
+      },
+      "fin": {
+       "value": 0.0598354971132555,
+       "rank": 10,
+       "last10": 0.30758603711375987,
+       "last10_rank": 6
+      },
+      "gne": {
+       "value": 3.1621621621621623,
+       "rank": 8,
+       "last10": 3.7,
+       "last10_rank": 3
+      }
+     }
+    },
+    "BUF": {
+     "rank": 8,
+     "score": 3.0553306268294427,
+     "lo": 2.7658161548477347,
+     "hi": 3.3428767771514254,
+     "cols": {
+      "sog": {
+       "value": 27.054054054054053,
+       "rank": 18,
+       "last10": 27.3,
+       "last10_rank": 18
+      },
+      "hq": {
+       "value": 5.297297297297297,
+       "rank": 17,
+       "last10": 5.9,
+       "last10_rank": 7
+      },
+      "x5": {
+       "value": 2.158869388516963,
+       "rank": 10,
+       "last10": 2.488477530559203,
+       "last10_rank": 4
+      },
+      "xa": {
+       "value": 3.0384105193704674,
+       "rank": 12,
+       "last10": 3.2646934229686537,
+       "last10_rank": 7
+      },
+      "fin": {
+       "value": 0.06969758873764051,
+       "rank": 8,
+       "last10": 0.235306577031346,
+       "last10_rank": 7
+      },
+      "gne": {
+       "value": 3.108108108108108,
+       "rank": 10,
+       "last10": 3.5,
+       "last10_rank": 6
+      }
+     }
+    },
+    "TBL": {
+     "rank": 9,
+     "score": 3.055143313298074,
+     "lo": 2.7643633700833825,
+     "hi": 3.348565596208637,
+     "cols": {
+      "sog": {
+       "value": 28.675675675675677,
+       "rank": 8,
+       "last10": 30.1,
+       "last10_rank": 5
+      },
+      "hq": {
+       "value": 5.756756756756757,
+       "rank": 7,
+       "last10": 5.1,
+       "last10_rank": 21
+      },
+      "x5": {
+       "value": 2.2623582797532538,
+       "rank": 6,
+       "last10": 1.9684917236294688,
+       "last10_rank": 25
+      },
+      "xa": {
+       "value": 3.2005984359995447,
+       "rank": 7,
+       "last10": 3.130444284112312,
+       "last10_rank": 12
+      },
+      "fin": {
+       "value": -0.2816795170806257,
+       "rank": 28,
+       "last10": -0.8304442841123123,
+       "last10_rank": 31
+      },
+      "gne": {
+       "value": 2.918918918918919,
+       "rank": 19,
+       "last10": 2.3,
+       "last10_rank": 28
+      }
+     }
+    },
+    "ANA": {
+     "rank": 10,
+     "score": 3.030379580352048,
+     "lo": 2.7383800343553344,
+     "hi": 3.3153608756774533,
+     "cols": {
+      "sog": {
+       "value": 26.923076923076923,
+       "rank": 21,
+       "last10": 27.7,
+       "last10_rank": 15
+      },
+      "hq": {
+       "value": 5.17948717948718,
+       "rank": 22,
+       "last10": 5.4,
+       "last10_rank": 15
+      },
+      "x5": {
+       "value": 2.019447340435891,
+       "rank": 23,
+       "last10": 2.0902095444379682,
+       "last10_rank": 15
+      },
+      "xa": {
+       "value": 2.927356919275535,
+       "rank": 20,
+       "last10": 2.8969769973493307,
+       "last10_rank": 21
+      },
+      "fin": {
+       "value": 0.5085405166219003,
+       "rank": 3,
+       "last10": 0.20302300265066936,
+       "last10_rank": 8
+      },
+      "gne": {
+       "value": 3.4358974358974357,
+       "rank": 4,
+       "last10": 3.1,
+       "last10_rank": 13
+      }
+     }
+    },
+    "STL": {
+     "rank": 11,
+     "score": 3.0123842750437335,
+     "lo": 2.725266253135508,
+     "hi": 3.3013242838728725,
+     "cols": {
+      "sog": {
+       "value": 26.205128205128204,
+       "rank": 25,
+       "last10": 25.7,
+       "last10_rank": 24
+      },
+      "hq": {
+       "value": 5.512820512820513,
+       "rank": 12,
+       "last10": 6.3,
+       "last10_rank": 4
+      },
+      "x5": {
+       "value": 2.2207500820541233,
+       "rank": 8,
+       "last10": 2.2880117602960004,
+       "last10_rank": 9
+      },
+      "xa": {
+       "value": 2.9802141890450256,
+       "rank": 17,
+       "last10": 3.209506760215775,
+       "last10_rank": 9
+      },
+      "fin": {
+       "value": 0.019785810954974038,
+       "rank": 12,
+       "last10": -0.009506760215774745,
+       "last10_rank": 15
+      },
+      "gne": {
+       "value": 3.0,
+       "rank": 14,
+       "last10": 3.2,
+       "last10_rank": 11
+      }
+     }
+    },
+    "MIN": {
+     "rank": 12,
+     "score": 3.0086674858785583,
+     "lo": 2.7202698495537767,
+     "hi": 3.293168980524395,
+     "cols": {
+      "sog": {
+       "value": 29.256410256410255,
+       "rank": 4,
+       "last10": 31.7,
+       "last10_rank": 3
+      },
+      "hq": {
+       "value": 4.948717948717949,
+       "rank": 25,
+       "last10": 4.8,
+       "last10_rank": 24
+      },
+      "x5": {
+       "value": 2.139161920279731,
+       "rank": 11,
+       "last10": 2.4691029049959807,
+       "last10_rank": 6
+      },
+      "xa": {
+       "value": 3.047747905198099,
+       "rank": 11,
+       "last10": 3.268591308544115,
+       "last10_rank": 6
+      },
+      "fin": {
+       "value": 0.1060982486480551,
+       "rank": 7,
+       "last10": -0.16859130854411458,
+       "last10_rank": 20
+      },
+      "gne": {
+       "value": 3.1538461538461537,
+       "rank": 9,
+       "last10": 3.1,
+       "last10_rank": 13
+      }
+     }
+    },
+    "NSH": {
+     "rank": 13,
+     "score": 3.0066961253821254,
+     "lo": 2.7167723060611175,
+     "hi": 3.2994549615228324,
+     "cols": {
+      "sog": {
+       "value": 27.486486486486488,
+       "rank": 15,
+       "last10": 30.1,
+       "last10_rank": 5
+      },
+      "hq": {
+       "value": 5.297297297297297,
+       "rank": 17,
+       "last10": 6.1,
+       "last10_rank": 5
+      },
+      "x5": {
+       "value": 2.1066563234580844,
+       "rank": 14,
+       "last10": 2.183258833790884,
+       "last10_rank": 13
+      },
+      "xa": {
+       "value": 3.032183963132956,
+       "rank": 14,
+       "last10": 3.3648307543223646,
+       "last10_rank": 4
+      },
+      "fin": {
+       "value": -0.059210990159983004,
+       "rank": 16,
+       "last10": 0.1351692456776355,
+       "last10_rank": 12
+      },
+      "gne": {
+       "value": 2.972972972972973,
+       "rank": 15,
+       "last10": 3.5,
+       "last10_rank": 6
+      }
+     }
+    },
+    "WPG": {
+     "rank": 14,
+     "score": 3.0045427877708146,
+     "lo": 2.7178656768698035,
+     "hi": 3.2898710431522207,
+     "cols": {
+      "sog": {
+       "value": 27.205128205128204,
+       "rank": 16,
+       "last10": 27.7,
+       "last10_rank": 15
+      },
+      "hq": {
+       "value": 5.641025641025641,
+       "rank": 8,
+       "last10": 5.3,
+       "last10_rank": 18
+      },
+      "x5": {
+       "value": 2.0805039407774775,
+       "rank": 17,
+       "last10": 2.223147968581395,
+       "last10_rank": 11
+      },
+      "xa": {
+       "value": 3.0094715896611777,
+       "rank": 15,
+       "last10": 2.879000722856004,
+       "last10_rank": 22
+      },
+      "fin": {
+       "value": -0.1120356922252805,
+       "rank": 20,
+       "last10": -0.07900072285600372,
+       "last10_rank": 17
+      },
+      "gne": {
+       "value": 2.8974358974358974,
+       "rank": 20,
+       "last10": 2.8,
+       "last10_rank": 20
+      }
+     }
+    },
+    "LAK": {
+     "rank": 15,
+     "score": 2.9797697186923884,
+     "lo": 2.6870161587982526,
+     "hi": 3.275630274431122,
+     "cols": {
+      "sog": {
+       "value": 28.285714285714285,
+       "rank": 11,
+       "last10": 31.0,
+       "last10_rank": 4
+      },
+      "hq": {
+       "value": 5.514285714285714,
+       "rank": 11,
+       "last10": 5.9,
+       "last10_rank": 7
+      },
+      "x5": {
+       "value": 1.9788844099957361,
+       "rank": 24,
+       "last10": 2.1949059495678656,
+       "last10_rank": 12
+      },
+      "xa": {
+       "value": 3.033884907483094,
+       "rank": 13,
+       "last10": 3.093197906466174,
+       "last10_rank": 13
+      },
+      "fin": {
+       "value": -0.06245633605452231,
+       "rank": 18,
+       "last10": 0.5068020935338261,
+       "last10_rank": 4
+      },
+      "gne": {
+       "value": 2.9714285714285715,
+       "rank": 17,
+       "last10": 3.6,
+       "last10_rank": 5
+      }
+     }
+    },
+    "BOS": {
+     "rank": 16,
+     "score": 2.9537518359926733,
+     "lo": 2.6615250898772937,
+     "hi": 3.2451022733930177,
+     "cols": {
+      "sog": {
+       "value": 26.91891891891892,
+       "rank": 22,
+       "last10": 25.1,
+       "last10_rank": 26
+      },
+      "hq": {
+       "value": 5.405405405405405,
+       "rank": 13,
+       "last10": 5.4,
+       "last10_rank": 15
+      },
+      "x5": {
+       "value": 2.1268450742250256,
+       "rank": 12,
+       "last10": 1.9064401401894813,
+       "last10_rank": 28
+      },
+      "xa": {
+       "value": 2.90314347984393,
+       "rank": 21,
+       "last10": 2.643565847927449,
+       "last10_rank": 27
+      },
+      "fin": {
+       "value": 0.1509105742101242,
+       "rank": 6,
+       "last10": 0.15643415207255104,
+       "last10_rank": 11
+      },
+      "gne": {
+       "value": 3.054054054054054,
+       "rank": 12,
+       "last10": 2.8,
+       "last10_rank": 20
+      }
+     }
+    },
+    "PIT": {
+     "rank": 17,
+     "score": 2.951123688645934,
+     "lo": 2.660448742672893,
+     "hi": 3.2421238276636406,
+     "cols": {
+      "sog": {
+       "value": 27.864864864864863,
+       "rank": 13,
+       "last10": 27.1,
+       "last10_rank": 19
+      },
+      "hq": {
+       "value": 5.027027027027027,
+       "rank": 23,
+       "last10": 4.3,
+       "last10_rank": 30
+      },
+      "x5": {
+       "value": 2.224310013927587,
+       "rank": 7,
+       "last10": 1.9895629792836982,
+       "last10_rank": 23
+      },
+      "xa": {
+       "value": 3.0514351248885525,
+       "rank": 10,
+       "last10": 2.7396044560020423,
+       "last10_rank": 23
+      },
+      "fin": {
+       "value": -0.1865702600236884,
+       "rank": 24,
+       "last10": 0.16039554399795777,
+       "last10_rank": 10
+      },
+      "gne": {
+       "value": 2.864864864864865,
+       "rank": 21,
+       "last10": 2.9,
+       "last10_rank": 15
+      }
+     }
+    },
+    "DAL": {
+     "rank": 18,
+     "score": 2.9489621137113793,
+     "lo": 2.6549142942273947,
+     "hi": 3.2437308972315426,
+     "cols": {
+      "sog": {
+       "value": 27.055555555555557,
+       "rank": 17,
+       "last10": 30.0,
+       "last10_rank": 7
+      },
+      "hq": {
+       "value": 5.944444444444445,
+       "rank": 5,
+       "last10": 6.0,
+       "last10_rank": 6
+      },
+      "x5": {
+       "value": 2.0277039296985495,
+       "rank": 22,
+       "last10": 2.398594445637435,
+       "last10_rank": 7
+      },
+      "xa": {
+       "value": 3.056925480648298,
+       "rank": 9,
+       "last10": 3.3387616736778902,
+       "last10_rank": 5
+      },
+      "fin": {
+       "value": -0.0847032584260768,
+       "rank": 19,
+       "last10": 0.1612383263221095,
+       "last10_rank": 9
+      },
+      "gne": {
+       "value": 2.9722222222222223,
+       "rank": 16,
+       "last10": 3.5,
+       "last10_rank": 6
+      }
+     }
+    },
+    "MTL": {
+     "rank": 19,
+     "score": 2.9366175821119493,
+     "lo": 2.647054819056235,
+     "hi": 3.2280039111726926,
+     "cols": {
+      "sog": {
+       "value": 27.0,
+       "rank": 20,
+       "last10": 25.7,
+       "last10_rank": 24
+      },
+      "hq": {
+       "value": 5.2105263157894735,
+       "rank": 21,
+       "last10": 5.7,
+       "last10_rank": 11
+      },
+      "x5": {
+       "value": 2.0648884692149103,
+       "rank": 19,
+       "last10": 2.0861935697690916,
+       "last10_rank": 17
+      },
+      "xa": {
+       "value": 2.989981289856575,
+       "rank": 16,
+       "last10": 3.0103539934094585,
+       "last10_rank": 15
+      },
+      "fin": {
+       "value": -0.2268233951197328,
+       "rank": 27,
+       "last10": -0.11035399340945821,
+       "last10_rank": 18
+      },
+      "gne": {
+       "value": 2.763157894736842,
+       "rank": 23,
+       "last10": 2.9,
+       "last10_rank": 15
+      }
+     }
+    },
+    "EDM": {
+     "rank": 20,
+     "score": 2.933706541038759,
+     "lo": 2.6393093754163863,
+     "hi": 3.2225460597359707,
+     "cols": {
+      "sog": {
+       "value": 25.358974358974358,
+       "rank": 28,
+       "last10": 27.0,
+       "last10_rank": 20
+      },
+      "hq": {
+       "value": 5.358974358974359,
+       "rank": 16,
+       "last10": 5.8,
+       "last10_rank": 9
+      },
+      "x5": {
+       "value": 1.7023597330368854,
+       "rank": 31,
+       "last10": 1.859210069995045,
+       "last10_rank": 29
+      },
+      "xa": {
+       "value": 2.770682887674952,
+       "rank": 27,
+       "last10": 2.9421474489792496,
+       "last10_rank": 18
+      },
+      "fin": {
+       "value": 0.51136839437633,
+       "rank": 2,
+       "last10": -0.14214744897925016,
+       "last10_rank": 19
+      },
+      "gne": {
+       "value": 3.282051282051282,
+       "rank": 6,
+       "last10": 2.8,
+       "last10_rank": 20
+      }
+     }
+    },
+    "OTT": {
+     "rank": 21,
+     "score": 2.9094065616532214,
+     "lo": 2.620143860196234,
+     "hi": 3.200567582416477,
+     "cols": {
+      "sog": {
+       "value": 25.55263157894737,
+       "rank": 27,
+       "last10": 23.5,
+       "last10_rank": 30
+      },
+      "hq": {
+       "value": 5.7631578947368425,
+       "rank": 6,
+       "last10": 4.6,
+       "last10_rank": 27
+      },
+      "x5": {
+       "value": 2.071638199757428,
+       "rank": 18,
+       "last10": 1.932973206868643,
+       "last10_rank": 26
+      },
+      "xa": {
+       "value": 2.9425994585975994,
+       "rank": 19,
+       "last10": 2.587330434750208,
+       "last10_rank": 29
+      },
+      "fin": {
+       "value": -0.021546827018651942,
+       "rank": 13,
+       "last10": 0.11266956524979195,
+       "last10_rank": 13
+      },
+      "gne": {
+       "value": 2.9210526315789473,
+       "rank": 18,
+       "last10": 2.7,
+       "last10_rank": 24
+      }
+     }
+    },
+    "NYI": {
+     "rank": 22,
+     "score": 2.876070546383995,
+     "lo": 2.585428633411278,
+     "hi": 3.1682385668681325,
+     "cols": {
+      "sog": {
+       "value": 27.054054054054053,
+       "rank": 18,
+       "last10": 29.7,
+       "last10_rank": 9
+      },
+      "hq": {
+       "value": 5.378378378378378,
+       "rank": 14,
+       "last10": 5.5,
+       "last10_rank": 14
+      },
+      "x5": {
+       "value": 2.1609179061202584,
+       "rank": 9,
+       "last10": 2.0390230320852587,
+       "last10_rank": 20
+      },
+      "xa": {
+       "value": 2.8702874780506806,
+       "rank": 23,
+       "last10": 2.984879806678898,
+       "last10_rank": 17
+      },
+      "fin": {
+       "value": -0.05947666723986959,
+       "rank": 17,
+       "last10": -0.1848798066788982,
+       "last10_rank": 21
+      },
+      "gne": {
+       "value": 2.810810810810811,
+       "rank": 22,
+       "last10": 2.8,
+       "last10_rank": 20
+      }
+     }
+    },
+    "NYR": {
+     "rank": 23,
+     "score": 2.804026567127397,
+     "lo": 2.5141658089607057,
+     "hi": 3.0963937475956604,
+     "cols": {
+      "sog": {
+       "value": 25.710526315789473,
+       "rank": 26,
+       "last10": 23.1,
+       "last10_rank": 31
+      },
+      "hq": {
+       "value": 5.368421052631579,
+       "rank": 15,
+       "last10": 4.2,
+       "last10_rank": 31
+      },
+      "x5": {
+       "value": 2.054836853545897,
+       "rank": 21,
+       "last10": 1.6080430308769729,
+       "last10_rank": 31
+      },
+      "xa": {
+       "value": 2.8945951334735076,
+       "rank": 22,
+       "last10": 2.4427647904713337,
+       "last10_rank": 30
+      },
+      "fin": {
+       "value": -0.3156477650524553,
+       "rank": 30,
+       "last10": -0.042764790471333615,
+       "last10_rank": 16
+      },
+      "gne": {
+       "value": 2.5789473684210527,
+       "rank": 28,
+       "last10": 2.4,
+       "last10_rank": 27
+      }
+     }
+    },
+    "CBJ": {
+     "rank": 24,
+     "score": 2.79865591719881,
+     "lo": 2.5033630059025933,
+     "hi": 3.091959851526374,
+     "cols": {
+      "sog": {
+       "value": 26.86111111111111,
+       "rank": 23,
+       "last10": 26.1,
+       "last10_rank": 23
+      },
+      "hq": {
+       "value": 4.805555555555555,
+       "rank": 27,
+       "last10": 4.4,
+       "last10_rank": 28
+      },
+      "x5": {
+       "value": 2.1265596994560427,
+       "rank": 13,
+       "last10": 2.10673698326442,
+       "last10_rank": 14
+      },
+      "xa": {
+       "value": 2.801179833288179,
+       "rank": 24,
+       "last10": 2.730612722382961,
+       "last10_rank": 24
+      },
+      "fin": {
+       "value": -0.21784649995484553,
+       "rank": 26,
+       "last10": 0.4693872776170389,
+       "last10_rank": 5
+      },
+      "gne": {
+       "value": 2.5833333333333335,
+       "rank": 27,
+       "last10": 3.2,
+       "last10_rank": 11
+      }
+     }
+    },
+    "SEA": {
+     "rank": 25,
+     "score": 2.7765062753926077,
+     "lo": 2.4720235933536205,
+     "hi": 3.0770563973340175,
+     "cols": {
+      "sog": {
+       "value": 24.75,
+       "rank": 30,
+       "last10": 24.5,
+       "last10_rank": 28
+      },
+      "hq": {
+       "value": 3.9166666666666665,
+       "rank": 32,
+       "last10": 4.2,
+       "last10_rank": 31
+      },
+      "x5": {
+       "value": 1.8565016266109966,
+       "rank": 29,
+       "last10": 1.837343023723863,
+       "last10_rank": 30
+      },
+      "xa": {
+       "value": 2.529339576186639,
+       "rank": 30,
+       "last10": 2.3453307235782743,
+       "last10_rank": 31
+      },
+      "fin": {
+       "value": 0.6928826460355829,
+       "rank": 1,
+       "last10": 1.4546692764217257,
+       "last10_rank": 1
+      },
+      "gne": {
+       "value": 3.2222222222222223,
+       "rank": 7,
+       "last10": 3.8,
+       "last10_rank": 2
+      }
+     }
+    },
+    "SJS": {
+     "rank": 26,
+     "score": 2.7763400418194366,
+     "lo": 2.4926991157525094,
+     "hi": 3.0641428177563177,
+     "cols": {
+      "sog": {
+       "value": 27.5,
+       "rank": 14,
+       "last10": 27.9,
+       "last10_rank": 14
+      },
+      "hq": {
+       "value": 5.25,
+       "rank": 19,
+       "last10": 5.3,
+       "last10_rank": 18
+      },
+      "x5": {
+       "value": 1.8752042968330636,
+       "rank": 27,
+       "last10": 2.008935563469545,
+       "last10_rank": 22
+      },
+      "xa": {
+       "value": 2.799333389741448,
+       "rank": 25,
+       "last10": 2.715458882446075,
+       "last10_rank": 25
+      },
+      "fin": {
+       "value": -0.12433338974144811,
+       "rank": 21,
+       "last10": 0.5845411175539249,
+       "last10_rank": 3
+      },
+      "gne": {
+       "value": 2.675,
+       "rank": 24,
+       "last10": 3.3,
+       "last10_rank": 9
+      }
+     }
+    },
+    "PHI": {
+     "rank": 27,
+     "score": 2.755499687160035,
+     "lo": 2.4713454605500043,
+     "hi": 3.046195506509038,
+     "cols": {
+      "sog": {
+       "value": 25.025641025641026,
+       "rank": 29,
+       "last10": 26.7,
+       "last10_rank": 22
+      },
+      "hq": {
+       "value": 5.0,
+       "rank": 24,
+       "last10": 5.8,
+       "last10_rank": 9
+      },
+      "x5": {
+       "value": 1.9113883016602846,
+       "rank": 25,
+       "last10": 2.5155547526485273,
+       "last10_rank": 3
+      },
+      "xa": {
+       "value": 2.795848338101371,
+       "rank": 26,
+       "last10": 3.1919381900848487,
+       "last10_rank": 10
+      },
+      "fin": {
+       "value": -0.2061047483577812,
+       "rank": 25,
+       "last10": -0.29193819008484895,
+       "last10_rank": 26
+      },
+      "gne": {
+       "value": 2.58974358974359,
+       "rank": 26,
+       "last10": 2.9,
+       "last10_rank": 15
+      }
+     }
+    },
+    "DET": {
+     "rank": 28,
+     "score": 2.7535671532891577,
+     "lo": 2.4652029347087305,
+     "hi": 3.0516003504614435,
+     "cols": {
+      "sog": {
+       "value": 28.43243243243243,
+       "rank": 10,
+       "last10": 30.0,
+       "last10_rank": 7
+      },
+      "hq": {
+       "value": 4.945945945945946,
+       "rank": 26,
+       "last10": 4.7,
+       "last10_rank": 25
+      },
+      "x5": {
+       "value": 2.1025581999700327,
+       "rank": 15,
+       "last10": 2.0118739447204854,
+       "last10_rank": 21
+      },
+      "xa": {
+       "value": 2.9505954797805836,
+       "rank": 18,
+       "last10": 2.9127862268707823,
+       "last10_rank": 20
+      },
+      "fin": {
+       "value": -0.4911360203211241,
+       "rank": 32,
+       "last10": -0.21278622687078236,
+       "last10_rank": 23
+      },
+      "gne": {
+       "value": 2.4594594594594597,
+       "rank": 30,
+       "last10": 2.7,
+       "last10_rank": 24
+      }
+     },
+     "why": "Nobody finishes worse. Viktor Arvidsson and Alex DeBrincat have 20 goals against a goalie on shots worth about 28."
+    },
+    "TOR": {
+     "rank": 29,
+     "score": 2.72573605550599,
+     "lo": 2.439213787975744,
+     "hi": 3.0148799141915545,
+     "cols": {
+      "sog": {
+       "value": 26.692307692307693,
+       "rank": 24,
+       "last10": 24.9,
+       "last10_rank": 27
+      },
+      "hq": {
+       "value": 4.435897435897436,
+       "rank": 29,
+       "last10": 4.9,
+       "last10_rank": 22
+      },
+      "x5": {
+       "value": 1.857634129427439,
+       "rank": 28,
+       "last10": 2.0864237517650244,
+       "last10_rank": 16
+      },
+      "xa": {
+       "value": 2.684259834711768,
+       "rank": 28,
+       "last10": 2.6991610627117955,
+       "last10_rank": 26
+      },
+      "fin": {
+       "value": -0.04323419368612703,
+       "rank": 14,
+       "last10": -0.8991610627117954,
+       "last10_rank": 32
+      },
+      "gne": {
+       "value": 2.641025641025641,
+       "rank": 25,
+       "last10": 1.8,
+       "last10_rank": 32
+      }
+     },
+     "why": "Auston Matthews has 17 goals, but the team ranks 29th in high-quality chances. The power play is 2 for 19 over the last 10 games."
+    },
+    "CGY": {
+     "rank": 30,
+     "score": 2.605727716823397,
+     "lo": 2.3174718959707596,
+     "hi": 2.902958221271017,
+     "cols": {
+      "sog": {
+       "value": 27.92105263157895,
+       "rank": 12,
+       "last10": 28.3,
+       "last10_rank": 12
+      },
+      "hq": {
+       "value": 4.552631578947368,
+       "rank": 28,
+       "last10": 5.6,
+       "last10_rank": 12
+      },
+      "x5": {
+       "value": 2.062829691008079,
+       "rank": 20,
+       "last10": 2.2810545886995537,
+       "last10_rank": 10
+      },
+      "xa": {
+       "value": 2.669704367564496,
+       "rank": 29,
+       "last10": 3.05195811562018,
+       "last10_rank": 14
+      },
+      "fin": {
+       "value": -0.38023068335396926,
+       "rank": 31,
+       "last10": -0.7519581156201798,
+       "last10_rank": 30
+      },
+      "gne": {
+       "value": 2.289473684210526,
+       "rank": 32,
+       "last10": 2.3,
+       "last10_rank": 28
+      }
+     },
+     "why": "The fewest goals in the league at 2.29 a game. The power play creates the least per chance, and the finishing ranks 31st."
+    },
+    "VAN": {
+     "rank": 31,
+     "score": 2.556872196039046,
+     "lo": 2.2700065584275153,
+     "hi": 2.848847067291925,
+     "cols": {
+      "sog": {
+       "value": 23.0,
+       "rank": 31,
+       "last10": 23.8,
+       "last10_rank": 29
+      },
+      "hq": {
+       "value": 4.205128205128205,
+       "rank": 31,
+       "last10": 4.4,
+       "last10_rank": 28
+      },
+      "x5": {
+       "value": 1.6089576982104714,
+       "rank": 32,
+       "last10": 1.6062639007147397,
+       "last10_rank": 32
+      },
+      "xa": {
+       "value": 2.4445365313030747,
+       "rank": 32,
+       "last10": 2.289787069745798,
+       "last10_rank": 32
+      },
+      "fin": {
+       "value": 0.06828398151743864,
+       "rank": 9,
+       "last10": -0.189787069745798,
+       "last10_rank": 22
+      },
+      "gne": {
+       "value": 2.5128205128205128,
+       "rank": 29,
+       "last10": 2.1,
+       "last10_rank": 30
+      }
+     },
+     "why": "Last in 5-on-5 expected goals and 31st in shots. Jake DeBrusk is on injured reserve and has played 29 of 39 games."
+    },
+    "CHI": {
+     "rank": 32,
+     "score": 2.554836952062733,
+     "lo": 2.260967855340907,
+     "hi": 2.855065835019269,
+     "cols": {
+      "sog": {
+       "value": 22.88888888888889,
+       "rank": 32,
+       "last10": 22.3,
+       "last10_rank": 32
+      },
+      "hq": {
+       "value": 4.361111111111111,
+       "rank": 30,
+       "last10": 4.9,
+       "last10_rank": 22
+      },
+      "x5": {
+       "value": 1.7840414603561254,
+       "rank": 30,
+       "last10": 1.9748326845035435,
+       "last10_rank": 24
+      },
+      "xa": {
+       "value": 2.5126141871765832,
+       "rank": 31,
+       "last10": 2.5897338788896453,
+       "last10_rank": 28
+      },
+      "fin": {
+       "value": -0.15150307606547248,
+       "rank": 23,
+       "last10": -0.5897338788896457,
+       "last10_rank": 28
+      },
+      "gne": {
+       "value": 2.361111111111111,
+       "rank": 31,
+       "last10": 2.0,
+       "last10_rank": 31
+      }
+     },
+     "why": "The fewest shots and the fewest 5-on-5 goals per game in the league. Connor Bedard, on injured reserve, has played 15 of 36 games."
+    }
+   },
+   "close": [
+    "Utah and Vegas are close for 5th.",
+    "Detroit, Philadelphia, San Jose and Seattle are nearly even for 28th."
+   ]
+  },
+  "special": {
+   "higher": {
+    "xpp": true,
+    "ppf": true,
+    "pp": true,
+    "xpk": true,
+    "pks": true,
+    "pk": true
+   },
+   "average": {
+    "xpp": 22.10539435889277,
+    "ppf": 0.5508556411072298,
+    "pp": 22.65625,
+    "xpk": 77.89460564110723,
+    "pks": -0.5508556411072334,
+    "pk": 77.34375
+   },
+   "score_average": 0,
+   "teams": {
+    "DAL": {
+     "rank": 1,
+     "score": 19.36869432178986,
+     "lo": 2.1062820625729373,
+     "hi": 36.36537202779543,
+     "cols": {
+      "xpp": {
+       "value": 28.690357094695216,
+       "rank": 1,
+       "last10": 26.391503792112932,
+       "last10_rank": 6
+      },
+      "ppf": {
+       "value": -4.222271988312237,
+       "rank": 29,
+       "last10": -3.0581704587795997,
+       "last10_rank": 21
+      },
+      "pp": {
+       "value": 24.46808510638298,
+       "rank": 10,
+       "last10": 23.333333333333332,
+       "last10_rank": 16
+      },
+      "xpk": {
+       "value": 83.32644219687378,
+       "rank": 1,
+       "last10": 85.05493678625454,
+       "last10_rank": 3
+      },
+      "pks": {
+       "value": 3.1142357692279177,
+       "rank": 8,
+       "last10": -4.409775495931967,
+       "last10_rank": 20
+      },
+      "pk": {
+       "value": 86.4406779661017,
+       "rank": 2,
+       "last10": 80.64516129032258,
+       "last10_rank": 16
+      }
+     },
+     "why": "The best expected rate in the league on both sides. Jake Oettinger has allowed 10 goals while shorthanded on shots worth about 14."
+    },
+    "CAR": {
+     "rank": 2,
+     "score": 19.115060966671916,
+     "lo": 3.2313529537196497,
+     "hi": 34.82285039683292,
+     "cols": {
+      "xpp": {
+       "value": 26.334200286630505,
+       "rank": 4,
+       "last10": 28.46253129322068,
+       "last10_rank": 5
+      },
+      "ppf": {
+       "value": -0.9104714730711834,
+       "rank": 20,
+       "last10": -1.1898040204934084,
+       "last10_rank": 19
+      },
+      "pp": {
+       "value": 25.423728813559322,
+       "rank": 7,
+       "last10": 27.272727272727273,
+       "last10_rank": 11
+      },
+      "xpk": {
+       "value": 82.61863362147386,
+       "rank": 2,
+       "last10": 80.42040815984453,
+       "last10_rank": 13
+      },
+      "pks": {
+       "value": 1.4935159112364147,
+       "rank": 14,
+       "last10": 8.468480729044359,
+       "last10_rank": 4
+      },
+      "pk": {
+       "value": 84.11214953271028,
+       "rank": 3,
+       "last10": 88.88888888888889,
+       "last10_rank": 2
+      }
+     },
+     "why": "Fourth in expected power play and 2nd in expected penalty kill. Carolina has also scored 5 shorthanded goals and allowed only 2."
+    },
+    "EDM": {
+     "rank": 3,
+     "score": 13.456703452778797,
+     "lo": -2.547419474367593,
+     "hi": 29.11960502741291,
+     "cols": {
+      "xpp": {
+       "value": 25.3770060325023,
+       "rank": 6,
+       "last10": 29.21250441572735,
+       "last10_rank": 3
+      },
+      "ppf": {
+       "value": 3.8912866504245294,
+       "rank": 7,
+       "last10": -6.135581338804272,
+       "last10_rank": 26
+      },
+      "pp": {
+       "value": 29.26829268292683,
+       "rank": 3,
+       "last10": 23.076923076923077,
+       "last10_rank": 17
+      },
+      "xpk": {
+       "value": 78.33576995078357,
+       "rank": 10,
+       "last10": 76.90497779585085,
+       "last10_rank": 20
+      },
+      "pks": {
+       "value": 1.4961628223256724,
+       "rank": 13,
+       "last10": 8.280207389334336,
+       "last10_rank": 5
+      },
+      "pk": {
+       "value": 79.83193277310924,
+       "rank": 11,
+       "last10": 85.18518518518519,
+       "last10_rank": 9
+      }
+     },
+     "why": "Leon Draisaitl has 13 power play goals, 2nd in the league. Edmonton has also scored 7 shorthanded goals, tied for the most."
+    },
+    "VGK": {
+     "rank": 4,
+     "score": 11.400426439213424,
+     "lo": -4.870256288225344,
+     "hi": 27.4510579646323,
+     "cols": {
+      "xpp": {
+       "value": 26.169580618767828,
+       "rank": 5,
+       "last10": 23.614208820948193,
+       "last10_rank": 10
+      },
+      "ppf": {
+       "value": 4.082520221568306,
+       "rank": 4,
+       "last10": 5.797555884934159,
+       "last10_rank": 7
+      },
+      "pp": {
+       "value": 30.252100840336134,
+       "rank": 2,
+       "last10": 29.41176470588235,
+       "last10_rank": 4
+      },
+      "xpk": {
+       "value": 77.04345384807874,
+       "rank": 22,
+       "last10": 73.03188446201604,
+       "last10_rank": 28
+      },
+      "pks": {
+       "value": 1.2174157171386497,
+       "rank": 15,
+       "last10": 1.0421896120580385,
+       "last10_rank": 15
+      },
+      "pk": {
+       "value": 78.26086956521739,
+       "rank": 14,
+       "last10": 74.07407407407408,
+       "last10_rank": 20
+      }
+     },
+     "why": "The power play ranks 2nd at 30.3%, with 10 goals from Tomas Hertl and 8 from Victor Olofsson. Vegas is tied for the league lead with 7 shorthanded goals."
+    },
+    "FLA": {
+     "rank": 5,
+     "score": 9.536430550676807,
+     "lo": -5.49290612100579,
+     "hi": 24.570953745475883,
+     "cols": {
+      "xpp": {
+       "value": 28.685232962827794,
+       "rank": 2,
+       "last10": 29.642231830135167,
+       "last10_rank": 2
+      },
+      "ppf": {
+       "value": -3.4819809303074685,
+       "rank": 26,
+       "last10": -2.7191549070582433,
+       "last10_rank": 20
+      },
+      "pp": {
+       "value": 25.203252032520325,
+       "rank": 9,
+       "last10": 26.923076923076923,
+       "last10_rank": 13
+      },
+      "xpk": {
+       "value": 77.17668869868497,
+       "rank": 21,
+       "last10": 75.57596301617836,
+       "last10_rank": 23
+      },
+      "pks": {
+       "value": 4.641493119496843,
+       "rank": 4,
+       "last10": -4.608221080694491,
+       "last10_rank": 22
+      },
+      "pk": {
+       "value": 81.81818181818181,
+       "rank": 7,
+       "last10": 70.96774193548387,
+       "last10_rank": 22
+      }
+     },
+     "why": "Sam Reinhart's power play shots are worth 9.8 goals, the most in the league. The penalty kill has spent about 12 minutes down 5-on-3, also the most, and the score adjusts for that."
+    },
+    "NSH": {
+     "rank": 6,
+     "score": 7.070365354989577,
+     "lo": -9.415047112653802,
+     "hi": 23.490952130041876,
+     "cols": {
+      "xpp": {
+       "value": 21.26793813735282,
+       "rank": 17,
+       "last10": 22.681993774249186,
+       "last10_rank": 12
+      },
+      "ppf": {
+       "value": 2.1554852860706006,
+       "rank": 14,
+       "last10": 4.590733498478087,
+       "last10_rank": 11
+      },
+      "pp": {
+       "value": 23.423423423423422,
+       "rank": 17,
+       "last10": 27.272727272727273,
+       "last10_rank": 11
+      },
+      "xpk": {
+       "value": 82.30435660294799,
+       "rank": 3,
+       "last10": 88.07656350760483,
+       "last10_rank": 1
+      },
+      "pks": {
+       "value": 6.942955225009001,
+       "rank": 2,
+       "last10": -1.120041768474394,
+       "last10_rank": 18
+      },
+      "pk": {
+       "value": 89.24731182795699,
+       "rank": 1,
+       "last10": 86.95652173913044,
+       "last10_rank": 4
+      }
+     }
+    },
+    "NJD": {
+     "rank": 7,
+     "score": 6.943592483260589,
+     "lo": -9.373238847911118,
+     "hi": 23.157595085416986,
+     "cols": {
+      "xpp": {
+       "value": 24.545828560516465,
+       "rank": 7,
+       "last10": 20.214282994507478,
+       "last10_rank": 17
+      },
+      "ppf": {
+       "value": -3.1783071929950992,
+       "rank": 25,
+       "last10": -0.8594442848300581,
+       "last10_rank": 17
+      },
+      "pp": {
+       "value": 21.367521367521366,
+       "rank": 20,
+       "last10": 19.35483870967742,
+       "last10_rank": 24
+      },
+      "xpk": {
+       "value": 81.43345723955315,
+       "rank": 4,
+       "last10": 84.98924452465916,
+       "last10_rank": 4
+      },
+      "pks": {
+       "value": -7.520413761292275,
+       "rank": 31,
+       "last10": 1.677422142007515,
+       "last10_rank": 14
+      },
+      "pk": {
+       "value": 73.91304347826087,
+       "rank": 26,
+       "last10": 86.66666666666667,
+       "last10_rank": 6
+      }
+     }
+    },
+    "UTA": {
+     "rank": 8,
+     "score": 6.656054769755579,
+     "lo": -9.343821671073893,
+     "hi": 22.670860326113967,
+     "cols": {
+      "xpp": {
+       "value": 23.229802502773694,
+       "rank": 12,
+       "last10": 18.934554373175352,
+       "last10_rank": 21
+      },
+      "ppf": {
+       "value": 3.888841565022915,
+       "rank": 8,
+       "last10": -5.601221039842018,
+       "last10_rank": 24
+      },
+      "pp": {
+       "value": 27.11864406779661,
+       "rank": 4,
+       "last10": 13.333333333333334,
+       "last10_rank": 26
+      },
+      "xpk": {
+       "value": 80.20256236166236,
+       "rank": 8,
+       "last10": 82.66398817833361,
+       "last10_rank": 6
+      },
+      "pks": {
+       "value": -5.61239842723613,
+       "rank": 26,
+       "last10": 0.6693451549997178,
+       "last10_rank": 16
+      },
+      "pk": {
+       "value": 74.59016393442623,
+       "rank": 25,
+       "last10": 83.33333333333333,
+       "last10_rank": 11
+      }
+     }
+    },
+    "LAK": {
+     "rank": 9,
+     "score": 6.251449283268625,
+     "lo": -10.654025408946787,
+     "hi": 22.908247180393374,
+     "cols": {
+      "xpp": {
+       "value": 23.477089416020966,
+       "rank": 9,
+       "last10": 21.711524755737674,
+       "last10_rank": 14
+      },
+      "ppf": {
+       "value": 2.237196298264749,
+       "rank": 13,
+       "last10": 12.771233864951984,
+       "last10_rank": 2
+      },
+      "pp": {
+       "value": 25.714285714285715,
+       "rank": 5,
+       "last10": 34.48275862068966,
+       "last10_rank": 2
+      },
+      "xpk": {
+       "value": 81.28013840878513,
+       "rank": 6,
+       "last10": 79.40984965713247,
+       "last10_rank": 15
+      },
+      "pks": {
+       "value": -7.493730641794841,
+       "rank": 30,
+       "last10": 7.5466720819979685,
+       "last10_rank": 7
+      },
+      "pk": {
+       "value": 73.7864077669903,
+       "rank": 27,
+       "last10": 86.95652173913044,
+       "last10_rank": 4
+      }
+     }
+    },
+    "ANA": {
+     "rank": 10,
+     "score": 6.1264037791838,
+     "lo": -10.28789026611288,
+     "hi": 22.4458808795153,
+     "cols": {
+      "xpp": {
+       "value": 21.078177179755816,
+       "rank": 18,
+       "last10": 18.39456301093069,
+       "last10_rank": 23
+      },
+      "ppf": {
+       "value": 11.095735863722442,
+       "rank": 1,
+       "last10": 3.8276592112915324,
+       "last10_rank": 12
+      },
+      "pp": {
+       "value": 32.17391304347826,
+       "rank": 1,
+       "last10": 22.22222222222222,
+       "last10_rank": 18
+      },
+      "xpk": {
+       "value": 81.36394443473526,
+       "rank": 5,
+       "last10": 82.54163571671018,
+       "last10_rank": 7
+      },
+      "pks": {
+       "value": -6.760769831560651,
+       "rank": 29,
+       "last10": -14.684492859567314,
+       "last10_rank": 28
+      },
+      "pk": {
+       "value": 74.60317460317461,
+       "rank": 24,
+       "last10": 67.85714285714286,
+       "last10_rank": 26
+      }
+     }
+    },
+    "NYR": {
+     "rank": 11,
+     "score": 4.833991024353171,
+     "lo": -11.526985520459856,
+     "hi": 20.866469309563918,
+     "cols": {
+      "xpp": {
+       "value": 22.541982022534174,
+       "rank": 14,
+       "last10": 19.692346326674365,
+       "last10_rank": 19
+      },
+      "ppf": {
+       "value": 1.3112289866401383,
+       "rank": 15,
+       "last10": 7.893860569877358,
+       "last10_rank": 6
+      },
+      "pp": {
+       "value": 23.853211009174313,
+       "rank": 15,
+       "last10": 27.586206896551722,
+       "last10_rank": 10
+      },
+      "xpk": {
+       "value": 77.54515337619684,
+       "rank": 19,
+       "last10": 71.87170529578427,
+       "last10_rank": 30
+      },
+      "pks": {
+       "value": 5.788179957136492,
+       "rank": 3,
+       "last10": 4.598882939509849,
+       "last10_rank": 11
+      },
+      "pk": {
+       "value": 83.33333333333333,
+       "rank": 4,
+       "last10": 76.47058823529412,
+       "last10_rank": 19
+      }
+     }
+    },
+    "COL": {
+     "rank": 12,
+     "score": 4.546108539987869,
+     "lo": -11.301623017250108,
+     "hi": 20.230588012504427,
+     "cols": {
+      "xpp": {
+       "value": 24.165362648049857,
+       "rank": 8,
+       "last10": 26.08982670154506,
+       "last10_rank": 7
+      },
+      "ppf": {
+       "value": 1.0598625771753696,
+       "rank": 17,
+       "last10": 4.679404067685709,
+       "last10_rank": 10
+      },
+      "pp": {
+       "value": 25.225225225225227,
+       "rank": 8,
+       "last10": 30.76923076923077,
+       "last10_rank": 3
+      },
+      "xpk": {
+       "value": 78.27239381023202,
+       "rank": 12,
+       "last10": 76.15687373482896,
+       "last10_rank": 22
+      },
+      "pks": {
+       "value": 4.555889018050806,
+       "rank": 6,
+       "last10": 7.843126265171037,
+       "last10_rank": 6
+      },
+      "pk": {
+       "value": 82.82828282828282,
+       "rank": 5,
+       "last10": 84.0,
+       "last10_rank": 10
+      }
+     }
+    },
+    "DET": {
+     "rank": 13,
+     "score": 2.0178336105014973,
+     "lo": -15.257734125466925,
+     "hi": 19.453729276084893,
+     "cols": {
+      "xpp": {
+       "value": 27.19900048110278,
+       "rank": 3,
+       "last10": 35.59357885146497,
+       "last10_rank": 1
+      },
+      "ppf": {
+       "value": -3.603494863125249,
+       "rank": 27,
+       "last10": -7.022150280036396,
+       "last10_rank": 28
+      },
+      "pp": {
+       "value": 23.59550561797753,
+       "rank": 16,
+       "last10": 28.571428571428573,
+       "last10_rank": 5
+      },
+      "xpk": {
+       "value": 77.97923878752273,
+       "rank": 16,
+       "last10": 80.90231564492734,
+       "last10_rank": 11
+      },
+      "pks": {
+       "value": -4.352865161149097,
+       "rank": 25,
+       "last10": -7.218105118611547,
+       "last10_rank": 25
+      },
+      "pk": {
+       "value": 73.62637362637363,
+       "rank": 29,
+       "last10": 73.6842105263158,
+       "last10_rank": 21
+      }
+     }
+    },
+    "STL": {
+     "rank": 14,
+     "score": 1.4942189288027743,
+     "lo": -15.235647331916814,
+     "hi": 18.34253120905079,
+     "cols": {
+      "xpp": {
+       "value": 19.64048175113015,
+       "rank": 25,
+       "last10": 20.187267690916993,
+       "last10_rank": 18
+      },
+      "ppf": {
+       "value": 3.1317954765926217,
+       "rank": 10,
+       "last10": 2.034954531305228,
+       "last10_rank": 15
+      },
+      "pp": {
+       "value": 22.77227722772277,
+       "rank": 18,
+       "last10": 22.22222222222222,
+       "last10_rank": 18
+      },
+      "xpk": {
+       "value": 76.23867952546937,
+       "rank": 24,
+       "last10": 76.44863575603324,
+       "last10_rank": 21
+      },
+      "pks": {
+       "value": 0.6131723263824824,
+       "rank": 16,
+       "last10": -12.812272119669608,
+       "last10_rank": 27
+      },
+      "pk": {
+       "value": 76.85185185185185,
+       "rank": 20,
+       "last10": 63.63636363636363,
+       "last10_rank": 29
+      }
+     }
+    },
+    "WSH": {
+     "rank": 15,
+     "score": 0.9568100123388226,
+     "lo": -15.844517020037564,
+     "hi": 17.714884160854286,
+     "cols": {
+      "xpp": {
+       "value": 20.38710646041989,
+       "rank": 20,
+       "last10": 16.696674237695852,
+       "last10_rank": 28
+      },
+      "ppf": {
+       "value": 5.168449095135667,
+       "rank": 3,
+       "last10": 11.303325762304148,
+       "last10_rank": 3
+      },
+      "pp": {
+       "value": 25.555555555555557,
+       "rank": 6,
+       "last10": 28.0,
+       "last10_rank": 7
+      },
+      "xpk": {
+       "value": 78.15423906622179,
+       "rank": 14,
+       "last10": 82.37147879076302,
+       "last10_rank": 9
+      },
+      "pks": {
+       "value": -0.15423906622179118,
+       "rank": 18,
+       "last10": 5.128521209236979,
+       "last10_rank": 10
+      },
+      "pk": {
+       "value": 78.0,
+       "rank": 15,
+       "last10": 87.5,
+       "last10_rank": 3
+      }
+     }
+    },
+    "PHI": {
+     "rank": 16,
+     "score": -1.8467855826940658,
+     "lo": -17.871666179399007,
+     "hi": 14.293005402768642,
+     "cols": {
+      "xpp": {
+       "value": 20.931466005969224,
+       "rank": 19,
+       "last10": 21.962545807417325,
+       "last10_rank": 13
+      },
+      "ppf": {
+       "value": -1.2733463478495644,
+       "rank": 22,
+       "last10": -1.1292124740839924,
+       "last10_rank": 18
+      },
+      "pp": {
+       "value": 19.65811965811966,
+       "rank": 24,
+       "last10": 20.833333333333332,
+       "last10_rank": 21
+      },
+      "xpk": {
+       "value": 80.88927661247283,
+       "rank": 7,
+       "last10": 86.91917238881551,
+       "last10_rank": 2
+      },
+      "pks": {
+       "value": -3.966199689395907,
+       "rank": 24,
+       "last10": -16.33093709469786,
+       "last10_rank": 29
+      },
+      "pk": {
+       "value": 76.92307692307692,
+       "rank": 18,
+       "last10": 70.58823529411765,
+       "last10_rank": 24
+      }
+     }
+    },
+    "MIN": {
+     "rank": 17,
+     "score": -2.2107766970628826,
+     "lo": -17.943933754049848,
+     "hi": 13.49094189706569,
+     "cols": {
+      "xpp": {
+       "value": 23.39936140335366,
+       "rank": 10,
+       "last10": 23.01376518797686,
+       "last10_rank": 11
+      },
+      "ppf": {
+       "value": 0.990882499085366,
+       "rank": 18,
+       "last10": 1.9862348120231417,
+       "last10_rank": 16
+      },
+      "pp": {
+       "value": 24.390243902439025,
+       "rank": 12,
+       "last10": 25.0,
+       "last10_rank": 14
+      },
+      "xpk": {
+       "value": 79.67395133987324,
+       "rank": 9,
+       "last10": 77.01418195115846,
+       "last10_rank": 19
+      },
+      "pks": {
+       "value": -5.887543572882947,
+       "rank": 27,
+       "last10": -27.014181951158463,
+       "last10_rank": 32
+      },
+      "pk": {
+       "value": 73.7864077669903,
+       "rank": 27,
+       "last10": 50.0,
+       "last10_rank": 32
+      }
+     }
+    },
+    "TBL": {
+     "rank": 18,
+     "score": -2.4815595469858205,
+     "lo": -18.925853028368483,
+     "hi": 13.868659580267787,
+     "cols": {
+      "xpp": {
+       "value": 23.206688042300403,
+       "rank": 13,
+       "last10": 28.976845808349502,
+       "last10_rank": 4
+      },
+      "ppf": {
+       "value": -3.76224359785596,
+       "rank": 28,
+       "last10": -10.795027626531319,
+       "last10_rank": 31
+      },
+      "pp": {
+       "value": 19.444444444444443,
+       "rank": 26,
+       "last10": 18.181818181818183,
+       "last10_rank": 25
+      },
+      "xpk": {
+       "value": 78.29232708976114,
+       "rank": 11,
+       "last10": 82.41668517680009,
+       "last10_rank": 8
+      },
+      "pks": {
+       "value": -1.3692501666842247,
+       "rank": 21,
+       "last10": -5.143957904072806,
+       "last10_rank": 24
+      },
+      "pk": {
+       "value": 76.92307692307692,
+       "rank": 18,
+       "last10": 77.27272727272728,
+       "last10_rank": 18
+      }
+     }
+    },
+    "WPG": {
+     "rank": 19,
+     "score": -2.510485235316664,
+     "lo": -19.25928676948706,
+     "hi": 14.299485008587938,
+     "cols": {
+      "xpp": {
+       "value": 23.352186008707857,
+       "rank": 11,
+       "last10": 15.673643309718907,
+       "last10_rank": 31
+      },
+      "ppf": {
+       "value": -1.4474241039459521,
+       "rank": 23,
+       "last10": 5.159690023614425,
+       "last10_rank": 8
+      },
+      "pp": {
+       "value": 21.904761904761905,
+       "rank": 19,
+       "last10": 20.833333333333332,
+       "last10_rank": 21
+      },
+      "xpk": {
+       "value": 73.59421552968288,
+       "rank": 30,
+       "last10": 74.83053575247305,
+       "last10_rank": 27
+      },
+      "pks": {
+       "value": 2.1067190497563644,
+       "rank": 11,
+       "last10": 7.312321390384085,
+       "last10_rank": 9
+      },
+      "pk": {
+       "value": 75.70093457943925,
+       "rank": 21,
+       "last10": 82.14285714285714,
+       "last10_rank": 13
+      }
+     }
+    },
+    "CBJ": {
+     "rank": 20,
+     "score": -2.7624043871702924,
+     "lo": -20.247636108314207,
+     "hi": 15.167087156234189,
+     "cols": {
+      "xpp": {
+       "value": 18.50734785724738,
+       "rank": 29,
+       "last10": 17.498252381820368,
+       "last10_rank": 27
+      },
+      "ppf": {
+       "value": 0.011170661271137305,
+       "rank": 19,
+       "last10": 3.554379197127002,
+       "last10_rank": 14
+      },
+      "pp": {
+       "value": 18.51851851851852,
+       "rank": 27,
+       "last10": 21.05263157894737,
+       "last10_rank": 20
+      },
+      "xpk": {
+       "value": 78.10805496262012,
+       "rank": 15,
+       "last10": 84.757153540794,
+       "last10_rank": 5
+      },
+      "pks": {
+       "value": -3.108054962620116,
+       "rank": 22,
+       "last10": -4.757153540793993,
+       "last10_rank": 23
+      },
+      "pk": {
+       "value": 75.0,
+       "rank": 23,
+       "last10": 80.0,
+       "last10_rank": 17
+      }
+     }
+    },
+    "TOR": {
+     "rank": 21,
+     "score": -3.111474906999183,
+     "lo": -19.64443515040363,
+     "hi": 13.497162219151702,
+     "cols": {
+      "xpp": {
+       "value": 21.93691788270889,
+       "rank": 15,
+       "last10": 15.226314531238572,
+       "last10_rank": 32
+      },
+      "ppf": {
+       "value": 2.531167223674089,
+       "rank": 11,
+       "last10": -4.699998741764887,
+       "last10_rank": 23
+      },
+      "pp": {
+       "value": 24.46808510638298,
+       "rank": 10,
+       "last10": 10.526315789473685,
+       "last10_rank": 30
+      },
+      "xpk": {
+       "value": 76.11644534670488,
+       "rank": 26,
+       "last10": 72.3537745842319,
+       "last10_rank": 29
+      },
+      "pks": {
+       "value": 3.0139894359038095,
+       "rank": 10,
+       "last10": -4.496631727089039,
+       "last10_rank": 21
+      },
+      "pk": {
+       "value": 79.13043478260869,
+       "rank": 12,
+       "last10": 67.85714285714286,
+       "last10_rank": 26
+      }
+     }
+    },
+    "MTL": {
+     "rank": 22,
+     "score": -4.445428333604818,
+     "lo": -20.301975458214912,
+     "hi": 11.604918247813199,
+     "cols": {
+      "xpp": {
+       "value": 21.77968331376305,
+       "rank": 16,
+       "last10": 24.862970343473012,
+       "last10_rank": 9
+      },
+      "ppf": {
+       "value": -5.113016647096384,
+       "rank": 30,
+       "last10": 3.7084582279555605,
+       "last10_rank": 13
+      },
+      "pp": {
+       "value": 16.666666666666668,
+       "rank": 30,
+       "last10": 28.571428571428573,
+       "last10_rank": 5
+      },
+      "xpk": {
+       "value": 77.60546232202788,
+       "rank": 18,
+       "last10": 77.8196891895085,
+       "last10_rank": 18
+      },
+      "pks": {
+       "value": -0.4401079913192092,
+       "rank": 19,
+       "last10": 3.9984926286733184,
+       "last10_rank": 12
+      },
+      "pk": {
+       "value": 77.16535433070867,
+       "rank": 17,
+       "last10": 81.81818181818181,
+       "last10_rank": 14
+      }
+     }
+    },
+    "NYI": {
+     "rank": 23,
+     "score": -5.842063402767638,
+     "lo": -22.754291035839564,
+     "hi": 11.080634576540083,
+     "cols": {
+      "xpp": {
+       "value": 18.542264581649725,
+       "rank": 28,
+       "last10": 25.076592387084048,
+       "last10_rank": 8
+      },
+      "ppf": {
+       "value": -1.0164913857734348,
+       "rank": 21,
+       "last10": -4.243259053750716,
+       "last10_rank": 22
+      },
+      "pp": {
+       "value": 17.52577319587629,
+       "rank": 28,
+       "last10": 20.833333333333332,
+       "last10_rank": 21
+      },
+      "xpk": {
+       "value": 72.68140077259011,
+       "rank": 31,
+       "last10": 65.28828576430891,
+       "last10_rank": 32
+      },
+      "pks": {
+       "value": 7.516619029390085,
+       "rank": 1,
+       "last10": 0.09632962030647718,
+       "last10_rank": 17
+      },
+      "pk": {
+       "value": 80.1980198019802,
+       "rank": 9,
+       "last10": 65.38461538461539,
+       "last10_rank": 28
+      }
+     }
+    },
+    "PIT": {
+     "rank": 24,
+     "score": -6.46235653612599,
+     "lo": -23.004624381651386,
+     "hi": 10.243754501352418,
+     "cols": {
+      "xpp": {
+       "value": 18.773420226990844,
+       "rank": 27,
+       "last10": 18.073798080144112,
+       "last10_rank": 24
+      },
+      "ppf": {
+       "value": -1.7734202269908437,
+       "rank": 24,
+       "last10": -6.962686969033001,
+       "last10_rank": 27
+      },
+      "pp": {
+       "value": 17.0,
+       "rank": 29,
+       "last10": 11.11111111111111,
+       "last10_rank": 28
+      },
+      "xpk": {
+       "value": 75.39248429515845,
+       "rank": 27,
+       "last10": 78.416223736481,
+       "last10_rank": 17
+      },
+      "pks": {
+       "value": 3.0166066139324528,
+       "rank": 9,
+       "last10": 3.401958081700812,
+       "last10_rank": 13
+      },
+      "pk": {
+       "value": 78.4090909090909,
+       "rank": 13,
+       "last10": 81.81818181818181,
+       "last10_rank": 14
+      }
+     }
+    },
+    "CHI": {
+     "rank": 25,
+     "score": -7.663217913538909,
+     "lo": -24.28996364890388,
+     "hi": 8.792211743025469,
+     "cols": {
+      "xpp": {
+       "value": 17.135973737798004,
+       "rank": 31,
+       "last10": 17.667656170884506,
+       "last10_rank": 26
+      },
+      "ppf": {
+       "value": 4.076147474323207,
+       "rank": 5,
+       "last10": -6.129194632422967,
+       "last10_rank": 25
+      },
+      "pp": {
+       "value": 21.21212121212121,
+       "rank": 21,
+       "last10": 11.538461538461538,
+       "last10_rank": 27
+      },
+      "xpk": {
+       "value": 76.90012243918136,
+       "rank": 23,
+       "last10": 75.31987041047819,
+       "last10_rank": 25
+      },
+      "pks": {
+       "value": 3.473709336519576,
+       "rank": 7,
+       "last10": 10.39441530380752,
+       "last10_rank": 3
+      },
+      "pk": {
+       "value": 80.37383177570094,
+       "rank": 8,
+       "last10": 85.71428571428571,
+       "last10_rank": 8
+      }
+     }
+    },
+    "CGY": {
+     "rank": 26,
+     "score": -8.295336131589725,
+     "lo": -25.24810868717888,
+     "hi": 8.645719764780933,
+     "cols": {
+      "xpp": {
+       "value": 17.063679182027894,
+       "rank": 32,
+       "last10": 17.70397171921195,
+       "last10_rank": 25
+      },
+      "ppf": {
+       "value": 2.501538209276454,
+       "rank": 12,
+       "last10": -10.807419995074019,
+       "last10_rank": 32
+      },
+      "pp": {
+       "value": 19.565217391304348,
+       "rank": 25,
+       "last10": 6.896551724137931,
+       "last10_rank": 31
+      },
+      "xpk": {
+       "value": 77.53683548117681,
+       "rank": 20,
+       "last10": 75.4694599440959,
+       "last10_rank": 24
+      },
+      "pks": {
+       "value": 4.60602166168033,
+       "rank": 5,
+       "last10": 10.73743660762824,
+       "last10_rank": 2
+      },
+      "pk": {
+       "value": 82.14285714285714,
+       "rank": 6,
+       "last10": 86.20689655172414,
+       "last10_rank": 7
+      }
+     }
+    },
+    "BOS": {
+     "rank": 27,
+     "score": -8.44687562496195,
+     "lo": -24.291258902262005,
+     "hi": 7.469188509484296,
+     "cols": {
+      "xpp": {
+       "value": 18.90111442396023,
+       "rank": 26,
+       "last10": 18.492891984284114,
+       "last10_rank": 22
+      },
+      "ppf": {
+       "value": 5.3979509966005175,
+       "rank": 2,
+       "last10": 9.507108015715886,
+       "last10_rank": 5
+      },
+      "pp": {
+       "value": 24.299065420560748,
+       "rank": 13,
+       "last10": 28.0,
+       "last10_rank": 7
+      },
+      "xpk": {
+       "value": 77.76693253840443,
+       "rank": 17,
+       "last10": 71.21083880158997,
+       "last10_rank": 31
+      },
+      "pks": {
+       "value": 0.10191992061196231,
+       "rank": 17,
+       "last10": -2.2453215602106695,
+       "last10_rank": 19
+      },
+      "pk": {
+       "value": 77.8688524590164,
+       "rank": 16,
+       "last10": 68.9655172413793,
+       "last10_rank": 25
+      }
+     }
+    },
+    "BUF": {
+     "rank": 28,
+     "score": -9.429013912250289,
+     "lo": -25.6849624170402,
+     "hi": 6.887847328424422,
+     "cols": {
+      "xpp": {
+       "value": 20.195468412135504,
+       "rank": 22,
+       "last10": 16.686109679578347,
+       "last10_rank": 29
+      },
+      "ppf": {
+       "value": -6.1603806928372595,
+       "rank": 31,
+       "last10": -9.789557955440417,
+       "last10_rank": 29
+      },
+      "pp": {
+       "value": 14.035087719298245,
+       "rank": 31,
+       "last10": 6.896551724137931,
+       "last10_rank": 31
+      },
+      "xpk": {
+       "value": 76.13140036308052,
+       "rank": 25,
+       "last10": 75.22203764821032,
+       "last10_rank": 26
+      },
+      "pks": {
+       "value": -0.9101614250274253,
+       "rank": 20,
+       "last10": 7.386658003963589,
+       "last10_rank": 8
+      },
+      "pk": {
+       "value": 75.22123893805309,
+       "rank": 22,
+       "last10": 82.6086956521739,
+       "last10_rank": 12
+      }
+     },
+     "why": "The power play ranks 31st at 14.0% and is 2 for 29 over the last 10 games. Zach Benson has no power play goals on shots worth about 3."
+    },
+    "OTT": {
+     "rank": 29,
+     "score": -10.369685204898401,
+     "lo": -25.69549455211472,
+     "hi": 5.404474973332646,
+     "cols": {
+      "xpp": {
+       "value": 20.184143876355872,
+       "rank": 23,
+       "last10": 21.22033999439129,
+       "last10_rank": 16
+      },
+      "ppf": {
+       "value": -8.087369682807484,
+       "rank": 32,
+       "last10": -10.109228883280178,
+       "last10_rank": 30
+      },
+      "pp": {
+       "value": 12.096774193548388,
+       "rank": 32,
+       "last10": 11.11111111111111,
+       "last10_rank": 28
+      },
+      "xpk": {
+       "value": 78.21476866681121,
+       "rank": 13,
+       "last10": 82.22025741554421,
+       "last10_rank": 10
+      },
+      "pks": {
+       "value": 1.9576451262922347,
+       "rank": 12,
+       "last10": 13.77974258445579,
+       "last10_rank": 1
+      },
+      "pk": {
+       "value": 80.17241379310344,
+       "rank": 10,
+       "last10": 96.0,
+       "last10_rank": 1
+      }
+     },
+     "why": "The worst power play in the league: 15 goals on 124 chances, from shots worth about 25. The penalty kill has allowed 1 goal in the last 10 games."
+    },
+    "SEA": {
+     "rank": 30,
+     "score": -13.213496310157518,
+     "lo": -30.199233568365088,
+     "hi": 3.926912550807284,
+     "cols": {
+      "xpp": {
+       "value": 17.344766039979042,
+       "rank": 30,
+       "last10": 16.67215007364656,
+       "last10_rank": 30
+      },
+      "ppf": {
+       "value": 3.273790661051887,
+       "rank": 9,
+       "last10": 11.10562770413122,
+       "last10_rank": 4
+      },
+      "pp": {
+       "value": 20.61855670103093,
+       "rank": 23,
+       "last10": 27.77777777777778,
+       "last10_rank": 9
+      },
+      "xpk": {
+       "value": 74.46029755668549,
+       "rank": 28,
+       "last10": 79.54877817823454,
+       "last10_rank": 14
+      },
+      "pks": {
+       "value": -6.419060443283428,
+       "rank": 28,
+       "last10": -8.715444844901214,
+       "last10_rank": 26
+      },
+      "pk": {
+       "value": 68.04123711340206,
+       "rank": 31,
+       "last10": 70.83333333333333,
+       "last10_rank": 23
+      }
+     },
+     "why": "The penalty kill ranks 31st, and Philipp Grubauer has allowed about 7 more goals than expected while shorthanded. The power play creates little."
+    },
+    "SJS": {
+     "rank": 31,
+     "score": -13.776073298326319,
+     "lo": -29.118156918730975,
+     "hi": 1.833938961631876,
+     "cols": {
+      "xpp": {
+       "value": 20.204892673724448,
+       "rank": 21,
+       "last10": 21.65501903814359,
+       "last10_rank": 15
+      },
+      "ppf": {
+       "value": 4.037531568699794,
+       "rank": 6,
+       "last10": 16.80651942339487,
+       "last10_rank": 1
+      },
+      "pp": {
+       "value": 24.242424242424242,
+       "rank": 14,
+       "last10": 38.46153846153846,
+       "last10_rank": 1
+      },
+      "xpk": {
+       "value": 72.60368466354922,
+       "rank": 32,
+       "last10": 78.65156812551916,
+       "last10_rank": 16
+      },
+      "pks": {
+       "value": -3.901394587213332,
+       "rank": 23,
+       "last10": -20.03087847034675,
+       "last10_rank": 31
+      },
+      "pk": {
+       "value": 68.70229007633588,
+       "rank": 30,
+       "last10": 58.62068965517241,
+       "last10_rank": 31
+      }
+     },
+     "why": "The penalty kill has allowed 41 goals, 12 of them in the last 10 games. The power play is going the other way: 10 for 26 in that stretch."
+    },
+    "VAN": {
+     "rank": 32,
+     "score": -16.907110493122648,
+     "lo": -33.80256293031099,
+     "hi": 0.18590196619217134,
+     "cols": {
+      "xpp": {
+       "value": 19.726442084421667,
+       "rank": 24,
+       "last10": 19.027093673232407,
+       "last10_rank": 20
+      },
+      "ppf": {
+       "value": 1.143123132969638,
+       "rank": 16,
+       "last10": 4.782430136291403,
+       "last10_rank": 9
+      },
+      "pp": {
+       "value": 20.869565217391305,
+       "rank": 22,
+       "last10": 23.80952380952381,
+       "last10_rank": 15
+      },
+      "xpk": {
+       "value": 74.05112028686716,
+       "rank": 29,
+       "last10": 80.65054385121626,
+       "last10_rank": 12
+      },
+      "pks": {
+       "value": -16.015406001152876,
+       "rank": 32,
+       "last10": -18.74578194645435,
+       "last10_rank": 30
+      },
+      "pk": {
+       "value": 58.035714285714285,
+       "rank": 32,
+       "last10": 61.904761904761905,
+       "last10_rank": 30
+      }
+     },
+     "why": "The penalty kill has allowed 47 goals on shots worth about 29. Goalies Leevi Meriläinen and Kevin Lankinen account for most of that gap."
+    }
+   },
+   "close": [
+    "Spots 1 and 2 are nearly even; 5 to 10 are close.",
+    "Buffalo, Boston, Calgary and Chicago are nearly even for 28th."
+   ]
+  }
+ }
+}

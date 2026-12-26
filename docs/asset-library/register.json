@@ -360,6 +360,96 @@
   "latest_seen": "project files"
  },
  {
+  "id": "nhl-five-best-defense",
+  "name": "NHL Five Best Defenses",
+  "group": "NHL",
+  "state": "on call",
+  "what": "One ranked table: the five best by modeled goals a game a defense should allow, with the stats behind the score and a short why for each team. Approved layout; a new date needs new write-ups.",
+  "script": "nhl/rankings/cards.py",
+  "runs": "by hand",
+  "size": [
+   2400,
+   3000
+  ],
+  "locked": true,
+  "latest_seen": "project files"
+ },
+ {
+  "id": "nhl-five-worst-defense",
+  "name": "NHL Five Worst Defenses",
+  "group": "NHL",
+  "state": "on call",
+  "what": "One ranked table: the five worst by modeled goals a game a defense should allow, with the stats behind the score and a short why for each team. Approved layout; a new date needs new write-ups.",
+  "script": "nhl/rankings/cards.py",
+  "runs": "by hand",
+  "size": [
+   2400,
+   3000
+  ],
+  "locked": true,
+  "latest_seen": "project files"
+ },
+ {
+  "id": "nhl-five-best-offense",
+  "name": "NHL Five Best Offenses",
+  "group": "NHL",
+  "state": "on call",
+  "what": "One ranked table: the five best by modeled goals a game an offense should score, with the stats behind the score and a short why for each team. Approved layout; a new date needs new write-ups.",
+  "script": "nhl/rankings/cards.py",
+  "runs": "by hand",
+  "size": [
+   2400,
+   3000
+  ],
+  "locked": true,
+  "latest_seen": "project files"
+ },
+ {
+  "id": "nhl-five-worst-offense",
+  "name": "NHL Five Worst Offenses",
+  "group": "NHL",
+  "state": "on call",
+  "what": "One ranked table: the five worst by modeled goals a game an offense should score, with the stats behind the score and a short why for each team. Approved layout; a new date needs new write-ups.",
+  "script": "nhl/rankings/cards.py",
+  "runs": "by hand",
+  "size": [
+   2400,
+   3000
+  ],
+  "locked": true,
+  "latest_seen": "project files"
+ },
+ {
+  "id": "nhl-five-best-special",
+  "name": "NHL Five Best Special Teams",
+  "group": "NHL",
+  "state": "on call",
+  "what": "One ranked table: the five best by modeled power play and penalty kill goals over 82 games against average, with the stats behind the score and a short why for each team. Approved layout; a new date needs new write-ups.",
+  "script": "nhl/rankings/cards.py",
+  "runs": "by hand",
+  "size": [
+   2400,
+   3000
+  ],
+  "locked": true,
+  "latest_seen": "project files"
+ },
+ {
+  "id": "nhl-five-worst-special",
+  "name": "NHL Five Worst Special Teams",
+  "group": "NHL",
+  "state": "on call",
+  "what": "One ranked table: the five worst by modeled power play and penalty kill goals over 82 games against average, with the stats behind the score and a short why for each team. Approved layout; a new date needs new write-ups.",
+  "script": "nhl/rankings/cards.py",
+  "runs": "by hand",
+  "size": [
+   2400,
+   3000
+  ],
+  "locked": true,
+  "latest_seen": "project files"
+ },
+ {
   "id": "nba-standings",
   "name": "NBA Standings",
   "group": "NBA",

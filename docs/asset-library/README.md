@@ -36,6 +36,12 @@ and update `register.json` and this table in the same pull request.
 | nhl-team-lines | NHL Team Lines | on call |  |  |  |
 | nhl-player-card | NHL Player Card | on call |  |  |  |
 | nhl-player-page-card | NHL Player Card, Full Page | on call | `nhl/players/card.py` | when Eric names a player | no |
+| nhl-five-best-defense | NHL Five Best Defenses | on call | `nhl/rankings/cards.py` | by hand | yes |
+| nhl-five-worst-defense | NHL Five Worst Defenses | on call | `nhl/rankings/cards.py` | by hand | yes |
+| nhl-five-best-offense | NHL Five Best Offenses | on call | `nhl/rankings/cards.py` | by hand | yes |
+| nhl-five-worst-offense | NHL Five Worst Offenses | on call | `nhl/rankings/cards.py` | by hand | yes |
+| nhl-five-best-special | NHL Five Best Special Teams | on call | `nhl/rankings/cards.py` | by hand | yes |
+| nhl-five-worst-special | NHL Five Worst Special Teams | on call | `nhl/rankings/cards.py` | by hand | yes |
 | calib-nhl | NHL Calibration | on call |  |  |  |
 | site-nhl-today | Site: NHL Home | site | `site/public/app/` | site-live.yml |  |
 | site-nhl-standings | Site: NHL Standings | site | `site/public/app/` | site-live.yml |  |

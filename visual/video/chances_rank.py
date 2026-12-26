@@ -82,7 +82,7 @@ def page(d):
 <div class="v" style="margin-top:44px;display:flex;align-items:center;gap:16px;font:700 40px Lora,FinePrintLora,serif">{mark(74, "hockey")}The Fine Print</div></div>
 <div class="ft">Through {day:%b} {day.day}, ranked by points percentage. On chances: every shot goes in at its normal rate, from our model, with no credit for finishing or goaltending.</div>"""
     data = json.dumps(dict(scenes=[(n, b * BAR) for n, b in BARS], bpm=BPM, me=i, pos=pos, rank=[(t["rank"], t["xrank"]) for t in T]))
-    return (f'<!doctype html><meta charset="utf-8"><style>{CSS % dict(paper=PAPER, ink=INK)}</style>{wordmark_font()}<body>{body}<script>{JS % data}</script></body>')
+    return (f'<!doctype html><meta charset="utf-8"><style>{CSS % dict(paper=PAPER, ink=INK, red=RED, rx=0, ry=0, rw=0, rh=0)}</style>{wordmark_font()}<body>{body}<script>{JS % data}</script></body>')
 
 
 def main(argv=None):

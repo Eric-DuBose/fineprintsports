@@ -87,17 +87,11 @@ paid $17.0M. Mikko Rantanen was reportedly offered $12.5M: $14.1M with the rule,
   $5M+ miss and the highest tested price. All conditions were then made. The reviewer would have printed $13.2M for
   Kucherov with the offer as a note; the card prints $16.7M and the $13.2M in the fine print, because Eric wants the refused offer to count.
 
-## Worth at 27 (added Dec 25, 2026, v2.2)
+## Worth is a separate model (Dec 26, 2026)
 
-Eric asked for two numbers: what a player is worth and what he is likely to be paid. Likely pay is the model above. Worth at 27 is the same market model's price for the same play from a 27-year-old unrestricted free agent. Age 27 is the CBA's free-agency age, and among free-agent ages the fitted curve is highest there. It adds no fitted parameters.
+The card's "What he is worth" comes from [nhl-player-worth.md](nhl-player-worth.md). It replaced "Worth at 27", which was this model's price for the same play from a 27-year-old free agent and could not be tested. The card never prints a worth, or the top of its range, above 20% of the cap (Eric, Dec 26). Goalies have no worth figure yet.
 
-Limits, from the Model Reviewer (pass with conditions, Dec 25):
-
-- It is a market price with age removed. Nothing here measures wins or goals, and no deal can test it, because nobody signs at a hypothetical age. The typical miss printed on the card covers likely pay only.
-- It is printed to the nearest $1M. The age bends (25, 27, 32) are a choice that other bends do not beat or lose to; bends of 25/30/33 or 24/30/33 put Kucherov's figure at $16.4M to $17.5M, and resampling the deals gives roughly $16M to $19M.
-- It is left off for goalies (58 deals show no age effect we can measure) and for skaters under 27 at the start of the deal (teams already pay extra for youth, so the figure would equal or trail likely pay).
-- A refused offer raises likely pay and never worth, so likely pay can pass worth.
-- The "Now" column prices the same play for a deal starting this season. For a deal that starts after the last known cap, the card says the cap is projected and that it assumes he still plays like this.
+## Age and the top of the curve (tested Dec 25, 2026, no change)
 
 Age for elite players: 5 of the 443 skater deals were signed by top-40-equivalent players aged 31 or older (Stamkos, Hedman, Tavares, Panarin, Carlson). They were paid $0.1M below the fit on average, with an interval of about 32% below to 33% above. Letting the age discount vary by rank changed the forward test by -0.001 [-0.005, +0.003] over 287 deals. The data cannot say whether elite players age differently, so the pay model is unchanged.
 

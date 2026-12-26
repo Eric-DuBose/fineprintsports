@@ -110,11 +110,13 @@ def test_cells_keep_every_shot():
 
 
 def test_worth_is_separate_from_likely_pay():
-    """Eric, Dec 25: what he is worth and what he is likely to be paid are two numbers. Worth is the same play priced as a 27-year-old free agent;
-    it is left off for goalies and players under 27 (Model Reviewer), and a refused offer never moves it."""
-    k = resign.estimate(8476453, "R", 2027); assert k["worth"] > k["market"] and k["aav"] > k["market"] and k["refused"] == 15.0
-    assert resign.estimate(8476883, "G", 2028)["worth"] is None
-    D = dict(cap_now=104.0, now=dict(start=2019, years=8, aav=9.5, ufa=True, age=34), next=None, model=dict(k, worth_now=16.4))
-    F = dict(contract=D); t = card.spot(F); assert "What he is worth" in t and f"About ${k['worth']:.0f}M" in t and "about $16M at this season" in t
+    """Eric, Dec 25: what he is worth and what he is likely to be paid are two numbers, both at the top. Worth comes from nhl/worth, in whole dollars with its likely
+    range, and never above 20% of the cap (Eric). Goalies have no worth figure yet (Model Reviewer)."""
+    k = resign.estimate(8476453, "R", 2027); assert k["aav"] > k["market"] and k["refused"] == 15.0 and "worth" not in k
+    w = dict(dollars=22.1, low=13.8, high=30.4, cap=104.0, max=20.8)
+    F = dict(contract=dict(cap_now=104.0, now=dict(start=2019, years=8, aav=9.5, ufa=True, age=34), next=None, model=k), worth=w); t = card.spot(F)
+    assert "What he is worth" in t and "<b>$20.8M</b>" in t and "likely range $14M to $20.8M" in t and "the most a deal can pay" in t and "$22M" not in t and "$30M" not in t
     assert "What we think he gets" in t and "6 x $16.68M" in t and "2027 to 2033" in t and "Worth" not in card.deal(F)
-    D["model"] = dict(k, worth=None, worth_now=None); assert "worth" not in card.spot(F) and "What we think he gets" in card.spot(F)
+    for v in (20.6, 34.): u = card.spot(dict(F, worth=dict(w, dollars=v, low=25.))); assert "$20.8M" in u and "$21M" not in u and "$25M" not in u     # Eric: never above 20% of the cap
+    u = card.spot(dict(F, worth=dict(w, dollars=15.2, high=20.7))); assert "About $15M" in u and "to $20.8M" in u and "most a deal" not in u and "80%" not in t
+    for none in (None, dict(w, dollars=None, low=None, high=None)): assert "worth" not in card.spot(dict(F, worth=none)) and "What we think he gets" in card.spot(dict(F, worth=none))

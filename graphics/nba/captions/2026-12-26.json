@@ -1,6 +1,6 @@
 {
  "nba-standings": {
-  "text": "NBA standings through Dec 25\n\nThe Spurs lead the West at 27-6. The Celtics lead the East at 23-8 and have won 11 straight, the hottest run in the league.\n\n#FinePrintSports #NBA #DifferentHere #PorVida",
+  "text": "NBA standings through Dec 25\n\nThe Celtics have won 11 straight, the hottest run in the league. The Spurs lead the West at 27-6.\n\n#FinePrintSports #NBA #DifferentHere #PorVida",
   "alt": "The Fine Print NBA standings through Dec 25: both conferences with record, win percentage, games back, points for and against, differential, last 10, streak, wins above or below what the margin predicts, and projected wins. Play-in seeds 7 to 10 are shaded gold, teams outside are gray. Boston lead the East at 23-8; San Antonio lead the West at 27-6.",
   "png": "standings/nba_standings_2026-12-26.png",
   "headline": "NBA standings through Dec 25",
@@ -23,7 +23,7 @@
   "plain": "The Celtics (23-8) lead the East and the Spurs (27-6) lead the West. The Celtics (23-8) have won 11 straight, the best run in the league right now."
  },
  "nba-tonight": {
-  "text": "NBA tonight: 8 games, Saturday Dec 26\n\nBoth teams have played 30 games, and their records are flipped: the Pistons are 17-13 and the Bulls are 13-17. The Pistons visit Chicago at 8:00 ET.\n\n#FinePrintSports #NBA #DetroitBasketball #SeeRed",
+  "text": "NBA tonight: 8 games, Saturday Dec 26\n\nEight games on tonight's slate. The Pistons (17-13) visit the Bulls (13-17) at 8:00 ET, and their records are mirror images: four games over .500 and four games under.\n\n#FinePrintSports #NBA #DetroitBasketball #SeeRed",
   "alt": "The Fine Print NBA schedule for Saturday, Dec 26: 8 games with tip times (ET), records and seeds. Each featured game lists both teams' season numbers, their rank among the 30 teams, and a last-10 trend arrow, with a one-line modeled winner and projected score. Game of the Night: Detroit at Chicago.",
   "png": "tonight/nba_tonight_2026-12-26.png",
   "headline": "NBA tonight: 8 games, Saturday Dec 26",

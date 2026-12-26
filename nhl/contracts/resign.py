@@ -28,6 +28,7 @@ GROW = .05                                     # a season nobody has given a num
 KNOWN = {2024: {2024: 88.0}, 2025: {2025: 95.5, 2026: 104.0, 2027: 113.5}, 2026: {2026: 104.0, 2027: 113.5}}
 NOW = {2026: 104.0, 2027: 113.5, 2028: 127.5}  # set; league projection; the league's first estimate, reported September 2026
 PAST = {2016: 73.0, 2017: 75.0, 2018: 79.5, 2019: 81.5, 2020: 81.5, 2021: 81.5, 2022: 82.5, 2023: 83.5, 2024: 88.0, 2025: 95.5}
+NEWS = [("2025-01-31", 2024, {2024: 88.0, 2025: 95.5, 2026: 104.0, 2027: 113.5}), ("2026-09-26", 2026, NOW)]   # cap news between summers
 MAX_SHARE, MAX_YEARS, FLOOR = .20, 7, .85      # CBA: no deal above 20% of the cap; 7 years with your own team; league minimum
 SKATER = dict(half=180, k=40, l=10)            # half-life in days, games of average play mixed in, ridge penalty: picked by cross-validation
 GOALIE = dict(half=365, k=40, l=10)
@@ -38,6 +39,11 @@ AVG = {"D": dict(g=.05, a=.17, ixg=.06, toi=1050), "F": dict(g=.13, a=.18, ixg=.
 def ceiling(season, path):
     top = max(path)
     return path[season] if season in path else path[top] * (1 + GROW) ** (season - top)
+
+
+def path_at(summer, signed):
+    """The cap path teams could see on the day a deal was signed."""
+    return next((p for day, s, p in NEWS if s == summer and signed >= day), KNOWN[summer])
 
 
 ahead = lambda start, path: float(np.mean([ceiling(start + i, path) for i in range(3)]))
@@ -88,7 +94,7 @@ def features(pid, pos, on, start, half, k):
 @functools.lru_cache(1)
 def signings():
     S = pd.read_csv(HERE / "signings.csv")
-    S["ahead"] = [ahead(r.start, KNOWN[r.summer]) for r in S.itertuples()]
+    S["ahead"] = [ahead(r.start, path_at(r.summer, r.signed)) for r in S.itertuples()]
     return S
 
 
@@ -98,10 +104,10 @@ def table(goalie, half, k):
     return pd.DataFrame([features(r.player_id, r.pos, r.signed, r.start, half, k) for r in S.itertuples()], S.index).drop(columns="service")
 
 
-def learn(X, y, Xe, goalie, l):
+def learn(X, y, Xe, goalie, l, trees=3):
     r = make_pipeline(StandardScaler(), Ridge(l)).fit(X, y).predict(Xe)
     if goalie: return r                                                        # about 50 goalies: too few for trees
-    t = [GradientBoostingRegressor(n_estimators=150, max_depth=2, learning_rate=.05, min_samples_leaf=8, subsample=.7, random_state=s).fit(X, y).predict(Xe) for s in range(3)]
+    t = [GradientBoostingRegressor(n_estimators=150, max_depth=2, learning_rate=.05, min_samples_leaf=8, subsample=.7, random_state=s).fit(X, y).predict(Xe) for s in range(trees)]   # averaged over random seeds
     return (r + np.mean(t, 0)) / 2
 
 
@@ -118,21 +124,21 @@ def price(X, S, Xe, ahead_e, cap_e, goalie, l, trend=True):
     X, Xe, yr, folds = X.copy(), Xe.copy(), S.years.astype(float).clip(1, 8), list(GroupKFold(5).split(X, groups=S.player_id))
     est, own = pd.Series(0., S.index), pd.Series(0., S.index)                  # each training deal's length, then price, estimated without it
     for a, h in folds: est.iloc[h] = learn(X.iloc[a], yr.iloc[a], X.iloc[h], goalie, l)
-    te = learn(X, yr, Xe, goalie, l).clip(1, 8)
+    te = learn(X, yr, Xe, goalie, l, 40).clip(1, 8)
     X["years"], Xe["years"] = est.clip(1, 8), te
     y = np.sqrt(S.aav / S.ahead); back = lambda v: v.clip(.05) ** 2
     up = 1.
     if trend:
         for a, h in folds: own.iloc[h] = back(learn(X.iloc[a], y.iloc[a], X.iloc[h], goalie, l)) * S.ahead.iloc[h]
         up = level(S, own)
-    v = back(learn(X, y, Xe, goalie, l)) * ahead_e * up
+    v = back(learn(X, y, Xe, goalie, l, 40)) * ahead_e * up                    # with only a few seeds one player's price swung by $0.5M
     return np.clip(v, FLOOR, MAX_SHARE * np.asarray(cap_e)), te
 
 
 def forward(goalie, flat=False, trend=True):
     """Price each summer from the ones before it. flat=True ignores future cap growth (the starting cap only)."""
     o = GOALIE if goalie else SKATER; S = signings().copy(); S = S[S.pos.eq("G") == goalie]; X = table(goalie, o["half"], o["k"]); out = []
-    S["cap"] = [ceiling(r.start, KNOWN[r.summer]) for r in S.itertuples()]
+    S["cap"] = [ceiling(r.start, path_at(r.summer, r.signed)) for r in S.itertuples()]
     if flat: S["ahead"] = S.cap
     for t in (2025, 2026):
         a, b = S.summer < t, S.summer == t
@@ -152,14 +158,15 @@ def estimate(pid, pos, start, on=None, path=None):
     top = MAX_SHARE * cap
     years = int(np.clip(round(float(y[0])), 1, MAX_YEARS)); age = float(Xe.age[0])
     return dict(aav=v, lo=max(v * q["lo"], FLOOR), hi=min(v * q["hi"], top), years=years, share=v / cap, cap=cap, start=start, cap_known=start in path,
-                age=age, ufa=bool(Xe.ufa[0]), ufa_end=bool(age + years >= 27 or done + years >= 7))
+                age=age, ufa=bool(Xe.ufa[0]), held=q["held"], tested=q["tested"], deals=q["deals"], ufa_end=bool(age + years >= 27 or done + years >= 7))
 
 
 def contract(pid, pos, season):
     """Deals on file for a player (contracts.csv, then signings.csv) and the model's price for his next one. season = the starting year now.
 
     now: the deal he is on. next: a signed deal that has not started. model: the price of his next deal; when that one is already
-    signed, the price on the day he signed it. All None when nobody has entered his current deal, because then we don't know when it ends."""
+    signed, the price on the day he signed it. All None when nobody has entered his current deal, because then we don't know when it ends.
+    Goalies get no price for now: too few sign to give an honest range (Model Reviewer, Dec 26 2026)."""
     A = pd.read_csv(HERE / "contracts.csv"); B = signings()
     rows = [dict(start=int(r.start), years=int(r.years), aav=float(r.aav), signed=r.signed, summer=getattr(r, "summer", None)) for d in (B, A) for r in d[d.player_id == pid].itertuples()]
     deals = list({d["start"]: d for d in rows}.values())
@@ -170,7 +177,8 @@ def contract(pid, pos, season):
     now = max((d for d in deals if d["start"] <= season < d["end"]), key=lambda d: d["start"], default=None)
     nxt = min((d for d in deals if d["start"] > season), key=lambda d: d["start"], default=None)
     if not now: return dict(cap_now=ceiling(season, NOW), now=None, next=nxt, model=None)
-    m = estimate(pid, pos, nxt["start"], nxt["signed"], KNOWN[nxt["summer"]]) if nxt and nxt["summer"] in KNOWN else estimate(pid, pos, nxt["start"] if nxt else now["end"])
+    if nxt and not nxt["summer"]: raise SystemExit(f"{pid}: a next deal belongs in signings.csv, so it can be priced on the day he signed")
+    m = None if pos == "G" else estimate(pid, pos, nxt["start"], nxt["signed"], path_at(nxt["summer"], nxt["signed"])) if nxt else estimate(pid, pos, now["end"])
     return dict(cap_now=ceiling(season, NOW), now=now, next=nxt, model=m)
 
 
@@ -193,6 +201,7 @@ def backtest():
             print(f"  against {n}: average miss {mean(g).mean():.3f} -> {mean(f).mean():.3f}M, gain {d.mean():+.3f} [{np.quantile(b, .025):+.3f}, {np.quantile(b, .975):+.3f}]")
         for band, i in ({"goalies": f.est > 0} if G else {"skaters under $5M": f.est < BIG, "skaters $5M+": f.est >= BIG}).items():
             a, z = r[i & (f.summer == 2025)].quantile([.1, .9]), r[i & (f.summer == 2026)]
+            out[band].update(held=int(((z >= a[.1]) & (z <= a[.9])).sum()), tested=len(z), deals=int((signings().pos.eq("G") == G).sum()))
             print(f"  {band}: a range set on 2025 holds {((z >= a[.1]) & (z <= a[.9])).mean():.0%} of {len(z)} deals in 2026, {(z > a[.9]).mean():.0%} above")
     (HERE / "range.json").write_text(json.dumps(out, indent=1) + "\n")
 

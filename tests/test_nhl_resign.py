@@ -31,7 +31,7 @@ def test_ranges_hold_the_estimate():
 
 def test_contract_table_shows_a_signed_next_deal():
     d = dict(start=2027, years=8, aav=20.4, end=2035, share=.18, cap=113.5, age=36, ufa=True)
-    m = dict(aav=15.6, lo=12.1, hi=22.7, years=7, share=.138, cap=113.5, start=2027, age=28.7, ufa=True, ufa_end=True)
+    m = dict(aav=15.6, lo=12.1, hi=22.7, years=7, share=.138, cap=113.5, start=2027, age=28.7, ufa=True, ufa_end=True, held=14, tested=31, deals=440)
     now = dict(d, start=2021, years=6, aav=9.0, end=2027, age=28)
     t = card.deal(dict(contract=dict(cap_now=104.0, now=now, next=d, model=m)))
     assert "$20.4M" in t and "last one" in t and "$12.1M to $22.7M" in t and "UFA at 28" in t
@@ -41,6 +41,17 @@ def test_contract_table_shows_a_signed_next_deal():
 def test_card_is_held_without_his_current_deal():
     F = dict(name="Test Skater", goalie=False, line=dict(gp=10, g=4, a=5), last=[{}] * 10, contract=dict(now=None, next=None, model=None))
     with pytest.raises(SystemExit, match="not on file"): card.check(F)
+
+
+def test_goalies_get_no_price():
+    d = dict(start=2020, years=8, aav=9.5, end=2028, share=.12, cap=81.5, age=33, ufa=True)
+    t = card.deal(dict(contract=dict(cap_now=104.0, now=d, next=None, model=None)))
+    assert "$9.5M" in t and "Model" not in t and "range" not in t
+
+
+def test_cap_news_reaches_later_deals():
+    assert 2025 not in resign.path_at(2024, "2025-01-30") and resign.path_at(2024, "2025-03-07")[2027] == 113.5
+    assert 2028 not in resign.path_at(2026, "2026-08-28") and resign.path_at(2026, "2026-09-28")[2028] == 127.5
 
 
 def test_cells_keep_every_shot():

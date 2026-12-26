@@ -1,0 +1,167 @@
+{
+ "text": "Seahawks 20, Rams 13\n\nSam Darnold threw only four incompletions. The biggest play was Ty Okada's interception in the second quarter, with the Seahawks still behind.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #Seahawks #RamsHouse",
+ "alt": "The Fine Print NFL recap: Seahawks 20, Rams 13, Week 16. Win-probability chart, key plays, rarity meter, position-by-position matchups, who won it, and Deserve to win. Seahawks graded 7.2 points better and won by 7. The Seahawks never sacked Stafford but intercepted him twice in a 20-13 win over the Rams. Sam Darnold completed 19 of 23 passes, and Jaxon Smith-Njigba had 121 yards and the go-ahead touchdown in the fourth quarter.",
+ "facts": {
+  "win": "SEA",
+  "lose": "LA",
+  "score": {
+   "SEA": 20,
+   "LA": 13
+  },
+  "pre_w": 0.6307984403862388,
+  "upset_rank": 139,
+  "min_w": 0.3904719821764756,
+  "colors": {
+   "LA": "#003594",
+   "SEA": "#1A1612"
+  },
+  "hero_auto": [
+   [
+    "+19",
+    "QB EDGE",
+    "Top offensive edge",
+    "SEA"
+   ],
+   [
+    "121",
+    "SMITH-NJIGBA REC YARDS",
+    "9 rec, 121 yds, 1 TD (11 tgt)",
+    "SEA"
+   ],
+   [
+    "113",
+    "WILSON RUSH YARDS",
+    "24 carries, 113 yds",
+    "SEA"
+   ],
+   [
+    "4",
+    "STRAIGHT SEAHAWKS WINS",
+    "and counting",
+    "SEA"
+   ]
+  ],
+  "turning": [
+   [
+    "Q1 4:12",
+    "Darnold to Barner, 6 yds",
+    0.478,
+    -0.08722485576926292
+   ],
+   [
+    "Q1 3:05",
+    "Penalty on LA: neutral zone infraction",
+    0.39,
+    0.1045116153462235
+   ],
+   [
+    "Q2 8:14",
+    "Okada INT of Stafford",
+    0.408,
+    0.17116707372245388
+   ],
+   [
+    "Q4 13:13",
+    "Darnold to Smith-Njigba, 29-yd TD",
+    0.707,
+    0.11229248866357355
+   ],
+   [
+    "Q4 7:00",
+    "Witherspoon INT of Stafford",
+    0.793,
+    0.11777282328201977
+   ]
+  ],
+  "tp_title": "THE KNOCKOUT",
+  "tp_cap": "<b>The biggest swing:</b> with the Rams up 7-3 in the second quarter, Ty Okada intercepted Stafford at the Seahawks' 41. The Seahawks' win chance went from 41% to 58% (+17 points). Smith-Njigba's 29-yard go-ahead touchdown in the fourth quarter added 11.",
+  "phases": {
+   "OFFENSE": "SEA",
+   "DEFENSE": "SEA",
+   "SPECIAL TEAMS": "LA"
+  },
+  "offe": {
+   "SEA": 0.056660109303814744,
+   "LA": -0.20478608903000198
+  },
+  "defe": {
+   "SEA": -0.20478608903000198,
+   "LA": 0.056660109303814744
+  },
+  "DW": 0.69635,
+  "potg": [
+   "Ty Okada",
+   "SEA",
+   0.1707723144493144,
+   5.219863622327836,
+   "most impact on the winning side"
+  ],
+  "best_in_loss": [
+   "Byron Young",
+   "LA",
+   0.07683259093955386,
+   4.355891318877115
+  ],
+  "records": {
+   "SEA": "10-5",
+   "LA": "8-7"
+  },
+  "streaks": {
+   "SEA": [
+    "W",
+    3
+   ],
+   "LA": [
+    "W",
+    1
+   ]
+  },
+  "qc": {
+   "pass": true,
+   "fails": [],
+   "warns": []
+  },
+  "verdict": "Seahawks graded 7.2 points better and won by 7.",
+  "swing_ids": [
+   622,
+   647,
+   1298,
+   2927,
+   3346
+  ],
+  "dtw": {
+   "winner": 0.69635,
+   "xpts": {
+    "SEA": 18.849540385732976,
+    "LA": 11.64942958227231
+   },
+   "margin_sd": 13.586447338981126,
+   "n_poss": 18,
+   "n_plays": 149,
+   "edge_home": 7.2001108034606665
+  },
+  "deck": "The Seahawks never sacked Stafford but intercepted him twice in a 20-13 win over the Rams. Sam Darnold completed 19 of 23 passes, and Jaxon Smith-Njigba had 121 yards and the go-ahead touchdown in the fourth quarter."
+ },
+ "headline": "Seahawks 20, Rams 13",
+ "deserve": {
+  "model": "3.0",
+  "home": 0.6964,
+  "edge_home": 7.2,
+  "xpts": {
+   "SEA": 18.8,
+   "LA": 11.6
+  },
+  "n_poss": 18,
+  "verdict": "Seahawks graded 7.2 points better and won by 7."
+ },
+ "qc": {
+  "pass": true,
+  "fails": [],
+  "warns": []
+ },
+ "game_id": "2026_16_LA_SEA",
+ "status": "auto",
+ "png": "NFL Recap LA at SEA.png",
+ "png2": "NFL Eric Equation LA at SEA.png",
+ "alt2": "The Eric Equation vs. The Math for Rams at Seahawks: the model picked Seahawks 23, Rams 20; Eric picked Seahawks 27, Rams 24; the final was Seahawks 20, Rams 13. Season, same games: Math 15-4, Eric 14-5."
+}

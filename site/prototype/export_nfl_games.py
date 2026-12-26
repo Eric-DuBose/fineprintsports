@@ -23,6 +23,8 @@ wk = GAMES[(GAMES.season == 2026) & GAMES.week.between(w0, w1) & GAMES.home_scor
 ONLY = [x for x in os.environ.get("ONLY", "").split(",") if x]   # rerun just these games
 sys.path.insert(0, str(NFL))
 import play_replay  # noqa: E402
+sys.path.insert(0, str(ROOT / "site/scripts/export"))
+import nfl_recap  # noqa: E402  (the approved recap page's panels and their deeper layers: site/scripts/export/nfl_recap.py)
 
 
 def posted_numbers(gid, M):
@@ -116,6 +118,11 @@ for gid in wk.game_id:
                n_poss=M["DTI"].get("n_poss"), potg=[M["potg"]["name"], M["potg"].team, r(M["potg"].wpa, 4), r(M["potg"].epa, 2), M["potg_why"]],
                best_in_loss=([M["best_loss"]["name"], M["best_loss"].team, r(M["best_loss"].wpa, 4), r(M["best_loss"].epa, 2)] if M["best_loss"] is not None else None),
                posted=dict(text=pcp.get("text"), headline=pcp.get("headline"), deck=pcp.get("facts", {}).get("deck")) if pcp else None)
+    try:   # the approved recap page; a game it cannot build keeps the older layout
+        rec["page"] = nfl_recap.extras(M, play_replay.posted(gid), pcp.get("facts") or {}, fix_name, bool(pcp))
+        del rec["plays"]   # the page's own list holds the same plays with more in each
+    except Exception as e:
+        import traceback; traceback.print_exc(); print(gid, "recap page FAILED, older layout kept:", repr(e)); rec.pop("page", None)
     (out / "games" / f"{gid}.json").write_text(json.dumps(rec, separators=(",", ":"), default=str))
     index.append(dict(id=gid, week=int(gm.week), day=str(gm.gameday), time=str(gm.gametime), home=HOME, away=AWAY, hs=M["SC"][HOME], as_=M["SC"][AWAY],
                       pre_w=r(M["pre_w"]), win=WIN, DW=r(M["DW"]), posted=bool(pcp)))

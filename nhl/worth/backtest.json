@@ -1,0 +1,809 @@
+{
+ "games": 5848,
+ "scores": {
+  "home ice only": {
+   "log_loss": 0.6908,
+   "goal_diff_mse": 6.787,
+   "r": -0.013
+  },
+  "worth": {
+   "log_loss": 0.6703,
+   "goal_diff_mse": 6.381,
+   "r": 0.247
+  },
+  "pay": {
+   "log_loss": 0.6739,
+   "goal_diff_mse": 6.468,
+   "r": 0.214
+  },
+  "worth at 27 (old card figure)": {
+   "log_loss": 0.6738,
+   "goal_diff_mse": 6.45,
+   "r": 0.22
+  },
+  "points a game": {
+   "log_loss": 0.673,
+   "goal_diff_mse": 6.432,
+   "r": 0.228
+  },
+  "ice time": {
+   "log_loss": 0.6803,
+   "goal_diff_mse": 6.571,
+   "r": 0.2
+  },
+  "last season's goal difference": {
+   "log_loss": 0.6793,
+   "goal_diff_mse": 6.56,
+   "r": 0.188
+  },
+  "worth, skaters": {
+   "log_loss": 0.6699,
+   "goal_diff_mse": 6.372,
+   "r": 0.248
+  },
+  "pay, skaters": {
+   "log_loss": 0.6752,
+   "goal_diff_mse": 6.488,
+   "r": 0.207
+  },
+  "worth and pay": {
+   "log_loss": 0.6708,
+   "goal_diff_mse": 6.384,
+   "r": 0.243
+  }
+ },
+ "PRIMARY worth over pay": {
+  "log_loss": [
+   0.0036,
+   -0.0051,
+   0.012
+  ],
+  "goal_diff_sq_error": [
+   0.0873,
+   -0.0405,
+   0.2241
+  ],
+  "by_season": [
+   -0.0016,
+   0.0039,
+   -0.0007,
+   0.0056,
+   0.019
+  ]
+ },
+ "gains": {
+  "worth over home ice only": {
+   "log_loss": [
+    0.0205,
+    0.0079,
+    0.0334
+   ],
+   "goal_diff_sq_error": [
+    0.4062,
+    0.2169,
+    0.6267
+   ],
+   "by_season": [
+    0.0176,
+    0.0344,
+    0.0182,
+    0.0063,
+    0.0325
+   ]
+  },
+  "worth over worth at 27 (old card figure)": {
+   "log_loss": [
+    0.0035,
+    -0.0046,
+    0.0113
+   ],
+   "goal_diff_sq_error": [
+    0.0695,
+    -0.0448,
+    0.1908
+   ],
+   "by_season": [
+    -0.0031,
+    0.0028,
+    0.0005,
+    0.0067,
+    0.0189
+   ]
+  },
+  "worth over points a game": {
+   "log_loss": [
+    0.0026,
+    -0.004,
+    0.009
+   ],
+   "goal_diff_sq_error": [
+    0.0509,
+    -0.0479,
+    0.1479
+   ],
+   "by_season": [
+    -0.0028,
+    0.001,
+    0.0033,
+    0.0054,
+    0.0105
+   ]
+  },
+  "worth over ice time": {
+   "log_loss": [
+    0.0099,
+    -0.0012,
+    0.0211
+   ],
+   "goal_diff_sq_error": [
+    0.19,
+    0.0207,
+    0.3596
+   ],
+   "by_season": [
+    -0.0071,
+    0.0116,
+    0.0157,
+    0.0143,
+    0.0214
+   ]
+  },
+  "worth over last season's goal difference": {
+   "log_loss": [
+    0.0089,
+    0.0012,
+    0.0164
+   ],
+   "goal_diff_sq_error": [
+    0.1792,
+    0.0579,
+    0.2948
+   ],
+   "by_season": [
+    0.0085,
+    0.0094,
+    0.0029,
+    0.0125,
+    0.0141
+   ]
+  },
+  "pay over home ice only": {
+   "log_loss": [
+    0.0169,
+    0.0074,
+    0.0268
+   ],
+   "goal_diff_sq_error": [
+    0.3188,
+    0.1561,
+    0.4999
+   ],
+   "by_season": [
+    0.0192,
+    0.0305,
+    0.0189,
+    0.0007,
+    0.0134
+   ]
+  },
+  "worth, skaters over pay, skaters": {
+   "log_loss": [
+    0.0053,
+    -0.0033,
+    0.0136
+   ],
+   "goal_diff_sq_error": [
+    0.116,
+    -0.0108,
+    0.2505
+   ],
+   "by_season": [
+    0.0042,
+    0.0052,
+    -0.0002,
+    0.0059,
+    0.0185
+   ]
+  },
+  "worth and pay over worth": {
+   "log_loss": [
+    -0.0005,
+    -0.002,
+    0.0009
+   ],
+   "goal_diff_sq_error": [
+    -0.0027,
+    -0.0207,
+    0.0143
+   ],
+   "by_season": [
+    -0.0013,
+    -0.0013,
+    0.0007,
+    0.0,
+    -0.0004
+   ]
+  },
+  "worth and pay over pay": {
+   "log_loss": [
+    0.0031,
+    -0.0054,
+    0.0116
+   ],
+   "goal_diff_sq_error": [
+    0.0846,
+    -0.0357,
+    0.2143
+   ],
+   "by_season": [
+    -0.0029,
+    0.0025,
+    -0.0,
+    0.0056,
+    0.0186
+   ]
+  }
+ },
+ "both": {
+  "worth": [
+   0.54,
+   0.34,
+   0.76
+  ],
+  "pay": [
+   0.15,
+   -0.05,
+   0.33
+  ]
+ },
+ "weights": {
+  "1 parts": {
+   "all": [
+    1.12,
+    0.9,
+    1.36
+   ]
+  },
+  "4 parts": {
+   "attack": [
+    1.09,
+    0.73,
+    1.4
+   ],
+   "defense": [
+    1.41,
+    0.63,
+    2.12
+   ],
+   "penalties": [
+    1.58,
+    -1.14,
+    4.16
+   ],
+   "goaltending": [
+    0.66,
+    -0.36,
+    1.72
+   ]
+  },
+  "6 parts": {
+   "offense": [
+    1.97,
+    1.2,
+    2.68
+   ],
+   "defense": [
+    1.71,
+    0.95,
+    2.47
+   ],
+   "finishing": [
+    1.57,
+    -0.23,
+    3.32
+   ],
+   "special": [
+    -0.77,
+    -2.2,
+    0.68
+   ],
+   "penalties": [
+    1.63,
+    -1.09,
+    4.17
+   ],
+   "goaltending": [
+    0.82,
+    -0.22,
+    1.86
+   ]
+  }
+ },
+ "slope_by_season": {
+  "20222023": [
+   1.07,
+   0.61,
+   1.57
+  ],
+  "20232024": [
+   1.31,
+   0.82,
+   1.7
+  ],
+  "20242025": [
+   0.95,
+   0.44,
+   1.39
+  ],
+  "20252026": [
+   0.93,
+   0.42,
+   1.39
+  ],
+  "20262027": [
+   1.46,
+   0.84,
+   2.1
+  ]
+ },
+ "unseen_mse": {
+  "every_part_counts_once": 6.368,
+  "free_weights": 6.388
+ },
+ "teams": {
+  "correlation with goal difference": {
+   "worth": [
+    0.746,
+    0.661,
+    0.799
+   ],
+   "pay": [
+    0.619,
+    0.5,
+    0.706
+   ],
+   "place": [
+    0.651,
+    0.536,
+    0.735
+   ],
+   "ppg": [
+    0.691,
+    0.59,
+    0.763
+   ],
+   "toig": [
+    0.613,
+    0.482,
+    0.714
+   ],
+   "last_gd": [
+    0.592,
+    0.471,
+    0.673
+   ],
+   "worth minus pay": [
+    0.128,
+    0.048,
+    0.21
+   ]
+  },
+  "share of the change in goal difference explained by who came and went": {
+   "worth": [
+    0.314,
+    0.205,
+    0.428
+   ],
+   "pay": [
+    0.24,
+    0.137,
+    0.363
+   ],
+   "place": [
+    0.22,
+    0.12,
+    0.35
+   ],
+   "worth minus pay": [
+    0.074,
+    -0.017,
+    0.162
+   ]
+  }
+ },
+ "players": {
+  "all skaters, expected goals": {
+   "rows": 4558,
+   "worth": 0.37,
+   "pay": 0.28,
+   "ppg": 0.28,
+   "toig": 0.23,
+   "worth minus pay": [
+    0.091,
+    0.069,
+    0.116
+   ]
+  },
+  "all skaters, goals": {
+   "rows": 4558,
+   "worth": 0.26,
+   "pay": 0.21,
+   "ppg": 0.23,
+   "toig": 0.18,
+   "worth minus pay": [
+    0.045,
+    0.023,
+    0.068
+   ]
+  },
+  "forwards, expected goals": {
+   "rows": 2989,
+   "worth": 0.37,
+   "pay": 0.28,
+   "ppg": 0.28,
+   "toig": 0.23,
+   "worth minus pay": [
+    0.086,
+    0.056,
+    0.113
+   ]
+  },
+  "forwards, goals": {
+   "rows": 2989,
+   "worth": 0.28,
+   "pay": 0.26,
+   "ppg": 0.25,
+   "toig": 0.22,
+   "worth minus pay": [
+    0.024,
+    -0.004,
+    0.053
+   ]
+  },
+  "defensemen, expected goals": {
+   "rows": 1569,
+   "worth": 0.37,
+   "pay": 0.27,
+   "ppg": 0.3,
+   "toig": 0.23,
+   "worth minus pay": [
+    0.103,
+    0.059,
+    0.144
+   ]
+  },
+  "defensemen, goals": {
+   "rows": 1569,
+   "worth": 0.21,
+   "pay": 0.14,
+   "ppg": 0.19,
+   "toig": 0.12,
+   "worth minus pay": [
+    0.068,
+    0.025,
+    0.108
+   ]
+  },
+  "changed teams, expected goals": {
+   "rows": 806,
+   "worth": 0.26,
+   "pay": 0.14,
+   "ppg": 0.16,
+   "toig": 0.1,
+   "worth minus pay": [
+    0.125,
+    0.061,
+    0.188
+   ]
+  },
+  "changed teams, goals": {
+   "rows": 806,
+   "worth": 0.21,
+   "pay": 0.17,
+   "ppg": 0.18,
+   "toig": 0.15,
+   "worth minus pay": [
+    0.042,
+    -0.008,
+    0.094
+   ]
+  },
+  "salary on file, expected goals": {
+   "rows": 687,
+   "worth": 0.33,
+   "pay": 0.23,
+   "ppg": 0.22,
+   "toig": 0.14,
+   "salary": 0.17,
+   "worth minus pay": [
+    0.099,
+    0.035,
+    0.164
+   ],
+   "worth minus salary": [
+    0.155,
+    0.081,
+    0.223
+   ]
+  },
+  "salary on file, goals": {
+   "rows": 687,
+   "worth": 0.26,
+   "pay": 0.18,
+   "ppg": 0.21,
+   "toig": 0.11,
+   "salary": 0.17,
+   "worth minus pay": [
+    0.074,
+    -0.009,
+    0.142
+   ],
+   "worth minus salary": [
+    0.088,
+    0.003,
+    0.148
+   ]
+  }
+ },
+ "repeat": {
+  "5v5 offense, F": [
+   0.5,
+   0.43,
+   0.57,
+   1359
+  ],
+  "5v5 offense, D": [
+   0.43,
+   0.34,
+   0.51,
+   750
+  ],
+  "5v5 defense, F": [
+   0.34,
+   0.28,
+   0.4,
+   1359
+  ],
+  "5v5 defense, D": [
+   0.32,
+   0.24,
+   0.38,
+   750
+  ],
+  "finishing, F": [
+   0.22,
+   0.17,
+   0.27,
+   1329
+  ],
+  "finishing, D": [
+   0.01,
+   -0.11,
+   0.13,
+   223
+  ],
+  "penalties, F": [
+   0.48,
+   0.41,
+   0.54,
+   1219
+  ],
+  "penalties, D": [
+   0.48,
+   0.4,
+   0.56,
+   682
+  ],
+  "goaltending": [
+   0.1,
+   -0.02,
+   0.21,
+   233
+  ]
+ },
+ "ranges": {
+  "widened_by": {
+   "20232024": 3.41,
+   "20242025": 2.93,
+   "20252026": 2.93,
+   "20262027": 2.81
+  },
+  "all skaters, offense": {
+   "sd": 1.08,
+   "inside_80": 0.77,
+   "rows": 2752
+  },
+  "all skaters, defense": {
+   "sd": 0.89,
+   "inside_80": 0.844,
+   "rows": 2752
+  },
+  "top 60 by worth, offense": {
+   "sd": 1.21,
+   "inside_80": 0.722,
+   "rows": 237
+  },
+  "top 60 by worth, defense": {
+   "sd": 0.86,
+   "inside_80": 0.857,
+   "rows": 237
+  }
+ },
+ "price": {
+  "free agents": {
+   "deals": 302,
+   "per_win": 5.36,
+   "range": [
+    4.93,
+    5.85
+   ],
+   "fitted_line": [
+    2.1,
+    2.94
+   ],
+   "corr": 0.79
+  },
+  "free agents, 1 or 2 years": {
+   "deals": 165,
+   "per_win": 4.34,
+   "range": [
+    3.75,
+    5.09
+   ],
+   "fitted_line": [
+    1.77,
+    1.92
+   ],
+   "corr": 0.71
+  },
+  "free agents, 3 or more years": {
+   "deals": 137,
+   "per_win": 6.03,
+   "range": [
+    5.5,
+    6.59
+   ],
+   "fitted_line": [
+    2.94,
+    2.97
+   ],
+   "corr": 0.81
+  },
+  "free agents, 1.5 wins or more": {
+   "deals": 18,
+   "per_win": 3.76,
+   "range": [
+    3.14,
+    4.43
+   ],
+   "fitted_line": [
+    3.54,
+    2.38
+   ],
+   "corr": 0.61
+  },
+  "free agents, skaters": {
+   "deals": 262,
+   "per_win": 5.12,
+   "range": [
+    4.68,
+    5.54
+   ],
+   "fitted_line": [
+    2.09,
+    2.88
+   ],
+   "corr": 0.79
+  },
+  "free agents, goalies": {
+   "deals": 40,
+   "per_win": 9.09,
+   "range": [
+    7.18,
+    12.09
+   ],
+   "fitted_line": [
+    1.9,
+    4.79
+   ],
+   "corr": 0.82
+  },
+  "free agents, 2024": {
+   "deals": 114,
+   "per_win": 5.41,
+   "range": [
+    4.89,
+    6.1
+   ],
+   "fitted_line": [
+    2.02,
+    3.33
+   ],
+   "corr": 0.81
+  },
+  "free agents, 2025": {
+   "deals": 99,
+   "per_win": 4.84,
+   "range": [
+    4.17,
+    5.72
+   ],
+   "fitted_line": [
+    2.21,
+    2.46
+   ],
+   "corr": 0.76
+  },
+  "free agents, 2026": {
+   "deals": 89,
+   "per_win": 6.11,
+   "range": [
+    5.31,
+    7.15
+   ],
+   "fitted_line": [
+    1.8,
+    3.52
+   ],
+   "corr": 0.83
+  },
+  "not yet free agents": {
+   "deals": 199,
+   "per_win": 6.82,
+   "range": [
+    6.11,
+    7.66
+   ],
+   "fitted_line": [
+    2.75,
+    3.67
+   ],
+   "corr": 0.71
+  },
+  "free agents, first-year wins only": 4.76
+ },
+ "price_shape_rmse": {
+  "one price a win, from the minimum": 2.23,
+  "straight line, free start": 1.79,
+  "bent line": 1.91
+ },
+ "aging": {
+  "rows": 2832,
+  "yearly": {
+   "base": [
+    -0.014,
+    -0.037,
+    0.01
+   ],
+   "past27": [
+    -0.081,
+    -0.11,
+    -0.058
+   ],
+   "under25": [
+    0.253,
+    0.122,
+    0.452
+   ]
+  },
+  "unseen_error_cut": 0.157,
+  "left_by_33": 0.22
+ },
+ "league": {
+  "wins": 528.5,
+  "above_minimum": 2702,
+  "cap_above_minimum": 2702,
+  "cap": 3328,
+  "over_max": 8,
+  "per_win": {
+   "cap_share": 5.11,
+   "free_agents": 5.36,
+   "first_year": 4.76,
+   "stars": 3.76
+  },
+  "wins_a_goal": [
+   0.1629,
+   0.0038
+  ]
+ }
+}

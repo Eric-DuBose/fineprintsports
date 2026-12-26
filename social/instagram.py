@@ -1,6 +1,7 @@
 """Post an approved carousel, single image or Reel to Instagram (fine.print.sports). Runs in .github/workflows/instagram.yml, by hand only.
 
 Usage: python social/instagram.py check                    signs in, reads the account and today's quota. Posts nothing.
+       python social/instagram.py stats                    likes and comments on the last ten posts. Posts nothing.
        python social/instagram.py music "SONG, SONG"      looks songs up in Instagram's music library (no names = what is trending)
        python social/instagram.py fingerprint NAME         checks a draft and prints the fingerprint Eric's approval is tied to
        python social/instagram.py post NAME --mode dry|live
@@ -175,6 +176,12 @@ def cmd_check():
     print(f"::notice::Publishing allowed: {q.get('quota_usage')} used of {q.get('config', {}).get('quota_total')} in 24 hours. Nothing was posted.")
 
 
+def cmd_stats():
+    me = account(); print(f"::notice::{me.get('followers_count')} followers, {me.get('media_count')} posts")
+    for m in call("GET", f"{ACCOUNT}/media", fields="caption,permalink,timestamp,like_count,comments_count", limit=10).get("data", []):
+        print(f"::notice::{m.get('timestamp', '')[:10]} {m.get('like_count', '?')} likes, {m.get('comments_count', '?')} comments: {(m.get('caption') or '')[:50]!r} {m.get('permalink')}")
+
+
 def cmd_music(names):
     """Which songs Instagram lets our account attach to a Reel through its Audio API. Being listed is not permission to use a song."""
     account()
@@ -200,11 +207,12 @@ def cmd_post(name, live):
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["check", "music", "fingerprint", "post"]); ap.add_argument("name", nargs="?", default="")
+    ap.add_argument("cmd", choices=["check", "stats", "music", "fingerprint", "post"]); ap.add_argument("name", nargs="?", default="")
     ap.add_argument("--mode", choices=["dry", "live"], default="dry")
     a = ap.parse_args(argv)
     try:
         if a.cmd == "check": return cmd_check()
+        if a.cmd == "stats": return cmd_stats()
         if a.cmd == "music": return cmd_music(a.name)
         if a.cmd == "post": return cmd_post(a.name, a.mode == "live")
         d, images = load(a.name); bad = problems(d, images)

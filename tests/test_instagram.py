@@ -145,3 +145,9 @@ def test_reel_held_without_a_matching_approval(draft, meta, change):
                                      ({"index_first": False}, "faststart"), ({"cover": (1080, 1350)}, "cover")])
 def test_bad_reels(draft, kw, why):
     reel(draft(), **kw); assert why in "; ".join(ig.problems(*ig.load("t")))
+
+
+def test_stats_only_reads(meta, capsys):
+    log, state = meta; state["live"] = [{"caption": TEXT, "permalink": "https://www.instagram.com/p/x/", "timestamp": "2026-12-26T20:44:00+0000", "like_count": 3, "comments_count": 1}]
+    ig.main(["stats"])
+    assert "2026-12-26 3 likes, 1 comments" in capsys.readouterr().out and {m for m, _, _ in log} == {"GET"}

@@ -1,13 +1,16 @@
-"""Phone card options for an NFL game recap, one per section of the full page. DRAFT: nothing posts these until Eric picks.
- `from_recap` reads the names nfl/recap.py has
-after it builds the full page, so the numbers always agree. Card 1 has to read in a phone feed without a tap (Dec 25 2026: a
-reader said the full page had "too much in one place").
+"""The phone cards of an NFL game recap post, picked by Eric Dec 26 2026, in his order: the score and the biggest play, the
+matchups, how it swung, deserve to win (the grid). nfl/recap.py draws them in the same run as the full page (`build`), so the
+numbers always agree. The other cards here (who won it, by the numbers, drive by drive, how rare, the verdict) are not posted.
+A card that fails its layout check means the full page posts alone, as before.
 """
 import html
+import json
 
-from visual.cards import shell
+from visual.cards import shell, render
 from visual.phone.live import logo, CSS as BASE, PAPER, INK
 from visual.platforms import CARD_TALL
+
+PICKS = ("score", "matchups", "swing", "grid")   # Eric, Dec 26: 1, 8, 2, 3 from the menu; the posting order
 
 esc = lambda s: html.escape(str(s))
 GREY = "#4A4239"
@@ -44,7 +47,7 @@ h1.t{font-size:34px;margin:12px 0 6px}
 
 def chart(d, w=488, h=270):
     """Win chance for the winner over the game, with the numbered plays on the line."""
-    end = d["end"]; top = 8; H = h - 34
+    end = d["end"]; top = 32; H = h - 82
     X = lambda m: w * m / end; Y = lambda v: top + H * (1 - v); mid = Y(.5)
     pts = " ".join(f"{X(m):.1f},{Y(v):.1f}" for m, v in d["series"])
     cw, cl = d["col"][d["win"]], d["col"][d["lose"]]
@@ -56,7 +59,7 @@ def chart(d, w=488, h=270):
         o += f'<circle cx="{x:.1f}" cy="{y:.1f}" r="12" fill="{INK}"/><text x="{x:.1f}" y="{y + 5.8:.1f}" text-anchor="middle" font-size="16" font-weight="800" fill="{PAPER}">{i}</text>'
     for q in range(4):
         o += f'<text x="{X(7.5 + 15 * q):.1f}" y="{h - 4}" text-anchor="middle" font-size="16" font-weight="700" fill="{GREY}">Q{q + 1}</text>'
-    for y, t in ((24, d["win"]), (H - 2, d["lose"])):
+    for y, t in ((20, d["win"]), (h - 28, d["lose"])):
         o += f'<text x="4" y="{y}" font-size="18" font-weight="800" fill="{d["col"][t]}" stroke="{PAPER}" stroke-width="5" paint-order="stroke">{esc(d["nick"][t])}</text>'
     return f'<svg width="{w}" height="{h}" viewBox="0 0 {w} {h}" style="display:block">{o}</svg>'
 
@@ -69,7 +72,7 @@ def cards(d):
     out = []
 
     big = d["big"]; before, after = round(big["before"] * 100), round(big["after"] * 100)
-    rows = "".join(f'<div class="sc1" style="color:{col[t]}">{logo("nfl", t, 72, 60)}<span class="n">{esc(nick[t])}<span class="rc"> {d["rec"][t]}</span></span><b>{sc[t]}</b></div>' for t in (W, L))
+    rows = "".join(f'<div class="sc1" style="color:{col[t]}">{logo("nfl", t, 72, 60)}<span class="n" style="white-space:nowrap;font-size:{46 if len(nick[t]) < 9 else 36}px">{esc(nick[t])}<span class="rc"> {d["rec"][t]}</span></span><b>{sc[t]}</b></div>' for t in (W, L))
     out.append(("score", mk(
         f'<div style="margin-top:14px">{rows}</div><div style="border-top:3px solid {INK};margin:14px 0 0"></div>'
         f'<div style="margin:auto 0"><div class="k">THE BIGGEST PLAY</div><div class="play">{esc(big["text"])}</div>'
@@ -110,7 +113,7 @@ def cards(d):
     if d.get("grid"):
         fav = W if d["dtw"] >= .5 else L
         out.append(("grid", mk(f'{head("Deserve to win")}<div class="big" style="color:{col[fav]};font-size:44px">{esc(nick[fav])} {round(max(d["dtw"], 1 - d["dtw"]) * 100)}%</div>{d["grid"]}',
-                               "Our own model"), f"{final}. Deserve to win grid: replayed finals by winning margin and total points."))
+                               "Our own model"), f"{final}. Deserve to win: {nick[fav]} {round(max(d['dtw'], 1 - d['dtw']) * 100)}%. {d['grid_alt']}"))
     if d.get("drives"):
         row = lambda x: (("" if not x["first"] else f'<div class="qh">{"Q" + str(x["q"]) if x["q"] < 5 else "OT"}</div>')
                          + f'<div class="dv">{logo("nfl", x["team"], 30, 24)}<span style="{x["css"]}">{x["text"]}</span><b style="margin-left:auto">{x["score"]}</b></div>')
@@ -140,6 +143,19 @@ def cards(d):
     return out
 
 
+def build(R, folder, gid, record):
+    """Render the posted four into `folder` and list them in `record` as [{"png", "alt"}]. Any failure leaves no record."""
+    record.unlink(missing_ok=True)
+    try:
+        by = {k: (page, alt) for k, page, alt in cards(from_recap(R))}
+        pngs = render([by[k][0] for k in PICKS], folder / f"{gid}_cards", size=CARD_TALL)
+    except (Exception, SystemExit) as e:   # the layout check exits; either way the full page still posts
+        print(f"::warning title=NFL recap cards {gid}::not built, the full page posts alone: {e}".replace("\n", " "))
+        return
+    record.parent.mkdir(parents=True, exist_ok=True)
+    record.write_text(json.dumps([{"png": p.name, "alt": by[k][1]} for p, k in zip(pngs, PICKS)], ensure_ascii=False))
+
+
 def from_recap(R):
     """The card numbers out of nfl/recap.py's names, after it has built the full page."""
     W, L, nick, col = R["WIN"], R["LOSE"], R["NICK"], R["COL"]; g, full, sg = R["g"], R["full"], R["sg"]; home = W == R["HOME"]
@@ -154,10 +170,18 @@ def from_recap(R):
         if r.interception == 1: s = f"{name(r.interception_player_id, None)} intercepted {qb}"
         elif r.touchdown == 1 and r.pass_touchdown == 1: s = f"{qb} threw a {y}-yard touchdown pass to {name(r.receiver_player_id, r.receiver_player_name)}"
         elif r.touchdown == 1 and r.rush_touchdown == 1: s = f"{name(r.rusher_player_id, r.rusher_player_name)} ran {y} yards for a touchdown"
-        else: s = R["ptitle"](r, True)
+        elif r.fumble_lost == 1: s = f"The {nick[r.posteam]} lost a fumble"
+        elif r.field_goal_attempt == 1: s = f"{name(r.kicker_player_id, r.kicker_player_name)} {'made' if r.field_goal_result == 'made' else 'missed'} a {int(r.kick_distance)}-yard field goal"
+        elif r.down == 4 and r.play_type in ("pass", "run"): s = f"The {nick[r.posteam]} {'converted' if y >= r.ydstogo else 'were stopped on'} 4th and {int(r.ydstogo)}"
+        elif r.sack == 1: s = f"{qb} was sacked"
+        elif r.play_type == "pass" and r.complete_pass == 1: s = f"{qb} completed a {y}-yard pass to {name(r.receiver_player_id, r.receiver_player_name)}"
+        elif r.play_type == "run": s = f"{name(r.rusher_player_id, r.rusher_player_name)} ran for {y} yards"
+        elif r.punt_attempt == 1: s = f"The {nick[r.posteam]} punted"
+        elif isinstance(r.penalty_type, str) and r.penalty_team in nick: s = f"The {nick[r.penalty_team]} were called for {r.penalty_type.lower()}"
+        else: s = short(R["ptitle"](r, True))
         hs, as_ = (r.posteam_score, r.defteam_score) if r.posteam == R["HOME"] else (r.defteam_score, r.posteam_score)
         sw, sl = (hs, as_) if home else (as_, hs)
-        state = (f"the score tied {int(sw)}-{int(sl)}" if sw == sl else f"the {nick[W]} up {int(sw)}-{int(sl)}" if sw > sl else f"the {nick[L]} up {int(sl)}-{int(sw)}")
+        state = (f"the score tied {int(sw)}\u2011{int(sl)}" if sw == sl else f"the {nick[W]} up {int(sw)}\u2011{int(sl)}" if sw > sl else f"the {nick[L]} up {int(sl)}\u2011{int(sw)}")
         q = int(r.qtr); when = f"in the {ord_[q]} quarter" if q < 5 else "in overtime"
         before = float(r.w); return {"text": f"{s} {when}, with {state}.", "short": short(R["ptitle"](r, True)), "when": f"Q{q} {r.time[1:] if r.time.startswith('0') else r.time}" if q < 5 else f"OT {r.time}",
                                      "min": float(r.t) / 60, "before": before, "after": before + float(r.wa)}
@@ -196,7 +220,10 @@ def from_recap(R):
     matchups = [dict(pos=p, **m) for p, m in R["rows"]]
     import re
     line = re.sub(r"</?b>", "", R["vline"]).split(" · ")[0]
-    return {"hero": [(n, k, x, c) for n, k, x, c in R["hero"][:4]], "quarters": R["qsc"], "line": line, "grid": R["replay_grid"](),
+    mf = R["MF"]; hn, an = nick[R["HOME"]], nick[R["AWAY"]]
+    grid = R["replay_grid"]()   # fills MF, the modeled final
+    grid_alt = f"Modeled final: {hn} {mf['home']}, {an} {mf['away']}. The grid shows the share of 20,000 replays by winning margin and total points."
+    return {"grid_alt": grid_alt, "hero": [(n, k, x, c) for n, k, x, c in R["hero"][:4]], "quarters": R["qsc"], "line": line, "grid": grid,
             "drives": drives, "rare": rare, "ngames": len(R["GT"]), "matchups": matchups, "week": int(R["gm"].week), "win": W, "lose": L, "nick": nick, "col": col, "sc": R["SC"], "rec": {t: R["rec"](t) for t in (W, L)},
             "big": big, "plays": plays, "series": series, "end": end,
             "potg": {"name": potg["name"], "team": potg.team, "line": R["potg_stat"], "share": sg(potg.wpa * 50, 0) + "%"},

@@ -58,7 +58,7 @@ game_inks = lambda a, h: logo_ink.inks("nfl", a, h)
 COL = dict(zip((AWAY, HOME), game_inks(AWAY, HOME)))
 COL.update(STORY.get("colors", {}))
 sg = lambda x, d=1: f"{0:.{d}f}" if round(float(x), d) == 0 else f"{x:+.{d}f}".replace("-", "−")
-def last(n): n = str(n).replace(" Jr.", "").replace(" III", "").replace(" II", "").replace(" IV", ""); return n.split(" ")[-1]
+def last(n): n = str(n).replace(" Jr.", "").replace(" Sr.", "").replace(" III", "").replace(" II", "").replace(" IV", ""); return n.split(" ")[-1]
 def full(pid, fallback=""): return RO.full_name.get(pid, fallback) if isinstance(pid, str) else fallback
 def pos_of(pid): return RO.position.get(pid, "?") if isinstance(pid, str) else "?"
 nm_ = lambda s: last(re.sub(r"^\d+-", "", str(s)).replace(".", ". ").split(". ")[-1]) if isinstance(s, str) else ""
@@ -1220,7 +1220,6 @@ facts["swing_ids"] = SWING_IDS
 facts["dtw"] = {"winner": DW, **{k: v for k, v in DTI.items() if k != "drive_xp"}}
 (ROOT / "raw/facts").mkdir(parents=True, exist_ok=True); json.dump(facts, open(ROOT / f"raw/facts/{GID}.json", "w"), indent=1, default=str)
 
-if _os.environ.get("RECAP_CARDS"):   # DRAFT phone cards (visual/phone/nfl_recap_cards.py), only when asked; nothing posts them
-    from visual.cards import render
+if not _os.environ.get("NO_RENDER"):   # the four phone cards the post carries (Eric, Dec 26), from this same run
     from visual.phone import nfl_recap_cards as NC
-    render([p for _, p, _ in NC.cards(NC.from_recap(globals()))], _os.environ["RECAP_CARDS"], size=NC.CARD_TALL)
+    NC.build(globals(), OUT.parent, GID, ROOT / "raw/facts" / f"{GID}_cards.json")

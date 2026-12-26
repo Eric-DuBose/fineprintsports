@@ -123,6 +123,10 @@ def main():
             if ec: c["png2"], c["alt2"] = ec
         except Exception as ex:   # the strip is an extra: a failure here never holds the recap
             print(f"{gid}: Eric Equation strip skipped ({ex})")
+        cards_f = ROOT / f"raw/facts/{gid}_cards.json"   # written by recap.py only when all four cards pass their check
+        c.pop("cards", None)
+        if cards_f.exists():
+            c["cards"] = json.loads(cards_f.read_text())
         cap_f.write_text(json.dumps(c, indent=1, ensure_ascii=False) + "\n")
         made.append(str(cap_f.relative_to(ROOT.parent)))
     print("drafted:", *made, sep="\n  ") if made else print("no new finals")

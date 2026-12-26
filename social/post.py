@@ -316,7 +316,7 @@ PHONE_MODE = "cards"   # Eric, Dec 22 2026: phone cards only; the full page goes
 REPLY_TEXT = {"standings": "The other conference, and the full page with every division.", "tonight": "The rest of tonight, and the full page.",
               "nba-standings": "The other conference, and the full page.", "nba-tonight": "The rest of tonight, and the full page.",
               "nfl-standings": "The other conference, and the full page with every division.", "nfl-schedule": "The rest of the week, and the full pages.",
-              "nhl-recap": "The full page from this game.", "nba-recap": "The full page from this game."}
+              "nhl-recap": "The full page from this game.", "nfl-recap": "The full page from this game.", "nba-recap": "The full page from this game."}
 
 
 def phone_cards(kind, date):
@@ -327,7 +327,7 @@ def phone_cards(kind, date):
 
 
 def recap_cards(cap, folder):
-    """[(png, alt)] a recap's caption file lists (visual/phone/recap_cards.py). Empty when none were built or one is missing: the full
+    """[(png, alt)] a recap's caption file lists (the sport's recap cards module). Empty when none were built or one is missing: the full
     page then posts alone, as before."""
     cards = [(folder / c["png"], c["alt"]) for c in (cap or {}).get("cards") or []]
     if all(p.exists() for p, _ in cards): return cards

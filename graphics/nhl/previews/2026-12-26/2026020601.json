@@ -1,0 +1,68 @@
+{
+ "game_id": 2026020601,
+ "date": "2026-12-26",
+ "game": "TBL@FLA",
+ "platforms": [
+  "x",
+  "bluesky"
+ ],
+ "start_utc": "2026-12-26 23:00:00+00:00",
+ "gotn": true,
+ "posts": [
+  {
+   "png": "out/preview/2026-12-26_TBL_at_FLA/cards/pick_1.png",
+   "alt": "Tampa Bay 20-12-5 at Florida 21-11-5. Modeled winner: Tampa Bay, 58.2%. Projected final, one simulated game our pick wins: Tampa Bay 2-0. Grid of every final score per 100 simulated games.",
+   "text": "Lightning at Panthers, 6 PM ET at Amerant Bank Arena. Florida has 38 goals in its last 10 games, Tampa Bay 24. If the Lightning lose in regulation, Montreal can take 3rd in the Atlantic with a win.\n#GoBolts #TimeToHunt #NHL",
+   "text_bsky": "Lightning at Panthers, 6 PM ET at Amerant Bank Arena. Florida has 38 goals in its last 10 games, Tampa Bay 24. If the Lightning lose in regulation, Montreal can take 3rd in the Atlantic with a win.\n#GoBolts #TimeToHunt #NHL",
+   "more": [
+    [
+     "out/preview/2026-12-26_TBL_at_FLA/cards/little_1.png",
+     "This season, Tampa Bay then Florida, with league rank. Wins after trailing: 5 (27th), 11 (3rd); Record allowing first: 3-10-4 (28th), 7-9-2 (10th); Record scoring first: 17-2-1 (6th), 15-2-2 (9th); Losses after leading: 4 (1st), 6 (8th); Record in one-goal games: 6-1-5 (12th), 10-2-4 (6th); Net power plays drawn: +16 (5th), -9 (25th); Goals with goalie pulled: 3 (17th), 5 (7th); Empty-net goals allowed: 11 (28th), 6 (14th)."
+    ],
+    [
+     "out/preview/2026-12-26_TBL_at_FLA/cards/ladder_1.png",
+     "League rank of 32, Tampa Bay then Florida. Shots: 53.3% (6th), 51.3% (13th); Chances: 53.9% (8th), 49.4% (18th); Best chances: 54.4% (6th), 46.2% (23rd); Goals: 53.3% (9th), 52.1% (13th); Power play: 19.4% (26th), 25.2% (9th); Penalty kill: 76.9% (18th), 81.8% (7th); Goals saved: +6.7 (7th), +10.2 (5th)."
+    ],
+    [
+     "out/preview/2026-12-26_TBL_at_FLA/cards/goalies_1.png",
+     "The goalies. Expected starters, not confirmed. Dennis Hildeby, Tampa Bay: save percentage 0.882, -1.2 goals saved vs. expected (33rd of 64), -2.2 over the last 10 games. Jacob Markstrom, Florida: save percentage 0.900, +7.5 goals saved vs. expected (11th of 64), +5.9 over the last 10 games."
+    ]
+   ]
+  }
+ ],
+ "built_utc": "2026-12-26T20:13:18.576929+00:00",
+ "status": "auto",
+ "needs_review": [],
+ "facts": {
+  "pick": "TBL 58%",
+  "final": "0-2",
+  "model": "v3.1"
+ },
+ "copy": {
+  "day": "Sat Dec 26",
+  "when": "Tonight · 6:00 PM ET · Florida · ESPN+",
+  "headline_card": "Florida scored 38 in 10 games, Tampa Bay 24",
+  "v2_pick_line": "Tampa Bay is 3-4-3 in its last 10 and 2 points behind Florida in the Atlantic. The Lightning won 2-1 in Florida on Nov 28.",
+  "little_keys": [
+   "comeback_wins",
+   "win_allowing_first",
+   "win_scoring_first",
+   "blown_leads",
+   "one_goal",
+   "pen_diff",
+   "extra_attacker_for",
+   "en_against"
+  ],
+  "v2_little_title": "Florida has come back to win 11 times",
+  "v2_little_line": "Tampa Bay has 5, 27th in the league. Allowing the first goal, it is 3-10-4 and Florida is 7-9-2.",
+  "v2_ladder_title": "Tampa Bay's 5-on-5 play has slipped lately",
+  "v2_ladder_line": "At 5-on-5, Tampa Bay has 54% of the best chances this season, 6th in the league. Over the last 10 games it has 40% and Florida has 50%.",
+  "v2_goalies_title": "Markstrom stops .900 of shots, Hildeby .882",
+  "post": {
+   "text": "Lightning at Panthers, 6 PM ET at Amerant Bank Arena. Florida has 38 goals in its last 10 games, Tampa Bay 24. If the Lightning lose in regulation, Montreal can take 3rd in the Atlantic with a win.",
+   "text_bsky": "Lightning at Panthers, 6 PM ET at Amerant Bank Arena. Florida has 38 goals in its last 10 games, Tampa Bay 24. If the Lightning lose in regulation, Montreal can take 3rd in the Atlantic with a win."
+  },
+  "hashtags": "#GoBolts #TimeToHunt",
+  "written_by": "claude-sonnet-5-6"
+ }
+}

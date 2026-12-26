@@ -43,22 +43,22 @@
    12
   ],
   "four_factors": {
-   "efg": 0.7801590084910085,
-   "tovr": 3.6482235087676007,
-   "orbr": -1.6091544655013235,
-   "ftr": 1.43578188438826
+   "efg": 0.7808085938978125,
+   "tovr": 3.655959750379744,
+   "orbr": -1.6099896436736914,
+   "ftr": 1.444125091191967
   },
   "fine_print_margin": {
    "team": "OKC",
    "points": 2.5
   },
   "luck3": {
-   "MIN": 8.65813522964356,
-   "OKC": -3.3418647703564393
+   "MIN": 8.694713848842287,
+   "OKC": -3.3052861511577127
   },
   "luckft": {
-   "MIN": 1.7888514564512068,
-   "OKC": 2.8660506164248467
+   "MIN": 1.7902720833736385,
+   "OKC": 2.8676536461675823
   },
   "win": "OKC",
   "lose": "MIN",
@@ -103,17 +103,17 @@
    "OKC": 111.9
   },
   "rarity_top_pct": {
-   "p_low": 12.6,
-   "p_late": 35.5,
-   "p_big": 41.1,
-   "p_swing": 19.6
+   "p_low": 12.7,
+   "p_late": 35.4,
+   "p_big": 40.9,
+   "p_swing": 19.5
   },
   "deck": "Thunder trailed by 12 with 9:27 left in the second, when our model gave them a 10% chance. Shai Gilgeous-Alexander scored 38 and Jared McCain added 31 in the 114-107 win over Minnesota.",
   "kicker": "Free throws sealed a 12-point comeback"
  },
  "headline": "Thunder 114, Timberwolves 107",
  "png": "NBA Recap OKC at MIN.png",
- "status": "held: fits on the page",
+ "status": "auto",
  "cards": [
   {
    "png": "cards/401909100_1.png",

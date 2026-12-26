@@ -1,0 +1,17 @@
+{
+  "x": "https://x.com/i/status/2136834858601341120",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5ldsgz25x2n",
+  "updated_at": "2026-12-26T14:41:49.990071+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "\"Had a 10% chance\" doesn't say a chance of what or whose estimate it is. The fix says it's our model's chance to win.",
+      "Naming only McCain's 31 could read as if he led the team. Gilgeous-Alexander scored 38, so the fix names both.",
+      "Graphic, for the writer (not part of the story): the zone attempts add up to 90 for the Thunder and 89 for the Timberwolves, but the SHOTS column shows 89 and 88. Check whether one shot per team is counted differently.",
+      "Alt text, for the writer: \"how rare the game was\" appears twice."
+    ],
+    "before": "Thunder 114, Timberwolves 107\n\nThe Thunder had a 10% chance with 9:27 left in the second quarter. They won anyway, and Jared McCain scored 31 points.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #ThunderUp #TakeRoot",
+    "after": "Thunder 114, Timberwolves 107\n\nThe Thunder were down 12 in the second quarter, with a 10% chance to win in our model. They came back behind 38 points from Shai Gilgeous-Alexander and 31 from Jared McCain.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #ThunderUp #TakeRoot",
+    "model": "claude-sonnet-5-6"
+  }
+}

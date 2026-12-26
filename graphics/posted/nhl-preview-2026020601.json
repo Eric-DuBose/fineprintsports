@@ -1,0 +1,26 @@
+{
+  "x": [
+    "https://x.com/i/status/2136918515525300569"
+  ],
+  "x_done": true,
+  "bluesky": [
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5lweulp3f2z"
+  ],
+  "bsky_refs": [
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n5lweulp3f2z",
+      "cid": "bafyreihrafxwzxsfrabg2xax44ybpdhlyodegvu62ejcnpcb2qyu5lvsba"
+    }
+  ],
+  "bluesky_done": true,
+  "updated_at": "2026-12-26T20:14:15.592730+00:00",
+  "copy_editor": [
+    {
+      "verdict": "PASS",
+      "problems": [],
+      "before": "Lightning at Panthers, 6 PM ET at Amerant Bank Arena. Florida has 38 goals in its last 10 games, Tampa Bay 24. If the Lightning lose in regulation, Montreal can take 3rd in the Atlantic with a win.\n#GoBolts #TimeToHunt #NHL",
+      "after": "Lightning at Panthers, 6 PM ET at Amerant Bank Arena. Florida has 38 goals in its last 10 games, Tampa Bay 24. If the Lightning lose in regulation, Montreal can take 3rd in the Atlantic with a win.\n#GoBolts #TimeToHunt #NHL",
+      "model": "claude-sonnet-5-6"
+    }
+  ]
+}

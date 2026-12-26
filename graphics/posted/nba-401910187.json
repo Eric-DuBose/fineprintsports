@@ -1,0 +1,14 @@
+{
+  "x": "https://x.com/i/status/2136924760537964942",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5lxraq5vf2d",
+  "updated_at": "2026-12-26T20:39:04.682912+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Morant's 6 turnovers aren't in the facts, alt text or graphic, so the number can't be checked. Cut it and kept the 47-minute hook and his 35 points."
+    ],
+    "before": "Wizards 123, Trail Blazers 113\n\nWashington led for 47 of 48 minutes. Ja Morant scored 35 points for Portland and turned the ball over 6 times.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #ForTheDistrict #RipCity",
+    "after": "Wizards 123, Trail Blazers 113\n\nWashington led for 47 of 48 minutes, even with Ja Morant scoring 35 points for Portland.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #ForTheDistrict #RipCity",
+    "model": "claude-sonnet-5-6"
+  }
+}

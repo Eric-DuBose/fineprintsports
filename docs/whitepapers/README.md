@@ -24,6 +24,8 @@ improvement list for each sport are in `review/nhl-findings.md`, `review/nba-fin
 | 10 | Tonight scenarios (exhaustive what-can-change) | `scenarios.py` | tonight bullets, Game of the Night stakes | [nhl-tonight-scenarios.md](nhl-tonight-scenarios.md) |
 | 11 | Game of the Night score | `gotn.py` | tonight card order and label | [nhl-game-of-the-night.md](nhl-game-of-the-night.md) |
 | 11b | Season simulation and playoff odds (pregame v3 chances, rating shifts TAU 0.2, NHL tiebreakers, best-of-seven bracket, playoff scale 1; regular season backtested on 16 mornings, playoff series and rounds on 2021-22 to 2024-25, Dec 23) | `nhl/game/season_sim.py`, `site/scripts/export/nhl_deep.py`, `site/public/app/nhl-sim.js` | site /nhl/playoffs/ and team pages (no posts) | [nhl-season-simulation.md](nhl-season-simulation.md), backtest [review/nhl-season-sim-backtest.md](review/nhl-season-sim-backtest.md) |
+| 11c | Re-sign cost v2 (one yearly price and length for a new deal, from his rank and what 501 signings since 2024 say it pays) | `nhl/contracts/resign.py` | on-demand player card contract table (not posted) | [nhl-resign-cost.md](nhl-resign-cost.md) |
+| 11d | Player worth v1 (one season of a player's play in dollars: goals added from who was on the ice, wins above a freely available player, the league's cap money spread over its wins; skaters only, goalies blocked by the Model Reviewer; walk-forward tests 2022-23 to Dec 22 2026, Dec 26) | `nhl/worth/worth.py` (`ratings.py`, `backtest.py`) | "What he is worth" on the on-demand player card, never above 20% of the cap (not posted) | [nhl-player-worth.md](nhl-player-worth.md) |
 
 ## NBA
 

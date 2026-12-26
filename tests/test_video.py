@@ -50,3 +50,45 @@ def test_brand_video_matches_the_posted_recap():
     assert (g["w"], g["l"], len(g["goals"]), max(p for _, p in g["goals"])) == (9, 3, 9, 22)
     g["dtw"] = {"Los Angeles": 55.0, "Minnesota": 45.0}
     assert b.check(g) == ["loser wins most replays"]
+
+
+def test_replay_video_counts_real_replays():
+    import json
+    from visual.video import replay as v
+    root = pathlib.Path(__file__).resolve().parents[1]
+    g = v.load(root / "graphics/nhl/recaps/2026-12-22/2026020598.json")
+    d = json.loads((root / "visual/video/data/replay_2026020598.json").read_text())
+    g["easy"], g["hard"] = v.examples(root / "graphics/nhl/recaps/2026-12-22/2026020598.json", g["L"])
+    assert (g["easy"], g["hard"]) == (("Foligno", "Wild", 1, 86), ("Bogosian", "Wild", 69, 1))
+    g["grid"] = v.grid(root / "graphics/nhl/recaps/2026-12-22/2026020598.json")
+    r = v.replays(d, "26", "30")
+    assert v.check(g, d, r) == []
+    assert (r[:, 0] >= 9).sum() == 6 and v.pace(12, 7, 9, 24642)[-1] == v.N
+    html = v.page(g, d, r, "Tuesday, Dec 22")
+    assert '"nights": 14320' in html and ">79%</b><b>21%</b>" in html and "Kings score 2." in html
+    assert "one of the four least likely nights" in v.check(g, {**d, "rank": 5}, r)
+
+
+def test_oilers_video_refuses_a_stale_story():
+    import json
+    from visual.video import chances_rank as v
+    d = json.loads((pathlib.Path(__file__).resolve().parents[1] / "visual/video/data/chances_EDM.json").read_text())
+    assert v.check(d) == []
+    html = v.page(d)
+    assert ">2nd<" in html and "Out in the first round." in html and html.count('class="t') >= 32
+    for t in d["teams"]:
+        if t["team"] == "EDM": t["xrank"] = 9
+    assert v.check(d) == ["middle of the pack on chances"]
+
+
+def test_voice_times_follow_the_take():
+    import json
+    from visual.video import voice as v
+    t = json.loads((pathlib.Path(__file__).resolve().parents[1] / "visual/video/data/voice_2026020598.json").read_text())
+    clips = t["clips"]
+    assert all(a < b for a, b, _ in clips) and all(x[1] < y[0] for x, y in zip(clips, clips[1:]))
+    at, end = v.clock(clips)
+    assert at(clips[0][0]) == v.LEAD and abs(at(clips[1][0]) - (v.LEAD + 2.30 + .45)) < 1e-6
+    out = v.times(t)
+    assert abs(sum(x[0] for x in out.values()) - end) < .01
+    assert all(-.1 < m < x[0] for x in out.values() for m in x[1:])

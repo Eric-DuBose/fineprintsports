@@ -1,5 +1,5 @@
 """Instagram: nothing posts without Eric's approval of exactly that caption and those images, and nothing posts twice."""
-import json, os, sys
+import json, os, struct, sys
 import pytest
 from PIL import Image
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "social"))
@@ -108,3 +108,40 @@ def test_music_lookup_only_reads(meta, capsys, monkeypatch):
     assert "Song by Band (61 s, id 7)" in capsys.readouterr().out
     assert [d.get("search_query") for _, p, d in log if p == "ig_audio"] == ["Song", "Other"]
     assert {m for m, _, _ in log} == {"GET"}
+
+
+def mp4(w=1080, h=1920, secs=76, index_first=True):
+    box = lambda name, body: struct.pack(">I", len(body) + 8) + name + body
+    moov = box(b"moov", box(b"mvhd", bytes(12) + struct.pack(">II", 1000, secs * 1000) + bytes(80))
+               + box(b"tkhd", bytes(76) + struct.pack(">II", w << 16, h << 16)) + box(b"tkhd", bytes(84)))   # picture, then sound
+    mdat = box(b"mdat", bytes(20))
+    return box(b"ftyp", b"isom") + (moov + mdat if index_first else mdat + moov)
+
+
+def reel(root, approve=True, cover=(1080, 1920), **kw):
+    d0 = root / "graphics/instagram"; (d0 / "v.mp4").write_bytes(mp4(**kw)); Image.new("RGB", cover).save(d0 / "c.jpg")
+    d = {"text": TEXT, "video": "v.mp4", "cover": "c.jpg"}; f = d0 / "t.json"; f.write_text(json.dumps(d))
+    if approve: d["approved"] = {"by": "Eric", "when": "2026-12-27", "fingerprint": ig.fingerprint(*ig.load("t"))}; f.write_text(json.dumps(d))
+
+
+def test_posts_an_approved_reel_once(draft, meta):
+    reel(draft()); log, _ = meta
+    ig.main(["post", "t", "--mode", "live"]); ig.main(["post", "t", "--mode", "live"])
+    made = [d for m, p, d in log if m == "POST" and p.endswith("/media")]
+    assert len(published(log)) == len(made) == 1 and made[0]["media_type"] == "REELS" and made[0]["caption"] == TEXT
+    assert made[0]["video_url"].endswith("/abc/graphics/instagram/v.mp4") and made[0]["cover_url"].endswith("/c.jpg")
+
+
+@pytest.mark.parametrize("change", ["none", "video", "cover"])
+def test_reel_held_without_a_matching_approval(draft, meta, change):
+    root = draft(); reel(root, approve=change != "none")
+    if change == "video": (root / "graphics/instagram/v.mp4").write_bytes(mp4(secs=70))
+    if change == "cover": Image.new("RGB", (1080, 1920), "blue").save(root / "graphics/instagram/c.jpg")
+    with pytest.raises(SystemExit, match="HELD"): ig.main(["post", "t", "--mode", "live"])
+    assert not meta[0]
+
+
+@pytest.mark.parametrize("kw, why", [({"w": 1920, "h": 1080}, "bad video size"), ({"secs": 95}, "95 seconds"),
+                                     ({"index_first": False}, "faststart"), ({"cover": (1080, 1350)}, "cover")])
+def test_bad_reels(draft, kw, why):
+    reel(draft(), **kw); assert why in "; ".join(ig.problems(*ig.load("t")))

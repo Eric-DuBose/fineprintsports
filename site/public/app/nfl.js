@@ -4,6 +4,7 @@ import {
   el, txt, responsive, svgIn, path, hoverable, tip, untip, arrow, spark, statCell, toc, seg, section, note, table, wpChart, lines, bump, scatter, radar, strip,
   mount, bindSeg, empty,
 } from "./core.js";
+import { renderGame } from "./nfl-game.js";
 
 const S = "nfl";
 let IX = null, SN = null;
@@ -60,7 +61,7 @@ async function today() {
     <p class="dek">${plural(gs.length, "game")}. ${done.length ? `Our picks so far: ${hit.length} of ${done.length} right.` : ""} Previews have the modeled winner, the Fine Print line, every simulated final and the matchups by league rank.</p>${recordLine()}
     <nav class="daystrip" aria-label="Pick a week">${IX.weeks.map((k) => `<a href="${href.week(k)}" ${k === w ? 'aria-current="true"' : ""}><small>${k <= 18 ? "Week" : ""}</small><b>${k <= 18 ? k : esc(weekLabel(k))}</b><small>${(IX.games[k] || []).length} games</small></a>`).join("")}</nav>
     ${Object.keys(byDay).sort().map((d) => `<section class="blk"><div class="bh"><h2>${esc(longDate(d))}</h2></div><div class="cards">${byDay[d].sort((a, b) => a.time.localeCompare(b.time)).map(card).join("")}</div></section>`).join("") || empty("No games this week.")}
-    ${note("Modeled winner and Fine Print line: house ratings and simulation, published before kickoff. Market: the consensus closing spread, shown for comparison only. Deserved: the winner's chance to win when every possession is replayed from where it started.")}`);
+    ${note("Modeled winner and Fine Print line: house ratings and simulation, published before kickoff. Market: the consensus closing spread, shown for comparison only. Deserved: how often the winner comes out ahead when the game's plays are dealt again (possessions through Week 15).")}`);
   const s = $(".daystrip [aria-current=true]"); if (s) s.scrollIntoView({ block: "nearest", inline: "center" });
 }
 
@@ -158,6 +159,11 @@ async function gamePage(id) {
   Object.values(N.names || {}).forEach(addP); Object.values(N.places || {}).forEach(addP); (N.who || []).forEach((x) => addP(x.name));
   const hero = N.hero.map(([v, l, s, t]) => `<div><b style="color:${nc(t) || ACC}">${esc(v)}</b><span><b class="hl">${esc(scase(l))}</b><br>${esc(s)}</span></div>`).join("");
   const qsc = (t) => `<tr><td class="l tm"><span class="tw">${lg(t)}${tn(t, N, nn(t))}</span></td>${N.qsc[t].map((v) => `<td>${v}</td>`).join("")}<td><b>${N.score[t]}</b></td><td>${f1(N.xpts && N.xpts[t])}</td></tr>`;
+  const P0 = ixGame(id)?.preview ? await tryGet(S, `previews/${id}.json`) : null;
+  if (N.page) {   // the approved recap's layout, with deeper layers; if it cannot be drawn, the older page below still can
+    try { return renderGame(N, P0, { id, lg, href, scase, favTxt, spTxt, atsTxt, mktTxt, weekLabel, led: ledOf(id), teamFile: (t) => tryGet(S, `teams/${t}.json`) }); }
+    catch (e) { console.error("recap page", e); N.plays = N.page.plays.filter((p) => p.wp != null); }
+  }
   const rows = N.rows.map(([pos, d]) => { const A = d[a], H = d[h]; const w = A && H ? (A[2] > H[2] ? a : h) : null; const cell = (x, t) => (x ? `<td class="l wrap">${tn(t, N, x[0])}<br><span class="sub">${esc(x[1])}</span></td><td style="${w === t ? `font-weight:700;color:${nc(t)}` : ""}">${sgn(x[2], 1)}</td>` : "<td></td><td></td>"); return `<tr><td class="l"><b>${esc(pos)}</b></td>${cell(A, a)}${cell(H, h)}</tr>`; }).join("");
   const phases = Object.entries(N.phases).map(([ph, Q]) => `<div><h3>${esc(scase(ph))} <span class="pill" style="border-color:${nc(Q.edge)};color:${nc(Q.edge)}">${esc(nn(Q.edge))}</span></h3><p>${esc(Q.text)}</p>
     ${[a, h].map((t) => { const T = Q.teams[t]; return `<div class="phrow"><div>${tn(t, N, nn(t))} <span class="rk">${ord(T.rank)} in the NFL</span><br>${T.stats.map((s) => `<span class="sub">${esc(s[0])}: <b>${esc(s[1])}</b></span>`).join("<br>")}</div><div>${spark(T.last10, nc(t), { w: 120, h: 36, ref: 0 })}</div></div>`; }).join("")}</div>`).join("");
@@ -167,7 +173,7 @@ async function gamePage(id) {
   const potg = N.potg, bil = N.best_in_loss;
   const rare = N.rarity.map((r, i) => `<div><h3>${esc(scase(r.label))}</h3><div class="svgbox rare" data-i="${i}"></div><p>${esc(r.text)}</p><p class="sub">Out of ${r.n.toLocaleString()} games</p></div>`).join("");
   const grps = [...new Set(N.who.map((x) => x.grp))];
-  const P = ixGame(id)?.preview ? await tryGet(S, `previews/${id}.json`) : null;
+  const P = P0;
   const led = (SN && SN.ledger || []).find((l) => l.gid === id);
   const tt = scase(N.tp_title);
   mount(`<p class="crumb"><a href="/nfl/games/">Games</a> · <a href="${href.week(N.week)}">${esc(weekLabel(N.week))}</a>${P ? ` · <a href="${href.preview(id)}">Preview</a>` : ""} · <a href="${href.team(a)}">${esc(nn(a))}</a> · <a href="${href.team(h)}">${esc(nn(h))}</a></p>
@@ -271,7 +277,7 @@ async function teamPage(t) {
     ${section("t-num", "The numbers", `Season value and league rank, the last ${LAST} games with their rank and trend (▲ better lately), and the last ${SPARK_N} games one by one.`, `<div id="mtab"></div><p class="lines">Units by league rank, season then last ${LAST}: offense ${ord(T.units.off)} → ${ord(T.units.off4)}, defense ${ord(T.units.deff)} → ${ord(T.units.def4)}, special teams ${ord(T.units.st)} → ${ord(T.units.st4)}.</p>`)}
     ${section("t-rate", "Power rating, week by week", "Points better than an average team on a neutral field (left) and rank among all 32 (right). Pick lines on the rank chart to compare.", `<div class="two"><div class="svgbox" id="rate"></div><div class="svgbox" id="bump"></div></div>`)}
     ${section("t-epa", "Offense and defense, game by game", `EPA per play each game (dots) and the rolling ${LAST}-game average (line). For defense, lower is better.`, `<div class="two"><div><h3>Offense</h3><div class="svgbox" id="eo"></div></div><div><h3>Defense, EPA allowed</h3><div class="svgbox" id="ed"></div></div></div>`)}
-    ${section("t-dtw", "Did the result match the play?", "Deserve to win for every game: each possession replayed from where it started. Filled = won.", `<div class="svgbox" id="dtw"></div><div class="two"><div><h3>Won while deserving to lose</h3>${glist(stole)}</div><div><h3>Lost while deserving to win</h3>${glist(robbed)}</div></div>
+    ${section("t-dtw", "Did the result match the play?", "Deserve to win for every game: the share of replays each team won. Filled = won.", `<div class="svgbox" id="dtw"></div><div class="two"><div><h3>Won while deserving to lose</h3>${glist(stole)}</div><div><h3>Lost while deserving to win</h3>${glist(robbed)}</div></div>
       <p class="lines">Wins expected from points scored and allowed: ${f1(r.xw)}. Actual wins: ${r.w} (${sgn(r.luck, 1)}).</p>`)}
     ${section("t-picks", "Our picks in their games", picks.length ? `${hits.length} of ${picks.length} right` : "", `<div id="pk"></div>`)}
     ${section("t-log", "Every game", "Sort any column.", `<div id="log"></div>`)}

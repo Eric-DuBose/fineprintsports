@@ -1,0 +1,30 @@
+{
+  "x": [
+    "https://x.com/i/status/2136932726913507713"
+  ],
+  "x_done": true,
+  "bluesky": [
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5lzjsqpoo2l"
+  ],
+  "bsky_refs": [
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n5lzjsqpoo2l",
+      "cid": "bafyreie42dutpge5scdnfeyksi3m7tbemdxx6qjnllt4eli4xaptpmexnq"
+    }
+  ],
+  "bluesky_done": true,
+  "updated_at": "2026-12-26T21:10:42.687888+00:00",
+  "copy_editor": [
+    {
+      "verdict": "PASS",
+      "problems": [
+        "Graphic, not the caption: the headline breaks the score \"4-3\" across two lines. Keep the score together.",
+        "Graphic, not the caption: \"3 overtime wins in the last 5\" can't be checked, because the recent results don't show which games went to overtime. Verify it or remove it.",
+        "Graphic, not the caption: \"One simulated game our pick wins\" is hard to read and needs a rewrite."
+      ],
+      "before": "Devils at Sabres, 7:00 PM ET in Buffalo. The Sabres have won 6 straight, and four of the last 5 were 4-3 wins. New Jersey has lost 2 in a row but is still 11 points ahead.\n#NJDevils #Sabrehood #NHL",
+      "after": "Devils at Sabres, 7:00 PM ET in Buffalo. The Sabres have won 6 straight, and four of the last 5 were 4-3 wins. New Jersey has lost 2 in a row but is still 11 points ahead.\n#NJDevils #Sabrehood #NHL",
+      "model": "claude-sonnet-5-6"
+    }
+  ]
+}

@@ -27,7 +27,8 @@ def check(d):
     me = next(t for t in d["teams"] if t["team"] == d["team"]); w = d["widest"]
     want = {"32 teams": len(d["teams"]) == 32, "top three in the standings": me["rank"] <= 3, "middle of the pack on chances": 13 <= me["xrank"] <= 22,
             "level with the 2022-23 Bruins for the widest gap": {(x["season"], x["team"]) for x in w[:2]} == {("2026-27", d["team"]), ("2022-23", "BOS")} and w[0]["gap"] - w[1]["gap"] < 1,
-            "both stars are ahead of their chances": all(p["goals"] - p["xg"] >= 5 for p in d["shooters"])}
+            "both stars are ahead of their chances": all(p["goals"] - p["xg"] >= 5 for p in d["shooters"]),
+            "opponents are behind their chances": d["against"]["xg"] - d["against"]["goals"] >= 5}
     return [k for k, ok in want.items() if not ok]
 
 
@@ -37,7 +38,7 @@ CSS = BASE + """
 .t i{font:800 34px Inter;width:58px;text-align:right}.t img{width:72px;height:50px;object-fit:contain}
 .t.me{background:%(paper)s;color:%(ink)s;border-radius:9px;border:0;z-index:2;font-weight:800}
 .pr{display:flex;justify-content:space-between;align-items:flex-end;margin-top:34px}.pr div{font:700 25px/1.2 Inter}.pr b{display:block;font:800 178px/.95 Inter;letter-spacing:-.06em}
-.st{border-top:2px solid #1A161226;padding:20px 0 18px}.st h2{font:800 32px Inter;letter-spacing:-.02em}.st div{display:flex;justify-content:space-between;align-items:baseline;font:600 25px Inter;margin-top:6px}.st b{font:800 66px/1 Inter;letter-spacing:-.05em;margin-right:10px}
+.st{border-top:2px solid #1A161226;padding:13px 0 9px}.st h2{font:800 32px Inter;letter-spacing:-.02em}.st div{display:flex;justify-content:space-between;align-items:baseline;font:600 25px Inter;margin-top:6px}.st b{font:800 58px/1 Inter;letter-spacing:-.05em;margin-right:10px}
 """
 
 JS = """
@@ -55,7 +56,7 @@ window.seek=t=>{let s=0;D.scenes.forEach(([n,d],i)=>{const u=t-s+1e-6,last=i==D.
     $$('.t').forEach((g,j)=>{const y=pos(D.pos[j]);g.style.top=(y-1)*68-top+'px';g.firstChild.textContent=k<.002?D.rank[j][0]:k>.998?D.rank[j][1]:j==D.me?Math.round(y):''});
     punch($('.t.me'),(u-14*B)/.35,.05)}
   if(n=='points')$$('#points .v').forEach((g,j)=>rise(g,(u-j*3*B)/.3));
-  if(n=='stars')$$('#stars .v').forEach((g,j)=>rise(g,(u-[2,6,11][j]*B)/.3));
+  if(n=='stars')$$('#stars .v').forEach((g,j)=>rise(g,(u-[1,5,10][j]*B)/.3));
   if(n=='past')$$('#past .v').forEach((g,j)=>rise(g,(u-(3+j*4)*B)/.3));
   if(n=='ask')$$('#ask .v').forEach((g,j)=>rise(g,(u-[0,3,8][j]*B)/.3));
  })};
@@ -76,7 +77,7 @@ def page(d):
 <div class="sc" id="hook"><h1>The {nm} are</h1><div style="display:flex;align-items:center;justify-content:space-between"><div class="big" style="font-size:186px;margin-left:-8px">{nth(me['rank'])}</div><img src="{svg(d['team'])}" style="flex:none;width:136px;height:136px;object-fit:contain"></div><h1>in the NHL.</h1><h1 class="a" style="margin-top:26px;color:#E4553F">Their chances say middle of the pack.</h1></div>
 <div class="sc" id="drop"><h1 class="p" style="font-size:34px;position:absolute;white-space:nowrap">The standings, on points</h1><h1 class="q" style="font-size:34px;position:absolute;white-space:nowrap">The standings, on chances</h1><div class="win">{rows}</div></div>
 <div class="sc" id="points"><h1>Same {me['gp']} games.</h1><div class="pr"><div class="v"><b>{me['pts']}</b>points they have</div><div class="v"><b style="color:{RED}">{round(me['xpts'])}</b>points on chances</div></div></div>
-<div class="sc" id="stars"><h1>Where do the extra goals come from?</h1><div style="margin-top:18px">{stars}</div><h1 class="v" style="font-size:33px;margin-top:4px;color:{RED}">Can they keep that up?</h1></div>
+<div class="sc" id="stars"><h1>So how are they doing it?</h1><div style="margin-top:18px">{stars}</div><div class="st v"><h2>Their opponents</h2><div><span><b>{d["against"]["goals"]}</b>goals</span><span><b>{round(d["against"]["xg"])}</b>on chances</span></div></div></div>
 <div class="sc" id="past"><h1>The last team about this far ahead after {me['gp']} games?</h1><div class="v" style="display:flex;align-items:center;gap:20px;margin-top:26px"><img src="{svg('BOS')}" style="width:112px;height:112px;object-fit:contain"><div style="font:800 34px/1.15 Inter">2022-23 Bruins.<br>135 points, an NHL record.</div></div><h1 class="v" style="margin-top:30px;color:{RED}">Out in the first round.</h1></div>
 <div class="sc" id="ask"><h1 class="v" style="font-size:60px">Skill or luck?</h1><div class="v" style="font:800 32px/1.2 Inter;color:{RED};margin-top:20px">{nm} fans, make your case.</div>
 <div class="v" style="margin-top:44px;display:flex;align-items:center;gap:16px;font:700 40px Lora,FinePrintLora,serif">{mark(74, "hockey")}The Fine Print</div></div>

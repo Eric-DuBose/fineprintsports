@@ -1,0 +1,68 @@
+{
+ "game_id": 2026020606,
+ "date": "2026-12-26",
+ "game": "PIT@CAR",
+ "platforms": [
+  "x",
+  "bluesky"
+ ],
+ "start_utc": "2026-12-27 00:00:00+00:00",
+ "gotn": false,
+ "posts": [
+  {
+   "png": "out/preview/2026-12-26_PIT_at_CAR/cards/pick_1.png",
+   "alt": "Pittsburgh 15-19-3 at Carolina 27-6-3. Modeled winner: Carolina, 77.4%. Projected final, one simulated game our pick wins: Carolina 1-0. Grid of every final score per 100 simulated games.",
+   "text": "Penguins at Hurricanes, 7:00 PM ET at Lenovo Center. Pittsburgh has lost 14 games after leading. Carolina has outscored teams by 24 goals in third periods, best in the NHL.\n#LetsGoPens #CarolinaCulture #NHL",
+   "text_bsky": "Penguins at Hurricanes, 7:00 PM ET at Lenovo Center. Pittsburgh has lost 14 games after leading. Carolina has outscored teams by 24 goals in third periods, best in the NHL.\n#LetsGoPens #CarolinaCulture #NHL",
+   "more": [
+    [
+     "out/preview/2026-12-26_PIT_at_CAR/cards/little_1.png",
+     "This season, Pittsburgh then Carolina, with league rank. Losses after leading: 14 (31st), 4 (1st); 3rd-period goal margin: -12 (28th), +24 (1st); Record scoring first: 11-11-1 (28th), 20-2-1 (4th); Margin, first 5 minutes: -2 (22nd), +10 (1st); Time spent trailing: 36% (23rd), 17% (1st); Record after a loss: 9-11-1 (25th), 7-1-0 (1st); Home record: 9-9-2 (23rd), 13-2-2 (1st); Road record: 6-10-1 (30th), 14-4-1 (2nd)."
+    ],
+    [
+     "out/preview/2026-12-26_PIT_at_CAR/cards/ladder_1.png",
+     "League rank of 32, Pittsburgh then Carolina. Shots: 51.4% (12th), 60.9% (1st); Chances: 51.3% (11th), 59.7% (1st); Best chances: 49.5% (19th), 57.0% (3rd); Goals: 46.1% (23rd), 66.2% (1st); Power play: 17.0% (29th), 25.4% (7th); Penalty kill: 78.4% (13th), 84.1% (3rd); Goals saved: -7.6 (26th), +16.9 (2nd)."
+    ],
+    [
+     "out/preview/2026-12-26_PIT_at_CAR/cards/goalies_1.png",
+     "The goalies. Expected starters, not confirmed. Sergei Murashov, Pittsburgh: save percentage 0.893, -2.4 goals saved vs. expected (41st of 64), -0.4 over the last 10 games. Pyotr Kochetkov, Carolina: save percentage 0.913, +11.2 goals saved vs. expected (5th of 64), +2.8 over the last 10 games."
+    ]
+   ]
+  }
+ ],
+ "built_utc": "2026-12-26T21:09:51.769645+00:00",
+ "status": "auto",
+ "needs_review": [],
+ "facts": {
+  "pick": "CAR 77%",
+  "final": "1-0",
+  "model": "v3.1"
+ },
+ "copy": {
+  "day": "Sat Dec 26",
+  "when": "Tonight · 7:00 PM ET · Carolina · ESPN+",
+  "headline_card": "Carolina is 24 goals ahead in third periods",
+  "v2_pick_line": "Pittsburgh is 12 goals behind in them. Carolina has 57 points to Pittsburgh's 33, and both lost their last game.",
+  "little_keys": [
+   "blown_leads",
+   "p3_diff",
+   "win_scoring_first",
+   "first5_diff",
+   "trail_pct",
+   "after_loss",
+   "home",
+   "road"
+  ],
+  "v2_little_title": "Pittsburgh has led and lost 14 times",
+  "v2_little_line": "Carolina has 4, the fewest. When scoring first, the Hurricanes are 20-2-1 and the Penguins 11-11-1.",
+  "v2_ladder_title": "Carolina is 1st in 5-on-5 chances and goals",
+  "v2_ladder_line": "Pittsburgh's power play ranks 29th and has scored 11% of the time in its last 10 games. Carolina's penalty kill ranks 3rd.",
+  "v2_goalies_title": "Kochetkov's .913 beats Murashov's .893",
+  "post": {
+   "text": "Penguins at Hurricanes, 7:00 PM ET at Lenovo Center. Pittsburgh has lost 14 games after leading. Carolina has outscored teams by 24 goals in third periods, best in the NHL.",
+   "text_bsky": "Penguins at Hurricanes, 7:00 PM ET at Lenovo Center. Pittsburgh has lost 14 games after leading. Carolina has outscored teams by 24 goals in third periods, best in the NHL."
+  },
+  "hashtags": "#LetsGoPens #CarolinaCulture",
+  "written_by": "claude-sonnet-5-6"
+ }
+}

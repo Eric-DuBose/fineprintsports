@@ -55,12 +55,15 @@ def main():
     s = c.oos_shots(); s = s[(s.season == c.CUR) & (s.team_id == me.name) & (s.period_type != "SO")]
     who = pd.read_csv(c.GAME / "data/players.csv").set_index("player_id").name
     p = s.groupby("p1").agg(goals=("goal", "sum"), xg=("xg", "sum")).nlargest(2, "goals")
+    o = c.oos_shots(); o = o[(o.season == c.CUR) & (o.period_type != "SO") & (~o.empty_net.astype(bool))]
+    o = o[o.game_id.isin(t[(t.season == c.CUR) & (t.team_id == me.name)].game_id) & (o.team_id != me.name)]
     last = t[t.season == c.CUR].game_id.max()
     row = lambda r: dict(team=r.team, gp=int(r.gp), pts=int(r.pts), xpts=round(float(r.xpts), 1), rank=int(r["rank"]), xrank=int(r.xrank))
     d = dict(team=a.team, through=str(gm.set_index("game_id").date[last]), since=c.label(c.SEASONS[0]),
              teams=[row(r) for _, r in now.sort_values(["rank", "xrank"]).iterrows()],
              widest=[dict(season=r.season, team=r.team, gap=round(float(r.gap), 1)) for _, r in past.iterrows()],
-             shooters=[dict(name=who[int(i)], goals=int(r.goals), xg=round(float(r.xg), 1)) for i, r in p.iterrows()])
+             shooters=[dict(name=who[int(i)], goals=int(r.goals), xg=round(float(r.xg), 1)) for i, r in p.iterrows()],
+             against=dict(goals=int(o.goal.sum()), xg=round(float(o.xg.sum()), 1)))
     pathlib.Path(a.out).write_text(json.dumps(d, indent=1) + "\n")
     print(row(me), d["widest"], d["shooters"], d["through"])
 

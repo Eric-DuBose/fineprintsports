@@ -82,6 +82,11 @@ Exporters: `site/prototype/export_*.py` (game pages and previews) and `site/scri
 (season files), all reading only what the desks already commit. Outside data such as MoneyPuck or the Odds API is
 never read or written here.
 
+**NFL game pages** are the approved recap graphic, panel by panel, with a deeper layer behind each one.
+`site/scripts/export/nfl_recap.py` reads the finished recap out of `nfl/recap.py` and adds the page's data (`page` in each game
+file); `public/app/nfl-game.js` draws it. Posted games keep their posted numbers. Games through Week 15 show the possession
+replay they were posted with, later games the play replay. A game the exporter cannot reshape keeps the older layout.
+
 **Models.** `src/data/models.mjs` lists every model per sport in four tiers (core models, game details, standings,
 reviews) with the paper it renders from `docs/whitepapers/` and where it appears on the site. Each sport's overview
 (how the numbers fit together, notation, how we test) is `src/content/model-guides/<sport>.md`. A model page shows the

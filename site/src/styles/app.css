@@ -279,3 +279,104 @@
 #app .figs span span, #app .figs span a { display: inline; margin-top: 0; font-size: inherit; }
 #app .figs span .ar { font-size: 11px; }
 #app button.showall { font: inherit; font-size: 14px; font-weight: 700; border: 1.5px solid var(--ink); border-radius: 18px; background: var(--bg); color: var(--ink); padding: 6px 16px; cursor: pointer; margin-top: 10px; }
+
+/* NFL game page (public/app/nfl-game.js): the approved recap as live panels. */
+#app .nr-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 8px 32px; border-bottom: 3px double var(--ink); padding-bottom: 12px; }
+#app .nr-head > div:first-child { flex: 1 1 520px; min-width: 0; }
+#app .nr-h { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; font-size: clamp(28px, 4.2vw, 46px); line-height: 1.1; margin: 0 0 8px; }
+#app .nr-t { display: inline-flex; align-items: center; gap: 10px; }
+#app .nr-cm { display: none; }
+#app .nr-l { margin: 2px 0; font-size: 15px; }
+#app .nr-box { margin-top: 22px; }
+#app .nr-box p { margin: 0; font-size: 14px; text-align: right; }
+#app .nr-box .rc-ls { margin: 4px 0 4px auto; }
+#app .nr-sg { font-weight: 700; } #app .nr-sg.yes { color: var(--acc); }
+#app .nr-deck { font-size: 18px; margin: 14px 0; max-width: 92ch; }
+#app .nr-calls { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); margin: 12px 0; }
+#app .nr-calls > div { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-left: 1px solid var(--hair); }
+#app .nr-calls > div:first-child { border-left: 0; padding-left: 0; }
+#app .nr-calls > div > b { font-size: 34px; line-height: 1; white-space: nowrap; flex: none; }
+#app .nr-calls span { min-width: 0; font-size: 14px; line-height: 1.3; }
+#app .nr-pair { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 40px; }
+#app .nr-d { display: block; font-size: 13px; line-height: 1.35; color: var(--mut); white-space: normal; }
+#app .nw { white-space: nowrap; }
+#app .nr-pt td { vertical-align: top; }
+#app .nr-pt td.wrap { white-space: normal; min-width: 170px; width: 100%; }
+#app .nr-link { border: 0; background: none; padding: 0; font: inherit; color: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+#app .nr-link:focus-visible, #app .nr-c:focus-visible { outline: 3px solid var(--acc); outline-offset: 1px; }
+#app .nr-step { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; margin: 6px 0; }
+#app #nread { min-height: 116px; }
+#app .nr-dp { font-size: 26px; line-height: 1; }
+#app .nr-grid { width: 100%; font-size: 15px; }
+#app .nr-grid th { vertical-align: middle; color: var(--ink); font-size: 14px; border-bottom: 0; text-align: center; padding: 4px 4px; }
+#app .nr-grid th.l { text-align: left; }
+#app .nr-grid td { padding: 1px; border-bottom: 0; }
+#app .nr-c { width: 100%; min-width: 44px; min-height: 38px; border: 0; border-radius: 3px; background: none; font: inherit; font-weight: 700; cursor: pointer; }
+#app .nr-c:hover { box-shadow: inset 0 0 0 1px var(--hair); }
+#app .nr-c.fin { outline: 2.5px solid var(--ink); outline-offset: -2px; }
+#app .nr-c.sel { box-shadow: inset 0 -4px 0 var(--acc); }
+#app .nr-mf { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px; margin: 8px 0 6px; font-weight: 700; }
+#app .nr-mf b { color: var(--bg); padding: 5px 12px; border-radius: 4px; }
+#app .nr-steps td.l { white-space: normal; } #app .nr-steps tr.tot td { border-top: 1.5px solid var(--ink); }
+#app .nr-dsv svg { overflow: visible; }
+#app .nr-dr, #app .nr-k, #app .nr-cy { border-bottom: 1px solid var(--hair); }
+#app .nr-dr > summary, #app .nr-k > summary, #app .nr-cy > summary, #app .nr-md > summary, #app .nr-pg > summary { cursor: pointer; list-style: none; }
+#app .nr-dr > summary::-webkit-details-marker, #app .nr-k > summary::-webkit-details-marker, #app .nr-cy > summary::-webkit-details-marker, #app .nr-md > summary::-webkit-details-marker, #app .nr-pg > summary::-webkit-details-marker { display: none; }
+#app .nr-dr > summary:hover, #app .nr-k > summary:hover, #app .nr-cy > summary:hover, #app .nr-md > summary:hover { background: #ece5d8; }
+#app details > summary:focus-visible { outline: 3px solid var(--acc); outline-offset: -2px; }
+#app .nr-dr > summary { display: grid; grid-template-columns: 74px 150px 74px minmax(0, 1fr) 64px 18px; gap: 10px; align-items: center; padding: 6px 4px; font-size: 15px; }
+#app .nr-dr > summary::after, #app .nr-k > summary::after { content: "+"; font-weight: 700; color: var(--mut); text-align: center; }
+#app .nr-dr[open] > summary::after, #app .nr-k[open] > summary::after { content: "−"; }
+#app .nr-dr[open] > summary { background: #e8dfcf; }
+#app .nr-dt { display: inline-flex; align-items: center; gap: 6px; }
+#app .nr-dt .lg.tx, #app .nr-cyh .lg.tx { width: 22px; height: 22px; object-fit: contain; }
+#app .nr-chip { border: 1.5px solid var(--hair); border-radius: 4px; text-align: center; font-weight: 700; font-size: 13px; padding: 2px 4px; }
+#app .nr-ds { text-align: right; font-weight: 700; white-space: nowrap; }
+#app .nr-db { padding: 0 0 10px 12px; border-left: 3px solid var(--hair); }
+#app .nr-k > summary { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto 18px; gap: 8px; align-items: center; padding: 9px 2px; font-size: 15px; }
+#app .nr-k > p { margin: 0 0 10px 34px; font-size: 14px; }
+#app .nr-n { width: 22px; height: 22px; border-radius: 50%; background: var(--ink); color: var(--bg); font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; }
+#app .nr-kc { white-space: nowrap; }
+#app .nr-r { border-bottom: 1px solid var(--hair); padding: 8px 0; }
+#app .nr-r > div { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+#app .nr-r p { margin: 2px 0 0; font-size: 15px; } #app .nr-rb { font-size: 18px; white-space: nowrap; }
+#app .nr-r3 > div + div { margin-top: 22px; }
+#app .nr-mr { display: grid; grid-template-columns: 46px minmax(0, 1fr) 46px 72px 46px minmax(0, 1fr); gap: 6px; align-items: center; font-size: 15px; line-height: 1.25; }
+#app .nr-mh { font-weight: 700; font-size: 13px; border-bottom: 1.5px solid var(--ink); padding: 4px 0; }
+#app summary.nr-mr { padding: 7px 0; border-bottom: 1px solid var(--hair); } #app summary.nr-mr.hl { background: #ebe4d7; }
+#app .nr-md[open] > summary { background: #e8dfcf; }
+#app .nr-mr .r { text-align: right; } #app .nr-mr .c { text-align: center; }
+#app .nr-mr b { display: block; } #app .nr-mr em { display: block; font-style: normal; font-size: 13px; }
+#app .nr-p { font-weight: 700; font-size: 13px; white-space: nowrap; } #app .nr-p i { font-style: normal; color: var(--acc); }
+#app .nr-pill { display: inline-block; font-style: normal; font-weight: 700; font-size: 13px; color: var(--bg); border-radius: 10px; padding: 3px 7px; white-space: nowrap; }
+#app .nr-mb { padding: 10px 0 14px; } #app .nr-mb .two { grid-template-columns: minmax(0, 1fr); }
+#app .nr-mb h4, #app .nr-pc h4 { font-size: 14px; margin: 10px 0 2px; }
+#app .nr-sp { display: flex; align-items: center; gap: 10px; margin: 6px 0; }
+#app .nr-lab { font-weight: 700; font-size: 14px; color: var(--acc); margin: 12px 0 4px; }
+#app .nr-pg { border-left: 5px solid var(--ink); background: var(--panel); padding: 8px 12px; } #app .nr-pg .nr-lab { margin: 0; }
+#app .nr-pgr { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px; align-items: center; } #app .nr-pgr > b { font-size: 34px; line-height: 1.1; }
+#app .nr-pgr strong { font-size: 21px; } #app .nr-pgr em, #app .nr-cy em { display: block; font-style: normal; font-size: 14px; } #app .nr-pgr i, #app .nr-cy i { font-style: normal; font-size: 13px; color: var(--mut); }
+#app .nr-cy2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 22px; }
+#app .nr-cy2 > div:has(details[open]) { grid-column: 1 / -1; }
+#app .nr-cyh { display: flex; align-items: center; gap: 6px; border-bottom: 1.5px solid var(--ink); padding-bottom: 4px; margin: 0; font-size: 16px; }
+#app .nr-cy > summary { display: grid; grid-template-columns: 54px minmax(0, 1fr); gap: 8px; align-items: center; padding: 7px 0; font-size: 15px; line-height: 1.3; } #app .nr-cw { font-size: 18px; }
+#app .nr-pc td.l { white-space: normal; }
+#app .nr-vl { font-size: 20px; font-weight: 700; margin: 0 0 10px; }
+#app .nr-u3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 14px 32px; } #app .nr-u3 h3 { font-size: 17px; border-bottom: 1px solid var(--hair); padding-bottom: 4px; }
+#app .nr-uv { margin: 6px 0; } #app .nr-uv b { font-size: 26px; } #app .nr-uv span { font-weight: 600; font-size: 15px; }
+#app .nr-ur { display: flex; justify-content: space-between; margin: 0; padding: 4px 0; border-bottom: 1px solid var(--hair); font-size: 15px; }
+#app .nr-pcl { font-weight: 400; }
+@media (min-width: 1000px) {
+  #app .nr-pair { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); } #app .nr-pair.ev { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+@media (max-width: 600px) {
+  #app .nr-box { width: 100%; margin-top: 8px; } #app .nr-box p { text-align: left; } #app .nr-box .rc-ls { margin-left: 0; }
+  #app .nr-calls { grid-template-columns: minmax(0, 1fr); } #app .nr-calls > div { border-left: 0; padding-left: 0; border-top: 1px solid var(--hair); } #app .nr-calls > div:first-child { border-top: 0; }
+  #app .nr-calls > div > b { min-width: 76px; font-size: 28px; }
+  #app .nr-deck { font-size: 17px; }
+  #app .nr-dr > summary { grid-template-columns: 62px minmax(0, 1fr) 58px 62px 44px 12px; gap: 4px; font-size: 13.5px; } #app .nr-dt .lg.tx { width: 18px; height: 18px; } #app .nr-dd { text-align: right; } #app .nr-db { padding-left: 6px; }
+  #app .nr-mr { grid-template-columns: 38px minmax(0, 1fr) 38px 56px 38px minmax(0, 1fr); gap: 3px; font-size: 13px; } #app .nr-mr em { font-size: 11.5px; } #app .nr-pill { font-size: 12px; padding: 3px 5px; } #app .nr-p { font-size: 12px; } #app .nr-mh { font-size: 12px; }
+  #app .nr-cy2 { gap: 0 14px; } #app .nr-cy > summary { grid-template-columns: 46px minmax(0, 1fr); gap: 4px; font-size: 14px; } #app .nr-cw { font-size: 16px; } #app .nr-cy em { font-size: 13px; }
+  #app .nr-c { min-width: 38px; min-height: 40px; font-size: 14px; padding: 2px; } #app .nr-grid th { font-size: 12.5px; padding: 3px 2px; }
+  #app .nr-pt td.wrap { min-width: 150px; } #app #nread { min-height: 140px; }
+}

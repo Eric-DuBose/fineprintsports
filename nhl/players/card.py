@@ -40,7 +40,8 @@ CSS = f"""
 html,body{{width:1200px;background:{PAPER}}}
 body{{font-family:Inter,sans-serif;color:{INK};-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}}
 .page{{width:1200px;height:1600px;padding:16px 44px 14px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}}
-.who{{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:20px}} .who h1{{font-size:58px;line-height:1;font-weight:800;letter-spacing:-.025em;white-space:nowrap}}
+.who{{display:grid;grid-template-columns:auto auto 1fr auto;align-items:center;gap:14px}} .spot{{justify-self:center;display:grid;gap:10px;width:176px}} .spot>div{{border-top:3px solid {INK};padding-top:4px}}
+.spot .k{{font-size:14px;font-weight:700;white-space:nowrap}} .spot b{{display:block;font-size:25px;font-weight:800;letter-spacing:-.02em;line-height:1.1;white-space:nowrap}} .spot .t{{font-size:12.5px;font-weight:500;white-space:nowrap;line-height:1.25}} .who h1{{font-size:58px;line-height:1;font-weight:800;letter-spacing:-.025em;white-space:nowrap}}
 .who p{{font-size:17px;font-weight:500;margin-top:3px;white-space:nowrap}} .who p b{{font-weight:700}} .who.snug p{{font-size:16px}}
 .story{{border-top:3px double {INK};padding-top:12px}} .story b{{display:block;font-size:27px;font-weight:750;letter-spacing:-.012em;line-height:1.2}}
 .deal{{width:auto}} .deal th{{font-size:14px;line-height:1.15;padding:0 0 4px 18px;text-align:right;vertical-align:bottom}} .deal td{{font-size:15px;line-height:1.2;padding:.8px 0 .8px 18px;text-align:right}}
@@ -141,7 +142,7 @@ span = lambda a, n: CF.season_name(a * 10000 + a + 1) if n == 1 else f"{CF.seaso
 
 
 def deal(F):
-    """The contract table: the deal he is on, the next one if it is signed, and the model's price for the next one."""
+    """The contract table: the deal he is on and the next one if it is signed. The model's numbers sit in the spot beside it."""
     D = F["contract"]
     if not D["now"]: return "<div></div>"                                     # the website can show a player whose deal is not on file; a card is held
     now, nxt, m, cols = D["now"], D["next"], D["model"], []
@@ -149,14 +150,23 @@ def deal(F):
     col = lambda head, d, cap, cls="": (head, f"{d['years']} x {money(d['aav'])}", f"{d['aav'] / cap:.1%}", money(cap), str(d["start"]), f"July {d['start'] + d['years']}", then(d["ufa"], d["age"]), cls)
     cols.append(col("Now", now, D["cap_now"]))
     if nxt: cols.append(col("Next deal,<br>signed", nxt, nxt["cap"]))
-    has = bool(m and m.get("worth")); worth = ["" for _ in cols] + ([f"About ${m['worth']:.0f}M"] if has else [])
-    if has and m.get("worth_now"): worth[0] = f"About ${m['worth_now']:.0f}M"
-    if m: cols.append(("Likely pay<br>at signing" if nxt else "Likely pay,<br>next deal", f"{m['years']} x ${m['aav']:.2f}M", f"{m['share']:.1%}", f"${m['cap']:.1f}M", str(m["start"]), f"July {m['start'] + m['years']}", then(m["ufa_end"], m["age"] + m["years"]), ""))
     rows = ["Deal", "Share of cap", "Salary cap", "Starts", "Ends", "Then"]
-    if has: rows.insert(1, "Worth at 27"); cols = [x[:2] + (w,) + x[2:] for x, w in zip(cols, worth)]
     h = "<th>Contract</th>" + "".join(f'<th class="{x[-1]}">{x[0]}</th>' for x in cols)
     b = "".join(f'<tr class="{"" if i else "pay"}"><td>{r}</td>' + "".join(f'<td class="{x[-1]}">{x[i + 1]}</td>' for x in cols) + "</tr>" for i, r in enumerate(rows))
     return f'<table class="deal{" tight" if len(cols) > 3 else ""}"><tr>{h}</tr>{b}</table>'
+
+
+def spot(F):
+    """The two numbers Eric wants at the top (Dec 25): what he is worth, and what we think he gets paid."""
+    D = F["contract"]; m = D.get("model")
+    if not (D["now"] and m): return ""
+    yr = CF.season_name(m["start"] * 10000 + m["start"] + 1); o = ""
+    if m.get("worth"):
+        sub = f"a year at the {yr} cap" + (f'<br>about ${m["worth_now"]:.0f}M at this season\'s' if m.get("worth_now") else "")
+        o += f'<div><div class="k">What he is worth</div><b>About ${m["worth"]:.0f}M</b><div class="t">{sub}</div></div>'
+    head = "Our price when he signed" if D["next"] else "What we think he gets"
+    o += f'<div><div class="k">{head}</div><b>{m["years"]} x ${m["aav"]:.2f}M</b><div class="t">{m["start"]} to {m["start"] + m["years"]}, {m["share"]:.1%} of the cap</div></div>'
+    return f'<div class="spot">{o}</div>'
 
 
 def likes(F):
@@ -299,8 +309,8 @@ def fine(F):
     """Two or three lines (Eric, Dec 25 2026: no wall of detail). The method is in docs/whitepapers/nhl-resign-cost.md."""
     G, D = F["goalie"], F["contract"]; m = D["model"]; g = "goalies" if G else "defensemen" if F["pos"] == "D" else "forwards"; o = ""
     if m:
-        if m.get("worth"): o += "<b>Worth at 27</b>: our estimate of what teams would pay a 27-year-old free agent who plays like this. "
-        o += f"<b>Likely pay</b>: {'he was' if D['next'] else 'he ranks'} {ordinal(m['rank'])} among {g}, priced at his real age from {m['deals']} deals since 2024. Typical miss: ${m['miss']:.1f}M a year"
+        if m.get("worth"): o += "<b>What he is worth</b>: our estimate of what teams would pay a 27-year-old free agent who plays like this. "
+        o += f"<b>What we think he gets</b>: {'he was' if D['next'] else 'he ranks'} {ordinal(m['rank'])} among {g}, priced at his real age from {m['deals']} deals since 2024. Typical miss: ${m['miss']:.1f}M a year"
         if not m.get("cap_known", True): far = f"Assumes he still plays like this in {m['start']}; that cap is projected. "
         else: far = ""
         if G and m["aav"] > m["highest"]: o += f", and no goalie price above {money(m['highest'])} has been tested"
@@ -318,14 +328,14 @@ def page(F):
     a = story(F); th = dt.date.fromisoformat(F["through"]); C = F.get("career")
     car = "" if not C else f'Career: {C["wins"]} wins in {plural(C["gp"], "game")}' if G else f'Career: {plural(C["g"], "goal")}, {C["p"]:,} {"point" if C["p"] == 1 else "points"} in {plural(C["gp"], "game")}'
     num = f' No. {int(F["bio"]["number"])}' if F["bio"].get("number") else ""
-    n = 1 + bool(F["contract"]["next"]) + bool(F["contract"]["model"]) if F["contract"]["now"] else 0
-    name = html.escape(F["name"]); fs = min(58, int((930 - (0 if not n else 100 + n * 142)) / max(len(F["name"]) * .58, 1)))
+    n = 1 + bool(F["contract"]["next"]) if F["contract"]["now"] else 0
+    name = html.escape(F["name"]); fs = min(58, int((960 - (0 if not n else 100 + n * 142) - (190 if spot(F) else 0)) / max(len(F["name"]) * .58, 1)))
     c2 = second(F["team"]); sw = lambda col, a: f'<span class="sw" style="{tint(col, a)}"></span>'
     ph = lambda t, n="": f'<div class="ph"><h2>{t}</h2><em>{n}</em></div>'
     return f"""<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body><div class="page">
 {brand.masthead_html("hockey", center=f"Games through {th:%B} {th.day}, {th.year}")}
-<div class="who{" snug" if n > 2 else ""}">{brand.team_logo("nhl", F["team"], 92, tight=True)}<div><h1 style="color:{c};font-size:{fs}px">{name}</h1>
-<p><b>{TEAM[F["team"]]}{num}, {POS[F["pos"]].lower()}</b></p>{f"<p><b>{role(F)}</b></p>" if role(F) else ""}<p>{bio(F)[0]}</p><p>{bio(F)[1]}</p><p>{car}</p></div>{deal(F)}</div>
+<div class="who{" snug" if n > 2 else ""}">{brand.team_logo("nhl", F["team"], 72, tight=True)}<div><h1 style="color:{c};font-size:{fs}px">{name}</h1>
+<p><b>{TEAM[F["team"]]}{num}, {POS[F["pos"]].lower()}</b></p>{f"<p><b>{role(F)}</b></p>" if role(F) else ""}<p>{bio(F)[0]}</p><p>{bio(F)[1]}</p><p>{car}</p></div>{spot(F) or "<div></div>"}{deal(F)}</div>
 {likes(F)}
 <div class="story"><b>{a}</b>{versus(F)}</div>
 {big(F, c)}
@@ -336,7 +346,7 @@ def page(F):
 <div class="fine">{fine(F)}</div></div>
 <script>document.fonts.ready.then(()=>{{const p=document.querySelector('.page'),k=[...p.children],bad=[];
 const need=k.reduce((s,e)=>s+e.getBoundingClientRect().height,0)+30;if(need>1600)bad.push('page is '+Math.round(need-1600)+' px too tall');document.body.dataset.room=Math.round(1600-need);
-for(const e of p.querySelectorAll('h1,h2,h3,p,td,.v,.r,.l,.s,.m,.n,.story b,.k,.x,h4,.key,.types span,.like .k,.like .r,.like .t')){{const b=e.getBoundingClientRect();if(b.right>1157||e.scrollWidth>e.clientWidth+1&&getComputedStyle(e).display!='inline')bad.push('cut off: '+e.textContent.slice(0,40))}}
+for(const e of p.querySelectorAll('h1,h2,h3,p,td,.v,.r,.l,.s,.m,.n,.story b,.k,.x,h4,.key,.types span,.like .k,.like .r,.like .t,.spot .k,.spot b,.spot .t')){{const b=e.getBoundingClientRect();if(b.right>1157||e.scrollWidth>e.clientWidth+1&&getComputedStyle(e).display!='inline')bad.push('cut off: '+e.textContent.slice(0,40))}}
 for(const i of document.images)if(!i.naturalWidth)bad.push('missing logo');document.body.dataset.fit=bad.join(' | ')||'ok'}})</script></body></html>"""
 
 

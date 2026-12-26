@@ -1,4 +1,4 @@
-"""Post an approved carousel or single image to Instagram (fine.print.sports). Runs in .github/workflows/instagram.yml, by hand only.
+"""Post an approved carousel, single image or Reel to Instagram (fine.print.sports). Runs in .github/workflows/instagram.yml, by hand only.
 
 Usage: python social/instagram.py check                    signs in, reads the account and today's quota. Posts nothing.
        python social/instagram.py music "SONG, SONG"      looks songs up in Instagram's music library (no names = what is trending)
@@ -8,13 +8,14 @@ Usage: python social/instagram.py check                    signs in, reads the a
 A draft is graphics/instagram/NAME.json, with its JPEGs beside it:
   {"text": caption, "images": [["file.jpg", "alt text"], ...],
    "approved": {"by": "Eric", "when": "2026-12-27", "fingerprint": "..."}}
-Eric approves every Instagram post (Dec 24 2026). The fingerprint covers the caption, the alt text and the image files, so any
+A Reel has "video": "file.mp4", "cover": "file.jpg" in place of "images" (1080x1920, 3 to 90 seconds).
+Eric approves every Instagram post (Dec 24 2026). The fingerprint covers the caption, the alt text and the files, so any
 edit after the approval holds the post until Eric approves again. graphics/posted/instagram-NAME.json blocks a second post.
 
 Environment: IG_ACCESS_TOKEN (never expires; Meta app "Fine Print Posting", Unified login). It travels in a header, never in a URL,
 so it can't end up in a log. GITHUB_SHA: Meta fetches each image from the public repo at this commit.
 """
-import argparse, hashlib, json, os, pathlib, re, sys, time
+import argparse, hashlib, json, os, pathlib, re, struct, sys, time
 import requests
 from PIL import Image
 
@@ -26,6 +27,7 @@ API = "https://graph.facebook.com/v27.0"   # host for Unified login tokens
 ACCOUNT, USERNAME = "17841452828088878", "fine.print.sports"
 RAW = "https://raw.githubusercontent.com/Eric-DuBose/fineprintsports"
 MAX_TEXT, MAX_TAGS, MAX_IMAGES, MAX_BYTES = 2200, 5, 10, 8_000_000
+REEL_SIZE, REEL_SECONDS, REEL_BYTES = (1080, 1920), (3, 90), 50_000_000   # 50 MB: our own limit, the file sits in the repo
 
 
 class IGError(RuntimeError):
@@ -56,6 +58,7 @@ def load(name):
     f = ROOT / f"graphics/instagram/{name}.json"
     if not f.exists(): sys.exit(f"no draft at graphics/instagram/{name}.json")
     d = json.loads(f.read_text())
+    if "video" in d: return d, [(f.parent / d["video"], ""), (f.parent / d["cover"], "")]
     return d, [(f.parent / p, alt) for p, alt in d["images"]]
 
 
@@ -65,6 +68,36 @@ def fingerprint(d, images):
     return h.hexdigest()[:16]
 
 
+def mp4_facts(b):
+    """(width, height, seconds, index first) read from the file's own header, so the run needs no video tools."""
+    moov, mdat = b.find(b"moov"), b.find(b"mdat")
+    mv = b.find(b"mvhd", moov)
+    if min(moov, mdat, mv) < 0: raise ValueError("not an MP4")
+    scale, length = struct.unpack(">IQ" if b[mv + 4] else ">II", b[mv + (24 if b[mv + 4] else 16):][:12 if b[mv + 4] else 8])
+    w = h = 0; at = b.find(b"tkhd", moov)
+    while at > 0:   # the video track is the one with a size
+        end = at - 4 + struct.unpack(">I", b[at - 4:at])[0]
+        tw, th = struct.unpack(">II", b[end - 8:end])
+        if tw: w, h = tw >> 16, th >> 16
+        at = b.find(b"tkhd", at + 4)
+    return w, h, length / scale, moov < mdat
+
+
+def reel_problems(video, cover):
+    out = [f"file missing: {p.name}" for p in (video, cover) if not p.exists()]
+    if out: return out
+    try: w, h, secs, index_first = mp4_facts(video.read_bytes())
+    except (ValueError, struct.error, ZeroDivisionError): return [f"not a readable MP4: {video.name}"]
+    if (w, h) != REEL_SIZE: out.append(f"bad video size {w}x{h} (use 1080x1920)")
+    if not REEL_SECONDS[0] <= secs <= REEL_SECONDS[1]: out.append(f"video is {secs:.0f} seconds (3 to 90 allowed)")
+    if not index_first: out.append("video index is at the end of the file (encode with -movflags +faststart)")
+    if video.stat().st_size > REEL_BYTES: out.append("video over 50 MB")
+    with Image.open(cover) as im:
+        if im.format != "JPEG" or im.mode != "RGB" or im.size != REEL_SIZE: out.append("cover is not a 1080x1920 RGB JPEG")
+    if cover.stat().st_size > MAX_BYTES: out.append("cover over 8 MB")
+    return out
+
+
 def problems(d, images):
     """Why this draft can't go out. Empty list = fine."""
     text = d.get("text") or ""
@@ -72,6 +105,7 @@ def problems(d, images):
     if len(text) > MAX_TEXT: out.append(f"caption over {MAX_TEXT} characters")
     if re.search(r"(?<!\w)@\w", text): out.append("caption @-tags someone")
     if len(re.findall(r"(?<!\w)#\w+", text)) > MAX_TAGS: out.append(f"more than {MAX_TAGS} hashtags")
+    if "video" in d: return out + reel_problems(*(p for p, _ in images))
     if not 1 <= len(images) <= MAX_IMAGES: out.append(f"{len(images)} images (1 to {MAX_IMAGES} allowed)")
     sizes = set()
     for p, alt in images:
@@ -90,7 +124,7 @@ def problems(d, images):
 def approval_problem(d, images):
     a = d.get("approved") or {}
     if a.get("by") != "Eric" or not a.get("when"): return "Eric has not approved this post"
-    if a.get("fingerprint") != fingerprint(d, images): return "the caption or an image changed after Eric approved it"
+    if a.get("fingerprint") != fingerprint(d, images): return "the caption, an image or the video changed after Eric approved it"
     return None
 
 
@@ -105,16 +139,18 @@ def wait_ready(cid, tries=30, pause=10):
     for _ in range(tries):
         s = call("GET", cid, fields="status_code,status")
         if s.get("status_code") == "FINISHED": return
-        if s.get("status_code") in ("ERROR", "EXPIRED"): raise IGError(f"Instagram could not process an image: {s.get('status')}")
+        if s.get("status_code") in ("ERROR", "EXPIRED"): raise IGError(f"Instagram could not process a file: {s.get('status')}")
         time.sleep(pause)
-    raise IGError("Instagram was still processing the images after 5 minutes")
+    raise IGError("Instagram was still processing the files after 5 minutes")
 
 
 def publish(text, images):
     """Returns the post's link. The publish call is made once and never repeated, so an unclear answer can't post twice."""
     sha = os.environ.get("GITHUB_SHA") or sys.exit("GITHUB_SHA is not set, so Instagram can't be told where the images are")
     urls = [f"{RAW}/{sha}/{p.relative_to(ROOT).as_posix()}" for p, _ in images]
-    if len(images) == 1:
+    if images[0][0].suffix == ".mp4":
+        top = call("POST", f"{ACCOUNT}/media", media_type="REELS", video_url=urls[0], cover_url=urls[1], share_to_feed="true", caption=text)["id"]
+    elif len(images) == 1:
         top = call("POST", f"{ACCOUNT}/media", image_url=urls[0], alt_text=images[0][1], caption=text)["id"]
     else:
         kids = [call("POST", f"{ACCOUNT}/media", image_url=u, alt_text=alt, is_carousel_item="true")["id"] for u, (_, alt) in zip(urls, images)]
@@ -154,7 +190,7 @@ def cmd_post(name, live):
     if mark.exists(): print(f"already posted: {mark.name}"); return
     bad = problems(d, images) or [b for b in [approval_problem(d, images)] if b]
     if bad: sys.exit(f"HELD, nothing posted: {'; '.join(bad)}")
-    print(f"{len(images)} image(s), caption:\n{d['text']}")
+    print(f"{'Reel' if 'video' in d else f'{len(images)} image(s)'}, caption:\n{d['text']}")
     if not live: print("DRY RUN, nothing posted"); return
     account()
     link = find_live(d["text"]) or publish(d["text"], images)

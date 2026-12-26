@@ -56,7 +56,7 @@ def chart(d, w=488, h=270):
     o = area(max, cw) + area(min, cl) + f'<line x1="0" x2="{w}" y1="{mid}" y2="{mid}" stroke="{INK}" stroke-opacity=".5"/>'
     o += f'<polyline points="{pts}" fill="none" stroke="{INK}" stroke-width="2.6" stroke-linejoin="round"/>'
     for i, k in enumerate(d["plays"], 1):
-        x, y = X(k["min"]), Y(k["after"])
+        x, y = min(max(X(k["min"]), 13), w - 13), Y(k["after"])
         o += f'<circle cx="{x:.1f}" cy="{y:.1f}" r="12" fill="{INK}"/><text x="{x:.1f}" y="{y + 5.8:.1f}" text-anchor="middle" font-size="16" font-weight="800" fill="{PAPER}">{i}</text>'
     for q in range(4):
         o += f'<text x="{X(7.5 + 15 * q):.1f}" y="{h - 4}" text-anchor="middle" font-size="16" font-weight="700" fill="{GREY}">Q{q + 1}</text>'
@@ -77,8 +77,8 @@ def cards(d):
     out.append(("score", mk(
         f'<div style="margin-top:14px">{rows}</div><div style="border-top:3px solid {INK};margin:14px 0 0"></div>'
         f'<div style="margin:auto 0"><div class="k">THE BIGGEST PLAY</div><div class="play">{esc(big["text"])}</div>'
-        f'<div class="wp" style="color:{col[W]};margin-top:22px"><i>{before}%</i><i>→</i>{after}%</div><div class="cap">{esc(nick[W])} chance to win</div></div>',
-        "Win chance is our own model"),
+        f'<div class="wp" style="color:{col[W]};margin-top:22px"><i>{before}%</i><i>→</i>{after}%</div><div class="cap">{esc(nick[W])}’ chance to win</div></div>',
+        "Our win model · Data: nflverse"),
         f"{final}. The biggest play: {big['text']} The {nick[W]}' chance to win went from {before}% to {after}%."))
 
     if d.get("series"):
@@ -86,7 +86,7 @@ def cards(d):
                       f'<em style="color:{col[W] if k["after"] >= k["before"] else col[L]}">{round(k["before"] * 100)}% → {round(k["after"] * 100)}%</em></div>'
                       for i, k in enumerate(d["plays"], 1))
         out.append(("swing", mk(f'<h1 class="t">How it swung</h1>{chart(d)}<div style="display:flex;flex-direction:column;flex:1;margin-top:6px">{lst}</div>',
-                                f"{nick[W]} chance to win, our model"),
+                                f"{nick[W]}’ chance · Data: nflverse"),
                     f"{final}. {nick[W]} win chance over the game. " + " ".join(f"{k['short']}, {k['when']}: {round(k['before'] * 100)}% to {round(k['after'] * 100)}%." for k in d["plays"])))
 
     if d.get("players"):
@@ -114,7 +114,7 @@ def cards(d):
     if d.get("grid"):
         fav = W if d["dtw"] >= .5 else L
         out.append(("grid", mk(f'{head("Deserve to win")}<div class="big" style="color:{col[fav]};font-size:44px">{esc(nick[fav])} {round(max(d["dtw"], 1 - d["dtw"]) * 100)}%</div>{d["grid"]}',
-                               "Our own model"), f"{final}. Deserve to win: {nick[fav]} {round(max(d['dtw'], 1 - d['dtw']) * 100)}%. {d['grid_alt']}"))
+                               "Our own model · Data: nflverse"), f"{final}. Deserve to win: {nick[fav]} {round(max(d['dtw'], 1 - d['dtw']) * 100)}%. {d['grid_alt']}"))
     if d.get("drives"):
         row = lambda x: (("" if not x["first"] else f'<div class="qh">{"Q" + str(x["q"]) if x["q"] < 5 else "OT"}</div>')
                          + f'<div class="dv">{logo("nfl", x["team"], 30, 24)}<span style="{x["css"]}">{x["text"]}</span><b style="margin-left:auto">{x["score"]}</b></div>')
@@ -128,14 +128,14 @@ def cards(d):
                     f"{final}. " + " ".join(c for a, b, c in d["rare"])))
     if d.get("matchups"):
         mu = ""
-        one = lambda t: re.sub(r"(?<![\d,-])1 yds\b", "1 yd", t)
+        one = lambda t: re.sub(r"(\d) (?=yds?\b|rec\b|car\b|TD\b|INT\b|sacks?\b|takeaways?\b|fum\b|FG\b|ret\b|4th\b)", "\\1\u00a0", re.sub(r"(?<![\d,-])1 yds\b", "1 yd", t))
         d = {**d, "matchups": [{**m, W: (m[W][0], one(m[W][1]), m[W][2]), L: (m[L][0], one(m[L][1]), m[L][2])} for m in d["matchups"]]}
         for m in d["matchups"]:
             a, b = m[W], m[L]; diff = a[2] - b[2]; wn = W if diff > 0 else L
             mu += (f'<div class="mu"><span style="color:{col[W]}"><b>{esc(a[0])}</b><small style="color:{INK}">{esc(a[1])}</small></span>'
                    f'<span class="m"><i>{m["pos"]}</i><em style="background:{col[wn]}">{"◀ " if wn == W else ""}{abs(diff):.1f}{" ▶" if wn == L else ""}</em></span>'
                    f'<span style="color:{col[L]}"><b>{esc(b[0])}</b><small style="color:{INK}">{esc(b[1])}</small></span></div>')
-        out.append(("matchups", mk(f'{head("The matchups")}<div style="display:flex;flex-direction:column;flex:1">{mu}</div>', "Edge in expected points added"),
+        out.append(("matchups", mk(f'{head("The matchups")}<div style="display:flex;flex-direction:column;flex:1">{mu}</div>', "Edge: expected points · Data: nflverse"),
                     f"{final}. Position matchups. " + " ".join(f"{m['pos']}: {m[W][0]} ({m[W][1]}) against {m[L][0]} ({m[L][1]}), edge {nick[W] if m[W][2] > m[L][2] else nick[L]} by {abs(m[W][2] - m[L][2]):.1f}." for m in d["matchups"])))
     if d.get("units"):
         vb = "".join(f'<div class="vb"><div class="t"><span>{esc(u["label"])}</span><b style="color:{col[u["team"]]}">{u["value"]}</b></div>'

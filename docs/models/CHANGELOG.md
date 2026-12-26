@@ -18,7 +18,7 @@ Format:
 
 ---
 
-## 2026-12-26 · NHL player worth, new model v1 · PR to be opened
+## 2026-12-26 · NHL player worth, new model v1 · PR 259
 - Change: a new model says what a player's play is worth in dollars for one season. It rates skaters from six seasons of shifts, goalies from goals saved
   above expected, counts wins above a freely available player, and prices a win by spreading the league's cap money over its wins ($5.1M; free agents were paid $5.4M). Goalies get no dollar figure yet. The re-sign model still says what he will sign for.
 - Why: Eric (Dec 25): "What the player is WORTH vs what the player is likely to be paid. I think it's worth noting both, and modeling both."

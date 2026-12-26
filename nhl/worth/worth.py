@@ -5,11 +5,13 @@ python3 nhl/worth/worth.py "Kucherov"            worth now, one season in this s
 python3 nhl/worth/worth.py "Kucherov" 2027       the same for 2027-28: a year older, on that season's cap
 python3 nhl/worth/worth.py --top 25              the league's most valuable players
 python3 nhl/worth/worth.py --build               refresh with this season's games (committed files only, about a minute)
+python3 nhl/worth/worth.py --replacements        the choice of replacement player, side by side
 python3 nhl/worth/worth.py --backtest            rerun the tests from the committed test files
 
 1. Goals a season above an average player at his position: offense, defense, finishing and passing, special teams, penalties, goaltending (ratings.py).
 2. Wins above replacement: those goals, plus the gap from an average player to a freely available one, times wins per goal.
 3. Dollars: the league minimum plus his share of the cap if pay followed wins (all 32 caps, less a minimum for every roster spot, spread over every win in the league).
+   Nobody is worth more than the most a contract can pay, 20% of the cap (Eric, Dec 26 2026).
 Goalies get a rating and no dollars: the Model Reviewer blocked them on Dec 26 2026 because their ratings have not been shown to predict results.
 Whitepaper: docs/whitepapers/nhl-player-worth.md.
 """
@@ -47,22 +49,28 @@ def cap_price(war):
 def money(war, cap, price): return R.FLOOR + price * cap * np.maximum(war, 0)
 
 
+def dollars(v, top):
+    """How a figure is printed: whole millions, and never above the maximum contract, not even by rounding."""
+    return f"${top:.1f}M" if round(v) > top or v >= top - .05 else f"${v:.0f}M"
+
+
 def worth(player_id, season_start=None):
     """One season of his expected play. dollars, low and high in $M; low to high is the likely range: his skill, the price of a win and the zero line, not luck or injuries.
     None for goalies, whose dollars are not ready to print."""
-    P, M = tables(); start = int(season_start or SEASON); p = P.loc[int(player_id)]; years = start - SEASON; cap = R.ceiling(start, R.NOW)
+    P, M = tables(); start = int(season_start or SEASON); p = P.loc[int(player_id)]; years = start - SEASON; cap = round(R.ceiling(start, R.NOW), 1)
     if years < 0: raise SystemExit("worth is for this season or a later one")
-    A, pr = M["aging"], M["price"]; war, other = aged(p.war, p.age, years, A), aged(p.war_other, p.age, years, A); sd = float(np.sqrt(p.war_sd ** 2 + years * (A["spread"][0] + A["spread"][1] * max(war, 0) ** 2))); same = P[P.G == p.G]; top = R.MAX_SHARE * cap; notes = []
+    A, pr = M["aging"], M["price"]; war, other = aged(p.war, p.age, years, A), aged(p.war_other, p.age, years, A); sd = float(np.sqrt(p.war_sd ** 2 + years * (A["spread"][0] + A["spread"][1] * max(war, 0) ** 2))); same = P[P.G == p.G]; top = np.floor(R.MAX_SHARE * cap * 10 + 1e-6) / 10; notes = []
     v = float(money(war, cap, pr["share"])); line = (v - float(money(other, cap, pr["share_other"]))) / 2       # half the gap to the other zero line, taken as one standard error
-    e = Z80 * float(np.sqrt((cap * pr["share"] * sd) ** 2 + (cap * max(war, 0) * pr["se"]) ** 2 + line ** 2)); goalie = p.G == "G"; low, high = max(v - e, R.FLOOR), v + e
-    if v > top and not goalie: notes.append(f"More than the most a contract can pay (${top:.1f}M, 20% of the cap).")
+    e = Z80 * float(np.sqrt((cap * pr["share"] * sd) ** 2 + (cap * max(war, 0) * pr["se"]) ** 2 + line ** 2)); goalie = p.G == "G"
+    at_max = v >= top - .05 and not goalie; v, low, high = (min(x, top) for x in (v, max(v - e, R.FLOOR), v + e))   # Eric, Dec 26 2026: nobody is ever stated as worth more than 20% of the cap
+    if at_max: notes.append(f"At the most a contract can pay: ${top:.1f}M, 20% of the cap.")
     if p.seen < 40: notes.append(f"Short record: {p.seen:.0f} recent-weighted games, so the number leans on players like him.")
     if p.games < .6 * 82 and p.G != "G": notes.append(f"Counts on {p.games:.0f} games: he has missed a lot of time.")
     if goalie: notes.append("No dollar figure: goalie ratings have not been shown to predict results yet.")
     if years: notes.append(f"{years} year{'s' * (years > 1)} older, on a ${cap:.1f}M cap; his rank and goals by part are this season's" + ("." if start in R.NOW else ", which nobody has set yet."))
     return dict(id=int(player_id), name=p["name"], pos=p.pos, season=start, dollars=None if goalie else round(v, 2), low=None if goalie else round(low, 2), high=None if goalie else round(high, 2), war=round(float(war), 1), war_sd=round(sd, 1),
                 goals={k: round(float(p[k]), 1) for k in PARTS}, goals_total=round(float(p.goals), 1), over_replacement=round(float(p.goals + p.base), 1), games=round(float(p.games)), share=None if goalie else round(v / cap, 3), cap=cap, max=round(top, 1),
-                rank=int((same.war > p.war).sum() + 1), ranked=len(same), rank_all=int((P.war > p.war).sum() + 1), group={"F": "forwards", "D": "defensemen", "G": "goalies"}[p.G], over_max=bool(v > top and not goalie), through=M["through"], notes=notes)
+                rank=int((same.war > p.war).sum() + 1), ranked=len(same), rank_all=int((P.war > p.war).sum() + 1), group={"F": "forwards", "D": "defensemen", "G": "goalies"}[p.G], at_max=bool(at_max), printed=None if goalie else dollars(v, top), printed_low=None if goalie else dollars(low, top), printed_high=None if goalie else dollars(high, top), through=M["through"], notes=notes)
 
 
 plain = lambda s: "".join(c for c in unicodedata.normalize("NFKD", str(s)) if not unicodedata.combining(c)).lower().replace(".", "").strip()
@@ -95,15 +103,25 @@ def build():
     d = B.C.sk[B.C.sk.season == B.CUR]; print(f"{len(W)} players through {M['through']}; {d.game_id[~d.seen].nunique()} games this season have no shift report yet and were left out"); return W
 
 
+def replacements():
+    """The three ways to say who counts as a replacement player, side by side: the price of a win, how many games a team of them would win, and what the card players come to."""
+    import ratings as B
+    P, M = tables(); B.load(); on = str((B.C.D.day.max() + pd.Timedelta(days=1)).date()); cap, k = R.ceiling(SEASON, R.NOW), M["win"]["per_goal"]
+    for name, z in (("chosen before the season, 23 or older (used)", M["weights"]["zero"]), ("chosen before the season, any age", M["other_lines"]["any age"]["line"]), ("chosen after the season by ice time", M["other_lines"]["used"]["line"])):
+        V = B.season_value(on, M["weights"], k, z).reindex(P.index); p = cap_price(V.war); d = np.minimum(money(V.war, cap, p), R.MAX_SHARE * cap)
+        print(f"{name}: ${p * cap:.2f}M a win, {V.war.clip(lower=0).sum():.0f} wins in the league, a full team of them wins {41 - V.base.sum() / 32 * k:.0f} of 82; " + ", ".join(f"{P.name[i]} ${d[i]:.1f}M" for i in (8476453, 8480069, 8480803, 8477404, 8480208, 8477402)))
+
+
 def show(w):
-    print(f"{w['name']} ({w['pos']}), {w['season']}-{(w['season'] + 1) % 100:02d}: " + (f"worth ${w['dollars']:.0f}M a season (likely range ${w['low']:.0f}M to ${w['high']:.0f}M), {w['share']:.0%} of a ${w['cap']}M cap" if w["dollars"] else "no dollar figure"))
+    print(f"{w['name']} ({w['pos']}), {w['season']}-{(w['season'] + 1) % 100:02d}: " + (f"worth {w['printed']} a season (likely range {w['printed_low']} to {w['printed_high']}), {w['share']:.0%} of a ${w['cap']}M cap" if w["dollars"] else "no dollar figure"))
     print(f"  {w['war']} wins above replacement, No. {w['rank']} of {w['ranked']} {w['group']}. Goals against an average player: " + ", ".join(f"{LABEL[k]} {v:+.1f}" for k, v in w["goals"].items() if v) + f". Games through {w['through']}.")
     for n in w["notes"]: print("  " + n)
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("who", nargs="*"); ap.add_argument("--json", action="store_true"); ap.add_argument("--top", type=int); ap.add_argument("--build", action="store_true"); ap.add_argument("--backtest", action="store_true"); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument("who", nargs="*"); ap.add_argument("--json", action="store_true"); ap.add_argument("--top", type=int); ap.add_argument("--build", action="store_true"); ap.add_argument("--replacements", action="store_true"); ap.add_argument("--backtest", action="store_true"); a = ap.parse_args()
     if a.build: build()
+    elif a.replacements: replacements()
     elif a.backtest: import backtest; backtest.report()
     elif a.top:
         for i in tables()[0].index[:a.top]: show(worth(i))

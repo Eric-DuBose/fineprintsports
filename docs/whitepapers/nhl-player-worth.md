@@ -11,19 +11,19 @@ What is one season of this player's play worth, in this season's cap dollars? Er
 contract, his age discount or an offer he refused.
 
 **Definition.** Worth is the league minimum ($0.85M) plus his share of the cap if pay followed wins: his expected wins above replacement over an 82-game season, times the
-price of a win when every team's cap money is spread over every win in the league. The games he is expected to miss are taken out. It can pass 20% of the cap, the most a contract may pay, and the output
-says when it does (`over_max`). Print it to the nearest $1M. It describes this season's play and says nothing about a young player's future.
+price of a win when every team's cap money is spread over every win in the league. The games he is expected to miss are taken out. No figure, and no end of a range, goes above 20% of the cap, the most a
+contract may pay ($20.8M; Eric, Dec 26 2026). Players at the limit still differ in wins (McDavid 6.5, Kucherov 4.1). Print it to the nearest $1M, and the limit as $20.8M. It describes this season's play and says nothing about a young player's future.
 
 | Skater | Worth 2026-27 | Likely range | Wins above replacement | Rank at position |
 |---|---|---|---|---|
-| Nikita Kucherov | $22M (over the $20.8M limit) | $14M to $30M | 4.1 | 5 of 551 forwards |
-| Cale Makar | $21M (at the limit) | $12M to $29M | 3.9 | 2 of 282 defensemen |
-| Evan Bouchard | $20M | $12M to $28M | 3.7 | 4 of 282 |
-| Jake Guentzel | $15M | $8M to $21M | 2.7 | 17 of 551 |
+| Nikita Kucherov | $20.8M (at the limit) | $14M to $20.8M | 4.1 | 5 of 551 forwards |
+| Cale Makar | $20.8M (at the limit) | $12M to $20.8M | 3.9 | 2 of 282 defensemen |
+| Evan Bouchard | $20M | $11M to $20.8M | 3.7 | 4 of 282 |
+| Jake Guentzel | $15M | $8M to $20.8M | 2.7 | 17 of 551 |
 | Drake Batherson | $7M | $2M to $12M | 1.2 | 94 of 551 |
 | Pavel Buchnevich | $6M | $1M to $10M | 1.0 | 118 of 551 |
 
-Games through Dec 22 2026. The model cannot tell Makar's figure apart from the limit.
+Games through Dec 22 2026.
 
 ## Data
 
@@ -71,27 +71,43 @@ A replacement goalie allows 0.019 (+/- 0.033) more goals per xG. A freely availa
 penalty-kill time is measured against teammates left out of those units (-0.52 for forwards and -0.76 for defensemen on the power play, -0.46 and -0.09 on the penalty kill).
 
 **4. Dollars.** The 32 teams have $2.70 billion of cap room left after 23 minimum salaries each. The league's players are on pace for 528 wins above replacement. That is **4.9% of the cap a win, or
-$5.1M on this season's $104M cap**. The price is refigured each time the ratings refresh, so worth above the minimum always adds up to the league's cap money.
+$5.1M on this season's $104M cap**. The price is refigured each time the ratings refresh, so worth above the minimum adds up to the league's cap money before the 20% limit. The limit trims $24M of $2.70 billion, and we leave it out of the total rather than hand it to other players.
 
 What free agents were actually paid per win, from 302 deals signed from 2024 to 2026, is close to that on average and falls for stars:
 
-| Way to price a win | Per win | Kucherov |
-|---|---|---|
-| **Cap money over league wins (used)** | $5.1M | $22M |
-| All free-agent deals, total dollars over total wins | $5.4M [4.9, 5.9] | $23M |
-| The same, first-year wins only | $4.8M | $20M |
-| Free agents at 1.5 wins or more a season (18 deals) | $3.8M [3.1, 4.4] | $16M |
+| Way to price a win | Per win |
+|---|---|
+| **Cap money over league wins (used)** | $5.1M |
+| All free-agent deals, total dollars over total wins | $5.4M [4.9, 5.9] |
+| The same, first-year wins only | $4.8M |
+| Free agents at 1.5 wins or more a season (18 deals) | $3.8M [3.1, 4.4] |
 
 A straight line through the free-agent deals ($2.1M plus $2.9M a win) predicts *pay* better than one price a win (root mean squared miss $1.8M against $2.2M on unseen deals). Teams pay ordinary players more per win than stars, and
 the maximum contract is part of why. That is a finding about pay. Worth counts every win the same, by definition, and the spread between the four prices is part of the range.
 
 **5. A later season.** `worth(player, 2027)` ages him first. His wins change by -1.4% a year, less another 8.1% for every five years past 27 [5.8, 11.0], plus growth
 under 25. This comes from 2,832 comparisons one to three years apart, with everyone who left the league counted as replacement level (22% of players over 33 were gone within two years).
-It cuts the error on unseen seasons by 16% against no aging. A later season's range also widens by how far players have strayed from the curve, more for stars (0.6 wins a year at four wins, 0.35 at one). Kucherov in 2027-28 is $21M ($12M to $30M) on a $113.5M cap.
+It cuts the error on unseen seasons by 16% against no aging. A later season's range also widens by how far players have strayed from the curve, more for stars (0.6 wins a year at four wins, 0.35 at one). Kucherov in 2027-28 is $21M ($12M to $22.7M, that season's limit) on a $113.5M cap.
 
 **The range** covers what we do not know about his skill, the price of a win (the four ways above) and the zero line (half the gap to the other zero line under Known limits, taken as one standard error). It leaves out injuries and luck.
 It is built as an 80% interval and called a "likely range", because the 80% has not been shown to hold for stars. Players landed further from their rating than the regression's own error said, so the skill variance is multiplied by 2.9. With that multiplier set on earlier
 seasons only, 77% (offense) and 84% (defense) of skaters' next-season results fell inside their 80% range. For the 60 highest-rated skaters it was 72% on offense and 86% on defense.
+
+**Real signings against the range** (Eric's check, Dec 26 2026). Each skater deal on file, against the worth range he would have had that day, on the cap of the deal's first season. His rating uses only games before the month he signed. The width of the range, the price of a win and the zero line use later data:
+
+| Skater deals | Count | Below the range | Bottom quarter | Middle half | Top quarter | Above | Median pay over worth |
+|---|---|---|---|---|---|---|---|
+| All | 443 | 1% | 34% | 51% | 9% | 5% | 1.13 |
+| Worth $8M or more | 37 | 5% | 24% | 62% | 5% | 3% | 0.85 |
+| Paid $8M or more | 52 | 2% | 10% | 50% | 19% | 19% | 1.12 |
+
+Among players the model valued highly, 29% signed in the bottom quarter or below. Among the biggest contracts it was 12%, and 19% landed above the range, mostly young players paid for years to come. Picking deals by size picks high pay, so the second row is the fairer look. A well-centered 80% range would put about 26% there. Spreading a deal over its years, with aging and the average cap, gives 26% too.
+Marner, Slavin, Ekholm and Reinhart are among those who signed low.
+This shows how teams pay against worth. It cannot show that a worth figure is right, because worth is about play and a signing is about price.
+
+Why the range is wide: for Kucherov, one standard error is $4.7M for his skill, $2.9M for the price of a win and $3.1M for the zero line. The last two move every player together. A range that claims only the middle half of outcomes is about half as wide, and it held for 47% (offense) and 57% (defense) of results.
+
+**On the card** (Model Reviewer, Dec 26 2026): one number and no range, with this fine print: "Worth is our estimate from his play and could be off by several million dollars." At the limit: "Worth is our estimate from his play, held to the most a contract can pay, and could be off by several million dollars."
 
 ## Tests
 
@@ -103,32 +119,32 @@ Intervals resample team-seasons, because a team's surprises last all season.
 
 | Known before the season | Log loss | Gain of worth over it [95% interval] |
 |---|---|---|
-| **Worth** | .6703 | |
-| **Pay (pay model's price)** | .6739 | **+0.0036 [-0.0051, +0.0120]** |
-| Worth at 27 (the old card figure) | .6738 | +0.0035 [-0.0046, +0.0113] |
-| Points a game | .6730 | +0.0026 [-0.0040, +0.0090] |
-| Ice time | .6803 | +0.0099 [-0.0012, +0.0211] |
-| Last season's goal difference | .6793 | +0.0089 [+0.0012, +0.0164] |
-| Home ice only | .6908 | +0.0205 [+0.0079, +0.0334] |
+| **Worth** | .6697 | |
+| **Pay (pay model's price)** | .6739 | **+0.0042 [-0.0042, +0.0125]** |
+| Worth at 27 (the old card figure) | .6738 | +0.0041 [-0.0039, +0.0117] |
+| Points a game | .6730 | +0.0033 [-0.0031, +0.0096] |
+| Ice time | .6803 | +0.0106 [+0.0000, +0.0213] |
+| Last season's goal difference | .6793 | +0.0096 [+0.0020, +0.0170] |
+| Home ice only | .6908 | +0.0211 [+0.0084, +0.0343] |
 
-**Worth is ahead of pay on game results and the lead is not proven.** Season by season the gain is -.002, +.004, -.001, +.006 and +.019 (this season, 600 games). The interval includes a small loss, so
-it does not pass the house acceptance rule on this test, and nobody should claim worth beats pay at predicting games. With both in one regression, worth carries the weight (0.54 goals per standard deviation [0.34, 0.76]) and pay adds little (0.15 [-0.05, 0.33]).
+**Worth is ahead of pay on game results and the lead is not proven.** Season by season the gain is +.000, +.005, -.000, +.006 and +.019 (this season, 600 games). The interval includes a small loss, so
+it does not pass the house acceptance rule on this test, and nobody should claim worth beats pay at predicting games. With both in one regression, worth carries the weight (0.55 goals per standard deviation [0.34, 0.77]) and pay adds little (0.14 [-0.06, 0.31]).
 
 Secondary tests:
 
 | | Worth | Pay | Worth minus pay |
 |---|---|---|---|
 | Team seasons: correlation of roster dollars with goal difference (160) | .75 | .62 | +.13 [+.05, +.21] |
-| Teams: share of the change in goal difference explained by who came and went | .31 | .24 | +.07 [-.02, +.16] |
+| Teams: share of the change in goal difference explained by who came and went | .32 | .24 | +.08 [-.01, +.16] |
 | Skaters: correlation with his own 5v5 xG results that season (4,558) | .37 | .28 | +.09 [+.07, +.12] |
 | The same on actual goals | .26 | .21 | +.05 [+.02, +.07] |
-| Skaters who changed teams, xG (806) | .26 | .14 | +.13 [+.06, +.19] |
+| Skaters who changed teams, xG (806) | .27 | .14 | +.13 [+.07, +.19] |
 | Skaters who changed teams, goals | .21 | .17 | +.04 [-.01, +.09] |
 | Skaters whose real salary is on file, xG (687) | .33 | .17 (salary) | +.16 [+.08, +.22] |
-| The same on actual goals | .26 | .17 (salary) | +.09 [+.00, +.15] |
+| The same on actual goals | .25 | .17 (salary) | +.08 [-.00, +.14] |
 
 A skater's own results come from a separate light regression on that season alone. Worth is built partly from the same kind of measurement, so the goals rows are the fairer ones. Points a game does nearly as well there (.23 on goals).
-Actual salary was tested on players only. Too few lineups have every salary on file to test games. The win over salary on actual goals is marginal: the low end of its interval is +0.003.
+Actual salary was tested on players only. Too few lineups have every salary on file to test games. The lead over salary on actual goals is not proven: its interval touches zero.
 
 **Do projected goals show up on the scoreboard?** Yes: 1.12 goals per projected goal [0.90, 1.36], and the interval contains 1 in each of the five seasons (1.07, 1.31, 0.95, 0.93, 1.46).
 Every part therefore counts once. Letting the data set six separate weights did worse on unseen games (squared error 6.388 against 6.368).
@@ -149,13 +165,13 @@ model's 5v5 score. It is still the noisier half: about two thirds as repeatable 
 
 ## Sense check
 
-Top 25 skaters by worth: McDavid $34M, Jack Hughes $23M, Draisaitl, Quinn Hughes, MacKinnon, Kucherov, Celebrini, Matthews, Makar, Hutson, Marner, Robertson, Eichel, Bouchard, Pastrnak, Fox, Hagel, Kaprizov, Werenski, Heiskanen, Boldy, Matthew Tkachuk, Dahlin, Aho, Guentzel.
-Eight skaters pass the $20.8M maximum contract. Bottom among regulars: Chiarot, Goodrow, Dellandrea, Elias Pettersson (the defenseman), Benoit, Sillinger, Buium, Levshunov, Dvorsky, Josh Anderson.
+Top 25 skaters by worth: McDavid, Jack Hughes, Draisaitl, Quinn Hughes, MacKinnon, Kucherov, Celebrini, Matthews, Makar, Hutson, Marner, Robertson, Eichel, Bouchard, Pastrnak, Fox, Hagel, Kaprizov, Werenski, Heiskanen, Boldy, Matthew Tkachuk, Dahlin, Aho, Guentzel.
+The first nine are at the $20.8M limit. Bottom among regulars: Chiarot, Goodrow, Dellandrea, Elias Pettersson (the defenseman), Benoit, Sillinger, Buium, Levshunov, Dvorsky, Josh Anderson.
 
 What a sharp fan would question:
 
 - *MacKinnon and Kucherov rate below average on defense* (-3.9 and -3.2 goals). Their teams give up more chances than usual with them on the ice. They create far more.
-- *McDavid at $34M* is $26M at the price stars were paid per win. Always print the $20.8M maximum beside a figure above it.
+- *McDavid and Kucherov carry the same dollars* because of the limit. McDavid adds 6.5 wins and Kucherov 4.1.
 - *Bedard at about $6M* comes from a rating of nearly seven goals below average on defense.
 - *Hagel at $18M* (3.4 wins) comes mostly from on-ice results beside strong linemates. The regression separates them only as well as six seasons of shifts allow.
 - *Buium and Levshunov are near the bottom.* They are young defensemen whose teams were outchanced with them on. It says nothing about their future.
@@ -164,8 +180,15 @@ What a sharp fan would question:
 
 ## Known limits
 
-- **The zero line matters most.** Using the players who ended up outside the top 12, 6 and 2 (chosen after the fact) lowers the line, creates more wins and cuts the price of each to $3.2M. Kucherov becomes about $16M, Makar and Bouchard $15M and Guentzel $11M.
-  We keep the line set before the season, because the other one picks players partly on how badly they played. The range reaches the other line's figure.
+- **Who counts as a replacement player matters most.** `python3 nhl/worth/worth.py --replacements` prints the choices side by side:
+
+| Replacement players are | Per win | A full team of them wins | Kucherov | Makar | Bouchard | Guentzel | Batherson | Buchnevich |
+|---|---|---|---|---|---|---|---|---|
+| **23 or older, outside the top 12F/6D/2G a team before the season (used)** | $5.1M | 25 of 82 | $20.8M | $20.8M | $19.9M | $14.7M | $7.0M | $5.7M |
+| The same at any age | $4.9M | 24 | $20.8M | $20.4M | $19.7M | $14.2M | $6.8M | $5.6M |
+| Outside the top 12F/6D/2G after the season, by ice time | $3.2M | 14 | $15.7M | $15.0M | $14.6M | $11.3M | $6.2M | $5.4M |
+
+  The after-the-season line picks players partly because they played badly or got hurt, which a team can't know when it needs a fill-in. The first line has a weakness of its own: some of its fill-ins won a regular job, which lifts it. Real teams with regulars have finished near 25 wins, and the worst since 2021-22 won 19 (San Jose, 2023-24). The true line probably sits between the first and the third, which would lower the prices of stars. We keep the first, because it uses only what a team knows when it needs a fill-in. Each range reaches the third line's figure.
 - **Goalies are not ready.** One season's results barely repeat in the next. The Model Reviewer measured .58 goals of real effect per projected goal [.06, .92], so the ratings are overconfident, and adding goalies to skaters made game forecasts no better (-0.0004 [-0.0036, +0.0028] log loss).
   Goalies stay in the league total and in the tests, and `worth()` returns no dollars for them. Next step: a stronger pull toward average, then a slope that passes and a gain on games.
 - **Price of a win.** Free-agent deals ran $4.3M on one and two-year terms and $6.0M on longer ones. The file leaves out most deals under $1M.
@@ -174,13 +197,13 @@ What a sharp fan would question:
 - A few minor settings are ours: 23 as the age floor, box scores losing half their weight a year, five games of a small role mixed into short records, and the light penalties on the ice-time and goalie lines. Memories of .3 and .7 for the box score, and other values for the short-record settings, moved the score by under 0.3%.
 - Wins are counted over 82 games and this season has 84, so they read about 2% low. The dollars do not change, because the price is set on the same games.
 - The range was checked on 5v5 results. There is no way to check it on dollars.
-- Makar's rating leans on his box score more than on his on-ice results. A few signing-day ratings use a zero line learned from later seasons.
+- Makar's rating leans on his box score more than on his on-ice results. All signing-day ratings use a zero line learned from later seasons.
 
 ## What was tried
 
 Settings picked inside the walk-forward loop: 144 combinations for 5v5, 108 for special teams, 24 for finishing, 24 for goalies and 11 pulls for each box-score rate. Compared by hand, always on how well they predicted later periods and never on
 worth against pay: 10 versions of the 5v5 and special-teams design, 6 short-record settings, 5 versions of finishing and passing, 4 ways of grouping part weights at 8 strengths, 3 goalie feature sets, 6 replacement groups plus 2 for special teams, 3 aging curves, 5 price shapes and 3 ways of counting a deal's wins.
-Losers: free part weights, goalie age, a bent price curve, score and age columns on special teams (no gain, kept for symmetry). The primary test was run six times as the code was rewritten and two faults were fixed (a later season's zero line in the first test season; zero lines that moved between seasons in the aging sample). The gain moved between +0.0029 and +0.0036
+Losers: free part weights, goalie age, a bent price curve, score and age columns on special teams (no gain, kept for symmetry). The primary test was run seven times as the code was rewritten and two faults were fixed, the last with the 20% limit in place, which moved the gain from +0.0036 to +0.0042 (a later season's zero line in the first test season; zero lines that moved between seasons in the aging sample). Before the limit the gain moved between +0.0029 and +0.0036
 and the interval included zero every time.
 
 ## Keeping it current

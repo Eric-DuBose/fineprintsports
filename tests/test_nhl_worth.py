@@ -18,9 +18,16 @@ def test_goals_add_up_to_wins_and_wins_to_dollars():
     assert np.allclose(P[W.PARTS].sum(axis=1), P.goals, atol=.01)
     assert np.allclose((P.goals + P.base) * M["win"]["per_goal"], P.war, atol=.01)
     w = W.worth(KUCHEROV); cap = w["cap"]
-    assert w["dollars"] == pytest.approx(W.R.FLOOR + M["price"]["share"] * cap * P.war[KUCHEROV], abs=.01)
-    assert w["low"] < w["dollars"] < w["high"] and w["share"] == pytest.approx(w["dollars"] / cap, abs=.001)
-    assert w["over_max"] == (w["dollars"] > W.R.MAX_SHARE * cap)
+    assert w["dollars"] == pytest.approx(min(W.R.FLOOR + M["price"]["share"] * cap * P.war[KUCHEROV], .2 * cap), abs=.01)
+    assert w["low"] < w["dollars"] <= w["high"] and w["share"] == pytest.approx(w["dollars"] / cap, abs=.001)
+
+
+def test_nobody_is_ever_worth_more_than_a_fifth_of_the_cap():
+    for y in (2026, 2027, 2029):
+        for pid in P.index[P.G != "G"][:40]:
+            w = W.worth(pid, y); top = .2 * w["cap"]; assert max(w["dollars"], w["low"], w["high"]) <= top + .005
+            assert all(float(w[k].strip("$M")) <= round(top, 1) for k in ("printed", "printed_low", "printed_high"))
+    assert W.worth(P.index[0])["at_max"] and W.worth(P.index[0])["printed"] == "$20.8M"
 
 
 def test_nobody_is_worth_less_than_the_minimum_and_ranks_are_ranks():
@@ -31,7 +38,7 @@ def test_nobody_is_worth_less_than_the_minimum_and_ranks_are_ranks():
 
 
 def test_goalies_get_no_dollars():
-    w = W.worth(VASILEVSKIY); assert w["dollars"] is None and w["low"] is None and w["share"] is None and not w["over_max"] and w["notes"]
+    w = W.worth(VASILEVSKIY); assert w["dollars"] is None and w["low"] is None and w["share"] is None and not w["at_max"] and w["notes"]
 
 
 def test_the_leagues_wins_cost_the_leagues_cap_money():
@@ -40,7 +47,7 @@ def test_the_leagues_wins_cost_the_leagues_cap_money():
 
 def test_the_range_reaches_the_other_zero_line():
     for pid in P.index[P.G != "G"][:40]:
-        w = W.worth(pid); other = float(W.money(P.war_other[pid], w["cap"], M["price"]["share_other"])); assert w["low"] <= other <= w["high"]
+        w = W.worth(pid); other = float(W.money(P.war_other[pid], w["cap"], M["price"]["share_other"])); assert w["low"] - .01 <= min(other, .2 * w["cap"]) <= w["high"] + .01
 
 
 def test_a_team_plays_twelve_forwards_six_defensemen_and_one_goalie():
@@ -52,7 +59,7 @@ def test_a_team_plays_twelve_forwards_six_defensemen_and_one_goalie():
 
 def test_a_later_season_is_older_and_on_that_seasons_cap():
     now, later = W.worth(KUCHEROV), W.worth(KUCHEROV, 2027)
-    assert later["war"] < now["war"] and later["cap"] == 113.5 and later["high"] - later["low"] > now["high"] - now["low"]
+    assert later["war"] < now["war"] and later["cap"] == 113.5 and later["war_sd"] > now["war_sd"]
     assert W.aged(2., 22, 1, M["aging"]) > 2 > W.aged(2., 34, 1, M["aging"]) > W.aged(2., 38, 1, M["aging"]) and W.aged(-.5, 34, 3, M["aging"]) == -.5
     with pytest.raises(SystemExit): W.worth(KUCHEROV, 2025)
 

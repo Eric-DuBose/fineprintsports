@@ -12,6 +12,7 @@ import ratings as B, worth as W
 from ratings import C, DATA, NC, PAIRS, SEASONS
 
 warnings.filterwarnings("ignore", category=FutureWarning); R = W.R; TEST = range(1, 6); UTAH = {53: 68, 59: 68}   # Arizona's players became Utah's
+WIDE = 2.869347                                                            # the range's variance multiplier (model.json weights.widen), used to give past signings the range the card gives now
 SHOW = [8476453, 8480069, 8480803, 8477404, 8477402, 8480208]     # the skaters with cards so far
 
 
@@ -33,6 +34,11 @@ def grid_job(a): return a, B.rapm_grid(*a)
 def signing(a): on, Q, win, zero = a; return on, B.season_value(on, Q, win, zero).war
 
 
+def signing_range(a):
+    """On a signing date: the standard error of every player's wins, and his wins from the other zero line, the way the card's range is made."""
+    on, Q, win, zero, other = a; v = B.season_value(on, Q, win[0], zero, cov=True); return on, pd.DataFrame(dict(sd=np.sqrt(v["var"] * win[0] ** 2 + (v.goals + v.base) ** 2 * win[1] ** 2), other=B.season_value(on, Q, win[0], other).war))
+
+
 def simple(i):
     """Two simple baselines per player before pair i: points a game and minutes a game, with 15 games of a small role mixed in."""
     s = B.sums(PAIRS[i][0], .5); o = pd.DataFrame(0., C.ids, ["ppg", "toig"]); w = s.gp.values
@@ -42,7 +48,7 @@ def simple(i):
 
 
 def table(i, V, pay, price):
-    v = V.copy(); v["worth"] = W.money(v.war, 104., price); v = v.join(pay).fillna(dict(pay=R.FLOOR, place=R.FLOOR)).join(simple(i)); return v.fillna(0)
+    v = V.copy(); v["worth"] = W.money(v.war, 104., price).clip(upper=R.MAX_SHARE * 104); v = v.join(pay).fillna(dict(pay=R.FLOOR, place=R.FLOOR)).join(simple(i)); return v.fillna(0)
 
 
 def games_table(i, v, RS):
@@ -147,10 +153,13 @@ def learn_all(folder):
     RS = B.results(); win = B.wins_per_goal(RS); V = {i: B.season_value(PAIRS[i][0], Q[i], win[0]) for i in range(6)}
     S = R.signings().copy(); S["on"] = S.signed.str[:7] + "-01"; done = lambda on: sum(B.span(i)[1] <= pd.Timestamp(on) for i in range(6))
     with Pool(4) as p: war = dict(p.imap_unordered(signing, [(on, Q[done(on)], win[0], Q[6]["zero"]) for on in sorted(S.on.unique())], chunksize=1)); pay = dict(zip(range(6), p.map(market, [(PAIRS[i][0], int(PAIRS[i][0][:4])) for i in range(6)], chunksize=1)))
+    Q6 = [(on, Q[done(on)] | dict(widen=WIDE), win, Q[6]["zero"], B.levels(Q[6], TEST, "used")) for on in sorted(S.on.unique())]
+    with Pool(4) as p: rng = dict(p.imap_unordered(signing_range, Q6, chunksize=1))
+    for c in ("sd", "other"): S["war_" + c] = [rng[r.on][c].get(r.player_id, np.nan) for r in S.itertuples()]
     X = aging({i: B.season_value(PAIRS[i][0], Q[6], win[0]) for i in TEST}); X.round(3).to_csv(DATA / "test_aging.csv.gz", index=False); a, D = aging_fit(X); a = dict(base=a[0], past27=a[1], under25=a[2], spread=spread(X, D, a))
-    S["war"] = [war[r.on].get(r.player_id, np.nan) for r in S.itertuples()]; S = whole(S, a)[["player_id", "name", "pos", "summer", "signed", "start", "years", "aav", "ahead", "cap", "age", "ufa", "war", "wins", "on"]].round(4); S.drop(columns="on").to_csv(DATA / "signings_war.csv", index=False)
+    S["war"] = [war[r.on].get(r.player_id, np.nan) for r in S.itertuples()]; S = whole(S, a)[["player_id", "name", "pos", "summer", "signed", "start", "years", "aav", "ahead", "cap", "age", "ufa", "war", "wins", "war_sd", "war_other", "on"]].round(4); S.drop(columns="on").to_csv(DATA / "signings_war.csv", index=False)
     U = S[S.ufa == 1]; share = prices(U)[0]; other = B.levels(Q[6], TEST, "used"); P, last = W.write_players(B, Q[6] | dict(widen=1.), win, other)   # share: the free-agent price, one of four ways to price a win
-    T = {i: table(i, V[i], pay[i], share) for i in range(6)}; G_, T_ = zip(*(games_table(i, T[i], RS) for i in range(6))); pd.concat(G_).round(4).to_csv(DATA / "test_games.csv.gz"); pd.concat(T_[1:]).round(4).to_csv(DATA / "test_teams.csv", index=False)
+    T = {i: table(i, V[i], pay[i], W.cap_price(P.war)) for i in range(6)}; G_, T_ = zip(*(games_table(i, T[i], RS) for i in range(6))); pd.concat(G_).round(4).to_csv(DATA / "test_games.csv.gz"); pd.concat(T_[1:]).round(4).to_csv(DATA / "test_teams.csv", index=False)
     contracts = pd.concat([pd.read_csv(W.ROOT / "nhl/contracts" / f)[["player_id", "start", "years", "aav"]] for f in ("signings.csv", "contracts.csv")]); pd.concat([players_table(i, T[i], Q[i], contracts) for i in TEST]).round(dict(sec=0, toi_sec=0, worth=1, pay=1, place=1, games=0, seen=0, war=2) | {c: 3 for c in ("xg_off", "xg_def", "goals_net", "ppg", "toig", "fin", "ixg", "gsae", "xga")} | {c: 5 for c in ("miss_off", "luck_off", "var_off", "miss_dfn", "luck_dfn", "var_dfn")}).to_csv(DATA / "test_players.csv.gz", index=False)
     k = pd.read_csv(DATA / "test_players.csv.gz"); Q[6]["widen"] = widen(k[k.sec > 12000])   # players land further from their rating than the regression's own error says: widen it to fit
     checks = {}
@@ -195,6 +204,16 @@ def corr(x, y, w): x, y = x - (w * x).sum() / w.sum(), y - (w * y).sum() / w.sum
 def by_player(d, f, n=500):
     """(f on everyone, its values with players resampled)"""
     g = np.random.default_rng(0); d = d.reset_index(drop=True); ix = list(d.groupby("player_id").indices.values()); return f(d), np.array([f(d.iloc[np.concatenate([ix[j] for j in g.integers(0, len(ix), len(ix))])]) for _ in range(n)])
+
+
+def signings_in_range(S, pr):
+    """Eric's check (Dec 26 2026): for deals that were signed, did the pay land near the bottom of the worth range? The ratings use games before the signing month. The range's width and today's price of a win were set later."""
+    S = S[(S.pos != "G") & S.war.notna()].copy(); cap = np.array([R.ceiling(r.start, R.path_at(r.summer, r.signed)) for r in S.itertuples()]); top = R.MAX_SHARE * cap; v, o = W.money(S.war, cap, pr["share"]), W.money(S.war_other, cap, pr["share_other"])
+    e = W.Z80 * np.sqrt((cap * pr["share"] * S.war_sd) ** 2 + (cap * S.war.clip(lower=0) * pr["se"]) ** 2 + ((v - o) / 2) ** 2); S["v"], S["lo"], S["hi"] = v.clip(upper=top), (v - e).clip(lower=R.FLOOR, upper=top), (v + e).clip(upper=top); r = {}
+    for n, d in (("all", S), ("worth $8M or more", S[S.v >= 8]), ("worth $8M or more, free agents", S[(S.v >= 8) & (S.ufa == 1)]), ("paid $8M or more", S[S.aav >= 8])):
+        p, lo, hi = (d.aav - d.lo) / (d.hi - d.lo), d.aav < d.lo - .005, d.aav > d.hi + .005; f = lambda q: round(float(q.mean()), 2)
+        r[n] = dict(deals=len(d), below=f(lo), bottom_quarter=f(~lo & (p < .25)), middle_half=f((p >= .25) & (p <= .75)), top_quarter=f(~hi & (p > .75)), above=f(hi), median_pay_over_worth=round(float((d.aav / d.v).median()), 2), width=round(float((d.hi - d.lo).mean()), 1))
+    return r
 
 
 def report():
@@ -249,7 +268,7 @@ def report():
     for k, v in out["repeat"].items(): print("  ", k, v)
     q = K[K.sec > 12000].copy(); q["f"] = q.i.map({i: widen(q[q.i < i]) for i in TEST if i > 1}); q = q[q.i > 1]; q["top"] = q.groupby("i").war.rank(ascending=False) <= 60; out["ranges"] = dict(widened_by={str(SEASONS[i]): round(float(v), 2) for i, v in q.groupby("i").f.first().items()})
     for n, d in (("all skaters", q), ("top 60 by worth", q[q.top])):          # each season's width is set on the seasons before it
-        for c in ("off", "dfn"): z = d["miss_" + c] / np.sqrt(d["luck_" + c] + d.f * d["var_" + c]); out["ranges"][f"{n}, {'offense' if c == 'off' else 'defense'}"] = dict(sd=round(float(z.std()), 2), inside_80=round(float((z.abs() < W.Z80).mean()), 3), rows=len(d))
+        for c in ("off", "dfn"): z = d["miss_" + c] / np.sqrt(d["luck_" + c] + d.f * d["var_" + c]); out["ranges"][f"{n}, {'offense' if c == 'off' else 'defense'}"] = dict(sd=round(float(z.std()), 2), inside_80=round(float((z.abs() < W.Z80).mean()), 3), inside_50=round(float((z.abs() < .6745).mean()), 3), rows=len(d))
     print("   his results inside the 80% range (rating error plus shot luck), width set on earlier seasons only:", out["ranges"])
 
     S = pd.read_csv(DATA / "signings_war.csv"); out["price"] = {}; cap = R.ceiling(W.SEASON, R.NOW)
@@ -258,11 +277,12 @@ def report():
     U = S[S.ufa == 1].copy(); U["y"] = U.aav / U.ahead * cap; U["x"] = U.war.clip(lower=0); fold = np.random.default_rng(0).integers(0, 10, len(U)); shapes = {"one price a win, from the minimum": lambda a, b: R.FLOOR + b.x * (a.y - R.FLOOR).sum() / a.x.sum(), "straight line, free start": lambda a, b: np.polyval(np.polyfit(a.war, a.y, 1), b.war), "bent line": lambda a, b: np.polyval(np.polyfit(a.war, a.y, 2), b.war)}
     out["price_shape_rmse"] = {k: round(float(np.sqrt(np.mean(np.concatenate([(h(U[fold != j], U[fold == j]) - U.y[fold == j]) ** 2 for j in range(10)])))), 2) for k, h in shapes.items()}; print("      predicting the pay of unseen deals, root mean squared miss in $M:", out["price_shape_rmse"])
     v = prices(S[S.ufa == 1], "war", "ahead"); out["price"]["free agents, first-year wins only"] = round(v[0] * cap, 2); print("      free agents, first-year wins only:", out["price"]["free agents, first-year wins only"])
+    out["signings"] = signings_in_range(S, M["price"]); print("REAL SIGNINGS (skaters): where the yearly pay landed in the worth range he would have had that day, first season's cap"); [print("  ", k, v) for k, v in out["signings"].items()]
     X = pd.read_csv(DATA / "test_aging.csv.gz"); a, D = aging_fit(X); e = s = 0
     for t in range(2, 6): q = (X.t != t) * 1.; h, _ = aging_fit(X, q); k = X.t == t; e += ((X.w1 - X.w0 - D @ h)[k] ** 2).sum(); s += ((X.w1 - X.w0)[k] ** 2).sum()
     _, b = by_player(X, lambda q: aging_fit(q)[0]); out["aging"] = dict(rows=len(X), yearly={k: [round(float(a[j]), 3), *ci(b[:, j])] for j, k in enumerate(("base", "past27", "under25"))}, unseen_error_cut=round(1 - e / s, 3), left_by_33=round(float((X.w1[(X.age > 33) & (X.h == 2)] == 0).mean()), 2)); print("AGING", out["aging"])
     W.tables.cache_clear(); PL, _ = W.tables(); tot = PL.war.clip(lower=0).sum(); pr = M["price"]; sk = PL[PL.G != "G"]
-    out["league"] = dict(wins=round(float(tot), 1), above_minimum=round(float(pr["share"] * cap * tot)), cap_above_minimum=round(32 * (cap - W.ROSTER * R.FLOOR)), cap=round(32 * cap), over_max=int((W.money(sk.war, cap, pr["share"]) > R.MAX_SHARE * cap).sum()), per_win={k: round(v * cap, 2) for k, v in pr["ways"].items()}, wins_a_goal=[round(M["win"]["per_goal"], 4), round(M["win"]["se"], 4)]); print("LEAGUE", out["league"])
+    out["league"] = dict(wins=round(float(tot), 1), above_minimum=round(float(pr["share"] * cap * tot)), cap_above_minimum=round(32 * (cap - W.ROSTER * R.FLOOR)), cap=round(32 * cap), at_max=int((W.money(sk.war, cap, pr["share"]) >= R.MAX_SHARE * cap - .05).sum()), above_maximum=round(float((W.money(PL.war, cap, pr["share"]) - R.MAX_SHARE * cap).clip(lower=0).sum()), 1), per_win={k: round(v * cap, 2) for k, v in pr["ways"].items()}, wins_a_goal=[round(M["win"]["per_goal"], 4), round(M["win"]["se"], 4)]); print("LEAGUE", out["league"])
     (pathlib.Path(__file__).parent / "backtest.json").write_text(json.dumps(out, indent=1) + "\n")
 
 

@@ -22,8 +22,8 @@ Format:
 - Change: a new model says what a player's play is worth in dollars for one season. It rates skaters from six seasons of shifts, goalies from goals saved
   above expected, counts wins above a freely available player, and prices a win by spreading the league's cap money over its wins ($5.1M; free agents were paid $5.4M). Goalies get no dollar figure yet. The re-sign model still says what he will sign for.
 - Why: Eric (Dec 25): "What the player is WORTH vs what the player is likely to be paid. I think it's worth noting both, and modeling both."
-- Evidence: primary test, 5,848 games, log loss against the pay model's price +0.0036 [-0.0051, +0.0120]: ahead, not proven. Over 160 team seasons worth
-  correlates .75 with goal difference and pay .62 (+.13 [+.05, +.21]). It beats pay at predicting a skater's own next-season results, and actual salary too, marginally on goals (+.09 [+.00, +.15]).
+- Evidence: primary test, 5,848 games, log loss against the pay model's price +0.0042 [-0.0042, +0.0125]: ahead, not proven. Over 160 team seasons worth
+  correlates .75 with goal difference and pay .62 (+.13 [+.05, +.21]). It beats pay at predicting a skater's own next-season results, and actual salary on expected goals (+.16 [+.08, +.23]; on goals the lead is not proven). No figure goes above 20% of the cap (Eric, Dec 26).
   Model Reviewer (Dec 26): skaters pass with conditions, applied; goalies blocked.
   Script: nhl/worth/worth.py --backtest.
 - Posts affected: none. Nothing reads it yet.

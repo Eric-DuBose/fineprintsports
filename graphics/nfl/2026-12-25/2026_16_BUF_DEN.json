@@ -1,0 +1,176 @@
+{
+ "text": "Bills 24, Broncos 20\n\nDJ Moore lost a fumble at Denver's 14 in the third quarter, then caught the winning touchdown. That catch took Buffalo's win chance from 44% to 88%.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #BillsMafia #BroncosCountry",
+ "alt": "The Fine Print NFL recap: Bills 24, Broncos 20, Week 16. Win-probability chart, key plays, rarity meter, position-by-position matchups, who won it, and Deserve to win. Bills graded 6.3 points better and won by 4. Josh Allen hit DJ Moore for a 46-yard touchdown with 1:17 left, and Buffalo beat Denver 24-20. Denver had taken the lead on a 32-yard field goal at 1:33, after Buffalo fumbled a punt return.",
+ "facts": {
+  "win": "BUF",
+  "lose": "DEN",
+  "score": {
+   "DEN": 20,
+   "BUF": 24
+  },
+  "pre_w": 0.60618309107474,
+  "upset_rank": 109,
+  "min_w": 0.19138946915614408,
+  "colors": {
+   "BUF": "#00338D",
+   "DEN": "#FB4F14"
+  },
+  "hero_auto": [
+   [
+    "43%",
+    "SWING ON ONE SNAP",
+    "Allen to Moore, 46-yd TD",
+    "BUF"
+   ],
+   [
+    "19%",
+    "BILLS’ LOW POINT",
+    "Before the comeback",
+    "BUF"
+   ],
+   [
+    "+10",
+    "TE EDGE",
+    "Top offensive edge",
+    "BUF"
+   ],
+   [
+    "3",
+    "STRAIGHT BRONCOS WINS, SNAPPED",
+    "Denver had won 3 in a row",
+    "DEN"
+   ]
+  ],
+  "turning": [
+   [
+    "Q4 12:58",
+    "Nix to Bryant, 23 yds",
+    0.59,
+    -0.11727692769906223
+   ],
+   [
+    "Q4 11:30",
+    "Penalty on BUF: defensive pass interference",
+    0.493,
+    -0.12418705992596735
+   ],
+   [
+    "Q4 6:30",
+    "Allen to Shakir, 25 yds",
+    0.229,
+    0.10776025515046173
+   ],
+   [
+    "Q4 2:45",
+    "DEN fumble lost",
+    0.631,
+    -0.33991097341019305
+   ],
+   [
+    "Q4 1:17",
+    "Allen to Moore, 46-yd TD",
+    0.443,
+    0.4343266221636299
+   ]
+  ],
+  "tp_title": "THE DRIVE",
+  "tp_cap": "<b>The biggest swing:</b> Buffalo trailed 20-17 when Allen found Moore deep over the middle for a 46-yard touchdown with 1:17 left. Buffalo's win chance went from 44% to 88%. The fumbled punt return at 2:45 had dropped it from 63% to 29%.",
+  "phases": {
+   "OFFENSE": "BUF",
+   "DEFENSE": "BUF",
+   "SPECIAL TEAMS": "BUF"
+  },
+  "offe": {
+   "BUF": 0.13988590168571147,
+   "DEN": 0.03780236325826739
+  },
+  "defe": {
+   "BUF": 0.03780236325826739,
+   "DEN": 0.13988590168571147
+  },
+  "DW": 0.679,
+  "potg": [
+   "Josh Allen",
+   "BUF",
+   0.747301201944687,
+   10.625162381584346,
+   "most impact on the winning side"
+  ],
+  "best_in_loss": [
+   "Pat Bryant",
+   "DEN",
+   0.4122412672396371,
+   9.659913124381026
+  ],
+  "ann": [
+   [
+    4316,
+    4,
+    "01:17",
+    -0.434,
+    "(1:17) (Shotgun) 17-J.Allen pass deep middle to 2-D.Moore for 46 yards, TOUCHDOWN [97-M.Roach]."
+   ]
+  ],
+  "records": {
+   "DEN": "11-4",
+   "BUF": "13-2"
+  },
+  "streaks": {
+   "DEN": [
+    "W",
+    3
+   ],
+   "BUF": [
+    "W",
+    2
+   ]
+  },
+  "qc": {
+   "pass": true,
+   "fails": [],
+   "warns": []
+  },
+  "verdict": "Bills graded 6.3 points better and won by 4.",
+  "swing_ids": [
+   3244,
+   3321,
+   3696,
+   3961,
+   4316
+  ],
+  "dtw": {
+   "winner": 0.679,
+   "xpts": {
+    "DEN": 21.071399296231043,
+    "BUF": 27.406844804383987
+   },
+   "margin_sd": 13.807437901568886,
+   "n_poss": 18,
+   "n_plays": 161,
+   "edge_home": -6.3354455081529455
+  },
+  "deck": "Josh Allen hit DJ Moore for a 46-yard touchdown with 1:17 left, and Buffalo beat Denver 24-20. Denver had taken the lead on a 32-yard field goal at 1:33, after Buffalo fumbled a punt return."
+ },
+ "headline": "Bills 24, Broncos 20",
+ "deserve": {
+  "model": "3.0",
+  "home": 0.321,
+  "edge_home": -6.34,
+  "xpts": {
+   "DEN": 21.1,
+   "BUF": 27.4
+  },
+  "n_poss": 18,
+  "verdict": "Bills graded 6.3 points better and won by 4."
+ },
+ "qc": {
+  "pass": true,
+  "fails": [],
+  "warns": []
+ },
+ "game_id": "2026_16_BUF_DEN",
+ "status": "auto",
+ "png": "NFL Recap BUF at DEN.png",
+ "png2": "NFL Eric Equation BUF at DEN.png",
+ "alt2": "The Eric Equation vs. The Math for Bills at Broncos: the model picked Bills 27, Broncos 24; Eric picked Bills 31, Broncos 21; the final was Bills 24, Broncos 20. Season, same games: Math 14-4, Eric 13-5."
+}

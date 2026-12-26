@@ -14,6 +14,8 @@ Every piece follows: Statistician → Analyst → Reporter / Storyteller → Art
 | MLB / MLS Desk Editors | mlb-desk.md, mls-desk.md | Editor-in-Chief | when each desk launches |
 | Reporter | reporter.md | Desk Editor | per game |
 | Storyteller (one per desk) | storyteller.md | Desk Editor | per post, daily reply triage, weekly engagement and video plan |
+| Social Media Expert (one per desk: NFL, NHL, NBA) | social-scout.md | Desk Editor, pitches to Video Editor | trend sweep before each video round |
+| Video Editor | video-editor.md | Eric | each video round |
 | Copy Editor | copy-editor.md | Editor-in-Chief | every piece, last read before Eric or the public |
 | Statistician | statistician.md | Desk Editor | model reviews and whitepapers on request, monthly light review, off-season full review (Opus, high effort) |
 | Model Reviewer | model-reviewer.md | Publisher (independent of the Statistician) | before any model change merges, inside the monthly refinement, when the daily model watch flags (Opus) |

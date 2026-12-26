@@ -39,9 +39,9 @@
   ],
   "four_factors": {
    "efg": 3.9479686969392236,
-   "tovr": 5.684091672158079,
-   "orbr": 1.567274468053112,
-   "ftr": -0.18033772372951543
+   "tovr": 5.684091672158087,
+   "orbr": 1.5672744680531105,
+   "ftr": -0.1803377237295153
   },
   "fine_print_margin": {
    "team": "DEN",
@@ -108,7 +108,7 @@
  },
  "headline": "Nuggets 116, Warriors 108",
  "png": "NBA Recap DEN at GS.png",
- "status": "held: fits on the page",
+ "status": "auto",
  "cards": [
   {
    "png": "cards/401909101_1.png",

@@ -50,3 +50,17 @@ def test_brand_video_matches_the_posted_recap():
     assert (g["w"], g["l"], len(g["goals"]), max(p for _, p in g["goals"])) == (9, 3, 9, 22)
     g["dtw"] = {"Los Angeles": 55.0, "Minnesota": 45.0}
     assert b.check(g) == ["loser wins most replays"]
+
+
+def test_replay_video_counts_real_replays():
+    import json
+    from visual.video import replay as v
+    root = pathlib.Path(__file__).resolve().parents[1]
+    g = v.load(root / "graphics/nhl/recaps/2026-12-22/2026020598.json")
+    d = json.loads((root / "visual/video/data/replay_2026020598.json").read_text())
+    r = v.replays(d, "26", "30")
+    assert v.check(g, d, r) == []
+    assert (r[:, 0] >= 9).sum() == 6 and v.pace(10)[-1] == v.N
+    html = v.page(g, d, r, "Tuesday, Dec 22")
+    assert '"nights": 14320' in html and "79 of 100" in html and "Kings score 2." in html
+    assert "one of the four least likely nights" in v.check(g, {**d, "rank": 5}, r)

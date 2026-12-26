@@ -11,7 +11,7 @@ COLS = ["season", "player_id", "G", "born", "gp", "goals", "assists", "toi", "st
 
 
 def get(kind, report, y, start=0):
-    q = urllib.parse.urlencode(dict(limit=100, start=start, sort='[{"property":"playerId","direction":"ASC"}]', cayenneExp=f"seasonId={y}{y + 1} and gameTypeId=2"))
+    q = urllib.parse.urlencode(dict(limit=100, start=start, sort='[{"property":"playerId","direction":"ASC"}]', cayenneExp=f"seasonId={y}{y + 1} and gameTypeId=2"), quote_via=urllib.parse.quote)
     url = f"https://api.nhle.com/stats/rest/en/{kind}/{report}?{q}"
     for i in range(5):
         try:

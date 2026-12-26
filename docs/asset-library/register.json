@@ -1648,5 +1648,20 @@
   "runs": "nfl-cards.yml",
   "locked": true,
   "latest_seen": "graphics/nfl/weekly"
+ },
+ {
+  "id": "phone-nfl-playoff-paths",
+  "name": "NFL Playoff Paths (one card per team)",
+  "group": "NFL",
+  "state": "on call",
+  "what": "Phone card, 1080 x 1350: every way a team's last games can finish, or the one way left, with the most and least likely outcome ringed. 12 teams in the race on Dec 25 2026. Eric picks when to include them (week of Dec 28); redraw after Monday night, Dec 28. Project files: nfl-playoff-paths/race-after-bills/.",
+  "script": "nfl/playoff_paths.py",
+  "runs": "by hand",
+  "size": [
+   1080,
+   1350
+  ],
+  "locked": false,
+  "latest_seen": "project files"
  }
 ]

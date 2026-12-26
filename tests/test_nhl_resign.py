@@ -67,6 +67,8 @@ def test_contract_table_shows_one_price():
     assert "8 x $20.4M" in t and "7 x $15.60M" in card.spot(F) and "Our price when he signed" in card.spot(F) and "UFA at 28" in t and "range" not in t and " to $" not in t
     t = card.likes(F); assert "<th>Bouchard</th>" in t and "4 x $10.5M<i>from 2025</i>" in t and "In 2026-27 dollars</td><td>$11.4M" in t and "In 2027-28 dollars</td><td>$12.5M" in t and "Worth" not in t
     assert "Worth this season</td><td>$20M" in card.likes(dict(contract=dict(F["contract"], comps=[dict(comp, worth="$20M")] * 4)))
+    assert "no games" in card.likes(dict(contract=dict(F["contract"], comps=[dict(comp, worth="$20M"), comp])))
+    assert card.second("VAN") == card.MUTE != card.second("FLA")
     assert "table" not in card.deal(dict(contract=dict(cap_now=104.0, now=None, next=None, model=None, comps=[])))
 
 

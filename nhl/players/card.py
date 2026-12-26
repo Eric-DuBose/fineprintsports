@@ -55,7 +55,7 @@ body{{font-family:Inter,sans-serif;color:{INK};-webkit-font-smoothing:antialiase
 .vs{{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;margin-top:10px}} .vs>div{{padding:0 10px 0 16px;border-left:1px solid {RULE}}} .vs>div:first-child{{padding-left:0;border:0}}
 .vs .k{{font-size:15px;font-weight:500;line-height:1.25;white-space:nowrap}} .vs .x{{font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1.2;white-space:nowrap}} .vs .x i{{font-style:normal;font-size:16px;font-weight:700;letter-spacing:0;margin-left:7px}}
 .like{{width:100%;table-layout:fixed;border-top:1px solid {INK}}} .like th,.like td{{text-align:left;white-space:nowrap;width:19.5%;border:0;padding:1.5px 6px 1.5px 0;font-size:16px;font-weight:650;line-height:1.3}} .like th:first-child,.like td:first-child{{width:22%;font-weight:500;font-size:15px}}
-.like th{{padding-top:8px;font-size:17px;font-weight:750}} .like th:first-child{{font-size:17px;font-weight:750}} .like i{{font-style:normal;font-size:13.5px;font-weight:500;color:{MUTE};margin-left:7px}}
+.like th{{padding-top:8px;font-size:17px;font-weight:750}} .like th:first-child{{font-size:17px;font-weight:750}} .like i.none{{margin-left:0}} .like i{{font-style:normal;font-size:13.5px;font-weight:500;color:{MUTE};margin-left:7px}}
 .boxes{{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-top:5px}} .boxes>div{{padding:3px 0 4px}}
 .boxes h4{{font-size:14px;font-weight:650;white-space:nowrap}} .boxes b{{display:block;font-size:25px;font-weight:800;line-height:1.12}} .boxes span{{display:block;font-size:14px;font-weight:550;white-space:nowrap}}
 .big{{display:grid;grid-template-columns:repeat(4,1fr);border-top:4px solid {INK};border-bottom:1px solid {INK}}}
@@ -84,8 +84,12 @@ def tint(c, a):
     return f"background:rgb({','.join(f'{v:.0f}' for v in m)});color:{'#fff' if lum < .2 else INK}"
 
 
+CLOSE = {"VAN", "WPG"}                          # two dark logo colors too near each other to mark the two ends of a scale
+
+
 def second(team):
-    """A second color from the team's logo for scales, or gray when the logo has one color (or only black beside it)."""
+    """A second color from the team's logo for scales, or gray when the logo has one color (or only black beside it), or two that look alike."""
+    if team in CLOSE: return MUTE
     two = [x for x in logo_ink.NHL[team][1:] if x != "#010101"]
     return two[0] if two else logo_ink.PALE["nhl"].get(team, MUTE)
 
@@ -177,7 +181,7 @@ def likes(F):
     now = F["contract"]["cap_now"]; cur = CF.season_name(CF.CUR)
     rows = [("Deal he signed", [f'{x["years"]} x {money(x["aav"])}<i>from {x["start"]}</i>' for x in c]), (f"In {cur} dollars", [f"${x['share'] * now:.1f}M" for x in c])]
     if yr != cur: rows.append((f"In {yr} dollars", [f"${x['today']:.1f}M" for x in c]))
-    if any(x.get("worth") for x in c): rows.append(("Worth this season", [x.get("worth") or "" for x in c]))
+    if any(x.get("worth") for x in c): rows.append(("Worth this season", [x.get("worth") or '<i class="none">no games</i>' for x in c]))
     o = '<tr><th>Players most like him</th>' + "".join(f'<th>{html.escape(x["name"].split(" ", 1)[-1])}</th>' for x in c) + "</tr>"
     o += "".join(f"<tr><td>{k}</td>" + "".join(f"<td>{v}</td>" for v in vs) + "</tr>" for k, vs in rows)      # each label once, down the left (Eric, Dec 26: the top was too busy)
     return f'<table class="like">{o}</table>'
@@ -324,7 +328,7 @@ def fine(F):
 def page(F):
     G, c = F["goalie"], logo_ink.NHL[F["team"]][0]
     a = story(F); th = dt.date.fromisoformat(F["through"]); C = F.get("career")
-    car = "" if not C else f'Career: {C["wins"]} wins in {plural(C["gp"], "game")}' if G else f'Career: {plural(C["g"], "goal")}, {C["p"]:,} {"point" if C["p"] == 1 else "points"} in {plural(C["gp"], "game")}'
+    car = "" if not C else f'Career: {C["wins"]} wins in {plural(C["gp"], "game")}' if G else f'Career: {plural(C["g"], "goal")}, {C["p"]:,} {"point" if C["p"] == 1 else "points"} in {C["gp"]:,} {"game" if C["gp"] == 1 else "games"}'
     num = f' No. {int(F["bio"]["number"])}' if F["bio"].get("number") else ""
     n = 1 + bool(F["contract"]["next"]) if F["contract"]["now"] else 0
     name = html.escape(F["name"]); fs = min(58, int((960 - (0 if not n else 100 + n * 142) - (219 if spot(F) else 0)) / max(len(F["name"]) * .58, 1)))
@@ -342,7 +346,7 @@ def page(F):
 <div class="panel">{ph("Year by year", f"Rank among {F['group']}:{sw(c, .92)}top{sw(c, .05)}middle{sw(c2, .92)}bottom")}{years(F, c)}</div>
 <div class="panel">{ph("Last 10 games", "Goals saved above expected, then saves" if G else "Goals and assists, then shots on goal")}{ten(F)}</div>
 <div class="fine">{fine(F)}</div></div>
-<script>document.fonts.ready.then(()=>{{const p=document.querySelector('.page'),k=[...p.children],bad=[];
+<script>Promise.all([document.fonts.ready,...[...document.images].map(i=>i.decode().catch(()=>0))]).then(()=>{{const p=document.querySelector('.page'),k=[...p.children],bad=[];
 const need=k.reduce((s,e)=>s+e.getBoundingClientRect().height,0)+30;if(need>1600)bad.push('page is '+Math.round(need-1600)+' px too tall');document.body.dataset.room=Math.round(1600-need);
 for(const e of p.querySelectorAll('h1,h2,h3,p,td,.v,.r,.l,.s,.m,.n,.story b,.k,.x,h4,.key,.types span,th,.spot .k,.spot b,.spot .t')){{const b=e.getBoundingClientRect();if(b.right>1157||e.scrollWidth>e.clientWidth+1&&getComputedStyle(e).display!='inline')bad.push('cut off: '+e.textContent.slice(0,40))}}
 for(const i of document.images)if(!i.naturalWidth)bad.push('missing logo');document.body.dataset.fit=bad.join(' | ')||'ok'}})</script></body></html>"""

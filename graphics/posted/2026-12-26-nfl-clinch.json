@@ -1,0 +1,12 @@
+{
+  "x": "https://x.com/i/status/2136854744555483460",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5li7nokc22h",
+  "updated_at": "2026-12-26T16:00:48.138933+00:00",
+  "copy_editor": {
+    "verdict": "PASS",
+    "problems": [],
+    "before": "Who can clinch today\n\nThe Broncos clinch a playoff spot with a Bengals loss or tie. The Vikings can clinch today too.\n\n#FinePrintSports #NFL #BroncosCountry #Skol",
+    "after": "Who can clinch today\n\nThe Broncos clinch a playoff spot with a Bengals loss or tie. The Vikings can clinch today too.\n\n#FinePrintSports #NFL #BroncosCountry #Skol",
+    "model": "claude-sonnet-5-6"
+  }
+}

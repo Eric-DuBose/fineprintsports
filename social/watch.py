@@ -22,6 +22,7 @@ ET, UTC = ZoneInfo("America/New_York"), dt.timezone.utc
 NFL_GAMES = "https://github.com/nflverse/nfldata/raw/master/data/games.csv"
 RISK_MIN = 60                                     # a preview not out this close to puck drop is at risk
 RECAP_H = {"NHL": 4.25, "NBA": 4.0, "NFL": 5.0}   # start of the game to "the recap should be out"
+STANDINGS_BY = 9                                  # ET hour by which last night's NHL standings file should exist
 LOOK_H = 26                                       # how far back a missing recap is still reported
 DAILY = [  # marker kind, weekday (None = every day), ET time it must be out by
     ("standings", None, "11:45"), ("tonight", None, "17:15"), ("nba-standings", None, "12:30"), ("nba-tonight", None, "18:30"),
@@ -52,7 +53,10 @@ def names(ps):
 def nhl_games(day):
     import preview_thread as T
     G = T.games(day)
-    own = T.full_games(day, G) if len(G) else set()
+    try:
+        own = T.full_games(day, G) if len(G) else set()
+    except FileNotFoundError:   # last night's standings land about 4:30 AM ET; until then only the always-on-X teams are known
+        own = {int(g) for g, a, h in zip(G.game_id, G.away, G.home) if {a, h} & T.ALWAYS_FULL}
     return [(int(g.game_id), f"{g.away} at {g.home}", g.start.to_pydatetime(), T.platforms(int(g.game_id), own)) for g in G.itertuples()
             if getattr(g, "state", "FUT") not in ("PPD", "CNCL")]
 
@@ -121,8 +125,12 @@ def nfl_game_cards(now, today, G=None):
 
 
 def previews(now, day):
-    out = []
-    for gid, who, start, where in nhl_games(day):
+    out, slate = [], nhl_games(day)
+    prev = f"data/standings_{day - dt.timedelta(days=1)}.csv"
+    import preview_thread as T
+    if slate and now.astimezone(ET).hour >= STANDINGS_BY and not (T.ROOT / prev).exists():
+        out.append(f"AT RISK: NHL previews need {prev} and it is not there (the NHL daily data run)")
+    for gid, who, start, where in slate:
         mins = (start - now).total_seconds() / 60
         if not -180 <= mins <= RISK_MIN: continue
         miss = lacking(posted(f"nhl-preview-{gid}"), day, now, where)

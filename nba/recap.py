@@ -607,13 +607,15 @@ OUT = ROOT.parent / f"graphics/nba/{DATE}/NBA Recap {A} at {H}.png"; OUT.parent.
 HT = ROOT / "raw/html" / f"{GID}.html"; HT.parent.mkdir(parents=True, exist_ok=True); HT.write_text(html)
 js = f'''const {{chromium}}=require('playwright');(async()=>{{const b=await chromium.launch();const p=await b.newPage({{viewport:{{width:1200,height:1500}},deviceScaleFactor:2}});
 await p.goto('file://{HT.resolve()}');await p.waitForTimeout(300);
+/* long team names ("Thunder 114, Timberwolves 107") wrap the headline onto a second line and push the page into the footer: shrink it until it is one line */
+await p.evaluate(async()=>{{await document.fonts.ready;const h=document.querySelector('h1');let f=50;while(f>34&&h.offsetHeight>f*1.6){{f-=1;h.style.fontSize=f+'px';}}}});
 await p.evaluate(()=>{{const ft=document.querySelector('.foot').getBoundingClientRect().top;const s=[...document.querySelectorAll('.sec')];
 const gap=ft-6-Math.max(...s.map(e=>e.getBoundingClientRect().bottom));const top=[...document.body.querySelectorAll(':scope > .two, :scope > .sec, :scope > div > .two, :scope > div > .sec')].slice(1);
 if(gap>8&&top.length){{const add=Math.min(gap/top.length,30);top.forEach(e=>{{e.style.marginTop=(parseFloat(getComputedStyle(e).marginTop)+add)+'px';}});}}}});
 const measure=()=>p.evaluate(()=>Math.max(...[...document.querySelectorAll('.sec')].map(e=>e.getBoundingClientRect().bottom))-document.querySelector('.foot').getBoundingClientRect().top);
 let ov=await measure();
 /* a two-line deck or a long name list can push the rotation into the footer: squeeze spacing in steps until it clears by 3px (a held recap never posts) */
-for(const css of ['.rt td{{padding-top:1px!important;padding-bottom:1px!important}} .sec{{margin-top:9px!important}} .big{{font-size:26px!important}}','.deck{{font-size:18px!important;line-height:1.3!important}} .note{{font-size:14px!important;line-height:1.3!important}}','.rt td{{padding-top:0!important;padding-bottom:0!important}} .sec{{margin-top:7px!important}} .dbl{{margin:10px 0 8px!important}}']){{
+for(const css of ['.rt td{{padding-top:1px!important;padding-bottom:1px!important}} .sec{{margin-top:9px!important}} .big{{font-size:26px!important}}','.deck{{font-size:18px!important;line-height:1.3!important}} .note{{font-size:14px!important;line-height:1.3!important}}','.rt td{{padding-top:0!important;padding-bottom:0!important}} .sec{{margin-top:7px!important}} .dbl{{margin:10px 0 8px!important}}','.sec{{margin-top:6px!important;padding-top:6px!important}} .sh{{margin-bottom:4px!important}} .big{{margin-bottom:3px!important}}']){{
  if(ov<=-3)break; await p.addStyleTag({{content:css}}); ov=await measure();}}
 console.log('overlap px',ov.toFixed(1));await p.screenshot({{path:{json.dumps(str(OUT))}}});await b.close();}})();'''
 subprocess.run(["node", "-e", js], check=True)

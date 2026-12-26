@@ -18,6 +18,12 @@ Format:
 
 ---
 
+## 2026-12-26 · NHL player card: worth by year in place of far-off prices · PR 243
+- Change: a next-deal price prints only when the contract ends next summer and nothing is signed. Everyone else gets worth and pay as shares of the cap for each year left. No model numbers changed.
+- Why: Eric (Dec 26), on 2 x $6.86M for Jake Guentzel in 2031: "BROKEN... There's no way he gets a 3m decline in salary."
+- Evidence: prices were never tested past three years out. Projected worth three years ahead: 1.16 wins against 1.14 that happened, 2.99 against 2.85 for top players. Model Reviewer passed it with four fixes, all made.
+- Posts affected: none (private cards).
+
 ## 2026-12-26 · NHL re-sign cost v2.3 -> v2.4 · PR 243
 - Change: a player's play is aged from today to the summer his next deal starts, skaters' deal length follows a Poisson curve in place of a straight line, and the card prints the chance he is still in the league: no price under 35%, the chance beside the price up to 65%. The typical miss grows with years until the deal. New data: every NHL season since 2005-06.
 - Why: Eric (Dec 26), on 4 x $7.55M for John Carlson at 38: "Not sure we're accurately assessing aging and likelyhood of when players retire."

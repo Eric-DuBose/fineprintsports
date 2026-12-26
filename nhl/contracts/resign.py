@@ -252,8 +252,9 @@ def estimate(pid, pos, start, on=None, path=None):
 def contract(pid, pos, season):
     """Deals on file for a player (contracts.csv, then signings.csv) and the model's price for his next one. season = the starting year now.
 
-    now: the deal he is on. next: a signed deal that has not started. model: the price of his next deal; when that one is already
-    signed, the price on the day he signed it. aav is None when only the length was reported (leave it blank in contracts.csv). All None when nobody has entered his current deal, because then we don't know when it ends."""
+    now: the deal he is on. next: a signed deal that has not started. model: the price of his next deal, only when this one runs out next
+    summer and nothing is signed (Eric, Dec 26 2026: a price years out said Jake Guentzel takes $6.9M at 36; prices more than three years out were never
+    tested). left: for everyone else, each season he is signed for and the share of that season's cap he is paid. aav is None when only the length was reported (leave it blank in contracts.csv). All None when nobody has entered his current deal, because then we don't know when it ends."""
     A = pd.read_csv(HERE / "contracts.csv"); B = signings()
     rows = [dict(start=int(r.start), years=int(r.years), aav=None if pd.isna(r.aav) else float(r.aav), signed=r.signed, summer=getattr(r, "summer", None)) for d in (B, A) for r in d[d.player_id == pid].itertuples()]
     deals = list({d["start"]: d for d in rows}.values())
@@ -263,11 +264,12 @@ def contract(pid, pos, season):
         f = status(pid, pos, f"{season}-10-01", d["end"]); d["age"], d["ufa"] = int(f["age"]), bool(f["ufa"])
     now = max((d for d in deals if d["start"] <= season < d["end"]), key=lambda d: d["start"], default=None)
     nxt = min((d for d in deals if d["start"] > season), key=lambda d: d["start"], default=None)
-    if not now: return dict(cap_now=ceiling(season, NOW), now=None, next=nxt, model=None, comps=[], grow=GROW)
-    if nxt and not nxt["summer"]: raise SystemExit(f"{pid}: a next deal belongs in signings.csv, so it can be priced on the day he signed")
-    m = estimate(pid, pos, nxt["start"], nxt["signed"], path_at(nxt["summer"], nxt["signed"])) if nxt else estimate(pid, pos, now["end"])
+    if not now: return dict(cap_now=ceiling(season, NOW), now=None, next=nxt, model=None, comps=[], left=[], grow=GROW)
+    if nxt and not nxt["summer"]: raise SystemExit(f"{pid}: a next deal belongs in signings.csv, with the summer it was signed for")
+    up = now["end"] == season + 1 and not nxt; m = estimate(pid, pos, now["end"]) if up else None
+    left = [] if up else [dict(season=y, paid=d["aav"], cap=ceiling(y, NOW), share=d["aav"] and d["aav"] / ceiling(y, NOW)) for d in (now, nxt) if d for y in range(max(d["start"], season), d["end"])]
     c = comparables(pid, pos, nxt["start"], nxt["signed"], path_at(nxt["summer"], nxt["signed"])) if nxt else comparables(pid, pos, now["end"])
-    return dict(cap_now=ceiling(season, NOW), now=now, next=nxt, model=m, comps=c, grow=GROW)
+    return dict(cap_now=ceiling(season, NOW), now=now, next=nxt, model=m, comps=c, left=left, grow=GROW)
 
 
 def backtest():

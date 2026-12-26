@@ -246,6 +246,7 @@ def facts(who):
     sys.path.insert(0, str(ROOT / "nhl/worth")); import worth
     his = lambda i: worth.worth(i) if i in worth.tables()[0].index else None
     for c in F["contract"]["comps"]: c["worth"] = (his(c["id"]) or {}).get("printed")
+    for y in F["contract"]["left"]: y["worth"] = (worth.worth(pid, y["season"]) if pid in worth.tables()[0].index else {}).get("dollars")   # each year left on his deal: a year older, on that season's cap
     F["worth"] = his(pid)   # dollars is None for goalies: not ready (Model Reviewer)
     F["zones_since"] = season_name(max(since[0], me.season.min()))
     F["last"] = []

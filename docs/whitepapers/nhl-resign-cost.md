@@ -119,6 +119,20 @@ Under 35% the card prints "Likely out of the NHL" and the chance in place of a p
 
 Limits: the chance does not count his contract, and a player signed that long is probably likelier to last. It cannot tell retirement from the AHL or Europe. The later replay seasons hold few cases (155 under 50%; said 36%, happened 58% [44, 71]; 20 to 35%: said 29%, happened 49% [27, 71], 21 players), so the printed chance may run low. The two-number correction did not lower the Brier score on three of four unseen checks; ranking players among those who have played this season did most of the work. A player near 35% can change zones from one day to the next (J.J. Moser: 37% with the correction, 35% without). Goalie odds rest on far fewer players. The price assumes he signs the day the deal starts, as 83% of deals on file did; 54% of deals at $8M or more were signed 60 or more days earlier, which would age a star less (Vasilevskiy: $7.25M aged to the start, $8.81M if he signs a year before).
 
+## When the card prints a price (Dec 26, 2026)
+
+Only when his contract ends next summer and nothing is signed. Eric rejected 2 x $6.86M for Jake Guentzel, who is paid $9.0M through 2031 and would be 36: "There's no way he gets a 3m decline in salary." The model had moved him from 9th among forwards to 93rd over four and a half years, further out than any price was tested. The four players on file who still ranked in the top 20 at their position when they signed at 34 or older got $8.0M to $11.0M a year (Hedman, Carlson, Panarin, Stamkos).
+
+Everyone else gets his worth and his pay as shares of the cap for each year left on his deal, from the worth model (`nhl-player-worth.md`, "A later season"). Checked on past players one, two and three years ahead, each outcome season left out:
+
+| Years ahead | All: projected / happened (wins) | Players worth 2.5+ wins | 31 and older |
+|---|---|---|---|
+| 1 | 1.29 / 1.29 | 3.23 / 3.19 | 1.05 / 1.05 |
+| 2 | 1.23 / 1.22 | 3.11 / 3.02 | 0.91 / 0.89 |
+| 3 | 1.16 / 1.14 | 2.99 / 2.85 | 0.76 / 0.72 |
+
+At three years aging beats holding play flat for everyone (squared miss, [0.07, 0.18]) and at 31 and older ([0.16, 0.43]); for the top group it leans the right way and is not proven. "Happened" is the model's own later rating, so the misses are understated. Under 25 runs low. A longer check on points since 2007 has the curve about right for top players through five years and too high after that (31 to 34, eight years on: 10% kept, 24% projected). So the average covers this season and the next three, the fine print says years past five likely run high, and nothing is colored as a good or bad deal: on 85% of 222 current deals pay sits inside worth's own 80% range. Goalies show pay only.
+
 ## Worth is a separate model (Dec 26, 2026)
 
 The card's "What he is worth" comes from [nhl-player-worth.md](nhl-player-worth.md). It replaced "Worth at 27", which was this model's price for the same play from a 27-year-old free agent and could not be tested. The card prints one number with no range, never above 20% of the cap (Eric, Dec 26). Goalies have no worth figure yet.

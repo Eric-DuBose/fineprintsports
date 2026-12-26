@@ -64,12 +64,24 @@ def test_contract_table_shows_one_price():
     now = dict(d, start=2021, years=6, aav=9.0, end=2027, age=28)
     comp = dict(name="Evan Bouchard", summer=2025, signed=2025, start=2025, years=4, aav=10.5, share=.11, today=12.5, season=2027, age=25.7, rank=8)
     F = dict(contract=dict(cap_now=104.0, now=now, next=d, model=MODEL, comps=[comp] * 4)); t = card.deal(F)
-    assert "8 x $20.4M" in t and "7 x $15.60M" in card.spot(F) and "Our price when he signed" in card.spot(F) and "UFA at 28" in t and "range" not in t and " to $" not in t
+    assert "8 x $20.4M" in t and "UFA at 28" in t and "range" not in t and " to $" not in t
     t = card.likes(F); assert "<th>Bouchard</th>" in t and "4 x $10.5M<i>from 2025</i>" in t and "In 2026-27 dollars</td><td>$11.4M" in t and "In 2027-28 dollars</td><td>$12.5M" in t and "Worth" not in t
     assert "Worth this season</td><td>$20M" in card.likes(dict(contract=dict(F["contract"], comps=[dict(comp, worth="$20M")] * 4)))
     assert "no games" in card.likes(dict(contract=dict(F["contract"], comps=[dict(comp, worth="$20M"), comp])))
     assert card.second("VAN") == card.MUTE != card.second("FLA")
     assert "table" not in card.deal(dict(contract=dict(cap_now=104.0, now=None, next=None, model=None, comps=[])))
+
+
+def test_years_left_replace_a_far_off_price():
+    """Eric, Dec 26 2026: no next-deal price for a player with years left. Show his worth against the cap for each year he is signed."""
+    g = resign.contract(8477404, "C", 2026); left = g["left"]; assert g["model"] is None and [y["season"] for y in left] == [2026, 2027, 2028, 2029, 2030] and abs(left[0]["share"] - 9 / 104) < 1e-9 and left[4]["share"] < left[0]["share"]
+    m = resign.contract(8480069, "D", 2026); assert m["model"] is None and [y["paid"] for y in m["left"]] == [9.0] + [20.4] * 8      # a signed next deal carries on the same table
+    k = resign.contract(8476453, "R", 2026); assert k["model"]["years"] and k["left"] == []                                        # up next summer: priced
+    for y in left: y["worth"] = .1 * y["cap"]
+    F = dict(goalie=False, pos="C", group="forwards", worth=dict(dollars=14.7, printed="$14.7M", at_max=False), contract=g); t = card.rest(F)
+    assert t.count("10.0%") == 5 and "8.7%" in t and "a year through 2030, paid $9.0M" in card.spot(F) and "What we think he gets" not in card.spot(F) + card.fine(F) and "rough guide" in card.fine(F) and "Share of cap" not in card.deal(F)
+    for y in left: y["worth"] = None
+    assert "Worth" not in card.rest(F) and "Paid" in card.rest(F) and card.spot(F) == ""                                             # goalies: no dollar worth yet
 
 
 def test_fine_print_names_the_refused_offer():

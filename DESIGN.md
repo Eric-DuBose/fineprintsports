@@ -103,3 +103,12 @@ Weekly, Tuesday 11:00 AM ET, regular season only; the playoff version needs its 
   the three simplest paths for a goal and says "or other results" when there are more. A clinching claim needs both `nfl/clinch.py`
   and the separate `nfl/clinch_check.py` to agree.
 - A quiet gameday gets larger type; a busy one is split evenly over up to four cards, with the playoff chances and "Already in" on the last.
+
+## Ranked-teams table (approved by Eric, Dec 25 2026)
+- Drawn by `nhl/rankings/cards.py`: the NHL's five best and five worst defenses, offenses and special teams. Use it for any ranked list of teams.
+- Column titles print once, at the top, with the NHL average under them. Numbers sit centered on the left, then the score, then a short write-up.
+- One modeled score per team with its 95% range. The columns that feed the score are shaded, and no weights are printed.
+- Columns read in the order a fan would follow: the shots, their value, the goalies or the finish, the result.
+- The footer is two plain lines. Near-ties are named there.
+- "Worst" tables start with last place. Write-ups are checked by hand for each date.
+- One date at a time for now: a recurring version needs a whitepaper and a registry entry first (Model Reviewer, Dec 25 2026).

@@ -1,0 +1,68 @@
+{
+ "game_id": 2026020603,
+ "date": "2026-12-26",
+ "game": "NJD@BUF",
+ "platforms": [
+  "x",
+  "bluesky"
+ ],
+ "start_utc": "2026-12-27 00:00:00+00:00",
+ "gotn": false,
+ "posts": [
+  {
+   "png": "out/preview/2026-12-26_NJD_at_BUF/cards/pick_1.png",
+   "alt": "New Jersey 27-11-0 at Buffalo 19-13-5. Modeled winner: New Jersey, 66.4%. Projected final, one simulated game our pick wins: New Jersey 4-3. Grid of every final score per 100 simulated games.",
+   "text": "Devils at Sabres, 7:00 PM ET in Buffalo. The Sabres have won 6 straight, and four of the last 5 were 4-3 wins. New Jersey has lost 2 in a row but is still 11 points ahead.\n#NJDevils #Sabrehood #NHL",
+   "text_bsky": "Devils at Sabres, 7:00 PM ET in Buffalo. The Sabres have won 6 straight, and four of the last 5 were 4-3 wins. New Jersey has lost 2 in a row but is still 11 points ahead.\n#NJDevils #Sabrehood #NHL",
+   "more": [
+    [
+     "out/preview/2026-12-26_NJD_at_BUF/cards/little_1.png",
+     "This season, New Jersey then Buffalo, with league rank. 1st-period goal margin: +18 (1st), -5 (25th); Time spent leading: 49% (1st), 31% (24th); Losses after leading: 5 (4th), 11 (26th); Wins after trailing: 12 (1st), 9 (10th); Record trailing after 2: 2-6-0 (8th), 5-10-3 (2nd); Net power plays drawn: +26 (1st), -1 (16th); Record in one-goal games: 10-4-0 (8th), 10-3-5 (14th); Record in OT and shootouts: 6-0-0 (1st), 6-0-5 (14th)."
+    ],
+    [
+     "out/preview/2026-12-26_NJD_at_BUF/cards/ladder_1.png",
+     "League rank of 32, New Jersey then Buffalo. Shots: 53.6% (3rd), 49.7% (16th); Chances: 54.7% (5th), 50.0% (17th); Best chances: 50.9% (15th), 48.9% (20th); Goals: 58.5% (4th), 53.1% (10th); Power play: 21.4% (20th), 14.0% (31st); Penalty kill: 73.9% (26th), 75.2% (22nd); Goals saved: -4.7 (25th), +2.3 (14th)."
+    ],
+    [
+     "out/preview/2026-12-26_NJD_at_BUF/cards/goalies_1.png",
+     "The goalies. Expected starters, not confirmed. Connor Hellebuyck, New Jersey: save percentage 0.909, +6.5 goals saved vs. expected (13th of 64), +6.8 over the last 10 games. Colten Ellis, Buffalo: save percentage 0.879, +1.1 goals saved vs. expected (28th of 64), -2.0 over the last 10 games."
+    ]
+   ]
+  }
+ ],
+ "built_utc": "2026-12-26T21:09:47.176228+00:00",
+ "status": "auto",
+ "needs_review": [],
+ "facts": {
+  "pick": "NJD 66%",
+  "final": "3-4",
+  "model": "v3.1"
+ },
+ "copy": {
+  "day": "Sat Dec 26",
+  "when": "Tonight · 7:00 PM ET · Buffalo · ESPN+",
+  "headline_card": "Buffalo has four 4-3 wins in its last 5",
+  "v2_pick_line": "The Sabres have won 6 straight, with 3 overtime wins in the last 5. New Jersey has lost 2 in a row but is still 11 points ahead.",
+  "little_keys": [
+   "p1_diff",
+   "lead_pct",
+   "blown_leads",
+   "comeback_wins",
+   "trailed_after_2",
+   "pen_diff",
+   "one_goal",
+   "past_reg"
+  ],
+  "v2_little_title": "Devils are +18 in 1st periods. Sabres are -5.",
+  "v2_little_line": "New Jersey is ahead for 49% of its game time, most in the league. Buffalo is at 31% and has lost 11 games it led.",
+  "v2_ladder_title": "Buffalo's power play ranks 31st",
+  "v2_ladder_line": "New Jersey's penalty kill is just 26th. The Devils do their damage at 5-on-5, where they're top 5 in shots, chances and goals.",
+  "v2_goalies_title": "Hellebuyck is saving .909, Ellis .879",
+  "post": {
+   "text": "Devils at Sabres, 7:00 PM ET in Buffalo. The Sabres have won 6 straight, and four of the last 5 were 4-3 wins. New Jersey has lost 2 in a row but is still 11 points ahead.",
+   "text_bsky": "Devils at Sabres, 7:00 PM ET in Buffalo. The Sabres have won 6 straight, and four of the last 5 were 4-3 wins. New Jersey has lost 2 in a row but is still 11 points ahead."
+  },
+  "hashtags": "#NJDevils #Sabrehood",
+  "written_by": "claude-sonnet-5-6"
+ }
+}

@@ -66,6 +66,7 @@ def test_replay_video_counts_real_replays():
     assert (r[:, 0] >= 9).sum() == 6 and v.pace(12, 7, 9, 24642)[-1] == v.N
     html = v.page(g, d, r, "Tuesday, Dec 22")
     assert '"nights": 14320' in html and ">79%</b><b>21%</b>" in html and "Kings score 2." in html
+    assert "Outshot 44 to 24" in html and "Tage Thompson scored five" in html and "8 goals on 14 shots" in html and html.count('class="pk"') == 2
     assert "one of the four least likely nights" in v.check(g, {**d, "rank": 5}, r)
 
 

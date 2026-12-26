@@ -8,7 +8,7 @@ The second file comes from nhl/review/unlikely_nights.py: the chance on every sh
 game the story doesn't fit. With --voice the scenes and
 everything in them wait for the words.
 """
-import argparse, base64, io, json, pathlib, re, sys
+import argparse, base64, datetime, io, json, pathlib, re, sys
 
 import numpy as np
 from PIL import Image
@@ -23,8 +23,8 @@ from visual.video.film import film, shoot   # noqa: E402
 
 N = 100_000
 # {scene: [seconds, the moments inside it when something appears]}; a voice timing file replaces these
-TIMES = {"hook": [8, .5, 3.2, 4], "online": [6, 2], "shots": [8, 1.5, 2.2, 4.5, 5.2], "count": [4, 1], "sim": [12, 7, 9], "pay": [6, 1, 3],
-         "rank": [6, 3], "ask": [6, 1.5], "brand": [10, .8, 4.5, 7]}
+TIMES = {"hook": [8, .5, 3.2, 4], "online": [6, 2], "shots": [11, 2.5, 4, 6.5, 8], "count": [4, 1], "sim": [12, 7, 9], "pay": [6, 1, 3],
+         "rank": [21, 4, 5, 8.5, 12, 16], "ask": [6, 1.5], "brand": [10, .8, 4.5, 7]}
 FPS = 30
 IDS = {"LAK": "26", "MIN": "30"}
 
@@ -62,12 +62,46 @@ def grid(recap):
     return "data:image/png;base64," + base64.b64encode(buf.getvalue()).decode()
 
 
+NICK = {"NYI": "Islanders", "NJD": "Devils", "BUF": "Sabres", "CBJ": "Blue Jackets", "TBL": "Lightning", "CAR": "Hurricanes"}
+# one line a fan would remember about each night that came close; every number is read from the data file
+NOTES = {2025020669: lambda x: f"Outshot {x['opp_on_goal']} to {x['on_goal']}, and won by nine.",
+         2022020412: lambda x: f"{x['top'][0]} scored {['', 'one', 'two', 'three', 'four', 'five'][x['top'][1]]} of them.",
+         2023020303: lambda x: f"{x['score'][0]} goals on {x['on_goal']} shots."}
+
+
+def others(d):
+    """The other nights that came close, least likely first."""
+    return [x for x in d["next_least_likely"] if x["game_id"] != d["game_id"]]
+
+
+def rink(spots, odds, marks, color, k=4.68, w=468):
+    """The attacking half of the sheet as the recap card draws it, net on the right. Shaded by where the chances came from.
+    marks: (scorer, team, feet, chance) of the goals to point at. Returns the drawing and each mark's pixel spot."""
+    hh = 85 * k; cy = hh / 2; gl = w - 11 * k; blue = w - 75 * k; red = "#B4361B"
+    at = lambda s: (gl - s[0] * k, max(16, min(hh - 16, cy - s[1] * k)))
+    o = (f'<defs><filter id="hb" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="22"/></filter><clipPath id="ice"><rect x="-200" y="2" width="{w+198}" height="{hh-4}" rx="{26*k}"/></clipPath></defs>'
+         f'<g clip-path="url(#ice)"><rect width="{w}" height="{hh}" fill="#FBF8F2"/><g filter="url(#hb)">')
+    for s, x in zip(spots, odds):
+        a, b = at(s); o += f'<circle cx="{a:.1f}" cy="{b:.1f}" r="{17+56*x**.5:.1f}" fill="{color}" fill-opacity="{min(.6, .04+1.5*x):.2f}"/>'
+    o += (f'</g><line x1="{blue}" x2="{blue}" y1="0" y2="{hh}" stroke="#5E8FCB" stroke-width="8"/><line x1="{gl}" x2="{gl}" y1="0" y2="{hh}" stroke="{red}" stroke-width="2.5"/>'
+          f'<path d="M{gl},{cy-6*k} A{6*k},{6*k} 0 0 0 {gl},{cy+6*k}" fill="#9CC3F5" fill-opacity=".55" stroke="{red}" stroke-width="2"/><rect x="{gl}" y="{cy-3*k}" width="{3.6*k}" height="{6*k}" rx="4" fill="#F4EFE6" stroke="{INK}" stroke-width="3"/>')
+    o += "".join(f'<circle cx="{gl-20*k}" cy="{cy+q*k}" r="{15*k}" fill="none" stroke="{red}" stroke-opacity=".35" stroke-width="2"/>' for q in (-22, 22))
+    o += f'</g><path d="M0,2 H{w-26*k} A{26*k-2},{26*k-2} 0 0 1 {w-2},{26*k} V{hh-26*k} A{26*k-2},{26*k-2} 0 0 1 {w-26*k},{hh-2} H0" fill="none" stroke="{INK}" stroke-width="4"/>'
+    for _, _, ft, _ in marks:
+        s = next(s for s, x in zip(spots, odds) if s[2] and round(float(np.hypot(*s[:2]))) == ft)
+        a, b = at(s); o += (f'<g class="pk"><line x1="{a}" y1="{b}" x2="{gl}" y2="{cy}" stroke="{color}" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 11"/>'
+                            f'<circle cx="{a}" cy="{b}" r="15" fill="{color}" stroke="#FBF8F2" stroke-width="5"/></g>')
+    return f'<svg width="{w}" height="{hh:.0f}" viewBox="0 0 {w} {hh:.1f}" style="display:block">{o}</svg>'
+
+
 def check(g, d, r):
     """The rank moves between 1st and 4th when the shot model is refit (Statistician, Dec 26 2026), so the video says "only three others
     come close" and never "the least likely"."""
     W, L = g["W"], g["L"]
     want = {"same final": d["goals"] == g["w"] == len(g["goals"]), "same winner": str(d["team_id"]) == IDS[TEAMS[W][0]],
-            "one of the four least likely nights": d["rank"] <= 4, "it did come up": 0 < (r[:, 0] >= g["w"]).sum() <= 20,
+            "one of the four least likely nights": d["rank"] <= 4,
+            "three other nights, each with its line": [x["game_id"] in NOTES and x["goals"] == x["score"][0] for x in others(d)] == [True] * 3,
+            "every one of the four was expected to be outscored": all(x["xg"] < x["opp_xg"] for x in d["next_least_likely"]), "it did come up": 0 < (r[:, 0] >= g["w"]).sum() <= 20,
             "loser had the better chances": g["xg"][L] > g["xg"][W], "loser wins most replays": g["dtw"][L] > 60,
             "a sure goal and a long shot to explain it with": g["easy"][3] >= 70 and g["hard"][3] <= 3}
     return [k for k, ok in want.items() if not ok]
@@ -95,7 +129,10 @@ h1{font:800 48px/1.05 Inter;letter-spacing:-.03em}
 .grid{position:absolute;left:0;top:92px;width:468px}.grid img{width:468px;display:block}
 .ring{position:absolute;left:%(rx)spx;top:%(ry)spx;width:%(rw)spx;height:%(rh)spx;border:5px solid %(red)s;border-radius:6px}
 .end{position:absolute;left:0;right:0;bottom:0;text-align:center;font:800 42px/1 Inter;letter-spacing:-.02em;color:%(red)s}
-.sh{border-top:2px solid #1A161226;padding:18px 0;display:flex;justify-content:space-between;align-items:center}.sh div{font:800 30px/1.2 Inter}.sh small{display:block;font:600 23px/1.3 Inter;color:#4A4239}.sh b{font:800 104px/1 Inter;letter-spacing:-.06em}
+.rk{position:absolute;left:0;top:112px}.lb{position:absolute;font:800 27px/1.1 Inter;letter-spacing:-.02em;white-space:nowrap;paint-order:stroke;-webkit-text-stroke:7px #FBF8F2}
+.lb b{display:block;font:800 100px/.95 Inter;letter-spacing:-.06em;-webkit-text-stroke:9px #FBF8F2}
+#rank .p2{position:absolute;inset:0}.nt{border-top:2px solid #1A161226;padding:17px 0 16px}.nt div{display:flex;align-items:center;gap:9px;font:800 27px/1 Inter;letter-spacing:-.035em;white-space:nowrap}
+.nt img{width:40px;height:36px;object-fit:contain}.nt p{font:700 25px/1.25 Inter;margin-top:8px}.nt i{font:600 18px/1 Inter;letter-spacing:0;color:#4A4239;margin-left:auto}
 .big{font:800 330px/.84 Inter;letter-spacing:-.06em;margin:8px 0 14px -14px;transform-origin:0 60%%}
 .mid{white-space:nowrap;font:800 122px/1 Inter;letter-spacing:-.06em;margin:16px 0 8px -5px;transform-origin:0 60%%}
 .sub{font:700 28px/1.25 Inter;margin-top:18px}
@@ -113,13 +150,13 @@ window.seek=t=>{let s=0;const T=Object.entries(D.times);T.forEach(([n,[d,...c]],
   if(n=='hook'){const k=ez((u-c[1]+.35)/.4);punch($('#hook .score'),(u-c[0])/.3,.06);$$('#hook .score b').forEach(b=>b.style.fontSize=236-84*k+'px');
     show('.dtw',1);show('.dtw div',2);punch($('.dtw div'),(u-c[2])/.4,.14)}
   if(n=='online')show('#online .sub',0);
-  if(n=='shots')$$('.sh').forEach((g,j)=>{rise(g,(u-c[2*j])/.3);const b=g.querySelector('b');b.style.opacity=u>=c[2*j+1]?1:0;punch(b,(u-c[2*j+1])/.35,.14)});
+  if(n=='shots')$$('.lb').forEach((g,j)=>{rise(g,(u-c[2*j])/.3);$$('.pk')[j].style.opacity=ez((u-c[2*j])/.3);const b=g.querySelector('b');b.style.opacity=u>=c[2*j+1]?1:0;punch(b,(u-c[2*j+1])/.35,.14)});
   if(n=='count')show('#count .a',0);
   if(n=='sim'){const f=D.frames[Math.min(D.frames.length-1,Math.floor(u*D.fps))];
     $('#n').textContent=num(f[0]);$('#l').textContent=f[1];$('#w').textContent=f[2];$('#h').textContent=f[3];
     $('#w').style.color=f[4]?D.red:'';$('#h').style.color=f[3]?D.red:''}
   if(n=='pay'){punch($('.big'),u/.35,.12);show('#pay .a',0);show('#pay .b',1)}
-  if(n=='rank'){$('.mid').textContent=num(Math.round(D.nights*ez(u/(c[0]*.7))));show('#rank .a',0)}
+  if(n=='rank'){$('.mid').textContent=num(Math.round(D.nights*ez(u/(c[0]*.7))));$('#rank .p1').style.opacity=u<c[0]?1:0;show('#rank .a',0);$$('.nt').forEach((e,j)=>rise(e,(u-c[j+1])/.3));show('#rank .z',4)}
   if(n=='ask')show('#ask .v',0);
   if(n=='brand'){punch($('#brand .top'),u/.35,.05);show('#brand .grid',0);show('#brand .end',2);const q=$('#brand .ring'),k=ez((u-c[1])/.35);q.style.opacity=k;q.style.transform='scale('+(2.2-1.2*k)+')'}
  })};
@@ -140,18 +177,22 @@ def page(g, d, r, day, times=TIMES):
         if not hold: shown = int(n)
         frames.append((int(n), int(r[shown - 1, 1]), int(r[shown - 1, 0]), now, int(r[shown - 1, 0] >= g["w"])))
     usual = int(np.bincount(r[:, 0]).argmax()); pct = round(g["dtw"][L])
-    shot = lambda x: f'<div class="sh v"><div>{x[0]}’s goal<small>from {x[2]} {"foot" if x[2] == 1 else "feet"} away</small></div><b style="color:{li}">{x[3]}%</b></div>'
+    says = lambda x, where: f'<div class="lb v" style="{where};color:{li}">{x[0]}, {x[2]} {"foot" if x[2] == 1 else "feet"}<b>{x[3]}%</b></div>'
+    ice = rink(d["spots"][IDS[la]], d["shots"][IDS[la]], (g["easy"], g["hard"]), li)
+    night = lambda x: (f'<div class="nt v"><div><img src="{svg(x["team"])}">{NICK[x["team"]]} {x["score"][0]}, {NICK[x["opp"]]} {x["score"][1]}<i>{datetime.date.fromisoformat(x["date"]):%b %Y}</i></div>'
+                       f'<p>{NOTES[x["game_id"]](x)}</p></div>')
     board = lambda a, b, ids=("", ""): (f'<div class="score"><div><img src="{svg(la)}"><b{ids[0]}>{a}</b>{ln}</div>'
                                         f'<div><img src="{svg(wa)}"><b{ids[1]}>{b}</b>{wn}</div></div>')
     body = f"""<div class="mh">{mark(27, "hockey")}The Fine Print</div>
 <div class="sc" id="hook"><h1>This score makes no sense.</h1>{board(g['l'], g['w'])}<div class="dtw"><p>Deserve to win</p><div><b style="color:#E4553F">{pct}%</b><b>{100 - pct}%</b></div></div></div>
 <div class="sc" id="online"><h1 style="font-size:56px">“They deserved to win.”</h1><div class="sub" style="font-size:36px;margin-top:34px">You’ve seen that argument online. There’s a number behind it.</div></div>
-<div class="sc" id="shots"><h1>Every shot has a chance of going in.</h1><div style="margin-top:26px">{shot(g["easy"])}{shot(g["hard"])}</div></div>
+<div class="sc" id="shots"><h1>Every shot has a chance of going in.</h1><div class="rk">{ice}{says(g["easy"], "left:170px;top:14px")}{says(g["hard"], "left:26px;top:200px")}</div></div>
 <div class="sc" id="count"><h1 style="font-size:56px">Play every shot again.</h1><h1 class="a" style="font-size:56px;margin-top:30px;color:{RED}">Count who wins.</h1></div>
 <div class="sc" id="sim"><h1 style="font-size:37px;white-space:nowrap">Can the {wn} do it again?</h1>{board(0, 0, (' id="l"', ' id="w"'))}
 <div style="margin-top:14px"><div class="ct"><span>Replays</span><b id="n"></b></div><div class="ct"><span>{wn} score {g['w']} or more</span><b id="h"></b></div></div></div>
 <div class="sc" id="pay"><div class="big" style="color:{RED}">{len(hit)}</div><h1 class="a">times in {N:,}.</h1><div class="sub b">Same shots, same spots. Most often, the {wn} score {usual}.</div></div>
-<div class="sc" id="rank"><h1>We checked every team in every regular-season game since 2021.</h1><div class="mid"></div><h1 class="a" style="color:{RED}">Only three other scoring nights come close.</h1></div>
+<div class="sc" id="rank"><div class="p1"><h1>We checked every team in every regular-season game since 2021.</h1><div class="mid"></div><div class="sub">scoring nights</div></div>
+<div class="p2"><h1 class="a" style="color:{RED};font-size:44px;margin-bottom:14px">Only three other nights come close.</h1>{"".join(map(night, others(d)))}<div class="z" style="border-top:2px solid #1A161226;padding-top:16px;font:800 25px/1.1 Inter;letter-spacing:-.02em;white-space:nowrap;color:{RED}">All four were expected to be outscored.</div></div></div>
 <div class="sc" id="ask"><h1 style="font-size:56px">Which loss do you still not believe?</h1><div class="v" style="font:800 34px/1.2 Inter;color:{RED};margin-top:26px">Name the game. I’ll replay one of yours next.</div></div>
 <div class="sc" id="brand" style="top:112px;height:640px"><div class="top">{mark(80, "hockey")}<span>The Fine Print</span></div><div class="grid"><img src="{g['grid']}"><div class="ring"></div></div><div class="end">Follow for more</div></div>
 <div class="ft">{wn} {g['w']}, {ln} {g['l']}. {day}. Replays use each shot’s chance of going in, from our model. Data: NHL.</div>"""

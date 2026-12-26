@@ -3,7 +3,7 @@
     python3 -m visual.video.behind_the_score graphics/nhl/recaps/2026-12-22/2026020598.json --day "Tuesday, Dec 22" --out out/video/behind [--stills]
 
 Every number comes from that game's posted recap file, so the video and the recap always match. check() refuses a game the story
-doesn't fit. Scenes are cut on the beat (100 bpm, four beats a bar); change BARS to fit the voice take and the music follows.
+doesn't fit. Scenes are cut on the beat (120 bpm, four beats a bar); change BARS to fit the voice take and the music follows.
 """
 import argparse, base64, io, json, pathlib, re, sys, tempfile
 
@@ -15,9 +15,9 @@ import logo_ink   # noqa: E402
 from brand import mark, wordmark_font, INK, PAPER, RED   # noqa: E402
 from visual.video.film import film, shoot   # noqa: E402
 
-BPM = 100
+BPM = 120
 BAR = 4 * 60 / BPM
-BARS = [("hook", 2), ("chances", 3), ("goals", 4), ("replay", 3), ("brand", 2), ("ask", 2)]
+BARS = [("hook", 2), ("chances", 4), ("goals", 4), ("why", 5), ("replay", 5), ("brand", 3), ("ask", 3)]
 TEAMS = {"Los Angeles": ("LAK", "Kings"), "Minnesota": ("MIN", "Wild")}
 
 
@@ -31,9 +31,13 @@ def load(path):
     slot = dict(zip(order, map(int, re.search(r"Inner-slot shots (\d+) to (\d+)", chances).groups())))
     rink = next(c for c in f["cards"] if "Rink map" in c["alt"])
     goals = [(n, int(p)) for n, team, p in re.findall(r"([A-Z][\w'. -]*?)(?: \(\w\w\))? \((\w+)\), \w+ [\d:]+, \d+ feet, (\d+)% chance", rink["alt"]) if team == TEAMS[W][1]]
+    goalies = x["goalies"][TEAMS[L][0]]
+    s = x["three_stars_by_game_score"][0]
+    star = (s["name"], s["team"], *map(int, re.search(r"(\d+) goals?.* (\d+) shots?", s["line"]).groups()))
     return dict(W=W, L=L, w=score[W], l=score[L], shots=x["shots_on_goal"], slot=slot, zone=x["offensive_zone_time_pct"],
                 dtw=x["deserve_to_win_pct"], xg=x["xg_no_empty_net"], goals=goals, rec=x["records_after"],
-                rink=pathlib.Path(path).parent / rink["png"])
+                saves=sum(k["saves"] for k in goalies), faced=sum(k["shots"] for k in goalies),
+                pp=tuple(map(int, re.findall(r"\d+", x["power_plays_goals"][W]))), star=star, rink=pathlib.Path(path).parent / rink["png"])
 
 
 def check(g):
@@ -41,7 +45,10 @@ def check(g):
     want = {"loser wins most replays": g["dtw"][L] > 60, "loser had more shots": g["shots"][L] > g["shots"][W],
             "loser had more close shots": g["slot"][L] > g["slot"][W], "loser had the puck more": g["zone"][L] > g["zone"][W],
             "loser had the better chances": g["xg"][L] > g["xg"][W], "loser has the better record": pts_rate(g["rec"][L]) > pts_rate(g["rec"][W]),
-            "every winning goal is listed": len(g["goals"]) == g["w"]}
+            "every winning goal is listed": len(g["goals"]) == g["w"],
+            "goalies faced every shot": g["faced"] == g["shots"][W], "winner scored five or more past its chances": g["w"] - g["xg"][W] >= 5,
+            "winner scored on every power play": g["pp"][0] == g["pp"][1] >= 2,
+            "top star had a hat trick for the winner": g["star"][1] == TEAMS[W][0] and g["star"][2] >= 3}
     return [k for k, ok in want.items() if not ok]
 
 
@@ -77,6 +84,8 @@ h1{font:800 46px/1.05 Inter;letter-spacing:-.028em}
 .gs div{border:2px solid %(ink)s;border-radius:7px;height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 8px;font:700 16px Inter;letter-spacing:-.02em}
 .gs b{font:800 23px Inter}
 .num{font:800 230px/.9 Inter;letter-spacing:-.065em;margin:6px 0 4px -10px;transform-origin:0 60%%}
+.y{border-top:2px solid #1A161226;padding:16px 0 15px;display:grid;grid-template-columns:192px 1fr;align-items:center}.y b{white-space:nowrap;font:800 46px/1 Inter;letter-spacing:-.045em}.y div{font:800 24px/1.2 Inter}.y small{display:block;font:600 19px/1.3 Inter;color:#4A4239;margin-top:3px}
+.gu{position:absolute;top:128px;font:800 60px/1.05 Inter;color:%(red)s;letter-spacing:-.03em}
 .two{display:flex;align-items:center;gap:14px;margin-top:20px;font:700 25px/1.25 Inter}.two img{width:88px;height:72px;object-fit:contain}
 .pl{display:flex;gap:10px;margin-top:30px}.pl b{flex:1;text-align:center;font:800 27px/54px Inter;border:2px solid %(ink)s;border-radius:8px}
 """
@@ -97,11 +106,12 @@ window.seek=t=>{let s=0;D.scenes.forEach(([n,d],i)=>{const u=t-s,last=i==D.scene
     $('.mag').style.clipPath=u>z&&u<d&&o==0?'circle('+r+'px at '+x+'px '+y+'px)':'circle(0px)';
     punch($('.score'),(u-B)/.3,.05);return}
   if(u<0||u>d&&!last)return;
-  if(n=='chances')$$('#chances .rw').forEach((g,j)=>rise(g,(u-(1+j*3)*B)/.35));
-  if(n=='goals'){rise($('.rk'),(u-B*.5)/.4);$$('.gs div').forEach((g,j)=>{const x=(u-(4+j*.5)*B)/.2;g.style.opacity=cl(x)?1:0;punch(g,x*.8,.14)});rise($('#goals .sub'),(u-9.5*B)/.35)}
-  if(n=='replay'){const m=$('.num');m.textContent=Math.round(ez((u-B)/(3*B))*D.n);punch(m,(u-4*B)/.35);rise($('#replay .t2'),(u-4*B)/.35);rise($('#replay .two'),(u-7*B)/.35)}
-  if(n=='brand')$$('#brand .v').forEach((g,j)=>rise(g,(u-j*3*B)/.35));
-  if(n=='ask')$$('#ask .v').forEach((g,j)=>rise(g,(u-j*2*B)/.35));
+  if(n=='chances')$$('#chances .rw').forEach((g,j)=>rise(g,(u-(1.5+j*4.5)*B)/.35));
+  if(n=='goals'){rise($('.rk'),(u-B*.5)/.4);$$('.gs div').forEach((g,j)=>{const x=(u-(3+j)*B)/.2;g.style.opacity=cl(x)?1:0;punch(g,x*.8,.14)});rise($('#goals .sub'),(u-12.5*B)/.35)}
+  if(n=='why')$$('#why .y').forEach((g,j)=>rise(g,(u-(2+j*6)*B)/.35));
+  if(n=='replay'){const m=$('.num');const w=7*B;$('.gu').style.opacity=1-cl((u-w+.15)/.15);m.style.opacity=u>w?1:0;m.textContent=Math.round(ez((u-w)/(1.6*B))*D.n);punch(m,(u-w-1.6*B)/.35);rise($('#replay .t2'),(u-w-1.6*B)/.35);rise($('#replay .two'),(u-13*B)/.35)}
+  if(n=='brand')$$('#brand .v').forEach((g,j)=>rise(g,(u-j*4*B)/.35));
+  if(n=='ask')$$('#ask .v').forEach((g,j)=>rise(g,(u-[0,4,8,8][j]*B)/.35));
  })};
 seek(0);
 """
@@ -125,10 +135,14 @@ def page(g, day):
 <div class="sc" id="chances"><h1>Look past the {g['w']}-{g['l']}.</h1><div class="hd"><span style="color:{li}"><img src="{svg(la)}">{ln}</span><span style="color:{wi}"><img src="{svg(wa)}">{wn}</span></div>
 {row(g['shots'][L], "shots on goal", g['shots'][W])}{row(g['slot'][L], "shots from right in front", g['slot'][W])}{row(str(g['zone'][L]) + "%", "time in the attacking end", str(g['zone'][W]) + "%")}</div>
 <div class="sc" id="goals"><h1>{g['w']} goals on {g['shots'][W]} shots.</h1><img class="rk" src="{rink}"><div class="gs">{goals}</div><div class="sub">Chance of scoring: none better than {top}%.</div></div>
-<div class="sc" id="replay"><h1>Replay every shot 100 times.</h1><div class="num" style="color:{li}"></div><h1 class="t2">wins for the {ln}.</h1><div class="two"><img src="{svg(wa)}"><div>The {wn} win the other {100 - pct}.<br>They got one of them.</div></div></div>
+<div class="sc" id="why"><h1>So how do you lose {g['w']}-{g['l']}?</h1><div style="margin-top:22px">
+<div class="y"><b>{g['saves']} of {g['faced']}</b><div>Saves by two {ln} goalies<small>Chances like those usually add up to {round(g['xg'][W])} goals</small></div></div>
+<div class="y"><b>{g['star'][2]} for {g['star'][3]}</b><div>{g['star'][0]}<small>A hat trick on {g['star'][3]} shots</small></div></div>
+<div class="y"><b>{g['pp'][1]} for {g['pp'][0]}</b><div>{wn} power play<small>A goal every time they had one</small></div></div></div></div>
+<div class="sc" id="replay"><h1>Replay every shot 100 times.</h1><div class="gu">How many do the {ln} win?</div><div class="num" style="color:{li}"></div><h1 class="t2">wins for the {ln}.</h1><div class="two"><img src="{svg(wa)}"><div>The {wn} win the other {100 - pct}.<br>They got one of them.</div></div></div>
 <div class="sc" id="brand"><h1 class="v" style="font-size:54px">The score tells you who won.</h1><h1 class="v" style="font-size:54px;margin-top:34px;color:{RED}">The fine print tells the story.</h1><div class="pl v"><b>NFL</b><b>NBA</b><b>NHL</b></div></div>
-<div class="sc" id="ask"><h1 class="v" style="font-size:54px">Which loss still bugs you?</h1><div class="sub v" style="font-size:28px;margin-top:22px">Tell me the game in the comments.</div>
-<div class="v" style="margin-top:44px;display:flex;align-items:center;gap:16px;font:700 40px Lora,FinePrintLora,serif">{mark(74, "hockey")}The Fine Print</div><div class="sub v">Follow for the story behind the score</div></div>
+<div class="sc" id="ask"><h1 class="v" style="font-size:52px">Which loss this season do you still not believe?</h1><div class="v" style="font:800 30px/1.2 Inter;color:{RED};margin-top:22px">Name the game. I’ll replay one of yours next.</div>
+<div class="v" style="margin-top:36px;display:flex;align-items:center;gap:16px;font:700 40px Lora,FinePrintLora,serif">{mark(74, "hockey")}The Fine Print</div><div class="sub v">Follow for the story behind the score</div></div>
 <div class="ft">{wn} {g['w']}, {ln} {g['l']}. {day}. Replays use each shot’s chance of going in, from our model.</div></div>"""
     data = json.dumps(dict(scenes=[(n, b * BAR) for n, b in BARS], bpm=BPM, n=pct))
     css = CSS % dict(paper=PAPER, ink=INK, red=RED)
@@ -139,7 +153,7 @@ def page(g, day):
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("recap"); ap.add_argument("--day", required=True); ap.add_argument("--out", required=True)
-    ap.add_argument("--stills", action="store_true")
+    ap.add_argument("--stills", action="store_true"); ap.add_argument("--music", default="stomp", choices=("stomp", "drumline"))
     a = ap.parse_args(argv)
     g = load(a.recap); bad = check(g)
     if bad:
@@ -147,11 +161,11 @@ def main(argv=None):
     html, out = page(g, a.day), pathlib.Path(a.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     if a.stills:
-        return shoot(html, [0, 2.4, 3.6, 4.5, 11.5, 19, 27, 33], out.with_name(out.name + "-stills"))
+        return shoot(html, [0, 2.6, 10, 19, 29, 32, 38, 50], out.with_name(out.name + "-stills"))
     from visual.video.music import track
     starts = [sum(b for _, b in BARS[:i]) * 4 for i in range(len(BARS))]
     with tempfile.TemporaryDirectory() as td:
-        wav = track(pathlib.Path(td) / "m.wav", sum(b for _, b in BARS) * 4, [starts[1], starts[3] + 4, starts[4]], BPM)
+        wav = track(pathlib.Path(td) / "m.wav", sum(b for _, b in BARS) * 4, starts[1:], a.music, [starts[2] + 3 + j for j in range(g["w"])], (starts[4], starts[4] + 7), BPM)
         film(html, sum(b for _, b in BARS) * BAR, out.with_suffix(".mp4"), wav)
     print("wrote", out.with_suffix(".mp4"))
 

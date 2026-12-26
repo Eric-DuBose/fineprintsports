@@ -1,7 +1,9 @@
-"""Original background music for our videos, made from scratch here so there is nothing to license.
+"""Original arena music for our videos, made from scratch here so there is nothing to license.
 
-track(path, beats, hits, bpm) writes a stereo 48 kHz WAV: a low pulse and plucked keys that build, a short riser into each beat number in
-`hits`, and drums that come in at the first hit. It is mixed quiet enough to sit under a voice.
+track(path, beats, sections, style, pops, bpm) writes a stereo 48 kHz WAV. `sections` are the beats where scenes change: each gets a crowd
+swell and a big hit. `pops` are beats that get a puck-off-the-boards knock (goals landing on screen). `quiet` is a (from, to) stretch of
+beats where the band drops to a heartbeat and a rising snare roll, for a question. It opens on a goal horn.
+Styles: "stomp" (stomp-stomp-clap, organ and brass) and "drumline" (marching snares, deep kick, brass).
 """
 import pathlib
 import wave
@@ -9,69 +11,110 @@ import wave
 import numpy as np
 
 SR = 48000
-CHORDS = [(45, 52, 57, 60, 64), (41, 48, 53, 57, 60), (48, 52, 55, 60, 64), (43, 50, 55, 59, 62)]   # Am F C G, one a bar
+ROOTS = {"stomp": (40, 40, 43, 38), "drumline": (38, 38, 34, 36)}                       # one a bar
+RIFF = {"stomp": [(0, 0), (.75, 0), (1.5, 3), (2.5, 5), (3, 3)], "drumline": [(0, 0), (.5, 0), (1.25, 7), (2, 3), (2.75, 0)]}   # beat, semitones
 
 
 def hz(m):
     return 440 * 2 ** ((m - 69) / 12)
 
 
-def track(path, beats, hits, bpm=100, seed=4):
-    rng = np.random.default_rng(seed)
-    b = 60 / bpm
-    n = int(beats * b * SR)
-    drums, tones = np.zeros((n, 2)), np.zeros((n, 2))
+def secs(s):
+    return np.arange(int(s * SR)) / SR
 
-    def put(bus, at, x, gain, pan=0.0):
-        i = int(at * SR)
-        x = x[:max(0, n - i)]
-        bus[i:i + len(x), 0] += x * gain * (1 - max(0, pan))
-        bus[i:i + len(x), 1] += x * gain * (1 + min(0, pan))
 
-    t = lambda s: np.arange(int(s * SR)) / SR
-    k = t(.32); kick = np.sin(2 * np.pi * (46 * k + 7.5 * (1 - np.exp(-k * 28)))) * np.exp(-k * 11)
-    c = t(.22); noise = rng.standard_normal(len(c)); clap = np.diff(noise, prepend=0) * np.exp(-c * 24)
-    h = t(.05); hat = np.diff(np.diff(rng.standard_normal(len(h)), prepend=0), prepend=0) * np.exp(-h * 95)
+def band(x, lo, hi):
+    """Keep lo to hi Hz, with soft edges."""
+    f = np.fft.rfftfreq(len(x), 1 / SR); X = np.fft.rfft(x)
+    return np.fft.irfft(X / np.sqrt(1 + (lo / np.maximum(f, 1)) ** 6) / np.sqrt(1 + (f / hi) ** 6), len(x))
 
-    def pluck(m, s=.9):
-        x = t(s); f = hz(m)
-        return sum(np.sin(2 * np.pi * f * j * x) * np.exp(-x * (4 + 2.6 * j)) / j for j in range(1, 6)) * np.minimum(1, x * 400)
 
-    def bass(m, s):
-        x = t(s); f = hz(m)
-        return np.tanh(1.6 * np.sin(2 * np.pi * f * x) + .35 * np.sin(4 * np.pi * f * x)) * np.minimum(1, x * 90) * np.minimum(1, (s - x) * 40)
+def room(x, rng, s, wet):
+    """A big hall around a mono signal: stereo out."""
+    r = secs(s); n = len(x) + len(r); size = 1 << (n - 1).bit_length(); X = np.fft.rfft(x, size); out = []
+    for _ in range(2):
+        ir = band(rng.standard_normal(len(r)), 150, 5200) * np.exp(-r * 6.9 / s); ir /= np.sqrt((ir ** 2).sum())
+        out.append(x + wet * np.fft.irfft(X * np.fft.rfft(ir, size), size)[:len(x)])
+    return np.stack(out, 1)
 
-    first = hits[0]
-    last = hits[-1]
-    for i in range(beats):
-        ch = CHORDS[(i // 4) % 4]; at = i * b
-        if i % 4 == 0:   # pad
-            x = t(4 * b + .4); env = np.minimum(1, x / .5) * np.minimum(1, np.maximum(0, (4 * b + .4 - x) / .4))
-            for m in ch[1:]:
-                for d, p in ((-.12, -.5), (.12, .5)):
-                    put(tones, at, np.sin(2 * np.pi * hz(m + d) * x + rng.random() * 6) * env, .028, p)
-        if i < beats - 2:
-            for j, m in enumerate((ch[2], ch[4]) if i % 2 == 0 else (ch[3], ch[4] + (12 if i % 8 == 7 else 0))):
-                for e, g in ((0, .115), (.75 * b, .045), (1.5 * b, .02)):   # echo
-                    put(tones, at + j * b / 2 + e, pluck(m + 12), g * (.7 if i < first else 1), -.4 if j else .4)
-        if first <= i < beats - 2:
-            if i % 2 == 0: put(drums, at, kick, .5)
-            if i % 4 == 3: put(drums, at + b / 2, kick, .36)
-            if i % 2 == 1: put(drums, at, clap, .085)
-            for j in range(2 if i < last else 4): put(drums, at + j * b / (2 if i < last else 4), hat, .028 if j % 2 else .018, .3)
-            put(tones, at, bass(ch[0] - 12 if ch[0] > 43 else ch[0], b * .85), .11)
-        elif i < first and i % 2 == 0:
-            put(drums, at, kick, .30)
-    for x in hits:   # riser in, low boom on the hit
-        s = min(2 * b, x * b); r = t(s); up = np.cumsum(rng.standard_normal(len(r))); up -= np.convolve(up, np.ones(200) / 200, "same")
-        put(tones, x * b - s, up / np.abs(up).max() * (r / s) ** 3, .11)
-        z = t(1.4); put(drums, x * b, np.sin(2 * np.pi * (38 * z + 4 * (1 - np.exp(-z * 9)))) * np.exp(-z * 3), .42)
-    duck = np.ones(n)
-    for i in range(first, beats - 2, 2):
-        a = int(i * b * SR); m = min(n - a, int(.28 * SR)); duck[a:a + m] = np.minimum(duck[a:a + m], .45 + .55 * np.linspace(0, 1, m))
-    mix = drums + tones * duck[:, None]
-    f = int(1.6 * SR); mix[-f:] *= np.linspace(1, 0, f)[:, None] ** 1.5
-    mix = np.tanh(mix * 1.5); mix *= .5 / np.abs(mix).max()
+
+def horns(notes, s, bright, attack=.02, detune=.09):
+    """Stacked detuned saws whose upper harmonics fade: brass when short, a goal horn when long and low."""
+    x = secs(s); y = np.zeros(len(x))
+    for m in notes:
+        for d in (-detune, 0, detune):
+            f = hz(m + d)
+            for h in range(1, int(min(26, 7000 / f)) + 1):
+                y += np.sin(2 * np.pi * f * h * x + h * d * 9) / h * np.exp(-h / bright * (1 + 2.2 * x / s))
+    return y / len(notes) * np.minimum(1, x / attack) * np.minimum(1, (s - x) / .06)
+
+
+def organ(m, s):
+    x = secs(s); f = hz(m) * (1 + .003 * np.sin(2 * np.pi * 6.2 * x) / 6)
+    return sum(g * np.sin(2 * np.pi * f * h * x) for h, g in ((1, 1), (2, .7), (3, .45), (4, .4), (6, .2), (8, .15))) * np.minimum(1, x * 150) * np.minimum(1, (s - x) * 40)
+
+
+def track(path, beats, sections, style="stomp", pops=(), quiet=(0, 0), bpm=120, seed=4):
+    rng = np.random.default_rng(seed); b = 60 / bpm; n = int(beats * b * SR)
+    hall, dry = np.zeros(n), np.zeros(n)
+
+    def put(bus, at, x, g):
+        i = int(at * SR); x = x[:max(0, n - i)]; bus[i:i + len(x)] += x * g
+
+    noise = lambda s: rng.standard_normal(int(s * SR))
+    k = secs(.4); thump = np.sin(2 * np.pi * (50 * k + 5.5 * (1 - np.exp(-k * 32)))) * np.exp(-k * 9)
+    feet = sum(np.roll(band(noise(.25), 60, 420) * np.exp(-secs(.25) * 26), int(o * SR)) for o in (0, .007, .013, .021)) * .5
+    stomp = thump * .9; stomp[:len(feet)] += feet
+    hands = np.zeros(int(.3 * SR))
+    for o in (0, .006, .011, .019, .027):
+        c = band(noise(.2), 850, 5200) * np.exp(-secs(.2) * 38); i = int(o * SR); hands[i:i + len(c)] += c
+    s = secs(.16); snare = band(noise(.16), 1200, 9000) * np.exp(-s * 34) + .5 * np.sin(2 * np.pi * 205 * s) * np.exp(-s * 42)
+    p = secs(.14); knock = np.sin(2 * np.pi * 310 * p) * np.exp(-p * 55) + .7 * band(noise(.14), 1500, 6000) * np.exp(-p * 90)
+
+    end = beats - 2   # the last two beats ring out
+    first, brk = sections[0], sections[-2]   # drums in at the first scene change; full band from the brand scene
+    for i in range(end):
+        at, q, bar = i * b, i % 4, i // 4
+        if quiet[0] <= i < quiet[1]:
+            put(dry, at, thump, .55); put(dry, at + .3 * b, thump, .3)
+            for j in range(4): put(hall, at + j * b / 4, snare, .02 + .16 * ((i - quiet[0] + j / 4) / (quiet[1] - quiet[0])) ** 2)
+            continue
+        loud = 1.15 if i >= brk else 1.0 if i >= first else .6
+        if style == "stomp":
+            if q in (0, 2): put(hall, at, stomp, .62 * loud); put(hall, at + b / 2, stomp, .5 * loud)
+            else: put(hall, at, hands, .34 * loud)
+        else:
+            if q in (0, 2): put(dry, at, thump, .55 * loud)
+            if q == 2: put(dry, at + .75 * b, thump, .4 * loud)
+            pat = (1, .3, .3, .8, .3, .3, 1, .3, .4, .3, .8, .3, 1, .5, .7, .5)
+            if i >= first - 4:
+                for j in range(4): put(hall, at + j * b / 4, snare, .42 * loud * pat[q * 4 + j] * rng.uniform(.88, 1.08))
+            if q in (1, 3) and i >= first: put(hall, at, hands, .24 * loud)
+        root = ROOTS[style][bar % 4]
+        if i >= first:
+            x = secs(b * .9); f = hz(root - 12 + 12 * (root < 38))
+            put(dry, at, np.tanh(2.2 * np.sin(2 * np.pi * f * x)) * np.minimum(1, x * 80) * np.minimum(1, (x[-1] - x) * 30), .075)
+        if q == 0 and i >= first:
+            for at2, up in RIFF[style]:
+                if at2 + i >= end or quiet[0] <= i + at2 < quiet[1]: continue
+                length = .42 if style == "stomp" else .3
+                if (bar % 2 == 0 and i >= sections[1]) or i >= brk: put(hall, at + at2 * b, horns((root + 12 + up, root + 19 + up, root + 24 + up), length, 9), (.22 if style == 'stomp' else .34) * loud)
+                elif style == "stomp":
+                    for m in (24, 31, 36): put(hall, at + at2 * b, organ(root + m + up, length), .045 * loud)
+    for x in [*sections, *quiet[1:] * bool(quiet[1])]:   # snare roll up, then the hit
+        m = 12
+        for j in range(m): put(hall, (x - 1.5 + 1.5 * j / m) * b, snare, .05 + .16 * (j / m) ** 2)
+        put(hall, x * b, stomp, .8); put(hall, x * b, band(noise(1.6), 2500, 11000) * np.exp(-secs(1.6) * 3.2), .16)
+    for x in pops: put(hall, x * b, knock, .5)
+    put(hall, 0, horns((46, 50, 53), 1.7, 9, .05, .14), .30)                         # goal horn
+    put(hall, end * b, stomp, .95); put(hall, end * b, horns((ROOTS[style][0] + 12, ROOTS[style][0] + 19, ROOTS[style][0] + 24), .8, 6), .30)
+    t = np.arange(n) / SR   # the crowd: a roar at the start, swells on every scene change
+    env = .25 + .9 * np.exp(-t * .9) + sum(.8 * np.exp(-np.maximum(0, t - x * b) * 1.3) * (t > x * b - 1.0) * np.clip((t - x * b + 1.0), 0, 1) for x in sections)
+    crowd = band(noise(n / SR + .01)[:n], 380, 2300) * (1 + .25 * np.sin(2 * np.pi * .7 * t) * np.sin(2 * np.pi * .23 * t))
+    mix = room(hall, rng, 1.3, .30) + dry[:, None] + room(crowd * env, rng, 1.0, .5) * .035
+    mix = np.stack([band(mix[:, c], 32, 15000) for c in (0, 1)], 1)
+    f = int(1.2 * SR); mix[-f:] *= np.linspace(1, 0, f)[:, None] ** 1.4
+    mix = np.tanh(mix * 1.0 / np.percentile(np.abs(mix), 99.7)); mix *= .62 / np.abs(mix).max()
     with wave.open(str(path), "wb") as w:
         w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix * 32767).astype("<i2").tobytes())
     return pathlib.Path(path)

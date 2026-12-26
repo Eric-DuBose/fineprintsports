@@ -30,7 +30,8 @@ Format:
   correlates .75 with goal difference and pay .62 (+.13 [+.05, +.21]). It beats pay at predicting a skater's own next-season results, and actual salary on expected goals (+.16 [+.08, +.23]; on goals the lead is not proven). No figure goes above 20% of the cap (Eric, Dec 26).
   Model Reviewer (Dec 26): skaters pass with conditions, applied; goalies blocked.
   Script: nhl/worth/worth.py --backtest.
-- Posts affected: none. Nothing reads it yet.
+- Approval: Eric (Dec 26) approved it for private player cards, skaters only, with the single-game lead over pay not proven.
+- Posts affected: none. The on-demand player card reads it (private).
 - Rolled back if: at the summer relearn, worth no longer beats pay on team seasons or players' own results.
 
 ## 2026-12-26 · NHL re-sign cost v2.1 -> v2.2 · PR 243

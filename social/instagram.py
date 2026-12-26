@@ -1,6 +1,7 @@
 """Post an approved carousel or single image to Instagram (fine.print.sports). Runs in .github/workflows/instagram.yml, by hand only.
 
 Usage: python social/instagram.py check                    signs in, reads the account and today's quota. Posts nothing.
+       python social/instagram.py music "SONG, SONG"      looks songs up in Instagram's music library (no names = what is trending)
        python social/instagram.py fingerprint NAME         checks a draft and prints the fingerprint Eric's approval is tied to
        python social/instagram.py post NAME --mode dry|live
 
@@ -138,6 +139,15 @@ def cmd_check():
     print(f"::notice::Publishing allowed: {q.get('quota_usage')} used of {q.get('config', {}).get('quota_total')} in 24 hours. Nothing was posted.")
 
 
+def cmd_music(names):
+    """Which songs Instagram lets our account attach to a Reel through its Audio API. Being listed is not permission to use a song."""
+    account()
+    for q in [n.strip() for n in names.split(",") if n.strip()] or [""]:
+        found = call("GET", "ig_audio", audio_type="music", user_id=ACCOUNT, **({"search_query": q} if q else {})).get("audio") or []
+        print(f"::notice::{q or 'Trending'}: " + ("; ".join(
+            f"{a.get('title')} by {a.get('display_artist')} ({round((a.get('duration_in_ms') or 0) / 1000)} s, id {a.get('audio_id')})" for a in found[:12]) or "nothing found"))
+
+
 def cmd_post(name, live):
     d, images = load(name)
     mark = ROOT / f"graphics/posted/instagram-{name}.json"
@@ -154,11 +164,12 @@ def cmd_post(name, live):
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["check", "fingerprint", "post"]); ap.add_argument("name", nargs="?", default="")
+    ap.add_argument("cmd", choices=["check", "music", "fingerprint", "post"]); ap.add_argument("name", nargs="?", default="")
     ap.add_argument("--mode", choices=["dry", "live"], default="dry")
     a = ap.parse_args(argv)
     try:
         if a.cmd == "check": return cmd_check()
+        if a.cmd == "music": return cmd_music(a.name)
         if a.cmd == "post": return cmd_post(a.name, a.mode == "live")
         d, images = load(a.name); bad = problems(d, images)
         if bad: sys.exit("; ".join(bad))

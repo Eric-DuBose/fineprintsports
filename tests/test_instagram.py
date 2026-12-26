@@ -99,3 +99,12 @@ def test_the_token_stays_out_of_urls_and_errors(monkeypatch):
     monkeypatch.setattr(ig.requests, "request", lambda m, u, **k: seen.update(url=u, **k) or R())
     with pytest.raises(ig.IGError) as e: ig.call("GET", "me", fields="id")
     assert "SECRET" not in str(e.value) + seen["url"] + str(seen["params"]) and seen["headers"]["Authorization"].endswith("SECRET")
+
+
+def test_music_lookup_only_reads(meta, capsys, monkeypatch):
+    log, _ = meta; real = ig.call
+    monkeypatch.setattr(ig, "call", lambda m, p, **d: (log.append((m, p, d)), {"audio": [{"title": "Song", "display_artist": "Band", "duration_in_ms": 61000, "audio_id": "7"}]})[1] if p == "ig_audio" else real(m, p, **d))
+    ig.main(["music", "Song, Other"])
+    assert "Song by Band (61 s, id 7)" in capsys.readouterr().out
+    assert [d.get("search_query") for _, p, d in log if p == "ig_audio"] == ["Song", "Other"]
+    assert {m for m, _, _ in log} == {"GET"}

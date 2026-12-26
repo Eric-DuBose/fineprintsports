@@ -1,11 +1,12 @@
 """Vertical brand video, "The better team lost": one NHL game the final score doesn't explain, then what The Fine Print is for.
 
-    python3 -m visual.video.behind_the_score graphics/nhl/recaps/2026-12-22/2026020598.json --day "Tuesday, Dec 22" --out out/video/behind [--stills]
+    python3 -m visual.video.behind_the_score graphics/nhl/recaps/2026-12-22/2026020598.json --day "Tuesday, Dec 22" --out out/video/behind [--audio FILE] [--stills]
 
 Every number comes from that game's posted recap file, so the video and the recap always match. check() refuses a game the story
-doesn't fit. Scenes are cut on the beat (120 bpm, four beats a bar); change BARS to fit the voice take and the music follows.
+doesn't fit. Scenes are cut on the beat (120 bpm, four beats a bar); change BPM and BARS to fit the voice take or
+a licensed track. Without --audio the video is silent, ready for a song added in the app.
 """
-import argparse, base64, io, json, pathlib, re, sys, tempfile
+import argparse, base64, io, json, pathlib, re, sys
 
 from PIL import Image
 
@@ -153,7 +154,7 @@ def page(g, day):
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("recap"); ap.add_argument("--day", required=True); ap.add_argument("--out", required=True)
-    ap.add_argument("--stills", action="store_true"); ap.add_argument("--music", default="stomp", choices=("stomp", "drumline"))
+    ap.add_argument("--stills", action="store_true"); ap.add_argument("--audio", help="finished soundtrack file")
     a = ap.parse_args(argv)
     g = load(a.recap); bad = check(g)
     if bad:
@@ -162,11 +163,7 @@ def main(argv=None):
     out.parent.mkdir(parents=True, exist_ok=True)
     if a.stills:
         return shoot(html, [0, 2.6, 10, 19, 29, 32, 38, 50], out.with_name(out.name + "-stills"))
-    from visual.video.music import track
-    starts = [sum(b for _, b in BARS[:i]) * 4 for i in range(len(BARS))]
-    with tempfile.TemporaryDirectory() as td:
-        wav = track(pathlib.Path(td) / "m.wav", sum(b for _, b in BARS) * 4, starts[1:], a.music, [starts[2] + 3 + j for j in range(g["w"])], (starts[4], starts[4] + 7), BPM)
-        film(html, sum(b for _, b in BARS) * BAR, out.with_suffix(".mp4"), wav)
+    film(html, sum(b for _, b in BARS) * BAR, out.with_suffix(".mp4"), a.audio)
     print("wrote", out.with_suffix(".mp4"))
 
 

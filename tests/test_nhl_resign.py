@@ -64,7 +64,7 @@ def test_contract_table_shows_one_price():
     now = dict(d, start=2021, years=6, aav=9.0, end=2027, age=28)
     comp = dict(name="Evan Bouchard", summer=2025, signed=2025, start=2025, years=4, aav=10.5, share=.11, today=12.5, season=2027, age=25.7, rank=8)
     F = dict(contract=dict(cap_now=104.0, now=now, next=d, model=MODEL, comps=[comp] * 4)); t = card.deal(F)
-    assert "8 x $20.4M" in t and "7 x $15.60M" in t and "UFA at 28" in t and "range" not in t and " to $" not in t
+    assert "8 x $20.4M" in t and "7 x $15.60M" in card.spot(F) and "Our price when he signed" in card.spot(F) and "UFA at 28" in t and "range" not in t and " to $" not in t
     t = card.likes(F); assert "Bouchard</b>, 25, 11.0% of cap" in t and "font-size:14.0px" in t and "Signed 2025</span><b>4 x $10.5M" in t and "2027-28 value</span><b>4 x $12.5M" in t and "2026-27 value</span><b>4 x $11.4M" in t
     assert "table" not in card.deal(dict(contract=dict(cap_now=104.0, now=None, next=None, model=None, comps=[])))
 
@@ -115,5 +115,6 @@ def test_worth_is_separate_from_likely_pay():
     k = resign.estimate(8476453, "R", 2027); assert k["worth"] > k["market"] and k["aav"] > k["market"] and k["refused"] == 15.0
     assert resign.estimate(8476883, "G", 2028)["worth"] is None
     D = dict(cap_now=104.0, now=dict(start=2019, years=8, aav=9.5, ufa=True, age=34), next=None, model=dict(k, worth_now=16.4))
-    t = card.deal(dict(contract=D)); assert "Worth at 27" in t and f"About ${k['worth']:.0f}M" in t and "About $16M" in t and "Likely pay" in t
-    D["model"] = dict(k, worth=None, worth_now=None); assert "Worth" not in card.deal(dict(contract=D))
+    F = dict(contract=D); t = card.spot(F); assert "What he is worth" in t and f"About ${k['worth']:.0f}M" in t and "about $16M at this season" in t
+    assert "What we think he gets" in t and "6 x $16.68M" in t and "2027 to 2033" in t and "Worth" not in card.deal(F)
+    D["model"] = dict(k, worth=None, worth_now=None); assert "worth" not in card.spot(F) and "What we think he gets" in card.spot(F)

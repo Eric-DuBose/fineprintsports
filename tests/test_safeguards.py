@@ -212,3 +212,14 @@ def test_every_posting_workflow_is_in_the_daily_check():
     for f in FLOWS:
         t = f.read_text(); name = re.search(r"^name: (.+)$", t, re.M)[1].lower()
         if "environment: social-post" in t and "schedule:" in t: assert any(w in name for w in words), name
+
+
+def test_watch_runs_before_last_nights_standings_exist(monkeypatch):
+    """Dec 26 2026: after midnight the standings file for yesterday isn't written yet, and 17 watch runs failed on it."""
+    import preview_thread as T
+    day = dt.date(2026, 12, 26)
+    def missing(*a, **k):
+        raise FileNotFoundError("data/standings_2026-12-25.csv")
+    monkeypatch.setattr(T, "full_games", missing)
+    games = watch.nhl_games(day)
+    assert games and all(("x" in w) == bool(set(who.split(" at ")) & T.ALWAYS_FULL) for _, who, _, w in games)

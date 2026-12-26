@@ -1,5 +1,5 @@
-"""Four phone cards for an NFL game recap. DRAFT: nothing posts these until Eric approves them.
-In order: the score and the biggest play, how it swung, who won it, deserve to win. `from_recap` reads the names nfl/recap.py has
+"""Phone card options for an NFL game recap, one per section of the full page. DRAFT: nothing posts these until Eric picks.
+ `from_recap` reads the names nfl/recap.py has
 after it builds the full page, so the numbers always agree. Card 1 has to read in a phone feed without a tap (Dec 25 2026: a
 reader said the full page had "too much in one place").
 """
@@ -29,6 +29,16 @@ h1.t{font-size:34px;margin:12px 0 6px}
 .vd{font:700 26px/1.3 Inter;margin:4px 0 12px}
 .un{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid #1A161230;flex:1;font:700 21px/1.25 Inter}
 .un b{font:800 34px Inter;white-space:nowrap}.un small{display:block;font:600 16px Inter;color:#4A4239}
+.ls{width:100%;border-collapse:collapse;font:700 24px Inter;margin:8px 0 4px}.ls th{font:700 16px Inter;color:#4A4239;text-align:right}.ls td{text-align:right;padding:4px 0;border-bottom:1px solid #1A161230}.ls td:first-child,.ls th:first-child{text-align:left}
+.hr{display:grid;grid-template-columns:118px 1fr;align-items:center;gap:12px;border-bottom:1px solid #1A161230;flex:1}.hr b{font:800 44px Inter;letter-spacing:-.02em;white-space:nowrap}.hr span{font:800 18px/1.25 Inter}.hr small{display:block;font:500 17px Inter}
+.rg{width:100%;border-collapse:collapse;font:700 19px Inter;font-variant-numeric:tabular-nums;margin-top:6px}.rg th{text-align:left;font:800 17px Inter;white-space:nowrap;padding:0}.rg th.c{text-align:center;font:700 16px Inter;color:#4A4239;padding-bottom:6px}.rg tr:first-child th:first-child{color:#4A4239}.rg td{text-align:center;height:52px;border-bottom:1px solid #1A161220}
+.mfin{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin-top:16px}.mfk{font:800 17px Inter;letter-spacing:.08em}.mfs{color:#F4EFE6;font:800 26px Inter;padding:6px 14px;border-radius:6px}.rgn{font:500 17px/1.35 Inter;margin-top:12px}
+.qh{font:800 16px Inter;color:#B4361B;letter-spacing:.08em;border-bottom:2px solid #1A1612;margin-top:4px}
+.dv{display:flex;align-items:center;gap:8px;flex:1;min-height:0;font:700 16px Inter}.dv span{padding:0 7px;border-radius:4px;white-space:nowrap;line-height:21px}
+.ra{border-top:2px solid #1A161240;padding-top:10px;flex:1}.ra .h{display:flex;justify-content:space-between;align-items:baseline;font:800 18px Inter;letter-spacing:.06em}.ra .h b{font:800 40px Inter;letter-spacing:-.01em}.ra p{margin:2px 0 0;font:500 20px/1.3 Inter}
+.mu{display:grid;grid-template-columns:1fr 84px 1fr;gap:6px;align-items:center;border-bottom:1px solid #1A161230;flex:1}.mu b{display:block;font:800 18px Inter;white-space:nowrap}.mu small{display:block;font:500 16px/1.2 Inter}
+.mu .m{text-align:center}.mu .m i{display:block;font:800 16px Inter;font-style:normal}.mu .m em{display:inline-block;font:800 17px Inter;font-style:normal;color:#F4EFE6;border-radius:11px;padding:1px 9px;white-space:nowrap}.mu>span:last-child{text-align:right}
+.vb{flex:1;border-top:2px solid #1A161240;padding-top:8px}.vb .t{display:flex;justify-content:space-between;align-items:center;font:800 21px Inter}.vb .t b{font:800 40px Inter}.vb .r{display:flex;justify-content:space-between;font:700 18px Inter;padding:2px 0}
 """
 
 
@@ -89,14 +99,44 @@ def cards(d):
                     f"{final}. Player of the game: {p['name']}, {p['line']}, {p['share']}. "
                     + " ".join(f"{nick[t]}: " + "; ".join(f"{r['name']} {r['share']}" for r in d["players"][t]) + "." for t in (W, L))))
 
+    head = lambda t: f'<h1 class="t">{t}</h1>'
+    if d.get("hero"):
+        q = d["quarters"]; th = "".join(f"<th>{i if i < 5 else 'OT'}</th>" for i in range(1, len(q[W]) + 1))
+        ls = f'<table class="ls"><tr><th></th>{th}<th>Final</th></tr>' + "".join(
+            f'<tr style="color:{col[t]}"><td>{esc(nick[t])}</td>' + "".join(f"<td>{v}</td>" for v in q[t]) + f"<td><b>{sc[t]}</b></td></tr>" for t in (W, L)) + "</table>"
+        hr = "".join(f'<div class="hr"><b style="color:{col[t]}">{n}</b><span>{esc(k)}<small>{esc(x)}</small></span></div>' for n, k, x, t in d["hero"])
+        out.append(("numbers", mk(f'{head("By the numbers")}{ls}<div class="cap" style="font-size:17px;margin:0 0 6px">{d["line"]}</div><div style="display:flex;flex-direction:column;flex:1">{hr}</div>',
+                                  f"Week {d['week']}"), f"{final}. " + " ".join(f"{k}: {n}. {x}." for n, k, x, t in d["hero"])))
+    if d.get("grid"):
+        fav = W if d["dtw"] >= .5 else L
+        out.append(("grid", mk(f'{head("Deserve to win")}<div class="big" style="color:{col[fav]};font-size:44px">{esc(nick[fav])} {round(max(d["dtw"], 1 - d["dtw"]) * 100)}%</div>{d["grid"]}',
+                               "Our own model"), f"{final}. Deserve to win grid: replayed finals by winning margin and total points."))
+    if d.get("drives"):
+        row = lambda x: (("" if not x["first"] else f'<div class="qh">{"Q" + str(x["q"]) if x["q"] < 5 else "OT"}</div>')
+                         + f'<div class="dv">{logo("nfl", x["team"], 30, 24)}<span style="{x["css"]}">{x["text"]}</span><b style="margin-left:auto">{x["score"]}</b></div>')
+        half = lambda xs: '<div style="display:flex;flex-direction:column">' + "".join(row(x) for x in xs) + "</div>"
+        body = half([x for x in d["drives"] if x["q"] <= 2]) + half([x for x in d["drives"] if x["q"] > 2])
+        out.append(("drives", mk(f'{head("Drive by drive")}<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;flex:1">{body}</div>', f"In order. Scores: {nick[W]} first"),
+                    f"{final}. Every drive in order. " + "; ".join(f"{nick[x['team']]} {x['text']}" for x in d["drives"]) + "."))
+    if d.get("rare"):
+        ra = "".join(f'<div class="ra"><div class="h"><span>{esc(a)}</span><b style="color:{col[W]}">{esc(b)}</b></div><p>{esc(c)}</p></div>' for a, b, c in d["rare"])
+        out.append(("rare", mk(f'{head("How rare")}<div style="display:flex;flex-direction:column;flex:1;gap:6px">{ra}</div>', f"Against {d['ngames']:,} games since 2022"),
+                    f"{final}. " + " ".join(c for a, b, c in d["rare"])))
+    if d.get("matchups"):
+        mu = ""
+        for m in d["matchups"]:
+            a, b = m[W], m[L]; diff = a[2] - b[2]; wn = W if diff > 0 else L
+            mu += (f'<div class="mu"><span style="color:{col[W]}"><b>{esc(a[0])}</b><small style="color:{INK}">{esc(a[1])}</small></span>'
+                   f'<span class="m"><i>{m["pos"]}</i><em style="background:{col[wn]}">{"◀ " if wn == W else ""}{abs(diff):.1f}{" ▶" if wn == L else ""}</em></span>'
+                   f'<span style="color:{col[L]}"><b>{esc(b[0])}</b><small style="color:{INK}">{esc(b[1])}</small></span></div>')
+        out.append(("matchups", mk(f'{head("The matchups")}<div style="display:flex;flex-direction:column;flex:1">{mu}</div>', "Edge in expected points added"),
+                    f"{final}. Position matchups. " + " ".join(f"{m['pos']}: {m[W][0]} against {m[L][0]}." for m in d["matchups"])))
     if d.get("units"):
-        fav = W if d["dtw"] >= .5 else L; share = round(max(d["dtw"], 1 - d["dtw"]) * 100)
-        un = "".join(f'<div class="un"><span>{esc(u["label"])}<small>{esc(u["note"])}</small></span><b style="color:{col[u["team"]]}">{u["value"]}</b></div>' for u in d["units"])
-        out.append(("deserve", mk(
-            f'<h1 class="t">Who deserved it</h1><div class="big" style="color:{col[fav]}">{esc(nick[fav])} {share}%</div>'
-            f'<div class="cap" style="margin:0 0 16px">of replays of the same plays won by the {esc(nick[fav])}</div><div class="vd">{esc(d["verdict"])}</div>'
-            f'<div style="display:flex;flex-direction:column;flex:1">{un}</div>', "Points vs. an average team"),
-            f"{final}. Deserve to win: {nick[fav]} {share}%. {d['verdict']} " + " ".join(f"{u['label']}: {u['value']} {u['note']}." for u in d["units"])))
+        vb = "".join(f'<div class="vb"><div class="t"><span>{esc(u["label"])}</span><b style="color:{col[u["team"]]}">{u["value"]}</b></div>'
+                     f'<div class="cap" style="font-size:16px;margin:0">{esc(u["note"])}</div>'
+                     + "".join(f'<div class="r"><span style="color:{col[t]}">{esc(n)}</span><span>{v}</span></div>' for t, n, v in u.get("ranks", [])) + "</div>" for u in d["units"])
+        out.append(("verdict", mk(f'{head("The verdict")}<div class="vd" style="margin-bottom:8px">{esc(d["verdict"])}</div><div style="display:flex;flex-direction:column;flex:1;gap:8px">{vb}</div>',
+                                  "Season rank, arrow: last 4 games"), f"{final}. {d['verdict']} " + " ".join(f"{u['label']}: {u['value']}, {u['note']}." for u in d["units"])))
     return out
 
 
@@ -134,7 +174,30 @@ def from_recap(R):
     units = [{"label": f"{nick[t]} with the ball", "note": "points vs. an average offense", "team": t, "value": R["z0"](RP["u"][t, "ball"], 1)} for t in (W, L)]
     st = HOME if RP["st"] >= 0 else R["AWAY"]
     units.append({"label": "Special teams", "note": f"points of edge to the {nick[st]}", "team": st, "value": R["z0"](abs(RP["st"]), 1)})
-    return {"week": int(R["gm"].week), "win": W, "lose": L, "nick": nick, "col": col, "sc": R["SC"], "rec": {t: R["rec"](t) for t in (W, L)},
+    for u, t in zip(units, (W, L)):
+        o = R["OPP"][t]; u["ranks"] = [(t, f"{nick[t]} offense", R["_tr"]("OFFENSE", t)), (o, f"{nick[o]} defense", R["_tr"]("DEFENSE", o))]
+    units[2]["ranks"] = [(t, f"{nick[t]} special teams", R["_tr"]("SPECIAL TEAMS", t)) for t in (W, L)]
+    yd = g[g.fixed_drive.notna() & g.play_type.isin(["pass", "run"]) & (g.posteam == g.groupby("fixed_drive").posteam.transform("first"))].groupby("fixed_drive").yards_gained.sum()
+    qf = g[g.fixed_drive.notna()].groupby("fixed_drive").qtr.min()
+    sc_ = g[g.total_home_score.notna()].groupby("fixed_drive")[["total_home_score", "total_away_score"]].max()
+    drives, last_q, prev = [], 0, (0, 0)
+    for r in R["dr"][R["dr"].res.notna()].itertuples():
+        code = R["RM"].get(r.res, ("?", "?", 0))[1]
+        lab = {"TD": "TD", "FG": "FG", "P": "Punt", "TO": "INT" if r.to_int == 1 else "Fumble" if r.to_fum == 1 else "Turnover", "D": "Stopped on 4th", "MF": "Missed FG", "H": "Half ends", "S": "Safety"}.get(code, r.res)
+        css = (f"background:{col[r.team]};color:#F4EFE6;font-weight:800" if code in ("TD", "FG") else "color:#B4361B;border:1.5px solid #B4361B" if code in ("TO", "D", "MF", "S") else "color:#4A4239")
+        score = ""
+        if r.fixed_drive in sc_.index:
+            h_, a_ = (int(v) for v in sc_.loc[r.fixed_drive])
+            if (h_, a_) != prev:
+                score, prev = (f"{h_}-{a_}" if home else f"{a_}-{h_}"), (h_, a_)   # winner's points first
+        q = min(int(qf.get(r.fixed_drive, 4)), 5); y = int(yd.get(r.fixed_drive, 0))
+        drives.append({"team": r.team, "text": f"{lab} · {str(y).replace('-', '−')} yds", "css": css, "score": score, "q": q, "first": q != last_q}); last_q = q
+    rare = [(lab, f"Top {max(1, round(share * 100))}%" if share < .5 else "Typical", sent) for lab, share, _, _, _, sent in R["cands"]]
+    matchups = [dict(pos=p, **m) for p, m in R["rows"]]
+    import re
+    line = re.sub(r"</?b>", "", R["vline"]).split(" · ")[0]
+    return {"hero": [(n, k, x, c) for n, k, x, c in R["hero"][:4]], "quarters": R["qsc"], "line": line, "grid": R["replay_grid"](),
+            "drives": drives, "rare": rare, "ngames": len(R["GT"]), "matchups": matchups, "week": int(R["gm"].week), "win": W, "lose": L, "nick": nick, "col": col, "sc": R["SC"], "rec": {t: R["rec"](t) for t in (W, L)},
             "big": big, "plays": plays, "series": series, "end": end,
             "potg": {"name": potg["name"], "team": potg.team, "line": R["potg_stat"], "share": sg(potg.wpa * 50, 0) + "%"},
             "players": {t: top(t) for t in (W, L)}, "dtw": float(R["DW"]), "verdict": R["auto_head"], "units": units}

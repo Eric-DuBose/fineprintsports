@@ -1,0 +1,12 @@
+{
+  "x": "https://x.com/i/status/2136626048486011014",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5jvgofeqb23",
+  "updated_at": "2026-12-26T00:52:02.920312+00:00",
+  "copy_editor": {
+    "verdict": "PASS",
+    "problems": [],
+    "before": "Christmas wishes for the Pacific Division are live.\n\nAnaheim has the NHL's best power play and a 31-goal scorer, and is 18-18-3. Part 4 gets into why, then grades all 32 teams, from Carolina's A+ to Vancouver's F.\n\n#FlyTogether #NHL",
+    "after": "Christmas wishes for the Pacific Division are live.\n\nAnaheim has the NHL's best power play and a 31-goal scorer, and is 18-18-3. Part 4 gets into why, then grades all 32 teams, from Carolina's A+ to Vancouver's F.\n\n#FlyTogether #NHL",
+    "model": "claude-sonnet-5-6"
+  }
+}

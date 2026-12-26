@@ -11,9 +11,9 @@ import numpy as np
 SR = 48000
 LEAD, TAIL = .15, 1.8          # silence before the first word and after the last
 PRE, POST = .12, .15           # kept around every cut: no clipped words, and some of the breath stays
-# The Dec 26 take is dull above 1 kHz, so the top is lifted a little. Kept light on purpose: heavy levelling and de-essing on the first cut
+# Eric's Dec 26 takes are 15 to 20 dB down above 1 kHz, so the top is lifted. The levelling is light on purpose: heavy levelling and de-essing on the first cut
 # took about a third off the gap between Eric's loud and quiet words, and a listener took it for AI (Dec 26).
-CHAIN = "highpass=f=70,equalizer=f=350:t=q:w=0.9:g=-2,highshelf=f=2000:g=5,acompressor=threshold=-18dB:ratio=1.6:attack=20:release=250"
+CHAIN = "highpass=f=70,equalizer=f=350:t=q:w=0.9:g=-2,highshelf=f=1500:g=8,acompressor=threshold=-18dB:ratio=1.6:attack=20:release=250"
 ROOM = 10 ** (-62 / 20)        # faint room tone, so the pauses never drop to dead silence
 LOUD, PEAK = -15, -1.5
 

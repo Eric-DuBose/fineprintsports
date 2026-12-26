@@ -1,0 +1,67 @@
+{
+ "game_id": 2026020604,
+ "date": "2026-12-26",
+ "game": "TOR@MTL",
+ "platforms": [
+  "bluesky"
+ ],
+ "start_utc": "2026-12-27 00:00:00+00:00",
+ "gotn": false,
+ "posts": [
+  {
+   "png": "out/preview/2026-12-26_TOR_at_MTL/cards/pick_1.png",
+   "alt": "Toronto 12-21-6 at Montreal 18-12-8. Modeled winner: Montreal, 65.7%. Projected final, one simulated game our pick wins: Montreal 4-1. Grid of every final score per 100 simulated games.",
+   "text": "Maple Leafs at Canadiens, 7 PM ET in Montreal. Toronto has 1 win in its last 10 games. Montreal has points in 5 straight and would move into 3rd in the Atlantic with a win and a Tampa Bay regulation loss.\n#LeafsForever #GoHabsGo #NHL",
+   "text_bsky": "Maple Leafs at Canadiens, 7 PM ET in Montreal. Toronto has 1 win in its last 10 games. Montreal has points in 5 straight and would move into 3rd in the Atlantic with a win and a Tampa Bay regulation loss.\n#LeafsForever #GoHabsGo #NHL",
+   "more": [
+    [
+     "out/preview/2026-12-26_TOR_at_MTL/cards/little_1.png",
+     "This season, Toronto then Montreal, with league rank. 1st-period goal margin: -9 (27th), +12 (4th); 3rd-period goal margin: -5 (19th), -17 (31st); Record in one-goal games: 5-10-6 (31st), 9-5-8 (22nd); Record allowing first: 6-15-2 (26th), 9-8-4 (5th); Time spent trailing: 41% (26th), 23% (4th); Losses after leading: 14 (31st), 11 (26th); Home record: 6-14-2 (31st), 6-8-4 (29th); Road record: 6-7-4 (23rd), 11-4-4 (4th)."
+    ],
+    [
+     "out/preview/2026-12-26_TOR_at_MTL/cards/ladder_1.png",
+     "League rank of 32, Toronto then Montreal. Shots: 49.3% (19th), 52.1% (10th); Chances: 47.2% (26th), 51.2% (12th); Best chances: 46.5% (22nd), 50.8% (16th); Goals: 45.0% (28th), 53.5% (8th); Power play: 24.5% (10th), 16.7% (30th); Penalty kill: 79.1% (12th), 77.2% (17th); Goals saved: -1.4 (19th), +5.6 (10th)."
+    ],
+    [
+     "out/preview/2026-12-26_TOR_at_MTL/cards/goalies_1.png",
+     "The goalies. Expected starters, not confirmed. Anthony Stolarz, Toronto: save percentage 0.906, +2.9 goals saved vs. expected (26th of 64), +2.3 over the last 10 games. Jakub Dobes, Montreal: save percentage 0.872, -4.1 goals saved vs. expected (49th of 64), +2.5 over the last 10 games."
+    ]
+   ]
+  }
+ ],
+ "built_utc": "2026-12-26T21:51:25.327667+00:00",
+ "status": "auto",
+ "needs_review": [],
+ "facts": {
+  "pick": "MTL 66%",
+  "final": "4-1",
+  "model": "v3.1"
+ },
+ "copy": {
+  "day": "Sat Dec 26",
+  "when": "Tonight · 7:00 PM ET · Montreal · ESPN+",
+  "headline_card": "Toronto has 1 win in its last 10 games",
+  "v2_pick_line": "The Maple Leafs scored 18 goals in those games. They are 14 points behind Montreal, which won both meetings in Toronto this season.",
+  "little_keys": [
+   "p1_diff",
+   "p3_diff",
+   "one_goal",
+   "win_allowing_first",
+   "trail_pct",
+   "blown_leads",
+   "home",
+   "road"
+  ],
+  "v2_little_title": "Montreal is +12 in first periods",
+  "v2_little_line": "Toronto is -9. Montreal's trouble comes late: it is -17 in third periods, 31st in the league.",
+  "v2_ladder_title": "Toronto is getting outscored at 5-on-5",
+  "v2_ladder_line": "The Maple Leafs rank 28th in their share of 5-on-5 goals and 26th in their share of chances. Montreal is 8th and 12th.",
+  "v2_goalies_title": "Stolarz has had a better season than Dobes",
+  "post": {
+   "text": "Maple Leafs at Canadiens, 7 PM ET in Montreal. Toronto has 1 win in its last 10 games. Montreal has points in 5 straight and would move into 3rd in the Atlantic with a win and a Tampa Bay regulation loss.",
+   "text_bsky": "Maple Leafs at Canadiens, 7 PM ET in Montreal. Toronto has 1 win in its last 10 games. Montreal has points in 5 straight and would move into 3rd in the Atlantic with a win and a Tampa Bay regulation loss."
+  },
+  "hashtags": "#LeafsForever #GoHabsGo",
+  "written_by": "claude-sonnet-5-6"
+ }
+}

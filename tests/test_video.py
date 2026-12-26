@@ -58,9 +58,23 @@ def test_replay_video_counts_real_replays():
     root = pathlib.Path(__file__).resolve().parents[1]
     g = v.load(root / "graphics/nhl/recaps/2026-12-22/2026020598.json")
     d = json.loads((root / "visual/video/data/replay_2026020598.json").read_text())
+    g["easy"], g["hard"] = v.examples(root / "graphics/nhl/recaps/2026-12-22/2026020598.json", g["L"])
+    assert (g["easy"], g["hard"]) == (("Foligno", "Wild", 1, 86), ("Bogosian", "Wild", 69, 1))
     r = v.replays(d, "26", "30")
     assert v.check(g, d, r) == []
     assert (r[:, 0] >= 9).sum() == 6 and v.pace(10)[-1] == v.N
     html = v.page(g, d, r, "Tuesday, Dec 22")
-    assert '"nights": 14320' in html and "79 of 100" in html and "Kings score 2." in html
+    assert '"nights": 14320' in html and ">79%</b><b>21%</b>" in html and "Kings score 2." in html
     assert "one of the four least likely nights" in v.check(g, {**d, "rank": 5}, r)
+
+
+def test_oilers_video_refuses_a_stale_story():
+    import json
+    from visual.video import chances_rank as v
+    d = json.loads((pathlib.Path(__file__).resolve().parents[1] / "visual/video/data/chances_EDM.json").read_text())
+    assert v.check(d) == []
+    html = v.page(d)
+    assert ">2nd<" in html and "Out in the first round." in html and html.count('class="t') >= 32
+    for t in d["teams"]:
+        if t["team"] == "EDM": t["xrank"] = 9
+    assert v.check(d) == ["middle of the pack on chances"]

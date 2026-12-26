@@ -19,12 +19,12 @@ Format:
 ---
 
 ## 2026-12-26 · NHL re-sign cost, new model v1 · PR 243
-- Change: a new model prices a player's next contract (per year, length, range) from 467 signings since 2024, his recent
+- Change: a new model prices a player's next contract (per year, length, range) from 490 signings since 2024, his recent
   play, age and free-agent status, and the projected salary cap.
 - Why: Eric (Dec 25) asked for it on the player card.
-- Evidence: forward test, average miss per skater deal $1.04M on 2025 and $1.28M on 2026, against $2.22M and $2.71M for
-  the median price; goalies $1.17M and $1.07M against $2.06M and $1.54M. Script: nhl/contracts/resign.py --backtest.
-  The future cap path is a requested feature and has not been shown to improve accuracy.
+- Evidence: forward test, average miss per skater deal $0.97M on 2025 and $1.35M on 2026, against $2.29M and $2.79M for
+  the median price; goalies $1.16M and $1.12M against $2.06M and $1.54M. Script: nhl/contracts/resign.py --backtest.
+  Model Reviewer: blocked, then five fixes made (see the paper). The future cap path is a requested feature and has not been shown to improve accuracy.
 - Posts affected: none. Player cards are made on demand and not posted.
 - Rolled back if: the next summer's deals miss by more than the median price does.
 

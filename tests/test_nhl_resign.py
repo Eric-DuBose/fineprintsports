@@ -13,7 +13,7 @@ S = pd.read_csv(ROOT / "nhl/contracts/signings.csv")
 
 
 def test_signings_are_clean():
-    assert not S.duplicated(["player_id", "summer"]).any() and S.years.between(1, 8).all() and S.aav.between(.8, 21).all()
+    assert not S.duplicated(["player_id", "summer"]).any() and (S.signed <= S.start.astype(str) + "-10-31").all() and S.years.between(1, 8).all() and S.aav.between(.8, 21).all()
     assert (S.start - S.summer).isin([0, 1]).all()
     bios = pd.read_csv(ROOT / "nhl/players/data/bios.csv")
     assert S.player_id.isin(bios.dropna(subset=["birth_date"]).player_id).all()
@@ -35,7 +35,12 @@ def test_contract_table_shows_a_signed_next_deal():
     now = dict(d, start=2021, years=6, aav=9.0, end=2027, age=28)
     t = card.deal(dict(contract=dict(cap_now=104.0, now=now, next=d, model=m)))
     assert "$20.4M" in t and "last one" in t and "$12.1M to $22.7M" in t and "UFA at 28" in t
-    assert "Now" not in card.deal(dict(contract=dict(cap_now=104.0, now=None, next=None, model=m)))
+    assert "table" not in card.deal(dict(contract=dict(cap_now=104.0, now=None, next=None, model=None)))
+
+
+def test_card_is_held_without_his_current_deal():
+    F = dict(name="Test Skater", goalie=False, line=dict(gp=10, g=4, a=5), last=[{}] * 10, contract=dict(now=None, next=None, model=None))
+    with pytest.raises(SystemExit, match="not on file"): card.check(F)
 
 
 def test_cells_keep_every_shot():

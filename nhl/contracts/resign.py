@@ -71,8 +71,9 @@ def features(pid, pos, on, start, half, k):
     c = c[c.season // 10000 < this]
     done = int((c.gp >= (30 if pos == "G" else 40)).sum()) + start - this       # seasons of service by the time the deal starts
     f = dict(age=age, a27=max(age - 27, 0), a32=max(age - 32, 0), a36=max(age - 36, 0), ufa=float(age >= 27 or done >= 7),
-             avail=W / sched, career=np.log1p(c.gp.sum()))
+             service=done, avail=W / sched, career=np.log1p(c.gp.sum()))
     if pos == "G":
+        f.pop("a36")                                                           # a handful of deals that late: they taught it that price rises with age
         f.update(gsae=s("gsae") / (W + k), sv=(s("shots_against") - s("goals_against") + .9 * k * 28) / (s("shots_against") + k * 28), st=s("starter") / sched)
         return f
     D = float(pos == "D"); a = AVG["D" if D else "F"]
@@ -94,7 +95,7 @@ def signings():
 @functools.lru_cache(None)
 def table(goalie, half, k):
     S = signings(); S = S[S.pos.eq("G") == goalie]
-    return pd.DataFrame([features(r.player_id, r.pos, f"{r.summer}-07-01", r.start, half, k) for r in S.itertuples()], S.index)
+    return pd.DataFrame([features(r.player_id, r.pos, r.signed, r.start, half, k) for r in S.itertuples()], S.index).drop(columns="service")
 
 
 def learn(X, y, Xe, goalie, l):
@@ -140,25 +141,27 @@ def forward(goalie, flat=False, trend=True):
     return pd.concat(out)
 
 
-def estimate(pid, pos, start, on=None):
-    """The model's price for a new deal starting July 1 of `start`, judged on what he has done up to `on` (default: now)."""
+def estimate(pid, pos, start, on=None, path=None):
+    """The model's price for a new deal starting July 1 of `start`, from his play before `on` and the cap path known then (default: now)."""
+    path = path or NOW
     G = pos == "G"; o = GOALIE if G else SKATER; S = signings(); keep = S.pos.eq("G").eq(G) & (S.player_id != pid); S = S[keep]   # never learns from his own deals
     on = on or (dt.date.fromisoformat(str(CF.league()[0].date.max())) + dt.timedelta(1)).isoformat()
-    Xe = pd.DataFrame([features(pid, pos, on, start, o["half"], o["k"])]); cap = ceiling(start, NOW)
-    v, y = price(table(G, o["half"], o["k"]).loc[S.index], S, Xe, ahead(start, NOW), [cap], G, o["l"])
+    Xe = pd.DataFrame([features(pid, pos, on, start, o["half"], o["k"])]); cap = ceiling(start, path); done = Xe.pop("service")[0]
+    v, y = price(table(G, o["half"], o["k"]).loc[S.index], S, Xe, ahead(start, path), [cap], G, o["l"])
     v = float(v[0]); q = json.loads((HERE / "range.json").read_text())["goalies" if G else "skaters $5M+" if v >= BIG else "skaters under $5M"]
     top = MAX_SHARE * cap
-    return dict(aav=v, lo=max(v * q["lo"], FLOOR), hi=min(v * q["hi"], top), years=int(np.clip(round(float(y[0])), 1, MAX_YEARS)), share=v / cap, cap=cap,
-                start=start, cap_known=start in NOW, age=float(Xe.age[0]), ufa=bool(Xe.ufa[0]), ufa_end=bool(Xe.ufa[0]) or float(Xe.age[0]) + round(float(y[0])) >= 27)
+    years = int(np.clip(round(float(y[0])), 1, MAX_YEARS)); age = float(Xe.age[0])
+    return dict(aav=v, lo=max(v * q["lo"], FLOOR), hi=min(v * q["hi"], top), years=years, share=v / cap, cap=cap, start=start, cap_known=start in path,
+                age=age, ufa=bool(Xe.ufa[0]), ufa_end=bool(age + years >= 27 or done + years >= 7))
 
 
 def contract(pid, pos, season):
     """Deals on file for a player (contracts.csv, then signings.csv) and the model's price for his next one. season = the starting year now.
 
-    now: the deal he is on, or None if nobody has entered it. next: a signed deal that has not started. model: the next deal's price,
-    or the one after this season when we do not know when his deal ends."""
+    now: the deal he is on. next: a signed deal that has not started. model: the price of his next deal; when that one is already
+    signed, the price on the day he signed it. All None when nobody has entered his current deal, because then we don't know when it ends."""
     A = pd.read_csv(HERE / "contracts.csv"); B = signings()
-    rows = [dict(start=int(r.start), years=int(r.years), aav=float(r.aav)) for d in (B, A) for r in d[d.player_id == pid].itertuples()]
+    rows = [dict(start=int(r.start), years=int(r.years), aav=float(r.aav), signed=r.signed, summer=getattr(r, "summer", None)) for d in (B, A) for r in d[d.player_id == pid].itertuples()]
     deals = list({d["start"]: d for d in rows}.values())
     for d in deals:
         d["end"] = d["start"] + d["years"]                                     # the summer it runs out
@@ -166,7 +169,9 @@ def contract(pid, pos, season):
         f = features(pid, pos, f"{season}-10-01", d["end"], 365, 40); d["age"], d["ufa"] = int(f["age"]), bool(f["ufa"])
     now = max((d for d in deals if d["start"] <= season < d["end"]), key=lambda d: d["start"], default=None)
     nxt = min((d for d in deals if d["start"] > season), key=lambda d: d["start"], default=None)
-    return dict(cap_now=ceiling(season, NOW), now=now, next=nxt, model=estimate(pid, pos, nxt["start"] if nxt else now["end"] if now else season + 1))
+    if not now: return dict(cap_now=ceiling(season, NOW), now=None, next=nxt, model=None)
+    m = estimate(pid, pos, nxt["start"], nxt["signed"], KNOWN[nxt["summer"]]) if nxt and nxt["summer"] in KNOWN else estimate(pid, pos, nxt["start"] if nxt else now["end"])
+    return dict(cap_now=ceiling(season, NOW), now=now, next=nxt, model=m)
 
 
 def backtest():
@@ -186,8 +191,9 @@ def backtest():
         for n, g in alt.items():
             d = (mean(g) - mean(f)).values; b = [rng.choice(d, len(d)).mean() for _ in range(4000)]
             print(f"  against {n}: average miss {mean(g).mean():.3f} -> {mean(f).mean():.3f}M, gain {d.mean():+.3f} [{np.quantile(b, .025):+.3f}, {np.quantile(b, .975):+.3f}]")
-        a = r[f.summer == 2025].quantile([.1, .9]); z = r[f.summer == 2026]
-        print(f"  range from 2025 alone covers {((z >= a[.1]) & (z <= a[.9])).mean():.0%} of 2026")
+        for band, i in ({"goalies": f.est > 0} if G else {"skaters under $5M": f.est < BIG, "skaters $5M+": f.est >= BIG}).items():
+            a, z = r[i & (f.summer == 2025)].quantile([.1, .9]), r[i & (f.summer == 2026)]
+            print(f"  {band}: a range set on 2025 holds {((z >= a[.1]) & (z <= a[.9])).mean():.0%} of {len(z)} deals in 2026, {(z > a[.9]).mean():.0%} above")
     (HERE / "range.json").write_text(json.dumps(out, indent=1) + "\n")
 
 

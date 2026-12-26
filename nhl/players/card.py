@@ -125,12 +125,14 @@ span = lambda a, n: CF.season_name(a * 10000 + a + 1) if n == 1 else f"{CF.seaso
 
 def deal(F):
     """The contract table: the deal he is on, the next one if it is signed, and what the model says the next one should cost."""
-    D = F["contract"]; now, nxt, m = D["now"], D["next"], D["model"]; cols = []
+    D = F["contract"]
+    if not D["model"]: return "<div></div>"                                     # the website can show a player whose deal is not on file; a card is held
+    now, nxt, m = D["now"], D["next"], D["model"]; cols = []
     cur = CF.CUR // 10000
     end = lambda d: (f"July {d['end']}", f"{'UFA' if d['ufa'] else 'RFA'} at {d['age']}")
     if now: cols.append(("Now", money(now["aav"]), "", f"{now['aav'] / D['cap_now']:.1%}", money(D["cap_now"]), f"{now['years']}, " + ("last one" if now["end"] - cur == 1 else f"{now['end'] - cur} left"), *end(now)))
     if nxt: cols.append(("Next deal,<br>signed", money(nxt["aav"]), "", f"{nxt['share']:.1%}", money(nxt["cap"]), f"{nxt['years']} from {nxt['start']}", *end(nxt)))
-    cols.append(("Model price,<br>that deal" if nxt else "Model: cost<br>to re-sign", f"${m['aav']:.1f}M", f"${m['lo']:.1f}M to ${m['hi']:.1f}M", f"{m['share']:.1%}", f"${m['cap']:.1f}M", f"{m['years']} from {m['start']}", f"July {m['start'] + m['years']}", f"{'UFA' if m['ufa_end'] else 'RFA'} at {int(m['age'] + m['years'])}"))
+    cols.append(("Model price<br>at signing" if nxt else "Model: cost<br>to re-sign", f"${m['aav']:.1f}M", f"${m['lo']:.1f}M to ${m['hi']:.1f}M", f"{m['share']:.1%}", f"${m['cap']:.1f}M", f"{m['years']} from {m['start']}", f"July {m['start'] + m['years']}", f"{'UFA' if m['ufa_end'] else 'RFA'} at {int(m['age'] + m['years'])}"))
     rows = ["Per year", "Likely range", "Share of cap", "Salary cap", "Years", "Ends", "Then"]
     h = "<th>Contract</th>" + "".join(f"<th>{x[0]}</th>" for x in cols)
     b = "".join(f'<tr class="{"" if i else "pay"}"><td>{r}</td>' + "".join(f"<td>{x[i + 1]}</td>" for x in cols) + "</tr>" for i, r in enumerate(rows))
@@ -243,8 +245,8 @@ def ten(F):
 
 def fine(F):
     G = F["goalie"]
-    return ("<b>Contract model</b>: priced from about 470 deals signed since 2024 and the projected salary cap. About 8 in 10 past deals landed inside the likely range. "
-            + ("Few goalies sign each summer, so their range is wide. " if G else "Star deals have usually come in above the estimate. ")
+    return ("<b>Contract model</b>: priced from 490 deals signed since 2024 and the projected salary cap. Tested on 2026, 6 in 10 deals landed in the likely range. "
+            + ("Few goalies sign each summer, so their range is wide. " if G else "Star deals often cost more than it says. ")
             + "<b>Expected goals</b>: what an average shooter scores on the same shots. Empty-net shots are left out. "
             + (f"<b>Best chances</b>: shots with a {CF.HQ:.0%} or better chance to score. Goals saved above expected barely carries over from one season to the next. " if G else
                "Finishing above it mostly doesn't carry over from one season to the next. ")
@@ -282,6 +284,7 @@ def check(F):
         if F["goalie"] and abs(o["sv_pct"] - L["svp"]) > .0006: bad.append(f"save % {L['svp']:.4f}, NHL has {o['sv_pct']}")
         if not F["goalie"] and (o["goals"], o["assists"]) != (L["g"], L["a"]): bad.append(f"goals and assists {L['g']:.0f}, {L['a']:.0f}, NHL has {o['goals']}, {o['assists']}")
     if len(F["last"]) < min(10, L["gp"]): bad.append("last-10 games are missing")
+    if "contract" in F and not F["contract"]["now"]: bad.append("his current deal is not on file. Look it up in a news story and add it to nhl/contracts/contracts.csv")
     if bad: raise SystemExit(f"{F['name']}: " + "; ".join(bad))
 
 

@@ -13,6 +13,7 @@ Actions artifacts by `.github/workflows/data-pull.yml`, never committed.
 | Source | Used for | License / terms | Credit line |
 |---|---|---|---|
 | NHL public API (api-web.nhle.com) | all NHL play-by-play, lineups, standings | no published license; public endpoints, light use | "Data: NHL" |
+| NHL season totals and birth dates since 2005-06 (api-web.nhle.com club-stats and rosters, `nhl/contracts/seasons.csv.gz`) | how players decline and leave the league, for the re-sign model | NHL public API, as above; one pull, light use | "Data: NHL" |
 | nflverse (nflverse-data releases, nfldata games.csv) | NFL play-by-play, team stats, schedule, closing spreads, totals and moneylines | CC-BY-4.0 | "Data: nflverse" |
 | SportsDataverse / hoopR releases (ESPN box scores and play-by-play) | NBA history, ESPN's posted spread for the market benchmark | repo MIT; underlying data is ESPN's public feed | "Data: ESPN" |
 

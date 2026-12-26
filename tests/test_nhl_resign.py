@@ -141,6 +141,6 @@ def test_no_price_for_a_player_likely_gone():
     age = [later.still(later.spot(100, "D"), 1., a, 3) for a in (26, 32, 36, 39)]; assert age == sorted(age, reverse=True) and age[0] > .7 and age[-1] < .3
     assert later.still(later.spot(10, "F"), 0., 35, 2) > later.still(later.spot(300, "F"), 0., 35, 2) and later.change(0., 0., 33, 0.) == 0
     m = dict(MODEL, still=.11, age=40.1, start=2029); F = lambda m: dict(goalie=False, pos="D", group="defensemen", contract=dict(now=dict(aav=4.1), next=None, comps=[], model=m))
-    s, f = card.spot(F(m)), card.fine(F(m)); assert "Likely out of the NHL" in s and "11% chance he plays at 40" in s and "$" not in s and "retired" not in (s + f) and "Typical miss" not in f and "does not count his contract" in f
+    s, f = card.spot(F(m)), card.fine(F(m)); assert "Likely out of the NHL" in s and "11% chance he plays at 40" in s and "$" not in s and "retired" not in (s + f) and "Typical miss" not in f and "The chance ignores his contract" in f
     near = card.spot(F(dict(m, still=.55))); assert "55% chance he plays" in near and "$" in near
     assert "chance" not in card.spot(F(dict(m, still=.8)))

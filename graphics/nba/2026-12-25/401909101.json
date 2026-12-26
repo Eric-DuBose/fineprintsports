@@ -38,22 +38,22 @@
    8
   ],
   "four_factors": {
-   "efg": 3.943647447497517,
-   "tovr": 5.666169931656666,
-   "orbr": 1.565810145939121,
-   "ftr": -0.1792727399304842
+   "efg": 3.9479686969392236,
+   "tovr": 5.684091672158079,
+   "orbr": 1.567274468053112,
+   "ftr": -0.18033772372951543
   },
   "fine_print_margin": {
    "team": "DEN",
    "points": 4.3
   },
   "luck3": {
-   "GS": -7.805699709737004,
-   "DEN": -7.395109508312077
+   "GS": -7.779903888160767,
+   "DEN": -7.373088685015288
   },
   "luckft": {
-   "GS": -1.3880032961196989,
-   "DEN": -1.3676815391787684
+   "GS": -1.3871570958279946,
+   "DEN": -1.366700224456146
   },
   "win": "DEN",
   "lose": "GS",
@@ -99,7 +99,7 @@
   },
   "rarity_top_pct": {
    "p_low": 39.6,
-   "p_late": 49.8,
+   "p_late": 49.7,
    "p_big": 66.5,
    "p_swing": 36.8
   },
@@ -124,7 +124,7 @@
   },
   {
    "png": "cards/401909101_4.png",
-   "alt": "Nuggets 116, Warriors 108. Deserved to win: 60% Nuggets, if both teams shot at average rates. Expected: Nuggets by 4. Final: Nuggets by 8. Expected points: Nuggets 107, Warriors 102. 4-point shooting swing to the Nuggets, smaller than in 80% of games."
+   "alt": "Nuggets 116, Warriors 108. Deserved to win: 60% Nuggets, if both teams shot at average rates. Expected: Nuggets by 4. Final: Nuggets by 8. Expected points: Nuggets 107, Warriors 102. 4-point shooting swing to the Nuggets, smaller than in 81% of games."
   }
  ]
 }

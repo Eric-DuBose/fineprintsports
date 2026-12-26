@@ -1,0 +1,22 @@
+{
+  "bluesky": [
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5m5kvdbuh2z"
+  ],
+  "bsky_refs": [
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n5m5kvdbuh2z",
+      "cid": "bafyreict2lfckzut3wj5jbq5iqaarcsr5gk4pnijeolc2bvo5jjzwgaz6a"
+    }
+  ],
+  "bluesky_done": true,
+  "updated_at": "2026-12-26T22:22:53.882095+00:00",
+  "copy_editor": [
+    {
+      "verdict": "PASS",
+      "problems": [],
+      "before": "Blue Jackets at Capitals, 8:00 PM ET at Capital One Arena. Columbus has won 4 straight, all in overtime or a shootout, and is 1 point behind Washington. The Capitals won all four meetings last season.\n#CBJ #ALLCAPS #NHL",
+      "after": "Blue Jackets at Capitals, 8:00 PM ET at Capital One Arena. Columbus has won 4 straight, all in overtime or a shootout, and is 1 point behind Washington. The Capitals won all four meetings last season.\n#CBJ #ALLCAPS #NHL",
+      "model": "claude-sonnet-5-6"
+    }
+  ]
+}

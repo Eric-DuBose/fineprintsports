@@ -1,0 +1,67 @@
+{
+ "game_id": 2026020607,
+ "date": "2026-12-26",
+ "game": "DET@NSH",
+ "platforms": [
+  "bluesky"
+ ],
+ "start_utc": "2026-12-27 00:00:00+00:00",
+ "gotn": false,
+ "posts": [
+  {
+   "png": "out/preview/2026-12-26_DET_at_NSH/cards/pick_1.png",
+   "alt": "Detroit 14-18-5 at Nashville 19-10-8. Too close to call, 50-50. Grid of every final score per 100 simulated games.",
+   "text": "Red Wings at Predators, 7 PM ET in Nashville. Detroit has won 4 of its last 5, including games against Tampa Bay and Toronto. The Predators are 13 points ahead and hold a wild-card spot for now.\n#LGRW #Smashville #NHL",
+   "text_bsky": "Red Wings at Predators, 7 PM ET in Nashville. Detroit has won 4 of its last 5, including games against Tampa Bay and Toronto. The Predators are 13 points ahead and hold a wild-card spot for now.\n#LGRW #Smashville #NHL",
+   "more": [
+    [
+     "out/preview/2026-12-26_DET_at_NSH/cards/little_1.png",
+     "This season, Detroit then Nashville, with league rank. Record allowing first: 6-10-3 (18th), 8-4-3 (1st); Record in one-goal games: 3-7-4 (32nd), 8-4-8 (21st); Wins after trailing: 7 (21st), 10 (5th); Record scoring first: 8-8-1 (28th), 11-6-5 (25th); Time spent leading: 28% (25th), 39% (6th); Record trailing after 2: 1-14-4 (20th), 3-8-5 (4th); Net power plays drawn: -1 (16th), +19 (4th); Empty-net goals allowed: 5 (9th), 0 (1st)."
+    ],
+    [
+     "out/preview/2026-12-26_DET_at_NSH/cards/ladder_1.png",
+     "League rank of 32, Detroit then Nashville. Shots: 52.1% (9th), 47.5% (26th); Chances: 49.3% (19th), 48.1% (21st); Best chances: 46.0% (25th), 49.8% (18th); Goals: 45.5% (26th), 47.1% (22nd); Power play: 23.6% (16th), 23.4% (17th); Penalty kill: 73.6% (29th), 89.2% (1st); Goals saved: +0.5 (17th), +5.5 (11th)."
+    ],
+    [
+     "out/preview/2026-12-26_DET_at_NSH/cards/goalies_1.png",
+     "The goalies. Expected starters, not confirmed. Michal Postava, Detroit: save percentage 0.936, +6.5 goals saved vs. expected (too few games to rank), +6.5 over the last 10 games. Juuse Saros, Nashville: save percentage 0.910, +7.4 goals saved vs. expected (12th of 64), -1.3 over the last 10 games."
+    ]
+   ]
+  }
+ ],
+ "built_utc": "2026-12-26T22:09:11.826164+00:00",
+ "status": "auto",
+ "needs_review": [],
+ "facts": {
+  "pick": "DET 50%",
+  "final": "2-5",
+  "model": "v3.1"
+ },
+ "copy": {
+  "day": "Sat Dec 26",
+  "when": "Tonight · 7:00 PM ET · Nashville · ESPN+",
+  "headline_card": "Detroit has won 4 of its last 5",
+  "v2_pick_line": "The last two came against Tampa Bay and Toronto. Nashville is still 13 points ahead and won 3-2 in Detroit on Nov 28.",
+  "little_keys": [
+   "win_allowing_first",
+   "one_goal",
+   "comeback_wins",
+   "win_scoring_first",
+   "lead_pct",
+   "trailed_after_2",
+   "pen_diff",
+   "en_against"
+  ],
+  "v2_little_title": "Nashville is 8-4-3 when it falls behind 1-0",
+  "v2_little_line": "No team has a better record after giving up the first goal. Detroit is 3-7-4 in one-goal games, last in the NHL.",
+  "v2_ladder_title": "Nashville has the NHL's best penalty kill",
+  "v2_ladder_line": "The Predators have killed 89% of penalties. Detroit is 29th at 74%. The Red Wings' power play is at 29% over the last 10 games.",
+  "v2_goalies_title": "Postava is at .936 in 7 games, Saros .910",
+  "post": {
+   "text": "Red Wings at Predators, 7 PM ET in Nashville. Detroit has won 4 of its last 5, including games against Tampa Bay and Toronto. The Predators are 13 points ahead and hold a wild-card spot for now.",
+   "text_bsky": "Red Wings at Predators, 7 PM ET in Nashville. Detroit has won 4 of its last 5, including games against Tampa Bay and Toronto. The Predators are 13 points ahead and hold a wild-card spot for now."
+  },
+  "hashtags": "#LGRW #Smashville",
+  "written_by": "claude-sonnet-5-6"
+ }
+}

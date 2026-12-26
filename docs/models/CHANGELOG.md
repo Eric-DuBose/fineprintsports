@@ -18,6 +18,15 @@ Format:
 
 ---
 
+## 2026-12-26 · NHL re-sign cost v2 -> v2.1 · PR 243
+- Change: seasons with no league cap number grow at the cap's long-run rate (4.6% a year, 2005-06 to 2025-26) in place of an assumed 5%.
+  New: three comparable deals per player. New on the card, not part of the price: each skater's line or pair and special-teams role from shift reports.
+- Why: Eric (Dec 25): known caps, then "the standard growth the NHL salary cap has seen"; comparables; classify each player's role.
+- Evidence: prices move by under $0.05M; forward-test miss unchanged ($1.16M skaters, $1.12M goalies). Seven extra inputs tested, none kept (see the paper).
+  Role check: strength matches the NHL's own code on 99.87% of 33,280 events; ice time matches the box score for 99% of player-games. Model Reviewer: passed with conditions, all made.
+- Posts affected: none.
+- Rolled back if: Eric wants a different growth rule.
+
 ## 2026-12-26 · NHL re-sign cost v1 -> v2 · PR 243
 - Change: one price and one length, no range. Skaters are ranked at their position on what teams pay for, then priced on
   what the market pays that rank. A reported refused offer moves the price above that offer. Goalies get a price again.

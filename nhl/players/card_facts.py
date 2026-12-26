@@ -111,6 +111,65 @@ def arrow(k, now, last, gp):
     return "flat" if abs(a - b) <= tol else "up" if a > b else "down"
 
 
+SHOTS = {"wrist": "Wrist or snap", "snap": "Wrist or snap", "slap": "Slap", "backhand": "Backhand", "tip-in": "Tip", "deflected": "Tip"}   # the league's wrist and snap labels depend on the building, so they are one type here
+SHOT_ORDER = ["Wrist or snap", "Slap", "Backhand", "Tip", "Other"]
+LINES = {"forwards": (3, ["First line", "Second line", "Third line", "Fourth line"]), "defensemen": (2, ["First pair", "Second pair", "Third pair"])}
+ROLE_GAMES = 20                            # a role is read from his last 20 games with shift reports
+
+
+@functools.lru_cache(1)
+def usage():
+    """Seconds each skater played at five-on-five, on the power play and on the penalty kill in each game this season, beside his team's totals.
+
+    Counted second by second from the shift reports (nhl/holiday/data, pulled in GitHub Actions). Both goalies in net; a power play is more skaters than the other side."""
+    f = ROOT / f"nhl/holiday/data/shifts_{CUR}.csv.gz"
+    L = league()[0]; L = L[L.season == CUR]; cols = ["game_id", "player_id", "ev", "pp", "pk", "tev", "tpp", "tpk"]
+    if not f.exists(): return pd.DataFrame(columns=cols + ["group", "date", "team_id"])
+    S = pd.read_csv(f); S = S[S.period <= 4]; S["a"], S["b"] = (S.period - 1) * 1200 + S.start, (S.period - 1) * 1200 + S.end
+    pos = L.set_index(["game_id", "player_id"]).pos.to_dict(); rows = []
+    for gid, g in S.groupby("game_id"):
+        ids = g.player_id.unique(); ix = g.player_id.map({p: i for i, p in enumerate(ids)}).values; T = int(g.b.max()) + 1
+        M = np.zeros((len(ids), T + 1), np.int16); np.add.at(M, (ix, g.a.values), 1); np.add.at(M, (ix, g.b.values), -1); on = M.cumsum(1)[:, :T] > 0
+        team = g.groupby("player_id").team.first().reindex(ids).values; kind = np.array([pos.get((gid, p), "") for p in ids]); teams = list(dict.fromkeys(team))
+        if len(teams) != 2: continue
+        sk = {t: on[(team == t) & (kind != "G") & (kind != "")].sum(0) for t in teams}; net = on[kind == "G"].sum(0) == 2
+        for t, o in (teams, teams[::-1]):
+            ev, pp, pk = net & (sk[t] == 5) & (sk[o] == 5), net & (sk[t] > sk[o]) & (sk[o] >= 3), net & (sk[t] < sk[o]) & (sk[t] >= 3)
+            rows += [(gid, ids[i], (on[i] & ev).sum(), (on[i] & pp).sum(), (on[i] & pk).sum(), ev.sum(), pp.sum(), pk.sum()) for i in np.where((team == t) & (kind != "G") & (kind != ""))[0]]
+    return pd.DataFrame(rows, columns=cols).merge(L[["game_id", "player_id", "group", "date", "team_id"]], on=["game_id", "player_id"])
+
+
+def split(v):
+    """The natural break in a set of numbers: the cut that leaves the two sides tightest (two-group k-means in one dimension)."""
+    v = np.sort(np.asarray(v, float)); n = len(v); c, c2 = np.cumsum(v), np.cumsum(v ** 2); i = np.arange(1, n)
+    within = (c2[i - 1] - c[i - 1] ** 2 / i) + (c2[-1] - c2[i - 1] - (c[-1] - c[i - 1]) ** 2 / (n - i))
+    k = int(np.argmin(within)); return float((v[k] + v[k + 1]) / 2)
+
+
+@functools.lru_cache(1)
+def roles():
+    """Each skater's line or pair and how he is used, from his last 20 games: {player: role}, and the cuts that separate regulars on each special team.
+
+    Line or pair: where his five-on-five ice time ranks among his team's forwards (three to a line) or defensemen (two to a pair) each game, averaged.
+    The average holds from one 20-game stretch to the next more often than his most common line (73% against 60%, Model Reviewer, Dec 26 2026).
+    A regular on the power play or penalty kill plays a share of his team's time there above the natural break for his position, which for
+    forwards on the power play falls between first and second units. Players with fewer than 10 games get no role."""
+    U = usage()
+    if U.empty: return {}, {}
+    per, names = U.group.map(lambda g: LINES[g][0]), U.group.map(lambda g: len(LINES[g][1]))
+    U = U.assign(line=np.minimum(np.ceil(U.groupby(["game_id", "team_id", "group"]).ev.rank(ascending=False, method="first") / per), names).astype(int)).sort_values("date")
+    t = U.groupby("player_id").tail(ROLE_GAMES); g = t.groupby("player_id")
+    a = pd.DataFrame(dict(group=g.group.last(), n=g.size(), pp=g.pp.sum() / g.tpp.sum().clip(lower=1), pk=g.pk.sum() / g.tpk.sum().clip(lower=1),
+                          line=g.line.mean().round().astype(int)))
+    cuts = {grp: dict(pp=split(q.pp[q.n >= MIN_NOW]), pk=split(q.pk[q.n >= MIN_NOW])) for grp, q in a.groupby("group")}
+    out = {}
+    for pid, r in a[a.n >= MIN_NOW].iterrows():
+        c = cuts[r.group]; pp, pk = r.pp >= c["pp"], r.pk >= c["pk"]; fwd = r.group == "forwards"
+        kind = "two-way" if pp and pk else ("scoring" if fwd else "offensive") if pp else ("checking" if fwd else "defensive") if pk else "even-strength"
+        out[pid] = dict(line=int(r.line), slot=LINES[r.group][1][int(r.line) - 1], kind=kind, pp=float(r.pp), pk=float(r.pk), games=int(r.n), through=str(t.date.max()))
+    return out, cuts
+
+
 CELL = 4.6                                 # feet across a rink cell
 
 
@@ -136,7 +195,14 @@ def compare(pid, me, group, k, now, gp):
     if len(at) >= 2: o["own"] = dict(v=float(np.mean(list(at.values()))), n=len(at))
     t = L[(L.season == CUR) & (L.group == group)].groupby("player_id").agg(v=(col, "sum"), gp=("game_id", "count"), toi=("toi_sec", "mean"), st=("starter", "sum"))
     t = t[t.gp >= MIN_NOW]
-    reg = t.nlargest(32, "st") if group == "goalies" else t.nlargest(96 if group == "forwards" else 64, "toi")   # one starter, three first-line forwards, two top-pair defensemen a team
+    R = roles()[0]; mine = R.get(pid)
+    if group == "goalies":
+        first = L[(L.season == CUR) & (L.group == group)].groupby(["team_id", "player_id"]).starter.sum().groupby("team_id").idxmax().map(lambda x: x[1])   # each team's goalie with the most starts
+        o["peer"] = "No. 1 goalie"; reg = t[t.index.isin(set(first))]
+    elif mine:
+        o["peer"] = mine["slot"].lower().replace(" ", "-") + (" forward" if group == "forwards" else " defenseman"); reg = t[[R.get(i, {}).get("line") == mine["line"] for i in t.index]]
+    else:
+        o["peer"] = "first-line forward" if group == "forwards" else "top-pair defenseman"; reg = t.nlargest(96 if group == "forwards" else 64, "toi")   # no shift reports for him yet
     o["typical"] = float((reg.v / reg.gp).median() * gp)
     lead = t.v.drop(pid, errors="ignore").sort_values(ascending=False)
     o["best"] = dict(name=P.name[lead.index[0]], v=float(lead.iloc[0]), first=bool(now > lead.iloc[0]))
@@ -169,6 +235,10 @@ def facts(who):
     z = sh[(sh["goalie_id" if G else "p1"] == pid) & sh.season.isin(since)]
     F["zones"] = {n: dict(shots=int(len(q)), goals=int(q.goal.sum()), avg=float(q.xg.sum())) for n in ZONES for q in [z[z.zone == n]]}
     F["cells"] = cells(z)
+    kind = z.shot_type.map(SHOTS).fillna("Other")
+    F["shot_types"] = [dict(name=n, shots=int(len(q)), goals=int(q.goal.sum()), avg=float(q.xg.sum())) for n in SHOT_ORDER for q in [z[kind == n]]]
+    if not G:
+        r, cuts = roles(); F["role"] = r.get(pid); F["role_cuts"] = cuts.get(group)
     F["compare"] = compare(pid, me, group, "gsae" if G else "p", ln["gsae" if G else "p"], int(ln["gp"]))
     sys.path.insert(0, str(ROOT / "nhl/contracts")); import resign   # here, because resign reads this module
     F["contract"] = resign.contract(pid, F["pos"], CUR // 10000)

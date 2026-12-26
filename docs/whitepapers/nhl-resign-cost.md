@@ -1,4 +1,4 @@
-# NHL re-sign cost (v2)
+# NHL re-sign cost (v2.1)
 
 Code: `nhl/contracts/resign.py`. Feeds: the contract table on the on-demand player card (`nhl/players/card.py`). Not posted.
 
@@ -31,8 +31,21 @@ rank and what the market pays for that rank. It does not know his agent, his tea
    outcomes above that offer, using how far top players' real prices have landed from the model (0.213 on the log scale).
    The length is at least what the team offered. This step is a rule and has not been tested on enough cases.
 6. The cap path is the one known on the signing date. Now: $104.0M (2026-27), $113.5M (2027-28, projection), $127.5M
-   (2028-29, first estimate), then 5% a year, our assumption. Limits: 20% of the cap; seven years with his own team (eight
+   (2028-29, first estimate), then 4.6% a year: the cap's own compound growth from the first cap ($39.0M, 2005-06) to 2025-26 ($95.5M).
+   Eric asked for the long-run rate in place of the recent jumps. Ending the window a year earlier or later gives 4.4% or 4.8%, and rates from 3% to 6% move a price by under $0.05M. Limits: 20% of the cap; seven years with his own team (eight
    before Sept 16 2026). The model never learns from his own deals or from deals signed later.
+
+## Comparables
+
+`comparables()` returns the three signed deals the model prices most like his: the nearest once rank, age and free agency are each turned into their
+effect on price. Same position group, signed earlier, never his own. They are not the nearest in rank alone: Kucherov, 6th among forwards at 34, gets
+Panarin, Stamkos and Tavares, who ranked 16th to 33rd at the same age, because the market curve is flat near the top and steep in age. The card prints each one's rank and age.
+
+## Inputs tested and left out (Dec 26 2026)
+
+Shots, power-play goals, hits, blocks, takeaways and giveaways, and faceoffs did not lower the miss. Plus-minus did (+$0.044M [+0.012, +0.077]), but the
+Model Reviewer showed the gain is his team's results: the team average alone gains +$0.048M and his own number against his team's gains +$0.003M [-0.017, +0.024].
+It moved defensemen on good teams by up to $3.5M, so it is out. On-ice shot share from shift reports is the next thing to test once more than one season is on file.
 
 ## Evidence
 

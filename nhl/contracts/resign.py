@@ -21,11 +21,11 @@ sys.path[:0] = [str(ROOT / "nhl/players")]
 import card_facts as CF  # noqa: E402
 
 HERE = pathlib.Path(__file__).parent
-GROW = .05                                     # a season nobody has given a number for: the last known cap plus 5% a year
 # Ceilings by season start, as they were known or projected when each summer's deals were signed. $M.
 KNOWN = {2024: {2024: 88.0}, 2025: {2025: 95.5, 2026: 104.0, 2027: 113.5}, 2026: {2026: 104.0, 2027: 113.5}}
 NOW = {2026: 104.0, 2027: 113.5, 2028: 127.5}  # set; league projection; the league's first estimate, reported September 2026
-PAST = {2016: 73.0, 2017: 75.0, 2018: 79.5, 2019: 81.5, 2020: 81.5, 2021: 81.5, 2022: 82.5, 2023: 83.5, 2024: 88.0, 2025: 95.5}
+PAST = {2005: 39.0, 2016: 73.0, 2017: 75.0, 2018: 79.5, 2019: 81.5, 2020: 81.5, 2021: 81.5, 2022: 82.5, 2023: 83.5, 2024: 88.0, 2025: 95.5}
+GROW = (PAST[2025] / PAST[2005]) ** (1 / 20) - 1   # a season nobody has given a number for grows at the cap's own long-run rate: 4.6% a year from the first cap ($39.0M, 2005-06) to 2025-26
 NEWS = [("2025-01-31", 2024, {2024: 88.0, 2025: 95.5, 2026: 104.0, 2027: 113.5}), ("2026-09-26", 2026, NOW)]   # cap news between summers
 MAX_SHARE, MAX_YEARS, FLOOR = .20, 7, .85      # CBA: no deal above 20% of the cap; 7 years with your own team (8 before NEW_CBA); league minimum
 NEW_CBA = "2026-09-16"
@@ -139,14 +139,41 @@ def goalie_curve(S):
     return pd.DataFrame([snapshot(r.signed)[0]["G"].loc[r.player_id] for r in S.itertuples()], S.index).assign(ufa=S.ufa, **{k: v for k, v in bends(S.age).items() if k != "young"})
 
 
+def fit(S):
+    """The market model for one group of signings: (pipeline, inputs, target scale). Skaters in dollars (log link), goalies on the square-root scale."""
+    y = S.aav / S.ahead
+    if S.pos.eq("G").any(): X = goalie_curve(S); return make_pipeline(StandardScaler(), Ridge(10)).fit(X, y ** .5), X
+    X = curve(S, S.summer == S.summer.max())
+    return make_pipeline(StandardScaler(), PoissonRegressor(alpha=.03 * y.mean(), max_iter=3000)).fit(X, y), X
+
+
+PARTS = dict(rank=("lr", "Dlr", "ulr", "ylr", "gsae", "sv", "starts"), age=("a27", "a32", "a36", "young"), status=("ufa",))
+
+
+def parts(m, X):
+    """How much his rank (goalies: his play), his age and his free-agent status each move the price, in the model's own units."""
+    c = pd.DataFrame(m[0].transform(X) * m[1].coef_, X.index, X.columns)
+    return pd.DataFrame({k: c[[v for v in cols if v in c]].sum(axis=1) for k, cols in PARTS.items()})
+
+
+def comparables(pid, pos, start, on=None, path=None, n=3):
+    """The signed deals the market model prices most like his: nearest once rank, age and free agency are each turned into their effect on price. Same position group, signed earlier, never his own."""
+    path = path or NOW; on = on or (dt.date.fromisoformat(str(CF.league()[0].date.max())) + dt.timedelta(1)).isoformat()
+    S = signings(); S = S[S.pos.eq("G").eq(pos == "G") & (S.player_id != pid) & (S.signed < on)]
+    E = pd.DataFrame([dict(player_id=pid, pos=pos, signed=on, ahead=ahead(start, path), cap=ceiling(start, path), **status(pid, pos, on, start))])
+    W = weights(S); S, E = with_rank(S, W), with_rank(E, W); m, X = fit(S)
+    Xe = goalie_curve(E) if pos == "G" else curve(E, pd.Series(True, E.index))
+    d = ((parts(m, X) - parts(m, Xe).iloc[0]) ** 2).sum(axis=1) ** .5
+    d = d[S.group == group(pos)].nsmallest(n)
+    return [dict(name=r.name, pos=r.pos, summer=int(r.summer), signed=int(r.signed[:4]), start=int(r.start), years=int(r.years), aav=float(r.aav), share=float(r.aav / ceiling(r.start, PAST | NOW)), cap=float(ceiling(r.start, PAST | NOW)), age=float(r.age),
+                 rank=int(r.rank), ufa=bool(r.ufa), ufa_end=bool(r.age + r.years >= 27 or r.service + r.years >= 7)) for r in S.loc[d.index].itertuples(index=False)]
+
+
 def price(S, E):
     """(AAV, years, rank) for the deals in E, learned from the signings S. The skater curve is fit to dollars, so a star's deal counts as much as it cost."""
-    W = weights(S); S, E = with_rank(S, W), with_rank(E, W); y = S.aav / S.ahead; ridge = lambda: make_pipeline(StandardScaler(), Ridge(10))
-    if S.pos.eq("G").any():
-        X, Xe = goalie_curve(S), goalie_curve(E); v = ridge().fit(X, y ** .5).predict(Xe).clip(.05) ** 2
-    else:
-        X, Xe = curve(S, S.summer == S.summer.max()), curve(E, pd.Series(True, E.index))
-        v = make_pipeline(StandardScaler(), PoissonRegressor(alpha=.03 * y.mean(), max_iter=3000)).fit(X, y).predict(Xe)
+    W = weights(S); S, E = with_rank(S, W), with_rank(E, W); ridge = lambda: make_pipeline(StandardScaler(), Ridge(10)); m, X = fit(S)
+    if S.pos.eq("G").any(): Xe = goalie_curve(E); v = m.predict(Xe).clip(.05) ** 2
+    else: Xe = curve(E, pd.Series(True, E.index)); v = m.predict(Xe)
     return np.clip(v * E.ahead, FLOOR, MAX_SHARE * E.cap), ridge().fit(X, S.years.clip(1, 8)).predict(Xe).clip(1, 8), E["rank"]
 
 
@@ -194,7 +221,7 @@ def estimate(pid, pos, start, on=None, path=None):
     no = turned_down(pid, start, on)
     if no is not None: v, y = min(above(v, no.aav, q["spread"]), MAX_SHARE * cap), max(y, no.years)   # the team has already offered that long
     years = int(np.clip(round(y), 1, MAX_YEARS if on >= NEW_CBA else 8)); t = q["bands"][band(pos, r, market)]
-    return dict(aav=float(v), years=years, share=float(v / cap), cap=cap, start=start, cap_known=start in path, rank=int(r), market=market, refused=None if no is None else float(no.aav),
+    return dict(aav=float(v), years=years, share=float(v / cap), cap=cap, start=start, cap_known=start in path, cap_through=int(max(path)), rank=int(r), market=market, refused=None if no is None else float(no.aav),
                 age=f["age"], ufa=bool(f["ufa"]), deals=len(S), ufa_end=bool(f["age"] + years >= 27 or f["service"] + years >= 7), limit=bool(v > MAX_SHARE * cap - .01), miss=t["miss"], years_miss=t["years_miss"], tested=t["tested"], highest=t["highest"])
 
 
@@ -212,10 +239,11 @@ def contract(pid, pos, season):
         f = status(pid, pos, f"{season}-10-01", d["end"]); d["age"], d["ufa"] = int(f["age"]), bool(f["ufa"])
     now = max((d for d in deals if d["start"] <= season < d["end"]), key=lambda d: d["start"], default=None)
     nxt = min((d for d in deals if d["start"] > season), key=lambda d: d["start"], default=None)
-    if not now: return dict(cap_now=ceiling(season, NOW), now=None, next=nxt, model=None)
+    if not now: return dict(cap_now=ceiling(season, NOW), now=None, next=nxt, model=None, comps=[], grow=GROW)
     if nxt and not nxt["summer"]: raise SystemExit(f"{pid}: a next deal belongs in signings.csv, so it can be priced on the day he signed")
     m = estimate(pid, pos, nxt["start"], nxt["signed"], path_at(nxt["summer"], nxt["signed"])) if nxt else estimate(pid, pos, now["end"])
-    return dict(cap_now=ceiling(season, NOW), now=now, next=nxt, model=m)
+    c = comparables(pid, pos, nxt["start"], nxt["signed"], path_at(nxt["summer"], nxt["signed"])) if nxt else comparables(pid, pos, now["end"])
+    return dict(cap_now=ceiling(season, NOW), now=now, next=nxt, model=m, comps=c, grow=GROW)
 
 
 def backtest():

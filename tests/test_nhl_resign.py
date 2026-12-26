@@ -21,7 +21,8 @@ def test_signings_are_clean():
 
 def test_cap_path():
     assert resign.ceiling(2027, resign.NOW) == 113.5
-    assert resign.ceiling(2030, resign.NOW) == pytest.approx(127.5 * 1.05 ** 2)
+    assert resign.ceiling(2030, resign.NOW) == pytest.approx(127.5 * (95.5 / 39.0) ** (2 / 20))
+    assert .04 < resign.GROW < .05, "the long-run rate, not the last few jumps"
     for summer, path in resign.KNOWN.items(): assert 2028 not in path, "the 2028-29 figure came out after these deals were signed"
 
 
@@ -45,11 +46,11 @@ def test_price_beats_a_refused_offer():
     assert resign.turned_down(8476453, 2027, "2026-06-30") is None, "an offer can't be used before it was reported"
 
 
-MODEL = dict(aav=15.6, market=15.6, refused=None, years=7, share=.138, cap=113.5, start=2027, age=28.7, ufa=True, ufa_end=True, rank=3, miss=2.0, years_miss=1.9, tested=30, highest=20.0, limit=False, deals=440)
+MODEL = dict(aav=15.6, market=15.6, refused=None, years=7, share=.138, cap=113.5, start=2027, age=28.7, ufa=True, ufa_end=True, rank=3, miss=2.0, years_miss=1.9, tested=30, highest=20.0, limit=False, deals=440, cap_through=2028)
 
 
 def test_goalie_price_past_the_evidence_says_so():
-    F = dict(goalie=True, pos="G", group="goalies", contract=dict(next=None, model=dict(MODEL, aav=9.9, highest=7.4)))
+    F = dict(goalie=True, pos="G", group="goalies", contract=dict(next=None, comps=[], grow=.046, model=dict(MODEL, aav=9.9, highest=7.4)))
     assert "no tested price was above $7.4M" in card.fine(F)
 
 
@@ -61,19 +62,38 @@ def test_signed_deals_are_priced_on_what_was_known():
 def test_contract_table_shows_one_price():
     d = dict(start=2027, years=8, aav=20.4, end=2035, share=.18, cap=113.5, age=36, ufa=True)
     now = dict(d, start=2021, years=6, aav=9.0, end=2027, age=28)
-    t = card.deal(dict(contract=dict(cap_now=104.0, now=now, next=d, model=MODEL)))
-    assert "$20.4M" in t and "$15.6M" in t and "last one" in t and "UFA at 28" in t and "range" not in t and " to $" not in t
-    assert "table" not in card.deal(dict(contract=dict(cap_now=104.0, now=None, next=None, model=None)))
+    comp = dict(name="Evan Bouchard", summer=2025, signed=2025, start=2025, years=4, aav=10.5, share=.11, cap=95.5, age=25.7, rank=8, ufa=False, ufa_end=True)
+    t = card.deal(dict(contract=dict(cap_now=104.0, now=now, next=d, model=MODEL, comps=[comp])))
+    assert "8 x $20.4M" in t and "7 x $15.60M" in t and "UFA at 28" in t and "Closest deal:<br>Bouchard, 2025" in t and "4 x $10.5M" in t and "range" not in t and " to $" not in t
+    assert "table" not in card.deal(dict(contract=dict(cap_now=104.0, now=None, next=None, model=None, comps=[])))
 
 
 def test_fine_print_names_the_refused_offer():
-    F = dict(goalie=False, pos="R", group="forwards", contract=dict(next=None, model=dict(MODEL, refused=15.0)))
-    assert "3rd among forwards" in card.fine(F) and "$15.6M, then raised because he reportedly turned down $15M a year" in card.fine(F)
+    F = dict(goalie=False, pos="R", group="forwards", contract=dict(next=None, comps=[], grow=.046, model=dict(MODEL, refused=15.0)))
+    assert "3rd among forwards" in card.fine(F) and "$15.6M, then raised because he reportedly turned down $15M a year" in card.fine(F) and "missed by $2.0M" in card.fine(F)
 
 
 def test_card_is_held_without_his_current_deal():
     F = dict(name="Test Skater", goalie=False, line=dict(gp=10, g=4, a=5), last=[{}] * 10, contract=dict(now=None, next=None, model=None))
     with pytest.raises(SystemExit, match="not on file"): card.check(F)
+
+
+def test_comparables_are_earlier_deals_at_his_position():
+    c = resign.comparables(8476453, "R", 2027)
+    assert len(c) == 3 and all(x["pos"] != "D" and x["name"] != "Nikita Kucherov" for x in c)
+    old = resign.comparables(8480069, "D", 2027, "2026-08-28", resign.path_at(2026, "2026-08-28"))
+    s = resign.signings().set_index("name"); assert all(s.signed[x["name"]] < "2026-08-28" and x["pos"] == "D" for x in old)
+
+
+def test_roles_come_from_shift_reports():
+    import card_facts
+    assert card_facts.split([0, .01, .02, .5, .55, .6]) == pytest.approx(.26)
+    r, cuts = card_facts.roles()
+    if not r: pytest.skip("no shift reports on file")
+    assert r[8476453]["slot"] == "First line" and r[8476453]["kind"] == "scoring" and set(cuts) == {"forwards", "defensemen"}
+    assert {v["line"] for v in r.values()} == {1, 2, 3, 4} and min(v["games"] for v in r.values()) >= 10
+    F = dict(goalie=False, pos="C", group="forwards", contract=dict(next=None, comps=[], model=None), role=dict(line=3, slot="Third line", kind="checking", pp=.1, pk=.4, games=20))
+    assert "third line = his five-on-five ice time averages among his team's forwards, 7th to 9th" in card.fine(F)
 
 
 def test_cap_news_reaches_later_deals():

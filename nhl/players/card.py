@@ -40,11 +40,11 @@ CSS = f"""
 html,body{{width:1200px;background:{PAPER}}}
 body{{font-family:Inter,sans-serif;color:{INK};-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}}
 .page{{width:1200px;height:1600px;padding:16px 44px 14px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}}
-.who{{display:grid;grid-template-columns:auto auto 1fr auto;align-items:center;gap:14px}} .spot{{justify-self:center;display:grid;gap:10px;width:176px}} .spot>div{{border-top:3px solid {INK};padding-top:4px}}
-.spot .k{{font-size:14px;font-weight:700;white-space:nowrap}} .spot b{{display:block;font-size:25px;font-weight:800;letter-spacing:-.02em;line-height:1.1;white-space:nowrap}} .spot .t{{font-size:12.5px;font-weight:500;white-space:nowrap;line-height:1.25}} .who h1{{font-size:58px;line-height:1;font-weight:800;letter-spacing:-.025em;white-space:nowrap}}
-.who p{{font-size:17px;font-weight:500;margin-top:3px;white-space:nowrap}} .who p b{{font-weight:700}} .who.snug p{{font-size:16px}}
+.who{{display:grid;grid-template-columns:auto auto 1fr auto;align-items:center;gap:14px}} .spot{{justify-self:center;display:grid;gap:14px;width:205px}} .spot>div{{border-top:3px solid {INK};padding-top:4px}}
+.spot .k{{font-size:14px;font-weight:700;white-space:nowrap}} .spot b{{display:block;font-size:27px;font-weight:800;letter-spacing:-.02em;line-height:1.1;white-space:nowrap}} .spot .t{{font-size:13px;font-weight:500;white-space:nowrap;line-height:1.25}} .who h1{{font-size:58px;line-height:1;font-weight:800;letter-spacing:-.025em;white-space:nowrap}}
+.who p{{font-size:17px;font-weight:500;margin-top:5px;white-space:nowrap}} .who p b{{font-weight:700}} .who.snug p{{font-size:16px}}
 .story{{border-top:3px double {INK};padding-top:12px}} .story b{{display:block;font-size:27px;font-weight:750;letter-spacing:-.012em;line-height:1.2}}
-.deal{{width:auto}} .deal th{{font-size:14px;line-height:1.15;padding:0 0 4px 18px;text-align:right;vertical-align:bottom}} .deal td{{font-size:15px;line-height:1.2;padding:.8px 0 .8px 18px;text-align:right}}
+.deal{{width:auto}} .deal th{{font-size:14px;line-height:1.15;padding:0 0 4px 18px;text-align:right;vertical-align:bottom}} .deal td{{font-size:15px;line-height:1.2;padding:3px 0 3px 18px;text-align:right}}
 .deal th:first-child,.deal td:first-child{{padding-left:0;font-weight:500}} .deal th:first-child{{font-size:17px;font-weight:750}} .deal tr.pay td{{font-size:19px;font-weight:800}} .deal tr.pay td:first-child{{font-size:15px;font-weight:500}}
 .deal.tight th{{font-size:13.5px;padding-left:12px}} .deal.tight td{{font-size:14px;padding-left:12px}} .deal.tight tr.pay td{{font-size:16px}} .deal.tight tr.pay td:first-child{{font-size:14px}} .deal th.comp,.deal td.comp{{color:{MUTE}}}
 .ice{{display:grid;grid-template-columns:auto 1fr;gap:8px;margin-top:6px;align-items:stretch}} .types{{display:grid;grid-template-rows:repeat(5,1fr);gap:3px}}
@@ -54,9 +54,8 @@ body{{font-family:Inter,sans-serif;color:{INK};-webkit-font-smoothing:antialiase
 .ph em .sw{{display:inline-block;width:12px;height:12px;border-radius:2px;margin:0 4px 0 9px;vertical-align:-1px}}
 .vs{{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;margin-top:10px}} .vs>div{{padding:0 10px 0 16px;border-left:1px solid {RULE}}} .vs>div:first-child{{padding-left:0;border:0}}
 .vs .k{{font-size:15px;font-weight:500;line-height:1.25;white-space:nowrap}} .vs .x{{font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1.2;white-space:nowrap}} .vs .x i{{font-style:normal;font-size:16px;font-weight:700;letter-spacing:0;margin-left:7px}}
-.like{{display:grid;grid-template-columns:214px repeat(4,1fr);border-top:1px solid {INK};padding-top:8px}} .like>div{{padding:0 6px 0 10px;min-width:0;border-left:1px solid {RULE}}} .like>div:first-child{{padding-left:0;border:0}}
-.like .k{{font-size:14px;font-weight:500;white-space:nowrap}} .like .k b{{font-weight:750}} .like>div:first-child .k b{{font-size:17px}}
-.like .r{{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;font-weight:500;white-space:nowrap;line-height:1.3;gap:6px}} .like .r b{{font-size:16px;font-weight:750}} .like .t{{font-size:13.5px;font-weight:500;white-space:nowrap;line-height:1.35}}
+.like{{width:100%;table-layout:fixed;border-top:1px solid {INK}}} .like th,.like td{{text-align:left;white-space:nowrap;width:19.5%;border:0;padding:1.5px 6px 1.5px 0;font-size:16px;font-weight:650;line-height:1.3}} .like th:first-child,.like td:first-child{{width:22%;font-weight:500;font-size:15px}}
+.like th{{padding-top:8px;font-size:17px;font-weight:750}} .like th:first-child{{font-size:17px;font-weight:750}} .like i{{font-style:normal;font-size:13.5px;font-weight:500;color:{MUTE};margin-left:7px}}
 .boxes{{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-top:5px}} .boxes>div{{padding:3px 0 4px}}
 .boxes h4{{font-size:14px;font-weight:650;white-space:nowrap}} .boxes b{{display:block;font-size:25px;font-weight:800;line-height:1.12}} .boxes span{{display:block;font-size:14px;font-weight:550;white-space:nowrap}}
 .big{{display:grid;grid-template-columns:repeat(4,1fr);border-top:4px solid {INK};border-bottom:1px solid {INK}}}
@@ -147,10 +146,10 @@ def deal(F):
     if not D["now"]: return "<div></div>"                                     # the website can show a player whose deal is not on file; a card is held
     now, nxt, m, cols = D["now"], D["next"], D["model"], []
     then = lambda ufa, age: f"{'UFA' if ufa else 'RFA'} at {int(age)}"
-    col = lambda head, d, cap, cls="": (head, f"{d['years']} x {money(d['aav'])}", f"{d['aav'] / cap:.1%}", money(cap), str(d["start"]), f"July {d['start'] + d['years']}", then(d["ufa"], d["age"]), cls)
+    col = lambda head, d, cap, cls="": (head, f"{d['years']} x {money(d['aav'])}", f"{d['aav'] / cap:.1%}", f"{d['start']} to {d['start'] + d['years']}", then(d["ufa"], d["age"]), cls)
     cols.append(col("Now", now, D["cap_now"]))
     if nxt: cols.append(col("Next deal,<br>signed", nxt, nxt["cap"]))
-    rows = ["Deal", "Share of cap", "Salary cap", "Starts", "Ends", "Then"]
+    rows = ["Deal", "Share of cap", "Runs", "Then"]
     h = "<th>Contract</th>" + "".join(f'<th class="{x[-1]}">{x[0]}</th>' for x in cols)
     b = "".join(f'<tr class="{"" if i else "pay"}"><td>{r}</td>' + "".join(f'<td class="{x[-1]}">{x[i + 1]}</td>' for x in cols) + "</tr>" for i, r in enumerate(rows))
     return f'<table class="deal{" tight" if len(cols) > 3 else ""}"><tr>{h}</tr>{b}</table>'
@@ -163,10 +162,10 @@ def spot(F):
     o = ""
     w = F.get("worth")
     if w and w["dollars"] is not None:
-        sub = ("the most a deal can pay<br>" if w["at_max"] else "") + f"this season, {money(w['cap'])} cap"       # one number, no range, never above 20% of the cap (Eric, Dec 26)
+        sub = "this season, the most a deal can pay" if w["at_max"] else "this season"       # one number, no range, never above 20% of the cap (Eric, Dec 26)
         o += f'<div><div class="k">What he is worth</div><b>{"" if w["at_max"] else "About "}{w["printed"]}</b><div class="t">{sub}</div></div>'
     head = "Our price when he signed" if D["next"] else "What we think he gets"
-    o += f'<div><div class="k">{head}</div><b>{m["years"]} x ${m["aav"]:.2f}M</b><div class="t">{m["start"]} to {m["start"] + m["years"]}, {m["share"]:.1%} of the cap</div></div>'
+    o += f'<div><div class="k">{head}</div><b>{m["years"]} x ${m["aav"]:.2f}M</b><div class="t">{m["start"]} to {m["start"] + m["years"]}, {m["share"]:.1%} of cap</div></div>'
     return f'<div class="spot">{o}</div>'
 
 
@@ -176,16 +175,12 @@ def likes(F):
     if not c: return ""
     yr = CF.season_name(c[0]["season"] * 10000 + c[0]["season"] + 1)
     now = F["contract"]["cap_now"]; cur = CF.season_name(CF.CUR)
-    o = ('<div><div class="k"><b>Players most like him</b></div><div class="t">Age and share of cap at signing,</div><div class="t">his deal and the year it starts,</div>'
-         '<div class="t">that share of the cap in other</div>' + ('<div class="t">years, and what he is worth now</div></div>' if any(x.get("worth") for x in c) else '<div class="t">years</div></div>'))
-    for x in c:
-        last = x["name"].split(" ", 1)[-1]; size = min(14, 188 / (.49 * (len(last) + 18)))
-        deal = lambda v: f"{x['years']} x {v}"
-        rows = [(f"Starts {x['start']}", deal(money(x["aav"]))), (f"{cur} dollars", deal(f"${x['share'] * now:.1f}M"))] + ([(f"{yr} dollars", deal(f"${x['today']:.1f}M"))] if yr != cur else [])
-        if x.get("worth"): rows.append(("Worth this season", x["worth"]))
-        o += (f'<div><div class="k" style="font-size:{size:.1f}px"><b>{html.escape(last)}</b>, {int(x["age"])}, {x["share"]:.1%} of cap</div>'
-              + "".join(f'<div class="r"><span>{k}</span><b>{v}</b></div>' for k, v in rows) + '</div>')
-    return f'<div class="like">{o}</div>'
+    rows = [("Deal he signed", [f'{x["years"]} x {money(x["aav"])}<i>from {x["start"]}</i>' for x in c]), (f"In {cur} dollars", [f"${x['share'] * now:.1f}M" for x in c])]
+    if yr != cur: rows.append((f"In {yr} dollars", [f"${x['today']:.1f}M" for x in c]))
+    if any(x.get("worth") for x in c): rows.append(("Worth this season", [x.get("worth") or "" for x in c]))
+    o = '<tr><th>Players most like him</th>' + "".join(f'<th>{html.escape(x["name"].split(" ", 1)[-1])}</th>' for x in c) + "</tr>"
+    o += "".join(f"<tr><td>{k}</td>" + "".join(f"<td>{v}</td>" for v in vs) + "</tr>" for k, vs in rows)      # each label once, down the left (Eric, Dec 26: the top was too busy)
+    return f'<table class="like">{o}</table>'
 
 
 def role(F):
@@ -321,7 +316,7 @@ def fine(F):
         if m["refused"]: o += f"Raised from {money(round(m['market'], 1))} because he reportedly turned down ${m['refused']:g}M. "
         if m["limit"]: o += "That is the league maximum. "
         o += far
-    if D["comps"]: o += "<b>Most like him</b>: closest in " + ("saves above expected and workload" if G else "scoring, chances and ice time") + " when they signed. "
+    if D["comps"]: o += "<b>Most like him</b>: closest in " + ("saves above expected and workload" if G else "scoring, chances and ice time") + " when they signed, each deal's share of the cap turned into dollars of other seasons. "
     if F.get("role"): o += "<b>Role</b>: ice time and special-teams use, last 20 games. "
     return o + "<b>Expected goals</b>: what an average shooter scores on the same shots. Data: NHL. Contracts: news reports."
 
@@ -332,13 +327,13 @@ def page(F):
     car = "" if not C else f'Career: {C["wins"]} wins in {plural(C["gp"], "game")}' if G else f'Career: {plural(C["g"], "goal")}, {C["p"]:,} {"point" if C["p"] == 1 else "points"} in {plural(C["gp"], "game")}'
     num = f' No. {int(F["bio"]["number"])}' if F["bio"].get("number") else ""
     n = 1 + bool(F["contract"]["next"]) if F["contract"]["now"] else 0
-    name = html.escape(F["name"]); fs = min(58, int((960 - (0 if not n else 100 + n * 142) - (190 if spot(F) else 0)) / max(len(F["name"]) * .58, 1)))
+    name = html.escape(F["name"]); fs = min(58, int((960 - (0 if not n else 100 + n * 142) - (219 if spot(F) else 0)) / max(len(F["name"]) * .58, 1)))
     c2 = second(F["team"]); sw = lambda col, a: f'<span class="sw" style="{tint(col, a)}"></span>'
     ph = lambda t, n="": f'<div class="ph"><h2>{t}</h2><em>{n}</em></div>'
     return f"""<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body><div class="page">
 {brand.masthead_html("hockey", center=f"Games through {th:%B} {th.day}, {th.year}")}
 <div class="who{" snug" if n > 2 else ""}">{brand.team_logo("nhl", F["team"], 72, tight=True)}<div><h1 style="color:{c};font-size:{fs}px">{name}</h1>
-<p><b>{TEAM[F["team"]]}{num}, {POS[F["pos"]].lower()}</b></p>{f"<p><b>{role(F)}</b></p>" if role(F) else ""}<p>{bio(F)[0]}</p><p>{bio(F)[1]}</p><p>{car}</p></div>{spot(F) or "<div></div>"}{deal(F)}</div>
+<p><b>{TEAM[F["team"]]}{num}, {POS[F["pos"]].lower()}</b></p>{f"<p><b>{role(F)}</b></p>" if role(F) else ""}<p>{bio(F)[0]}</p><p>{car}</p></div>{spot(F) or "<div></div>"}{deal(F)}</div>
 {likes(F)}
 <div class="story"><b>{a}</b>{versus(F)}</div>
 {big(F, c)}
@@ -349,7 +344,7 @@ def page(F):
 <div class="fine">{fine(F)}</div></div>
 <script>document.fonts.ready.then(()=>{{const p=document.querySelector('.page'),k=[...p.children],bad=[];
 const need=k.reduce((s,e)=>s+e.getBoundingClientRect().height,0)+30;if(need>1600)bad.push('page is '+Math.round(need-1600)+' px too tall');document.body.dataset.room=Math.round(1600-need);
-for(const e of p.querySelectorAll('h1,h2,h3,p,td,.v,.r,.l,.s,.m,.n,.story b,.k,.x,h4,.key,.types span,.like .k,.like .r,.like .t,.spot .k,.spot b,.spot .t')){{const b=e.getBoundingClientRect();if(b.right>1157||e.scrollWidth>e.clientWidth+1&&getComputedStyle(e).display!='inline')bad.push('cut off: '+e.textContent.slice(0,40))}}
+for(const e of p.querySelectorAll('h1,h2,h3,p,td,.v,.r,.l,.s,.m,.n,.story b,.k,.x,h4,.key,.types span,th,.spot .k,.spot b,.spot .t')){{const b=e.getBoundingClientRect();if(b.right>1157||e.scrollWidth>e.clientWidth+1&&getComputedStyle(e).display!='inline')bad.push('cut off: '+e.textContent.slice(0,40))}}
 for(const i of document.images)if(!i.naturalWidth)bad.push('missing logo');document.body.dataset.fit=bad.join(' | ')||'ok'}})</script></body></html>"""
 
 

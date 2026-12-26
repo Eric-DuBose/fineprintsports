@@ -65,8 +65,8 @@ def test_contract_table_shows_one_price():
     comp = dict(name="Evan Bouchard", summer=2025, signed=2025, start=2025, years=4, aav=10.5, share=.11, today=12.5, season=2027, age=25.7, rank=8)
     F = dict(contract=dict(cap_now=104.0, now=now, next=d, model=MODEL, comps=[comp] * 4)); t = card.deal(F)
     assert "8 x $20.4M" in t and "7 x $15.60M" in card.spot(F) and "Our price when he signed" in card.spot(F) and "UFA at 28" in t and "range" not in t and " to $" not in t
-    t = card.likes(F); assert "Bouchard</b>, 25, 11.0% of cap" in t and "font-size:14.0px" in t and "Starts 2025</span><b>4 x $10.5M" in t and "2027-28 dollars</span><b>4 x $12.5M" in t and "2026-27 dollars</span><b>4 x $11.4M" in t and "Worth" not in t
-    assert "Worth this season</span><b>$20M" in card.likes(dict(contract=dict(F["contract"], comps=[dict(comp, worth="$20M")] * 4)))
+    t = card.likes(F); assert "<th>Bouchard</th>" in t and "4 x $10.5M<i>from 2025</i>" in t and "In 2026-27 dollars</td><td>$11.4M" in t and "In 2027-28 dollars</td><td>$12.5M" in t and "Worth" not in t
+    assert "Worth this season</td><td>$20M" in card.likes(dict(contract=dict(F["contract"], comps=[dict(comp, worth="$20M")] * 4)))
     assert "table" not in card.deal(dict(contract=dict(cap_now=104.0, now=None, next=None, model=None, comps=[])))
 
 

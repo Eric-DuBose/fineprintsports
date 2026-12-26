@@ -18,6 +18,12 @@ Format:
 
 ---
 
+## 2026-12-26 · NHL re-sign cost v2.1 -> v2.2 · PR 243
+- Change: a second number beside the price. "Worth at 27" is the same market model's price for the same play from a 27-year-old free agent (skaters 27 and older only). The price itself is unchanged and the card now calls it "Likely pay".
+- Why: Eric (Dec 25): "What the player is WORTH vs what the player is likely to be paid. I think it's worth noting both, and modeling both." He also asked for the age curve to be checked for elite players.
+- Evidence: letting the age discount vary by rank did not help (forward test -0.001 [-0.005, +0.003], 287 deals); only 5 of 443 deals are elite players aged 31+, so the data cannot settle it. Worth cannot be tested against deals and is printed to the nearest $1M.
+- Review: Model Reviewer, pass with conditions, all applied (whitepaper section "Worth at 27"). Open: the curve may be too flat at the very top.
+
 ## 2026-12-26 · NHL re-sign cost v2 -> v2.1 · PR 243
 - Change: seasons with no league cap number grow at the cap's long-run rate (4.6% a year, 2005-06 to 2025-26) in place of an assumed 5%.
   New: three comparable deals per player. New on the card, not part of the price: each skater's line or pair and special-teams role from shift reports.

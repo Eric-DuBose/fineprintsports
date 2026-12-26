@@ -107,3 +107,13 @@ def test_cells_keep_every_shot():
     z = pd.DataFrame(dict(depth=[1., 10., 10.1, 33.3, 55.], lat=[0., 5., 5.1, -20.2, 30.], goal=[1, 0, 1, 0, 1]))
     c = card_facts.cells(z)
     assert sum(x[2] for x in c) == 5 and sum(x[3] for x in c) == 3
+
+
+def test_worth_is_separate_from_likely_pay():
+    """Eric, Dec 25: what he is worth and what he is likely to be paid are two numbers. Worth is the same play priced as a 27-year-old free agent;
+    it is left off for goalies and players under 27 (Model Reviewer), and a refused offer never moves it."""
+    k = resign.estimate(8476453, "R", 2027); assert k["worth"] > k["market"] and k["aav"] > k["market"] and k["refused"] == 15.0
+    assert resign.estimate(8476883, "G", 2028)["worth"] is None
+    D = dict(cap_now=104.0, now=dict(start=2019, years=8, aav=9.5, ufa=True, age=34), next=None, model=dict(k, worth_now=16.4))
+    t = card.deal(dict(contract=D)); assert "Worth at 27" in t and f"About ${k['worth']:.0f}M" in t and "About $16M" in t and "Likely pay" in t
+    D["model"] = dict(k, worth=None, worth_now=None); assert "Worth" not in card.deal(dict(contract=D))

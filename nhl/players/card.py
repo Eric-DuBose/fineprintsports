@@ -43,12 +43,12 @@ body{{font-family:Inter,sans-serif;color:{INK};-webkit-font-smoothing:antialiase
 .who{{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:20px}} .who h1{{font-size:58px;line-height:1;font-weight:800;letter-spacing:-.025em;white-space:nowrap}}
 .who p{{font-size:17px;font-weight:500;margin-top:3px;white-space:nowrap}} .who p b{{font-weight:700}} .who.snug p{{font-size:16px}}
 .story{{border-top:3px double {INK};padding-top:12px}} .story b{{display:block;font-size:27px;font-weight:750;letter-spacing:-.012em;line-height:1.2}}
-.deal{{width:auto}} .deal th{{font-size:14px;line-height:1.15;padding:0 0 4px 18px;text-align:right;vertical-align:bottom}} .deal td{{font-size:15px;line-height:1.2;padding:1.5px 0 1.5px 18px;text-align:right}}
+.deal{{width:auto}} .deal th{{font-size:14px;line-height:1.15;padding:0 0 4px 18px;text-align:right;vertical-align:bottom}} .deal td{{font-size:15px;line-height:1.2;padding:.8px 0 .8px 18px;text-align:right}}
 .deal th:first-child,.deal td:first-child{{padding-left:0;font-weight:500}} .deal th:first-child{{font-size:17px;font-weight:750}} .deal tr.pay td{{font-size:19px;font-weight:800}} .deal tr.pay td:first-child{{font-size:15px;font-weight:500}}
 .deal.tight th{{font-size:13.5px;padding-left:12px}} .deal.tight td{{font-size:14px;padding-left:12px}} .deal.tight tr.pay td{{font-size:16px}} .deal.tight tr.pay td:first-child{{font-size:14px}} .deal th.comp,.deal td.comp{{color:{MUTE}}}
-.ice{{display:grid;grid-template-columns:auto 1fr;gap:8px;margin-top:6px;align-items:stretch}} .types{{display:grid;grid-template-rows:repeat(5,1fr);gap:4px}}
+.ice{{display:grid;grid-template-columns:auto 1fr;gap:8px;margin-top:6px;align-items:stretch}} .types{{display:grid;grid-template-rows:repeat(5,1fr);gap:3px}}
 .types>div,.boxes>div{{border:1.5px solid {INK};border-radius:4px;text-align:center}} .types>div{{display:flex;flex-direction:column;justify-content:center}}
-.types h4{{font-size:13.5px;font-weight:650;white-space:nowrap}} .types b{{font-size:19px;font-weight:800;line-height:1.1}} .types span{{font-size:13.5px;font-weight:550;white-space:nowrap}}
+.types h4{{font-size:13px;font-weight:650;white-space:nowrap;line-height:1.1}} .types b{{font-size:18px;font-weight:800;line-height:1.1}} .types span{{font-size:13px;font-weight:550;white-space:nowrap;line-height:1.1}}
 .key{{display:flex;align-items:center;gap:5px;font-size:13.5px;font-weight:550;margin-top:5px;white-space:nowrap}} .key i{{display:inline-block;width:13px;height:13px;border:1px solid {INK}55;border-radius:2px;margin-left:7px}} .key i:first-child{{margin-left:0}}
 .ph em .sw{{display:inline-block;width:12px;height:12px;border-radius:2px;margin:0 4px 0 9px;vertical-align:-1px}}
 .vs{{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;margin-top:10px}} .vs>div{{padding:0 10px 0 16px;border-left:1px solid {RULE}}} .vs>div:first-child{{padding-left:0;border:0}}
@@ -149,8 +149,11 @@ def deal(F):
     col = lambda head, d, cap, cls="": (head, f"{d['years']} x {money(d['aav'])}", f"{d['aav'] / cap:.1%}", money(cap), str(d["start"]), f"July {d['start'] + d['years']}", then(d["ufa"], d["age"]), cls)
     cols.append(col("Now", now, D["cap_now"]))
     if nxt: cols.append(col("Next deal,<br>signed", nxt, nxt["cap"]))
-    if m: cols.append(("Model price<br>at signing" if nxt else "Model price,<br>next deal", f"{m['years']} x ${m['aav']:.2f}M", f"{m['share']:.1%}", f"${m['cap']:.1f}M", str(m["start"]), f"July {m['start'] + m['years']}", then(m["ufa_end"], m["age"] + m["years"]), ""))
+    has = bool(m and m.get("worth")); worth = ["" for _ in cols] + ([f"About ${m['worth']:.0f}M"] if has else [])
+    if has and m.get("worth_now"): worth[0] = f"About ${m['worth_now']:.0f}M"
+    if m: cols.append(("Likely pay<br>at signing" if nxt else "Likely pay,<br>next deal", f"{m['years']} x ${m['aav']:.2f}M", f"{m['share']:.1%}", f"${m['cap']:.1f}M", str(m["start"]), f"July {m['start'] + m['years']}", then(m["ufa_end"], m["age"] + m["years"]), ""))
     rows = ["Deal", "Share of cap", "Salary cap", "Starts", "Ends", "Then"]
+    if has: rows.insert(1, "Worth at 27"); cols = [x[:2] + (w,) + x[2:] for x, w in zip(cols, worth)]
     h = "<th>Contract</th>" + "".join(f'<th class="{x[-1]}">{x[0]}</th>' for x in cols)
     b = "".join(f'<tr class="{"" if i else "pay"}"><td>{r}</td>' + "".join(f'<td class="{x[-1]}">{x[i + 1]}</td>' for x in cols) + "</tr>" for i, r in enumerate(rows))
     return f'<table class="deal{" tight" if len(cols) > 3 else ""}"><tr>{h}</tr>{b}</table>'
@@ -204,7 +207,7 @@ def spread(ys, gap, lo, hi):
     return out
 
 
-def runs(F, c, w=622, h=358):
+def runs(F, c, w=622, h=344):
     """Each season as one running line by games played: this season in the team color, last season in ink, older ones pale."""
     R, L0, R0, T, B = F["runs"], 40, 128, 14, 28
     lo, hi = min(min(r["y"]) for r in R), max(max(r["y"]) for r in R)
@@ -296,11 +299,15 @@ def fine(F):
     """Two or three lines (Eric, Dec 25 2026: no wall of detail). The method is in docs/whitepapers/nhl-resign-cost.md."""
     G, D = F["goalie"], F["contract"]; m = D["model"]; g = "goalies" if G else "defensemen" if F["pos"] == "D" else "forwards"; o = ""
     if m:
-        o += f"<b>Model price</b>: {'he was' if D['next'] else 'he ranks'} {ordinal(m['rank'])} among {g}, priced from {m['deals']} deals since 2024. Typical miss: ${m['miss']:.1f}M a year"
+        if m.get("worth"): o += "<b>Worth at 27</b>: our estimate of what teams would pay a 27-year-old free agent who plays like this. "
+        o += f"<b>Likely pay</b>: {'he was' if D['next'] else 'he ranks'} {ordinal(m['rank'])} among {g}, priced at his real age from {m['deals']} deals since 2024. Typical miss: ${m['miss']:.1f}M a year"
+        if not m.get("cap_known", True): far = f"Assumes he still plays like this in {m['start']}; that cap is projected. "
+        else: far = ""
         if G and m["aav"] > m["highest"]: o += f", and no goalie price above {money(m['highest'])} has been tested"
         o += ". "
         if m["refused"]: o += f"Raised from {money(round(m['market'], 1))} because he reportedly turned down ${m['refused']:g}M. "
         if m["limit"]: o += "That is the league maximum. "
+        o += far
     if D["comps"]: o += "<b>Most like him</b>: closest in " + ("saves above expected and workload" if G else "scoring, chances and ice time") + " when they signed. "
     if F.get("role"): o += "<b>Role</b>: ice time and special-teams use, last 20 games. "
     return o + "<b>Expected goals</b>: what an average shooter scores on the same shots. Data: NHL. Contracts: news reports."

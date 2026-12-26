@@ -103,6 +103,7 @@ def snapshot(on):
 
 
 group = lambda pos: pos if pos in ("G", "D") else "F"
+PRIME = dict(age=27., ufa=1.)                  # the CBA's free-agency age, and where the fitted curve is highest among free-agent ages: his play priced with age set aside
 bends = lambda age: dict(a27=(age - 27).clip(0), a32=(age - 32).clip(0), young=(25 - age).clip(0))   # pay by age bends at 25, 27 and 32
 
 
@@ -207,12 +208,13 @@ def estimate(pid, pos, start, on=None, path=None):
     path = path or NOW; on = on or (dt.date.fromisoformat(str(CF.league()[0].date.max())) + dt.timedelta(1)).isoformat()
     S = signings(); S = S[S.pos.eq("G").eq(pos == "G") & (S.player_id != pid) & (S.signed < on)]   # never learns from his own deals or later ones
     f, cap = status(pid, pos, on, start), ceiling(start, path)
-    E = pd.DataFrame([dict(player_id=pid, pos=pos, signed=on, ahead=ahead(start, path), cap=cap, **f)])
-    v, y, r = (float(np.asarray(x)[0]) for x in price(S, E)); market = v; q = json.loads((HERE / "backtest.json").read_text())
+    E = pd.DataFrame([dict(player_id=pid, pos=pos, signed=on, ahead=ahead(start, path), cap=cap, **f), dict(player_id=pid, pos=pos, signed=on, ahead=ahead(start, path), cap=cap, **f | PRIME)])
+    P = [np.asarray(x, float) for x in price(S, E)]; v, y, r = (float(x[0]) for x in P); market = v; q = json.loads((HERE / "backtest.json").read_text())
+    worth = float(P[0][1]) if pos != "G" and f["age"] >= 27 and P[0][1] > market else None   # skaters past 27 only: teams already pay extra for youth, and goalie pay shows no age curve we can measure q = json.loads((HERE / "backtest.json").read_text())
     no = turned_down(pid, start, on)
     if no is not None: v, y = min(above(v, no.aav, q["spread"]), MAX_SHARE * cap), max(y, no.years)   # the team has already offered that long
     years = int(np.clip(round(y), 1, MAX_YEARS if on >= NEW_CBA else 8)); t = q["bands"][band(pos, r, market)]
-    return dict(aav=float(v), years=years, share=float(v / cap), cap=cap, start=start, cap_known=start in path, cap_through=int(max(path)), rank=int(r), market=market, refused=None if no is None else float(no.aav),
+    return dict(aav=float(v), years=years, share=float(v / cap), cap=cap, start=start, cap_known=start in path, cap_through=int(max(path)), rank=int(r), market=market, refused=None if no is None else float(no.aav), worth=worth,
                 age=f["age"], ufa=bool(f["ufa"]), deals=len(S), ufa_end=bool(f["age"] + years >= 27 or f["service"] + years >= 7), limit=bool(v > MAX_SHARE * cap - .01), miss=t["miss"], years_miss=t["years_miss"], tested=t["tested"], highest=t["highest"])
 
 
@@ -233,6 +235,7 @@ def contract(pid, pos, season):
     if not now: return dict(cap_now=ceiling(season, NOW), now=None, next=nxt, model=None, comps=[], grow=GROW)
     if nxt and not nxt["summer"]: raise SystemExit(f"{pid}: a next deal belongs in signings.csv, so it can be priced on the day he signed")
     m = estimate(pid, pos, nxt["start"], nxt["signed"], path_at(nxt["summer"], nxt["signed"])) if nxt else estimate(pid, pos, now["end"])
+    m["worth_now"] = estimate(pid, pos, season)["worth"] if m["worth"] and not nxt and now["end"] > season else None   # the same play priced on this season's cap
     c = comparables(pid, pos, nxt["start"], nxt["signed"], path_at(nxt["summer"], nxt["signed"])) if nxt else comparables(pid, pos, now["end"])
     return dict(cap_now=ceiling(season, NOW), now=now, next=nxt, model=m, comps=c, grow=GROW)
 

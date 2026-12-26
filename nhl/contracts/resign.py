@@ -221,13 +221,13 @@ def contract(pid, pos, season):
     """Deals on file for a player (contracts.csv, then signings.csv) and the model's price for his next one. season = the starting year now.
 
     now: the deal he is on. next: a signed deal that has not started. model: the price of his next deal; when that one is already
-    signed, the price on the day he signed it. All None when nobody has entered his current deal, because then we don't know when it ends."""
+    signed, the price on the day he signed it. aav is None when only the length was reported (leave it blank in contracts.csv). All None when nobody has entered his current deal, because then we don't know when it ends."""
     A = pd.read_csv(HERE / "contracts.csv"); B = signings()
-    rows = [dict(start=int(r.start), years=int(r.years), aav=float(r.aav), signed=r.signed, summer=getattr(r, "summer", None)) for d in (B, A) for r in d[d.player_id == pid].itertuples()]
+    rows = [dict(start=int(r.start), years=int(r.years), aav=None if pd.isna(r.aav) else float(r.aav), signed=r.signed, summer=getattr(r, "summer", None)) for d in (B, A) for r in d[d.player_id == pid].itertuples()]
     deals = list({d["start"]: d for d in rows}.values())
     for d in deals:
         d["end"] = d["start"] + d["years"]                                     # the summer it runs out
-        d["share"], d["cap"], d["cap_known"] = d["aav"] / ceiling(d["start"], PAST | NOW), ceiling(d["start"], PAST | NOW), d["start"] in PAST | NOW
+        d["share"], d["cap"], d["cap_known"] = d["aav"] and d["aav"] / ceiling(d["start"], PAST | NOW), ceiling(d["start"], PAST | NOW), d["start"] in PAST | NOW
         f = status(pid, pos, f"{season}-10-01", d["end"]); d["age"], d["ufa"] = int(f["age"]), bool(f["ufa"])
     now = max((d for d in deals if d["start"] <= season < d["end"]), key=lambda d: d["start"], default=None)
     nxt = min((d for d in deals if d["start"] > season), key=lambda d: d["start"], default=None)

@@ -122,3 +122,8 @@ def test_worth_is_separate_from_likely_pay():
     assert "What we think he gets" in t and "6 x $16.68M" in t and "2027 to 2033" in t and "Worth" not in card.deal(F)
     u = card.spot(dict(F, worth=dict(w, dollars=15.2, printed="$15.2M", at_max=False))); assert "<b>$15.2M</b>" in u and "About" not in u and "most a deal" not in u and "range" not in u
     for none in (None, dict(w, dollars=None, low=None, high=None)): assert "worth" not in card.spot(dict(F, worth=none)) and "What we think he gets" in card.spot(dict(F, worth=none))
+
+
+def test_a_deal_whose_pay_was_never_reported_still_prints():
+    now = resign.contract(8482518, "C", 2026)["now"]; assert now["aav"] is None and now["share"] is None and now["end"] == 2027
+    t = card.deal(dict(contract=dict(cap_now=104.0, now=now, next=None, model=None))); assert "2 years" in t and "Pay not reported" in t and "$" not in t

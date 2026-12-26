@@ -135,7 +135,7 @@ def versus(F):
     o = ""
     if "last" in C: o += cell("Same point last season", C["last"])
     if "own" in C: o += cell(f"His average, last {C['own']['n']} seasons", C["own"]["v"])
-    o += cell(f"Typical {C['peer']}", C["typical"])
+    if G or F.get("role"): o += cell(f"Typical {C['peer']}", C["typical"])      # a call-up with no line yet has no peers to sit beside
     b = C["best"]; o += cell(("Next best: " if b["first"] else "Leader: ") + html.escape(b["name"].split(" ", 1)[-1]), b["v"])
     return f'<div class="vs">{o}</div>'
 
@@ -150,7 +150,7 @@ def deal(F):
     if not D["now"]: return "<div></div>"                                     # the website can show a player whose deal is not on file; a card is held
     now, nxt, m, cols = D["now"], D["next"], D["model"], []
     then = lambda ufa, age: f"{'UFA' if ufa else 'RFA'} at {int(age)}"
-    col = lambda head, d, cap, cls="": (head, f"{d['years']} x {money(d['aav'])}", f"{d['aav'] / cap:.1%}", f"{d['start']} to {d['start'] + d['years']}", then(d["ufa"], d["age"]), cls)
+    col = lambda head, d, cap, cls="": (head, f"{d['years']} x {money(d['aav'])}" if d["aav"] else f"{plural(d['years'], 'year')}", f"{d['aav'] / cap:.1%}" if d["aav"] else "Pay not reported", f"{d['start']} to {d['start'] + d['years']}", then(d["ufa"], d["age"]), cls)
     cols.append(col("Now", now, D["cap_now"]))
     if nxt: cols.append(col("Next deal,<br>signed", nxt, nxt["cap"]))
     rows = ["Deal", "Share of cap", "Runs", "Then"]

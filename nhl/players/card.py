@@ -11,6 +11,7 @@ ROOT = HERE.parents[1]
 sys.path[:0] = [str(ROOT), str(HERE)]
 import brand, logo_ink  # noqa: E402
 import card_facts as CF  # noqa: E402
+sys.path.insert(0, str(ROOT / "nhl/contracts")); import resign  # noqa: E402
 
 INK, MUTE, RULE, GOOD, BAD, PAPER = "#1A1612", "#5A5147", "#1A161226", "#1E7A4C", "#B4361B", "#F4EFE6"
 ICE, SHOT = "#FBF8F2", "#DCD3C3"            # a rink cell nobody shot from, and one with shots but no goal
@@ -160,10 +161,14 @@ def spot(F):
     """The two numbers Eric wants at the top (Dec 25): what he is worth, and what we think he gets paid."""
     D = F["contract"]; m = D.get("model")
     if not (D["now"] and m): return ""
-    yr = CF.season_name(m["start"] * 10000 + m["start"] + 1); o = ""
-    if m.get("worth"):
-        sub = f"a year at the {yr} cap" + (f'<br>about ${m["worth_now"]:.0f}M at this season\'s' if m.get("worth_now") else "")
-        o += f'<div><div class="k">What he is worth</div><b>About ${m["worth"]:.0f}M</b><div class="t">{sub}</div></div>'
+    o = ""
+    w = F.get("worth")
+    if w and w["dollars"] is not None:
+        top = resign.MAX_SHARE * w["cap"]; full = lambda v: round(v) > top - .05       # Eric, Dec 26: never a worth above 20% of the cap, the most a deal can pay
+        v, low, high = (money(round(top, 1)) if full(w[k]) else f"${max(round(w[k]), 1)}M" for k in ("dollars", "low", "high"))
+        likely = f"likely range {low} to {high}" if low != high else ""
+        sub = ("the most a deal can pay<br>" if full(w["dollars"]) else "") + f"this season, {money(w['cap'])} cap" + (f"<br>{likely}" if likely else "")
+        o += f'<div><div class="k">What he is worth</div><b>{v if full(w["dollars"]) else "About " + v}</b><div class="t">{sub}</div></div>'
     head = "Our price when he signed" if D["next"] else "What we think he gets"
     o += f'<div><div class="k">{head}</div><b>{m["years"]} x ${m["aav"]:.2f}M</b><div class="t">{m["start"]} to {m["start"] + m["years"]}, {m["share"]:.1%} of the cap</div></div>'
     return f'<div class="spot">{o}</div>'
@@ -309,7 +314,7 @@ def fine(F):
     """Two or three lines (Eric, Dec 25 2026: no wall of detail). The method is in docs/whitepapers/nhl-resign-cost.md."""
     G, D = F["goalie"], F["contract"]; m = D["model"]; g = "goalies" if G else "defensemen" if F["pos"] == "D" else "forwards"; o = ""
     if m:
-        if m.get("worth"): o += "<b>What he is worth</b>: our estimate of what teams would pay a 27-year-old free agent who plays like this. "
+        if (F.get("worth") or {}).get("dollars") is not None: o += "<b>What he is worth</b>: his share of the cap this season if pay followed the wins he adds. "
         o += f"<b>What we think he gets</b>: {'he was' if D['next'] else 'he ranks'} {ordinal(m['rank'])} among {g}, priced at his real age from {m['deals']} deals since 2024. Typical miss: ${m['miss']:.1f}M a year"
         if not m.get("cap_known", True): far = f"Assumes he still plays like this in {m['start']}; that cap is projected. "
         else: far = ""

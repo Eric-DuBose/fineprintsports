@@ -243,6 +243,8 @@ def facts(who):
     F["compare"] = compare(pid, me, group, "gsae" if G else "p", ln["gsae" if G else "p"], int(ln["gp"]))
     sys.path.insert(0, str(ROOT / "nhl/contracts")); import resign   # here, because resign reads this module
     F["contract"] = resign.contract(pid, F["pos"], CUR // 10000)
+    sys.path.insert(0, str(ROOT / "nhl/worth")); import worth
+    F["worth"] = worth.worth(pid) if pid in worth.tables()[0].index else None   # dollars is None for goalies: not ready (Model Reviewer)
     F["zones_since"] = season_name(max(since[0], me.season.min()))
     F["last"] = []
     for r in last.itertuples():

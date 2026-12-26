@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2136892525923226070",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5lqm5ubme2v",
+  "updated_at": "2026-12-26T18:30:58.052333+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "\"Win the AFC North 81% of the time\" reads like simulation output. Say it as a chance from our model.",
+      "\"By 7, 27-20\" gives the margin twice and repeats the pick on the graphic. The division stakes make the clearer hook.",
+      "Graphic note, outside the story line: there is a large empty area between the red zone line and the footer, against the no-empty-gaps design standard. The model pick box also says \"sims\"."
+    ],
+    "before": "Bengals at Colts, 4:30 PM ET\n\nOur model has the Bengals by 7, 27-20. The Bengals win the AFC North 81% of the time with a win today and 52% with a loss.\n\n#FinePrintSports #NFL #RuleTheJungle #ForTheShoe",
+    "after": "Bengals at Colts, 4:30 PM ET\n\nOur model gives the Bengals an 81% chance to win the AFC North if they win today. With a loss, it's 52%.\n\n#FinePrintSports #NFL #RuleTheJungle #ForTheShoe",
+    "model": "claude-sonnet-5-6"
+  }
+}

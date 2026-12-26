@@ -1219,3 +1219,8 @@ facts["verdict"] = auto_head   # The Verdict line, computed
 facts["swing_ids"] = SWING_IDS
 facts["dtw"] = {"winner": DW, **{k: v for k, v in DTI.items() if k != "drive_xp"}}
 (ROOT / "raw/facts").mkdir(parents=True, exist_ok=True); json.dump(facts, open(ROOT / f"raw/facts/{GID}.json", "w"), indent=1, default=str)
+
+if _os.environ.get("RECAP_CARDS"):   # DRAFT phone cards (visual/phone/nfl_recap_cards.py), only when asked; nothing posts them
+    from visual.cards import render
+    from visual.phone import nfl_recap_cards as NC
+    render([p for _, p, _ in NC.cards(NC.from_recap(globals()))], _os.environ["RECAP_CARDS"], size=NC.CARD_TALL)

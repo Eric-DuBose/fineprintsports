@@ -4,15 +4,18 @@ A timing file (visual/video/data/voice_*.json) lists the good stretches of the t
 leave after it, and the moments the pictures wait for. Nothing is stretched or generated: the words are cut, levelled and closed up.
 The take itself stays out of the repo.
 """
-import pathlib, subprocess, tempfile, wave
+import pathlib, re, subprocess, tempfile, wave
 
 import numpy as np
 
 SR = 48000
 LEAD, TAIL = .15, 1.8          # silence before the first word and after the last
-PRE, POST = .05, .12           # kept around every cut so no word is clipped
-# Dec 26 take: about 20 dB down above 1 kHz (far from the mic or off to its side), so the top is lifted before levelling
-CHAIN = "highpass=f=80,equalizer=f=350:t=q:w=0.9:g=-4,highshelf=f=1500:g=9,equalizer=f=4500:t=q:w=1:g=2,acompressor=threshold=-20dB:ratio=3:attack=8:release=140,deesser=i=0.3"
+PRE, POST = .12, .15           # kept around every cut: no clipped words, and some of the breath stays
+# The Dec 26 take is dull above 1 kHz, so the top is lifted a little. Kept light on purpose: heavy levelling and de-essing on the first cut
+# took about a third off the gap between Eric's loud and quiet words, and a listener took it for AI (Dec 26).
+CHAIN = "highpass=f=70,equalizer=f=350:t=q:w=0.9:g=-2,highshelf=f=2000:g=5,acompressor=threshold=-18dB:ratio=1.6:attack=20:release=250"
+ROOM = 10 ** (-62 / 20)        # faint room tone, so the pauses never drop to dead silence
+LOUD, PEAK = -15, -1.5
 
 
 def clock(clips):
@@ -30,7 +33,7 @@ def clock(clips):
 
 
 def render(raw, clips, out):
-    """The finished narration as a 48 kHz mono WAV at -14 LUFS, the level both apps play at."""
+    """The finished narration as a 48 kHz mono WAV at one fixed gain, so loud words stay louder than quiet ones."""
     pcm = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", str(raw), "-ac", "1", "-ar", str(SR), "-af", "volume=14dB," + CHAIN, "-f", "f32le", "-"],
                          capture_output=True, check=True).stdout
     x = np.frombuffer(pcm, np.float32); at, end = clock(clips); y = np.zeros(int(end * SR) + 1, np.float32)
@@ -38,11 +41,15 @@ def render(raw, clips, out):
         i, j = int(max(0, a - PRE) * SR), min(len(x), int((b + POST) * SR)); seg = x[i:j].copy()
         f = int(.03 * SR); seg[:f] *= np.linspace(0, 1, f); seg[-f:] *= np.linspace(1, 0, f)
         k = int((at(a) - (a - i / SR)) * SR); seg = seg[:len(y) - k]; y[k:k + len(seg)] += seg
+    y += np.convolve(np.random.default_rng(1).normal(0, ROOM * 4, len(y)), np.ones(16) / 16, "same").astype(np.float32)
     with tempfile.TemporaryDirectory() as td:
         w = pathlib.Path(td) / "v.wav"
         with wave.open(str(w), "wb") as f:
             f.setnchannels(1); f.setsampwidth(2); f.setframerate(SR); f.writeframes((np.clip(y, -1, 1) * 32767).astype("<i2").tobytes())
-        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", w, "-af", "loudnorm=I=-14:TP=-1.5:LRA=7", "-ar", str(SR), str(out)], check=True)
+        log = subprocess.run(["ffmpeg", "-hide_banner", "-i", w, "-af", "ebur128=framelog=quiet", "-f", "null", "-"], capture_output=True, text=True, check=True).stderr
+        gain = LOUD - float(re.findall(r"I:\s+(-?[\d.]+) LUFS", log)[-1])
+        limit = f"volume={gain:.1f}dB,alimiter=limit={10 ** (PEAK / 20):.3f}:attack=5:release=80:level=false"
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", w, "-af", limit, "-ar", str(SR), str(out)], check=True)
     return end
 
 

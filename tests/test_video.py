@@ -40,3 +40,13 @@ def test_hockey_records_split_overtime_losses():
     from visual.video import upset_rate as r
     assert r.nhl_record("CAR", "2026-10-18") == (7, 1, 1)
     assert r.nhl_record("CGY", "2026-10-18") == (1, 6, 0)
+
+
+def test_brand_video_matches_the_posted_recap():
+    from visual.video import behind_the_score as b
+    root = pathlib.Path(__file__).resolve().parents[1]
+    g = b.load(root / "graphics/nhl/recaps/2026-12-22/2026020598.json")
+    assert b.check(g) == []
+    assert (g["w"], g["l"], len(g["goals"]), max(p for _, p in g["goals"])) == (9, 3, 9, 22)
+    g["dtw"] = {"Los Angeles": 55.0, "Minnesota": 45.0}
+    assert b.check(g) == ["loser wins most replays"]

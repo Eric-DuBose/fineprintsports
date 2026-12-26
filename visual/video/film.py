@@ -22,11 +22,12 @@ def shoot(html, times, folder):
         subprocess.run(["node", td / "s.js", td / "p.html", folder.resolve(), td / "t.json"], check=True)
 
 
-def film(html, total, out):
-    """Render `total` seconds of the page to `out` (H.264, 30 fps, silent audio track so every app accepts it)."""
+def film(html, total, out, audio=None):
+    """Render `total` seconds of the page to `out` (H.264, 30 fps). `audio` is a sound file; without one the track is silent, which
+    every app still accepts."""
+    sound = ["-i", str(audio)] if audio else ["-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo"]
     with tempfile.TemporaryDirectory() as td:
         shoot(html, [i / FPS for i in range(round(total * FPS))], pathlib.Path(td))
-        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS), "-i", f"{td}/%05d.jpg", "-f", "lavfi", "-i",
-                        "anullsrc=r=48000:cl=stereo", "-shortest", "-vf", "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p",
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS), "-i", f"{td}/%05d.jpg", *sound, "-shortest", "-vf", "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p",
                         "-c:v", "libx264", "-crf", "17", "-preset", "medium", "-colorspace", "bt709", "-color_primaries", "bt709",
-                        "-color_trc", "bt709", "-c:a", "aac", "-movflags", "+faststart", out], check=True)
+                        "-color_trc", "bt709", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", out], check=True)

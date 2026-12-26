@@ -1,0 +1,130 @@
+{
+ "text": "Game of the Night\n\nNuggets 116, Warriors 108\n\nDenver was down 8 with 4:44 left in the second quarter. Its win chance was 28% at that point. Nikola Jokic and Jamal Murray did the rest.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #MileHighBasketball #DubNation",
+ "alt": "The Fine Print NBA recap: Nuggets 116, Warriors 108. Win-chance chart with the biggest swings, how rare the game was this season, how often each team wins with average shooting, how rare the game was, a court map of where the points came from, and each team's rotation. Denver won 116-108 after 12-0 and 11-0 runs, and its biggest deficit was 8 points in the second quarter. Nikola Jokic had 22 points, 14 rebounds and 14 assists, and Jamal Murray scored 27.",
+ "gotn": true,
+ "facts": {
+  "game": "401909101",
+  "date": "2026-12-25",
+  "score": {
+   "GS": 108,
+   "DEN": 116
+  },
+  "pregame_home": 0.48,
+  "pregame_margin_home": -1,
+  "pregame_injuries": {
+   "GS": [
+    [
+     "Stephen Curry",
+     "day-to-day",
+     1
+    ],
+    [
+     "De'Anthony Melton",
+     "out",
+     1
+    ]
+   ],
+   "DEN": [
+    [
+     "DeMar DeRozan",
+     "out",
+     1
+    ]
+   ]
+  },
+  "low": [
+   0.27587566211798975,
+   "Q2 4:44",
+   8
+  ],
+  "four_factors": {
+   "efg": 3.943647447497517,
+   "tovr": 5.666169931656666,
+   "orbr": 1.565810145939121,
+   "ftr": -0.1792727399304842
+  },
+  "fine_print_margin": {
+   "team": "DEN",
+   "points": 4.3
+  },
+  "luck3": {
+   "GS": -7.805699709737004,
+   "DEN": -7.395109508312077
+  },
+  "luckft": {
+   "GS": -1.3880032961196989,
+   "DEN": -1.3676815391787684
+  },
+  "win": "DEN",
+  "lose": "GS",
+  "how_rare": {
+   "p_low": "Nuggets down 8 with 4:44 left in the second, their biggest deficit.",
+   "p_late": "Nuggets up 15 with 5:00 left. Warriors got no closer than 6.",
+   "p_big": "Draymond Green's 5‑foot layup with 9:13 left in the third. Nuggets: 53% to 46%.",
+   "p_swing": "5 lead changes and 4 ties. Nuggets led for 21 of 48 minutes."
+  },
+  "nick": {
+   "GS": "Warriors",
+   "DEN": "Nuggets"
+  },
+  "gotn": true,
+  "records": {
+   "GS": "15-16",
+   "DEN": "17-12"
+  },
+  "line_scores": {
+   "GS": "30|29|25|24",
+   "DEN": "24|31|37|24"
+  },
+  "biggest_runs": [
+   "12-0 DEN Q3 8:11 to Q3 6:13",
+   "11-0 DEN Q3 0:05 to Q4 10:01",
+   "9-0 GS Q4 4:58 to Q4 2:47"
+  ],
+  "cold_spells": {
+   "GS": [
+    4,
+    "Q1 9:49",
+    "Q1 8:31"
+   ],
+   "DEN": [
+    5,
+    "Q1 10:44",
+    "Q1 7:58"
+   ]
+  },
+  "expected_points": {
+   "GS": 102.4,
+   "DEN": 106.6
+  },
+  "rarity_top_pct": {
+   "p_low": 39.6,
+   "p_late": 49.8,
+   "p_big": 66.5,
+   "p_swing": 36.8
+  },
+  "deck": "Denver won 116-108 after 12-0 and 11-0 runs, and its biggest deficit was 8 points in the second quarter. Nikola Jokic had 22 points, 14 rebounds and 14 assists, and Jamal Murray scored 27.",
+  "kicker": "Denver's 12-0 and 11-0 runs decided it"
+ },
+ "headline": "Nuggets 116, Warriors 108",
+ "png": "NBA Recap DEN at GS.png",
+ "status": "held: fits on the page",
+ "cards": [
+  {
+   "png": "cards/401909101_1.png",
+   "alt": "Nuggets 116, Warriors 108. Denver won 116-108 after 12-0 and 11-0 runs, and its biggest deficit was 8 points in the second quarter. Nikola Jokic had 22 points, 14 rebounds and 14 assists, and Jamal Murray scored 27. Win chance by minute, Nuggets low 28%. Deserved to win: 60% Nuggets, if both teams shot at average rates. Expected: Nuggets by 4. Final: Nuggets by 8. Best games: Nikola Jokic 22 pts, 14 reb, 14 ast; Jamal Murray 27 pts, 3 reb, 7 ast."
+  },
+  {
+   "png": "cards/401909101_2.png",
+   "alt": "Nuggets 116, Warriors 108. Court map of where the points came from. Nuggets: at the rim 14, other twos 54, corner threes 6, other threes 24, free throws 18. Warriors: at the rim 10, other twos 44, corner threes 12, other threes 24, free throws 18."
+  },
+  {
+   "png": "cards/401909101_3.png",
+   "alt": "Nuggets 116, Warriors 108. The four biggest swings, with the Nuggets win chance before and after: Q2 4:42, Nikola Jokic makes a two point shot, 28% to 34%; Q3 9:13, Draymond Green makes a 5-foot layup, 53% to 46%; Q3 0:32, Julian Strawther makes a 25-foot three, 74% to 81%; Q4 11:37, Julian Strawther makes a 9-foot two point shot, 83% to 90%."
+  },
+  {
+   "png": "cards/401909101_4.png",
+   "alt": "Nuggets 116, Warriors 108. Deserved to win: 60% Nuggets, if both teams shot at average rates. Expected: Nuggets by 4. Final: Nuggets by 8. Expected points: Nuggets 107, Warriors 102. 4-point shooting swing to the Nuggets, smaller than in 80% of games."
+  }
+ ]
+}

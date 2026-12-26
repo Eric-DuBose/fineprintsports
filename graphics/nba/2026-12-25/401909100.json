@@ -43,22 +43,22 @@
    12
   ],
   "four_factors": {
-   "efg": 0.7801590084910085,
-   "tovr": 3.6482235087676007,
-   "orbr": -1.6091544655013235,
-   "ftr": 1.43578188438826
+   "efg": 0.7799539597911448,
+   "tovr": 3.644432638273005,
+   "orbr": -1.6084854122920276,
+   "ftr": 1.4355968154985213
   },
   "fine_print_margin": {
    "team": "OKC",
    "points": 2.5
   },
   "luck3": {
-   "MIN": 8.65813522964356,
-   "OKC": -3.3418647703564393
+   "MIN": 8.673322191925411,
+   "OKC": -3.3266778080745887
   },
   "luckft": {
-   "MIN": 1.7888514564512068,
-   "OKC": 2.8660506164248467
+   "MIN": 1.7891883661606691,
+   "OKC": 2.8664307839947796
   },
   "win": "OKC",
   "lose": "MIN",
@@ -105,7 +105,7 @@
   "rarity_top_pct": {
    "p_low": 12.6,
    "p_late": 35.5,
-   "p_big": 41.1,
+   "p_big": 41.0,
    "p_swing": 19.6
   },
   "deck": "Thunder trailed by 12 with 9:27 left in the second, when our model gave them a 10% chance. Shai Gilgeous-Alexander scored 38 and Jared McCain added 31 in the 114-107 win over Minnesota.",

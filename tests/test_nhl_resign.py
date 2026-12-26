@@ -65,7 +65,7 @@ def test_contract_table_shows_one_price():
     comp = dict(name="Evan Bouchard", summer=2025, signed=2025, start=2025, years=4, aav=10.5, share=.11, today=12.5, season=2027, age=25.7, rank=8)
     F = dict(contract=dict(cap_now=104.0, now=now, next=d, model=MODEL, comps=[comp] * 4)); t = card.deal(F)
     assert "8 x $20.4M" in t and "7 x $15.60M" in t and "UFA at 28" in t and "range" not in t and " to $" not in t
-    assert "Bouchard, 2025, age 25" in card.likes(F) and "4 x $10.5M" in card.likes(F) and "11.0% of cap, $12.5M<" in card.likes(F) and "2027-28 cap" in card.likes(F)
+    t = card.likes(F); assert "Bouchard</b>, 25, 11.0% of cap" in t and "font-size:14.0px" in t and "Signed 2025</span><b>4 x $10.5M" in t and "In 2027-28</span><b>4 x $12.5M" in t
     assert "table" not in card.deal(dict(contract=dict(cap_now=104.0, now=None, next=None, model=None, comps=[])))
 
 

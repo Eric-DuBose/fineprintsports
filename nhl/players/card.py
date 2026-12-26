@@ -53,8 +53,9 @@ body{{font-family:Inter,sans-serif;color:{INK};-webkit-font-smoothing:antialiase
 .ph em .sw{{display:inline-block;width:12px;height:12px;border-radius:2px;margin:0 4px 0 9px;vertical-align:-1px}}
 .vs{{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;margin-top:10px}} .vs>div{{padding:0 10px 0 16px;border-left:1px solid {RULE}}} .vs>div:first-child{{padding-left:0;border:0}}
 .vs .k{{font-size:15px;font-weight:500;line-height:1.25;white-space:nowrap}} .vs .x{{font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1.2;white-space:nowrap}} .vs .x i{{font-style:normal;font-size:16px;font-weight:700;letter-spacing:0;margin-left:7px}}
-.like{{display:grid;grid-template-columns:186px repeat(4,1fr);border-top:1px solid {INK};padding-top:8px}} .like>div{{padding:0 6px 0 10px;min-width:0;border-left:1px solid {RULE}}} .like>div:first-child{{padding-left:0;border:0}}
-.like .k{{font-size:14px;font-weight:500;white-space:nowrap}} .like .k b{{font-size:17px;font-weight:750}} .like .x{{font-size:23px;font-weight:800;letter-spacing:-.015em;line-height:1.2;white-space:nowrap}} .like .t{{font-size:14px;font-weight:500;white-space:nowrap;line-height:1.35}}
+.like{{display:grid;grid-template-columns:214px repeat(4,1fr);border-top:1px solid {INK};padding-top:8px}} .like>div{{padding:0 6px 0 10px;min-width:0;border-left:1px solid {RULE}}} .like>div:first-child{{padding-left:0;border:0}}
+.like .k{{font-size:14px;font-weight:500;white-space:nowrap}} .like .k b{{font-weight:750}} .like>div:first-child .k b{{font-size:17px}}
+.like .r{{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;font-weight:500;white-space:nowrap;line-height:1.3;gap:6px}} .like .r b{{font-size:16px;font-weight:700}} .like .r.now b{{font-size:19px;font-weight:800}} .like .t{{font-size:13.5px;font-weight:500;white-space:nowrap;line-height:1.35}}
 .boxes{{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-top:5px}} .boxes>div{{padding:3px 0 4px}}
 .boxes h4{{font-size:14px;font-weight:650;white-space:nowrap}} .boxes b{{display:block;font-size:25px;font-weight:800;line-height:1.12}} .boxes span{{display:block;font-size:14px;font-weight:550;white-space:nowrap}}
 .big{{display:grid;grid-template-columns:repeat(4,1fr);border-top:4px solid {INK};border-bottom:1px solid {INK}}}
@@ -160,10 +161,11 @@ def likes(F):
     c = F["contract"]["comps"]
     if not c: return ""
     yr = CF.season_name(c[0]["season"] * 10000 + c[0]["season"] + 1)
-    o = f'<div><div class="k"><b>Players most like him</b></div><div class="t">Deal as signed, then its</div><div class="t">share of the {yr} cap</div></div>'
+    o = f'<div><div class="k"><b>Players most like him</b></div><div class="t">Age and share of cap at signing,</div><div class="t">the deal he signed, and that</div><div class="t">deal at the {yr} cap</div></div>'
     for x in c:
-        o += (f'<div><div class="k">{html.escape(x["name"].split(" ", 1)[-1])}, {x["signed"]}, age {int(x["age"])}</div><div class="x">{x["years"]} x {money(x["aav"])}</div>'
-              f'<div class="t">{x["share"]:.1%} of cap, ${x["today"]:.1f}M</div></div>')
+        last = x["name"].split(" ", 1)[-1]; size = min(14, 188 / (.49 * (len(last) + 18)))
+        o += (f'<div><div class="k" style="font-size:{size:.1f}px"><b>{html.escape(last)}</b>, {int(x["age"])}, {x["share"]:.1%} of cap</div>'
+              f'<div class="r"><span>Signed {x["signed"]}</span><b>{x["years"]} x {money(x["aav"])}</b></div><div class="r now"><span>In {yr}</span><b>{x["years"]} x ${x["today"]:.1f}M</b></div></div>')
     return f'<div class="like">{o}</div>'
 
 
@@ -323,7 +325,7 @@ def page(F):
 <div class="fine">{fine(F)}</div></div>
 <script>document.fonts.ready.then(()=>{{const p=document.querySelector('.page'),k=[...p.children],bad=[];
 const need=k.reduce((s,e)=>s+e.getBoundingClientRect().height,0)+30;if(need>1600)bad.push('page is '+Math.round(need-1600)+' px too tall');document.body.dataset.room=Math.round(1600-need);
-for(const e of p.querySelectorAll('h1,h2,h3,p,td,.v,.r,.l,.s,.m,.n,.story b,.k,.x,h4,.key,.types span,.like .k,.like .x,.like .t')){{const b=e.getBoundingClientRect();if(b.right>1157||e.scrollWidth>e.clientWidth+1&&getComputedStyle(e).display!='inline')bad.push('cut off: '+e.textContent.slice(0,40))}}
+for(const e of p.querySelectorAll('h1,h2,h3,p,td,.v,.r,.l,.s,.m,.n,.story b,.k,.x,h4,.key,.types span,.like .k,.like .r,.like .t')){{const b=e.getBoundingClientRect();if(b.right>1157||e.scrollWidth>e.clientWidth+1&&getComputedStyle(e).display!='inline')bad.push('cut off: '+e.textContent.slice(0,40))}}
 for(const i of document.images)if(!i.naturalWidth)bad.push('missing logo');document.body.dataset.fit=bad.join(' | ')||'ok'}})</script></body></html>"""
 
 

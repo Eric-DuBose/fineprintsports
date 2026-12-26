@@ -1,0 +1,15 @@
+{
+  "x": "https://x.com/i/status/2136945328225972292",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5m4ddgnto2d",
+  "updated_at": "2026-12-26T22:00:46.771367+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "\"Win the NFC North 13% of the time\" is simulation wording that a casual fan may not get in one read. It now says the model gives them a 13% chance.",
+      "The 23-20 score repeats the model pick shown on the graphic, so it was cut from the story."
+    ],
+    "before": "Commanders at Vikings, 8:00 PM ET\n\nOur model has the Vikings by 3, 23-20. The Vikings win the NFC North 13% of the time with a win tonight and 0% with a loss.\n\n#FinePrintSports #NFL #RaiseHail #Skol",
+    "after": "Commanders at Vikings, 8:00 PM ET\n\nOur model has the Vikings by 3. It gives them a 13% chance to take the NFC North if they win tonight and 0% if they lose.\n\n#FinePrintSports #NFL #RaiseHail #Skol",
+    "model": "claude-sonnet-5-6"
+  }
+}

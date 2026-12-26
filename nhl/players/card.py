@@ -130,12 +130,12 @@ def deal(F):
     now, nxt, m = D["now"], D["next"], D["model"]; cols = []
     cur = CF.CUR // 10000
     end = lambda d: (f"July {d['end']}", f"{'UFA' if d['ufa'] else 'RFA'} at {d['age']}")
-    if now: cols.append(("Now", money(now["aav"]), "", f"{now['aav'] / D['cap_now']:.1%}", money(D["cap_now"]), f"{now['years']}, " + ("last one" if now["end"] - cur == 1 else f"{now['end'] - cur} left"), *end(now)))
-    if nxt: cols.append(("Next deal,<br>signed", money(nxt["aav"]), "", f"{nxt['share']:.1%}", money(nxt["cap"]), f"{nxt['years']} from {nxt['start']}", *end(nxt)))
-    if m: cols.append(("Model price<br>at signing" if nxt else "Model price,<br>next deal", f"${m['aav']:.1f}M", f"${m['lo']:.1f}M to ${m['hi']:.1f}M", f"{m['share']:.1%}", f"${m['cap']:.1f}M", f"{m['years']} from {m['start']}", f"July {m['start'] + m['years']}", f"{'UFA' if m['ufa_end'] else 'RFA'} at {int(m['age'] + m['years'])}"))
-    rows = ["Per year", "Likely range", "Share of cap", "Salary cap", "Years", "Ends", "Then"]
+    if now: cols.append(("Now", money(now["aav"]), f"{now['aav'] / D['cap_now']:.1%}", money(D["cap_now"]), f"{now['years']}, " + ("last one" if now["end"] - cur == 1 else f"{now['end'] - cur} left"), *end(now)))
+    if nxt: cols.append(("Next deal,<br>signed", money(nxt["aav"]), f"{nxt['share']:.1%}", money(nxt["cap"]), f"{nxt['years']} from {nxt['start']}", *end(nxt)))
+    if m: cols.append(("Model price<br>at signing" if nxt else "Model price,<br>next deal", f"${m['aav']:.1f}M", f"{m['share']:.1%}", f"${m['cap']:.1f}M", f"{m['years']} from {m['start']}", f"July {m['start'] + m['years']}", f"{'UFA' if m['ufa_end'] else 'RFA'} at {int(m['age'] + m['years'])}"))
+    rows = ["Per year", "Share of cap", "Salary cap", "Years", "Ends", "Then"]
     h = "<th>Contract</th>" + "".join(f"<th>{x[0]}</th>" for x in cols)
-    b = "".join("" if i == 1 and not m else f'<tr class="{"" if i else "pay"}"><td>{r}</td>' + "".join(f"<td>{x[i + 1]}</td>" for x in cols) + "</tr>" for i, r in enumerate(rows))
+    b = "".join(f'<tr class="{"" if i else "pay"}"><td>{r}</td>' + "".join(f"<td>{x[i + 1]}</td>" for x in cols) + "</tr>" for i, r in enumerate(rows))
     return f'<table class="deal"><tr>{h}</tr>{b}</table>'
 
 
@@ -244,10 +244,15 @@ def ten(F):
 
 
 def fine(F):
-    G, m = F["goalie"], F["contract"]["model"]
-    return ((f"<b>Contract model</b>: priced from {m['deals']} skater deals signed since 2024 and the projected salary cap. Of {m['tested']} deals about this size in 2026, "
-             f"{m['held']} landed in the likely range when we tested it. Star deals often cost more than it says. " if m else
-             "<b>Contract</b>: no price for his next deal yet, because too few goalies sign to give an honest range. " if G else "")
+    G, m = F["goalie"], F["contract"]["model"]; g = "goalies" if G else "defensemen" if F["pos"] == "D" else "forwards"
+    if m:
+        price = (f"<b>Model price</b>: {'he was' if F['contract']['next'] else 'he ranks'} {ordinal(m['rank'])} among {g} on recent play, weighted by what teams pay for. "
+                 f"Priced from {m['deals']} {'goalie' if G else 'skater'} deals since 2024, his age and the projected cap")
+        price += (f": {money(round(m['market'], 1))}, then raised because he reportedly turned down ${m['refused']:g}M a year. That last step is untested. " if m["refused"] else
+                  f". In testing, prices like this missed by ${m['miss']:.1f}M and {m['years_miss']:.1f} years on average. ")
+        if m["limit"]: price += "This is the most the league allows, 20% of the cap. "
+        if G and m["aav"] > m["highest"]: price += f"Few goalies sign, and no tested price was above {money(m['highest'])}. "
+    return ((price if m else "")
             + "<b>Expected goals</b>: what an average shooter scores on the same shots. Empty-net shots are left out. "
             + (f"<b>Best chances</b>: shots with a {CF.HQ:.0%} or better chance to score. Goals saved above expected barely carries over from one season to the next. " if G else
                "Finishing above it mostly doesn't carry over from one season to the next. ")

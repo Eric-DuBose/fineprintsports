@@ -18,6 +18,16 @@ Format:
 
 ---
 
+## 2026-12-26 · NHL re-sign cost v1 -> v2 · PR 243
+- Change: one price and one length, no range. Skaters are ranked at their position on what teams pay for, then priced on
+  what the market pays that rank. A reported refused offer moves the price above that offer. Goalies get a price again.
+- Why: Eric (Dec 25): no range, "based on the player's relative rank, and how much the market values that rank in millions and term".
+- Evidence: average miss on 287 skater deals $1.15M -> $1.16M, gain -$0.01M [-0.08, +0.07]; 25 top-ranked $2.12M -> $1.73M,
+  +$0.39M [-0.13, +0.93]; 39 goalies $1.05M -> $1.12M, -$0.06M [-0.13, 0.00]. It does not clear the acceptance rule and ships
+  as a requested redesign. Script: nhl/contracts/resign.py --backtest. Model Reviewer: passed with conditions, all made (see the paper).
+- Posts affected: none. Player cards are made on demand and not posted.
+- Rolled back if: the next summer's deals miss by more than v1 would have.
+
 ## 2026-12-26 · NHL re-sign cost, new model v1 · PR 243
 - Change: a new model prices a player's next contract (per year, length, range) from 501 signings since 2024, his recent
   play, age and free-agent status, and the projected salary cap.

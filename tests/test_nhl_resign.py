@@ -1,5 +1,5 @@
 """NHL re-sign cost: the signings file, the cap path, and what the card prints."""
-import json, pathlib, sys
+import pathlib, sys
 
 import pandas as pd
 import pytest
@@ -25,28 +25,55 @@ def test_cap_path():
     for summer, path in resign.KNOWN.items(): assert 2028 not in path, "the 2028-29 figure came out after these deals were signed"
 
 
-def test_ranges_hold_the_estimate():
-    for r in json.loads((ROOT / "nhl/contracts/range.json").read_text()).values(): assert r["lo"] < 1 < r["hi"]
+def test_a_better_rank_never_prices_lower():
+    s = resign.signings(); s = s[s.pos != "G"]; W = resign.weights(s); play = resign.snapshot("2026-07-01")[0]
+    assert all((w > 0).all() for w in W.values()), "every part of a player's game should help his pay"
+    r = resign.ranks(W, "2026-07-01"); real = resign.ranks
+    try:
+        for pos, age in (("C", 22.), ("C", 29.), ("D", 29.), ("L", 34.)):
+            e = pd.DataFrame(dict(player_id=range(8), pos=pos, signed="2026-07-01", age=age, ufa=float(age >= 27), ahead=115., cap=113.5))
+            resign.ranks = lambda w, on: pd.concat([real(w, on), pd.Series([1, 3, 6, 12, 25, 60, 120, 250], range(8))])
+            assert pd.Series(resign.price(s, e)[0]).is_monotonic_decreasing
+    finally: resign.ranks = real
 
 
-def test_contract_table_shows_a_signed_next_deal():
+def test_price_beats_a_refused_offer():
+    assert resign.above(13.0, 15.0, .2) > 15 and resign.above(20.0, 5.0, .2) == pytest.approx(20.0, abs=.01)
+    o = pd.read_csv(ROOT / "nhl/contracts/offers.csv")
+    assert o.source.str.startswith("https://").all() and not o.duplicated(["player_id", "start", "reported"]).any()
+    e = resign.estimate(8476453, "R", 2027); assert e["refused"] == 15.0 and e["market"] < 15 < e["aav"] and e["years"] >= 6
+    assert resign.turned_down(8476453, 2027, "2026-06-30") is None, "an offer can't be used before it was reported"
+
+
+MODEL = dict(aav=15.6, market=15.6, refused=None, years=7, share=.138, cap=113.5, start=2027, age=28.7, ufa=True, ufa_end=True, rank=3, miss=2.0, years_miss=1.9, tested=30, highest=20.0, limit=False, deals=440)
+
+
+def test_goalie_price_past_the_evidence_says_so():
+    F = dict(goalie=True, pos="G", group="goalies", contract=dict(next=None, model=dict(MODEL, aav=9.9, highest=7.4)))
+    assert "no tested price was above $7.4M" in card.fine(F)
+
+
+def test_signed_deals_are_priced_on_what_was_known():
+    e = resign.estimate(8480069, "D", 2027, "2026-08-28", resign.path_at(2026, "2026-08-28")); s = resign.signings()
+    assert e["deals"] == ((s.signed < "2026-08-28") & (s.pos != "G") & (s.player_id != 8480069)).sum()
+
+
+def test_contract_table_shows_one_price():
     d = dict(start=2027, years=8, aav=20.4, end=2035, share=.18, cap=113.5, age=36, ufa=True)
-    m = dict(aav=15.6, lo=12.1, hi=22.7, years=7, share=.138, cap=113.5, start=2027, age=28.7, ufa=True, ufa_end=True, held=14, tested=31, deals=440)
     now = dict(d, start=2021, years=6, aav=9.0, end=2027, age=28)
-    t = card.deal(dict(contract=dict(cap_now=104.0, now=now, next=d, model=m)))
-    assert "$20.4M" in t and "last one" in t and "$12.1M to $22.7M" in t and "UFA at 28" in t
+    t = card.deal(dict(contract=dict(cap_now=104.0, now=now, next=d, model=MODEL)))
+    assert "$20.4M" in t and "$15.6M" in t and "last one" in t and "UFA at 28" in t and "range" not in t and " to $" not in t
     assert "table" not in card.deal(dict(contract=dict(cap_now=104.0, now=None, next=None, model=None)))
+
+
+def test_fine_print_names_the_refused_offer():
+    F = dict(goalie=False, pos="R", group="forwards", contract=dict(next=None, model=dict(MODEL, refused=15.0)))
+    assert "3rd among forwards" in card.fine(F) and "$15.6M, then raised because he reportedly turned down $15M a year" in card.fine(F)
 
 
 def test_card_is_held_without_his_current_deal():
     F = dict(name="Test Skater", goalie=False, line=dict(gp=10, g=4, a=5), last=[{}] * 10, contract=dict(now=None, next=None, model=None))
     with pytest.raises(SystemExit, match="not on file"): card.check(F)
-
-
-def test_goalies_get_no_price():
-    d = dict(start=2020, years=8, aav=9.5, end=2028, share=.12, cap=81.5, age=33, ufa=True)
-    t = card.deal(dict(contract=dict(cap_now=104.0, now=d, next=None, model=None)))
-    assert "$9.5M" in t and "Model" not in t and "range" not in t
 
 
 def test_cap_news_reaches_later_deals():

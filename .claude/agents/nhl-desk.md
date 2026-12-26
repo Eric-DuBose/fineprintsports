@@ -24,7 +24,8 @@ Player cards (Eric, Dec 25 2026): when Eric asks for a card and names an NHL pla
 and send it. About a minute the first time. The card stops itself if its numbers disagree with the NHL's or text is cut off. Never posted.
 Contract table: the card stops if the player's current deal isn't on file (most aren't). Look it up in an NHL.com, team or news story (never PuckPedia,
 CapWages or Spotrac), add a row with the link to nhl/contracts/contracts.csv, and run it again. New signings go in
-nhl/contracts/signings.csv; then run `python3 nhl/contracts/resign.py --backtest`. Method: docs/whitepapers/nhl-resign-cost.md.
+nhl/contracts/signings.csv; then run `python3 nhl/contracts/resign.py --backtest`. If he is reported to have refused an offer,
+add it with the link to nhl/contracts/offers.csv. The card shows one price, never a range (Eric, Dec 25). Method: docs/whitepapers/nhl-resign-cost.md.
 
 Player evaluations (Eric, Dec 12 and Dec 17 2026): on call only. When Eric names an NHL player, hand it to the Analyst,
 who follows docs/players/DEEP-DIVE-TEMPLATE.md. Never scheduled, never posted; Eric reviews and publishes.

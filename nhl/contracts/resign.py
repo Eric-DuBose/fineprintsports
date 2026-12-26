@@ -1,19 +1,17 @@
-"""What it should cost to re-sign an NHL player: yearly salary (AAV) and length, with a range.
+"""What it should cost to re-sign an NHL player: one yearly salary (AAV) and one length, from his rank and what the market pays that rank.
 
-python3 nhl/contracts/resign.py "Kucherov" 2027      estimate for a deal that starts in 2027-28
+python3 nhl/contracts/resign.py "Kucherov" 2027      price for a deal that starts in 2027-28
 python3 nhl/contracts/resign.py --backtest           forward test: learn from earlier summers, price the next one
 
-Learns from signings.csv (hand-entered from news reports, summers 2024 to 2026). The target is the AAV as a share of the
-average salary cap over the deal's first three seasons, using the cap path teams could see when they signed, so a rising
-cap raises the price. Features are what was known at signing: recent play (older games count less), ice time, games
-played, age when the deal starts, and whether he could be an unrestricted free agent. Half ridge regression, half
-boosted trees; the length is estimated first and fed to the price. Goalies have their own, much smaller, model.
+1. Rank every active player at his position on the day of the deal. The weights on each part of his game are learned from pay.
+2. Learn what teams paid each rank, as a share of the salary cap they could see coming, by position, age and free agency (signings.csv).
+3. If he is reported to have refused an offer (offers.csv), the price is the middle of the outcomes above that offer.
 Whitepaper: docs/whitepapers/nhl-resign-cost.md.
 """
 import argparse, datetime as dt, functools, json, pathlib, sys
+from statistics import NormalDist
 import numpy as np, pandas as pd
-from sklearn.ensemble import GradientBoostingRegressor
-from sklearn.linear_model import Ridge
+from sklearn.linear_model import PoissonRegressor, Ridge
 from sklearn.model_selection import GroupKFold
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
@@ -29,10 +27,11 @@ KNOWN = {2024: {2024: 88.0}, 2025: {2025: 95.5, 2026: 104.0, 2027: 113.5}, 2026:
 NOW = {2026: 104.0, 2027: 113.5, 2028: 127.5}  # set; league projection; the league's first estimate, reported September 2026
 PAST = {2016: 73.0, 2017: 75.0, 2018: 79.5, 2019: 81.5, 2020: 81.5, 2021: 81.5, 2022: 82.5, 2023: 83.5, 2024: 88.0, 2025: 95.5}
 NEWS = [("2025-01-31", 2024, {2024: 88.0, 2025: 95.5, 2026: 104.0, 2027: 113.5}), ("2026-09-26", 2026, NOW)]   # cap news between summers
-MAX_SHARE, MAX_YEARS, FLOOR = .20, 7, .85      # CBA: no deal above 20% of the cap; 7 years with your own team; league minimum
-SKATER = dict(half=180, k=40, l=10)            # half-life in days, games of average play mixed in, ridge penalty: picked by cross-validation
-GOALIE = dict(half=365, k=40, l=10)
-BIG = 5.0                                      # the range is measured separately for estimates of $5M and up
+MAX_SHARE, MAX_YEARS, FLOOR = .20, 7, .85      # CBA: no deal above 20% of the cap; 7 years with your own team (8 before NEW_CBA); league minimum
+NEW_CBA = "2026-09-16"
+HALF, K = 365, 40                              # half-life of a game in days, picked by cross-validation; games of average play mixed in
+TOP = {"F": 60, "D": 30, "G": 10}              # "star" in the tests: about two forwards and one defenseman a team
+FLAT = 200                                     # how gently the market curve bends near the top, by cross-validation; a better rank never prices lower
 AVG = {"D": dict(g=.05, a=.17, ixg=.06, toi=1050), "F": dict(g=.13, a=.18, ixg=.14, toi=840)}
 
 
@@ -52,10 +51,10 @@ ahead = lambda start, path: float(np.mean([ceiling(start + i, path) for i in ran
 @functools.lru_cache(1)
 def games():
     L, _, _ = CF.league()
-    d = L[["player_id", "date", "goals", "assists", "ixg", "toi_sec", "gsae", "shots_against", "goals_against", "starter"]].copy()
+    d = L[["player_id", "pos", "date", "goals", "assists", "ixg", "toi_sec", "gsae", "shots_against", "goals_against", "starter"]].copy()
     d["day"] = pd.to_datetime(d.date)
     league = d.groupby("day").size() / (32 * 20) * 1.0        # team games a day, as a share of one full league round
-    return dict(tuple(d.groupby("player_id"))), league
+    return d, league
 
 
 @functools.lru_cache(1)
@@ -64,146 +63,177 @@ def people():
     return b, dict(tuple(pd.read_csv(CF.PD / "careers.csv").groupby("player_id")))
 
 
-def features(pid, pos, on, start, half, k):
-    """What was known about a player on a date, for a deal that starts July 1 of `start`."""
-    by, league = games(); b, car = people()
-    d = by.get(pid); on = pd.Timestamp(on)
-    d = d[d.day < on] if d is not None else pd.DataFrame(columns=["day"])
-    w = .5 ** ((on - d.day).dt.days / half) if len(d) else pd.Series(dtype=float)
-    past = league[league.index < on]; sched = (past * .5 ** ((on - past.index).days / half)).sum()
-    W = w.sum(); s = lambda c: float((w * d[c]).sum()) if len(d) else 0.
+def status(pid, pos, on, start):
+    """His age, service and free-agent status for a deal that starts July 1 of `start`, as known on a date."""
+    b, car = people(); on = pd.Timestamp(on)
     age = (pd.Timestamp(start, 7, 1) - b.birth_date[pid]).days / 365.25
     c = car.get(pid, pd.DataFrame(columns=["season", "gp"])); this = on.year if on.month >= 7 else on.year - 1   # season under way or next up
     c = c[c.season // 10000 < this]
     done = int((c.gp >= (30 if pos == "G" else 40)).sum()) + start - this       # seasons of service by the time the deal starts
-    f = dict(age=age, a27=max(age - 27, 0), a32=max(age - 32, 0), a36=max(age - 36, 0), ufa=float(age >= 27 or done >= 7),
-             service=done, avail=W / sched, career=np.log1p(c.gp.sum()))
-    if pos == "G":
-        f.pop("a36")                                                           # a handful of deals that late: they taught it that price rises with age
-        f.update(gsae=s("gsae") / (W + k), sv=(s("shots_against") - s("goals_against") + .9 * k * 28) / (s("shots_against") + k * 28), st=s("starter") / sched)
-        return f
-    D = float(pos == "D"); a = AVG["D" if D else "F"]
-    r = {n: (s(c) + a[n] * k) / (W + k) for n, c in (("g", "goals"), ("a", "assists"), ("ixg", "ixg"), ("toi", "toi_sec"))}
-    x = dict(g=r["g"] ** .5, a=r["a"] ** .5, ixg=max(r["ixg"], 0) ** .5, toi=r["toi"] / 1000)
-    for n, v in x.items(): f[n] = v; f[n + "D"] = v * D
-    p = r["g"] + r["a"]
-    f.update(D=D, toi2=x["toi"] ** 2, pufa=p * f["ufa"], pyoung=p * (age < 25))
-    return f
+    return dict(age=age, service=done, ufa=float(age >= 27 or done >= 7))
 
 
 @functools.lru_cache(1)
 def signings():
     S = pd.read_csv(HERE / "signings.csv")
     S["ahead"] = [ahead(r.start, path_at(r.summer, r.signed)) for r in S.itertuples()]
-    return S
+    S["cap"] = [ceiling(r.start, path_at(r.summer, r.signed)) for r in S.itertuples()]
+    S["group"] = S.pos.map(group)
+    return S.join(pd.DataFrame([status(r.player_id, r.pos, r.signed, r.start) for r in S.itertuples()], S.index))
 
 
 @functools.lru_cache(None)
-def table(goalie, half, k):
-    S = signings(); S = S[S.pos.eq("G") == goalie]
-    return pd.DataFrame([features(r.player_id, r.pos, r.signed, r.start, half, k) for r in S.itertuples()], S.index).drop(columns="service")
+def snapshot(on):
+    """Every active player's play before a date: recent games count more, and K games of average play are mixed in."""
+    d, league = games(); t = pd.Timestamp(on); d = d[(d.day < t) & (d.day > t - pd.Timedelta(days=1200))]
+    w = .5 ** ((t - d.day).dt.days / HALF); past = league[(league.index < t) & (league.index > t - pd.Timedelta(days=1200))]
+    sched = (past * .5 ** ((t - past.index).days / HALF)).sum()
+    c = ["goals", "assists", "ixg", "toi_sec", "gsae", "shots_against", "goals_against", "starter"]
+    g = d[c].mul(w, axis=0).assign(w=w).groupby(d.player_id).sum()
+    g["group"] = d.groupby("player_id").pos.last().map(lambda p: p if p in "GD" else "F")
+    active = d.groupby("player_id").day.max() > t - pd.Timedelta(days=420)
+    out = {}
+    for G, x in g.groupby("group"):
+        n = x.w + K; av = (x.w / sched).clip(0, 1.1)
+        if G == "G": out[G] = pd.DataFrame(dict(gsae=x.gsae / n, sv=(x.shots_against - x.goals_against + .9 * K * 28) / (x.shots_against + K * 28), starts=x.starter / sched))
+        else:
+            r = lambda c, a: (x[c] + AVG[G][a] * K) / n
+            out[G] = pd.DataFrame(dict(goals=r("goals", "g") ** .5, assists=r("assists", "a") ** .5, ixg=r("ixg", "ixg").clip(0) ** .5, toi=r("toi_sec", "toi") / 1000, avail=av))
+    return out, active
 
 
-def learn(X, y, Xe, goalie, l, trees=3):
-    r = make_pipeline(StandardScaler(), Ridge(l)).fit(X, y).predict(Xe)
-    if goalie: return r                                                        # about 50 goalies: too few for trees
-    t = [GradientBoostingRegressor(n_estimators=150, max_depth=2, learning_rate=.05, min_samples_leaf=8, subsample=.7, random_state=s).fit(X, y).predict(Xe) for s in range(trees)]   # averaged over random seeds
-    return (r + np.mean(t, 0)) / 2
+group = lambda pos: pos if pos in ("G", "D") else "F"
+bends = lambda age: dict(a27=(age - 27).clip(0), a32=(age - 32).clip(0), young=(25 - age).clip(0))   # pay by age bends at 25, 27 and 32
 
 
-def level(S, est):
-    """How far the latest summer's prices ran above or below the pooled model, shrunk by how much summers really differ."""
-    r = np.log(S.aav / est); g = r.groupby(S.summer); m, se2 = g.mean() - r.mean(), g.var() / g.size()
-    if len(m) < 2: return 1.
-    t2 = max(m.var() - se2.mean(), 0)
-    return float(np.exp(m.iloc[-1] * t2 / (t2 + se2.iloc[-1])))
+def weights(S):
+    """How much each part of a player's game moves his pay, with age and free agency held equal. Learned from the signings, one set per position."""
+    out = {}
+    for G, q in S.groupby("group"):
+        Z = pd.DataFrame([snapshot(r.signed)[0][G].loc[r.player_id] for r in q.itertuples()], q.index); n = Z.shape[1]
+        B = Z.assign(ufa=q.ufa, **bends(q.age)); s = StandardScaler().fit(B)
+        out[G] = (Ridge(5).fit(s.transform(B), np.log(q.aav / q.ahead)).coef_ / s.scale_)[:n]
+    return out
 
 
-def price(X, S, Xe, ahead_e, cap_e, goalie, l, trend=True):
-    """(AAV, years) for the rows of Xe, learned from the signings S with features X."""
-    X, Xe, yr, folds = X.copy(), Xe.copy(), S.years.astype(float).clip(1, 8), list(GroupKFold(5).split(X, groups=S.player_id))
-    est, own = pd.Series(0., S.index), pd.Series(0., S.index)                  # each training deal's length, then price, estimated without it
-    for a, h in folds: est.iloc[h] = learn(X.iloc[a], yr.iloc[a], X.iloc[h], goalie, l)
-    te = learn(X, yr, Xe, goalie, l, 40).clip(1, 8)
-    X["years"], Xe["years"] = est.clip(1, 8), te
-    y = np.sqrt(S.aav / S.ahead); back = lambda v: v.clip(.05) ** 2
-    up = 1.
-    if trend:
-        for a, h in folds: own.iloc[h] = back(learn(X.iloc[a], y.iloc[a], X.iloc[h], goalie, l)) * S.ahead.iloc[h]
-        up = level(S, own)
-    v = back(learn(X, y, Xe, goalie, l, 40)) * ahead_e * up                    # with only a few seeds one player's price swung by $0.5M
-    return np.clip(v, FLOOR, MAX_SHARE * np.asarray(cap_e)), te
-
-
-def forward(goalie, flat=False, trend=True):
-    """Price each summer from the ones before it. flat=True ignores future cap growth (the starting cap only)."""
-    o = GOALIE if goalie else SKATER; S = signings().copy(); S = S[S.pos.eq("G") == goalie]; X = table(goalie, o["half"], o["k"]); out = []
-    S["cap"] = [ceiling(r.start, path_at(r.summer, r.signed)) for r in S.itertuples()]
-    if flat: S["ahead"] = S.cap
-    for t in (2025, 2026):
-        a, b = S.summer < t, S.summer == t
-        v, y = price(X[a], S[a], X[b], S[b].ahead.values, S[b].cap.values, goalie, o["l"], trend)
-        out.append(S[b].assign(est=v, est_years=y))
+def ranks(W, on):
+    """Each player's rank at his position (forwards, defensemen, goalies) on a date: one more than the active players ahead of him."""
+    plays, active = snapshot(on); out = []
+    for G in W:
+        v = pd.Series(plays[G].values @ W[G], plays[G].index); a = np.sort(v[active[v.index]])
+        out.append(pd.Series(len(a) - np.searchsorted(a, v, side="right") + 1, v.index))
     return pd.concat(out)
+
+
+def with_rank(S, W): return S.assign(rank=pd.concat([ranks(W, on)[q.player_id].set_axis(q.index) for on, q in S.groupby("signed")]))
+
+
+def curve(S, new):
+    """What the skater market curve sees: rank, position, age, free agency, and whether this is the latest summer's market."""
+    lr = np.log(S["rank"] * np.where(S.pos == "D", 2, 1) + FLAT); D = S.pos.eq("D") * 1.; a = bends(S.age)
+    return pd.DataFrame(dict(lr=lr, D=D, Dlr=D * lr, ufa=S.ufa, ulr=S.ufa * lr, a36=(S.age - 36).clip(0), ylr=a["young"] * lr, new=new * 1., **a))
+
+
+def goalie_curve(S):
+    """Goalies are priced on the play behind their rank. With 58 deals, pricing on the rank alone missed by more."""
+    return pd.DataFrame([snapshot(r.signed)[0]["G"].loc[r.player_id] for r in S.itertuples()], S.index).assign(ufa=S.ufa, **{k: v for k, v in bends(S.age).items() if k != "young"})
+
+
+def price(S, E):
+    """(AAV, years, rank) for the deals in E, learned from the signings S. The skater curve is fit to dollars, so a star's deal counts as much as it cost."""
+    W = weights(S); S, E = with_rank(S, W), with_rank(E, W); y = S.aav / S.ahead; ridge = lambda: make_pipeline(StandardScaler(), Ridge(10))
+    if S.pos.eq("G").any():
+        X, Xe = goalie_curve(S), goalie_curve(E); v = ridge().fit(X, y ** .5).predict(Xe).clip(.05) ** 2
+    else:
+        X, Xe = curve(S, S.summer == S.summer.max()), curve(E, pd.Series(True, E.index))
+        v = make_pipeline(StandardScaler(), PoissonRegressor(alpha=.03 * y.mean(), max_iter=3000)).fit(X, y).predict(Xe)
+    return np.clip(v * E.ahead, FLOOR, MAX_SHARE * E.cap), ridge().fit(X, S.years.clip(1, 8)).predict(Xe).clip(1, 8), E["rank"]
+
+
+def forward(goalie):
+    """Price each summer from the ones before it."""
+    S = signings(); S = S[S.pos.eq("G") == goalie]; out = []
+    for t in (2025, 2026):
+        E = S[S.summer == t]; v, y, r = price(S[S.summer < t], E); out.append(E.assign(est=v, est_years=y, rank=r))
+    return pd.concat(out)
+
+
+def held_out():
+    """The latest summer's skater deals, each priced without it but with the rest of that summer known: how the card's prices are made."""
+    S = signings(); S = S[S.pos != "G"]; last = S[S.summer == S.summer.max()]; out = []
+    for _, i in GroupKFold(8).split(last, groups=last.player_id):
+        E = last.iloc[i]; v, y, r = price(S[~S.player_id.isin(E.player_id)], E); out.append(E.assign(est=v, est_years=y, rank=r))
+    return pd.concat(out)
+
+
+def band(pos, rank, v):
+    """Which test a price is judged by: goalies (at $5M or more, or under), top players (by rank or an $8M price), everyone else."""
+    if pos == "G": return "goalies $5M+" if v >= 5 else "goalies under $5M"
+    return "top skaters" if rank <= TOP[group(pos)] or v >= 8 else "other skaters"
+
+
+def turned_down(pid, start, on):
+    """The best offer he is reported to have refused for this deal, by a date (offers.csv, news stories only)."""
+    o = pd.read_csv(HERE / "offers.csv"); o = o[(o.player_id == pid) & (o.start == start) & (o.reported <= on)]
+    return None if o.empty else o.loc[o.aav.idxmax()]
+
+
+def above(v, floor, spread):
+    """The middle price once we know the deal lands above `floor`: half of the outcomes that beat the refused offer are higher, half lower."""
+    z = NormalDist(); p = z.cdf(np.log(floor / v) / spread)
+    return v * np.exp(spread * z.inv_cdf((1 + p) / 2))
 
 
 def estimate(pid, pos, start, on=None, path=None):
     """The model's price for a new deal starting July 1 of `start`, from his play before `on` and the cap path known then (default: now)."""
-    path = path or NOW
-    G = pos == "G"; o = GOALIE if G else SKATER; S = signings(); keep = S.pos.eq("G").eq(G) & (S.player_id != pid); S = S[keep]   # never learns from his own deals
-    on = on or (dt.date.fromisoformat(str(CF.league()[0].date.max())) + dt.timedelta(1)).isoformat()
-    Xe = pd.DataFrame([features(pid, pos, on, start, o["half"], o["k"])]); cap = ceiling(start, path); done = Xe.pop("service")[0]
-    v, y = price(table(G, o["half"], o["k"]).loc[S.index], S, Xe, ahead(start, path), [cap], G, o["l"])
-    v = float(v[0]); q = json.loads((HERE / "range.json").read_text())["goalies" if G else "skaters $5M+" if v >= BIG else "skaters under $5M"]
-    top = MAX_SHARE * cap
-    years = int(np.clip(round(float(y[0])), 1, MAX_YEARS)); age = float(Xe.age[0])
-    return dict(aav=v, lo=max(v * q["lo"], FLOOR), hi=min(v * q["hi"], top), years=years, share=v / cap, cap=cap, start=start, cap_known=start in path,
-                age=age, ufa=bool(Xe.ufa[0]), held=q["held"], tested=q["tested"], deals=q["deals"], ufa_end=bool(age + years >= 27 or done + years >= 7))
+    path = path or NOW; on = on or (dt.date.fromisoformat(str(CF.league()[0].date.max())) + dt.timedelta(1)).isoformat()
+    S = signings(); S = S[S.pos.eq("G").eq(pos == "G") & (S.player_id != pid) & (S.signed < on)]   # never learns from his own deals or later ones
+    f, cap = status(pid, pos, on, start), ceiling(start, path)
+    E = pd.DataFrame([dict(player_id=pid, pos=pos, signed=on, ahead=ahead(start, path), cap=cap, **f)])
+    v, y, r = (float(np.asarray(x)[0]) for x in price(S, E)); market = v; q = json.loads((HERE / "backtest.json").read_text())
+    no = turned_down(pid, start, on)
+    if no is not None: v, y = min(above(v, no.aav, q["spread"]), MAX_SHARE * cap), max(y, no.years)   # the team has already offered that long
+    years = int(np.clip(round(y), 1, MAX_YEARS if on >= NEW_CBA else 8)); t = q["bands"][band(pos, r, market)]
+    return dict(aav=float(v), years=years, share=float(v / cap), cap=cap, start=start, cap_known=start in path, rank=int(r), market=market, refused=None if no is None else float(no.aav),
+                age=f["age"], ufa=bool(f["ufa"]), deals=len(S), ufa_end=bool(f["age"] + years >= 27 or f["service"] + years >= 7), limit=bool(v > MAX_SHARE * cap - .01), miss=t["miss"], years_miss=t["years_miss"], tested=t["tested"], highest=t["highest"])
 
 
 def contract(pid, pos, season):
     """Deals on file for a player (contracts.csv, then signings.csv) and the model's price for his next one. season = the starting year now.
 
     now: the deal he is on. next: a signed deal that has not started. model: the price of his next deal; when that one is already
-    signed, the price on the day he signed it. All None when nobody has entered his current deal, because then we don't know when it ends.
-    Goalies get no price for now: too few sign to give an honest range (Model Reviewer, Dec 26 2026)."""
+    signed, the price on the day he signed it. All None when nobody has entered his current deal, because then we don't know when it ends."""
     A = pd.read_csv(HERE / "contracts.csv"); B = signings()
     rows = [dict(start=int(r.start), years=int(r.years), aav=float(r.aav), signed=r.signed, summer=getattr(r, "summer", None)) for d in (B, A) for r in d[d.player_id == pid].itertuples()]
     deals = list({d["start"]: d for d in rows}.values())
     for d in deals:
         d["end"] = d["start"] + d["years"]                                     # the summer it runs out
         d["share"], d["cap"], d["cap_known"] = d["aav"] / ceiling(d["start"], PAST | NOW), ceiling(d["start"], PAST | NOW), d["start"] in PAST | NOW
-        f = features(pid, pos, f"{season}-10-01", d["end"], 365, 40); d["age"], d["ufa"] = int(f["age"]), bool(f["ufa"])
+        f = status(pid, pos, f"{season}-10-01", d["end"]); d["age"], d["ufa"] = int(f["age"]), bool(f["ufa"])
     now = max((d for d in deals if d["start"] <= season < d["end"]), key=lambda d: d["start"], default=None)
     nxt = min((d for d in deals if d["start"] > season), key=lambda d: d["start"], default=None)
     if not now: return dict(cap_now=ceiling(season, NOW), now=None, next=nxt, model=None)
     if nxt and not nxt["summer"]: raise SystemExit(f"{pid}: a next deal belongs in signings.csv, so it can be priced on the day he signed")
-    m = None if pos == "G" else estimate(pid, pos, nxt["start"], nxt["signed"], path_at(nxt["summer"], nxt["signed"])) if nxt else estimate(pid, pos, now["end"])
+    m = estimate(pid, pos, nxt["start"], nxt["signed"], path_at(nxt["summer"], nxt["signed"])) if nxt else estimate(pid, pos, now["end"])
     return dict(cap_now=ceiling(season, NOW), now=now, next=nxt, model=m)
 
 
 def backtest():
-    """Forward test, against two simpler rules, and the 80% range the card prints (saved to range.json)."""
-    out = {}; rng = np.random.default_rng(7)
+    """Prints the forward test and saves the numbers the card prints (backtest.json)."""
+    held = held_out(); every = {}
     for G, name in ((False, "skaters"), (True, "goalies")):
-        f = forward(G); alt = {"no future cap growth": forward(G, flat=True), "no latest-summer level": forward(G, trend=False)}
-        r = np.log(f.aav / f.est)
-        for band, d in ({"goalies": r} if G else {"skaters under $5M": r[f.est < BIG], "skaters $5M+": r[f.est >= BIG]}).items():
-            lo, mid, hi = np.exp(d.quantile([.1, .5, .9])); out[band] = dict(lo=round(lo, 3), hi=round(hi, 3), n=len(d))
-            print(f"{band}: {len(d)} deals, real price over estimate: 10% {lo:.2f}, middle {mid:.2f}, 90% {hi:.2f}")
-        mean = lambda d: (d.est - d.aav).abs()
-        for t in (2025, 2026):
-            d = f[f.summer == t]; m = signings(); m = m[(m.summer < t) & (m.pos.eq("G") == G)].aav.median()
-            print(f"{name} {t}: {len(d)} deals, typical miss ${mean(d).median():.2f}M, average miss ${mean(d).mean():.2f}M (everyone at the median: ${(d.aav - m).abs().mean():.2f}M), "
-                  f"bias {(d.est - d.aav).mean():+.2f}M, log R2 {1 - (np.log(d.aav / d.est) ** 2).sum() / ((np.log(d.aav) - np.log(d.aav).mean()) ** 2).sum():.2f}, length off by {(d.est_years - d.years).abs().mean():.1f} years")
-        for n, g in alt.items():
-            d = (mean(g) - mean(f)).values; b = [rng.choice(d, len(d)).mean() for _ in range(4000)]
-            print(f"  against {n}: average miss {mean(g).mean():.3f} -> {mean(f).mean():.3f}M, gain {d.mean():+.3f} [{np.quantile(b, .025):+.3f}, {np.quantile(b, .975):+.3f}]")
-        for band, i in ({"goalies": f.est > 0} if G else {"skaters under $5M": f.est < BIG, "skaters $5M+": f.est >= BIG}).items():
-            a, z = r[i & (f.summer == 2025)].quantile([.1, .9]), r[i & (f.summer == 2026)]
-            out[band].update(held=int(((z >= a[.1]) & (z <= a[.9])).sum()), tested=len(z), deals=int((signings().pos.eq("G") == G).sum()))
-            print(f"  {band}: a range set on 2025 holds {((z >= a[.1]) & (z <= a[.9])).mean():.0%} of {len(z)} deals in 2026, {(z > a[.9]).mean():.0%} above")
-    (HERE / "range.json").write_text(json.dumps(out, indent=1) + "\n")
+        f = every[name] = forward(G); S = signings(); S = S[S.pos.eq("G") == G]
+        for t, d in f.groupby("summer"):
+            m = S[S.summer < t].aav.median(); e = d.est - d.aav; star = d["rank"] <= d.group.map(TOP)
+            print(f"{name} {t}, earlier summers only: {len(d)} deals, average miss ${e.abs().mean():.2f}M (everyone at the median ${(d.aav - m).abs().mean():.2f}M), lean {e.mean():+.2f}M; "
+                  f"top ranked {star.sum()}, miss ${e[star].abs().mean():.2f}M, lean {e[star].mean():+.2f}M")
+    bands = {}
+    for d in (held, every["goalies"]):                                         # goalies: too few in one summer, so both forward years
+        for b, x in d.groupby([band(r.pos, r.rank, r.est) for r in d.itertuples()]):
+            e = x.est - x.aav; bands[b] = dict(tested=len(x), miss=round(float(e.abs().mean()), 2), lean=round(float(e.mean()), 2), years_miss=round(float((x.est_years - x.years).abs().mean()), 1), highest=round(float(x.est.max()), 1))
+            print(b, bands[b])
+    f = every["skaters"]; r = np.log(f.aav / f.est)[f["rank"] <= f.group.map(TOP)]   # how far top players land from the price, for refused offers
+    (HERE / "backtest.json").write_text(json.dumps(dict(spread=round(float(np.sqrt((r ** 2).mean())), 3), bands=bands), indent=1) + "\n")
 
 
 if __name__ == "__main__":

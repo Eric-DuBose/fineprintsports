@@ -147,26 +147,17 @@ def fit(S):
     return make_pipeline(StandardScaler(), PoissonRegressor(alpha=.03 * y.mean(), max_iter=3000)).fit(X, y), X
 
 
-PARTS = dict(rank=("lr", "Dlr", "ulr", "ylr", "gsae", "sv", "starts"), age=("a27", "a32", "a36", "young"), status=("ufa",))
-
-
-def parts(m, X):
-    """How much his rank (goalies: his play), his age and his free-agent status each move the price, in the model's own units."""
-    c = pd.DataFrame(m[0].transform(X) * m[1].coef_, X.index, X.columns)
-    return pd.DataFrame({k: c[[v for v in cols if v in c]].sum(axis=1) for k, cols in PARTS.items()})
-
-
-def comparables(pid, pos, start, on=None, path=None, n=3):
-    """The signed deals the market model prices most like his: nearest once rank, age and free agency are each turned into their effect on price. Same position group, signed earlier, never his own."""
-    path = path or NOW; on = on or (dt.date.fromisoformat(str(CF.league()[0].date.max())) + dt.timedelta(1)).isoformat()
+def comparables(pid, pos, start, on=None, path=None, n=4):
+    """The players most like him, each as he was on the day he signed: nearest in goals, assists, expected goals, ice time and games played
+    (goalies: goals saved above expected, save percentage, starts), each counted as much as teams pay for it. Same position group, signed earlier, never himself.
+    today = that deal's share of the cap in dollars of the season his own deal starts."""
+    path = path or NOW; on = on or (dt.date.fromisoformat(str(CF.league()[0].date.max())) + dt.timedelta(1)).isoformat(); G = group(pos)
     S = signings(); S = S[S.pos.eq("G").eq(pos == "G") & (S.player_id != pid) & (S.signed < on)]
-    E = pd.DataFrame([dict(player_id=pid, pos=pos, signed=on, ahead=ahead(start, path), cap=ceiling(start, path), **status(pid, pos, on, start))])
-    W = weights(S); S, E = with_rank(S, W), with_rank(E, W); m, X = fit(S)
-    Xe = goalie_curve(E) if pos == "G" else curve(E, pd.Series(True, E.index))
-    d = ((parts(m, X) - parts(m, Xe).iloc[0]) ** 2).sum(axis=1) ** .5
-    d = d[S.group == group(pos)].nsmallest(n)
-    return [dict(name=r.name, pos=r.pos, summer=int(r.summer), signed=int(r.signed[:4]), start=int(r.start), years=int(r.years), aav=float(r.aav), share=float(r.aav / ceiling(r.start, PAST | NOW)), cap=float(ceiling(r.start, PAST | NOW)), age=float(r.age),
-                 rank=int(r.rank), ufa=bool(r.ufa), ufa_end=bool(r.age + r.years >= 27 or r.service + r.years >= 7)) for r in S.loc[d.index].itertuples(index=False)]
+    W = weights(S)[G]; S = with_rank(S, weights(S)); S = S[S.group == G].sort_values("signed").drop_duplicates("player_id", keep="last")
+    Z = pd.DataFrame([snapshot(r.signed)[0][G].loc[r.player_id] for r in S.itertuples()], S.index); me = snapshot(on)[0][G].loc[pid]
+    d = (((Z - me) * W) ** 2).sum(axis=1) ** .5; cap = ceiling(start, path)
+    return [dict(name=r.name, pos=r.pos, summer=int(r.summer), signed=int(r.signed[:4]), start=int(r.start), years=int(r.years), aav=float(r.aav), age=float(r.age), rank=int(r.rank),
+                 share=float(r.aav / ceiling(r.start, PAST | NOW)), today=float(r.aav / ceiling(r.start, PAST | NOW) * cap), season=start) for r in S.loc[d.nsmallest(n).index].itertuples(index=False)]
 
 
 def price(S, E):

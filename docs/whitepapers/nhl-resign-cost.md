@@ -37,9 +37,10 @@ rank and what the market pays for that rank. It does not know his agent, his tea
 
 ## Comparables
 
-`comparables()` returns the three signed deals the model prices most like his: the nearest once rank, age and free agency are each turned into their
-effect on price. Same position group, signed earlier, never his own. They are not the nearest in rank alone: Kucherov, 6th among forwards at 34, gets
-Panarin, Stamkos and Tavares, who ranked 16th to 33rd at the same age, because the market curve is flat near the top and steep in age. The card prints each one's rank and age.
+`comparables()` returns the four players most like him (Eric, Dec 25 2026: "player comps that the player is most like"), each as he was on the day he
+signed: nearest in goals, assists, expected goals, ice time and games played (goalies: goals saved above expected, save percentage, starts), each
+counted as much as teams pay for it. Same position group, signed earlier, never himself, one deal per player. Age is shown but is not part of the match.
+The card prints each deal as signed and as its share of the cap in the season his own next deal starts. They do not feed the price.
 
 ## Inputs tested and left out (Dec 26 2026)
 

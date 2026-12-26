@@ -1,4 +1,4 @@
-# Instagram (fine.print.sports), by hand only. "check" signs in and posts nothing. "post" sends one draft from graphics/instagram that
+# Instagram (fine.print.sports), by hand only. "check" signs in and posts nothing. "music" looks songs up and posts nothing. "post" sends one draft from graphics/instagram that
 # Eric approved; social/instagram.py holds anything without an approval or changed after it. No schedule: Eric approves every post.
 name: Instagram
 on:
@@ -6,10 +6,10 @@ on:
     inputs:
       action:
         type: choice
-        options: [check, dry, post]
+        options: [check, music, dry, post]
         default: check
       name:
-        description: "Draft name (graphics/instagram/NAME.json), for dry and post"
+        description: "Draft name (graphics/instagram/NAME.json), for dry and post. For music: song names, comma between"
         default: ""
 permissions:
   contents: write
@@ -32,6 +32,12 @@ jobs:
         env:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
         run: python social/instagram.py check
+      - name: Look up music
+        if: inputs.action == 'music'
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          NAME: ${{ inputs.name }}
+        run: python social/instagram.py music "$NAME"
       - name: Dry run
         if: inputs.action == 'dry'
         env:

@@ -124,7 +124,7 @@ def usage():
     Counted second by second from the shift reports (nhl/holiday/data, pulled in GitHub Actions). Both goalies in net; a power play is more skaters than the other side."""
     f = ROOT / f"nhl/holiday/data/shifts_{CUR}.csv.gz"
     L = league()[0]; L = L[L.season == CUR]; cols = ["game_id", "player_id", "ev", "pp", "pk", "tev", "tpp", "tpk"]
-    if not f.exists(): return pd.DataFrame(columns=cols + ["group", "date", "team_id"])
+    if not f.exists(): return pd.DataFrame(columns=cols + ["group", "date", "team_id", "toi_sec"])
     S = pd.read_csv(f); S = S[S.period <= 4]; S["a"], S["b"] = (S.period - 1) * 1200 + S.start, (S.period - 1) * 1200 + S.end
     pos = L.set_index(["game_id", "player_id"]).pos.to_dict(); rows = []
     for gid, g in S.groupby("game_id"):
@@ -136,7 +136,7 @@ def usage():
         for t, o in (teams, teams[::-1]):
             ev, pp, pk = net & (sk[t] == 5) & (sk[o] == 5), net & (sk[t] > sk[o]) & (sk[o] >= 3), net & (sk[t] < sk[o]) & (sk[t] >= 3)
             rows += [(gid, ids[i], (on[i] & ev).sum(), (on[i] & pp).sum(), (on[i] & pk).sum(), ev.sum(), pp.sum(), pk.sum()) for i in np.where((team == t) & (kind != "G") & (kind != ""))[0]]
-    return pd.DataFrame(rows, columns=cols).merge(L[["game_id", "player_id", "group", "date", "team_id"]], on=["game_id", "player_id"])
+    return pd.DataFrame(rows, columns=cols).merge(L[["game_id", "player_id", "group", "date", "team_id", "toi_sec"]], on=["game_id", "player_id"])
 
 
 def split(v):
@@ -150,14 +150,15 @@ def split(v):
 def roles():
     """Each skater's line or pair and how he is used, from his last 20 games: {player: role}, and the cuts that separate regulars on each special team.
 
-    Line or pair: where his five-on-five ice time ranks among his team's forwards (three to a line) or defensemen (two to a pair) each game, averaged.
+    Line or pair: where his total ice time ranks among his team's forwards (three to a line) or defensemen (two to a pair) each game, averaged.
     The average holds from one 20-game stretch to the next more often than his most common line (73% against 60%, Model Reviewer, Dec 26 2026).
     A regular on the power play or penalty kill plays a share of his team's time there above the natural break for his position, which for
-    forwards on the power play falls between first and second units. Players with fewer than 10 games get no role."""
+    forwards on the power play falls between first and second units. Players with fewer than 10 games get no role.
+    Total ice time, not five-on-five (Dec 26 2026): at five-on-five Cale Makar came out second pair, because his power-play minutes cost him even-strength shifts."""
     U = usage()
     if U.empty: return {}, {}
     per, names = U.group.map(lambda g: LINES[g][0]), U.group.map(lambda g: len(LINES[g][1]))
-    U = U.assign(line=np.minimum(np.ceil(U.groupby(["game_id", "team_id", "group"]).ev.rank(ascending=False, method="first") / per), names).astype(int)).sort_values("date")
+    U = U.assign(line=np.minimum(np.ceil(U.groupby(["game_id", "team_id", "group"]).toi_sec.rank(ascending=False, method="first") / per), names).astype(int)).sort_values("date")
     t = U.groupby("player_id").tail(ROLE_GAMES); g = t.groupby("player_id")
     a = pd.DataFrame(dict(group=g.group.last(), n=g.size(), pp=g.pp.sum() / g.tpp.sum().clip(lower=1), pk=g.pk.sum() / g.tpk.sum().clip(lower=1),
                           line=g.line.mean().round().astype(int)))

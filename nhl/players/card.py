@@ -296,7 +296,7 @@ def fine(F):
         if m["refused"]: o += f"Raised from {money(round(m['market'], 1))} because he reportedly turned down ${m['refused']:g}M. "
         if m["limit"]: o += "That is the league maximum. "
     if D["comps"]: o += "<b>Most like him</b>: closest in " + ("saves above expected and workload" if G else "scoring, chances and ice time") + " when they signed. "
-    if F.get("role"): o += "<b>Role</b>: five-on-five ice time and special-teams use, last 20 games. "
+    if F.get("role"): o += "<b>Role</b>: ice time and special-teams use, last 20 games. "
     return o + "<b>Expected goals</b>: what an average shooter scores on the same shots. Data: NHL. Contracts: news reports."
 
 

@@ -55,7 +55,7 @@ body{{font-family:Inter,sans-serif;color:{INK};-webkit-font-smoothing:antialiase
 .vs .k{{font-size:15px;font-weight:500;line-height:1.25;white-space:nowrap}} .vs .x{{font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1.2;white-space:nowrap}} .vs .x i{{font-style:normal;font-size:16px;font-weight:700;letter-spacing:0;margin-left:7px}}
 .like{{display:grid;grid-template-columns:214px repeat(4,1fr);border-top:1px solid {INK};padding-top:8px}} .like>div{{padding:0 6px 0 10px;min-width:0;border-left:1px solid {RULE}}} .like>div:first-child{{padding-left:0;border:0}}
 .like .k{{font-size:14px;font-weight:500;white-space:nowrap}} .like .k b{{font-weight:750}} .like>div:first-child .k b{{font-size:17px}}
-.like .r{{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;font-weight:500;white-space:nowrap;line-height:1.3;gap:6px}} .like .r b{{font-size:16px;font-weight:700}} .like .r.now b{{font-size:19px;font-weight:800}} .like .t{{font-size:13.5px;font-weight:500;white-space:nowrap;line-height:1.35}}
+.like .r{{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;font-weight:500;white-space:nowrap;line-height:1.3;gap:6px}} .like .r b{{font-size:16px;font-weight:750}} .like .t{{font-size:13.5px;font-weight:500;white-space:nowrap;line-height:1.35}}
 .boxes{{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-top:5px}} .boxes>div{{padding:3px 0 4px}}
 .boxes h4{{font-size:14px;font-weight:650;white-space:nowrap}} .boxes b{{display:block;font-size:25px;font-weight:800;line-height:1.12}} .boxes span{{display:block;font-size:14px;font-weight:550;white-space:nowrap}}
 .big{{display:grid;grid-template-columns:repeat(4,1fr);border-top:4px solid {INK};border-bottom:1px solid {INK}}}
@@ -157,15 +157,19 @@ def deal(F):
 
 
 def likes(F):
-    """The four players most like him when they signed: each deal as signed, and what its share of the cap is in the season his own next deal starts."""
+    """The four players most like him when they signed: each deal as signed, then what its share of the cap pays this season and in the season his own next deal starts."""
     c = F["contract"]["comps"]
     if not c: return ""
     yr = CF.season_name(c[0]["season"] * 10000 + c[0]["season"] + 1)
-    o = f'<div><div class="k"><b>Players most like him</b></div><div class="t">Age and share of cap at signing,</div><div class="t">the deal he signed, and that</div><div class="t">deal at the {yr} cap</div></div>'
+    now = F["contract"]["cap_now"]; cur = CF.season_name(CF.CUR)
+    when = f"{cur} and {yr}" if yr != cur else cur
+    o = (f'<div><div class="k"><b>Players most like him</b></div><div class="t">Age and share of cap at signing,</div><div class="t">the deal he signed, and what</div>'
+         f'<div class="t">that share of the cap is worth</div><div class="t">in {when}</div></div>')
     for x in c:
         last = x["name"].split(" ", 1)[-1]; size = min(14, 188 / (.49 * (len(last) + 18)))
+        rows = [(f"Signed {x['signed']}", money(x["aav"])), (f"{cur} value", f"${x['share'] * now:.1f}M")] + ([(f"{yr} value", f"${x['today']:.1f}M")] if yr != cur else [])
         o += (f'<div><div class="k" style="font-size:{size:.1f}px"><b>{html.escape(last)}</b>, {int(x["age"])}, {x["share"]:.1%} of cap</div>'
-              f'<div class="r"><span>Signed {x["signed"]}</span><b>{x["years"]} x {money(x["aav"])}</b></div><div class="r now"><span>In {yr}</span><b>{x["years"]} x ${x["today"]:.1f}M</b></div></div>')
+              + "".join(f'<div class="r"><span>{k}</span><b>{x["years"]} x {v}</b></div>' for k, v in rows) + '</div>')
     return f'<div class="like">{o}</div>'
 
 

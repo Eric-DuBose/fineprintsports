@@ -89,7 +89,7 @@ def test_voice_times_follow_the_take():
     clips = t["clips"]
     assert all(a < b for a, b, _ in clips) and all(x[1] < y[0] for x, y in zip(clips, clips[1:]))
     at, end = v.clock(clips)
-    assert at(clips[0][0]) == v.LEAD and abs(at(clips[1][0]) - (v.LEAD + 2.30 + .45)) < 1e-6
+    assert at(clips[0][0]) == v.LEAD and abs(at(clips[1][0]) - (v.LEAD + clips[0][1] - clips[0][0] + clips[0][2])) < 1e-6
     out = v.times(t)
     assert abs(sum(x[0] for x in out.values()) - end) < .01
     assert all(-.1 < m < x[0] for x in out.values() for m in x[1:])

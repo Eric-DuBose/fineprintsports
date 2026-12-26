@@ -60,6 +60,8 @@ def chart(d, w=488, h=270):
         o += f'<circle cx="{x:.1f}" cy="{y:.1f}" r="12" fill="{INK}"/><text x="{x:.1f}" y="{y + 5.8:.1f}" text-anchor="middle" font-size="16" font-weight="800" fill="{PAPER}">{i}</text>'
     for q in range(4):
         o += f'<text x="{X(7.5 + 15 * q):.1f}" y="{h - 4}" text-anchor="middle" font-size="16" font-weight="700" fill="{GREY}">Q{q + 1}</text>'
+    if end > 60:
+        o += f'<text x="{X((60 + end) / 2):.1f}" y="{h - 4}" text-anchor="middle" font-size="16" font-weight="700" fill="{GREY}">OT</text>'
     for y, t in ((20, d["win"]), (h - 28, d["lose"])):
         o += f'<text x="4" y="{y}" font-size="18" font-weight="800" fill="{d["col"][t]}" stroke="{PAPER}" stroke-width="5" paint-order="stroke">{esc(d["nick"][t])}</text>'
     return f'<svg width="{w}" height="{h}" viewBox="0 0 {w} {h}" style="display:block">{o}</svg>'
@@ -174,7 +176,7 @@ def from_recap(R):
         if r.interception == 1: s = f"{name(r.interception_player_id, None)} intercepted {qb}" + (" and returned it for a touchdown" if td else "")
         elif r.touchdown == 1 and r.pass_touchdown == 1: s = f"{qb} threw a {y}-yard touchdown pass to {name(r.receiver_player_id, r.receiver_player_name)}"
         elif r.touchdown == 1 and r.rush_touchdown == 1: s = f"{name(r.rusher_player_id, r.rusher_player_name)} ran {y} yards for a touchdown"
-        elif r.fumble_lost == 1: s = f"The {nick[r.posteam]} lost a fumble" + (", returned for a touchdown," if td else "")
+        elif r.fumble_lost == 1: s = f"The {nick[R['fumbler'](r)[0]]} lost a fumble" + (", returned for a touchdown," if td else "")
         elif r.field_goal_attempt == 1: s = f"{name(r.kicker_player_id, r.kicker_player_name)} {'made' if r.field_goal_result == 'made' else 'missed'} a {int(r.kick_distance)}-yard field goal"
         elif r.down == 4 and r.play_type in ("pass", "run"): s = f"The {nick[r.posteam]} {'converted' if y >= r.ydstogo else 'were stopped on'} 4th and {int(r.ydstogo)}"
         elif r.sack == 1: s = f"{qb} was sacked"
@@ -191,12 +193,12 @@ def from_recap(R):
         if td:   # the win chance after a touchdown already counts the try, so say how it went
             t = g[(g.play_id > r.play_id) & ((g.two_point_attempt == 1) | (g.extra_point_attempt == 1))].head(1)
             if len(t):
-                t = t.iloc[0]; club = nick[r.defteam if r.interception == 1 or r.fumble_lost == 1 else r.posteam]
+                t = t.iloc[0]; club = nick[r.defteam if r.interception == 1 else R["fumbler"](r)[1] if r.fumble_lost == 1 else r.posteam]
                 if t.two_point_attempt == 1:
                     ok = "ATTEMPT SUCCEEDS" in str(t.desc); tag = " + 2-pt" if ok else ""
                     text += f" The {club} added the two-point conversion." if ok else f" The {club} missed the two-point try."
                 elif t.extra_point_result != "good": text += f" The {club} missed the extra point."
-        before = float(r.w); return {"text": text, "short": short(R["ptitle"](r, True)) + tag, "when": f"Q{q} {r.time[1:] if r.time.startswith('0') else r.time}" if q < 5 else f"OT {r.time}",
+        before = float(r.w); return {"text": text, "short": short(R["ptitle"](r, True)) + tag, "when": f"Q{q} {r.time[1:] if r.time.startswith('0') else r.time}" if q < 5 else f"OT {r.time[1:] if r.time.startswith('0') else r.time}",
                                      "min": float(r.t) / 60, "before": before, "after": before + float(r.wa)}
 
     keyp = R["keyp"]; plays = [play(r) for _, r in keyp.iterrows()]

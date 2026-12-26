@@ -105,7 +105,7 @@ def posted(gid):
 def home_share(g):
     """The number to show for a finished game anywhere outside its own recap (website, season pages)."""
     lk = posted(g.game_id.iloc[0])
-    return lk["home"] if lk else replay(g)["p"]
+    return lk.get("printed", lk["home"]) if lk else replay(g)["p"]
 
 
 def fit(frames, season=None):

@@ -308,6 +308,7 @@ def grid(season, team, X, m, M, mm):
             u = (R == r) & np.logical_or.reduce([(F[a] == va) & (F[b] == vb) for va, vb in col])
             rules = _settlers(wins, u, m)
             if rules:
+                rules = tuple(sorted(rules, key=lambda x: (x[0] != "IN", x[1], x[2], x[3])))
                 flags.setdefault(rules, []).append((r, c))
                 weight[rules] += row["odds"]
     keys = sorted(sorted(flags, key=lambda k: -weight[k])[:MAX_FLAGS], key=lambda k: min((-weight[k], x) for x in flags[k]))
@@ -514,16 +515,19 @@ def _column_label(conds, combos):
 def _grid_html(d, season, today):
     team, own = d["team"], [season.games[i] for i in d["own"]]
     a, b = d["conditions"]
+    used = [c for i, c in enumerate((a, b))   # does flipping this team's answer ever move a mix to another column?
+            if any(tuple(not v if j == i else v for j, v in enumerate(x)) not in col for col in d["columns"] for x in col)] or [a, b]
     n, k = len(d["columns"]), len(own)
     wide = [any(len(_teams(d["flags"][i])) > 1 for r in d["rows"] for i in r["flags"][c]) for c in range(n)]
     small = sum(wide) > 1   # flags in more than one column: even columns, everything a size down
-    cols = (f"repeat({k},90px) 76px repeat({n},minmax(0,1fr))" if small else
+    tight = small or n == 4   # four headings need narrower result columns
+    cols = (f"repeat({k},90px) 76px " + " ".join(f"minmax(0,{1.45 if w and not small else 1}fr)" for w in wide) if tight else
             f"repeat({k},100px) 90px " + " ".join(f"minmax(0,{1.45 if w else 1}fr)" for w in wide))
     head = "".join(f'<div class="h own">{_logo(o, 54)}<span>{"vs" if x.home_team == team else "at"} {_t(o)}</span><em>{_day(x, today, True)}</em></div>'
                    for x, o in ((x, x.away_team if x.home_team == team else x.home_team) for x in own))
     head += "<div class=h><span>How likely</span></div>"
     for col, p in zip(d["columns"], d["likely"]):
-        logos = f"<div>{_logo(a[0], 46)} {_logo(b[0], 46)}</div>" if len(col) < 4 else ""
+        logos = f"<div>{' '.join(_logo(c[0], 46) for c in used)}</div>" if len(col) < 4 else ""
         head += f'<div class=h>{logos}<span>{_column_label((a, b), col)}</span><em>{pct(p)} likely</em></div>'
     body = ""
     flags = d.get("flags", [])
@@ -534,9 +538,9 @@ def _grid_html(d, season, today):
         for (v, p), marks in zip(row["cells"], row.get("flags") or [[]] * len(row["cells"])):
             tags = "".join(_tag(i, flags) for i in marks)
             body += f'<div class="v {v}">{pct(p) if v == "chance" else "-" if v == "none" else v}{tags}</div>'
-    out = (f'<style>.g,.v,.ro{{height:{height}px}}</style><div class="gr{' small' if small else ''}" style="grid-template-columns:{cols}">'
+    out = (f'<style>.g,.v,.ro{{height:{height}px}}</style><div class="gr{' small' if small else ''}{' four' if n == 4 else ''}" style="grid-template-columns:{cols}">'
            f'<div class=sp style="grid-column:1/{k + 1}">{_t(team)} results</div><div></div>'
-           f'<div class=sp style="grid-column:{k + 2}/-1">{_t(a[0])} and {_t(b[0])}, games left</div>{head}{body}</div>'
+           f'<div class=sp style="grid-column:{k + 2}/-1">{" and ".join(_t(c[0]) for c in used)}, games left</div>{head}{body}</div>'
            
            + (f'<div class=k>A percent is not settled yet. A logo shows which team can settle it.</div>'
               f'<div>{"".join(_flag_line(i, flags) for i in range(len(flags)))}</div>' if flags else
@@ -587,6 +591,7 @@ b{font-weight:700}.lg{display:inline-block;background-size:contain;background-po
 .tag u{text-decoration:none;font-weight:700;font-size:21px;line-height:1;padding:0 3px;color:#1a1a1a}
 .tag.IN{background:#fff;border-color:#1F6B3A}.tag.OUT{background:#fff;border:3px solid #A32020}.tag.BOTH{border-color:#1a1a1a}
 .gr{column-gap:8px}
+.h.own{font-size:21px}.four .h{font-size:21px}.four .h.own{font-size:18px}.four .h em{font-size:21px}
 .small .chance{font-size:31px;gap:3px;border-width:2px}.small .h{font-size:23px}.small .h.own{font-size:18px}.small .h em{font-size:21px}
 .small .tag{gap:1px;padding:0 1px;height:34px;min-width:34px;border-width:2px}.small .tag .lg{width:23px!important;height:23px!important}.small .tag u{font-size:18px;padding:0 2px}
 .fl{display:flex;align-items:center;gap:12px;font-size:27px;margin-top:5px}.w{font-weight:700}.w.IN{background:none;color:#1F6B3A}.w.OUT{background:none;border:0;color:#A32020}

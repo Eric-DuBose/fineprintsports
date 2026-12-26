@@ -125,6 +125,7 @@ and update `register.json` and this table in the same pull request.
 | phone-nfl-standings-2 | NFL Phone Standings 2 | live | `visual/phone/live.py` | daily-graphics.yml |  |
 | phone-nfl-odds | Who wins the Super Bowl? | live | `visual/phone/nfl_playoffs.py` | nfl-cards.yml |  |
 | phone-nfl-clinch | Who can clinch today | live | `visual/phone/nfl_playoffs.py` | nfl-cards.yml |  |
+| phone-nfl-playoff-paths | NFL Playoff Paths (one card per team) | on call | `nfl/playoff_paths.py` | by hand |  |
 
 ## Brand
 

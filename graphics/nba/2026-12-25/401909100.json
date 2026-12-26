@@ -1,0 +1,135 @@
+{
+ "text": "Thunder 114, Timberwolves 107\n\nThe Thunder had a 10% chance with 9:27 left in the second quarter. They won anyway, and Jared McCain scored 31 points.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #ThunderUp #TakeRoot",
+ "alt": "The Fine Print NBA recap: Thunder 114, Timberwolves 107. Win-chance chart with the biggest swings, how rare the game was this season, how often each team wins with average shooting, how rare the game was, a court map of where the points came from, and each team's rotation. Thunder trailed by 12 with 9:27 left in the second, when our model gave them a 10% chance. Shai Gilgeous-Alexander scored 38 and Jared McCain added 31 in the 114-107 win over Minnesota.",
+ "gotn": false,
+ "facts": {
+  "game": "401909100",
+  "date": "2026-12-25",
+  "score": {
+   "MIN": 107,
+   "OKC": 114
+  },
+  "pregame_home": 0.67,
+  "pregame_margin_home": 5,
+  "pregame_injuries": {
+   "MIN": [
+    [
+     "Anthony Edwards",
+     "out",
+     2
+    ]
+   ],
+   "OKC": [
+    [
+     "Chet Holmgren",
+     "out",
+     2
+    ],
+    [
+     "Jalen Williams",
+     "out",
+     2
+    ],
+    [
+     "Ajay Mitchell",
+     "out",
+     1
+    ]
+   ]
+  },
+  "low": [
+   0.10114006912411833,
+   "Q2 9:27",
+   12
+  ],
+  "four_factors": {
+   "efg": 0.7801590084910085,
+   "tovr": 3.648223508767598,
+   "orbr": -1.6091544655013228,
+   "ftr": 1.4357818843882568
+  },
+  "fine_print_margin": {
+   "team": "OKC",
+   "points": 2.5
+  },
+  "luck3": {
+   "MIN": 8.65813522964356,
+   "OKC": -3.3418647703564393
+  },
+  "luckft": {
+   "MIN": 1.7888514564512068,
+   "OKC": 2.8660506164248467
+  },
+  "win": "OKC",
+  "lose": "MIN",
+  "how_rare": {
+   "p_low": "Thunder down 12 with 9:27 left in the second, their biggest deficit.",
+   "p_late": "Thunder up 11 with 5:00 left. Timberwolves got no closer than 4.",
+   "p_big": "Jared McCain's 24‑foot running jumper with 10:16 left in the fourth. Thunder: 45% to 55%.",
+   "p_swing": "16 lead changes and 12 ties. Thunder led for 21 of 48 minutes."
+  },
+  "nick": {
+   "MIN": "Timberwolves",
+   "OKC": "Thunder"
+  },
+  "gotn": false,
+  "records": {
+   "MIN": "21-11",
+   "OKC": "17-14"
+  },
+  "line_scores": {
+   "MIN": "35|21|22|29",
+   "OKC": "26|26|28|34"
+  },
+  "biggest_runs": [
+   "12-0 OKC Q4 9:48 to Q4 7:18",
+   "10-0 MIN Q1 1:36 to Q1 0:24",
+   "7-0 MIN Q2 11:00 to Q2 10:04"
+  ],
+  "cold_spells": {
+   "MIN": [
+    6,
+    "Q4 9:37",
+    "Q4 7:34"
+   ],
+   "OKC": [
+    4,
+    "Q1 1:47",
+    "Q1 0:02"
+   ]
+  },
+  "expected_points": {
+   "MIN": 109.4,
+   "OKC": 111.9
+  },
+  "rarity_top_pct": {
+   "p_low": 12.6,
+   "p_late": 35.5,
+   "p_big": 41.1,
+   "p_swing": 19.6
+  },
+  "deck": "Thunder trailed by 12 with 9:27 left in the second, when our model gave them a 10% chance. Shai Gilgeous-Alexander scored 38 and Jared McCain added 31 in the 114-107 win over Minnesota.",
+  "kicker": "Free throws sealed a 12-point comeback"
+ },
+ "headline": "Thunder 114, Timberwolves 107",
+ "png": "NBA Recap OKC at MIN.png",
+ "status": "held: fits on the page",
+ "cards": [
+  {
+   "png": "cards/401909100_1.png",
+   "alt": "Thunder 114, Timberwolves 107. Thunder trailed by 12 with 9:27 left in the second, when our model gave them a 10% chance. Shai Gilgeous-Alexander scored 38 and Jared McCain added 31 in the 114-107 win over Minnesota. Win chance by minute, Thunder low 10%. Deserved to win: 55% Thunder, if both teams shot at average rates. Expected: Thunder by 2. Final: Thunder by 7. Best games: Shai Gilgeous-Alexander 38 pts, 4 reb, 7 ast; Jared McCain 31 pts, 5 reb, 1 ast."
+  },
+  {
+   "png": "cards/401909100_2.png",
+   "alt": "Thunder 114, Timberwolves 107. Court map of where the points came from. Thunder: at the rim 26, other twos 36, corner threes 12, other threes 21, free throws 19. Timberwolves: at the rim 32, other twos 16, corner threes 18, other threes 27, free throws 14."
+  },
+  {
+   "png": "cards/401909100_3.png",
+   "alt": "Thunder 114, Timberwolves 107. The four biggest swings, with the Thunder win chance before and after: Q3 1:14, Micah Peavy makes a 23-foot three, 44% to 52%; Q4 10:16, Jared McCain makes a 24-foot running jumper, 45% to 55%; Q4 10:01, Ayo Dosunmu makes a 25-foot three pointer, 55% to 46%; Q4 8:22, Jared McCain makes a 29-foot three shot, 67% to 76%."
+  },
+  {
+   "png": "cards/401909100_4.png",
+   "alt": "Thunder 114, Timberwolves 107. Deserved to win: 55% Thunder, if both teams shot at average rates. Expected: Thunder by 2. Final: Thunder by 7. Expected points: Thunder 112, Timberwolves 109. 5-point shooting swing to the Thunder, smaller than in 75% of games."
+  }
+ ]
+}

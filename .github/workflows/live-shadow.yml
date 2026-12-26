@@ -2,13 +2,13 @@
 # Records ESPN and NHL feeds while games are on, to measure lag and field stability. POSTS NOTHING, COMMITS NOTHING.
 # The raw feed is not stored (artifacts on a public repo can be downloaded by any signed-in GitHub user). Only our own
 # summary.csv (status, clock, score, timing, field-layout hash) is uploaded, and a lag summary prints to the job log.
-# cdn.nba.com is not polled. Nightly 6:30 PM ET (EST) Dec 22-24 and 27-29 for 5.5 h; Dec 25 and 26 start 12:30 PM ET
+# cdn.nba.com is not polled. Nightly 6:30 PM ET (EST) Dec 22-24 and 26-29 for 5.5 h; Dec 25 and 26 also start 12:30 PM ET
 # for 5.7 h to cover the NFL games. Stops itself after Dec 29.
 name: Live shadow log
 
 on:
   schedule:
-    - cron: "30 23 22-24,27-29 12 *"
+    - cron: "30 23 22-24,26-29 12 *"
     - cron: "30 17 25,26 12 *"
   workflow_dispatch:
     inputs:

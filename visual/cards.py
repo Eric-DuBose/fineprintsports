@@ -23,8 +23,11 @@ body{font-family:Inter,sans-serif;font-feature-settings:"tnum" 1,"ss01" 1}
 .mh{display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid %(ink)s;padding-bottom:8px}
 .mh .wm{display:flex;align-items:center;gap:8px;font:700 20px Lora,FinePrintLora,serif;letter-spacing:-.01em}
 .mh .eb{font:800 16px Inter;letter-spacing:.08em;color:%(red)s;text-transform:uppercase}
-.src{margin-top:auto;font:500 16px Inter;color:#4A4239;padding-bottom:6px}
-.ft{display:flex;justify-content:center;border-top:2px solid %(ink)s;padding-top:8px;font:600 16px Inter;color:%(ink)s;white-space:nowrap}
+.ft{margin-top:auto;display:flex;align-items:flex-end;gap:12px;border-top:1px solid %(ink)s40;padding-top:9px;font:500 16px/1.3 Inter;color:#4A4239}
+.ft .src{flex:1;min-width:0;margin:0;padding:0}
+.fp-h{display:flex;align-items:center;gap:6px;margin-left:auto;font-weight:700;color:%(ink)s;white-space:nowrap}
+.src.own{margin-top:auto;font:500 16px Inter;color:#4A4239;padding-bottom:6px}
+.ft.own{justify-content:center;gap:0;border-top:2px solid %(ink)s;padding-top:8px;font:600 16px Inter;color:%(ink)s;white-space:nowrap}
 h1{font:800 38px/1.05 Inter;letter-spacing:-.02em;margin:14px 0 6px}
 h2{font:800 26px/1.1 Inter;letter-spacing:-.01em}
 .deck{font:500 20px/1.3 Inter;margin-bottom:10px}
@@ -45,13 +48,15 @@ document.body.setAttribute('data-card-problems',bad.join('; '))},250)</script>""
 
 
 def shell(sport, body, eyebrow="", footer_left=None, source="", size=CARD, css=""):
-    """One card page. `body` is the card's content; masthead and footer are added here."""
-    fl = footer_left or f'{XICON}&nbsp;@FinePrintSports&nbsp;&nbsp;&nbsp;{BSKY}&nbsp;@fineprintsports.bsky.social'
+    """One card page. `body` is the card's content; masthead and footer are added here. The footer is one line (Eric, Dec 25 2026):
+    the card's note on the left, the handle on the right. A page that brings its own footer_left keeps that instead."""
+    foot = (f'<div class="src own">{source}</div><div class="ft own">{footer_left}</div>' if footer_left else
+            f'<div class="ft"><div class="src">{source}</div><span class="fp-h">{XICON}{BSKY}&nbsp;FinePrintSports</span></div>')
     base = BASE_CSS % dict(w=size["w"], h=size["h"], ink=INK, paper=PAPER, red=RED)
     logo = mark(26, sport).replace("<svg ", '<svg class="logo" ', 1)
     return (f'<!doctype html><html><head><meta charset="utf-8"><style>{base}{css}</style>{wordmark_font()}</head><body><div class="card">'
             f'<div class="mh"><div class="wm">{logo}The Fine Print</div><div class="eb">{eyebrow}</div></div>'
-            f'{body}<div class="src">{source}</div><div class="ft">{fl}</div></div>'
+            f'{body}{foot}</div>'
             + CHECK_JS % dict(min=size["min_font"], w=size["w"], h=size["h"]) + "</body></html>")
 
 

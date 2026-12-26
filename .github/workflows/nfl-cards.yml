@@ -20,7 +20,7 @@ on:
         options: [odds, clinch]
         default: odds
   pull_request:
-    paths: ["nfl/playoff_post.py", "nfl/clinch.py", "nfl/clinch_check.py", "visual/phone/nfl_playoffs.py", "visual/phone/live.py", ".github/workflows/nfl-cards.yml"]
+    paths: ["nfl/playoff_post.py", "nfl/clinch.py", "nfl/clinch_check.py", "visual/cards.py", "visual/phone/nfl_playoffs.py", "visual/phone/live.py", ".github/workflows/nfl-cards.yml"]
 
 permissions:
   contents: write

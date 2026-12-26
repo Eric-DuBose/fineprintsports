@@ -28,7 +28,7 @@ on:
         options: [auto, dry, live]
         default: auto
   pull_request:
-    paths: ["nhl/game/preview_thread.py", "nhl/game/write_thread.py", "nhl/game/previews/**", "visual/phone/nhl_preview_cards.py", "visual/phone/nhl_preview_xg.py", "visual/phone/nhl_preview_v2.py", ".github/workflows/nhl-preview.yml"]
+    paths: ["nhl/game/preview_thread.py", "nhl/game/write_thread.py", "nhl/game/previews/**", "visual/cards.py", "visual/phone/nhl_preview_cards.py", "visual/phone/nhl_preview_xg.py", "visual/phone/nhl_preview_v2.py", ".github/workflows/nhl-preview.yml"]
 
 permissions:
   contents: write

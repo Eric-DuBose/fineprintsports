@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2136834361421189283",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5ldovfkf223",
+  "updated_at": "2026-12-26T14:39:50.825053+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "\"Nikola Jokic and Jamal Murray did the rest\" is a vague one-line closer. It also gives two players all the credit for the comeback, which the data doesn't show. Replaced it with their actual numbers.",
+      "The 28% win chance adds little next to the 8-point deficit, so I cut it to make room for the Jokic triple-double.",
+      "Graphic, not part of the story edit, for the writer to check: the Warriors show 44% FG, but the court table adds up to 39 of 87, which is 44.8% and rounds to 45%."
+    ],
+    "before": "Game of the Night\n\nNuggets 116, Warriors 108\n\nDenver was down 8 with 4:44 left in the second quarter. Its win chance was 28% at that point. Nikola Jokic and Jamal Murray did the rest.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #MileHighBasketball #DubNation",
+    "after": "Game of the Night\n\nNuggets 116, Warriors 108\n\nDenver came back from 8 down in the second quarter. Nikola Jokic had a triple-double with 14 rebounds and 14 assists, and Jamal Murray scored 27.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #MileHighBasketball #DubNation",
+    "model": "claude-sonnet-5-6"
+  }
+}

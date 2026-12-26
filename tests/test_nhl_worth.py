@@ -30,6 +30,11 @@ def test_nobody_is_ever_worth_more_than_a_fifth_of_the_cap():
     assert W.worth(P.index[0])["at_max"] and W.worth(P.index[0])["printed"] == "$20.8M"
 
 
+def test_worth_prints_to_a_tenth():
+    """Eric, Dec 26: "About" and whole millions were too vague for a detail site."""
+    assert [W.dollars(v, 20.8) for v in (.85, .9, 3.1, 8.13, 20.74, 20.76, 20.8)] == ["$0.85M", "$0.9M", "$3.1M", "$8.1M", "$20.7M", "$20.8M", "$20.8M"]
+
+
 def test_nobody_is_worth_less_than_the_minimum_and_ranks_are_ranks():
     S = P.index[P.G != "G"]
     for pid in list(S[:3]) + list(S[-3:]):

@@ -166,8 +166,8 @@ def spot(F):
     o = ""
     w = F.get("worth")
     if w and w["dollars"] is not None:
-        sub = "this season, the most a deal can pay" if w["at_max"] else "this season"       # one number, no range, never above 20% of the cap (Eric, Dec 26)
-        o += f'<div><div class="k">What he is worth</div><b>{"" if w["at_max"] else "About "}{w["printed"]}</b><div class="t">{sub}</div></div>'
+        sub = "this season, the most a deal can pay" if w["at_max"] else "this season, the least a deal can pay" if w.get("at_min") else "this season"       # one number, no range, never above 20% of the cap (Eric, Dec 26)
+        o += f'<div><div class="k">What he is worth</div><b>{w["printed"]}</b><div class="t">{sub}</div></div>'
     head = "Our price when he signed" if D["next"] else "What we think he gets"
     o += f'<div><div class="k">{head}</div><b>{m["years"]} x ${m["aav"]:.2f}M</b><div class="t">{m["start"]} to {m["start"] + m["years"]}, {m["share"]:.1%} of cap</div></div>'
     return f'<div class="spot">{o}</div>'

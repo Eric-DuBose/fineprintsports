@@ -12,7 +12,7 @@ contract, his age discount or an offer he refused.
 
 **Definition.** Worth is the league minimum ($0.85M) plus his share of the cap if pay followed wins: his expected wins above replacement over an 82-game season, times the
 price of a win when every team's cap money is spread over every win in the league. The games he is expected to miss are taken out. No figure, and no end of a range, goes above 20% of the cap, the most a
-contract may pay ($20.8M; Eric, Dec 26 2026). Players at the limit still differ in wins (McDavid 6.5, Kucherov 4.1). Print it to the nearest $1M, and the limit as $20.8M. It describes this season's play and says nothing about a young player's future.
+contract may pay ($20.8M; Eric, Dec 26 2026). Players at the limit still differ in wins (McDavid 6.5, Kucherov 4.1). Print it to the nearest $0.1M (Eric, Dec 26 2026; it was $1M), the limit as $20.8M and the league minimum as $0.85M. The extra digit says what the model computed and does not make it more accurate: the range is still several million dollars wide. It describes this season's play and says nothing about a young player's future.
 
 | Skater | Worth 2026-27 | Likely range | Wins above replacement | Rank at position |
 |---|---|---|---|---|

@@ -50,8 +50,8 @@ def money(war, cap, price): return R.FLOOR + price * cap * np.maximum(war, 0)
 
 
 def dollars(v, top):
-    """How a figure is printed: whole millions, and never above the maximum contract, not even by rounding."""
-    return f"${top:.1f}M" if round(v) > top or v >= top - .05 else f"${v:.0f}M"
+    """How a figure is printed: to the nearest $0.1M (Eric, Dec 26 2026), the league minimum as itself, and never above the maximum contract, not even by rounding."""
+    return f"${top:.1f}M" if v >= top - .05 else f"${R.FLOOR}M" if v < R.FLOOR + .005 else f"${v:.1f}M"
 
 
 def worth(player_id, season_start=None):
@@ -70,7 +70,7 @@ def worth(player_id, season_start=None):
     if years: notes.append(f"{years} year{'s' * (years > 1)} older, on a ${cap:.1f}M cap; his rank and goals by part are this season's" + ("." if start in R.NOW else ", which nobody has set yet."))
     return dict(id=int(player_id), name=p["name"], pos=p.pos, season=start, dollars=None if goalie else round(v, 2), low=None if goalie else round(low, 2), high=None if goalie else round(high, 2), war=round(float(war), 1), war_sd=round(sd, 1),
                 goals={k: round(float(p[k]), 1) for k in PARTS}, goals_total=round(float(p.goals), 1), over_replacement=round(float(p.goals + p.base), 1), games=round(float(p.games)), share=None if goalie else round(v / cap, 3), cap=cap, max=round(top, 1),
-                rank=int((same.war > p.war).sum() + 1), ranked=len(same), rank_all=int((P.war > p.war).sum() + 1), group={"F": "forwards", "D": "defensemen", "G": "goalies"}[p.G], at_max=bool(at_max), printed=None if goalie else dollars(v, top), printed_low=None if goalie else dollars(low, top), printed_high=None if goalie else dollars(high, top), through=M["through"], notes=notes)
+                rank=int((same.war > p.war).sum() + 1), ranked=len(same), rank_all=int((P.war > p.war).sum() + 1), group={"F": "forwards", "D": "defensemen", "G": "goalies"}[p.G], at_max=bool(at_max), at_min=bool(not goalie and v < R.FLOOR + .005), printed=None if goalie else dollars(v, top), printed_low=None if goalie else dollars(low, top), printed_high=None if goalie else dollars(high, top), through=M["through"], notes=notes)
 
 
 plain = lambda s: "".join(c for c in unicodedata.normalize("NFKD", str(s)) if not unicodedata.combining(c)).lower().replace(".", "").strip()

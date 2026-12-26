@@ -120,5 +120,5 @@ def test_worth_is_separate_from_likely_pay():
     F = dict(contract=dict(cap_now=104.0, now=dict(start=2019, years=8, aav=9.5, ufa=True, age=34), next=None, model=k), worth=w); t = card.spot(F)
     assert "What he is worth" in t and "<b>$20.8M</b>" in t and "the most a deal can pay" in t and "range" not in t and "$14M" not in t
     assert "What we think he gets" in t and "6 x $16.68M" in t and "2027 to 2033" in t and "Worth" not in card.deal(F)
-    u = card.spot(dict(F, worth=dict(w, dollars=15.2, printed="$15M", at_max=False))); assert "About $15M" in u and "most a deal" not in u and "range" not in u
+    u = card.spot(dict(F, worth=dict(w, dollars=15.2, printed="$15.2M", at_max=False))); assert "<b>$15.2M</b>" in u and "About" not in u and "most a deal" not in u and "range" not in u
     for none in (None, dict(w, dollars=None, low=None, high=None)): assert "worth" not in card.spot(dict(F, worth=none)) and "What we think he gets" in card.spot(dict(F, worth=none))

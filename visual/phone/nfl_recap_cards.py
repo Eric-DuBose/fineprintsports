@@ -5,6 +5,7 @@ A card that fails its layout check means the full page posts alone, as before.
 """
 import html
 import json
+import re
 
 from visual.cards import shell, render
 from visual.phone.live import logo, CSS as BASE, PAPER, INK
@@ -127,6 +128,8 @@ def cards(d):
                     f"{final}. " + " ".join(c for a, b, c in d["rare"])))
     if d.get("matchups"):
         mu = ""
+        one = lambda t: re.sub(r"(?<![\d,-])1 yds\b", "1 yd", t)
+        d = {**d, "matchups": [{**m, W: (m[W][0], one(m[W][1]), m[W][2]), L: (m[L][0], one(m[L][1]), m[L][2])} for m in d["matchups"]]}
         for m in d["matchups"]:
             a, b = m[W], m[L]; diff = a[2] - b[2]; wn = W if diff > 0 else L
             mu += (f'<div class="mu"><span style="color:{col[W]}"><b>{esc(a[0])}</b><small style="color:{INK}">{esc(a[1])}</small></span>'

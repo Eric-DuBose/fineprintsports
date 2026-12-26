@@ -4,18 +4,19 @@ Runs in GitHub Actions (the cloud workspace can't reach NHL hosts): two requests
 Output: nhl/contracts/seasons.csv.gz, one row per player per season: season (starting year), player_id, G (F, D or G), born, gp, goals, assists,
 toi (minutes a game; skaters), starts, sv_pct (goalies). The season under way is included and is marked by its own year. Data: NHL.
 """
-import datetime as dt, gzip, json, pathlib, sys, time, urllib.parse, urllib.request
+import datetime as dt, gzip, json, pathlib, sys, time, urllib.error, urllib.parse, urllib.request
 
 OUT = pathlib.Path(__file__).parent / "seasons.csv.gz"
 COLS = ["season", "player_id", "G", "born", "gp", "goals", "assists", "toi", "starts", "sv_pct"]
 
 
 def get(kind, report, y, start=0):
-    q = urllib.parse.urlencode(dict(limit=100, start=start, sort='[{"property":"playerId","direction":"ASC"}]', cayenneExp=f"seasonId={y}{y + 1} and gameTypeId=2"), quote_via=urllib.parse.quote)
+    q = f"isAggregate=false&isGame=false&limit=100&start={start}&sort=playerId&cayenneExp=" + urllib.parse.quote(f"gameTypeId=2 and seasonId={y}{y + 1}", safe="=")
     url = f"https://api.nhle.com/stats/rest/en/{kind}/{report}?{q}"
     for i in range(5):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "fineprint-stats/0.1"}), timeout=60) as f: return json.load(f)
+        except urllib.error.HTTPError as e: sys.exit(f"{url}: {e} {e.read()[:300]}")
         except Exception as e:  # noqa: BLE001
             if i == 4: sys.exit(f"{url}: {e}")
             time.sleep(2 * (i + 1))

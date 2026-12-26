@@ -1,4 +1,5 @@
-"""Pull the bio line and career season totals for every player who has dressed this season, for the player cards.
+"""Pull the bio line and career season totals for every player who has dressed this season, for the player cards,
+and for everyone in nhl/contracts/signings.csv, for the re-sign cost model.
 
 Runs in GitHub Actions (the cloud workspace can't reach NHL hosts). Output, under nhl/players/data/:
   bios.csv     player_id, number, team, birth date, height (in), weight (lb), country, draft year, pick and team
@@ -44,7 +45,11 @@ def main():
     ids = set()
     with gzip.open(max(GD.glob("lineups_*.csv.gz")), "rt") as f:
         for r in csv.DictReader(f): ids.add(int(r["player_id"]))
+    now = len(ids)
+    with open(ROOT / "nhl/contracts/signings.csv") as f:      # the re-sign model learns from players who have since left the league too
+        for r in csv.DictReader(f): ids.add(int(r["player_id"]))
     ids = sorted(ids)
+    print(now, "players this season,", len(ids) - now, "more from the signings file")
     with ThreadPoolExecutor(6) as ex:
         res = list(ex.map(lambda p: (p, get(f"https://api-web.nhle.com/v1/player/{p}/landing")), ids))
     ok = [(p, d) for p, d in res if d]

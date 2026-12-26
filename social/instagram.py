@@ -1,0 +1,171 @@
+"""Post an approved carousel or single image to Instagram (fine.print.sports). Runs in .github/workflows/instagram.yml, by hand only.
+
+Usage: python social/instagram.py check                    signs in, reads the account and today's quota. Posts nothing.
+       python social/instagram.py fingerprint NAME         checks a draft and prints the fingerprint Eric's approval is tied to
+       python social/instagram.py post NAME --mode dry|live
+
+A draft is graphics/instagram/NAME.json, with its JPEGs beside it:
+  {"text": caption, "images": [["file.jpg", "alt text"], ...],
+   "approved": {"by": "Eric", "when": "2026-12-27", "fingerprint": "..."}}
+Eric approves every Instagram post (Dec 24 2026). The fingerprint covers the caption, the alt text and the image files, so any
+edit after the approval holds the post until Eric approves again. graphics/posted/instagram-NAME.json blocks a second post.
+
+Environment: IG_ACCESS_TOKEN (never expires; Meta app "Fine Print Posting", Unified login). It travels in a header, never in a URL,
+so it can't end up in a log. GITHUB_SHA: Meta fetches each image from the public repo at this commit.
+"""
+import argparse, hashlib, json, os, pathlib, re, sys, time
+import requests
+from PIL import Image
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "social"))
+import copycheck   # noqa: E402
+
+API = "https://graph.facebook.com/v27.0"   # host for Unified login tokens
+ACCOUNT, USERNAME = "17841452828088878", "fine.print.sports"
+RAW = "https://raw.githubusercontent.com/Eric-DuBose/fineprintsports"
+MAX_TEXT, MAX_TAGS, MAX_IMAGES, MAX_BYTES = 2200, 5, 10, 8_000_000
+
+
+class IGError(RuntimeError):
+    pass
+
+
+def call(method, path, **data):
+    tok = os.environ.get("IG_ACCESS_TOKEN", "").strip()
+    if not tok: raise IGError("IG_ACCESS_TOKEN is not set in the repo's Actions secrets")
+    r = requests.request(method, f"{API}/{path}", headers={"Authorization": f"Bearer {tok}"}, timeout=60,
+                         **{"params" if method == "GET" else "data": data})
+    if not r.ok:
+        try: e = r.json()["error"]; why = f"{e.get('message')} (code {e.get('code')}, sub {e.get('error_subcode')})"
+        except (ValueError, KeyError, TypeError): why = r.text[:200]
+        raise IGError(f"{method} {path.split('?')[0]}: {r.status_code} {why}")
+    return r.json()
+
+
+def account():
+    """The account the token reaches. Raises unless it is ours."""
+    me = call("GET", ACCOUNT, fields="username,followers_count,media_count")
+    if me.get("username") != USERNAME: raise IGError(f"the token reaches {me.get('username')!r}, not {USERNAME}")
+    return me
+
+
+def load(name):
+    if not re.fullmatch(r"[\w-]+", name): sys.exit(f"bad draft name: {name!r}")
+    f = ROOT / f"graphics/instagram/{name}.json"
+    if not f.exists(): sys.exit(f"no draft at graphics/instagram/{name}.json")
+    d = json.loads(f.read_text())
+    return d, [(f.parent / p, alt) for p, alt in d["images"]]
+
+
+def fingerprint(d, images):
+    h = hashlib.sha256(d["text"].encode())
+    for p, alt in images: h.update(b"\0" + alt.encode() + b"\0" + hashlib.sha256(p.read_bytes()).digest())
+    return h.hexdigest()[:16]
+
+
+def problems(d, images):
+    """Why this draft can't go out. Empty list = fine."""
+    text = d.get("text") or ""
+    out = [p for p in copycheck.problems(text) if not p.startswith("over length")]   # that limit is X's
+    if len(text) > MAX_TEXT: out.append(f"caption over {MAX_TEXT} characters")
+    if re.search(r"(?<!\w)@\w", text): out.append("caption @-tags someone")
+    if len(re.findall(r"(?<!\w)#\w+", text)) > MAX_TAGS: out.append(f"more than {MAX_TAGS} hashtags")
+    if not 1 <= len(images) <= MAX_IMAGES: out.append(f"{len(images)} images (1 to {MAX_IMAGES} allowed)")
+    sizes = set()
+    for p, alt in images:
+        if not p.exists(): out.append(f"image missing: {p.name}"); continue
+        if not alt.strip(): out.append(f"no alt text: {p.name}")
+        with Image.open(p) as im:
+            if im.format != "JPEG" or im.mode != "RGB": out.append(f"not an RGB JPEG: {p.name}")
+            w, h = im.size
+        sizes.add((w, h))
+        if w < 1080 or not 0.8 <= w / h <= 1.91: out.append(f"bad size {w}x{h}: {p.name} (use 1080x1350)")
+        if p.stat().st_size > MAX_BYTES: out.append(f"over 8 MB: {p.name}")
+    if len(sizes) > 1: out.append("images differ in size, so Instagram would crop them to the first one")
+    return out
+
+
+def approval_problem(d, images):
+    a = d.get("approved") or {}
+    if a.get("by") != "Eric" or not a.get("when"): return "Eric has not approved this post"
+    if a.get("fingerprint") != fingerprint(d, images): return "the caption or an image changed after Eric approved it"
+    return None
+
+
+def find_live(text):
+    """Link to a recent post with this exact caption, or None. Stops a double post when an earlier run lost its record."""
+    for m in call("GET", f"{ACCOUNT}/media", fields="caption,permalink", limit=10).get("data", []):
+        if (m.get("caption") or "").strip() == text.strip(): return m["permalink"]
+    return None
+
+
+def wait_ready(cid, tries=30, pause=10):
+    for _ in range(tries):
+        s = call("GET", cid, fields="status_code,status")
+        if s.get("status_code") == "FINISHED": return
+        if s.get("status_code") in ("ERROR", "EXPIRED"): raise IGError(f"Instagram could not process an image: {s.get('status')}")
+        time.sleep(pause)
+    raise IGError("Instagram was still processing the images after 5 minutes")
+
+
+def publish(text, images):
+    """Returns the post's link. The publish call is made once and never repeated, so an unclear answer can't post twice."""
+    sha = os.environ.get("GITHUB_SHA") or sys.exit("GITHUB_SHA is not set, so Instagram can't be told where the images are")
+    urls = [f"{RAW}/{sha}/{p.relative_to(ROOT).as_posix()}" for p, _ in images]
+    if len(images) == 1:
+        top = call("POST", f"{ACCOUNT}/media", image_url=urls[0], alt_text=images[0][1], caption=text)["id"]
+    else:
+        kids = [call("POST", f"{ACCOUNT}/media", image_url=u, alt_text=alt, is_carousel_item="true")["id"] for u, (_, alt) in zip(urls, images)]
+        for k in kids: wait_ready(k)
+        top = call("POST", f"{ACCOUNT}/media", media_type="CAROUSEL", children=",".join(kids), caption=text)["id"]
+    wait_ready(top)
+    try:
+        mid = call("POST", f"{ACCOUNT}/media_publish", creation_id=top)["id"]
+    except (IGError, requests.RequestException) as e:
+        time.sleep(15)
+        link = find_live(text)
+        if link: return link
+        raise IGError(f"publish failed: {e}") from None
+    try: return call("GET", mid, fields="permalink")["permalink"]
+    except (IGError, requests.RequestException): return f"posted, media id {mid}"
+
+
+def cmd_check():
+    me = account()
+    print(f"::notice::Instagram sign-in works: {me['username']}, {me.get('followers_count')} followers, {me.get('media_count')} posts")
+    q = call("GET", f"{ACCOUNT}/content_publishing_limit", fields="quota_usage,config")["data"][0]   # needs the publish permission
+    print(f"::notice::Publishing allowed: {q.get('quota_usage')} used of {q.get('config', {}).get('quota_total')} in 24 hours. Nothing was posted.")
+
+
+def cmd_post(name, live):
+    d, images = load(name)
+    mark = ROOT / f"graphics/posted/instagram-{name}.json"
+    if mark.exists(): print(f"already posted: {mark.name}"); return
+    bad = problems(d, images) or [b for b in [approval_problem(d, images)] if b]
+    if bad: sys.exit(f"HELD, nothing posted: {'; '.join(bad)}")
+    print(f"{len(images)} image(s), caption:\n{d['text']}")
+    if not live: print("DRY RUN, nothing posted"); return
+    account()
+    link = find_live(d["text"]) or publish(d["text"], images)
+    mark.write_text(json.dumps({"instagram": link, "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}, indent=1) + "\n")
+    print(f"::notice::Instagram: {link}")
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("cmd", choices=["check", "fingerprint", "post"]); ap.add_argument("name", nargs="?", default="")
+    ap.add_argument("--mode", choices=["dry", "live"], default="dry")
+    a = ap.parse_args(argv)
+    try:
+        if a.cmd == "check": return cmd_check()
+        if a.cmd == "post": return cmd_post(a.name, a.mode == "live")
+        d, images = load(a.name); bad = problems(d, images)
+        if bad: sys.exit("; ".join(bad))
+        print(fingerprint(d, images))
+    except (IGError, requests.RequestException) as e:
+        print(f"::error::{e}"); sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()

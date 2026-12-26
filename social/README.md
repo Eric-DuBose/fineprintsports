@@ -94,3 +94,9 @@ set (social/hook.py); NFL copy (standings, preview, recaps) uses claude-opus-5-6
 - **Paid calls:** none on pull requests (`tests/test_safeguards.py` checks every workflow). The caption test is by hand, 25 captions at most.
 - **Post watch** (`social/watch.py`, every 15 minutes): checks every scheduled post against what went out and keeps one GitHub issue open
   while something is at risk or missing.
+
+## Instagram (by hand, Dec 26 2026)
+`social/instagram.py` posts a draft from `graphics/instagram/` to fine.print.sports through `.github/workflows/instagram.yml`. There is no
+schedule: Eric approves every post for the first two weeks. His approval is stored with a fingerprint of the caption, alt text and images,
+so any later edit holds the post. Use 1080x1350 JPEGs, all one size; at most 10 images and 5 hashtags. The secret is `IG_ACCESS_TOKEN`
+(Meta app "Fine Print Posting", portfolio "The Fine Print"). Run the workflow with `check` to test the sign-in; it posts nothing.

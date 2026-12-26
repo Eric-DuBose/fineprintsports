@@ -1,0 +1,60 @@
+# Instagram (fine.print.sports), by hand only. "check" signs in and posts nothing. "post" sends one draft from graphics/instagram that
+# Eric approved; social/instagram.py holds anything without an approval or changed after it. No schedule: Eric approves every post.
+name: Instagram
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        type: choice
+        options: [check, dry, post]
+        default: check
+      name:
+        description: "Draft name (graphics/instagram/NAME.json), for dry and post"
+        default: ""
+permissions:
+  contents: write
+concurrency:
+  group: instagram
+  cancel-in-progress: false
+jobs:
+  run:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q requests==2.32.3 pillow==11.0.0
+      - name: Check sign-in
+        if: inputs.action == 'check'
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+        run: python social/instagram.py check
+      - name: Dry run
+        if: inputs.action == 'dry'
+        env:
+          NAME: ${{ inputs.name }}
+        run: python social/instagram.py post "$NAME"
+      - name: Post
+        if: inputs.action == 'post'
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          NAME: ${{ inputs.name }}
+        run: python social/instagram.py post "$NAME" --mode live
+      - name: Record what went out
+        if: always() && inputs.action == 'post'
+        run: |
+          if [ -n "$(git status --porcelain graphics/posted)" ]; then
+            git config user.name "fineprint-bot"
+            git config user.email "actions@users.noreply.github.com"
+            git add graphics/posted
+            git commit -m "Posted to Instagram"
+            ok=0
+            for n in 1 2 3 4 5 6; do
+              if git pull --rebase origin main && git push origin HEAD:main; then ok=1; break; fi
+              sleep $((n * 4))
+            done
+            [ "$ok" = 1 ]
+          fi

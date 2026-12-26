@@ -168,6 +168,23 @@ player_id,season,teams,gp,goals,assists,points,gs,wins,losses,otl,sv_pct,gaa,shu
 8473422,20242025,Chicago Blackhawks,78,15,20,35,0,0,0,0,,,0
 8473422,20252026,Chicago Blackhawks/Minnesota Wild,54,4,11,15,0,0,0,0,,,0
 8473422,20262027,Minnesota Wild,23,2,3,5,0,0,0,0,,,0
+8473446,20072008,St. Louis Blues,69,5,28,33,0,0,0,0,,,0
+8473446,20092010,St. Louis Blues,79,10,29,39,0,0,0,0,,,0
+8473446,20102011,St. Louis Blues/Colorado Avalanche,77,8,21,29,0,0,0,0,,,0
+8473446,20112012,Colorado Avalanche,73,4,22,26,0,0,0,0,,,0
+8473446,20122013,Colorado Avalanche,31,0,4,4,0,0,0,0,,,0
+8473446,20132014,Colorado Avalanche,80,9,30,39,0,0,0,0,,,0
+8473446,20142015,Colorado Avalanche,47,12,11,23,0,0,0,0,,,0
+8473446,20152016,Colorado Avalanche,73,11,16,27,0,0,0,0,,,0
+8473446,20162017,Colorado Avalanche,46,2,15,17,0,0,0,0,,,0
+8473446,20172018,Colorado Avalanche,62,9,16,25,0,0,0,0,,,0
+8473446,20182019,Colorado Avalanche,80,7,18,25,0,0,0,0,,,0
+8473446,20192020,Colorado Avalanche,59,3,13,16,0,0,0,0,,,0
+8473446,20202021,Colorado Avalanche,4,0,1,1,0,0,0,0,,,0
+8473446,20212022,Colorado Avalanche,77,8,17,25,0,0,0,0,,,0
+8473446,20222023,Colorado Avalanche,63,0,8,8,0,0,0,0,,,0
+8473446,20232024,Buffalo Sabres/Philadelphia Flyers,67,5,1,6,0,0,0,0,,,0
+8473446,20242025,Philadelphia Flyers/Colorado Avalanche,36,2,3,5,0,0,0,0,,,0
 8473503,20102011,Toronto Maple Leafs,37,0,1,0,35,20,10,5,0.9206,2.596,3
 8473503,20112012,Toronto Maple Leafs,34,0,0,0,34,14,14,4,0.9004,3.097,3
 8473503,20122013,Toronto Maple Leafs,33,0,1,0,31,19,8,5,0.9236,2.457,4
@@ -244,6 +261,22 @@ player_id,season,teams,gp,goals,assists,points,gs,wins,losses,otl,sv_pct,gaa,shu
 8473575,20232024,New York Islanders,28,0,0,0,27,14,8,4,0.9176,2.596,3
 8473575,20242025,New York Islanders,10,0,0,0,10,3,4,3,0.8893,2.888,0
 8473575,20262027,New York Islanders,14,0,0,0,12,4,4,4,0.895,2.886,0
+8473604,20072008,Chicago Blackhawks,64,24,30,54,0,0,0,0,,,0
+8473604,20082009,Chicago Blackhawks,82,34,35,69,0,0,0,0,,,0
+8473604,20092010,Chicago Blackhawks,76,25,43,68,0,0,0,0,,,0
+8473604,20102011,Chicago Blackhawks,80,32,44,76,0,0,0,0,,,0
+8473604,20112012,Chicago Blackhawks,59,29,28,57,0,0,0,0,,,0
+8473604,20122013,Chicago Blackhawks,47,23,25,48,0,0,0,0,,,0
+8473604,20132014,Chicago Blackhawks,76,28,40,68,0,0,0,0,,,0
+8473604,20142015,Chicago Blackhawks,81,28,38,66,0,0,0,0,,,0
+8473604,20152016,Chicago Blackhawks,80,28,30,58,0,0,0,0,,,0
+8473604,20162017,Chicago Blackhawks,72,21,37,58,0,0,0,0,,,0
+8473604,20172018,Chicago Blackhawks,74,20,32,52,0,0,0,0,,,0
+8473604,20182019,Chicago Blackhawks,82,35,46,81,0,0,0,0,,,0
+8473604,20192020,Chicago Blackhawks,70,18,42,60,0,0,0,0,,,0
+8473604,20212022,Chicago Blackhawks,71,12,25,37,0,0,0,0,,,0
+8473604,20222023,Chicago Blackhawks,53,15,16,31,0,0,0,0,,,0
+8473604,20252026,Winnipeg Jets,82,11,18,29,0,0,0,0,,,0
 8473986,20122013,Tampa Bay Lightning,38,7,12,19,0,0,0,0,,,0
 8473986,20132014,Tampa Bay Lightning,82,17,24,41,0,0,0,0,,,0
 8473986,20142015,Tampa Bay Lightning,71,15,23,38,0,0,0,0,,,0
@@ -294,6 +327,52 @@ player_id,season,teams,gp,goals,assists,points,gs,wins,losses,otl,sv_pct,gaa,shu
 8474013,20242025,Utah Hockey Club,82,1,16,17,0,0,0,0,,,0
 8474013,20252026,Utah Mammoth,82,3,20,23,0,0,0,0,,,0
 8474013,20262027,Chicago Blackhawks,36,0,2,2,0,0,0,0,,,0
+8474034,20112012,Anaheim Ducks,2,0,0,0,0,0,0,0,,,0
+8474034,20122013,Anaheim Ducks,13,2,1,3,0,0,0,0,,,0
+8474034,20132014,Anaheim Ducks,62,11,18,29,0,0,0,0,,,0
+8474034,20142015,Anaheim Ducks,71,9,25,34,0,0,0,0,,,0
+8474034,20152016,Anaheim Ducks/Edmonton Oilers,72,12,15,27,0,0,0,0,,,0
+8474034,20162017,Edmonton Oilers,81,27,15,42,0,0,0,0,,,0
+8474034,20172018,Edmonton Oilers/New Jersey Devils,74,17,26,43,0,0,0,0,,,0
+8474034,20182019,St. Louis Blues,74,10,18,28,0,0,0,0,,,0
+8474034,20192020,Tampa Bay Lightning,64,9,14,23,0,0,0,0,,,0
+8474034,20202021,Tampa Bay Lightning,55,4,14,18,0,0,0,0,,,0
+8474034,20212022,Tampa Bay Lightning,81,11,16,27,0,0,0,0,,,0
+8474034,20222023,Tampa Bay Lightning,80,5,9,14,0,0,0,0,,,0
+8474034,20232024,Minnesota Wild/Boston Bruins,51,4,12,16,0,0,0,0,,,0
+8474034,20242025,Chicago Blackhawks,68,5,14,19,0,0,0,0,,,0
+8474037,20092010,Philadelphia Flyers,78,15,20,35,0,0,0,0,,,0
+8474037,20102011,Philadelphia Flyers,75,21,19,40,0,0,0,0,,,0
+8474037,20112012,Philadelphia Flyers,43,11,13,24,0,0,0,0,,,0
+8474037,20122013,Toronto Maple Leafs,48,18,14,32,0,0,0,0,,,0
+8474037,20132014,Toronto Maple Leafs,80,30,31,61,0,0,0,0,,,0
+8474037,20142015,Toronto Maple Leafs,82,27,29,56,0,0,0,0,,,0
+8474037,20152016,Toronto Maple Leafs,40,14,15,29,0,0,0,0,,,0
+8474037,20162017,Toronto Maple Leafs,82,29,33,62,0,0,0,0,,,0
+8474037,20172018,Toronto Maple Leafs,81,36,18,54,0,0,0,0,,,0
+8474037,20182019,Philadelphia Flyers,66,27,21,48,0,0,0,0,,,0
+8474037,20192020,Philadelphia Flyers,66,19,21,40,0,0,0,0,,,0
+8474037,20202021,Philadelphia Flyers,56,17,26,43,0,0,0,0,,,0
+8474037,20212022,Philadelphia Flyers,82,24,14,38,0,0,0,0,,,0
+8474037,20222023,Philadelphia Flyers,61,12,17,29,0,0,0,0,,,0
+8474037,20232024,Boston Bruins,71,11,27,38,0,0,0,0,,,0
+8474037,20242025,Columbus Blue Jackets,71,16,20,36,0,0,0,0,,,0
+8474037,20252026,Detroit Red Wings,72,15,16,31,0,0,0,0,,,0
+8474090,20112012,Detroit Red Wings,14,1,6,7,0,0,0,0,,,0
+8474090,20122013,Detroit Red Wings,34,0,8,8,0,0,0,0,,,0
+8474090,20132014,Detroit Red Wings,71,5,14,19,0,0,0,0,,,0
+8474090,20142015,Detroit Red Wings,76,4,9,13,0,0,0,0,,,0
+8474090,20152016,Detroit Red Wings,63,3,12,15,0,0,0,0,,,0
+8474090,20162017,Detroit Red Wings/New York Rangers,51,3,6,9,0,0,0,0,,,0
+8474090,20172018,New York Rangers,44,1,7,8,0,0,0,0,,,0
+8474090,20182019,New York Rangers,63,4,9,13,0,0,0,0,,,0
+8474090,20192020,New York Rangers,62,3,5,8,0,0,0,0,,,0
+8474090,20202021,New York Rangers,48,5,5,10,0,0,0,0,,,0
+8474090,20212022,Carolina Hurricanes,45,4,4,8,0,0,0,0,,,0
+8474090,20222023,New Jersey Devils,60,0,5,5,0,0,0,0,,,0
+8474090,20232024,New Jersey Devils,63,5,10,15,0,0,0,0,,,0
+8474090,20242025,Dallas Stars,32,1,5,6,0,0,0,0,,,0
+8474090,20252026,Columbus Blue Jackets,15,0,2,2,0,0,0,0,,,0
 8474102,20072008,St. Louis Blues,62,13,14,27,0,0,0,0,,,0
 8474102,20082009,St. Louis Blues,81,15,35,50,0,0,0,0,,,0
 8474102,20092010,St. Louis Blues,82,20,27,47,0,0,0,0,,,0
@@ -334,6 +413,18 @@ player_id,season,teams,gp,goals,assists,points,gs,wins,losses,otl,sv_pct,gaa,shu
 8474141,20242025,Detroit Red Wings,72,21,38,59,0,0,0,0,,,0
 8474141,20252026,Detroit Red Wings,67,16,41,57,0,0,0,0,,,0
 8474141,20262027,Chicago Blackhawks,22,2,16,18,0,0,0,0,,,0
+8474149,20092010,Florida Panthers,4,0,0,0,0,0,0,0,,,0
+8474149,20102011,Florida Panthers,36,8,9,17,0,0,0,0,,,0
+8474149,20112012,Florida Panthers,15,2,1,3,0,0,0,0,,,0
+8474149,20172018,Florida Panthers,74,28,37,65,0,0,0,0,,,0
+8474149,20182019,Florida Panthers,82,28,42,70,0,0,0,0,,,0
+8474149,20192020,Florida Panthers,69,25,22,47,0,0,0,0,,,0
+8474149,20202021,Ottawa Senators,55,13,7,20,0,0,0,0,,,0
+8474149,20212022,Vegas Golden Knights,78,20,23,43,0,0,0,0,,,0
+8474149,20222023,Montréal Canadiens/Dallas Stars,73,7,26,33,0,0,0,0,,,0
+8474149,20232024,Dallas Stars,51,12,11,23,0,0,0,0,,,0
+8474149,20242025,Dallas Stars,80,20,20,40,0,0,0,0,,,0
+8474149,20252026,New Jersey Devils,24,1,0,1,0,0,0,0,,,0
 8474150,20082009,Calgary Flames,1,0,0,0,0,0,0,0,,,0
 8474150,20092010,Calgary Flames,23,1,9,10,0,0,0,0,,,0
 8474150,20102011,Calgary Flames,73,10,15,25,0,0,0,0,,,0
@@ -370,6 +461,22 @@ player_id,season,teams,gp,goals,assists,points,gs,wins,losses,otl,sv_pct,gaa,shu
 8474151,20242025,Tampa Bay Lightning,82,4,27,31,0,0,0,0,,,0
 8474151,20252026,Tampa Bay Lightning,48,6,15,21,0,0,0,0,,,0
 8474151,20262027,Tampa Bay Lightning,37,3,5,8,0,0,0,0,,,0
+8474166,20092010,Los Angeles Kings,4,0,0,0,0,0,0,0,,,0
+8474166,20102011,Los Angeles Kings,60,5,11,16,0,0,0,0,,,0
+8474166,20112012,Los Angeles Kings,51,6,6,12,0,0,0,0,,,0
+8474166,20122013,Los Angeles Kings,27,1,4,5,0,0,0,0,,,0
+8474166,20132014,Los Angeles Kings,61,11,11,22,0,0,0,0,,,0
+8474166,20142015,Los Angeles Kings,56,6,16,22,0,0,0,0,,,0
+8474166,20152016,Los Angeles Kings,78,10,21,31,0,0,0,0,,,0
+8474166,20162017,Los Angeles Kings,82,9,30,39,0,0,0,0,,,0
+8474166,20172018,Los Angeles Kings,77,9,16,25,0,0,0,0,,,0
+8474166,20182019,Los Angeles Kings,60,4,14,18,0,0,0,0,,,0
+8474166,20192020,Los Angeles Kings/Vegas Golden Knights,51,3,13,16,0,0,0,0,,,0
+8474166,20202021,Vegas Golden Knights,53,9,23,32,0,0,0,0,,,0
+8474166,20212022,Vegas Golden Knights,26,3,5,8,0,0,0,0,,,0
+8474166,20222023,Vegas Golden Knights,77,3,11,14,0,0,0,0,,,0
+8474166,20232024,Vegas Golden Knights,55,4,13,17,0,0,0,0,,,0
+8474166,20242025,Chicago Blackhawks,44,5,7,12,0,0,0,0,,,0
 8474189,20092010,St. Louis Blues,7,2,0,2,0,0,0,0,,,0
 8474189,20102011,Montréal Canadiens,77,7,10,17,0,0,0,0,,,0
 8474189,20112012,Montréal Canadiens,79,16,12,28,0,0,0,0,,,0
@@ -582,6 +689,67 @@ player_id,season,teams,gp,goals,assists,points,gs,wins,losses,otl,sv_pct,gaa,shu
 8474600,20242025,Nashville Predators,53,9,29,38,0,0,0,0,,,0
 8474600,20252026,Nashville Predators,68,13,42,55,0,0,0,0,,,0
 8474600,20262027,Nashville Predators,37,8,30,38,0,0,0,0,,,0
+8474612,20102011,New York Islanders,62,5,21,26,0,0,0,0,,,0
+8474612,20112012,New York Islanders,73,2,22,24,0,0,0,0,,,0
+8474612,20122013,New York Islanders,48,3,7,10,0,0,0,0,,,0
+8474612,20132014,New York Islanders,69,3,15,18,0,0,0,0,,,0
+8474612,20142015,New York Islanders,71,5,28,33,0,0,0,0,,,0
+8474612,20152016,New York Islanders,72,5,16,21,0,0,0,0,,,0
+8474612,20162017,New York Islanders,49,3,11,14,0,0,0,0,,,0
+8474612,20172018,Calgary Flames,74,1,10,11,0,0,0,0,,,0
+8474612,20182019,Calgary Flames,69,7,12,19,0,0,0,0,,,0
+8474612,20192020,Calgary Flames,50,3,9,12,0,0,0,0,,,0
+8474612,20202021,Vancouver Canucks,38,3,7,10,0,0,0,0,,,0
+8474612,20212022,Vancouver Canucks/Ottawa Senators,43,4,6,10,0,0,0,0,,,0
+8474612,20222023,Ottawa Senators,75,6,15,21,0,0,0,0,,,0
+8474612,20232024,Ottawa Senators,48,2,4,6,0,0,0,0,,,0
+8474612,20242025,Ottawa Senators,59,1,6,7,0,0,0,0,,,0
+8474612,20252026,Detroit Red Wings,26,0,2,2,0,0,0,0,,,0
+8474641,20102011,New Jersey Devils,1,0,0,0,0,0,0,0,,,0
+8474641,20112012,New Jersey Devils,74,16,35,51,0,0,0,0,,,0
+8474641,20122013,New Jersey Devils,42,11,5,16,0,0,0,0,,,0
+8474641,20132014,New Jersey Devils,77,25,18,43,0,0,0,0,,,0
+8474641,20142015,New Jersey Devils,75,16,27,43,0,0,0,0,,,0
+8474641,20152016,New Jersey Devils,80,30,20,50,0,0,0,0,,,0
+8474641,20162017,New Jersey Devils,82,20,20,40,0,0,0,0,,,0
+8474641,20172018,New Jersey Devils/Anaheim Ducks,81,24,26,50,0,0,0,0,,,0
+8474641,20182019,Anaheim Ducks,82,18,24,42,0,0,0,0,,,0
+8474641,20192020,Anaheim Ducks,71,26,17,43,0,0,0,0,,,0
+8474641,20202021,Anaheim Ducks,45,12,9,21,0,0,0,0,,,0
+8474641,20212022,Anaheim Ducks,58,19,23,42,0,0,0,0,,,0
+8474641,20222023,Anaheim Ducks,62,22,16,38,0,0,0,0,,,0
+8474641,20232024,Anaheim Ducks/Edmonton Oilers,82,24,27,51,0,0,0,0,,,0
+8474641,20242025,Edmonton Oilers,81,12,15,27,0,0,0,0,,,0
+8474641,20252026,Edmonton Oilers,65,3,12,15,0,0,0,0,,,0
+8474673,20102011,Calgary Flames,3,0,0,0,0,0,0,0,,,0
+8474673,20112012,Calgary Flames,54,2,12,14,0,0,0,0,,,0
+8474673,20122013,Calgary Flames,47,2,12,14,0,0,0,0,,,0
+8474673,20132014,Calgary Flames,81,4,27,31,0,0,0,0,,,0
+8474673,20142015,Calgary Flames,81,11,30,41,0,0,0,0,,,0
+8474673,20152016,Calgary Flames,70,6,39,45,0,0,0,0,,,0
+8474673,20162017,Calgary Flames,82,6,30,36,0,0,0,0,,,0
+8474673,20172018,Calgary Flames,73,4,28,32,0,0,0,0,,,0
+8474673,20182019,Calgary Flames,79,9,25,34,0,0,0,0,,,0
+8474673,20192020,Calgary Flames,64,4,15,19,0,0,0,0,,,0
+8474673,20202021,Toronto Maple Leafs,56,1,13,14,0,0,0,0,,,0
+8474673,20212022,Toronto Maple Leafs,82,4,24,28,0,0,0,0,,,0
+8474673,20222023,Toronto Maple Leafs,58,2,12,14,0,0,0,0,,,0
+8474673,20232024,Toronto Maple Leafs,78,1,25,26,0,0,0,0,,,0
+8474673,20242025,Chicago Blackhawks,54,2,8,10,0,0,0,0,,,0
+8474679,20112012,Detroit Red Wings,18,1,6,7,0,0,0,0,,,0
+8474679,20122013,Detroit Red Wings,22,3,3,6,0,0,0,0,,,0
+8474679,20132014,Detroit Red Wings,57,28,20,48,0,0,0,0,,,0
+8474679,20142015,Detroit Red Wings,82,27,27,54,0,0,0,0,,,0
+8474679,20152016,Detroit Red Wings,82,17,26,43,0,0,0,0,,,0
+8474679,20162017,Detroit Red Wings,76,12,36,48,0,0,0,0,,,0
+8474679,20172018,Detroit Red Wings,82,21,19,40,0,0,0,0,,,0
+8474679,20182019,Detroit Red Wings/San Jose Sharks,81,22,38,60,0,0,0,0,,,0
+8474679,20192020,Columbus Blue Jackets,70,15,27,42,0,0,0,0,,,0
+8474679,20212022,Columbus Blue Jackets,82,18,35,53,0,0,0,0,,,0
+8474679,20222023,Columbus Blue Jackets/Minnesota Wild,51,11,16,27,0,0,0,0,,,0
+8474679,20232024,Nashville Predators,81,23,52,75,0,0,0,0,,,0
+8474679,20242025,Nashville Predators/Minnesota Wild,79,11,17,28,0,0,0,0,,,0
+8474679,20252026,Winnipeg Jets,51,1,11,12,0,0,0,0,,,0
 8474716,20102011,Minnesota Wild,53,4,8,12,0,0,0,0,,,0
 8474716,20112012,Minnesota Wild,70,3,20,23,0,0,0,0,,,0
 8474716,20122013,Minnesota Wild,39,5,10,15,0,0,0,0,,,0
@@ -670,6 +838,23 @@ player_id,season,teams,gp,goals,assists,points,gs,wins,losses,otl,sv_pct,gaa,shu
 8475167,20242025,Tampa Bay Lightning,79,15,51,66,0,0,0,0,,,0
 8475167,20252026,Tampa Bay Lightning,33,1,16,17,0,0,0,0,,,0
 8475167,20262027,Tampa Bay Lightning,32,6,2,8,0,0,0,0,,,0
+8475168,20092010,Colorado Avalanche,81,24,31,55,0,0,0,0,,,0
+8475168,20102011,Colorado Avalanche,80,27,40,67,0,0,0,0,,,0
+8475168,20112012,Colorado Avalanche,58,14,14,28,0,0,0,0,,,0
+8475168,20122013,Colorado Avalanche,47,17,26,43,0,0,0,0,,,0
+8475168,20132014,Colorado Avalanche,71,23,47,70,0,0,0,0,,,0
+8475168,20142015,Colorado Avalanche,82,21,34,55,0,0,0,0,,,0
+8475168,20152016,Colorado Avalanche,76,30,29,59,0,0,0,0,,,0
+8475168,20162017,Colorado Avalanche,77,18,23,41,0,0,0,0,,,0
+8475168,20172018,Colorado Avalanche/Ottawa Senators,82,27,32,59,0,0,0,0,,,0
+8475168,20182019,Ottawa Senators/Columbus Blue Jackets,73,31,39,70,0,0,0,0,,,0
+8475168,20192020,Nashville Predators,66,13,29,42,0,0,0,0,,,0
+8475168,20202021,Nashville Predators,34,6,7,13,0,0,0,0,,,0
+8475168,20212022,Nashville Predators,78,43,43,86,0,0,0,0,,,0
+8475168,20222023,Nashville Predators,71,22,34,56,0,0,0,0,,,0
+8475168,20232024,Dallas Stars,80,25,40,65,0,0,0,0,,,0
+8475168,20242025,Dallas Stars,82,30,52,82,0,0,0,0,,,0
+8475168,20252026,Dallas Stars,57,16,29,45,0,0,0,0,,,0
 8475170,20092010,Los Angeles Kings,1,0,0,0,0,0,0,0,,,0
 8475170,20102011,Los Angeles Kings,8,0,2,2,0,0,0,0,,,0
 8475170,20112012,Philadelphia Flyers,54,12,6,18,0,0,0,0,,,0
@@ -771,6 +956,35 @@ player_id,season,teams,gp,goals,assists,points,gs,wins,losses,otl,sv_pct,gaa,shu
 8475188,20242025,Vegas Golden Knights,82,5,15,20,0,0,0,0,,,0
 8475188,20252026,Vegas Golden Knights,63,5,7,12,0,0,0,0,,,0
 8475188,20262027,Vegas Golden Knights,38,1,12,13,0,0,0,0,,,0
+8475191,20112012,Dallas Stars,3,0,0,0,0,0,0,0,,,0
+8475191,20122013,Dallas Stars,37,3,6,9,0,0,0,0,,,0
+8475191,20132014,Boston Bruins,82,20,31,51,0,0,0,0,,,0
+8475191,20142015,Boston Bruins,81,13,27,40,0,0,0,0,,,0
+8475191,20152016,Florida Panthers,82,25,25,50,0,0,0,0,,,0
+8475191,20162017,Florida Panthers,80,15,22,37,0,0,0,0,,,0
+8475191,20172018,Vegas Golden Knights,67,22,38,60,0,0,0,0,,,0
+8475191,20182019,Vegas Golden Knights,74,19,34,53,0,0,0,0,,,0
+8475191,20192020,Vegas Golden Knights,71,27,27,54,0,0,0,0,,,0
+8475191,20202021,Vegas Golden Knights,53,14,11,25,0,0,0,0,,,0
+8475191,20212022,Vegas Golden Knights,56,16,22,38,0,0,0,0,,,0
+8475191,20222023,Vegas Golden Knights,78,26,30,56,0,0,0,0,,,0
+8475191,20232024,Pittsburgh Penguins,76,13,27,40,0,0,0,0,,,0
+8475191,20242025,New York Rangers/Vegas Golden Knights,79,13,27,40,0,0,0,0,,,0
+8475191,20252026,Vegas Golden Knights,69,16,10,26,0,0,0,0,,,0
+8475193,20102011,Detroit Red Wings,9,1,0,1,0,0,0,0,,,0
+8475193,20122013,Detroit Red Wings,18,4,3,7,0,0,0,0,,,0
+8475193,20132014,Detroit Red Wings,73,19,20,39,0,0,0,0,,,0
+8475193,20142015,Detroit Red Wings,82,29,27,56,0,0,0,0,,,0
+8475193,20152016,Detroit Red Wings,81,21,24,45,0,0,0,0,,,0
+8475193,20162017,Detroit Red Wings,82,25,21,46,0,0,0,0,,,0
+8475193,20172018,Detroit Red Wings/Vegas Golden Knights,82,20,14,34,0,0,0,0,,,0
+8475193,20182019,Montréal Canadiens,80,25,33,58,0,0,0,0,,,0
+8475193,20192020,Montréal Canadiens,68,22,39,61,0,0,0,0,,,0
+8475193,20202021,Montréal Canadiens,50,10,20,30,0,0,0,0,,,0
+8475193,20212022,New Jersey Devils,76,15,15,30,0,0,0,0,,,0
+8475193,20222023,New Jersey Devils,82,20,28,48,0,0,0,0,,,0
+8475193,20232024,Colorado Avalanche/Seattle Kraken,70,9,15,24,0,0,0,0,,,0
+8475193,20242025,New Jersey Devils,74,7,10,17,0,0,0,0,,,0
 8475200,20112012,Washington Capitals,60,3,16,19,0,0,0,0,,,0
 8475200,20122013,Washington Capitals,5,0,1,1,0,0,0,0,,,0
 8475200,20132014,Washington Capitals,54,3,8,11,0,0,0,0,,,0
@@ -832,6 +1046,20 @@ player_id,season,teams,gp,goals,assists,points,gs,wins,losses,otl,sv_pct,gaa,shu
 8475220,20242025,Minnesota Wild,77,14,15,29,0,0,0,0,,,0
 8475220,20252026,Minnesota Wild,56,8,5,13,0,0,0,0,,,0
 8475220,20262027,Minnesota Wild,25,2,3,5,0,0,0,0,,,0
+8475225,20112012,Nashville Predators,72,14,22,36,0,0,0,0,,,0
+8475225,20122013,Nashville Predators,44,4,8,12,0,0,0,0,,,0
+8475225,20132014,Nashville Predators,79,24,28,52,0,0,0,0,,,0
+8475225,20142015,Nashville Predators,82,23,21,44,0,0,0,0,,,0
+8475225,20152016,Nashville Predators,82,21,16,37,0,0,0,0,,,0
+8475225,20162017,Nashville Predators,78,12,17,29,0,0,0,0,,,0
+8475225,20172018,Nashville Predators,79,25,26,51,0,0,0,0,,,0
+8475225,20182019,Nashville Predators,76,21,17,38,0,0,0,0,,,0
+8475225,20192020,Nashville Predators,69,18,13,31,0,0,0,0,,,0
+8475225,20202021,Boston Bruins,54,13,19,32,0,0,0,0,,,0
+8475225,20212022,Boston Bruins,74,16,20,36,0,0,0,0,,,0
+8475225,20222023,Boston Bruins/Washington Capitals,64,9,7,16,0,0,0,0,,,0
+8475225,20232024,Dallas Stars,75,11,9,20,0,0,0,0,,,0
+8475225,20242025,Chicago Blackhawks/Detroit Red Wings,59,9,9,18,0,0,0,0,,,0
 8475231,20112012,New York Islanders,15,0,4,4,0,0,0,0,,,0
 8475231,20122013,New York Islanders,45,6,9,15,0,0,0,0,,,0
 8475231,20132014,New York Islanders,80,6,10,16,0,0,0,0,,,0
@@ -1164,6 +1392,31 @@ player_id,season,teams,gp,goals,assists,points,gs,wins,losses,otl,sv_pct,gaa,shu
 8475754,20242025,New York Islanders/Colorado Avalanche,80,26,30,56,0,0,0,0,,,0
 8475754,20252026,Colorado Avalanche,81,33,32,65,0,0,0,0,,,0
 8475754,20262027,Colorado Avalanche,36,13,16,29,0,0,0,0,,,0
+8475760,20122013,Florida Panthers,11,1,0,1,0,0,0,0,,,0
+8475760,20132014,Florida Panthers,76,16,22,38,0,0,0,0,,,0
+8475760,20142015,Florida Panthers,72,24,19,43,0,0,0,0,,,0
+8475760,20152016,Florida Panthers,67,15,19,34,0,0,0,0,,,0
+8475760,20162017,Florida Panthers,54,7,7,14,0,0,0,0,,,0
+8475760,20172018,Florida Panthers,82,19,30,49,0,0,0,0,,,0
+8475760,20182019,Florida Panthers/Pittsburgh Penguins,64,14,12,26,0,0,0,0,,,0
+8475760,20192020,Pittsburgh Penguins,13,1,1,2,0,0,0,0,,,0
+8475760,20202021,Minnesota Wild,44,6,11,17,0,0,0,0,,,0
+8475760,20212022,Minnesota Wild,57,7,6,13,0,0,0,0,,,0
+8475760,20222023,Arizona Coyotes/Edmonton Oilers,78,17,12,29,0,0,0,0,,,0
+8475760,20232024,Arizona Coyotes,76,22,23,45,0,0,0,0,,,0
+8475760,20242025,Utah Hockey Club,66,8,11,19,0,0,0,0,,,0
+8475760,20252026,St. Louis Blues/New Jersey Devils,61,6,3,9,0,0,0,0,,,0
+8475762,20152016,Los Angeles Kings,14,1,1,2,0,0,0,0,,,0
+8475762,20162017,Los Angeles Kings,82,2,16,18,0,0,0,0,,,0
+8475762,20172018,Los Angeles Kings,78,1,17,18,0,0,0,0,,,0
+8475762,20182019,Los Angeles Kings,81,2,12,14,0,0,0,0,,,0
+8475762,20192020,Los Angeles Kings/Calgary Flames,20,0,1,1,0,0,0,0,,,0
+8475762,20202021,Winnipeg Jets,56,2,10,12,0,0,0,0,,,0
+8475762,20212022,Boston Bruins,76,4,10,14,0,0,0,0,,,0
+8475762,20222023,Boston Bruins,54,5,7,12,0,0,0,0,,,0
+8475762,20232024,Boston Bruins,35,0,4,4,0,0,0,0,,,0
+8475762,20242025,Vancouver Canucks,54,2,9,11,0,0,0,0,,,0
+8475762,20252026,Vancouver Canucks,2,0,0,0,0,0,0,0,,,0
 8475764,20102011,Anaheim Ducks,76,10,30,40,0,0,0,0,,,0
 8475764,20112012,Anaheim Ducks,82,5,24,29,0,0,0,0,,,0
 8475764,20122013,Anaheim Ducks,37,1,10,11,0,0,0,0,,,0
@@ -1212,6 +1465,22 @@ player_id,season,teams,gp,goals,assists,points,gs,wins,losses,otl,sv_pct,gaa,shu
 8475768,20242025,Seattle Kraken,81,26,23,49,0,0,0,0,,,0
 8475768,20252026,Seattle Kraken,50,11,15,26,0,0,0,0,,,0
 8475768,20262027,Colorado Avalanche,36,9,9,18,0,0,0,0,,,0
+8475784,20102011,Carolina Hurricanes,82,31,32,63,0,0,0,0,,,0
+8475784,20112012,Carolina Hurricanes,64,20,24,44,0,0,0,0,,,0
+8475784,20122013,Carolina Hurricanes,42,13,11,24,0,0,0,0,,,0
+8475784,20132014,Carolina Hurricanes,71,33,21,54,0,0,0,0,,,0
+8475784,20142015,Carolina Hurricanes,77,18,13,31,0,0,0,0,,,0
+8475784,20152016,Carolina Hurricanes,82,28,23,51,0,0,0,0,,,0
+8475784,20162017,Carolina Hurricanes,79,37,26,63,0,0,0,0,,,0
+8475784,20172018,Carolina Hurricanes,82,24,25,49,0,0,0,0,,,0
+8475784,20182019,Buffalo Sabres,82,40,23,63,0,0,0,0,,,0
+8475784,20192020,Buffalo Sabres,59,14,9,23,0,0,0,0,,,0
+8475784,20202021,Buffalo Sabres,53,7,7,14,0,0,0,0,,,0
+8475784,20212022,Buffalo Sabres,80,33,30,63,0,0,0,0,,,0
+8475784,20222023,Buffalo Sabres,79,35,47,82,0,0,0,0,,,0
+8475784,20232024,Buffalo Sabres,74,24,22,46,0,0,0,0,,,0
+8475784,20242025,Edmonton Oilers,72,16,13,29,0,0,0,0,,,0
+8475784,20252026,San Jose Sharks,32,6,7,13,0,0,0,0,,,0
 8475786,20152016,Toronto Maple Leafs,16,4,2,6,0,0,0,0,,,0
 8475786,20162017,Toronto Maple Leafs,82,10,18,28,0,0,0,0,,,0
 8475786,20172018,Toronto Maple Leafs,82,15,25,40,0,0,0,0,,,0
@@ -1338,6 +1607,12 @@ player_id,season,teams,gp,goals,assists,points,gs,wins,losses,otl,sv_pct,gaa,shu
 8475810,20242025,Pittsburgh Penguins,71,31,34,65,0,0,0,0,,,0
 8475810,20252026,Pittsburgh Penguins,72,29,36,65,0,0,0,0,,,0
 8475810,20262027,Pittsburgh Penguins,18,4,5,9,0,0,0,0,,,0
+8475825,20192020,Anaheim Ducks,5,1,0,1,0,0,0,0,,,0
+8475825,20202021,Anaheim Ducks/Carolina Hurricanes,57,2,2,4,0,0,0,0,,,0
+8475825,20212022,Dallas Stars,80,4,8,12,0,0,0,0,,,0
+8475825,20222023,Dallas Stars,82,6,10,16,0,0,0,0,,,0
+8475825,20232024,Dallas Stars,64,2,10,12,0,0,0,0,,,0
+8475825,20242025,Toronto Maple Leafs,2,0,0,0,0,0,0,0,,,0
 8475831,20122013,Washington Capitals,2,0,0,0,1,0,1,0,0.9153,3.573,0
 8475831,20132014,Washington Capitals,17,0,0,0,14,6,5,5,0.9254,2.377,0
 8475831,20142015,Washington Capitals,1,0,0,0,1,1,0,0,0.92,1.846,0
@@ -1379,6 +1654,31 @@ player_id,season,teams,gp,goals,assists,points,gs,wins,losses,otl,sv_pct,gaa,shu
 8475848,20242025,Montréal Canadiens,82,21,17,38,0,0,0,0,,,0
 8475848,20252026,Montréal Canadiens,77,7,16,23,0,0,0,0,,,0
 8475848,20262027,Vancouver Canucks,25,2,3,5,0,0,0,0,,,0
+8475883,20132014,Anaheim Ducks,28,0,1,0,24,20,5,0,0.9234,2.294,0
+8475883,20142015,Anaheim Ducks,54,0,3,0,53,35,12,5,0.9143,2.376,3
+8475883,20152016,Anaheim Ducks,43,0,1,0,37,22,9,7,0.919,2.298,3
+8475883,20162017,Toronto Maple Leafs,66,0,1,0,66,33,16,14,0.9176,2.669,4
+8475883,20172018,Toronto Maple Leafs,66,0,1,0,66,38,21,5,0.9177,2.808,5
+8475883,20182019,Toronto Maple Leafs,60,0,1,0,60,36,16,7,0.9173,2.769,1
+8475883,20192020,Toronto Maple Leafs,52,0,0,0,52,29,13,7,0.9093,2.854,3
+8475883,20202021,Toronto Maple Leafs,24,0,1,0,23,13,8,3,0.8952,2.958,0
+8475883,20212022,Carolina Hurricanes,52,0,4,0,51,35,14,3,0.9224,2.169,4
+8475883,20222023,Carolina Hurricanes,34,0,1,0,33,21,11,1,0.9034,2.479,1
+8475883,20232024,Carolina Hurricanes,16,0,1,0,16,13,2,0,0.9317,1.84,3
+8475883,20242025,Carolina Hurricanes,22,0,1,0,22,13,8,1,0.8993,2.501,1
+8475883,20252026,Carolina Hurricanes,35,0,1,0,35,16,14,5,0.874,3.054,0
+8475906,20142015,Dallas Stars,65,11,29,40,0,0,0,0,,,0
+8475906,20152016,Dallas Stars,76,10,48,58,0,0,0,0,,,0
+8475906,20162017,Dallas Stars,80,13,36,49,0,0,0,0,,,0
+8475906,20172018,Dallas Stars,82,8,59,67,0,0,0,0,,,0
+8475906,20182019,Dallas Stars,64,10,35,45,0,0,0,0,,,0
+8475906,20192020,Dallas Stars,58,6,26,32,0,0,0,0,,,0
+8475906,20202021,Dallas Stars,53,7,29,36,0,0,0,0,,,0
+8475906,20212022,Dallas Stars,74,6,41,47,0,0,0,0,,,0
+8475906,20222023,Anaheim Ducks/Minnesota Wild,67,10,23,33,0,0,0,0,,,0
+8475906,20232024,Toronto Maple Leafs,14,0,5,5,0,0,0,0,,,0
+8475906,20242025,Edmonton Oilers,11,1,3,4,0,0,0,0,,,0
+8475906,20252026,San Jose Sharks,56,10,17,27,0,0,0,0,,,0
 8475913,20122013,Ottawa Senators,4,0,0,0,0,0,0,0,,,0
 8475913,20132014,Ottawa Senators,19,4,4,8,0,0,0,0,,,0
 8475913,20142015,Ottawa Senators,80,26,38,64,0,0,0,0,,,0
@@ -1616,6 +1916,21 @@ player_id,season,teams,gp,goals,assists,points,gs,wins,losses,otl,sv_pct,gaa,shu
 8476434,20242025,Anaheim Ducks,29,0,1,0,28,11,11,2,0.9112,2.765,0
 8476434,20252026,Detroit Red Wings,57,0,1,0,57,29,22,4,0.9014,2.716,4
 8476434,20262027,Detroit Red Wings,19,0,0,0,18,5,11,1,0.8561,3.494,1
+8476438,20112012,Chicago Blackhawks,2,0,0,0,0,0,0,0,,,0
+8476438,20122013,Chicago Blackhawks,46,10,17,27,0,0,0,0,,,0
+8476438,20132014,Chicago Blackhawks,78,19,28,47,0,0,0,0,,,0
+8476438,20142015,Chicago Blackhawks,82,23,29,52,0,0,0,0,,,0
+8476438,20152016,Columbus Blue Jackets,78,31,22,53,0,0,0,0,,,0
+8476438,20162017,Columbus Blue Jackets,82,24,29,53,0,0,0,0,,,0
+8476438,20172018,Chicago Blackhawks,82,18,17,35,0,0,0,0,,,0
+8476438,20182019,Chicago Blackhawks,80,23,24,47,0,0,0,0,,,0
+8476438,20192020,Chicago Blackhawks,58,21,12,33,0,0,0,0,,,0
+8476438,20202021,Colorado Avalanche,44,15,9,24,0,0,0,0,,,0
+8476438,20212022,St. Louis Blues,78,24,25,49,0,0,0,0,,,0
+8476438,20222023,St. Louis Blues,71,19,18,37,0,0,0,0,,,0
+8476438,20232024,St. Louis Blues,82,26,16,42,0,0,0,0,,,0
+8476438,20242025,St. Louis Blues/Vegas Golden Knights,72,13,17,30,0,0,0,0,,,0
+8476438,20252026,Vegas Golden Knights,49,3,6,9,0,0,0,0,,,0
 8476441,20152016,St. Louis Blues,67,1,8,9,0,0,0,0,,,0
 8476441,20162017,St. Louis Blues,69,3,12,15,0,0,0,0,,,0
 8476441,20172018,St. Louis Blues,69,7,10,17,0,0,0,0,,,0
@@ -1917,6 +2232,17 @@ player_id,season,teams,gp,goals,assists,points,gs,wins,losses,otl,sv_pct,gaa,shu
 8476483,20242025,Pittsburgh Penguins,81,35,35,70,0,0,0,0,,,0
 8476483,20252026,Pittsburgh Penguins,60,24,24,48,0,0,0,0,,,0
 8476483,20262027,Pittsburgh Penguins,34,11,8,19,0,0,0,0,,,0
+8476525,20152016,Boston Bruins,42,3,13,16,0,0,0,0,,,0
+8476525,20162017,Boston Bruins,61,6,7,13,0,0,0,0,,,0
+8476525,20172018,Vegas Golden Knights,82,10,31,41,0,0,0,0,,,0
+8476525,20182019,Vegas Golden Knights,65,3,26,29,0,0,0,0,,,0
+8476525,20192020,Buffalo Sabres,51,1,10,11,0,0,0,0,,,0
+8476525,20202021,Buffalo Sabres,48,4,8,12,0,0,0,0,,,0
+8476525,20212022,Buffalo Sabres,38,2,12,14,0,0,0,0,,,0
+8476525,20222023,Dallas Stars,79,6,15,21,0,0,0,0,,,0
+8476525,20232024,New Jersey Devils/Winnipeg Jets,46,4,5,9,0,0,0,0,,,0
+8476525,20242025,Winnipeg Jets,60,4,11,15,0,0,0,0,,,0
+8476525,20252026,Winnipeg Jets,18,0,2,2,0,0,0,0,,,0
 8476539,20122013,Columbus Blue Jackets,2,0,0,0,0,0,0,0,,,0
 8476539,20142015,Tampa Bay Lightning,2,1,0,1,0,0,0,0,,,0
 8476539,20152016,Tampa Bay Lightning,45,7,11,18,0,0,0,0,,,0
@@ -1998,6 +2324,19 @@ player_id,season,teams,gp,goals,assists,points,gs,wins,losses,otl,sv_pct,gaa,shu
 8476854,20242025,Boston Bruins,17,3,4,7,0,0,0,0,,,0
 8476854,20252026,Boston Bruins,67,5,21,26,0,0,0,0,,,0
 8476854,20262027,Boston Bruins,31,1,5,6,0,0,0,0,,,0
+8476856,20132014,Minnesota Wild,13,1,1,2,0,0,0,0,,,0
+8476856,20142015,Minnesota Wild,58,8,8,16,0,0,0,0,,,0
+8476856,20152016,Minnesota Wild,81,10,16,26,0,0,0,0,,,0
+8476856,20162017,Minnesota Wild,76,11,23,34,0,0,0,0,,,0
+8476856,20172018,Minnesota Wild,82,14,36,50,0,0,0,0,,,0
+8476856,20182019,Minnesota Wild,32,12,10,22,0,0,0,0,,,0
+8476856,20192020,Minnesota Wild,69,6,18,24,0,0,0,0,,,0
+8476856,20202021,Minnesota Wild,51,6,15,21,0,0,0,0,,,0
+8476856,20212022,Minnesota Wild,57,7,20,27,0,0,0,0,,,0
+8476856,20222023,Minnesota Wild,79,4,10,14,0,0,0,0,,,0
+8476856,20232024,Arizona Coyotes/Tampa Bay Lightning,76,4,8,12,0,0,0,0,,,0
+8476856,20242025,Dallas Stars,63,1,9,10,0,0,0,0,,,0
+8476856,20252026,Pittsburgh Penguins,11,1,2,3,0,0,0,0,,,0
 8476869,20152016,New York Rangers,7,0,0,0,0,0,0,0,,,0
 8476869,20162017,New York Rangers,80,5,34,39,0,0,0,0,,,0
 8476869,20172018,New York Rangers,82,4,21,25,0,0,0,0,,,0
@@ -2010,6 +2349,19 @@ player_id,season,teams,gp,goals,assists,points,gs,wins,losses,otl,sv_pct,gaa,shu
 8476869,20242025,Nashville Predators,82,10,23,33,0,0,0,0,,,0
 8476869,20252026,Nashville Predators,82,3,23,26,0,0,0,0,,,0
 8476869,20262027,Nashville Predators,37,1,13,14,0,0,0,0,,,0
+8476871,20132014,Los Angeles Kings,25,3,4,7,0,0,0,0,,,0
+8476871,20142015,Los Angeles Kings,42,12,4,16,0,0,0,0,,,0
+8476871,20152016,Los Angeles Kings,79,15,21,36,0,0,0,0,,,0
+8476871,20162017,Los Angeles Kings,80,24,20,44,0,0,0,0,,,0
+8476871,20172018,Los Angeles Kings,82,15,25,40,0,0,0,0,,,0
+8476871,20182019,Los Angeles Kings/Pittsburgh Penguins/Vancouver Canucks,80,18,9,27,0,0,0,0,,,0
+8476871,20192020,Vancouver Canucks,69,21,24,45,0,0,0,0,,,0
+8476871,20202021,Vancouver Canucks,51,10,8,18,0,0,0,0,,,0
+8476871,20212022,Vancouver Canucks,68,14,20,34,0,0,0,0,,,0
+8476871,20222023,Vancouver Canucks,14,1,4,5,0,0,0,0,,,0
+8476871,20232024,Montréal Canadiens,54,5,8,13,0,0,0,0,,,0
+8476871,20242025,Vegas Golden Knights,78,12,15,27,0,0,0,0,,,0
+8476871,20252026,Winnipeg Jets/Buffalo Sabres,56,7,8,15,0,0,0,0,,,0
 8476872,20122013,Philadelphia Flyers,5,0,0,0,0,0,0,0,,,0
 8476872,20142015,Philadelphia Flyers,31,2,4,6,0,0,0,0,,,0
 8476872,20152016,Philadelphia Flyers,71,7,14,21,0,0,0,0,,,0
@@ -2207,6 +2559,16 @@ player_id,season,teams,gp,goals,assists,points,gs,wins,losses,otl,sv_pct,gaa,shu
 8476892,20242025,St. Louis Blues,64,16,20,36,0,0,0,0,,,0
 8476892,20252026,St. Louis Blues,77,4,14,18,0,0,0,0,,,0
 8476892,20262027,St. Louis Blues,37,5,9,14,0,0,0,0,,,0
+8476899,20152016,Pittsburgh Penguins,13,0,0,0,13,9,2,1,0.9296,2.004,1
+8476899,20162017,Pittsburgh Penguins,49,0,2,0,47,32,10,4,0.9234,2.408,4
+8476899,20172018,Pittsburgh Penguins,49,0,1,0,45,27,16,3,0.9065,2.92,1
+8476899,20182019,Pittsburgh Penguins,50,0,0,0,50,29,14,6,0.9191,2.687,4
+8476899,20192020,Pittsburgh Penguins,38,0,1,0,38,20,11,5,0.8986,2.869,1
+8476899,20202021,Ottawa Senators,27,0,1,0,25,10,13,1,0.893,3.376,2
+8476899,20212022,Ottawa Senators,20,0,0,0,20,5,12,2,0.9062,3.047,1
+8476899,20222023,Toronto Maple Leafs,26,0,0,0,26,14,8,2,0.9028,3.014,1
+8476899,20242025,Toronto Maple Leafs,2,0,0,0,2,1,1,0,0.8793,3.54,0
+8476899,20252026,Seattle Kraken,5,0,0,0,4,0,2,1,0.9216,2.213,0
 8476902,20152016,Dallas Stars,4,0,0,0,0,0,0,0,,,0
 8476902,20162017,Dallas Stars,73,6,12,18,0,0,0,0,,,0
 8476902,20172018,Dallas Stars,80,7,20,27,0,0,0,0,,,0
@@ -2546,6 +2908,13 @@ player_id,season,teams,gp,goals,assists,points,gs,wins,losses,otl,sv_pct,gaa,shu
 8477380,20242025,New York Rangers,51,12,7,19,0,0,0,0,,,0
 8477380,20252026,New York Rangers,55,6,10,16,0,0,0,0,,,0
 8477380,20262027,Washington Capitals,2,0,1,1,0,0,0,0,,,0
+8477384,20182019,Florida Panthers,37,1,1,2,0,0,0,0,,,0
+8477384,20192020,Florida Panthers,56,3,5,8,0,0,0,0,,,0
+8477384,20202021,Ottawa Senators,26,0,1,1,0,0,0,0,,,0
+8477384,20212022,Ottawa Senators/Boston Bruins,52,0,6,6,0,0,0,0,,,0
+8477384,20222023,Arizona Coyotes,68,4,3,7,0,0,0,0,,,0
+8477384,20232024,Arizona Coyotes,51,3,7,10,0,0,0,0,,,0
+8477384,20242025,Edmonton Oilers,10,0,1,1,0,0,0,0,,,0
 8477402,20162017,New York Rangers,41,8,12,20,0,0,0,0,,,0
 8477402,20172018,New York Rangers,74,14,29,43,0,0,0,0,,,0
 8477402,20182019,New York Rangers,64,21,17,38,0,0,0,0,,,0
@@ -2568,6 +2937,16 @@ player_id,season,teams,gp,goals,assists,points,gs,wins,losses,otl,sv_pct,gaa,shu
 8477404,20242025,Tampa Bay Lightning,80,41,39,80,0,0,0,0,,,0
 8477404,20252026,Tampa Bay Lightning,81,38,50,88,0,0,0,0,,,0
 8477404,20262027,Tampa Bay Lightning,37,19,20,39,0,0,0,0,,,0
+8477406,20152016,Dallas Stars,73,15,14,29,0,0,0,0,,,0
+8477406,20172018,Dallas Stars,81,19,15,34,0,0,0,0,,,0
+8477406,20182019,Dallas Stars,81,6,19,25,0,0,0,0,,,0
+8477406,20192020,Dallas Stars,62,6,15,21,0,0,0,0,,,0
+8477406,20202021,Chicago Blackhawks/Vegas Golden Knights,56,11,13,24,0,0,0,0,,,0
+8477406,20212022,Vegas Golden Knights,67,9,16,25,0,0,0,0,,,0
+8477406,20222023,Edmonton Oilers,66,10,15,25,0,0,0,0,,,0
+8477406,20232024,Edmonton Oilers,71,4,8,12,0,0,0,0,,,0
+8477406,20242025,Edmonton Oilers,80,2,16,18,0,0,0,0,,,0
+8477406,20252026,Edmonton Oilers,43,1,7,8,0,0,0,0,,,0
 8477407,20142015,New York Rangers,18,1,6,7,0,0,0,0,,,0
 8477407,20152016,Arizona Coyotes,81,20,24,44,0,0,0,0,,,0
 8477407,20162017,Arizona Coyotes,58,5,10,15,0,0,0,0,,,0
@@ -2809,6 +3188,18 @@ player_id,season,teams,gp,goals,assists,points,gs,wins,losses,otl,sv_pct,gaa,shu
 8477493,20232024,Florida Panthers,73,23,57,80,0,0,0,0,,,0
 8477493,20242025,Florida Panthers,67,20,51,71,0,0,0,0,,,0
 8477493,20262027,Florida Panthers,15,4,9,13,0,0,0,0,,,0
+8477494,20142015,Tampa Bay Lightning,70,4,28,32,0,0,0,0,,,0
+8477494,20152016,Tampa Bay Lightning,21,4,6,10,0,0,0,0,,,0
+8477494,20162017,Tampa Bay Lightning,73,21,32,53,0,0,0,0,,,0
+8477494,20172018,Montréal Canadiens,77,13,33,46,0,0,0,0,,,0
+8477494,20182019,Montréal Canadiens,81,18,35,53,0,0,0,0,,,0
+8477494,20192020,Montréal Canadiens,27,7,8,15,0,0,0,0,,,0
+8477494,20202021,Montréal Canadiens,44,2,21,23,0,0,0,0,,,0
+8477494,20212022,Montréal Canadiens,34,6,14,20,0,0,0,0,,,0
+8477494,20222023,Montréal Canadiens,58,2,27,29,0,0,0,0,,,0
+8477494,20232024,Colorado Avalanche,79,19,37,56,0,0,0,0,,,0
+8477494,20242025,Colorado Avalanche,43,11,26,37,0,0,0,0,,,0
+8477494,20252026,New York Islanders/St. Louis Blues,64,4,20,24,0,0,0,0,,,0
 8477495,20132014,Nashville Predators,77,6,19,25,0,0,0,0,,,0
 8477495,20142015,Nashville Predators,82,8,19,27,0,0,0,0,,,0
 8477495,20152016,Nashville Predators/Columbus Blue Jackets,81,3,28,31,0,0,0,0,,,0
@@ -2903,6 +3294,17 @@ player_id,season,teams,gp,goals,assists,points,gs,wins,losses,otl,sv_pct,gaa,shu
 8477501,20242025,Colorado Avalanche,43,21,13,34,0,0,0,0,,,0
 8477501,20252026,Colorado Avalanche,72,17,32,49,0,0,0,0,,,0
 8477501,20262027,Columbus Blue Jackets,36,4,18,22,0,0,0,0,,,0
+8477503,20152016,Arizona Coyotes,81,18,34,52,0,0,0,0,,,0
+8477503,20162017,Arizona Coyotes,59,9,29,38,0,0,0,0,,,0
+8477503,20172018,Arizona Coyotes,82,9,36,45,0,0,0,0,,,0
+8477503,20182019,Montréal Canadiens,82,28,44,72,0,0,0,0,,,0
+8477503,20192020,Montréal Canadiens,71,17,27,44,0,0,0,0,,,0
+8477503,20202021,Columbus Blue Jackets,54,9,15,24,0,0,0,0,,,0
+8477503,20212022,Columbus Blue Jackets/Carolina Hurricanes,72,11,28,39,0,0,0,0,,,0
+8477503,20222023,Chicago Blackhawks/Dallas Stars,80,20,36,56,0,0,0,0,,,0
+8477503,20232024,Toronto Maple Leafs,80,9,38,47,0,0,0,0,,,0
+8477503,20242025,Toronto Maple Leafs,74,8,25,33,0,0,0,0,,,0
+8477503,20252026,Toronto Maple Leafs,80,12,24,36,0,0,0,0,,,0
 8477504,20152016,Winnipeg Jets,1,0,0,0,0,0,0,0,,,0
 8477504,20162017,Winnipeg Jets,82,6,14,20,0,0,0,0,,,0
 8477504,20172018,Winnipeg Jets,81,7,19,26,0,0,0,0,,,0
@@ -3269,6 +3671,15 @@ player_id,season,teams,gp,goals,assists,points,gs,wins,losses,otl,sv_pct,gaa,shu
 8477964,20242025,Vegas Golden Knights,70,23,28,51,0,0,0,0,,,0
 8477964,20252026,Vegas Golden Knights,82,23,38,61,0,0,0,0,,,0
 8477964,20262027,Vegas Golden Knights,38,7,17,24,0,0,0,0,,,0
+8477967,20172018,Vancouver Canucks,1,0,0,0,1,1,0,0,0.8667,3.912,0
+8477967,20182019,Vancouver Canucks,9,0,1,0,8,4,3,1,0.9132,2.808,0
+8477967,20192020,Vancouver Canucks,27,0,0,0,25,13,10,2,0.9051,3.061,0
+8477967,20202021,Vancouver Canucks,35,0,0,0,35,16,18,1,0.9149,2.846,1
+8477967,20212022,Vancouver Canucks,64,0,2,0,61,33,22,7,0.9146,2.724,1
+8477967,20222023,Vancouver Canucks,32,0,1,0,32,14,14,4,0.9015,3.162,1
+8477967,20232024,Vancouver Canucks,51,0,1,0,51,35,14,2,0.9176,2.447,5
+8477967,20242025,Vancouver Canucks,23,0,0,0,23,10,8,3,0.8893,2.903,1
+8477967,20252026,Vancouver Canucks,20,0,1,0,20,8,10,1,0.8949,2.904,1
 8477968,20162017,Carolina Hurricanes,1,0,0,0,0,0,0,0,1.0,0.0,0
 8477968,20182019,Carolina Hurricanes,1,0,0,0,1,1,0,0,0.9231,2.0,0
 8477968,20192020,Carolina Hurricanes,4,0,0,0,3,1,2,1,0.8866,3.051,0
@@ -3289,6 +3700,12 @@ player_id,season,teams,gp,goals,assists,points,gs,wins,losses,otl,sv_pct,gaa,shu
 8477969,20242025,Pittsburgh Penguins/Vancouver Canucks,78,4,25,29,0,0,0,0,,,0
 8477969,20252026,Vancouver Canucks,82,3,15,18,0,0,0,0,,,0
 8477969,20262027,New York Rangers,38,1,7,8,0,0,0,0,,,0
+8477970,20202021,Washington Capitals,37,0,0,0,36,21,10,4,0.9079,2.694,2
+8477970,20212022,Washington Capitals,42,0,0,0,39,20,12,6,0.9078,2.667,4
+8477970,20222023,New Jersey Devils,52,0,3,0,48,33,11,4,0.9107,2.449,3
+8477970,20232024,New Jersey Devils,32,0,1,0,29,17,9,3,0.8898,3.181,0
+8477970,20242025,San Jose Sharks/Florida Panthers,25,0,1,0,24,5,14,4,0.884,3.616,1
+8477970,20252026,Utah Mammoth,22,0,1,0,19,5,13,3,0.8834,2.935,1
 8477971,20162017,Ottawa Senators,5,0,0,0,0,0,0,0,,,0
 8477971,20172018,Ottawa Senators,1,0,0,0,0,0,0,0,,,0
 8477971,20182019,Ottawa Senators,3,0,0,0,0,0,0,0,,,0
@@ -3298,6 +3715,14 @@ player_id,season,teams,gp,goals,assists,points,gs,wins,losses,otl,sv_pct,gaa,shu
 8477971,20242025,Los Angeles Kings/Nashville Predators,35,1,2,3,0,0,0,0,,,0
 8477971,20252026,Nashville Predators,3,0,0,0,0,0,0,0,,,0
 8477971,20262027,Detroit Red Wings/Calgary Flames,27,1,1,2,0,0,0,0,,,0
+8477979,20182019,Philadelphia Flyers,9,0,0,0,0,0,0,0,,,0
+8477979,20192020,Philadelphia Flyers,36,7,8,15,0,0,0,0,,,0
+8477979,20202021,Philadelphia Flyers,50,3,9,12,0,0,0,0,,,0
+8477979,20212022,Philadelphia Flyers/Colorado Avalanche,74,11,12,23,0,0,0,0,,,0
+8477979,20222023,Toronto Maple Leafs/Washington Capitals,53,4,8,12,0,0,0,0,,,0
+8477979,20232024,Washington Capitals,60,6,10,16,0,0,0,0,,,0
+8477979,20242025,Buffalo Sabres/New York Rangers,22,1,1,2,0,0,0,0,,,0
+8477979,20252026,Minnesota Wild,6,0,2,2,0,0,0,0,,,0
 8477986,20162017,Anaheim Ducks,27,2,4,6,0,0,0,0,,,0
 8477986,20172018,Anaheim Ducks,80,9,23,32,0,0,0,0,,,0
 8477986,20182019,Anaheim Ducks/Buffalo Sabres,82,8,27,35,0,0,0,0,,,0
@@ -3400,6 +3825,12 @@ player_id,season,teams,gp,goals,assists,points,gs,wins,losses,otl,sv_pct,gaa,shu
 8478038,20242025,Colorado Avalanche,76,10,34,44,0,0,0,0,,,0
 8478038,20252026,Colorado Avalanche,68,3,21,24,0,0,0,0,,,0
 8478038,20262027,Colorado Avalanche,36,12,14,26,0,0,0,0,,,0
+8478039,20192020,Minnesota Wild,5,0,0,0,5,3,1,1,0.9128,2.959,0
+8478039,20202021,Minnesota Wild,24,0,0,0,23,16,8,0,0.9017,2.884,2
+8478039,20212022,Minnesota Wild/San Jose Sharks,36,0,1,0,33,14,14,4,0.9119,2.866,0
+8478039,20222023,San Jose Sharks,37,0,0,0,37,9,20,7,0.8825,3.846,1
+8478039,20232024,San Jose Sharks/New Jersey Devils,37,0,1,0,33,7,24,3,0.8982,3.636,1
+8478039,20242025,Colorado Avalanche,1,0,0,0,1,0,1,0,0.8,4.119,0
 8478042,20142015,Nashville Predators,6,0,0,0,0,0,0,0,,,0
 8478042,20152016,Nashville Predators,56,8,8,16,0,0,0,0,,,0
 8478042,20162017,Nashville Predators,80,31,30,61,0,0,0,0,,,0
@@ -3715,6 +4146,22 @@ player_id,season,teams,gp,goals,assists,points,gs,wins,losses,otl,sv_pct,gaa,shu
 8478427,20242025,Carolina Hurricanes,79,29,45,74,0,0,0,0,,,0
 8478427,20252026,Carolina Hurricanes,79,27,53,80,0,0,0,0,,,0
 8478427,20262027,Carolina Hurricanes,36,19,29,48,0,0,0,0,,,0
+8478430,20152016,Calgary Flames,1,0,0,0,0,0,0,0,,,0
+8478430,20182019,Calgary Flames,38,3,5,8,0,0,0,0,,,0
+8478430,20192020,Calgary Flames,48,2,5,7,0,0,0,0,,,0
+8478430,20202021,Calgary Flames,8,0,1,1,0,0,0,0,,,0
+8478430,20212022,Calgary Flames,73,9,22,31,0,0,0,0,,,0
+8478430,20232024,Calgary Flames,33,3,5,8,0,0,0,0,,,0
+8478430,20242025,Colorado Avalanche/Anaheim Ducks,19,1,4,5,0,0,0,0,,,0
+8478432,20162017,Arizona Coyotes,7,3,0,3,0,0,0,0,,,0
+8478432,20172018,Arizona Coyotes,79,15,18,33,0,0,0,0,,,0
+8478432,20182019,Arizona Coyotes,71,11,7,18,0,0,0,0,,,0
+8478432,20192020,Arizona Coyotes,56,6,3,9,0,0,0,0,,,0
+8478432,20202021,Arizona Coyotes,52,3,8,11,0,0,0,0,,,0
+8478432,20212022,Arizona Coyotes,53,5,5,10,0,0,0,0,,,0
+8478432,20222023,Arizona Coyotes,80,13,14,27,0,0,0,0,,,0
+8478432,20232024,Detroit Red Wings,79,5,14,19,0,0,0,0,,,0
+8478432,20242025,Detroit Red Wings/Columbus Blue Jackets,46,1,6,7,0,0,0,0,,,0
 8478434,20192020,Vegas Golden Knights,1,0,0,0,0,0,0,0,,,0
 8478434,20202021,Vegas Golden Knights,44,3,10,13,0,0,0,0,,,0
 8478434,20212022,Vegas Golden Knights,77,7,17,24,0,0,0,0,,,0
@@ -3935,6 +4382,12 @@ player_id,season,teams,gp,goals,assists,points,gs,wins,losses,otl,sv_pct,gaa,shu
 8478483,20242025,Toronto Maple Leafs,81,27,75,102,0,0,0,0,,,0
 8478483,20252026,Vegas Golden Knights,81,24,56,80,0,0,0,0,,,0
 8478483,20262027,Vegas Golden Knights,36,9,35,44,0,0,0,0,,,0
+8478492,20192020,Washington Capitals,26,0,0,0,22,16,6,2,0.9129,2.551,1
+8478492,20202021,Washington Capitals,19,0,1,0,18,13,4,1,0.9018,2.69,2
+8478492,20212022,Washington Capitals,44,0,0,0,39,23,12,5,0.8961,3.024,3
+8478492,20222023,Toronto Maple Leafs,42,0,2,0,40,27,10,5,0.9189,2.327,4
+8478492,20232024,Toronto Maple Leafs,40,0,1,0,40,23,7,8,0.8896,3.129,3
+8478492,20242025,Vegas Golden Knights,29,0,1,0,29,16,9,4,0.891,2.819,2
 8478493,20162017,Minnesota Wild,15,3,4,7,0,0,0,0,,,0
 8478493,20172018,Minnesota Wild,75,6,10,16,0,0,0,0,,,0
 8478493,20182019,Minnesota Wild,58,7,7,14,0,0,0,0,,,0
@@ -4211,6 +4664,17 @@ player_id,season,teams,gp,goals,assists,points,gs,wins,losses,otl,sv_pct,gaa,shu
 8479292,20242025,Washington Capitals,39,0,0,0,38,20,14,3,0.8944,2.728,1
 8479292,20252026,Washington Capitals,21,0,1,0,20,9,8,3,0.8787,3.515,1
 8479292,20262027,Washington Capitals,8,0,0,0,6,3,5,0,0.8486,3.835,0
+8479293,20152016,Winnipeg Jets,3,0,0,0,0,0,0,0,,,0
+8479293,20162017,Winnipeg Jets,51,2,2,4,0,0,0,0,,,0
+8479293,20172018,Winnipeg Jets,61,8,10,18,0,0,0,0,,,0
+8479293,20182019,Winnipeg Jets,80,14,15,29,0,0,0,0,,,0
+8479293,20192020,Pittsburgh Penguins,68,11,14,25,0,0,0,0,,,0
+8479293,20202021,Pittsburgh Penguins,32,7,9,16,0,0,0,0,,,0
+8479293,20212022,Seattle Kraken,30,9,6,15,0,0,0,0,,,0
+8479293,20222023,Seattle Kraken,82,16,19,35,0,0,0,0,,,0
+8479293,20232024,Seattle Kraken,66,7,9,16,0,0,0,0,,,0
+8479293,20242025,Seattle Kraken/Winnipeg Jets,79,10,12,22,0,0,0,0,,,0
+8479293,20252026,Utah Mammoth,56,0,3,3,0,0,0,0,,,0
 8479312,20172018,Philadelphia Flyers,11,0,0,0,7,4,2,1,0.9052,2.751,0
 8479312,20182019,Philadelphia Flyers,2,0,0,0,1,0,1,0,0.8065,5.084,0
 8479312,20192020,Philadelphia Flyers,3,0,0,0,2,1,1,0,0.8904,3.547,0
@@ -4232,6 +4696,15 @@ player_id,season,teams,gp,goals,assists,points,gs,wins,losses,otl,sv_pct,gaa,shu
 8479314,20242025,Florida Panthers,52,22,35,57,0,0,0,0,,,0
 8479314,20252026,Florida Panthers,31,13,21,34,0,0,0,0,,,0
 8479314,20262027,Florida Panthers,35,10,34,44,0,0,0,0,,,0
+8479316,20172018,Minnesota Wild,19,2,2,4,0,0,0,0,,,0
+8479316,20182019,Minnesota Wild,49,6,11,17,0,0,0,0,,,0
+8479316,20192020,Minnesota Wild,63,15,16,31,0,0,0,0,,,0
+8479316,20202021,Nashville Predators,38,10,9,19,0,0,0,0,,,0
+8479316,20212022,Nashville Predators,82,13,9,22,0,0,0,0,,,0
+8479316,20222023,San Jose Sharks,31,5,8,13,0,0,0,0,,,0
+8479316,20232024,San Jose Sharks,77,11,7,18,0,0,0,0,,,0
+8479316,20242025,San Jose Sharks/Columbus Blue Jackets,75,11,7,18,0,0,0,0,,,0
+8479316,20252026,Florida Panthers,62,4,6,10,0,0,0,0,,,0
 8479318,20162017,Toronto Maple Leafs,82,40,29,69,0,0,0,0,,,0
 8479318,20172018,Toronto Maple Leafs,62,34,29,63,0,0,0,0,,,0
 8479318,20182019,Toronto Maple Leafs,68,37,36,73,0,0,0,0,,,0
@@ -4449,6 +4922,13 @@ player_id,season,teams,gp,goals,assists,points,gs,wins,losses,otl,sv_pct,gaa,shu
 8479400,20242025,Washington Capitals,82,20,46,66,0,0,0,0,,,0
 8479400,20252026,Washington Capitals,29,5,14,19,0,0,0,0,,,0
 8479400,20262027,Washington Capitals,29,8,10,18,0,0,0,0,,,0
+8479402,20182019,Carolina Hurricanes,2,0,0,0,0,0,0,0,,,0
+8479402,20202021,Carolina Hurricanes,42,1,11,12,0,0,0,0,,,0
+8479402,20212022,Columbus Blue Jackets,67,7,18,25,0,0,0,0,,,0
+8479402,20222023,Columbus Blue Jackets,14,1,5,6,0,0,0,0,,,0
+8479402,20232024,Columbus Blue Jackets,72,4,9,13,0,0,0,0,,,0
+8479402,20242025,Calgary Flames,64,2,5,7,0,0,0,0,,,0
+8479402,20252026,Calgary Flames,16,1,1,2,0,0,0,0,,,0
 8479406,20202021,Ottawa Senators,9,0,0,0,7,5,1,2,0.9331,2.163,0
 8479406,20212022,Ottawa Senators,18,0,0,0,16,5,12,1,0.892,3.551,0
 8479406,20222023,Minnesota Wild,39,0,1,0,37,22,9,7,0.9309,2.103,3
@@ -4738,6 +5218,14 @@ player_id,season,teams,gp,goals,assists,points,gs,wins,losses,otl,sv_pct,gaa,shu
 8479999,20242025,Colorado Avalanche/Boston Bruins,81,15,25,40,0,0,0,0,,,0
 8479999,20252026,Boston Bruins,71,15,27,42,0,0,0,0,,,0
 8479999,20262027,Boston Bruins,37,12,10,22,0,0,0,0,,,0
+8480001,20182019,Boston Bruins,2,0,0,0,0,0,0,0,,,0
+8480001,20192020,Boston Bruins,5,0,0,0,0,0,0,0,,,0
+8480001,20202021,Boston Bruins,9,0,2,2,0,0,0,0,,,0
+8480001,20212022,Boston Bruins/Anaheim Ducks,29,0,6,6,0,0,0,0,,,0
+8480001,20222023,Anaheim Ducks,23,0,2,2,0,0,0,0,,,0
+8480001,20232024,Anaheim Ducks,68,1,13,14,0,0,0,0,,,0
+8480001,20242025,Anaheim Ducks/New York Rangers,51,2,14,16,0,0,0,0,,,0
+8480001,20252026,New York Rangers,34,0,6,6,0,0,0,0,,,0
 8480002,20172018,New Jersey Devils,82,20,32,52,0,0,0,0,,,0
 8480002,20182019,New Jersey Devils,69,17,30,47,0,0,0,0,,,0
 8480002,20192020,New Jersey Devils,58,14,22,36,0,0,0,0,,,0
@@ -5133,6 +5621,12 @@ player_id,season,teams,gp,goals,assists,points,gs,wins,losses,otl,sv_pct,gaa,shu
 8480797,20242025,Philadelphia Flyers/Calgary Flames,81,11,14,25,0,0,0,0,,,0
 8480797,20252026,Calgary Flames,82,20,18,38,0,0,0,0,,,0
 8480797,20262027,Calgary Flames,38,13,16,29,0,0,0,0,,,0
+8480798,20202021,Chicago Blackhawks,54,8,8,16,0,0,0,0,,,0
+8480798,20212022,Chicago Blackhawks,67,6,15,21,0,0,0,0,,,0
+8480798,20222023,Chicago Blackhawks,70,9,16,25,0,0,0,0,,,0
+8480798,20232024,Chicago Blackhawks,75,18,36,54,0,0,0,0,,,0
+8480798,20242025,Chicago Blackhawks,51,7,7,14,0,0,0,0,,,0
+8480798,20252026,San Jose Sharks,43,7,13,20,0,0,0,0,,,0
 8480800,20182019,Vancouver Canucks,5,0,3,3,0,0,0,0,,,0
 8480800,20192020,Vancouver Canucks,68,8,45,53,0,0,0,0,,,0
 8480800,20202021,Vancouver Canucks,56,3,38,41,0,0,0,0,,,0
@@ -5415,6 +5909,9 @@ player_id,season,teams,gp,goals,assists,points,gs,wins,losses,otl,sv_pct,gaa,shu
 8481056,20242025,Nashville Predators,23,0,3,3,0,0,0,0,,,0
 8481056,20252026,Nashville Predators/Edmonton Oilers,66,2,8,10,0,0,0,0,,,0
 8481056,20262027,Pittsburgh Penguins,25,1,4,5,0,0,0,0,,,0
+8481059,20212022,St. Louis Blues,19,0,6,6,0,0,0,0,,,0
+8481059,20232024,St. Louis Blues,54,0,17,17,0,0,0,0,,,0
+8481059,20242025,St. Louis Blues/New York Islanders,35,2,7,9,0,0,0,0,,,0
 8481068,20202021,New Jersey Devils,54,16,14,30,0,0,0,0,,,0
 8481068,20212022,New Jersey Devils,76,24,22,46,0,0,0,0,,,0
 8481068,20222023,New Jersey Devils,75,13,17,30,0,0,0,0,,,0
@@ -5452,6 +5949,12 @@ player_id,season,teams,gp,goals,assists,points,gs,wins,losses,otl,sv_pct,gaa,shu
 8481167,20242025,Calgary Flames,76,3,9,12,0,0,0,0,,,0
 8481167,20252026,Calgary Flames,39,1,6,7,0,0,0,0,,,0
 8481167,20262027,Calgary Flames,3,0,0,0,0,0,0,0,,,0
+8481178,20202021,Philadelphia Flyers,2,0,0,0,0,0,0,0,,,0
+8481178,20212022,Philadelphia Flyers,10,0,0,0,0,0,0,0,,,0
+8481178,20222023,Philadelphia Flyers,14,0,4,4,0,0,0,0,,,0
+8481178,20232024,Philadelphia Flyers,66,5,16,21,0,0,0,0,,,0
+8481178,20242025,Philadelphia Flyers,63,3,12,15,0,0,0,0,,,0
+8481178,20252026,Philadelphia Flyers/Columbus Blue Jackets,33,0,3,3,0,0,0,0,,,0
 8481186,20182019,Colorado Avalanche,5,0,0,0,0,0,0,0,,,0
 8481186,20192020,Colorado Avalanche,16,2,0,2,0,0,0,0,,,0
 8481186,20202021,Colorado Avalanche,22,3,2,5,0,0,0,0,,,0
@@ -6626,6 +7129,8 @@ player_id,season,teams,gp,goals,assists,points,gs,wins,losses,otl,sv_pct,gaa,shu
 8483710,20262027,Tampa Bay Lightning,11,0,0,0,10,7,3,1,0.8828,2.98,0
 8483731,20252026,Philadelphia Flyers,17,5,4,9,0,0,0,0,,,0
 8483731,20262027,Philadelphia Flyers,8,0,0,0,0,0,0,0,,,0
+8483733,20242025,Toronto Maple Leafs,7,0,0,0,0,0,0,0,,,0
+8483733,20252026,Philadelphia Flyers,55,4,10,14,0,0,0,0,,,0
 8483752,20252026,Tampa Bay Lightning,43,7,8,15,0,0,0,0,,,0
 8483752,20262027,Tampa Bay Lightning,9,0,2,2,0,0,0,0,,,0
 8483756,20252026,Los Angeles Kings,23,0,4,4,0,0,0,0,,,0

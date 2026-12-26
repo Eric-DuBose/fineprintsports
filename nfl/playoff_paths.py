@@ -200,9 +200,10 @@ def timeline(season, team, X, m, M, mm):
             winner = must[i]
             hit = _won(season, M, i, winner)
             odds = sum(int((g & hit).sum()) for g in groups.values()) / max(total, 1)
+            miss = sum(int((g & ~hit).sum()) for g in groups.values()) / len(M)   # the season ends right here
             for a in groups:
                 groups[a] &= hit
-            steps.append(dict(kind="must", game=i, winner=winner, loser=x.away_team if winner == x.home_team else x.home_team, odds=odds))
+            steps.append(dict(kind="must", game=i, winner=winner, loser=x.away_team if winner == x.home_team else x.home_team, odds=odds, miss=miss))
     alive = {}
     if pair:
         alive = {a: _share(mm, _won(season, M, pair[0], a)) for a in allowed}
@@ -295,7 +296,9 @@ def grid(season, team, X, m, M, mm):
     table = []
     for r in rows:
         results = [bool(r >> (len(own) - 1 - k) & 1) for k in range(len(own))]
-        table.append(dict(results=results, odds=float((RM == r).mean()), cells=[cell(r, col)[:2] for col in columns]))
+        boxes = [cell(r, col) for col in columns]
+        table.append(dict(results=results, odds=float((RM == r).mean()), cells=[c[:2] for c in boxes],
+                          joint=[c[2] / len(M) for c in boxes]))   # the whole box: own results and the outside ones
     table.sort(key=lambda row: -row["odds"])   # most likely finish on top (Eric, Dec 25 2026)
     wins = {o: _team_wins(season, X, o) for o, i in S.IX.items() if o != team and S.CONF_ID[i] == S.CONF_ID[S.IX[team]]}
     wins = {o: w for o, w in wins.items() if w.max() > 0}
@@ -402,10 +405,30 @@ def _now(season, team):
     return f"{record} after {verb}"
 
 
+def _extremes(boxes):
+    """{key: (class, odds)} for the likeliest and least likely of the outcomes drawn (Eric, Dec 25 2026)."""
+    if len(boxes) < 2:
+        return {}
+    most, least = max(boxes, key=boxes.get), min(boxes, key=boxes.get)
+    return {most: ("most", boxes[most]), least: ("least", boxes[least])}
+
+
+def _mark(found, key):
+    """The ring's class and its label for one outcome, or two empty strings."""
+    if key not in found:
+        return "", ""
+    kind, p = found[key]
+    said = pct(p) if p >= .01 else "under 0.1%" if p < .001 else f"{p:.1%}"
+    return f" {kind}", f"<s>{kind.title()} likely {said}</s>"
+
+
 def _timeline_html(d, season, today):
     team, games = d["team"], season.games
     out = [f'<div class=why>Other games count too: they change who the {_t(team)} are competing with, or who wins a tiebreaker.</div><div class=tl>']
     either = any(s["kind"] == "either" for s in d["steps"])
+    # the ways this can end: out at one of the must games, or in
+    ends = {n: s["miss"] for n, s in enumerate(d["steps"]) if s["kind"] == "must"}
+    found = _extremes(dict(ends, end=d["chance"]))
     headed = False
     for n, s in enumerate(d["steps"]):
         x = games[s["game"]]
@@ -415,8 +438,9 @@ def _timeline_html(d, season, today):
             headed = True
         if s["kind"] == "must":
             w, l = s["winner"], s["loser"]
+            ring, label = _mark(found, n)
             out.append(f'<div class=r>{day}<div class=c>{_logo(w, 72)}<div class=x><b class=n>{_t(w)} must win</b><span>{_where(x, w)}</span></div>'
-                       f'<b class=o>{pct(s["odds"])}</b></div><div class=ar></div><div class=ms><span>{_t(l)} win</span><i>MISS</i></div></div>')
+                       f'<b class=o>{pct(s["odds"])}</b></div><div class=ar></div><div class="ms{ring}">{label}<span>{_t(l)} win</span><i>MISS</i></div></div>')
         elif s["kind"] == "either":
             boxes = "".join(f'<div class="c a">{_logo(a, 64)}<div class=x><b class=n>{_t(a)} win</b></div><b class=o>{pct(p)}</b></div>'
                             for a, p in s["odds"].items())
@@ -434,7 +458,8 @@ def _timeline_html(d, season, today):
                 
             out.append(f'<div class=r>{day}<div class=two>{boxes}</div></div><div class=nt>{_t(x.away_team)} at {_t(x.home_team)}. '
                        f'Any other result: <b class=no>MISS</b></div>')
-    out.append(f'<div class=end>All of it happens: {NICK[team]} are IN</div></div>')
+    ring, label = _mark(found, "end")
+    out.append(f'<div class="end{ring}">{label}All of it happens: {NICK[team]} are IN</div></div>')
     note = "Each percent assumes the steps before it happened, so they multiply."
     if d["sure"] < 1:
         miss = 1 - d["sure"]
@@ -532,12 +557,15 @@ def _grid_html(d, season, today):
     body = ""
     flags = d.get("flags", [])
     height = min(70, max(44, (590 - 44 * len(flags)) // len(d["rows"]) - 10))
-    for row in d["rows"]:
+    found = _extremes({(r, c): row["joint"][c] for r, row in enumerate(d["rows"])
+                       for c, (v, _) in enumerate(row["cells"]) if v != "none"})
+    for r, row in enumerate(d["rows"]):
         body += "".join(f'<div class="g {"W" if w else "L"}">{"W" if w else "L"}</div>' for w in row["results"])
         body += f'<div class=ro>{pct(row["odds"])}</div>'
-        for (v, p), marks in zip(row["cells"], row.get("flags") or [[]] * len(row["cells"])):
+        for c, ((v, p), marks) in enumerate(zip(row["cells"], row.get("flags") or [[]] * len(row["cells"]))):
+            ring, label = _mark(found, (r, c))
             tags = "".join(_tag(i, flags) for i in marks)
-            body += f'<div class="v {v}">{pct(p) if v == "chance" else "-" if v == "none" else v}{tags}</div>'
+            body += f'<div class="v {v}{ring}">{label}{pct(p) if v == "chance" else "-" if v == "none" else v}{tags}</div>'
     out = (f'<style>.g,.v,.ro{{height:{height}px}}</style><div class="gr{' small' if small else ''}{' four' if n == 4 else ''}" style="grid-template-columns:{cols}">'
            f'<div class=sp style="grid-column:1/{k + 1}">{_t(team)} results</div><div></div>'
            f'<div class=sp style="grid-column:{k + 2}/-1">{" and ".join(_t(c[0]) for c in used)}, games left</div>{head}{body}</div>'
@@ -598,6 +626,9 @@ b{font-weight:700}.lg{display:inline-block;background-size:contain;background-po
 .sp{text-align:center;font-weight:700;font-size:29px;border-bottom:2px solid #1a1a1a}.k{font-size:28px;color:#333}
 .rc{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;text-align:center;background:#fff;border:2px solid #d9d3c4;border-radius:12px;margin-top:8px;font-size:38px}
 .rc.top{background:none;border:0;border-bottom:2px solid #1a1a1a;border-radius:0;font-size:28px;font-weight:700;height:auto;padding-bottom:8px}
+.most,.least{position:relative;outline:6px solid #1a1a1a;outline-offset:1px;padding-top:13px}.end.most,.end.least{padding-top:16px}.ms.most,.ms.least{padding-top:14px;padding-bottom:4px}.v.most,.v.least{font-size:30px}.four .chance{font-size:32px;gap:3px}.least{outline-color:#5B3A9E}
+s{position:absolute;top:-11px;left:50%;transform:translateX(-50%);white-space:nowrap;text-decoration:none;font-size:17px;font-weight:700;line-height:1;padding:4px 9px;border-radius:11px;background:#1a1a1a;color:#fff;z-index:2}
+.least s{background:#5B3A9E}
 .done{font-size:64px;font-weight:700;text-align:center}
 """
 
@@ -613,7 +644,8 @@ def page(d, season, today=None):
     else:
         title, body, note = dict(timeline=_timeline_html, grid=_grid_html, records=_records_html)[d["kind"]](d, season, today)
     font = f"@font-face{{font-family:Lora;font-weight:400 700;src:url(data:font/woff2;base64,{_b64('assets/fonts/lora-latin-wght-normal.woff2')})}}"
-    foot = "<br>".join(x for x in (note, "Odds are our model's. Ties are not included.", "The Fine Print · fineprintsports.com") if x)
+    foot = "<br>".join(x for x in (note, "Odds are our model's; ringed ones are for that exact box. Ties are not included." if d["kind"] == "grid" else
+                                  "Odds are our model's. Ties are not included.", "The Fine Print · fineprintsports.com") if x)
     return (f'<!doctype html><meta charset=utf-8><style>{font}{CSS}</style><div id=p><div class=hd>{_logo(team, 120)}<div>'
             f'<h1>{_t(team)}: {title}</h1><p>{_now(season, team)}</p></div><div class=big><b>{pct(d["chance"])}</b>playoff<br>chance</div></div>'
             f'{body}<div class=ft>{foot}</div></div>')

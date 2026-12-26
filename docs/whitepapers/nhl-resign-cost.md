@@ -89,7 +89,7 @@ paid $17.0M. Mikko Rantanen was reportedly offered $12.5M: $14.1M with the rule,
 
 ## Worth is a separate model (Dec 26, 2026)
 
-The card's "What he is worth" comes from [nhl-player-worth.md](nhl-player-worth.md). It replaced "Worth at 27", which was this model's price for the same play from a 27-year-old free agent and could not be tested. The card never prints a worth, or the top of its range, above 20% of the cap (Eric, Dec 26). Goalies have no worth figure yet.
+The card's "What he is worth" comes from [nhl-player-worth.md](nhl-player-worth.md). It replaced "Worth at 27", which was this model's price for the same play from a 27-year-old free agent and could not be tested. The card prints one number with no range, never above 20% of the cap (Eric, Dec 26). Goalies have no worth figure yet.
 
 ## Age and the top of the curve (tested Dec 25, 2026, no change)
 

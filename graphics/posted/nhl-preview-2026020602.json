@@ -1,0 +1,22 @@
+{
+  "bluesky": [
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5m33ujgry2j"
+  ],
+  "bsky_refs": [
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n5m33ujgry2j",
+      "cid": "bafyreidquu4saf6bwbtmhbrqxcenxqpg6k7dpkiqcskqg7dfvppkkmizue"
+    }
+  ],
+  "bluesky_done": true,
+  "updated_at": "2026-12-26T21:38:42.297487+00:00",
+  "copy_editor": [
+    {
+      "verdict": "PASS",
+      "problems": [],
+      "before": "Islanders at Bruins, 7 PM ET at TD Garden. Boston has lost 4 straight and given up 19 goals in those games. The Islanders have won 4 of 5, including a 5-2 win over the Bruins on Tuesday.\n#Isles #NHLBruins #NHL",
+      "after": "Islanders at Bruins, 7 PM ET at TD Garden. Boston has lost 4 straight and given up 19 goals in those games. The Islanders have won 4 of 5, including a 5-2 win over the Bruins on Tuesday.\n#Isles #NHLBruins #NHL",
+      "model": "claude-sonnet-5-6"
+    }
+  ]
+}

@@ -22,6 +22,8 @@ ROOT = pathlib.Path(__file__).resolve().parent
 sys.path[:0] = [str(ROOT), str(ROOT.parent)]
 import sim as S  # noqa: E402
 import logo_ink  # noqa: E402
+sys.path.append(str(ROOT.parent))
+from brand import BSKY, XICON  # noqa: E402
 
 NICK = dict(ARI="Cardinals", ATL="Falcons", BAL="Ravens", BUF="Bills", CAR="Panthers", CHI="Bears", CIN="Bengals",
             CLE="Browns", DAL="Cowboys", DEN="Broncos", DET="Lions", GB="Packers", HOU="Texans", IND="Colts",
@@ -597,7 +599,7 @@ CSS = """
 b{font-weight:700}.lg{display:inline-block;background-size:contain;background-position:center;background-repeat:no-repeat;flex:none}
 .hd{display:flex;align-items:center;gap:26px;border-bottom:3px solid #1a1a1a;padding-bottom:20px}.hd h1{font-size:50px;line-height:1.12}.hd p{font-size:30px;margin-top:8px;color:#444}
 .big{margin-left:auto;text-align:center;flex:none;font-size:26px;line-height:1.1;color:#444}.big b{display:block;font-size:84px;line-height:1;color:#1a1a1a}
-.ft{border-top:2px solid #d9d3c4;padding-top:14px;font-size:25px;color:#555;line-height:1.35}
+.ft{display:flex;align-items:flex-end;gap:24px;border-top:2px solid #d9d3c4;padding-top:14px;font-size:23px;color:#555;line-height:1.35}.ft b{margin-left:auto;white-space:nowrap;color:#1a1a1a}.ft svg{width:22px;height:21px;margin-right:4px}
 .why{font-size:29px;color:#333}.tl{display:flex;flex-direction:column;gap:14px}
 .r{display:flex;align-items:center}.d{width:124px;flex:none;font-weight:700;font-size:28px;line-height:1.15}
 .c{flex:1;background:#fff;border:2px solid #d9d3c4;border-radius:14px;display:flex;align-items:center;gap:16px;padding:12px 18px;min-height:104px}
@@ -644,8 +646,9 @@ def page(d, season, today=None):
     else:
         title, body, note = dict(timeline=_timeline_html, grid=_grid_html, records=_records_html)[d["kind"]](d, season, today)
     font = f"@font-face{{font-family:Lora;font-weight:400 700;src:url(data:font/woff2;base64,{_b64('assets/fonts/lora-latin-wght-normal.woff2')})}}"
-    foot = "<br>".join(x for x in (note, "Odds are our model's; ringed ones are for that exact box. Ties are not included." if d["kind"] == "grid" else
-                                  "Odds are our model's. Ties are not included.", "The Fine Print · fineprintsports.com") if x)
+    # one line under one rule: the note on the left, the handle on the right (Eric, Dec 25 2026)
+    odds = "Our model's odds. Ties not included." + (" A ring shows that exact box's odds." if d["kind"] == "grid" else "")
+    foot = f'<span>{" ".join(x for x in (note.replace("<br>", " "), odds) if x)}</span><b>{XICON}{BSKY}&nbsp;FinePrintSports</b>'
     return (f'<!doctype html><meta charset=utf-8><style>{font}{CSS}</style><div id=p><div class=hd>{_logo(team, 120)}<div>'
             f'<h1>{_t(team)}: {title}</h1><p>{_now(season, team)}</p></div><div class=big><b>{pct(d["chance"])}</b>playoff<br>chance</div></div>'
             f'{body}<div class=ft>{foot}</div></div>')

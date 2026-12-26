@@ -80,7 +80,7 @@ def page(d):
 <div class="sc" id="past"><h1>The last team about this far ahead after {me['gp']} games?</h1><div class="v" style="display:flex;align-items:center;gap:20px;margin-top:26px"><img src="{svg('BOS')}" style="width:112px;height:112px;object-fit:contain"><div style="font:800 34px/1.15 Inter">2022-23 Bruins.<br>135 points, an NHL record.</div></div><h1 class="v" style="margin-top:30px;color:{RED}">Out in the first round.</h1></div>
 <div class="sc" id="ask"><h1 class="v" style="font-size:60px">Skill or luck?</h1><div class="v" style="font:800 32px/1.2 Inter;color:{RED};margin-top:20px">{nm} fans, make your case.</div>
 <div class="v" style="margin-top:44px;display:flex;align-items:center;gap:16px;font:700 40px Lora,FinePrintLora,serif">{mark(74, "hockey")}The Fine Print</div></div>
-<div class="ft">Through {day:%b} {day.day}, ranked by points percentage. On chances: every shot goes in at its normal rate, from our model, with no credit for finishing or goaltending.</div>"""
+<div class="ft">Through {day:%b} {day.day}, ranked by points percentage. On chances: every shot goes in at its normal rate, from our model, with no credit for finishing or goaltending. Data: NHL.</div>"""
     data = json.dumps(dict(scenes=[(n, b * BAR) for n, b in BARS], bpm=BPM, me=i, pos=pos, rank=[(t["rank"], t["xrank"]) for t in T]))
     return (f'<!doctype html><meta charset="utf-8"><style>{CSS % dict(paper=PAPER, ink=INK, red=RED, rx=0, ry=0, rw=0, rh=0)}</style>{wordmark_font()}<body>{body}<script>{JS % data}</script></body>')
 

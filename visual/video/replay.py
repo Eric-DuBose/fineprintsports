@@ -154,7 +154,7 @@ def page(g, d, r, day, times=TIMES):
 <div class="sc" id="rank"><h1>We checked every team in every regular-season game since 2021.</h1><div class="mid"></div><h1 class="a" style="color:{RED}">Only three other scoring nights come close.</h1></div>
 <div class="sc" id="ask"><h1 style="font-size:56px">Which loss do you still not believe?</h1><div class="v" style="font:800 34px/1.2 Inter;color:{RED};margin-top:26px">Name the game. I’ll replay one of yours next.</div></div>
 <div class="sc" id="brand" style="top:112px;height:640px"><div class="top">{mark(80, "hockey")}<span>The Fine Print</span></div><div class="grid"><img src="{g['grid']}"><div class="ring"></div></div><div class="end">Follow for more</div></div>
-<div class="ft">{wn} {g['w']}, {ln} {g['l']}. {day}. Replays use each shot’s chance of going in, from our model.</div>"""
+<div class="ft">{wn} {g['w']}, {ln} {g['l']}. {day}. Replays use each shot’s chance of going in, from our model. Data: NHL.</div>"""
     data = json.dumps(dict(times=times, fps=FPS, frames=frames, nights=d["team_nights"], red="#E4553F"))
     k = 468 / (CROP[2] - CROP[0]); ring = dict(rx=(BOX[0] - CROP[0]) * k - 5, ry=(BOX[1] - CROP[1]) * k - 5, rw=(BOX[2] - BOX[0]) * k + 10, rh=(BOX[3] - BOX[1]) * k + 10)
     return (f'<!doctype html><meta charset="utf-8"><style>{CSS % dict(paper=PAPER, ink=INK, red=RED, **ring)}</style>{wordmark_font()}<body>{body}<script>{JS % data}</script></body>')

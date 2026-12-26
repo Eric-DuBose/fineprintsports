@@ -349,12 +349,12 @@
   "name": "NHL Player Card, Full Page",
   "group": "NHL",
   "state": "on call",
-  "what": "One page on any player who has played this season: four stats with rank and last 10, running total by season, goals by area, year by year, last 10 games. Goalie and skater versions. Design waiting on Eric's OK.",
+  "what": "One page on any player who has played this season: four stats with rank and last 10, running total by season, comparison strip, contract table with the model's re-sign cost, rink cells with goals by area, year by year, last 10 games. Goalie and skater versions. Design waiting on Eric's OK.",
   "script": "nhl/players/card.py",
   "runs": "when Eric names a player",
   "size": [
    2400,
-   3000
+   3200
   ],
   "locked": false,
   "latest_seen": "project files"

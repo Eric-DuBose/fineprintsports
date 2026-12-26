@@ -111,6 +111,38 @@ def arrow(k, now, last, gp):
     return "flat" if abs(a - b) <= tol else "up" if a > b else "down"
 
 
+CELL = 4.6                                 # feet across a rink cell
+
+
+def cells(z):
+    """Shots and goals in six-sided cells of the attacking end: [feet from the goal line, feet to the shooter's left, shots, goals]."""
+    dx, dy = CELL, CELL * .75 ** .5
+    row = np.round(z.depth / dy); col = np.round(z.lat / dx - (row % 2) / 2) + (row % 2) / 2
+    # a point near a slanted edge can be closer to a cell in the next row: check the neighbors
+    best = np.hypot(z.depth - row * dy, z.lat - col * dx)
+    for step in (-1, 1):
+        r = row + step; c = np.round(z.lat / dx - (r % 2) / 2) + (r % 2) / 2; d = np.hypot(z.depth - r * dy, z.lat - c * dx)
+        m = d < best; row, col, best = row.where(~m, r), col.where(~m, c), best.where(~m, d)
+    t = z.groupby([(row * dy).round(3), (col * dx).round(3)]).goal.agg(["size", "sum"])
+    return [[float(a), float(b), int(n), int(g)] for (a, b), n, g in t.itertuples()]
+
+
+def compare(pid, me, group, k, now, gp):
+    """The headline number beside four yardsticks: last season, his own average and a typical regular at the same number of games, and the leader so far."""
+    L, _, P = league(); col, o = k, {}
+    at = {s: float(d[col].iloc[:gp].sum()) for s, d in me[me.season != CUR].groupby("season") if len(d) >= gp}
+    prev = max((s for s in L.season.unique() if s < CUR))
+    if prev in at: o["last"] = at[prev]
+    if len(at) >= 2: o["own"] = dict(v=float(np.mean(list(at.values()))), n=len(at))
+    t = L[(L.season == CUR) & (L.group == group)].groupby("player_id").agg(v=(col, "sum"), gp=("game_id", "count"), toi=("toi_sec", "mean"), st=("starter", "sum"))
+    t = t[t.gp >= MIN_NOW]
+    reg = t.nlargest(32, "st") if group == "goalies" else t.nlargest(96 if group == "forwards" else 64, "toi")   # one starter, three first-line forwards, two top-pair defensemen a team
+    o["typical"] = float((reg.v / reg.gp).median() * gp)
+    lead = t.v.drop(pid, errors="ignore").sort_values(ascending=False)
+    o["best"] = dict(name=P.name[lead.index[0]], v=float(lead.iloc[0]), first=bool(now > lead.iloc[0]))
+    return o
+
+
 def facts(who):
     L, sh, P = league()
     pid = find(who)
@@ -136,6 +168,10 @@ def facts(who):
     since = sorted(sh.season.unique())[-3:]
     z = sh[(sh["goalie_id" if G else "p1"] == pid) & sh.season.isin(since)]
     F["zones"] = {n: dict(shots=int(len(q)), goals=int(q.goal.sum()), avg=float(q.xg.sum())) for n in ZONES for q in [z[z.zone == n]]}
+    F["cells"] = cells(z)
+    F["compare"] = compare(pid, me, group, "gsae" if G else "p", ln["gsae" if G else "p"], int(ln["gp"]))
+    sys.path.insert(0, str(ROOT / "nhl/contracts")); import resign   # here, because resign reads this module
+    F["contract"] = resign.contract(pid, F["pos"], CUR // 10000)
     F["zones_since"] = season_name(max(since[0], me.season.min()))
     F["last"] = []
     for r in last.itertuples():

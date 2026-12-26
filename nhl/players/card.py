@@ -1,6 +1,6 @@
 """One-page NHL player card, on demand.
 
-python3 nhl/players/card.py "Vasilevskiy" [--out DIR]   ->  DIR/<name>-<date>.png (2400 x 3000) and .json (the facts)
+python3 nhl/players/card.py "Vasilevskiy" [--out DIR]   ->  DIR/<name>-<date>.png (2400 x 3200) and .json (the facts)
 Goalies and skaters share one layout. Every number comes from card_facts.py. Posts nothing.
 House rules: Inter only, no bar, pie or ring charts, exact logo colors, each headline stat with its rank and last-10 trend.
 """
@@ -38,20 +38,25 @@ CSS = f"""
 *{{box-sizing:border-box;margin:0;padding:0}}
 html,body{{width:1200px;background:{PAPER}}}
 body{{font-family:Inter,sans-serif;color:{INK};-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}}
-.page{{width:1200px;height:1500px;padding:16px 44px 14px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}}
-.who{{display:flex;align-items:center;gap:26px}} .who h1{{font-size:68px;line-height:1;font-weight:800;letter-spacing:-.025em;white-space:nowrap}}
-.who p{{font-size:18px;font-weight:500;margin-top:9px;white-space:nowrap}} .who p b{{font-weight:700}}
+.page{{width:1200px;height:1600px;padding:16px 44px 14px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}}
+.who{{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:20px}} .who h1{{font-size:58px;line-height:1;font-weight:800;letter-spacing:-.025em;white-space:nowrap}}
+.who p{{font-size:17px;font-weight:500;margin-top:5px;white-space:nowrap}} .who p b{{font-weight:700}}
 .story{{border-top:3px double {INK};padding-top:12px}} .story b{{display:block;font-size:27px;font-weight:750;letter-spacing:-.012em;line-height:1.2}}
-.story span{{display:block;font-size:19px;margin-top:5px;line-height:1.35}}
+.deal{{width:auto}} .deal th{{font-size:14px;line-height:1.15;padding:0 0 4px 18px;text-align:right;vertical-align:bottom}} .deal td{{font-size:15px;line-height:1.2;padding:1.5px 0 1.5px 18px;text-align:right}}
+.deal th:first-child,.deal td:first-child{{padding-left:0;font-weight:500}} .deal th:first-child{{font-size:17px;font-weight:750}} .deal tr.pay td{{font-size:21px;font-weight:800}} .deal tr.pay td:first-child{{font-size:15px;font-weight:500}}
+.vs{{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;margin-top:10px}} .vs>div{{padding:0 10px 0 16px;border-left:1px solid {RULE}}} .vs>div:first-child{{padding-left:0;border:0}}
+.vs .k{{font-size:15px;font-weight:500;line-height:1.25;white-space:nowrap}} .vs .x{{font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1.2;white-space:nowrap}} .vs .x i{{font-style:normal;font-size:16px;font-weight:700;letter-spacing:0;margin-left:7px}}
+.boxes{{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-top:6px}} .boxes>div{{border:1.5px solid {INK};border-radius:4px;text-align:center;padding:4px 0 5px}}
+.boxes h4{{font-size:14px;font-weight:650;white-space:nowrap}} .boxes b{{display:block;font-size:25px;font-weight:800;line-height:1.12}} .boxes span{{display:block;font-size:14px;font-weight:550;white-space:nowrap}}
 .big{{display:grid;grid-template-columns:repeat(4,1fr);border-top:4px solid {INK};border-bottom:1px solid {INK}}}
 .big>div{{padding:11px 0 12px 20px;border-left:1px solid {RULE}}} .big>div:first-child{{padding-left:0;border:0}}
-.big h3{{font-size:16px;font-weight:650;white-space:nowrap}} .big .v{{font-size:58px;font-weight:800;letter-spacing:-.03em;line-height:1.08}}
+.big h3{{font-size:16px;font-weight:650;white-space:nowrap}} .big .v{{font-size:52px;font-weight:800;letter-spacing:-.03em;line-height:1.08}}
 .big .r{{font-size:19px;font-weight:700}} .big .r i{{font-style:normal;font-weight:500;color:{MUTE}}} .big .l{{font-size:16px;margin-top:3px;font-weight:500;white-space:nowrap}}
 .two{{display:grid;grid-template-columns:1fr 452px;gap:38px}} .panel{{border-top:4px solid {INK};padding-top:7px}}
 .ph{{display:flex;justify-content:space-between;align-items:baseline;gap:14px}} .ph h2{{font-size:21px;font-weight:750;white-space:nowrap}}
 .ph em{{font-style:normal;font-size:15px;color:{MUTE};font-weight:500;text-align:right}}
 table{{border-collapse:collapse;width:100%}} th{{font-size:14.5px;font-weight:650;line-height:1.2;text-align:center;vertical-align:bottom;padding:2px 4px 6px;border-bottom:1.5px solid {INK}}}
-td{{font-size:18px;font-weight:600;text-align:center;padding:4.5px 4px;border-bottom:1px solid {RULE};white-space:nowrap}} th:first-child,td:first-child{{text-align:left}}
+td{{font-size:18px;font-weight:600;text-align:center;padding:3.6px 4px;border-bottom:1px solid {RULE};white-space:nowrap}} th:first-child,td:first-child{{text-align:left}}
 tr.now td{{font-weight:800}} .chip{{display:inline-block;width:52px;margin-left:9px;padding:3px 0;border-radius:4px;font-size:15px;font-weight:700;text-align:center}}
 .val{{display:inline-block;width:58px;text-align:right}}
 .ten{{display:grid;grid-template-columns:repeat(10,1fr);margin-top:6px}} .ten>div{{text-align:center;border-left:1px solid {RULE};padding:2px 0}} .ten>div:first-child{{border:0}}
@@ -84,29 +89,52 @@ def bio(F):
     if F["hand"] in ("L", "R"): out.append(("Catches " if F["goalie"] else "Shoots ") + {"L": "left", "R": "right"}[F["hand"]])
     if b.get("draft_pick"): out.append(f"Drafted {ordinal(int(b['draft_pick']))} in {int(b['draft_year'])} ({b['draft_team']})")
     elif b: out.append("Undrafted")
-    return " · ".join(out)
+    return " · ".join(out[:-1]), out[-1] if out else ""
 
 
 def story(F):
-    """A headline and one line under it, built from the facts."""
-    L, last, runs, gp = F["line"], F["name"].split(" ", 1)[-1], F["runs"], F["line"]["gp"]
-    prev = next((r["y"] for r in runs[:-1][::-1][:1] if len(r["y"]) > gp), None)
+    """The headline, built from the facts."""
+    L, last, gp = F["line"], F["name"].split(" ", 1)[-1], F["line"]["gp"]
     if F["goalie"]:
         v, rk = L["gsae"], F["stats"]["gsae"]["rank"]; n = round(abs(v))
-        a = (f"{last} has allowed {n} {'fewer' if v > 0 else 'more'} goal{'' if n == 1 and v < 0 else 's'} than an average goalie on the same shots" if n else
-             f"{last} has allowed about as many goals as an average goalie on the same shots")
-        s = [f"That ranks {ordinal(rk[0])} of {rk[1]} goalies this season."] if rk else [f"He needs {CF.MIN_NOW} games to be ranked."]
-        if prev:
-            q = round(prev[gp]); s.append(f"After {gp} games last season he was {'even with' if not q else f'{abs(q)} ' + ('better than' if q > 0 else 'worse than')} average.")
-        return a, " ".join(s)
+        return (f"{last} has allowed {n} {'fewer' if v > 0 else 'more'} goal{'' if n == 1 and v < 0 else 's'} than an average goalie on the same shots" if n else
+                f"{last} has allowed about as many goals as an average goalie on the same shots")
     p, rk = int(L["p"]), F["stats"]["p"]["rank"]
-    a = f"{last} has {plural(p, 'point')} in {plural(gp, 'game')}" + (f", {ordinal(rk[0])} among {F['group']}" if rk else "")
-    s = []
-    if prev:
-        q = p - int(prev[gp]); s.append(f"He had {int(prev[gp])} after {plural(gp, 'game')} last season{', the same pace' if not q else ''}.")
-    d = round(L["fin"]); n = abs(d)
-    s.append(f"Empty nets aside, he has {'about as many goals as' if not n else f"{n} {'more' if d > 0 else 'fewer'} goal{'s' if n > 1 or d < 0 else ''} than"} an average shooter on the same shots.")
-    return a, " ".join(s)
+    return f"{last} has {plural(p, 'point')} in {plural(gp, 'game')}" + (f", {ordinal(rk[0])} among {F['group']}" if rk else "")
+
+
+def versus(F):
+    """The headline number against four yardsticks: three at the same number of games, and the leader's total so far."""
+    G, C = F["goalie"], F["compare"]; me = round(F["line"]["gsae" if G else "p"])
+    show = (lambda v: signed(v, 0)) if G else whole
+    def cell(k, v, gap=True):
+        d = me - round(v); col = GOOD if d > 0 else BAD if d < 0 else MUTE
+        g = f'<i style="color:{col}">{"even" if not d else f"he is {abs(d)} " + ("ahead" if d > 0 else "behind")}</i>' if gap else ""
+        return f'<div><div class="k">{k}</div><div class="x">{show(round(v))}{g}</div></div>'
+    o = ""
+    if "last" in C: o += cell("Same point last season", C["last"])
+    if "own" in C: o += cell(f"His average, last {C['own']['n']} seasons", C["own"]["v"])
+    o += cell({"goalies": "Typical No. 1 goalie", "forwards": "Typical first-line forward", "defensemen": "Typical top-pair defenseman"}[F["group"]], C["typical"])
+    b = C["best"]; o += cell(("Next best: " if b["first"] else "Leader: ") + html.escape(b["name"].split(" ", 1)[-1]), b["v"])
+    return f'<div class="vs">{o}</div>'
+
+
+money = lambda v: f"${v:.1f}M" if abs(v * 10 - round(v * 10)) < .01 else f"${v:.2f}M"
+span = lambda a, n: CF.season_name(a * 10000 + a + 1) if n == 1 else f"{CF.season_name(a * 10000 + a + 1)} to {CF.season_name((a + n - 1) * 10000 + a + n)}"
+
+
+def deal(F):
+    """The contract table: the deal he is on, the next one if it is signed, and what the model says the next one should cost."""
+    D = F["contract"]; now, nxt, m = D["now"], D["next"], D["model"]; cols = []
+    cur = CF.CUR // 10000
+    end = lambda d: (f"July {d['end']}", f"{'UFA' if d['ufa'] else 'RFA'} at {d['age']}")
+    if now: cols.append(("Now", money(now["aav"]), "", f"{now['aav'] / D['cap_now']:.1%}", money(D["cap_now"]), f"{now['years']}, " + ("last one" if now["end"] - cur == 1 else f"{now['end'] - cur} left"), *end(now)))
+    if nxt: cols.append(("Next deal,<br>signed", money(nxt["aav"]), "", f"{nxt['share']:.1%}", money(nxt["cap"]), f"{nxt['years']} from {nxt['start']}", *end(nxt)))
+    cols.append(("Model price,<br>that deal" if nxt else "Model: cost<br>to re-sign", f"${m['aav']:.1f}M", f"${m['lo']:.1f}M to ${m['hi']:.1f}M", f"{m['share']:.1%}", f"${m['cap']:.1f}M", f"{m['years']} from {m['start']}", f"July {m['start'] + m['years']}", f"{'UFA' if m['ufa_end'] else 'RFA'} at {int(m['age'] + m['years'])}"))
+    rows = ["Per year", "Likely range", "Share of cap", "Salary cap", "Years", "Ends", "Then"]
+    h = "<th>Contract</th>" + "".join(f"<th>{x[0]}</th>" for x in cols)
+    b = "".join(f'<tr class="{"" if i else "pay"}"><td>{r}</td>' + "".join(f"<td>{x[i + 1]}</td>" for x in cols) + "</tr>" for i, r in enumerate(rows))
+    return f'<table class="deal"><tr>{h}</tr>{b}</table>'
 
 
 def big(F, c):
@@ -133,7 +161,7 @@ def spread(ys, gap, lo, hi):
     return out
 
 
-def runs(F, c, w=622, h=318):
+def runs(F, c, w=622, h=392):
     """Each season as one running line by games played: this season in the team color, last season in ink, older ones pale."""
     R, L0, R0, T, B = F["runs"], 40, 128, 14, 28
     lo, hi = min(min(r["y"]) for r in R), max(max(r["y"]) for r in R)
@@ -148,7 +176,7 @@ def runs(F, c, w=622, h=318):
               f'<text x="{L0 - 8}" y="{Y(v) + 5:.1f}" text-anchor="end" font-size="14" fill="{MUTE}">{signed(v, 0) if F["goalie"] else v}</text>')
     for i in range(0, n + 1, 10 if n <= 70 else 20):
         o += f'<text x="{X(i):.1f}" y="{h - 8}" text-anchor="middle" font-size="14" fill="{MUTE}">{f"Game {i}" if i and i + (10 if n <= 70 else 20) > n else i or ""}</text>'
-    sty = lambda i: (c, 5, 1) if i == len(R) - 1 else (INK, 2.4, .8) if i == len(R) - 2 else (INK, 1.7, .3)
+    sty = lambda i: (c, 5, 1) if i == len(R) - 1 else (INK, 2.2, .55) if i == len(R) - 2 else (INK, 1.6, .2)
     ends = spread([Y(r["y"][-1]) for r in R], 19, T + 4, h - B)
     for i, r in enumerate(R):
         col, sw, op = sty(i); m = len(r["y"]) - 1
@@ -170,28 +198,24 @@ def runs(F, c, w=622, h=318):
     return f'<svg width="{w}" height="{h}" style="display:block">{o}</svg>'
 
 
-def rink(F, c, w=452, h=318):
-    """The attacking end, net at the top, split into the recap's five areas: goals against what an average player gives."""
-    k = w / 85; cx = w / 2; top = 11 * k; X = lambda x: cx + x * k; Y = lambda y: top + y * k
-    bot = (h - top) / k
-    slot = [(-9, 0), (-11, 20), (11, 20), (9, 0)]
-    P = {"Inner slot": slot, "High slot": [(-14, 20), (14, 20), (14, 38), (-14, 38)],
-         "Left side": [(-43, -11), (0, -11), (0, 0), (-9, 0), (-11, 20), (-14, 20), (-14, 38), (-43, 38)], "Right side": [(43, -11), (0, -11), (0, 0), (9, 0), (11, 20), (14, 20), (14, 38), (43, 38)],
-         "Point": [(-43, 38), (43, 38), (43, bot), (-43, bot)]}
-    at = {"Inner slot": (0, 8.5), "High slot": (0, 27), "Left side": (-27, 13), "Right side": (27, 13), "Point": (0, 42)}
-    o = f'<defs><clipPath id="ice"><path d="M1.5,{h} V{26 * k} A{26 * k},{26 * k} 0 0 1 {27.5 * k},1.5 H{w - 27.5 * k} A{26 * k},{26 * k} 0 0 1 {w - 1.5},{26 * k} V{h} Z"/></clipPath></defs><g clip-path="url(#ice)"><rect width="{w}" height="{h}" fill="#FBF8F2"/>'
-    txt = ""
-    for n, poly in P.items():
-        z = F["zones"][n]; d = z["goals"] - z["avg"]; good = (d < 0) == F["goalie"]
-        a = min(.5, abs(d) / max(z["avg"], 1) ** .5 * .17)   # shaded by how unusual the gap is, so a goal or two stays pale
-        o += f'<polygon points="{" ".join(f"{X(x):.1f},{Y(y):.1f}" for x, y in poly)}" fill="{GOOD if good else BAD}" fill-opacity="{a:.2f}" stroke="{INK}" stroke-opacity=".35" stroke-width="1.2"/>'
-        x, y = X(at[n][0]), Y(at[n][1])
-        txt += (f'<text x="{x:.1f}" y="{y + 6:.1f}" text-anchor="middle" font-size="31" font-weight="800">{z["goals"]}</text>'
-                f'<text x="{x:.1f}" y="{y + 25:.1f}" text-anchor="middle" font-size="15" font-weight="600">average {z["avg"]:.0f}</text>')
+def rink(F, c, w=390, h=324):
+    """The attacking end, net at the top, in six-sided cells: pale where he shot (or was shot on), team color where goals went in. Boxes: goals by area."""
+    k = w / 85; cx = w / 2; top = 11 * k; X = lambda x: cx - x * k; Y = lambda y: top + y * k   # the shooter faces the net, so his left is on the left
+    r = CF.CELL * k / 3 ** .5; hexa = lambda x, y, r: " ".join(f"{x + r * math.sin(math.pi / 3 * i):.1f},{y + r * math.cos(math.pi / 3 * i):.1f}" for i in range(6))
+    big = max([q[3] for q in F["cells"]] + [1]); wall = f"M1.5,{h} V{26 * k} A{26 * k},{26 * k} 0 0 1 {27.5 * k},1.5 H{w - 27.5 * k} A{26 * k},{26 * k} 0 0 1 {w - 1.5},{26 * k} V{h}"
+    rgb = lambda a: "#" + "".join(f"{round(int(c[i:i + 2], 16) * a + int('FBF8F2'[i - 1:i + 1], 16) * (1 - a)):02x}" for i in (1, 3, 5))
+    o = f'<defs><clipPath id="ice"><path d="{wall} Z"/></clipPath></defs><g clip-path="url(#ice)"><rect width="{w}" height="{h}" fill="#FBF8F2"/>'
+    for y, x, n, g in F["cells"]:
+        o += f'<polygon points="{hexa(X(x), Y(y), r - .8)}" fill="{rgb(.3 + .7 * (g / big) ** .6) if g else "#E9E2D5"}"/>'
     o += f'<line x1="0" x2="{w}" y1="{top}" y2="{top}" stroke="{BAD}" stroke-width="1.8"/>'
-    o += f'<rect x="{X(-3)}" y="{top - 3.6 * k:.1f}" width="{6 * k:.1f}" height="{3.6 * k:.1f}" rx="3" fill="{PAPER}" stroke="{INK}" stroke-width="2"/></g>'
-    o += f'<path d="M1.5,{h} V{26 * k} A{26 * k},{26 * k} 0 0 1 {27.5 * k},1.5 H{w - 27.5 * k} A{26 * k},{26 * k} 0 0 1 {w - 1.5},{26 * k} V{h}" fill="none" stroke="{INK}" stroke-width="2.5"/>'
-    return f'<svg width="{w}" height="{h}" style="display:block;margin-top:8px" fill="{INK}">{o}{txt}</svg>'
+    for s in (-22, 22): o += f'<circle cx="{X(s)}" cy="{Y(20)}" r="{15 * k:.1f}" fill="none" stroke="{BAD}" stroke-opacity=".45" stroke-width="1.5"/>'
+    o += f'<rect x="{X(3)}" y="{top - 3.6 * k:.1f}" width="{6 * k:.1f}" height="{3.6 * k:.1f}" rx="3" fill="{PAPER}" stroke="{INK}" stroke-width="2"/></g><path d="{wall}" fill="none" stroke="{INK}" stroke-width="2.5"/>'
+    b = ""
+    for n in ("Left side", "Inner slot", "High slot", "Right side", "Point"):
+        z = F["zones"][n]; d = z["goals"] - z["avg"]; good = (d < 0) == F["goalie"]
+        a = min(.42, abs(d) / max(z["avg"], 1) ** .5 * .15)   # shaded by how unusual the gap is, so a goal or two stays pale
+        b += f'<div style="background:{GOOD if good else BAD}{round(a * 255):02x}"><h4>{n}</h4><b>{z["goals"]}</b><span>average {z["avg"]:.0f}</span></div>'
+    return f'<svg width="{w}" height="{h}" style="display:block;margin:6px auto 0">{o}</svg><div class="boxes">{b}</div>'
 
 
 def years(F, c):
@@ -218,36 +242,36 @@ def ten(F):
 
 
 def fine(F):
-    x = "<b>Expected goals</b>: what an average shooter scores on the same shots, judged by location, shot type and the play before it. Empty-net shots are left out of it and of every comparison with it. "
-    if F["goalie"]:
-        return (x + f"<b>Best chances</b>: shots with a {CF.HQ:.0%} or better chance to score. "
-                "<b>How far to trust it</b>: goals saved above expected barely carries over from one season to the next, so read several seasons together. "
-                f"<b>Ranks</b>: goalies with {CF.MIN_NOW}+ games this season, {CF.MIN_G}+ in earlier ones. Data: NHL.")
-    return (x + "<b>How far to trust it</b>: a skater's expected goals mostly carry over from one season to the next, and finishing above them mostly doesn't. "
-            f"<b>Ranks</b>: {F['group']} with {CF.MIN_NOW}+ games this season, {CF.MIN_S}+ in earlier ones. Data: NHL.")
+    G = F["goalie"]
+    return ("<b>Contract model</b>: priced from about 470 deals signed since 2024 and the projected salary cap. About 8 in 10 past deals landed inside the likely range. "
+            + ("Few goalies sign each summer, so their range is wide. " if G else "Star deals have usually come in above the estimate. ")
+            + "<b>Expected goals</b>: what an average shooter scores on the same shots. Empty-net shots are left out. "
+            + (f"<b>Best chances</b>: shots with a {CF.HQ:.0%} or better chance to score. Goals saved above expected barely carries over from one season to the next. " if G else
+               "Finishing above it mostly doesn't carry over from one season to the next. ")
+            + f"<b>Ranks</b>: {F['group']} with {CF.MIN_NOW}+ games this season, {CF.MIN_G if G else CF.MIN_S}+ in earlier ones. Data: NHL. Contracts: news reports.")
 
 
 def page(F):
     G, c = F["goalie"], logo_ink.NHL[F["team"]][0]
-    a, s = story(F); th = dt.date.fromisoformat(F["through"]); C = F.get("career")
+    a = story(F); th = dt.date.fromisoformat(F["through"]); C = F.get("career")
     car = "" if not C else f'Career: {C["wins"]} wins in {plural(C["gp"], "game")}' if G else f'Career: {plural(C["g"], "goal")}, {C["p"]:,} {"point" if C["p"] == 1 else "points"} in {plural(C["gp"], "game")}'
     num = f' No. {int(F["bio"]["number"])}' if F["bio"].get("number") else ""
-    name = html.escape(F["name"]); fs = min(68, int(900 / max(len(F["name"]) * .56, 1)))
+    name = html.escape(F["name"]); fs = min(58, int(560 / max(len(F["name"]) * .56, 1)))
     ph = lambda t, n="": f'<div class="ph"><h2>{t}</h2><em>{n}</em></div>'
     return f"""<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body><div class="page">
 {brand.masthead_html("hockey", center=f"Games through {th:%B} {th.day}, {th.year}")}
-<div class="who">{brand.team_logo("nhl", F["team"], 118, tight=True)}<div><h1 style="color:{c};font-size:{fs}px">{name}</h1>
-<p><b>{TEAM[F["team"]]}{num}, {POS[F["pos"]].lower()}</b> · {car}</p><p style="margin-top:4px">{bio(F)}</p></div></div>
-<div class="story"><b>{a}</b><span>{s}</span></div>
+<div class="who">{brand.team_logo("nhl", F["team"], 92, tight=True)}<div><h1 style="color:{c};font-size:{fs}px">{name}</h1>
+<p><b>{TEAM[F["team"]]}{num}, {POS[F["pos"]].lower()}</b></p><p>{bio(F)[0]}</p><p>{bio(F)[1]}</p><p>{car}</p></div>{deal(F)}</div>
+<div class="story"><b>{a}</b>{versus(F)}</div>
 {big(F, c)}
 <div class="two"><div class="panel">{ph("The running total", "Goals saved above expected, by game" if G else "Points, by game")}{runs(F, c)}</div>
-<div class="panel">{ph("Goals by area", f"Since {F['zones_since']}, vs. an average {'goalie' if G else 'shooter'}")}{rink(F, c)}</div></div>
+<div class="panel">{ph("Goals against" if G else "Where he scores", f"Since {F['zones_since']}, darker = more")}{rink(F, c)}</div></div>
 <div class="panel">{ph("Year by year", f"Chip = rank among {F['group']}, darker is better")}{years(F, c)}</div>
 <div class="panel">{ph("Last 10 games", "Goals saved above expected, then saves" if G else "Goals and assists, then shots on goal")}{ten(F)}</div>
 <div class="fine">{fine(F)}</div></div>
 <script>document.fonts.ready.then(()=>{{const p=document.querySelector('.page'),k=[...p.children],bad=[];
-const need=k.reduce((s,e)=>s+e.getBoundingClientRect().height,0)+30;if(need>1500)bad.push('page is '+Math.round(need-1500)+' px too tall');
-for(const e of p.querySelectorAll('h1,h2,h3,p,td,.v,.r,.l,.s,.m,.n,.story b')){{const b=e.getBoundingClientRect();if(b.right>1157||e.scrollWidth>e.clientWidth+1&&getComputedStyle(e).display!='inline')bad.push('cut off: '+e.textContent.slice(0,40))}}
+const need=k.reduce((s,e)=>s+e.getBoundingClientRect().height,0)+30;if(need>1600)bad.push('page is '+Math.round(need-1600)+' px too tall');
+for(const e of p.querySelectorAll('h1,h2,h3,p,td,.v,.r,.l,.s,.m,.n,.story b,.k,.x,h4')){{const b=e.getBoundingClientRect();if(b.right>1157||e.scrollWidth>e.clientWidth+1&&getComputedStyle(e).display!='inline')bad.push('cut off: '+e.textContent.slice(0,40))}}
 for(const i of document.images)if(!i.naturalWidth)bad.push('missing logo');document.body.dataset.fit=bad.join(' | ')||'ok'}})</script></body></html>"""
 
 
@@ -268,10 +292,10 @@ def render(who, out):
     h, png = out / f"{stem}.html", out / f"{stem}.png"
     h.write_text(page(F))
     base = ["google-chrome", "--headless=new", "--no-sandbox", "--disable-gpu", "--hide-scrollbars", "--virtual-time-budget=3000"]
-    dom = subprocess.run(base + ["--window-size=1200,1500", "--dump-dom", h.as_uri()], capture_output=True, text=True).stdout
+    dom = subprocess.run(base + ["--window-size=1200,1600", "--dump-dom", h.as_uri()], capture_output=True, text=True).stdout
     fit = re.search(r'data-fit="([^"]*)"', dom)
     if not fit or fit[1] != "ok": raise SystemExit(f"{F['name']}: card held, {fit[1] if fit else 'the page did not load'} ({h})")
-    subprocess.run(base + ["--force-device-scale-factor=2", "--window-size=1200,1500", f"--screenshot={png}", h.as_uri()], check=True, capture_output=True)
+    subprocess.run(base + ["--force-device-scale-factor=2", "--window-size=1200,1600", f"--screenshot={png}", h.as_uri()], check=True, capture_output=True)
     (out / f"{stem}.json").write_text(json.dumps(F, indent=1, default=float)); h.unlink()
     return png
 

@@ -22,6 +22,9 @@ credit every data source. Team logos come only from assets/logos/nhl (official f
 Player cards (Eric, Dec 25 2026): when Eric asks for a card and names an NHL player, pull main, then run
 `pip install scikit-learn pandas` and `python3 nhl/players/card.py "Name" --out /mnt/project-files/player-cards`, look at the image,
 and send it. About a minute the first time. The card stops itself if its numbers disagree with the NHL's or text is cut off. Never posted.
+Contract table: if the "Now" column is missing, the player's deal isn't on file. Look it up in an NHL.com, team or news story (never PuckPedia,
+CapWages or Spotrac), add a row with the link to nhl/contracts/contracts.csv, and run it again. Without the row the model prices a deal for next
+season. New signings go in nhl/contracts/signings.csv; then run `python3 nhl/contracts/resign.py --backtest`. Method: docs/whitepapers/nhl-resign-cost.md.
 
 Player evaluations (Eric, Dec 12 and Dec 17 2026): on call only. When Eric names an NHL player, hand it to the Analyst,
 who follows docs/players/DEEP-DIVE-TEMPLATE.md. Never scheduled, never posted; Eric reviews and publishes.

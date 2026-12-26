@@ -73,7 +73,7 @@ def test_contract_table_shows_one_price():
 
 
 def test_fine_print_names_the_refused_offer():
-    F = dict(goalie=False, pos="R", group="forwards", contract=dict(next=None, comps=[], grow=.046, model=dict(MODEL, refused=15.0)))
+    F = dict(goalie=False, pos="R", group="forwards", contract=dict(next=None, comps=[], grow=.046, model=dict(MODEL, refused=15.0, rank_then=3)))
     assert "3rd among forwards" in card.fine(F) and "Raised from $15.6M because he reportedly turned down $15M" in card.fine(F) and "Typical miss: $2.0M" in card.fine(F)
     assert len(card.fine(F)) < 420, "Eric: no wall of fine print"
 
@@ -119,7 +119,7 @@ def test_worth_is_separate_from_likely_pay():
     w = dict(dollars=20.8, low=13.8, high=20.8, cap=104.0, printed="$20.8M", at_max=True)
     F = dict(contract=dict(cap_now=104.0, now=dict(start=2019, years=8, aav=9.5, ufa=True, age=34), next=None, model=k), worth=w); t = card.spot(F)
     assert "What he is worth" in t and "<b>$20.8M</b>" in t and "the most a deal can pay" in t and "range" not in t and "$14M" not in t
-    assert "What we think he gets" in t and "6 x $16.68M" in t and "2027 to 2033" in t and "Worth" not in card.deal(F)
+    assert "What we think he gets" in t and f"6 x ${k['aav']:.2f}M" in t and "2027 to 2033" in t and "Worth" not in card.deal(F)
     u = card.spot(dict(F, worth=dict(w, dollars=15.2, printed="$15.2M", at_max=False))); assert "<b>$15.2M</b>" in u and "About" not in u and "most a deal" not in u and "range" not in u
     for none in (None, dict(w, dollars=None, low=None, high=None)): assert "worth" not in card.spot(dict(F, worth=none)) and "What we think he gets" in card.spot(dict(F, worth=none))
 
@@ -127,3 +127,20 @@ def test_worth_is_separate_from_likely_pay():
 def test_a_deal_whose_pay_was_never_reported_still_prints():
     now = resign.contract(8482518, "C", 2026)["now"]; assert now["aav"] is None and now["share"] is None and now["end"] == 2027
     t = card.deal(dict(contract=dict(cap_now=104.0, now=now, next=None, model=None))); assert "2 years" in t and "Pay not reported" in t and "$" not in t
+
+
+def test_length_and_play_shrink_with_age():
+    """Eric, Dec 26: a 4-year deal for a 38-year-old Carlson. Nobody on file signed for more than a year at 38 or older as a skater."""
+    k = resign.estimate(8474590, "D", 2028); assert k["years"] <= 2 and k["rank_then"] > k["rank"]
+    held = resign.estimate(8474590, "D", 2028, on="2026-12-23"); assert held["rank_then"] == held["rank"] and held["aav"] > k["aav"]     # a deal signed that day is priced on his play that day
+    young = resign.estimate(8482684, "D", 2032); assert young["rank_then"] < young["rank"] and young["still"] > .9
+
+
+def test_no_price_for_a_player_likely_gone():
+    import later
+    age = [later.still(later.spot(100, "D"), 1., a, 3) for a in (26, 32, 36, 39)]; assert age == sorted(age, reverse=True) and age[0] > .7 and age[-1] < .3
+    assert later.still(later.spot(10, "F"), 0., 35, 2) > later.still(later.spot(300, "F"), 0., 35, 2) and later.change(0., 0., 33, 0.) == 0
+    m = dict(MODEL, still=.11, age=40.1, start=2029); F = lambda m: dict(goalie=False, pos="D", group="defensemen", contract=dict(now=dict(aav=4.1), next=None, comps=[], model=m))
+    s, f = card.spot(F(m)), card.fine(F(m)); assert "Likely out of the NHL" in s and "11% chance he plays at 40" in s and "$" not in s and "retired" not in (s + f) and "Typical miss" not in f and "does not count his contract" in f
+    near = card.spot(F(dict(m, still=.55))); assert "55% chance he plays" in near and "$" in near
+    assert "chance" not in card.spot(F(dict(m, still=.8)))

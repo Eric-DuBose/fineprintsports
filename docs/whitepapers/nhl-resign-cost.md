@@ -1,4 +1,4 @@
-# NHL re-sign cost (v2.1)
+# NHL re-sign cost (v2.4)
 
 Code: `nhl/contracts/resign.py`. Feeds: the contract table on the on-demand player card (`nhl/players/card.py`). Not posted.
 
@@ -14,6 +14,7 @@ rank and what the market pays for that rank. It does not know his agent, his tea
   stories. Mostly $1M a year or more. In-season signings with a known date use play up to that day; the rest use July 1.
 - `nhl/contracts/contracts.csv`: current deals signed before 2024, added by hand with a link when a card is asked for.
 - `nhl/contracts/offers.csv`: offers a player is reported to have refused, with the date it was reported and a link.
+- `nhl/contracts/seasons.csv.gz`: every player's NHL season totals and birth date since 2005-06 (`fetch_seasons.py`), for aging and leaving the league.
 - Play: our game files since 2021-22. Ages and NHL service: `nhl/players/data/`. Sources: docs/data/SOURCES.md.
 
 ## Method
@@ -26,7 +27,8 @@ rank and what the market pays for that rank. It does not know his agent, his tea
    log(rank + 200) (defensemen's ranks count double, since half as many play), age, free agency and a term for the latest
    summer's prices. A better rank never prices lower. An earlier curve priced the No. 1 forward below the No. 5 and was dropped.
 3. **Market, goalies.** Priced on the play behind the rank. Pricing on the rank alone missed by $1.29M against $1.12M.
-4. **Length** is a ridge regression on the same inputs.
+4. **Length.** Skaters: a Poisson curve on years past the first, same inputs, so length shrinks by a share for each year of age. Goalies: a ridge line on the same inputs.
+   **Aging.** Before pricing, his play is moved from today to the July 1 the deal starts. See "Aging and leaving the league".
 5. **Refused offers.** If he is reported to have refused an offer for that deal, the price becomes the middle of the
    outcomes above that offer, using how far top players' real prices have landed from the model (0.213 on the log scale).
    The length is at least what the team offered. This step is a rule and has not been tested on enough cases.
@@ -65,7 +67,7 @@ The card prints the error from a test that works the way the card does: 2026 dea
 
 | Price | Deals | Average miss | Lean | Length miss |
 |---|---|---|---|---|
-| Top skaters (top rank, or priced at $8M+) | 17 | $2.04M | +$0.23M | 1.8 years |
+| Top skaters (top rank, or priced at $8M+) | 17 | $2.05M | +$0.23M | 1.9 years |
 | Other skaters | 119 | $1.08M | -$0.09M | 1.4 years |
 | Goalies at $5M+ (forward test, both summers) | 7 | $1.48M | +$0.47M | 1.3 years |
 | Goalies under $5M (forward test, both summers) | 32 | $1.04M | -$0.49M | 0.6 years |
@@ -75,7 +77,7 @@ paid $17.0M. Mikko Rantanen was reportedly offered $12.5M: $14.1M with the rule,
 
 ## Known limits
 
-- **Nikita Kucherov** is $13.2M before his refused $15M and $16.7M after it. The spread moves that between $16.0M and $17.6M.
+- **Nikita Kucherov** was $13.2M before his refused $15M and $16.7M after it; with his play aged to July 2027 (v2.4) he is $16.4M. The spread moves that between $16.0M and $17.6M.
   Before the offer, the flat-top setting moves him from $14.9M (at 70) to $12.5M (at 400), and resampling the deals from $12.0M to $14.3M.
 - The 200 and the 365 days were picked by cross-validation on the same three summers, so the tests flatter the model a little.
 - The latest-summer term adds about $1.6M to a star. Its gain is unproven: +$0.10M [-0.01, +0.21] overall, -$0.23M [-1.14, +0.68] for stars.
@@ -86,6 +88,36 @@ paid $17.0M. Mikko Rantanen was reportedly offered $12.5M: $14.1M with the rule,
 - Reviewed by the Model Reviewer on Dec 26 2026: skaters passed with conditions, goalies blocked until the card printed the
   $5M+ miss and the highest tested price. All conditions were then made. The reviewer would have printed $13.2M for
   Kucherov with the offer as a note; the card prints $16.7M and the $13.2M in the fine print, because Eric wants the refused offer to count.
+
+## Aging and leaving the league (v2.4, Dec 26, 2026)
+
+Eric, on a card that gave John Carlson 4 x $7.55M starting at age 38: "Not sure we're accurately assessing aging and likelyhood of when players retire." He was right three ways: length was a straight line that missed badly at the end of careers (all eight skater deals on file at 38 or older ran one year), play was held at today's level however far off the deal was, and nothing asked whether he would still be in the league. Code: `nhl/contracts/later.py`.
+
+**Length.** On deals left out in turn, the skater miss falls from 1.43 to 1.31 years (gain 0.12 [0.07, 0.18], 443 deals). On later summers only, the gain is 0.05 [-0.03, 0.13] over 287 deals, the squared miss is a little worse (3.45 to 3.59) and players under 30 are clearly worse by that measure. It ships as part of the redesign Eric asked for, not as a proven gain. Goalies showed none and keep the old line.
+
+**Aging.** Learned from each player's form after a season against his form one to eight years later, for players still in the league. Checked on 2016 onward after learning only from earlier seasons, it cuts the squared miss in a skater's rank (log scale) from 0.064 to 0.045, and for those 34 or older from 0.074 to 0.037. On real deals, priced from play measured years before the signing, with aging learned only through 2023:
+
+| Skaters, measured | Miss, play held | Miss, play aged | Gain [95% interval] |
+|---|---|---|---|
+| 1 year early (437 deals) | $1.41M | $1.35M | [0.01, 0.10] |
+| 2 years early (403) | $1.67M | $1.54M | [0.05, 0.22] |
+| 3 years early (221) | $1.98M | $1.69M | [0.16, 0.43] |
+
+Deals of $8M or more and goalies show no proven gain. Nothing beyond three years is tested on price. The card's typical miss grows by the same test (1.2, 1.37 and 1.5 times at one, two and three years) and says "or more" past three.
+
+**Leaving the league.** The chance he plays 10 or more NHL games in the season the deal starts, or a later one, from age, rank, position and years ahead. Season totals alone were too gloomy partway through a season (they count late call-ups, and the league has grown), so two numbers per group correct the odds on replays of the card's own view on four dates a season since 2021-22. Checked on seasons outside the correction:
+
+| Skaters given | Cases | Said | Happened [95% interval] |
+|---|---|---|---|
+| Under 20% | 542 | 13% | 20% [13, 30] |
+| 20 to 35% | 851 | 28% | 32% [26, 39] |
+| 35 to 50% | 1,341 | 43% | 44% [39, 50] |
+| 50 to 65% | 2,513 | 58% | 57% [53, 61] |
+| 80% or more | 8,271 | 93% | 95% [94, 96] |
+
+Under 35% the card prints "Likely out of the NHL" and the chance in place of a price. From 35% to 65% it prints the price with the chance beside it. Above that, the price alone.
+
+Limits: the chance does not count his contract, and a player signed that long is probably likelier to last. It cannot tell retirement from the AHL or Europe. The later replay seasons hold few cases (155 under 50%; said 36%, happened 58% [44, 71]; 20 to 35%: said 29%, happened 49% [27, 71], 21 players), so the printed chance may run low. The two-number correction did not lower the Brier score on three of four unseen checks; ranking players among those who have played this season did most of the work. A player near 35% can change zones from one day to the next (J.J. Moser: 37% with the correction, 35% without). Goalie odds rest on far fewer players. The price assumes he signs the day the deal starts, as 83% of deals on file did; 54% of deals at $8M or more were signed 60 or more days earlier, which would age a star less (Vasilevskiy: $7.25M aged to the start, $8.81M if he signs a year before).
 
 ## Worth is a separate model (Dec 26, 2026)
 

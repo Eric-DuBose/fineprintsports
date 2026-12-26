@@ -5,7 +5,8 @@ python3 nhl/contracts/resign.py --backtest           forward test: learn from ea
 
 1. Rank every active player at his position on the day of the deal. The weights on each part of his game are learned from pay.
 2. Learn what teams paid each rank, as a share of the salary cap they could see coming, by position, age and free agency (signings.csv).
-3. If he is reported to have refused an offer (offers.csv), the price is the middle of the outcomes above that offer.
+3. Move his play from today to the summer the deal starts, the way players his age have changed since 2005-06 (later.py).
+4. If he is reported to have refused an offer (offers.csv), the price is the middle of the outcomes above that offer.
 Whitepaper: docs/whitepapers/nhl-resign-cost.md.
 """
 import argparse, datetime as dt, functools, json, pathlib, sys
@@ -17,8 +18,9 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-sys.path[:0] = [str(ROOT / "nhl/players")]
+sys.path[:0] = [str(ROOT / "nhl/players"), str(ROOT / "nhl/contracts")]
 import card_facts as CF  # noqa: E402
+import later  # noqa: E402
 
 HERE = pathlib.Path(__file__).parent
 # Ceilings by season start, as they were known or projected when each summer's deals were signed. $M.
@@ -126,6 +128,13 @@ def ranks(W, on):
     return pd.concat(out)
 
 
+def this_season(W, on):
+    """Where everyone who has played this season stands on a date, for the odds he is still in the league later: skaters' rank among them, goalies' share of the starts."""
+    plays, _ = snapshot(on); t = pd.Timestamp(on); d = games()[0]; seen = set(d.player_id[(d.day < t) & (d.day >= pd.Timestamp(t.year - (t.month < 9), 9, 1))]); out = {"G": plays["G"].starts[plays["G"].index.isin(seen)]}
+    for G in set(W) - {"G"}: v = pd.Series(plays[G].values @ W[G], plays[G].index); out[G] = v[v.index.isin(seen)].rank(ascending=False, method="min")
+    return out
+
+
 def with_rank(S, W): return S.assign(rank=pd.concat([ranks(W, on)[q.player_id].set_axis(q.index) for on, q in S.groupby("signed")]))
 
 
@@ -162,11 +171,17 @@ def comparables(pid, pos, start, on=None, path=None, n=4):
 
 
 def price(S, E):
-    """(AAV, years, rank) for the deals in E, learned from the signings S. The skater curve is fit to dollars, so a star's deal counts as much as it cost."""
-    W = weights(S); S, E = with_rank(S, W), with_rank(E, W); ridge = lambda: make_pipeline(StandardScaler(), Ridge(10)); m, X = fit(S)
-    if S.pos.eq("G").any(): Xe = goalie_curve(E); v = m.predict(Xe).clip(.05) ** 2
-    else: Xe = curve(E, pd.Series(True, E.index)); v = m.predict(Xe)
-    return np.clip(v * E.ahead, FLOOR, MAX_SHARE * E.cap), ridge().fit(X, S.years.clip(1, 8)).predict(Xe).clip(1, 8), E["rank"]
+    """(AAV, years, rank) for the deals in E, learned from the signings S. The skater curve is fit to dollars, so a star's deal counts as much as it cost.
+
+    E.wait: years from the day his play is measured to the start of the deal, for a deal nobody has signed (0 when missing). His play is aged that far first."""
+    W = weights(S); S, E = with_rank(S, W), with_rank(E, W); fitted, X = fit(S); y = S.years.clip(1, 8); wait = E["wait"] if "wait" in E else pd.Series(0., E.index); now = E.age - wait
+    if S.pos.eq("G").any():
+        Xe = goalie_curve(E); typical = [np.average(g.sv, weights=g.starts.clip(0)) for g in (snapshot(d)[0]["G"] for d in E.signed)]; d = {a: later.change(Xe[a] - m, 0., now, wait, part=a) for a, m in (("starts", 0.), ("sv", typical))}; Xe = Xe.assign(starts=(Xe.starts + d["starts"]).clip(0), sv=Xe.sv + d["sv"], gsae=Xe.gsae + 28 * d["sv"]); v = fitted.predict(Xe).clip(.05) ** 2
+        years = make_pipeline(StandardScaler(), Ridge(10)).fit(X, y).predict(Xe)
+    else:
+        E = E.assign(rank=[later.aged_rank(r, group(p), a, w) if w > 0 else r for r, p, a, w in zip(E["rank"], E.pos, now, wait)]); Xe = curve(E, pd.Series(True, E.index)); v = fitted.predict(Xe)
+        years = 1 + make_pipeline(StandardScaler(), PoissonRegressor(alpha=.03 * (y - 1).mean(), max_iter=3000)).fit(X, y - 1).predict(Xe)   # length shrinks by a share for each year of age, so it settles at one year instead of a straight line that misses there
+    return np.clip(v * E.ahead, FLOOR, MAX_SHARE * E.cap), years.clip(1, 8), E["rank"]
 
 
 def forward(goalie):
@@ -182,6 +197,17 @@ def held_out():
     S = signings(); S = S[S.pos != "G"]; last = S[S.summer == S.summer.max()]; out = []
     for _, i in GroupKFold(8).split(last, groups=last.player_id):
         E = last.iloc[i]; v, y, r = price(S[~S.player_id.isin(E.player_id)], E); out.append(E.assign(est=v, est_years=y, rank=r))
+    return pd.concat(out)
+
+
+def early(years, aging=True):
+    """Every deal priced from play measured this many years before he signed, without his own deals: does aging his play beat assuming it holds?"""
+    S = signings(); out = []
+    for goalie in (False, True):
+        T = S[S.pos.eq("G") == goalie]; E = T.assign(signed=[(pd.Timestamp(d) - pd.Timedelta(days=round(365.25 * years))).date().isoformat() for d in T.signed]); lead = (pd.to_datetime(T.start.astype(str) + "-07-01") - pd.to_datetime(T.signed)).dt.days.clip(0) / 365.25
+        E["wait"] = (years + lead) * aging; seen = {d: snapshot(d)[0] for d in E.signed.unique() if d >= "2022-06-30"}; E = E[[r.signed in seen and r.player_id in seen[r.signed][group(r.pos)].index for r in E.itertuples()]]
+        for _, i in GroupKFold(8).split(E, groups=E.player_id):
+            e = E.iloc[i]; v, y, r = price(T[~T.player_id.isin(e.player_id)], e); out.append(e.assign(est=v, est_years=y, rank=r))
     return pd.concat(out)
 
 
@@ -204,17 +230,23 @@ def above(v, floor, spread):
 
 
 def estimate(pid, pos, start, on=None, path=None):
-    """The model's price for a new deal starting July 1 of `start`, from his play before `on` and the cap path known then (default: now)."""
+    """The model's price for a new deal starting July 1 of `start`, from his play before `on` and the cap path known then (default: now).
+
+    With `on`, he signs that day. Without it he signs the day the deal starts, as 83% of deals on file were (stars often sign earlier), so his play is aged until then.
+    rank: where he is now. rank_then: where he should be when it starts. still: the chance he is in the league that season."""
+    signed_already = on is not None
     path = path or NOW; on = on or (dt.date.fromisoformat(str(CF.league()[0].date.max())) + dt.timedelta(1)).isoformat()
     S = signings(); S = S[S.pos.eq("G").eq(pos == "G") & (S.player_id != pid) & (S.signed < on)]   # never learns from his own deals or later ones
     f, cap = status(pid, pos, on, start), ceiling(start, path)
-    E = pd.DataFrame([dict(player_id=pid, pos=pos, signed=on, ahead=ahead(start, path), cap=cap, **f)])
-    P = [np.asarray(x, float) for x in price(S, E)]; v, y, r = (float(x[0]) for x in P); market = v; q = json.loads((HERE / "backtest.json").read_text())
+    wait = 0. if signed_already else max((pd.Timestamp(start, 7, 1) - pd.Timestamp(on)).days / 365.25, 0.)
+    E = pd.DataFrame([dict(player_id=pid, pos=pos, signed=on, start=start, wait=wait, ahead=ahead(start, path), cap=cap, **f)]); W = weights(S); r0 = int(ranks(W, on)[pid]); at = float(this_season(W, on)[group(pos)].get(pid, snapshot(on)[0]["G"].starts[pid] if pos == "G" else r0))
+    P = [np.asarray(x, float) for x in price(S, E)]; v, y, r = (float(x[0]) for x in P); market = v; w = None if signed_already else start - CF.CUR // 10000; q = json.loads((HERE / "backtest.json").read_text())
     no = turned_down(pid, start, on)
     if no is not None: v, y = min(above(v, no.aav, q["spread"]), MAX_SHARE * cap), max(y, no.years)   # the team has already offered that long
     years = int(np.clip(round(y), 1, MAX_YEARS if on >= NEW_CBA else 8)); t = q["bands"][band(pos, r, market)]
-    return dict(aav=float(v), years=years, share=float(v / cap), cap=cap, start=start, cap_known=start in path, cap_through=int(max(path)), rank=int(r), market=market, refused=None if no is None else float(no.aav),
-                age=f["age"], ufa=bool(f["ufa"]), deals=len(S), ufa_end=bool(f["age"] + years >= 27 or f["service"] + years >= 7), limit=bool(v > MAX_SHARE * cap - .01), miss=t["miss"], years_miss=t["years_miss"], tested=t["tested"], highest=t["highest"])
+    return dict(aav=float(v), years=years, share=float(v / cap), cap=cap, start=start, cap_known=start in path, cap_through=int(max(path)), rank=r0, rank_then=int(round(r)), market=market, refused=None if no is None else float(no.aav),
+                age=f["age"], ufa=bool(f["ufa"]), deals=len(S), ufa_end=bool(f["age"] + years >= 27 or f["service"] + years >= 7), limit=bool(v > MAX_SHARE * cap - .01), miss=t["miss"] * float(np.interp(wait, range(4), q["early"]["goalies" if pos == "G" else "skaters"])), far=wait > 3, years_miss=t["years_miss"], tested=t["tested"], highest=t["highest"],
+                still=1. if not w or w < 1 else float(later.still(later.spot(at, group(pos)) if pos != "G" else at, pos == "D", f["age"] - w + 1, w, goalie=pos == "G")))
 
 
 def contract(pid, pos, season):
@@ -253,7 +285,12 @@ def backtest():
             e = x.est - x.aav; bands[b] = dict(tested=len(x), miss=round(float(e.abs().mean()), 2), lean=round(float(e.mean()), 2), years_miss=round(float((x.est_years - x.years).abs().mean()), 1), highest=round(float(x.est.max()), 1))
             print(b, bands[b])
     f = every["skaters"]; r = np.log(f.aav / f.est)[f["rank"] <= f.group.map(TOP)]   # how far top players land from the price, for refused offers
-    (HERE / "backtest.json").write_text(json.dumps(dict(spread=round(float(np.sqrt((r ** 2).mean())), 3), bands=bands), indent=1) + "\n")
+    size = {}; off = lambda d: (d.est - d.aav).abs().groupby(d.pos.eq("G")).mean()
+    for k in range(4):                                                         # pricing a deal years before it is signed: how much bigger the miss gets
+        a, b = early(k), early(k, False); size[k] = off(a); print(f"measured {k} years early: skaters miss ${size[k][False]:.2f}M aged, ${off(b)[False]:.2f}M if his play is held; goalies ${size[k][True]:.2f}M, ${off(b)[True]:.2f}M")
+    grow = {n: [round(max(float(size[k][g] / size[0][g]), 1.), 2) for k in range(4)] for n, g in (("skaters", False), ("goalies", True))}
+    grow = {n: [max(v[:i + 1]) for i in range(4)] for n, v in grow.items()}
+    (HERE / "backtest.json").write_text(json.dumps(dict(spread=round(float(np.sqrt((r ** 2).mean())), 3), bands=bands, early=grow), indent=1) + "\n")
 
 
 if __name__ == "__main__":

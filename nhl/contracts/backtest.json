@@ -12,7 +12,7 @@
    "tested": 17,
    "miss": 2.05,
    "lean": 0.23,
-   "years_miss": 1.8,
+   "years_miss": 1.9,
    "highest": 22.7
   },
   "goalies $5M+": {
@@ -29,5 +29,19 @@
    "years_miss": 0.6,
    "highest": 4.5
   }
+ },
+ "early": {
+  "skaters": [
+   1.0,
+   1.2,
+   1.37,
+   1.5
+  ],
+  "goalies": [
+   1.0,
+   1.45,
+   1.6,
+   1.6
+  ]
  }
 }

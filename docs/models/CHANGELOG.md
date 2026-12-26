@@ -18,6 +18,13 @@ Format:
 
 ---
 
+## 2026-12-26 · NHL re-sign cost v2.3 -> v2.4 · PR 243
+- Change: a player's play is aged from today to the summer his next deal starts, skaters' deal length follows a Poisson curve in place of a straight line, and the card prints the chance he is still in the league: no price under 35%, the chance beside the price up to 65%. The typical miss grows with years until the deal. New data: every NHL season since 2005-06.
+- Why: Eric (Dec 26), on 4 x $7.55M for John Carlson at 38: "Not sure we're accurately assessing aging and likelyhood of when players retire."
+- Evidence: on real skater deals priced from play one, two and three years earlier, miss $1.41M -> $1.35M (gain [0.01, 0.10]), $1.67M -> $1.54M ([0.05, 0.22]), $1.98M -> $1.69M ([0.16, 0.43]). Length: 1.43 -> 1.31 years on left-out deals ([0.07, 0.18]); not proven on later summers alone (0.05 [-0.03, 0.13]). Odds of lasting: Brier 0.146 against 0.211 for everyone at that distance.
+  No proven price gain for goalies or $8M+ deals. Scripts: nhl/contracts/later.py --test and --odds, nhl/contracts/resign.py --backtest.
+- Posts affected: none. The on-demand player card reads it (private).
+
 ## 2026-12-26 · NHL re-sign cost v2.2 -> v2.3 · PR 243
 - Change: "Worth at 27" removed. The card's worth now comes from the player worth model (nhl/worth), capped at 20% of the cap wherever it prints. The price ("What we think he gets") is unchanged.
 - Why: Eric (Dec 25) asked for worth as its own model, and (Dec 26): "The cap max is ALWAYS 20% of the cap. No way should we ever state a player is worth > than that."

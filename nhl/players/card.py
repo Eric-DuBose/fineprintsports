@@ -40,7 +40,7 @@ CSS = f"""
 html,body{{width:1200px;background:{PAPER}}}
 body{{font-family:Inter,sans-serif;color:{INK};-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}}
 .page{{width:1200px;height:1600px;padding:16px 44px 14px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}}
-.who{{display:grid;grid-template-columns:auto auto 1fr auto;align-items:center;gap:14px}} .spot{{justify-self:center;display:grid;gap:14px;width:205px}} .spot>div{{border-top:3px solid {INK};padding-top:4px}}
+.who{{display:grid;grid-template-columns:auto auto 1fr auto;align-items:center;gap:14px}} .spot{{justify-self:center;display:grid;gap:14px;width:205px}} .spot.wide{{width:232px}} .spot b.out{{font-size:22px;line-height:1.35}} .spot>div{{border-top:3px solid {INK};padding-top:4px}}
 .spot .k{{font-size:14px;font-weight:700;white-space:nowrap}} .spot b{{display:block;font-size:27px;font-weight:800;letter-spacing:-.02em;line-height:1.1;white-space:nowrap}} .spot .t{{font-size:13px;font-weight:500;white-space:nowrap;line-height:1.25}} .who h1{{font-size:58px;line-height:1;font-weight:800;letter-spacing:-.025em;white-space:nowrap}}
 .who p{{font-size:17px;font-weight:500;margin-top:5px;white-space:nowrap}} .who p b{{font-weight:700}} .who.snug p{{font-size:16px}}
 .story{{border-top:3px double {INK};padding-top:12px}} .story b{{display:block;font-size:27px;font-weight:750;letter-spacing:-.012em;line-height:1.2}}
@@ -159,6 +159,13 @@ def deal(F):
     return f'<table class="deal{" tight" if len(cols) > 3 else ""}"><tr>{h}</tr>{b}</table>'
 
 
+# Players retire (Eric, Dec 26). OUT: on unseen earlier seasons, skaters given 20 to 35% lasted 32% of the time [26, 39], so under this no price prints. The later seasons
+# hold too few such players to confirm it (21 players, 49% [27, 71]). UNSURE: up to here the price prints with the chance beside it, since the replays could not tell those
+# players from a coin flip (nhl/contracts/later.py --odds).
+OUT, UNSURE = .35, .65
+gone = lambda m: m.get("still", 1) < OUT
+
+
 def spot(F):
     """The two numbers Eric wants at the top (Dec 25): what he is worth, and what we think he gets paid."""
     D = F["contract"]; m = D.get("model")
@@ -169,8 +176,9 @@ def spot(F):
         sub = "this season, the most a deal can pay" if w["at_max"] else "this season, the least a deal can pay" if w.get("at_min") else "this season"       # one number, no range, never above 20% of the cap (Eric, Dec 26)
         o += f'<div><div class="k">What he is worth</div><b>{w["printed"]}</b><div class="t">{sub}</div></div>'
     head = "Our price when he signed" if D["next"] else "What we think he gets"
-    o += f'<div><div class="k">{head}</div><b>{m["years"]} x ${m["aav"]:.2f}M</b><div class="t">{m["start"]} to {m["start"] + m["years"]}, {m["share"]:.1%} of cap</div></div>'
-    return f'<div class="spot">{o}</div>'
+    if gone(m): o += f'<div><div class="k">{head}</div><b class="out">Likely out of the NHL</b><div class="t">{max(m["still"], .01):.0%} chance he plays at {int(m["age"])}</div></div>'
+    else: o += f'<div><div class="k">{head}</div><b>{m["years"]} x ${m["aav"]:.2f}M</b><div class="t">{m["start"]} to {m["start"] + m["years"]}{f", {m['still']:.0%} chance he plays" if m.get("still", 1) < UNSURE else f", {m['share']:.1%} of cap"}</div></div>'
+    return f'<div class="spot{" wide" if "the most a" in o or "the least a" in o or "chance" in o else ""}">{o}</div>'
 
 
 def likes(F):
@@ -180,7 +188,8 @@ def likes(F):
     yr = CF.season_name(c[0]["season"] * 10000 + c[0]["season"] + 1)
     now = F["contract"]["cap_now"]; cur = CF.season_name(CF.CUR)
     rows = [("Deal he signed", [f'{x["years"]} x {money(x["aav"])}<i>from {x["start"]}</i>' for x in c]), (f"In {cur} dollars", [f"${x['share'] * now:.1f}M" for x in c])]
-    if yr != cur: rows.append((f"In {yr} dollars", [f"${x['today']:.1f}M" for x in c]))
+    m = F["contract"].get("model")
+    if yr != cur and not (m and gone(m)): rows.append((f"In {yr} dollars", [f"${x['today']:.1f}M" for x in c]))
     if any(x.get("worth") for x in c): rows.append(("Worth this season", [x.get("worth") or '<i class="none">no games</i>' for x in c]))
     o = '<tr><th>Players most like him</th>' + "".join(f'<th>{html.escape(x["name"].split(" ", 1)[-1])}</th>' for x in c) + "</tr>"
     o += "".join(f"<tr><td>{k}</td>" + "".join(f"<td>{v}</td>" for v in vs) + "</tr>" for k, vs in rows)      # each label once, down the left (Eric, Dec 26: the top was too busy)
@@ -312,15 +321,17 @@ def fine(F):
     if m:
         w = F.get("worth")
         if w and w["dollars"] is not None: o += "<b>What he is worth</b>: our estimate from his play" + (", held to the most a contract can pay," if w["at_max"] else "") + " and it could be off by several million dollars. "
-        o += f"<b>What we think he gets</b>: {'he was' if D['next'] else 'he ranks'} {ordinal(m['rank'])} among {g}, priced at his real age from {m['deals']} deals since 2024. Typical miss: ${m['miss']:.1f}M a year"
-        if not m.get("cap_known", True): far = f"Assumes he still plays like this in {m['start']}; that cap is projected. "
-        else: far = ""
-        if G and m["aav"] > m["highest"]: o += f", and no goalie price above {money(m['highest'])} has been tested"
+        if gone(m): o += f"<b>What we think he gets</b>: from how long players of his age, rank and position have lasted since 2005-06. He ranks {ordinal(m['rank'])} among {g} now. The chance ignores his contract"
+        else:
+            then = f", {ordinal(m['rank_then'])} by {m['start']} if he ages like others" if not D["next"] and not G and m["rank_then"] != m["rank"] else f", aged to {m['start']} the way others have" if not D["next"] and G else ""
+            o += f"<b>What we think he gets</b>: {'he was' if D['next'] else 'he ranks'} {ordinal(m['rank'])} among {g}{then}, priced from {m['deals']} deals since 2024. Typical miss: ${m['miss']:.1f}M a year" + (" or more" if m.get("far") else "") + (". The chance ignores his contract" if m.get("still", 1) < UNSURE else "")
+        far = "" if m.get("cap_known", True) or gone(m) else "That cap is projected. "
+        if G and not gone(m) and m["aav"] > m["highest"]: o += f", and no goalie price above {money(m['highest'])} has been tested"
         o += ". "
-        if m["refused"]: o += f"Raised from {money(round(m['market'], 1))} because he reportedly turned down ${m['refused']:g}M. "
-        if m["limit"]: o += "That is the league maximum. "
+        if m["refused"] and not gone(m): o += f"Raised from {money(round(m['market'], 1))} because he reportedly turned down ${m['refused']:g}M. "
+        if m["limit"] and not gone(m): o += "That is the league maximum. "
         o += far
-    if D["comps"]: o += "<b>Most like him</b>: closest in " + ("saves above expected and workload" if G else "scoring, chances and ice time") + " when they signed, each deal's share of the cap turned into dollars of other seasons. "
+    if D["comps"]: o += "<b>Most like him</b>: closest in " + ("saves above expected and workload" if G else "scoring, chances and ice time") + " when they signed, each deal repriced by share of the cap. "
     if F.get("role"): o += "<b>Role</b>: ice time and special-teams use, last 20 games. "
     return o + "<b>Expected goals</b>: what an average shooter scores on the same shots. Data: NHL. Contracts: news reports."
 
@@ -331,7 +342,7 @@ def page(F):
     car = "" if not C else f'Career: {C["wins"]} wins in {plural(C["gp"], "game")}' if G else f'Career: {plural(C["g"], "goal")}, {C["p"]:,} {"point" if C["p"] == 1 else "points"} in {C["gp"]:,} {"game" if C["gp"] == 1 else "games"}'
     num = f' No. {int(F["bio"]["number"])}' if F["bio"].get("number") else ""
     n = 1 + bool(F["contract"]["next"]) if F["contract"]["now"] else 0
-    name = html.escape(F["name"]); fs = min(58, int((960 - (0 if not n else 100 + n * 142) - (219 if spot(F) else 0)) / max(len(F["name"]) * .58, 1)))
+    name = html.escape(F["name"]); fs = min(58, int((960 - (0 if not n else 100 + n * 142) - (246 if "wide" in spot(F) else 219 if spot(F) else 0)) / max(len(F["name"]) * .58, 1)))
     c2 = second(F["team"]); sw = lambda col, a: f'<span class="sw" style="{tint(col, a)}"></span>'
     ph = lambda t, n="": f'<div class="ph"><h2>{t}</h2><em>{n}</em></div>'
     return f"""<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body><div class="page">
@@ -349,6 +360,7 @@ def page(F):
 <script>Promise.all([document.fonts.ready,...[...document.images].map(i=>i.decode().catch(()=>0))]).then(()=>{{const p=document.querySelector('.page'),k=[...p.children],bad=[];
 const need=k.reduce((s,e)=>s+e.getBoundingClientRect().height,0)+30;if(need>1600)bad.push('page is '+Math.round(need-1600)+' px too tall');document.body.dataset.room=Math.round(1600-need);
 for(const e of p.querySelectorAll('h1,h2,h3,p,td,.v,.r,.l,.s,.m,.n,.story b,.k,.x,h4,.key,.types span,th,.spot .k,.spot b,.spot .t')){{const b=e.getBoundingClientRect();if(b.right>1157||e.scrollWidth>e.clientWidth+1&&getComputedStyle(e).display!='inline')bad.push('cut off: '+e.textContent.slice(0,40))}}
+const w=[...document.querySelectorAll('.who>*')];w.forEach((e,i)=>{{const r=Math.max(...[e,...e.querySelectorAll('h1,b,.k,.t,td')].map(x=>x.getBoundingClientRect().right));if(w[i+1]&&r>w[i+1].getBoundingClientRect().left+1)bad.push('header overlaps: '+w[i+1].textContent.slice(0,30))}});
 for(const i of document.images)if(!i.naturalWidth)bad.push('missing logo');document.body.dataset.fit=bad.join(' | ')||'ok'}})</script></body></html>"""
 
 

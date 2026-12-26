@@ -133,7 +133,7 @@ def cards(d):
                    f'<span class="m"><i>{m["pos"]}</i><em style="background:{col[wn]}">{"◀ " if wn == W else ""}{abs(diff):.1f}{" ▶" if wn == L else ""}</em></span>'
                    f'<span style="color:{col[L]}"><b>{esc(b[0])}</b><small style="color:{INK}">{esc(b[1])}</small></span></div>')
         out.append(("matchups", mk(f'{head("The matchups")}<div style="display:flex;flex-direction:column;flex:1">{mu}</div>', "Edge in expected points added"),
-                    f"{final}. Position matchups. " + " ".join(f"{m['pos']}: {m[W][0]} against {m[L][0]}." for m in d["matchups"])))
+                    f"{final}. Position matchups. " + " ".join(f"{m['pos']}: {m[W][0]} ({m[W][1]}) against {m[L][0]} ({m[L][1]}), edge {nick[W] if m[W][2] > m[L][2] else nick[L]} by {abs(m[W][2] - m[L][2]):.1f}." for m in d["matchups"])))
     if d.get("units"):
         vb = "".join(f'<div class="vb"><div class="t"><span>{esc(u["label"])}</span><b style="color:{col[u["team"]]}">{u["value"]}</b></div>'
                      f'<div class="cap" style="font-size:16px;margin:0">{esc(u["note"])}</div>'
@@ -167,10 +167,11 @@ def from_recap(R):
     def play(r):
         name = lambda pid, fb: full(pid, "") or (R["nm_"](fb) if isinstance(fb, str) else "")
         qb = name(r.passer_player_id, r.passer_player_name); y = int(r.yards_gained) if r.yards_gained == r.yards_gained else 0
-        if r.interception == 1: s = f"{name(r.interception_player_id, None)} intercepted {qb}"
+        td = r.touchdown == 1
+        if r.interception == 1: s = f"{name(r.interception_player_id, None)} intercepted {qb}" + (" and returned it for a touchdown" if td else "")
         elif r.touchdown == 1 and r.pass_touchdown == 1: s = f"{qb} threw a {y}-yard touchdown pass to {name(r.receiver_player_id, r.receiver_player_name)}"
         elif r.touchdown == 1 and r.rush_touchdown == 1: s = f"{name(r.rusher_player_id, r.rusher_player_name)} ran {y} yards for a touchdown"
-        elif r.fumble_lost == 1: s = f"The {nick[r.posteam]} lost a fumble"
+        elif r.fumble_lost == 1: s = f"The {nick[r.posteam]} lost a fumble" + (", returned for a touchdown," if td else "")
         elif r.field_goal_attempt == 1: s = f"{name(r.kicker_player_id, r.kicker_player_name)} {'made' if r.field_goal_result == 'made' else 'missed'} a {int(r.kick_distance)}-yard field goal"
         elif r.down == 4 and r.play_type in ("pass", "run"): s = f"The {nick[r.posteam]} {'converted' if y >= r.ydstogo else 'were stopped on'} 4th and {int(r.ydstogo)}"
         elif r.sack == 1: s = f"{qb} was sacked"
@@ -183,7 +184,16 @@ def from_recap(R):
         sw, sl = (hs, as_) if home else (as_, hs)
         state = (f"the score tied {int(sw)}\u2011{int(sl)}" if sw == sl else f"the {nick[W]} up {int(sw)}\u2011{int(sl)}" if sw > sl else f"the {nick[L]} up {int(sl)}\u2011{int(sw)}")
         q = int(r.qtr); when = f"in the {ord_[q]} quarter" if q < 5 else "in overtime"
-        before = float(r.w); return {"text": f"{s} {when}, with {state}.", "short": short(R["ptitle"](r, True)), "when": f"Q{q} {r.time[1:] if r.time.startswith('0') else r.time}" if q < 5 else f"OT {r.time}",
+        text, tag = f"{s} {when}, with {state}.", ""
+        if td:   # the win chance after a touchdown already counts the try, so say how it went
+            t = g[(g.play_id > r.play_id) & ((g.two_point_attempt == 1) | (g.extra_point_attempt == 1))].head(1)
+            if len(t):
+                t = t.iloc[0]; club = nick[r.defteam if r.interception == 1 or r.fumble_lost == 1 else r.posteam]
+                if t.two_point_attempt == 1:
+                    ok = "ATTEMPT SUCCEEDS" in str(t.desc); tag = " + 2-pt" if ok else ""
+                    text += f" The {club} added the two-point conversion." if ok else f" The {club} missed the two-point try."
+                elif t.extra_point_result != "good": text += f" The {club} missed the extra point."
+        before = float(r.w); return {"text": text, "short": short(R["ptitle"](r, True)) + tag, "when": f"Q{q} {r.time[1:] if r.time.startswith('0') else r.time}" if q < 5 else f"OT {r.time}",
                                      "min": float(r.t) / 60, "before": before, "after": before + float(r.wa)}
 
     keyp = R["keyp"]; plays = [play(r) for _, r in keyp.iterrows()]

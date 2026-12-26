@@ -412,17 +412,17 @@ PLY["imp"] = CR.impact(PLY, CB)
 
 # ================================================================ BOX STATS per player
 def box(pid):
-    q = gp[(gp.passer_player_id == pid)]
     o = {}
-    allp = g[g.passer_player_id == pid]
+    g_ = g[g.two_point_attempt != 1]   # a two-point try is not an official attempt, catch or yard
+    allp = g_[g_.passer_player_id == pid]
     if len(allp):
         att = int(allp.pass_attempt.sum() - allp.sack.sum())
         o["pass"] = (int(allp.complete_pass.sum()), att, int(allp.passing_yards.fillna(0).sum()), int(allp.pass_touchdown.sum()), int(allp.interception.sum()), int(allp.sack.sum()))
-    ru = g[(g.rusher_player_id == pid) & (g.qb_kneel != 1)]
+    ru = g_[(g_.rusher_player_id == pid) & (g_.qb_kneel != 1)]
     if len(ru): o["rush"] = (int(ru.rush_attempt.sum()), int(ru.rushing_yards.fillna(0).sum()), int(ru.rush_touchdown.sum()))
-    rc = g[(g.receiver_player_id == pid) & (g.pass_attempt == 1)]
+    rc = g_[(g_.receiver_player_id == pid) & (g_.pass_attempt == 1)]
     if len(rc): o["rec"] = (int(rc.complete_pass.sum()), len(rc), int(rc.receiving_yards.fillna(0).sum()), int(rc.pass_touchdown.sum()))
-    fl = g[(g.fumble_lost == 1) & (g.fumbled_1_player_id == pid)]
+    fl = g_[(g_.fumble_lost == 1) & (g_.fumbled_1_player_id == pid)]
     if len(fl): o["fum"] = len(fl)
     return o
 def fmt_line(b, kind):
@@ -434,17 +434,22 @@ def fmt_line(b, kind):
         if s >= 4: parts.append(f"sacked {s}×")
         if b.get("fum"): parts.append(f"{b['fum']} fum")
     else:
-        if "rush" in b and b["rush"][0] >= 2: parts.append(f"{b['rush'][0]} carries, {b['rush'][1]} yds" + (f", {b['rush'][2]} TD" if b['rush'][2] else ""))
+        ru_ = [f"{b['rush'][0]} carries, {b['rush'][1]} yds" + (f", {b['rush'][2]} TD" if b['rush'][2] else "")] if "rush" in b and (b["rush"][0] >= 2 or b["rush"][2]) else []
+        lone = bool(ru_) and b["rush"][0] < 2   # a single scoring carry goes after the catches
+        if not lone: parts += ru_
         if "rec" in b: parts.append(f"{b['rec'][0]} rec, {b['rec'][2]} yds" + (f", {b['rec'][3]} TD" if b['rec'][3] else "") + (f" ({b['rec'][1]} tgt)" if kind in ("WR", "TE") else ""))
+        if lone: parts += ru_
         if b.get("fum"): parts.append(f"{b['fum']} fum")
     return " · ".join(parts) if parts else "—"
 def sum_box(ids):
-    tot = {"rec": [0, 0, 0, 0], "rush": [0, 0, 0]}
+    tot = {"rec": [0, 0, 0, 0], "rush": [0, 0, 0]}; fum = 0
     for i in ids:
-        b = box(i)
+        b = box(i); fum += b.get("fum", 0)
         for k in ("rec", "rush"):
             if k in b: tot[k] = [x + y for x, y in zip(tot[k], b[k])]
-    return {k: tuple(v) for k, v in tot.items() if v[0] or v[1]}
+    out = {k: tuple(v) for k, v in tot.items() if v[0] or v[1]}
+    if fum: out["fum"] = fum
+    return out
 
 # ================================================================ POSITION BATTLES (flexible groups)
 offp = PLY[PLY.side == "O"].copy()
@@ -515,6 +520,7 @@ def short(st):
     st = st.replace(" carries, ", " car, ")
     st = _re.sub(r" \((\d+) tgt\)", "", st)
     parts = [p_ for p_ in st.split(" · ") if p_]
+    if parts and parts[0].endswith(("sack", "sacks")): return " · ".join(parts)   # the defense line keeps every item
     fum = [p_ for p_ in parts if p_.endswith(" fum")]; parts = [p_ for p_ in parts if p_ not in fum]
     if not parts: return fum[0] if fum else "key plays"   # e.g. a returner whose only play has no line of its own
     return parts[0] + (" · " + parts[1] if len(parts) > 1 and len(parts[0]) + len(parts[1]) < 34 else "") + (" · " + fum[0] if fum else "")
@@ -523,6 +529,7 @@ PB = [f'<div class="tr th"><span></span><span class="r" style="color:{COL[WIN]}"
 for i, (posn, d) in enumerate(rows):
     a, b = d[WIN], d[LOSE]; diff = a[2] - b[2]; wn = WIN if diff > 0 else LOSE
     fit = lambda t: (t.split(' · ')[0] + (' · ' + t.split(' · ')[-1] if t.endswith(' fum') else '')) if len(t) > 23 else t
+    fit_ = fit; fit = lambda t: fit_(_re.sub(r" · \d+ 4th stops?$", "", t) if len(t) > 23 else t)
     fit0 = fit; fit = lambda t: fit0(t).replace(' yds', '') if len(fit0(t)) > 21 else fit0(t)
     # an interception and a lost fumble together are "2 TO": the line keeps every turnover and still fits the column
     fit1 = fit; fit = lambda t: _re.sub(r"(\d+) INT · (\d+) fum$", lambda m_: f"{int(m_[1]) + int(m_[2])} TO", fit1(t))

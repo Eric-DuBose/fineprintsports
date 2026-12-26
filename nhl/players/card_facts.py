@@ -244,7 +244,9 @@ def facts(who):
     sys.path.insert(0, str(ROOT / "nhl/contracts")); import resign   # here, because resign reads this module
     F["contract"] = resign.contract(pid, F["pos"], CUR // 10000)
     sys.path.insert(0, str(ROOT / "nhl/worth")); import worth
-    F["worth"] = worth.worth(pid) if pid in worth.tables()[0].index else None   # dollars is None for goalies: not ready (Model Reviewer)
+    his = lambda i: worth.worth(i) if i in worth.tables()[0].index else None
+    for c in F["contract"]["comps"]: c["worth"] = (his(c["id"]) or {}).get("printed")
+    F["worth"] = his(pid)   # dollars is None for goalies: not ready (Model Reviewer)
     F["zones_since"] = season_name(max(since[0], me.season.min()))
     F["last"] = []
     for r in last.itertuples():

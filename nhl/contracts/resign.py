@@ -157,7 +157,7 @@ def comparables(pid, pos, start, on=None, path=None, n=4):
     W = weights(S)[G]; S = with_rank(S, weights(S)); S = S[S.group == G].sort_values("signed").drop_duplicates("player_id", keep="last")
     Z = pd.DataFrame([snapshot(r.signed)[0][G].loc[r.player_id] for r in S.itertuples()], S.index); me = snapshot(on)[0][G].loc[pid]
     d = (((Z - me) * W) ** 2).sum(axis=1) ** .5; cap = ceiling(start, path)
-    return [dict(name=r.name, pos=r.pos, summer=int(r.summer), signed=int(r.signed[:4]), start=int(r.start), years=int(r.years), aav=float(r.aav), age=float(r.age), rank=int(r.rank),
+    return [dict(id=int(r.player_id), name=r.name, pos=r.pos, summer=int(r.summer), signed=int(r.signed[:4]), start=int(r.start), years=int(r.years), aav=float(r.aav), age=float(r.age), rank=int(r.rank),
                  share=float(r.aav / ceiling(r.start, PAST | NOW)), today=float(r.aav / ceiling(r.start, PAST | NOW) * cap), season=start) for r in S.loc[d.nsmallest(n).index].itertuples(index=False)]
 
 

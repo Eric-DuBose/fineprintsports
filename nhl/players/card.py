@@ -176,14 +176,15 @@ def likes(F):
     if not c: return ""
     yr = CF.season_name(c[0]["season"] * 10000 + c[0]["season"] + 1)
     now = F["contract"]["cap_now"]; cur = CF.season_name(CF.CUR)
-    when = f"{cur} and {yr}" if yr != cur else cur
-    o = (f'<div><div class="k"><b>Players most like him</b></div><div class="t">Age and share of cap at signing,</div><div class="t">the deal he signed, and what</div>'
-         f'<div class="t">that share of the cap is worth</div><div class="t">in {when}</div></div>')
+    o = ('<div><div class="k"><b>Players most like him</b></div><div class="t">Age and share of cap at signing,</div><div class="t">his deal and the year it starts,</div>'
+         '<div class="t">that share of the cap in other</div>' + ('<div class="t">years, and what he is worth now</div></div>' if any(x.get("worth") for x in c) else '<div class="t">years</div></div>'))
     for x in c:
         last = x["name"].split(" ", 1)[-1]; size = min(14, 188 / (.49 * (len(last) + 18)))
-        rows = [(f"Signed {x['signed']}", money(x["aav"])), (f"{cur} value", f"${x['share'] * now:.1f}M")] + ([(f"{yr} value", f"${x['today']:.1f}M")] if yr != cur else [])
+        deal = lambda v: f"{x['years']} x {v}"
+        rows = [(f"Starts {x['start']}", deal(money(x["aav"]))), (f"{cur} dollars", deal(f"${x['share'] * now:.1f}M"))] + ([(f"{yr} dollars", deal(f"${x['today']:.1f}M"))] if yr != cur else [])
+        if x.get("worth"): rows.append(("Worth this season", x["worth"]))
         o += (f'<div><div class="k" style="font-size:{size:.1f}px"><b>{html.escape(last)}</b>, {int(x["age"])}, {x["share"]:.1%} of cap</div>'
-              + "".join(f'<div class="r"><span>{k}</span><b>{x["years"]} x {v}</b></div>' for k, v in rows) + '</div>')
+              + "".join(f'<div class="r"><span>{k}</span><b>{v}</b></div>' for k, v in rows) + '</div>')
     return f'<div class="like">{o}</div>'
 
 

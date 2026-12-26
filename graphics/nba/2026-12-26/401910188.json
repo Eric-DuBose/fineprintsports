@@ -1,0 +1,172 @@
+{
+ "text": "Hornets 111, Hawks 107\n\nCharlotte had a 15% chance with 4:52 left in the first quarter. Naz Reid finished with 31 points and 10 rebounds.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #HiveMentality #TrueToAtlanta",
+ "alt": "The Fine Print NBA recap: Hornets 111, Hawks 107. Win-chance chart with the biggest swings, how rare the game was this season, how often each team wins with average shooting, how rare the game was, a court map of where the points came from, and each team's rotation. Charlotte trailed by 9 with 4:52 left in the first, when our model gave it a 15% chance. Naz Reid had 31 points and 10 rebounds in the 111-107 win.",
+ "gotn": false,
+ "facts": {
+  "game": "401910188",
+  "date": "2026-12-26",
+  "score": {
+   "ATL": 107,
+   "CHA": 111
+  },
+  "pregame_home": 0.69,
+  "pregame_margin_home": 6,
+  "pregame_injuries": {
+   "ATL": [
+    [
+     "Jalen Johnson",
+     "out",
+     2
+    ],
+    [
+     "CJ McCollum",
+     "out",
+     1
+    ]
+   ],
+   "CHA": [
+    [
+     "Coby White",
+     "out",
+     1
+    ],
+    [
+     "Moussa Diabate",
+     "out",
+     1
+    ],
+    [
+     "Kon Knueppel",
+     "out",
+     1
+    ],
+    [
+     "Grayson Allen",
+     "day-to-day",
+     1
+    ]
+   ]
+  },
+  "low": [
+   0.14520981248922105,
+   "Q1 4:52",
+   9
+  ],
+  "swings": [
+   [
+    "Q4 3:20",
+    "Brandon Miller makes 25-foot three point jumper (Christian Anderson assists)",
+    -0.158
+   ],
+   [
+    "Q4 1:10",
+    "Naz Reid makes 11-foot driving floating jump shot (Grant Williams assists)",
+    -0.118
+   ],
+   [
+    "Q4 0:30",
+    "Brandon Miller lost ball turnover",
+    0.135
+   ],
+   [
+    "Q4 0:10",
+    "Onyeka Okongwu lost ball turnover (Sion James steals)",
+    -0.206
+   ],
+   [
+    "Q4 0:10",
+    "Onyeka Okongwu personal take foul",
+    -0.13
+   ]
+  ],
+  "four_factors": {
+   "efg": 12.821535458863412,
+   "tovr": -10.86674314187964,
+   "orbr": -1.4919245469040918,
+   "ftr": 2.0327247127536436
+  },
+  "fine_print_margin": {
+   "team": "ATL",
+   "points": 10.9
+  },
+  "luck3": {
+   "ATL": -9.51082565607835,
+   "CHA": 11.48917434392165
+  },
+  "luckft": {
+   "ATL": 0.961027466203177,
+   "CHA": 0.9795040291980701
+  },
+  "win": "CHA",
+  "lose": "ATL",
+  "how_rare": {
+   "p_low": "Hornets down 9 with 4:52 left in the first, their biggest deficit.",
+   "p_late": "3 lead changes in the last 5 minutes. Hornets ahead for good with 1:10 left in the fourth.",
+   "p_big": "Onyeka Okongwu committed a lost ball turnover with 0:10 left in the fourth. Hornets: 64% to 85%.",
+   "p_swing": "21 lead changes and 10 ties. Hornets led for 20 of 48 minutes."
+  },
+  "nick": {
+   "ATL": "Hawks",
+   "CHA": "Hornets"
+  },
+  "gotn": false,
+  "records": {
+   "ATL": "18-12",
+   "CHA": "12-18"
+  },
+  "line_scores": {
+   "ATL": "37|29|23|18",
+   "CHA": "36|26|30|19"
+  },
+  "biggest_runs": [
+   "10-0 CHA Q1 1:21 to Q2 11:38",
+   "8-0 ATL Q2 4:02 to Q2 2:12",
+   "7-0 CHA Q3 10:02 to Q3 8:27"
+  ],
+  "cold_spells": {
+   "ATL": [
+    6,
+    "Q1 1:08",
+    "Q2 10:10"
+   ],
+   "CHA": [
+    5,
+    "Q2 0:38",
+    "Q3 11:04"
+   ]
+  },
+  "expected_points": {
+   "ATL": 107.2,
+   "CHA": 96.2
+  },
+  "rarity_top_pct": {
+   "p_low": 20.5,
+   "p_late": 8.3,
+   "p_big": 13.8,
+   "p_swing": 4.4
+  },
+  "deck": "Charlotte trailed by 9 with 4:52 left in the first, when our model gave it a 15% chance. Naz Reid had 31 points and 10 rebounds in the 111-107 win.",
+  "kicker": "Okongwu turned it over with 11 seconds left"
+ },
+ "headline": "Hornets 111, Hawks 107",
+ "png": "NBA Recap CHA at ATL.png",
+ "status": "auto",
+ "cards": [
+  {
+   "png": "cards/401910188_1.png",
+   "alt": "Hornets 111, Hawks 107. Charlotte trailed by 9 with 4:52 left in the first, when our model gave it a 15% chance. Naz Reid had 31 points and 10 rebounds in the 111-107 win. Win chance by minute, Hornets low 15%. Deserved to win: 80% Hawks, if both teams shot at average rates. Expected: Hawks by 11. Final: Hornets by 4. Best games: Dyson Daniels 22 pts, 14 reb, 4 ast; Naz Reid 31 pts, 10 reb, 3 ast; Onyeka Okongwu 29 pts, 8 reb, 3 ast."
+  },
+  {
+   "png": "cards/401910188_2.png",
+   "alt": "Hornets 111, Hawks 107. Court map of where the points came from. Hornets: at the rim 16, other twos 30, corner threes 15, other threes 36, free throws 14. Hawks: at the rim 40, other twos 28, corner threes 6, other threes 24, free throws 9."
+  },
+  {
+   "png": "cards/401910188_3.png",
+   "alt": "Hornets 111, Hawks 107. The four biggest swings, with the Hornets win chance before and after: Q4 3:20, Brandon Miller makes a 25-foot three, 50% to 65%; Q4 0:30, Brandon Miller lost ball turnover, 71% to 57%; Q4 0:10, Onyeka Okongwu lost ball turnover (Sion James steals), 64% to 85%; Q4 0:10, Onyeka Okongwu personal take foul, 85% to 98%."
+  },
+  {
+   "png": "cards/401910188_4.png",
+   "alt": "Hornets 111, Hawks 107. Deserved to win: 80% Hawks, if both teams shot at average rates. Expected: Hawks by 11. Final: Hornets by 4. Expected points: Hornets 96, Hawks 107. 15-point shooting swing to the Hornets, bigger than in 75% of games."
+  }
+ ]
+}

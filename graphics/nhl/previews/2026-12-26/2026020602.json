@@ -1,0 +1,67 @@
+{
+ "game_id": 2026020602,
+ "date": "2026-12-26",
+ "game": "NYI@BOS",
+ "platforms": [
+  "bluesky"
+ ],
+ "start_utc": "2026-12-27 00:00:00+00:00",
+ "gotn": false,
+ "posts": [
+  {
+   "png": "out/preview/2026-12-26_NYI_at_BOS/cards/pick_1.png",
+   "alt": "NY Islanders 18-12-7 at Boston 19-17-1. Modeled winner: Boston, 56.9%. Projected final, one simulated game our pick wins: Boston 2-1. Grid of every final score per 100 simulated games.",
+   "text": "Islanders at Bruins, 7 PM ET at TD Garden. Boston has lost 4 straight and given up 19 goals in those games. The Islanders have won 4 of 5, including a 5-2 win over the Bruins on Tuesday.\n#Isles #NHLBruins #NHL",
+   "text_bsky": "Islanders at Bruins, 7 PM ET at TD Garden. Boston has lost 4 straight and given up 19 goals in those games. The Islanders have won 4 of 5, including a 5-2 win over the Bruins on Tuesday.\n#Isles #NHLBruins #NHL",
+   "more": [
+    [
+     "out/preview/2026-12-26_NYI_at_BOS/cards/little_1.png",
+     "This season, NY Islanders then Boston, with league rank. Shorthanded goals: 7 (1st), 0 (29th); Shorthanded goals allowed: 2 (9th), 5 (26th); Games scoring first: 22 of 37 (7th), 16 of 37 (24th); Time spent trailing: 26% (6th), 40% (25th); Wins after trailing: 5 (27th), 10 (5th); 3rd-period goal margin: -2 (18th), +13 (3rd); Margin, first 5 minutes: +1 (13th), -3 (24th); Record after a loss: 12-3-4 (4th), 8-9-0 (24th)."
+    ],
+    [
+     "out/preview/2026-12-26_NYI_at_BOS/cards/ladder_1.png",
+     "League rank of 32, NY Islanders then Boston. Shots: 48.8% (21st), 49.3% (18th); Chances: 48.7% (20th), 50.2% (15th); Best chances: 51.5% (13th), 52.0% (11th); Goals: 52.6% (11th), 51.3% (15th); Power play: 17.5% (28th), 24.3% (13th); Penalty kill: 80.2% (9th), 77.9% (16th); Goals saved: +26.0 (1st), +6.2 (9th)."
+    ],
+    [
+     "out/preview/2026-12-26_NYI_at_BOS/cards/goalies_1.png",
+     "The goalies. Expected starters, not confirmed. Ilya Sorokin, NY Islanders: save percentage 0.918, +17.3 goals saved vs. expected (2nd of 64), +8.1 over the last 10 games. Jeremy Swayman, Boston: save percentage 0.883, -2.3 goals saved vs. expected (40th of 64), -8.5 over the last 10 games."
+    ]
+   ]
+  }
+ ],
+ "built_utc": "2026-12-26T21:38:02.547229+00:00",
+ "status": "auto",
+ "needs_review": [],
+ "facts": {
+  "pick": "BOS 57%",
+  "final": "2-1",
+  "model": "v3.1"
+ },
+ "copy": {
+  "day": "Sat Dec 26",
+  "when": "Tonight · 7:00 PM ET · Boston · ESPN+",
+  "headline_card": "Boston gave up 19 goals in its last 4 games",
+  "v2_pick_line": "All 4 were losses, the latest 5-2 to the Islanders on Tuesday. New York is 4 points ahead of Boston.",
+  "little_keys": [
+   "shg_for",
+   "shg_against",
+   "first_goal_pct",
+   "trail_pct",
+   "comeback_wins",
+   "p3_diff",
+   "first5_diff",
+   "after_loss"
+  ],
+  "v2_little_title": "Islanders have 7 shorthanded goals, Boston 0",
+  "v2_little_line": "Boston has also allowed 5 of them. The Islanders score first more often, in 22 of 37 games to Boston's 16.",
+  "v2_ladder_title": "Goaltending is carrying the Islanders",
+  "v2_ladder_line": "Their goalies have saved 26 more goals than average, 1st in the NHL. At 5-on-5, New York is only 20th in share of chances.",
+  "v2_goalies_title": "Sorokin is at .918 this season, Swayman .883",
+  "post": {
+   "text": "Islanders at Bruins, 7 PM ET at TD Garden. Boston has lost 4 straight and given up 19 goals in those games. The Islanders have won 4 of 5, including a 5-2 win over the Bruins on Tuesday.",
+   "text_bsky": "Islanders at Bruins, 7 PM ET at TD Garden. Boston has lost 4 straight and given up 19 goals in those games. The Islanders have won 4 of 5, including a 5-2 win over the Bruins on Tuesday."
+  },
+  "hashtags": "#Isles #NHLBruins",
+  "written_by": "claude-sonnet-5-6"
+ }
+}

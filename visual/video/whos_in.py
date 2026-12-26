@@ -6,14 +6,14 @@
 Writes <out>.mp4 (1080x1920, 30 fps, silent track) and <out>-stills/. Every number comes from the standings CSV, and main()
 refuses to render if the story the scenes tell isn't true in that file. Scene lengths are in SCENES: match them to the voice take.
 """
-import argparse, base64, datetime as dt, json, pathlib, subprocess, sys, tempfile
+import argparse, base64, datetime as dt, json, pathlib, sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 import build, logo_ink   # noqa: E402
 from brand import mark, wordmark_font, INK, PAPER, RED   # noqa: E402
+from visual.video.film import film, shoot   # noqa: E402
 
-FPS = 30
 SCENES = [("claim", 5.0), ("why", 8.0), ("rule", 9.0), ("swap", 4.5), ("ask", 3.5)]
 NICK = {"NYR": "Rangers", "NYI": "Islanders", "ANA": "Ducks", "SJS": "Sharks"}
 ROW = 62   # table row pitch, CSS px; the playoff line sits in a wider gap after third place
@@ -128,26 +128,6 @@ def page(divs, u, d, through):
             f'<span>Who’s Really In?</span></div>{body}<div class="ft">{foot}</div><script>{JS % (data, ROW)}</script></body>')
 
 
-NODE = """
-const {chromium}=require('playwright');const fs=require('fs');const [,,html,dir,times]=process.argv;
-(async()=>{const T=JSON.parse(fs.readFileSync(times)),N=Math.min(3,T.length);
-await Promise.all([...Array(N).keys()].map(async w=>{const b=await chromium.launch();
-const p=await b.newPage({viewport:{width:540,height:960},deviceScaleFactor:2});
-await p.goto('file://'+html);await p.evaluate(()=>document.fonts.ready);
-for(let i=w;i<T.length;i+=N){await p.evaluate(t=>seek(t),T[i]);
- await p.screenshot({path:dir+'/'+String(i).padStart(5,'0')+'.jpg',type:'jpeg',quality:95});}
-await b.close()}))})().catch(e=>{console.error(e);process.exit(1)});
-"""
-
-
-def shoot(html, times, folder):
-    folder.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory() as td:
-        td = pathlib.Path(td)
-        (td / "p.html").write_text(html); (td / "t.json").write_text(json.dumps(times)); (td / "s.js").write_text(NODE)
-        subprocess.run(["node", td / "s.js", td / "p.html", folder.resolve(), td / "t.json"], check=True)
-
-
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("csv"); ap.add_argument("--up", required=True); ap.add_argument("--down", required=True)
@@ -163,12 +143,7 @@ def main(argv=None):
     if a.stills:
         shoot(html, [0, 2, 12.5, 21.5, 22.4, 23.1, 26, 29.5], out.with_name(out.name + "-stills"))
         return
-    with tempfile.TemporaryDirectory() as td:
-        shoot(html, [i / FPS for i in range(round(total * FPS))], pathlib.Path(td))
-        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS), "-i", f"{td}/%05d.jpg", "-f", "lavfi", "-i",
-                        "anullsrc=r=48000:cl=stereo", "-shortest", "-vf", "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p",
-                        "-c:v", "libx264", "-crf", "17", "-preset", "medium", "-colorspace", "bt709", "-color_primaries", "bt709",
-                        "-color_trc", "bt709", "-c:a", "aac", "-movflags", "+faststart", out.with_suffix(".mp4")], check=True)
+    film(html, total, out.with_suffix(".mp4"))
     print("wrote", out.with_suffix(".mp4"))
 
 

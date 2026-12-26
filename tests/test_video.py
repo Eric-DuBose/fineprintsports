@@ -24,3 +24,19 @@ def test_page_carries_the_numbers():
     for s in ("19 wins", "18 wins", 'data-n="18"', 'data-n="12"', "Through Dec 24. Rangers 38 games, Islanders 37."):
         assert s in html
     assert html.count("<i>+1</i>") == 10
+
+
+def test_upset_rate_counts_only_real_upsets():
+    from visual.video import upset_rate as r
+    # A wins five, B loses five, then B beats A: one counted game, one upset. A tie or equal records never count.
+    gs = [(f"2026-01-0{i}", "A", 2, "C", 1) for i in range(1, 6)] + [(f"2026-01-0{i}", "D", 2, "B", 1) for i in range(1, 6)]
+    gs += [("2026-01-08", "A", 1, "B", 3), ("2026-01-09", "C", 1, "B", 1)]
+    lost, n, log, rec = r.tally(sorted(gs))
+    assert (lost, n) == (1, 1) and log[0][1:5] == ("A", "B", 1, 3)
+    assert rec["A"] == [5, 1, 0] and rec["B"] == [1, 5, 1]
+
+
+def test_hockey_records_split_overtime_losses():
+    from visual.video import upset_rate as r
+    assert r.nhl_record("CAR", "2026-10-18") == (7, 1, 1)
+    assert r.nhl_record("CGY", "2026-10-18") == (1, 6, 0)

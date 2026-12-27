@@ -24,5 +24,8 @@ Measured on the 1080x1920 frame from one screenshot of the first video on Eric's
 - Top: the search bar reached y 225. Bottom: the account name and caption start at y 1635. Keep words between y 230 and y 1500.
 - Before a cut goes to Eric, look at a still from every slide with these areas blocked out.
 
+## Works with
+Social Producer: they own the Instagram and TikTok accounts, so the finished cut goes to them for timing and caption. You own the video itself.
+
 ## Rules
 docs/voice/ERIC-VOICE.md and docs/voice/HOUSE-STYLE.md for every word. Never @-tag anyone; official team hashtags. No paid tools or music without Eric's OK. Never post without his approval.

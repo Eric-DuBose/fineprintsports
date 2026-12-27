@@ -1,6 +1,6 @@
 # The Fine Print: growth and money plan (Dec 8, 2026)
 
-Owner: Strategist. Inputs: Social Producer, Growth and Partnerships, Finance Manager. Eric decides everything.
+Owner: Strategist. Inputs: Social Producer, Finance Manager. Eric decides everything.
 Numbers marked (est.) are planning ranges from public benchmarks, not promises. Re-check each at the monthly close.
 
 ## The one idea

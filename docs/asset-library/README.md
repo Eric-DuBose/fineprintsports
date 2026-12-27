@@ -69,14 +69,14 @@ written from it by `python scripts/assets.py readme`, so don't edit the tables b
 | G-049 | NFL Halftime Review | NFL | shelved | NFL Desk Editor |  |  |
 | G-050 | NFL How They Play | NFL | shelved | NFL Desk Editor |  |  |
 | G-051 | Denver Close Games | NFL | one-off | NFL Desk Editor |  |  |
-| G-052 | NFL Power Rankings | NFL | substack | No owner yet |  |  |
-| G-053 | NFL Team Card | NFL | substack | No owner yet |  |  |
-| G-054 | NFL Luck Ledger | NFL | substack | No owner yet |  |  |
-| G-055 | Denver Game by Game | NFL | substack | No owner yet |  |  |
+| G-052 | NFL Power Rankings | NFL | substack | Editor-in-Chief |  |  |
+| G-053 | NFL Team Card | NFL | substack | Editor-in-Chief |  |  |
+| G-054 | NFL Luck Ledger | NFL | substack | Editor-in-Chief |  |  |
+| G-055 | Denver Game by Game | NFL | substack | Editor-in-Chief |  |  |
 | G-056 | NHL Calibration | NHL | on call | Statistician |  |  |
 | G-057 | NBA Calibration | NBA | on call | Statistician |  |  |
 | G-058 | NFL Calibration | NFL | on call | Statistician |  |  |
-| G-059 | Army-Navy Preview | All | archived | No owner yet |  |  |
+| G-059 | Army-Navy Preview | All | archived | Art Director |  |  |
 | G-060 | NHL Phone Preview 1 | NHL | phone test | NHL Desk Editor | `visual/phone/nhl_preview.py` |  |
 | G-061 | NHL Phone Preview 2 | NHL | phone test | NHL Desk Editor | `visual/phone/nhl_preview.py` |  |
 | G-062 | NHL Phone Recap 1 | NHL | phone test | NHL Desk Editor |  |  |
@@ -117,8 +117,8 @@ written from it by `python scripts/assets.py readme`, so don't edit the tables b
 | G-097 | NHL Worth-a-Post alert card | NHL | live, for you only | NHL Desk Editor | `nhl/game/talk.py` |  |
 | G-098 | NHL Live xG look-in cards | NHL | on call | NHL Desk Editor | project files: live-xg/ |  |
 | G-099 | NHL Christmas Wishes (five cards) | NHL | one-off | NHL Desk Editor | project files: nhl-christmas-wishes/ |  |
-| G-100 | NHL Season Grade scorecards (32 teams) | NHL | one-off | No owner yet | project files: nhl-christmas-wishes/scorecards/ |  |
-| G-101 | NBA Christmas Wishes graphic | NBA | one-off | No owner yet | project files: substack/nba-xmas/ |  |
+| G-100 | NHL Season Grade scorecards (32 teams) | NHL | one-off | Editor-in-Chief | project files: nhl-christmas-wishes/scorecards/ |  |
+| G-101 | NBA Christmas Wishes graphic | NBA | one-off | Editor-in-Chief | project files: substack/nba-xmas/ |  |
 | G-102 | NHL Most One-Sided Games card | NHL | one-off | NHL Desk Editor | project files: nhl-lopsided-2026-12-26/ |  |
 | G-103 | Season Record card: you vs the model | NFL | one-off | NFL Desk Editor | project files: season-image/ |  |
 | G-104 | NHL player value comparison figures | NHL | on call | Analyst | project files: player-cards/ |  |
@@ -138,19 +138,19 @@ written from it by `python scripts/assets.py readme`, so don't edit the tables b
 
 | No. | Name | Sport | Status | Owner | Where | Locked |
 |---|---|---|---|---|---|---|
-| A-001 | Welcome post | All | published | No owner yet | project files: substack/issue-0-welcome.md |  |
-| A-002 | How I rank NFL teams | NFL | published | No owner yet | project files: substack/how-i-rank.md |  |
-| A-003 | Who's real? NFL power rankings (issue 1) | NFL | published | No owner yet | project files: substack/issue-1-power-rankings.md |  |
-| A-004 | NFL Luck Ledger draft | NFL | unused draft | No owner yet | project files: substack/issue-1-luck-ledger.md |  |
-| A-005 | Christmas Day decides the AFC | NFL | published | No owner yet | project files: substack/nfl-wk16/ |  |
-| A-006 | NHL Christmas wishes: Atlantic | NHL | scheduled for Dec 25 | No owner yet | project files: nhl-christmas-wishes/four-parts/ |  |
-| A-007 | NHL Christmas wishes: Metropolitan | NHL | scheduled for Dec 25 | No owner yet | project files: nhl-christmas-wishes/four-parts/ |  |
-| A-008 | NHL Christmas wishes: Central | NHL | scheduled for Dec 25 | No owner yet | project files: nhl-christmas-wishes/four-parts/ |  |
-| A-009 | NHL Christmas wishes: Pacific | NHL | scheduled for Dec 25 | No owner yet | project files: nhl-christmas-wishes/four-parts/ |  |
-| A-010 | NBA Christmas wishes | NBA | draft, publishing not confirmed | No owner yet | project files: substack/nba-xmas/article.md |  |
-| A-011 | NFL Week 17 article | NFL | due Wed Dec 30 | No owner yet |  |  |
-| A-012 | NHL East article | NHL | on hold | No owner yet | project files: substack/nhl-wk1/ |  |
-| A-013 | NBA team report article | NBA | on hold until mid-January | No owner yet |  |  |
+| A-001 | Welcome post | All | published | Editor-in-Chief | project files: substack/issue-0-welcome.md |  |
+| A-002 | How I rank NFL teams | NFL | published | Editor-in-Chief | project files: substack/how-i-rank.md |  |
+| A-003 | Who's real? NFL power rankings (issue 1) | NFL | published | Editor-in-Chief | project files: substack/issue-1-power-rankings.md |  |
+| A-004 | NFL Luck Ledger draft | NFL | unused draft | Editor-in-Chief | project files: substack/issue-1-luck-ledger.md |  |
+| A-005 | Christmas Day decides the AFC | NFL | published | Editor-in-Chief | project files: substack/nfl-wk16/ |  |
+| A-006 | NHL Christmas wishes: Atlantic | NHL | scheduled for Dec 25 | Editor-in-Chief | project files: nhl-christmas-wishes/four-parts/ |  |
+| A-007 | NHL Christmas wishes: Metropolitan | NHL | scheduled for Dec 25 | Editor-in-Chief | project files: nhl-christmas-wishes/four-parts/ |  |
+| A-008 | NHL Christmas wishes: Central | NHL | scheduled for Dec 25 | Editor-in-Chief | project files: nhl-christmas-wishes/four-parts/ |  |
+| A-009 | NHL Christmas wishes: Pacific | NHL | scheduled for Dec 25 | Editor-in-Chief | project files: nhl-christmas-wishes/four-parts/ |  |
+| A-010 | NBA Christmas wishes | NBA | draft, publishing not confirmed | Editor-in-Chief | project files: substack/nba-xmas/article.md |  |
+| A-011 | NFL Week 17 article | NFL | due Wed Dec 30 | Editor-in-Chief |  |  |
+| A-012 | NHL East article | NHL | on hold | Editor-in-Chief | project files: substack/nhl-wk1/ |  |
+| A-013 | NBA team report article | NBA | on hold until mid-January | Editor-in-Chief |  |  |
 
 ## Models
 
@@ -253,11 +253,12 @@ written from it by `python scripts/assets.py readme`, so don't edit the tables b
 | D-022 | X vs Bluesky vs Instagram | All | reference | Strategist | private page |  |
 | D-023 | X engagement plan | All | current | Social Producer | private page |  |
 | D-024 | Asking better questions (two-week practice) | All | current | Social Producer | private page |  |
-| D-025 | Instagram and TikTok launch plan | All | reference | No owner yet | private page |  |
-| D-026 | Instagram and TikTok content plan | All | current | No owner yet | private page |  |
+| D-025 | Instagram and TikTok launch plan | All | reference | Social Producer | private page |  |
+| D-026 | Instagram and TikTok content plan | All | current | Social Producer | private page |  |
 | D-027 | Game of the Night test plan | All | current | Social Producer | private page |  |
 | D-028 | Model versions: post lookup | All | current | Statistician | private page |  |
 | D-029 | How our win chances hold up | All | reference | Statistician | private page |  |
 | D-030 | NHL phone-first mockups | All | reference | Visual Editor | private page |  |
 | D-031 | NBA phone-first mockups | All | reference | Visual Editor | private page |  |
 | D-032 | NFL phone-first mockups | All | reference | Visual Editor | private page |  |
+| D-033 | Org map | All | live | Chief of Staff | project files |  |

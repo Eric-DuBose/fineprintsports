@@ -1,0 +1,12 @@
+{
+  "x": "https://x.com/i/status/2137020513117470796",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5mmzl56ad2z",
+  "updated_at": "2026-12-27T02:59:32.596217+00:00",
+  "copy_editor": {
+    "verdict": "PASS",
+    "problems": [],
+    "before": "Jets 3, Wild 2\n\nMinnesota was a 70% pregame pick and had more shots. Open the graphic to see where Winnipeg's better chances came from.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #GoJetsGo #MNWild",
+    "after": "Jets 3, Wild 2\n\nMinnesota was a 70% pregame pick and had more shots. Open the graphic to see where Winnipeg's better chances came from.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #GoJetsGo #MNWild",
+    "model": "claude-sonnet-5-6"
+  }
+}

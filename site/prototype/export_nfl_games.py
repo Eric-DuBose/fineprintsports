@@ -71,6 +71,8 @@ for gid in wk.game_id:
     drives = [dict(team=d.team, t0=r(d.t0, 0), t1=r(d.t1, 0), res=d.res, code=c) for d, c in zip(dr.itertuples(), M["DR_LABELS"])]
     rare = []
     for lab, share, vals, v, low, sent in M["cands"]:
+        if vals is None:   # "A TIE" is a count, not a measurement: there is no spread of values to draw
+            continue
         lo, hi = np.percentile(vals, 1), np.percentile(vals, 99)
         h_, e_ = np.histogram(np.clip(vals, lo, hi), bins=40, range=(lo, hi))
         rare.append(dict(label=lab, share=r(share), value=r(v), low_rare=bool(low), text=sent, hist=h_.tolist(), lo=r(lo), hi=r(hi), n=len(vals)))

@@ -1,3 +1,12 @@
 {
-  "x": "by hand (Eric)"
+  "x": "by hand (Eric)",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5oob3tvot2v",
+  "updated_at": "2026-12-27T22:26:58.159762+00:00",
+  "copy_editor": {
+    "verdict": "APPROVED",
+    "problems": [],
+    "before": "The 1 PM games are final and the same 14 teams are still in the NFL playoff field. The Browns lost 23-20 in overtime in Baltimore, and our odds of them making it fell from 42% to 35%. The Broncos clinched a spot.\n\n#NFL #DawgPound #BroncosCountry",
+    "after": "The 1 PM games are final and the same 14 teams are still in the NFL playoff field. The Browns lost 23-20 in overtime in Baltimore, and our odds of them making it fell from 42% to 35%. The Broncos clinched a spot.\n\n#NFL #DawgPound #BroncosCountry",
+    "model": null
+  }
 }

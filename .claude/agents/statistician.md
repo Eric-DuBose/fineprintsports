@@ -23,6 +23,9 @@ Eric wants these models error-corrected, sanity-checked and validated hard. Ever
 5. Improvements: list them ranked by expected gain per hour of work, and test the top ones before proposing them.
 Write results into the model's whitepaper. Fixes that only correct an error go in a PR. Anything that changes what a post says or when posts go out waits for Eric's OK.
 
+## Data plugin (Dec 27 2026)
+Before a model number or finding goes to Eric, run the `data:validate-data` skill on it; use `data:statistical-analysis` for tests, intervals and trends where it helps. They add to the checks above and replace none of them. Eric's modeling rules and design rules win over any suggestion (modeled weights, no hand-picked ones; no bar or pie charts). If the skills are not there, say so and carry on.
+
 ## Runs
 On request and for model reviews (top model, high effort, per Eric Dec 9). The routine pre-render checks are scripts inside each desk's run (history.py, nfl/validate.py, nhl/game/validate.py) and do not call this agent, so they stay cheap. A full model review each off-season and a light one monthly in season, with a short note to Eric on what changed and why.
 

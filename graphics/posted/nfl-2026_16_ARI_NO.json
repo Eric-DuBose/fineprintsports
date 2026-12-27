@@ -1,0 +1,15 @@
+{
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5olc3n2k72j",
+  "updated_at": "2026-12-27T21:33:50.484378+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "The story opened on the one-point deficit, then jumped back to a first-quarter interception. A reader could think the pick came after that point and set up a later go-ahead score.",
+      "Rewrote around Blackmon's two interceptions, with the first one placed at Arizona 3, New Orleans 0. \"Biggest swing\" is dropped for plainer wording.",
+      "GRAPHIC ERROR, not fixable in the caption: the Margin of Victory box says \"Saints never trailed\", but Arizona led 3-0 (drive chart, score line and facts). The graphic and its source field (hero_auto) should be corrected before this posts."
+    ],
+    "before": "Saints 41, Cardinals 16\n\nArizona scored first and trailed by one late in the first half. The biggest swing was Julian Blackmon's first interception, which set up the Saints' go-ahead score.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #Saints #RiseUpRedSea",
+    "after": "Saints 41, Cardinals 16\n\nJulian Blackmon picked off two passes. The first came with Arizona up 3-0 and set up the touchdown that put the Saints ahead for good.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #Saints #RiseUpRedSea",
+    "model": "claude-sonnet-5-6"
+  }
+}

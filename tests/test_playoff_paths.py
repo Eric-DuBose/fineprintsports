@@ -51,9 +51,31 @@ def test_pictures_hold_on_unseen_finishes(monkeypatch):
                             hit = cell & (w <= k if side == "most" else w >= k)
                             if hit.sum() >= 20:
                                 assert abs(y[hit].mean() - (verdict == "IN")) <= 0.05
+        elif d["kind"] == "counts":
+            own = P._team_wins(season, Y, team)
+            theirs = P._team_wins(season, Y, d["rival"]) if d["rival"] else 0 * own
+            for (i, j), (verdict, _) in d["cells"].items():
+                cell = (own == i) & (theirs == j)
+                if cell.any():
+                    assert abs(y[cell].mean() - (verdict == "IN")) <= 0.02
         html = P.page(d, season, datetime.date(2026, 12, 25))
         assert P.NICK[team] in html and "—" not in html and "–" not in html
-    assert kinds & {"timeline", "grid"}
+    assert kinds & {"timeline", "grid", "counts"}
+
+
+def test_simple_card_rules_in_words():
+    pytest.importorskip("numpy")
+    pytest.importorskip("pandas")
+    import playoff_paths as P
+
+    def said(ins, k=3):
+        return P._rule({(0, j): ("IN" if j in ins else "OUT", 0.1) for j in range(k + 1)}, 0, k, "WAS")
+
+    assert said({0, 1, 2, 3}) == "in, no matter what" and said(set()) == "out"
+    assert "unless" in said({0, 1, 2}) and "win all 3" in said({0, 1, 2})
+    assert "1 or none" in said({0, 1}) and "lose out" in said({0})
+    assert "at least 2" in said({2, 3}) and "unless" in said({1, 2, 3})
+    assert said({0, 2}) is None
 
 
 def test_far_out_shows_odds_by_record():

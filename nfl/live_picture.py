@@ -100,8 +100,13 @@ def flipped(g):
     return [dict(g, **{"as": g["hs"], "hs": g["as"]})]
 
 
-def compute(allg, season, games, sims=5000, seed=7, start=None):
-    win = window_of(games, start)
+def day_of(games, day):
+    """Every game of one ET date that has started: the end-of-night picture."""
+    return sorted((g for g in games if g["state"] != "pre" and g["kick"].date() == day), key=lambda g: g["kick"])
+
+
+def compute(allg, season, games, sims=5000, seed=7, start=None, day=None):
+    win = day_of(games, day) if day else window_of(games, start)
     if not win: raise SystemExit("no game of this week has started")
     first = win[0]["kick"]
     earlier = [g for g in games if g["state"] == "post" and g["kick"] < first]
@@ -174,6 +179,7 @@ def main(argv=None):
     ap.add_argument("--games", default=str(ROOT / "raw/games.csv")); ap.add_argument("--season", type=int, default=2026)
     ap.add_argument("--scores"); ap.add_argument("--set", action="append", default=[]); ap.add_argument("--sims", type=int, default=5000)
     ap.add_argument("--window", help="HH:MM ET, the window's kickoff today (default: the latest one that has started)")
+    ap.add_argument("--day", help="YYYY-MM-DD: every game of that date together, against the table before its first kickoff")
     ap.add_argument("--out", help="also save the result as JSON (visual/phone/nfl_live_picture.py draws it)")
     ap.add_argument("--json", action="store_true", help="print the result as one JSON line at the end")
     a = ap.parse_args(argv)
@@ -182,7 +188,7 @@ def main(argv=None):
     else:
         with urllib.request.urlopen(ESPN, timeout=30) as r: js = json.load(r)
     games = board(js); by_hand(games, a.set)
-    r = compute(pd.read_csv(a.games, low_memory=False), a.season, games, a.sims, start=start)
+    r = compute(pd.read_csv(a.games, low_memory=False), a.season, games, a.sims, start=start, day=dt.date.fromisoformat(a.day) if a.day else None)
     print(text(r))
     if a.json: print("JSON " + json.dumps(r, default=str))
     if a.out: pathlib.Path(a.out).write_text(json.dumps(r, indent=1, default=str))

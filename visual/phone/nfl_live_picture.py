@@ -67,11 +67,18 @@ def final(r):
     return all(g["state"] == "post" for g in r["games"])
 
 
+def all_day(r):
+    """The result covers a whole day (nfl/live_picture.py --day), not one window."""
+    k = [dt.datetime.fromisoformat(str(g["kick"])) for g in r["games"]]
+    return max(k) - min(k) > dt.timedelta(hours=2)
+
+
 def title(r):
     """'NFL Week 16: If 1 PM games hold' (Eric, Dec 27 2026)."""
     h = dt.datetime.fromisoformat(str(r["games"][0]["kick"])).hour
     if len(r["games"]) == 1: what = "this score holds"
     else: what = f"{'1' if h < 15 else '4' if h < 19 else '8'} PM games hold"
+    if all_day(r): return f"NFL Week {r['week']}: After {dt.datetime.fromisoformat(str(r['games'][0]['kick'])):%A}" + ("" if final(r) else " so far")
     if final(r): return f"NFL Week {r['week']}: {'1' if h < 15 else '4' if h < 19 else '8'} PM finals are in"
     return f"NFL Week {r['week']}: If {what}"
 
@@ -87,15 +94,16 @@ def card(r, when):
                    for i, c in enumerate(("AFC", "NFC")))
     what = lambda t, k: "make the playoffs" if k == "playoffs" else f"win the {W.DIV_OF[t]}"
     mv = "".join(f'<div class="o"><span>{nm(t)} {what(t, k)}</span><span>{W.pc(T[t][k + "0"])}</span><span><b>{W.pc(T[t][k])}</b></span><span class="{"up" if d > 0 else "dn"}">{"▲" if d > 0 else "▼"}{abs(d)}</span></div>' for t, k, d in movers(T))
-    done = final(r)
+    done = final(r); left = {str(f['kick']) for f in r.get('next', [])}
+    ahead = f"What {dt.datetime.fromisoformat(left.pop()):%A} night could change" if len(left) == 1 else "What the next games could change"
     big = lambda f: -max((abs(min(b, 8) - min(a, 8)) for _, a, b in f["moves"]), default=0)
     fl = [x for x in map(flip_line, sorted(r["next"] if done else r["flips"], key=big)) if x][:2]
-    if done and len(fl) == 1: fl.append("No other game left this week moves a seed by itself.")
+    if done and len(fl) == 1 and len({frozenset((f['winner'], f['loser'])) for f in r['next']}) > 1: fl.append("No other game left this week moves a seed by itself.")
     body = (f'<h1 class="t">{title(r)}</h1><div class="dk">{story(T)}</div><div class="sc6">{scores}</div><div class="cf">{conf}</div>'
             + (f'<div class="h"><span>How our odds changed</span><span>Kickoff</span><span>{"Now" if done else "If it holds"}</span><span></span></div>{mv}' if mv else "")
-            + f'<div class="fh">{"What the next games could change" if done else "What a comeback would change"}</div>' + ("".join(f'<div class="fl">{x}</div>' for x in fl) or '<div class="fl">No single result changes a seed.</div>'))
+            + f'<div class="fh">{ahead if done else "What a comeback would change"}</div>' + ("".join(f'<div class="fl">{x}</div>' for x in fl) or '<div class="fl">No single result changes a seed.</div>'))
     return shell("football", body, eyebrow=f"{when:%a}, {when:%b} {when.day}", css=CARD_CSS, size=CARD_TALL,
-                 source="1 PM finals only. Shaded: first out" if done and dt.datetime.fromisoformat(str(r["games"][0]["kick"])).hour < 15 else f"Scores at {when:%-I:%M %p} ET. Shaded: first out")
+                 source=(f"{dt.datetime.fromisoformat(str(r['games'][0]['kick'])):%A} finals." if all_day(r) else "1 PM finals only.") + " Shaded: first out" if done and dt.datetime.fromisoformat(str(r["games"][0]["kick"])).hour < 15 else f"Scores at {when:%-I:%M %p} ET. Shaded: first out")
 
 
 if __name__ == "__main__":

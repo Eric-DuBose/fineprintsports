@@ -87,3 +87,10 @@ def test_final_window_says_final_and_looks_ahead():
     assert V.title(r) == "NFL Week 16: 1 PM finals are in"
     r["games"][1]["state"] = "in"
     assert V.title(r) == "NFL Week 16: If 1 PM games hold"
+
+
+def test_day_takes_every_started_game_of_that_date():
+    et = L.ET
+    g = lambda d, h, s: {"kick": dt.datetime(2026, 12, d, h, 0, tzinfo=et), "state": s}
+    games = [g(26, 20, "post"), g(27, 20, "post"), g(27, 13, "post"), g(27, 16, "pre"), g(28, 20, "pre")]
+    assert [x["kick"].hour for x in L.day_of(games, dt.date(2026, 12, 27))] == [13, 20]

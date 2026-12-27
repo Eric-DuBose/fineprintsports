@@ -32,7 +32,7 @@ plural = lambda n, w: f"{n} {w}{'' if n == 1 else 's'}"
 STAT = {"gsae": ("Goals saved above expected", "Goals saved<br>above exp.", signed), "svp": ("Save percentage", "Save %", pct3),
         "hqsv": ("Save % on the best chances", "Save % on<br>best chances", pct3), "strong": ("Starts better than expected", "Starts better<br>than expected", share),
         "p": ("Points", "Points", whole), "g": ("Goals", "Goals", whole), "a": ("Assists", "Assists", whole), "ixg": ("Expected goals", "Expected<br>goals", lambda v: f"{v:.1f}"),
-        "p60": ("Points per 60 minutes", "Points<br>per 60", lambda v: f"{v:.2f}"), "toi": ("Ice time", "Ice time", lambda v: f"{int(v)}:{int(v % 1 * 60):02d}"),
+        "p60": ("Points per 60 minutes", "Points<br>per 60", lambda v: f"{v:.2f}"), "toi": ("Ice time", "Ice time", lambda v: "%d:%02d" % divmod(round(v * 60), 60)),
         "fin": ("Goals above expected", "Goals above<br>expected", signed),
         "xga60": ("Expected goals against per 60", "Expected goals<br>against per 60", lambda v: "–" if math.isnan(v) else f"{v:.2f}"), "xgs": ("Share of expected goals", "Share of<br>expected goals", share)}
 

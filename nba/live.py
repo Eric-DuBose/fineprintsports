@@ -181,6 +181,9 @@ def publish(ids):
             "caption fits X": len(cap["text"]) + cap["text"].count("⬇") <= 280,
             "final score in caption": f"{int(g.home_score)}" in cap["text"] and f"{int(g.away_score)}" in cap["text"],
         }
+        ff = ROOT / f"raw/facts/{gid}.json"   # claim checks from recap.py (social/claims.py)
+        for f_ in (json.loads(ff.read_text()).get("claim_fails", []) if ff.exists() else []):
+            checks[f_] = False
         bad = [k for k, ok in checks.items() if not ok]
         cap.update(png=png.name, status="held: " + ", ".join(bad) if bad else "auto")
         (GFX / day).mkdir(parents=True, exist_ok=True)
@@ -210,6 +213,7 @@ def next_post():
     """Oldest checked recap not yet posted, Game of the Night first within a day. One per run."""
     sys.path.insert(0, str(REPO / "social"))
     from fresh import finished, pick
+    import held
     due = []
     for c in sorted(GFX.glob("20*/*.json")):
         try:
@@ -224,6 +228,8 @@ def next_post():
         if cap.get("status") != "auto" or finished(done, c.parent.name):
             continue   # a recap missing one platform stays due (X only while it's current): post.py fills the missing one
         if dt.date.fromisoformat(c.parent.name) < dt.date.today() - dt.timedelta(days=2):
+            continue
+        if held.blocked(f"nba-{c.stem}", c.parent / str(cap.get("png"))):   # held for its graphic: let the next game go
             continue
         due.append((bool(done), c.parent.name, not cap.get("gotn"), c.stem))  # never-posted first
     print("{3} {1}".format(*pick(due)) if due else "")

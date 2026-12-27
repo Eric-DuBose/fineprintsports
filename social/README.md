@@ -100,3 +100,10 @@ set (social/hook.py); NFL copy (standings, preview, recaps) uses claude-opus-5-6
 schedule: Eric approves every post for the first two weeks. His approval is stored with a fingerprint of the caption, alt text and images,
 so any later edit holds the post. Use 1080x1350 JPEGs, all one size; at most 10 images and 5 hashtags. The secret is `IG_ACCESS_TOKEN`
 (Meta app "Fine Print Posting", portfolio "The Fine Print"). Run the workflow with `check` to test the sign-in; it posts nothing.
+
+## Held for the graphic
+
+If the Copy Editor finds a false statement, contradicting numbers or unreadable text on a graphic, nothing posts. The hold is
+saved in `graphics/posted/held/<post>.json` with the reasons, the queue moves on to the next game, and the post watch flags it.
+To post it anyway, add `"release": true` to that file. A rebuilt graphic gets a fresh look on its own.
+Recaps also have code checks (`social/claims.py`): "never trailed", records and fumbles are compared with the game data.

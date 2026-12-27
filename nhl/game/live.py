@@ -110,6 +110,23 @@ def caption(facts, story, pbp, gotn, style):
     return x, bsky
 
 
+def claim_fails(pbp, facts, story, x_text, date):
+    """What the recap says, against the goals and the standings (social/claims.py)."""
+    import claims, csv
+    A, H = pbp["awayTeam"], pbp["homeTeam"]
+    win = H if H["score"] > A["score"] else A
+    goals = [p["details"]["eventOwnerTeamId"] for p in pbp.get("plays", []) if p.get("typeDescKey") == "goal"
+             and p.get("periodDescriptor", {}).get("periodType") != "SO"]
+    words = json.dumps([story, facts.get("story_on_graphic"), facts.get("automatic_copy"), x_text], ensure_ascii=False)
+    out = claims.never_trailed(words, claims.goal_margins(goals, win["id"]))
+    f = ROOT / f"data/standings_{dt.date.fromisoformat(date) - dt.timedelta(days=1)}.csv"
+    if str(pbp.get("id", ""))[4:6] == "02" and f.exists():   # regular season
+        before = {r["team"]: int(r["gp"]) for r in csv.DictReader(open(f))}
+        for t, place in ((A["abbrev"], facts.get("away")), (H["abbrev"], facts.get("home"))):
+            out += claims.record_counts_game(place or t, (facts.get("records_after") or {}).get(place), before.get(t))
+    return out
+
+
 def publish(ids):
     style = os.environ.get("NHL_TAG_STYLE", "hashtags")
     # one xG model for the whole run, fit on the documented window (three completed seasons plus this season to date)
@@ -162,6 +179,10 @@ def publish(ids):
             "caption fits X": len(x_text) + x_text.count("⬇") <= 280,
             "final score in caption": all(s in x_text.split("\n")[0] for s in scores),
         }
+        sys.path.append(str(HERE.parent.parent / "social"))
+        fails = claim_fails(pbp, facts, story, x_text, date)
+        for f_ in fails:
+            checks[f_] = False
         bad = [k for k, ok in checks.items() if not ok]
         sys.path[:0] = [str(HERE.parent.parent / "social"), str(HERE.parent.parent)]
         from copyedit import compact
@@ -183,6 +204,7 @@ def next_post():
     """Oldest queued recap not yet posted. Game of the Night goes first within a day. One per run spaces posts out."""
     sys.path.insert(0, str(ROOT / "social"))
     from fresh import finished, pick
+    import held
     due = []
     for c in sorted(GFX.glob("*/*.json")):
         cap = json.loads(c.read_text())
@@ -191,6 +213,8 @@ def next_post():
         if cap.get("status") != "auto" or finished(done, c.parent.name):
             continue   # a recap missing one platform stays due (X only while it's current): post.py fills the missing one
         if dt.date.fromisoformat(c.parent.name) < dt.datetime.now(ET).date() - dt.timedelta(days=2):
+            continue
+        if held.blocked(f"nhl-game-{c.stem}", c.parent / str(cap.get("png"))):   # held for its graphic: let the next game go
             continue
         due.append((bool(done), c.parent.name, not cap.get("gotn"), c.stem))  # never-posted first
     if due:

@@ -605,6 +605,9 @@ svg text.num{{font:800 11px Inter;fill:{PAPER}}} svg text.lowl{{font:800 12px In
 
 OUT = ROOT.parent / f"graphics/nba/{DATE}/NBA Recap {A} at {H}.png"; OUT.parent.mkdir(parents=True, exist_ok=True)
 HT = ROOT / "raw/html" / f"{GID}.html"; HT.parent.mkdir(parents=True, exist_ok=True); HT.write_text(html)
+sys.path.append(str(ROOT.parent / "social")); import claims
+_lead = (P.home_score - P.away_score) * (1 if WIN == H else -1)
+CLAIM_FAILS = claims.never_trailed(html, _lead.dropna().tolist())
 js = f'''const {{chromium}}=require('playwright');(async()=>{{const b=await chromium.launch();const p=await b.newPage({{viewport:{{width:1200,height:1500}},deviceScaleFactor:2}});
 await p.goto('file://{HT.resolve()}');await p.waitForTimeout(300);
 /* long team names ("Thunder 114, Timberwolves 107") wrap the headline onto a second line and push the page into the footer: shrink it until it is one line */
@@ -620,7 +623,7 @@ for(const css of ['.rt td{{padding-top:1px!important;padding-bottom:1px!importan
 console.log('overlap px',ov.toFixed(1));await p.screenshot({{path:{json.dumps(str(OUT))}}});await b.close();}})();'''
 subprocess.run(["node", "-e", js], check=True)
 html_text = lambda v: v.replace("&gt;", ">").replace("&lt;", "<")
-facts = {"game": GID, "date": DATE, "score": SC, "pregame_home": round(pre_h, 2), "pregame_margin_home": int(round(pre_m)),
+facts = {"claim_fails": CLAIM_FAILS, "game": GID, "date": DATE, "score": SC, "pregame_home": round(pre_h, 2), "pregame_margin_home": int(round(pre_m)),
          # pregame_margin_home in whole points, like every number the card prints (Model Reviewer C4, Dec 12 2026)
          "pregame_injuries": {H: PRE["inj_home"], A: PRE["inj_away"]}, "low": [low_w, clock(LOW), int(LOW.margin)],
          "swings": [(clock(r), r.text, round(r.dwp, 3)) for _, r in swings5.iterrows()], "four_factors": ff,

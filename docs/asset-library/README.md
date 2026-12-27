@@ -190,6 +190,7 @@ written from it by `python scripts/assets.py readme`, so don't edit the tables b
 | M-032 | NHL Tonight scenarios | NHL | in use | Statistician | `docs/whitepapers/nhl-tonight-scenarios.md` |  |
 | M-033 | NHL Offensive-zone time estimate | NHL | in use | Statistician | `docs/whitepapers/nhl-zone-time.md` |  |
 | M-034 | NHL goalie skill | NHL | in use | Statistician | `docs/whitepapers/nhl-goalie-skill.md` |  |
+| M-035 | App Play tab games | Multi | in test | Statistician | `docs/whitepapers/app-play-games.md` |  |
 
 ## Website and app
 

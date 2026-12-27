@@ -253,8 +253,8 @@ def facts(who):
     for c in F["contract"]["comps"]:
         w = his(c["id"]) or {}; c["worth"], c["worth_share"], c["deal"] = w.get("printed"), w.get("share"), resign.running(c["id"], CUR // 10000)
     for y in F["contract"]["left"]: y["worth"] = (worth.worth(pid, y["season"]) if pid in worth.tables()[0].index else {}).get("dollars")   # each year left on his deal: a year older, on that season's cap
-    C = F["contract"]["comps"]; C.sort(key=lambda c: not (c["deal"] and (G or c["worth"]))); F["contract"]["comps"] = C[:4]   # nearest first, ahead of anyone without a deal on file or a game this season
-    F["worth"] = his(pid)   # dollars is None for goalies: not ready (Model Reviewer)
+    C = F["contract"]["comps"]; C.sort(key=lambda c: not (c["deal"] and c["worth"])); F["contract"]["comps"] = C[:4]   # nearest first, ahead of anyone without a deal on file or a game this season
+    F["worth"] = his(pid)
     F["zones_since"] = season_name(max(since[0], me.season.min()))
     F["last"] = []
     for r in last.itertuples():

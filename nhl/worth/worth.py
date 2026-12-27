@@ -12,7 +12,7 @@ python3 nhl/worth/worth.py --backtest            rerun the tests from the commit
 2. Wins above replacement: those goals, plus the gap from an average player to a freely available one, times wins per goal.
 3. Dollars: the league minimum plus his share of the cap if pay followed wins (all 32 caps, less a minimum for every roster spot, spread over every win in the league).
    Nobody is worth more than the most a contract can pay, 20% of the cap (Eric, Dec 26 2026).
-Goalies get a rating and no dollars: the Model Reviewer blocked them on Dec 26 2026 because their ratings have not been shown to predict results.
+Goalies: rated by goalie_skill.py. Their dollars are for private cards, this season and next, in whole millions with the range beside them (Model Reviewer, Dec 27 2026).
 Whitepaper: docs/whitepapers/nhl-player-worth.md.
 """
 import argparse, functools, json, os, pathlib, sys, unicodedata
@@ -41,6 +41,13 @@ def aged(war, age, years, a):
     return war
 
 
+def goalie_later(p, years, M):
+    """A goalie's wins later on, from both zero lines: his skill follows the goalie age curve (goalie_skill.py) and his starts the one learned for contracts (later.py)."""
+    import goalie_skill as GS, later
+    gone = float(GS.change(p.age, p.form, years) - GS.change(p.age, p.form, 0)); share = p.games / 82; games = 82 * float(np.clip(share + later.change(share, 0., p.age, years, part="starts"), 0, .75)); k = M["win"]["per_goal"]; per = max(p.games, 1e-9)
+    return tuple(games * (w / per + 2.9 * k * gone) for w in (p.war, p.war_other))
+
+
 def cap_price(war):
     """The price of a win as a share of one team's cap: every team's money above the minimum salaries, over every win above replacement in the league."""
     return 32 * (1 - ROSTER * R.FLOOR / R.ceiling(SEASON, R.NOW)) / float(war.clip(lower=0).sum())
@@ -49,28 +56,30 @@ def cap_price(war):
 def money(war, cap, price): return R.FLOOR + price * cap * np.maximum(war, 0)
 
 
-def dollars(v, top):
-    """How a figure is printed: to the nearest $0.1M (Eric, Dec 26 2026), the league minimum as itself, and never above the maximum contract, not even by rounding."""
+def dollars(v, top, whole=False):
+    """How a figure is printed: to the nearest $0.1M (Eric, Dec 26 2026), the league minimum as itself, and never above the maximum contract, not even by rounding. whole: goalies, to the nearest $1M."""
+    if whole and R.FLOOR + .005 <= v < top - .05: return f"${max(v, 1):.0f}M"
     return f"${top:.1f}M" if v >= top - .05 else f"${R.FLOOR}M" if v < R.FLOOR + .005 else f"${v:.1f}M"
 
 
 def worth(player_id, season_start=None):
     """One season of his expected play. dollars, low and high in $M; low to high is the likely range: his skill, the price of a win and the zero line, not luck or injuries.
-    None for goalies, whose dollars are not ready to print."""
+    None for a goalie more than a year ahead."""
     P, M = tables(); start = int(season_start or SEASON); p = P.loc[int(player_id)]; years = start - SEASON; cap = round(R.ceiling(start, R.NOW), 1)
     if years < 0: raise SystemExit("worth is for this season or a later one")
-    A, pr = M["aging"], M["price"]; war, other = aged(p.war, p.age, years, A), aged(p.war_other, p.age, years, A); sd = float(np.sqrt(p.war_sd ** 2 + years * (A["spread"][0] + A["spread"][1] * max(war, 0) ** 2))); same = P[P.G == p.G]; top = np.floor(R.MAX_SHARE * cap * 10 + 1e-6) / 10; notes = []
+    A, pr = M["aging"], M["price"]; war, other = (p.war, p.war_other) if p.G == "G" else (aged(p.war, p.age, years, A), aged(p.war_other, p.age, years, A)); war, other = goalie_later(p, years, M) if p.G == "G" and years else (war, other); sd = float(p.war_sd) if p.G == "G" else float(np.sqrt(p.war_sd ** 2 + years * (A["spread"][0] + A["spread"][1] * max(war, 0) ** 2))); same = P[P.G == p.G]; top = np.floor(R.MAX_SHARE * cap * 10 + 1e-6) / 10; notes = []
     v = float(money(war, cap, pr["share"])); line = (v - float(money(other, cap, pr["share_other"]))) / 2       # half the gap to the other zero line, taken as one standard error
-    e = Z80 * float(np.sqrt((cap * pr["share"] * sd) ** 2 + (cap * max(war, 0) * pr["se"]) ** 2 + line ** 2)); goalie = p.G == "G"
-    at_max = v >= top - .05 and not goalie; v, low, high = (min(x, top) for x in (v, max(v - e, R.FLOOR), v + e))   # Eric, Dec 26 2026: nobody is ever stated as worth more than 20% of the cap
+    e = Z80 * float(np.sqrt((cap * pr["share"] * sd) ** 2 + (cap * max(war, 0) * pr["se"]) ** 2 + line ** 2)); goalie = p.G == "G"; none = goalie and years > 1; show = lambda x: None if none else dollars(x, top, goalie)
+    at_max = v >= top - .05; v, low, high = (min(x, top) for x in (v, max(v - e, R.FLOOR), v + e))   # Eric, Dec 26 2026: nobody is ever stated as worth more than 20% of the cap
     if at_max: notes.append(f"At the most a contract can pay: ${top:.1f}M, 20% of the cap.")
     if p.seen < 40: notes.append(f"Short record: {p.seen:.0f} recent-weighted games, so the number leans on players like him.")
     if p.games < .6 * 82 and p.G != "G": notes.append(f"Counts on {p.games:.0f} games: he has missed a lot of time.")
-    if goalie: notes.append("No dollar figure: goalie ratings have not been shown to predict results yet.")
+    if none: notes.append("No dollar figure: a goalie's worth is only shown for this season and next.")
+    if goalie and p.moved: notes.append("He changed teams since last season, where the rating is less proven.")
     if years: notes.append(f"{years} year{'s' * (years > 1)} older, on a ${cap:.1f}M cap; his rank and goals by part are this season's" + ("." if start in R.NOW else ", which nobody has set yet."))
-    return dict(id=int(player_id), name=p["name"], pos=p.pos, season=start, dollars=None if goalie else round(v, 2), low=None if goalie else round(low, 2), high=None if goalie else round(high, 2), war=round(float(war), 1), war_sd=round(sd, 1),
-                goals={k: round(float(p[k]), 1) for k in PARTS}, goals_total=round(float(p.goals), 1), over_replacement=round(float(p.goals + p.base), 1), games=round(float(p.games)), share=None if goalie else round(v / cap, 3), cap=cap, max=round(top, 1),
-                rank=int((same.war > p.war).sum() + 1), ranked=len(same), rank_all=int((P.war > p.war).sum() + 1), group={"F": "forwards", "D": "defensemen", "G": "goalies"}[p.G], at_max=bool(at_max), at_min=bool(not goalie and v < R.FLOOR + .005), printed=None if goalie else dollars(v, top), printed_low=None if goalie else dollars(low, top), printed_high=None if goalie else dollars(high, top), through=M["through"], notes=notes)
+    return dict(id=int(player_id), name=p["name"], pos=p.pos, season=start, dollars=None if none else round(v, 2), low=None if none else round(low, 2), high=None if none else round(high, 2), give=round(float(e), 2), moved=bool(goalie and p.moved), war=round(float(war), 1), war_sd=round(sd, 1),
+                goals={k: round(float(p[k]), 1) for k in PARTS}, goals_total=round(float(p.goals), 1), over_replacement=round(float(p.goals + p.base), 1), games=round(float(p.games)), share=None if none else round(v / cap, 3), cap=cap, max=round(top, 1),
+                rank=int((same.war > p.war).sum() + 1), ranked=len(same), rank_all=int((P.war > p.war).sum() + 1), group={"F": "forwards", "D": "defensemen", "G": "goalies"}[p.G], at_max=bool(at_max), at_min=bool(v < R.FLOOR + .005), printed=show(v), printed_low=show(low), printed_high=show(high), through=M["through"], notes=notes)
 
 
 plain = lambda s: "".join(c for c in unicodedata.normalize("NFKD", str(s)) if not unicodedata.combining(c)).lower().replace(".", "").strip()
@@ -91,7 +100,7 @@ def write_players(B, Q, win, other):
     d = B.C.D; on = str((d.day.max() + pd.Timedelta(days=1)).date()); W = B.season_value(on, Q, win[0], cov=True); now = d[d.season == B.CUR].drop_duplicates("player_id", keep="last").set_index("player_id")
     P = pd.read_csv(B.CF.GD / "players.csv").drop_duplicates("player_id").set_index("player_id").name; W = W[W.index.isin(now.index)]
     W["war_sd"] = np.sqrt(W["var"] * win[0] ** 2 + (W.goals + W.base) ** 2 * win[1] ** 2); W.insert(0, "name", P.reindex(W.index).fillna(now["name"])); W.insert(1, "pos", now.pos); W["team"] = now.team_id
-    W["war_other"] = B.season_value(on, Q, win[0], other).war.reindex(W.index); W["age"] = ((pd.Timestamp(on) - B.C.born.reindex(W.index)).dt.days / 365.25).round(2); W = W.drop(columns=["var"]).sort_values("war", ascending=False).round(3); W.to_csv(DATA / "players.csv", index_label="player_id"); return W, on
+    W["war_other"] = B.season_value(on, Q, win[0], other).war.reindex(W.index); k = d[(d.G == "G") & (d.season < B.CUR)].drop_duplicates("player_id", keep="last").set_index("player_id").team_id.replace({53: 68}).reindex(W.index); W["moved"] = ((W.G == "G") & k.notna() & (k != W.team)) * 1; W["age"] = ((pd.Timestamp(on) - B.C.born.reindex(W.index)).dt.days / 365.25).round(2); W = W.drop(columns=["var"]).sort_values("war", ascending=False).round(3); W.to_csv(DATA / "players.csv", index_label="player_id"); return W, on
 
 
 def build():

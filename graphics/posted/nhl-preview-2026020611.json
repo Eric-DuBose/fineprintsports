@@ -1,0 +1,26 @@
+{
+  "x": [
+    "https://x.com/i/status/2136984262947602928"
+  ],
+  "x_done": true,
+  "bluesky": [
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5mexyk4zk2v"
+  ],
+  "bsky_refs": [
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n5mexyk4zk2v",
+      "cid": "bafyreignhzjzzahlz2p7obhdprt4ahnx5xizr7dt4ezg2jr5exdvyudvs4"
+    }
+  ],
+  "bluesky_done": true,
+  "updated_at": "2026-12-27T00:35:29.826047+00:00",
+  "copy_editor": [
+    {
+      "verdict": "PASS",
+      "problems": [],
+      "before": "Golden Knights at Sharks, 10 PM ET in San Jose. The Sharks have won 5 straight and have beaten Vegas twice this season. They're 3rd in the Pacific, 8 points behind the 2nd-place Knights.\n#VegasBorn #TheFutureIsTeal #NHL",
+      "after": "Golden Knights at Sharks, 10 PM ET in San Jose. The Sharks have won 5 straight and have beaten Vegas twice this season. They're 3rd in the Pacific, 8 points behind the 2nd-place Knights.\n#VegasBorn #TheFutureIsTeal #NHL",
+      "model": "claude-sonnet-5-6"
+    }
+  ]
+}

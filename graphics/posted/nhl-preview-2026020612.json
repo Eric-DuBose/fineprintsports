@@ -1,0 +1,22 @@
+{
+  "bluesky": [
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5o4qjirst2j"
+  ],
+  "bsky_refs": [
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n5o4qjirst2j",
+      "cid": "bafyreidqnafwc3htkn6vxdzdqo5tdslwmklj2qlfxxgj5v7aftnkxt4kj4"
+    }
+  ],
+  "bluesky_done": true,
+  "updated_at": "2026-12-27T17:13:28.599064+00:00",
+  "copy_editor": [
+    {
+      "verdict": "PASS",
+      "problems": [],
+      "before": "Philadelphia at Chicago, 3 PM ET at the United Center. The Flyers have a point in 5 straight. Chicago has lost 7 of its last 10 and allowed 40 goals in those games.\n#LetsGoFlyers #Blackhawks #NHL",
+      "after": "Philadelphia at Chicago, 3 PM ET at the United Center. The Flyers have a point in 5 straight. Chicago has lost 7 of its last 10 and allowed 40 goals in those games.\n#LetsGoFlyers #Blackhawks #NHL",
+      "model": "claude-sonnet-5-6"
+    }
+  ]
+}

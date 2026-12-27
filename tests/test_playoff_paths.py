@@ -60,7 +60,33 @@ def test_pictures_hold_on_unseen_finishes(monkeypatch):
                     assert abs(y[cell].mean() - (verdict == "IN")) <= 0.02
         html = P.page(d, season, datetime.date(2026, 12, 25))
         assert P.NICK[team] in html and "—" not in html and "–" not in html
-    assert kinds & {"timeline", "grid", "counts"}
+    assert kinds & {"story", "timeline", "grid", "counts"}
+
+
+def test_whole_story_puts_every_finish_on_one_line(monkeypatch):
+    np = pytest.importorskip("numpy")
+    pytest.importorskip("pandas")
+    import playoff_paths as P
+    monkeypatch.setattr(P, "MIN_SEEN", 40)
+    full = P.Season(FIX)
+    season = P.Season(FIX, results=[(x.game_id, x.home_team) for x in full.games if x.week <= 16])
+    told = 0
+    for team in TEAMS:
+        t = P.S.IX[team]
+        X, m = P.sample(Inline, season, t, {}, 6000, 1)
+        d = P.analyze(season, team, X, m, X, m)
+        if d["kind"] != "story":
+            continue
+        told += 1
+        own = P._team_wins(season, X, team)
+        for b in d["blocks"]:
+            share = (own == b["n"]).mean()
+            assert abs(sum(b["mass"]) + b["rest"] - share) < 1e-9   # nothing counted twice or left off
+            if b["all"]:
+                assert (m[own == b["n"]] == b["want"]).all()
+        html = P.page(d, season, datetime.date(2026, 12, 25))
+        assert "the whole story" in html and "—" not in html and "–" not in html
+    assert told
 
 
 def test_simple_card_rules_in_words():

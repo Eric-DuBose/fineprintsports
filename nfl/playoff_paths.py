@@ -4,6 +4,8 @@
     python nfl/playoff_paths.py GB --result 2026_16_LA_SEA=SEA  # a final the games file doesn't have yet
 
 Which picture you get depends on the team:
+  story     the last three weeks: every finish on one IN or OUT line (nfl/playoff_story.py). The counts, timeline and
+            grid cards below are what gets drawn if a team's story can't be told exactly in short lines
   counts    its own number of wins and at most one rival's settle it every time: plain rules and a small table
   timeline  few ways in: the results that must happen, in date order, with the odds at each step
   grid      many ways in: every way the team's own games can finish, read across to the two outside results that matter most
@@ -23,6 +25,7 @@ ROOT = pathlib.Path(__file__).resolve().parent
 sys.path[:0] = [str(ROOT), str(ROOT.parent)]
 import sim as S  # noqa: E402
 import logo_ink  # noqa: E402
+import playoff_story  # noqa: E402
 sys.path.append(str(ROOT.parent))
 from brand import BSKY, XICON  # noqa: E402
 
@@ -402,7 +405,7 @@ def _record(w, l, t):
     return f"{w}-{l}-{t}" if t else f"{w}-{l}"
 
 
-def analyze(season, team, X, m, M, mm):
+def analyze(season, team, X, m, M, mm, fresh=None):
     """What to draw. X, m: coin-flip finishes and in/out; M, mm: the model's."""
     chance = float(mm.mean())
     if m.all() or not m.any():
@@ -410,7 +413,11 @@ def analyze(season, team, X, m, M, mm):
         chance = 1.0 if m.all() else 0.0
     else:
         few = len({x.week for x in season.games}) <= 3
-        d = (counts(season, team, X, m, M) if few else None) or timeline(season, team, X, m, M, mm)
+        d = None
+        if few:
+            me = sys.modules[__name__]
+            d = playoff_story.build(me, season, team, X, m, M, mm, fresh) or counts(season, team, X, m, M)
+        d = d or timeline(season, team, X, m, M, mm)
         if d is None:
             d = grid(season, team, X, m, M, mm) if few else records(season, team, M, mm)
     return dict(d, team=team, chance=chance)
@@ -745,7 +752,7 @@ s{position:absolute;top:-11px;left:50%;transform:translateX(-50%);white-space:no
 """
 
 
-def page(d, season, today=None):
+def page(d, season, today=None, scale=1):
     """The whole picture as HTML."""
     team = d["team"]
     today = today or datetime.datetime.now(ZoneInfo("America/New_York")).date()
@@ -753,6 +760,8 @@ def page(d, season, today=None):
         title = "in the playoffs" if d["kind"] == "clinched" else "out of the playoffs"
         body = f'<div class=done>The {_t(team)} are {title}.</div>'
         note = ""
+    elif d["kind"] == "story":
+        title, body, note = playoff_story.html(sys.modules[__name__], d, season)
     else:
         title, body, note = dict(timeline=_timeline_html, grid=_grid_html, records=_records_html,
                                  counts=_counts_html)[d["kind"]](d, season, today)
@@ -760,8 +769,11 @@ def page(d, season, today=None):
     # one line under one rule: the note on the left, the handle on the right (Eric, Dec 25 2026)
     odds = "Our model's odds. Ties not included." + (" A ring shows that exact box's odds." if d["kind"] in ("grid", "counts") else "")
     foot = f'<span>{" ".join(x for x in (note.replace("<br>", " "), odds) if x)}</span><b>{XICON}{BSKY}&nbsp;FinePrintSports</b>'
-    return (f'<!doctype html><meta charset=utf-8><style>{font}{CSS}</style><div id=p class={d["kind"]}><div class=hd>{_logo(team, 120)}<div>'
-            f'<h1>{_t(team)}: {title}</h1><p>{_now(season, team)}</p></div><div class=big><b>{pct(d["chance"])}</b>playoff<br>chance</div></div>'
+    story = d["kind"] == "story"
+    css = CSS + (playoff_story.CSS + f":root{{--s:{scale}}}" if story else "")
+    name = ' style="font-size:42px"' if story else ""
+    return (f'<!doctype html><meta charset=utf-8><style>{font}{css}</style><div id=p class={d["kind"]}><div class=hd>{_logo(team, 110 if story else 120)}<div>'
+            f'<h1{name}>{_t(team)}: {title}</h1><p>{_now(season, team)}</p></div><div class=big><b>{pct(d["chance"])}</b>playoff<br>chance</div></div>'
             f'{body}<div class=ft>{foot}</div></div>')
 
 
@@ -773,9 +785,12 @@ def draw(d, season, outdir):
         chrome = pathlib.Path("/opt/pw-browsers/chromium")
         b = p.chromium.launch(**({"executable_path": str(chrome)} if chrome.exists() else {}))
         pg = b.new_page(viewport={"width": 1080, "height": 1350}, device_scale_factor=2)
-        pg.set_content(page(d, season))
-        pg.evaluate("document.fonts.ready")
-        height = pg.evaluate("document.documentElement.scrollHeight")
+        for scale in (1, .92, .85, .78, .72, .66) if d["kind"] == "story" else (1,):   # a long story sets smaller
+            pg.set_content(page(d, season, scale=scale))
+            pg.evaluate("document.fonts.ready")
+            height = pg.evaluate("document.documentElement.scrollHeight")
+            if height <= 1350:
+                break
         if height > 1350:   # long keys under wide headings: the column logos go first, the names stay
             pg.add_style_tag(content=".h>div{display:none}")
             height = pg.evaluate("document.documentElement.scrollHeight")
@@ -804,7 +819,8 @@ def main(argv=None):
     with Pool() as pool:
         X, m = sample(pool, season, t, {}, a.samples, 1)
         mm = evaluate(pool, season, t, M, 2)
-    d = analyze(season, team, X, m, M, mm)
+        fresh = sample(pool, season, t, {}, a.samples, 99)   # finishes the story's lines were not found on
+    d = analyze(season, team, X, m, M, mm, fresh)
     print(d["kind"], f"playoff chance {pct(d['chance'])}")
     print(draw(d, season, pathlib.Path(a.out)))
 

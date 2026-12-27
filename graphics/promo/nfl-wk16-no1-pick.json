@@ -1,0 +1,15 @@
+{
+ "date": "2026-12-27",
+ "png": "nfl-wk16-no1-pick.png",
+ "text": "Miami winning could cost Miami the No. 1 pick. If 1 PM scores hold, the Chargers and Dolphins are both 2-13, and the Chargers pick first on the easier schedule. Our odds: Chargers 64%, Dolphins 33%.\n\n#NFL #BoltUp #FinsUp",
+ "alt": "Chase for the No. 1 NFL draft pick if every 1 PM score at 3:43 PM ET holds. Dolphins 20, Chargers 19, 6:21 left in the 4th. Draft order: 1 Chargers 2-13, 2 Dolphins 2-13, 3 Titans 3-11, 4 Colts 4-11 (pick owned by the Jets), 5 Eagles 4-11, 6 Cardinals 4-11, 7 Falcons 4-11. Odds of picking first: Chargers 21% to 64%, Dolphins 77% to 33%, Titans 1% to 3%.",
+ "facts": {
+  "live score at 3:43 PM ET, game still being played": "Dolphins (Miami) 20, Chargers 19, 6:21 left in the 4th quarter, at Miami",
+  "records before today": "Dolphins 1-13 (first in the draft order), Chargers 2-12 (second)",
+  "if the 1 PM scores hold": "Dolphins and Chargers are both 2-13; the Chargers move to No. 1 in the draft order and the Dolphins drop to No. 2",
+  "draft order tiebreaker": "same record: the team with the easier schedule (lower combined opponents' win percentage) picks first; Chargers .505, Dolphins .579",
+  "odds of the No. 1 pick, our model, at kickoff": "Dolphins 77%, Chargers 21%, Titans 1%",
+  "odds of the No. 1 pick, our model, if the scores hold": "Chargers 64%, Dolphins 33%, Titans 3%",
+  "if the Chargers win instead": "Dolphins 1-14, 98% for the No. 1 pick"
+ }
+}

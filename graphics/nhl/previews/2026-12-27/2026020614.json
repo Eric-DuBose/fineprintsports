@@ -1,0 +1,68 @@
+{
+ "game_id": 2026020614,
+ "date": "2026-12-27",
+ "game": "NYR@STL",
+ "platforms": [
+  "x",
+  "bluesky"
+ ],
+ "start_utc": "2026-12-27 22:00:00+00:00",
+ "gotn": true,
+ "posts": [
+  {
+   "png": "out/preview/2026-12-27_NYR_at_STL/cards/pick_1.png",
+   "alt": "NY Rangers 19-16-3 at St. Louis 21-14-4. Modeled winner: St. Louis, 52.5%. Projected final, one simulated game our pick wins: St. Louis 3-2. Grid of every final score per 100 simulated games.",
+   "text": "Rangers at Blues, 5:00 PM ET in St. Louis. The Rangers are 4-15-2 when they give up the first goal. The Blues have outscored teams by 9 in the first 5 minutes and have won 4 straight.\n#NYR #STLBlues #NHL",
+   "text_bsky": "Rangers at Blues, 5:00 PM ET in St. Louis. The Rangers are 4-15-2 when they give up the first goal. The Blues have outscored teams by 9 in the first 5 minutes and have won 4 straight.\n#NYR #STLBlues #NHL",
+   "more": [
+    [
+     "out/preview/2026-12-27_NYR_at_STL/cards/little_1.png",
+     "This season, NY Rangers then St. Louis, with league rank. Record allowing first: 4-15-2 (31st), 6-8-3 (12th); Margin, first 5 minutes: +0 (14th), +9 (2nd); Record scoring first: 15-1-1 (1st), 14-6-1 (17th); Record leading after 2: 14-0-1 (6th), 15-0-0 (1st); 3rd-period goal margin: -7 (22nd), +13 (4th); Wins after trailing: 5 (27th), 9 (10th); Losses after leading: 4 (1st), 9 (20th); Road record: 6-10-2 (28th), 8-8-2 (18th)."
+    ],
+    [
+     "out/preview/2026-12-27_NYR_at_STL/cards/ladder_1.png",
+     "League rank of 32, NY Rangers then St. Louis. Shots: 47.8% (25th), 46.9% (27th); Chances: 50.3% (14th), 50.2% (16th); Best chances: 54.4% (6th), 52.6% (10th); Goals: 45.5% (26th), 51.2% (16th); Power play: 23.9% (14th), 22.8% (18th); Penalty kill: 83.3% (4th), 76.8% (19th); Goals saved: +5.5 (12th), +2.4 (15th)."
+    ],
+    [
+     "out/preview/2026-12-27_NYR_at_STL/cards/goalies_1.png",
+     "The goalies. Expected starters, not confirmed. Joonas Korpisalo, NY Rangers: save percentage 0.890, -1.7 goals saved vs. expected (39th of 65), -2.7 over the last 10 games. Joel Hofer, St. Louis: save percentage 0.920, +18.2 goals saved vs. expected (1st of 65), +8.9 over the last 10 games."
+    ]
+   ]
+  }
+ ],
+ "built_utc": "2026-12-27T19:09:49.816822+00:00",
+ "status": "auto",
+ "needs_review": [],
+ "facts": {
+  "pick": "STL 53%",
+  "final": "3-2",
+  "model": "v3.1"
+ },
+ "copy": {
+  "day": "Sun Dec 27",
+  "when": "Tonight · 5:00 PM ET · St. Louis · ESPN+",
+  "headline_card": "St. Louis has won 4 straight, all on the road",
+  "v2_pick_line": "The Blues won at Boston, Washington, Florida and Tampa Bay. They're 5 points up on the Rangers, who've allowed 4.1 goals a game in their last 10.",
+  "little_keys": [
+   "win_allowing_first",
+   "first5_diff",
+   "win_scoring_first",
+   "led_after_2",
+   "p3_diff",
+   "comeback_wins",
+   "blown_leads",
+   "road"
+  ],
+  "v2_little_title": "Rangers are 4-15-2 when they give up first",
+  "v2_little_line": "St. Louis is +9 in the first 5 minutes. The Rangers are 15-1-1 when they score first, best in the NHL.",
+  "v2_ladder_title": "The Rangers' good looks haven't led to goals",
+  "v2_ladder_line": "At 5-on-5 they're 6th in share of the best chances and 26th in share of goals. Over the last 10, they've had 36% of the goals to St. Louis' 56%.",
+  "v2_goalies_title": "Hofer ranks 1st of 65 goalies, Korpisalo 39th",
+  "post": {
+   "text": "Rangers at Blues, 5:00 PM ET in St. Louis. The Rangers are 4-15-2 when they give up the first goal. The Blues have outscored teams by 9 in the first 5 minutes and have won 4 straight.",
+   "text_bsky": "Rangers at Blues, 5:00 PM ET in St. Louis. The Rangers are 4-15-2 when they give up the first goal. The Blues have outscored teams by 9 in the first 5 minutes and have won 4 straight."
+  },
+  "hashtags": "#NYR #STLBlues",
+  "written_by": "claude-sonnet-5-6"
+ }
+}

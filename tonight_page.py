@@ -140,7 +140,7 @@ def saved(lg, day):
 def render(out, lg, sport, kicker, headline, date, through, strip, games, foot, right, nbig=None):
     """games: strongest first (Game of the Night on top). The first few get full cards, the rest one row each."""
     n = len(games)
-    nbig = nbig or (n if n <= 4 else 3 if n <= 6 else 2 if n <= 11 else 1)
+    nbig = nbig or (n if n <= 4 else 3 if n <= 6 else 2 if n <= 10 else 1)
     big, rest = games[:nbig], sorted(games[nbig:], key=lambda g: g["order"])
     check(big)
     hd = ""

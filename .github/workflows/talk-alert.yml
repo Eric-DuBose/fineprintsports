@@ -1,0 +1,95 @@
+# Talk alert (nhl/game/talk.py): when an NHL game is worth a post of its own, opens a GitHub issue assigned to Eric with a card and a
+# caption, minutes after the recap. Eric decides and posts by hand (Dec 27 2026). Posts nothing, makes no paid calls, reads no secrets.
+#   Runs after every "NHL live recaps" run and ends in seconds when no new game has a recap.
+#   By hand: give a game id to see its card in the run's files, with no issue and no commit.
+name: Talk alert
+
+on:
+  workflow_run:
+    workflows: ["NHL live recaps"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      game:
+        description: "Try one game id (no issue, no commit). Blank: look for new games"
+        default: ""
+  pull_request:
+    paths: ["nhl/game/talk.py", ".github/workflows/talk-alert.yml"]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: talk-alert-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      TRY: ${{ github.event_name == 'pull_request' && '2026020601' || inputs.game }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.ref || 'main' }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Games with a new recap
+        id: n
+        run: |
+          IDS="${TRY:-$(python nhl/game/talk.py new)}"
+          echo "ids=$IDS" >> "$GITHUB_OUTPUT"; echo "Games: ${IDS:-none}"
+
+      - name: Python packages and fonts
+        if: steps.n.outputs.ids != ''
+        run: |
+          pip install -q pandas==2.2.3 numpy==2.1.3 scikit-learn==1.5.2 pillow==11.0.0
+          mkdir -p ~/.local/share/fonts; cd ~/.local/share/fonts
+          cp "$GITHUB_WORKSPACE"/assets/fonts/lora-latin-wght-*.woff2 .
+          curl -fsSL --retry 5 --retry-all-errors -o inter.zip https://github.com/rsms/inter/releases/download/v4.1/Inter-4.1.zip
+          unzip -qo inter.zip -d inter && find inter -name "*.ttf" -path "*extras/ttf*" -exec cp {} . \; ; rm -rf inter inter.zip
+          fc-cache -f >/dev/null
+
+      - name: Score them, draw the card
+        if: steps.n.outputs.ids != ''
+        env:
+          IDS: ${{ steps.n.outputs.ids }}
+        run: |
+          if [ -n "$TRY" ]; then OUT="$RUNNER_TEMP/try"; else OUT=alerts/nhl; fi
+          python nhl/game/talk.py check $IDS --out "$OUT"
+          if [ "${{ github.event_name }}" = pull_request ]; then test -s "$OUT/2026020601.png" && cat "$OUT/2026020601.json"; fi
+
+      - uses: actions/upload-artifact@v4
+        if: env.TRY != ''
+        with:
+          name: talk-alert
+          path: ${{ runner.temp }}/try
+
+      - name: Commit
+        if: env.TRY == '' && steps.n.outputs.ids != ''
+        run: |
+          git config user.name "fineprint-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add alerts/nhl
+          git diff --cached --quiet && exit 0
+          git commit -m "Talk alert: looked at $(echo ${{ steps.n.outputs.ids }} | wc -w) NHL games [skip ci]"
+          for n in 1 2 3 4 5 6; do git pull --rebase origin main && git push origin HEAD:main && exit 0; sleep $((n * 4)); done
+          exit 1
+
+      - name: Tell Eric
+        if: env.TRY == ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          D="$RUNNER_TEMP/issues"; python nhl/game/talk.py issues --out "$D"; [ -d "$D" ] || exit 0
+          R="repos/$GITHUB_REPOSITORY"
+          gh api "$R/issues?state=all&creator=github-actions%5Bbot%5D&per_page=50" --jq '.[].title' > "$RUNNER_TEMP/titles"
+          for d in "$D"/*/; do
+            T="$(cat "$d/title.txt")"
+            grep -qxF "$T" "$RUNNER_TEMP/titles" || gh api "$R/issues" -f title="$T" -F body=@"$d/body.md" -f "assignees[]=$GITHUB_REPOSITORY_OWNER" --jq .html_url
+          done

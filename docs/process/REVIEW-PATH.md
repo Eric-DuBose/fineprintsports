@@ -7,6 +7,7 @@ Set Dec 25, 2026 at Eric's request. Model accuracy comes first. Before anything 
 | Kind of content | Checks before it is public | Gap |
 |---|---|---|
 | Automatic posts (standings, tonight, previews, recaps, cards) | Mechanical checks (social/copycheck.py, no @-tags, humanizer tells). Copy Editor gate (social/copyedit.py) reads caption, facts and image; HOLD stops the post. Per-sport validators (nfl/validate.py, nhl/game/validate.py, history.py) and the daily model watch. Model Reviewer before any model change ships. Post watch catches missing posts. | No fresh-eyes look at phone layout per post. Covered in part by the Visual Editor's phone audit when a graphic template changes. |
+| Talk alerts (nhl/game/talk.py, one-off cards Eric posts by hand) | Same shot model and Deserve to Win as the recaps, and the posted numbers when a recap exists. The caption passes social/copycheck.py; a failed check is written on the alert. | Nobody reads the card before Eric does. He is the final look. |
 | One-off posts (promos, holiday posts, deep dives) | Copy Editor gate when they go through social/post.py. | No Statistician sign-off on numbers, no fresh look. |
 | Substack articles | Humanizer pass and Eric's own read. The Statistician audited issue 1 on request (it found a turnover bug), but nothing requires it. | **No required model check and no required final look.** Confirmed: no article path in `.claude/agents/` or the workflows names either one. |
 

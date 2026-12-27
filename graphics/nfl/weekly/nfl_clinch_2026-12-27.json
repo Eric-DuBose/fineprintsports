@@ -1,0 +1,33 @@
+{
+ "text": "Who can clinch today\n\nThe Bills clinch the No. 1 seed with a Jaguars loss or tie. The Broncos can clinch today too.\n\n#FinePrintSports #NFL #BillsMafia #BroncosCountry",
+ "alt": "The Fine Print: who can clinch today, NFL, Sunday, December 27. Bills: a Jaguars loss or tie for the No. 1 seed. Broncos: a Browns loss or tie, or a Patriots loss or tie, or a Steelers loss, for a playoff spot.",
+ "png": "nfl_clinch_2026-12-27_1.png",
+ "more": [],
+ "headline": "Who can clinch today",
+ "plain": "The Bills clinch the No. 1 seed with a Jaguars loss or tie. The Broncos can clinch today too.",
+ "facts": {
+  "rules": "Clinching claims are proven for these exact results. Never change a result ('win or tie' is not 'win'), an opponent, or what is clinched.",
+  "date": "Sunday, December 27",
+  "week": 16,
+  "can_clinch": {
+   "Bills": {
+    "record": "13-2",
+    "ways": "Bills: a Jaguars loss or tie for the No. 1 seed",
+    "settled_by_todays_games": true
+   },
+   "Broncos": {
+    "record": "11-4",
+    "ways": "Broncos: a Browns loss or tie, or a Patriots loss or tie, or a Steelers loss, for a playoff spot",
+    "settled_by_todays_games": true
+   }
+  },
+  "already_in": [
+   "Bears",
+   "Lions",
+   "Bills",
+   "Panthers",
+   "Jaguars",
+   "49ers"
+  ]
+ }
+}

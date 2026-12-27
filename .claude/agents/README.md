@@ -3,36 +3,37 @@
 Every role from The Fine Print Operating Plan is a Claude agent defined here. Eric is the Publisher.
 Agents don't run on their own: a scheduled task or a desk chat calls them, and work moves up the chain below.
 Required checks (docs/process/REVIEW-PATH.md): Statistician sign-off on model numbers, then a fresh final look by someone who did not work on the piece.
+Substack articles: the Editor-in-Chief owns the calendar and the finished piece; the Storyteller drafts with the sport's Desk Editor and Social Media Expert.
 Every piece follows: Statistician → Analyst → Reporter / Storyteller → Art Director → Desk Editor → Copy Editor → Editor-in-Chief → Eric.
 
 | Agent | File | Reports to | Runs |
 |---|---|---|---|
-| Editor-in-Chief | editor-in-chief.md | Publisher | morning note 8:09 AM ET, Tuesday staff meeting ~9 AM ET |
+| Chief of Staff | chief-of-staff.md | Publisher | Morning note 8:09 AM ET, due dates, weekly org check |
+| Editor-in-Chief | editor-in-chief.md | Publisher | weekly plan, Substack calendar, Tuesday staff meeting ~9 AM ET |
 | NHL Desk Editor | nhl-desk.md | Editor-in-Chief | daily (morning recap, tonight preview) |
 | NFL Desk Editor | nfl-desk.md | Editor-in-Chief | each game window, Tue, Wed |
 | NFL Live Picture | nfl-live-picture.md | NFL Desk Editor | each NFL window: Sunday 1, 4:30 and 8 PM, Monday night (Eric only, never posted) |
 | NBA Desk Editor | nba-desk.md | Editor-in-Chief | daily (standings, Tonight), recaps as games end |
 | MLB / MLS Desk Editors | mlb-desk.md, mls-desk.md | Editor-in-Chief | when each desk launches |
 | Reporter | reporter.md | Desk Editor | per game |
-| Storyteller (one per desk) | storyteller.md | Desk Editor | per post, daily reply triage, weekly engagement and video plan |
+| Storyteller (one per desk) | storyteller.md | Desk Editor | per post, Substack drafts, daily reply triage, weekly engagement and video plan |
 | Social Media Expert (one per desk: NFL, NHL, NBA) | social-scout.md | Desk Editor, pitches to Video Editor | trend sweep before each video round |
 | Video Editor | video-editor.md | Eric | each video round |
 | Copy Editor | copy-editor.md | Editor-in-Chief | every piece, last read before Eric or the public |
-| Statistician | statistician.md | Desk Editor | model reviews and whitepapers on request, monthly light review, off-season full review (Opus, high effort) |
+| Statistician | statistician.md | Publisher | model reviews and whitepapers on request, monthly light review, off-season full review (Opus, high effort) |
 | Model Reviewer | model-reviewer.md | Publisher (independent of the Statistician) | before any model change merges, inside the monthly refinement, when the daily model watch flags (Opus) |
 | Analyst | analyst.md | Desk Editor | Tue summary, Wed preview, weekly |
 | Art Director | art-director.md | Desk Editor | per render |
 | Visual Editor | visual-editor.md | Art Director (design), Editor-in-Chief (what ships) | on request and on every graphic change; weekly phone scores in the Tuesday staff meeting |
-| Social Producer | social-producer.md | Editor-in-Chief | each post, weekly report |
+| Social Producer | social-producer.md | Editor-in-Chief | each post, the Instagram and TikTok accounts, weekly report |
 | Data Engineer | data-engineer.md | Editor-in-Chief | on failure, monthly review |
 | Finance Manager | finance-manager.md | Publisher | monthly close |
 | Accountant | accountant.md | Finance Manager | weekly, quarterly |
 | Rights and Compliance | rights-compliance.md | Publisher | before each new source or sponsor |
-| Growth and Partnerships | growth-partnerships.md | Publisher | weekly |
-| Strategist | strategist.md | Publisher | monthly with the close, on request |
+| Strategist | strategist.md | Publisher | weekly growth line (audience, sponsors), monthly with the close, on request |
 | Ideas Lead | ideas-lead.md | Publisher | weekly ideas memo inside the Tuesday staff meeting, on request |
 | Webmaster | webmaster.md | Editor-in-Chief | every site change, weekly health check |
-| Web Designer | web-designer.md | Webmaster | each new page type or sport, monthly design review |
+| Web Designer | web-designer.md | App Designer | each new page type or sport, monthly design review |
 | App Designer | app-designer.md | Webmaster (brand calls: Art Director) | each new app screen; one design lead across iPhone, Android and the site |
 | iPhone Programmer | iphone-programmer.md | Webmaster | every app change, before each iPhone build |
 | Android Programmer | android-programmer.md | Webmaster | every app change, before each Android build |
@@ -43,8 +44,8 @@ Outside help Eric pays for, not agents: a CPA (taxes, entity election) and a tra
 ## Schedules (Eastern time)
 | Scheduled task | When | Who |
 |---|---|---|
-| Morning note | every day, 8:09 AM | Editor-in-Chief: yesterday's posts, model watch, what needs Eric, what is due (Data Engineer on failures) |
-| Tuesday staff meeting | Tuesdays, ~9 AM | Desk reports per desk, teamwork scorecard, Editor-in-Chief plan, Social Producer, Growth, Accountant, Ideas Lead memo (Opus) |
+| Morning note | every day, 8:09 AM | Chief of Staff: yesterday's posts, model watch, what needs Eric, what is due (Data Engineer on failures) |
+| Tuesday staff meeting | Tuesdays, ~9 AM | Desk reports per desk, teamwork scorecard, Editor-in-Chief plan, Social Producer, Strategist, Accountant, Ideas Lead memo (Opus), Chief of Staff org check |
 | Monthly close | 1st of the month, 2:23 PM | Finance Manager, Data Engineer |
 | NFL live picture | Sundays 3:12, 6:42 and 10:42 PM, Mondays 10:42 PM, through the regular season | NFL Live Picture: the playoff picture if every score holds |
 | Quarterly review | 1st of Jan, Apr, Jul, Oct, 3:07 PM | Accountant, Rights and Compliance |

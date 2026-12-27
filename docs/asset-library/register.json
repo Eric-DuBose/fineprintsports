@@ -933,7 +933,7 @@
   "latest_seen": "project files",
   "type": "G",
   "sport": "NFL",
-  "owner": "No owner yet"
+  "owner": "Editor-in-Chief"
  },
  {
   "no": "G-053",
@@ -951,7 +951,7 @@
   "latest_seen": "project files",
   "type": "G",
   "sport": "NFL",
-  "owner": "No owner yet"
+  "owner": "Editor-in-Chief"
  },
  {
   "no": "G-054",
@@ -969,7 +969,7 @@
   "latest_seen": "project files",
   "type": "G",
   "sport": "NFL",
-  "owner": "No owner yet"
+  "owner": "Editor-in-Chief"
  },
  {
   "no": "G-055",
@@ -987,7 +987,7 @@
   "latest_seen": "project files",
   "type": "G",
   "sport": "NFL",
-  "owner": "No owner yet"
+  "owner": "Editor-in-Chief"
  },
  {
   "no": "G-056",
@@ -1059,7 +1059,7 @@
   "latest_seen": "project files",
   "type": "G",
   "sport": "All",
-  "owner": "No owner yet"
+  "owner": "Art Director"
  },
  {
   "no": "G-060",
@@ -1741,7 +1741,7 @@
   "type": "G",
   "sport": "NHL",
   "state": "one-off",
-  "owner": "No owner yet",
+  "owner": "Editor-in-Chief",
   "what": "Team report cards made for the Christmas articles.",
   "script": "project files: nhl-christmas-wishes/scorecards/"
  },
@@ -1752,7 +1752,7 @@
   "type": "G",
   "sport": "NBA",
   "state": "one-off",
-  "owner": "No owner yet",
+  "owner": "Editor-in-Chief",
   "what": "Made for the NBA Christmas article.",
   "script": "project files: substack/nba-xmas/"
  },
@@ -1855,7 +1855,7 @@
   "type": "A",
   "sport": "All",
   "state": "published",
-  "owner": "No owner yet",
+  "owner": "Editor-in-Chief",
   "script": "project files: substack/issue-0-welcome.md"
  },
  {
@@ -1865,7 +1865,7 @@
   "type": "A",
   "sport": "NFL",
   "state": "published",
-  "owner": "No owner yet",
+  "owner": "Editor-in-Chief",
   "script": "project files: substack/how-i-rank.md"
  },
  {
@@ -1875,7 +1875,7 @@
   "type": "A",
   "sport": "NFL",
   "state": "published",
-  "owner": "No owner yet",
+  "owner": "Editor-in-Chief",
   "script": "project files: substack/issue-1-power-rankings.md"
  },
  {
@@ -1885,7 +1885,7 @@
   "type": "A",
   "sport": "NFL",
   "state": "unused draft",
-  "owner": "No owner yet",
+  "owner": "Editor-in-Chief",
   "script": "project files: substack/issue-1-luck-ledger.md"
  },
  {
@@ -1895,7 +1895,7 @@
   "type": "A",
   "sport": "NFL",
   "state": "published",
-  "owner": "No owner yet",
+  "owner": "Editor-in-Chief",
   "script": "project files: substack/nfl-wk16/"
  },
  {
@@ -1905,7 +1905,7 @@
   "type": "A",
   "sport": "NHL",
   "state": "scheduled for Dec 25",
-  "owner": "No owner yet",
+  "owner": "Editor-in-Chief",
   "script": "project files: nhl-christmas-wishes/four-parts/"
  },
  {
@@ -1915,7 +1915,7 @@
   "type": "A",
   "sport": "NHL",
   "state": "scheduled for Dec 25",
-  "owner": "No owner yet",
+  "owner": "Editor-in-Chief",
   "script": "project files: nhl-christmas-wishes/four-parts/"
  },
  {
@@ -1925,7 +1925,7 @@
   "type": "A",
   "sport": "NHL",
   "state": "scheduled for Dec 25",
-  "owner": "No owner yet",
+  "owner": "Editor-in-Chief",
   "script": "project files: nhl-christmas-wishes/four-parts/"
  },
  {
@@ -1935,7 +1935,7 @@
   "type": "A",
   "sport": "NHL",
   "state": "scheduled for Dec 25",
-  "owner": "No owner yet",
+  "owner": "Editor-in-Chief",
   "script": "project files: nhl-christmas-wishes/four-parts/"
  },
  {
@@ -1945,7 +1945,7 @@
   "type": "A",
   "sport": "NBA",
   "state": "draft, publishing not confirmed",
-  "owner": "No owner yet",
+  "owner": "Editor-in-Chief",
   "script": "project files: substack/nba-xmas/article.md"
  },
  {
@@ -1955,7 +1955,7 @@
   "type": "A",
   "sport": "NFL",
   "state": "due Wed Dec 30",
-  "owner": "No owner yet"
+  "owner": "Editor-in-Chief"
  },
  {
   "no": "A-012",
@@ -1964,7 +1964,7 @@
   "type": "A",
   "sport": "NHL",
   "state": "on hold",
-  "owner": "No owner yet",
+  "owner": "Editor-in-Chief",
   "script": "project files: substack/nhl-wk1/"
  },
  {
@@ -1974,7 +1974,7 @@
   "type": "A",
   "sport": "NBA",
   "state": "on hold until mid-January",
-  "owner": "No owner yet"
+  "owner": "Editor-in-Chief"
  },
  {
   "no": "M-001",
@@ -2921,7 +2921,7 @@
   "type": "D",
   "sport": "All",
   "state": "reference",
-  "owner": "No owner yet",
+  "owner": "Social Producer",
   "script": "private page"
  },
  {
@@ -2931,7 +2931,7 @@
   "type": "D",
   "sport": "All",
   "state": "current",
-  "owner": "No owner yet",
+  "owner": "Social Producer",
   "script": "private page"
  },
  {
@@ -2993,5 +2993,15 @@
   "state": "reference",
   "owner": "Visual Editor",
   "script": "private page"
+ },
+ {
+  "no": "D-033",
+  "id": "org-map",
+  "name": "Org map",
+  "type": "D",
+  "sport": "All",
+  "state": "live",
+  "owner": "Chief of Staff",
+  "script": "project files"
  }
 ]

@@ -1,0 +1,35 @@
+# The NFL playoff picture if every score right now were final (nfl/live_picture.py; Eric, Dec 27 2026).
+# Started by the NFL live picture agent during each game window; the result is read from the job log.
+# Posts nothing, commits nothing, makes no paid calls, reads no secrets.
+name: NFL live picture
+
+on:
+  workflow_dispatch:
+    inputs:
+      window:
+        description: "Kickoff of the window, HH:MM ET today (13:00, 16:05, 20:15). Blank: the latest one that has started"
+        default: ""
+  pull_request:
+    paths: ["nfl/live_picture.py", "tests/test_nfl_live_picture.py", ".github/workflows/nfl-live-picture.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      WINDOW: ${{ inputs.window }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q pandas==2.2.3 numpy==2.1.3
+      - name: Schedule and results
+        run: |
+          mkdir -p nfl/raw
+          curl -fsSL --retry 3 --retry-all-errors -o nfl/raw/games.csv https://github.com/nflverse/nfldata/raw/master/data/games.csv
+      - name: The picture if every score holds
+        run: python nfl/live_picture.py ${WINDOW:+--window "$WINDOW"}

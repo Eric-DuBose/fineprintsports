@@ -1,0 +1,140 @@
+{
+ "text": "Magic 94, Raptors 84\n\nOrlando had a 22% chance with 31 seconds left in the second quarter. Desmond Bane finished with 29 points.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #MakeItMagic #WeTheNorth",
+ "alt": "The Fine Print NBA recap: Magic 94, Raptors 84. Win-chance chart with the biggest swings, how rare the game was this season, how often each team wins with average shooting, how rare the game was, a court map of where the points came from, and each team's rotation. Toronto led 53-43 at halftime, then Orlando's win chance bottomed at 22%. Desmond Bane scored 29 and Anthony Black made a 25-foot three in the fourth.",
+ "gotn": false,
+ "facts": {
+  "game": "401910191",
+  "date": "2026-12-26",
+  "score": {
+   "ORL": 94,
+   "TOR": 84
+  },
+  "pregame_home": 0.68,
+  "pregame_margin_home": 5,
+  "pregame_injuries": {
+   "ORL": [
+    [
+     "Franz Wagner",
+     "out",
+     1
+    ],
+    [
+     "Paolo Banchero",
+     "out",
+     1
+    ]
+   ],
+   "TOR": [
+    [
+     "Scottie Barnes",
+     "out",
+     2
+    ],
+    [
+     "Kawhi Leonard",
+     "out",
+     2
+    ],
+    [
+     "Jakob Poeltl",
+     "out",
+     1
+    ]
+   ]
+  },
+  "low": [
+   0.21668404692804305,
+   "Q2 0:31",
+   -12
+  ],
+  "four_factors": {
+   "efg": 6.0861298518416564,
+   "tovr": -7.1627381092405065,
+   "orbr": 1.9445460148071627,
+   "ftr": 2.754517352266362
+  },
+  "fine_print_margin": {
+   "team": "TOR",
+   "points": 2.2
+  },
+  "luck3": {
+   "ORL": -9.87674736260862,
+   "TOR": -21.073934145136448
+  },
+  "luckft": {
+   "ORL": 2.0945269748612816,
+   "TOR": -2.556735669850143
+  },
+  "win": "ORL",
+  "lose": "TOR",
+  "how_rare": {
+   "p_low": "Magic down 12 with 0:31 left in the second. Biggest deficit: 13, in the second.",
+   "p_late": "Magic up 6 with 5:00 left. Raptors never cut into it.",
+   "p_big": "Tristan da Silva's 26‑foot three with 1:57 left in the third. Magic: 53% to 65%.",
+   "p_swing": "4 lead changes and 4 ties. Magic led for 26 of 48 minutes."
+  },
+  "nick": {
+   "ORL": "Magic",
+   "TOR": "Raptors"
+  },
+  "gotn": false,
+  "records": {
+   "ORL": "16-14",
+   "TOR": "12-19"
+  },
+  "line_scores": {
+   "ORL": "25|18|28|23",
+   "TOR": "22|31|13|18"
+  },
+  "biggest_runs": [
+   "13-0 TOR Q2 3:38 to Q2 0:31",
+   "10-0 TOR Q1 2:50 to Q1 0:22",
+   "8-0 ORL Q1 11:35 to Q1 10:31"
+  ],
+  "cold_spells": {
+   "ORL": [
+    8,
+    "Q1 2:09",
+    "Q2 9:29"
+   ],
+   "TOR": [
+    6,
+    "Q2 0:01",
+    "Q3 9:23"
+   ]
+  },
+  "expected_points": {
+   "ORL": 102.6,
+   "TOR": 104.8
+  },
+  "rarity_top_pct": {
+   "p_low": 30.8,
+   "p_late": 43.0,
+   "p_big": 27.9,
+   "p_swing": 19.2
+  },
+  "deck": "Toronto led 53-43 at halftime, then Orlando's win chance bottomed at 22%. Desmond Bane scored 29 and Anthony Black made a 25-foot three in the fourth.",
+  "kicker": "Orlando's threes in the second half decided it"
+ },
+ "headline": "Magic 94, Raptors 84",
+ "png": "NBA Recap TOR at ORL.png",
+ "status": "auto",
+ "cards": [
+  {
+   "png": "cards/401910191_1.png",
+   "alt": "Magic 94, Raptors 84. Toronto led 53-43 at halftime, then Orlando's win chance bottomed at 22%. Desmond Bane scored 29 and Anthony Black made a 25-foot three in the fourth. Win chance by minute, Magic low 22%. Deserved to win: 55% Raptors, if both teams shot at average rates. Expected: Raptors by 2. Final: Magic by 10. Best games: Desmond Bane 29 pts, 2 reb, 6 ast; RJ Barrett 28 pts, 9 reb, 5 ast."
+  },
+  {
+   "png": "cards/401910191_2.png",
+   "alt": "Magic 94, Raptors 84. Court map of where the points came from. Magic: at the rim 22, other twos 18, corner threes 12, other threes 24, free throws 18. Raptors: at the rim 34, other twos 28, corner threes 6, other threes 6, free throws 10."
+  },
+  {
+   "png": "cards/401910191_3.png",
+   "alt": "Magic 94, Raptors 84. The four biggest swings, with the Magic win chance before and after: Q3 1:57, Tristan da Silva makes a 26-foot three, 53% to 65%; Q4 8:12, Anthony Black makes a 25-foot three pointer, 55% to 65%; Q4 7:22, Jamal Cain makes a 23-foot three, 70% to 79%; Q4 5:32, RJ Barrett shooting foul, 76% to 85%."
+  },
+  {
+   "png": "cards/401910191_4.png",
+   "alt": "Magic 94, Raptors 84. Deserved to win: 55% Raptors, if both teams shot at average rates. Expected: Raptors by 2. Final: Magic by 10. Expected points: Magic 103, Raptors 105. 12-point shooting swing to the Magic, bigger than in 64% of games."
+  }
+ ]
+}

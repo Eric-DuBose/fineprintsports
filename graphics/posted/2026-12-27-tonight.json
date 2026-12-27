@@ -1,0 +1,15 @@
+{
+  "x": "https://x.com/i/status/2137210500018495927",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5nx7hrf4x2t",
+  "updated_at": "2026-12-27T15:34:27.686142+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "\"If the Islanders then lose to Ottawa\" is incomplete. The Islanders keep 3rd with any point, so the Rangers pass them only if the Islanders lose in regulation. Before: \"if the Islanders then lose to Ottawa.\" After: \"if the Islanders then lose to Ottawa in regulation.\"",
+      "Graphic, outside the story line: the Game of the Night bullet \"past the Islanders into 3rd in the Metro if the Islanders lose\" has the same gap. It should end \"lose in regulation\". Send this back to the graphic's writer."
+    ],
+    "before": "NHL today: 7 games, Sunday Dec 27\n\nGame of the Night: the Rangers at St. Louis, 5:00 ET. A Rangers win moves them into 3rd in the Metro if the Islanders then lose to Ottawa.\n\nTonight's Fine Print ⬇️\n#FinePrintSports #NHL #NYR #STLBlues #Isles #GoSensGo",
+    "after": "NHL today: 7 games, Sunday Dec 27\n\nGame of the Night: the Rangers at St. Louis, 5:00 ET. A Rangers win moves them into 3rd in the Metro if the Islanders then lose to Ottawa in regulation.\n\nTonight's Fine Print ⬇️\n#FinePrintSports #NHL #NYR #STLBlues #Isles #GoSensGo",
+    "model": "claude-sonnet-5-6"
+  }
+}

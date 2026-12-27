@@ -96,3 +96,13 @@ short version (`src/content/methods/`) and then the full paper. Old `/methods/<i
 Pages project `fineprintsports` only when the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` secrets exist and
 `SITE_DEPLOY` is on. The Pages address stays behind Cloudflare Access (Eric's email only) until Eric says go; DNS for
 fineprintsports.com is the last step. `/live/` now only redirects old links to the sport sections.
+
+## Fixing the X sign-in from a phone (`/signin/x`)
+A private page for the day X posting stops because the sign-in broke. It does what `social/x_auth.py` does on Eric's Mac, which
+still works as the second way. Code: `functions/signin/x/` and `lib/signin.js`. Tests: `npm test`.
+
+- Only someone Cloudflare Access has let in can use it. The page checks that pass itself, so it stays shut if the site's lock comes off.
+- It proves GitHub will accept a save before it sends anyone to X, and it saves only the Fine Print account's sign-in.
+- `site-live.yml` copies its settings from the GitHub secrets to Cloudflare on every deploy, so a changed key needs no extra step.
+- The X app needs this callback address: `https://fineprintsports.pages.dev/signin/x/callback`. Change it when the site moves to its own domain.
+- X charges about a cent for the account check at the end.

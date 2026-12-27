@@ -86,6 +86,10 @@ def main(gid):
             f"\n\nNow write the copy for {gid}.\nFacts (computed by our models; 'win'/'lose' are team codes, "
             "probabilities are 0-1):\n" + json.dumps(facts, ensure_ascii=False) +
             "\n\nScoring plays and turnovers from the play-by-play:\n" + "\n".join(key_plays(gid)))
+    if facts.get("tie"):
+        user += ("\n\nTHIS GAME ENDED IN A TIE. Nobody won or lost. In the facts 'win' is only the visiting team and 'lose' the home team; "
+                 "pre_w, min_w and DW are the visiting team's numbers. Say it finished tied, and never write that either team won, "
+                 "lost, beat the other, came back to win or held on. Win chances leave ties out, so do not call them the odds of the final result.")
     client = anthropic.Anthropic()
     messages = [{"role": "user", "content": user}]
     best = None

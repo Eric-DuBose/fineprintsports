@@ -91,7 +91,7 @@ out += ["", f"Predicting the rest of a team's season (error in points a game): d
 # ---------- 3. Season QC sweep ----------
 if "--no-sweep" not in args:
     g = pd.read_csv(RAW / "games.csv", low_memory=False)
-    ids = g[(g.season == SEASON) & g.result.notna() & (g.result != 0)].game_id.tolist()   # ties get no recap
+    ids = g[(g.season == SEASON) & g.result.notna()].game_id.tolist()
     env = {**os.environ, "NO_RENDER": "1", "OMP_NUM_THREADS": "1"}
 
     def one(gid):
@@ -109,7 +109,7 @@ if "--no-sweep" not in args:
     bad = [r for r in res if not r[1]]
     rate = len(ok) / max(1, len(res))
     if rate < 0.98: fails.append(f"QC sweep: {len(ok)} of {len(res)} games pass ({rate:.1%}, gate 98%)")
-    out += ["## Season QC sweep", "", f"{SEASON} season, {len(res)} decided games: **{len(ok)} pass, {len(bad)} held** "
+    out += ["## Season QC sweep", "", f"{SEASON} season, {len(res)} games: **{len(ok)} pass, {len(bad)} held** "
             f"({rate:.1%}; gate 98%). A held game is never posted.", ""]
     if bad:
         out += ["| Game | Why it was held |", "|---|---|"]

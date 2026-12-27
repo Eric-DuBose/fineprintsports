@@ -36,6 +36,7 @@ h1.t{font-size:34px;margin:12px 0 6px}
 .ls{width:100%;border-collapse:collapse;font:700 24px Inter;margin:8px 0 4px}.ls th{font:700 16px Inter;color:#4A4239;text-align:right}.ls td{text-align:right;padding:4px 0;border-bottom:1px solid #1A161230}.ls td:first-child,.ls th:first-child{text-align:left}
 .hr{display:grid;grid-template-columns:118px 1fr;align-items:center;gap:12px;border-bottom:1px solid #1A161230;flex:1}.hr b{font:800 44px Inter;letter-spacing:-.02em;white-space:nowrap}.hr span{font:800 18px/1.25 Inter}.hr small{display:block;font:500 17px Inter}
 .rg{width:100%;border-collapse:collapse;font:700 19px Inter;font-variant-numeric:tabular-nums;margin-top:6px}.rg th{text-align:left;font:800 17px Inter;white-space:nowrap;padding:0}.rg th.c{text-align:center;font:700 16px Inter;color:#4A4239;padding-bottom:6px}.rg tr:first-child th:first-child{color:#4A4239}.rg td{text-align:center;height:52px;border-bottom:1px solid #1A161220}
+.rg.tied td{height:46px}
 .mfin{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin-top:16px}.mfk{font:800 17px Inter;letter-spacing:.08em}.mfs{color:#F4EFE6;font:800 26px Inter;padding:6px 14px;border-radius:6px}.rgn{font:500 17px/1.35 Inter;margin-top:12px}
 .qh{font:800 16px Inter;color:#B4361B;letter-spacing:.08em;border-bottom:2px solid #1A1612;margin-top:4px}
 .dv{display:flex;align-items:center;gap:8px;flex:1;min-height:0;font:700 16px Inter}.dv span{padding:0 7px;border-radius:4px;white-space:nowrap;line-height:21px}
@@ -62,33 +63,35 @@ def chart(d, w=488, h=270):
         o += f'<text x="{X(7.5 + 15 * q):.1f}" y="{h - 4}" text-anchor="middle" font-size="16" font-weight="700" fill="{GREY}">Q{q + 1}</text>'
     if end > 60:
         o += f'<text x="{X((60 + end) / 2):.1f}" y="{h - 4}" text-anchor="middle" font-size="16" font-weight="700" fill="{GREY}">OT</text>'
-    for y, t in ((20, d["win"]), (h - 28, d["lose"])):
-        o += f'<text x="4" y="{y}" font-size="18" font-weight="800" fill="{d["col"][t]}" stroke="{PAPER}" stroke-width="5" paint-order="stroke">{esc(d["nick"][t])}</text>'
+    for y, t, x in ((20, d["win"], "’ win chance" if d.get("tie") else ""), (h - 28, d["lose"], "")):
+        o += f'<text x="4" y="{y}" font-size="18" font-weight="800" fill="{d["col"][t]}" stroke="{PAPER}" stroke-width="5" paint-order="stroke">{esc(d["nick"][t])}{x}</text>'
     return f'<svg width="{w}" height="{h}" viewBox="0 0 {w} {h}" style="display:block">{o}</svg>'
 
 
 def cards(d):
     """[(key, page, alt)] in posting order, from plain numbers (see from_recap for the names)."""
     W, L, nick, col, sc = d["win"], d["lose"], d["nick"], d["col"], d["sc"]
-    mk = lambda body, src: shell("football", body, eyebrow=f"NFL · WEEK {d['week']} FINAL", css=CSS, size=CARD_TALL, source=src)
-    final = f"{nick[W]} {sc[W]}, {nick[L]} {sc[L]}"
+    mk = lambda body, src: shell("football", body, eyebrow=f"NFL · WEEK {d['week']} " + ("· TIE" if d.get("tie") else "FINAL"), css=CSS, size=CARD_TALL, source=src)
+    final = f"{nick[W]} {sc[W]}, {nick[L]} {sc[L]}" + (". It finished tied" if d.get("tie") else "")
     out = []
 
-    big = d["big"]; before, after = round(big["before"] * 100), round(big["after"] * 100)
+    big = d["big"]; bt = W; before, after = round(big["before"] * 100), round(big["after"] * 100)
+    if d.get("tie") and after < before: bt, before, after = L, 100 - before, 100 - after   # no winner to follow: show the team the play helped
+    note = f'<div class="cap" style="font-size:22px;margin-top:12px">{esc(d["tie"])}</div>' if d.get("tie") else ""
     rows = "".join(f'<div class="sc1" style="color:{col[t]}">{logo("nfl", t, 72, 60)}<span class="n" style="white-space:nowrap;font-size:{46 if len(nick[t]) < 9 else 36}px">{esc(nick[t])}<span class="rc"> {d["rec"][t]}</span></span><b>{sc[t]}</b></div>' for t in (W, L))
     out.append(("score", mk(
-        f'<div style="margin-top:14px">{rows}</div><div style="border-top:3px solid {INK};margin:14px 0 0"></div>'
+        f'<div style="margin-top:14px">{rows}</div><div style="border-top:3px solid {INK};margin:14px 0 0"></div>{note}'
         f'<div style="margin:auto 0"><div class="k">THE BIGGEST PLAY</div><div class="play">{esc(big["text"])}</div>'
-        f'<div class="wp" style="color:{col[W]};margin-top:22px"><i>{before}%</i><i>→</i>{after}%</div><div class="cap">{esc(nick[W])}’ chance to win</div></div>',
+        f'<div class="wp" style="color:{col[bt]};margin-top:22px"><i>{before}%</i><i>→</i>{after}%</div><div class="cap">{esc(nick[bt])}’ chance to win{", ties left out" if d.get("tie") else ""}</div></div>',
         "Our win model · Data: nflverse"),
-        f"{final}. The biggest play: {big['text']} The {nick[W]}' chance to win went from {before}% to {after}%."))
+        f"{final}. The biggest play: {big['text']} The {nick[bt]}' chance to win went from {before}% to {after}%{', ties left out' if d.get('tie') else ''}."))
 
     if d.get("series"):
         lst = "".join(f'<div class="kp"><span class="num">{i}</span><span>{esc(k["short"])}<small>{k["when"]}</small></span>'
                       f'<em style="color:{col[W] if k["after"] >= k["before"] else col[L]}">{round(k["before"] * 100)}% → {round(k["after"] * 100)}%</em></div>'
                       for i, k in enumerate(d["plays"], 1))
         out.append(("swing", mk(f'<h1 class="t">How it swung</h1>{chart(d)}<div style="display:flex;flex-direction:column;flex:1;margin-top:6px">{lst}</div>',
-                                f"{nick[W]}’ chance · Data: nflverse"),
+                                "Ties left out · Data: nflverse" if d.get("tie") else f"{nick[W]}’ chance · Data: nflverse"),
                     f"{final}. {nick[W]} win chance over the game. " + " ".join(f"{k['short']}, {k['when']}: {round(k['before'] * 100)}% to {round(k['after'] * 100)}%." for k in d["plays"])))
 
     if d.get("players"):
@@ -131,7 +134,7 @@ def cards(d):
     if d.get("matchups"):
         mu = ""
         one = lambda t: re.sub(r"(\d) (?=yds?\b|rec\b|car\b|TD\b|INT\b|sacks?\b|takeaways?\b|fum\b|FG\b|ret\b|4th\b)", "\\1\u00a0", re.sub(r"(?<![\d,-])1 yds\b", "1 yd", t))
-        d = {**d, "matchups": [{**m, W: (m[W][0], one(m[W][1]), m[W][2]), L: (m[L][0], one(m[L][1]), m[L][2])} for m in d["matchups"]]}
+        d = {**d, "matchups": [{**m, W: (m[W][0], one(m[W][1]).replace("4th stop", "4th\u00a0stop"), m[W][2]), L: (m[L][0], one(m[L][1]).replace("4th stop", "4th\u00a0stop"), m[L][2])} for m in d["matchups"]]}
         for m in d["matchups"]:
             a, b = m[W], m[L]; diff = a[2] - b[2]; wn = W if diff > 0 else L
             mu += (f'<div class="mu"><span style="color:{col[W]}"><b>{esc(a[0])}</b><small style="color:{INK}">{esc(a[1])}</small></span>'
@@ -232,13 +235,18 @@ def from_recap(R):
         q = min(int(qf.get(r.fixed_drive, 4)), 5); y = int(yd.get(r.fixed_drive, 0))
         drives.append({"team": r.team, "text": f"{lab} · {str(y).replace('-', '−')} yds", "css": css, "score": score, "q": q, "first": q != last_q}); last_q = q
     rare = [(lab, f"Top {max(1, round(share * 100))}%" if share < .5 else "Typical", sent) for lab, share, _, _, _, sent in R["cands"]]
-    matchups = [dict(pos=p, **m) for p, m in R["rows"]]
+    matchups = [dict(pos=p, **m) for p, m in R["rows_card"]]
     import re
     line = re.sub(r"</?b>", "", R["vline"]).split(" · ")[0]
     mf = R["MF"]; hn, an = nick[R["HOME"]], nick[R["AWAY"]]
     grid = R["replay_grid"]()   # fills MF, the modeled final
     grid_alt = f"Modeled final: {hn} {mf['home']}, {an} {mf['away']}. The grid shows the share of 20,000 replays by winning margin and total points."
-    return {"grid_alt": grid_alt, "hero": [(n, k, x, c) for n, k, x, c in R["hero"][:4]], "quarters": R["qsc"], "line": line, "grid": grid,
+    tie = ""
+    if R["TIE"]:
+        n = R["TIES"]; first = "The first tie of 2026" if n["season"] == 1 else f"The {R['ordn'](n['season'])} tie of 2026"
+        tie = f"Tied after overtime. {first}, and the {R['ordn'](n['since'])} since 2022."
+        grid_alt += f" The real final, {R['SC'][W]}-{R['SC'][L]}, is marked between the two teams."
+    return {"tie": tie, "grid_alt": grid_alt, "hero": [(n, k, x, c) for n, k, x, c in R["hero"][:4]], "quarters": R["qsc"], "line": line, "grid": grid,
             "drives": drives, "rare": rare, "ngames": len(R["GT"]), "matchups": matchups, "week": int(R["gm"].week), "win": W, "lose": L, "nick": nick, "col": col, "sc": R["SC"], "rec": {t: R["rec"](t) for t in (W, L)},
             "big": big, "plays": plays, "series": series, "end": end,
             "potg": {"name": potg["name"], "team": potg.team, "line": R["potg_stat"], "share": sg(potg.wpa * 50, 0) + "%"},

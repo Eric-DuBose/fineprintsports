@@ -47,7 +47,7 @@ def caption(gid):
     tags = f"#FinePrintSports #NFL #{TAG.get(w, w)} #{TAG.get(l, l)}"
     text = "\n\n".join(x for x in [line1, hook, "Today's Fine Print ⬇️", tags] if x)
     alt = (f"The Fine Print NFL recap: {line1}, Week {int(g.week)}. Win-probability chart, key plays, rarity meter, "
-           f"position-by-position matchups, who won it, and Deserve to win. {f.get('verdict', '')} "
+           f"position-by-position matchups, {'who swung it' if f.get('tie') else 'who won it'}, and Deserve to win. {f.get('verdict', '')} "
            + (st.get("deck") or ""))
     sys.path.insert(0, str(ROOT.parent / "social"))
     from copyedit import compact
@@ -72,13 +72,14 @@ def eric_card(gid, day, games):
     m = tup(*m) if m else None
     g = games.loc[gid]
     f = tup(*(home, g.home_score, away, g.away_score) if g.home_score > g.away_score else (away, g.away_score, home, g.home_score))
+    if g.home_score == g.away_score: f = ("Tied", f"{int(g.away_score)}-{int(g.home_score)}", "", "", "#1c1a16")
     G = pd.read_csv(ROOT / "raw/games.csv", low_memory=False)
     board = EP.board_for(G)
     name = f"NFL Eric Equation {away} at {home}.png"
     ES.render(OUT / day / name, f"{NICK[away]} at {NICK[home]}", m, e, f, board)
     alt = (f"The Eric Equation vs. The Math for {NICK[away]} at {NICK[home]}: the model picked {m[0]} {m[1]}, {m[2]} {m[3]}; " if m else
            f"The Eric Equation vs. The Math for {NICK[away]} at {NICK[home]}: ") + \
-          f"Eric picked {e[0]} {e[1]}, {e[2]} {e[3]}; the final was {f[0]} {f[1]}, {f[2]} {f[3]}. Season, same games: Math {board['math']}, Eric {board['eric']}."
+          f"Eric picked {e[0]} {e[1]}, {e[2]} {e[3]}; the final was {f'{f[0]} {f[1]}, {f[2]} {f[3]}'.strip(', ')}. Season, same games: Math {board['math']}, Eric {board['eric']}."
     return name, alt
 
 

@@ -21,7 +21,7 @@ def scored(y):
     return wp_model.apply(p, missing="skip")
 
 
-def rows_for(p, y):
+def rows_for(p, y, ties=False):
     """p: one season's play-by-play with home_wp_h (scored(), or refresh.score()'s output)."""
     rows = []
     for gid, g in p.groupby("game_id", sort=True):
@@ -29,7 +29,7 @@ def rows_for(p, y):
         g = g[g.home_wp_h.notna()]
         if not len(g): continue
         hs, as_ = g.home_score.iloc[0], g.away_score.iloc[0]
-        if hs == as_: continue
+        if hs == as_ and not ties: continue   # a tie has no winner, so it stays out of the table
         hw = g.home_wp_h.values; home_won = hs > as_
         ww = hw if home_won else 1 - hw
         diff = (g.total_home_score - g.total_away_score).values; sgn = np.sign(diff[diff != 0])

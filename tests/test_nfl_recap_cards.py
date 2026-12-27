@@ -33,3 +33,15 @@ def test_failed_build_leaves_no_record(tmp_path):
     record.write_text("[]")
     NC.build({}, tmp_path, "g", record)
     assert not record.exists()
+
+
+def test_a_tie_names_no_winner():
+    """A tied game: both scores, how rare it is, and the biggest play from the side of the team it helped (Eric, Dec 26)."""
+    d = dict(win="BAL", lose="PIT", nick={"BAL": "Ravens", "PIT": "Steelers"}, col={"BAL": "#241773", "PIT": "#000000"}, sc={"BAL": 13, "PIT": 13},
+             rec={"BAL": "4-9-1", "PIT": "8-5-1"}, week=15, tie="Tied after overtime. The 2nd tie of 2026, and the 5th since 2022.",
+             big={"text": "The Steelers converted 4th and 1.", "before": .44, "after": .15})
+    key, page, alt = NC.cards(d)[0]
+    assert key == "score" and "WEEK 15 · TIE" in page and "2nd tie of 2026" in page
+    assert "Steelers’ chance to win" in page and "85%" in page and "from 56% to 85%" in alt and "It finished tied" in alt
+    key, page, alt = NC.cards({**d, "tie": "", "sc": {"BAL": 16, "PIT": 13}})[0]
+    assert "WEEK 15 FINAL" in page and "Ravens’ chance to win" in page and "tied" not in alt

@@ -1,0 +1,25 @@
+{
+ "fine_print": "The expected goals (xG) totals were nearly even, 2.63 for Calgary and 2.47 for Vancouver. At 5-on-5 strength, Calgary had 2.20 xG to Vancouver's 1.37.",
+ "vt": "Replaying every shot at league-average goaltending, Vancouver wins 46.7% of the time. Vancouver scored 1 goal on 2.47 expected, and Dustin Wolf stopped 1.47 more goals than expected for Calgary.",
+ "post": "Vancouver had a 63% win chance with 5:06 left in the second. Calgary scored twice after that and won. The graphic tracks the odds after each goal.",
+ "alt": "Final score Calgary 2, Vancouver 1. Calgary's win chance: 39% after Boeser's goal, 60% after Nemec's, 89% after Middleton's. Deserve to Win: Calgary 53.3%, Vancouver 46.7%, with a grid of simulated scores. Also a rink map of goals and chances, a team chance table, every shot in order, three stars and both goalies. Wolf saved 23 of 24 shots, Meriläinen 24 of 26.",
+ "calls": [
+  [
+   "2.20",
+   "Calgary expected goals at 5-on-5, Vancouver had 1.37"
+  ],
+  [
+   "63%",
+   "Vancouver's peak win chance, 5:06 left in the second"
+  ],
+  [
+   "1.47",
+   "Goals saved above expected for Dustin Wolf, Calgary's goalie"
+  ],
+  [
+   "41-39",
+   "Unblocked shot attempts, Calgary 41, Vancouver 39"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

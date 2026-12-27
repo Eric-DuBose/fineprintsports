@@ -1,0 +1,157 @@
+{
+ "text": "Flames 2, Canucks 1\n\nVancouver had a 63% win chance with 5:06 left in the second. Calgary scored twice after that and won. The graphic tracks the odds after each goal.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Canucks #Flames",
+ "text_bsky": "Flames 2, Canucks 1\n\nVancouver had a 63% win chance with 5:06 left in the second. Calgary scored twice after that and won. The graphic tracks the odds after each goal.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Canucks #Flames",
+ "alt": "Final score Calgary 2, Vancouver 1. Calgary's win chance: 39% after Boeser's goal, 60% after Nemec's, 89% after Middleton's. Deserve to Win: Calgary 53.3%, Vancouver 46.7%, with a grid of simulated scores. Also a rink map of goals and chances, a team chance table, every shot in order, three stars and both goalies. Wolf saved 23 of 24 shots, Meriläinen 24 of 26.",
+ "game_id": "2026020609",
+ "png": "2026020609.png",
+ "facts": {
+  "game_id": 2026020609,
+  "final": "Canucks 1, Flames 2",
+  "winner": "Calgary",
+  "loser": "Vancouver",
+  "home": "Calgary",
+  "away": "Vancouver",
+  "game_of_the_night": false,
+  "records_after": {
+   "Vancouver": "8-30-2, 18 pts",
+   "Calgary": "15-20-4, 34 pts"
+  },
+  "goals": [
+   {
+    "time": "2nd 11:19",
+    "team": "VAN",
+    "scorer": "Brock Boeser",
+    "tag": ""
+   },
+   {
+    "time": "2nd 16:22",
+    "team": "CGY",
+    "scorer": "Simon Nemec",
+    "tag": "(PP)"
+   },
+   {
+    "time": "3rd 13:35",
+    "team": "CGY",
+    "scorer": "Jake Middleton",
+    "tag": ""
+   }
+  ],
+  "shots_on_goal": {
+   "Vancouver": 24,
+   "Calgary": 26
+  },
+  "unblocked_shots": {
+   "Vancouver": 39,
+   "Calgary": 41
+  },
+  "xg_no_empty_net": {
+   "Vancouver": 2.47,
+   "Calgary": 2.63
+  },
+  "empty_net_goals": {
+   "Vancouver": 0,
+   "Calgary": 0
+  },
+  "story_on_graphic": {
+   "headline": "The Flames trailed for 5 minutes and came back to win",
+   "sentence": "The chances were nearly even, 2.63 xG to 2.47, and Jake Middleton scored the winner in the third."
+  },
+  "xg_5v5": {
+   "Vancouver": 1.37,
+   "Calgary": 2.2
+  },
+  "deserve_to_win_pct": {
+   "Vancouver": 46.7,
+   "Calgary": 53.3
+  },
+  "pregame_win_chance_pct": {
+   "Vancouver": 36,
+   "Calgary": 64
+  },
+  "loser_peak_win_chance": {
+   "pct": 63,
+   "when": "5:06 left in the second"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   39,
+   60,
+   89
+  ],
+  "offensive_zone_time_pct": {
+   "Vancouver": 46,
+   "Calgary": 54
+  },
+  "faceoffs_won": {
+   "Vancouver": 21,
+   "Calgary": 26
+  },
+  "faceoff_impact_win_chance_points_to_away": 3.3,
+  "power_plays_goals": {
+   "Vancouver": "2 (0)",
+   "Calgary": "3 (1)"
+  },
+  "goalies": {
+   "CGY": [
+    {
+     "name": "D. Wolf",
+     "saves": 23,
+     "shots": 24,
+     "gsax": 1.47,
+     "pctile_vs_nhl_starts": 83
+    }
+   ],
+   "VAN": [
+    {
+     "name": "L. Meriläinen",
+     "saves": 24,
+     "shots": 26,
+     "gsax": 0.63,
+     "pctile_vs_nhl_starts": 64
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Simon Nemec",
+    "team": "CGY",
+    "game_score": 1.85,
+    "line": "1 goal, 1 assist, 0.14 individual xG, 2 shots"
+   },
+   {
+    "name": "Dustin Wolf",
+    "team": "CGY",
+    "game_score": 1.55,
+    "line": "23 saves on 24 shots, +1.5 goals saved above expected"
+   },
+   {
+    "name": "Brock Boeser",
+    "team": "VAN",
+    "game_score": 1.18,
+    "line": "1 goal, 0.45 individual xG, 3 shots"
+   }
+  ]
+ },
+ "headline": "Flames 2, Canucks 1",
+ "pregame_source": "card",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude",
+ "cards": [
+  {
+   "png": "cards/2026020609_1.png",
+   "alt": "Flames 2, Canucks 1. Deserve to win: Flames, 53%, with every shot replayed at its chance of going in. Grid of how often each score came up."
+  },
+  {
+   "png": "cards/2026020609_2.png",
+   "alt": "Flames 2, Canucks 1. Rink map of every goal and big chance. Goals: Boeser (Canucks), 2nd 11:19, 28 feet, 22% chance; Nemec (PP) (Flames), 2nd 16:22, 42 feet, 9% chance; Middleton (Flames), 3rd 13:35, 68 feet, 1% chance."
+  },
+  {
+   "png": "cards/2026020609_3.png",
+   "alt": "Flames 2, Canucks 1. The chances, Canucks then Flames: xG (5-on-5) 1.37 to 2.20; xG (all) 2.47 to 2.63; Offensive zone 45.9% to 54.1%; Time in the lead 5:03 to 6:25; Best chances 4 to 4; Inner-slot shots 8 to 10; Power-play goals 0 for 2 to 1 for 3; Power-play xG 0.36 to 0.43; xG off faceoffs 0.18 to 0.01; Faceoffs won 21 (45%) to 26 (55%); Faceoff impact +3.3% to −3.3%."
+  },
+  {
+   "png": "cards/2026020609_4.png",
+   "alt": "Flames 2, Canucks 1. Every unblocked shot in order by period: Canucks 39, Flames 41, with goals, best chances and power plays marked, and the score and win chance after each goal."
+  }
+ ]
+}

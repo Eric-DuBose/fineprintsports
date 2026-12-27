@@ -18,6 +18,12 @@ Format:
 
 ---
 
+## 2026-12-26 · NHL player card: surplus by year, defense, comparisons at the bottom · PR 243
+- Change: each year left on a deal shows worth, pay and the surplus between them. New stats: five-on-five expected goals against per 60 and share of expected goals with him on the ice, every season since 2021-22 (nhl/players/onice.py; rerun it after new shift reports). Comparable players show the deal they are on, worth, and expiry; players with no deal on file or no games this season give way to the next closest. No model numbers changed.
+- Why: Eric (Dec 26): "if in 2030 his play puts him at worth 14m, and hes paid 9m, his surplus is 5m. That's the juice"; "Metrics for Defense matter too."
+- Evidence: descriptive counts, not adjusted for teammates or opponents. Surplus is worth minus pay, so it carries worth's error; no green or red (Model Reviewer, Dec 26).
+- Posts affected: none (private cards).
+
 ## 2026-12-26 · NHL player card: worth by year in place of far-off prices · PR 243
 - Change: a next-deal price prints only when the contract ends next summer and nothing is signed. Everyone else gets worth and pay as shares of the cap for each year left. No model numbers changed.
 - Why: Eric (Dec 26), on 2 x $6.86M for Jake Guentzel in 2031: "BROKEN... There's no way he gets a 3m decline in salary."

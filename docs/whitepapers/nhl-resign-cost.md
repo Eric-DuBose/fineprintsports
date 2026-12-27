@@ -131,7 +131,7 @@ Everyone else gets his worth and his pay as shares of the cap for each year left
 | 2 | 1.23 / 1.22 | 3.11 / 3.02 | 0.91 / 0.89 |
 | 3 | 1.16 / 1.14 | 2.99 / 2.85 | 0.76 / 0.72 |
 
-At three years aging beats holding play flat for everyone (squared miss, [0.07, 0.18]) and at 31 and older ([0.16, 0.43]); for the top group it leans the right way and is not proven. "Happened" is the model's own later rating, so the misses are understated. Under 25 runs low. A longer check on points since 2007 has the curve about right for top players through five years and too high after that (31 to 34, eight years on: 10% kept, 24% projected). So the average covers this season and the next three, the fine print says years past five likely run high, and nothing is colored as a good or bad deal: on 85% of 222 current deals pay sits inside worth's own 80% range. Goalies show pay only.
+At three years aging beats holding play flat for everyone (squared miss, [0.07, 0.18]) and at 31 and older ([0.16, 0.43]); for the top group it leans the right way and is not proven. "Happened" is the model's own later rating, so the misses are understated. Under 25 runs low. A longer check on points since 2007 has the curve about right for top players through five years and too high after that (31 to 34, eight years on: 10% kept, 24% projected). So the average covers this season and the next three, the card says worth is roughest after those four seasons, and nothing is colored as a good or bad deal: on 85% of 222 current deals pay sits inside worth's own 80% range. Goalies show pay only.
 
 ## Worth is a separate model (Dec 26, 2026)
 

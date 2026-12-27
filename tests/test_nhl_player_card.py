@@ -40,3 +40,17 @@ def test_every_team_has_a_name_and_colors():
 def test_zone_sides_are_the_shooters():
     import numpy as np
     assert list(card_facts.zone(np.array([10., 10., 5., 30., 50.]).view(), np.array([25., -25., 0., 0., 0.]))) == ["Left side", "Right side", "Inner slot", "High slot", "Point"]
+
+
+def test_defense_numbers_come_from_time_on_ice():
+    """Expected goals with him on the ice at five-on-five, both ways. Fewer against is better, so the lowest ranks first."""
+    L = card_facts.league()[0]; now = L[(L.season == card_facts.CUR) & (L.group == "defensemen")]; r, n = card_facts.ranks(card_facts.CUR, "defensemen")
+    x = card_facts.line(now[now.player_id == 8480069], False); assert 1.5 < x["xga60"] < 4 and .4 < x["xgs"] < .7
+    low = r.xga60.idxmin(); assert r.xga60[low] == 1 and all(card_facts.line(now[now.player_id == low], False)["xga60"] <= card_facts.line(now[now.player_id == i], False)["xga60"] for i in r.index[:40])
+    s = L[(L.group != "goalies") & (L.ev > 0)]; assert abs(s.xgf.sum() / s.xga5.sum() - 1) < 1e-3 and (s.ev <= s.toi_sec + 30).mean() > .99      # every chance for one side is against the other
+
+
+def test_yardsticks_stand_beside_each_number():
+    F = card_facts.facts("8477404"); y = F["yard"]; ks = card_facts.YARD[False]
+    assert set(ks) <= set(y["own"]) and set(ks) <= set(y["peer"]) and y["peer"]["name"].endswith("forward") and y["lead"]["p"]["v"] >= F["line"]["p"] and y["lead"]["xga60"]["v"] <= F["line"]["xga60"]
+    assert len(F["contract"]["comps"]) == 4 and all(c["deal"] and c["worth"] for c in F["contract"]["comps"])

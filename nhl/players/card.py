@@ -33,7 +33,8 @@ STAT = {"gsae": ("Goals saved above expected", "Goals saved<br>above exp.", sign
         "hqsv": ("Save % on the best chances", "Save % on<br>best chances", pct3), "strong": ("Starts better than expected", "Starts better<br>than expected", share),
         "p": ("Points", "Points", whole), "g": ("Goals", "Goals", whole), "a": ("Assists", "Assists", whole), "ixg": ("Expected goals", "Expected<br>goals", lambda v: f"{v:.1f}"),
         "p60": ("Points per 60 minutes", "Points<br>per 60", lambda v: f"{v:.2f}"), "toi": ("Ice time", "Ice time", lambda v: f"{int(v)}:{int(v % 1 * 60):02d}"),
-        "fin": ("Goals above expected", "Goals above<br>expected", signed)}
+        "fin": ("Goals above expected", "Goals above<br>expected", signed),
+        "xga60": ("Expected goals against per 60", "Expected goals<br>against per 60", lambda v: "–" if math.isnan(v) else f"{v:.2f}"), "xgs": ("Share of expected goals", "Share of<br>expected goals", share)}
 
 CSS = f"""
 *{{box-sizing:border-box;margin:0;padding:0}}
@@ -57,6 +58,11 @@ body{{font-family:Inter,sans-serif;color:{INK};-webkit-font-smoothing:antialiase
 .vs .k{{font-size:15px;font-weight:500;line-height:1.25;white-space:nowrap}} .vs .x{{font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1.2;white-space:nowrap}} .vs .x i{{font-style:normal;font-size:16px;font-weight:700;letter-spacing:0;margin-left:7px}}
 .like{{width:100%;table-layout:fixed;border-top:1px solid {INK}}} .like th,.like td{{text-align:left;white-space:nowrap;width:19.5%;border:0;padding:1.5px 6px 1.5px 0;font-size:16px;font-weight:650;line-height:1.3}} .like th:first-child,.like td:first-child{{width:22%;font-weight:500;font-size:15px}}
 .like th{{padding-top:8px;font-size:17px;font-weight:750}} .like th:first-child{{font-size:17px;font-weight:750}} .like i.none{{margin-left:0}} .like i{{font-style:normal;font-size:13.5px;font-weight:500;color:{MUTE};margin-left:7px}}
+.left i{{font-weight:500}} .left tr.plus td{{font-size:22px;font-weight:800;letter-spacing:-.01em;border-top:1px solid {RULE};line-height:1.25}} .left tr.plus td:first-child{{font-size:15px;font-weight:750;letter-spacing:0}}
+.many th:first-child,.many td:first-child{{width:20%}} .many td{{font-size:14.5px;padding-right:0}} .many i{{display:block;font-size:12.5px;margin:0;line-height:1.05}} .many tr.plus td{{font-size:18px}}
+.core th,.core td{{border:0;padding:1px 4px;text-align:center}} .core th:first-child,.core td:first-child{{text-align:left;font-size:15px;font-weight:500;width:21%}} .core th{{font-size:14.5px}}
+.core .over td{{font-size:14px;font-weight:500;color:{MUTE};border-bottom:1px solid {RULE}}} .core .over td:first-child{{border:0}} .core .v td{{font-size:38px;font-weight:800;letter-spacing:-.03em;line-height:1.12}} .core tr.v td:first-child{{font-size:15px;letter-spacing:0;font-weight:750;color:{INK}}} .core{{table-layout:fixed}}
+.core .r td{{font-size:16px;font-weight:700}} .core .r em{{font-style:normal;font-size:13px;margin-left:5px}} .core .y td{{font-size:16px;font-weight:600}} .core .r+.y td{{border-top:1px solid {RULE};padding-top:4px}} .core .y i{{display:block;font-style:normal;font-size:12.5px;font-weight:500;color:{MUTE};line-height:1.1}}
 .boxes{{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-top:5px}} .boxes>div{{padding:3px 0 4px}}
 .boxes h4{{font-size:14px;font-weight:650;white-space:nowrap}} .boxes b{{display:block;font-size:25px;font-weight:800;line-height:1.12}} .boxes span{{display:block;font-size:14px;font-weight:550;white-space:nowrap}}
 .big{{display:grid;grid-template-columns:repeat(4,1fr);border-top:4px solid {INK};border-bottom:1px solid {INK}}}
@@ -125,22 +131,7 @@ def story(F):
     return f"{last} has {plural(p, 'point')} in {plural(gp, 'game')}" + (f", {ordinal(rk[0])} among {F['group']}" if rk else "")
 
 
-def versus(F):
-    """The headline number against four yardsticks: three at the same number of games, and the leader's total so far."""
-    G, C = F["goalie"], F["compare"]; me = round(F["line"]["gsae" if G else "p"])
-    show = (lambda v: signed(v, 0)) if G else whole
-    def cell(k, v, gap=True):
-        d = me - round(v); col = GOOD if d > 0 else BAD if d < 0 else MUTE
-        g = f'<i style="color:{col}">{"even" if not d else f"he is {abs(d)} " + ("ahead" if d > 0 else "behind")}</i>' if gap else ""
-        return f'<div><div class="k">{k}</div><div class="x">{show(round(v))}{g}</div></div>'
-    o = ""
-    if "last" in C: o += cell("Same point last season", C["last"])
-    if "own" in C: o += cell(f"His average, last {C['own']['n']} seasons", C["own"]["v"])
-    if G or F.get("role"): o += cell(f"Typical {C['peer']}", C["typical"])      # a call-up with no line yet has no peers to sit beside
-    b = C["best"]; o += cell(("Next best: " if b["first"] else "Leader: ") + html.escape(b["name"].split(" ", 1)[-1]), b["v"])
-    return f'<div class="vs">{o}</div>'
-
-
+over = lambda v: "$0" if abs(v) < .05 else f"{'+' if v > 0 else '−'}${abs(v):.1f}M"      # worth minus pay
 money = lambda v: next(f"${v:.{d}f}M" for d in (1, 2, 3) if d == 3 or abs(v * 10 ** d - round(v * 10 ** d)) < 1e-6)
 span = lambda a, n: CF.season_name(a * 10000 + a + 1) if n == 1 else f"{CF.season_name(a * 10000 + a + 1)} to {CF.season_name((a + n - 1) * 10000 + a + n)}"
 
@@ -158,6 +149,8 @@ def deal(F):
     keep = [i for i in range(4) if i != 1 or not rest(F)]                      # the year by year table below already has the share
     h = "<th>Contract</th>" + "".join(f'<th class="{x[-1]}">{x[0]}</th>' for x in cols)
     b = "".join(f'<tr class="{"" if i else "pay"}"><td>{r}</td>' + "".join(f'<td class="{x[-1]}">{x[i + 1]}</td>' for x in cols) + "</tr>" for i, r in enumerate(rows) if i in keep)
+    w = (F.get("worth") or {}).get("dollars")
+    if m and w is not None and now["aav"]: b += f'<tr><td>Surplus</td><td><b>{over(w - now["aav"])}</b> now</td></tr>'
     return f'<table class="deal{" tight" if len(cols) > 3 else ""}"><tr>{h}</tr>{b}</table>'
 
 
@@ -181,35 +174,34 @@ def spot(F):
     if left:
         if left[0]["worth"] is None: return ""                                 # goalies: no dollar worth yet
         near = left[:4]; n = len(near); paid = "" if any(y["paid"] is None for y in near) else f', paid {money(round(sum(y["paid"] for y in near) / n, 2))}'    # this season and three more: as far as aging has been tested
-        o += f'<div><div class="k">His average worth</div><b>${sum(y["worth"] for y in near) / n:.1f}M</b><div class="t">a year through {near[-1]["season"] + 1}{paid}</div></div>'
+        if paid: o += f'<div><div class="k">Surplus a year through {near[-1]["season"] + 1}</div><b>{over(sum(y["worth"] - y["paid"] for y in near) / n)}</b><div class="t">worth ${sum(y["worth"] for y in near) / n:.1f}M{paid}</div></div>'
     elif gone(m): o += f'<div><div class="k">{head}</div><b class="out">Likely out of the NHL</b><div class="t">{max(m["still"], .01):.0%} chance he plays at {int(m["age"])}</div></div>'
     else: o += f'<div><div class="k">{head}</div><b>{m["years"]} x ${m["aav"]:.2f}M</b><div class="t">{m["start"]} to {m["start"] + m["years"]}{f", {m['still']:.0%} chance he plays" if m.get("still", 1) < UNSURE else f", {m['share']:.1%} of cap"}</div></div>'
     return f'<div class="spot{" wide" if "the most a" in o or "the least a" in o or "chance" in o or "through" in o and D["next"] else ""}">{o}</div>'
 
 
 def rest(F):
-    """What he is worth against what he is paid, as shares of the cap, for each year left on his deal (Eric, Dec 26: in place of a next deal nobody can see yet).
-    No green or red: on 85% of current deals the pay sits inside worth's own likely range (Model Reviewer)."""
+    """The years left on his deal (Eric, Dec 26): what he is worth, what he is paid, and the surplus between them, in dollars and as shares of that season's cap."""
     left = F["contract"].get("left")
-    if not left: return ""
-    w = 78 / max(len(left), 4); td = lambda v: f'<td style="width:{w:.2f}%">{v}</td>'; pct = lambda v: f"{v:.1%}"; o = ""; pad = "<td></td>" * (4 - len(left))   # two or three years keep the same columns as four
-    if left[0]["worth"] is not None: o += "<tr><td>Worth, share of cap</td>" + "".join(td(pct(y["worth"] / y["cap"])) for y in left) + pad + "</tr>"
-    if left[0]["share"] is not None: o += "<tr><td>Paid, share of cap</td>" + "".join(td(pct(y["share"]) if y["share"] else "–") for y in left) + pad + "</tr>"
-    return "" if not o else '<table class="like"><tr><th>Years left on his deal</th>' + "".join(f'<th style="width:{w:.2f}%">{CF.season_name(y["season"] * 10000 + y["season"] + 1)}</th>' for y in left) + pad.replace("td", "th") + f"</tr>{o}</table>"
+    if not left or left[0]["share"] is None and left[0]["worth"] is None: return ""
+    n = len(left); w = (80 if n > 7 else 78) / max(n, 4); pad = "<td></td>" * (4 - n)          # two or three years keep the same columns as four
+    cell = lambda v, y: f"{v}<i>{y:.1%}</i>"; row = lambda k, vs, cls="": f'<tr class="{cls}"><td>{k}</td>' + "".join(f"<td>{v}</td>" for v in vs) + pad + "</tr>"; o = ""
+    if left[0]["worth"] is not None: o += row("Worth", [cell(f'${y["worth"]:.1f}M', y["worth"] / y["cap"]) for y in left])
+    if left[0]["share"] is not None: o += row("Paid", [cell(money(y["paid"]) if n < 8 else f'${y["paid"]:.1f}M', y["share"]) for y in left])
+    if left[0]["worth"] is not None and left[0]["share"] is not None: o += row("Surplus", [over(y["worth"] - y["paid"]) for y in left], "plus")
+    return f'<table class="like left{" many" if n > 7 else ""}"><tr><th>Years left on his deal</th>' + "".join(f'<th style="width:{w:.2f}%">{CF.season_name(y["season"] * 10000 + y["season"] + 1)}</th>' for y in left) + pad.replace("td", "th") + f"</tr>{o}</table>"
 
 
 def likes(F):
-    """The four players most like him when they signed: each deal as signed, then what its share of the cap pays this season and in the season his own next deal starts."""
+    """The four players most like him when they signed: the contract each is on, what he is worth this season, both as shares of the cap, and when the contract runs out."""
     c = F["contract"]["comps"]
     if not c: return ""
-    yr = CF.season_name(c[0]["season"] * 10000 + c[0]["season"] + 1)
-    now = F["contract"]["cap_now"]; cur = CF.season_name(CF.CUR)
-    rows = [("Deal he signed", [f'{x["years"]} x {money(x["aav"])}<i>from {x["start"]}</i>' for x in c]), (f"In {cur} dollars", [f"${x['share'] * now:.1f}M" for x in c])]
-    m = F["contract"].get("model")
-    if yr != cur and m and not gone(m): rows.append((f"In {yr} dollars", [f"${x['today']:.1f}M" for x in c]))
-    if any(x.get("worth") for x in c): rows.append(("Worth this season", [x.get("worth") or '<i class="none">no games</i>' for x in c]))
+    none = lambda t: f'<i class="none">{t}</i>'; G = F["goalie"]
+    rows = [("Contract", [f'{x["deal"]["years"]} x {money(x["deal"]["aav"])}<i>{x["deal"]["share"]:.1%}{" of cap" if x["deal"]["start"] <= CF.CUR // 10000 else f" in {x['deal']['start']}"}</i>' if x["deal"] else none("no deal on file") for x in c])]
+    if not G: rows.append(("Worth", [f'{x["worth"]}<i>{x["worth_share"]:.1%} of cap</i>' if x["worth"] else none("no games this season") for x in c]))
+    rows.append(("Expires", [x["deal"]["end"] if x["deal"] else none("–") for x in c]))
     o = '<tr><th>Players most like him</th>' + "".join(f'<th>{html.escape(x["name"].split(" ", 1)[-1])}</th>' for x in c) + "</tr>"
-    o += "".join(f"<tr><td>{k}</td>" + "".join(f"<td>{v}</td>" for v in vs) + "</tr>" for k, vs in rows)      # each label once, down the left (Eric, Dec 26: the top was too busy)
+    o += "".join(f"<tr><td>{k}</td>" + "".join(f"<td>{v}</td>" for v in vs) + "</tr>" for k, vs in rows)
     return f'<table class="like">{o}</table>'
 
 
@@ -221,14 +213,18 @@ def role(F):
 
 
 def big(F, c):
-    o = ""
-    for k in (("gsae", "svp", "hqsv", "strong") if F["goalie"] else ("p", "g", "ixg", "p60")):
-        s, f = F["stats"][k], STAT[k][2]
-        ar = {"up": f'<b style="color:{GOOD}">▲</b>', "down": f'<b style="color:{BAD}">▼</b>', "flat": f'<b style="color:{MUTE}">▬</b>', None: ""}[s["arrow"]]
-        r = f'{ordinal(s["rank"][0])} <i>of {s["rank"][1]}</i>' if s["rank"] else "<i>Not ranked yet</i>"
-        l10 = f'{int(F["l10"]["n_strong"])} of {int(F["l10"]["starts"])}' if k == "strong" else f(s["l10"])
-        o += f'<div><h3>{STAT[k][0]}</h3><div class="v" style="color:{c}">{f(s["v"])}</div><div class="r">{r}</div><div class="l">Last 10: <b>{l10}</b> {ar}</div></div>'
-    return f'<div class="big">{o}</div>'
+    """His season in one table: each number with its rank and last 10 games, then his own average, a typical player in his role, and the leader."""
+    G, Y, gp = F["goalie"], F["yard"], int(F["line"]["gp"]); ks = CF.YARD[G]; row = lambda k, vs, cls="": f'<tr class="{cls}"><td>{k}</td>' + "".join(f"<td>{v}</td>" for v in vs) + "</tr>"
+    def last(k):
+        s = F["stats"][k]; low = k in CF.LOW; l10 = f'{int(F["l10"]["n_strong"])} of {int(F["l10"]["starts"])}' if k == "strong" else STAT[k][2](s["l10"])
+        return l10 + {"up": f'<em style="color:{BAD if low else GOOD}">▲</em>', "down": f'<em style="color:{GOOD if low else BAD}">▼</em>', "flat": f'<em style="color:{MUTE}">▬</em>', None: ""}[s["arrow"]]
+    head = "" if G else '<tr class="over"><td></td><td colspan="5">With the puck</td><td colspan="2">Defense, five-on-five</td></tr>'
+    o = head + f'<tr><th>{plural(gp, "game")}</th>' + "".join(f"<th>{STAT[k][1]}</th>" for k in ks) + "</tr>"
+    o += row("This season", [f'<span style="color:{c}">{STAT[k][2](F["stats"][k]["v"])}</span>' for k in ks], "v") + row(f"Rank of {F['pool']}", [ordinal(r[0]) if (r := F["stats"][k]["rank"]) else "–" for k in ks], "r") + row("Last 10 games", map(last, ks), "r")
+    if Y["own"]: o += row(f"His average, last {Y['own']['n']} seasons", [STAT[k][2](Y["own"][k]) for k in ks], "y")
+    if Y["peer"]: o += row(f"Typical {Y['peer']['name']}", [STAT[k][2](Y["peer"][k]) for k in ks], "y")
+    o += row("Leader", ["He leads" if (b := Y["lead"][k])["me"] else f'{STAT[k][2](b["v"])}<i>{html.escape(b["name"].split(" ", 1)[-1])}</i>' for k in ks], "y")
+    return f'<table class="core"><colgroup><col style="width:24.5%">{"<col>" * len(ks)}</colgroup>{o}</table>'
 
 
 def spread(ys, gap, lo, hi):
@@ -310,7 +306,7 @@ def rink(F, c, w=318, h=250):
 
 
 def years(F, c):
-    G = F["goalie"]; c2 = second(F["team"]); ks = CF.RANKED[True] if G else ["p", "g", "a", "ixg", "fin", "p60", "toi"]
+    G = F["goalie"]; c2 = second(F["team"]); ks = CF.RANKED[True] if G else ["g", "a", "p", "ixg", "fin", "p60", "toi"]
     h = "<th>Season</th><th>Games</th>" + ("<th>Record</th>" if G else "") + "".join(f"<th>{STAT[k][1]}</th>" for k in ks) + ("<th>Shots faced<br>per 60</th>" if G else "")
     b = ""
     for i, s in enumerate(F["seasons"][::-1]):
@@ -333,25 +329,10 @@ def ten(F):
 
 
 def fine(F):
-    """Two or three lines (Eric, Dec 25 2026: no wall of detail). The method is in docs/whitepapers/nhl-resign-cost.md."""
-    G, D = F["goalie"], F["contract"]; m = D["model"]; g = "goalies" if G else "defensemen" if F["pos"] == "D" else "forwards"; o = ""
-    w = F.get("worth"); left = D.get("left")
-    if left and w and w["dollars"] is not None: o += "<b>Worth</b>: our estimate from his play, which could be off by several million dollars. Later years age him as others have aged, on the projected cap, and count the chance he leaves the league. " + ("Past five years they likely run high. " if len(left) > 6 else "Past three years is a rough guide. " if len(left) > 4 else "")
-    if m:
-        if w and w["dollars"] is not None: o += "<b>What he is worth</b>: our estimate from his play" + (", held to the most a contract can pay," if w["at_max"] else "") + " and it could be off by several million dollars. "
-        if gone(m): o += f"<b>What we think he gets</b>: from how long players of his age, rank and position have lasted since 2005-06. He ranks {ordinal(m['rank'])} among {g} now. The chance ignores his contract"
-        else:
-            then = f", {ordinal(m['rank_then'])} by {m['start']} if he ages like others" if not D["next"] and not G and m["rank_then"] != m["rank"] else f", aged to {m['start']} the way others have" if not D["next"] and G else ""
-            o += f"<b>What we think he gets</b>: {'he was' if D['next'] else 'he ranks'} {ordinal(m['rank'])} among {g}{then}, priced from {m['deals']} deals since 2024. Typical miss: ${m['miss']:.1f}M a year" + (" or more" if m.get("far") else "") + (". The chance ignores his contract" if m.get("still", 1) < UNSURE else "")
-        far = "" if m.get("cap_known", True) or gone(m) else "That cap is projected. "
-        if G and not gone(m) and m["aav"] > m["highest"]: o += f", and no goalie price above {money(m['highest'])} has been tested"
-        o += ". "
-        if m["refused"] and not gone(m): o += f"Raised from {money(round(m['market'], 1))} because he reportedly turned down ${m['refused']:g}M. "
-        if m["limit"] and not gone(m): o += "That is the league maximum. "
-        o += far
-    if D["comps"]: o += "<b>Most like him</b>: closest in " + ("saves above expected and workload" if G else "scoring, chances and ice time") + " when they signed, each deal repriced by share of the cap. "
-    if F.get("role"): o += "<b>Role</b>: ice time and special-teams use, last 20 games. "
-    return o + "<b>Expected goals</b>: what an average shooter scores on the same shots. Data: NHL. Contracts: news reports."
+    """One line (Eric, Dec 26: get rid of the footnotes). The method is in docs/whitepapers/nhl-resign-cost.md and nhl-player-worth.md."""
+    left = F["contract"].get("left") or []; w = F.get("worth")
+    est = "" if not w or w["dollars"] is None else "Worth is our estimate" + (f", roughest after {left[3]['season'] + 1}" if len(left) > 4 else "") + ". "
+    return est + "Data: NHL. Contracts: news reports."
 
 
 def page(F):
@@ -361,7 +342,7 @@ def page(F):
     num = f' No. {int(F["bio"]["number"])}' if F["bio"].get("number") else ""
     n = 1 + bool(F["contract"]["next"]) if F["contract"]["now"] else 0
     name = html.escape(F["name"]); fs = min(58, int((960 - (0 if not n else 100 + n * 142) - (246 if "wide" in spot(F) else 219 if spot(F) else 0)) / max(len(F["name"]) * .58, 1)))
-    less = bool(rest(F))                                                       # the years left on his deal take two lines from the chart and the rink
+    tight = len(F["contract"].get("left") or []) > 7                            # shares sit under the dollars there, two more lines
     c2 = second(F["team"]); sw = lambda col, a: f'<span class="sw" style="{tint(col, a)}"></span>'
     ph = lambda t, n="": f'<div class="ph"><h2>{t}</h2><em>{n}</em></div>'
     return f"""<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body><div class="page">
@@ -369,13 +350,13 @@ def page(F):
 <div class="who{" snug" if n > 2 else ""}">{brand.team_logo("nhl", F["team"], 72, tight=True)}<div><h1 style="color:{c};font-size:{fs}px">{name}</h1>
 <p><b>{TEAM[F["team"]]}{num}, {POS[F["pos"]].lower()}</b></p>{f"<p><b>{role(F)}</b></p>" if role(F) else ""}<p>{bio(F)[0]}</p><p>{car}</p></div>{spot(F) or "<div></div>"}{deal(F)}</div>
 {rest(F)}
-{likes(F)}
-<div class="story"><b>{a}</b>{versus(F)}</div>
+<div class="story"><b>{a}</b></div>
 {big(F, c)}
-<div class="two"><div class="panel">{ph("The running total", "Goals saved above expected, by game" if G else "Points, by game")}{runs(F, c, h=320 if less else 344)}</div>
-<div class="panel">{ph("Goals against" if G else "Where he scores", f"Since {F['zones_since']}")}{rink(F, c, *(300, 236) if less else ())}</div></div>
+<div class="two"><div class="panel">{ph("The running total", "Goals saved above expected, by game" if G else "Points, by game")}{runs(F, c, h=296 if tight else 318)}</div>
+<div class="panel">{ph("Goals against" if G else "Where he scores", f"Since {F['zones_since']}")}{rink(F, c, *(262, 206) if tight else (287, 226))}</div></div>
 <div class="panel">{ph("Year by year", f"Rank among {F['group']}:{sw(c, .92)}top{sw(c, .05)}middle{sw(c2, .92)}bottom")}{years(F, c)}</div>
 <div class="panel">{ph("Last 10 games", "Goals saved above expected, then saves" if G else "Goals and assists, then shots on goal")}{ten(F)}</div>
+{likes(F)}
 <div class="fine">{fine(F)}</div></div>
 <script>Promise.all([document.fonts.ready,...[...document.images].map(i=>i.decode().catch(()=>0))]).then(()=>{{const p=document.querySelector('.page'),k=[...p.children],bad=[];
 const need=k.reduce((s,e)=>s+e.getBoundingClientRect().height,0)+30;if(need>1600)bad.push('page is '+Math.round(need-1600)+' px too tall');document.body.dataset.room=Math.round(1600-need);

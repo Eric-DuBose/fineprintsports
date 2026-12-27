@@ -249,6 +249,13 @@ def estimate(pid, pos, start, on=None, path=None):
                 still=1. if not w or w < 1 else float(later.still(later.spot(at, group(pos)) if pos != "G" else at, pos == "D", f["age"] - w + 1, w, goalie=pos == "G")))
 
 
+def running(pid, season):
+    """The deal a player is on, or his next one when today's is not on file: start, years, aav, end, and its share of the cap this season (or in its first, if that is later). None when his last deal on file is over."""
+    d = pd.concat([pd.read_csv(HERE / "signings.csv"), pd.read_csv(HERE / "contracts.csv")]); d = d[(d.player_id == pid) & (d.start + d.years > season) & d.aav.notna()].sort_values("start")
+    if d.empty: return None
+    r = d.iloc[0]; return dict(start=int(r.start), years=int(r.years), aav=float(r.aav), end=int(r.start + r.years), share=float(r.aav / ceiling(max(int(r.start), season), NOW)))
+
+
 def contract(pid, pos, season):
     """Deals on file for a player (contracts.csv, then signings.csv) and the model's price for his next one. season = the starting year now.
 
@@ -268,7 +275,7 @@ def contract(pid, pos, season):
     if nxt and not nxt["summer"]: raise SystemExit(f"{pid}: a next deal belongs in signings.csv, with the summer it was signed for")
     up = now["end"] == season + 1 and not nxt; m = estimate(pid, pos, now["end"]) if up else None
     left = [] if up else [dict(season=y, paid=d["aav"], cap=ceiling(y, NOW), share=d["aav"] and d["aav"] / ceiling(y, NOW)) for d in (now, nxt) if d for y in range(max(d["start"], season), d["end"])]
-    c = comparables(pid, pos, nxt["start"], nxt["signed"], path_at(nxt["summer"], nxt["signed"])) if nxt else comparables(pid, pos, now["end"])
+    c = comparables(pid, pos, nxt["start"], nxt["signed"], path_at(nxt["summer"], nxt["signed"]), n=12) if nxt else comparables(pid, pos, now["end"], n=12)
     return dict(cap_now=ceiling(season, NOW), now=now, next=nxt, model=m, comps=c, left=left, grow=GROW)
 
 

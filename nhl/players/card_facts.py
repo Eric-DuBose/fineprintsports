@@ -45,6 +45,8 @@ def league():
     L = L.join(s, on=["game_id", "player_id"]).join(g, on=["game_id", "player_id"]).join(h, on=["game_id", "player_id"])
     num = ["ixg", "gne", "xga", "ga", "hqs", "hqg", "shots_against", "goals_against", "starter"]
     L[num] = L[num].fillna(0)
+    on = pd.concat([pd.read_csv(f) for f in sorted(PD.glob("onice_*.csv.gz"))])           # five-on-five expected goals with him on the ice (onice.py)
+    L = L.merge(on, on=["game_id", "player_id"], how="left"); L[["ev", "xgf", "xga5"]] = L[["ev", "xgf", "xga5"]].fillna(0)
     L["p"], L["gsae"] = L.goals + L.assists, L.xga - L.ga
     L["group"] = np.select([L.pos == "G", L.pos == "D"], ["goalies", "defensemen"], "forwards")
     L["strong"] = ((L.gsae > 0) & (L.starter == 1)).astype(int)
@@ -81,10 +83,12 @@ def line(d, goalie):
     if goalie:
         return dict(gp=gp, gsae=s("gsae"), svp=1 - div(s("goals_against"), s("shots_against")), hqsv=1 - div(s("hqg"), s("hqs")), strong=div(s("strong"), s("starter")),
                     n_strong=s("strong"), starts=s("starter"), sa60=s("shots_against") / h, shots=s("shots_against"), ga=s("goals_against"))
-    return dict(gp=gp, p=s("p"), g=s("goals"), a=s("assists"), ixg=s("ixg"), fin=s("gne") - s("ixg"), p60=s("p") / h, toi=h * 60 / gp, sog=s("sog"))
+    return dict(gp=gp, p=s("p"), g=s("goals"), a=s("assists"), ixg=s("ixg"), fin=s("gne") - s("ixg"), p60=s("p") / h, toi=h * 60 / gp, sog=s("sog"),
+                xga60=div(s("xga5"), s("ev")) * 3600, xgs=div(s("xgf"), s("xgf") + s("xga5")))
 
 
-RANKED = {True: ["gsae", "svp", "hqsv", "strong"], False: ["p", "g", "a", "ixg", "fin", "p60", "toi"]}
+RANKED = {True: ["gsae", "svp", "hqsv", "strong"], False: ["p", "g", "a", "ixg", "fin", "p60", "toi", "xga60", "xgs"]}
+LOW = {"xga60"}                            # fewer is better
 PER_GAME = {"gsae", "p", "g", "a", "ixg", "fin"}      # totals: the last-10 arrow compares them per game
 
 
@@ -94,7 +98,7 @@ def ranks(season, group):
     g = group == "goalies"
     t = pd.DataFrame(line(L[(L.season == season) & (L.group == group)].groupby("player_id"), g))
     t = t[t.gp >= (MIN_NOW if season == CUR else MIN_G if g else MIN_S)]
-    return t[RANKED[g]].round(6).rank(ascending=False, method="min"), len(t)
+    return (t[RANKED[g]].round(6) * [-1 if k in LOW else 1 for k in RANKED[g]]).rank(ascending=False, method="min"), len(t)
 
 
 def rank_of(pid, season, group, k):
@@ -187,27 +191,25 @@ def cells(z):
     return [[float(a), float(b), int(n), int(g)] for (a, b), n, g in t.itertuples()]
 
 
-def compare(pid, me, group, k, now, gp):
-    """The headline number beside four yardsticks: last season, his own average and a typical regular at the same number of games, and the leader so far."""
-    L, _, P = league(); col, o = k, {}
-    at = {s: float(d[col].iloc[:gp].sum()) for s, d in me[me.season != CUR].groupby("season") if len(d) >= gp}
-    prev = max((s for s in L.season.unique() if s < CUR))
-    if prev in at: o["last"] = at[prev]
-    if len(at) >= 2: o["own"] = dict(v=float(np.mean(list(at.values()))), n=len(at))
-    t = L[(L.season == CUR) & (L.group == group)].groupby("player_id").agg(v=(col, "sum"), gp=("game_id", "count"), toi=("toi_sec", "mean"), st=("starter", "sum"))
-    t = t[t.gp >= MIN_NOW]
-    R = roles()[0]; mine = R.get(pid)
-    if group == "goalies":
-        first = L[(L.season == CUR) & (L.group == group)].groupby(["team_id", "player_id"]).starter.sum().groupby("team_id").idxmax().map(lambda x: x[1])   # each team's goalie with the most starts
-        o["peer"] = "No. 1 goalie"; reg = t[t.index.isin(set(first))]
-    elif mine:
-        o["peer"] = mine["slot"].lower().replace(" ", "-") + (" forward" if group == "forwards" else " defenseman"); reg = t[[R.get(i, {}).get("line") == mine["line"] for i in t.index]]
-    else:
-        o["peer"] = "first-line forward" if group == "forwards" else "top-pair defenseman"; reg = t.nlargest(96 if group == "forwards" else 64, "toi")   # no shift reports for him yet
-    o["typical"] = float((reg.v / reg.gp).median() * gp)
-    lead = t.v.drop(pid, errors="ignore").sort_values(ascending=False)
-    o["best"] = dict(name=P.name[lead.index[0]], v=float(lead.iloc[0]), first=bool(now > lead.iloc[0]))
-    return o
+YARD = {True: ["gsae", "svp", "hqsv", "strong"], False: ["g", "a", "p", "ixg", "p60", "xga60", "xgs"]}     # the numbers at the top of the card
+
+
+def yardsticks(pid, me, group, gp):
+    """Three yardsticks for each number at the top of the card (Eric, Dec 26 2026): his own average and a typical regular in his role at the same
+    number of games, and the league leader. own is None without two earlier seasons that long; peer without a role."""
+    L, _, P = league(); G = group == "goalies"; ks = YARD[G]; mine = roles()[0].get(pid)
+    past = [line(d.iloc[:gp], G) for _, d in me[me.season != CUR].groupby("season") if len(d) >= gp]
+    own = {k: float(np.nanmean([x[k] for x in past])) for k in ks} | dict(n=len(past)) if len(past) >= 2 else None
+    now = L[(L.season == CUR) & (L.group == group)]; t = pd.DataFrame(line(now.groupby("player_id"), G)); t = t[t.gp >= MIN_NOW]; peer = None
+    if G:
+        first = now.groupby(["team_id", "player_id"]).starter.sum().groupby("team_id").idxmax().map(lambda x: x[1])   # each team's goalie with the most starts
+        name, reg = "No. 1 goalie", t[t.index.isin(set(first))]
+    elif mine: name, reg = mine["slot"].lower().replace(" ", "-") + (" forward" if group == "forwards" else " defenseman"), t[[roles()[0].get(i, {}).get("line") == mine["line"] for i in t.index]]
+    if G or mine: peer = {k: float((reg[k] / reg.gp).median() * gp if k in PER_GAME else reg[k].median()) for k in ks} | dict(name=name)
+    lead = {}
+    for k in ks:
+        i = t[k].idxmin() if k in LOW else t[k].idxmax(); lead[k] = dict(name=P.name[i], v=float(t[k][i]), me=bool(i == pid))
+    return dict(own=own, peer=peer, lead=lead)
 
 
 def facts(who):
@@ -240,13 +242,15 @@ def facts(who):
     F["shot_types"] = [dict(name=n, shots=int(len(q)), goals=int(q.goal.sum()), avg=float(q.xg.sum())) for n in SHOT_ORDER for q in [z[kind == n]]]
     if not G:
         r, cuts = roles(); F["role"] = r.get(pid); F["role_cuts"] = cuts.get(group)
-    F["compare"] = compare(pid, me, group, "gsae" if G else "p", ln["gsae" if G else "p"], int(ln["gp"]))
+    F["yard"] = yardsticks(pid, me, group, int(ln["gp"]))
     sys.path.insert(0, str(ROOT / "nhl/contracts")); import resign   # here, because resign reads this module
     F["contract"] = resign.contract(pid, F["pos"], CUR // 10000)
     sys.path.insert(0, str(ROOT / "nhl/worth")); import worth
     his = lambda i: worth.worth(i) if i in worth.tables()[0].index else None
-    for c in F["contract"]["comps"]: c["worth"] = (his(c["id"]) or {}).get("printed")
+    for c in F["contract"]["comps"]:
+        w = his(c["id"]) or {}; c["worth"], c["worth_share"], c["deal"] = w.get("printed"), w.get("share"), resign.running(c["id"], CUR // 10000)
     for y in F["contract"]["left"]: y["worth"] = (worth.worth(pid, y["season"]) if pid in worth.tables()[0].index else {}).get("dollars")   # each year left on his deal: a year older, on that season's cap
+    C = F["contract"]["comps"]; C.sort(key=lambda c: not (c["deal"] and (G or c["worth"]))); F["contract"]["comps"] = C[:4]   # nearest first, ahead of anyone without a deal on file or a game this season
     F["worth"] = his(pid)   # dollars is None for goalies: not ready (Model Reviewer)
     F["zones_since"] = season_name(max(since[0], me.season.min()))
     F["last"] = []

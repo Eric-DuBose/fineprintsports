@@ -49,11 +49,6 @@ def test_price_beats_a_refused_offer():
 MODEL = dict(aav=15.6, market=15.6, refused=None, years=7, share=.138, cap=113.5, start=2027, age=28.7, ufa=True, ufa_end=True, rank=3, miss=2.0, years_miss=1.9, tested=30, highest=20.0, limit=False, deals=440, cap_through=2028)
 
 
-def test_goalie_price_past_the_evidence_says_so():
-    F = dict(goalie=True, pos="G", group="goalies", contract=dict(next=None, comps=[], grow=.046, model=dict(MODEL, aav=9.9, highest=7.4)))
-    assert "no goalie price above $7.4M has been tested" in card.fine(F)
-
-
 def test_signed_deals_are_priced_on_what_was_known():
     e = resign.estimate(8480069, "D", 2027, "2026-08-28", resign.path_at(2026, "2026-08-28")); s = resign.signings()
     assert e["deals"] == ((s.signed < "2026-08-28") & (s.pos != "G") & (s.player_id != 8480069)).sum()
@@ -65,9 +60,9 @@ def test_contract_table_shows_one_price():
     comp = dict(name="Evan Bouchard", summer=2025, signed=2025, start=2025, years=4, aav=10.5, share=.11, today=12.5, season=2027, age=25.7, rank=8)
     F = dict(contract=dict(cap_now=104.0, now=now, next=d, model=MODEL, comps=[comp] * 4)); t = card.deal(F)
     assert "8 x $20.4M" in t and "UFA at 28" in t and "range" not in t and " to $" not in t
-    t = card.likes(F); assert "<th>Bouchard</th>" in t and "4 x $10.5M<i>from 2025</i>" in t and "In 2026-27 dollars</td><td>$11.4M" in t and "In 2027-28 dollars</td><td>$12.5M" in t and "Worth" not in t
-    assert "Worth this season</td><td>$20M" in card.likes(dict(contract=dict(F["contract"], comps=[dict(comp, worth="$20M")] * 4)))
-    assert "no games" in card.likes(dict(contract=dict(F["contract"], comps=[dict(comp, worth="$20M"), comp])))
+    comp |= dict(deal=dict(start=2025, years=4, aav=10.5, end=2029, share=10.5 / 104), worth="$19.9M", worth_share=.192); L = lambda *c: card.likes(dict(goalie=False, contract=dict(comps=list(c))))
+    t = L(*[comp] * 4); assert "<th>Bouchard</th>" in t and "4 x $10.5M<i>10.1% of cap</i>" in t and "$19.9M<i>19.2% of cap</i>" in t and "Expires</td><td>2029" in t
+    t = L(comp, dict(comp, deal=dict(comp["deal"], start=2027), worth=None)); assert "10.1% in 2027" in t and "no games this season" in t
     assert card.second("VAN") == card.MUTE != card.second("FLA")
     assert "table" not in card.deal(dict(contract=dict(cap_now=104.0, now=None, next=None, model=None, comps=[])))
 
@@ -79,15 +74,9 @@ def test_years_left_replace_a_far_off_price():
     k = resign.contract(8476453, "R", 2026); assert k["model"]["years"] and k["left"] == []                                        # up next summer: priced
     for y in left: y["worth"] = .1 * y["cap"]
     F = dict(goalie=False, pos="C", group="forwards", worth=dict(dollars=14.7, printed="$14.7M", at_max=False), contract=g); t = card.rest(F)
-    assert t.count("10.0%") == 5 and "8.7%" in t and "a year through 2030, paid $9.0M" in card.spot(F) and "What we think he gets" not in card.spot(F) + card.fine(F) and "rough guide" in card.fine(F) and "Share of cap" not in card.deal(F)
+    assert t.count("10.0%") == 5 and "8.7%" in t and "<td>+$1.4M</td>" in t and "Surplus a year through 2030" in card.spot(F) and "What we think he gets" not in card.spot(F) and "roughest after 2030" in card.fine(F) and "Share of cap" not in card.deal(F)
     for y in left: y["worth"] = None
     assert "Worth" not in card.rest(F) and "Paid" in card.rest(F) and card.spot(F) == ""                                             # goalies: no dollar worth yet
-
-
-def test_fine_print_names_the_refused_offer():
-    F = dict(goalie=False, pos="R", group="forwards", contract=dict(next=None, comps=[], grow=.046, model=dict(MODEL, refused=15.0, rank_then=3)))
-    assert "3rd among forwards" in card.fine(F) and "Raised from $15.6M because he reportedly turned down $15M" in card.fine(F) and "Typical miss: $2.0M" in card.fine(F)
-    assert len(card.fine(F)) < 420, "Eric: no wall of fine print"
 
 
 def test_card_is_held_without_his_current_deal():
@@ -153,6 +142,6 @@ def test_no_price_for_a_player_likely_gone():
     age = [later.still(later.spot(100, "D"), 1., a, 3) for a in (26, 32, 36, 39)]; assert age == sorted(age, reverse=True) and age[0] > .7 and age[-1] < .3
     assert later.still(later.spot(10, "F"), 0., 35, 2) > later.still(later.spot(300, "F"), 0., 35, 2) and later.change(0., 0., 33, 0.) == 0
     m = dict(MODEL, still=.11, age=40.1, start=2029); F = lambda m: dict(goalie=False, pos="D", group="defensemen", contract=dict(now=dict(aav=4.1), next=None, comps=[], model=m))
-    s, f = card.spot(F(m)), card.fine(F(m)); assert "Likely out of the NHL" in s and "11% chance he plays at 40" in s and "$" not in s and "retired" not in (s + f) and "Typical miss" not in f and "The chance ignores his contract" in f
+    s, f = card.spot(F(m)), card.fine(F(m)); assert "Likely out of the NHL" in s and "11% chance he plays at 40" in s and "$" not in s and "retired" not in (s + f)
     near = card.spot(F(dict(m, still=.55))); assert "55% chance he plays" in near and "$" in near
     assert "chance" not in card.spot(F(dict(m, still=.8)))

@@ -1,0 +1,29 @@
+{
+  "x": [
+    "https://x.com/i/status/2137264992491643384"
+  ],
+  "x_done": true,
+  "bluesky": [
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5odcq25342c"
+  ],
+  "bsky_refs": [
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n5odcq25342c",
+      "cid": "bafyreidd5pkvvessgaxichsiedtigmrwoclawfs5ouirsafvrfd6ba4rke"
+    }
+  ],
+  "bluesky_done": true,
+  "updated_at": "2026-12-27T19:11:01.845295+00:00",
+  "copy_editor": [
+    {
+      "verdict": "FIX",
+      "problems": [
+        "The 9-goal edge is a season total, but the story gives no time frame. Next to the win streak it can read as covering only those 4 games. Added \"this season\".",
+        "The story ran three sentences and the limit is two. The last one also joined two separate points, the first-5-minutes edge and the win streak. Moved the streak into the opening line with the start time."
+      ],
+      "before": "Rangers at Blues, 5:00 PM ET in St. Louis. The Rangers are 4-15-2 when they give up the first goal. The Blues have outscored teams by 9 in the first 5 minutes and have won 4 straight.\n#NYR #STLBlues #NHL",
+      "after": "The Blues have won 4 straight and host the Rangers at 5:00 PM ET. New York is 4-15-2 when allowing the first goal, and St. Louis has outscored teams by 9 in the first 5 minutes this season.\n\n#NYR #STLBlues #NHL",
+      "model": "claude-sonnet-5-6"
+    }
+  ]
+}

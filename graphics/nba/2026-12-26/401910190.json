@@ -1,0 +1,146 @@
+{
+ "text": "Nets 113, Pelicans 110\n\nThe Nets' win chance was 49% with 2:31 left in the fourth. Mikel Brown Jr. then hit a 25-footer with 1:36 left.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #NetsWorld #Pelicans",
+ "alt": "The Fine Print NBA recap: Nets 113, Pelicans 110. Win-chance chart with the biggest swings, how rare the game was this season, how often each team wins with average shooting, how rare the game was, a court map of where the points came from, and each team's rotation. Nets 113, Pelicans 110. Brown Jr. finished with 23 points, and the Nets' chance rose from 69% to 86% on that shot. They led for good with 2:14 left in the fourth after a low of 49%.",
+ "gotn": false,
+ "facts": {
+  "game": "401910190",
+  "date": "2026-12-26",
+  "score": {
+   "BKN": 113,
+   "NO": 110
+  },
+  "pregame_home": 0.7,
+  "pregame_margin_home": 6,
+  "pregame_injuries": {
+   "BKN": [],
+   "NO": [
+    [
+     "Zion Williamson",
+     "missed last 1",
+     1
+    ]
+   ]
+  },
+  "low": [
+   0.4891750922188142,
+   "Q4 2:31",
+   0
+  ],
+  "swings": [
+   [
+    "Q4 4:16",
+    "Saddiq Bey makes driving layup",
+    -0.161
+   ],
+   [
+    "Q4 4:01",
+    "Trey Murphy III makes 23-foot three point jumper (Mikel Brown Jr. assists)",
+    0.131
+   ],
+   [
+    "Q4 2:14",
+    "Mikel Brown Jr. makes 24-foot running jump shot (Julius Randle assists)",
+    0.168
+   ],
+   [
+    "Q4 1:36",
+    "Mikel Brown Jr. makes 25-foot three pointer",
+    0.168
+   ],
+   [
+    "Q4 0:08",
+    "Jeremiah Fears personal take foul",
+    0.151
+   ]
+  ],
+  "four_factors": {
+   "efg": 6.0039819861180685,
+   "tovr": -3.7981022100586928,
+   "orbr": -0.7159353078676781,
+   "ftr": -1.2345025297865186
+  },
+  "fine_print_margin": {
+   "team": "NO",
+   "points": 4.6
+  },
+  "luck3": {
+   "BKN": -0.042732558139533694,
+   "NO": -6.3523255813953465
+  },
+  "luckft": {
+   "BKN": 1.713069407255837,
+   "NO": 0.31350787277546743
+  },
+  "win": "BKN",
+  "lose": "NO",
+  "how_rare": {
+   "p_low": "Nets never trailed by more than 3.",
+   "p_late": "4 lead changes in the last 5 minutes. Nets ahead for good with 2:14 left in the fourth.",
+   "p_big": "Mikel Brown Jr.'s 25‑foot three with 1:36 left in the fourth. Nets: 69% to 86%.",
+   "p_swing": "14 lead changes and 18 ties. Nets led for 34 of 48 minutes."
+  },
+  "nick": {
+   "BKN": "Nets",
+   "NO": "Pelicans"
+  },
+  "gotn": false,
+  "records": {
+   "BKN": "12-19",
+   "NO": "8-25"
+  },
+  "line_scores": {
+   "BKN": "28|29|24|32",
+   "NO": "27|28|22|33"
+  },
+  "biggest_runs": [
+   "9-0 NO Q1 2:52 to Q1 0:55",
+   "7-0 BKN Q1 9:03 to Q1 7:22",
+   "7-0 NO Q2 8:17 to Q2 6:44"
+  ],
+  "cold_spells": {
+   "BKN": [
+    6,
+    "Q3 7:01",
+    "Q3 5:26"
+   ],
+   "NO": [
+    5,
+    "Q1 11:15",
+    "Q1 9:56"
+   ]
+  },
+  "expected_points": {
+   "BKN": 111.3,
+   "NO": 115.9
+  },
+  "rarity_top_pct": {
+   "p_low": 73.1,
+   "p_late": 10.3,
+   "p_big": 17.5,
+   "p_swing": 7.6
+  },
+  "deck": "Nets 113, Pelicans 110. Brown Jr. finished with 23 points, and the Nets' chance rose from 69% to 86% on that shot. They led for good with 2:14 left in the fourth after a low of 49%.",
+  "kicker": "Mikel Brown Jr.'s 25-foot three with 1:36 left"
+ },
+ "headline": "Nets 113, Pelicans 110",
+ "png": "NBA Recap NO at BKN.png",
+ "status": "auto",
+ "cards": [
+  {
+   "png": "cards/401910190_1.png",
+   "alt": "Nets 113, Pelicans 110. Nets 113, Pelicans 110. Brown Jr. finished with 23 points, and the Nets' chance rose from 69% to 86% on that shot. They led for good with 2:14 left in the fourth after a low of 49%. Win chance by minute, Nets low 49%. Deserved to win: 65% Pelicans, if both teams shot at average rates. Expected: Pelicans by 5. Final: Nets by 3. Best games: Julius Randle 33 pts, 9 reb, 3 ast; Trey Murphy III 27 pts, 5 reb, 2 ast."
+  },
+  {
+   "png": "cards/401910190_2.png",
+   "alt": "Nets 113, Pelicans 110. Court map of where the points came from. Nets: at the rim 14, other twos 22, corner threes 6, other threes 42, free throws 29. Pelicans: at the rim 40, other twos 22, corner threes 3, other threes 12, free throws 33."
+  },
+  {
+   "png": "cards/401910190_3.png",
+   "alt": "Nets 113, Pelicans 110. The four biggest swings, with the Nets win chance before and after: Q4 4:16, Saddiq Bey makes a driving layup, 76% to 59%; Q4 2:14, Mikel Brown Jr. makes a 24-foot running jumper, 59% to 76%; Q4 1:36, Mikel Brown Jr. makes a 25-foot three pointer, 69% to 86%; Q4 0:08, Jeremiah Fears personal take foul, 84% to 99%."
+  },
+  {
+   "png": "cards/401910190_4.png",
+   "alt": "Nets 113, Pelicans 110. Deserved to win: 65% Pelicans, if both teams shot at average rates. Expected: Pelicans by 5. Final: Nets by 3. Expected points: Nets 111, Pelicans 116. 8-point shooting swing to the Nets, smaller than in 59% of games."
+  }
+ ]
+}

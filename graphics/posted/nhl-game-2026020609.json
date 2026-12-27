@@ -1,0 +1,12 @@
+{
+  "x": "https://x.com/i/status/2137062148543217687",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5mwbg6dqn2j",
+  "updated_at": "2026-12-27T05:44:59.550339+00:00",
+  "copy_editor": {
+    "verdict": "PASS",
+    "problems": [],
+    "before": "Flames 2, Canucks 1\n\nVancouver had a 63% win chance with 5:06 left in the second. Calgary scored twice after that and won. The graphic tracks the odds after each goal.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Canucks #Flames",
+    "after": "Flames 2, Canucks 1\n\nVancouver had a 63% win chance with 5:06 left in the second. Calgary scored twice after that and won. The graphic tracks the odds after each goal.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Canucks #Flames",
+    "model": "claude-sonnet-5-6"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "x": "https://x.com/i/status/2137000607680704576",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5mim4zewu2d",
+  "updated_at": "2026-12-27T01:40:26.699089+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "The story jumps from the 49% low at 2:31 to Brown's three at 1:36 and skips his 24-footer at 2:14, which put the Nets ahead for good. A reader would think the 1:36 three was the comeback shot, but the Nets' chance was already 69% before it.",
+      "Graphic, outside the story line: the Nets' shot-zone attempts add to 83 (14+23+11+23+12), but the SHOTS column says 82. Check this against the source before approval."
+    ],
+    "before": "Nets 113, Pelicans 110\n\nThe Nets' win chance was 49% with 2:31 left in the fourth. Mikel Brown Jr. then hit a 25-footer with 1:36 left.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #NetsWorld #Pelicans",
+    "after": "Nets 113, Pelicans 110\n\nThe Nets' win chance fell to 49% with 2:31 left. Mikel Brown Jr. hit a 24-footer to put them ahead for good, then added a 25-foot three.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #NetsWorld #Pelicans",
+    "model": "claude-sonnet-5-6"
+  }
+}

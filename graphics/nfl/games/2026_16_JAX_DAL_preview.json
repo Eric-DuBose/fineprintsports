@@ -1,0 +1,352 @@
+{
+ "text": "Jaguars at Cowboys, 8:20 PM ET\n\nOur model has the Jaguars by 7, 27-20. The Jaguars' running game ranks 10th. The Cowboys rank 32nd against the run.\n\n#FinePrintSports #NFL #DUUUVAL #DallasCowboys",
+ "alt": "The Fine Print game preview: Jaguars at Cowboys, NFL Week 16, Sun, Dec 27 · 8:20 PM ET. Model pick: Jaguars 27, Cowboys 20. Eric's pick: Jaguars 41, Cowboys 27. Betting market: Jaguars by 3. Records: Jaguars 10-4, Cowboys 5-9. The widest gap: Jaguars running vs Cowboys run defense, 10th vs 32nd.",
+ "png": "2026_16_JAX_DAL_preview_1.png",
+ "more": [
+  [
+   "2026_16_JAX_DAL_preview_2.png",
+   "Jaguars at Cowboys, NFL Week 16: what is on the line. Jaguars, AFC No. 1 seed: 0% with a loss, 1% now, 2% with a win. Jaguars, Super Bowl: 14% with a loss, 15% now, 16% with a win. Jaguars injuries: Travis Hunter, cornerback, questionable; Daniel Faalele, guard, questionable."
+  ],
+  [
+   "2026_16_JAX_DAL_preview_3.png",
+   "Jaguars at Cowboys, NFL Week 16: how they got here, the margin of every game. The Jaguars are 3-2 in their last five and 3-3 in games decided by seven points or fewer. The Cowboys are 1-4 in their last five and 2-5 in games decided by seven points or fewer. Jaguars: +24, −7, +29, +5, +2, −3, +35, +23, +17, −5, +17, −18, +18, +6. Cowboys: −8, +17, −3, +4, −8, −10, +17, −3, +4, −6, +21, −1, −26, −7."
+  ],
+  [
+   "2026_16_JAX_DAL_preview_4.png",
+   "Jaguars at Cowboys, NFL Week 16: where the game is won, by league rank. Jaguars offense vs Cowboys defense: EPA per play 9th vs 32nd, passing 9th vs 30th, running 10th vs 32nd, third downs 11th vs 30th, red zone 15th vs 25th. Cowboys offense vs Jaguars defense: EPA per play 4th vs 1st, passing 5th vs 2nd, running 5th vs 1st, third downs 4th vs 2nd, red zone 2nd vs 2nd."
+  ]
+ ],
+ "headline": "Jaguars at Cowboys, 8:20 PM ET",
+ "plain": "Our model has the Jaguars by 7, 27-20. The Jaguars' running game ranks 10th. The Cowboys rank 32nd against the run.",
+ "facts": {
+  "rules": "Never change a score, a percent, or which result (win or loss) a percent goes with.",
+  "game_id": "2026_16_JAX_DAL",
+  "week": 16,
+  "away": "JAX",
+  "home": "DAL",
+  "why": "Sunday night",
+  "when": "tonight",
+  "kick": "Sun, Dec 27 · 8:20 PM ET",
+  "clock": "8:20 PM ET",
+  "stadium": "AT&T Stadium",
+  "rec": {
+   "JAX": "10-4",
+   "DAL": "5-9"
+  },
+  "pick": {
+   "team": "JAX",
+   "pts": [
+    27,
+    20
+   ],
+   "p": 0.7224
+  },
+  "eric": {
+   "team": "JAX",
+   "pts": [
+    41,
+    27
+   ]
+  },
+  "market": {
+   "line": -3.0,
+   "total": 56.5
+  },
+  "chance": {
+   "JAX": {
+    "playoffs": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "division": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "seed1": [
+     0.0138,
+     0.01910828025477707,
+     0.0
+    ],
+    "sb": [
+     0.1523,
+     0.15605095541401273,
+     0.14254859611231102
+    ]
+   },
+   "DAL": {
+    "playoffs": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "division": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seed1": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "sb": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "log": {
+   "JAX": [
+    {
+     "week": 1,
+     "opp": "CLE",
+     "home": true,
+     "m": 24
+    },
+    {
+     "week": 2,
+     "opp": "DEN",
+     "home": false,
+     "m": -7
+    },
+    {
+     "week": 3,
+     "opp": "NE",
+     "home": true,
+     "m": 29
+    },
+    {
+     "week": 4,
+     "opp": "CIN",
+     "home": false,
+     "m": 5
+    },
+    {
+     "week": 5,
+     "opp": "PHI",
+     "home": true,
+     "m": 2
+    },
+    {
+     "week": 6,
+     "opp": "HOU",
+     "home": true,
+     "m": -3
+    },
+    {
+     "week": 8,
+     "opp": "IND",
+     "home": true,
+     "m": 35
+    },
+    {
+     "week": 9,
+     "opp": "BAL",
+     "home": false,
+     "m": 23
+    },
+    {
+     "week": 10,
+     "opp": "TEN",
+     "home": false,
+     "m": 17
+    },
+    {
+     "week": 11,
+     "opp": "NYG",
+     "home": false,
+     "m": -5
+    },
+    {
+     "week": 12,
+     "opp": "TEN",
+     "home": true,
+     "m": 17
+    },
+    {
+     "week": 13,
+     "opp": "CHI",
+     "home": false,
+     "m": -18
+    },
+    {
+     "week": 14,
+     "opp": "PIT",
+     "home": true,
+     "m": 18
+    },
+    {
+     "week": 15,
+     "opp": "HOU",
+     "home": false,
+     "m": 6
+    }
+   ],
+   "DAL": [
+    {
+     "week": 1,
+     "opp": "NYG",
+     "home": false,
+     "m": -8
+    },
+    {
+     "week": 2,
+     "opp": "WAS",
+     "home": true,
+     "m": 17
+    },
+    {
+     "week": 3,
+     "opp": "BAL",
+     "home": true,
+     "m": -3
+    },
+    {
+     "week": 4,
+     "opp": "HOU",
+     "home": false,
+     "m": 4
+    },
+    {
+     "week": 5,
+     "opp": "TB",
+     "home": true,
+     "m": -8
+    },
+    {
+     "week": 6,
+     "opp": "GB",
+     "home": false,
+     "m": -10
+    },
+    {
+     "week": 7,
+     "opp": "PHI",
+     "home": false,
+     "m": 17
+    },
+    {
+     "week": 8,
+     "opp": "ARI",
+     "home": true,
+     "m": -3
+    },
+    {
+     "week": 9,
+     "opp": "IND",
+     "home": false,
+     "m": 4
+    },
+    {
+     "week": 10,
+     "opp": "SF",
+     "home": true,
+     "m": -6
+    },
+    {
+     "week": 11,
+     "opp": "TEN",
+     "home": true,
+     "m": 21
+    },
+    {
+     "week": 12,
+     "opp": "PHI",
+     "home": true,
+     "m": -1
+    },
+    {
+     "week": 13,
+     "opp": "SEA",
+     "home": false,
+     "m": -26
+    },
+    {
+     "week": 15,
+     "opp": "LA",
+     "home": false,
+     "m": -7
+    }
+   ]
+  },
+  "ball": {
+   "JAX": [
+    [
+     "EPA per play",
+     9,
+     32
+    ],
+    [
+     "Passing",
+     9,
+     30
+    ],
+    [
+     "Running",
+     10,
+     32
+    ],
+    [
+     "Third downs",
+     11,
+     30
+    ],
+    [
+     "Red zone",
+     15,
+     25
+    ]
+   ],
+   "DAL": [
+    [
+     "EPA per play",
+     4,
+     1
+    ],
+    [
+     "Passing",
+     5,
+     2
+    ],
+    [
+     "Running",
+     5,
+     1
+    ],
+    [
+     "Third downs",
+     4,
+     2
+    ],
+    [
+     "Red zone",
+     2,
+     2
+    ]
+   ]
+  },
+  "st": {
+   "JAX": 6,
+   "DAL": 8
+  },
+  "injuries": {
+   "JAX": [
+    [
+     "Travis Hunter",
+     "cornerback",
+     "questionable"
+    ],
+    [
+     "Daniel Faalele",
+     "guard",
+     "questionable"
+    ]
+   ],
+   "DAL": []
+  },
+  "new_qb": {}
+ }
+}

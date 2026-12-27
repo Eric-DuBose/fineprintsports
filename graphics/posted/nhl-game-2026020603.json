@@ -1,13 +1,12 @@
 {
   "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5mllobycz2z",
-  "updated_at": "2026-12-27T02:33:52.491308+00:00",
+  "updated_at": "2026-12-27T02:35:07.566757+00:00",
   "copy_editor": {
-    "verdict": "FIX",
-    "problems": [
-      "Offensive zone time is marked as an estimate on the graphic (\"est.\"), but the caption states 57% as an exact figure. Changed \"held 57%\" to \"had an estimated 57%\"."
-    ],
-    "before": "Sabres 5, Devils 1\n\nNew Jersey held 57% of the offensive zone time and still got one goal. Open the graphic to see every shot in order.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #NJDevils #Sabrehood",
+    "verdict": "APPROVED",
+    "problems": [],
+    "before": "Sabres 5, Devils 1\n\nNew Jersey had an estimated 57% of the offensive zone time and still got one goal. Open the graphic to see every shot in order.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #NJDevils #Sabrehood",
     "after": "Sabres 5, Devils 1\n\nNew Jersey had an estimated 57% of the offensive zone time and still got one goal. Open the graphic to see every shot in order.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #NJDevils #Sabrehood",
-    "model": "claude-sonnet-5-6"
-  }
+    "model": null
+  },
+  "x": "https://x.com/i/status/2137014382269768179"
 }

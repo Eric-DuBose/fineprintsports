@@ -18,6 +18,14 @@ Format:
 
 ---
 
+## 2026-12-27 · NHL goalie skill v1, goalie worth in dollars (private cards)
+- Change: goalies rated by a state-space model with an age curve (nhl/worth/goalie_skill.py), settings learned from 2005-06 to 2020-21. Goalie worth prints for this season and next, whole millions, range beside it.
+- Why: Eric (Dec 27): judge goalies on goals saved above expected instead of game results, use more than one kind of evidence, push principal components, GLMs and deeper methods.
+- Evidence: ten half seasons since January 2022, slope 1.12 [.75, 1.42], squared error removed 4.0% [1.3, 7.2] of the 10% or so that is not chance. Principal components, GLMs, mixed models, a Gaussian process and boosted trees did not beat it. Weak: 2023-24 and goalies who changed teams. Worth's main test (skaters and goalies on game results) is +0.0049 [-0.0030, +0.0132] over pay, still not proven.
+- Model Reviewer: rating passes with conditions; dollars pass for private cards, provisional until a frozen test after the regular season.
+- Posts affected: none (private cards).
+- Rolled back if: the frozen ratings remove no error on games after Dec 27 and the interval over all halves includes 0.
+
 ## 2026-12-27 · NHL goalie contract price v2.4 -> v3 · PR 243
 - Change: learned from 274 goalie deals since 2010 instead of 58, on his whole record, best workloads, career starts and past pay (nhl/contracts/goalies.py, goalie_deals.csv). Six wrong rows in signings.csv corrected. The worth refresh, broken since the on-ice files were added on Dec 26, runs again.
 - Why: Eric (Dec 27): "How are the goalie contracts predicted so accurately by guys like Dom? ... What are we missing here?"; "We should grab contract history too."

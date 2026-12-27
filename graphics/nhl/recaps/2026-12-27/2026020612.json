@@ -1,0 +1,161 @@
+{
+ "text": "Blackhawks 3, Flyers 1\n\nPhiladelphia was a 55% favorite going in. Chicago had the better chances. Open it for the win chance after each goal.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #LetsGoFlyers #Blackhawks",
+ "text_bsky": "Blackhawks 3, Flyers 1\n\nPhiladelphia was a 55% favorite going in. Chicago had the better chances. Open it for the win chance after each goal.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #LetsGoFlyers #Blackhawks",
+ "alt": "Graphic for the Blackhawks 3, Flyers 1 final. Chicago's win chance after each goal: 76%, 49%, 93%, 100%. Deserve to Win: Chicago 61.2%, Philadelphia 38.8%, with a grid of simulated scores. Also a rink map of goals and chances, a table of team chances, every shot in order, three stars and both goalies. Knight stopped 20 of 21, Woll 25 of 27.",
+ "game_id": "2026020612",
+ "png": "2026020612.png",
+ "facts": {
+  "game_id": 2026020612,
+  "final": "Flyers 1, Blackhawks 3",
+  "winner": "Chicago",
+  "loser": "Philadelphia",
+  "home": "Chicago",
+  "away": "Philadelphia",
+  "game_of_the_night": false,
+  "records_after": {
+   "Philadelphia": "15-18-7, 37 pts",
+   "Chicago": "14-21-2, 30 pts"
+  },
+  "goals": [
+   {
+    "time": "3rd 6:12",
+    "team": "CHI",
+    "scorer": "Tyler Bertuzzi",
+    "tag": ""
+   },
+   {
+    "time": "3rd 16:45",
+    "team": "PHI",
+    "scorer": "Denver Barkey",
+    "tag": ""
+   },
+   {
+    "time": "3rd 17:21",
+    "team": "CHI",
+    "scorer": "Frank Nazar",
+    "tag": ""
+   },
+   {
+    "time": "3rd 19:12",
+    "team": "CHI",
+    "scorer": "Frank Nazar",
+    "tag": "(EN)"
+   }
+  ],
+  "shots_on_goal": {
+   "Philadelphia": 21,
+   "Chicago": 28
+  },
+  "unblocked_shots": {
+   "Philadelphia": 35,
+   "Chicago": 43
+  },
+  "xg_no_empty_net": {
+   "Philadelphia": 2.08,
+   "Chicago": 2.65
+  },
+  "empty_net_goals": {
+   "Philadelphia": 0,
+   "Chicago": 1
+  },
+  "story_on_graphic": {
+   "headline": "The Blackhawks won it late",
+   "sentence": "The Blackhawks had the better chances, 2.65 xG to 2.08, and Frank Nazar won it with 2:39 left."
+  },
+  "xg_5v5": {
+   "Philadelphia": 1.75,
+   "Chicago": 2.1
+  },
+  "deserve_to_win_pct": {
+   "Philadelphia": 38.8,
+   "Chicago": 61.2
+  },
+  "pregame_win_chance_pct": {
+   "Philadelphia": 55,
+   "Chicago": 45
+  },
+  "loser_never_topped_its_pregame_win_chance_pct": 55,
+  "win_chance_after_each_goal_home_pct": [
+   76,
+   49,
+   93,
+   100
+  ],
+  "offensive_zone_time_pct": {
+   "Philadelphia": 45,
+   "Chicago": 55
+  },
+  "faceoffs_won": {
+   "Philadelphia": 28,
+   "Chicago": 27
+  },
+  "faceoff_impact_win_chance_points_to_away": -0.4,
+  "power_plays_goals": {
+   "Philadelphia": "2 (0)",
+   "Chicago": "2 (0)"
+  },
+  "goalies": {
+   "CHI": [
+    {
+     "name": "S. Knight",
+     "saves": 20,
+     "shots": 21,
+     "gsax": 1.08,
+     "pctile_vs_nhl_starts": 75
+    }
+   ],
+   "PHI": [
+    {
+     "name": "J. Woll",
+     "saves": 25,
+     "shots": 27,
+     "gsax": 0.65,
+     "pctile_vs_nhl_starts": 64
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Frank Nazar",
+    "team": "CHI",
+    "game_score": 2.12,
+    "line": "2 goals, 1.13 individual xG, 4 shots"
+   },
+   {
+    "name": "Roman Kantserov",
+    "team": "CHI",
+    "game_score": 1.5,
+    "line": "2 assists, 0.75 individual xG, 2 shots"
+   },
+   {
+    "name": "Spencer Knight",
+    "team": "CHI",
+    "game_score": 1.25,
+    "line": "20 saves on 21 shots, +1.1 goals saved above expected"
+   }
+  ]
+ },
+ "headline": "Blackhawks 3, Flyers 1",
+ "pregame_source": "card",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude",
+ "cards": [
+  {
+   "png": "cards/2026020612_1.png",
+   "alt": "Blackhawks 3, Flyers 1. Deserve to win: Blackhawks, 61%, with every shot replayed at its chance of going in. Grid of how often each score came up."
+  },
+  {
+   "png": "cards/2026020612_2.png",
+   "alt": "Blackhawks 3, Flyers 1. Rink map of every goal and big chance. Goals: Bertuzzi (Blackhawks), 3rd 6:12, 37 feet, 8% chance; Barkey (Flyers), 3rd 16:45, 18 feet, 27% chance; Nazar (Blackhawks), 3rd 17:21, 30 feet, 8% chance; Nazar (EN) (Blackhawks), 3rd 19:12, 55 feet, 76% chance."
+  },
+  {
+   "png": "cards/2026020612_3.png",
+   "alt": "Blackhawks 3, Flyers 1. The chances, Flyers then Blackhawks: xG (5-on-5) 1.75 to 2.10; xG (all) 2.08 to 2.65; Offensive zone 44.6% to 55.4%; Time in the lead 0:00 to 13:12; Best chances 2 to 4; Inner-slot shots 6 to 7; Power-play goals 0 for 2 to 0 for 2; Power-play xG 0.14 to 0.55; xG off faceoffs 0.12 to 0.16; Faceoffs won 28 (51%) to 27 (49%); Faceoff impact −0.4% to +0.4%."
+  },
+  {
+   "png": "cards/2026020612_4.png",
+   "alt": "Blackhawks 3, Flyers 1. Every unblocked shot in order by period: Flyers 35, Blackhawks 43, with goals, best chances and power plays marked, and the score and win chance after each goal."
+  }
+ ]
+}

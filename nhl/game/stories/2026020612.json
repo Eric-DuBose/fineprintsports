@@ -1,0 +1,25 @@
+{
+ "fine_print": "Philadelphia was a 55% favorite before puck drop. Chicago had 2.65 expected goals (xG) to Philadelphia's 2.08, and the Blackhawks' win chance reached 93% after Frank Nazar's late goal.",
+ "vt": "Replaying every shot at league-average goaltending, Chicago wins 61.2% of the time. Knight's 1.08 goals saved above expected kept Philadelphia to one goal on 2.08 expected goals.",
+ "post": "Philadelphia was a 55% favorite going in. Chicago had the better chances. Open it for the win chance after each goal.",
+ "alt": "Graphic for the Blackhawks 3, Flyers 1 final. Chicago's win chance after each goal: 76%, 49%, 93%, 100%. Deserve to Win: Chicago 61.2%, Philadelphia 38.8%, with a grid of simulated scores. Also a rink map of goals and chances, a table of team chances, every shot in order, three stars and both goalies. Knight stopped 20 of 21, Woll 25 of 27.",
+ "calls": [
+  [
+   "93%",
+   "Chicago's win chance after Frank Nazar's goal at 17:21"
+  ],
+  [
+   "28-21",
+   "Shots on goal, Chicago to Philadelphia"
+  ],
+  [
+   "55%",
+   "Philadelphia's pregame win chance, which it never topped"
+  ],
+  [
+   "1.08",
+   "Goals saved above expected for Spencer Knight, 20 of 21"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

@@ -184,6 +184,8 @@ def impact(ply, cb):
 def pick_potg(ply, cb, winner):
     """ply: credit() rows for one game, indexed by player id. Returns (pid, reason)."""
     p = ply.assign(imp=impact(ply, cb))
+    if winner is None:   # a tie: the best player on either side
+        pool = p[(p.epa > 0) & (p.wpa > 0)]; return pool.imp.idxmax(), "most impact in a tied game"
     pool = p[(p.team == winner) & (p.epa > 0) & (p.wpa > 0)]
     if len(pool): return pool.imp.idxmax(), "most impact on the winning side"
     pool = p[p.team == winner]

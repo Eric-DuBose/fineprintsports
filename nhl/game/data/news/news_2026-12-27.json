@@ -1,6 +1,6 @@
 {
  "date": "2026-12-27",
- "fetched_utc": "2026-12-27T16:33:10Z",
+ "fetched_utc": "2026-12-27T22:34:25Z",
  "source": "ESPN injury report; NHL rosters",
  "injuries": [
   {
@@ -53,6 +53,12 @@
   },
   {
    "team": "BUF",
+   "name": "Josh Norris",
+   "status": "Out",
+   "fantasy": "OUT"
+  },
+  {
+   "team": "BUF",
    "name": "Ukko-Pekka Luukkonen",
    "status": "Day-To-Day",
    "fantasy": "Day-To-Day"
@@ -60,12 +66,6 @@
   {
    "team": "BUF",
    "name": "Jiri Kulich",
-   "status": "Day-To-Day",
-   "fantasy": "Day-To-Day"
-  },
-  {
-   "team": "BUF",
-   "name": "Josh Norris",
    "status": "Day-To-Day",
    "fantasy": "Day-To-Day"
   },
@@ -125,15 +125,15 @@
   },
   {
    "team": "COL",
-   "name": "Josh Manson",
-   "status": "Injured Reserve",
-   "fantasy": "IR-LT"
+   "name": "Logan O'Connor",
+   "status": "Out",
+   "fantasy": "OUT"
   },
   {
    "team": "COL",
-   "name": "Logan O'Connor",
-   "status": "Day-To-Day",
-   "fantasy": "Day-To-Day"
+   "name": "Josh Manson",
+   "status": "Injured Reserve",
+   "fantasy": "IR-LT"
   },
   {
    "team": "COL",
@@ -150,12 +150,18 @@
   {
    "team": "CBJ",
    "name": "Adam Fantilli",
-   "status": "Day-To-Day",
-   "fantasy": "Day-To-Day"
+   "status": "Out",
+   "fantasy": "OUT"
   },
   {
    "team": "CBJ",
    "name": "Dmitri Voronkov",
+   "status": "Out",
+   "fantasy": "OUT"
+  },
+  {
+   "team": "DAL",
+   "name": "Casey DeSmith",
    "status": "Out",
    "fantasy": "OUT"
   },
@@ -239,12 +245,6 @@
   },
   {
    "team": "FLA",
-   "name": "Sandis Vilmanis",
-   "status": "Day-To-Day",
-   "fantasy": "Day-To-Day"
-  },
-  {
-   "team": "FLA",
    "name": "Jonah Gadjovich",
    "status": "Injured Reserve",
    "fantasy": "IR-LT"
@@ -257,9 +257,15 @@
   },
   {
    "team": "MIN",
-   "name": "Zach Bogosian",
+   "name": "Marcus Foligno",
    "status": "Day-To-Day",
    "fantasy": "Day-To-Day"
+  },
+  {
+   "team": "MIN",
+   "name": "Zach Bogosian",
+   "status": "Out",
+   "fantasy": "OUT"
   },
   {
    "team": "MIN",
@@ -269,21 +275,21 @@
   },
   {
    "team": "MTL",
-   "name": "Juraj Slafkovsky",
+   "name": "Dylan Larkin",
+   "status": "Injured Reserve",
+   "fantasy": "IR"
+  },
+  {
+   "team": "MTL",
+   "name": "Ivan Demidov",
    "status": "Out",
    "fantasy": "OUT"
   },
   {
    "team": "MTL",
-   "name": "Ivan Demidov",
-   "status": "Day-To-Day",
-   "fantasy": "Day-To-Day"
-  },
-  {
-   "team": "MTL",
-   "name": "Dylan Larkin",
-   "status": "Day-To-Day",
-   "fantasy": "Day-To-Day"
+   "name": "Juraj Slafkovsky",
+   "status": "Out",
+   "fantasy": "OUT"
   },
   {
    "team": "MTL",
@@ -299,15 +305,15 @@
   },
   {
    "team": "NJD",
-   "name": "Cody Glass",
-   "status": "Out",
-   "fantasy": "OUT"
-  },
-  {
-   "team": "NJD",
    "name": "Brett Pesce",
    "status": "Injured Reserve",
    "fantasy": "IR-LT"
+  },
+  {
+   "team": "NJD",
+   "name": "Cody Glass",
+   "status": "Out",
+   "fantasy": "OUT"
   },
   {
    "team": "NJD",
@@ -413,15 +419,15 @@
   },
   {
    "team": "PHI",
-   "name": "Dan Vladar",
+   "name": "Nikita Grebenkin",
    "status": "Injured Reserve",
    "fantasy": "IR"
   },
   {
-   "team": "PHI",
-   "name": "Nikita Grebenkin",
-   "status": "Injured Reserve",
-   "fantasy": "IR"
+   "team": "PIT",
+   "name": "Connor Dewar",
+   "status": "Day-To-Day",
+   "fantasy": "Day-To-Day"
   },
   {
    "team": "PIT",
@@ -498,8 +504,8 @@
   {
    "team": "SEA",
    "name": "Ryker Evans",
-   "status": "Day-To-Day",
-   "fantasy": "Day-To-Day"
+   "status": "Injured Reserve",
+   "fantasy": "IR"
   },
   {
    "team": "SEA",
@@ -593,15 +599,21 @@
   },
   {
    "team": "VAN",
-   "name": "Arshdeep Bains",
-   "status": "Day-To-Day",
-   "fantasy": "Day-To-Day"
+   "name": "Cole Reinhardt",
+   "status": "Out",
+   "fantasy": "OUT"
   },
   {
    "team": "VAN",
    "name": "Elias Pettersson",
-   "status": "Out",
-   "fantasy": "OUT"
+   "status": "Injured Reserve",
+   "fantasy": "IR"
+  },
+  {
+   "team": "VAN",
+   "name": "Arshdeep Bains",
+   "status": "Day-To-Day",
+   "fantasy": "Day-To-Day"
   },
   {
    "team": "VAN",
@@ -674,12 +686,6 @@
    "name": "Jakob Chychrun",
    "status": "Injured Reserve",
    "fantasy": "IR"
-  },
-  {
-   "team": "WPG",
-   "name": "Cole Koepke",
-   "status": "Day-To-Day",
-   "fantasy": "Day-To-Day"
   },
   {
    "team": "WPG",
@@ -1099,6 +1105,7 @@
    8481540,
    8481618,
    8482087,
+   8482132,
    8482487,
    8482737,
    8482775,
@@ -1266,7 +1273,6 @@
    8481546,
    8482142,
    8482159,
-   8482783,
    8483460,
    8483731,
    8483733,
@@ -1479,6 +1485,7 @@
    8480012,
    8480075,
    8480078,
+   8480441,
    8480947,
    8481024,
    8481032,

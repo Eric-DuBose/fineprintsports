@@ -8,8 +8,8 @@ It started with the Lightning's "worst game since at least 2020" post (Dec 26 20
 that alert plus tight games and rivalries, the ones fans will argue about. Nothing here posts: .github/workflows/talk-alert.yml opens
 a GitHub issue assigned to Eric with the card and a caption, and he decides. No paid calls.
 
-What sets it off (KINDS) (611 games through Dec 26 2026 would have set off 43 alerts on 34 of 84 nights):
-  history    a loser's worst, or a winner's best, regular season game in three seasons or more, by Deserve to Win
+What sets it off (KINDS) (611 games through Dec 26 2026 would have set off 45 alerts on 35 of 84 nights):
+  history    a team's worst loss, or best win, of the regular season in three seasons or more, by Deserve to Win
   steal      the winner's Deserve to Win is in the lowest 1% of games since 2021
   buzzer     a goal that tied the game or broke the tie with 10 seconds or less left in the third
   comeback   the winner trailed by three or more
@@ -123,19 +123,20 @@ def enrich(T):
 
 # ---------- what sets it off ----------
 def runs(T):
-    """For each game, how many of the loser's games in a row were better, and of the winner's were worse. Both the posted
-    number and the one-model number must agree, so a rounding gap between them never makes a record."""
+    """For each game, how many games ago the loser last lost this badly, and the winner last won this well. Losses are compared
+    with losses and wins with wins, so the date in the title is always a game the card can show. Both the posted number and the
+    one-model number must agree, so a rounding gap between them never makes a record."""
     hist = collections.defaultdict(list); worst, best, worst_at, best_at = [], [], [], []
     for r in T.itertuples():
         out = {}
         for t, d, raw, bad in ((r.lose, 1 - r.wd, 1 - r.wd_raw, True), (r.win, r.wd, r.wd_raw, False)):
             n, at = 0, None
-            for date, d0, raw0 in reversed(hist[t]):
-                if (d0 <= d or raw0 <= raw) if bad else (d0 >= d or raw0 >= raw): at = date; break
+            for date, d0, raw0, lost in reversed(hist[t]):
+                if lost == bad and ((d0 <= d or raw0 <= raw) if bad else (d0 >= d or raw0 >= raw)): at = date; break
                 n += 1
             out[bad] = (n, at)
         worst.append(out[True][0]); worst_at.append(out[True][1]); best.append(out[False][0]); best_at.append(out[False][1])
-        hist[r.lose].append((r.date, 1 - r.wd, 1 - r.wd_raw)); hist[r.win].append((r.date, r.wd, r.wd_raw))
+        hist[r.lose].append((r.date, 1 - r.wd, 1 - r.wd_raw, True)); hist[r.win].append((r.date, r.wd, r.wd_raw, False))
     return T.assign(worst=worst, worst_at=worst_at, best=best, best_at=best_at)
 
 
@@ -191,9 +192,9 @@ def story(r, kind, T):
             deck = f"The {poss(team)} five most one-sided {'losses' if bad else 'wins'} since 2021, by Deserve to Win."
         else:
             deck = f"The five most one-sided games of the NHL season, by Deserve to Win. {n} games played."
-        what = "worst game" if bad else "best game"
+        what = "worst loss" if bad else "best win"
         return dict(title=f"The {poss(team)} {what}<br>{since(at)}", deck=deck, rows=top.head(5), col=ld,
-                    text=f"The {poss(team)} {what.replace('game', 'regular season game')} {since(at)}, by our model. {shots}, and the final was {ws}-{ls}{how}.",
+                    text=f"The {poss(team)} {what.replace(' ', ' regular season ')} {since(at)}, by our model. {shots}, and the final was {ws}-{ls}{how}.",
                     ask="One bad night or a real problem?" if bad else "One great night or a real contender?")
     if kind == "steal":
         return dict(title=f"The {W} won a game<br>they usually lose", deck=f"The season's five wins with the lowest Deserve to Win. {n} games played.",
@@ -274,7 +275,7 @@ def card(S, r, out):
     return png.rename(pathlib.Path(out) / f"{r.gid}.png")
 
 
-WHY = dict(history="one of the most lopsided nights a team has had in years", steal="the team with far fewer chances won", buzzer="a goal in the last 10 seconds of the third changed it",
+WHY = dict(history="a team just had one of its most lopsided games in years", steal="the team with far fewer chances won", buzzer="a goal in the last 10 seconds of the third changed it",
            comeback="the winner came back from three or more down", rout="a rivalry game got out of hand", rivalry="a rivalry game was decided by one goal")
 
 

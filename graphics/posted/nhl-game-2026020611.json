@@ -1,0 +1,12 @@
+{
+  "x": "https://x.com/i/status/2137067117421662560",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5mxepsiaw2d",
+  "updated_at": "2026-12-27T06:04:44.085539+00:00",
+  "copy_editor": {
+    "verdict": "PASS",
+    "problems": [],
+    "before": "Sharks 4, Golden Knights 3 (SO)\n\nOur model gave Vegas an 89% win chance in the second period, up 2-0. San Jose came back to win in a shootout. The graphic shows every shot.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #VegasBorn #TheFutureIsTeal",
+    "after": "Sharks 4, Golden Knights 3 (SO)\n\nOur model gave Vegas an 89% win chance in the second period, up 2-0. San Jose came back to win in a shootout. The graphic shows every shot.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #VegasBorn #TheFutureIsTeal",
+    "model": "claude-sonnet-5-6"
+  }
+}

@@ -195,7 +195,7 @@ YARD = {True: ["gsae", "svp", "hqsv", "strong"], False: ["g", "a", "p", "ixg", "
 
 
 def yardsticks(pid, me, group, gp):
-    """Three yardsticks for each number at the top of the card (Eric, Dec 26 2026): his own average and a typical regular in his role at the same
+    """Three yardsticks for each number at the top of the card (Eric, Dec 26 2026): his own average and the average regular in his role at the same
     number of games, and the league leader. own is None without two earlier seasons that long; peer without a role."""
     L, _, P = league(); G = group == "goalies"; ks = YARD[G]; mine = roles()[0].get(pid)
     past = [line(d.iloc[:gp], G) for _, d in me[me.season != CUR].groupby("season") if len(d) >= gp]
@@ -205,7 +205,7 @@ def yardsticks(pid, me, group, gp):
         first = now.groupby(["team_id", "player_id"]).starter.sum().groupby("team_id").idxmax().map(lambda x: x[1])   # each team's goalie with the most starts
         name, reg = "No. 1 goalie", t[t.index.isin(set(first))]
     elif mine: name, reg = mine["slot"].lower().replace(" ", "-") + (" forward" if group == "forwards" else " defenseman"), t[[roles()[0].get(i, {}).get("line") == mine["line"] for i in t.index]]
-    if G or mine: peer = {k: float((reg[k] / reg.gp).median() * gp if k in PER_GAME else reg[k].median()) for k in ks} | dict(name=name)
+    if G or mine: peer = {k: float((reg[k] / reg.gp).mean() * gp if k in PER_GAME else reg[k].mean()) for k in ks} | dict(name=name, slot="No. 1" if G else mine["slot"], pace=float((reg["gsae" if G else "p"] / reg.gp).mean()))
     lead = {}
     for k in ks:
         i = t[k].idxmin() if k in LOW else t[k].idxmax(); lead[k] = dict(name=P.name[i], v=float(t[k][i]), me=bool(i == pid))
@@ -238,6 +238,9 @@ def facts(who):
     z = sh[(sh["goalie_id" if G else "p1"] == pid) & sh.season.isin(since)]
     F["zones"] = {n: dict(shots=int(len(q)), goals=int(q.goal.sum()), avg=float(q.xg.sum())) for n in ZONES for q in [z[z.zone == n]]}
     F["cells"] = cells(z)
+    if not G:                                                                  # goals he set up: the league records who made the last pass and where the shot came from, not where the pass did
+        ev = pd.concat([pd.read_csv(GD / f"events_{s}.csv.gz", usecols=["game_id", "idx", "type", "p2"]).query("type == 'goal' and p2 == @pid") for s in since]); a = sh[sh.goal == 1].merge(ev[["game_id", "idx"]], on=["game_id", "idx"])
+        by = a.p1.value_counts(); F["setups"] = dict(goals=int(len(a)), cells=cells(a), zones={n: int((a.zone == n).sum()) for n in ZONES}, to=[dict(name=P.name[i], n=int(v)) for i, v in by.head(3).items()])
     kind = z.shot_type.map(SHOTS).fillna("Other")
     F["shot_types"] = [dict(name=n, shots=int(len(q)), goals=int(q.goal.sum()), avg=float(q.xg.sum())) for n in SHOT_ORDER for q in [z[kind == n]]]
     if not G:

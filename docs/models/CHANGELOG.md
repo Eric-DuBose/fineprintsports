@@ -18,6 +18,12 @@ Format:
 
 ---
 
+## 2026-12-26 · NHL player card: average player in his role on the chart, map of the goals he sets up, 84 games · PR 243
+- Change: the running total has a dotted line at the pace of the average player on the same line or pair this season (goalies: No. 1 goalies), and the table's role row is now that same average instead of the median. A second rink shows where the goals he had the first assist on were scored from, since 2024-25, with who finished them. The chart and the summer forecast's schedule now use 84 games from 2026-27.
+- Why: Eric (Dec 26): "id love a dotted line that shows the avg top pair defensemen"; "what about a Where he sets up goals?"; "now 84 games."
+- Evidence: descriptive counts. His own average covers his first N games of each past season, N being his games so far, so season length does not enter. The league's play-by-play file here has first assists only and does not record where a pass came from. later.json is unchanged: it was learned on seasons through 2025-26.
+- Posts affected: none (private cards).
+
 ## 2026-12-26 · NHL player card: surplus by year, defense, comparisons at the bottom · PR 243
 - Change: each year left on a deal shows worth, pay and the surplus between them. New stats: five-on-five expected goals against per 60 and share of expected goals with him on the ice, every season since 2021-22 (nhl/players/onice.py; rerun it after new shift reports). Comparable players show the deal they are on, worth, and expiry; players with no deal on file or no games this season give way to the next closest. No model numbers changed.
 - Why: Eric (Dec 26): "if in 2030 his play puts him at worth 14m, and hes paid 9m, his surplus is 5m. That's the juice"; "Metrics for Defense matter too."

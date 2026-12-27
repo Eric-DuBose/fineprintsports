@@ -14,7 +14,8 @@ import json, pathlib, sys
 import numpy as np, pandas as pd
 
 HERE = pathlib.Path(__file__).parent
-SHORT = {2012: 48, 2019: 70, 2020: 56}        # games on the schedule in seasons cut short; 82 otherwise
+SHORT = {2012: 48, 2019: 70, 2020: 56}        # games on the schedule in seasons cut short; otherwise 82, and 84 from 2026-27
+slate = lambda y: SHORT.get(y, 84 if y >= 2026 else 82)
 AGES, REACH, PULL, FLAT = (24, 28, 32, 35, 38), 8, .8, 200     # ages where the yearly change may bend; most years ahead learned; how much of a gap from average survives a year; the rank curve's bend in resign.py
 TWICE = {"F": 1, "D": 2}                       # a league dresses half as many defensemen as forwards
 
@@ -43,7 +44,7 @@ def seasons(): return pd.read_csv(HERE / "seasons.csv.gz", parse_dates=["born"])
 
 def form(C, s, G, W, R):
     """Every player active in season s, on his form after it: skaters' rank, or a goalie's starts and save percentage."""
-    d = C[(C.season <= s) & (C.season > s - 4) & (C.G == G)]; w = .5 ** (s - d.season); sched = sum(.5 ** (s - y) * SHORT.get(y, 82) for y in range(s - 3, s + 1)); act = d[d.season == s].player_id
+    d = C[(C.season <= s) & (C.season > s - 4) & (C.G == G)]; w = .5 ** (s - d.season); sched = sum(.5 ** (s - y) * slate(y) for y in range(s - 3, s + 1)); act = d[d.season == s].player_id
     if G == "G":
         shots = d.gp * 28.; g = pd.DataFrame(dict(p=d.player_id, starts=w * d.starts, n=w * shots, sv=w * shots * d.sv_pct.fillna(.9))).groupby("p").sum(); league = g.sv.sum() / g.n.sum()
         return pd.DataFrame(dict(starts=g.starts / sched, sv=(g.sv + league * R.K * 28) / (g.n + R.K * 28) - league)).loc[act]

@@ -54,3 +54,10 @@ def test_yardsticks_stand_beside_each_number():
     F = card_facts.facts("8477404"); y = F["yard"]; ks = card_facts.YARD[False]
     assert set(ks) <= set(y["own"]) and set(ks) <= set(y["peer"]) and y["peer"]["name"].endswith("forward") and y["lead"]["p"]["v"] >= F["line"]["p"] and y["lead"]["xga60"]["v"] <= F["line"]["xga60"]
     assert len(F["contract"]["comps"]) == 4 and all(c["deal"] and c["worth"] for c in F["contract"]["comps"])
+
+
+def test_average_line_meets_the_table_and_setups_are_first_assists():
+    F = card_facts.facts("8480069"); P = F["yard"]["peer"]; S = F["setups"]
+    assert P["slot"] == "First pair" and abs(P["pace"] * F["line"]["gp"] - P["p"]) < 1e-9
+    assert S["goals"] == sum(S["zones"].values()) and S["goals"] >= sum(x["n"] for x in S["to"]) > 0 and "8480069" not in str(S["to"])
+    assert "First pair avg" in card.runs(F, "#6F263D") and "setups" not in card_facts.facts("8476883")

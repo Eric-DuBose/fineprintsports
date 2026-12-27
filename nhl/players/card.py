@@ -65,10 +65,7 @@ body{{font-family:Inter,sans-serif;color:{INK};-webkit-font-smoothing:antialiase
 .core .r td{{font-size:16px;font-weight:700}} .core .r em{{font-style:normal;font-size:13px;margin-left:5px}} .core .y td{{font-size:16px;font-weight:600}} .core .r+.y td{{border-top:1px solid {RULE};padding-top:4px}} .core .y i{{display:block;font-style:normal;font-size:12.5px;font-weight:500;color:{MUTE};line-height:1.1}}
 .boxes{{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-top:5px}} .boxes>div{{padding:3px 0 4px}}
 .boxes h4{{font-size:14px;font-weight:650;white-space:nowrap}} .boxes b{{display:block;font-size:25px;font-weight:800;line-height:1.12}} .boxes span{{display:block;font-size:14px;font-weight:550;white-space:nowrap}}
-.big{{display:grid;grid-template-columns:repeat(4,1fr);border-top:4px solid {INK};border-bottom:1px solid {INK}}}
-.big>div{{padding:8px 0 9px 20px;border-left:1px solid {RULE}}} .big>div:first-child{{padding-left:0;border:0}}
-.big h3{{font-size:16px;font-weight:650;white-space:nowrap}} .big .v{{font-size:52px;font-weight:800;letter-spacing:-.03em;line-height:1.08}}
-.big .r{{font-size:19px;font-weight:700}} .big .r i{{font-style:normal;font-weight:500;color:{MUTE}}} .big .l{{font-size:16px;margin-top:3px;font-weight:500;white-space:nowrap}}
+.three{{display:grid;grid-template-columns:1fr 318px 318px;gap:26px}} .sheet svg{{margin:6px auto 0}} .slim{{gap:3px}} .slim>div{{padding:2px 0}} .slim h4{{font-size:11.5px;letter-spacing:-.03em}} .slim b{{display:inline;font-size:18px;line-height:1.1}} .slim span{{display:inline;font-size:11.5px;letter-spacing:-.02em;margin-left:3px}} .slim.to{{grid-template-columns:repeat(3,1fr)}} .slim.to h4{{font-size:13.5px}}
 .two{{display:grid;grid-template-columns:1fr 452px;gap:38px}} .panel{{border-top:4px solid {INK};padding-top:7px}}
 .ph{{display:flex;justify-content:space-between;align-items:baseline;gap:14px}} .ph h2{{font-size:21px;font-weight:750;white-space:nowrap}}
 .ph em{{font-style:normal;font-size:15px;color:{MUTE};font-weight:500;text-align:right}}
@@ -221,10 +218,10 @@ def big(F, c):
     head = "" if G else '<tr class="over"><td></td><td colspan="5">With the puck</td><td colspan="2">Defense, five-on-five</td></tr>'
     o = head + f'<tr><th>{plural(gp, "game")}</th>' + "".join(f"<th>{STAT[k][1]}</th>" for k in ks) + "</tr>"
     o += row("This season", [f'<span style="color:{c}">{STAT[k][2](F["stats"][k]["v"])}</span>' for k in ks], "v") + row(f"Rank of {F['pool']}", [ordinal(r[0]) if (r := F["stats"][k]["rank"]) else "–" for k in ks], "r") + row("Last 10 games", map(last, ks), "r")
-    if Y["own"]: o += row(f"His average, last {Y['own']['n']} seasons", [STAT[k][2](Y["own"][k]) for k in ks], "y")
-    if Y["peer"]: o += row(f"Typical {Y['peer']['name']}", [STAT[k][2](Y["peer"][k]) for k in ks], "y")
+    if Y["own"]: o += row(f"{Y['own']['n']}-year average, first {plural(gp, 'game')}", [STAT[k][2](Y["own"][k]) for k in ks], "y")
+    if Y["peer"]: o += row(f"Average {Y['peer']['name']}", [STAT[k][2](Y["peer"][k]) for k in ks], "y")
     o += row("Leader", ["He leads" if (b := Y["lead"][k])["me"] else f'{STAT[k][2](b["v"])}<i>{html.escape(b["name"].split(" ", 1)[-1])}</i>' for k in ks], "y")
-    return f'<table class="core"><colgroup><col style="width:24.5%">{"<col>" * len(ks)}</colgroup>{o}</table>'
+    return f'<table class="core"><colgroup><col style="width:25.5%">{"<col>" * len(ks)}</colgroup>{o}</table>'
 
 
 def spread(ys, gap, lo, hi):
@@ -242,9 +239,9 @@ def spread(ys, gap, lo, hi):
 
 def runs(F, c, w=622, h=344):
     """Each season as one running line by games played: this season in the team color, last season in ink, older ones pale."""
-    R, L0, R0, T, B = F["runs"], 40, 128, 14, 28
-    lo, hi = min(min(r["y"]) for r in R), max(max(r["y"]) for r in R)
-    n = max(82 if not F["goalie"] else 20, max(len(r["y"]) - 1 for r in R)); n = math.ceil(n / 10) * 10 if F["goalie"] else n
+    R, L0, R0, T, B = F["runs"], 40, 156, 14, 28; P = F["yard"]["peer"]
+    n = max(84 if not F["goalie"] else 20, max(len(r["y"]) - 1 for r in R)); n = math.ceil(n / 10) * 10 if F["goalie"] else n
+    avg = P["pace"] * n if P else 0; lo, hi = min([avg] + [min(r["y"]) for r in R]), max([avg] + [max(r["y"]) for r in R])   # the season is 84 games from 2026-27; earlier lines stop at 82
     span = max(hi - lo, 1); step = next(s for s in (1, 2, 5, 10, 20, 25, 50) if span / s <= 6)
     lo, hi = math.floor(lo / step) * step, max(math.ceil(hi / step), math.floor(lo / step) + 1) * step
     X, Y = lambda i: L0 + (w - L0 - R0) * i / n, lambda v: T + (h - T - B) * (hi - v) / (hi - lo)
@@ -256,7 +253,9 @@ def runs(F, c, w=622, h=344):
     for i in range(0, n + 1, 10 if n <= 70 else 20):
         o += f'<text x="{X(i):.1f}" y="{h - 8}" text-anchor="middle" font-size="14" fill="{MUTE}">{f"Game {i}" if i and i + (10 if n <= 70 else 20) > n else i or ""}</text>'
     sty = lambda i: (c, 5, 1) if i == len(R) - 1 else (INK, 2.2, .55) if i == len(R) - 2 else (INK, 1.6, .2)
-    ends = spread([Y(r["y"][-1]) for r in R], 19, T + 4, h - B)
+    ends = spread([Y(r["y"][-1]) for r in R] + ([Y(avg)] if P else []), 19, T + 4, h - B)
+    if P:                                                                      # the average player in his role, at this season's pace (Eric, Dec 26)
+        o += f'<line x1="{X(0):.1f}" y1="{Y(0):.1f}" x2="{X(n):.1f}" y2="{Y(avg):.1f}" stroke="{INK}" stroke-width="2.6" stroke-dasharray="0.1 6" stroke-linecap="round"/><text x="{w - R0 + 16}" y="{ends[-1] + 5:.1f}" font-size="14" font-weight="700" fill="{INK}">{P["slot"]} avg: {signed(avg, 0) if F["goalie"] else round(avg)}</text>'
     for i, r in enumerate(R):
         col, sw, op = sty(i); m = len(r["y"]) - 1
         pts = " ".join(f"{X(j):.1f},{Y(v):.1f}" for j, v in enumerate(r["y"]))
@@ -269,24 +268,27 @@ def runs(F, c, w=622, h=344):
         if i == len(R) - 1:
             x, y = X(m), Y(v); o += f'<circle cx="{x:.1f}" cy="{y:.1f}" r="6.5" fill="{c}" stroke="{PAPER}" stroke-width="2"/>'
             if m <= n * .9:
-                near = [Y(q["y"][k]) for q in R[:-1] for k in range(m, min(len(q["y"]), m + 14))]
-                ty = max((y + 5, y - 16, y + 27, y - 34, y + 46), key=lambda u: (min([abs(u - 5 - g) for g in near] + [30]) >= 12, -abs(u - y)))
-                o += f'<text x="{x + 13:.1f}" y="{ty:.1f}" font-size="18" font-weight="800" fill="{c}" stroke="{PAPER}" stroke-width="5" paint-order="stroke">Now {t}</text>'
+                side = math.ceil(82 / (X(1) - X(0)))                          # how many games the label covers
+                def room(u, left):                                            # gap from the label's middle to the nearest line it would sit on
+                    ks = range(max(m - side, 0), m + 1) if left else range(m, m + side)
+                    return min([abs(u - 6 - Y(q["y"][k])) for q in (R if left else R[:-1]) for k in ks if k < len(q["y"])] + ([abs(u - 6 - Y(P["pace"] * k)) for k in ks] if P else []) + [30])
+                spots = [(u, left) for left in (False, True) for u in (y + 6, y - 14, y + 26, y - 30, y + 44, y + 62) if T + 12 < u < h - B - 3 and (not left or x - 92 > L0)] or [(y - 14, False)]
+                ty, left = max(spots, key=lambda q: (min(room(*q), 13), -abs(q[0] - 6 - y) - 8 * q[1]))
+                o += f'<text x="{x - 11 if left else x + 13:.1f}" y="{ty:.1f}" text-anchor="{"end" if left else "start"}" font-size="18" font-weight="800" fill="{c}" stroke="{PAPER}" stroke-width="5" paint-order="stroke">Now {t}</text>'
                 continue
         o += f'<text x="{w - R0 + 16}" y="{ends[i] + 5:.1f}" font-size="15" font-weight="{800 if i == len(R) - 1 else 700 if i == len(R) - 2 else 500}" fill="{col if op > .5 else MUTE}">{r["season"]}: {t}</text>'
     return f'<svg width="{w}" height="{h}" style="display:block">{o}</svg>'
 
 
-def rink(F, c, w=318, h=250):
-    """The attacking end, net at the top, every six-sided cell drawn. Cells with goals run from the team's second color (one goal) to its main color (the most).
-    Beside it, goals by shot type; under it, goals by area. Those boxes are green when he beats the average on the same shots and red when he trails it."""
-    G = F["goalie"]; k = w / 85; cx = w / 2; top = 11 * k; X = lambda x: cx - x * k; Y = lambda y: top + y * k   # the shooter faces the net, so his left is on the left
+def sheet(F, c, spots, w, h, tag, shots=True):
+    """The attacking end, net at the top, every six-sided cell drawn, and its key. Cells with goals run from the team's second color (one goal) to its main color (the most)."""
+    k = w / 85; cx = w / 2; top = 11 * k; X = lambda x: cx - x * k; Y = lambda y: top + y * k   # the shooter faces the net, so his left is on the left
     r = CF.CELL * k / 3 ** .5; hexa = lambda x, y: " ".join(f"{x + r * math.sin(math.pi / 3 * i):.1f},{y + r * math.cos(math.pi / 3 * i):.1f}" for i in range(6))
-    big = max([q[3] for q in F["cells"]] + [1]); wall = f"M1.5,{h} V{26 * k} A{26 * k},{26 * k} 0 0 1 {27.5 * k},1.5 H{w - 27.5 * k} A{26 * k},{26 * k} 0 0 1 {w - 1.5},{26 * k} V{h}"
+    big = max([q[3] for q in spots] + [1]); wall = f"M1.5,{h} V{26 * k} A{26 * k},{26 * k} 0 0 1 {27.5 * k},1.5 H{w - 27.5 * k} A{26 * k},{26 * k} 0 0 1 {w - 1.5},{26 * k} V{h}"
     c2 = second(F["team"]); mix = lambda a, b, t: "#" + "".join(f"{round(int(a[i:i + 2], 16) * (1 - t) + int(b[i:i + 2], 16) * t):02x}" for i in (1, 3, 5))
     low = mix(ICE, c2, .62); heat = lambda g: low if big == 1 else mix(low, c, ((g - 1) / (big - 1)) ** .7)
-    have = {(round(y, 3), round(x, 3)): (n, g) for y, x, n, g in F["cells"]}; dy = CF.CELL * .75 ** .5
-    o = f'<defs><clipPath id="ice"><path d="{wall} Z"/></clipPath></defs><g clip-path="url(#ice)"><rect width="{w}" height="{h}" fill="{ICE}"/>'
+    have = {(round(y, 3), round(x, 3)): (n, g) for y, x, n, g in spots}; dy = CF.CELL * .75 ** .5
+    o = f'<defs><clipPath id="{tag}"><path d="{wall} Z"/></clipPath></defs><g clip-path="url(#{tag})"><rect width="{w}" height="{h}" fill="{ICE}"/>'
     for row in range(-3, int((h - top) / k / dy) + 2):
         for i in range(-10, 11):
             y, x = round(row * dy, 3), round((i + (row % 2) / 2) * CF.CELL, 3); n, g = have.get((y, x), (0, 0))
@@ -294,15 +296,41 @@ def rink(F, c, w=318, h=250):
     o += f'<line x1="0" x2="{w}" y1="{top}" y2="{top}" stroke="{INK}" stroke-opacity=".55" stroke-width="1.6"/>'
     for sgn in (-22, 22): o += f'<circle cx="{X(sgn)}" cy="{Y(20)}" r="{15 * k:.1f}" fill="none" stroke="{INK}" stroke-opacity=".3" stroke-width="1.3"/>'
     o += f'<rect x="{X(3)}" y="{top - 3.6 * k:.1f}" width="{6 * k:.1f}" height="{3.6 * k:.1f}" rx="3" fill="{PAPER}" stroke="{INK}" stroke-width="2"/></g><path d="{wall}" fill="none" stroke="{INK}" stroke-width="2.5"/>'
-    def box(z):
-        d = z["goals"] - z["avg"]; good = (d < 0) == G
-        a = min(.42, abs(d) / max(z["avg"], 1) ** .5 * .15)   # shaded by how unusual the gap is, so a goal or two stays pale
-        return f'<div style="background:{GOOD if good else BAD}{round(a * 255):02x}"><h4>{z.get("name", "")}</h4><b>{z["goals"]}</b><span>average {z["avg"]:.0f}</span></div>'
-    types = "".join(box(z) for z in F["shot_types"]); areas = "".join(box(dict(F["zones"][n], name=n)) for n in ("Left side", "Inner slot", "High slot", "Right side", "Point"))
-    key = (f'<div class="key"><i style="background:{ICE}"></i>No shot<i style="background:{SHOT}"></i>Shot<i style="background:{heat(1)}"></i>1 goal' +
+    key = ('<div class="key">' + (f'<i style="background:{ICE}"></i>No shot<i style="background:{SHOT}"></i>Shot' if shots else "") + f'<i style="background:{heat(1)}"></i>1 goal' +
            (f'<i style="background:{heat((1 + big) / 2)}"></i><i style="background:{heat(big)};margin-left:0"></i>up to {big}' if big > 1 else "") + "</div>")
-    note = f'<div class="key" style="margin-top:4px"><i style="background:{GOOD}66"></i>{"Fewer" if G else "More"} goals than average on the same shots<i style="background:{BAD}66"></i>{"More" if G else "Fewer"}</div>'
-    return f'<div class="ice{" less" if w < 318 else ""}"><svg width="{w}" height="{h}" style="display:block">{o}</svg><div class="types">{types}</div></div>{key}<div class="boxes">{areas}</div>{note}'
+    return f'<svg width="{w}" height="{h}" style="display:block">{o}</svg>', key
+
+
+def shade(z, G, avg="average"):
+    """One box: goals against the average on the same shots, green when he beats it. Shaded by how unusual the gap is, so a goal or two stays pale."""
+    d = z["goals"] - z["avg"]; good = (d < 0) == G; a = min(.42, abs(d) / max(z["avg"], 1) ** .5 * .15)
+    return f'<div style="background:{GOOD if good else BAD}{round(a * 255):02x}"><h4>{z.get("name", "")}</h4><b>{z["goals"]}</b><span>{avg} {z["avg"]:.0f}</span></div>'
+
+
+AREAS = ("Left side", "Inner slot", "High slot", "Right side", "Point")
+
+
+def rink(F, c, w=318, h=250):
+    """Goalies: goals against by place, with shot types beside the rink and areas under it."""
+    svg, key = sheet(F, c, F["cells"], w, h, "ice"); types = "".join(shade(z, True) for z in F["shot_types"]); areas = "".join(shade(dict(F["zones"][n], name=n), True) for n in AREAS)
+    note = f'<div class="key" style="margin-top:4px"><i style="background:{GOOD}66"></i>Fewer goals than average on the same shots<i style="background:{BAD}66"></i>More</div>'
+    return f'<div class="ice{" less" if w < 318 else ""}">{svg}<div class="types">{types}</div></div>{key}<div class="boxes">{areas}</div>{note}'
+
+
+def scores(F, c, w=278, h=206):
+    """Skaters: where his goals come from, by area and by shot type, against the average on the same shots."""
+    svg, key = sheet(F, c, F["cells"], w, h, "ice"); short = {"Wrist or snap": "Wrist, snap"}
+    note = f'<div class="key"><i style="background:{GOOD}66"></i>Above average, same shots<i style="background:{BAD}66"></i>Below</div>'
+    return f'<div class="sheet">{svg}</div>{key}<div class="boxes slim">{"".join(shade(dict(F["zones"][n], name=n), False, "avg") for n in AREAS)}</div><div class="boxes slim">{"".join(shade(dict(z, name=short.get(z["name"], z["name"])), False, "avg") for z in F["shot_types"])}</div>{note}'
+
+
+def setups(F, c, w=278, h=206):
+    """Skaters: where the goals he made the last pass on were scored from, and who finished them (Eric, Dec 26)."""
+    S = F["setups"]; svg, key = sheet(F, c, S["cells"], w, h, "feed", shots=False); n = max(S["goals"], 1)
+    if not S["goals"]: key = '<div class="key">None yet</div>'
+    else: key = key.replace("</div>", '<span style="margin-left:auto">First assists only</span></div>')
+    areas = "".join(f'<div><h4>{k}</h4><b>{S["zones"][k]}</b><span>{S["zones"][k] / n:.0%}</span></div>' for k in AREAS); to = "".join(f'<div><h4>{html.escape(x["name"].split(" ", 1)[-1])}</h4><b>{x["n"]}</b></div>' for x in S["to"])
+    return f'<div class="sheet">{svg}</div>{key}<div class="boxes slim">{areas}</div>' + (f'<div class="key" style="margin-top:6px">Who finished them most</div><div class="boxes slim to">{to}</div>' if to else "")
 
 
 def years(F, c):
@@ -345,6 +373,10 @@ def page(F):
     tight = len(F["contract"].get("left") or []) > 7                            # shares sit under the dollars there, two more lines
     c2 = second(F["team"]); sw = lambda col, a: f'<span class="sw" style="{tint(col, a)}"></span>'
     ph = lambda t, n="": f'<div class="ph"><h2>{t}</h2><em>{n}</em></div>'
+    if G: middle = f'<div class="two"><div class="panel">{ph("The running total", "Goals saved above expected, by game")}{runs(F, c, h=296 if tight else 318)}</div><div class="panel">{ph("Goals against", f"Since {F['zones_since']}")}{rink(F, c, *(262, 206) if tight else (287, 226))}</div></div>'
+    else:
+        size = (243, 176) if tight else (270, 198)
+        middle = f'<div class="three"><div class="panel">{ph("The running total", "Points, by game")}{runs(F, c, w=424, h=306 if tight else 328)}</div><div class="panel">{ph("Where he scores", f"Since {F['zones_since']}")}{scores(F, c, *size)}</div><div class="panel">{ph("Where he sets up goals", "")}{setups(F, c, *size)}</div></div>'
     return f"""<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body><div class="page">
 {brand.masthead_html("hockey", center=f"Games through {th:%B} {th.day}, {th.year}")}
 <div class="who{" snug" if n > 2 else ""}">{brand.team_logo("nhl", F["team"], 72, tight=True)}<div><h1 style="color:{c};font-size:{fs}px">{name}</h1>
@@ -352,15 +384,15 @@ def page(F):
 {rest(F)}
 <div class="story"><b>{a}</b></div>
 {big(F, c)}
-<div class="two"><div class="panel">{ph("The running total", "Goals saved above expected, by game" if G else "Points, by game")}{runs(F, c, h=296 if tight else 318)}</div>
-<div class="panel">{ph("Goals against" if G else "Where he scores", f"Since {F['zones_since']}")}{rink(F, c, *(262, 206) if tight else (287, 226))}</div></div>
+{middle}
 <div class="panel">{ph("Year by year", f"Rank among {F['group']}:{sw(c, .92)}top{sw(c, .05)}middle{sw(c2, .92)}bottom")}{years(F, c)}</div>
 <div class="panel">{ph("Last 10 games", "Goals saved above expected, then saves" if G else "Goals and assists, then shots on goal")}{ten(F)}</div>
 {likes(F)}
 <div class="fine">{fine(F)}</div></div>
 <script>Promise.all([document.fonts.ready,...[...document.images].map(i=>i.decode().catch(()=>0))]).then(()=>{{const p=document.querySelector('.page'),k=[...p.children],bad=[];
 const need=k.reduce((s,e)=>s+e.getBoundingClientRect().height,0)+30;if(need>1600)bad.push('page is '+Math.round(need-1600)+' px too tall');document.body.dataset.room=Math.round(1600-need);
-for(const e of p.querySelectorAll('h1,h2,h3,p,td,.v,.r,.l,.s,.m,.n,.story b,.k,.x,h4,.key,.types span,th,.spot .k,.spot b,.spot .t')){{const b=e.getBoundingClientRect();if(b.right>1157||e.scrollWidth>e.clientWidth+1&&getComputedStyle(e).display!='inline')bad.push('cut off: '+e.textContent.slice(0,40))}}
+for(const e of p.querySelectorAll('h1,h2,h3,p,td,.v,.r,.l,.s,.m,.n,.story b,.k,.x,h4,.key,.types span,.slim>div,th,.spot .k,.spot b,.spot .t')){{const b=e.getBoundingClientRect();if(b.right>1157||e.scrollWidth>e.clientWidth+1&&getComputedStyle(e).display!='inline')bad.push('cut off: '+e.textContent.slice(0,40))}}
+for(const t of p.querySelectorAll('.panel svg text'))if(t.getBoundingClientRect().right>t.ownerSVGElement.getBoundingClientRect().right+1)bad.push('cut off: '+t.textContent);
 const w=[...document.querySelectorAll('.who>*')];w.forEach((e,i)=>{{const r=Math.max(...[e,...e.querySelectorAll('h1,b,.k,.t,td')].map(x=>x.getBoundingClientRect().right));if(w[i+1]&&r>w[i+1].getBoundingClientRect().left+1)bad.push('header overlaps: '+w[i+1].textContent.slice(0,30))}});
 for(const i of document.images)if(!i.naturalWidth)bad.push('missing logo');document.body.dataset.fit=bad.join(' | ')||'ok'}})</script></body></html>"""
 

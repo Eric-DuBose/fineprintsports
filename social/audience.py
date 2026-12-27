@@ -1,6 +1,7 @@
 """Weekly audience scoreboard: which kinds of posts people see and answer, on X and Bluesky (Eric, Dec 24 2026).
 
     python social/audience.py [--now ISO] [--no-x]      writes logs/audience/<date>.md and data/audience/*.csv
+(posts.csv has one line per post)
 
 Reads the past week's posts, each at least two days old so late likes are in, and groups them by type from the records in
 graphics/posted/. A post with no record is one Eric wrote himself. Replies and reposts are left out. It posts nothing.
@@ -48,6 +49,17 @@ def records():
             v = d.get(p)
             v = [u for u in (v if isinstance(v, list) else [v]) if isinstance(u, str) and u.startswith("http")]
             for i, u in enumerate(v): out[u.rstrip("/").rsplit("/", 1)[-1]] = (kind(f.stem), int(i < len(v) - 1 or bool(d.get(f"{p}_reply"))))
+    return out
+
+
+def names():
+    """Post id to the record it came from in graphics/posted, which names the game or the day."""
+    out = {}
+    for f in (ROOT / "graphics/posted").glob("*.json"):
+        try: d = json.loads(f.read_text())
+        except json.JSONDecodeError: continue
+        for v in (d.get("x"), d.get("bluesky")):
+            out.update({u.rstrip("/").rsplit("/", 1)[-1]: f.stem for u in (v if isinstance(v, list) else [v]) if isinstance(u, str) and u.startswith("http")})
     return out
 
 
@@ -189,6 +201,10 @@ def main(argv=None):
         before = last_followers(key, day)
         rows, fol = read()
         append(DATA / "followers.csv", dict(date=day, platform=key, followers=fol))
+        rec = names()
+        for r in rows:   # every post on its own line, for the card order look back on Jan 21 2027; these reads are already paid for
+            append(DATA / "posts.csv", dict(week_ending=str(end.date() - dt.timedelta(days=1)), platform=key, id=r["id"], record=rec.get(r["id"], ""), kind=r["kind"],
+                                            views="" if r["views"] is None else r["views"], likes=r["likes"], replies=r["replies"], reposts=r["reposts"]))
         for r in summary(rows):
             append(DATA / "weekly.csv", dict(week_ending=str(end.date() - dt.timedelta(days=1)), platform=key, kind=r["kind"], posts=r["posts"], median_views="" if r["views"] is None else r["views"],
                                              actions_per_post=round(r["acts"], 2), replies=r["replies"]))

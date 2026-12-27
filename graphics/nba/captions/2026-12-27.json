@@ -1,0 +1,45 @@
+{
+ "nba-standings": {
+  "text": "NBA standings through Dec 26\n\nThe Celtics have won 11 straight and are 10-0 over their last 10. The Spurs (27-6) have the best record in the West, and Boston (23-8) leads the East.\n\n#FinePrintSports #NBA #DifferentHere #PorVida",
+  "alt": "The Fine Print NBA standings through Dec 26: both conferences with record, win percentage, games back, points for and against, differential, last 10, streak, wins above or below what the margin predicts, and projected wins. Play-in seeds 7 to 10 are shaded gold, teams outside are gray. Boston lead the East at 23-8; San Antonio lead the West at 27-6.",
+  "png": "standings/nba_standings_2026-12-27.png",
+  "headline": "NBA standings through Dec 26",
+  "facts": {
+   "east_leader": [
+    "Celtics",
+    "23-8"
+   ],
+   "west_leader": [
+    "Spurs",
+    "27-6"
+   ],
+   "hottest": [
+    "Celtics",
+    "23-8",
+    "W11",
+    "10-0"
+   ]
+  },
+  "plain": "The Celtics (23-8) lead the East and the Spurs (27-6) lead the West. The Celtics (23-8) have won 11 straight, the best run in the league right now."
+ },
+ "nba-tonight": {
+  "text": "NBA tonight: 12 games, Sunday Dec 27\n\nMemphis has won three straight and heads into Los Angeles on a roll. Tonight's card has 12 games, and this is the one to watch.\n\n#FinePrintSports #NBA #GrindCity #LakeShow",
+  "alt": "The Fine Print NBA schedule for Sunday, Dec 27: 12 games with tip times (ET), records and seeds. Each featured game lists both teams' season numbers, their rank among the 30 teams, and a last-10 trend arrow, with a one-line modeled winner and projected score. Game of the Night: Memphis at LA Lakers.",
+  "png": "tonight/nba_tonight_2026-12-27.png",
+  "headline": "NBA tonight: 12 games, Sunday Dec 27",
+  "facts": {
+   "games": 12,
+   "game_of_the_night": [
+    "Grizzlies",
+    "22-11",
+    "Lakers",
+    "23-8",
+    "9:00 ET"
+   ],
+   "why": [
+    "The Grizzlies have won 3 straight."
+   ]
+  },
+  "plain": "Game of the Night: the Grizzlies (22-11) at the Lakers (23-8), 9:00 ET. The Grizzlies have won 3 straight."
+ }
+}

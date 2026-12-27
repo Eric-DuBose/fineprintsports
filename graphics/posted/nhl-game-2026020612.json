@@ -1,14 +1,12 @@
 {
   "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5opate7mm2n",
-  "updated_at": "2026-12-27T22:44:43.200694+00:00",
+  "updated_at": "2026-12-27T22:46:05.773083+00:00",
   "copy_editor": {
-    "verdict": "FIX",
-    "problems": [
-      "The hook is thin: a 55% pregame favorite is close to a coin flip, so Philadelphia losing isn't much of a surprise.",
-      "The story doesn't say what happened. It leaves out the all-third-period scoring and Frank Nazar's late go-ahead goal, both checkable in the facts and on the graphic."
-    ],
-    "before": "Blackhawks 3, Flyers 1\n\nPhiladelphia was a 55% favorite going in. Chicago had the better chances. Open it for the win chance after each goal.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #LetsGoFlyers #Blackhawks",
+    "verdict": "APPROVED",
+    "problems": [],
+    "before": "Blackhawks 3, Flyers 1\n\nEvery goal came in the third period. Frank Nazar put Chicago ahead for good with 2:39 left, then added an empty-netter.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #LetsGoFlyers #Blackhawks",
     "after": "Blackhawks 3, Flyers 1\n\nEvery goal came in the third period. Frank Nazar put Chicago ahead for good with 2:39 left, then added an empty-netter.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #LetsGoFlyers #Blackhawks",
-    "model": "claude-sonnet-5-6"
-  }
+    "model": null
+  },
+  "x": "https://x.com/i/status/2137319133242876323"
 }

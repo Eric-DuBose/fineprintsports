@@ -72,7 +72,12 @@ and scale the language with the calendar:
    the phone cards are drawn from: without it only the full page posts), then `git pull --rebase origin main` (the posting job commits
    graphics/posted/ markers) and `git push origin main`. The push is what makes GitHub post the standings
    graphic; the preview posts itself at 4:30 PM ET (or ~10:30 AM on early-slate days). See social/README.md.
-SendUserFile both PNGs and logs/D.md (proactive) + 3–5 line summary of storylines; list sources used.
+SendUserFile both PNGs and logs/D.md (proactive) with a note Eric can read in ten seconds, under 80 words, in plain sentences:
+1. What posts today and when.
+2. The one story worth knowing from last night or tonight.
+3. What needs him, asked as a plain question. If nothing does, say "Nothing needs you."
+Leave out file names, PR numbers, how it was built, checks that passed and next week's booking; those and the sources go in
+logs/D.md. Raise a problem only if it changes what gets posted or needs him. A later check that finds nothing wrong is one line.
 
 ## Known issue: X posts with a broken image (recurring)
 Eric has seen an X post go out with a broken or missing image 3 or 4 times (most recently Dec 7 2026, 8:52 AM ET;

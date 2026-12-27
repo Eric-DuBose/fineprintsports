@@ -77,3 +77,13 @@ def test_card_says_what_the_numbers_say():
     f = {"winner": "NE", "loser": "NYJ", "moves": [("CLE", 7, 8), ("NE", 8, 7)]}
     assert P.flip_line(f).index("in at 7") < P.flip_line(f).index("out")
     assert P.flip_line(dict(f, moves=[])) is None
+
+
+def test_final_window_says_final_and_looks_ahead():
+    pytest.importorskip("PIL")
+    from visual.phone import nfl_live_picture as V
+    kick = "2026-12-27T13:00:00-05:00"
+    r = {"week": 16, "games": [{"kick": kick, "state": "post"}, {"kick": kick, "state": "post"}]}
+    assert V.title(r) == "NFL Week 16: 1 PM finals are in"
+    r["games"][1]["state"] = "in"
+    assert V.title(r) == "NFL Week 16: If 1 PM games hold"

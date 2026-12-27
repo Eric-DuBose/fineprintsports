@@ -123,8 +123,15 @@ def compute(allg, season, games, sims=5000, seed=7, start=None):
     teams = {t: {**T1[t], "rec0": T0[t]["rec"], "rank0": T0[t]["rank"], "settled": res["now"][1].get(t), "settled0": res["before"][1].get(t),
                  **{k: res["now"][0][t][k] for k in ("playoffs", "division", "seed1")},
                  **{k + "0": res["before"][0][t][k] for k in ("playoffs", "division", "seed1")}} for t in S.TEAMS}
+    later = [g for g in games if g["kick"] > first and g not in win] if all(g["state"] == "post" for g in win) else []
+    nxt = []   # once the window is final: what each winner of the week's later games would do to the seeds
+    for g in later:
+        for w in ("away", "home"):
+            F = table(with_scores(now, season, [dict(g, **{"as": 24 if w == "away" else 17, "hs": 24 if w == "home" else 17})]), season)
+            nxt.append({"winner": g[w], "loser": g["home" if w == "away" else "away"], "kick": g["kick"],
+                        "moves": [(t, T1[t]["rank"], F[t]["rank"]) for t in S.TEAMS if min(T1[t]["rank"], F[t]["rank"]) <= 7 and T1[t]["rank"] != F[t]["rank"]]})
     wk = allg[(allg.season == season) & (allg.away_team == win[0]["away"]) & (allg.home_team == win[0]["home"]) & (allg.game_type == "REG")].week
-    return {"at": dt.datetime.now(ET).isoformat(timespec="minutes"), "week": int(wk.iloc[0]), "games": win, "teams": teams, "flips": flips, "sims": sims}
+    return {"at": dt.datetime.now(ET).isoformat(timespec="minutes"), "week": int(wk.iloc[0]), "games": win, "teams": teams, "flips": flips, "next": nxt, "sims": sims}
 
 
 def _pct(p, sure):

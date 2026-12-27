@@ -58,7 +58,7 @@ game_inks = lambda a, h: logo_ink.inks("nfl", a, h)
 COL = dict(zip((AWAY, HOME), game_inks(AWAY, HOME)))
 COL.update(STORY.get("colors", {}))
 sg = lambda x, d=1: f"{0:.{d}f}" if round(float(x), d) == 0 else f"{x:+.{d}f}".replace("-", "−")
-def last(n): n = str(n).replace(" Jr.", "").replace(" III", "").replace(" II", "").replace(" IV", ""); return n.split(" ")[-1]
+def last(n): n = str(n).replace(" Jr.", "").replace(" Sr.", "").replace(" III", "").replace(" II", "").replace(" IV", ""); return n.split(" ")[-1]
 def full(pid, fallback=""): return RO.full_name.get(pid, fallback) if isinstance(pid, str) else fallback
 def pos_of(pid): return RO.position.get(pid, "?") if isinstance(pid, str) else "?"
 nm_ = lambda s: last(re.sub(r"^\d+-", "", str(s)).replace(".", ". ").split(". ")[-1]) if isinstance(s, str) else ""
@@ -72,7 +72,8 @@ P["expl"] = (P.db & (P.yards_gained >= 20)) | (~P.db & (P.yards_gained >= 10))
 P["designed"] = ~P.db
 gp = P[P.game_id == GID]
 g["hwpa"] = g.home_wpa_h.fillna(0)
-g["t"] = 3600 - g.game_seconds_remaining
+OTLEN = 900 if g.week.iloc[0] > 18 else 600   # overtime restarts the game clock; playoff periods run 15 minutes
+g["t"] = np.where(g.qtr >= 5, 3600 + OTLEN * (g.qtr - 4) - g.game_seconds_remaining, 3600 - g.game_seconds_remaining)
 wp_of = lambda team, hw: hw if team == HOME else 1 - hw
 
 # ---------------------------------------------------------------- season context
@@ -117,13 +118,17 @@ def streak_before(t):
 VAL = np.array([7, 3, 2, 0, -2, -3, -7])
 
 # ---------------------------------------------------------------- play descriptions
+def fumbler(r):
+    """Who lost the ball. On a muffed punt that is the receiving team, not the punting team that had the snap."""
+    muff = r.interception != 1 and r.defteam == getattr(r, "fumbled_1_team", None)
+    return (r.defteam, r.posteam) if muff else (r.posteam, r.defteam)
 def ptitle(r, short=False):
     d = r.desc if isinstance(r.desc, str) else ""
     qb = nm_(r.passer_player_name) if isinstance(r.passer_player_name, str) else ""
     rec_ = nm_(r.receiver_player_name); ru = nm_(r.rusher_player_name)
     y = int(r.yards_gained) if pd.notna(r.yards_gained) else 0
     if r.interception == 1: return f"{last(full(r.interception_player_id, ''))} picks off {qb}".upper() if not short else f"{last(full(r.interception_player_id,''))} INT of {qb}"
-    if r.fumble_lost == 1: return f"{r.posteam} fumble, {r.defteam} ball".upper() if not short else f"{r.posteam} fumble lost"
+    if r.fumble_lost == 1: lost, got = fumbler(r); return f"{lost} fumble, {got} ball".upper() if not short else f"{lost} fumble lost"
     if r.touchdown == 1 and r.pass_touchdown == 1: return f"{qb} to {rec_}, {y}-yd TD".upper() if not short else f"{qb} to {rec_}, {y}-yd TD"
     if r.touchdown == 1 and r.rush_touchdown == 1: return f"{ru} {y}-yd TD run".upper() if not short else f"{ru} {y}-yd TD run"
     if r.field_goal_attempt == 1:
@@ -185,10 +190,10 @@ W_, H_ = 640, 240
 PADL, PADR, PADT, PADB = 40, 6, 10, 22
 cw, ch = W_ - PADL - PADR, H_ - PADT - PADB
 OT = g.qtr.max() >= 5
-TMAX = 3600 + (600 if OT else 0)
+TMAX = 3600 + (OTLEN * int(g.qtr.max() - 4) if OT else 0)
 X = lambda s: PADL + s / TMAX * cw
 Y = lambda w: PADT + (1 - w) * ch
-ser = [(r.t if r.qtr <= 4 else 3600 + (600 - r.game_seconds_remaining if pd.notna(r.game_seconds_remaining) else 0), r.home_wp_h)
+ser = [(r.t, r.home_wp_h)
        for r in g.itertuples() if pd.notna(r.home_wp_h) and pd.notna(r.game_seconds_remaining)]
 ser.append((TMAX, 1.0 if HS > AS else 0.0))
 line = " ".join(f"{X(s):.1f},{Y(w):.1f}" for s, w in ser)
@@ -412,17 +417,17 @@ PLY["imp"] = CR.impact(PLY, CB)
 
 # ================================================================ BOX STATS per player
 def box(pid):
-    q = gp[(gp.passer_player_id == pid)]
     o = {}
-    allp = g[g.passer_player_id == pid]
+    g_ = g[g.two_point_attempt != 1]   # a two-point try is not an official attempt, catch or yard
+    allp = g_[g_.passer_player_id == pid]
     if len(allp):
         att = int(allp.pass_attempt.sum() - allp.sack.sum())
         o["pass"] = (int(allp.complete_pass.sum()), att, int(allp.passing_yards.fillna(0).sum()), int(allp.pass_touchdown.sum()), int(allp.interception.sum()), int(allp.sack.sum()))
-    ru = g[(g.rusher_player_id == pid) & (g.qb_kneel != 1)]
+    ru = g_[(g_.rusher_player_id == pid) & (g_.qb_kneel != 1)]
     if len(ru): o["rush"] = (int(ru.rush_attempt.sum()), int(ru.rushing_yards.fillna(0).sum()), int(ru.rush_touchdown.sum()))
-    rc = g[(g.receiver_player_id == pid) & (g.pass_attempt == 1)]
+    rc = g_[(g_.receiver_player_id == pid) & (g_.pass_attempt == 1)]
     if len(rc): o["rec"] = (int(rc.complete_pass.sum()), len(rc), int(rc.receiving_yards.fillna(0).sum()), int(rc.pass_touchdown.sum()))
-    fl = g[(g.fumble_lost == 1) & (g.fumbled_1_player_id == pid)]
+    fl = g_[(g_.fumble_lost == 1) & (g_.fumbled_1_player_id == pid)]
     if len(fl): o["fum"] = len(fl)
     return o
 def fmt_line(b, kind):
@@ -434,17 +439,22 @@ def fmt_line(b, kind):
         if s >= 4: parts.append(f"sacked {s}×")
         if b.get("fum"): parts.append(f"{b['fum']} fum")
     else:
-        if "rush" in b and b["rush"][0] >= 2: parts.append(f"{b['rush'][0]} carries, {b['rush'][1]} yds" + (f", {b['rush'][2]} TD" if b['rush'][2] else ""))
+        ru_ = [f"{b['rush'][0]} carries, {b['rush'][1]} yds" + (f", {b['rush'][2]} TD" if b['rush'][2] else "")] if "rush" in b and (b["rush"][0] >= 2 or b["rush"][2]) else []
+        lone = bool(ru_) and b["rush"][0] < 2   # a single scoring carry goes after the catches
+        if not lone: parts += ru_
         if "rec" in b: parts.append(f"{b['rec'][0]} rec, {b['rec'][2]} yds" + (f", {b['rec'][3]} TD" if b['rec'][3] else "") + (f" ({b['rec'][1]} tgt)" if kind in ("WR", "TE") else ""))
+        if lone: parts += ru_
         if b.get("fum"): parts.append(f"{b['fum']} fum")
     return " · ".join(parts) if parts else "—"
 def sum_box(ids):
-    tot = {"rec": [0, 0, 0, 0], "rush": [0, 0, 0]}
+    tot = {"rec": [0, 0, 0, 0], "rush": [0, 0, 0]}; fum = 0
     for i in ids:
-        b = box(i)
+        b = box(i); fum += b.get("fum", 0)
         for k in ("rec", "rush"):
             if k in b: tot[k] = [x + y for x, y in zip(tot[k], b[k])]
-    return {k: tuple(v) for k, v in tot.items() if v[0] or v[1]}
+    out = {k: tuple(v) for k, v in tot.items() if v[0] or v[1]}
+    if fum: out["fum"] = fum
+    return out
 
 # ================================================================ POSITION BATTLES (flexible groups)
 offp = PLY[PLY.side == "O"].copy()
@@ -487,7 +497,7 @@ RP = PR.replay(g)
 defr = {}
 for t in TEAMS2:
     o = gp[gp.defteam == t]; gg = g[g.defteam == t]
-    sacks = int(gg.sack.sum()); ints = int(gg.interception.sum()); fl = int(gg.fumble_lost.sum())
+    sacks = int(gg.sack.sum()); ints = int(gg.interception.sum()); fl = int(((gg.fumble_lost == 1) & (gg.fumbled_1_team != t)).sum())
     fds = int(((gg.down == 4) & gg.play_type.isin(["pass", "run"]) & (gg.yards_gained < gg.ydstogo) & (gg.touchdown != 1)).sum())
     bits = [f"{sacks} sack{'s' if sacks!=1 else ''}"]
     if ints + fl: bits.append(f"{ints + fl} takeaway{'s' if ints + fl != 1 else ''}")
@@ -515,6 +525,7 @@ def short(st):
     st = st.replace(" carries, ", " car, ")
     st = _re.sub(r" \((\d+) tgt\)", "", st)
     parts = [p_ for p_ in st.split(" · ") if p_]
+    if parts and parts[0].endswith(("sack", "sacks")): return " · ".join(parts)   # the defense line keeps every item
     fum = [p_ for p_ in parts if p_.endswith(" fum")]; parts = [p_ for p_ in parts if p_ not in fum]
     if not parts: return fum[0] if fum else "key plays"   # e.g. a returner whose only play has no line of its own
     return parts[0] + (" · " + parts[1] if len(parts) > 1 and len(parts[0]) + len(parts[1]) < 34 else "") + (" · " + fum[0] if fum else "")
@@ -523,6 +534,7 @@ PB = [f'<div class="tr th"><span></span><span class="r" style="color:{COL[WIN]}"
 for i, (posn, d) in enumerate(rows):
     a, b = d[WIN], d[LOSE]; diff = a[2] - b[2]; wn = WIN if diff > 0 else LOSE
     fit = lambda t: (t.split(' · ')[0] + (' · ' + t.split(' · ')[-1] if t.endswith(' fum') else '')) if len(t) > 23 else t
+    fit_ = fit; fit = lambda t: fit_(_re.sub(r" · \d+ 4th stops?$", "", t) if len(t) > 23 else t)
     fit0 = fit; fit = lambda t: fit0(t).replace(' yds', '') if len(fit0(t)) > 21 else fit0(t)
     # an interception and a lost fumble together are "2 TO": the line keeps every turnover and still fits the column
     fit1 = fit; fit = lambda t: _re.sub(r"(\d+) INT · (\d+) fum$", lambda m_: f"{int(m_[1]) + int(m_[2])} TO", fit1(t))
@@ -655,9 +667,10 @@ def team_games():
         dbk = x[x.db]; runs = x[x.designed]
         rows_.append({"game_id": gid, "team": t, "d_sack": dbk.sack.mean(), "d_stuff": (runs.yards_gained <= 0).mean()})
     de = pd.DataFrame(rows_)
-    to = D[(D.interception == 1) | (D.fumble_lost == 1)].groupby(["game_id", "defteam"]).size().rename("d_to").reset_index().rename(columns={"defteam": "team"})
+    took = (D.interception == 1) | ((D.fumble_lost == 1) & (D.fumbled_1_team != D.defteam))   # not the receiver's own muff
+    to = D[took].groupby(["game_id", "defteam"]).size().rename("d_to").reset_index().rename(columns={"defteam": "team"})
     de = de.merge(to, on=["game_id", "team"], how="left").fillna({"d_to": 0})
-    tp = (-D[(D.interception == 1) | (D.fumble_lost == 1)].epa_h).groupby([D.game_id, D.defteam]).sum().rename("d_topts").reset_index().rename(columns={"defteam": "team"})
+    tp = (-D[took].epa_h).groupby([D.game_id, D.defteam]).sum().rename("d_topts").reset_index().rename(columns={"defteam": "team"})
     de = de.merge(tp, on=["game_id", "team"], how="left").fillna({"d_topts": 0})
     fgx = D[D.field_goal_attempt == 1].assign(m=lambda x: (x.field_goal_result == "made").astype(int))
     st = fgx.groupby(["game_id", "posteam"]).apply(lambda x: 3 * (x.m.sum() - x.fg_xmake.sum())).rename("s_fg").reset_index().rename(columns={"posteam": "team"})
@@ -721,7 +734,7 @@ def ph_text(ph):
     """One line per unit for the website, from the same replay numbers as The Verdict."""
     w = ph_w[ph]; o = OPP[w]; pts_ = lambda v: f"{sg(v, 1)} points"
     if ph == "OFFENSE": return f"With the ball, plays were worth {pts_(_ball[w])} to the {NICK[w]} and {pts_(_ball[o])} to the {NICK[o]}, luck evened out."
-    if ph == "DEFENSE": return f"{NICK[w]} held the {NICK[o]} to {pts_(_ball[o])} with the ball. {int(g[g.defteam==w].sack.sum())} sacks, {int(g[g.defteam==w].interception.sum()+g[g.defteam==w].fumble_lost.sum())} takeaways."
+    if ph == "DEFENSE": return f"{NICK[w]} held the {NICK[o]} to {pts_(_ball[o])} with the ball. {int(g[g.defteam==w].sack.sum())} sacks, {int(g[g.defteam==w].interception.sum()+((g.defteam==w)&(g.fumble_lost==1)&(g.fumbled_1_team!=w)).sum())} takeaways."
     return f"Kicks and returns were worth {pts_(RP['u'][w, 'st'])} to the {NICK[w]} and {pts_(RP['u'][o, 'st'])} to the {NICK[o]}."
 DFMT = {"o_edb": lambda d: f"{d:.2f}", "o_erun": lambda d: f"{d:.2f}", "o_sr": lambda d: f"{d*100:.0f}%", "d_topts": lambda d: f"{d:.1f}", "o_pass": lambda d: f"{d:.1f}", "o_ypc": lambda d: f"{d:.1f}", "o_yac": lambda d: f"{d:.1f}", "d_sack": lambda d: f"{d*100:.0f}%",
         "d_stuff": lambda d: f"{d*100:.0f}%", "d_to": lambda d: f"{d:.0f}", "s_fg": lambda d: f"{d:.1f}", "s_fp": lambda d: f"{d:.0f}", "s_ret": lambda d: f"{d:.0f}"}
@@ -771,7 +784,7 @@ def tstat(t, k):
     if k == "sr": return f"{(o.epa_h > 0).mean()*100:.0f}%"
     if k == "expl": return f"{int(o.expl.sum())}"
     if k == "depa": return sg(defe[t], 2)
-    if k == "to": n_ = int(gg.interception.sum() + gg.fumble_lost.sum()); return f"{n_} ({CT[t]['d_topts'][0]:.1f} pts)" if n_ else "0"
+    if k == "to": n_ = int(gg.interception.sum() + ((gg.fumble_lost == 1) & (gg.fumbled_1_team != t)).sum()); return f"{n_} ({CT[t]['d_topts'][0]:.1f} pts)" if n_ else "0"
     if k == "sk": return f"{int(gg.sack.sum())} ({CT[t]['d_sack'][0]*100:.0f}%)"
     if k == "st": return sg(ste[t], 1)
     if k == "fg": f_ = g[(g.posteam == t) & (g.field_goal_attempt == 1)]; return f"{int((f_.field_goal_result=='made').sum())} of {len(f_)}" if len(f_) else "none"
@@ -1219,3 +1232,7 @@ facts["verdict"] = auto_head   # The Verdict line, computed
 facts["swing_ids"] = SWING_IDS
 facts["dtw"] = {"winner": DW, **{k: v for k, v in DTI.items() if k != "drive_xp"}}
 (ROOT / "raw/facts").mkdir(parents=True, exist_ok=True); json.dump(facts, open(ROOT / f"raw/facts/{GID}.json", "w"), indent=1, default=str)
+
+if not _os.environ.get("NO_RENDER"):   # the four phone cards the post carries (Eric, Dec 26), from this same run
+    from visual.phone import nfl_recap_cards as NC
+    NC.build(globals(), OUT.parent, GID, ROOT / "raw/facts" / f"{GID}_cards.json")

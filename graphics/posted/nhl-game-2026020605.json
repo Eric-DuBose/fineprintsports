@@ -1,14 +1,12 @@
 {
   "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5mpkwog7u2t",
-  "updated_at": "2026-12-27T03:45:02.753417+00:00",
+  "updated_at": "2026-12-27T03:56:06.679891+00:00",
   "copy_editor": {
-    "verdict": "FIX",
-    "problems": [
-      "The story runs three sentences; the limit is one or two.",
-      "\"The graphic tracks the win chance after every goal.\" is a filler closer that describes the graphic and adds nothing to the hook. Cut it."
-    ],
-    "before": "Capitals 6, Blue Jackets 4\n\nColumbus had a 76% win chance early in the second. Then Washington scored four goals in a row. The graphic tracks the win chance after every goal.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #CBJ #ALLCAPS",
+    "verdict": "APPROVED",
+    "problems": [],
+    "before": "Capitals 6, Blue Jackets 4\n\nColumbus had a 76% win chance early in the second. Then Washington scored four goals in a row.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #CBJ #ALLCAPS",
     "after": "Capitals 6, Blue Jackets 4\n\nColumbus had a 76% win chance early in the second. Then Washington scored four goals in a row.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #CBJ #ALLCAPS",
-    "model": "claude-sonnet-5-6"
-  }
+    "model": null
+  },
+  "x": "https://x.com/i/status/2137034763248509334"
 }

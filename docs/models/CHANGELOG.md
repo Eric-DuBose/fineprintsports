@@ -18,14 +18,13 @@ Format:
 
 ---
 
-<<<<<<< HEAD
 ## 2026-12-27 · NFL win probability (FP-WP, model 23) v2.3 -> v3 · PR 299
 - Change: a separate model for the last 10:00 of regulation, trained on late snaps since 2006 with next-score and kneel-clock inputs, blended in from 12:00. A leader with the clock and the room to kneel it out gets 99.9%. The full-game model is unchanged.
 - Why: Commanders 17, Vikings 10 (Dec 26). The recap had Washington at 46% before the late interception, against 62% from nflverse. The model read down 7 at the goal line as about down 1.
 - Evidence: log loss in the last 5:00 of one-score games, 2023-26, .4539 -> .4423, gain .0115 [.0038, .0195]; whole game .4593 -> .4582, gain .0010 [.0003, .0017]. Without 2023 the late gain is .0070 [-.0013, .0155]. Scope, kneel rule and blend were settled after seeing these seasons. Still behind nflverse (.4303 late). Script: nfl/review/wp_late.py. Model Reviewer: pass with conditions, all made.
 - Posts affected: NFL recaps of games from Dec 28 on (swing chart, swing plays, win probability added, Player of the Game). Games already posted keep their numbers. Eric OK: Dec 27 card ("Build it now").
 - Rolled back if: on games from Dec 28 on, v3 scores worse than v2.3 in the last 10:00 with a 95% interval that excludes zero.
-=======
+
 ## 2026-12-27 · NHL goalie skill v1, goalie worth in dollars (private cards)
 - Change: goalies rated by a state-space model with an age curve (nhl/worth/goalie_skill.py), settings learned from 2005-06 to 2020-21. Goalie worth prints for this season and next, whole millions, range beside it.
 - Why: Eric (Dec 27): judge goalies on goals saved above expected instead of game results, use more than one kind of evidence, push principal components, GLMs and deeper methods.
@@ -33,7 +32,6 @@ Format:
 - Model Reviewer: rating passes with conditions; dollars pass for private cards, provisional until a frozen test after the regular season.
 - Posts affected: none (private cards).
 - Rolled back if: the frozen ratings remove no error on games after Dec 27 and the interval over all halves includes 0.
->>>>>>> origin/main
 
 ## 2026-12-27 · NHL goalie contract price v2.4 -> v3 · PR 243
 - Change: learned from 274 goalie deals since 2010 instead of 58, on his whole record, best workloads, career starts and past pay (nhl/contracts/goalies.py, goalie_deals.csv). Six wrong rows in signings.csv corrected. The worth refresh, broken since the on-ice files were added on Dec 26, runs again.

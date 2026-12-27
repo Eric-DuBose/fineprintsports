@@ -1,0 +1,15 @@
+{
+  "x": "https://x.com/i/status/2137309273495306265",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5on5dkhhs23",
+  "updated_at": "2026-12-27T22:06:58.406702+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "The second sentence picks a 6-yard catch and a 67% to 81% change that a casual fan can't follow in one read, and \"it\" makes them work out whose win chance moved.",
+      "The story never says how the game ended after the fumble return. The fix keeps the 98% fumble hook and adds Loop's winning kick."
+    ],
+    "before": "Ravens 23, Browns 20\n\nBaltimore’s win chance was 98% before Cleveland ran a fumble back 53 yards for a touchdown. In overtime, a 6-yard catch moved it from 67% to 81%.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #RavensFlock #DawgPound",
+    "after": "Ravens 23, Browns 20\n\nBaltimore’s win chance was 98% before Cleveland ran a fumble back 53 yards for a touchdown. The Ravens still won on Loop’s field goal with 10 seconds left in overtime.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #RavensFlock #DawgPound",
+    "model": "claude-sonnet-5-6"
+  }
+}

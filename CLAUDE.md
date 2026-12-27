@@ -12,6 +12,10 @@ gets in one read; no jargon or model terms in captions; every number comes from 
 Every post passes the Copy Editor gate (social/copyedit.py) and the mechanical checks (social/copycheck.py) before it goes out.
 Caption rules live in one place: social/story_rules.py. Change them there, not in each writer.
 
+Leaguewide posts (standings, playoff picture, odds, schedules, clinching): the league tag (#NFL, #NHL, #NBA) plus the slogan tag of
+every team that matters to the story, as many as fit in 280 (Eric, Dec 27 2026). List them in the caption file's "league_tags",
+league first, then teams most important first, no #; social/post.py adds what fits after the Copy Editor.
+
 ## Changing code
 Every pull request runs every test; merge only on green. On a day with games, nothing that affects posting merges after 3 PM ET
 unless something live is broken: docs/process/GAME-DAY-CHANGES.md. Anything public also follows docs/process/REVIEW-PATH.md.

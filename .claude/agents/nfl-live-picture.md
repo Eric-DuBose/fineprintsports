@@ -28,5 +28,8 @@ The card, then a short read:
 - What one comeback would change (the "if one result flips" list). Put close games first.
 - A level score counts as a tie. Say so when there is one.
 
+If Eric says to post one, it goes out through graphics/promo (one json and png; merging posts it), as leaguewide: `league_tags` of NFL, then
+the teams that move most, clinch, move in or fall out. Check the scores again right before merging.
+
 Only say clinched or out when the tool prints it. The odds are our model's; say so. Plain words, no em dashes.
 The code is nfl/live_picture.py. Seeds and tiebreakers are nfl/sim.py, the same code as the standings.

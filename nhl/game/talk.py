@@ -274,7 +274,7 @@ def card(S, r, out):
     return png.rename(pathlib.Path(out) / f"{r.gid}.png")
 
 
-WHY = dict(history="one of the most lopsided nights a team has had in years", steal="the team with far fewer chances won", buzzer="a goal in the last 10 seconds of the third changed it",
+WHY = dict(history="a team just had one of its most lopsided games in years", steal="the team with far fewer chances won", buzzer="a goal in the last 10 seconds of the third changed it",
            comeback="the winner came back from three or more down", rout="a rivalry game got out of hand", rivalry="a rivalry game was decided by one goal")
 
 

@@ -1,0 +1,212 @@
+{
+ "text": "Buccaneers 26, Falcons 9\n\nAtlanta made a 64-yard field goal and still went to halftime down 14. The biggest swing came earlier in the quarter, on a 22-yard catch by Ted Hurst III.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #GoBucs #DirtyBirds",
+ "alt": "The Fine Print NFL recap: Buccaneers 26, Falcons 9, Week 16. Win-probability chart, key plays, rarity meter, position-by-position matchups, who won it, and Deserve to win. Buccaneers graded 17.5 points better and won by 17. Tampa Bay never trailed in a 26-9 win and held Atlanta to three field goals. Baker Mayfield completed 23 of 30 passes for 212 yards, and Sean Tucker ran 30 times for 125.",
+ "facts": {
+  "win": "TB",
+  "lose": "ATL",
+  "score": {
+   "ATL": 9,
+   "TB": 26
+  },
+  "pre_w": 0.595996717186761,
+  "upset_rank": 98,
+  "min_w": 0.5751870766866449,
+  "colors": {
+   "TB": "#D50909",
+   "ATL": "#000000"
+  },
+  "hero_auto": [
+   [
+    "+26",
+    "QB EDGE",
+    "Top offensive edge",
+    "TB"
+   ],
+   [
+    "0–2",
+    "FALCONS VS. BUCCANEERS",
+    "4–9 against everyone else",
+    "ATL"
+   ],
+   [
+    "+17",
+    "MARGIN OF VICTORY",
+    "Buccaneers never trailed",
+    "TB"
+   ],
+   [
+    "125",
+    "TUCKER RUSH YARDS",
+    "30 carries, 125 yds, 1 TD",
+    "TB"
+   ]
+  ],
+  "turning": [
+   [
+    "Q1 13:32",
+    "Mayfield to Egbuka, 10 yds",
+    0.575,
+    0.05090496993473903
+   ],
+   [
+    "Q1 7:22",
+    "Mayfield to Egbuka, 4-yd TD",
+    0.689,
+    0.053070409764723936
+   ],
+   [
+    "Q2 13:35",
+    "Mayfield to Hurst, 22 yds",
+    0.7,
+    0.08044594937264338
+   ],
+   [
+    "Q2 9:35",
+    "Penalty on ATL: defensive pass interference",
+    0.761,
+    0.06818813522336808
+   ],
+   [
+    "Q2 6:09",
+    "Penalty on ATL: offensive holding",
+    0.798,
+    0.04864848418772855
+   ]
+  ],
+  "tp_title": "THE KNOCKOUT",
+  "tp_cap": "<b>The biggest swing:</b> with Tampa Bay up 7-3 early in the second quarter, Mayfield hit Hurst for 22 yards to the Atlanta 23. Win chance went from 70% to 78% (+8 points), more than the 5 points added by Egbuka’s touchdown catch. McLaughlin’s 35-yard field goal made it 10-3 less than three minutes later.",
+  "phases": {
+   "OFFENSE": "TB",
+   "DEFENSE": "TB",
+   "SPECIAL TEAMS": "ATL"
+  },
+  "offe": {
+   "TB": 0.1741457399217981,
+   "ATL": -0.2784118874970746
+  },
+  "defe": {
+   "TB": -0.2784118874970746,
+   "ATL": 0.1741457399217981
+  },
+  "DW": 0.90915,
+  "potg": [
+   "Baker Mayfield",
+   "TB",
+   0.2388917723349498,
+   16.928603389372807,
+   "most impact on the winning side"
+  ],
+  "best_in_loss": [
+   "Harold Perkins Jr.",
+   "ATL",
+   0.0507705058593676,
+   1.8944107238036432
+  ],
+  "ann": [
+   [
+    110,
+    1,
+    "13:32",
+    -0.051,
+    "(13:32) (Shotgun) 6-B.Mayfield pass short left to 2-E.Egbuka pushed ob at TB 42 for 10 yards (12-Av."
+   ],
+   [
+    343,
+    1,
+    "07:22",
+    -0.053,
+    "(7:22) (Shotgun) 6-B.Mayfield pass short left to 2-E.Egbuka for 4 yards, TOUCHDOWN."
+   ],
+   [
+    866,
+    2,
+    "13:35",
+    -0.08,
+    "(13:35) (Shotgun) 6-B.Mayfield pass deep left to 17-T.Hurst to ATL 23 for 22 yards (23-D.Hellams; 24"
+   ]
+  ],
+  "records": {
+   "ATL": "4-11",
+   "TB": "6-9"
+  },
+  "streaks": {
+   "ATL": [
+    "W",
+    1
+   ],
+   "TB": [
+    "L",
+    1
+   ]
+  },
+  "qc": {
+   "pass": true,
+   "fails": [],
+   "warns": [
+    "Sean Tucker: 30 carries, 125 yds, 1 TD but EPA -5.8"
+   ]
+  },
+  "verdict": "Buccaneers graded 17.5 points better and won by 17.",
+  "swing_ids": [
+   110,
+   343,
+   866,
+   1151,
+   1421
+  ],
+  "dtw": {
+   "winner": 0.90915,
+   "xpts": {
+    "ATL": 6.998103101449434,
+    "TB": 24.534862865785637
+   },
+   "margin_sd": 13.183125662548877,
+   "n_poss": 20,
+   "n_plays": 149,
+   "edge_home": -17.536759764336203
+  },
+  "deck": "Tampa Bay never trailed in a 26-9 win and held Atlanta to three field goals. Baker Mayfield completed 23 of 30 passes for 212 yards, and Sean Tucker ran 30 times for 125."
+ },
+ "headline": "Buccaneers 26, Falcons 9",
+ "deserve": {
+  "model": "3.0",
+  "home": 0.0908,
+  "edge_home": -17.54,
+  "xpts": {
+   "ATL": 7.0,
+   "TB": 24.5
+  },
+  "n_poss": 20,
+  "verdict": "Buccaneers graded 17.5 points better and won by 17."
+ },
+ "qc": {
+  "pass": true,
+  "fails": [],
+  "warns": [
+   "Sean Tucker: 30 carries, 125 yds, 1 TD but EPA -5.8"
+  ]
+ },
+ "game_id": "2026_16_TB_ATL",
+ "status": "auto",
+ "png": "NFL Recap TB at ATL.png",
+ "png2": "NFL Eric Equation TB at ATL.png",
+ "alt2": "The Eric Equation vs. The Math for Buccaneers at Falcons: the model picked Buccaneers 24, Falcons 20; Eric picked Falcons 27, Buccaneers 14; the final was Buccaneers 26, Falcons 9. Season, same games: Math 20-6, Eric 17-9.",
+ "cards": [
+  {
+   "png": "2026_16_TB_ATL_cards_1.png",
+   "alt": "Buccaneers 26, Falcons 9. The biggest play: Baker Mayfield completed a 22-yard pass to Ted Hurst III in the 2nd quarter, with the Buccaneers up 7‑3. The Buccaneers' chance to win went from 70% to 78%."
+  },
+  {
+   "png": "2026_16_TB_ATL_cards_2.png",
+   "alt": "Buccaneers 26, Falcons 9. Position matchups. QB: Mayfield (23/30, 212 yds, 1 TD) against Jones (20/31, 196 yds, 1 INT), edge Buccaneers by 26.4. RB: Tucker (30 car, 125 yds, 1 TD · 3 rec, 4 yds) against Robinson (8 car, 29 yds · 2 rec, 3 yds), edge Falcons by 3.4. WR1: Egbuka (8 rec, 89 yds, 1 TD) against Dotson (5 rec, 77 yds), edge Buccaneers by 7.8. WR2: Hurst (5 rec, 51 yds) against Branch (4 rec, 39 yds), edge Falcons by 0.1. TE: Otton (2 rec, 26 yds) against Pitts (3 rec, 36 yds), edge Buccaneers by 2.8. DEF: Defense (4 sacks · 1 takeaway) against Defense (1 sack), edge Buccaneers by 23.9. ST: McLaughlin + Johnson (4 of 4 FG · 95 ret yds) against Moody + Bailey (3 of 3 FG · 234 ret yds), edge Falcons by 6.4."
+  },
+  {
+   "png": "2026_16_TB_ATL_cards_3.png",
+   "alt": "Buccaneers 26, Falcons 9. Buccaneers win chance over the game. Mayfield to Egbuka, 10 yds, Q1 13:32: 58% to 63%. Mayfield to Egbuka, 4-yd TD, Q1 7:22: 69% to 74%. Mayfield to Hurst, 22 yds, Q2 13:35: 70% to 78%. Penalty on Falcons: defensive pass interference, Q2 9:35: 76% to 83%. Penalty on Falcons: offensive holding, Q2 6:09: 80% to 85%."
+  },
+  {
+   "png": "2026_16_TB_ATL_cards_4.png",
+   "alt": "Buccaneers 26, Falcons 9. Deserve to win: Buccaneers 91%. Modeled final: Falcons 7, Buccaneers 24. The grid shows the share of 20,000 replays by winning margin and total points."
+  }
+ ]
+}

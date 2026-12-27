@@ -70,6 +70,7 @@ def copy_edit(text, label, cap, png, kind, text_bsky=None, date=None, keep_on_fa
     """The Copy Editor gate (social/copyedit.py), then the mechanical gate. Returns (x_text, bsky_text, report).
     Exits (nothing posted) when the editor holds the post or no safe caption is left."""
     import copycheck, copyedit
+    original = text
     headline = cap.get("headline") or (HEADLINES[kind](dt.date.fromisoformat(date)) if kind in HEADLINES and date else None)
     if cap.get("copy_approved"):  # Eric approved these exact words in chat: mechanical checks only
         log(f"[copy-editor] {label}: skipped, words approved by {cap['copy_approved']}")
@@ -90,6 +91,12 @@ def copy_edit(text, label, cap, png, kind, text_bsky=None, date=None, keep_on_fa
         text = new
     text = guard_copy(text, label)
     text_bsky = guard_copy(text_bsky, label + " (bluesky)") if text_bsky else None
+    if kind in HEADLINES and text.strip() != original.strip():   # NHL standings and Tonight: tags follow the rewritten words
+        if str(ROOT) not in sys.path:
+            sys.path.append(str(ROOT))
+        from captions import retag
+        text, text_bsky = retag(text), retag(text_bsky) if text_bsky else None
+        rep["after"] = text
     return text, text_bsky, {k: rep.get(k) for k in ("verdict", "problems", "before", "after", "model")}
 
 

@@ -1,0 +1,17 @@
+{
+  "x": "https://x.com/i/status/2137234813409017970",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5o4maag3a23",
+  "updated_at": "2026-12-27T17:11:04.757082+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "The story never names the Lakers, so a reader can't tell who the Grizzlies play or what \"this one\" means.",
+      "The second sentence repeats the 12-game count already in the head.",
+      "Note for the writer (graphic, not changed here): the Game of the Night panel has a large empty gap between the bullets and \"Who is out\".",
+      "Note for the writer (alt text, not changed here): it mentions seeds and a projected score for featured games, but I don't see projected scores on the graphic."
+    ],
+    "before": "NBA tonight: 12 games, Sunday Dec 27\n\nThe Grizzlies come in on a 3-game win streak. It's one of 12 games tonight, and this one starts at 9:00 ET.\n\n#FinePrintSports #NBA #GrindCity #LakeShow",
+    "after": "NBA tonight: 12 games, Sunday Dec 27\n\nGame of the night: the Grizzlies, winners of 3 straight, visit the Lakers at 9:00 ET. Memphis is 22-11 and Los Angeles is 23-8.\n\n#FinePrintSports #NBA #GrindCity #LakeShow",
+    "model": "claude-sonnet-5-6"
+  }
+}

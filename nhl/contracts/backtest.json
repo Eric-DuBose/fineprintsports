@@ -1,0 +1,54 @@
+{
+ "spread": 0.213,
+ "bands": {
+  "other skaters": {
+   "tested": 119,
+   "miss": 1.08,
+   "lean": -0.09,
+   "years_miss": 1.4,
+   "highest": 7.9
+  },
+  "top skaters": {
+   "tested": 17,
+   "miss": 2.05,
+   "lean": 0.24,
+   "years_miss": 1.9,
+   "highest": 22.7
+  },
+  "goalies $5M+": {
+   "tested": 5,
+   "miss": 1.44,
+   "lean": 0.42,
+   "years_miss": 1.5,
+   "highest": 8.2
+  },
+  "goalies under $5M": {
+   "tested": 34,
+   "miss": 0.87,
+   "lean": -0.36,
+   "years_miss": 0.5,
+   "highest": 4.6
+  },
+  "goalies, few starts": {
+   "tested": 76,
+   "miss": 0.16,
+   "lean": -0.06,
+   "years_miss": 0.6,
+   "highest": 1.0
+  }
+ },
+ "early": {
+  "skaters": [
+   1.0,
+   1.19,
+   1.37,
+   1.5
+  ],
+  "goalies": [
+   1.0,
+   1.52,
+   1.83,
+   1.83
+  ]
+ }
+}

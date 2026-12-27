@@ -29,6 +29,92 @@ Format:
 - Posts affected: NHL game preview pick card and its alt text.
 - Rolled back if: Eric wants a single score back.
 
+## 2026-12-27 · NHL goalie contract price v2.4 -> v3 · PR 243
+- Change: learned from 274 goalie deals since 2010 instead of 58, on his whole record, best workloads, career starts and past pay (nhl/contracts/goalies.py, goalie_deals.csv). Six wrong rows in signings.csv corrected. The worth refresh, broken since the on-ice files were added on Dec 26, runs again.
+- Why: Eric (Dec 27): "How are the goalie contracts predicted so accurately by guys like Dom? ... What are we missing here?"; "We should grab contract history too."
+- Evidence: 39 unseen deals from 2025 and 2026, average miss $1.14M -> $0.94M, gain $0.19M [-0.01, 0.40]; root mean squared miss $1.64M -> $1.31M, gain $0.33M [0.08, 0.55]. Not proven on the average miss; script: python3 nhl/contracts/resign.py --backtest. Model Reviewer: pass with conditions, all made.
+- Goalies with fewer than 10 starts in three seasons get the median pay of such goalies: average miss $0.16M against the model's $0.25M on 60 deals from 2018 to 2024.
+- Goalie worth in dollars: a second version was blocked. A candidate is frozen in nhl/worth/goalie_candidate.py and gets graded once, after the regular season, on games from Dec 27 on.
+- Posts affected: none (private cards).
+- Rolled back if: the 2027 goalie signings are priced worse than v2.4 would have (both logged in nhl/contracts/predictions/).
+
+## 2026-12-26 · NHL player card: average player in his role on the chart, map of the goals he sets up, 84 games · PR 243
+- Change: the running total has a dotted line at the pace of the average player on the same line or pair this season (goalies: No. 1 goalies), and the table's role row is now that same average instead of the median. A second rink shows where the goals he had the first assist on were scored from, since 2024-25, with who finished them. The chart and the summer forecast's schedule now use 84 games from 2026-27.
+- Why: Eric (Dec 26): "id love a dotted line that shows the avg top pair defensemen"; "what about a Where he sets up goals?"; "now 84 games."
+- Evidence: descriptive counts. His own average covers his first N games of each past season, N being his games so far, so season length does not enter. The league's play-by-play file here has first assists only and does not record where a pass came from. later.json is unchanged: it was learned on seasons through 2025-26.
+- Posts affected: none (private cards).
+
+## 2026-12-26 · NHL player card: surplus by year, defense, comparisons at the bottom · PR 243
+- Change: each year left on a deal shows worth, pay and the surplus between them. New stats: five-on-five expected goals against per 60 and share of expected goals with him on the ice, every season since 2021-22 (nhl/players/onice.py; rerun it after new shift reports). Comparable players show the deal they are on, worth, and expiry; players with no deal on file or no games this season give way to the next closest. No model numbers changed.
+- Why: Eric (Dec 26): "if in 2030 his play puts him at worth 14m, and hes paid 9m, his surplus is 5m. That's the juice"; "Metrics for Defense matter too."
+- Evidence: descriptive counts, not adjusted for teammates or opponents. Surplus is worth minus pay, so it carries worth's error; no green or red (Model Reviewer, Dec 26).
+- Posts affected: none (private cards).
+
+## 2026-12-26 · NHL player card: worth by year in place of far-off prices · PR 243
+- Change: a next-deal price prints only when the contract ends next summer and nothing is signed. Everyone else gets worth and pay as shares of the cap for each year left. No model numbers changed.
+- Why: Eric (Dec 26), on 2 x $6.86M for Jake Guentzel in 2031: "BROKEN... There's no way he gets a 3m decline in salary."
+- Evidence: prices were never tested past three years out. Projected worth three years ahead: 1.16 wins against 1.14 that happened, 2.99 against 2.85 for top players. Model Reviewer passed it with four fixes, all made.
+- Posts affected: none (private cards).
+
+## 2026-12-26 · NHL re-sign cost v2.3 -> v2.4 · PR 243
+- Change: a player's play is aged from today to the summer his next deal starts, skaters' deal length follows a Poisson curve in place of a straight line, and the card prints the chance he is still in the league: no price under 35%, the chance beside the price up to 65%. The typical miss grows with years until the deal. New data: every NHL season since 2005-06.
+- Why: Eric (Dec 26), on 4 x $7.55M for John Carlson at 38: "Not sure we're accurately assessing aging and likelyhood of when players retire."
+- Evidence: on real skater deals priced from play one, two and three years earlier, miss $1.41M -> $1.35M (gain [0.01, 0.10]), $1.67M -> $1.54M ([0.05, 0.22]), $1.98M -> $1.69M ([0.16, 0.43]). Length: 1.43 -> 1.31 years on left-out deals ([0.07, 0.18]); not proven on later summers alone (0.05 [-0.03, 0.13]). Odds of lasting: Brier 0.146 against 0.211 for everyone at that distance.
+  No proven price gain for goalies or $8M+ deals. Scripts: nhl/contracts/later.py --test and --odds, nhl/contracts/resign.py --backtest.
+- Posts affected: none. The on-demand player card reads it (private).
+
+## 2026-12-26 · NHL re-sign cost v2.2 -> v2.3 · PR 243
+- Change: "Worth at 27" removed. The card's worth now comes from the player worth model (nhl/worth), capped at 20% of the cap wherever it prints. The price ("What we think he gets") is unchanged.
+- Why: Eric (Dec 25) asked for worth as its own model, and (Dec 26): "The cap max is ALWAYS 20% of the cap. No way should we ever state a player is worth > than that."
+
+## 2026-12-26 · NHL player worth, new model v1 · PR 259
+- Change: a new model says what a player's play is worth in dollars for one season. It rates skaters from six seasons of shifts, goalies from goals saved
+  above expected, counts wins above a freely available player, and prices a win by spreading the league's cap money over its wins ($5.1M; free agents were paid $5.4M). Goalies get no dollar figure yet. The re-sign model still says what he will sign for.
+- Why: Eric (Dec 25): "What the player is WORTH vs what the player is likely to be paid. I think it's worth noting both, and modeling both."
+- Evidence: primary test, 5,848 games, log loss against the pay model's price +0.0042 [-0.0042, +0.0125]: ahead, not proven. Over 160 team seasons worth
+  correlates .75 with goal difference and pay .62 (+.13 [+.05, +.21]). It beats pay at predicting a skater's own next-season results, and actual salary on expected goals (+.16 [+.08, +.23]; on goals the lead is not proven). No figure goes above 20% of the cap (Eric, Dec 26).
+  Model Reviewer (Dec 26): skaters pass with conditions, applied; goalies blocked.
+  Script: nhl/worth/worth.py --backtest.
+- Printing: Eric (Dec 26) asked for more precision than "About $3M", so the card prints to the nearest $0.1M. The model and its likely miss are unchanged.
+- Approval: Eric (Dec 26) approved it for private player cards, skaters only, with the single-game lead over pay not proven.
+- Posts affected: none. The on-demand player card reads it (private).
+- Rolled back if: at the summer relearn, worth no longer beats pay on team seasons or players' own results.
+
+## 2026-12-26 · NHL re-sign cost v2.1 -> v2.2 · PR 243
+- Change: a second number beside the price. "Worth at 27" is the same market model's price for the same play from a 27-year-old free agent (skaters 27 and older only). The price itself is unchanged and the card now calls it "Likely pay".
+- Why: Eric (Dec 25): "What the player is WORTH vs what the player is likely to be paid. I think it's worth noting both, and modeling both." He also asked for the age curve to be checked for elite players.
+- Evidence: letting the age discount vary by rank did not help (forward test -0.001 [-0.005, +0.003], 287 deals); only 5 of 443 deals are elite players aged 31+, so the data cannot settle it. Worth cannot be tested against deals and is printed to the nearest $1M.
+- Review: Model Reviewer, pass with conditions, all applied (whitepaper section "Worth at 27"). Open: the curve may be too flat at the very top.
+
+## 2026-12-26 · NHL re-sign cost v2 -> v2.1 · PR 243
+- Change: seasons with no league cap number grow at the cap's long-run rate (4.6% a year, 2005-06 to 2025-26) in place of an assumed 5%.
+  New: three comparable deals per player. New on the card, not part of the price: each skater's line or pair and special-teams role from shift reports.
+- Why: Eric (Dec 25): known caps, then "the standard growth the NHL salary cap has seen"; comparables; classify each player's role.
+- Evidence: prices move by under $0.05M; forward-test miss unchanged ($1.16M skaters, $1.12M goalies). Seven extra inputs tested, none kept (see the paper).
+  Role check: strength matches the NHL's own code on 99.87% of 33,280 events; ice time matches the box score for 99% of player-games. Model Reviewer: passed with conditions, all made.
+- Posts affected: none.
+- Rolled back if: Eric wants a different growth rule.
+
+## 2026-12-26 · NHL re-sign cost v1 -> v2 · PR 243
+- Change: one price and one length, no range. Skaters are ranked at their position on what teams pay for, then priced on
+  what the market pays that rank. A reported refused offer moves the price above that offer. Goalies get a price again.
+- Why: Eric (Dec 25): no range, "based on the player's relative rank, and how much the market values that rank in millions and term".
+- Evidence: average miss on 287 skater deals $1.15M -> $1.16M, gain -$0.01M [-0.08, +0.07]; 25 top-ranked $2.12M -> $1.73M,
+  +$0.39M [-0.13, +0.93]; 39 goalies $1.05M -> $1.12M, -$0.06M [-0.13, 0.00]. It does not clear the acceptance rule and ships
+  as a requested redesign. Script: nhl/contracts/resign.py --backtest. Model Reviewer: passed with conditions, all made (see the paper).
+- Posts affected: none. Player cards are made on demand and not posted.
+- Rolled back if: the next summer's deals miss by more than v1 would have.
+
+## 2026-12-26 · NHL re-sign cost, new model v1 · PR 243
+- Change: a new model prices a player's next contract (per year, length, range) from 501 signings since 2024, his recent
+  play, age and free-agent status, and the projected salary cap.
+- Why: Eric (Dec 25) asked for it on the player card.
+- Evidence: forward test, average miss per skater deal $0.97M on 2025 and $1.35M on 2026, against $2.31M and $2.80M for
+  the median price; goalies $1.16M and $0.93M against $1.97M and $1.46M. Script: nhl/contracts/resign.py --backtest.
+  Model Reviewer: blocked, then passed with conditions, all met (see the paper). Goalie prices stay off the card. The future cap path is a requested feature and has not been shown to improve accuracy.
+- Posts affected: none. Player cards are made on demand and not posted.
+- Rolled back if: the next summer's deals miss by more than the median price does.
+
 ## 2026-12-25 · NHL preview projected final: display rule · PR 132
 - Change: the projected final is one seeded draw from the sims the modeled winner wins by 1 to 3 goals (8 or fewer total),
   in place of the most common score. Win chances and the score grid are unchanged, so no version bump.

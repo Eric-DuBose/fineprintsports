@@ -80,3 +80,14 @@ def test_our_own_thread_replies_are_not_counted_as_the_audience(monkeypatch, tmp
     T = A.records()
     assert T == {"1": ("NHL preview", 1), "2": ("NHL preview", 0), "z": ("NHL preview", 0)}
     assert A.row("1", T, 10, 0, 1, 0)["replies"] == 0 and A.row("2", T, 10, 0, 1, 0)["replies"] == 1 and A.row("9", T, 1, 0, 2, 0)["kind"] == A.OWN
+
+
+def test_videos_show_the_newest_reading_and_a_blank_is_not_a_zero(tmp_path):
+    f = tmp_path / "videos.csv"
+    f.write_text("read_at,platform,video,posted,views,likes,comments,saves,source\n"
+                 "2026-12-28T09:00-05:00,TikTok,One,2026-12-26,200,8,1,0,x\n2026-12-27T11:51-05:00,TikTok,One,2026-12-26,180,7,0,0,x\n"
+                 "2026-12-27T08:45-05:00,Instagram,One,2026-12-26,,4,0,,x\n2026-12-01T08:45-05:00,TikTok,Old,2026-11-30,5,1,0,0,x\n")
+    text = "\n".join(A.videos(TUE, f))
+    assert "| 200 | 8 | 1 | 0 |" in text and "180" not in text and "Old" not in text
+    assert "| not read | 4 | 0 | not read |" in text
+    assert A.videos(TUE, tmp_path / "none.csv") == []

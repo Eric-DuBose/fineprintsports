@@ -1,0 +1,130 @@
+{
+ "text": "Grizzlies 122, Clippers 100\n\nMemphis never dropped below a 75% chance in our model. Cam Spencer had 20 points and 11 assists.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #GrindCity #ClipperNation",
+ "alt": "The Fine Print NBA recap: Grizzlies 122, Clippers 100. Win-chance chart with the biggest swings, how rare the game was this season, how often each team wins with average shooting, how rare the game was, a court map of where the points came from, and each team's rotation. Memphis led for 47 of 48 minutes and never fell below a 75% chance in our model. Cedric Coward hit two early threes, and Cam Spencer finished with 20 points and 11 assists.",
+ "gotn": false,
+ "facts": {
+  "game": "401910194",
+  "date": "2026-12-26",
+  "score": {
+   "LAC": 100,
+   "MEM": 122
+  },
+  "pregame_home": 0.22,
+  "pregame_margin_home": -9,
+  "pregame_injuries": {
+   "LAC": [
+    [
+     "Darius Garland",
+     "out",
+     2
+    ],
+    [
+     "Isaiah Jackson",
+     "out",
+     1
+    ]
+   ],
+   "MEM": [
+    [
+     "Ty Jerome",
+     "out",
+     1
+    ]
+   ]
+  },
+  "low": [
+   0.7466641708756747,
+   "Q1 11:29",
+   1
+  ],
+  "four_factors": {
+   "efg": 18.013739968859166,
+   "tovr": 9.80181655503276,
+   "orbr": -7.612983196091409,
+   "ftr": -3.5807011539676754
+  },
+  "fine_print_margin": {
+   "team": "MEM",
+   "points": 9.8
+  },
+  "luck3": {
+   "LAC": -11.015406976744183,
+   "MEM": -10.351308139534884
+  },
+  "luckft": {
+   "LAC": -1.6006640734252784,
+   "MEM": -0.7386918020436042
+  },
+  "win": "MEM",
+  "lose": "LAC",
+  "how_rare": {
+   "p_low": "Grizzlies down 1 with 11:29 left in the first, their biggest deficit.",
+   "p_late": "Grizzlies up 25 with 5:00 left. Clippers got no closer than 19.",
+   "p_big": "Cedric Coward's 25‑foot three with 10:42 left in the first. Grizzlies: 77% to 80%.",
+   "p_swing": "3 lead changes and 2 ties. Grizzlies led for 47 of 48 minutes."
+  },
+  "nick": {
+   "LAC": "Clippers",
+   "MEM": "Grizzlies"
+  },
+  "gotn": false,
+  "records": {
+   "LAC": "6-24",
+   "MEM": "22-11"
+  },
+  "line_scores": {
+   "LAC": "19|28|31|22",
+   "MEM": "32|36|31|23"
+  },
+  "biggest_runs": [
+   "7-0 MEM Q2 10:43 to Q2 9:38",
+   "6-0 MEM Q1 10:10 to Q1 9:32",
+   "6-0 MEM Q2 5:45 to Q2 5:24"
+  ],
+  "cold_spells": {
+   "LAC": [
+    7,
+    "Q3 0:12",
+    "Q4 9:20"
+   ],
+   "MEM": [
+    4,
+    "Q4 4:29",
+    "Q4 2:59"
+   ]
+  },
+  "expected_points": {
+   "LAC": 113.6,
+   "MEM": 123.4
+  },
+  "rarity_top_pct": {
+   "p_low": 94.3,
+   "p_late": 86.2,
+   "p_big": 96.1,
+   "p_swing": 96.3
+  },
+  "deck": "Memphis led for 47 of 48 minutes and never fell below a 75% chance in our model. Cedric Coward hit two early threes, and Cam Spencer finished with 20 points and 11 assists.",
+  "kicker": "Memphis led for 47 of 48 minutes"
+ },
+ "headline": "Grizzlies 122, Clippers 100",
+ "png": "NBA Recap MEM at LAC.png",
+ "status": "auto",
+ "cards": [
+  {
+   "png": "cards/401910194_1.png",
+   "alt": "Grizzlies 122, Clippers 100. Memphis led for 47 of 48 minutes and never fell below a 75% chance in our model. Cedric Coward hit two early threes, and Cam Spencer finished with 20 points and 11 assists. Win chance by minute, Grizzlies low 75%. Deserved to win: 75% Grizzlies, if both teams shot at average rates. Expected: Grizzlies by 10. Final: Grizzlies by 22. Best games: Cam Spencer 20 pts, 4 reb, 11 ast; Taylor Hendricks 23 pts, 3 reb, 1 ast."
+  },
+  {
+   "png": "cards/401910194_2.png",
+   "alt": "Grizzlies 122, Clippers 100. Court map of where the points came from. Grizzlies: at the rim 44, other twos 28, corner threes 3, other threes 24, free throws 23. Clippers: at the rim 30, other twos 18, corner threes 3, other threes 18, free throws 31."
+  },
+  {
+   "png": "cards/401910194_3.png",
+   "alt": "Grizzlies 122, Clippers 100. The four biggest swings, with the Grizzlies win chance before and after: Q1 10:42, Cedric Coward makes a 25-foot three, 77% to 80%; Q1 10:10, Cam Spencer makes a 17-foot driving floating jumper, 78% to 82%; Q1 9:32, Cedric Coward makes a 22-foot three, 83% to 86%; Q1 8:57, Cam Spencer makes a 26-foot three, 86% to 89%."
+  },
+  {
+   "png": "cards/401910194_4.png",
+   "alt": "Grizzlies 122, Clippers 100. Deserved to win: 75% Grizzlies, if both teams shot at average rates. Expected: Grizzlies by 10. Final: Grizzlies by 22. Expected points: Grizzlies 123, Clippers 114. 12-point shooting swing to the Grizzlies, bigger than in 64% of games."
+  }
+ ]
+}

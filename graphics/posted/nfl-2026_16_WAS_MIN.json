@@ -1,0 +1,15 @@
+{
+  "x": "https://x.com/i/status/2137043741110063142",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5ms6n55af2v",
+  "updated_at": "2026-12-27T04:31:51.235343+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "\"Second turnover on a throw to Hockenson inside the Washington 15\" can't be checked. The data and graphic show a Vikings fumble and Hockenson with one fumble, but not where it happened or that it came inside the 15. Cut.",
+      "\"One snap\" doesn't tell a casual fan what happened. Named Chaisson's goal-line interception."
+    ],
+    "before": "Commanders 17, Vikings 10\n\nOne snap with 1:52 left took Washington's win chance from 46% to 96%. It was Minnesota's second turnover on a throw to Hockenson inside the Washington 15.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #RaiseHail #Skol",
+    "after": "Commanders 17, Vikings 10\n\nK'Lavon Chaisson's interception at the goal line with 1:52 left took Washington's win chance from 46% to 96%. The Commanders scored the game's last 17 points.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #RaiseHail #Skol",
+    "model": "claude-sonnet-5-6"
+  }
+}

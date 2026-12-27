@@ -1,0 +1,25 @@
+{
+ "fine_print": "Utah edged the expected-goals (xG) count 2.92 to 2.90 and had 49 unblocked shots to 42. Anton Forsberg stopped all 31 shots he faced, and the Kings led for 41 minutes.",
+ "vt": "Replaying every shot at league-average goaltending, Utah wins 49.6% of the time. Anton Forsberg finished 2.9 goals above expected on 31 saves, while Vejmelka sat at -0.1.",
+ "post": "Utah outshot Los Angeles 31-29 and Anton Forsberg stopped all 31 shots he faced. Open the graphic to see where Utah's chances came from.",
+ "alt": "Graphic for Los Angeles 4, Utah 0. Los Angeles win chance after each goal: 63%, 86%, 98%, 100%. Deserve to Win: Utah 49.6%, Los Angeles 50.4%, with a grid of simulated scores. Includes a rink map of goals and chances, a table of team chances, and every shot in order. Shots on goal: Utah 31, Los Angeles 29. Three stars: Anton Forsberg, Kevin Fiala, Adrian Kempe. Goalies: Forsberg 31 of 31, Vejmelka 25 of 28.",
+ "calls": [
+  [
+   "49.6%",
+   "Utah's Deserve to Win share, with Los Angeles at 50.4%"
+  ],
+  [
+   "2.92",
+   "Expected goals for Utah, to 2.90 for the Kings"
+  ],
+  [
+   "+2.9",
+   "Goals saved above expected for Anton Forsberg, 31 of 31"
+  ],
+  [
+   "57%",
+   "Utah's pregame win chance, which it never topped"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

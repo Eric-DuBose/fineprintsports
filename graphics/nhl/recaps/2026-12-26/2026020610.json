@@ -1,0 +1,161 @@
+{
+ "text": "Kings 4, Mammoth 0\n\nUtah outshot Los Angeles 31-29 and Anton Forsberg stopped all 31 shots he faced. Open the graphic to see where Utah's chances came from.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #TusksUp #GoKingsGo",
+ "text_bsky": "Kings 4, Mammoth 0\n\nUtah outshot Los Angeles 31-29 and Anton Forsberg stopped all 31 shots he faced. Open the graphic to see where Utah's chances came from.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #TusksUp #GoKingsGo",
+ "alt": "Graphic for Los Angeles 4, Utah 0. Los Angeles win chance after each goal: 63%, 86%, 98%, 100%. Deserve to Win: Utah 49.6%, Los Angeles 50.4%, with a grid of simulated scores. Includes a rink map of goals and chances, a table of team chances, and every shot in order. Shots on goal: Utah 31, Los Angeles 29. Three stars: Anton Forsberg, Kevin Fiala, Adrian Kempe. Goalies: Forsberg 31 of 31, Vejmelka 25 of 28.",
+ "game_id": "2026020610",
+ "png": "2026020610.png",
+ "facts": {
+  "game_id": 2026020610,
+  "final": "Mammoth 0, Kings 4",
+  "winner": "Los Angeles",
+  "loser": "Utah",
+  "home": "Los Angeles",
+  "away": "Utah",
+  "game_of_the_night": false,
+  "records_after": {
+   "Utah": "20-15-5, 45 pts",
+   "Los Angeles": "16-17-3, 35 pts"
+  },
+  "goals": [
+   {
+    "time": "1st 19:04",
+    "team": "LAK",
+    "scorer": "Kevin Fiala",
+    "tag": ""
+   },
+   {
+    "time": "2nd 15:56",
+    "team": "LAK",
+    "scorer": "Kevin Fiala",
+    "tag": ""
+   },
+   {
+    "time": "3rd 7:54",
+    "team": "LAK",
+    "scorer": "Adrian Kempe",
+    "tag": "(PP)"
+   },
+   {
+    "time": "3rd 16:28",
+    "team": "LAK",
+    "scorer": "Adrian Kempe",
+    "tag": "(EN)"
+   }
+  ],
+  "shots_on_goal": {
+   "Utah": 31,
+   "Los Angeles": 29
+  },
+  "unblocked_shots": {
+   "Utah": 49,
+   "Los Angeles": 42
+  },
+  "xg_no_empty_net": {
+   "Utah": 2.92,
+   "Los Angeles": 2.9
+  },
+  "empty_net_goals": {
+   "Utah": 0,
+   "Los Angeles": 1
+  },
+  "story_on_graphic": {
+   "headline": "The Kings never trailed and led for 41 minutes",
+   "sentence": "The chances were nearly even, 2.92 xG to 2.90, and Anton Forsberg stopped all 31 shots."
+  },
+  "xg_5v5": {
+   "Utah": 2.53,
+   "Los Angeles": 1.93
+  },
+  "deserve_to_win_pct": {
+   "Utah": 49.6,
+   "Los Angeles": 50.4
+  },
+  "pregame_win_chance_pct": {
+   "Utah": 57,
+   "Los Angeles": 43
+  },
+  "loser_never_topped_its_pregame_win_chance_pct": 57,
+  "win_chance_after_each_goal_home_pct": [
+   63,
+   86,
+   98,
+   100
+  ],
+  "offensive_zone_time_pct": {
+   "Utah": 54,
+   "Los Angeles": 46
+  },
+  "faceoffs_won": {
+   "Utah": 26,
+   "Los Angeles": 30
+  },
+  "faceoff_impact_win_chance_points_to_away": 2.5,
+  "power_plays_goals": {
+   "Utah": "1 (0)",
+   "Los Angeles": "3 (1)"
+  },
+  "goalies": {
+   "LAK": [
+    {
+     "name": "A. Forsberg",
+     "saves": 31,
+     "shots": 31,
+     "gsax": 2.92,
+     "pctile_vs_nhl_starts": 98
+    }
+   ],
+   "UTA": [
+    {
+     "name": "K. Vejmelka",
+     "saves": 25,
+     "shots": 28,
+     "gsax": -0.1,
+     "pctile_vs_nhl_starts": 44
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Anton Forsberg",
+    "team": "LAK",
+    "game_score": 3.1,
+    "line": "31 saves on 31 shots, +2.9 goals saved above expected"
+   },
+   {
+    "name": "Kevin Fiala",
+    "team": "LAK",
+    "game_score": 2.32,
+    "line": "2 goals, 0.75 individual xG, 5 shots"
+   },
+   {
+    "name": "Adrian Kempe",
+    "team": "LAK",
+    "game_score": 2.06,
+    "line": "2 goals, 1.18 individual xG, 5 shots"
+   }
+  ]
+ },
+ "headline": "Kings 4, Mammoth 0",
+ "pregame_source": "card",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude",
+ "cards": [
+  {
+   "png": "cards/2026020610_1.png",
+   "alt": "Kings 4, Mammoth 0. Deserve to win: Kings, 50%, with every shot replayed at its chance of going in. Grid of how often each score came up."
+  },
+  {
+   "png": "cards/2026020610_2.png",
+   "alt": "Kings 4, Mammoth 0. Rink map of every goal and big chance. Goals: Fiala (Kings), 1st 19:04, 33 feet, 7% chance; Fiala (Kings), 2nd 15:56, 7 feet, 28% chance; Kempe (PP) (Kings), 3rd 7:54, 6 feet, 46% chance; Kempe (EN) (Kings), 3rd 16:28, 58 feet, 57% chance."
+  },
+  {
+   "png": "cards/2026020610_3.png",
+   "alt": "Kings 4, Mammoth 0. The chances, Mammoth then Kings: xG (5-on-5) 2.53 to 1.93; xG (all) 2.92 to 2.90; Offensive zone 53.7% to 46.3%; Time in the lead 0:00 to 40:56; Best chances 5 to 5; Inner-slot shots 15 to 11; Power-play goals 0 for 1 to 1 for 3; Power-play xG 0.05 to 0.75; xG off faceoffs 0.28 to 0.14; Faceoffs won 26 (46%) to 30 (54%); Faceoff impact +2.5% to −2.5%."
+  },
+  {
+   "png": "cards/2026020610_4.png",
+   "alt": "Kings 4, Mammoth 0. Every unblocked shot in order by period: Mammoth 49, Kings 42, with goals, best chances and power plays marked, and the score and win chance after each goal."
+  }
+ ]
+}

@@ -1,0 +1,140 @@
+{
+ "text": "Sharks 4, Golden Knights 3 (SO)\n\nOur model gave Vegas an 89% win chance in the second period, up 2-0. San Jose came back to win in a shootout. The graphic shows every shot.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #VegasBorn #TheFutureIsTeal",
+ "text_bsky": "Sharks 4, Golden Knights 3 (SO)\n\nOur model gave Vegas an 89% win chance in the second period, up 2-0. San Jose came back to win in a shootout. The graphic shows every shot.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #VegasBorn #TheFutureIsTeal",
+ "alt": "Graphic for the Sharks 4, Golden Knights 3 shootout win. Win chance line for San Jose after each goal, starting from 33% pregame; Vegas peaked at 89% with 18:24 left in the second. Deserve to Win: San Jose 52.2%, Vegas 47.8%, with a grid of simulated scores. Rink map of goals and chances, a table of team chances (expected goals 3.37 San Jose, 3.27 Vegas), every shot in order, three stars and both goalies.",
+ "game_id": "2026020611",
+ "png": "2026020611.png",
+ "facts": {
+  "game_id": 2026020611,
+  "final": "Golden Knights 3, Sharks 4 (SO)",
+  "winner": "San Jose",
+  "loser": "Vegas",
+  "home": "San Jose",
+  "away": "Vegas",
+  "game_of_the_night": false,
+  "records_after": {
+   "Vegas": "20-9-10, 50 pts",
+   "San Jose": "20-18-3, 43 pts"
+  },
+  "shots_on_goal": {
+   "Vegas": 27,
+   "San Jose": 23
+  },
+  "unblocked_shots": {
+   "Vegas": 45,
+   "San Jose": 45
+  },
+  "xg_no_empty_net": {
+   "Vegas": 3.27,
+   "San Jose": 3.37
+  },
+  "empty_net_goals": {
+   "Vegas": 0,
+   "San Jose": 0
+  },
+  "story_on_graphic": {
+   "headline": "The Sharks trailed for 50 minutes and came back to win",
+   "sentence": "The chances were nearly even, 3.37 xG to 3.27, and the Sharks won the shootout."
+  },
+  "xg_5v5": {
+   "Vegas": 2.33,
+   "San Jose": 2.26
+  },
+  "deserve_to_win_pct": {
+   "Vegas": 47.8,
+   "San Jose": 52.2
+  },
+  "pregame_win_chance_pct": {
+   "Vegas": 67,
+   "San Jose": 33
+  },
+  "loser_peak_win_chance": {
+   "pct": 89,
+   "when": "18:24 left in the second"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   20,
+   11,
+   21,
+   37,
+   20,
+   42
+  ],
+  "offensive_zone_time_pct": {
+   "Vegas": 55,
+   "San Jose": 45
+  },
+  "faceoffs_won": {
+   "Vegas": 23,
+   "San Jose": 24
+  },
+  "faceoff_impact_win_chance_points_to_away": 3.5,
+  "power_plays_goals": {
+   "Vegas": "1 (0)",
+   "San Jose": "3 (0)"
+  },
+  "goalies": {
+   "SJS": [
+    {
+     "name": "A. Nedeljkovic",
+     "saves": 24,
+     "shots": 27,
+     "gsax": 0.27,
+     "pctile_vs_nhl_starts": 54
+    }
+   ],
+   "VGK": [
+    {
+     "name": "A. Hill",
+     "saves": 20,
+     "shots": 23,
+     "gsax": 0.37,
+     "pctile_vs_nhl_starts": 56
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Shea Theodore",
+    "team": "VGK",
+    "game_score": 1.72,
+    "line": "1 goal, 1 assist, 0.11 individual xG, 3 shots"
+   },
+   {
+    "name": "Alexander Wennberg",
+    "team": "SJS",
+    "game_score": 1.56,
+    "line": "2 assists, 0.12 individual xG, 0 shots"
+   },
+   {
+    "name": "William Karlsson",
+    "team": "VGK",
+    "game_score": 1.19,
+    "line": "1 goal, 0.69 individual xG, 3 shots"
+   }
+  ]
+ },
+ "headline": "Sharks 4, Golden Knights 3 (SO)",
+ "pregame_source": "card",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude",
+ "cards": [
+  {
+   "png": "cards/2026020611_1.png",
+   "alt": "Sharks 4, Golden Knights 3 (SO). Deserve to win: Sharks, 52%, with every shot replayed at its chance of going in. Grid of how often each score came up."
+  },
+  {
+   "png": "cards/2026020611_2.png",
+   "alt": "Sharks 4, Golden Knights 3 (SO). Rink map of every goal and big chance. Goals: Karlsson (Golden Knights), 1st 0:32, 8 feet, 33% chance; Eichel (Golden Knights), 1st 17:55, 38 feet, 6% chance; Trouba (Sharks), 2nd 1:42, 54 feet, 3% chance; Smith (Sharks), 2nd 8:00, 9 feet, 16% chance; Theodore (Golden Knights), 2nd 10:28, 37 feet, 7% chance; Toffoli (Sharks), 3rd 13:07, 9 feet, 7% chance."
+  },
+  {
+   "png": "cards/2026020611_3.png",
+   "alt": "Sharks 4, Golden Knights 3 (SO). The chances, Golden Knights then Sharks: xG (5-on-5) 2.33 to 2.26; xG (all) 3.27 to 3.37; Offensive zone 54.6% to 45.4%; Time in the lead 50:07 to 0:00; Best chances 7 to 5; Inner-slot shots 12 to 14; Power-play goals 0 for 1 to 0 for 3; Power-play xG 0.32 to 0.63; xG off faceoffs 0.21 to 0.00; Faceoffs won 23 (49%) to 24 (51%); Faceoff impact +3.5% to −3.5%."
+  },
+  {
+   "png": "cards/2026020611_4.png",
+   "alt": "Sharks 4, Golden Knights 3 (SO). Every unblocked shot in order by period: Golden Knights 45, Sharks 45, with goals, best chances and power plays marked, and the score and win chance after each goal."
+  }
+ ]
+}

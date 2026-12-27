@@ -1,0 +1,25 @@
+{
+ "fine_print": "Vegas outshot San Jose 27-23 and the expected goals (xG) were nearly even, 3.27 to 3.37. Vegas's win chance peaked at 89% with 18:24 left in the second. San Jose still won 4-3 in a shootout.",
+ "vt": "Replaying every shot at league-average goaltending, San Jose wins 52.2% of the time. The Sharks' three regulation goals came on 3.37 expected, and Nedeljkovic saved 0.27 goals above expected.",
+ "post": "Our model gave Vegas an 89% win chance in the second period, up 2-0. San Jose came back to win in a shootout. The graphic shows every shot.",
+ "alt": "Graphic for the Sharks 4, Golden Knights 3 shootout win. Win chance line for San Jose after each goal, starting from 33% pregame; Vegas peaked at 89% with 18:24 left in the second. Deserve to Win: San Jose 52.2%, Vegas 47.8%, with a grid of simulated scores. Rink map of goals and chances, a table of team chances (expected goals 3.37 San Jose, 3.27 Vegas), every shot in order, three stars and both goalies.",
+ "calls": [
+  [
+   "89%",
+   "Vegas's peak win chance, with 18:24 left in the second"
+  ],
+  [
+   "27-23",
+   "Shots on goal for Vegas, to San Jose's 23"
+  ],
+  [
+   "3.37",
+   "Expected goals for San Jose, to Vegas's 3.27"
+  ],
+  [
+   "45-45",
+   "Unblocked shot attempts, dead even"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

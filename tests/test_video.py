@@ -66,6 +66,7 @@ def test_replay_video_counts_real_replays():
     assert (r[:, 0] >= 9).sum() == 6 and v.pace(12, 7, 9, 24642)[-1] == v.N
     html = v.page(g, d, r, "Tuesday, Dec 22")
     assert '"nights": 14320' in html and ">79%</b><b>21%</b>" in html and "Kings score 2." in html
+    assert "Outshot 44 to 24" in html and "Tage Thompson scored five" in html and "8 goals on 14 shots" in html and html.count('class="pk"') == 2
     assert "one of the four least likely nights" in v.check(g, {**d, "rank": 5}, r)
 
 
@@ -88,7 +89,7 @@ def test_voice_times_follow_the_take():
     clips = t["clips"]
     assert all(a < b for a, b, _ in clips) and all(x[1] < y[0] for x, y in zip(clips, clips[1:]))
     at, end = v.clock(clips)
-    assert at(clips[0][0]) == v.LEAD and abs(at(clips[1][0]) - (v.LEAD + 2.30 + .45)) < 1e-6
+    assert at(clips[0][0]) == v.LEAD and abs(at(clips[1][0]) - (v.LEAD + clips[0][1] - clips[0][0] + clips[0][2])) < 1e-6
     out = v.times(t)
     assert abs(sum(x[0] for x in out.values()) - end) < .01
     assert all(-.1 < m < x[0] for x in out.values() for m in x[1:])

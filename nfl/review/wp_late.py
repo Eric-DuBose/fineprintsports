@@ -49,13 +49,14 @@ def main():
     A.to_pickle(TMP / f"wp_late_{seasons[0]}.pkl")
     rng = np.random.default_rng(1); q4 = A.qtr == 4; close = A.sd.abs() <= 8
     seg = {"whole game": q4 | True, "12:00 to 10:00": q4 & (A.gsr <= 720) & (A.gsr > 600), "last 10:00": q4 & (A.gsr <= 600),
+           "2024-26, last 5:00, one score": q4 & (A.gsr <= 300) & close & (A.season >= 2024),
            "last 5:00, one score": q4 & (A.gsr <= 300) & close, "last 3:00, one score": q4 & (A.gsr <= 180) & close}
     out = {}
     for n, m in seg.items():
         x = A[m]
         out[n] = {"snaps": len(x), "games": int(x.gid.nunique()), **{k: float(ll(x.y, x[k]).mean()) for k in ("old", "new", "pub")},
                   "new_minus_old": paired(x, "new", "old", rng), "new_minus_pub": paired(x, "new", "pub", rng),
-                  "by_season": {int(s): paired(x[x.season == s], "new", "old", rng) for s in seasons}}
+                  "by_season": {int(s): paired(x[x.season == s], "new", "old", rng) for s in seasons if (x.season == s).any()}}
         print(n, json.dumps(out[n]))
     k = A[A.kneel]
     out["kneel"] = {"snaps": len(k), "games": int(k.gid.nunique()), "won": float(k.y.mean()), "old": float(k.old.mean())}

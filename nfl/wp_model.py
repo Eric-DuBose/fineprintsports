@@ -32,7 +32,7 @@ MONO = [1 if f in ("sd", "esd", "dtr", "spt", "spread") else 0 for f in FEATS]
 LATE_FEATS = FEATS + ["pahead", "ptie", "slack", "desp"]
 LATE_MONO = MONO + [1, 0, 0, 0]
 LATE_FULL, LATE_START = 600, 720     # late model alone from 10:00, blended in from 12:00 (it is trained on the last 12:00)
-KNEEL_WP = .999                      # 2006-22: leaders by 8 or fewer who could kneel it out won 99.9%
+KNEEL_WP = .999                      # 2006-26: 1,553 games with a lead of 8 or less, all won
 LATE_FROM = 2006                     # first training season of the late model (the full-game model starts in 2016)
 LATE_SEASON, LATE_SINCE = 2026, "2026-12-28"
 SCRIM = ["pass", "run", "punt", "field_goal", "no_play", "qb_kneel", "qb_spike"]
@@ -91,8 +91,10 @@ def late_feats(X, ns):
 
 
 def can_kneel_out(X):
-    """The offense leads and can run out the clock. Only inside 2:00: before that the two-minute warning stops it."""
-    return ((X.sd > 0) & (X.ko == 0) & (X.h2 == 1) & (X.ot == 0) & (X["down"] < 4) & (X.gsr <= 120) & (kneel_slack(X) <= 0)).values
+    """The offense leads and can run out the clock. Only inside 2:00: before that the two-minute warning stops it. A kneel
+    loses about a yard, so a team too close to its own goal line has no room to do it and keeps the model's number."""
+    return ((X.sd > 0) & (X.ko == 0) & (X.h2 == 1) & (X.ot == 0) & (X["down"] < 4) & (X.gsr <= 120) & (kneel_slack(X) <= 0)
+            & (100 - X.yl > 4 - X["down"])).values
 
 
 def predict(W, X, ns, old=None):
@@ -105,14 +107,16 @@ def predict(W, X, ns, old=None):
     use = share > 0
     if use.any():
         w[use] = (1 - share[use]) * w[use] + share[use] * W["late"].predict_proba(late_feats(X[use], ns[use]))[:, 1]
-        w[use & can_kneel_out(X)] = KNEEL_WP
+        k = use & can_kneel_out(X); w[k] = np.maximum(w[k], KNEEL_WP)
     return w
 
 
 def posted_before_late(p):
     """Games already posted with the model before the late one: they keep it, so a rebuild matches what was printed."""
-    if "game_date" not in p: return np.zeros(len(p), bool)
-    return (p.game_id.astype(str).str.startswith(f"{LATE_SEASON}_") & (p.game_date.astype(str) < LATE_SINCE) & p.game_date.notna()).values
+    day = p.game_date if "game_date" in p else pd.Series(np.nan, index=p.index, dtype=object)
+    if day.isna().any() and (ROOT / "raw/games.csv").exists():
+        day = day.astype(object).fillna(p.game_id.map(pd.read_csv(ROOT / "raw/games.csv", low_memory=False).set_index("game_id").gameday))
+    return (p.game_id.astype(str).str.startswith(f"{LATE_SEASON}_") & day.notna() & (day.astype(str) < LATE_SINCE)).values
 
 
 def label(p):
@@ -132,7 +136,8 @@ def fit(p, ep_m, ko_ep):
 
 def fit_late(p, ep_m, ko_ep):
     """The last-12:00 model. Fewer trees and a smaller leaf than fit(): these snaps are few and the situations specific.
-    Setting chosen on 2019-22; 2023-26 scored once (nfl/review/wp_late.py)."""
+    Inputs and settings were chosen on 2019-22. Using it only late, the kneel rule and the blend were settled after 2023-26
+    had been scored, so the clean test is games from LATE_SINCE on (nfl/review/wp_late.py)."""
     s = p[state_rows(p)]
     s = s[(s.game_half == "Half2") & (s.game_seconds_remaining <= LATE_START)]
     X, _, ns = _feats(s, ep_m, ko_ep); y = label(s); ok = ~np.isnan(y)

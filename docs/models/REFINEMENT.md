@@ -80,7 +80,16 @@ scorecard's number crunching are plain scripts with no model calls.
 - NBA: player on/off from ESPN play-by-play for injury adjustments.
 - College basketball: only if Eric opens a desk (hoopR, SportsDataverse NCAA MBB, CollegeBasketballData).
 
+- NFL win probability (model 23, open after v3, Dec 27): catch nflverse over the whole game first. Train the full-game model from
+  2006 (first look: gap .0067 -> .0055 log loss), anchor the opening number to the spread, add home field and random input
+  subsets per tree. Then last-play field goals from the house make probability, tied games inside 2:00, 6-point leads, fourth
+  downs near the goal line, and a plain average of the full-game and late models. Untested ideas nflverse does not use: a
+  quarterback leaving hurt, how the teams are playing that day, weather. Whole-game calibration still misses item 2.
+
 ## Running shadow tests (check at every monthly refinement)
+
+- NFL win probability v3 against v2.3 and nflverse, PRE-REGISTERED Dec 27 on games from Dec 28 2026 on: log loss in the last 10:00
+  (primary) and the last 5:00 of one-score games, paired by game. house_wp.pkl still holds the v2.3 model as "wp".
 
 - NHL player on-ice ratings, from Dec 25 2026: `python3 nhl/shadow/grade.py` (log `data/models/nhl_pregame_rapm_shadow.csv`,
   plan and frozen settings in `nhl/shadow/README.md`). Report it to Eric; a switch needs his yes, the Statistician and the

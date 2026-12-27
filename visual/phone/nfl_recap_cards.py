@@ -92,7 +92,7 @@ def cards(d):
                       for i, k in enumerate(d["plays"], 1))
         out.append(("swing", mk(f'<h1 class="t">How it swung</h1>{chart(d)}<div style="display:flex;flex-direction:column;flex:1;margin-top:6px">{lst}</div>',
                                 "Ties left out · Data: nflverse" if d.get("tie") else f"{nick[W]}’ chance · Data: nflverse"),
-                    f"{final}. {nick[W]} win chance over the game. " + " ".join(f"{k['short']}, {k['when']}: {round(k['before'] * 100)}% to {round(k['after'] * 100)}%." for k in d["plays"])))
+                    f"{final}. {nick[W]} win chance over the game{', ties left out' if d.get('tie') else ''}. " + " ".join(f"{k['short']}, {k['when']}: {round(k['before'] * 100)}% to {round(k['after'] * 100)}%." for k in d["plays"])))
 
     if d.get("players"):
         p = d["potg"]

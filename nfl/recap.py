@@ -31,8 +31,11 @@ TEAMS = pd.read_csv(ROOT / "ref/teams.csv").sort_values("season").drop_duplicate
 RO = pd.read_csv(ROOT / "raw/rosters/rosters_2026.csv", low_memory=False).drop_duplicates("gsis_id").set_index("gsis_id")
 M = pickle.load(open(ROOT / "data/house_models.pkl", "rb"))
 
-g = D[D.game_id == GID].reset_index(drop=True)
 gm = GAMES[GAMES.game_id == GID].iloc[0]
+if gm.home_score == gm.away_score:   # the model leaves ties out, so the last play's jump to 50% is the clock running out: no swing, no player credit
+    _w = D[(D.game_id == GID) & (D.home_wpa_h.abs() > 1e-9)].index
+    if len(_w): D.loc[_w[-1], [c for c in ("home_wpa_h", "wpa_h") if c in D]] = 0.0
+g = D[D.game_id == GID].reset_index(drop=True)
 if not g.home_wp_h.notna().any():   # FP-WP did not run for this game (wp_model.apply: no pregame spread anywhere)
     sys.exit(f"HOLD: {GID} has no house win probability (no pregame spread in the feed or games.csv); recap not built")
 HOME, AWAY = gm.home_team, gm.away_team
@@ -73,7 +76,6 @@ P["expl"] = (P.db & (P.yards_gained >= 20)) | (~P.db & (P.yards_gained >= 10))
 P["designed"] = ~P.db
 gp = P[P.game_id == GID]
 g["hwpa"] = g.home_wpa_h.fillna(0)
-if TIE: g.loc[g.index[g.home_wpa_h.abs() > 1e-9][-1], "hwpa"] = 0.0   # the model leaves ties out, so the last play's jump to 50% is the clock running out, not a swing
 OTLEN = 900 if g.week.iloc[0] > 18 else 600   # overtime restarts the game clock; playoff periods run 15 minutes
 g["t"] = np.where(g.qtr >= 5, 3600 + OTLEN * (g.qtr - 4) - g.game_seconds_remaining, 3600 - g.game_seconds_remaining)
 wp_of = lambda team, hw: hw if team == HOME else 1 - hw

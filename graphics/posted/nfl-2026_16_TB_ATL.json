@@ -1,0 +1,14 @@
+{
+  "x": "https://x.com/i/status/2137306998781931544",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5omn7amzv2d",
+  "updated_at": "2026-12-27T21:57:57.015405+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "The 64-yard field goal isn't in the facts, alt text or graphic, so it can't be checked. The 63 and 22 under Atlanta's field goals in the drive chart are drive yards, not kick distances. I replaced it with the lack of a touchdown and the 20-6 halftime score."
+    ],
+    "before": "Buccaneers 26, Falcons 9\n\nAtlanta made a 64-yard field goal and still went to halftime down 14. The biggest swing came earlier in the quarter, on a 22-yard catch by Ted Hurst III.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #GoBucs #DirtyBirds",
+    "after": "Buccaneers 26, Falcons 9\n\nAtlanta never reached the end zone and trailed 20-6 at halftime. The biggest swing was a 22-yard catch by Ted Hurst III early in the second quarter.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #GoBucs #DirtyBirds",
+    "model": "claude-sonnet-5-6"
+  }
+}

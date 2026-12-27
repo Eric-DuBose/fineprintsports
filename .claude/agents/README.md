@@ -10,6 +10,7 @@ Every piece follows: Statistician → Analyst → Reporter / Storyteller → Art
 | Editor-in-Chief | editor-in-chief.md | Publisher | morning note 8:09 AM ET, Tuesday staff meeting ~9 AM ET |
 | NHL Desk Editor | nhl-desk.md | Editor-in-Chief | daily (morning recap, tonight preview) |
 | NFL Desk Editor | nfl-desk.md | Editor-in-Chief | each game window, Tue, Wed |
+| NFL Live Picture | nfl-live-picture.md | NFL Desk Editor | each NFL window: Sunday 1, 4:30 and 8 PM, Monday night (Eric only, never posted) |
 | NBA Desk Editor | nba-desk.md | Editor-in-Chief | daily (standings, Tonight), recaps as games end |
 | MLB / MLS Desk Editors | mlb-desk.md, mls-desk.md | Editor-in-Chief | when each desk launches |
 | Reporter | reporter.md | Desk Editor | per game |
@@ -45,6 +46,7 @@ Outside help Eric pays for, not agents: a CPA (taxes, entity election) and a tra
 | Morning note | every day, 8:09 AM | Editor-in-Chief: yesterday's posts, model watch, what needs Eric, what is due (Data Engineer on failures) |
 | Tuesday staff meeting | Tuesdays, ~9 AM | Desk reports per desk, teamwork scorecard, Editor-in-Chief plan, Social Producer, Growth, Accountant, Ideas Lead memo (Opus) |
 | Monthly close | 1st of the month, 2:23 PM | Finance Manager, Data Engineer |
+| NFL live picture | Sundays 3:12, 6:42 and 10:42 PM, Mondays 10:42 PM, through the regular season | NFL Live Picture: the playoff picture if every score holds |
 | Quarterly review | 1st of Jan, Apr, Jul, Oct, 3:07 PM | Accountant, Rights and Compliance |
 | Monthly model refinement | 2nd of the month, 1:35 PM | Statistician, Model Reviewer |
 | Business review | every other Thursday from Jan 7 2027 | Strategist: did the last changes help, then at most three new options |

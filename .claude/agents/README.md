@@ -32,6 +32,9 @@ Every piece follows: Statistician → Analyst → Reporter / Storyteller → Art
 | Ideas Lead | ideas-lead.md | Publisher | weekly ideas memo inside the Tuesday staff meeting, on request |
 | Webmaster | webmaster.md | Editor-in-Chief | every site change, weekly health check |
 | Web Designer | web-designer.md | Webmaster | each new page type or sport, monthly design review |
+| App Designer | app-designer.md | Webmaster (brand calls: Art Director) | each new app screen; one design lead across iPhone, Android and the site |
+| iPhone Programmer | iphone-programmer.md | Webmaster | every app change, before each iPhone build |
+| Android Programmer | android-programmer.md | Webmaster | every app change, before each Android build |
 | Public Relations and Merchandising | public-relations-merchandising.md | Publisher | on call only (merch files and mockups, ordering steps, press asks) |
 
 Outside help Eric pays for, not agents: a CPA (taxes, entity election) and a trademark attorney (clearance and filing).
@@ -47,6 +50,7 @@ Outside help Eric pays for, not agents: a CPA (taxes, entity election) and a tra
 | Business review | every other Thursday from Jan 7 2027 | Strategist: did the last changes help, then at most three new options |
 Desk Editors, Reporter, Storyteller, Statistician, Analyst, Art Director and Copy Editor work inside each desk's own runs.
 The Visual Editor's phone audit (visual/) is a script; it needs a model only to design new variants.
+The Webmaster owns the phone app (`app/`) as well as the site; the App Designer and the two programmers work with them (Eric, Dec 27).
 Webmaster and Web Designer work on fineprintsports.com (`site/`); the site rebuilds from the desks' output, so they need no schedule of their own yet.
 
 ## Model policy (Eric, Dec 8 2026)

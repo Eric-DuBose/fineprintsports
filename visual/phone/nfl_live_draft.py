@@ -4,7 +4,7 @@
 """
 import datetime as dt, json, pathlib, sys
 
-from visual.phone.nfl_live_picture import CARD_CSS, CARD_TALL, INK, ROOT, W, logo, nm, render, shell
+from visual.phone.nfl_live_picture import CARD_CSS, CARD_TALL, INK, ROOT, W, final, logo, nm, render, shell
 
 OWNER = {"IND": "NYJ", "DAL": "NYJ", "GB": "DAL", "LA": "CLE"}   # 2027 first-round picks traded (NFL.com, Dec 27 2026)
 CSS = CARD_CSS + """
@@ -23,6 +23,7 @@ def card(r, n=7):
         c = d(t); arrow = f'<span class="{"up" if c > 0 else "dn"}">{"▲" if c > 0 else "▼"}{abs(c)}</span>' if c else "<span></span>"
         to = f'<em>to {W.NICK[OWNER[t]]}</em>' if t in OWNER else ""
         return f'<div class="d"><span class="no">{N[t]["pick"]}</span>{logo("nfl", t, 34, 27)}<span>{nm(t)}{to}</span><span>{N[t]["rec"]}</span><span>{W.pc(B.get(t, {"first": 0})["first"])}</span><span><b>{W.pc(N[t]["first"])}</b></span>{arrow}</div>'
+    done = final(r); wins = lambda t: int(N[t]["rec"].split("-")[0])
     dek = f"If 1 PM games hold, the {nm(a)} " + (f"pass the {nm(was)} for the top pick." if was != a else "keep the top pick.")
     key = next((g for g in r["games"] if {g["away"], g["home"]} == {a, b}), None); why = []
     big = ""
@@ -30,13 +31,18 @@ def card(r, n=7):
         big = (f'<div class="bg">{logo("nfl", key["away"], 50, 38)}{key["as"]}<i>{key["detail"].replace(" - 4th", " left in the 4th")}</i>{logo("nfl", key["home"], 50, 38)}{key["hs"]}</div>')
         F = r["flips"][f"{key['away']}@{key['home']}"]; lose = key["away"] if key["as"] < key["hs"] else key["home"]; top = max(F, key=lambda t: F[t]["first"])
         why.append(f"If the {nm(lose)} come back and win, the {nm(top)} go to {W.pc(F[top]['first'])}.")
+    if done:
+        why = []; top_wins = wins(a) + len(r["left"][a])   # the most games the leader can still win
+        dek = f"The {nm(a)} " + ("keep the top pick" if was == a else f"pass the {nm(was)} for the top pick") + " after the 1 PM games."
+        if top_wins - 1 < min(wins(t) for t in N if t != a):
+            why = [f"One more {nm(a)} loss locks up the No. 1 pick.", f"The {nm(b)} can only pass them if the {nm(a)} win out."]
     if tied: why.insert(0, f"Same record, so the easier schedule picks first. Opponents' win rate: {nm(a)} {N[a]['sos']:.3f}, {nm(b)} {N[b]['sos']:.3f}.".replace(" 0.", " ."))
     say = lambda x: f"{x.split()[0]} {W.NICK[x.split()[1]]}"
     left = "".join(f'<div class="w">{nm(t)}: {", ".join(map(say, r["left"][t]))}</div>' for t in order[:3])
     body = (f'<h1 class="t">Chase for the No. 1 pick</h1><div class="dk">{dek}</div>{big}'
-            f'<div class="d hd"><span></span><span></span><span>Draft order</span><span></span><span>Kickoff</span><span>If holds</span><span></span></div>{"".join(map(row, order[:n]))}'
+            f'<div class="d hd"><span></span><span></span><span>Draft order</span><span></span><span>Kickoff</span><span>{"Now" if done else "If holds"}</span><span></span></div>{"".join(map(row, order[:n]))}'
             f'<div class="fh">Why it matters</div>' + "".join(f'<div class="w">{x}</div>' for x in why) + f'<div class="fh">Games left</div>{left}')
-    return shell("football", body.replace(">Why it matters<", ">How it gets settled<"), eyebrow=f"NFL Week {r['week']}", css=CSS, size=CARD_TALL, source=f"{at:%-I:%M %p} ET. %: our odds of picking first")
+    return shell("football", body.replace(">Why it matters<", ">How it gets settled<"), eyebrow=f"NFL Week {r['week']}", css=CSS, size=CARD_TALL, source=("1 PM finals only" if done else f"{at:%-I:%M %p} ET") + ". %: our odds of No. 1")
 
 
 if __name__ == "__main__":

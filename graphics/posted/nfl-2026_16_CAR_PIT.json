@@ -1,0 +1,15 @@
+{
+  "x": "https://x.com/i/status/2137301735542489534",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5olhqrzus2v",
+  "updated_at": "2026-12-27T21:37:00.358833+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "\"Three of Howard's four interceptions came on throws to Metcalf\" can't be checked: the facts, alt text and graphic don't say who Howard was targeting. Cut it. The writer should confirm the source before using it anywhere else.",
+      "\"The biggest swing was the one\" depended on the cut sentence, so the line now names Devin Lloyd's interception. It leads with Carolina's five interceptions, as shown on the graphic."
+    ],
+    "before": "Panthers 16, Steelers 6\n\nThree of Howard's four interceptions came on throws to Metcalf. The biggest swing was the one at Carolina's 2-yard line, before either team had scored.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #KeepPounding #HereWeGo",
+    "after": "Panthers 16, Steelers 6\n\nCarolina intercepted five passes. The biggest swing was Devin Lloyd's pick at the Panthers' 2-yard line, before either team had scored.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #KeepPounding #HereWeGo",
+    "model": "claude-sonnet-5-6"
+  }
+}

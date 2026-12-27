@@ -152,6 +152,19 @@ def section(name, rows, followers, before, note=""):
     return L + [""]
 
 
+def videos(end, path=None):
+    """The newest reading of each TikTok and Instagram video from the past two weeks. Readings are typed into videos.csv by hand."""
+    path = path or DATA / "videos.csv"; new = {}
+    for r in csv.DictReader(path.open()) if path.exists() else []:
+        at, key = dt.datetime.fromisoformat(r["read_at"]), (r["platform"], r["video"])
+        if end - dt.timedelta(days=14) <= at <= end and (key not in new or at > new[key][0]): new[key] = (at, r)
+    if not new: return []
+    L = ["## TikTok and Instagram videos", "", "| Video | App | Posted | Read | Views | Likes | Comments | Saves |", "|---|---|---|---|---|---|---|---|"]
+    for at, r in sorted(new.values(), key=lambda x: (x[1]["video"], x[1]["platform"])):
+        L.append(f"| {r['video']} | {r['platform']} | {r['posted']} | {at.astimezone(ET):%b %-d, %-I:%M %p} | " + " | ".join(r[k] or "not read" for k in ("views", "likes", "comments", "saves")) + " |")
+    return L + [""]
+
+
 def append(path, row):
     path.parent.mkdir(parents=True, exist_ok=True); new = not path.exists()
     with path.open("a", newline="") as f:
@@ -207,6 +220,9 @@ def main(argv=None):
         try: go()
         except Exception as e:  # noqa: BLE001  one platform's trouble never hides the other
             bad.append(name); L.extend([f"## {name}", "", f"Not read: {type(e).__name__}: {str(e)[:300]}", ""]); print(f"::error::{name} not read: {str(e)[:300]}")
+    try: L += videos(now)
+    except Exception as e:  # noqa: BLE001  a mistyped reading never costs the rest of the scoreboard
+        L += ["## TikTok and Instagram videos", "", f"Not read: {type(e).__name__}: {str(e)[:300]}", ""]; print(f"::warning::videos.csv not read: {str(e)[:300]}")
     L += ["Post types run at different hours and in different sports, so a gap between two of them is a lead to test, not proof. "
           "Substack is not included: Eric sends that count."]
     LOGS.mkdir(parents=True, exist_ok=True); (LOGS / f"{day}.md").write_text("\n".join(L) + "\n"); print("\n".join(L))

@@ -1,0 +1,14 @@
+{
+  "x": "https://x.com/i/status/2137013228223758452",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5mlfs4ecu2j",
+  "updated_at": "2026-12-27T02:30:35.085979+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "\"Orlando had a 22% chance with 31 seconds left in the second quarter\" makes a fan work out what happened. It doesn't say the Magic were behind or that they came back. The deficit of 13 and the win tell that in one read."
+    ],
+    "before": "Magic 94, Raptors 84\n\nOrlando had a 22% chance with 31 seconds left in the second quarter. Desmond Bane finished with 29 points.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #MakeItMagic #WeTheNorth",
+    "after": "Magic 94, Raptors 84\n\nThe Magic trailed by 13 in the second quarter and came back to win. Desmond Bane led them with 29 points.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #MakeItMagic #WeTheNorth",
+    "model": "claude-sonnet-5-6"
+  }
+}

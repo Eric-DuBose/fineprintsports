@@ -26,6 +26,7 @@ DATA, RAW = HERE / "data", HERE / "raw"
 sys.path.insert(0, str(HERE))
 args = set(sys.argv[1:])
 SEASON = 2026
+os.environ["FPWP_KEEP_POSTED"] = "0"   # grade today's win model on every game, not the version older games were posted with
 
 if "--retrain" in args:
     import wp_model

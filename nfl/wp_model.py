@@ -1,6 +1,6 @@
 """House NFL win probability (FP-WP), Dec 2026.  Methods: methods/nfl-house-win-probability.md
 
-Train:   python nfl/wp_model.py train      fits on 2016-25, validates on 2025 (fit 2016-24) and 2026 (fit 2016-25),
+Train:   python nfl/wp_model.py train      fits on 2016-25 (late model 2006-25), validates on 2025 and 2026 (fit through the season before),
                                            writes data/house_wp.pkl and data/wp_validation.json
 Apply:   import wp_model; wp_model.apply(pbp)  adds wp_h (offense, pre-snap), home_wp_h, home_wpa_h, wpa_h
 
@@ -11,8 +11,17 @@ Features, from the team with the ball (on kickoffs nflverse lists the receiving 
   spt      pregame spread for the offense * exp(-4 * elapsed share)   (market prior that fades with the clock)
   down, ytg, yl, pto, dto, rko (offense receives the 2nd-half kickoff), ko (kickoff state)
 Monotone constraints: win chance never goes down as sd, esd, dtr or spt go up.
+
+Last 10 minutes of regulation (v3, Dec 27 2026): a second model, trained only on late snaps from 2006 on, takes over. It
+adds four features (late_feats):
+  pahead  chance the next score of the half leaves the offense ahead, counting a tie as half
+  ptie    chance the next score of the half leaves the game tied
+  slack   seconds left after the offense has kneeled away all the clock it can (below 0: it can run the game out)
+  desp    seconds left, signed by who leads
+From 12:00 to 10:00 the two models are blended, so the chart has no step. A leader who can kneel out the clock is set to KNEEL_WP.
+Games of 2026 played before LATE_SINCE keep the model they were posted with.
 """
-import json, pickle, sys, pathlib
+import json, os, pickle, sys, pathlib
 import numpy as np, pandas as pd
 from sklearn.ensemble import HistGradientBoostingClassifier
 
@@ -20,11 +29,17 @@ ROOT = pathlib.Path(__file__).resolve().parent
 VAL = np.array([7, 3, 2, 0, -2, -3, -7])
 FEATS = ["sd", "esd", "dtr", "spt", "spread", "el", "gsr", "hsr", "h2", "ot", "down", "ytg", "yl", "pto", "dto", "rko", "ko"]
 MONO = [1 if f in ("sd", "esd", "dtr", "spt", "spread") else 0 for f in FEATS]
+LATE_FEATS = FEATS + ["pahead", "ptie", "slack", "desp"]
+LATE_MONO = MONO + [1, 0, 0, 0]
+LATE_FULL, LATE_START = 600, 720     # late model alone from 10:00, blended in from 12:00 (it is trained on the last 12:00)
+KNEEL_WP = .999                      # 2006-22: leaders by 8 or fewer who could kneel it out won 99.9%
+LATE_FROM = 2006                     # first training season of the late model (the full-game model starts in 2016)
+LATE_SEASON, LATE_SINCE = 2026, "2026-12-28"
 SCRIM = ["pass", "run", "punt", "field_goal", "no_play", "qb_kneel", "qb_spike"]
 COLS = ["game_id", "play_id", "season", "home_team", "away_team", "posteam", "defteam", "game_half", "qtr", "down", "ydstogo",
         "yardline_100", "goal_to_go", "half_seconds_remaining", "game_seconds_remaining", "posteam_timeouts_remaining",
         "defteam_timeouts_remaining", "play_type", "score_differential", "posteam_score", "defteam_score", "spread_line", "home_opening_kickoff",
-        "kickoff_attempt", "home_score", "away_score", "result", "vegas_wp", "vegas_home_wp", "desc"]
+        "kickoff_attempt", "game_date", "home_score", "away_score", "result", "vegas_wp", "vegas_home_wp", "desc"]
 
 
 def state_rows(p):
@@ -32,13 +47,20 @@ def state_rows(p):
 
 
 def feats(p, ep_m, ko_ep):
+    X, ep, _ = _feats(p, ep_m, ko_ep)
+    return X, ep
+
+
+def _feats(p, ep_m, ko_ep):
+    """feats() plus the next-score chances behind the expected points (one column per value in VAL)."""
     ko = (p.kickoff_attempt == 1).astype(int).values
     yl = np.where(ko == 1, 75, p.yardline_100.fillna(75)); down = np.where(ko == 1, 1, p.down.fillna(1)); ytg = np.where(ko == 1, 10, p.ydstogo.fillna(10))
     hsr = p.half_seconds_remaining.fillna(0).values.astype(float); h2 = (p.game_half != "Half1").astype(int).values
     X = pd.DataFrame({"yl": yl, "down": down, "ytg": ytg, "lytg": np.log1p(np.clip(ytg, 1, None)),
                       "g2g": np.where(ko == 1, 0, p.goal_to_go.fillna(0)), "hsr": hsr, "pto": p.posteam_timeouts_remaining.values,
                       "dto": p.defteam_timeouts_remaining.values, "h2": h2})
-    ep = np.where(ko == 1, ko_ep, ep_m.predict_proba(X) @ VAL)
+    ns = ep_m.predict_proba(X)
+    ep = np.where(ko == 1, ko_ep, ns @ VAL)
     # score_differential is missing on kickoffs in nflverse: rebuild it from the running score
     sd = (p.posteam_score - p.defteam_score).values.astype(float)
     sd = np.where(np.isnan(sd), p.score_differential.values, sd)
@@ -49,7 +71,48 @@ def feats(p, ep_m, ko_ep):
     spread = np.where(home, p.spread_line.fillna(0), -p.spread_line.fillna(0))
     rko = np.where(h2 == 1, 0, (home & (p.home_opening_kickoff == 0)) | (~home & (p.home_opening_kickoff == 1))).astype(int)
     return pd.DataFrame({"sd": sd, "esd": sd + ep, "dtr": sd / np.exp(-4 * el), "spt": spread * np.exp(-4 * el), "spread": spread, "el": el, "gsr": gsr, "hsr": hsr,
-                         "h2": h2, "ot": ot, "down": down, "ytg": ytg, "yl": yl, "pto": X.pto, "dto": X.dto, "rko": rko, "ko": ko}), ep
+                         "h2": h2, "ot": ot, "down": down, "ytg": ytg, "yl": yl, "pto": X.pto, "dto": X.dto, "rko": rko, "ko": ko}), ep, ns
+
+
+def kneel_slack(X):
+    """Seconds left after the offense kneels on every down before fourth: 3 seconds a kneel, plus 40 for each one the
+    defense has no timeout to stop."""
+    n = (4 - X["down"]).clip(lower=0)
+    return X.gsr - (3 * n + 40 * (n - X.dto).clip(lower=0))
+
+
+def late_feats(X, ns):
+    """The late model's columns from feats()'s X and the next-score chances."""
+    sd = X.sd.values[:, None] + VAL[None, :]
+    tie = (ns * (sd == 0)).sum(1); ahead = (ns * (sd > 0)).sum(1) + .5 * tie
+    s = X.sd.values
+    in_reg2 = (X.ko == 0) & (X.h2 == 1) & (X.ot == 0)
+    return X.assign(pahead=ahead, ptie=tie, slack=np.where(in_reg2, kneel_slack(X), 9999.0), desp=np.sign(s) * X.gsr.values)[LATE_FEATS]
+
+
+def can_kneel_out(X):
+    """The offense leads and can run out the clock. Only inside 2:00: before that the two-minute warning stops it."""
+    return ((X.sd > 0) & (X.ko == 0) & (X.h2 == 1) & (X.ot == 0) & (X["down"] < 4) & (X.gsr <= 120) & (kneel_slack(X) <= 0)).values
+
+
+def predict(W, X, ns, old=None):
+    """Offense's win chance from the pieces in house_wp.pkl. old: rows that keep the pre-v3 model (all of them if there is
+    no late model in W)."""
+    w = W["wp"].predict_proba(X[FEATS])[:, 1]
+    if "late" not in W: return w
+    share = np.where((X.h2 == 1) & (X.ot == 0), np.clip((LATE_START - X.gsr) / (LATE_START - LATE_FULL), 0, 1), 0.0)
+    if old is not None: share = np.where(old, 0.0, share)
+    use = share > 0
+    if use.any():
+        w[use] = (1 - share[use]) * w[use] + share[use] * W["late"].predict_proba(late_feats(X[use], ns[use]))[:, 1]
+        w[use & can_kneel_out(X)] = KNEEL_WP
+    return w
+
+
+def posted_before_late(p):
+    """Games already posted with the model before the late one: they keep it, so a rebuild matches what was printed."""
+    if "game_date" not in p: return np.zeros(len(p), bool)
+    return (p.game_id.astype(str).str.startswith(f"{LATE_SEASON}_") & (p.game_date.astype(str) < LATE_SINCE) & p.game_date.notna()).values
 
 
 def label(p):
@@ -64,6 +127,18 @@ def fit(p, ep_m, ko_ep):
     m = HistGradientBoostingClassifier(max_iter=300, learning_rate=0.05, max_leaf_nodes=15, min_samples_leaf=2000, l2_regularization=1.0,
                                        monotonic_cst=MONO, random_state=0)
     m.fit(X[ok], y[ok].astype(int))
+    return m
+
+
+def fit_late(p, ep_m, ko_ep):
+    """The last-12:00 model. Fewer trees and a smaller leaf than fit(): these snaps are few and the situations specific.
+    Setting chosen on 2019-22; 2023-26 scored once (nfl/review/wp_late.py)."""
+    s = p[state_rows(p)]
+    s = s[(s.game_half == "Half2") & (s.game_seconds_remaining <= LATE_START)]
+    X, _, ns = _feats(s, ep_m, ko_ep); y = label(s); ok = ~np.isnan(y)
+    m = HistGradientBoostingClassifier(max_iter=150, learning_rate=0.05, max_leaf_nodes=15, min_samples_leaf=1000, l2_regularization=1.0,
+                                       monotonic_cst=LATE_MONO, random_state=0, early_stopping=False)
+    m.fit(late_feats(X, ns)[ok], y[ok].astype(int))
     return m
 
 
@@ -85,11 +160,14 @@ class NoSpread(ValueError):
     """A game has no pregame spread in the play-by-play or in raw/games.csv."""
 
 
-def apply(p, models=None, missing="raise"):
+def apply(p, models=None, missing="raise", keep_posted=None):
     """Adds wp_h, home_wp_h (pre-snap), home_wpa_h, wpa_h (offense's view) for every play. In place; returns p.
     The pregame spread is a model input. A game with no spread in the feed or in raw/games.csv is never scored as a
     pick'em (spread 0): missing="raise" raises NoSpread; missing="skip" leaves that game's win probability empty
-    (recap.py then refuses to build it) and lists it in p.attrs["no_spread"], so one game cannot stop the others."""
+    (recap.py then refuses to build it) and lists it in p.attrs["no_spread"], so one game cannot stop the others.
+    keep_posted: 2026 games from before LATE_SINCE stay on the model they were posted with. validate.py turns this off
+    (FPWP_KEEP_POSTED=0) so it grades today's model on every game."""
+    if keep_posted is None: keep_posted = os.environ.get("FPWP_KEEP_POSTED", "1") != "0"
     W = models or pickle.load(open(ROOT / "data/house_wp.pkl", "rb"))
     E = pickle.load(open(ROOT / "data/house_models.pkl", "rb"))["ep"]
     # p must already be in game order (refresh.chrono)
@@ -103,8 +181,8 @@ def apply(p, models=None, missing="raise"):
     s = state_rows(p) & ~p.game_id.isin(bad)
     p["wp_h"] = np.nan
     if s.any():
-        X, _ = feats(p[s], E, W["ko_ep"])
-        p.loc[s, "wp_h"] = W["wp"].predict_proba(X)[:, 1]
+        X, _, ns = _feats(p[s], E, W["ko_ep"])
+        p.loc[s, "wp_h"] = predict(W, X, ns, posted_before_late(p[s]) if keep_posted else None)
     home = p.posteam == p.home_team
     p["home_wp_h"] = np.where(home, p.wp_h, 1 - p.wp_h)
     p.loc[~s, "home_wp_h"] = np.nan
@@ -135,21 +213,22 @@ def train():
     E = pickle.load(open(ROOT / "data/house_models.pkl", "rb"))["ep"]
     load = lambda y: pd.read_csv(ROOT / f"raw/pbp_{y}.csv.gz", low_memory=False, usecols=lambda c: c in COLS)
     from refresh import chrono
-    P = {y: chrono(load(y)) for y in range(2016, 2027)}
+    P = {y: chrono(load(y)) for y in range(LATE_FROM, 2027)}
     out = {}
     for test, tr in ((2025, list(range(2016, 2025))), (2026, list(range(2016, 2026)))):
         T = pd.concat([P[y] for y in tr]); ko_ep = kickoff_ep(T, E)
         m = fit(T, E, ko_ep)
         s = P[test][state_rows(P[test])]
-        X, _ = feats(s, E, ko_ep); y = label(s); ok = ~np.isnan(y) & s.vegas_wp.notna().values
-        house = m.predict_proba(X[ok])[:, 1]
+        W = {"wp": m, "late": fit_late(pd.concat([P[y] for y in range(LATE_FROM, test)]), E, ko_ep), "ko_ep": ko_ep, "feats": FEATS}
+        X, _, ns = _feats(s, E, ko_ep); y = label(s); ok = ~np.isnan(y) & s.vegas_wp.notna().values
+        house = predict(W, X[ok], ns[ok])
         out[str(test)] = {"house": metrics(y[ok], house), "nflverse_vegas": metrics(y[ok], s.vegas_wp.values[ok]),
                           "start_of_game_mean_abs_gap_vs_vegas": float(np.abs(house - s.vegas_wp.values[ok])[X[ok].gsr.values >= 3590].mean()),
                           "trained_on": tr}
         print(test, {k: round(v, 4) for k, v in out[str(test)]["house"].items() if k != "calibration"},
               "vegas", {k: round(v, 4) for k, v in out[str(test)]["nflverse_vegas"].items() if k != "calibration"})
         if test == 2026:
-            pickle.dump({"wp": m, "ko_ep": ko_ep, "feats": FEATS}, open(ROOT / "data/house_wp.pkl", "wb"))
+            pickle.dump(W, open(ROOT / "data/house_wp.pkl", "wb"))
             out["ko_ep"] = ko_ep
     json.dump(out, open(ROOT / "data/wp_validation.json", "w"), indent=1)
 

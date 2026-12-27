@@ -193,7 +193,7 @@ What a sharp fan would question:
 | Outside the top 12F/6D/2G after the season, by ice time | $3.2M | 14 | $15.7M | $15.0M | $14.6M | $11.3M | $6.2M | $5.4M |
 
   The after-the-season line picks players partly because they played badly or got hurt, which a team can't know when it needs a fill-in. The first line has a weakness of its own: some of its fill-ins won a regular job, which lifts it. Real teams with regulars have finished near 25 wins, and the worst since 2021-22 won 19 (San Jose, 2023-24). The true line probably sits between the first and the third, which would lower the prices of stars. We keep the first, because it uses only what a team knows when it needs a fill-in. Each range reaches the third line's figure.
-- **Goalies are the least certain part.** Chance explains about 90% of how their half seasons differ, and adding them to skaters has not been shown to improve game forecasts. Their worth prints in whole millions with the range beside it.
+- **Goalies are the least certain part.** Chance explains about 90% of how their half seasons differ, and adding them to skaters has not been shown to improve game forecasts. Their worth prints to $0.1M, with the range in the bottom line.
 - **Price of a win.** Free-agent deals ran $4.3M on one and two-year terms and $6.0M on longer ones. The file leaves out most deals under $1M.
 - Teammates who always play together are hard to tell apart. Empty-net goals, 3-on-3 and 4-on-4 are not credited. Faceoffs, leadership and playoffs are not in it.
 - Teammates of a missing star take some of his 5v5 minutes too; the model, like others of its kind, hands them all to a replacement.

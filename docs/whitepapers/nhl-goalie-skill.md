@@ -87,7 +87,7 @@ Wins = 82 games x his share of the starts x 2.9 expected goals x (his skill - th
 
 - **.022 +/- .011** is how far below average a spare goalie is: 23 or older and outside the 64 expected busiest before the season, 2008-09 to 2020-21. The five seasons since say .031 +/- .014.
 - **Next season** he is a year older on the age curve, and his starts follow the goalie curve from the contract model. Goalies who drop out were not modeled one by one; total wins three years out still came to .98 [.38, 1.53] of the forecast with them at zero.
-- **Range.** For goalies worth more than $3M the 80% range is usually about $4M either way, so worth prints in whole millions with the range in the bottom line.
+- **Range.** For goalies worth more than $3M the 80% range is usually about $4M either way, and the bottom line of the card says so. Worth prints to $0.1M, as it does for skaters (Eric, Dec 27: "8.1 is different than 8, or 9"). The Model Reviewer had asked for whole millions.
 - **What it did to skaters.** All goalies together went from 30 to 35 wins above replacement, so the price of a win fell half a percent. Skater numbers also moved with four more days of games.
 
 ## The clean test

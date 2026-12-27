@@ -12,7 +12,7 @@ python3 nhl/worth/worth.py --backtest            rerun the tests from the commit
 2. Wins above replacement: those goals, plus the gap from an average player to a freely available one, times wins per goal.
 3. Dollars: the league minimum plus his share of the cap if pay followed wins (all 32 caps, less a minimum for every roster spot, spread over every win in the league).
    Nobody is worth more than the most a contract can pay, 20% of the cap (Eric, Dec 26 2026).
-Goalies: rated by goalie_skill.py. Their dollars are for private cards, this season and next, in whole millions with the range beside them (Model Reviewer, Dec 27 2026).
+Goalies: rated by goalie_skill.py. Their dollars are for private cards, this season and next, with the range in the bottom line. To $0.1M like everyone else: "8.1 is different than 8, or 9" (Eric, Dec 27 2026).
 Whitepaper: docs/whitepapers/nhl-player-worth.md.
 """
 import argparse, functools, json, os, pathlib, sys, unicodedata
@@ -56,9 +56,8 @@ def cap_price(war):
 def money(war, cap, price): return R.FLOOR + price * cap * np.maximum(war, 0)
 
 
-def dollars(v, top, whole=False):
-    """How a figure is printed: to the nearest $0.1M (Eric, Dec 26 2026), the league minimum as itself, and never above the maximum contract, not even by rounding. whole: goalies, to the nearest $1M."""
-    if whole and R.FLOOR + .005 <= v < top - .05: return f"${max(v, 1):.0f}M"
+def dollars(v, top):
+    """How a figure is printed: to the nearest $0.1M (Eric, Dec 26 2026), the league minimum as itself, and never above the maximum contract, not even by rounding."""
     return f"${top:.1f}M" if v >= top - .05 else f"${R.FLOOR}M" if v < R.FLOOR + .005 else f"${v:.1f}M"
 
 
@@ -69,7 +68,7 @@ def worth(player_id, season_start=None):
     if years < 0: raise SystemExit("worth is for this season or a later one")
     A, pr = M["aging"], M["price"]; war, other = (p.war, p.war_other) if p.G == "G" else (aged(p.war, p.age, years, A), aged(p.war_other, p.age, years, A)); war, other = goalie_later(p, years, M) if p.G == "G" and years else (war, other); sd = float(p.war_sd) if p.G == "G" else float(np.sqrt(p.war_sd ** 2 + years * (A["spread"][0] + A["spread"][1] * max(war, 0) ** 2))); same = P[P.G == p.G]; top = np.floor(R.MAX_SHARE * cap * 10 + 1e-6) / 10; notes = []
     v = float(money(war, cap, pr["share"])); line = (v - float(money(other, cap, pr["share_other"]))) / 2       # half the gap to the other zero line, taken as one standard error
-    e = Z80 * float(np.sqrt((cap * pr["share"] * sd) ** 2 + (cap * max(war, 0) * pr["se"]) ** 2 + line ** 2)); goalie = p.G == "G"; none = goalie and years > 1; show = lambda x: None if none else dollars(x, top, goalie)
+    e = Z80 * float(np.sqrt((cap * pr["share"] * sd) ** 2 + (cap * max(war, 0) * pr["se"]) ** 2 + line ** 2)); goalie = p.G == "G"; none = goalie and years > 1; show = lambda x: None if none else dollars(x, top)
     at_max = v >= top - .05; v, low, high = (min(x, top) for x in (v, max(v - e, R.FLOOR), v + e))   # Eric, Dec 26 2026: nobody is ever stated as worth more than 20% of the cap
     if at_max: notes.append(f"At the most a contract can pay: ${top:.1f}M, 20% of the cap.")
     if p.seen < 40: notes.append(f"Short record: {p.seen:.0f} recent-weighted games, so the number leans on players like him.")

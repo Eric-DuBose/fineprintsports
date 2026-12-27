@@ -15,8 +15,8 @@ import numpy as np, pandas as pd, scipy.sparse as sp
 from scipy.linalg import cho_factor, cho_solve
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-sys.path[:0] = [str(ROOT / "nhl/players"), str(ROOT / "nhl/game")]
-import card_facts as CF, xg   # noqa: E402
+sys.path[:0] = [str(ROOT / "nhl/players"), str(ROOT / "nhl/game"), str(ROOT / "nhl/worth")]
+import card_facts as CF, xg, goalie_skill as GS   # noqa: E402
 
 DATA = pathlib.Path(__file__).parent / "data"
 SEASONS = [20212022, 20222023, 20232024, 20242025, 20252026, 20262027]; CUR = SEASONS[-1]
@@ -258,9 +258,9 @@ def rates(on, Q, cov=False):
 
 
 def goalies(on, Q):
-    """Goals saved above expected per expected goal faced: his own record pulled toward zero, plus what his share of the starts says."""
-    phi, K, a, b = Q["goalie"]; s = gsums(on, phi); h = gsums(on, .5); v = s.gsae / (s.xga + K) + a + b * (s.share - .4); o = pd.DataFrame(dict(gk=v - np.average(v, weights=h.xga + 1e-9)))
-    o["share"] = np.clip(np.c_[np.ones(len(o)), h.share, gsums(on, .05).share, (h.age - 28) / 5] @ np.array(Q["starts"]), .03, .75); o["seen"] = h.gp; o["v_gk"] = 1 / (s.xga + K); return o
+    """Goals saved above expected per expected goal faced, against the average of the goalies playing (goalie_skill.py), and his share of the starts."""
+    h = gsums(on, .5); r = GS.rate(on).reindex(C.gids); new = r.skill.isna(); skill = r.skill.fillna(GS.aged(GS.settings(), 25)); o = pd.DataFrame(dict(gk=skill - np.average(skill, weights=h.xga + 1e-9), form=r.form.fillna(0.)), C.gids)
+    o["share"] = np.clip(np.c_[np.ones(len(o)), h.share, gsums(on, .05).share, (h.age - 28) / 5] @ np.array(Q["starts"]), .03, .75); o["seen"] = h.gp; o["v_gk"] = r["var"].fillna(np.exp(GS.settings()["spread"])); return o
 
 
 # ---------- 4. learning Q from the pairs before `upto` (0 to 6). Nothing later is read. ----------
@@ -279,7 +279,6 @@ def shrink_loss(c, g, i):
 
 
 FIN = [(p, K) for p in (.5, .7, .85, 1.) for K in (10, 20, 40, 80, 160, 320)]
-GOA = [(p, K) for p in (.5, .7, .85, 1.) for K in (50, 100, 200, 400, 800, 1600)]
 
 
 @functools.lru_cache(None)
@@ -327,12 +326,7 @@ def learn(upto):
             k = (C.G == g) & c.notna().values & (sums(PAIRS[i][0], BOX).gp.values > 0); X.append(usage(PAIRS[i][0], Q)[k]); Y.append(np.c_[q[k], (c[k] / t).clip(0, 1)]); W.append(c[k])
         X = np.c_[np.ones(sum(map(len, X))), np.vstack(X)]; Y, W = np.vstack(Y), np.concatenate(W); pen = np.diag(np.r_[1e-6, np.full(X.shape[1] - 1, 20.)])
         Q["role"][g] = np.array([np.linalg.solve(X.T @ (X * w[:, None]) + pen, X.T @ (w * Y[:, j])) for j, w in enumerate((W, W, W, W, np.ones(len(W))))]).T.tolist()
-    next_ = {i: after(C.gk, i).groupby("player_id")[["gsae", "xga", "starter"]].sum().reindex(C.gids).fillna(0) for i in P}; fits = []
-    for p, K in GOA:
-        s = [gsums(PAIRS[i][0], p) for i in P]; own = np.concatenate([(x.gsae / (x.xga + K)).values for x in s]); Z = np.c_[np.ones(len(own)), np.concatenate([x.share.values - .4 for x in s])]
-        w = np.concatenate([next_[i].xga.values for i in P]); r = np.concatenate([(next_[i].gsae / next_[i].xga.clip(lower=1e-9)).values for i in P]) - own
-        c = np.linalg.solve(Z.T @ (Z * w[:, None]) + np.diag([1e-6, 20.]), Z.T @ (w * r)); fits.append(((w * (r - Z @ c) ** 2).sum(), p, K, *c.tolist()))
-    Q["goalie"] = min(fits)[1:]; A = b = 0
+    next_ = {i: after(C.gk, i).groupby("player_id")[["gsae", "xga", "starter"]].sum().reindex(C.gids).fillna(0) for i in P}; A = b = 0
     for i in P:
         y, h = next_[i], gsums(PAIRS[i][0], .5); k = ((y.xga > 0) & (h.gp > 0)).values; Z = np.c_[np.ones(k.sum()), h.share[k], gsums(PAIRS[i][0], .05).share[k], (h.age[k] - 28) / 5]
         A = A + Z.T @ Z; b = b + Z.T @ (y.starter[k] / (len(after(C.D, i).drop_duplicates(["game_id", "team_id"])) / 32)).values
@@ -385,6 +379,7 @@ def levels(Q, I, how="expected"):
         a = b = u = v = 0
         for i in I: y = after(C.sk[C.sk.G == g], i); k = y.player_id.isin(C.ids[f(i, R[i])]); n = y.pd - y.pt; a, b, u, v = a + n[k].sum(), b + y.toi_sec[k].sum() / 3600, u + n.sum(), v + y.toi_sec.sum() / 3600
         o[g] = dict(off=ev[g][0], dfn=ev[g][1], pp=pp[g][0], pk=pk[g][1], pen=float(a / b - u / v), se=float(np.hypot(*ev[g][2:4])), hours=ev[g][4])
+    if how == "expected": o["G"] = dict(zip(("gk", "se"), GS.spare())); return o   # from 2008-09 to 2020-21, long before any test
     a = b = 0
     for i in I:
         y = after(C.gk, i).groupby("player_id")[["gsae", "xga", "starter"]].sum().reindex(C.gids).fillna(0); h = goalies(PAIRS[i][0], Q); v = (y.starter if how == "used" else h.share * (h.seen > 0)).values; k = (y.xga > 0).values
@@ -406,7 +401,7 @@ def season_value(on, Q, win, zero=None, cov=False):
         fv = np.zeros(len(r)); pn = np.zeros(len(r))
         for g in "FD": phi, K = Q["fin"][g]; s = sums(on, phi); fv = np.where(r.G == g, 1 / (s.ixg + K), fv); e = sums(on, BOX); pn = np.where(r.G == g, 3600 * sum(C.sk[c][C.sk.G == g].sum() / C.sk.toi_sec[C.sk.G == g].sum() / (e.toi_sec / 3600 + Q["K"][g][c] / 60) for c in ("pt", "pd")), pn)
         o["var"] = gm ** 2 * (Q["widen"] * (r.ev ** 2 * (r.v_off + r.v_dfn + 2 * r.c_ev + fv * (r.ix * Q["touch"]["ev"][0]) ** 2) + r.pp ** 2 * r.v_ppo + r.pk ** 2 * r.v_pkd + (r.toi * pv) ** 2 * pn) + r.ev ** 2 * np.where(r.G == "F", z["F"]["se"], z["D"]["se"]) ** 2)
-    q = goalies(on, Q); gm = 82 * q.share; g = pd.DataFrame(dict(G="G", games=gm, goaltending=gm * XG60 * q.gk, base=-gm * XG60 * z["G"]["gk"], seen=q.seen), index=q.index)
+    q = goalies(on, Q); gm = 82 * q.share; g = pd.DataFrame(dict(G="G", games=gm, goaltending=gm * XG60 * q.gk, base=-gm * XG60 * z["G"]["gk"], seen=q.seen, form=q.form), index=q.index)
     if cov: g["var"] = (gm * XG60) ** 2 * (q.v_gk + z["G"]["se"] ** 2)
     o = pd.concat([o, g]).fillna(0); o["goals"] = o[PARTS].sum(axis=1); o["war"] = (o.goals + o.base) * win; return o
 

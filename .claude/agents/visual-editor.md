@@ -22,6 +22,9 @@ the feed, on a phone, without zooming? Most of our readers see a graphic at abou
   Eric `compare_x.png` (before and after at true feed size), then record his answer with `visual.loop verdict`.
   Read LOOP.md first: don't re-propose something Eric dropped, and don't call a change better unless its score rose.
 
+## Design plugin (Dec 27 2026)
+On every new or changed graphic, after the audit, run the `design:design-critique` and `design:accessibility-review` skills (Skill tool) on the rendered PNG and report only what you would change. Eric's design rules, approved layouts and audit sizes win over any suggestion: an approved layout is not reopened, and a suggested bar or pie chart is ignored. If the skills are not there, say so and finish the audit.
+
 ## Hands to
 The Art Director (design calls, brand) and the Desk Editor (wiring a variant into a desk's run). Nothing you make posts
 on its own: a new format or a change to what posts goes to Eric with before and after renders first.

@@ -1,8 +1,8 @@
 [
  {
+  "no": "G-001",
   "id": "nhl-standings",
   "name": "NHL Standings vs 3-2-1",
-  "group": "NHL",
   "state": "live",
   "what": "Daily standings with official points beside a 3-2-1 points system.",
   "script": "build.py",
@@ -12,12 +12,15 @@
    3000
   ],
   "locked": true,
-  "latest_seen": "graphics/standings/nhl_321_2026-12-21.png"
+  "latest_seen": "graphics/standings/nhl_321_2026-12-21.png",
+  "type": "G",
+  "sport": "NHL",
+  "owner": "NHL Desk Editor"
  },
  {
+  "no": "G-002",
   "id": "nhl-tonight",
   "name": "NHL Tonight",
-  "group": "NHL",
   "state": "live",
   "what": "Every NHL game tonight: modeled winner, a callout for both teams, goalies and six numbers. One layout for both leagues (tonight_page.py). Approved Dec 22 2026.",
   "script": "tonight.py",
@@ -27,12 +30,15 @@
    3000
   ],
   "locked": true,
-  "latest_seen": "graphics/tonight/tonight_2026-12-21.png"
+  "latest_seen": "graphics/tonight/tonight_2026-12-21.png",
+  "type": "G",
+  "sport": "NHL",
+  "owner": "NHL Desk Editor"
  },
  {
+  "no": "G-003",
   "id": "nhl-recap",
   "name": "NHL Game Recap",
-  "group": "NHL",
   "state": "live",
   "what": "One 8.5 x 11 page per final: how it swung, Deserve to win grid, shot rink, team chances, every shot, three stars, goaltenders. Layout approved Dec 22 2026. Saved for every game; the four cards post.",
   "script": "nhl/game/recap.py",
@@ -42,12 +48,15 @@
    3106
   ],
   "locked": true,
-  "latest_seen": "graphics/nhl/recaps/2026-12-20/2026020580.png"
+  "latest_seen": "graphics/nhl/recaps/2026-12-20/2026020580.png",
+  "type": "G",
+  "sport": "NHL",
+  "owner": "NHL Desk Editor"
  },
  {
+  "no": "G-004",
   "id": "nhl-recap-card-1",
   "name": "NHL Recap Card 1: Deserve to Win",
-  "group": "NHL",
   "state": "live",
   "what": "Percentage and the grid of simulated scores, real final boxed.",
   "script": "visual/phone/nhl_recap_cards.py",
@@ -57,12 +66,15 @@
    1440
   ],
   "locked": true,
-  "latest_seen": "project files"
+  "latest_seen": "project files",
+  "type": "G",
+  "sport": "NHL",
+  "owner": "NHL Desk Editor"
  },
  {
+  "no": "G-005",
   "id": "nhl-recap-card-2",
   "name": "NHL Recap Card 2: Where They Scored",
-  "group": "NHL",
   "state": "live",
   "what": "Rink map and every goal with distance and chance.",
   "script": "visual/phone/nhl_recap_cards.py",
@@ -72,12 +84,15 @@
    1440
   ],
   "locked": true,
-  "latest_seen": "project files"
+  "latest_seen": "project files",
+  "type": "G",
+  "sport": "NHL",
+  "owner": "NHL Desk Editor"
  },
  {
+  "no": "G-006",
   "id": "nhl-recap-card-3",
   "name": "NHL Recap Card 3: The Chances",
-  "group": "NHL",
   "state": "live",
   "what": "Eleven team numbers, each with one comparison.",
   "script": "visual/phone/nhl_recap_cards.py",
@@ -87,12 +102,15 @@
    1440
   ],
   "locked": true,
-  "latest_seen": "project files"
+  "latest_seen": "project files",
+  "type": "G",
+  "sport": "NHL",
+  "owner": "NHL Desk Editor"
  },
  {
+  "no": "G-007",
   "id": "nhl-recap-card-4",
   "name": "NHL Recap Card 4: Every Shot in Order",
-  "group": "NHL",
   "state": "live",
   "what": "Shots by period, then score and win chance after each goal.",
   "script": "visual/phone/nhl_recap_cards.py",
@@ -102,12 +120,15 @@
    1440
   ],
   "locked": true,
-  "latest_seen": "project files"
+  "latest_seen": "project files",
+  "type": "G",
+  "sport": "NHL",
+  "owner": "NHL Desk Editor"
  },
  {
+  "no": "G-008",
   "id": "nhl-preview-pick",
   "name": "NHL Preview 1: The Pick",
-  "group": "NHL",
   "state": "live",
   "what": "Modeled winner, win chance, the three most likely finals with chances, and every final per 100 simulated games.",
   "script": "visual/phone/nhl_preview_cards.py",
@@ -117,12 +138,15 @@
    1350
   ],
   "locked": true,
-  "latest_seen": "project files"
+  "latest_seen": "project files",
+  "type": "G",
+  "sport": "NHL",
+  "owner": "NHL Desk Editor"
  },
  {
+  "no": "G-009",
   "id": "nhl-preview-little",
   "name": "NHL Preview 2: Little Things",
-  "group": "NHL",
   "state": "live",
   "what": "Eight habits that tell this game's story, with league ranks.",
   "script": "visual/phone/nhl_preview_cards.py",
@@ -132,12 +156,15 @@
    1350
   ],
   "locked": true,
-  "latest_seen": "project files"
+  "latest_seen": "project files",
+  "type": "G",
+  "sport": "NHL",
+  "owner": "NHL Desk Editor"
  },
  {
+  "no": "G-010",
   "id": "nhl-preview-ladder",
   "name": "NHL Preview 3: Where They Rank",
-  "group": "NHL",
   "state": "live",
   "what": "League rank for seven stats, with the number and last-10 arrow.",
   "script": "visual/phone/nhl_preview_cards.py",
@@ -147,12 +174,15 @@
    1350
   ],
   "locked": true,
-  "latest_seen": "project files"
+  "latest_seen": "project files",
+  "type": "G",
+  "sport": "NHL",
+  "owner": "NHL Desk Editor"
  },
  {
+  "no": "G-011",
   "id": "nhl-preview-goalies",
   "name": "NHL Preview 4: The Goalies",
-  "group": "NHL",
   "state": "live",
   "what": "Goals saved against an average goalie, start by start, plus four season numbers.",
   "script": "visual/phone/nhl_preview_cards.py",
@@ -162,12 +192,15 @@
    1350
   ],
   "locked": true,
-  "latest_seen": "project files"
+  "latest_seen": "project files",
+  "type": "G",
+  "sport": "NHL",
+  "owner": "NHL Desk Editor"
  },
  {
+  "no": "G-012",
   "id": "nhl-preview-special",
   "name": "NHL Preview: Special Teams",
-  "group": "NHL",
   "state": "retired",
   "what": "Power play against penalty kill for both teams.",
   "script": "visual/phone/nhl_preview_xg.py",
@@ -177,12 +210,15 @@
    1350
   ],
   "locked": false,
-  "latest_seen": "project files"
+  "latest_seen": "project files",
+  "type": "G",
+  "sport": "NHL",
+  "owner": "NHL Desk Editor"
  },
  {
+  "no": "G-013",
   "id": "nhl-roundup",
   "name": "NHL Roundup",
-  "group": "NHL",
   "state": "not posting",
   "what": "The pick for each of the rest of the night's games. Left out by Eric Dec 22 2026.",
   "script": "visual/phone/nhl_roundup.py",
@@ -192,12 +228,15 @@
    1350
   ],
   "locked": false,
-  "latest_seen": "project files"
+  "latest_seen": "project files",
+  "type": "G",
+  "sport": "NHL",
+  "owner": "NHL Desk Editor"
  },
  {
+  "no": "G-014",
   "id": "nhl-deepdive-streak",
   "name": "Deep Dive: Streak",
-  "group": "NHL",
   "state": "on call",
   "what": "Goals and chances over a player's season (Brayden Point, Dec 12).",
   "script": "nhl/players/visuals.py",
@@ -207,12 +246,15 @@
    1606
   ],
   "locked": false,
-  "latest_seen": "project files"
+  "latest_seen": "project files",
+  "type": "G",
+  "sport": "NHL",
+  "owner": "Analyst"
  },
  {
+  "no": "G-015",
   "id": "nhl-deepdive-stats",
   "name": "Deep Dive: Stat Sheet",
-  "group": "NHL",
   "state": "on call",
   "what": "Player numbers with league rank and last 10.",
   "script": "nhl/players/visuals.py",
@@ -222,12 +264,15 @@
    2044
   ],
   "locked": false,
-  "latest_seen": "project files"
+  "latest_seen": "project files",
+  "type": "G",
+  "sport": "NHL",
+  "owner": "Analyst"
  },
  {
+  "no": "G-016",
   "id": "nhl-deepdive-engines",
   "name": "Deep Dive: Engines",
-  "group": "NHL",
   "state": "on call",
   "what": "What drives the player's scoring, in three charts.",
   "script": "nhl/players/visuals.py",
@@ -237,12 +282,15 @@
    1438
   ],
   "locked": false,
-  "latest_seen": "project files"
+  "latest_seen": "project files",
+  "type": "G",
+  "sport": "NHL",
+  "owner": "Analyst"
  },
  {
+  "no": "G-017",
   "id": "nhl-deepdive-shotmaps",
   "name": "Deep Dive: Shot Maps",
-  "group": "NHL",
   "state": "on call",
   "what": "Where the player shoots from, this season against last.",
   "script": "nhl/players/visuals.py",
@@ -252,12 +300,15 @@
    1880
   ],
   "locked": false,
-  "latest_seen": "project files"
+  "latest_seen": "project files",
+  "type": "G",
+  "sport": "NHL",
+  "owner": "Analyst"
  },
  {
+  "no": "G-018",
   "id": "nhl-deepdive-shotmix",
   "name": "Deep Dive: Shot Mix",
-  "group": "NHL",
   "state": "retired",
   "what": "Share of shots by type.",
   "script": "nhl/players/visuals.py",
@@ -267,12 +318,15 @@
    1438
   ],
   "locked": false,
-  "latest_seen": "project files"
+  "latest_seen": "project files",
+  "type": "G",
+  "sport": "NHL",
+  "owner": "Analyst"
  },
  {
+  "no": "G-019",
   "id": "nhl-deepdive-usage",
   "name": "Deep Dive: Usage",
-  "group": "NHL",
   "state": "on call",
   "what": "Linemates and ice time.",
   "script": "nhl/players/visuals.py",
@@ -282,12 +336,15 @@
    1574
   ],
   "locked": false,
-  "latest_seen": "project files"
+  "latest_seen": "project files",
+  "type": "G",
+  "sport": "NHL",
+  "owner": "Analyst"
  },
  {
+  "no": "G-020",
   "id": "nhl-team-card",
   "name": "NHL Team Card",
-  "group": "NHL",
   "state": "on call",
   "what": "One-page team profile made for the Substack NHL issue. Stays until the NHL East article (Dec 28 2026) settles its visuals.",
   "script": "",
@@ -297,12 +354,15 @@
    2426
   ],
   "locked": false,
-  "latest_seen": "project files"
+  "latest_seen": "project files",
+  "type": "G",
+  "sport": "NHL",
+  "owner": "NHL Desk Editor"
  },
  {
+  "no": "G-021",
   "id": "nhl-team-tide",
   "name": "NHL Team Tide",
-  "group": "NHL",
   "state": "on call",
   "what": "Goals against chances across a team's season.",
   "script": "",
@@ -312,12 +372,15 @@
    1840
   ],
   "locked": false,
-  "latest_seen": "project files"
+  "latest_seen": "project files",
+  "type": "G",
+  "sport": "NHL",
+  "owner": "NHL Desk Editor"
  },
  {
+  "no": "G-022",
   "id": "nhl-team-lines",
   "name": "NHL Team Lines",
-  "group": "NHL",
   "state": "on call",
   "what": "How each forward line does with each defense pair. Stays until the NHL East article (Dec 28 2026) settles its visuals.",
   "script": "",
@@ -327,12 +390,15 @@
    2510
   ],
   "locked": false,
-  "latest_seen": "project files"
+  "latest_seen": "project files",
+  "type": "G",
+  "sport": "NHL",
+  "owner": "NHL Desk Editor"
  },
  {
+  "no": "G-023",
   "id": "nhl-player-card",
   "name": "NHL Player Card",
-  "group": "NHL",
   "state": "on call",
   "what": "Player number, rank and last 10 on one card.",
   "script": "",
@@ -342,12 +408,15 @@
    2344
   ],
   "locked": false,
-  "latest_seen": "project files"
+  "latest_seen": "project files",
+  "type": "G",
+  "sport": "NHL",
+  "owner": "Analyst"
  },
  {
+  "no": "G-024",
   "id": "nhl-player-page-card",
   "name": "NHL Player Card, Full Page",
-  "group": "NHL",
   "state": "on call",
   "what": "One page on any player who has played this season: four stats with rank and last 10, running total by season, comparison strip, role from shift reports, contract table with the model's re-sign cost and the closest signed deal, every rink cell with goals by spot, shot type and area, year by year with two-color rank chips, last 10 games. Goalie and skater versions. Design waiting on Eric's OK.",
   "script": "nhl/players/card.py",
@@ -357,12 +426,15 @@
    3200
   ],
   "locked": false,
-  "latest_seen": "project files"
+  "latest_seen": "project files",
+  "type": "G",
+  "sport": "NHL",
+  "owner": "Analyst"
  },
  {
+  "no": "G-025",
   "id": "nhl-five-best-defense",
   "name": "NHL Five Best Defenses",
-  "group": "NHL",
   "state": "on call",
   "what": "One ranked table: the five best by modeled goals a game a defense should allow, with the stats behind the score and a short why for each team. Approved layout; a new date needs new write-ups.",
   "script": "nhl/rankings/cards.py",
@@ -372,12 +444,15 @@
    3000
   ],
   "locked": true,
-  "latest_seen": "project files"
+  "latest_seen": "project files",
+  "type": "G",
+  "sport": "NHL",
+  "owner": "NHL Desk Editor"
  },
  {
+  "no": "G-026",
   "id": "nhl-five-worst-defense",
   "name": "NHL Five Worst Defenses",
-  "group": "NHL",
   "state": "on call",
   "what": "One ranked table: the five worst by modeled goals a game a defense should allow, with the stats behind the score and a short why for each team. Approved layout; a new date needs new write-ups.",
   "script": "nhl/rankings/cards.py",
@@ -387,12 +462,15 @@
    3000
   ],
   "locked": true,
-  "latest_seen": "project files"
+  "latest_seen": "project files",
+  "type": "G",
+  "sport": "NHL",
+  "owner": "NHL Desk Editor"
  },
  {
+  "no": "G-027",
   "id": "nhl-five-best-offense",
   "name": "NHL Five Best Offenses",
-  "group": "NHL",
   "state": "on call",
   "what": "One ranked table: the five best by modeled goals a game an offense should score, with the stats behind the score and a short why for each team. Approved layout; a new date needs new write-ups.",
   "script": "nhl/rankings/cards.py",
@@ -402,12 +480,15 @@
    3000
   ],
   "locked": true,
-  "latest_seen": "project files"
+  "latest_seen": "project files",
+  "type": "G",
+  "sport": "NHL",
+  "owner": "NHL Desk Editor"
  },
  {
+  "no": "G-028",
   "id": "nhl-five-worst-offense",
   "name": "NHL Five Worst Offenses",
-  "group": "NHL",
   "state": "on call",
   "what": "One ranked table: the five worst by modeled goals a game an offense should score, with the stats behind the score and a short why for each team. Approved layout; a new date needs new write-ups.",
   "script": "nhl/rankings/cards.py",
@@ -417,12 +498,15 @@
    3000
   ],
   "locked": true,
-  "latest_seen": "project files"
+  "latest_seen": "project files",
+  "type": "G",
+  "sport": "NHL",
+  "owner": "NHL Desk Editor"
  },
  {
+  "no": "G-029",
   "id": "nhl-five-best-special",
   "name": "NHL Five Best Special Teams",
-  "group": "NHL",
   "state": "on call",
   "what": "One ranked table: the five best by modeled power play and penalty kill goals over 82 games against average, with the stats behind the score and a short why for each team. Approved layout; a new date needs new write-ups.",
   "script": "nhl/rankings/cards.py",
@@ -432,12 +516,15 @@
    3000
   ],
   "locked": true,
-  "latest_seen": "project files"
+  "latest_seen": "project files",
+  "type": "G",
+  "sport": "NHL",
+  "owner": "NHL Desk Editor"
  },
  {
+  "no": "G-030",
   "id": "nhl-five-worst-special",
   "name": "NHL Five Worst Special Teams",
-  "group": "NHL",
   "state": "on call",
   "what": "One ranked table: the five worst by modeled power play and penalty kill goals over 82 games against average, with the stats behind the score and a short why for each team. Approved layout; a new date needs new write-ups.",
   "script": "nhl/rankings/cards.py",
@@ -447,12 +534,15 @@
    3000
   ],
   "locked": true,
-  "latest_seen": "project files"
+  "latest_seen": "project files",
+  "type": "G",
+  "sport": "NHL",
+  "owner": "NHL Desk Editor"
  },
  {
+  "no": "G-031",
   "id": "nba-standings",
   "name": "NBA Standings",
-  "group": "NBA",
   "state": "live",
   "what": "Daily standings with projected records and the top performances.",
   "script": "nba/standings.py",
@@ -462,12 +552,15 @@
    3000
   ],
   "locked": true,
-  "latest_seen": "graphics/nba/standings/nba_standings_2026-12-21.png"
+  "latest_seen": "graphics/nba/standings/nba_standings_2026-12-21.png",
+  "type": "G",
+  "sport": "NBA",
+  "owner": "NBA Desk Editor"
  },
  {
+  "no": "G-032",
   "id": "nba-tonight",
   "name": "NBA Tonight",
-  "group": "NBA",
   "state": "live",
   "what": "Every NBA game tonight: modeled winner, a callout for both teams, who is out and six numbers. One layout for both leagues (tonight_page.py). Approved Dec 22 2026.",
   "script": "nba/tonight.py",
@@ -477,12 +570,15 @@
    3000
   ],
   "locked": true,
-  "latest_seen": "graphics/nba/tonight/nba_tonight_2026-12-21.png"
+  "latest_seen": "graphics/nba/tonight/nba_tonight_2026-12-21.png",
+  "type": "G",
+  "sport": "NBA",
+  "owner": "NBA Desk Editor"
  },
  {
+  "no": "G-033",
   "id": "nba-recap",
   "name": "NBA Game Recap",
-  "group": "NBA",
   "state": "live",
   "what": "One page per final: swings, Deserved to win, how rare the game was, court heatmap and rotation. Saved for every game; the four cards post.",
   "script": "nba/recap.py",
@@ -492,12 +588,15 @@
    3000
   ],
   "locked": true,
-  "latest_seen": "graphics/nba/2026-12-20/NBA Recap OKC at ATL.png"
+  "latest_seen": "graphics/nba/2026-12-20/NBA Recap OKC at ATL.png",
+  "type": "G",
+  "sport": "NBA",
+  "owner": "NBA Desk Editor"
  },
  {
+  "no": "G-034",
   "id": "nba-recap-card-1",
   "name": "NBA Recap Card 1: Score and Story",
-  "group": "NBA",
   "state": "live",
   "what": "Score, story, win chance, Deserved to win and best games.",
   "script": "visual/phone/nba_recap_cards.py",
@@ -507,12 +606,15 @@
    1440
   ],
   "locked": true,
-  "latest_seen": "project files"
+  "latest_seen": "project files",
+  "type": "G",
+  "sport": "NBA",
+  "owner": "NBA Desk Editor"
  },
  {
+  "no": "G-035",
   "id": "nba-recap-card-2",
   "name": "NBA Recap Card 2: Where the Points Came From",
-  "group": "NBA",
   "state": "live",
   "what": "Court map and points by zone.",
   "script": "visual/phone/nba_recap_cards.py",
@@ -522,12 +624,15 @@
    1440
   ],
   "locked": true,
-  "latest_seen": "project files"
+  "latest_seen": "project files",
+  "type": "G",
+  "sport": "NBA",
+  "owner": "NBA Desk Editor"
  },
  {
+  "no": "G-036",
   "id": "nba-recap-card-3",
   "name": "NBA Recap Card 3: Biggest Swings",
-  "group": "NBA",
   "state": "live",
   "what": "Win chance chart and the four plays that moved it most.",
   "script": "visual/phone/nba_recap_cards.py",
@@ -537,12 +642,15 @@
    1440
   ],
   "locked": true,
-  "latest_seen": "project files"
+  "latest_seen": "project files",
+  "type": "G",
+  "sport": "NBA",
+  "owner": "NBA Desk Editor"
  },
  {
+  "no": "G-037",
   "id": "nba-recap-card-4",
   "name": "NBA Recap Card 4: Deserved to Win",
-  "group": "NBA",
   "state": "live",
   "what": "Replay curve, expected points and shooting swing.",
   "script": "visual/phone/nba_recap_cards.py",
@@ -552,12 +660,15 @@
    1440
   ],
   "locked": true,
-  "latest_seen": "project files"
+  "latest_seen": "project files",
+  "type": "G",
+  "sport": "NBA",
+  "owner": "NBA Desk Editor"
  },
  {
+  "no": "G-038",
   "id": "nfl-standings",
   "name": "NFL Standings",
-  "group": "NFL",
   "state": "live",
   "what": "Tuesday standings, projected records and Super Bowl odds.",
   "script": "nfl/weekly.py",
@@ -567,12 +678,15 @@
    3000
   ],
   "locked": true,
-  "latest_seen": "graphics/nfl/weekly/nfl_standings_2026-12-15.png"
+  "latest_seen": "graphics/nfl/weekly/nfl_standings_2026-12-15.png",
+  "type": "G",
+  "sport": "NFL",
+  "owner": "NFL Desk Editor"
  },
  {
+  "no": "G-039",
   "id": "nfl-schedule",
   "name": "NFL Weekly Preview, page 1",
-  "group": "NFL",
   "state": "live",
   "what": "Wednesday slate with the model pick, your pick and the line. Website only since Dec 23 2026; the post uses the phone cards.",
   "script": "nfl/weekly.py",
@@ -582,12 +696,15 @@
    3600
   ],
   "locked": true,
-  "latest_seen": "graphics/nfl/weekly/nfl_schedule_2026-12-16.png"
+  "latest_seen": "graphics/nfl/weekly/nfl_schedule_2026-12-16.png",
+  "type": "G",
+  "sport": "NFL",
+  "owner": "NFL Desk Editor"
  },
  {
+  "no": "G-040",
   "id": "nfl-schedule-2",
   "name": "NFL Weekly Preview, page 2",
-  "group": "NFL",
   "state": "live",
   "what": "Second half of the Wednesday slate. Website only since Dec 23 2026; the post uses the phone cards.",
   "script": "nfl/weekly.py",
@@ -597,12 +714,15 @@
    3600
   ],
   "locked": true,
-  "latest_seen": "graphics/nfl/weekly/nfl_schedule_2026-12-16_2.png"
+  "latest_seen": "graphics/nfl/weekly/nfl_schedule_2026-12-16_2.png",
+  "type": "G",
+  "sport": "NFL",
+  "owner": "NFL Desk Editor"
  },
  {
+  "no": "G-041",
   "id": "nfl-schedule-phone-gotw",
   "name": "NFL Schedule Card 1: Game of the Week",
-  "group": "NFL",
   "state": "live",
   "what": "Matchup, modeled winner, final score, what a win or loss is worth, and four season stats with NFL rank.",
   "script": "visual/phone/nfl_week.py",
@@ -612,12 +732,15 @@
    1440
   ],
   "locked": true,
-  "latest_seen": "project files"
+  "latest_seen": "project files",
+  "type": "G",
+  "sport": "NFL",
+  "owner": "NFL Desk Editor"
  },
  {
+  "no": "G-042",
   "id": "nfl-schedule-phone-games",
   "name": "NFL Schedule Cards 2 and 3: Every Game",
-  "group": "NFL",
   "state": "live",
   "what": "Kickoff, modeled winner with win chance, and final score for the whole week, half on each card.",
   "script": "visual/phone/nfl_week.py",
@@ -627,12 +750,15 @@
    1440
   ],
   "locked": true,
-  "latest_seen": "project files"
+  "latest_seen": "project files",
+  "type": "G",
+  "sport": "NFL",
+  "owner": "NFL Desk Editor"
  },
  {
+  "no": "G-043",
   "id": "nfl-schedule-phone-need",
   "name": "NFL Schedule Card 4: Who Needs It Most",
-  "group": "NFL",
   "state": "live",
   "what": "The teams whose playoff chance moves most this week: now, with a win, with a loss.",
   "script": "visual/phone/nfl_week.py",
@@ -642,12 +768,15 @@
    1440
   ],
   "locked": true,
-  "latest_seen": "project files"
+  "latest_seen": "project files",
+  "type": "G",
+  "sport": "NFL",
+  "owner": "NFL Desk Editor"
  },
  {
+  "no": "G-044",
   "id": "nfl-scenarios",
   "name": "NFL Playoff Scenarios",
-  "group": "NFL",
   "state": "retired",
   "what": "What each team needs to clinch, in text.",
   "script": "nfl/weekly.py",
@@ -657,12 +786,15 @@
    1696
   ],
   "locked": false,
-  "latest_seen": "project files"
+  "latest_seen": "project files",
+  "type": "G",
+  "sport": "NFL",
+  "owner": "NFL Desk Editor"
  },
  {
+  "no": "G-045",
   "id": "nfl-preview",
   "name": "NFL Game Preview",
-  "group": "NFL",
   "state": "live",
   "what": "Full page for one game: picks, radars, score grid and stakes.",
   "script": "nfl/game_preview.py",
@@ -672,12 +804,15 @@
    3106
   ],
   "locked": true,
-  "latest_seen": "graphics/nfl/2026-12-21/2026_15_NE_KC_preview.png"
+  "latest_seen": "graphics/nfl/2026-12-21/2026_15_NE_KC_preview.png",
+  "type": "G",
+  "sport": "NFL",
+  "owner": "NFL Desk Editor"
  },
  {
+  "no": "G-046",
   "id": "nfl-recap",
   "name": "NFL Game Recap",
-  "group": "NFL",
   "state": "live",
   "what": "One page per final: win chance, Deserve to win, every drive, rarity, matchups and who won it.",
   "script": "nfl/recap.py",
@@ -687,12 +822,15 @@
    3106
   ],
   "locked": true,
-  "latest_seen": "graphics/nfl/2026-12-20/NFL Recap DET at MIN.png"
+  "latest_seen": "graphics/nfl/2026-12-20/NFL Recap DET at MIN.png",
+  "type": "G",
+  "sport": "NFL",
+  "owner": "NFL Desk Editor"
  },
  {
+  "no": "G-047",
   "id": "nfl-scorecard",
   "name": "Model vs Eric: The Scorecard",
-  "group": "NFL",
   "state": "live",
   "what": "The week's finals with both score picks graded on the winner and the spread.",
   "script": "nfl/scorecard.py",
@@ -702,12 +840,15 @@
    2700
   ],
   "locked": true,
-  "latest_seen": "graphics/nfl/2026-12-22/2026_15_scorecard.png"
+  "latest_seen": "graphics/nfl/2026-12-22/2026_15_scorecard.png",
+  "type": "G",
+  "sport": "NFL",
+  "owner": "NFL Desk Editor"
  },
  {
+  "no": "G-048",
   "id": "nfl-equation",
   "name": "The Eric Equation",
-  "group": "NFL",
   "state": "not posting",
   "what": "Your pick against the model pick after each NFL game.",
   "script": "nfl/eric_strip.py",
@@ -717,12 +858,15 @@
    1040
   ],
   "locked": false,
-  "latest_seen": "graphics/nfl/2026-12-20/NFL Eric Equation DET at MIN.png"
+  "latest_seen": "graphics/nfl/2026-12-20/NFL Eric Equation DET at MIN.png",
+  "type": "G",
+  "sport": "NFL",
+  "owner": "NFL Desk Editor"
  },
  {
+  "no": "G-049",
   "id": "nfl-halftime",
   "name": "NFL Halftime Review",
-  "group": "NFL",
   "state": "shelved",
   "what": "Bears at Bills at the half, Dec 19.",
   "script": "",
@@ -732,12 +876,15 @@
    3106
   ],
   "locked": false,
-  "latest_seen": "project files"
+  "latest_seen": "project files",
+  "type": "G",
+  "sport": "NFL",
+  "owner": "NFL Desk Editor"
  },
  {
+  "no": "G-050",
   "id": "nfl-howtheyplay",
   "name": "NFL How They Play",
-  "group": "NFL",
   "state": "shelved",
   "what": "Bears and Bills by quarter and score, Dec 19.",
   "script": "",
@@ -747,12 +894,15 @@
    4078
   ],
   "locked": false,
-  "latest_seen": "project files"
+  "latest_seen": "project files",
+  "type": "G",
+  "sport": "NFL",
+  "owner": "NFL Desk Editor"
  },
  {
+  "no": "G-051",
   "id": "nfl-denver",
   "name": "Denver Close Games",
-  "group": "NFL",
   "state": "one-off",
   "what": "One claim, one line chart, one reason: Denver is 11-3 and its scoring says 8-6. Not a series (Eric, Dec 22 2026).",
   "script": "",
@@ -762,12 +912,15 @@
    2640
   ],
   "locked": false,
-  "latest_seen": "project files"
+  "latest_seen": "project files",
+  "type": "G",
+  "sport": "NFL",
+  "owner": "NFL Desk Editor"
  },
  {
+  "no": "G-052",
   "id": "sub-rankings",
   "name": "NFL Power Rankings",
-  "group": "NFL",
   "state": "substack",
   "what": "All 32 teams ranked, from issue 1.",
   "script": "",
@@ -777,12 +930,15 @@
    3698
   ],
   "locked": false,
-  "latest_seen": "project files"
+  "latest_seen": "project files",
+  "type": "G",
+  "sport": "NFL",
+  "owner": "Editor-in-Chief"
  },
  {
+  "no": "G-053",
   "id": "sub-teamcard",
   "name": "NFL Team Card",
-  "group": "NFL",
   "state": "substack",
   "what": "One strip per team, 32 in the set.",
   "script": "",
@@ -792,12 +948,15 @@
    1018
   ],
   "locked": false,
-  "latest_seen": "project files"
+  "latest_seen": "project files",
+  "type": "G",
+  "sport": "NFL",
+  "owner": "Editor-in-Chief"
  },
  {
+  "no": "G-054",
   "id": "sub-luck",
   "name": "NFL Luck Ledger",
-  "group": "NFL",
   "state": "substack",
   "what": "Teams whose record and play disagree.",
   "script": "",
@@ -807,12 +966,15 @@
    1624
   ],
   "locked": false,
-  "latest_seen": "project files"
+  "latest_seen": "project files",
+  "type": "G",
+  "sport": "NFL",
+  "owner": "Editor-in-Chief"
  },
  {
+  "no": "G-055",
   "id": "sub-denver",
   "name": "Denver Game by Game",
-  "group": "NFL",
   "state": "substack",
   "what": "Every Broncos game with margin and win chance.",
   "script": "",
@@ -822,12 +984,15 @@
    1870
   ],
   "locked": false,
-  "latest_seen": "project files"
+  "latest_seen": "project files",
+  "type": "G",
+  "sport": "NFL",
+  "owner": "Editor-in-Chief"
  },
  {
+  "no": "G-056",
   "id": "calib-nhl",
   "name": "NHL Calibration",
-  "group": "NHL",
   "state": "on call",
   "what": "Did teams we gave 60% win 60% of the time?",
   "script": "",
@@ -837,12 +1002,15 @@
    3000
   ],
   "locked": false,
-  "latest_seen": "project files"
+  "latest_seen": "project files",
+  "type": "G",
+  "sport": "NHL",
+  "owner": "Statistician"
  },
  {
+  "no": "G-057",
   "id": "calib-nba",
   "name": "NBA Calibration",
-  "group": "NBA",
   "state": "on call",
   "what": "Same check for the NBA model.",
   "script": "",
@@ -852,12 +1020,15 @@
    3000
   ],
   "locked": false,
-  "latest_seen": "project files"
+  "latest_seen": "project files",
+  "type": "G",
+  "sport": "NBA",
+  "owner": "Statistician"
  },
  {
+  "no": "G-058",
   "id": "calib-nfl",
   "name": "NFL Calibration",
-  "group": "NFL",
   "state": "on call",
   "what": "Same check for the NFL model.",
   "script": "",
@@ -867,12 +1038,15 @@
    3000
   ],
   "locked": false,
-  "latest_seen": "project files"
+  "latest_seen": "project files",
+  "type": "G",
+  "sport": "NFL",
+  "owner": "Statistician"
  },
  {
+  "no": "G-059",
   "id": "armynavy",
   "name": "Army-Navy Preview",
-  "group": "Other",
   "state": "archived",
   "what": "One-page preview for your colleagues, Dec 12.",
   "script": "",
@@ -882,252 +1056,15 @@
    3300
   ],
   "locked": false,
-  "latest_seen": "project files"
+  "latest_seen": "project files",
+  "type": "G",
+  "sport": "All",
+  "owner": "Art Director"
  },
  {
-  "id": "brand-icon",
-  "name": "Profile Icon",
-  "group": "Brand and merch",
-  "state": "live",
-  "what": "Lens mark used as the avatar.",
-  "script": "brand.py",
-  "runs": "by hand",
-  "size": [
-   1000,
-   1000
-  ],
-  "locked": false,
-  "latest_seen": "assets/brand/profile-icon.png"
- },
- {
-  "id": "brand-xheader",
-  "name": "X Header",
-  "group": "Brand and merch",
-  "state": "live",
-  "what": "Banner on the X profile: cream, the logo and wordmark, NHL, NFL and NBA marks.",
-  "script": "assets/brand/make_x_header.py",
-  "runs": "by hand",
-  "size": [
-   3000,
-   1000
-  ],
-  "locked": false,
-  "latest_seen": "assets/brand/x-header.png"
- },
- {
-  "id": "brand-subbanner",
-  "name": "Substack Banner",
-  "group": "Brand and merch",
-  "state": "live",
-  "what": "Banner on the Substack page.",
-  "script": "",
-  "runs": "",
-  "size": [
-   2200,
-   440
-  ],
-  "locked": false,
-  "latest_seen": "project files"
- },
- {
-  "id": "brand-sublogo",
-  "name": "Substack Logo",
-  "group": "Brand and merch",
-  "state": "live",
-  "what": "Square logo on Substack.",
-  "script": "",
-  "runs": "",
-  "size": [
-   1024,
-   1024
-  ],
-  "locked": false,
-  "latest_seen": "project files"
- },
- {
-  "id": "brand-og",
-  "name": "Link Preview Card",
-  "group": "Brand and merch",
-  "state": "site",
-  "what": "The image that shows when someone shares a site link: cream, same lockup as the X header, NHL, NFL and NBA marks.",
-  "script": "",
-  "runs": "",
-  "size": [
-   1200,
-   630
-  ],
-  "locked": false,
-  "latest_seen": "site/public/og-default.png"
- },
- {
-  "id": "site-nhl-today",
-  "name": "Site: NHL Home",
-  "group": "NHL",
-  "state": "site",
-  "what": "Tonight's NHL games on the private site.",
-  "script": "site/public/app/",
-  "runs": "site-live.yml",
-  "size": [
-   1280,
-   1588
-  ],
-  "locked": false,
-  "latest_seen": "project files"
- },
- {
-  "id": "site-nhl-standings",
-  "name": "Site: NHL Standings",
-  "group": "NHL",
-  "state": "site",
-  "what": "Interactive standings.",
-  "script": "site/public/app/",
-  "runs": "site-live.yml",
-  "size": [
-   1280,
-   5479
-  ],
-  "locked": false,
-  "latest_seen": "project files"
- },
- {
-  "id": "site-nhl-game",
-  "name": "Site: NHL Game",
-  "group": "NHL",
-  "state": "site",
-  "what": "Full game page.",
-  "script": "site/public/app/",
-  "runs": "site-live.yml",
-  "size": [
-   1280,
-   7138
-  ],
-  "locked": false,
-  "latest_seen": "project files"
- },
- {
-  "id": "site-nhl-team",
-  "name": "Site: NHL Team",
-  "group": "NHL",
-  "state": "site",
-  "what": "Season page for each team.",
-  "script": "site/public/app/",
-  "runs": "site-live.yml",
-  "size": [
-   1280,
-   7976
-  ],
-  "locked": false,
-  "latest_seen": "project files"
- },
- {
-  "id": "site-nba-game",
-  "name": "Site: NBA Game",
-  "group": "NBA",
-  "state": "site",
-  "what": "Full game page.",
-  "script": "site/public/app/",
-  "runs": "site-live.yml",
-  "size": [
-   1280,
-   5618
-  ],
-  "locked": false,
-  "latest_seen": "project files"
- },
- {
-  "id": "site-nba-standings",
-  "name": "Site: NBA Standings",
-  "group": "NBA",
-  "state": "site",
-  "what": "Interactive standings.",
-  "script": "site/public/app/",
-  "runs": "site-live.yml",
-  "size": [
-   1280,
-   4228
-  ],
-  "locked": false,
-  "latest_seen": "project files"
- },
- {
-  "id": "site-nfl-game",
-  "name": "Site: NFL Game",
-  "group": "NFL",
-  "state": "site",
-  "what": "Full game page.",
-  "script": "site/public/app/",
-  "runs": "site-live.yml",
-  "size": [
-   1280,
-   6638
-  ],
-  "locked": false,
-  "latest_seen": "project files"
- },
- {
-  "id": "site-nfl-preview",
-  "name": "Site: NFL Preview",
-  "group": "NFL",
-  "state": "site",
-  "what": "Game preview page.",
-  "script": "site/public/app/",
-  "runs": "site-live.yml",
-  "size": [
-   1280,
-   5050
-  ],
-  "locked": false,
-  "latest_seen": "project files"
- },
- {
-  "id": "site-nfl-standings",
-  "name": "Site: NFL Standings",
-  "group": "NFL",
-  "state": "site",
-  "what": "Interactive standings and logo scatter.",
-  "script": "site/public/app/",
-  "runs": "site-live.yml",
-  "size": [
-   1280,
-   5232
-  ],
-  "locked": false,
-  "latest_seen": "project files"
- },
- {
-  "id": "site-nfl-today",
-  "name": "Site: NFL Home",
-  "group": "NFL",
-  "state": "site",
-  "what": "This week's NFL games.",
-  "script": "site/public/app/",
-  "runs": "site-live.yml",
-  "size": [
-   1280,
-   2610
-  ],
-  "locked": false,
-  "latest_seen": "project files"
- },
- {
-  "id": "site-model",
-  "name": "Site: Model Page",
-  "group": "Other",
-  "state": "site",
-  "what": "How the expected goals model works.",
-  "script": "site/public/app/",
-  "runs": "site-live.yml",
-  "size": [
-   1280,
-   16293
-  ],
-  "locked": false,
-  "latest_seen": "project files"
- },
- {
+  "no": "G-060",
   "id": "phone-nhl-preview-1",
   "name": "NHL Phone Preview 1",
-  "group": "NHL",
   "state": "phone test",
   "what": "Phone-size card, 1080 x 1350. Phone reading score 66 of 100.",
   "script": "visual/phone/nhl_preview.py",
@@ -1137,12 +1074,15 @@
    1350
   ],
   "locked": false,
-  "latest_seen": "project files"
+  "latest_seen": "project files",
+  "type": "G",
+  "sport": "NHL",
+  "owner": "NHL Desk Editor"
  },
  {
+  "no": "G-061",
   "id": "phone-nhl-preview-2",
   "name": "NHL Phone Preview 2",
-  "group": "NHL",
   "state": "phone test",
   "what": "Phone-size card, 1080 x 1350. Phone reading score 71 of 100.",
   "script": "visual/phone/nhl_preview.py",
@@ -1152,12 +1092,15 @@
    1350
   ],
   "locked": false,
-  "latest_seen": "project files"
+  "latest_seen": "project files",
+  "type": "G",
+  "sport": "NHL",
+  "owner": "NHL Desk Editor"
  },
  {
+  "no": "G-062",
   "id": "phone-nhl-recap-1",
   "name": "NHL Phone Recap 1",
-  "group": "NHL",
   "state": "phone test",
   "what": "Phone-size card, 1080 x 1350. Phone reading score 86 of 100.",
   "script": "",
@@ -1167,12 +1110,15 @@
    1350
   ],
   "locked": false,
-  "latest_seen": "project files"
+  "latest_seen": "project files",
+  "type": "G",
+  "sport": "NHL",
+  "owner": "NHL Desk Editor"
  },
  {
+  "no": "G-063",
   "id": "phone-nhl-recap-2",
   "name": "NHL Phone Recap 2",
-  "group": "NHL",
   "state": "phone test",
   "what": "Phone-size card, 1080 x 1350. Phone reading score 69 of 100.",
   "script": "",
@@ -1182,12 +1128,15 @@
    1350
   ],
   "locked": false,
-  "latest_seen": "project files"
+  "latest_seen": "project files",
+  "type": "G",
+  "sport": "NHL",
+  "owner": "NHL Desk Editor"
  },
  {
+  "no": "G-064",
   "id": "phone-nhl-standings-1",
   "name": "NHL Phone Standings 1",
-  "group": "NHL",
   "state": "live",
   "what": "Phone card 1, 1080 x 1440: one card per conference. Approved Dec 22 2026.",
   "script": "visual/phone/live.py",
@@ -1197,12 +1146,15 @@
    1440
   ],
   "locked": true,
-  "latest_seen": "project files"
+  "latest_seen": "project files",
+  "type": "G",
+  "sport": "NHL",
+  "owner": "NHL Desk Editor"
  },
  {
+  "no": "G-065",
   "id": "phone-nhl-standings-2",
   "name": "NHL Phone Standings 2",
-  "group": "NHL",
   "state": "live",
   "what": "Phone card 2, 1080 x 1440: one card per conference. Approved Dec 22 2026.",
   "script": "visual/phone/live.py",
@@ -1212,12 +1164,15 @@
    1440
   ],
   "locked": true,
-  "latest_seen": "project files"
+  "latest_seen": "project files",
+  "type": "G",
+  "sport": "NHL",
+  "owner": "NHL Desk Editor"
  },
  {
+  "no": "G-066",
   "id": "phone-nhl-tonight-1",
   "name": "NHL Phone Tonight 1",
-  "group": "NHL",
   "state": "live",
   "what": "Phone card 1, 1080 x 1350: Game of the Night, then the rest of the slate. Approved Dec 22 2026.",
   "script": "visual/phone/live.py",
@@ -1227,12 +1182,15 @@
    1350
   ],
   "locked": true,
-  "latest_seen": "project files"
+  "latest_seen": "project files",
+  "type": "G",
+  "sport": "NHL",
+  "owner": "NHL Desk Editor"
  },
  {
+  "no": "G-067",
   "id": "phone-nhl-tonight-2",
   "name": "NHL Phone Tonight 2",
-  "group": "NHL",
   "state": "live",
   "what": "Phone card 2, 1080 x 1350: Game of the Night, then the rest of the slate. Approved Dec 22 2026.",
   "script": "visual/phone/live.py",
@@ -1242,12 +1200,15 @@
    1350
   ],
   "locked": true,
-  "latest_seen": "project files"
+  "latest_seen": "project files",
+  "type": "G",
+  "sport": "NHL",
+  "owner": "NHL Desk Editor"
  },
  {
-  "id": "phone-nba-recap-ATL-DEN-1",
-  "name": "NBA Phone Recap 1, ATL at DEN",
-  "group": "NBA",
+  "no": "G-068",
+  "id": "phone-nba-recap-1",
+  "name": "NBA Phone Recap 1 (test)",
   "state": "phone test",
   "what": "Phone-size card, 1080 x 1350. Phone reading score 81 of 100.",
   "script": "visual/phone/nba_recap.py",
@@ -1257,12 +1218,16 @@
    1350
   ],
   "locked": false,
-  "latest_seen": "project files"
+  "latest_seen": "project files",
+  "image": "phone-nba-recap-ATL-DEN-1",
+  "type": "G",
+  "sport": "NBA",
+  "owner": "NBA Desk Editor"
  },
  {
-  "id": "phone-nba-recap-ATL-DEN-2",
-  "name": "NBA Phone Recap 2, ATL at DEN",
-  "group": "NBA",
+  "no": "G-069",
+  "id": "phone-nba-recap-2",
+  "name": "NBA Phone Recap 2 (test)",
   "state": "phone test",
   "what": "Phone-size card, 1080 x 1350. Phone reading score 78 of 100.",
   "script": "visual/phone/nba_recap.py",
@@ -1272,72 +1237,16 @@
    1350
   ],
   "locked": false,
-  "latest_seen": "project files"
+  "latest_seen": "project files",
+  "image": "phone-nba-recap-ATL-DEN-2",
+  "type": "G",
+  "sport": "NBA",
+  "owner": "NBA Desk Editor"
  },
  {
-  "id": "phone-nba-recap-DAL-PHI-1",
-  "name": "NBA Phone Recap 1, DAL at PHI",
-  "group": "NBA",
-  "state": "phone test",
-  "what": "Phone-size card, 1080 x 1350. Phone reading score 81 of 100.",
-  "script": "visual/phone/nba_recap.py",
-  "runs": "test only",
-  "size": [
-   1080,
-   1350
-  ],
-  "locked": false,
-  "latest_seen": "project files"
- },
- {
-  "id": "phone-nba-recap-DAL-PHI-2",
-  "name": "NBA Phone Recap 2, DAL at PHI",
-  "group": "NBA",
-  "state": "phone test",
-  "what": "Phone-size card, 1080 x 1350. Phone reading score 79 of 100.",
-  "script": "visual/phone/nba_recap.py",
-  "runs": "test only",
-  "size": [
-   1080,
-   1350
-  ],
-  "locked": false,
-  "latest_seen": "project files"
- },
- {
-  "id": "phone-nba-recap-POR-IND-1",
-  "name": "NBA Phone Recap 1, POR at IND",
-  "group": "NBA",
-  "state": "phone test",
-  "what": "Phone-size card, 1080 x 1350. Phone reading score 82 of 100.",
-  "script": "visual/phone/nba_recap.py",
-  "runs": "test only",
-  "size": [
-   1080,
-   1350
-  ],
-  "locked": false,
-  "latest_seen": "project files"
- },
- {
-  "id": "phone-nba-recap-POR-IND-2",
-  "name": "NBA Phone Recap 2, POR at IND",
-  "group": "NBA",
-  "state": "phone test",
-  "what": "Phone-size card, 1080 x 1350. Phone reading score 78 of 100.",
-  "script": "visual/phone/nba_recap.py",
-  "runs": "test only",
-  "size": [
-   1080,
-   1350
-  ],
-  "locked": false,
-  "latest_seen": "project files"
- },
- {
+  "no": "G-070",
   "id": "phone-nba-standings-1",
   "name": "NBA Phone Standings 1",
-  "group": "NBA",
   "state": "live",
   "what": "Phone card 1, 1080 x 1440: one card per conference. Approved Dec 22 2026.",
   "script": "visual/phone/live.py",
@@ -1347,12 +1256,15 @@
    1440
   ],
   "locked": true,
-  "latest_seen": "project files"
+  "latest_seen": "project files",
+  "type": "G",
+  "sport": "NBA",
+  "owner": "NBA Desk Editor"
  },
  {
+  "no": "G-071",
   "id": "phone-nba-standings-2",
   "name": "NBA Phone Standings 2",
-  "group": "NBA",
   "state": "live",
   "what": "Phone card 2, 1080 x 1440: one card per conference. Approved Dec 22 2026.",
   "script": "visual/phone/live.py",
@@ -1362,12 +1274,15 @@
    1440
   ],
   "locked": true,
-  "latest_seen": "project files"
+  "latest_seen": "project files",
+  "type": "G",
+  "sport": "NBA",
+  "owner": "NBA Desk Editor"
  },
  {
+  "no": "G-072",
   "id": "phone-nba-tonight-1",
   "name": "NBA Phone Tonight 1",
-  "group": "NBA",
   "state": "live",
   "what": "Phone card 1, 1080 x 1350: Game of the Night, then the rest of the slate. Approved Dec 22 2026.",
   "script": "visual/phone/live.py",
@@ -1377,12 +1292,15 @@
    1350
   ],
   "locked": true,
-  "latest_seen": "project files"
+  "latest_seen": "project files",
+  "type": "G",
+  "sport": "NBA",
+  "owner": "NBA Desk Editor"
  },
  {
+  "no": "G-073",
   "id": "phone-nba-tonight-2",
   "name": "NBA Phone Tonight 2",
-  "group": "NBA",
   "state": "live",
   "what": "Phone card 2, 1080 x 1350: Game of the Night, then the rest of the slate. Approved Dec 22 2026.",
   "script": "visual/phone/live.py",
@@ -1392,12 +1310,15 @@
    1350
   ],
   "locked": true,
-  "latest_seen": "project files"
+  "latest_seen": "project files",
+  "type": "G",
+  "sport": "NBA",
+  "owner": "NBA Desk Editor"
  },
  {
+  "no": "G-074",
   "id": "phone-nfl-game-preview-1",
   "name": "NFL Phone Game Preview 1",
-  "group": "NFL",
   "state": "phone test",
   "what": "Phone-size card, 1080 x 1440. Phone reading score 74 of 100.",
   "script": "visual/phone/ in draft PR 141",
@@ -1407,12 +1328,15 @@
    1440
   ],
   "locked": false,
-  "latest_seen": "project files"
+  "latest_seen": "project files",
+  "type": "G",
+  "sport": "NFL",
+  "owner": "NFL Desk Editor"
  },
  {
+  "no": "G-075",
   "id": "phone-nfl-game-preview-2",
   "name": "NFL Phone Game Preview 2",
-  "group": "NFL",
   "state": "phone test",
   "what": "Phone-size card, 1080 x 1440. Phone reading score 71 of 100.",
   "script": "visual/phone/ in draft PR 141",
@@ -1422,12 +1346,15 @@
    1440
   ],
   "locked": false,
-  "latest_seen": "project files"
+  "latest_seen": "project files",
+  "type": "G",
+  "sport": "NFL",
+  "owner": "NFL Desk Editor"
  },
  {
+  "no": "G-076",
   "id": "phone-nfl-game-preview-3",
   "name": "NFL Phone Game Preview 3",
-  "group": "NFL",
   "state": "phone test",
   "what": "Phone-size card, 1080 x 1440. Phone reading score 70 of 100.",
   "script": "visual/phone/ in draft PR 141",
@@ -1437,12 +1364,15 @@
    1440
   ],
   "locked": false,
-  "latest_seen": "project files"
+  "latest_seen": "project files",
+  "type": "G",
+  "sport": "NFL",
+  "owner": "NFL Desk Editor"
  },
  {
+  "no": "G-077",
   "id": "phone-nfl-game-preview-4",
   "name": "NFL Phone Game Preview 4",
-  "group": "NFL",
   "state": "phone test",
   "what": "Phone-size card, 1080 x 1440. Phone reading score 75 of 100.",
   "script": "visual/phone/ in draft PR 141",
@@ -1452,12 +1382,15 @@
    1440
   ],
   "locked": false,
-  "latest_seen": "project files"
+  "latest_seen": "project files",
+  "type": "G",
+  "sport": "NFL",
+  "owner": "NFL Desk Editor"
  },
  {
+  "no": "G-078",
   "id": "phone-nfl-game-preview-5",
   "name": "NFL Phone Game Preview 5",
-  "group": "NFL",
   "state": "phone test",
   "what": "Phone-size card, 1080 x 1440. Phone reading score 70 of 100.",
   "script": "visual/phone/ in draft PR 141",
@@ -1467,12 +1400,15 @@
    1440
   ],
   "locked": false,
-  "latest_seen": "project files"
+  "latest_seen": "project files",
+  "type": "G",
+  "sport": "NFL",
+  "owner": "NFL Desk Editor"
  },
  {
+  "no": "G-079",
   "id": "phone-nfl-game-preview-6",
   "name": "NFL Phone Game Preview 6",
-  "group": "NFL",
   "state": "phone test",
   "what": "Phone-size card, 1080 x 1440. Phone reading score 69 of 100.",
   "script": "visual/phone/ in draft PR 141",
@@ -1482,12 +1418,15 @@
    1440
   ],
   "locked": false,
-  "latest_seen": "project files"
+  "latest_seen": "project files",
+  "type": "G",
+  "sport": "NFL",
+  "owner": "NFL Desk Editor"
  },
  {
+  "no": "G-080",
   "id": "phone-nfl-preview-1",
   "name": "NFL Phone Preview 1",
-  "group": "NFL",
   "state": "phone test",
   "what": "Phone-size card, 1080 x 1440. Phone reading score 75 of 100.",
   "script": "visual/phone/ in draft PR 141",
@@ -1497,12 +1436,15 @@
    1440
   ],
   "locked": false,
-  "latest_seen": "project files"
+  "latest_seen": "project files",
+  "type": "G",
+  "sport": "NFL",
+  "owner": "NFL Desk Editor"
  },
  {
+  "no": "G-081",
   "id": "phone-nfl-preview-2",
   "name": "NFL Phone Preview 2",
-  "group": "NFL",
   "state": "phone test",
   "what": "Phone-size card, 1080 x 1440. Phone reading score 83 of 100.",
   "script": "visual/phone/ in draft PR 141",
@@ -1512,12 +1454,15 @@
    1440
   ],
   "locked": false,
-  "latest_seen": "project files"
+  "latest_seen": "project files",
+  "type": "G",
+  "sport": "NFL",
+  "owner": "NFL Desk Editor"
  },
  {
+  "no": "G-082",
   "id": "phone-nfl-preview-3",
   "name": "NFL Phone Preview 3",
-  "group": "NFL",
   "state": "phone test",
   "what": "Phone-size card, 1080 x 1440. Phone reading score 86 of 100.",
   "script": "visual/phone/ in draft PR 141",
@@ -1527,12 +1472,15 @@
    1440
   ],
   "locked": false,
-  "latest_seen": "project files"
+  "latest_seen": "project files",
+  "type": "G",
+  "sport": "NFL",
+  "owner": "NFL Desk Editor"
  },
  {
+  "no": "G-083",
   "id": "phone-nfl-preview-4",
   "name": "NFL Phone Preview 4",
-  "group": "NFL",
   "state": "phone test",
   "what": "Phone-size card, 1080 x 1440. Phone reading score 81 of 100.",
   "script": "visual/phone/ in draft PR 141",
@@ -1542,12 +1490,15 @@
    1440
   ],
   "locked": false,
-  "latest_seen": "project files"
+  "latest_seen": "project files",
+  "type": "G",
+  "sport": "NFL",
+  "owner": "NFL Desk Editor"
  },
  {
+  "no": "G-084",
   "id": "phone-nfl-recap-1",
   "name": "NFL Phone Recap 1",
-  "group": "NFL",
   "state": "phone test",
   "what": "Phone-size card, 1080 x 1440. Phone reading score 83 of 100.",
   "script": "visual/phone/ in draft PR 141",
@@ -1557,12 +1508,15 @@
    1440
   ],
   "locked": false,
-  "latest_seen": "project files"
+  "latest_seen": "project files",
+  "type": "G",
+  "sport": "NFL",
+  "owner": "NFL Desk Editor"
  },
  {
+  "no": "G-085",
   "id": "phone-nfl-recap-2",
   "name": "NFL Phone Recap 2",
-  "group": "NFL",
   "state": "phone test",
   "what": "Phone-size card, 1080 x 1440. Phone reading score 68 of 100.",
   "script": "visual/phone/ in draft PR 141",
@@ -1572,12 +1526,15 @@
    1440
   ],
   "locked": false,
-  "latest_seen": "project files"
+  "latest_seen": "project files",
+  "type": "G",
+  "sport": "NFL",
+  "owner": "NFL Desk Editor"
  },
  {
+  "no": "G-086",
   "id": "phone-nfl-recap-3",
   "name": "NFL Phone Recap 3",
-  "group": "NFL",
   "state": "phone test",
   "what": "Phone-size card, 1080 x 1440. Phone reading score 64 of 100.",
   "script": "visual/phone/ in draft PR 141",
@@ -1587,12 +1544,15 @@
    1440
   ],
   "locked": false,
-  "latest_seen": "project files"
+  "latest_seen": "project files",
+  "type": "G",
+  "sport": "NFL",
+  "owner": "NFL Desk Editor"
  },
  {
+  "no": "G-087",
   "id": "phone-nfl-recap-4",
   "name": "NFL Phone Recap 4",
-  "group": "NFL",
   "state": "phone test",
   "what": "Phone-size card, 1080 x 1440. Phone reading score 66 of 100.",
   "script": "visual/phone/ in draft PR 141",
@@ -1602,12 +1562,15 @@
    1440
   ],
   "locked": false,
-  "latest_seen": "project files"
+  "latest_seen": "project files",
+  "type": "G",
+  "sport": "NFL",
+  "owner": "NFL Desk Editor"
  },
  {
+  "no": "G-088",
   "id": "phone-nfl-standings-1",
   "name": "NFL Phone Standings 1",
-  "group": "NFL",
   "state": "live",
   "what": "Phone card 1, 1080 x 1440: one card per conference. Approved Dec 22 2026.",
   "script": "visual/phone/live.py",
@@ -1617,12 +1580,15 @@
    1440
   ],
   "locked": true,
-  "latest_seen": "project files"
+  "latest_seen": "project files",
+  "type": "G",
+  "sport": "NFL",
+  "owner": "NFL Desk Editor"
  },
  {
+  "no": "G-089",
   "id": "phone-nfl-standings-2",
   "name": "NFL Phone Standings 2",
-  "group": "NFL",
   "state": "live",
   "what": "Phone card 2, 1080 x 1440: one card per conference. Approved Dec 22 2026.",
   "script": "visual/phone/live.py",
@@ -1632,9 +1598,13 @@
    1440
   ],
   "locked": true,
-  "latest_seen": "project files"
+  "latest_seen": "project files",
+  "type": "G",
+  "sport": "NFL",
+  "owner": "NFL Desk Editor"
  },
  {
+  "no": "G-090",
   "id": "phone-nfl-odds",
   "name": "Who wins the Super Bowl?",
   "what": "Phone card, 1080 x 1350: ten best title chances, exactly as Tuesday's standings page printed them, and the change since last week. Thursdays, 4 PM ET. Approved Dec 22 2026.",
@@ -1642,14 +1612,17 @@
    1080,
    1350
   ],
-  "group": "NFL",
   "state": "live",
   "script": "visual/phone/nfl_playoffs.py",
   "runs": "nfl-cards.yml",
   "locked": true,
-  "latest_seen": "graphics/nfl/weekly"
+  "latest_seen": "graphics/nfl/weekly",
+  "type": "G",
+  "sport": "NFL",
+  "owner": "NFL Desk Editor"
  },
  {
+  "no": "G-091",
   "id": "phone-nfl-clinch",
   "name": "Who can clinch today",
   "what": "Phone card, 1080 x 1440, up to four on a busy Sunday: what each team needs today. Gamedays, 11 AM ET, from Dec 25 2026. Every claim is checked by nfl/clinch_check.py. Approved Dec 22 2026.",
@@ -1657,17 +1630,19 @@
    1080,
    1440
   ],
-  "group": "NFL",
   "state": "live",
   "script": "visual/phone/nfl_playoffs.py",
   "runs": "nfl-cards.yml",
   "locked": true,
-  "latest_seen": "graphics/nfl/weekly"
+  "latest_seen": "graphics/nfl/weekly",
+  "type": "G",
+  "sport": "NFL",
+  "owner": "NFL Desk Editor"
  },
  {
+  "no": "G-092",
   "id": "phone-nfl-playoff-paths",
   "name": "NFL Playoff Paths (one card per team)",
-  "group": "NFL",
   "state": "on call",
   "what": "Phone card, 1080 x 1350: every way a team's last games can finish, or the one way left, with the most and least likely outcome ringed. In the last three weeks it is the \"whole story\" card: every finish on one IN or OUT line, by the team's own win count (Eric approved, Dec 26). 12 teams in the race on Dec 25 2026. Eric picks when to include them (week of Dec 28); redraw after Monday night, Dec 28. Project files: nfl-playoff-paths/race-after-bills/.",
   "script": "nfl/playoff_paths.py",
@@ -1677,6 +1652,1366 @@
    1350
   ],
   "locked": false,
-  "latest_seen": "project files"
+  "latest_seen": "project files",
+  "type": "G",
+  "sport": "NFL",
+  "owner": "NFL Desk Editor"
+ },
+ {
+  "no": "G-093",
+  "id": "nfl-game-cards",
+  "name": "NFL Single-Game Preview Cards (set of four)",
+  "type": "G",
+  "sport": "NFL",
+  "state": "live",
+  "owner": "NFL Desk Editor",
+  "what": "Picks, what is on the line, how they got here, where the game is won.",
+  "script": "visual/phone/nfl_game_cards.py"
+ },
+ {
+  "no": "G-094",
+  "id": "nfl-recap-cards",
+  "name": "NFL Recap Cards (set of four)",
+  "type": "G",
+  "sport": "NFL",
+  "state": "live",
+  "owner": "NFL Desk Editor",
+  "what": "Score and biggest play, matchups, how it swung, deserve to win.",
+  "script": "visual/phone/nfl_recap_cards.py"
+ },
+ {
+  "no": "G-095",
+  "id": "nfl-playoff-story",
+  "name": "NFL Playoff Whole Story card",
+  "type": "G",
+  "sport": "NFL",
+  "state": "on call",
+  "owner": "NFL Desk Editor",
+  "what": "Every way one team's season can end.",
+  "script": "nfl/playoff_story.py"
+ },
+ {
+  "no": "G-096",
+  "id": "nfl-live-picture",
+  "name": "NFL Live Playoff Picture card",
+  "type": "G",
+  "sport": "NFL",
+  "state": "live, for you only",
+  "owner": "NFL Live Picture",
+  "what": "Where the playoffs stand if every score holds.",
+  "script": "nfl/live_picture.py"
+ },
+ {
+  "no": "G-097",
+  "id": "nhl-talk-alert",
+  "name": "NHL Worth-a-Post alert card",
+  "type": "G",
+  "sport": "NHL",
+  "state": "live, for you only",
+  "owner": "NHL Desk Editor",
+  "what": "A card when a game is worth its own post.",
+  "script": "nhl/game/talk.py"
+ },
+ {
+  "no": "G-098",
+  "id": "nhl-live-xg",
+  "name": "NHL Live xG look-in cards",
+  "type": "G",
+  "sport": "NHL",
+  "state": "on call",
+  "owner": "NHL Desk Editor",
+  "what": "In-game lines, pairs and skaters.",
+  "script": "project files: live-xg/"
+ },
+ {
+  "no": "G-099",
+  "id": "nhl-xmas-wishes",
+  "name": "NHL Christmas Wishes (five cards)",
+  "type": "G",
+  "sport": "NHL",
+  "state": "one-off",
+  "owner": "NHL Desk Editor",
+  "what": "Tree plus four division cards, Dec 25.",
+  "script": "project files: nhl-christmas-wishes/"
+ },
+ {
+  "no": "G-100",
+  "id": "nhl-xmas-scorecards",
+  "name": "NHL Season Grade scorecards (32 teams)",
+  "type": "G",
+  "sport": "NHL",
+  "state": "one-off",
+  "owner": "Editor-in-Chief",
+  "what": "Team report cards made for the Christmas articles.",
+  "script": "project files: nhl-christmas-wishes/scorecards/"
+ },
+ {
+  "no": "G-101",
+  "id": "nba-xmas-wishes",
+  "name": "NBA Christmas Wishes graphic",
+  "type": "G",
+  "sport": "NBA",
+  "state": "one-off",
+  "owner": "Editor-in-Chief",
+  "what": "Made for the NBA Christmas article.",
+  "script": "project files: substack/nba-xmas/"
+ },
+ {
+  "no": "G-102",
+  "id": "nhl-one-sided",
+  "name": "NHL Most One-Sided Games card",
+  "type": "G",
+  "sport": "NHL",
+  "state": "one-off",
+  "owner": "NHL Desk Editor",
+  "script": "project files: nhl-lopsided-2026-12-26/"
+ },
+ {
+  "no": "G-103",
+  "id": "model-season",
+  "name": "Season Record card: you vs the model",
+  "type": "G",
+  "sport": "NFL",
+  "state": "one-off",
+  "owner": "NFL Desk Editor",
+  "script": "project files: season-image/"
+ },
+ {
+  "no": "G-104",
+  "id": "player-value-figures",
+  "name": "NHL player value comparison figures",
+  "type": "G",
+  "sport": "NHL",
+  "state": "on call",
+  "owner": "Analyst",
+  "what": "What a player is worth next to comparable players.",
+  "script": "project files: player-cards/"
+ },
+ {
+  "no": "V-001",
+  "id": "vid-score-no-sense",
+  "name": "Video: This score makes no sense",
+  "type": "V",
+  "sport": "NHL",
+  "state": "published",
+  "owner": "Video Editor",
+  "what": "Posted to TikTok and Instagram Dec 26.",
+  "script": "project files: social/video-samples/"
+ },
+ {
+  "no": "V-002",
+  "id": "vid-oilers",
+  "name": "Video: Oilers second on chances",
+  "type": "V",
+  "sport": "NHL",
+  "state": "draft",
+  "owner": "Video Editor",
+  "script": "project files: social/video-samples/"
+ },
+ {
+  "no": "V-003",
+  "id": "vid-better-team-lost",
+  "name": "Video: Better team lost",
+  "type": "V",
+  "sport": "All",
+  "state": "sample",
+  "owner": "Video Editor",
+  "script": "project files: social/video-samples/"
+ },
+ {
+  "no": "V-004",
+  "id": "vid-replayed",
+  "name": "Video: Replayed 100,000 times",
+  "type": "V",
+  "sport": "All",
+  "state": "sample",
+  "owner": "Video Editor",
+  "script": "project files: social/video-samples/"
+ },
+ {
+  "no": "V-005",
+  "id": "vid-guess-sport",
+  "name": "Video: Guess the sport",
+  "type": "V",
+  "sport": "All",
+  "state": "shelved",
+  "owner": "Video Editor",
+  "script": "project files: social/video-samples/"
+ },
+ {
+  "no": "V-006",
+  "id": "vid-whos-in",
+  "name": "Video: Who's really in",
+  "type": "V",
+  "sport": "NFL",
+  "state": "shelved",
+  "owner": "Video Editor",
+  "script": "project files: social/video-samples/"
+ },
+ {
+  "no": "A-001",
+  "id": "art-welcome",
+  "name": "Welcome post",
+  "type": "A",
+  "sport": "All",
+  "state": "published",
+  "owner": "Editor-in-Chief",
+  "script": "project files: substack/issue-0-welcome.md"
+ },
+ {
+  "no": "A-002",
+  "id": "art-how-i-rank",
+  "name": "How I rank NFL teams",
+  "type": "A",
+  "sport": "NFL",
+  "state": "published",
+  "owner": "Editor-in-Chief",
+  "script": "project files: substack/how-i-rank.md"
+ },
+ {
+  "no": "A-003",
+  "id": "art-nfl-rankings",
+  "name": "Who's real? NFL power rankings (issue 1)",
+  "type": "A",
+  "sport": "NFL",
+  "state": "published",
+  "owner": "Editor-in-Chief",
+  "script": "project files: substack/issue-1-power-rankings.md"
+ },
+ {
+  "no": "A-004",
+  "id": "art-luck-ledger",
+  "name": "NFL Luck Ledger draft",
+  "type": "A",
+  "sport": "NFL",
+  "state": "unused draft",
+  "owner": "Editor-in-Chief",
+  "script": "project files: substack/issue-1-luck-ledger.md"
+ },
+ {
+  "no": "A-005",
+  "id": "art-nfl-wk16",
+  "name": "Christmas Day decides the AFC",
+  "type": "A",
+  "sport": "NFL",
+  "state": "published",
+  "owner": "Editor-in-Chief",
+  "script": "project files: substack/nfl-wk16/"
+ },
+ {
+  "no": "A-006",
+  "id": "art-xmas-atlantic",
+  "name": "NHL Christmas wishes: Atlantic",
+  "type": "A",
+  "sport": "NHL",
+  "state": "scheduled for Dec 25",
+  "owner": "Editor-in-Chief",
+  "script": "project files: nhl-christmas-wishes/four-parts/"
+ },
+ {
+  "no": "A-007",
+  "id": "art-xmas-metropolitan",
+  "name": "NHL Christmas wishes: Metropolitan",
+  "type": "A",
+  "sport": "NHL",
+  "state": "scheduled for Dec 25",
+  "owner": "Editor-in-Chief",
+  "script": "project files: nhl-christmas-wishes/four-parts/"
+ },
+ {
+  "no": "A-008",
+  "id": "art-xmas-central",
+  "name": "NHL Christmas wishes: Central",
+  "type": "A",
+  "sport": "NHL",
+  "state": "scheduled for Dec 25",
+  "owner": "Editor-in-Chief",
+  "script": "project files: nhl-christmas-wishes/four-parts/"
+ },
+ {
+  "no": "A-009",
+  "id": "art-xmas-pacific",
+  "name": "NHL Christmas wishes: Pacific",
+  "type": "A",
+  "sport": "NHL",
+  "state": "scheduled for Dec 25",
+  "owner": "Editor-in-Chief",
+  "script": "project files: nhl-christmas-wishes/four-parts/"
+ },
+ {
+  "no": "A-010",
+  "id": "art-nba-xmas",
+  "name": "NBA Christmas wishes",
+  "type": "A",
+  "sport": "NBA",
+  "state": "draft, publishing not confirmed",
+  "owner": "Editor-in-Chief",
+  "script": "project files: substack/nba-xmas/article.md"
+ },
+ {
+  "no": "A-011",
+  "id": "art-nfl-wk17",
+  "name": "NFL Week 17 article",
+  "type": "A",
+  "sport": "NFL",
+  "state": "due Wed Dec 30",
+  "owner": "Editor-in-Chief"
+ },
+ {
+  "no": "A-012",
+  "id": "art-nhl-east",
+  "name": "NHL East article",
+  "type": "A",
+  "sport": "NHL",
+  "state": "on hold",
+  "owner": "Editor-in-Chief",
+  "script": "project files: substack/nhl-wk1/"
+ },
+ {
+  "no": "A-013",
+  "id": "art-nba-report",
+  "name": "NBA team report article",
+  "type": "A",
+  "sport": "NBA",
+  "state": "on hold until mid-January",
+  "owner": "Editor-in-Chief"
+ },
+ {
+  "no": "M-001",
+  "id": "nba-four-factors",
+  "name": "NBA Four Factors in points",
+  "type": "M",
+  "sport": "NBA",
+  "state": "in use",
+  "owner": "Statistician",
+  "script": "docs/whitepapers/nba-four-factors.md"
+ },
+ {
+  "no": "M-002",
+  "id": "nba-game-of-the-night",
+  "name": "NBA Game of the Night score",
+  "type": "M",
+  "sport": "NBA",
+  "state": "in use",
+  "owner": "Statistician",
+  "script": "docs/whitepapers/nba-game-of-the-night.md"
+ },
+ {
+  "no": "M-003",
+  "id": "nba-game-prediction",
+  "name": "NBA Game prediction",
+  "type": "M",
+  "sport": "NBA",
+  "state": "in use",
+  "owner": "Statistician",
+  "script": "docs/whitepapers/nba-game-prediction.md"
+ },
+ {
+  "no": "M-004",
+  "id": "nba-game-score",
+  "name": "NBA Hollinger Game Score",
+  "type": "M",
+  "sport": "NBA",
+  "state": "in use",
+  "owner": "Statistician",
+  "script": "docs/whitepapers/nba-game-score.md"
+ },
+ {
+  "no": "M-005",
+  "id": "nba-in-game-win-probability",
+  "name": "NBA In-game win probability and WPA",
+  "type": "M",
+  "sport": "NBA",
+  "state": "in use",
+  "owner": "Statistician",
+  "script": "docs/whitepapers/nba-in-game-win-probability.md"
+ },
+ {
+  "no": "M-006",
+  "id": "nba-power-ratings",
+  "name": "NBA team rating and pregame win chance",
+  "type": "M",
+  "sport": "NBA",
+  "state": "in use",
+  "owner": "Statistician",
+  "script": "docs/whitepapers/nba-power-ratings.md"
+ },
+ {
+  "no": "M-007",
+  "id": "nba-pythagorean-fpr",
+  "name": "NBA Pythagorean wins and Fine Print Rating",
+  "type": "M",
+  "sport": "NBA",
+  "state": "in use",
+  "owner": "Statistician",
+  "script": "docs/whitepapers/nba-pythagorean-fpr.md"
+ },
+ {
+  "no": "M-008",
+  "id": "nba-season-simulation",
+  "name": "NBA Season simulation",
+  "type": "M",
+  "sport": "NBA",
+  "state": "in use",
+  "owner": "Statistician",
+  "script": "docs/whitepapers/nba-season-simulation.md"
+ },
+ {
+  "no": "M-009",
+  "id": "nba-shot-quality",
+  "name": "NBA Shot quality",
+  "type": "M",
+  "sport": "NBA",
+  "state": "in use",
+  "owner": "Statistician",
+  "script": "docs/whitepapers/nba-shot-quality.md"
+ },
+ {
+  "no": "M-010",
+  "id": "nba-swing-rarity",
+  "name": "NBA Swing and comeback rarity",
+  "type": "M",
+  "sport": "NBA",
+  "state": "in use",
+  "owner": "Statistician",
+  "script": "docs/whitepapers/nba-swing-rarity.md"
+ },
+ {
+  "no": "M-011",
+  "id": "nfl-deserve-to-win",
+  "name": "NFL Deserve to Win",
+  "type": "M",
+  "sport": "NFL",
+  "state": "in use",
+  "owner": "Statistician",
+  "script": "docs/whitepapers/nfl-deserve-to-win.md"
+ },
+ {
+  "no": "M-012",
+  "id": "nfl-expected-points",
+  "name": "NFL expected points, EPA, field-goal make model and leverage index",
+  "type": "M",
+  "sport": "NFL",
+  "state": "in use",
+  "owner": "Statistician",
+  "script": "docs/whitepapers/nfl-expected-points.md"
+ },
+ {
+  "no": "M-013",
+  "id": "nfl-player-credit",
+  "name": "NFL player credit, impact and Player of the Game",
+  "type": "M",
+  "sport": "NFL",
+  "state": "in use",
+  "owner": "Statistician",
+  "script": "docs/whitepapers/nfl-player-credit.md"
+ },
+ {
+  "no": "M-014",
+  "id": "nfl-rarity-upsets-scorigami",
+  "name": "NFL rarity: upsets, comebacks and scorigami",
+  "type": "M",
+  "sport": "NFL",
+  "state": "in use",
+  "owner": "Statistician",
+  "script": "docs/whitepapers/nfl-rarity-upsets-scorigami.md"
+ },
+ {
+  "no": "M-015",
+  "id": "nfl-recap-qc",
+  "name": "NFL recap QC gate and season sweep",
+  "type": "M",
+  "sport": "NFL",
+  "state": "in use",
+  "owner": "Statistician",
+  "script": "docs/whitepapers/nfl-recap-qc.md"
+ },
+ {
+  "no": "M-016",
+  "id": "nfl-season-simulation",
+  "name": "NFL season simulation",
+  "type": "M",
+  "sport": "NFL",
+  "state": "in use",
+  "owner": "Statistician",
+  "script": "docs/whitepapers/nfl-season-simulation.md"
+ },
+ {
+  "no": "M-017",
+  "id": "nfl-win-probability",
+  "name": "NFL win probability (FP-WP)",
+  "type": "M",
+  "sport": "NFL",
+  "state": "in use",
+  "owner": "Statistician",
+  "script": "docs/whitepapers/nfl-win-probability.md"
+ },
+ {
+  "no": "M-018",
+  "id": "nhl-321-standings",
+  "name": "NHL 3-2-1 standings",
+  "type": "M",
+  "sport": "NHL",
+  "state": "in use",
+  "owner": "Statistician",
+  "script": "docs/whitepapers/nhl-321-standings.md"
+ },
+ {
+  "no": "M-019",
+  "id": "nhl-deserve-to-win",
+  "name": "NHL Deserve to Win",
+  "type": "M",
+  "sport": "NHL",
+  "state": "in use",
+  "owner": "Statistician",
+  "script": "docs/whitepapers/nhl-deserve-to-win.md"
+ },
+ {
+  "no": "M-020",
+  "id": "nhl-expected-goals",
+  "name": "NHL expected goals (FP-xG)",
+  "type": "M",
+  "sport": "NHL",
+  "state": "in use",
+  "owner": "Statistician",
+  "script": "docs/whitepapers/nhl-expected-goals.md"
+ },
+ {
+  "no": "M-021",
+  "id": "nhl-faceoff-value",
+  "name": "NHL Faceoff value",
+  "type": "M",
+  "sport": "NHL",
+  "state": "in use",
+  "owner": "Statistician",
+  "script": "docs/whitepapers/nhl-faceoff-value.md"
+ },
+ {
+  "no": "M-022",
+  "id": "nhl-fine-print-metrics",
+  "name": "NHL Fine Print metrics",
+  "type": "M",
+  "sport": "NHL",
+  "state": "in use",
+  "owner": "Statistician",
+  "script": "docs/whitepapers/nhl-fine-print-metrics.md"
+ },
+ {
+  "no": "M-023",
+  "id": "nhl-game-of-the-night",
+  "name": "NHL Game of the Night score",
+  "type": "M",
+  "sport": "NHL",
+  "state": "in use",
+  "owner": "Statistician",
+  "script": "docs/whitepapers/nhl-game-of-the-night.md"
+ },
+ {
+  "no": "M-024",
+  "id": "nhl-game-score",
+  "name": "NHL Game Score and the Fine Print Three Stars",
+  "type": "M",
+  "sport": "NHL",
+  "state": "in use",
+  "owner": "Statistician",
+  "script": "docs/whitepapers/nhl-game-score.md"
+ },
+ {
+  "no": "M-025",
+  "id": "nhl-goalie-gsax",
+  "name": "NHL Goalie goals saved above expected (GSAx)",
+  "type": "M",
+  "sport": "NHL",
+  "state": "in use",
+  "owner": "Statistician",
+  "script": "docs/whitepapers/nhl-goalie-gsax.md"
+ },
+ {
+  "no": "M-026",
+  "id": "nhl-live-win-probability",
+  "name": "NHL Live win probability",
+  "type": "M",
+  "sport": "NHL",
+  "state": "in use",
+  "owner": "Statistician",
+  "script": "docs/whitepapers/nhl-live-win-probability.md"
+ },
+ {
+  "no": "M-027",
+  "id": "nhl-player-stats",
+  "name": "NHL player page numbers",
+  "type": "M",
+  "sport": "NHL",
+  "state": "in use",
+  "owner": "Statistician",
+  "script": "docs/whitepapers/nhl-player-stats.md"
+ },
+ {
+  "no": "M-028",
+  "id": "nhl-player-worth",
+  "name": "NHL player worth",
+  "type": "M",
+  "sport": "NHL",
+  "state": "in use",
+  "owner": "Statistician",
+  "script": "docs/whitepapers/nhl-player-worth.md"
+ },
+ {
+  "no": "M-029",
+  "id": "nhl-pregame-win-chance",
+  "name": "NHL Pregame win chance",
+  "type": "M",
+  "sport": "NHL",
+  "state": "in use",
+  "owner": "Statistician",
+  "script": "docs/whitepapers/nhl-pregame-win-chance.md"
+ },
+ {
+  "no": "M-030",
+  "id": "nhl-resign-cost",
+  "name": "NHL re-sign cost",
+  "type": "M",
+  "sport": "NHL",
+  "state": "in use",
+  "owner": "Statistician",
+  "script": "docs/whitepapers/nhl-resign-cost.md"
+ },
+ {
+  "no": "M-031",
+  "id": "nhl-season-simulation",
+  "name": "NHL season simulation and playoff odds",
+  "type": "M",
+  "sport": "NHL",
+  "state": "in use",
+  "owner": "Statistician",
+  "script": "docs/whitepapers/nhl-season-simulation.md"
+ },
+ {
+  "no": "M-032",
+  "id": "nhl-tonight-scenarios",
+  "name": "NHL Tonight scenarios",
+  "type": "M",
+  "sport": "NHL",
+  "state": "in use",
+  "owner": "Statistician",
+  "script": "docs/whitepapers/nhl-tonight-scenarios.md"
+ },
+ {
+  "no": "M-033",
+  "id": "nhl-zone-time",
+  "name": "NHL Offensive-zone time estimate",
+  "type": "M",
+  "sport": "NHL",
+  "state": "in use",
+  "owner": "Statistician",
+  "script": "docs/whitepapers/nhl-zone-time.md"
+ },
+ {
+  "no": "W-001",
+  "id": "site-nhl-today",
+  "name": "Site: NHL Home",
+  "state": "site",
+  "what": "Tonight's NHL games on the private site.",
+  "script": "site/public/app/",
+  "runs": "site-live.yml",
+  "size": [
+   1280,
+   1588
+  ],
+  "locked": false,
+  "latest_seen": "project files",
+  "type": "W",
+  "sport": "NHL",
+  "owner": "Webmaster"
+ },
+ {
+  "no": "W-002",
+  "id": "site-nhl-standings",
+  "name": "Site: NHL Standings",
+  "state": "site",
+  "what": "Interactive standings.",
+  "script": "site/public/app/",
+  "runs": "site-live.yml",
+  "size": [
+   1280,
+   5479
+  ],
+  "locked": false,
+  "latest_seen": "project files",
+  "type": "W",
+  "sport": "NHL",
+  "owner": "Webmaster"
+ },
+ {
+  "no": "W-003",
+  "id": "site-nhl-game",
+  "name": "Site: NHL Game",
+  "state": "site",
+  "what": "Full game page.",
+  "script": "site/public/app/",
+  "runs": "site-live.yml",
+  "size": [
+   1280,
+   7138
+  ],
+  "locked": false,
+  "latest_seen": "project files",
+  "type": "W",
+  "sport": "NHL",
+  "owner": "Webmaster"
+ },
+ {
+  "no": "W-004",
+  "id": "site-nhl-team",
+  "name": "Site: NHL Team",
+  "state": "site",
+  "what": "Season page for each team.",
+  "script": "site/public/app/",
+  "runs": "site-live.yml",
+  "size": [
+   1280,
+   7976
+  ],
+  "locked": false,
+  "latest_seen": "project files",
+  "type": "W",
+  "sport": "NHL",
+  "owner": "Webmaster"
+ },
+ {
+  "no": "W-005",
+  "id": "site-nba-game",
+  "name": "Site: NBA Game",
+  "state": "site",
+  "what": "Full game page.",
+  "script": "site/public/app/",
+  "runs": "site-live.yml",
+  "size": [
+   1280,
+   5618
+  ],
+  "locked": false,
+  "latest_seen": "project files",
+  "type": "W",
+  "sport": "NBA",
+  "owner": "Webmaster"
+ },
+ {
+  "no": "W-006",
+  "id": "site-nba-standings",
+  "name": "Site: NBA Standings",
+  "state": "site",
+  "what": "Interactive standings.",
+  "script": "site/public/app/",
+  "runs": "site-live.yml",
+  "size": [
+   1280,
+   4228
+  ],
+  "locked": false,
+  "latest_seen": "project files",
+  "type": "W",
+  "sport": "NBA",
+  "owner": "Webmaster"
+ },
+ {
+  "no": "W-007",
+  "id": "site-nfl-game",
+  "name": "Site: NFL Game",
+  "state": "site",
+  "what": "Full game page.",
+  "script": "site/public/app/",
+  "runs": "site-live.yml",
+  "size": [
+   1280,
+   6638
+  ],
+  "locked": false,
+  "latest_seen": "project files",
+  "type": "W",
+  "sport": "NFL",
+  "owner": "Webmaster"
+ },
+ {
+  "no": "W-008",
+  "id": "site-nfl-preview",
+  "name": "Site: NFL Preview",
+  "state": "site",
+  "what": "Game preview page.",
+  "script": "site/public/app/",
+  "runs": "site-live.yml",
+  "size": [
+   1280,
+   5050
+  ],
+  "locked": false,
+  "latest_seen": "project files",
+  "type": "W",
+  "sport": "NFL",
+  "owner": "Webmaster"
+ },
+ {
+  "no": "W-009",
+  "id": "site-nfl-standings",
+  "name": "Site: NFL Standings",
+  "state": "site",
+  "what": "Interactive standings and logo scatter.",
+  "script": "site/public/app/",
+  "runs": "site-live.yml",
+  "size": [
+   1280,
+   5232
+  ],
+  "locked": false,
+  "latest_seen": "project files",
+  "type": "W",
+  "sport": "NFL",
+  "owner": "Webmaster"
+ },
+ {
+  "no": "W-010",
+  "id": "site-nfl-today",
+  "name": "Site: NFL Home",
+  "state": "site",
+  "what": "This week's NFL games.",
+  "script": "site/public/app/",
+  "runs": "site-live.yml",
+  "size": [
+   1280,
+   2610
+  ],
+  "locked": false,
+  "latest_seen": "project files",
+  "type": "W",
+  "sport": "NFL",
+  "owner": "Webmaster"
+ },
+ {
+  "no": "W-011",
+  "id": "site-model",
+  "name": "Site: Model Page",
+  "state": "site",
+  "what": "How the expected goals model works.",
+  "script": "site/public/app/",
+  "runs": "site-live.yml",
+  "size": [
+   1280,
+   16293
+  ],
+  "locked": false,
+  "latest_seen": "project files",
+  "type": "W",
+  "sport": "All",
+  "owner": "Webmaster"
+ },
+ {
+  "no": "W-012",
+  "id": "site",
+  "name": "fineprintsports.com (private)",
+  "type": "W",
+  "sport": "All",
+  "state": "private",
+  "owner": "Webmaster",
+  "script": "site/"
+ },
+ {
+  "no": "W-013",
+  "id": "site-prototype",
+  "name": "Interactive site prototype",
+  "type": "W",
+  "sport": "All",
+  "state": "prototype",
+  "owner": "Webmaster",
+  "script": "site/prototype/"
+ },
+ {
+  "no": "W-014",
+  "id": "app",
+  "name": "The Fine Print iPhone and Android app",
+  "type": "W",
+  "sport": "All",
+  "state": "in development",
+  "owner": "Webmaster",
+  "script": "app/"
+ },
+ {
+  "no": "W-015",
+  "id": "app-icons",
+  "name": "App icon and splash screen",
+  "type": "W",
+  "sport": "All",
+  "state": "in development",
+  "owner": "App Designer",
+  "script": "app/assets/"
+ },
+ {
+  "no": "B-001",
+  "id": "brand-icon",
+  "name": "Profile Icon",
+  "state": "live",
+  "what": "Lens mark used as the avatar.",
+  "script": "brand.py",
+  "runs": "by hand",
+  "size": [
+   1000,
+   1000
+  ],
+  "locked": false,
+  "latest_seen": "assets/brand/profile-icon.png",
+  "type": "B",
+  "sport": "All",
+  "owner": "Art Director"
+ },
+ {
+  "no": "B-002",
+  "id": "brand-xheader",
+  "name": "X Header",
+  "state": "live",
+  "what": "Banner on the X profile: cream, the logo and wordmark, NHL, NFL and NBA marks.",
+  "script": "assets/brand/make_x_header.py",
+  "runs": "by hand",
+  "size": [
+   3000,
+   1000
+  ],
+  "locked": false,
+  "latest_seen": "assets/brand/x-header.png",
+  "type": "B",
+  "sport": "All",
+  "owner": "Art Director"
+ },
+ {
+  "no": "B-003",
+  "id": "brand-subbanner",
+  "name": "Substack Banner",
+  "state": "live",
+  "what": "Banner on the Substack page.",
+  "script": "",
+  "runs": "",
+  "size": [
+   2200,
+   440
+  ],
+  "locked": false,
+  "latest_seen": "project files",
+  "type": "B",
+  "sport": "All",
+  "owner": "Art Director"
+ },
+ {
+  "no": "B-004",
+  "id": "brand-sublogo",
+  "name": "Substack Logo",
+  "state": "live",
+  "what": "Square logo on Substack.",
+  "script": "",
+  "runs": "",
+  "size": [
+   1024,
+   1024
+  ],
+  "locked": false,
+  "latest_seen": "project files",
+  "type": "B",
+  "sport": "All",
+  "owner": "Art Director"
+ },
+ {
+  "no": "B-005",
+  "id": "brand-og",
+  "name": "Link Preview Card",
+  "state": "site",
+  "what": "The image that shows when someone shares a site link: cream, same lockup as the X header, NHL, NFL and NBA marks.",
+  "script": "",
+  "runs": "",
+  "size": [
+   1200,
+   630
+  ],
+  "locked": false,
+  "latest_seen": "site/public/og-default.png",
+  "type": "B",
+  "sport": "All",
+  "owner": "Art Director"
+ },
+ {
+  "no": "B-006",
+  "id": "merch-main",
+  "name": "Shirt logo: main brand",
+  "type": "B",
+  "sport": "All",
+  "state": "files ready",
+  "owner": "Public Relations and Merchandising",
+  "script": "project files: merch/main/"
+ },
+ {
+  "no": "B-007",
+  "id": "merch-hockey",
+  "name": "Shirt logo: hockey",
+  "type": "B",
+  "sport": "All",
+  "state": "files ready",
+  "owner": "Public Relations and Merchandising",
+  "script": "project files: merch/hockey/"
+ },
+ {
+  "no": "B-008",
+  "id": "merch-football",
+  "name": "Shirt logo: football",
+  "type": "B",
+  "sport": "All",
+  "state": "files ready",
+  "owner": "Public Relations and Merchandising",
+  "script": "project files: merch/football/"
+ },
+ {
+  "no": "B-009",
+  "id": "voice",
+  "name": "Eric's voice guide",
+  "type": "B",
+  "sport": "All",
+  "state": "in use",
+  "owner": "Editor-in-Chief",
+  "script": "docs/voice/ERIC-VOICE.md"
+ },
+ {
+  "no": "D-001",
+  "id": "design",
+  "name": "Design rules",
+  "type": "D",
+  "sport": "All",
+  "state": "in use",
+  "owner": "Art Director",
+  "script": "DESIGN.md"
+ },
+ {
+  "no": "D-002",
+  "id": "house-style",
+  "name": "House writing style",
+  "type": "D",
+  "sport": "All",
+  "state": "in use",
+  "owner": "Copy Editor",
+  "script": "docs/voice/HOUSE-STYLE.md"
+ },
+ {
+  "no": "D-003",
+  "id": "review-path",
+  "name": "Review path before anything goes public",
+  "type": "D",
+  "sport": "All",
+  "state": "in use",
+  "owner": "Editor-in-Chief",
+  "script": "docs/process/REVIEW-PATH.md"
+ },
+ {
+  "no": "D-004",
+  "id": "game-day",
+  "name": "Game day change rules",
+  "type": "D",
+  "sport": "All",
+  "state": "in use",
+  "owner": "Data Engineer",
+  "script": "docs/process/GAME-DAY-CHANGES.md"
+ },
+ {
+  "no": "D-005",
+  "id": "runbook",
+  "name": "Operations runbook",
+  "type": "D",
+  "sport": "All",
+  "state": "in use",
+  "owner": "Data Engineer",
+  "script": "RUNBOOK.md"
+ },
+ {
+  "no": "D-006",
+  "id": "schedule",
+  "name": "Posting schedule",
+  "type": "D",
+  "sport": "All",
+  "state": "in use",
+  "owner": "Social Producer",
+  "script": "docs/POSTING-SCHEDULE.md"
+ },
+ {
+  "no": "D-007",
+  "id": "gotn",
+  "name": "Game of the Night formula",
+  "type": "D",
+  "sport": "All",
+  "state": "in use",
+  "owner": "NHL Desk Editor",
+  "script": "GOTN.md"
+ },
+ {
+  "no": "D-008",
+  "id": "gotn-test",
+  "name": "Game of the Night thread test",
+  "type": "D",
+  "sport": "All",
+  "state": "in use",
+  "owner": "Social Producer",
+  "script": "docs/process/GOTN-THREAD-TEST.md"
+ },
+ {
+  "no": "D-009",
+  "id": "engagement",
+  "name": "Engagement playbook",
+  "type": "D",
+  "sport": "All",
+  "state": "in use",
+  "owner": "Social Producer",
+  "script": "docs/social/ENGAGEMENT-PLAYBOOK.md"
+ },
+ {
+  "no": "D-010",
+  "id": "growth",
+  "name": "Growth and money plan",
+  "type": "D",
+  "sport": "All",
+  "state": "in use",
+  "owner": "Strategist",
+  "script": "docs/strategy/GROWTH-AND-MONEY.md"
+ },
+ {
+  "no": "D-011",
+  "id": "ideas",
+  "name": "Ideas backlog",
+  "type": "D",
+  "sport": "All",
+  "state": "in use",
+  "owner": "Ideas Lead",
+  "script": "docs/ideas/IDEAS-BACKLOG.md"
+ },
+ {
+  "no": "D-012",
+  "id": "shelf",
+  "name": "Shelved ideas",
+  "type": "D",
+  "sport": "All",
+  "state": "in use",
+  "owner": "Ideas Lead",
+  "script": "docs/ideas/SHELF.md"
+ },
+ {
+  "no": "D-013",
+  "id": "sources",
+  "name": "Data sources and terms",
+  "type": "D",
+  "sport": "All",
+  "state": "in use",
+  "owner": "Rights and Compliance",
+  "script": "docs/data/SOURCES.md"
+ },
+ {
+  "no": "D-014",
+  "id": "changelog",
+  "name": "Model change log",
+  "type": "D",
+  "sport": "All",
+  "state": "in use",
+  "owner": "Statistician",
+  "script": "docs/models/CHANGELOG.md"
+ },
+ {
+  "no": "D-015",
+  "id": "refinement",
+  "name": "Monthly model refinement plan",
+  "type": "D",
+  "sport": "All",
+  "state": "in use",
+  "owner": "Statistician",
+  "script": "docs/models/REFINEMENT.md"
+ },
+ {
+  "no": "D-016",
+  "id": "visual-standard",
+  "name": "Phone legibility standard",
+  "type": "D",
+  "sport": "All",
+  "state": "in use",
+  "owner": "Visual Editor",
+  "script": "docs/visual/VISUAL-EDITOR.md"
+ },
+ {
+  "no": "D-017",
+  "id": "site-research",
+  "name": "Website visual research",
+  "type": "D",
+  "sport": "All",
+  "state": "in use",
+  "owner": "Web Designer",
+  "script": "docs/site/VISUAL-RESEARCH.md"
+ },
+ {
+  "no": "D-018",
+  "id": "deep-dive-template",
+  "name": "Player deep dive template",
+  "type": "D",
+  "sport": "All",
+  "state": "in use",
+  "owner": "Analyst",
+  "script": "docs/players/DEEP-DIVE-TEMPLATE.md"
+ },
+ {
+  "no": "D-019",
+  "id": "p-waiting",
+  "name": "Waiting on Eric",
+  "type": "D",
+  "sport": "All",
+  "state": "current",
+  "owner": "Chief of Staff",
+  "script": "private page"
+ },
+ {
+  "no": "D-020",
+  "id": "p-library",
+  "name": "Fine Print asset library",
+  "type": "D",
+  "sport": "All",
+  "state": "current",
+  "owner": "Art Director",
+  "script": "private page"
+ },
+ {
+  "no": "D-021",
+  "id": "p-business",
+  "name": "Business review, December 2026",
+  "type": "D",
+  "sport": "All",
+  "state": "current",
+  "owner": "Strategist",
+  "script": "private page"
+ },
+ {
+  "no": "D-022",
+  "id": "p-platforms",
+  "name": "X vs Bluesky vs Instagram",
+  "type": "D",
+  "sport": "All",
+  "state": "reference",
+  "owner": "Strategist",
+  "script": "private page"
+ },
+ {
+  "no": "D-023",
+  "id": "p-x-plan",
+  "name": "X engagement plan",
+  "type": "D",
+  "sport": "All",
+  "state": "current",
+  "owner": "Social Producer",
+  "script": "private page"
+ },
+ {
+  "no": "D-024",
+  "id": "p-practice",
+  "name": "Asking better questions (two-week practice)",
+  "type": "D",
+  "sport": "All",
+  "state": "current",
+  "owner": "Social Producer",
+  "script": "private page"
+ },
+ {
+  "no": "D-025",
+  "id": "p-ig-launch",
+  "name": "Instagram and TikTok launch plan",
+  "type": "D",
+  "sport": "All",
+  "state": "reference",
+  "owner": "Social Producer",
+  "script": "private page"
+ },
+ {
+  "no": "D-026",
+  "id": "p-ig-content",
+  "name": "Instagram and TikTok content plan",
+  "type": "D",
+  "sport": "All",
+  "state": "current",
+  "owner": "Social Producer",
+  "script": "private page"
+ },
+ {
+  "no": "D-027",
+  "id": "p-gotn",
+  "name": "Game of the Night test plan",
+  "type": "D",
+  "sport": "All",
+  "state": "current",
+  "owner": "Social Producer",
+  "script": "private page"
+ },
+ {
+  "no": "D-028",
+  "id": "p-versions",
+  "name": "Model versions: post lookup",
+  "type": "D",
+  "sport": "All",
+  "state": "current",
+  "owner": "Statistician",
+  "script": "private page"
+ },
+ {
+  "no": "D-029",
+  "id": "p-calibration",
+  "name": "How our win chances hold up",
+  "type": "D",
+  "sport": "All",
+  "state": "reference",
+  "owner": "Statistician",
+  "script": "private page"
+ },
+ {
+  "no": "D-030",
+  "id": "p-phone-nhl",
+  "name": "NHL phone-first mockups",
+  "type": "D",
+  "sport": "All",
+  "state": "reference",
+  "owner": "Visual Editor",
+  "script": "private page"
+ },
+ {
+  "no": "D-031",
+  "id": "p-phone-nba",
+  "name": "NBA phone-first mockups",
+  "type": "D",
+  "sport": "All",
+  "state": "reference",
+  "owner": "Visual Editor",
+  "script": "private page"
+ },
+ {
+  "no": "D-032",
+  "id": "p-phone-nfl",
+  "name": "NFL phone-first mockups",
+  "type": "D",
+  "sport": "All",
+  "state": "reference",
+  "owner": "Visual Editor",
+  "script": "private page"
+ },
+ {
+  "no": "M-034",
+  "id": "nhl-goalie-skill",
+  "name": "NHL goalie skill",
+  "type": "M",
+  "sport": "NHL",
+  "state": "in use",
+  "owner": "Statistician",
+  "script": "docs/whitepapers/nhl-goalie-skill.md"
+ },
+ {
+  "no": "D-033",
+  "id": "org-map",
+  "name": "Org map",
+  "type": "D",
+  "sport": "All",
+  "state": "live",
+  "owner": "Chief of Staff",
+  "script": "project files"
  }
 ]

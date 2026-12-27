@@ -18,6 +18,23 @@ Format:
 
 ---
 
+## 2026-12-27 · NHL goalie skill v1, goalie worth in dollars (private cards)
+- Change: goalies rated by a state-space model with an age curve (nhl/worth/goalie_skill.py), settings learned from 2005-06 to 2020-21. Goalie worth prints for this season and next, whole millions, range beside it.
+- Why: Eric (Dec 27): judge goalies on goals saved above expected instead of game results, use more than one kind of evidence, push principal components, GLMs and deeper methods.
+- Evidence: ten half seasons since January 2022, slope 1.12 [.75, 1.42], squared error removed 4.0% [1.3, 7.2] of the 10% or so that is not chance. Principal components, GLMs, mixed models, a Gaussian process and boosted trees did not beat it. Weak: 2023-24 and goalies who changed teams. Worth's main test (skaters and goalies on game results) is +0.0049 [-0.0030, +0.0132] over pay, still not proven.
+- Model Reviewer: rating passes with conditions; dollars pass for private cards, provisional until a frozen test after the regular season.
+- Posts affected: none (private cards).
+- Rolled back if: the frozen ratings remove no error on games after Dec 27 and the interval over all halves includes 0.
+
+## 2026-12-27 · NHL goalie contract price v2.4 -> v3 · PR 243
+- Change: learned from 274 goalie deals since 2010 instead of 58, on his whole record, best workloads, career starts and past pay (nhl/contracts/goalies.py, goalie_deals.csv). Six wrong rows in signings.csv corrected. The worth refresh, broken since the on-ice files were added on Dec 26, runs again.
+- Why: Eric (Dec 27): "How are the goalie contracts predicted so accurately by guys like Dom? ... What are we missing here?"; "We should grab contract history too."
+- Evidence: 39 unseen deals from 2025 and 2026, average miss $1.14M -> $0.94M, gain $0.19M [-0.01, 0.40]; root mean squared miss $1.64M -> $1.31M, gain $0.33M [0.08, 0.55]. Not proven on the average miss; script: python3 nhl/contracts/resign.py --backtest. Model Reviewer: pass with conditions, all made.
+- Goalies with fewer than 10 starts in three seasons get the median pay of such goalies: average miss $0.16M against the model's $0.25M on 60 deals from 2018 to 2024.
+- Goalie worth in dollars: a second version was blocked. A candidate is frozen in nhl/worth/goalie_candidate.py and gets graded once, after the regular season, on games from Dec 27 on.
+- Posts affected: none (private cards).
+- Rolled back if: the 2027 goalie signings are priced worse than v2.4 would have (both logged in nhl/contracts/predictions/).
+
 ## 2026-12-27 · NHL preview: three most likely finals replace the score pick · display rule
 - Change: the preview card lists the three most common finals of the 10,000 simulated games, either team winning, with
   their chances. The drawn projected final (PR 132) is gone. Sim inputs are rounded before the run, so the list and the
@@ -28,15 +45,6 @@ Format:
 - Review: no Model Reviewer run; no model output changed. Eric OK: Dec 27 in the thread.
 - Posts affected: NHL game preview pick card and its alt text.
 - Rolled back if: Eric wants a single score back.
-
-## 2026-12-27 · NHL goalie contract price v2.4 -> v3 · PR 243
-- Change: learned from 274 goalie deals since 2010 instead of 58, on his whole record, best workloads, career starts and past pay (nhl/contracts/goalies.py, goalie_deals.csv). Six wrong rows in signings.csv corrected. The worth refresh, broken since the on-ice files were added on Dec 26, runs again.
-- Why: Eric (Dec 27): "How are the goalie contracts predicted so accurately by guys like Dom? ... What are we missing here?"; "We should grab contract history too."
-- Evidence: 39 unseen deals from 2025 and 2026, average miss $1.14M -> $0.94M, gain $0.19M [-0.01, 0.40]; root mean squared miss $1.64M -> $1.31M, gain $0.33M [0.08, 0.55]. Not proven on the average miss; script: python3 nhl/contracts/resign.py --backtest. Model Reviewer: pass with conditions, all made.
-- Goalies with fewer than 10 starts in three seasons get the median pay of such goalies: average miss $0.16M against the model's $0.25M on 60 deals from 2018 to 2024.
-- Goalie worth in dollars: a second version was blocked. A candidate is frozen in nhl/worth/goalie_candidate.py and gets graded once, after the regular season, on games from Dec 27 on.
-- Posts affected: none (private cards).
-- Rolled back if: the 2027 goalie signings are priced worse than v2.4 would have (both logged in nhl/contracts/predictions/).
 
 ## 2026-12-26 · NHL player card: average player in his role on the chart, map of the goals he sets up, 84 games · PR 243
 - Change: the running total has a dotted line at the pace of the average player on the same line or pair this season (goalies: No. 1 goalies), and the table's role row is now that same average instead of the median. A second rink shows where the goals he had the first assist on were scored from, since 2024-25, with who finished them. The chart and the summer forecast's schedule now use 84 games from 2026-27.

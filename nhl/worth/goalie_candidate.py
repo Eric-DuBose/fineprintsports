@@ -1,4 +1,4 @@
-"""The next goalie rating, frozen on Dec 27, 2026 so that later games can judge it. Nothing prints it: goalies have no dollar worth.
+"""The next goalie rating, frozen on Dec 27, 2026 so that later games can judge it. It prints nowhere: it is the simple rating that goalie_skill.py, which the cards use, is compared with.
 
 python3 nhl/worth/goalie_candidate.py --freeze    write data/goalie_candidate.csv (done once; do not redo it)
 python3 nhl/worth/goalie_candidate.py             grade it on the games played since
@@ -28,7 +28,7 @@ def freeze():
 
 def grade():
     if pd.Timestamp.now() < pd.Timestamp(DUE): return print(f"Not graded before {DUE}, so nobody can look early and stop when it passes")
-    d = games(); d = d[d.day >= FROZEN]; r = pd.read_csv(FILE).set_index("player_id").rating; q = d.groupby("player_id")[["gsae", "xga"]].sum().join(r).fillna(dict(rating=0.)); w = q.xga.values
+    d = games(); d = d[(d.day >= FROZEN) & (d.day < DUE)]; r = pd.read_csv(FILE).set_index("player_id").rating; q = d.groupby("player_id")[["gsae", "xga"]].sum().join(r).fillna(dict(rating=0.)); w = q.xga.values
     if w.sum() < 2000: return print(f"{len(d)} goalie games since {FROZEN}: too few to grade")
     def score(i): a, b, c = q.rating.values[i], (q.gsae / q.xga).values[i], w[i]; a, b = a - np.average(a, weights=c), b - np.average(b, weights=c); return (c * a * b).sum() / (c * a * a).sum(), 1 - (c * (b - a) ** 2).sum() / (c * b * b).sum()
     g = np.random.default_rng(0); B = np.array([score(g.integers(0, len(q), len(q))) for _ in range(2000)]); lo, hi = np.percentile(B, [2.5, 97.5], axis=0); s = score(np.arange(len(q)))

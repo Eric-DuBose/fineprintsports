@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2137065415071424602",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5mwymbqi52h",
+  "updated_at": "2026-12-27T05:57:57.736165+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "\"A 75% chance\" doesn't say a chance of what. Added \"to win\" so it reads clearly the first time.",
+      "Graphic, not part of the story edit: in \"How it swung\", the numbered swing markers cover the \"GRIZZLIES\" label and crowd the \"Grizzlies low: 75%\" note, which is hard to read on a phone.",
+      "Alt text, not part of the story edit: \"how rare the game was\" appears twice."
+    ],
+    "before": "Grizzlies 122, Clippers 100\n\nMemphis never dropped below a 75% chance in our model. Cam Spencer had 20 points and 11 assists.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #GrindCity #ClipperNation",
+    "after": "Grizzlies 122, Clippers 100\n\nMemphis never dropped below a 75% chance to win in our model. Cam Spencer had 20 points and 11 assists.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #GrindCity #ClipperNation",
+    "model": "claude-sonnet-5-6"
+  }
+}

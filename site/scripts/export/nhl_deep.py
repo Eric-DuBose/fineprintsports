@@ -1,11 +1,9 @@
-"""The deep NHL pages: players, Fine Print metrics, playoff odds, the what-if inputs and the rooting guide.
+"""The deep NHL pages: Fine Print metrics, playoff odds, the what-if inputs and the rooting guide.
 
     OMP_NUM_THREADS=1 python3 site/scripts/export/nhl_deep.py OUT_DIR ASOF [--history 30] [--n 10000]
 
 ASOF is the morning the numbers are for (the site's "today"): every game that started on an earlier date is final.
 Writes, under OUT_DIR (site/public/data/nhl, git-ignored):
-  players.json            every skater and goalie this season: season line with league rank and last-10 value
-  rosters/<TEAM>.json     each team's players with every game (the player pages read these)
   metrics.json            the Fine Print team metrics (docs/whitepapers/nhl-fine-print-metrics.md): value, rank,
                           last 10, per-game values, and the league's notable games for each
   playoffs.json           season simulation (nhl/game/season_sim.py): odds today, the last --history mornings rerun
@@ -15,7 +13,7 @@ Writes, under OUT_DIR (site/public/data/nhl, git-ignored):
   schedule.json           every remaining game with the model's win chance (team pages, head-to-head)
 
 House code only: pregame v3 (nhl/game/pregame_v3.py), FP-xG v1 (the production fit pregame v3 reads), live win
-probability v2 (nhl/game/gamedata.py), Game Score (gamedata.py weights). Nothing here posts.
+probability v2 (nhl/game/gamedata.py). Players come from the card facts (nhl_players.py). Nothing here posts.
 """
 import argparse, pathlib, sys, time
 from datetime import date, timedelta
@@ -30,7 +28,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument("out"); ap.add_argument("asof"); ap.add_argument("--history", type=int, default=30); ap.add_argument("--n", type=int, default=SS.N_SIMS)
 ap.add_argument("--skip-history", action="store_true")
 A = ap.parse_args()
-OUT = pathlib.Path(A.out); (OUT / "rosters").mkdir(parents=True, exist_ok=True)
+OUT = pathlib.Path(A.out); OUT.mkdir(parents=True, exist_ok=True)
 T0 = time.time()
 lap = lambda m: print(f"nhl_deep: {m} ({time.time() - T0:.0f}s)", flush=True)
 r = lambda v, n=3: None if v is None or (isinstance(v, float) and not np.isfinite(v)) else round(float(v), n)
@@ -92,144 +90,9 @@ fpjson.dump(OUT / "schedule.json", dict(asof=A.asof, games=playoffs["sim"]["game
                                          pairs=PAIRS, ink={t: c[0] for t, c in logo_ink.NHL.items()}))
 lap("playoffs.json")
 
-# =============== players ===============
-LU = B["LU"]; LU = LU[LU.game_id.isin(DONE_IDS)].copy()
+# =============== this season's events and shots, for the team metrics (players: nhl_players.py) ===============
 EV = xg.load(); EV = EV[EV.season == SEASON]; EV = EV[EV.game_id.isin(DONE_IDS)].copy()
 SH = B["sh"]; SH = SH[(SH.season == SEASON) & SH.game_id.isin(DONE_IDS) & (SH.period_type != "SO")].copy()
-PL = pd.read_csv(ROOT / "nhl/game/data/players.csv").drop_duplicates("player_id").set_index("player_id")
-full = lambda pid, fb: PL.name.get(int(pid), fb)
-ev_r = EV[EV.period_type != "SO"]
-gl = ev_r[ev_r.type == "goal"]
-a1 = gl.dropna(subset=["p2"]).groupby(["game_id", "p2"]).size()
-fo = ev_r[ev_r.type == "faceoff"]
-fow = fo.groupby(["game_id", "p1"]).size(); fol = fo.groupby(["game_id", "p2"]).size()
-pn = ev_r[ev_r.type == "penalty"]
-pt = pn.groupby(["game_id", "p1"]).size(); pdr = pn.dropna(subset=["p2"]).groupby(["game_id", "p2"]).size()
-ixg = SH.groupby(["game_id", "p1"]).xg.sum()
-is5 = (SH.own_sk == 5) & (SH.opp_sk == 5) & ~SH.empty_net & ~SH.own_pulled
-ixg5 = SH[is5].groupby(["game_id", "p1"]).xg.sum()
-gk_faced = SH[~SH.empty_net & SH.goalie_id.notna()].groupby(["game_id", "goalie_id"]).agg(xga=("xg", "sum"), ga=("goal", "sum"))
-key = list(zip(LU.game_id, LU.player_id))
-look = lambda s: s.reindex(key).fillna(0).values
-LU["a1"] = look(a1); LU["a2"] = (LU.assists - LU.a1).clip(lower=0)
-LU["fow"] = look(fow); LU["fol"] = look(fol); LU["pt"] = look(pt); LU["pd"] = look(pdr)
-LU["ixg"] = look(ixg); LU["ixg5"] = look(ixg5)
-LU["gsax"] = (gk_faced.xga - gk_faced.ga).reindex(key).values
-for c in ("blocks", "sog", "plus_minus", "hits", "pim", "saves", "goals_against", "shots_against"):
-    LU[c] = pd.to_numeric(LU[c], errors="coerce").fillna(0)
-LU["gs"] = np.where(LU.pos == "G", -0.75 * LU.goals_against + 0.1 * LU.saves,
-                    0.75 * LU.goals + 0.7 * LU.a1 + 0.55 * LU.a2 + 0.075 * LU.sog + 0.05 * LU.blocks + 0.15 * LU.pd - 0.15 * LU.pt
-                    + 0.01 * LU.fow - 0.01 * LU.fol + 0.15 * LU.plus_minus)
-LU = LU[(LU.toi_sec > 0) | (LU.pos != "G")]
-LU = LU.merge(DONE[["gid", "day", "H", "A", "h"]], left_on="game_id", right_on="gid")
-LU["team"] = LU.team_id.map(ID2)
-LU["home"] = LU.team_id == LU.h
-LU["opp"] = np.where(LU.home, LU.A, LU.H)
-LU = LU.sort_values(["player_id", "day", "game_id"])
-
-SK_STATS = [  # key, label, per game or total, higher is better, decimals
-    ("gp", "Games", "tot", True, 0), ("g", "Goals", "tot", True, 0), ("a", "Assists", "tot", True, 0), ("p", "Points", "tot", True, 0),
-    ("toi", "Time on ice per game (min)", "pg", True, 1), ("sog", "Shots on goal", "tot", True, 0), ("ixg", "Individual xG", "tot", True, 1),
-    ("ixg5", "Individual xG at 5-on-5", "tot", True, 1), ("gmx", "Goals minus individual xG", "tot", True, 1),
-    ("gs", "Game Score per game", "pg", True, 2), ("pm", "Plus-minus", "tot", True, 0), ("blk", "Blocked shots", "tot", True, 0),
-    ("hits", "Hits", "tot", True, 0), ("pim", "Penalty minutes", "tot", False, 0), ("pts60", "Points per 60", "pg", True, 2),
-    ("fo", "Faceoff win %", "pct", True, 1)]
-GK_STATS = [("gp", "Games", "tot", True, 0), ("svp", "Save %", "pct", True, 3), ("gsax", "Goals saved above expected", "tot", True, 1),
-            ("gaa", "Goals against average", "pg", False, 2), ("sa", "Shots faced", "tot", True, 0), ("gs", "Game Score per game", "pg", True, 2)]
-SK_MIN, GK_MIN = 10, 8
-
-
-def sk_line(d):
-    n = len(d)
-    if not n: return {}
-    toi = d.toi_sec.sum() / 60
-    fot = d.fow.sum() + d.fol.sum()
-    return dict(gp=n, g=d.goals.sum(), a=d.assists.sum(), p=d.goals.sum() + d.assists.sum(), toi=toi / n, sog=d.sog.sum(), ixg=d.ixg.sum(),
-                ixg5=d.ixg5.sum(), gmx=d.goals.sum() - d.ixg.sum(), gs=d.gs.mean(), pm=d.plus_minus.sum(), blk=d.blocks.sum(), hits=d.hits.sum(),
-                pim=d.pim.sum(), pts60=(d.goals.sum() + d.assists.sum()) * 60 / max(toi, 1e-9), fo=(100 * d.fow.sum() / fot) if fot >= 50 else None)
-
-
-def gk_line(d):
-    n = len(d)
-    if not n: return {}
-    sa, ga = d.shots_against.sum(), d.goals_against.sum()
-    return dict(gp=n, svp=(1 - ga / sa) if sa else None, gsax=d.gsax.sum(skipna=True), gaa=ga * 3600 / max(d.toi_sec.sum(), 1), sa=sa, gs=d.gs.mean())
-
-
-players = {}
-for pid, d in LU.groupby("player_id"):
-    pos = d.pos.iloc[-1]
-    g = pos == "G"
-    line = gk_line(d) if g else sk_line(d)
-    l10 = gk_line(d.tail(10)) if g else sk_line(d.tail(10))
-    players[int(pid)] = dict(id=int(pid), name=full(pid, d.name.iloc[-1]), pos=pos, team=d.team.iloc[-1], teams=list(dict.fromkeys(d.team)), goalie=g,
-                             line=line, l10=l10, d=d)
-
-
-def ranks(stats, goalie):
-    pool = [p for p in players.values() if p["goalie"] == goalie and p["line"]["gp"] >= (GK_MIN if goalie else SK_MIN)]
-    for k, _, kind, hi, nd in stats:
-        vals = [(p["line"].get(k), p) for p in pool if p["line"].get(k) is not None]
-        vals.sort(key=lambda x: -x[0] if hi else x[0])
-        rk, prev = 0, None
-        for i, (v, p) in enumerate(vals):
-            if prev is None or round(v, nd + 2) != prev: rk = i + 1
-            prev = round(v, nd + 2)
-            p.setdefault("rank", {})[k] = rk
-        for p in players.values():
-            if p["goalie"] != goalie: continue
-            p.setdefault("rank", {})
-
-
-ranks(SK_STATS, False); ranks(GK_STATS, True)
-
-
-def trend(p, k, kind, hi):
-    """Last 10 games against the season, both as a rate: up = better lately."""
-    v, w = p["line"].get(k), p["l10"].get(k)
-    if v is None or w is None or p["line"]["gp"] < 12: return None
-    if kind == "tot":
-        v, w = v / p["line"]["gp"], w / min(10, p["line"]["gp"])
-    tol = max(abs(v) * 0.1, 0.02 if kind != "pct" else 0.005)
-    if abs(w - v) <= tol: return "flat"
-    return "up" if (w > v) == hi else "down"
-
-
-def stat_block(p):
-    st = GK_STATS if p["goalie"] else SK_STATS
-    return {k: dict(v=r(p["line"].get(k), nd + (1 if kind == "pg" or kind == "pct" else 0) if k != "svp" else 3), rank=p.get("rank", {}).get(k),
-                    l10=r(p["l10"].get(k), nd + 1), trend=trend(p, k, kind, hi)) for k, _, kind, hi, nd in st}
-
-
-def glog(p):
-    d = p["d"]
-    if p["goalie"]:
-        return [[int(x.gid), x.day.date().isoformat(), x.opp, bool(x.home), int(x.toi_sec), int(x.shots_against), int(x.saves), int(x.goals_against),
-                 r(x.gsax, 2), str(x.decision) if isinstance(x.decision, str) else "", r(x.gs, 2), x.team] for x in d.itertuples()]
-    return [[int(x.gid), x.day.date().isoformat(), x.opp, bool(x.home), int(x.toi_sec), int(x.goals), int(x.a1), int(x.a2), int(x.sog), r(x.ixg, 2),
-             r(x.gs, 2), int(x.plus_minus), int(x.blocks), int(x.hits), int(x.pim), int(x.fow), int(x.fol), x.team] for x in d.itertuples()]
-
-
-SK_LOG = ["gid", "date", "opp", "home", "toi", "g", "a1", "a2", "sog", "ixg", "gs", "pm", "blk", "hits", "pim", "fow", "fol", "team"]
-GK_LOG = ["gid", "date", "opp", "home", "toi", "sa", "sv", "ga", "gsax", "dec", "gs", "team"]
-idx = []
-for t in SS.TEAMS:
-    mine = [p for p in players.values() if p["team"] == t]
-    out = dict(team=t, asof=A.asof, sk_cols=SK_LOG, gk_cols=GK_LOG,
-               players=[dict(id=p["id"], name=p["name"], pos=p["pos"], goalie=p["goalie"], teams=p["teams"], s=stat_block(p), log=glog(p)) for p in mine])
-    fpjson.dump(OUT / "rosters" / f"{t}.json", out)
-for p in players.values():
-    L = p["line"]
-    if p["goalie"]:
-        idx.append([p["id"], p["name"], p["team"], "G", L["gp"], r(L["svp"], 3), r(L["gsax"], 1), r(L["gaa"], 2), r(L["gs"], 2)])
-    else:
-        idx.append([p["id"], p["name"], p["team"], p["pos"], L["gp"], int(L["g"]), int(L["a"]), int(L["p"]), r(L["toi"], 1), int(L["sog"]),
-                    r(L["ixg"], 1), r(L["gs"], 2), int(L["pm"])])
-fpjson.dump(OUT / "players.json", dict(asof=A.asof, sk_cols=["id", "name", "team", "pos", "gp", "g", "a", "p", "toi", "sog", "ixg", "gs", "pm"],
-                                        gk_cols=["id", "name", "team", "pos", "gp", "svp", "gsax", "gaa", "gs"],
-                                        labels={k: l for k, l, *_ in SK_STATS + GK_STATS}, sk_min=SK_MIN, gk_min=GK_MIN,
-                                        skaters=[x for x in idx if x[3] != "G"], goalies=[x for x in idx if x[3] == "G"]))
-lap(f"players ({len(players)})")
 
 # =============== Fine Print team metrics ===============
 # live win probability v2 (gamedata.fit_wp), fit on earlier seasons with the pregame v3 walk-forward chance as its prior

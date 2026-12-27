@@ -16,10 +16,10 @@ const kindOf = (t) => ({ wrist: "Wrist/snap", snap: "Wrist/snap" })[t] || cap(t)
 const HQ = 0.15;
 
 /** Team-color chip: background mixed toward the paper, text in whichever of ink or paper reads better. */
-const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+export const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
 const lum = (c) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]); };
 const contrast = (a, b) => (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
-function tint(c, a) {
+export function tint(c, a) {
   const P = rgb(PAPER), m = rgb(c).map((v, i) => Math.round(v * a + P[i] * (1 - a)));
   const L = lum(m), fg = contrast(L, lum(rgb(PAPER))) > contrast(L, lum(rgb(INK))) ? PAPER : INK;
   return { bg: `rgb(${m.join(",")})`, fg };

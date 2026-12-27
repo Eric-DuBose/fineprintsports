@@ -1,13 +1,12 @@
 {
   "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5nyoxoswr2d",
-  "updated_at": "2026-12-27T16:01:01.328536+00:00",
+  "updated_at": "2026-12-27T16:43:24.282241+00:00",
   "copy_editor": {
-    "verdict": "FIX",
-    "problems": [
-      "\"The Broncos can clinch today too\" doesn't say what they can clinch. Coming right after the Bills line, \"too\" can read as if Denver can also get the No. 1 seed. The graphic and facts say it's a playoff spot."
-    ],
-    "before": "Who can clinch today\n\nThe Bills clinch the No. 1 seed with a Jaguars loss or tie. The Broncos can clinch today too.\n\n#FinePrintSports #NFL #BillsMafia #BroncosCountry",
+    "verdict": "APPROVED",
+    "problems": [],
+    "before": "Who can clinch today\n\nThe Bills clinch the No. 1 seed with a Jaguars loss or tie. The Broncos can clinch a playoff spot today.\n\n#FinePrintSports #NFL #BillsMafia #BroncosCountry",
     "after": "Who can clinch today\n\nThe Bills clinch the No. 1 seed with a Jaguars loss or tie. The Broncos can clinch a playoff spot today.\n\n#FinePrintSports #NFL #BillsMafia #BroncosCountry",
-    "model": "claude-sonnet-5-6"
-  }
+    "model": null
+  },
+  "x": "https://x.com/i/status/2137227858929914253"
 }

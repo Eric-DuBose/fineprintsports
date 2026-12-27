@@ -215,7 +215,10 @@ def yardsticks(pid, me, group, gp):
 @functools.lru_cache(None)
 def passes(season):
     """Every goal of a season with the player who made the last pass (p2)."""
-    return pd.read_csv(GD / f"events_{season}.csv.gz", usecols=["game_id", "idx", "type", "p2"]).query("type == 'goal'")
+    ev = pd.read_csv(GD / f"events_{season}.csv.gz", usecols=["game_id", "idx", "type", "p2"])
+    new = [pd.read_csv(f, usecols=ev.columns) for f in sorted((GD / "live").glob(f"{season // 10000}*.csv.gz"))]     # games since the last full pull, one file each; they win, as in xg.load()
+    if new: new = pd.concat(new); ev = pd.concat([ev[~ev.game_id.isin(new.game_id.unique())], new])
+    return ev.query("type == 'goal'")
 
 
 def deal(F, pid):

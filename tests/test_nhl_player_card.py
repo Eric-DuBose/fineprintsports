@@ -61,3 +61,15 @@ def test_average_line_meets_the_table_and_setups_are_first_assists():
     assert P["slot"] == "First pair" and abs(P["pace"] * F["line"]["gp"] - P["p"]) < 1e-9
     assert S["goals"] == sum(S["zones"].values()) and S["goals"] >= sum(x["n"] for x in S["to"]) > 0 and "8480069" not in str(S["to"])
     assert "First pair avg" in card.runs(F, "#6F263D") and "setups" not in card_facts.facts("8476883")
+
+
+def test_setups_include_games_added_since_the_last_full_pull():
+    """They stopped at Dec 12 until Dec 27, 2026: only the full pull was read, not the daily files."""
+    import pandas as pd
+    base = pd.read_csv(card_facts.GD / "events_20262027.csv.gz", usecols=["game_id"]).game_id.max(); live = max(int(f.name.split(".")[0]) for f in (card_facts.GD / "live").glob("2026*.csv.gz"))
+    assert card_facts.passes(20262027).game_id.max() > base or live <= base
+
+
+def test_ice_time_rounds_to_the_nearest_second():
+    toi = card.STAT["toi"][2]
+    assert toi(12 + 21 / 60) == "12:21" and toi(19 + 59.8 / 60) == "20:00"

@@ -43,7 +43,7 @@ def test_nobody_is_worth_less_than_the_minimum_and_ranks_are_ranks():
 
 
 def test_goalie_dollars_stop_after_next_season():
-    w = W.worth(VASILEVSKIY); assert w["low"] <= w["dollars"] <= w["high"] and w["give"] > 1 and "." not in w["printed"]     # whole millions, range beside it (Model Reviewer, Dec 27)
+    w = W.worth(VASILEVSKIY); assert w["low"] <= w["dollars"] <= w["high"] and w["give"] > 1 and w["printed"] == f"${w['dollars']:.1f}M"     # Eric, Dec 27: "8.1 is different than 8, or 9"
     assert W.worth(VASILEVSKIY, W.SEASON + 1)["dollars"] < w["dollars"], "a year older at 32"
     late = W.worth(VASILEVSKIY, W.SEASON + 2); assert late["dollars"] is None and late["printed"] is None and late["share"] is None
 

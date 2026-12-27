@@ -123,7 +123,8 @@ def compute(allg, season, games, sims=5000, seed=7, start=None):
     teams = {t: {**T1[t], "rec0": T0[t]["rec"], "rank0": T0[t]["rank"], "settled": res["now"][1].get(t), "settled0": res["before"][1].get(t),
                  **{k: res["now"][0][t][k] for k in ("playoffs", "division", "seed1")},
                  **{k + "0": res["before"][0][t][k] for k in ("playoffs", "division", "seed1")}} for t in S.TEAMS}
-    return {"at": dt.datetime.now(ET).isoformat(timespec="minutes"), "games": win, "teams": teams, "flips": flips, "sims": sims}
+    wk = allg[(allg.season == season) & (allg.away_team == win[0]["away"]) & (allg.home_team == win[0]["home"]) & (allg.game_type == "REG")].week
+    return {"at": dt.datetime.now(ET).isoformat(timespec="minutes"), "week": int(wk.iloc[0]), "games": win, "teams": teams, "flips": flips, "sims": sims}
 
 
 def _pct(p, sure):

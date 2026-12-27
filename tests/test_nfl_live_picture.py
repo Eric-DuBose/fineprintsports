@@ -73,7 +73,7 @@ def test_card_says_what_the_numbers_say():
     T = {"CLE": v(7, 8, 0, .6, .4), "NE": v(8, 7, 0, .3, .8), "DEN": v(2, 2, 0, 1, .99, "berth")}
     s = P.story(T)
     assert "Browns" in s.split("move in")[0] and "Patriots" in s.split("move in")[1] and "Broncos" in s and "clinch a playoff spot" in s
-    assert P.movers(T) == [("NE", "playoffs"), ("CLE", "playoffs"), ("DEN", "playoffs")]
+    assert P.movers(T) == [("NE", "playoffs", -50), ("CLE", "playoffs", 20)]
     f = {"winner": "NE", "loser": "NYJ", "moves": [("CLE", 7, 8), ("NE", 8, 7)]}
     assert P.flip_line(f).index("in at 7") < P.flip_line(f).index("out")
     assert P.flip_line(dict(f, moves=[])) is None

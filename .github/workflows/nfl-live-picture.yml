@@ -32,4 +32,4 @@ jobs:
           mkdir -p nfl/raw
           curl -fsSL --retry 3 --retry-all-errors -o nfl/raw/games.csv https://github.com/nflverse/nfldata/raw/master/data/games.csv
       - name: The picture if every score holds
-        run: python nfl/live_picture.py ${WINDOW:+--window "$WINDOW"}
+        run: python nfl/live_picture.py --json ${WINDOW:+--window "$WINDOW"}

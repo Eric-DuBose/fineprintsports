@@ -123,7 +123,7 @@ def compute(allg, season, games, sims=5000, seed=7, start=None):
     teams = {t: {**T1[t], "rec0": T0[t]["rec"], "rank0": T0[t]["rank"], "settled": res["now"][1].get(t), "settled0": res["before"][1].get(t),
                  **{k: res["now"][0][t][k] for k in ("playoffs", "division", "seed1")},
                  **{k + "0": res["before"][0][t][k] for k in ("playoffs", "division", "seed1")}} for t in S.TEAMS}
-    return {"games": win, "teams": teams, "flips": flips, "sims": sims}
+    return {"at": dt.datetime.now(ET).isoformat(timespec="minutes"), "games": win, "teams": teams, "flips": flips, "sims": sims}
 
 
 def _pct(p, sure):
@@ -166,7 +166,8 @@ def main(argv=None):
     ap.add_argument("--games", default=str(ROOT / "raw/games.csv")); ap.add_argument("--season", type=int, default=2026)
     ap.add_argument("--scores"); ap.add_argument("--set", action="append", default=[]); ap.add_argument("--sims", type=int, default=5000)
     ap.add_argument("--window", help="HH:MM ET, the window's kickoff today (default: the latest one that has started)")
-    ap.add_argument("--out", help="also save the result as JSON")
+    ap.add_argument("--out", help="also save the result as JSON (visual/phone/nfl_live_picture.py draws it)")
+    ap.add_argument("--json", action="store_true", help="print the result as one JSON line at the end")
     a = ap.parse_args(argv)
     start = dt.datetime.combine(dt.datetime.now(ET).date(), dt.time.fromisoformat(a.window), ET) if a.window else None
     if a.scores: js = json.loads(pathlib.Path(a.scores).read_text())
@@ -175,6 +176,7 @@ def main(argv=None):
     games = board(js); by_hand(games, a.set)
     r = compute(pd.read_csv(a.games, low_memory=False), a.season, games, a.sims, start=start)
     print(text(r))
+    if a.json: print("JSON " + json.dumps(r, default=str))
     if a.out: pathlib.Path(a.out).write_text(json.dumps(r, indent=1, default=str))
 
 

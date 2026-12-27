@@ -14,7 +14,13 @@ picture for all teams if every score right now is final? It is for him to evalua
    elsewhere and run `python nfl/live_picture.py --scores board.json` (or `--set TB@ATL=23-9`) with the newest schedule file.
    If you still have no scores, tell Eric so. Never use old scores as if they were live.
 
+4. Draw the card: save the log's `JSON ` line (without that word) to a file and run
+   `python -m visual.phone.nfl_live_picture result.json out/live_picture`. The renderer calls `google-chrome`; in the cloud sandbox put a
+   small script of that name on PATH that runs `/opt/pw-browsers/chromium "$@"`. Open the image and look at it before sending. Save it to
+   /mnt/project-files/nfl-live-picture/DATE-WINDOW-card.png and attach it. If the card fails its layout check, send the words without it.
+
 ## What to send him
+The card, then a short read:
 - First line: who moves in, who falls out, who clinches or is eliminated, if it all holds. If nothing changes, say that.
 - Seeds 1 to 7 and the first team out, both conferences, with records.
 - The scores used and the time they were read.

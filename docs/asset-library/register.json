@@ -2993,5 +2993,15 @@
   "state": "reference",
   "owner": "Visual Editor",
   "script": "private page"
+ },
+ {
+  "no": "M-034",
+  "id": "nhl-goalie-skill",
+  "name": "NHL goalie skill",
+  "type": "M",
+  "sport": "NHL",
+  "state": "in use",
+  "owner": "Statistician",
+  "script": "docs/whitepapers/nhl-goalie-skill.md"
  }
 ]

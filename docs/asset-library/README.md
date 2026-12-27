@@ -189,6 +189,7 @@ written from it by `python scripts/assets.py readme`, so don't edit the tables b
 | M-031 | NHL season simulation and playoff odds | NHL | in use | Statistician | `docs/whitepapers/nhl-season-simulation.md` |  |
 | M-032 | NHL Tonight scenarios | NHL | in use | Statistician | `docs/whitepapers/nhl-tonight-scenarios.md` |  |
 | M-033 | NHL Offensive-zone time estimate | NHL | in use | Statistician | `docs/whitepapers/nhl-zone-time.md` |  |
+| M-034 | NHL goalie skill | NHL | in use | Statistician | `docs/whitepapers/nhl-goalie-skill.md` |  |
 
 ## Website and app
 

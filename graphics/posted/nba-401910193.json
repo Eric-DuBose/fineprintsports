@@ -1,11 +1,12 @@
 {
   "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5mppkpqlv2j",
-  "updated_at": "2026-12-27T03:47:38.072517+00:00",
+  "updated_at": "2026-12-27T03:49:19.267491+00:00",
   "copy_editor": {
-    "verdict": "PASS",
+    "verdict": "APPROVED",
     "problems": [],
     "before": "Mavericks 117, Suns 109\n\nOur model gave Dallas a 10% chance when it was down 14 in the third quarter. Cooper Flagg had 41 points and 15 assists.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #MFFL #SunsUp",
     "after": "Mavericks 117, Suns 109\n\nOur model gave Dallas a 10% chance when it was down 14 in the third quarter. Cooper Flagg had 41 points and 15 assists.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #MFFL #SunsUp",
-    "model": "claude-sonnet-5-6"
-  }
+    "model": null
+  },
+  "x": "https://x.com/i/status/2137033054497681736"
 }

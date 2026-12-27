@@ -174,10 +174,10 @@ def spot(F):
     if left:
         if left[0]["worth"] is None: return ""                                 # goalies: no dollar worth yet
         near = left[:4]; n = len(near); paid = "" if any(y["paid"] is None for y in near) else f', paid {money(round(sum(y["paid"] for y in near) / n, 2))}'    # this season and three more: as far as aging has been tested
-        if paid: o += f'<div><div class="k">Surplus a year through {near[-1]["season"] + 1}</div><b>{over(sum(y["worth"] - y["paid"] for y in near) / n)}</b><div class="t">worth ${sum(y["worth"] for y in near) / n:.1f}M{paid}</div></div>'
+        if paid: o += f'<div><div class="k">Average surplus{", first 4 years" if len(left) > 4 else ""}</div><b>{over(sum(y["worth"] - y["paid"] for y in near) / n)}</b><div class="t">worth ${sum(y["worth"] for y in near) / n:.1f}M{paid}</div></div>'
     elif gone(m): o += f'<div><div class="k">{head}</div><b class="out">Likely out of the NHL</b><div class="t">{max(m["still"], .01):.0%} chance he plays at {int(m["age"])}</div></div>'
     else: o += f'<div><div class="k">{head}</div><b>{m["years"]} x ${m["aav"]:.2f}M</b><div class="t">{m["start"]} to {m["start"] + m["years"]}{f", {m['still']:.0%} chance he plays" if m.get("still", 1) < UNSURE else f", {m['share']:.1%} of cap"}</div></div>'
-    return f'<div class="spot{" wide" if "the most a" in o or "the least a" in o or "chance" in o or "through" in o and D["next"] else ""}">{o}</div>'
+    return f'<div class="spot{" wide" if "the most a" in o or "the least a" in o or "chance" in o or "first 4" in o else ""}">{o}</div>'
 
 
 def rest(F):

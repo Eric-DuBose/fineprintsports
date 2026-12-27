@@ -74,7 +74,7 @@ def test_years_left_replace_a_far_off_price():
     k = resign.contract(8476453, "R", 2026); assert k["model"]["years"] and k["left"] == []                                        # up next summer: priced
     for y in left: y["worth"] = .1 * y["cap"]
     F = dict(goalie=False, pos="C", group="forwards", worth=dict(dollars=14.7, printed="$14.7M", at_max=False), contract=g); t = card.rest(F)
-    assert t.count("10.0%") == 5 and "8.7%" in t and "<td>+$1.4M</td>" in t and "Surplus a year through 2030" in card.spot(F) and "What we think he gets" not in card.spot(F) and "roughest after 2030" in card.fine(F) and "Share of cap" not in card.deal(F)
+    assert t.count("10.0%") == 5 and "8.7%" in t and "<td>+$1.4M</td>" in t and "Average surplus, first 4 years" in card.spot(F) and "What we think he gets" not in card.spot(F) and "roughest after 2030" in card.fine(F) and "Share of cap" not in card.deal(F)
     for y in left: y["worth"] = None
     assert "Worth" not in card.rest(F) and "Paid" in card.rest(F) and card.spot(F) == ""                                             # goalies: no dollar worth yet
 

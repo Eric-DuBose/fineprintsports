@@ -1,0 +1,18 @@
+{
+  "x": "https://x.com/i/status/2137028350241636507",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5morangz72n",
+  "updated_at": "2026-12-27T03:30:40.832967+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "The hook quotes a model number (goals saved above expected, 3.8) that a casual fan can't easily read. The caption rules say not to use these.",
+      "The sentence about the goalie takes more than one read. The new hook uses the goal log: tied 2-2, then six straight Carolina goals, including Gostisbehere's from 94 feet.",
+      "rewrite rejected: number 94 not in the caption, facts or alt text",
+      "The original story quotes a goals-saved-above-expected model number (3.8), which a casual fan can't read in one pass. It's replaced with the six straight goals, shown in the goal log.",
+      "The earlier rewrite used 94 feet, which isn't in the caption, facts or alt text. The graphic shows that goal (Gostisbehere) at center ice, so the story now says that without a number."
+    ],
+    "before": "Hurricanes 8, Penguins 2\n\nPittsburgh's goalie let in 3.8 more goals than an average NHL goalie would on 30 shots. Open the graphic to see the win chance after every goal.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #LetsGoPens #CarolinaCulture",
+    "after": "Hurricanes 8, Penguins 2\n\nIt was 2-2 late in the second period before Carolina scored six straight goals. One of them was a shot from center ice.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #LetsGoPens #CarolinaCulture",
+    "model": "claude-sonnet-5-6"
+  }
+}

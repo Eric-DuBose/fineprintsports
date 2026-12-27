@@ -1,0 +1,68 @@
+{
+ "game_id": 2026020616,
+ "date": "2026-12-27",
+ "game": "BOS@NJD",
+ "platforms": [
+  "x",
+  "bluesky"
+ ],
+ "start_utc": "2026-12-28 00:00:00+00:00",
+ "gotn": false,
+ "posts": [
+  {
+   "png": "out/preview/2026-12-27_BOS_at_NJD/cards/pick_1.png",
+   "alt": "Boston 20-17-1 at New Jersey 27-12-0. Modeled winner: New Jersey, 67.9%. Projected final, one simulated game our pick wins: New Jersey 4-3. Grid of every final score per 100 simulated games.",
+   "text": "Bruins at Devils, 7:00 PM ET at Prudential Center. The Devils have lost 3 straight, scoring 5 goals. Boston has allowed 41 goals in its last 10 games. New Jersey beat the Bruins twice this month.\n#NHLBruins #NJDevils #NHL",
+   "text_bsky": "Bruins at Devils, 7:00 PM ET at Prudential Center. The Devils have lost 3 straight, scoring 5 goals. Boston has allowed 41 goals in its last 10 games. New Jersey beat the Bruins twice this month.\n#NHLBruins #NJDevils #NHL",
+   "more": [
+    [
+     "out/preview/2026-12-27_BOS_at_NJD/cards/little_1.png",
+     "This season, Boston then New Jersey, with league rank. Net power plays drawn: -17 (28th), +27 (1st); Time spent leading: 33% (21st), 48% (1st); Time spent trailing: 39% (25th), 21% (3rd); 1st-period goal margin: -1 (20th), +16 (2nd); Margin, first 5 minutes: -2 (22nd), +4 (5th); 3rd-period goal margin: +14 (3rd), +0 (16th); Shorthanded goals: 0 (29th), 4 (7th); Home record: 13-10-0 (17th), 16-5-0 (3rd)."
+    ],
+    [
+     "out/preview/2026-12-27_BOS_at_NJD/cards/ladder_1.png",
+     "League rank of 32, Boston then New Jersey. Shots: 49.2% (19th), 53.6% (4th); Chances: 50.3% (13th), 54.6% (5th); Best chances: 51.1% (13th), 49.6% (18th); Goals: 52.2% (12th), 57.1% (4th); Power play: 24.8% (10th), 21.0% (21st); Penalty kill: 77.4% (15th), 74.2% (28th); Goals saved: +7.3 (8th), -7.6 (26th)."
+    ],
+    [
+     "out/preview/2026-12-27_BOS_at_NJD/cards/goalies_1.png",
+     "The goalies. Expected starters, not confirmed. Jeremy Swayman, Boston: save percentage 0.883, -2.5 goals saved vs. expected (44th of 65), -8.6 over the last 10 games. Connor Hellebuyck, New Jersey: save percentage 0.904, +3.6 goals saved vs. expected (22nd of 65), +2.4 over the last 10 games."
+    ]
+   ]
+  }
+ ],
+ "built_utc": "2026-12-27T21:14:18.722230+00:00",
+ "status": "auto",
+ "needs_review": [],
+ "facts": {
+  "pick": "NJD 68%",
+  "final": "4-3",
+  "model": "v3.1"
+ },
+ "copy": {
+  "day": "Sun Dec 27",
+  "when": "Tonight · 7:00 PM ET · New Jersey · ESPN+",
+  "headline_card": "The Devils have 5 goals in their last 3 games",
+  "v2_pick_line": "All 3 were losses. Boston has given up 41 goals in its last 10. New Jersey is 13 points ahead and has beaten the Bruins twice this month.",
+  "little_keys": [
+   "pen_diff",
+   "lead_pct",
+   "trail_pct",
+   "p1_diff",
+   "first5_diff",
+   "p3_diff",
+   "shg_for",
+   "home"
+  ],
+  "v2_little_title": "New Jersey has 27 extra power plays",
+  "v2_little_line": "The Devils have drawn 27 more than they've given, best in the NHL. Boston has given 17 more than it has drawn, 28th.",
+  "v2_ladder_title": "New Jersey controls 5-on-5 play",
+  "v2_ladder_line": "The Devils are 4th in 5-on-5 shots and goals and 5th in chances. Boston's power play is 10th, and New Jersey's penalty kill is 28th.",
+  "v2_goalies_title": "Hellebuyck has been sharper than Swayman",
+  "post": {
+   "text": "Bruins at Devils, 7:00 PM ET at Prudential Center. The Devils have lost 3 straight, scoring 5 goals. Boston has allowed 41 goals in its last 10 games. New Jersey beat the Bruins twice this month.",
+   "text_bsky": "Bruins at Devils, 7:00 PM ET at Prudential Center. The Devils have lost 3 straight, scoring 5 goals. Boston has allowed 41 goals in its last 10 games. New Jersey beat the Bruins twice this month."
+  },
+  "hashtags": "#NHLBruins #NJDevils",
+  "written_by": "claude-sonnet-5-6"
+ }
+}

@@ -1,0 +1,42 @@
+{
+  "expo": {
+    "name": "The Fine Print",
+    "slug": "fineprint",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "scheme": "fineprint",
+    "userInterfaceStyle": "light",
+    "backgroundColor": "#F4EFE6",
+    "ios": {
+      "bundleIdentifier": "com.fineprintsports.app",
+      "supportsTablet": true,
+      "config": {
+        "usesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "package": "com.fineprintsports.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#F4EFE6",
+        "foregroundImage": "./assets/icon-android.png"
+      }
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single",
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-font",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#F4EFE6",
+          "image": "./assets/splash.png",
+          "imageWidth": 160
+        }
+      ]
+    ]
+  }
+}

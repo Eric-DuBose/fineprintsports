@@ -13,8 +13,7 @@ for (const f of walk(path.join(src, "assets"))) {
 }
 if (code.includes('"/assets/')) throw new Error("an asset path was missed");
 fs.writeFileSync(path.join(out, "app.js"), code);
-fs.writeFileSync(path.join(out, "index.html"), `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>The Fine Print app</title><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Private preview of The Fine Print phone app.">
+fs.writeFileSync(path.join(out, "index.html"), `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>The Fine Print app</title><meta name="claude:search" content="Private preview of The Fine Print phone app for hockey, football and basketball. Replay finished games on a clock you drag, see win chance, shots and drives, play back the standings, simulate the NHL season and make picks against a model. Cream paper look with team colors and tabs along the bottom, like a sports scores app."><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>html,body{height:100%;margin:0;background:#F4EFE6}body{overflow:hidden}#root{display:flex;height:100%;flex:1}:focus-visible{outline:3px solid #1E7BFF;outline-offset:2px}</style></head>
 <body><noscript>This preview needs JavaScript.</noscript><div id="root"></div><script src="./app.js" defer></script></body></html>
 `);

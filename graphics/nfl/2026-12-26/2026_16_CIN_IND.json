@@ -1,0 +1,183 @@
+{
+ "text": "Bengals 41, Colts 23\n\nJoe Burrow threw four touchdowns on just 117 passing yards. The biggest swing in win chance was a kick return, before any of Cincinnati's five takeaways.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #RuleTheJungle #ForTheShoe",
+ "alt": "The Fine Print NFL recap: Bengals 41, Colts 23, Week 16. Win-probability chart, key plays, rarity meter, position-by-position matchups, who won it, and Deserve to win. Bengals graded 16.1 points better and won by 18. Indianapolis led 13-10 in the second quarter, then turned the ball over five times in a 41-23 loss to Cincinnati. Jordan Battle had two of the four interceptions, and Cincinnati scored after four of the five takeaways.",
+ "facts": {
+  "win": "CIN",
+  "lose": "IND",
+  "score": {
+   "IND": 23,
+   "CIN": 41
+  },
+  "pre_w": 0.8289016636421366,
+  "upset_rank": 204,
+  "min_w": 0.7317462998323635,
+  "colors": {
+   "CIN": "#FB4E13",
+   "IND": "#002C5F"
+  },
+  "hero_auto": [
+   [
+    "+17",
+    "QB EDGE",
+    "Top offensive edge",
+    "CIN"
+   ],
+   [
+    "+18",
+    "MARGIN OF VICTORY",
+    "Bengals never trailed",
+    "CIN"
+   ],
+   [
+    "137",
+    "PERINE RUSH YARDS",
+    "20 carries, 137 yds, 1 TD",
+    "CIN"
+   ],
+   [
+    "86%",
+    "DESERVE TO WIN",
+    "Replays the Bengals won",
+    "CIN"
+   ]
+  ],
+  "turning": [
+   [
+    "Q1 4:55",
+    "Richardson to Gould, 17 yds",
+    0.888,
+    -0.04252609088927435
+   ],
+   [
+    "Q2 8:19",
+    "McGowan 4-yd run",
+    0.825,
+    -0.039045468235550246
+   ],
+   [
+    "Q2 5:44",
+    "Meyers 49-yd kick return",
+    0.732,
+    0.051983966001073134
+   ],
+   [
+    "Q2 :57",
+    "McPherson 56-yd FG",
+    0.863,
+    0.04179303293817348
+   ],
+   [
+    "Q3 14:07",
+    "Turner INT of Richardson",
+    0.884,
+    0.037377221486516496
+   ]
+  ],
+  "tp_title": "THE KNOCKOUT",
+  "tp_cap": "<b>The biggest swing:</b> right after Indianapolis went up 13-10, Meyers returned the kickoff 49 yards to midfield. Cincinnati's win chance went from 73% to 78% (+5 points). Perine's 1-yard touchdown run with 2:38 left in the half put Cincinnati ahead for good.",
+  "phases": {
+   "OFFENSE": "CIN",
+   "DEFENSE": "CIN",
+   "SPECIAL TEAMS": "CIN"
+  },
+  "offe": {
+   "CIN": 0.16314605462840526,
+   "IND": -0.11140680218804866
+  },
+  "defe": {
+   "CIN": -0.11140680218804866,
+   "IND": 0.16314605462840526
+  },
+  "DW": 0.8553,
+  "potg": [
+   "Jordan Battle",
+   "CIN",
+   0.08139432817249084,
+   10.917566275526468,
+   "most impact on the winning side"
+  ],
+  "best_in_loss": [
+   "Anthony Gould",
+   "IND",
+   0.044065736777796106,
+   3.7922928099507
+  ],
+  "ann": [
+   [
+    550,
+    1,
+    "04:55",
+    0.043,
+    "(4:55) (Shotgun) 5-A.Richardson pass short right to 6-A.Gould to CIN 8 for 17 yards (28-J.Newton)."
+   ],
+   [
+    1339,
+    2,
+    "05:44",
+    -0.052,
+    "3-S.Shrader kicks 64 yards from IND 35 to CIN 1. 81-D.Meyers to 50 for 49 yards (35-J.Edwards)."
+   ]
+  ],
+  "records": {
+   "IND": "4-11",
+   "CIN": "10-5"
+  },
+  "streaks": {
+   "IND": [
+    "L",
+    1
+   ],
+   "CIN": [
+    "L",
+    1
+   ]
+  },
+  "qc": {
+   "pass": true,
+   "fails": [],
+   "warns": []
+  },
+  "verdict": "Bengals graded 16.1 points better and won by 18.",
+  "swing_ids": [
+   550,
+   1192,
+   1339,
+   1853,
+   2300
+  ],
+  "dtw": {
+   "winner": 0.8553,
+   "xpts": {
+    "IND": 23.500253290825555,
+    "CIN": 39.564381898850336
+   },
+   "margin_sd": 15.267137594540818,
+   "n_poss": 22,
+   "n_plays": 151,
+   "edge_home": -16.064128608024784
+  },
+  "deck": "Indianapolis led 13-10 in the second quarter, then turned the ball over five times in a 41-23 loss to Cincinnati. Jordan Battle had two of the four interceptions, and Cincinnati scored after four of the five takeaways."
+ },
+ "headline": "Bengals 41, Colts 23",
+ "deserve": {
+  "model": "3.0",
+  "home": 0.1447,
+  "edge_home": -16.06,
+  "xpts": {
+   "IND": 23.5,
+   "CIN": 39.6
+  },
+  "n_poss": 22,
+  "verdict": "Bengals graded 16.1 points better and won by 18."
+ },
+ "qc": {
+  "pass": true,
+  "fails": [],
+  "warns": []
+ },
+ "game_id": "2026_16_CIN_IND",
+ "status": "auto",
+ "png": "NFL Recap CIN at IND.png",
+ "png2": "NFL Eric Equation CIN at IND.png",
+ "alt2": "The Eric Equation vs. The Math for Bengals at Colts: the model picked Bengals 27, Colts 20; Eric picked Bengals 34, Colts 21; the final was Bengals 41, Colts 23. Season, same games: Math 16-4, Eric 15-5."
+}

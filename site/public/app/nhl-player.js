@@ -13,7 +13,11 @@ const whole = (v) => { if (v == null) return "\u2013"; const f = Math.floor(v), 
 const share = (v) => (v == null ? "\u2013" : whole(100 * v) + "%");
 const sg = (d) => (v) => { if (v == null) return "\u2013"; const a = Math.abs(v).toFixed(d); return +a === 0 ? a : (v > 0 ? "+" : MINUS) + a; };
 const p3 = (v) => (v == null ? "\u2013" : v.toFixed(3).replace(/^0/, ""));
-export const clock = (v) => (v == null ? "\u2013" : `${Math.floor(v)}:${String(Math.floor((v % 1) * 60)).padStart(2, "0")}`);   // as card.py cuts it
+export const clock = (v) => {      // nearest second, a tie to the even one, as card.py rounds it
+  if (v == null) return "\u2013";
+  const q = v * 60; let n = Math.round(q); if (n - q === .5 && n % 2) n--;
+  return `${Math.floor(n / 60)}:${String(n % 60).padStart(2, "0")}`;
+};
 const dec = (d) => (v) => (v == null ? "\u2013" : v.toFixed(d));
 /** key: [name, table header, format, short name for axes] */
 export const STAT = {

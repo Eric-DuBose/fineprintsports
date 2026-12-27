@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2137286552271077801",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5oi3uchwh2q",
+  "updated_at": "2026-12-27T20:36:40.095470+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "The story is over the 200-character limit, so I cut the '14 teams' line, which the graphic's subhead already says.",
+      "'Put them in' and 'knock the Patriots out' read as settled. In December this has to be framed as where things stand for now.",
+      "Outside the story: the graphic says the Broncos clinch a playoff spot, but the facts given don't cover that. Verify it against the source before this goes out."
+    ],
+    "before": "If the 1 PM scores hold, the same 14 teams stay in the NFL playoff field.\n\nThe Browns trail 20-6 in Baltimore, and their playoff chance falls from 42% to 34%. A comeback win would put them in at No. 6 and knock the Patriots out.\n\n#DawgPound",
+    "after": "The Browns trail 20-6 in Baltimore. If the 1 PM scores hold, their playoff chance falls from 42% to 34%. A comeback win would give them the No. 6 spot and push the Patriots out for now.\n\n#DawgPound",
+    "model": "claude-sonnet-5-6"
+  }
+}

@@ -1,0 +1,144 @@
+{
+ "text": "Capitals 6, Blue Jackets 4\n\nColumbus had a 76% win chance early in the second. Then Washington scored four goals in a row. The graphic tracks the win chance after every goal.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #CBJ #ALLCAPS",
+ "text_bsky": "Capitals 6, Blue Jackets 4\n\nColumbus had a 76% win chance early in the second. Then Washington scored four goals in a row. The graphic tracks the win chance after every goal.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #CBJ #ALLCAPS",
+ "alt": "Graphic for Washington 6, Columbus 4. Win chance after every goal, peaking at 76% for Columbus with 14:00 left in the second. Deserve to Win grid: Washington 58.4%, Columbus 41.6%. Rink map of goals and chances, team chances table, every shot in order, three stars (Alex Tuch, Rasmus Sandin, Matthew Knies), and both goalies: L. Thompson (WSH) 24 saves on 28 shots, J. Greaves (CBJ) 27 on 32.",
+ "game_id": "2026020605",
+ "png": "2026020605.png",
+ "facts": {
+  "game_id": 2026020605,
+  "final": "Blue Jackets 4, Capitals 6",
+  "winner": "Washington",
+  "loser": "Columbus",
+  "home": "Washington",
+  "away": "Columbus",
+  "game_of_the_night": false,
+  "records_after": {
+   "Columbus": "18-18-1, 37 pts",
+   "Washington": "20-15-0, 40 pts"
+  },
+  "shots_on_goal": {
+   "Columbus": 28,
+   "Washington": 33
+  },
+  "unblocked_shots": {
+   "Columbus": 41,
+   "Washington": 44
+  },
+  "xg_no_empty_net": {
+   "Columbus": 3.17,
+   "Washington": 3.67
+  },
+  "empty_net_goals": {
+   "Columbus": 0,
+   "Washington": 1
+  },
+  "story_on_graphic": {
+   "headline": "The Capitals trailed for 23 minutes and came back to win",
+   "sentence": "The Capitals had the better chances, 3.67 xG to 3.17, and Alex Tuch had a hat trick."
+  },
+  "xg_5v5": {
+   "Columbus": 2.91,
+   "Washington": 3.25
+  },
+  "deserve_to_win_pct": {
+   "Columbus": 41.6,
+   "Washington": 58.4
+  },
+  "pregame_win_chance_pct": {
+   "Columbus": 34,
+   "Washington": 66
+  },
+  "loser_peak_win_chance": {
+   "pct": 76,
+   "when": "14:00 left in the second"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   79,
+   66,
+   49,
+   31,
+   42,
+   62,
+   80,
+   91,
+   89,
+   100
+  ],
+  "offensive_zone_time_pct": {
+   "Columbus": 56,
+   "Washington": 44
+  },
+  "faceoffs_won": {
+   "Columbus": 24,
+   "Washington": 29
+  },
+  "faceoff_impact_win_chance_points_to_away": -7.2,
+  "power_plays_goals": {
+   "Columbus": "2 (0)",
+   "Washington": "1 (1)"
+  },
+  "goalies": {
+   "WSH": [
+    {
+     "name": "L. Thompson",
+     "saves": 24,
+     "shots": 28,
+     "gsax": -0.83,
+     "pctile_vs_nhl_starts": 26
+    }
+   ],
+   "CBJ": [
+    {
+     "name": "J. Greaves",
+     "saves": 27,
+     "shots": 32,
+     "gsax": -1.33,
+     "pctile_vs_nhl_starts": 17
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Alex Tuch",
+    "team": "WSH",
+    "game_score": 3.01,
+    "line": "3 goals, 0.74 individual xG, 6 shots"
+   },
+   {
+    "name": "Rasmus Sandin",
+    "team": "WSH",
+    "game_score": 2.5,
+    "line": "2 goals, 1 assist, 0.54 individual xG, 2 shots"
+   },
+   {
+    "name": "Matthew Knies",
+    "team": "CBJ",
+    "game_score": 2.08,
+    "line": "3 assists, 0.21 individual xG, 1 shot"
+   }
+  ]
+ },
+ "headline": "Capitals 6, Blue Jackets 4",
+ "pregame_source": "card",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude",
+ "cards": [
+  {
+   "png": "cards/2026020605_1.png",
+   "alt": "Capitals 6, Blue Jackets 4. Deserve to win: Capitals, 58%, with every shot replayed at its chance of going in. Grid of how often each score came up."
+  },
+  {
+   "png": "cards/2026020605_2.png",
+   "alt": "Capitals 6, Blue Jackets 4. Rink map of every goal and big chance. Goals: Tuch (Capitals), 1st 1:41, 7 feet, 18% chance; Severson (Blue Jackets), 1st 2:39, 58 feet, 4% chance; Johnson (Blue Jackets), 1st 6:28, 9 feet, 17% chance; Del Bel Belluz (Blue Jackets), 1st 11:23, 2 feet, 67% chance; Sandin (Capitals), 2nd 6:04, 28 feet, 14% chance; Tuch (PP) (Capitals), 2nd 8:59, 9 feet, 12% chance; Tuch (Capitals), 2nd 12:17, 11 feet, 30% chance; Protas (Capitals), 2nd 14:53, 37 feet, 3% chance; Johnson (Blue Jackets), 3rd 13:09, 28 feet, 5% chance; Sandin (EN) (Capitals), 3rd 18:26, 186 feet, 40% chance."
+  },
+  {
+   "png": "cards/2026020605_3.png",
+   "alt": "Capitals 6, Blue Jackets 4. The chances, Blue Jackets then Capitals: xG (5-on-5) 2.91 to 3.25; xG (all) 3.17 to 3.67; Offensive zone 55.6% to 44.4%; Time in the lead 22:31 to 28:41; Best chances 7 to 8; Inner-slot shots 9 to 15; Power-play goals 0 for 2 to 1 for 1; Power-play xG 0.06 to 0.22; xG off faceoffs 0.10 to 0.54; Faceoffs won 24 (45%) to 29 (55%); Faceoff impact −7.2% to +7.2%."
+  },
+  {
+   "png": "cards/2026020605_4.png",
+   "alt": "Capitals 6, Blue Jackets 4. Every unblocked shot in order by period: Blue Jackets 41, Capitals 44, with goals, best chances and power plays marked, and the score and win chance after each goal."
+  }
+ ]
+}

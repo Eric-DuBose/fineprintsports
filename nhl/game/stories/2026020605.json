@@ -1,0 +1,25 @@
+{
+ "fine_print": "Washington outshot Columbus 33-28 and won the expected goals (xG) battle 3.67 to 3.17. Columbus led 3-1 after the first period, and its win chance peaked at 76% with 14:00 left in the second.",
+ "vt": "Replaying every shot at league-average goaltending, Washington wins 58.4% of the time. Its finishing did the work: five goals on 3.67 expected, while Columbus goalie J. Greaves allowed 1.33 more than expected.",
+ "post": "Columbus had a 76% win chance early in the second. Then Washington scored four goals in a row. The graphic tracks the win chance after every goal.",
+ "alt": "Graphic for Washington 6, Columbus 4. Win chance after every goal, peaking at 76% for Columbus with 14:00 left in the second. Deserve to Win grid: Washington 58.4%, Columbus 41.6%. Rink map of goals and chances, team chances table, every shot in order, three stars (Alex Tuch, Rasmus Sandin, Matthew Knies), and both goalies: L. Thompson (WSH) 24 saves on 28 shots, J. Greaves (CBJ) 27 on 32.",
+ "calls": [
+  [
+   "76%",
+   "Columbus's best win chance, with 14:00 left in the second"
+  ],
+  [
+   "33-28",
+   "Shots on goal for Washington, over Columbus"
+  ],
+  [
+   "3.67",
+   "Expected goals (xG) for Washington, to Columbus's 3.17"
+  ],
+  [
+   "3",
+   "Goals for Alex Tuch, on 0.74 expected goals"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

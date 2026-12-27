@@ -1,0 +1,201 @@
+{
+ "text": "Commanders 17, Vikings 10\n\nOne snap with 1:52 left took Washington's win chance from 46% to 96%. It was Minnesota's second turnover on a throw to Hockenson inside the Washington 15.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #RaiseHail #Skol",
+ "alt": "The Fine Print NFL recap: Commanders 17, Vikings 10, Week 16. Win-probability chart, key plays, rarity meter, position-by-position matchups, who won it, and Deserve to win. Commanders graded 9.9 points better and won by 7. Washington fell behind 10-0, then scored the last 17 points to beat Minnesota. K'Lavon Chaisson intercepted Cousins at the goal line with 1:52 left, and the Vikings did not score after halftime.",
+ "facts": {
+  "win": "WAS",
+  "lose": "MIN",
+  "score": {
+   "MIN": 10,
+   "WAS": 17
+  },
+  "pre_w": 0.2578854624631052,
+  "upset_rank": 11,
+  "min_w": 0.09774055176761076,
+  "colors": {
+   "WAS": "#591313",
+   "MIN": "#4F2683"
+  },
+  "hero_auto": [
+   [
+    "49%",
+    "SWING ON ONE SNAP",
+    "Chaisson INT of Cousins",
+    "WAS"
+   ],
+   [
+    "11th",
+    "BIGGEST UPSET, 2026",
+    "26% by the betting line",
+    "WAS"
+   ],
+   [
+    "10%",
+    "COMMANDERS’ LOW POINT",
+    "Before the comeback",
+    "WAS"
+   ],
+   [
+    "+11",
+    "QB EDGE",
+    "Top offensive edge",
+    "WAS"
+   ]
+  ],
+  "turning": [
+   [
+    "Q3 :29",
+    "Penalty on MIN: offensive holding",
+    0.222,
+    0.09322719916146105
+   ],
+   [
+    "Q4 14:26",
+    "Cousins sacked",
+    0.287,
+    0.12093297020357463
+   ],
+   [
+    "Q4 12:21",
+    "Penalty on WAS: illegal block above the waist",
+    0.436,
+    -0.1868654425814985
+   ],
+   [
+    "Q4 6:32",
+    "Daniels to Williams, 22-yd TD",
+    0.428,
+    0.26513196553477736
+   ],
+   [
+    "Q4 1:52",
+    "Chaisson INT of Cousins",
+    0.464,
+    0.49356221057785266
+   ]
+  ],
+  "tp_title": "THE COMEBACK",
+  "tp_cap": "<b>The biggest swing:</b> with 1:52 left, Chaisson intercepted a Cousins pass meant for Hockenson at the goal line. Washington's win chance went from 46% to 96%. The go-ahead play, a 22-yard touchdown from Daniels to Williams, added 27 percentage points, a little more than half as much.",
+  "phases": {
+   "OFFENSE": "WAS",
+   "DEFENSE": "WAS",
+   "SPECIAL TEAMS": "MIN"
+  },
+  "offe": {
+   "WAS": 0.08611101713151256,
+   "MIN": -0.11594432872133323
+  },
+  "defe": {
+   "WAS": -0.11594432872133323,
+   "MIN": 0.08611101713151256
+  },
+  "DW": 0.76,
+  "potg": [
+   "K'Lavon Chaisson",
+   "WAS",
+   0.4900002838205598,
+   5.925061606487361,
+   "most impact on the winning side"
+  ],
+  "best_in_loss": [
+   "Brett Thorson",
+   "MIN",
+   0.20366760949030013,
+   2.3601526921401086
+  ],
+  "ann": [
+   [
+    3045,
+    4,
+    "12:21",
+    0.187,
+    "(12:21) 19-B.Thorson punts 63 yards to WAS 16, Center-42-A.DePaola. 88-N.DeGennaro to WAS 23 for 7 y"
+   ],
+   [
+    3927,
+    4,
+    "01:52",
+    -0.494,
+    "(1:52) 8-K.Cousins pass short middle intended for 87-T.Hockenson INTERCEPTED by 45-K.Chaisson (93-D."
+   ]
+  ],
+  "records": {
+   "MIN": "10-5",
+   "WAS": "7-7-1"
+  },
+  "streaks": {
+   "MIN": [
+    "L",
+    1
+   ],
+   "WAS": [
+    "L",
+    1
+   ]
+  },
+  "qc": {
+   "pass": true,
+   "fails": [],
+   "warns": []
+  },
+  "verdict": "Commanders graded 9.9 points better and won by 7.",
+  "swing_ids": [
+   2841,
+   2951,
+   3045,
+   3352,
+   3927
+  ],
+  "dtw": {
+   "winner": 0.76,
+   "xpts": {
+    "MIN": 9.505511383227677,
+    "WAS": 19.40436416851049
+   },
+   "margin_sd": 13.764692847532023,
+   "n_poss": 21,
+   "n_plays": 145,
+   "edge_home": -9.898852785282815
+  },
+  "deck": "Washington fell behind 10-0, then scored the last 17 points to beat Minnesota. K'Lavon Chaisson intercepted Cousins at the goal line with 1:52 left, and the Vikings did not score after halftime."
+ },
+ "headline": "Commanders 17, Vikings 10",
+ "deserve": {
+  "model": "3.0",
+  "home": 0.24,
+  "edge_home": -9.9,
+  "xpts": {
+   "MIN": 9.5,
+   "WAS": 19.4
+  },
+  "n_poss": 21,
+  "verdict": "Commanders graded 9.9 points better and won by 7."
+ },
+ "qc": {
+  "pass": true,
+  "fails": [],
+  "warns": []
+ },
+ "game_id": "2026_16_WAS_MIN",
+ "status": "auto",
+ "png": "NFL Recap WAS at MIN.png",
+ "png2": "NFL Eric Equation WAS at MIN.png",
+ "alt2": "The Eric Equation vs. The Math for Commanders at Vikings: the model picked Vikings 23, Commanders 20; Eric picked Vikings 21, Commanders 10; the final was Commanders 17, Vikings 10. Season, same games: Math 16-5, Eric 15-6.",
+ "cards": [
+  {
+   "png": "2026_16_WAS_MIN_cards_1.png",
+   "alt": "Commanders 17, Vikings 10. The biggest play: K'Lavon Chaisson intercepted Kirk Cousins in the 4th quarter, with the Commanders up 17‑10. The Commanders' chance to win went from 46% to 96%."
+  },
+  {
+   "png": "2026_16_WAS_MIN_cards_2.png",
+   "alt": "Commanders 17, Vikings 10. Position matchups. QB: Daniels (13/19, 218 yds, 1 TD) against Cousins (27/36, 231 yds, 1 INT), edge Commanders by 11.0. RB: Croskey-Merritt + Ekeler (29 car, 137 yds, 1 TD) against Jones + Mason (23 car, 123 yds · 5 rec, 37 yds), edge Vikings by 4.6. WR1: Williams (5 rec, 103 yds, 1 TD) against Jefferson (6 rec, 59 yds), edge Commanders by 6.3. WR2: Diggs (1 rec, 7 yds) against Addison (5 rec, 24 yds), edge Commanders by 2.4. TE: Sinnott + Okonkwo (4 rec, 56 yds) against Hockenson (6 rec, 54 yds · 1 fum), edge Commanders by 6.2. DEF: Defense (2 sacks · 2 takeaways) against Defense (4 sacks), edge Commanders by 9.9. ST: Patterson + Way (1 of 2 FG · 98 ret yds) against Reichard + Thorson (1 of 1 FG · 67 ret yds), edge Vikings by 0.0."
+  },
+  {
+   "png": "2026_16_WAS_MIN_cards_3.png",
+   "alt": "Commanders 17, Vikings 10. Commanders win chance over the game. Penalty on Vikings: offensive holding, Q3 0:29: 22% to 32%. Cousins sacked, Q4 14:26: 29% to 41%. Penalty on Commanders: illegal block above the waist, Q4 12:21: 44% to 25%. Daniels to Williams, 22-yd TD, Q4 6:32: 43% to 69%. Chaisson INT of Cousins, Q4 1:52: 46% to 96%."
+  },
+  {
+   "png": "2026_16_WAS_MIN_cards_4.png",
+   "alt": "Commanders 17, Vikings 10. Deserve to win: Commanders 76%. Modeled final: Vikings 10, Commanders 20. The grid shows the share of 20,000 replays by winning margin and total points."
+  }
+ ]
+}

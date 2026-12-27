@@ -164,11 +164,27 @@ def pick_page(wp=60.0):
 def test_pick_card_marks_first_second_and_third_differently():
     K, p, page = pick_page()
     marks = [r for r in re.findall(r"<rect [^>]*>", page) if 'width="30"' in r]
-    first = [r for r in marks if K.SHADE[0] in r]; third = [r for r in marks if K.SHADE[2] in r]; second = [r for r in marks if "dasharray" in r]
+    vgk = p.ink["VGK"]; first = [r for r in marks if K.tint(vgk, K.SHADE[0]) in r]; third = [r for r in marks if K.tint(vgk, K.SHADE[2]) in r]
+    second = [r for r in marks if "dasharray" in r and p.ink["CBJ"] in r]   # the score the other team wins is in its color
     assert len(marks) == 3 and len(first) == len(second) == len(third) == 1
-    assert "stroke=" in first[0] and "dasharray" not in first[0] and 'fill="none"' in second[0] and "stroke=" not in third[0]
+    assert f'stroke="{vgk}"' in first[0] and "dasharray" not in first[0] and 'fill="none"' in second[0] and "transparent" in third[0]
     at = [page.index(x) for x in ("VGK 3-2", "CBJ 3-2", "VGK 4-3")]
     assert at == sorted(at) and "6.1%" in page and "Projected final" not in page
+
+
+def test_every_team_reads_on_its_own_shade():
+    """The number stays legible on its shading. The Islanders' orange, 3.0 on plain paper, is the palest team color."""
+    import itertools
+    import build
+    from visual.phone import nhl_preview_cards as K
+    def lum(c):
+        v = [int(c[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+        v = [x / 12.92 if x <= .04045 else ((x + .055) / 1.055) ** 2.4 for x in v]
+        return .2126 * v[0] + .7152 * v[1] + .0722 * v[2]
+    import pregame
+    for a, h in itertools.permutations(sorted(pregame.ID.values()), 2):
+        for ink in build.team_inks(a, h):
+            assert (lum(K.tint(ink, K.SHADE[0])) + .05) / (lum(ink) + .05) >= 2.3, (a, h, ink)
 
 
 def test_a_coin_flip_still_lists_the_likely_finals():

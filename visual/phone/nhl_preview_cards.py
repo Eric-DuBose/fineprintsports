@@ -39,13 +39,21 @@ def arrow(m):
     return ("▲" if m["last10"] > m["season"] else "▼"), ARROW[m["trend"]][1]
 
 
-SHADE = ("#F3DC9B", None, "#D9E1E6")   # the three most likely finals (Eric, Dec 27): 1 boxed and shaded, 2 dotted box, 3 another shade, no box
+# The three most likely finals (Eric, Dec 27): 1 boxed and shaded, 2 dotted box, 3 a lighter shade with no box. Every mark is in
+# the color of the team that wins that score, so a card never shows a color neither team has. SHADE = strength of that color.
+SHADE = (.21, None, .10)
 EDGE = ("solid", "dotted", None)
 
 
 def finals(p):
     """[(home goals, away goals, percent)], most likely first."""
     return [(f["home"], f["away"], f["pct"]) for f in p.S["top_finals"]]
+
+
+def mark_of(p, r, h, a):
+    """(fill, edge color, edge style) for the r-th most likely final."""
+    ink = p.ink[p.h if h > a else p.a]
+    return tint(ink, SHADE[r]) if SHADE[r] else "none", ink if EDGE[r] else "transparent", EDGE[r] or "solid"
 
 
 def grid(p, G, cell=34):
@@ -62,8 +70,9 @@ def grid(p, G, cell=34):
         for j in range(M + 1):
             v, r = pct.get((i, j), 0), rank.get((i, j))
             if r is not None:
-                edge = {"solid": f'stroke="{INK}" stroke-width="2.5"', "dotted": f'stroke="{INK}" stroke-width="2.5" stroke-dasharray="0.1 4.9" stroke-linecap="round"'}.get(EDGE[r], "")
-                el.append(f'<rect x="{gx + j * cell + 2}" y="{y + 2}" width="{cell - 4}" height="{cell - 4}" fill="{SHADE[r] or "none"}" {edge}/>')
+                fill, edge, style = mark_of(p, r, i, j)
+                dots = ' stroke-dasharray="0.1 4.9" stroke-linecap="round"' if style == "dotted" else ""
+                el.append(f'<rect x="{gx + j * cell + 2}" y="{y + 2}" width="{cell - 4}" height="{cell - 4}" fill="{fill}" stroke="{edge}" stroke-width="2.5"{dots}/>')
             if v >= .5:
                 w = 1 if r is not None else .6 + .4 * v / mx
                 el.append(f'<text x="{gx + (j + .5) * cell}" y="{y + cell / 2 + 6}" text-anchor="middle" font-size="18" font-weight="800" fill="{tint(p.ink[p.h if i > j else p.a], w)}">{v:.0f}</text>')
@@ -81,7 +90,8 @@ def finals_list(p):
     out = []
     for r, (h, a, pc) in enumerate(finals(p)):
         w = p.h if h > a else p.a
-        out.append(f'<div class="fl"><span style="background:{SHADE[r] or "none"};border:2.5px {EDGE[r] or "solid"} {INK if EDGE[r] else "transparent"};background-clip:padding-box;color:{p.ink[w]}">{w} {max(h, a)}-{min(h, a)}</span><b>{pc:.1f}%</b></div>')
+        fill, edge, style = mark_of(p, r, h, a)
+        out.append(f'<div class="fl"><span style="background:{fill};border:2.5px {style} {edge};background-clip:padding-box;color:{p.ink[w]}">{w} {max(h, a)}-{min(h, a)}</span><b>{pc:.1f}%</b></div>')
     return '<div class="k" style="margin:16px 0 4px">Most likely<br>finals</div>' + "".join(out)
 
 

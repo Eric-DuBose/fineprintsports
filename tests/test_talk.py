@@ -32,7 +32,7 @@ def told(T, gid):
 def test_worst_game_in_years_leads_even_in_a_rivalry():
     kind, S, cap, bad = told(season([ROUT]), 2026020601)
     assert kind == "history" and not bad
-    assert cap.startswith("The Lightning's worst regular season game since at least 2021, by our model.") and "42-16" in cap
+    assert cap.startswith("The Lightning's worst regular season loss since at least 2021, by our model.") and "42-16" in cap
 
 
 def test_a_record_needs_three_seasons_and_both_numbers():
@@ -72,3 +72,12 @@ def test_only_the_last_two_days_of_recaps_and_never_twice(tmp_path, monkeypatch)
 def test_shared_ink_and_names_cover_every_team():
     from captions import TEAM_TAGS
     assert len(talk.CITY) == 32 and all(talk.CITY[t] in TEAM_TAGS and talk.nick(t) for t in talk.CITY)
+
+
+def test_the_date_is_a_loss_the_card_shows():
+    """Dec 27 2026: the Penguins card said "since Dec 13, 2023", a game they won, and the table of losses did not have it."""
+    lost, won = game(2023020001, "2023-11-10", "FLA", "TBL", 4, 1, .99), game(2023020002, "2023-12-13", "FLA", "TBL", 2, 3, .99)
+    even = [game(2024020001 + i, str(dt.date(2024, 1, 1) + dt.timedelta(days=i)), "FLA", "TBL", 5, 4, .5) for i in range(300)]
+    T = season([lost, won, *even, ROUT]); r = next(x for x in T.itertuples() if x.gid == 2026020601)
+    S = talk.story(r, "history", T)
+    assert "Nov 10, 2023" in S["title"] and "2023-11-10" in set(T[T.lose == "TBL"].date)

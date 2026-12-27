@@ -1,0 +1,11 @@
+{
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5mxbrvmbd23",
+  "updated_at": "2026-12-27T06:03:05.697484+00:00",
+  "copy_editor": {
+    "verdict": "PASS",
+    "problems": [],
+    "before": "Kings 4, Mammoth 0\n\nUtah outshot Los Angeles 31-29 and Anton Forsberg stopped all 31 shots he faced. Open the graphic to see where Utah's chances came from.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #TusksUp #GoKingsGo",
+    "after": "Kings 4, Mammoth 0\n\nUtah outshot Los Angeles 31-29 and Anton Forsberg stopped all 31 shots he faced. Open the graphic to see where Utah's chances came from.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #TusksUp #GoKingsGo",
+    "model": "claude-sonnet-5-6"
+  }
+}

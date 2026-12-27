@@ -1,0 +1,22 @@
+{
+  "bluesky": [
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5mhaqy3at2n"
+  ],
+  "bsky_refs": [
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n5mhaqy3at2n",
+      "cid": "bafyreibb4ydfncftqk2adzo5u3trwxmtphzpvllc6d4jtr7zyolkbk6hli"
+    }
+  ],
+  "bluesky_done": true,
+  "updated_at": "2026-12-27T01:16:11.209901+00:00",
+  "copy_editor": [
+    {
+      "verdict": "PASS",
+      "problems": [],
+      "before": "Utah at Los Angeles, 10 PM ET at Crypto.com Arena. The Kings scored 9 in their last game, while Utah has 9 in its last 5. A win would put Utah back in a playoff spot for now.\n#TusksUp #GoKingsGo #NHL",
+      "after": "Utah at Los Angeles, 10 PM ET at Crypto.com Arena. The Kings scored 9 in their last game, while Utah has 9 in its last 5. A win would put Utah back in a playoff spot for now.\n#TusksUp #GoKingsGo #NHL",
+      "model": "claude-sonnet-5-6"
+    }
+  ]
+}

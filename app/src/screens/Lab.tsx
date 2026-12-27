@@ -21,7 +21,6 @@ export function Lab() {
       {door("The season machine", "Decide any NHL game yourself and watch the playoff race change.", C.navy, () => nav.navigate("Machine"))}
       {door("Team against team", "Put any two teams side by side, in any of the three leagues.", C.red, () => nav.navigate("Duel"))}
       {door("Leaders", "Every NHL skater and goalie, sorted any way you like.", C.ink, () => nav.navigate("Leaders"))}
-      {door("Blind calls", "Old games with the score hidden. Beat the model to it.", "#3E5B41", () => nav.navigate("Blind"))}
     </Page>
   );
 }

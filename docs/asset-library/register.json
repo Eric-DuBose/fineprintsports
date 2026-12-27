@@ -3023,5 +3023,16 @@
   "state": "live",
   "owner": "Data Engineer",
   "script": "site/functions/signin/x/"
+ },
+ {
+  "no": "M-035",
+  "id": "app-play-games",
+  "name": "App Play tab games",
+  "type": "M",
+  "sport": "Multi",
+  "state": "in test",
+  "owner": "Statistician",
+  "what": "Fine Print Fantasy and Build Your Own Model: scoring, projections and the model builder in the app",
+  "script": "docs/whitepapers/app-play-games.md"
  }
 ]

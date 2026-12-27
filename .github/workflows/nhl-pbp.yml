@@ -26,7 +26,7 @@ jobs:
       - name: Pull
         env:
           TARGET_TEAM: ${{ inputs.target_team || 'NYR' }}
-        run: python3 nhl/game/fetch_pbp.py
+        run: python3 nhl/game/oneoff_tbl.py
       - name: Commit data
         run: |
           git config user.name "fineprint-bot"

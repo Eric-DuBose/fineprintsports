@@ -163,6 +163,21 @@ Goaltending is 0.8 [-0.2, 1.9], so we have not shown that the goalie part predic
 Goalies: .10 [-.02, .21]. Defense is real with six seasons on hand. The preseason defense rating predicted the next season at close to face value for both positions, and rating defense from box scores alone cost 15% of the
 model's 5v5 score. It is still the noisier half: about two thirds as repeatable as offense for forwards.
 
+## Goalies, second try (Dec 27, 2026): still blocked
+
+A version that read the whole record back to 2005-06 (saves above the league's average rate before shot data starts) and learned its pull from every season before the one rated did better, not well enough:
+
+| Next-period goals saved above expected, five test periods | In use | Second try |
+|---|---|---|
+| Real effect per projected goal (1 is right) | .63 [.16, .94] | .80 [.43, 1.07] |
+| Squared error removed against calling everyone average | 1.7% [-3.8, 7.0] | 3.2% [-0.7, 7.4] |
+| Log loss gained by adding goalies to skaters | -.0004 [-.0033, .0026] | +.0003 [-.0022, .0029] |
+
+The Model Reviewer blocked dollars again. Two of the five periods miss a slope of 1, the settings that would run now were never tested forward, and for a goalie above $3M the likely range is about $5.6M either way. The skater aging curve also runs too kind to goalies: they kept .89 [.75, 1.01] of what it expects.
+The game test cannot settle it soon. The gain a good goalie rating should give is about .0008 in log loss against an interval of .0025 either way, so it needs around ten times the games.
+
+What happens next: a simpler version (a season losing 30% a year, 400 expected goals of average play mixed in, no term for his share of the starts) was frozen on Dec 27 in `goalie_candidate.py`. It scored 1.14 [.64, 1.49] and 3.9% [0.7, 7.3] on the same periods, but it was picked after seeing them, so only games from Dec 27 on count, graded once after the regular season. Half a season may not settle it: replayed on five earlier half seasons it failed once and fell short once more. If so, the same rule is frozen again before 2027-28 and the two are pooled. It also needs an aging curve of its own. The ratings in use have not changed.
+
 ## Sense check
 
 Top 25 skaters by worth: McDavid, Jack Hughes, Draisaitl, Quinn Hughes, MacKinnon, Kucherov, Celebrini, Matthews, Makar, Hutson, Marner, Robertson, Eichel, Bouchard, Pastrnak, Fox, Hagel, Kaprizov, Werenski, Heiskanen, Boldy, Matthew Tkachuk, Dahlin, Aho, Guentzel.

@@ -18,6 +18,15 @@ Format:
 
 ---
 
+## 2026-12-27 · NHL goalie contract price v2.4 -> v3 · PR 243
+- Change: learned from 274 goalie deals since 2010 instead of 58, on his whole record, best workloads, career starts and past pay (nhl/contracts/goalies.py, goalie_deals.csv). Six wrong rows in signings.csv corrected. The worth refresh, broken since the on-ice files were added on Dec 26, runs again.
+- Why: Eric (Dec 27): "How are the goalie contracts predicted so accurately by guys like Dom? ... What are we missing here?"; "We should grab contract history too."
+- Evidence: 39 unseen deals from 2025 and 2026, average miss $1.14M -> $0.94M, gain $0.19M [-0.01, 0.40]; root mean squared miss $1.64M -> $1.31M, gain $0.33M [0.08, 0.55]. Not proven on the average miss; script: python3 nhl/contracts/resign.py --backtest. Model Reviewer: pass with conditions, all made.
+- Goalies with fewer than 10 starts in three seasons get the median pay of such goalies: average miss $0.16M against the model's $0.25M on 60 deals from 2018 to 2024.
+- Goalie worth in dollars: a second version was blocked. A candidate is frozen in nhl/worth/goalie_candidate.py and gets graded once, after the regular season, on games from Dec 27 on.
+- Posts affected: none (private cards).
+- Rolled back if: the 2027 goalie signings are priced worse than v2.4 would have (both logged in nhl/contracts/predictions/).
+
 ## 2026-12-26 · NHL player card: average player in his role on the chart, map of the goals he sets up, 84 games · PR 243
 - Change: the running total has a dotted line at the pace of the average player on the same line or pair this season (goalies: No. 1 goalies), and the table's role row is now that same average instead of the median. A second rink shows where the goals he had the first assist on were scored from, since 2024-25, with who finished them. The chart and the summer forecast's schedule now use 84 games from 2026-27.
 - Why: Eric (Dec 26): "id love a dotted line that shows the avg top pair defensemen"; "what about a Where he sets up goals?"; "now 84 games."

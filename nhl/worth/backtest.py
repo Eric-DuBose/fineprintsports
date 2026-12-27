@@ -21,9 +21,9 @@ SHOW = [8476453, 8480069, 8480803, 8477404, 8477402, 8480208]     # the skaters 
 def market(a):
     """The pay model's price for everyone it has seen, on a $104M cap: likely pay, and the figure the card called "Worth at 27"."""
     on, start = a; b = pd.DataFrame(dict(birth_date=C.born)); car = R.people()[1]; R.people = lambda: (b, car); S = R.signings(); d = R.games()[0]; d = d[(d.day < on) & (d.day > pd.Timestamp(on) - pd.Timedelta(days=1200))].groupby("player_id").pos.last(); out = []
-    E = pd.DataFrame([dict(player_id=p, pos=q, signed=on, ahead=104., cap=104., **R.status(p, q, on, start)) for p, q in d.items()])
+    E = pd.DataFrame([dict(player_id=p, pos=q, signed=on, start=start, ahead=104., cap=104., **R.status(p, q, on, start)) for p, q in d.items()])
     for g in (True, False):
-        e = E[E.pos.eq("G") == g]; s = S[S.pos.eq("G") == g]; v = np.asarray(R.price(s, e)[0]); old = np.maximum(v, np.asarray(R.price(s, e.assign(**R.PRIME))[0])) if not g else v
+        e = E[E.pos.eq("G") == g]; s = R.book(g); v = np.asarray(R.price(s, e)[0]); old = np.maximum(v, np.asarray(R.price(s, e.assign(**R.PRIME))[0])) if not g else v
         out.append(pd.DataFrame(dict(pay=v, place=np.where(e.age >= 27, old, v)), e.player_id.values))
     return pd.concat(out)
 

@@ -64,7 +64,7 @@ body{{font-family:Inter,sans-serif;color:{INK};-webkit-font-smoothing:antialiase
 .core .over td{{font-size:14px;font-weight:500;color:{MUTE};border-bottom:1px solid {RULE}}} .core .over td:first-child{{border:0}} .core .v td{{font-size:38px;font-weight:800;letter-spacing:-.03em;line-height:1.12}} .core tr.v td:first-child{{font-size:15px;letter-spacing:0;font-weight:750;color:{INK}}} .core{{table-layout:fixed}}
 .core .r td{{font-size:16px;font-weight:700}} .core .r em{{font-style:normal;font-size:13px;margin-left:5px}} .core .y td{{font-size:16px;font-weight:600}} .core .r+.y td{{border-top:1px solid {RULE};padding-top:4px}} .core .y i{{display:block;font-style:normal;font-size:12.5px;font-weight:500;color:{MUTE};line-height:1.1}}
 .boxes{{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-top:5px}} .boxes>div{{padding:3px 0 4px}}
-.boxes h4{{font-size:14px;font-weight:650;white-space:nowrap}} .boxes b{{display:block;font-size:25px;font-weight:800;line-height:1.12}} .boxes span{{display:block;font-size:14px;font-weight:550;white-space:nowrap}}
+.boxes h4{{font-size:14px;font-weight:650;white-space:nowrap}} .boxes b{{display:block;font-size:25px;font-weight:800;line-height:1.12}} .boxes span{{display:block;font-size:14px;font-weight:550;white-space:nowrap}} .boxes .long{{font-size:12.6px;line-height:1.35}}
 .three{{display:grid;grid-template-columns:1fr 318px 318px;gap:26px}} .sheet svg{{margin:6px auto 0}} .slim{{gap:3px}} .slim>div{{padding:2px 0}} .slim h4{{font-size:11.5px;letter-spacing:-.03em}} .slim b{{display:inline;font-size:18px;line-height:1.1}} .slim span{{display:inline;font-size:11.5px;letter-spacing:-.02em;margin-left:3px}} .slim.to{{grid-template-columns:repeat(3,1fr)}} .slim.to h4{{font-size:13.5px}}
 .two{{display:grid;grid-template-columns:1fr 452px;gap:38px}} .panel{{border-top:4px solid {INK};padding-top:7px}}
 .ph{{display:flex;justify-content:space-between;align-items:baseline;gap:14px}} .ph h2{{font-size:21px;font-weight:750;white-space:nowrap}}
@@ -173,7 +173,7 @@ def spot(F):
         near = left[:4]; n = len(near); paid = "" if any(y["paid"] is None for y in near) else f', paid {money(round(sum(y["paid"] for y in near) / n, 2))}'    # this season and three more: as far as aging has been tested
         if paid: o += f'<div><div class="k">Average surplus{", first 4 years" if len(left) > 4 else ""}</div><b>{over(sum(y["worth"] - y["paid"] for y in near) / n)}</b><div class="t">worth ${sum(y["worth"] for y in near) / n:.1f}M{paid}</div></div>'
     elif gone(m): o += f'<div><div class="k">{head}</div><b class="out">Likely out of the NHL</b><div class="t">{max(m["still"], .01):.0%} chance he plays at {int(m["age"])}</div></div>'
-    else: o += f'<div><div class="k">{head}</div><b>{m["years"]} x ${m["aav"]:.2f}M</b><div class="t">{m["start"]} to {m["start"] + m["years"]}{f", {m['still']:.0%} chance he plays" if m.get("still", 1) < UNSURE else f", {m['share']:.1%} of cap"}</div></div>'
+    else: o += f'<div><div class="k">{head}</div><b>{m["years"]} x ${m["aav"]:.{1 if F.get("goalie") else 2}f}M</b><div class="t">{m["start"]} to {m["start"] + m["years"]}{f", {m['still']:.0%} chance he plays" if m.get("still", 1) < UNSURE else f", {m['share']:.1%} of cap"}</div></div>'
     return f'<div class="spot{" wide" if "the most a" in o or "the least a" in o or "chance" in o or "first 4" in o else ""}">{o}</div>'
 
 
@@ -304,7 +304,7 @@ def sheet(F, c, spots, w, h, tag, shots=True):
 def shade(z, G, avg="average"):
     """One box: goals against the average on the same shots, green when he beats it. Shaded by how unusual the gap is, so a goal or two stays pale."""
     d = z["goals"] - z["avg"]; good = (d < 0) == G; a = min(.42, abs(d) / max(z["avg"], 1) ** .5 * .15)
-    return f'<div style="background:{GOOD if good else BAD}{round(a * 255):02x}"><h4>{z.get("name", "")}</h4><b>{z["goals"]}</b><span>{avg} {z["avg"]:.0f}</span></div>'
+    return f'<div style="background:{GOOD if good else BAD}{round(a * 255):02x}"><h4>{z.get("name", "")}</h4><b>{z["goals"]}</b><span{' class="long"' if G and z['avg'] >= 99.5 else ''}>{avg} {z["avg"]:.0f}</span></div>'
 
 
 AREAS = ("Left side", "Inner slot", "High slot", "Right side", "Point")
@@ -360,6 +360,8 @@ def fine(F):
     """One line (Eric, Dec 26: get rid of the footnotes). The method is in docs/whitepapers/nhl-resign-cost.md and nhl-player-worth.md."""
     left = F["contract"].get("left") or []; w = F.get("worth")
     est = "" if not w or w["dollars"] is None else "Worth is our estimate" + (f", roughest after {left[3]['season'] + 1}" if len(left) > 4 else "") + ". "
+    m = F["contract"].get("model")
+    if F["goalie"] and m and not gone(m): est = f"Our price has missed goalie deals like this one by ${m['miss']:.1f}M a year on average. "   # Model Reviewer, Dec 27 2026
     return est + "Data: NHL. Contracts: news reports."
 
 

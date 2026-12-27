@@ -122,7 +122,8 @@ def births(ids):
 
 def load(shifts=None):
     """Fill C. shifts: {season: file} to count from scratch; None reads the committed past and counts this season only."""
-    L, sh, _ = CF.league(); ev = xg.load(); files = shifts or {CUR: this_season()}; of = lambda d, s: d[d.season == s]
+    L, sh, _ = CF.league(); L = L.drop(columns=["ev", "xgf", "xga5"], errors="ignore"); ev = xg.load();   # the card's on-ice columns share a name with ours
+    files = shifts or {CUR: this_season()}; of = lambda d, s: d[d.season == s]
     with Pool(4) as p: Z = dict(zip(files, p.starmap(stints, [(f, of(sh, s), of(L, s), of(ev, s)) for s, f in files.items()], chunksize=1)))
     mins = pd.concat([minutes(z) for z in Z.values()])
     if not shifts: b = np.load(DATA / "past.npz"); mins = pd.concat([pd.DataFrame({k: b[k] for k in ("ev", "pp", "pk")}, pd.MultiIndex.from_arrays([b["game_id"], b["player_id"]], names=["game_id", "player_id"])), mins])

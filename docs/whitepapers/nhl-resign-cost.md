@@ -89,6 +89,44 @@ paid $17.0M. Mikko Rantanen was reportedly offered $12.5M: $14.1M with the rule,
   $5M+ miss and the highest tested price. All conditions were then made. The reviewer would have printed $13.2M for
   Kucherov with the offer as a note; the card prints $16.7M and the $13.2M in the fine print, because Eric wants the refused offer to count.
 
+## Goalies (v3, Dec 27, 2026)
+
+Eric asked how other models price goalies and what ours lacked. It read three years of play and nothing else, from 58 deals, so one bad or hurt season sank a proven starter: Demko $3.6M against $8.5M paid, Bobrovsky $2.1M against $7.0M, Markstrom $2.7M against $6.0M.
+
+**Data.** `nhl/contracts/goalie_deals.csv`, 474 more goalie deals back to 2003, from the public-domain dataset github.com/ehlersio/nhl-contracts (see SOURCES.md). 274 deals since 2010 train the model: not entry-level, 10 or more NHL starts in the three seasons before. Deals before July 2024 come from archived pages that list only goalies still under contract or on a list in July 2024, so older summers hold survivors only. The Model Reviewer looked for an upward bias from that and found none.
+Our own file was checked against it and six rows were corrected from club or NHL.com stories: Kochetkov is $3.95M, not $2.7M; Dobes's deal starts in 2027-28; McMichael $6.75M, Haula $3.6M, Stenlund $2.75M, Duhaime three years. Merilainen's 2025-26 deal had the wrong start year.
+
+**What it reads** (`nhl/contracts/goalies.py`): share of the schedule he started and saves above a league-average goalie, each season counting half the one after it; his best two workloads of the last four seasons; career starts; his last deal's share of the cap (separate flags when he is coming off an entry-level deal or no earlier deal is on file); age; free agency. Ridge on the square root of the share of the cap. The same inputs give the length.
+
+**Evidence.** Each summer priced from earlier summers only. Intervals resample goalies.
+
+| | Deals | Old | New | Gain [95% interval] |
+|---|---|---|---|---|
+| 2025 and 2026, average miss | 39 | $1.14M | $0.94M | $0.19M [-0.01, 0.40] |
+| The same, root mean squared miss | 39 | $1.64M | $1.31M | $0.33M [0.08, 0.55] |
+| Those paid $5M or more, average miss | 10 | $2.25M | $1.95M | |
+| Length, average miss | 39 | 0.74 years | 0.66 years | |
+| 2018 to 2024 (the old model has no data there) | 172 | | $0.74M | |
+
+69% of the 39 landed within $1M. **On the average miss the gain is not proven on 39 deals.** Big misses did shrink. Half-life and ridge strength were picked on 2018 to 2024 only, out of four half-lives and three strengths; one year is the clear pick and strengths of 1 and 3 tie. We had looked at 2025 and 2026 for other versions before that, so those 39 are not a clean first look. The next clean test is the summer of 2027.
+Past pay helps a little: $0.01M on 2018 to 2024 and $0.05M on 2025 and 2026. More deals and a longer record do most of the work.
+Goalies paid $5M or more still come out $1.4M low on average (Demko $4.6M, Bobrovsky $3.4M, Markstrom $4.2M). Part of that is the choice of group: deals picked because the pay was high will always look underpriced.
+**Goalies with fewer than 10 starts in three seasons** get the median of what such goalies signed for before, never the model. Learning from starters, it priced them too high: over 76 such deals since 2018 the median pay was $0.775M.
+
+| Average miss, deals of goalies with fewer than 10 recent starts | 2018 to 2024 (60) | 2025 and 2026 (16) |
+|---|---|---|
+| The model | $0.25M | $0.56M |
+| The model, trained on these goalies too | $0.21M | $0.58M |
+| Median pay of such goalies (in use) | $0.16M | $0.17M |
+
+The gain is $0.09M [0.03, 0.15] and $0.39M [0.19, 0.61]. This rule cannot see a prospect coming: Fedotov ($3.3M), Wallstedt ($2.2M), Askarov, Cossa and Kochetkov ($2.0M each) all signed far above the median.
+Goalies just past the line still look dear. With 10 to 19 recent starts the model runs $0.14M high on 25 deals from 2018 to 2024 and $0.75M high on 4 since. DiPietro has exactly 10 and comes out at three years at $2.8M. The line stays at 10, because moving it now would be fitting to results already seen.
+
+A hot half season moves a price a lot. Joel Hofer comes out at $10.8M a year for 2027, 9.5% of the cap; tests since 2018 reached 10.5%.
+
+**Model Reviewer, Dec 27 2026: pass with conditions, all made.** A season under way before we have game logs no longer counts as missed time, one contract filed under two start years counts once, and unknown past pay has its own flag. The card prints a goalie's price to $0.1M with the typical miss in the bottom line; at $5M or more that miss rests on five deals.
+Prices for all 29 goalies whose deals end in 2027, from this version and the one before, are logged in `nhl/contracts/predictions/` and get graded when they sign.
+
 ## Aging and leaving the league (v2.4, Dec 26, 2026)
 
 Eric, on a card that gave John Carlson 4 x $7.55M starting at age 38: "Not sure we're accurately assessing aging and likelyhood of when players retire." He was right three ways: length was a straight line that missed badly at the end of careers (all eight skater deals on file at 38 or older ran one year), play was held at today's level however far off the deal was, and nothing asked whether he would still be in the league. Code: `nhl/contracts/later.py`.

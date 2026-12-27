@@ -145,3 +145,25 @@ def test_no_price_for_a_player_likely_gone():
     s, f = card.spot(F(m)), card.fine(F(m)); assert "Likely out of the NHL" in s and "11% chance he plays at 40" in s and "$" not in s and "retired" not in (s + f)
     near = card.spot(F(dict(m, still=.55))); assert "55% chance he plays" in near and "$" in near
     assert "chance" not in card.spot(F(dict(m, still=.8)))
+
+
+def test_goalie_prices_know_his_record_and_past_pay():
+    """Eric, Dec 27: "What are we missing here?" One hurt season no longer wipes out a proven starter, and a deal only sees what was signed before it."""
+    import goalies
+    H = goalies.history(); D = goalies.deals(); assert len(H) > 250 and not D.duplicated(["player_id", "start"]).any() and D.aav.between(.4, 21).all()
+    f = goalies.ability(8475683, "2026-07-02", 2026); assert f["career"] > 25 and f["past"] == pytest.approx((10 / 81.5) ** .5, abs=1e-3) and not f["entry"] and not f["unknown"]    # Sergei Bobrovsky
+    assert goalies.ability(8475683, "2015-01-11", 2015)["work"] > .5, "a season under way before our game logs start is not missed time"
+    e = resign.forward(True); assert (e.est - e.aav).abs().mean() < 1.0
+
+
+def test_goalie_price_prints_with_its_miss():
+    m = dict(MODEL, still=.98, aav=10.75, miss=2.0); F = dict(goalie=True, pos="G", group="goalies", worth=dict(dollars=None), contract=dict(now=dict(aav=3.4), next=None, comps=[], model=m))
+    assert "$10.8M" in card.spot(F) or "$10.7M" in card.spot(F); assert "$2.0M a year on average" in card.fine(F)
+
+
+def test_goalies_the_model_never_saw_get_the_usual_pay():
+    """Mads Sogaard had 3 starts in three seasons on Dec 22 and the model, taught by starters, said $2.6M."""
+    import goalies
+    assert goalies.history().query("not ours").recent.min() >= goalies.FEW > goalies.history(True).recent.max()
+    a, y = goalies.typical(8481544, "2026-12-23"); assert a * resign.ceiling(2027, resign.NOW) < 1.3 and y <= 2
+    assert not goalies.deals().query("player_id == 8481544").empty, "a goalie whose only deal is in contracts.csv still has a last deal"

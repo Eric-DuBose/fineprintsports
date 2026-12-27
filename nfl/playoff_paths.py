@@ -4,6 +4,7 @@
     python nfl/playoff_paths.py GB --result 2026_16_LA_SEA=SEA  # a final the games file doesn't have yet
 
 Which picture you get depends on the team:
+  counts    its own number of wins and at most one rival's settle it every time: plain rules and a small table
   timeline  few ways in: the results that must happen, in date order, with the odds at each step
   grid      many ways in: every way the team's own games can finish, read across to the two outside results that matter most
   records   more than three weeks left: the odds of each final record and of getting in with it
@@ -326,6 +327,61 @@ def grid(season, team, X, m, M, mm):
                        for rule in keys])
 
 
+def counts(season, team, X, m, M):
+    """The simple card (Eric, Dec 26 2026): only when the team's number of wins, with at most one rival's number of wins,
+    settles in or out on every finish played. None when it doesn't, so the detailed card is drawn instead."""
+    own = _team_wins(season, X, team)
+    n = int(own.max())
+    if not n:
+        return None
+    others = [o for o, i in S.IX.items() if o != team and S.CONF_ID[i] == S.CONF_ID[S.IX[team]]]
+    for rival in [None] + others:
+        theirs = _team_wins(season, X, rival) if rival else np.zeros(len(X), np.int16)
+        k = int(theirs.max())
+        if rival and not k:
+            continue
+        key = own.astype(np.int32) * (k + 1) + theirs
+        seen = np.bincount(key, minlength=(n + 1) * (k + 1))
+        got = np.bincount(key, weights=m, minlength=(n + 1) * (k + 1))
+        if not ((seen == 0) | (seen >= MIN_SEEN)).all() or not ((got == 0) | (got == seen)).all():
+            continue
+        model_own = _team_wins(season, M, team)
+        model_theirs = _team_wins(season, M, rival) if rival else np.zeros(len(M), np.int16)
+        cells = {(i, j): ("IN" if got[i * (k + 1) + j] else "OUT", float(((model_own == i) & (model_theirs == j)).mean()))
+                 for i in range(n + 1) for j in range(k + 1) if seen[i * (k + 1) + j]}
+        if all(_rule(cells, i, k, rival) for i in range(n + 1)):
+            return dict(kind="counts", rival=rival, left=n, rival_left=k, cells=cells,
+                        own_odds=[float((model_own == i).mean()) for i in range(n + 1)],
+                        rival_odds=[float((model_theirs == j).mean()) for j in range(k + 1)])
+    return None
+
+
+def _rule(cells, i, k, rival):
+    """What `i` wins gets the team, in words; None if it can't be said in one line."""
+    have = [j for j in range(k + 1) if (i, j) in cells]
+    ins = [j for j in have if cells[i, j][0] == "IN"]
+    if not ins:
+        return "out"
+    if ins == have:
+        return "in, no matter what"
+    who = f"the {_t(rival)}"
+    if ins == have[:len(ins)]:   # they need the rival to lose
+        hi = ins[-1]
+        if hi == 0:
+            return f"in only if {who} lose" + (" out" if k > 1 else "")
+        if hi == k - 1:
+            return f"in unless {who} win all {k}"
+        return f"in only if {who} win {'1 or none' if hi == 1 else f'no more than {hi}'}"
+    if ins == have[-len(ins):]:   # they need the rival to win
+        lo = ins[0]
+        if lo == k:
+            return f"in only if {who} win" + (f" all {k}" if k > 1 else "")
+        if lo == 1:
+            return f"in unless {who} lose out"
+        return f"in only if {who} win at least {lo}"
+    return None
+
+
 def records(season, team, M, mm):
     w = _team_wins(season, M, team)
     left = sum(team in (x.home_team, x.away_team) for x in season.games)
@@ -353,9 +409,10 @@ def analyze(season, team, X, m, M, mm):
         d = dict(kind="clinched" if m.all() else "out")
         chance = 1.0 if m.all() else 0.0
     else:
-        d = timeline(season, team, X, m, M, mm)
+        few = len({x.week for x in season.games}) <= 3
+        d = (counts(season, team, X, m, M) if few else None) or timeline(season, team, X, m, M, mm)
         if d is None:
-            d = grid(season, team, X, m, M, mm) if len({x.week for x in season.games}) <= 3 else records(season, team, M, mm)
+            d = grid(season, team, X, m, M, mm) if few else records(season, team, M, mm)
     return dict(d, team=team, chance=chance)
 
 
@@ -583,6 +640,54 @@ def _grid_html(d, season, today):
     return "what each finish means for the playoffs", out, note
 
 
+def _counts_html(d, season, today):
+    team, rival, n, k = d["team"], d["rival"], d["left"], d["rival_left"]
+
+    def schedule(t):
+        return " &nbsp;·&nbsp; ".join(
+            f'{"vs" if x.home_team == t else "at"} {_t(x.away_team if x.home_team == t else x.home_team)} <em>{_day(x, today, True)}</em>'
+            for x in season.games if t in (x.home_team, x.away_team))
+
+    games = f'<b>{n} game{"s" if n > 1 else ""} left:</b> {schedule(team)}' + (f'<br><b>{_t(rival)}:</b> {schedule(rival)}' if rival else "")
+    merged = []   # neighbouring win counts that read the same share a line, best finish first
+    for i in range(n, -1, -1):
+        said = _rule(d["cells"], i, k, rival)
+        if merged and merged[-1][1] == said:
+            merged[-1][0].append(i)
+        else:
+            merged.append(([i], said))
+    found = _extremes({c: p for c, (_, p) in d["cells"].items()})
+    rules = ""
+    for wins, said in merged:
+        wins = sorted(wins)
+        if n == 1:
+            head = "Win" if wins == [1] else "Lose" if wins == [0] else "Win or lose"
+        elif len(wins) == 1:
+            head = f"Win {wins[0]}"
+        else:
+            head = f"Win {wins[0]} to {wins[-1]}" if len(wins) > 2 else f"Win {wins[0]} or {wins[1]}"
+        ring, label = "", ""
+        if not rival:   # no table to carry the rings, so the rules do
+            mine = [key for key in found if key[0] in wins]
+            if mine:
+                ring, label = _mark(found, mine[0])
+        rules += f'<div class="rule{ring}">{label}<b>{head}</b><span>{said}</span></div>'
+    table = ""
+    if rival:
+        table = (f'<div class=side></div><div class=top style="grid-column:2/-1">{_logo(rival, 56)}<span>If the {_t(rival)} win</span></div>'
+                 f'<div class=side>{_logo(team, 56)}<span>{_t(team)} win</span></div>')
+        table += "".join(f'<div class=ch>{j}<em>{pct(d["rival_odds"][j])} likely</em></div>' for j in range(k, -1, -1))
+        for i in range(n, -1, -1):
+            table += f'<div class=rh><b>{i}</b><em>{pct(d["own_odds"][i])} likely</em></div>'
+            for j in range(k, -1, -1):
+                v = d["cells"].get((i, j), ("none", 0))[0]
+                ring, label = _mark(found, (i, j))
+                table += f'<div class="v {v}{ring}">{label}{"-" if v == "none" else v}</div>'
+        table = f'<div class=gd style="grid-template-columns:230px repeat({k + 1},minmax(0,1fr))">{table}</div>'
+    note = "A dash means that mix cannot happen." if rival and len(d["cells"]) < (n + 1) * (k + 1) else ""
+    return "how they get in", f'<div class=sc>{games}</div><div class=rules>{rules}</div>{table}', note
+
+
 def _records_html(d, season, today):
     team = d["team"]
     body = "".join(f'<div class=rc><b>{r["record"]}</b><span>{pct(r["odds"])}</span><b>{pct(min(r["chance"], .999) if r["chance"] else 0)}</b></div>' for r in d["rows"])
@@ -632,6 +737,11 @@ b{font-weight:700}.lg{display:inline-block;background-size:contain;background-po
 s{position:absolute;top:-11px;left:50%;transform:translateX(-50%);white-space:nowrap;text-decoration:none;font-size:17px;font-weight:700;line-height:1;padding:4px 9px;border-radius:11px;background:#1a1a1a;color:#fff;z-index:2}
 .least s{background:#5B3A9E}
 .done{font-size:64px;font-weight:700;text-align:center}
+.sc{font-size:26px;text-align:center;line-height:1.5}.sc em{font-style:normal;color:#666}
+.rules{display:flex;flex-direction:column;gap:10px}.rule{display:flex;align-items:center;gap:22px;background:#fff;border:2px solid #d9d3c4;border-radius:14px;padding:11px 24px;font-size:34px}.rule>b{font-size:38px;width:230px;flex:none}
+.gd{display:grid;gap:12px}.top{display:flex;justify-content:center;align-items:center;gap:14px;font-size:32px;border-bottom:2px solid #1a1a1a;padding-bottom:6px}
+.side{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;font-size:28px;gap:4px}.ch,.rh{display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:700;font-size:44px;line-height:1.1}.ch em,.rh em{font-style:normal;font-weight:400;font-size:22px;color:#555}
+.gd .v{height:88px;font-size:42px}.counts h1{font-size:46px}
 """
 
 
@@ -644,12 +754,13 @@ def page(d, season, today=None):
         body = f'<div class=done>The {_t(team)} are {title}.</div>'
         note = ""
     else:
-        title, body, note = dict(timeline=_timeline_html, grid=_grid_html, records=_records_html)[d["kind"]](d, season, today)
+        title, body, note = dict(timeline=_timeline_html, grid=_grid_html, records=_records_html,
+                                 counts=_counts_html)[d["kind"]](d, season, today)
     font = f"@font-face{{font-family:Lora;font-weight:400 700;src:url(data:font/woff2;base64,{_b64('assets/fonts/lora-latin-wght-normal.woff2')})}}"
     # one line under one rule: the note on the left, the handle on the right (Eric, Dec 25 2026)
-    odds = "Our model's odds. Ties not included." + (" A ring shows that exact box's odds." if d["kind"] == "grid" else "")
+    odds = "Our model's odds. Ties not included." + (" A ring shows that exact box's odds." if d["kind"] in ("grid", "counts") else "")
     foot = f'<span>{" ".join(x for x in (note.replace("<br>", " "), odds) if x)}</span><b>{XICON}{BSKY}&nbsp;FinePrintSports</b>'
-    return (f'<!doctype html><meta charset=utf-8><style>{font}{CSS}</style><div id=p><div class=hd>{_logo(team, 120)}<div>'
+    return (f'<!doctype html><meta charset=utf-8><style>{font}{CSS}</style><div id=p class={d["kind"]}><div class=hd>{_logo(team, 120)}<div>'
             f'<h1>{_t(team)}: {title}</h1><p>{_now(season, team)}</p></div><div class=big><b>{pct(d["chance"])}</b>playoff<br>chance</div></div>'
             f'{body}<div class=ft>{foot}</div></div>')
 

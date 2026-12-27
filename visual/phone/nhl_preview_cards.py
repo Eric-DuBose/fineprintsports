@@ -21,6 +21,7 @@ h1{text-wrap:balance}
 .when{font:700 17px Inter;color:#B4361B;white-space:nowrap;margin:2px 0 6px}
 .side{flex:1;padding-left:10px}.side .v{font:800 23px/1.2 Inter;white-space:nowrap}
 .side .n{font:500 17px/1.3 Inter;color:#4A4239;margin-top:4px}
+.fl{display:flex;justify-content:space-between;align-items:center;margin:0 0 5px -4px;white-space:nowrap;font:800 17px/1.2 Inter}.fl span{padding:2px 4px}.fl b{font-weight:800}
 .t{width:100%;border-collapse:collapse;flex:1}.t th{font:800 18px Inter;text-align:right;padding:2px 0 4px 14px;border-bottom:2px solid #1A1612}
 .t td{font:600 18px/1.25 Inter;border-bottom:1px solid #1A161226;text-align:right;white-space:nowrap;padding-left:14px}.t td:first-child{text-align:left;padding-left:0}.t i{font:600 16px Inter;color:#4A4239}
 """
@@ -38,32 +39,50 @@ def arrow(m):
     return ("▲" if m["last10"] > m["season"] else "▼"), ARROW[m["trend"]][1]
 
 
-def grid(p, G, cell=37):
-    """Every final as a plain number out of 100 in the winner's color, darker = more often, like the NFL preview. No fills."""
+SHADE = ("#F3DC9B", None, "#D9E1E6")   # the three most likely finals (Eric, Dec 27): 1 boxed and shaded, 2 dotted box, 3 another shade, no box
+EDGE = ("solid", "dotted", None)
+
+
+def finals(p):
+    """[(home goals, away goals, percent)], most likely first."""
+    return [(f["home"], f["away"], f["pct"]) for f in p.S["top_finals"]]
+
+
+def grid(p, G, cell=34):
+    """Every final as a plain number out of 100 in the winner's color, darker = more often, like the NFL preview. Only the
+    three most likely finals are marked."""
     M, n, gx, gy = 7, p.S["n"], 58, 28
-    sh, sa = p.final
+    rank = {(h, a): r for r, (h, a, _) in enumerate(finals(p))}
     pct = {(i, j): 100 * G.get(j, {}).get(i, 0) / n for i in range(M + 1) for j in range(M + 1) if i != j}
     mx, el = max(pct.values()), []
     for i in range(M + 1):
         y = gy + (M - i) * cell
-        on = i == sh
-        el.append(f'<text x="{gx - 12}" y="{y + cell / 2 + 6}" text-anchor="end" font-size="{20 if on else 16}" font-weight="{800 if on else 600}" fill="{p.ink[p.h] if on else MUTE}">{i}</text>')
+        el.append(f'<text x="{gx - 12}" y="{y + cell / 2 + 6}" text-anchor="end" font-size="16" font-weight="600" fill="{MUTE}">{i}</text>')
         el.append(f'<line x1="{gx}" x2="{gx + 8 * cell}" y1="{y + cell}" y2="{y + cell}" stroke="{GRID}"/>')
         for j in range(M + 1):
-            v = pct.get((i, j), 0)
+            v, r = pct.get((i, j), 0), rank.get((i, j))
+            if r is not None:
+                edge = {"solid": f'stroke="{INK}" stroke-width="2.5"', "dotted": f'stroke="{INK}" stroke-width="2.5" stroke-dasharray="0.1 4.9" stroke-linecap="round"'}.get(EDGE[r], "")
+                el.append(f'<rect x="{gx + j * cell + 2}" y="{y + 2}" width="{cell - 4}" height="{cell - 4}" fill="{SHADE[r] or "none"}" {edge}/>')
             if v >= .5:
-                w = .6 + .4 * v / mx
+                w = 1 if r is not None else .6 + .4 * v / mx
                 el.append(f'<text x="{gx + (j + .5) * cell}" y="{y + cell / 2 + 6}" text-anchor="middle" font-size="18" font-weight="800" fill="{tint(p.ink[p.h if i > j else p.a], w)}">{v:.0f}</text>')
-            if (i, j) == (sh, sa) and round(p.wp) != 50:
-                el.append(f'<rect x="{gx + j * cell + 2}" y="{y + 2}" width="{cell - 4}" height="{cell - 4}" fill="none" stroke="{INK}" stroke-width="2.5"/>')
     el.append(f'<line x1="{gx}" x2="{gx + 8 * cell}" y1="{gy}" y2="{gy}" stroke="{INK}" stroke-width="2"/>')
     for j in range(M + 1):
-        on = j == sa
-        el.append(f'<text x="{gx + (j + .5) * cell}" y="{gy - 9}" text-anchor="middle" font-size="{20 if on else 16}" font-weight="{800 if on else 600}" fill="{p.ink[p.a] if on else MUTE}">{j}</text>')
+        el.append(f'<text x="{gx + (j + .5) * cell}" y="{gy - 9}" text-anchor="middle" font-size="16" font-weight="600" fill="{MUTE}">{j}</text>')
     wd, ht = gx + 8 * cell + 2, gy + 8 * cell + 24
     el.append(f'<text x="{gx + 4 * cell}" y="{ht - 4}" text-anchor="middle" font-size="16" font-weight="800" fill="{p.ink[p.a]}">{p.nm(p.a)} goals</text>')
     el.append(f'<text transform="translate(15,{gy + 4 * cell}) rotate(-90)" text-anchor="middle" font-size="16" font-weight="800" fill="{p.ink[p.h]}">{p.nm(p.h)} goals</text>')
     return f'<svg style="flex-shrink:0" width="{wd}" height="{ht}" viewBox="0 0 {wd} {ht}">{"".join(el)}</svg>'
+
+
+def finals_list(p):
+    """The three most likely finals with their chances. Each score wears the same mark as its square on the grid."""
+    out = []
+    for r, (h, a, pc) in enumerate(finals(p)):
+        w = p.h if h > a else p.a
+        out.append(f'<div class="fl"><span style="background:{SHADE[r] or "none"};border:2.5px {EDGE[r] or "solid"} {INK if EDGE[r] else "transparent"};background-clip:padding-box;color:{p.ink[w]}">{w} {max(h, a)}-{min(h, a)}</span><b>{pc:.1f}%</b></div>')
+    return '<div class="k" style="margin:16px 0 4px">Most likely<br>finals</div>' + "".join(out)
 
 
 def fit(size, *lines):
@@ -74,17 +93,15 @@ def fit(size, *lines):
 def pick_card(p, C, G, eb):
     when = C["when"].split(" · ")[1] if " · " in C["when"] else C["when"]
     even = round(p.wp) == 50
-    sh, sa = p.final
     if even:
         side = '<div class="k">Our pick</div><div class="v">Too close<br>to call</div><div class="n">50-50 in 10,000 simulated games</div>'
     else:
         side = (f'<div class="k">Modeled winner</div><div style="margin:4px 0 0 -8px">{x.logo(p.w, 44)}</div><div class="v" style="font-size:{fit(18, p.nm(p.w), NICK[p.w])}px">{p.col(p.w, f"{p.nm(p.w)}<br>{NICK[p.w]}")}</div><div class="v">{p.col(p.w, f"{p.wp:.1f}%")}</div>'
-                f'<div class="k" style="margin-top:18px">Projected final</div><div class="v" style="font-size:{fit(23, p.nm(p.a) + " 0", p.nm(p.h) + " 0")}px">{p.final_line().replace(", ", "<br>")}</div>'
-                f'<div class="n">One simulated<br>game our pick<br>wins</div>')
+                "")
     body = (f'<h1 style="font-size:29px;margin-top:10px">{C["headline_card"]}</h1>'
             f'<div class="when">{p.nm(p.a)} {p.T[p.a]["record"]} at {p.nm(p.h)} {p.T[p.h]["record"]} · {esc(when)}</div>'
             f'<div class="deck" style="font-size:18px;line-height:1.25">{C["v2_pick_line"]}</div>'
-            f'<div style="display:flex;align-items:center;margin-top:4px">{grid(p, G)}<div class="side">{side}</div></div>')
+            f'<div style="display:flex;align-items:center;margin-top:4px">{grid(p, G)}<div class="side">{side}{finals_list(p)}</div></div>')
     return shell("hockey", body, eyebrow=eb, css=CSS, source="Each final per 100 simulated games · Data: NHL")
 
 
@@ -160,11 +177,12 @@ def little_card(p, C, eb):
 
 def alts(p, C):
     """Alt text written from the facts, so it always says what the card shows."""
-    a, h = p.a, p.h; name = lambda t: p.T[t]["name"]; M = {t: p.T[t]["metrics"] for t in (a, h)}; sh, sa = p.final
+    a, h = p.a, p.h; name = lambda t: p.T[t]["name"]; M = {t: p.T[t]["metrics"] for t in (a, h)}
     rk = lambda r: f" ({ordinal(r)})" if r else ""
-    pick = "Too close to call, 50-50" if round(p.wp) == 50 else f"Modeled winner: {name(p.w)}, {p.wp:.1f}%. Projected final, one simulated game our pick wins: {name(p.w)} {max(sh, sa)}-{min(sh, sa)}"
+    pick = "Too close to call, 50-50" if round(p.wp) == 50 else f"Modeled winner: {name(p.w)}, {p.wp:.1f}%"
+    likely = ", ".join(f"{name(h if x_ > y_ else a)} {max(x_, y_)}-{min(x_, y_)} ({pc:.1f}%)" for x_, y_, pc in finals(p))
     num = lambda k, m: f'{m["season"]:+.1f}' if k == "gsax" else f'{m["season"]:.1f}%'
-    out = {"pick": f'{name(a)} {p.T[a]["record"]} at {name(h)} {p.T[h]["record"]}. {pick}. Grid of every final score per 100 simulated games.',
+    out = {"pick": f'{name(a)} {p.T[a]["record"]} at {name(h)} {p.T[h]["record"]}. {pick}. Most likely finals: {likely}. Grid of every final score per 100 simulated games.',
            "little": f"This season, {name(a)} then {name(h)}, with league rank. " + "; ".join(
                f'{x.LITTLE_LABELS.get(k, p.T[a]["little"][k]["label"])}: ' + ", ".join(p.T[t]["little"][k]["disp"] + rk(p.T[t]["little"][k]["rank"]) for t in (a, h)) for k in C["little_keys"]) + ".",
            "ladder": f"League rank of 32, {name(a)} then {name(h)}. " + "; ".join(f"{lab}: " + ", ".join(num(k, M[t][k]) + rk(M[t][k]["rank"]) for t in (a, h)) for k, lab, _ in LADDER) + "."}

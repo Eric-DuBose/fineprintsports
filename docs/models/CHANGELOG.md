@@ -18,6 +18,17 @@ Format:
 
 ---
 
+## 2026-12-27 · NHL preview: three most likely finals replace the score pick · display rule
+- Change: the preview card lists the three most common finals of the 10,000 simulated games, either team winning, with
+  their chances. The drawn projected final (PR 132) is gone. Sim inputs are rounded before the run, so the list and the
+  grid come from identical games. Win chances are unchanged, so no version bump.
+- Why: Eric (Dec 27) saw the box on a 4-3 while 4-1 came up more often, then dropped the score pick for the top three.
+- Evidence: 18 games on Dec 26 and 27. The three finals cover about 18% of simulated games on average; both teams appear
+  in 7 of 18. An exact score hits about 6% of the time at best, so exact scores are not graded.
+- Review: no Model Reviewer run; no model output changed. Eric OK: Dec 27 in the thread.
+- Posts affected: NHL game preview pick card and its alt text.
+- Rolled back if: Eric wants a single score back.
+
 ## 2026-12-25 · NHL preview projected final: display rule · PR 132
 - Change: the projected final is one seeded draw from the sims the modeled winner wins by 1 to 3 goals (8 or fewer total),
   in place of the most common score. Win chances and the score grid are unchanged, so no version bump.

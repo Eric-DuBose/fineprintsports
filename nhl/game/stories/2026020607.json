@@ -1,0 +1,25 @@
+{
+ "fine_print": "Nashville outshot Detroit 39-18 and won expected goals (xG) 3.77 to 1.98. At 5-on-5, Detroit had the edge, 1.98 to 1.87.",
+ "vt": "Replaying every shot at league-average goaltending, Nashville wins 79.1% of the time. Postava stopped 36 of 38, and Nashville scored twice on 3.77 expected goals.",
+ "post": "At even strength, Detroit had the better chances. Nashville pulled ahead elsewhere, and the graphic shows where.",
+ "alt": "Predators 3, Red Wings 1. Win chance after each goal: 82% after Bourque's power-play goal, 51% after Johansson tied it, 84% after Forsberg, 100% after Colton's empty-net goal. Deserve to Win: Nashville 79.1%, Detroit 20.9%. Also a rink map, team chance table, every shot in order, three stars and goaltenders: Postava 36 of 38 for Detroit, Saros 17 of 18 for Nashville.",
+ "calls": [
+  [
+   "1.98",
+   "Detroit's expected goals at 5-on-5, to Nashville's 1.87"
+  ],
+  [
+   "+1.8",
+   "Goals saved above expected by Michal Postava, 36 of 38"
+  ],
+  [
+   "51%",
+   "Nashville's win chance after Johansson tied it 1-1"
+  ],
+  [
+   "49-34",
+   "Unblocked shot attempts, Nashville to Detroit"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

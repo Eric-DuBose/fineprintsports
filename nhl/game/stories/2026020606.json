@@ -1,0 +1,25 @@
+{
+ "fine_print": "Carolina won the expected goals (xG) battle 4.16 to 1.59 and turned that into eight goals. Pittsburgh's Silovs stopped 22 of 30 shots, 3.8 goals below expected.",
+ "vt": "Replaying every shot at league-average goaltending, Carolina wins 88.2% of the time. Carolina's finishing did the rest: eight goals on 4.16 expected.",
+ "post": "Pittsburgh's goalie let in 3.8 more goals than an average NHL goalie would on 30 shots. Open the graphic to see the win chance after every goal.",
+ "alt": "Carolina 8, Pittsburgh 2. Shows Carolina's win chance after each goal, 59% to 100%. Deserve to Win: Carolina 88.2%, Pittsburgh 11.8%, with a grid of simulated scores. Also a rink map, team chances table and every shot in order. Three stars: Seth Jarvis, Nikolaj Ehlers, Shayne Gostisbehere. Goalies: Kochetkov 15 of 17 for Carolina, Silovs 22 of 30 for Pittsburgh.",
+ "calls": [
+  [
+   "88.2%",
+   "Carolina's Deserve to Win share, Pittsburgh at 11.8%"
+  ],
+  [
+   "45-27",
+   "Unblocked shot attempts, Carolina over Pittsburgh"
+  ],
+  [
+   "-3.8",
+   "Goals saved above expected by A. Silovs, 22 of 30 shots"
+  ],
+  [
+   "43%",
+   "Pittsburgh's peak win chance, 2:12 left in the first"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

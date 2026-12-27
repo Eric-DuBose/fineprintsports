@@ -1,0 +1,144 @@
+{
+ "text": "Hurricanes 8, Penguins 2\n\nPittsburgh's goalie let in 3.8 more goals than an average NHL goalie would on 30 shots. Open the graphic to see the win chance after every goal.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #LetsGoPens #CarolinaCulture",
+ "text_bsky": "Hurricanes 8, Penguins 2\n\nPittsburgh's goalie let in 3.8 more goals than an average NHL goalie would on 30 shots. Open the graphic to see the win chance after every goal.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #LetsGoPens #CarolinaCulture",
+ "alt": "Carolina 8, Pittsburgh 2. Shows Carolina's win chance after each goal, 59% to 100%. Deserve to Win: Carolina 88.2%, Pittsburgh 11.8%, with a grid of simulated scores. Also a rink map, team chances table and every shot in order. Three stars: Seth Jarvis, Nikolaj Ehlers, Shayne Gostisbehere. Goalies: Kochetkov 15 of 17 for Carolina, Silovs 22 of 30 for Pittsburgh.",
+ "game_id": "2026020606",
+ "png": "2026020606.png",
+ "facts": {
+  "game_id": 2026020606,
+  "final": "Penguins 2, Hurricanes 8",
+  "winner": "Carolina",
+  "loser": "Pittsburgh",
+  "home": "Carolina",
+  "away": "Pittsburgh",
+  "game_of_the_night": false,
+  "records_after": {
+   "Pittsburgh": "15-20-3, 33 pts",
+   "Carolina": "28-6-3, 59 pts"
+  },
+  "shots_on_goal": {
+   "Pittsburgh": 17,
+   "Carolina": 30
+  },
+  "unblocked_shots": {
+   "Pittsburgh": 27,
+   "Carolina": 45
+  },
+  "xg_no_empty_net": {
+   "Pittsburgh": 1.59,
+   "Carolina": 4.16
+  },
+  "empty_net_goals": {
+   "Pittsburgh": 0,
+   "Carolina": 0
+  },
+  "story_on_graphic": {
+   "headline": "The Hurricanes won it late",
+   "sentence": "The Hurricanes had the better chances, 4.16 xG to 1.59, and Eric Robinson scored the winner in the second."
+  },
+  "xg_5v5": {
+   "Pittsburgh": 1.44,
+   "Carolina": 2.57
+  },
+  "deserve_to_win_pct": {
+   "Pittsburgh": 11.8,
+   "Carolina": 88.2
+  },
+  "pregame_win_chance_pct": {
+   "Pittsburgh": 23,
+   "Carolina": 77
+  },
+  "loser_peak_win_chance": {
+   "pct": 43,
+   "when": "2:12 left in the first"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   59,
+   74,
+   86,
+   70,
+   86,
+   97,
+   99,
+   100,
+   100,
+   100
+  ],
+  "offensive_zone_time_pct": {
+   "Pittsburgh": 47,
+   "Carolina": 53
+  },
+  "faceoffs_won": {
+   "Pittsburgh": 28,
+   "Carolina": 31
+  },
+  "faceoff_impact_win_chance_points_to_away": -2.5,
+  "power_plays_goals": {
+   "Pittsburgh": "2 (1)",
+   "Carolina": "4 (2)"
+  },
+  "goalies": {
+   "CAR": [
+    {
+     "name": "P. Kochetkov",
+     "saves": 15,
+     "shots": 17,
+     "gsax": -0.41,
+     "pctile_vs_nhl_starts": 35
+    }
+   ],
+   "PIT": [
+    {
+     "name": "A. Silovs",
+     "saves": 22,
+     "shots": 30,
+     "gsax": -3.84,
+     "pctile_vs_nhl_starts": 1
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Seth Jarvis",
+    "team": "CAR",
+    "game_score": 2.62,
+    "line": "1 goal, 1 assist, 0.93 individual xG, 5 shots"
+   },
+   {
+    "name": "Nikolaj Ehlers",
+    "team": "CAR",
+    "game_score": 2.02,
+    "line": "1 goal, 1 assist, 0.24 individual xG, 3 shots"
+   },
+   {
+    "name": "Shayne Gostisbehere",
+    "team": "CAR",
+    "game_score": 1.95,
+    "line": "1 goal, 1 assist, 0.17 individual xG, 4 shots"
+   }
+  ]
+ },
+ "headline": "Hurricanes 8, Penguins 2",
+ "pregame_source": "card",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude",
+ "cards": [
+  {
+   "png": "cards/2026020606_1.png",
+   "alt": "Hurricanes 8, Penguins 2. Deserve to win: Hurricanes, 88%, with every shot replayed at its chance of going in. Grid of how often each score came up."
+  },
+  {
+   "png": "cards/2026020606_2.png",
+   "alt": "Hurricanes 8, Penguins 2. Rink map of every goal and big chance. Goals: Soderblom (Penguins), 1st 13:38, 24 feet, 22% chance; Ehlers (Hurricanes), 1st 17:54, 13 feet, 4% chance; Svechnikov (PP) (Hurricanes), 2nd 10:58, 35 feet, 9% chance; McGroarty (PP) (Penguins), 2nd 12:59, 32 feet, 14% chance; Robinson (Hurricanes), 2nd 16:38, 12 feet, 49% chance; Stankoven (PP) (Hurricanes), 3rd 7:16, 11 feet, 18% chance; Martinook (Hurricanes), 3rd 7:36, 24 feet, 14% chance; Jarvis (Hurricanes), 3rd 12:38, 10 feet, 9% chance; Gostisbehere (Hurricanes), 3rd 15:48, 94 feet, 0% chance; Blake (Hurricanes), 3rd 18:29, 4 feet, 40% chance."
+  },
+  {
+   "png": "cards/2026020606_3.png",
+   "alt": "Hurricanes 8, Penguins 2. The chances, Penguins then Hurricanes: xG (5-on-5) 1.44 to 2.57; xG (all) 1.59 to 4.16; Offensive zone 47.3% to 52.7%; Time in the lead 4:16 to 25:23; Best chances 4 to 7; Inner-slot shots 4 to 12; Power-play goals 1 for 2 to 2 for 4; Power-play xG 0.15 to 1.09; xG off faceoffs 0.01 to 0.34; Faceoffs won 28 (47%) to 31 (53%); Faceoff impact −2.5% to +2.5%."
+  },
+  {
+   "png": "cards/2026020606_4.png",
+   "alt": "Hurricanes 8, Penguins 2. Every unblocked shot in order by period: Penguins 27, Hurricanes 45, with goals, best chances and power plays marked, and the score and win chance after each goal."
+  }
+ ]
+}

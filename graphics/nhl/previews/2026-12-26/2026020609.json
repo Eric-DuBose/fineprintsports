@@ -1,0 +1,67 @@
+{
+ "game_id": 2026020609,
+ "date": "2026-12-26",
+ "game": "VAN@CGY",
+ "platforms": [
+  "bluesky"
+ ],
+ "start_utc": "2026-12-27 03:00:00+00:00",
+ "gotn": false,
+ "posts": [
+  {
+   "png": "out/preview/2026-12-26_VAN_at_CGY/cards/pick_1.png",
+   "alt": "Vancouver 8-29-2 at Calgary 14-20-4. Modeled winner: Calgary, 64.3%. Projected final, one simulated game our pick wins: Calgary 4-3. Grid of every final score per 100 simulated games.",
+   "text": "Canucks at Flames, 10 PM ET in Calgary. The Flames haven't won in 5 and score the fewest goals per game in the NHL. The Canucks allow the most.\n#Canucks #Flames #NHL",
+   "text_bsky": "Canucks at Flames, 10 PM ET in Calgary. The Flames haven't won in 5 and score the fewest goals per game in the NHL. The Canucks allow the most.\n#Canucks #Flames #NHL",
+   "more": [
+    [
+     "out/preview/2026-12-26_VAN_at_CGY/cards/little_1.png",
+     "This season, Vancouver then Calgary, with league rank. 1st-period goal margin: -25 (32nd), -14 (29th); Margin, first 5 minutes: -17 (32nd), -7 (31st); Games scoring first: 11 of 39 (32nd), 14 of 38 (30th); Record scoring first: 5-5-1 (28th), 9-3-2 (15th); Record after a loss: 6-23-2 (32nd), 10-10-3 (21st); Net power plays drawn: +2 (13th), -21 (29th); 3rd-period goal margin: -9 (23rd), -16 (30th); Goals with goalie pulled: 8 (1st), 3 (17th)."
+    ],
+    [
+     "out/preview/2026-12-26_VAN_at_CGY/cards/ladder_1.png",
+     "League rank of 32, Vancouver then Calgary. Shots: 44.4% (31st), 49.5% (17th); Chances: 39.9% (32nd), 45.6% (29th); Best chances: 36.5% (32nd), 42.6% (31st); Goals: 38.4% (30th), 38.2% (31st); Power play: 20.9% (22nd), 19.6% (25th); Penalty kill: 58.0% (32nd), 82.1% (6th); Goals saved: -22.2 (32nd), -3.4 (22nd)."
+    ],
+    [
+     "out/preview/2026-12-26_VAN_at_CGY/cards/goalies_1.png",
+     "The goalies. Expected starters, not confirmed. Leevi Meriläinen, Vancouver: save percentage 0.881, -7.9 goals saved vs. expected (57th of 64), -6.4 over the last 10 games. Dustin Wolf, Calgary: save percentage 0.880, -3.1 goals saved vs. expected (46th of 64), +2.8 over the last 10 games."
+    ]
+   ]
+  }
+ ],
+ "built_utc": "2026-12-27T00:58:29.250702+00:00",
+ "status": "auto",
+ "needs_review": [],
+ "facts": {
+  "pick": "CGY 64%",
+  "final": "4-3",
+  "model": "v3.1"
+ },
+ "copy": {
+  "day": "Sat Dec 26",
+  "when": "Tonight · 10:00 PM ET · Calgary · ESPN+",
+  "headline_card": "Calgary scores 2.47 a game, worst in the NHL",
+  "v2_pick_line": "Vancouver allows the most, 4.23 a game. Calgary is 0-3-2 in its last 5 and still sits 14 points ahead of the Canucks.",
+  "little_keys": [
+   "p1_diff",
+   "first5_diff",
+   "first_goal_pct",
+   "win_scoring_first",
+   "after_loss",
+   "pen_diff",
+   "p3_diff",
+   "extra_attacker_for"
+  ],
+  "v2_little_title": "Vancouver is outscored by 25 in 1st periods",
+  "v2_little_line": "The Canucks have scored first in only 11 of 39 games. Calgary is 9-3-2 when it gets the first goal.",
+  "v2_ladder_title": "Vancouver's penalty kill is last in the NHL",
+  "v2_ladder_line": "The Canucks kill 58% of penalties and the Flames 82%, 6th best. Calgary's power play is down to 6.9% over its last 10 games.",
+  "v2_goalies_title": "Wolf has outplayed Meriläinen in the last 10",
+  "post": {
+   "text": "Canucks at Flames, 10 PM ET in Calgary. The Flames haven't won in 5 and score the fewest goals per game in the NHL. The Canucks allow the most.",
+   "text_bsky": "Canucks at Flames, 10 PM ET in Calgary. The Flames haven't won in 5 and score the fewest goals per game in the NHL. The Canucks allow the most."
+  },
+  "hashtags": "#Canucks #Flames",
+  "written_by": "claude-sonnet-5-6"
+ }
+}

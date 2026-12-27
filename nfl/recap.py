@@ -194,7 +194,9 @@ for t in (TEAMS2 if TIE else [WIN]):
     k, n = streak_before(t)
     if k == "L" and n >= 3: hero.append((50 + n, (str(n), f"{NICK[t].upper()} LOSSES IN A ROW, SNAPPED", f"{LOC[t]} had lost {n} straight", t)))
 margin = abs(HS - AS)
-if margin >= 17: hero.append((40 + margin, (f"+{margin}", "MARGIN OF VICTORY", f"{NICK[WIN]} never trailed" if min_w > .5 else "", WIN)))
+# "never trailed" is about the scoreboard: a team can trail and still be favored to win
+NEVER_TRAILED = bool(((g.total_home_score - g.total_away_score) * (1 if WIN == HOME else -1)).min() >= 0)
+if margin >= 17: hero.append((40 + margin, (f"+{margin}", "MARGIN OF VICTORY", f"{NICK[WIN]} never trailed" if NEVER_TRAILED else "", WIN)))
 
 # ================================================================ WP CHART
 W_, H_ = 640, 240

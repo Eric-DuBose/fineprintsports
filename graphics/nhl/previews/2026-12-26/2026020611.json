@@ -1,0 +1,68 @@
+{
+ "game_id": 2026020611,
+ "date": "2026-12-26",
+ "game": "VGK@SJS",
+ "platforms": [
+  "x",
+  "bluesky"
+ ],
+ "start_utc": "2026-12-27 03:00:00+00:00",
+ "gotn": false,
+ "posts": [
+  {
+   "png": "out/preview/2026-12-26_VGK_at_SJS/cards/pick_1.png",
+   "alt": "Vegas 20-9-9 at San Jose 19-18-3. Modeled winner: Vegas, 67.5%. Projected final, one simulated game our pick wins: Vegas 4-1. Grid of every final score per 100 simulated games.",
+   "text": "Golden Knights at Sharks, 10 PM ET in San Jose. The Sharks have won 5 straight and have beaten Vegas twice this season. They're 3rd in the Pacific, 8 points behind the 2nd-place Knights.\n#VegasBorn #TheFutureIsTeal #NHL",
+   "text_bsky": "Golden Knights at Sharks, 10 PM ET in San Jose. The Sharks have won 5 straight and have beaten Vegas twice this season. They're 3rd in the Pacific, 8 points behind the 2nd-place Knights.\n#VegasBorn #TheFutureIsTeal #NHL",
+   "more": [
+    [
+     "out/preview/2026-12-26_VGK_at_SJS/cards/little_1.png",
+     "This season, Vegas then San Jose, with league rank. Record in OT and shootouts: 3-0-9 (28th), 9-0-3 (5th); Wins after trailing: 8 (14th), 12 (1st); Record in one-goal games: 7-1-9 (18th), 13-2-3 (2nd); Games scoring first: 17 of 38 (21st), 12 of 40 (31st); 1st-period goal margin: +4 (10th), -24 (31st); Time spent trailing: 28% (8th), 46% (31st); 3rd-period goal margin: +12 (5th), -11 (26th); Net power plays drawn: +26 (1st), +4 (12th)."
+    ],
+    [
+     "out/preview/2026-12-26_VGK_at_SJS/cards/ladder_1.png",
+     "League rank of 32, Vegas then San Jose. Shots: 52.2% (8th), 47.9% (24th); Chances: 52.8% (9th), 46.5% (28th); Best chances: 56.4% (4th), 47.4% (21st); Goals: 49.3% (18th), 43.5% (29th); Power play: 30.2% (2nd), 24.2% (14th); Penalty kill: 78.3% (14th), 68.7% (30th); Goals saved: +4.8 (13th), -2.8 (21st)."
+    ],
+    [
+     "out/preview/2026-12-26_VGK_at_SJS/cards/goalies_1.png",
+     "The goalies. Expected starters, not confirmed. Adin Hill, Vegas: save percentage 0.904, +6.0 goals saved vs. expected (15th of 64), +7.1 over the last 10 games. Alex Nedeljkovic, San Jose: save percentage 0.885, -0.9 goals saved vs. expected (31st of 64), -5.9 over the last 10 games."
+    ]
+   ]
+  }
+ ],
+ "built_utc": "2026-12-27T00:34:37.192306+00:00",
+ "status": "auto",
+ "needs_review": [],
+ "facts": {
+  "pick": "VGK 68%",
+  "final": "1-4",
+  "model": "v3.1"
+ },
+ "copy": {
+  "day": "Sat Dec 26",
+  "when": "Tonight · 10:00 PM ET · San Jose · ESPN+",
+  "headline_card": "The Sharks have won 12 games after trailing",
+  "v2_pick_line": "No team has more. San Jose has won 5 straight and sits 8 points behind Vegas in the Pacific.",
+  "little_keys": [
+   "past_reg",
+   "comeback_wins",
+   "one_goal",
+   "first_goal_pct",
+   "p1_diff",
+   "trail_pct",
+   "p3_diff",
+   "pen_diff"
+  ],
+  "v2_little_title": "Vegas is 3-9 when games go past 60 minutes",
+  "v2_little_line": "San Jose is 9-3 in overtime and shootouts. One of those wins came in Vegas on Dec. 16.",
+  "v2_ladder_title": "Vegas' power play gets the 30th-ranked kill",
+  "v2_ladder_line": "Vegas scores on 30% of its power plays, 2nd best. San Jose has killed only 59% of penalties in its last 10 games.",
+  "v2_goalies_title": "Hill has been much better than Nedeljkovic",
+  "post": {
+   "text": "Golden Knights at Sharks, 10 PM ET in San Jose. The Sharks have won 5 straight and have beaten Vegas twice this season. They're 3rd in the Pacific, 8 points behind the 2nd-place Knights.",
+   "text_bsky": "Golden Knights at Sharks, 10 PM ET in San Jose. The Sharks have won 5 straight and have beaten Vegas twice this season. They're 3rd in the Pacific, 8 points behind the 2nd-place Knights."
+  },
+  "hashtags": "#VegasBorn #TheFutureIsTeal",
+  "written_by": "claude-sonnet-5-6"
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "fine_print": "New Jersey won the expected goals (xG) battle 2.86 to 2.41, but Colten Ellis saved 25 of 26 shots for Buffalo. C. Hellebuyck allowed 2.59 more goals than expected on 27 shots.",
+ "vt": "Replaying every shot at league-average goaltending, New Jersey wins 57.8% of the time. Buffalo scored five goals on 2.41 expected, and Ellis stopped 25 of 26.",
+ "post": "New Jersey held 57% of the offensive zone time and still got one goal. Open the graphic to see every shot in order.",
+ "alt": "Buffalo 5, New Jersey 1. Buffalo's win chance after each goal: 54, 71, 58, 87, 99, 100 percent. Deserve to Win: New Jersey 57.8%, Buffalo 42.2%, with a grid of simulated scores. Rink map of goals and chances, team chances table, every shot in order. Three stars: Tage Thompson, Josh Doan, Colten Ellis. Goalies: Ellis 25 of 26, C. Hellebuyck 22 of 27.",
+ "calls": [
+  [
+   "2.86",
+   "Expected goals for New Jersey, to Buffalo's 2.41"
+  ],
+  [
+   "57%",
+   "Offensive zone time for New Jersey, which got one goal"
+  ],
+  [
+   "-2.59",
+   "Goals saved above expected for C. Hellebuyck (22 of 27)"
+  ],
+  [
+   "4.06",
+   "Game Score for Tage Thompson, 2 goals and 2 assists"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

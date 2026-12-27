@@ -1,0 +1,130 @@
+{
+ "text": "Game of the Night\n\nPistons 115, Bulls 106\n\nDetroit's win chance bottomed at 36% in the first quarter. Isaiah Joe hit two threes in the fourth and finished with 28 points.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #DetroitBasketball #SeeRed",
+ "alt": "The Fine Print NBA recap: Pistons 115, Bulls 106. Win-chance chart with the biggest swings, how rare the game was this season, how often each team wins with average shooting, how rare the game was, a court map of where the points came from, and each team's rotation. Detroit trailed by 5 in the first, when its win chance bottomed at 36%. Isaiah Joe scored 28, with threes at 4:10 and 2:21 of the fourth, and the Pistons led for good with 2:50 left.",
+ "gotn": true,
+ "facts": {
+  "game": "401910192",
+  "date": "2026-12-26",
+  "score": {
+   "CHI": 106,
+   "DET": 115
+  },
+  "pregame_home": 0.52,
+  "pregame_margin_home": 0,
+  "pregame_injuries": {
+   "CHI": [
+    [
+     "Jalen Smith",
+     "out",
+     1
+    ]
+   ],
+   "DET": [
+    [
+     "Cade Cunningham",
+     "out",
+     2
+    ],
+    [
+     "Jalen Duren",
+     "out",
+     2
+    ]
+   ]
+  },
+  "low": [
+   0.35673201217591843,
+   "Q1 7:22",
+   5
+  ],
+  "four_factors": {
+   "efg": 1.960866654228996,
+   "tovr": 8.604346840146956,
+   "orbr": -9.100639847879119,
+   "ftr": -0.7871828275069599
+  },
+  "fine_print_margin": {
+   "team": "DET",
+   "points": 3.3
+  },
+  "luck3": {
+   "CHI": -13.82632541133455,
+   "DET": 1.6325411334552093
+  },
+  "luckft": {
+   "CHI": -6.826402381517816,
+   "DET": -0.4669943940431871
+  },
+  "win": "DET",
+  "lose": "CHI",
+  "how_rare": {
+   "p_low": "Pistons down 5 with 7:22 left in the first, their biggest deficit.",
+   "p_late": "2 lead changes in the last 5 minutes. Pistons ahead for good with 2:50 left in the fourth.",
+   "p_big": "Isaiah Joe's 26‑foot three with 4:10 left in the fourth. Pistons: 46% to 60%.",
+   "p_swing": "9 lead changes and 10 ties. Pistons led for 37 of 48 minutes."
+  },
+  "nick": {
+   "CHI": "Bulls",
+   "DET": "Pistons"
+  },
+  "gotn": true,
+  "records": {
+   "CHI": "13-18",
+   "DET": "18-13"
+  },
+  "line_scores": {
+   "CHI": "30|28|25|23",
+   "DET": "36|27|28|24"
+  },
+  "biggest_runs": [
+   "8-0 DET Q1 3:27 to Q1 2:27",
+   "8-0 CHI Q2 10:52 to Q2 8:58",
+   "8-0 CHI Q4 6:16 to Q4 4:33"
+  ],
+  "cold_spells": {
+   "CHI": [
+    5,
+    "Q2 3:33",
+    "Q2 2:10"
+   ],
+   "DET": [
+    5,
+    "Q2 10:35",
+    "Q2 8:45"
+   ]
+  },
+  "expected_points": {
+   "CHI": 111.3,
+   "DET": 114.6
+  },
+  "rarity_top_pct": {
+   "p_low": 53.4,
+   "p_late": 20.3,
+   "p_big": 23.1,
+   "p_swing": 18.7
+  },
+  "deck": "Detroit trailed by 5 in the first, when its win chance bottomed at 36%. Isaiah Joe scored 28, with threes at 4:10 and 2:21 of the fourth, and the Pistons led for good with 2:50 left.",
+  "kicker": "Isaiah Joe's two late threes sent Detroit ahead"
+ },
+ "headline": "Pistons 115, Bulls 106",
+ "png": "NBA Recap DET at CHI.png",
+ "status": "auto",
+ "cards": [
+  {
+   "png": "cards/401910192_1.png",
+   "alt": "Pistons 115, Bulls 106. Detroit trailed by 5 in the first, when its win chance bottomed at 36%. Isaiah Joe scored 28, with threes at 4:10 and 2:21 of the fourth, and the Pistons led for good with 2:50 left. Win chance by minute, Pistons low 36%. Deserved to win: 60% Pistons, if both teams shot at average rates. Expected: Pistons by 3. Final: Pistons by 9. Best games: Isaiah Joe 28 pts, 0 reb, 3 ast; Nic Claxton 18 pts, 15 reb, 1 ast."
+  },
+  {
+   "png": "cards/401910192_2.png",
+   "alt": "Pistons 115, Bulls 106. Court map of where the points came from. Pistons: at the rim 32, other twos 26, corner threes 15, other threes 24, free throws 18. Bulls: at the rim 50, other twos 22, corner threes 3, other threes 12, free throws 19."
+  },
+  {
+   "png": "cards/401910192_3.png",
+   "alt": "Pistons 115, Bulls 106. The four biggest swings, with the Pistons win chance before and after: Q4 5:15, Tre Jones makes a two point shot, 72% to 60%; Q4 4:10, Isaiah Joe makes a 26-foot three, 46% to 60%; Q4 3:09, Nic Claxton misses free throw 2 of 2, 42% to 54%; Q4 2:21, Isaiah Joe makes a 23-foot three, 72% to 86%."
+  },
+  {
+   "png": "cards/401910192_4.png",
+   "alt": "Pistons 115, Bulls 106. Deserved to win: 60% Pistons, if both teams shot at average rates. Expected: Pistons by 3. Final: Pistons by 9. Expected points: Pistons 115, Bulls 111. 6-point shooting swing to the Pistons, smaller than in 68% of games."
+  }
+ ]
+}

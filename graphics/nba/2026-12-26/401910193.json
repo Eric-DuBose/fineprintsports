@@ -1,0 +1,135 @@
+{
+ "text": "Mavericks 117, Suns 109\n\nOur model gave Dallas a 10% chance when it was down 14 in the third quarter. Cooper Flagg had 41 points and 15 assists.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #MFFL #SunsUp",
+ "alt": "The Fine Print NBA recap: Mavericks 117, Suns 109. Win-chance chart with the biggest swings, how rare the game was this season, how often each team wins with average shooting, how rare the game was, a court map of where the points came from, and each team's rotation. Dallas trailed by 14 in the third and had a 10% chance at its lowest. An 11-0 run from 2:02 to 0:22 in the fourth gave Dallas a 117-109 win over Phoenix. Cooper Flagg had 41 points and 15 assists.",
+ "gotn": false,
+ "facts": {
+  "game": "401910193",
+  "date": "2026-12-26",
+  "score": {
+   "DAL": 117,
+   "PHX": 109
+  },
+  "pregame_home": 0.64,
+  "pregame_margin_home": 4,
+  "pregame_injuries": {
+   "DAL": [
+    [
+     "Kyrie Irving",
+     "out",
+     2
+    ],
+    [
+     "P.J. Washington",
+     "out",
+     1
+    ]
+   ],
+   "PHX": [
+    [
+     "Dillon Brooks",
+     "out",
+     1
+    ],
+    [
+     "Collin Gillespie",
+     "out",
+     1
+    ]
+   ]
+  },
+  "low": [
+   0.10201511060721452,
+   "Q3 2:08",
+   -14
+  ],
+  "four_factors": {
+   "efg": 7.796186522962831,
+   "tovr": -9.082335202589023,
+   "orbr": 2.00515450269744,
+   "ftr": 6.3629567572449774
+  },
+  "fine_print_margin": {
+   "team": "PHX",
+   "points": 1.7
+  },
+  "luck3": {
+   "DAL": 5.444241316270569,
+   "PHX": 1.2266910420475323
+  },
+  "luckft": {
+   "DAL": 1.81188679911876,
+   "PHX": -2.686438179777804
+  },
+  "win": "DAL",
+  "lose": "PHX",
+  "how_rare": {
+   "p_low": "Mavericks down 14 with 2:08 left in the third, their biggest deficit.",
+   "p_late": "1 lead change in the last 5 minutes. Mavericks ahead for good with 1:29 left in the fourth.",
+   "p_big": "Cooper Flagg's free throw with 2:50 left in the fourth. Mavericks: 21% to 39%.",
+   "p_swing": "6 lead changes and 9 ties. Mavericks led for 12 of 48 minutes."
+  },
+  "nick": {
+   "DAL": "Mavericks",
+   "PHX": "Suns"
+  },
+  "gotn": false,
+  "records": {
+   "DAL": "19-11",
+   "PHX": "15-16"
+  },
+  "line_scores": {
+   "DAL": "29|23|32|33",
+   "PHX": "29|26|34|20"
+  },
+  "biggest_runs": [
+   "12-0 PHX Q3 4:19 to Q3 2:08",
+   "11-0 DAL Q3 1:38 to Q4 11:10",
+   "11-0 DAL Q4 2:02 to Q4 0:22"
+  ],
+  "cold_spells": {
+   "DAL": [
+    5,
+    "Q1 9:25",
+    "Q1 7:54"
+   ],
+   "PHX": [
+    7,
+    "Q3 0:56",
+    "Q4 10:55"
+   ]
+  },
+  "expected_points": {
+   "DAL": 102.2,
+   "PHX": 103.9
+  },
+  "rarity_top_pct": {
+   "p_low": 12.9,
+   "p_late": 18.7,
+   "p_big": 16.3,
+   "p_swing": 12.4
+  },
+  "deck": "Dallas trailed by 14 in the third and had a 10% chance at its lowest. An 11-0 run from 2:02 to 0:22 in the fourth gave Dallas a 117-109 win over Phoenix. Cooper Flagg had 41 points and 15 assists.",
+  "kicker": "Mavericks scored 11 straight to finish it"
+ },
+ "headline": "Mavericks 117, Suns 109",
+ "png": "NBA Recap PHX at DAL.png",
+ "status": "auto",
+ "cards": [
+  {
+   "png": "cards/401910193_1.png",
+   "alt": "Mavericks 117, Suns 109. Dallas trailed by 14 in the third and had a 10% chance at its lowest. An 11-0 run from 2:02 to 0:22 in the fourth gave Dallas a 117-109 win over Phoenix. Cooper Flagg had 41 points and 15 assists. Win chance by minute, Mavericks low 10%. Deserved to win: 55% Suns, if both teams shot at average rates. Expected: Suns by 2. Final: Mavericks by 8. Best games: Cooper Flagg 41 pts, 6 reb, 15 ast; Devin Booker 31 pts, 5 reb, 4 ast."
+  },
+  {
+   "png": "cards/401910193_2.png",
+   "alt": "Mavericks 117, Suns 109. Court map of where the points came from. Mavericks: at the rim 34, other twos 26, corner threes 6, other threes 24, free throws 27. Suns: at the rim 26, other twos 28, corner threes 9, other threes 36, free throws 10."
+  },
+  {
+   "png": "cards/401910193_3.png",
+   "alt": "Mavericks 117, Suns 109. The four biggest swings, with the Mavericks win chance before and after: Q4 4:28, Jordan Goodwin makes a 24-foot three, 50% to 36%; Q4 2:50, Cooper Flagg makes a free throw 1 of 2, 21% to 39%; Q4 2:02, Caleb Martin makes a 25-foot three, 30% to 47%; Q4 1:14, Devin Booker misses free throw 2 of 2, 65% to 81%."
+  },
+  {
+   "png": "cards/401910193_4.png",
+   "alt": "Mavericks 117, Suns 109. Deserved to win: 55% Suns, if both teams shot at average rates. Expected: Suns by 2. Final: Mavericks by 8. Expected points: Mavericks 102, Suns 104. 10-point shooting swing to the Mavericks, bigger than in 53% of games."
+  }
+ ]
+}

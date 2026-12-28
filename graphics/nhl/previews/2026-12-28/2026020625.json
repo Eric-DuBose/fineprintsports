@@ -1,0 +1,71 @@
+{
+ "game_id": 2026020625,
+ "date": "2026-12-28",
+ "game": "LAK@VAN",
+ "platforms": [
+  "bluesky"
+ ],
+ "start_utc": "2026-12-29 02:30:00+00:00",
+ "gotn": false,
+ "posts": [
+  {
+   "png": "out/preview/2026-12-28_LAK_at_VAN/cards/pick_1.png",
+   "alt": "Los Angeles 16-17-3 at Vancouver 8-30-2. Modeled winner: Los Angeles, 71.8%. Most likely finals: Los Angeles 4-1 (7.8%), Los Angeles 3-2 (6.9%), Los Angeles 5-2 (6.4%). Grid of every final score per 100 simulated games.",
+   "text": "Kings at Canucks, 9:30 PM ET in Vancouver. Los Angeles has 13 goals in its last 2 games. The Canucks are 3-15-0 at home, but they won the last meeting 3-2.\n#GoKingsGo #Canucks #NHL",
+   "text_bsky": "Kings at Canucks, 9:30 PM ET in Vancouver. Los Angeles has 13 goals in its last 2 games. The Canucks are 3-15-0 at home, but they won the last meeting 3-2.\n#GoKingsGo #Canucks #NHL",
+   "more": [
+    [
+     "out/preview/2026-12-28_LAK_at_VAN/cards/little_1.png",
+     "This season, Los Angeles then Vancouver, with league rank. Margin, first 5 minutes: +5 (4th), -17 (32nd); 1st-period goal margin: +5 (9th), -25 (31st); 3rd-period goal margin: -18 (32nd), -10 (24th); Home record: 7-10-0 (30th), 3-15-0 (32nd); Time spent leading: 33% (19th), 14% (32nd); Record allowing first: 8-12-1 (17th), 3-24-1 (32nd); Record after a loss: 9-9-2 (22nd), 6-23-2 (32nd); Goals with goalie pulled: 3 (18th), 8 (1st)."
+    ],
+    [
+     "out/preview/2026-12-28_LAK_at_VAN/cards/ladder_1.png",
+     "League rank of 32, Los Angeles then Vancouver. Shots: 48.8% (20th), 44.3% (31st); Chances: 49.9% (17th), 39.6% (32nd); Best chances: 55.4% (4th), 37.5% (32nd); Goals: 48.9% (19th), 38.5% (30th); Power play: 25.9% (7th), 20.5% (23rd); Penalty kill: 74.0% (27th), 58.3% (32nd); Goals saved: -5.6 (25th), -20.2 (32nd)."
+    ],
+    [
+     "out/preview/2026-12-28_LAK_at_VAN/cards/goalies_1.png",
+     "The goalies. Expected starters, not confirmed. Anton Forsberg, Los Angeles: save percentage 0.908, +2.2 goals saved vs. expected (30th of 65), +2.6 over the last 10 games. Leevi Meriläinen, Vancouver: save percentage 0.882, -6.8 goals saved vs. expected (56th of 65), -5.7 over the last 10 games."
+    ]
+   ]
+  }
+ ],
+ "built_utc": "2026-12-28T23:39:36.826726+00:00",
+ "status": "auto",
+ "needs_review": [],
+ "facts": {
+  "pick": "LAK 72%",
+  "finals": [
+   "1-4 7.8%",
+   "2-3 6.9%",
+   "2-5 6.4%"
+  ],
+  "model": "v3.1"
+ },
+ "copy": {
+  "day": "Mon Dec 28",
+  "when": "Tonight · 9:30 PM ET · Vancouver",
+  "headline_card": "Vancouver is 3-15-0 at home",
+  "v2_pick_line": "The Canucks are 17 points behind the Kings, who beat Minnesota 9-3 and Utah 4-0 in their last two. Vancouver did win the last meeting, 3-2.",
+  "little_keys": [
+   "first5_diff",
+   "p1_diff",
+   "p3_diff",
+   "home",
+   "lead_pct",
+   "win_allowing_first",
+   "after_loss",
+   "extra_attacker_for"
+  ],
+  "v2_little_title": "The Canucks are -17 in the first 5 minutes",
+  "v2_little_line": "Los Angeles is +5 there, 4th best. The Kings' trouble comes late: they're last in third-period goal difference at -18.",
+  "v2_ladder_title": "Los Angeles meets the worst penalty kill",
+  "v2_ladder_line": "The Kings' power play is 7th and has hit 32% over the last 10 games. Vancouver has killed only 58% of penalties this season.",
+  "v2_goalies_title": "Forsberg has saved .908, Meriläinen .882",
+  "post": {
+   "text": "Kings at Canucks, 9:30 PM ET in Vancouver. Los Angeles has 13 goals in its last 2 games. The Canucks are 3-15-0 at home, but they won the last meeting 3-2.",
+   "text_bsky": "Kings at Canucks, 9:30 PM ET in Vancouver. Los Angeles has 13 goals in its last 2 games. The Canucks are 3-15-0 at home, but they won the last meeting 3-2."
+  },
+  "hashtags": "#GoKingsGo #Canucks",
+  "written_by": "claude-sonnet-5-6"
+ }
+}

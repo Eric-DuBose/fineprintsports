@@ -1,6 +1,6 @@
 # FP-WP: house NFL win probability
 
-Version 2.3 (December 9, 2026: refit on the retrained EP model). Registry entry 23. Code: `nfl/wp_model.py` (`feats`, `fit`, `apply`,
+Version 3.0 (December 27, 2026: a separate model for the last 10 minutes and a kneel-out rule; the full-game model is unchanged from 2.3). Registry entry 23. Code: `nfl/wp_model.py` (`feats`, `fit`, `apply`,
 `train`), swing-play selection in `nfl/recap.py` (lines 267 to 278). Review scripts: `nfl/review/wp_review.py`,
 `nfl/review/wp_improve.py`, `nfl/review/upgrades.py wp`.
 
@@ -60,7 +60,54 @@ log loss are the standard proper scores for such forecasts.
   training data is mostly the older rule.
 * States are exchangeable across seasons 2016 to 2025.
 
+### The last 10 minutes (v3)
+
+A second classifier of the same kind (150 trees, 15 leaves, at least 1,000 states per leaf, L2 1) is trained only on states
+with 12:00 or less left in regulation, from 2006 on. It has all the inputs above plus four:
+
+* $a_k$, the chance the next score of the half puts the offense ahead, counting a tie as half ($W$ cannot fall when it rises);
+* the chance the next score ties the game;
+* the seconds left after the offense kneels on every down before fourth (3 per kneel, plus 40 for each kneel the defense has
+  no timeout to stop);
+* the seconds left, signed by who leads.
+
+The full-game model stands alone to 12:00, the late model alone from 10:00, and between them the two are blended in a straight
+line. Overtime uses the full-game model.
+
+**Kneel-out rule.** Inside 2:00, a leader who can run out the clock by kneeling before fourth down gets at least 99.9%. The
+rule needs one yard of room behind the line for each kneel. From 2006 to 2026, leaders by 8 or fewer in that spot won all
+1,553 games.
+
+**Why.** Before every snap FP-WP reads the score plus the expected points of the drive. Down 7 with 1st and goal at the 7 that
+comes to about down 1, but a touchdown and extra point there only tie the game. On December 26 the recap gave Minnesota 54% in
+that spot with 1:52 left (nflverse 38%). v3 gives 46%.
+
+**Posted games.** 2026 games played before December 28 keep the model they were posted with.
+
 ## Validation
+
+### v3 against v2.3, paired
+
+`python nfl/review/wp_late.py`. Each season is scored by pieces fit only on earlier seasons. Log loss; differences are v3 minus
+v2.3 with 95% intervals from 2,000 draws of whole games.
+
+| 2023 to 2026 | States | v2.3 | v3 | nflverse `vegas_wp` | v3 minus v2.3 | v3 minus nflverse |
+|---|---|---|---|---|---|---|
+| Whole game | 169,246 | 0.4593 | 0.4582 | 0.4516 | −0.0010 (−0.0017 to −0.0003) | +0.0067 (+0.0028 to +0.0106) |
+| Last 10:00 | 32,112 | 0.2868 | 0.2817 | 0.2754 | −0.0051 (−0.0087 to −0.0016) | +0.0063 (+0.0029 to +0.0096) |
+| Last 5:00, one score | 10,461 | 0.4539 | 0.4423 | 0.4303 | −0.0115 (−0.0195 to −0.0038) | +0.0121 (+0.0067 to +0.0177) |
+| Same, without 2023 | 7,660 | 0.4544 | 0.4474 | 0.4374 | −0.0070 (−0.0155 to +0.0013) | +0.0100 (+0.0037 to +0.0159) |
+
+**How it was chosen.** The inputs, settings and 2006 start were picked from about 40 variants on 2019 to 2022. The scope (late
+snaps only), the kneel rule and the blend were settled after 2023 to 2026 had been scored, so the gain above is probably
+somewhat flattering. The Model Reviewer found the tuning seasons lean the same way without settling it (last 5:00, one score:
+−0.0079, −0.0187 to +0.0028). The clean test is games from December 28, 2026 on, listed in docs/models/REFINEMENT.md.
+
+**Calibration (Model Reviewer, December 27).** In the last 5:00 of one-score games the slope interval contains 1 and the
+intercept interval contains 0 in every season. Over the whole game 2024 misses on the intercept (−0.043, −0.080 to −0.018), and
+bins in 2025 and 2026 are off by 5.3 and 6.5 points against a limit of 5. v2.3 misses in the same places.
+
+The tables below are the December 9 review of v2.3, whose full-game model v3 still uses.
 
 Every test season is scored by models that never saw it (`python nfl/review/wp_review.py`, rerun December 9 with the
 shipped EP setting): for 2023 to 2025 the EP model is refit on the four seasons before and FP-WP on 2016 through the
@@ -153,6 +200,15 @@ from `vegas_wp` by 2.6 to 3.0 points on average in each season.
 
 * FP-WP loses to the market-informed public model by 0.002 to 0.003 Brier every season.
 * Overconfident above 80% and below 20%.
+* Last-play field goals are too low: tied or down 1 or 2 inside the 20 with 5 seconds or less, teams won 95.6% (60 games,
+  2019 to 2026); v3 says 79.5%, nflverse 96.2%.
+* Tied with the ball in the last 2:00, v3 scored worse than v2.3 over eight seasons (+0.0216, +0.0021 to +0.0401). Teams won
+  71.3% and v3 said 66.8%.
+* Leaders by 6 with the ball in the last 12:00 won 93.4%; v3 says 89.2%.
+* On late fourth downs the next-score inputs ignore the score, so a team down 4 near the goal line can rate below the same team
+  farther out. The clock also moves the number in small steps, including a drop of up to 16 points at 2:00 in one tested state.
+* Resampling the training games moves a late one-score number by a median of 2.6 points. Show whole percents only.
+* The rarity table's 2022 to 2025 rows use v3 and 2026 games before December 28 use v2.3; percentiles move by 2 points at most.
 * Overtime estimates rest on a few hundred states a season; 2023 was poor.
 * No injuries, weather or in-game team strength beyond the spread.
 
@@ -183,6 +239,9 @@ python nfl/validate.py --retrain     # refits FP-WP on data/house_models.pkl and
 * 2.2 (December 9, 2026): W1 and W4 fixed. FP-WP now also drives the rarity meter (game table rebuilt, R3 in the rarity paper).
 * 2.3 (December 9, 2026): refit on the retrained EP model (W3); validation tables rerun; paired test added; game
   table rebuilt on the refit.
+
+* 3.0 (December 27, 2026): late-game model, kneel-out rule, 12:00 to 10:00 blend; 2022 to 2025 rows of the game table rebuilt.
+  Model Reviewer: pass with conditions, all met.
 
 ## References
 

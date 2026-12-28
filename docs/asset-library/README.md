@@ -124,6 +124,8 @@ written from it by `python scripts/assets.py readme`, so don't edit the tables b
 | G-104 | NHL player value comparison figures | NHL | on call | Analyst | project files: player-cards/ |  |
 | G-105 | NHL Coaching Change: Versus Expected | NHL | on call | NHL Desk Editor | `nhl/coaches/cards.py` |  |
 | G-106 | NHL New Coach: Last Two Jobs | NHL | on call | NHL Desk Editor | `nhl/coaches/cards.py` |  |
+| G-107 | NFL Chase for the No. 1 Pick card | NFL | on call | NFL Desk Editor | `visual/phone/nfl_week_end.py` |  |
+| G-108 | NFL Playoff Picture after Sunday card | NFL | on call | NFL Desk Editor | `visual/phone/nfl_week_end.py` |  |
 
 ## Videos
 

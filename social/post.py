@@ -47,6 +47,20 @@ def no_mentions(text):
     return clean
 
 
+def add_league_tags(text, tags):
+    """Leaguewide posts carry the league tag plus every team that matters to the story, as many as fit (Eric, Dec 27 2026).
+    tags: the caption's "league_tags", league first, then teams most important first, without the #. Runs after the Copy Editor, so its
+    rewrite can't be pushed over X's limit; a tag that doesn't fit is left off and nothing already in the caption is removed."""
+    lines = text.rstrip().split("\n")
+    if not (lines[-1].strip() and all(w.startswith("#") for w in lines[-1].split())): lines += ["", ""]
+    size = lambda t: len(re.sub(r"https://\S+", "x" * 23, t)) + t.count("⬇")
+    for t in tags:
+        have = {w.lower() for w in re.findall(r"#\w+", "\n".join(lines))}
+        new = lines[:-1] + [f"{lines[-1]} #{t}".strip()]
+        if f"#{t}".lower() not in have and size("\n".join(new)) <= 280: lines = new
+    return "\n".join(lines).rstrip()
+
+
 def guard_copy(text, label=""):
     """Copy quality gate (social/copycheck.py). Cut-off, mid-sentence, jargon or over-length text never posts:
     a bad hook line is dropped (plain headline + tags go out); if the text is still bad, stop the post."""
@@ -586,6 +600,8 @@ def post_one(png, text, alt, mark, live, text_bsky=None, extra=None, cap=None, k
         text, text_bsky = with_cta(text, cap["cta"]), with_cta(text_bsky, cap["cta"]) if text_bsky else None
     if cap and cap.get("credit"):   # {"x": line, "bluesky": line}: who reported it
         text, text_bsky = with_credit(text, cap["credit"]["x"], cap.get("tag_approved")), with_credit(text_bsky or text, cap["credit"]["bluesky"], cap.get("tag_approved"))
+    if cap and cap.get("league_tags"):
+        text, text_bsky = add_league_tags(text, cap["league_tags"]), add_league_tags(text_bsky, cap["league_tags"]) if text_bsky else None
     if len(re.sub(r"https://\S+", "x" * 23, text)) + text.count("⬇") > 280:  # X counts most emoji as 2, any link as 23
         sys.exit(f"caption is {len(text)} chars; X allows 280")
     failed, new = [], False

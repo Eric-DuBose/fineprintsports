@@ -4,7 +4,7 @@ import pytest
 
 pd = pytest.importorskip("pandas")
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "nfl"))
+sys.path[:0] = [str(ROOT / "nfl"), str(ROOT)]
 import live_picture as L  # noqa: E402
 
 FIX = ROOT / "tests/fixtures/nfl_2026_through_wk13.csv"
@@ -64,3 +64,33 @@ def test_unknown_game_stops(allg):
 
 def test_never_prints_certain_unless_settled():
     assert L._pct(1.0, False) == ">99%" and L._pct(0.0, False) == "<1%" and L._pct(1.0, True) == "100%"
+
+
+def test_card_says_what_the_numbers_say():
+    P = pytest.importorskip("visual.phone.nfl_live_picture")
+    v = lambda rank, rank0, conf, p, p0, s=None: dict(rec="9-6", rank=rank, rank0=rank0, conf=conf, settled=s, settled0=None, playoffs=p, playoffs0=p0,
+                                                      division=0, division0=0, seed1=0, seed10=0)
+    T = {"CLE": v(7, 8, 0, .6, .4), "NE": v(8, 7, 0, .3, .8), "DEN": v(2, 2, 0, 1, .99, "berth")}
+    s = P.story(T)
+    assert "Browns" in s.split("move in")[0] and "Patriots" in s.split("move in")[1] and "Broncos" in s and "clinch a playoff spot" in s
+    assert P.movers(T) == [("NE", "playoffs", -50), ("CLE", "playoffs", 20)]
+    f = {"winner": "NE", "loser": "NYJ", "moves": [("CLE", 7, 8), ("NE", 8, 7)]}
+    assert P.flip_line(f).index("in at 7") < P.flip_line(f).index("out")
+    assert P.flip_line(dict(f, moves=[])) is None
+
+
+def test_final_window_says_final_and_looks_ahead():
+    pytest.importorskip("PIL")
+    from visual.phone import nfl_live_picture as V
+    kick = "2026-12-27T13:00:00-05:00"
+    r = {"week": 16, "games": [{"kick": kick, "state": "post"}, {"kick": kick, "state": "post"}]}
+    assert V.title(r) == "NFL Week 16: 1 PM finals are in"
+    r["games"][1]["state"] = "in"
+    assert V.title(r) == "NFL Week 16: If 1 PM games hold"
+
+
+def test_day_takes_every_started_game_of_that_date():
+    et = L.ET
+    g = lambda d, h, s: {"kick": dt.datetime(2026, 12, d, h, 0, tzinfo=et), "state": s}
+    games = [g(26, 20, "post"), g(27, 20, "post"), g(27, 13, "post"), g(27, 16, "pre"), g(28, 20, "pre")]
+    assert [x["kick"].hour for x in L.day_of(games, dt.date(2026, 12, 27))] == [13, 20]

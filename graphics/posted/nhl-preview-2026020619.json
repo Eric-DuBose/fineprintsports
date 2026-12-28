@@ -1,0 +1,26 @@
+{
+  "x": [
+    "https://x.com/i/status/2137583242022895860"
+  ],
+  "x_done": true,
+  "bluesky": [
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5qjxze45p2c"
+  ],
+  "bsky_refs": [
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n5qjxze45p2c",
+      "cid": "bafyreiewv24y5pldjebzo3ropkhkbcwhqd5x2uxbsrvbav2uwsp3s5ht24"
+    }
+  ],
+  "bluesky_done": true,
+  "updated_at": "2026-12-28T16:15:38.253639+00:00",
+  "copy_editor": [
+    {
+      "verdict": "PASS",
+      "problems": [],
+      "before": "Vegas at Minnesota, 2:00 PM ET at Grand Casino Arena. The Wild have allowed 16 goals in 3 games without a win. Now their slumping penalty kill faces the No. 2 power play.\n#VegasBorn #MNWild #NHL",
+      "after": "Vegas at Minnesota, 2:00 PM ET at Grand Casino Arena. The Wild have allowed 16 goals in 3 games without a win. Now their slumping penalty kill faces the No. 2 power play.\n#VegasBorn #MNWild #NHL",
+      "model": "claude-sonnet-5-6"
+    }
+  ]
+}

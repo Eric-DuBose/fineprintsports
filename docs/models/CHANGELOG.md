@@ -18,6 +18,13 @@ Format:
 
 ---
 
+## 2026-12-28 · NFL expected totals v2 and score pick v2 (model 27)
+- Change: expected totals start from 20% of last season's scoring ratings and add a roof (+2.1) and backup quarterbacks (-1.5 each); the score pick's margin is now our printed line to the nearest whole point, and its total may sit about a point from ours to land on a common final.
+- Why: Eric (Dec 28), on the Week 16 Scorecard: "These modeled final scores are ... pretty.... consistent. That feels wrong."
+- Evidence: totals RMSE 13.671 -> 13.472 on 2,096 unseen games of 2019-26, squared-error gain 5.39 [3.06, 7.74], better in all eight seasons. Miss per team on the score pick 7.553 -> 7.474, gain 0.079 [0.030, 0.127]. The most common pick covers 17% of a week's games, was 42% (real finals: 10%). Spread record unchanged (50.1% -> 49.9%). Script: nfl/review/totals_review.py.
+- Posts affected: score picks on the Wednesday preview, its cards and the Scorecard from Week 17. Winners, win chances, lines and playoff odds do not move. Posted picks and records stay as posted. Eric OK: Dec 28 card, "Fix the picker and the totals".
+- Rolled back if: by the end of the season the new totals miss by more than the old formula would have on the same games.
+
 ## 2026-12-27 · NHL goalie skill v1, goalie worth in dollars (private cards)
 - Change: goalies rated by a state-space model with an age curve (nhl/worth/goalie_skill.py), settings learned from 2005-06 to 2020-21. Goalie worth prints for this season and next, to $0.1M (Eric, Dec 27), with the range in the bottom line.
 - Why: Eric (Dec 27): judge goalies on goals saved above expected instead of game results, use more than one kind of evidence, push principal components, GLMs and deeper methods.

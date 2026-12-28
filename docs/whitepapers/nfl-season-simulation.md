@@ -97,7 +97,8 @@ $$\min_{r,h}\ \sum_g \big(y_g - h\,n_g - r_{H(g)} + r_{A(g)}\big)^2 + \lambda \s
 with $\lambda = 8$, $\lambda_h = 20$ and $c = 0.5$. In matrix form, $\hat\beta = (X^\top X + \Lambda)^{-1}(X^\top y + \Lambda \beta_0)$.
 The ratings are then centered to mean zero. Last season's ratings $r^{\text{prev}}$ come from the same regression with
 $\lambda = 3$ toward zero. Scoring ratings for the total use $\text{points} = \mu + o_{\text{team}} + d_{\text{opp}} + h_p\,[\text{home}]$,
-penalty 15 toward zero, with $\mu$ the season's mean points per team-game.
+penalty 25 toward 0.2 times last season's scoring ratings (penalty 15 toward zero for those), with $\mu$ the season's mean
+points per team-game.
 
 Why: least squares on margins with a home term is the oldest rating method for the NFL with a published record (Harville
 1980). The ridge penalty (Hoerl and Kennard 1970) is the same as a normal prior on each rating; $\lambda = 8$ means the
@@ -107,7 +108,10 @@ of team strength that persists but decays between seasons (Glickman and Stern 19
 ### One game
 
 $$m_g = h\,n_g + r_{H} - r_{A} + 0.35\,\mathrm{clip}(\text{rest}_H - \text{rest}_A, -3, 3) - (L_H - L_A),$$
-$$t_g = \mathrm{clip}\big(2\mu + 0.75\,(o_H + d_A + o_A + d_H) - w_g,\ 34,\ 60\big),$$
+$$t_g = \mathrm{clip}\big(2\mu^* + 0.34 + 1.14\,(o_H + d_A + o_A + d_H) + 2.06\,\text{roof}_g - 1.50\,(q_H + q_A) - w_g,\ 34,\ 60\big),$$
+
+where $\mu^*$ is the league's points per team-game with last season counted as 20 more games, and $\text{roof}_g = 1$ in a dome
+or a retractable-roof stadium (since December 28; see Expected totals and score picks below).
 
 where $w_g$ removes up to 5 points for wind above 12 mph and up to 3 for cold below 40 degrees outdoors.
 
@@ -209,15 +213,16 @@ $t_g$: 13.7 points over 2016 to 2026.
 
 ### Score prediction
 
-`weekly.score_pick` takes the median simulated margin $\tilde m$ (at least 0.5 in size) and median simulated total
-$\tilde t$ and picks the (winner, loser) score, winner 10 to 49 and loser below it, that maximizes
+`weekly.score_pick` starts from the line we print, $\ell = |\tilde m|$ to the nearest half point (at least 0.5), and allows only
+scores whose margin is within half a point of it: the whole number itself, or either neighbor of a half. Among those it
+picks the (winner, loser) score, winner 10 to 59, that maximizes
 
-$$\log f(w, l) - \frac{\big((w - l) - |\tilde m|\big)^2}{2 \cdot 1.5^2} - \frac{\big((w + l) - \tilde t\big)^2}{2 \cdot 3^2},$$
+$$\log f(w, l) - \frac{\big((w + l) - \tilde t\big)^2}{2 \cdot 1^2},$$
 
-where $f$ is how often that final has happened since 2010, smoothed toward the product of how often each team score
-happens. The favorite is always the winner. Because it reads medians, the spread of simulated totals hardly moves it:
-on December 9 the change from 9.5 to 13.5 moved no median total by more than 0.07 points and changed none of the 15
-Week 14 score picks.
+where $\tilde t$ is the median simulated total and $f$ is how often that final has happened since 2010, smoothed toward the
+product of how often each team score happens. The favorite is always the winner, and the pick can never sit on the other
+side of a betting line from our own printed line. The 1-point give on the total is the value with the lowest miss per
+team on 2013 to 2018. That curve is shallow (7.483 at 1, 7.499 at 2, 7.571 at 10), so the exact value is not sharply known.
 
 ### Seeds and playoffs
 
@@ -281,7 +286,40 @@ when resting starters and quarterback changes move the market and not the rating
 | House total | 13.64 |
 | Closing total | 13.10 |
 
-The house total runs 0.55 points low on average.
+The house total in this table is the one used before December 28. It ran 0.55 points low on average.
+
+### Expected totals and score picks (December 28, 2026)
+
+Eric noticed that the Week 16 score picks were nearly all alike. Two causes, measured by `python nfl/review/totals_review.py
+nfl/raw/games.csv`. The old score rule let common finals pull the pick up to several points away from our own margin. And
+the old total used only this season's scores, with no roof and no quarterback. The new total's settings were chosen on 2013 to
+2018; each test season's coefficients come from earlier seasons only, scaled by the slope of real totals on the model's own
+earlier unseen predictions (0.84 for the production fit). Weather is blank throughout, as it is on a Wednesday.
+
+| 2019 to 2026, 2,096 unseen games | Old total | New total | Closing total |
+|---|---|---|---|
+| RMSE | 13.671 | 13.472 | 13.111 |
+| Average miss | 10.84 | 10.70 | 10.36 |
+| Standard deviation within a season | 2.06 | 2.93 | 4.23 |
+| Calibration slope [95%] | 0.79 [0.59, 1.00] | 0.89 [0.73, 1.06] | 1.00 [0.88, 1.13] |
+
+Paired squared-error gain 5.39, 95% interval 3.06 to 7.74 (weeks resampled), positive in all eight seasons; without the
+quarterback input 4.66, 2.81 to 6.57. The slope interval contains 1 in every season.
+
+| Score picks, 2019 to 2026 | Old | New | Real finals |
+|---|---|---|---|
+| Most common score, share of a week's games | 42% | 17% | 10% |
+| Margin of 3 or 4 | 53% | 24% | 19% |
+| Lands on the closing line (no spread result) | 12.3% | 7.6% | |
+| Opposite side of the closing line from our own line | 7.2% | 0% | |
+| Miss per team, points | 7.553 | 7.474 | |
+| Spread record | 50.1% | 49.9% | |
+
+Miss per team improves by 0.079, 95% interval 0.030 to 0.127. Winners, win chances and playoff odds do not change.
+
+Limits: totals ran 2.0 points too high in 2021 and 1.3 too low in 2024, because the league's scoring level moves between
+seasons. The backtest uses actual starting quarterbacks, not the Wednesday listing. The closing total is still clearly
+better. The frequency table $f$ uses every season since 2010, test seasons included.
 
 ### Playoff odds
 

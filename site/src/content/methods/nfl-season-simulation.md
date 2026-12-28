@@ -35,7 +35,7 @@ on earlier games, and keeping the pair with the smallest margin error. Early in 
 December this season's games carry most of the weight. `nfl/pick_record.py` replays any season the same way and prints the record.
 
 **Scoring.** For each team-game, $\text{points} = \mu + o_{\text{team}} + d_{\text{opponent}} + h_{\text{pts}}\cdot[\text{home}] + \text{error}$, with a heavier
-penalty (15), because points scored and allowed are noisier than margin.
+penalty (25), because points scored and allowed are noisier than margin.
 
 ## One game
 The expected margin is the rating gap plus home edge plus a rest adjustment of 0.35 points per day of rest advantage (capped at
@@ -65,8 +65,10 @@ its lines are logged next to every posted line so we can grade it on the games w
 reports and snap counts for the other positions (line, receivers, backs, front seven, secondary, kicker) were tested
 too and did not help with what we know on a Tuesday or Wednesday.
 
-The expected total is $t_g = 2\mu + 0.75\,(o_{\text{home}} + d_{\text{away}} + o_{\text{away}} + d_{\text{home}})$, clipped to 34 to 60. The 0.75 shrinks the scoring
-ratings a quarter further, because adding offense and defense ratings overshoots at the extremes. When the schedule file lists
+The expected total is $t_g = 2\mu^* + 0.34 + 1.14\,(o_{\text{home}} + d_{\text{away}} + o_{\text{away}} + d_{\text{home}}) + 2.06\,\text{roof} - 1.50\,\text{backups}$,
+clipped to 34 to 60. $\mu^*$ is the league's scoring level this season, with last season counted as 20 more games. The scoring ratings
+start from 20% of last season's, roof is 1 in a dome or a retractable-roof stadium, and backups counts listed starting quarterbacks who are
+not the usual one. When the schedule file lists
 wind or temperature for an outdoor game, the total drops by 0.25 points per mph of wind above 12 (up to 5) and 0.08 points per degree
 below 40°F (up to 3). Domes and closed roofs are unaffected.
 
@@ -115,10 +117,10 @@ rating gap with the shocked ratings: $P(\text{home wins}) = \Phi\big((h + r_{\te
 - **Our record.** Each pick is graded as it was posted: the team we named to win, and our printed line against the market line
   printed beside it. Weeks 1 to 13 of 2026, before the preview launched, replay the model as it stood at launch, each week
   using only earlier games, and the graphic says so. A later change to the model never rewrites a posted pick.
-- **Final score pick.** A score that really happens in the NFL, close to our line and expected total. For every (winner, loser)
-  score with the winner between 10 and 49, we add the log of how often that final has happened since 2010 (smoothed) and
-  subtract $\big((w-l) - |\tilde m|\big)^2/(2\cdot1.5^2)$ and $\big((w+l) - \tilde t\big)^2/(2\cdot3^2)$, where $\tilde m$ and $\tilde t$
-  are the median simulated margin and total; the highest score wins. The team we pick always wins it. Exact scores are rarely
+- **Final score pick.** A score that really happens in the NFL, close to our line and expected total. The margin is
+  the line we print, to the nearest whole point. Among scores with that margin we add the log of how often that final has happened
+  since 2010 (smoothed) and subtract $\big((w+l) - \tilde t\big)^2/2$, where $\tilde t$ is the median simulated total; the highest
+  score wins. The team we pick always wins it. Exact scores are rarely
   right, so treat it as the center of the range, not a prediction.
 - **Leverage.** For each team in a game, how far its playoff, division, #1 seed and Super Bowl odds move between "wins this game" and
   "loses this game," added over both teams. The biggest is the Game of the Week, the next three are High Leverage.

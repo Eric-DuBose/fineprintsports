@@ -12,7 +12,8 @@ Method (full write-up: site/src/content/methods/nfl-season-simulation.md):
      loss (expected_margins). Posted: the flat QB_PTS rule for a listed starter who is not the usual one (AVAIL off).
      In shadow (SHADOW, logged by weekly.py, never posted): the coming week priced per player by availability.py on
      ratings refit with past quarterback losses added back; it did not pass the Dec 12 Wednesday-listing retest. Expected total
-     from the scoring ratings (+ weather when the schedule file has it). Margin ~ Normal(m, 13), total ~ Normal(t, 13.5).
+     from scoring ratings that start from part of last season's, the league's scoring level, a roof and backup
+     quarterbacks (expected_totals; + weather when the schedule file has it). Margin ~ Normal(m, 13), total ~ Normal(t, 13.5).
   3. Each simulated season first draws one rating shock per team (sd 2 points: "we may have this team wrong"), so a
      team's good or bad luck carries across all its games. Then every remaining game is drawn.
   4. Seeds follow the NFL's tiebreaking procedure (Standings, order, seeds below; weekly.py's seed badges use the same
@@ -41,6 +42,12 @@ SD_MARGIN, SD_TOTAL, RATING_SD, HFA_PRIOR = 13.0, 13.5, 2.0, 1.5   # SD_TOTAL: h
 PRIOR_CARRY = 0.5    # share of last season's power rating carried into this season
 LAM_TEAM = 8.0       # ridge weight pulling each team toward that start (was 3.0 toward zero, before the carryover)
 PRIOR_LAM = 3.0      # ridge weight used when rating last season itself
+# Expected total (expected_totals). Settings picked on 2013-18, coefficients fitted on 2010-25, tested walk-forward on
+# 2019-26: nfl/review/totals_review.py prints every number here.
+TOT_LAM, TOT_LAM_LAST = 25.0, 15.0   # ridge weight of the scoring ratings, this season's and last season's
+TOT_CARRY, TOT_LEAGUE = 0.2, 20.0    # share of last season's scoring ratings carried in; games of last season's league scoring blended in
+TOT_B0, TOT_B, TOT_ROOF, TOT_QB = 0.34, 1.14, 2.06, -1.50   # base points, weight on the ratings, roofed stadium, each backup quarterback
+RETRACTABLE = {"ARI", "ATL", "DAL", "HOU", "IND"}   # the schedule file leaves their roof blank until game day
 REST_PTS = 0.35      # points per day of rest advantage (capped at 3 days)
 QB_PTS = 3.3         # the flat rule before the availability model: points off a team whose listed starter is not its usual one
 AVAIL = False        # posted line: player availability (availability.py) instead of the flat QB_PTS rule. Off: the Dec 12 2026
@@ -114,6 +121,50 @@ def fit(done, prior=None):
     X2[n + np.arange(n), a] = 1; X2[n + np.arange(n), k + h] = 1
     b2 = ridge(X2, y2, np.r_[np.full(2 * k, 15.0), 20.0])
     return r, hfa, b2[:k], b2[k:2 * k], mu
+
+
+def scoring_ratings(d, lam, prior, mu):
+    """Ridge on points: pts = mu + off[team] + dfn[opponent] + edge*home. Returns [off (32), dfn (32), edge]."""
+    k, n = len(TEAMS), len(d)
+    if not n: return np.array(prior, float)
+    h = d.home_team.map(IX).to_numpy(int); a = d.away_team.map(IX).to_numpy(int); i = np.arange(n)
+    X = np.zeros((2 * n, 2 * k + 1)); y = np.r_[d.home_score, d.away_score].astype(float) - mu
+    X[i, h] = 1; X[i, k + a] = 1; X[i, -1] = (d.location != "Neutral").to_numpy()
+    X[n + i, a] = 1; X[n + i, k + h] = 1
+    return ridge(X, y, np.r_[np.full(2 * k, float(lam)), 20.0], np.asarray(prior, float))
+
+
+def roofed(x):
+    """1 for a dome or a retractable-roof stadium, open or closed; both are known before the week starts."""
+    if isinstance(x.roof, str): return float(x.roof != "outdoors")
+    return float(x.home_team in RETRACTABLE and x.location != "Neutral")
+
+
+def total_inputs(allg, season, done, left, lam=None, carry=None, league=None):
+    """What the expected total is built from, one row per game in `left`: base (two teams at the league's scoring level),
+    rate (both offenses and both defenses, points above it), roof and qb (backup starters listed, 0 to 2). Uses games in
+    `done` and last season only."""
+    lam, carry, league = (TOT_LAM if lam is None else lam), (TOT_CARRY if carry is None else carry), (TOT_LEAGUE if league is None else league)
+    k = len(TEAMS); last = allg[(allg.season == season - 1) & (allg.game_type == "REG") & allg.home_score.notna() & allg.away_score.notna()]
+    pts = lambda d: float(d.home_score.sum() + d.away_score.sum())
+    mu1 = pts(last) / (2 * len(last)) if len(last) else 22.0
+    n = len(done); mu = (pts(done) / 2 + league * mu1) / (n + league) if n + league else mu1
+    prior = np.zeros(2 * k + 1)
+    if len(last) and carry:
+        prior[:-1] = carry * scoring_ratings(last, TOT_LAM_LAST, np.zeros(2 * k + 1), mu1)[:-1]
+    b = scoring_ratings(done, lam, prior, pts(done) / (2 * n) if n else mu1)
+    usual = usual_qb(done); rows = []
+    for x in left.itertuples():
+        h, a = IX[x.home_team], IX[x.away_team]
+        rows.append((2 * mu, b[h] + b[k + a] + b[a] + b[k + h], roofed(x),
+                     qb_change(usual, x.home_team, getattr(x, "home_qb_id", None)) + qb_change(usual, x.away_team, getattr(x, "away_qb_id", None))))
+    return pd.DataFrame(rows, columns=["base", "rate", "roof", "qb"], index=left.index)
+
+
+def expected_totals(allg, season, done, left):
+    """Expected total points of every game in `left`, before weather and the simulation's noise."""
+    X = total_inputs(allg, season, done, left)
+    return (X.base + TOT_B0 + TOT_B * X.rate + TOT_ROOF * X.roof + TOT_QB * X.qb).to_numpy()
 
 
 class Standings:
@@ -417,7 +468,7 @@ def run(games_csv, season=2026, S=10000, seed=7, upcoming_from=None, avail="auto
     elif avail is not None:
         status = "on"
     E = expected_margins(allg, season, done, left, avail)
-    _, _, off, dfn, mu = fit(done, prior_ratings(allg, season))
+    tot = expected_totals(allg, season, done, left)
     r0, hfa = E["r_raw"], E["hfa_raw"]   # playoff games: raw ratings, as before (absences are not carried that far)
 
     # played games: wins, ties and points by opponent (the tiebreakers need them pairwise)
@@ -441,7 +492,7 @@ def run(games_csv, season=2026, S=10000, seed=7, upcoming_from=None, avail="auto
         h, a = hi[k], ai[k]
         neutral = x.location == "Neutral"
         m = E["m"][k] + (shock[:, h] - shock[:, a])   # home edge, ratings, rest and availability (expected_margins)
-        t = 2 * mu + 0.75 * (off[h] + dfn[a] + off[a] + dfn[h])   # scoring ratings shrunk 25% more: the additive model overshoots
+        t = float(tot[k])
         if pd.notna(getattr(x, "wind", np.nan)) and x.roof not in ("dome", "closed"):
             t -= min(5.0, max(0.0, (x.wind - 12) * .25))
         if pd.notna(getattr(x, "temp", np.nan)) and x.roof not in ("dome", "closed"):

@@ -86,3 +86,8 @@ he deleted it by hand). On Dec 7, X's media upload also returned server errors (
   right away (he deletes it), then re-post only to X once uploads work (Actions > "X diagnostics" posts nothing and
   tests uploads). Never post twice to Bluesky.
 - Never publish an X post without a confirmed image upload. If X's upload is down, report it and wait; don't post text only.
+
+## Breaking news: post it now
+Queue the post in `graphics/scheduled/<name>.json` and open its pull request while Eric reviews the draft, so the tests are done when he says go.
+On his go, merge, then run "Post graphics" by hand with kind `scheduled`, game `<name>`, mode `live`. It goes out in about a minute and ignores
+the "at" time. "ASAP" from Eric means this. Never wait out a preset time.

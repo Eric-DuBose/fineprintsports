@@ -62,3 +62,11 @@ def test_a_tag_needs_erics_ok_on_that_post():
     assert "@" not in post.with_credit(text, line, None)
     assert "@" not in post.with_credit(text, line + " @another", "Eric, Dec 27 2026: this post only")
     assert "@" not in post.no_mentions(f"{text} {line}")
+
+
+def test_post_now_only_by_hand_and_never_twice(one, monkeypatch):
+    early, late = AT("2026-12-25T08:00:00-05:00"), AT("2026-12-25T12:01:00-05:00")
+    monkeypatch.setenv("GITHUB_EVENT_NAME", "schedule"); assert not post.post_now("a", early)
+    monkeypatch.setenv("GITHUB_EVENT_NAME", "workflow_dispatch"); assert post.post_now("a", early)
+    assert not post.post_now("a", late) and not post.post_now("missing", early)
+    (one / "graphics/posted/scheduled-a.json").write_text('{"x": "u", "bluesky": "u"}'); assert not post.post_now("a", early)

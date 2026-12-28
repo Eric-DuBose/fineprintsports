@@ -37,7 +37,7 @@ on:
         description: "Date (YYYY-MM-DD, ET). Blank = today"
         required: false
       game:
-        description: "nfl, nba or nhl-game: one game id (e.g. 2026_14_HOU_PIT, 401937113, 2026020501). Blank = every NFL draft that day"
+        description: "nfl, nba or nhl-game: one game id (e.g. 2026_14_HOU_PIT, 401937113, 2026020501). Blank = every NFL draft that day. scheduled: a queued post to send now, before its set time"
         required: false
       mode:
         description: "auto = follow the POST_MODE setting; dry = sign in and show the post; live = actually post"

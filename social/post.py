@@ -530,10 +530,20 @@ def due(now=None):
     return [n for _, n in sorted(out)]
 
 
+def post_now(name, now=None):
+    """Eric said "now": a run started by hand that names one queued post sends it before its "at" time. Never after its window, never twice."""
+    f = ROOT / f"graphics/scheduled/{name}.json"
+    if os.environ.get("GITHUB_EVENT_NAME") != "workflow_dispatch" or not f.exists(): return False
+    at = dt.datetime.fromisoformat(json.loads(f.read_text())["at"]); mark = ROOT / f"graphics/posted/scheduled-{name}.json"
+    done = json.loads(mark.read_text()) if mark.exists() else {}
+    return (now or dt.datetime.now(dt.timezone.utc)) <= at + SCHEDULED_FOR and not (done.get("x") and done.get("bluesky"))
+
+
 def post_scheduled(a, live):
-    """Timed one-off posts Eric asked for: the ones due now, or --game NAME to preview one early in dry mode. "cta" (say, "Link in bio.") goes in
+    """Timed one-off posts Eric asked for: the ones due now, or --game NAME to preview one early in dry mode
+    (or, in a run started by hand, to send that one now). "cta" (say, "Link in bio.") goes in
     after the caption checks, above the hashtags. Marker: graphics/posted/scheduled-<name>.json. The clock is in .github/workflows/post.yml."""
-    ready = due(); names = [a.game] if a.game and (not live or a.game in ready) else [] if a.game else ready; failed = []
+    ready = due(); names = [a.game] if a.game and (not live or a.game in ready or post_now(a.game)) else [] if a.game else ready; failed = []
     log(f"== scheduled mode={a.mode}: {', '.join(names) or 'nothing due'}")
     for n in names:
         f = ROOT / f"graphics/scheduled/{n}.json"; cap = json.loads(f.read_text()); png = f.parent / cap["png"]

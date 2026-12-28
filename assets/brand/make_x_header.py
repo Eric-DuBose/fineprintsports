@@ -1,6 +1,6 @@
 """Draws the profile header (X and Bluesky, both 3:1) and the Substack banner, each in cream and dark.
 python assets/brand/make_x_header.py
-Cream approved by Eric, Dec 22 2026; dark is the same layout with ink and paper swapped (Eric asked, Dec 28 2026).
+Cream approved by Eric, Dec 22 2026; dark is the same layout with ink and paper swapped and no bars (Eric, Dec 28 2026).
 In the header the left 400 px stay empty because the profile picture covers them. Uploaded by hand."""
 import pathlib, sys
 from playwright.sync_api import sync_playwright
@@ -36,7 +36,8 @@ def page(kind, dark, handle="@FinePrintSports"):
     if kind == "header":
         sports = "".join(f'<div class="sp">{m(52, s)}<span>{lg}</span></div>' for s, lg in SPORTS)
         lock += f'<div class="row">{sports}<span class="handle">{handle}</span></div>'
-    return (f'<!doctype html><meta charset="utf-8">{wordmark_font()}<style>{CSS}body{{background:{paper};color:{ink}}}</style>'
+    bars = f".{kind}{{border-color:{paper}}}" if dark else ""  # dark has no bars top and bottom (Eric, Dec 28 2026)
+    return (f'<!doctype html><meta charset="utf-8">{wordmark_font()}<style>{CSS}body{{background:{paper};color:{ink}}}{bars}</style>'
             f'<div class="{kind}">{lock}</div>')
 
 

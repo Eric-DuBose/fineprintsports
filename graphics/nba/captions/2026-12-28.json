@@ -1,6 +1,6 @@
 {
  "nba-standings": {
-  "text": "NBA standings through Dec 27\n\nBoston has won 11 straight and is 10-0 in its last 10, the hottest run in the league. San Antonio holds the top spot in the West.\n\n#FinePrintSports #NBA #DifferentHere #PorVida",
+  "text": "NBA standings through Dec 27\n\nBoston has won 11 straight and is 10-0 in its last 10 games, the hottest run in the league. Out West, San Antonio's 28-6 mark sets the bar.\n\n#FinePrintSports #NBA #DifferentHere #PorVida",
   "alt": "The Fine Print NBA standings through Dec 27: both conferences with record, win percentage, games back, points for and against, differential, last 10, streak, wins above or below what the margin predicts, and projected wins. Play-in seeds 7 to 10 are shaded gold, teams outside are gray. Boston lead the East at 23-8; San Antonio lead the West at 28-6.",
   "png": "standings/nba_standings_2026-12-28.png",
   "headline": "NBA standings through Dec 27",
@@ -23,7 +23,7 @@
   "plain": "The Celtics (23-8) lead the East and the Spurs (28-6) lead the West. The Celtics (23-8) have won 11 straight, the best run in the league right now."
  },
  "nba-tonight": {
-  "text": "NBA tonight: 4 games, Monday Dec 28\n\nMinnesota has the better record, but Denver has won 4 straight. The Nuggets host at 10:30 ET.\n\n#FinePrintSports #NBA #TakeRoot #MileHighBasketball",
+  "text": "NBA tonight: 4 games, Monday Dec 28\n\nDenver has won 4 straight and hosts Minnesota at 10:30 ET. The Timberwolves are 21-12, and the Nuggets are 18-12.\n\n#FinePrintSports #NBA #TakeRoot #MileHighBasketball",
   "alt": "The Fine Print NBA schedule for Monday, Dec 28: 4 games with tip times (ET), records and seeds. Each featured game lists both teams' season numbers, their rank among the 30 teams, and a last-10 trend arrow, with a one-line modeled winner and projected score. Game of the Night: Minnesota at Denver.",
   "png": "tonight/nba_tonight_2026-12-28.png",
   "headline": "NBA tonight: 4 games, Monday Dec 28",

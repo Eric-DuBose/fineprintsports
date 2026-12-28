@@ -1,0 +1,25 @@
+{
+ "fine_print": "Minnesota had the better chances, 2.38 expected goals (xG) to Vegas's 1.28. Vegas turned that 1.28 into three goals, and Matt Boldy won it 32 seconds into overtime.",
+ "vt": "Replaying every shot at league-average goaltending, Minnesota wins 72.8% of the time. Vegas scored three goals on 1.28 expected goals, and Minnesota's four came on 2.38.",
+ "post": "Vegas had fewer good chances and still got three goals. The graphic shows Minnesota's win chance falling to 54% before Boldy's winner.",
+ "alt": "Final score: Wild 4, Golden Knights 3 (OT). Chart of Minnesota's win chance after each goal, bottoming at 54% after Braeden Bowman tied it 3-3. Deserve to Win grid of simulated scores: Minnesota 72.8%, Vegas 27.2%. Rink map of goals and chances, team chance table (2.38 to 1.28 expected goals), every shot in order, three stars and both goalies.",
+ "calls": [
+  [
+   "72.8%",
+   "Deserve to Win for Minnesota, Vegas at 27.2%"
+  ],
+  [
+   "28-20",
+   "Shots on goal for Minnesota, Vegas had 20"
+  ],
+  [
+   "-1.72",
+   "Goals saved above expected, F. Gustavsson (17 of 20)"
+  ],
+  [
+   "54%",
+   "Minnesota's win chance after Bowman's goal tied it at 3-3"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

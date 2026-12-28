@@ -1,0 +1,28 @@
+{
+  "x": [
+    "https://x.com/i/status/2137668753936757148"
+  ],
+  "x_done": true,
+  "bluesky": [
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5r4xlpdyn2j"
+  ],
+  "bsky_refs": [
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n5r4xlpdyn2j",
+      "cid": "bafyreiee5qy7kyoobibpwl7cwpv7c2o344bevso3z36iuhvdmaeaxoxsci"
+    }
+  ],
+  "bluesky_done": true,
+  "updated_at": "2026-12-28T21:55:24.982407+00:00",
+  "copy_editor": [
+    {
+      "verdict": "PASS",
+      "problems": [
+        "Graphic note, not a hold: the headline breaks the record \"8-1-1\" across two lines (\"8-1-\" / \"1\"). It's still readable, but the record should stay on one line."
+      ],
+      "before": "Sharks at Jets, 7:00 PM ET in Winnipeg. San Jose has won 5 straight and sits 2 points behind the Jets. The Sharks have a league-high 13 wins after trailing.\n#TheFutureIsTeal #GoJetsGo #NHL",
+      "after": "Sharks at Jets, 7:00 PM ET in Winnipeg. San Jose has won 5 straight and sits 2 points behind the Jets. The Sharks have a league-high 13 wins after trailing.\n#TheFutureIsTeal #GoJetsGo #NHL",
+      "model": "claude-sonnet-5-6"
+    }
+  ]
+}

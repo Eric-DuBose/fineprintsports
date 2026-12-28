@@ -1,0 +1,130 @@
+{
+ "text": "Pistons 104, Trail Blazers 97\n\nDetroit led for 45 of 48 minutes. Portland's Toumani Camara had 24 points and 11 rebounds, and Cade Cunningham was out.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #DetroitBasketball #RipCity",
+ "alt": "The Fine Print NBA recap: Pistons 104, Trail Blazers 97. Win-chance chart with the biggest swings, how rare the game was this season, how often each team wins with average shooting, how rare the game was, a court map of where the points came from, and each team's rotation. Detroit beat Portland 104-97 without Cade Cunningham or Jalen Duren. The Pistons led for 45 of 48 minutes, and 10-0 runs in the second and third quarters opened the gaps.",
+ "gotn": false,
+ "facts": {
+  "game": "401910201",
+  "date": "2026-12-27",
+  "score": {
+   "DET": 104,
+   "POR": 97
+  },
+  "pregame_home": 0.57,
+  "pregame_margin_home": 2,
+  "pregame_injuries": {
+   "DET": [
+    [
+     "Cade Cunningham",
+     "out",
+     2
+    ],
+    [
+     "Jalen Duren",
+     "out",
+     1
+    ]
+   ],
+   "POR": [
+    [
+     "Damian Lillard",
+     "out",
+     1
+    ]
+   ]
+  },
+  "low": [
+   0.48119452039204663,
+   "Q1 10:43",
+   -3
+  ],
+  "four_factors": {
+   "efg": -3.267630061993923,
+   "tovr": 11.56093184498813,
+   "orbr": 2.8008657648835174,
+   "ftr": -0.8564771005365616
+  },
+  "fine_print_margin": {
+   "team": "DET",
+   "points": 6.3
+  },
+  "luck3": {
+   "DET": -1.3013671204667645,
+   "POR": -6.827393890859165
+  },
+  "luckft": {
+   "DET": -0.19765904299148218,
+   "POR": -1.8191382949834214
+  },
+  "win": "DET",
+  "lose": "POR",
+  "how_rare": {
+   "p_low": "Pistons down 3 with 10:43 left in the first, their biggest deficit.",
+   "p_late": "Pistons up 11 with 5:00 left. Trail Blazers got no closer than 7.",
+   "p_big": "Toumani Camara's 24‑foot three with 11:10 left in the first. Pistons: 56% to 51%.",
+   "p_swing": "1 lead change and 2 ties. Pistons led for 45 of 48 minutes."
+  },
+  "nick": {
+   "DET": "Pistons",
+   "POR": "Trail Blazers"
+  },
+  "gotn": false,
+  "records": {
+   "DET": "19-13",
+   "POR": "17-15"
+  },
+  "line_scores": {
+   "DET": "34|31|22|17",
+   "POR": "14|26|25|32"
+  },
+  "biggest_runs": [
+   "10-0 DET Q2 10:54 to Q2 8:30",
+   "10-0 DET Q3 5:59 to Q3 4:19",
+   "10-0 POR Q4 8:56 to Q4 6:57"
+  ],
+  "cold_spells": {
+   "DET": [
+    6,
+    "Q2 7:44",
+    "Q2 6:30"
+   ],
+   "POR": [
+    7,
+    "Q1 10:29",
+    "Q1 6:22"
+   ]
+  },
+  "expected_points": {
+   "DET": 113.9,
+   "POR": 107.6
+  },
+  "rarity_top_pct": {
+   "p_low": 71.9,
+   "p_late": 55.8,
+   "p_big": 88.4,
+   "p_swing": 92.7
+  },
+  "deck": "Detroit beat Portland 104-97 without Cade Cunningham or Jalen Duren. The Pistons led for 45 of 48 minutes, and 10-0 runs in the second and third quarters opened the gaps.",
+  "kicker": "Pistons led for 45 of 48 minutes"
+ },
+ "headline": "Pistons 104, Trail Blazers 97",
+ "png": "NBA Recap POR at DET.png",
+ "status": "auto",
+ "cards": [
+  {
+   "png": "cards/401910201_1.png",
+   "alt": "Pistons 104, Trail Blazers 97. Detroit beat Portland 104-97 without Cade Cunningham or Jalen Duren. The Pistons led for 45 of 48 minutes, and 10-0 runs in the second and third quarters opened the gaps. Win chance by minute, Pistons low 48%. Deserved to win: 65% Pistons, if both teams shot at average rates. Expected: Pistons by 6. Final: Pistons by 7. Best games: Kevin Huerter 19 pts, 6 reb, 4 ast; Toumani Camara 24 pts, 11 reb, 3 ast."
+  },
+  {
+   "png": "cards/401910201_2.png",
+   "alt": "Pistons 104, Trail Blazers 97. Court map of where the points came from. Pistons: at the rim 30, other twos 18, corner threes 15, other threes 21, free throws 20. Trail Blazers: at the rim 34, other twos 4, corner threes 15, other threes 24, free throws 20."
+  },
+  {
+   "png": "cards/401910201_3.png",
+   "alt": "Pistons 104, Trail Blazers 97. The four biggest swings, with the Pistons win chance before and after: Q1 11:10, Toumani Camara makes a 24-foot three, 56% to 51%; Q1 7:43, Isaiah Joe makes a 25-foot three, 58% to 63%; Q1 7:16, Duncan Robinson makes a 24-foot three, 66% to 70%; Q1 5:56, Paul Reed makes a 23-foot three step back jumpshot, 70% to 75%."
+  },
+  {
+   "png": "cards/401910201_4.png",
+   "alt": "Pistons 104, Trail Blazers 97. Deserved to win: 65% Pistons, if both teams shot at average rates. Expected: Pistons by 6. Final: Pistons by 7. Expected points: Pistons 114, Trail Blazers 108. 1-point shooting swing to the Pistons, smaller than in 97% of games."
+  }
+ ]
+}

@@ -1,0 +1,140 @@
+{
+ "text": "Jazz 122, Kings 117\n\nDarius Acuff Jr. scored 37 points for Sacramento and the Kings lost. Cam Thomas made the last four points, all from the free throw line.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #TakeNote #LightTheBeam",
+ "alt": "The Fine Print NBA recap: Jazz 122, Kings 117. Win-chance chart with the biggest swings, how rare the game was this season, how often each team wins with average shooting, how rare the game was, a court map of where the points came from, and each team's rotation. Jazz led 118-115 after Keyonte George's basket with 48.5 seconds left. Cam Thomas then made four free throws in the last 2.5 seconds, and Utah's lowest win chance was 31%, with 1:55 left in the fourth.",
+ "gotn": false,
+ "facts": {
+  "game": "401910200",
+  "date": "2026-12-27",
+  "score": {
+   "SAC": 117,
+   "UTAH": 122
+  },
+  "pregame_home": 0.43,
+  "pregame_margin_home": -2,
+  "pregame_injuries": {
+   "SAC": [],
+   "UTAH": []
+  },
+  "low": [
+   0.30699822559370404,
+   "Q4 1:55",
+   2
+  ],
+  "swings": [
+   [
+    "Q4 3:35",
+    "Lauri Markkanen makes 24-foot three point jumper (Keyonte George assists)",
+    -0.149
+   ],
+   [
+    "Q4 1:52",
+    "Ace Bailey makes 26-foot three point jumper (Jaxson Hayes assists)",
+    -0.2
+   ],
+   [
+    "Q4 1:41",
+    "Darius Acuff Jr. makes driving layup",
+    0.099
+   ],
+   [
+    "Q4 1:19",
+    "Ace Bailey makes two point shot",
+    -0.18
+   ],
+   [
+    "Q4 0:48",
+    "Keyonte George makes 6-foot two point shot",
+    -0.127
+   ]
+  ],
+  "four_factors": {
+   "efg": 6.755861416123347,
+   "tovr": 1.3491718045468122,
+   "orbr": -2.97355510505955,
+   "ftr": -3.32978994694007
+  },
+  "fine_print_margin": {
+   "team": "UTAH",
+   "points": 1.0
+  },
+  "luck3": {
+   "SAC": 2.084310808491157,
+   "UTAH": 0.42372832866052335
+  },
+  "luckft": {
+   "SAC": 2.85232222837114,
+   "UTAH": 1.3855919107749273
+  },
+  "win": "UTAH",
+  "lose": "SAC",
+  "how_rare": {
+   "p_low": "Jazz down 2 with 1:55 left in the fourth. Biggest deficit: 6, in the first.",
+   "p_late": "7 lead changes in the last 5 minutes. Jazz ahead for good with 1:19 left in the fourth.",
+   "p_big": "Ace Bailey's 26‑foot three with 1:52 left in the fourth. Jazz: 36% to 56%.",
+   "p_swing": "11 lead changes and 4 ties. Jazz led for 38 of 48 minutes."
+  },
+  "nick": {
+   "SAC": "Kings",
+   "UTAH": "Jazz"
+  },
+  "gotn": false,
+  "records": {
+   "SAC": "4-26",
+   "UTAH": "9-24"
+  },
+  "line_scores": {
+   "SAC": "26|34|33|24",
+   "UTAH": "39|36|22|25"
+  },
+  "biggest_runs": [
+   "11-0 UTAH Q1 8:00 to Q1 6:25",
+   "9-0 SAC Q3 7:17 to Q3 5:06",
+   "8-0 SAC Q2 7:51 to Q2 7:13"
+  ],
+  "cold_spells": {
+   "SAC": [
+    3,
+    "Q1 7:50",
+    "Q1 6:43"
+   ],
+   "UTAH": [
+    7,
+    "Q3 6:52",
+    "Q3 1:53"
+   ]
+  },
+  "expected_points": {
+   "SAC": 111.4,
+   "UTAH": 112.4
+  },
+  "rarity_top_pct": {
+   "p_low": 45.1,
+   "p_late": 6.9,
+   "p_big": 14.2,
+   "p_swing": 13.5
+  },
+  "deck": "Jazz led 118-115 after Keyonte George's basket with 48.5 seconds left. Cam Thomas then made four free throws in the last 2.5 seconds, and Utah's lowest win chance was 31%, with 1:55 left in the fourth.",
+  "kicker": "Cam Thomas hit four free throws at the end"
+ },
+ "headline": "Jazz 122, Kings 117",
+ "png": "NBA Recap UTAH at SAC.png",
+ "status": "auto",
+ "cards": [
+  {
+   "png": "cards/401910200_1.png",
+   "alt": "Jazz 122, Kings 117. Jazz led 118-115 after Keyonte George's basket with 48.5 seconds left. Cam Thomas then made four free throws in the last 2.5 seconds, and Utah's lowest win chance was 31%, with 1:55 left in the fourth. Win chance by minute, Jazz low 31%. Deserved to win: 55% Jazz, if both teams shot at average rates. Expected: Jazz by 1. Final: Jazz by 5. Best games: Domantas Sabonis 25 pts, 12 reb, 7 ast; Darius Acuff Jr. 37 pts, 0 reb, 5 ast."
+  },
+  {
+   "png": "cards/401910200_2.png",
+   "alt": "Jazz 122, Kings 117. Court map of where the points came from. Jazz: at the rim 34, other twos 30, corner threes 12, other threes 30, free throws 16. Kings: at the rim 34, other twos 24, corner threes 9, other threes 24, free throws 26."
+  },
+  {
+   "png": "cards/401910200_3.png",
+   "alt": "Jazz 122, Kings 117. The four biggest swings, with the Jazz win chance before and after: Q4 3:35, Lauri Markkanen makes a 24-foot three, 48% to 63%; Q4 1:52, Ace Bailey makes a 26-foot three, 36% to 56%; Q4 1:19, Ace Bailey makes a two point shot, 39% to 57%; Q4 0:48, Keyonte George makes a 6-foot two point shot, 71% to 84%."
+  },
+  {
+   "png": "cards/401910200_4.png",
+   "alt": "Jazz 122, Kings 117. Deserved to win: 55% Jazz, if both teams shot at average rates. Expected: Jazz by 1. Final: Jazz by 5. Expected points: Jazz 112, Kings 111. 4-point shooting swing to the Jazz, smaller than in 79% of games."
+  }
+ ]
+}

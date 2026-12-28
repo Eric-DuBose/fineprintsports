@@ -37,7 +37,8 @@ def test_watch_flags_a_miss(one):
 
 @pytest.mark.parametrize("f", FILES, ids=lambda f: f.stem)
 def test_queued_posts_are_fit_to_post(f):
-    c = json.loads(f.read_text()); full = post.with_link(c["text"], c["cta"])
+    c = json.loads(f.read_text()); full = post.with_link(c["text"], c["cta"]) if "cta" in c else c["text"]
+    if "credit" in c: assert len(post.with_credit(c["text"], c["credit"]["x"], c.get("tag_approved"))) <= 280
     assert (f.parent / c["png"]).exists() and not copycheck.problems(c["text"]) and len(full) <= 280 and "http" not in full and "@" not in full
     assert AT(c["at"]).utcoffset() is not None
 
@@ -53,3 +54,11 @@ def test_every_queued_post_has_a_run_within_15_minutes():
     for f in FILES:
         at = AT(json.loads(f.read_text())["at"]).astimezone(dt.timezone.utc)
         assert any(str(at.minute) in m.split(",") and str(at.hour) in h.split(",") and (d, mo) == (str(at.day), str(at.month)) for m, h, d, mo, _ in crons), f.stem
+
+
+def test_a_tag_needs_erics_ok_on_that_post():
+    text = "Hiller is out.\n\n#LeafsForever #NHL"; line = "Per Elliotte Friedman (@FriedgeHNIC)."
+    assert post.with_credit(text, line, "Eric, Dec 27 2026: this post only") == f"Hiller is out.\n\n{line}\n\n#LeafsForever #NHL"
+    assert "@" not in post.with_credit(text, line, None)
+    assert "@" not in post.with_credit(text, line + " @another", "Eric, Dec 27 2026: this post only")
+    assert "@" not in post.no_mentions(f"{text} {line}")

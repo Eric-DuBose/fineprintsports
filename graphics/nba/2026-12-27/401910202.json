@@ -1,0 +1,135 @@
+{
+ "text": "Spurs 132, Hawks 96\n\nThe Spurs trailed by 2 early in the first quarter. Our model gave them a 67% chance at that point, their lowest of the game.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #PorVida #TrueToAtlanta",
+ "alt": "The Fine Print NBA recap: Spurs 132, Hawks 96. Win-chance chart with the biggest swings, how rare the game was this season, how often each team wins with average shooting, how rare the game was, a court map of where the points came from, and each team's rotation. Spurs 132, Hawks 96: San Antonio led for 46 of 48 minutes and went on a 19-0 run in the second quarter. Dylan Harper had 26 points and 8 assists.",
+ "gotn": false,
+ "facts": {
+  "game": "401910202",
+  "date": "2026-12-27",
+  "score": {
+   "SA": 132,
+   "ATL": 96
+  },
+  "pregame_home": 0.73,
+  "pregame_margin_home": 7,
+  "pregame_injuries": {
+   "SA": [
+    [
+     "Victor Wembanyama",
+     "day-to-day",
+     1
+    ],
+    [
+     "De'Aaron Fox",
+     "out",
+     1
+    ]
+   ],
+   "ATL": [
+    [
+     "Jalen Johnson",
+     "out",
+     2
+    ],
+    [
+     "CJ McCollum",
+     "out",
+     1
+    ]
+   ]
+  },
+  "low": [
+   0.6743231114625565,
+   "Q1 11:13",
+   -2
+  ],
+  "four_factors": {
+   "efg": 34.20968774796223,
+   "tovr": 0.9300660131111397,
+   "orbr": -0.7958870017205517,
+   "ftr": -1.8845784003387656
+  },
+  "fine_print_margin": {
+   "team": "SA",
+   "points": 2.8
+  },
+  "luck3": {
+   "SA": 10.576247927268568,
+   "ATL": -15.633655440562642
+  },
+  "luckft": {
+   "SA": -2.277372804202578,
+   "ATL": 0.9603669207642582
+  },
+  "win": "SA",
+  "lose": "ATL",
+  "how_rare": {
+   "p_low": "Spurs down 2 with 11:13 left in the first, their biggest deficit.",
+   "p_late": "Spurs up 33 with 5:00 left. Hawks got no closer than 30.",
+   "p_big": "Stephon Castle's 29‑foot three with 7:16 left in the first. Spurs: 71% to 75%.",
+   "p_swing": "5 lead changes and no ties. Spurs led for 46 of 48 minutes."
+  },
+  "nick": {
+   "SA": "Spurs",
+   "ATL": "Hawks"
+  },
+  "gotn": false,
+  "records": {
+   "SA": "28-6",
+   "ATL": "18-13"
+  },
+  "line_scores": {
+   "SA": "28|37|38|29",
+   "ATL": "19|22|31|24"
+  },
+  "biggest_runs": [
+   "19-0 SA Q2 7:04 to Q2 3:29",
+   "8-0 SA Q1 7:16 to Q1 5:56",
+   "8-0 SA Q4 8:06 to Q4 7:10"
+  ],
+  "cold_spells": {
+   "SA": [
+    6,
+    "Q4 11:38",
+    "Q4 8:40"
+   ],
+   "ATL": [
+    10,
+    "Q2 6:50",
+    "Q2 3:55"
+   ]
+  },
+  "expected_points": {
+   "SA": 119.3,
+   "ATL": 116.6
+  },
+  "rarity_top_pct": {
+   "p_low": 90.1,
+   "p_late": 95.7,
+   "p_big": 94.2,
+   "p_swing": 93.1
+  },
+  "deck": "Spurs 132, Hawks 96: San Antonio led for 46 of 48 minutes and went on a 19-0 run in the second quarter. Dylan Harper had 26 points and 8 assists.",
+  "kicker": "A 19-0 Spurs run in the second decided it"
+ },
+ "headline": "Spurs 132, Hawks 96",
+ "png": "NBA Recap ATL at SA.png",
+ "status": "auto",
+ "cards": [
+  {
+   "png": "cards/401910202_1.png",
+   "alt": "Spurs 132, Hawks 96. Spurs 132, Hawks 96: San Antonio led for 46 of 48 minutes and went on a 19-0 run in the second quarter. Dylan Harper had 26 points and 8 assists. Win chance by minute, Spurs low 67%. Deserved to win: 55% Spurs, if both teams shot at average rates. Expected: Spurs by 3. Final: Spurs by 36. Best games: Dylan Harper 26 pts, 4 reb, 8 ast; Stephon Castle 24 pts, 4 reb, 4 ast; Carter Bryant 21 pts, 3 reb, 2 ast."
+  },
+  {
+   "png": "cards/401910202_2.png",
+   "alt": "Spurs 132, Hawks 96. Court map of where the points came from. Spurs: at the rim 28, other twos 22, corner threes 30, other threes 36, free throws 16. Hawks: at the rim 26, other twos 20, corner threes 6, other threes 21, free throws 23."
+  },
+  {
+   "png": "cards/401910202_3.png",
+   "alt": "Spurs 132, Hawks 96. The four biggest swings, with the Spurs win chance before and after: Q1 10:48, Dylan Harper makes a 23-foot three, 70% to 74%; Q1 7:16, Stephon Castle makes a 29-foot three, 71% to 75%; Q1 5:40, Onyeka Okongwu makes a 25-foot three, 84% to 81%; Q1 2:34, Jalen Wilson makes a 24-foot three, 84% to 81%."
+  },
+  {
+   "png": "cards/401910202_4.png",
+   "alt": "Spurs 132, Hawks 96. Deserved to win: 55% Spurs, if both teams shot at average rates. Expected: Spurs by 3. Final: Spurs by 36. Expected points: Spurs 119, Hawks 117. 33-point shooting swing to the Spurs, bigger than in 99% of games."
+  }
+ ]
+}

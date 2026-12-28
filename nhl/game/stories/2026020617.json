@@ -1,0 +1,25 @@
+{
+ "fine_print": "New York beat Ottawa 2-1 even though Ottawa had more 5-on-5 expected goals (xG), 2.50 to 1.74. Semyon Varlamov stopped 30 of 31 shots and finished 1.93 goals saved above expected.",
+ "vt": "Replaying every shot at league-average goaltending, New York wins 50.4% of the time. Varlamov's 30 saves were worth 1.93 goals above expected, and New York scored twice on 2.92 expected goals.",
+ "post": "Ottawa's win chance hit 80% in the first period. Semyon Varlamov then stopped 30 of 31 shots. Open it to see every swing.",
+ "alt": "Graphic for Senators 1, Islanders 2. New York's win chance after each goal: 20%, 35%, 58%. Deserve to Win: Ottawa 49.6%, New York 50.4%, with a grid of simulated scores. Also a rink map of goals and chances, a team chances table, and every shot in order. Shots on goal: Ottawa 31, New York 28. Three stars: Varlamov, Burakovsky, Finley. Goalies: Varlamov 30 saves on 31 shots, Ullmark 26 on 28.",
+ "calls": [
+  [
+   "2.50",
+   "Ottawa's 5-on-5 expected goals, New York had 1.74"
+  ],
+  [
+   "80%",
+   "Ottawa's peak win chance, with 13:24 left in the first"
+  ],
+  [
+   "1.93",
+   "Goals saved above expected by Varlamov, 30 of 31 shots"
+  ],
+  [
+   "43-22",
+   "Faceoffs won, Ottawa over New York"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

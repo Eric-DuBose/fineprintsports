@@ -496,6 +496,13 @@ def with_cta(text, cta):
     return out
 
 
+def with_credit(text, credit, tag_ok):
+    """A source line above the hashtags. It may tag one account, and only on a post where Eric asked for that tag ("tag_approved": "Eric, <date>...")."""
+    if "@" in credit and not (str(tag_ok or "").startswith("Eric, ") and credit.count("@") == 1):
+        credit = no_mentions(credit)
+    return with_link(text, credit)
+
+
 def post_promo(a, live):
     """A one-off post that points to a new Substack article, on Eric's ask: graphics/promo/<name>.json
     ({"date", "png", "text", "alt", "link", "facts"}) and its PNG. The link is added after the caption checks."""
@@ -561,6 +568,8 @@ def post_one(png, text, alt, mark, live, text_bsky=None, extra=None, cap=None, k
         text, text_bsky = with_link(text, cap["link"]), with_link(text_bsky, cap["link"]) if text_bsky else None
     if cap and cap.get("cta"):
         text, text_bsky = with_cta(text, cap["cta"]), with_cta(text_bsky, cap["cta"]) if text_bsky else None
+    if cap and cap.get("credit"):   # {"x": line, "bluesky": line}: who reported it
+        text, text_bsky = with_credit(text, cap["credit"]["x"], cap.get("tag_approved")), with_credit(text_bsky or text, cap["credit"]["bluesky"], cap.get("tag_approved"))
     if len(re.sub(r"https://\S+", "x" * 23, text)) + text.count("⬇") > 280:  # X counts most emoji as 2, any link as 23
         sys.exit(f"caption is {len(text)} chars; X allows 280")
     failed, new = [], False

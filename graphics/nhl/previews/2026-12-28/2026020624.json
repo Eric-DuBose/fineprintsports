@@ -1,0 +1,72 @@
+{
+ "game_id": 2026020624,
+ "date": "2026-12-28",
+ "game": "SJS@WPG",
+ "platforms": [
+  "x",
+  "bluesky"
+ ],
+ "start_utc": "2026-12-29 00:00:00+00:00",
+ "gotn": false,
+ "posts": [
+  {
+   "png": "out/preview/2026-12-28_SJS_at_WPG/cards/pick_1.png",
+   "alt": "San Jose 20-18-3 at Winnipeg 20-15-5. Modeled winner: Winnipeg, 57.1%. Most likely finals: Winnipeg 3-2 (6.0%), Winnipeg 5-2 (5.5%), San Jose 3-2 (5.4%). Grid of every final score per 100 simulated games.",
+   "text": "Sharks at Jets, 7:00 PM ET in Winnipeg. San Jose has won 5 straight and sits 2 points behind the Jets. The Sharks have a league-high 13 wins after trailing.\n#TheFutureIsTeal #GoJetsGo #NHL",
+   "text_bsky": "Sharks at Jets, 7:00 PM ET in Winnipeg. San Jose has won 5 straight and sits 2 points behind the Jets. The Sharks have a league-high 13 wins after trailing.\n#TheFutureIsTeal #GoJetsGo #NHL",
+   "more": [
+    [
+     "out/preview/2026-12-28_SJS_at_WPG/cards/little_1.png",
+     "This season, San Jose then Winnipeg, with league rank. Games scoring first: 12 of 41 (32nd), 20 of 40 (17th); Wins after trailing: 13 (1st), 8 (14th); Margin, first 5 minutes: -6 (30th), +8 (3rd); 1st-period goal margin: -26 (32nd), -10 (28th); Record in one-goal games: 14-2-3 (2nd), 11-8-5 (25th); Time spent leading: 22% (31st), 32% (24th); Record leading after 2: 12-0-2 (11th), 12-2-2 (29th); Empty-net goals allowed: 10 (25th), 4 (6th)."
+    ],
+    [
+     "out/preview/2026-12-28_SJS_at_WPG/cards/ladder_1.png",
+     "League rank of 32, San Jose then Winnipeg. Shots: 47.8% (24th), 46.7% (28th); Chances: 46.6% (28th), 47.8% (23rd); Best chances: 47.9% (22nd), 47.3% (24th); Goals: 43.8% (29th), 50.9% (17th); Power play: 23.7% (14th), 21.5% (19th); Penalty kill: 68.9% (30th), 76.2% (21st); Goals saved: -2.1 (20th), +12.5 (4th)."
+    ],
+    [
+     "out/preview/2026-12-28_SJS_at_WPG/cards/goalies_1.png",
+     "The goalies. Expected starters, not confirmed. Alex Nedeljkovic, San Jose: save percentage 0.885, -0.9 goals saved vs. expected (35th of 65), -6.2 over the last 10 games. Stuart Skinner, Winnipeg: save percentage 0.896, +5.5 goals saved vs. expected (17th of 65), +4.5 over the last 10 games."
+    ]
+   ]
+  }
+ ],
+ "built_utc": "2026-12-28T21:54:03.574451+00:00",
+ "status": "auto",
+ "needs_review": [],
+ "facts": {
+  "pick": "WPG 57%",
+  "finals": [
+   "3-2 6.0%",
+   "5-2 5.5%",
+   "2-3 5.4%"
+  ],
+  "model": "v3.1"
+ },
+ "copy": {
+  "day": "Mon Dec 28",
+  "when": "Tonight · 7:00 PM ET · Winnipeg",
+  "headline_card": "San Jose is 8-1-1 in its last 10 games",
+  "v2_pick_line": "The Sharks have won 5 straight and trail Winnipeg by 2 points. They allowed 2.8 goals a game in those 10, down from 3.63 for the season.",
+  "little_keys": [
+   "first_goal_pct",
+   "comeback_wins",
+   "first5_diff",
+   "p1_diff",
+   "one_goal",
+   "lead_pct",
+   "led_after_2",
+   "en_against"
+  ],
+  "v2_little_title": "San Jose scored first in just 12 of 41",
+  "v2_little_line": "The Sharks still lead the NHL with 13 wins after trailing. Winnipeg is +8 in the first 5 minutes. San Jose is -6.",
+  "v2_ladder_title": "San Jose has 53% of the chances lately",
+  "v2_ladder_line": "That's at 5-on-5 over the last 10 games. The Sharks rank 28th for the full season. Winnipeg has slipped to 45% in its last 10.",
+  "v2_goalies_title": "Skinner has outplayed Nedeljkovic lately",
+  "post": {
+   "text": "Sharks at Jets, 7:00 PM ET in Winnipeg. San Jose has won 5 straight and sits 2 points behind the Jets. The Sharks have a league-high 13 wins after trailing.",
+   "text_bsky": "Sharks at Jets, 7:00 PM ET in Winnipeg. San Jose has won 5 straight and sits 2 points behind the Jets. The Sharks have a league-high 13 wins after trailing."
+  },
+  "hashtags": "#TheFutureIsTeal #GoJetsGo",
+  "written_by": "claude-sonnet-5-6"
+ }
+}

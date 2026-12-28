@@ -223,3 +223,24 @@ def test_watch_runs_before_last_nights_standings_exist(monkeypatch):
     monkeypatch.setattr(T, "full_games", missing)
     games = watch.nhl_games(day)
     assert games and all(("x" in w) == bool(set(who.split(" at ")) & T.ALWAYS_FULL) for _, who, _, w in games)
+
+
+def test_the_daily_check_does_not_cry_wolf(tmp_path, monkeypatch):
+    """Dec 28 2026: cards Eric posts on X by hand, and the post watch going red over its own open issue, both read as problems."""
+    import datetime as dt, json, shutil, subprocess, sys
+    (tmp_path / "scripts").mkdir(); (tmp_path / "graphics/posted").mkdir(parents=True); (tmp_path / "bin").mkdir()
+    shutil.copy(ROOT / "scripts/content_check.py", tmp_path / "scripts")
+    now = dt.datetime.now(dt.timezone.utc).isoformat()
+    (tmp_path / "graphics/posted/promo-card.json").write_text(json.dumps({"x": "by hand (Eric)", "bluesky": "https://b", "updated_at": now}))
+    gh = tmp_path / "bin/gh"
+    gh.write_text(f"""#!{sys.executable}
+import sys
+if "/issues" in sys.argv[2]: print("- HELD: NFL recap A at B")
+else: print("Post watch\\tfailure\\t{now}\\tmain\\tschedule")
+""")
+    gh.chmod(0o755)
+    monkeypatch.setenv("PATH", f"{tmp_path / 'bin'}:/usr/bin:/bin")
+    r = subprocess.run([sys.executable, "-I", "scripts/content_check.py"], cwd=tmp_path, capture_output=True, text=True)
+    assert r.returncode == 1 and "HELD: NFL recap A at B" in r.stdout
+    assert "by hand" not in r.stdout and "note: workflow 'Post watch'" in r.stdout
+    assert " - workflow 'Post watch'" not in r.stdout

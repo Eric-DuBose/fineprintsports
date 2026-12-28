@@ -4,7 +4,8 @@
 Usage: python3 -I scripts/content_check.py [--hours 24]
 
 Looks at the last N hours and prints one line per problem, or "ALL OK" with counts. Exit code 0 = all OK, 1 = problems.
-Checks: every posted record in graphics/posted/ has a link on BOTH X and Bluesky (or is flagged broken / by hand);
+Checks: every posted record in graphics/posted/ has a link on BOTH X and Bluesky, unless that side is marked "by hand"
+(Eric posts it himself); a record flagged broken is a problem;
 the post watch (social/watch.py) has no open "Posts at risk or missing" issue, which is how a post that was never built shows up;
 a failed posting workflow is a PROBLEM only if it has not succeeded since (recovered failures are printed as notes).
 It cannot see images or the live posts; that stays a human spot check.
@@ -40,6 +41,7 @@ for f in sorted(glob.glob("graphics/posted/*.json")):
         raw = d.get(plat, "")
         vals = raw if isinstance(raw, list) else [raw]  # multi-post records store a list of links
         if plat == "x" and d.get("x_skipped"): continue   # left off X on purpose
+        if str(raw).startswith("by hand"): continue        # Eric posts this one himself (the Bluesky-only promo cards)
         if not vals or not all(str(v).startswith("http") for v in vals):
             problems.append(f"{desk} {n}: {plat} {'missing' if not raw else str(raw)[:60]}")
     if d.get("x_broken") or d.get("bluesky_broken"):
@@ -52,8 +54,10 @@ def gh(path, jq):
 
 
 # A post that was never built leaves no record above, so ask the post watch, which compares the schedule with what went out
+watch_open = False   # the watch run goes red on purpose while its issue is open
 try:
     for l in gh("issues?state=open&per_page=100", '.[]|select(.title=="Posts at risk or missing")|"post watch issue \\(.number):\\n\\(.body)"'):
+        watch_open = True
         problems.append(l.strip().lstrip("- "))
 except Exception as e:
     problems.append(f"could not read the post watch issue: {e}")
@@ -75,7 +79,8 @@ try:
         if fails:
             later_ok = any(k == "success" and c > fails[-1] for c, k in rs)
             msg = f"workflow '{name}': {len(fails)} failed run(s), last {fails[-1][:16]}Z, " + ("recovered since" if later_ok else "STILL FAILING")
-            (notes if later_ok else problems).append(msg)
+            expected = name.lower() == "post watch" and watch_open   # what it found is already listed above
+            (notes if later_ok or expected else problems).append(msg)
 except Exception as e:
     problems.append(f"could not read workflow runs: {e}")
 

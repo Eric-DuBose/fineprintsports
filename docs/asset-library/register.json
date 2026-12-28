@@ -1699,7 +1699,7 @@
   "state": "live, for you only",
   "owner": "NFL Live Picture",
   "what": "Where the playoffs stand if every score holds.",
-  "script": "nfl/live_picture.py"
+  "script": "nfl/live_picture.py, visual/phone/nfl_live_picture.py"
  },
  {
   "no": "G-097",
@@ -3064,7 +3064,7 @@
   "state": "on call",
   "owner": "NFL Desk Editor",
   "what": "Teams at 1% or better for the No. 1 pick and the path each one needs (Eric's layout, Dec 27 2026).",
-  "script": "visual/phone/nfl_week_end.py"
+  "script": "visual/phone/nfl_live_draft.py, visual/phone/nfl_week_end.py"
  },
  {
   "no": "G-108",

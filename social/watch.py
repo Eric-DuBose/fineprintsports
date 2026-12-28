@@ -212,6 +212,19 @@ def health(now):
     return out
 
 
+def graphic_holds(now):
+    """Posts the Copy Editor stopped for something wrong on the graphic (social/held.py), from the last two days."""
+    out = []
+    for f in sorted((ROOT / "graphics/posted/held").glob("*.json")):
+        r = read(f)
+        if not r.get("held_at") or r.get("release") or now - dt.datetime.fromisoformat(r["held_at"]) > dt.timedelta(hours=48): continue
+        d = posted(f.stem)
+        if d.get("x") or d.get("bluesky"): continue
+        out.append(f"HELD: {f.stem}, the Copy Editor stopped the graphic: {'; '.join(r.get('problems') or [])[:300]} "
+                   f"(to post it anyway, add \"release\": true to graphics/posted/held/{f.name})")
+    return out
+
+
 def scheduled(now):
     """Timed one-off posts (graphics/scheduled/<name>.json) that aren't out 40 minutes after their time."""
     out = []
@@ -229,7 +242,7 @@ def main(argv=None):
     now = dt.datetime.fromisoformat(a.now) if a.now else dt.datetime.now(UTC)
     today = now.astimezone(ET).date()
     out = []
-    for check in (lambda: health(now), lambda: previews(now, today), lambda: daily(now, today), lambda: nfl_cards(now, today), lambda: nfl_game_cards(now, today), lambda: recaps(now, today), lambda: scheduled(now)):
+    for check in (lambda: health(now), lambda: previews(now, today), lambda: daily(now, today), lambda: nfl_cards(now, today), lambda: nfl_game_cards(now, today), lambda: recaps(now, today), lambda: scheduled(now), lambda: graphic_holds(now)):
         try:
             out += check()
         except Exception as e:  # noqa: BLE001  one broken check never hides the others, and is itself reported

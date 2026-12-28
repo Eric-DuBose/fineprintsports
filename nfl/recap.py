@@ -1247,8 +1247,10 @@ facts = {**({"tie": True, "ties": TIES} if TIE else {}), "win": WIN, "lose": LOS
          "top_players": PLY.sort_values("imp", ascending=False)[["name", "team", "pos", "epa", "wpa", "imp"]].head(8).round(3).values.tolist(),
          "records": {t: rec(t) for t in (HOME, AWAY)}, "streaks": {t: streak_before(t) for t in (HOME, AWAY)}}
 import qc as QC
+_words = json.dumps([hero[:6], tp_cap, [s[1] for s in steps], STORY], default=str, ensure_ascii=False)
+_fum = [(fumbler(r)[0], getattr(r, "fumbled_1_team", None)) for r in kp.itertuples() if r.fumble_lost == 1 and r.interception != 1]
 facts["qc"] = QC.run(GID=GID, WIN=WIN, LOSE=LOSE, HOME=HOME, AWAY=AWAY, HS=HS, AS=AS, g=g, gp=gp, PLY=PLY, potg_id=potg_id, kp=kp,
-                     dr_labels=DR_LABELS, DW=DW, DTI=DTI, box=box, wp_series=ser, final_home_wp=ser[-1][1], edge=_edge, modeled=MF)
+                     dr_labels=DR_LABELS, DW=DW, DTI=DTI, box=box, wp_series=ser, final_home_wp=ser[-1][1], edge=_edge, modeled=MF, words=_words, fumbled=_fum)
 if PAGE: QC.page(facts["qc"], **PAGE)
 print(GID, "QC", "PASS" if facts["qc"]["pass"] else "FAIL", *facts["qc"]["fails"], *("warn: " + w for w in facts["qc"]["warns"]), sep="\n  ")
 facts["verdict"] = auto_head   # The Verdict line, computed

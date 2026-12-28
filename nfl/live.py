@@ -113,6 +113,7 @@ def next_post():
     """The oldest auto-built recap not yet posted (one per run, so a busy window posts ~10 minutes apart)."""
     sys.path.insert(0, str(ROOT.parent / "social"))
     from fresh import finished, pick
+    import held
     due = []
     for c in sorted(GFX.glob("*/*.json")):
         cap = json.loads(c.read_text())
@@ -124,6 +125,8 @@ def next_post():
         if cap.get("status") != "auto" or finished(done, c.parent.name):
             continue   # a recap missing one platform stays due (X only while it's current): post.py fills the missing one
         if dt.date.fromisoformat(c.parent.name) < dt.date.today() - dt.timedelta(days=3):
+            continue
+        if held.blocked(f"nfl-{c.stem}", c.parent / str(cap.get("png"))):   # held for its graphic: let the next game go
             continue
         due.append((bool(done), c.parent.name, c.stem))  # never-posted first; pick() also gives the others turns
     print("{2} {1}".format(*pick(due)) if due else "")

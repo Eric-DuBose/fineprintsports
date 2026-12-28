@@ -5,13 +5,22 @@ Warnings are logged but do not block.  Methods: methods/nfl-recap-qc.md
 Every check is something that would be embarrassing in public, e.g. a Player of the Game from the losing side or
 with negative EPA (Week 13, CeeDee Lamb).
 """
+import pathlib, sys
 import numpy as np, pandas as pd
+sys.path.append(str(pathlib.Path(__file__).resolve().parent.parent / "social"))
+import claims   # noqa: E402
 
 
 def run(*, GID, WIN, LOSE, HOME, AWAY, HS, AS, g, gp, PLY, potg_id, kp, dr_labels, DW, DTI, box, wp_series, final_home_wp,
-        edge=None, modeled=None):
+        edge=None, modeled=None, words="", fumbled=()):
     fails, warns = [], []
     F = fails.append; W = warns.append
+
+    # 0. claims: what the page says, against the game (social/claims.py)
+    if HS != AS:
+        lead = (g.total_home_score - g.total_away_score) * (1 if WIN == HOME else -1)
+        fails += claims.never_trailed(words, lead.dropna().tolist())
+    fails += claims.fumbles(fumbled)
 
     # 1. score: header score = play-by-play running score at the end
     last = g.dropna(subset=["total_home_score"]).iloc[-1]

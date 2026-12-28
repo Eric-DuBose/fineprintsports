@@ -69,19 +69,25 @@ HEADLINES = {"standings": lambda d: f"NHL standings through {(d - dt.timedelta(d
 def copy_edit(text, label, cap, png, kind, text_bsky=None, date=None, keep_on_fail=False):
     """The Copy Editor gate (social/copyedit.py), then the mechanical gate. Returns (x_text, bsky_text, report).
     Exits (nothing posted) when the editor holds the post or no safe caption is left."""
-    import copycheck, copyedit
+    import copycheck, copyedit, held
     original = text
     headline = cap.get("headline") or (HEADLINES[kind](dt.date.fromisoformat(date)) if kind in HEADLINES and date else None)
     if cap.get("copy_approved"):  # Eric approved these exact words in chat: mechanical checks only
         log(f"[copy-editor] {label}: skipped, words approved by {cap['copy_approved']}")
         rep = {"verdict": "APPROVED", "before": text, "after": text, "problems": []}
     else:
-        new, rep = copyedit.edit(text, kind, cap.get("facts"), cap.get("alt", ""), png, headline, cap.get("plain"))
+        stop = held.blocked(label, png)
+        if stop:   # already held for this exact image: no second paid look, and nothing posts until it changes or is released
+            sys.exit(f"[copy-editor] {label}: still HELD for the graphic ({'; '.join(stop['problems'])}). Release: {held.path(label).relative_to(held.ROOT)}")
+        new, rep = copyedit.edit(text, kind, cap.get("facts"), cap.get("alt", ""), None if held.released(label, png) else png,
+                                 headline, cap.get("plain"))
         log(copyedit.show(rep))
         if keep_on_fail and rep.get("verdict") in ("FAIL", "UNCHECKED") and not copycheck.problems(text):   # editor down or couldn't improve it: the checked original stands
             log(f"[copy-editor] {label}: no better version; posting the checked original")
             new = text
         if new is None:
+            if rep.get("graphic_errors"):
+                held.hold(label, png, rep["graphic_errors"])
             sys.exit(f"[copy-editor] {label}: HELD ({'; '.join(rep['problems'])}). Nothing posted.")
         if text_bsky:  # Bluesky carries the same story with its own head/foot
             h, story, _ = copyedit.split(new)

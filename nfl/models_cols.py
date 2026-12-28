@@ -1,5 +1,5 @@
 """Play-by-play columns the house models read."""
-COLS = ["game_id","play_id","season","week","home_team","away_team","posteam","defteam","game_half","qtr","down","ydstogo",
+COLS = ["game_id","play_id","season","week","game_date","home_team","away_team","posteam","defteam","game_half","qtr","down","ydstogo",
         "yardline_100","goal_to_go","half_seconds_remaining","game_seconds_remaining","posteam_timeouts_remaining",
         "defteam_timeouts_remaining","play_type","touchdown","td_team","field_goal_result","kick_distance","safety",
         "score_differential","ep","wp","wpa","vegas_wp","vegas_home_wp","vegas_home_wpa","home_wp_post","epa","success","pass","rush","qb_kneel","qb_spike",

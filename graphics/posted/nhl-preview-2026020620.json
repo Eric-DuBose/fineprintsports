@@ -1,0 +1,22 @@
+{
+  "bluesky": [
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5r5xfycgk2v"
+  ],
+  "bsky_refs": [
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n5r5xfycgk2v",
+      "cid": "bafyreieoke5zi2updmg7bk45pjzyr5rg422gjkkcazj42e3mnqdwv2fbeq"
+    }
+  ],
+  "bluesky_done": true,
+  "updated_at": "2026-12-28T22:13:12.812174+00:00",
+  "copy_editor": [
+    {
+      "verdict": "PASS",
+      "problems": [],
+      "before": "Red Wings at Sabres, 7 PM ET in Buffalo. The Sabres have won their last 5, scoring at least 4 goals each time. Detroit is 12 points back and lost 3-1 in Nashville last time out.\n#LGRW #Sabrehood #NHL",
+      "after": "Red Wings at Sabres, 7 PM ET in Buffalo. The Sabres have won their last 5, scoring at least 4 goals each time. Detroit is 12 points back and lost 3-1 in Nashville last time out.\n#LGRW #Sabrehood #NHL",
+      "model": "claude-sonnet-5-6"
+    }
+  ]
+}

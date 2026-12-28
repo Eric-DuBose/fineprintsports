@@ -1,0 +1,130 @@
+{
+ "text": "76ers 119, Clippers 117\n\nThe 76ers had a 27% chance with 7:06 left in the fourth. Tyrese Maxey finished with 39 points and 8 assists.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #MadeForThis #ClipperNation",
+ "alt": "The Fine Print NBA recap: 76ers 119, Clippers 117. Win-chance chart with the biggest swings, how rare the game was this season, how often each team wins with average shooting, how rare the game was, a court map of where the points came from, and each team's rotation. The 76ers trailed by 5 with 7:06 left in the fourth, when their chance was 27%. Joel Embiid's two free throws with 9.5 seconds left made it 119-114, and Brook Lopez's three at 2.0 closed it to 119-117.",
+ "gotn": false,
+ "facts": {
+  "game": "401910205",
+  "date": "2026-12-27",
+  "score": {
+   "LAC": 117,
+   "PHI": 119
+  },
+  "pregame_home": 0.31,
+  "pregame_margin_home": -6,
+  "pregame_injuries": {
+   "LAC": [
+    [
+     "Darius Garland",
+     "day-to-day",
+     1
+    ],
+    [
+     "Isaiah Jackson",
+     "out",
+     1
+    ]
+   ],
+   "PHI": [
+    [
+     "Joel Embiid",
+     "out",
+     3
+    ]
+   ]
+  },
+  "low": [
+   0.2749839164362794,
+   "Q4 7:06",
+   5
+  ],
+  "four_factors": {
+   "efg": 9.106305094748237,
+   "tovr": -6.034169438623295,
+   "orbr": -1.6545579285605734,
+   "ftr": -0.6422768807524255
+  },
+  "fine_print_margin": {
+   "team": "LAC",
+   "points": 8.3
+  },
+  "luck3": {
+   "LAC": 10.945497089373355,
+   "PHI": 13.277508275311039
+  },
+  "luckft": {
+   "LAC": -1.6830391118982462,
+   "PHI": 1.8388672906735213
+  },
+  "win": "PHI",
+  "lose": "LAC",
+  "how_rare": {
+   "p_low": "76ers down 5 with 7:06 left in the fourth. Biggest deficit: 11, in the first.",
+   "p_late": "1 lead change in the last 5 minutes. 76ers ahead for good with 4:42 left in the fourth.",
+   "p_big": "Joel Embiid's two with 6:36 left in the fourth. 76ers: 28% to 41%.",
+   "p_swing": "12 lead changes and 6 ties. 76ers led for 32 of 48 minutes."
+  },
+  "nick": {
+   "LAC": "Clippers",
+   "PHI": "76ers"
+  },
+  "gotn": false,
+  "records": {
+   "LAC": "6-25",
+   "PHI": "21-11"
+  },
+  "line_scores": {
+   "LAC": "30|28|27|32",
+   "PHI": "34|27|28|30"
+  },
+  "biggest_runs": [
+   "19-0 PHI Q1 2:54 to Q2 11:25",
+   "11-0 LAC Q4 10:00 to Q4 7:06",
+   "8-0 LAC Q1 9:02 to Q1 8:00"
+  ],
+  "cold_spells": {
+   "LAC": [
+    6,
+    "Q1 2:31",
+    "Q2 11:30"
+   ],
+   "PHI": [
+    5,
+    "Q4 9:15",
+    "Q4 6:38"
+   ]
+  },
+  "expected_points": {
+   "LAC": 113.0,
+   "PHI": 104.8
+  },
+  "rarity_top_pct": {
+   "p_low": 39.4,
+   "p_late": 23.8,
+   "p_big": 25.5,
+   "p_swing": 12.8
+  },
+  "deck": "The 76ers trailed by 5 with 7:06 left in the fourth, when their chance was 27%. Joel Embiid's two free throws with 9.5 seconds left made it 119-114, and Brook Lopez's three at 2.0 closed it to 119-117.",
+  "kicker": "Maxey's 39 points rallied the 76ers from 5 down"
+ },
+ "headline": "76ers 119, Clippers 117",
+ "png": "NBA Recap PHI at LAC.png",
+ "status": "auto",
+ "cards": [
+  {
+   "png": "cards/401910205_1.png",
+   "alt": "76ers 119, Clippers 117. The 76ers trailed by 5 with 7:06 left in the fourth, when their chance was 27%. Joel Embiid's two free throws with 9.5 seconds left made it 119-114, and Brook Lopez's three at 2.0 closed it to 119-117. Win chance by minute, 76ers low 27%. Deserved to win: 70% Clippers, if both teams shot at average rates. Expected: Clippers by 8. Final: 76ers by 2. Best games: Tyrese Maxey 39 pts, 5 reb, 8 ast; Brook Lopez 21 pts, 9 reb, 2 ast."
+  },
+  {
+   "png": "cards/401910205_2.png",
+   "alt": "76ers 119, Clippers 117. Court map of where the points came from. 76ers: at the rim 18, other twos 30, corner threes 12, other threes 45, free throws 14. Clippers: at the rim 26, other twos 14, corner threes 24, other threes 36, free throws 17."
+  },
+  {
+   "png": "cards/401910205_3.png",
+   "alt": "76ers 119, Clippers 117. The four biggest swings, with the 76ers win chance before and after: Q4 6:36, Joel Embiid makes a two point shot, 28% to 41%; Q4 5:01, Kobe Sanders makes a 25-foot three, 59% to 46%; Q4 4:42, Tyrese Maxey makes a 28-foot three step back jumpshot, 46% to 59%; Q4 4:21, Tyrese Maxey makes a 25-foot running jumper, 66% to 78%."
+  },
+  {
+   "png": "cards/401910205_4.png",
+   "alt": "76ers 119, Clippers 117. Deserved to win: 70% Clippers, if both teams shot at average rates. Expected: Clippers by 8. Final: 76ers by 2. Expected points: 76ers 105, Clippers 113. 10-point shooting swing to the 76ers, bigger than in 55% of games."
+  }
+ ]
+}

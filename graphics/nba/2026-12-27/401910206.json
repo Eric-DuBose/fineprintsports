@@ -1,0 +1,125 @@
+{
+ "text": "Game of the Night\n\nLakers 110, Grizzlies 98\n\nThe Lakers had a 20% chance with 11:13 left in the third quarter. Austin Reaves finished with 40 points and 9 assists.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #LakeShow #GrindCity",
+ "alt": "The Fine Print NBA recap: Lakers 110, Grizzlies 98. Win-chance chart with the biggest swings, how rare the game was this season, how often each team wins with average shooting, how rare the game was, a court map of where the points came from, and each team's rotation. Down 10 with 11:13 left in the third, the Lakers outscored Memphis 36-16 in that quarter. Austin Reaves scored 40 with 9 assists, and Los Angeles won 110-98.",
+ "gotn": true,
+ "facts": {
+  "game": "401910206",
+  "date": "2026-12-27",
+  "score": {
+   "LAL": 110,
+   "MEM": 98
+  },
+  "pregame_home": 0.52,
+  "pregame_margin_home": 1,
+  "pregame_injuries": {
+   "LAL": [
+    [
+     "Luka Doncic",
+     "day-to-day",
+     3
+    ]
+   ],
+   "MEM": [
+    [
+     "Ty Jerome",
+     "out",
+     1
+    ]
+   ]
+  },
+  "low": [
+   0.20331839297157717,
+   "Q3 11:13",
+   -10
+  ],
+  "four_factors": {
+   "efg": 11.08164077381458,
+   "tovr": 2.3747993475393296,
+   "orbr": -0.3866010280998725,
+   "ftr": -1.4639519573794655
+  },
+  "fine_print_margin": {
+   "team": "LAL",
+   "points": 2.5
+  },
+  "luck3": {
+   "LAL": 0.6095194612487127,
+   "MEM": -10.324078301563748
+  },
+  "luckft": {
+   "LAL": 0.04450189724646236,
+   "MEM": -0.07686997418590735
+  },
+  "win": "LAL",
+  "lose": "MEM",
+  "how_rare": {
+   "p_low": "Lakers down 10 with 11:13 left in the third, their biggest deficit.",
+   "p_late": "Lakers up 12 with 5:00 left. Grizzlies got no closer than 8.",
+   "p_big": "Jaylen Wells's 23‑foot step back three with 5:13 left in the second. Lakers: 41% to 27%.",
+   "p_swing": "5 lead changes and 4 ties. Lakers led for 21 of 48 minutes."
+  },
+  "nick": {
+   "LAL": "Lakers",
+   "MEM": "Grizzlies"
+  },
+  "gotn": true,
+  "records": {
+   "LAL": "24-8",
+   "MEM": "22-12"
+  },
+  "line_scores": {
+   "LAL": "25|24|36|25",
+   "MEM": "30|27|16|25"
+  },
+  "biggest_runs": [
+   "14-0 LAL Q3 8:41 to Q3 6:35",
+   "9-0 MEM Q1 0:30 to Q2 11:06",
+   "8-0 LAL Q3 6:08 to Q3 4:41"
+  ],
+  "cold_spells": {
+   "LAL": [
+    3,
+    "Q1 2:40",
+    "Q1 1:38"
+   ],
+   "MEM": [
+    6,
+    "Q1 5:05",
+    "Q1 3:01"
+   ]
+  },
+  "expected_points": {
+   "LAL": 105.5,
+   "MEM": 103.0
+  },
+  "rarity_top_pct": {
+   "p_low": 28.9,
+   "p_late": 58.2,
+   "p_big": 23.1,
+   "p_swing": 46.9
+  },
+  "deck": "Down 10 with 11:13 left in the third, the Lakers outscored Memphis 36-16 in that quarter. Austin Reaves scored 40 with 9 assists, and Los Angeles won 110-98.",
+  "kicker": "Lakers erased a 10-point deficit in the third"
+ },
+ "headline": "Lakers 110, Grizzlies 98",
+ "png": "NBA Recap MEM at LAL.png",
+ "status": "auto",
+ "cards": [
+  {
+   "png": "cards/401910206_1.png",
+   "alt": "Lakers 110, Grizzlies 98. Down 10 with 11:13 left in the third, the Lakers outscored Memphis 36-16 in that quarter. Austin Reaves scored 40 with 9 assists, and Los Angeles won 110-98. Win chance by minute, Lakers low 20%. Deserved to win: 55% Lakers, if both teams shot at average rates. Expected: Lakers by 3. Final: Lakers by 12. Best games: Austin Reaves 40 pts, 3 reb, 9 ast; Quentin Grimes 23 pts, 3 reb, 5 ast."
+  },
+  {
+   "png": "cards/401910206_2.png",
+   "alt": "Lakers 110, Grizzlies 98. Court map of where the points came from. Lakers: at the rim 30, other twos 22, corner threes 12, other threes 27, free throws 19. Grizzlies: at the rim 26, other twos 22, corner threes 15, other threes 12, free throws 23."
+  },
+  {
+   "png": "cards/401910206_3.png",
+   "alt": "Lakers 110, Grizzlies 98. The four biggest swings, with the Lakers win chance before and after: Q2 5:13, Jaylen Wells makes a 23-foot three step back jumpshot, 41% to 27%; Q3 9:01, Cedric Coward makes a 23-foot three, 39% to 32%; Q3 8:41, Austin Reaves makes a 26-foot three step back jumpshot, 32% to 39%; Q3 6:45, Matisse Thybulle makes a 24-foot three, 57% to 71%."
+  },
+  {
+   "png": "cards/401910206_4.png",
+   "alt": "Lakers 110, Grizzlies 98. Deserved to win: 55% Lakers, if both teams shot at average rates. Expected: Lakers by 3. Final: Lakers by 12. Expected points: Lakers 106, Grizzlies 103. 9-point shooting swing to the Lakers, bigger than in 51% of games."
+  }
+ ]
+}

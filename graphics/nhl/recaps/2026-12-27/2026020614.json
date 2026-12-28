@@ -1,0 +1,137 @@
+{
+ "text": "Game of the Night: Rangers 4, Blues 2\n\nSt. Louis never led and still outshot New York 29-19. Our model says the Blues had the better chances. Every shot is in order in the graphic.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #NYR #STLBlues",
+ "text_bsky": "Game of the Night: Rangers 4, Blues 2\n\nSt. Louis never led and still outshot New York 29-19. Our model says the Blues had the better chances. Every shot is in order in the graphic.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #NYR #STLBlues",
+ "alt": "Graphic for Rangers 4, Blues 2. Shows the final score, St. Louis win chance after each goal (36% after the first, 0% after the last), Deserve to Win at St. Louis 80.5% and New York 19.5%, with a grid of simulated scores. Also a rink map, team chances table, every shot in order, three stars (Lafrenière, Miller, Zibanejad), and goalies: Korpisalo 27 saves on 29 shots, Hofer 15 on 18.",
+ "game_id": "2026020614",
+ "png": "2026020614.png",
+ "facts": {
+  "game_id": 2026020614,
+  "final": "Rangers 4, Blues 2",
+  "winner": "New York",
+  "loser": "St. Louis",
+  "home": "St. Louis",
+  "away": "New York",
+  "game_of_the_night": true,
+  "records_after": {
+   "New York": "20-16-3, 43 pts",
+   "St. Louis": "21-15-4, 46 pts"
+  },
+  "shots_on_goal": {
+   "New York": 19,
+   "St. Louis": 29
+  },
+  "unblocked_shots": {
+   "New York": 34,
+   "St. Louis": 47
+  },
+  "xg_no_empty_net": {
+   "New York": 1.51,
+   "St. Louis": 3.2
+  },
+  "empty_net_goals": {
+   "New York": 1,
+   "St. Louis": 0
+  },
+  "story_on_graphic": {
+   "headline": "The Rangers never trailed and led for 50 minutes",
+   "sentence": "The Blues had the better chances, 3.20 xG to 1.51, but the Rangers scored four times on just 19 shots."
+  },
+  "xg_5v5": {
+   "New York": 1.28,
+   "St. Louis": 2.28
+  },
+  "deserve_to_win_pct": {
+   "New York": 19.5,
+   "St. Louis": 80.5
+  },
+  "pregame_win_chance_pct": {
+   "New York": 47,
+   "St. Louis": 53
+  },
+  "loser_never_topped_its_pregame_win_chance_pct": 53,
+  "win_chance_after_each_goal_home_pct": [
+   36,
+   21,
+   33,
+   16,
+   21,
+   0
+  ],
+  "offensive_zone_time_pct": {
+   "New York": 38,
+   "St. Louis": 62
+  },
+  "faceoffs_won": {
+   "New York": 35,
+   "St. Louis": 23
+  },
+  "faceoff_impact_win_chance_points_to_away": 3.4,
+  "power_plays_goals": {
+   "New York": "1 (0)",
+   "St. Louis": "1 (0)"
+  },
+  "goalies": {
+   "STL": [
+    {
+     "name": "J. Hofer",
+     "saves": 15,
+     "shots": 18,
+     "gsax": -1.49,
+     "pctile_vs_nhl_starts": 15
+    }
+   ],
+   "NYR": [
+    {
+     "name": "J. Korpisalo",
+     "saves": 27,
+     "shots": 29,
+     "gsax": 1.2,
+     "pctile_vs_nhl_starts": 78
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Alexis Lafrenière",
+    "team": "NYR",
+    "game_score": 1.82,
+    "line": "1 goal, 1 assist, 0.22 individual xG, 3 shots"
+   },
+   {
+    "name": "J.T. Miller",
+    "team": "NYR",
+    "game_score": 1.8,
+    "line": "1 goal, 1 assist, 0.98 individual xG, 1 shot"
+   },
+   {
+    "name": "Mika Zibanejad",
+    "team": "NYR",
+    "game_score": 1.59,
+    "line": "2 assists, 0.55 individual xG, 3 shots"
+   }
+  ]
+ },
+ "headline": "Game of the Night: Rangers 4, Blues 2",
+ "pregame_source": "card",
+ "gotn": true,
+ "status": "auto",
+ "copy": "claude",
+ "cards": [
+  {
+   "png": "cards/2026020614_1.png",
+   "alt": "Rangers 4, Blues 2. Deserve to win: Blues, 80%, with every shot replayed at its chance of going in. Grid of how often each score came up."
+  },
+  {
+   "png": "cards/2026020614_2.png",
+   "alt": "Rangers 4, Blues 2. Rink map of every goal and big chance. Goals: Morrow (Rangers), 1st 10:08, 68 feet, 1% chance; Dorofeyev (Rangers), 1st 14:57, 6 feet, 28% chance; Kaskimaki (Blues), 2nd 4:04, 42 feet, 3% chance; Lafrenière (Rangers), 2nd 10:52, 43 feet, 5% chance; Suter (Blues), 3rd 8:56, 5 feet, 10% chance; Miller (EN) (Rangers), 3rd 19:50, 32 feet, 90% chance."
+  },
+  {
+   "png": "cards/2026020614_3.png",
+   "alt": "Rangers 4, Blues 2. The chances, Rangers then Blues: xG (5-on-5) 1.28 to 2.28; xG (all) 1.51 to 3.20; Offensive zone 38.0% to 62.0%; Time in the lead 49:52 to 0:00; Best chances 2 to 5; Inner-slot shots 7 to 12; Power-play goals 0 for 1 to 0 for 1; Power-play xG 0.18 to 0.92; xG off faceoffs 0.21 to 0.01; Faceoffs won 35 (60%) to 23 (40%); Faceoff impact +3.4% to −3.4%."
+  },
+  {
+   "png": "cards/2026020614_4.png",
+   "alt": "Rangers 4, Blues 2. Every unblocked shot in order by period: Rangers 34, Blues 47, with goals, best chances and power plays marked, and the score and win chance after each goal."
+  }
+ ]
+}

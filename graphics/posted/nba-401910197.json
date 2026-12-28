@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2137365540712943675",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5ozn5t4pp2j",
+  "updated_at": "2026-12-28T01:50:34.340212+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "The story never says Charlotte was behind or came back, so a casual fan doesn't get why the 2% matters. It now leads with the 22-point deficit.",
+      "\"A 2% chance\" didn't say a chance of what. It now says \"to win\".",
+      "Outside the story: the alt text says \"how rare the game was\" twice. The writer should remove one."
+    ],
+    "before": "Hornets 129, Heat 123\n\nOur model gave Charlotte a 2% chance with 6:18 left in the second quarter. Brandon Miller finished with 33 points.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #HiveMentality #HeatNation",
+    "after": "Hornets 129, Heat 123\n\nCharlotte was down 22 in the second quarter, and our model gave it a 2% chance to win. Brandon Miller scored 33 in the comeback.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #HiveMentality #HeatNation",
+    "model": "claude-sonnet-5-6"
+  }
+}

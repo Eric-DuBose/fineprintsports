@@ -1,0 +1,15 @@
+{
+  "x": "https://x.com/i/status/2137371582750134724",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5p2y2rvn62d",
+  "updated_at": "2026-12-28T02:14:33.832210+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Brunson's 7 assists aren't in the facts, the alt text or the graphic, so they can't be checked. Cut them.",
+      "\"Had a 37% chance\" doesn't say the chance was to win or that the Knicks were behind. Added both."
+    ],
+    "before": "Knicks 115, Nets 106\n\nThe Knicks had a 37% chance with 9:41 left in the third. Jalen Brunson finished with 27 points and 7 assists.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #NewYorkForever #NetsWorld",
+    "after": "Knicks 115, Nets 106\n\nThe Knicks trailed by 7 in the third quarter, with a 37% chance to win. Jalen Brunson finished with 27 points.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #NewYorkForever #NetsWorld",
+    "model": "claude-sonnet-5-6"
+  }
+}

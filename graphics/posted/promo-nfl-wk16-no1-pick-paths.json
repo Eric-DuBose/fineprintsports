@@ -1,0 +1,16 @@
+{
+  "x": "by hand (Eric)",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5pd5tjs772l",
+  "updated_at": "2026-12-28T04:40:57.403895+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "\"Only if they lose out and Miami beats the Bills and Patriots\" reads as though both teams losing out is enough for either one. The Chargers also need the Titans to win at least once, because the Titans pick first if both lose out. The rewrite keeps the condition both teams share: Miami has to win both games.",
+      "Alt text, for the writer: \"one loss to the Bills or Patriots settles it, or the Titans and Chargers each win again\" drops the condition that Miami wins both. Suggested: \"one loss to the Bills or Patriots settles it. If they win both, they still pick first if the Titans and Chargers each win again.\"",
+      "Hashtags, for the writer: check #Titans against the official team tag, which may be #TitanUp."
+    ],
+    "before": "The Dolphins are one loss from the No. 1 pick. The Titans and Chargers can still get it, but only if they lose out and Miami beats the Bills and Patriots. Our odds for Miami: 98%.\n\n#NFL #FinsUp #Titans #BoltUp",
+    "after": "The Dolphins are one loss from the No. 1 pick. The Titans and Chargers only have a shot if Miami beats both the Bills and Patriots. Our model gives Miami a 98% chance.\n\n#NFL #FinsUp #Titans #BoltUp",
+    "model": "claude-sonnet-5-6"
+  }
+}

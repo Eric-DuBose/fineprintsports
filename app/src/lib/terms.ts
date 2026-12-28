@@ -31,6 +31,12 @@ const notes = {
     limit: "Football splits each play between the player and his teammates. Basketball credits the players named in the play-by-play, so most good defense goes unseen." },
   gsax: { title: "Goals saved above expected", what: "Expected goals on the shots a goalie faced, minus the goals he let in. Plus two means two fewer than an average goalie would have allowed." },
   gs: { title: "Game Score", what: "One number for a night's work: goals, assists, shots, blocks, penalties, faceoffs and goals on the ice, each with a published weight." },
+  fantasy: { title: "Deserved points", what: "Ten points for every goal a player's own chances were worth. A tap-in the goalie robs still pays about four. A lucky goal from the blue line pays a fraction of a point.",
+    how: "Actual goals never count. Over the last three seasons, the lineup with the best projections beat a random good lineup on 86% of nights scored this way, and on 71% when only goals counted. Knowing the players matters more here.",
+    limit: "Passing isn't counted yet, because public data doesn't record the pass before a shot unless it leads to a goal. Goalies are left out because one night of saves would swamp six skaters." },
+  builder: { title: "How your model works", what: "You say how much each stat counts against the others. Your phone adds them up for both teams, then sets home ice and how bold to be from three practice seasons.",
+    how: "Every stat is what was known before that game. The goalies and lineups are the ones that played. Our model is graded on the same games, using only earlier dates each time.",
+    limit: "The practice seasons are open book, so doing well there proves little. The exam season and this season are the honest tests. Retake the exam enough times and you'll pass by luck." },
   rank: { title: "Number, rank, trend", what: "Every team number comes with its place in the league and its last 10 games (last 4 in football). The arrow says whether the recent stretch is better or worse than the season." },
 } satisfies Record<string, Note>;
 export type TermKey = keyof typeof notes;

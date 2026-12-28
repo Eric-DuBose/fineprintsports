@@ -1,0 +1,14 @@
+{
+  "x": "https://x.com/i/status/2137391881575453036",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5p7icopmx23",
+  "updated_at": "2026-12-28T03:35:13.950431+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "\"Then\" says Varlamov stopped 30 of 31 shots after Ottawa's first-period peak. That is his full-game line, and the one goal he allowed came before the peak. Removed \"then\"."
+    ],
+    "before": "Islanders 2, Senators 1\n\nOttawa's win chance hit 80% in the first period. Semyon Varlamov then stopped 30 of 31 shots. Open it to see every swing.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #GoSensGo #Isles",
+    "after": "Islanders 2, Senators 1\n\nOttawa's win chance hit 80% in the first period. Semyon Varlamov stopped 30 of 31 shots. Open it to see every swing.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #GoSensGo #Isles",
+    "model": "claude-sonnet-5-6"
+  }
+}

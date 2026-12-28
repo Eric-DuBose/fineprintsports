@@ -32,7 +32,7 @@ plural = lambda n, w: f"{n} {w}{'' if n == 1 else 's'}"
 STAT = {"gsae": ("Goals saved above expected", "Goals saved<br>above exp.", signed), "svp": ("Save percentage", "Save %", pct3),
         "hqsv": ("Save % on the best chances", "Save % on<br>best chances", pct3), "strong": ("Starts better than expected", "Starts better<br>than expected", share),
         "p": ("Points", "Points", whole), "g": ("Goals", "Goals", whole), "a": ("Assists", "Assists", whole), "ixg": ("Expected goals", "Expected<br>goals", lambda v: f"{v:.1f}"),
-        "p60": ("Points per 60 minutes", "Points<br>per 60", lambda v: f"{v:.2f}"), "toi": ("Ice time", "Ice time", lambda v: f"{int(v)}:{int(v % 1 * 60):02d}"),
+        "p60": ("Points per 60 minutes", "Points<br>per 60", lambda v: f"{v:.2f}"), "toi": ("Ice time", "Ice time", lambda v: "%d:%02d" % divmod(round(v * 60), 60)),
         "fin": ("Goals above expected", "Goals above<br>expected", signed),
         "xga60": ("Expected goals against per 60", "Expected goals<br>against per 60", lambda v: "–" if math.isnan(v) else f"{v:.2f}"), "xgs": ("Share of expected goals", "Share of<br>expected goals", share)}
 
@@ -169,12 +169,12 @@ def spot(F):
         o += f'<div><div class="k">What he is worth</div><b>{w["printed"]}</b><div class="t">{sub}</div></div>'
     head = "What we think he gets"
     if left:
-        if left[0]["worth"] is None: return ""                                 # goalies: no dollar worth yet
-        near = left[:4]; n = len(near); paid = "" if any(y["paid"] is None for y in near) else f', paid {money(round(sum(y["paid"] for y in near) / n, 2))}'    # this season and three more: as far as aging has been tested
-        if paid: o += f'<div><div class="k">Average surplus{", first 4 years" if len(left) > 4 else ""}</div><b>{over(sum(y["worth"] - y["paid"] for y in near) / n)}</b><div class="t">worth ${sum(y["worth"] for y in near) / n:.1f}M{paid}</div></div>'
+        if left[0]["worth"] is None: return ""
+        near = [y for y in left[:4] if y["worth"] is not None]; n = len(near); paid = "" if any(y["paid"] is None for y in near) else f', paid {money(round(sum(y["paid"] for y in near) / n, 2))}'    # this season and three more: as far as aging has been tested
+        if paid: o += f'<div><div class="k">Average surplus{f", first {n} years" if len(left) > n else ""}</div><b>{over(sum(y["worth"] - y["paid"] for y in near) / n)}</b><div class="t">worth ${sum(y["worth"] for y in near) / n:.1f}M{paid}</div></div>'
     elif gone(m): o += f'<div><div class="k">{head}</div><b class="out">Likely out of the NHL</b><div class="t">{max(m["still"], .01):.0%} chance he plays at {int(m["age"])}</div></div>'
     else: o += f'<div><div class="k">{head}</div><b>{m["years"]} x ${m["aav"]:.{1 if F.get("goalie") else 2}f}M</b><div class="t">{m["start"]} to {m["start"] + m["years"]}{f", {m['still']:.0%} chance he plays" if m.get("still", 1) < UNSURE else f", {m['share']:.1%} of cap"}</div></div>'
-    return f'<div class="spot{" wide" if "the most a" in o or "the least a" in o or "chance" in o or "first 4" in o else ""}">{o}</div>'
+    return f'<div class="spot{" wide" if "the most a" in o or "the least a" in o or "chance" in o or ", first " in o else ""}">{o}</div>'
 
 
 def rest(F):
@@ -183,9 +183,9 @@ def rest(F):
     if not left or left[0]["share"] is None and left[0]["worth"] is None: return ""
     n = len(left); w = (80 if n > 7 else 78) / max(n, 4); pad = "<td></td>" * (4 - n)          # two or three years keep the same columns as four
     cell = lambda v, y: f"{v}<i>{y:.1%}</i>"; row = lambda k, vs, cls="": f'<tr class="{cls}"><td>{k}</td>' + "".join(f"<td>{v}</td>" for v in vs) + pad + "</tr>"; o = ""
-    if left[0]["worth"] is not None: o += row("Worth", [cell(f'${y["worth"]:.1f}M', y["worth"] / y["cap"]) for y in left])
+    if left[0]["worth"] is not None: o += row("Worth", [cell(f'${y["worth"]:.1f}M', y["worth"] / y["cap"]) if y["worth"] is not None else "–" for y in left])
     if left[0]["share"] is not None: o += row("Paid", [cell(money(y["paid"]) if n < 8 else f'${y["paid"]:.1f}M', y["share"]) for y in left])
-    if left[0]["worth"] is not None and left[0]["share"] is not None: o += row("Surplus", [over(y["worth"] - y["paid"]) for y in left], "plus")
+    if left[0]["worth"] is not None and left[0]["share"] is not None: o += row("Surplus", [over(y["worth"] - y["paid"]) if y["worth"] is not None else "–" for y in left], "plus")
     return f'<table class="like left{" many" if n > 7 else ""}"><tr><th>Years left on his deal</th>' + "".join(f'<th style="width:{w:.2f}%">{CF.season_name(y["season"] * 10000 + y["season"] + 1)}</th>' for y in left) + pad.replace("td", "th") + f"</tr>{o}</table>"
 
 
@@ -195,7 +195,7 @@ def likes(F):
     if not c: return ""
     none = lambda t: f'<i class="none">{t}</i>'; G = F["goalie"]
     rows = [("Contract", [f'{x["deal"]["years"]} x {money(x["deal"]["aav"])}<i>{x["deal"]["share"]:.1%}{" of cap" if x["deal"]["start"] <= CF.CUR // 10000 else f" in {x['deal']['start']}"}</i>' if x["deal"] else none("no deal on file") for x in c])]
-    if not G: rows.append(("Worth", [f'{x["worth"]}<i>{x["worth_share"]:.1%} of cap</i>' if x["worth"] else none("no games this season") for x in c]))
+    rows.append(("Worth", [f'{x["worth"]}<i>{x["worth_share"]:.1%} of cap</i>' if x["worth"] else none("no games this season") for x in c]))
     rows.append(("Expires", [x["deal"]["end"] if x["deal"] else none("–") for x in c]))
     o = '<tr><th>Players most like him</th>' + "".join(f'<th>{html.escape(x["name"].split(" ", 1)[-1])}</th>' for x in c) + "</tr>"
     o += "".join(f"<tr><td>{k}</td>" + "".join(f"<td>{v}</td>" for v in vs) + "</tr>" for k, vs in rows)
@@ -359,9 +359,9 @@ def ten(F):
 def fine(F):
     """One line (Eric, Dec 26: get rid of the footnotes). The method is in docs/whitepapers/nhl-resign-cost.md and nhl-player-worth.md."""
     left = F["contract"].get("left") or []; w = F.get("worth")
-    est = "" if not w or w["dollars"] is None else "Worth is our estimate" + (f", roughest after {left[3]['season'] + 1}" if len(left) > 4 else "") + ". "
+    est = "" if not w or w["dollars"] is None else f"Worth is our estimate, give or take ${w['give']:.1f}M{', and less sure since he changed teams' if w.get('moved') else ''}. " if F["goalie"] else "Worth is our estimate" + (f", roughest after {left[3]['season'] + 1}" if len(left) > 4 else "") + ". "
     m = F["contract"].get("model")
-    if F["goalie"] and m and not gone(m): est = f"Our price has missed goalie deals like this one by ${m['miss']:.1f}M a year on average. "   # Model Reviewer, Dec 27 2026
+    if F["goalie"] and m and not gone(m): est += f"Our price has missed goalie deals like this one by ${m['miss']:.1f}M a year on average. "   # Model Reviewer, Dec 27 2026
     return est + "Data: NHL. Contracts: news reports."
 
 

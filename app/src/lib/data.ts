@@ -1,6 +1,7 @@
 // The numbers. Today they ship inside the app as a snapshot (scripts/pack.py). When a data address exists, `refresh`
 // is the one place that will fetch newer files; no screen reads anything except through this module.
 import type { Sport } from "../theme";
+import type { Night } from "./play";
 
 export type Metric = { v: number; rank: number; l10: number | null; trend: "up" | "down" | "flat" | null };
 export type Game = {
@@ -31,6 +32,9 @@ export const previewFile = (s: "nhl" | "nfl", id: string) => (require("../data/p
 export const teamFile = (s: Sport, t: string) => (require("../data/teams.json") as any)[s]?.[t];
 export const seasonFile = () => require("../data/season.json") as any;
 export const playersFile = () => require("../data/players.json") as any;
+
+export type PlayFile = { fantasy: { nights: Night[] }; model: { stats: { k: string; n: string; w: string }[]; practice: string[]; exam: string; seasons: Record<string, number[][]>; now: any[][]; next: any[][] } };
+export const playFile = () => require("../data/play.json") as PlayFile;
 
 export const team = (s: Sport, t: string): Team => core.teams[s][t] ?? { n: t, p: t, ink: "#1A1612", g: "", c: "" };
 export const gameById = (id: string) => byId.get(id);

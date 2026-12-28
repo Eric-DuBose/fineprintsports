@@ -37,6 +37,7 @@
     "android": "expo start --android",
     "web": "expo start --web",
     "pack": "python3 scripts/pack.py",
+    "play": "python3 scripts/play.py",
     "logos": "node scripts/logos.cjs",
     "logos:none": "node scripts/logos.cjs --none",
     "typecheck": "tsc --noEmit",

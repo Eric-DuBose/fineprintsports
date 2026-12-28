@@ -30,7 +30,7 @@ KINDS = [  # record name in graphics/posted, post type; the first match wins
     (r"^nfl-", "NFL recap"), (r"^nhl-preview-", "NHL preview"), (r"^nhl-game-", "NHL recap"), (r"^nba-", "NBA recap"),
     (r"-nba-standings$", "NBA standings"), (r"-nba-tonight$", "NBA Tonight"), (r"-nfl-standings$", "NFL standings"),
     (r"-nfl-schedule$", "NFL weekly preview"), (r"-nfl-odds$", "NFL Super Bowl odds"), (r"-nfl-clinch$", "NFL clinch card"),
-    (r"-nhl-special$", "NHL special"), (r"-standings$", "NHL standings"), (r"-tonight$", "NHL Tonight")]
+    (r"^scheduled-nhl-", "NHL breaking news"), (r"-nhl-special$", "NHL special"), (r"-standings$", "NHL standings"), (r"-tonight$", "NHL Tonight")]
 OWN = "Written by Eric"
 
 

@@ -1,0 +1,171 @@
+{
+ "text": "Canadiens 3, Stars 2 (OT)\n\nDallas's win chance hit 80% with 14:00 left. The graphic tracks the odds after each goal, plus every shot in order.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #TexasHockey",
+ "text_bsky": "Canadiens 3, Stars 2 (OT)\n\nDallas's win chance hit 80% with 14:00 left. The graphic tracks the odds after each goal, plus every shot in order.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #TexasHockey",
+ "alt": "Recap graphic for Dallas at Montréal, with Montréal winning 3-2 in overtime. It shows the final score, Montréal's win chance after every goal (28%, 43%, 26%, 47%, then 100%), and Deserve to Win at 55.1% for Montréal and 44.9% for Dallas, with a grid of simulated scores. It also has a rink map of goals and chances, a table of team chances, every shot in order, three stars, and both goaltenders.",
+ "game_id": "2026020615",
+ "png": "2026020615.png",
+ "facts": {
+  "game_id": 2026020615,
+  "final": "Stars 2, Canadiens 3 (OT)",
+  "winner": "Montréal",
+  "loser": "Dallas",
+  "home": "Montréal",
+  "away": "Dallas",
+  "game_of_the_night": false,
+  "records_after": {
+   "Dallas": "22-12-3, 47 pts",
+   "Montréal": "20-12-8, 48 pts"
+  },
+  "goals": [
+   {
+    "time": "1st 5:28",
+    "team": "DAL",
+    "scorer": "Wyatt Johnston",
+    "tag": ""
+   },
+   {
+    "time": "1st 7:23",
+    "team": "MTL",
+    "scorer": "Mike Matheson",
+    "tag": ""
+   },
+   {
+    "time": "2nd 9:16",
+    "team": "DAL",
+    "scorer": "Wyatt Johnston",
+    "tag": ""
+   },
+   {
+    "time": "3rd 6:02",
+    "team": "MTL",
+    "scorer": "Josh Anderson",
+    "tag": ""
+   },
+   {
+    "time": "OT 4:51",
+    "team": "MTL",
+    "scorer": "Zachary Bolduc",
+    "tag": ""
+   }
+  ],
+  "shots_on_goal": {
+   "Dallas": 19,
+   "Montréal": 31
+  },
+  "unblocked_shots": {
+   "Dallas": 33,
+   "Montréal": 49
+  },
+  "xg_no_empty_net": {
+   "Dallas": 3.34,
+   "Montréal": 3.63
+  },
+  "empty_net_goals": {
+   "Dallas": 0,
+   "Montréal": 0
+  },
+  "story_on_graphic": {
+   "headline": "The Canadiens trailed for 19 minutes and came back to win",
+   "sentence": "The Canadiens had the better chances, 3.63 xG to 3.34, and Zachary Bolduc won it in overtime."
+  },
+  "xg_5v5": {
+   "Dallas": 2.8,
+   "Montréal": 2.5
+  },
+  "deserve_to_win_pct": {
+   "Dallas": 44.9,
+   "Montréal": 55.1
+  },
+  "pregame_win_chance_pct": {
+   "Dallas": 58,
+   "Montréal": 42
+  },
+  "loser_peak_win_chance": {
+   "pct": 80,
+   "when": "14:00 left"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   28,
+   43,
+   26,
+   47,
+   100
+  ],
+  "offensive_zone_time_pct": {
+   "Dallas": 37,
+   "Montréal": 63
+  },
+  "faceoffs_won": {
+   "Dallas": 32,
+   "Montréal": 20
+  },
+  "faceoff_impact_win_chance_points_to_away": -1.1,
+  "power_plays_goals": {
+   "Dallas": "1 (0)",
+   "Montréal": "4 (0)"
+  },
+  "goalies": {
+   "MTL": [
+    {
+     "name": "J. Fowler",
+     "saves": 17,
+     "shots": 19,
+     "gsax": 1.34,
+     "pctile_vs_nhl_starts": 81
+    }
+   ],
+   "DAL": [
+    {
+     "name": "J. Oettinger",
+     "saves": 28,
+     "shots": 31,
+     "gsax": 0.63,
+     "pctile_vs_nhl_starts": 63
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Wyatt Johnston",
+    "team": "DAL",
+    "game_score": 2.11,
+    "line": "2 goals, 1.26 individual xG, 8 shots"
+   },
+   {
+    "name": "Zachary Bolduc",
+    "team": "MTL",
+    "game_score": 1.97,
+    "line": "1 goal, 1 assist, 0.24 individual xG, 3 shots"
+   },
+   {
+    "name": "Sam Steel",
+    "team": "DAL",
+    "game_score": 1.6,
+    "line": "2 assists, 0.29 individual xG, 0 shots"
+   }
+  ]
+ },
+ "headline": "Canadiens 3, Stars 2 (OT)",
+ "pregame_source": "card",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude",
+ "cards": [
+  {
+   "png": "cards/2026020615_1.png",
+   "alt": "Canadiens 3, Stars 2 (OT). Deserve to win: Canadiens, 55%, with every shot replayed at its chance of going in. Grid of how often each score came up."
+  },
+  {
+   "png": "cards/2026020615_2.png",
+   "alt": "Canadiens 3, Stars 2 (OT). Rink map of every goal and big chance. Goals: Johnston (Stars), 1st 5:28, 23 feet, 13% chance; Matheson (Canadiens), 1st 7:23, 58 feet, 3% chance; Johnston (Stars), 2nd 9:16, 13 feet, 22% chance; Anderson (Canadiens), 3rd 6:02, 20 feet, 26% chance; Bolduc (Canadiens), OT 4:51, 29 feet, 22% chance."
+  },
+  {
+   "png": "cards/2026020615_3.png",
+   "alt": "Canadiens 3, Stars 2 (OT). The chances, Stars then Canadiens: xG (5-on-5) 2.80 to 2.50; xG (all) 3.34 to 3.63; Offensive zone 36.7% to 63.3%; Time in the lead 18:41 to 0:00; Best chances 9 to 7; Inner-slot shots 10 to 7; Power-play goals 0 for 1 to 0 for 4; Power-play xG 0.00 to 0.45; xG off faceoffs 0.02 to 0.09; Faceoffs won 32 (62%) to 20 (38%); Faceoff impact −1.1% to +1.1%."
+  },
+  {
+   "png": "cards/2026020615_4.png",
+   "alt": "Canadiens 3, Stars 2 (OT). Every unblocked shot in order by period: Stars 33, Canadiens 49, with goals, best chances and power plays marked, and the score and win chance after each goal."
+  }
+ ]
+}

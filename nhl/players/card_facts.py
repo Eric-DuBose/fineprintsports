@@ -212,7 +212,30 @@ def yardsticks(pid, me, group, gp):
     return dict(own=own, peer=peer, lead=lead)
 
 
-def facts(who):
+@functools.lru_cache(None)
+def passes(season):
+    """Every goal of a season with the player who made the last pass (p2)."""
+    ev = pd.read_csv(GD / f"events_{season}.csv.gz", usecols=["game_id", "idx", "type", "p2"])
+    new = [pd.read_csv(f, usecols=ev.columns) for f in sorted((GD / "live").glob(f"{season // 10000}*.csv.gz"))]     # games since the last full pull, one file each; they win, as in xg.load()
+    if new: new = pd.concat(new); ev = pd.concat([ev[~ev.game_id.isin(new.game_id.unique())], new])
+    return ev.query("type == 'goal'")
+
+
+def deal(F, pid):
+    """Adds his contract, the players most like him and what he is worth."""
+    sys.path.insert(0, str(ROOT / "nhl/contracts")); import resign   # here, because resign reads this module
+    F["contract"] = resign.contract(pid, F["pos"], CUR // 10000)
+    sys.path.insert(0, str(ROOT / "nhl/worth")); import worth
+    his = lambda i: worth.worth(i) if i in worth.tables()[0].index else None
+    for c in F["contract"]["comps"]:
+        w = his(c["id"]) or {}; c["worth"], c["worth_share"], c["deal"] = w.get("printed"), w.get("share"), resign.running(c["id"], CUR // 10000)
+    for y in F["contract"]["left"]: y["worth"] = (worth.worth(pid, y["season"]) if pid in worth.tables()[0].index else {}).get("dollars")   # each year left on his deal: a year older, on that season's cap
+    C = F["contract"]["comps"]; C.sort(key=lambda c: not (c["deal"] and c["worth"])); F["contract"]["comps"] = C[:4]   # nearest first, ahead of anyone without a deal on file or a game this season
+    F["worth"] = his(pid)
+
+
+def facts(who, money=True):
+    """money=False leaves out the contract and the worth (the website): nothing in nhl/contracts or nhl/worth is read."""
     L, sh, P = league()
     pid = find(who)
     me = L[L.player_id == pid]
@@ -239,22 +262,14 @@ def facts(who):
     F["zones"] = {n: dict(shots=int(len(q)), goals=int(q.goal.sum()), avg=float(q.xg.sum())) for n in ZONES for q in [z[z.zone == n]]}
     F["cells"] = cells(z)
     if not G:                                                                  # goals he set up: the league records who made the last pass and where the shot came from, not where the pass did
-        ev = pd.concat([pd.read_csv(GD / f"events_{s}.csv.gz", usecols=["game_id", "idx", "type", "p2"]).query("type == 'goal' and p2 == @pid") for s in since]); a = sh[sh.goal == 1].merge(ev[["game_id", "idx"]], on=["game_id", "idx"])
+        ev = pd.concat([passes(s).query("p2 == @pid") for s in since]); a = sh[sh.goal == 1].merge(ev[["game_id", "idx"]], on=["game_id", "idx"])
         by = a.p1.value_counts(); F["setups"] = dict(goals=int(len(a)), cells=cells(a), zones={n: int((a.zone == n).sum()) for n in ZONES}, to=[dict(name=P.name[i], n=int(v)) for i, v in by.head(3).items()])
     kind = z.shot_type.map(SHOTS).fillna("Other")
     F["shot_types"] = [dict(name=n, shots=int(len(q)), goals=int(q.goal.sum()), avg=float(q.xg.sum())) for n in SHOT_ORDER for q in [z[kind == n]]]
     if not G:
         r, cuts = roles(); F["role"] = r.get(pid); F["role_cuts"] = cuts.get(group)
     F["yard"] = yardsticks(pid, me, group, int(ln["gp"]))
-    sys.path.insert(0, str(ROOT / "nhl/contracts")); import resign   # here, because resign reads this module
-    F["contract"] = resign.contract(pid, F["pos"], CUR // 10000)
-    sys.path.insert(0, str(ROOT / "nhl/worth")); import worth
-    his = lambda i: worth.worth(i) if i in worth.tables()[0].index else None
-    for c in F["contract"]["comps"]:
-        w = his(c["id"]) or {}; c["worth"], c["worth_share"], c["deal"] = w.get("printed"), w.get("share"), resign.running(c["id"], CUR // 10000)
-    for y in F["contract"]["left"]: y["worth"] = (worth.worth(pid, y["season"]) if pid in worth.tables()[0].index else {}).get("dollars")   # each year left on his deal: a year older, on that season's cap
-    C = F["contract"]["comps"]; C.sort(key=lambda c: not (c["deal"] and (G or c["worth"]))); F["contract"]["comps"] = C[:4]   # nearest first, ahead of anyone without a deal on file or a game this season
-    F["worth"] = his(pid)   # dollars is None for goalies: not ready (Model Reviewer)
+    if money: deal(F, pid)
     F["zones_since"] = season_name(max(since[0], me.season.min()))
     F["last"] = []
     for r in last.itertuples():

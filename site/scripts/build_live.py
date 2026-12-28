@@ -7,11 +7,12 @@ Writes site/public/data/<sport>/ and site/public/logos/<sport>/ (both git-ignore
 Windows (defaults keep the daily workflow well under its time limit):
   NHL  season to date for teams, standings and the day pages (one cheap pass over the event table); full game pages for
        the last --days days; previews as of each morning for the last --preview-days days plus today.
+       Players (site/scripts/export/nhl_players.py, about 5 minutes): the player card's facts for everyone this season.
+       Deep pages (site/scripts/export/nhl_deep.py, about 6 minutes): Fine Print metrics, the season simulation with 30
+       mornings of history, the rooting guide and the what-if inputs.
   NFL  season to date for teams, ranks and standings; full game pages for every week with results (--nfl-weeks N keeps
        only the last N, about 4 s a game); standings, odds and model lines entering each of those weeks and the next; a full-depth
        preview for every game of the next week.
-       Deep pages (site/scripts/export/nhl_deep.py, about 7 minutes): players, Fine Print metrics, the season simulation
-       with 30 mornings of history, the rooting guide and the what-if inputs.
   NBA  every final this season gets a full game page (--nba-days N keeps only the last N days), team seasons,
        standings with the season simulation, tonight's previews.
 Every step is house code (site/prototype/ exporters and site/scripts/export/). Outside data such as MoneyPuck or the
@@ -71,6 +72,7 @@ def nhl():
     run(EXP / "nhl_season.py", OUT / "nhl", end)
     run(PROTO / "export_nhl_previews.py", pstart, tonight if not A.no_today else end, OUT / "nhl")
     paint_nhl_inks()
+    step("NHL players", lambda: run(EXP / "nhl_players.py", OUT / "nhl"))   # its own step: a failure leaves the rest of the NHL pages standing
     step("NHL deep pages", lambda: run(EXP / "nhl_deep.py", OUT / "nhl", tonight, "--history", A.nhl_history))
 
 

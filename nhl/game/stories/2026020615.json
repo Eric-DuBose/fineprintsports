@@ -1,0 +1,25 @@
+{
+ "fine_print": "Dallas had an 80% win chance with 14:00 left, and Montréal won 3-2 in overtime anyway. The expected goals (xG) were close: Montréal 3.63, Dallas 3.34.",
+ "vt": "Replaying every shot at league-average goaltending, Montréal wins 55.1% of the time. Fowler's 17 saves on 19 shots were 1.34 goals better than an average goalie would have managed.",
+ "post": "Dallas's win chance hit 80% with 14:00 left. The graphic tracks the odds after each goal, plus every shot in order.",
+ "alt": "Recap graphic for Dallas at Montréal, with Montréal winning 3-2 in overtime. It shows the final score, Montréal's win chance after every goal (28%, 43%, 26%, 47%, then 100%), and Deserve to Win at 55.1% for Montréal and 44.9% for Dallas, with a grid of simulated scores. It also has a rink map of goals and chances, a table of team chances, every shot in order, three stars, and both goaltenders.",
+ "calls": [
+  [
+   "80%",
+   "Dallas's best win chance, with 14:00 left"
+  ],
+  [
+   "31-19",
+   "Shots on goal, Montréal to Dallas"
+  ],
+  [
+   "3.63",
+   "Expected goals (xG) for Montréal, to Dallas's 3.34"
+  ],
+  [
+   "1.34",
+   "Goals saved above average for Fowler on 19 shots"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

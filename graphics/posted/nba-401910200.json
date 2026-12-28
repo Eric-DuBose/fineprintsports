@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2137366857950622204",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5ozwhzuu72v",
+  "updated_at": "2026-12-28T01:55:46.906611+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "\"Cam Thomas made the last four points\" can't be checked. The facts say he made four free throws in the last 2.5 seconds, not that no one scored between them.",
+      "The story doesn't say Thomas plays for Utah, so after a sentence about Sacramento a reader would likely take him for a King. The score confirms it: the Jazz went from 118 to 122 after leading 118-115.",
+      "\"Scored 37 points for Sacramento and the Kings lost\" is clumsy and names the same team two ways."
+    ],
+    "before": "Jazz 122, Kings 117\n\nDarius Acuff Jr. scored 37 points for Sacramento and the Kings lost. Cam Thomas made the last four points, all from the free throw line.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #TakeNote #LightTheBeam",
+    "after": "Jazz 122, Kings 117\n\nDarius Acuff Jr. scored 37 points for the Kings, but the Jazz held on. Utah's Cam Thomas made four free throws in the last 2.5 seconds.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #TakeNote #LightTheBeam",
+    "model": "claude-sonnet-5-6"
+  }
+}

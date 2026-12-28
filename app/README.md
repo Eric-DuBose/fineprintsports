@@ -9,6 +9,7 @@ service, tester list or submission without his OK, because each one costs money 
 npm ci
 npm run logos        # team logos, drawn from assets/logos (logos:none builds without them)
 npm run pack         # numbers, packed from site/public/data (build those first: site/scripts/build_live.py)
+npm run play         # Fine Print Fantasy and Build Your Own Model, from the NHL model's own inputs (about a minute)
 npm start            # then open it in Expo Go, a simulator, or press w for the web
 npm run typecheck && npm test
 npm run export:web && node scripts/preview.cjs   # dist-preview/: the private preview page
@@ -21,6 +22,7 @@ npm run export:web && node scripts/preview.cjs   # dist-preview/: the private pr
 - `src/lib/replay.ts`: Deserve to win on the phone. `tests/` holds it to the published numbers.
 - The season machine runs `site/public/app/nhl-sim.js`, the website's own file. Fix it there once.
 - `src/ui/dock.tsx`: the clock at the bottom of a game page. Every panel above it reads the same moment.
+- `src/lib/play.ts`: scoring for Fine Print Fantasy and the math behind Build Your Own Model. Paper: `docs/whitepapers/app-play-games.md`.
 - `src/lib/terms.ts`: the plain-words notes. Each restates a model paper; change both together.
 - `src/theme.ts`: colors and Lora, matching the website's `global.css`.
 

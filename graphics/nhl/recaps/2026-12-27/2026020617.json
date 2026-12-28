@@ -1,0 +1,157 @@
+{
+ "text": "Islanders 2, Senators 1\n\nOttawa's win chance hit 80% in the first period. Semyon Varlamov then stopped 30 of 31 shots. Open it to see every swing.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #GoSensGo #Isles",
+ "text_bsky": "Islanders 2, Senators 1\n\nOttawa's win chance hit 80% in the first period. Semyon Varlamov then stopped 30 of 31 shots. Open it to see every swing.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #GoSensGo #Isles",
+ "alt": "Graphic for Senators 1, Islanders 2. New York's win chance after each goal: 20%, 35%, 58%. Deserve to Win: Ottawa 49.6%, New York 50.4%, with a grid of simulated scores. Also a rink map of goals and chances, a team chances table, and every shot in order. Shots on goal: Ottawa 31, New York 28. Three stars: Varlamov, Burakovsky, Finley. Goalies: Varlamov 30 saves on 31 shots, Ullmark 26 on 28.",
+ "game_id": "2026020617",
+ "png": "2026020617.png",
+ "facts": {
+  "game_id": 2026020617,
+  "final": "Senators 1, Islanders 2",
+  "winner": "New York",
+  "loser": "Ottawa",
+  "home": "New York",
+  "away": "Ottawa",
+  "game_of_the_night": false,
+  "records_after": {
+   "Ottawa": "23-11-5, 51 pts",
+   "New York": "19-13-7, 45 pts"
+  },
+  "goals": [
+   {
+    "time": "1st 6:35",
+    "team": "OTT",
+    "scorer": "Andre Burakovsky",
+    "tag": ""
+   },
+   {
+    "time": "2nd 1:25",
+    "team": "NYI",
+    "scorer": "Quinn Finley",
+    "tag": ""
+   },
+   {
+    "time": "2nd 8:57",
+    "team": "NYI",
+    "scorer": "Kyle MacLean",
+    "tag": ""
+   }
+  ],
+  "shots_on_goal": {
+   "Ottawa": 31,
+   "New York": 28
+  },
+  "unblocked_shots": {
+   "Ottawa": 42,
+   "New York": 40
+  },
+  "xg_no_empty_net": {
+   "Ottawa": 2.93,
+   "New York": 2.92
+  },
+  "empty_net_goals": {
+   "Ottawa": 0,
+   "New York": 0
+  },
+  "story_on_graphic": {
+   "headline": "The Islanders trailed for 15 minutes and came back to win",
+   "sentence": "The chances were nearly even, 2.93 xG to 2.92, and Semyon Varlamov stopped 30 of 31 shots."
+  },
+  "xg_5v5": {
+   "Ottawa": 2.5,
+   "New York": 1.74
+  },
+  "deserve_to_win_pct": {
+   "Ottawa": 49.6,
+   "New York": 50.4
+  },
+  "pregame_win_chance_pct": {
+   "Ottawa": 69,
+   "New York": 31
+  },
+  "loser_peak_win_chance": {
+   "pct": 80,
+   "when": "13:24 left in the first"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   20,
+   35,
+   58
+  ],
+  "offensive_zone_time_pct": {
+   "Ottawa": 54,
+   "New York": 46
+  },
+  "faceoffs_won": {
+   "Ottawa": 43,
+   "New York": 22
+  },
+  "faceoff_impact_win_chance_points_to_away": -7.6,
+  "power_plays_goals": {
+   "Ottawa": "2 (0)",
+   "New York": "5 (0)"
+  },
+  "goalies": {
+   "NYI": [
+    {
+     "name": "S. Varlamov",
+     "saves": 30,
+     "shots": 31,
+     "gsax": 1.93,
+     "pctile_vs_nhl_starts": 91
+    }
+   ],
+   "OTT": [
+    {
+     "name": "L. Ullmark",
+     "saves": 26,
+     "shots": 28,
+     "gsax": 0.92,
+     "pctile_vs_nhl_starts": 71
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Semyon Varlamov",
+    "team": "NYI",
+    "game_score": 2.25,
+    "line": "30 saves on 31 shots, +1.9 goals saved above expected"
+   },
+   {
+    "name": "Andre Burakovsky",
+    "team": "OTT",
+    "game_score": 1.17,
+    "line": "1 goal, 0.45 individual xG, 3 shots"
+   },
+   {
+    "name": "Quinn Finley",
+    "team": "NYI",
+    "game_score": 1.1,
+    "line": "1 goal, 0.75 individual xG, 3 shots"
+   }
+  ]
+ },
+ "headline": "Islanders 2, Senators 1",
+ "pregame_source": "card",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude",
+ "cards": [
+  {
+   "png": "cards/2026020617_1.png",
+   "alt": "Islanders 2, Senators 1. Deserve to win: Islanders, 50%, with every shot replayed at its chance of going in. Grid of how often each score came up."
+  },
+  {
+   "png": "cards/2026020617_2.png",
+   "alt": "Islanders 2, Senators 1. Rink map of every goal and big chance. Goals: Burakovsky (Senators), 1st 6:35, 17 feet, 20% chance; Finley (Islanders), 2nd 1:25, 4 feet, 48% chance; MacLean (Islanders), 2nd 8:57, 27 feet, 3% chance."
+  },
+  {
+   "png": "cards/2026020617_3.png",
+   "alt": "Islanders 2, Senators 1. The chances, Senators then Islanders: xG (5-on-5) 2.50 to 1.74; xG (all) 2.93 to 2.92; Offensive zone 54.5% to 45.5%; Time in the lead 14:50 to 31:03; Best chances 6 to 3; Inner-slot shots 15 to 12; Power-play goals 0 for 2 to 0 for 5; Power-play xG 0.07 to 1.02; xG off faceoffs 0.36 to 0.75; Faceoffs won 43 (66%) to 22 (34%); Faceoff impact −7.6% to +7.6%."
+  },
+  {
+   "png": "cards/2026020617_4.png",
+   "alt": "Islanders 2, Senators 1. Every unblocked shot in order by period: Senators 42, Islanders 40, with goals, best chances and power plays marked, and the score and win chance after each goal."
+  }
+ ]
+}

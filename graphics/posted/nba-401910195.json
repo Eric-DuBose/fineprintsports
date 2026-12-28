@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2137325377324498963",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5oqprlkr72v",
+  "updated_at": "2026-12-27T23:10:58.400997+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "\"5 assists\" isn't in the facts, alt text or graphic, so it can't be checked. Cut it.",
+      "Added the 7-point deficit and \"to win\" so a casual fan knows what the 9% chance means.",
+      "Graphic, for the writer (not fixed by this caption edit): \"Rockets had 0 more scoring chances from 6 more offensive rebounds ... a bigger edge than in 1% of games\" is broken copy. The headline \"Better shooting beat more chances\" also doesn't fit, since the table's shots and free throws give both teams about 97.7 chances."
+    ],
+    "before": "Thunder 119, Rockets 102\n\nOklahoma City had a 9% chance with 8:42 left in the third. Jared McCain finished with 29 points and 5 assists.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #ThunderUp #AllFire",
+    "after": "Thunder 119, Rockets 102\n\nOklahoma City trailed by 7 with 8:42 left in the third and had a 9% chance to win. Jared McCain finished with 29 points.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #ThunderUp #AllFire",
+    "model": "claude-sonnet-5-6"
+  }
+}

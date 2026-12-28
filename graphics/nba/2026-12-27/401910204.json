@@ -1,0 +1,152 @@
+{
+ "text": "Warriors 105, Timberwolves 104\n\nGolden State had a 9% chance with 50 seconds left. Yaxel Lendeborg finished with 28 points and 11 rebounds.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #DubNation #TakeRoot",
+ "alt": "The Fine Print NBA recap: Warriors 105, Timberwolves 104. Win-chance chart with the biggest swings, how rare the game was this season, how often each team wins with average shooting, how rare the game was, a court map of where the points came from, and each team's rotation. Golden State trailed by 4 with 50 seconds left, when its chance was 9%. Yaxel Lendeborg hit a 23-footer, then grabbed an offensive rebound at 0:25 that moved the Warriors' chance from 30% to 59%.",
+ "gotn": false,
+ "facts": {
+  "game": "401910204",
+  "date": "2026-12-27",
+  "score": {
+   "GS": 105,
+   "MIN": 104
+  },
+  "pregame_home": 0.48,
+  "pregame_margin_home": -1,
+  "pregame_injuries": {
+   "GS": [
+    [
+     "Stephen Curry",
+     "day-to-day",
+     1
+    ]
+   ],
+   "MIN": [
+    [
+     "Anthony Edwards",
+     "out",
+     2
+    ]
+   ]
+  },
+  "low": [
+   0.09044138131775764,
+   "Q4 0:50",
+   -4
+  ],
+  "swings": [
+   [
+    "Q4 0:56",
+    "Ayo Dosunmu makes 29-foot three pointer",
+    -0.201
+   ],
+   [
+    "Q4 0:47",
+    "Yaxel Lendeborg makes 23-foot three point jumper (Brandin Podziemski assists)",
+    0.177
+   ],
+   [
+    "Q4 0:26",
+    "Yaxel Lendeborg misses running pullup jump shot",
+    -0.114
+   ],
+   [
+    "Q4 0:25",
+    "Yaxel Lendeborg offensive rebound",
+    0.291
+   ],
+   [
+    "Q4 0:07",
+    "Ayo Dosunmu misses 18-foot pullup jump shot",
+    0.229
+   ]
+  ],
+  "four_factors": {
+   "efg": -11.505714006641782,
+   "tovr": 9.302722149798067,
+   "orbr": 2.459465324632076,
+   "ftr": 1.351674976053576
+  },
+  "fine_print_margin": {
+   "team": "GS",
+   "points": 8.3
+  },
+  "luck3": {
+   "GS": -1.2258415077072655,
+   "MIN": -4.106672005033319
+  },
+  "luckft": {
+   "GS": 2.1272261599072593,
+   "MIN": 0.23343624859587386
+  },
+  "win": "GS",
+  "lose": "MIN",
+  "how_rare": {
+   "p_low": "Warriors down 4 with 0:50 left in the fourth. Biggest deficit: 6, in the fourth.",
+   "p_late": "1 lead change in the last 5 minutes. Warriors ahead for good with 0:25 left in the fourth.",
+   "p_big": "Yaxel Lendeborg grabbed an offensive rebound with 0:25 left in the fourth. Warriors: 30% to 59%.",
+   "p_swing": "9 lead changes and 9 ties. Warriors led for 34 of 48 minutes."
+  },
+  "nick": {
+   "GS": "Warriors",
+   "MIN": "Timberwolves"
+  },
+  "gotn": false,
+  "records": {
+   "GS": "16-16",
+   "MIN": "21-12"
+  },
+  "line_scores": {
+   "GS": "33|22|20|30",
+   "MIN": "16|32|31|25"
+  },
+  "biggest_runs": [
+   "14-0 GS Q1 3:32 to Q1 0:34",
+   "8-0 MIN Q3 10:27 to Q3 9:40",
+   "8-0 MIN Q3 3:44 to Q3 1:39"
+  ],
+  "cold_spells": {
+   "GS": [
+    7,
+    "Q3 4:25",
+    "Q3 1:46"
+   ],
+   "MIN": [
+    5,
+    "Q1 8:19",
+    "Q1 6:45"
+   ]
+  },
+  "expected_points": {
+   "GS": 113.0,
+   "MIN": 104.7
+  },
+  "rarity_top_pct": {
+   "p_low": 10.7,
+   "p_late": 4.5,
+   "p_big": 7.1,
+   "p_swing": 2.8
+  },
+  "deck": "Golden State trailed by 4 with 50 seconds left, when its chance was 9%. Yaxel Lendeborg hit a 23-footer, then grabbed an offensive rebound at 0:25 that moved the Warriors' chance from 30% to 59%.",
+  "kicker": "Yaxel Lendeborg's late offensive rebound"
+ },
+ "headline": "Warriors 105, Timberwolves 104",
+ "png": "NBA Recap MIN at GS.png",
+ "status": "auto",
+ "cards": [
+  {
+   "png": "cards/401910204_1.png",
+   "alt": "Warriors 105, Timberwolves 104. Golden State trailed by 4 with 50 seconds left, when its chance was 9%. Yaxel Lendeborg hit a 23-footer, then grabbed an offensive rebound at 0:25 that moved the Warriors' chance from 30% to 59%. Win chance by minute, Warriors low 9%. Deserved to win: 70% Warriors, if both teams shot at average rates. Expected: Warriors by 8. Final: Warriors by 1. Best games: Yaxel Lendeborg 28 pts, 11 reb, 4 ast; Stephen Curry 23 pts, 8 reb, 4 ast."
+  },
+  {
+   "png": "cards/401910204_2.png",
+   "alt": "Warriors 105, Timberwolves 104. Court map of where the points came from. Warriors: at the rim 20, other twos 16, corner threes 18, other threes 33, free throws 18. Timberwolves: at the rim 26, other twos 36, corner threes 12, other threes 18, free throws 12."
+  },
+  {
+   "png": "cards/401910204_3.png",
+   "alt": "Warriors 105, Timberwolves 104. The four biggest swings, with the Warriors win chance before and after: Q4 0:56, Ayo Dosunmu makes a 29-foot three pointer, 30% to 10%; Q4 0:47, Yaxel Lendeborg makes a 23-foot three, 9% to 27%; Q4 0:25, Yaxel Lendeborg offensive rebound, 30% to 59%; Q4 0:07, Ayo Dosunmu misses 18-foot pullup jumper, 59% to 82%."
+  },
+  {
+   "png": "cards/401910204_4.png",
+   "alt": "Warriors 105, Timberwolves 104. Deserved to win: 70% Warriors, if both teams shot at average rates. Expected: Warriors by 8. Final: Warriors by 1. Expected points: Warriors 113, Timberwolves 105. 7-point shooting swing to the Timberwolves, smaller than in 61% of games."
+  }
+ ]
+}

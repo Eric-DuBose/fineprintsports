@@ -13,6 +13,9 @@ import { tick } from "./src/lib/haptics";
 import { GameScreen } from "./src/screens/Game";
 import { Duel, Lab, Leaders, Machine } from "./src/screens/Lab";
 import { Blind, Picks } from "./src/screens/Picks";
+import { Builder } from "./src/screens/Builder";
+import { Fantasy } from "./src/screens/Fantasy";
+import { Play } from "./src/screens/Play";
 import { PlayerScreen } from "./src/screens/Player";
 import { PreviewScreen } from "./src/screens/Preview";
 import { Standings } from "./src/screens/Standings";
@@ -26,9 +29,9 @@ SplashScreen.preventAutoHideAsync().catch(() => {});
 const S = createNativeStackNavigator<Stack>(), Tab = createBottomTabNavigator();
 const ICON: Record<string, string> = {
   Today: "M3 5h18v15H3zM3 10h18M8 2v5M16 2v5", Standings: "M4 6h2M10 6h10M4 12h2M10 12h7M4 18h2M10 18h4", Lab: "M9 3h6M10 3v6L4.5 19a1.5 1.5 0 0 0 1.4 2h12.2a1.5 1.5 0 0 0 1.4-2L14 9V3M7.5 15h9",
-  Picks: "M4 12.5l5 5L20 6.5", Teams: "M12 3l8 3v6c0 5-3.5 8-8 9.5C7.5 20 4 17 4 12V6z",
+  Play: "M7 4.5v15l12-7.5z", Teams: "M12 3l8 3v6c0 5-3.5 8-8 9.5C7.5 20 4 17 4 12V6z",
 };
-const tabs = { Today, Standings, Lab, Picks, Teams };
+const tabs = { Today, Standings, Lab, Play, Teams };
 function Home() {
   const { bottom } = useSafeAreaInsets();
   return (
@@ -53,6 +56,7 @@ export default function App() {
           <S.Screen name="Home" component={Home} /><S.Screen name="Game" component={GameScreen} /><S.Screen name="Preview" component={PreviewScreen} />
           <S.Screen name="Team" component={TeamScreen} /><S.Screen name="Player" component={PlayerScreen} /><S.Screen name="Machine" component={Machine} />
           <S.Screen name="Duel" component={Duel} /><S.Screen name="Leaders" component={Leaders} /><S.Screen name="Blind" component={Blind} /><S.Screen name="Follow" component={Follow} />
+          <S.Screen name="Fantasy" component={Fantasy} /><S.Screen name="Builder" component={Builder} /><S.Screen name="Picks" component={Picks} />
         </S.Navigator>
       </NavigationContainer>
     </TermSheet></SafeAreaProvider></GestureHandlerRootView>

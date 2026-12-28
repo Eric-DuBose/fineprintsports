@@ -380,3 +380,88 @@
   #app .nr-c { min-width: 38px; min-height: 40px; font-size: 14px; padding: 2px; } #app .nr-grid th { font-size: 12.5px; padding: 3px 2px; }
   #app .nr-pt td.wrap { min-width: 150px; } #app #nread { min-height: 140px; }
 }
+
+/* NHL player page (site/public/app/nhl-player.js): the player card, live. */
+#app .pc-head h1 { margin: 0 0 4px; }
+#app .pc-head p { margin: 2px 0 0; font-size: 16px; line-height: 1.35; }
+#app .pc-story { border-top: 3px double var(--ink); margin: 16px 0 0; padding-top: 12px; font-size: clamp(20px, 2.5vw, 28px); font-weight: 700; line-height: 1.2; }
+#app .pc-core { table-layout: fixed; }
+#app .pc-core th, #app .pc-core td { border: 0; padding: 2px 4px; text-align: center; background: none; color: var(--ink); vertical-align: middle; }
+#app .pc-core thead th { font-size: 14px; white-space: normal; vertical-align: bottom; line-height: 1.2; }
+#app .pc-core tbody th, #app .pc-core .gm { text-align: left; font-size: 15px; font-weight: 500; white-space: normal; line-height: 1.2; }
+#app .pc-core tr > :first-child { width: 24%; }
+#app .pc-core .over td { font-size: 14px; color: var(--mut); border-bottom: 1px solid var(--hair); }
+#app .pc-core .over td:first-child { border: 0; }
+#app .pc-core .gm { vertical-align: bottom; }
+#app .pc-core .v th { font-weight: 700; }
+#app .pc-core .r td { font-size: 16px; font-weight: 700; }
+#app .pc-core .y td { font-size: 16px; font-weight: 600; vertical-align: top; }
+#app .pc-core .y i { display: block; font-style: normal; font-size: 13px; font-weight: 500; color: var(--mut); }
+#app .pc-core .first th, #app .pc-core .first td { border-top: 1px solid var(--hair); padding-top: 6px; }
+#app .pc-core .y:last-child th { vertical-align: top; padding-top: 4px; }
+#app .pc-pick { border: 0; background: none; cursor: pointer; padding: 0 8px; border-radius: 6px; min-height: 48px; }
+#app .pc-pick b { font-size: clamp(28px, 3.3vw, 40px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.15; }
+#app .pc-pick:hover, #app .pc-lr:hover { background: #ece5d8; }
+#app .pc-pick[aria-pressed="true"] { background: #e8dfcf; box-shadow: inset 0 -3px 0 var(--acc); }
+#app .pc-pick:focus-visible, #app .pc-lr:focus-visible, #app .pc-ten a:focus-visible { outline: 3px solid var(--acc); outline-offset: 2px; }
+#app .pc-narrow { display: none; }
+#app .pc-lh, #app .pc-lr { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.9fr) minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 0 6px; align-items: center; width: 100%; text-align: right; }
+#app .pc-lh { font-size: 12px; font-weight: 700; color: var(--mut); border-bottom: 1.5px solid var(--ink); padding: 4px 0; align-items: end; }
+#app .pc-lh span:first-child, #app .pc-lr .n { text-align: left; }
+#app .pc-lg { font-size: 13px; font-weight: 700; padding: 10px 0 2px; }
+#app .pc-lr { border: 0; border-bottom: 1px solid var(--hair); background: none; cursor: pointer; padding: 7px 0; font-size: 14px; }
+#app .pc-lr .n { font-weight: 600; line-height: 1.2; }
+#app .pc-lr b { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; }
+#app .pc-lr .k, #app .pc-lr .t { font-weight: 700; white-space: nowrap; }
+#app .pc-lr .w { grid-column: 1 / -1; text-align: left; font-size: 13px; line-height: 1.35; }
+#app .pc-lr[aria-pressed="true"] { background: #e8dfcf; box-shadow: inset 3px 0 0 var(--acc); }
+#app tr.pc-me td { background: #e8dfcf; }
+#app #dig { scroll-margin-top: 56px; }
+#app .pc-rk { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px 34px; }
+#app .pc-rk .svgbox { max-width: 560px; margin: 0 auto; }
+#app .pc-sum { font-size: 17px; margin: 0 0 4px; }
+#app .pc-key { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 13px; margin: 8px 0 0; align-items: center; color: var(--ink); }
+#app .pc-key.in { display: inline-flex; margin: 0; }
+#app .pc-key span { display: inline-flex; align-items: center; gap: 5px; }
+#app .pc-key i { display: inline-block; width: 14px; height: 14px; border: 1px solid #1a161255; border-radius: 2px; }
+#app .pc-key i + i { margin-left: -5px; }
+#app .pc-boxes { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+#app .pc-boxes.n3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+#app .pc-boxes > div { border: 1.5px solid var(--ink); border-radius: 4px; padding: 5px 2px 6px; text-align: center; }
+#app .pc-boxes h4 { margin: 0; font-size: 13px; font-weight: 650; line-height: 1.15; min-height: 2.3em; display: flex; align-items: center; justify-content: center; }
+#app .pc-boxes.n3 h4 { min-height: 0; }
+#app .pc-boxes b { display: block; font-size: 23px; font-weight: 800; line-height: 1.15; }
+#app .pc-boxes span { display: block; font-size: 13px; font-weight: 550; }
+#app .pc-y th { color: var(--ink); font-size: 13px; line-height: 1.2; text-align: center; }
+#app .pc-y th.l, #app .pc-y td.l { text-align: left; }
+#app .pc-y td { text-align: center; vertical-align: middle; font-size: 16px; font-weight: 600; padding: 5px 4px; }
+#app .pc-y tr.now td { font-weight: 800; }
+#app .pc-v { display: inline-block; min-width: 50px; text-align: right; }
+#app .pc-chip { display: inline-block; width: 48px; margin-left: 8px; padding: 2px 0; border-radius: 4px; font-size: 13px; font-weight: 700; text-align: center; }
+#app .pc-ten { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 10px 0; }
+#app .pc-ten > * { text-align: center; border-left: 1px solid var(--hair); padding: 4px 2px; text-decoration: none; color: inherit; display: block; }
+#app .pc-ten > :first-child { border-left: 0; }
+#app .pc-ten a:hover { background: #ece5d8; }
+#app .pc-ten .d { font-size: 13px; color: var(--mut); }
+#app .pc-ten .lg.pc-lg10 { width: 40px; height: 40px; margin: 2px auto; display: block; }
+#app .pc-ten .s { font-size: 15px; font-weight: 600; white-space: nowrap; }
+#app .pc-ten .m { font-size: 20px; font-weight: 800; white-space: nowrap; }
+#app .pc-ten .n { font-size: 14px; }
+#app .pc-gw { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px 36px; }
+#app td .lg, #app .pc-ten .lg { max-width: none; } /* a percentage max-width lets a table column shrink under its logo */
+@media (min-width: 900px) { #app .pc-rk { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } #app .pc-gw { grid-template-columns: minmax(0, 2.4fr) minmax(0, 1fr); } }
+@media (max-width: 760px) {
+  #app .pc-wide { display: none; }
+  #app .pc-narrow { display: block; }
+}
+@media (max-width: 600px) {
+  #app .pc-head { align-items: flex-start; }
+  #app .pc-ten { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  #app .pc-ten > :nth-child(6) { border-left: 0; }
+  #app .pc-ten .s { font-size: 13px; } #app .pc-ten .n { font-size: 13px; }
+  #app .pc-boxes { gap: 4px; }
+  #app .pc-boxes h4 { font-size: 12px; }
+  #app .pc-y td { font-size: 15px; }
+}
+@media (max-width: 600px) { #app .dsk2 { display: none; } }
+#app #pl-more th:not(:has(button)) { padding-bottom: 15px; }

@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2137384582433374670",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5p5ug7q5s2j",
+  "updated_at": "2026-12-28T03:06:12.808313+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "\"The graphic tracks the odds after each goal, plus every shot in order\" is filler that lists the graphic's contents and tells no story.",
+      "\"With 14:00 left\" doesn't say which period. The story also leaves out that Montreal tied it right after Dallas's 80% peak.",
+      "Outside the story line, for the writer: the foot tags only the losing team (#TexasHockey). Consider adding #GoHabsGo for the Canadiens."
+    ],
+    "before": "Canadiens 3, Stars 2 (OT)\n\nDallas's win chance hit 80% with 14:00 left. The graphic tracks the odds after each goal, plus every shot in order.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #TexasHockey",
+    "after": "Canadiens 3, Stars 2 (OT)\n\nDallas had an 80% win chance with 14:00 left in the third. Josh Anderson tied it seconds later, and Zachary Bolduc won it in overtime.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #TexasHockey",
+    "model": "claude-sonnet-5-6"
+  }
+}

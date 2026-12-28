@@ -1,0 +1,25 @@
+{
+ "fine_print": "New Jersey had the better chances, 3.07 expected goals (xG) to Boston's 1.92, but Michael DiPietro stopped 33 of 34 shots. Boston scored four goals on 1.92 expected goals.",
+ "vt": "Replaying every shot at league-average goaltending, Boston wins 29.0% of the time. Boston's finishing made the difference: four goals on 1.92 expected. DiPietro's goaltending added 2.1 goals saved above expected.",
+ "post": "New Jersey took 34 shots to Boston's 16 and still lost. The rink map shows where those chances came from.",
+ "alt": "Recap graphic for Bruins 4, Devils 1. It shows win chance after each goal, Deserve to Win with a grid of simulated scores (New Jersey 71%, Boston 29%), a rink map of goals and chances, a table of team chances, every shot in order, the three stars and both goaltenders. New Jersey had 34 shots on goal to Boston's 16 and 3.07 expected goals to 1.92. Michael DiPietro stopped 33 of 34 shots for Boston.",
+ "calls": [
+  [
+   "71%",
+   "New Jersey's Deserve to Win, with Boston at 29%"
+  ],
+  [
+   "34-16",
+   "Shots on goal for New Jersey, to Boston's 16"
+  ],
+  [
+   "3.07",
+   "Expected goals for New Jersey, to Boston's 1.92"
+  ],
+  [
+   "+2.1",
+   "Goals saved above expected for Michael DiPietro, 33 of 34"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

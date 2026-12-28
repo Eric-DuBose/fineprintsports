@@ -4,7 +4,7 @@ Reads site/public/data/ (written by site/scripts/build_live.py, git-ignored) and
 git-ignored. The app ships with this snapshot. No model runs here: every number is copied from the site's files.
 --stub writes empty files so a type check or a test build can run without data.
 """
-import argparse, json, pathlib, re
+import argparse, json, pathlib, re, subprocess, sys
 
 APP = pathlib.Path(__file__).resolve().parents[1]
 SRC = APP.parent / "site/public/data"
@@ -24,6 +24,7 @@ if A.stub:
     empty = {"core": {"through": {}, "teams": {"nhl": {}, "nfl": {}, "nba": {}}, "games": [], "labels": {"nhl": {}, "nfl": {}, "nba": {}}, "metrics": {"nhl": {}, "nfl": {}, "nba": {}},
                       "race": {"nhl": {}, "nfl": {}, "nba": {}}, "nfl_record": None, "nfl_rows": {}, "nfl_odds": [], "nba_table": {}, "nhl_table": {}, "ot_home": 0.5}, "season": None}
     for f in FILES: dump(f, empty.get(f, {}))
+    subprocess.run([sys.executable, str(APP / "scripts/play.py"), "--stub"], check=True)
     raise SystemExit
 
 J = lambda p: json.loads((SRC / p).read_text()) if (SRC / p).exists() else None

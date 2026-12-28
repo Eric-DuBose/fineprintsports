@@ -18,6 +18,22 @@ Format:
 
 ---
 
+## 2026-12-28 · NFL expected totals v2 and score pick v2 (model 27)
+- Change: expected totals start from 20% of last season's scoring ratings and add a roof (+2.1) and backup quarterbacks (-1.5 each); the score pick's margin is now our printed line to the nearest whole point, and its total may sit about a point from ours to land on a common final.
+- Why: Eric (Dec 28), on the Week 16 Scorecard: "These modeled final scores are ... pretty.... consistent. That feels wrong."
+- Evidence: totals RMSE 13.671 -> 13.472 on 2,096 unseen games of 2019-26, squared-error gain 5.39 [3.06, 7.74], better in all eight seasons; 4.17 [1.90, 6.59] with last week's starter standing in for the Wednesday listing, and 2.68 [1.18, 4.30] with scoring ratings alone, the conservative figure because the inputs were explored with test results in view. Totals ran 2.0 too high in 2021 (interval excludes zero). Miss per team on the score pick 7.553 -> 7.474, gain 0.079 [0.030, 0.127]. The most common pick covers 17% of a week's games, was 42% (real finals: 10%). Spread record unchanged (50.1% -> 49.9%). Script: nfl/review/totals_review.py.
+- Model Reviewer: pass with conditions, all made. Not met by the letter: 2021's average miss, and totals are still 31% less spread out than the market's (the old ones were 51%).
+- Posts affected: score picks on the Wednesday preview, its cards and the Scorecard from Week 17. Winners, win chances, lines and playoff odds do not move. Posted picks and records stay as posted. Eric OK: Dec 28 card, "Fix the picker and the totals".
+- Rolled back if: by the end of the season the new totals miss by more than the old formula would have on the same games.
+
+## 2026-12-27 · NHL goalie skill v1, goalie worth in dollars (private cards)
+- Change: goalies rated by a state-space model with an age curve (nhl/worth/goalie_skill.py), settings learned from 2005-06 to 2020-21. Goalie worth prints for this season and next, to $0.1M (Eric, Dec 27), with the range in the bottom line.
+- Why: Eric (Dec 27): judge goalies on goals saved above expected instead of game results, use more than one kind of evidence, push principal components, GLMs and deeper methods.
+- Evidence: ten half seasons since January 2022, slope 1.12 [.75, 1.42], squared error removed 4.0% [1.3, 7.2] of the 10% or so that is not chance. Principal components, GLMs, mixed models, a Gaussian process and boosted trees did not beat it. Weak: 2023-24 and goalies who changed teams. Worth's main test (skaters and goalies on game results) is +0.0049 [-0.0030, +0.0132] over pay, still not proven.
+- Model Reviewer: rating passes with conditions; dollars pass for private cards, provisional until a frozen test after the regular season.
+- Posts affected: none (private cards).
+- Rolled back if: the frozen ratings remove no error on games after Dec 27 and the interval over all halves includes 0.
+
 ## 2026-12-27 · NHL goalie contract price v2.4 -> v3 · PR 243
 - Change: learned from 274 goalie deals since 2010 instead of 58, on his whole record, best workloads, career starts and past pay (nhl/contracts/goalies.py, goalie_deals.csv). Six wrong rows in signings.csv corrected. The worth refresh, broken since the on-ice files were added on Dec 26, runs again.
 - Why: Eric (Dec 27): "How are the goalie contracts predicted so accurately by guys like Dom? ... What are we missing here?"; "We should grab contract history too."

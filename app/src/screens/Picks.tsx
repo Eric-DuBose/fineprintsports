@@ -10,9 +10,9 @@ import { core, gameById, gameFile, inkOf, record, team, type Game } from "../lib
 import { etClock, etTime, fmtDay, pair, pc, plural } from "../lib/fmt";
 import { brier, rng } from "../lib/replay";
 import { cheer, thud } from "../lib/haptics";
-import { getStore, setStore, useStore, type Pick } from "../lib/store";
+import { getStore, playedToday, setStore, useStore, type Pick } from "../lib/store";
 
-const save = (g: Game, p: number) => { setStore({ picks: { ...getStore().picks, [g.id]: { sport: g.s, id: g.id, date: g.d, home: g.h, away: g.a, p, model: g.pre!, at: new Date().toISOString() } } }); };
+const save = (g: Game, p: number) => { setStore({ picks: { ...getStore().picks, [g.id]: { sport: g.s, id: g.id, date: g.d, home: g.h, away: g.a, p, model: g.pre!, at: new Date().toISOString() } } }); playedToday(); };
 
 /** Slide to a win chance. The model's number stays hidden until the reader locks one in (except on the preview page, where it is already on top). */
 export function PickBox({ g }: { g: Game }) {
@@ -75,7 +75,7 @@ export function Blind() {
       <View style={{ flexDirection: "row", marginTop: 10 }}>{[g.a, g.h].map((t, i) => <View key={t} style={{ flex: 1, backgroundColor: inkOf(g, t), padding: PAD, alignItems: i ? "flex-end" : "flex-start" }}><View style={{ width: 62, height: 62, borderRadius: 31, backgroundColor: C.paper, alignItems: "center", justifyContent: "center" }}><Logo sport={g.s} team={t} size={48} /></View><T w="b" size={22} c={C.paper} style={{ marginTop: 8 }}>{team(g.s, t).n}</T><T c={C.paper} size={14}>{record(g.s, t)} today</T><T w="b" size={56} lh={66} c={C.paper}>{shown ? (i ? g.hs : g.as_) : "?"}</T></View>)}</View>
       <View style={{ padding: PAD }}>
         <T w="b" size={20}>{Math.abs(p - 0.5) < 0.005 ? "Too close to call" : `${team(g.s, p > 0.5 ? g.h : g.a).n}, ${pc(Math.max(p, 1 - p))}`}</T>
-        {!shown ? <><Slider v={1 - p} onV={(v) => setP(Math.min(0.99, Math.max(0.01, 1 - v)))} left={inkOf(g, g.a)} right={inkOf(g, g.h)} label={`Your chance for the ${team(g.s, g.a).n}`} /><Btn style={{ marginTop: 8 }} onPress={() => { setStore({ calls: { ...getStore().calls, [g.id]: [p, g.pre!, hw] } }); setShown(true); mine < them ? cheer() : thud(); }}>Show me</Btn></> : (
+        {!shown ? <><Slider v={1 - p} onV={(v) => setP(Math.min(0.99, Math.max(0.01, 1 - v)))} left={inkOf(g, g.a)} right={inkOf(g, g.h)} label={`Your chance for the ${team(g.s, g.a).n}`} /><Btn style={{ marginTop: 8 }} onPress={() => { setStore({ calls: { ...getStore().calls, [g.id]: [p, g.pre!, hw] } }); playedToday(); setShown(true); mine < them ? cheer() : thud(); }}>Show me</Btn></> : (
           <View accessibilityLiveRegion="polite">
             <T size={17} lh={26} style={{ marginTop: 6 }}>The model said {team(g.s, g.pre! >= 0.5 ? g.h : g.a).n}, {pc(Math.max(g.pre!, 1 - g.pre!))}. You missed by {mine.toFixed(2)}, the model by {them.toFixed(2)}.</T>
             <T w="b" size={20} c={mine < them ? C.up : C.down} style={{ marginTop: 4 }}>{mine < them ? "You beat it." : mine === them ? "Dead even." : "The model takes this one."}</T>

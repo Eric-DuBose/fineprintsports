@@ -149,7 +149,7 @@ def learn_all(folder):
         with Pool(4) as p: f.write_bytes(pickle.dumps(dict(p.imap_unordered(grid_job, [(k, i) for k in B.GRID for i in range(6)], chunksize=1))))
     G = pickle.loads(f.read_bytes())
     B.rapm_grid = lambda k, i: G[k, i]; Q = {}
-    for u in range(7): Q[u] = B.learn(u); print(u, Q[u]["set"], Q[u]["goalie"], small(Q[u]["zero"]), flush=True)
+    for u in range(7): Q[u] = B.learn(u); print(u, Q[u]["set"], small(Q[u]["zero"]), flush=True)
     RS = B.results(); win = B.wins_per_goal(RS); V = {i: B.season_value(PAIRS[i][0], Q[i], win[0]) for i in range(6)}
     S = R.signings().copy(); S["on"] = S.signed.str[:7] + "-01"; done = lambda on: sum(B.span(i)[1] <= pd.Timestamp(on) for i in range(6))
     with Pool(4) as p: war = dict(p.imap_unordered(signing, [(on, Q[done(on)], win[0], Q[6]["zero"]) for on in sorted(S.on.unique())], chunksize=1)); pay = dict(zip(range(6), p.map(market, [(PAIRS[i][0], int(PAIRS[i][0][:4])) for i in range(6)], chunksize=1)))

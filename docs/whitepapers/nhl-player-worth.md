@@ -2,7 +2,7 @@
 
 Code: `nhl/worth/worth.py` (look a player up), `nhl/worth/ratings.py` (the ratings), `nhl/worth/backtest.py` (learning and tests).
 Feeds: nothing yet. Meant to replace "Worth at 27" on the on-demand player card (private). Built Dec 26 2026.
-**Model Reviewer, Dec 26 2026: skaters pass with conditions, which this version meets. Goalies are blocked, so they get no dollar figure.**
+**Model Reviewer: skaters pass with conditions, which this version meets (Dec 26, 2026). Goalies print on private cards since Dec 27, provisionally ([nhl-goalie-skill.md](nhl-goalie-skill.md)).**
 
 ## What it answers
 
@@ -67,7 +67,7 @@ Players on deals of $1M or less would be the cleaner group, but the file has 30 
 | Replacement forward (2,562 hours) | -0.24 | +0.05 | -0.12 |
 | Replacement defenseman (2,335 hours) | -0.10 | -0.08 | -0.09 |
 
-A replacement goalie allows 0.019 (+/- 0.033) more goals per xG. A freely available player does not take a star's power-play shifts; the next man up does. So power-play and
+A replacement goalie allows .022 (+/- .011) more goals per xG. A freely available player does not take a star's power-play shifts; the next man up does. So power-play and
 penalty-kill time is measured against teammates left out of those units (-0.52 for forwards and -0.76 for defensemen on the power play, -0.46 and -0.09 on the penalty kill).
 
 **4. Dollars.** The 32 teams have $2.70 billion of cap room left after 23 minimum salaries each. The league's players are on pace for 528 wins above replacement. That is **4.9% of the cap a win, or
@@ -120,7 +120,7 @@ Intervals resample team-seasons, because a team's surprises last all season.
 | Known before the season | Log loss | Gain of worth over it [95% interval] |
 |---|---|---|
 | **Worth** | .6697 | |
-| **Pay (pay model's price)** | .6739 | **+0.0042 [-0.0042, +0.0125]** |
+| **Pay (pay model's price)** | .6739 | **+0.0049 [-0.0030, +0.0132]** |
 | Worth at 27 (the old card figure) | .6738 | +0.0041 [-0.0039, +0.0117] |
 | Points a game | .6730 | +0.0033 [-0.0031, +0.0096] |
 | Ice time | .6803 | +0.0106 [+0.0000, +0.0213] |
@@ -163,20 +163,9 @@ Goaltending is 0.8 [-0.2, 1.9], so we have not shown that the goalie part predic
 Goalies: .10 [-.02, .21]. Defense is real with six seasons on hand. The preseason defense rating predicted the next season at close to face value for both positions, and rating defense from box scores alone cost 15% of the
 model's 5v5 score. It is still the noisier half: about two thirds as repeatable as offense for forwards.
 
-## Goalies, second try (Dec 27, 2026): still blocked
+## Goalies (Dec 27, 2026)
 
-A version that read the whole record back to 2005-06 (saves above the league's average rate before shot data starts) and learned its pull from every season before the one rated did better, not well enough:
-
-| Next-period goals saved above expected, five test periods | In use | Second try |
-|---|---|---|
-| Real effect per projected goal (1 is right) | .63 [.16, .94] | .80 [.43, 1.07] |
-| Squared error removed against calling everyone average | 1.7% [-3.8, 7.0] | 3.2% [-0.7, 7.4] |
-| Log loss gained by adding goalies to skaters | -.0004 [-.0033, .0026] | +.0003 [-.0022, .0029] |
-
-The Model Reviewer blocked dollars again. Two of the five periods miss a slope of 1, the settings that would run now were never tested forward, and for a goalie above $3M the likely range is about $5.6M either way. The skater aging curve also runs too kind to goalies: they kept .89 [.75, 1.01] of what it expects.
-The game test cannot settle it soon. The gain a good goalie rating should give is about .0008 in log loss against an interval of .0025 either way, so it needs around ten times the games.
-
-What happens next: a simpler version (a season losing 30% a year, 400 expected goals of average play mixed in, no term for his share of the starts) was frozen on Dec 27 in `goalie_candidate.py`. It scored 1.14 [.64, 1.49] and 3.9% [0.7, 7.3] on the same periods, but it was picked after seeing them, so only games from Dec 27 on count, graded once after the regular season. Half a season may not settle it: replayed on five earlier half seasons it failed once and fell short once more. If so, the same rule is frozen again before 2027-28 and the two are pooled. It also needs an aging curve of its own. The ratings in use have not changed.
+Goalies are now rated by a skill model with an age curve, judged on goals saved above expected instead of game results (Eric, Dec 27). Their dollars print on private cards for this season and next, provisionally. Everything about it is in [nhl-goalie-skill.md](nhl-goalie-skill.md). The older goalie numbers further up and down this page describe the version it replaced.
 
 ## Sense check
 
@@ -204,8 +193,7 @@ What a sharp fan would question:
 | Outside the top 12F/6D/2G after the season, by ice time | $3.2M | 14 | $15.7M | $15.0M | $14.6M | $11.3M | $6.2M | $5.4M |
 
   The after-the-season line picks players partly because they played badly or got hurt, which a team can't know when it needs a fill-in. The first line has a weakness of its own: some of its fill-ins won a regular job, which lifts it. Real teams with regulars have finished near 25 wins, and the worst since 2021-22 won 19 (San Jose, 2023-24). The true line probably sits between the first and the third, which would lower the prices of stars. We keep the first, because it uses only what a team knows when it needs a fill-in. Each range reaches the third line's figure.
-- **Goalies are not ready.** One season's results barely repeat in the next. The Model Reviewer measured .58 goals of real effect per projected goal [.06, .92], so the ratings are overconfident, and adding goalies to skaters made game forecasts no better (-0.0004 [-0.0036, +0.0028] log loss).
-  Goalies stay in the league total and in the tests, and `worth()` returns no dollars for them. Next step: a stronger pull toward average, then a slope that passes and a gain on games.
+- **Goalies are the least certain part.** Chance explains about 90% of how their half seasons differ, and adding them to skaters has not been shown to improve game forecasts. Their worth prints to $0.1M, with the range in the bottom line.
 - **Price of a win.** Free-agent deals ran $4.3M on one and two-year terms and $6.0M on longer ones. The file leaves out most deals under $1M.
 - Teammates who always play together are hard to tell apart. Empty-net goals, 3-on-3 and 4-on-4 are not credited. Faceoffs, leadership and playoffs are not in it.
 - Teammates of a missing star take some of his 5v5 minutes too; the model, like others of its kind, hands them all to a replacement.

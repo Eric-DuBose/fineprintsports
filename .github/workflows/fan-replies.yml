@@ -1,0 +1,25 @@
+# Reads unanswered fan replies on Bluesky for the Morning note (scripts/fan_replies.py). Eric approved it Dec 27 2026, Bluesky only.
+# Free, no secrets, posts nothing and saves nothing: the Morning note reads the list from this run's log.
+# 11:20 UTC is 6:20 AM ET in winter, early enough that a late start still beats the 8:09 AM note.
+name: Fan replies
+
+on:
+  schedule:
+    - cron: "20 11 * * *"
+  workflow_dispatch:
+  pull_request:
+    paths: ["scripts/fan_replies.py", "tests/test_fan_replies.py", ".github/workflows/fan-replies.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q requests==2.32.3
+      - run: python scripts/fan_replies.py

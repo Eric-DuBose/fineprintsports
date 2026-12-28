@@ -1,0 +1,20 @@
+{
+  "x": "https://x.com/i/status/2137378773615960441",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5p4l4xmy32z",
+  "updated_at": "2026-12-28T02:43:07.354228+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Camara's 11 rebounds do not appear in the facts, alt text or graphic, so the number can't be checked. It was cut.",
+      "The story put a Portland player's line next to Cunningham's absence without connecting them. It now sticks to one point about Detroit winning short-handed and adds Duren, who was also out.",
+      "Not part of the story line: the alt text says \"how rare the game was\" twice and should be fixed by the writer.",
+      "rewrite rejected: number 9 not in the caption, facts or alt text",
+      "Camara's 11 rebounds don't appear in the facts, alt text or graphic, so they can't be checked.",
+      "The old story put Cade Cunningham's absence right after a Portland player, which reads as confusing. It now sits with Detroit, along with Jalen Duren.",
+      "The earlier rewrite used a turnover difference of 9, which the code checks rejected. The new line uses Portland's 24 turnovers from the graphic."
+    ],
+    "before": "Pistons 104, Trail Blazers 97\n\nDetroit led for 45 of 48 minutes. Portland's Toumani Camara had 24 points and 11 rebounds, and Cade Cunningham was out.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #DetroitBasketball #RipCity",
+    "after": "Pistons 104, Trail Blazers 97\n\nDetroit was without Cade Cunningham and Jalen Duren and still led for 45 of 48 minutes. Portland turned the ball over 24 times.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #DetroitBasketball #RipCity",
+    "model": "claude-sonnet-5-6"
+  }
+}

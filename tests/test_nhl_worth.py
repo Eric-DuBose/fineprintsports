@@ -42,8 +42,10 @@ def test_nobody_is_worth_less_than_the_minimum_and_ranks_are_ranks():
     assert W.worth(P.index[0])["rank_all"] == 1
 
 
-def test_goalies_get_no_dollars():
-    w = W.worth(VASILEVSKIY); assert w["dollars"] is None and w["low"] is None and w["share"] is None and not w["at_max"] and w["notes"]
+def test_goalie_dollars_stop_after_next_season():
+    w = W.worth(VASILEVSKIY); assert w["low"] <= w["dollars"] <= w["high"] and w["give"] > 1 and w["printed"] == f"${w['dollars']:.1f}M"     # Eric, Dec 27: "8.1 is different than 8, or 9"
+    assert W.worth(VASILEVSKIY, W.SEASON + 1)["dollars"] < w["dollars"], "a year older at 32"
+    late = W.worth(VASILEVSKIY, W.SEASON + 2); assert late["dollars"] is None and late["printed"] is None and late["share"] is None
 
 
 def test_the_leagues_wins_cost_the_leagues_cap_money():

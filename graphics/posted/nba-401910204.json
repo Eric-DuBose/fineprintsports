@@ -1,0 +1,15 @@
+{
+  "x": "https://x.com/i/status/2137401754975359055",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5pbohogfu2v",
+  "updated_at": "2026-12-28T04:14:28.016194+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "\"11 rebounds\" is not in the facts, alt text or graphic, so it can't be checked. I cut it and used the late offensive rebound, which all three support.",
+      "Outside the story line: the alt text says \"how rare the game was\" twice."
+    ],
+    "before": "Warriors 105, Timberwolves 104\n\nGolden State had a 9% chance with 50 seconds left. Yaxel Lendeborg finished with 28 points and 11 rebounds.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #DubNation #TakeRoot",
+    "after": "Warriors 105, Timberwolves 104\n\nGolden State had a 9% chance with 50 seconds left. Yaxel Lendeborg scored 28 and grabbed a key offensive rebound with 25 seconds to go.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #DubNation #TakeRoot",
+    "model": "claude-sonnet-5-6"
+  }
+}

@@ -1,0 +1,130 @@
+{
+ "text": "Nuggets 125, Pacers 102\n\nDenver led for 47 of 48 minutes. Jamal Murray had 38 points, and Nikola Jokic added 12 assists.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #MileHighBasketball #YesCers",
+ "alt": "The Fine Print NBA recap: Nuggets 125, Pacers 102. Win-chance chart with the biggest swings, how rare the game was this season, how often each team wins with average shooting, how rare the game was, a court map of where the points came from, and each team's rotation. Denver led for 47 of 48 minutes and beat Indiana 125-102. Jamal Murray scored 38, and Nikola Jokic had 12 assists while Indiana's Andrew Nembhard committed 5 turnovers.",
+ "gotn": false,
+ "facts": {
+  "game": "401910203",
+  "date": "2026-12-27",
+  "score": {
+   "DEN": 125,
+   "IND": 102
+  },
+  "pregame_home": 0.65,
+  "pregame_margin_home": 4,
+  "pregame_injuries": {
+   "DEN": [
+    [
+     "DeMar DeRozan",
+     "out",
+     1
+    ]
+   ],
+   "IND": [
+    [
+     "Tyrese Haliburton",
+     "out",
+     2
+    ],
+    [
+     "Quenton Jackson",
+     "out",
+     1
+    ]
+   ]
+  },
+  "low": [
+   0.6334753853495512,
+   "Q1 11:37",
+   0
+  ],
+  "four_factors": {
+   "efg": -6.7389555436374895,
+   "tovr": 16.897106285905842,
+   "orbr": 3.6809352925943535,
+   "ftr": 3.404037635467203
+  },
+  "fine_print_margin": {
+   "team": "DEN",
+   "points": 15.4
+  },
+  "luck3": {
+   "DEN": -4.112274678111589,
+   "IND": 4.887725321888411
+  },
+  "luckft": {
+   "DEN": 2.162006849080516,
+   "IND": -2.6422800002377578
+  },
+  "win": "DEN",
+  "lose": "IND",
+  "how_rare": {
+   "p_low": "Nuggets never trailed and led by as many as 25.",
+   "p_late": "Nuggets up 22 with 5:00 left. Pacers got no closer than 21.",
+   "p_big": "Kelly Oubre Jr.'s 23‑foot three with 4:08 left in the second. Nuggets: 81% to 76%.",
+   "p_swing": "No lead changes and no ties. Nuggets led for 47 of 48 minutes."
+  },
+  "nick": {
+   "DEN": "Nuggets",
+   "IND": "Pacers"
+  },
+  "gotn": false,
+  "records": {
+   "DEN": "18-12",
+   "IND": "14-18"
+  },
+  "line_scores": {
+   "DEN": "38|20|30|37",
+   "IND": "23|19|29|31"
+  },
+  "biggest_runs": [
+   "9-0 DEN Q2 2:17 to Q3 11:38",
+   "7-0 DEN Q1 9:26 to Q1 8:45",
+   "7-0 IND Q1 3:27 to Q1 2:25"
+  ],
+  "cold_spells": {
+   "DEN": [
+    11,
+    "Q1 0:29",
+    "Q2 7:21"
+   ],
+   "IND": [
+    5,
+    "Q2 1:41",
+    "Q3 11:21"
+   ]
+  },
+  "expected_points": {
+   "DEN": 117.7,
+   "IND": 102.4
+  },
+  "rarity_top_pct": {
+   "p_low": 87.3,
+   "p_late": 82.6,
+   "p_big": 92.1,
+   "p_swing": 86.7
+  },
+  "deck": "Denver led for 47 of 48 minutes and beat Indiana 125-102. Jamal Murray scored 38, and Nikola Jokic had 12 assists while Indiana's Andrew Nembhard committed 5 turnovers.",
+  "kicker": "Denver never trailed and led by as many as 25"
+ },
+ "headline": "Nuggets 125, Pacers 102",
+ "png": "NBA Recap IND at DEN.png",
+ "status": "auto",
+ "cards": [
+  {
+   "png": "cards/401910203_1.png",
+   "alt": "Nuggets 125, Pacers 102. Denver led for 47 of 48 minutes and beat Indiana 125-102. Jamal Murray scored 38, and Nikola Jokic had 12 assists while Indiana's Andrew Nembhard committed 5 turnovers. Win chance by minute, Nuggets low 63%. Deserved to win: 85% Nuggets, if both teams shot at average rates. Expected: Nuggets by 15. Final: Nuggets by 23. Best games: Jamal Murray 38 pts, 4 reb, 3 ast; Nikola Jokic 24 pts, 7 reb, 12 ast."
+  },
+  {
+   "png": "cards/401910203_2.png",
+   "alt": "Nuggets 125, Pacers 102. Court map of where the points came from. Nuggets: at the rim 32, other twos 38, corner threes 18, other threes 12, free throws 25. Pacers: at the rim 34, other twos 18, corner threes 15, other threes 24, free throws 11."
+  },
+  {
+   "png": "cards/401910203_3.png",
+   "alt": "Nuggets 125, Pacers 102. The four biggest swings, with the Nuggets win chance before and after: Q1 11:01, Christian Braun makes a 24-foot running jumper, 70% to 74%; Q2 4:45, Jalen Slawson makes a 26-foot three, 85% to 81%; Q2 4:08, Kelly Oubre Jr. makes a 23-foot three, 81% to 76%; Q2 3:22, Jamal Murray makes a 26-foot running pullup jumper, 81% to 85%."
+  },
+  {
+   "png": "cards/401910203_4.png",
+   "alt": "Nuggets 125, Pacers 102. Deserved to win: 85% Nuggets, if both teams shot at average rates. Expected: Nuggets by 15. Final: Nuggets by 23. Expected points: Nuggets 118, Pacers 102. 8-point shooting swing to the Nuggets, smaller than in 59% of games."
+  }
+ ]
+}

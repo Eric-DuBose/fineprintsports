@@ -1,0 +1,18 @@
+{
+ "at": "2026-12-27T23:20:00-05:00",
+ "png": "nhl-hiller-2026-12-27.png",
+ "text": "Jim Hiller is out in Toronto after 40 games.\n\nThe preseason betting line had the Leafs on pace for about 45 points by now. They have 31. Craig Berube had 52 at the same point, and Sheldon Keefe had 50.\n\n#LeafsForever #NHL",
+ "credit": {
+  "x": "Per Elliotte Friedman (@FriedgeHNIC).",
+  "bluesky": "Per Elliotte Friedman."
+ },
+ "tag_approved": "Eric, Dec 27 2026, 11:09 PM ET: post Hiller, cite Elliotte Friedman and tag him. This post only.",
+ "copy_approved": "Eric, Dec 27 2026, 11:09 PM ET",
+ "headline": "Jim Hiller is out in Toronto after 40 games",
+ "alt": "Line chart of points above or below the preseason betting pace over each coach's first 40 games with Toronto. Jim Hiller, 2026-27: 12-21-7, 31 points against 45.5 expected, 14.5 below, goal difference minus 26. Craig Berube, 2024-25: 25-13-2, 52 points against 50.0 expected, 2.0 above, goal difference plus 15. Sheldon Keefe, 2019-20: 23-13-4, 50 points against 49.5 expected, 0.5 above, goal difference plus 18. Hiller's line drops during nine straight losses in games 17 to 25 and seven straight losses at the end.",
+ "facts": {
+  "source": "Elliotte Friedman's report, Dec 27 2026 (Eric)",
+  "games_through": "2026-12-26",
+  "numbers": "nhl/coaches/cards.py, data and sources in nhl/coaches/data/2026-12-28.json"
+ }
+}

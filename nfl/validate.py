@@ -26,6 +26,7 @@ DATA, RAW = HERE / "data", HERE / "raw"
 sys.path.insert(0, str(HERE))
 args = set(sys.argv[1:])
 SEASON = 2026
+os.environ["FPWP_KEEP_POSTED"] = "0"   # grade today's win model on every game, not the version older games were posted with
 
 if "--retrain" in args:
     import wp_model
@@ -39,6 +40,9 @@ if "--no-sweep" not in args:
     import atexit
     gt_f = DATA / "game_table.pkl"; gt_bytes = gt_f.read_bytes()
     atexit.register(gt_f.write_bytes, gt_bytes)   # restored on any exit, a crash included
+    # the rescored plays carry today's model on every game; put back the file recap.py reads, or drop it so it is rebuilt
+    hp_f = DATA / "pbp_2026_house.pkl"; hp_bytes = hp_f.read_bytes() if hp_f.exists() else None
+    atexit.register(lambda: hp_f.write_bytes(hp_bytes) if hp_bytes is not None else hp_f.unlink(missing_ok=True))
     refresh.game_table(refresh.score())
 
 out = ["# NFL recap models: validation", "",

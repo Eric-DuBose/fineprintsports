@@ -2,8 +2,8 @@
 title: "NFL win probability, swing plays and player credit"
 dek: "Our own win-probability model, how we pick a game's biggest swings, and how each play's value is split among players."
 sport: nfl
-version: "2.2"
-updated: 2026-12-09
+version: "3.0"
+updated: 2026-12-27
 order: 31
 ---
 
@@ -41,6 +41,15 @@ rise. Training data: every snap and kickoff of 2016–2025 (435,375 states), lab
 
 The spread comes from the play-by-play, or from the schedule file when a live feed lacks it. If neither has it, the
 game gets no win probability at all and its recap is held; it is never scored as a pick'em.
+
+### The last 10 minutes
+Late in a close game the expected score can mislead. Down 7 at the goal line, a touchdown and extra point only tie it. So from
+the 10:00 mark of the fourth quarter a second model takes over, trained only on late snaps since 2006 (blended in from 12:00).
+It adds the chance that the next score puts the offense ahead or ties the game, and how much clock the offense could kneel
+away. A leader who has the time and the room to kneel out the game gets 99.9%.
+
+On 2023 to 2026 games it never saw, log loss in the last five minutes of one-score games fell from 0.454 to 0.442. The public
+nflverse model scores 0.430.
 
 ### Validation (out of sample)
 | Test season | Trained on | Snaps | Brier (FP-WP) | Brier (nflverse Vegas WP) | Log loss (FP-WP / nflverse) | AUC (FP-WP / nflverse) |
@@ -121,6 +130,8 @@ game was decided.
 `nfl/credit.py` (player and special-teams credit, impact, Player of the Game), `nfl/recap.py` (swing plays).
 
 ## Changelog
+- **3.0 (Dec 27, 2026):** a separate model for the last 10 minutes and a kneel-out rule. Recaps posted before December 28 keep
+  their numbers.
 - **2.2 (Dec 9, 2026):** refit on the retrained expected-points model (see *NFL expected points, EPA and field goals*).
   Scored on seasons it never saw, the refit is as accurate as before (2024 to 2026 Brier within 0.0001). Because EPA and
   win probability added both moved, rebuilding the 192 decided 2026 recaps names a different Player of the Game in

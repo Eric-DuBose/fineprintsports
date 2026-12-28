@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2137581351234576750",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5qjkjersj23",
+  "updated_at": "2026-12-28T16:08:05.100771+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "\"Won 11 straight\" and \"10-0 in its last 10\" say the same thing twice. Before: \"Boston has won 11 straight and is 10-0 in its last 10, the hottest run in the league.\" After: \"Boston has won 11 straight, the longest active win streak in the league.\"",
+      "\"Holds the top spot in the West\" now includes San Antonio's record, 28-6, which matches the facts and graphic.",
+      "Outside the story, for the writer: the alt text mentions a \"wins above or below what the margin predicts\" column that isn't on the graphic. It also says \"projected wins\" where the graphic shows a projected record, and \"Boston lead\" should be \"Boston leads\"."
+    ],
+    "before": "NBA standings through Dec 27\n\nBoston has won 11 straight and is 10-0 in its last 10, the hottest run in the league. San Antonio holds the top spot in the West.\n\n#FinePrintSports #NBA #DifferentHere #PorVida",
+    "after": "NBA standings through Dec 27\n\nBoston has won 11 straight, the longest active win streak in the league. San Antonio leads the West at 28-6.\n\n#FinePrintSports #NBA #DifferentHere #PorVida",
+    "model": "claude-sonnet-5-6"
+  }
+}

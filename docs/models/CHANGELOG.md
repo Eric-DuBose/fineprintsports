@@ -43,6 +43,17 @@ Format:
 - Posts affected: none (private cards).
 - Rolled back if: the 2027 goalie signings are priced worse than v2.4 would have (both logged in nhl/contracts/predictions/).
 
+## 2026-12-27 · NHL preview: three most likely finals replace the score pick · display rule
+- Change: the preview card lists the three most common finals of the 10,000 simulated games, either team winning, with
+  their chances. The drawn projected final (PR 132) is gone. Sim inputs are rounded before the run, so the list and the
+  grid come from identical games. Win chances are unchanged, so no version bump.
+- Why: Eric (Dec 27) saw the box on a 4-3 while 4-1 came up more often, then dropped the score pick for the top three.
+- Evidence: 18 games on Dec 26 and 27. The three finals cover about 18% of simulated games on average; both teams appear
+  in 7 of 18. An exact score hits about 6% of the time at best, so exact scores are not graded.
+- Review: no Model Reviewer run; no model output changed. Eric OK: Dec 27 in the thread.
+- Posts affected: NHL game preview pick card and its alt text.
+- Rolled back if: Eric wants a single score back.
+
 ## 2026-12-26 · NHL player card: average player in his role on the chart, map of the goals he sets up, 84 games · PR 243
 - Change: the running total has a dotted line at the pace of the average player on the same line or pair this season (goalies: No. 1 goalies), and the table's role row is now that same average instead of the median. A second rink shows where the goals he had the first assist on were scored from, since 2024-25, with who finished them. The chart and the summer forecast's schedule now use 84 games from 2026-27.
 - Why: Eric (Dec 26): "id love a dotted line that shows the avg top pair defensemen"; "what about a Where he sets up goals?"; "now 84 games."

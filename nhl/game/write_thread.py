@@ -39,7 +39,7 @@ SYSTEM = ("You write The Fine Print's NHL game preview for X and Bluesky. Return
 The preview is one post carrying four cards, in this order: pick, little, ladder, goalies.
 - pick: headline_card is the hook. It is the most surprising true fact in the facts, stated plainly with a number,
   the way a sharp beat writer would lead. pick_line backs it in one or two sentences (recent results, next meeting).
-  The card already shows the modeled winner, the win chance and the projected final score, so do not repeat them there.
+  The card already shows the modeled winner, the win chance and the three most likely final scores, so do not repeat them there.
 - little: little_keys = exactly 8 of the "little" stats, the ones that tell this game's story (extreme ranks, big gaps).
 - ladder: league ranks for 5-on-5 shot share, chance share, best-chance share and goal share, power play, penalty kill and
   team goals saved against an average goalie (metrics key gsax: positive means the goalies saved more than average).
@@ -54,8 +54,8 @@ The preview is one post carrying four cards, in this order: pick, little, ladder
   about the pick and nothing about how it is made: never "model", "simulated", "sims", "10,000", "win probability",
   "expected goals", "xG", "percent chance". On the cards it is "our pick", never "my". Plain hockey words a casual fan uses
   (chances, good looks, finishing, power play, kills, saves); no stat jargon.
-Win chance: always the whole percent of sim.model_home_win (home) or 1 minus it (away). Projected final score: sim.pick_final
-(one seeded draw from simulated games the pick wins by 1 to 3 goals; it is not the most likely score, so never call it that).
+Win chance: always the whole percent of sim.model_home_win (home) or 1 minus it (away). The card's three
+most likely finals are sim.top_finals; there is no score pick, so never write a predicted or projected score.
 Never say "deserve". Home team is listed second ("X at Y").
 
 """ + HUMAN_RULES + "\n" + STORY_RULES)

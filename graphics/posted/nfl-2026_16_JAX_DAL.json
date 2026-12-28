@@ -1,0 +1,15 @@
+{
+  "x": "https://x.com/i/status/2137560050990231765",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5qet7bqjc2d",
+  "updated_at": "2026-12-28T14:43:27.981462+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "The 15-yard Meyers run also drew a face mask flag, so the win chance swing wasn't from the run alone. Added the flag and his name.",
+      "Graphic check for the desk, not a hold: Montaric Brown is Player of the Game at +11%, but Jaguars teammate Antonio Johnson shows +12% under 'Most impact on win chance'. The facts say Brown was picked for most impact on the winning side, so confirm the selection rule."
+    ],
+    "before": "Jaguars 30, Cowboys 24\n\nDallas threw for 287 yards to Jacksonville's 141 and lost. A 15-yard run by a wide receiver moved the win chance more than the late interception.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #DUUUVAL #DallasCowboys",
+    "after": "Jaguars 30, Cowboys 24\n\nDallas threw for 287 yards to Jacksonville's 141 and lost. Jakobi Meyers' 15-yard run, with a face mask flag, moved the win chance more than the late interception.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #DUUUVAL #DallasCowboys",
+    "model": "claude-sonnet-5-6"
+  }
+}

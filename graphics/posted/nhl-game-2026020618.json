@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2137398173442150646",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5pauyjihp2t",
+  "updated_at": "2026-12-28T04:00:13.263139+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "\"Anaheim scored four goals on 25 shots\" repeats the score in the head and adds little. Replaced with Carlsson's 3-point night, which is in the facts and on the graphic.",
+      "\"Every shot is in the graphic, in order\" is filler and gives a casual fan little reason to open it. Cut.",
+      "Graphic note for the writer (not changed here): \"Cutter Gauthier won it with 3:41 left\" can read as a tiebreaking goal. Carlsson's goal made it 3-2, and Gauthier's made it 4-2. It counts as the game-winner, but \"scored the game-winner\" or \"made it 4-2\" would be clearer."
+    ],
+    "before": "Ducks 4, Avalanche 3\n\nColorado outshot Anaheim 38-25 and still lost. Anaheim scored four goals on 25 shots. Every shot is in the graphic, in order.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #GoAvsGo #FlyTogether",
+    "after": "Ducks 4, Avalanche 3\n\nColorado outshot Anaheim 38-25 and still lost. Leo Carlsson had a goal and 2 assists for the Ducks.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #GoAvsGo #FlyTogether",
+    "model": "claude-sonnet-5-6"
+  }
+}

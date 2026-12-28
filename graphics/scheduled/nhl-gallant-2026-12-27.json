@@ -1,0 +1,17 @@
+{
+ "at": "2026-12-27T23:25:00-05:00",
+ "png": "nhl-gallant-2026-12-27.png",
+ "text": "Gerard Gallant starts fast. It hasn't lasted.\n\nVegas made the Cup Final in year one and fired him in year three. The Rangers made the East final in year one, and he was gone after two.\n\n#LeafsForever #NHL",
+ "credit": {
+  "x": "Per Elliotte Friedman (@FriedgeHNIC), it sounds like he's interim coach.",
+  "bluesky": "Per Elliotte Friedman, it sounds like he's interim coach."
+ },
+ "tag_approved": "Eric, Dec 27 2026, 11:10 PM ET: post Gallant, tag Friedman again. This post only.",
+ "copy_approved": "Eric, Dec 27 2026 (this file merges only after he OKs the card and caption)",
+ "headline": "Gerard Gallant starts fast. It hasn't lasted.",
+ "alt": "Gerard Gallant's last two NHL jobs against preseason betting expectations. Line chart, first 40 games: Vegas 24.6 points above, Rangers 9.4 above, Jim Hiller's Leafs 14.5 below. Seasons: Vegas 2017-18, 109 points, 40.5 above, lost Stanley Cup Final. 2018-19, 93 points, 3.5 below, lost Round 1. 2019-20, 54 points in 49 games, 6.7 below, fired January 15. Rangers 2021-22, 110 points, 14.5 above, lost East final. 2022-23, 107 points, 7.5 above, lost Round 1, out May 6. Top five scorers' average points per 82 games: Vegas 43, Rangers 75, Leafs now 61.",
+ "facts": {
+  "source": "Elliotte Friedman: It sounds like Gerard Gallant is interim coach",
+  "numbers": "nhl/coaches/cards.py, data and sources in nhl/coaches/data/2026-12-28.json"
+ }
+}

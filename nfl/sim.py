@@ -38,7 +38,7 @@ TEAMS = sorted(t for ts in DIVS.values() for t in ts)
 IX = {t: i for i, t in enumerate(TEAMS)}
 DIV_ID = np.array([next(i for i, ts in enumerate(DIVS.values()) if t in ts) for t in TEAMS])
 CONF_ID = DIV_ID // 4
-SD_MARGIN, SD_TOTAL, RATING_SD, HFA_PRIOR = 13.0, 13.5, 2.0, 1.5   # SD_TOTAL: how far real totals land from ours (13.7, 2016-26)
+SD_MARGIN, SD_TOTAL, RATING_SD, HFA_PRIOR = 13.0, 13.5, 2.0, 1.5   # SD_TOTAL: how far real totals land from ours (13.5, 2019-26)
 PRIOR_CARRY = 0.5    # share of last season's power rating carried into this season
 LAM_TEAM = 8.0       # ridge weight pulling each team toward that start (was 3.0 toward zero, before the carryover)
 PRIOR_LAM = 3.0      # ridge weight used when rating last season itself
@@ -136,7 +136,8 @@ def scoring_ratings(d, lam, prior, mu):
 
 def roofed(x):
     """1 for a dome or a retractable-roof stadium, open or closed; both are known before the week starts."""
-    if isinstance(x.roof, str): return float(x.roof != "outdoors")
+    r = getattr(x, "roof", None)
+    if isinstance(r, str): return float(r != "outdoors")
     return float(x.home_team in RETRACTABLE and x.location != "Neutral")
 
 

@@ -2,8 +2,8 @@
 title: "NFL season simulation: projected records, playoff odds and likely scores"
 dek: "How we play out the rest of the season 10,000 times to get final records, seeds, Super Bowl odds, the most likely score of each game and which games matter most."
 sport: nfl
-version: "1.3"
-updated: 2026-12-12
+version: "1.4"
+updated: 2026-12-28
 order: 40
 ---
 
@@ -73,7 +73,7 @@ wind or temperature for an outdoor game, the total drops by 0.25 points per mph 
 below 40°F (up to 3). Domes and closed roofs are unaffected.
 
 A simulated game draws margin $\sim \mathcal{N}(m_g, 13^2)$ and total $\sim \mathcal{N}(t_g, 13.5^2)$, floored at 20. The 13.5
-is how far real totals have landed from our expected total (13.7 points, 2016 to 2026). The home team wins if the margin is above zero. Points
+is how far real totals have landed from our expected total (13.5 points, 2019 to 2026). The home team wins if the margin is above zero. Points
 are $(\text{total} \pm \text{margin})/2$, rounded.
 
 ## One season
@@ -128,6 +128,9 @@ rating gap with the shocked ratings: $P(\text{home wins}) = \Phi\big((h + r_{\te
   simulation results, not a mathematical clinch; we never call a clinch unless the league has.
 
 ## Changes
+- **1.4 (Dec 28, 2026):** score picks were too alike, so the pick's margin now follows our printed line, and the expected total also
+  uses last season's scoring, a roof and backup quarterbacks. On 2019 to 2026 games it had not seen, the typical miss on the total fell
+  from 13.67 to 13.47 points. Win chances, lines and playoff odds did not change, and posted picks stay as posted.
 - **1.3 (Dec 12, 2026):** no change to how win chances, lines or odds are computed. Win chances and Super Bowl odds now
   print as whole percents. The season record on the preview is graded from the picks as posted, with the weeks before
   launch labeled as a replay of the launch model (before, every week was recomputed with the current model). Each

@@ -88,7 +88,17 @@ for nm, p in (("old", D.old), ("new", new), ("new, no quarterback input", noqb),
 for nm, p in (("new", new), ("no quarterback input", noqb)):
     print(f"  squared-error gain over old, {nm}: {ci(((D['T'] - D.old) ** 2 - (D['T'] - p) ** 2)[between(TEST)])}")
 for s in range(TEST[0], LAST + 1):
-    print(f"  {s}: gain {mse(D.old, (s, s)) - mse(new, (s, s)):+.1f}  slope {slope(new, (s, s))}  bias {(D['T'] - new)[between((s, s))].mean():+.2f}")
+    print(f"  {s}: gain {mse(D.old, (s, s)) - mse(new, (s, s)):+.1f}  slope {slope(new, (s, s))}  bias {ci((D['T'] - new)[between((s, s))])}")
+prev = X.copy()   # stand-in for a Wednesday listing: whoever started the team's last game
+for s, w, d, l in WEEKS:
+    if s < TEST[0] or not len(d): continue
+    x = pd.concat([d[["week", f"{z}_team", f"{z}_qb_id"]].set_axis(["w", "t", "q"], axis=1) for z in ("home", "away")]).sort_values("w").groupby("t").q.last()
+    prev.loc[l.index, "qb"] = S.total_inputs(G, s, d, l.assign(home_qb_id=l.home_team.map(x), away_qb_id=l.away_team.map(x)), *best).qb
+swap = new.copy()
+for s in range(TEST[0], LAST + 1):   # same fitted weights, only the quarterback input changes
+    q = between((s, s)); wt = walk(X, upto=s - 1)[1]["b"][2]; swap[q] = (new + wt * (prev.qb - X.qb))[q].clip(34, 60)
+print("  squared-error gain over old, last game's starter as the listing:", ci(((D["T"] - D.old) ** 2 - (D["T"] - swap) ** 2)[between(TEST)]))
+bare, _ = walk(X, ("rate",)); print("  squared-error gain over old, scoring ratings only (no roof, no quarterback):", ci(((D["T"] - D.old) ** 2 - (D["T"] - bare) ** 2)[between(TEST)]))
 
 print("\n== score picks")
 pair, team, n = W.score_freq(CSV)

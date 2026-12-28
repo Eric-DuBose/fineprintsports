@@ -209,7 +209,7 @@ $$P(\text{home wins}) = \Phi\!\left(\frac{m_g}{\sqrt{13^2 + 2\cdot 2^2}}\right) 
 Why normal margins: Stern (1991) showed NFL margins around the point spread are close to normal with a standard
 deviation near 14 points. The residual standard deviation of our own margins, 13.07 points over 2021 to 2026 (below),
 supports 13 plus the shock. The total sd of 13.5 (9.5 before December 9) matches how far real totals land from
-$t_g$: 13.7 points over 2016 to 2026.
+$t_g$: 13.5 points over 2019 to 2026.
 
 ### Score prediction
 
@@ -220,8 +220,8 @@ picks the (winner, loser) score, winner 10 to 59, that maximizes
 $$\log f(w, l) - \frac{\big((w + l) - \tilde t\big)^2}{2 \cdot 1^2},$$
 
 where $\tilde t$ is the median simulated total and $f$ is how often that final has happened since 2010, smoothed toward the
-product of how often each team score happens. The favorite is always the winner, and the pick can never sit on the other
-side of a betting line from our own printed line. The 1-point give on the total is the value with the lowest miss per
+product of how often each team score happens. The favorite is always the winner, and the pick does not land on the other
+side of a betting line from our own printed line (the one exception would be a printed Pick'em against a half-point line). The 1-point give on the total is the value with the lowest miss per
 team on 2013 to 2018. That curve is shallow (7.483 at 1, 7.499 at 2, 7.571 at 10), so the exact value is not sharply known.
 
 ### Seeds and playoffs
@@ -304,7 +304,14 @@ earlier unseen predictions (0.84 for the production fit). Weather is blank throu
 | Calibration slope [95%] | 0.79 [0.59, 1.00] | 0.89 [0.73, 1.06] | 1.00 [0.88, 1.13] |
 
 Paired squared-error gain 5.39, 95% interval 3.06 to 7.74 (weeks resampled), positive in all eight seasons; without the
-quarterback input 4.66, 2.81 to 6.57. The slope interval contains 1 in every season.
+quarterback input 4.66, 2.81 to 6.57. The slope interval contains 1 in every season. The average miss does not pass in
+every season: in 2021 totals ran 2.01 points too high, and that interval (0.47 to 3.46) excludes zero. The other seven
+include it.
+
+The gain is probably a little flattering. The numeric settings came from 2013 to 2018 alone, but the choice of inputs (roof,
+quarterback, weather) was explored with the test results in view. The conservative figure uses scoring ratings only, with
+neither roof nor quarterback: 2.68, 1.18 to 4.30. On 2013 to 2018 alone the full version's gain over the old formula is 2.3,
+with an interval that includes a small loss (Model Reviewer: -0.44 to 5.01). Games after December 24, 2026 are the first fully unseen test.
 
 | Score picks, 2019 to 2026 | Old | New | Real finals |
 |---|---|---|---|
@@ -318,7 +325,8 @@ quarterback input 4.66, 2.81 to 6.57. The slope interval contains 1 in every sea
 Miss per team improves by 0.079, 95% interval 0.030 to 0.127. Winners, win chances and playoff odds do not change.
 
 Limits: totals ran 2.0 points too high in 2021 and 1.3 too low in 2024, because the league's scoring level moves between
-seasons. The backtest uses actual starting quarterbacks, not the Wednesday listing. The closing total is still clearly
+seasons. The backtest uses actual starting quarterbacks, not the Wednesday listing; with
+the starter of each team's last game standing in for that listing, the squared-error gain is 4.17, 1.90 to 6.59. The closing total is still clearly
 better. The frequency table $f$ uses every season since 2010, test seasons included.
 
 ### Playoff odds

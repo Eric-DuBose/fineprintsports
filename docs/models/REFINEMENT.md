@@ -77,6 +77,9 @@ scorecard's number crunching are plain scripts with no model calls.
   angles. (NHL needs about a month of history before the first comparison.)
 - NFL: nflverse injuries, depth charts and snap counts for the season sim's quarterback and injury adjustments; Next
   Gen Stats for expected points.
+- NFL expected totals v2 (Dec 28): grade it every month on games after Dec 24, 2026, the first fully unseen ones, against the
+  old formula (nfl/review/totals_review.py; the preview JSON's `expected_totals` holds what we posted). Also test a larger
+  roof effect (2019-26 roofed games beat our total by 1.8 more than outdoor ones, SE 0.6) and a real weather forecast.
 - NBA: player on/off from ESPN play-by-play for injury adjustments.
 - College basketball: only if Eric opens a desk (hoopR, SportsDataverse NCAA MBB, CollegeBasketballData).
 

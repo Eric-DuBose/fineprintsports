@@ -43,6 +43,7 @@ def test_roof_blank_only_counts_for_retractable_homes():
     r = lambda **k: S.roofed(next(pd.DataFrame([game(**k)], columns=COLS).itertuples()))
     assert r(roof="dome") == r(roof="open") == r(roof="closed") == 1 and r() == 0
     assert r(roof=np.nan, home_team="DAL") == 1 and r(roof=np.nan) == 0 and r(roof=np.nan, home_team="DAL", location="Neutral") == 0
+    assert S.roofed(next(pd.DataFrame([game()]).drop(columns="roof").itertuples())) == 0   # no roof column at all
 
 
 def test_expected_total_inputs():

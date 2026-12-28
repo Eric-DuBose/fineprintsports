@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2137666145482137624",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5r4f2rbg52d",
+  "updated_at": "2026-12-28T21:45:03.162723+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "\"The graphic shows\" narrates the image instead of telling what happened, which reads stiffly.",
+      "The 54% figure leaves out that Bowman's goal tied the game, so a casual fan can't tell why the win chance fell.",
+      "\"Fewer good chances and still got three goals\" misses the clearer story: Vegas came back from two goals down to force overtime."
+    ],
+    "before": "Wild 4, Golden Knights 3 (OT)\n\nVegas had fewer good chances and still got three goals. The graphic shows Minnesota's win chance falling to 54% before Boldy's winner.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #VegasBorn #MNWild",
+    "after": "Wild 4, Golden Knights 3 (OT)\n\nVegas came back from two goals down to tie it late in the third. Matt Boldy then won it for Minnesota in overtime.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #VegasBorn #MNWild",
+    "model": "claude-sonnet-5-6"
+  }
+}

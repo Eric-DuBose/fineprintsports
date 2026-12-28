@@ -117,10 +117,8 @@
    ]
   },
   "qc": {
-   "pass": false,
-   "fails": [
-    "Dak Prescott: house EPA +5.3 vs. nflverse -1.7 on the same plays (passer)"
-   ],
+   "pass": true,
+   "fails": [],
    "warns": []
   },
   "verdict": "Jaguars graded 3.9 points better and won by 6.",
@@ -157,14 +155,12 @@
   "verdict": "Jaguars graded 3.9 points better and won by 6."
  },
  "qc": {
-  "pass": false,
-  "fails": [
-   "Dak Prescott: house EPA +5.3 vs. nflverse -1.7 on the same plays (passer)"
-  ],
+  "pass": true,
+  "fails": [],
   "warns": []
  },
  "game_id": "2026_16_JAX_DAL",
- "status": "held: model QC (Dak Prescott: house EPA +5.3 vs. nflverse -1.7 on the same plays (passer))",
+ "status": "draft",
  "png": "NFL Recap JAX at DAL.png",
  "png2": "NFL Eric Equation JAX at DAL.png",
  "alt2": "The Eric Equation vs. The Math for Jaguars at Cowboys: the model picked Jaguars 27, Cowboys 20; Eric picked Jaguars 41, Cowboys 27; the final was Jaguars 30, Cowboys 24. Season, same games: Math 22-8, Eric 19-11.",

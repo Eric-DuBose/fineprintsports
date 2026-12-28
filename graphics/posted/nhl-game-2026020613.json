@@ -1,0 +1,15 @@
+{
+  "x": "https://x.com/i/status/2137364447656317085",
+  "updated_at": "2026-12-28T01:46:10.086115+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "The 53% for Columbus at the start of overtime looks wrong, even though the facts and alt text give it. The graphic has the Oilers at 55% after the tying goal (Columbus 45%), and McDavid's +45 move starts from that 55%. Cut it from the caption.",
+      "Writer or data desk: check the 53% peak in the facts file and alt text against the win-chance table before the alt text is used.",
+      "New hook uses the late tying goal. The graphic shows Knies scoring at 19:21 of the third, which is in the final minute."
+    ],
+    "before": "Oilers 4, Blue Jackets 3 (OT)\n\nOur model had Columbus at 53% when overtime began. McDavid's power-play goal 1:21 into OT settled it. See the win chance after every goal.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #LetsGoOilers #CBJ",
+    "after": "Oilers 4, Blue Jackets 3 (OT)\n\nMatthew Knies tied it for Columbus in the final minute of the third. Connor McDavid won it on the power play 1:21 into overtime. See the win chance after every goal.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #LetsGoOilers #CBJ",
+    "model": "claude-sonnet-5-6"
+  }
+}

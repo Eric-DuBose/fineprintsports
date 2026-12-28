@@ -223,13 +223,16 @@ written from it by `python scripts/assets.py readme`, so don't edit the tables b
 |---|---|---|---|---|---|---|
 | B-001 | Profile Icon | All | live | Art Director | `brand.py` |  |
 | B-002 | X Header | All | live | Art Director | `assets/brand/make_x_header.py` |  |
-| B-003 | Substack Banner | All | live | Art Director |  |  |
+| B-003 | Substack Banner | All | live | Art Director | `assets/brand/make_x_header.py` |  |
 | B-004 | Substack Logo | All | live | Art Director |  |  |
 | B-005 | Link Preview Card | All | site | Art Director |  |  |
 | B-006 | Shirt logo: main brand | All | files ready | Public Relations and Merchandising | project files: merch/main/ |  |
 | B-007 | Shirt logo: hockey | All | files ready | Public Relations and Merchandising | project files: merch/hockey/ |  |
 | B-008 | Shirt logo: football | All | files ready | Public Relations and Merchandising | project files: merch/football/ |  |
 | B-009 | Eric's voice guide | All | in use | Editor-in-Chief | `docs/voice/ERIC-VOICE.md` |  |
+| B-010 | X Header, dark | All | files ready | Art Director | `assets/brand/x-header-dark.png` |  |
+| B-011 | Bluesky Header, dark | All | files ready | Art Director | `assets/brand/bluesky-header-dark.png` |  |
+| B-012 | Substack Banner, dark | All | files ready | Art Director | `assets/brand/substack-banner-dark.png` |  |
 
 ## Documents and pages
 

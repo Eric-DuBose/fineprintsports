@@ -1,19 +1,19 @@
 {
  "date": "2026-12-28",
- "fetched_utc": "2026-12-28T16:33:30Z",
+ "fetched_utc": "2026-12-28T22:34:37Z",
  "source": "ESPN injury report; NHL rosters",
  "injuries": [
+  {
+   "team": "ANA",
+   "name": "Troy Terry",
+   "status": "Injured Reserve",
+   "fantasy": "IR"
+  },
   {
    "team": "ANA",
    "name": "Ville Husso",
    "status": "Day-To-Day",
    "fantasy": "Day-To-Day"
-  },
-  {
-   "team": "ANA",
-   "name": "Troy Terry",
-   "status": "Out",
-   "fantasy": "OUT"
   },
   {
    "team": "ANA",
@@ -59,6 +59,12 @@
   },
   {
    "team": "BUF",
+   "name": "Mattias Samuelsson",
+   "status": "Injured Reserve",
+   "fantasy": "IR"
+  },
+  {
+   "team": "BUF",
    "name": "Ukko-Pekka Luukkonen",
    "status": "Out",
    "fantasy": "OUT"
@@ -72,12 +78,6 @@
   {
    "team": "BUF",
    "name": "Jason Zucker",
-   "status": "Injured Reserve",
-   "fantasy": "IR"
-  },
-  {
-   "team": "BUF",
-   "name": "Mattias Samuelsson",
    "status": "Injured Reserve",
    "fantasy": "IR"
   },
@@ -101,15 +101,21 @@
   },
   {
    "team": "CGY",
-   "name": "Brennan Othmann",
+   "name": "Kevin Bahl",
    "status": "Injured Reserve",
    "fantasy": "IR"
   },
   {
-   "team": "CGY",
-   "name": "Kevin Bahl",
-   "status": "Injured Reserve",
-   "fantasy": "IR"
+   "team": "CHI",
+   "name": "Patrick Kane",
+   "status": "Day-To-Day",
+   "fantasy": "Day-To-Day"
+  },
+  {
+   "team": "CHI",
+   "name": "Teuvo Teravainen",
+   "status": "Day-To-Day",
+   "fantasy": "Day-To-Day"
   },
   {
    "team": "CHI",
@@ -181,7 +187,7 @@
    "team": "DAL",
    "name": "Mikko Rantanen",
    "status": "Injured Reserve",
-   "fantasy": "IR"
+   "fantasy": "IR-LT"
   },
   {
    "team": "DAL",
@@ -198,8 +204,8 @@
   {
    "team": "DET",
    "name": "Viktor Arvidsson",
-   "status": "Day-To-Day",
-   "fantasy": "Day-To-Day"
+   "status": "Out",
+   "fantasy": "OUT"
   },
   {
    "team": "DET",
@@ -257,21 +263,21 @@
   },
   {
    "team": "LAK",
+   "name": "Erik Haula",
+   "status": "Day-To-Day",
+   "fantasy": "Day-To-Day"
+  },
+  {
+   "team": "LAK",
    "name": "Darcy Kuemper",
    "status": "Injured Reserve",
    "fantasy": "IR"
   },
   {
    "team": "MIN",
-   "name": "Marcus Foligno",
-   "status": "Day-To-Day",
-   "fantasy": "Day-To-Day"
-  },
-  {
-   "team": "MIN",
    "name": "Zach Bogosian",
-   "status": "Out",
-   "fantasy": "OUT"
+   "status": "Injured Reserve",
+   "fantasy": "IR"
   },
   {
    "team": "MIN",
@@ -302,12 +308,6 @@
    "name": "Kaiden Guhle",
    "status": "Injured Reserve",
    "fantasy": "IR"
-  },
-  {
-   "team": "NSH",
-   "name": "Mavrik Bourque",
-   "status": "Day-To-Day",
-   "fantasy": "Day-To-Day"
   },
   {
    "team": "NJD",
@@ -431,18 +431,6 @@
   },
   {
    "team": "PIT",
-   "name": "Connor Dewar",
-   "status": "Day-To-Day",
-   "fantasy": "Day-To-Day"
-  },
-  {
-   "team": "PIT",
-   "name": "Evgeni Malkin",
-   "status": "Day-To-Day",
-   "fantasy": "Day-To-Day"
-  },
-  {
-   "team": "PIT",
    "name": "Samuel Girard",
    "status": "Injured Reserve",
    "fantasy": "IR"
@@ -485,27 +473,21 @@
   },
   {
    "team": "SJS",
+   "name": "Zack Ostapchuk",
+   "status": "Injured Reserve",
+   "fantasy": "IR"
+  },
+  {
+   "team": "SJS",
    "name": "Michael Misa",
-   "status": "Day-To-Day",
-   "fantasy": "Day-To-Day"
+   "status": "Out",
+   "fantasy": "OUT"
   },
   {
    "team": "SJS",
    "name": "Yaroslav Askarov",
    "status": "Injured Reserve",
    "fantasy": "IR"
-  },
-  {
-   "team": "SJS",
-   "name": "Igor Chernyshov",
-   "status": "Injured Reserve",
-   "fantasy": "IR"
-  },
-  {
-   "team": "SJS",
-   "name": "Quentin Musty",
-   "status": "Injured Reserve",
-   "fantasy": "IR-NR"
   },
   {
    "team": "SEA",
@@ -672,14 +654,14 @@
   {
    "team": "VGK",
    "name": "Rasmus Andersson",
-   "status": "Day-To-Day",
-   "fantasy": "Day-To-Day"
+   "status": "Out",
+   "fantasy": "OUT"
   },
   {
    "team": "VGK",
    "name": "Victor Olofsson",
-   "status": "Day-To-Day",
-   "fantasy": "Day-To-Day"
+   "status": "Out",
+   "fantasy": "OUT"
   },
   {
    "team": "VGK",
@@ -706,10 +688,10 @@
    "fantasy": "IR"
   },
   {
-   "team": "WSH",
-   "name": "Jakob Chychrun",
-   "status": "Injured Reserve",
-   "fantasy": "IR"
+   "team": "WPG",
+   "name": "Vladislav Namestnikov",
+   "status": "Day-To-Day",
+   "fantasy": "Day-To-Day"
   },
   {
    "team": "WPG",
@@ -725,12 +707,6 @@
   },
   {
    "team": "WPG",
-   "name": "Dylan DeMelo",
-   "status": "Injured Reserve",
-   "fantasy": "IR"
-  },
-  {
-   "team": "WPG",
    "name": "Nick Bjugstad",
    "status": "Injured Reserve",
    "fantasy": "IR-LT"
@@ -740,6 +716,7 @@
   "ANA": [
    8473986,
    8475798,
+   8476316,
    8478024,
    8478366,
    8478421,
@@ -790,8 +767,7 @@
    8483489,
    8483505,
    8483930,
-   8485395,
-   8485538
+   8485395
   ],
   "BUF": [
    8475722,
@@ -1088,6 +1064,7 @@
    8482155,
    8482726,
    8482730,
+   8482922,
    8484857
   ],
   "MIN": [
@@ -1111,6 +1088,7 @@
    8482122,
    8482641,
    8482661,
+   8483478,
    8483525,
    8483766,
    8485702
@@ -1246,7 +1224,6 @@
    8482460,
    8482666,
    8482877,
-   8483669,
    8483690,
    8484136,
    8484210,
@@ -1374,6 +1351,7 @@
    8478874,
    8478975,
    8480748,
+   8480825,
    8480848,
    8480891,
    8482137,
@@ -1385,7 +1363,6 @@
    8484801,
    8484806,
    8484911,
-   8484994,
    8485402,
    8486103
   ],

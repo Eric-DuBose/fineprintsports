@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2137376005689872767",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5p3xi4dpe2n",
+  "updated_at": "2026-12-28T02:32:08.013387+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "The hook is weak: trailing by 2 with 11:13 left in the first quarter is routine and doesn't explain a 132-96 game or give a reason to open the graphic.",
+      "\"Our model gave them a 67% chance at that point\" makes the reader work through model detail for a minor moment. Replaced it with the 19-0 run, minutes led and Dylan Harper's line, all from the facts.",
+      "Alt text, outside the story line, for the writer: \"how rare the game was\" appears twice."
+    ],
+    "before": "Spurs 132, Hawks 96\n\nThe Spurs trailed by 2 early in the first quarter. Our model gave them a 67% chance at that point, their lowest of the game.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #PorVida #TrueToAtlanta",
+    "after": "Spurs 132, Hawks 96\n\nThe Spurs went on a 19-0 run in the second quarter and led for 46 of 48 minutes. Dylan Harper had 26 points and 8 assists.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #PorVida #TrueToAtlanta",
+    "model": "claude-sonnet-5-6"
+  }
+}

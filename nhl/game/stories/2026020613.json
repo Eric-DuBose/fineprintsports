@@ -1,0 +1,25 @@
+{
+ "fine_print": "Edmonton had 2.90 expected goals (xG) to Columbus's 2.16. Our model still had Columbus at 53% to win when overtime began, after Knies tied it 3-3 late in the third.",
+ "vt": "Replaying every shot at league-average goaltending, Edmonton wins 63.0% of the time. Edmonton scored four goals on 2.90 expected, and Levi allowed 0.84 more goals than expected.",
+ "post": "Our model had Columbus at 53% when overtime began. McDavid's power-play goal 1:21 into OT settled it. See the win chance after every goal.",
+ "alt": "Final score: Edmonton 4, Columbus 3 in overtime. Win chance line for Columbus after each goal, 23% to 0%, peaking at 53% at the start of overtime. Deserve to Win grid of simulated scores: Edmonton 63%, Columbus 37%. Rink map of goals and chances, team chance table, every shot in order, three stars (McDavid, Draisaitl, Knies), and goalies Levi (25 saves on 28 shots) and Talbot (25 on 29).",
+ "calls": [
+  [
+   "53%",
+   "Columbus win chance when overtime began"
+  ],
+  [
+   "2.90",
+   "Expected goals for Edmonton, to 2.16 for Columbus"
+  ],
+  [
+   "48-42",
+   "Unblocked shot attempts, Edmonton over Columbus"
+  ],
+  [
+   "28-8-4",
+   "Edmonton's record after the win, 60 points"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

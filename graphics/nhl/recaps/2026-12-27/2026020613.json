@@ -1,0 +1,141 @@
+{
+ "text": "Oilers 4, Blue Jackets 3 (OT)\n\nOur model had Columbus at 53% when overtime began. McDavid's power-play goal 1:21 into OT settled it. See the win chance after every goal.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #LetsGoOilers #CBJ",
+ "text_bsky": "Oilers 4, Blue Jackets 3 (OT)\n\nOur model had Columbus at 53% when overtime began. McDavid's power-play goal 1:21 into OT settled it. See the win chance after every goal.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #LetsGoOilers #CBJ",
+ "alt": "Final score: Edmonton 4, Columbus 3 in overtime. Win chance line for Columbus after each goal, 23% to 0%, peaking at 53% at the start of overtime. Deserve to Win grid of simulated scores: Edmonton 63%, Columbus 37%. Rink map of goals and chances, team chance table, every shot in order, three stars (McDavid, Draisaitl, Knies), and goalies Levi (25 saves on 28 shots) and Talbot (25 on 29).",
+ "game_id": "2026020613",
+ "png": "2026020613.png",
+ "facts": {
+  "game_id": 2026020613,
+  "final": "Oilers 4, Blue Jackets 3 (OT)",
+  "winner": "Edmonton",
+  "loser": "Columbus",
+  "home": "Columbus",
+  "away": "Edmonton",
+  "game_of_the_night": false,
+  "records_after": {
+   "Edmonton": "28-8-4, 60 pts",
+   "Columbus": "18-18-2, 38 pts"
+  },
+  "shots_on_goal": {
+   "Edmonton": 29,
+   "Columbus": 28
+  },
+  "unblocked_shots": {
+   "Edmonton": 48,
+   "Columbus": 42
+  },
+  "xg_no_empty_net": {
+   "Edmonton": 2.9,
+   "Columbus": 2.16
+  },
+  "empty_net_goals": {
+   "Edmonton": 0,
+   "Columbus": 0
+  },
+  "story_on_graphic": {
+   "headline": "The Oilers never trailed and led for 26 minutes",
+   "sentence": "The Oilers had the better chances, 2.90 xG to 2.16, and Connor McDavid won it in overtime."
+  },
+  "xg_5v5": {
+   "Edmonton": 2.17,
+   "Columbus": 1.58
+  },
+  "deserve_to_win_pct": {
+   "Edmonton": 63.0,
+   "Columbus": 37.0
+  },
+  "pregame_win_chance_pct": {
+   "Edmonton": 63,
+   "Columbus": 37
+  },
+  "loser_peak_win_chance": {
+   "pct": 53,
+   "when": "0:00 into overtime"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   23,
+   39,
+   19,
+   43,
+   14,
+   45,
+   0
+  ],
+  "offensive_zone_time_pct": {
+   "Edmonton": 55,
+   "Columbus": 45
+  },
+  "faceoffs_won": {
+   "Edmonton": 25,
+   "Columbus": 19
+  },
+  "faceoff_impact_win_chance_points_to_away": 1.4,
+  "power_plays_goals": {
+   "Edmonton": "3 (1)",
+   "Columbus": "2 (1)"
+  },
+  "goalies": {
+   "CBJ": [
+    {
+     "name": "C. Talbot",
+     "saves": 25,
+     "shots": 29,
+     "gsax": -1.1,
+     "pctile_vs_nhl_starts": 21
+    }
+   ],
+   "EDM": [
+    {
+     "name": "D. Levi",
+     "saves": 25,
+     "shots": 28,
+     "gsax": -0.84,
+     "pctile_vs_nhl_starts": 26
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Connor McDavid",
+    "team": "EDM",
+    "game_score": 3.02,
+    "line": "1 goal, 2 assists, 0.28 individual xG, 4 shots"
+   },
+   {
+    "name": "Leon Draisaitl",
+    "team": "EDM",
+    "game_score": 2.32,
+    "line": "3 assists, 0.96 individual xG, 4 shots"
+   },
+   {
+    "name": "Matthew Knies",
+    "team": "CBJ",
+    "game_score": 1.93,
+    "line": "2 goals, 0.28 individual xG, 3 shots"
+   }
+  ]
+ },
+ "headline": "Oilers 4, Blue Jackets 3 (OT)",
+ "pregame_source": "card",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude",
+ "cards": [
+  {
+   "png": "cards/2026020613_1.png",
+   "alt": "Oilers 4, Blue Jackets 3 (OT). Deserve to win: Oilers, 63%, with every shot replayed at its chance of going in. Grid of how often each score came up."
+  },
+  {
+   "png": "cards/2026020613_2.png",
+   "alt": "Oilers 4, Blue Jackets 3 (OT). Rink map of every goal and big chance. Goals: Podkolzin (Oilers), 1st 0:26, 7 feet, 23% chance; Knies (PP) (Blue Jackets), 1st 18:01, 13 feet, 18% chance; Podkolzin (Oilers), 3rd 3:17, 16 feet, 12% chance; Sillinger (Blue Jackets), 3rd 3:51, 9 feet, 8% chance; Michaels (Oilers), 3rd 11:31, 21 feet, 12% chance; Knies (Blue Jackets), 3rd 19:21, 16 feet, 6% chance; McDavid (PP) (Oilers), OT 1:21, 15 feet, 11% chance."
+  },
+  {
+   "png": "cards/2026020613_3.png",
+   "alt": "Oilers 4, Blue Jackets 3 (OT). The chances, Oilers then Blue Jackets: xG (5-on-5) 2.17 to 1.58; xG (all) 2.90 to 2.16; Offensive zone 55.0% to 45.0%; Time in the lead 25:59 to 0:00; Best chances 5 to 3; Inner-slot shots 12 to 11; Power-play goals 1 for 3 to 1 for 2; Power-play xG 0.32 to 0.27; xG off faceoffs 0.31 to 0.20; Faceoffs won 25 (57%) to 19 (43%); Faceoff impact +1.4% to −1.4%."
+  },
+  {
+   "png": "cards/2026020613_4.png",
+   "alt": "Oilers 4, Blue Jackets 3 (OT). Every unblocked shot in order by period: Oilers 48, Blue Jackets 42, with goals, best chances and power plays marked, and the score and win chance after each goal."
+  }
+ ]
+}

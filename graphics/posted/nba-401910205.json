@@ -1,0 +1,15 @@
+{
+  "x": "https://x.com/i/status/2137408862856925203",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5pdaxu6mp2l",
+  "updated_at": "2026-12-28T04:42:42.839370+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "\"8 assists\" isn't in the facts, the alt text or the graphic, so it can't be checked. Cut it.",
+      "\"Had a 27% chance\" doesn't say a chance of what, or that the 76ers were trailing. Added \"to win\" and the 5-point deficit."
+    ],
+    "before": "76ers 119, Clippers 117\n\nThe 76ers had a 27% chance with 7:06 left in the fourth. Tyrese Maxey finished with 39 points and 8 assists.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #MadeForThis #ClipperNation",
+    "after": "76ers 119, Clippers 117\n\nThe 76ers trailed by 5 with 7:06 left in the fourth and had a 27% chance to win. Tyrese Maxey's 39 points helped rally them.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #MadeForThis #ClipperNation",
+    "model": "claude-sonnet-5-6"
+  }
+}

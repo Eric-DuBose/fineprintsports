@@ -1,0 +1,25 @@
+{
+ "fine_print": "St. Louis had 29 shots to New York's 19 and 3.20 expected goals (xG) to 1.51. New York still scored four, one of them into an empty net.",
+ "vt": "Replaying every shot at league-average goaltending, St. Louis wins 80.5% of the time. New York's finishing did the work: three goals on 1.51 expected, plus an empty-net goal.",
+ "post": "St. Louis never led and still outshot New York 29-19. Our model says the Blues had the better chances. Every shot is in order in the graphic.",
+ "alt": "Graphic for Rangers 4, Blues 2. Shows the final score, St. Louis win chance after each goal (36% after the first, 0% after the last), Deserve to Win at St. Louis 80.5% and New York 19.5%, with a grid of simulated scores. Also a rink map, team chances table, every shot in order, three stars (Lafrenière, Miller, Zibanejad), and goalies: Korpisalo 27 saves on 29 shots, Hofer 15 on 18.",
+ "calls": [
+  [
+   "3.20",
+   "Expected goals for St. Louis, to 1.51 for New York"
+  ],
+  [
+   "29-19",
+   "Shots on goal for St. Louis, which never led"
+  ],
+  [
+   "-1.49",
+   "Hofer's goals saved above expected, 15th percentile of starts"
+  ],
+  [
+   "62%",
+   "Offensive zone time for St. Louis, against 38% for New York"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

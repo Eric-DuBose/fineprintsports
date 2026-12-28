@@ -38,6 +38,13 @@ def test_gap_flag_shows_points_never_the_market_number():
     assert "57.4" not in text and "57.3" not in text
 
 
+@pytest.mark.parametrize("sport,gap,flagged", [("nfl", .14, False), ("nfl", .16, True), ("nba", .09, True), ("nhl", .09, True), ("nhl", .07, False)])
+def test_gap_threshold_by_sport(sport, gap, flagged):
+    M = pd.DataFrame({"date": ["2026-12-20"], "game": ["A0@B0"], "p_mkt": [.70 - gap]})
+    _, flags = MW.grade(sport, slate(1, .70, 1), M, "2026-12-20")
+    assert bool([f for f in flags if f.startswith("GAP")]) == flagged
+
+
 def test_favorites_chance():
     won, exp, pr = MW.favorites(np.full(100, .6), np.r_[np.ones(60), np.zeros(40)])
     assert (won, round(exp), round(pr, 2)) == (60, 60, 1.0)

@@ -18,6 +18,12 @@ Format:
 
 ---
 
+## 2026-12-28 · Daily model watch: NFL gap flag 8 -> 15 points
+- Change: the watch flags an NFL game when our win chance is 15+ points from the no-vig market. NHL and NBA stay at 8.
+- Why: at 8 the flag fired on about 6 NFL games a week, most of them normal for this model.
+- Evidence: rebuilt weeks 2019-26 against closing moneylines, 2,110 games: 38% are 8+ points apart; 15 is the 90th percentile, about 1.6 games a week. No model changed.
+- Posts affected: none. Eric OK: Dec 28 card, "Raise it to 15".
+
 ## 2026-12-28 · NFL expected totals v2 and score pick v2 (model 27)
 - Change: expected totals start from 20% of last season's scoring ratings and add a roof (+2.1) and backup quarterbacks (-1.5 each); the score pick's margin is now our printed line to the nearest whole point, and its total may sit about a point from ours to land on a common final.
 - Why: Eric (Dec 28), on the Week 16 Scorecard: "These modeled final scores are ... pretty.... consistent. That feels wrong."

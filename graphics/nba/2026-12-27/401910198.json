@@ -1,0 +1,113 @@
+{
+ "text": "Knicks 115, Nets 106\n\nThe Knicks had a 37% chance with 9:41 left in the third. Jalen Brunson finished with 27 points and 7 assists.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #NewYorkForever #NetsWorld",
+ "alt": "The Fine Print NBA recap: Knicks 115, Nets 106. Win-chance chart with the biggest swings, how rare the game was this season, how often each team wins with average shooting, how rare the game was, a court map of where the points came from, and each team's rotation. The Knicks trailed by 7 with 9:41 left in the third, when our model gave them a 37% chance. Jalen Brunson scored 27 and Karl-Anthony Towns had 24 points and 13 rebounds.",
+ "gotn": false,
+ "facts": {
+  "game": "401910198",
+  "date": "2026-12-27",
+  "score": {
+   "NY": 115,
+   "BKN": 106
+  },
+  "pregame_home": 0.71,
+  "pregame_margin_home": 6,
+  "pregame_injuries": {
+   "NY": [],
+   "BKN": []
+  },
+  "low": [
+   0.3746857833627036,
+   "Q3 9:41",
+   -7
+  ],
+  "four_factors": {
+   "efg": 7.712096442317785,
+   "tovr": 4.835515591845796,
+   "orbr": -3.1778799505903685,
+   "ftr": 2.0432617292774635
+  },
+  "fine_print_margin": {
+   "team": "BKN",
+   "points": 2.2
+  },
+  "luck3": {
+   "NY": -3.6598202824133494,
+   "BKN": 3.874711168164307
+  },
+  "luckft": {
+   "NY": 1.9718981402803841,
+   "BKN": -4.433973904440588
+  },
+  "win": "NY",
+  "lose": "BKN",
+  "how_rare": {
+   "p_low": "Knicks down 7 with 9:41 left in the third, their biggest deficit.",
+   "p_late": "Knicks up 19 with 5:00 left. Nets got no closer than 6.",
+   "p_big": "Jalen Brunson's flagrant free throw with 8:02 left in the fourth. Knicks: 82% to 92%.",
+   "p_swing": "8 lead changes and 6 ties. Knicks led for 23 of 48 minutes."
+  },
+  "nick": {
+   "NY": "Knicks",
+   "BKN": "Nets"
+  },
+  "gotn": false,
+  "records": {
+   "NY": "16-16",
+   "BKN": "12-20"
+  },
+  "line_scores": {
+   "NY": "29|27|31|28",
+   "BKN": "36|24|22|24"
+  },
+  "biggest_runs": [
+   "15-0 NY Q4 8:02 to Q4 5:31",
+   "15-0 BKN Q4 5:03 to Q4 1:48",
+   "10-0 NY Q3 5:21 to Q3 3:23"
+  ],
+  "cold_spells": {
+   "NY": [
+    8,
+    "Q4 4:45",
+    "Q4 1:53"
+   ],
+   "BKN": [
+    9,
+    "Q4 8:20",
+    "Q4 5:07"
+   ]
+  },
+  "expected_points": {
+   "NY": 109.0,
+   "BKN": 111.2
+  },
+  "rarity_top_pct": {
+   "p_low": 55.9,
+   "p_late": 56.5,
+   "p_big": 46.0,
+   "p_swing": 34.5
+  },
+  "deck": "The Knicks trailed by 7 with 9:41 left in the third, when our model gave them a 37% chance. Jalen Brunson scored 27 and Karl-Anthony Towns had 24 points and 13 rebounds.",
+  "kicker": "Knicks led by 19 late; Nets got no closer than 6"
+ },
+ "headline": "Knicks 115, Nets 106",
+ "png": "NBA Recap BKN at NY.png",
+ "status": "auto",
+ "cards": [
+  {
+   "png": "cards/401910198_1.png",
+   "alt": "Knicks 115, Nets 106. The Knicks trailed by 7 with 9:41 left in the third, when our model gave them a 37% chance. Jalen Brunson scored 27 and Karl-Anthony Towns had 24 points and 13 rebounds. Win chance by minute, Knicks low 37%. Deserved to win: 55% Nets, if both teams shot at average rates. Expected: Nets by 2. Final: Knicks by 9. Best games: Karl-Anthony Towns 24 pts, 13 reb, 4 ast; Jalen Brunson 27 pts, 3 reb, 7 ast."
+  },
+  {
+   "png": "cards/401910198_2.png",
+   "alt": "Knicks 115, Nets 106. Court map of where the points came from. Knicks: at the rim 30, other twos 28, corner threes 6, other threes 33, free throws 18. Nets: at the rim 20, other twos 20, corner threes 21, other threes 33, free throws 12."
+  },
+  {
+   "png": "cards/401910198_3.png",
+   "alt": "Knicks 115, Nets 106. The four biggest swings, with the Knicks win chance before and after: Q3 5:41, Julius Randle makes a 24-foot three, 61% to 53%; Q4 11:46, Egor Demin makes a 24-foot three, 80% to 71%; Q4 11:06, Egor Demin makes a 24-foot three, 78% to 71%; Q4 8:02, Jalen Brunson makes a free throw flagrant 1 of 2, 82% to 92%."
+  },
+  {
+   "png": "cards/401910198_4.png",
+   "alt": "Knicks 115, Nets 106. Deserved to win: 55% Nets, if both teams shot at average rates. Expected: Nets by 2. Final: Knicks by 9. Expected points: Knicks 109, Nets 111. 11-point shooting swing to the Knicks, bigger than in 59% of games."
+  }
+ ]
+}

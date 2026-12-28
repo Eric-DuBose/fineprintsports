@@ -2586,14 +2586,14 @@
   "name": "Substack Banner",
   "state": "live",
   "what": "Banner on the Substack page.",
-  "script": "",
-  "runs": "",
+  "script": "assets/brand/make_x_header.py",
+  "runs": "by hand",
   "size": [
    2200,
    440
   ],
   "locked": false,
-  "latest_seen": "project files",
+  "latest_seen": "assets/brand/substack-banner.png",
   "type": "B",
   "sport": "All",
   "owner": "Art Director"
@@ -3076,5 +3076,38 @@
   "owner": "NFL Desk Editor",
   "what": "Seeds, what Monday's game changes and what the AFC shifts mean (Eric's layout, Dec 27 2026).",
   "script": "visual/phone/nfl_week_end.py"
+ },
+ {
+  "no": "B-010",
+  "id": "brand-xheader-dark",
+  "name": "X Header, dark",
+  "type": "B",
+  "sport": "All",
+  "state": "files ready",
+  "owner": "Art Director",
+  "what": "Dark version of the X header: same layout, cream on near-black. Drawn by assets/brand/make_x_header.py.",
+  "script": "assets/brand/x-header-dark.png"
+ },
+ {
+  "no": "B-011",
+  "id": "brand-bskyheader-dark",
+  "name": "Bluesky Header, dark",
+  "type": "B",
+  "sport": "All",
+  "state": "files ready",
+  "owner": "Art Director",
+  "what": "The dark X header with the Bluesky handle. Drawn by assets/brand/make_x_header.py.",
+  "script": "assets/brand/bluesky-header-dark.png"
+ },
+ {
+  "no": "B-012",
+  "id": "brand-subbanner-dark",
+  "name": "Substack Banner, dark",
+  "type": "B",
+  "sport": "All",
+  "state": "files ready",
+  "owner": "Art Director",
+  "what": "Dark version of the Substack banner. Drawn by assets/brand/make_x_header.py.",
+  "script": "assets/brand/substack-banner-dark.png"
  }
 ]

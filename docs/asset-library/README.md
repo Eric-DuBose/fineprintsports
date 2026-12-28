@@ -122,6 +122,8 @@ written from it by `python scripts/assets.py readme`, so don't edit the tables b
 | G-102 | NHL Most One-Sided Games card | NHL | one-off | NHL Desk Editor | project files: nhl-lopsided-2026-12-26/ |  |
 | G-103 | Season Record card: you vs the model | NFL | one-off | NFL Desk Editor | project files: season-image/ |  |
 | G-104 | NHL player value comparison figures | NHL | on call | Analyst | project files: player-cards/ |  |
+| G-105 | NHL Coaching Change: Versus Expected | NHL | on call | NHL Desk Editor | `nhl/coaches/cards.py` |  |
+| G-106 | NHL New Coach: Last Two Jobs | NHL | on call | NHL Desk Editor | `nhl/coaches/cards.py` |  |
 
 ## Videos
 

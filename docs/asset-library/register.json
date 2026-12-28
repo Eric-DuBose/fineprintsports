@@ -3034,5 +3034,25 @@
   "owner": "Statistician",
   "what": "Fine Print Fantasy and Build Your Own Model: scoring, projections and the model builder in the app",
   "script": "docs/whitepapers/app-play-games.md"
+ },
+ {
+  "no": "G-105",
+  "id": "nhl-coaching-change-versus-expected",
+  "name": "NHL Coaching Change: Versus Expected",
+  "type": "G",
+  "sport": "NHL",
+  "state": "on call",
+  "owner": "NHL Desk Editor",
+  "script": "nhl/coaches/cards.py"
+ },
+ {
+  "no": "G-106",
+  "id": "nhl-new-coach-last-two-jobs",
+  "name": "NHL New Coach: Last Two Jobs",
+  "type": "G",
+  "sport": "NHL",
+  "state": "on call",
+  "owner": "NHL Desk Editor",
+  "script": "nhl/coaches/cards.py"
  }
 ]

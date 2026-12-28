@@ -1,0 +1,72 @@
+{
+ "game_id": 2026020623,
+ "date": "2026-12-28",
+ "game": "TBL@CAR",
+ "platforms": [
+  "x",
+  "bluesky"
+ ],
+ "start_utc": "2026-12-29 00:00:00+00:00",
+ "gotn": false,
+ "posts": [
+  {
+   "png": "out/preview/2026-12-28_TBL_at_CAR/cards/pick_1.png",
+   "alt": "Tampa Bay 20-13-5 at Carolina 28-6-3. Modeled winner: Carolina, 64.8%. Most likely finals: Carolina 3-2 (6.0%), Carolina 5-2 (5.9%), Carolina 4-3 (5.6%). Grid of every final score per 100 simulated games.",
+   "text": "Lightning at Hurricanes, 7 PM ET at Lenovo Center. Tampa Bay has 3 goals in its last 3 games, all without a win. Now it visits 28-6-3 Carolina, which allows the fewest goals in the league.\n#GoBolts #CarolinaCulture #NHL",
+   "text_bsky": "Lightning at Hurricanes, 7 PM ET at Lenovo Center. Tampa Bay has 3 goals in its last 3 games, all without a win. Now it visits 28-6-3 Carolina, which allows the fewest goals in the league.\n#GoBolts #CarolinaCulture #NHL",
+   "more": [
+    [
+     "out/preview/2026-12-28_TBL_at_CAR/cards/little_1.png",
+     "This season, Tampa Bay then Carolina, with league rank. Record allowing first: 3-11-4 (29th), 8-4-2 (1st); Record scoring first: 17-2-1 (6th), 20-2-1 (4th); Margin, first 5 minutes: -1 (21st), +10 (1st); Wins after trailing: 5 (28th), 11 (3rd); Record trailing after 2: 2-12-3 (13th), 4-4-0 (1st); 3rd-period goal margin: +9 (9th), +29 (1st); Record after a loss: 9-4-4 (8th), 8-1-0 (1st); Empty-net goals allowed: 11 (28th), 2 (3rd)."
+    ],
+    [
+     "out/preview/2026-12-28_TBL_at_CAR/cards/ladder_1.png",
+     "League rank of 32, Tampa Bay then Carolina. Shots: 53.0% (7th), 60.8% (1st); Chances: 53.1% (8th), 60.1% (1st); Best chances: 51.5% (11th), 56.0% (5th); Goals: 53.0% (11th), 67.1% (1st); Power play: 19.0% (26th), 26.2% (5th); Penalty kill: 76.2% (20th), 83.5% (4th); Goals saved: +8.8 (8th), +15.9 (2nd)."
+    ],
+    [
+     "out/preview/2026-12-28_TBL_at_CAR/cards/goalies_1.png",
+     "The goalies. Expected starters, not confirmed. Dennis Hildeby, Tampa Bay: save percentage 0.882, -1.2 goals saved vs. expected (36th of 65), -2.3 over the last 10 games. Pyotr Kochetkov, Carolina: save percentage 0.912, +10.3 goals saved vs. expected (8th of 65), +2.2 over the last 10 games."
+    ]
+   ]
+  }
+ ],
+ "built_utc": "2026-12-28T21:37:59.181882+00:00",
+ "status": "auto",
+ "needs_review": [],
+ "facts": {
+  "pick": "CAR 65%",
+  "finals": [
+   "3-2 6.0%",
+   "5-2 5.9%",
+   "4-3 5.6%"
+  ],
+  "model": "v3.1"
+ },
+ "copy": {
+  "day": "Mon Dec 28",
+  "when": "Tonight · 7:00 PM ET · Carolina",
+  "headline_card": "Tampa Bay has 3 goals in its last 3 games",
+  "v2_pick_line": "Next up is Carolina, which allows the fewest goals in the league and is 14 points ahead. The Hurricanes won 3-1 in Tampa earlier this season.",
+  "little_keys": [
+   "win_allowing_first",
+   "win_scoring_first",
+   "first5_diff",
+   "comeback_wins",
+   "trailed_after_2",
+   "p3_diff",
+   "after_loss",
+   "en_against"
+  ],
+  "v2_little_title": "Carolina can fall behind and still win",
+  "v2_little_line": "When the other team scores first, Carolina is 8-4-2, best in the league. Tampa Bay is 3-11-4, 29th.",
+  "v2_ladder_title": "Carolina is 1st in 5-on-5 chances and goals",
+  "v2_ladder_line": "Carolina gets 60% of the 5-on-5 chances and 67% of the goals. Tampa Bay's share of chances is 53% on the season and 44% over the last 10.",
+  "v2_goalies_title": "Kochetkov is at .912, Hildeby at .882",
+  "post": {
+   "text": "Lightning at Hurricanes, 7 PM ET at Lenovo Center. Tampa Bay has 3 goals in its last 3 games, all without a win. Now it visits 28-6-3 Carolina, which allows the fewest goals in the league.",
+   "text_bsky": "Lightning at Hurricanes, 7 PM ET at Lenovo Center. Tampa Bay has 3 goals in its last 3 games, all without a win. Now it visits 28-6-3 Carolina, which allows the fewest goals in the league."
+  },
+  "hashtags": "#GoBolts #CarolinaCulture",
+  "written_by": "claude-sonnet-5-6"
+ }
+}

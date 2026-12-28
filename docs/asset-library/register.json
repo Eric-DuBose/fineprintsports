@@ -1699,7 +1699,7 @@
   "state": "live, for you only",
   "owner": "NFL Live Picture",
   "what": "Where the playoffs stand if every score holds.",
-  "script": "nfl/live_picture.py"
+  "script": "nfl/live_picture.py, visual/phone/nfl_live_picture.py"
  },
  {
   "no": "G-097",
@@ -3054,5 +3054,27 @@
   "state": "on call",
   "owner": "NHL Desk Editor",
   "script": "nhl/coaches/cards.py"
+ },
+ {
+  "no": "G-107",
+  "id": "nfl-no1-pick",
+  "name": "NFL Chase for the No. 1 Pick card",
+  "type": "G",
+  "sport": "NFL",
+  "state": "on call",
+  "owner": "NFL Desk Editor",
+  "what": "Teams at 1% or better for the No. 1 pick and the path each one needs (Eric's layout, Dec 27 2026).",
+  "script": "visual/phone/nfl_live_draft.py, visual/phone/nfl_week_end.py"
+ },
+ {
+  "no": "G-108",
+  "id": "nfl-after-sunday",
+  "name": "NFL Playoff Picture after Sunday card",
+  "type": "G",
+  "sport": "NFL",
+  "state": "on call",
+  "owner": "NFL Desk Editor",
+  "what": "Seeds, what Monday's game changes and what the AFC shifts mean (Eric's layout, Dec 27 2026).",
+  "script": "visual/phone/nfl_week_end.py"
  }
 ]

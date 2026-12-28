@@ -1,0 +1,14 @@
+{
+ "date": "2026-12-27",
+ "png": "nfl-wk16-after-sunday.png",
+ "text": "Commanders fans should pull for the Lions on Monday night. If the Giants win, our odds of them taking the NFC East are 97%. If they lose, it's 80%, and Washington has the other 20%.\n\n#NFL #RaiseHail #OnePride #TogetherBlue",
+ "alt": "NFL playoff picture after Sunday of Week 16. AFC seeds: 1 BUF 13-2, 2 DEN 11-4, 3 JAX 11-4, 4 CIN 10-5, 5 KC 10-5, 6 PIT 8-6-1, 7 NE 8-7, 8 CLE 8-7. NFC seeds: 1 SF 13-2, 2 CHI 12-3, 3 NYG 8-5-1, 4 CAR 9-6, 5 DET 11-3, 6 MIN 10-5, 7 SEA 10-5, 8 LA 8-7. Eighth is first out. Odds if the Giants win Monday or if the Lions win: Giants win the NFC East 97% or 80%, Commanders 3% or 20%; Lions win the NFC North 32% or 42%, Bears 68% or 58%. Bengals to win the AFC North 82% to 94%. Browns to make the playoffs 42% to 34%. Chiefs to win the AFC West 11% to 16%.",
+ "facts": {
+  "Monday night game": "Giants at Lions, not played yet",
+  "Giants to win the NFC East, our model": "97% if they beat the Lions, 80% if they lose",
+  "Commanders (Washington) to win the NFC East, our model": "3% if the Giants win, 20% if the Lions win",
+  "NFC East": "only the Giants (8-5-1) and Commanders (7-7-1) can still win it",
+  "seeds": "a Lions win moves the Panthers to No. 3 and the Giants to No. 4",
+  "clinched Sunday": "Broncos, a playoff spot"
+ }
+}

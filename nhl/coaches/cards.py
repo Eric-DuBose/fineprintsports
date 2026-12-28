@@ -81,7 +81,7 @@ th:first-child,td:first-child{{text-align:left;padding-left:0}}td small{{display
 JS = """const{chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1200,height:1500},deviceScaleFactor:2});const bad=[];
 for(let i=2;i<process.argv.length;i+=2){await p.goto('file://'+process.argv[i]);await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(250);
 const e=await p.evaluate(()=>{const o=[];if(document.body.scrollHeight>1500)o.push('page is '+document.body.scrollHeight+' px tall');
-document.querySelectorAll('h1,td,th,svg text,.deck,.f,.facts div').forEach(x=>{const r=x.getBoundingClientRect();if(r.right>1160||r.left<40||x.scrollWidth>x.clientWidth+1&&x.clientWidth)o.push('too wide: '+x.textContent.slice(0,40))});
+document.querySelectorAll('h1,td,th,svg text,.deck,.f,.pl,.go,.rt').forEach(x=>{const r=x.getBoundingClientRect();if(r.right>1160||r.left<40||x.scrollWidth>x.clientWidth+1&&x.clientWidth)o.push('too wide: '+x.textContent.slice(0,40))});
 const t=[...document.querySelectorAll('svg text')].filter(x=>x.closest('svg').getAttribute('width')=='1112').map(x=>[x.getBoundingClientRect(),x.textContent]);
 t.forEach(([a,m],i)=>t.slice(i+1).forEach(([c,n])=>{if(a.left<c.right&&c.left<a.right&&a.top+4<c.bottom-4&&c.top+4<a.bottom-4)o.push('overlap: '+m+' / '+n)}));
 document.querySelectorAll('img').forEach(x=>{if(!x.naturalWidth)o.push('missing logo')});return o});
@@ -113,23 +113,39 @@ def hiller(D, through):
 <div class="f">Expected points: the preseason betting line for season points (95.5 for Hiller, 102.5 for Berube, 101.5 for Keefe), spread evenly over the season.<br>Keefe took over 23 games into 2019-20, so his line was set under Mike Babcock. Data: NHL. Gamble responsibly. 21+.</div>""")
 
 
+def rosters(R):
+    """The top five scorers and the goaltending he was given on each team, beside the Leafs now."""
+    head = body = foot = ""; mean = {}
+    for t, name in (("VGK", "Vegas"), ("NYR", "Rangers"), ("TOR", "Leafs now")):
+        col = {"VGK": "#333F48", "NYR": "#0033A0", "TOR": BLUE}[t]; r = R[t]; pace = [82 * p / g for _, g, p in r["players"]]; mean[t] = sum(pace) / 5
+        g, sv, lg = r["goalie"]
+        head += (f'<div class="col"><div class="rt" style="color:{col}">{team_logo("nhl", t, 44, tight=True)}<div>{name}<small>{r["season"]}</small></div></div>'
+                 + "".join(f'<div class="pl"><span>{n}</span><b>{v:.0f}</b></div>' for (n, *_), v in zip(r["players"], pace))
+                 + f'<div class="pl av" style="color:{col}"><span>Average</span><b>{mean[t]:.0f}</b></div>'
+                 f'<div class="go">{g}<br><b>{sv:.3f}'.replace(">0.", ">.") + f'</b> save percentage, league {f"{lg:.3f}"[1:]}</div></div>')
+    print({k: round(v, 2) for k, v in mean.items()})
+    return f'<div class="ros">{head}</div>', mean
+
+
 def gallant(D, through):
     n = 40; NAVY, RB = "#333F48", "#0033A0"; cum = [2 * int(r.split("-")[0]) + int(r.split("-")[2]) for r in D["vegas_records"].split()]
     V = run([b - a for a, b in zip([0] + cum, cum)], 68.5, 82); G = games("NYR", "20212022", "2022-06-01", n); N = run([pts(g) for g in G], 95.5, 82)
-    H = run([pts(g) for g in games("TOR", "20262027", through, n)], 95.5, 84)
+    H = run([pts(g) for g in games("TOR", "20262027", through, n)], 95.5, 84); ros, m = rosters(D["rosters"])
     rows = ""
     for t, yr, rec, gp, line, end in D["gallant_seasons"]:
         w, l, o = map(int, rec.split("-")); assert w + l + o == gp; p, e = 2 * w + o, line * gp / 82
-        rows += (f'<tr><td class="n"><span style="display:flex;align-items:center;gap:14px">{team_logo("nhl", t, 46, tight=True)}<span style="color:{NAVY if t == "VGK" else RB}">{yr}</span></span></td><td>{rec}</td><td>{p}</td><td>{e:.1f}</td>'
+        rows += (f'<tr><td class="n"><span style="display:flex;align-items:center;gap:10px">{team_logo("nhl", t, 30, tight=True)}<span style="color:{NAVY if t == "VGK" else RB}">{yr}</span></span></td><td>{rec}</td><td>{p}</td>'
                  f'<td class="n" style="color:{"#1E7A4C" if p > e else RED}">{sg(p - e)}</td><td class="o">{end}</td></tr>')
-        print(yr, rec, p, round(e, 2), round(p - e, 2))
-    print("first 40", D["vegas_records"].split()[-1], V[-1], tally(G), N[-1])
-    ch = chart([(V, NAVY, 7, "Vegas", "2017-18, 28-10-2", -2), (N, RB, 7, "Rangers", f"2021-22, {tally(G)}", -2), (H, GRAY, 4, "Hiller", "Toronto, 2026-27", -2)], -17, 27, n, 10, H=500, right=270)
-    return page("Vegas 2017-20, Rangers 2021-23", f"""<div class="top"><h1>Gerard Gallant:<br>fast starts, short stays</h1><span style="margin-left:auto;display:flex;gap:4px">{team_logo("nhl", "VGK", 112, tight=True)}{team_logo("nhl", "NYR", 112, tight=True)}</span></div>
-<div class="deck">In year one he took Vegas to the Stanley Cup Final and the Rangers to the East final.<br>Vegas fired him midway through year three. The Rangers job ended after two seasons.</div>
+    ch = chart([(V, NAVY, 6, "Vegas", "2017-18, 28-10-2", -2), (N, RB, 6, "Rangers", f"2021-22, {tally(G)}", -2), (H, GRAY, 4, "Hiller", "Toronto, 2026-27", -2)], -18, 28, n, 10, H=330, right=270)
+    return page("Vegas 2017-20, Rangers 2021-23", f"""<style>h1{{font-size:50px}}.deck{{font-size:22px;margin:4px 0 12px}}.ct{{padding:9px 0 4px;font-size:21px}}td{{font-size:22px;padding:3px 6px}}td.o{{font-size:18px}}th{{padding:7px 6px 5px;font-size:16px}}table{{margin-top:10px}}
+.ros{{display:grid;grid-template-columns:repeat(3,1fr);gap:0 44px}}.rt{{display:flex;align-items:center;gap:8px;font:800 25px/1.1 Inter;letter-spacing:-.02em;margin:2px 0 5px}}.rt small{{display:block;font:500 16px/1.25 Inter;letter-spacing:0;color:#4A4239}}
+.pl{{display:flex;justify-content:space-between;font:600 20px/1.2 Inter;border-top:1.5px solid #1A161230;padding:4px 0}}.pl b{{font-weight:700}}.av{{font-weight:800;border-top:2.5px solid {INK};font-size:23px}}.av b{{font-weight:800}}.go{{font:500 17px/1.35 Inter;border-top:1.5px solid #1A161230;padding:6px 0 0;white-space:nowrap}}.go b{{font-weight:800}}</style>
+<h1>Gerard Gallant starts fast.<br>It hasn't lasted.</h1>
+<div class="deck">Vegas made the Stanley Cup Final in his first season and fired him in his third.<br>The Rangers made the East final in his first season, and he was gone after his second.</div>
 <div class="ct">Points above or below expected <span>in the first {n} games of each job</span></div>{ch}
-<table><tr><th>Season</th><th>Record</th><th>Points</th><th>Expected<br>points</th><th>Versus<br>expected</th><th class="o">How it ended</th></tr>{rows}</table>
-<div class="f">Expected points: the preseason betting line for season points, spread evenly over the season. The 2019-20 row covers his 49 games.<br>Data: NHL. Gamble responsibly. 21+.</div>""")
+<table><tr><th>Season</th><th>Record</th><th>Points</th><th>Versus expected</th><th class="o">How it ended</th></tr>{rows}</table>
+<div class="ct" style="margin-top:8px">The roster he was given <span>top five scorers, points per 82 games</span></div>{ros}<div style="height:10px"></div>
+<div class="f">Vegas and Rangers scorers: the season before he arrived. Expected points: the preseason betting line, spread evenly over the season.<br>The 2019-20 row covers his 49 games. Data: NHL. Gamble responsibly. 21+.</div>""")
 
 
 def main():

@@ -1,0 +1,72 @@
+{
+ "game_id": 2026020633,
+ "date": "2026-12-29",
+ "game": "STL@COL",
+ "platforms": [
+  "x",
+  "bluesky"
+ ],
+ "start_utc": "2026-12-30 02:00:00+00:00",
+ "gotn": false,
+ "posts": [
+  {
+   "png": "out/preview/2026-12-29_STL_at_COL/cards/pick_1.png",
+   "alt": "St. Louis 21-15-4 at Colorado 22-10-5. Modeled winner: Colorado, 66.8%. Most likely finals: Colorado 3-2 (6.2%), Colorado 4-1 (6.1%), Colorado 5-2 (5.9%). Grid of every final score per 100 simulated games.",
+   "text": "Blues at Avalanche, 9 PM ET at Ball Arena. St. Louis has won 4 of its last 5 and holds the last wild card for now. Colorado has been outscored at 5-on-5 over its last 10 games.\n#STLBlues #GoAvsGo #NHL",
+   "text_bsky": "Blues at Avalanche, 9 PM ET at Ball Arena. St. Louis has won 4 of its last 5 and holds the last wild card for now. Colorado has been outscored at 5-on-5 over its last 10 games.\n#STLBlues #GoAvsGo #NHL",
+   "more": [
+    [
+     "out/preview/2026-12-29_STL_at_COL/cards/little_1.png",
+     "This season, St. Louis then Colorado, with league rank. Margin, first 5 minutes: +9 (2nd), -4 (25th); Record scoring first: 14-6-1 (19th), 16-1-2 (3rd); Losses after leading: 9 (19th), 5 (4th); Record after a loss: 8-7-3 (18th), 10-2-2 (3rd); Net power plays drawn: -6 (20th), +12 (6th); Shorthanded goals allowed: 2 (9th), 6 (32nd); Goals with goalie pulled: 4 (12th), 8 (1st); Home record: 12-7-2 (13th), 12-2-4 (2nd)."
+    ],
+    [
+     "out/preview/2026-12-29_STL_at_COL/cards/ladder_1.png",
+     "League rank of 32, St. Louis then Colorado. Shots: 47.2% (27th), 53.1% (6th); Chances: 50.5% (13th), 54.5% (6th); Best chances: 54.2% (9th), 52.8% (10th); Goals: 51.2% (16th), 55.8% (5th); Power play: 22.3% (17th), 24.6% (10th); Penalty kill: 77.1% (19th), 83.3% (4th); Goals saved: +0.6 (17th), -3.0 (22nd)."
+    ],
+    [
+     "out/preview/2026-12-29_STL_at_COL/cards/goalies_1.png",
+     "The goalies. Wedgewood confirmed, Hofer expected. Joel Hofer, St. Louis: save percentage 0.918, +16.3 goals saved vs. expected (2nd of 65), +6.4 over the last 10 games. Scott Wedgewood, Colorado: save percentage 0.887, -5.5 goals saved vs. expected (53rd of 65), -5.5 over the last 10 games."
+    ]
+   ]
+  }
+ ],
+ "built_utc": "2026-12-29T23:11:28.929241+00:00",
+ "status": "auto",
+ "needs_review": [],
+ "facts": {
+  "pick": "COL 67%",
+  "finals": [
+   "3-2 6.2%",
+   "4-1 6.1%",
+   "5-2 5.9%"
+  ],
+  "model": "v3.2"
+ },
+ "copy": {
+  "day": "Tue Dec 29",
+  "when": "Tonight · 9:00 PM ET · Colorado · ESPN+",
+  "headline_card": "Colorado had 56% of chances, 43% of goals",
+  "v2_pick_line": "That's 5-on-5 play over the last 10 games. Colorado still leads St. Louis by 3 points and has 3 games in hand.",
+  "little_keys": [
+   "first5_diff",
+   "win_scoring_first",
+   "blown_leads",
+   "after_loss",
+   "pen_diff",
+   "shg_against",
+   "extra_attacker_for",
+   "home"
+  ],
+  "v2_little_title": "St. Louis is +9 early. Colorado is -4",
+  "v2_little_line": "In first 5 minutes, St. Louis ranks 2nd and Colorado 25th by goal margin. When Colorado does score first, it is 16-1-2.",
+  "v2_ladder_title": "Colorado is still top 6 at 5-on-5",
+  "v2_ladder_line": "Over the season it is 6th in shots and chances and 5th in goals. St. Louis is 27th in shots and 19th on the penalty kill.",
+  "v2_goalies_title": "Hofer is 2nd of 65 goalies. Wedgewood is 53rd",
+  "post": {
+   "text": "Blues at Avalanche, 9 PM ET at Ball Arena. St. Louis has won 4 of its last 5 and holds the last wild card for now. Colorado has been outscored at 5-on-5 over its last 10 games.",
+   "text_bsky": "Blues at Avalanche, 9 PM ET at Ball Arena. St. Louis has won 4 of its last 5 and holds the last wild card for now. Colorado has been outscored at 5-on-5 over its last 10 games."
+  },
+  "hashtags": "#STLBlues #GoAvsGo",
+  "written_by": "claude-sonnet-5-6"
+ }
+}

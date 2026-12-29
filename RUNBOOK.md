@@ -47,6 +47,12 @@ and scale the language with the calendar:
 - **Jan–Feb:** "the race": gaps, games in hand, who's gaining.
 - **Mar–Apr:** full stakes: "the last spot", magic numbers, clinch and elimination.
 
+**Checks that stop the build or the post (Dec 29 2026).** tonight.py stops when a game in GAMES is not on the schedule file or has
+home and away backwards, when the win-chance model cannot run (no quiet swap to the older model; `ALLOW_V2 = True` only on purpose),
+and when ESPN's starting goalies could not be read. STARTERS is for overrides only. At 4:30 PM the posting job redraws the page from
+`configs/tonight_D.py` with the goalies published at that moment (`scripts/rebuild_tonight.py`), then the league check and the Editor
+in Chief sign-off run (social/README.md). A held post names the line that disagrees with the league: fix that line and push.
+
 ## 3. Daily log
 `cp tonight.py configs/tonight_D.py` (archive the night's config), then
 `python3 daylog.py D configs/tonight_D.py` (or `python3 daylog.py D` when there are no games) → logs/D.md.

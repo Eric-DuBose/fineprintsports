@@ -99,6 +99,7 @@ except Exception as e:
     raise SystemExit(f"Tonight card: team stats unavailable ({type(e).__name__}: {e}). Rebuild nhl/game/data/xg_model.pkl "
                      "with python nhl/game/xg.py, then rerun.")
 MODEL, MODEL_ERROR, MODEL_V, NEWS = {}, None, None, {}
+ALLOW_V2 = False   # True only on purpose: post the older model's win chances when the current one cannot run
 STARTERS = {}   # overrides only: starters the desk saw confirmed, {"BOS": "Michael DiPietro"}. Everyone else comes from ESPN's
                 # published starters (nhl/game/news.py); a team without one prints "Not announced" and nobody is guessed
 try:   # our own pregame model v3 (nhl/game/pregame_v3.py, adopted Dec 11): 5v5 xG share, starting goalie, special teams,
@@ -113,6 +114,9 @@ try:   # our own pregame model v3 (nhl/game/pregame_v3.py, adopted Dec 11): 5v5 
     MODEL = {k: (100 * p, _R[_ids[k[:3]]], _R[_ids[k[4:]]]) for k, p in _P.items()}   # all games or none
     MODEL_V = "v3"
 except Exception as e:
+    if not ALLOW_V2:   # Dec 28 2026: a backwards slate made v3 fail, v2 took over without a word and the page went out wrong
+        raise SystemExit(f"Tonight card: the win-chance model could not run ({type(e).__name__}: {e}). Nothing built. Fix the cause and "
+                         "rerun; set ALLOW_V2 = True in tonight.py only to post the older model's numbers on purpose.")
     print(f"WARNING: pregame v3 unavailable ({type(e).__name__}: {e}); trying v2.", file=sys.stderr)
     try:   # v2: 5v5 xG share shrunk toward last season's (the house model until Dec 11)
         _R = pregame.ratings(_T); _LR, _N = pregame.fit(_T)

@@ -93,12 +93,15 @@ def build(week, date):
     out = ROOT / f"graphics/nfl/{date}/{stem(week)}.json"
     if out.exists(): print(f"using the draft already in {out.relative_to(ROOT)}"); return
     out.parent.mkdir(parents=True, exist_ok=True)
+    import pandas as pd, league_block as LB
+    G = pd.read_csv(GAMES, low_memory=False)
     f = render(week, out.with_suffix(".png")); text = caption(f)
     out.with_suffix(".html").unlink(missing_ok=True)
     bad = copycheck.problems(text)
     if bad: sys.exit(f"HELD: caption: {'; '.join(bad)}")
     f["voice"] = "Eric posts this himself: 'I' and 'my' are Eric, 'it' and 'its' are the house model. The wording is his approved template."
-    out.write_text(json.dumps({"png": out.stem + ".png", "kind": "scorecard", "text": text, "text_bsky": text, "alt": alt(f, f["games"]), "facts": f},
+    out.write_text(json.dumps({"png": out.stem + ".png", "kind": "scorecard", "text": text, "text_bsky": text, "alt": alt(f, f["games"]), "facts": f,
+                               "league": {"finals": LB.finals(G[(G.season == SEASON) & (G.week == week)])}},   # for social/league_check.py
                               indent=1, ensure_ascii=False) + "\n")
     print(text)
 

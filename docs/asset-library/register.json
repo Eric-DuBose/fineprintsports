@@ -3120,5 +3120,16 @@
   "owner": "NHL Desk Editor",
   "what": "A live NHL game so far against that team's last game: chances for, chances against, and a short table. For any in-progress ask that compares with the prior game",
   "script": "nhl/lookin/story.py"
+ },
+ {
+  "no": "G-110",
+  "id": "nfl-playoff-race",
+  "name": "NFL Playoff Race in four images",
+  "type": "G",
+  "sport": "NFL",
+  "state": "on call",
+  "owner": "NFL Desk Editor",
+  "what": "Four images, 1080 x 1350: every team still in the race, grouped by how much it needs, a few plain lines each (Eric approved Dec 29 2026).",
+  "script": "nfl/playoff_race.py"
  }
 ]

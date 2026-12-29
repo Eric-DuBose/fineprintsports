@@ -258,7 +258,7 @@ written from it by `python scripts/assets.py readme`, so don't edit the tables b
 | D-016 | Phone legibility standard | All | in use | Visual Editor | `docs/visual/VISUAL-EDITOR.md` |  |
 | D-017 | Website visual research | All | in use | Web Designer | `docs/site/VISUAL-RESEARCH.md` |  |
 | D-018 | Player deep dive template | All | in use | Analyst | `docs/players/DEEP-DIVE-TEMPLATE.md` |  |
-| D-019 | Waiting on Eric | All | current | Chief of Staff | private page |  |
+| D-019 | Waiting on Eric | All | retired | Chief of Staff | private page |  |
 | D-020 | Fine Print asset library | All | current | Art Director | private page |  |
 | D-021 | Business review, December 2026 | All | current | Strategist | private page |  |
 | D-022 | X vs Bluesky vs Instagram | All | reference | Strategist | private page |  |

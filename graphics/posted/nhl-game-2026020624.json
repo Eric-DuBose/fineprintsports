@@ -1,0 +1,28 @@
+{
+  "x": "https://x.com/i/status/2137752725446393885",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5rpmaukic2q",
+  "updated_at": "2026-12-29T03:29:05.732401+00:00",
+  "copy_editor": {
+    "verdict": "PASS",
+    "problems": [],
+    "before": "Sharks 5, Jets 0\n\nWinnipeg took 29 shots to San Jose's 19 and held 67% of the offensive zone time. Nedeljkovic stopped all 29 he faced.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #TheFutureIsTeal #GoJetsGo",
+    "after": "Sharks 5, Jets 0\n\nWinnipeg took 29 shots to San Jose's 19 and held 67% of the offensive zone time. Nedeljkovic stopped all 29 he faced.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #TheFutureIsTeal #GoJetsGo",
+    "model": "claude-sonnet-5-6"
+  },
+  "signoff": {
+    "editor_in_chief": "signed",
+    "at": "2026-12-29T03:28:55+00:00",
+    "reviews": {
+      "league check": {
+        "verdict": "pass",
+        "note": "nhl-recap against ESPN's feed"
+      },
+      "copy editor": {
+        "verdict": "pass"
+      },
+      "copy check": {
+        "verdict": "pass"
+      }
+    }
+  }
+}

@@ -180,6 +180,18 @@ jobs:
             [ "$ok" = 1 ]
           fi
 
+      - name: More recaps waiting? Start the next run now
+        # One recap per run keeps every X sign-in on a fresh job. When several games end together the next one must not wait
+        # 15 minutes for the clock (Dec 28 2026: four finals, the last would have been 45 minutes behind the first).
+        if: success() && steps.n.outputs.game != '' && vars.POST_MODE == 'live'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          N=$(python nhl/game/live.py next-post)
+          if [ -n "$N" ] && [ "${N% *}" != "${{ steps.n.outputs.game }}" ]; then   # never the game this run just tried: no loops
+            gh workflow run nhl-live.yml --repo "$GITHUB_REPOSITORY" --ref main && echo "::notice::${N% *} is waiting: started the next run"
+          fi
+
       - name: X sign-in clash, go again now
         # The sign-in token was already used by a job that posted while this run waited. A new run reads the new one.
         # Once only: a retry (started by hand or by this step) never starts another.

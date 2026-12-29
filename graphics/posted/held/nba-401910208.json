@@ -1,0 +1,9 @@
+{
+  "label": "nba-401910208",
+  "png": "NBA Recap CLE at BOS.png",
+  "sha": "3b2f5cab8c110be382fc8038164c6044cdb844bce4b3498a17547e59d637fc12",
+  "problems": [
+    "\"SHOTS 84\" for the Cavaliers contradicts their zone rows (16 of 20, 7 of 19, 5 of 10, 8 of 25, 3 of 12), which total 39 of 86. The \"45%\" FG also matches 39 of 86, not 39 of 84. This affects \"1.22\" points per chance and \"Celtics had 8 more scoring chances\"."
+  ],
+  "held_at": "2026-12-29T03:49:39.706984+00:00"
+}

@@ -181,14 +181,16 @@ jobs:
           fi
 
       - name: More recaps waiting? Start the next run now
-        # One recap per run keeps every X sign-in on a fresh job. When several games end together the next one must not wait
-        # 15 minutes for the clock (Dec 28 2026: four finals, the last would have been 45 minutes behind the first).
+        # Eric's rule (Dec 28 2026): when several games end in the same window, their recaps go out 5 minutes apart, not one per
+        # 15-minute clock run. One recap per run keeps every X sign-in on a fresh job, so this starts the next run 3 minutes
+        # after a post; that run needs about 2 more to check for new finals and sign in.
         if: success() && steps.n.outputs.game != '' && vars.POST_MODE == 'live'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           N=$(python nhl/game/live.py next-post)
           if [ -n "$N" ] && [ "${N% *}" != "${{ steps.n.outputs.game }}" ]; then   # never the game this run just tried: no loops
+            sleep 180
             gh workflow run nhl-live.yml --repo "$GITHUB_REPOSITORY" --ref main && echo "::notice::${N% *} is waiting: started the next run"
           fi
 

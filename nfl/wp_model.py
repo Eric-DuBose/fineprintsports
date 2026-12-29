@@ -28,7 +28,7 @@ a try too high for leaders, so a team's own made kick could lower its chance. Ap
 Late model, second fit (v3.2, Dec 29 2026). The late model was too high on third down for a team up 1 to 5 in field goal
 range, so the play before a try cost too much. fit_late2 learns from the win chances that followed each snap as well as from
 who won, with tries priced as above, and is an average of three fits with more detail. It is used when the offense leads;
-tied and trailing teams keep the first fit. NOT LIVE: blocked by the Model Reviewer, see docs. Applies to games from STEP_SINCE on.
+tied and trailing teams keep the first fit. Applies to games from STEP_SINCE on.
 """
 import json, os, pickle, sys, pathlib
 import numpy as np, pandas as pd

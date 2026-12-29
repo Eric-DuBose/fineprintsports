@@ -43,3 +43,17 @@ calibration, and a plain average of the full-game and late models, which scored 
 
 Left for January: third downs in field goal range for a leader, penalty snaps before a try, tying kicks at the gun, and a smoother
 make curve near 60 yards. Whole-game calibration still fails check 2 of the definition of done, as it did in v3.
+
+# v3.2, second late fit for the leader: Model Reviewer verdict, December 29, 2026
+
+**PASS WITH CONDITIONS**, after two blocks the same morning. Shortened from the reviewer's reports.
+
+| Round | Verdict | Why |
+|---|---|---|
+| Second fit for every team | Block | 2023 to 2026 gain not proven; last-minute numbers got more extreme for trailing teams |
+| Leaders only | Block | The scope was chosen after seeing 2023 to 2026 |
+| Leaders only, tested on 2010 to 2018 | Pass with conditions | Test fixed before its only run; no leakage found; the interval excludes a loss |
+
+Conditions: Eric approves v3.2 knowing that training only on earlier seasons gives an interval that just includes a loss; keep
+`stalled_before_try`; documents and checks done; merge before 3 PM ET; track v3.2 against v3.1 from December 31. Not checked: input
+contributions, market sharpness, a full slate replay, a rendered recap.

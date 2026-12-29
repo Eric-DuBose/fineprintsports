@@ -250,6 +250,9 @@ run_rows = "".join(run_row(*x) for x in runs)
 
 # ---------------------------------------------------------------- where it was won: more shots vs better shots
 SHG = M.shots(); SHG = SHG[SHG.game_id == GID]
+# A missed end-of-period heave is not a field goal attempt in the box score, so it is not one in our shot zones either: the zone
+# rows then add up to the SHOTS number beside them (Dec 28 2026: Cavaliers "SHOTS 84" over zones that totalled 86 held a recap).
+SHG = SHG[~(SHG.type.astype(str).str.contains("heave", case=False) & ~SHG.made)]
 CHN = {t: tw.loc[t, "fga"] + 0.44 * tw.loc[t, "fta"] for t in (H, A)}      # scoring chances: shots plus trips to the line
 PPC = {t: SC[t] / CHN[t] for t in (H, A)}
 more = max((H, A), key=lambda t: CHN[t]); better = max((H, A), key=lambda t: PPC[t])

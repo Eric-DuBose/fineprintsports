@@ -641,6 +641,16 @@ def post_one(png, text, alt, mark, live, text_bsky=None, extra=None, cap=None, k
         if not sent: signoff.refuse(mark.stem, "every card has a figure that disagrees with the game: " + "; ".join(looked["why"]))
         (png, lead_alt), extra = sent[0], sent[1:] or None
         if looked.get("cut"): text, text_bsky = guard_copy(text, mark.stem), guard_copy(text_bsky, mark.stem) if text_bsky else None
+    import day_check   # standings and Tonight: the same, from the day's own tables
+    if kind in day_check.KIND:
+        try: (new, new_bsky), looked = day_check.last_look(kind, date, cap, [text, text_bsky])
+        except day_check.Unreadable as e: signoff.refuse(mark.stem, str(e))
+        if looked["cut"]:
+            if kind in HEADLINES:   # NHL: the team tags follow the words that are left
+                from captions import retag
+                new, new_bsky = retag(new), retag(new_bsky) if new_bsky else None
+            text, text_bsky = guard_copy(new, mark.stem), guard_copy(new_bsky, mark.stem) if new_bsky else None
+        signoff.review(mark.stem, "claim check", "pass", json.dumps(looked, ensure_ascii=False))
     if len(re.sub(r"https://\S+", "x" * 23, text)) + text.count("⬇") > 280:  # X counts most emoji as 2, any link as 23
         sys.exit(f"caption is {len(text)} chars; X allows 280")
     signed = signoff.sign(mark.stem, kind, day, seen, cap, [text, text_bsky, alt, lead_alt] + [al for _, al in extra or []])   # the Editor in Chief's final read

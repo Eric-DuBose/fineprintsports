@@ -24,6 +24,11 @@ Games of 2026 played before LATE_SINCE keep the model they were posted with.
 Field goal tries (v3.1, Dec 29 2026) are not read off the trees. The chance before the kick is
 P(make) * value after a make + P(miss) * value after a miss, both values from this same model (kick_value). The trees rated
 a try too high for leaders, so a team's own made kick could lower its chance. Applies to games from KICK_SINCE on.
+
+Late model, second fit (v3.2, Dec 29 2026). The late model was too high on third down for a team up 1 to 5 in field goal
+range, so the play before a try cost too much. fit_late2 learns from the win chances that followed each snap as well as from
+who won, with tries priced as above, and is an average of three fits with more detail. It is used when the offense leads;
+tied and trailing teams keep the first fit. NOT LIVE: blocked by the Model Reviewer, see docs. Applies to games from STEP_SINCE on.
 """
 import json, os, pickle, sys, pathlib
 import numpy as np, pandas as pd
@@ -41,6 +46,8 @@ KNEEL_WP = .999                      # 2006-26: 1,553 games with a lead of 8 or 
 LATE_FROM = 2006                     # first training season of the late model (the full-game model starts in 2016)
 LATE_SEASON, LATE_SINCE = 2026, "2026-12-28"
 KICK_SINCE = "2026-12-28"
+STEP_SINCE = "2026-12-29"
+STEP_LAMBDA = .9                    # fit_late2: weight on what came later in the game rather than on the next snap alone
 LONG_KICK = 60                       # from here the make chance is the lower of the house curve and long_curve()
 KICK_SECONDS = 4                     # a field goal try takes about 4 seconds off the clock
 SCRIM = ["pass", "run", "punt", "field_goal", "no_play", "qb_kneel", "qb_spike"]
@@ -105,6 +112,13 @@ def can_kneel_out(X):
             & (100 - X.yl > 4 - X["down"])).values
 
 
+def late_chance(W, F):
+    """The late model's chance: the second fit when the offense leads, the first fit when it is tied or behind."""
+    p = W["late"].predict_proba(F)[:, 1]; ahead = (F.sd > 0).values
+    if W.get("late2") and ahead.any(): p[ahead] = np.mean([m.predict_proba(F[ahead])[:, 1] for m in W["late2"]], axis=0)
+    return p
+
+
 def predict(W, X, ns, old=None):
     """Offense's win chance from the pieces in house_wp.pkl. old: rows that keep the pre-v3 model (all of them if there is
     no late model in W)."""
@@ -114,7 +128,7 @@ def predict(W, X, ns, old=None):
     if old is not None: share = np.where(old, 0.0, share)
     use = share > 0
     if use.any():
-        w[use] = (1 - share[use]) * w[use] + share[use] * W["late"].predict_proba(late_feats(X[use], ns[use]))[:, 1]
+        w[use] = (1 - share[use]) * w[use] + share[use] * late_chance(W, late_feats(X[use], ns[use]))
         k = use & can_kneel_out(X); w[k] = np.maximum(w[k], KNEEL_WP)
     return w
 
@@ -262,6 +276,36 @@ def fit_late(p, ep_m, ko_ep):
     return m
 
 
+def later_value(game, home, v, y, lam=STEP_LAMBDA):
+    """What fit_late2 learns, from the offense's side: (1 - lam) x the next snap's value + lam x the same thing one snap on,
+    ending at the result. game, home (the offense is the home team), v (value) and y (won) in game order."""
+    v, y = np.where(home, v, 1 - v), np.where(home, y, 1 - y); out = np.empty(len(v))
+    for i in range(len(v) - 1, -1, -1):
+        out[i] = y[i] if i == len(v) - 1 or game[i + 1] != game[i] else (1 - lam) * v[i + 1] + lam * out[i + 1]
+    return np.where(home, out, 1 - out)
+
+
+def fit_late2(p, W, ep_m, fg):
+    """The late model again, trained on later_value() of the first fit's values (W, without late2) instead of only on who
+    won. The settings were picked on 2019-22 and checked on 2023-26 (nfl/review/wp_step.py)."""
+    r = state_rows(p) & (((p.qtr == 4) & (p.game_seconds_remaining <= LATE_START)) | (p.qtr >= 5))
+    s = p[r]; X, _, ns = _feats(s, ep_m, W["ko_ep"]); v = predict(W, X, ns); k = is_try(s); y = label(s)
+    v[k] = kick_value(W, ep_m, fg, s[k], next_score_wins(p)[r.values][k])
+    t = later_value(s.game_id.values, (s.posteam == s.home_team).values, v, y)
+    ok = (s.qtr == 4).values & ~np.isnan(y); F = late_feats(X, ns)[ok]; t = t[ok]
+    XX = pd.concat([F, F]); yy = np.r_[np.ones(len(F)), np.zeros(len(F))].astype(int); w = np.r_[t, 1 - t]   # a soft label
+    return [HistGradientBoostingClassifier(max_iter=300, learning_rate=0.05, max_leaf_nodes=31, min_samples_leaf=600, l2_regularization=1.0, max_features=.4,
+                                           monotonic_cst=LATE_MONO, random_state=i, early_stopping=False).fit(XX, yy, sample_weight=w) for i in range(3)]
+
+
+def make_fg(p):
+    """make_curve() fit on the tries in p, the way models.py fits the house one."""
+    f = p[(p.field_goal_attempt == 1) & p.kick_distance.notna()]
+    m = LogisticRegression().fit(np.c_[f.kick_distance, f.kick_distance ** 2], (f.field_goal_result == "made").astype(int))
+    b1, b2 = m.coef_[0]
+    return make_curve(m, float(-b1 / (2 * b2)) if b2 > 0 else np.inf, long_curve(p))
+
+
 def kickoff_ep(p, ep_m):
     """Average house EP the receiving team has on its first snap after a non-onside kickoff (touchbacks included)."""
     from refresh import feats as ef
@@ -301,11 +345,15 @@ def apply(p, models=None, missing="raise", keep_posted=None):
     s = state_rows(p) & ~p.game_id.isin(bad)
     p["wp_h"] = np.nan
     if s.any():
-        X, _, ns = _feats(p[s], E, W["ko_ep"])
-        p.loc[s, "wp_h"] = predict(W, X, ns, posted_before(p[s], LATE_SINCE) if keep_posted else None)
-        k = s.values & is_try(p)
-        if keep_posted: k &= ~posted_before(p, KICK_SINCE)
-        if k.any(): p.loc[k, "wp_h"] = kick_value(W, E, make_curve(HM["fg"], HM.get("fg_cap", np.inf), W.get("fg_long")), p[k], next_score_wins(p)[k])
+        fg, sudden = make_curve(HM["fg"], HM.get("fg_cap", np.inf), W.get("fg_long")), next_score_wins(p)
+        first = posted_before(p, STEP_SINCE) if keep_posted else np.zeros(len(p), bool)
+        for rows, w in ((s.values & first, {k: v for k, v in W.items() if k != "late2"}), (s.values & ~first, W)):
+            if not rows.any(): continue
+            X, _, ns = _feats(p[rows], E, w["ko_ep"])
+            p.loc[rows, "wp_h"] = predict(w, X, ns, posted_before(p[rows], LATE_SINCE) if keep_posted else None)
+            k = rows & is_try(p)
+            if keep_posted: k &= ~posted_before(p, KICK_SINCE)
+            if k.any(): p.loc[k, "wp_h"] = kick_value(w, E, fg, p[k], sudden[k])
     home = p.posteam == p.home_team
     p["home_wp_h"] = np.where(home, p.wp_h, 1 - p.wp_h)
     p.loc[~s, "home_wp_h"] = np.nan
@@ -344,6 +392,7 @@ def train():
         s = P[test][state_rows(P[test])]
         W = {"wp": m, "late": fit_late(pd.concat([P[y] for y in range(LATE_FROM, test)]), E, ko_ep), "ko_ep": ko_ep, "feats": FEATS,
              "fg_long": long_curve(pd.concat([P[y] for y in range(test - 4, test)]))}
+        W["late2"] = fit_late2(pd.concat([P[y] for y in range(LATE_FROM, test)]), W, E, make_fg(pd.concat([P[y] for y in range(test - 4, test)])))
         X, _, ns = _feats(s, E, ko_ep); y = label(s); ok = ~np.isnan(y) & s.vegas_wp.notna().values
         house = predict(W, X[ok], ns[ok])
         out[str(test)] = {"house": metrics(y[ok], house), "nflverse_vegas": metrics(y[ok], s.vegas_wp.values[ok]),

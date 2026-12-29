@@ -1,19 +1,19 @@
 {
  "date": "2026-12-29",
- "fetched_utc": "2026-12-29T16:33:13Z",
+ "fetched_utc": "2026-12-29T22:34:19Z",
  "source": "ESPN injury report; ESPN probable starters; NHL rosters",
  "injuries": [
+  {
+   "team": "ANA",
+   "name": "Ville Husso",
+   "status": "Out",
+   "fantasy": "OUT"
+  },
   {
    "team": "ANA",
    "name": "Troy Terry",
    "status": "Injured Reserve",
    "fantasy": "IR"
-  },
-  {
-   "team": "ANA",
-   "name": "Ville Husso",
-   "status": "Day-To-Day",
-   "fantasy": "Day-To-Day"
   },
   {
    "team": "ANA",
@@ -26,12 +26,6 @@
    "name": "Tim Washe",
    "status": "Injured Reserve",
    "fantasy": "IR"
-  },
-  {
-   "team": "BOS",
-   "name": "Jeremy Swayman",
-   "status": "Day-To-Day",
-   "fantasy": "Day-To-Day"
   },
   {
    "team": "BOS",
@@ -56,12 +50,6 @@
    "name": "Elias Lindholm",
    "status": "Injured Reserve",
    "fantasy": "IR"
-  },
-  {
-   "team": "BUF",
-   "name": "Ukko-Pekka Luukkonen",
-   "status": "Day-To-Day",
-   "fantasy": "Day-To-Day"
   },
   {
    "team": "BUF",
@@ -95,12 +83,6 @@
   },
   {
    "team": "CGY",
-   "name": "Zayne Parekh",
-   "status": "Day-To-Day",
-   "fantasy": "Day-To-Day"
-  },
-  {
-   "team": "CGY",
    "name": "Kevin Bahl",
    "status": "Injured Reserve",
    "fantasy": "IR"
@@ -108,14 +90,8 @@
   {
    "team": "CHI",
    "name": "Patrick Kane",
-   "status": "Day-To-Day",
-   "fantasy": "Day-To-Day"
-  },
-  {
-   "team": "CHI",
-   "name": "Teuvo Teravainen",
-   "status": "Day-To-Day",
-   "fantasy": "Day-To-Day"
+   "status": "Out",
+   "fantasy": "OUT"
   },
   {
    "team": "CHI",
@@ -137,12 +113,6 @@
   },
   {
    "team": "COL",
-   "name": "Josh Manson",
-   "status": "Injured Reserve",
-   "fantasy": "IR-LT"
-  },
-  {
-   "team": "COL",
    "name": "Mackenzie Blackwood",
    "status": "Out",
    "fantasy": "OUT"
@@ -152,12 +122,6 @@
    "name": "Trent Miner",
    "status": "Out",
    "fantasy": "OUT"
-  },
-  {
-   "team": "CBJ",
-   "name": "Adam Fantilli",
-   "status": "Day-To-Day",
-   "fantasy": "Day-To-Day"
   },
   {
    "team": "CBJ",
@@ -204,8 +168,8 @@
   {
    "team": "DET",
    "name": "Viktor Arvidsson",
-   "status": "Day-To-Day",
-   "fantasy": "Day-To-Day"
+   "status": "Injured Reserve",
+   "fantasy": "IR"
   },
   {
    "team": "DET",
@@ -311,25 +275,25 @@
   },
   {
    "team": "NSH",
+   "name": "Mavrik Bourque",
+   "status": "Injured Reserve",
+   "fantasy": "IR"
+  },
+  {
+   "team": "NSH",
    "name": "Ross Colton",
    "status": "Day-To-Day",
    "fantasy": "Day-To-Day"
   },
   {
    "team": "NJD",
-   "name": "Cody Glass",
-   "status": "Day-To-Day",
-   "fantasy": "Day-To-Day"
+   "name": "Luke Hughes",
+   "status": "Out",
+   "fantasy": "OUT"
   },
   {
    "team": "NJD",
    "name": "Brett Pesce",
-   "status": "Injured Reserve",
-   "fantasy": "IR-LT"
-  },
-  {
-   "team": "NJD",
-   "name": "Johnathan Kovacevic",
    "status": "Injured Reserve",
    "fantasy": "IR-LT"
   },
@@ -344,12 +308,6 @@
    "name": "Mitchell Chaffee",
    "status": "Out",
    "fantasy": "OUT"
-  },
-  {
-   "team": "NYI",
-   "name": "Ryan Pulock",
-   "status": "Injured Reserve",
-   "fantasy": "IR"
   },
   {
    "team": "NYI",
@@ -491,12 +449,6 @@
   },
   {
    "team": "SEA",
-   "name": "Mackie Samoskevich",
-   "status": "Injured Reserve",
-   "fantasy": "IR"
-  },
-  {
-   "team": "SEA",
    "name": "Berkly Catton",
    "status": "Injured Reserve",
    "fantasy": "IR"
@@ -515,31 +467,31 @@
   },
   {
    "team": "TBL",
+   "name": "Sam O'Reilly",
+   "status": "Injured Reserve",
+   "fantasy": "IR"
+  },
+  {
+   "team": "TBL",
+   "name": "Yanni Gourde",
+   "status": "Injured Reserve",
+   "fantasy": "IR"
+  },
+  {
+   "team": "TBL",
+   "name": "Charle-Edouard D'Astous",
+   "status": "Out",
+   "fantasy": "OUT"
+  },
+  {
+   "team": "TBL",
    "name": "Brandon Hagel",
    "status": "Day-To-Day",
    "fantasy": "Day-To-Day"
   },
   {
    "team": "TBL",
-   "name": "Charle-Edouard D'Astous",
-   "status": "Day-To-Day",
-   "fantasy": "Day-To-Day"
-  },
-  {
-   "team": "TBL",
    "name": "Jake Guentzel",
-   "status": "Out",
-   "fantasy": "OUT"
-  },
-  {
-   "team": "TBL",
-   "name": "Sam O'Reilly",
-   "status": "Out",
-   "fantasy": "OUT"
-  },
-  {
-   "team": "TBL",
-   "name": "Yanni Gourde",
    "status": "Out",
    "fantasy": "OUT"
   },
@@ -684,12 +636,6 @@
   {
    "team": "WSH",
    "name": "Boone Jenner",
-   "status": "Injured Reserve",
-   "fantasy": "IR"
-  },
-  {
-   "team": "WPG",
-   "name": "Nico Daws",
    "status": "Injured Reserve",
    "fantasy": "IR"
   },
@@ -861,7 +807,6 @@
    8482165,
    8482445,
    8482679,
-   8482747,
    8483495,
    8483609,
    8484154,
@@ -973,6 +918,7 @@
    8482171,
    8482762,
    8482802,
+   8483459,
    8483464,
    8483679,
    8484160,
@@ -1163,6 +1109,7 @@
    8482482,
    8483513,
    8483524,
+   8483696,
    8486189
   ],
   "NYI": [
@@ -1401,14 +1348,17 @@
    8479705,
    8480426,
    8480995,
+   8481592,
    8481624,
    8481719,
+   8481720,
    8482201,
    8482518,
    8482655,
    8482929,
    8483447,
    8483710,
+   8483752,
    8484770
   ],
   "TOR": [
@@ -1583,7 +1533,7 @@
   },
   "CBJ": {
    "name": "Jet Greaves",
-   "confirmed": false
+   "confirmed": true
   },
   "OTT": {
    "name": "Linus Ullmark",
@@ -1591,10 +1541,10 @@
   },
   "DAL": {
    "name": "Jake Oettinger",
-   "confirmed": false
+   "confirmed": true
   },
   "TBL": {
-   "name": "Andrei Vasilevskiy",
+   "name": "Dennis Hildeby",
    "confirmed": true
   },
   "NSH": {
@@ -1635,7 +1585,7 @@
   },
   "COL": {
    "name": "Scott Wedgewood",
-   "confirmed": false
+   "confirmed": true
   },
   "STL": {
    "name": "Joel Hofer",
@@ -1643,11 +1593,11 @@
   },
   "UTA": {
    "name": "Karel Vejmelka",
-   "confirmed": false
+   "confirmed": true
   },
   "NJD": {
    "name": "Connor Hellebuyck",
-   "confirmed": false
+   "confirmed": true
   },
   "SEA": {
    "name": "Philipp Grubauer",
@@ -1655,11 +1605,11 @@
   },
   "PHI": {
    "name": "Dan Vladar",
-   "confirmed": false
+   "confirmed": true
   },
   "ANA": {
    "name": "Lukas Dostal",
-   "confirmed": false
+   "confirmed": true
   },
   "TOR": {
    "name": "Anthony Stolarz",

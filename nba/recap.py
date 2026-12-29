@@ -249,7 +249,9 @@ def run_row(n, t, a, b):
 run_rows = "".join(run_row(*x) for x in runs)
 
 # ---------------------------------------------------------------- where it was won: more shots vs better shots
-SHG = M.shots(); SHG = SHG[SHG.game_id == GID]
+SHG, TRIES_OK = M.box_shots(GID)      # tries as the box score counts them, so the rows add up to the SHOTS column
+made_of = lambda t, made, tried: f"{made} of {tried}" if TRIES_OK[t] else f"{made}"      # the two still disagree: makes only
+FG = {t: tw.loc[t, "fgm"] / tw.loc[t, "fga"] for t in (H, A)}      # the box score's field-goal percentage
 CHN = {t: tw.loc[t, "fga"] + 0.44 * tw.loc[t, "fta"] for t in (H, A)}      # scoring chances: shots plus trips to the line
 PPC = {t: SC[t] / CHN[t] for t in (H, A)}
 more = max((H, A), key=lambda t: CHN[t]); better = max((H, A), key=lambda t: PPC[t])
@@ -322,7 +324,7 @@ def court():
         out.append(T(xl, yy, NICK[t], 19, c, "start") + T(xl + w - 46, yy, "MADE", 11, MUTED, "end") + T(xl + w, yy, "PTS", 11, MUTED, "end")); no_spot = (spot(SHG) == "unk").any(); lh = (h - 26) / (6 + no_spot)   # both sides get the row, so they line up
         tot = 0
         for lab, z in (("At the rim", j("rim")), ("Other twos", j("two")), ("Corner threes", j("cl", "cr")), ("Wing threes", j("wl", "wr")), ("Top threes", j("top")), *([("Threes, spot not listed", j("unk"))] if no_spot else []), ("Free throws", None)):
-            md, v = (f"{ft} of {fta}", ft) if z is None else (f"{int(z.made.sum())} of {len(z)}", int((z.made * z.pts_att).sum())); tot += v
+            md, v = (f"{ft} of {fta}", ft) if z is None else (made_of(t, int(z.made.sum()), len(z)), int((z.made * z.pts_att).sum())); tot += v
             out.append(f'<line x1="{xl:.1f}" x2="{xl+w:.1f}" y1="{yy+8:.1f}" y2="{yy+8:.1f}" stroke="{INK}" stroke-opacity=".2"/>'); yy += lh
             out.append(T(xl, yy, lab, 14.5, INK, "start", 600) + T(xl + w - 46, yy, md, 14.5, INK, "end", 600) + T(xl + w, yy, v, 19, c, "end"))
         assert tot == SC[t], (t, tot, SC[t])
@@ -334,7 +336,7 @@ def side(t):
     return (f'<div class="sd"><div class="sdh"><b style="color:{COL[t]}">{NICK[t]}</b><span>{int(tw.loc[t,"fga"])} shots · made {m} · '
             f'{int(tw.loc[t,"fta"])} free throws · <b>{PPC[t]:.2f}</b> pts per chance</span></div>{dots(t)}</div>')
 def zone(t, cond):
-    z = SHG[(SHG.team == t) & cond(SHG)]; return f"{int(z.made.sum())} of {len(z)}"
+    z = SHG[(SHG.team == t) & cond(SHG)]; return made_of(t, int(z.made.sum()), len(z))
 ZONES = [("At the rim (0–3 ft)", lambda d: d.dist < 4), ("Paint and mid-range", lambda d: (d.dist >= 4) & ~d.is3), ("Threes", lambda d: d.is3)]
 zone_html = ('<table class="zt"><tr><th></th>' + "".join(f'<th>{z[0].upper()}</th>' for z in ZONES) + "</tr>"
              + "".join(f'<tr><td style="color:{COL[t]}"><b>{NICK[t]}</b></td>' + "".join(f"<td>{zone(t, z[1])}</td>" for z in ZONES) + "</tr>" for t in (WIN, LOSE)) + "</table>")
@@ -359,7 +361,7 @@ verdict = STORY.get("verdict", (f"On the shots they took, {NICK[x_lead]} by {abs
 fpm_w = xm; fpm_lead = x_lead
 def xrow(t):
     e = EXP[t]; mk_ = e["shot_pts"] - e["shot_x"]; ftl = e["ftm"] - e["ft_x"]
-    return (f'<tr><td style="color:{COL[t]}"><b>{NICK[t]}</b></td><td>{100*e["xfg"]:.0f}%</td><td>{100*e["fg"]:.0f}%</td>'
+    return (f'<tr><td style="color:{COL[t]}"><b>{NICK[t]}</b></td><td>{100*e["xfg"]:.0f}%</td><td>{100*FG[t]:.0f}%</td>'
             f'<td>{sg(mk_)}</td><td>{sg(ftl)}</td><td><b>{e["xpts"]:.1f}</b></td><td><b>{SC[t]}</b></td></tr>')
 def board():
     def one(label, a_, b_, fill):
@@ -514,7 +516,7 @@ def edge_table():
 def exrow(t):
     e = EXP[t]; o = LOSE if t == WIN else WIN; up = lambda a, b: "up" if a > b else ""
     return (f'<tr><td style="color:{COL[t]}">{NICK[t]}</td><td class="{up(e["xpts"], EXP[o]["xpts"])}">{e["xpts"]:.0f}</td><td class="{up(SC[t], SC[o])}">{SC[t]}</td>'
-            f'<td>{100*e["fg"]:.0f}%</td><td>{100*e["xfg"]:.0f}%</td></tr>')
+            f'<td>{100*FG[t]:.0f}%</td><td>{100*e["xfg"]:.0f}%</td></tr>')
 
 html = f'''<!doctype html><html><head><meta charset="utf-8"><style>
 *{{box-sizing:border-box;margin:0;padding:0}}

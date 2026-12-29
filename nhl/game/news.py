@@ -180,12 +180,15 @@ def fetch_report(date, fetch=True):
     for t in TEAMS:
         r = parse_roster(_get(f"{NHL}/roster/{t}/current", f"roster_{t}_{date}", fetch))
         if r: rosters[t], keepers[t] = sorted(r), {str(p): nm for p, (nm, pos) in r.items() if pos == "G"}
-    goalies = parse_espn_probables(_get(SCORE_URL.format(ymd=date.replace("-", "")), f"scoreboard_{date}", fetch)) if GOALIES_ESPN else {}
+    board = _get(SCORE_URL.format(ymd=date.replace("-", "")), f"scoreboard_{date}", fetch) if GOALIES_ESPN else None
+    goalies, read = parse_espn_probables(board) if board else {}, bool(board)
+    if not read and (SAVED / f"news_{date}.json").exists():   # the scoreboard did not answer: the morning pull's starters stand in, and say so
+        goalies = json.loads((SAVED / f"news_{date}.json").read_text()).get("goalies") or {}
     if not inj and not goalies: return None
     now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     return dict(date=date, fetched_utc=now, source=("ESPN injury report" if inj else "injury report unavailable") + "; ESPN probable starters; NHL rosters",
                 injuries=[{k: r[k] for k in ("team", "name", "status", "fantasy")} for r in inj], rosters=rosters,
-                goalies=goalies, roster_goalies=keepers)
+                goalies=goalies, goalies_read=read, roster_goalies=keepers)
 
 
 def load_report(date, fetch=True):
@@ -228,7 +231,7 @@ def news_for(date, games, LU, G, fetch=True):
     # minors), not on today's report, and on the NHL roster today
     sc = pd.concat([pd.read_csv(f) for f in sorted(DATA.glob("scratches_*.csv.gz"))[-1:]], ignore_index=True)
     reported = {match(ids[r["team"]], r["name"], people) for r in inj if r["team"] in by}
-    for t in teams:
+    for t in (teams if inj else []):   # no injury report: nobody is counted back, or every injured player would be
         tid = ids[t]
         past = G[((G.h == tid) | (G.a == tid)) & G.hw.notna() & (G.day < pd.Timestamp(date)) & (G.season == season)]
         if past.empty: continue
@@ -260,6 +263,7 @@ def news_for(date, games, LU, G, fetch=True):
         by[t].update(starter=pid, starter_name=g["name"], starter_confirmed=bool(g["confirmed"]))
     n_out = sum(len(v["out"]) + len(v["goalies_out"]) for v in by.values())
     n_back = sum(len(v["back"]) for v in by.values())
+    for t in by: by[t]["goalies_read"] = bool(rep.get("goalies_read", True))
     return by, (f"injury report: {rep['source']}, fetched {rep['fetched_utc']}; {n_out} out and {n_back} back across "
                 f"{len(teams)} teams; starting goalies published for {sum(v['starter'] is not None for v in by.values())} of {len(teams)}"
                 + "".join(f"; {t} {v['starter_problem']}" for t, v in by.items() if v.get("starter_problem")))

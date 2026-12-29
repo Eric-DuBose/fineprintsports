@@ -139,7 +139,10 @@ def goalies():
     for k, v in _DET["games"].items():
         for t_, side in ((k[:3], "away"), (k[4:], "home")):
             g_ = v["starters"][side]
-            if g_ != g_: out[t_] = None; continue
+            if g_ != g_:
+                if not ((NEWS.get("teams") or {}).get(t_) or {}).get("goalies_read"):   # "Not announced" only when the list was read and has no name
+                    sys.exit(f"ESPN's starting goalies could not be read ({NEWS.get('status')}). Nothing built: run again in a few minutes.")
+                out[t_] = None; continue
             g_ = int(g_); m = d["mean"].get(g_, float("nan")); n_ = int(d["size"].get(g_, 0))
             out[t_] = dict(name=str(names.get(g_) or ((NEWS.get("teams") or {}).get(t_) or {}).get("starter_name") or g_), sure=t_ in v["known"], v=m if n_ else 0.0, n=n_, l10=gg[gg.goalie_id == g_].sv.tail(10).mean() if n_ else 0.0,
                            rank=1 + int((q > m).sum()) if n_ >= 10 else None)

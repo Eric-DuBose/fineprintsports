@@ -120,21 +120,25 @@ def matchup(a, h, games, what=""):
 
 
 def clock(s):
-    m = re.search(r"\b(\d{1,2}):(\d\d)\b", str(s or ""))
-    return f"{int(m[1])}:{m[2]}" if m else None
+    """("7:30", "P" or "A" or "" when the page doesn't say)"""
+    m = re.search(r"\b(\d{1,2}):(\d\d)\s*([AaPp])?", str(s or ""))
+    return (f"{int(m[1])}:{m[2]}", (m[3] or "").upper()) if m else None
 
 
 def pregame(g, time=None, records=None, goalies=None, moved=False):
     """A game not played yet: start time, records going in, expected goalies. `moved`: it already started, so records may include it."""
     out, tag = [], f"{g['away']} at {g['home']}: "
-    if clock(time) and not g["tbd"] and clock(time) != g["start"].strftime("%-I:%M"):
-        out.append(f"{tag}we say {clock(time)}, the league says {g['start']:%-I:%M} ET")
+    c = clock(time)
+    if c and not g["tbd"] and (c[0] != g["start"].strftime("%-I:%M") or (c[1] and c[1] != g["start"].strftime("%p")[0])):
+        out.append(f"{tag}we say {c[0]}{' ' + c[1] + 'M' if c[1] else ''}, the league says {g['start']:%-I:%M %p} ET")
     for t, r in (records or {}).items():
         real = g["record"].get(t)
         if real and record(r) and not (moved or g["done"]) and record(r) != record(real): out.append(f"{tag}we have {t} at {re.match(r'[0-9-]+', str(r).strip())[0]}, the league has {real}")
     for t, name in (goalies or {}).items():
         real = g["goalie"].get(t)
-        if name and real and key(name).split()[-1] != key(real[0]).split()[-1]:
+        if not name and real and not (moved or g["done"]):
+            out.append(f"{tag}we name no goalie for {t}, the published starter is {real[0]}{' (confirmed)' if real[1] else ''}")
+        elif name and real and key(name).split()[-1] != key(real[0]).split()[-1]:
             out.append(f"{tag}we have {name} in goal for {t}, the published starter is {real[0]}{' (confirmed)' if real[1] else ''}")
     return out
 
@@ -147,7 +151,7 @@ def tonight(games, real):
         r, bad = matchup(a, h, real); out += bad
         if r and not bad:
             rows = (g.get("box") or {}).get("rows") or []
-            gl = {t: row[0] for t, row in zip((a, h), rows) if row[0] != "Not announced"} if len(rows) == 2 else {}
+            gl = {t: None if row[0] == "Not announced" else row[0] for t, row in zip((a, h), rows)} if len(rows) == 2 else {}
             out += pregame(r, g["time"], {t["abbr"]: t["subs"] for t in (g["away"], g["home"])}, gl)
     ours = {frozenset((g["away"]["abbr"], g["home"]["abbr"])) for g in games}
     return out + [f"{r['away']} at {r['home']} is on the league schedule but not on our page" for r in real if frozenset((r["away"], r["home"])) not in ours]
@@ -201,13 +205,16 @@ def runs(texts, streaks, skip=()):
 
 def said(texts, games):
     """"Florida at Nashville" in any words we publish: when those two meet that day, the second one must be at home."""
-    out = []; words = [" " + key(re.sub(r"<[^>]+>|[.!?;:\n]", " | ", t or "").replace("|", " zz ")) + " " for t in texts]
+    out = []; words = [" " + key(re.sub(r"<[^>]+>|[.!?;:\n]", " | ", re.sub(r"\(\d+-\d+(?:-\d+)?\)", " ", t or "")).replace("|", " zz ")) + " " for t in texts]
     for g in games:
         if g["neutral"]: continue
         for x in g["names"].get(g["home"], []):
             for y in g["names"].get(g["away"], []):
                 if any(re.search(rf"\b{re.escape(x)} (?:at|visits?|travels? to) (?:the )?{re.escape(y)}\b", w) for w in words):
                     out.append(f"the words say {x.title()} at {y.title()}; the league has {g['away']} at {g['home']}")
+                    break
+                if any(re.search(rf"\b{re.escape(y)} (?:hosts?|is hosting|are hosting|welcomes?) (?:the )?{re.escape(x)}\b", w) for w in words):
+                    out.append(f"the words say {y.title()} hosts {x.title()}; the league has {g['away']} at {g['home']}")
                     break
             else: continue
             break
@@ -238,8 +245,8 @@ def problems(kind, date, stem, cap, texts=()):
         y = dt.date.fromisoformat(date) - dt.timedelta(days=1)
         ours = table_rows(f"data/standings_{y}.csv", ("w", "l", "otl")) if sport == "nhl" else table_rows(f"nba/data/standings_{y}.csv", ("w", "l"))
         if ours is None: return [f"no standings file for {y}, so the page could not be checked"]
-        if any(g["done"] or g["live"] for g in board(sport, date)): return []   # today's games are already in the league's table
-        return standings(ours, parse_table(sport, get(TABLE.format(p=PATHS[sport]))))
+        busy = {t for g in board(sport, date) if g["done"] or g["live"] for t in (g["away"], g["home"])}   # their games today are already in the league's table
+        return standings({t: r for t, r in ours.items() if t not in busy}, parse_table(sport, get(TABLE.format(p=PATHS[sport]))))
     if kind == "nhl-recap":
         day = F.get("date") or date; real = board("nhl", day)
         m = re.findall(r"(.+?) (\d+)(?:, | \(|$)", str(F.get("final", "")))
@@ -255,8 +262,10 @@ def problems(kind, date, stem, cap, texts=()):
     if kind == "nba-recap":
         sc = {code("nba", t): n for t, n in (F.get("score") or {}).items()}; real = board("nba", F.get("date") or date)
         return (final(None, None, sc, real) if sc else ["no final score in the recap's facts, so it could not be checked"]) + said(texts, real)
+    if kind in ("nfl-recap", "nfl-preview") and not re.search(r"\d{4}_\d+_[A-Z]{2,3}_[A-Z]{2,3}", str(F.get("game_id") or cap.get("game_id") or stem)):
+        kind = "nfl-card"   # the Scorecard and other cards that are not about one game
     if kind in ("nfl-recap", "nfl-preview"):
-        gid = str(F.get("game_id") or cap.get("game_id") or stem.removeprefix("nfl-").removesuffix("_preview")); _, _, a, h = gid.split("_")[:4]
+        gid = re.search(r"\d{4}_\d+_([A-Z]{2,3})_([A-Z]{2,3})", str(F.get("game_id") or cap.get("game_id") or stem)); a, h = gid[1], gid[2]
         real = board("nfl", date)
         if kind == "nfl-recap": return final(a, h, {t: n for t, n in (F.get("score") or {}).items()}, real) + said(texts, real)
         g, bad = matchup(a, h, real)
@@ -266,14 +275,55 @@ def problems(kind, date, stem, cap, texts=()):
         T = F.get("teams") or {}
         return bad + (pregame(g, (F.get("listing") or {}).get("time"), {t: T[t].get("record") for t in T}, {t: x["name"] for t, x in (F.get("goalies") or {}).items() if x},
                               moved=g["live"]) if g and not bad else []) + said(texts, real)
-    if kind in ("nfl-schedule", "nfl-standings", "nfl-odds", "nfl-clinch"):
-        out, L = [], cap.get("league") or {}
-        if L.get("rows"): out = standings(L["rows"], parse_table("nfl", get(TABLE.format(p=PATHS["nfl"]))))
-        real = [g for d in range(-1, 7) for g in board("nfl", dt.date.fromisoformat(date) + dt.timedelta(days=d))]
-        return out + (sum((matchup(x[0], x[1], real)[1] for x in L.get("slate") or []), [])) + said(texts, real)
     if kind == "preview-words":   # replay only: a posted NHL preview keeps its words and matchup, not its facts file
-        real = board("nhl", date); return matchup(*cap["game"].split("@"), real)[1] + said(texts, real)
-    return any_sport(texts, date)   # one-off posts carry no fixed facts: their words are still checked
+        real = board("nhl", date); a, h = re.split(r"\s*@\s*|\s+at\s+", cap["game"])[:2]; return matchup(a, h, real)[1] + said(texts, real)
+    if sport == "nfl":            # weekly graphics and cards: whatever the caption file's "league" block states, plus the words
+        real = [g for d in range(-1, 7) for g in board("nfl", dt.date.fromisoformat(date) + dt.timedelta(days=d))]
+        return block("nfl", cap.get("league") or {}, real) + said(texts, real)
+    L = cap.get("league") or {}   # one-off posts: their words, and a "league" block when the file has one
+    return (block(L.get("sport", "nfl"), L, board(L.get("sport", "nfl"), date)) if L else []) + any_sport(texts, date)
+
+
+def parse_extra(sport, raw):
+    """{team: {"seed": n, "streak": "W2"}} from ESPN's standings, for whatever it lists."""
+    out = {}
+    def walk(n):
+        for e in (n.get("standings") or {}).get("entries", []) or []:
+            d = {}
+            for s in e.get("stats", []):
+                nm = str(s.get("name") or s.get("type") or "").lower()
+                if nm == "playoffseed" and s.get("value") is not None: d["seed"] = int(s["value"])
+                if nm == "streak" and s.get("displayValue"): d["streak"] = str(s["displayValue"]).upper().replace(" ", "")
+            out[code(sport, e["team"].get("abbreviation", ""))] = d
+        for c in n.get("children", []) or []: walk(c)
+    walk(raw)
+    return out
+
+
+def block(sport, L, real):
+    """A caption file's "league" block, each key it carries against the league: rows {team: "W-L-T"}, seeds {team: n},
+    streaks {team: "W2"}, slate [[away, home, "YYYY-MM-DD", "8:15 PM"]] (date and time optional),
+    finals [[away, pts, home, pts, "YYYY-MM-DD"]]. real: the league's games for the days around the post."""
+    if not L: return []
+    out, table = [], None
+    if L.get("rows") or L.get("seeds") or L.get("streaks"): table = get(TABLE.format(p=PATHS[sport]))
+    if L.get("rows"): out += standings(L["rows"], parse_table(sport, table))
+    ex = parse_extra(sport, table) if table else {}
+    busy = {t for g in real if g["live"] for t in (g["away"], g["home"])}
+    for t, n in (L.get("seeds") or {}).items():
+        r = ex.get(t, {}).get("seed")
+        if r is not None and t not in busy and int(n) != r: out.append(f"{t} is seed {n} on ours, {r} in the league standings")
+    for t, s in (L.get("streaks") or {}).items():
+        r = ex.get(t, {}).get("streak")
+        if r and t not in busy and str(s).upper().replace(" ", "") != r: out.append(f"{t}'s streak is {s} on ours, {r} in the league standings")
+    for x in L.get("slate") or []:
+        day = x[2] if len(x) > 2 and x[2] else None
+        games = board(sport, day) if day else real
+        g, bad = matchup(x[0], x[1], games); out += [b + (f" ({day})" if day else "") for b in bad]
+        if g and not bad and len(x) > 3: out += pregame(g, x[3])
+    for a, sa, h, sh, *day in L.get("finals") or []:
+        out += final(a, h, {a: sa, h: sh}, board(sport, day[0]) if day else real)
+    return out
 
 
 def any_sport(texts, date):
@@ -289,20 +339,42 @@ def streak_words(kind, day, texts):
     return runs(texts, parse_streaks(sport, get(TABLE.format(p=PATHS[sport]))), skip)
 
 
-def gate(kind, date, label, png, cap, texts):
-    """Called by social/post.py before every post. Returns when the post is clear; exits when it must wait."""
+def words(kind, day, cap, texts):
+    """Only the words (free, no files): used again on the final caption, after the Copy Editor may have rewritten it."""
+    sport = "nba" if kind.startswith("nba") else "nfl" if kind.startswith("nfl") else "nhl"
+    day = ((cap or {}).get("facts") or {}).get("date") or day if kind.endswith("-recap") else day
+    if kind in ("promo", "post", "nhl-special"): games = [g for s in PATHS for g in board(s, day)]
+    elif sport == "nfl" and kind not in ("nfl-recap", "nfl-preview"): games = [g for d in range(-1, 7) for g in board("nfl", dt.date.fromisoformat(day) + dt.timedelta(days=d))]
+    else: games = board(sport, day)
+    return said(texts, games) + streak_words(kind, day, texts)
+
+
+def stop(label, png, bad, why="HELD, nothing posted"):
     import held
-    if held.released(label, png):
-        print(f"[league-check] {label}: released by hand, not checked"); return
+    held.hold(label, png, [f"league check: {b}" for b in bad], again=20)
+    sys.exit(f"[league-check] {label}: {why}: {'; '.join(bad)}")
+
+
+def gate(kind, date, label, png, cap, texts):
+    """Called by social/post.py before every post. Returns when the post is clear; exits when it must wait.
+    A hand release (social/held.py) lets through only the exact findings it was given for; anything new is held again.
+    A check that breaks holds the post too: an unchecked post never goes out."""
+    import held, signoff
     day = date or str(dt.datetime.now(ET).date())
     try:
         bad = problems(kind, day, label, cap, texts) + streak_words(kind, day, texts)
     except Unreachable as e:
         sys.exit(f"[league-check] {label}: {e}. Nothing posted; the next run tries again.")
+    except Exception as e:  # noqa: BLE001
+        bad = [f"the check itself broke ({type(e).__name__}: {str(e)[:120]}), so this post was not checked"]
     if bad:
-        held.hold(label, png, [f"league check: {b}" for b in bad], again=20)
-        sys.exit(f"[league-check] {label}: HELD, nothing posted: {'; '.join(bad)}")
+        r = held.record(label, png) or {}
+        if r.get("release") and sorted(r.get("problems") or []) == sorted(f"league check: {b}" for b in bad):
+            print(f"[league-check] {label}: released by hand with these findings: {'; '.join(bad)}")
+            signoff.review(label, "league check", "released by hand", "; ".join(bad)); return
+        stop(label, png, bad)
     held.clear(label, league=True)
+    signoff.review(label, "league check", "pass", f"{kind} against ESPN's feed")
     print(f"[league-check] {label}: matches the league feed")
 
 
@@ -318,7 +390,14 @@ def published(day):
         if (P / f"{day}-{k}.json").exists(): yield k, day, f"{day}-{k}", nba.get(k, {}), t(nba.get(k, {}))
     for f in sorted((ROOT / f"graphics/nhl/recaps/{day}").glob("[0-9]*.json")): yield "nhl-recap", day, f"nhl-game-{f.stem}", (c := json.loads(f.read_text())), t(c)
     for f in sorted((ROOT / f"graphics/nba/{day}").glob("[0-9]*.json")): yield "nba-recap", day, f"nba-{f.stem}", (c := json.loads(f.read_text())), t(c)
-    for f in sorted((ROOT / f"graphics/nfl/{day}").glob("20*.json")): yield "nfl-recap", day, f"nfl-{f.stem}", (c := json.loads(f.read_text())), t(c)
+    for f in sorted((ROOT / f"graphics/nfl/{day}").glob("20*.json")):
+        if (P / f"nfl-{f.stem}.json").exists(): yield ("nfl-preview" if f.stem.endswith("_preview") else "nfl-recap"), day, f"nfl-{f.stem}", (c := json.loads(f.read_text())), t(c)
+    for k in ("nfl-standings", "nfl-schedule", "nfl-odds", "nfl-clinch"):
+        c = load(f"graphics/nfl/weekly/nfl_{k.split('-')[1]}_{day}.json")
+        if c and (P / f"{day}-{k}.json").exists(): yield k, day, f"{day}-{k}", c, t(c)
+    for f in sorted((ROOT / "graphics/nfl/games").glob("*_preview.json")):
+        c = json.loads(f.read_text())
+        if str(c.get("date"))[:10] == day and (P / f"nfl-{f.stem}.json").exists(): yield "nfl-preview", day, f"nfl-{f.stem}", c, t(c)
     for f in sorted((ROOT / f"graphics/nhl/previews/{day}").glob("[0-9]*.json")):
         c = json.loads(f.read_text()); yield "preview-words", day, f"nhl-preview-{f.stem}", c, [c.get("game")] + [p.get("text") for p in c.get("posts") or [] if isinstance(p, dict)]
     for f in sorted((ROOT / "graphics/scheduled").glob("*.json")) + sorted((ROOT / "graphics/promo").glob("*.json")):
@@ -335,6 +414,10 @@ def replay(days):
             except Exception as e: bad = [f"CHECK BROKE: {type(e).__name__}: {e}"]  # noqa: BLE001
             print(f"{'WRONG' if bad else 'ok   '} {day} {kind:13} {label}" + "".join(f"\n        {b}" for b in bad[:12])); n += bool(bad)
     print(f"{n} posts disagree with the league")
+    for sp in PATHS:   # what the league's table carries, so a renamed field shows up here and not as a missed check
+        try: ex = parse_extra(sp, get(TABLE.format(p=PATHS[sp]))); tb = parse_table(sp, get(TABLE.format(p=PATHS[sp])))
+        except Unreachable as e: print(f"table {sp}: {e}"); continue
+        print(f"table {sp}: {len(tb)} records, {sum('seed' in v for v in ex.values())} seeds, {sum('streak' in v for v in ex.values())} streaks; e.g. {dict(list(ex.items())[:2])}")
 
 
 if __name__ == "__main__":

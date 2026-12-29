@@ -98,3 +98,44 @@ def test_every_way_to_post_goes_through_the_check():
     assert one.index("league_check.gate(") < one.index("copy_edit(")
     thread = src[src.index("def post_nhl_preview("):]
     assert thread.index("league_check.gate(") < thread.index("copy_edit(")
+
+
+def test_holes_the_desks_found():
+    assert "the league says 7:00 PM" in L.tonight([page("TBL", "CAR", t="7:00 AM"), GOOD[1]], BOARD)[0]            # AM against PM
+    assert L.tonight([page("TBL", "CAR", t="7:00 PM"), GOOD[1]], BOARD) == []
+    out = L.tonight([page("TBL", "CAR", goalie="Not announced"), GOOD[1]], BOARD)                                    # the league has a starter, we name none
+    assert "we name no goalie for TBL, the published starter is Andrei Vasilevskiy" in out[0]
+    assert "at" in L.said(["Florida (22-11-5) at Nashville (20-10-8), 7:00 ET"], BOARD)[0]                           # records between the names
+    assert "hosts" in L.said(["Nashville hosts Florida tonight."], BOARD)[0] and L.said(["Florida hosts Nashville tonight."], BOARD) == []
+
+
+def test_cards_that_are_not_one_game_do_not_break_the_check(monkeypatch):
+    monkeypatch.setattr(L, "board", lambda s, d: [])
+    assert L.problems("nfl-recap", "2026-12-29", "nfl-2026_16_scorecard", {"text": "x"}, ["The model went 10-6."]) == []
+    assert L.problems("preview-words", "2026-12-28", "x", {"game": "TBL@CAR"}, []) == ["TBL at CAR is not on the league schedule that day"]
+
+
+def test_league_block(monkeypatch):
+    nfl = lambda a, h, sa, sh: dict(away=a, home=h, done=True, live=False, score={a: sa, h: sh}, start=dt.datetime(2026, 12, 27, 13, 0, tzinfo=L.ET), tbd=False, record={}, goalie={}, names={}, neutral=False)
+    real = [nfl("JAX", "DAL", 30, 24)]
+    table = dict(children=[dict(standings=dict(entries=[dict(team=dict(abbreviation=f"T{i}"), stats=[dict(name="wins", value=8), dict(name="losses", value=5), dict(name="ties", value=1),
+                 dict(name="playoffSeed", value=3), dict(name="streak", displayValue="W2")]) for i in range(32)]))])
+    monkeypatch.setattr(L, "get", lambda url: table)
+    monkeypatch.setattr(L, "board", lambda s, d: real)
+    good = dict(rows={"T1": "8-5-1"}, seeds={"T1": 3}, streaks={"T1": "W2"}, slate=[["JAX", "DAL", "2026-12-27", "1:00 PM"]], finals=[["JAX", 30, "DAL", 24, "2026-12-27"]])
+    assert L.block("nfl", good, real) == []
+    bad = L.block("nfl", dict(rows={"T1": "9-5"}, seeds={"T1": 2}, streaks={"T1": "L1"}, slate=[["DAL", "JAX", "2026-12-27"], ["JAX", "DAL", "2026-12-27", "4:25 PM"]], finals=[["JAX", 31, "DAL", 24]]), real)
+    assert len(bad) == 6 and any("seed 2 on ours, 3" in b for b in bad) and any("backwards" in b for b in bad) and any("JAX scored 30, we say 31" in b for b in bad)
+
+
+def test_a_broken_check_holds_and_a_release_covers_only_what_it_was_given_for(out, monkeypatch):
+    png = out
+    monkeypatch.setattr(L, "problems", lambda *a, **k: 1 / 0)
+    with pytest.raises(SystemExit) as e: L.gate("tonight", "2026-12-28", "t", png, {}, [])
+    assert "the check itself broke" in str(e.value) and held.blocked("t", png)
+    monkeypatch.setattr(L, "problems", lambda *a, **k: ["CAR at TBL is backwards: the league has TBL at CAR"])
+    monkeypatch.setattr(L, "streak_words", lambda *a, **k: [])
+    r = json.loads(held.path("t").read_text()); r["release"] = True; held.path("t").write_text(json.dumps(r))
+    with pytest.raises(SystemExit): L.gate("tonight", "2026-12-28", "t", png, {}, [])                                # released for something else: held again
+    r = json.loads(held.path("t").read_text()); r["release"] = True; held.path("t").write_text(json.dumps(r))
+    L.gate("tonight", "2026-12-28", "t", png, {}, [])                                                                # released for exactly this: goes

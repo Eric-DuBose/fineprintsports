@@ -63,7 +63,7 @@ P = dict(m_prior=20.0, regress=0.5,          # v2 xG rating (kept: no setting be
 # together and on 2026-27 but worse on 2025-26. Which one ships is Eric's call: docs/whitepapers/review/nhl-pregame-v3.md
 # RELEASE is the exact version stamped on every logged post (ledger column "model"). Bump it in the same PR as the
 # CHANGELOG entry that changes the posted number (tests/test_model_versions.py checks the registry and changelog agree).
-RELEASE = "v3.1"
+RELEASE = "v3.2"
 RELEASES = {"v3": RELEASE, "v2": "v2"}   # tonight.py MODEL_V (which path made the number) -> release name
 FEATS = ["xg_gap"]
 FEATS_ERIC = ["xg_gap", "gk_gap", "st_gap", "lu_gap", "b2b_gap"]
@@ -608,7 +608,7 @@ def slate(date, matchups, starters=None):
             print(f"WARNING: pregame v3 {nd['status']}", file=sys.stderr)
     nw, nst = news_inputs(B, date, gids, by) if by else ({}, {})
     sure = set(st) | started | {(g, ids[t]) for k, g in gids.items() for t in (k[:3], k[4:]) if (by.get(t) or {}).get("starter_confirmed")}
-    st = {**nst, **st}      # published starters from the news; the desk's own STARTERS win
+    st = {**{k: v for k, v in nst.items() if k not in started}, **st}      # published starters from the news, never over who actually started; the desk's own STARTERS win
     unknown = [(g, ids[t]) for k, g in gids.items() for t in (k[:3], k[4:]) if (g, ids[t]) not in st and (g, ids[t]) not in started]
     F = features_v3(B, starters=st, unknown=unknown)
     model, n = fit(F, SHIP, before=day)

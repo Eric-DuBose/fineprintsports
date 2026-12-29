@@ -8,6 +8,7 @@ sys.path.append(str(pathlib.Path(__file__).resolve().parents[1] / "social"))
 
 @pytest.fixture(autouse=True)
 def _no_league_feed(request, monkeypatch):
-    if request.module.__name__.endswith("test_league_check"): return
-    import league_check
-    monkeypatch.setattr(league_check, "gate", lambda *a, **k: None)
+    if request.module.__name__.endswith(("test_league_check", "test_signoff")): return
+    import league_check, signoff
+    monkeypatch.setattr(league_check, "gate", lambda kind, date, label, *a, **k: signoff.review(label, "league check", "pass"))
+    monkeypatch.setattr(league_check, "words", lambda *a, **k: [])

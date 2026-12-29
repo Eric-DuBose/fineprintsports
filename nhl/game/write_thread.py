@@ -101,6 +101,20 @@ def known_numbers(F):
     return known
 
 
+def question_room(F):
+    """Caption limits that leave space for an approved Game of the Night question under the caption (social/gotn_thread.py)."""
+    import gotn_thread
+    q = gotn_thread.question("nhl", F["date"], ROOT, game=f"{F['away']}@{F['home']}")
+    if not q:
+        return []
+    spare = len(q) + 1 + len(" ".join(x for x in (tags(F), "#NHL") if x)) + 1
+    return [("text", min(235, 280 - spare)), ("text_bsky", min(245, 300 - spare))]
+
+
+def room_problems(d, F):
+    return [f"post {k} is {len(d['post'][k])} characters; limit {n}" for k, n in question_room(F) if len(d["post"][k]) > n]
+
+
 def problems(d, F):
     out = [f"{k} is {len(d.get(k, ''))} characters; limit {n}" for k, n in TEXT.items() if len(d.get(k, "")) > n]
     known = known_numbers(F)
@@ -187,10 +201,11 @@ def write(folder):
         best = {k: (dedash(v) if isinstance(v, str) else v) for k, v in raw.items()}
         best["post"] = {k: dedash(v) for k, v in best["post"].items()}
         bad = problems(best, F)
-        if not bad: break
-        print("retrying:", "; ".join(bad))
+        tight = room_problems(best, F)   # asks for a shorter caption; never holds the preview
+        if not (bad or tight): break
+        print("retrying:", "; ".join(bad + tight))
         messages += [{"role": "assistant", "content": text},
-                     {"role": "user", "content": "Fix these and return the full JSON again: " + "; ".join(bad)}]
+                     {"role": "user", "content": "Fix these and return the full JSON again: " + "; ".join(bad + tight)}]
     if (bad or not best) and plain(folder, F) == 0:
         return 0
     if not best:

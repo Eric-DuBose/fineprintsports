@@ -35,10 +35,11 @@ def is_thread_day(sport, day):
 BAD_LINE = re.compile(r"https?:|www\.|\.\w{2,}/|@|[\u2013\u2014]", re.I)   # no link (X charges $0.20 for one), no @-tag, no dashes
 
 
-def question(sport, day, root=ROOT, bad=None):
-    """graphics/gotn/<date>.json: {"question": "Who wins in regulation?", "approved": "Eric, 2026-12-29"}. Returns "" unless this is a
+def question(sport, day, root=ROOT, bad=None, game=None):
+    """graphics/gotn/<date>.json: {"game": "AWY@HOM", "question": "Who wins in regulation?", "approved": "Eric, 2026-12-29"}. Returns "" unless this is a
     thread day and the question is approved (or approval is no longer needed). Anything unusable (missing, unreadable, a link, an
-    @-tag, matching `bad`, such as the preview rule against naming a pick) also returns "": the preview then posts without one."""
+    @-tag, matching `bad`, such as the preview rule against naming a pick) also returns "": the preview then posts without one.
+    With `game`, the file must name that same game, so a question never lands on a different preview than the one Eric approved."""
     day = _day(day)
     f = root / f"graphics/gotn/{day}.json"
     if not (is_thread_day(sport, day) and f.exists()):
@@ -47,6 +48,8 @@ def question(sport, day, root=ROOT, bad=None):
         d = json.load(open(f))
         d = d[sport] if isinstance(d.get(sport), dict) else d
         q, approved = str(d.get("question") or "").strip(), d.get("approved")
+        if game is not None and d.get("game") != game:
+            return ""
     except (ValueError, AttributeError, OSError):
         return ""
     if APPROVAL_UNTIL and day <= APPROVAL_UNTIL and not approved:
@@ -64,6 +67,12 @@ def with_question(text, q):
     if lines and re.fullmatch(r"(#\w+\s*)+", lines[-1]):
         return "\n".join(lines[:-1]) + ("\n" if len(lines) > 1 else "") + q + "\n" + lines[-1]
     return text.rstrip() + " " + q
+
+
+def room(text, q):
+    """Does the post still fit X (280) and Bluesky (300) with the question added?"""
+    t = with_question(text, q)
+    return len(t) + t.count("\u2b07") <= 280
 
 
 def parent(sport, game_id, root=ROOT):

@@ -1,0 +1,72 @@
+{
+ "game_id": 2026020627,
+ "date": "2026-12-29",
+ "game": "DAL@OTT",
+ "platforms": [
+  "x",
+  "bluesky"
+ ],
+ "start_utc": "2026-12-30 00:00:00+00:00",
+ "gotn": true,
+ "posts": [
+  {
+   "png": "out/preview/2026-12-29_DAL_at_OTT/cards/pick_1.png",
+   "alt": "Dallas 22-12-3 at Ottawa 23-11-5. Modeled winner: Ottawa, 59.1%. Most likely finals: Ottawa 3-2 (6.9%), Ottawa 4-1 (6.2%), Dallas 3-2 (5.9%). Grid of every final score per 100 simulated games.",
+   "text": "Stars at Senators, 7 PM ET in Ottawa. The Senators lead the Atlantic with the worst power play in the NHL. Dallas has the 2nd-best penalty kill. Both teams lost on Sunday.\n#TexasHockey #GoSensGo #NHL",
+   "text_bsky": "Stars at Senators, 7 PM ET in Ottawa. The Senators lead the Atlantic with the worst power play in the NHL. Dallas has the 2nd-best penalty kill. Both teams lost on Sunday.\n#TexasHockey #GoSensGo #NHL",
+   "more": [
+    [
+     "out/preview/2026-12-29_DAL_at_OTT/cards/little_1.png",
+     "This season, Dallas then Ottawa, with league rank. Record after a loss: 8-6-0 (15th), 12-1-2 (2nd); Net power plays drawn: -27 (32nd), +11 (9th); Record allowing first: 5-8-1 (19th), 9-6-2 (3rd); Wins after trailing: 8 (15th), 11 (5th); Losses after leading: 7 (11th), 10 (22nd); 3rd-period goal margin: +3 (14th), +10 (7th); Shorthanded goals allowed: 0 (1st), 5 (25th); Record in OT and shootouts: 6-0-3 (7th), 3-0-5 (22nd)."
+    ],
+    [
+     "out/preview/2026-12-29_DAL_at_OTT/cards/ladder_1.png",
+     "League rank of 32, Dallas then Ottawa. Shots: 51.6% (12th), 50.4% (15th); Chances: 52.5% (10th), 54.4% (7th); Best chances: 55.2% (5th), 58.0% (1st); Goals: 52.1% (12th), 59.2% (2nd); Power play: 24.2% (12th), 11.8% (32nd); Penalty kill: 86.9% (2nd), 80.8% (8th); Goals saved: +7.7 (8th), +6.8 (11th)."
+    ],
+    [
+     "out/preview/2026-12-29_DAL_at_OTT/cards/goalies_1.png",
+     "The goalies. Confirmed starters. Jake Oettinger, Dallas: save percentage 0.908, +13.8 goals saved vs. expected (4th of 65), +2.3 over the last 10 games. Linus Ullmark, Ottawa: save percentage 0.928, +14.0 goals saved vs. expected (3rd of 65), +3.1 over the last 10 games."
+    ]
+   ]
+  }
+ ],
+ "built_utc": "2026-12-29T21:13:42.582834+00:00",
+ "status": "auto",
+ "needs_review": [],
+ "facts": {
+  "pick": "OTT 59%",
+  "finals": [
+   "3-2 6.9%",
+   "4-1 6.2%",
+   "2-3 5.9%"
+  ],
+  "model": "v3.2"
+ },
+ "copy": {
+  "day": "Tue Dec 29",
+  "when": "Tonight · 7:00 PM ET · Ottawa · ESPN+",
+  "headline_card": "Ottawa is first with an 11.8% power play",
+  "v2_pick_line": "It ranks 32nd of 32 teams. The Senators lead the Atlantic anyway and have 4 more points than Dallas.",
+  "little_keys": [
+   "after_loss",
+   "pen_diff",
+   "win_allowing_first",
+   "comeback_wins",
+   "blown_leads",
+   "p3_diff",
+   "shg_against",
+   "past_reg"
+  ],
+  "v2_little_title": "After a loss, Ottawa is 12-1-2",
+  "v2_little_line": "Dallas is 8-6-0 after a loss. The Stars have also given 27 more power plays than they've drawn, last in the NHL.",
+  "v2_ladder_title": "The Senators are 1st in 5-on-5 best chances",
+  "v2_ladder_line": "They also score 59% of the goals at 5-on-5, 2nd in the league. Dallas brings the 2nd-best penalty kill against their 32nd power play.",
+  "v2_goalies_title": "Ullmark is 3rd among goalies, Oettinger 4th",
+  "post": {
+   "text": "Stars at Senators, 7 PM ET in Ottawa. The Senators lead the Atlantic with the worst power play in the NHL. Dallas has the 2nd-best penalty kill. Both teams lost on Sunday.",
+   "text_bsky": "Stars at Senators, 7 PM ET in Ottawa. The Senators lead the Atlantic with the worst power play in the NHL. Dallas has the 2nd-best penalty kill. Both teams lost on Sunday."
+  },
+  "hashtags": "#TexasHockey #GoSensGo",
+  "written_by": "claude-sonnet-5-6"
+ }
+}

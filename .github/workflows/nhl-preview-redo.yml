@@ -6,7 +6,7 @@ on:
     inputs:
       game: { description: "Game id, e.g. 2026020516", required: true }
       date: { description: "Date (YYYY-MM-DD, ET)", required: true }
-      action: { description: "takedown = delete the thread; fix = correct one caption in place; scan = read back live posts since the date", type: choice, options: [takedown, fix, scan], default: takedown }
+      action: { description: "takedown = delete the thread; fix = correct one caption in place; scan = read back live posts since the date; remove = delete any one post for good (game = its name in graphics/posted)", type: choice, options: [takedown, fix, scan, remove], default: takedown }
       post: { description: "fix: which post in the thread (1 to 5)", default: "1" }
       text: { description: "fix: the full new caption, \\n for a new line", default: "" }
       run: { description: "fix: id of the NHL preview threads run that posted it (its cards are reused)", default: "" }
@@ -58,6 +58,7 @@ jobs:
           case "$ACTION" in
             fix)  python social/fix_live.py "$GAME" "$POST" ;;
             scan) python social/fix_live.py --scan "$DATE" ;;
+            remove) python social/remove_post.py "$GAME" ;;
             *)    python social/unpost.py "$GAME" "$DATE" ;;
           esac
       - name: Save X's new refresh token

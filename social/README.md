@@ -63,6 +63,10 @@ when it starts, so two posting jobs in a row never use the same one). Expiration
 | NFL | Week preview + playoff scenarios | Wednesday 10:00 AM (catch-up 12:00) | daily-graphics.yml |
 | NFL | Game recaps | Within ~10 min of each final, from Week 14 | nfl-live.yml |
 
+Recap runs don't rely on GitHub's schedule alone, which can run 30 minutes late. `recap-clock.yml` (`social/recap_clock.py`) watches the
+scoreboards from noon to 3 AM ET and starts the right recap run within about two minutes of a final. It posts nothing itself and makes no
+paid calls. The scheduled runs stay on as the backup.
+
 ## Fact check and sign-off (every post, all sports, from Dec 29 2026)
 Plain code, no paid call. In order, inside `social/post.py`:
 1. **League check** (`social/league_check.py`): teams, home and away, date, start time, records, final scores, standings, published

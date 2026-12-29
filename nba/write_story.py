@@ -7,7 +7,7 @@ nba/stories/GAME_ID.json with kicker, deck and post. Every field is length-check
 dropped so the recap falls back to its automatic copy. A hand-written story file is never overwritten.
 Exit code 0 = story written (maybe partial), 1 = no story (the recap still renders with automatic copy).
 """
-import json, os, pathlib, sys
+import json, os, pathlib, re, sys
 import pandas as pd
 
 ROOT = pathlib.Path(__file__).resolve().parent
@@ -21,6 +21,7 @@ House style:
 - Plain words, real numbers over adjectives. Name players by full name the first time.
 - Every fact must come from the data you are given. Never guess a stat, a name, a time, a streak or a record.
   If you are not sure of something, leave it out.
+- "Led for X of 48 minutes" is the whole game's total. Never put it after "then", "after that" or a moment in the game.
 - Win chances come from our own model: say "chance", never "odds". Percentages are whole numbers.
 - Must not sound like an AI wrote it: no "a tale of", "in a game that", "showcased", "when it mattered most",
   em-dash flourishes, or rhetorical questions.
@@ -56,10 +57,18 @@ def late_plays(gid):
     return out[-40:]
 
 
+# "Trailed by 5 in the second, then led for 42 of 48 minutes": the 42 is the whole game's total (Suns recap, Dec 28 2026).
+AFTER_LED = re.compile(r"\b(?:then|after|afterward|since|from there|from then on|rest of the way)\b[^.;]*?\b(?:led|leading|ahead)\b[^.;]*?\d+ of (?:the |its |their )?\d+ min"
+                       # or the total first: "The Raptors led for 37 of 48 minutes after that" (posted Dec 28 2026)
+                       r"|\bled\b[^.;]*?\d+ of (?:the |its |their )?\d+ min\w*[^.;]*?\b(?:after|since|from there|from then on|rest of the way)\b", re.I)
+
+
 def problems(d):
     out = [f"{f} is {len(d.get(f, ''))} characters; the limit is {n}" for f, n in LIMITS.items() if len(d.get(f, "")) > n]
     if "#" in d.get("post", "") or "@" in d.get("post", ""):
         out.append("post must not contain hashtags or @handles")
+    out += [f"{f} says the winner led for that many minutes after some point, but the minutes led are the whole game's total; "
+            "give the total in its own sentence, with no 'then' or 'after that'" for f in LIMITS if AFTER_LED.search(d.get(f, ""))]
     return out
 
 

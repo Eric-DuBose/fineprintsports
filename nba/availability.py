@@ -15,7 +15,8 @@ and half a regularized plus-minus from lineup stretches (W_RAPM 0.5); on product
 games (blend minus Game Score only +0.0001 [-0.0006, +0.0009] log loss, development seasons -0.0003 [-0.0009, +0.0004]),
 so the simpler value ships and W_RAPM = 0 skips the lineup fit. Last season's state comes from
 nba/ref/player_prior_2026_27.csv (built by nba/review/inj_rapm.py from the 2017-18 to 2025-26 seasons); this season's
-from nba/data. The roster is every player with minutes this season, on the team of his latest box-score row.
+from nba/data. The roster is every player with minutes this season, on the team of his latest box-score row, or on his
+new team once ESPN's rosters or injury report list him there (rosters.py, from Dec 30 2026).
 
 Chance a player sits tonight:
   ESPN "Out" or a suspension           Q_OUT (1.0); Out after missing his team's last 5+ games with no future return
@@ -32,6 +33,7 @@ import numpy as np, pandas as pd
 
 import models as M
 import players as PL
+import rosters as RO
 
 ROOT = pathlib.Path(__file__).resolve().parent
 PRIOR_FILE = ROOT / "ref" / "player_prior_2026_27.csv"
@@ -153,15 +155,29 @@ def season_start():
     return str(M.GAMES.date_et.min())
 
 
+_MOVES = {}
+
+
+def moves(asof=None):
+    """{player id: (new team, first day listed there)}: traded players who have no box score yet for the new team."""
+    if asof not in _MOVES:
+        V = table(asof); V = V[V.seen >= season_start()]
+        _MOVES[asof] = RO.moves(dict(zip(V.index, zip(V.team, V.seen))), asof, names(), name_key)
+    return _MOVES[asof]
+
+
 def prepared(asof=None):
     """(roster table with the value used, column 'val'; bench value). The roster is every player with a box-score
-    row (played or DNP) this season, on the team of his latest row; a player last seen in an earlier season (a summer
+    row (played or DNP) this season, on the team of his latest row (his new team once he is listed there: moves); a player last seen in an earlier season (a summer
     departure, a two-way player gone to another league) is left out, as is a player hurt since before opening night
     until he first appears. Each half of the value is filled, for a player who has none yet, with its bench level
     (average of players under 12 typical minutes); the bench value also prices minutes no rostered player covers."""
     V = table(asof); V = V[V.mpg.notna() & (V.seen >= season_start())].copy()
     if MIN_SEASON:
         V = V[V.min_now > 0]
+    mv = moves(asof)
+    if mv:
+        V["team"] = [mv[p][0] if p in mv else t for p, t in zip(V.index, V.team)]
     if V.empty:                                        # opening night: nobody has a row yet, nothing to adjust
         return V.assign(val=pd.Series(dtype=float)), 0.0
     r_rep = float(V.v[(V.mpg < 12) & V.v.notna()].mean())
@@ -259,15 +275,46 @@ def _report_status(team, R, inj):
     return out
 
 
+def _stints(asof):
+    """{player id: [(first day, team), ...]}, newest first, for players with more than one team this season, a listed move
+    included. A player's missed games are his own team's at the time, not every game his new team has played."""
+    b = M.PB.assign(date=M.PB.game_id.astype(str).map(dict(zip(M.GAMES.game_id.astype(str), M.GAMES.date_et))))
+    b = b[b.date.notna() & (b.date < asof)].sort_values("date", kind="stable"); mv = moves(asof)
+    many = b.groupby("player_id").team.transform("nunique") > 1
+    out = {}
+    for p, x in b[many | b.player_id.isin(mv)].groupby("player_id"):
+        st = []
+        for d, t in zip(x.date, x.team):
+            if not st or st[-1][1] != t:
+                st.append((d, t))
+        if p in mv:
+            st.append((mv[p][1], mv[p][0]))
+        out[p] = st[::-1]
+    return out
+
+
+_STINTS = {}
+
+
 def _streaks(team, asof, R):
+    if asof not in _STINTS:
+        _STINTS[asof] = _stints(asof) if asof >= RO.FROM else {}
     played = _played(); lst = _team_games(team, asof); out = {}
+    date = dict(zip(M.GAMES.game_id.astype(str), M.GAMES.date_et))
     for p in R.index:
+        games, end = [(g, team) for g in reversed(lst)], "9999"
+        if p in _STINTS[asof]:
+            games = []
+            for d, t in _STINTS[asof][p]:
+                games += [(g, t) for g in reversed(_team_games(t, asof)) if d <= date[g] < end]; end = d
+            first = _STINTS[asof][p][-1][1]               # before his first box score: that team's earlier games
+            games += [(g, first) for g in reversed(_team_games(first, asof)) if date[g] < end]
         k = 0
-        for g in reversed(lst):
-            if p in played.get((g, team), set()):
+        for g in games:
+            if p in played.get(g, set()):
                 break
             k += 1
-        out[p] = k if lst else 0
+        out[p] = k
     return out
 
 

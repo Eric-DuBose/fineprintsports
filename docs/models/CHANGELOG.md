@@ -18,6 +18,14 @@ Format:
 
 ---
 
+## 2026-12-29 · NBA pregame rosters: traded players join their new team when ESPN lists them there
+- Change: a player with no box score yet for his new team is put on it once ESPN's team rosters or injury report show him there (nba/rosters.py, read about 6:30 AM ET and again before the 5 PM page). His missed-game streak follows him from team to team. No model was refit.
+- Why: Anthony Davis and Draymond Green (Dec 29). The model kept each on his old team until he played for the new one, while the same day's injury report already listed them on the new one.
+- Evidence: replayed on this season's 141 games from Dec 8 to 28. Saved injury reports alone: 6 games changed teams' rosters, log loss .5398 -> .5281, gain .0116 [-.0099, .0332]; adding a roster list on each player's debut morning: 9 games, .5631 -> .5576, gain .0055 [-.0099, .0209]. Too few games to show an accuracy gain, so this is a fact correction and does not meet the Dec 9 acceptance rule. Every move matched the team the player next played for (21 of 21 player-days). Other games move by 0.16 points of win chance at most. Script: nba/review/traded_players_check.py. The Model Reviewer has not reviewed it.
+- Known: ESPN's rosters were not saved before Dec 30, so how early they show a trade is untested. A trade ESPN lists and then drops goes back on the next read.
+- Posts affected: NBA Tonight win chances and score picks, projected records on the standings, and recaps' pregame chance, from games on Dec 30. With the Dec 29 injury report, Houston at Golden State goes from 36% to 41% for Golden State, and Washington at Toronto from 61% to 70% for Toronto. Games through Dec 29 keep their numbers. Eric OK: pending.
+- Rolled back if: a player is put on a team he does not join and ESPN's next read does not put him back.
+
 ## 2026-12-29 · NFL win probability (FP-WP, model 23) v3 -> v3.1 · PR 329
 - Change: the chance before a field goal try is now the make chance times the value after a make, plus the miss chance times the value after a miss, both from the same model. Kicks of 60 yards or more use a make chance that keeps falling. No model was refit.
 - Why: Giants at Lions (Dec 28). The recap printed the Lions' own made field goal as 92% to 85%. The snap before the kick was rated too high, in v3 and in v2.3 before it.

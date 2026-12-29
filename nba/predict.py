@@ -280,6 +280,9 @@ if __name__ == "__main__":
         print(f"injury report for {a.injuries}: {len(rep)} entries" if rep else
               f"::warning::NBA injury report for {a.injuries} unavailable after 3 tries; the sim, the card and the recap "
               "use missed-game streaks only")
+        import rosters
+        got = rosters.save(a.injuries)                     # who is on which team now (trades); the report above is the fallback
+        print(f"rosters for {a.injuries}: {len(got) if got else 'not saved'}")
         sys.exit(0)
     if not a.date:
         validate()

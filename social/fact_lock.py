@@ -8,11 +8,11 @@ through and never a reason to hold the post: when nothing is left, a plain sente
 that one is checked the same way. If the game can't be read at all, only the final score line is kept.
 Runs twice: on the story before the graphic is drawn (here), and on the last words before they are sent (social/post.py).
 """
-import json, pathlib, re, sys
+import csv, json, pathlib, re, subprocess, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "social"))
-import claim_check as C, game_truth as T, league_check as LC  # noqa: E402
+import card_check, claim_check as C, game_truth as T, league_check as LC  # noqa: E402
 
 LEANS = re.compile(r"^(?:Then|That|This|These|Those|It|Its|They|Their|He|She|His|Her|Both|But|And|Still|Later|After that|From there|The comeback|The run|The lead)\b")
 STORIES = {"nba": "nba/stories/{}.json", "nhl": "nhl/game/stories/{}.json", "nfl": "nfl/stories/{}.json"}
@@ -148,17 +148,64 @@ def story(sport, d, truth, facts):
     return d, cut
 
 
-def main(sport, gid, day=None, home=None, facts_file=None):
+def home_of(sport, gid):
+    """The home team's code, which finds the game on ESPN's board."""
+    if sport == "nfl": return gid.split("_")[3]
+    if sport == "nhl":
+        for f in sorted((ROOT / "nhl/game/data").glob("games_*.csv"), reverse=True):
+            for r in csv.DictReader(open(f)):
+                if r["game_id"] == str(gid): return r["home"]
+
+
+def main(sport, gid, day=None, home=None):
     f = ROOT / STORIES[sport].format(gid)
     if not f.exists(): print(f"[fact lock] {gid}: no story to check"); return
     d = json.loads(f.read_text())
     if not str(d.get("written_by", "")).startswith("claude"): print(f"[fact lock] {gid}: written by hand, left as it is; the caption is still checked before it posts"); return
-    ff = pathlib.Path(facts_file) if facts_file else ROOT / FACTS[sport].format(gid); facts = json.loads(ff.read_text()) if ff.exists() else {}
-    new, cut = story(sport, d, truth(sport, gid, day, home), facts); new["fact_lock"] = [list(c) for c in cut]
+    if sport == "nhl":
+        r = subprocess.run([sys.executable, "nhl/game/recap.py", gid, "--facts"], cwd=ROOT, capture_output=True, text=True); facts = json.loads(r.stdout.strip().splitlines()[-1]) if r.returncode == 0 else {}
+    else: ff = ROOT / FACTS[sport].format(gid); facts = json.loads(ff.read_text()) if ff.exists() else {}
+    from copyedit import compact
+    new, cut = story(sport, d, truth(sport, gid, day, home or home_of(sport, gid)), compact(facts)); new["fact_lock"] = [list(c) for c in cut]
     f.write_text(json.dumps(new, indent=1, ensure_ascii=False) + "\n")
     for c in cut: print(f"[fact lock] {gid} cut from {c[0]}: {c[1]}  ({c[2][:200]})")
     print(f"[fact lock] {gid}: {len(cut)} cut")
 
 
+# ---------- the last words, right before they are sent ----------
+LIVE = ("nba-recap", "nhl-recap")      # NFL joins once the check reads more of its wording (next game: Dec 31)
+
+
+def last_look(kind, label, day, cap, texts, cards):
+    """What goes out. texts: [caption, Bluesky's own or None]; cards: [(png, alt)] in posting order.
+    Returns (texts, cards, note). A caption sentence the game doesn't confirm is cut. A card with a wrong figure is left off; if none would be left, the post is held."""
+    if kind not in LIVE: return texts, cards, None
+    sport = kind.split("-")[0]; gid = label.replace("nhl-game-", "").replace("nba-", ""); facts = (cap or {}).get("facts") or {}; t = truth(sport, gid, day, home_of(sport, gid))
+    out, cut = [], []
+    for x in texts:
+        if x: x, c = caption(x, t, facts); cut += [q for q in c if q not in cut]
+        out.append(x)
+    good, bad = [], []
+    for png, alt in cards:
+        wrong = [f"{w} ({y})" for st, w, y in (card_check.check(alt or "", t, facts)[0] if t else []) if st == "wrong"]
+        (bad if wrong else good).append((png, alt, wrong))
+    for c in cut: print(f"::warning title=Sentence cut {label}::{c[0]} | {str(c[1])[:200]}")
+    for png, _, w in bad: print(f"::warning title=Card left off {label}::{pathlib.Path(png).name}: {'; '.join(w)[:300]}")
+    return out, [(p, a) for p, a, _ in good], {"game record": "ESPN" if t else "not readable: score line only", "cut": [c[0] for c in cut], "cards left off": [pathlib.Path(p).name for p, _, _ in bad], "why": [w for _, _, x in bad for w in x][:6]}
+
+
+def replay(day):
+    """The last look over every recap caption saved for a day, against ESPN as it stands now. Posts nothing. Exits 1 if a game could not be read."""
+    unread = 0
+    for kind, folder, name in (("nhl-recap", "graphics/nhl/recaps", "nhl-game-"), ("nba-recap", "graphics/nba", "nba-")):
+        for f in sorted((ROOT / folder / day).glob("*.json")):
+            cap = json.loads(f.read_text())
+            if "cards" not in cap: continue
+            (text, _), _, n = last_look(kind, name + f.stem, day, cap, [cap["text"], None], [(c["png"], c["alt"]) for c in cap["cards"]]); unread += n["game record"] != "ESPN"
+            print(f"--- {f.stem}  record: {n['game record']}  cut: {len(n['cut'])}  cards left off: {n['cards left off']}\n{text}\n")
+    if unread: sys.exit(f"{unread} games could not be read from ESPN")
+
+
 if __name__ == "__main__":
-    main(*sys.argv[1:])
+    if sys.argv[1] == "--replay": [replay(d) for d in sys.argv[2:]]
+    else: main(*sys.argv[1:])

@@ -634,6 +634,13 @@ def post_one(png, text, alt, mark, live, text_bsky=None, extra=None, cap=None, k
         text, text_bsky = with_credit(text, cap["credit"]["x"], cap.get("tag_approved")), with_credit(text_bsky or text, cap["credit"]["bluesky"], cap.get("tag_approved"))
     if cap and cap.get("league_tags"):
         text, text_bsky = add_league_tags(text, cap["league_tags"]), add_league_tags(text_bsky, cap["league_tags"]) if text_bsky else None
+    import fact_lock   # after the last edit: every sentence and card figure worked out again from the game itself (Eric, Dec 29 2026)
+    (text, text_bsky), sent, looked = fact_lock.last_look(kind, mark.stem, day, cap, [text, text_bsky], [(png, lead_alt)] + (extra or []))
+    if looked:
+        signoff.review(mark.stem, "claim check", "pass", json.dumps(looked, ensure_ascii=False))
+        if not sent: signoff.refuse(mark.stem, "every card has a figure that disagrees with the game: " + "; ".join(looked["why"]))
+        (png, lead_alt), extra = sent[0], sent[1:] or None
+        if looked.get("cut"): text, text_bsky = guard_copy(text, mark.stem), guard_copy(text_bsky, mark.stem) if text_bsky else None
     if len(re.sub(r"https://\S+", "x" * 23, text)) + text.count("⬇") > 280:  # X counts most emoji as 2, any link as 23
         sys.exit(f"caption is {len(text)} chars; X allows 280")
     signed = signoff.sign(mark.stem, kind, day, seen, cap, [text, text_bsky, alt, lead_alt] + [al for _, al in extra or []])   # the Editor in Chief's final read

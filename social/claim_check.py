@@ -262,8 +262,8 @@ def window(r, a, b):
 
 
 RULES = []
-def rule(pattern, flags=re.I, sports=("nba", "nhl", "nfl")):
-    def deco(f): RULES.append((re.compile(pattern, flags), f, sports)); return f
+def rule(pattern, flags=re.I, sports=("nba", "nhl", "nfl"), first=False):
+    def deco(f): RULES.insert(0 if first else len(RULES), (re.compile(pattern, flags), f, sports)); return f
     return deco
 
 
@@ -1107,7 +1107,7 @@ def without2(r, m):
     put(r, m, all(not g.t["players"][g.names[i]]["played"] for i in ids) if ids else DUNNO, "did not play")
 
 
-@rule(rf"\b(?:turned|turning|stretched|pushed|grew|cut) an? (?:(\d+)-(\d+)|{N0}-point) (lead|deficit) (?:into|to)\b")
+@rule(rf"\b(?:turned|turning|stretched|pushed|grew|cut) an? (?:(\d+)-(\d+)|{N0}-point) (lead|deficit) (?:into|to)\b", first=True)
 def turned(r, m):
     """"A 14-0 run turned a 125-91 lead into a rout": that was the score when the run began, not when it ended."""
     g = r.g; n = re.search(r"(\d+)-0", r.s[:m.start()])

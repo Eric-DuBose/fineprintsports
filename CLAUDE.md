@@ -18,7 +18,9 @@ league first, then teams most important first, no #; social/post.py adds what fi
 
 ## Changing code
 Every pull request runs every test; merge only on green. On a day with games, nothing that affects posting merges after 3 PM ET
-unless something live is broken: docs/process/GAME-DAY-CHANGES.md. Anything public also follows docs/process/REVIEW-PATH.md.
+unless something live is broken: docs/process/GAME-DAY-CHANGES.md. Nothing new or changed in a layout, model or caption writer
+goes live before it has run on this season's past games (Eric, Dec 29 2026): `python scripts/recap_past_games.py nba|nhl|nfl` for recap layouts and
+models (the "Recap past games" workflow runs it on the pull request), `python scripts/claim_past_games.py --show` for captions. Anything public also follows docs/process/REVIEW-PATH.md.
 
 ## Assets
 Something new (graphic, video, article, model, page, plan) gets a number and an owner in the same pull request:

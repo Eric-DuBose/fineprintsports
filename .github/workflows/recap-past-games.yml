@@ -1,0 +1,57 @@
+# Past-game test: draws hard past recaps again (overtime, blowout, closest, biggest comeback ...) with the code in the pull request, and fails when a
+# page or card can't be drawn, something is cut off, a figure disagrees with the box score, or a posted deserved-to-win number jumps by 10 points or more.
+# Eric's rule (Dec 29 2026): nothing new or changed in a layout or model goes live before it has run on past games. Posts nothing, reads no secrets,
+# makes no paid calls. By hand with all = true it draws every recap posted since launch.
+name: Recap past games
+
+on:
+  workflow_dispatch:
+    inputs:
+      all: {description: "every past recap, not only the hard ones", type: boolean, default: false}
+  pull_request:
+    paths: ["nba/**.py", "nba/ref/**", "nhl/**.py", "nfl/**.py", "nfl/data/*.pkl", "nfl/data/*.json", "nfl/requirements.txt", "visual/**.py", "social/game_truth.py",
+            "social/card_check.py", "scripts/recap_past_games.py", ".github/workflows/recap-past-games.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        sport: [nba, nhl, nfl]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Packages, as the live run of this sport has them
+        run: |
+          case ${{ matrix.sport }} in
+            nba) pip install -q pandas==2.2.3 numpy pillow==11.0.0 ;;
+            nhl) pip install -q pandas==2.2.3 numpy==2.1.3 scikit-learn==1.5.2 pillow==11.0.0 ;;
+            nfl) pip install -q -r nfl/requirements.txt ;;
+          esac
+      - name: Fonts and browser
+        run: |
+          mkdir -p ~/.local/share/fonts
+          cd ~/.local/share/fonts
+          for f in "Lora%5Bwght%5D.ttf" "Lora-Italic%5Bwght%5D.ttf"; do
+            curl -fsSL --retry 3 --retry-all-errors -o "${f//%5B/[}" "https://github.com/google/fonts/raw/main/ofl/lora/$f" \
+              || cp "$GITHUB_WORKSPACE"/assets/fonts/lora-latin-wght-*.woff2 .
+          done
+          curl -fsSL --retry 5 --retry-all-errors -o inter.zip https://github.com/rsms/inter/releases/download/v4.1/Inter-4.1.zip
+          unzip -qo inter.zip -d inter && find inter -name "*.ttf" -path "*extras/ttf*" -exec cp {} . \; ; rm -rf inter inter.zip
+          sudo apt-get install -y -qq fonts-liberation >/dev/null
+          fc-cache -f >/dev/null
+          if [ ${{ matrix.sport }} = nfl ]; then python -m playwright install --with-deps chromium >/dev/null; fi
+          if [ ${{ matrix.sport }} = nba ]; then
+            npm install -g playwright@1.49.1 >/dev/null
+            npx -y playwright@1.49.1 install --with-deps chromium >/dev/null
+            echo "NODE_PATH=$(npm root -g)" >> "$GITHUB_ENV"
+          fi
+      - name: Draw past recaps and check them
+        run: python scripts/recap_past_games.py ${{ matrix.sport }} ${{ inputs.all && '--all' || '' }}

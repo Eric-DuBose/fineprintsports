@@ -23,7 +23,7 @@ Format:
 - Why: Anthony Davis and Draymond Green (Dec 29). The model kept each on his old team until he played for the new one, while the same day's injury report already listed them on the new one.
 - Evidence: replayed on this season's 141 games from Dec 8 to 28. Saved injury reports alone: 6 games changed teams' rosters, log loss .5398 -> .5281, gain .0116 [-.0099, .0332]; adding a roster list on each player's debut morning: 9 games, .5631 -> .5576, gain .0055 [-.0099, .0209]. Too few games to show an accuracy gain, so this is a fact correction and does not meet the Dec 9 acceptance rule. Every move matched the team the player next played for (21 of 21 player-days). Other games move by 0.16 points of win chance at most. Script: nba/review/traded_players_check.py. The Model Reviewer has not reviewed it.
 - Known: ESPN's rosters were not saved before Dec 30, so how early they show a trade is untested. A trade ESPN lists and then drops goes back on the next read.
-- Posts affected: NBA Tonight win chances and score picks, projected records on the standings, and recaps' pregame chance, from games on Dec 30. With the Dec 29 injury report, Houston at Golden State goes from 36% to 41% for Golden State, and Washington at Toronto from 61% to 70% for Toronto. Games through Dec 29 keep their numbers. Eric OK: pending.
+- Posts affected: NBA Tonight win chances and score picks, projected records on the standings, and recaps' pregame chance, from games on Dec 30. With the Dec 29 injury report, Houston at Golden State goes from 36% to 41% for Golden State, and Washington at Toronto from 61% to 70% for Toronto. Games through Dec 29 keep their numbers. Eric OK: Dec 29, "Yes, use their new teams" (decision card).
 - Rolled back if: a player is put on a team he does not join and ESPN's next read does not put him back.
 
 ## 2026-12-29 · NFL win probability (FP-WP, model 23) v3 -> v3.1 · PR 329
@@ -302,7 +302,7 @@ Format:
   Season sim level with the old one. Workflow replayed verbatim: ESPN up, down and late, a schedule gap, a held card
   and a crashed check all end as designed.
   Review: docs/whitepapers/review/nba-injuries.md (first pass BLOCK; re-review PASS WITH CONDITIONS, all four met).
-- Posts affected: tonight card win chances and projected scores, standings PROJ records, recap pregame chance. Eric OK: pending.
+- Posts affected: tonight card win chances and projected scores, standings PROJ records, recap pregame chance. Eric OK: Dec 29, "Yes, use their new teams" (decision card).
 - Rolled back if: the forward test (availability_shadow.csv) shows v3 worse than the Dec 9 path with an interval excluding zero, or one_number.py holds the card two days running.
 
 ## 2026-12-12 · NFL season simulation v1.4 -> v1.5 (whole percents; frozen, write-once pick record; download checks; QB value in shadow) · PR 126

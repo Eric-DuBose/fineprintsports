@@ -10,7 +10,7 @@ on:
         description: "Kickoff of the window, HH:MM ET today (13:00, 16:05, 20:15). Blank: the latest one that has started"
         default: ""
       facts:
-        description: "Instead of the picture: print ESPN's scoreboard for these dates (YYYYMMDD, spaces between) and its standings"
+        description: "Instead of the picture: print ESPN's scoreboard for these dates (YYYYMMDD, spaces between) and its standings. Add the word plays for every play too"
         default: ""
   pull_request:
     paths: ["nfl/live_picture.py", "tests/test_nfl_live_picture.py", ".github/workflows/nfl-live-picture.yml"]
@@ -43,7 +43,8 @@ jobs:
           import json, os, urllib.request
           def get(u):
               return json.load(urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"}), timeout=30))
-          for d in os.environ["DATES"].split():
+          asked = os.environ["DATES"].split(); plays = "plays" in asked
+          for d in [x for x in asked if x != "plays"]:
               for e in get(f"https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates={d}&limit=100").get("events", []):
                   c = e["competitions"][0]; row = {"date": e["date"], "status": c["status"]["type"]["name"], "detail": c["status"]["type"].get("shortDetail")}
                   for x in c["competitors"]:
@@ -51,6 +52,10 @@ jobs:
                                             "leaders": {l.get("name"): (l["leaders"][0]["athlete"]["displayName"], l["leaders"][0].get("displayValue")) for l in x.get("leaders") or [] if l.get("leaders")}}
                   row["leaders"] = {l.get("name"): (l["leaders"][0]["athlete"]["displayName"], l["leaders"][0].get("displayValue")) for l in c.get("leaders") or [] if l.get("leaders")}
                   print("GAME " + json.dumps(row))
+                  if not plays: continue
+                  for dr in (get(f"https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event={e['id']}").get("drives") or {}).get("previous", []):
+                      for p in dr.get("plays", []):
+                          print("PLAY " + json.dumps([row["away"]["team"] + "@" + row["home"]["team"], p["period"]["number"], p["clock"]["displayValue"], (p.get("start") or {}).get("possessionText"), p.get("text")]))
           def walk(n, path=""):
               for e in (n.get("standings") or {}).get("entries", []) or []:
                   print("TEAM " + json.dumps({"team": e["team"]["abbreviation"], "group": path, **{s.get("name") or s.get("type"): s.get("displayValue") for s in e.get("stats", [])}}))

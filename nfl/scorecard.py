@@ -81,4 +81,4 @@ footer{{font-size:14.5px;line-height:1.4;display:flex;justify-content:space-betw
 h=pathlib.Path(out).with_suffix('.html');h.write_text(page)
 fit.shot(h,out,1080,1350,'body')   # never saves a page that runs off the bottom
 print(json.dumps({"week":wk,"games":len(X),"model":{"winners":su['m'][2],"spread":at['m'][2],"season":"%d-%d"%mall,"season_pct":pc(*mall)},
-                  "eric":{"winners":su['e'][2],"spread":at['e'][2],"season":"%d-%d"%eall,"season_pct":pc(*eall)}}))
+                  "eric":{"winners":su['e'][2],"spread":at['e'][2],"season":"%d-%d"%eall,"season_pct":pc(*eall)}, "no_side":{"model":tot['m']['ats'].count(None),"eric":tot['e']['ats'].count(None)}}))

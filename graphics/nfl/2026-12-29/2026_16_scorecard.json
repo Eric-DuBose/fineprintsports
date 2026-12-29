@@ -19,7 +19,12 @@
    "season": "134-104",
    "season_pct": ".563"
   },
-  "voice": "Eric posts this himself: 'I' and 'my' are Eric, 'it' and 'its' are the house model. The wording is his approved template."
+  "voice": "Eric posts this himself: 'I' and 'my' are Eric, 'it' and 'its' are the house model. The wording is his approved template.",
+  "no_side": {
+   "model": 4,
+   "eric": 0
+  },
+  "spread_rule": "Eric's grading rule: a score pick that wins by exactly the closing line takes no side, so that game is left out of that picker's record against the spread and has a gray dot. A third number in the record counts only ties, where the pick did take a side and the game landed on the line. The model had 4 such picks this week, Eric had 0 such picks this week. So the two records can cover different numbers of games and different gray dots; that is correct."
  },
  "league": {
   "finals": [

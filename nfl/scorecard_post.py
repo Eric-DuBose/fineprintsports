@@ -68,6 +68,14 @@ def caption(f):
     return f"Model vs Eric: The Scorecard, Week {wk}\n\n{s1} {s2}\n\n{end}\n\n#FinePrintSports #NFL"
 
 
+def spread_rule(f):
+    """Told to the Copy Editor: it held Week 16 for reading the model's 4-8 as 4-8-4 (Dec 29 2026)."""
+    n = f["no_side"]; say = lambda who, k: f"{who} had {n[k]} such pick{'' if n[k] == 1 else 's'} this week"
+    return ("Eric's grading rule: a score pick that wins by exactly the closing line takes no side, so that game is left out of that picker's record against the "
+            "spread and has a gray dot. A third number in the record counts only ties, where the pick did take a side and the game landed on the line. "
+            f"{say('The model', 'model')}, {say('Eric', 'eric')}. So the two records can cover different numbers of games and different gray dots; that is correct.")
+
+
 def alt(f, games):
     m, e = f["model"], f["eric"]
     return (f"Model vs Eric: The Scorecard, NFL Week {f['week']}. Picking winners: model {m['winners']}, Eric {e['winners']}. "
@@ -100,6 +108,7 @@ def build(week, date):
     bad = copycheck.problems(text)
     if bad: sys.exit(f"HELD: caption: {'; '.join(bad)}")
     f["voice"] = "Eric posts this himself: 'I' and 'my' are Eric, 'it' and 'its' are the house model. The wording is his approved template."
+    f["spread_rule"] = spread_rule(f)
     out.write_text(json.dumps({"png": out.stem + ".png", "kind": "scorecard", "text": text, "text_bsky": text, "alt": alt(f, f["games"]), "facts": f,
                                "league": {"finals": LB.finals(G[(G.season == SEASON) & (G.week == week)])}},   # for social/league_check.py
                               indent=1, ensure_ascii=False) + "\n")

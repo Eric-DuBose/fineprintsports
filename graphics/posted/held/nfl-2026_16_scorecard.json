@@ -1,9 +1,0 @@
-{
-  "label": "nfl-2026_16_scorecard",
-  "png": "2026_16_scorecard.png",
-  "sha": "ef84fecd3672d661810458844ce3edaf6d8aee3e67237d7cd28cbdc3dfdbd988",
-  "problems": [
-    "\"Against the spread: Model 4-8\" leaves out its no-results. The model's Spread column has 4 green, 8 red and 4 gray dots, so it should read 4-8-4, in the same format as Eric's 6-8-2 (6 green, 8 red, 2 gray). Two of those gray games (CLE at BAL, NYG at DET) are counted as ties for Eric but dropped for the model. Fix the graphic, facts, alt text and the caption's \"its 4-8\" together."
-  ],
-  "held_at": "2026-12-29T16:12:45.276737+00:00"
-}

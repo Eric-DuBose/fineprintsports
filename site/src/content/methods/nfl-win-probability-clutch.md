@@ -2,8 +2,8 @@
 title: "NFL win probability, swing plays and player credit"
 dek: "Our own win-probability model, how we pick a game's biggest swings, and how each play's value is split among players."
 sport: nfl
-version: "3.0"
-updated: 2026-12-27
+version: "3.1"
+updated: 2026-12-29
 order: 31
 ---
 
@@ -50,6 +50,10 @@ away. A leader who has the time and the room to kneel out the game gets 99.9%.
 
 On 2023 to 2026 games it never saw, log loss in the last five minutes of one-score games fell from 0.454 to 0.442. The public
 nflverse model scores 0.430.
+
+### Field goal tries
+Before a field goal try, the win chance weighs what a make and a miss would leave by how often kicks from that distance go in.
+Earlier versions rated many of those snaps too high, so a team's own made field goal could lower its chance.
 
 ### Validation (out of sample)
 | Test season | Trained on | Snaps | Brier (FP-WP) | Brier (nflverse Vegas WP) | Log loss (FP-WP / nflverse) | AUC (FP-WP / nflverse) |
@@ -130,6 +134,7 @@ game was decided.
 `nfl/credit.py` (player and special-teams credit, impact, Player of the Game), `nfl/recap.py` (swing plays).
 
 ## Changelog
+- **3.1 (Dec 29, 2026):** field goal tries are priced from a make and a miss. Recaps already posted keep their numbers.
 - **3.0 (Dec 27, 2026):** a separate model for the last 10 minutes and a kneel-out rule. Recaps posted before December 28 keep
   their numbers.
 - **2.2 (Dec 9, 2026):** refit on the retrained expected-points model (see *NFL expected points, EPA and field goals*).

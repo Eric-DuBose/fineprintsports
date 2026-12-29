@@ -146,7 +146,7 @@ def _new_half(s, receiver, pts, ot):
 
 def long_curve(p):
     """(intercept, slope) of a make chance that only falls with distance. The house curve flattens near 50% past 63 yards,
-    where kickers made 12 of 41 (2019-26)."""
+    where kickers made 13 of 41 (2019-26)."""
     f = p[(p.field_goal_attempt == 1) & p.kick_distance.notna()]
     m = LogisticRegression().fit(f[["kick_distance"]].values, (f.field_goal_result == "made").astype(int))
     return float(m.intercept_[0]), float(m.coef_[0, 0])

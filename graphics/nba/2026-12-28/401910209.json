@@ -1,0 +1,158 @@
+{
+ "text": "Suns 110, Warriors 107\n\nThe Suns led for 42 of the 48 minutes, but the Warriors got within 1 late. Brandon Williams scored 34 for Golden State.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #SunsUp #DubNation",
+ "alt": "The Fine Print NBA recap: Suns 110, Warriors 107. Win-chance chart with the biggest swings, how rare the game was this season, how often each team wins with average shooting, how rare the game was, a court map of where the points came from, and each team's rotation. Suns led for 42 of 48 minutes and won by 3. Devin Booker scored 32, and Brandon Williams had 34 for Golden State.",
+ "gotn": false,
+ "facts": {
+  "claim_fails": [],
+  "game": "401910209",
+  "date": "2026-12-28",
+  "score": {
+   "PHX": 110,
+   "GS": 107
+  },
+  "pregame_home": 0.66,
+  "pregame_margin_home": 5,
+  "pregame_injuries": {
+   "PHX": [
+    [
+     "Dillon Brooks",
+     "out",
+     1
+    ]
+   ],
+   "GS": [
+    [
+     "Stephen Curry",
+     "out",
+     3
+    ],
+    [
+     "Al Horford",
+     "out",
+     1
+    ]
+   ]
+  },
+  "low": [
+   0.4848507895263779,
+   "Q2 11:36",
+   -5
+  ],
+  "swings": [
+   [
+    "Q2 10:42",
+    "Miles Bridges makes running layup (Collin Gillespie assists)",
+    0.054
+   ],
+   [
+    "Q2 8:01",
+    "Miles Bridges makes 25-foot three point jumper (Luke Kennard assists)",
+    0.054
+   ],
+   [
+    "Q4 1:34",
+    "Brandon Williams makes 25-foot three point jumper (Gui Santos assists)",
+    -0.054
+   ],
+   [
+    "Q4 0:18",
+    "Brandon Williams makes free throw 2 of 2",
+    -0.085
+   ],
+   [
+    "Q4 0:06",
+    "Brandon Williams personal take foul",
+    0.142
+   ]
+  ],
+  "four_factors": {
+   "efg": 0.3656560156005731,
+   "tovr": 7.75904319596856,
+   "orbr": -3.0949316043546475,
+   "ftr": -2.5538690873050176
+  },
+  "fine_print_margin": {
+   "team": "PHX",
+   "points": 9.1
+  },
+  "luck3": {
+   "PHX": -6.650985201081356,
+   "GS": 0.14431035924305213
+  },
+  "luckft": {
+   "PHX": -2.3647521976840693,
+   "GS": -0.24707047509451385
+  },
+  "win": "PHX",
+  "lose": "GS",
+  "how_rare": {
+   "p_low": "Suns down 5 with 11:36 left in the second, their biggest deficit.",
+   "p_late": "Suns up 10 with 5:00 left. Warriors got no closer than 1.",
+   "p_big": "Brandon Williams was called for a personal take foul with 0:06 left in the fourth. Suns: 85% to >99%.",
+   "p_swing": "4 lead changes and 2 ties. Suns led for 42 of 48 minutes."
+  },
+  "nick": {
+   "PHX": "Suns",
+   "GS": "Warriors"
+  },
+  "gotn": false,
+  "records": {
+   "PHX": "16-16",
+   "GS": "16-17"
+  },
+  "line_scores": {
+   "PHX": "21|39|31|19",
+   "GS": "26|21|33|27"
+  },
+  "biggest_runs": [
+   "16-0 GS Q1 2:56 to Q1 0:00",
+   "14-0 GS Q3 2:06 to Q4 10:35",
+   "10-0 PHX Q2 5:19 to Q2 3:42"
+  ],
+  "cold_spells": {
+   "PHX": [
+    8,
+    "Q1 3:43",
+    "Q2 11:36"
+   ],
+   "GS": [
+    5,
+    "Q1 5:50",
+    "Q1 4:00"
+   ]
+  },
+  "expected_points": {
+   "PHX": 112.5,
+   "GS": 103.4
+  },
+  "rarity_top_pct": {
+   "p_low": 72.0,
+   "p_late": 34.9,
+   "p_big": 23.0,
+   "p_swing": 65.3
+  },
+  "deck": "Suns led for 42 of 48 minutes and won by 3. Devin Booker scored 32, and Brandon Williams had 34 for Golden State.",
+  "kicker": "Suns led for 42 of 48 minutes"
+ },
+ "headline": "Suns 110, Warriors 107",
+ "png": "NBA Recap GS at PHX.png",
+ "status": "auto",
+ "cards": [
+  {
+   "png": "cards/401910209_1.png",
+   "alt": "Suns 110, Warriors 107. Suns led for 42 of 48 minutes and won by 3. Devin Booker scored 32, and Brandon Williams had 34 for Golden State. Win chance by minute, Suns low 48%. Deserved to win: 75% Suns, if both teams shot at average rates. Expected: Suns by 9. Final: Suns by 3. Best games: Brandon Williams 34 pts, 5 reb, 5 ast; Devin Booker 32 pts, 1 reb, 4 ast; Dejounte Murray 23 pts, 2 reb, 6 ast."
+  },
+  {
+   "png": "cards/401910209_2.png",
+   "alt": "Suns 110, Warriors 107. Court map of where the points came from. Suns: at the rim 30, other twos 32, corner threes 3, other threes 33, free throws 12. Warriors: at the rim 24, other twos 34, corner threes 6, other threes 24, free throws 19."
+  },
+  {
+   "png": "cards/401910209_3.png",
+   "alt": "Suns 110, Warriors 107. The four biggest swings, with the Suns win chance before and after: Q2 8:01, Miles Bridges makes a 25-foot three, 59% to 65%; Q4 1:34, Brandon Williams makes a 25-foot three, 97% to 92%; Q4 0:18, Brandon Williams makes a free throw 2 of 2, 91% to 82%; Q4 0:06, Brandon Williams personal take foul, 85% to >99%."
+  },
+  {
+   "png": "cards/401910209_4.png",
+   "alt": "Suns 110, Warriors 107. Deserved to win: 75% Suns, if both teams shot at average rates. Expected: Suns by 9. Final: Suns by 3. Expected points: Suns 113, Warriors 103. 6-point shooting swing to the Warriors, smaller than in 66% of games."
+  }
+ ]
+}

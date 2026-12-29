@@ -1,0 +1,28 @@
+{
+  "x": "https://x.com/i/status/2137959673156215162",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5t5knyp7b2j",
+  "updated_at": "2026-12-29T17:11:24.256236+00:00",
+  "copy_editor": {
+    "verdict": "PASS",
+    "problems": [],
+    "before": "NFL standings through Week 16\n\nThe Bills and 49ers are both 13-2 and hold the top seeds. Our model makes Buffalo the Super Bowl favorite at just 20%, and the 12-3 Lions have won four straight.\n\n#FinePrintSports #NFL #BillsMafia #FTTB",
+    "after": "NFL standings through Week 16\n\nThe Bills and 49ers are both 13-2 and hold the top seeds. Our model makes Buffalo the Super Bowl favorite at just 20%, and the 12-3 Lions have won four straight.\n\n#FinePrintSports #NFL #BillsMafia #FTTB",
+    "model": "claude-sonnet-5-6"
+  },
+  "signoff": {
+    "editor_in_chief": "signed",
+    "at": "2026-12-29T17:11:17+00:00",
+    "reviews": {
+      "league check": {
+        "verdict": "pass",
+        "note": "nfl-standings against ESPN's feed"
+      },
+      "copy editor": {
+        "verdict": "pass"
+      },
+      "copy check": {
+        "verdict": "pass"
+      }
+    }
+  }
+}

@@ -11,7 +11,7 @@ headline + tags; if that still fails, caller must not post.
 """
 import os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from story_rules import jargon, tells
+from story_rules import jargon, tells, led_after
 
 LIMIT = 280
 WINDEC = re.compile(r"\b\d{1,2}\.\d+%\s+(win chance|chance|to win|favou?rite|of the time)|(win chance|chance to win|modeled winner|wins)[^.\n%]{0,40}?\b\d{1,2}\.\d+%|\(\d{1,2}\.\d+%\)", re.I)
@@ -67,6 +67,9 @@ def line_problem(ln, first):
     j = jargon(ln)
     if j:
         return f"jargon a casual fan won't get ({', '.join(j)}): {ln[:60]!r}"
+    if led_after(ln):
+        return ("minutes led are the whole game's total, so they can't come 'after' a moment in the game: "
+                f"give the total in its own sentence: {ln[:60]!r}")
     t = tells(ln)
     if t:
         return f"sounds like an AI wrote it ({', '.join(t)}): {ln[:60]!r}"

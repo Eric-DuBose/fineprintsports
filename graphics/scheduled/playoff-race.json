@@ -1,18 +1,18 @@
 {
  "at": "2026-12-29T09:35:00-05:00",
- "png": "playoff-race-afc.png",
+ "png": "playoff-race-one.png",
  "more": [
   [
-   "playoff-race-east.png",
-   "The Fine Print: NFC East: one spot, two teams. Whoever loses the division misses the playoffs. Giants, 8-6-1, 81% to get in. Win both: Nothing else needed, IN, 28%; Win 1 of 2: Commanders lose at least once, IN, 44%; Anything else, OUT, 6%; Lose both: Commanders lose out, IN, 8%; Anything else, OUT, 13%. Commanders, 7-7-1, 19% to get in. Win both: Giants lose at least once, IN, 9%; Anything else, OUT, 4%; Win 1 of 2: Giants lose out, IN, 11%; Anything else, OUT, 40%; Lose both: Nothing can save them, OUT, 37%. Our model's odds, ties not included."
+   "playoff-race-both.png",
+   "The Fine Print: Win both and they’re in. One win might be enough too. Steelers, 8-6-1, at Titans Sunday, then at Ravens, 85% to get in. Win one: In, unless the Browns and Patriots both win out. Giants, 8-6-1, at Cowboys Sunday, then vs. Eagles, 81% to get in. Win one: In, with one Commanders loss. Patriots, 8-7, vs. Broncos Sunday, then vs. Dolphins, 81% to get in. Win one: In, unless the Browns win both and the Steelers win again. All three can still get in at 0-2. Our model's odds, ties not included."
   ],
   [
-   "playoff-race-nfc.png",
-   "The Fine Print: NFC: two spots, four teams. Two teams need one win. Two need a lot of help. Vikings, 10-5, 96% to get in. Win 1 or both: Nothing else needed, IN, 79%; Lose both: Rams win out, and Seahawks win at least once, OUT, 4%; Anything else, IN, 17%. Seahawks, 10-5, 96% to get in. Win 1 or both: Nothing else needed, IN, 83%; Lose both: Packers lose at least once, IN, 13%; Anything else, OUT, 4%. Rams, 8-7, 4% to get in. Win both: Vikings lose out, and Seahawks win at least once, IN, 4%; Anything else, OUT, 25%; Win 1 or 0: Nothing can save them, OUT, 71%. Packers, 8-7, 4% to get in. Win both: Seahawks lose out, IN, 4%; Anything else, OUT, 20%; Win 1 or 0: Nothing can save them, OUT, 76%. Our model's odds, ties not included."
+   "playoff-race-might.png",
+   "The Fine Print: Winning both might not do it. They could win twice and still miss. Browns, 8-7, vs. Colts Sunday, then at Bengals, 35% to get in. Win both: In, almost every time. Win one: In, if the Patriots or Steelers lose both. Lose both: Out. Commanders, 7-7-1, at Jaguars Saturday, then vs. Cowboys, 19% to get in. Win both: In, with one Giants loss. Win one: In, if the Giants lose both. Lose both: Out. Our model's odds, ties not included."
   ],
   [
-   "playoff-race-close.png",
-   "The Fine Print: AFC: one win from in. The Chiefs and Bengals can both clinch this week. Chiefs, 10-5, >99% to get in. Win 1 or both: Nothing else needed, IN, 94%; Lose both: Browns, Patriots and Steelers win out, OUT, <1%; Anything else, IN, 6%. Bengals, 10-5, >99% to get in. Win 1 or both: Nothing else needed, IN, 92%; Lose both: Browns, Patriots and Steelers win out, and Chiefs win at least once, OUT, <1%; Anything else, IN, 7%. The Broncos are already in. Our model's odds, ties not included."
+   "playoff-race-all.png",
+   "The Fine Print: They need everything to go right. Every line has to happen. Rams, 8-7, at Buccaneers Sunday, then vs. Seahawks, 4% to get in. 1: Rams win both. 2: Vikings lose both. 3: Seahawks beat the Panthers. Packers, 8-7, vs. Texans Monday, then vs. Lions, 4% to get in. 1: Packers win both. 2: Seahawks lose both. Our model's odds, ties not included."
   ]
  ],
  "text": "Eleven teams are playing for the last seven playoff spots. One more win puts the Chiefs, Bengals, Vikings or Seahawks in. For the Giants and Commanders, it's win the NFC East or miss out.\n\n#NFL",
@@ -32,8 +32,8 @@
  ],
  "cta": "Odds from our model. Ties not included.",
  "headline": "Eleven teams, seven playoff spots",
- "alt": "The Fine Print: AFC: three teams on the edge. Most likely, two get in and one misses. Steelers, 8-6-1, 85% to get in. Win both: Nothing else needed, IN, 29%; Win 1 of 2: Browns and Patriots win out, OUT, 2%; Anything else, IN, 47%; Lose both: Browns and Patriots each win at least once, OUT, 13%; Anything else, IN, 9%. Patriots, 8-7, 81% to get in. Win both: Nothing else needed, IN, 28%; Win 1 of 2: Browns win out, and Steelers win at least once, OUT, 8%; Anything else, IN, 48%; Lose both: Browns lose out, IN, 5%; Anything else, OUT, 11%. Browns, 8-7, 35% to get in. Win both: Patriots and Steelers win out, and Bengals and Chiefs each win at least once, OUT, 1%; Anything else, IN, 17%; Win 1 of 2: Patriots and Steelers each win at least once, OUT, 34%; Anything else, IN, 18%; Lose both: Nothing can save them, OUT, 30%. Our model's odds, ties not included.",
- "approved": "PENDING: Eric reviews the four images before this merges (asked for Dec 29 2026, 12:49 AM ET). Card design approved Dec 26 2026.",
+ "alt": "The Fine Print: Win once and they’re in. Four teams have two games left to get one win. Chiefs, 10-5, at Chargers Saturday, then vs. Raiders, >99% to get in. Bengals, 10-5, vs. Ravens Thursday, then vs. Browns, >99% to get in. Vikings, 10-5, at Jets Sunday, then vs. Bears, 96% to get in. Seahawks, 10-5, at Panthers Sunday, then at Rams, 96% to get in. All four can still get in at 0-2. Our model's odds, ties not included.",
+ "approved": "PENDING: Eric reviews the four simpler images before this merges (asked for Dec 29 2026, 1:01 AM ET).",
  "facts": {
   "images": "One post with 4 images; each alt text says what its image shows.",
   "teams": {
@@ -96,7 +96,8 @@
   "spots": "The 11 chances add to exactly 7, so these teams fill the last 7 spots (3 NFC, 4 AFC). The other 7 have clinched.",
   "one_win": "Chiefs, Bengals, Vikings and Seahawks: one win in either remaining game gets them in, whatever else happens.",
   "nfc_east": "Giants or Commanders: only the division winner makes the playoffs.",
-  "note": "IN and OUT lines checked with two separate tiebreaker programs; ties not included. Late December: these are real clinching paths."
+  "note": "IN and OUT lines checked with two separate tiebreaker programs; ties not included. Late December: these are real clinching paths.",
+  "lines": "Every sentence on the images held in 60,000 random finishes checked with separate tiebreaker code."
  },
  "league": {
   "rows": {

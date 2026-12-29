@@ -3109,5 +3109,16 @@
   "owner": "Art Director",
   "what": "Dark version of the Substack banner. Drawn by assets/brand/make_x_header.py.",
   "script": "assets/brand/substack-banner-dark.png"
+ },
+ {
+  "no": "G-109",
+  "id": "nhl-first-period-story",
+  "name": "NHL First Period Story",
+  "type": "G",
+  "sport": "NHL",
+  "state": "on call",
+  "owner": "NHL Desk Editor",
+  "what": "One team's first period against what we expected and its last game",
+  "script": "nhl/lookin/story.py"
  }
 ]

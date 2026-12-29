@@ -1,7 +1,7 @@
 # FP-WP: house NFL win probability
 
 Version 3.1 (December 29, 2026: field goal tries are priced from what a make and a miss would leave; the fitted models are unchanged from 3.0). Registry entry 23. Code: `nfl/wp_model.py` (`feats`, `fit`, `apply`,
-`train`), swing-play selection in `nfl/recap.py` (lines 267 to 278). Review scripts: `nfl/review/wp_review.py`,
+`train`), swing-play selection in `nfl/recap.py` (under "Key swings") and `stalled_before_try`. Review scripts: `nfl/review/wp_review.py`,
 `nfl/review/wp_improve.py`, `nfl/review/upgrades.py wp`.
 
 ## Summary
@@ -97,7 +97,7 @@ curve flattens near 50% and kickers made 13 of 41 from 63 or more (2019 to 2026)
 
 **Why.** The Giants at Lions recap on December 28 printed the Lions' own made 37-yard field goal as 92% to 85%. The value after
 the kick matched history; the value before it was too high. From 2019 to 2026 the trees lowered the kicking team's chance by
-more than a point on 1,851 of 7,139 made field goals. v3.1 does so on 17. The fault was in every earlier version.
+more than a point on 1,851 of 7,139 made field goals. v3.1 does so on 17. v2.3 has the same fault.
 
 **Posted games.** 2026 games played before December 28 keep v2.3, and the December 28 game keeps v3.0.
 
@@ -238,8 +238,10 @@ from `vegas_wp` by 2.6 to 3.0 points on average in each season.
 * Third downs in field goal range are too high for a leader by 1 to 3 in the last 10:00: said 85.3%, won 78.6%. With the try now
   priced lower, a failed third down there costs 8.6 points on average (2.4 in v3.0). Until that is fixed, the recap does not
   list a play other than a sack that cost the offense when its own field goal try came next (`stalled_before_try`). In the
-  236 games of 2026 that takes out 24 listed swings in 23 games, about half of them more than 5 points bigger than nflverse
-  has them. v3.0 would have listed 7 such plays. The 10 sacks in the same spot matched nflverse and stay. The dip still shows on the chart and in player credit.
+  236 games of 2026 that takes out 24 listed swings in 23 games and most of them are more than 5 points bigger than nflverse's
+  spread-based number (18 of 25, Model Reviewer, all 239 finals). v3.0 would have listed 7 such plays. The 10 sacks in the same spot matched nflverse and stay. The dip still shows on the chart and in player credit, so in five
+  games the play called the biggest swing is not the chart's biggest move. The rule can also hide a real one: Cowboys against
+  the Ravens, third down with 0:14 left, −13 points by nflverse.
 * 306 of 9,706 touchdowns worth 7 or 8 points still lower the scoring team's chance by more than a point, 32 of them by more than
   5. Usually the snap before, close to the goal line, was rated too high.
 * Fourth-down snaps wiped out by a penalty before a try still use the trees.

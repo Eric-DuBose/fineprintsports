@@ -137,5 +137,7 @@ def test_a_stall_before_a_try_is_not_a_listed_swing():
     p = pd.DataFrame([row("A", "pass", -.12), row("A", "field_goal", -.05), row("B", "pass", -.10), row("A", "run", .02),
                       row("A", "field_goal", .03), row("B", "pass", -.09), row("B", "field_goal", .03)])
     assert W.stalled_before_try(p, keep_posted=True).tolist() == [True, False, False, False, False, True, False]
+    src = (pathlib.Path(W.__file__).parent / "recap.py").read_text()
+    assert src.count("~g.stalled") == 2 and src.count("~gw.stalled") == 1   # headline swing, caption facts, key swing list
     assert not W.stalled_before_try(p.assign(sack=1.0), keep_posted=True).any()                  # a sack is a real loss
     assert not W.stalled_before_try(p.assign(game_date="2026-12-28"), keep_posted=True).any()    # posted lists stay as they are

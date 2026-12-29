@@ -20,7 +20,7 @@ Format:
 
 ## 2026-12-29 · NFL win probability (FP-WP, model 23) v3 -> v3.1 · PR 329
 - Change: the chance before a field goal try is now the make chance times the value after a make, plus the miss chance times the value after a miss, both from the same model. Kicks of 60 yards or more use a make chance that keeps falling. No model was refit.
-- Why: Giants at Lions (Dec 28). The recap printed the Lions' own made field goal as 92% to 85%. The snap before the kick was rated too high, in every version so far.
+- Why: Giants at Lions (Dec 28). The recap printed the Lions' own made field goal as 92% to 85%. The snap before the kick was rated too high, in v3 and in v2.3 before it.
 - Evidence: log loss on field goal tries, 2019-26, .4852 -> .4798, gain .0054 [.0029, .0080]; last 10:00 .3237 -> .3113, gain .0124 [.0053, .0191]. Made kicks that lower the kicker's own chance by over a point: 1,851 -> 17 of 7,139. The scope and the 60-yard threshold were settled on these same seasons. Script: nfl/review/wp_kicks.py. Model Reviewer: pass with conditions.
 - Known: a failed play just before a kick can now cost more than it should, because that snap is still rated too high. Until January, the recap leaves such a play off its list of key swings unless it was a sack (24 listed swings in 23 of 236 games this season).
 - Posts affected: NFL recaps of games after Dec 28 (swing chart, swing plays, win probability added). Rebuilt, Player of the Game would change in 12 of 234 decided 2026 games (Model Reviewer, before the long-kick change). Games already posted keep their numbers. Eric OK: pending.

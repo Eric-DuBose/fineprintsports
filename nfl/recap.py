@@ -213,7 +213,7 @@ ser = [(r.t, r.home_wp_h)
 ser.append((TMAX, .5 if TIE else 1.0 if HS > AS else 0.0))
 line = " ".join(f"{X(s):.1f},{Y(w):.1f}" for s, w in ser)
 area = f"{X(0):.1f},{Y(.5):.1f} " + line + f" {X(TMAX):.1f},{Y(.5):.1f}"
-cand = g[g.play_type.notna() & (g.qb_kneel != 1) & (g.hwpa.abs() >= .015) & (g.play_type != 'no_play')].copy()
+cand = g[g.play_type.notna() & (g.qb_kneel != 1) & (g.hwpa.abs() >= .015) & (g.play_type != 'no_play') & ~g.stalled].copy()   # facts["ann"]: what the caption writer reads
 cand["a"] = cand.hwpa.abs()
 chosen = []
 amax = cand.a.max() if len(cand) else 0

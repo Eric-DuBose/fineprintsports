@@ -156,9 +156,10 @@ def test_a_late_sack_of_a_narrow_leader_before_a_try_is_not_listed():
 
 def test_no_listed_play_is_called_the_biggest_when_the_chart_moves_more_elsewhere():
     root = pathlib.Path(W.__file__).parent
-    import sys; sys.path.insert(0, str(root))
     pytest.importorskip("anthropic")
-    from write_story import problems
+    import importlib.util   # by path: the NBA and NHL desks have a write_story.py too
+    spec = importlib.util.spec_from_file_location("nfl_write_story", root / "write_story.py"); mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)
+    problems = mod.problems
     said = {"post": "A Jared Goff fumble set up the kick that moved the Lions' win chance most."}
     assert problems(said, hidden=True) and not problems(said)
     assert not problems({"turning_caption": "<b>A key swing:</b> Goff lost a fumble, 93% to 85%."}, hidden=True)

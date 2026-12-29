@@ -39,7 +39,7 @@ def picture(d):
 def pick(d):
     def block(x):
         return (f'<div class="p"><div class="r">{logo("nfl", x["team"], 52, 40)}<span>{nm(x["team"])}</span><span>{x["rec"]}</span><span class="big">{W.pc(x["now"])}</span></div>'
-                f'<div class="was">{W.pc(x["was"])} before Sunday\'s games</div>' + "".join(f'<div class="y">{say(p)}</div>' for p in x["path"]) + "</div>")
+                f'<div class="was">{W.pc(x["was"])} before {d.get("since", "Sunday's games")}</div>' + "".join(f'<div class="y">{say(p)}</div>' for p in x["path"]) + "</div>")
     body = f'<h1 class="t">Chase for the No. 1 pick</h1><div class="dk">{say(d["dek"])}</div>' + "".join(map(block, d["pick"])) + f'<div class="nt">{say(d["note"])}</div>'
     return shell("football", body, eyebrow=d["eyebrow"], css=CSS, size=CARD_TALL, source=d["source"])
 

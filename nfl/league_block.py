@@ -27,8 +27,8 @@ def clock(gametime):
 
 
 def slate(rows):
-    """Games still to play, as printed: [[away, home, date, kickoff]]. rows: schedule rows (a DataFrame)."""
-    return [[x.away_team, x.home_team, str(x.gameday), clock(x.gametime)] for x in rows.sort_values(["gameday", "gametime"]).itertuples()]
+    """Games still to play, as printed: [[away, home, date, kickoff]], no kickoff while the league hasn't set one. rows: schedule rows (a DataFrame)."""
+    return [[x.away_team, x.home_team, str(x.gameday)] + ([clock(x.gametime)] if ":" in str(x.gametime) else []) for x in rows.sort_values(["gameday", "gametime"]).itertuples()]
 
 
 def finals(rows):

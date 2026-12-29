@@ -33,5 +33,31 @@ def test_only_the_keys_asked_for():
 
 def test_every_nfl_writer_adds_the_block():
     for f, word in (("nfl/playoff_post.py", '"league": league'), ("nfl/game_cards.py", '"league": league(D)'), ("nfl/scorecard_post.py", '"league": {"finals"'),
-                    ("nfl/recap.py", '"league": {"rows"'), ("nfl/run.py", 'c["league"]')):
+                    ("nfl/recap.py", '"league": {"rows"'), ("nfl/run.py", 'c["league"]'),
+                    ("nfl/weekly.py", '"league": LB.block(g, seeds=True, streaks=True)'), ("nfl/weekly.py", 'LB.block(g, seeds=True, games=')):
         assert word in (ROOT / f).read_text(), f"{f} no longer writes the league block"
+
+
+def test_a_game_without_a_kickoff_time_still_lists_its_date():
+    g = season(); g.loc[3, "gametime"] = None
+    assert LB.slate(g[~g.done]) == [["DAL", "NYG", "2026-10-05"]]
+
+
+def test_a_wrong_streak_seed_or_kickoff_is_caught():
+    """The block the weekly pages write is one social/league_check.py can fail: a wrong fact must stop the post."""
+    import datetime as dt
+    sys.path.insert(0, str(ROOT / "social"))
+    import league_check as K
+    real = [dict(away="DAL", home="NYG", live=False, done=False, tbd=False, start=dt.datetime(2026, 10, 5, 20, 15), record={}, goalie={}, score={})]
+    ok = {"slate": LB.slate(season()[~season().done])}
+    save = K.board, K.get, K.parse_table, K.parse_extra
+    try:
+        K.board = lambda *a, **k: real; K.get = lambda *a, **k: {"table": 1}
+        K.parse_table = lambda *a: {}; K.parse_extra = lambda *a: {"NYG": {"seed": 3, "streak": "W1"}}
+        assert K.block("nfl", ok, real) == []
+        assert K.block("nfl", {"slate": [["DAL", "NYG", "2026-10-05", "4:25"]]}, real)
+        assert K.block("nfl", {"slate": [["NYG", "DAL", "2026-10-05", "8:15"]]}, real)
+        assert K.block("nfl", {"seeds": {"NYG": 4}}, real) and K.block("nfl", {"streaks": {"NYG": "W2"}}, real)
+        assert K.block("nfl", {"seeds": {"NYG": 3}, "streaks": {"NYG": "W1"}}, real) == []
+    finally:
+        K.board, K.get, K.parse_table, K.parse_extra = save

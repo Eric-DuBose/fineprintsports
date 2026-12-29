@@ -1,0 +1,39 @@
+# Recap clock (social/recap_clock.py): watches the scoreboards while games can end and starts the NHL, NBA or NFL recap run within
+# about two minutes of a final, because GitHub starts scheduled runs late when it is busy (Dec 28 2026). Posts nothing itself, reads no
+# secrets, makes no paid calls. Free: the repo is public.
+#   Several start times an hour, so one late start doesn't matter. Only one watches at a time; the next waits its turn and takes over when it
+#   ends. With no game near its end it stops in under a minute.
+name: Recap clock
+
+on:
+  schedule:   # UTC: noon to 3 AM ET in winter
+    - cron: "11,41 17-23 * * *"
+    - cron: "11,41 0-7 * * *"
+  workflow_dispatch:
+  pull_request:
+    paths: ["social/recap_clock.py", ".github/workflows/recap-clock.yml"]
+
+permissions:
+  contents: read
+  actions: write   # to start the recap runs
+
+concurrency:
+  group: recap-clock-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.ref || 'main' }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q pandas==2.2.3 numpy requests==2.32.3
+      - name: Watch for finals
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python social/recap_clock.py ${{ github.event_name == 'pull_request' && '--once' || '' }}

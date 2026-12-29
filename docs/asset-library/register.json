@@ -3140,7 +3140,7 @@
   "sport": "NBA",
   "state": "live",
   "owner": "NBA Desk Editor",
-  "what": "One phone card for a trade: who goes where, the model's conference ranking before and after, projected record",
+  "what": "One phone card for a trade: the new player beside the one he replaces, and why the model moved the team",
   "script": "nba/trades/card.py"
  }
 ]

@@ -29,45 +29,30 @@
   }
  },
  "color": "#1D428A",
- "headline": "With Davis, the Warriors rank {rank} in the West",
- "deck": "They’re 16-17 and 11th in the standings. Our model had them {was} before the trade.",
- "sides": [
+ "headline": "Why Davis moves the Warriors up to {rank} in the West",
+ "deck": "They were {was}. He takes Draymond Green’s minutes.",
+ "source": "Through Dec. 28, without Jimmy Butler",
+ "new": "6583",
+ "old": "6589",
+ "names": [
   [
-   "GSW",
-   "Warriors get",
-   [
-    "Anthony Davis"
-   ]
+   "Anthony Davis",
+   "GSW"
   ],
   [
-   "WAS",
-   "Wizards get, per ESPN",
-   [
-    "Draymond Green, Moses Moody,",
-    "Kristaps Porziņģis, 2032 first"
-   ]
+   "Draymond Green",
+   "WAS"
   ]
  ],
- "stats_label": "Davis this season",
- "stats": [
+ "why": [
   [
-   "pts",
-   "24.2",
-   "15th",
-   "21.9"
+   "+{gap}",
+   "points better than Green per 48 minutes"
   ],
   [
-   "reb",
-   "11.3",
-   "5th",
-   "13.2"
-  ],
-  [
-   "blk",
-   "1.6",
-   "5th",
-   "2.3"
+   "+{wins}",
+   "projected wins, from {before} to {after}"
   ]
  ],
- "source": "Through Dec. 28, without Jimmy Butler"
+ "note": "It can’t see Green’s defense beyond steals and blocks. Per ESPN, Moody and Porziņģis go too. Neither has played this season."
 }

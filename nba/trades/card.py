@@ -1,63 +1,79 @@
-"""One phone card for a trade: who goes where, the house model's West ranking after it, and what changed.
+"""One phone card for a trade: why the house model moved the team, shown as the new player beside the one he replaces.
 
   python3 nba/trades/card.py nba/trades/2026-12-29-davis.json out/trade     # after evaluate.py wrote the .result.json
+
+Every number is read from nba/data or the model at the trade file's "asof"; swap() also returns them for the caption's facts.
+League rank: among players in at least 70% of their team's games, ties share the better rank.
 """
-import base64, json, pathlib, sys
+import base64, json, math, pathlib, sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT), str(ROOT / "nba")]
+import numpy as np, pandas as pd  # noqa: E402
+import availability as AV, models as M, players as PL  # noqa: E402
 from visual.cards import shell, render  # noqa: E402
-from teams import TEAMS  # noqa: E402
 
+ROWS = [("Minutes", "MIN"), ("Points", "PTS"), ("Rebounds", "REB"), ("Assists", "AST"), ("Blocks", "BLK")]
 CSS = """
-h1{font:800 35px/1.06 Inter;margin:13px 0 5px}
-.deck{font:500 18px/1.3 Inter;margin-bottom:11px}
-.tr{display:grid;grid-template-columns:172px 1fr;border-top:1px solid #1A161240;border-bottom:1px solid #1A161240;padding:9px 0 10px;gap:10px}
-.tr>div{display:flex;gap:7px;align-items:center}.tr img{width:38px;height:38px;object-fit:contain}
-.tr small{display:block;font:700 16px/1.2 Inter;color:#4A4239}.tr b{font:700 16px/1.3 Inter;display:block;white-space:nowrap}
-.st{display:grid;grid-template-columns:1.32fr 1fr 1fr 1fr;padding:9px 0 9px;border-bottom:1px solid #1A161240;align-items:end;row-gap:1px;font:500 16px/1.3 Inter}
-.st b{font:800 19px/1.2 Inter}.st .h{font-weight:700;color:#4A4239}
-.k{margin:10px 0 4px}
-.wl{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(5,26px);grid-auto-flow:column;column-gap:18px}
-.wl div{display:flex;align-items:center;gap:8px;font:600 17px Inter;white-space:nowrap}
-.wl i{font-style:normal;width:22px;text-align:right;font-weight:700}.wl img{width:23px;height:23px;object-fit:contain}
-.wl .me{font-weight:800;color:var(--c)}.wl .me span{font-weight:600;color:#1A1612;margin-left:auto}
-.ch{display:grid;grid-template-columns:1fr 92px 92px;margin-top:8px;border-top:1px solid #1A161240;padding-top:7px;font:500 17px/1.42 Inter}
-.ch .h{font:700 16px/1.4 Inter;color:#4A4239}.ch .r{text-align:right}.ch b{font-weight:800}
-.ft{font-size:16px;line-height:1.25}
+h1{font:800 34px/1.07 Inter;margin:13px 0 6px}.deck{font:500 18px/1.3 Inter;margin-bottom:10px}
+.cp{display:grid;grid-template-columns:100px 1fr 1fr;border-top:1px solid #1A161240}
+.cp>div{border-bottom:1px solid #1A161226;padding:5px 0;display:flex;align-items:center}
+.cp .nm{gap:9px;font:800 18px/1.15 Inter}.cp .nm img{width:36px;height:36px;object-fit:contain}
+.cp .l{font:600 17px Inter}.cp .c{gap:10px}.cp .c b{font:500 25px/1 Inter;width:56px}.cp .c.w b{font-weight:800}
+.cp .c span{font:500 16px/1.2 Inter;color:#4A4239}
+.k{margin:9px 0 3px}.wy{display:grid;grid-template-columns:62px 1fr;row-gap:4px;font:500 17px/1.28 Inter;align-items:center}
+.wy b{font:800 25px/1 Inter;color:var(--c)}
+.no{font:500 16px/1.3 Inter;color:#4A4239;margin-top:8px}
 """
-
-
-def logo(t):
-    return "data:image/svg+xml;base64," + base64.b64encode((ROOT / f"assets/logos_tight/nba/{t}.svg").read_bytes()).decode()
+half_up = lambda x: math.floor(x * 10 + .5 + 1e-9) / 10
 
 
 def nth(n):
     return f"{n}{'th' if 10 <= n % 100 <= 20 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')}"
 
 
-def body(T, R):
-    me, b, a = T["team"], R["before"][T["team"]], R["after"][T["team"]]
+def swap(T):
+    """Season average, league rank and last-10 average for both players; the model's gap between them per 48 minutes; and
+    the minutes the new player takes from everyone else, from the model's own minutes split."""
+    asof, new, old, me = T["asof"], T["new"], T["old"], T["moves"][T["new"]]
+    g, B, _ = AV.season_tables(); B = B[B.played & (B.date < asof)].copy(); g = g[g.date < asof]
+    B["REB"] = B.OREB + B.DREB; keys = [k for _, k in ROWS]
+    tg = pd.concat([g.home, g.away]).value_counts(); by = B.groupby("player_id")
+    avg = by[keys].mean().map(half_up); q = avg[by.size() >= .7 * by.team.last().map(tg)]
+    out = {}
+    for p in (new, old):
+        l10 = B[B.player_id == p].sort_values("date").tail(10)[keys].mean()
+        out[p] = {k: (avg[k][p], int((q[k] > avg[k][p]).sum()) + 1, half_up(l10[k])) for k in keys}
+    V, _ = AV.prepared(asof); W = V.copy()
+    for p, t in T["moves"].items():
+        if p in W.index: W.loc[p, "team"] = t
+    def mins(X):
+        R = AV.roster(X, me); return pd.Series(PL.allocate(R.mpg.values, np.ones(len(R)))[0][:-1], R.index)
+    a, b = mins(V), mins(W); lost = (a.sub(b, fill_value=0)).drop([new, old]).sort_values(ascending=False)
+    out["gap"] = half_up(V.val[new] - V.val[old])
+    out["from"] = {AV.names()[p]: round(float(x), 1) for p, x in lost.items() if x > .5}
+    return out
+
+
+def logo(t):
+    return "data:image/svg+xml;base64," + base64.b64encode((ROOT / f"assets/logos_tight/nba/{t}.svg").read_bytes()).decode()
+
+
+def body(T, R, S):
+    b, a = R["before"][T["team"]], R["after"][T["team"]]
     rec = lambda x: f"{round(x['wins'])}-{82 - round(x['wins'])}"
-    pct = lambda p: f"{round(100 * p)}%"
-    top = sorted((t for t in R["after"] if t != "_all"), key=lambda t: R["after"][t]["power"])[:10]
-    rows = "".join(f'<div class="{"me" if t == me else ""}"><i>{k}</i><img src="{logo(t)}">{TEAMS[t][2].replace(TEAMS[t][0], "").strip() if t not in ("LAL", "LAC") else TEAMS[t][2].split()[-1]}'
-                   + (f"<span>was {nth(b['power'])}</span>" if t == me else "") + "</div>" for k, t in enumerate(top, 1))
-    side = lambda t, w, x: f'<div><img src="{logo(t)}"><p><small>{w}</small>' + "".join(f"<b>{i}</b>" for i in x) + "</p></div>"
-    s = T["stats"]
-    st = (f'<span class="h">{T["stats_label"]}</span>' + "".join(f'<b class="v">{x[1]} {x[0]}</b>' for x in s)
-          + '<span>NBA rank</span>' + "".join(f"<span>{x[2]}</span>" for x in s)
-          + '<span>Last 10 games</span>' + "".join(f"<span>{x[3]}</span>" for x in s))
-    ch = ('<span class="h">What the trade changes</span><span class="h r">Before</span><span class="h r">After</span>'
-          + "".join(f'<span>{l}</span><span class="r">{x}</span><b class="r">{y}</b>' for l, x, y in (
-              ("Projected record", rec(b), rec(a)),
-              ("Chance at a top-six seed", pct(b["top6"]), pct(a["top6"])))))
-    return (f'<style>:root{{--c:{T["color"]}}}</style><h1>{T["headline"].format(rank=nth(a["power"]))}</h1>'
-            f'<div class="deck">{T["deck"].format(was=nth(b["power"]))}</div><div class="tr">'
-            + "".join(side(*x) for x in T["sides"]) + f'</div><div class="st">{st}</div>'
-            f'<div class="k">West by team strength, when healthy</div><div class="wl">{rows}</div><div class="ch">{ch}</div>')
+    cell = lambda p, k, w: f'<div class="c{" w" if w else ""}"><b>{S[p][k][0]:.1f}</b><span>{nth(S[p][k][1])} in NBA<br>last 10: {S[p][k][2]:.1f}</span></div>'
+    grid = "<div></div>" + "".join(f'<div class="nm"><img src="{logo(t)}"><span>{n}</span></div>' for n, t in T["names"])
+    for l, k in ROWS:
+        x, y = S[T["new"]][k][0], S[T["old"]][k][0]
+        grid += f'<div class="l">{l}</div>' + cell(T["new"], k, x > y) + cell(T["old"], k, y > x)
+    f = dict(was=nth(b["power"]), rank=nth(a["power"]), gap=S["gap"], before=rec(b), after=rec(a), wins=round(a["wins"]) - round(b["wins"]))
+    why = "".join(f"<b>{n.format(**f)}</b><span>{t.format(**f)}</span>" for n, t in T["why"])
+    return (f'<style>:root{{--c:{T["color"]}}}</style><h1>{T["headline"].format(**f)}</h1><div class="deck">{T["deck"].format(**f)}</div>'
+            f'<div class="cp">{grid}</div><div class="k">What our model sees</div><div class="wy">{why}</div><div class="no">{T["note"]}</div>')
 
 
 if __name__ == "__main__":
-    f = pathlib.Path(sys.argv[1]); T = json.loads(f.read_text()); R = json.loads(f.with_suffix(".result.json").read_text())
-    print(render([shell("basketball", body(T, R), eyebrow="NBA · Trade", source=T["source"], css=CSS)], sys.argv[2]))
+    f = pathlib.Path(sys.argv[1]); T = json.loads(f.read_text()); R = json.loads(f.with_suffix(".result.json").read_text()); S = swap(T)
+    print(json.dumps(S, indent=1, default=float))
+    print(render([shell("basketball", body(T, R, S), eyebrow="NBA · Trade", source=T["source"], css=CSS)], sys.argv[2]))

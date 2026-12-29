@@ -206,7 +206,7 @@ def last_look(kind, label, day, cap, texts, cards):
         (bad if wrong else good).append((png, alt, wrong))
     for c in cut: print(f"::warning title=Sentence cut {label}::{c[0]} | {str(c[1])[:200]}")
     for png, _, w in bad: print(f"::warning title=Card left off {label}::{pathlib.Path(png).name}: {'; '.join(w)[:300]}")
-    return out, [(p, a) for p, a, _ in good], {"game record": "ESPN" if t else "not readable: score line only", "cut": [c[0] for c in cut], "cards left off": [pathlib.Path(p).name for p, _, _ in bad], "why": [w for _, _, x in bad for w in x][:6]}
+    return out, [(p, a) for p, a, _ in good], {"game record": "ESPN" if t else "not readable: score line only", "cut": [c[0] for c in cut], "cards left off": [pathlib.Path(p).name for p, _, _ in bad], "why": [w for _, _, x in bad for w in x][:6]} | ({"went out as": out[0]} if cut else {})
 
 
 def replay(day):

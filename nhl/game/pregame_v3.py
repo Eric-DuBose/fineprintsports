@@ -552,7 +552,9 @@ def slate(date, matchups, starters=None):
     starters: optional {team abbr: goalie id or full name}, the confirmed starters; anyone not given is projected.
     Fit on every finished game from earlier dates. Returns ({"AWY@HOM": p_home}, details) or raises: the callers
     show "win chance unavailable" rather than a stand-in number. details["news"]: the injury report's status line,
-    each team's players out and back, and the news-aware number for every game (posted only when USE_NEWS)."""
+    each team's players out and back, and the news-aware number for every game (posted only when USE_NEWS).
+    details["games"][key]["starters"] are the goalies the returned number assumes, and ["known"] the teams whose starter
+    was given or is on the game sheet, not projected. A card that names a goalie takes him from there and nowhere else."""
     if "B" not in _B: _B["B"] = build()
     B = _B["B"]
     G, day = B["G"], pd.Timestamp(date)
@@ -560,7 +562,10 @@ def slate(date, matchups, starters=None):
     gids, st = {}, {}
     for a, h in matchups:
         m = G[(G.day == day) & (G.h == ids[h]) & (G.a == ids[a])]
-        if m.empty: raise ValueError(f"pregame v3: {a}@{h} on {date} is not in data/games_*.csv (refresh with fetch_games.py)")
+        if m.empty:
+            if len(G[(G.day == day) & (G.h == ids[a]) & (G.a == ids[h])]):
+                raise ValueError(f"pregame v3: {a}@{h} on {date} has home and away backwards; the schedule has {h}@{a}")
+            raise ValueError(f"pregame v3: {a}@{h} on {date} is not in data/games_*.csv (refresh with fetch_games.py)")
         gids[f"{a}@{h}"] = gid = int(m.gid.iloc[0])
         for t in (a, h):
             if starters and starters.get(t): st[(gid, ids[t])] = _goalie_id(B["LU"], ids[t], starters[t])
@@ -590,7 +595,8 @@ def slate(date, matchups, starters=None):
     model, n = fit(F, SHIP, before=day)
     out = {k: win_prob(model, F, g) for k, g in gids.items()}
     det = {k: dict(gid=g, **{f: round(float(F.loc[g, f]), 4) for f in SHIP},
-                   starters=dict(home=F.loc[g, "gk_id_h"], away=F.loc[g, "gk_id_a"])) for k, g in gids.items()}
+                   starters=dict(home=F.loc[g, "gk_id_h"], away=F.loc[g, "gk_id_a"]),
+                   known=[t for t in (k[:3], k[4:]) if (g, ids[t]) in st or (g, ids[t]) in started]) for k, g in gids.items()}
     if nw:
         try:
             Fn = features_v3(B, starters=st, news=nw)
@@ -599,6 +605,7 @@ def slate(date, matchups, starters=None):
             nd["starters"] = {k: dict(home=Fn.loc[g, "gk_id_h"], away=Fn.loc[g, "gk_id_a"]) for k, g in gids.items()}
             if USE_NEWS:
                 out, nd["used"] = dict(nd["p_home"]), True
+                for k in gids: det[k]["starters"] = nd["starters"][k]   # always the goalies behind the number returned
         except Exception as e:  # noqa: BLE001
             nd["status"] += f"; news number failed ({type(e).__name__}: {e})"
             print(f"WARNING: pregame v3 {nd['status']}", file=sys.stderr)

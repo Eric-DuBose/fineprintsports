@@ -723,6 +723,27 @@ def preview_facts(folder, th):
     return out
 
 
+def check_goalies(game, th, folder):
+    """Hold a preview whose goalie card or words name someone other than the goalies its win chance assumes. The next run
+    builds the preview again, so a hold clears itself once the two agree; social/held.py says how to release one."""
+    import claims, held
+    f, c = folder / "facts.json", folder / "copy.json"
+    if not f.exists():
+        return
+    F, C = json.loads(f.read_text()), json.loads(c.read_text()) if c.exists() else {}
+    if "model_starters" not in F:   # facts built before this check
+        return
+    p = th["posts"][0]
+    png, alt = next(((m, al) for m, al in p.get("more", []) if al.startswith("The goalies.")), (p["png"], None))
+    words = [p["text"], p["text_bsky"]] + [C.get(k) for k in ("headline_card", "v2_pick_line", "v2_little_title", "v2_little_line",
+             "v2_ladder_title", "v2_ladder_line") + (("v2_goalies_title",) if alt else ())]
+    bad, label = claims.preview_goalies(F, alt) + claims.other_goalies(words, F), f"nhl-preview-{game}"
+    if not bad or held.released(label, ROOT / png):
+        return
+    held.hold(label, ROOT / png, bad)
+    sys.exit(f"{th['game']}: preview HELD, nothing posted: {'; '.join(bad)}")
+
+
 def post_nhl_preview(a, live):
     """NHL game preview (nhl/game/preview_thread.py): out/preview/<date>_<A>_at_<H>/thread.json, built in the same run.
     One post with up to four cards, on the platforms the file names (Eric, Dec 22: every game on Bluesky, featured games on X).
@@ -749,6 +770,7 @@ def post_nhl_preview(a, live):
         th = {**th, "posts": [{**p0, "text": tx0, "text_bsky": tb0}] + th["posts"][1:]}
         log(f"[thread] Game of the Night thread day; question: {q or 'none approved, posting without one'}")
     facts = preview_facts(hits[0].parent, th)
+    check_goalies(a.game, th, hits[0].parent)
     ready, reports = [], []
     said = done.get("copy_editor") if any(done.get(f"{n}_done") for n in ("x", "bluesky")) else None
     if said and len(said) == len(th["posts"]) and all(r.get("after") for r in said):   # out on one platform: same checked words on the other

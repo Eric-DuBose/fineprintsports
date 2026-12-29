@@ -78,6 +78,19 @@ def later_games():
     return {int(r["game_id"]) for f in glob.glob(str(ROOT / "nhl/game/data/games_*.csv")) for r in csv.DictReader(open(f)) if r["date"] >= day}
 
 
+def check_slate():
+    """Stop here if GAMES differs from the league schedule: a game missing, home and away swapped, or a wrong start time."""
+    import csv, glob
+    sys.path.insert(0, str(ROOT / "social"))
+    import claims
+    day = str(pd_ts(DATE_LONG).date()); et = lambda s: pd_ts(s).tz_convert("America/New_York").strftime("%-I:%M")
+    real = [(r["away"], r["home"], et(r["start_utc"])) for f in glob.glob(str(ROOT / "nhl/game/data/games_*.csv")) for r in csv.DictReader(open(f))
+            if r["date"] == day and r["state"] not in ("PPD", "CNCL")]
+    bad = claims.slate([g[:3] for g in GAMES + ([HERO] if HERO else [])], real)
+    if bad: raise SystemExit("Tonight card not built. Fix GAMES (away team first, then home) and rerun:\n  " + "\n  ".join(bad))
+
+
+check_slate()
 try:   # the stat panel (league rank, last 10) needs the season's xG; without it there is no card to render
     _ev, _late = pregame._season_events(), later_games()   # a rerun after puck drop must not see tonight's results
     pregame._season_events = lambda: _ev[~_ev.game_id.isin(_late)]

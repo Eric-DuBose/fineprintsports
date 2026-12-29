@@ -412,24 +412,46 @@ def build(away, home, date, standings, starters=None):
                         ag=int(r.ag + (r.decision == "SO" and r.hw == 0)), decision=r.decision,
                         winner=hn if r.hw == 1 else an))
 
+    # ---- pregame win chance: v3 (xG, starting goalies, special teams, lineup, back-to-back), v2 if v3 can't run
+    in_goal, known, ruled_out = {}, set(), set()   # who the win chance puts in goal (v2 assumes nobody)
+    R, lr, ntrain = X["R"], X["lr"], X["ntrain"]
+    try:
+        ph, det = pregame_v3.slate(date, [(away, home)], starters)
+        p_home, ntrain, model_v = ph[f"{away}@{home}"], det["train_games"], pregame_v3.RELEASE
+        dg = det["games"][f"{away}@{home}"]
+        in_goal = {t: int(dg["starters"][side]) for t, side in ((away, "away"), (home, "home")) if dg["starters"][side] == dg["starters"][side]}
+        known = set(dg["known"])
+        nd = det.get("news") or {}
+        ruled_out = {p_ for t in (away, home) for p_ in ((nd.get("teams") or {}).get(t) or {}).get("goalies_out", [])}
+        print(f"pregame v3 {away}@{home}: {nd.get('status', 'news not run')}; news-aware home chance "
+              f"{100 * nd['p_home'][f'{away}@{home}']:.1f}% vs posted {100 * p_home:.1f}%"
+              f"{' (posted)' if nd.get('used') else ' (shadow only)'}" if nd.get("p_home") else
+              f"pregame v3 {away}@{home}: {nd.get('status', 'news not run')}", file=sys.stderr)
+    except Exception as e:
+        print(f"WARNING: pregame v3 unavailable for {away}@{home} ({type(e).__name__}: {e}); using v2", file=sys.stderr)
+        in_goal, known = {}, set()
+        p_home, model_v = pregame.win_prob(lr, R, REV[home], REV[away]), "v2"
+
     # ---- goalies: season GSAx (unblocked shots, empty net left out), rank among goalies with GOALIE_MIN_GP games
     s = sh[(sh.season == pregame.SEASON) & ~sh.empty_net & sh.goalie_id.notna() & (sh.period_type != "SO")]
     gg = s.groupby(["goalie_id", "game_id"]).agg(xga=("xg", "sum"), ga=("goal", "sum"), team=("team_id", "first"))
     G = gg.groupby(level=0).agg(xga=("xga", "sum"), ga=("ga", "sum"), gp=("ga", "size"))
     G["gsax"] = G.xga - G.ga
     Q = G[G.gp >= GOALIE_MIN_GP]
-    P = pd.read_csv(xg.DATA / "players.csv").set_index("player_id").name
+    PL = pd.read_csv(xg.DATA / "players.csv"); P = PL.set_index("player_id").name
     sog = sh[(sh.season == pregame.SEASON) & sh.type.isin(["shot-on-goal", "goal"]) & ~sh.empty_net & (sh.period_type != "SO")]
     goalies = {}
     for t in (away, home):
         faced = s[s.team_id != REV[t]]
         faced = faced[(faced.home_id == REV[t]) | (faced.away_id == REV[t])]
         starts = faced.groupby("game_id").goalie_id.agg(lambda x: x.value_counts().index[0])
-        gid = int(starts.tail(5).value_counts().index[0])   # likely starter: most starts in the last five
-        confirmed = False
-        if starters and starters.get(t):
-            hit = [int(k) for k, v in P.items() if v == starters[t] and k in G.index]
-            if hit: gid, confirmed = hit[0], True
+        # The goalie the win chance above assumes, never a second guess made here (Dec 28 2026: the card said Hildeby while
+        # the win chance had Vasilevskiy). No goalie to show when the model used none, or projected one who is reported out.
+        gid, confirmed = in_goal.get(t), t in known
+        if gid is None or gid not in G.index or (gid in ruled_out and not confirmed):
+            print(f"::warning::{away}@{home}: no goalie card, {t}'s goalie in the win chance is "
+                  f"{'reported out: ' + str(P.get(gid, gid)) if gid in ruled_out else 'unknown'}")
+            goalies[t] = None; continue
         row = G.loc[gid]
         mine = gg.loc[gid].sort_index()
         l10 = mine.tail(10)
@@ -441,21 +463,6 @@ def build(away, home, date, standings, starters=None):
                           sv=round(1 - sv.goal.sum() / len(sv), 3), starts_last5=int((starts.tail(5) == gid).sum()),
                           status="confirmed starter" if confirmed else "likely starter (not confirmed)", confirmed=confirmed,
                           pid=gid)
-
-    # ---- pregame win chance: v3 (xG, starting goalies, special teams, lineup, back-to-back), v2 if v3 can't run
-    R, lr, ntrain = X["R"], X["lr"], X["ntrain"]
-    try:
-        conf = {t: g["pid"] for t, g in goalies.items() if g["confirmed"]}
-        ph, det = pregame_v3.slate(date, [(away, home)], conf)
-        p_home, ntrain, model_v = ph[f"{away}@{home}"], det["train_games"], pregame_v3.RELEASE
-        nd = det.get("news") or {}
-        print(f"pregame v3 {away}@{home}: {nd.get('status', 'news not run')}; news-aware home chance "
-              f"{100 * nd['p_home'][f'{away}@{home}']:.1f}% vs posted {100 * p_home:.1f}%"
-              f"{' (posted)' if nd.get('used') else ' (shadow only)'}" if nd.get("p_home") else
-              f"pregame v3 {away}@{home}: {nd.get('status', 'news not run')}", file=sys.stderr)
-    except Exception as e:
-        print(f"WARNING: pregame v3 unavailable for {away}@{home} ({type(e).__name__}: {e}); using v2", file=sys.stderr)
-        p_home, model_v = pregame.win_prob(lr, R, REV[home], REV[away]), "v2"
 
     # ---- score sim
     lgx = TG.xf_reg.mean()
@@ -523,6 +530,8 @@ def build(away, home, date, standings, starters=None):
     cards = card_numbers(TG, (away, home))
     return dict(date=date, season=int(pregame.SEASON), away=away, home=home, teams=teams, goalies=goalies, h2h=h2h, sim=sim_out, league=league,
                 cards=cards,
+                roster_goalies={t: sorted(PL[(PL.pos == "G") & (PL.team_id.map(pregame.ID) == t)].name) for t in (away, home)},
+                model_starters={t: dict(pid=q, name=str(P.get(q, q))) for t, q in in_goal.items()},   # for claims.preview_goalies
                 through=int(TG.gid.max()))
 
 

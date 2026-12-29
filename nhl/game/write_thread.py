@@ -17,6 +17,7 @@ import datetime as dt, json, os, pathlib, re, sys
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT / "social")); sys.path.insert(0, str(ROOT))
+from claims import other_goalies  # noqa: E402
 from story_rules import HUMAN_RULES, STORY_RULES, jargon, tells, dedash  # noqa: E402
 
 MODEL = "claude-sonnet-5-6"
@@ -45,6 +46,8 @@ The preview is one post carrying four cards, in this order: pick, little, ladder
   team goals saved against an average goalie (metrics key gsax: positive means the goalies saved more than average).
 - goalies: goalies_title compares the two goalies in facts.goalies, by last name, on goals saved against an average
   goalie, save percentage or the last 10. The card says whether they are confirmed, so never write that either one starts.
+  When either goalie in facts.goalies is null there is no goalies card: make goalies_title "The goalies tonight".
+  Never name a goalie who is not in facts.goalies, in any text.
 - post: the caption for all four cards. text (X, max 235 characters, no hashtags, no @), text_bsky (Bluesky, max 245, may be
   the same). Say who plays, where and the start time (listing.time, ET), then tell the one story of the game.
   Eric, Dec 12: the caption never says who we think wins. No pick, favorite, prediction or projected score
@@ -114,6 +117,7 @@ def problems(d, F):
         miss = [n for n in numbers(v) if n not in known and n.rstrip("0").rstrip(".") not in known]
         if miss: out.append(f"{k}: numbers not in the facts {miss}")
         if re.search(r"\bdeserv", v, re.I): out.append(f"{k}: says deserve")
+    out += other_goalies(texts.values(), F)
     if len(set(d.get("little_keys", []))) != 8: out.append("little_keys must be 8 different stats")
     for x in (p["text"], p["text_bsky"]):   # Eric, Dec 12: captions never say who we think wins
         hit = re.findall(r"\b(?:picks?|picked|favou?rites?|favored|predict\w*|projected|projection|odds|underdogs?|will win|should win|expect(?:s|ed)? to win)\b", x, re.I)
@@ -164,7 +168,8 @@ def write(folder):
     import anthropic
     ex = EXAMPLE.read_text() if EXAMPLE.exists() else ""
     user = ("Copy Eric approved for a different game (tone, length, how the headlines read together):\n" + ex
-            + "\n\nWrite the preview for this game. Facts (every number you use must be here):\n" + json.dumps(F))
+            + "\n\nWrite the preview for this game. Facts (every number you use must be here):\n"
+            + json.dumps({k: v for k, v in F.items() if k not in ("model_starters", "roster_goalies")}))   # those two are for the checks
     client = anthropic.Anthropic()
     messages = [{"role": "user", "content": user}]
     best, bad = None, []

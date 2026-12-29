@@ -94,3 +94,18 @@ def test_day_takes_every_started_game_of_that_date():
     g = lambda d, h, s: {"kick": dt.datetime(2026, 12, d, h, 0, tzinfo=et), "state": s}
     games = [g(26, 20, "post"), g(27, 20, "post"), g(27, 13, "post"), g(27, 16, "pre"), g(28, 20, "pre")]
     assert [x["kick"].hour for x in L.day_of(games, dt.date(2026, 12, 27))] == [13, 20]
+
+
+def test_a_single_final_names_its_night_and_keeps_its_date():
+    import datetime as dt
+    from visual.phone import nfl_live_picture as V
+    T = {t: dict(rec="8-7", rank=i % 16 + 1, rank0=i % 16 + 1, div=False, conf=i // 16, settled=None, settled0=None, playoffs=.5, playoffs0=.5,
+                 division=.2, division0=.2) for i, t in enumerate(L.S.TEAMS)}
+    r = {"week": 16, "games": [dict(away="NYG", home="DET", **{"as": 10, "hs": 17}, state="post", detail="Final", kick="2026-12-28 20:15:00-05:00")],
+         "teams": T, "flips": [], "next": []}
+    html = str(V.card(r, dt.datetime(2026, 12, 29, 8, 12)))   # drawn the next morning
+    assert V.title(r) == "NFL Week 16: Monday final is in"
+    assert "Dec 28" in html and "Dec 29" not in html
+    assert "odds moved 2 points" in html and "next games could change" not in html
+    r["games"][0]["kick"] = "2026-12-27 20:20:00-05:00"
+    assert V.title(r) == "NFL Week 16: 8 PM final is in"

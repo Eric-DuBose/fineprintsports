@@ -2,7 +2,7 @@
 
     python scripts/claim_audit_pull.py OUT      (runs in GitHub Actions: .github/workflows/claim-audit.yml; free, posts nothing)
 """
-import glob, gzip, json, pathlib, sys, time, urllib.parse, urllib.request
+import csv, glob, gzip, json, pathlib, sys, time, urllib.error, urllib.parse, urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "social"))
@@ -22,11 +22,12 @@ def get(url):
 
 def games():
     """(sport, our id, day, away, home) of every recap with a record of going out."""
+    sched = {r["game_id"]: r["home"] for f in glob.glob(str(ROOT / "nhl/game/data/games_*.csv")) for r in csv.DictReader(open(f))}
     for f in sorted(glob.glob(str(ROOT / "graphics/posted/nba-4*.json"))):
         yield "nba", pathlib.Path(f).stem[4:], None, None, None
     for f in sorted(glob.glob(str(ROOT / "graphics/posted/nhl-game-*.json"))):
         g = pathlib.Path(f).stem[9:]; c = glob.glob(str(ROOT / f"graphics/nhl/recaps/*/{g}.json"))
-        if c: yield "nhl", g, pathlib.Path(c[0]).parent.name, None, json.loads(pathlib.Path(c[0]).read_text())["facts"]["home"]
+        if c and g in sched: yield "nhl", g, pathlib.Path(c[0]).parent.name, None, sched[g]
     for f in sorted(glob.glob(str(ROOT / "graphics/posted/nfl-2026_*.json"))):
         g = pathlib.Path(f).stem[4:]; c = glob.glob(str(ROOT / f"graphics/nfl/20*/{g}.json"))
         if c and "preview" not in g: yield "nfl", g, pathlib.Path(c[0]).parent.name, *g.split("_")[2:4]
@@ -38,7 +39,7 @@ def main(out):
         eid = gid
         if sport != "nba":
             b = boards.setdefault((sport, day), LC.board(sport, day))
-            want = (lambda g: LC.key(home) in g["names"][g["home"]]) if sport == "nhl" else (lambda g: g["home"] == LC.code("nfl", home))
+            want = lambda g: g["home"] == LC.code(sport, home)
             eid = next((g["id"] for g in b if want(g)), None)
             if not eid: print("no ESPN game for", gid, day, home, [g["names"][g["home"]] for g in b][:20]); continue
         d = get(f"https://site.api.espn.com/apis/site/v2/sports/{LC.PATHS[sport]}/summary?event={eid}")
@@ -53,6 +54,17 @@ def main(out):
         if not cur: break
     (out / "bluesky.json").write_text(json.dumps([{"uri": p["uri"], "at": p["record"].get("createdAt"), "text": p["record"].get("text"), "embed": p["record"].get("embed"),
                                                   "reply": bool(p["record"].get("reply"))} for p in posts], ensure_ascii=False))
+    x = {}   # X's public embed page for each recap: the words as they stand, or 404 when it's gone. Free, no sign-in.
+    for f in sorted(glob.glob(str(ROOT / "graphics/posted/n*.json"))):
+        d = json.loads(pathlib.Path(f).read_text()); u = d.get("x") if isinstance(d, dict) else None
+        if not str(u).startswith("https://x.com/") or "preview" in f: continue
+        try:
+            with urllib.request.urlopen("https://publish.twitter.com/oembed?omit_script=1&dnt=1&url=" + urllib.parse.quote(u.replace("/i/status/", "/FinePrintSports/status/")), timeout=20) as r:
+                x[pathlib.Path(f).stem] = {"url": u, "html": json.load(r)["html"]}
+        except urllib.error.HTTPError as e: x[pathlib.Path(f).stem] = {"url": u, "gone": e.code}
+        except Exception as e: x[pathlib.Path(f).stem] = {"url": u, "error": str(e)[:100]}  # noqa: BLE001
+        time.sleep(.2)
+    (out / "x.json").write_text(json.dumps(x, ensure_ascii=False)); print(len(x), "X posts read")
     (out / "index.json").write_text(json.dumps(index)); print(len(index), "games,", len(posts), "posts")
 
 

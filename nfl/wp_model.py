@@ -20,6 +20,10 @@ adds four features (late_feats):
   desp    seconds left, signed by who leads
 From 12:00 to 10:00 the two models are blended, so the chart has no step. A leader who can kneel out the clock is set to KNEEL_WP.
 Games of 2026 played before LATE_SINCE keep the model they were posted with.
+
+Field goal tries (v3.1, Dec 29 2026) are not read off the trees. The chance before the kick is
+P(make) * value after a make + P(miss) * value after a miss, both values from this same model (kick_value). The trees rated
+a try too high for leaders, so a team's own made kick could lower its chance. Applies to games from KICK_SINCE on.
 """
 import json, os, pickle, sys, pathlib
 import numpy as np, pandas as pd
@@ -35,6 +39,8 @@ LATE_FULL, LATE_START = 600, 720     # late model alone from 10:00, blended in f
 KNEEL_WP = .999                      # 2006-26: 1,553 games with a lead of 8 or less, all won
 LATE_FROM = 2006                     # first training season of the late model (the full-game model starts in 2016)
 LATE_SEASON, LATE_SINCE = 2026, "2026-12-28"
+KICK_SINCE = "2026-12-29"
+KICK_SECONDS = 4                     # a field goal try takes about 4 seconds off the clock
 SCRIM = ["pass", "run", "punt", "field_goal", "no_play", "qb_kneel", "qb_spike"]
 COLS = ["game_id", "play_id", "season", "home_team", "away_team", "posteam", "defteam", "game_half", "qtr", "down", "ydstogo",
         "yardline_100", "goal_to_go", "half_seconds_remaining", "game_seconds_remaining", "posteam_timeouts_remaining",
@@ -111,12 +117,88 @@ def predict(W, X, ns, old=None):
     return w
 
 
-def posted_before_late(p):
-    """Games already posted with the model before the late one: they keep it, so a rebuild matches what was printed."""
+def _after_kick(s, made):
+    """The snap after a field goal try, from the other team's side: a kickoff to them after a make, their ball where the
+    kick was held (their 20 at worst) after a miss."""
+    q = s.copy()
+    q["posteam"], q["defteam"] = s.defteam, s.posteam
+    q["posteam_score"], q["defteam_score"] = s.defteam_score, s.posteam_score + (3 if made else 0)
+    q["posteam_timeouts_remaining"], q["defteam_timeouts_remaining"] = s.defteam_timeouts_remaining, s.posteam_timeouts_remaining
+    for c in ("half_seconds_remaining", "game_seconds_remaining"): q[c] = (s[c] - KICK_SECONDS).clip(lower=0)
+    q["kickoff_attempt"], q["play_type"] = (1, "kickoff") if made else (0, "run")
+    q["yardline_100"] = 35.0 if made else 100 - np.maximum(s.yardline_100 + 7, 20)
+    return q.assign(down=1.0, ydstogo=10.0, goal_to_go=0, score_differential=q.posteam_score - q.defteam_score)
+
+
+def _new_half(s, receiver, pts, ot):
+    """The kickoff that opens the second half or overtime. receiver: True where the kicking team of s gets the ball."""
+    q = s.copy()
+    q["posteam"], q["defteam"] = np.where(receiver, s.posteam, s.defteam), np.where(receiver, s.defteam, s.posteam)
+    own = s.posteam_score + pts
+    q["posteam_score"], q["defteam_score"] = np.where(receiver, own, s.defteam_score), np.where(receiver, s.defteam_score, own)
+    left, tos = (600, 2) if ot else (1800, 3)
+    return q.assign(qtr=5 if ot else 3, game_half="Overtime" if ot else "Half2", game_seconds_remaining=left, half_seconds_remaining=left,
+                    posteam_timeouts_remaining=tos, defteam_timeouts_remaining=tos, kickoff_attempt=1, play_type="kickoff",
+                    down=1.0, ydstogo=10.0, goal_to_go=0, score_differential=q.posteam_score - q.defteam_score)
+
+
+def make_curve(m, cap=np.inf):
+    """House field goal model as a function of distance, flat past the curve's low point (models.py)."""
+    def f(yards):
+        d = np.minimum(yards, cap)
+        return m.predict_proba(np.c_[d, d ** 2])[:, 1]
+    return f
+
+
+def is_try(p):
+    return ((p.play_type == "field_goal") & p.down.notna()).values
+
+
+def next_score_wins(p):
+    """Overtime snaps where the defense has already had the ball, so a score that breaks a tie ends the game (every rule set
+    since 2012). p: whole games, in game order."""
+    ot = (p.qtr >= 5) & p.down.notna() & p.posteam.notna()
+    out = np.zeros(len(p), bool); had = {}
+    for i in np.flatnonzero(ot.values):
+        g, a, b = p.game_id.iat[i], p.posteam.iat[i], p.defteam.iat[i]
+        out[i] = b in had.setdefault(g, set()); had[g].add(a)
+    return out
+
+
+def kick_value(W, E, fg, s, sudden=None):
+    """Kicking team's win chance before each field goal try in s (rows of the play-by-play). fg(yards): make chance.
+    A try that ends the game is a win, a loss or an even split of who gets the ball first in overtime.
+    sudden: next_score_wins() for these rows."""
+    sudden = np.zeros(len(s), bool) if sudden is None else sudden
+    def value(q):
+        X, _, ns = _feats(q, E, W["ko_ep"])
+        return predict(W, X, ns)
+    yes, no = np.ones(len(s), bool), np.zeros(len(s), bool)
+    receives = np.where(s.posteam == s.home_team, s.home_opening_kickoff == 0, s.home_opening_kickoff == 1)
+    out = []
+    for pts in (3, 0):
+        q = _after_kick(s, pts == 3); v = 1 - value(q)
+        over = (q.half_seconds_remaining <= 0).values
+        lead = (s.posteam_score + pts - s.defteam_score).values
+        half, game = over & (s.qtr == 2).values, over & (s.qtr == 4).values
+        if half.any():
+            h = value(_new_half(s, receives, pts, False)); v = np.where(half, np.where(receives, h, 1 - h), v)
+        if (game & (lead == 0)).any():
+            v = np.where(game & (lead == 0), (value(_new_half(s, yes, pts, True)) + 1 - value(_new_half(s, no, pts, True))) / 2, v)
+        v = np.where(game & (lead != 0), (lead > 0).astype(float), v)
+        late_ot = (s.qtr >= 5).values & over                       # overtime clock out: the leader wins, a tie stays even
+        v = np.where(late_ot, np.where(lead == 0, .5, lead > 0), v)
+        out.append(np.where(sudden & (pts == 3) & (lead > 0), 1.0, v))
+    p = fg(s.yardline_100.values.astype(float) + 18)
+    return p * out[0] + (1 - p) * out[1]
+
+
+def posted_before(p, since):
+    """2026 games played before since: they were posted with an earlier version and keep it, so a rebuild matches what was printed."""
     day = p.game_date if "game_date" in p else pd.Series(np.nan, index=p.index, dtype=object)
     if day.isna().any() and (ROOT / "raw/games.csv").exists():
         day = day.astype(object).fillna(p.game_id.map(pd.read_csv(ROOT / "raw/games.csv", low_memory=False).set_index("game_id").gameday))
-    return (p.game_id.astype(str).str.startswith(f"{LATE_SEASON}_") & day.notna() & (day.astype(str) < LATE_SINCE)).values
+    return (p.game_id.astype(str).str.startswith(f"{LATE_SEASON}_") & day.notna() & (day.astype(str) < since)).values
 
 
 def label(p):
@@ -174,7 +256,7 @@ def apply(p, models=None, missing="raise", keep_posted=None):
     (FPWP_KEEP_POSTED=0) so it grades today's model on every game."""
     if keep_posted is None: keep_posted = os.environ.get("FPWP_KEEP_POSTED", "1") != "0"
     W = models or pickle.load(open(ROOT / "data/house_wp.pkl", "rb"))
-    E = pickle.load(open(ROOT / "data/house_models.pkl", "rb"))["ep"]
+    HM = pickle.load(open(ROOT / "data/house_models.pkl", "rb")); E = HM["ep"]
     # p must already be in game order (refresh.chrono)
     if p.spread_line.isna().any() and (ROOT / "raw/games.csv").exists():   # live feed builds can lack the line
         gl = pd.read_csv(ROOT / "raw/games.csv").set_index("game_id").spread_line
@@ -187,7 +269,10 @@ def apply(p, models=None, missing="raise", keep_posted=None):
     p["wp_h"] = np.nan
     if s.any():
         X, _, ns = _feats(p[s], E, W["ko_ep"])
-        p.loc[s, "wp_h"] = predict(W, X, ns, posted_before_late(p[s]) if keep_posted else None)
+        p.loc[s, "wp_h"] = predict(W, X, ns, posted_before(p[s], LATE_SINCE) if keep_posted else None)
+        k = s.values & is_try(p)
+        if keep_posted: k &= ~posted_before(p, KICK_SINCE)
+        if k.any(): p.loc[k, "wp_h"] = kick_value(W, E, make_curve(HM["fg"], HM.get("fg_cap", np.inf)), p[k], next_score_wins(p)[k])
     home = p.posteam == p.home_team
     p["home_wp_h"] = np.where(home, p.wp_h, 1 - p.wp_h)
     p.loc[~s, "home_wp_h"] = np.nan

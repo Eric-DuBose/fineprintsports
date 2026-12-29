@@ -76,6 +76,13 @@ if hp.exists():
         ok = h["brier"] <= n["brier"] + 0.005 and h["auc"] >= 0.83 and gap <= 0.08
         if not ok: fails.append(f"FP-WP {SEASON} to date: Brier {h['brier']:.4f} vs {n['brier']:.4f}, AUC {h['auc']:.3f}, calibration gap {gap:.3f}")
         out.append(f"| {SEASON} to date, saved model ({P.game_id.nunique()} games) | 2016-2025 | {h['n']:,} | {h['brier']:.4f} | {n['brier']:.4f} | {h['auc']:.3f} | {gap:.3f} | {'pass' if ok else 'FAIL'} |")
+        # a team's own made field goal must not lower its chance (Giants at Lions, Dec 28 2026: 92% to 85%)
+        w = np.where(off_home, P.home_wp_h, 1 - P.home_wp_h)
+        after = np.where(off_home, P.groupby("game_id").home_wp_h.shift(-1), 1 - P.groupby("game_id").home_wp_h.shift(-1))
+        m = ((P.field_goal_result == "made") & P.down.notna()).values & ~np.isnan(after)
+        low = int((after - w < -.01)[m].sum()); ok = low <= .01 * m.sum()
+        if not ok: fails.append(f"FP-WP: {low} of {m.sum()} made field goals lower the kicking team's chance by more than a point")
+        out += ["", f"Made field goals that lower the kicking team's own chance by more than a point: {low} of {m.sum()} (gate 1%). {'pass' if ok else 'FAIL'}."]
 out += ["", f"Kickoff expected points (state before every kickoff): {wp['ko_ep']:.3f}.", ""]
 
 # ---------- 2. Deserve to win ----------

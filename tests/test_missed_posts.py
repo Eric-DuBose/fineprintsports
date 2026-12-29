@@ -88,9 +88,10 @@ def test_one_bad_answer_from_github_is_not_an_alarm(monkeypatch):
 @pytest.fixture
 def github(monkeypatch):
     monkeypatch.setenv("GITHUB_REPOSITORY", "o/r"); monkeypatch.setenv("GITHUB_REPOSITORY_OWNER", "Eric-DuBose")
-    sent, state = [], {"issues": []}
+    sent, state = [], {"issues": [], "pulls": []}
     def call(path, *args, body=None):
         if path.startswith("issues?"): return state["issues"]
+        if path.startswith("pulls?"): return state["pulls"]
         sent.append((path, body))
     return call, sent, state
 
@@ -107,6 +108,20 @@ def test_the_alert_names_eric_and_speaks_once_per_problem(github):
     state["issues"][0]["body"] = "- HELD: a\r\n- MISSING: b\r\n\r\n@Eric-DuBose"; sent.clear()
     assert alert.tell(["- MISSING: b"], call) == "no new line, no message" and len(sent) == 1   # the list shrinks quietly
     sent.clear(); assert alert.tell([], call) == "closed" and sent[-1][1] == {"state": "closed"}
+
+
+def test_each_new_problem_also_wakes_claude_in_the_project(github):
+    call, sent, state = github; told = lambda: [b["body"] for p, b in sent if p == "issues/40/comments"]
+    state["pulls"] = [{"title": "Something else", "number": 39}, {"title": alert.RELAY, "number": 40}]
+    alert.tell(["- HELD: a"], call); assert told() == ["- HELD: a"]
+    state["issues"] = [{"title": alert.TITLE, "number": 7, "body": "- HELD: a\n\n@Eric-DuBose"}]; sent.clear()
+    alert.tell(["- HELD: a"], call); assert told() == []
+    alert.tell(["- HELD: a", "- MISSING: b"], call); assert told() == ["- MISSING: b"]
+    def down(path, *a, **k):
+        if path.startswith("pulls?"): raise RuntimeError("503")
+        return call(path, *a, **k)
+    state["issues"] = []; assert alert.tell(["- HELD: c"], down) == "opened"   # the GitHub issue never depends on it
+    assert FLOWS["post-watch.yml"]["permissions"]["pull-requests"] == "write"
 
 
 def runs(**by_file):

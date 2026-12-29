@@ -9,6 +9,7 @@ line that was not there before, so a long outage is one message and not one ever
 import datetime as dt, json, os, pathlib, subprocess, sys, tempfile
 
 TITLE = "Posts at risk or missing"
+RELAY = "Post alerts (keep open, do not merge)"   # a standing pull request: a comment on it wakes the Claude thread that watches it, which tells Eric in the project
 # Workflow file: how many failed runs in a row before it is reported. The ones that run every few minutes try again by themselves,
 # and a post they hold is reported by social/watch.py at once.
 WORKFLOWS = {"post.yml": 1, "nba-post.yml": 1, "daily-graphics.yml": 1, "nfl-cards.yml": 1, "nfl-scorecard.yml": 1, "nba-daily.yml": 1,
@@ -49,6 +50,16 @@ def failing(now, call=gh):
     return out
 
 
+def relay(text, call=gh):
+    """The same news on the standing pull request. The GitHub issue is already written, so a failure here is only a warning."""
+    try:
+        pr = next((p["number"] for p in call("pulls?state=open&per_page=100") if p["title"] == RELAY), None)
+        if pr is None: print(f'::warning::no open pull request titled "{RELAY}", so Claude was not told; the GitHub issue still was'); return
+        call(f"issues/{pr}/comments", body={"body": text})
+    except Exception as e:  # noqa: BLE001
+        print(f"::warning::Claude was not told ({type(e).__name__}: {str(e)[:150]}); the GitHub issue still was")
+
+
 def tell(lines, call=gh):
     """Open, update or close the issue. Returns what it did."""
     owner = os.environ["GITHUB_REPOSITORY_OWNER"]
@@ -57,14 +68,14 @@ def tell(lines, call=gh):
     if not lines:
         if not issue: return "nothing to report"
         call(f"issues/{n}/comments", body={"body": "All clear: everything due is out."})
-        call(f"issues/{n}", "-X", "PATCH", body={"state": "closed"}); return "closed"
+        call(f"issues/{n}", "-X", "PATCH", body={"state": "closed"}); relay("All clear: everything due is out.", call); return "closed"
     body = "\n".join(lines) + f"\n\n@{owner}"
     if not issue:
-        call("issues", body={"title": TITLE, "body": body, "assignees": [owner]}); return "opened"
+        call("issues", body={"title": TITLE, "body": body, "assignees": [owner]}); relay("\n".join(lines), call); return "opened"
     old = (issue["body"] or "").replace("\r", "").split("\n"); new = [x for x in lines if x not in old]
     if [x for x in old if x.startswith("- ")] != lines: call(f"issues/{n}", "-X", "PATCH", body={"body": body})
     if not new: return "no new line, no message"
-    call(f"issues/{n}/comments", body={"body": "\n".join(new) + f"\n\n@{owner}"}); return "commented"
+    call(f"issues/{n}/comments", body={"body": "\n".join(new) + f"\n\n@{owner}"}); relay("\n".join(new), call); return "commented"
 
 
 def main():

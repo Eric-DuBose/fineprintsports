@@ -95,7 +95,9 @@ set (social/hook.py); NFL copy (standings, preview, recaps) uses claude-opus-5-6
 - **Post watch** (`social/watch.py`, every 15 minutes, and the moment a posting workflow fails): checks every scheduled post against what
   went out. From 9:20 AM ET (NBA from 8:30) it also reports a daily graphic that was not built, hours before it is due.
 - **The alert** (`social/alert.py`): one GitHub issue, "Posts at risk or missing", assigned to Eric and naming him, so GitHub can send it to his
-  phone and email. A comment goes out only for a new problem. It also lists a posting workflow whose latest run failed.
+  phone and email. A comment goes out only for a new problem.
+  The same line goes on the standing pull request "Post alerts (keep open, do not merge)", which wakes the Claude thread that tells Eric in the
+  project. Closing or renaming that pull request cuts this off. It also lists a posting workflow whose latest run failed.
 - **Pages that run off the bottom:** measured when they are drawn, not when they post. `visual/fit.py` (NBA and NFL standings, the NFL schedule,
   the Scorecard) draws a long page up to 10% smaller; the Tonight pages turn a full card into a row. A page that still can't fit is not saved.
 - **Held NFL recaps:** `nfl/live.py recheck` looks again the next morning on corrected data (`nfl-recheck.yml`). One that passes waits for

@@ -156,6 +156,14 @@ def caption(D):
     return f"{head}\n\n{s}\n\n{tags}", s, head
 
 
+def league(D, games=GAMES):
+    """What the four cards say about the league, for social/league_check.py: both records and streaks, the kickoff, the starters."""
+    import league_block as LB, weekly as W
+    g = W.load(games); r = g[g.game_id == D["game_id"]]; x = next(r.itertuples())
+    qb = {t: (D["new_qb"][t][0] if t in D.get("new_qb", {}) else n) for t, n in ((x.away_team, x.away_qb_name), (x.home_team, x.home_qb_name))}
+    return LB.block(g, [D["away"], D["home"]], streaks=True, games=r, qbs=qb)
+
+
 def build(gid, out=OUT, check=True):
     from PIL import Image
     from visual.cards import render
@@ -170,7 +178,8 @@ def build(gid, out=OUT, check=True):
     for p in pngs:
         if Image.open(p).size != (1080, 1440): sys.exit(f"HELD: {p.name} is the wrong size")
     f.write_text(json.dumps({"text": text, "alt": C[0][1], "png": pngs[0].name, "more": [[p.name, x] for p, (_, x) in zip(pngs[1:], C[1:])], "headline": head, "plain": plain,
-                             "facts": {"rules": "Never change a score, a percent, or which result (win or loss) a percent goes with.", **D}}, indent=1, ensure_ascii=False) + "\n")
+                             "facts": {"rules": "Never change a score, a percent, or which result (win or loss) a percent goes with.", **D},
+                             "league": league(D)}, indent=1, ensure_ascii=False) + "\n")
     print(text)
 
 

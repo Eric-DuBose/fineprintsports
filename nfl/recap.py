@@ -1237,6 +1237,15 @@ async def shot():
         print(GID, "overlap px:", round(ov, 1), "tiers", TIERS.index(t))
         await pg.screenshot(path=str(OUT) + ".png"); await b.close()
 if not _os.environ.get("NO_RENDER"): asyncio.run(shot())   # NO_RENDER=1: models + QC only (season sweeps)
+
+def streak_now(t):
+    """"W3": the run this game extended or started."""
+    n = 0
+    for r in reversed(RES[t]):
+        if r[0] != RES[t][-1][0]: break
+        n += 1
+    return f"{RES[t][-1][0]}{n}"
+
 # facts dump for story writing
 facts = {**({"tie": True, "ties": TIES} if TIE else {}), "win": WIN, "lose": LOSE, "score": SC, "pre_w": pre_w, "upset_rank": upset_rank, "min_w": min_w, "colors": COL,
          "hero_auto": hero[:6], "turning": [(s[0], s[1], round(s[2], 3), s[3]) for s in steps], "tp_title": tp_title, "tp_cap": tp_cap,
@@ -1245,7 +1254,10 @@ facts = {**({"tie": True, "ties": TIES} if TIE else {}), "win": WIN, "lose": LOS
          "best_in_loss": (best_loss["name"], best_loss.team, best_loss.wpa, best_loss.epa) if best_loss is not None else None,
          "ctx": CT, "ann": [(int(r.play_id), r.qtr, r.time, round(r.hwpa, 3), r.desc[:100]) for r in chosen],
          "top_players": PLY.sort_values("imp", ascending=False)[["name", "team", "pos", "epa", "wpa", "imp"]].head(8).round(3).values.tolist(),
-         "records": {t: rec(t) for t in (HOME, AWAY)}, "streaks": {t: streak_before(t) for t in (HOME, AWAY)}}
+         "records": {t: rec(t) for t in (HOME, AWAY)}, "streaks": {t: streak_before(t) for t in (HOME, AWAY)},
+         # for social/league_check.py: the final, both records and streaks counting this game, the starting quarterbacks as charted
+         "league": {"rows": {t: rec(t) for t in (HOME, AWAY)}, "streaks": {t: streak_now(t) for t in (HOME, AWAY)},
+                    "finals": [[AWAY, int(AS), HOME, int(HS), str(gm.gameday)]], "qbs": {t: str(qb[t]["name"]) for t in TEAMS2}}}
 import qc as QC
 _words = json.dumps([hero[:6], tp_cap, [s[1] for s in steps], STORY], default=str, ensure_ascii=False)
 _fum = [(fumbler(r)[0], getattr(r, "fumbled_1_team", None)) for r in kp.itertuples() if r.fumble_lost == 1 and r.interception != 1]

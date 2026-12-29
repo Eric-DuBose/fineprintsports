@@ -9,6 +9,9 @@ on:
       window:
         description: "Kickoff of the window, HH:MM ET today (13:00, 16:05, 20:15). Blank: the latest one that has started"
         default: ""
+      facts:
+        description: "Instead of the picture: print ESPN's scoreboard for these dates (YYYYMMDD, spaces between) and its standings"
+        default: ""
   pull_request:
     paths: ["nfl/live_picture.py", "tests/test_nfl_live_picture.py", ".github/workflows/nfl-live-picture.yml"]
 
@@ -31,5 +34,29 @@ jobs:
         run: |
           mkdir -p nfl/raw
           curl -fsSL --retry 3 --retry-all-errors -o nfl/raw/games.csv https://github.com/nflverse/nfldata/raw/master/data/games.csv
+      - name: League facts from ESPN (scoreboard and standings), for checking a post by hand
+        if: inputs.facts != ''
+        env:
+          DATES: ${{ inputs.facts }}
+        run: |
+          python - <<'PY'
+          import json, os, urllib.request
+          def get(u):
+              return json.load(urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"}), timeout=30))
+          for d in os.environ["DATES"].split():
+              for e in get(f"https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates={d}&limit=100").get("events", []):
+                  c = e["competitions"][0]; row = {"date": e["date"], "status": c["status"]["type"]["name"], "detail": c["status"]["type"].get("shortDetail")}
+                  for x in c["competitors"]:
+                      row[x["homeAway"]] = {"team": x["team"]["abbreviation"], "score": x.get("score"), "records": {r.get("name"): r.get("summary") for r in x.get("records") or []},
+                                            "leaders": {l.get("name"): (l["leaders"][0]["athlete"]["displayName"], l["leaders"][0].get("displayValue")) for l in x.get("leaders") or [] if l.get("leaders")}}
+                  row["leaders"] = {l.get("name"): (l["leaders"][0]["athlete"]["displayName"], l["leaders"][0].get("displayValue")) for l in c.get("leaders") or [] if l.get("leaders")}
+                  print("GAME " + json.dumps(row))
+          def walk(n, path=""):
+              for e in (n.get("standings") or {}).get("entries", []) or []:
+                  print("TEAM " + json.dumps({"team": e["team"]["abbreviation"], "group": path, **{s.get("name") or s.get("type"): s.get("displayValue") for s in e.get("stats", [])}}))
+              for c in n.get("children", []) or []: walk(c, (path + " / " + c.get("name", "")).strip(" /"))
+          walk(get("https://site.api.espn.com/apis/v2/sports/football/nfl/standings"))
+          PY
       - name: The picture if every score holds
+        if: inputs.facts == ''
         run: python nfl/live_picture.py --json ${WINDOW:+--window "$WINDOW"}

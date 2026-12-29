@@ -400,8 +400,12 @@ def replay_curve(w=476, h=142):
     x = X_(min(act_w, lim)); y = float(np.interp(min(act_w, lim), [m for *_, m in pt], [b for _, b, _ in pt]))
     ht = lambda lo, hi: min(b for a, b, _ in pt if lo <= a <= hi)      # the curve's highest point under a label there
     near = x > 100 and (x + 100 > w - 6 or ht(x - 95, x - 8) >= ht(x + 8, x + 95))      # the label goes on the side where the curve is lower
+    side = lambda t: 11 * (len(NICK[t]) + 5)      # room the "◀ RAPTORS BY" and "PELICANS BY ▶" labels take in the top corners
+    ly = lambda n: min(y - 6, (ht(x - 105, x - 8) if n else ht(x + 8, x + 105)) - 7)      # above the curve wherever the label sits
+    if near and ly(True) < 36 and x - 105 < side(WIN): near = False      # never on top of the corner label (TOR 108, NO 95, Dec 28)
+    elif not near and ly(False) < 36 and x + 105 > w - side(LOSE): near = True
     out.append(f'<line x1="{x:.1f}" x2="{x:.1f}" y1="{y-10:.1f}" y2="{base}" stroke="{ACCENT}" stroke-width="3"/><circle cx="{x:.1f}" cy="{y-10:.1f}" r="4.5" fill="{ACCENT}"/>')
-    out.append(f'<text x="{x + (-9 if near else 9):.1f}" y="{y-6:.1f}" text-anchor="{"end" if near else "start"}" class="lowl" fill="{ACCENT}">Final: by {act_w}</text>')
+    out.append(f'<text x="{x + (-9 if near else 9):.1f}" y="{ly(near):.1f}" text-anchor="{"end" if near else "start"}" class="lowl" fill="{ACCENT}">Final: by {act_w}</text>')
     return f'<svg width="{w}" height="{h}" viewBox="0 0 {w} {h}" style="display:block">{"".join(out)}</svg>'
 
 # ---------------------------------------------------------------- the rotation: who played when, starters one by one, bench as a group
@@ -506,6 +510,8 @@ head = f'<span style="color:{COL[WIN]}"><i>{team_logo_em("nba", ESPN_ABBR.get(WI
 
 rot_head = f' <span class="rh2">{rot_note}</span>'
 luck_txt = f"bigger than in {min(99, 100*(1-p_luck)):.0f}% of games" if p_luck < .5 else f"smaller than in {min(99, 100*p_luck):.0f}% of games"
+SWING = (f"<b>{abs(luck_g):.0f}-point</b> shooting swing to the {NICK[WIN] if luck_g > 0 else NICK[LOSE]}, {luck_txt}" if round(abs(luck_g)) else
+         "<b>No shooting swing:</b> the final margin matches the expected one")
 def edge_table():
     """The two teams' scoring chances side by side, the better number in heavy type."""
     cols = [("SHOTS", "fga", 1), ("FREE THROWS", "fta", 1), ("OFF. REBOUNDS", "orb", 1), ("TURNOVERS", "tov", -1)]
@@ -589,7 +595,7 @@ svg text.num{{font:800 11px Inter;fill:{PAPER}}} svg text.lowl{{font:800 12px In
   <div class="dt">{dtw_line()[0]}<div>{dtw_line()[1]}</div></div>
   {replay_curve()}
   <table class="ex" style="table-layout:fixed;margin-top:8px"><tr><th style="width:120px"></th><th>EXPECTED</th><th>FINAL</th><th>FG%</th><th>EXP. FG%</th></tr>{exrow(WIN)}{exrow(LOSE)}</table>
-  <div class="lk1"><b>{abs(luck_g):.0f}-point</b> shooting swing to the {NICK[WIN] if luck_g > 0 else NICK[LOSE]}, {luck_txt}</div></div>
+  <div class="lk1">{SWING}</div></div>
 </div>
 <div class="sec"><div class="sh"><h2>HOW RARE<span class="rh2">{rare_head()}</span></h2><span>Rank among {RR['n']} games this season · red = top 10%</span></div>
  <div class="rp">{rare_panel()}</div></div>

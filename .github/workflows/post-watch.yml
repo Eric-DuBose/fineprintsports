@@ -19,6 +19,7 @@ on:
 permissions:
   contents: read
   issues: write
+  pull-requests: write   # to comment on the alerts page
   actions: read   # which posting workflows failed
 env:   # a stalled download from GitHub is dropped after 30 seconds and tried again (Dec 27 and 28 2026: two runs hung until their time limit)
   GIT_HTTP_LOW_SPEED_LIMIT: "1000"

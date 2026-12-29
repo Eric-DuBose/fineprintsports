@@ -19,14 +19,14 @@ from wp_review import fit_ep  # noqa: E402
 from wp_late import ll, paired  # noqa: E402
 
 SEASONS = range(2019, 2027)
-COLS = W.COLS + ["touchdown", "td_team", "field_goal_attempt", "field_goal_result", "kick_distance"]
+COLS = W.COLS + ["touchdown", "td_team"]
 
 
 def make_model(p):
     f = p[(p.field_goal_attempt == 1) & p.kick_distance.notna()]
     m = LogisticRegression().fit(np.c_[f.kick_distance, f.kick_distance ** 2], (f.field_goal_result == "made").astype(int))
     b1, b2 = m.coef_[0]
-    return W.make_curve(m, float(-b1 / (2 * b2)) if b2 > 0 else np.inf)
+    return W.make_curve(m, float(-b1 / (2 * b2)) if b2 > 0 else np.inf, W.long_curve(p))
 
 
 def one(test):
@@ -38,8 +38,8 @@ def one(test):
     p = P[test]; rows = W.state_rows(p); s = p[rows]
     X, _, ns = W._feats(s, E, ko); v3 = W.predict(m, X, ns); new = v3.copy(); k = W.is_try(s)
     new[k] = W.kick_value(m, E, fg, s[k], W.next_score_wins(p)[rows.values][k])
-    keep = ["game_id", "play_id", "qtr", "posteam", "game_seconds_remaining", "yardline_100", "down", "touchdown", "td_team", "field_goal_result"]
-    d = s[keep].assign(gid=s.game_id, season=test, sd=X.sd.values, y=W.label(s), pub=s.vegas_wp, v3=v3, new=new, tried=k)
+    keep = ["game_id", "play_id", "qtr", "posteam", "game_seconds_remaining", "yardline_100", "down", "kick_distance", "touchdown", "td_team", "field_goal_result"]
+    d = s[keep].assign(gid=s.game_id, season=test, sd=X.sd.values, y=W.label(s), pub=s.vegas_wp, v3=v3, new=new, tried=k, make=fg(s.yardline_100.fillna(75).values + 18.0))
     n = d.groupby("gid").shift(-1); same = n.posteam == d.posteam
     for c in ("v3", "new", "sd"): d["next_" + c] = np.where(same, n[c], (1 if c != "sd" else 0) - n[c])
     return d
@@ -59,6 +59,11 @@ def main():
         print(n, json.dumps(out[n]))
     x = G[G.tried]; out["tries by season"] = {int(s): paired(x[x.season == s], "new", "v3", rng) for s in SEASONS}
     print("by season", out["tries by season"])
+    for lo, hi in ((0, 54), (55, 59), (60, 62), (63, 80)):
+        x = A[A.tried & (A.yardline_100 + 18).between(lo, hi)]
+        out[f"make chance, {lo} to {hi} yards"] = {"tries": len(x), "said": float(x.make.mean()), "made": float((x.field_goal_result == "made").mean())}
+        print(lo, hi, out[f"make chance, {lo} to {hi} yards"])
+        x = x[x.y.notna() & x["pub"].notna()]; print("   new minus v3", paired(x, "new", "v3", rng))
     B = A[A.next_new.notna()]; made = B.field_goal_result == "made"
     td = (B.touchdown == 1) & (B.td_team == B.posteam) & (B.next_sd - B.sd >= 7)
     for n, m in (("made field goals", made), ("touchdowns worth 7 or 8", td)):

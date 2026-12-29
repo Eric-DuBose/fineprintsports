@@ -113,6 +113,20 @@ def test_overtime_kick_that_ends_the_game():
     assert W.next_score_wins(p).tolist() == [False, False, True, True]
 
 
+def test_long_kicks_only_get_harder():
+    from sklearn.linear_model import LogisticRegression
+    d = np.repeat([25, 35, 45, 50, 55, 60, 65], 40); made = np.concatenate([np.arange(40) < n for n in (39, 37, 32, 28, 26, 24, 24)])
+    house = LogisticRegression(max_iter=1000).fit(np.c_[d, d ** 2], made)
+    f = W.make_curve(house, 60, long=(6.0, -.1))
+    got = f(np.array([40., 54., 55., 63., 68., 75.]))
+    assert got[:2] == pytest.approx(W.make_curve(house, 60)(np.array([40., 54.])))   # short kicks: the house curve
+    assert got[4] == pytest.approx(1 / (1 + np.exp(.8))) and (np.diff(got[2:]) < 0).all()
+
+
+def test_missing_scores_keep_the_lead():
+    assert value([kick(posteam_score=np.nan, defteam_score=np.nan)]) == pytest.approx(value([kick()]))
+
+
 def test_only_field_goal_tries_are_priced():
     p = pd.DataFrame([kick(), kick(play_type="run"), kick(play_type="punt"), kick(down=np.nan)])
     assert W.is_try(p).tolist() == [True, False, False, False]

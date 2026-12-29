@@ -83,6 +83,9 @@ if hp.exists():
             m = ((P.field_goal_result == "made") & P.down.notna()).values & ~np.isnan(after)
             low = int((after - w < -.01)[m].sum()); ok = low <= .01 * m.sum()
             if not ok: fails.append(f"FP-WP: {low} of {m.sum()} made field goals lower the kicking team's chance by more than a point")
+            hm = pd.read_pickle(DATA / "house_models.pkl"); far = P[wp_model.is_try(P) & (P.yardline_100 >= 45).values]   # reported, not graded
+            said = wp_model.make_curve(hm["fg"], hm["fg_cap"], pd.read_pickle(DATA / "house_wp.pkl")["fg_long"])(far.yardline_100.values + 18.0)
+            out += ["", f"Kicks of 63 yards or more this season: made {int((far.field_goal_result == 'made').sum())} of {len(far)}, model expected {said.sum():.1f}."]
             out += ["", f"Made field goals that lower the kicking team's own chance by more than a point: {low} of {m.sum()} (gate 1%). {'pass' if ok else 'FAIL'}."]
 out += ["", f"Kickoff expected points (state before every kickoff): {wp['ko_ep']:.3f}.", ""]
 

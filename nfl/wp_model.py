@@ -28,6 +28,7 @@ a try too high for leaders, so a team's own made kick could lower its chance. Ap
 import json, os, pickle, sys, pathlib
 import numpy as np, pandas as pd
 from sklearn.ensemble import HistGradientBoostingClassifier
+from sklearn.linear_model import LogisticRegression
 
 ROOT = pathlib.Path(__file__).resolve().parent
 VAL = np.array([7, 3, 2, 0, -2, -3, -7])
@@ -40,12 +41,13 @@ KNEEL_WP = .999                      # 2006-26: 1,553 games with a lead of 8 or 
 LATE_FROM = 2006                     # first training season of the late model (the full-game model starts in 2016)
 LATE_SEASON, LATE_SINCE = 2026, "2026-12-28"
 KICK_SINCE = "2026-12-29"
+LONG_KICK = 60                       # from here the make chance is the lower of the house curve and long_curve()
 KICK_SECONDS = 4                     # a field goal try takes about 4 seconds off the clock
 SCRIM = ["pass", "run", "punt", "field_goal", "no_play", "qb_kneel", "qb_spike"]
 COLS = ["game_id", "play_id", "season", "home_team", "away_team", "posteam", "defteam", "game_half", "qtr", "down", "ydstogo",
         "yardline_100", "goal_to_go", "half_seconds_remaining", "game_seconds_remaining", "posteam_timeouts_remaining",
         "defteam_timeouts_remaining", "play_type", "score_differential", "posteam_score", "defteam_score", "spread_line", "home_opening_kickoff",
-        "kickoff_attempt", "game_date", "home_score", "away_score", "result", "vegas_wp", "vegas_home_wp", "desc"]
+        "kickoff_attempt", "game_date", "home_score", "away_score", "result", "vegas_wp", "vegas_home_wp", "desc", "field_goal_attempt", "field_goal_result", "kick_distance"]
 
 
 def state_rows(p):
@@ -142,11 +144,22 @@ def _new_half(s, receiver, pts, ot):
                     down=1.0, ydstogo=10.0, goal_to_go=0, score_differential=q.posteam_score - q.defteam_score)
 
 
-def make_curve(m, cap=np.inf):
-    """House field goal model as a function of distance, flat past the curve's low point (models.py)."""
+def long_curve(p):
+    """(intercept, slope) of a make chance that only falls with distance. The house curve flattens near 50% past 63 yards,
+    where kickers made 12 of 41 (2019-26)."""
+    f = p[(p.field_goal_attempt == 1) & p.kick_distance.notna()]
+    m = LogisticRegression().fit(f[["kick_distance"]].values, (f.field_goal_result == "made").astype(int))
+    return float(m.intercept_[0]), float(m.coef_[0, 0])
+
+
+def make_curve(m, cap=np.inf, long=None):
+    """Make chance by distance: the house field goal model, flat past its low point (models.py); from LONG_KICK yards the
+    lower of that and long, long_curve()'s pair."""
     def f(yards):
         d = np.minimum(yards, cap)
-        return m.predict_proba(np.c_[d, d ** 2])[:, 1]
+        p = m.predict_proba(np.c_[d, d ** 2])[:, 1]
+        if long is None: return p
+        return np.where(np.asarray(yards) >= LONG_KICK, np.minimum(p, 1 / (1 + np.exp(-(long[0] + long[1] * np.asarray(yards))))), p)
     return f
 
 
@@ -170,6 +183,9 @@ def kick_value(W, E, fg, s, sudden=None):
     A try that ends the game is a win, a loss or an even split of who gets the ball first in overtime.
     sudden: next_score_wins() for these rows."""
     sudden = np.zeros(len(s), bool) if sudden is None else sudden
+    if s.posteam_score.isna().any() or s.defteam_score.isna().any():   # keep the lead when a feed leaves the scores out
+        gone = s.posteam_score.isna() | s.defteam_score.isna()
+        s = s.assign(posteam_score=s.posteam_score.where(~gone, s.score_differential), defteam_score=s.defteam_score.where(~gone, 0))
     def value(q):
         X, _, ns = _feats(q, E, W["ko_ep"])
         return predict(W, X, ns)
@@ -272,7 +288,7 @@ def apply(p, models=None, missing="raise", keep_posted=None):
         p.loc[s, "wp_h"] = predict(W, X, ns, posted_before(p[s], LATE_SINCE) if keep_posted else None)
         k = s.values & is_try(p)
         if keep_posted: k &= ~posted_before(p, KICK_SINCE)
-        if k.any(): p.loc[k, "wp_h"] = kick_value(W, E, make_curve(HM["fg"], HM.get("fg_cap", np.inf)), p[k], next_score_wins(p)[k])
+        if k.any(): p.loc[k, "wp_h"] = kick_value(W, E, make_curve(HM["fg"], HM.get("fg_cap", np.inf), W.get("fg_long")), p[k], next_score_wins(p)[k])
     home = p.posteam == p.home_team
     p["home_wp_h"] = np.where(home, p.wp_h, 1 - p.wp_h)
     p.loc[~s, "home_wp_h"] = np.nan
@@ -309,7 +325,8 @@ def train():
         T = pd.concat([P[y] for y in tr]); ko_ep = kickoff_ep(T, E)
         m = fit(T, E, ko_ep)
         s = P[test][state_rows(P[test])]
-        W = {"wp": m, "late": fit_late(pd.concat([P[y] for y in range(LATE_FROM, test)]), E, ko_ep), "ko_ep": ko_ep, "feats": FEATS}
+        W = {"wp": m, "late": fit_late(pd.concat([P[y] for y in range(LATE_FROM, test)]), E, ko_ep), "ko_ep": ko_ep, "feats": FEATS,
+             "fg_long": long_curve(pd.concat([P[y] for y in range(test - 4, test)]))}
         X, _, ns = _feats(s, E, ko_ep); y = label(s); ok = ~np.isnan(y) & s.vegas_wp.notna().values
         house = predict(W, X[ok], ns[ok])
         out[str(test)] = {"house": metrics(y[ok], house), "nflverse_vegas": metrics(y[ok], s.vegas_wp.values[ok]),

@@ -18,7 +18,7 @@ Format:
 
 ---
 
-## 2026-12-29 · NFL win probability (FP-WP, model 23) v3 -> v3.1 · PR #PRNUM
+## 2026-12-29 · NFL win probability (FP-WP, model 23) v3 -> v3.1 · PR 329
 - Change: the chance before a field goal try is now the make chance times the value after a make, plus the miss chance times the value after a miss, both from the same model. Kicks of 60 yards or more use a make chance that keeps falling. No model was refit.
 - Why: Giants at Lions (Dec 28). The recap printed the Lions' own made field goal as 92% to 85%. The snap before the kick was rated too high, in every version so far.
 - Evidence: log loss on field goal tries, 2019-26, .4852 -> .4798, gain .0054 [.0029, .0080]; last 10:00 .3237 -> .3113, gain .0124 [.0053, .0191]. Made kicks that lower the kicker's own chance by over a point: 1,851 -> 17 of 7,139. The scope and the 60-yard threshold were settled on these same seasons. Script: nfl/review/wp_kicks.py. Model Reviewer: pass with conditions.

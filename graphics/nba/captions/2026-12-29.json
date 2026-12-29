@@ -1,0 +1,45 @@
+{
+ "nba-standings": {
+  "text": "NBA standings through Dec 28\n\nBoston has won 12 straight and is 10-0 over its last 10, the hottest team in the league. San Antonio leads the West.\n\n#FinePrintSports #NBA #DifferentHere #PorVida",
+  "alt": "The Fine Print NBA standings through Dec 28: both conferences with record, win percentage, games back, points for and against, differential, last 10, streak, wins above or below what the margin predicts, and projected wins. Play-in seeds 7 to 10 are shaded gold, teams outside are gray. Boston lead the East at 24-8; San Antonio lead the West at 28-6.",
+  "png": "standings/nba_standings_2026-12-29.png",
+  "headline": "NBA standings through Dec 28",
+  "facts": {
+   "east_leader": [
+    "Celtics",
+    "24-8"
+   ],
+   "west_leader": [
+    "Spurs",
+    "28-6"
+   ],
+   "hottest": [
+    "Celtics",
+    "24-8",
+    "W12",
+    "10-0"
+   ]
+  },
+  "plain": "The Celtics (24-8) lead the East and the Spurs (28-6) lead the West. The Celtics (24-8) have won 12 straight, the best run in the league right now."
+ },
+ "nba-tonight": {
+  "text": "NBA tonight: 9 games, Tuesday Dec 29\n\nThe Spurs have the best record in the West at 28-6. They visit the Grizzlies (22-12) at 8:00 ET.\n\n#FinePrintSports #NBA #PorVida #GrindCity",
+  "alt": "The Fine Print NBA schedule for Tuesday, Dec 29: 9 games with tip times (ET), records and seeds. Each featured game lists both teams' season numbers, their rank among the 30 teams, and a last-10 trend arrow, with a one-line modeled winner and projected score. Game of the Night: San Antonio at Memphis.",
+  "png": "tonight/nba_tonight_2026-12-29.png",
+  "headline": "NBA tonight: 9 games, Tuesday Dec 29",
+  "facts": {
+   "games": 9,
+   "game_of_the_night": [
+    "Spurs",
+    "28-6",
+    "Grizzlies",
+    "22-12",
+    "8:00 ET"
+   ],
+   "why": [
+    "The Spurs have the best record in the West."
+   ]
+  },
+  "plain": "Game of the Night: the Spurs (28-6) at the Grizzlies (22-12), 8:00 ET. The Spurs have the best record in the West."
+ }
+}

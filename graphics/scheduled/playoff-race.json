@@ -1,0 +1,246 @@
+{
+ "at": "2026-12-29T09:35:00-05:00",
+ "png": "playoff-race-one.png",
+ "more": [
+  [
+   "playoff-race-both.png",
+   "The Fine Print: Win both and they’re in. One win might be enough too. Steelers, 8-6-1, at Titans Sunday, then at Ravens, 85% to get in. Win one: In, unless the Browns and Patriots both win out. Giants, 8-6-1, at Cowboys Sunday, then vs. Eagles, 81% to get in. Win one: In, with one Commanders loss. Patriots, 8-7, vs. Broncos Sunday, then vs. Dolphins, 81% to get in. Win one: In, unless the Browns win both and the Steelers win again. All three can still get in at 0-2. Our model's odds, ties not included."
+  ],
+  [
+   "playoff-race-might.png",
+   "The Fine Print: Winning both might not do it. They could win twice and still miss. Browns, 8-7, vs. Colts Sunday, then at Bengals, 35% to get in. Win both: In, almost every time. Win one: In, if the Patriots or Steelers lose both. Lose both: Out. Commanders, 7-7-1, at Jaguars Saturday, then vs. Cowboys, 19% to get in. Win both: In, with one Giants loss. Win one: In, if the Giants lose both. Lose both: Out. Our model's odds, ties not included."
+  ],
+  [
+   "playoff-race-all.png",
+   "The Fine Print: They need everything to go right. Every line has to happen. Rams, 8-7, at Buccaneers Sunday, then vs. Seahawks, 4% to get in. 1: Rams win both. 2: Vikings lose both. 3: Seahawks beat the Panthers. Packers, 8-7, vs. Texans Monday, then vs. Lions, 4% to get in. 1: Packers win both. 2: Seahawks lose both. Our model's odds, ties not included."
+  ]
+ ],
+ "text": "Eleven teams are playing for the last seven playoff spots. One more win puts the Chiefs, Bengals, Vikings or Seahawks in. For the Giants and Commanders, it's win the NFC East or miss out.\n\n#NFL",
+ "league_tags": [
+  "NFL",
+  "DawgPound",
+  "HereWeGo",
+  "ForeverNE",
+  "TogetherBlue",
+  "RaiseHail",
+  "ChiefsKingdom",
+  "RuleTheJungle",
+  "Skol",
+  "Seahawks",
+  "RamsHouse",
+  "GoPackGo"
+ ],
+ "cta": "Odds from our model. Ties not included.",
+ "headline": "Eleven teams, seven playoff spots",
+ "alt": "The Fine Print: Win once and they’re in. Four teams have two games left to get one win. Chiefs, 10-5, at Chargers Saturday, then vs. Raiders, >99% to get in. Bengals, 10-5, vs. Ravens Thursday, then vs. Browns, >99% to get in. Vikings, 10-5, at Jets Sunday, then vs. Bears, 96% to get in. Seahawks, 10-5, at Panthers Sunday, then at Rams, 96% to get in. All four can still get in at 0-2. Our model's odds, ties not included.",
+ "approved": "Eric, Dec 29 2026, 1:04 AM ET: post these four images as one post at 9:35 AM ET.",
+ "facts": {
+  "images": "One post with 4 images; each alt text says what its image shows.",
+  "teams": {
+   "Giants": {
+    "record": "8-6-1",
+    "seed_now": 4,
+    "playoff_chance": "81%"
+   },
+   "Commanders": {
+    "record": "7-7-1",
+    "seed_now": 10,
+    "playoff_chance": "19%"
+   },
+   "Vikings": {
+    "record": "10-5",
+    "seed_now": 6,
+    "playoff_chance": "96%"
+   },
+   "Seahawks": {
+    "record": "10-5",
+    "seed_now": 7,
+    "playoff_chance": "96%"
+   },
+   "Rams": {
+    "record": "8-7",
+    "seed_now": 8,
+    "playoff_chance": "4%"
+   },
+   "Packers": {
+    "record": "8-7",
+    "seed_now": 9,
+    "playoff_chance": "4%"
+   },
+   "Steelers": {
+    "record": "8-6-1",
+    "seed_now": 6,
+    "playoff_chance": "85%"
+   },
+   "Patriots": {
+    "record": "8-7",
+    "seed_now": 7,
+    "playoff_chance": "81%"
+   },
+   "Browns": {
+    "record": "8-7",
+    "seed_now": 8,
+    "playoff_chance": "35%"
+   },
+   "Chiefs": {
+    "record": "10-5",
+    "seed_now": 5,
+    "playoff_chance": ">99%"
+   },
+   "Bengals": {
+    "record": "10-5",
+    "seed_now": 4,
+    "playoff_chance": ">99%"
+   }
+  },
+  "spots": "The 11 chances add to exactly 7, so these teams fill the last 7 spots (3 NFC, 4 AFC). The other 7 have clinched.",
+  "one_win": "Chiefs, Bengals, Vikings and Seahawks: one win in either remaining game gets them in, whatever else happens.",
+  "nfc_east": "Giants or Commanders: only the division winner makes the playoffs.",
+  "note": "IN and OUT lines checked with two separate tiebreaker programs; ties not included. Late December: these are real clinching paths.",
+  "lines": "Every sentence on the images held in 60,000 random finishes checked with separate tiebreaker code."
+ },
+ "league": {
+  "rows": {
+   "NYG": "8-6-1",
+   "WAS": "7-7-1",
+   "MIN": "10-5",
+   "SEA": "10-5",
+   "LA": "8-7",
+   "GB": "8-7",
+   "PIT": "8-6-1",
+   "NE": "8-7",
+   "CLE": "8-7",
+   "KC": "10-5",
+   "CIN": "10-5",
+   "DEN": "11-4"
+  },
+  "seeds": {
+   "NYG": 4,
+   "WAS": 10,
+   "MIN": 6,
+   "SEA": 7,
+   "LA": 8,
+   "GB": 9,
+   "PIT": 6,
+   "NE": 7,
+   "CLE": 8,
+   "KC": 5,
+   "CIN": 4,
+   "DEN": 2
+  },
+  "sport": "nfl",
+  "slate": [
+   [
+    "BAL",
+    "CIN",
+    "2026-12-31",
+    "8:15"
+   ],
+   [
+    "WAS",
+    "JAX",
+    "2027-01-02",
+    "4:30"
+   ],
+   [
+    "KC",
+    "LAC",
+    "2027-01-02",
+    "8:00"
+   ],
+   [
+    "SEA",
+    "CAR",
+    "2027-01-03",
+    "1:00"
+   ],
+   [
+    "IND",
+    "CLE",
+    "2027-01-03",
+    "1:00"
+   ],
+   [
+    "NYG",
+    "DAL",
+    "2027-01-03",
+    "1:00"
+   ],
+   [
+    "MIN",
+    "NYJ",
+    "2027-01-03",
+    "1:00"
+   ],
+   [
+    "LA",
+    "TB",
+    "2027-01-03",
+    "1:00"
+   ],
+   [
+    "PIT",
+    "TEN",
+    "2027-01-03",
+    "1:00"
+   ],
+   [
+    "DEN",
+    "NE",
+    "2027-01-03",
+    "8:20"
+   ],
+   [
+    "HOU",
+    "GB",
+    "2027-01-04",
+    "8:15"
+   ],
+   [
+    "PIT",
+    "BAL",
+    "2027-01-10"
+   ],
+   [
+    "CLE",
+    "CIN",
+    "2027-01-10"
+   ],
+   [
+    "DET",
+    "GB",
+    "2027-01-10"
+   ],
+   [
+    "LV",
+    "KC",
+    "2027-01-10"
+   ],
+   [
+    "SEA",
+    "LA",
+    "2027-01-10"
+   ],
+   [
+    "CHI",
+    "MIN",
+    "2027-01-10"
+   ],
+   [
+    "MIA",
+    "NE",
+    "2027-01-10"
+   ],
+   [
+    "PHI",
+    "NYG",
+    "2027-01-10"
+   ],
+   [
+    "DAL",
+    "WAS",
+    "2027-01-10"
+   ]
+  ]
+ }
+}

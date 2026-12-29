@@ -4,6 +4,7 @@ import datetime as dt, json, pathlib, sys
 import pytest
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / "social"))
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 import copyedit, held, post, watch   # noqa: E402
 
 TEXT = "Bengals 31, Colts 20\nCincinnati pulled away late.\n#RuleTheJungle"
@@ -66,27 +67,30 @@ def cards(tmp_path, n=2):
     return out
 
 
-def test_the_editor_is_sent_every_card_then_the_page(png, tmp_path):
-    content, n = copyedit.images(cards(tmp_path), png)
-    assert n == 2 and [c["text"] for c in content if c["type"] == "text"] == ["IMAGE 1 OF 2 IN THE POST:", "IMAGE 2 OF 2 IN THE POST:", "WEBSITE PAGE (not in the post):"]
-    assert [c["type"] for c in content] == ["text", "image"] * 3
-    assert copyedit.images(png)[1] == 1 and copyedit.images(None) == ([], 0)
+def test_the_cards_cost_no_more_than_the_one_image_sent_before(tmp_path):
+    from PIL import Image
+    for n in (2, 3, 4, 5):
+        im = Image.open(copyedit.sheet(cards(tmp_path, n))); assert im.width <= 1080 and im.height <= 1350, n
+    four = copyedit.sheet(cards(tmp_path, 4)); im = Image.open(four)
+    assert [im.getpixel(p)[0] for p in ((5, 5), (545, 5), (5, 680), (545, 680))] == [0, 1, 2, 3]   # every card is on it, in order
 
 
-def page_flaw(*a, **k):
-    assert k.get("page")
-    return {"verdict": "PASS", "story": "", "problems": [], "graphic_errors": [], "page_flaws": ["the bottom row is cut off"]}
+def test_one_paid_call_with_one_image(tmp_path, monkeypatch):
+    sent = []
+    class Fake:
+        def __init__(s): s.beta = s.messages = s
+        def create(s, **k):
+            sent.append(k); return type("R", (), {"stop_reason": "end_turn", "content": [type("B", (), {"type": "text", "text": '{"verdict": "PASS"}'})]})
+    monkeypatch.setitem(sys.modules, "anthropic", type("A", (), {"Anthropic": Fake}))
+    copyedit.ask("nba-recap", ["h"], ["s"], ["#f"], {}, "", cards(tmp_path, 4))
+    assert len(sent) == 1 and [c["type"] for c in sent[0]["messages"][0]["content"]] == ["image", "text"]
 
 
-def test_a_website_flaw_goes_on_record_and_the_post_goes_out(png, tmp_path, monkeypatch):
-    monkeypatch.setattr(copyedit, "ask", page_flaw); monkeypatch.setattr(post, "ROOT", tmp_path)
-    text, _, rep = post.copy_edit(TEXT, "nfl-x", {}, cards(tmp_path), "nfl-recap", page=png)
-    assert text == TEXT and not held.path("nfl-x").exists() and rep["page_flaws"] == ["the bottom row is cut off"]
-    monkeypatch.setattr(watch, "ROOT", tmp_path); now = dt.datetime.now(dt.timezone.utc)
-    (tmp_path / "graphics/posted").mkdir(parents=True)
-    (tmp_path / "graphics/posted/nfl-x.json").write_text(json.dumps({"x": "u", "bluesky": "u", "updated_at": now.isoformat(), "copy_editor": rep}))
-    assert "WEBSITE: the post nfl-x is out" in watch.page_flaws(now)[0]
-    png.write_bytes(png.read_bytes() + b"0"); assert watch.page_flaws(now) == []   # the page was redrawn
+def test_a_website_flaw_is_listed_and_holds_nothing(tmp_path, monkeypatch):
+    from visual import fit
+    monkeypatch.setattr(watch, "ROOT", tmp_path); d = tmp_path / "graphics/nba/standings"; d.mkdir(parents=True)
+    fit.flaw(d / "nba_standings_2026-12-28.png", "runs off the bottom"); now = dt.datetime.now(dt.timezone.utc)
+    assert "WEBSITE: nba_standings_2026-12-28" in watch.page_flaws(now)[0] and watch.page_flaws(now + dt.timedelta(hours=49)) == []
 
 
 def test_a_wrong_card_holds_until_any_card_changes(png, tmp_path, monkeypatch):
@@ -98,16 +102,19 @@ def test_a_wrong_card_holds_until_any_card_changes(png, tmp_path, monkeypatch):
     cs[1].write_bytes(cs[1].read_bytes() + b"0"); assert not held.blocked("nba-x", cs)
 
 
-def test_a_recap_hold_is_found_by_the_queue(tmp_path):
+def test_a_recap_hold_is_found_by_the_queue(tmp_path, monkeypatch):
     cs = cards(tmp_path); cap = {"png": "page.png", "cards": [{"png": c.name} for c in cs]}
+    monkeypatch.setattr(held, "CARDS", False); assert held.shown(cap, tmp_path) == tmp_path / "page.png"
+    monkeypatch.setattr(held, "CARDS", True)
     assert held.shown(cap, tmp_path) == cs and held.shown({"png": "page.png"}, tmp_path) == tmp_path / "page.png"
 
 
 def test_post_one_sends_what_goes_out(png, tmp_path, monkeypatch):
     cs, seen = cards(tmp_path), {}
-    def stop(text, label, cap, img, kind, *a, **k): seen.update(img=img, **k); raise SystemExit("stop")
+    def stop(text, label, cap, img, kind, *a, **k): seen.update(img=img); raise SystemExit("stop")
     monkeypatch.setattr(post, "copy_edit", stop); monkeypatch.setattr(post, "phone_cards", lambda k, d: [(c, "alt") for c in cs])
-    for c, kind, want in ((cs, "nba-tonight", (cs, png)), ([], "nba-tonight", (png, None))):
-        cs[:] = c
-        with pytest.raises(SystemExit): post.post_one(png, TEXT, "alt", tmp_path / "m.json", False, kind=kind, date="2026-12-28")
-        assert (seen["img"], seen["page"]) == want
+    both = list(cs)
+    for on, c, want in ((True, both, both), (False, both, png), (True, [], png)):
+        monkeypatch.setattr(held, "CARDS", on); cs[:] = c
+        with pytest.raises(SystemExit): post.post_one(png, TEXT, "alt", tmp_path / "m.json", False, kind="nba-tonight", date="2026-12-28")
+        assert seen["img"] == want

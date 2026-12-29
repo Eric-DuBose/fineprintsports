@@ -7,7 +7,7 @@ Kinds of line:
            in the morning (hours before it posts), the Claude API out of credit, X refusing our posts
   MISSING  a post that should be out by now, with what is known about why
   HELD     a recap our own checks stopped
-  WEBSITE  a post that is out, while its full page on the website has a layout flaw
+  WEBSITE  a full page with a layout flaw; its post carries phone cards and is not held
   READY    a held NFL recap that passes on the league's corrected data and waits for Eric (nfl/live.py recheck)
 Schedule: NHL nhl/game/data/games_<season>.csv, NBA nba/data/slate_<date>.csv, NFL the nflverse schedule. The daily and weekly
 graphics are DAILY below, plus nfl_cards(). What went out: graphics/posted/. .github/workflows/post-watch.yml runs it every 15 minutes and the
@@ -277,14 +277,12 @@ def graphic_holds(now):
 
 
 def page_flaws(now):
-    """A post that went out while its website page has something cut off or overlapping. Listed until the page is redrawn, two days at most."""
-    import held
+    """Website pages drawn with something cut off or overlapping (visual/fit.py), while their posts carry phone cards. Two days at most."""
     out = []
-    for f in sorted((ROOT / "graphics/posted").glob("*.json")):
-        d = read(f); c = d.get("copy_editor") if isinstance(d, dict) else None
-        if not isinstance(c, dict) or not c.get("page_flaws") or not d.get("updated_at"): continue
-        if now - dt.datetime.fromisoformat(d["updated_at"]) > dt.timedelta(hours=48) or held._digest(ROOT / c["page"]) != c.get("page_sha"): continue
-        out.append(f"WEBSITE: the post {f.stem} is out and fine; its website page needs a fix: {'; '.join(c['page_flaws'])[:300]}")
+    for f in sorted((ROOT / "graphics").glob("*/**/*.flaw")):
+        r = read(f)
+        if r.get("at") and now - dt.datetime.fromisoformat(r["at"]) <= dt.timedelta(hours=48):
+            out.append(f"WEBSITE: {f.stem} needs a layout fix on the website page. It does not hold the post: {'; '.join(r['flaws'])[:300]}")
     return out
 
 

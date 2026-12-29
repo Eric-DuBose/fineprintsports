@@ -8,6 +8,7 @@ import datetime as dt, hashlib, json, pathlib, re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DIR = ROOT / "graphics/posted/held"
+CARDS = False   # True: the Copy Editor gets the phone cards in the post instead of the website page. Off until Eric says yes (asked Dec 28 2026)
 
 
 def path(label):
@@ -23,7 +24,7 @@ def _digest(png):
 def shown(cap, folder):
     """The images a recap's post carries: its phone cards, or the full page when there are none (as post.recap_cards)."""
     cards = [folder / c["png"] for c in (cap or {}).get("cards") or []]
-    return cards if cards and all(p.exists() for p in cards) else folder / str((cap or {}).get("png"))
+    return cards if CARDS and cards and all(p.exists() for p in cards) else folder / str((cap or {}).get("png"))
 
 
 def record(label, png):

@@ -245,10 +245,9 @@ def shot(body, out, css_extra="", h_px=1500, w_px=1200):
                  f'<body>{body}{FIT_JS}</body></html>')
     chk = subprocess.run(["google-chrome", "--headless=new", "--no-sandbox", "--disable-gpu", "--virtual-time-budget=2000",
                           f"--window-size={w_px},{h_px}", "--dump-dom", h.as_uri()], check=True, capture_output=True, text=True).stdout
-    m = re.search(r'data-fit-problems="([^"]*)"', chk)
-    if m and m.group(1):
-        print(f"::warning::Layout check failed for {out.name}: {m.group(1)}. Website page only: the phone cards still post")
     fit.shot(h, out, w_px, h_px, strict=False)   # a long page is drawn smaller; the post carries the phone cards
+    m = re.search(r'data-fit-problems="([^"]*)"', chk)
+    if m and m.group(1): fit.flaw(out, f"Layout check failed for {out.name}: {m.group(1)}")
     h.unlink()
 
 

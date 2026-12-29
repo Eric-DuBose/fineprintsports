@@ -80,9 +80,8 @@ HEADLINES = {"standings": lambda d: f"NHL standings through {(d - dt.timedelta(d
              "tonight": lambda d: f"NHL tonight, {d:%A} {d:%b} {d.day}"}
 
 
-def copy_edit(text, label, cap, png, kind, text_bsky=None, date=None, keep_on_fail=False, page=None):
-    """The Copy Editor gate (social/copyedit.py), then the mechanical gate. png: the image or list of images in the post; page: the full
-    website page when the post doesn't carry it. A flaw on the page alone never holds the post; the post watch reports it. Returns (x_text, bsky_text, report).
+def copy_edit(text, label, cap, png, kind, text_bsky=None, date=None, keep_on_fail=False):
+    """The Copy Editor gate (social/copyedit.py), then the mechanical gate. png: the image, or the list of images, in the post. Returns (x_text, bsky_text, report).
     Exits (nothing posted) when the editor holds the post or no safe caption is left."""
     import copycheck, copyedit, held
     original = text
@@ -95,7 +94,7 @@ def copy_edit(text, label, cap, png, kind, text_bsky=None, date=None, keep_on_fa
         if stop:   # already held for this exact image: no second paid look, and nothing posts until it changes or is released
             sys.exit(f"[copy-editor] {label}: still HELD for the graphic ({'; '.join(stop['problems'])}). Release: {held.path(label).relative_to(held.ROOT)}")
         new, rep = copyedit.edit(text, kind, cap.get("facts"), cap.get("alt", ""), None if held.released(label, png) else png,
-                                 headline, cap.get("plain"), page=None if held.released(label, png) else page)
+                                 headline, cap.get("plain"))
         log(copyedit.show(rep))
         if keep_on_fail and rep.get("verdict") in ("FAIL", "UNCHECKED") and not copycheck.problems(text):   # editor down or couldn't improve it: the checked original stands
             log(f"[copy-editor] {label}: no better version; posting the checked original")
@@ -118,8 +117,7 @@ def copy_edit(text, label, cap, png, kind, text_bsky=None, date=None, keep_on_fa
         from captions import retag
         text, text_bsky = retag(text), retag(text_bsky) if text_bsky else None
         rep["after"] = text
-    return text, text_bsky, {k: rep.get(k) for k in ("verdict", "problems", "before", "after", "model")} | (
-        {"page_flaws": rep["page_flaws"], "page": str(pathlib.Path(page).relative_to(ROOT)), "page_sha": held._digest(page)} if rep.get("page_flaws") else {})
+    return text, text_bsky, {k: rep.get(k) for k in ("verdict", "problems", "before", "after", "model")}
 
 
 # ---------- X ----------
@@ -604,8 +602,9 @@ def post_one(png, text, alt, mark, live, text_bsky=None, extra=None, cap=None, k
     said = (done.get("copy_editor") or {}).get("after")
     if said and (done.get("x") or done.get("bluesky")):   # out on one platform: the other gets the same checked words, no second paid edit
         text, text_bsky, cap = said, None, {**(cap or {}), "copy_approved": "the first platform's Copy Editor pass"}
+    import held
     out = [png] + [p for p, _ in extra or []] + [p for p, _ in reply or []]   # every image that goes out
-    text, text_bsky, edited = copy_edit(text, mark.stem, {**(cap or {}), "alt": alt}, out if len(out) > 1 else png, kind, text_bsky, date, page=None if full in out else full,
+    text, text_bsky, edited = copy_edit(text, mark.stem, {**(cap or {}), "alt": alt}, (out if len(out) > 1 else png) if held.CARDS else full, kind, text_bsky, date,
                                         keep_on_fail=kind == "nhl-special" or bool((cap or {}).get("at")))   # a caption checked ahead of time stands if the editor is down
     if cap and cap.get("link"):   # a promo's link goes in after the checks, above the hashtags
         text, text_bsky = with_link(text, cap["link"]), with_link(text_bsky, cap["link"]) if text_bsky else None
@@ -658,7 +657,7 @@ def post_one(png, text, alt, mark, live, text_bsky=None, extra=None, cap=None, k
         failed += phone_reply(done, kind, reply); new = True
     if live and new:
         done["updated_at"] = dt.datetime.now(dt.timezone.utc).isoformat()
-        done["copy_editor"] = {**{k: v for k, v in (done.get("copy_editor") or {}).items() if k.startswith("page")}, **edited}   # a website flaw stays on record
+        done["copy_editor"] = edited
         save()
         log(f"wrote {mark.relative_to(ROOT)}")
     return failed
@@ -771,6 +770,7 @@ def post_nhl_preview(a, live):
         png = ROOT / p["png"]
         if not png.exists():
             sys.exit(f"missing card {p['png']}: nothing posted")
+        import held
         seen = [png] + [f for f in [ROOT / m for m in [p.get("png2")] + [m for m, _ in p.get("more", [])] if m] if f.exists()]   # every card in the post
         # every card's alt text: the editor must not write about "this card" when the post carries several
         alt = " ".join([p["alt"]] + [al for _, al in p.get("more", [])])
@@ -780,7 +780,7 @@ def post_nhl_preview(a, live):
                                                "Write about the games, never about cards or which card a game is on."}
         if th.get("copy_approved"):
             cap["copy_approved"] = th["copy_approved"]
-        tx, tb, rep = copy_edit(no_mentions(p["text"]), f"{th['game']} post {i}", cap, seen if len(seen) > 1 else png, "nhl-preview", no_mentions(p["text_bsky"]),
+        tx, tb, rep = copy_edit(no_mentions(p["text"]), f"{th['game']} post {i}", cap, seen if held.CARDS and len(seen) > 1 else png, "nhl-preview", no_mentions(p["text_bsky"]),
                                 keep_on_fail=True)
         if PICK_TALK.search(tx) or PICK_TALK.search(tb or ""):   # the editor put a pick or the model back in: keep the checked original
             log(f"[copy-editor] {th['game']} post {i}: rewrite names a pick or the model; posting the checked original")

@@ -91,3 +91,13 @@ def test_wired_in_after_the_last_edit_and_required_for_the_signature(tmp_path):
     for w in S.MUST: S.review("p", w, "pass")
     with pytest.raises(SystemExit) as e: S.sign("p", "standings", "2026-12-29", tmp_path / "a.png", {}, ["x"])
     assert "claim check" in str(e.value)
+
+
+def test_dec_29_standings_wording_is_read_and_the_writers_words_come_before_the_automatic_line(capsys):
+    """Two true sentences were cut from the Dec 29 NHL standings post ("won in OT", "in over Buffalo"), so a plain line went out."""
+    d = D.Day("nhl", "2026-12-29"); cap = json.loads((ROOT / "graphics/captions/2026-12-29.json").read_text())["standings"]
+    after = json.loads((ROOT / "graphics/posted/2026-12-29-standings.json").read_text())["copy_editor"]["after"]
+    assert D.lock(after, d) == (after, [])
+    for bad in ("Florida won in a shootout.", "Nashville won in OT.", "With regulation wins worth 3, Washington would be in over Boston."): D.fresh(); assert D.read(d, bad)[0] != "ok", bad
+    (text, _), note = D.last_look("standings", "2026-12-29", cap, [after.replace("won in OT", "squeaked by"), None])
+    assert "Florida beat Nashville 3-2" in text and note["went out as"] == text and note["cut"]

@@ -124,7 +124,7 @@ def cap(title, a, o, c, on):
 b = head("v3") + cap(C["last_short"] if over else C["last_same"], prev[ME], prev["opp"], cl, C["last_name"]) + rink(L, LAST, cl) + cap("Tonight", now[ME], now[OPP], co, name[1]) + rink(S, OPP, co)
 P.append(shell("hockey", b, eyebrow=eb, source="Bigger circle, better chance. G: goal.<br>Totals are expected goals. Data: NHL.", size=SIZE, css=CSS.replace("h1{font-size:31px", "h1{font-size:28px")))
 # ---- v4: chance race over the table (Eric's pick, Dec 28 2026: "a combo of card 1 and 2")
-PW, PH = 238, 134
+PW, PH = 232, 158
 top4 = max([sum(s["xg"] for s in q if s["team"] == t) for q, t in ((S, ME), (S, OPP), (L, ME), (L, LAST))] + [X[OPP]["xg"], X[ME]["xg"]]) * 1.08
 qx = lambda s: 4 + s / 1200 * (PW - 12); qy = lambda v: PH - 23 - v / top4 * (PH - 31)
 
@@ -146,15 +146,19 @@ def mini(t, lt, c):
     return f'<svg width="{PW}" height="{PH}">{s}</svg>'
 
 
-CSS4 = CSS + """h1{font-size:28px;margin:4px 0 3px}.deck{font-size:17px;line-height:1.25;margin-bottom:3px}.sb{margin-top:6px}.sb b{font-size:28px}
-.two{display:flex;justify-content:space-between}.two .lab{margin:2px 0 0;font-size:17px}
-.key{display:flex;justify-content:space-between;font:600 16px Inter;margin:2px 0 1px}.key span{display:flex;align-items:center;gap:6px}
-th{padding:2px 0}th:first-child,td:first-child{width:166px}td{font-size:18px;padding:1.5px 0}td:first-child{font-size:17px}td.n{font-size:20px}.sec td{font-size:17px!important;padding:3px 0 1px}"""
+CSS4 = CSS + """h1{font-size:29px;margin:6px 0 4px}.deck{font-size:19px;line-height:1.25;margin-bottom:8px}.sb{margin-top:8px}
+.two{display:flex;justify-content:space-between}.two .lab{margin:0 0 2px;font-size:19px}
+.key{display:flex;justify-content:center;gap:26px;font:600 17px Inter;margin:6px 0 8px}.key span{display:flex;align-items:center;gap:7px}
+th{font-size:17px;padding:3px 0 5px}th:first-child,td:first-child{width:174px}tr.r td{font-size:21px;padding:2px 0;border-bottom:0}tr.r td:first-child{font-size:19px}tr.r td.n{font-size:26px}
+tr.sec td{font-size:19px!important;padding:7px 0 2px;border-bottom:0;border-top:1px solid #C9C0AF}tr.first td{border-top:0}"""
 dash = lambda col, w, ds="": f'<svg width="30" height="8"><line x1="0" x2="30" y1="4" y2="4" stroke="{col}" stroke-width="{w}"{ds}/></svg>'
-b = head("v4") + (f'<div class="two"><div><div class="lab" style="color:{cm}">{name[0]} chances</div>{mini(ME, ME, cm)}</div><div><div class="lab" style="color:{co}">Chances against them</div>{mini(OPP, LAST, co)}</div></div>'
-    f'<div class="key"><span>{dash(cm, 5)}{dash(co, 5)}Tonight</span><span>{dash(INK, 2.5, ' stroke-dasharray="6 5"')}Expected</span><span>{dash(GR, 3)}{C["last_word"]}</span></div>'
+# Two rows a side (Eric, Dec 28: "clean up the visual a bit"): goals are in the score line, close shots stay in the facts
+row4 = lambda title, t, p, c, first="": f'<tr class="sec {first}"><td colspan="3" style="color:{c}">{title}</td><td class="n"></td></tr>' + "".join(
+    f'<tr class="r"><td>{lab[m]}</td><td class="g">{f(m, p[m])}</td><td>{f(m, want[t][m], True)}</td><td class="n" style="color:{c}">{f(m, now[t][m])}</td></tr>' for m in ("sog", "xg"))
+b = head("v4") + (f'<div class="two"><div><div class="lab" style="color:{cm}">{name[0]} chances</div>{mini(ME, ME, cm)}</div><div><div class="lab" style="color:{co}">Opponent chances</div>{mini(OPP, LAST, co)}</div></div>'
+    f'<div class="key"><span>{dash(cm, 5)}{dash(co, 5)}Tonight</span><span>{dash(INK, 2.5, ' stroke-dasharray="6 5"')}Expected</span><span>{dash(GR, 3)}Saturday</span></div>'
     + f'<table><tr><th></th><th>{C["last_short"] if over else C["last_same"]}</th><th>{"Expected tonight" if over else "Expected by now"}</th><th class="n">Actual tonight</th></tr>'
-    + sec_(f"What the {name[0]} created", ME, prev[ME], cm) + sec_(f"What the {name[0]} gave up", OPP, prev["opp"], co) + '</table>')
+    + row4(f"{name[0]}", ME, prev[ME], cm, "first") + row4("Opponent", OPP, prev["opp"], co) + '</table>')
 P.append(shell("hockey", b, eyebrow=eb, source="Lines: expected goals. Data: NHL.", size=SIZE, css=CSS4))
 out.mkdir(parents=True, exist_ok=True)
 print(F["through"], "| goals", gl, "| share", round(share, 3)); print("now", now); print("want", want); print("prev", prev)

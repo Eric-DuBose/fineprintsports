@@ -1,0 +1,146 @@
+{
+ "text": "Hurricanes 6, Lightning 2\n\nTampa Bay's win chance never climbed above its 33% pregame number. Open the graphic for every shot and the win chance after each goal.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #GoBolts #CarolinaCulture",
+ "text_bsky": "Hurricanes 6, Lightning 2\n\nTampa Bay's win chance never climbed above its 33% pregame number. Open the graphic for every shot and the win chance after each goal.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #GoBolts #CarolinaCulture",
+ "alt": "Graphic for Hurricanes 6, Lightning 2. Win chance for Carolina after each goal, from 79% after the first to 100% at the end. Deserve to Win grid of simulated scores: Carolina 69.8%, Tampa Bay 30.2%. Rink map of goals and chances, team chances table, every shot in order. Three stars: Jarvis, Chatfield, Miller. Goalies: Kochetkov 15 of 17 (CAR); Hildeby 18 of 19 and Vasilevskiy 7 of 11 (TBL).",
+ "game_id": "2026020623",
+ "png": "2026020623.png",
+ "facts": {
+  "game_id": 2026020623,
+  "final": "Lightning 2, Hurricanes 6",
+  "winner": "Carolina",
+  "loser": "Tampa Bay",
+  "home": "Carolina",
+  "away": "Tampa Bay",
+  "game_of_the_night": false,
+  "records_after": {
+   "Tampa Bay": "20-14-5, 45 pts",
+   "Carolina": "29-6-3, 61 pts"
+  },
+  "shots_on_goal": {
+   "Tampa Bay": 17,
+   "Carolina": 31
+  },
+  "unblocked_shots": {
+   "Tampa Bay": 32,
+   "Carolina": 51
+  },
+  "xg_no_empty_net": {
+   "Tampa Bay": 2.54,
+   "Carolina": 3.75
+  },
+  "empty_net_goals": {
+   "Tampa Bay": 0,
+   "Carolina": 1
+  },
+  "story_on_graphic": {
+   "headline": "The Hurricanes never trailed and led for 54 minutes",
+   "sentence": "The Hurricanes had the better chances, 3.75 xG to 2.54, and Taylor Hall scored the winner in the second."
+  },
+  "xg_5v5": {
+   "Tampa Bay": 1.91,
+   "Carolina": 2.99
+  },
+  "deserve_to_win_pct": {
+   "Tampa Bay": 30.2,
+   "Carolina": 69.8
+  },
+  "pregame_win_chance_pct": {
+   "Tampa Bay": 33,
+   "Carolina": 67
+  },
+  "loser_never_topped_its_pregame_win_chance_pct": 33,
+  "win_chance_after_each_goal_home_pct": [
+   79,
+   89,
+   95,
+   98,
+   99,
+   99,
+   98,
+   100
+  ],
+  "offensive_zone_time_pct": {
+   "Tampa Bay": 43,
+   "Carolina": 57
+  },
+  "faceoffs_won": {
+   "Tampa Bay": 26,
+   "Carolina": 31
+  },
+  "faceoff_impact_win_chance_points_to_away": 1.3,
+  "power_plays_goals": {
+   "Tampa Bay": "2 (1)",
+   "Carolina": "4 (1)"
+  },
+  "goalies": {
+   "CAR": [
+    {
+     "name": "P. Kochetkov",
+     "saves": 15,
+     "shots": 17,
+     "gsax": 0.54,
+     "pctile_vs_nhl_starts": 61
+    }
+   ],
+   "TBL": [
+    {
+     "name": "D. Hildeby",
+     "saves": 18,
+     "shots": 19,
+     "gsax": 1.35,
+     "pctile_vs_nhl_starts": 81
+    },
+    {
+     "name": "A. Vasilevskiy",
+     "saves": 7,
+     "shots": 11,
+     "gsax": -2.61,
+     "pctile_vs_nhl_starts": 5
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Seth Jarvis",
+    "team": "CAR",
+    "game_score": 2.12,
+    "line": "1 goal, 1 assist, 0.88 individual xG, 3 shots"
+   },
+   {
+    "name": "Jalen Chatfield",
+    "team": "CAR",
+    "game_score": 1.73,
+    "line": "1 goal, 1 assist, 0.04 individual xG, 1 shot"
+   },
+   {
+    "name": "K'Andre Miller",
+    "team": "CAR",
+    "game_score": 1.68,
+    "line": "1 goal, 1 assist, 0.17 individual xG, 1 shot"
+   }
+  ]
+ },
+ "headline": "Hurricanes 6, Lightning 2",
+ "pregame_source": "v2",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude",
+ "cards": [
+  {
+   "png": "cards/2026020623_1.png",
+   "alt": "Hurricanes 6, Lightning 2. Deserve to win: Hurricanes, 70%, with every shot replayed at its chance of going in. Grid of how often each score came up."
+  },
+  {
+   "png": "cards/2026020623_2.png",
+   "alt": "Hurricanes 6, Lightning 2. Rink map of every goal and big chance. Goals: Robinson (Hurricanes), 1st 6:02, 11 feet, 9% chance; Aho (PP) (Hurricanes), 1st 13:14, 23 feet, 18% chance; Hall (Hurricanes), 2nd 0:10, 11 feet, 15% chance; Miller (Hurricanes), 2nd 2:01, 41 feet, 7% chance; Chatfield (Hurricanes), 2nd 4:33, 42 feet, 4% chance; Cirelli (PP) (Lightning), 2nd 16:08, 10 feet, 11% chance; Mercuri (Lightning), 3rd 2:02, 7 feet, 43% chance; Jarvis (EN) (Hurricanes), 3rd 19:13, 77 feet, 59% chance."
+  },
+  {
+   "png": "cards/2026020623_3.png",
+   "alt": "Hurricanes 6, Lightning 2. The chances, Lightning then Hurricanes: xG (5-on-5) 1.91 to 2.99; xG (all) 2.54 to 3.75; Offensive zone 42.9% to 57.1%; Time in the lead 0:00 to 53:58; Best chances 3 to 9; Inner-slot shots 11 to 12; Power-play goals 1 for 2 to 1 for 4; Power-play xG 0.50 to 0.75; xG off faceoffs 0.14 to 0.07; Faceoffs won 26 (46%) to 31 (54%); Faceoff impact +1.3% to −1.3%."
+  },
+  {
+   "png": "cards/2026020623_4.png",
+   "alt": "Hurricanes 6, Lightning 2. Every unblocked shot in order by period: Lightning 32, Hurricanes 51, with goals, best chances and power plays marked, and the score and win chance after each goal."
+  }
+ ]
+}

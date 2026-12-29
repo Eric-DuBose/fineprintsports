@@ -1,0 +1,175 @@
+{
+ "text": "Sharks 5, Jets 0\n\nWinnipeg took 29 shots to San Jose's 19 and held 67% of the offensive zone time. Nedeljkovic stopped all 29 he faced.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #TheFutureIsTeal #GoJetsGo",
+ "text_bsky": "Sharks 5, Jets 0\n\nWinnipeg took 29 shots to San Jose's 19 and held 67% of the offensive zone time. Nedeljkovic stopped all 29 he faced.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #TheFutureIsTeal #GoJetsGo",
+ "alt": "Recap graphic for San Jose 5, Winnipeg 0. Winnipeg's win chance falls from 40% after the first goal to 2% after the fifth. Deserve to Win: Winnipeg 70.1%, San Jose 29.9%, with a grid of simulated scores. Also a rink map of goals and chances, team chances table, every shot in order, three stars and goaltenders, with Nedeljkovic at 29 of 29.",
+ "game_id": "2026020624",
+ "png": "2026020624.png",
+ "facts": {
+  "game_id": 2026020624,
+  "final": "Sharks 5, Jets 0",
+  "winner": "San Jose",
+  "loser": "Winnipeg",
+  "home": "Winnipeg",
+  "away": "San Jose",
+  "game_of_the_night": false,
+  "records_after": {
+   "San Jose": "21-18-3, 45 pts",
+   "Winnipeg": "20-16-5, 45 pts"
+  },
+  "goals": [
+   {
+    "time": "1st 1:56",
+    "team": "SJS",
+    "scorer": "Mason Marchment",
+    "tag": ""
+   },
+   {
+    "time": "1st 7:09",
+    "team": "SJS",
+    "scorer": "Will Smith",
+    "tag": "(PP)"
+   },
+   {
+    "time": "1st 8:33",
+    "team": "SJS",
+    "scorer": "Dmitry Orlov",
+    "tag": ""
+   },
+   {
+    "time": "2nd 5:31",
+    "team": "SJS",
+    "scorer": "Macklin Celebrini",
+    "tag": ""
+   },
+   {
+    "time": "2nd 5:56",
+    "team": "SJS",
+    "scorer": "Tyler Toffoli",
+    "tag": ""
+   }
+  ],
+  "shots_on_goal": {
+   "San Jose": 19,
+   "Winnipeg": 29
+  },
+  "unblocked_shots": {
+   "San Jose": 32,
+   "Winnipeg": 53
+  },
+  "xg_no_empty_net": {
+   "San Jose": 2.46,
+   "Winnipeg": 3.68
+  },
+  "empty_net_goals": {
+   "San Jose": 0,
+   "Winnipeg": 0
+  },
+  "story_on_graphic": {
+   "headline": "The Sharks never trailed and led for 58 minutes",
+   "sentence": "The Jets had the better chances, 3.68 xG to 2.46, but Alex Nedeljkovic stopped all 29 shots."
+  },
+  "xg_5v5": {
+   "San Jose": 1.5,
+   "Winnipeg": 2.01
+  },
+  "deserve_to_win_pct": {
+   "San Jose": 29.9,
+   "Winnipeg": 70.1
+  },
+  "pregame_win_chance_pct": {
+   "San Jose": 44,
+   "Winnipeg": 56
+  },
+  "loser_never_topped_its_pregame_win_chance_pct": 56,
+  "win_chance_after_each_goal_home_pct": [
+   40,
+   25,
+   14,
+   4,
+   2
+  ],
+  "offensive_zone_time_pct": {
+   "San Jose": 33,
+   "Winnipeg": 67
+  },
+  "faceoffs_won": {
+   "San Jose": 26,
+   "Winnipeg": 30
+  },
+  "faceoff_impact_win_chance_points_to_away": 0.7,
+  "power_plays_goals": {
+   "San Jose": "4 (1)",
+   "Winnipeg": "6 (0)"
+  },
+  "goalies": {
+   "WPG": [
+    {
+     "name": "D. DiVincentiis",
+     "saves": 10,
+     "shots": 10,
+     "gsax": 1.09,
+     "pctile_vs_nhl_starts": 76
+    },
+    {
+     "name": "S. Skinner",
+     "saves": 4,
+     "shots": 9,
+     "gsax": -3.63,
+     "pctile_vs_nhl_starts": 1
+    }
+   ],
+   "SJS": [
+    {
+     "name": "A. Nedeljkovic",
+     "saves": 29,
+     "shots": 29,
+     "gsax": 3.68,
+     "pctile_vs_nhl_starts": 100
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Alex Nedeljkovic",
+    "team": "SJS",
+    "game_score": 2.9,
+    "line": "29 saves on 29 shots, +3.7 goals saved above expected"
+   },
+   {
+    "name": "Alexander Wennberg",
+    "team": "SJS",
+    "game_score": 2.4,
+    "line": "3 assists, 0.16 individual xG, 1 shot"
+   },
+   {
+    "name": "Macklin Celebrini",
+    "team": "SJS",
+    "game_score": 1.83,
+    "line": "1 goal, 1 assist, 0.65 individual xG, 5 shots"
+   }
+  ]
+ },
+ "headline": "Sharks 5, Jets 0",
+ "pregame_source": "v2",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude",
+ "cards": [
+  {
+   "png": "cards/2026020624_1.png",
+   "alt": "Sharks 5, Jets 0. Deserve to win: Jets, 70%, with every shot replayed at its chance of going in. Grid of how often each score came up."
+  },
+  {
+   "png": "cards/2026020624_2.png",
+   "alt": "Sharks 5, Jets 0. Rink map of every goal and big chance. Goals: Marchment (Sharks), 1st 1:56, 9 feet, 9% chance; Smith (PP) (Sharks), 1st 7:09, 23 feet, 15% chance; Orlov (Sharks), 1st 8:33, 8 feet, 15% chance; Celebrini (Sharks), 2nd 5:31, 27 feet, 15% chance; Toffoli (Sharks), 2nd 5:56, 17 feet, 11% chance."
+  },
+  {
+   "png": "cards/2026020624_3.png",
+   "alt": "Sharks 5, Jets 0. The chances, Sharks then Jets: xG (5-on-5) 1.50 to 2.01; xG (all) 2.46 to 3.68; Offensive zone 33.0% to 67.0%; Time in the lead 58:04 to 0:00; Best chances 4 to 7; Inner-slot shots 9 to 16; Power-play goals 1 for 4 to 0 for 6; Power-play xG 0.95 to 1.50; xG off faceoffs 0.14 to 0.12; Faceoffs won 26 (46%) to 30 (54%); Faceoff impact +0.7% to −0.7%."
+  },
+  {
+   "png": "cards/2026020624_4.png",
+   "alt": "Sharks 5, Jets 0. Every unblocked shot in order by period: Sharks 32, Jets 53, with goals, best chances and power plays marked, and the score and win chance after each goal."
+  }
+ ]
+}

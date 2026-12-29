@@ -1,0 +1,25 @@
+{
+ "fine_print": "Carolina outshot Tampa Bay 31-17 and won the expected goals (xG) battle 3.75 to 2.54. Vasilevskiy allowed 2.6 more goals than expected, saving 7 of 11 shots.",
+ "vt": "Replaying every shot at league-average goaltending, Carolina wins 69.8% of the time. Carolina scored five goals on 3.75 expected, and Vasilevskiy allowed 2.6 more goals than expected.",
+ "post": "Tampa Bay's win chance never climbed above its 33% pregame number. Open the graphic for every shot and the win chance after each goal.",
+ "alt": "Graphic for Hurricanes 6, Lightning 2. Win chance for Carolina after each goal, from 79% after the first to 100% at the end. Deserve to Win grid of simulated scores: Carolina 69.8%, Tampa Bay 30.2%. Rink map of goals and chances, team chances table, every shot in order. Three stars: Jarvis, Chatfield, Miller. Goalies: Kochetkov 15 of 17 (CAR); Hildeby 18 of 19 and Vasilevskiy 7 of 11 (TBL).",
+ "calls": [
+  [
+   "31-17",
+   "Shots on goal for Carolina, to Tampa Bay's 17"
+  ],
+  [
+   "33%",
+   "Tampa Bay's pregame win chance, never topped during the game"
+  ],
+  [
+   "3.75",
+   "Expected goals for Carolina, to Tampa Bay's 2.54"
+  ],
+  [
+   "-2.6",
+   "Goals saved above expected by A. Vasilevskiy (7 of 11)"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

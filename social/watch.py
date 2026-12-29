@@ -2,16 +2,17 @@
 
     python social/watch.py [--now ISO] [--report FILE]     exits 1 when anything is at risk or missing
 
-Three kinds of line:
-  AT RISK  a post that is still ahead but in trouble: a preview not out an hour before puck drop, the Claude API out of credit,
-           X refusing our posts
+Kinds of line:
+  AT RISK  a post that is still ahead but in trouble: a preview not out an hour before puck drop, a daily graphic that was not built
+           in the morning (hours before it posts), the Claude API out of credit, X refusing our posts
   MISSING  a post that should be out by now, with what is known about why
   HELD     a recap our own checks stopped
+  READY    a held NFL recap that passes on the league's corrected data and waits for Eric (nfl/live.py recheck)
 Schedule: NHL nhl/game/data/games_<season>.csv, NBA nba/data/slate_<date>.csv, NFL the nflverse schedule. The daily and weekly
-graphics are DAILY below, plus nfl_cards(). What went out: graphics/posted/. .github/workflows/post-watch.yml runs it every 15 minutes and keeps
-one GitHub issue open while something is wrong.
+graphics are DAILY below, plus nfl_cards(). What went out: graphics/posted/. .github/workflows/post-watch.yml runs it every 15 minutes and the
+moment a posting workflow fails; social/alert.py keeps one GitHub issue open while something is wrong.
 """
-import argparse, datetime as dt, json, pathlib, re, sys
+import argparse, datetime as dt, functools, json, pathlib, re, sys, time
 from zoneinfo import ZoneInfo
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -19,14 +20,19 @@ sys.path[:0] = [str(ROOT / "social"), str(ROOT / "nhl/game")]
 from fresh import x_too_old   # noqa: E402
 
 ET, UTC = ZoneInfo("America/New_York"), dt.timezone.utc
-NFL_GAMES = "https://github.com/nflverse/nfldata/raw/master/data/games.csv"
+NFL_GAMES = ("https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv",
+             "https://github.com/nflverse/nfldata/raw/master/data/games.csv")
 RISK_MIN = 60                                     # a preview not out this close to puck drop is at risk
 RECAP_H = {"NHL": 4.25, "NBA": 4.0, "NFL": 5.0}   # start of the game to "the recap should be out"
 STANDINGS_BY = 9                                  # ET hour by which last night's NHL standings file should exist
 LOOK_H = 26                                       # how far back a missing recap is still reported
 DAILY = [  # marker kind, weekday (None = every day), ET time it must be out by
-    ("standings", None, "11:45"), ("tonight", None, "17:15"), ("nba-standings", None, "12:30"), ("nba-tonight", None, "18:30"),
-    ("nfl-standings", 1, "14:30"), ("nfl-schedule", 2, "12:30")]
+    ("standings", None, "10:45"), ("tonight", None, "17:00"), ("nba-standings", None, "11:30"), ("nba-tonight", None, "17:30"),
+    ("nfl-standings", 1, "12:30"), ("nfl-schedule", 2, "10:45")]   # about half an hour after each one's first run
+EARLY = {"tonight": "11:00", "nba-tonight": "12:35"}   # the same, on a day whose first game is in the afternoon
+BUILT = {"standings": ("09:20", "graphics/standings/nhl_321_{d}.png"), "tonight": ("09:20", "graphics/tonight/tonight_{d}.png"),
+         "nba-standings": ("07:30", "graphics/nba/standings/nba_standings_{d}.png"),
+         "nba-tonight": ("07:30", "graphics/nba/tonight/nba_tonight_{d}.png")}   # made in the morning, posted later: when each must exist
 NBA_ABBR = {"NY": "NYK", "NO": "NOP", "SA": "SAS", "GS": "GSW", "UTAH": "UTA", "WSH": "WAS"}
 
 
@@ -74,9 +80,23 @@ def nba_games(day):
     return out
 
 
+@functools.lru_cache(maxsize=1)
+def nfl_schedule():
+    """The season's games. GitHub answers 503 now and then (three false alarms, Dec 25 to 27 2026), so: two addresses, three rounds."""
+    import pandas as pd
+    for wait in (0, 10, 30):
+        time.sleep(wait)
+        for url in NFL_GAMES:
+            try:
+                return pd.read_csv(url, low_memory=False)
+            except Exception as e:  # noqa: BLE001
+                err = e
+    raise err
+
+
 def nfl_games(now):
     import pandas as pd
-    G = pd.read_csv(NFL_GAMES)
+    G = nfl_schedule()
     G = G[pd.to_datetime(G.gameday).between(pd.Timestamp(now.date()) - pd.Timedelta(days=3), pd.Timestamp(now.date()) + pd.Timedelta(days=1))]
     return [(g.game_id, f"{g.away_team} at {g.home_team}", dt.datetime.fromisoformat(f"{g.gameday} {g.gametime}").replace(tzinfo=ET), g.gameday)
             for g in G.itertuples() if isinstance(g.gametime, str)]
@@ -89,7 +109,7 @@ def nfl_cards(now, today, G=None):
     import pandas as pd
     clock = now.astimezone(ET).strftime("%H:%M")
     if clock < "11:55": return []
-    G = pd.read_csv(NFL_GAMES, low_memory=False) if G is None else G
+    G = nfl_schedule() if G is None else G
     G = G[G.game_type == "REG"]; G = G.assign(day=pd.to_datetime(G.gameday).dt.date)
     G = G[G.season == G[G.day <= today].season.max()]   # the latest season that has started
     done, left, out = G[G.day < today], G[G.day >= today], []
@@ -108,17 +128,17 @@ def nfl_cards(now, today, G=None):
 
 
 def nfl_game_cards(now, today, G=None):
-    """The single-game previews (nfl/game_cards.py), 20 minutes after each one was due. Nothing before they go live."""
+    """The single-game previews (nfl/game_cards.py), 10 minutes after each one was due. Nothing before they go live."""
     import pandas as pd
     sys.path.insert(0, str(ROOT / "nfl"))
     import game_cards as C
     if C.LIVE_FROM is None or str(today) < C.LIVE_FROM: return []
-    G = pd.read_csv(NFL_GAMES, low_memory=False) if G is None else G
+    G = nfl_schedule() if G is None else G
     G = G[(G.game_type == "REG") & (G.season == today.year - (today.month < 3))]; out = []
     for wk in G[G.gameday == str(today)].week.unique():
         on = dict(C.featured(G, int(wk)))
         for r in G[(G.gameday == str(today)) & G.game_id.isin(on)].itertuples():
-            if now < C.post_at(r) + dt.timedelta(minutes=20): continue
+            if now < C.post_at(r) + dt.timedelta(minutes=10): continue
             miss = lacking(posted(f"nfl-{r.game_id}_preview"), today, now)
             if miss: out.append(f"MISSING: NFL preview {r.away_team} at {r.home_team} ({on[r.game_id]}) is not on {names(miss)} (due by {C.post_at(r):%H:%M} ET)")
     return out
@@ -150,6 +170,9 @@ def recap(sport, who, start, day, marker, cap, now):
     if st.startswith("held"): return [f"HELD: {sport} recap {who} ({day}): {st[:200]}"]
     miss = lacking(posted(marker) if marker else {}, day, now)
     if not miss: return []
+    if cap.get("rechecked"):
+        return [f"READY: {sport} recap {who} ({day}) was held, and passes on the corrected data. It waits for Eric's OK. To post it: Actions > Post graphics, "
+                f"kind nfl, date {day}, game {marker.removeprefix('nfl-')}, mode live"]
     return [f"MISSING: {sport} recap {who} ({day}) is not on {names(miss)}" + ("" if cap else ". It was never built")]
 
 
@@ -174,15 +197,42 @@ def recaps(now, today):
     return out
 
 
+def slates(today):
+    """Which daily graphics have games behind them today."""
+    return {"tonight": lambda: nhl_games(today), "nba-tonight": lambda: nba_games(today),
+            "standings": lambda: nhl_games(today - dt.timedelta(days=1)), "nba-standings": lambda: nba_games(today - dt.timedelta(days=1))}
+
+
+def due_by(kind, by, today):
+    """The set time, or the earlier one when that night's post goes out before an afternoon start."""
+    if kind == "tonight" and (read(ROOT / f"graphics/captions/{today}.json").get("tonight") or {}).get("early"): return EARLY[kind]
+    if kind == "nba-tonight" and any(start.hour < 17 for _, start in nba_games(today)): return EARLY[kind]
+    return by
+
+
+def unbuilt(now, today):
+    """Hours of warning: the graphics made in the morning that are not there. A page that can't be drawn without cutting something off
+    fails when it is built (visual/fit.py, tonight_page.py, build.py), so it shows up here and not at posting time."""
+    out, clock, has = [], now.astimezone(ET).strftime("%H:%M"), slates(today)
+    for kind, _, by in DAILY:
+        if kind not in BUILT: continue
+        ready, f = BUILT[kind]; by = due_by(kind, by, today)
+        if not ready <= clock < by or not has[kind]() or (kind == "standings" and (ROOT / f"graphics/nhl/special/{today}.json").exists()): continue
+        missing = not (ROOT / f.format(d=today)).exists()
+        if not missing and not kind.startswith("nba"): missing = kind not in read(ROOT / f"graphics/captions/{today}.json")
+        if missing and lacking(posted(f"{today}-{kind}"), today, now):
+            out.append(f"AT RISK: {kind.replace('-', ' ')} graphic for {today} is not built yet, and it has to be out by {by} ET")
+    return out
+
+
 def daily(now, today):
-    out, clock = [], now.astimezone(ET).strftime("%H:%M")
-    has = {"tonight": lambda: nhl_games(today), "nba-tonight": lambda: nba_games(today),
-           "standings": lambda: nhl_games(today - dt.timedelta(days=1)), "nba-standings": lambda: nba_games(today - dt.timedelta(days=1))}
+    out, clock, has = [], now.astimezone(ET).strftime("%H:%M"), slates(today)
     if (ROOT / f"graphics/nhl/special/{today}.json").exists():   # a one-off in the standings slot (post.py special())
         has["standings"] = lambda: False
-        miss = lacking(posted(f"{today}-nhl-special"), today, now, ("x", "bluesky", "x_reply", "bluesky_reply")) if clock >= "11:45" else []
-        if miss: out.append(f"MISSING: the one-off NHL post for {today} is not on {names(miss)} (due by 11:45 ET)")
+        miss = lacking(posted(f"{today}-nhl-special"), today, now, ("x", "bluesky", "x_reply", "bluesky_reply")) if clock >= "10:45" else []
+        if miss: out.append(f"MISSING: the one-off NHL post for {today} is not on {names(miss)} (due by 10:45 ET)")
     for kind, wd, by in DAILY:
+        by = due_by(kind, by, today)
         if clock < by or (wd is not None and today.weekday() != wd) or (kind in has and not has[kind]()): continue
         if kind.startswith("nfl") and not (today.month >= 9 or today <= dt.date(today.year, 1, 7)): continue
         miss = lacking(posted(f"{today}-{kind}"), today, now)
@@ -242,7 +292,7 @@ def main(argv=None):
     now = dt.datetime.fromisoformat(a.now) if a.now else dt.datetime.now(UTC)
     today = now.astimezone(ET).date()
     out = []
-    for check in (lambda: health(now), lambda: previews(now, today), lambda: daily(now, today), lambda: nfl_cards(now, today), lambda: nfl_game_cards(now, today), lambda: recaps(now, today), lambda: scheduled(now), lambda: graphic_holds(now)):
+    for check in (lambda: health(now), lambda: previews(now, today), lambda: unbuilt(now, today), lambda: daily(now, today), lambda: nfl_cards(now, today), lambda: nfl_game_cards(now, today), lambda: recaps(now, today), lambda: scheduled(now), lambda: graphic_holds(now)):
         try:
             out += check()
         except Exception as e:  # noqa: BLE001  one broken check never hides the others, and is itself reported

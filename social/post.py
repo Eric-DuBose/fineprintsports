@@ -300,12 +300,22 @@ def bsky_facets(text):
 BSKY_LAST = {}   # uri and cid of the last Bluesky post, for threads
 
 
+def bsky_send(call, tries=3):
+    """Bluesky answers 502 now and then (a Dec 27 2026 recap went out 11 minutes late over one). Only for steps that publish nothing:
+    signing in and uploading an image. The post itself is never sent twice."""
+    import time
+    for i in range(tries):
+        r = call()
+        if r.status_code < 500 or i == tries - 1: return r
+        log(f"[Bluesky] server error {r.status_code}, trying again"); time.sleep(5 * (i + 1))
+
+
 def bsky_post(png, text, alt, live, extra=None, reply=None):
     handle, pw = os.environ.get("BSKY_HANDLE"), os.environ.get("BSKY_APP_PASSWORD")
     if not (handle and pw):
         raise RuntimeError("Bluesky secrets missing: set BSKY_HANDLE and BSKY_APP_PASSWORD in the repo's Actions secrets")
-    s = requests.post(f"{BSKY}/com.atproto.server.createSession",
-                      json={"identifier": handle, "password": pw}, timeout=30)
+    s = bsky_send(lambda: requests.post(f"{BSKY}/com.atproto.server.createSession",
+                                        json={"identifier": handle, "password": pw}, timeout=30))
     if not s.ok:
         raise RuntimeError(f"Bluesky sign-in failed {s.status_code}: {s.text[:300]}. Check BSKY_HANDLE / BSKY_APP_PASSWORD")
     s = s.json()
@@ -318,8 +328,8 @@ def bsky_post(png, text, alt, live, extra=None, reply=None):
     images = []
     for im, al in [(png, alt)] + list(extra or []):
         d_, w_, h_ = (data, w, hgt) if im == png else bsky_image(im)
-        blob = requests.post(f"{BSKY}/com.atproto.repo.uploadBlob", data=d_, timeout=60,
-                             headers={**h, "Content-Type": "image/jpeg"})
+        blob = bsky_send(lambda: requests.post(f"{BSKY}/com.atproto.repo.uploadBlob", data=d_, timeout=60,
+                                               headers={**h, "Content-Type": "image/jpeg"}))
         blob.raise_for_status()
         images.append({"alt": al, "image": blob.json()["blob"], "aspectRatio": {"width": w_, "height": h_}})
     rec = {"$type": "app.bsky.feed.post", "text": text, "facets": bsky_facets(text),

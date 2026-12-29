@@ -92,8 +92,15 @@ set (social/hook.py); NFL copy (standings, preview, recaps) uses claude-opus-5-6
 - **After an X outage:** recaps go to X until noon ET the next day; older ones stay on Bluesky only (`social/fresh.py`). A recap that keeps
   failing can't hold up the others.
 - **Paid calls:** none on pull requests (`tests/test_safeguards.py` checks every workflow). The caption test is by hand, 25 captions at most.
-- **Post watch** (`social/watch.py`, every 15 minutes): checks every scheduled post against what went out and keeps one GitHub issue open
-  while something is at risk or missing.
+- **Post watch** (`social/watch.py`, every 15 minutes, and the moment a posting workflow fails): checks every scheduled post against what
+  went out. From 9:20 AM ET (NBA from 8:30) it also reports a daily graphic that was not built, hours before it is due.
+- **The alert** (`social/alert.py`): one GitHub issue, "Posts at risk or missing", assigned to Eric and naming him, so GitHub can send it to his
+  phone and email. A comment goes out only for a new problem. It also lists a posting workflow whose latest run failed.
+- **Pages that run off the bottom:** measured when they are drawn, not when they post. `visual/fit.py` (NBA and NFL standings, the NFL schedule,
+  the Scorecard) draws a long page up to 10% smaller; the Tonight pages turn a full card into a row. A page that still can't fit is not saved.
+- **Held NFL recaps:** `nfl/live.py recheck` looks again the next morning on corrected data (`nfl-recheck.yml`). One that passes waits for
+  Eric's OK; it never posts by itself.
+- **Hung runs:** a stalled GitHub download is dropped after 30 seconds and tried again, and every posting job has a time limit.
 
 ## Instagram (by hand, Dec 26 2026)
 `social/instagram.py` posts a draft from `graphics/instagram/` to fine.print.sports through `.github/workflows/instagram.yml`. There is no

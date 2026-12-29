@@ -6,6 +6,8 @@ Run by .github/workflows/nfl-live.yml every 10 minutes during NFL game windows.
   python nfl/live.py next-post       prints "<game_id> <gameday>" for the oldest built recap not yet posted
   python nfl/live.py publish         merges it into the season file, drafts each recap, has Claude write the
                                      copy, re-renders, checks the graphic, and marks it status "auto" (or "held: <why>")
+  python nfl/live.py recheck         the morning after: rebuilds recaps the model QC held, on nflverse's corrected data. One that
+                                     passes becomes a draft with "rechecked" set. It never posts by itself: Eric says yes first
 """
 import datetime as dt, json, pathlib, subprocess, sys, re
 from zoneinfo import ZoneInfo
@@ -132,5 +134,50 @@ def next_post():
     print("{2} {1}".format(*pick(due)) if due else "")
 
 
+def to_recheck(today=None):
+    """(game id, caption file) of the recaps the model QC held in the last two days and nobody has posted."""
+    today = today or dt.datetime.now(ET).date(); out = []
+    for c in sorted(GFX.glob("*/*.json")):
+        try:
+            day = dt.date.fromisoformat(c.parent.name)
+        except ValueError:
+            continue
+        if not 0 <= (today - day).days <= 2: continue
+        cap = json.loads(c.read_text())
+        if str(cap.get("status", "")).startswith("held: model QC") and not (ROOT.parent / f"graphics/posted/nfl-{c.stem}.json").exists():
+            out.append((c.stem, c))
+    return out
+
+
+def recheck():
+    """Dec 27 2026: Jaguars at Cowboys was held on live data that nflverse corrected overnight, and nothing looked again. Uses the copy
+    already written, so there is no model call. Anything that still fails is put back exactly as it was, still held."""
+    held_ = to_recheck()
+    if not held_:
+        print("nothing to recheck"); return
+    refresh.download()
+    have = set(pd.read_csv(RAW / f"pbp_{refresh.SEASON}.csv.gz", low_memory=False, usecols=["game_id"]).game_id)
+    broke = []
+    for gid, c in held_:
+        if gid not in have:
+            print(f"{gid}: not in nflverse's data yet"); continue
+        before = {f: f.read_bytes() for f in c.parent.iterdir() if f.is_file()}
+        r = run([sys.executable, "nfl/run.py", "--game", gid, "--no-download", "--force"])
+        cap = json.loads(c.read_text()); ov = re.findall(r"overlap px: (-?[\d.]+)", r.stdout or "")
+        ok = (r.returncode == 0 and cap["qc"]["pass"] and (not ov or float(ov[-1]) <= -6)
+              and len(cap["text"]) + cap["text"].count("⬇") <= 280)
+        if ok:
+            cap.update(status="draft", rechecked=dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"))
+            c.write_text(json.dumps(cap, indent=1, ensure_ascii=False) + "\n")
+            print(f"{gid}: passes on the corrected data. Waiting for Eric, not posted")
+        else:
+            for f in c.parent.iterdir():
+                if f.is_file() and f not in before: f.unlink()
+            for f, b in before.items(): f.write_bytes(b)
+            print(f"{gid}: still held")
+            if r.returncode and "HELD, " not in r.stdout: broke.append(gid)
+    if broke: sys.exit(f"could not rebuild {', '.join(broke)}: see the error above")
+
+
 if __name__ == "__main__":
-    {"candidates": candidates, "publish": publish, "next-post": next_post}[sys.argv[1]]()
+    {"candidates": candidates, "publish": publish, "next-post": next_post, "recheck": recheck}[sys.argv[1]]()

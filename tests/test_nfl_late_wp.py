@@ -133,11 +133,43 @@ def test_only_field_goal_tries_are_priced():
 
 
 def test_a_stall_before_a_try_is_not_a_listed_swing():
-    row = lambda t, kind, wpa, day="2026-12-31", **k: dict(game_id="2026_17_A_B", game_date=day, posteam=t, play_type=kind, down=3.0, sack=0.0, home_wp_h=.5, wpa_h=wpa, **k)
+    row = lambda t, kind, wpa, day="2026-12-31", **k: dict(game_id="2026_17_A_B", game_date=day, posteam=t, play_type=kind, down=3.0, sack=0.0, home_wp_h=.5, wpa_h=wpa, qtr=4,
+                                                                  game_seconds_remaining=1000., posteam_score=0., defteam_score=0., score_differential=0., **k)
     p = pd.DataFrame([row("A", "pass", -.12), row("A", "field_goal", -.05), row("B", "pass", -.10), row("A", "run", .02),
                       row("A", "field_goal", .03), row("B", "pass", -.09), row("B", "field_goal", .03)])
     assert W.stalled_before_try(p, keep_posted=True).tolist() == [True, False, False, False, False, True, False]
     src = (pathlib.Path(W.__file__).parent / "recap.py").read_text()
     assert src.count("~g.stalled") == 2 and src.count("~gw.stalled") == 1   # headline swing, caption facts, key swing list
     assert not W.stalled_before_try(p.assign(sack=1.0), keep_posted=True).any()                  # a sack is a real loss
-    assert not W.stalled_before_try(p.assign(game_date="2026-12-28"), keep_posted=True).any()    # posted lists stay as they are
+    assert not W.stalled_before_try(p.assign(game_date="2026-12-27"), keep_posted=True).any()    # posted lists stay as they are
+
+
+def test_a_late_sack_of_a_narrow_leader_before_a_try_is_not_listed():
+    def listed(lead, left=242, qtr=4, scores=True):
+        r = dict(game_id="2026_17_A_B", game_date="2026-12-31", posteam="A", down=3.0, home_wp_h=.5, wpa_h=-.11, qtr=qtr, game_seconds_remaining=left,
+                 posteam_score=lead if scores else np.nan, defteam_score=0. if scores else np.nan, score_differential=lead)
+        p = pd.DataFrame([{**r, "play_type": "pass", "sack": 1.0}, {**r, "play_type": "field_goal", "sack": 0.0}])
+        return not W.stalled_before_try(p, keep_posted=True).iloc[0]
+    assert [listed(x) for x in (1., 4., 5.)] == [False] * 3 and not listed(4., scores=False)
+    assert all(listed(x) for x in (6., 0., -3., np.nan)) and listed(4., left=721) and listed(4., left=1000, qtr=3)
+
+
+def test_no_listed_play_is_called_the_biggest_when_the_chart_moves_more_elsewhere():
+    root = pathlib.Path(W.__file__).parent
+    import sys; sys.path.insert(0, str(root))
+    pytest.importorskip("anthropic")
+    from write_story import problems
+    said = {"post": "A Jared Goff fumble set up the kick that moved the Lions' win chance most."}
+    assert problems(said, hidden=True) and not problems(said)
+    assert not problems({"turning_caption": "<b>A key swing:</b> Goff lost a fumble, 93% to 85%."}, hidden=True)
+    src = (root / "recap.py").read_text()
+    assert '"SWING ON ONE SNAP" if HIDDEN' in src and 'if HIDDEN: tp_cap' in src
+    assert 'if d.get("hidden") else "THE BIGGEST PLAY"' in (root.parent / "visual/phone/nfl_recap_cards.py").read_text()
+
+
+def test_st_brown_keeps_his_whole_surname():
+    src = (pathlib.Path(W.__file__).parent / "recap.py").read_text()
+    ns = {"re": __import__("re")}
+    exec("\n".join(l for l in src.splitlines() if l.startswith(("def last(", "nm_ = "))), ns)
+    assert [ns["last"](x) for x in ("Amon-Ra St. Brown", "Kyle Van Noy", "Jared Goff", "Brian Thomas Jr.")] == ["St. Brown", "Van Noy", "Goff", "Thomas"]
+    assert [ns["nm_"](x) for x in ("A.St. Brown", "16-J.Goff", "J.K.Dobbins")] == ["St. Brown", "Goff", "Dobbins"]

@@ -79,8 +79,9 @@ We list the plays that moved FP-WP the most, in either direction, and never fewe
 3. If that leaves fewer than three, relax the spacing to 20 seconds, then 0, until there are three.
 4. Show them in game order with the winner's chance before and after.
 
-From December 29, 2026, the list leaves out a play other than a sack that cost the offense when its own field goal try came
-next. The model still rates the snap before a try too high, so those drops can look bigger than they were. They stay on the chart.
+From December 29, 2026, the list leaves out a play that cost the offense when its own field goal try came next. Sacks stay
+listed, except in the last 12 minutes with the offense ahead by 1 to 5 points. Only 15 sacks from 2019 to 2026 fit that, we chose the
+range after seeing one of them, and it will sometimes hide a real swing. The model still rates the snap before a try too high, so those drops can look bigger than they were. They stay on the chart.
 
 ## 3. Player credit
 | Play | Who is credited | EPA | WPA |

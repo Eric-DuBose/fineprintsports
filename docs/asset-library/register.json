@@ -3129,7 +3129,7 @@
   "sport": "NFL",
   "state": "on call",
   "owner": "NFL Desk Editor",
-  "what": "Four images, 1080 x 1350: every team still in the race, grouped by how much it needs, a few plain lines each (Eric approved Dec 29 2026).",
+  "what": "Four images, 1080 x 1350: every team still in the race, grouped by how much it needs, a few plain lines each (Eric approved Dec 29 2026); also draws division title and No. 1 seed races.",
   "script": "nfl/playoff_race.py"
  }
 ]

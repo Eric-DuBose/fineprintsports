@@ -1,6 +1,6 @@
 {
- "text": "Suns 110, Warriors 107\n\nSuns trailed by 5 in the second quarter. After that, they led for 42 of the 48 minutes. Brandon Williams scored 34 for Golden State.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #SunsUp #DubNation",
- "alt": "The Fine Print NBA recap: Suns 110, Warriors 107. Win-chance chart with the biggest swings, how rare the game was this season, how often each team wins with average shooting, how rare the game was, a court map of where the points came from, and each team's rotation. Suns trailed 5 with 11:36 left in the second, then led for 42 of 48 minutes. Devin Booker scored 32, and Brandon Williams had 34 for Golden State.",
+ "text": "Suns 110, Warriors 107\n\nThe Suns led for 42 of the 48 minutes, but the Warriors got within 1 late. Brandon Williams scored 34 for Golden State.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #SunsUp #DubNation",
+ "alt": "The Fine Print NBA recap: Suns 110, Warriors 107. Win-chance chart with the biggest swings, how rare the game was this season, how often each team wins with average shooting, how rare the game was, a court map of where the points came from, and each team's rotation. Suns led for 42 of 48 minutes and won by 3. Devin Booker scored 32, and Brandon Williams had 34 for Golden State.",
  "gotn": false,
  "facts": {
   "claim_fails": [],
@@ -66,22 +66,22 @@
    ]
   ],
   "four_factors": {
-   "efg": 0.3657923613396482,
-   "tovr": 7.760688900907959,
-   "orbr": -2.7246546086627883,
-   "ftr": -2.544667122293051
+   "efg": 0.3656560156005731,
+   "tovr": 7.75904319596856,
+   "orbr": -3.0949316043546475,
+   "ftr": -2.5538690873050176
   },
   "fine_print_margin": {
    "team": "PHX",
-   "points": 9.2
+   "points": 9.1
   },
   "luck3": {
-   "PHX": -6.660588709453263,
-   "GS": 0.13758790338271432
+   "PHX": -6.650985201081356,
+   "GS": 0.14431035924305213
   },
   "luckft": {
-   "PHX": -2.3641343183002093,
-   "GS": -0.24634825405873428
+   "PHX": -2.3647521976840693,
+   "GS": -0.24707047509451385
   },
   "win": "PHX",
   "lose": "GS",
@@ -123,15 +123,15 @@
   },
   "expected_points": {
    "PHX": 112.5,
-   "GS": 103.3
+   "GS": 103.4
   },
   "rarity_top_pct": {
    "p_low": 72.0,
    "p_late": 34.9,
    "p_big": 23.0,
-   "p_swing": 65.1
+   "p_swing": 65.3
   },
-  "deck": "Suns trailed 5 with 11:36 left in the second, then led for 42 of 48 minutes. Devin Booker scored 32, and Brandon Williams had 34 for Golden State.",
+  "deck": "Suns led for 42 of 48 minutes and won by 3. Devin Booker scored 32, and Brandon Williams had 34 for Golden State.",
   "kicker": "Suns led for 42 of 48 minutes"
  },
  "headline": "Suns 110, Warriors 107",
@@ -140,7 +140,7 @@
  "cards": [
   {
    "png": "cards/401910209_1.png",
-   "alt": "Suns 110, Warriors 107. Suns trailed 5 with 11:36 left in the second, then led for 42 of 48 minutes. Devin Booker scored 32, and Brandon Williams had 34 for Golden State. Win chance by minute, Suns low 48%. Deserved to win: 75% Suns, if both teams shot at average rates. Expected: Suns by 9. Final: Suns by 3. Best games: Brandon Williams 34 pts, 5 reb, 5 ast; Devin Booker 32 pts, 1 reb, 4 ast; Dejounte Murray 23 pts, 2 reb, 6 ast."
+   "alt": "Suns 110, Warriors 107. Suns led for 42 of 48 minutes and won by 3. Devin Booker scored 32, and Brandon Williams had 34 for Golden State. Win chance by minute, Suns low 48%. Deserved to win: 75% Suns, if both teams shot at average rates. Expected: Suns by 9. Final: Suns by 3. Best games: Brandon Williams 34 pts, 5 reb, 5 ast; Devin Booker 32 pts, 1 reb, 4 ast; Dejounte Murray 23 pts, 2 reb, 6 ast."
   },
   {
    "png": "cards/401910209_2.png",

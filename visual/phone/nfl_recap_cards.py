@@ -81,10 +81,10 @@ def cards(d):
     rows = "".join(f'<div class="sc1" style="color:{col[t]}">{logo("nfl", t, 72, 60)}<span class="n" style="white-space:nowrap;font-size:{46 if len(nick[t]) < 9 else 36}px">{esc(nick[t])}<span class="rc"> {d["rec"][t]}</span></span><b>{sc[t]}</b></div>' for t in (W, L))
     out.append(("score", mk(
         f'<div style="margin-top:14px">{rows}</div><div style="border-top:3px solid {INK};margin:14px 0 0"></div>{note}'
-        f'<div style="margin:auto 0"><div class="k">THE BIGGEST PLAY</div><div class="play">{esc(big["text"])}</div>'
+        f'<div style="margin:auto 0"><div class="k">{"A KEY PLAY" if d.get("hidden") else "THE BIGGEST PLAY"}</div><div class="play">{esc(big["text"])}</div>'
         f'<div class="wp" style="color:{col[bt]};margin-top:22px"><i>{before}%</i><i>→</i>{after}%</div><div class="cap">{esc(nick[bt])}’ chance to win{", ties left out" if d.get("tie") else ""}</div></div>',
         "Our win model · Data: nflverse"),
-        f"{final}. The biggest play: {big['text']} The {nick[bt]}' chance to win went from {before}% to {after}%{', ties left out' if d.get('tie') else ''}."))
+        f"{final}. {'A key play' if d.get('hidden') else 'The biggest play'}: {big['text']} The {nick[bt]}' chance to win went from {before}% to {after}%{', ties left out' if d.get('tie') else ''}."))
 
     if d.get("series"):
         lst = "".join(f'<div class="kp"><span class="num">{i}</span><span>{esc(k["short"])}<small>{k["when"]}</small></span>'
@@ -246,7 +246,7 @@ def from_recap(R):
         n = R["TIES"]; first = "The first tie of 2026" if n["season"] == 1 else f"The {R['ordn'](n['season'])} tie of 2026"
         tie = f"Tied after overtime. {first}, and the {R['ordn'](n['since'])} since 2022."
         grid_alt += f" The real final, {R['SC'][W]}-{R['SC'][L]}, is marked between the two teams."
-    return {"tie": tie, "grid_alt": grid_alt, "hero": [(n, k, x, c) for n, k, x, c in R["hero"][:4]], "quarters": R["qsc"], "line": line, "grid": grid,
+    return {"hidden": R["HIDDEN"], "tie": tie, "grid_alt": grid_alt, "hero": [(n, k, x, c) for n, k, x, c in R["hero"][:4]], "quarters": R["qsc"], "line": line, "grid": grid,
             "drives": drives, "rare": rare, "ngames": len(R["GT"]), "matchups": matchups, "week": int(R["gm"].week), "win": W, "lose": L, "nick": nick, "col": col, "sc": R["SC"], "rec": {t: R["rec"](t) for t in (W, L)},
             "big": big, "plays": plays, "series": series, "end": end,
             "potg": {"name": potg["name"], "team": potg.team, "line": R["potg_stat"], "share": sg(potg.wpa * 50, 0) + "%"},

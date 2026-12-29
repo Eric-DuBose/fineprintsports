@@ -99,7 +99,8 @@ curve flattens near 50% and kickers made 13 of 41 from 63 or more (2019 to 2026)
 the kick matched history; the value before it was too high. From 2019 to 2026 the trees lowered the kicking team's chance by
 more than a point on 1,851 of 7,139 made field goals. v3.1 does so on 17. v2.3 has the same fault.
 
-**Posted games.** 2026 games played before December 28 keep v2.3, and the December 28 game keeps v3.0.
+**Posted games.** 2026 games played before December 28 keep v2.3. The December 28 game (Giants at Lions) was first posted on v3.0;
+its recap was replaced on December 29 with one on v3.1.
 
 ## Validation
 
@@ -237,10 +238,13 @@ from `vegas_wp` by 2.6 to 3.0 points on average in each season.
 * Overconfident above 80% and below 20%.
 * Third downs in field goal range are too high for a leader by 1 to 3 in the last 10:00: said 85.3%, won 78.6%. With the try now
   priced lower, a failed third down there costs 8.6 points on average (2.4 in v3.0). Until that is fixed, the recap does not
-  list a play other than a sack that cost the offense when its own field goal try came next (`stalled_before_try`). In the
+  list a play that cost the offense when its own field goal try came next (`stalled_before_try`). In the
   236 games of 2026 that takes out 24 listed swings in 23 games and most of them are more than 5 points bigger than nflverse's
-  spread-based number (18 of 25, Model Reviewer, all 239 finals). v3.0 would have listed 7 such plays. The 10 sacks in the same spot matched nflverse and stay. The dip still shows on the chart and in player credit, so in five
-  games the play called the biggest swing is not the chart's biggest move. The rule can also hide a real one: Cowboys against
+  spread-based number (18 of 25, Model Reviewer, all 239 finals). v3.0 would have listed 7 such plays. Sacks in the same spot stay listed,
+  with one exception: in the last 12:00 with the offense ahead by 1 to 5. From 2019 to 2026 only 15 sacks fit that, overstated by 6.2 points
+  on average against nflverse (95% interval 3.5 to 8.6). The range was chosen after seeing the Lions game, and it will sometimes hide a
+  real swing: 3 of the 8 biggest were also over 8 points by nflverse. The dip still shows on the chart and in player credit. When it is bigger than every listed play, the
+  recap calls its top play "a key play", never the biggest. The rule can also hide a real one: Cowboys against
   the Ravens, third down with 0:14 left, −13 points by nflverse.
 * 306 of 9,706 touchdowns worth 7 or 8 points still lower the scoring team's chance by more than a point, 32 of them by more than
   5. Usually the snap before, close to the goal line, was rated too high.

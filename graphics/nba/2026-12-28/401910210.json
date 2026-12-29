@@ -1,6 +1,6 @@
 {
- "text": "Game of the Night\n\nTimberwolves 113, Nuggets 101\n\nOur model gave Minnesota a 33% chance early in the first quarter. Rudy Gobert finished with 17 points and 20 rebounds.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #TakeRoot #MileHighBasketball",
- "alt": "The Fine Print NBA recap: Timberwolves 113, Nuggets 101. Win-chance chart with the biggest swings, how rare the game was this season, how often each team wins with average shooting, how rare the game was, a court map of where the points came from, and each team's rotation. Minnesota beat Denver 113-101 and led for 44 of 48 minutes. Our model gave Denver a 59% chance before tip, and Minnesota's low was 33% after falling behind by 4 with 9:57 left in the first.",
+ "text": "Game of the Night\n\nTimberwolves 113, Nuggets 101\n\nMinnesota led for 44 of 48 minutes and was up 19 at halftime. Our model had given Denver a 59% chance before tip.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #TakeRoot #MileHighBasketball",
+ "alt": "The Fine Print NBA recap: Timberwolves 113, Nuggets 101. Win-chance chart with the biggest swings, a court map of where the points came from, and how often each team wins with average shooting. Minnesota led for 44 of 48 minutes and was up 19 at halftime. Our model gave Denver a 59% chance before tip. Minnesota's low was 33%, when it trailed by 4 with 9:57 left in the first.",
  "gotn": true,
  "facts": {
   "claim_fails": [],
@@ -104,8 +104,8 @@
    "p_big": 70.5,
    "p_swing": 60.9
   },
-  "deck": "Minnesota beat Denver 113-101 and led for 44 of 48 minutes. Our model gave Denver a 59% chance before tip, and Minnesota's low was 33% after falling behind by 4 with 9:57 left in the first.",
-  "kicker": "8-0 run in the fourth put Minnesota in control"
+  "deck": "Minnesota led for 44 of 48 minutes and was up 19 at halftime. Our model gave Denver a 59% chance before tip. Minnesota's low was 33%, when it trailed by 4 with 9:57 left in the first.",
+  "kicker": "Timberwolves led for 44 of 48 minutes"
  },
  "headline": "Timberwolves 113, Nuggets 101",
  "png": "NBA Recap MIN at DEN.png",
@@ -113,7 +113,7 @@
  "cards": [
   {
    "png": "cards/401910210_1.png",
-   "alt": "Timberwolves 113, Nuggets 101. Minnesota beat Denver 113-101 and led for 44 of 48 minutes. Our model gave Denver a 59% chance before tip, and Minnesota's low was 33% after falling behind by 4 with 9:57 left in the first. Win chance by minute, Timberwolves low 33%. Deserved to win: Even A toss-up if both teams shot at average rates. Expected: even. Final: Timberwolves by 12. Best games: Rudy Gobert 17 pts, 20 reb, 6 ast; Nikola Jokic 32 pts, 7 reb, 2 ast."
+   "alt": "Timberwolves 113, Nuggets 101. Minnesota led for 44 of 48 minutes and was up 19 at halftime. Our model gave Denver a 59% chance before tip. Minnesota's low was 33%, when it trailed by 4 with 9:57 left in the first. Win chance by minute, Timberwolves low 33%. Deserved to win: Even A toss-up if both teams shot at average rates. Expected: even. Final: Timberwolves by 12. Best games: Rudy Gobert 17 pts, 20 reb, 6 ast; Nikola Jokic 32 pts, 7 reb, 2 ast."
   },
   {
    "png": "cards/401910210_2.png",

@@ -40,7 +40,7 @@ LATE_FULL, LATE_START = 600, 720     # late model alone from 10:00, blended in f
 KNEEL_WP = .999                      # 2006-26: 1,553 games with a lead of 8 or less, all won
 LATE_FROM = 2006                     # first training season of the late model (the full-game model starts in 2016)
 LATE_SEASON, LATE_SINCE = 2026, "2026-12-28"
-KICK_SINCE = "2026-12-29"
+KICK_SINCE = "2026-12-28"
 LONG_KICK = 60                       # from here the make chance is the lower of the house curve and long_curve()
 KICK_SECONDS = 4                     # a field goal try takes about 4 seconds off the clock
 SCRIM = ["pass", "run", "punt", "field_goal", "no_play", "qb_kneel", "qb_spike"]
@@ -218,13 +218,17 @@ def posted_before(p, since):
 
 
 def stalled_before_try(p, keep_posted=None):
-    """Snaps the recap does not list as a key swing: a play other than a sack that cost the offense, with its own field goal
-    try next. The model rates the snap before a try too high, so an ordinary incompletion can read as a drop of 10 points or
-    more. p: whole games, in game order, after apply(). Games from before KICK_SINCE keep the list they were posted with."""
+    """Snaps the recap does not list as a key swing: a play that cost the offense, with its own field goal try next. The model
+    rates the snap before a try too high, so an ordinary incompletion can read as a drop of 10 points or more. A sack stays
+    listed unless it came in the last 12:00 with the offense ahead by 1 to 5: 15 such sacks from 2019 to 2026 were overstated by
+    6.2 points on average against nflverse's model [3.5, 8.6].
+    p: whole games, in game order, after apply(). Games from before KICK_SINCE keep the list they were posted with."""
     if keep_posted is None: keep_posted = os.environ.get("FPWP_KEEP_POSTED", "1") != "0"
     s = p[p.home_wp_h.notna()]
     n = s.assign(is_try=is_try(s)).groupby("game_id")[["posteam", "is_try"]].shift(-1)
-    sack = s.sack.fillna(0) == 1 if "sack" in s else False
+    lead = (s.posteam_score - s.defteam_score).fillna(s.score_differential)
+    late_lead = (s.qtr == 4) & (s.game_seconds_remaining <= LATE_START) & lead.between(1, 5)
+    sack = (s.sack.fillna(0) == 1) & ~late_lead if "sack" in s else False   # a listed sack: not a late one by a narrow leader
     out = pd.Series(False, index=p.index)
     out[s.index] = (n.is_try == True) & (n.posteam == s.posteam) & (s.wpa_h < 0) & ~is_try(s) & ~sack  # noqa: E712
     return out & ~posted_before(p, KICK_SINCE) if keep_posted else out

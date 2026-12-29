@@ -63,10 +63,10 @@ game_inks = lambda a, h: logo_ink.inks("nfl", a, h)
 COL = dict(zip((AWAY, HOME), game_inks(AWAY, HOME)))
 COL.update(STORY.get("colors", {}))
 sg = lambda x, d=1: f"{0:.{d}f}" if round(float(x), d) == 0 else f"{x:+.{d}f}".replace("-", "−")
-def last(n): n = str(n).replace(" Jr.", "").replace(" Sr.", "").replace(" III", "").replace(" II", "").replace(" IV", ""); return n.split(" ")[-1]
+def last(n): n = str(n).replace(" Jr.", "").replace(" Sr.", "").replace(" III", "").replace(" II", "").replace(" IV", ""); w = n.split(" "); return " ".join(w[-2:]) if len(w) > 2 and w[-2] in ("St.", "Van", "Von") else w[-1]   # "St. Brown", never "Brown"
 def full(pid, fallback=""): return RO.full_name.get(pid, fallback) if isinstance(pid, str) else fallback
 def pos_of(pid): return RO.position.get(pid, "?") if isinstance(pid, str) else "?"
-nm_ = lambda s: last(re.sub(r"^\d+-", "", str(s)).replace(".", ". ").split(". ")[-1]) if isinstance(s, str) else ""
+nm_ = lambda s: ("St. " if "St. " in s else "") + last(re.sub(r"^\d+-", "", str(s)).replace(".", ". ").split(". ")[-1].strip()) if isinstance(s, str) else ""
 
 # ---------------------------------------------------------------- core play tables
 SCRIM = D.play_type.isin(["pass", "run"]) & (D.qb_kneel != 1) & (D.qb_spike != 1) & D.epa_h.notna()
@@ -177,6 +177,7 @@ if pre_w < .45 and not TIE:
                  "BIGGEST UPSET OF 2026", f"{pre_w*100:.0f}% by the betting line", WIN)))
 g["stalled"] = stalled_before_try(g)   # never listed as a swing (wp_model.py says why)
 sw = g.loc[g.hwpa.abs().where(~g.stalled, 0).idxmax()]
+HIDDEN = bool(g.hwpa.abs().where(g.stalled, 0).max() > abs(sw.hwpa))   # the chart shows a bigger move than any listed play: never print "biggest"
 sw_rank = int((season_swings > abs(sw.hwpa) + 1e-9).sum()) + 1
 if abs(sw.hwpa) >= .2:
     ben = HOME if sw.hwpa > 0 else AWAY
@@ -289,7 +290,7 @@ steps = [(f"Q{int(r.qtr)} {r.time.lstrip('0')}" if r.qtr < 5 else f"OT {r.time}"
 big = keyp.loc[keyp.wa.idxmax()]
 flashy = keyp.loc[keyp.yards_gained.fillna(0).idxmax()]
 rout = rout and not TIE
-if TIE: tp_title = "THE BIGGEST SWINGS"
+if TIE: tp_title = "THE KEY SWINGS" if HIDDEN else "THE BIGGEST SWINGS"
 elif rout: tp_title = "THE ROUT"
 elif close and gw2.w.min() < .15: tp_title = "THE COMEBACK"
 elif not close: tp_title = "THE KNOCKOUT"
@@ -327,6 +328,7 @@ if rout:
     half = g[g.qtr <= 2]; hl = int((half.total_home_score.dropna().iloc[-1] - half.total_away_score.dropna().iloc[-1]) * (1 if WIN == HOME else -1))
     tp_cap = f"<b>Never in doubt:</b> {NICK[WIN]} started with a {pre_w*100:.0f}% win chance and never dropped below {gw.w.min()*100:.0f}%. They led by {hl} at halftime and won by {abs(HS-AS)}."
 # QC: written copy can be stale (written before a model change). Keep it only if every percentage it quotes is on the graphic.
+if HIDDEN: tp_cap = tp_cap.replace("The biggest swing:", "A key swing:")
 _shown = {f"{v*100:.0f}%" for r in kp.itertuples() for v in (r.w, min(max(r.w + r.wa, 0), 1))} | {f"{gw.w.min()*100:.0f}%", f"{pre_w*100:.0f}%"}
 _tc = STORY.get("turning_caption")
 SWING_IDS = [int(x) for x in kp.play_id]
@@ -940,9 +942,9 @@ if TIE: cands.append(("A TIE", TIES["since"] / TIES["games"], None, None, True, 
 if me_.winner_pre < .5 and not TIE:
     sh_, vals = share_of("winner_pre", me_.winner_pre, True)
     cands.append(("UPSET", sh_, vals, me_.winner_pre, True, f"{NICK[WIN]} had a {me_.winner_pre*100:.0f}% chance by the betting line. {sh_*100:.0f}% were bigger upsets."))
-sh_, vals = share_of("off_line", me_.off_line, False)
+sh_, vals = share_of("off_line", me_.off_line, me_.off_line == 0)   # on a push every game missed by "that much": count the pushes instead
 line_txt = f"Line: {NICK[fav]} by {abs(me_.spread):g}" if me_.spread != 0 else "Line: pick’em"
-cands.append(("VS. THE SPREAD", sh_, vals, me_.off_line, False, f"{line_txt}. {"Final: tied" if TIE else f"Final: {NICK[WIN]} by {abs(HS-AS)}"}. {sh_*100:.0f}% missed by that much."))
+cands.append(("VS. THE SPREAD", sh_, vals, me_.off_line, False, f"{line_txt}. {"Final: tied" if TIE else f"Final: {NICK[WIN]} by {abs(HS-AS)}"}. {sh_*100:.0f}% {"of games landed right on the line" if me_.off_line == 0 else "missed by that much"}."))
 if low_v < me_.winner_pre - .05 and not TIE:
     sh_, vals = share_of("winner_low_ingame", low_v, True)
     cands.append(("COMEBACK", sh_, vals, low_v, True, f"{NICK[WIN]} fell to {low_v*100:.0f}% ({qlab(lr)}). Only {sh_*100:.0f}% of winners came back from that low."))
@@ -1044,7 +1046,7 @@ if len(sk):
         hero.append((60 + cnt.max(), (f"{cnt.max():g}", f"SACKS FOR {last(full(pid)).upper()}", "", tm)))
 _dt = LOSE if TIE and DW < .5 else WIN
 hero.append((30 + abs(DW - .5) * 40, (f"{(DW if _dt == WIN else 1 - DW)*100:.0f}%", "DESERVE-TO-WIN", f"Replays the {NICK[_dt]} won", _dt)))
-if abs(sw.hwpa) < .2: hero.append((20, (f"{abs(sw.hwpa)*100:.0f}%", "BIGGEST SWING ON ONE SNAP", ptitle(sw, True), HOME if sw.hwpa > 0 else AWAY)))
+if abs(sw.hwpa) < .2: hero.append((20, (f"{abs(sw.hwpa)*100:.0f}%", "SWING ON ONE SNAP" if HIDDEN else "BIGGEST SWING ON ONE SNAP", ptitle(sw, True), HOME if sw.hwpa > 0 else AWAY)))
 if nscore <= 1: hero.append((200, (f"{max(HS,AS)}–{min(HS,AS)}", "SCORIGAMI", "First time since 1920", WIN)))
 hero = [h for _, h in sorted(hero, key=lambda x: -x[0])]
 hero = [tuple(h) for h in STORY.get("hero", [])] or hero[:4]
@@ -1193,7 +1195,7 @@ svg text.rmt{{font:600 14px Inter;fill:{MUTED};letter-spacing:.06em}}
 <div class="sec drv"><div class="sh"><h2>DRIVE BY DRIVE</h2><span>Yards under each result. Red outline: turnover, stopped on 4th down or missed kick.</span></div>{drive_line()}</div>
 <div class="two eq"><div class="sec"><div class="sh"><h2>{tp_title}</h2><span>{NICK[WIN]} win chance, {"ties left out" if TIE else "before and after the play"}</span></div>{stand_svg}</div>
 <div class="sec"><div class="sh"><h2>HOW RARE</h2><span>Against all {len(GT):,} decided games since 2022</span></div><div class="rw4">{rarity_html}</div></div></div>
-<div class="two eq mw"><div class="sec"><div class="sh"><h2>THE MATCHUPS</h2><span>EPA: expected points added · ★ biggest edge</span></div><div class="pbw">{pb_html}</div></div>
+<div class="two eq mw"><div class="sec"><div class="sh"><h2>THE MATCHUPS</h2><span>EPA: expected points added · ★ top offensive edge</span></div><div class="pbw">{pb_html}</div></div>
 <div class="sec"><div class="sh"><h2>{"WHO SWUNG IT" if TIE else "WHO WON IT"}</h2><span>Half of each play goes to the player, half to teammates</span></div>{who_html}</div></div>
 <div class="sec vv"><div class="sh"><h2>THE VERDICT</h2><span>Same math as Deserve to win. Points vs. an average team. Season rank, arrow: last 4 games.</span></div>
  <div class="verdict">{auto_head}</div><div class="u3">{ball_col(AWAY)}{ball_col(HOME)}{st_col()}</div></div>
@@ -1269,6 +1271,7 @@ if PAGE: QC.page(facts["qc"], **PAGE)
 print(GID, "QC", "PASS" if facts["qc"]["pass"] else "FAIL", *facts["qc"]["fails"], *("warn: " + w for w in facts["qc"]["warns"]), sep="\n  ")
 facts["verdict"] = auto_head   # The Verdict line, computed
 facts["swing_ids"] = SWING_IDS
+facts["bigger_swing_not_listed"] = HIDDEN   # write_story.py: no listed play may be called the biggest
 facts["dtw"] = {"winner": DW, **{k: v for k, v in DTI.items() if k != "drive_xp"}}
 (ROOT / "raw/facts").mkdir(parents=True, exist_ok=True); json.dump(facts, open(ROOT / f"raw/facts/{GID}.json", "w"), indent=1, default=str)
 

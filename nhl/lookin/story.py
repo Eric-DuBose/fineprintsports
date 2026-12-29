@@ -125,10 +125,10 @@ def cap(title, a, o, c, on):
 b = head("v3") + cap(C["last_short"] if over else C["last_same"], prev[ME], prev["opp"], cl, C["last_name"]) + rink(L, LAST, cl) + cap("Tonight", now[ME], now[OPP], co, name[1]) + rink(S, OPP, co)
 P.append(shell("hockey", b, eyebrow=eb, source="Bigger circle, better chance. G: goal.<br>Totals are expected goals. Data: NHL.", size=SIZE, css=CSS.replace("h1{font-size:31px", "h1{font-size:28px")))
 # ---- v4: chance race over the table (Eric's pick, Dec 28 2026: "a combo of card 1 and 2")
-# Eric's line rules, Dec 28: tonight = team color, solid; expected = grey, solid; last game = black, dotted; both axes labeled
+# Eric's line rules, Dec 28: tonight = team color, solid, stepped shot by shot; last game = black, dotted; both axes labeled.
+# Tonight against last game only: no expected line or column.
 PW, PH, PL = 238, 176, 32
-top4 = max([sum(s["xg"] for s in q if s["team"] == t) for q, t in ((S, ME), (S, OPP), (L, ME), (L, LAST))] + [X[OPP]["xg"], X[ME]["xg"]]) * 1.06
-XGREY = "#9A9184"
+top4 = max([sum(s["xg"] for s in q if s["team"] == t) for q, t in ((S, ME), (S, OPP), (L, ME), (L, LAST))]) * 1.06
 DOT = ' stroke-dasharray="0.1 7" stroke-linecap="round"'
 qx = lambda s: PL + s / 1200 * (PW - PL - 10); qy = lambda v: PH - 42 - v / top4 * (PH - 50)
 
@@ -149,7 +149,8 @@ def mini(t, lt, c):
         s += f'<line x1="{PL}" x2="{qx(1200)}" y1="{y:.1f}" y2="{y:.1f}" stroke="{INK if n == 0 else "#D9D2C4"}" stroke-width="{2 if n == 0 else 1.5}"/><text x="{PL - 6}" y="{y + 5:.1f}" font-size="16" fill="#4A4239" text-anchor="end">{n * tick:.1f}</text>'
     s += "".join(f'<text x="{qx(60 * q):.1f}" y="{PH - 23}" font-size="16" fill="#4A4239" text-anchor="middle">{q}</text>' for q in (0, 5, 10, 15, 20))
     s += f'<text x="{(PL + qx(1200)) / 2:.1f}" y="{PH - 5}" font-size="16" fill="#4A4239" text-anchor="middle">Minutes played</text>'
-    s += line([(60 * j, X[t]["xg"] * X["curve"][j]) for j in range(21)], XGREY, 4) + line(z, INK, 3.5, DOT) + line(a, c, 5)
+    s += line(z, INK, 3.5, DOT) + line(a, c, 3.5)
+    s += "".join(f'<circle cx="{qx(q):.1f}" cy="{qy(v):.1f}" r="4.5" fill="{c}"/>' for q, v in a[2:-1:2])      # one dot per shot, so the steps read
     for q, v in ga:
         s += f'<circle cx="{qx(q):.1f}" cy="{qy(v):.1f}" r="7" fill="#F4EFE6" stroke="{c}" stroke-width="4"/><text x="{min(max(qx(q), PL + 18), PW - 20):.1f}" y="{max(qy(v) - 13, 14):.1f}" font-size="16" font-weight="700" fill="{c}" text-anchor="middle">Goal</text>'
     return f'<svg width="{PW}" height="{PH}">{s}</svg>'
@@ -158,16 +159,16 @@ def mini(t, lt, c):
 CSS4 = CSS + """h1{font-size:29px;margin:6px 0 4px}.deck{font-size:19px;line-height:1.25;margin-bottom:8px}.sb{margin-top:8px}
 .two{display:flex;justify-content:space-between}.two .lab{margin:0 0 2px;font-size:18px;white-space:nowrap}
 .key{display:flex;justify-content:center;gap:26px;font:600 17px Inter;margin:3px 0 4px}.yl{font:500 16px Inter;color:#4A4239;margin-bottom:3px}.key span{display:flex;align-items:center;gap:7px}
-th{font-size:17px;padding:3px 0 5px}th:first-child,td:first-child{width:174px}tr.r td{font-size:21px;padding:2px 0;border-bottom:0}tr.r td:first-child{font-size:19px}tr.r td.n{font-size:26px}
+th{font-size:17px;padding:3px 0 5px}th:first-child,td:first-child{width:200px}th{white-space:nowrap}tr.r td{font-size:21px;padding:2px 0;border-bottom:0}tr.r td:first-child{font-size:19px}tr.r td.n{font-size:26px}
 tr.sec td{font-size:19px!important;padding:3px 0 0;border-bottom:0;border-top:1px solid #C9C0AF}tr.first td{border-top:0}"""
 dash = lambda col, w, ds="": f'<svg width="30" height="8"><line x1="2" x2="29" y1="4" y2="4" stroke="{col}" stroke-width="{w}"{ds}/></svg>'
 # Two rows a side (Eric, Dec 28: "clean up the visual a bit"): goals are in the score line, close shots stay in the facts
-row4 = lambda title, t, p, c, first="": f'<tr class="sec {first}"><td colspan="3" style="color:{c}">{title}</td><td class="n"></td></tr>' + "".join(
-    f'<tr class="r"><td>{lab[m]}</td><td class="g">{f(m, p[m])}</td><td>{f(m, want[t][m], True)}</td><td class="n" style="color:{c}">{f(m, now[t][m])}</td></tr>' for m in ("sog", "xg"))
-yl = '<div class="yl">Expected goals, running total</div>'
+row4 = lambda title, t, p, c, first="": f'<tr class="sec {first}"><td colspan="2" style="color:{c}">{title}</td><td class="n"></td></tr>' + "".join(
+    f'<tr class="r"><td>{lab[m]}</td><td class="g">{f(m, p[m])}</td><td class="n" style="color:{c}">{f(m, now[t][m])}</td></tr>' for m in ("sog", "xg"))
+yl = '<div class="yl">xG added up, shot by shot</div>'
 b = head("v4") + (f'<div class="two"><div><div class="lab" style="color:{cm}">{name[0]} chances (xGF)</div>{yl}{mini(ME, ME, cm)}</div><div><div class="lab" style="color:{co}">{C["opp_place"]} chances (xGA)</div>{yl}{mini(OPP, LAST, co)}</div></div>'
-    f'<div class="key"><span>{dash(cm, 5)}{dash(co, 5)}Tonight</span><span>{dash(XGREY, 4)}Expected</span><span>{dash(INK, 4, DOT)}Saturday</span></div>'
-    + f'<table><tr><th></th><th>{C["last_short"] if over else C["last_same"]}</th><th>{"Expected tonight" if over else "Expected by now"}</th><th class="n">Actual tonight</th></tr>'
+    f'<div class="key"><span>{dash(cm, 5)}{dash(co, 5)}Tonight</span><span>{dash(INK, 4, DOT)}Saturday</span></div>'
+    + f'<table><tr><th></th><th>{C["last_short"] if over else C["last_same"]}</th><th class="n">Tonight</th></tr>'
     + row4(f"{name[0]}", ME, prev[ME], cm, "first") + row4("Opponent", OPP, prev["opp"], co) + '</table>')
 P.append(shell("hockey", b, eyebrow=eb, source="Data: NHL. Fine Print model.", size=SIZE, css=CSS4))
 out.mkdir(parents=True, exist_ok=True)

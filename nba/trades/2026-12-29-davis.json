@@ -1,0 +1,73 @@
+{
+ "asof": "2026-12-29",
+ "standings": "2026-12-28",
+ "team": "GSW",
+ "moves": {
+  "6583": "GS",
+  "6589": "WSH",
+  "4432171": "WSH",
+  "3102531": "WSH"
+ },
+ "checks": {
+  "green_defense_plus3": {
+   "value": {
+    "6589": 7.75
+   }
+  },
+  "davis_misses_40pct": {
+   "miss": {
+    "6583": 0.4
+   }
+  },
+  "both": {
+   "value": {
+    "6589": 7.75
+   },
+   "miss": {
+    "6583": 0.4
+   }
+  }
+ },
+ "color": "#1D428A",
+ "headline": "With Davis, the Warriors rank {rank} in the West",
+ "deck": "They’re 16-17 and 11th in the standings. Our model had them {was} before the trade.",
+ "sides": [
+  [
+   "GSW",
+   "Warriors get",
+   [
+    "Anthony Davis"
+   ]
+  ],
+  [
+   "WAS",
+   "Wizards get, per ESPN",
+   [
+    "Draymond Green, Moses Moody,",
+    "Kristaps Porziņģis, 2032 first"
+   ]
+  ]
+ ],
+ "stats_label": "Davis this season",
+ "stats": [
+  [
+   "pts",
+   "24.2",
+   "15th",
+   "21.9"
+  ],
+  [
+   "reb",
+   "11.3",
+   "5th",
+   "13.2"
+  ],
+  [
+   "blk",
+   "1.6",
+   "5th",
+   "2.3"
+  ]
+ ],
+ "source": "Through Dec. 28, without Jimmy Butler"
+}

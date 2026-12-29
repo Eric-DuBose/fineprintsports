@@ -3131,5 +3131,16 @@
   "owner": "NFL Desk Editor",
   "what": "Four images, 1080 x 1350: every team still in the race, grouped by how much it needs, a few plain lines each (Eric approved Dec 29 2026); also draws division title and No. 1 seed races.",
   "script": "nfl/playoff_race.py"
+ },
+ {
+  "no": "G-111",
+  "id": "nba-trade-card",
+  "name": "NBA trade card",
+  "type": "G",
+  "sport": "NBA",
+  "state": "live",
+  "owner": "NBA Desk Editor",
+  "what": "One phone card for a trade: who goes where, the model's conference ranking before and after, projected record",
+  "script": "nba/trades/card.py"
  }
 ]

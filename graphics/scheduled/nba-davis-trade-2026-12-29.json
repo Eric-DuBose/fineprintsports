@@ -1,0 +1,39 @@
+{
+ "at": "2026-12-29T21:00:00-05:00",
+ "png": "nba-davis-trade-2026-12-29.png",
+ "text": "With Anthony Davis, our model ranks the Warriors 8th in the West, up from 10th before the trade. Their projected record goes from 39-43 to 43-39.\n\nIs this enough to get Curry one more title run?\n\n#NBA #DubNation",
+ "league_tags": [
+  "NBA",
+  "DubNation",
+  "ForTheDistrict"
+ ],
+ "headline": "With Davis, the Warriors rank 8th in the West",
+ "alt": "The Fine Print: With Davis, the Warriors rank 8th in the West. They're 16-17 and 11th in the standings. Our model had them 10th before the trade. Warriors get Anthony Davis. Wizards get Draymond Green, Moses Moody, Kristaps Porzingis and a 2032 first-round pick, per ESPN. Davis this season: 24.2 points (15th in the NBA), 11.3 rebounds (5th), 1.6 blocks (5th). Last 10 games: 21.9, 13.2 and 2.3. West by team strength when healthy: Spurs, Thunder, Timberwolves, Rockets, Grizzlies, Mavericks, Lakers, Warriors, Nuggets, Trail Blazers. Projected record: 39-43 before, 43-39 after. Chance at a top-six seed: 9% before, 25% after. Through Dec. 28, without Jimmy Butler.",
+ "facts": {
+  "trade": "Reported by ESPN (Shams Charania) and AP on Dec 29 2026, not announced by the teams yet. Warriors get Anthony Davis; Wizards get Draymond Green, Moses Moody, Kristaps Porzingis and an unprotected 2032 first-round pick.",
+  "model_rank_west": {
+   "before": 10,
+   "after": 8
+  },
+  "standings": "Warriors 16-17, 11th in the West through Dec 28",
+  "projected_record": {
+   "before": "39-43",
+   "after": "43-39"
+  },
+  "top_six_chance": {
+   "before": "9%",
+   "after": "25%"
+  },
+  "davis": "24.2 points, 11.3 rebounds, 1.6 blocks in 27 games",
+  "note": "The model rank is team strength at full health; the standings place is separate. Closing question is Eric's own."
+ },
+ "league": {
+  "sport": "nba",
+  "rows": {
+   "GSW": "16-17"
+  },
+  "seeds": {
+   "GSW": 11
+  }
+ }
+}

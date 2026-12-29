@@ -56,9 +56,9 @@ def gh(path, jq):
 # A post that was never built leaves no record above, so ask the post watch, which compares the schedule with what went out
 watch_open = False   # the watch run goes red on purpose while its issue is open
 try:
-    for l in gh("issues?state=open&per_page=100", '.[]|select(.title=="Posts at risk or missing")|"post watch issue \\(.number):\\n\\(.body)"'):
+    for l in gh("issues?state=open&per_page=100", '.[]|select(.title=="Posts at risk or missing")|.body'):
         watch_open = True
-        problems.append(l.strip().lstrip("- "))
+        if l.startswith("- "): problems.append(l[2:].strip())   # the rest is the line that names Eric
 except Exception as e:
     problems.append(f"could not read the post watch issue: {e}")
 

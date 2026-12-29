@@ -13,6 +13,7 @@ warnings.filterwarnings("ignore")
 R = pathlib.Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(R), str(R / "nfl")]
 import brand, eric_picks as E, pick_record as PR, weekly as W  # noqa: E402
+from visual import fit  # noqa: E402
 
 PRIOR = .551     # Eric's own winning percentage before his picks were tracked here (his count, Dec 22 2026)
 TRACKED = 15     # first week his picks are on file
@@ -78,6 +79,6 @@ footer{{font-size:14.5px;line-height:1.4;display:flex;justify-content:space-betw
 <div class=key><span>{light('W')}Hit</span><span>{light('L')}Missed</span><span>{light('')}No result: a tie, or a pick equal to the line</span></div>
 <footer><span>Line = closing spread. Spread is graded on each predicted score.<br>Weeks 1 to {TRACKED-1}: model {mpr[0]}-{mpr[1]} ({pc(*mpr)}), with Weeks 1 to 13 replayed.</span><span style="text-align:right">Data and lines: nflverse<br>Gamble responsibly. 21+.</span></footer>"""
 h=pathlib.Path(out).with_suffix('.html');h.write_text(page)
-subprocess.run(["google-chrome","--headless=new","--no-sandbox","--disable-gpu","--hide-scrollbars","--force-device-scale-factor=2","--window-size=1080,1350",f"--screenshot={out}",h.as_uri()],check=True,capture_output=True)
+fit.shot(h,out,1080,1350,'body')   # never saves a page that runs off the bottom
 print(json.dumps({"week":wk,"games":len(X),"model":{"winners":su['m'][2],"spread":at['m'][2],"season":"%d-%d"%mall,"season_pct":pc(*mall)},
                   "eric":{"winners":su['e'][2],"spread":at['e'][2],"season":"%d-%d"%eall,"season_pct":pc(*eall)}}))

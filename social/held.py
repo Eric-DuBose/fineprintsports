@@ -8,6 +8,7 @@ import datetime as dt, hashlib, json, pathlib, re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DIR = ROOT / "graphics/posted/held"
+CARDS = True   # the Copy Editor gets the phone cards in the post instead of the website page, in the same single paid call (Eric, Dec 28 2026)
 
 
 def path(label):
@@ -15,8 +16,15 @@ def path(label):
 
 
 def _digest(png):
-    p = pathlib.Path(png) if png else None
-    return hashlib.sha256(p.read_bytes()).hexdigest() if p and p.is_file() else None
+    """One image, or the list of images a post carries: a change to any of them is a new graphic."""
+    ps = [pathlib.Path(p) for p in (png if isinstance(png, (list, tuple)) else [png]) if p]
+    return hashlib.sha256(b"".join(p.read_bytes() for p in ps)).hexdigest() if ps and all(p.is_file() for p in ps) else None
+
+
+def shown(cap, folder):
+    """The images a recap's post carries: its phone cards, or the full page when there are none (as post.recap_cards)."""
+    cards = [folder / c["png"] for c in ((cap or {}).get("cards") or [])[:4]]
+    return cards if CARDS and cards and all(p.exists() for p in cards) else folder / str((cap or {}).get("png"))
 
 
 def record(label, png):
@@ -52,7 +60,8 @@ def hold(label, png, problems, again=None):
     """again: minutes until the same post may be checked again without a new image."""
     now = dt.datetime.now(dt.timezone.utc)
     DIR.mkdir(parents=True, exist_ok=True)
-    path(label).write_text(json.dumps({"label": label, "png": pathlib.Path(png).name, "sha": _digest(png), "problems": problems,
+    first = png[0] if isinstance(png, (list, tuple)) else png
+    path(label).write_text(json.dumps({"label": label, "png": pathlib.Path(first).name, "sha": _digest(png), "problems": problems,
                                        "held_at": now.isoformat(),
                                        **({"again_after": (now + dt.timedelta(minutes=again)).isoformat()} if again else {})}, indent=2) + "\n")
     print(f"::error title=Held for the graphic::{label}: {'; '.join(problems)}", flush=True)

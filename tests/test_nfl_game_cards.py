@@ -79,7 +79,7 @@ def test_watch_reports_a_missing_preview(week, tmp_path, monkeypatch):
     monkeypatch.setattr(watch, "ROOT", tmp_path); G = pd.read_csv(week); now = lambda h, m: dt.datetime(2026, 12, 25, h, m, tzinfo=watch.ET)
     look = lambda t: watch.nfl_game_cards(t, t.date(), G)
     (tmp_path / "graphics/posted/nfl-2026_16_GB_CHI_preview.json").write_text(json.dumps({"x": "u", "bluesky": "u"}))
-    assert look(now(13, 40)) == [] and "BUF at DEN (Game of the Week) is not on X and Bluesky (due by 13:30 ET)" in look(now(13, 55))[0]
+    assert look(now(13, 38)) == [] and "BUF at DEN (Game of the Week) is not on X and Bluesky (due by 13:30 ET)" in look(now(13, 55))[0]
 
 
 def test_late_season_columns_fit(tmp_path):

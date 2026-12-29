@@ -81,7 +81,7 @@ HEADLINES = {"standings": lambda d: f"NHL standings through {(d - dt.timedelta(d
 
 
 def copy_edit(text, label, cap, png, kind, text_bsky=None, date=None, keep_on_fail=False):
-    """The Copy Editor gate (social/copyedit.py), then the mechanical gate. Returns (x_text, bsky_text, report).
+    """The Copy Editor gate (social/copyedit.py), then the mechanical gate. png: the image, or the list of images, in the post. Returns (x_text, bsky_text, report).
     Exits (nothing posted) when the editor holds the post or no safe caption is left."""
     import copycheck, copyedit, held
     original = text
@@ -310,13 +310,23 @@ def bsky_facets(text):
 BSKY_LAST = {}   # uri and cid of the last Bluesky post, for threads
 
 
+def bsky_send(call, tries=3):
+    """Bluesky answers 502 now and then (a Dec 27 2026 recap went out 11 minutes late over one). Only for steps that publish nothing:
+    signing in and uploading an image. The post itself is never sent twice."""
+    import time
+    for i in range(tries):
+        r = call()
+        if r.status_code < 500 or i == tries - 1: return r
+        log(f"[Bluesky] server error {r.status_code}, trying again"); time.sleep(5 * (i + 1))
+
+
 def bsky_post(png, text, alt, live, extra=None, reply=None):
     import signoff; signoff.require(live)
     handle, pw = os.environ.get("BSKY_HANDLE"), os.environ.get("BSKY_APP_PASSWORD")
     if not (handle and pw):
         raise RuntimeError("Bluesky secrets missing: set BSKY_HANDLE and BSKY_APP_PASSWORD in the repo's Actions secrets")
-    s = requests.post(f"{BSKY}/com.atproto.server.createSession",
-                      json={"identifier": handle, "password": pw}, timeout=30)
+    s = bsky_send(lambda: requests.post(f"{BSKY}/com.atproto.server.createSession",
+                                        json={"identifier": handle, "password": pw}, timeout=30))
     if not s.ok:
         raise RuntimeError(f"Bluesky sign-in failed {s.status_code}: {s.text[:300]}. Check BSKY_HANDLE / BSKY_APP_PASSWORD")
     s = s.json()
@@ -329,8 +339,8 @@ def bsky_post(png, text, alt, live, extra=None, reply=None):
     images = []
     for im, al in [(png, alt)] + list(extra or []):
         d_, w_, h_ = (data, w, hgt) if im == png else bsky_image(im)
-        blob = requests.post(f"{BSKY}/com.atproto.repo.uploadBlob", data=d_, timeout=60,
-                             headers={**h, "Content-Type": "image/jpeg"})
+        blob = bsky_send(lambda: requests.post(f"{BSKY}/com.atproto.repo.uploadBlob", data=d_, timeout=60,
+                                               headers={**h, "Content-Type": "image/jpeg"}))
         blob.raise_for_status()
         images.append({"alt": al, "image": blob.json()["blob"], "aspectRatio": {"width": w_, "height": h_}})
     rec = {"$type": "app.bsky.feed.post", "text": text, "facets": bsky_facets(text),
@@ -608,10 +618,12 @@ def post_one(png, text, alt, mark, live, text_bsky=None, extra=None, cap=None, k
     said = (done.get("copy_editor") or {}).get("after")
     if said and (done.get("x") or done.get("bluesky")):   # out on one platform: the other gets the same checked words, no second paid edit
         text, text_bsky, cap = said, None, {**(cap or {}), "copy_approved": "the first platform's Copy Editor pass"}
-    import league_check   # free, and before the paid look: teams, home and away, time, records and scores against the league's own feed
+    import held, league_check   # the league check is free, and before the paid look: teams, home and away, time, records and scores against the league's own feed
+    out = [png] + [p for p, _ in extra or []] + [p for p, _ in reply or []]   # every image that goes out
+    seen = (out if len(out) > 1 else png) if held.CARDS else full   # what is checked, and what a hold is tied to: the same for every reviewer and for held.shown
     day = date or (full.parent.name if re.fullmatch(r"\d{4}-\d\d-\d\d", full.parent.name) else None)
-    league_check.gate(kind, day, mark.stem, full, cap, [text, text_bsky, alt, (cap or {}).get("headline")])
-    text, text_bsky, edited = copy_edit(text, mark.stem, {**(cap or {}), "alt": alt}, full, kind, text_bsky, date,
+    league_check.gate(kind, day, mark.stem, seen, cap, [text, text_bsky, alt, (cap or {}).get("headline")])
+    text, text_bsky, edited = copy_edit(text, mark.stem, {**(cap or {}), "alt": alt}, seen, kind, text_bsky, date,
                                         keep_on_fail=kind == "nhl-special" or bool((cap or {}).get("at")))   # a caption checked ahead of time stands if the editor is down
     reviewed(mark.stem, edited, cap)
     if cap and cap.get("link"):   # a promo's link goes in after the checks, above the hashtags
@@ -624,7 +636,7 @@ def post_one(png, text, alt, mark, live, text_bsky=None, extra=None, cap=None, k
         text, text_bsky = add_league_tags(text, cap["league_tags"]), add_league_tags(text_bsky, cap["league_tags"]) if text_bsky else None
     if len(re.sub(r"https://\S+", "x" * 23, text)) + text.count("⬇") > 280:  # X counts most emoji as 2, any link as 23
         sys.exit(f"caption is {len(text)} chars; X allows 280")
-    signed = signoff.sign(mark.stem, kind, day, full, cap, [text, text_bsky, alt, lead_alt] + [al for _, al in extra or []])   # the Editor in Chief's final read
+    signed = signoff.sign(mark.stem, kind, day, seen, cap, [text, text_bsky, alt, lead_alt] + [al for _, al in extra or []])   # the Editor in Chief's final read
     failed, new = [], False
     for name, fn in (("x", x_post), ("bluesky", bsky_post)):
         if done.get(name):
@@ -809,7 +821,9 @@ def post_nhl_preview(a, live):
         png = ROOT / p["png"]
         if not png.exists():
             sys.exit(f"missing card {p['png']}: nothing posted")
-        # every card's alt text: the editor sees one image, and must not write about "this card" when the post carries several
+        import held
+        seen = [png] + [f for f in [ROOT / m for m in [p.get("png2")] + [m for m, _ in p.get("more", [])] if m] if f.exists()]   # every card in the post
+        # every card's alt text: the editor must not write about "this card" when the post carries several
         alt = " ".join([p["alt"]] + [al for _, al in p.get("more", [])])
         cap = {"alt": alt, "facts": facts, "headline": None}
         if p.get("more"):
@@ -817,7 +831,7 @@ def post_nhl_preview(a, live):
                                                "Write about the games, never about cards or which card a game is on."}
         if th.get("copy_approved"):
             cap["copy_approved"] = th["copy_approved"]
-        tx, tb, rep = copy_edit(no_mentions(p["text"]), f"{th['game']} post {i}", cap, png, "nhl-preview", no_mentions(p["text_bsky"]),
+        tx, tb, rep = copy_edit(no_mentions(p["text"]), f"{th['game']} post {i}", cap, seen if held.CARDS and len(seen) > 1 else png, "nhl-preview", no_mentions(p["text_bsky"]),
                                 keep_on_fail=True)
         if PICK_TALK.search(tx) or PICK_TALK.search(tb or ""):   # the editor put a pick or the model back in: keep the checked original
             log(f"[copy-editor] {th['game']} post {i}: rewrite names a pick or the model; posting the checked original")

@@ -19,6 +19,7 @@ ROOT = pathlib.Path(__file__).resolve().parent
 REPO = ROOT.parent
 sys.path.insert(0, str(REPO))
 from brand import masthead_html  # noqa: E402
+from visual import fit  # noqa: E402
 sys.path.insert(0, str(REPO / 'social'))
 from hook import hook, TOP_MODEL  # noqa: E402
 
@@ -244,12 +245,9 @@ def shot(body, out, css_extra="", h_px=1500, w_px=1200):
                  f'<body>{body}{FIT_JS}</body></html>')
     chk = subprocess.run(["google-chrome", "--headless=new", "--no-sandbox", "--disable-gpu", "--virtual-time-budget=2000",
                           f"--window-size={w_px},{h_px}", "--dump-dom", h.as_uri()], check=True, capture_output=True, text=True).stdout
+    fit.shot(h, out, w_px, h_px, strict=False)   # a long page is drawn smaller; the post carries the phone cards
     m = re.search(r'data-fit-problems="([^"]*)"', chk)
-    if m and m.group(1):
-        raise SystemExit(f"Layout check failed for {out.name}: {m.group(1)}")
-    subprocess.run(["google-chrome", "--headless=new", "--no-sandbox", "--disable-gpu", "--hide-scrollbars",
-                    "--force-device-scale-factor=2", f"--window-size={w_px},{h_px}", f"--screenshot={out}", h.as_uri()],
-                   check=True, capture_output=True)
+    if m and m.group(1): fit.flaw(out, f"Layout check failed for {out.name}: {m.group(1)}")
     h.unlink()
 
 

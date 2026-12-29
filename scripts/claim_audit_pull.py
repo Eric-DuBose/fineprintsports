@@ -30,7 +30,7 @@ def games():
         if c and g in sched: yield "nhl", g, pathlib.Path(c[0]).parent.name, None, sched[g]
     for f in sorted(glob.glob(str(ROOT / "graphics/posted/nfl-2026_*.json"))):
         g = pathlib.Path(f).stem[4:]; c = glob.glob(str(ROOT / f"graphics/nfl/20*/{g}.json"))
-        if c and "preview" not in g: yield "nfl", g, pathlib.Path(c[0]).parent.name, *g.split("_")[2:4]
+        if c and len(g.split("_")) == 4: yield "nfl", g, pathlib.Path(c[0]).parent.name, *g.split("_")[2:4]
 
 
 def main(out):

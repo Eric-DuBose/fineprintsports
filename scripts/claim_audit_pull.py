@@ -33,7 +33,27 @@ def games():
         if c and len(g.split("_")) == 4: yield "nfl", g, pathlib.Path(c[0]).parent.name, *g.split("_")[2:4]
 
 
+def live_images(out):
+    """The first image of each flagged post, as Bluesky serves it now, shrunk, so an error is confirmed on the post and not on our copy."""
+    import io
+    from PIL import Image
+    want = json.loads((ROOT / "scripts/claim_audit_images.json").read_text()); (out / "live").mkdir(exist_ok=True)
+    posts = {p["uri"].split("/")[-1]: p for p in json.loads((out / "bluesky.json").read_text())}
+    for k in want:
+        d = json.loads((ROOT / f"graphics/posted/{k.replace('nhl-', 'nhl-game-')}.json").read_text()); p = posts.get(str(d.get("bluesky")).split("/")[-1])
+        if not p: print(k, "not live"); continue
+        e = p["embed"]; e = e.get("media", e); cid = e["images"][0]["image"]["ref"]["$link"]; did = p["uri"].split("/")[2]
+        for i in range(3):
+            try:
+                with urllib.request.urlopen(urllib.request.Request(f"https://cdn.bsky.app/img/feed_fullsize/plain/{did}/{cid}@jpeg", headers={"User-Agent": "Mozilla/5.0"}), timeout=30) as r:
+                    im = Image.open(io.BytesIO(r.read())).convert("RGB")
+                break
+            except Exception as x: print(k, x); im = None; time.sleep(3)  # noqa: BLE001
+        if im: im.thumbnail((1100, 2000)); im.save(out / "live" / f"{k}.jpg", quality=55)
+
+
 def main(out):
+    if sys.argv[2:] == ["images"]: return live_images(pathlib.Path(out))
     out = pathlib.Path(out); out.mkdir(parents=True, exist_ok=True); index, boards, truth = {}, {}, {}
     for sport, gid, day, away, home in games():
         eid = gid

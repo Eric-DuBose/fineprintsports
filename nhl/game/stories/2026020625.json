@@ -1,0 +1,25 @@
+{
+ "fine_print": "Expected goals (xG) were nearly even, 2.68 for Los Angeles and 2.60 for Vancouver. Vancouver's win chance peaked at 70% with 16:42 left, and Drew Doughty's third-period goal decided it.",
+ "vt": "Replaying every shot at league-average goaltending, Los Angeles wins 51.0% of the time. Vancouver's Lankinen allowed 0.32 more goals than expected, and Forsberg saved 0.60 more than expected.",
+ "post": "Vancouver's win chance hit 70% with 16:42 left. Los Angeles came back from one goal down to win. See how each goal moved the odds.",
+ "alt": "Graphic for Los Angeles 3, Vancouver 2. Win chance after each goal for Vancouver: 21%, 34%, 54%, 40%, 13%. Deserve to Win: Los Angeles 51%, Vancouver 49%, with a grid of simulated scores. Rink map of goals and chances, team chance table, every shot in order. Three stars: Adrian Kempe, Liam Ohgren, Drew Doughty. Goalies: K. Lankinen 24 saves on 27 shots, A. Forsberg 16 on 18.",
+ "calls": [
+  [
+   "27-18",
+   "Shots on goal for Los Angeles, to 18 for Vancouver"
+  ],
+  [
+   "2.68",
+   "Expected goals for Los Angeles, to 2.60 for Vancouver"
+  ],
+  [
+   "70%",
+   "Vancouver's peak win chance, with 16:42 left"
+  ],
+  [
+   "+0.60",
+   "Goals saved above expected for A. Forsberg, 16 of 18"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

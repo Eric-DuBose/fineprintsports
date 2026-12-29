@@ -283,6 +283,10 @@ if __name__ == "__main__":
         import rosters
         got = rosters.save(a.injuries)                     # who is on which team now (trades); the report above is the fallback
         print(f"rosters for {a.injuries}: {len(got) if got else 'not saved'}")
+        import availability as AV
+        T = AV.table(a.injuries); now = rosters.moves(dict(zip(T.index, zip(T.team, T.seen))), a.injuries, AV.names(), AV.name_key, start="")
+        now = {p: v for p, v in now.items() if T.seen[p] >= AV.season_start()}
+        print("on a new team since the last box score: " + ("; ".join(f"{AV.names().get(p, p)} {T.team[p]} -> {t} ({d})" for p, (t, d) in sorted(now.items())) or "nobody"))
         sys.exit(0)
     if not a.date:
         validate()

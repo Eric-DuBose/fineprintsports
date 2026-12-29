@@ -2,7 +2,8 @@
 
 Dec 28 2026: a page that ran past its bottom edge was saved cut off, the Copy Editor held it at posting time, and the post was missed.
 A page that runs over is laid out on a slightly larger sheet and scaled back to the same picture size, up to 10% smaller. If it still
-runs over, the render fails, which is hours before the post is due. Free: Chrome measures the page, no model calls.
+runs over, the render fails, which is hours before the post is due. With strict=False (a page whose post carries phone cards) it is saved
+anyway with a warning: a flaw on the website page alone never stops the post (Eric, Dec 28 2026). Free: Chrome measures the page, no model calls.
 """
 import pathlib, re, subprocess
 
@@ -28,7 +29,7 @@ def bottom(html_path, w, h):
     return int(m.group(1))
 
 
-def shot(html_path, out, w=1200, h=1500, sheet=".card"):
+def shot(html_path, out, w=1200, h=1500, sheet=".card", strict=True):
     """Save the page at w x h (2x pixels). `sheet` is the element that has the page's fixed size. Returns the scale it was drawn at."""
     html_path = pathlib.Path(html_path); page = html_path.read_text()
     for z in SCALES:
@@ -38,8 +39,10 @@ def shot(html_path, out, w=1200, h=1500, sheet=".card"):
         if end <= H: break
         print(f"{pathlib.Path(out).name}: the page runs to {end}px of {H}px" + ("" if z == SCALES[-1] else "; drawing it slightly smaller"))
     else:
-        html_path.write_text(page)
-        raise SystemExit(f"Layout check failed for {pathlib.Path(out).name}: the content still runs off the bottom at {z:.0%} size")
+        msg = f"Layout check failed for {pathlib.Path(out).name}: the content still runs off the bottom at {z:.0%} size"
+        if strict:
+            html_path.write_text(page); raise SystemExit(msg)
+        print(f"::warning::{msg}. Website page only: the phone cards still post")
     subprocess.run(CHROME + [f"--force-device-scale-factor={2 * w / W}", f"--window-size={W},{H}", f"--screenshot={out}", html_path.as_uri()],
                    check=True, capture_output=True)
     return z

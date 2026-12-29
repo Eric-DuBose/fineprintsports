@@ -15,8 +15,15 @@ def path(label):
 
 
 def _digest(png):
-    p = pathlib.Path(png) if png else None
-    return hashlib.sha256(p.read_bytes()).hexdigest() if p and p.is_file() else None
+    """One image, or the list of images a post carries: a change to any of them is a new graphic."""
+    ps = [pathlib.Path(p) for p in (png if isinstance(png, (list, tuple)) else [png]) if p]
+    return hashlib.sha256(b"".join(p.read_bytes() for p in ps)).hexdigest() if ps and all(p.is_file() for p in ps) else None
+
+
+def shown(cap, folder):
+    """The images a recap's post carries: its phone cards, or the full page when there are none (as post.recap_cards)."""
+    cards = [folder / c["png"] for c in (cap or {}).get("cards") or []]
+    return cards if cards and all(p.exists() for p in cards) else folder / str((cap or {}).get("png"))
 
 
 def record(label, png):
@@ -40,6 +47,6 @@ def released(label, png):
 
 def hold(label, png, problems):
     DIR.mkdir(parents=True, exist_ok=True)
-    path(label).write_text(json.dumps({"label": label, "png": pathlib.Path(png).name, "sha": _digest(png), "problems": problems,
+    path(label).write_text(json.dumps({"label": label, "png": pathlib.Path(png[0] if isinstance(png, (list, tuple)) else png).name, "sha": _digest(png), "problems": problems,
                                        "held_at": dt.datetime.now(dt.timezone.utc).isoformat()}, indent=2) + "\n")
     print(f"::error title=Held for the graphic::{label}: {'; '.join(problems)}", flush=True)

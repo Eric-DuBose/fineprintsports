@@ -42,8 +42,9 @@ SCHEMA = {
         "problems": {"type": "array", "items": {"type": "string"}},
         "story": {"type": "string"},
         "graphic_errors": {"type": "array", "items": {"type": "string"}},
+        "page_flaws": {"type": "array", "items": {"type": "string"}},
     },
-    "required": ["verdict", "problems", "story", "graphic_errors"],
+    "required": ["verdict", "problems", "story", "graphic_errors", "page_flaws"],
     "additionalProperties": False,
 }
 
@@ -92,7 +93,14 @@ mistake: a statement that the graphic itself or the facts prove false, a number 
 same graphic, or text that overlaps or is cut off so it can't be read. Name the words on the graphic and what proves them
 wrong. Leave it empty for anything else: style, spacing, wording, rounding, two stats that count different things, or
 something you can't verify. The facts may be from before the game, so a streak or record on a recap that includes this
-game is not an error. A missed post costs us too: if you are not sure, put it in "problems" instead."""
+game is not an error. A missed post costs us too: if you are not sure, put it in "problems" instead.
+
+Most posts carry phone cards, and each one is attached with a label. When there is also an image labeled WEBSITE PAGE, it is
+not in the post; it goes on our website. Read it too:
+- A wrong statement or number goes in "graphic_errors" whichever image it is on, because the cards and the page share the same data.
+  So does a number on a card that contradicts the page.
+- Text that overlaps or is cut off goes in "graphic_errors" when it is on an image in the post, and in "page_flaws" when it is
+  only on the WEBSITE PAGE. "page_flaws" never holds the post; it tells us to fix the page. Leave it empty when no such image is attached."""
 
 
 # ---------- splitting ----------
@@ -184,12 +192,12 @@ def untraceable(story, allowed):
 
 
 # ---------- model ----------
-def _image_block(png):
+def _image_block(png, wide=1200):
     try:
         from PIL import Image
         im = Image.open(png).convert("RGB")
-        if im.width > 1200:
-            im = im.resize((1200, round(im.height * 1200 / im.width)), Image.LANCZOS)
+        if im.width > wide:
+            im = im.resize((wide, round(im.height * wide / im.width)), Image.LANCZOS)
         buf = io.BytesIO()
         im.save(buf, "JPEG", quality=85)
         return {"type": "image", "source": {"type": "base64", "media_type": "image/jpeg",
@@ -199,19 +207,28 @@ def _image_block(png):
         return None
 
 
-def ask(kind, head, story, foot, facts, alt, png, retry=None):
-    """One Copy Editor call. Returns the parsed verdict dict, or raises.
+def images(png, page=None):
+    """What the editor sees: every image in the post, labeled, then the website page if the post doesn't carry it (Eric, Dec 28 2026:
+    it used to see only the page, never the phone cards that went out). Phone cards are 1080 wide and made to be read small, so 800 is enough."""
+    cards = list(png) if isinstance(png, (list, tuple)) else [png] if png else []
+    out, n = [], 0
+    for i, p in enumerate(cards, 1):
+        b = _image_block(p, 800 if len(cards) > 1 or page else 1200)
+        if b: n += 1; out += [{"type": "text", "text": f"IMAGE {i} OF {len(cards)} IN THE POST:"}, b]
+    b = _image_block(page) if page else None
+    return out + ([{"type": "text", "text": "WEBSITE PAGE (not in the post):"}, b] if b else []), n
+
+
+def ask(kind, head, story, foot, facts, alt, png, retry=None, page=None):
+    """One Copy Editor call. Returns the parsed verdict dict, or raises. png: the image, or the list of images, in the post.
     retry = (rejected story, reasons): a second pass that must write a story that clears the code checks."""
     import anthropic
-    content = []
-    img = _image_block(png) if png else None
-    if img:
-        content.append(img)
+    content, img = images(png, page)
     content.append({"type": "text", "text": (
         f"Post type: {kind}\n\nHEAD:\n" + ("\n".join(head) or "(none)") + "\n\nSTORY:\n" + "\n".join(story) +
         "\n\nFOOT:\n" + "\n".join(foot) + "\n\nFacts (from our tables; numbers here are safe to use):\n" +
         json.dumps(facts or {}, ensure_ascii=False, default=str) + "\n\nAlt text of the graphic:\n" + (alt or "(none)") +
-        ("\n\nThe graphic is attached above." if img else "\n\nNo graphic attached.") +
+        (f"\n\nThe post's {img} image(s) are attached above." if img else "\n\nNo graphic attached.") +
         (f"\n\nYour earlier rewrite was rejected by the code checks:\n{retry[0]}\nReasons: {'; '.join(retry[1])}\n"
          "Return FIX with a new story that fixes these." if retry else ""))})
     r = anthropic.Anthropic().beta.messages.create(
@@ -238,7 +255,7 @@ def check_story(text, head, foot, new_story, facts, alt):
     return new, guard
 
 
-def edit(text, kind="post", facts=None, alt="", png=None, headline=None, plain=None, _ask=None):
+def edit(text, kind="post", facts=None, alt="", png=None, headline=None, plain=None, _ask=None, page=None):
     """Run the gate. Returns (text to post or None to hold, report dict).
     Order: editor PASS -> as written; FIX -> rewrite (checked by code; one retry with the reasons if it fails);
     then the plain data story line (`plain`); then headline + tags; HOLD -> nothing."""
@@ -257,13 +274,15 @@ def edit(text, kind="post", facts=None, alt="", png=None, headline=None, plain=N
     why, retry = [], None
     for attempt in range(2):
         try:
-            v = call(kind, head, story, foot, facts, alt, png, retry)
+            v = call(kind, head, story, foot, facts, alt, png, retry, **({"page": page} if page else {}))
         except Exception as e:  # noqa: BLE001
             why.append(f"Copy Editor unavailable ({type(e).__name__}: {str(e)[:120]})")
             return done(fallback(text, headline, plain), "UNCHECKED", why)
         why += [str(p) for p in v.get("problems", []) if str(p) not in why]
         verdict = v.get("verdict")
         wrong = [str(g) for g in v.get("graphic_errors") or [] if str(g).strip()] if png else []
+        flaws = [str(g) for g in v.get("page_flaws") or [] if str(g).strip()] if page else []
+        if flaws: rep["page_flaws"] = flaws
         if wrong:
             rep["graphic_errors"] = wrong
             return done(None, "HOLD", [f"graphic: {g}" for g in wrong] + why)

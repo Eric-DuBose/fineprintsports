@@ -7,6 +7,7 @@ Kinds of line:
            in the morning (hours before it posts), the Claude API out of credit, X refusing our posts
   MISSING  a post that should be out by now, with what is known about why
   HELD     a recap our own checks stopped
+  WEBSITE  a post that is out, while its full page on the website has a layout flaw
   READY    a held NFL recap that passes on the league's corrected data and waits for Eric (nfl/live.py recheck)
 Schedule: NHL nhl/game/data/games_<season>.csv, NBA nba/data/slate_<date>.csv, NFL the nflverse schedule. The daily and weekly
 graphics are DAILY below, plus nfl_cards(). What went out: graphics/posted/. .github/workflows/post-watch.yml runs it every 15 minutes and the
@@ -275,6 +276,18 @@ def graphic_holds(now):
     return out
 
 
+def page_flaws(now):
+    """A post that went out while its website page has something cut off or overlapping. Listed until the page is redrawn, two days at most."""
+    import held
+    out = []
+    for f in sorted((ROOT / "graphics/posted").glob("*.json")):
+        d = read(f); c = d.get("copy_editor") if isinstance(d, dict) else None
+        if not isinstance(c, dict) or not c.get("page_flaws") or not d.get("updated_at"): continue
+        if now - dt.datetime.fromisoformat(d["updated_at"]) > dt.timedelta(hours=48) or held._digest(ROOT / c["page"]) != c.get("page_sha"): continue
+        out.append(f"WEBSITE: the post {f.stem} is out and fine; its website page needs a fix: {'; '.join(c['page_flaws'])[:300]}")
+    return out
+
+
 def scheduled(now):
     """Timed one-off posts (graphics/scheduled/<name>.json) that aren't out 40 minutes after their time."""
     out = []
@@ -292,7 +305,7 @@ def main(argv=None):
     now = dt.datetime.fromisoformat(a.now) if a.now else dt.datetime.now(UTC)
     today = now.astimezone(ET).date()
     out = []
-    for check in (lambda: health(now), lambda: previews(now, today), lambda: unbuilt(now, today), lambda: daily(now, today), lambda: nfl_cards(now, today), lambda: nfl_game_cards(now, today), lambda: recaps(now, today), lambda: scheduled(now), lambda: graphic_holds(now)):
+    for check in (lambda: health(now), lambda: previews(now, today), lambda: unbuilt(now, today), lambda: daily(now, today), lambda: nfl_cards(now, today), lambda: nfl_game_cards(now, today), lambda: recaps(now, today), lambda: scheduled(now), lambda: graphic_holds(now), lambda: page_flaws(now)):
         try:
             out += check()
         except Exception as e:  # noqa: BLE001  one broken check never hides the others, and is itself reported

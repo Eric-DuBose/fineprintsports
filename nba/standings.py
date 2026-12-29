@@ -293,7 +293,7 @@ def render(confs, through, out_png, source, players, sims):
     out_png.parent.mkdir(parents=True, exist_ok=True)
     html_path = out_png.with_suffix(".html")
     html_path.write_text(body)
-    fit.shot(html_path, out_png)   # never saves a page that runs off the bottom
+    fit.shot(html_path, out_png, strict=False)   # a long page is drawn smaller; the post carries the phone cards
     return html_path
 
 

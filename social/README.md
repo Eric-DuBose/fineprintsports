@@ -102,6 +102,8 @@ set (social/hook.py); NFL copy (standings, preview, recaps) uses claude-opus-5-6
   the Scorecard) draws a long page up to 10% smaller; the Tonight pages turn a full card into a row. A page that still can't fit is not saved.
 - **Held NFL recaps:** `nfl/live.py recheck` looks again the next morning on corrected data (`nfl-recheck.yml`). One that passes waits for
   Eric's OK; it never posts by itself.
+- **What the Copy Editor sees** (Eric, Dec 28 2026): every image in the post, plus the full website page. A wrong fact on either one holds the
+  post. A layout flaw holds it only when it is on an image in the post; on the page alone it is listed as WEBSITE in the alert and the post goes out.
 - **Hung runs:** a stalled GitHub download is dropped after 30 seconds and tried again, and every posting job has a time limit.
 
 ## Instagram (by hand, Dec 26 2026)

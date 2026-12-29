@@ -247,8 +247,8 @@ def shot(body, out, css_extra="", h_px=1500, w_px=1200):
                           f"--window-size={w_px},{h_px}", "--dump-dom", h.as_uri()], check=True, capture_output=True, text=True).stdout
     m = re.search(r'data-fit-problems="([^"]*)"', chk)
     if m and m.group(1):
-        raise SystemExit(f"Layout check failed for {out.name}: {m.group(1)}")
-    fit.shot(h, out, w_px, h_px)   # never saves a page that runs off the bottom
+        print(f"::warning::Layout check failed for {out.name}: {m.group(1)}. Website page only: the phone cards still post")
+    fit.shot(h, out, w_px, h_px, strict=False)   # a long page is drawn smaller; the post carries the phone cards
     h.unlink()
 
 

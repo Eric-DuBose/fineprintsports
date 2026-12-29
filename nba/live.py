@@ -229,7 +229,7 @@ def next_post():
             continue   # a recap missing one platform stays due (X only while it's current): post.py fills the missing one
         if dt.date.fromisoformat(c.parent.name) < dt.date.today() - dt.timedelta(days=2):
             continue
-        if held.blocked(f"nba-{c.stem}", c.parent / str(cap.get("png"))):   # held for its graphic: let the next game go
+        if held.blocked(f"nba-{c.stem}", held.shown(cap, c.parent)):   # held for its graphic: let the next game go
             continue
         due.append((bool(done), c.parent.name, not cap.get("gotn"), c.stem))  # never-posted first
     print("{3} {1}".format(*pick(due)) if due else "")

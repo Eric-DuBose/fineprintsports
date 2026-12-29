@@ -1,0 +1,17 @@
+{
+ "date": "2026-12-28",
+ "png": "tbl-car-after-one-2026-12-28.png",
+ "text": "Two days after their worst game in at least six years, the Lightning don't look much better. They're down 2-0 after one.\n\nNot working: the attack. 1 shot on goal, vs. 5 in Saturday's first.\nWorking: the defense. 3 shots allowed in close, vs. 12.\n\n#NHL #GoBolts #CarolinaCulture",
+ "alt": "Lightning at Hurricanes after one period: Carolina leads 2-0. Two line charts add up expected goals shot by shot, tonight at Carolina against Saturday at Florida. First period totals, Saturday then tonight. Lightning: shots on goal 5 then 1, expected goals 0.28 then 0.21. Against them: Florida had 15 shots on goal and 2.32 expected goals; Carolina had 8 and 0.92.",
+ "headline": "Not much better than Saturday",
+ "facts": {
+  "score after one": "Carolina 2, Lightning 0 (Robinson 6:02, Aho 13:14 on the power play)",
+  "Lightning shots on goal, first period": "1 tonight, 5 Saturday at Florida",
+  "Lightning expected goals, first period": "0.21 tonight, 0.28 Saturday",
+  "shots on goal allowed, first period": "8 to Carolina tonight, 15 to Florida Saturday",
+  "expected goals allowed, first period": "0.92 to Carolina tonight, 2.32 to Florida Saturday",
+  "shots allowed in close (unblocked, within 20 feet), first period": "3 tonight, 12 Saturday",
+  "worst game": "The Dec 26 loss at Florida (4-1) is the Lightning's worst game since at least 2020, playoffs included, by our model (668 games ranked)",
+  "dates": "Saturday was Dec 26; tonight is Monday Dec 28, two days later"
+ }
+}

@@ -63,7 +63,7 @@ sec_ = lambda title, t, p, c: (f'<tr class="sec"><td colspan="4" style="color:{c
     for m in ("goals", "xg", "sog", "near")))
 b = head("v1") + (f'<table><tr><th></th><th>{C["last_short"] if over else C["last_same"]}</th><th>{"Expected tonight" if over else "Expected by now"}</th><th class="n">Actual tonight</th></tr>'
      + sec_(f"What the {name[0]} created", ME, prev[ME], cm) + sec_(f"What the {name[0]} gave up", OPP, prev["opp"], co) + '</table>')
-P.append(shell("hockey", b, eyebrow=eb, source="Data: NHL. Fine Print model.", size=SIZE, css=CSS))
+P.append(shell("hockey", b, eyebrow=eb, source=C.get("note", "Data: NHL. Fine Print model."), size=SIZE, css=CSS))
 
 # ---- v2: the chance race
 W, H = 488, 178
@@ -158,19 +158,19 @@ def mini(t, lt, c):
 
 CSS4 = CSS + """h1{font-size:29px;margin:6px 0 4px}.deck{font-size:19px;line-height:1.25;margin-bottom:8px}.sb{margin-top:8px}
 .two{display:flex;justify-content:space-between}.two .lab{margin:0 0 2px;font-size:18px;white-space:nowrap}
-.key{display:flex;justify-content:center;gap:26px;font:600 17px Inter;margin:3px 0 4px}.yl{font:500 16px Inter;color:#4A4239;margin-bottom:3px}.key span{display:flex;align-items:center;gap:7px}
+.key{display:flex;justify-content:center;gap:22px;font:600 16px Inter;margin:3px 0 4px}.yl{font:500 16px Inter;color:#4A4239;margin-bottom:3px}.key span{display:flex;align-items:center;gap:7px}
 th{font-size:17px;padding:3px 0 5px}th:first-child,td:first-child{width:200px}th{white-space:nowrap}tr.r td{font-size:21px;padding:2px 0;border-bottom:0}tr.r td:first-child{font-size:19px}tr.r td.n{font-size:26px}
-tr.sec td{font-size:19px!important;padding:3px 0 0;border-bottom:0;border-top:1px solid #C9C0AF}tr.first td{border-top:0}"""
+tr.sec td.n{background:#E6E0D3}tr.sec td{font-size:19px!important;padding:3px 0 0;border-bottom:0;border-top:1px solid #C9C0AF}tr.first td{border-top:0}"""
 dash = lambda col, w, ds="": f'<svg width="30" height="8"><line x1="2" x2="29" y1="4" y2="4" stroke="{col}" stroke-width="{w}"{ds}/></svg>'
 # Two rows a side (Eric, Dec 28: "clean up the visual a bit"): goals are in the score line, close shots stay in the facts
-row4 = lambda title, t, p, c, first="": f'<tr class="sec {first}"><td colspan="2" style="color:{c}">{title}</td><td class="n"></td></tr>' + "".join(
+row4 = lambda title, t, p, c, first="", then="", now_="": f'<tr class="sec {first}"><td style="color:{c if first else INK}">{title}</td><td style="text-align:center;color:#6B6256">{then}</td><td class="n" style="color:{c}">{now_}</td></tr>' + "".join(
     f'<tr class="r"><td>{lab[m]}</td><td class="g">{f(m, p[m])}</td><td class="n" style="color:{c}">{f(m, now[t][m])}</td></tr>' for m in ("sog", "xg"))
 yl = '<div class="yl">xG added up, shot by shot</div>'
-b = head("v4") + (f'<div class="two"><div><div class="lab" style="color:{cm}">{name[0]} chances (xGF)</div>{yl}{mini(ME, ME, cm)}</div><div><div class="lab" style="color:{co}">{C["opp_place"]} chances (xGA)</div>{yl}{mini(OPP, LAST, co)}</div></div>'
-    f'<div class="key"><span>{dash(cm, 5)}{dash(co, 5)}Tonight</span><span>{dash(INK, 4, DOT)}Saturday</span></div>'
+b = head("v4") + (f'<div class="two"><div><div class="lab" style="color:{cm}">{name[0]} chances (xGF)</div>{yl}{mini(ME, ME, cm)}</div><div><div class="lab" style="color:{co}">Chances against (xGA)</div>{yl}{mini(OPP, LAST, co)}</div></div>'
+    f'<div class="key"><span>{dash(cm, 5)}{dash(co, 5)}Tonight at {C["opp_place"]}</span><span>{dash(INK, 4, DOT)}Saturday at {C["last_place"]}</span></div>'
     + f'<table><tr><th></th><th>{C["last_short"] if over else C["last_same"]}</th><th class="n">Tonight</th></tr>'
-    + row4(f"{name[0]}", ME, prev[ME], cm, "first") + row4("Opponent", OPP, prev["opp"], co) + '</table>')
-P.append(shell("hockey", b, eyebrow=eb, source="Data: NHL. Fine Print model.", size=SIZE, css=CSS4))
+    + row4(f"{name[0]}", ME, prev[ME], cm, "first") + row4("Against them", OPP, prev["opp"], co, then=C["last_place"], now_=C["opp_place"]) + '</table>')
+P.append(shell("hockey", b, eyebrow=eb, source=C.get("note", "Data: NHL. Fine Print model."), size=SIZE, css=CSS4))
 out.mkdir(parents=True, exist_ok=True)
 print(F["through"], "| goals", gl, "| share", round(share, 3)); print("now", now); print("want", want); print("prev", prev)
 print(render(P, out / "v", size=SIZE, strict=False))

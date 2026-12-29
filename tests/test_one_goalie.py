@@ -90,16 +90,18 @@ def test_slate_names_the_goalies_behind_the_number_it_returns(monkeypatch):
     monkeypatch.setitem(V._B, "B", dict(G=G, LU=LU)); monkeypatch.setattr(V, "NEWS", True)
     import news
     monkeypatch.setattr(news, "news_for", lambda *a, **k: ({"TBL": dict(out=[], back=[], goalies_out=[1], starter=None)}, "ok"))
-    def features(B, starters=None, news=None):
-        row = {**{f: 0.0 for f in V.SHIP}, "gk_id_h": 3, "gk_id_a": (starters or {}).get((9, tb), 2 if news else 1)}
+    def features(B, starters=None, news=None, unknown=()):
+        row = {**{f: 0.0 for f in V.SHIP}, "gk_id_h": 3, "gk_id_a": (starters or {}).get((9, tb), float("nan"))}
         return pd.DataFrame([row], index=[9])
     monkeypatch.setattr(V, "features_v3", features)
     monkeypatch.setattr(V, "fit", lambda *a, **k: (type("M", (), dict(coef_nat=0, intercept_nat=0)), 1))
     monkeypatch.setattr(V, "win_prob", lambda m, F, g: 0.6)
     away = lambda **k: V.slate("2026-12-28", [("TBL", "CAR")], **k)[1]["games"]["TBL@CAR"]
-    assert away()["starters"]["away"] == 1 and away()["known"] == []
+    none = away(); assert none["starters"]["away"] != none["starters"]["away"] and none["known"] == []   # not published: nobody is guessed
     given = away(starters={"TBL": 7}); assert given["starters"]["away"] == 7 and given["known"] == ["TBL"]
-    monkeypatch.setattr(V, "USE_NEWS", True); assert away()["starters"]["away"] == 2   # posted number uses the news: so does the card
+    monkeypatch.setattr(news, "news_for", lambda *a, **k: ({"TBL": dict(out=[], back=[], goalies_out=[], starter=5, starter_confirmed=False)}, "ok"))
+    pub = away(); assert pub["starters"]["away"] == 5 and pub["known"] == []   # published but not confirmed
+    monkeypatch.setattr(V, "USE_NEWS", True); assert away()["starters"]["away"] == 5   # posted number uses the news: so does the card
     with pytest.raises(ValueError, match="backwards"): V.slate("2026-12-28", [("CAR", "TBL")])
 
 

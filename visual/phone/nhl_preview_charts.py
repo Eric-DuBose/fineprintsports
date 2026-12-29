@@ -212,7 +212,7 @@ def cards(D):
     p.xlabel(1, "Start 1", "start"); p.xlabel(g, f"Start {g}", "end")
     out["E_goalie_running"] = shell("hockey", f'<h1>Vasilevskiy is heating up. Swayman cooled off.</h1>'
         f'<div class="deck">Goals saved compared with an average goalie facing the same shots, added up start by start.</div>{p.svg()}',
-        eyebrow=eb, source="Likely starters, not confirmed · Fine Print model · empty nets left out", css=CSS)
+        eyebrow=eb, source="Expected starters, not confirmed · Fine Print model · empty nets left out", css=CSS)
 
     # F: rank ladder
     keys = [("gf", "Goals for"), ("ga", "Goals against"), ("pp", "Power play"), ("pk", "Penalty kill"),

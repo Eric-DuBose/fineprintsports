@@ -592,6 +592,9 @@ def post_one(png, text, alt, mark, live, text_bsky=None, extra=None, cap=None, k
     said = (done.get("copy_editor") or {}).get("after")
     if said and (done.get("x") or done.get("bluesky")):   # out on one platform: the other gets the same checked words, no second paid edit
         text, text_bsky, cap = said, None, {**(cap or {}), "copy_approved": "the first platform's Copy Editor pass"}
+    import league_check   # free, and before the paid look: teams, home and away, time, records and scores against the league's own feed
+    day = date or (full.parent.name if re.fullmatch(r"\d{4}-\d\d-\d\d", full.parent.name) else None)
+    league_check.gate(kind, day, mark.stem, full, cap, [text, text_bsky, alt, (cap or {}).get("headline")])
     text, text_bsky, edited = copy_edit(text, mark.stem, {**(cap or {}), "alt": alt}, full, kind, text_bsky, date,
                                         keep_on_fail=kind == "nhl-special" or bool((cap or {}).get("at")))   # a caption checked ahead of time stands if the editor is down
     if cap and cap.get("link"):   # a promo's link goes in after the checks, above the hashtags
@@ -771,6 +774,11 @@ def post_nhl_preview(a, live):
         log(f"[thread] Game of the Night thread day; question: {q or 'none approved, posting without one'}")
     facts = preview_facts(hits[0].parent, th)
     check_goalies(a.game, th, hits[0].parent)
+    f, p0 = hits[0].parent / "facts.json", th["posts"][0]
+    if f.exists():
+        import league_check   # the league's own feed, read now: teams, home and away, start time, records, published goalies
+        league_check.gate("nhl-preview", json.loads(f.read_text())["date"], f"nhl-preview-{a.game}", ROOT / p0["png"], {"facts": json.loads(f.read_text())},
+                          [p0["text"], p0.get("text_bsky"), p0.get("alt")] + [al for _, al in p0.get("more", [])])
     ready, reports = [], []
     said = done.get("copy_editor") if any(done.get(f"{n}_done") for n in ("x", "bluesky")) else None
     if said and len(said) == len(th["posts"]) and all(r.get("after") for r in said):   # out on one platform: same checked words on the other
@@ -843,6 +851,9 @@ def post_nhl_preview(a, live):
     if live and new:
         done["updated_at"] = dt.datetime.now(dt.timezone.utc).isoformat()
         done["copy_editor"] = reports
+        f = hits[0].parent / "facts.json"   # who we said is in goal, so the post watch can see a late change
+        shown = [al for _, al in th["posts"][0].get("more", []) if al.startswith("The goalies.")]
+        if f.exists() and shown: done["starters"] = {t: g["name"] for t, g in (json.loads(f.read_text()).get("goalies") or {}).items() if g}
         mark.parent.mkdir(parents=True, exist_ok=True)
         mark.write_text(json.dumps(done, indent=2, ensure_ascii=False) + "\n")
         log(f"wrote {mark.relative_to(ROOT)}")

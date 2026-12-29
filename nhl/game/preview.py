@@ -378,6 +378,10 @@ def build(away, home, date, standings, starters=None):
             rec.append(dict(gid=int(gid), date=str(gd.get(gid, "")), opp=row.opp, home=bool(row.home), gf=int(row.gf), ga=int(row.ga), decision=x.decision,
                             result="W" if won else ("OTL" if x.decision != "REG" else "L")))
         teams[t]["recent"] = rec
+        res = [("W" if (T.loc[g_].hw == 1) == hm else "x") for g_, hm in zip(TG[TG.team == t].gid, TG[TG.team == t].home)][::-1]
+        # the whole run, not just the five games listed (Dec 28 2026: "won 5 straight" went out when San Jose had won 6)
+        teams[t]["won_in_a_row"] = next((i for i, x in enumerate(res) if x != "W"), len(res))
+        teams[t]["winless_in"] = next((i for i, x in enumerate(res) if x == "W"), len(res))
 
     # team goals saved above expected (all goalies): opponents' xG minus goals, empty nets and shootouts left out
     sv = sh[(sh.season == pregame.SEASON) & ~sh.empty_net & (sh.period_type != "SO")]
@@ -446,11 +450,11 @@ def build(away, home, date, standings, starters=None):
         faced = faced[(faced.home_id == REV[t]) | (faced.away_id == REV[t])]
         starts = faced.groupby("game_id").goalie_id.agg(lambda x: x.value_counts().index[0])
         # The goalie the win chance above assumes, never a second guess made here (Dec 28 2026: the card said Hildeby while
-        # the win chance had Vasilevskiy). No goalie to show when the model used none, or projected one who is reported out.
+        # the win chance had Vasilevskiy). No goalie to show when the model used none, or nobody has published a starter.
         gid, confirmed = in_goal.get(t), t in known
         if gid is None or gid not in G.index or (gid in ruled_out and not confirmed):
             print(f"::warning::{away}@{home}: no goalie card, {t}'s goalie in the win chance is "
-                  f"{'reported out: ' + str(P.get(gid, gid)) if gid in ruled_out else 'unknown'}")
+                  f"{'reported out: ' + str(P.get(gid, gid)) if gid in ruled_out else 'not published yet' if gid is None else 'without a game this season'}")
             goalies[t] = None; continue
         row = G.loc[gid]
         mine = gg.loc[gid].sort_index()
@@ -461,7 +465,7 @@ def build(away, home, date, standings, starters=None):
                           ga=int(row.ga), gsax_per_gp=round(float(row.gsax / row.gp), 2), rank=rk, of=int(len(Q)),
                           last10_gsax=round(float((l10.xga - l10.ga).sum()), 1), last10_gp=int(len(l10)),
                           sv=round(1 - sv.goal.sum() / len(sv), 3), starts_last5=int((starts.tail(5) == gid).sum()),
-                          status="confirmed starter" if confirmed else "likely starter (not confirmed)", confirmed=confirmed,
+                          status="confirmed starter" if confirmed else "expected starter (not confirmed)", confirmed=confirmed,
                           pid=gid)
 
     # ---- score sim

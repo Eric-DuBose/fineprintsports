@@ -54,6 +54,14 @@ if sc:
         print("probables:", json.dumps(c.get("probables"), default=str)[:600])
     print("parsed probables:", N.parse_espn_probables(sc))
 
+for d in (0, 1, 2):   # how early do starters show up, and with what status?
+    day = (datetime.date.fromisoformat(date) + datetime.timedelta(days=d)).isoformat()
+    raw = N._get(N.SCORE_URL.format(ymd=day.replace("-", "")), f"sample_score_{day}") or {}
+    teams = sum(len((e.get("competitions") or [{}])[0].get("competitors", [])) for e in raw.get("events", []) or [])
+    pr = N.parse_espn_probables(raw)
+    st = [((q.get("status") or {}).get("type"), (q.get("status") or {}).get("name")) for e in raw.get("events", []) or [] for c in (e.get("competitions") or [{}])[0].get("competitors", []) for q in c.get("probables") or []]
+    print(f"starters {day}: {len(pr)} of {teams} teams, {sum(v['confirmed'] for v in pr.values())} confirmed; statuses {sorted(set(map(str, st)))}; {pr}")
+
 print(f"\n=== NHL game center for {date}")
 sch = N._get(f"{N.NHL}/schedule/{date}", f"sample_sched_{date}") or {}
 games = [g for w in sch.get("gameWeek", []) if w.get("date") == date for g in w.get("games", [])]

@@ -48,6 +48,7 @@ The preview is one post carrying four cards, in this order: pick, little, ladder
   goalie, save percentage or the last 10. The card says whether they are confirmed, so never write that either one starts.
   When either goalie in facts.goalies is null there is no goalies card: make goalies_title "The goalies tonight".
   Never name a goalie who is not in facts.goalies, in any text.
+- recent lists only the last five games. For any streak use won_in_a_row or winless_in, which count the whole run.
 - post: the caption for all four cards. text (X, max 235 characters, no hashtags, no @), text_bsky (Bluesky, max 245, may be
   the same). Say who plays, where and the start time (listing.time, ET), then tell the one story of the game.
   Eric, Dec 12: the caption never says who we think wins. No pick, favorite, prediction or projected score

@@ -29,8 +29,10 @@ def record(label, png):
 
 
 def blocked(label, png):
+    """The hold that still stands. One with "again_after" (social/league_check.py) lapses then, so the post is checked afresh."""
     r = record(label, png)
-    return r if r and not r.get("release") else None
+    if not r or r.get("release"): return None
+    return None if r.get("again_after") and dt.datetime.now(dt.timezone.utc) >= dt.datetime.fromisoformat(r["again_after"]) else r
 
 
 def released(label, png):
@@ -38,8 +40,19 @@ def released(label, png):
     return bool(r and r.get("release"))
 
 
-def hold(label, png, problems):
+def clear(label, league=False):
+    """The league check passed: drop its own earlier hold. A Copy Editor hold is left alone."""
+    try:
+        if json.loads(path(label).read_text()).get("again_after") and league: path(label).unlink()
+    except (OSError, json.JSONDecodeError):
+        pass
+
+
+def hold(label, png, problems, again=None):
+    """again: minutes until the same post may be checked again without a new image."""
+    now = dt.datetime.now(dt.timezone.utc)
     DIR.mkdir(parents=True, exist_ok=True)
     path(label).write_text(json.dumps({"label": label, "png": pathlib.Path(png).name, "sha": _digest(png), "problems": problems,
-                                       "held_at": dt.datetime.now(dt.timezone.utc).isoformat()}, indent=2) + "\n")
+                                       "held_at": now.isoformat(),
+                                       **({"again_after": (now + dt.timedelta(minutes=again)).isoformat()} if again else {})}, indent=2) + "\n")
     print(f"::error title=Held for the graphic::{label}: {'; '.join(problems)}", flush=True)

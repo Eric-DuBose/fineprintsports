@@ -48,3 +48,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python social/alert.py "$RUNNER_TEMP/report.md"
+      - name: Delivery test (temporary, removed in the next commit)
+        if: github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api "repos/$GITHUB_REPOSITORY/issues/${{ github.event.pull_request.number }}/comments" -f body="Delivery test for the post alert. Nothing is wrong with any post." --jq .html_url

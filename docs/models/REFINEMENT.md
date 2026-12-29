@@ -94,7 +94,7 @@ scorecard's number crunching are plain scripts with no model calls.
 ## Running shadow tests (check at every monthly refinement)
 
 - NFL win probability v3 against v2.3 and nflverse, PRE-REGISTERED Dec 27 on games from Dec 28 2026 on: log loss in the last 10:00
-  (primary) and the last 5:00 of one-score games, paired by game. AMENDED Dec 29: games after Dec 28 post on v3.1, which prices
+  (primary) and the last 5:00 of one-score games, paired by game. AMENDED Dec 29: games from Dec 28 on post on v3.1, which prices
   field goal tries differently. Score v3 against v2.3 without those snaps, and v3.1 against v3 on those snaps alone. house_wp.pkl still holds the v2.3 model as "wp".
 
 - NHL player on-ice ratings, from Dec 25 2026: `python3 nhl/shadow/grade.py` (log `data/models/nhl_pregame_rapm_shadow.csv`,

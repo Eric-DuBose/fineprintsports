@@ -99,7 +99,7 @@ def cards(R):
         f'<table class="sw" style="margin-top:8px"><tr><th style="width:92px">Time</th><th class="l">Play</th><th style="width:130px">{NICK[W]}</th></tr>{rows}</table>', f"{NICK[W]} low: {low}"),
         f"{final}. The four biggest swings, with the {NICK[W]} win chance before and after: " + "; ".join(said) + "."))
 
-    E = R["EXP"]; swing = f'<b>{abs(R["luck_g"]):.0f}-point</b> shooting swing to the {NICK[W] if R["luck_g"] > 0 else NICK[L]}, {R["luck_txt"]}.'
+    E = R["EXP"]; swing = R["SWING"] + "."
     rows = "".join(f'<tr><td style="color:{COL[t]}"><b>{NICK[t]}</b></td><td><b>{E[t]["xpts"]:.0f}</b></td><td><b>{SC[t]}</b></td><td>{100 * R["FG"][t]:.0f}%</td><td>{100 * E[t]["xfg"]:.0f}%</td></tr>' for t in (W, L))
     out.append(("deserved", mk(
         f'{head}<div class="sec">Deserved to win</div><div class="tm" style="gap:14px;margin:6px 0">' + (f'<span class="big" style="font-size:60px">{big}</span>' if big else "")

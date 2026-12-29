@@ -19,7 +19,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python scripts/claim_audit_pull.py out
+      - run: python scripts/claim_audit_pull.py out && python scripts/_shape.py out/espn/nhl-2026020622.json.gz out/espn/nfl-2026_16_CLE_BAL.json.gz
       - uses: actions/upload-artifact@v4
         with:
           name: claim-audit

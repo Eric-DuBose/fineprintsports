@@ -1,0 +1,245 @@
+{
+ "at": "2026-12-29T09:35:00-05:00",
+ "png": "playoff-race-afc.png",
+ "more": [
+  [
+   "playoff-race-east.png",
+   "The Fine Print: NFC East: one spot, two teams. Whoever loses the division misses the playoffs. Giants, 8-6-1, 81% to get in. Win both: Nothing else needed, IN, 28%; Win 1 of 2: Commanders lose at least once, IN, 44%; Anything else, OUT, 6%; Lose both: Commanders lose out, IN, 8%; Anything else, OUT, 13%. Commanders, 7-7-1, 19% to get in. Win both: Giants lose at least once, IN, 9%; Anything else, OUT, 4%; Win 1 of 2: Giants lose out, IN, 11%; Anything else, OUT, 40%; Lose both: Nothing can save them, OUT, 37%. Our model's odds, ties not included."
+  ],
+  [
+   "playoff-race-nfc.png",
+   "The Fine Print: NFC: two spots, four teams. Two teams need one win. Two need a lot of help. Vikings, 10-5, 96% to get in. Win 1 or both: Nothing else needed, IN, 79%; Lose both: Rams win out, and Seahawks win at least once, OUT, 4%; Anything else, IN, 17%. Seahawks, 10-5, 96% to get in. Win 1 or both: Nothing else needed, IN, 83%; Lose both: Packers lose at least once, IN, 13%; Anything else, OUT, 4%. Rams, 8-7, 4% to get in. Win both: Vikings lose out, and Seahawks win at least once, IN, 4%; Anything else, OUT, 25%; Win 1 or 0: Nothing can save them, OUT, 71%. Packers, 8-7, 4% to get in. Win both: Seahawks lose out, IN, 4%; Anything else, OUT, 20%; Win 1 or 0: Nothing can save them, OUT, 76%. Our model's odds, ties not included."
+  ],
+  [
+   "playoff-race-close.png",
+   "The Fine Print: AFC: one win from in. The Chiefs and Bengals can both clinch this week. Chiefs, 10-5, >99% to get in. Win 1 or both: Nothing else needed, IN, 94%; Lose both: Browns, Patriots and Steelers win out, OUT, <1%; Anything else, IN, 6%. Bengals, 10-5, >99% to get in. Win 1 or both: Nothing else needed, IN, 92%; Lose both: Browns, Patriots and Steelers win out, and Chiefs win at least once, OUT, <1%; Anything else, IN, 7%. The Broncos are already in. Our model's odds, ties not included."
+  ]
+ ],
+ "text": "Eleven teams are playing for the last seven playoff spots. One more win puts the Chiefs, Bengals, Vikings or Seahawks in. For the Giants and Commanders, it's win the NFC East or miss out.\n\n#NFL",
+ "league_tags": [
+  "NFL",
+  "DawgPound",
+  "HereWeGo",
+  "ForeverNE",
+  "TogetherBlue",
+  "RaiseHail",
+  "ChiefsKingdom",
+  "RuleTheJungle",
+  "Skol",
+  "Seahawks",
+  "RamsHouse",
+  "GoPackGo"
+ ],
+ "cta": "Odds from our model. Ties not included.",
+ "headline": "Eleven teams, seven playoff spots",
+ "alt": "The Fine Print: AFC: three teams on the edge. Most likely, two get in and one misses. Steelers, 8-6-1, 85% to get in. Win both: Nothing else needed, IN, 29%; Win 1 of 2: Browns and Patriots win out, OUT, 2%; Anything else, IN, 47%; Lose both: Browns and Patriots each win at least once, OUT, 13%; Anything else, IN, 9%. Patriots, 8-7, 81% to get in. Win both: Nothing else needed, IN, 28%; Win 1 of 2: Browns win out, and Steelers win at least once, OUT, 8%; Anything else, IN, 48%; Lose both: Browns lose out, IN, 5%; Anything else, OUT, 11%. Browns, 8-7, 35% to get in. Win both: Patriots and Steelers win out, and Bengals and Chiefs each win at least once, OUT, 1%; Anything else, IN, 17%; Win 1 of 2: Patriots and Steelers each win at least once, OUT, 34%; Anything else, IN, 18%; Lose both: Nothing can save them, OUT, 30%. Our model's odds, ties not included.",
+ "approved": "PENDING: Eric reviews the four images before this merges (asked for Dec 29 2026, 12:49 AM ET). Card design approved Dec 26 2026.",
+ "facts": {
+  "images": "One post with 4 images; each alt text says what its image shows.",
+  "teams": {
+   "Giants": {
+    "record": "8-6-1",
+    "seed_now": 4,
+    "playoff_chance": "81%"
+   },
+   "Commanders": {
+    "record": "7-7-1",
+    "seed_now": 10,
+    "playoff_chance": "19%"
+   },
+   "Vikings": {
+    "record": "10-5",
+    "seed_now": 6,
+    "playoff_chance": "96%"
+   },
+   "Seahawks": {
+    "record": "10-5",
+    "seed_now": 7,
+    "playoff_chance": "96%"
+   },
+   "Rams": {
+    "record": "8-7",
+    "seed_now": 8,
+    "playoff_chance": "4%"
+   },
+   "Packers": {
+    "record": "8-7",
+    "seed_now": 9,
+    "playoff_chance": "4%"
+   },
+   "Steelers": {
+    "record": "8-6-1",
+    "seed_now": 6,
+    "playoff_chance": "85%"
+   },
+   "Patriots": {
+    "record": "8-7",
+    "seed_now": 7,
+    "playoff_chance": "81%"
+   },
+   "Browns": {
+    "record": "8-7",
+    "seed_now": 8,
+    "playoff_chance": "35%"
+   },
+   "Chiefs": {
+    "record": "10-5",
+    "seed_now": 5,
+    "playoff_chance": ">99%"
+   },
+   "Bengals": {
+    "record": "10-5",
+    "seed_now": 4,
+    "playoff_chance": ">99%"
+   }
+  },
+  "spots": "The 11 chances add to exactly 7, so these teams fill the last 7 spots (3 NFC, 4 AFC). The other 7 have clinched.",
+  "one_win": "Chiefs, Bengals, Vikings and Seahawks: one win in either remaining game gets them in, whatever else happens.",
+  "nfc_east": "Giants or Commanders: only the division winner makes the playoffs.",
+  "note": "IN and OUT lines checked with two separate tiebreaker programs; ties not included. Late December: these are real clinching paths."
+ },
+ "league": {
+  "rows": {
+   "NYG": "8-6-1",
+   "WAS": "7-7-1",
+   "MIN": "10-5",
+   "SEA": "10-5",
+   "LA": "8-7",
+   "GB": "8-7",
+   "PIT": "8-6-1",
+   "NE": "8-7",
+   "CLE": "8-7",
+   "KC": "10-5",
+   "CIN": "10-5",
+   "DEN": "11-4"
+  },
+  "seeds": {
+   "NYG": 4,
+   "WAS": 10,
+   "MIN": 6,
+   "SEA": 7,
+   "LA": 8,
+   "GB": 9,
+   "PIT": 6,
+   "NE": 7,
+   "CLE": 8,
+   "KC": 5,
+   "CIN": 4,
+   "DEN": 2
+  },
+  "sport": "nfl",
+  "slate": [
+   [
+    "BAL",
+    "CIN",
+    "2026-12-31",
+    "8:15"
+   ],
+   [
+    "WAS",
+    "JAX",
+    "2027-01-02",
+    "4:30"
+   ],
+   [
+    "KC",
+    "LAC",
+    "2027-01-02",
+    "8:00"
+   ],
+   [
+    "SEA",
+    "CAR",
+    "2027-01-03",
+    "1:00"
+   ],
+   [
+    "IND",
+    "CLE",
+    "2027-01-03",
+    "1:00"
+   ],
+   [
+    "NYG",
+    "DAL",
+    "2027-01-03",
+    "1:00"
+   ],
+   [
+    "MIN",
+    "NYJ",
+    "2027-01-03",
+    "1:00"
+   ],
+   [
+    "LA",
+    "TB",
+    "2027-01-03",
+    "1:00"
+   ],
+   [
+    "PIT",
+    "TEN",
+    "2027-01-03",
+    "1:00"
+   ],
+   [
+    "DEN",
+    "NE",
+    "2027-01-03",
+    "8:20"
+   ],
+   [
+    "HOU",
+    "GB",
+    "2027-01-04",
+    "8:15"
+   ],
+   [
+    "PIT",
+    "BAL",
+    "2027-01-10"
+   ],
+   [
+    "CLE",
+    "CIN",
+    "2027-01-10"
+   ],
+   [
+    "DET",
+    "GB",
+    "2027-01-10"
+   ],
+   [
+    "LV",
+    "KC",
+    "2027-01-10"
+   ],
+   [
+    "SEA",
+    "LA",
+    "2027-01-10"
+   ],
+   [
+    "CHI",
+    "MIN",
+    "2027-01-10"
+   ],
+   [
+    "MIA",
+    "NE",
+    "2027-01-10"
+   ],
+   [
+    "PHI",
+    "NYG",
+    "2027-01-10"
+   ],
+   [
+    "DAL",
+    "WAS",
+    "2027-01-10"
+   ]
+  ]
+ }
+}

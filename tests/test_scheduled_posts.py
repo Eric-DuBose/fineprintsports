@@ -70,3 +70,18 @@ def test_post_now_only_by_hand_and_never_twice(one, monkeypatch):
     monkeypatch.setenv("GITHUB_EVENT_NAME", "workflow_dispatch"); assert post.post_now("a", early)
     assert not post.post_now("a", late) and not post.post_now("missing", early)
     (one / "graphics/posted/scheduled-a.json").write_text('{"x": "u", "bluesky": "u"}'); assert not post.post_now("a", early)
+
+
+def test_every_image_a_queued_post_names_is_there():
+    for f in FILES:
+        cap = json.loads(f.read_text()); more = cap.get("more", [])
+        assert len(more) <= 3 and all(alt.strip() for _, alt in more), f.name   # X and Bluesky take four images
+        assert all((f.parent / p).exists() for p in [cap["png"]] + [m for m, _ in more]), f.name
+
+
+def test_a_queued_post_sends_all_its_images(one, monkeypatch):
+    (one / "graphics/scheduled/a.json").write_text(json.dumps({"at": "2026-12-25T09:00:00-05:00", "png": "a.png", "more": [["b.png", "second"]], "text": "t", "alt": "first"}))
+    for n in "ab": (one / f"graphics/scheduled/{n}.png").write_bytes(b"x")
+    sent = {}; monkeypatch.setattr(post, "due", lambda *a: ["a"]); monkeypatch.setattr(post, "post_one", lambda png, *a, **k: sent.update(png=png, **k) or [])
+    post.post_scheduled(type("A", (), {"game": None, "mode": "dry"})(), False)
+    assert sent["png"].name == "a.png" and [(p.name, al) for p, al in sent["extra"]] == [("b.png", "second")]

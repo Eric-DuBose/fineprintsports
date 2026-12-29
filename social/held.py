@@ -8,7 +8,7 @@ import datetime as dt, hashlib, json, pathlib, re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DIR = ROOT / "graphics/posted/held"
-CARDS = False   # True: the Copy Editor gets the phone cards in the post instead of the website page. Off until Eric says yes (asked Dec 28 2026)
+CARDS = True   # the Copy Editor gets the phone cards in the post instead of the website page, in the same single paid call (Eric, Dec 28 2026)
 
 
 def path(label):

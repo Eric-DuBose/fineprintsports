@@ -1,0 +1,109 @@
+{
+ "at": "2026-12-29T13:35:00-05:00",
+ "png": "playoff-seeds-divisions.png",
+ "more": [
+  [
+   "playoff-seeds-top.png",
+   "The Fine Print: Who gets the No. 1 seeds. It comes with a week off and home games until the Super Bowl. NFC: 49ers 81%, Bears 11%, Lions 8%. Two wins and it goes to the 49ers. If they lose either, the Bears or Lions take it by winning both. AFC: Bills 98%, Jaguars 2%. One win gives it to the Bills. So does one Jaguars loss. Lions at Bears, Sunday 4:25 PM ET: The winner is the No. 1 or 2 seed. The loser is No. 5 or 6 and opens on the road. Our model's odds, ties not included."
+  ]
+ ],
+ "text": "Lions at Bears on Sunday decides the NFC North. The winner is the No. 1 or 2 seed. The loser drops to No. 5 or 6 and opens the playoffs on the road.\n\n#NFL",
+ "league_tags": [
+  "NFL",
+  "DaBears",
+  "OnePride",
+  "FTTB",
+  "BillsMafia",
+  "TogetherBlue",
+  "RaiseHail",
+  "BroncosCountry",
+  "ChiefsKingdom",
+  "RuleTheJungle",
+  "DUUUVAL",
+  "DawgPound",
+  "HereWeGo"
+ ],
+ "cta": "Odds from our model. Ties not included.",
+ "headline": "Four division titles are still open",
+ "alt": "The Fine Print: Four division titles are open. What settles each one, with two games left. NFC North: Bears 58%, Lions 42%. Lions at Bears, Sunday 4:25 PM ET. The winner takes it. NFC East: Giants 81%, Commanders 19%. The Commanders have to win more of their last two games than the Giants do. AFC West: Broncos 84%, Chiefs 16%. The Chiefs have to win both, and the Broncos have to lose to the Chargers in Week 18. AFC North: Bengals 95%, Browns 3%, Steelers 2%. One more win gives it to the Bengals. Our model's odds, ties not included.",
+ "facts": {
+  "images": "One post with 2 images; each alt text says what its image shows.",
+  "division_odds": {
+   "NFC North": {
+    "Bears": "58%",
+    "Lions": "42%"
+   },
+   "NFC East": {
+    "Giants": "81%",
+    "Commanders": "19%"
+   },
+   "AFC West": {
+    "Broncos": "84%",
+    "Chiefs": "16%"
+   },
+   "AFC North": {
+    "Bengals": "95%",
+    "Browns": "3%",
+    "Steelers": "2%"
+   }
+  },
+  "no1_seed_odds": {
+   "NFC": {
+    "49ers": "81%",
+    "Bears": "11%",
+    "Lions": "8%"
+   },
+   "AFC": {
+    "Bills": "98%",
+    "Jaguars": "2%"
+   }
+  },
+  "lions_at_bears": "Sunday Jan 3, 4:25 PM ET. In every finish the winner wins the NFC North and is the No. 1 or 2 seed; the loser is a wild card at No. 5 or 6, and wild cards open on the road.",
+  "lines": "Every sentence held in 120,000 finishes checked with two separate tiebreaker programs. Ties not included. The Bills, Jaguars, 49ers and Panthers have already won their divisions.",
+  "note": "Late December: these are real clinching paths."
+ },
+ "league": {
+  "rows": {
+   "CHI": "12-3",
+   "DET": "12-3",
+   "NYG": "8-6-1",
+   "WAS": "7-7-1",
+   "DEN": "11-4",
+   "KC": "10-5",
+   "CIN": "10-5",
+   "CLE": "8-7",
+   "PIT": "8-6-1",
+   "SF": "13-2",
+   "BUF": "13-2",
+   "JAX": "11-4"
+  },
+  "seeds": {
+   "CHI": 2,
+   "DET": 5,
+   "NYG": 4,
+   "WAS": 10,
+   "DEN": 2,
+   "KC": 5,
+   "CIN": 4,
+   "CLE": 8,
+   "PIT": 6,
+   "SF": 1,
+   "BUF": 1,
+   "JAX": 3
+  },
+  "slate": [
+   [
+    "DET",
+    "CHI",
+    "2027-01-03",
+    "4:25"
+   ],
+   [
+    "LAC",
+    "DEN",
+    "2027-01-10"
+   ]
+  ],
+  "sport": "nfl"
+ }
+}

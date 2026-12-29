@@ -198,7 +198,7 @@ async function previewPage(id) {
     ${section("p-heat", "Where they shoot from", `Season 5-on-5 expected goals per game from each area, against the league average. Darker = more than an average team.`,
       `<div class="two"><div><h3>${tn(a, P, nm(a))} shooting</h3><div class="svgbox" id="hm-a"></div></div><div><h3>${tn(h, P, nm(h))} allowing</h3><div class="svgbox" id="hm-h"></div></div>
        <div><h3>${tn(h, P, nm(h))} shooting</h3><div class="svgbox" id="hm-h2"></div></div><div><h3>${tn(a, P, nm(a))} allowing</h3><div class="svgbox" id="hm-a2"></div></div></div>`)}
-    ${section("p-goal", "In goal", "Likely starters as projected that morning", `<div class="two"><div>${gl(a, P.goalies[a], ca)}</div><div>${gl(h, P.goalies[h], ch)}</div></div>`)}
+    ${section("p-goal", "In goal", "The goalies our win chance uses", `<div class="two"><div>${gl(a, P.goalies[a], ca)}</div><div>${gl(h, P.goalies[h], ch)}</div></div>`)}
     ${section("p-little", "The little things", "Small number = league rank", `<div class="scroll"><table><thead><tr><th class="l">Stat</th><th style="color:${ca}">${esc(nm(a))}</th><th style="color:${ch}">${esc(nm(h))}</th></tr></thead><tbody>${lt}</tbody></table></div>`)}
     ${section("p-form", "Form and history", "", `<div class="two"><div><h3>Last five</h3><p class="tw">${tn(a, P, nm(a))} <span class="form">${form(A)}</span></p><p class="tw">${tn(h, P, nm(h))} <span class="form">${form(H)}</span></p></div>
       <div><h3>Recent meetings</h3><div class="scroll"><table><tbody>${h2h || '<tr><td class="l">No recent meetings</td></tr>'}</tbody></table></div></div></div>`)}

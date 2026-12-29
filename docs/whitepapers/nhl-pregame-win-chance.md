@@ -31,12 +31,12 @@ Walk-forward log loss, each game predicted by a model fit only on earlier dates:
 Pooled paired gain -0.0053 (95% interval -0.0084 to -0.0020), better in five of six seasons; 2025-26 is worse by
 +0.0041 (interval -0.0025 to +0.0106). No single input cleared the per-season gate on its own, which is why the review
 left the choice to Eric; he chose the five-input model on December 11. Calibration is within 4 points in every decile.
-Starters are the NHL's confirmed starters when the card passes them (`STARTERS` in `tonight.py`, `--starters` in the
-preview); otherwise the team's most frequent starter over its last 10 games, or, on the second night of a back-to-back
-(from Dec 12), the most used goalie other than last night's starter. That raised the projection's hit rate on
-back-to-backs from 21-33% to 71-81% per season (all games 55-58% to 63-66%); production-like log loss did not move
-measurably (+0.16 thousandths [-0.53, +0.95]). If last night's starter is missing from the lineups file, `slate()`
-refuses (the card falls back to v2 and logs it) instead of silently using the regular starter. Past games that never
+Starters for a game not yet played are ESPN's published probable starters (`nhl/game/news.py`, from v3.2, Dec 29), read
+when the number is made; the desk's own `STARTERS` wins when filled. The model never projects a starter. With none
+published, no goalie is named and the input is the average rating of the goalies who started the team's earlier games
+this season, weighted by starts. Against the old projection this shows no accuracy gain (actual starters +0.23
+thousandths [-0.45, +0.90], positive is worse); it ships because the input is a published fact (Eric, Dec 28).
+If last night's starter is missing from the lineups file, `slate()` refuses instead of using a stale goalie. Past games that never
 finished (postponements) are dropped before rest and back-to-backs are counted. Lineups are projected as the team's last lineup until the game is played.
 
 Fit on games before 2026-12-10 (6,733 games), coefficients per natural unit: xG gap 6.85, goalie 0.47, special teams
@@ -60,9 +60,8 @@ points wide) and projected inputs add about 1.6 more, so a decimal claims precis
   1st/99th percentile gap, near the 0.40 cap in the definition of done. A heavier penalty on the secondary inputs
   (SEC_K 3, docs/whitepapers/review/nhl-pregame-v3-retest.md) calibrates 2025-26 but loses in four of five seasons and
   was picked with the test seasons in view, so it is not shipped; it is tracked on games after Dec 12.
-- **Starters are projected** unless `STARTERS` is filled from NHL.com. The projection is weakest in a team's first
-  game of a season (goalie history carries over the summer: right about half the time) and for teams with only one
-  goalie in their last 10 starts.
+- **Starters are ESPN's published list**, which can change before puck drop. The post watch flags a posted preview
+  whose starter changed. ESPN's morning accuracy can't be backtested (its past pages show the final starter).
 - Lineups are projected as the team's last lineup until the game is played, so a player hurt last night counts as
   playing and a returning star as absent for one game. Skater value is offense only (no shift data). The injury-report
   number is computed and logged but not posted (next section).
@@ -95,9 +94,9 @@ seasons choosing (`nhl/review/injuries_review.py`):
   seasons; lineup push up to 0.39 logit. Dropped.
 
 Production gap (definition of done, item 6): posting from the last lineup and projected goalies instead of the real
-ones changes test-season log loss by -0.64 [-3.07, +1.84] thousandths; with the report, -0.17 [-2.24, +1.94]. Confirmed
-starting goalies would enter the existing STARTERS input once a source is verified (`news.GOALIES_NHL`,
-`news.GOALIES_ESPN`, both off; Daily Faceoff fails the terms check).
+ones changes test-season log loss by -0.64 [-3.07, +1.84] thousandths; with the report, -0.17 [-2.24, +1.94]. Published
+starting goalies come from ESPN's scoreboard (`news.GOALIES_ESPN`, on from v3.2); the NHL's own starter flag
+(`news.GOALIES_NHL`) is empty until play starts and stays off; Daily Faceoff fails the terms check.
 
 The sections below document version 2, which v3 builds on.
 

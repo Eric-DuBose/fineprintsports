@@ -8,6 +8,8 @@ Kinds of line:
   MISSING  a post that should be out by now, with what is known about why
   HELD     a recap our own checks stopped
   WEBSITE  a full page with a layout flaw; its post carries phone cards and is not held
+  CHANGED  a preview that is out names a goalie the published starters no longer list
+  UNSIGNED a post that went out without the sign-off
   READY    a held NFL recap that passes on the league's corrected data and waits for Eric (nfl/live.py recheck)
 Schedule: NHL nhl/game/data/games_<season>.csv, NBA nba/data/slate_<date>.csv, NFL the nflverse schedule. The daily and weekly
 graphics are DAILY below, plus nfl_cards(). What went out: graphics/posted/. .github/workflows/post-watch.yml runs it every 15 minutes and the
@@ -263,6 +265,20 @@ def health(now):
     return out
 
 
+def goalie_changes(now, today, probables=None):
+    """A preview already out names a goalie that ESPN's published starters no longer list, and the game hasn't started."""
+    due = [(gid, who, d["starters"]) for gid, who, start, _ in nhl_games(today) if now < start
+           for d in [posted(f"nhl-preview-{gid}")] if d.get("starters")]
+    if not due: return []
+    sys.path.insert(0, str(ROOT / "nhl/game"))
+    import news
+    if probables is None:
+        probables = news.parse_espn_probables(news._get(news.SCORE_URL.format(ymd=today.strftime("%Y%m%d")), f"watch_{now:%H%M}"))
+    return [f"CHANGED: NHL preview {who} is out with {name} in goal for {t}; the published starter is now {probables[t]['name']}"
+            + (" (confirmed)" if probables[t]["confirmed"] else "")
+            for _, who, st in due for t, name in st.items() if t in probables and news.key(probables[t]["name"]) != news.key(name)]
+
+
 def graphic_holds(now):
     """Posts the Copy Editor stopped for something wrong on the graphic (social/held.py), from the last two days."""
     out = []
@@ -271,9 +287,17 @@ def graphic_holds(now):
         if not r.get("held_at") or r.get("release") or now - dt.datetime.fromisoformat(r["held_at"]) > dt.timedelta(hours=48): continue
         d = posted(f.stem)
         if d.get("x") or d.get("bluesky"): continue
-        out.append(f"HELD: {f.stem}, the Copy Editor stopped the graphic: {'; '.join(r.get('problems') or [])[:300]} "
+        out.append(f"HELD: {f.stem}, stopped before posting: {'; '.join(r.get('problems') or [])[:300]} "
                    f"(to post it anyway, add \"release\": true to graphics/posted/held/{f.name})")
     return out
+
+
+def unsigned(today):
+    """Any post from today or yesterday that went out without the Editor in Chief's sign-off (social/signoff.py; Eric, Dec 28 2026)."""
+    import contextlib, io, signoff
+    with contextlib.redirect_stdout(io.StringIO()):
+        bad = [r[0] for d in (today - dt.timedelta(days=1), today) if str(d) >= signoff.SINCE for r in signoff.report(str(d))]
+    return [f"UNSIGNED: {n} went out without the Editor in Chief's sign-off" for n in bad]
 
 
 def page_flaws(now):
@@ -303,7 +327,10 @@ def main(argv=None):
     now = dt.datetime.fromisoformat(a.now) if a.now else dt.datetime.now(UTC)
     today = now.astimezone(ET).date()
     out = []
-    for check in (lambda: health(now), lambda: previews(now, today), lambda: unbuilt(now, today), lambda: daily(now, today), lambda: nfl_cards(now, today), lambda: nfl_game_cards(now, today), lambda: recaps(now, today), lambda: scheduled(now), lambda: graphic_holds(now), lambda: page_flaws(now)):
+    checks = (lambda: health(now), lambda: previews(now, today), lambda: unbuilt(now, today), lambda: daily(now, today), lambda: nfl_cards(now, today),
+              lambda: nfl_game_cards(now, today), lambda: recaps(now, today), lambda: scheduled(now), lambda: graphic_holds(now), lambda: page_flaws(now),
+              lambda: goalie_changes(now, today), lambda: unsigned(today))
+    for check in checks:
         try:
             out += check()
         except Exception as e:  # noqa: BLE001  one broken check never hides the others, and is itself reported

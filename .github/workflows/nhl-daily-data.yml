@@ -10,6 +10,7 @@ name: NHL daily data
 on:
   schedule:
     - cron: "30 9 * * *"    # 4:30 AM ET (EST): every game from last night is final
+    - cron: "10 13 * * *"   # 8:10 AM ET: injuries and published starting goalies before the Tonight page is built (job news)
     - cron: "30 16 * * *"   # 11:30 AM ET: injury report after morning skates (job news)
     - cron: "30 22 * * *"   # 5:30 PM ET: injury report before the evening slate (job news)
   workflow_dispatch:

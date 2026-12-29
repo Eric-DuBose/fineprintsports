@@ -27,8 +27,9 @@ was reset), attach the repo (add_repo, push access), clone it to /home/claude/nh
 3. `python3 scenarios.py data/standings_D-1.csv AWAY@HOME ...` (exhaustive). Check flips with an
    exhaustive per-conference run; a ★ 3-2-1 line appears only where a flip is possible, with its exact condition.
 4. Streaks/form from data/history (games.csv); milestones only from sourced previews (NHL On Tap, team sites).
-5. Edit the config block in tonight.py (dates, SNAP, HEADLINE, GOTN, GAMES, STATS, BUZZ, and STARTERS once the NHL.com
-   game center confirms a starting goalie, e.g. {"BOS": "Michael DiPietro"}; anyone missing is projected) and render
+5. Edit the config block in tonight.py (dates, SNAP, HEADLINE, GOTN, GAMES, STATS, BUZZ, and STARTERS only to override a
+   published starter; goalies come from ESPN's expected starters in nhl/game/data/news/news_D.json, pulled 8:10 AM ET, and a team
+   without one prints "Not announced") and render
    `out/tonight_D.png`. The page writes a callout for both teams, the season series and the goalies itself (tonight_notes.py),
    and prints one line from the config: the first outcome bullet that isn't "Either result". Keep filling in WATCH, NOTE and ★;
    gotn.py and the log read them. HEADLINE says how many games, so no STATS number repeats that. Rendering takes about a minute.

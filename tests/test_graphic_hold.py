@@ -118,3 +118,12 @@ def test_post_one_sends_what_goes_out(png, tmp_path, monkeypatch):
         monkeypatch.setattr(held, "CARDS", on); cs[:] = c
         with pytest.raises(SystemExit): post.post_one(png, TEXT, "alt", tmp_path / "m.json", False, kind="nba-tonight", date="2026-12-28")
         assert seen["img"] == want
+
+
+def test_a_league_hold_on_a_recap_frees_the_queue(png, tmp_path, monkeypatch):
+    """The league check, the Copy Editor and nba/live.py's queue must tie a hold to the same images, or a held game blocks the next one."""
+    import league_check, signoff
+    cs = cards(tmp_path); cap = {"png": png.name, "cards": [{"png": c.name, "alt": "a"} for c in cs]}
+    monkeypatch.setattr(league_check, "gate", lambda k, d, label, img, *a: league_check.stop(label, img, ["home and away are flipped"]))
+    with pytest.raises(SystemExit): post.post_one(png, TEXT, "alt", tmp_path / "nba-1.json", False, cap=cap, kind="nba-recap")
+    assert held.blocked("nba-1", held.shown(cap, tmp_path))

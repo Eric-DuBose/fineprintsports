@@ -1,0 +1,22 @@
+# Reads back what we already published and compares it with the league's own feed (social/league_check.py). Posts nothing, makes
+# no paid calls. Runs when the check changes, or by hand for any days.
+name: League check replay
+on:
+  workflow_dispatch:
+    inputs:
+      days: { description: "Days to read back, e.g. 2026-12-27 2026-12-28", required: true }
+  pull_request:
+    paths: ["social/league_check.py", ".github/workflows/league-check.yml"]
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - env:
+          DAYS: ${{ inputs.days || '2026-12-22 2026-12-26 2026-12-27 2026-12-28' }}
+        run: python social/league_check.py --replay $DAYS

@@ -28,6 +28,13 @@ nhl/contracts/signings.csv; then run `python3 nhl/contracts/resign.py --backtest
 add it with the link to nhl/contracts/offers.csv. The card shows one price, never a range (Eric, Dec 25). Roles (line or pair, power play, penalty kill) come from
 nhl/holiday/data shift reports: run the "NHL season shifts" Action first if the file is more than a few days behind. Method: docs/whitepapers/nhl-resign-cost.md.
 
+In-progress card, tonight vs. the last game (G-109; Eric, Dec 28 2026: owned by the NHL desk, use it for in-progress prompts that compare
+with the prior game): on call, any team, any point of a game. Run the "NHL live look-in" Action with games="TBL --data", copy facts.json and
+events.json from the lookin-output branch, then `python3 nhl/lookin/story.py <that folder> TBL --head "..." --deck "..." --out <folder>`.
+It finds the last game itself. Pull again at the end of the period: the NHL removes and changes shots during play. Check the score and
+the last game's result somewhere else, then send Eric the card and a caption on what is and isn't working, for and against. Never posted by us
+unless he says so. Layout is locked: lines only, tonight in team color, last game dotted black, no expected line.
+
 Player evaluations (Eric, Dec 12 and Dec 17 2026): on call only. When Eric names an NHL player, hand it to the Analyst,
 who follows docs/players/DEEP-DIVE-TEMPLATE.md. Never scheduled, never posted; Eric reviews and publishes.
 

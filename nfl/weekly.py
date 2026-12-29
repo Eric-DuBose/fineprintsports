@@ -539,6 +539,7 @@ def standings(games_csv, date, out):
            f"for each conference from {N_SIM:,} simulations. Top Super Bowl odds: "
            + ", ".join(f"{NICK[t]} {v['sb'] * 100:.0f} percent" for t, v in top) + "." + eq_alt)
     return {"text": text, "alt": alt[:1000], "facts": facts, "headline": headline, "plain": plain, "model": model_note(R_),
+            "league": {"rows": {R["team"]: wl(R) for R in allr}},   # for social/league_check.py
             "league_tags": ["NFL", *dict.fromkeys(TAG[t] for t in named + [t for t, _ in top])],
             "title_odds": {k: round(v["sb"] * 100, 2) for k, v in TM.items()}}   # Thursday's Super Bowl card prints these (nfl/playoff_post.py)
 
@@ -832,6 +833,7 @@ def schedule(games_csv, date, out):
            "league_tags": ["NFL", *dict.fromkeys(TAG[x[s]] for x in top3 for s in ("away", "home"))],
            "model": model_note(R_), "posted_picks": posted, "score_picks": SP, "expected_totals": XT,
            "cards": NW.data(card_games, SIM_NOW, rec, STATS, best_id, lev)}
+    res["league"] = {"slate": [[x["away"], x["home"]] for x in SG.values()], "rows": {R["team"]: wl(R) for R in rec.values()}}   # for social/league_check.py
     if R_.get("shadow") is not None:   # availability model in shadow: its lines for the same games, never printed
         res["shadow"] = R_["shadow"]
     if parts[1]:

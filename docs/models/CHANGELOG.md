@@ -18,6 +18,14 @@ Format:
 
 ---
 
+## 2026-12-29 · NHL pregame v3.1 -> v3.2 · PR 321
+- Change: for a game not yet played, the starting goalie is ESPN's published probable starter (nhl/game/news.py). Our projected starter is no longer used in the posted number or on any card. Where no starter is published, no goalie is named and the input is the average rating of the goalies who started the team's earlier games this season, weighted by starts. The fitted model is unchanged and still trains on actual starters.
+- Why: Eric (Dec 28): "Starting goalie should be pulled from expected starter sources ... Our model should not 'predict' the starter." That night a preview's goalie card named Hildeby while the win chance assumed Vasilevskiy. The old projection named the right goalie in 62.5% of team-games this season (772 of 1,236). The input is now a published fact, not a guess.
+- Evidence: no accuracy gain is shown. Actual starters (the best any source can do) against the old projection, log loss .6607 -> .6609 on 7,022 unseen games since 2021-22, change +0.23 thousandths [-0.45, +0.90]; 2026-27 .6608 -> .6612, +0.45 [-1.25, +2.12] (positive is worse). Both intervals include zero, so this does not meet the Dec 9 acceptance rule and ships on Eric's instruction. The no-name input against the old projection: +0.38 [-0.20, +0.95]; against league average: -0.46 [-1.30, +0.36]. As a goalie estimate the no-name input misses the actual starter's rating by .075 goals a game, league average by .115. ESPN's past pages show the final starter, so its morning accuracy can't be backtested; it is graded forward from the saved news files. Script: nhl/review/published_starters_review.py.
+- Posts affected: win chances on the Tonight card and NHL previews, and the goalies they name. This season the number moves 0.8 points on average between the old projection and the actual starter, 2.8 at the 95th percentile. Posted numbers stay as posted. Eric OK: Dec 28, his instruction in the thread "Operations: Cut errors in our posts".
+- Rolled back if: proposed by the Statistician, not yet graded by any job: over the next 300 games, ESPN's last published starter before the post is right less often than the old projection on the same team-games.
+- Still on the old projection, not posted to social: the site's playoff odds (nhl/game/season_sim.py), the shadow test (nhl/shadow/shadow.py) and the app's game (app/scripts/play.py).
+
 ## 2026-12-28 · Daily model watch: NFL gap flag 8 -> 15 points
 - Change: the watch flags an NFL game when our win chance is 15+ points from the no-vig market. NHL and NBA stay at 8.
 - Why: at 8 the flag fired on about 6 NFL games a week, most of them normal for this model.

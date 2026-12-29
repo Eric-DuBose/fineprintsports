@@ -212,6 +212,20 @@ def health(now):
     return out
 
 
+def goalie_changes(now, today, probables=None):
+    """A preview already out names a goalie that ESPN's published starters no longer list, and the game hasn't started."""
+    due = [(gid, who, d["starters"]) for gid, who, start, _ in nhl_games(today) if now < start
+           for d in [posted(f"nhl-preview-{gid}")] if d.get("starters")]
+    if not due: return []
+    sys.path.insert(0, str(ROOT / "nhl/game"))
+    import news
+    if probables is None:
+        probables = news.parse_espn_probables(news._get(news.SCORE_URL.format(ymd=today.strftime("%Y%m%d")), f"watch_{now:%H%M}"))
+    return [f"CHANGED: NHL preview {who} is out with {name} in goal for {t}; the published starter is now {probables[t]['name']}"
+            + (" (confirmed)" if probables[t]["confirmed"] else "")
+            for _, who, st in due for t, name in st.items() if t in probables and news.key(probables[t]["name"]) != news.key(name)]
+
+
 def graphic_holds(now):
     """Posts the Copy Editor stopped for something wrong on the graphic (social/held.py), from the last two days."""
     out = []
@@ -220,7 +234,7 @@ def graphic_holds(now):
         if not r.get("held_at") or r.get("release") or now - dt.datetime.fromisoformat(r["held_at"]) > dt.timedelta(hours=48): continue
         d = posted(f.stem)
         if d.get("x") or d.get("bluesky"): continue
-        out.append(f"HELD: {f.stem}, the Copy Editor stopped the graphic: {'; '.join(r.get('problems') or [])[:300]} "
+        out.append(f"HELD: {f.stem}, stopped before posting: {'; '.join(r.get('problems') or [])[:300]} "
                    f"(to post it anyway, add \"release\": true to graphics/posted/held/{f.name})")
     return out
 
@@ -242,7 +256,7 @@ def main(argv=None):
     now = dt.datetime.fromisoformat(a.now) if a.now else dt.datetime.now(UTC)
     today = now.astimezone(ET).date()
     out = []
-    for check in (lambda: health(now), lambda: previews(now, today), lambda: daily(now, today), lambda: nfl_cards(now, today), lambda: nfl_game_cards(now, today), lambda: recaps(now, today), lambda: scheduled(now), lambda: graphic_holds(now)):
+    for check in (lambda: health(now), lambda: previews(now, today), lambda: daily(now, today), lambda: nfl_cards(now, today), lambda: nfl_game_cards(now, today), lambda: recaps(now, today), lambda: scheduled(now), lambda: graphic_holds(now), lambda: goalie_changes(now, today)):
         try:
             out += check()
         except Exception as e:  # noqa: BLE001  one broken check never hides the others, and is itself reported

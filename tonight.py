@@ -78,6 +78,19 @@ def later_games():
     return {int(r["game_id"]) for f in glob.glob(str(ROOT / "nhl/game/data/games_*.csv")) for r in csv.DictReader(open(f)) if r["date"] >= day}
 
 
+def check_slate():
+    """Stop here if GAMES differs from the league schedule: a game missing, home and away swapped, or a wrong start time."""
+    import csv, glob
+    sys.path.insert(0, str(ROOT / "social"))
+    import claims
+    day = str(pd_ts(DATE_LONG).date()); et = lambda s: pd_ts(s).tz_convert("America/New_York").strftime("%-I:%M")
+    real = [(r["away"], r["home"], et(r["start_utc"])) for f in glob.glob(str(ROOT / "nhl/game/data/games_*.csv")) for r in csv.DictReader(open(f))
+            if r["date"] == day and r["state"] not in ("PPD", "CNCL")]
+    bad = claims.slate([g[:3] for g in GAMES + ([HERO] if HERO else [])], real)
+    if bad: raise SystemExit("Tonight card not built. Fix GAMES (away team first, then home) and rerun:\n  " + "\n  ".join(bad))
+
+
+check_slate()
 try:   # the stat panel (league rank, last 10) needs the season's xG; without it there is no card to render
     _ev, _late = pregame._season_events(), later_games()   # a rerun after puck drop must not see tonight's results
     pregame._season_events = lambda: _ev[~_ev.game_id.isin(_late)]
@@ -86,7 +99,8 @@ except Exception as e:
     raise SystemExit(f"Tonight card: team stats unavailable ({type(e).__name__}: {e}). Rebuild nhl/game/data/xg_model.pkl "
                      "with python nhl/game/xg.py, then rerun.")
 MODEL, MODEL_ERROR, MODEL_V, NEWS = {}, None, None, {}
-STARTERS = {}   # confirmed starting goalies, {"BOS": "Michael DiPietro"} (NHL.com game center); anyone missing is projected
+STARTERS = {}   # overrides only: starters the desk saw confirmed, {"BOS": "Michael DiPietro"}. Everyone else comes from ESPN's
+                # published starters (nhl/game/news.py); a team without one prints "Not announced" and nobody is guessed
 try:   # our own pregame model v3 (nhl/game/pregame_v3.py, adopted Dec 11): 5v5 xG share, starting goalie, special teams,
        # lineup vs usual (injuries, scratches), back-to-back -> win chance. _R (v2's xG rating) stays for the stat panel.
     import pregame_v3
@@ -115,7 +129,7 @@ except Exception as e:
 
 
 def goalies():
-    """Tonight's projected (or confirmed) starters: goals saved above expected per game, league rank among goalies with
+    """Tonight's published starters, the same ones the win chance uses (None for a team that hasn't announced): goals saved above expected per game, league rank among goalies with
     10+ games this season, last 10 games. Written into the stat panel as metric "gk"."""
     B = pregame_v3._B["B"]; gg = pregame_v3.goalie_games(B["sh"]); gg = gg[gg.season == gg.season.max()]
     day = pd_ts(DATE_LONG); t = B["G"].set_index("gid").day
@@ -124,8 +138,13 @@ def goalies():
     names = B["LU"].drop_duplicates("player_id", keep="last").set_index("player_id").name
     for k, v in _DET["games"].items():
         for t_, side in ((k[:3], "away"), (k[4:], "home")):
-            g_ = int(v["starters"][side]); m = d["mean"].get(g_, float("nan")); n_ = int(d["size"].get(g_, 0))
-            out[t_] = dict(name=str(names[g_]), v=m, n=n_, l10=gg[gg.goalie_id == g_].sv.tail(10).mean(),
+            g_ = v["starters"][side]
+            if g_ != g_:
+                if not ((NEWS.get("teams") or {}).get(t_) or {}).get("goalies_read"):   # "Not announced" only when the list was read and has no name
+                    sys.exit(f"ESPN's starting goalies could not be read ({NEWS.get('status')}). Nothing built: run again in a few minutes.")
+                out[t_] = None; continue
+            g_ = int(g_); m = d["mean"].get(g_, float("nan")); n_ = int(d["size"].get(g_, 0))
+            out[t_] = dict(name=str(names.get(g_) or ((NEWS.get("teams") or {}).get(t_) or {}).get("starter_name") or g_), sure=t_ in v["known"], v=m if n_ else 0.0, n=n_, l10=gg[gg.goalie_id == g_].sv.tail(10).mean() if n_ else 0.0,
                            rank=1 + int((q > m).sum()) if n_ >= 10 else None)
     return out, (float(q.min()), float(q.max()))
 
@@ -133,8 +152,9 @@ def goalies():
 GK = {}
 if MODEL_V == "v3":   # v2 has no goalies: the page then goes out without the goalie box
     GK, _LG["gk"] = goalies()
-    for _k, _v in GK.items(): _ST[_k]["gk"] = (_v["v"], _v["l10"])
-MODEL_NOTE = ("<b>Win chance</b> is our model: xG share, projected goalies, special teams, last game's lineup, back-to-backs, home ice." if MODEL_V != "v2" else
+    for _k, _v in GK.items():
+        if _v: _ST[_k]["gk"] = (_v["v"], _v["l10"])
+MODEL_NOTE = ("<b>Win chance</b> is our model: xG share, starting goalies, special teams, last game's lineup, back-to-backs, home ice." if MODEL_V != "v2" else
               "<b>Win chance</b> is our model: 5v5 FP-xG share this season, leaning on last season's early on, plus home ice.")
 _hp = lambda g: MODEL[f"{g[0]}@{g[1]}"][0] if MODEL else None
 GAMES[:] = [g[:4] + (_hp(g),) + g[5:] for g in GAMES]
@@ -149,6 +169,7 @@ def side(t, ink):
 
 
 def tcell(k, fmt, low, t):
+    if k == "gk" and not GK[t]: return dict(v="–", rank="", l10="", cls="fl", arrow="")   # no starter published
     r = rank(k, t, low); cls, arrow = trend(k, t, low)
     return dict(v=fmt.format(_ST[t][k][0]), rank=TP.ordn(r) if r else f'{GK[t]["n"]} gm', l10=fmt.format(_ST[t][k][1]), cls=cls, arrow=arrow)
 
@@ -177,8 +198,8 @@ def game(g):
     ca, ch = logo_ink.inks("nhl", a, h); key = f"{a}@{h}"; on = key in GOTN or g is HERO
     st = [(l, s, tcell(k, f, low, a), tcell(k, f, low, h)) for k, l, s, f, low in METRICS if k != "gk" or GK]
     stake = next((x for x in (ifs if isinstance(ifs, list) else [ifs]) if x and "Either result" not in x), None)
-    box = GK and dict(title="STARTING GOALIES" if a in STARTERS and h in STARTERS else "PROJECTED GOALIES", sub="GOALS SAVED VS EXPECTED / GAME",
-                      rows=[(GK[t]["name"], c, TP.full_cell(tcell("gk", "{:+.2f}", False, t), c)) for t, c in ((a, ca), (h, ch))])
+    box = GK and dict(title="STARTING GOALIES" if all(GK[t] and GK[t]["sure"] for t in (a, h)) else "EXPECTED GOALIES", sub="GOALS SAVED VS EXPECTED / GAME",
+                      rows=[(GK[t]["name"], c, TP.full_cell(tcell("gk", "{:+.2f}", False, t), c)) if GK[t] else ("Not announced", c, "") for t, c in ((a, ca), (h, ch))])
     return dict(time=tm, order=_t(g), tv="" if tv == "ESPN+" else tv, gotn=on, tags=(["GAME OF THE NIGHT"] if on else []) + [BUZZ[key].upper()],
                 away=side(a, ca), home=side(h, ch), fav="home" if (hp or 0) >= 50 else "away", pct=None if hp is None else max(hp, 100 - hp),
                 notes=dict(away=N.callout(a, False), home=N.callout(h, True), both=[N.series(a, h)] + ([stake] if stake else [])),
@@ -219,7 +240,7 @@ def log_model():
     for g in GAMES + ([HERO] if HERO else []):
         k = f"{g[0]}@{g[1]}"
         rows.append(dict(date=date, game=k, model=_release(), p_home="" if g[4] is None else f"{g[4] / 100:.4f}",
-                         starters=";".join(f"{t}={STARTERS[t]}" for t in (g[0], g[1]) if STARTERS.get(t)) or "projected",
+                         starters=";".join(f"{t}={GK[t]['name']}" for t in (g[0], g[1]) if GK.get(t)) or "none published",
                          logged_utc=now))
     LEDGER.parent.mkdir(parents=True, exist_ok=True)
     with open(LEDGER, "w", newline="") as f:

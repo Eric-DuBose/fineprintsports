@@ -29,6 +29,7 @@ def hooks(t, T):
     who, rec, out = f"The {NICK[t]}", T.get("recent", []), []
     won = next((i for i, r in enumerate(rec) if r["result"] != "W"), len(rec))
     dry = next((i for i, r in enumerate(rec) if r["result"] == "W"), len(rec))
+    won, dry = T.get("won_in_a_row", won), T.get("winless_in", dry)
     if won >= 3: out.append((won + 1, f"{who} have won their last {won} games"))
     if dry >= 3: out.append((dry + 1, f"{who} are winless in their last {dry} games"))
     if len(rec) >= 3:

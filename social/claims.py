@@ -40,3 +40,39 @@ def fumbles(pairs):
     """[(team the page says lost it, team of the player who fumbled)]."""
     return [f"a fumble is credited to {said}, but the player who fumbled plays for {real}"
             for said, real in pairs if isinstance(real, str) and real and said != real]
+
+
+def preview_goalies(F, alt=None):
+    """An NHL preview may only name the goalies its win chance assumes (Dec 28 2026: Hildeby on the card, Vasilevskiy in the
+    win chance). F: facts.json; alt: the goalie card's alt text, None when that card was left out."""
+    if alt is None:
+        return []
+    used, out = F.get("model_starters") or {}, []
+    for t in (F["away"], F["home"]):
+        g, m = (F.get("goalies") or {}).get(t) or {}, used.get(t) or {}
+        if not m or g.get("pid") != m["pid"] or m["name"] not in alt:
+            out.append(f"the goalie card has {g.get('name') or 'nobody'} for {t}, the win chance assumes {m.get('name') or 'no goalie'}")
+    return out
+
+
+def other_goalies(texts, F):
+    """Goalies of these two teams (facts "roster_goalies") named in the copy who are not in facts "goalies"."""
+    last = lambda n: n.split(" ", 1)[-1]
+    shown = {last(g["name"]) for g in (F.get("goalies") or {}).values() if g}
+    names = {last(n) for ns in (F.get("roster_goalies") or {}).values() for n in ns} - shown
+    words = " ".join(t or "" for t in texts)
+    return [f"names the goalie {n}, who is not in the facts" for n in sorted(names) if re.search(rf"\b{re.escape(n)}\b", words)]
+
+
+def slate(games, schedule):
+    """A Tonight page must match the league schedule: every game, who is home, and the start time (Dec 28 2026: all seven NHL
+    games went out with home and away backwards, and the win chance gave home ice to the wrong team).
+    games: [(away, home, "7:00")]; schedule: the same from the schedule file."""
+    real, out = {(a, h): t for a, h, t in schedule}, []
+    for a, h, t in games:
+        if (a, h) in real:
+            if t != real[(a, h)]: out.append(f"{a} at {h} is listed at {t}; the schedule says {real[(a, h)]} ET")
+        elif (h, a) in real: out.append(f"{a} at {h} is backwards; the schedule has {h} at {a}")
+        else: out.append(f"{a} at {h} is not on the schedule")
+    on = {frozenset(g[:2]) for g in games}
+    return out + [f"{a} at {h} is on the schedule but not on the page" for a, h in real if frozenset((a, h)) not in on]

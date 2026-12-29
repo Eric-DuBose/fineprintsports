@@ -45,6 +45,7 @@ def series(folder):
         out["teams"][t] = dict(diff=(g.gf.cumsum() - g.xf.cumsum()).tolist())
     s = sh[(sh.season == pregame.SEASON) & ~sh.empty_net & sh.goalie_id.notna() & (sh.period_type != "SO")]
     for t, gk in F["goalies"].items():
+        if not gk: out["goalies"][t] = []; continue   # no goalie to show: the card is left out
         gg = s[s.goalie_id == gk["pid"]].groupby("game_id").agg(xga=("xg", "sum"), ga=("goal", "sum")).sort_index()
         out["goalies"][t] = (gg.xga - gg.ga).cumsum().tolist()
     S = F["sim"]

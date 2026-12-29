@@ -63,7 +63,7 @@ P = dict(m_prior=20.0, regress=0.5,          # v2 xG rating (kept: no setting be
 # together and on 2026-27 but worse on 2025-26. Which one ships is Eric's call: docs/whitepapers/review/nhl-pregame-v3.md
 # RELEASE is the exact version stamped on every logged post (ledger column "model"). Bump it in the same PR as the
 # CHANGELOG entry that changes the posted number (tests/test_model_versions.py checks the registry and changelog agree).
-RELEASE = "v3.1"
+RELEASE = "v3.2"
 RELEASES = {"v3": RELEASE, "v2": "v2"}   # tonight.py MODEL_V (which path made the number) -> release name
 FEATS = ["xg_gap"]
 FEATS_ERIC = ["xg_gap", "gk_gap", "st_gap", "lu_gap", "b2b_gap"]
@@ -355,7 +355,19 @@ def projected_starters(G, LU, gk_out=None):
     return out
 
 
-def features_v3(B, starters=None, lineups=None, p=P, actual=True, news=None):
+def team_goaltending(LU, Gi, idx, games, p=P):
+    """{(gid, team): rating} for games whose starter nobody has published: the average rating of the goalies who started
+    the team's earlier games this season, each start counting once. It names no goalie and guesses none (Eric, Dec 28 2026)."""
+    st = LU[(LU.pos == "G") & (LU.starter == 1)].drop_duplicates(["game_id", "team_id"])
+    out = {}
+    for gid, team in games:
+        d = st[(st.team_id == team) & st.game_id.isin(Gi.index[(Gi.season == Gi.season[gid]) & (Gi.t < Gi.t[gid])])]
+        w = d.player_id.value_counts(normalize=True)
+        out[(gid, team)] = sum(s * starter_rating(Gi, idx, {(gid, team): g}, p)[(gid, team)] for g, s in w.items()) if len(w) else p["gk_mu"]
+    return out
+
+
+def features_v3(B, starters=None, lineups=None, p=P, actual=True, news=None, unknown=()):
     """One row per game (index gid) with every candidate gap. B from build().
     starters: optional {(gid, team_id): goalie_id} for games not played yet (confirmed starters); finished games use
     the actual starter; anything missing is projected (projected_starters).
@@ -365,7 +377,8 @@ def features_v3(B, starters=None, lineups=None, p=P, actual=True, news=None):
     news: optional {(gid, team_id): (skaters out, skaters back, goalies out)} from the injury report
     (nhl/game/news.py) or its backtest stand-in (availability.sim_news). With news, a game without a known lineup is
     projected by availability.project_lineup instead of repeating the last lineup, and a goalie reported out is not
-    projected to start. Without news (and with p's default lu_kind and lu_ref) the numbers are v3's as of Dec 12."""
+    projected to start. unknown: (gid, team_id) pairs whose starter is not published: no goalie (gk_id missing), rated by
+    team_goaltending. Without news (and with p's default lu_kind and lu_ref) the numbers are v3's as of Dec 12."""
     G, sh, LU = B["G"], B["sh"], B["LU"]
     L = team_inputs(G, sh, p, B.get("sw"))
     Gi = G.set_index("gid")
@@ -374,7 +387,10 @@ def features_v3(B, starters=None, lineups=None, p=P, actual=True, news=None):
         st = LU[(LU.pos == "G") & (LU.starter == 1)].drop_duplicates(["game_id", "team_id"])
         starters_all.update({(g_, t_): pl for g_, t_, pl in zip(st.game_id, st.team_id, st.player_id)})
     starters_all.update(starters or {})
-    gk = starter_rating(Gi, goalie_rating(goalie_games(sh), G), starters_all, p)
+    starters_all.update({k: np.nan for k in unknown})
+    gr = goalie_rating(goalie_games(sh), G)
+    gk = starter_rating(Gi, gr, starters_all, p)
+    gk.update(team_goaltending(LU, Gi, gr, unknown, p))
     L["gk"] = [gk[(g_, t_)] * UNBLK_PER_GAME for g_, t_ in zip(L.gid, L.team)]
     L["gk_id"] = [starters_all.get((g_, t_), np.nan) for g_, t_ in zip(L.gid, L.team)]
     sk = player_values(LU, sh, G, p)
@@ -549,10 +565,14 @@ def news_inputs(B, date, gids, by):
 
 def slate(date, matchups, starters=None):
     """Home win chance for each (away, home) abbreviation pair playing on `date` (YYYY-MM-DD, ET game date).
-    starters: optional {team abbr: goalie id or full name}, the confirmed starters; anyone not given is projected.
+    starters: optional {team abbr: goalie id or full name}, starters the desk has
+    from the NHL; they win over the published ones (nhl/game/news.py). A team with no published starter gets its season's
+    average goaltending and no name: nobody is projected here (Eric, Dec 28 2026).
     Fit on every finished game from earlier dates. Returns ({"AWY@HOM": p_home}, details) or raises: the callers
     show "win chance unavailable" rather than a stand-in number. details["news"]: the injury report's status line,
-    each team's players out and back, and the news-aware number for every game (posted only when USE_NEWS)."""
+    each team's players out and back, and the news-aware number for every game (posted only when USE_NEWS).
+    details["games"][key]["starters"] are the goalies the returned number assumes, (missing when not published) and ["known"]
+    the teams whose starter is confirmed. A card that names a goalie takes him from there and nowhere else."""
     if "B" not in _B: _B["B"] = build()
     B = _B["B"]
     G, day = B["G"], pd.Timestamp(date)
@@ -560,7 +580,10 @@ def slate(date, matchups, starters=None):
     gids, st = {}, {}
     for a, h in matchups:
         m = G[(G.day == day) & (G.h == ids[h]) & (G.a == ids[a])]
-        if m.empty: raise ValueError(f"pregame v3: {a}@{h} on {date} is not in data/games_*.csv (refresh with fetch_games.py)")
+        if m.empty:
+            if len(G[(G.day == day) & (G.h == ids[a]) & (G.a == ids[h])]):
+                raise ValueError(f"pregame v3: {a}@{h} on {date} has home and away backwards; the schedule has {h}@{a}")
+            raise ValueError(f"pregame v3: {a}@{h} on {date} is not in data/games_*.csv (refresh with fetch_games.py)")
         gids[f"{a}@{h}"] = gid = int(m.gid.iloc[0])
         for t in (a, h):
             if starters and starters.get(t): st[(gid, ids[t])] = _goalie_id(B["LU"], ids[t], starters[t])
@@ -581,24 +604,27 @@ def slate(date, matchups, starters=None):
             by, status = NW.news_for(date, list(matchups), B["LU"], G)
             nd = dict(status=status, used=False, teams=by)
         except Exception as e:  # noqa: BLE001  the posted number never waits on the news
-            nd = dict(status=f"news failed ({type(e).__name__}: {e}); lineups are last game's, goalies projected", used=False)
+            nd = dict(status=f"news failed ({type(e).__name__}: {e}); lineups are last game's, no starting goalies", used=False)
             print(f"WARNING: pregame v3 {nd['status']}", file=sys.stderr)
     nw, nst = news_inputs(B, date, gids, by) if by else ({}, {})
-    st = {**nst, **st}      # confirmed starters from the news (only when news.GOALIES_* is on) fill v3's STARTERS
-                            # input as designed Dec 11; the desk's own STARTERS win
-    F = features_v3(B, starters=st)
+    sure = set(st) | started | {(g, ids[t]) for k, g in gids.items() for t in (k[:3], k[4:]) if (by.get(t) or {}).get("starter_confirmed")}
+    st = {**{k: v for k, v in nst.items() if k not in started}, **st}      # published starters from the news, never over who actually started; the desk's own STARTERS win
+    unknown = [(g, ids[t]) for k, g in gids.items() for t in (k[:3], k[4:]) if (g, ids[t]) not in st and (g, ids[t]) not in started]
+    F = features_v3(B, starters=st, unknown=unknown)
     model, n = fit(F, SHIP, before=day)
     out = {k: win_prob(model, F, g) for k, g in gids.items()}
     det = {k: dict(gid=g, **{f: round(float(F.loc[g, f]), 4) for f in SHIP},
-                   starters=dict(home=F.loc[g, "gk_id_h"], away=F.loc[g, "gk_id_a"])) for k, g in gids.items()}
+                   starters=dict(home=F.loc[g, "gk_id_h"], away=F.loc[g, "gk_id_a"]),
+                   known=[t for t in (k[:3], k[4:]) if (g, ids[t]) in sure]) for k, g in gids.items()}
     if nw:
         try:
-            Fn = features_v3(B, starters=st, news=nw)
+            Fn = features_v3(B, starters=st, news=nw, unknown=unknown)
             nd["p_home"] = {k: win_prob(model, Fn, g) for k, g in gids.items()}
             nd["lu_gap"] = {k: round(float(Fn.loc[g, "lu_gap"]), 4) for k, g in gids.items()}
             nd["starters"] = {k: dict(home=Fn.loc[g, "gk_id_h"], away=Fn.loc[g, "gk_id_a"]) for k, g in gids.items()}
             if USE_NEWS:
                 out, nd["used"] = dict(nd["p_home"]), True
+                for k in gids: det[k]["starters"] = nd["starters"][k]   # always the goalies behind the number returned
         except Exception as e:  # noqa: BLE001
             nd["status"] += f"; news number failed ({type(e).__name__}: {e})"
             print(f"WARNING: pregame v3 {nd['status']}", file=sys.stderr)

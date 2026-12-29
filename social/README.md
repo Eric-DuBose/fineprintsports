@@ -63,6 +63,19 @@ when it starts, so two posting jobs in a row never use the same one). Expiration
 | NFL | Week preview + playoff scenarios | Wednesday 10:00 AM (catch-up 12:00) | daily-graphics.yml |
 | NFL | Game recaps | Within ~10 min of each final, from Week 14 | nfl-live.yml |
 
+## Fact check and sign-off (every post, all sports, from Dec 29 2026)
+Plain code, no paid call. In order, inside `social/post.py`:
+1. **League check** (`social/league_check.py`): teams, home and away, date, start time, records, final scores, standings, published
+   goalies and the "A at B" and win-streak words, against ESPN's feed read at that moment. A caption file may carry a "league" block
+   (rows, seeds, streaks, slate, finals) and each key present is compared. A mismatch holds the post and it is checked again 20 minutes
+   later. If ESPN can't be reached, or the check itself breaks, nothing posts.
+2. **Copy Editor** and the mechanical checks, as before.
+3. **Editor in Chief sign-off** (`social/signoff.py`): reads the final words against the league once more, refuses when a review is
+   missing, and is saved in the post's record under "signoff". `x_post` and `bsky_post` will not send without it.
+`python social/signoff.py 2026-12-29` lists the day's posts and who signed each. `python social/league_check.py --replay DAY ...`
+reads back what went out on those days and posts nothing (workflow "League check").
+A hand release (`"release": true` in the held file) lets through only the findings listed in that file; a new finding holds it again.
+
 ## Copy Editor gate (every post, all sports)
 Before anything posts, `social/post.py` sends the caption, its facts, the alt text and the graphic to the Copy Editor
 (`social/copyedit.py`, Claude Sonnet, roughly 1 to 2 cents a post; job description `.claude/agents/copy-editor.md`,

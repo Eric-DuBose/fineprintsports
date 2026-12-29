@@ -37,7 +37,8 @@ def tally(shots, t, last=False):
 now = {t: tally(S, t) for t in (ME, OPP)}; prev = {ME: tally(L, ME), "opp": tally(L, LAST)}
 # expected so far: the full-period expectation scaled by how much of a normal first period's chances have come by this minute
 want = {t: {m: X[t][m] * share for m in ("goals", "xg", "sog", "near")} for t in (ME, OPP)}
-clock = "End of 1st" if over else f"{sec // 60}:{sec % 60:02d} into the 1st"
+left = 1200 - sec
+clock = "End of 1st" if over else f"{left // 60}:{left % 60:02d} left in the 1st"
 f = lambda m, v, e=False: f"{v:.2f}" if m == "xg" else f"{v:.1f}" if e else str(int(v))
 name = F["teams"][ME]["name"], F["teams"][OPP]["name"]
 # goals the feed has by the cutoff, checked against the scoreboard
@@ -125,7 +126,8 @@ b = head("v3") + cap(C["last_short"] if over else C["last_same"], prev[ME], prev
 P.append(shell("hockey", b, eyebrow=eb, source="Bigger circle, better chance. G: goal.<br>Totals are expected goals. Data: NHL.", size=SIZE, css=CSS.replace("h1{font-size:31px", "h1{font-size:28px")))
 # ---- v4: chance race over the table (Eric's pick, Dec 28 2026: "a combo of card 1 and 2")
 PW, PH = 232, 158
-top4 = max([sum(s["xg"] for s in q if s["team"] == t) for q, t in ((S, ME), (S, OPP), (L, ME), (L, LAST))] + [X[OPP]["xg"], X[ME]["xg"]]) * 1.08
+top4 = max([sum(s["xg"] for s in q if s["team"] == t) for q, t in ((S, ME), (S, OPP), (L, ME), (L, LAST))]) * 1.08
+XGREY, INCOLOR = "#7C7468", C.get("tonight_in_color", False)   # Eric, Dec 28: tonight's xG solid grey, Saturday dotted, no straight "expected" line
 qx = lambda s: 4 + s / 1200 * (PW - 12); qy = lambda v: PH - 23 - v / top4 * (PH - 31)
 
 
@@ -140,26 +142,28 @@ def mini(t, lt, c):
     a, ga = step(S, t); z, gz = step(L, lt)
     s = f'<line x1="4" x2="{qx(1200)}" y1="{qy(0)}" y2="{qy(0)}" stroke="{INK}" stroke-width="2"/>'
     s += "".join(f'<text x="{qx(q)}" y="{PH - 4}" font-size="16" fill="#4A4239" text-anchor="{an}">{tx}</text>' for q, tx, an in ((0, "0", "start"), (600, "10 min", "middle"), (1200, "20", "end")))
-    s += line(z, GR, 3) + line([(60 * j, X[t]["xg"] * X["curve"][j]) for j in range(21)], INK, 2.5, ' stroke-dasharray="6 5"') + line(a, c, 5)
-    for g, col, r, w in ((gz, GR, 5, 3), (ga, c, 7, 4)): s += "".join(f'<circle cx="{qx(q):.1f}" cy="{qy(v):.1f}" r="{r}" fill="#F4EFE6" stroke="{col}" stroke-width="{w}"/>' for q, v in g)
-    if ga: s += f'<text x="{qx(ga[0][0]) - 11:.1f}" y="{max(qy(ga[0][1]) - 5, 14):.1f}" font-size="16" font-weight="700" fill="{c}" text-anchor="end">Goal</text>' if ga[0][0] > 260 else ""
+    ca, cz = (c, XGREY) if INCOLOR else (XGREY, c)
+    s += line(z, cz, 3.5, ' stroke-dasharray="0.1 7" stroke-linecap="round"') + line(a, ca, 5)
+    for g, col, r, w in ((gz, cz, 5, 3), (ga, ca, 7, 4)): s += "".join(f'<circle cx="{qx(q):.1f}" cy="{qy(v):.1f}" r="{r}" fill="#F4EFE6" stroke="{col}" stroke-width="{w}"/>' for q, v in g)
+    for q, v in ga: s += f'<text x="{min(max(qx(q), 20), PW - 20):.1f}" y="{max(qy(v) - 13, 14):.1f}" font-size="16" font-weight="700" fill="{INK}" text-anchor="middle">Goal</text>'
     return f'<svg width="{PW}" height="{PH}">{s}</svg>'
 
 
 CSS4 = CSS + """h1{font-size:29px;margin:6px 0 4px}.deck{font-size:19px;line-height:1.25;margin-bottom:8px}.sb{margin-top:8px}
-.two{display:flex;justify-content:space-between}.two .lab{margin:0 0 2px;font-size:19px}
+.two{display:flex;justify-content:space-between}.two .lab{margin:0 0 2px;font-size:18px;white-space:nowrap}
 .key{display:flex;justify-content:center;gap:26px;font:600 17px Inter;margin:6px 0 8px}.key span{display:flex;align-items:center;gap:7px}
 th{font-size:17px;padding:3px 0 5px}th:first-child,td:first-child{width:174px}tr.r td{font-size:21px;padding:2px 0;border-bottom:0}tr.r td:first-child{font-size:19px}tr.r td.n{font-size:26px}
 tr.sec td{font-size:19px!important;padding:7px 0 2px;border-bottom:0;border-top:1px solid #C9C0AF}tr.first td{border-top:0}"""
-dash = lambda col, w, ds="": f'<svg width="30" height="8"><line x1="0" x2="30" y1="4" y2="4" stroke="{col}" stroke-width="{w}"{ds}/></svg>'
+DOT = ' stroke-dasharray="0.1 7" stroke-linecap="round"'
+dash = lambda col, w, ds="": f'<svg width="30" height="8"><line x1="2" x2="29" y1="4" y2="4" stroke="{col}" stroke-width="{w}"{ds}/></svg>'
 # Two rows a side (Eric, Dec 28: "clean up the visual a bit"): goals are in the score line, close shots stay in the facts
 row4 = lambda title, t, p, c, first="": f'<tr class="sec {first}"><td colspan="3" style="color:{c}">{title}</td><td class="n"></td></tr>' + "".join(
     f'<tr class="r"><td>{lab[m]}</td><td class="g">{f(m, p[m])}</td><td>{f(m, want[t][m], True)}</td><td class="n" style="color:{c}">{f(m, now[t][m])}</td></tr>' for m in ("sog", "xg"))
-b = head("v4") + (f'<div class="two"><div><div class="lab" style="color:{cm}">{name[0]} chances</div>{mini(ME, ME, cm)}</div><div><div class="lab" style="color:{co}">Opponent chances</div>{mini(OPP, LAST, co)}</div></div>'
-    f'<div class="key"><span>{dash(cm, 5)}{dash(co, 5)}Tonight</span><span>{dash(INK, 2.5, ' stroke-dasharray="6 5"')}Expected</span><span>{dash(GR, 3)}Saturday</span></div>'
+b = head("v4") + (f'<div class="two"><div><div class="lab" style="color:{cm}">xGF: {name[0]} chances</div>{mini(ME, ME, cm)}</div><div><div class="lab" style="color:{co}">xGA: {C["opp_place"]} chances</div>{mini(OPP, LAST, co)}</div></div>'
+    f'<div class="key"><span>{(dash(cm, 5) + dash(co, 5)) if INCOLOR else dash(XGREY, 5)}Tonight</span><span>{dash(XGREY, 4, DOT) if INCOLOR else dash(cm, 4, DOT) + dash(co, 4, DOT)}Saturday</span></div>'
     + f'<table><tr><th></th><th>{C["last_short"] if over else C["last_same"]}</th><th>{"Expected tonight" if over else "Expected by now"}</th><th class="n">Actual tonight</th></tr>'
     + row4(f"{name[0]}", ME, prev[ME], cm, "first") + row4("Opponent", OPP, prev["opp"], co) + '</table>')
-P.append(shell("hockey", b, eyebrow=eb, source="Lines: expected goals. Data: NHL.", size=SIZE, css=CSS4))
+P.append(shell("hockey", b, eyebrow=eb, source="xG: expected goals. Data: NHL.", size=SIZE, css=CSS4))
 out.mkdir(parents=True, exist_ok=True)
 print(F["through"], "| goals", gl, "| share", round(share, 3)); print("now", now); print("want", want); print("prev", prev)
 print(render(P, out / "v", size=SIZE, strict=False))

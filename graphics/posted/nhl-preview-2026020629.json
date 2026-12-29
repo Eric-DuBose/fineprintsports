@@ -1,0 +1,49 @@
+{
+  "bluesky": [
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5todxsclv2d"
+  ],
+  "bsky_refs": [
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n5todxsclv2d",
+      "cid": "bafyreigldicqndl33nsko6rz7mh4gmcyhttlvpwqllijkpcsyrxy77hfai"
+    }
+  ],
+  "bluesky_done": true,
+  "updated_at": "2026-12-29T22:11:53.384703+00:00",
+  "copy_editor": [
+    {
+      "verdict": "PASS",
+      "problems": [
+        "Graphic, first card, under MODELED WINNER: the team name prints as \"NY Rangers / Rangers\". The second \"Rangers\" is a duplicate. Fix it in the card code; it isn't a false statement, number conflict or unreadable text, so it doesn't hold the post.",
+        "Graphic, first card headline: the record \"16-1-1\" breaks across two lines after \"16-1-\". It's still readable, but the record should stay on one line."
+      ],
+      "before": "Red Wings at Rangers, 7:00 PM ET at Madison Square Garden. New York is 16-1-1 when it scores first and 4-15-2 when it doesn't. A win and a Tampa Bay regulation loss would give the Rangers a wild-card spot for now.\n#LGRW #NYR #NHL",
+      "after": "Red Wings at Rangers, 7:00 PM ET at Madison Square Garden. New York is 16-1-1 when it scores first and 4-15-2 when it doesn't. A win and a Tampa Bay regulation loss would give the Rangers a wild-card spot for now.\n#LGRW #NYR #NHL",
+      "model": "claude-sonnet-5-6"
+    }
+  ],
+  "signoff": {
+    "editor_in_chief": "signed",
+    "at": "2026-12-29T22:11:49+00:00",
+    "reviews": {
+      "graphic check": {
+        "verdict": "pass",
+        "note": "goalie card and words name the goalies the win chance assumes"
+      },
+      "league check": {
+        "verdict": "pass",
+        "note": "nhl-preview against ESPN's feed"
+      },
+      "copy editor": {
+        "verdict": "pass"
+      },
+      "copy check": {
+        "verdict": "pass"
+      }
+    }
+  },
+  "starters": {
+    "DET": "Daniil Tarasov",
+    "NYR": "Dylan Garand"
+  }
+}

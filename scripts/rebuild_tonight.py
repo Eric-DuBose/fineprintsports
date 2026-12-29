@@ -32,6 +32,8 @@ def main(day):
     import daylog
     old = json.loads(saved.read_text()) if saved.exists() else None
     m = daylog.load_cfg(cfg)                    # runs the model with the starters published now
+    if m.MODEL_V != "v3":
+        sys.exit(f"{cfg.name}: the current win-chance model did not run ({m.MODEL_V}): the morning page is left alone")
     if str(m.pd_ts(m.DATE_LONG).date()) != day:
         sys.exit(f"{cfg.name} is for {m.DATE_LONG}, not {day}: left alone")
     out = ROOT / f"out/tonight_{day}.png"; out.parent.mkdir(exist_ok=True)

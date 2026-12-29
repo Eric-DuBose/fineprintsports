@@ -1,0 +1,25 @@
+{
+ "fine_print": "Washington had 51 unblocked shot attempts to Edmonton's 35 and 4.67 expected goals (xG, a measure of shot quality) to 2.58. Both teams scored close to their chances, so the 4-2 score fits the play.",
+ "vt": "Replaying every shot at league-average goaltending, Washington wins 79.9% of the time. Washington scored 4 on 4.67 expected, and Thompson saved 0.58 more than expected.",
+ "post": "Our model had Washington at 68% before puck drop. Open the graphic to see how the chances stacked up.",
+ "alt": "Washington 4, Edmonton 2 final score. Washington's win chance after each goal, ending at 100%. Deserve to Win at 79.9% for Washington and 20.1% for Edmonton, with a grid of possible final scores. Rink map of goals and chances, a table of team chances (4.67 to 2.58 expected goals), every shot in order, three stars, and both goalies: Thompson with 22 saves on 24 shots, Jarry with 26 on 30.",
+ "calls": [
+  [
+   "79.9%",
+   "Deserve to Win for Washington, Edmonton at 20.1%"
+  ],
+  [
+   "51-35",
+   "Unblocked shot attempts, Washington over Edmonton"
+  ],
+  [
+   "4.67",
+   "Expected goals for Washington, Edmonton at 2.58"
+  ],
+  [
+   "43-22",
+   "Faceoffs won, Washington over Edmonton"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

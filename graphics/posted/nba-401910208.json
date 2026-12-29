@@ -1,0 +1,28 @@
+{
+  "x": "https://x.com/i/status/2137771292619079842",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5rtq6mayx2v",
+  "updated_at": "2026-12-29T04:42:52.352928+00:00",
+  "copy_editor": {
+    "verdict": "PASS",
+    "problems": [],
+    "before": "Celtics 134, Cavaliers 120\n\nOur model gave the Celtics a 45% chance down 7 in the third. Payton Pritchard finished with 28 points.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #DifferentHere #LetEmKnow",
+    "after": "Celtics 134, Cavaliers 120\n\nOur model gave the Celtics a 45% chance down 7 in the third. Payton Pritchard finished with 28 points.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #DifferentHere #LetEmKnow",
+    "model": "claude-sonnet-5-6"
+  },
+  "signoff": {
+    "editor_in_chief": "signed",
+    "at": "2026-12-29T04:42:42+00:00",
+    "reviews": {
+      "league check": {
+        "verdict": "pass",
+        "note": "nba-recap against ESPN's feed"
+      },
+      "copy editor": {
+        "verdict": "pass"
+      },
+      "copy check": {
+        "verdict": "pass"
+      }
+    }
+  }
+}

@@ -303,6 +303,17 @@ def fine_print_margin(gid):
 FAMILIES = [("dunk", "Dunk"), ("tip", "Tip|Putback"), ("layup", "Layup|Finger Roll"), ("hook", "Hook"),
             ("float", "Float"), ("step", "Step Back"), ("fade", "Fade|Turnaround"), ("pull", "Pullup|Pull-up"), ("jump", "Jump|Shot")]
 _SH = None
+def box_shots(gid):
+    """One game's field-goal tries as the box score counts them, and {team: True if they add up to its shots}.
+
+    The play-by-play lists every missed end-of-quarter heave ("Heave Jump Shot"); the box score leaves them out, so the
+    two disagreed in 324 of 477 games (Dec 28 2026). Without them, 454 of 477 agree. For the rest, print makes only."""
+    sh = shots(); sh = sh[sh.game_id.astype(str) == str(gid)]
+    sh = sh[sh.made | (sh.type.astype(str) != "Heave Jump Shot")]
+    box = tg(); box = box[box.game_id.astype(str) == str(gid)].set_index("team").fga
+    return sh, {t: int((sh.team == t).sum()) == int(n) for t, n in box.items()}
+
+
 def shots():
     """Every field-goal try with distance, family, corner-three flag and made flag."""
     global _SH

@@ -1,0 +1,114 @@
+{
+ "text": "Celtics 134, Cavaliers 120\n\nOur model gave the Celtics a 45% chance down 7 in the third. Payton Pritchard finished with 28 points.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #DifferentHere #LetEmKnow",
+ "alt": "The Fine Print NBA recap: Celtics 134, Cavaliers 120. Win-chance chart with the biggest swings, how rare the game was this season, how often each team wins with average shooting, how rare the game was, a court map of where the points came from, and each team's rotation. Celtics trailed by 7 in the third, when our model gave them a 45% chance. Payton Pritchard scored 28 points, and Boston led for 42 of 48 minutes.",
+ "gotn": false,
+ "facts": {
+  "claim_fails": [],
+  "game": "401910208",
+  "date": "2026-12-28",
+  "score": {
+   "BOS": 134,
+   "CLE": 120
+  },
+  "pregame_home": 0.87,
+  "pregame_margin_home": 13,
+  "pregame_injuries": {
+   "BOS": [],
+   "CLE": []
+  },
+  "low": [
+   0.453765215669321,
+   "Q3 2:23",
+   -7
+  ],
+  "four_factors": {
+   "efg": 7.893767063756886,
+   "tovr": 1.1733399377792844,
+   "orbr": 2.9671154087553075,
+   "ftr": -2.8557162304940884
+  },
+  "fine_print_margin": {
+   "team": "BOS",
+   "points": 2.7
+  },
+  "luck3": {
+   "BOS": 8.607749395447083,
+   "CLE": 0.00683770186507715
+  },
+  "luckft": {
+   "BOS": -0.8336321297618596,
+   "CLE": 0.9427243127225182
+  },
+  "win": "BOS",
+  "lose": "CLE",
+  "how_rare": {
+   "p_low": "Celtics down 7 with 2:23 left in the third, their biggest deficit.",
+   "p_late": "Celtics up 11 with 5:00 left. Cavaliers got no closer than 9.",
+   "p_big": "Donovan Mitchell's 24‑foot three with 2:49 left in the third. Celtics: 54% to 46%.",
+   "p_swing": "7 lead changes and 3 ties. Celtics led for 42 of 48 minutes."
+  },
+  "nick": {
+   "BOS": "Celtics",
+   "CLE": "Cavaliers"
+  },
+  "gotn": false,
+  "records": {
+   "BOS": "24-8",
+   "CLE": "15-18"
+  },
+  "line_scores": {
+   "BOS": "31|29|35|39",
+   "CLE": "26|30|37|27"
+  },
+  "biggest_runs": [
+   "9-0 BOS Q4 10:48 to Q4 9:28",
+   "9-0 BOS Q4 8:02 to Q4 7:05",
+   "8-0 BOS Q1 10:39 to Q1 9:30"
+  ],
+  "cold_spells": {
+   "BOS": [
+    5,
+    "Q1 9:06",
+    "Q1 7:43"
+   ],
+   "CLE": [
+    9,
+    "Q1 11:44",
+    "Q1 6:51"
+   ]
+  },
+  "expected_points": {
+   "BOS": 120.8,
+   "CLE": 118.1
+  },
+  "rarity_top_pct": {
+   "p_low": 68.3,
+   "p_late": 59.1,
+   "p_big": 51.6,
+   "p_swing": 66.8
+  },
+  "deck": "Celtics trailed by 7 in the third, when our model gave them a 45% chance. Payton Pritchard scored 28 points, and Boston led for 42 of 48 minutes.",
+  "kicker": "Celtics outscored Cavaliers 39-27 in the fourth"
+ },
+ "headline": "Celtics 134, Cavaliers 120",
+ "png": "NBA Recap CLE at BOS.png",
+ "status": "auto",
+ "cards": [
+  {
+   "png": "cards/401910208_1.png",
+   "alt": "Celtics 134, Cavaliers 120. Celtics trailed by 7 in the third, when our model gave them a 45% chance. Payton Pritchard scored 28 points, and Boston led for 42 of 48 minutes. Win chance by minute, Celtics low 45%. Deserved to win: 55% Celtics, if both teams shot at average rates. Expected: Celtics by 3. Final: Celtics by 14. Best games: Payton Pritchard 28 pts, 3 reb, 5 ast; Evan Mobley 21 pts, 8 reb, 5 ast; Paul George 20 pts, 8 reb, 6 ast."
+  },
+  {
+   "png": "cards/401910208_2.png",
+   "alt": "Celtics 134, Cavaliers 120. Court map of where the points came from. Celtics: at the rim 28, other twos 24, corner threes 18, other threes 45, free throws 19. Cavaliers: at the rim 32, other twos 14, corner threes 15, other threes 33, free throws 26."
+  },
+  {
+   "png": "cards/401910208_3.png",
+   "alt": "Celtics 134, Cavaliers 120. The four biggest swings, with the Celtics win chance before and after: Q3 2:49, Donovan Mitchell makes a 24-foot three, 54% to 46%; Q3 2:11, Payton Pritchard makes a 25-foot three, 45% to 53%; Q3 1:47, Sam Hauser makes a 26-foot running jumper, 58% to 65%; Q3 0:30, Payton Pritchard makes a 25-foot three, 69% to 76%."
+  },
+  {
+   "png": "cards/401910208_4.png",
+   "alt": "Celtics 134, Cavaliers 120. Deserved to win: 55% Celtics, if both teams shot at average rates. Expected: Celtics by 3. Final: Celtics by 14. Expected points: Celtics 121, Cavaliers 118. 11-point shooting swing to the Celtics, bigger than in 61% of games."
+  }
+ ]
+}

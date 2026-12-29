@@ -1,0 +1,33 @@
+{
+  "x": "https://x.com/i/status/2137751098308055325",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5rpapoerl2v",
+  "updated_at": "2026-12-29T03:22:38.500133+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "\"The Raptors led for 37 of 48 minutes after that\" is false. The 37 minutes cover the whole game, and only 26:37 remained after that point.",
+      "Poeltl's 9 rebounds aren't in the facts, alt text or graphic, so the claim can't be checked and was cut.",
+      "For the graphics desk, not holding the post: the Pelicans' shot zones add up to 76 attempts, but the SHOTS column says 75. The listed 46% FG matches 35 of 76.",
+      "For the writer: the alt text says \"how rare the game was\" twice."
+    ],
+    "before": "Raptors 108, Pelicans 95\n\nToronto had a 38% chance with 2:37 left in the second. The Raptors led for 37 of 48 minutes after that. Jakob Poeltl finished with 20 points and 9 rebounds.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #WeTheNorth #Pelicans",
+    "after": "Raptors 108, Pelicans 95\n\nThe Raptors trailed by 7 with 2:37 left in the second, then led by 19 with 5:00 left in the game. Kawhi Leonard and Scottie Barnes were out.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #WeTheNorth #Pelicans",
+    "model": "claude-sonnet-5-6"
+  },
+  "signoff": {
+    "editor_in_chief": "signed",
+    "at": "2026-12-29T03:22:29+00:00",
+    "reviews": {
+      "league check": {
+        "verdict": "pass",
+        "note": "nba-recap against ESPN's feed"
+      },
+      "copy editor": {
+        "verdict": "fix"
+      },
+      "copy check": {
+        "verdict": "pass"
+      }
+    }
+  }
+}

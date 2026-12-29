@@ -15,6 +15,8 @@ on:
     - cron: "7,22,37,52 19-23 * * *"
     - cron: "7,22,37,52 0-7 * * *"
   workflow_dispatch:
+    inputs:
+      wait: { description: "Seconds to wait before starting (set by the run before it, to space recaps 5 minutes apart)", required: false }
   pull_request:
     paths: ["nhl/game/live.py", "nhl/game/recap.py", "nhl/game/gamedata.py", "nhl/game/league.py", "nhl/game/write_story.py", "visual/cards.py", "visual/phone/nhl_recap_cards.py", "visual/phone/recap_cards.py", ".github/workflows/nhl-live.yml"]
 
@@ -37,6 +39,9 @@ jobs:
     outputs:
       next: ${{ steps.next.outputs.next }}
     steps:
+      - name: Space recaps 5 minutes apart   # here, not in the post job: waiting there would hold up the other sports' posts
+        if: inputs.wait != ''
+        run: sleep "${{ inputs.wait }}"
       - uses: actions/checkout@v4
         with:   # the newest main, not main as it was when this run was queued: else it rebuilds what the run before it just built
           ref: ${{ github.event_name == 'pull_request' && github.ref || 'main' }}
@@ -183,6 +188,21 @@ jobs:
               sleep $((n * 4))
             done
             [ "$ok" = 1 ]
+          fi
+
+      - name: More recaps waiting? Start the next run now
+        # Eric's rule (Dec 28 2026): when several games end in the same window, their recaps go out 5 minutes apart, not one per
+        # 15-minute clock run. One recap per run keeps every X sign-in on a fresh job, so this starts the next run, which
+        # waits 150 seconds before it begins and needs about 2 minutes more to check for new finals and sign in.
+        if: always() && steps.n.outputs.game != '' && vars.POST_MODE == 'live'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # a recap that was held must not keep the ones behind it waiting; any other failure (X down, say) waits for the clock
+          if [ "${{ job.status }}" != success ] && ! ls graphics/posted/held/*${{ steps.n.outputs.game }}* > /dev/null 2>&1; then exit 0; fi
+          N=$(python nhl/game/live.py next-post)
+          if [ -n "$N" ] && [ "${N% *}" != "${{ steps.n.outputs.game }}" ]; then   # never the game this run just tried: no loops
+            gh workflow run nhl-live.yml --repo "$GITHUB_REPOSITORY" --ref main -f wait=150 && echo "::notice::${N% *} is waiting: started the next run"
           fi
 
       - name: X sign-in clash, go again now

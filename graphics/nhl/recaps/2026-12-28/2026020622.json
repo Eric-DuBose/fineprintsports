@@ -1,0 +1,140 @@
+{
+ "text": "Capitals 4, Oilers 2\n\nOur model had Washington at 68% before puck drop. Open the graphic to see how the chances stacked up.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #LetsGoOilers #ALLCAPS",
+ "text_bsky": "Capitals 4, Oilers 2\n\nOur model had Washington at 68% before puck drop. Open the graphic to see how the chances stacked up.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #LetsGoOilers #ALLCAPS",
+ "alt": "Washington 4, Edmonton 2 final score. Washington's win chance after each goal, ending at 100%. Deserve to Win at 79.9% for Washington and 20.1% for Edmonton, with a grid of possible final scores. Rink map of goals and chances, a table of team chances (4.67 to 2.58 expected goals), every shot in order, three stars, and both goalies: Thompson with 22 saves on 24 shots, Jarry with 26 on 30.",
+ "game_id": "2026020622",
+ "png": "2026020622.png",
+ "facts": {
+  "game_id": 2026020622,
+  "final": "Oilers 2, Capitals 4",
+  "winner": "Washington",
+  "loser": "Edmonton",
+  "home": "Washington",
+  "away": "Edmonton",
+  "game_of_the_night": false,
+  "records_after": {
+   "Edmonton": "28-9-4, 60 pts",
+   "Washington": "21-15-0, 42 pts"
+  },
+  "shots_on_goal": {
+   "Edmonton": 24,
+   "Washington": 30
+  },
+  "unblocked_shots": {
+   "Edmonton": 35,
+   "Washington": 51
+  },
+  "xg_no_empty_net": {
+   "Edmonton": 2.58,
+   "Washington": 4.67
+  },
+  "empty_net_goals": {
+   "Edmonton": 0,
+   "Washington": 0
+  },
+  "story_on_graphic": {
+   "headline": "The Capitals trailed for 12 minutes and came back to win",
+   "sentence": "The Capitals had the better chances, 4.67 xG to 2.58, and Jakob Chychrun scored the winner in the third."
+  },
+  "xg_5v5": {
+   "Edmonton": 1.84,
+   "Washington": 3.54
+  },
+  "deserve_to_win_pct": {
+   "Edmonton": 20.1,
+   "Washington": 79.9
+  },
+  "pregame_win_chance_pct": {
+   "Edmonton": 32,
+   "Washington": 68
+  },
+  "loser_peak_win_chance": {
+   "pct": 52,
+   "when": "3:24 left in the first"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   53,
+   68,
+   51,
+   66,
+   83,
+   100
+  ],
+  "offensive_zone_time_pct": {
+   "Edmonton": 49,
+   "Washington": 51
+  },
+  "faceoffs_won": {
+   "Edmonton": 22,
+   "Washington": 43
+  },
+  "faceoff_impact_win_chance_points_to_away": 1.0,
+  "power_plays_goals": {
+   "Edmonton": "2 (1)",
+   "Washington": "4 (1)"
+  },
+  "goalies": {
+   "WSH": [
+    {
+     "name": "L. Thompson",
+     "saves": 22,
+     "shots": 24,
+     "gsax": 0.58,
+     "pctile_vs_nhl_starts": 62
+    }
+   ],
+   "EDM": [
+    {
+     "name": "T. Jarry",
+     "saves": 26,
+     "shots": 30,
+     "gsax": 0.67,
+     "pctile_vs_nhl_starts": 65
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Connor McDavid",
+    "team": "EDM",
+    "game_score": 1.78,
+    "line": "1 goal, 1 assist, 0.49 individual xG, 3 shots"
+   },
+   {
+    "name": "Aliaksei Protas",
+    "team": "WSH",
+    "game_score": 1.75,
+    "line": "1 goal, 1 assist, 0.21 individual xG, 4 shots"
+   },
+   {
+    "name": "Leon Draisaitl",
+    "team": "EDM",
+    "game_score": 1.63,
+    "line": "2 assists, 0.53 individual xG, 4 shots"
+   }
+  ]
+ },
+ "headline": "Capitals 4, Oilers 2",
+ "pregame_source": "v2",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude",
+ "cards": [
+  {
+   "png": "cards/2026020622_1.png",
+   "alt": "Capitals 4, Oilers 2. Deserve to win: Capitals, 80%, with every shot replayed at its chance of going in. Grid of how often each score came up."
+  },
+  {
+   "png": "cards/2026020622_2.png",
+   "alt": "Capitals 4, Oilers 2. Rink map of every goal and big chance. Goals: McDavid (Oilers), 1st 0:37, 27 feet, 15% chance; Protas (Capitals), 1st 3:35, 16 feet, 6% chance; Bouchard (PP) (Oilers), 1st 8:02, 48 feet, 6% chance; Beauvillier (Capitals), 1st 16:41, 14 feet, 16% chance; Chychrun (PP) (Capitals), 3rd 1:15, 13 feet, 15% chance; Protas (Capitals), 3rd 19:22, 4 feet, 13% chance."
+  },
+  {
+   "png": "cards/2026020622_3.png",
+   "alt": "Capitals 4, Oilers 2. The chances, Oilers then Capitals: xG (5-on-5) 1.84 to 3.54; xG (all) 2.58 to 4.67; Offensive zone 48.8% to 51.2%; Time in the lead 11:37 to 18:45; Best chances 5 to 12; Inner-slot shots 9 to 17; Power-play goals 1 for 2 to 1 for 4; Power-play xG 0.66 to 0.99; xG off faceoffs 0.33 to 0.35; Faceoffs won 22 (34%) to 43 (66%); Faceoff impact +1.0% to −1.0%."
+  },
+  {
+   "png": "cards/2026020622_4.png",
+   "alt": "Capitals 4, Oilers 2. Every unblocked shot in order by period: Oilers 35, Capitals 51, with goals, best chances and power plays marked, and the score and win chance after each goal."
+  }
+ ]
+}

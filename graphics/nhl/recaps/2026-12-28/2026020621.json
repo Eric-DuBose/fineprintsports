@@ -1,0 +1,171 @@
+{
+ "text": "Panthers 3, Predators 2 (OT)\n\nNashville had a 68% win chance with 6:00 left in the second. Florida still had 44 shots on goal to Nashville's 32, and it won in overtime.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Smashville #TimeToHunt",
+ "text_bsky": "Panthers 3, Predators 2 (OT)\n\nNashville had a 68% win chance with 6:00 left in the second. Florida still had 44 shots on goal to Nashville's 32, and it won in overtime.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Smashville #TimeToHunt",
+ "alt": "Final score graphic: Florida 3, Nashville 2 in overtime. Florida's win chance after each goal: 34%, 56%, 79%, 58%, 100%. Deserve to Win: Florida 63.2%, Nashville 36.8%, with a grid of simulated scores. Rink map of goals and chances, a table of team chances, and every shot in order. Three stars: Justus Annunen, Akira Schmid, Roman Josi. Goalies: Annunen 41 saves on 44 shots, Schmid 30 on 32.",
+ "game_id": "2026020621",
+ "png": "2026020621.png",
+ "facts": {
+  "game_id": 2026020621,
+  "final": "Predators 2, Panthers 3 (OT)",
+  "winner": "Florida",
+  "loser": "Nashville",
+  "home": "Florida",
+  "away": "Nashville",
+  "game_of_the_night": false,
+  "records_after": {
+   "Nashville": "20-10-9, 49 pts",
+   "Florida": "23-11-5, 51 pts"
+  },
+  "goals": [
+   {
+    "time": "2nd 11:35",
+    "team": "NSH",
+    "scorer": "Roman Josi",
+    "tag": "(PP)"
+   },
+   {
+    "time": "2nd 16:11",
+    "team": "FLA",
+    "scorer": "Aleksander Barkov",
+    "tag": "(PP)"
+   },
+   {
+    "time": "3rd 1:17",
+    "team": "FLA",
+    "scorer": "Niko Mikkola",
+    "tag": ""
+   },
+   {
+    "time": "3rd 11:04",
+    "team": "NSH",
+    "scorer": "Jack Drury",
+    "tag": "(SH)"
+   },
+   {
+    "time": "OT 2:44",
+    "team": "FLA",
+    "scorer": "Anton Lundell",
+    "tag": ""
+   }
+  ],
+  "shots_on_goal": {
+   "Nashville": 32,
+   "Florida": 44
+  },
+  "unblocked_shots": {
+   "Nashville": 46,
+   "Florida": 59
+  },
+  "xg_no_empty_net": {
+   "Nashville": 2.82,
+   "Florida": 3.61
+  },
+  "empty_net_goals": {
+   "Nashville": 0,
+   "Florida": 0
+  },
+  "story_on_graphic": {
+   "headline": "The Panthers won it in overtime",
+   "sentence": "The Panthers had the better chances, 3.61 xG to 2.82, and Anton Lundell scored the winner."
+  },
+  "xg_5v5": {
+   "Nashville": 1.86,
+   "Florida": 2.64
+  },
+  "deserve_to_win_pct": {
+   "Nashville": 36.8,
+   "Florida": 63.2
+  },
+  "pregame_win_chance_pct": {
+   "Nashville": 42,
+   "Florida": 58
+  },
+  "loser_peak_win_chance": {
+   "pct": 68,
+   "when": "6:00 left in the second"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   34,
+   56,
+   79,
+   58,
+   100
+  ],
+  "offensive_zone_time_pct": {
+   "Nashville": 45,
+   "Florida": 55
+  },
+  "faceoffs_won": {
+   "Nashville": 34,
+   "Florida": 33
+  },
+  "faceoff_impact_win_chance_points_to_away": -4.1,
+  "power_plays_goals": {
+   "Nashville": "3 (1)",
+   "Florida": "3 (1)"
+  },
+  "goalies": {
+   "FLA": [
+    {
+     "name": "A. Schmid",
+     "saves": 30,
+     "shots": 32,
+     "gsax": 0.82,
+     "pctile_vs_nhl_starts": 69
+    }
+   ],
+   "NSH": [
+    {
+     "name": "J. Annunen",
+     "saves": 41,
+     "shots": 44,
+     "gsax": 0.61,
+     "pctile_vs_nhl_starts": 63
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Justus Annunen",
+    "team": "NSH",
+    "game_score": 1.85,
+    "line": "41 saves on 44 shots, +0.6 goals saved above expected"
+   },
+   {
+    "name": "Akira Schmid",
+    "team": "FLA",
+    "game_score": 1.5,
+    "line": "30 saves on 32 shots, +0.8 goals saved above expected"
+   },
+   {
+    "name": "Roman Josi",
+    "team": "NSH",
+    "game_score": 1.35,
+    "line": "1 goal, 0.39 individual xG, 6 shots"
+   }
+  ]
+ },
+ "headline": "Panthers 3, Predators 2 (OT)",
+ "pregame_source": "v2",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude",
+ "cards": [
+  {
+   "png": "cards/2026020621_1.png",
+   "alt": "Panthers 3, Predators 2 (OT). Deserve to win: Panthers, 63%, with every shot replayed at its chance of going in. Grid of how often each score came up."
+  },
+  {
+   "png": "cards/2026020621_2.png",
+   "alt": "Panthers 3, Predators 2 (OT). Rink map of every goal and big chance. Goals: Josi (PP) (Predators), 2nd 11:35, 39 feet, 10% chance; Barkov (PP) (Panthers), 2nd 16:11, 30 feet, 11% chance; Mikkola (Panthers), 3rd 1:17, 27 feet, 16% chance; Drury (SH) (Predators), 3rd 11:04, 17 feet, 7% chance; Lundell (Panthers), OT 2:44, 17 feet, 11% chance."
+  },
+  {
+   "png": "cards/2026020621_3.png",
+   "alt": "Panthers 3, Predators 2 (OT). The chances, Predators then Panthers: xG (5-on-5) 1.86 to 2.64; xG (all) 2.82 to 3.61; Offensive zone 45.3% to 54.7%; Time in the lead 4:36 to 9:47; Best chances 2 to 5; Inner-slot shots 12 to 20; Power-play goals 1 for 3 to 1 for 3; Power-play xG 0.48 to 0.42; xG off faceoffs 0.28 to 0.57; Faceoffs won 34 (51%) to 33 (49%); Faceoff impact −4.1% to +4.1%."
+  },
+  {
+   "png": "cards/2026020621_4.png",
+   "alt": "Panthers 3, Predators 2 (OT). Every unblocked shot in order by period: Predators 46, Panthers 59, with goals, best chances and power plays marked, and the score and win chance after each goal."
+  }
+ ]
+}

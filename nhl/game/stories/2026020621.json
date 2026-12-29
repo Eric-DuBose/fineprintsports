@@ -1,0 +1,25 @@
+{
+ "fine_print": "Nashville's win chance peaked at 68% with 6:00 left in the second. Florida had more expected goals (xG), 3.61 to 2.82, and Anton Lundell won it 2:44 into overtime.",
+ "vt": "Replaying every shot at league-average goaltending, Nashville wins 36.8% of the time. Florida scored three goals on 3.61 expected goals, and Annunen stopped 41 of 44 shots for Nashville.",
+ "post": "Nashville had a 68% win chance with 6:00 left in the second. Florida still had 44 shots on goal to Nashville's 32, and it won in overtime.",
+ "alt": "Final score graphic: Florida 3, Nashville 2 in overtime. Florida's win chance after each goal: 34%, 56%, 79%, 58%, 100%. Deserve to Win: Florida 63.2%, Nashville 36.8%, with a grid of simulated scores. Rink map of goals and chances, a table of team chances, and every shot in order. Three stars: Justus Annunen, Akira Schmid, Roman Josi. Goalies: Annunen 41 saves on 44 shots, Schmid 30 on 32.",
+ "calls": [
+  [
+   "68%",
+   "Nashville's best win chance, with 6:00 left in the second"
+  ],
+  [
+   "59-46",
+   "Unblocked shot attempts, Florida 59, Nashville 46"
+  ],
+  [
+   "+0.82",
+   "Goals saved above expected for Akira Schmid, on 32 shots"
+  ],
+  [
+   "55%",
+   "Offensive zone time for Florida, Nashville at 45%"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

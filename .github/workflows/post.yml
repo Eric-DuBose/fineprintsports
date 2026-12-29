@@ -123,6 +123,23 @@ jobs:
       - run: pip install pandas==2.2.3 numpy
         if: steps.plan.outputs.kind == 'standings' || steps.plan.outputs.kind == 'tonight'
 
+      - name: xG model cache (the Tonight page's win chances)
+        if: steps.plan.outputs.kind == 'tonight'
+        uses: actions/cache@v4
+        with:
+          path: nhl/game/data/xg_model.pkl
+          key: nhl-xg-${{ hashFiles('nhl/game/xg.py', 'nhl/game/data/*.csv*', 'nhl/game/data/**/*.gz') }}
+
+      - name: Redraw the NHL Tonight page with the starters published now (scripts/rebuild_tonight.py)
+        # built at 8:45 AM, posted at 4:30 PM: a goalie named or changed in between must be on the page. A failure here leaves the
+        # morning page in place, and the league check in social/post.py holds it if it no longer matches
+        if: steps.plan.outputs.kind == 'tonight'
+        continue-on-error: true
+        run: |
+          pip install -q pandas==2.2.3 numpy==2.1.3 scikit-learn==1.5.2 pillow==11.0.0
+          test -f nhl/game/data/xg_model.pkl || python nhl/game/xg.py > /dev/null
+          python scripts/rebuild_tonight.py ${{ steps.plan.outputs.date }}
+
       - name: Phone cards (visual/phone/live.py)   # a failure here warns and the full graphic posts alone
         if: steps.plan.outputs.kind == 'standings' || steps.plan.outputs.kind == 'tonight'
         continue-on-error: true
@@ -159,6 +176,9 @@ jobs:
             git config user.name "fineprint-bot"
             git config user.email "actions@users.noreply.github.com"
             git add graphics/posted
+            if [ "${{ steps.plan.outputs.kind }}" = tonight ]; then   # the redrawn page and the win chances it shows, so the record matches what went out
+              git add graphics/tonight data/tonight data/models/nhl_pregame_ledger.csv data/models/nhl_pregame_news_shadow.csv 2>/dev/null || true
+            fi
             git commit -m "Posted ${{ steps.plan.outputs.kind }} ${{ steps.plan.outputs.date }}"
             ok=0
             for n in 1 2 3 4 5 6; do   # main moves fast (many workflows push); retry so a record is never lost

@@ -1,0 +1,30 @@
+{
+  "x": "https://x.com/i/status/2137749064556900641",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5rosa3cuj2n",
+  "updated_at": "2026-12-29T03:14:32.664976+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "\"Florida still had 44 shots on goal\" doesn't follow from the first sentence. \"Still\" reads as a twist that takes a second read, and the story never clearly says Florida came back. Rewritten to state the comeback, the shot edge and who scored the winner."
+    ],
+    "before": "Panthers 3, Predators 2 (OT)\n\nNashville had a 68% win chance with 6:00 left in the second. Florida still had 44 shots on goal to Nashville's 32, and it won in overtime.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Smashville #TimeToHunt",
+    "after": "Panthers 3, Predators 2 (OT)\n\nNashville had a 68% win chance with 6:00 left in the second. Florida came back, outshot the Predators 44 to 32 and won on Anton Lundell's overtime goal.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Smashville #TimeToHunt",
+    "model": "claude-sonnet-5-6"
+  },
+  "signoff": {
+    "editor_in_chief": "signed",
+    "at": "2026-12-29T03:14:23+00:00",
+    "reviews": {
+      "league check": {
+        "verdict": "pass",
+        "note": "nhl-recap against ESPN's feed"
+      },
+      "copy editor": {
+        "verdict": "fix"
+      },
+      "copy check": {
+        "verdict": "pass"
+      }
+    }
+  }
+}

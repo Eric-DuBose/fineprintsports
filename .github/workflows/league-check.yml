@@ -6,7 +6,7 @@ on:
     inputs:
       days: { description: "Days to read back, e.g. 2026-12-27 2026-12-28", required: true }
   pull_request:
-    paths: ["social/league_check.py", ".github/workflows/league-check.yml"]
+    paths: ["social/league_check.py", ".github/workflows/league-check.yml", "scripts/rebuild_tonight.py", "tonight.py", "tonight_page.py", "nhl/game/news.py"]
 permissions:
   contents: read
 jobs:
@@ -20,3 +20,23 @@ jobs:
       - env:
           DAYS: ${{ inputs.days || '2026-12-22 2026-12-26 2026-12-27 2026-12-28' }}
         run: python social/league_check.py --replay $DAYS
+
+  redraw:   # the Tonight page redraw that runs before the 4:30 PM post, proven on a past day: posts nothing, commits nothing
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/cache@v4
+        with:
+          path: nhl/game/data/xg_model.pkl
+          key: nhl-xg-${{ hashFiles('nhl/game/xg.py', 'nhl/game/data/*.csv*', 'nhl/game/data/**/*.gz') }}
+      - run: |
+          pip install -q pandas==2.2.3 numpy==2.1.3 scikit-learn==1.5.2 pillow==11.0.0
+          test -f nhl/game/data/xg_model.pkl || python nhl/game/xg.py > /dev/null
+          D=$(ls configs/tonight_*.py | sed 's/.*tonight_\(.*\)\.py/\1/' | grep -v 2026-12-28 | tail -1)   # Dec 28 was typed backwards and must refuse
+          before=$(sha256sum graphics/tonight/tonight_$D.png | cut -c1-12)
+          python scripts/rebuild_tonight.py $D
+          echo "page $D: $before -> $(sha256sum graphics/tonight/tonight_$D.png | cut -c1-12)"
+          if python scripts/rebuild_tonight.py 2026-12-28; then echo "::error::the backwards Dec 28 page was redrawn"; exit 1; else echo "Dec 28 refused, as it should"; fi

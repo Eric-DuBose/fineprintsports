@@ -267,9 +267,10 @@ def problems(kind, date, stem, cap, texts=()):
     if kind in ("nfl-recap", "nfl-preview"):
         gid = re.search(r"\d{4}_\d+_([A-Z]{2,3})_([A-Z]{2,3})", str(F.get("game_id") or cap.get("game_id") or stem)); a, h = gid[1], gid[2]
         real = board("nfl", date)
-        if kind == "nfl-recap": return final(a, h, {t: n for t, n in (F.get("score") or {}).items()}, real) + said(texts, real)
+        L = cap.get("league") or {}
+        if kind == "nfl-recap": return final(a, h, {t: n for t, n in (F.get("score") or {}).items()}, real) + block("nfl", L, real, after=True) + said(texts, real)
         g, bad = matchup(a, h, real)
-        return bad + (pregame(g, F.get("clock"), F.get("rec")) if g and not bad else []) + said(texts, real)
+        return bad + (pregame(g, F.get("clock"), F.get("rec")) + ([] if g["live"] or g["done"] else block("nfl", L, real)) if g and not bad else []) + said(texts, real)
     if kind == "nhl-preview":
         real = board("nhl", date); g, bad = matchup(F["away"], F["home"], real)
         T = F.get("teams") or {}
@@ -301,14 +302,18 @@ def parse_extra(sport, raw):
     return out
 
 
-def block(sport, L, real):
+def block(sport, L, real, after=False):
     """A caption file's "league" block, each key it carries against the league: rows {team: "W-L-T"}, seeds {team: n},
     streaks {team: "W2"}, slate [[away, home, "YYYY-MM-DD", "8:15 PM"]] (date and time optional),
-    finals [[away, pts, home, pts, "YYYY-MM-DD"]]. real: the league's games for the days around the post."""
+    finals [[away, pts, home, pts, "YYYY-MM-DD"]]. real: the league's games for the days around the post.
+    after: a recap, whose records and streaks count the game just played; the league's table may be one game behind for a few minutes."""
     if not L: return []
     out, table = [], None
     if L.get("rows") or L.get("seeds") or L.get("streaks"): table = get(TABLE.format(p=PATHS[sport]))
-    if L.get("rows"): out += standings(L["rows"], parse_table(sport, table))
+    if L.get("rows"):
+        tb = parse_table(sport, table)
+        rows = {t: r for t, r in L["rows"].items() if not (after and t in tb and sum(tb[t]) == sum(record(r)) - 1)}
+        out += standings(rows, tb)
     ex = parse_extra(sport, table) if table else {}
     busy = {t for g in real if g["live"] for t in (g["away"], g["home"])}
     for t, n in (L.get("seeds") or {}).items():
@@ -316,7 +321,7 @@ def block(sport, L, real):
         if r is not None and t not in busy and int(n) != r: out.append(f"{t} is seed {n} on ours, {r} in the league standings")
     for t, s in (L.get("streaks") or {}).items():
         r = ex.get(t, {}).get("streak")
-        if r and t not in busy and str(s).upper().replace(" ", "") != r: out.append(f"{t}'s streak is {s} on ours, {r} in the league standings")
+        if r and t not in busy and not after and str(s).upper().replace(" ", "") != r: out.append(f"{t}'s streak is {s} on ours, {r} in the league standings")
     for x in L.get("slate") or []:
         day = x[2] if len(x) > 2 and x[2] else None
         games = board(sport, day) if day else real
@@ -356,6 +361,19 @@ def stop(label, png, bad, why="HELD, nothing posted"):
     sys.exit(f"[league-check] {label}: {why}: {'; '.join(bad)}")
 
 
+def page_words(kind, day):
+    """Every line printed on a Tonight page (callouts, notes, stake lines), from the game list the page saved: read like the caption."""
+    if kind not in ("tonight", "nba-tonight"): return []
+    d = load(f"{'nba/data' if kind.startswith('nba') else 'data'}/tonight/{'nba' if kind.startswith('nba') else 'nhl'}_{day}.json") or {}
+    out = []
+    def walk(x):
+        if isinstance(x, str) and " " in x: out.append(x)
+        elif isinstance(x, dict): [walk(v) for v in x.values()]
+        elif isinstance(x, list): [walk(v) for v in x]
+    walk(d.get("games"))
+    return out
+
+
 def gate(kind, date, label, png, cap, texts):
     """Called by social/post.py before every post. Returns when the post is clear; exits when it must wait.
     A hand release (social/held.py) lets through only the exact findings it was given for; anything new is held again.
@@ -363,6 +381,7 @@ def gate(kind, date, label, png, cap, texts):
     import held, signoff
     day = date or str(dt.datetime.now(ET).date())
     try:
+        texts = list(texts) + page_words(kind, day)
         bad = problems(kind, day, label, cap, texts) + streak_words(kind, day, texts)
     except Unreachable as e:
         sys.exit(f"[league-check] {label}: {e}. Nothing posted; the next run tries again.")

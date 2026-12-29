@@ -72,7 +72,8 @@ def test_streak_words():
 
 @pytest.fixture
 def out(tmp_path, monkeypatch):
-    monkeypatch.setattr(held, "DIR", tmp_path / "held"); f = tmp_path / "a.png"; f.write_bytes(b"x"); return f
+    monkeypatch.setattr(held, "DIR", tmp_path / "held"); monkeypatch.setattr(L, "page_words", lambda *a: [])
+    f = tmp_path / "a.png"; f.write_bytes(b"x"); return f
 
 
 def test_gate_holds_then_checks_again_and_clears(out, monkeypatch):
@@ -141,3 +142,16 @@ def test_a_broken_check_holds_and_a_release_covers_only_what_it_was_given_for(ou
     with pytest.raises(SystemExit): L.gate("tonight", "2026-12-28", "t", png, {}, [])                                # released for something else: held again
     r = json.loads(held.path("t").read_text()); r["release"] = True; held.path("t").write_text(json.dumps(r))
     L.gate("tonight", "2026-12-28", "t", png, {}, [])                                                                # released for exactly this: goes
+
+
+def test_recap_block_may_trail_by_the_game_just_played_and_page_notes_are_read(monkeypatch, tmp_path):
+    table = dict(children=[dict(standings=dict(entries=[dict(team=dict(abbreviation=f"T{i}"), stats=[dict(name="wins", value=8), dict(name="losses", value=5),
+                 dict(name="streak", displayValue="L1")]) for i in range(32)]))])
+    monkeypatch.setattr(L, "get", lambda url: table)
+    assert L.block("nfl", dict(rows={"T1": "9-5"}, streaks={"T1": "W1"}), [], after=True) == []        # our recap counts tonight's win, the table doesn't yet
+    assert len(L.block("nfl", dict(rows={"T1": "9-5"}, streaks={"T1": "W1"}), [])) == 2                # a preview gets no such slack
+    assert len(L.block("nfl", dict(rows={"T1": "10-5"}), [], after=True)) == 1                         # two games off is wrong either way
+    monkeypatch.setattr(L, "ROOT", tmp_path); (tmp_path / "data/tonight").mkdir(parents=True)
+    (tmp_path / "data/tonight/nhl_2026-12-28.json").write_text(json.dumps(dict(games=[dict(away=dict(abbr="BUF", note="<b>Buffalo</b> has won 7 straight. Detroit lost 3-1"), time="7:00")])))
+    assert L.page_words("tonight", "2026-12-28") == ["<b>Buffalo</b> has won 7 straight. Detroit lost 3-1"] and L.page_words("standings", "2026-12-28") == []
+    assert "BUF won 7 straight; the league has 6" in L.runs(L.page_words("tonight", "2026-12-28"), {"BUF": (6, ["buffalo", "sabres"]), "DET": (0, ["detroit"])})[0]

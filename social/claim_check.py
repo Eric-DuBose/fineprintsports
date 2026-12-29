@@ -436,6 +436,8 @@ def straight(r, m):
         if which in ("last", "final"): f[t] = st and st[-1][0] == t and size(st[-1]) == n
         elif which == "first": f[t] = st and st[0][0] == t and size(st[0]) == n
         else: f[t] = any(x[0] == t and (size(x) == n or (size(x) > n and which == "next" and False)) and x[3] >= lo and x[2] <= hi for x in st)
+    hit = [x[2] for x in st if x[0] == k and size(x) == n]
+    if len(hit) == 1: r.when.append((m.start(), hit[0]))
     v, why = either(r, k, f.get) if k in f else (DUNNO, "no team"); put(r, m, v, f"{which} {n} straight {why}; was {[(x[0], size(x)) for x in st][-6:]}", w and w[3])
 
 
@@ -470,7 +472,7 @@ def chance(r, m):
     if re.search(r"\b(?:shot|shooting|from (?:the field|three|deep)|field goal)", near) and g.sport == "nba" and not re.search("chance|replay|average", near):
         f = lambda t: abs(float(g.tstat(t, "fieldGoalPct") or -9) - x) < 1.01 or abs(float(g.tstat(t, "threePointFieldGoalPct") or -9) - x) < 1.01
         o = re.search(rf"to ⟨T:(\w+)⟩'?s? $", bef); v, why = either(r, o.group(1) if o else k, f); put(r, m, v, f"shooting percent {why}"); return
-    if not re.search(r"chance|favorite|pick|odds|to win|underdog|win|peak|low|model|from|to", near): put(r, m, DUNNO, "percent of what"); return
+    if not re.search(r"chance|favorite|pick|odds|to win|underdog|win|was at|peak|low|model|from|to", near): put(r, m, DUNNO, "percent of what"); return
     t2 = re.search(rf"(?:gave|had|have|gives|put) (?:the )?⟨T:(\w+)⟩(?:'s)?[^.;⟨]{{0,40}}$", r.s[:a]) or re.search(rf"⟨T:(\w+)⟩, (?:who|which) [^.;⟨]{{0,40}}$", r.s[:a]) or re.search(rf"⟨T:(\w+)⟩'s? [^.;⟨]{{0,60}}$", r.s[:a]); k = t2.group(1) if t2 else k
     aft1 = re.split(r"\d+%|[.;]", aft)[0]; bef1 = re.split(r"\d+%", bef)[-1]
     w = window(r, a, b); kinds = None
@@ -1150,7 +1152,7 @@ def then(r, m):
 
 # ---------- what must not be left standing ----------
 NOW = r"(?:(?!first|second|third|fourth|early|late|peak|low|fell|fall|drop|\d|⟨P)[^.])*"      # a pointer to the graphic may not carry a claim of its own
-SAFE = re.compile(rf"(?:Game of the Night|(?:The|Today's) Fine Print|See |Open (?:it|the graphic){NOW}|The graphic (?:shows|tracks){NOW}|5-on-5|NBA Cup final)", re.I)
+SAFE = re.compile(rf"(?:Game of the Night|Every swing is in the chart|(?:The|Today's) Fine Print|See |Open (?:it|the graphic){NOW}|The graphic (?:shows|tracks){NOW}|5-on-5|NBA Cup final)", re.I)
 RISK = re.compile(r"\d|⟨\?⟩|\b(?:" + "|".join(w for w in WORDS if w not in ("one", "once")) + r"|half|double|triple|most|least|best|worst|biggest|largest|highest|lowest|longest|fewest|more|fewer|less|better|worse|only|never|always|every|all|both|none|no|without|"
                   r"first|last|next|then|after|before|until|again|since|later|early|late|tied|ties|tie|led|leads?|trail\w*|ahead|behind|down|up|won|wins?|lost|loss|beat|scor\w+|goals?|straight|row|streak|run|runs|comeback|rall\w+|answered|"
                   r"winner|winning|overtime|shootout|empty|power|shorthanded|shut\w*|stopp\w+|sav\w+|miss\w+|block\w*|stole|steals?|stolen|turnovers?|rebound\w*|assist\w*|threes?|dunk|layup|free throws?|"
@@ -1185,6 +1187,8 @@ def cross(r):
         if k == m.group(1): bad(f"{k} against itself")
     for m in re.finditer(rf"{TEAM} (?:never cut|got within|got no closer|cut it to|never got)", s):
         if m.group(1) != g.lose: bad("the winner can't be the one catching up")
+    for m in re.finditer(rf"\b(?:won|win|lost|loss|victory)(?: again)? in {TEAM}", s):
+        if m.group(1) != g.home: bad(f"the game was at {g.home}")
     for a, k, p, left in r.pct:
         t = (g.span(p)[1] if p <= g.n else g.n * g.L + g.otl) - (left or 0)
         for b, k2, n in r.margin:
@@ -1216,3 +1220,7 @@ def check(text, truth, facts=None):
         m = re.search(rf"{TEAM}|{WHO}", s); ctx["t"] = t
         if m: ctx = {"team": m.group(1), "who": None} if m.group(1) else {"who": int(m.group(2)), "team": g.t["players"][g.names[int(m.group(2))]]["team"]}; ctx["t"] = t
     return out
+
+
+sys.modules.setdefault("claim_check", sys.modules[__name__])      # when run as a script
+import nfl_claims  # noqa: E402,F401  the football wording, read first

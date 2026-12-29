@@ -47,12 +47,11 @@ def test_past_games_all_three_sports():
             if k.endswith("let through"): through += v
             else: total += v
     assert total > 2000 and through / total < .085
-    assert c["nba", "sentences ok"] >= 255 and c["nhl", "sentences ok"] >= 340      # good sentences are not thrown away
+    assert c["nba", "sentences ok"] >= 255 and c["nhl", "sentences ok"] >= 340 and c["nfl", "sentences ok"] >= 120      # good sentences are not thrown away
 
 
 def test_what_the_lock_leaves_is_fit_to_post():
     for key, (text, _, tr, f) in GAMES.items():
-        if key.startswith("nfl"): continue
         out, _ = F.caption(text, tr, f); assert not copycheck.problems(out), (key, out)
 
 

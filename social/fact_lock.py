@@ -173,11 +173,11 @@ def main(sport, gid, day=None, home=None):
 
 
 # ---------- the last words, right before they are sent ----------
-LIVE = ("nba-recap", "nhl-recap")      # NFL joins once the check reads more of its wording (next game: Dec 31)
+LIVE = ("nba-recap", "nhl-recap", "nfl-recap")
 
 
 def game_of(kind, label, day):
-    sport = kind.split("-")[0]; gid = label.replace("nhl-game-", "").replace("nba-", ""); return truth(sport, gid, day, home_of(sport, gid))
+    sport = kind.split("-")[0]; gid = label.replace("nhl-game-", "").replace("nba-", "").replace("nfl-", ""); return truth(sport, gid, day, home_of(sport, gid))
 
 
 def wrong_figures(alt, t, facts):
@@ -212,7 +212,7 @@ def last_look(kind, label, day, cap, texts, cards):
 def replay(day):
     """The last look over every recap caption saved for a day, against ESPN as it stands now. Posts nothing. Exits 1 if a game could not be read."""
     unread = 0
-    for kind, folder, name in (("nhl-recap", "graphics/nhl/recaps", "nhl-game-"), ("nba-recap", "graphics/nba", "nba-")):
+    for kind, folder, name in (("nhl-recap", "graphics/nhl/recaps", "nhl-game-"), ("nba-recap", "graphics/nba", "nba-"), ("nfl-recap", "graphics/nfl", "nfl-")):
         for f in sorted((ROOT / folder / day).glob("*.json")):
             cap = json.loads(f.read_text())
             if "cards" not in cap: continue

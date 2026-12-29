@@ -31,7 +31,8 @@ def test_a_redraw_that_never_happens_does_not_keep_the_recap_back(box):
 
 def test_both_sports_build_it_again_and_skip_it_until_then(box, monkeypatch):
     import importlib.util
-    for name, f, label, folder in (("nba_live", "nba/live.py", "nba-9", "2026-12-28"), ("nhl_live", "nhl/game/live.py", "nhl-game-9", "2026-12-28")):
+    for name, f, label, folder in (("nba_live", "nba/live.py", "nba-9", "2026-12-28"), ("nhl_live", "nhl/game/live.py", "nhl-game-9", "2026-12-28"),
+                                   ("nfl_live", "nfl/live.py", "nfl-9", "2026-12-28")):
         spec = importlib.util.spec_from_file_location(name, ROOT / f); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
         monkeypatch.setattr(m, "GFX", box / name); d = box / name / folder; d.mkdir(parents=True)
         (d / "9.json").write_text(json.dumps({"status": "auto", "built_at": "2026-12-28T23:00:00+00:00"}))

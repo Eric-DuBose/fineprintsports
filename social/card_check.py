@@ -118,7 +118,7 @@ def unit(g, m):
     """One line of the position table: the named players' own box lines, added up."""
     who = [w.strip() for w in re.split(r" \+ ", re.sub(r"^(?:QB|RB|WR1|WR2|TE|ST|against)\W*", "", m[1]))]; side = None; ps = []
     for w in who:
-        c = [x for x, p in g.t["players"].items() if C.plain(x).lower().endswith(" " + C.plain(w).lower())]
+        c = [x for x, p in g.t["players"].items() if re.sub(r" (jr|sr|ii|iii|iv)\.?$", "", C.plain(x).lower()).endswith(" " + re.sub(r" (jr|sr|ii|iii|iv)\.?$", "", C.plain(w).lower()))]
         ps.append(c)
     line = m[2]; q = re.search(r"(\d+)/(\d+), (\d+) yds(?:, (\d+) TD)?(?:, (\d+) INT)?", line)
     if any(not c for c in ps): return say(None, m[0], "who")

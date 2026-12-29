@@ -9,6 +9,7 @@ Kinds of line:
   HELD     a recap our own checks stopped
   WEBSITE  a full page with a layout flaw; its post carries phone cards and is not held
   CHANGED  a preview that is out names a goalie the published starters no longer list
+  LEFT OFF a recap that went out without one of its cards, because a figure still disagreed with the box score after it was drawn again
   UNSIGNED a post that went out without the sign-off
   READY    a held NFL recap that passes on the league's corrected data and waits for Eric (nfl/live.py recheck)
 Schedule: NHL nhl/game/data/games_<season>.csv, NBA nba/data/slate_<date>.csv, NFL the nflverse schedule. The daily and weekly
@@ -292,6 +293,16 @@ def graphic_holds(now):
     return out
 
 
+def left_off(now):
+    """Recaps from the last six hours that went out short of a card (social/fact_lock.py). Eric wants nothing off the cards, so each one is looked at."""
+    out = []
+    for f in sorted((ROOT / "graphics/posted").glob("*.json")):
+        d = read(f)
+        if not isinstance(d, dict) or not d.get("cards_left_off") or not d.get("updated_at") or now - dt.datetime.fromisoformat(d["updated_at"]) > dt.timedelta(hours=6): continue
+        n, *why = d["cards_left_off"]; out.append(f"LEFT OFF: {f.stem} went out without {n}: {'; '.join(why)[:300]}")
+    return out
+
+
 def unsigned(today):
     """Any post from today or yesterday that went out without the Editor in Chief's sign-off (social/signoff.py; Eric, Dec 28 2026)."""
     import contextlib, io, signoff
@@ -329,7 +340,7 @@ def main(argv=None):
     out = []
     checks = (lambda: health(now), lambda: previews(now, today), lambda: unbuilt(now, today), lambda: daily(now, today), lambda: nfl_cards(now, today),
               lambda: nfl_game_cards(now, today), lambda: recaps(now, today), lambda: scheduled(now), lambda: graphic_holds(now), lambda: page_flaws(now),
-              lambda: goalie_changes(now, today), lambda: unsigned(today))
+              lambda: goalie_changes(now, today), lambda: unsigned(today), lambda: left_off(now))
     for check in checks:
         try:
             out += check()

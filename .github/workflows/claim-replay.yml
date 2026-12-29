@@ -5,7 +5,7 @@ name: Claim check replay
 on:
   workflow_dispatch:
   pull_request:
-    paths: ["social/fact_lock.py", "social/claim_check.py", "social/card_check.py", "social/game_truth.py", ".github/workflows/claim-replay.yml"]
+    paths: ["social/fact_lock.py", "social/claim_check.py", "social/nfl_claims.py", "social/card_check.py", "social/game_truth.py", ".github/workflows/claim-replay.yml"]
 
 permissions:
   contents: read

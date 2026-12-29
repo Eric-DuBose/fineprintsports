@@ -200,6 +200,9 @@ jobs:
         run: |
           # a recap that was held must not keep the ones behind it waiting; any other failure (X down, say) waits for the clock
           if [ "${{ job.status }}" != success ] && ! ls graphics/posted/held/*${{ steps.n.outputs.game }}* > /dev/null 2>&1; then exit 0; fi
+          if python social/held.py pending nhl-game-${{ steps.n.outputs.game }}; then   # a card disagreed with the box score: draw this recap again now, once
+            gh workflow run nhl-live.yml --repo "$GITHUB_REPOSITORY" --ref main && echo "::notice::${{ steps.n.outputs.game }} is being drawn again"; exit 0
+          fi
           N=$(python nhl/game/live.py next-post)
           if [ -n "$N" ] && [ "${N% *}" != "${{ steps.n.outputs.game }}" ]; then   # never the game this run just tried: no loops
             gh workflow run nhl-live.yml --repo "$GITHUB_REPOSITORY" --ref main -f wait=150 && echo "::notice::${N% *} is waiting: started the next run"

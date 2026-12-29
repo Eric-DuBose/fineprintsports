@@ -65,7 +65,8 @@ def has_recap(gid, day):
     if not f.exists():
         return False
     try:
-        return not json.loads(f.read_text()).get("status", "").startswith(RETRY)
+        c = json.loads(f.read_text()); sys.path.insert(0, str(REPO / "social")); import held as holds
+        return not c.get("status", "").startswith(RETRY) and not holds.redraw_pending(f"nba-{gid}", c)
     except json.JSONDecodeError:
         return True
 
@@ -186,7 +187,7 @@ def publish(ids):
         for f_ in (json.loads(ff.read_text()).get("claim_fails", []) if ff.exists() else []):
             checks[f_] = False
         bad = [k for k, ok in checks.items() if not ok]
-        cap.update(png=png.name, status="held: " + ", ".join(bad) if bad else "auto")
+        cap.update(png=png.name, built_at=dt.datetime.now(dt.timezone.utc).isoformat(), status="held: " + ", ".join(bad) if bad else "auto")
         (GFX / day).mkdir(parents=True, exist_ok=True)
         sys.path.insert(0, str(REPO))
         from visual.phone import recap_cards
@@ -230,6 +231,7 @@ def next_post():
             continue   # a recap missing one platform stays due (X only while it's current): post.py fills the missing one
         if dt.date.fromisoformat(c.parent.name) < dt.date.today() - dt.timedelta(days=2):
             continue
+        if held.redraw_pending(f"nba-{c.stem}", cap): continue   # being drawn again
         if held.blocked(f"nba-{c.stem}", held.shown(cap, c.parent)):   # held for its graphic: let the next game go
             continue
         due.append((bool(done), c.parent.name, not cap.get("gotn"), c.stem))  # never-posted first

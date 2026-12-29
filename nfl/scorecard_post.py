@@ -70,10 +70,10 @@ def caption(f):
 
 def spread_rule(f):
     """Told to the Copy Editor: it held Week 16 for reading the model's 4-8 as 4-8-4 (Dec 29 2026)."""
-    n = f["no_side"]; say = lambda who, k: f"{who} had {n[k]} such pick{'' if n[k] == 1 else 's'} this week"
-    return ("Eric's grading rule: a score pick that wins by exactly the closing line takes no side, so that game is left out of that picker's record against the "
-            "spread and has a gray dot. A third number in the record counts only ties, where the pick did take a side and the game landed on the line. "
-            f"{say('The model', 'model')}, {say('Eric', 'eric')}. So the two records can cover different numbers of games and different gray dots; that is correct.")
+    n = f["no_side"]
+    return ("A score pick equal to the closing line takes no side: gray dot, left out of that picker's spread record (this week: "
+            f"model {n['model']}, Eric {n['eric']}). A third number counts only ties, where a pick with a side landed on the line. "
+            "So the two records can cover different numbers of games, and gray dots can outnumber the ties. Correct as printed.")
 
 
 def alt(f, games):

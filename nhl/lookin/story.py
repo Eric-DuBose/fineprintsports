@@ -5,7 +5,7 @@
 Three versions of one story, all 3:4 phone cards: v1 table, v2 chance race, v3 rink. Posts nothing.
 expected.json: {TEAM: {xg, sog, goals, hq, near, unb}, "curve": share of a first period's xG by minute, "fla": last game's first period shots}
 Expected counts are opponent-adjusted first period averages (ridge fit on team, opponent, home ice), so they come from this season's games.
-Empty-net shots are left out, as on the recaps. "In close" = unblocked shots within 20 feet of the net.
+Empty-net shots are left out, as on the recaps. "Close" = unblocked shots within 20 feet of the net.
 """
 import json, math, pathlib, sys
 ROOT = pathlib.Path(__file__).resolve().parents[2]
@@ -56,13 +56,13 @@ SRC = "Data: NHL. Fine Print model."
 P = []
 
 # ---- v1: Saturday, should be, tonight
-lab = dict(goals="Goals", xg="Expected goals", sog="Shots on goal", near="Shots in close")
+lab = dict(goals="Goals", xg="Expected goals", sog="Shots on goal", near="Shots within 20 ft")
 sec_ = lambda title, t, p, c: (f'<tr class="sec"><td colspan="4" style="color:{c}">{title}</td></tr>' + "".join(
     f'<tr><td>{lab[m]}</td><td class="g">{f(m, p[m])}</td><td>{f(m, want[t][m], True)}</td><td class="n" style="color:{c}">{f(m, now[t][m])}</td></tr>'
     for m in ("goals", "xg", "sog", "near")))
-b = head("v1") + (f'<table><tr><th></th><th>{C["last_short"]}</th><th>Expected tonight</th><th class="n">Actual tonight</th></tr>'
+b = head("v1") + (f'<table><tr><th></th><th>{C["last_short"] if over else C["last_same"]}</th><th>{"Expected tonight" if over else "Expected by now"}</th><th class="n">Actual tonight</th></tr>'
      + sec_(f"What the {name[0]} created", ME, prev[ME], cm) + sec_(f"What the {name[0]} gave up", OPP, prev["opp"], co) + '</table>')
-P.append(shell("hockey", b, eyebrow=eb, source="In close: within 20 feet. Data: NHL.", size=SIZE, css=CSS))
+P.append(shell("hockey", b, eyebrow=eb, source="Data: NHL. Fine Print model.", size=SIZE, css=CSS))
 
 # ---- v2: the chance race
 W, H = 488, 178
@@ -121,8 +121,41 @@ def cap(title, a, o, c, on):
     return (f'<div class="lab" style="margin-top:7px"><span style="color:{c}">{on} {o["xg"]:.2f}</span><span style="margin:auto">{title}</span><span style="color:{cm}">{name[0]} {a["xg"]:.2f}</span></div>')
 
 
-b = head("v3") + cap(C["last_short"], prev[ME], prev["opp"], cl, C["last_name"]) + rink(L, LAST, cl) + cap("Tonight", now[ME], now[OPP], co, name[1]) + rink(S, OPP, co)
+b = head("v3") + cap(C["last_short"] if over else C["last_same"], prev[ME], prev["opp"], cl, C["last_name"]) + rink(L, LAST, cl) + cap("Tonight", now[ME], now[OPP], co, name[1]) + rink(S, OPP, co)
 P.append(shell("hockey", b, eyebrow=eb, source="Bigger circle, better chance. G: goal.<br>Totals are expected goals. Data: NHL.", size=SIZE, css=CSS.replace("h1{font-size:31px", "h1{font-size:28px")))
+# ---- v4: chance race over the table (Eric's pick, Dec 28 2026: "a combo of card 1 and 2")
+PW, PH = 238, 134
+top4 = max([sum(s["xg"] for s in q if s["team"] == t) for q, t in ((S, ME), (S, OPP), (L, ME), (L, LAST))] + [X[OPP]["xg"], X[ME]["xg"]]) * 1.08
+qx = lambda s: 4 + s / 1200 * (PW - 12); qy = lambda v: PH - 23 - v / top4 * (PH - 31)
+
+
+def mini(t, lt, c):
+    def step(shots, tm):
+        v, pts, g = 0, [(0, 0)], []
+        for s in sorted((s for s in shots if s["team"] == tm), key=lambda s: s["sec"]):
+            pts.append((s["sec"], v)); v += s["xg"]; pts.append((s["sec"], v))
+            if s["goal"]: g.append((s["sec"], v))
+        return pts + [(sec, v)], g
+    line = lambda pts, col, w, dash="": f'<polyline points="{" ".join(f"{qx(a):.1f},{qy(b_):.1f}" for a, b_ in pts)}" fill="none" stroke="{col}" stroke-width="{w}"{dash}/>'
+    a, ga = step(S, t); z, gz = step(L, lt)
+    s = f'<line x1="4" x2="{qx(1200)}" y1="{qy(0)}" y2="{qy(0)}" stroke="{INK}" stroke-width="2"/>'
+    s += "".join(f'<text x="{qx(q)}" y="{PH - 4}" font-size="16" fill="#4A4239" text-anchor="{an}">{tx}</text>' for q, tx, an in ((0, "0", "start"), (600, "10 min", "middle"), (1200, "20", "end")))
+    s += line(z, GR, 3) + line([(60 * j, X[t]["xg"] * X["curve"][j]) for j in range(21)], INK, 2.5, ' stroke-dasharray="6 5"') + line(a, c, 5)
+    for g, col, r, w in ((gz, GR, 5, 3), (ga, c, 7, 4)): s += "".join(f'<circle cx="{qx(q):.1f}" cy="{qy(v):.1f}" r="{r}" fill="#F4EFE6" stroke="{col}" stroke-width="{w}"/>' for q, v in g)
+    if ga: s += f'<text x="{qx(ga[0][0]) - 11:.1f}" y="{max(qy(ga[0][1]) - 5, 14):.1f}" font-size="16" font-weight="700" fill="{c}" text-anchor="end">Goal</text>' if ga[0][0] > 260 else ""
+    return f'<svg width="{PW}" height="{PH}">{s}</svg>'
+
+
+CSS4 = CSS + """h1{font-size:28px;margin:4px 0 3px}.deck{font-size:17px;line-height:1.25;margin-bottom:3px}.sb{margin-top:6px}.sb b{font-size:28px}
+.two{display:flex;justify-content:space-between}.two .lab{margin:2px 0 0;font-size:17px}
+.key{display:flex;justify-content:space-between;font:600 16px Inter;margin:2px 0 1px}.key span{display:flex;align-items:center;gap:6px}
+th{padding:2px 0}th:first-child,td:first-child{width:166px}td{font-size:18px;padding:1.5px 0}td:first-child{font-size:17px}td.n{font-size:20px}.sec td{font-size:17px!important;padding:3px 0 1px}"""
+dash = lambda col, w, ds="": f'<svg width="30" height="8"><line x1="0" x2="30" y1="4" y2="4" stroke="{col}" stroke-width="{w}"{ds}/></svg>'
+b = head("v4") + (f'<div class="two"><div><div class="lab" style="color:{cm}">{name[0]} chances</div>{mini(ME, ME, cm)}</div><div><div class="lab" style="color:{co}">Chances against them</div>{mini(OPP, LAST, co)}</div></div>'
+    f'<div class="key"><span>{dash(cm, 5)}{dash(co, 5)}Tonight</span><span>{dash(INK, 2.5, ' stroke-dasharray="6 5"')}Expected</span><span>{dash(GR, 3)}{C["last_word"]}</span></div>'
+    + f'<table><tr><th></th><th>{C["last_short"] if over else C["last_same"]}</th><th>{"Expected tonight" if over else "Expected by now"}</th><th class="n">Actual tonight</th></tr>'
+    + sec_(f"What the {name[0]} created", ME, prev[ME], cm) + sec_(f"What the {name[0]} gave up", OPP, prev["opp"], co) + '</table>')
+P.append(shell("hockey", b, eyebrow=eb, source="Lines: expected goals. Data: NHL.", size=SIZE, css=CSS4))
 out.mkdir(parents=True, exist_ok=True)
 print(F["through"], "| goals", gl, "| share", round(share, 3)); print("now", now); print("want", want); print("prev", prev)
 print(render(P, out / "v", size=SIZE, strict=False))

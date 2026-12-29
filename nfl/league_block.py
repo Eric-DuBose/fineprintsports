@@ -4,7 +4,7 @@ league's own feed right before the post goes out (Eric, Dec 28 2026: nothing is 
     "league": {"rows":    {"NYG": "8-5-1"},                              W-L(-T) as printed
                "seeds":   {"NYG": 3},                                    conference seed, 1 to 16
                "streaks": {"NYG": "W2"},
-               "slate":   [["NYG", "DET", "2026-12-28", "8:15"]],        away, home, ET date, ET kickoff
+               "slate":   [["NYG", "DET", "2026-12-28", "8:15"]],        away, home, ET date, ET kickoff ("9:30 AM" before noon)
                "finals":  [["JAX", 30, "DAL", 24, "2026-12-27"]],        away, its points, home, its points, ET date
                "qbs":     {"NYG": "J.J. McCarthy"}}                      the quarterback we name as the starter
 
@@ -21,8 +21,9 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 
 
 def clock(gametime):
+    """ET kickoff as the league check reads it: "8:15" is the evening, a morning game says so ("9:30 AM")."""
     h, m = str(gametime).split(":")[:2]
-    return f"{int(h) % 12 or 12}:{m}"
+    return f"{int(h) % 12 or 12}:{m}" + (" AM" if int(h) < 12 else "")
 
 
 def slate(rows):

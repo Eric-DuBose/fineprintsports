@@ -28,7 +28,7 @@ def test_block_reports_what_the_schedule_file_says():
 
 
 def test_only_the_keys_asked_for():
-    assert set(LB.block(season(), ["NYG"])) == {"rows"} and LB.clock("13:00") == "1:00" and LB.clock("00:15") == "12:15"
+    assert set(LB.block(season(), ["NYG"])) == {"rows"} and LB.clock("13:00") == "1:00" and LB.clock("09:30") == "9:30 AM" and LB.clock("12:00") == "12:00"
 
 
 def test_every_nfl_writer_adds_the_block():

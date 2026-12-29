@@ -1,0 +1,68 @@
+{
+ "at": "2026-12-29T11:35:00-05:00",
+ "png": "playoff-la.png",
+ "text": "The Rams need the team that just beat them to win again Sunday. They get in by beating the Bucs and Seahawks, with two Vikings losses and a Seahawks win in Carolina. That's a 4% chance.\n\n#RamsHouse #NFL",
+ "cta": "Odds from our model. Ties not included.",
+ "headline": "Rams: the whole story",
+ "alt": "The Fine Print: Rams, the whole story. 8-7 after losing 20-13 to the Seahawks. Playoff chance 4%. Win both: Vikings lose out, and Seahawks win at least once, IN, 4%; Anything else, OUT, 25%. Win 1 of 2: Nothing can save them, OUT, 50%. Lose both: Nothing can save them, OUT, 22%. Every finish lands on one line. Our model's odds. Ties not included.",
+ "approved": "PENDING: Eric reviews the cards before this merges (Dec 28 2026). Design approved Dec 26 2026, 11:26 PM ET.",
+ "facts": {
+  "team": "Rams",
+  "record": "8-7",
+  "seed_now": 8,
+  "playoff_chance": "4%",
+  "last_game": "8-7 after losing 20-13 to the Seahawks",
+  "lines": {
+   "Win both": {
+    "Vikings lose out, and Seahawks win at least once": "IN, 4%",
+    "Anything else": "OUT, 25%"
+   },
+   "Win 1 of 2": {
+    "Nothing can save them": "OUT, 50%"
+   },
+   "Lose both": {
+    "Nothing can save them": "OUT, 22%"
+   }
+  },
+  "games_left": [
+   "Rams at Buccaneers, 2027-01-03, 1:00 PM ET",
+   "Seahawks at Rams, 2027-01-10, time not set"
+  ],
+  "note": "IN and OUT lines checked with two separate tiebreaker programs; ties not included. Each percent is how often that line happens, not the chance within it. Late December: these are real clinching paths."
+ },
+ "league": {
+  "rows": {
+   "LA": "8-7",
+   "MIN": "10-5",
+   "SEA": "10-5"
+  },
+  "seeds": {
+   "LA": 8,
+   "MIN": 6,
+   "SEA": 7
+  },
+  "finals": [
+   [
+    "LA",
+    13,
+    "SEA",
+    20,
+    "2026-12-25"
+   ]
+  ],
+  "sport": "nfl",
+  "slate": [
+   [
+    "LA",
+    "TB",
+    "2027-01-03",
+    "1:00"
+   ],
+   [
+    "SEA",
+    "LA",
+    "2027-01-10"
+   ]
+  ]
+ }
+}

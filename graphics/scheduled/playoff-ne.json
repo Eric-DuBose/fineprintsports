@@ -1,0 +1,69 @@
+{
+ "at": "2026-12-29T14:35:00-05:00",
+ "png": "playoff-ne.png",
+ "text": "The Patriots lost 34-0 to the Jets and still have an 81% chance. Beating the Broncos and Dolphins gets them in. So does a split, unless the Browns win both and the Steelers win at least one.\n\n#ForeverNE #NFL",
+ "cta": "Odds from our model. Ties not included.",
+ "headline": "Patriots: the whole story",
+ "alt": "The Fine Print: Patriots, the whole story. 8-7 after losing 34-0 to the Jets. Playoff chance 81%. Win both: Nothing else needed, IN, 28%. Win 1 of 2: Browns win out, and Steelers win at least once, OUT, 8%; Anything else, IN, 48%. Lose both: Browns lose out, IN, 5%; Anything else, OUT, 11%. Every finish lands on one line. Our model's odds. Ties not included.",
+ "approved": "PENDING: Eric reviews the cards before this merges (Dec 28 2026). Design approved Dec 26 2026, 11:26 PM ET.",
+ "facts": {
+  "team": "Patriots",
+  "record": "8-7",
+  "seed_now": 7,
+  "playoff_chance": "81%",
+  "last_game": "8-7 after losing 34-0 to the Jets",
+  "lines": {
+   "Win both": {
+    "Nothing else needed": "IN, 28%"
+   },
+   "Win 1 of 2": {
+    "Browns win out, and Steelers win at least once": "OUT, 8%",
+    "Anything else": "IN, 48%"
+   },
+   "Lose both": {
+    "Browns lose out": "IN, 5%",
+    "Anything else": "OUT, 11%"
+   }
+  },
+  "games_left": [
+   "Broncos at Patriots, 2027-01-03, 8:20 PM ET",
+   "Dolphins at Patriots, 2027-01-10, time not set"
+  ],
+  "note": "IN and OUT lines checked with two separate tiebreaker programs; ties not included. Each percent is how often that line happens, not the chance within it. Late December: these are real clinching paths."
+ },
+ "league": {
+  "rows": {
+   "NE": "8-7",
+   "CLE": "8-7",
+   "PIT": "8-6-1"
+  },
+  "seeds": {
+   "NE": 7,
+   "CLE": 8,
+   "PIT": 6
+  },
+  "finals": [
+   [
+    "NE",
+    0,
+    "NYJ",
+    34,
+    "2026-12-27"
+   ]
+  ],
+  "sport": "nfl",
+  "slate": [
+   [
+    "DEN",
+    "NE",
+    "2027-01-03",
+    "8:20"
+   ],
+   [
+    "MIA",
+    "NE",
+    "2027-01-10"
+   ]
+  ]
+ }
+}

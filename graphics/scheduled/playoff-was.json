@@ -1,0 +1,67 @@
+{
+ "at": "2026-12-29T09:35:00-05:00",
+ "png": "playoff-was.png",
+ "text": "The Commanders are 7-7-1 with a 19% chance to win the NFC East. If they beat the Jaguars and Cowboys, they need one Giants loss. If they split, the Giants have to lose both.\n\n#RaiseHail #NFL",
+ "cta": "Odds from our model. Ties not included.",
+ "headline": "Commanders: the whole story",
+ "alt": "The Fine Print: Commanders, the whole story. 7-7-1 after beating the Vikings 17-10. Playoff chance 19%. Win both: Giants lose at least once, IN, 9%; Anything else, OUT, 4%. Win 1 of 2: Giants lose out, IN, 11%; Anything else, OUT, 40%. Lose both: Nothing can save them, OUT, 37%. Every finish lands on one line. Our model's odds. Ties not included.",
+ "approved": "PENDING: Eric reviews the cards before this merges (Dec 28 2026). Design approved Dec 26 2026, 11:26 PM ET.",
+ "facts": {
+  "team": "Commanders",
+  "record": "7-7-1",
+  "seed_now": 10,
+  "playoff_chance": "19%",
+  "last_game": "7-7-1 after beating the Vikings 17-10",
+  "lines": {
+   "Win both": {
+    "Giants lose at least once": "IN, 9%",
+    "Anything else": "OUT, 4%"
+   },
+   "Win 1 of 2": {
+    "Giants lose out": "IN, 11%",
+    "Anything else": "OUT, 40%"
+   },
+   "Lose both": {
+    "Nothing can save them": "OUT, 37%"
+   }
+  },
+  "games_left": [
+   "Commanders at Jaguars, 2027-01-02, 4:30 PM ET",
+   "Cowboys at Commanders, 2027-01-10, time not set"
+  ],
+  "note": "IN and OUT lines checked with two separate tiebreaker programs; ties not included. Each percent is how often that line happens, not the chance within it. Late December: these are real clinching paths."
+ },
+ "league": {
+  "rows": {
+   "WAS": "7-7-1",
+   "NYG": "8-6-1"
+  },
+  "seeds": {
+   "WAS": 10,
+   "NYG": 4
+  },
+  "finals": [
+   [
+    "WAS",
+    17,
+    "MIN",
+    10,
+    "2026-12-26"
+   ]
+  ],
+  "sport": "nfl",
+  "slate": [
+   [
+    "WAS",
+    "JAX",
+    "2027-01-02",
+    "4:30"
+   ],
+   [
+    "DAL",
+    "WAS",
+    "2027-01-10"
+   ]
+  ]
+ }
+}

@@ -1,0 +1,66 @@
+{
+ "at": "2026-12-29T10:35:00-05:00",
+ "png": "playoff-gb.png",
+ "text": "The Packers have a 4% chance to make the playoffs. They need to beat the Texans and Lions, and they need the Seahawks to lose to both the Panthers and Rams.\n\n#GoPackGo #NFL",
+ "cta": "Odds from our model. Ties not included.",
+ "headline": "Packers: the whole story",
+ "alt": "The Fine Print: Packers, the whole story. 8-7 after losing 21-19 to the Bears. Playoff chance 4%. Win both: Seahawks lose out, IN, 4%; Anything else, OUT, 20%. Win 1 of 2: Nothing can save them, OUT, 49%. Lose both: Nothing can save them, OUT, 27%. Every finish lands on one line. Our model's odds. Ties not included.",
+ "approved": "PENDING: Eric reviews the cards before this merges (Dec 28 2026). Design approved Dec 26 2026, 11:26 PM ET.",
+ "facts": {
+  "team": "Packers",
+  "record": "8-7",
+  "seed_now": 9,
+  "playoff_chance": "4%",
+  "last_game": "8-7 after losing 21-19 to the Bears",
+  "lines": {
+   "Win both": {
+    "Seahawks lose out": "IN, 4%",
+    "Anything else": "OUT, 20%"
+   },
+   "Win 1 of 2": {
+    "Nothing can save them": "OUT, 49%"
+   },
+   "Lose both": {
+    "Nothing can save them": "OUT, 27%"
+   }
+  },
+  "games_left": [
+   "Texans at Packers, 2027-01-04, 8:15 PM ET",
+   "Lions at Packers, 2027-01-10, time not set"
+  ],
+  "note": "IN and OUT lines checked with two separate tiebreaker programs; ties not included. Each percent is how often that line happens, not the chance within it. Late December: these are real clinching paths."
+ },
+ "league": {
+  "rows": {
+   "GB": "8-7",
+   "SEA": "10-5"
+  },
+  "seeds": {
+   "GB": 9,
+   "SEA": 7
+  },
+  "finals": [
+   [
+    "GB",
+    19,
+    "CHI",
+    21,
+    "2026-12-25"
+   ]
+  ],
+  "sport": "nfl",
+  "slate": [
+   [
+    "HOU",
+    "GB",
+    "2027-01-04",
+    "8:15"
+   ],
+   [
+    "DET",
+    "GB",
+    "2027-01-10"
+   ]
+  ]
+ }
+}

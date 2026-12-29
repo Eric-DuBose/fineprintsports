@@ -217,6 +217,19 @@ def posted_before(p, since):
     return (p.game_id.astype(str).str.startswith(f"{LATE_SEASON}_") & day.notna() & (day.astype(str) < since)).values
 
 
+def stalled_before_try(p, keep_posted=None):
+    """Snaps the recap does not list as a key swing: a play other than a sack that cost the offense, with its own field goal
+    try next. The model rates the snap before a try too high, so an ordinary incompletion can read as a drop of 10 points or
+    more. p: whole games, in game order, after apply(). Games from before KICK_SINCE keep the list they were posted with."""
+    if keep_posted is None: keep_posted = os.environ.get("FPWP_KEEP_POSTED", "1") != "0"
+    s = p[p.home_wp_h.notna()]
+    n = s.assign(is_try=is_try(s)).groupby("game_id")[["posteam", "is_try"]].shift(-1)
+    sack = s.sack.fillna(0) == 1 if "sack" in s else False
+    out = pd.Series(False, index=p.index)
+    out[s.index] = (n.is_try == True) & (n.posteam == s.posteam) & (s.wpa_h < 0) & ~is_try(s) & ~sack  # noqa: E712
+    return out & ~posted_before(p, KICK_SINCE) if keep_posted else out
+
+
 def label(p):
     r = p.home_score - p.away_score
     home = p.posteam == p.home_team

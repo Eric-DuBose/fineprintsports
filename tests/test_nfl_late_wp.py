@@ -130,3 +130,12 @@ def test_missing_scores_keep_the_lead():
 def test_only_field_goal_tries_are_priced():
     p = pd.DataFrame([kick(), kick(play_type="run"), kick(play_type="punt"), kick(down=np.nan)])
     assert W.is_try(p).tolist() == [True, False, False, False]
+
+
+def test_a_stall_before_a_try_is_not_a_listed_swing():
+    row = lambda t, kind, wpa, day="2026-12-31", **k: dict(game_id="2026_17_A_B", game_date=day, posteam=t, play_type=kind, down=3.0, sack=0.0, home_wp_h=.5, wpa_h=wpa, **k)
+    p = pd.DataFrame([row("A", "pass", -.12), row("A", "field_goal", -.05), row("B", "pass", -.10), row("A", "run", .02),
+                      row("A", "field_goal", .03), row("B", "pass", -.09), row("B", "field_goal", .03)])
+    assert W.stalled_before_try(p, keep_posted=True).tolist() == [True, False, False, False, False, True, False]
+    assert not W.stalled_before_try(p.assign(sack=1.0), keep_posted=True).any()                  # a sack is a real loss
+    assert not W.stalled_before_try(p.assign(game_date="2026-12-28"), keep_posted=True).any()    # posted lists stay as they are

@@ -236,7 +236,10 @@ from `vegas_wp` by 2.6 to 3.0 points on average in each season.
 * FP-WP loses to the market-informed public model by 0.002 to 0.003 Brier every season.
 * Overconfident above 80% and below 20%.
 * Third downs in field goal range are too high for a leader by 1 to 3 in the last 10:00: said 85.3%, won 78.6%. With the try now
-  priced lower, a failed third down there costs 8.6 points on average (2.4 in v3.0).
+  priced lower, a failed third down there costs 8.6 points on average (2.4 in v3.0). Until that is fixed, the recap does not
+  list a play other than a sack that cost the offense when its own field goal try came next (`stalled_before_try`). In the
+  236 games of 2026 that takes out 24 listed swings in 23 games, about half of them more than 5 points bigger than nflverse
+  has them. v3.0 would have listed 7 such plays. The 10 sacks in the same spot matched nflverse and stay. The dip still shows on the chart and in player credit.
 * 306 of 9,706 touchdowns worth 7 or 8 points still lower the scoring team's chance by more than a point, 32 of them by more than
   5. Usually the snap before, close to the goal line, was rated too high.
 * Fourth-down snaps wiped out by a penalty before a try still use the trees.

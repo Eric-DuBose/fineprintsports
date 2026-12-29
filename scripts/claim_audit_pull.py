@@ -7,8 +7,8 @@ import csv, glob, gzip, json, pathlib, sys, time, urllib.error, urllib.parse, ur
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "social"))
 import league_check as LC  # noqa: E402
+import game_truth as T  # noqa: E402
 
-KEEP = ("header", "boxscore", "plays", "scoringPlays", "drives", "leaders", "injuries", "rosters", "shootout", "gameInfo")
 BSKY = "https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?actor=fineprintsports.bsky.social&limit=100"
 
 
@@ -34,7 +34,7 @@ def games():
 
 
 def main(out):
-    out = pathlib.Path(out); (out / "espn").mkdir(parents=True, exist_ok=True); index, boards = {}, {}
+    out = pathlib.Path(out); out.mkdir(parents=True, exist_ok=True); index, boards, truth = {}, {}, {}
     for sport, gid, day, away, home in games():
         eid = gid
         if sport != "nba":
@@ -44,7 +44,8 @@ def main(out):
             if not eid: print("no ESPN game for", gid, day, home, [g["names"][g["home"]] for g in b][:20]); continue
         d = get(f"https://site.api.espn.com/apis/site/v2/sports/{LC.PATHS[sport]}/summary?event={eid}")
         if not d: continue
-        (out / "espn" / f"{sport}-{gid}.json.gz").write_bytes(gzip.compress(json.dumps({k: d[k] for k in KEEP if k in d}).encode()))
+        try: truth[f"{sport}-{gid}"] = T.normalize(sport, d)
+        except Exception as e: print("could not read", sport, gid, type(e).__name__, e)  # noqa: BLE001
         index[f"{sport}-{gid}"] = eid; time.sleep(.15)
     posts, cur = [], None
     for _ in range(40):
@@ -52,6 +53,8 @@ def main(out):
         if not r: break
         posts += [p["post"] for p in r["feed"]]; cur = r.get("cursor")
         if not cur: break
+    for sp in ("nhl", "nba", "nfl"):   # facts only, none of ESPN's sentences
+        (out / f"{sp}.json.gz").write_bytes(gzip.compress(json.dumps({k: v for k, v in truth.items() if k.startswith(sp)}, separators=(",", ":")).encode(), mtime=0))
     (out / "bluesky.json").write_text(json.dumps([{"uri": p["uri"], "at": p["record"].get("createdAt"), "text": p["record"].get("text"), "embed": p["record"].get("embed"),
                                                   "reply": bool(p["record"].get("reply"))} for p in posts], ensure_ascii=False))
     x = {}   # X's public embed page for each recap: the words as they stand, or 404 when it's gone. Free, no sign-in.

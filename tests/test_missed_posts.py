@@ -67,6 +67,11 @@ def test_a_missing_post_is_reported_half_an_hour_after_its_time(day):
     assert "due by 12:35 ET" in kind(at(12, 40))[0]
 
 
+def test_a_held_recap_is_reported_as_soon_as_it_is_held():
+    kick = dt.datetime(2026, 12, 27, 20, 20, tzinfo=ET); look = lambda cap: watch.recap("NFL", "JAX at DAL", kick, kick.date(), None, cap, kick + dt.timedelta(hours=3.5))
+    assert look({"status": "held: model QC"}) == ["HELD: NFL recap JAX at DAL (2026-12-27): held: model QC"] and look({}) == []
+
+
 def test_one_bad_answer_from_github_is_not_an_alarm(monkeypatch):
     import pandas as pd
     calls = []

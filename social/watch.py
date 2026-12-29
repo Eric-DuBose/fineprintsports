@@ -165,9 +165,9 @@ def previews(now, day):
 
 def recap(sport, who, start, day, marker, cap, now):
     since = (now - start).total_seconds() / 3600
+    st = str(cap.get("status", ""))   # a hold is reported as soon as it is there (Dec 27 2026: Jaguars at Cowboys waited 1 h 40 min for this)
+    if st.startswith("held") and 0 <= since <= LOOK_H: return [f"HELD: {sport} recap {who} ({day}): {st[:200]}"]
     if not RECAP_H[sport] <= since <= LOOK_H: return []
-    st = str(cap.get("status", ""))
-    if st.startswith("held"): return [f"HELD: {sport} recap {who} ({day}): {st[:200]}"]
     miss = lacking(posted(marker) if marker else {}, day, now)
     if not miss: return []
     if cap.get("rechecked"):

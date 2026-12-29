@@ -1,0 +1,30 @@
+{
+  "x": "https://x.com/i/status/2137747294409621642",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5rofnjyq423",
+  "updated_at": "2026-12-29T03:07:30.314707+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "The second sentence, \"The graphic shows every shot and where Detroit's goals came from,\" is filler. It describes the graphic and doesn't say what happened after Buffalo's 79% peak. Replaced it with Detroit's four straight goals, which took the score from 0-1 to 4-1 in the scoring table."
+    ],
+    "before": "Red Wings 6, Sabres 2\n\nBuffalo had a 79% win chance with 9:30 left in the second. The graphic shows every shot and where Detroit's goals came from.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #LGRW #Sabrehood",
+    "after": "Red Wings 6, Sabres 2\n\nBuffalo had a 79% win chance with 9:30 left in the second. Then Detroit scored four straight goals.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #LGRW #Sabrehood",
+    "model": "claude-sonnet-5-6"
+  },
+  "signoff": {
+    "editor_in_chief": "signed",
+    "at": "2026-12-29T03:07:21+00:00",
+    "reviews": {
+      "league check": {
+        "verdict": "pass",
+        "note": "nhl-recap against ESPN's feed"
+      },
+      "copy editor": {
+        "verdict": "fix"
+      },
+      "copy check": {
+        "verdict": "pass"
+      }
+    }
+  }
+}

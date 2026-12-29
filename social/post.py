@@ -623,6 +623,10 @@ def post_one(png, text, alt, mark, live, text_bsky=None, extra=None, cap=None, k
     seen = (out if len(out) > 1 else png) if held.CARDS else full   # what is checked, and what a hold is tied to: the same for every reviewer and for held.shown
     day = date or (full.parent.name if re.fullmatch(r"\d{4}-\d\d-\d\d", full.parent.name) else None)
     league_check.gate(kind, day, mark.stem, seen, cap, [text, text_bsky, alt, (cap or {}).get("headline")])
+    if live and not done:   # a card that disagrees with the box score: draw the recap again from fresh data before anything goes out (Eric, Dec 29 2026: nothing comes off the cards)
+        import fact_lock
+        off = fact_lock.wrong_cards(kind, mark.stem, day, cap, [(png, lead_alt)] + (extra or []))
+        if off and held.ask_redraw(mark.stem, off): sys.exit(f"{mark.stem}: drawn again from fresh data before it posts: {'; '.join(off)[:600]}")
     text, text_bsky, edited = copy_edit(text, mark.stem, {**(cap or {}), "alt": alt}, seen, kind, text_bsky, date,
                                         keep_on_fail=kind == "nhl-special" or bool((cap or {}).get("at")))   # a caption checked ahead of time stands if the editor is down
     reviewed(mark.stem, edited, cap)
@@ -638,7 +642,10 @@ def post_one(png, text, alt, mark, live, text_bsky=None, extra=None, cap=None, k
     (text, text_bsky), sent, looked = fact_lock.last_look(kind, mark.stem, day, cap, [text, text_bsky], [(png, lead_alt)] + (extra or []))
     if looked:
         signoff.review(mark.stem, "claim check", "pass", json.dumps(looked, ensure_ascii=False))
-        if not sent: signoff.refuse(mark.stem, "every card has a figure that disagrees with the game: " + "; ".join(looked["why"]))
+        if looked.get("cards left off"): done["cards_left_off"] = [f"{len(looked['cards left off'])} of {1 + len(extra or [])} cards"] + looked["why"]   # social/watch.py tells the project
+        if not sent:
+            held.hold(mark.stem, seen, looked["why"])   # else every run pays for another look
+            signoff.refuse(mark.stem, "every card has a figure that disagrees with the game: " + "; ".join(looked["why"]))
         (png, lead_alt), extra = sent[0], sent[1:] or None
         if looked.get("cut"): text, text_bsky = guard_copy(text, mark.stem), guard_copy(text_bsky, mark.stem) if text_bsky else None
     import day_check   # standings and Tonight: the same, from the day's own tables

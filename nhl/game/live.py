@@ -41,6 +41,14 @@ def run(cmd, env=None):
     return r
 
 
+def has_recap(gid, day):
+    """Built already, and not waiting to be drawn again because a card disagreed with the box score (social/held.py)."""
+    f = GFX / str(day) / f"{gid}.json"
+    if not f.exists(): return False
+    sys.path.insert(0, str(ROOT / "social")); import held
+    return not held.redraw_pending(f"nhl-game-{gid}", json.loads(f.read_text()))
+
+
 def candidates():
     today = dt.datetime.now(ET).date()
     ids = []
@@ -48,7 +56,7 @@ def candidates():
         if d < AUTO_FROM: continue
         sc = fetch_pbp.get(f"{fetch_pbp.API}/score/{d}") or {}
         for g in sc.get("games", []):
-            if g.get("gameType") in (2, 3) and g.get("gameState") in ("OFF", "FINAL") and not (GFX / str(d) / f"{g['id']}.json").exists():
+            if g.get("gameType") in (2, 3) and g.get("gameState") in ("OFF", "FINAL") and not has_recap(g["id"], d):
                 ids.append(str(g["id"]))
     print(" ".join(ids))
 
@@ -189,6 +197,7 @@ def publish(ids):
         sys.path[:0] = [str(HERE.parent.parent / "social"), str(HERE.parent.parent)]
         from copyedit import compact
         cap = {"text": x_text, "text_bsky": bsky_text, "alt": alt[:1000], "game_id": gid, "png": f"{gid}.png",
+               "built_at": dt.datetime.now(dt.timezone.utc).isoformat(),
                "facts": compact(facts), "headline": x_text.split("\n")[0],
                "pregame_source": pre_src,
                "gotn": gotn, "status": ("held: " + ", ".join(bad)) if bad else "auto",
@@ -216,6 +225,7 @@ def next_post():
             continue   # a recap missing one platform stays due (X only while it's current): post.py fills the missing one
         if dt.date.fromisoformat(c.parent.name) < dt.datetime.now(ET).date() - dt.timedelta(days=2):
             continue
+        if held.redraw_pending(f"nhl-game-{c.stem}", cap): continue   # being drawn again
         if held.blocked(f"nhl-game-{c.stem}", c.parent / str(cap.get("png"))):   # held for its graphic: let the next game go
             continue
         due.append((bool(done), c.parent.name, not cap.get("gotn"), c.stem))  # never-posted first

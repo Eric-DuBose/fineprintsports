@@ -588,8 +588,10 @@ def post_scheduled(a, live):
     log(f"== scheduled mode={a.mode}: {', '.join(names) or 'nothing due'}")
     for n in names:
         f = ROOT / f"graphics/scheduled/{n}.json"; cap = json.loads(f.read_text()); png = f.parent / cap["png"]
-        if not png.exists(): sys.exit(f"image missing: {png.relative_to(ROOT)}")
-        failed += [f"{n}:{p}" for p in post_one(png, cap["text"], cap["alt"], ROOT / f"graphics/posted/scheduled-{n}.json", live, cap=cap, kind="promo")]
+        for p in [png] + [f.parent / m for m, _ in cap.get("more", [])]:
+            if not p.exists(): sys.exit(f"image missing: {p.relative_to(ROOT)}")
+        failed += [f"{n}:{p}" for p in post_one(png, cap["text"], cap["alt"], ROOT / f"graphics/posted/scheduled-{n}.json", live, cap=cap, kind="promo",
+                                               extra=[(f.parent / m, al) for m, al in cap.get("more", [])] or None)]   # up to 4 images in one post
     if failed:
         sys.exit(f"failed: {', '.join(failed)}")
 

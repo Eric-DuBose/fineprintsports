@@ -82,6 +82,20 @@ def tells(text):
     return [why for r, why in _TELL_RE if r.search(text or "")]
 
 
+# "Trailed by 5 in the second, then led for 42 of 48 minutes": the 42 is the whole game's total, not what came after.
+# Dec 28 2026: held on the Suns recap, posted on the Raptors recap, and written once by the Copy Editor itself.
+_M = r"\d+ of (?:the |its |their )?\d+ min\w*"
+_WHEN = r"(?:then|after|afterward|since|from there|from then on|rest of the way)"
+LED_AFTER = re.compile(rf"\b{_WHEN}\b[^.;]*?\b(?:led|leading|ahead)\b[^.;]*?{_M}"
+                       rf"|\bled\b[^.;]*?{_M}[^.;]*?\b{_WHEN}\b"
+                       rf"|\bwent on to lead\b[^.;]*?{_M}", re.I)
+
+
+def led_after(text):
+    """True when a whole-game minutes-led total is told as if it came after a moment in the game."""
+    return bool(LED_AFTER.search(text or ""))
+
+
 def dedash(text):
     """Swap em dashes and non-score en dashes for commas: a safe automatic repair for model output."""
     t = re.sub(r"\s*(?:—|--)\s*", ", ", text or "")

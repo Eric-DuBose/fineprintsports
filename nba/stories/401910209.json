@@ -1,6 +1,6 @@
 {
  "kicker": "Suns led for 42 of 48 minutes",
- "deck": "Suns trailed 5 with 11:36 left in the second, then led for 42 of 48 minutes. Devin Booker scored 32, and Brandon Williams had 34 for Golden State.",
- "post": "Suns trailed by 5 in the second quarter. After that, they led for 42 of the 48 minutes. Brandon Williams scored 34 for Golden State.",
- "written_by": "claude-haiku-5-5"
+ "deck": "Suns led for 42 of 48 minutes and won by 3. Devin Booker scored 32, and Brandon Williams had 34 for Golden State.",
+ "post": "The Suns led for 42 of the 48 minutes, but the Warriors got within 1 late. Brandon Williams scored 34 for Golden State.",
+ "written_by": "by hand (Dec 28 2026: the first version misused the minutes led)"
 }

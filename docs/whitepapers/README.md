@@ -47,7 +47,7 @@ improvement list for each sport are in `review/nhl-findings.md`, `review/nba-fin
 | # | Model | Code | Feeds | Whitepaper |
 |---|---|---|---|---|
 | 22 | Expected points (EP/EPA, regularized v2), field goal make model | `nfl/models.py` | recap EPA, player lines, kicks | [nfl-expected-points.md](nfl-expected-points.md) |
-| 23 | FP-WP v3, house win probability (separate model for the last 10:00 and a kneel-out rule, Dec 27) | `nfl/wp_model.py` | recap swing chart, WPA | [nfl-win-probability.md](nfl-win-probability.md) |
+| 23 | FP-WP v3.1, house win probability (separate model for the last 10:00 and a kneel-out rule, Dec 27; field goal tries priced from make and miss, Dec 29) | `nfl/wp_model.py` | recap swing chart, WPA | [nfl-win-probability.md](nfl-win-probability.md) |
 | 24 | Deserve to Win, play replay (v3) | `nfl/play_replay.py` | recap Deserve to Win, modeled final, The Verdict | [nfl-deserve-to-win.md](nfl-deserve-to-win.md) |
 | 25 | Player credit and Player of the Game | `nfl/credit.py` | recap Player of the Game, player EPA and WPA | [nfl-player-credit.md](nfl-player-credit.md) |
 | 26 | Recap QC gate | `nfl/qc.py`, `nfl/validate.py` | holds a recap that fails | [nfl-recap-qc.md](nfl-recap-qc.md) |

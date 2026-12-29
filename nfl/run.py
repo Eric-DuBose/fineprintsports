@@ -117,6 +117,7 @@ def main():
         hm = games.loc[gid, "home_team"]
         c["deserve"] = {"model": "3.0", "home": round(d["DW"] if d["win"] == hm else 1 - d["DW"], 4), "edge_home": round(d["dtw"]["edge_home"], 2),
                         "xpts": {k: round(v, 1) for k, v in d["dtw"]["xpts"].items()}, "n_poss": d["dtw"]["n_poss"], "verdict": d["verdict"]}
+        if d.get("league"): c["league"] = d["league"]; c["facts"].pop("league", None)   # for social/league_check.py
         c["qc"] = qcr   # social/post.py refuses to post a recap whose model QC failed
         c.update({"game_id": gid, "status": "draft" if qcr["pass"] else "held: model QC", "png": f"NFL Recap {games.loc[gid, 'away_team']} at {games.loc[gid, 'home_team']}.png"})
         try:

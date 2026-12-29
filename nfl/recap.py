@@ -56,6 +56,7 @@ def lum(rgb):
     r, g_, b = map(f, rgb); return .2126 * r + .7152 * g_ + .0722 * b
 # Both teams keep their usual color unless the two clash (team_colors.py has the rule)
 sys.path.insert(0, str(ROOT.resolve()))
+from wp_model import stalled_before_try  # noqa: E402
 sys.path.insert(0, str(ROOT.resolve().parent))
 import logo_ink   # noqa: E402  (team text prints in exact logo colors; clashes go to the second color, then black)
 game_inks = lambda a, h: logo_ink.inks("nfl", a, h)
@@ -174,7 +175,8 @@ if TIE:
 if pre_w < .45 and not TIE:
     hero.append((100 - upset_rank, (ordn(upset_rank),
                  "BIGGEST UPSET OF 2026", f"{pre_w*100:.0f}% by the betting line", WIN)))
-sw = g.loc[g.hwpa.abs().idxmax()]
+g["stalled"] = stalled_before_try(g)   # never listed as a swing (wp_model.py says why)
+sw = g.loc[g.hwpa.abs().where(~g.stalled, 0).idxmax()]
 sw_rank = int((season_swings > abs(sw.hwpa) + 1e-9).sum()) + 1
 if abs(sw.hwpa) >= .2:
     ben = HOME if sw.hwpa > 0 else AWAY
@@ -211,7 +213,7 @@ ser = [(r.t, r.home_wp_h)
 ser.append((TMAX, .5 if TIE else 1.0 if HS > AS else 0.0))
 line = " ".join(f"{X(s):.1f},{Y(w):.1f}" for s, w in ser)
 area = f"{X(0):.1f},{Y(.5):.1f} " + line + f" {X(TMAX):.1f},{Y(.5):.1f}"
-cand = g[g.play_type.notna() & (g.qb_kneel != 1) & (g.hwpa.abs() >= .015) & (g.play_type != 'no_play')].copy()
+cand = g[g.play_type.notna() & (g.qb_kneel != 1) & (g.hwpa.abs() >= .015) & (g.play_type != 'no_play') & ~g.stalled].copy()   # facts["ann"]: what the caption writer reads
 cand["a"] = cand.hwpa.abs()
 chosen = []
 amax = cand.a.max() if len(cand) else 0
@@ -270,7 +272,7 @@ close = len(gw2) and (gw2.w.min() < .5)
 rout = (not close) and pre_w >= .85 and gw.w.min() >= .7
 # Key swings (house win-probability model): the biggest |WPA| snaps of the game, either direction, at least
 # 60 game-seconds apart, 3 to 5 of them, shown in time order. Kneels and spikes never count.
-sw_c = gw[(gw.qb_kneel != 1) & (gw.qb_spike != 1) & gw.wa.notna()].copy()
+sw_c = gw[(gw.qb_kneel != 1) & (gw.qb_spike != 1) & gw.wa.notna() & ~gw.stalled].copy()
 sw_c["a"] = sw_c.wa.abs()
 sw_c = sw_c.sort_values("a", ascending=False)
 pick = []
@@ -1237,6 +1239,15 @@ async def shot():
         print(GID, "overlap px:", round(ov, 1), "tiers", TIERS.index(t))
         await pg.screenshot(path=str(OUT) + ".png"); await b.close()
 if not _os.environ.get("NO_RENDER"): asyncio.run(shot())   # NO_RENDER=1: models + QC only (season sweeps)
+
+def streak_now(t):
+    """"W3": the run this game extended or started."""
+    n = 0
+    for r in reversed(RES[t]):
+        if r[0] != RES[t][-1][0]: break
+        n += 1
+    return f"{RES[t][-1][0]}{n}"
+
 # facts dump for story writing
 facts = {**({"tie": True, "ties": TIES} if TIE else {}), "win": WIN, "lose": LOSE, "score": SC, "pre_w": pre_w, "upset_rank": upset_rank, "min_w": min_w, "colors": COL,
          "hero_auto": hero[:6], "turning": [(s[0], s[1], round(s[2], 3), s[3]) for s in steps], "tp_title": tp_title, "tp_cap": tp_cap,
@@ -1245,7 +1256,10 @@ facts = {**({"tie": True, "ties": TIES} if TIE else {}), "win": WIN, "lose": LOS
          "best_in_loss": (best_loss["name"], best_loss.team, best_loss.wpa, best_loss.epa) if best_loss is not None else None,
          "ctx": CT, "ann": [(int(r.play_id), r.qtr, r.time, round(r.hwpa, 3), r.desc[:100]) for r in chosen],
          "top_players": PLY.sort_values("imp", ascending=False)[["name", "team", "pos", "epa", "wpa", "imp"]].head(8).round(3).values.tolist(),
-         "records": {t: rec(t) for t in (HOME, AWAY)}, "streaks": {t: streak_before(t) for t in (HOME, AWAY)}}
+         "records": {t: rec(t) for t in (HOME, AWAY)}, "streaks": {t: streak_before(t) for t in (HOME, AWAY)},
+         # for social/league_check.py: the final, both records and streaks counting this game, the starting quarterbacks as charted
+         "league": {"rows": {t: rec(t) for t in (HOME, AWAY)}, "streaks": {t: streak_now(t) for t in (HOME, AWAY)},
+                    "finals": [[AWAY, int(AS), HOME, int(HS), str(gm.gameday)]], "qbs": {t: str(qb[t]["name"]) for t in TEAMS2}}}
 import qc as QC
 _words = json.dumps([hero[:6], tp_cap, [s[1] for s in steps], STORY], default=str, ensure_ascii=False)
 _fum = [(fumbler(r)[0], getattr(r, "fumbled_1_team", None)) for r in kp.itertuples() if r.fumble_lost == 1 and r.interception != 1]

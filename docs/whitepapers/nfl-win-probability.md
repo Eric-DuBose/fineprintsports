@@ -1,7 +1,7 @@
 # FP-WP: house NFL win probability
 
-Version 3.0 (December 27, 2026: a separate model for the last 10 minutes and a kneel-out rule; the full-game model is unchanged from 2.3). Registry entry 23. Code: `nfl/wp_model.py` (`feats`, `fit`, `apply`,
-`train`), swing-play selection in `nfl/recap.py` (lines 267 to 278). Review scripts: `nfl/review/wp_review.py`,
+Version 3.1 (December 29, 2026: field goal tries are priced from what a make and a miss would leave; the fitted models are unchanged from 3.0). Registry entry 23. Code: `nfl/wp_model.py` (`feats`, `fit`, `apply`,
+`train`), swing-play selection in `nfl/recap.py` (under "Key swings") and `stalled_before_try`. Review scripts: `nfl/review/wp_review.py`,
 `nfl/review/wp_improve.py`, `nfl/review/upgrades.py wp`.
 
 ## Summary
@@ -82,9 +82,44 @@ rule needs one yard of room behind the line for each kneel. From 2006 to 2026, l
 comes to about down 1, but a touchdown and extra point there only tie the game. On December 26 the recap gave Minnesota 54% in
 that spot with 1:52 left (nflverse 38%). v3 gives 46%.
 
-**Posted games.** 2026 games played before December 28 keep the model they were posted with.
+### Field goal tries (v3.1)
+
+Before a field goal try the win chance is not read off the trees. It is
+
+$$W_k = \pi(d)\,W^{\text{make}} + (1 - \pi(d))\,W^{\text{miss}},$$
+
+where $\pi(d)$ is the house make chance at distance $d$ (yards to the end zone plus 18). Each $W$ is this same model's value 4
+seconds later: a kickoff to the other team after a make, or their ball at the spot of the kick (their 20 at worst) after a miss.
+A try that ends the first half is valued at the second-half kickoff. One that ends the game is a win or a loss, and a tie is an
+even split of who gets the ball first in overtime. In overtime, a make that breaks a tie wins if the other team has already had
+the ball. From 60 yards, $\pi$ is the lower of the house curve and a curve that only falls with distance, because the house
+curve flattens near 50% and kickers made 13 of 41 from 63 or more (2019 to 2026).
+
+**Why.** The Giants at Lions recap on December 28 printed the Lions' own made 37-yard field goal as 92% to 85%. The value after
+the kick matched history; the value before it was too high. From 2019 to 2026 the trees lowered the kicking team's chance by
+more than a point on 1,851 of 7,139 made field goals. v3.1 does so on 17. v2.3 has the same fault.
+
+**Posted games.** 2026 games played before December 28 keep v2.3, and the December 28 game keeps v3.0.
 
 ## Validation
+
+### v3.1 against v3.0, paired
+
+`python nfl/review/wp_kicks.py`, walk-forward, 2019 to 2026. Only snaps with a field goal try differ. Log loss; differences are
+v3.1 minus v3.0 with 95% intervals from 2,000 draws of whole games.
+
+| Tries | Snaps | Won | v3.0 said | v3.1 said | v3.0 | v3.1 | nflverse | v3.1 minus v3.0 |
+|---|---|---|---|---|---|---|---|---|
+| All | 8,580 | 55.9% | 56.4% | 56.1% | 0.4852 | 0.4798 | 0.4721 | −0.0054 (−0.0080 to −0.0029) |
+| Q1 to Q3 | 6,211 | 52.3% | 53.2% | 52.7% | 0.5378 | 0.5351 | 0.5250 | −0.0028 (−0.0053 to −0.0005) |
+| Last 10:00 | 1,684 | 66.3% | 65.9% | 66.1% | 0.3237 | 0.3113 | 0.3118 | −0.0124 (−0.0191 to −0.0053) |
+| Last 5 seconds, tied or down 1 or 2 | 141 | 85.1% | 73.7% | 84.4% | 0.3654 | 0.2969 | 0.2969 | −0.0686 (−0.1121 to −0.0204) |
+| Overtime | 90 | 83.3% | 75.7% | 82.6% | 0.4438 | 0.3870 | 0.3731 | −0.0568 (−0.1162 to +0.0120) |
+
+It is better in all eight seasons, though only 2023 clears zero alone. Applying it to every quarter and to overtime was settled
+after seeing these results, and the 60-yard threshold was picked on the same seasons. From 58 yards no gain is shown (+0.0085,
+−0.0066 to +0.0235, Model Reviewer). The model also knows a kick is coming, which nflverse does not. The tables below and
+`wp_validation.json` score the trees without this step.
 
 ### v3 against v2.3, paired
 
@@ -200,8 +235,18 @@ from `vegas_wp` by 2.6 to 3.0 points on average in each season.
 
 * FP-WP loses to the market-informed public model by 0.002 to 0.003 Brier every season.
 * Overconfident above 80% and below 20%.
-* Last-play field goals are too low: tied or down 1 or 2 inside the 20 with 5 seconds or less, teams won 95.6% (60 games,
-  2019 to 2026); v3 says 79.5%, nflverse 96.2%.
+* Third downs in field goal range are too high for a leader by 1 to 3 in the last 10:00: said 85.3%, won 78.6%. With the try now
+  priced lower, a failed third down there costs 8.6 points on average (2.4 in v3.0). Until that is fixed, the recap does not
+  list a play other than a sack that cost the offense when its own field goal try came next (`stalled_before_try`). In the
+  236 games of 2026 that takes out 24 listed swings in 23 games and most of them are more than 5 points bigger than nflverse's
+  spread-based number (18 of 25, Model Reviewer, all 239 finals). v3.0 would have listed 7 such plays. The 10 sacks in the same spot matched nflverse and stay. The dip still shows on the chart and in player credit, so in five
+  games the play called the biggest swing is not the chart's biggest move. The rule can also hide a real one: Cowboys against
+  the Ravens, third down with 0:14 left, −13 points by nflverse.
+* 306 of 9,706 touchdowns worth 7 or 8 points still lower the scoring team's chance by more than a point, 32 of them by more than
+  5. Usually the snap before, close to the goal line, was rated too high.
+* Fourth-down snaps wiped out by a penalty before a try still use the trees.
+* The make chance drops from 60% to 53% between 59 and 60 yards. A kick that forces overtime can still dip (worst 8 points),
+  because the coin toss is settled by the next snap.
 * Tied with the ball in the last 2:00, v3 scored worse than v2.3 over eight seasons (+0.0216, +0.0021 to +0.0401). Teams won
   71.3% and v3 said 66.8%.
 * Leaders by 6 with the ball in the last 12:00 won 93.4%; v3 says 89.2%.
@@ -242,6 +287,7 @@ python nfl/validate.py --retrain     # refits FP-WP on data/house_models.pkl and
 
 * 3.0 (December 27, 2026): late-game model, kneel-out rule, 12:00 to 10:00 blend; 2022 to 2025 rows of the game table rebuilt.
   Model Reviewer: pass with conditions, all met.
+* 3.1 (December 29, 2026): field goal tries priced from make and miss; 2022 to 2025 rows of the game table rebuilt.
 
 ## References
 

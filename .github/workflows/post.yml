@@ -23,7 +23,7 @@ on:
     - cron: "0,20 14,16,21 25 12 *"   # Dec 25, 9 AM, 11 AM and 4 PM ET, each with a catch-up 20 minutes later
     - cron: "45 0 26 12 *"            # Dec 25, 7:45 PM ET
     - cron: "5 1 26 12 *"             # its catch-up
-    - cron: "35,55 14-23 29 12 *"     # Dec 29, NFL playoff path cards, hourly 9:35 AM to 8:35 PM ET, each with a catch-up
+    - cron: "35,55 14,15,16,17,18,19,20,21,22,23 29 12 *"     # Dec 29, NFL playoff path cards, hourly 9:35 AM to 8:35 PM ET, each with a catch-up
     - cron: "35,55 0,1 30 12 *"       # (the 7:35 and 8:35 PM ones fall on Dec 30 UTC)
     - cron: "20,25,40,45 4 28 12 *"   # Dec 27, 11:20 and 11:25 PM ET, Hiller and Gallant one-sheets, each with a catch-up
   workflow_dispatch:

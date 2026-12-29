@@ -3113,12 +3113,12 @@
  {
   "no": "G-109",
   "id": "nhl-first-period-story",
-  "name": "NHL First Period Story",
+  "name": "NHL In-Progress vs. Last Game",
   "type": "G",
   "sport": "NHL",
   "state": "on call",
   "owner": "NHL Desk Editor",
-  "what": "One team's first period against what we expected and its last game",
+  "what": "A live NHL game so far against that team's last game: chances for, chances against, and a short table. For any in-progress ask that compares with the prior game",
   "script": "nhl/lookin/story.py"
  }
 ]

@@ -126,7 +126,7 @@ written from it by `python scripts/assets.py readme`, so don't edit the tables b
 | G-106 | NHL New Coach: Last Two Jobs | NHL | on call | NHL Desk Editor | `nhl/coaches/cards.py` |  |
 | G-107 | NFL Chase for the No. 1 Pick card | NFL | on call | NFL Desk Editor | visual/phone/nfl_live_draft.py, visual/phone/nfl_week_end.py |  |
 | G-108 | NFL Playoff Picture after Sunday card | NFL | on call | NFL Desk Editor | `visual/phone/nfl_week_end.py` |  |
-| G-109 | NHL First Period Story | NHL | on call | NHL Desk Editor | `nhl/lookin/story.py` |  |
+| G-109 | NHL In-Progress vs. Last Game | NHL | on call | NHL Desk Editor | `nhl/lookin/story.py` |  |
 
 ## Videos
 

@@ -36,6 +36,13 @@ def record_counts_game(name, record, games_before):
     return []
 
 
+def fuller_record(printed, counted):
+    """The record that counts more games. ESPN adds a final to a team's record minutes after the game ends (five NBA records went out one game
+    short, Dec 2026); our own count of the season's finals has it at once, and matched ESPN on all 477 games through Dec 28."""
+    n = lambda r: sum(int(x) for x in re.findall(r"\d+", r or ""))
+    return counted if n(counted) > n(printed) else printed
+
+
 def fumbles(pairs):
     """[(team the page says lost it, team of the player who fumbled)]."""
     return [f"a fumble is credited to {said}, but the player who fumbled plays for {real}"

@@ -485,7 +485,11 @@ qh = "".join(f"<th>{i+1 if i < 4 else 'OT'}</th>" for i in range(len(lines_h)))
 lsc = (f'<table class="ls"><tr><th></th>{qh}<th>T</th></tr>'
        + "".join(f'<tr><td style="color:{COL[t]}">{t}</td>' + "".join(f"<td>{x}</td>" for x in L) + f'<td class="t">{SC[t]}</td></tr>'
                  for t, L in sorted(((A, lines_a), (H, lines_h)), key=lambda x: x[0] != WIN)) + "</table>")
-REC = {H: g.home_record, A: g.away_record}
+sys.path.append(str(ROOT.parent / "social")); import claims
+def _counted(t):   # wins and losses in our own season table, this game included
+    x = M.GAMES[(M.GAMES.date_et <= DATE) & ((M.GAMES.home == t) | (M.GAMES.away == t))]
+    w = int(((x.home_score > x.away_score) == (x.home == t)).sum()); return f"{w}-{len(x) - w}"
+REC = {H: claims.fuller_record(g.home_record, _counted(H)), A: claims.fuller_record(g.away_record, _counted(A))}
 def odds(t):
     # whole percents (Model Reviewer, Dec 12 2026: a pregame chance is not known to a tenth of a point); the odds and
     # the moneyline are worked from the rounded percent so the three agree
@@ -613,7 +617,6 @@ svg text.num{{font:800 11px Inter;fill:{PAPER}}} svg text.lowl{{font:800 12px In
 
 OUT = ROOT.parent / f"graphics/nba/{DATE}/NBA Recap {A} at {H}.png"; OUT.parent.mkdir(parents=True, exist_ok=True)
 HT = ROOT / "raw/html" / f"{GID}.html"; HT.parent.mkdir(parents=True, exist_ok=True); HT.write_text(html)
-sys.path.append(str(ROOT.parent / "social")); import claims
 _lead = (P.home_score - P.away_score) * (1 if WIN == H else -1)
 CLAIM_FAILS = claims.never_trailed(html, _lead.dropna().tolist())
 js = f'''const {{chromium}}=require('playwright');(async()=>{{const b=await chromium.launch();const p=await b.newPage({{viewport:{{width:1200,height:1500}},deviceScaleFactor:2}});
@@ -636,7 +639,7 @@ facts = {"claim_fails": CLAIM_FAILS, "game": GID, "date": DATE, "score": SC, "pr
          "pregame_injuries": {H: PRE["inj_home"], A: PRE["inj_away"]}, "low": [low_w, clock(LOW), int(LOW.margin)],
          "swings": [(clock(r), r.text, round(r.dwp, 3)) for _, r in swings5.iterrows()], "four_factors": ff,
          "fine_print_margin": {"team": fpm_lead, "points": round(abs(float(xm)), 1)}, "luck3": luck3, "luckft": luckft, "win": WIN, "lose": LOSE, "how_rare": {k: html_text(v) for k, v in game_story().items()}, "nick": NICK, "gotn": GOTN,
-         "records": {H: g.home_record, A: g.away_record}, "line_scores": {H: g.home_lines, A: g.away_lines},
+         "records": REC, "line_scores": {H: g.home_lines, A: g.away_lines},
          "biggest_runs": [f"{n}-0 {t} {clock(a)} to {clock(b)}" for n, t, a, b in runs],
          "cold_spells": {t: [COLD[t][0], clock(COLD[t][1][0]), clock(COLD[t][1][1])] for t in (H, A) if COLD[t][1]},
          "expected_points": {t: round(float(EXP[t]["xpts"]), 1) for t in (H, A)},

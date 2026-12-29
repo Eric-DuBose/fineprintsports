@@ -112,6 +112,12 @@ jobs:
       - run: pip install pandas==2.2.3 numpy requests==2.32.3 pillow==11.0.0 anthropic==2.17.0
         if: steps.plan.outputs.kind != 'skip'
 
+      - name: Redraw the NBA Tonight page with the injury report published now (scripts/rebuild_nba_tonight.py)
+        # built at 6:30 AM, posted at 5 PM. A failure puts the morning page and list back
+        if: steps.plan.outputs.kind == 'nba-tonight'
+        continue-on-error: true
+        run: python scripts/rebuild_nba_tonight.py ${{ steps.plan.outputs.date }}
+
       - name: Build the NBA caption
         if: steps.plan.outputs.kind != 'skip'
         env:
@@ -156,6 +162,7 @@ jobs:
           git config user.name "fineprint-bot"
           git config user.email "actions@users.noreply.github.com"
           git add graphics/posted graphics/nba/captions
+          if [ "${{ steps.plan.outputs.kind }}" = nba-tonight ]; then D=${{ steps.plan.outputs.date }}; git add nba/data/injuries_$D.json nba/data/gotn_$D.json nba/data/tonight nba/data/availability_shadow.csv graphics/nba/tonight; fi   # the page and the injury list it was drawn from; the recap reads the same list
           git diff --cached --quiet && { echo "nothing to record"; exit 0; }
           git commit -m "Posted ${{ steps.plan.outputs.kind }} ${{ steps.plan.outputs.date }}"
           ok=0

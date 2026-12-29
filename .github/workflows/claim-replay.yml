@@ -1,0 +1,23 @@
+# Claim check replay: runs the last look (social/fact_lock.py) over the recaps of two past days against ESPN's live feed, whenever that code
+# changes. Posts nothing, reads no secrets, makes no paid calls. Fails when a game can't be read, since a recap would then go out as a score line only.
+name: Claim check replay
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: ["social/fact_lock.py", "social/claim_check.py", "social/card_check.py", "social/game_truth.py", ".github/workflows/claim-replay.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q requests
+      - run: python social/fact_lock.py --replay 2026-12-27 2026-12-28

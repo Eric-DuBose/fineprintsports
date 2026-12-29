@@ -12,3 +12,6 @@ def _no_league_feed(request, monkeypatch):
     import league_check, signoff
     monkeypatch.setattr(league_check, "gate", lambda kind, date, label, *a, **k: signoff.review(label, "league check", "pass"))
     monkeypatch.setattr(league_check, "words", lambda *a, **k: [])
+    if request.path.name != "test_fact_lock.py":   # the claim check reads the game from ESPN; its own tests use saved games
+        import fact_lock
+        monkeypatch.setattr(fact_lock, "last_look", lambda kind, label, day, cap, texts, cards: (texts, cards, {"why": []}))

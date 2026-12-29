@@ -63,7 +63,8 @@ def fetch(ids):
         box = fetch_pbp.get(f"{fetch_pbp.API}/gamecenter/{gid}/boxscore")
         if not (pbp and box):
             print(f"{gid}: NHL API had no data yet"); continue
-        for kind, d in (("pbp", pbp), ("box", box), ("standings", standings)):
+        rail = fetch_pbp.get(f"{fetch_pbp.API}/gamecenter/{gid}/right-rail")   # the league's own team counts (power plays)
+        for kind, d in (("pbp", pbp), ("box", box), ("standings", standings), ("rail", rail)):
             (DATA / "target" / f"{gid}_{kind}.json").write_text(json.dumps(d))
         season = str(pbp.get("season"))
         with gzip.open(DATA / "live" / f"{gid}.csv.gz", "wt", newline="") as f:
@@ -148,6 +149,7 @@ def publish(ids):
         flag = ["--gotn"] if gotn else []
         r = run([sys.executable, "nhl/game/write_story.py", gid] + flag, env)
         if r.returncode: print(f"{gid}: no Claude copy, using the automatic copy")
+        else: run([sys.executable, "social/fact_lock.py", "nhl", gid, date, pbp["homeTeam"]["abbrev"]], env)   # cut every sentence the game doesn't confirm
         r = run([sys.executable, "nhl/game/recap.py", gid, "--cards"] + flag, env)
         png = HERE / "drafts" / f"recap_{gid}.png"
         if r.returncode or not png.exists():

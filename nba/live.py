@@ -167,6 +167,7 @@ def publish(ids):
         hand = (ROOT / f"stories/{gid}.json").exists()
         if not hand:
             if run([sys.executable, "nba/write_story.py", gid]).returncode == 0:
+                run([sys.executable, "social/fact_lock.py", "nba", gid])   # cut every sentence the game doesn't confirm
                 r = run([sys.executable, "nba/recap.py", gid, "--cards"])
             else:
                 print(f"{gid}: no Claude copy, posting with the automatic copy")

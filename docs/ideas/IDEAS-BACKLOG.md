@@ -16,16 +16,21 @@ Status: new, picked, building, shipped, parked, dropped. Newest memo at the bott
 | 7 | Never Happened Before (scorigami) log | Graphic + Website | 18 | new |
 | 8 | My Team card | App (first step) | 17 | new |
 | 9 | 3-2-1 shadow standings, all season | Website | 17 | new |
-| 10 | Game Day companion app | App | 14 | parked until 4, 8 ship |
+| 10 | Game Day companion app | App | 14 | parked; the app itself is now in development (W-014 in the asset library) |
 | 11 | Run-lane gap diagram (NFL preview) | NFL preview | 18 | new |
 | 12 | Pass rush vs the QB (NFL preview) | NFL preview | 15 | new |
 | 13 | Weather twin (NFL preview) | NFL preview | 19 | new |
 | 14 | Kickoff-to-final weather timeline (NFL preview) | NFL preview | 17 | new |
 | 15 | Series history line (NFL preview) | NFL preview | 19 | new |
-| 16 | Readers vs the model vs Eric | Substack + graphic | 21 | new |
-| 17 | How far back is too far? | Graphic + Website | 23 | new, recommended Dec 22 |
+| 16 | Readers vs the model vs Eric | Substack + graphic | 21 | new, needs a yes or no by Jan 6 |
+| 17 | How far back is too far? | Graphic + Website | 23 | new, recommended Dec 22; that slot has passed, next run end of January |
 | 18 | The Comeback Board | Website + Substack | 22 | new (sharpens 5) |
 | 19 | Where we were wrong | Substack + Website | 21 | new (sharpens 2) |
+| 20 | Eric's Notebook | Substack | 22 | new, recommended Dec 29 |
+| 21 | The season on one page | Substack + Website | 21 | new |
+| 22 | Scores that make no sense | Video + Substack | 22 | new |
+| 23 | The news file | Graphic template | 20 | new |
+| 24 | The corrections page | Website | 20 | new |
 
 ## Seed memo, Dec 9 2026 (written on the top model when the role was created)
 
@@ -173,6 +178,64 @@ One thing I looked at outside The Fine Print:
 - [HockeyBuzz](https://www.hockeybuzz.com/2025/12/22/nhl-playoff-predictions-christmas-standings) ran a Christmas standings check last December: 53 of 64 teams (83%) over four seasons. Our counts differ from theirs in three of those seasons. We cut off at Dec 20, and their piece lists the same standings for two seasons, so we use our own count. The part we add is how far back each team is.
 
 Recommendation: pick 17 this week. The count is done, the NHL break gives it a slot that adds no post, and the same table can run again in January and at the deadline. If only one more is picked, make it 16, because the playoff Scorecard design needs to know by Jan 6.
+
+## Memo, Dec 29 2026
+What changed since last memo:
+- Picked from the backlog: none on record since Dec 22.
+- Missed window: idea 17 was built around the Dec 24 and 25 NHL standings slots, which have passed. Its next natural run is the end of January.
+- Still waiting: idea 16 needs a yes or no by Jan 6, before the playoff Scorecard is drawn.
+- New evidence: the first audience scoreboard, for Dec 21 to 27 (`logs/audience/2026-12-29.md`). It is one week, and post types run at different hours, so every reading below is a lead to test.
+- None of the ideas below adds a scheduled post.
+
+**20. Eric's Notebook** (Substack, weekly) RECOMMENDED
+- Pitch: the best things Eric wrote by hand this week, each with its picture, the strongest reply it got and what happened next.
+- Why now: on X, Eric's 12 hand-written posts drew 19.7 likes, replies and reposts per 1,000 views. The best automated type with at least five posts, NHL recaps, drew 4.8. That writing scrolls away the same night, and the promos for our Substack articles drew 4.0.
+- First version: one Substack issue with three to five of his posts from the past week. The Social Producer pulls the posts and their numbers, the Storyteller adds a "what happened next" line to each, the Statistician rechecks every number, and Eric edits and publishes. It takes the place of one article that week.
+- Asset: a dated archive in Eric's own words, a steady reason to join the email list, and real samples for his voice guide. Earning later: the kind of named weekly note a sponsor could sit beside.
+- Score: pull 4, fit 5, effort 4, cost 5, compounding 4 = 22.
+- Risks: a few big posts carry the average. A typical hand-written post got 106 views, below the 122 for an NHL recap, and his two on Bluesky averaged 0.5 likes, replies and reposts against 0.8 for NFL recaps. It leans on Eric having written enough that week, so skip any week with fewer than three posts worth keeping. Paraphrase replies without the person's name unless they say yes.
+- Test: run it twice, then compare new email sign-ups in those weeks with the two weeks before. Eric supplies the counts, which stay out of this public file.
+
+**21. The season on one page** (Substack first, then the team pages)
+- Pitch: the week your team's season ends, one page tells you what happened: the record, the number that explains it, and the game that turned it.
+- Why now: NFL seasons start ending for good before wild card weekend on Jan 16. The Scorecard, the Super Bowl odds card and the clinch card run only in the regular season, so the NFL desk has room in its week.
+- First version: one page for one eliminated team Eric names. Four lines of text: final record, one offense and one defense stat with league rank and recent trend, the regular-season game with the biggest swing in win chance, and one question for next year. The NFL desk builds it from the recap files and the NFL Team Card, the Statistician checks it, and the Art Director checks style. If Eric likes it, the rest run together in one Substack issue after Week 18.
+- Asset: a template every desk can reuse when the NHL and NBA regular seasons end, and a page per team that people can find by search once the site is public. Earning later: a season archive that supports the paid tier.
+- Score: pull 5, fit 5, effort 2, cost 4, compounding 5 = 21.
+- Risks: a lot of facts to check in a week when the playoffs also start, which is why it begins with one team. A new layout has to pass on this season's past games before it goes out. Any social post would need Eric's OK and a slot to replace.
+
+**22. Scores that make no sense** (video series plus a running list)
+- Pitch: the games where the team with far fewer chances won anyway, kept in one list all season.
+- Why now: the first video, "This score makes no sense", went up Dec 26. It had 180 views and 7 likes on TikTok a day later, and 4 likes on Instagram. The NHL alert that tells Eric a game is worth a post already checks every game for this kind of result.
+- First version: a text table of the ten strangest NHL results this season (date, score, who had the better chances, one plain sentence on why). The NHL desk pulls it from the alert's scoring and the Statistician checks the order. It runs once as a Substack box. The top row becomes the next script for the Video Editor, inside the video count already planned.
+- Asset: a list that grows every night with no extra writing, and a stock of video scripts. The NFL can join next because it has the same kind of model. Earning later: a named series a sponsor could attach to.
+- How it differs: the Luck Ledger (1) is about teams over a season and the Comeback Board (18) is about how late a game turned. This one is about a final score that hides who played better.
+- Score: pull 5, fit 5, effort 3, cost 5, compounding 4 = 22.
+- Risks: one video is thin evidence. The house caption rules bar "luck" and "deserved to win" in story lines, so write it as chances for and against. Score every game with one version of the shot model, or the order will be wrong.
+
+**23. The news file** (graphic template, NHL first)
+- Pitch: when a coach is fired or a star is traded, the numbers on him are ready while people are still talking about it.
+- Why now: NHL breaking news had the most typical views of any post type on X that week, 260, from only two posts. The two coaching change cards and the player card already exist, and each has to be asked for by name.
+- First version: one card with fixed slots for the bottom line, three stats with league rank and last-10 trend, and the source of the report. The NHL desk tests it on this season's coaching changes and one past trade, with nothing posted. Eric decides on each real one. On a news day it takes the place of one automated NHL preview on X, a type that drew 2.7 per 1,000 views across 37 posts.
+- Asset: a template all three desks can use, ready for the NHL trade deadline. Earning later: ready-made cards are what podcasts and local media might license.
+- Score: pull 4, fit 4, effort 3, cost 5, compounding 4 = 20.
+- Risks: two posts prove very little. Speed invites mistakes, so nothing goes out until the report is confirmed and the usual checks pass. Leave salary and contract terms off until Rights settles a source.
+
+**24. The corrections page** (website)
+- Pitch: when we get something wrong, one page says what we posted, what is right and what we changed.
+- Why now: the engagement playbook already says to correct a wrong number publicly in one line. Those lines are scattered across posts, and the site's About page has only an email address for corrections. The page should exist before the site goes public.
+- First version: a short policy and a dated text list on the private site. The Copy Editor writes each entry, the Webmaster adds the page and Eric approves every line. It covers facts we got wrong. Model calls that missed stay in idea 19.
+- Asset: a public record of how we handle mistakes, for readers and any future sponsor to check. Earning later: trust, which a paid tier will need.
+- Score: pull 2, fit 5, effort 5, cost 5, compounding 3 = 20.
+- Risks: it puts our mistakes in one place. A [published experiment](https://www.cambridge.org/core/journals/journal-of-experimental-political-science/article/corrections-dilemma-media-retractions-increase-belief-accuracy-but-decrease-trust/A6A9A16D97F22E1CA22B051D215E752B) found that a retraction left readers better informed and lowered their trust in the outlet slightly. The case for this page is honesty, and I don't expect it to grow the audience.
+
+Lanes with nothing new: the app. It is in development with daily games in testing, and finishing those comes first.
+
+What I looked at outside The Fine Print:
+- Season wrap-ups: [NBC Sports](https://www.nbcsports.com/fantasy/football/news/2025-26-nfl-season-recap-final-review-and-look-ahead-analysis-for-all-32-teams) writes an essay on every NFL team in one very long page. [Sports Illustrated](https://www.si.com/nfl/2024-final-grades-liminated-afc-teams) gave each AFC team a letter grade, an MVP and a best and worst moment. In the parts I read, neither used win chances or charts. Idea 21 is one page per team built on the game that swung most, and it gives no grades.
+- Corrections: [ESPN](https://www.espn.com/espn/corrections) keeps a dated public list with a short policy on top and says small statistical slips are left off. Numbers are what we sell, so ours should include them.
+
+Recommendation: pick 20. Eric has already written most of it, it adds no post, and two issues are enough to see whether it brings in email sign-ups. The evidence is one week and leans on a few big posts, so treat it as a cheap test. If a second one is picked, make it the one-team version of 21, because it loses its moment once the playoffs start.
 
 ## Weekly memo format (copy for each new memo)
 ```

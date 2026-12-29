@@ -18,7 +18,7 @@ Format:
 
 ---
 
-## 2026-12-29 · NFL win probability (FP-WP, model 23) v3.1 -> v3.2 · PR #PRNUM
+## 2026-12-29 · NFL win probability (FP-WP, model 23) v3.1 -> v3.2 · PR 347
 - Change: when the offense leads in the last 12:00, the late model is a second fit, trained on how the game's win chances moved after each snap as well as on who won. Tied and trailing teams, overtime and the full-game model are unchanged.
 - Why: Eric (Dec 29): "How about we ... do it now, rather than hold it for a january review." On late third downs in field goal range with a team up 1 to 5, the chance before the snap was about 2 points too high, so a failed play cost too much (Giants at Lions, a sack printed as 95% to 84%).
 - Evidence: log loss in the last 10:00 on 2010-18, never used to choose the settings or the scope, test committed before its only run: v3.2 minus v3.1 -.00052 [-.00089, -.00015]. Trained only on earlier seasons (Model Reviewer): -.00042 [-.00083, +.00002], which does not rule out a small loss. Third-down fault on 2010-18: 2.4 points -> 1.1. Scripts: nfl/review/wp_step.py, nfl/review/wp_step_fresh.py. Model Reviewer: blocked twice before the 2010-18 test, then pass with conditions.

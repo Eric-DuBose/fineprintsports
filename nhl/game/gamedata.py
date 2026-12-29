@@ -20,6 +20,16 @@ FO_DIRECT = 10   # seconds after a won draw that count as "direct"
 MIN_SHOTS_PCT = 15   # goalie percentiles only for appearances with 15+ unblocked shots faced (the league pool's floor)
 
 
+def official_power_plays(rail, hid, aid):
+    """({team: chances}, {team: goals}) as the league counts them, from the game's right-rail page ("1/4"); None when it isn't there."""
+    for r in (rail or {}).get("teamGameStats") or []:
+        if r.get("category") == "powerPlay":
+            v = [str(r.get(k, "")).split("/") for k in ("homeValue", "awayValue")]
+            if all(len(x) == 2 and x[0].isdigit() and x[1].isdigit() for x in v):
+                return {hid: int(v[0][1]), aid: int(v[1][1])}, {hid: int(v[0][0]), aid: int(v[1][0])}
+    return None
+
+
 def effective_edge(sc):
     """situationCode (away goalie, away skaters, home skaters, home goalie) -> (home skater edge, home goalie pulled,
     away goalie pulled). A pulled goalie's extra attacker is even strength, not a power play, so it is not counted."""
@@ -403,6 +413,9 @@ def build(game_id):
     for s, team, e in pps:
         if e - s > 0.2: ppo[team] += 1
     ppg = {hid: sum(1 for g in goals if g["team"] == hid and g["tag"] == " (PP)"), aid: sum(1 for g in goals if g["team"] == aid and g["tag"] == " (PP)")}
+
+    rail = DATA / "target" / f"{game_id}_rail.json"      # ours, counted from the plays, differed from the league's in 41 of 140 recaps (Dec 29 2026)
+    ppo, ppg = official_power_plays(json.loads(rail.read_text()) if rail.exists() else None, hid, aid) or (ppo, ppg)
 
     linescore = {hid: [0, 0, 0, 0], aid: [0, 0, 0, 0]}
     for g in goals:

@@ -326,9 +326,12 @@ def stakes(A, H, sc):
     return out[:1]
 
 
+REPORT = [True]      # False when ESPN's injury report could not be read at all: the page then says so instead of "no key player out"
+
+
 def who_is_out(t, rows_, ink):
     lab = lambda s: "missed last game" if s == "missed last 1" else s.lower().replace("day-to-day", "day to day") + (" games" if s.startswith("missed") else "")
-    if not rows_: return (html.unescape(t["name"]), ink, '<span style="color:#6E655A;font-weight:600">no key player out</span>')
+    if not rows_: return (html.unescape(t["name"]), ink, f'<span style="color:#6E655A;font-weight:600">{"no key player out" if REPORT[0] else "no injury report"}</span>')
     n, s, p = rows_[0]; more = f' <span style="color:#6E655A;font-weight:600">+{len(rows_) - 1} more</span>' if len(rows_) > 1 else ""
     tot = max(1, round(sum(r[2] for r in rows_)))
     return (n, ink, f'<span style="display:flex;gap:14px;align-items:baseline"><span style="color:#6E655A;font-weight:600">{lab(s)}{more}</span><b style="color:{ink};font-size:19px">\u2212{tot}</b></span>')
@@ -370,7 +373,7 @@ def strip(rows, playing):
 
 
 def render(date, headline, out, source):
-    T, rows, games, rk, inj, tabs = prepare(date); sc = scenarios(rows, games)
+    T, rows, games, rk, inj, tabs = prepare(date); REPORT[0] = bool(inj); sc = scenarios(rows, games)
     for g in games:
         g["cup"] = cup.neutral(date, g["away"], g["home"]); g["score"], g["why"] = gotn_score(g, T[g["away"]], T[g["home"]], sc, rk)
     best = max(games, key=lambda g: g["score"]); best["gotn"] = True

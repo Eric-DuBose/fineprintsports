@@ -3,8 +3,12 @@
 One small file per post in graphics/posted/held/ (the posting workflows already commit graphics/posted), so a rerun neither
 pays for a second look nor posts, the queue moves on to the next game, and the post watch tells Eric.
 To post it anyway, add "release": true to the file. A rebuilt graphic (different image) gets a fresh look by itself.
+
+redraw-<post>.json is a request, not a hold: a recap card had a figure that disagrees with the box score, so the next run draws that
+recap again from fresh data (its saved words are kept: no paid call) and posts it. Once per post, and it lapses after REDRAW_MIN.
+    python social/held.py pending nba-401910210      exits 0 while that recap waits to be drawn again
 """
-import datetime as dt, hashlib, json, pathlib, re
+import datetime as dt, hashlib, json, pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DIR = ROOT / "graphics/posted/held"
@@ -56,6 +60,34 @@ def clear(label, league=False):
         pass
 
 
+REDRAW_MIN = 45   # a redraw that hasn't happened by then no longer keeps the recap back
+
+
+def _request(label):
+    try:
+        return json.loads(path(f"redraw-{label}").read_text())
+    except (OSError, json.JSONDecodeError):
+        return None
+
+
+def ask_redraw(label, why):
+    """Ask for this recap to be drawn again. False when that was already tried."""
+    if _request(label): return False
+    DIR.mkdir(parents=True, exist_ok=True)
+    path(f"redraw-{label}").write_text(json.dumps({"label": label, "why": why, "asked_at": dt.datetime.now(dt.timezone.utc).isoformat()}, indent=2) + "\n")
+    return True
+
+
+def redraw_pending(label, cap=None):
+    """True from the request until the recap has been built again (its caption file says when: "built_at") or the request lapses."""
+    r = _request(label)
+    if not r: return False
+    at = dt.datetime.fromisoformat(r["asked_at"])
+    if dt.datetime.now(dt.timezone.utc) - at > dt.timedelta(minutes=REDRAW_MIN): return False
+    built = (cap or {}).get("built_at")
+    return not built or dt.datetime.fromisoformat(built) < at
+
+
 def hold(label, png, problems, again=None):
     """again: minutes until the same post may be checked again without a new image."""
     now = dt.datetime.now(dt.timezone.utc)
@@ -65,3 +97,7 @@ def hold(label, png, problems, again=None):
                                        "held_at": now.isoformat(),
                                        **({"again_after": (now + dt.timedelta(minutes=again)).isoformat()} if again else {})}, indent=2) + "\n")
     print(f"::error title=Held for the graphic::{label}: {'; '.join(problems)}", flush=True)
+
+
+if __name__ == "__main__":
+    sys.exit(0 if sys.argv[1] == "pending" and redraw_pending(sys.argv[2]) else 1)

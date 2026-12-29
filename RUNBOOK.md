@@ -74,6 +74,9 @@ in Chief sign-off run (social/README.md). A held post names the line that disagr
    - Sign-off line `Today's Fine Print ⬇️` (evening: `Tonight's`), then `#FinePrintSports #NHL` + the official tag
      of every team named (TEAM_TAGS in captions.py).
    - `python3 captions.py --check D` must print OK (≤280 on X, tags exactly match the teams named).
+     It also names any sentence that would be cut before posting because the day's tables don't confirm it (social/day_check.py). Rewrite
+     that sentence. Confirmed wording: last night's scores, records, points, streaks, last 10, places, who passed whom, the 3-2-1 swaps, tonight's
+     matchups and times. Not confirmed: what a result tonight would do to the standings, season series, injuries, players.
 3. Commit ("Daily graphics D", including data/models/nhl_pregame_ledger.csv, which tonight.py writes with the win
    chances the card shows; the 7:15 AM model watch grades them; and data/tonight/nhl_D.json, which tonight.py also writes and
    the phone cards are drawn from: without it only the full page posts), then `git pull --rebase origin main` (the posting job commits

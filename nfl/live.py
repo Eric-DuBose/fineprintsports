@@ -35,6 +35,14 @@ def games_csv():
     return pd.read_csv(RAW / "games.csv")
 
 
+def has_recap(gid, day):
+    """Built already, and not waiting to be drawn again because a card disagreed with the box score (social/held.py)."""
+    f = GFX / str(day) / f"{gid}.json"
+    if not f.exists(): return False
+    sys.path.insert(0, str(ROOT.parent / "social")); import held
+    return not held.redraw_pending(f"nfl-{gid}", json.loads(f.read_text()))
+
+
 def candidates():
     g = games_csv()
     g = g[(g.season == refresh.SEASON) & ((g.week >= AUTO_FROM_WEEK) | g.game_id.isin(EXTRA_GAMES))].copy()
@@ -42,7 +50,7 @@ def candidates():
     ko = [dt.datetime.fromisoformat(f"{d} {t}").replace(tzinfo=ET) for d, t in zip(g.gameday, g.gametime)]
     g["since"] = [(now - k).total_seconds() / 3600 for k in ko]
     due = g[(g.since >= 2.67) & (g.since <= 18)]
-    ids = [r.game_id for r in due.itertuples() if not (GFX / r.gameday / f"{r.game_id}.json").exists()]
+    ids = [r.game_id for r in due.itertuples() if not has_recap(r.game_id, r.gameday)]
     print(" ".join(ids))
 
 
@@ -83,7 +91,9 @@ def publish():
             else:
                 print(f"{gid}: draft failed")
             continue
-        if run([sys.executable, "nfl/write_story.py", gid]).returncode == 0:
+        again = (GFX / day / f"{gid}.json").exists() and (ROOT / f"stories/{gid}.json").exists() and not has_recap(gid, day)   # drawn again: the words it has, no second paid call
+        if again or run([sys.executable, "nfl/write_story.py", gid]).returncode == 0:
+            run([sys.executable, "social/fact_lock.py", "nfl", gid, day])   # cut every sentence the game doesn't confirm
             r = run([sys.executable, "nfl/run.py", "--game", gid, "--no-download", "--force"])
         else:
             print(f"{gid}: no Claude copy, posting with the automatic copy")
@@ -104,6 +114,7 @@ def publish():
         for f_ in qcr["fails"]: print(f"::error title=NFL model QC {gid}::{f_}")
         bad = [k for k, ok in checks.items() if not ok]
         cap["status"] = "held: " + ", ".join(bad) if bad else "auto"
+        cap["built_at"] = dt.datetime.now(dt.timezone.utc).isoformat()
         cap_f.write_text(json.dumps(cap, indent=1, ensure_ascii=False) + "\n")
         if bad:
             print(f"{gid}: HELD, failed checks: {', '.join(bad)}"); continue
@@ -128,6 +139,7 @@ def next_post():
             continue   # a recap missing one platform stays due (X only while it's current): post.py fills the missing one
         if dt.date.fromisoformat(c.parent.name) < dt.date.today() - dt.timedelta(days=3):
             continue
+        if held.redraw_pending(f"nfl-{c.stem}", cap): continue   # being drawn again
         if held.blocked(f"nfl-{c.stem}", c.parent / str(cap.get("png"))):   # held for its graphic: let the next game go
             continue
         due.append((bool(done), c.parent.name, c.stem))  # never-posted first; pick() also gives the others turns

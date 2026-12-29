@@ -80,6 +80,9 @@ def check(day):
             probs.append("missing " + " ".join(sorted(want - have)))
         if have - want:
             probs.append("extra " + " ".join(sorted(have - want)))
+        sys.path.append(str(ROOT / "social"))
+        import day_check   # the same check runs again right before the post: a sentence the day's tables don't confirm is cut
+        probs += [f"would be cut, the tables don't confirm it: {s!r} ({why})" for s, _, why in day_check.lock(t, day_check.Day("nhl", day))[1]]
         print(f"{k}: {xlen(t)} chars, " + ("OK" if not probs else "PROBLEM: " + "; ".join(probs)))
         ok &= not probs
     sys.exit(0 if ok else 1)

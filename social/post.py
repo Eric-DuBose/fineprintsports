@@ -623,6 +623,10 @@ def post_one(png, text, alt, mark, live, text_bsky=None, extra=None, cap=None, k
     seen = (out if len(out) > 1 else png) if held.CARDS else full   # what is checked, and what a hold is tied to: the same for every reviewer and for held.shown
     day = date or (full.parent.name if re.fullmatch(r"\d{4}-\d\d-\d\d", full.parent.name) else None)
     league_check.gate(kind, day, mark.stem, seen, cap, [text, text_bsky, alt, (cap or {}).get("headline")])
+    if live and not done:   # a card that disagrees with the box score: draw the recap again from fresh data before anything goes out (Eric, Dec 29 2026: nothing comes off the cards)
+        import fact_lock
+        off = fact_lock.wrong_cards(kind, mark.stem, day, cap, [(png, lead_alt)] + (extra or []))
+        if off and held.ask_redraw(mark.stem, off): sys.exit(f"{mark.stem}: drawn again from fresh data before it posts: {'; '.join(off)[:600]}")
     text, text_bsky, edited = copy_edit(text, mark.stem, {**(cap or {}), "alt": alt}, seen, kind, text_bsky, date,
                                         keep_on_fail=kind == "nhl-special" or bool((cap or {}).get("at")))   # a caption checked ahead of time stands if the editor is down
     reviewed(mark.stem, edited, cap)
@@ -634,6 +638,26 @@ def post_one(png, text, alt, mark, live, text_bsky=None, extra=None, cap=None, k
         text, text_bsky = with_credit(text, cap["credit"]["x"], cap.get("tag_approved")), with_credit(text_bsky or text, cap["credit"]["bluesky"], cap.get("tag_approved"))
     if cap and cap.get("league_tags"):
         text, text_bsky = add_league_tags(text, cap["league_tags"]), add_league_tags(text_bsky, cap["league_tags"]) if text_bsky else None
+    import fact_lock   # after the last edit: every sentence and card figure worked out again from the game itself (Eric, Dec 29 2026)
+    (text, text_bsky), sent, looked = fact_lock.last_look(kind, mark.stem, day, cap, [text, text_bsky], [(png, lead_alt)] + (extra or []))
+    if looked:
+        signoff.review(mark.stem, "claim check", "pass", json.dumps(looked, ensure_ascii=False))
+        if looked.get("cards left off"): done["cards_left_off"] = [f"{len(looked['cards left off'])} of {1 + len(extra or [])} cards"] + looked["why"]   # social/watch.py tells the project
+        if not sent:
+            held.hold(mark.stem, seen, looked["why"])   # else every run pays for another look
+            signoff.refuse(mark.stem, "every card has a figure that disagrees with the game: " + "; ".join(looked["why"]))
+        (png, lead_alt), extra = sent[0], sent[1:] or None
+        if looked.get("cut"): text, text_bsky = guard_copy(text, mark.stem), guard_copy(text_bsky, mark.stem) if text_bsky else None
+    import day_check   # standings and Tonight: the same, from the day's own tables
+    if kind in day_check.KIND:
+        try: (new, new_bsky), looked = day_check.last_look(kind, date, cap, [text, text_bsky])
+        except day_check.Unreadable as e: signoff.refuse(mark.stem, str(e))
+        if looked["cut"]:
+            if kind in HEADLINES:   # NHL: the team tags follow the words that are left
+                from captions import retag
+                new, new_bsky = retag(new), retag(new_bsky) if new_bsky else None
+            text, text_bsky = guard_copy(new, mark.stem), guard_copy(new_bsky, mark.stem) if new_bsky else None
+        signoff.review(mark.stem, "claim check", "pass", json.dumps(looked, ensure_ascii=False))
     if len(re.sub(r"https://\S+", "x" * 23, text)) + text.count("⬇") > 280:  # X counts most emoji as 2, any link as 23
         sys.exit(f"caption is {len(text)} chars; X allows 280")
     signed = signoff.sign(mark.stem, kind, day, seen, cap, [text, text_bsky, alt, lead_alt] + [al for _, al in extra or []])   # the Editor in Chief's final read

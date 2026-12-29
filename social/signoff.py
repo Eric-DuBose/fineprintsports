@@ -5,6 +5,8 @@ Plain code, no paid call. The reviewers are the checks every post already meets 
   league check   the facts against the league's own feed, read at that moment (social/league_check.py)
   graphic check  what the image claims against the post's facts (social/claims.py), where the post has one
   copy editor    the one read each post already gets (social/copyedit.py), or Eric's own approval of the words
+  claim check    recaps: every sentence and card figure worked out again from the game after the last edit (social/fact_lock.py);
+                 standings and Tonight: every sentence from the day's own tables (social/day_check.py)
   copy check     length, cut-off sentences, jargon, no @-tags (social/copycheck.py)
 The sign-off then reads the final words once more against the league (the Copy Editor may have rewritten them), refuses
 when a required review is missing, and is saved with the post's record. social/post.py cannot send without it:
@@ -40,7 +42,9 @@ def sign(label, kind, day, png, cap, texts):
     """The final read. Returns the sign-off to save with the post; exits (nothing posted) when it can't be given."""
     import league_check
     got = REVIEWS.get(label, {})
-    missing = [m for m in MUST if m not in got]
+    from fact_lock import LIVE
+    from day_check import KIND
+    missing = [m for m in MUST + (("claim check",) if kind in LIVE or kind in KIND else ()) if m not in got]      # recaps, standings, Tonight: every sentence worked out from the data
     if missing: refuse(label, f"no {' or '.join(missing)} on record for this post")
     tags = [t for t in texts if t and re.search(r"(?<![A-Za-z0-9._/])@[A-Za-z0-9_]{2,}", t)]
     if tags: refuse(label, "the final words @-tag someone")

@@ -19,16 +19,16 @@ def passed(*who):
 
 
 def test_signed_only_when_every_reviewer_is_on_record(desk):
-    passed("league check", "copy editor")
+    passed("league check", "copy editor", "claim check")
     with pytest.raises(SystemExit) as e: S.sign("p", "tonight", "2026-12-29", desk / "a.png", {}, ["words"])
     assert "no copy check on record" in str(e.value)
     passed("copy check")
     s = S.sign("p", "tonight", "2026-12-29", desk / "a.png", {}, ["words"])
-    assert s["editor_in_chief"] == "signed" and set(s["reviews"]) == {"league check", "copy editor", "copy check"}
+    assert s["editor_in_chief"] == "signed" and set(s["reviews"]) == {"league check", "copy editor", "copy check", "claim check"}
 
 
 def test_final_words_are_read_again_after_the_copy_editor(desk, monkeypatch):
-    passed(*S.MUST); png = desk / "a.png"; png.write_bytes(b"1")
+    passed(*S.MUST, "claim check"); png = desk / "a.png"; png.write_bytes(b"1")
     monkeypatch.setattr(L, "words", lambda kind, day, cap, texts: ["the words say Florida at Nashville; the league has NSH at FLA"])
     with pytest.raises(SystemExit) as e: S.sign("p", "tonight", "2026-12-29", png, {}, ["Florida at Nashville"])
     assert "final words disagree" in str(e.value) and held.blocked("p", png) and "p" not in S.SIGNED

@@ -7,8 +7,12 @@ Written by `python nfl/validate.py`. Model numbers are out of sample: each seaso
 | Season tested | Trained on | Snaps | House Brier | nflverse Brier | House AUC | Worst calibration gap | Gate |
 |---|---|---|---|---|---|---|---|
 | 2025 | [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024] | 43,514 | 0.1595 | 0.1581 | 0.849 | 0.053 | pass |
-| 2026 | [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025] | 36,537 | 0.1591 | 0.1563 | 0.849 | 0.065 | pass |
-| 2026 to date, saved model (234 games) | 2016-2025 | 36,537 | 0.1591 | 0.1563 | 0.849 | 0.065 | pass |
+| 2026 | [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025] | 37,001 | 0.1587 | 0.1560 | 0.850 | 0.063 | pass |
+| 2026 to date, saved model (237 games) | 2016-2025 | 37,001 | 0.1587 | 0.1560 | 0.850 | 0.063 | pass |
+
+Kicks of 63 yards or more this season: made 2 of 6, model expected 2.3.
+
+Made field goals that lower the kicking team's own chance by more than a point: 0 of 819 (gate 1%). pass.
 
 Kickoff expected points (state before every kickoff): 1.117.
 
@@ -29,11 +33,12 @@ Predicting the rest of a team's season (error in points a game): deserved margin
 
 ## Season QC sweep
 
-2026 season, 236 games: **235 pass, 1 held** (99.6%; gate 98%). A held game is never posted.
+2026 season, 236 games: **234 pass, 2 held** (99.2%; gate 98%). A held game is never posted.
 
 | Game | Why it was held |
 |---|---|
 | 2026_12_CHI_DET | Caleb Williams: house EPA +11.3 vs. nflverse +4.8 on the same plays (passer) |
+| 2026_13_DAL_SEA | says the winner never trailed, but they were behind by 7 |
 
 Passing games with a warning (review, not a hold): 8.
 

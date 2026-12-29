@@ -29,3 +29,17 @@
 
 Last-play field goals, tied games inside 2:00, 6-point leads, fourth downs near the goal line, small clock steps, whole-game
 calibration, and a plain average of the full-game and late models, which scored about the same with a tighter interval.
+
+# v3.1, field goal tries: Model Reviewer verdict, December 29, 2026
+
+**PASS WITH CONDITIONS.** Shortened from the reviewer's report.
+
+| Condition | Status |
+|---|---|
+| Long kicks overrated: 48% said, 32% made from 63 yards or more | Done from 60 yards; the reviewer agreed with 60 over its own 55. Now 34% said |
+| Changelog, whitepaper, registry and an amended forward test | Done |
+| Eric's yes, a green run, and a merge before 3 PM ET | Tracked in the changelog and the pull request |
+| NFL desk checks any listed swing just before a field goal try in Ravens at Bengals | Thursday, December 31 |
+
+Left for January: third downs in field goal range for a leader, penalty snaps before a try, tying kicks at the gun, and a smoother
+make curve near 60 yards. Whole-game calibration still fails check 2 of the definition of done, as it did in v3.

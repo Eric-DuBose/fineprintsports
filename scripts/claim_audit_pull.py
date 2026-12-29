@@ -52,7 +52,16 @@ def live_images(out):
         if im: im.thumbnail((1100, 2000)); im.save(out / "live" / f"{k}.jpg", quality=55)
 
 
+def rails(out):
+    """The NHL's own team counts for every recap we posted (power plays, shots), to compare with ESPN's and with what we printed."""
+    r = {}
+    for f in sorted(glob.glob(str(ROOT / "graphics/posted/nhl-game-*.json"))):
+        g = pathlib.Path(f).stem[9:]; d = get(f"https://api-web.nhle.com/v1/gamecenter/{g}/right-rail"); r[g] = (d or {}).get("teamGameStats"); time.sleep(.1)
+    (out / "rails.json").write_text(json.dumps(r)); print(len(r), "right rails")
+
+
 def main(out):
+    if sys.argv[2:] == ["rails"]: return rails(pathlib.Path(out))
     if sys.argv[2:] == ["images"]: return live_images(pathlib.Path(out))
     out = pathlib.Path(out); out.mkdir(parents=True, exist_ok=True); index, boards, truth = {}, {}, {}
     for sport, gid, day, away, home in games():

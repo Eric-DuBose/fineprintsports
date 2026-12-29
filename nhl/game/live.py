@@ -63,7 +63,8 @@ def fetch(ids):
         box = fetch_pbp.get(f"{fetch_pbp.API}/gamecenter/{gid}/boxscore")
         if not (pbp and box):
             print(f"{gid}: NHL API had no data yet"); continue
-        for kind, d in (("pbp", pbp), ("box", box), ("standings", standings)):
+        rail = fetch_pbp.get(f"{fetch_pbp.API}/gamecenter/{gid}/right-rail")   # the league's own team counts (power plays)
+        for kind, d in (("pbp", pbp), ("box", box), ("standings", standings), ("rail", rail)):
             (DATA / "target" / f"{gid}_{kind}.json").write_text(json.dumps(d))
         season = str(pbp.get("season"))
         with gzip.open(DATA / "live" / f"{gid}.csv.gz", "wt", newline="") as f:

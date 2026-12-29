@@ -28,6 +28,7 @@ plain = lambda s: unicodedata.normalize("NFKD", s).encode("ascii", "ignore").dec
 class Game:
     """truth plus the questions the rules ask of it."""
     def __init__(g, truth, facts=None):
+        truth = {**truth, "players": {**{n: dict(team=None, played=False, stats={}) for n in truth.get("out") or []}, **truth["players"]}}      # on the injury report, not in the box score
         g.t, g.sport, g.facts = truth, truth["sport"], facts or {}
         g.home, g.away = truth["home"], truth["away"]; g.teams = truth["teams"]
         g.score = {k: v["score"] for k, v in g.teams.items()}
@@ -174,7 +175,7 @@ def clauses(s):
 class Reader:
     """One sentence being read: which words have been accounted for, and what was found."""
     def __init__(r, s, g, ctx):
-        r.s, r.g, r.ctx = s, g, ctx; r.used = [False] * len(s); r.found = []; r.when = []      # when: (place in the sentence, moment in the game)
+        r.s, r.g, r.ctx = s, g, ctx; r.used = [False] * len(s); r.found = []; r.when = []; r.margin = []; r.pct = []      # when: (place in the sentence, moment in the game)
 
     def mark(r, a, b, verdict, why):
         r.found.append((verdict, why, r.s[a:b]))
@@ -222,7 +223,7 @@ def window(r, a, b):
             if m.start() > b and re.search(r"[;.]|, (?:and|but|then) ", s[b:m.start()]): continue
             if best is None or d < best[0] or (d == best[0] and m.end() - m.start() > best[3] - best[2]): best = (d, kind, m.start(), m.end(), m)
     if not best or best[0] > 60: return None
-    _, kind, i, j, m = best; L, n = g.L, g.n; sl = 2
+    _, kind, i, j, m = best; L, n = g.L, g.n; sl = 1.1
     pn = lambda w: n if not w or w.lower() in ("game", "regulation") else {"half": 2, "overtime": n + 1, "ot": n + 1}.get(w.lower(), ORD.get(w.lower(), n))
     if kind == "left":
         left = int(m.group(1)) * 60 + int(m.group(2)) if m.group(1) else float(m.group(3)) if m.group(3) else int(m.group(4)) * 60 if m.group(4) else 60
@@ -320,9 +321,10 @@ def wonby(r, m):
 def ledscore(r, m):
     g = r.g; k, _ = r.subject(m.start()); a, b = int(m.group(2)), int(m.group(3)); w = m.group(1).lower(); hi, lo = max(a, b), min(a, b)
     behind = w in ("trailed", "trailing", "down", "behind", "fell behind"); f = {}
+    if hi == lo: put(r, m, NO, "a tie is not a lead"); return
     for t in g.teams:
         x = g.other(t) if behind else t; f[t], sp = timed(r, m, lambda s: g.pts(x, s) == hi and g.pts(g.other(x), s) == lo)
-    v, why = either(r, k, f.get) if k in f else (DUNNO, "no team"); put(r, m, v, f"{w} {hi}-{lo} {why}", sp)
+    v, why = either(r, k, f.get) if k in f else (DUNNO, "no team"); put(r, m, v, f"{w} {hi}-{lo} {why}", sp); r.margin.append((m.start(), k, (lo - hi) if behind else hi - lo))
 
 
 @rule(rf"\b(?:a |an |its |their |the )?(\d+)-(\d+) (lead|deficit|hole|advantage)\b")
@@ -337,12 +339,14 @@ def ascore(r, m):
 def itwas(r, m):
     g = r.g; a = int(m.group(1)); b = int(m.group(2)) if m.group(2) else a
     v, sp = timed(r, m, lambda s: sorted(s[1:]) == sorted((a, b)))
+    if re.search("tie|knot", m.group(0), re.I) and a != b: v = NO
     put(r, m, v, f"score {a}-{b}", sp)
 
 
 @rule(rf"(?<!fourth )(?<!third )(?<!-)(?<!broke )\b(trailed|trailing|down|(?:fell|were|was) behind|led|leading|up|ahead|deficit (?:was|of))(?: ⟨T:\w+⟩)?(?: by)?(?: as (?:many|much) as| just| only)? {N0}(?: points?| goals?)?\b(?![-:%]| of|,\d| minutes| seconds| for| times| after)(?: down)?")
 def leadby(r, m):
     g = r.g; k, _ = r.subject(m.start()); w = m.group(1).lower(); n = val(m.group(2)); sign = 1 if w in ("led", "leading", "up", "ahead") else -1
+    if n == 0: put(r, m, NO, "nobody leads by 0"); return
     asmany = "as many" in m.group(0) or "as much" in m.group(0)
     if asmany:
         w_ = window(r, m.start(), m.end()); sp = w_ and w_[3]; f = {t: max(sign * g.lead(t, s) for s in (g.during(w_[0], w_[1]) if w_ and not w_[2] else g.steps)) == n for t in g.teams}
@@ -350,6 +354,7 @@ def leadby(r, m):
         f = {}
         for t in g.teams: f[t], sp = timed(r, m, lambda s: sign * g.lead(t, s) == n)
     v, why = either(r, k, f.get) if k in f else (DUNNO, "no team"); put(r, m, v, f"{w} by {n} {why}", sp)
+    if not asmany: r.margin.append((m.start(), k, sign * n))
 
 
 @rule(rf"\b(?:biggest|largest) (deficit|lead) (?:was|of) (\d+)\b|\bnever down (?:by )?more than (\d+)\b|\bnever (?:trailed|led) by more than (\d+)\b|(\d+), (?:its|their) biggest (deficit|lead)")
@@ -368,11 +373,15 @@ def never(r, m):
 
 @rule(rf"\bled for (?:just |only |nearly |about |over |more than )?(\d+)(?: of (?:the |its |their )?(\d+))? minutes\b(?:(?! after that| after ).)?")
 def ledfor(r, m):
-    g = r.g; k, _ = r.subject(m.start()); n = int(m.group(1)); f = {t: abs(g.seconds(lambda s: g.lead(t, s) > 0) / 60 - n) < 1.01 for t in g.teams}
+    g = r.g; k, _ = r.subject(m.start()); n = int(m.group(1)); f = {t: n in led_minutes(g, t) for t in g.teams}
     tot = m.group(2); v, why = either(r, k, f.get) if k in f else (DUNNO, "no team")
-    if tot and abs(int(tot) - g.end / 60) > 1: v = NO; why = "game length"
+    if tot and int(tot) != round(g.end / 60): v = NO; why = "game length"
     if re.search(r"\b(?:then|after that|from there|went on to)\b", r.s, re.I): v = NO; why = "whole-game minutes told as if they came after a moment"
     put(r, m, v, f"led for {n} min, was {g.seconds(lambda s: g.lead(k, s) > 0) / 60 if k else 0:.1f} {why}")
+
+
+def led_minutes(g, t):
+    x = g.seconds(lambda s: g.lead(t, s) > 0) / 60; return {round(x), round(x - .1), round(x + .1)}      # the feeds round the clock differently
 
 
 @rule(r"\b(?:never gave (?:the lead|it) (?:back|up)|never trailed again|led the rest of the way|(?:put|took|take|taking)[^.;,]{0,40}?(?:ahead|the lead|lead|up) for good|ahead for good|the lead for good|never looked back)\b")
@@ -401,8 +410,8 @@ def run0(r, m):
     if many > 1: w = None; lo, hi = 0, g.end
     if w and w[2] and re.search(r"\bafter (?:an? )?$", r.s[:m.start()] + (re.match(r"an? ", m.group(0)) or [""])[0]): lo = 0
     runs = streaks(g)
-    for t in g.teams: f[t] = sum(1 for x in runs if x[0] == t and x[1] >= n and x[3] >= lo - 1 and x[2] <= hi + 1 and (x[1] == n or w)) >= many
-    v, why = either(r, k, f.get) if k in f else (DUNNO, "no team"); put(r, m, v, f"{n}-0 run {why}", w and w[3])
+    for t in g.teams: f[t] = sum(1 for x in runs if x[0] == t and x[1] == n and x[3] >= lo - 1 and x[2] <= hi + 1) >= many
+    v, why = either(r, k, f.get) if k in f else (DUNNO, "no team"); put(r, m, v, f"{n}-0 run {why}; runs {[(x[0], x[1], int(x[2]), int(x[3])) for x in runs if x[1] >= 7]}", w and w[3])
 
 
 def streaks(g):
@@ -471,10 +480,12 @@ def chance(r, m):
     elif re.search(r"peaked|best (?:win )?chance|\bnever (?:\w+ ){0,4}(?:above|better|higher)", bef1 + aft1): kinds = {"peak"}
     elif re.search(r"pregame|before (?:tip|puck|kick)", bef1): kinds = {"pregame"}
     have = [q for q in g.facts_pct if q[0] == k and kinds and q[2] in kinds]
-    c = [q for q in g.facts_pct if q[0] == k and abs(q[1] - x) <= 1.0 and (q[2] in kinds if have else q[2] != "deserve")]
+    if kinds and kinds & {"low", "peak"} and not have: put(r, m, DUNNO, f"no {kinds} kept for {k}"); return
+    if kinds == {"low"} and re.search(r"never|below|under", bef1 + aft1) and any(int(q[1]) == x for q in have): x = have[0][1]
+    c = [q for q in g.facts_pct if q[0] == k and abs(q[1] - x) <= .61 and (q[2] in kinds if have else q[2] != "deserve")]
     p1 = re.search(r"(?:(?:with |had |have |has |gave |was |were |just |only |about |even |down to |fell to |dropped to |dropped below |never |fell |below |under |better |got |than |hit |peaked at |peak at |reached |reaching |bottomed out at |bottomed at |a |an |at |the |its |their |still |best |lowest |win |low |chance |chances |odds |point |of |to |in |our |model |by |from )+)$", r.s[:a]); a1 = p1.start() if p1 else a
     p2 = re.match(r"(?: (?:win|chance|chances|chance to win|to win|win chance|favorites?|underdogs?|pregame|pick|before|puck drop|tip|tipoff|tip-off|kickoff|the game|the|by our model|per our model|in our model|at its lowest|at its low point|then|low point|at|if the game were replayed|number|odds|a)\b)+", r.s[b:]); b1 = b + (p2.end() if p2 else 0)
-    def out(v, why, sp=None): r.mark(a1, b1, v, why); (r.mark(sp[0], sp[1], v, "time words") if sp else None)
+    def out(v, why, sp=None): r.mark(a1, b1, v, why); r.pct += [(a, k, q[3], q[4]) for q in c if q[3]] if v is OK else []; (r.mark(sp[0], sp[1], v, "time words") if sp else None)
     if w and c and kinds != {"pregame"}:
         def hit(q):
             if q[3] is None: return None
@@ -545,9 +556,9 @@ def twice(r, m):
 def goalie(g, i):
     """{(saves, shots)} for a goalie: ESPN's, and the NHL's from our facts when close."""
     s, x = g.stat(i, "saves"), g.stat(i, "shotsAgainst"); out = set() if s is None else {(int(T.num(s)), int(T.num(x)))}
-    for k in (g.facts.get("goalies") or {}).values():
+    for k in (g.facts.get("goalies") or {}).values():      # ours is the NHL's own count: when it is close to ESPN's, it is the one to match
         for q in k:
-            if out and plain(q["name"]).split()[-1] == plain(g.names[i]).split()[-1] and abs(q["shots"] - max(out)[1]) <= 2: out |= {(q["saves"], q["shots"])}
+            if out and plain(q["name"]).split()[-1] == plain(g.names[i]).split()[-1] and abs(q["shots"] - max(out)[1]) <= 2: return {(q["saves"], q["shots"])}
     return out
 
 
@@ -556,7 +567,7 @@ def gsax(r, m):
     g = r.g; who = r.person(m.start()); x = float(val(m.group(1)) if m.group(1).isalpha() else m.group(1)); sign = 1 if m.group(0).startswith("saved") else -1; k = r.subject(m.start())[0]
     q = [q["gsax"] for t in (g.facts.get("goalies") or {}).values() for q in t if who is not None and plain(q["name"]).split()[-1] == plain(g.names[who]).split()[-1]]
     if not q: put(r, m, DUNNO, "no goalie number kept"); return
-    put(r, m, abs(sign * q[0] - x) <= (.06 if "." in m.group(1) else .5), f"goals saved {q[0]}")
+    put(r, m, abs(sign * q[0] - x) <= (.006 if "." in m.group(1) else .5), f"goals saved {q[0]}")
 
 
 @rule(rf"\b(?:stopped|saved|stopping|stops|allowed)(?: all)? (\d+)(?: (?:of|on|out of)(?: the)? (\d+))?(?: (?:shots|saves|of them))?(?: (?:he faced|on goal))?", sports=("nhl",))
@@ -576,9 +587,9 @@ def saves2(r, m):
     v = any(x == a and (b is None or y == b) for x, y in c) if c else DUNNO; near_miss(r, m, v, f"{g.names[who]} saves {sorted(c)}", c and [(a, {x for x, _ in c})])
 
 
-@rule(rf"\bwithout ((?:⟨P:\d+⟩|⟨\?⟩|, | and )+)|((?:⟨P:\d+⟩|, | and )+) (?:was|were)? ?out\b", sports=("nba", "nhl", "nfl"))
+@rule(rf"\b(?:playing |played |even )*without (?:both )?((?:⟨P:\d+⟩|⟨\?⟩|, | and | or )+)|((?:⟨P:\d+⟩|, | and )+) (?:(?:was|were) )?(?:both )?(?:listed )?out\b(?: for ⟨T:\w+⟩| before the game)?", sports=("nba", "nhl", "nfl"))
 def without(r, m):
-    g = r.g; ids = [int(i) for i in re.findall(WHO, m.group(0))]; put(r, m, all(not g.t["players"][g.names[i]]["played"] for i in ids) if ids else DUNNO, "did not play")
+    g = r.g; ids = [int(i) for i in re.findall(WHO, m.group(0))]; put(r, m, all(not g.t["players"][g.names[i]]["played"] for i in ids) if ids and "⟨?⟩" not in m.group(0) else DUNNO, "did not play")
 
 
 @rule(rf"\b(?:is|are|was|moved to|fell to|falls to|improved to|improve to|drop(?:ped)?(?: ⟨T:\w+⟩)? to|reach|to reach|now) (\d+-\d+(?:-\d+)?)\b(?! (?:against|lead|deficit|run|at|after|in|with|by|game|win|loss|overtime|shootout|score))|⟨T:\w+⟩ (?:is|are) (\d+-\d+)")
@@ -606,7 +617,7 @@ def shareof(r, m):
 def nhl_n(g, k, espn, fact):
     """The counts we accept: the NHL's own (in our facts) when it is within 2 of ESPN's, and ESPN's."""
     e = int(T.num(g.tstat(k, espn))); ours = next((v for n, v in (g.facts.get(fact) or {}).items() if plain(n).lower() in [plain(q).lower() for q in g.teams[k]["names"]]), None)
-    return {e} | ({int(ours)} if ours is not None and abs(int(ours) - e) <= 2 else set())
+    return {int(ours)} if ours is not None and abs(int(ours) - e) <= 2 else {e}
 
 
 def close(g, a, b):
@@ -652,7 +663,7 @@ def scoredon(r, m):
 def faceoffs(r, m):
     g = r.g; a, b = [int(x) for x in m.groups() if x]; k, _ = r.subject(m.start()); fo = lambda t: int(T.num(g.tstat(t, "faceoffsWon")))
     ours = {plain(k_).lower(): v for k_, v in (g.facts.get("faceoffs_won") or {}).items()}; mine = lambda t: next((v for n, v in ours.items() if n in [plain(q).lower() for q in g.teams[t]["names"]]), None)
-    v, why = either(r, k, lambda t: (abs(fo(t) - a) <= 1 and abs(fo(g.other(t)) - b) <= 1) or (mine(t), mine(g.other(t))) == (a, b)); put(r, m, v, f"faceoffs {({t: fo(t) for t in g.teams})} {why}")
+    v, why = either(r, k, lambda t: (mine(t), mine(g.other(t))) == (a, b) if mine(t) is not None else (fo(t), fo(g.other(t))) == (a, b)); put(r, m, v, f"faceoffs {({t: fo(t) for t in g.teams})} {why}")
 
 
 @rule(rf"⟨P:(\d+)⟩(?:'s [^.;⟨]{{0,40}}goal)?(?: then| later)? (tied it|won it|ended it|got the winner|scored the winner|scored the (?:overtime|game|OT)[- ]winner|tied the game|ties it)(?: up)?(?: (?:for|at) (?:⟨T:\w+⟩|\d+-\d+))?(?: (?:(\d+):(\d\d)|(\d+) seconds) into overtime| in overtime| (\d+) seconds later| seconds later)?", sports=("nhl",))
@@ -675,7 +686,9 @@ def winner(r, m):
 
 @rule(r"\b(?:won|win|wins|lost|loss|beat ⟨T:\w+⟩|victory|decided)(?: it| the game| the puck battle)?(?: \d+-\d+)? in (?:a |the )?(overtime|OT|shootout)\b|\bwon (?:the|a) shootout\b")
 def inot(r, m):
-    g = r.g; so = "shootout" in m.group(0).lower(); put(r, m, g.t["so"] if so else g.t["ot"] and not g.t["so"], "overtime or shootout")
+    g = r.g; so = "shootout" in m.group(0).lower(); v = g.t["so"] if so else g.t["ot"] and not g.t["so"]; k = r.subject(m.start())[0]; w = m.group(0).lower()
+    side = g.lose if w.startswith(("lost", "loss")) else g.win if w.startswith(("won", "win", "beat", "victory")) else None
+    put(r, m, v and (side is None or k in (side, None)), "overtime or shootout, " + str(side))
 
 
 @rule(rf"\b(?:won|(?:came back|went on|rallied|enough) to win|the win|beat ⟨T:\w+⟩|still won|won it|won the game|came back to win|held on|still lost|lost|pulled away|came back to win)\b(?!:| \d| (?:a|an|his|the) (?:fumble|ball|interception|challenge|lead|phase)| \w+ (?:face|draws)| the (?:face|expect|chance|shot|third|second|first|fourth)| faceoffs| by| 4\d| all| in a| chance| percent)")
@@ -690,7 +703,7 @@ def won(r, m):
 @rule(rf"\bshut ?out\b|\bshutout\b|\bnever scored\b", sports=("nhl", "nfl"))
 def shutout(r, m):
     if r.s[m.end():].startswith(" again"): return False
-    put(r, m, r.g.score[r.g.lose] == 0, "shutout")
+    put(r, m, r.g.score[r.g.lose] == 0 and (m.group(0).lower() != "never scored" or r.subject(m.start())[0] == r.g.lose), "shutout")
 
 
 @rule(rf"\b(?:into an empty net|empty-net(?:ter| goal)s?)\b", sports=("nhl",))
@@ -983,7 +996,7 @@ QP = r"(first|second|third|fourth|1st|2nd|3rd|4th)"
 def shot_at(r, m, i, dist, sp_text, three=None):
     """A made basket by a player, by distance and clock."""
     g = r.g; w = window(r, m.start(), m.end()); lo, hi = (w[0], w[1]) if w else (-1, 1e9); q = [x for x in tally(g, None, i, lo - 2, hi + 2) if x[1] >= 2]
-    if dist: q = [x for x in q if x[2].get("dist") is None or abs(x[2]["dist"] - dist) <= 1]
+    if dist: q = [x for x in q if x[2].get("dist") is None or x[2]["dist"] == dist]
     if three: q = [x for x in q if x[1] == 3]
     if q: r.when.append((m.start(), q[0][0]))
     put(r, m, bool(q), f"{g.names[i]}'s baskets {[(int(x[0]), x[2].get('dist'), x[1]) for x in tally(g, None, i) if x[1] >= 2][-8:]}", w and w[3])
@@ -1011,7 +1024,7 @@ def run1(r, m):
         t = re.findall(TEAM, r.s[m.end():]); k = t[0] if t else g.win
     w = window(r, m.start(), m.end()); lo, hi = g.span(ORD[q.lower()]) if q else (w[0], w[1]) if w else (0, g.end); st = streaks(g)
     if m.group(5) == "start": f = lambda t: st[0][0] == t and st[0][1] == ns[0]
-    else: f = lambda t: all(sum(1 for x in st if x[0] == t and x[1] >= n and x[3] >= lo - 1 and x[2] <= hi + 1) >= two for n in ns)
+    else: f = lambda t: all(sum(1 for x in st if x[0] == t and x[1] == n and x[3] >= lo - 1 and x[2] <= hi + 1) >= two for n in ns)
     v, why = either(r, k, f); put(r, m, v, f"runs {[(x[0], x[1], int(x[2]), int(x[3])) for x in st if x[1] >= 8]} {why}", None if q else w and w[3])
 
 
@@ -1041,7 +1054,7 @@ def downlead(r, m):
     if any(r.used[i] for i in range(m.start(), m.end()) if r.s[i].isdigit()): return False
     t = re.findall(TEAM, r.s[m.end():]); k = r.subject(m.start())[0] if re.search(TEAM, r.s[:m.start()]) else (t[0] if t else r.ctx.get("team")); sign = 1 if m.group(0).startswith("up") else -1; f = {}
     for x in g.teams: f[x], sp = timed(r, m, (lambda s: sign * g.lead(x, s) == val(m.group(1))) if m.group(1) else (lambda s: sorted(s[1:]) == sorted((int(m.group(2)), int(m.group(3)))) and g.lead(x, s) * sign > 0))
-    v, why = either(r, k, f.get) if k in f else (DUNNO, "no team"); put(r, m, v, f"{m.group(0)} {why}", sp)
+    v, why = either(r, k, f.get) if k in f else (DUNNO, "no team"); put(r, m, v, f"{m.group(0)} {why}", sp); r.margin.append((m.start(), k, sign * (val(m.group(1)) if m.group(1) else int(m.group(2)) - int(m.group(3)))))
 
 
 @rule(rf"\b(no|\d+) lead changes?(?: and (no|\d+) ties?)?(?: after \d+:\d+ left in the fourth| in the last (\d+) minutes)?", sports=("nba",))
@@ -1094,6 +1107,15 @@ def without2(r, m):
     put(r, m, all(not g.t["players"][g.names[i]]["played"] for i in ids) if ids else DUNNO, "did not play")
 
 
+@rule(rf"\b(?:turned|turning|stretched|pushed|grew|cut) an? (?:(\d+)-(\d+)|{N0}-point) (lead|deficit) (?:into|to)\b")
+def turned(r, m):
+    """"A 14-0 run turned a 125-91 lead into a rout": that was the score when the run began, not when it ended."""
+    g = r.g; n = re.search(r"(\d+)-0", r.s[:m.start()])
+    if not m.group(1) or not n: put(r, m, DUNNO, "from what"); return
+    a, b = sorted((int(m.group(1)), int(m.group(2)))); st = [x for x in streaks(g) if x[1] == int(n.group(1))]
+    ok = any(sorted(next((s[1:] for s in reversed(g.steps) if s[0] < x[2]), (0, 0))) == [a, b] for x in st); put(r, m, ok, "score when the run began")
+
+
 # "scored", "led with": the verb of a line already read
 @rule(r"\b(?:scored|scoring|hit|led|finished with|grabbed|had)\b(?= *(?:the way )?(?:with )?(?:a triple-double with |a double-double with )?)")
 def verb(r, m):
@@ -1127,7 +1149,8 @@ def then(r, m):
 
 
 # ---------- what must not be left standing ----------
-SAFE = re.compile(r"(?:Game of the Night|(?:The|Today's) Fine Print|See |Open (?:it|the graphic)[^.]*|The graphic (?:shows|tracks)[^.]*|5-on-5|NBA Cup final)", re.I)
+NOW = r"(?:(?!first|second|third|fourth|early|late|peak|low|fell|fall|drop|\d|⟨P)[^.])*"      # a pointer to the graphic may not carry a claim of its own
+SAFE = re.compile(rf"(?:Game of the Night|(?:The|Today's) Fine Print|See |Open (?:it|the graphic){NOW}|The graphic (?:shows|tracks){NOW}|5-on-5|NBA Cup final)", re.I)
 RISK = re.compile(r"\d|⟨\?⟩|\b(?:" + "|".join(w for w in WORDS if w not in ("one", "once")) + r"|half|double|triple|most|least|best|worst|biggest|largest|highest|lowest|longest|fewest|more|fewer|less|better|worse|only|never|always|every|all|both|none|no|without|"
                   r"first|last|next|then|after|before|until|again|since|later|early|late|tied|ties|tie|led|leads?|trail\w*|ahead|behind|down|up|won|wins?|lost|loss|beat|scor\w+|goals?|straight|row|streak|run|runs|comeback|rall\w+|answered|"
                   r"winner|winning|overtime|shootout|empty|power|shorthanded|shut\w*|stopp\w+|sav\w+|miss\w+|block\w*|stole|steals?|stolen|turnovers?|rebound\w*|assist\w*|threes?|dunk|layup|free throws?|"
@@ -1146,8 +1169,29 @@ def read(s, g, ctx):
             f(r, m)
     left = "".join(" " if u else c for c, u in zip(s, r.used)); bare = re.sub(r"⟨[TP]:\w+⟩", " ", left)
     rest = sorted({m.group(0).lower() for m in RISK.finditer(bare)})
-    people = len(re.findall(WHO, s)) and not r.found
+    people = len(re.findall(WHO, s)) and not r.found; cross(r)
     return r, rest, people
+
+
+def cross(r):
+    """What the pieces say together: a player with the wrong team, a team against itself, a deficit paired with a chance from another moment."""
+    g, s = r.g, r.s; of = lambda i: g.t["players"][g.names[int(i)]]["team"]; bad = lambda why: r.found.append((NO, why, ""))
+    for m in re.finditer(rf"{TEAM}(?:'s?| goalie| goaltender| guard| forward| center| rookie| star| captain| quarterback)+ (?:goalie |goaltender |guard |forward |center |rookie |star |captain |quarterback )?{WHO}", s):
+        if of(m.group(2)) != m.group(1): bad(f"{g.names[int(m.group(2))]} plays for {of(m.group(2))}")
+    for m in re.finditer(rf"{WHO}(?:(?!⟨|;|\. ).)*? for (?:the )?{TEAM}", s):
+        if of(m.group(1)) != m.group(2): bad(f"{g.names[int(m.group(1))]} plays for {of(m.group(1))}")
+    for m in re.finditer(rf"\b(?:outshot|outscored|beat|beating|defeated|against|win over|victory over|\d to|\d over|(?:chances|shots|goals?|rebounds|time) (?:to|than)) (?:the )?{TEAM}", s):
+        k = r.subject(m.start())[0]
+        if k == m.group(1): bad(f"{k} against itself")
+    for m in re.finditer(rf"{TEAM} (?:never cut|got within|got no closer|cut it to|never got)", s):
+        if m.group(1) != g.lose: bad("the winner can't be the one catching up")
+    for a, k, p, left in r.pct:
+        t = (g.span(p)[1] if p <= g.n else g.n * g.L + g.otl) - (left or 0)
+        for b, k2, n in r.margin:
+            lo, hi = sorted((a, b)); own = window(r, b, b + 1)
+            if k2 is None or re.search(r"\bthen\b|\bbefore\b|\bafter\b|\blater\b|\bstill\b|;", s[lo:hi]) or (own and own[2] and not own[0] - 5 <= t <= own[1] + 5): continue
+            now = {g.lead(k2, x) for x in g.at(t)}
+            if n not in now: r.found.append((DUNNO, f"the {k} chance was at {t:.0f}s, when {k2} was {sorted(now)}, not {n}", ""))
 
 
 def in_tag(s, i):

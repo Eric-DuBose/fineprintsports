@@ -149,10 +149,7 @@ def mini(t, lt, c):
         s += f'<line x1="{PL}" x2="{qx(1200)}" y1="{y:.1f}" y2="{y:.1f}" stroke="{INK if n == 0 else "#D9D2C4"}" stroke-width="{2 if n == 0 else 1.5}"/><text x="{PL - 6}" y="{y + 5:.1f}" font-size="16" fill="#4A4239" text-anchor="end">{n * tick:.1f}</text>'
     s += "".join(f'<text x="{qx(60 * q):.1f}" y="{PH - 23}" font-size="16" fill="#4A4239" text-anchor="middle">{q}</text>' for q in (0, 5, 10, 15, 20))
     s += f'<text x="{(PL + qx(1200)) / 2:.1f}" y="{PH - 5}" font-size="16" fill="#4A4239" text-anchor="middle">Minutes played</text>'
-    s += line(z, INK, 3.5, DOT) + line(a, c, 3.5)
-    s += "".join(f'<circle cx="{qx(q):.1f}" cy="{qy(v):.1f}" r="4.5" fill="{c}"/>' for q, v in a[2:-1:2])      # one dot per shot, so the steps read
-    for q, v in ga:
-        s += f'<circle cx="{qx(q):.1f}" cy="{qy(v):.1f}" r="7" fill="#F4EFE6" stroke="{c}" stroke-width="4"/><text x="{min(max(qx(q), PL + 18), PW - 20):.1f}" y="{max(qy(v) - 13, 14):.1f}" font-size="16" font-weight="700" fill="{c}" text-anchor="middle">Goal</text>'
+    s += line(z, INK, 3.5, DOT) + line(a, c, 5)      # lines only: no shot or goal markers (Eric)
     return f'<svg width="{PW}" height="{PH}">{s}</svg>'
 
 
@@ -168,7 +165,7 @@ row4 = lambda title, t, p, c, first="", then="", now_="": f'<tr class="sec {firs
 yl = '<div class="yl">xG added up, shot by shot</div>'
 b = head("v4") + (f'<div class="two"><div><div class="lab" style="color:{cm}">{name[0]} chances (xGF)</div>{yl}{mini(ME, ME, cm)}</div><div><div class="lab" style="color:{co}">Chances against (xGA)</div>{yl}{mini(OPP, LAST, co)}</div></div>'
     f'<div class="key"><span>{dash(cm, 5)}{dash(co, 5)}Tonight at {C["opp_place"]}</span><span>{dash(INK, 4, DOT)}Saturday at {C["last_place"]}</span></div>'
-    + f'<table><tr><th></th><th>{C["last_short"] if over else C["last_same"]}</th><th class="n">Tonight</th></tr>'
+    + f'<table><tr><th></th><th>{C["last_short"] if over else C["last_same"]}</th><th class="n">{"Tonight’s 1st" if over else "Tonight"}</th></tr>'
     + row4(f"{name[0]}", ME, prev[ME], cm, "first") + row4("Against them", OPP, prev["opp"], co, then=C["last_place"], now_=C["opp_place"]) + '</table>')
 P.append(shell("hockey", b, eyebrow=eb, source=C.get("note", "Data: NHL. Fine Print model."), size=SIZE, css=CSS4))
 out.mkdir(parents=True, exist_ok=True)

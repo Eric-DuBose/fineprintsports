@@ -19,10 +19,19 @@ import card_check, claim_check as C, claim_past_games as P, fact_lock  # noqa: E
 STORY = {"nba": "nba/stories/{}.json", "nhl": "nhl/game/stories/{}.json", "nfl": "nfl/stories/{}.json"}
 CMD = {"nba": ["nba/recap.py", "{}", "--cards"], "nhl": ["nhl/game/recap.py", "{}", "--cards"], "nfl": ["nfl/recap.py", "{}"]}
 CARDS = {"nba": "nba/raw/cards/{}.json", "nhl": "nhl/game/drafts/recap_{}_cards.json", "nfl": "nfl/raw/facts/{}_cards.json"}
+ALWAYS = {"2026_15_NE_KC"}   # past misses this test must keep covering: receiving yards after a lateral
 CUP = {"401909456"}      # the NBA Cup final is left out of the season tables (nba/cup.py), so its recap can't be drawn again from them
 
 
-def games(sport): return {g: (t, f, a) for s, g, _, a, t, f in P.games() if s == sport and g not in CUP}
+def drawable(sport):
+    """NBA: a game is in the season tables from the morning after; until then its recap can't be drawn from them."""
+    if sport != "nba": return lambda g: True
+    import csv; t = {r["game_id"] for r in csv.DictReader(open(ROOT / "nba/data/games.csv"))}; return lambda g: g in t
+
+
+def games(sport):
+    ok = drawable(sport)
+    return {g: (t, f, a) for s, g, _, a, t, f in P.games() if s == sport and g not in CUP and ok(g)}
 
 
 def hard(all_):
@@ -30,7 +39,7 @@ def hard(all_):
     G = {g: C.Game(t, f) for g, (t, f, _) in all_.items()}; gap = lambda g: abs(g.score[g.home] - g.score[g.away]); tot = lambda g: sum(g.score.values())
     down = lambda g: max(-g.lead(g.win, s) for s in g.steps); ids = sorted(G); pick = []
     for take in ([i for i in ids if G[i].t["so"]][-1:], [i for i in ids if G[i].t["ot"]][-1:], [min(ids, key=lambda i: gap(G[i]))], [max(ids, key=lambda i: gap(G[i]))],
-                 [max(ids, key=lambda i: tot(G[i]))], [min(ids, key=lambda i: tot(G[i]))], [max(ids, key=lambda i: down(G[i]))], ids[-2:]): pick += [i for i in take if i not in pick]
+                 [max(ids, key=lambda i: tot(G[i]))], [min(ids, key=lambda i: tot(G[i]))], [max(ids, key=lambda i: down(G[i]))], ids[-2:], [i for i in ids if i in ALWAYS]): pick += [i for i in take if i not in pick]
     return pick
 
 

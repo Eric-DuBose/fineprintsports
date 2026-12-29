@@ -11,7 +11,7 @@ STORY = json.loads((ROOT / f"stories/{GID}.json").read_text()) if (ROOT / f"stor
 
 # ---------------------------------------------------------------- data
 cache = ROOT / "data/pbp_2026_merged.pkl"
-if not cache.exists() or cache.stat().st_mtime < (ROOT / "data/pbp_2026_house.pkl").stat().st_mtime:
+if not cache.exists() or cache.stat().st_mtime < max(_os.path.getmtime(f) for f in (ROOT / "data/pbp_2026_house.pkl", __file__)):   # new data, or new columns asked for here
     h = pd.read_pickle(ROOT / "data/pbp_2026_house.pkl")
     extra = ["passer_player_id", "rusher_player_id", "receiver_player_id", "interception_player_id", "sack_player_id",
              "half_sack_1_player_id", "half_sack_2_player_id", "solo_tackle_1_player_id", "solo_tackle_2_player_id",
@@ -20,7 +20,8 @@ if not cache.exists() or cache.stat().st_mtime < (ROOT / "data/pbp_2026_house.pk
              "third_down_converted", "third_down_failed", "fumble_recovery_1_team", "stadium", "fumbled_1_player_name", "fumbled_1_team",
              "kicker_player_id", "punter_player_id", "punt_returner_player_id", "kickoff_returner_player_id", "fumbled_1_player_id",
              "solo_tackle_1_team", "solo_tackle_2_team", "assist_tackle_1_team", "assist_tackle_2_team", "tackle_with_assist_1_team",
-             "tackle_with_assist_2_team", "forced_fumble_player_1_team", "forced_fumble_player_1_player_id", "fumble_recovery_1_player_id"]
+             "tackle_with_assist_2_team", "forced_fumble_player_1_team", "forced_fumble_player_1_player_id", "fumble_recovery_1_player_id",
+             "td_player_id", "lateral_receiver_player_id", "lateral_receiving_yards", "lateral_rusher_player_id", "lateral_rushing_yards"]
     f = pd.read_csv(ROOT / "raw/pbp_2026.csv.gz", low_memory=False, usecols=["game_id", "play_id"] + extra)
     h = h.drop(columns=[c for c in extra if c in h.columns]).merge(f, on=["game_id", "play_id"], how="left")
     h.to_pickle(cache)
@@ -439,6 +440,14 @@ PLY[["epa", "wpa", "epa_c", "st_epa", "st_wpa"]] = PLY[["epa", "wpa", "epa_c", "
 PLY["imp"] = CR.impact(PLY, CB)
 
 # ================================================================ BOX STATS per player
+def lateral(g_, pid, kind):
+    """Yards and touchdowns after a lateral, which the official box score gives to the player who took it (no catch, target or carry). Stevenson's
+    10 yards and Montgomery's 4 went out missing (Dec 2026). `kind`: receiv or rush."""
+    x = g_[g_[f"lateral_{kind}er_player_id"].notna() & (g_.touchdown == 1)]; own = "receiver_player_id" if kind == "receiv" else "rusher_player_id"
+    mine = g_[g_[f"lateral_{kind}er_player_id"] == pid]
+    return int(mine[f"lateral_{kind}ing_yards"].fillna(0).sum()), int((mine.td_player_id == pid).sum()), int(((x[own] == pid) & (x.td_player_id != pid)).sum())
+
+
 def box(pid):
     o = {}
     g_ = g[g.two_point_attempt != 1]   # a two-point try is not an official attempt, catch or yard
@@ -448,8 +457,12 @@ def box(pid):
         o["pass"] = (int(allp.complete_pass.sum()), att, int(allp.passing_yards.fillna(0).sum()), int(allp.pass_touchdown.sum()), int(allp.interception.sum()), int(allp.sack.sum()))
     ru = g_[g_.rusher_player_id == pid]   # kneels count, as in the official box score
     if len(ru): o["rush"] = (int(ru.rush_attempt.sum()), int(ru.rushing_yards.fillna(0).sum()), int(ru.rush_touchdown.sum()))
+    y, td, gave = lateral(g_, pid, "rush"); r_ = o.get("rush", (0, 0, 0))
+    if y or td or gave: o["rush"] = (r_[0], r_[1] + y, r_[2] + td - gave)
     rc = g_[(g_.receiver_player_id == pid) & (g_.pass_attempt == 1)]
     if len(rc): o["rec"] = (int(rc.complete_pass.sum()), len(rc), int(rc.receiving_yards.fillna(0).sum()), int(rc.pass_touchdown.sum()))
+    y, td, gave = lateral(g_, pid, "receiv"); r_ = o.get("rec", (0, 0, 0, 0))
+    if y or td or gave: o["rec"] = (r_[0], r_[1], r_[2] + y, r_[3] + td - gave)
     fl = g_[(g_.fumble_lost == 1) & (g_.fumbled_1_player_id == pid)]
     if len(fl): o["fum"] = len(fl)
     return o

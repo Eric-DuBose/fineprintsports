@@ -59,3 +59,12 @@ def test_expected_total_inputs():
     assert np.isfinite(first).all()
     hot = A.copy(); hot.loc[u.index, ["home_score", "away_score"]] = 70.0   # a game's own result never enters its total
     assert S.expected_totals(hot, 2026, d, u) == pytest.approx([base, dome, backup])
+
+
+def test_the_copy_editor_is_told_how_a_pick_equal_to_the_line_is_graded():
+    """It held the Week 16 Scorecard for a 4-8 it wanted to read 4-8-4 (Dec 29 2026). Entries over 400 characters never reach it."""
+    import json, pathlib, sys
+    root = pathlib.Path(__file__).resolve().parent.parent; sys.path[:0] = [str(root / "nfl"), str(root / "social")]
+    import copyedit, scorecard_post as S
+    f = {"no_side": {"model": 4, "eric": 0}}; f["spread_rule"] = S.spread_rule(f)
+    assert "model 4, Eric 0" in copyedit.compact(f)["spread_rule"]

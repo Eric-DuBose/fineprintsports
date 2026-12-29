@@ -215,10 +215,12 @@ jobs:
         # Eric's rule (Dec 28 2026): when several games end in the same window, their recaps go out 5 minutes apart, not one per
         # 15-minute clock run. One recap per run keeps every X sign-in on a fresh job, so this starts the next run 3 minutes
         # after a post; that run needs about 2 more to check for new finals and sign in.
-        if: success() && steps.n.outputs.game != '' && vars.POST_MODE == 'live'
+        if: always() && steps.n.outputs.game != '' && vars.POST_MODE == 'live'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          # a recap that was held must not keep the ones behind it waiting; any other failure (X down, say) waits for the clock
+          if [ "${{ job.status }}" != success ] && ! ls graphics/posted/held/*${{ steps.n.outputs.game }}* > /dev/null 2>&1; then exit 0; fi
           N=$(python nba/live.py next-post)
           if [ -n "$N" ] && [ "${N% *}" != "${{ steps.n.outputs.game }}" ]; then   # never the game this run just tried: no loops
             sleep 180

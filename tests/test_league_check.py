@@ -103,6 +103,8 @@ def test_every_way_to_post_goes_through_the_check():
 def test_holes_the_desks_found():
     assert "the league says 7:00 PM" in L.tonight([page("TBL", "CAR", t="7:00 AM"), GOOD[1]], BOARD)[0]            # AM against PM
     assert L.tonight([page("TBL", "CAR", t="7:00 PM"), GOOD[1]], BOARD) == []
+    early = L.parse_board("nhl", dict(events=[ev("TB", "CAR", ga="Andrei Vasilevskiy", at="2026-12-28T13:00Z"), ev("NSH", "FLA")]))
+    assert "the league says 8:00 AM" in L.tonight([page("TBL", "CAR", t="8:00"), GOOD[1]], early)[0]             # a morning game our page would print as PM
     out = L.tonight([page("TBL", "CAR", goalie="Not announced"), GOOD[1]], BOARD)                                    # the league has a starter, we name none
     assert "we name no goalie for TBL, the published starter is Andrei Vasilevskiy" in out[0]
     assert "at" in L.said(["Florida (22-11-5) at Nashville (20-10-8), 7:00 ET"], BOARD)[0]                           # records between the names

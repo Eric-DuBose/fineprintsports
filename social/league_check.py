@@ -129,7 +129,7 @@ def pregame(g, time=None, records=None, goalies=None, moved=False):
     """A game not played yet: start time, records going in, expected goalies. `moved`: it already started, so records may include it."""
     out, tag = [], f"{g['away']} at {g['home']}: "
     c = clock(time)
-    if c and not g["tbd"] and (c[0] != g["start"].strftime("%-I:%M") or (c[1] and c[1] != g["start"].strftime("%p")[0])):
+    if c and not g["tbd"] and (c[0] != g["start"].strftime("%-I:%M") or (c[1] or "P") != g["start"].strftime("%p")[0]):   # our pages print PM unless they say AM
         out.append(f"{tag}we say {c[0]}{' ' + c[1] + 'M' if c[1] else ''}, the league says {g['start']:%-I:%M %p} ET")
     for t, r in (records or {}).items():
         real = g["record"].get(t)
@@ -276,7 +276,8 @@ def problems(kind, date, stem, cap, texts=()):
         return bad + (pregame(g, (F.get("listing") or {}).get("time"), {t: T[t].get("record") for t in T}, {t: x["name"] for t, x in (F.get("goalies") or {}).items() if x},
                               moved=g["live"]) if g and not bad else []) + said(texts, real)
     if kind == "preview-words":   # replay only: a posted NHL preview keeps its words and matchup, not its facts file
-        real = board("nhl", date); a, h = re.split(r"\s*@\s*|\s+at\s+", cap["game"])[:2]; return matchup(a, h, real)[1] + said(texts, real)
+        real = board("nhl", date); ah = re.split(r"\s*@\s*|\s+at\s+", str(cap.get("game")))
+        return (matchup(ah[0], ah[1], real)[1] if len(ah) == 2 else []) + said(texts, real)
     if sport == "nfl":            # weekly graphics and cards: whatever the caption file's "league" block states, plus the words
         real = [g for d in range(-1, 7) for g in board("nfl", dt.date.fromisoformat(date) + dt.timedelta(days=d))]
         return block("nfl", cap.get("league") or {}, real) + said(texts, real)
@@ -367,6 +368,8 @@ def gate(kind, date, label, png, cap, texts):
         sys.exit(f"[league-check] {label}: {e}. Nothing posted; the next run tries again.")
     except Exception as e:  # noqa: BLE001
         bad = [f"the check itself broke ({type(e).__name__}: {str(e)[:120]}), so this post was not checked"]
+    if bad and all("is not final in the league feed yet" in b for b in bad):   # the league's feed is a minute behind ours: wait, no hold, no alarm
+        sys.exit(f"[league-check] {label}: {'; '.join(bad)}. Nothing posted; the next run tries again.")
     if bad:
         r = held.record(label, png) or {}
         if r.get("release") and sorted(r.get("problems") or []) == sorted(f"league check: {b}" for b in bad):
@@ -409,6 +412,8 @@ def replay(days):
     n = 0
     for day in days:
         for kind, d, label, cap, texts in published(day):
+            if kind.endswith("standings") and day < str(dt.datetime.now(ET).date()):
+                print(f"skip  {day} {kind:13} {label}: the league's table is today's, an earlier day can't be read back"); continue
             try: bad = problems(kind, d, label, cap, texts)
             except Unreachable as e: bad = [f"COULD NOT CHECK: {e}"]
             except Exception as e: bad = [f"CHECK BROKE: {type(e).__name__}: {e}"]  # noqa: BLE001

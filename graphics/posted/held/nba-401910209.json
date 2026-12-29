@@ -1,0 +1,9 @@
+{
+  "label": "nba-401910209",
+  "png": "NBA Recap GS at PHX.png",
+  "sha": "7e7d5392e733e9576ac3320d4e7aa72148cb5c20a98bc319d75f071adfee3cb1",
+  "problems": [
+    "The deck says \"Suns trailed 5 with 11:36 left in the second, then led for 42 of 48 minutes.\" This is impossible: only 35:36 of game time remained after 11:36 left in the second. The 42 minutes is the full-game total."
+  ],
+  "held_at": "2026-12-29T04:47:38.798687+00:00"
+}

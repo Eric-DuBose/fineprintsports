@@ -2,6 +2,7 @@
 
     python3 nhl/lookin/lookin.py live            every game in progress right now
     python3 nhl/lookin/lookin.py TBL MIN         tonight's game for each team named
+    python3 nhl/lookin/lookin.py TBL --data      numbers only, no cards (fastest)
     python3 nhl/lookin/lookin.py 2026020590      a game id (works after the game too)
 
 Runs in GitHub Actions (the cloud workspace can't reach NHL hosts): .github/workflows/nhl-lookin.yml. Posts nothing.
@@ -108,7 +109,7 @@ def build(game_id, pbp, shifts_h, shifts_v, m):
         return dict(names=[last(p) for p in pids], first=[ros[p]["firstName"]["default"] for p in pids], pos=[pos[p] for p in pids],
                     toi=len(on & five), xgf=v(True, 3), xga=v(False, 3), gf=v(True, 4), ga=v(False, 4))
 
-    num = lambda v: None if pd.isna(v) else float(v)
+    num = lambda v: None if v in ("", None) or pd.isna(v) else float(v)
     shots = [dict(period=int(r.period), sec=int(r.sec), team=A["abbrev"] if r.team_id == aid else H["abbrev"], type=r.type, shot_type=r.shot_type,
                   who=last(int(r.p1)) if r.p1 in ros else "", xg=round(float(r.xg), 4), goal=int(r.goal), depth=num(r.depth), lat=num(r.lat), empty_net=bool(r.empty_net),
                   own_sk=int(r.own_sk), opp_sk=int(r.opp_sk), rush=int(r.rush), rebound=int(r.rebound), goalie=last(int(r.goalie_id)) if r.goalie_id in ros else "")
@@ -240,6 +241,8 @@ def cards(facts, ab, outdir):
 
 
 def main(args):
+    quick = "--data" in args      # numbers only, no cards: the fastest refresh
+    args = [a for a in args if a != "--data"]
     ids = game_ids(args)
     if not ids: print("No games match", args or ["live"]); return
     m = model()
@@ -251,7 +254,7 @@ def main(args):
         ev = {k: facts.pop(k) for k in ("shots", "events")}
         (d / "facts.json").write_text(json.dumps(facts, indent=1))
         (d / "events.json").write_text(json.dumps(ev))      # every scored shot and event, for one-off story graphics
-        for ab in (facts["away"], facts["home"]): cards(facts, ab, d)
+        for ab in () if quick else (facts["away"], facts["home"]): cards(facts, ab, d)
         print(gid, facts["through"])
 
 

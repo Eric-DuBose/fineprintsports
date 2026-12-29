@@ -29,5 +29,9 @@
         "verdict": "pass"
       }
     }
+  },
+  "removed": {
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5rpapoerl2v": "2026-12-29T08:10:27.949663+00:00",
+    "https://x.com/i/status/2137751098308055325": "2026-12-29T08:10:27.949663+00:00"
   }
 }

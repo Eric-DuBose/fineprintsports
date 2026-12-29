@@ -450,6 +450,10 @@ game_id,date,home_id,home,home_name,home_nick,home_color,home_alt,home_score,hom
 401910204,2026-12-28T01:30,9,GS,Golden State Warriors,Warriors,fdb927,1d428a,105,16-16,33|22|20|30,16,MIN,Minnesota Timberwolves,Timberwolves,266092,79bc43,104,21-12,16|32|31|25
 401910205,2026-12-28T02:00,12,LAC,LA Clippers,Clippers,12173f,c8102e,117,6-25,30|28|27|32,20,PHI,Philadelphia 76ers,76ers,1d428a,e01234,119,21-11,34|27|28|30
 401910206,2026-12-28T02:00,13,LAL,Los Angeles Lakers,Lakers,552583,fdb927,110,24-8,25|24|36|25,29,MEM,Memphis Grizzlies,Grizzlies,5d76a9,12173f,98,22-12,30|27|16|25
+401910207,2026-12-29T00:30,28,TOR,Toronto Raptors,Raptors,d91244,000000,108,13-19,27|28|31|22,3,NO,New Orleans Pelicans,Pelicans,0a2240,b4975a,95,8-26,26|26|17|26
+401910208,2026-12-29T01:00,2,BOS,Boston Celtics,Celtics,008348,ffffff,134,24-8,31|29|35|39,5,CLE,Cleveland Cavaliers,Cavaliers,860038,bc945c,120,15-18,26|30|37|27
+401910209,2026-12-29T02:00,21,PHX,Phoenix Suns,Suns,29127a,e56020,110,16-16,21|39|31|19,9,GS,Golden State Warriors,Warriors,fdb927,1d428a,107,16-17,26|21|33|27
+401910210,2026-12-29T03:30,7,DEN,Denver Nuggets,Nuggets,0e2240,fec524,101,18-13,22|27|24|28,16,MIN,Minnesota Timberwolves,Timberwolves,266092,79bc43,113,22-12,31|37|18|27
 401937079,2026-12-09T00:00,1,ATL,Atlanta Hawks,Hawks,c8102e,fdb927,97,14-9,23|22|38|14,2,BOS,Boston Celtics,Celtics,008348,ffffff,111,16-8,32|30|27|22
 401937080,2026-12-09T02:30,29,MEM,Memphis Grizzlies,Grizzlies,5d76a9,12173f,91,16-9,19|30|21|21,24,SA,San Antonio Spurs,Spurs,000000,c4ced4,109,20-5,28|34|26|21
 401937096,2026-12-06T20:30,10,HOU,Houston Rockets,Rockets,ce0e2d,000000,121,18-5,31|41|22|27,21,PHX,Phoenix Suns,Suns,29127a,e56020,110,10-12,25|26|26|33

@@ -78,8 +78,9 @@ def cards(R):
     svg, zs = court(R, W, L)
     keep = [i for i in range(len(ZONES)) if i != 4 or zs[W][4][1] + zs[L][4][1]]   # the no-spot row only in a game that needs it
     zones, zs = [ZONES[i] for i in keep], {t: [z[i] for i in keep] for t, z in zs.items()}
-    cell = lambda t, z: f'<td style="text-align:right;color:{COL[t]};font-size:22px;font-weight:800">{z[2]}</td><td style="text-align:right;font-weight:600;font-size:17px;width:92px">{z[0]} of {z[1]}</td>'
-    rows = "".join(f"<tr><td>{lab}</td>{cell(W, zs[W][i])}{cell(L, zs[L][i])}</tr>" for i, lab in enumerate(zones))
+    taken = lambda t, i, z: f"{z[0]} of {z[1]}" if R["TRIES_OK"][t] or zones[i] == "Free throws" else f"{z[0]}"
+    cell = lambda t, i: f'<td style="text-align:right;color:{COL[t]};font-size:22px;font-weight:800">{zs[t][i][2]}</td><td style="text-align:right;font-weight:600;font-size:17px;width:92px">{taken(t, i, zs[t][i])}</td>'
+    rows = "".join(f"<tr><td>{lab}</td>{cell(W, i)}{cell(L, i)}</tr>" for i, lab in enumerate(zones))
     out.append(("points", mk(
         f'{head}<div class="sec f">Where the points came from<i>darker = more points</i></div><div style="display:flex;justify-content:space-between;margin:3px 14px">{team("nba", W, NICK[W], COL[W], 21)}{team("nba", L, NICK[L], COL[L], 21)}</div>{svg}'
         f'<table class="sch" style="flex:1;margin-top:6px"><tr><td></td><td colspan="2" style="text-align:right;color:{COL[W]}">{NICK[W]}</td><td colspan="2" style="text-align:right;color:{COL[L]}">{NICK[L]}</td></tr>{rows}</table>',
@@ -99,7 +100,7 @@ def cards(R):
         f"{final}. The four biggest swings, with the {NICK[W]} win chance before and after: " + "; ".join(said) + "."))
 
     E = R["EXP"]; swing = f'<b>{abs(R["luck_g"]):.0f}-point</b> shooting swing to the {NICK[W] if R["luck_g"] > 0 else NICK[L]}, {R["luck_txt"]}.'
-    rows = "".join(f'<tr><td style="color:{COL[t]}"><b>{NICK[t]}</b></td><td><b>{E[t]["xpts"]:.0f}</b></td><td><b>{SC[t]}</b></td><td>{100 * E[t]["fg"]:.0f}%</td><td>{100 * E[t]["xfg"]:.0f}%</td></tr>' for t in (W, L))
+    rows = "".join(f'<tr><td style="color:{COL[t]}"><b>{NICK[t]}</b></td><td><b>{E[t]["xpts"]:.0f}</b></td><td><b>{SC[t]}</b></td><td>{100 * R["FG"][t]:.0f}%</td><td>{100 * E[t]["xfg"]:.0f}%</td></tr>' for t in (W, L))
     out.append(("deserved", mk(
         f'{head}<div class="sec">Deserved to win</div><div class="tm" style="gap:14px;margin:6px 0">' + (f'<span class="big" style="font-size:60px">{big}</span>' if big else "")
         + f'<span class="p" style="white-space:normal">{sub.replace(" · Final", "<br>Final")}</span></div>{R["replay_curve"](488, 210)}'

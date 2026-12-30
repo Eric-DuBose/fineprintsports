@@ -40,6 +40,12 @@ turnovers (own giveaways plus the other team's takeaways), expected goals, then 
 clock and at each period's end, and check score, shots, blocks and turnovers against api-web.nhle.com/v1/gamecenter/<id>/right-rail before sending.
 `--adjust` restates the past xG and shots for tonight's opponent (M-036, in test): only when Eric asks for it.
 
+Head-to-head card (G-113; Eric, Dec 29 2026: "I love it"), any NHL game, live or finished, one team against the other: on call, whenever he names a
+game or asks for "all games". Run the "NHL head-to-head cards" Action with games="all", "live", teams ("CAR TBL") or game ids, plus a date for a past day
+("all 2026-12-28"). About 2 minutes. Cards come back finished on the versus-output branch, versus/<game_id>/<away>-<home>.png. Read the run's log for
+CHECK lines, compare score, shots, blocks and turnovers with the league's team stats, look at each card, then send. Tell him when a card already
+sent changes, because the NHL revises shots. Layout is locked: home team on the right, lines in team colors, no difference column, no xG gap row.
+
 Player evaluations (Eric, Dec 12 and Dec 17 2026): on call only. When Eric names an NHL player, hand it to the Analyst,
 who follows docs/players/DEEP-DIVE-TEMPLATE.md. Never scheduled, never posted; Eric reviews and publishes.
 

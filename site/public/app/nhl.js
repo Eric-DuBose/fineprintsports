@@ -5,6 +5,8 @@ import {
   mount, fail, bindSeg, dayStrip, scrollStripToEnd, empty, numGrid,
 } from "./core.js";
 import { renderGame } from "./nhl-game.js";
+import { liveGame, scores } from "./nhl-live.js";
+import { follow } from "./live-feed.js";
 import { teamExtras, views as deep } from "./nhl-deep.js";
 
 const S = "nhl";
@@ -42,7 +44,7 @@ function card(g) {
   const ca = inkOf(g.away, g), ch = inkOf(g.home, g);
   if (!g.final) {
     const f = g.pick_home != null ? (g.pick_home >= 0.5 ? g.home : g.away) : null;
-    return `<a class="card" href="${g.preview ? href.preview(g.id) : href.team(g.home)}"><div class="lg2"><span>${esc(etTime(g.start))}</span><span>${g.preview ? "PREVIEW" : "UPCOMING"}</span></div>
+    return `<a class="card" href="${g.preview ? href.preview(g.id) : LIVE_ON && IX && g.date === IX.today ? href.game(g.id) : href.team(g.home)}"><div class="lg2"><span>${esc(etTime(g.start))}</span><span>${g.preview ? "PREVIEW" : "UPCOMING"}</span></div>
       <div class="tr">${lg(g.away)}${tn(g.away, g)}<span></span></div><div class="tr">${lg(g.home)}${tn(g.home, g)}<span></span></div>
       ${f ? `<p>Modeled winner: <b style="color:${inkOf(f, g)}">${esc(place(f))} ${pc(Math.max(g.pick_home, 1 - g.pick_home))}</b></p>` : ""}</a>`;
   }
@@ -57,41 +59,24 @@ function card(g) {
     ${pW ? `<span>Pregame: <b style="color:${inkOf(pW, g)}">${esc(place(pW))} ${pc(Math.max(g.pre_home, 1 - g.pre_home))}</b></span>` : ""}</div>
     ${g.verdict ? `<p>${esc(g.verdict)}</p>` : ""}</a>`;
 }
-/* Live scores: the NHL's public score feed, read in the browser. Off (LIVE_ON) because the feed sends no
-   Access-Control-Allow-Origin header (checked from CI, Dec 23 2026), so browsers block the read. Turning it on needs a
-   same-origin relay on the host, which is Eric's call (docs/data/SOURCES.md). Until then, and whenever the read fails,
-   the page keeps the scores from the last site build and says when that was. */
-const LIVE_ON = false;
-const LIVE_URL = (d) => `https://api-web.nhle.com/v1/score/${d}`;
-let LIVE = null, liveAt = null, liveTimer = null;
-async function fetchLive(d) {
-  try {
-    const r = await fetch(LIVE_URL(d), { cache: "no-store" });
-    if (!r.ok) throw new Error(r.status);
-    const J = await r.json();
-    LIVE = new Map((J.games || []).map((g) => [String(g.id), g])); liveAt = new Date();
-    return true;
-  } catch (e) { LIVE = null; return false; }
-}
-const liveOf = (g) => (LIVE ? LIVE.get(String(g.id)) : null);
-const liveState = (L) => (["LIVE", "CRIT"].includes(L.gameState) ? "live" : ["FINAL", "OFF"].includes(L.gameState) ? "final" : "pre");
-function liveLine(L) {
-  const pd = L.periodDescriptor || {}, n = pd.number || L.period;
-  const name = pd.periodType === "SO" ? "Shootout" : pd.periodType === "OT" ? (n > 4 ? `${n - 3}OT` : "OT") : ["1st", "2nd", "3rd"][n - 1] || "";
-  if (liveState(L) === "final") { const end = (L.gameOutcome && L.gameOutcome.lastPeriodType) || pd.periodType; return `FINAL${end && end !== "REG" ? " / " + esc(end) : ""}`; }
-  const c = L.clock || {};
-  return c.inIntermission ? `${name} INTERMISSION` : `LIVE · ${name} ${esc(c.timeRemaining || "")}`;
-}
+/* Live scores: the NHL's score feed, through our own relay (site/lib/live.js), which answers only signed-in visitors.
+   LIVE_ON is the one switch for live numbers on the NHL pages. When a read fails, the page keeps the last scores it had, or
+   those from the morning build, and says when that was. */
+const LIVE_ON = true;
+let LIVE = null, liveAt = null, liveMiss = false;
+const liveOf = (g) => (LIVE && !g.final ? LIVE.get(String(g.id)) : null);
+const started = (L) => L && L.st.state !== "pre";
 function liveCard(g, L) {
-  const as = L.awayTeam && L.awayTeam.score, hs = L.homeTeam && L.homeTeam.score;
-  const lead = hs > as ? "home" : as > hs ? "away" : null;
-  return `<a class="card" href="${g.preview ? href.preview(g.id) : href.team(g.home)}"><div class="lg2"><span>${esc(etTime(g.start))}</span><span>${liveLine(L)}</span></div>
-    <div class="tr${lead === "home" ? " lose" : ""}">${lg(g.away)}${tn(g.away, g)}<span class="sc">${as ?? ""}</span></div>
-    <div class="tr${lead === "away" ? " lose" : ""}">${lg(g.home)}${tn(g.home, g)}<span class="sc">${hs ?? ""}</span></div>
-    <div class="meta">${L.awayTeam && L.awayTeam.sog != null ? `<span>Shots <b>${L.awayTeam.sog}</b>-<b>${L.homeTeam.sog}</b></span>` : ""}
-    ${g.pick_home != null ? `<span>Pregame pick: <b style="color:${inkOf(g.pick_home >= 0.5 ? g.home : g.away, g)}">${esc(place(g.pick_home >= 0.5 ? g.home : g.away))} ${pc(Math.max(g.pick_home, 1 - g.pick_home))}</b></span>` : ""}</div></a>`;
+  const s = L.st, as = L.awayTeam && L.awayTeam.score, hs = L.homeTeam && L.homeTeam.score, off = s.state === "off";
+  const lead = hs > as ? "home" : as > hs ? "away" : null, on = s.state === "live" || s.state === "shootout";
+  return `<a class="card" href="${href.game(g.id)}"><div class="lg2"><span>${esc(etTime(g.start))}</span><span>${on ? "LIVE · " : ""}${esc(s.state === "final" ? s.text.toUpperCase() : s.text)}</span></div>
+    <div class="tr${lead === "home" ? " lose" : ""}">${lg(g.away)}${tn(g.away, g)}<span class="sc">${off ? "" : as ?? ""}</span></div>
+    <div class="tr${lead === "away" ? " lose" : ""}">${lg(g.home)}${tn(g.home, g)}<span class="sc">${off ? "" : hs ?? ""}</span></div>
+    <div class="meta">${!off && L.awayTeam && L.awayTeam.sog != null ? `<span>Shots <b>${L.awayTeam.sog}</b>-<b>${L.homeTeam.sog}</b></span>` : ""}
+    ${g.pick_home != null ? `<span>Pregame pick: <b style="color:${inkOf(g.pick_home >= 0.5 ? g.home : g.away, g)}">${esc(place(g.pick_home >= 0.5 ? g.home : g.away))} ${pc(Math.max(g.pick_home, 1 - g.pick_home))}</b></span>` : ""}</div>
+    ${off ? "" : `<p>${s.state === "final" ? "Final numbers, shot by shot" : "Follow it shot by shot"}</p>`}</a>`;
 }
-const cardNow = (g) => { const L = !g.final && liveOf(g); return L && liveState(L) !== "pre" ? liveCard(g, L) : card(g); };
+const cardNow = (g) => { const L = liveOf(g); return started(L) ? liveCard(g, L) : card(g); };
 const asOf = (iso) => new Date(iso).toLocaleString("en-US", { weekday: "short", hour: "numeric", minute: "2-digit", timeZone: "America/New_York" }) + " ET";
 
 async function today() {
@@ -99,6 +84,8 @@ async function today() {
   const days = IX.days;
   let d = qs("d"); if (!days.includes(d)) d = days.includes(IX.today) ? IX.today : days[days.length - 1];
   const st = { sort: "time" };
+  const noteText = () => (LIVE ? `Live scores from the NHL, as of ${asOf(liveAt)}${liveMiss ? ". The last read failed, so these may be behind" : ". They refresh every minute while games are on"}.`
+    : IX.built ? `Scores as of the last site build, ${asOf(IX.built)}.${liveMiss ? " Live scores aren't loading right now." : ""}` : "Scores as of the last site build.");
   const draw = () => {
     const gs = [...(IX.games[d] || [])];
     const up = (g) => (g.final ? (g.hs > g.as_ ? 1 - g.pre_home : g.pre_home) : -1);
@@ -113,24 +100,27 @@ async function today() {
       ${dayStrip(recent, d, href.day, (x) => `${(IX.games[x] || []).length} games`)}
       <div class="ctl">${seg("sort", [["time", "By start"], ["upset", "Biggest upsets"], ["close", "Closest on merit"]], st.sort, "Order")}
         <label class="pick">Any date <input type="date" id="dpick" min="${days[0]}" max="${days[days.length - 1]}" value="${d}"></label></div>
-      ${d === IX.today && gs.length ? `<p class="sub" id="liveNote">${LIVE ? `Live scores from the NHL's public score feed, updated ${esc(asOf(liveAt))}. Refreshes every minute while games are on.` : IX.built ? `Scores as of the last site build, ${esc(asOf(IX.built))}.${LIVE_ON ? " Live scores could not be loaded in this browser." : " The site rebuilds once a day."}` : "Scores as of the last site build."}</p>` : ""}
-      <div class="cards">${gs.map(cardNow).join("") || empty("No NHL games this day.")}</div>
+      ${d === IX.today && gs.length ? `<p class="sub" id="liveNote">${esc(noteText())}</p>` : ""}
+      <div class="cards" id="daycards">${gs.map((g) => `<div class="cardbox" data-g="${g.id}">${cardNow(g)}</div>`).join("") || empty("No NHL games this day.")}</div>
       ${note("Deserved: each team's chance to win if every unblocked shot were replayed with league-average finishing and goaltending. Pregame: the house model's win chance that morning. Full game pages exist for the most recent two weeks; earlier dates show results and the season numbers.")}`);
     scrollStripToEnd();
     bindSeg("sort", (v) => { st.sort = v; draw(); });
     $("#dpick").addEventListener("change", (e) => { if (days.includes(e.target.value)) location.href = href.day(e.target.value); });
   };
   draw();
-  if (LIVE_ON && d === IX.today && (IX.games[d] || []).some((g) => !g.final)) {
-    const tick = async () => {
-      if (document.hidden) return;
-      await fetchLive(d); draw();
-      const left = (IX.games[d] || []).some((g) => { const L = liveOf(g); return !g.final && (!L || liveState(L) !== "final"); });
-      if (!LIVE || !left) { clearInterval(liveTimer); liveTimer = null; }
-    };
-    await tick();
-    if (LIVE && !liveTimer) liveTimer = setInterval(tick, 60000);
-  }
+  const open = () => (IX.games[d] || []).filter((g) => !g.final);
+  if (!LIVE_ON || d !== IX.today || !open().length) return;
+  let miss = 0;
+  follow(async () => {
+    const first = Math.min(...open().map((g) => Date.parse(g.start))) - Date.now();
+    if (first > 15 * 60e3) return Math.min(first - 10 * 60e3, 30 * 60e3);      // nothing to read until puck drop is near
+    try { const r = await scores(d); LIVE = r.games; liveAt = r.at; miss = 0; } catch (e) { console.warn("live scores not read:", e.message); miss += 1; }
+    liveMiss = miss > 0;
+    open().forEach((g) => { const old = document.querySelector(`#daycards [data-g="${g.id}"]`), next = cardNow(g); if (old && old._html !== next) { old.innerHTML = next; old._html = next; } });
+    $("#liveNote").textContent = noteText();
+    if (miss) return Math.min(60e3 * 2 ** (miss - 1), 600e3);
+    return open().some((g) => { const L = liveOf(g); return !L || !["final", "off"].includes(L.st.state); }) ? 60e3 : 0;
+  });
 }
 
 /* ================= PREVIEWS ================= */
@@ -143,7 +133,7 @@ async function previews() {
     ${withP.map((d) => `<section class="blk"><div class="bh"><h2>${esc(longDate(d))}</h2><p>${d === IX.today ? "Today" : "As of that morning"}</p></div><div class="cards">${IX.games[d].filter((g) => g.preview).map(card).join("")}</div></section>`).join("") || empty("No previews built yet.")}`);
 }
 
-async function previewPage(id) {
+async function previewPage(id, { inLive = false } = {}) {
   const P = await get(S, `previews/${id}.json`);
   const G = (!IX || ixGame(id)?.recap) ? await tryGet(S, `games/${id}.json`) : null;
   const a = P.away, h = P.home, A = P.teams[a], H = P.teams[h], ca = P.ink[a], ch = P.ink[h];
@@ -179,6 +169,7 @@ async function previewPage(id) {
     ${Array.from({ length: N }, (_, hg) => `<tr><th style="color:${ch}">${hg}</th>${Array.from({ length: N }, (_, ag) => { const p = M[hg + "-" + ag] || 0; const c = hg > ag ? ch : ag > hg ? ca : MUT; const isTop = top[0] === hg && top[1] === ag, isAct = sc && sc[h] === hg && sc[a] === ag;
       return `<td><button type="button" class="gc${isTop ? " box" : ""}${isAct ? " act" : ""}" data-c="${hg}-${ag}" style="color:${p ? mix(c, 0.45 + 0.55 * Math.sqrt(p / mx)) : HAIR}" aria-label="${esc(nm(h))} ${hg}, ${esc(nm(a))} ${ag}: ${p ? (p * 100).toFixed(1) + "% of simulations" : "never"}">${p >= 0.0005 ? (p * 100).toFixed(1) : "·"}</button></td>`; }).join("")}</tr>`).join("")}</tbody></table></div>`;
   mount(`<p class="crumb"><a href="/nhl/previews/">Previews</a> · <a href="${href.day(P.date)}">${esc(longDate(P.date))}</a>${G ? ` · <a href="${href.game(id)}">Game page</a>` : ""}</p>
+    ${LIVE_ON && !G && !inLive && IX && ixGame(id) ? `<p class="callout"><a href="${href.game(id)}">Follow this game live</a>, shot by shot, from the opening faceoff.</p>` : ""}
     <p class="kick">${G ? "Preview as of that morning" : "Preview"} · ${esc(etTime(P.start_utc))} · ${esc(P.venue)}</p>
     <div class="score"><span>${lg(a, "lg big")}${tn(a, P, nm(a))}</span><span class="at">at</span><span>${lg(h, "lg big")}${tn(h, P, nm(h))}</span></div>
     <p class="lines">${esc(nm(a))} ${esc(A.record)}, ${A.pts} points, ${ord(A.div_rank)} in the ${esc(A.division)} · ${esc(nm(h))} ${esc(H.record)}, ${H.pts} points, ${ord(H.div_rank)} in the ${esc(H.division)}</p>
@@ -266,9 +257,11 @@ async function games() {
 }
 
 async function gamePage(id) {
-  const G = await get(S, `games/${id}.json`);
+  const listed = ixGame(id), G = LIVE_ON && (qs("live") === "1" || (listed && !listed.recap)) ? null : await tryGet(S, `games/${id}.json`);
+  if (!G && LIVE_ON) return liveGame(id, { place, nick, href, preview: (g) => previewPage(g, { inLive: true }), hasPreview: (g) => !!ixGame(g)?.preview });   // in progress, or not built yet
+  if (!G) throw new Error(`No game page for ${id}`);
   const P = (!IX || ixGame(id)?.preview) ? await tryGet(S, `previews/${id}.json`) : null;
-  if (G.v10) return renderGame(G, P, { lg, href, heat, teamFile, perGame, clk, STR });   // the posted recap's layout, with deeper layers
+  if (G.v10) return renderGame(G, P, { lg, href, heat, teamFile, perGame, clk });   // the posted recap's layout, with deeper layers
   const h = G.home, a = G.away, ca = G.ink[a], ch = G.ink[h];
   const gc = (t) => G.ink[t];
   const gn = (t) => { const p = t === h ? G.home_place : G.away_place; return p === "New York" ? (t === h ? G.home_name : G.away_name) : p; };

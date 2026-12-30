@@ -465,3 +465,46 @@
 }
 @media (max-width: 600px) { #app .dsk2 { display: none; } }
 #app #pl-more th:not(:has(button)) { padding-bottom: 15px; }
+
+/* ---------- a game in progress (nhl-live.js) ---------- */
+#app .cardbox { display: grid; }
+#app .lv-sb { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 6px 22px; border-top: 2px solid var(--ink); border-bottom: 3px double var(--ink); padding: 12px 0; margin: 8px 0 0; font-size: 30px; line-height: 1.1; }
+#app .lv-tm { display: flex; align-items: center; gap: 12px; }
+#app .lv-tm:first-child { justify-content: flex-end; }
+#app .lv-tm b { font-size: 46px; font-variant-numeric: tabular-nums; }
+#app .lv-ck { font-size: 19px; text-align: center; }
+#app .lv-at { margin: 8px 0 0; font-size: 15px; }
+#app .lv-ctl { margin: 14px 0 4px; }
+#app .lv-two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 30px; }
+#app .lv-two h2 { font-size: 21px; margin: 10px 0 0; }
+#app .lv-key { display: flex; flex-wrap: wrap; gap: 4px 24px; margin: 8px 0 12px; font-size: 15px; font-weight: 600; }
+#app .lv-key svg { vertical-align: middle; margin-right: 6px; }
+#app .lv-t { width: 100%; font-size: 17px; }
+#app .lv-t th { color: var(--ink); font-size: 14px; }
+#app .lv-t .l { text-align: left; font-weight: 600; }
+#app .lv-t .lv-n { font-weight: 700; font-size: 19px; }
+#app .lv-t th.lv-n { font-size: 14px; }
+#app .lv-h { text-align: center; }
+#app .lv-t .lv-h { font-size: 16px; }
+#app .lv-e { border-left: 1px solid var(--ink); }
+#app .lv-f { margin-top: 8px; }
+#app .lv-p, #app .lv-l { width: 100%; }
+#app .lv-p th, #app #lvgoals th { white-space: normal; }
+#app #daycards { margin-top: 12px; }
+#app .lv-all td { border-top: 1.5px solid var(--ink); font-weight: 700; }
+@media (max-width: 700px) {
+  #app .lv-sb { grid-template-columns: 1fr 1fr; gap: 8px; }
+  #app .lv-ck { grid-row: 2; grid-column: 1 / -1; }
+  #app .lv-tm { display: grid; grid-template-columns: auto auto; justify-content: center; justify-items: center; gap: 2px 10px; }
+  #app .lv-nm { grid-row: 2; grid-column: 1 / -1; font-size: 19px; }
+  #app .lv-two { grid-template-columns: 1fr; }
+  #app .lv-t { font-size: 15px; }
+  #app .lv-t th, #app .lv-t td { padding: 6px 3px; }
+  #app .lv-t th, #app .lv-t th.lv-n { font-size: 12px; }
+  #app .lv-t .lv-n { font-size: 17px; }
+  #app .lv-t .l { white-space: normal; }
+  #app #lvgoals td.wrap { min-width: 0; } #app #lvgoals td:last-child { white-space: normal; }
+  #app .lv-p th, #app .lv-p td { padding: 6px 3px; }
+  #app .lv-p th { font-size: 11px; }
+  #app .lv-p .lv-h { font-size: 13px; }
+}

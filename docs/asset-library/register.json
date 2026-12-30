@@ -3153,5 +3153,37 @@
   "owner": "Statistician",
   "what": "Restates a team's last games for tonight's opponent and rink on the in-progress card (story.py --last 5 --adjust): xG and shots only",
   "script": "nhl/lookin/opponent.py"
+ },
+ {
+  "no": "G-112",
+  "id": "nhl-hot-player-story-card",
+  "name": "NHL hot player story card",
+  "type": "G",
+  "sport": "NHL",
+  "state": "live",
+  "owner": "NHL Desk Editor",
+  "script": "graphics/scheduled/nhl-mercuri-2026-12-29.png"
+ },
+ {
+  "no": "W-017",
+  "id": "nhl-live-game-page",
+  "name": "NHL Live Game Page",
+  "type": "W",
+  "sport": "NHL",
+  "state": "in development",
+  "owner": "Webmaster",
+  "what": "The game page while a game is on: our xG for both teams against their last game or last five, every shot, skaters and lines, refreshed every 30 seconds. Private.",
+  "script": "site/public/app/nhl-live.js"
+ },
+ {
+  "no": "G-113",
+  "id": "nhl-head-to-head",
+  "name": "NHL Head to Head",
+  "type": "G",
+  "sport": "NHL",
+  "state": "on call",
+  "owner": "NHL Desk Editor",
+  "what": "Any NHL game, live or finished, one team against the other: all-situations xG beside 5v5 xG, the counts split the same way, home team on the right",
+  "script": "nhl/versus/versus.py"
  }
 ]

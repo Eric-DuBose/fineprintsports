@@ -1,0 +1,34 @@
+{
+  "x": "https://x.com/i/status/2138101873332642270",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5u5545mt42t",
+  "updated_at": "2026-12-30T02:36:29.512561+00:00",
+  "copy_editor": {
+    "verdict": "PASS",
+    "problems": [
+      "Graphic note, not a hold: the deck \"Norman Powell's three with 2.8 seconds left made it 112-111\" can read as a game-winner. The facts say the Hawks were ahead for good from 4:22 left in the fourth, so the writer may want to say what the shot did, after checking the play log."
+    ],
+    "before": "Hawks 112, Bulls 111\n\nDyson Daniels had 18 points, 15 rebounds and 7 assists. Atlanta had been down 13 in the second quarter.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #TrueToAtlanta #SeeRed",
+    "after": "Hawks 112, Bulls 111\n\nDyson Daniels had 18 points, 15 rebounds and 7 assists. Atlanta had been down 13 in the second quarter.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #TrueToAtlanta #SeeRed",
+    "model": "claude-sonnet-5-6"
+  },
+  "signoff": {
+    "editor_in_chief": "signed",
+    "at": "2026-12-30T02:36:20+00:00",
+    "reviews": {
+      "league check": {
+        "verdict": "pass",
+        "note": "nba-recap against ESPN's feed"
+      },
+      "copy editor": {
+        "verdict": "pass"
+      },
+      "copy check": {
+        "verdict": "pass"
+      },
+      "claim check": {
+        "verdict": "pass",
+        "note": "{\"game record\": \"ESPN\", \"cut\": [], \"cards left off\": [], \"why\": []}"
+      }
+    }
+  }
+}

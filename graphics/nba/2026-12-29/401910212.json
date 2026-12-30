@@ -1,0 +1,147 @@
+{
+ "text": "Hornets 102, Magic 79\n\nCharlotte led for 47 of 48 minutes. Naz Reid had 20 points, 10 rebounds and 5 assists.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #HiveMentality #MakeItMagic",
+ "alt": "The Fine Print NBA recap: Hornets 102, Magic 79. Win-chance chart with the biggest swings, a court map of where the points came from, and how often each team wins with average shooting. The Hornets never trailed and led by as many as 24, beating the Magic without Franz Wagner or Paolo Banchero. Naz Reid had 20 points, 10 rebounds and 5 assists for Charlotte.",
+ "gotn": false,
+ "facts": {
+  "claim_fails": [],
+  "game": "401910212",
+  "date": "2026-12-29",
+  "score": {
+   "CHA": 102,
+   "ORL": 79
+  },
+  "pregame_home": 0.47,
+  "pregame_margin_home": -1,
+  "pregame_injuries": {
+   "CHA": [
+    [
+     "Coby White",
+     "out",
+     1
+    ],
+    [
+     "Moussa Diabate",
+     "out",
+     1
+    ],
+    [
+     "Kon Knueppel",
+     "out",
+     1
+    ],
+    [
+     "Naz Reid",
+     "day-to-day",
+     1
+    ]
+   ],
+   "ORL": [
+    [
+     "Franz Wagner",
+     "out",
+     1
+    ],
+    [
+     "Paolo Banchero",
+     "out",
+     1
+    ]
+   ]
+  },
+  "low": [
+   0.4599136644774175,
+   "Q1 11:33",
+   0
+  ],
+  "four_factors": {
+   "efg": 26.31133888090349,
+   "tovr": -4.782294953279988,
+   "orbr": -1.5269796254287444,
+   "ftr": -0.9993879335594614
+  },
+  "fine_print_margin": {
+   "team": "ORL",
+   "points": 9.0
+  },
+  "luck3": {
+   "CHA": 3.829559591938292,
+   "ORL": -22.10466948660529
+  },
+  "luckft": {
+   "CHA": -1.453734453961225,
+   "ORL": -4.46441809703472
+  },
+  "win": "CHA",
+  "lose": "ORL",
+  "how_rare": {
+   "p_low": "Hornets never trailed and led by as many as 24.",
+   "p_late": "Hornets up 21 with 5:00 left. Magic got no closer than 19.",
+   "p_big": "Grayson Allen's 25‑foot three with 3:13 left in the second. Hornets: 62% to 68%.",
+   "p_swing": "No lead changes and 2 ties. Hornets led for 47 of 48 minutes."
+  },
+  "nick": {
+   "CHA": "Hornets",
+   "ORL": "Magic"
+  },
+  "gotn": false,
+  "records": {
+   "CHA": "14-18",
+   "ORL": "17-15"
+  },
+  "line_scores": {
+   "CHA": "31|19|29|23",
+   "ORL": "23|23|16|17"
+  },
+  "biggest_runs": [
+   "11-0 CHA Q2 0:18 to Q3 9:06",
+   "8-0 ORL Q2 11:12 to Q2 9:19",
+   "8-0 CHA Q2 9:05 to Q2 7:16"
+  ],
+  "cold_spells": {
+   "CHA": [
+    5,
+    "Q2 6:30",
+    "Q2 3:18"
+   ],
+   "ORL": [
+    8,
+    "Q2 0:24",
+    "Q3 7:46"
+   ]
+  },
+  "expected_points": {
+   "CHA": 94.4,
+   "ORL": 103.3
+  },
+  "rarity_top_pct": {
+   "p_low": 69.5,
+   "p_late": 82.2,
+   "p_big": 78.4,
+   "p_swing": 70.7
+  },
+  "deck": "The Hornets never trailed and led by as many as 24, beating the Magic without Franz Wagner or Paolo Banchero. Naz Reid had 20 points, 10 rebounds and 5 assists for Charlotte.",
+  "kicker": "Hornets never trailed, led by as many as 24"
+ },
+ "headline": "Hornets 102, Magic 79",
+ "png": "NBA Recap ORL at CHA.png",
+ "built_at": "2026-12-30T02:30:34.691061+00:00",
+ "status": "auto",
+ "cards": [
+  {
+   "png": "cards/401910212_1.png",
+   "alt": "Hornets 102, Magic 79. The Hornets never trailed and led by as many as 24, beating the Magic without Franz Wagner or Paolo Banchero. Naz Reid had 20 points, 10 rebounds and 5 assists for Charlotte. Win chance by minute, Hornets low 46%. Deserved to win: 75% Magic, if both teams shot at average rates. Expected: Magic by 9. Final: Hornets by 23. Best games: Naz Reid 20 pts, 10 reb, 5 ast; Kevin Porter Jr. 19 pts, 3 reb, 4 ast."
+  },
+  {
+   "png": "cards/401910212_2.png",
+   "alt": "Hornets 102, Magic 79. Court map of where the points came from. Hornets: at the rim 22, other twos 30, corner threes 9, other threes 30, free throws 11. Magic: at the rim 26, other twos 26, corner threes 6, other threes 6, free throws 15."
+  },
+  {
+   "png": "cards/401910212_3.png",
+   "alt": "Hornets 102, Magic 79. The four biggest swings, with the Hornets win chance before and after: Q2 10:24, Tristan da Silva makes a 25-foot three, 61% to 55%; Q2 9:05, Christian Anderson makes a 24-foot three, 52% to 58%; Q2 3:13, Grayson Allen makes a 25-foot three, 62% to 68%; Q2 1:52, Tristan da Silva makes a 24-foot three pointer, 74% to 69%."
+  },
+  {
+   "png": "cards/401910212_4.png",
+   "alt": "Hornets 102, Magic 79. Deserved to win: 75% Magic, if both teams shot at average rates. Expected: Magic by 9. Final: Hornets by 23. Expected points: Hornets 94, Magic 103. 32-point shooting swing to the Hornets, bigger than in 98% of games."
+  }
+ ]
+}

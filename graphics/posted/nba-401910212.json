@@ -1,0 +1,32 @@
+{
+  "x": "https://x.com/i/status/2138100798903259416",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5u4vhyo5o2c",
+  "updated_at": "2026-12-30T02:32:13.360571+00:00",
+  "copy_editor": {
+    "verdict": "PASS",
+    "problems": [],
+    "before": "Hornets 102, Magic 79\n\nCharlotte led for 47 of 48 minutes. Naz Reid had 20 points, 10 rebounds and 5 assists.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #HiveMentality #MakeItMagic",
+    "after": "Hornets 102, Magic 79\n\nCharlotte led for 47 of 48 minutes. Naz Reid had 20 points, 10 rebounds and 5 assists.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #HiveMentality #MakeItMagic",
+    "model": "claude-sonnet-5-6"
+  },
+  "signoff": {
+    "editor_in_chief": "signed",
+    "at": "2026-12-30T02:32:02+00:00",
+    "reviews": {
+      "league check": {
+        "verdict": "pass",
+        "note": "nba-recap against ESPN's feed"
+      },
+      "copy editor": {
+        "verdict": "pass"
+      },
+      "copy check": {
+        "verdict": "pass"
+      },
+      "claim check": {
+        "verdict": "pass",
+        "note": "{\"game record\": \"ESPN\", \"cut\": [], \"cards left off\": [], \"why\": []}"
+      }
+    }
+  }
+}

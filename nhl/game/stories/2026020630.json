@@ -1,0 +1,47 @@
+{
+ "post": "Pittsburgh held a 51% win chance in the first. Carolina scored three times in the third. The graphic tracks every swing.",
+ "alt": "Graphic for Hurricanes 7, Penguins 4 at Pittsburgh. It shows win chance after each goal, a Deserve to Win grid of simulated scores (Carolina 64.8%, Pittsburgh 35.2%), a rink map of goals and chances, a table of team chances, every shot in order, three stars and both goaltenders. Stars: Seth Jarvis, Andrei Svechnikov, Nikolaj Ehlers. Murashov saved 24 of 30 for Pittsburgh. Bussi saved 17 of 21 for Carolina.",
+ "written_by": "claude-haiku-5-5",
+ "fact_lock": [
+  [
+   "fine_print",
+   "Carolina had 3.21 expected goals (xG) to Pittsburgh's 2.32, and the score was 4-4 after two periods.",
+   "unread: 1, 2, 3, 4, after, goals, score, two"
+  ],
+  [
+   "fine_print",
+   "Carolina scored three times in the third, and Murashov finished 2.79 goals worse than expected on 30 shots.",
+   "no goals for Sergei Murashov; unread: 0, 2, 3, shots, worse"
+  ],
+  [
+   "vt",
+   "Replaying every shot at league-average goaltending, Carolina wins 64.8% of the time.",
+   "zone time ; also unread: every, shot, wins"
+  ],
+  [
+   "vt",
+   "Carolina turned 3.21 expected goals into six, and Pittsburgh turned 2.32 into four.",
+   "unread: 1, 2, 3, four, goals, six"
+  ],
+  [
+   "calls",
+   "51% Pittsburgh's peak win chance, with 12:00 left in the first",
+   "not confirmed"
+  ],
+  [
+   "calls",
+   "-2.79 Goals saved above expected by S. Murashov, 24 of 30 shots",
+   "not confirmed"
+  ],
+  [
+   "calls",
+   "53-35 Unblocked shot attempts, Carolina ahead",
+   "not confirmed"
+  ],
+  [
+   "calls",
+   "2 Goals for Seth Jarvis, on 1.34 individual xG and 3 shots",
+   "not confirmed"
+  ]
+ ]
+}

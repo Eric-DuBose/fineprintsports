@@ -70,7 +70,9 @@ jobs:
 
       - name: Play-by-play, injuries and the house numbers
         if: github.event_name == 'pull_request' || steps.d.outputs.game != ''
-        run: python nfl/refresh.py
+        run: |
+          python nfl/refresh.py
+          python nfl/qb_starters.py   # starters ruled out since the schedule file was last updated
 
       - name: Tests, and the next featured game's cards
         if: github.event_name == 'pull_request'

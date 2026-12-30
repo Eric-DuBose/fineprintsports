@@ -130,6 +130,7 @@ written from it by `python scripts/assets.py readme`, so don't edit the tables b
 | G-110 | NFL Playoff Race in four images | NFL | on call | NFL Desk Editor | `nfl/playoff_race.py` |  |
 | G-111 | NBA trade card | NBA | live | NBA Desk Editor | `nba/trades/card.py` |  |
 | G-112 | NHL hot player story card | NHL | live | NHL Desk Editor | `graphics/scheduled/nhl-mercuri-2026-12-29.png` |  |
+| G-113 | NHL Head to Head | NHL | on call | NHL Desk Editor | `nhl/versus/versus.py` |  |
 
 ## Videos
 

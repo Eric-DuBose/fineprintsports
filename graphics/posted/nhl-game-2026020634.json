@@ -1,0 +1,35 @@
+{
+  "x": "https://x.com/i/status/2138136099428122946",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5ueqckdnq2z",
+  "updated_at": "2026-12-30T04:52:29.682786+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "\"The graphic shows every swing\" is a filler closer, and the attached cards show win chance only after each goal, with no line tracking every swing. Cut it.",
+      "For the writer (outside the story): the alt text describes a win chance line, a 79% peak, three stars and goaltenders, none of which appear on the four attached cards. Update the alt text to match the images."
+    ],
+    "before": "Mammoth 5, Devils 2\n\nNew Jersey had a 79% win chance with 11:54 left. Utah scored four times in the third period. The graphic shows every swing.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #NJDevils #TusksUp",
+    "after": "Mammoth 5, Devils 2\n\nNew Jersey had a 79% win chance with 11:54 left. Utah then scored four times in the third period.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #NJDevils #TusksUp",
+    "model": "claude-sonnet-5-6"
+  },
+  "signoff": {
+    "editor_in_chief": "signed",
+    "at": "2026-12-30T04:52:21+00:00",
+    "reviews": {
+      "league check": {
+        "verdict": "pass",
+        "note": "nhl-recap against ESPN's feed"
+      },
+      "copy editor": {
+        "verdict": "fix"
+      },
+      "copy check": {
+        "verdict": "pass"
+      },
+      "claim check": {
+        "verdict": "pass",
+        "note": "{\"game record\": \"ESPN\", \"cut\": [\"Utah then scored four times in the third period.\"], \"cards left off\": [], \"why\": [], \"went out as\": \"Mammoth 5, Devils 2\\n\\nNew Jersey had a 79% win chance with 11:54 left. Utah scored four times in the third period. The graphic shows every swing.\\n\\nToday's Fine Pri"
+      }
+    }
+  }
+}

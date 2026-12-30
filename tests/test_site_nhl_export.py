@@ -1,4 +1,4 @@
-"""The site's NHL recap export stands in for gamedata.fit_wp; on Dec 30 2026 it missed a new setting and all 92 recap pages failed."""
+"""The site's NHL recap export stands in for gamedata.fit_wp; on Dec 30 2026 it missed a new setting and all 90 recap pages failed."""
 import inspect, pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]

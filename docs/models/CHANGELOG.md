@@ -25,6 +25,13 @@ Format:
 - Known: it still reads high, by 1.4 points at 1:00 and 1.8 at 0:30. At 5:00 left it's 0.9 points further off than v2 (89.4% against 87.0% held). On 2026-27 alone the late gain is .0095 [-.0011, .0213], and all states together show none (-.0001 [-.0005, .0003]), so this season can't confirm it yet.
 - Posts affected: NHL recaps of games from Dec 30 on (win-chance chart, swings, the loser's peak). Finished games keep their numbers (`gamedata.LATE_FROM`). The site's team metrics stay on v2. Eric OK: Dec 29, "Yes, correct it" (decision card).
 - Rolled back if: at the monthly refinement, v2.1 scores worse than v2 on one-goal leads in the last 5:00 of games from Dec 30 on, with a 95% interval that excludes zero.
+## 2026-12-29 · NBA pregame rosters: traded players join their new team when ESPN lists them there · PR 360
+- Change: a player with no box score yet for his new team is put on it once ESPN's team rosters or injury report show him there (nba/rosters.py, read about 6:30 AM ET and again before the 5 PM page). His missed-game streak follows him from team to team. No model was refit.
+- Why: Anthony Davis and Draymond Green (Dec 29). The model kept each on his old team until he played for the new one, while the same day's injury report already listed them on the new one.
+- Evidence: replayed on this season's 141 games from Dec 8 to 28. Saved injury reports alone: 6 games changed teams' rosters, log loss .5398 -> .5281, gain .0116 [-.0099, .0332]; adding a roster list on each player's debut morning: 9 games, .5631 -> .5576, gain .0055 [-.0099, .0209]. Too few games to show an accuracy gain, so this is a fact correction and does not meet the Dec 9 acceptance rule. Every move matched the team the player next played for (21 of 21 player-days). Other games move by 0.16 points of win chance at most. Script: nba/review/traded_players_check.py. The Model Reviewer has not reviewed it.
+- Known: ESPN's rosters were not saved before Dec 30, so how early they show a trade is untested. A trade ESPN lists and then drops goes back on the next read.
+- Posts affected: NBA Tonight win chances and score picks, projected records on the standings, and recaps' pregame chance, from games on Dec 30. With the Dec 29 injury report, Houston at Golden State goes from 36% to 41% for Golden State, and Washington at Toronto from 61% to 70% for Toronto. Games through Dec 29 keep their numbers. Eric OK: Dec 29, "Yes, use their new teams" (decision card).
+- Rolled back if: a player is put on a team he does not join and ESPN's next read does not put him back.
 
 ## 2026-12-29 · NHL last 5 adjusted for tonight's opponent (M-036), new, in test
 - Change: new, on call only. The in-progress card can restate a team's last 5 games for tonight's opponent and rink (`story.py --last 5 --adjust`). Each past game's xG and shots are multiplied by one factor from season attack and defense ratings plus home ice. Goals, blocks, turnovers and high-quality % stay as they happened.
@@ -310,7 +317,7 @@ Format:
   Season sim level with the old one. Workflow replayed verbatim: ESPN up, down and late, a schedule gap, a held card
   and a crashed check all end as designed.
   Review: docs/whitepapers/review/nba-injuries.md (first pass BLOCK; re-review PASS WITH CONDITIONS, all four met).
-- Posts affected: tonight card win chances and projected scores, standings PROJ records, recap pregame chance. Eric OK: pending.
+- Posts affected: tonight card win chances and projected scores, standings PROJ records, recap pregame chance. Eric OK: Dec 29, "Yes, use their new teams" (decision card).
 - Rolled back if: the forward test (availability_shadow.csv) shows v3 worse than the Dec 9 path with an interval excluding zero, or one_number.py holds the card two days running.
 
 ## 2026-12-12 · NFL season simulation v1.4 -> v1.5 (whole percents; frozen, write-once pick record; download checks; QB value in shadow) · PR 126

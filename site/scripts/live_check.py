@@ -7,7 +7,8 @@
 Runs the page's own JavaScript (site/public/app/nhl-live-*.js) and the recap's Python (nhl/game/xg.py, nhl/lookin/lookin.py) on
 the same play-by-play and prints any difference, then sets both beside the xG we posted. --watch also logs what the NHL took back
 or changed while the game was on. Lines and pairs are checked when the NHL's ice time reports can be read.
-The cloud workspace can't reach the NHL, so there it uses the play-by-play saved with each recap (nhl/game/data/target/). For the
+The cloud workspace can't reach the NHL, so there it uses the play-by-play saved with each recap (nhl/game/data/target/). On the real feed it also says which shots the NHL changed
+after our recap read the game. For the
 rest, run the workflow "Live page check" (.github/workflows/site-live-check.yml). Nothing is posted, and no NHL file is kept.
 """
 import argparse, contextlib, csv, datetime as dt, io, json, pathlib, subprocess, sys, tempfile, time
@@ -99,6 +100,10 @@ def check(gid, tmp, m, online, say_all=True):
         x = (json.loads(post.read_text()).get("facts") or {}).get("xg_no_empty_net") or {}
         place = {pbp[s]["placeName"]["default"]: pbp[s]["abbrev"] for s in ("awayTeam", "homeTeam")}
         if x and all(k in place for k in x): print("   posted recap xG: " + ", ".join(f"{place[k]} {v} (page {js['teams'][place[k]]['xg']:.2f})" for k, v in x.items()))
+    if online and say_all and (SAVED / f"{gid}_pbp.json").exists():      # what the NHL changed after our recap read the game
+        keep, old = SEEN.get(gid), page(tmp, gid, json.loads((SAVED / f"{gid}_pbp.json").read_text()), None)
+        SEEN.pop(gid); reading(gid, None, old); said = reading(gid, None, js); SEEN[gid] = keep
+        if said: print("   changed by the NHL since the recap" + said + " | xG " + ", ".join(f"{t} {old['teams'][t]['xg']:.2f} to {js['teams'][t]['xg']:.2f}" for t in (A, H)))
     for b in bad: print("   DIFFERENT", b)
     if not bad and say_all: print("   page and recap code agree")
     return not bad
@@ -131,12 +136,14 @@ def main():
             known = {x for f in sorted(SAVED.glob("*_pbp.json"))[-20:] for x in shapes(json.loads(f.read_text()))}
             for i in ids[:4]: p = pbp_of(i, True) or {}; print(i, "fields new to us:", sorted(shapes(p) - known) or "none", "| missing:", sorted(k for k in known - shapes(p) if k.count(".") < 2) or "none")
         for i in ids: ok &= check(i, tmp, m, bool(online))
+        over = set() if not online else {g["id"] for g in online["games"] if g.get("gameState") in ("OFF", "FINAL")} | {i for i in ids if i not in {g["id"] for g in online["games"]}}
         stop = time.time() + 60 * a.watch
         while time.time() < stop:
             time.sleep(60); print(f"-- {dt.datetime.now(lookin.ET):%I:%M:%S %p} ET")
-            for i in ids: ok &= check(i, tmp, m, True, say_all=False)
+            for i in ids:
+                if i not in over: ok &= check(i, tmp, m, True, say_all=False)
         if a.watch:
-            for i in ids: ok &= check(i, tmp, m, True)
+            for i in ids: ok &= i in over or check(i, tmp, m, True)
     sys.exit(0 if ok else 1)
 
 

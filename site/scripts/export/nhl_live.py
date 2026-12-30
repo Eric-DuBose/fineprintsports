@@ -4,7 +4,7 @@
 
 Writes OUT_DIR/live/model.json (FP-xG, the same fit the recaps use: xg.fit on xg.window, every game on file) and
 OUT_DIR/live/teams/<ABBR>.json (shots, blocks and turnovers from the team's last five finished games before TODAY, shots
-scored by that same model). The browser runs the model (site/public/app/nhl-live-model.js), so nothing is computed on a server.
+scored by that same model). live/inks.json has each matchup's team colors. The browser runs the model (site/public/app/nhl-live-model.js), so nothing is computed on a server.
 The other NHL exports use an older fit on purpose (scored out of sample over two weeks), so this step fits its own and leaves
 nhl/game/data/xg_model.pkl alone.
 """
@@ -13,7 +13,7 @@ import numpy as np, pandas as pd
 
 ROOT = pathlib.Path(__file__).resolve().parents[3]
 for p in (ROOT / "site/scripts/export", ROOT / "nhl/game", ROOT): sys.path.insert(0, str(p))
-import fpjson, xg  # noqa: E402
+import fpjson, logo_ink, xg  # noqa: E402
 
 LAST = 5
 
@@ -99,6 +99,9 @@ def main():
             games.append(dict(id=gid, date=str(r.date), home=home, opp=r.away if home else r.home, gf=int(r.home_score if home else r.away_score),
                               ga=int(r.away_score if home else r.home_score), end=r.last_period, **seen[gid]))
         fpjson.dump(out / "teams" / f"{t}.json", dict(team=t, games=games))
+    # the two colors for every matchup where a team can't simply wear its first one (logo_ink.py)
+    pairs = {f"{a}@{h}": logo_ink.inks("nhl", a, h) for a in logo_ink.NHL for h in logo_ink.NHL if a != h}
+    fpjson.dump(out / "inks.json", dict(teams={t: c[0] for t, c in logo_ink.NHL.items()}, pairs={k: v for k, v in pairs.items() if v != tuple(logo_ink.NHL[t][0] for t in k.split("@"))}))
     print(f"nhl live: {len(m._predictors)} trees, {(out / 'model.json').stat().st_size // 1024} KB, last {LAST} games for {len(list((out / 'teams').glob('*.json')))} teams")
 
 

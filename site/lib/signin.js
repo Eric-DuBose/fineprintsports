@@ -27,7 +27,12 @@ a{color:inherit}</style></head><body><main><h1>${title}</h1>${body}</main></body
 
 // The visitor, as signed by Cloudflare Access, or null.
 export async function visitor(request, env, now = Date.now()) {
-  if (NEEDS.some(k => !env[k])) return null;
+  return NEEDS.some(k => !env[k]) ? null : signedIn(request, env, now);
+}
+
+// The same check for pages that don't touch X (site/lib/live.js): it needs only the site's lock, not the X settings.
+export async function signedIn(request, env, now = Date.now()) {
+  if (!env.ACCESS_TEAM || !env.ACCESS_AUD) return null;
   try {
     const [head, body, sig] = (request.headers.get("Cf-Access-Jwt-Assertion") || "").split(".");
     const { kid, alg } = readJson(head), claims = readJson(body), iss = `https://${env.ACCESS_TEAM}`;

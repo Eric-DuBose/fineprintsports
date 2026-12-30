@@ -10,6 +10,8 @@ Windows (defaults keep the daily workflow well under its time limit):
        Players (site/scripts/export/nhl_players.py, about 5 minutes): the player card's facts for everyone this season.
        Deep pages (site/scripts/export/nhl_deep.py, about 6 minutes): Fine Print metrics, the season simulation with 30
        mornings of history, the rooting guide and the what-if inputs.
+       Live pages (site/scripts/export/nhl_live.py, under a minute): the shot model and each team's last five games, which the
+       browser uses while a game is on.
   NFL  season to date for teams, ranks and standings; full game pages for every week with results (--nfl-weeks N keeps
        only the last N, about 4 s a game); standings, odds and model lines entering each of those weeks and the next; a full-depth
        preview for every game of the next week.
@@ -74,6 +76,7 @@ def nhl():
     paint_nhl_inks()
     step("NHL players", lambda: run(EXP / "nhl_players.py", OUT / "nhl"))   # its own step: a failure leaves the rest of the NHL pages standing
     step("NHL deep pages", lambda: run(EXP / "nhl_deep.py", OUT / "nhl", tonight, "--history", A.nhl_history))
+    step("NHL live pages", lambda: run(EXP / "nhl_live.py", OUT / "nhl", tonight))   # the xG model and last five games, for games in progress
 
 
 def paint_nhl_inks():

@@ -2,8 +2,8 @@
    skaters, goalies, and lines from the ice time reports. No page code (nhl-live.js draws it), so Node can run it in tests and in
    site/scripts/live-numbers.mjs. The whole game is worked out again on every read, because the NHL revises shots as it goes. */
 import { events, scored } from "./nhl-live-model.js";
+import { HQ } from "./nhl-shots.js";
 
-export const HQ = 0.15;                       // a high-quality chance, as on the finished game page
 const REG = 1200;                             // seconds in a period
 const NTH = ["1st", "2nd", "3rd"];
 const sum = (a, f) => a.reduce((s, x) => s + f(x), 0);

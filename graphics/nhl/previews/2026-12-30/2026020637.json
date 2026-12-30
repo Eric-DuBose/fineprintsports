@@ -1,0 +1,72 @@
+{
+ "game_id": 2026020637,
+ "date": "2026-12-30",
+ "game": "WSH@NYI",
+ "platforms": [
+  "x",
+  "bluesky"
+ ],
+ "start_utc": "2026-12-30 21:00:00+00:00",
+ "gotn": false,
+ "posts": [
+  {
+   "png": "out/preview/2026-12-30_WSH_at_NYI/cards/pick_1.png",
+   "alt": "Washington 21-15-0 at NY Islanders 19-13-7. Modeled winner: Washington, 64.1%. Most likely finals: Washington 3-2 (5.8%), Washington 5-2 (5.7%), Washington 4-3 (5.2%). Grid of every final score per 100 simulated games.",
+   "text": "Capitals at Islanders, 4:00 PM ET at UBS Arena. Washington has won 3 straight and gets a bigger share of the best 5-on-5 chances than any team. The Islanders' Ilya Sorokin has saved 17 more goals than an average goalie.\n#ALLCAPS #Isles #NHL",
+   "text_bsky": "Capitals at Islanders, 4:00 PM ET at UBS Arena. Washington has won 3 straight and gets a bigger share of the best 5-on-5 chances than any team. The Islanders' Ilya Sorokin has saved 17 more goals than an average goalie.\n#ALLCAPS #Isles #NHL",
+   "more": [
+    [
+     "out/preview/2026-12-30_WSH_at_NYI/cards/little_1.png",
+     "This season, Washington then NY Islanders, with league rank. Record leading after 2: 18-0-0 (1st), 12-1-2 (22nd); Wins after trailing: 12 (2nd), 6 (25th); Record allowing first: 9-10-0 (7th), 4-10-3 (23rd); Margin, first 5 minutes: -5 (28th), +0 (15th); 1st-period goal margin: -5 (25th), +2 (12th); 3rd-period goal margin: -11 (25th), -3 (17th); Empty-net goals allowed: 13 (31st), 7 (16th); Record after a loss: 8-7-0 (16th), 13-3-4 (4th)."
+    ],
+    [
+     "out/preview/2026-12-30_WSH_at_NYI/cards/ladder_1.png",
+     "League rank of 32, Washington then NY Islanders. Shots: 54.0% (2nd), 48.8% (20th); Chances: 56.2% (2nd), 48.3% (20th); Best chances: 58.0% (1st), 50.8% (14th); Goals: 54.2% (6th), 51.8% (13th); Power play: 26.0% (4th), 17.5% (28th); Penalty kill: 78.1% (14th), 80.2% (10th); Goals saved: -3.8 (22nd), +26.2 (1st)."
+    ],
+    [
+     "out/preview/2026-12-30_WSH_at_NYI/cards/goalies_1.png",
+     "The goalies. Confirmed starters. Logan Thompson, Washington: save percentage 0.893, +0.6 goals saved vs. expected (32nd of 65), +2.7 over the last 10 games. Ilya Sorokin, NY Islanders: save percentage 0.918, +17.2 goals saved vs. expected (1st of 65), +7.8 over the last 10 games."
+    ]
+   ]
+  }
+ ],
+ "built_utc": "2026-12-30T18:14:46.160383+00:00",
+ "status": "auto",
+ "needs_review": [],
+ "facts": {
+  "pick": "WSH 64%",
+  "finals": [
+   "2-3 5.8%",
+   "2-5 5.7%",
+   "3-4 5.2%"
+  ],
+  "model": "v3.2"
+ },
+ "copy": {
+  "day": "Wed Dec 30",
+  "when": "Today · 4:00 PM ET · NY Islanders · ESPN+",
+  "headline_card": "Washington is 18-0-0 when it leads after two",
+  "v2_pick_line": "The Capitals have won 3 straight and 8 of their last 10. They trail the Islanders by 3 points with 3 games in hand.",
+  "little_keys": [
+   "led_after_2",
+   "comeback_wins",
+   "win_allowing_first",
+   "first5_diff",
+   "p1_diff",
+   "p3_diff",
+   "en_against",
+   "after_loss"
+  ],
+  "v2_little_title": "The Capitals have 12 wins after trailing",
+  "v2_little_line": "The Islanders have 6, 25th in the league. When allowing the first goal, Washington is 9-10-0, the Islanders 4-10-3.",
+  "v2_ladder_title": "58% of the best chances go to Washington",
+  "v2_ladder_line": "That's 1st in the league at 5-on-5. The Islanders' goalies have saved 26 more goals than average goalies would, also 1st.",
+  "v2_goalies_title": "Sorokin stops .918 of shots, Thompson .893",
+  "post": {
+   "text": "Capitals at Islanders, 4:00 PM ET at UBS Arena. Washington has won 3 straight and gets a bigger share of the best 5-on-5 chances than any team. The Islanders' Ilya Sorokin has saved 17 more goals than an average goalie.",
+   "text_bsky": "Capitals at Islanders, 4:00 PM ET at UBS Arena. Washington has won 3 straight and gets a bigger share of the best 5-on-5 chances than any team. The Islanders' Ilya Sorokin has saved 17 more goals than an average goalie."
+  },
+  "hashtags": "#ALLCAPS #Isles",
+  "written_by": "claude-sonnet-5-6"
+ }
+}

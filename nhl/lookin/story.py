@@ -7,7 +7,7 @@ Add --last 5 to compare with the average of the last 5 games at the same point (
 The last game is found in our own play-by-play and scored by the same xG model. Works at any point of any game. Posts nothing.
 
 Eric's layout, Dec 28 2026: score line, one-line headline and deck, xGF and xGA charts, a table (goals, shots,
-shots per 60, blocks and xG, for and against, since Dec 29). Tonight is solid team color, the
+shots per 60, blocks, turnovers and xG, for and against, with the difference, since Dec 29). Turnovers = giveaways + the other team's takeaways. Tonight is solid team color, the
 last game is dotted black, lines only (no shot or goal markers), both axes labeled, no "expected" line or column, and each
 game's opponent named. Empty-net shots are left out of xG only.
 """
@@ -34,6 +34,13 @@ def blocks(rows, away, home):
             if e["type"] == "blocked-shot" and e["reason"] != "teammate-blocked"]
 
 
+def turnovers(rows, away, home):
+    """Pucks each team lost: its own giveaways plus the other team's takeaways."""
+    other = {away: home, home: away}
+    return [dict(period=int(e["period"]), sec=int(e["sec"]), team=e["team"] if e["type"] == "giveaway" else other[e["team"]]) for e in rows
+            if e["type"] in ("giveaway", "takeaway") and e["team"] in other]
+
+
 def last_game(team, game_id, n=1):
     """The team's latest n finished games before game_id. One game: opponent, home or away, date and scored shots.
     More: every shot from all of them, tagged with the opponent of its game, plus the list of games."""
@@ -53,9 +60,9 @@ def last_game(team, game_id, n=1):
         sh = xg.features(ev); sh["xg"] = xg.predict(lookin.model(), sh)
         shots = [dict(period=int(r.period), sec=int(r.sec), team=team if ab(r.team_id) == team else "OPP", type=r.type, xg=float(r.xg), goal=int(r.goal),
                       empty_net=bool(r.empty_net), game=int(r.game_id)) for r in sh.itertuples()]
-        bl = [b for g_, e in ev[ev.period_type != "SO"].groupby("game_id") for b in
-              blocks([dict(period=r.period, sec=r.sec, type=r.type, reason=r.reason, team=team if ab(r.team_id) == team else "OPP") for r in e[e.type == "blocked-shot"].itertuples()], "OPP", team)]
-        return dict(n=n, opp="OPP", today=day, shots=shots, blocks=bl, games=[dict(id=int(r.game_id), date=str(r.date), home=r.home == team, opp=r.away if r.home == team else r.home,
+        rows = [dict(period=r.period, sec=r.sec, type=r.type, reason=r.reason, team=team if ab(r.team_id) == team else "OPP")
+                for r in ev[ev.type.isin(["blocked-shot", "giveaway", "takeaway"]) & (ev.period_type != "SO")].itertuples()]
+        return dict(n=n, opp="OPP", today=day, shots=shots, blocks=blocks(rows, "OPP", team), turnovers=turnovers(rows, "OPP", team), games=[dict(id=int(r.game_id), date=str(r.date), home=r.home == team, opp=r.away if r.home == team else r.home,
                     gf=int(r.home_score if r.home == team else r.away_score), ga=int(r.away_score if r.home == team else r.home_score), end=r.last_period) for r in prev.itertuples()])
     prev = prev.iloc[-1]
     ev = xg.load([str(int(prev.season))]); ev = ev[ev.game_id == prev.game_id]
@@ -63,17 +70,18 @@ def last_game(team, game_id, n=1):
     sh = xg.features(ev); sh["xg"] = xg.predict(lookin.model(), sh)
     shots = [dict(period=int(r.period), sec=int(r.sec), team=ab(r.team_id), type=r.type, xg=float(r.xg), goal=int(r.goal), empty_net=bool(r.empty_net)) for r in sh.itertuples()]
     opp = prev.away if prev.home == team else prev.home
-    bl = blocks([dict(period=r.period, sec=r.sec, type=r.type, reason=r.reason, team=ab(r.team_id)) for r in ev[(ev.type == "blocked-shot") & (ev.period_type != "SO")].itertuples()], opp, team)
-    return dict(blocks=bl, opp=prev.away if prev.home == team else prev.home, home=prev.home == team, date=str(prev.date), today=day, shots=shots)
+    rows = [dict(period=r.period, sec=r.sec, type=r.type, reason=r.reason, team=ab(r.team_id))
+            for r in ev[ev.type.isin(["blocked-shot", "giveaway", "takeaway"]) & (ev.period_type != "SO")].itertuples()]
+    return dict(blocks=blocks(rows, opp, team), turnovers=turnovers(rows, opp, team), opp=prev.away if prev.home == team else prev.home, home=prev.home == team, date=str(prev.date), today=day, shots=shots)
 
 
 CSS = """.sb{display:flex;align-items:center;justify-content:space-between;margin-top:8px}.sb span{display:flex;align-items:center;gap:10px}.sb b{font:800 32px Inter}.sb .cl{font:700 18px Inter}
 h1{font-size:29px;margin:6px 0 4px}.deck{font-size:19px;line-height:1.25;margin-bottom:8px}svg{display:block;flex:none}svg text{font-family:Inter}
 .two{display:flex;justify-content:space-between}.lab{font:800 18px Inter;margin:0 0 2px;white-space:nowrap}.yl{font:500 16px Inter;color:#4A4239;margin-bottom:3px}
 .key{display:flex;justify-content:center;gap:22px;font:600 16px Inter;margin:3px 0 4px}.key span{display:flex;align-items:center;gap:7px}
-table{width:100%;border-collapse:collapse;table-layout:fixed;margin-top:4px}th{font:700 16px/1.15 Inter;text-align:center;padding:2px 0 4px;border-bottom:2px solid #1A1612;white-space:nowrap}
-td{text-align:center;font:600 20px Inter;padding:3px 0;white-space:nowrap}td:first-child,th:first-child{text-align:left;width:152px}td.g{color:#6B6256}.n{background:#E6E0D3}
-tr.r td:first-child{font-size:18px}tr.r td.n{font-weight:800;font-size:23px}tr.tm td{font:800 18px Inter;padding:2px 0}tr.tm td:first-child{font:600 16px Inter;color:#4A4239}"""
+table{width:100%;border-collapse:collapse;margin-top:3px}th{font:700 16px/1.15 Inter;letter-spacing:-.02em;text-align:center;padding:2px 0 4px;border-bottom:2px solid #1A1612;white-space:nowrap}
+td{text-align:center;font:600 18px Inter;padding:1px 0;white-space:nowrap}td:first-child,th:first-child{text-align:left}td.g{color:#6B6256}.n{background:#E6E0D3}
+td.d{font-weight:700}.sp{border-left:2px solid #1A1612}tr.r td:first-child{font-size:17px}tr.r td.n{font-weight:800;font-size:22px}tr.tm td{font:800 18px Inter;padding:2px 0}tr.tm td:first-child{font:600 16px Inter;color:#4A4239}"""
 DOT = ' stroke-dasharray="0.1 7" stroke-linecap="round"'
 
 
@@ -89,12 +97,13 @@ def card(F, shots, events, me, last, head, deck):
     allS, allL = [s for s in shots if at(s) <= now], [dict(s, xg=s["xg"] / n) for s in last["shots"] if at(s) <= upto]
     S, L = ([s for s in q if not s["empty_net"]] for q in (allS, allL))      # xG leaves out empty-net shots; goals and shots match the scoreboard
     bS, bL = [e for e in blocks(events, F["away"], F["home"]) if at(e) <= now], [e for e in last["blocks"] if at(e) <= upto]
+    tS, tL = [e for e in turnovers(events, F["away"], F["home"]) if at(e) <= now], [e for e in last["turnovers"] if at(e) <= upto]
 
-    def tot(q, bl, t, secs, k=1):
+    def tot(q, bl, tl, t, secs, k=1):
         mine = [s for s in q if s["team"] == t]; sog = sum(s["type"] != "missed-shot" for s in mine) / k
-        return dict(goals=sum(s["goal"] for s in mine) / k, sog=sog, sog60=sog / max(secs, 1) * 3600, blocks=sum(e["team"] == t for e in bl) / k,
+        return dict(goals=sum(s["goal"] for s in mine) / k, sog=sog, sog60=sog / max(secs, 1) * 3600, blocks=sum(e["team"] == t for e in bl) / k, turnovers=sum(e["team"] == t for e in tl) / k,
                     xg=sum(s["xg"] for s in mine if not s["empty_net"]))
-    a, b, la, lb = tot(allS, bS, me, now), tot(allS, bS, opp, now), tot(allL, bL, me, upto, n), tot(allL, bL, last["opp"], upto, n)
+    a, b, la, lb = tot(allS, bS, tS, me, now), tot(allS, bS, tS, opp, now), tot(allL, bL, tL, me, upto, n), tot(allL, bL, tL, last["opp"], upto, n)
     day = f"Last {n}"
     if n == 1:
         d0, d1 = dt.date.fromisoformat(last["date"]), dt.date.fromisoformat(last["today"])
@@ -128,9 +137,14 @@ def card(F, shots, events, me, last, head, deck):
     dash = lambda col, w, extra="": f'<svg width="30" height="8"><line x1="2" x2="29" y1="4" y2="4" stroke="{col}" stroke-width="{w}"{extra}/></svg>'
     nm = F["teams"][me]["name"]
     past, whole = ("{:.1f}" if n > 1 else "{:.0f}").format, "{:.0f}".format
-    rows = "".join(f'<tr class="r"><td>{lab}</td><td class="g">{fp(la[k])}</td><td class="n" style="color:{cm}">{fq(a[k])}</td><td class="g">{fp(lb[k])}</td><td class="n" style="color:{co}">{fq(b[k])}</td></tr>'
+
+    def trio(p, q, k, fp, fq, c, cls):
+        x, y = fp(p[k]), fq(q[k]); d = round(float(y) - float(x), 2)      # from the printed numbers, so the row adds up
+        dec = 2 if k == "xg" else 1 if fp is past and n > 1 else 0
+        return f'<td class="g{cls}">{x}</td><td class="n" style="color:{c}">{y}</td><td class="d">{"even" if d == 0 else f"{d:+.{dec}f}".replace("-", chr(8722))}</td>'
+    rows = "".join(f'<tr class="r"><td>{lab}</td>{trio(la, a, k, fp, fq, cm, "")}{trio(lb, b, k, fp, fq, co, " sp")}</tr>'
                    for k, lab, fp, fq in (("goals", "Goals", past, whole), ("sog", "Shots on goal", past, whole), ("sog60", "Shots per 60", whole, whole),
-                                          ("blocks", "Blocks", past, whole), ("xg", "Expected goals", "{:.2f}".format, "{:.2f}".format)))
+                                          ("blocks", "Blocks", past, whole), ("turnovers", "Turnovers", past, whole), ("xg", "Expected goals", "{:.2f}".format, "{:.2f}".format)))
     side = lambda t, c, flip: (f'<span>{team_logo("nhl", t, 34, tight=True)}<b style="color:{c}">{F["teams"][t]["score"]}</b></span>' if not flip else
                                f'<span><b style="color:{c}">{F["teams"][t]["score"]}</b>{team_logo("nhl", t, 34, tight=True)}</span>')
     yl = '<div class="yl">xG added up, shot by shot</div>'
@@ -138,8 +152,8 @@ def card(F, shots, events, me, last, head, deck):
             f'<div class="two"><div><div class="lab" style="color:{cm}">{nm} chances (xGF)</div>{yl}{chart(me, me, cm)}</div>'
             f'<div><div class="lab" style="color:{co}">Chances against (xGA)</div>{yl}{chart(opp, last["opp"], co)}</div></div>'
             f'<div class="key"><span>{dash(cm, 5)}{dash(co, 5)}Tonight {where(home, opp)}</span><span>{dash(INK, 4, DOT)}{ref}</span></div>'
-            f'<table><tr class="tm"><td>{h_at}</td><td colspan="2" style="color:{cm}">{nm}</td><td colspan="2" style="color:{co}">{vs}</td></tr>'
-            f'<tr><th></th><th>{h_last}</th><th class="n">{h_now}</th><th>{h_last}</th><th class="n">{h_now}</th></tr>{rows}</table>')
+            f'<table><colgroup><col><col style="width:50px"><col style="width:63px"><col style="width:60px"><col style="width:54px"><col style="width:63px"><col style="width:60px"></colgroup><tr class="tm"><td>{h_at}</td><td colspan="3" style="color:{cm}">{nm}</td><td colspan="3" class="sp" style="color:{co}">{vs}</td></tr>'
+            f'<tr><th></th><th>{h_last}</th><th class="n">{h_now}</th><th>Diff</th><th class="sp">{h_last}</th><th class="n">{h_now}</th><th>Diff</th></tr>{rows}</table>')
     eyebrow = "Live" if not over else "Final" if F["through"].startswith("Final") else {1: "After one", 2: "After two"}.get(per, "Live")
     return shell("hockey", body, eyebrow=eyebrow, source="Data: NHL. Fine Print model.", size=SIZE, css=CSS), dict(last=la, tonight=a, last_against=lb, tonight_against=b)
 

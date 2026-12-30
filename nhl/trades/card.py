@@ -46,17 +46,17 @@ near = lambda v: "Fits" if v <= 0 else f"${round(2 * v) / 2:g}M"   # to the near
 left = C["days_left"] / C["days"]; print("left on the trade day: cap", round(C["hit"] * left, 2), {t: (round(cap_out(t), 2), round(cap_out(t, .5), 2)) for t in [TOP] + ten})
 rows = ""
 for i, t in enumerate([TOP] + ten):
-    rows += (f'<tr{"" if i else chr(32) + "class=top1"}><td class="t"><i>{i or ""}</i>{team_logo("nhl", t, 40, tight=True)}<span style="color:{logo_ink.NHL[t][0]}">{rec[t]["name"]}</span></td><td class="g">{near(cap_out(t))}</td><td>{near(cap_out(t, .5))}</td>'
-             f'<td>{D["firsts"][t]}</td><td>{nth(D["prospects"][t])}</td>' + "".join(f"<td>{v:.2f}<s>{nth(k)}</s></td>" for v, k in R[t]) + f"<td>{PP[t][0]:.1f}%<s>{nth(PP[t][1])}</s></td></tr>")
+    rows += (f'<tr><td class="t"><i>{i or ""}</i>{team_logo("nhl", t, 40, tight=True)}<span style="color:{logo_ink.NHL[t][0]}">{rec[t]["name"]}</span>{"" if i else "<em>Cup favorite</em>"}</td><td class="g">{near(cap_out(t))}</td><td>{near(cap_out(t, .5))}</td>'
+             f'<td>{D["firsts"][t]}</td><td>{nth(D["prospects"][t])}</td>' + "".join(f"<td>{v:.2f}<s>{nth(k)}</s></td>" for v, k in R[t][:1]) + f"<td>{PP[t][0]:.1f}%<s>{nth(PP[t][1])}</s></td></tr>")
 fill = dict(cap=f"{C['hit'] * left:.1f}")
 val = "".join(f'<div class="{"us" if v[3] else ""}"><b>{v[0]}</b><u>{v[1]}</u>{v[2]}</div>' for v in D["value"])
 st = "".join(talk(h, x, **fill) for h, x in D["bottom"])
 html = f"""<!doctype html><meta charset=utf-8><style>{CSS}h1{{font-size:62px}}
 .val{{display:grid;grid-template-columns:repeat({len(D['value'])},1fr);gap:0 20px;padding:0 0 16px}}.val div{{font:500 17px/1.3 Inter;color:{MUTE}}}.val b{{display:block;font:800 45px/1 Inter;letter-spacing:-.04em;color:{INK}}}.val .us b{{color:{D["color"]}}}.val u{{display:block;text-decoration:none;font:700 19px/1.25 Inter;color:{INK};margin:6px 0 2px}}
 .fit{{table-layout:auto}}.fit th{{font:700 16px/1.2 Inter;color:{MUTE};padding:0 8px 8px;vertical-align:bottom}}.fit td,.fit td:first-child{{width:auto;font:600 21px/1.15 Inter;padding:4px 8px;white-space:nowrap;height:58px}}.fit td.t{{font-weight:800;font-size:25px;letter-spacing:-.02em;padding-left:0}}.t>*{{vertical-align:middle}}.t img{{margin-right:12px}}.t i{{display:inline-block;width:32px;font:600 18px Inter;color:{MUTE};letter-spacing:0}}
-.fit td.g{{font-weight:800;font-size:27px;color:{INK}}}.ct p b{{font-weight:800}}.ct p{{font:500 20px/1.3 Inter;color:{INK};margin-top:6px}}.fit s{{text-decoration:none;color:{MUTE};font-weight:500;font-size:18px;display:inline-block;width:46px;text-align:left;margin-left:9px}}.top1 td{{border-bottom:3px solid {INK}}}.deck b{{font-weight:800;color:{RED}}}.st div{{font-size:20px}}.st b{{font-size:25px}}</style><body>{masthead_html("hockey", center=D["center"])}
+.fit td.g{{font-weight:800;font-size:27px;color:{INK}}}.ct p b{{font-weight:800}}.ct p{{font:500 20px/1.3 Inter;color:{INK};margin-top:6px}}.fit s{{text-decoration:none;color:{MUTE};font-weight:500;font-size:18px;display:inline-block;width:46px;text-align:left;margin-left:9px}}.t em{{font:600 17px Inter;color:{MUTE};letter-spacing:0;margin-left:10px}}.deck b{{font-weight:800;color:{RED}}}.st div{{font-size:20px}}.st b{{font-size:25px}}</style><body>{masthead_html("hockey", center=D["center"])}
 <div class="top">{team_logo("nhl", D["team"], 112, tight=True)}<div><h1 style="color:{D["color"]}">{D["title"]}</h1><div class="deck">{D["deck"]}</div></div></div>
 <div class="ct">{D["value_title"]}</div><div class="val">{val}</div>
-<div class="ct">{D["fit_title"]}<p>{D["fit_note"].format(**fill)}</p></div><table class="fit"><tr><th style="text-align:left;padding-left:0">Team</th><th>Cap to<br>clear</th><th>If Tampa Bay<br>keeps half</th><th>Has its<br>2027 first</th><th>Prospect<br>pool rank</th><th>Goals per<br>game, rank</th><th>Goals allowed<br>per game, rank</th><th>Power play,<br>rank</th></tr>{rows}</table>
+<div class="ct">{D["fit_title"]}<p>{D["fit_note"].format(**fill)}</p></div><table class="fit"><tr><th style="text-align:left;padding-left:0">Team</th><th>Cap to<br>clear</th><th>If Tampa Bay<br>keeps half</th><th>Has its<br>2027 first</th><th>Prospect<br>pool rank</th><th>Goals per<br>game, rank</th><th>Power play,<br>rank</th></tr>{rows}</table>
 <div class="st">{st}</div></body>"""
 shoot(html, f"{A.out}/{D['slug']}-trade-market.png")

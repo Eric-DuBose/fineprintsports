@@ -1,6 +1,6 @@
 {
  "date": "2026-12-30",
- "fetched_utc": "2026-12-30T16:33:22Z",
+ "fetched_utc": "2026-12-30T22:34:47Z",
  "source": "ESPN injury report; ESPN probable starters; NHL rosters",
  "injuries": [
   {
@@ -54,18 +54,18 @@
   {
    "team": "BUF",
    "name": "Josh Norris",
+   "status": "Injured Reserve",
+   "fantasy": "IR"
+  },
+  {
+   "team": "BUF",
+   "name": "Jack Quinn",
    "status": "Out",
    "fantasy": "OUT"
   },
   {
    "team": "BUF",
    "name": "Mattias Samuelsson",
-   "status": "Injured Reserve",
-   "fantasy": "IR"
-  },
-  {
-   "team": "BUF",
-   "name": "Jason Zucker",
    "status": "Injured Reserve",
    "fantasy": "IR"
   },
@@ -90,8 +90,8 @@
   {
    "team": "CHI",
    "name": "Patrick Kane",
-   "status": "Out",
-   "fantasy": "OUT"
+   "status": "Day-To-Day",
+   "fantasy": "Day-To-Day"
   },
   {
    "team": "CHI",
@@ -126,8 +126,8 @@
   {
    "team": "DAL",
    "name": "Casey DeSmith",
-   "status": "Out",
-   "fantasy": "OUT"
+   "status": "Day-To-Day",
+   "fantasy": "Day-To-Day"
   },
   {
    "team": "DAL",
@@ -263,6 +263,12 @@
   },
   {
    "team": "NSH",
+   "name": "Ross Colton",
+   "status": "Day-To-Day",
+   "fantasy": "Day-To-Day"
+  },
+  {
+   "team": "NSH",
    "name": "Mavrik Bourque",
    "status": "Injured Reserve",
    "fantasy": "IR"
@@ -270,14 +276,14 @@
   {
    "team": "NJD",
    "name": "Anton Silaev",
-   "status": "Day-To-Day",
-   "fantasy": "Day-To-Day"
+   "status": "Injured Reserve",
+   "fantasy": "IR"
   },
   {
    "team": "NJD",
    "name": "Luke Hughes",
-   "status": "Out",
-   "fantasy": "OUT"
+   "status": "Day-To-Day",
+   "fantasy": "Day-To-Day"
   },
   {
    "team": "NJD",
@@ -414,8 +420,8 @@
   {
    "team": "SJS",
    "name": "Michael Misa",
-   "status": "Out",
-   "fantasy": "OUT"
+   "status": "Day-To-Day",
+   "fantasy": "Day-To-Day"
   },
   {
    "team": "SJS",
@@ -455,8 +461,26 @@
   },
   {
    "team": "TBL",
+   "name": "Jake Guentzel",
+   "status": "Day-To-Day",
+   "fantasy": "Day-To-Day"
+  },
+  {
+   "team": "TBL",
    "name": "Brandon Hagel",
-   "status": "Out",
+   "status": "Day-To-Day",
+   "fantasy": "Day-To-Day"
+  },
+  {
+   "team": "TBL",
+   "name": "Charle-Edouard D'Astous",
+   "status": "Day-To-Day",
+   "fantasy": "Day-To-Day"
+  },
+  {
+   "team": "TBL",
+   "name": "Nikita Kucherov",
+   "status": "Suspension",
    "fantasy": "OUT"
   },
   {
@@ -470,18 +494,6 @@
    "name": "Yanni Gourde",
    "status": "Injured Reserve",
    "fantasy": "IR"
-  },
-  {
-   "team": "TBL",
-   "name": "Charle-Edouard D'Astous",
-   "status": "Out",
-   "fantasy": "OUT"
-  },
-  {
-   "team": "TBL",
-   "name": "Jake Guentzel",
-   "status": "Out",
-   "fantasy": "OUT"
   },
   {
    "team": "TBL",
@@ -599,15 +611,21 @@
   },
   {
    "team": "VGK",
+   "name": "Rasmus Andersson",
+   "status": "Day-To-Day",
+   "fantasy": "Day-To-Day"
+  },
+  {
+   "team": "VGK",
+   "name": "Victor Olofsson",
+   "status": "Day-To-Day",
+   "fantasy": "Day-To-Day"
+  },
+  {
+   "team": "VGK",
    "name": "Brett Howden",
    "status": "Injured Reserve",
    "fantasy": "IR-LT"
-  },
-  {
-   "team": "WSH",
-   "name": "Jordan Kyrou",
-   "status": "Day-To-Day",
-   "fantasy": "Day-To-Day"
   },
   {
    "team": "WSH",
@@ -917,7 +935,6 @@
    8478472,
    8478854,
    8479365,
-   8479368,
    8479638,
    8480029,
    8480803,
@@ -1056,6 +1073,7 @@
    8481559,
    8481721,
    8482146,
+   8482194,
    8482684,
    8483695,
    8484834,
@@ -1515,7 +1533,7 @@
   },
   "BUF": {
    "name": "Ukko-Pekka Luukkonen",
-   "confirmed": false
+   "confirmed": true
   },
   "BOS": {
    "name": "Michael DiPietro",
@@ -1523,11 +1541,11 @@
   },
   "EDM": {
    "name": "Devon Levi",
-   "confirmed": false
+   "confirmed": true
   },
   "VAN": {
    "name": "Leevi Merilainen",
-   "confirmed": false
+   "confirmed": true
   },
   "SEA": {
    "name": "Joey Daccord",
@@ -1535,7 +1553,7 @@
   },
   "LAK": {
    "name": "Anton Forsberg",
-   "confirmed": false
+   "confirmed": true
   },
   "TOR": {
    "name": "Sergei Bobrovsky",

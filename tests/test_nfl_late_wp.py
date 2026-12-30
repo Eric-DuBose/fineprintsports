@@ -174,3 +174,16 @@ def test_st_brown_keeps_his_whole_surname():
     exec("\n".join(l for l in src.splitlines() if l.startswith(("def last(", "nm_ = "))), ns)
     assert [ns["last"](x) for x in ("Amon-Ra St. Brown", "Kyle Van Noy", "Jared Goff", "Brian Thomas Jr.")] == ["St. Brown", "Van Noy", "Goff", "Thomas"]
     assert [ns["nm_"](x) for x in ("A.St. Brown", "16-J.Goff", "J.K.Dobbins")] == ["St. Brown", "Goff", "Dobbins"]
+
+
+def test_later_value_mixes_the_next_snap_and_the_result():
+    game = np.array(["a", "a", "a", "b"]); home = np.array([True, False, True, True])
+    v, y = np.array([.6, .3, .8, .5]), np.array([1., 0., 1., 0.])   # home values .6 .7 .8, home wins game a
+    t = W.later_value(game, home, v, y, lam=.5)
+    assert t.tolist() == pytest.approx([.5 * .7 + .5 * .9, 1 - .9, 1., 0.])
+
+
+def test_the_second_late_fit_is_for_a_team_in_the_lead():
+    two = {**MODEL, "late2": [Fixed(.70), Fixed(.80)]}; X = pd.DataFrame([snap(gsr=300, sd=3), snap(gsr=300, sd=0), snap(gsr=300, sd=-3), snap(gsr=900, sd=3)])
+    assert W.predict(two, X, np.tile([.3, .1, 0, .5, 0, .03, .07], (4, 1))) == pytest.approx([.75, .60, .60, .40])
+    assert W.STEP_SINCE == "2026-12-29"      # Giants at Lions, Dec 28, keeps the version it was reposted with

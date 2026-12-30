@@ -85,8 +85,8 @@ scorecard's number crunching are plain scripts with no model calls.
 
 - NFL win probability (model 23, open after v3, Dec 27): catch nflverse over the whole game first. Train the full-game model from
   2006 (first look: gap .0067 -> .0055 log loss), anchor the opening number to the spread, add home field and random input
-  subsets per tree. Then third downs in field goal range for a leader by 1 to 5 (too high; test: the average step on
-  those snaps has an interval containing 0), touchdowns that lower the scorer's chance, penalty snaps before a try, a smooth
+  subsets per tree. Then the rest of the third-down fault for a leader by 1 to 5 (still about 1 point too high after
+  v3.2; test: the average step on those snaps has an interval containing 0), the second late fit for tied teams, touchdowns that lower the scorer's chance, penalty snaps before a try, a smooth
   make curve near 60 yards, tied games inside 2:00, 6-point leads, fourth
   downs near the goal line, and a plain average of the full-game and late models. Untested ideas nflverse does not use: a
   quarterback leaving hurt, how the teams are playing that day, weather. Whole-game calibration still misses item 2.
@@ -96,6 +96,9 @@ scorecard's number crunching are plain scripts with no model calls.
 - NFL win probability v3 against v2.3 and nflverse, PRE-REGISTERED Dec 27 on games from Dec 28 2026 on: log loss in the last 10:00
   (primary) and the last 5:00 of one-score games, paired by game. AMENDED Dec 29: games from Dec 28 on post on v3.1, which prices
   field goal tries differently. Score v3 against v2.3 without those snaps, and v3.1 against v3 on those snaps alone. house_wp.pkl still holds the v2.3 model as "wp".
+
+- NFL win probability v3.2 against v3.1, PRE-REGISTERED Dec 29 on games from Dec 31 2026 on: log loss in the last 10:00 with the
+  offense in the lead, paired by game. Expect seasons, not weeks, before it settles. house_wp.pkl holds v3.1's fit as "late" and v3.2's as "late2".
 
 - NHL player on-ice ratings, from Dec 25 2026: `python3 nhl/shadow/grade.py` (log `data/models/nhl_pregame_rapm_shadow.csv`,
   plan and frozen settings in `nhl/shadow/README.md`). Report it to Eric; a switch needs his yes, the Statistician and the

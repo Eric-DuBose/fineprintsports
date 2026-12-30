@@ -1,0 +1,57 @@
+{
+ "post": "Open it to see where each one came from.",
+ "alt": "Final score Red Wings 4, Rangers 5. Win chance after every goal, with New York at 65% before puck drop. Deserve to Win grid of possible scores: New York 71.4%, Detroit 28.6%. Rink map of goals and chances, table of team chances (New York 3.00 expected goals, Detroit 1.91), every shot in order, three stars and goaltenders: Garand 22 of 26, Tarasov 21 of 26.",
+ "written_by": "claude-haiku-5-5",
+ "fact_lock": [
+  [
+   "post",
+   "Both teams had 26 shots on goal.",
+   "shots {'NYR': [26], 'DET': [26]} no team named; unread: both"
+  ],
+  [
+   "post",
+   "Our model still gives New York a 71% edge on the chances.",
+   "71.0% for NYR: not among the numbers we kept; unread: edge"
+  ],
+  [
+   "fine_print",
+   "Shots were tied at 26 each, but New York created 3.00 expected goals (xG) to Detroit's 1.91.",
+   "score 26-26; also unread: 0, 1, 3, 9, goals, shots"
+  ],
+  [
+   "fine_print",
+   "Detroit's four goals came on 1.91 expected, and Tarasov allowed 2.0 more goals than expected.",
+   "unread: 1, 9"
+  ],
+  [
+   "vt",
+   "Replaying every shot at league-average goaltending, New York wins 71.4% of the time.",
+   "zone time ; also unread: every, shot, wins"
+  ],
+  [
+   "vt",
+   "The Rangers scored five on 3.00 expected goals, and Detroit's four on 1.91 kept it close.",
+   "unread: 0, 1, 3, 9, four, goals"
+  ],
+  [
+   "calls",
+   "3.00 Expected goals for New York, against 1.91 for Detroit",
+   "not confirmed"
+  ],
+  [
+   "calls",
+   "26-26 Shots on goal, the same for both teams",
+   "not confirmed"
+  ],
+  [
+   "calls",
+   "54% Offensive zone time for Detroit, against 46% for New York",
+   "not confirmed"
+  ],
+  [
+   "calls",
+   "2.09 Goals allowed above expected for D. Garand, saving 22 of 26",
+   "not confirmed"
+  ]
+ ]
+}

@@ -1,0 +1,35 @@
+{
+  "x": "https://x.com/i/status/2138111418696339845",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5u7ay5bzc23",
+  "updated_at": "2026-12-30T03:14:26.969949+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "\"Nashville tied it in the third\" undersells the hook after \"6 seconds left\" and makes the reader piece together the timing. The tying goal was Forsberg's at 19:58 of the third, so the story now names him.",
+      "Note for the graphics desk, not a hold: card 4 is headed \"leader's win chance\", but the 1-1 and 4-4 rows are ties with no leader. Those figures appear to be Tampa Bay's win chance."
+    ],
+    "before": "Predators 5, Lightning 4 (SO)\n\nTampa Bay's win chance hit 100% with 6 seconds left. Nashville tied it in the third, then won the shootout.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Smashville #GoBolts",
+    "after": "Predators 5, Lightning 4 (SO)\n\nTampa Bay's win chance hit 100% with 6 seconds left. Filip Forsberg still tied it, and Nashville won the shootout.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Smashville #GoBolts",
+    "model": "claude-sonnet-5-6"
+  },
+  "signoff": {
+    "editor_in_chief": "signed",
+    "at": "2026-12-30T03:14:16+00:00",
+    "reviews": {
+      "league check": {
+        "verdict": "pass",
+        "note": "nhl-recap against ESPN's feed"
+      },
+      "copy editor": {
+        "verdict": "fix"
+      },
+      "copy check": {
+        "verdict": "pass"
+      },
+      "claim check": {
+        "verdict": "pass",
+        "note": "{\"game record\": \"ESPN\", \"cut\": [\"Filip Forsberg still tied it, and Nashville won the shootout.\"], \"cards left off\": [], \"why\": [], \"went out as\": \"Predators 5, Lightning 4 (SO)\\n\\nTampa Bay's win chance hit 100% with 6 seconds left. Lucas Mercuri scored twice for the Lightning.\\n\\nToday's Fine Print"
+      }
+    }
+  }
+}

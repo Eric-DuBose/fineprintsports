@@ -107,6 +107,7 @@ def test_the_scorecard_is_not_a_game_and_still_posts_signed(tmp_path, monkeypatc
     """Dec 29 2026: the real week 16 Scorecard, sent through post_one with only the senders and the paid edit replaced. It crashed in home_of."""
     import post, signoff
     d = ROOT / "graphics/nfl/2026-12-29"; cap = json.loads((d / "2026_16_scorecard.json").read_text()); sent = []; mark = tmp_path / "nfl-2026_16_scorecard.json"
+    monkeypatch.setattr(post, "x_too_old", lambda day: False)   # as on the day it posted; X takes a recap until noon the next day
     monkeypatch.setattr(post, "ROOT", tmp_path)
     monkeypatch.setattr(post, "copy_edit", lambda text, label, *k, **kw: signoff.review(label, "copy check", "pass") or (text, None, {"verdict": "PASS"}))
     for n in ("x_post", "bsky_post"): monkeypatch.setattr(post, n, lambda png, text, *k, **kw: sent.append(text) or "https://x")

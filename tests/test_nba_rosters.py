@@ -44,6 +44,7 @@ def test_the_davis_trade_and_his_missed_games():
     """The real Dec 29 report: Davis and Green change teams on Dec 30 and nobody else; no Dec 29 number moves; he hasn't 'missed' the Warriors' season."""
     code = ("import sys; sys.path.insert(0, 'nba'); import availability as AV, models as M\n"
             "M.GAMES = M.GAMES[M.GAMES.date_et < '2026-12-29']\n"
+            "M.TB, M.PB = (t[t.game_id.isin(M.GAMES.game_id)] for t in (M.TB, M.PB))\n"   # box scores stop at the same day, however many games come later
             "import rosters as RO; L = RO.lists; RO.lists = lambda a, d=None: L(min(a, '2026-12-29'), d)\n"
             "assert AV.moves('2026-12-29') == {}\n"
             "assert AV.moves('2026-12-30') == {'6583': ('GS', '2026-12-29'), '6589': ('WSH', '2026-12-29')}, AV.moves('2026-12-30')\n"

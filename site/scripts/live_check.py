@@ -52,16 +52,19 @@ def recap(gid, pbp, m):
 
 
 def why(gid, pbp, js, m):
-    """Each shot the two score differently, and which of the model's inputs is behind it."""
+    """(real, rounding): the shots the two score differently and the inputs behind each, and how many differ only because an angle sits on
+    one of the model's cuts. Processors round the last digit of an angle differently, so a model fitted on one machine can send such a
+    shot the other way on the next. The page always goes with the machine that fitted it."""
     ev = pd.DataFrame(list(fetch_pbp.rows(gid, xg.season_of(gid), pbp)), columns=fetch_pbp.COLS)
     for c in ("x", "y", "team_id", "p1", "p2", "goalie_id", "situation"): ev[c] = pd.to_numeric(ev[c], errors="coerce")
-    q = xg.features(ev); q["xg"] = xg.predict(m, q); page_ = {i: (x, f) for i, x, f in js["inputs"]}; out = []
+    q = xg.features(ev); q["xg"] = xg.predict(m, q); q["low"] = xg.predict(m, q.assign(angle=q.angle * (1 - 1e-9))); page_, out, rounding = {i: (x, f) for i, x, f in js["inputs"]}, [], 0
     for _, r in q.iterrows():
         x, f = page_.pop(r.idx, (None, {}))
-        if x is None or abs(x - r.xg) > 1e-6:
+        if x is not None and abs(x - r.xg) > 1e-6 and abs(x - r.low) < 1e-6: rounding += 1
+        elif x is None or abs(x - r.xg) > 1e-6:
             off = {k: (f.get(k), float(r[k])) for k in xg.FEATS if x is not None and abs((f.get(k) if f.get(k) is not None else 1e9) - float(r[k])) > 0}
             e = pbp["plays"][r.idx]; out.append(f"shot {r.idx} (P{r.period} {r.sec}s) page {x}, recap {r.xg}; inputs that differ: {off or 'none'}; at {r.x},{r.y}, side {e.get('homeTeamDefendingSide')}, {r.shot_type}, distance {r.dist!r}, angle {r.angle!r}, speed {r.speed!r}")
-    return out + [f"shot {i} is only on the page" for i in page_]
+    return out + [f"shot {i} is only on the page" for i in page_], rounding
 
 
 def shapes(o, pre=""):
@@ -93,7 +96,6 @@ def check(gid, tmp, m, online, say_all=True):
             reports = [urllib.request.urlopen(urllib.request.Request(f"https://www.nhl.com/scores/htmlreports/{y}{y + 1}/T{s}{str(gid)[4:]}.HTM", headers={"User-Agent": "Mozilla/5.0 fineprint-stats/0.1"}), timeout=30).read().decode("utf-8", "replace") for s in "HV"]
     js, py = page(tmp, gid, pbp, reports), recap(gid, pbp, m)
     bad = [f"{t} {name}: page {js['teams'][t][k]:.4g}, recap code {py[t][k]:.4g}" for t in (A, H) for k, name in KEYS if abs(js["teams"][t][k] - py[t][k]) > (0.001 if k == "xg" else 1e-9)]
-    if any("xG" in b for b in bad): bad += why(gid, pbp, js, m)
     c = pbp.get("clock") or {}
     print(f"{gid} {A} at {H} | {pbp.get('gameState')} {js['status'].get('text')} | feed clock {c.get('timeRemaining')} running={c.get('running')} break={c.get('inIntermission')} | "
           + " | ".join(f"{t} {js['score'][t]}, {js['teams'][t]['sog']} shots (NHL {js['official'].get(t, 'not yet')}), {js['teams'][t]['blocks']} blocks, {js['teams'][t]['xg']:.2f} xG" for t in (A, H)) + reading(gid, pbp, js))
@@ -118,6 +120,10 @@ def check(gid, tmp, m, online, say_all=True):
         keep, old = SEEN.get(gid), page(tmp, gid, json.loads((SAVED / f"{gid}_pbp.json").read_text()), None)
         SEEN.pop(gid); reading(gid, None, old); said = reading(gid, None, js); SEEN[gid] = keep
         if said: print("   changed by the NHL since the recap" + said + " | xG " + ", ".join(f"{t} {old['teams'][t]['xg']:.2f} to {js['teams'][t]['xg']:.2f}" for t in (A, H)))
+    if any(" xG: " in b for b in bad):
+        real, rounding = why(gid, pbp, js, m)
+        if real: bad += real
+        elif rounding: bad = [b for b in bad if " xG: " not in b and ": xgf " not in b and ": xga " not in b]; print(f"   {rounding} shot scored apart only by this machine's rounding of an angle")
     for b in bad: print("   DIFFERENT", b)
     if not bad and say_all: print("   page and recap code agree")
     return not bad

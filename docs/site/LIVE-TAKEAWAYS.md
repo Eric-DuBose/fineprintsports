@@ -7,9 +7,10 @@ to do next. Add to it after every night we watch. The check that fills it: run t
 ## What limits us
 
 **1. The NHL changes a game's record, during it and after it.**
-In one four-minute watch on Dec 29, one shot was moved or removed (Pittsburgh, 1st period, 16:20) and one was rescored (Detroit, 1st
-period, 19:41). The night before, our recap gave Washington 4.67 xG from the record it read minutes after the final. The same model on
-the next evening's record gives 4.20. The recap we posted and the league's record can drift apart by about half a goal.
+In one four-minute watch of seven games on Dec 29, 18 shots got a new xG because the league moved or retyped something, 5 were added
+late and 4 vanished or changed time. It goes on after the final. Our Dec 28 recap gave Washington 4.67 xG from the record it read
+minutes after the horn. By the next evening the league had added two of that game's shots, dropped two and changed one, and
+Washington's xG was 4.20. The other six recaps from that night moved by 0.01 or less for this reason.
 *Next:* the check now names the shots that changed after each recap. Read a week of it, then decide if recaps should wait a few minutes longer.
 
 **2. The numbers run behind the ice.**
@@ -44,6 +45,16 @@ shots' xG slightly until the next build.
 On Dec 29 the check saw live play and first intermissions from the real feed. Overtime, a shootout, the few minutes between the last horn
 and the official final, and a postponed game are built from finished games' records and the feed's own labels, and tested on replays.
 *Next:* run the check during a late overtime, and look at the first real shootout.
+
+**9. The league's shot total can lag its own shot list.**
+On Dec 29 the league listed 13 Dallas shots while its total said 12. A game that has just started has no total at all.
+*Next:* nothing to fix. The page counts the list, and says so when the total disagrees.
+
+**10. Two computers can score one shot differently.**
+Our model runs in Python on rented machines, and their processors round the last digit of an angle differently. When a shot's angle sits
+exactly on one of the model's cut points, it can land on either side. We saw one shot move by 0.003 xG this way, and on saved games it
+touches 29 of 190, usually one shot each. The page always agrees with the machine that fitted the model.
+*Next:* tell the Modeler. Rounding angles in `xg.py` before fitting would end it, but that changes posting code, so it needs past-game testing.
 
 ## What we can improve
 

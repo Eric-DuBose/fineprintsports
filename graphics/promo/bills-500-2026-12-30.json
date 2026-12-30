@@ -2,7 +2,7 @@
  "date": "2026-12-30",
  "png": "bills-500-2026-12-30.png",
  "text": "The last time the Bills were .500 all time in the regular season, it was October 1969. They have spent the 899 games since then underwater, as deep as 69 games under in 1987.\n\nA win Sunday in Miami gets them back to even at 512-512-8.\n\n#BillsMafia #NFL",
- "alt": "57 years underwater. A line chart of every Buffalo Bills regular season game since 1960, drawn as an ocean floor with .500 as the water line. They peak at 20 games over on Sept. 10, 1967, are last at .500 on Oct. 19, 1969, and hit bottom at 69 games under on Oct. 11, 1987. The Super Bowl teams and the rest of the 1990s lift them to 9 under by Nov. 19, 2000. They sink to 63 under by Dec. 23, 2018, then climb to 1 under now, at 511-512-8. A win Sunday in Miami makes it 512-512-8. Our model gives Buffalo an 88.8% chance to win.",
+ "alt": "57 years underwater. A line chart of every Buffalo Bills regular season game since 1960, drawn as an ocean floor with .500 as the water line. They peak at 20 games over on Sept. 10, 1967, are last at .500 on Oct. 19, 1969, and hit bottom at 69 games under on Oct. 11, 1987. The Super Bowl teams and the rest of the 1990s lift them to 9 under by Nov. 19, 2000. They sink to 63 under by Dec. 23, 2018, then climb to 1 under now, at 511-512-8. A win Sunday in Miami makes it 512-512-8. Only three teams have climbed back to .500 from deeper: the Steelers (102 under, even in 2002), Eagles (96, 2025) and Broncos (72, 1996). Our model gives Buffalo an 88.8% chance to win.",
  "headline": "57 years underwater: the Bills are one win from .500 all time in the regular season",
  "facts": {
   "ask": "Eric, Dec 30 2026: post at 7:30 PM ET with #BillsMafia #NFL. Use only those two hashtags.",
@@ -25,7 +25,8 @@
   "season_2026": "13-2, both losses to New England; win No. 500 was Sept 17 vs Detroit, the first regular season game at new Highmark Stadium",
   "next": "Buffalo at Miami, Sunday Jan 3 2027, 1:00 PM ET",
   "model": "The Fine Print NFL model, Dec 30: Buffalo 88.8% to win",
-  "sources": "nflverse and FiveThirtyEight game scores; all 67 season records match Wikipedia and Pro Football Reference"
+  "sources": "nflverse and FiveThirtyEight game scores; all 67 season records match Wikipedia and Pro Football Reference",
+  "deeper_climbs": "Regular season. Teams that got back to .500 after being more than 69 under: Steelers 102 under in 1972, even in 2002; Eagles 96 under in 1988, even Sept 4 2025; Broncos 72 under in 1973, even in 1996. No others."
  },
  "league": {
   "sport": "nfl",

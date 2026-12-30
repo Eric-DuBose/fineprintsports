@@ -43,9 +43,9 @@
   "team": "BOS",
   "id": "4433188",
   "name": "Devin Carter",
-  "status": "Day-To-Day",
-  "detail": "Carter (right wrist sprain) is questionable for Wednesday's game against Chicago, per Taylor Snow of the Celtics' official site.",
-  "since": "2026-12-29"
+  "status": "Out",
+  "detail": "Carter (right wrist sprain) is out for Wednesday's game against Chicago, Taylor Snow of the Celtics' official site reports.",
+  "since": "2026-12-30"
  },
  {
   "team": "BKN",
@@ -73,6 +73,22 @@
  },
  {
   "team": "CHI",
+  "id": "4066650",
+  "name": "Zach Collins",
+  "status": "Day-To-Day",
+  "detail": "Collins (illness) is probable for Wednesday's game against the Celtics.",
+  "since": "2026-12-30"
+ },
+ {
+  "team": "CHI",
+  "id": "4278067",
+  "name": "Nic Claxton",
+  "status": "Day-To-Day",
+  "detail": "Claxton (left midfoot sprain) is probable for Wednesday's game against the Celtics.",
+  "since": "2026-12-30"
+ },
+ {
+  "team": "CHI",
   "id": "4397189",
   "name": "Jalen Smith",
   "status": "Out",
@@ -94,6 +110,22 @@
   "status": "Out",
   "detail": "Tomlin (back) has been ruled out for Tuesday's game against the Spurs.",
   "since": "2026-12-14"
+ },
+ {
+  "team": "DAL",
+  "id": "4683688",
+  "name": "Dereck Lively II",
+  "status": "Out",
+  "detail": "Lively (foot) was assigned to the G League's Texas Legends on Wednesday.",
+  "since": "2026-12-30"
+ },
+ {
+  "team": "DAL",
+  "id": "5041939",
+  "name": "Cooper Flagg",
+  "status": "Day-To-Day",
+  "detail": "Flagg racked up 39 points (13-29 FG, 5-8 3Pt, 8-8 FT), 11 rebounds, 10 assists, three steals and three blocks across 37 minutes during Tuesd",
+  "since": "2026-12-30"
  },
  {
   "team": "DAL",
@@ -121,14 +153,6 @@
  },
  {
   "team": "DAL",
-  "id": "4683688",
-  "name": "Dereck Lively II",
-  "status": "Out",
-  "detail": "Dallas recalled Lively (foot) from the G League's Texas Legends on Sunday.",
-  "since": "2026-12-28"
- },
- {
-  "team": "DAL",
   "id": "5105806",
   "name": "Jett Howard",
   "status": "Out",
@@ -137,19 +161,19 @@
  },
  {
   "team": "DEN",
-  "id": "3936099",
-  "name": "Derrick Jones Jr.",
-  "status": "Day-To-Day",
-  "detail": "Jones (groin) exited Monday's 113-101 loss to Minnesota and did not return, finishing with three points (1-1 FG, 1-2 FT) and three rebounds ",
-  "since": "2026-12-29"
- },
- {
-  "team": "DEN",
   "id": "4066648",
   "name": "Rui Hachimura",
   "status": "Out",
-  "detail": "Hachimura (illness) is out for Monday's matchup with Minnesota.",
-  "since": "2026-12-29"
+  "detail": "Hachimura (illness) is out for Thursday's game against Minnesota, per Harrison Wind of TheDNVR.com.",
+  "since": "2026-12-30"
+ },
+ {
+  "team": "DEN",
+  "id": "3936099",
+  "name": "Derrick Jones Jr.",
+  "status": "Out",
+  "detail": "Jones (right adductor strain) is out for Thursday's game against Minnesota, per Brendan Vogt of TheDNVR.com.",
+  "since": "2026-12-30"
  },
  {
   "team": "DEN",
@@ -166,6 +190,14 @@
   "status": "Out",
   "detail": "Jones (thumb) has been ruled out for Monday's game against the Timberwolves.",
   "since": "2026-12-28"
+ },
+ {
+  "team": "DET",
+  "id": "5037878",
+  "name": "Ugonna Onyenso",
+  "status": "Day-To-Day",
+  "detail": "Onyenso agreed to a two-way contract with the Pistons on Thursday.",
+  "since": "2026-12-30"
  },
  {
   "team": "DET",
@@ -206,6 +238,14 @@
   "status": "Out",
   "detail": "Cunningham (knee) has progressed to on-court basketball activity, and his status will be updated in two weeks.",
   "since": "2026-12-26"
+ },
+ {
+  "team": "GS",
+  "id": "3134903",
+  "name": "Gary Payton II",
+  "status": "Day-To-Day",
+  "detail": "Payton (knee) is questionable for Wednesday's game against Houston.",
+  "since": "2026-12-30"
  },
  {
   "team": "GS",
@@ -252,7 +292,39 @@
   "id": "4433192",
   "name": "Tari Eason",
   "status": "Day-To-Day",
-  "detail": "Eason (thigh) has been ruled out for Tuesday's game against the Lakers, Benjamin Royer of The Orange County Register reports.",
+  "detail": "Eason (thigh) is questionable to play Wednesday against the Warriors.",
+  "since": "2026-12-30"
+ },
+ {
+  "team": "HOU",
+  "id": "2991230",
+  "name": "Fred VanVleet",
+  "status": "Out",
+  "detail": "VanVleet (right knee injury management) is out for Wednesday's game against the Warriors.",
+  "since": "2026-12-30"
+ },
+ {
+  "team": "HOU",
+  "id": "4871144",
+  "name": "Alperen Sengun",
+  "status": "Day-To-Day",
+  "detail": "Sengun (right hand sprain) is questionable for Wednesday's game against the Warriors.",
+  "since": "2026-12-30"
+ },
+ {
+  "team": "HOU",
+  "id": "3202",
+  "name": "Kevin Durant",
+  "status": "Out",
+  "detail": "Durant (rest) is out for Wednesday's game against the Warriors.",
+  "since": "2026-12-30"
+ },
+ {
+  "team": "HOU",
+  "id": "5105553",
+  "name": "Julian Phillips",
+  "status": "Day-To-Day",
+  "detail": "Phillips was recalled from the G League's Rio Grande Valley Vipers on Wednesday, Varun Shankar of the Houston Chronicle reports.",
   "since": "2026-12-30"
  },
  {
@@ -315,7 +387,7 @@
   "team": "MEM",
   "id": "4594326",
   "name": "Kris Murray",
-  "status": "Out",
+  "status": "Day-To-Day",
   "detail": "Murray (back) has been ruled out for Tuesday's game against the Spurs.",
   "since": "2026-12-30"
  },
@@ -369,18 +441,18 @@
  },
  {
   "team": "MIL",
-  "id": "4591725",
-  "name": "Ryan Rollins",
-  "status": "Day-To-Day",
-  "detail": "Rollins (lumbar spine spasm) is out for Tuesday's game against the Thunder.",
+  "id": "3134907",
+  "name": "Kyle Kuzma",
+  "status": "Out",
+  "detail": "Kuzma (right external oblique muscle strain) is out for Thursday's game against the Hawks.",
   "since": "2026-12-30"
  },
  {
   "team": "MIL",
-  "id": "3134907",
-  "name": "Kyle Kuzma",
+  "id": "4591725",
+  "name": "Ryan Rollins",
   "status": "Day-To-Day",
-  "detail": "Kuzma (right external oblique muscle strain) is out for Tuesday's game against the Thunder.",
+  "detail": "Rollins (lumbar spine spasm) is out for Tuesday's game against the Thunder.",
   "since": "2026-12-30"
  },
  {
@@ -451,17 +523,17 @@
   "team": "NO",
   "id": "4397136",
   "name": "Saddiq Bey",
-  "status": "Day-To-Day",
-  "detail": "Bey (illness) is questionable for Wednesday's game against the Pistons.",
-  "since": "2026-12-29"
+  "status": "Out",
+  "detail": "Bey (illness) has been ruled out for Wednesday's game against Detroit.",
+  "since": "2026-12-30"
  },
  {
-  "team": "NY",
-  "id": "3914044",
-  "name": "Landry Shamet",
+  "team": "NO",
+  "id": "4278104",
+  "name": "Michael Porter Jr.",
   "status": "Day-To-Day",
-  "detail": "Shamet (calf) is listed as probable for Wednesday's game against the Jazz.",
-  "since": "2026-12-29"
+  "detail": "Porter (illness) has been downgraded to questionable for Wednesday's game against Detroit.",
+  "since": "2026-12-30"
  },
  {
   "team": "NY",
@@ -537,6 +609,14 @@
  },
  {
   "team": "ORL",
+  "id": "5214637",
+  "name": "Noah Penda",
+  "status": "Out",
+  "detail": "Orlando recalled Penda (hamstring) from the G League's Osceola Magic on Tuesday.",
+  "since": "2026-12-30"
+ },
+ {
+  "team": "ORL",
   "id": "4065654",
   "name": "Jonathan Isaac",
   "status": "Out",
@@ -569,14 +649,6 @@
  },
  {
   "team": "ORL",
-  "id": "5214637",
-  "name": "Noah Penda",
-  "status": "Out",
-  "detail": "Penda (hamstring) has been ruled out for Wednesday's game against Cleveland.",
-  "since": "2026-12-15"
- },
- {
-  "team": "ORL",
   "id": "5107251",
   "name": "Izaiyah Nelson",
   "status": "Out",
@@ -585,10 +657,18 @@
  },
  {
   "team": "PHI",
-  "id": "3917376",
-  "name": "Jaylen Brown",
-  "status": "Day-To-Day",
-  "detail": "Brown (left hamstring) is out for Tuesday's game against Sacramento, per Kris Rhim of ESPN.com.",
+  "id": "3059318",
+  "name": "Joel Embiid",
+  "status": "Out",
+  "detail": "Embiid (ankle) is out for Wednesday's game against Phoenix, Kris Rhim of ESPN.com reports.",
+  "since": "2026-12-30"
+ },
+ {
+  "team": "PHI",
+  "id": "1966",
+  "name": "LeBron James",
+  "status": "Out",
+  "detail": "James (back) is out for Wednesday's game against the Suns, Noah Levick of NBC Sports Philadelphia reports.",
   "since": "2026-12-30"
  },
  {
@@ -622,6 +702,14 @@
   "status": "Out",
   "detail": "Williams underwent surgery Thursday to repair a torn labrum in his left shoulder and will miss an extended period of time, Shams Charania of",
   "since": "2026-09-11"
+ },
+ {
+  "team": "POR",
+  "id": "4706557",
+  "name": "Chris Youngblood",
+  "status": "Day-To-Day",
+  "detail": "Youngblood (heel) contributed zero points (0-2 FG, 0-2 3Pt) and two rebounds over eight minutes during Thursday's 118-109 victory over the J",
+  "since": "2026-12-30"
  },
  {
   "team": "POR",
@@ -745,6 +833,14 @@
  },
  {
   "team": "UTAH",
+  "id": "4397077",
+  "name": "Jaxson Hayes",
+  "status": "Day-To-Day",
+  "detail": "Hayes (left knee tendinitis) is questionable for Wednesday's game against the Knicks.",
+  "since": "2026-12-30"
+ },
+ {
+  "team": "UTAH",
   "id": "3102530",
   "name": "Jusuf Nurkic",
   "status": "Out",
@@ -769,19 +865,35 @@
  },
  {
   "team": "WSH",
-  "id": "5174563",
-  "name": "Kyshawn George",
-  "status": "Day-To-Day",
-  "detail": "George (groin) is questionable for Wednesday's game against Toronto.",
-  "since": "2026-12-29"
+  "id": "6589",
+  "name": "Draymond Green",
+  "status": "Out",
+  "detail": "Green was traded to the Wizards on Tuesday as part of a deal that sends Anthony Davis to the Warriors, per Shams Charania of ESPN.",
+  "since": "2026-12-30"
  },
  {
   "team": "WSH",
   "id": "5144126",
   "name": "Will Riley",
+  "status": "Out",
+  "detail": "Riley (migraine) has been ruled out for Wednesday's game at Toronto.",
+  "since": "2026-12-30"
+ },
+ {
+  "team": "WSH",
+  "id": "5174563",
+  "name": "Kyshawn George",
+  "status": "Out",
+  "detail": "George (groin) has been ruled out for Wednesday's game against Toronto.",
+  "since": "2026-12-30"
+ },
+ {
+  "team": "WSH",
+  "id": "5105841",
+  "name": "Felix Okpara",
   "status": "Day-To-Day",
-  "detail": "Riley (migraine) is listed as questionable for Wednesday's game at Toronto.",
-  "since": "2026-12-29"
+  "detail": "Okpara (illness) is available for Friday's game against Toronto.",
+  "since": "2026-12-30"
  },
  {
   "team": "WSH",
@@ -797,14 +909,6 @@
   "name": "Moses Moody",
   "status": "Out",
   "detail": "Moody was traded by the Warriors to Washington as part of the deal for Anthony Davis, per Brett Siegel of ClutchPoints.com.",
-  "since": "2026-12-29"
- },
- {
-  "team": "WSH",
-  "id": "6589",
-  "name": "Draymond Green",
-  "status": "Day-To-Day",
-  "detail": "Green was traded to the Wizards on Tuesday as part of a deal that sends Anthony Davis to the Warriors, per Shams Charania of ESPN.",
   "since": "2026-12-29"
  },
  {

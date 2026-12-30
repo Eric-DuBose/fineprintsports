@@ -1,6 +1,6 @@
 {
  "nba-standings": {
-  "text": "NBA standings through Dec 29\n\nBoston has won 12 straight, the hottest run in the league right now. San Antonio leads the West, and Boston leads the East.\n\n#FinePrintSports #NBA #DifferentHere #PorVida",
+  "text": "NBA standings through Dec 29\n\nBoston has won its last 10 games, and 12 in a row, the hottest run in the league. San Antonio sits on top of the West.\n\n#FinePrintSports #NBA #DifferentHere #PorVida",
   "alt": "The Fine Print NBA standings through Dec 29: both conferences with record, win percentage, games back, points for and against, differential, last 10, streak, wins above or below what the margin predicts, and projected wins. Play-in seeds 7 to 10 are shaded gold, teams outside are gray. Boston lead the East at 24-8; San Antonio lead the West at 29-6.",
   "png": "standings/nba_standings_2026-12-30.png",
   "headline": "NBA standings through Dec 29",
@@ -23,7 +23,7 @@
   "plain": "The Celtics (24-8) lead the East and the Spurs (29-6) lead the West. The Celtics (24-8) have won 12 straight, the best run in the league right now."
  },
  "nba-tonight": {
-  "text": "NBA tonight: 6 games, Wednesday Dec 30\n\nSix games are on tonight, and the best one pits Houston (22-10) against Golden State, which sits under .500 at 16-17. Tip is at 10:00 ET.\n\n#FinePrintSports #NBA #AllFire #DubNation",
+  "text": "NBA tonight: 6 games, Wednesday Dec 30\n\nSix games are on tonight's slate. The one to watch is the Rockets (22-10) visiting the Warriors (16-17) at 10:00 ET.\n\n#FinePrintSports #NBA #AllFire #DubNation",
   "alt": "The Fine Print NBA schedule for Wednesday, Dec 30: 6 games with tip times (ET), records and seeds. Each featured game lists both teams' season numbers, their rank among the 30 teams, and a last-10 trend arrow, with a one-line modeled winner and projected score. Game of the Night: Houston at Golden State.",
   "png": "tonight/nba_tonight_2026-12-30.png",
   "headline": "NBA tonight: 6 games, Wednesday Dec 30",

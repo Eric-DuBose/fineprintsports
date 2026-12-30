@@ -18,6 +18,12 @@ Format:
 
 ---
 
+## 2026-12-30 · Daily model watch: NBA gap flag 8 -> 15 points
+- Change: the watch flags an NBA game when our win chance is 15+ points from the no-vig market, same as the NFL. NHL stays at 8.
+- Why: at 8 the flag fired on more than a third of NBA games, often the same teams, because our team rating and the market weigh last season and roster quality differently. That difference goes to the Jan 2 refinement run.
+- Evidence: 150 games, Dec 8 to 29, against the morning spread: 37% are 8+ points apart, 9% are 15+, and the 90th percentile is 14.5. No model changed.
+- Posts affected: none. Eric OK: Dec 30 card, "Raise it to 15".
+
 ## 2026-12-29 · NFL win probability (FP-WP, model 23) v3.1 -> v3.2 · PR 347
 - Change: when the offense leads in the last 12:00, the late model is a second fit, trained on how the game's win chances moved after each snap as well as on who won. Tied and trailing teams, overtime and the full-game model are unchanged.
 - Why: Eric (Dec 29): "How about we ... do it now, rather than hold it for a january review." On late third downs in field goal range with a team up 1 to 5, the chance before the snap was about 2 points too high, so a failed play cost too much (Giants at Lions, a sack printed as 95% to 84%).

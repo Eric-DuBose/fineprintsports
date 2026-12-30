@@ -1,0 +1,50 @@
+{
+  "x": [
+    "https://x.com/i/status/2138338334132813966"
+  ],
+  "x_done": true,
+  "bluesky": [
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5vrna2ffc2d"
+  ],
+  "bsky_refs": [
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n5vrna2ffc2d",
+      "cid": "bafyreiddv3grmvxklvopobhoez55tvn7twbsvsau3eiphtsnkolxhfxriq"
+    }
+  ],
+  "bluesky_done": true,
+  "updated_at": "2026-12-30T18:16:04.733813+00:00",
+  "copy_editor": [
+    {
+      "verdict": "PASS",
+      "problems": [],
+      "before": "Capitals at Islanders, 4:00 PM ET at UBS Arena. Washington has won 3 straight and gets a bigger share of the best 5-on-5 chances than any team. The Islanders' Ilya Sorokin has saved 17 more goals than an average goalie.\n#ALLCAPS #Isles #NHL",
+      "after": "Capitals at Islanders, 4:00 PM ET at UBS Arena. Washington has won 3 straight and gets a bigger share of the best 5-on-5 chances than any team. The Islanders' Ilya Sorokin has saved 17 more goals than an average goalie.\n#ALLCAPS #Isles #NHL",
+      "model": "claude-sonnet-5-6"
+    }
+  ],
+  "signoff": {
+    "editor_in_chief": "signed",
+    "at": "2026-12-30T18:15:55+00:00",
+    "reviews": {
+      "graphic check": {
+        "verdict": "pass",
+        "note": "goalie card and words name the goalies the win chance assumes"
+      },
+      "league check": {
+        "verdict": "pass",
+        "note": "nhl-preview against ESPN's feed"
+      },
+      "copy editor": {
+        "verdict": "pass"
+      },
+      "copy check": {
+        "verdict": "pass"
+      }
+    }
+  },
+  "starters": {
+    "WSH": "Logan Thompson",
+    "NYI": "Ilya Sorokin"
+  }
+}

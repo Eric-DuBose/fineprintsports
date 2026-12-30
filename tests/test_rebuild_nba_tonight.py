@@ -13,7 +13,10 @@ DAY = "2026-12-28"
 @pytest.fixture
 def desk(tmp_path, monkeypatch):
     for f in list(R.FILES) + ["nba/data/slate_{d}.csv"]:
-        p = pathlib.Path(f.format(d=DAY)); (tmp_path / p).parent.mkdir(parents=True, exist_ok=True); shutil.copy(ROOT / p, tmp_path / p)
+        p = pathlib.Path(f.format(d=DAY)); (tmp_path / p).parent.mkdir(parents=True, exist_ok=True)
+        if (ROOT / p).exists(): shutil.copy(ROOT / p, tmp_path / p)
+        else: (tmp_path / p).write_text("{}")                       # rosters are saved from Dec 30 2026 on
+    monkeypatch.setattr(R.rosters, "fetch", lambda: {"1": ["GS", "New Man"]})
     monkeypatch.setattr(R, "ROOT", tmp_path); monkeypatch.setattr(R, "started", lambda day: False)
     return tmp_path
 
@@ -27,6 +30,7 @@ def test_page_is_drawn_from_the_new_list_and_the_list_is_kept(desk, monkeypatch,
     def draw(day, out): assert entries(desk) == new; out.write_bytes(b"new page")      # the list is in place before the page is drawn
     monkeypatch.setattr(R, "draw", draw); R.main(DAY); said = capsys.readouterr().out
     assert (desk / f"graphics/nba/tonight/nba_tonight_{DAY}.png").read_bytes() == b"new page" and entries(desk) == new
+    assert json.loads((desk / f"nba/data/rosters_{DAY}.json").read_text()) == {"1": ["GS", "New Man"]}
     assert "GSW Stephen Curry: Out -> not listed" in said and "BOS Jayson Tatum: not listed -> Out" in said
 
 

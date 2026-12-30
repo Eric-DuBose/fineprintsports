@@ -12,7 +12,8 @@ from zoneinfo import ZoneInfo
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT), str(ROOT / "nba")]
-FILES = ("nba/data/injuries_{d}.json", "nba/data/gotn_{d}.json", "nba/data/tonight/nba_{d}.json", "nba/data/availability_shadow.csv", "graphics/nba/tonight/nba_tonight_{d}.png")
+import rosters  # noqa: E402
+FILES = ("nba/data/injuries_{d}.json", "nba/data/rosters_{d}.json", "nba/data/gotn_{d}.json", "nba/data/tonight/nba_{d}.json", "nba/data/availability_shadow.csv", "graphics/nba/tonight/nba_tonight_{d}.png")
 LEAST = 15   # ESPN lists players for nearly all 30 teams; far fewer means a broken answer
 
 
@@ -60,7 +61,9 @@ def main(day):
     slate = {r[k] for r in csv.DictReader(open(ROOT / f"nba/data/slate_{day}.csv")) for k in ("away", "home")}
     diff = changes(json.loads(was[inj]) if was[inj] else [], new, slate); out = ROOT / f"out/nba_tonight_{day}.png"
     try:
-        inj.write_text(json.dumps(new, indent=1) + "\n"); out.parent.mkdir(exist_ok=True); draw(day, out)
+        inj.write_text(json.dumps(new, indent=1) + "\n")
+        rosters.save(day, ROOT / "nba/data")   # a trade since the morning; unread, the morning's rosters stay
+        out.parent.mkdir(exist_ok=True); draw(day, out)
         shutil.copy(out, png)
     except Exception as e:  # noqa: BLE001
         for p, b in was.items(): p.write_bytes(b) if b is not None else p.unlink(missing_ok=True)

@@ -59,7 +59,7 @@ def correct(rows, hand, hurt, season=SEASON):
         for s in ("away", "home"):
             t, q, n = r[f"{s}_team"], r[f"{s}_qb_id"], r[f"{s}_qb_name"]; h = H.get((r["game_id"], t))
             if h and key(h["file_had"]) == key(n):
-                r[f"{s}_qb_id"], r[f"{s}_qb_name"] = h["qb_id"], h["qb_name"]; changes.append(f"{r['game_id']} {t}: {h['qb_name']} starts, file had {n or 'nobody'} ({h['source']})")
+                r[f"{s}_qb_id"], r[f"{s}_qb_name"] = h["qb_id"], h["qb_name"]; changes.append(f"{r['game_id']} {t}: {h['qb_name']} starts, file had {n or 'nobody'}, ESPN status {hurt.get(key(n)) or 'none'} ({h['source']})")
                 q, n = h["qb_id"], h["qb_name"]
             if int(r["week"]) != week or not q: continue
             st = hurt.get(key(n), "")

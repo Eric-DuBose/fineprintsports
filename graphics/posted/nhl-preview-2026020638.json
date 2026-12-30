@@ -1,0 +1,52 @@
+{
+  "x": [
+    "https://x.com/i/status/2138393041882828886"
+  ],
+  "x_done": true,
+  "bluesky": [
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5w5rydyva2h"
+  ],
+  "bsky_refs": [
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n5w5rydyva2h",
+      "cid": "bafyreie2fwb6i6uqq5ucnmjgmvnxco5in2ook4qtq27tv5lgvp5uqk5rd4"
+    }
+  ],
+  "bluesky_done": true,
+  "updated_at": "2026-12-30T21:53:29.467263+00:00",
+  "copy_editor": [
+    {
+      "verdict": "FIX",
+      "problems": [
+        "\"7-3 in its last 10\" reads as a full record, but NHL records include overtime losses. The graphic only supports \"won 7 of 10\", so the line now says that."
+      ],
+      "before": "Sabres at Panthers, 7 PM ET at Amerant Bank Arena. Buffalo is 7-3 in its last 10 with a 3% power play. A regulation win would move the Sabres past Tampa Bay into 4th in the Atlantic.\n#Sabrehood #TimeToHunt #NHL",
+      "after": "Sabres at Panthers, 7 PM ET at Amerant Bank Arena. Buffalo has won 7 of its last 10 with a 3% power play. A regulation win would move the Sabres past Tampa Bay into 4th in the Atlantic.\n\n#Sabrehood #TimeToHunt #NHL",
+      "model": "claude-sonnet-5-6"
+    }
+  ],
+  "signoff": {
+    "editor_in_chief": "signed",
+    "at": "2026-12-30T21:53:20+00:00",
+    "reviews": {
+      "graphic check": {
+        "verdict": "pass",
+        "note": "goalie card and words name the goalies the win chance assumes"
+      },
+      "league check": {
+        "verdict": "pass",
+        "note": "nhl-preview against ESPN's feed"
+      },
+      "copy editor": {
+        "verdict": "fix"
+      },
+      "copy check": {
+        "verdict": "pass"
+      }
+    }
+  },
+  "starters": {
+    "BUF": "Ukko-Pekka Luukkonen",
+    "FLA": "Jacob Markstrom"
+  }
+}

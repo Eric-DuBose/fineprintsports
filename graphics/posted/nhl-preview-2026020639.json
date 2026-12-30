@@ -1,0 +1,50 @@
+{
+  "x": [
+    "https://x.com/i/status/2138389396416000270"
+  ],
+  "x_done": true,
+  "bluesky": [
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5w4y2m7oz2z"
+  ],
+  "bsky_refs": [
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n5w4y2m7oz2z",
+      "cid": "bafyreid2lw5mlgfbqmdgehjwqdoytduogpy7ittpe2sw7zx6grmpchq7iy"
+    }
+  ],
+  "bluesky_done": true,
+  "updated_at": "2026-12-30T21:38:59.351686+00:00",
+  "copy_editor": [
+    {
+      "verdict": "PASS",
+      "problems": [],
+      "before": "Oilers at Bruins, 7:30 PM ET at TD Garden. Edmonton has scored first in 28 of 41 games. Boston has won 2 straight, and with help, a win would put it in a wild-card spot for now.\n#LetsGoOilers #NHLBruins #NHL",
+      "after": "Oilers at Bruins, 7:30 PM ET at TD Garden. Edmonton has scored first in 28 of 41 games. Boston has won 2 straight, and with help, a win would put it in a wild-card spot for now.\n#LetsGoOilers #NHLBruins #NHL",
+      "model": "claude-sonnet-5-6"
+    }
+  ],
+  "signoff": {
+    "editor_in_chief": "signed",
+    "at": "2026-12-30T21:38:50+00:00",
+    "reviews": {
+      "graphic check": {
+        "verdict": "pass",
+        "note": "goalie card and words name the goalies the win chance assumes"
+      },
+      "league check": {
+        "verdict": "pass",
+        "note": "nhl-preview against ESPN's feed"
+      },
+      "copy editor": {
+        "verdict": "pass"
+      },
+      "copy check": {
+        "verdict": "pass"
+      }
+    }
+  },
+  "starters": {
+    "EDM": "Devon Levi",
+    "BOS": "Michael DiPietro"
+  }
+}

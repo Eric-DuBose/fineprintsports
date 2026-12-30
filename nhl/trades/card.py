@@ -1,4 +1,4 @@
-"""The trade market page for one player: what he is worth, and where he fits: the ten teams with the best Cup chances once they add him (fit.py), and their cap space. On call only; nothing here posts.
+"""The trade market page for one player: what he is worth, and where he fits: of the teams with the cap space for at least half his cap hit, the ten with the best Cup chances once they add him (fit.py). On call only; nothing here posts.
 
     python3 nhl/trades/card.py nhl/trades/data/kucherov-2026-12-30.json nhl/trades/data/kucherov-2026-12-30-fit.json --out out/kuch
 """
@@ -11,14 +11,17 @@ import logo_ink   # noqa: E402
 ap = argparse.ArgumentParser(); ap.add_argument("facts"); ap.add_argument("fit"); ap.add_argument("--out", default="out"); A = ap.parse_args()
 D, F = json.loads(pathlib.Path(A.facts).read_text()), json.loads(pathlib.Path(A.fit).read_text()); T = F["teams"]
 rec = {r["team"]: r for r in csv.DictReader(open(ROOT / f"data/official/standings_{D['standings']}.csv"))}
-ten = sorted(T, key=lambda t: -T[t]["after"]["cup"])[:10]   # by each team's Cup chance with him on the roster. The odds stay off the page (Eric, Dec 30 2026)
-assert ten == D["ten"], (ten, D["ten"])
 
 
 def space(t, day):
     """The full-season cap hit a team could add on a day, the number his $9.5M is measured against. The cap is charged by the day, so a team that stays under it all season
     can add more each day: projected space x days in the season / days left. A team using long-term injured reserve banks nothing, so its space stays where it is."""
     c = D["cap"]; return c["ltir"][t] if t in c["ltir"] else c["published"][day][t] if day in c["published"] else max(c["projected"][t], 0) * c["days"] / c["days_left"][day]
+
+
+# teams that can reach half his cap hit by the deadline (the most his old team can keep), then by each one's Cup chance with him on the roster. The odds stay off the page (Eric, Dec 30 2026)
+ten = sorted((t for t in T if space(t, "deadline") >= D["cap"]["floor"]), key=lambda t: -T[t]["after"]["cup"])[:10]
+assert ten == D["ten"], (ten, D["ten"])
 
 
 def rates():
@@ -41,7 +44,7 @@ def power():
 
 
 R, PP, C = rates(), power(), D["cap"]; nth = lambda n: f"{n}{'th' if 10 < n % 100 < 14 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')}"
-money = lambda v: "$0" if v < .05 else f"${v:.1f}M"; yes = lambda v: f'<td style="color:{INK if v >= C["hit"] else RED}">{money(v)}</td>'   # black fits, red doesn't
+money = lambda v: "$0" if v < .05 else f"${int(v * 10 + .5 + 1e-9) / 10:.1f}M"; yes = lambda v: f'<td style="color:{INK if v >= C["hit"] else RED}">{money(v)}</td>'   # black fits, red doesn't
 print({t: tuple(round(space(t, k), 2) for k in C["days_left"]) for t in ten})
 rows = ""
 for i, t in enumerate(ten, 1):

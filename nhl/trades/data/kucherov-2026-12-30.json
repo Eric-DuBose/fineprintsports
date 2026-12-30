@@ -5,8 +5,8 @@
  "standings": "2026-12-29",
  "center": "December 30, 2026",
  "title": "Kucherov on the market",
- "deck": "The 10 teams with the best shot at the Cup if they add him.<br><b>This is not his 10-team trade list. That list isn't public.</b>",
- "value_title": "What would it take to sign him? <span>per season, at 33, free agent July 1</span>",
+ "deck": "The 10 best fits among teams with a realistic path under the cap.<br><b>This is not his 10-team trade list. That list isn't public.</b>",
+ "value_title": "What would it take to sign him? <span>per season, turns 34 in June, free agent July 1</span>",
  "value": [
   [
    "$9.5M",
@@ -34,14 +34,14 @@
    [
     "Our model rated his play shift by shift since 2021-22, with newer games counting more",
     "We put him on all 31 other teams, in place of each one's 12th-best forward",
-    "We simulated the rest of the season and the playoffs 45,000 times for each top contender",
+    "We simulated the rest of the season and the playoffs 45,000 times for each team here",
     "The return to Tampa Bay isn't counted"
    ]
   ],
   [
    "When he'd fit",
    [
-    "Utah reaches $9.5M of space on January 28 and Ottawa on January 29, if nothing else changes"
+    "Utah reaches $9.5M of space on January 28, Ottawa on January 29 and St. Louis in mid-February, if nothing else changes"
    ]
   ],
   [
@@ -53,17 +53,17 @@
  ],
  "ten": [
   "CAR",
-  "COL",
-  "NJD",
-  "MIN",
-  "VGK",
   "UTA",
   "DAL",
-  "WSH",
   "OTT",
-  "FLA"
+  "EDM",
+  "NSH",
+  "BUF",
+  "STL",
+  "NYR",
+  "BOS"
  ],
- "fit_note": "Black: his $9.5M cap hit fits. <u>Red: not enough space, unless salary goes back.</u> Space grows every day a team stays under the cap. Teams using long-term injured reserve don't build any.",
+ "fit_note": "Every team here can reach at least half of his $9.5M cap hit by the deadline, and Tampa Bay can keep the other half. Black: his full cap hit fits. <u>Red: not enough space without help.</u>",
  "cap": {
   "hit": 9.5,
   "days": 194,
@@ -77,16 +77,36 @@
    "OTT": 3.54,
    "MIN": 0.923,
    "LAK": 0.483,
-   "WSH": 0.081
+   "WSH": 0.081,
+   "EDM": 1.08,
+   "NSH": 9.56,
+   "BUF": 1.51,
+   "STL": 2.74,
+   "BOS": 4.41,
+   "WPG": 8.62,
+   "DET": 13.97,
+   "PHI": 11.76,
+   "SJS": 2.06,
+   "PIT": 6.55,
+   "CGY": 13.79,
+   "VAN": 13.42,
+   "SEA": 15.8,
+   "CHI": 2.29,
+   "NYI": 0.531,
+   "ANA": 0.068,
+   "CBJ": 0.494
   },
   "ltir": {
    "VGK": 0.742,
    "DAL": 5.54,
    "NJD": 1.3,
    "FLA": 0.0,
-   "COL": 1.94
+   "COL": 1.94,
+   "NYR": 6.44,
+   "TOR": 4.64,
+   "MTL": 1.18
   },
-  "source": "PuckPedia's team table, Dec 30 2026, screenshot supplied by the owner. Deadline space matches its own column (projected x 194 / 41). LTIR space is what's left of the pool today.",
+  "source": "PuckPedia's team table, Dec 30 2026, screenshot supplied by the owner. Deadline space matches its own column (projected x 194 / 41). LTIR space is what's left of the pool today. floor: a team has to reach half his cap hit by the deadline, the most Tampa Bay can keep.",
   "published": {
    "deadline": {
     "CAR": 34.68,
@@ -94,9 +114,27 @@
     "OTT": 16.74,
     "MIN": 4.37,
     "LAK": 2.28,
-    "WSH": 0.385
+    "WSH": 0.385,
+    "EDM": 5.13,
+    "NSH": 45.25,
+    "BUF": 7.13,
+    "STL": 12.95,
+    "BOS": 20.87,
+    "WPG": 40.77,
+    "DET": 66.09,
+    "PHI": 55.64,
+    "SJS": 9.73,
+    "PIT": 31.0,
+    "CGY": 65.25,
+    "VAN": 63.5,
+    "SEA": 74.74,
+    "CHI": 10.85,
+    "NYI": 2.51,
+    "ANA": 0.322,
+    "CBJ": 2.34
    }
-  }
+  },
+  "floor": 4.75
  },
  "firsts": {
   "CAR": "Yes",
@@ -109,9 +147,15 @@
   "COL": "No",
   "VGK": "No",
   "FLA": "No",
-  "LAK": "Yes"
+  "LAK": "Yes",
+  "EDM": "No",
+  "NSH": "Yes",
+  "BUF": "Yes",
+  "STL": "Yes",
+  "NYR": "Yes",
+  "BOS": "Yes"
  },
- "firsts_source": "Pro Sports Transactions (Dec 24 2026), Inside the Rink (Nov 27) and Wikipedia agree. COL's went to Toronto and VGK's to New Jersey (both top-10 protected), FLA's to Chicago.",
+ "firsts_source": "Pro Sports Transactions (Dec 24 2026), Inside the Rink (Nov 27) and Wikipedia agree. COL's went to Toronto and VGK's to New Jersey (both top-10 protected), FLA's to Chicago. EDM's to Chicago (top-12 protected). Rechecked Dec 30 for the six teams added.",
  "prospects": {
   "CAR": 23,
   "UTA": 8,
@@ -123,7 +167,13 @@
   "COL": 27,
   "VGK": 24,
   "FLA": 29,
-  "LAK": 26
+  "LAK": 26,
+  "EDM": 31,
+  "NSH": 6,
+  "BUF": 12,
+  "STL": 16,
+  "NYR": 20,
+  "BOS": 13
  },
  "prospects_source": "Elite Prospects, 2026-27 organization ranking, out by Nov 12 2026",
  "power_play": {
@@ -259,5 +309,5 @@
    ]
   }
  },
- "source_line": "New Jersey also has Vegas's 2027 first unless it's a top-10 pick. Cap: PuckPedia, December 30. Prospect ranks: Elite Prospects."
+ "source_line": "Cap: PuckPedia, December 30. Prospect ranks: Elite Prospects."
 }

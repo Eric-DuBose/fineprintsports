@@ -261,6 +261,206 @@
    "po_gain": 0.00582,
    "top_cup": 0.39518,
    "behind": 0.6144
+  },
+  "BOS": {
+   "before": {
+    "playoffs": 0.31322,
+    "cup": 0.00176,
+    "final": 0.00653,
+    "pts": 89.60516
+   },
+   "after": {
+    "playoffs": 0.5242,
+    "cup": 0.00842,
+    "final": 0.02267,
+    "pts": 93.87473
+   },
+   "gain": 0.2046,
+   "replaces": "Mark Kastelic",
+   "cup_gain": 0.00667,
+   "po_gain": 0.21098,
+   "top_cup": 0.40471,
+   "behind": 1.0969
+  },
+  "BUF": {
+   "before": {
+    "playoffs": 0.44871,
+    "cup": 0.00436,
+    "final": 0.01231,
+    "pts": 92.49407
+   },
+   "after": {
+    "playoffs": 0.6754,
+    "cup": 0.01647,
+    "final": 0.0388,
+    "pts": 97.009
+   },
+   "gain": 0.2179,
+   "replaces": "Conor Sheary",
+   "cup_gain": 0.01211,
+   "po_gain": 0.22669,
+   "top_cup": 0.40251,
+   "behind": 1.0076
+  },
+  "DET": {
+   "before": {
+    "playoffs": 0.06171,
+    "cup": 0.00087,
+    "final": 0.00249,
+    "pts": 81.72269
+   },
+   "after": {
+    "playoffs": 0.16927,
+    "cup": 0.00664,
+    "final": 0.01391,
+    "pts": 86.29262
+   },
+   "gain": 0.2239,
+   "replaces": "Keegan Kolesar",
+   "cup_gain": 0.00578,
+   "po_gain": 0.10756,
+   "top_cup": 0.40451,
+   "behind": 0.9753
+  },
+  "NYI": {
+   "before": {
+    "playoffs": 0.32202,
+    "cup": 0.00156,
+    "final": 0.00471,
+    "pts": 90.16698
+   },
+   "after": {
+    "playoffs": 0.55167,
+    "cup": 0.00622,
+    "final": 0.01682,
+    "pts": 94.86351
+   },
+   "gain": 0.2246,
+   "replaces": "Mitchell Chaffee",
+   "cup_gain": 0.00467,
+   "po_gain": 0.22964,
+   "top_cup": 0.40382,
+   "behind": 1.1173
+  },
+  "NYR": {
+   "before": {
+    "playoffs": 0.43953,
+    "cup": 0.00344,
+    "final": 0.00973,
+    "pts": 91.85271
+   },
+   "after": {
+    "playoffs": 0.64867,
+    "cup": 0.0126,
+    "final": 0.02929,
+    "pts": 96.03607
+   },
+   "gain": 0.2074,
+   "replaces": "Vladimir Tarasenko",
+   "cup_gain": 0.00916,
+   "po_gain": 0.20913,
+   "top_cup": 0.40336,
+   "behind": 1.0011
+  },
+  "PHI": {
+   "before": {
+    "playoffs": 0.04473,
+    "cup": 0.00049,
+    "final": 0.00167,
+    "pts": 80.71524
+   },
+   "after": {
+    "playoffs": 0.11404,
+    "cup": 0.00258,
+    "final": 0.00578,
+    "pts": 84.53589
+   },
+   "gain": 0.1906,
+   "replaces": "Cole Knuble",
+   "cup_gain": 0.00209,
+   "po_gain": 0.06931,
+   "top_cup": 0.40676,
+   "behind": 1.0576
+  },
+  "NSH": {
+   "before": {
+    "playoffs": 0.692,
+    "cup": 0.00713,
+    "final": 0.03,
+    "pts": 99.91307
+   },
+   "after": {
+    "playoffs": 0.84809,
+    "cup": 0.02196,
+    "final": 0.07349,
+    "pts": 104.13633
+   },
+   "gain": 0.2146,
+   "replaces": "Vitali Pinchuk",
+   "cup_gain": 0.01482,
+   "po_gain": 0.15609,
+   "top_cup": 0.40818,
+   "behind": 0.9616
+  },
+  "STL": {
+   "before": {
+    "playoffs": 0.38867,
+    "cup": 0.00456,
+    "final": 0.01704,
+    "pts": 94.42869
+   },
+   "after": {
+    "playoffs": 0.59667,
+    "cup": 0.01489,
+    "final": 0.04929,
+    "pts": 98.68933
+   },
+   "gain": 0.2181,
+   "replaces": "Dylan Peterson",
+   "cup_gain": 0.01033,
+   "po_gain": 0.208,
+   "top_cup": 0.40867,
+   "behind": 1.0061
+  },
+  "WPG": {
+   "before": {
+    "playoffs": 0.18771,
+    "cup": 0.00144,
+    "final": 0.00631,
+    "pts": 90.27011
+   },
+   "after": {
+    "playoffs": 0.36844,
+    "cup": 0.00776,
+    "final": 0.02558,
+    "pts": 94.73333
+   },
+   "gain": 0.2242,
+   "replaces": "Vladislav Namestnikov",
+   "cup_gain": 0.00631,
+   "po_gain": 0.18073,
+   "top_cup": 0.4084,
+   "behind": 1.105
+  },
+  "EDM": {
+   "before": {
+    "playoffs": 0.98911,
+    "cup": 0.0088,
+    "final": 0.03916,
+    "pts": 107.55922
+   },
+   "after": {
+    "playoffs": 0.9978,
+    "cup": 0.02547,
+    "final": 0.08893,
+    "pts": 112.0474
+   },
+   "gain": 0.2275,
+   "replaces": "Viljami Marjala",
+   "cup_gain": 0.01667,
+   "po_gain": 0.00869,
+   "top_cup": 0.40751,
+   "behind": 1.0068
   }
  },
  "worth_through": "2026-12-26",

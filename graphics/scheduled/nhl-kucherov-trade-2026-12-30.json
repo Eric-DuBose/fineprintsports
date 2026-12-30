@@ -1,46 +1,46 @@
 {
  "at": "2026-12-30T20:35:00-05:00",
  "png": "nhl-kucherov-trade-2026-12-30.png",
- "text": "Nikita Kucherov is suspended, and the Lightning will trade him. Where does he fit? Our model ranked 10 teams by their Cup chances with him. It isn't his trade list.\n\nFrom your team, what would be a good deal for him?\n\n#NHL #GoBolts #CarolinaCulture",
+ "text": "Nikita Kucherov is suspended, and the Lightning will trade him. Where does he fit? We ranked the 10 best spots among teams that can realistically make the cap work. It isn't his trade list.\n\nFrom your team, what's a good deal for him?\n\n#NHL #GoBolts #CarolinaCulture",
  "copy_approved": "Eric, Dec 30 2026: approved the question and the use of the model in the thread. This version goes out only on his go, when PR 382 is merged",
  "league_tags": [
   "NHL",
   "GoBolts",
   "CarolinaCulture",
-  "NJDevils",
-  "GoAvsGo",
-  "MNWild",
-  "VegasBorn",
   "TusksUp",
   "TexasHockey",
-  "ALLCAPS",
   "GoSensGo",
-  "TimeToHunt"
+  "LetsGoOilers",
+  "Smashville",
+  "Sabrehood",
+  "STLBlues",
+  "NYR",
+  "NHLBruins"
  ],
- "headline": "Where Nikita Kucherov fits: 10 teams and their cap space",
- "alt": "The Fine Print: Kucherov on the market. Where does he fit? The 10 teams with the best shot at the Cup if they add him, by our model. Not his 10-team trade list, which isn't public. His cap hit is $9.5M; a team without that much space would have to send salary back. For each team: cap space on January 15, at the March 1 deadline, own 2027 first-round pick, prospect rank. 1 Carolina: $16.5M, $34.7M, yes, 23rd. 2 Colorado: $1.9M, $1.9M, no, 27th. 3 New Jersey: $1.3M, $1.3M, yes, plus 1, 25th. 4 Minnesota: $2.1M, $4.4M, yes, 28th. 5 Vegas: $0.7M, $0.7M, no, 24th. 6 Utah: $8.1M, $17.1M, yes, 8th. 7 Dallas: $5.5M, $5.5M, yes, 32nd. 8 Washington: $0.2M, $0.4M, yes, 14th. 9 Ottawa: $8.0M, $16.7M, yes, 22nd. 10 Florida: $0, $0, no, 29th. He fits Carolina on both dates, and Utah and Ottawa by the deadline. Utah would have the space January 28 and Ottawa January 29.",
+ "headline": "Where Nikita Kucherov fits: 10 teams that can make the cap work",
+ "alt": "The Fine Print: Kucherov on the market. The 10 best fits among teams with a realistic path under the cap, ranked by Cup chances with him, by our model. Not his 10-team trade list, which isn't public. Every team can reach at least half of his $9.5M cap hit by the deadline, and Tampa Bay can keep the other half. For each team: cap space on January 15, at the March 1 deadline, own 2027 first-round pick, prospect rank. 1 Carolina: $16.5M, $34.7M, yes, 23rd. 2 Utah: $8.1M, $17.1M, yes, 8th. 3 Dallas: $5.5M, $5.5M, yes, 32nd. 4 Ottawa: $8.0M, $16.7M, yes, 22nd. 5 Edmonton: $2.4M, $5.1M, no, 31st. 6 Nashville: $21.6M, $45.3M, yes, 6th. 7 Buffalo: $3.4M, $7.1M, yes, 12th. 8 St. Louis: $6.2M, $13.0M, yes, 16th. 9 NY Rangers: $6.4M, $6.4M, yes, 20th. 10 Boston: $9.9M, $20.9M, yes, 13th. His full cap hit fits Carolina, Nashville and Boston on both dates, and Utah, Ottawa and St. Louis by the deadline.",
  "facts": {
   "suspension": "Dec 30 2026: the Lightning suspended Kucherov without pay until he is traded (NHL.com, AP, ESPN).",
   "list": "His contract has a 10-team trade list; the teams aren't public.",
-  "cap": "Cap space in full-season cap hits, PuckPedia, Dec 30 2026 (owner's screenshot). January 15 = projected space x 194 / 86 days left. Teams on long-term injured reserve don't build space. He needs $9.5M.",
+  "cap": "Cap space in full-season cap hits, PuckPedia, Dec 30 2026 (owner's screenshot). January 15 = projected space x 194 / 86 days left. Screen: at least $4.75M by the deadline, half his $9.5M, the most Tampa Bay can keep. Teams on long-term injured reserve don't build space.",
   "contract": "$9.5M average on 8 years, ends this season. $15M offer: Pierre LeBrun. $20M ask: Chris Johnston.",
-  "picked": "Tested on all 31 other teams, then 45,000 simulated seasons for each top contender: the 10 with the highest Cup chances with him, in the spot of the 12th-best forward. No odds are printed.",
-  "firsts": "Pro Sports Transactions (Dec 24 2026), Inside the Rink (Nov 27) and Wikipedia agree. COL's went to Toronto and VGK's to New Jersey (both top-10 protected), FLA's to Chicago.",
+  "picked": "Tested on all 31 other teams, 45,000 simulated seasons for each team shown. Of the teams that pass the cap screen, the 10 with the highest Cup chances with him, in the spot of the 12th-best forward. No odds are printed.",
+  "firsts": "Pro Sports Transactions (Dec 24 2026), Inside the Rink (Nov 27) and Wikipedia agree. COL's went to Toronto and VGK's to New Jersey (both top-10 protected), FLA's to Chicago. EDM's to Chicago (top-12 protected). Rechecked Dec 30 for the six teams added.",
   "prospects": "Elite Prospects, 2026-27 organization ranking, out by Nov 12 2026",
   "power_play": "League feed as published by Squawka through Dec 28 2026, plus the league's box scores for the 11 games of Dec 29"
  },
  "league": {
   "rows": {
    "CAR": "30-6-3",
-   "COL": "23-10-5",
-   "NJD": "27-14-0",
-   "MIN": "25-9-7",
-   "VGK": "21-9-11",
    "UTA": "21-15-5",
    "DAL": "22-13-3",
-   "WSH": "21-15-0",
    "OTT": "24-11-5",
-   "FLA": "23-11-5"
+   "EDM": "28-9-4",
+   "NSH": "21-10-9",
+   "BUF": "20-14-5",
+   "STL": "21-16-4",
+   "NYR": "21-16-3",
+   "BOS": "21-17-1"
   },
   "sport": "nhl"
  }

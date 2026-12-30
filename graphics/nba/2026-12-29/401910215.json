@@ -1,0 +1,132 @@
+{
+ "text": "Game of the Night\n\nSpurs 123, Grizzlies 104\n\nSan Antonio never trailed by more than 1 point. Victor Wembanyama scored 25 and Stephon Castle had 8 assists.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #PorVida #GrindCity",
+ "alt": "The Fine Print NBA recap: Spurs 123, Grizzlies 104. Win-chance chart with the biggest swings, a court map of where the points came from, and how often each team wins with average shooting. San Antonio beat Memphis 123-104 and led for 47 of 48 minutes. With 5:00 left the Spurs were up 22, and the Grizzlies never got within 14.",
+ "gotn": true,
+ "facts": {
+  "claim_fails": [],
+  "game": "401910215",
+  "date": "2026-12-29",
+  "score": {
+   "MEM": 104,
+   "SA": 123
+  },
+  "pregame_home": 0.53,
+  "pregame_margin_home": 1,
+  "pregame_injuries": {
+   "MEM": [
+    [
+     "Ty Jerome",
+     "out",
+     1
+    ]
+   ],
+   "SA": [
+    [
+     "Victor Wembanyama",
+     "day-to-day",
+     2
+    ],
+    [
+     "De'Aaron Fox",
+     "out",
+     1
+    ]
+   ]
+  },
+  "low": [
+   0.45464698217280786,
+   "Q1 11:43",
+   0
+  ],
+  "four_factors": {
+   "efg": 25.454675333181772,
+   "tovr": -5.542118595249645,
+   "orbr": -3.6073311103529333,
+   "ftr": -1.3827102778789842
+  },
+  "fine_print_margin": {
+   "team": "MEM",
+   "points": 8.7
+  },
+  "luck3": {
+   "MEM": -7.318822553897178,
+   "SA": 6.4161691542288555
+  },
+  "luckft": {
+   "MEM": -0.8255581025929608,
+   "SA": 2.8672168470237196
+  },
+  "win": "SA",
+  "lose": "MEM",
+  "how_rare": {
+   "p_low": "Spurs never trailed by more than 1.",
+   "p_late": "Spurs up 22 with 5:00 left. Grizzlies got no closer than 14.",
+   "p_big": "Victor Wembanyama missed a flagrant free throw with 8:28 left in the second. Spurs: 81% to 86%.",
+   "p_swing": "2 lead changes and no ties. Spurs led for 47 of 48 minutes."
+  },
+  "nick": {
+   "MEM": "Grizzlies",
+   "SA": "Spurs"
+  },
+  "gotn": true,
+  "records": {
+   "MEM": "22-13",
+   "SA": "29-6"
+  },
+  "line_scores": {
+   "MEM": "17|18|41|28",
+   "SA": "24|41|29|29"
+  },
+  "biggest_runs": [
+   "10-0 SA Q2 10:19 to Q2 8:15",
+   "10-0 SA Q2 2:54 to Q2 1:15",
+   "10-0 SA Q4 11:07 to Q4 10:27"
+  ],
+  "cold_spells": {
+   "MEM": [
+    14,
+    "Q1 7:53",
+    "Q1 3:11"
+   ],
+   "SA": [
+    7,
+    "Q1 2:46",
+    "Q1 0:00"
+   ]
+  },
+  "expected_points": {
+   "MEM": 122.2,
+   "SA": 113.5
+  },
+  "rarity_top_pct": {
+   "p_low": 68.5,
+   "p_late": 78.8,
+   "p_big": 87.3,
+   "p_swing": 86.5
+  },
+  "deck": "San Antonio beat Memphis 123-104 and led for 47 of 48 minutes. With 5:00 left the Spurs were up 22, and the Grizzlies never got within 14.",
+  "kicker": "Spurs led for 47 of 48 minutes"
+ },
+ "headline": "Spurs 123, Grizzlies 104",
+ "png": "NBA Recap SA at MEM.png",
+ "built_at": "2026-12-30T03:32:22.239125+00:00",
+ "status": "auto",
+ "cards": [
+  {
+   "png": "cards/401910215_1.png",
+   "alt": "Spurs 123, Grizzlies 104. San Antonio beat Memphis 123-104 and led for 47 of 48 minutes. With 5:00 left the Spurs were up 22, and the Grizzlies never got within 14. Win chance by minute, Spurs low 45%. Deserved to win: 75% Grizzlies, if both teams shot at average rates. Expected: Grizzlies by 9. Final: Spurs by 19. Best games: Stephon Castle 19 pts, 6 reb, 8 ast; Victor Wembanyama 25 pts, 9 reb, 4 ast; Dylan Harper 20 pts, 6 reb, 6 ast."
+  },
+  {
+   "png": "cards/401910215_2.png",
+   "alt": "Spurs 123, Grizzlies 104. Court map of where the points came from. Spurs: at the rim 34, other twos 20, corner threes 24, other threes 24, free throws 21. Grizzlies: at the rim 22, other twos 24, corner threes 12, other threes 18, free throws 28."
+  },
+  {
+   "png": "cards/401910215_3.png",
+   "alt": "Spurs 123, Grizzlies 104. The four biggest swings, with the Spurs win chance before and after: Q1 11:12, Jaylen Wells makes a 25-foot three, 50% to 46%; Q1 10:09, Victor Wembanyama makes a 23-foot three, 51% to 56%; Q2 11:20, Julian Champagnie makes a 25-foot three, 68% to 73%; Q2 8:28, Victor Wembanyama misses free throw flagrant 1 of 2, 81% to 86%."
+  },
+  {
+   "png": "cards/401910215_4.png",
+   "alt": "Spurs 123, Grizzlies 104. Deserved to win: 75% Grizzlies, if both teams shot at average rates. Expected: Grizzlies by 9. Final: Spurs by 19. Expected points: Spurs 114, Grizzlies 122. 28-point shooting swing to the Spurs, bigger than in 94% of games."
+  }
+ ]
+}

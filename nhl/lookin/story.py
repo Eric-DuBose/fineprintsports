@@ -80,8 +80,8 @@ h1{font-size:29px;margin:6px 0 4px}.deck{font-size:19px;line-height:1.25;margin-
 .two{display:flex;justify-content:space-between}.lab{font:800 18px Inter;margin:0 0 2px;white-space:nowrap}.yl{font:500 16px Inter;color:#4A4239;margin-bottom:3px}
 .key{display:flex;justify-content:center;gap:22px;font:600 16px Inter;margin:3px 0 4px}.key span{display:flex;align-items:center;gap:7px}
 table{width:100%;border-collapse:collapse;margin-top:3px}th{font:700 16px/1.15 Inter;letter-spacing:-.02em;text-align:center;padding:2px 0 4px;border-bottom:2px solid #1A1612;white-space:nowrap}
-td{text-align:center;font:600 18px Inter;padding:1px 0;white-space:nowrap}td:first-child,th:first-child{text-align:left}td.g{color:#6B6256}.n{background:#E6E0D3}
-td.d{font-weight:700}.sp{border-left:2px solid #1A1612}tr.r td:first-child{font-size:17px}tr.r td.n{font-weight:800;font-size:22px}tr.tm td{font:800 18px Inter;padding:2px 0}tr.tm td:first-child{font:600 16px Inter;color:#4A4239}"""
+td{text-align:center;font:600 18px Inter;padding:0;white-space:nowrap}td:first-child,th:first-child{text-align:left}td.g{color:#6B6256}.n{background:#E6E0D3}
+td.d{font-weight:700}.sp{border-left:2px solid #1A1612}tr.gap td{border-top:2px solid #1A1612;padding:3px 0}tr.gap td.sp{font:600 16px Inter;color:#4A4239}tr.r td:first-child{font-size:17px}tr.r td.n{font-weight:800;font-size:22px}tr.tm td{font:800 18px Inter;padding:2px 0}tr.tm td:first-child{font:600 16px Inter;color:#4A4239}"""
 DOT = ' stroke-dasharray="0.1 7" stroke-linecap="round"'
 
 
@@ -115,7 +115,7 @@ def card(F, shots, events, me, last, head, deck):
     h_last, h_now, vs = day, "Tonight", "Opponents" if n > 1 else "Against them"
     h_at = "In regulation" if n > 1 and now > 3600 else "Full game" if F["through"].startswith("Final") else {1200: "After one", 2400: "After two", 3600: "After three"}.get(now, "By this point")
 
-    PW, PH, PL = 238, 176, 32
+    PW, PH, PL = 238, 166, 32
     top = max(a["xg"], b["xg"], la["xg"], lb["xg"], 0.5) * 1.06
     x = lambda s: PL + s / span * (PW - PL - 10); y = lambda v: PH - 42 - v / top * (PH - 50)
 
@@ -145,6 +145,13 @@ def card(F, shots, events, me, last, head, deck):
     rows = "".join(f'<tr class="r"><td>{lab}</td>{trio(la, a, k, fp, fq, cm, "")}{trio(lb, b, k, fp, fq, co, " sp")}</tr>'
                    for k, lab, fp, fq in (("goals", "Goals", past, whole), ("sog", "Shots on goal", past, whole), ("sog60", "Shots per 60", whole, whole),
                                           ("blocks", "Blocks", past, whole), ("turnovers", "Turnovers", past, whole), ("xg", "Expected goals", "{:.2f}".format, "{:.2f}".format)))
+    # xG gap: for minus against, from the printed numbers. Red when the team is behind, team color when ahead (Eric, Dec 29 2026).
+    gl, gn = (round(round(p["xg"], 2) - round(q["xg"], 2), 2) for p, q in ((la, lb), (a, b)))
+    hue = lambda v: "#C8102E" if v < 0 else cm if v > 0 else INK
+    sg = lambda v: "even" if v == 0 else f"{v:+.2f}".replace("-", chr(8722))
+    d = round(gn - gl, 2)
+    rows += (f'<tr class="r gap"><td>xG gap</td><td style="color:{hue(gl)}">{sg(gl)}</td><td style="background:{hue(gn)};color:#fff;font-weight:800">{sg(gn)}</td>'
+             f'<td class="d">{sg(d)}</td><td class="sp" colspan="3">xG for minus against</td></tr>')
     side = lambda t, c, flip: (f'<span>{team_logo("nhl", t, 34, tight=True)}<b style="color:{c}">{F["teams"][t]["score"]}</b></span>' if not flip else
                                f'<span><b style="color:{c}">{F["teams"][t]["score"]}</b>{team_logo("nhl", t, 34, tight=True)}</span>')
     yl = '<div class="yl">xG added up, shot by shot</div>'

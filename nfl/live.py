@@ -140,7 +140,7 @@ def next_post():
         if dt.date.fromisoformat(c.parent.name) < dt.date.today() - dt.timedelta(days=3):
             continue
         if held.redraw_pending(f"nfl-{c.stem}", cap): continue   # being drawn again
-        if held.blocked(f"nfl-{c.stem}", c.parent / str(cap.get("png"))):   # held for its graphic: let the next game go
+        if held.blocked(f"nfl-{c.stem}", held.shown(cap, c.parent)):   # held for its graphic: let the next game go
             continue
         due.append((bool(done), c.parent.name, c.stem))  # never-posted first; pick() also gives the others turns
     print("{2} {1}".format(*pick(due)) if due else "")

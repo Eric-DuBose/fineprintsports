@@ -10,6 +10,9 @@ Exit code 0 = story written (maybe partial), 1 = no story (the recap still rende
 import json, os, pathlib, sys
 import pandas as pd
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import play_text  # noqa: E402
+
 ROOT = pathlib.Path(__file__).resolve().parent
 MODEL = "claude-haiku-5-5"
 LIMITS = {"kicker": 48, "deck": 210, "post": 160}
@@ -45,7 +48,7 @@ SCHEMA = {
 
 
 def late_plays(gid):
-    p = pd.read_csv(ROOT / "data/plays.csv.gz", dtype={"game_id": str}, low_memory=False)
+    p = play_text.say_three(pd.read_csv(ROOT / "data/plays.csv.gz", dtype={"game_id": str}, low_memory=False))
     g = p[(p.game_id == gid) & (p.period >= 4)]
     out = []
     for r in g.itertuples():

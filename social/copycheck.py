@@ -102,6 +102,7 @@ def notes(text):
             out.append(f"editor's note in the caption: {m.group(0).strip()!r}")
             break
     prose = [ln for ln in _lines(text or "") if not _is_tags(ln) and not _is_footer(ln) and len(ln.split()) >= 6
+             and not re.fullmatch(r"[^\d,.]+ \d+, [^\d,.]+ \d+(?: \((?:\d?OT|SO)\))?", ln.strip())   # the score line shares its team names with any sentence
              and not re.match(r"[A-Z][\w ]{2,24}: ", ln)]   # labeled lines ("Model pick: ...", "My pick: ...") are meant to look alike
     for i, a in enumerate(prose):
         for b in prose[i + 1:]:

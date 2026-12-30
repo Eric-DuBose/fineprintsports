@@ -148,3 +148,14 @@ def test_every_printer_stops_at_99_and_1():
     for f in ("nfl/recap.py", "visual/phone/nfl_recap_cards.py"):
         src = (ROOT / f).read_text(); ns = {}; i = src.index("def wpc"); exec(src[i:src.index("\n\n", i)], ns)
         assert [ns["wpc"](v) for v in (.9999, .001, .5, 1.0, 0.0)] == [99, 1, 50, 100, 0], f
+
+
+def test_true_sentences_it_used_to_cut():
+    """Dec 29 2026: true lines were cut from the Nashville and Vegas recaps because of how they were worded. Each has a false twin that still fails."""
+    for key, true, false in (
+            ("nhl-2026020528", "New York outshot the Blue Jackets 32-22.", "The Blue Jackets outshot New York 32-22."),
+            ("nhl-2026020500", "Cutter Gauthier still tied it in the third.", "Beckett Sennecke still tied it in the third."),
+            ("nhl-2026020522", "Utah scored two shorthanded goals in the second.", "Utah scored three shorthanded goals in the second."),
+            ("nhl-2026020486", "Vegas had 4.11 expected goals (xG) to 5.45.", "Vegas had 4.41 expected goals (xG) to 5.45.")):
+        assert look(key, true) == ["ok"], true
+        assert "ok" not in look(key, false), false

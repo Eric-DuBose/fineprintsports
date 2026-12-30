@@ -38,6 +38,7 @@ jobs:
     timeout-minutes: 40
     outputs:
       next: ${{ steps.next.outputs.next }}
+      later: ${{ steps.c.outputs.later }}
     steps:
       - name: Space recaps 5 minutes apart   # here, not in the post job: waiting there would hold up the other sports' posts
         if: inputs.wait != ''
@@ -55,6 +56,9 @@ jobs:
         run: |
           if [ "${{ github.event_name }}" = pull_request ]; then
             IDS=2026020470   # check run: rebuild COL 4, NYR 3 (OT), Dec 5, end to end
+          elif [ -n "${{ inputs.wait }}" ] && [ -n "$(python nhl/game/live.py next-post)" ]; then
+            # a finished recap goes out first: drawing new ones before it took 4 to 5 minutes more, so recaps ran 8 to 10 minutes apart (Dec 29 2026)
+            IDS=; echo "later=1" >> "$GITHUB_OUTPUT"
           else
             IDS=$(python nhl/game/live.py candidates)
           fi
@@ -206,6 +210,8 @@ jobs:
           N=$(python nhl/game/live.py next-post)
           if [ -n "$N" ] && [ "${N% *}" != "${{ steps.n.outputs.game }}" ]; then   # never the game this run just tried: no loops
             gh workflow run nhl-live.yml --repo "$GITHUB_REPOSITORY" --ref main -f wait=150 && echo "::notice::${N% *} is waiting: started the next run"
+          elif [ "${{ needs.build.outputs.later }}" = 1 ]; then   # this run posted without looking for new finals: look now
+            gh workflow run nhl-live.yml --repo "$GITHUB_REPOSITORY" --ref main && echo "::notice::nothing waiting: checking for new finals"
           fi
 
       - name: X sign-in clash, go again now

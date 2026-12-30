@@ -38,6 +38,7 @@ Against more than one game (Eric, Dec 29 2026): add `--last 5` for the average o
 numbers both stop at the end of regulation. Table rows are his: goals, shots, high-quality % (15% or better to score), shots per 60, blocks,
 turnovers (own giveaways plus the other team's takeaways), expected goals, then the xG gap. For a live run, refresh about every 5 minutes of game
 clock and at each period's end, and check score, shots, blocks and turnovers against api-web.nhle.com/v1/gamecenter/<id>/right-rail before sending.
+`--adjust` restates the past xG and shots for tonight's opponent (M-036, in test): only when Eric asks for it.
 
 Player evaluations (Eric, Dec 12 and Dec 17 2026): on call only. When Eric names an NHL player, hand it to the Analyst,
 who follows docs/players/DEEP-DIVE-TEMPLATE.md. Never scheduled, never posted; Eric reviews and publishes.

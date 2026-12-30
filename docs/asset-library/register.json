@@ -3142,5 +3142,16 @@
   "owner": "NBA Desk Editor",
   "what": "One phone card for a trade: the new player beside the one he replaces, and why the model moved the team",
   "script": "nba/trades/card.py"
+ },
+ {
+  "no": "M-036",
+  "id": "nhl-last5-opponent",
+  "name": "Last 5 adjusted for tonight's opponent",
+  "type": "M",
+  "sport": "NHL",
+  "state": "in test",
+  "owner": "Statistician",
+  "what": "Restates a team's last games for tonight's opponent and rink on the in-progress card (story.py --last 5 --adjust): xG and shots only",
+  "script": "nhl/lookin/opponent.py"
  }
 ]

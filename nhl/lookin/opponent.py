@@ -3,7 +3,7 @@
 Every team gets an attack and a defense rating from all regulation play this season before tonight, plus home ice, by a log-link model whose
 ratings are pulled toward average as far as the season's own spread says (REML). A past game's chances for are then multiplied by
 exp(tonight's defense minus that game's defense, plus home ice); chances against use the attack ratings. Points percentage was tried and added
-nothing. One factor for the whole game did as well as one per period in a walk-forward test (scripts and results: docs/models/LAST5-OPPONENT.md)."""
+nothing. One factor for the whole game did as well as one per period in a walk-forward test (nhl/review/last5_opponent.py; results in docs/models/CHANGELOG.md)."""
 import numpy as np
 from scipy.optimize import minimize
 

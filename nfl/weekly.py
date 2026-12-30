@@ -817,6 +817,8 @@ def schedule(games_csv, date, out):
     if REC:
         facts["our_record"] = {"through_week": REC["through"], "straight_up": REC["all"]["su"], "vs_spread_w_l_push": REC["all"]["ats"],
                                f"week_{REC['through']}_straight_up": REC["last"]["su"], f"week_{REC['through']}_vs_spread": REC["last"]["ats"]}
+        facts["our_record"]["spread_rule"] = ("From Week 15, a score pick exactly equal to the closing line takes no side and isn't counted, so a "
+                                              "week's spread record can add up to fewer than its games. A third number is games that landed on the line.")   # the Copy Editor held the Week 16 Scorecard over this
         if REC.get("backtest_weeks"):   # weeks before launch are a replay of the launch model, not posted picks
             facts["our_record"]["weeks_replayed_before_launch"] = "{}-{}".format(*REC["backtest_weeks"])
     tags = f"#FinePrintSports #NFL #{TAG.get(A, NICK[A])} #{TAG.get(H, NICK[H])}"

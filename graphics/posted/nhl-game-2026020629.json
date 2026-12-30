@@ -1,0 +1,35 @@
+{
+  "x": "https://x.com/i/status/2138107844289302891",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5u6hk676f23",
+  "updated_at": "2026-12-30T03:00:13.438216+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "The story line has no hook, and \"each one\" has nothing to refer to because the head is only the score. The new line adds Tarasenko's two goals and that the Rangers never trailed, both confirmed by the facts and the graphic.",
+      "Minor, not a hold: on the rink map, goal marker 3 covers the end of the \"Red Wings shots\" label. The label can still be read."
+    ],
+    "before": "Rangers 5, Red Wings 4\n\nOpen it to see where each one came from.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #LGRW #NYR",
+    "after": "Rangers 5, Red Wings 4\n\nVladimir Tarasenko scored twice and the Rangers never trailed. Open it to see where each goal came from.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #LGRW #NYR",
+    "model": "claude-sonnet-5-6"
+  },
+  "signoff": {
+    "editor_in_chief": "signed",
+    "at": "2026-12-30T03:00:02+00:00",
+    "reviews": {
+      "league check": {
+        "verdict": "pass",
+        "note": "nhl-recap against ESPN's feed"
+      },
+      "copy editor": {
+        "verdict": "fix"
+      },
+      "copy check": {
+        "verdict": "pass"
+      },
+      "claim check": {
+        "verdict": "pass",
+        "note": "{\"game record\": \"ESPN\", \"cut\": [], \"cards left off\": [], \"why\": []}"
+      }
+    }
+  }
+}

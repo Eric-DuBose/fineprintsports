@@ -36,14 +36,14 @@ def facts(f):
     return D, S, T, PO, xg, gne
 
 
-def trophy(which, cx, base, h=68):
-    """The photo of a trophy (background already cut out) standing on y = base; nothing when the photo isn't there. Eric, Dec 30 2026: real photos, never a drawing."""
+def trophy(which, cx, base, h=86):
+    """The photo of a trophy (background already cut out) standing on y = base; nothing when the photo isn't there. The photos aren't ours, so they stay out of this public repo: copy them from the project files, brand/trophies. Eric, Dec 30 2026: real photos, never a drawing."""
     f = ROOT / f"nhl/players/data/trophies/{which}.png"
     if not f.exists(): print("no photo for", which); return ""
     return f'<image href="data:image/png;base64,{base64.b64encode(f.read_bytes()).decode()}" x="{cx - 36}" y="{base - h}" width="72" height="{h}" preserveAspectRatio="xMidYMax meet"/>'
 
 
-def chart(S, col, W=1112, H=428, L=104):
+def chart(S, col, W=1112, H=446, L=104):
     cw = (W - L) / len(S); x = lambda i: L + cw * (i + .5); top, bot = 112, H - 8; y = lambda v: bot - (bot - top) * v / 150
     s = f'<svg width="{W}" height="{H}" style="display:block">'
     for v in (0, 50, 100): s += f'<line x1="{L}" x2="{W}" y1="{y(v)}" y2="{y(v)}" stroke="{INK}" stroke-opacity="{.5 if v == 0 else .15}"/><text x="{L - 12}" y="{y(v) + 6 - 6 * (v == 0)}" text-anchor="end" font-size="17" font-weight="600" fill="{MUTE}">{v}</text>'
@@ -64,8 +64,8 @@ def chart(S, col, W=1112, H=428, L=104):
             s += f'<circle cx="{x(i)}" cy="{y(p)}" r="8" fill="{"#F4EFE6" if now else col}" stroke="{col}" stroke-width="4"/><text x="{x(i) + dx}" y="{y(p) + (38 if up and fall else -18)}" text-anchor="middle" font-size="26" font-weight="800" fill="{col}">{p}</text>'
             if now: s += f'<text x="{x(i)}" y="{y(p) + 32}" text-anchor="middle" font-size="16" font-weight="600" fill="{MUTE}">so far</text>'
         if q.get("final"):
-            ph = trophy("stanley-cup" if q["final"] == "won" else "prince-of-wales", x(i), bot - 3); up = 94 if ph else 26   # the trophy for a trip to the Final stands on the season it belongs to
-            s += ph + "".join(f'<text x="{x(i)}" y="{bot - up + 18 * j}" text-anchor="middle" font-size="15.5" font-weight="700" fill="{INK}">{t}</text>' for j, t in enumerate(("Won", "Cup") if q["final"] == "won" else ("Lost", "Final")))
+            ph = trophy("stanley-cup" if q["final"] == "won" else "prince-of-wales", x(i), bot - 3); up = 114 if ph else 26   # the trophy for a trip to the Final stands on the season it belongs to
+            s += ph + "".join(f'<text x="{x(i) + (8 if i and (q["g"] + q["a"]) - (S[i - 1]["g"] + S[i - 1]["a"]) > 40 and S[i - 1]["gp"] else 0)}" y="{bot - up + 18 * j}" text-anchor="middle" font-size="15.5" font-weight="700" fill="{INK}">{t}</text>' for j, t in enumerate(("Won", "Cup") if q["final"] == "won" else ("Lost", "Final")))
         for j, t in enumerate(q.get("won", [])):
             s += f'<text x="{x(i)}" y="{18 + 21 * j}" text-anchor="middle" font-size="15.5" font-weight="800" fill="{RED}">{t}</text>'
     return s + "</svg>"

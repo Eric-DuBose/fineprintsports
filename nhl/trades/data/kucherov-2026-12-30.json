@@ -52,15 +52,15 @@
    "How we picked the 10",
    [
     "Put him on all 31 other teams",
-    "Cap room and trade cost not counted",
+    "Cap room not counted",
     "Carolina gains the most. We don't print odds above 25%, as high as our model is tested",
     "Just missed: Los Angeles, {LAK_b} to {LAK_a}"
    ]
   ],
   [
-   "What it could cost",
+   "What would you give up?",
    [
-    "A recent star winger trade: Dallas got Mikko Rantanen in March 2025 for Logan Stankoven, two firsts and two thirds"
+    "Dallas got star winger Mikko Rantanen in March 2025 for Logan Stankoven, two firsts and two thirds"
    ]
   ]
  ],
@@ -75,5 +75,6 @@
   "OTT",
   "WSH",
   "FLA"
- ]
+ ],
+ "fit_note": "This is what adding him does. It doesn't count what a team would give up, so a real trade would likely add less."
 }

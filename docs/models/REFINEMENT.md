@@ -47,7 +47,7 @@ fixed before a review starts and change only with Eric's OK (log the change in C
 every posted NHL, NBA and NFL win chance against results and the market, each sport on its own, and writes
 logs/model-watch/. Only posted numbers count (Eric, Dec 24): the NHL backtest prints as context and never enters a rolling
 number, because mixing the two hid the Dec 11 to 22 slump. Flags show up in the morning note and call in the Model
-Reviewer: any NHL or NBA game 8+ points away from the no-vig market, or NFL game 15+ (Eric, Dec 28); and, once a sport has 60 posted games in the last 30 days,
+Reviewer: any NHL game 8+ points away from the no-vig market, or NFL or NBA game 15+ (Eric, Dec 28 and Dec 30); and, once a sport has 60 posted games in the last 30 days,
 a calibration slope interval excluding 1 or log loss worse than a coin flip. The report also says how often a gap between
 favorites expected and favorites won happens by luck. A flag asks for a look; it does not mean the model changes.
 Market checks need the ODDS_API_KEY secret.

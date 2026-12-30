@@ -1,6 +1,6 @@
 {
  "date": "2026-12-30",
- "fetched_utc": "2026-12-30T13:15:20Z",
+ "fetched_utc": "2026-12-30T16:33:22Z",
  "source": "ESPN injury report; ESPN probable starters; NHL rosters",
  "injuries": [
   {
@@ -180,8 +180,8 @@
   {
    "team": "EDM",
    "name": "Shakir Mukhamadullin",
-   "status": "Day-To-Day",
-   "fantasy": "Day-To-Day"
+   "status": "Injured Reserve",
+   "fantasy": "IR"
   },
   {
    "team": "EDM",
@@ -854,7 +854,6 @@
    8476889,
    8476902,
    8477335,
-   8477990,
    8478420,
    8478449,
    8478476,
@@ -1170,8 +1169,7 @@
    8482245,
    8482667,
    8483676,
-   8484321,
-   8484759
+   8484321
   ],
   "PHI": [
    8476372,
@@ -1513,7 +1511,7 @@
   },
   "FLA": {
    "name": "Jacob Markstrom",
-   "confirmed": false
+   "confirmed": true
   },
   "BUF": {
    "name": "Ukko-Pekka Luukkonen",
@@ -1583,7 +1581,6 @@
   },
   "DAL": {
    "8479193": "Casey DeSmith",
-   "8477990": "Brandon Halverson",
    "8479979": "Jake Oettinger"
   },
   "DET": {

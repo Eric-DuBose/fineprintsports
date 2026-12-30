@@ -61,7 +61,7 @@
   "FLA",
   "LAK"
  ],
- "fit_note": "A team needs $9.5M of cap space to add him. Space grows every day a team stays under the cap, so waiting helps. Teams using long-term injured reserve don't build any.",
+ "fit_note": "Adding him takes $9.5M of cap space, minus any salary sent back. Space grows every day a team stays under the cap. Teams using long-term injured reserve don't build any.",
  "cap": {
   "hit": 9.5,
   "days": 194,

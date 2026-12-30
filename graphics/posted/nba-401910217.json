@@ -1,0 +1,38 @@
+{
+  "cards_left_off": [
+    "1 of 4 cards",
+    "Q4 7:22, Danny Wolf makes a 22-foot running jumper, 93% to 85% ([(['Danny Wolf'], 3), (['Danny Wolf'], 1)])"
+  ],
+  "x": "https://x.com/i/status/2138146515688235489",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5uh2buyog2l",
+  "updated_at": "2026-12-30T05:33:51.901459+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "\"For the game,\" is filler, since 45 of 48 minutes already covers the whole game."
+    ],
+    "before": "Trail Blazers 132, Nets 118\n\nFor the game, the Trail Blazers led for 45 of 48 minutes.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #RipCity #NetsWorld",
+    "after": "Trail Blazers 132, Nets 118\n\nThe Trail Blazers led for 45 of 48 minutes.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #RipCity #NetsWorld",
+    "model": "claude-sonnet-5-6"
+  },
+  "signoff": {
+    "editor_in_chief": "signed",
+    "at": "2026-12-30T05:33:44+00:00",
+    "reviews": {
+      "league check": {
+        "verdict": "pass",
+        "note": "nba-recap against ESPN's feed"
+      },
+      "copy editor": {
+        "verdict": "fix"
+      },
+      "copy check": {
+        "verdict": "pass"
+      },
+      "claim check": {
+        "verdict": "pass",
+        "note": "{\"game record\": \"ESPN\", \"cut\": [], \"cards left off\": [\"401910217_3.png\"], \"why\": [\"Q4 7:22, Danny Wolf makes a 22-foot running jumper, 93% to 85% ([(['Danny Wolf'], 3), (['Danny Wolf'], 1)])\"]}"
+      }
+    }
+  }
+}

@@ -165,6 +165,13 @@ _first = -int(-GOALS[0][0] * 10 // 1) if GOALS else None   # first tenth of a mi
 peak_m, peak = (max(((m / 10, _lw(m / 10)) for m in range(_first, max(_first + 1, int(min(END, 65) * 10) - 1))), key=lambda q: q[1])
                 if GOALS else (0.0, 0.0))
 PRE_L = _lw(0)   # the loser's chance at puck drop
+
+
+def wpct(v):
+    """A win chance in whole percent. Nobody is at 100 or 0 until the game is over (Eric, Dec 29 2026: Tampa Bay at "100%" with 6 seconds left, then lost)."""
+    return min(99, max(1, round(v * 100))) if 0 < v < 1 else round(v * 100)
+
+
 NUM = {0: "zero", 1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight", 9: "nine"}
 GSTAR = F["stars"][0]
 WHEN = {"OT": " in overtime", "SO": " in a shootout"}.get(F["outcome"], "")
@@ -189,11 +196,11 @@ def auto_copy():
     peak_story = peak >= .65 and peak > PRE_L
     gk = max((g for t in F["goalies"] for g in F["goalies"][t]), key=lambda g: abs(g["gsax"]))
     gk_story = abs(gk["gsax"]) >= 1.5
-    s3 = (f"{LP_}'s win chance peaked at {peak * 100:.0f}% with {left_txt(peak_m)}." if peak_story else
+    s3 = (f"{LP_}'s win chance peaked at {wpct(peak)}% with {left_txt(peak_m)}." if peak_story else
           (f"{gk['name']} saved {gk['saves']} of {gk['sa']}, {abs(gk['gsax']):.1f} goals {'better' if gk['gsax'] > 0 else 'worse'} than expected." if gk_story else ""))
     slot_w, slot_l = hd(SA if not WIN_HOME else SH), hd(SH if not WIN_HOME else SA)
     cands = []
-    if peak_story: cands.append((f"{peak * 100:.0f}%", f"{LP_}'s best win chance, with {left_txt(peak_m)}"))
+    if peak_story: cands.append((f"{wpct(peak)}%", f"{LP_}'s best win chance, with {left_txt(peak_m)}"))
     cands.append((f"{max(SOGW, SOGL)}-{min(SOGW, SOGL)}", f"Shots on goal for {WP_ if SOGW >= SOGL else LP_}"))
     cands.append((f"{max(XGW, XGL):.2f}", f"Expected goals for {xg_lead}, to {min(XGW, XGL):.2f}"))
     if gk_story: cands.append((f"{gk['gsax']:+.1f}", f"Goals saved above expected by {gk['name']} ({gk['saves']} of {gk['sa']})"))
@@ -591,9 +598,9 @@ def facts():
             "pregame_win_chance_pct": {AP: 100 - _pre_h, HP: _pre_h},   # as printed on the chart's puck-drop row
             "pregame_source": "card" if F["pre_from_card"] else "v2",   # live.py takes it out before the copy writer
             # only a true high for the whole game, puck drop included, is called a peak
-            **({"loser_peak_win_chance": {"pct": round(peak * 100), "when": left_txt(peak_m)}} if peak > PRE_L else
+            **({"loser_peak_win_chance": {"pct": wpct(peak), "when": left_txt(peak_m)}} if peak > PRE_L else
                {"loser_never_topped_its_pregame_win_chance_pct": round(PRE_L * 100)}),
-            "win_chance_after_each_goal_home_pct": [round(wp_at(m + .02) * 100) for m, _ in GOALS],
+            "win_chance_after_each_goal_home_pct": [wpct(wp_at(m + .02)) for m, _ in GOALS],
             "offensive_zone_time_pct": {AP: round(OZ_A), HP: round(100 - OZ_A)},
             "faceoffs_won": {AP: F["fo_wins"][aid], HP: F["fo_wins"][hid]},
             "faceoff_impact_win_chance_points_to_away": round(-F["fo_direct_home"] * 100, 1),

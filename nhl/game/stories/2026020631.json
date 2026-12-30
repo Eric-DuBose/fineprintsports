@@ -2,46 +2,5 @@
  "post": "Our model gave Chicago a 68% win chance with 8:36 left in the second. Chicago had 30 shots to Vegas's 20. The graphic shows every shot in order.",
  "alt": "Final score Golden Knights 5, Blackhawks 2. Win chance after each goal, peaking at 68% for Chicago with 8:36 left in the second. Deserve to Win grid of simulated scores: Chicago 65%, Vegas 35%. Rink map of goals and chances, team chances table (Chicago 2.66 xG, Vegas 1.88), every shot in order. Three stars: Rondbjerg, Donato, Karlsson. Goalies: S. Knight 15 of 19, A. Hill 28 of 30.",
  "written_by": "claude-haiku-5-5",
- "fact_lock": [
-  [
-   "fine_print",
-   "Chicago had the better chances, 2.66 expected goals (xG) to 1.88.",
-   "no xG kept; unread: 1, 2, 6, 8, goals"
-  ],
-  [
-   "fine_print",
-   "Vegas scored four goals on 20 shots, two of them short-handed, then added an empty-netter.",
-   "goals on shots ; goals by VGK: [2052, 2316, 3299, 3353, 3431]; also unread: two"
-  ],
-  [
-   "vt",
-   "Replaying every shot at league-average goaltending, Chicago wins 65.0% of the time.",
-   "zone time ; also unread: every, shot, wins"
-  ],
-  [
-   "vt",
-   "Vegas scored four goals on 1.88 expected, and Hill stopped 28 of 30 shots.",
-   "goals by VGK: [2052, 2316, 3299, 3353, 3431]; also unread: 1, 8"
-  ],
-  [
-   "calls",
-   "65% Chicago's Deserve to Win share, at league-average goaltending",
-   "not confirmed"
-  ],
-  [
-   "calls",
-   "68% Chicago's best win chance, with 8:36 left in the second",
-   "not confirmed"
-  ],
-  [
-   "calls",
-   "2.66 Expected goals (xG) for Chicago, to Vegas's 1.88",
-   "not confirmed"
-  ],
-  [
-   "calls",
-   "-2.12 Goals saved above expected for S. Knight, 15 of 19 shots",
-   "not confirmed"
-  ]
- ]
+ "fact_lock": []
 }

@@ -1,0 +1,28 @@
+{
+  "x": "https://x.com/i/status/2138057079797469185",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5tt6rbo7i2n",
+  "updated_at": "2026-12-29T23:38:27.419768+00:00",
+  "copy_editor": {
+    "verdict": "PASS",
+    "problems": [],
+    "before": "Our model moves the Warriors from 10th to 8th in the West because Anthony Davis takes Draymond Green's minutes. Davis averages 24.2 points and 11.3 rebounds. Green averaged 4.3 and 4.5.\n\nIs this enough to get Curry one more title run?\n\n#NBA #DubNation",
+    "after": "Our model moves the Warriors from 10th to 8th in the West because Anthony Davis takes Draymond Green's minutes. Davis averages 24.2 points and 11.3 rebounds. Green averaged 4.3 and 4.5.\n\nIs this enough to get Curry one more title run?\n\n#NBA #DubNation",
+    "model": "claude-sonnet-5-6"
+  },
+  "signoff": {
+    "editor_in_chief": "signed",
+    "at": "2026-12-29T23:38:21+00:00",
+    "reviews": {
+      "league check": {
+        "verdict": "pass",
+        "note": "promo against ESPN's feed"
+      },
+      "copy editor": {
+        "verdict": "pass"
+      },
+      "copy check": {
+        "verdict": "pass"
+      }
+    }
+  }
+}

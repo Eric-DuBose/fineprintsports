@@ -1,0 +1,52 @@
+{
+  "x": [
+    "https://x.com/i/status/2138053440265662702"
+  ],
+  "x_done": true,
+  "bluesky": [
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5tsewmpwd2v"
+  ],
+  "bsky_refs": [
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n5tsewmpwd2v",
+      "cid": "bafyreieujaw4x3tslbr6z3ge5lqcwoiusimupyib3efo5r5zh3ipdwhzmq"
+    }
+  ],
+  "bluesky_done": true,
+  "updated_at": "2026-12-29T23:24:00.651047+00:00",
+  "copy_editor": [
+    {
+      "verdict": "PASS",
+      "problems": [
+        "Graphic check, not holding the post: Utah's record is 20-15-5 (40 games), but card 2 says \"15 of 39 games\". Its first-goal records (12-1-2 and 8-14-2) add to 20-15-4, and so do the home and road splits in the facts. The splits may be missing one overtime or shootout loss, so the data is worth checking."
+      ],
+      "before": "Devils at Mammoth, 9:00 PM ET at the Delta Center. New Jersey has 6 goals in 4 straight losses. Utah has 3 in its last 3, all without a win. A win would put Utah in the last wild-card spot for now if St. Louis loses in regulation.\n#NJDevils #TusksUp #NHL",
+      "after": "Devils at Mammoth, 9:00 PM ET at the Delta Center. New Jersey has 6 goals in 4 straight losses. Utah has 3 in its last 3, all without a win. A win would put Utah in the last wild-card spot for now if St. Louis loses in regulation.\n#NJDevils #TusksUp #NHL",
+      "model": "claude-sonnet-5-6"
+    }
+  ],
+  "signoff": {
+    "editor_in_chief": "signed",
+    "at": "2026-12-29T23:23:53+00:00",
+    "reviews": {
+      "graphic check": {
+        "verdict": "pass",
+        "note": "goalie card and words name the goalies the win chance assumes"
+      },
+      "league check": {
+        "verdict": "pass",
+        "note": "nhl-preview against ESPN's feed"
+      },
+      "copy editor": {
+        "verdict": "pass"
+      },
+      "copy check": {
+        "verdict": "pass"
+      }
+    }
+  },
+  "starters": {
+    "NJD": "Connor Hellebuyck",
+    "UTA": "Karel Vejmelka"
+  }
+}

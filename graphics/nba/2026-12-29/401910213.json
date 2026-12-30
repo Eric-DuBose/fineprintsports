@@ -1,0 +1,164 @@
+{
+ "text": "Pacers 120, Clippers 118\n\nIndiana had a 1% chance with 5:17 left in the fourth.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #YesCers #ClipperNation",
+ "alt": "The Fine Print NBA recap: Pacers 120, Clippers 118. Win-chance chart with the biggest swings, a court map of where the points came from, and how often each team wins with average shooting. Indiana trailed by 15 with 5:17 left in the fourth, when our model gave the Pacers a 1% chance.",
+ "gotn": false,
+ "facts": {
+  "claim_fails": [],
+  "game": "401910213",
+  "date": "2026-12-29",
+  "score": {
+   "IND": 120,
+   "LAC": 118
+  },
+  "pregame_home": 0.77,
+  "pregame_margin_home": 9,
+  "pregame_injuries": {
+   "IND": [
+    [
+     "Tyrese Haliburton",
+     "out",
+     1
+    ]
+   ],
+   "LAC": [
+    [
+     "Darius Garland",
+     "day-to-day",
+     1
+    ],
+    [
+     "Brandon Ingram",
+     "missed last 1",
+     1
+    ],
+    [
+     "Isaiah Jackson",
+     "out",
+     1
+    ]
+   ]
+  },
+  "low": [
+   0.013329895272816195,
+   "Q4 5:17",
+   -15
+  ],
+  "swings": [
+   [
+    "Q4 2:15",
+    "Kelly Oubre Jr. makes 23-foot three point jumper (Aaron Nesmith assists)",
+    0.08
+   ],
+   [
+    "Q4 1:49",
+    "Pascal Siakam shooting foul",
+    -0.075
+   ],
+   [
+    "Q4 0:45",
+    "Aaron Nesmith makes 26-foot three pointer (Obi Toppin assists)",
+    0.189
+   ],
+   [
+    "Q4 0:22",
+    "Aaron Nesmith defensive rebound",
+    0.102
+   ],
+   [
+    "Q4 0:07",
+    "Kelly Oubre Jr. makes 23-foot three point jumper (Obi Toppin assists)",
+    0.561
+   ]
+  ],
+  "four_factors": {
+   "efg": 4.930207381646685,
+   "tovr": 9.184117823499722,
+   "orbr": -4.957504342089642,
+   "ftr": -1.1570375147377991
+  },
+  "fine_print_margin": {
+   "team": "IND",
+   "points": 2.1
+  },
+  "luck3": {
+   "IND": 10.00392525431225,
+   "LAC": -0.6614329942503296
+  },
+  "luckft": {
+   "IND": 0.8703462409692477,
+   "LAC": 2.368775053311424
+  },
+  "win": "IND",
+  "lose": "LAC",
+  "how_rare": {
+   "p_low": "Pacers down 15 with 5:17 left in the fourth. Biggest deficit: 23, in the third.",
+   "p_late": "1 lead change in the last 5 minutes. Pacers ahead for good with 0:07 left in the fourth.",
+   "p_big": "Kelly Oubre Jr.'s 23‑foot three with 0:07 left in the fourth. Pacers: 38% to 94%.",
+   "p_swing": "7 lead changes and 3 ties. Pacers led for 11 of 48 minutes."
+  },
+  "nick": {
+   "IND": "Pacers",
+   "LAC": "Clippers"
+  },
+  "gotn": false,
+  "records": {
+   "IND": "15-18",
+   "LAC": "6-26"
+  },
+  "line_scores": {
+   "IND": "30|18|32|40",
+   "LAC": "30|37|30|21"
+  },
+  "biggest_runs": [
+   "12-0 LAC Q2 5:13 to Q2 2:41",
+   "10-0 LAC Q2 9:50 to Q2 8:01",
+   "10-0 LAC Q3 5:46 to Q3 4:18"
+  ],
+  "cold_spells": {
+   "IND": [
+    7,
+    "Q2 5:23",
+    "Q2 1:23"
+   ],
+   "LAC": [
+    7,
+    "Q1 10:03",
+    "Q1 5:59"
+   ]
+  },
+  "expected_points": {
+   "IND": 112.0,
+   "LAC": 109.9
+  },
+  "rarity_top_pct": {
+   "p_low": 1.9,
+   "p_late": 14.3,
+   "p_big": 1.2,
+   "p_swing": 38.2
+  },
+  "deck": "Indiana trailed by 15 with 5:17 left in the fourth, when our model gave the Pacers a 1% chance.",
+  "kicker": "Oubre's 23-footer with 7 seconds left decided it"
+ },
+ "headline": "Pacers 120, Clippers 118",
+ "png": "NBA Recap LAC at IND.png",
+ "built_at": "2026-12-30T02:39:51.961981+00:00",
+ "status": "auto",
+ "cards": [
+  {
+   "png": "cards/401910213_1.png",
+   "alt": "Pacers 120, Clippers 118. Indiana trailed by 15 with 5:17 left in the fourth, when our model gave the Pacers a 1% chance. Win chance by minute, Pacers low 1%. Deserved to win: 55% Pacers, if both teams shot at average rates. Expected: Pacers by 2. Final: Pacers by 2. Best games: Pascal Siakam 26 pts, 3 reb, 3 ast; Baba Miller 19 pts, 5 reb, 2 ast; Obi Toppin 18 pts, 3 reb, 4 ast."
+  },
+  {
+   "png": "cards/401910213_2.png",
+   "alt": "Pacers 120, Clippers 118. Court map of where the points came from. Pacers: at the rim 32, other twos 30, corner threes 15, other threes 27, free throws 16. Clippers: at the rim 30, other twos 26, corner threes 15, other threes 27, free throws 20."
+  },
+  {
+   "png": "cards/401910213_3.png",
+   "alt": "Pacers 120, Clippers 118. The four biggest swings, with the Pacers win chance before and after: Q4 2:15, Kelly Oubre Jr. makes a 23-foot three, 8% to 16%; Q4 0:45, Aaron Nesmith makes a 26-foot three pointer, 10% to 29%; Q4 0:22, Aaron Nesmith defensive rebound, 32% to 42%; Q4 0:07, Kelly Oubre Jr. makes a 23-foot three, 38% to 94%."
+  },
+  {
+   "png": "cards/401910213_4.png",
+   "alt": "Pacers 120, Clippers 118. Deserved to win: 55% Pacers, if both teams shot at average rates. Expected: Pacers by 2. Final: Pacers by 2. Expected points: Pacers 112, Clippers 110. No shooting swing: the final margin matches the expected one."
+  }
+ ]
+}

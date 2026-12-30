@@ -33,14 +33,14 @@ Predicting the rest of a team's season (error in points a game): deserved margin
 
 ## Season QC sweep
 
-2026 season, 236 games: **234 pass, 2 held** (99.2%; gate 98%). A held game is never posted.
+2026 season, 240 games: **238 pass, 2 held** (99.2%; gate 98%). A held game is never posted.
 
 | Game | Why it was held |
 |---|---|
 | 2026_12_CHI_DET | Caleb Williams: house EPA +11.3 vs. nflverse +4.8 on the same plays (passer) |
 | 2026_13_DAL_SEA | says the winner never trailed, but they were behind by 7 |
 
-Passing games with a warning (review, not a hold): 9.
+Passing games with a warning (review, not a hold): 10.
 
 ## Result
 

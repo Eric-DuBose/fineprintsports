@@ -3163,5 +3163,16 @@
   "owner": "Webmaster",
   "what": "The game page while a game is on: our xG for both teams against their last game or last five, every shot, skaters and lines, refreshed every 30 seconds. Private.",
   "script": "site/public/app/nhl-live.js"
+ },
+ {
+  "no": "G-113",
+  "id": "nhl-head-to-head",
+  "name": "NHL Head to Head",
+  "type": "G",
+  "sport": "NHL",
+  "state": "on call",
+  "owner": "NHL Desk Editor",
+  "what": "Any NHL game, live or finished, one team against the other: all-situations xG beside 5v5 xG, the counts split the same way, home team on the right",
+  "script": "nhl/versus/versus.py"
  }
 ]

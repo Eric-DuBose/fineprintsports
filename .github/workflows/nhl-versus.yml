@@ -1,0 +1,73 @@
+# Live head-to-head cards (nhl/versus/versus.py) for any NHL game: all situations beside 5v5, one card per game. Posts nothing.
+# On demand only. games: "all" (every game today that has started), "live", team abbreviations, game ids, plus an optional past date:
+#   gh api -X POST repos/eric-dubose/fineprintsports/actions/workflows/nhl-versus.yml/dispatches -f ref=main -f 'inputs[games]=all'
+# Cards and data land on the branch versus-output (replaced each run) under versus/<game_id>/. It has its own queue and branch, so it never
+# holds up or overwrites the live look-in.
+name: NHL head-to-head cards
+
+on:
+  workflow_dispatch:
+    inputs:
+      games:
+        description: '"all", "live", teams (CAR TBL) or game ids; add a date for a past day (all 2026-12-28)'
+        default: all
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nhl-versus
+  cancel-in-progress: false
+
+jobs:
+  cards:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Today's date (model cache key)
+        id: d
+        run: echo "day=$(TZ=America/New_York date +%F)" >> "$GITHUB_OUTPUT"
+      - name: House xG model, fit once a day
+        uses: actions/cache@v4
+        with:
+          path: nhl/game/data/xg_model.pkl
+          key: fp-xg-${{ steps.d.outputs.day }}-${{ hashFiles('nhl/game/xg.py') }}
+      - name: Python packages, fonts (Lora, Inter)
+        run: |
+          pip install -q pandas==2.2.3 numpy==2.1.3 scikit-learn==1.5.2 pillow==11.0.0
+          mkdir -p ~/.local/share/fonts
+          cd ~/.local/share/fonts
+          for f in "Lora%5Bwght%5D.ttf" "Lora-Italic%5Bwght%5D.ttf"; do
+            curl -fsSL --retry 3 --retry-all-errors -o "${f//%5B/[}" "https://github.com/google/fonts/raw/main/ofl/lora/$f" \
+              || cp "$GITHUB_WORKSPACE"/assets/fonts/lora-latin-wght-*.woff2 .   # our own copy, so a GitHub outage never holds a post
+          done
+          curl -fsSL --retry 5 --retry-all-errors -o inter.zip https://github.com/rsms/inter/releases/download/v4.1/Inter-4.1.zip
+          unzip -qo inter.zip -d inter && find inter -name "*.ttf" -path "*extras/ttf*" -exec cp {} . \; ; rm -rf inter inter.zip
+          fc-cache -f >/dev/null
+      - name: Pull, model, cards
+        id: draw
+        continue-on-error: true      # the games that worked are still published; the last step turns the run red
+        env:
+          GAMES: ${{ inputs.games || 'all' }}
+          OMP_NUM_THREADS: 1
+        run: python3 nhl/versus/versus.py $GAMES
+      - name: Put the cards on versus-output
+        run: |
+          [ -d out/versus ] || { echo "Nothing to publish"; exit 0; }
+          rm -rf /tmp/versus && cp -r out/versus /tmp/versus
+          git config user.name "fineprint-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git switch --orphan versus-output
+          git rm -rfq --cached . 2>/dev/null || true
+          git clean -fdxq
+          cp -r /tmp/versus versus
+          date -u +%FT%TZ > versus/UPDATED
+          git add versus
+          git commit -qm "Head-to-head cards [skip ci]"
+          git push -f origin HEAD:versus-output
+      - name: Fail if any game failed
+        if: steps.draw.outcome == 'failure'
+        run: exit 1

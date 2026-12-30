@@ -47,3 +47,13 @@ def test_factors_recover_known_strengths():
     assert f["xg_for"] == pytest.approx(np.exp(dfn[2] - dfn[1] + .1), rel=.06) and f["sog_against"] == pytest.approx(np.exp(att[2] - att[1] - .1), rel=.06)
     same = opponent.factors(tg, "T00", [(7, "T01", True)], "T01", True)[7]
     assert all(v == pytest.approx(1) for v in same.values())      # same opponent, same rink: nothing changes
+
+
+def test_a_game_with_no_shots_yet_does_not_stop_the_run(monkeypatch, tmp_path, capsys):
+    import lookin
+    feed = {1: [{"typeDescKey": "faceoff"}, {"typeDescKey": "blocked-shot"}], 2: [{"typeDescKey": "missed-shot"}]}
+    monkeypatch.setattr(lookin, "game_ids", lambda a: [1, 2]); monkeypatch.setattr(lookin, "model", lambda: None); monkeypatch.setattr(lookin, "OUT", tmp_path)
+    monkeypatch.setattr(lookin.fetch_pbp, "get", lambda u: {"plays": feed[int(u.split("/")[-2])]}); monkeypatch.setattr(lookin, "toi_report", lambda *a: {})
+    monkeypatch.setattr(lookin, "build", lambda gid, *a: dict(shots=[], events=[], through=f"game {gid}"))
+    lookin.main(["live", "--data"])
+    assert "1 no shots yet" in capsys.readouterr().out and not (tmp_path / "1").exists() and (tmp_path / "2/facts.json").exists()

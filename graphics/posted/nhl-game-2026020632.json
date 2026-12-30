@@ -1,0 +1,32 @@
+{
+  "x": "https://x.com/i/status/2138122542971765182",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5ubpxmzem2n",
+  "updated_at": "2026-12-30T03:58:36.955968+00:00",
+  "copy_editor": {
+    "verdict": "PASS",
+    "problems": [],
+    "before": "Flames 5, Sharks 1\n\nThe chances were close to even. Open the graphic to see every shot in order.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #TheFutureIsTeal #Flames",
+    "after": "Flames 5, Sharks 1\n\nThe chances were close to even. Open the graphic to see every shot in order.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #TheFutureIsTeal #Flames",
+    "model": "claude-sonnet-5-6"
+  },
+  "signoff": {
+    "editor_in_chief": "signed",
+    "at": "2026-12-30T03:58:27+00:00",
+    "reviews": {
+      "league check": {
+        "verdict": "pass",
+        "note": "nhl-recap against ESPN's feed"
+      },
+      "copy editor": {
+        "verdict": "pass"
+      },
+      "copy check": {
+        "verdict": "pass"
+      },
+      "claim check": {
+        "verdict": "pass",
+        "note": "{\"game record\": \"ESPN\", \"cut\": [], \"cards left off\": [], \"why\": []}"
+      }
+    }
+  }
+}

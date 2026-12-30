@@ -95,20 +95,20 @@ def card(F, shots, events, me, last, head, deck):
     cm, co = logo_ink.inks("nhl", me, opp)
     per, over = F["period"], F["through"].startswith(("End", "Final"))
     now = per * 1200 if over and per <= 3 else (per - 1) * 1200 + F["sec"]
-    span = min(per, 3) * 1200 if per <= 3 else 3900
+    span = min(per, 3) * 1200 if per <= 3 or last.get("n", 1) > 1 else 3900
     n = last.get("n", 1)      # more than one game: every number and line is the total divided by the number of games
-    upto = now if n == 1 else min(now, 3600)      # an average covers regulation only: not every game had overtime
-    allS, allL = [s for s in shots if at(s) <= now], [dict(s, xg=s["xg"] / n) for s in last["shots"] if at(s) <= upto]
+    upto = now if n == 1 else min(now, 3600)      # an average covers regulation only (not every game had overtime), so tonight stops there too
+    allS, allL = [s for s in shots if at(s) <= upto], [dict(s, xg=s["xg"] / n) for s in last["shots"] if at(s) <= upto]
     S, L = ([s for s in q if not s["empty_net"]] for q in (allS, allL))      # xG leaves out empty-net shots; goals and shots match the scoreboard
-    bS, bL = [e for e in blocks(events, F["away"], F["home"]) if at(e) <= now], [e for e in last["blocks"] if at(e) <= upto]
-    tS, tL = [e for e in turnovers(events, F["away"], F["home"]) if at(e) <= now], [e for e in last["turnovers"] if at(e) <= upto]
+    bS, bL = [e for e in blocks(events, F["away"], F["home"]) if at(e) <= upto], [e for e in last["blocks"] if at(e) <= upto]
+    tS, tL = [e for e in turnovers(events, F["away"], F["home"]) if at(e) <= upto], [e for e in last["turnovers"] if at(e) <= upto]
 
     def tot(q, bl, tl, t, secs, k=1):
         mine = [s for s in q if s["team"] == t]; sog = sum(s["type"] != "missed-shot" for s in mine) / k
         tries = [s for s in mine if not s["empty_net"]]; hq = sum(round(s["xg"] * k, 6) >= HQ for s in tries) / max(len(tries), 1) * 100
         return dict(hq=hq, goals=sum(s["goal"] for s in mine) / k, sog=sog, sog60=sog / max(secs, 1) * 3600, blocks=sum(e["team"] == t for e in bl) / k, turnovers=sum(e["team"] == t for e in tl) / k,
                     xg=sum(s["xg"] for s in mine if not s["empty_net"]))
-    a, b, la, lb = tot(allS, bS, tS, me, now), tot(allS, bS, tS, opp, now), tot(allL, bL, tL, me, upto, n), tot(allL, bL, tL, last["opp"], upto, n)
+    a, b, la, lb = tot(allS, bS, tS, me, upto), tot(allS, bS, tS, opp, upto), tot(allL, bL, tL, me, upto, n), tot(allL, bL, tL, last["opp"], upto, n)
     day = f"Last {n}"
     if n == 1:
         d0, d1 = dt.date.fromisoformat(last["date"]), dt.date.fromisoformat(last["today"])
@@ -116,7 +116,7 @@ def card(F, shots, events, me, last, head, deck):
     where = lambda h, t: f"{'vs.' if h else 'at'} {PLACE[t]}"
     ref = f"{day} {where(last['home'], last['opp'])}" if n == 1 else f"Last {n} games, average"
     left = 1200 - F["sec"]
-    clock = F["through"].split(":")[0] if over else f"{left // 60}:{left % 60:02d} left in the {ORD[per]}" if per <= 3 else "Overtime"
+    clock = F["through"].split(":")[0] if over else "End of regulation" if per == 3 and not left else f"{left // 60}:{left % 60:02d} left in the {ORD[per]}" if per <= 3 else "Overtime"
     h_last, h_now, vs = day, "Tonight", "Opponents" if n > 1 else "Against them"
     h_at = "In regulation" if n > 1 and now > 3600 else "Full game" if F["through"].startswith("Final") else {1200: "After one", 2400: "After two", 3600: "After three"}.get(now, "By this point")
 
@@ -128,7 +128,7 @@ def card(F, shots, events, me, last, head, deck):
         def steps(q, tm):
             v, pts = 0, [(0, 0)]
             for s in sorted((s for s in q if s["team"] == tm), key=at): pts.append((at(s), v)); v += s["xg"]; pts.append((at(s), v))
-            return " ".join(f"{x(i):.1f},{y(j):.1f}" for i, j in pts + [(now, v)])
+            return " ".join(f"{x(i):.1f},{y(j):.1f}" for i, j in pts + [(upto, v)])
         tick, o = 0.5 if top <= 3 else 1.0 if top <= 5 else 2.0, ""
         for n in range(int(top / tick) + 1):
             o += (f'<line x1="{PL}" x2="{x(span)}" y1="{y(n * tick):.1f}" y2="{y(n * tick):.1f}" stroke="{INK if n == 0 else "#D9D2C4"}" stroke-width="{2 if n == 0 else 1.5}"/>'

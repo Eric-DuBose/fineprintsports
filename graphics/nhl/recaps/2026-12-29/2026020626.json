@@ -1,0 +1,139 @@
+{
+ "text": "Blue Jackets 4, Canadiens 3\n\nOpen the graphic to see how each goal moved it.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #CBJ",
+ "text_bsky": "Blue Jackets 4, Canadiens 3\n\nOpen the graphic to see how each goal moved it.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #CBJ",
+ "alt": "Final score: Blue Jackets 4, Canadiens 3. Win chance after each goal, Montréal's home chance falling to 2% after Columbus made it 4-2. Deserve to Win: Montréal 68.0%, Columbus 32.0%, with a grid of simulated scores. Rink map of goals and chances, team chances table, every shot in order. Three stars: Caufield, Provorov, Williams. Goalies: Dobes 23 of 27, Greaves 35 of 38.",
+ "game_id": "2026020626",
+ "png": "2026020626.png",
+ "built_at": "2026-12-30T02:46:53.335424+00:00",
+ "facts": {
+  "game_id": 2026020626,
+  "final": "Blue Jackets 4, Canadiens 3",
+  "winner": "Columbus",
+  "loser": "Montréal",
+  "home": "Montréal",
+  "away": "Columbus",
+  "game_of_the_night": false,
+  "records_after": {
+   "Columbus": "19-18-2, 40 pts",
+   "Montréal": "20-13-8, 48 pts"
+  },
+  "shots_on_goal": {
+   "Columbus": 27,
+   "Montréal": 38
+  },
+  "unblocked_shots": {
+   "Columbus": 40,
+   "Montréal": 62
+  },
+  "xg_no_empty_net": {
+   "Columbus": 2.55,
+   "Montréal": 3.64
+  },
+  "empty_net_goals": {
+   "Columbus": 0,
+   "Montréal": 0
+  },
+  "story_on_graphic": {
+   "headline": "The Blue Jackets never trailed and led for 43 minutes",
+   "sentence": "The Canadiens had the better chances, 3.64 xG to 2.55, but Jack Williams won it with 4:49 left."
+  },
+  "xg_5v5": {
+   "Columbus": 2.41,
+   "Montréal": 2.5
+  },
+  "deserve_to_win_pct": {
+   "Columbus": 32.0,
+   "Montréal": 68.0
+  },
+  "pregame_win_chance_pct": {
+   "Columbus": 44,
+   "Montréal": 56
+  },
+  "loser_never_topped_its_pregame_win_chance_pct": 56,
+  "win_chance_after_each_goal_home_pct": [
+   37,
+   21,
+   36,
+   18,
+   17,
+   2,
+   5
+  ],
+  "offensive_zone_time_pct": {
+   "Columbus": 45,
+   "Montréal": 55
+  },
+  "faceoffs_won": {
+   "Columbus": 26,
+   "Montréal": 28
+  },
+  "faceoff_impact_win_chance_points_to_away": -2.9,
+  "power_plays_goals": {
+   "Columbus": "2 (0)",
+   "Montréal": "1 (1)"
+  },
+  "goalies": {
+   "MTL": [
+    {
+     "name": "J. Dobes",
+     "saves": 23,
+     "shots": 27,
+     "gsax": -1.45,
+     "pctile_vs_nhl_starts": 16
+    }
+   ],
+   "CBJ": [
+    {
+     "name": "J. Greaves",
+     "saves": 35,
+     "shots": 38,
+     "gsax": 0.64,
+     "pctile_vs_nhl_starts": 64
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Cole Caufield",
+    "team": "MTL",
+    "game_score": 2.12,
+    "line": "1 goal, 1 assist, 0.78 individual xG, 7 shots"
+   },
+   {
+    "name": "Ivan Provorov",
+    "team": "CBJ",
+    "game_score": 1.42,
+    "line": "1 goal, 0.30 individual xG, 1 shot"
+   },
+   {
+    "name": "Jack Williams",
+    "team": "CBJ",
+    "game_score": 1.27,
+    "line": "1 goal, 0.19 individual xG, 3 shots"
+   }
+  ]
+ },
+ "headline": "Blue Jackets 4, Canadiens 3",
+ "pregame_source": "card",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude",
+ "cards": [
+  {
+   "png": "cards/2026020626_1.png",
+   "alt": "Blue Jackets 4, Canadiens 3. Deserve to win: Canadiens, 68%, with every shot replayed at its chance of going in. Grid of how often each score came up."
+  },
+  {
+   "png": "cards/2026020626_2.png",
+   "alt": "Blue Jackets 4, Canadiens 3. Rink map of every goal and big chance. Goals: Johnson (Blue Jackets), 1st 17:13, 8 feet, 23% chance; Coyle (Blue Jackets), 1st 18:44, 19 feet, 9% chance; Caufield (Canadiens), 2nd 0:55, 8 feet, 8% chance; Provorov (Blue Jackets), 2nd 8:57, 21 feet, 13% chance; Carrier (Canadiens), 3rd 13:21, 57 feet, 3% chance; Williams (Blue Jackets), 3rd 15:11, 28 feet, 14% chance; Hutson (PP) (Canadiens), 3rd 18:12, 29 feet, 15% chance."
+  },
+  {
+   "png": "cards/2026020626_3.png",
+   "alt": "Blue Jackets 4, Canadiens 3. The chances, Blue Jackets then Canadiens: xG (5-on-5) 2.41 to 2.50; xG (all) 2.55 to 3.64; Offensive zone 45.3% to 54.7%; Time in the lead 42:47 to 0:00; Best chances 6 to 4; Inner-slot shots 10 to 18; Power-play goals 0 for 2 to 1 for 1; Power-play xG 0.14 to 0.41; xG off faceoffs 0.21 to 0.45; Faceoffs won 26 (48%) to 28 (52%); Faceoff impact −2.9% to +2.9%."
+  },
+  {
+   "png": "cards/2026020626_4.png",
+   "alt": "Blue Jackets 4, Canadiens 3. Every unblocked shot in order by period: Blue Jackets 40, Canadiens 62, with goals, best chances and power plays marked, and the score and win chance after each goal."
+  }
+ ]
+}

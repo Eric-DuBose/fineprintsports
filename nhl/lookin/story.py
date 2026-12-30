@@ -45,7 +45,7 @@ def turnovers(rows, away, home):
             if e["type"] in ("giveaway", "takeaway") and e["team"] in other]
 
 
-def last_game(team, game_id, n=1):
+def last_game(team, game_id, n=1, foe=None):
     """The team's latest n finished games before game_id. One game: opponent, home or away, date and scored shots.
     More: every shot from all of them, tagged with the opponent of its game, plus the list of games."""
     import pandas as pd, xg, lookin
@@ -58,7 +58,7 @@ def last_game(team, game_id, n=1):
     if n > 1:
         prev = prev.tail(n)
         if len(prev) < n: raise SystemExit(f"{team} has only {len(prev)} finished games to compare with")
-        ev = xg.load([str(int(s)) for s in sorted(prev.season.unique())]); ev = ev[ev.game_id.isin(prev.game_id)]
+        ev = xg.load([str(int(s)) for s in sorted(prev.season.unique())]); every = ev; ev = ev[ev.game_id.isin(prev.game_id)]
         gone = set(prev.game_id) - set(ev.game_id)
         if gone: raise SystemExit(f"no play-by-play for {sorted(gone)}: refresh the data first")
         sh = xg.features(ev); sh["xg"] = xg.predict(lookin.model(), sh)
@@ -66,7 +66,19 @@ def last_game(team, game_id, n=1):
                       empty_net=bool(r.empty_net), game=int(r.game_id)) for r in sh.itertuples()]
         rows = [dict(period=r.period, sec=r.sec, type=r.type, reason=r.reason, team=team if ab(r.team_id) == team else "OPP")
                 for r in ev[ev.type.isin(["blocked-shot", "giveaway", "takeaway"]) & (ev.period_type != "SO")].itertuples()]
-        return dict(n=n, opp="OPP", today=day, shots=shots, blocks=blocks(rows, "OPP", team), turnovers=turnovers(rows, "OPP", team), games=[dict(id=int(r.game_id), date=str(r.date), home=r.home == team, opp=r.away if r.home == team else r.home,
+        if foe:      # restate each past game for tonight's opponent and rink: (opponent, is team at home tonight)
+            import opponent
+            done = g[(g.state == "OFF") & (g.date.astype(str) < day) & (g.game_id // 10000 % 100 == 2) & (g.season == prev.season.max())]
+            q = xg.features(every[every.game_id.isin(done.game_id)]); q["xg"] = xg.predict(lookin.model(), q); q = q[q.period <= 3]
+            q = q.assign(sog=(q.type != "missed-shot").astype(int), xg=q.xg.where(~q.empty_net.astype(bool), 0.0))
+            t = q.groupby(["game_id", "home_id", "away_id", "team_id"])[["xg", "sog"]].sum().reset_index()
+            t["team"], t["home"] = t.team_id.map(ab), t.team_id == t.home_id
+            t["opp"] = t.away_id.where(t.home, t.home_id).map(ab)
+            f = opponent.factors(t, team, [(int(r.game_id), r.away if r.home == team else r.home, r.home == team) for r in prev.itertuples()], foe[0], foe[1])
+            for x in shots:
+                side = "for" if x["team"] == team else "against"
+                x["fx"], x["fs"] = f[x["game"]][f"xg_{side}"], f[x["game"]][f"sog_{side}"]
+        return dict(n=n, foe=foe[0] if foe else None, opp="OPP", today=day, shots=shots, blocks=blocks(rows, "OPP", team), turnovers=turnovers(rows, "OPP", team), games=[dict(id=int(r.game_id), date=str(r.date), home=r.home == team, opp=r.away if r.home == team else r.home,
                     gf=int(r.home_score if r.home == team else r.away_score), ga=int(r.away_score if r.home == team else r.home_score), end=r.last_period) for r in prev.itertuples()])
     prev = prev.iloc[-1]
     ev = xg.load([str(int(prev.season))]); ev = ev[ev.game_id == prev.game_id]
@@ -98,14 +110,14 @@ def card(F, shots, events, me, last, head, deck):
     span = min(per, 3) * 1200 if per <= 3 or last.get("n", 1) > 1 else 3900
     n = last.get("n", 1)      # more than one game: every number and line is the total divided by the number of games
     upto = now if n == 1 else min(now, 3600)      # an average covers regulation only (not every game had overtime), so tonight stops there too
-    allS, allL = [s for s in shots if at(s) <= upto], [dict(s, xg=s["xg"] / n) for s in last["shots"] if at(s) <= upto]
+    allS, allL = [s for s in shots if at(s) <= upto], [dict(s, xg=s["xg"] * s.get("fx", 1) / n, odds=s["xg"]) for s in last["shots"] if at(s) <= upto]
     S, L = ([s for s in q if not s["empty_net"]] for q in (allS, allL))      # xG leaves out empty-net shots; goals and shots match the scoreboard
     bS, bL = [e for e in blocks(events, F["away"], F["home"]) if at(e) <= upto], [e for e in last["blocks"] if at(e) <= upto]
     tS, tL = [e for e in turnovers(events, F["away"], F["home"]) if at(e) <= upto], [e for e in last["turnovers"] if at(e) <= upto]
 
     def tot(q, bl, tl, t, secs, k=1):
-        mine = [s for s in q if s["team"] == t]; sog = sum(s["type"] != "missed-shot" for s in mine) / k
-        tries = [s for s in mine if not s["empty_net"]]; hq = sum(round(s["xg"] * k, 6) >= HQ for s in tries) / max(len(tries), 1) * 100
+        mine = [s for s in q if s["team"] == t]; sog = sum(s.get("fs", 1) for s in mine if s["type"] != "missed-shot") / k
+        tries = [s for s in mine if not s["empty_net"]]; hq = sum(s.get("odds", s["xg"]) >= HQ for s in tries) / max(len(tries), 1) * 100
         return dict(hq=hq, goals=sum(s["goal"] for s in mine) / k, sog=sog, sog60=sog / max(secs, 1) * 3600, blocks=sum(e["team"] == t for e in bl) / k, turnovers=sum(e["team"] == t for e in tl) / k,
                     xg=sum(s["xg"] for s in mine if not s["empty_net"]))
     a, b, la, lb = tot(allS, bS, tS, me, upto), tot(allS, bS, tS, opp, upto), tot(allL, bL, tL, me, upto, n), tot(allL, bL, tL, last["opp"], upto, n)
@@ -114,7 +126,7 @@ def card(F, shots, events, me, last, head, deck):
         d0, d1 = dt.date.fromisoformat(last["date"]), dt.date.fromisoformat(last["today"])
         day = d0.strftime("%A") if (d1 - d0).days <= 6 else f"{d0:%b}. {d0.day}"
     where = lambda h, t: f"{'vs.' if h else 'at'} {PLACE[t]}"
-    ref = f"{day} {where(last['home'], last['opp'])}" if n == 1 else f"Last {n} games, average"
+    ref = f"{day} {where(last['home'], last['opp'])}" if n == 1 else f"Last {n}, adj. for {PLACE[last['foe']]}" if last.get("foe") else f"Last {n} games, average"
     left = 1200 - F["sec"]
     clock = F["through"].split(":")[0] if over else "End of regulation" if per == 3 and not left else f"{left // 60}:{left % 60:02d} left in the {ORD[per]}" if per <= 3 else "Overtime"
     h_last, h_now, vs = day, "Tonight", "Opponents" if n > 1 else "Against them"
@@ -147,9 +159,10 @@ def card(F, shots, events, me, last, head, deck):
         x, y = fp(p[k]), fq(q[k]); d = round(float(y.rstrip("%")) - float(x.rstrip("%")), 2)      # from the printed numbers, so the row adds up
         dec = 2 if k == "xg" else 1 if fp is past and n > 1 else 0
         return f'<td class="g{cls}">{x}</td><td class="n" style="color:{c}">{y}</td><td class="d">{"even" if d == 0 else f"{d:+.{dec}f}".replace("-", chr(8722))}</td>'
+    star = "*" if last.get("foe") else ""
     rows = "".join(f'<tr class="r"><td>{lab}</td>{trio(la, a, k, fp, fq, cm, "")}{trio(lb, b, k, fp, fq, co, " sp")}</tr>'
-                   for k, lab, fp, fq in (("goals", "Goals", past, whole), ("sog", "Shots on goal", past, whole), ("hq", "High-quality %", pct, pct), ("sog60", "Shots per 60", whole, whole),
-                                          ("blocks", "Blocks", past, whole), ("turnovers", "Turnovers", past, whole), ("xg", "Expected goals", "{:.2f}".format, "{:.2f}".format)))
+                   for k, lab, fp, fq in (("goals", "Goals", past, whole), ("sog", "Shots on goal" + star, past, whole), ("hq", "High-quality %", pct, pct), ("sog60", "Shots per 60" + star, whole, whole),
+                                          ("blocks", "Blocks", past, whole), ("turnovers", "Turnovers", past, whole), ("xg", "Expected goals" + star, "{:.2f}".format, "{:.2f}".format)))
     # xG gap: for minus against, from the printed numbers. Red when the team is behind, team color when ahead (Eric, Dec 29 2026).
     gl, gn = (round(round(p["xg"], 2) - round(q["xg"], 2), 2) for p, q in ((la, lb), (a, b)))
     hue = lambda v: "#C8102E" if v < 0 else cm if v > 0 else INK
@@ -167,23 +180,25 @@ def card(F, shots, events, me, last, head, deck):
             f'<table><colgroup><col><col style="width:50px"><col style="width:63px"><col style="width:60px"><col style="width:54px"><col style="width:63px"><col style="width:60px"></colgroup><tr class="tm"><td>{h_at}</td><td colspan="3" style="color:{cm}">{nm}</td><td colspan="3" class="sp" style="color:{co}">{vs}</td></tr>'
             f'<tr><th></th><th>{h_last}</th><th class="n">{h_now}</th><th>Diff</th><th class="sp">{h_last}</th><th class="n">{h_now}</th><th>Diff</th></tr>{rows}</table>')
     eyebrow = "Live" if not over else "Final" if F["through"].startswith("Final") else {1: "After one", 2: "After two"}.get(per, "Live")
-    return shell("hockey", body, eyebrow=eyebrow, source="Data: NHL. Fine Print model.", size=SIZE, css=CSS), dict(last=la, tonight=a, last_against=lb, tonight_against=b)
+    return shell("hockey", body, eyebrow=eyebrow, source=f"*Last {n} adjusted. Data: NHL." if last.get("foe") else "Data: NHL. Fine Print model.", size=SIZE, css=CSS), dict(last=la, tonight=a, last_against=lb, tonight_against=b)
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("dir", type=pathlib.Path); ap.add_argument("team"); ap.add_argument("--head", required=True); ap.add_argument("--deck", required=True)
     ap.add_argument("--last", type=int, default=1, help="compare with the average of this many past games")
+    ap.add_argument("--adjust", action="store_true", help="with --last N: restate the past xG and shots for tonight's opponent and rink (nhl/lookin/opponent.py)")
     ap.add_argument("--out", type=pathlib.Path, default=ROOT / "out/lookin")
     a = ap.parse_args(); me = a.team.upper()
     F = json.loads((a.dir / "facts.json").read_text()); E = json.loads((a.dir / "events.json").read_text())
     if me not in (F["home"], F["away"]): sys.exit(f"{me} isn't in this game ({F['away']} at {F['home']})")
-    last = last_game(me, F["game_id"], a.last)
+    if a.adjust and a.last < 2: sys.exit("--adjust needs --last 2 or more")
+    last = last_game(me, F["game_id"], a.last, (F["away"] if F["home"] == me else F["home"], F["home"] == me) if a.adjust else None)
     page, nums = card(F, E["shots"], E["events"], me, last, a.head, a.deck)
     if a.last > 1: print(F["through"], "| average of:", *(f"{g['date']} {'vs' if g['home'] else 'at'} {g['opp']} {g['gf']}-{g['ga']} {g['end']};" for g in last["games"]))
     else: print(F["through"], "| last game:", last["date"], "vs" if last["home"] else "at", last["opp"])
     print(json.dumps(nums))
-    print(render([page], a.out / f"{F['game_id']}_{me.lower()}_vs-last-{'game' if a.last == 1 else a.last}", size=SIZE)[0])      # stops if any text is small or cut off
+    print(render([page], a.out / f"{F['game_id']}_{me.lower()}_vs-last-{'game' if a.last == 1 else a.last}{'-adjusted' if a.adjust else ''}", size=SIZE)[0])      # stops if any text is small or cut off
 
 
 if __name__ == "__main__":

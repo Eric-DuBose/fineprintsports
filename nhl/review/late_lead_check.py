@@ -11,7 +11,7 @@ import numpy as np, pandas as pd
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "game"))
 import gamedata as G, pregame, xg  # noqa: E402
 
-LATE = 300
+LATE = 300   # seconds; the same window as gamedata.LATE
 
 
 def rows(ev, pre):

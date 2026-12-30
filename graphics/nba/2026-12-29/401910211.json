@@ -1,0 +1,136 @@
+{
+ "text": "Hawks 112, Bulls 111\n\nDyson Daniels had 18 points, 15 rebounds and 7 assists. Atlanta had been down 13 in the second quarter.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #TrueToAtlanta #SeeRed",
+ "alt": "The Fine Print NBA recap: Hawks 112, Bulls 111. Win-chance chart with the biggest swings, a court map of where the points came from, and how often each team wins with average shooting. Norman Powell's three with 2.8 seconds left made it 112-111.",
+ "gotn": false,
+ "facts": {
+  "claim_fails": [],
+  "game": "401910211",
+  "date": "2026-12-29",
+  "score": {
+   "ATL": 112,
+   "CHI": 111
+  },
+  "pregame_home": 0.54,
+  "pregame_margin_home": 1,
+  "pregame_injuries": {
+   "ATL": [
+    [
+     "Jalen Johnson",
+     "out",
+     1
+    ],
+    [
+     "CJ McCollum",
+     "out",
+     1
+    ]
+   ],
+   "CHI": [
+    [
+     "Jalen Smith",
+     "out",
+     1
+    ],
+    [
+     "Nic Claxton",
+     "day-to-day",
+     1
+    ]
+   ]
+  },
+  "low": [
+   0.1464819445004189,
+   "Q2 3:38",
+   -13
+  ],
+  "four_factors": {
+   "efg": -4.22930854017264,
+   "tovr": 8.649485426738687,
+   "orbr": 1.990191754059981,
+   "ftr": 0.7489521751800717
+  },
+  "fine_print_margin": {
+   "team": "ATL",
+   "points": 6.2
+  },
+  "luck3": {
+   "ATL": -0.8504282951091486,
+   "CHI": 1.2821497651284854
+  },
+  "luckft": {
+   "ATL": -1.8934446359579553,
+   "CHI": 0.49150799200286244
+  },
+  "win": "ATL",
+  "lose": "CHI",
+  "how_rare": {
+   "p_low": "Hawks down 13 with 3:38 left in the second, their biggest deficit.",
+   "p_late": "2 lead changes in the last 5 minutes. Hawks ahead for good with 4:22 left in the fourth.",
+   "p_big": "Nic Claxton's free throw with 4:35 left in the fourth. Hawks: 65% to 48%.",
+   "p_swing": "5 lead changes and 7 ties. Hawks led for 16 of 48 minutes."
+  },
+  "nick": {
+   "ATL": "Hawks",
+   "CHI": "Bulls"
+  },
+  "gotn": false,
+  "records": {
+   "ATL": "19-13",
+   "CHI": "13-19"
+  },
+  "line_scores": {
+   "ATL": "22|22|33|35",
+   "CHI": "28|22|22|39"
+  },
+  "biggest_runs": [
+   "9-0 CHI Q2 7:12 to Q2 4:03",
+   "9-0 CHI Q4 8:02 to Q4 7:17",
+   "8-0 CHI Q1 10:02 to Q1 8:51"
+  ],
+  "cold_spells": {
+   "ATL": [
+    5,
+    "Q2 6:27",
+    "Q2 3:43"
+   ],
+   "CHI": [
+    7,
+    "Q1 2:05",
+    "Q2 10:43"
+   ]
+  },
+  "expected_points": {
+   "ATL": 125.5,
+   "CHI": 119.3
+  },
+  "rarity_top_pct": {
+   "p_low": 20.7,
+   "p_late": 20.3,
+   "p_big": 27.2,
+   "p_swing": 3.9
+  },
+  "deck": "Norman Powell's three with 2.8 seconds left made it 112-111."
+ },
+ "headline": "Hawks 112, Bulls 111",
+ "png": "NBA Recap CHI at ATL.png",
+ "built_at": "2026-12-30T02:35:05.041917+00:00",
+ "status": "auto",
+ "cards": [
+  {
+   "png": "cards/401910211_1.png",
+   "alt": "Hawks 112, Bulls 111. Norman Powell's three with 2.8 seconds left made it 112-111. Win chance by minute, Hawks low 15%. Deserved to win: 65% Hawks, if both teams shot at average rates. Expected: Hawks by 6. Final: Hawks by 1. Best games: Dyson Daniels 18 pts, 15 reb, 7 ast; Nickeil Alexander-Walker 28 pts, 3 reb, 3 ast; Kingston Flemings 16 pts, 3 reb, 5 ast."
+  },
+  {
+   "png": "cards/401910211_2.png",
+   "alt": "Hawks 112, Bulls 111. Court map of where the points came from. Hawks: at the rim 34, other twos 16, corner threes 6, other threes 39, free throws 17. Bulls: at the rim 32, other twos 20, corner threes 15, other threes 30, free throws 14."
+  },
+  {
+   "png": "cards/401910211_3.png",
+   "alt": "Hawks 112, Bulls 111. The four biggest swings, with the Hawks win chance before and after: Q4 6:51, Nickeil Alexander-Walker makes a 24-foot three, 43% to 54%; Q4 5:20, Buddy Hield makes a 25-foot running jumper, 67% to 55%; Q4 4:35, Nic Claxton makes a free throw 1 of 2, 65% to 48%; Q4 3:49, Nickeil Alexander-Walker makes a 24-foot three pointer, 63% to 76%."
+  },
+  {
+   "png": "cards/401910211_4.png",
+   "alt": "Hawks 112, Bulls 111. Deserved to win: 65% Hawks, if both teams shot at average rates. Expected: Hawks by 6. Final: Hawks by 1. Expected points: Hawks 125, Bulls 119. 5-point shooting swing to the Bulls, smaller than in 71% of games."
+  }
+ ]
+}

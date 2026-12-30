@@ -129,6 +129,8 @@ written from it by `python scripts/assets.py readme`, so don't edit the tables b
 | G-109 | NHL In-Progress vs. Last Game | NHL | on call | NHL Desk Editor | `nhl/lookin/story.py` |  |
 | G-110 | NFL Playoff Race in four images | NFL | on call | NFL Desk Editor | `nfl/playoff_race.py` |  |
 | G-111 | NBA trade card | NBA | live | NBA Desk Editor | `nba/trades/card.py` |  |
+| G-112 | NHL hot player story card | NHL | live | NHL Desk Editor | `graphics/scheduled/nhl-mercuri-2026-12-29.png` |  |
+| G-113 | NHL Head to Head | NHL | on call | NHL Desk Editor | `nhl/versus/versus.py` |  |
 
 ## Videos
 
@@ -198,6 +200,7 @@ written from it by `python scripts/assets.py readme`, so don't edit the tables b
 | M-033 | NHL Offensive-zone time estimate | NHL | in use | Statistician | `docs/whitepapers/nhl-zone-time.md` |  |
 | M-034 | NHL goalie skill | NHL | in use | Statistician | `docs/whitepapers/nhl-goalie-skill.md` |  |
 | M-035 | App Play tab games | Multi | in test | Statistician | `docs/whitepapers/app-play-games.md` |  |
+| M-036 | Last 5 adjusted for tonight's opponent | NHL | in test | Statistician | `nhl/lookin/opponent.py` |  |
 
 ## Website and app
 
@@ -219,6 +222,7 @@ written from it by `python scripts/assets.py readme`, so don't edit the tables b
 | W-014 | The Fine Print iPhone and Android app | All | in development | Webmaster | `app/` |  |
 | W-015 | App icon and splash screen | All | in development | App Designer | `app/assets/` |  |
 | W-016 | Phone sign-in for X | All | live | Data Engineer | `site/functions/signin/x/` |  |
+| W-017 | NHL Live Game Page | NHL | in development | Webmaster | `site/public/app/nhl-live.js` |  |
 
 ## Brand and merch
 

@@ -87,6 +87,23 @@ never read or written here.
 file); `public/app/nfl-game.js` draws it. Posted games keep their posted numbers. Games through Week 15 show the possession
 replay they were posted with, later games the play replay. A game the exporter cannot reshape keeps the older layout.
 
+**Live NHL games.** `/nhl/games/?id=` follows a game while it is on and becomes the finished page after the next morning's build.
+Nothing runs unless a page is open. The parts:
+
+| File | Job |
+|---|---|
+| `lib/live.js`, `functions/api/live/` | the relay: three exact NHL addresses, signed-in visitors only, 20-second copies |
+| `public/app/live-feed.js` | reads on a timer, waits while the page is hidden, stops after the final; works for any sport |
+| `public/app/nhl-live-model.js` | `nhl/game/xg.py` in the browser; `tests/test_nhl_live_parity.py` holds every shot to Python's number |
+| `public/app/nhl-live-game.js` | the game's state, totals, periods, skaters, goalies and lines from the feed |
+| `public/app/nhl-live.js` | the page |
+| `scripts/export/nhl_live.py` | the morning's model, each team's last five games and the color pairs |
+
+See it without the NHL: `npm run build`, then `node scripts/replay.mjs`, which replays a saved game at any second and in any state
+(the options are at the top of the file). Check it after a night of games: run the workflow "Live page check". `&live=1` on a
+finished game's address shows the live page's version of it. `LIVE_ON` in `public/app/nhl.js` turns all of it off. To add a
+league, give `lib/live.js` its addresses and write that league's page; what we learn is in `docs/site/LIVE-TAKEAWAYS.md`.
+
 **Models.** `src/data/models.mjs` lists every model per sport in four tiers (core models, game details, standings,
 reviews) with the paper it renders from `docs/whitepapers/` and where it appears on the site. Each sport's overview
 (how the numbers fit together, notation, how we test) is `src/content/model-guides/<sport>.md`. A model page shows the

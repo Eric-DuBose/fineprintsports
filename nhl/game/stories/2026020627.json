@@ -1,0 +1,47 @@
+{
+ "post": "Open the graphic to see where every shot came from.",
+ "alt": "Ottawa 5, Dallas 2. Ottawa's win chance after each goal, 73% after the first and 99% at the end. Deserve to Win: Dallas 63.8%, Ottawa 36.2%, with a grid of simulated scores. Rink map of goals and chances, a team chance table, and every shot in order. Three stars: W. Johnston (DAL), S. Pinto and S. Halliday (OTT). Goalies: L. Ullmark (OTT) 25 of 27 saves, J. Oettinger (DAL) 20 of 25.",
+ "written_by": "claude-haiku-5-5",
+ "fact_lock": [
+  [
+   "post",
+   "Dallas had the better chances by our numbers, and Ottawa never trailed.",
+   "no xG kept"
+  ],
+  [
+   "fine_print",
+   "Dallas had more chances, 4.14 expected goals (xG) to 3.22, but Ottawa scored five and Linus Ullmark stopped 25 of 27 shots.",
+   "unread: 1, 2, 3, 4, goals, more"
+  ],
+  [
+   "vt",
+   "Replaying every shot at league-average goaltending, Dallas wins 63.8% of the time.",
+   "zone time ; also unread: every, shot, wins"
+  ],
+  [
+   "vt",
+   "Ottawa turned 3.22 expected goals into five, and Linus Ullmark stopped 25 of 27 shots.",
+   "unread: 2, 3, five, goals"
+  ],
+  [
+   "calls",
+   "4.14 Expected goals for Dallas, to 3.22 for Ottawa",
+   "not confirmed"
+  ],
+  [
+   "calls",
+   "+2.1 Goals saved above expected by Linus Ullmark (25 of 27)",
+   "not confirmed"
+  ],
+  [
+   "calls",
+   "53-32 Unblocked shot attempts, Dallas to Ottawa",
+   "not confirmed"
+  ],
+  [
+   "calls",
+   "71% Offensive zone time for Dallas, to 29% for Ottawa",
+   "not confirmed"
+  ]
+ ]
+}

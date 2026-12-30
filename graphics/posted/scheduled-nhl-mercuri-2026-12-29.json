@@ -1,0 +1,28 @@
+{
+  "x": "https://x.com/i/status/2138082494436237456",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5tytes5222t",
+  "updated_at": "2026-12-30T01:19:27.657449+00:00",
+  "copy_editor": {
+    "verdict": "APPROVED",
+    "problems": [],
+    "before": "Hat trick watch for *checks notes*… Lucas Mercuri!\n\nSmall sample, but worth calling out: three of his four NHL goals came from within 17 feet. His second tonight was a 37-footer that goes in about 3% of the time.\n\nOne goal in his first 10 games, three in his last two.\n\n#GoBolts",
+    "after": "Hat trick watch for *checks notes*… Lucas Mercuri!\n\nSmall sample, but worth calling out: three of his four NHL goals came from within 17 feet. His second tonight was a 37-footer that goes in about 3% of the time.\n\nOne goal in his first 10 games, three in his last two.\n\n#GoBolts",
+    "model": null
+  },
+  "signoff": {
+    "editor_in_chief": "signed",
+    "at": "2026-12-30T01:19:21+00:00",
+    "reviews": {
+      "league check": {
+        "verdict": "pass",
+        "note": "promo against ESPN's feed"
+      },
+      "copy editor": {
+        "verdict": "words approved by Eric, Dec 29 2026, 8:06 PM ET"
+      },
+      "copy check": {
+        "verdict": "pass"
+      }
+    }
+  }
+}

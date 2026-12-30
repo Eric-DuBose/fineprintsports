@@ -10,7 +10,7 @@ the post watch (social/watch.py) has no open "Posts at risk or missing" issue, w
 a failed posting workflow is a PROBLEM only if it has not succeeded since (recovered failures are printed as notes).
 It cannot see images or the live posts; that stays a human spot check.
 """
-import argparse, collections, glob, json, os, subprocess, sys
+import argparse, collections, glob, json, os, re, subprocess, sys
 from datetime import datetime, timedelta, timezone
 
 REPO = "Eric-DuBose/fineprintsports"
@@ -21,13 +21,22 @@ ap = argparse.ArgumentParser(); ap.add_argument("--hours", type=int, default=24)
 now = datetime.now(timezone.utc); since = now - timedelta(hours=a.hours)
 problems, notes, counts = [], [], collections.Counter()
 
+def sport(n):
+    """The desk a record belongs to: the league in its name wherever it sits (2026-12-29-nba-tonight, scheduled-nhl-hiller-...).
+    A date with no league is NHL's own (2026-12-29-standings), and the playoff race card is the NFL's. A promo that names no league is Other."""
+    m = re.search(r"(?:^|-)(nfl|nba|nhl)(?:-|$)", n)
+    if m: return m[1].upper()
+    if n.startswith("scheduled-playoff-"): return "NFL"
+    return "NHL" if re.fullmatch(r"\d{4}-\d\d-\d\d-(standings|tonight)", n) else "Other"
+
+
 for f in sorted(glob.glob("graphics/posted/*.json")):
     d = json.load(open(f)); u = d.get("updated_at", "")
     try: t = datetime.fromisoformat(u)
     except ValueError: continue
     if t < since: continue
     n = os.path.basename(f)[:-5]
-    desk = "NFL" if n.startswith("nfl") else "NBA" if n.startswith("nba") else "NHL"
+    desk = sport(n)
     counts[desk] += 1
     # Bluesky-only by design: a single-game NHL preview whose build file lists only bluesky (Eric, Dec 22), or a record with x_skipped
     want = ["x", "bluesky"]

@@ -1,0 +1,139 @@
+{
+ "text": "Game of the Night: Senators 5, Stars 2\n\nOpen the graphic to see where every shot came from.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #TexasHockey #GoSensGo",
+ "text_bsky": "Game of the Night: Senators 5, Stars 2\n\nOpen the graphic to see where every shot came from.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #TexasHockey #GoSensGo",
+ "alt": "Ottawa 5, Dallas 2. Ottawa's win chance after each goal, 73% after the first and 99% at the end. Deserve to Win: Dallas 63.8%, Ottawa 36.2%, with a grid of simulated scores. Rink map of goals and chances, a team chance table, and every shot in order. Three stars: W. Johnston (DAL), S. Pinto and S. Halliday (OTT). Goalies: L. Ullmark (OTT) 25 of 27 saves, J. Oettinger (DAL) 20 of 25.",
+ "game_id": "2026020627",
+ "png": "2026020627.png",
+ "built_at": "2026-12-30T02:40:34.505719+00:00",
+ "facts": {
+  "game_id": 2026020627,
+  "final": "Stars 2, Senators 5",
+  "winner": "Ottawa",
+  "loser": "Dallas",
+  "home": "Ottawa",
+  "away": "Dallas",
+  "game_of_the_night": true,
+  "records_after": {
+   "Dallas": "22-13-3, 47 pts",
+   "Ottawa": "24-11-5, 53 pts"
+  },
+  "shots_on_goal": {
+   "Dallas": 27,
+   "Ottawa": 25
+  },
+  "unblocked_shots": {
+   "Dallas": 53,
+   "Ottawa": 32
+  },
+  "xg_no_empty_net": {
+   "Dallas": 4.14,
+   "Ottawa": 3.22
+  },
+  "empty_net_goals": {
+   "Dallas": 0,
+   "Ottawa": 0
+  },
+  "story_on_graphic": {
+   "headline": "The Senators never trailed and led for 58 minutes",
+   "sentence": "The Stars had the better chances, 4.14 xG to 3.22, but Linus Ullmark stopped 25 of 27 shots."
+  },
+  "xg_5v5": {
+   "Dallas": 2.8,
+   "Ottawa": 1.59
+  },
+  "deserve_to_win_pct": {
+   "Dallas": 63.8,
+   "Ottawa": 36.2
+  },
+  "pregame_win_chance_pct": {
+   "Dallas": 41,
+   "Ottawa": 59
+  },
+  "loser_never_topped_its_pregame_win_chance_pct": 41,
+  "win_chance_after_each_goal_home_pct": [
+   73,
+   84,
+   92,
+   85,
+   92,
+   94,
+   99
+  ],
+  "offensive_zone_time_pct": {
+   "Dallas": 71,
+   "Ottawa": 29
+  },
+  "faceoffs_won": {
+   "Dallas": 34,
+   "Ottawa": 20
+  },
+  "faceoff_impact_win_chance_points_to_away": 6.1,
+  "power_plays_goals": {
+   "Dallas": "3 (0)",
+   "Ottawa": "2 (1)"
+  },
+  "goalies": {
+   "OTT": [
+    {
+     "name": "L. Ullmark",
+     "saves": 25,
+     "shots": 27,
+     "gsax": 2.14,
+     "pctile_vs_nhl_starts": 93
+    }
+   ],
+   "DAL": [
+    {
+     "name": "J. Oettinger",
+     "saves": 20,
+     "shots": 25,
+     "gsax": -1.78,
+     "pctile_vs_nhl_starts": 12
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Wyatt Johnston",
+    "team": "DAL",
+    "game_score": 2.46,
+    "line": "2 goals, 0.84 individual xG, 8 shots"
+   },
+   {
+    "name": "Shane Pinto",
+    "team": "OTT",
+    "game_score": 1.74,
+    "line": "1 goal, 1 assist, 0.74 individual xG, 3 shots"
+   },
+   {
+    "name": "Stephen Halliday",
+    "team": "OTT",
+    "game_score": 1.7,
+    "line": "2 assists, 0.31 individual xG, 2 shots"
+   }
+  ]
+ },
+ "headline": "Game of the Night: Senators 5, Stars 2",
+ "pregame_source": "card",
+ "gotn": true,
+ "status": "auto",
+ "copy": "claude",
+ "cards": [
+  {
+   "png": "cards/2026020627_1.png",
+   "alt": "Senators 5, Stars 2. Deserve to win: Stars, 64%, with every shot replayed at its chance of going in. Grid of how often each score came up."
+  },
+  {
+   "png": "cards/2026020627_2.png",
+   "alt": "Senators 5, Stars 2. Rink map of every goal and big chance. Goals: Pinto (PP) (Senators), 1st 2:25, 3 feet, 61% chance; Burakovsky (Senators), 1st 4:43, 22 feet, 12% chance; Stützle (Senators), 1st 7:50, 27 feet, 14% chance; Johnston (Stars), 1st 11:36, 28 feet, 4% chance; Giroux (SH) (Senators), 1st 13:34, 8 feet, 29% chance; Johnston (Stars), 3rd 5:56, 9 feet, 9% chance; Hodgson (Senators), 3rd 8:37, 42 feet, 4% chance."
+  },
+  {
+   "png": "cards/2026020627_3.png",
+   "alt": "Senators 5, Stars 2. The chances, Stars then Senators: xG (5-on-5) 2.80 to 1.59; xG (all) 4.14 to 3.22; Offensive zone 71.0% to 29.0%; Time in the lead 0:00 to 57:35; Best chances 7 to 7; Inner-slot shots 17 to 11; Power-play goals 0 for 3 to 1 for 2; Power-play xG 1.04 to 1.03; xG off faceoffs 0.43 to 0.02; Faceoffs won 34 (63%) to 20 (37%); Faceoff impact +6.1% to −6.1%."
+  },
+  {
+   "png": "cards/2026020627_4.png",
+   "alt": "Senators 5, Stars 2. Every unblocked shot in order by period: Stars 53, Senators 32, with goals, best chances and power plays marked, and the score and win chance after each goal."
+  }
+ ]
+}

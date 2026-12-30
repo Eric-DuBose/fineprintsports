@@ -1,0 +1,236 @@
+{
+ "id": 8476453,
+ "name": "Nikita Kucherov",
+ "slug": "kucherov",
+ "team": "TBL",
+ "color": "#00205B",
+ "center": "Career through December 29, 2026",
+ "deck": "Career in review: 14 seasons, all with Tampa Bay, 58th pick in 2011.<br>The Lightning suspended him Dec. 30 and are looking for a trade.",
+ "big_cols": "180px 180px 220px 165px 195px 1fr",
+ "big_notes": [
+  "2nd in team history",
+  "1st in team history",
+  "1st in team history",
+  "regular season"
+ ],
+ "big_extra": [
+  [
+   "1.28",
+   "points per game<br>career"
+  ],
+  [
+   "177",
+   "playoff points<br>1st in team history"
+  ]
+ ],
+ "chart_title": "Points by season <span>and what he won</span>",
+ "seasons": [
+  {
+   "season": "2013-14",
+   "gp": 52,
+   "g": 9,
+   "a": 9,
+   "po": [
+    2,
+    1,
+    0
+   ]
+  },
+  {
+   "season": "2014-15",
+   "gp": 82,
+   "g": 29,
+   "a": 36,
+   "po": [
+    26,
+    10,
+    12
+   ]
+  },
+  {
+   "season": "2015-16",
+   "gp": 77,
+   "g": 30,
+   "a": 36,
+   "po": [
+    17,
+    11,
+    8
+   ]
+  },
+  {
+   "season": "2016-17",
+   "gp": 74,
+   "g": 40,
+   "a": 45
+  },
+  {
+   "season": "2017-18",
+   "gp": 80,
+   "g": 39,
+   "a": 61,
+   "po": [
+    17,
+    7,
+    10
+   ]
+  },
+  {
+   "season": "2018-19",
+   "gp": 82,
+   "g": 41,
+   "a": 87,
+   "po": [
+    3,
+    0,
+    2
+   ],
+   "won": [
+    "Hart",
+    "Art Ross",
+    "Lindsay"
+   ]
+  },
+  {
+   "season": "2019-20",
+   "gp": 68,
+   "g": 33,
+   "a": 52,
+   "po": [
+    25,
+    7,
+    27
+   ],
+   "won": [
+    "Stanley",
+    "Cup"
+   ]
+  },
+  {
+   "season": "2020-21",
+   "gp": 0,
+   "g": 0,
+   "a": 0,
+   "po": [
+    23,
+    8,
+    24
+   ],
+   "won": [
+    "Stanley",
+    "Cup"
+   ],
+   "note": "Out all|season,|hip surgery"
+  },
+  {
+   "season": "2021-22",
+   "gp": 47,
+   "g": 25,
+   "a": 44,
+   "po": [
+    23,
+    8,
+    19
+   ]
+  },
+  {
+   "season": "2022-23",
+   "gp": 82,
+   "g": 30,
+   "a": 83,
+   "po": [
+    6,
+    1,
+    5
+   ]
+  },
+  {
+   "season": "2023-24",
+   "gp": 81,
+   "g": 44,
+   "a": 100,
+   "po": [
+    5,
+    0,
+    7
+   ],
+   "won": [
+    "Art Ross"
+   ]
+  },
+  {
+   "season": "2024-25",
+   "gp": 78,
+   "g": 37,
+   "a": 84,
+   "po": [
+    5,
+    0,
+    4
+   ],
+   "won": [
+    "Art Ross",
+    "Lindsay"
+   ]
+  },
+  {
+   "season": "2025-26",
+   "gp": 76,
+   "g": 44,
+   "a": 86,
+   "po": [
+    7,
+    1,
+    5
+   ],
+   "won": [
+    "Hart"
+   ]
+  },
+  {
+   "season": "2026-27",
+   "gp": 33,
+   "g": 13,
+   "a": 29
+  }
+ ],
+ "check_total": {
+  "gp": 912,
+  "g": 414,
+  "a": 752,
+  "p": 1166
+ },
+ "check_playoffs": {
+  "gp": 159,
+  "g": 54,
+  "a": 123,
+  "p": 177
+ },
+ "standouts": [
+  [
+   "2 Stanley Cups",
+   "2020 and 2021. He led the whole league in playoff scoring both years, with 34 and 32 points."
+  ],
+  [
+   "2 Harts, 3 scoring titles",
+   "League MVP in 2019 and 2026. Art Ross in 2019, 2024 and 2025. Ted Lindsay Award in 2019 and 2025."
+  ],
+  [
+   "100 assists in 2023-24",
+   "Only the fifth player ever to get there, and the first winger."
+  ],
+  [
+   "144 points in 2023-24",
+   "The most in a season by a Russian-born player."
+  ],
+  [
+   "{above} on expected goals",
+   "{gne} goals on shots worth {xg} since 2021-22, empty nets aside."
+  ],
+  [
+   "42 points this season",
+   "In 33 games, 22nd in the league. He has 10 in his last 10."
+  ]
+ ],
+ "foot": "Expected goals are our model, which starts in 2021-22. Data: NHL. Awards: NHL, Hockey-Reference."
+}

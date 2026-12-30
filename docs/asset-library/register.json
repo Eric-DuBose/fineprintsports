@@ -3185,5 +3185,27 @@
   "owner": "NHL Desk Editor",
   "what": "Any NHL game, live or finished, one team against the other: all-situations xG beside 5v5 xG, the counts split the same way, home team on the right",
   "script": "nhl/versus/versus.py"
+ },
+ {
+  "no": "G-114",
+  "id": "nhl-career-in-review",
+  "name": "NHL Career in review",
+  "type": "G",
+  "sport": "NHL",
+  "state": "on call",
+  "owner": "NHL Desk Editor",
+  "what": "One page on a player's whole career, season by season",
+  "script": "nhl/players/career.py"
+ },
+ {
+  "no": "G-115",
+  "id": "nhl-trade-market-card",
+  "name": "NHL trade market card",
+  "type": "G",
+  "sport": "NHL",
+  "state": "on call",
+  "owner": "NHL Desk Editor",
+  "what": "What a player is worth and the ten teams that gain the most Cup odds from adding him",
+  "script": "nhl/trades/card.py"
  }
 ]

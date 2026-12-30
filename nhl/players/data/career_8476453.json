@@ -233,11 +233,11 @@
    ]
   ],
   [
-   "{above} vs. expected goals",
+   "4 straight 100-point years",
    [
-    "{gne} goals on {xg} expected",
-    "Our model, since 2021-22",
-    "{en} empty-net goals left out"
+    "113, 144, 121 and 130 points",
+    "2nd in the NHL over that span",
+    "6 such years in his career"
    ]
   ],
   [
@@ -247,5 +247,13 @@
     "10 points in his last 10 games"
    ]
   ]
- ]
+ ],
+ "since": {
+  "seasons": [
+   20222023,
+   20252026
+  ],
+  "rank": 2,
+  "points": 508
+ }
 }

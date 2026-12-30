@@ -3,21 +3,22 @@
     python3 nhl/players/career.py nhl/players/data/career_8476453.json --out out/career    # facts typed in the JSON are checked against careers.csv
 
 First made for Eric on Dec 30 2026 (Kucherov, the day Tampa Bay suspended him). Regular season totals for finished seasons must match
-nhl/players/data/careers.csv or it stops. Expected goals are the house model's (card_facts.py), which starts in 2021-22.
+nhl/players/data/careers.csv or it stops. The table leaves out expected goals: our model starts in 2021-22
+and Eric wants a stat only when it covers the whole career (Dec 30 2026). {xg}, {gne} and {above} still work in a talking point.
 """
-import argparse, csv, json, pathlib, subprocess, sys
+import argparse, base64, csv, json, pathlib, subprocess, sys
+from datetime import date
 ROOT = pathlib.Path(__file__).resolve().parents[2]; sys.path[:0] = [str(ROOT), str(ROOT / "nhl/players")]
 from brand import masthead_html, team_logo   # noqa: E402
 
 INK, MUTE, RED = "#1A1612", "#4A4239", "#B4361B"
-SILVER, GOLD = "#C9CDD2", "#D9A520"
 
 
 def facts(f):
     D = json.loads(pathlib.Path(f).read_text()); S = D["seasons"]
     on = {r["season"]: r for r in csv.DictReader(open(ROOT / "nhl/players/data/careers.csv")) if r["player_id"] == str(D["id"])}
     import card_facts as C
-    L = C.league()[0]; L = L[L.player_id == D["id"]]; now = max(on)
+    L_all = C.league()[0]; L = L_all[L_all.player_id == D["id"]]; now = max(on)
     x = L.groupby("season").agg(gp=("game_id", "count"), g=("goals", "sum"), a=("assists", "sum"), xg=("ixg", "sum"), gne=("gne", "sum"))
     for s in S:
         k = int(s["season"][:4]) * 10000 + int(s["season"][:4]) + 1
@@ -29,31 +30,20 @@ def facts(f):
     PO = {c: sum(s["po"][i] for s in S if s.get("po")) for i, c in enumerate(("gp", "g", "a"))}; PO["p"] = PO["g"] + PO["a"]
     assert T == D["check_total"] and PO == D["check_playoffs"], (T, PO)
     xg, gne = float(x.xg.sum()), int(x.gne.sum()); last = L.tail(10)
+    if D.get("since"):   # the typed league rank in points over a run of seasons
+        r = L_all[L_all.season.between(*D["since"]["seasons"])].groupby("player_id").p.sum(); me = int(r[D["id"]]); assert (int((r > me).sum()) + 1, me) == (D["since"]["rank"], D["since"]["points"]), (int((r > me).sum()) + 1, me)
     print("total", T, "playoffs", PO, "xg", round(xg, 1), "goals with a goalie in net", gne, "last 10:", int(last.p.sum()), "points through", L.date.max())
     return D, S, T, PO, xg, gne
 
 
-def cup(cx, base):
-    """The Stanley Cup, drawn here (no league artwork): bowl, collar, neck bands and the barrel. 40 x 66 px, standing on y = base."""
-    g = f'<g transform="translate({cx - 20},{base - 66})" stroke="{INK}" stroke-width="1.8" stroke-linejoin="round" fill="{SILVER}">'
-    g += '<path d="M10 2 H30 C30 9 27 13 23.5 14.5 V18 H16.5 V14.5 C13 13 10 9 10 2 Z"/>'
-    for x, y, w, h in ((14.5, 18, 11, 4), (13, 22, 14, 4), (11.5, 26, 17, 4), (10, 30, 20, 4)): g += f'<rect x="{x}" y="{y}" width="{w}" height="{h}"/>'
-    g += '<path d="M10 34 H30 L34 39 H6 Z"/>'
-    for y in (39, 44, 49, 54): g += f'<rect x="6" y="{y}" width="28" height="5"/>'
-    return g + '<rect x="3.5" y="59" width="33" height="6" rx="1"/><path d="M13 5 C13.5 8 14.5 10 16 11.5" fill="none" stroke="#FFFFFF" stroke-width="2"/></g>'
+def trophy(which, cx, base, h=68):
+    """The photo of a trophy (background already cut out) standing on y = base; nothing when the photo isn't there. Eric, Dec 30 2026: real photos, never a drawing."""
+    f = ROOT / f"nhl/players/data/trophies/{which}.png"
+    if not f.exists(): print("no photo for", which); return ""
+    return f'<image href="data:image/png;base64,{base64.b64encode(f.read_bytes()).decode()}" x="{cx - 36}" y="{base - h}" width="72" height="{h}" preserveAspectRatio="xMidYMax meet"/>'
 
 
-def wales(cx, base):
-    """The Prince of Wales Trophy, simplified and drawn here: three feathers over a silver cup, gold hockey-stick legs, gold pucks on a dark base."""
-    g = f'<g transform="translate({cx - 24},{base - 66})" stroke="{INK}" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" fill="{SILVER}">'
-    g += '<path d="M23 15 C17 14 12 10 13 5 C16 4 21 9 23 15 Z"/><path d="M25 15 C31 14 36 10 35 5 C32 4 27 9 25 15 Z"/><path d="M24 15 C19.5 10 20 4 24 1 C28 4 28.5 10 24 15 Z"/>'
-    g += '<rect x="9" y="15" width="30" height="4" rx="1.5"/><path d="M11 19 H37 C37 29 32 34 27 36 H21 C16 34 11 29 11 19 Z"/><path d="M15 22 C15.5 26 17.5 29 19.5 31" fill="none" stroke="#FFFFFF" stroke-width="2"/>'
-    for w, c in ((5.4, INK), (2.6, GOLD)): g += f'<path d="M20.5 37.5 L15 53 H9.5 M27.5 37.5 L33 53 H38.5" fill="none" stroke="{c}" stroke-width="{w}"/>'
-    g += '<path d="M24 41 L28 47 L24 53 L20 47 Z" fill="#FFFFFF"/>'
-    return g + f'<rect x="4" y="56" width="40" height="9" rx="1" fill="{INK}"/><rect x="10" y="59" width="8" height="3.4" fill="{GOLD}" stroke="none"/><rect x="30" y="59" width="8" height="3.4" fill="{GOLD}" stroke="none"/></g>'
-
-
-def chart(S, col, W=1112, H=458, L=104):
+def chart(S, col, W=1112, H=428, L=104):
     cw = (W - L) / len(S); x = lambda i: L + cw * (i + .5); top, bot = 112, H - 8; y = lambda v: bot - (bot - top) * v / 150
     s = f'<svg width="{W}" height="{H}" style="display:block">'
     for v in (0, 50, 100): s += f'<line x1="{L}" x2="{W}" y1="{y(v)}" y2="{y(v)}" stroke="{INK}" stroke-opacity="{.5 if v == 0 else .15}"/><text x="{L - 12}" y="{y(v) + 6 - 6 * (v == 0)}" text-anchor="end" font-size="17" font-weight="600" fill="{MUTE}">{v}</text>'
@@ -73,8 +63,9 @@ def chart(S, col, W=1112, H=458, L=104):
             lt, rt = near(i - 1), near(i + 1); up = rt is not None and rt > p + 5; fall = lt is not None and lt > p + 5; dx = -14 if up and not fall else 16 if fall and not up else 0
             s += f'<circle cx="{x(i)}" cy="{y(p)}" r="8" fill="{"#F4EFE6" if now else col}" stroke="{col}" stroke-width="4"/><text x="{x(i) + dx}" y="{y(p) + (38 if up and fall else -18)}" text-anchor="middle" font-size="26" font-weight="800" fill="{col}">{p}</text>'
             if now: s += f'<text x="{x(i)}" y="{y(p) + 32}" text-anchor="middle" font-size="16" font-weight="600" fill="{MUTE}">so far</text>'
-        if q.get("final"):   # the trophy for a trip to the Final stands on the season it belongs to
-            s += (cup if q["final"] == "won" else wales)(x(i), bot - 3) + "".join(f'<text x="{x(i)}" y="{bot - 94 + 18 * j}" text-anchor="middle" font-size="15.5" font-weight="700" fill="{INK}">{t}</text>' for j, t in enumerate(("Won", "Cup") if q["final"] == "won" else ("Lost", "Final")))
+        if q.get("final"):
+            ph = trophy("stanley-cup" if q["final"] == "won" else "prince-of-wales", x(i), bot - 3); up = 94 if ph else 26   # the trophy for a trip to the Final stands on the season it belongs to
+            s += ph + "".join(f'<text x="{x(i)}" y="{bot - up + 18 * j}" text-anchor="middle" font-size="15.5" font-weight="700" fill="{INK}">{t}</text>' for j, t in enumerate(("Won", "Cup") if q["final"] == "won" else ("Lost", "Final")))
         for j, t in enumerate(q.get("won", [])):
             s += f'<text x="{x(i)}" y="{18 + 21 * j}" text-anchor="middle" font-size="15.5" font-weight="800" fill="{RED}">{t}</text>'
     return s + "</svg>"
@@ -111,8 +102,11 @@ if __name__ == "__main__":
     big = [(f"{T['g']}", "goals"), (f"{T['a']}", "assists"), (f"{T['p']:,}", "points"), (f"{T['gp']}", "games")]
     B = "".join(f'<div><b style="color:{col}">{v}</b>{k}<br>{n}</div>' for (v, k), n in zip(big, D["big_notes"])) + "".join(f'<div><b style="color:{col}">{v}</b>{n}</div>' for v, n in D["big_extra"])
     row = lambda n, f: f"<tr><td>{n}</td>" + "".join(f"<td>{f(s)}</td>" for s in S) + "</tr>"; g = lambda k: (lambda s: s[k] if s["gp"] else "–")
-    tab = ('<table><tr class="y"><td>Season</td>' + "".join(f"<td>{s['season'][2:]}</td>" for s in S) + "</tr>" + row("Games", g("gp")) + row("Goals", g("g")) + row("Assists", g("a"))
-           + row("Expected<br>goals", lambda s: f"{s['xg']:.1f}" if "xg" in s else "–") + row("Playoff<br>points", lambda s: s["po"][1] + s["po"][2] if s.get("po") else "–") + "</table>")
+    born = next(date.fromisoformat(r["birth_date"]) for r in csv.DictReader(open(ROOT / "nhl/players/data/bios.csv")) if r["player_id"] == str(D["id"]))
+    run = 0
+    for s in S: run += s["g"] + s["a"]; s["run"], s["age"] = run, int(s["season"][:4]) - born.year + ((born.month, born.day) <= (1, 31))   # age on January 31 of the season, the usual hockey convention
+    tab = ('<table><tr class="y"><td>Season</td>' + "".join(f"<td>{s['season'][2:]}</td>" for s in S) + "</tr>" + row("Age", lambda s: s["age"]) + row("Games", g("gp")) + row("Goals", g("g")) + row("Assists", g("a"))
+           + row("Playoff<br>points", lambda s: s["po"][1] + s["po"][2] if s.get("po") else "–") + row("Career<br>points", lambda s: f"{s['run']:,}") + "</table>")
     st = "".join(talk(h, t, **fill) for h, t in D["standouts"])
     html = f"""<!doctype html><meta charset=utf-8><style>{CSS}.big{{grid-template-columns:{D["big_cols"]}}}</style><body>{masthead_html("hockey", center=D["center"])}
 <div class="top">{team_logo("nhl", D["team"], 124, tight=True)}<div><h1 style="color:{col}">{D["name"]}</h1><div class="deck">{D["deck"]}</div></div></div>

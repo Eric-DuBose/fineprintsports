@@ -1,0 +1,143 @@
+{
+ "text": "Predators 5, Lightning 4 (SO)\n\nTampa Bay's win chance hit 100% with 6 seconds left. Nashville tied it in the third, then won the shootout.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Smashville #GoBolts",
+ "text_bsky": "Predators 5, Lightning 4 (SO)\n\nTampa Bay's win chance hit 100% with 6 seconds left. Nashville tied it in the third, then won the shootout.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Smashville #GoBolts",
+ "alt": "Graphic for Predators 5, Lightning 4 (SO), Nashville at Tampa Bay. Shows Tampa Bay's win chance after each goal, peaking at 100% with 0:06 left. Deserve to Win gives Nashville 70.7% and Tampa Bay 29.3%, from a grid of simulated scores. Also includes a rink map of goals and chances, a team chances table, every shot in order, three stars and both goalies.",
+ "game_id": "2026020628",
+ "png": "2026020628.png",
+ "built_at": "2026-12-30T03:08:26.567005+00:00",
+ "facts": {
+  "game_id": 2026020628,
+  "final": "Predators 5, Lightning 4 (SO)",
+  "winner": "Nashville",
+  "loser": "Tampa Bay",
+  "home": "Tampa Bay",
+  "away": "Nashville",
+  "game_of_the_night": false,
+  "records_after": {
+   "Nashville": "21-10-9, 51 pts",
+   "Tampa Bay": "20-14-6, 46 pts"
+  },
+  "shots_on_goal": {
+   "Nashville": 36,
+   "Tampa Bay": 29
+  },
+  "unblocked_shots": {
+   "Nashville": 52,
+   "Tampa Bay": 39
+  },
+  "xg_no_empty_net": {
+   "Nashville": 3.57,
+   "Tampa Bay": 2.29
+  },
+  "empty_net_goals": {
+   "Nashville": 0,
+   "Tampa Bay": 0
+  },
+  "story_on_graphic": {
+   "headline": "The Predators trailed for 45 minutes and came back to win",
+   "sentence": "The Predators had the better chances, 3.57 xG to 2.29, and won the shootout."
+  },
+  "xg_5v5": {
+   "Nashville": 1.96,
+   "Tampa Bay": 1.57
+  },
+  "deserve_to_win_pct": {
+   "Nashville": 70.7,
+   "Tampa Bay": 29.3
+  },
+  "pregame_win_chance_pct": {
+   "Nashville": 38,
+   "Tampa Bay": 62
+  },
+  "loser_peak_win_chance": {
+   "pct": 100,
+   "when": "0:06 left"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   75,
+   61,
+   76,
+   88,
+   95,
+   89,
+   94,
+   56
+  ],
+  "offensive_zone_time_pct": {
+   "Nashville": 55,
+   "Tampa Bay": 45
+  },
+  "faceoffs_won": {
+   "Nashville": 38,
+   "Tampa Bay": 28
+  },
+  "faceoff_impact_win_chance_points_to_away": 5.3,
+  "power_plays_goals": {
+   "Nashville": "3 (0)",
+   "Tampa Bay": "1 (0)"
+  },
+  "goalies": {
+   "TBL": [
+    {
+     "name": "D. Hildeby",
+     "saves": 32,
+     "shots": 36,
+     "gsax": -0.43,
+     "pctile_vs_nhl_starts": 35
+    }
+   ],
+   "NSH": [
+    {
+     "name": "J. Saros",
+     "saves": 25,
+     "shots": 29,
+     "gsax": -1.71,
+     "pctile_vs_nhl_starts": 13
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Filip Forsberg",
+    "team": "NSH",
+    "game_score": 2.35,
+    "line": "1 goal, 1 assist, 0.61 individual xG, 6 shots"
+   },
+   {
+    "name": "Jeffrey Viel",
+    "team": "TBL",
+    "game_score": 2.25,
+    "line": "3 assists, 0.00 individual xG, 0 shots"
+   },
+   {
+    "name": "Lucas Mercuri",
+    "team": "TBL",
+    "game_score": 2.17,
+    "line": "2 goals, 0.23 individual xG, 2 shots"
+   }
+  ]
+ },
+ "headline": "Predators 5, Lightning 4 (SO)",
+ "pregame_source": "card",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude",
+ "cards": [
+  {
+   "png": "cards/2026020628_1.png",
+   "alt": "Predators 5, Lightning 4 (SO). Deserve to win: Predators, 71%, with every shot replayed at its chance of going in. Grid of how often each score came up."
+  },
+  {
+   "png": "cards/2026020628_2.png",
+   "alt": "Predators 5, Lightning 4 (SO). Rink map of every goal and big chance. Goals: Mercuri (Lightning), 1st 1:50, 17 feet, 20% chance; Kerfoot (Predators), 1st 2:30, 20 feet, 10% chance; Mercuri (Lightning), 1st 15:27, 37 feet, 3% chance; Sabourin (Lightning), 2nd 5:24, 53 feet, 2% chance; Point (Lightning), 2nd 6:15, 34 feet, 7% chance; Struble (Predators), 2nd 10:57, 58 feet, 1% chance; Stamkos (Predators), 3rd 17:00, 34 feet, 1% chance; Forsberg (Predators), 3rd 19:58, 8 feet, 1% chance."
+  },
+  {
+   "png": "cards/2026020628_3.png",
+   "alt": "Predators 5, Lightning 4 (SO). The chances, Predators then Lightning: xG (5-on-5) 1.96 to 1.57; xG (all) 3.57 to 2.29; Offensive zone 55.3% to 44.7%; Time in the lead 0:00 to 45:11; Best chances 6 to 3; Inner-slot shots 13 to 2; Power-play goals 0 for 3 to 0 for 1; Power-play xG 0.84 to 0.00; xG off faceoffs 0.40 to 0.02; Faceoffs won 38 (58%) to 28 (42%); Faceoff impact +5.3% to −5.3%."
+  },
+  {
+   "png": "cards/2026020628_4.png",
+   "alt": "Predators 5, Lightning 4 (SO). Every unblocked shot in order by period: Predators 52, Lightning 39, with goals, best chances and power plays marked, and the score and win chance after each goal."
+  }
+ ]
+}

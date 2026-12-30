@@ -15,7 +15,7 @@ Eric's layout, Dec 29 2026 ("I love it"): xG in all situations on the left chart
 own logo color, the table split the same way, and both xG totals in large type at the bottom. No difference column or xG gap row.
 High-quality % = share of unblocked shots with 15% or better odds of scoring. Turnovers = giveaways plus the other team's
 takeaways. Empty-net shots are left out of xG. 5v5 = five skaters a side, both goalies in; its shots per 60 use 5v5 ice time from
-the league's shift reports. The xG is the house model, the same pull as nhl/lookin/lookin.py.
+the league's shift reports, or the play-by-play clock when a report is missing. The xG is the house model, the same pull as nhl/lookin/lookin.py.
 """
 import argparse, datetime as dt, json, pathlib, re, sys
 ROOT = pathlib.Path(__file__).resolve().parents[2]
@@ -41,6 +41,15 @@ td{text-align:center;font:800 22px Inter;padding:0;white-space:nowrap}td:first-c
 tr.tm td{font:800 18px Inter;padding:2px 0}tr.tm td:first-child{font:600 16px Inter;color:#4A4239}"""
 
 
+def five_time(F, events):
+    """Seconds at 5v5. The league's shift reports are the better source, but one can be missing mid-game (Detroit at the Rangers, Dec 29 2026:
+    zero seconds, so 61,200 shots per 60). Then use the play-by-play: each stretch between events takes the state of the event that ends it."""
+    shifts, clock, prev = F["teams"][F["home"]]["toi5"], 0, 0
+    for s, _, state in sorted((at(e), i, e["situation"].split(".")[0]) for i, e in enumerate(events)):
+        if s > prev: clock += (s - prev) * (state == "1551"); prev = s
+    return shifts if shifts >= .85 * clock else clock
+
+
 def numbers(F, E, now):
     """{"all" or "5v5": {team: {stat: value}}} from the scored shots and the play-by-play."""
     so = lambda e: str(F["game_id"])[4:6] == "02" and e["period"] > 4      # a shootout isn't play
@@ -50,7 +59,7 @@ def numbers(F, E, now):
     for k in ("all", "5v5"):
         S = [s for s in shots if k == "all" or even(s)]
         V = [e for e in events if e["team"] in other and (k == "all" or e["situation"].split(".")[0] == "1551")]
-        secs = now if k == "all" else F["teams"][F["home"]]["toi5"]
+        secs = now if k == "all" else five_time(F, events)
         out[k] = {}
         for t in other:
             mine = [s for s in S if s["team"] == t]; tries = [s for s in mine if not s["empty_net"]]; sog = sum(s["type"] != "missed-shot" for s in mine)
@@ -124,7 +133,7 @@ def card(F, E, head, deck):
             f'<div class="key">{dash(l)}{dash(r)}</div>'
             f'<table><colgroup><col style="width:152px">{"<col>" * 4}</colgroup><tr class="tm"><td>{"Full game" if final else "So far"}</td><td colspan="2">All situations</td><td colspan="2" class="sp">5v5</td></tr>'
             f'<tr><th></th>{heads("")}{heads("sp")}</tr>{rows}</table>')
-    eyebrow = "Final" if final else {1: "After one", 2: "After two"}.get(per, "Live") if over else "Live"
+    eyebrow = "Final" if final else {1: "After one", 2: "After two", 3: "After three"}.get(per, "Live") if over else "Live"
     return shell("hockey", body, eyebrow=eyebrow, source="Data: NHL. Fine Print model.", size=SIZE, css=CSS), N
 
 

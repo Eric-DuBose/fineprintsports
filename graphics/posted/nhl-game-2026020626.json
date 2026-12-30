@@ -1,0 +1,34 @@
+{
+  "x": "https://x.com/i/status/2138110246245564494",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5u6ymkytz23",
+  "updated_at": "2026-12-30T03:09:46.392458+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "\"Open the graphic to see how each goal moved it\" is unclear because \"it\" has no referent. The line also tells no story. Replaced it with the shot gap, the fact that Montréal never led, and Williams' winning goal."
+    ],
+    "before": "Blue Jackets 4, Canadiens 3\n\nOpen the graphic to see how each goal moved it.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #CBJ",
+    "after": "Blue Jackets 4, Canadiens 3\n\nThe Canadiens outshot the Blue Jackets 38-27 but never led. Jack Williams scored the winning goal with 4:49 left.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #CBJ",
+    "model": "claude-sonnet-5-6"
+  },
+  "signoff": {
+    "editor_in_chief": "signed",
+    "at": "2026-12-30T03:09:36+00:00",
+    "reviews": {
+      "league check": {
+        "verdict": "pass",
+        "note": "nhl-recap against ESPN's feed"
+      },
+      "copy editor": {
+        "verdict": "fix"
+      },
+      "copy check": {
+        "verdict": "pass"
+      },
+      "claim check": {
+        "verdict": "pass",
+        "note": "{\"game record\": \"ESPN\", \"cut\": [\"The Canadiens outshot the Blue Jackets 38-27 but never led.\", \"Jack Williams scored the winning goal with 4:49 left.\"], \"cards left off\": [], \"why\": [], \"went out as\": \"Blue Jackets 4, Canadiens 3\\n\\nThe Blue Jackets never trailed. Jet Greaves stopped 35 of 38 shots "
+      }
+    }
+  }
+}

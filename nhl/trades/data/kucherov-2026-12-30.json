@@ -5,7 +5,7 @@
  "standings": "2026-12-29",
  "center": "December 30, 2026",
  "title": "Kucherov on the market",
- "deck": "Carolina is our Cup favorite. These are the 10 teams he would bring closest.<br><b>This is not his 10-team trade list. That list isn't public.</b>",
+ "deck": "The 10 teams with the best shot at the Cup if they add him.<br><b>This is not his 10-team trade list. That list isn't public.</b>",
  "value_title": "What would it take to sign him? <span>per season, at 33, free agent July 1</span>",
  "value": [
   [
@@ -27,12 +27,12 @@
    0
   ]
  ],
- "fit_title": "Who could catch Carolina? <span>ranked by how close he'd bring them, by our model</span>",
+ "fit_title": "Where does he fit? <span>ranked by Cup chances with him, by our model</span>",
  "bottom": [
   [
    "How we ranked them",
    [
-    "Our season model put him on every contender, then compared its Cup chances with Carolina's",
+    "Our season model put him on every contender and played out the rest of the season",
     "It leaves out what they'd give up"
    ]
   ],
@@ -50,6 +50,7 @@
   ]
  ],
  "ten": [
+  "CAR",
   "COL",
   "NJD",
   "MIN",
@@ -58,10 +59,9 @@
   "DAL",
   "WSH",
   "OTT",
-  "FLA",
-  "LAK"
+  "FLA"
  ],
- "fit_note": "Adding him takes $9.5M of cap space, minus any salary sent back. Space grows every day a team stays under the cap. Teams using long-term injured reserve don't build any.",
+ "fit_note": "Black: his $9.5M cap hit fits. <u>Red: not enough space, unless salary goes back.</u> Space grows every day a team stays under the cap. Teams using long-term injured reserve don't build any.",
  "cap": {
   "hit": 9.5,
   "days": 194,
@@ -257,6 +257,5 @@
    ]
   }
  },
- "top": "CAR",
  "source_line": "New Jersey also has Vegas's 2027 first unless it's a top-10 pick. Cap: PuckPedia, December 30. Prospect ranks: Elite Prospects."
 }

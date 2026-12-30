@@ -1,0 +1,46 @@
+{
+  "bluesky": [
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5twal5myy2q"
+  ],
+  "bsky_refs": [
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n5twal5myy2q",
+      "cid": "bafyreigud4yphhonbsghxksg4f4qvqt6gd2viclb6qx7iitmevyb6fpgda"
+    }
+  ],
+  "bluesky_done": true,
+  "updated_at": "2026-12-30T00:33:09.604141+00:00",
+  "copy_editor": [
+    {
+      "verdict": "PASS",
+      "problems": [],
+      "before": "Maple Leafs at Ducks, 10 PM ET in Anaheim. Toronto is winless in 7 and has 19 goals in its last 10 games. The Ducks have won 2 straight and beat the Leafs 4-3 on Dec 13.\n#LeafsForever #FlyTogether #NHL",
+      "after": "Maple Leafs at Ducks, 10 PM ET in Anaheim. Toronto is winless in 7 and has 19 goals in its last 10 games. The Ducks have won 2 straight and beat the Leafs 4-3 on Dec 13.\n#LeafsForever #FlyTogether #NHL",
+      "model": "claude-sonnet-5-6"
+    }
+  ],
+  "signoff": {
+    "editor_in_chief": "signed",
+    "at": "2026-12-30T00:33:06+00:00",
+    "reviews": {
+      "graphic check": {
+        "verdict": "pass",
+        "note": "goalie card and words name the goalies the win chance assumes"
+      },
+      "league check": {
+        "verdict": "pass",
+        "note": "nhl-preview against ESPN's feed"
+      },
+      "copy editor": {
+        "verdict": "pass"
+      },
+      "copy check": {
+        "verdict": "pass"
+      }
+    }
+  },
+  "starters": {
+    "TOR": "Anthony Stolarz",
+    "ANA": "Lukas Dostal"
+  }
+}

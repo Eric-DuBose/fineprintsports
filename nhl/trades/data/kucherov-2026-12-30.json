@@ -5,7 +5,7 @@
  "standings": "2026-12-29",
  "center": "December 30, 2026",
  "title": "Kucherov on the market",
- "deck": "By our model, the 10 teams he would improve the most in the race for the Cup.<br><b>This is not his 10-team trade list. That list isn't public.</b>",
+ "deck": "By our model, the 10 teams he would help the most in the race for the Cup.<br><b>This is not his 10-team trade list. That list isn't public.</b>",
  "value_title": "What is he worth? <span>per season, at 33, free agent July 1</span>",
  "value": [
   [
@@ -39,28 +39,26 @@
    1
   ]
  ],
- "fit_title": "Chance to win the Stanley Cup <span>with and without him, our model, 20,000 simulated seasons</span>",
+ "fit_title": "Who can make it work? <span>closest to fitting him under the cap first</span>",
  "bottom": [
-  [
-   "This isn't his trade list",
-   [
-    "His contract has a 10-team list, and it isn't public",
-    "Elliotte Friedman reported he'd consider Montreal and Toronto. Neither makes our 10"
-   ]
-  ],
   [
    "How we picked the 10",
    [
-    "Put him on all 31 other teams",
-    "Of the 10, only Carolina has the cap space today",
-    "Carolina gains the most. We don't print odds above 25%, as high as our model is tested",
-    "Just missed: Los Angeles, {LAK_b} to {LAK_a}"
+    "Our season model put him on all 31 other teams and kept the 10 whose Cup chances rose most",
+    "It leaves out what they'd give up"
+   ]
+  ],
+  [
+   "What they can offer",
+   [
+    "New Jersey also has Vegas's 2027 first if it falls outside the top 10",
+    "Prospect ranks: Elite Prospects"
    ]
   ],
   [
    "What would you give up?",
    [
-    "Dallas got star winger Mikko Rantanen in March 2025 for Logan Stankoven, two firsts and two thirds"
+    "Dallas got star winger Mikko Rantanen in March 2025 for Logan Stankoven, two first-round picks and two third-round picks"
    ]
   ]
  ],
@@ -76,9 +74,215 @@
   "WSH",
   "FLA"
  ],
- "fit_note": "<em>*</em><b>Not enough cap space for his $9.5M. Salary has to go out, or Tampa Bay has to keep part of his.</b><br>The odds count adding him only. What a team gives up isn't in them, so a real trade would likely add less.",
- "cap_fits": [
-  "CAR"
+ "fit_note": "Cap to clear: full-season cap hits a team would have to send out that day. Our estimates.",
+ "cap": {
+  "hit": 9.5,
+  "trade_day": "2027-01-15",
+  "days": 194,
+  "days_left": 86,
+  "ltir": [
+   "COL",
+   "DAL",
+   "NJD",
+   "VGK",
+   "FLA"
+  ],
+  "room": {
+   "CAR": 7.31,
+   "UTA": 3.65,
+   "OTT": 2.45,
+   "MIN": 1.35,
+   "WSH": -0.701,
+   "COL": 2.47,
+   "DAL": 3.0,
+   "NJD": 1.78,
+   "VGK": 0.742,
+   "FLA": 0.034
+  },
+  "source": "Inside the Rink team cap pages, Dec 27 (CAR, FLA) and Dec 30 2026: projected season room, or room with LTIR relief for LTIR teams. Assumes no roster moves or activations before the trade day. Season: 194 days, Sep 29 to Apr 10.",
+  "salary": 4.0,
+  "salary_source": "David Pagnotta, Dec 30 2026: $4M base salary this season, $3M bonus already paid; Pro Hockey Rumors (July 2018, AP breakdown) has the same $4M and $3M"
+ },
+ "cash_title": "If he's traded January 15 <span>what the new team takes on for the rest of the season</span>",
+ "cash": [
+  [
+   "${cap}M",
+   "Cap hit left",
+   "of $9.5M, charged by the day"
+  ],
+  [
+   "${cash}M",
+   "Cash left to pay",
+   "of $4M. His $3M bonus is paid"
+  ],
+  [
+   "${hcap}M",
+   "Cap hit at half",
+   "if Tampa Bay keeps 50%"
+  ],
+  [
+   "${hcash}M",
+   "Cash at half",
+   "if Tampa Bay keeps 50%"
+  ]
  ],
- "cap_source": "Room a club can still add, Dec 30 2026, Inside the Rink: CAR 13.9, UTA 6.9, OTT 4.7, DAL 3.0, MIN 2.6, COL 2.5, NJD 1.8, VGK 0.7, FLA 0.0, WSH -1.3 ($M). The Concourse (Dec 29) and Cap Freeze (Dec 14) differ on the amounts and agree that only Carolina is near his 9.5. Carolina's 7.2 of full-season space has been banked since opening night, so 9.5 fits now."
+ "firsts": {
+  "CAR": "Yes",
+  "UTA": "Yes",
+  "OTT": "Yes",
+  "MIN": "Yes",
+  "DAL": "Yes",
+  "WSH": "Yes",
+  "NJD": "Yes, plus 1",
+  "COL": "No",
+  "VGK": "No",
+  "FLA": "No"
+ },
+ "firsts_source": "Pro Sports Transactions (Dec 24 2026), Inside the Rink (Nov 27) and Wikipedia agree. COL's went to Toronto and VGK's to New Jersey (both top-10 protected), FLA's to Chicago.",
+ "prospects": {
+  "CAR": 23,
+  "UTA": 8,
+  "OTT": 22,
+  "MIN": 28,
+  "DAL": 32,
+  "WSH": 14,
+  "NJD": 25,
+  "COL": 27,
+  "VGK": 24,
+  "FLA": 29
+ },
+ "prospects_source": "Elite Prospects, 2026-27 organization ranking, out by Nov 12 2026",
+ "power_play": {
+  "source": "League feed as published by Squawka through Dec 28 2026, plus the league's box scores for the 11 games of Dec 29",
+  "teams": {
+   "ANA": [
+    37,
+    123
+   ],
+   "EDM": [
+    38,
+    131
+   ],
+   "VGK": [
+    37,
+    130
+   ],
+   "CAR": [
+    33,
+    129
+   ],
+   "WSH": [
+    25,
+    97
+   ],
+   "UTA": [
+    32,
+    129
+   ],
+   "LAK": [
+    28,
+    111
+   ],
+   "DAL": [
+    23,
+    98
+   ],
+   "MIN": [
+    31,
+    129
+   ],
+   "BOS": [
+    28,
+    117
+   ],
+   "FLA": [
+    35,
+    149
+   ],
+   "COL": [
+    30,
+    125
+   ],
+   "SJS": [
+    33,
+    146
+   ],
+   "TOR": [
+    24,
+    101
+   ],
+   "NYR": [
+    28,
+    116
+   ],
+   "NSH": [
+    29,
+    130
+   ],
+   "STL": [
+    23,
+    106
+   ],
+   "DET": [
+    21,
+    100
+   ],
+   "NJD": [
+    26,
+    128
+   ],
+   "CHI": [
+    21,
+    104
+   ],
+   "WPG": [
+    23,
+    112
+   ],
+   "SEA": [
+    22,
+    102
+   ],
+   "VAN": [
+    24,
+    122
+   ],
+   "CGY": [
+    20,
+    104
+   ],
+   "PHI": [
+    23,
+    124
+   ],
+   "TBL": [
+    23,
+    123
+   ],
+   "CBJ": [
+    16,
+    89
+   ],
+   "NYI": [
+    18,
+    104
+   ],
+   "PIT": [
+    18,
+    106
+   ],
+   "MTL": [
+    19,
+    115
+   ],
+   "BUF": [
+    16,
+    118
+   ],
+   "OTT": [
+    16,
+    135
+   ]
+  }
+ }
 }

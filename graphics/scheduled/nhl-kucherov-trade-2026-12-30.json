@@ -1,30 +1,34 @@
 {
  "at": "2026-12-30T20:35:00-05:00",
  "png": "nhl-kucherov-trade-2026-12-30.png",
- "text": "Nikita Kucherov is suspended, and the Lightning will trade him. These are the 10 teams he'd help most in the Cup race, by our model. It only counts adding him, and it isn't his trade list.\n\nFrom your team, what would be a good deal for him?\n\n#NHL #GoBolts #CarolinaCulture",
- "copy_approved": "Eric, Dec 30 2026: approved the caption and the use of these model numbers in the thread",
+ "text": "Nikita Kucherov is suspended, and the Lightning will trade him. These are the 10 teams he'd help most, by our model, and what it would take to fit him under the cap on January 15. It isn't his trade list.\n\nFrom your team, what would be a good deal for him?\n\n#NHL #GoBolts",
+ "copy_approved": "Eric, Dec 30 2026: approved the question and the use of the model in the thread. This version goes out only on his go, when PR 382 is merged",
  "league_tags": [
   "NHL",
   "GoBolts",
   "CarolinaCulture",
+  "TusksUp",
+  "GoSensGo",
+  "MNWild",
+  "TexasHockey",
   "GoAvsGo",
   "NJDevils",
-  "MNWild",
   "VegasBorn",
-  "TusksUp",
-  "TexasHockey",
-  "ALLCAPS",
-  "GoSensGo",
-  "TimeToHunt"
+  "TimeToHunt",
+  "ALLCAPS"
  ],
  "headline": "The 10 teams Nikita Kucherov would help most",
- "alt": "The Fine Print: Kucherov on the market. By our model, the 10 teams he would improve the most in the race for the Cup. This is not his 10-team trade list. That list isn't public. Cup odds without him and with him: Carolina, above 25% both ways and the biggest gain; Colorado* 9.1% to 16.9%; New Jersey* 8.2% to 15.8%; Minnesota* 7.0% to 14.3%; Vegas* 6.2% to 12.6%; Utah* 5.5% to 11.7%; Dallas* 5.1% to 10.8%; Washington* 4.3% to 9.3%; Ottawa* 4.4% to 9.1%; Florida* 2.4% to 5.8%. A star means not enough cap space for his $9.5M: salary has to go out, or Tampa Bay has to keep part of his. The odds count adding him only, not what a team gives up. What he is worth a season: $9.5M on his current deal, $15M Tampa Bay's reported offer, $16.4M our next-deal model, $20M his reported ask, $20.8M our value of his play.",
+ "alt": "The Fine Print: Kucherov on the market. By our model, the 10 teams he would help the most in the race for the Cup. This is not his 10-team trade list, which isn't public. If he's traded January 15, $4.2M of his $9.5M cap hit and $1.8M of his $4M salary are left; half of each if Tampa Bay keeps 50%. Estimated cap to clear, the same if Tampa Bay keeps half, whether the team has its 2027 first-round pick, and prospect pool rank. Carolina: fits either way, has its 2027 first, prospects 23rd. Utah: $1.5M, fits at half, yes, 8th. Ottawa: $4M, fits at half, yes, 22nd. Minnesota: $6.5M, $1.5M, yes, 28th. Dallas: $6.5M, $2M, yes, 32nd. Colorado: $7M, $2.5M, no, 27th. New Jersey: $7.5M, $3M, yes plus Vegas's, 25th. Vegas: $9M, $4M, no, 24th. Florida: $9.5M, $4.5M, no, 29th. Washington: $11M, $6.5M, yes, 14th. The table also has goals, goals allowed and power play with league ranks.",
  "facts": {
   "suspension": "Dec 30 2026: the Lightning suspended Kucherov without pay until he is traded (NHL.com, AP, ESPN).",
   "list": "His contract has a 10-team trade list; the teams aren't public.",
-  "odds": "Our season simulation, 20,000 seasons, standings through Dec 29 2026. No odds above 25% are printed.",
-  "cap": "Room a club can still add, Dec 30 2026, Inside the Rink: CAR 13.9, UTA 6.9, OTT 4.7, DAL 3.0, MIN 2.6, COL 2.5, NJD 1.8, VGK 0.7, FLA 0.0, WSH -1.3 ($M). The Concourse (Dec 29) and Cap Freeze (Dec 14) differ on the amounts and agree that only Carolina is near his 9.5. Carolina's 7.2 of full-season space has been banked since opening night, so 9.5 fits now.",
-  "contract": "$9.5M average on 8 years, ends this season. $15M offer: Pierre LeBrun. $20M ask: Chris Johnston."
+  "cap": "Estimates from Inside the Rink cap pages, Dec 27 to 30 2026, prorated to January 15 (86 of 194 days left). Rounded to the nearest $0.5M.",
+  "contract": "$9.5M average on 8 years, ends this season. $15M offer: Pierre LeBrun. $20M ask: Chris Johnston.",
+  "picked": "Our season simulation picked the 10 by Cup odds gained; no odds are printed.",
+  "cash": "$4M salary this season, $3M signing bonus already paid (David Pagnotta, Dec 30 2026; AP breakdown, 2018).",
+  "firsts": "Pro Sports Transactions (Dec 24 2026), Inside the Rink (Nov 27) and Wikipedia agree. COL's went to Toronto and VGK's to New Jersey (both top-10 protected), FLA's to Chicago.",
+  "prospects": "Elite Prospects, 2026-27 organization ranking, out by Nov 12 2026",
+  "power_play": "League feed as published by Squawka through Dec 28 2026, plus the league's box scores for the 11 games of Dec 29"
  },
  "league": {
   "rows": {

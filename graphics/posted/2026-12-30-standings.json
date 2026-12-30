@@ -1,0 +1,32 @@
+{
+  "x": "https://x.com/i/status/2138293872652386584",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5vhrcf7gk23",
+  "updated_at": "2026-12-30T15:19:23.903672+00:00",
+  "copy_editor": {
+    "verdict": "PASS",
+    "problems": [],
+    "before": "NHL standings through Dec 29\n\nUtah beat New Jersey 5-2 and passed St. Louis for 5th in the Central.\n\nCount a regulation win as 3 points and St. Louis would be in, Utah out.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #TusksUp #NJDevils #STLBlues",
+    "after": "NHL standings through Dec 29\n\nUtah beat New Jersey 5-2 and passed St. Louis for 5th in the Central.\n\nCount a regulation win as 3 points and St. Louis would be in, Utah out.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #TusksUp #NJDevils #STLBlues",
+    "model": "claude-sonnet-5-6"
+  },
+  "signoff": {
+    "editor_in_chief": "signed",
+    "at": "2026-12-30T15:19:17+00:00",
+    "reviews": {
+      "league check": {
+        "verdict": "pass",
+        "note": "standings against ESPN's feed"
+      },
+      "copy editor": {
+        "verdict": "pass"
+      },
+      "copy check": {
+        "verdict": "pass"
+      },
+      "claim check": {
+        "verdict": "pass",
+        "note": "{\"tables\": \"read\", \"cut\": []}"
+      }
+    }
+  }
+}

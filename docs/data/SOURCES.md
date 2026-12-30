@@ -97,14 +97,20 @@ Until one is chosen the page says "Sample data" at the top and every name and nu
 pos, age, hits: [cap hit per season, null after it ends], expiry: "UFA|RFA", clause: "No-move|No-trade|"}]}}}`.
 Later seasons in the sample use $113.5M, the top of the NHL projection for 2027-28 as reported by theScore, held flat; it is a placeholder.
 
-## Live scores on the site (added Dec 23, 2026)
+## Live numbers on the site (Dec 23, 2026; rebuilt Dec 29, 2026)
 
-The NHL Today page has code to read `api-web.nhle.com/v1/score/{date}` from the reader's browser once a minute while
-games are on, but it is **off** (`LIVE_ON` in `site/public/app/nhl.js`). Checked from GitHub Actions on Dec 23, 2026: the
-feed answers 200 with `content-type: application/json` and **no `Access-Control-Allow-Origin` header**, so browsers
-block a cross-site read. The page shows the scores from the last site build with that build's time.
+Browsers can't read the NHL's feed from our pages, because it sends no `Access-Control-Allow-Origin` header (checked from
+GitHub Actions on Dec 23, 2026). So the page asks our own relay (`site/lib/live.js`, a Cloudflare Pages Function), and the
+relay asks the NHL. Eric approved a private, NHL-only version on Dec 29, 2026.
 
-Turning live scores on needs a same-origin relay (for example a small Cloudflare Pages Function that fetches the feed
-and caches it for 30 to 60 seconds). That is a hosting change and Eric's call. Same risk note as the live feeds table
-above: the NHL terms bar unauthorized automated use, so before the site earns money, ask the NHL or move to a licensed
-feed.
+| What the relay can fetch | Used for |
+|---|---|
+| `api-web.nhle.com/v1/score/{date}` | scores on the NHL Today page |
+| `api-web.nhle.com/v1/gamecenter/{game id}/play-by-play` | the live game page |
+| `www.nhl.com/scores/htmlreports/{season}/T{H or V}{game}.HTM` | ice time, for lines and pairs |
+
+It runs only while a page is open, keeps each answer for 20 seconds so many readers share one call, stores nothing longer, and
+answers only visitors Cloudflare Access has signed in, even if the site's lock comes off.
+
+**Opening live numbers to the public is a separate decision for Eric.** The NHL's terms bar unauthorized automated use (live
+feeds table above), so before the site is public or earns money, ask the NHL or move to a licensed feed.

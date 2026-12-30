@@ -51,6 +51,19 @@ def recap(gid, pbp, m):
     return out
 
 
+def why(gid, pbp, js, m):
+    """Each shot the two score differently, and which of the model's inputs is behind it."""
+    ev = pd.DataFrame(list(fetch_pbp.rows(gid, xg.season_of(gid), pbp)), columns=fetch_pbp.COLS)
+    for c in ("x", "y", "team_id", "p1", "p2", "goalie_id", "situation"): ev[c] = pd.to_numeric(ev[c], errors="coerce")
+    q = xg.features(ev); q["xg"] = xg.predict(m, q); page_ = {i: (x, f) for i, x, f in js["inputs"]}; out = []
+    for r in q.itertuples():
+        x, f = page_.pop(r.idx, (None, {}))
+        if x is None or abs(x - r.xg) > 1e-6:
+            off = {k: (f.get(k), float(getattr(r, k))) for k in xg.FEATS if x is not None and abs((f.get(k) if f.get(k) is not None else 1e9) - float(getattr(r, k))) > 0}
+            e = pbp["plays"][r.idx]; out.append(f"shot {r.idx} (P{r.period} {r.sec}s) page {x}, recap {r.xg}; inputs that differ: {off or 'none'}; at {r.x},{r.y}, side {e.get('homeTeamDefendingSide')}, {r.shot_type}, distance {r.dist!r}, angle {r.angle!r}, speed {r.speed!r}")
+    return out + [f"shot {i} is only on the page" for i in page_]
+
+
 def shapes(o, pre=""):
     """Field names only, never values: to see what a live feed carries that a finished one doesn't."""
     if isinstance(o, dict): return {x for k, v in o.items() for x in {f"{pre}{k}"} | shapes(v, f"{pre}{k}.")}
@@ -80,9 +93,10 @@ def check(gid, tmp, m, online, say_all=True):
             reports = [urllib.request.urlopen(urllib.request.Request(f"https://www.nhl.com/scores/htmlreports/{y}{y + 1}/T{s}{str(gid)[4:]}.HTM", headers={"User-Agent": "Mozilla/5.0 fineprint-stats/0.1"}), timeout=30).read().decode("utf-8", "replace") for s in "HV"]
     js, py = page(tmp, gid, pbp, reports), recap(gid, pbp, m)
     bad = [f"{t} {name}: page {js['teams'][t][k]:.4g}, recap code {py[t][k]:.4g}" for t in (A, H) for k, name in KEYS if abs(js["teams"][t][k] - py[t][k]) > (0.001 if k == "xg" else 1e-9)]
+    if any("xG" in b for b in bad): bad += why(gid, pbp, js, m)
     c = pbp.get("clock") or {}
     print(f"{gid} {A} at {H} | {pbp.get('gameState')} {js['status'].get('text')} | feed clock {c.get('timeRemaining')} running={c.get('running')} break={c.get('inIntermission')} | "
-          + " | ".join(f"{t} {js['score'][t]}, {js['teams'][t]['sog']} shots (NHL {js['official'][t]}), {js['teams'][t]['blocks']} blocks, {js['teams'][t]['xg']:.2f} xG" for t in (A, H)) + reading(gid, pbp, js))
+          + " | ".join(f"{t} {js['score'][t]}, {js['teams'][t]['sog']} shots (NHL {js['official'].get(t, 'not yet')}), {js['teams'][t]['blocks']} blocks, {js['teams'][t]['xg']:.2f} xG" for t in (A, H)) + reading(gid, pbp, js))
     if reports and say_all:
         with contextlib.redirect_stdout(io.StringIO()):
             lk = lookin.build(gid, pbp, *[read_shifts(r) for r in reports], m)

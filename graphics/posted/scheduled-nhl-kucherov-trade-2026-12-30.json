@@ -1,0 +1,28 @@
+{
+  "x": "https://x.com/i/status/2138419450298913131",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5wdnl2glw2h",
+  "updated_at": "2026-12-30T23:38:23.580895+00:00",
+  "copy_editor": {
+    "verdict": "APPROVED",
+    "problems": [],
+    "before": "Nikita Kucherov is suspended, and the Lightning will trade him. Where does he fit? We ranked the 10 best spots among teams that can realistically make the cap work. It isn't his trade list.\n\nFrom your team, what's a good deal for him?\n\n#NHL #GoBolts #CarolinaCulture",
+    "after": "Nikita Kucherov is suspended, and the Lightning will trade him. Where does he fit? We ranked the 10 best spots among teams that can realistically make the cap work. It isn't his trade list.\n\nFrom your team, what's a good deal for him?\n\n#NHL #GoBolts #CarolinaCulture",
+    "model": null
+  },
+  "signoff": {
+    "editor_in_chief": "signed",
+    "at": "2026-12-30T23:38:17+00:00",
+    "reviews": {
+      "league check": {
+        "verdict": "pass",
+        "note": "promo against ESPN's feed"
+      },
+      "copy editor": {
+        "verdict": "words approved by Eric, Dec 30 2026: approved the question and the use of the model in the thread. This version goes out only on his go, when PR 382 is merged"
+      },
+      "copy check": {
+        "verdict": "pass"
+      }
+    }
+  }
+}

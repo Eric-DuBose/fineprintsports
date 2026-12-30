@@ -1,0 +1,35 @@
+{
+  "x": "https://x.com/i/status/2138103388860486017",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5u5i23jdz2l",
+  "updated_at": "2026-12-30T02:42:36.321840+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "The story is a generic prompt to open the graphic and gives no hook about this game.",
+      "'Where every shot came from' overstates the rink card, which shows goals, ringed big chances and shaded shot areas. It does not mark every shot."
+    ],
+    "before": "Game of the Night: Senators 5, Stars 2\n\nOpen the graphic to see where every shot came from.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #TexasHockey #GoSensGo",
+    "after": "Game of the Night: Senators 5, Stars 2\n\nDallas had 71% of the offensive zone time and never led. Linus Ullmark stopped 25 of 27 shots for Ottawa.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #TexasHockey #GoSensGo",
+    "model": "claude-sonnet-5-6"
+  },
+  "signoff": {
+    "editor_in_chief": "signed",
+    "at": "2026-12-30T02:42:21+00:00",
+    "reviews": {
+      "league check": {
+        "verdict": "pass",
+        "note": "nhl-recap against ESPN's feed"
+      },
+      "copy editor": {
+        "verdict": "fix"
+      },
+      "copy check": {
+        "verdict": "pass"
+      },
+      "claim check": {
+        "verdict": "pass",
+        "note": "{\"game record\": \"ESPN\", \"cut\": [], \"cards left off\": [], \"why\": []}"
+      }
+    }
+  }
+}

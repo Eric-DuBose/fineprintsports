@@ -32,6 +32,7 @@ HANDLES = {"ANA": "@AnaheimDucks", "BOS": "@NHLBruins", "BUF": "@BuffaloSabres",
            "NYR": "@NYRangers", "OTT": "@Senators", "PHI": "@NHLFlyers", "PIT": "@penguins", "SJS": "@SanJoseSharks",
            "SEA": "@SeattleKraken", "STL": "@StLouisBlues", "TBL": "@TBLightning", "TOR": "@MapleLeafs",
            "UTA": "@UtahMammoth", "VAN": "@Canucks", "VGK": "@GoldenKnights", "WSH": "@Capitals", "WPG": "@NHLJets"}
+PAGE_LAYOUT = ("fits the 8.5 x 11 page", "nothing past the side margins")   # checks on the full page, which only the website shows
 TAG_KEY = {"NYR": "Rangers", "NYI": "Islanders"}   # captions.TEAM_TAGS is keyed by place name except New York
 
 
@@ -193,6 +194,13 @@ def publish(ids):
         fails = claim_fails(pbp, facts, story, x_text, date)
         for f_ in fails:
             checks[f_] = False
+        from visual.phone import recap_cards
+        cards = recap_cards.publish(HERE / "drafts" / f"recap_{gid}_cards.json", out, gid)   # these post; the full page is still saved
+        (out / f"{gid}.flaw").unlink(missing_ok=True)
+        for k in PAGE_LAYOUT if cards else ():   # a layout flaw on the page alone doesn't hold the cards (Eric, Dec 28 2026); the post watch reports it
+            if not checks[k]:
+                from visual.fit import flaw
+                flaw(out / f"{gid}.png", f"NHL recap {gid}: failed \"{k}\""); checks.pop(k)
         bad = [k for k, ok in checks.items() if not ok]
         sys.path[:0] = [str(HERE.parent.parent / "social"), str(HERE.parent.parent)]
         from copyedit import compact
@@ -202,8 +210,7 @@ def publish(ids):
                "pregame_source": pre_src,
                "gotn": gotn, "status": ("held: " + ", ".join(bad)) if bad else "auto",
                "copy": "claude" if story.get("written_by", "").startswith("claude") else "automatic"}
-        from visual.phone import recap_cards
-        cap["cards"] = recap_cards.publish(HERE / "drafts" / f"recap_{gid}_cards.json", out, gid)   # these post; the full page is still saved
+        cap["cards"] = cards
         (out / f"{gid}.json").write_text(json.dumps(cap, indent=1, ensure_ascii=False) + "\n")
         if bad:
             print(f"{gid}: HELD, failed checks: {', '.join(bad)}"); continue

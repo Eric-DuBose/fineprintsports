@@ -26,6 +26,14 @@ Format:
 - Posts affected: NFL recaps of games from Dec 29 on (swing chart, swing plays, win probability added). Rebuilt, Player of the Game would change in 8 of 236 decided 2026 games. Posted games keep their numbers. Eric OK: Dec 29, "Turn it on" (decision card).
 - Rolled back if: on games from Dec 31 on, v3.2 scores worse than v3.1 in the last 10:00 with a team in the lead, with a 95% interval that excludes zero.
 
+## 2026-12-30 · NHL live win probability (model 3) v2 -> v2.1 · PR 371
+- Change: one more term. When a team leads by exactly one, the model now weighs how far into the last five minutes of regulation the game is. Nothing else changes, and it's refit the same way.
+- Why: Eric, Dec 29. The Predators at Lightning recap put Tampa Bay at 99.6% with 6 seconds left, printed as 100%, and Nashville tied it. One-goal leads held less often than v2 said in the last two minutes.
+- Evidence: each season scored by a fit on the seasons before it, 5,879 games, 2021-22 to Dec 28. Log loss, one-goal leads in the last 5:00 .2946 -> .2890, gain .0056 [.0022, .0093]; last 1:00 .1859 -> .1732, gain .0127 [.0069, .0191]; every state .4973 -> .4972, gain .0001 [.0000, .0002]. Up one with 1:00 left: 97.2% -> 95.2%, really held 93.8%. The five-minute window was picked on the first four test seasons out of 2 to 20 minutes and pairs of windows. Script: nhl/review/late_lead_check.py.
+- Known: it still reads high, by 1.4 points at 1:00 and 1.8 at 0:30. At 5:00 left it's 0.9 points further off than v2 (89.4% against 87.0% held). On 2026-27 alone the late gain is .0095 [-.0011, .0213], and all states together show none (-.0001 [-.0005, .0003]), so this season can't confirm it yet.
+- Posts affected: NHL recaps of games from Dec 30 on (win-chance chart, swings, the loser's peak). Finished games keep their numbers (`gamedata.LATE_FROM`). The site's team metrics stay on v2. Eric OK: Dec 29, "Yes, correct it" (decision card).
+- Rolled back if: at the monthly refinement, v2.1 scores worse than v2 on one-goal leads in the last 5:00 of games from Dec 30 on, with a 95% interval that excludes zero.
+
 ## 2026-12-29 · NHL last 5 adjusted for tonight's opponent (M-036), new, in test
 - Change: new, on call only. The in-progress card can restate a team's last 5 games for tonight's opponent and rink (`story.py --last 5 --adjust`). Each past game's xG and shots are multiplied by one factor from season attack and defense ratings plus home ice. Goals, blocks, turnovers and high-quality % stay as they happened.
 - Why: Eric, Dec 29. The last 5 opponents can be much stronger or weaker than tonight's.

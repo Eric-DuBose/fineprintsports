@@ -97,6 +97,12 @@ SH = done.groupby("game_id").apply(shape); SH0 = SH; SH = SH[~SH.tie.astype(bool
 NG = len(SH)
 rank_of = lambda col: int(SH[col].rank(method="min")[GID])
 pre_w = float(SH0.loc[GID, "pre"]); min_w = float(SH0.loc[GID, "min"])
+
+def wpc(v):
+    """A win chance in whole percent. Nobody is at 100 or 0 until the game is over (Eric, Dec 29 2026)."""
+    return min(99, max(1, round(v * 100))) if 0 < v < 1 else round(v * 100)
+
+
 upset_rank = None if TIE else rank_of("pre")
 _all = GAMES[GAMES.home_score.notna() & GAMES.game_id.isin(ASOF)]; _t = _all[_all.home_score == _all.away_score]
 TIES = {"season": int((_t.season == 2026).sum()), "since": int((_t.season >= 2022).sum()), "games": int((_all.season >= 2022).sum())}
@@ -184,7 +190,7 @@ if abs(sw.hwpa) >= .2:
     ben = HOME if sw.hwpa > 0 else AWAY
     hero.append((60 + abs(sw.hwpa) * 100 - sw_rank / 10, (f"{abs(sw.hwpa)*100:.0f}%", "SWING ON ONE SNAP", ptitle(sw, True), ben)))
 if min_w < .25 and not TIE:
-    hero.append((70 + (25 - min_w * 100), (f"{min_w*100:.0f}%", f"{NICK[WIN].upper()}’ LOW POINT", "Before the comeback", WIN)))
+    hero.append((70 + (25 - min_w * 100), (f"{wpc(min_w)}%", f"{NICK[WIN].upper()}’ LOW POINT", "Before the comeback", WIN)))
 h2h = [r for r in RES[WIN] if r[1] == LOSE]
 if len(h2h) >= 2 and all(r[0] == "W" for r in h2h):
     others = [r for r in RES[LOSE] if r[1] != WIN]
@@ -310,27 +316,27 @@ for n, r in enumerate(kp.itertuples(), 1):
     after = min(max(r.w + r.wa, 0), 1)
     txt = STORY.get("step_text", {}).get(str(int(r.play_id))) or ((f"{NICK[WIN]} stop: " if not TIE and r.posteam == LOSE and r.wa > 0 and r.play_type in ("pass", "run") and r.touchdown != 1 and r.interception != 1 and r.fumble_lost != 1 and r.sack != 1 else "") + ptitle(r, True))
     helped = COL[WIN] if r.wa >= 0 else COL[LOSE]
-    chg = f"{r.w*100:.0f}% → <b style='color:{helped}'>{after*100:.0f}%</b>"
+    chg = f"{wpc(r.w)}% → <b style='color:{helped}'>{wpc(after)}%</b>"
     rows_.append(f'<div class="kr"><span class="kn">{n}</span><span class="kt"><span class="kq">{qlab(r)}</span>{txt}</span><span class="kc">{chg}</span></div>')
     hw_after = r.home_wp_h + r.hwpa
     markers.append((r.t, hw_after, n))
 stand_svg = f'<div class="klist">{"".join(rows_)}</div>'
 if big.play_id != flashy.play_id and (big.yards_gained or 0) < (flashy.yards_gained or 0) and flashy.wa > 0 and big.wa >= .15 and big.wa / max(flashy.wa, .01) >= 1.5:
     w0 = big.w; w1 = big.w + big.wa
-    tp_cap = (f"<b>The play nobody will remember:</b> {ptitle(big, True)} lifted {NICK[WIN]}’ win chance from {w0*100:.0f}% to {w1*100:.0f}%, "
+    tp_cap = (f"<b>The play nobody will remember:</b> {ptitle(big, True)} lifted {NICK[WIN]}’ win chance from {wpc(w0)}% to {wpc(w1)}%, "
               f"{'an' if str(round(big.wa*100))[0] == '8' or round(big.wa*100) in (11, 18) else 'a'} {big.wa*100:.0f}-point jump. {ptitle(flashy, True)} gained more yards but added only {flashy.wa*100:.0f} points, "
               f"so the shorter play mattered about {big.wa/max(flashy.wa,.01):.0f} times as much. " + STORY.get("turning_why", ""))
 else:
-    tp_cap = f"<b>The biggest swing:</b> {ptitle(big, True)} moved {NICK[WIN]}’ win chance {big.wa*100:+.0f} points, from {big.w*100:.0f}% to {(big.w+big.wa)*100:.0f}%. " + STORY.get("turning_why", "")
+    tp_cap = f"<b>The biggest swing:</b> {ptitle(big, True)} moved {NICK[WIN]}’ win chance {big.wa*100:+.0f} points, from {wpc(big.w)}% to {wpc(big.w+big.wa)}%. " + STORY.get("turning_why", "")
 if TIE:   # no winner to follow: the biggest swing either way, told for the team it helped
     b_ = keyp.loc[keyp.wa.abs().idxmax()]; up = b_.wa > 0; w0 = b_.w if up else 1 - b_.w
-    tp_cap = f"<b>The biggest swing:</b> {ptitle(b_, True)} moved {NICK[WIN if up else LOSE]}’ win chance {abs(b_.wa)*100:+.0f} points, from {w0*100:.0f}% to {(w0+abs(b_.wa))*100:.0f}%, ties left out. " + STORY.get("turning_why", "")
+    tp_cap = f"<b>The biggest swing:</b> {ptitle(b_, True)} moved {NICK[WIN if up else LOSE]}’ win chance {abs(b_.wa)*100:+.0f} points, from {wpc(w0)}% to {wpc(w0+abs(b_.wa))}%, ties left out. " + STORY.get("turning_why", "")
 if rout:
     half = g[g.qtr <= 2]; hl = int((half.total_home_score.dropna().iloc[-1] - half.total_away_score.dropna().iloc[-1]) * (1 if WIN == HOME else -1))
-    tp_cap = f"<b>Never in doubt:</b> {NICK[WIN]} started with a {pre_w*100:.0f}% win chance and never dropped below {gw.w.min()*100:.0f}%. They led by {hl} at halftime and won by {abs(HS-AS)}."
+    tp_cap = f"<b>Never in doubt:</b> {NICK[WIN]} started with a {wpc(pre_w)}% win chance and never dropped below {wpc(gw.w.min())}%. They led by {hl} at halftime and won by {abs(HS-AS)}."
 # QC: written copy can be stale (written before a model change). Keep it only if every percentage it quotes is on the graphic.
 if HIDDEN: tp_cap = tp_cap.replace("The biggest swing:", "A key swing:")
-_shown = {f"{v*100:.0f}%" for r in kp.itertuples() for v in (r.w, min(max(r.w + r.wa, 0), 1))} | {f"{gw.w.min()*100:.0f}%", f"{pre_w*100:.0f}%"}
+_shown = {f"{wpc(v)}%" for r in kp.itertuples() for v in (r.w, min(max(r.w + r.wa, 0), 1))} | {f"{wpc(gw.w.min())}%", f"{wpc(pre_w)}%"}
 _tc = STORY.get("turning_caption")
 SWING_IDS = [int(x) for x in kp.play_id]
 if _tc and STORY.get("swing_ids") == SWING_IDS and set(re.findall(r"\d+%", _tc)) <= _shown: tp_cap = _tc
@@ -960,7 +966,7 @@ line_txt = f"Line: {NICK[fav]} by {abs(me_.spread):g}" if me_.spread != 0 else "
 cands.append(("VS. THE SPREAD", sh_, vals, me_.off_line, False, f"{line_txt}. {"Final: tied" if TIE else f"Final: {NICK[WIN]} by {abs(HS-AS)}"}. {sh_*100:.0f}% {"of games landed right on the line" if me_.off_line == 0 else "missed by that much"}."))
 if low_v < me_.winner_pre - .05 and not TIE:
     sh_, vals = share_of("winner_low_ingame", low_v, True)
-    cands.append(("COMEBACK", sh_, vals, low_v, True, f"{NICK[WIN]} fell to {low_v*100:.0f}% ({qlab(lr)}). Only {sh_*100:.0f}% of winners came back from that low."))
+    cands.append(("COMEBACK", sh_, vals, low_v, True, f"{NICK[WIN]} fell to {wpc(low_v)}% ({qlab(lr)}). Only {sh_*100:.0f}% of winners came back from that low."))
 if me_.flips >= 1:
     sh_, vals = share_of("flips", me_.flips, False)
     cands.append(("BACK-AND-FORTH", sh_, vals, me_.flips, False, f"The win-chance favorite changed {int(me_.flips)} times, as in {sh_*100:.0f}% of games."))

@@ -1,0 +1,52 @@
+{
+ "post": "The chances were close to even. Open the graphic to see every shot in order.",
+ "alt": "Calgary 5, San Jose 1. Calgary's win chance after every goal, from 74% to 99%, dipping to 95% after San Jose's goal. Deserve to Win: Calgary 55%, San Jose 45%, with a grid of simulated scores. Rink map of goals and chances, a table of team chances, and every shot in order. Three stars: Matvei Gridin, Matt Coronato, Simon Nemec. Goaltenders: Dustin Wolf, 20 of 21 saves; E. Comrie, 20 of 25.",
+ "written_by": "claude-haiku-5-5",
+ "fact_lock": [
+  [
+   "post",
+   "San Jose's goalie allowed about two more goals than expected.",
+   "no goalie number kept"
+  ],
+  [
+   "fine_print",
+   "Calgary had 2.94 expected goals (xG) to San Jose's 2.68, close to even.",
+   "unread: 2, 4, 6, 8, 9, goals"
+  ],
+  [
+   "fine_print",
+   "Both goalies made 20 saves, but Comrie finished 2.06 goals below expected while Wolf finished 1.68 above expected.",
+   "20 saves: whose?; no goals for Eric Comrie; unread: 1, 2, 6, 8, both"
+  ],
+  [
+   "vt",
+   "Replaying every shot at league-average goaltending, Calgary wins 55% of the time.",
+   "zone time ; also unread: every, shot, wins"
+  ],
+  [
+   "vt",
+   "Comrie finished 2.06 goals below expected, and Calgary scored five on 2.94 expected.",
+   "no goals for Eric Comrie; unread: 2, 4, 9"
+  ],
+  [
+   "calls",
+   "55% Calgary's Deserve to Win, San Jose at 45%",
+   "not confirmed"
+  ],
+  [
+   "calls",
+   "-2.06 Goals saved above expected by E. Comrie (20 of 25)",
+   "not confirmed"
+  ],
+  [
+   "calls",
+   "25-21 Shots on goal for Calgary, San Jose had 21",
+   "not confirmed"
+  ],
+  [
+   "calls",
+   "99% Calgary's win chance after the last goal, from 61% pregame",
+   "not confirmed"
+  ]
+ ]
+}

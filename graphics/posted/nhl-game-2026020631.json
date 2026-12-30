@@ -1,0 +1,35 @@
+{
+  "x": "https://x.com/i/status/2138126731848638756",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5ucnqqjsc2c",
+  "updated_at": "2026-12-30T04:15:16.389416+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "\"The graphic shows every shot in order\" is filler and gives no reason to open it. The story also leaves out what happened after Chicago's 68% peak. Replaced with Vegas's comeback and its two shorthanded goals, shown as SH for Stone and Rondbjerg on the graphic.",
+      "Outside the story line: the alt text gives xG as Chicago 2.66, Vegas 1.88, but the graphic and facts show 2.63 and 1.85. The writer should check the alt text."
+    ],
+    "before": "Golden Knights 5, Blackhawks 2\n\nOur model gave Chicago a 68% win chance with 8:36 left in the second. Chicago had 30 shots to Vegas's 20. The graphic shows every shot in order.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #VegasBorn #Blackhawks",
+    "after": "Golden Knights 5, Blackhawks 2\n\nOur model gave Chicago a 68% win chance with 8:36 left in the second. Vegas came back and scored two shorthanded goals late in the third.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #VegasBorn #Blackhawks",
+    "model": "claude-sonnet-5-6"
+  },
+  "signoff": {
+    "editor_in_chief": "signed",
+    "at": "2026-12-30T04:15:06+00:00",
+    "reviews": {
+      "league check": {
+        "verdict": "pass",
+        "note": "nhl-recap against ESPN's feed"
+      },
+      "copy editor": {
+        "verdict": "fix"
+      },
+      "copy check": {
+        "verdict": "pass"
+      },
+      "claim check": {
+        "verdict": "pass",
+        "note": "{\"game record\": \"ESPN\", \"cut\": [\"Vegas came back and scored two shorthanded goals late in the third.\"], \"cards left off\": [], \"why\": [], \"went out as\": \"Golden Knights 5, Blackhawks 2\\n\\nOur model gave Chicago a 68% win chance with 8:36 left in the second. Chicago had 30 shots to Vegas's 20. The gra"
+      }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+ "kicker": "Dallas never trailed and led by as many as 28",
+ "deck": "Dallas led for 46 of 48 minutes in a 115-99 win over Miami. Cooper Flagg had 39 points, 11 rebounds and 10 assists, and Giannis Antetokounmpo had 5 turnovers for the Heat.",
+ "post": "Cooper Flagg had 39 points, 11 rebounds and 10 assists.",
+ "written_by": "claude-haiku-5-5",
+ "fact_lock": [
+  [
+   "post",
+   "Dallas never trailed Miami, and its lead reached 28.",
+   "unread: 2, 8, lead"
+  ]
+ ]
+}

@@ -1,0 +1,35 @@
+{
+  "x": "https://x.com/i/status/2138114993526616338",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5ua2demuj2q",
+  "updated_at": "2026-12-30T03:28:37.646107+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "\"Led by as many as 24\" isn't in the facts, alt text or graphic, so it can't be checked. Cut it.",
+      "Both sentences started with \"The Thunder led\", which was repetitive. Added Shai Gilgeous-Alexander's 40 points and 9 assists as the hook."
+    ],
+    "before": "Thunder 116, Bucks 104\n\nThe Thunder led for 43 of 48 minutes. The Thunder led by as many as 24.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #ThunderUp #FearTheDeer",
+    "after": "Thunder 116, Bucks 104\n\nShai Gilgeous-Alexander scored 40 with 9 assists. The Thunder led for 43 of 48 minutes.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #ThunderUp #FearTheDeer",
+    "model": "claude-sonnet-5-6"
+  },
+  "signoff": {
+    "editor_in_chief": "signed",
+    "at": "2026-12-30T03:28:28+00:00",
+    "reviews": {
+      "league check": {
+        "verdict": "pass",
+        "note": "nba-recap against ESPN's feed"
+      },
+      "copy editor": {
+        "verdict": "fix"
+      },
+      "copy check": {
+        "verdict": "pass"
+      },
+      "claim check": {
+        "verdict": "pass",
+        "note": "{\"game record\": \"ESPN\", \"cut\": [], \"cards left off\": [], \"why\": []}"
+      }
+    }
+  }
+}

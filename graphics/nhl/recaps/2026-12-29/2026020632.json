@@ -1,0 +1,138 @@
+{
+ "text": "Flames 5, Sharks 1\n\nThe chances were close to even. Open the graphic to see every shot in order.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #TheFutureIsTeal #Flames",
+ "text_bsky": "Flames 5, Sharks 1\n\nThe chances were close to even. Open the graphic to see every shot in order.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #TheFutureIsTeal #Flames",
+ "alt": "Calgary 5, San Jose 1. Calgary's win chance after every goal, from 74% to 99%, dipping to 95% after San Jose's goal. Deserve to Win: Calgary 55%, San Jose 45%, with a grid of simulated scores. Rink map of goals and chances, a table of team chances, and every shot in order. Three stars: Matvei Gridin, Matt Coronato, Simon Nemec. Goaltenders: Dustin Wolf, 20 of 21 saves; E. Comrie, 20 of 25.",
+ "game_id": "2026020632",
+ "png": "2026020632.png",
+ "built_at": "2026-12-30T03:57:08.796392+00:00",
+ "facts": {
+  "game_id": 2026020632,
+  "final": "Sharks 1, Flames 5",
+  "winner": "Calgary",
+  "loser": "San Jose",
+  "home": "Calgary",
+  "away": "San Jose",
+  "game_of_the_night": false,
+  "records_after": {
+   "San Jose": "21-19-3, 45 pts",
+   "Calgary": "16-20-4, 36 pts"
+  },
+  "shots_on_goal": {
+   "San Jose": 21,
+   "Calgary": 25
+  },
+  "unblocked_shots": {
+   "San Jose": 37,
+   "Calgary": 39
+  },
+  "xg_no_empty_net": {
+   "San Jose": 2.68,
+   "Calgary": 2.94
+  },
+  "empty_net_goals": {
+   "San Jose": 0,
+   "Calgary": 0
+  },
+  "story_on_graphic": {
+   "headline": "The Flames never trailed and led for 59 minutes",
+   "sentence": "The Flames had the better chances, 2.94 xG to 2.68, and Dustin Wolf stopped 20 of 21 shots."
+  },
+  "xg_5v5": {
+   "San Jose": 1.42,
+   "Calgary": 1.73
+  },
+  "deserve_to_win_pct": {
+   "San Jose": 45.0,
+   "Calgary": 55.0
+  },
+  "pregame_win_chance_pct": {
+   "San Jose": 39,
+   "Calgary": 61
+  },
+  "loser_never_topped_its_pregame_win_chance_pct": 39,
+  "win_chance_after_each_goal_home_pct": [
+   74,
+   86,
+   95,
+   98,
+   95,
+   99
+  ],
+  "offensive_zone_time_pct": {
+   "San Jose": 52,
+   "Calgary": 48
+  },
+  "faceoffs_won": {
+   "San Jose": 33,
+   "Calgary": 25
+  },
+  "faceoff_impact_win_chance_points_to_away": 1.2,
+  "power_plays_goals": {
+   "San Jose": "4 (0)",
+   "Calgary": "5 (1)"
+  },
+  "goalies": {
+   "CGY": [
+    {
+     "name": "D. Wolf",
+     "saves": 20,
+     "shots": 21,
+     "gsax": 1.68,
+     "pctile_vs_nhl_starts": 88
+    }
+   ],
+   "SJS": [
+    {
+     "name": "E. Comrie",
+     "saves": 20,
+     "shots": 25,
+     "gsax": -2.06,
+     "pctile_vs_nhl_starts": 9
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Matvei Gridin",
+    "team": "CGY",
+    "game_score": 2.3,
+    "line": "1 goal, 2 assists, 0.20 individual xG, 2 shots"
+   },
+   {
+    "name": "Matt Coronato",
+    "team": "CGY",
+    "game_score": 1.88,
+    "line": "2 goals, 0.43 individual xG, 5 shots"
+   },
+   {
+    "name": "Simon Nemec",
+    "team": "CGY",
+    "game_score": 1.73,
+    "line": "1 goal, 1 assist, 0.20 individual xG, 1 shot"
+   }
+  ]
+ },
+ "headline": "Flames 5, Sharks 1",
+ "pregame_source": "card",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude",
+ "cards": [
+  {
+   "png": "cards/2026020632_1.png",
+   "alt": "Flames 5, Sharks 1. Deserve to win: Flames, 55%, with every shot replayed at its chance of going in. Grid of how often each score came up."
+  },
+  {
+   "png": "cards/2026020632_2.png",
+   "alt": "Flames 5, Sharks 1. Rink map of every goal and big chance. Goals: Nemec (Flames), 1st 1:12, 8 feet, 20% chance; Castagna (Flames), 1st 13:31, 16 feet, 19% chance; Coronato (Flames), 2nd 6:57, 24 feet, 19% chance; Gridin (Flames), 2nd 8:40, 36 feet, 7% chance; Smith (Sharks), 2nd 10:16, 23 feet, 19% chance; Coronato (PP) (Flames), 2nd 17:42, 31 feet, 16% chance."
+  },
+  {
+   "png": "cards/2026020632_3.png",
+   "alt": "Flames 5, Sharks 1. The chances, Sharks then Flames: xG (5-on-5) 1.42 to 1.73; xG (all) 2.68 to 2.94; Offensive zone 52.5% to 47.5%; Time in the lead 0:00 to 58:48; Best chances 5 to 6; Inner-slot shots 8 to 4; Power-play goals 0 for 4 to 1 for 5; Power-play xG 0.82 to 1.08; xG off faceoffs 0.08 to 0.01; Faceoffs won 33 (57%) to 25 (43%); Faceoff impact +1.2% to −1.2%."
+  },
+  {
+   "png": "cards/2026020632_4.png",
+   "alt": "Flames 5, Sharks 1. Every unblocked shot in order by period: Sharks 37, Flames 39, with goals, best chances and power plays marked, and the score and win chance after each goal."
+  }
+ ]
+}

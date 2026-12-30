@@ -1,0 +1,9 @@
+{
+  "label": "nhl-game-2026020635",
+  "png": "2026020635_1.png",
+  "sha": "a9ef144475e32c2509450974c9f48bc68e4a1e18e089a4b196688ae90d0be7fc",
+  "problems": [
+    "\"The chances\" card, Power-play goals row: SEA \"2 for 4\" is shown with a \"33%\" share under \"Share of that team's own goals or xG\". The Kraken scored 3 goals, so 2 power-play goals is 67%, not 33% (facts: Seattle power plays 4, goals 2). The goal lists also tag only McCann as (PP), so check whether Kakko's empty-netner was also a power-play goal and was left out of the share."
+  ],
+  "held_at": "2026-12-30T05:24:31.652321+00:00"
+}

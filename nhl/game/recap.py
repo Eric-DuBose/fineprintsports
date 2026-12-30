@@ -165,6 +165,13 @@ _first = -int(-GOALS[0][0] * 10 // 1) if GOALS else None   # first tenth of a mi
 peak_m, peak = (max(((m / 10, _lw(m / 10)) for m in range(_first, max(_first + 1, int(min(END, 65) * 10) - 1))), key=lambda q: q[1])
                 if GOALS else (0.0, 0.0))
 PRE_L = _lw(0)   # the loser's chance at puck drop
+
+
+def wpct(v):
+    """A win chance in whole percent. Nobody is at 100 or 0 until the game is over (Eric, Dec 29 2026: Tampa Bay at "100%" with 6 seconds left, then lost)."""
+    return min(99, max(1, round(v * 100))) if 0 < v < 1 else round(v * 100)
+
+
 NUM = {0: "zero", 1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight", 9: "nine"}
 GSTAR = F["stars"][0]
 WHEN = {"OT": " in overtime", "SO": " in a shootout"}.get(F["outcome"], "")
@@ -189,11 +196,11 @@ def auto_copy():
     peak_story = peak >= .65 and peak > PRE_L
     gk = max((g for t in F["goalies"] for g in F["goalies"][t]), key=lambda g: abs(g["gsax"]))
     gk_story = abs(gk["gsax"]) >= 1.5
-    s3 = (f"{LP_}'s win chance peaked at {peak * 100:.0f}% with {left_txt(peak_m)}." if peak_story else
+    s3 = (f"{LP_}'s win chance peaked at {wpct(peak)}% with {left_txt(peak_m)}." if peak_story else
           (f"{gk['name']} saved {gk['saves']} of {gk['sa']}, {abs(gk['gsax']):.1f} goals {'better' if gk['gsax'] > 0 else 'worse'} than expected." if gk_story else ""))
     slot_w, slot_l = hd(SA if not WIN_HOME else SH), hd(SH if not WIN_HOME else SA)
     cands = []
-    if peak_story: cands.append((f"{peak * 100:.0f}%", f"{LP_}'s best win chance, with {left_txt(peak_m)}"))
+    if peak_story: cands.append((f"{wpct(peak)}%", f"{LP_}'s best win chance, with {left_txt(peak_m)}"))
     cands.append((f"{max(SOGW, SOGL)}-{min(SOGW, SOGL)}", f"Shots on goal for {WP_ if SOGW >= SOGL else LP_}"))
     cands.append((f"{max(XGW, XGL):.2f}", f"Expected goals for {xg_lead}, to {min(XGW, XGL):.2f}"))
     if gk_story: cands.append((f"{gk['gsax']:+.1f}", f"Goals saved above expected by {gk['name']} ({gk['saves']} of {gk['sa']})"))
@@ -304,8 +311,9 @@ def chances():
         if h == "Percentile":
             q = PCT.loc[(GAME_ID, t), k]; return tint(c, .07 + .85 * q ** 2.2, ordinal(int(q * 100)))
         if h == "Share":   # how much of the team's own goals (or xG) came this way
-            of = sum(g["team"] == t for g in F["goals"]) if k == "ppg" else v[t].xg
-            return tint(c, .07 + .85 * min(v[t][k] / of, 1), f"{v[t][k] / of * 100:.0f}%") if of else tint(c, .07, "\u2013")
+            # power-play goals: the league's count, the same one printed beside it (it counts a power-play goal into an empty net)
+            got, of = (F["ppg"][t], sum(g["team"] == t for g in F["goals"])) if k == "ppg" else (v[t][k], v[t].xg)
+            return tint(c, .07 + .85 * min(got / of, 1), f"{got / of * 100:.0f}%") if of else tint(c, .07, "\u2013")
         if h == "vs. avg":
             d = v[t][k] - AVG[k]; z = max(-1, min(1, d / T[k].std() / 2)); dp = 2 if k in ("ppxg", "foxg") else 0
             if dp == 0: d = v[t][k] - round(AVG[k])   # counts compare whole to whole: 7 against a typical 5 is +2
@@ -445,11 +453,13 @@ def rink4(w=700, k=3.5, fs=15, slot=True):   # fs: team labels; slot: name the d
     for t in (A, H) if slot else ():
         o += f'<text x="{gl + 10*k if t == A else w - gl - 10*k:.1f}" y="{slot_y(t):.1f}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1A1612" paint-order="stroke" stroke="#FBF8F2" stroke-width="3.5">Inner slot</text>'
     o += f'<rect x="2" y="2" width="{w-4}" height="{hh-4}" rx="{26*k}" fill="none" stroke="#1A1612" stroke-width="3"/>'
+    room_ = blue - 12 - 26*k + math.sqrt(max((26*k) ** 2 - (26*k - 14) ** 2, 0)) - 4   # blue line to the rounded corner
+    shots_ = " shots" if .53 * fs * (len(max(AN, HN, key=len)) + 6) <= room_ else ""   # a long name (Golden Knights) stands alone, both teams alike, never cut off
     for t, nm_, c, x, an in ((A, AN, AC, blue - 12, "end"), (H, HN, HC, w - blue + 12, "start")):
-        wd = 8.6 * fs / 15 * len(nm_ + " shots"); mid = x - wd / 2 if an == "end" else x + wd / 2
+        wd = 8.6 * fs / 15 * len(nm_ + shots_); mid = x - wd / 2 if an == "end" else x + wd / 2
         clear = lambda y_: min([math.hypot(max(abs(q_[5] - mid) - wd / 2, 0), q_[6] - y_) for q_ in pk] or [999])   # keep the label off every puck
         low = clear(hh - 19) < 22 and clear(19) > clear(hh - 19)
-        o += f'<text x="{x}" y="{24 if low else hh-14}" text-anchor="{an}" font-size="{fs}" font-weight="800" fill="{c}" paint-order="stroke" stroke="#FBF8F2" stroke-width="4">{nm_} shots</text>'
+        o += f'<text x="{x}" y="{24 if low else hh-14}" text-anchor="{an}" font-size="{fs}" font-weight="800" fill="{c}" paint-order="stroke" stroke="#FBF8F2" stroke-width="4">{nm_}{shots_}</text>'
     return f'<svg width="{w}" height="{hh:.0f}" viewBox="0 0 {w} {hh:.0f}">{o}</svg>'
 
 
@@ -568,6 +578,7 @@ sup{font-size:.68em;font-weight:700;line-height:0;margin:0 1px}.sum{display:flex
   <div class="row"><div class="panel" style="flex:1"><div class="ph"><h2>Every shot, in order</h2><em><b>G</b> goal · <svg width="11" height="10"><polygon points="5.5,0.5 0.5,9.5 10.5,9.5" fill="#1A1612"/></svg> high-quality chance · dot = any other try · shaded = power play · right: xG</em></div>{seq_svg()}</div></div>
   <div class="row"><div class="panel" style="flex:1"><div class="ph"><h2>Three stars</h2><em>By Game Score</em></div>{stars}</div>
    <div class="panel" style="flex:0 0 {620 if NCOL > 3 else 560}px"><div class="ph"><h2>Goaltenders</h2><em>Season rank: {NGOAL} goalies, 10+ starts</em></div>{G4}</div></div>
+  <script>{{const t=document.querySelector(".sw4"),p=t.parentElement;p.style.minWidth=0;let s=14.5;while(t.offsetWidth>p.clientWidth&&s>11){{t.style.fontSize=(s-=.25)+"px";t.querySelectorAll("th").forEach(h=>h.style.fontSize=Math.min(13,s)+"px")}}}}</script>
   <footer><div><b>xG</b>: the goals an average team scores on those shots, empty net left out. <b>Deserve to win</b>: every shot replayed at its xG; ties go to overtime. <b>Inner slot</b>: the dashed box, 20 feet out from the net.<br><sup>1</sup>No empty net. <sup>2</sup>15%+ to score. <sup>3</sup>Shots within {gamedata.FO_DIRECT} seconds by the team that won the draw. Win impact is their effect on Deserve to win. <sup>4</sup>Goals saved above expected. Data: NHL play-by-play.</div></footer>
 </div></body></html>"""
 
@@ -591,9 +602,9 @@ def facts():
             "pregame_win_chance_pct": {AP: 100 - _pre_h, HP: _pre_h},   # as printed on the chart's puck-drop row
             "pregame_source": "card" if F["pre_from_card"] else "v2",   # live.py takes it out before the copy writer
             # only a true high for the whole game, puck drop included, is called a peak
-            **({"loser_peak_win_chance": {"pct": round(peak * 100), "when": left_txt(peak_m)}} if peak > PRE_L else
+            **({"loser_peak_win_chance": {"pct": wpct(peak), "when": left_txt(peak_m)}} if peak > PRE_L else
                {"loser_never_topped_its_pregame_win_chance_pct": round(PRE_L * 100)}),
-            "win_chance_after_each_goal_home_pct": [round(wp_at(m + .02) * 100) for m, _ in GOALS],
+            "win_chance_after_each_goal_home_pct": [wpct(wp_at(m + .02)) for m, _ in GOALS],
             "offensive_zone_time_pct": {AP: round(OZ_A), HP: round(100 - OZ_A)},
             "faceoffs_won": {AP: F["fo_wins"][aid], HP: F["fo_wins"][hid]},
             "faceoff_impact_win_chance_points_to_away": round(-F["fo_direct_home"] * 100, 1),

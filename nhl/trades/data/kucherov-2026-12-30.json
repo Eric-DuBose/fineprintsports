@@ -40,8 +40,7 @@
    "What they can offer",
    [
     "New Jersey also has Vegas's 2027 first unless it's a top-10 pick",
-    "Prospect ranks: Elite Prospects",
-    "Washington is projected over the cap"
+    "Prospect ranks: Elite Prospects"
    ]
   ],
   [
@@ -63,7 +62,7 @@
   "FLA",
   "LAK"
  ],
- "fit_note": "On January 15, ${cap}M of his $9.5M cap hit would be left. Cap to clear is in full-season cap hits: what a team would have to send out that day to fit him. Our estimates, with no other moves or injury returns.",
+ "fit_note": "The cap counts by the day. On January 15, ${cap}M of his $9.5M cap hit would be left, so a team needs ${cap}M of room, or ${half}M if Tampa Bay keeps half. Our estimates, before any other moves.",
  "cap": {
   "hit": 9.5,
   "trade_day": "2027-01-15",
@@ -81,7 +80,7 @@
    "UTA": 3.65,
    "OTT": 2.45,
    "MIN": 1.35,
-   "WSH": -0.701,
+   "WSH": 0.125,
    "COL": 2.47,
    "DAL": 3.0,
    "NJD": 1.78,
@@ -89,7 +88,7 @@
    "FLA": 0.034,
    "LAK": 0.489
   },
-  "source": "Inside the Rink team cap pages, Dec 27 (CAR, FLA) and Dec 30 2026: projected season room, or room with LTIR relief for LTIR teams. Assumes no roster moves or activations before the trade day. Season: 194 days, Sep 29 to Apr 10."
+  "source": "Inside the Rink team cap pages, Dec 27 (CAR, FLA) and Dec 30 2026: projected season room, or room with LTIR relief for LTIR teams. Assumes no roster moves or activations before the trade day. Season: 194 days, Sep 29 to Apr 10. Washington: The Concourse, Dec 29 (0.125). Inside the Rink has it $0.7M over for the season, which two other cap sites don't."
  },
  "firsts": {
   "CAR": "Yes",

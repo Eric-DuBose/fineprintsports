@@ -15,11 +15,15 @@ TOP = F["top"]; ten = sorted((t for t in T if t != TOP), key=lambda t: -T[t]["af
 assert set(ten) == set(D["ten"]) and TOP == D["top"], (TOP, ten, D["ten"])
 
 
-def cap_out(t, share=1.):
-    """The full-season cap hit a team has to send out to fit his (share = the part Tampa Bay doesn't keep) on the trade day. The cap is charged by the day: a team not using
-    long-term injured reserve banks its unused room, so its projected season room is worth days / days left on the trade day. A team using LTIR banks nothing."""
-    c = D["cap"]; v = c["room"][t]; can_add = v * c["days"] / c["days_left"] if t not in c["ltir"] else v
-    return c["hit"] * share - can_add
+def room(t):
+    """A team's cap room on the trade day in money left to count this season, the unit his own hit is in ($9.5M x days left / days). A team not using long-term injured
+    reserve banks unused room, so its projected season room is all there to spend. A team using LTIR banks nothing: only the days left of its room count."""
+    c = D["cap"]; v = c["room"][t]; return v * c["days_left"] / c["days"] if t in c["ltir"] else v
+
+
+def short(t, share=1.):
+    """How much more room he needs than the team has that day (share = the part Tampa Bay doesn't keep), from the printed amounts so a reader's subtraction works."""
+    return round(D["cap"]["hit"] * share * D["cap"]["days_left"] / D["cap"]["days"], 1) - round(room(t), 1)
 
 
 def rates():
@@ -42,13 +46,14 @@ def power():
 
 
 R, PP, C = rates(), power(), D["cap"]; nth = lambda n: f"{n}{'th' if 10 < n % 100 < 14 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')}"
-near = lambda v: "Fits" if v <= 0 else f"${round(2 * v) / 2:g}M"   # to the nearest half million: the cap sites differ by more than a decimal
-left = C["days_left"] / C["days"]; print("left on the trade day: cap", round(C["hit"] * left, 2), {t: (round(cap_out(t), 2), round(cap_out(t, .5), 2)) for t in [TOP] + ten})
+near = lambda v: "Fits" if v < .05 else f"${v:.1f}M"
+cash = lambda v: "None" if v < .05 else f"${v:.1f}M"
+left = C["days_left"] / C["days"]; print("left on the trade day: cap", round(C["hit"] * left, 2), {t: (round(room(t), 2), round(short(t), 2), round(short(t, .5), 2)) for t in [TOP] + ten})
 rows = ""
 for i, t in enumerate([TOP] + ten):
-    rows += (f'<tr><td class="t"><i>{i or ""}</i>{team_logo("nhl", t, 40, tight=True)}<span style="color:{logo_ink.NHL[t][0]}">{rec[t]["name"]}</span>{"" if i else "<em>Cup favorite</em>"}</td><td class="g">{near(cap_out(t))}</td><td>{near(cap_out(t, .5))}</td>'
+    rows += (f'<tr><td class="t"><i>{i or ""}</i>{team_logo("nhl", t, 40, tight=True)}<span style="color:{logo_ink.NHL[t][0]}">{rec[t]["name"]}</span>{"" if i else "<em>Cup favorite</em>"}</td><td>{cash(room(t))}</td><td class="g">{near(short(t))}</td><td>{near(short(t, .5))}</td>'
              f'<td>{D["firsts"][t]}</td><td>{nth(D["prospects"][t])}</td>' + "".join(f"<td>{v:.2f}<s>{nth(k)}</s></td>" for v, k in R[t][:1]) + f"<td>{PP[t][0]:.1f}%<s>{nth(PP[t][1])}</s></td></tr>")
-fill = dict(cap=f"{C['hit'] * left:.1f}")
+fill = dict(cap=f"{C['hit'] * left:.1f}", half=f"{C['hit'] * left / 2:.1f}")
 val = "".join(f'<div class="{"us" if v[3] else ""}"><b>{v[0]}</b><u>{v[1]}</u>{v[2]}</div>' for v in D["value"])
 st = "".join(talk(h, x, **fill) for h, x in D["bottom"])
 html = f"""<!doctype html><meta charset=utf-8><style>{CSS}h1{{font-size:62px}}
@@ -57,6 +62,6 @@ html = f"""<!doctype html><meta charset=utf-8><style>{CSS}h1{{font-size:62px}}
 .fit td.g{{font-weight:800;font-size:27px;color:{INK}}}.ct p b{{font-weight:800}}.ct p{{font:500 20px/1.3 Inter;color:{INK};margin-top:6px}}.fit s{{text-decoration:none;color:{MUTE};font-weight:500;font-size:18px;display:inline-block;width:46px;text-align:left;margin-left:9px}}.t em{{font:600 17px Inter;color:{MUTE};letter-spacing:0;margin-left:10px}}.deck b{{font-weight:800;color:{RED}}}.st div{{font-size:20px}}.st b{{font-size:25px}}</style><body>{masthead_html("hockey", center=D["center"])}
 <div class="top">{team_logo("nhl", D["team"], 112, tight=True)}<div><h1 style="color:{D["color"]}">{D["title"]}</h1><div class="deck">{D["deck"]}</div></div></div>
 <div class="ct">{D["value_title"]}</div><div class="val">{val}</div>
-<div class="ct">{D["fit_title"]}<p>{D["fit_note"].format(**fill)}</p></div><table class="fit"><tr><th style="text-align:left;padding-left:0">Team</th><th>Cap to<br>clear</th><th>If Tampa Bay<br>keeps half</th><th>Has its<br>2027 first</th><th>Prospect<br>pool rank</th><th>Goals per<br>game, rank</th><th>Power play,<br>rank</th></tr>{rows}</table>
+<div class="ct">{D["fit_title"]}<p>{D["fit_note"].format(**fill)}</p></div><table class="fit"><tr><th style="text-align:left;padding-left:0">Team</th><th>Cap room<br>January&nbsp;15</th><th>Short by</th><th>Short by,<br>at&nbsp;half</th><th>Has its<br>2027 first</th><th>Prospect<br>pool&nbsp;rank</th><th>Goals per<br>game, rank</th><th>Power play,<br>rank</th></tr>{rows}</table>
 <div class="st">{st}</div></body>"""
 shoot(html, f"{A.out}/{D['slug']}-trade-market.png")

@@ -1,19 +1,19 @@
 {
  "date": "2026-12-29",
- "fetched_utc": "2026-12-29T13:16:43Z",
+ "fetched_utc": "2026-12-29T22:34:19Z",
  "source": "ESPN injury report; ESPN probable starters; NHL rosters",
  "injuries": [
+  {
+   "team": "ANA",
+   "name": "Ville Husso",
+   "status": "Out",
+   "fantasy": "OUT"
+  },
   {
    "team": "ANA",
    "name": "Troy Terry",
    "status": "Injured Reserve",
    "fantasy": "IR"
-  },
-  {
-   "team": "ANA",
-   "name": "Ville Husso",
-   "status": "Day-To-Day",
-   "fantasy": "Day-To-Day"
   },
   {
    "team": "ANA",
@@ -26,12 +26,6 @@
    "name": "Tim Washe",
    "status": "Injured Reserve",
    "fantasy": "IR"
-  },
-  {
-   "team": "BOS",
-   "name": "Jeremy Swayman",
-   "status": "Day-To-Day",
-   "fantasy": "Day-To-Day"
   },
   {
    "team": "BOS",
@@ -71,12 +65,6 @@
   },
   {
    "team": "BUF",
-   "name": "Ukko-Pekka Luukkonen",
-   "status": "Out",
-   "fantasy": "OUT"
-  },
-  {
-   "team": "BUF",
    "name": "Jason Zucker",
    "status": "Injured Reserve",
    "fantasy": "IR"
@@ -95,12 +83,6 @@
   },
   {
    "team": "CGY",
-   "name": "Zayne Parekh",
-   "status": "Day-To-Day",
-   "fantasy": "Day-To-Day"
-  },
-  {
-   "team": "CGY",
    "name": "Kevin Bahl",
    "status": "Injured Reserve",
    "fantasy": "IR"
@@ -108,14 +90,8 @@
   {
    "team": "CHI",
    "name": "Patrick Kane",
-   "status": "Day-To-Day",
-   "fantasy": "Day-To-Day"
-  },
-  {
-   "team": "CHI",
-   "name": "Teuvo Teravainen",
-   "status": "Day-To-Day",
-   "fantasy": "Day-To-Day"
+   "status": "Out",
+   "fantasy": "OUT"
   },
   {
    "team": "CHI",
@@ -137,12 +113,6 @@
   },
   {
    "team": "COL",
-   "name": "Josh Manson",
-   "status": "Injured Reserve",
-   "fantasy": "IR-LT"
-  },
-  {
-   "team": "COL",
    "name": "Mackenzie Blackwood",
    "status": "Out",
    "fantasy": "OUT"
@@ -152,12 +122,6 @@
    "name": "Trent Miner",
    "status": "Out",
    "fantasy": "OUT"
-  },
-  {
-   "team": "CBJ",
-   "name": "Adam Fantilli",
-   "status": "Day-To-Day",
-   "fantasy": "Day-To-Day"
   },
   {
    "team": "CBJ",
@@ -203,15 +167,15 @@
   },
   {
    "team": "DET",
-   "name": "Michael Brandsegg-Nygard",
-   "status": "Day-To-Day",
-   "fantasy": "Day-To-Day"
+   "name": "Viktor Arvidsson",
+   "status": "Injured Reserve",
+   "fantasy": "IR"
   },
   {
    "team": "DET",
-   "name": "Viktor Arvidsson",
-   "status": "Out",
-   "fantasy": "OUT"
+   "name": "Michael Brandsegg-Nygard",
+   "status": "Day-To-Day",
+   "fantasy": "Day-To-Day"
   },
   {
    "team": "DET",
@@ -228,8 +192,8 @@
   {
    "team": "EDM",
    "name": "Shakir Mukhamadullin",
-   "status": "Out",
-   "fantasy": "OUT"
+   "status": "Day-To-Day",
+   "fantasy": "Day-To-Day"
   },
   {
    "team": "EDM",
@@ -287,6 +251,12 @@
   },
   {
    "team": "MTL",
+   "name": "Ivan Demidov",
+   "status": "Out",
+   "fantasy": "OUT"
+  },
+  {
+   "team": "MTL",
    "name": "Dylan Larkin",
    "status": "Injured Reserve",
    "fantasy": "IR-LT"
@@ -299,45 +269,33 @@
   },
   {
    "team": "MTL",
-   "name": "Ivan Demidov",
-   "status": "Out",
-   "fantasy": "OUT"
-  },
-  {
-   "team": "MTL",
    "name": "Kaiden Guhle",
    "status": "Injured Reserve",
    "fantasy": "IR"
   },
   {
    "team": "NSH",
+   "name": "Mavrik Bourque",
+   "status": "Injured Reserve",
+   "fantasy": "IR"
+  },
+  {
+   "team": "NSH",
    "name": "Ross Colton",
-   "status": "Out",
-   "fantasy": "OUT"
+   "status": "Day-To-Day",
+   "fantasy": "Day-To-Day"
   },
   {
    "team": "NJD",
-   "name": "Cody Glass",
-   "status": "Day-To-Day",
-   "fantasy": "Day-To-Day"
+   "name": "Luke Hughes",
+   "status": "Out",
+   "fantasy": "OUT"
   },
   {
    "team": "NJD",
    "name": "Brett Pesce",
    "status": "Injured Reserve",
    "fantasy": "IR-LT"
-  },
-  {
-   "team": "NJD",
-   "name": "Johnathan Kovacevic",
-   "status": "Injured Reserve",
-   "fantasy": "IR-LT"
-  },
-  {
-   "team": "NYI",
-   "name": "Ilya Sorokin",
-   "status": "Day-To-Day",
-   "fantasy": "Day-To-Day"
   },
   {
    "team": "NYI",
@@ -350,12 +308,6 @@
    "name": "Mitchell Chaffee",
    "status": "Out",
    "fantasy": "OUT"
-  },
-  {
-   "team": "NYI",
-   "name": "Ryan Pulock",
-   "status": "Injured Reserve",
-   "fantasy": "IR"
   },
   {
    "team": "NYI",
@@ -467,27 +419,21 @@
   },
   {
    "team": "PIT",
-   "name": "Trevor van Riemsdyk",
-   "status": "Injured Reserve",
-   "fantasy": "IR"
-  },
-  {
-   "team": "PIT",
    "name": "Ryan Graves",
    "status": "Injured Reserve",
    "fantasy": "IR"
   },
   {
    "team": "SJS",
-   "name": "Zack Ostapchuk",
-   "status": "Injured Reserve",
-   "fantasy": "IR"
+   "name": "Michael Misa",
+   "status": "Day-To-Day",
+   "fantasy": "Day-To-Day"
   },
   {
    "team": "SJS",
-   "name": "Michael Misa",
-   "status": "Out",
-   "fantasy": "OUT"
+   "name": "Zack Ostapchuk",
+   "status": "Injured Reserve",
+   "fantasy": "IR"
   },
   {
    "team": "SJS",
@@ -498,12 +444,6 @@
   {
    "team": "SEA",
    "name": "Ryker Evans",
-   "status": "Injured Reserve",
-   "fantasy": "IR"
-  },
-  {
-   "team": "SEA",
-   "name": "Mackie Samoskevich",
    "status": "Injured Reserve",
    "fantasy": "IR"
   },
@@ -527,31 +467,31 @@
   },
   {
    "team": "TBL",
+   "name": "Sam O'Reilly",
+   "status": "Injured Reserve",
+   "fantasy": "IR"
+  },
+  {
+   "team": "TBL",
+   "name": "Yanni Gourde",
+   "status": "Injured Reserve",
+   "fantasy": "IR"
+  },
+  {
+   "team": "TBL",
    "name": "Charle-Edouard D'Astous",
    "status": "Out",
    "fantasy": "OUT"
   },
   {
    "team": "TBL",
-   "name": "Jake Guentzel",
-   "status": "Out",
-   "fantasy": "OUT"
-  },
-  {
-   "team": "TBL",
-   "name": "Sam O'Reilly",
-   "status": "Out",
-   "fantasy": "OUT"
-  },
-  {
-   "team": "TBL",
    "name": "Brandon Hagel",
-   "status": "Out",
-   "fantasy": "OUT"
+   "status": "Day-To-Day",
+   "fantasy": "Day-To-Day"
   },
   {
    "team": "TBL",
-   "name": "Yanni Gourde",
+   "name": "Jake Guentzel",
    "status": "Out",
    "fantasy": "OUT"
   },
@@ -618,8 +558,8 @@
   {
    "team": "VAN",
    "name": "Arshdeep Bains",
-   "status": "Out",
-   "fantasy": "OUT"
+   "status": "Day-To-Day",
+   "fantasy": "Day-To-Day"
   },
   {
    "team": "VAN",
@@ -672,14 +612,14 @@
   {
    "team": "VGK",
    "name": "Rasmus Andersson",
-   "status": "Out",
-   "fantasy": "OUT"
+   "status": "Day-To-Day",
+   "fantasy": "Day-To-Day"
   },
   {
    "team": "VGK",
    "name": "Victor Olofsson",
-   "status": "Out",
-   "fantasy": "OUT"
+   "status": "Day-To-Day",
+   "fantasy": "Day-To-Day"
   },
   {
    "team": "VGK",
@@ -690,18 +630,12 @@
   {
    "team": "WSH",
    "name": "Jordan Kyrou",
-   "status": "Out",
-   "fantasy": "OUT"
+   "status": "Day-To-Day",
+   "fantasy": "Day-To-Day"
   },
   {
    "team": "WSH",
    "name": "Boone Jenner",
-   "status": "Injured Reserve",
-   "fantasy": "IR"
-  },
-  {
-   "team": "WPG",
-   "name": "Nico Daws",
    "status": "Injured Reserve",
    "fantasy": "IR"
   },
@@ -873,7 +807,6 @@
    8482165,
    8482445,
    8482679,
-   8482747,
    8483495,
    8483609,
    8484154,
@@ -985,6 +918,7 @@
    8482171,
    8482762,
    8482802,
+   8483459,
    8483464,
    8483679,
    8484160,
@@ -1094,7 +1028,6 @@
    8482122,
    8482641,
    8482661,
-   8483478,
    8483525,
    8483766,
    8485702
@@ -1121,8 +1054,10 @@
    8483424,
    8483457,
    8483515,
+   8483686,
    8484170,
    8484220,
+   8484403,
    8484984
   ],
   "NJD": [
@@ -1174,6 +1109,7 @@
    8482482,
    8483513,
    8483524,
+   8483696,
    8486189
   ],
   "NYI": [
@@ -1299,7 +1235,6 @@
    8478438,
    8479398,
    8480980,
-   8481019,
    8481056,
    8481481,
    8481527,
@@ -1314,7 +1249,6 @@
    8483565,
    8483703,
    8483833,
-   8485019,
    8485351,
    8485414
   ],
@@ -1414,14 +1348,17 @@
    8479705,
    8480426,
    8480995,
+   8481592,
    8481624,
    8481719,
+   8481720,
    8482201,
    8482518,
    8482655,
    8482929,
    8483447,
    8483710,
+   8483752,
    8484770
   ],
   "TOR": [
@@ -1560,7 +1497,6 @@
    8482459,
    8482765,
    8483510,
-   8483711,
    8486025
   ],
   "WSH": [
@@ -1592,40 +1528,40 @@
  },
  "goalies": {
   "MTL": {
-   "name": "Jacob Fowler",
-   "confirmed": false
+   "name": "Jakub Dobes",
+   "confirmed": true
   },
   "CBJ": {
    "name": "Jet Greaves",
-   "confirmed": false
+   "confirmed": true
   },
   "OTT": {
    "name": "Linus Ullmark",
-   "confirmed": false
+   "confirmed": true
   },
   "DAL": {
    "name": "Jake Oettinger",
-   "confirmed": false
+   "confirmed": true
   },
   "TBL": {
    "name": "Dennis Hildeby",
-   "confirmed": false
+   "confirmed": true
   },
   "NSH": {
    "name": "Juuse Saros",
    "confirmed": false
   },
   "NYR": {
-   "name": "Joonas Korpisalo",
-   "confirmed": false
+   "name": "Dylan Garand",
+   "confirmed": true
   },
   "DET": {
    "name": "Daniil Tarasov",
    "confirmed": false
   },
   "PIT": {
-   "name": "Arturs Silovs",
-   "confirmed": false
+   "name": "Sergei Murashov",
+   "confirmed": true
   },
   "CAR": {
    "name": "Brandon Bussi",
@@ -1641,7 +1577,7 @@
   },
   "CGY": {
    "name": "Dustin Wolf",
-   "confirmed": false
+   "confirmed": true
   },
   "SJS": {
    "name": "Eric Comrie",
@@ -1649,7 +1585,7 @@
   },
   "COL": {
    "name": "Scott Wedgewood",
-   "confirmed": false
+   "confirmed": true
   },
   "STL": {
    "name": "Joel Hofer",
@@ -1657,11 +1593,11 @@
   },
   "UTA": {
    "name": "Karel Vejmelka",
-   "confirmed": false
+   "confirmed": true
   },
   "NJD": {
    "name": "Connor Hellebuyck",
-   "confirmed": false
+   "confirmed": true
   },
   "SEA": {
    "name": "Philipp Grubauer",
@@ -1669,11 +1605,11 @@
   },
   "PHI": {
    "name": "Dan Vladar",
-   "confirmed": false
+   "confirmed": true
   },
   "ANA": {
    "name": "Lukas Dostal",
-   "confirmed": false
+   "confirmed": true
   },
   "TOR": {
    "name": "Anthony Stolarz",
@@ -1815,7 +1751,6 @@
   },
   "WPG": {
    "8482076": "Nico Daws",
-   "8483711": "Domenic DiVincentiis",
    "8479973": "Stuart Skinner"
   },
   "WSH": {

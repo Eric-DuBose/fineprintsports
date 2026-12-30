@@ -1,0 +1,28 @@
+{
+  "x": "https://x.com/i/status/2138004883089588247",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5thlvqed42l",
+  "updated_at": "2026-12-29T20:11:03.365899+00:00",
+  "copy_editor": {
+    "verdict": "PASS",
+    "problems": [],
+    "before": "Model vs Eric: The Scorecard, Week 16\n\nThe model picked more winners, 12-4 to my 10-6. I did better against the spread, 6-8-2 to its 4-8.\n\nWhose picks would you take in Week 17?\n\n#FinePrintSports #NFL",
+    "after": "Model vs Eric: The Scorecard, Week 16\n\nThe model picked more winners, 12-4 to my 10-6. I did better against the spread, 6-8-2 to its 4-8.\n\nWhose picks would you take in Week 17?\n\n#FinePrintSports #NFL",
+    "model": "claude-sonnet-5-6"
+  },
+  "signoff": {
+    "editor_in_chief": "signed",
+    "at": "2026-12-29T20:10:58+00:00",
+    "reviews": {
+      "league check": {
+        "verdict": "pass",
+        "note": "nfl-recap against ESPN's feed"
+      },
+      "copy editor": {
+        "verdict": "pass"
+      },
+      "copy check": {
+        "verdict": "pass"
+      }
+    }
+  }
+}

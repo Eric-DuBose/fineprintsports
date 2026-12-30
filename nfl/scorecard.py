@@ -76,9 +76,9 @@ footer{{font-size:14.5px;line-height:1.4;display:flex;justify-content:space-betw
 <div class=top>{box('Picking winners',su['m'][2],su['e'][2],v(su['m']),v(su['e']))}{box('Against the spread',at['m'][2],at['e'][2],v(at['m']),v(at['e']))}{box('Winners, full season','%d-%d'%mall,'%d-%d'%eall,v(mall),v(eall),(pc(*mall),pc(*eall)))}</div>
 <table><thead><tr class=g><th colspan=2>Final Scores</th><th class=b colspan=3>Model Pick</th><th class=b colspan=3>Eric's Pick</th></tr>
 <tr><th></th><th class=ln>Line</th><th class=b></th><th class=c>Winner</th><th class=c>Spread</th><th class=b></th><th class=c>Winner</th><th class=c>Spread</th></tr></thead><tbody>{rows}</tbody></table>
-<div class=key><span>{light('W')}Hit</span><span>{light('L')}Missed</span><span>{light('')}No result: a tie, or a pick equal to the line</span></div>
+<div class=key><span>{light('W')}Hit</span><span>{light('L')}Missed</span><span>{light('')}No result: a tie (the third number), or a pick equal to the line (not counted)</span></div>
 <footer><span>Line = closing spread. Spread is graded on each predicted score.<br>Weeks 1 to {TRACKED-1}: model {mpr[0]}-{mpr[1]} ({pc(*mpr)}), with Weeks 1 to 13 replayed.</span><span style="text-align:right">Data and lines: nflverse<br>Gamble responsibly. 21+.</span></footer>"""
 h=pathlib.Path(out).with_suffix('.html');h.write_text(page)
 fit.shot(h,out,1080,1350,'body')   # never saves a page that runs off the bottom
 print(json.dumps({"week":wk,"games":len(X),"model":{"winners":su['m'][2],"spread":at['m'][2],"season":"%d-%d"%mall,"season_pct":pc(*mall)},
-                  "eric":{"winners":su['e'][2],"spread":at['e'][2],"season":"%d-%d"%eall,"season_pct":pc(*eall)}}))
+                  "eric":{"winners":su['e'][2],"spread":at['e'][2],"season":"%d-%d"%eall,"season_pct":pc(*eall)}, "no_side":{"model":tot['m']['ats'].count(None),"eric":tot['e']['ats'].count(None)}}))

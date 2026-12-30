@@ -1,0 +1,46 @@
+{
+  "bluesky": [
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5tozxqjlb2d"
+  ],
+  "bsky_refs": [
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n5tozxqjlb2d",
+      "cid": "bafyreihwuo6biotlzlw2hcjoong7gcinw5hncsnevfse4z4b7wpmq6ct4m"
+    }
+  ],
+  "bluesky_done": true,
+  "updated_at": "2026-12-29T22:24:11.612787+00:00",
+  "copy_editor": [
+    {
+      "verdict": "PASS",
+      "problems": [],
+      "before": "Golden Knights at Blackhawks, 8 PM ET at United Center. Vegas is winless in 3 and has 11 losses in overtime or shootouts. It's still 21 points ahead of Chicago.\n#VegasBorn #Blackhawks #NHL",
+      "after": "Golden Knights at Blackhawks, 8 PM ET at United Center. Vegas is winless in 3 and has 11 losses in overtime or shootouts. It's still 21 points ahead of Chicago.\n#VegasBorn #Blackhawks #NHL",
+      "model": "claude-sonnet-5-6"
+    }
+  ],
+  "signoff": {
+    "editor_in_chief": "signed",
+    "at": "2026-12-29T22:24:07+00:00",
+    "reviews": {
+      "graphic check": {
+        "verdict": "pass",
+        "note": "goalie card and words name the goalies the win chance assumes"
+      },
+      "league check": {
+        "verdict": "pass",
+        "note": "nhl-preview against ESPN's feed"
+      },
+      "copy editor": {
+        "verdict": "pass"
+      },
+      "copy check": {
+        "verdict": "pass"
+      }
+    }
+  },
+  "starters": {
+    "VGK": "Adin Hill",
+    "CHI": "Spencer Knight"
+  }
+}

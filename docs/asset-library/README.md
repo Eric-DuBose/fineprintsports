@@ -128,6 +128,7 @@ written from it by `python scripts/assets.py readme`, so don't edit the tables b
 | G-108 | NFL Playoff Picture after Sunday card | NFL | on call | NFL Desk Editor | `visual/phone/nfl_week_end.py` |  |
 | G-109 | NHL In-Progress vs. Last Game | NHL | on call | NHL Desk Editor | `nhl/lookin/story.py` |  |
 | G-110 | NFL Playoff Race in four images | NFL | on call | NFL Desk Editor | `nfl/playoff_race.py` |  |
+| G-111 | NBA trade card | NBA | live | NBA Desk Editor | `nba/trades/card.py` |  |
 
 ## Videos
 

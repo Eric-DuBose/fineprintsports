@@ -1,0 +1,71 @@
+{
+ "game_id": 2026020631,
+ "date": "2026-12-29",
+ "game": "VGK@CHI",
+ "platforms": [
+  "bluesky"
+ ],
+ "start_utc": "2026-12-30 01:00:00+00:00",
+ "gotn": false,
+ "posts": [
+  {
+   "png": "out/preview/2026-12-29_VGK_at_CHI/cards/pick_1.png",
+   "alt": "Vegas 20-9-11 at Chicago 14-21-2. Modeled winner: Vegas, 57.3%. Most likely finals: Vegas 3-2 (6.2%), Chicago 3-2 (5.8%), Vegas 4-1 (5.5%). Grid of every final score per 100 simulated games.",
+   "text": "Golden Knights at Blackhawks, 8 PM ET at United Center. Vegas is winless in 3 and has 11 losses in overtime or shootouts. It's still 21 points ahead of Chicago.\n#VegasBorn #Blackhawks #NHL",
+   "text_bsky": "Golden Knights at Blackhawks, 8 PM ET at United Center. Vegas is winless in 3 and has 11 losses in overtime or shootouts. It's still 21 points ahead of Chicago.\n#VegasBorn #Blackhawks #NHL",
+   "more": [
+    [
+     "out/preview/2026-12-29_VGK_at_CHI/cards/little_1.png",
+     "This season, Vegas then Chicago, with league rank. Record in OT and shootouts: 3-0-11 (30th), 3-0-2 (10th); Time spent trailing: 28% (8th), 45% (29th); Record trailing after 2: 1-9-4 (12th), 1-17-0 (31st); 1st-period goal margin: +5 (9th), -15 (30th); 3rd-period goal margin: +13 (4th), -9 (23rd); Net power plays drawn: +24 (2nd), -8 (24th); Shorthanded goals: 7 (1st), 1 (22nd); Record scoring first: 13-1-4 (9th), 8-8-2 (28th)."
+    ],
+    [
+     "out/preview/2026-12-29_VGK_at_CHI/cards/ladder_1.png",
+     "League rank of 32, Vegas then Chicago. Shots: 52.1% (10th), 45.3% (30th); Chances: 52.6% (9th), 43.6% (31st); Best chances: 54.9% (6th), 44.5% (30th); Goals: 49.7% (18th), 38.4% (31st); Power play: 30.3% (2nd), 21.0% (20th); Penalty kill: 78.3% (13th), 80.7% (9th); Goals saved: +2.5 (14th), -7.0 (26th)."
+    ],
+    [
+     "out/preview/2026-12-29_VGK_at_CHI/cards/goalies_1.png",
+     "The goalies. Expected starters, not confirmed. Adin Hill, Vegas: save percentage 0.902, +5.4 goals saved vs. expected (18th of 65), +3.8 over the last 10 games. Spencer Knight, Chicago: save percentage 0.886, -4.4 goals saved vs. expected (51st of 65), -2.4 over the last 10 games."
+    ]
+   ]
+  }
+ ],
+ "built_utc": "2026-12-29T22:23:01.673244+00:00",
+ "status": "auto",
+ "needs_review": [],
+ "facts": {
+  "pick": "VGK 57%",
+  "finals": [
+   "2-3 6.2%",
+   "3-2 5.8%",
+   "1-4 5.5%"
+  ],
+  "model": "v3.2"
+ },
+ "copy": {
+  "day": "Tue Dec 29",
+  "when": "Tonight · 8:00 PM ET · Chicago · ESPN+",
+  "headline_card": "Vegas is 3-11 in overtime and shootouts",
+  "v2_pick_line": "Its last 2 games ended that way, and Vegas is winless in 3. It's still 21 points ahead of Chicago in the standings.",
+  "little_keys": [
+   "past_reg",
+   "trail_pct",
+   "trailed_after_2",
+   "p1_diff",
+   "p3_diff",
+   "pen_diff",
+   "shg_for",
+   "win_scoring_first"
+  ],
+  "v2_little_title": "Chicago has trailed 45% of the time",
+  "v2_little_line": "Vegas has trailed 28% of the time. Chicago is 1-17-0 when behind after 2 periods, 31st in the league.",
+  "v2_ladder_title": "Vegas' No. 2 power play meets Chicago's kill",
+  "v2_ladder_line": "Vegas scores on 30.3% of its power plays, and Chicago's kill ranks 9th. At 5-on-5, Chicago is 31st in share of chances and goals.",
+  "v2_goalies_title": "Hill has saved 5.4 more goals than average",
+  "post": {
+   "text": "Golden Knights at Blackhawks, 8 PM ET at United Center. Vegas is winless in 3 and has 11 losses in overtime or shootouts. It's still 21 points ahead of Chicago.",
+   "text_bsky": "Golden Knights at Blackhawks, 8 PM ET at United Center. Vegas is winless in 3 and has 11 losses in overtime or shootouts. It's still 21 points ahead of Chicago."
+  },
+  "hashtags": "#VegasBorn #Blackhawks",
+  "written_by": "claude-sonnet-5-6"
+ }
+}

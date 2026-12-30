@@ -1,0 +1,36 @@
+{
+  "x": "https://x.com/i/status/2137943912803098778",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5t22pgu2q2j",
+  "updated_at": "2026-12-29T16:08:47.769602+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "\"10-0 over its last 10\" repeats what the 12-game winning streak already says. Cut it and added San Antonio's 28-6 record from the facts.",
+      "Alt text doesn't match the graphic (not editable here, for the writer): it lists win percentage, games back, points for and against, differential and margin-based wins, which aren't shown. It also says play-in seeds are shaded gold and teams outside are gray, but the image uses lines for the play-in and shades only the teams that are out. \"Boston lead\" and \"San Antonio lead\" should be \"leads\".",
+      "Graphic footer (not a hold, for the writer): \"top 6 are in\" and \"Shaded: out\" read as settled in December. Positioning wording would be better."
+    ],
+    "before": "NBA standings through Dec 28\n\nBoston has won 12 straight and is 10-0 over its last 10, the hottest team in the league. San Antonio leads the West.\n\n#FinePrintSports #NBA #DifferentHere #PorVida",
+    "after": "NBA standings through Dec 28\n\nBoston has won 12 straight and is the hottest team in the league. San Antonio leads the West at 28-6.\n\n#FinePrintSports #NBA #DifferentHere #PorVida",
+    "model": "claude-sonnet-5-6"
+  },
+  "signoff": {
+    "editor_in_chief": "signed",
+    "at": "2026-12-29T16:08:40+00:00",
+    "reviews": {
+      "league check": {
+        "verdict": "pass",
+        "note": "nba-standings against ESPN's feed"
+      },
+      "copy editor": {
+        "verdict": "fix"
+      },
+      "copy check": {
+        "verdict": "pass"
+      },
+      "claim check": {
+        "verdict": "pass",
+        "note": "{\"tables\": \"read\", \"cut\": [\"Boston has won 12 straight and is the hottest team in the league.\"], \"went out as\": \"NBA standings through Dec 28\\n\\nThe Celtics (24-8) lead the East and the Spurs (28-6) lead the West. The Celtics (24-8) have won 12 straight, the best run in the league right now.\\n\\n#Fin"
+      }
+    }
+  }
+}

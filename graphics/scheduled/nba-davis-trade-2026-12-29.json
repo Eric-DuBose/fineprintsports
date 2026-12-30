@@ -1,0 +1,36 @@
+{
+ "at": "2026-12-29T20:55:00-05:00",
+ "png": "nba-davis-trade-2026-12-29.png",
+ "text": "Our model moves the Warriors from 10th to 8th in the West because Anthony Davis takes Draymond Green's minutes. Davis averages 24.2 points and 11.3 rebounds. Green averaged 4.3 and 4.5.\n\nIs this enough to get Curry one more title run?\n\n#NBA #DubNation",
+ "league_tags": [
+  "NBA",
+  "DubNation",
+  "ForTheDistrict"
+ ],
+ "headline": "Why Davis moves the Warriors up to 8th in the West",
+ "alt": "The Fine Print: Why Davis moves the Warriors up to 8th in the West. They were 10th in our model. He takes Draymond Green's minutes. Anthony Davis this season: 34.6 minutes (13th in the NBA), 24.2 points (15th), 11.3 rebounds (5th), 2.4 assists (108th), 1.6 blocks (5th). Draymond Green: 25.9 minutes (118th), 4.3 points (249th), 4.5 rebounds (99th), 5.7 assists (24th), 0.7 blocks (62nd). Our model rates Davis 5.6 points better than Green per 48 minutes and adds 4 projected wins, from 39-43 to 43-39. It misses much of Green's defense. Moses Moody and Kristaps Porzingis, also dealt per ESPN, haven't played this season. Through Dec. 28, without Jimmy Butler.",
+ "facts": {
+  "trade": "Reported by ESPN (Shams Charania) and AP on Dec 29 2026, not announced by the teams yet. Warriors get Anthony Davis; Wizards get Draymond Green, Moses Moody, Kristaps Porzingis and an unprotected 2032 first-round pick.",
+  "model_rank_west": {
+   "before": 10,
+   "after": 8
+  },
+  "projected_record": {
+   "before": "39-43",
+   "after": "43-39"
+  },
+  "davis": "Through Dec 28: 34.6 min, 24.2 pts, 11.3 reb, 2.4 ast, 1.6 blk in 27 games",
+  "note": "The model rank is team strength at full health, not the standings. Closing question is Eric's own.",
+  "green": "Through Dec 28: 25.9 min, 4.3 pts, 4.5 reb, 5.7 ast, 0.7 blk in 24 games",
+  "why": "In the model Davis takes all of Green's minutes. It rates Davis 5.6 points better per 48 minutes, from box scores."
+ },
+ "league": {
+  "sport": "nba",
+  "rows": {
+   "GSW": "16-17"
+  },
+  "seeds": {
+   "GSW": 11
+  }
+ }
+}

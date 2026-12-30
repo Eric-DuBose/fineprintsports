@@ -1,0 +1,50 @@
+{
+  "x": [
+    "https://x.com/i/status/2138027246187065640"
+  ],
+  "x_done": true,
+  "bluesky": [
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5tmktrxua2v"
+  ],
+  "bsky_refs": [
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n5tmktrxua2v",
+      "cid": "bafyreifajfrqucfewapsf7kyiuphk5qohqixo4djebyikc4inlm3cq3qlq"
+    }
+  ],
+  "bluesky_done": true,
+  "updated_at": "2026-12-29T21:39:56.517106+00:00",
+  "copy_editor": [
+    {
+      "verdict": "PASS",
+      "problems": [],
+      "before": "Hurricanes at Penguins, 7:00 PM ET in Pittsburgh. Carolina won 8-2 when they met Saturday. The Penguins have scored first as often as the Hurricanes, but they've lost 15 games they led.\n#CarolinaCulture #LetsGoPens #NHL",
+      "after": "Hurricanes at Penguins, 7:00 PM ET in Pittsburgh. Carolina won 8-2 when they met Saturday. The Penguins have scored first as often as the Hurricanes, but they've lost 15 games they led.\n#CarolinaCulture #LetsGoPens #NHL",
+      "model": "claude-sonnet-5-6"
+    }
+  ],
+  "signoff": {
+    "editor_in_chief": "signed",
+    "at": "2026-12-29T21:39:47+00:00",
+    "reviews": {
+      "graphic check": {
+        "verdict": "pass",
+        "note": "goalie card and words name the goalies the win chance assumes"
+      },
+      "league check": {
+        "verdict": "pass",
+        "note": "nhl-preview against ESPN's feed"
+      },
+      "copy editor": {
+        "verdict": "pass"
+      },
+      "copy check": {
+        "verdict": "pass"
+      }
+    }
+  },
+  "starters": {
+    "CAR": "Brandon Bussi",
+    "PIT": "Sergei Murashov"
+  }
+}

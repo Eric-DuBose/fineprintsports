@@ -24,7 +24,7 @@
   "list": "His contract has a 10-team trade list; the teams aren't public.",
   "cap": "Cap space in full-season cap hits, PuckPedia, Dec 30 2026 (owner's screenshot). January 15 = projected space x 194 / 86 days left. Teams on long-term injured reserve don't build space. He needs $9.5M.",
   "contract": "$9.5M average on 8 years, ends this season. $15M offer: Pierre LeBrun. $20M ask: Chris Johnston.",
-  "picked": "Our season simulation, 45,000 seasons per team: the 10 teams with the highest Cup chances with him on the roster. No odds are printed.",
+  "picked": "Tested on all 31 other teams, then 45,000 simulated seasons for each top contender: the 10 with the highest Cup chances with him, in the spot of the 12th-best forward. No odds are printed.",
   "firsts": "Pro Sports Transactions (Dec 24 2026), Inside the Rink (Nov 27) and Wikipedia agree. COL's went to Toronto and VGK's to New Jersey (both top-10 protected), FLA's to Chicago.",
   "prospects": "Elite Prospects, 2026-27 organization ranking, out by Nov 12 2026",
   "power_play": "League feed as published by Squawka through Dec 28 2026, plus the league's box scores for the 11 games of Dec 29"

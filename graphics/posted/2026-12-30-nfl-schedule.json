@@ -1,0 +1,35 @@
+{
+  "x": "https://x.com/i/status/2138292089884467503",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5vheonic72v",
+  "updated_at": "2026-12-30T15:12:21.125461+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "\"7 of 16 games within a field goal\" doesn't match the score picks on the cards: 9 games are decided by 3 points or fewer. Replaced it with the division stakes and the Bears' win chance, both shown on the first card.",
+      "For the writer: the alt text lists records and seeds, market lines and Eric's score pick for the games, but the two picks cards don't show them. The alt text should be checked against the final images.",
+      "rewrite rejected: number 58 not in the caption, facts or alt text",
+      "\"Our model has 7 of 16 games within a field goal\" doesn't match the graphic, which shows 9 score picks decided by 3 points or fewer. Cut it, and check how games_inside_field_goal is counted.",
+      "The new story avoids the rounded 58% that the code check rejected and uses the 3-point Bears line printed on the graphic.",
+      "The alt text mentions records and seeds for all games, market lines and The Eric Equation, which the attached cards don't show for every game. The writer should check the alt text."
+    ],
+    "before": "NFL Week 17: our picks and final scores\n\nThe Lions and Bears are both 12-3, and they meet Sunday in Chicago in the week's biggest game for the playoff race. Our model has 7 of 16 games within a field goal.\n\n#FinePrintSports #NFL #OnePride #DaBears",
+    "after": "NFL Week 17: our picks and final scores\n\nThe Lions and Bears are both 12-3 and play Sunday in Chicago with the division on the line. Our model favors the Bears by a field goal.\n\n#FinePrintSports #NFL #OnePride #DaBears",
+    "model": "claude-sonnet-5-6"
+  },
+  "signoff": {
+    "editor_in_chief": "signed",
+    "at": "2026-12-30T15:12:10+00:00",
+    "reviews": {
+      "league check": {
+        "verdict": "pass",
+        "note": "nfl-schedule against ESPN's feed"
+      },
+      "copy editor": {
+        "verdict": "fix"
+      },
+      "copy check": {
+        "verdict": "pass"
+      }
+    }
+  }
+}

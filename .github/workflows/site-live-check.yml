@@ -1,0 +1,50 @@
+# Checks the website's live NHL pages against our recap code on the NHL's real feed (site/scripts/live_check.py). The cloud workspace
+# can't reach the NHL, so this is the one-command check after a night of games:
+#   gh api -X POST repos/Eric-DuBose/fineprintsports/actions/workflows/site-live-check.yml/dispatches -f ref=main -f 'inputs[games]=yesterday'
+# Posts nothing, deploys nothing, keeps no NHL file. The results are in the run's log.
+name: Live page check
+
+on:
+  workflow_dispatch:
+    inputs:
+      games:
+        description: 'Game ids, "yesterday", "today", a date, or "live"'
+        default: yesterday
+      watch:
+        description: Minutes to follow games in progress (0 = one look)
+        default: "0"
+  pull_request:
+    paths: ["site/public/app/nhl-live-*.js", "site/scripts/live*", "site/scripts/export/nhl_live.py", ".github/workflows/site-live-check.yml"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-live-check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Today's date (model cache key)
+        id: d
+        run: echo "day=$(TZ=America/New_York date +%F)" >> "$GITHUB_OUTPUT"
+      - name: House xG model, fit once a day (shared with the NHL live look-in)
+        uses: actions/cache@v4
+        with:
+          path: nhl/game/data/xg_model.pkl
+          key: fp-xg-${{ steps.d.outputs.day }}-${{ hashFiles('nhl/game/xg.py') }}
+      - run: pip install -q pandas==2.2.3 numpy==2.1.3 scikit-learn==1.5.2 pillow==11.0.0
+      - name: The page's numbers against the recap code's
+        env:
+          GAMES: ${{ inputs.games || 'live yesterday' }}
+          WATCH: ${{ inputs.watch || '4' }}
+          OMP_NUM_THREADS: 1
+        run: python3 -u site/scripts/live_check.py $GAMES --fields --watch "$WATCH"

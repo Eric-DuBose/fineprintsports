@@ -29,6 +29,10 @@ const previewDrafts = (raw as { previewDrafts?: boolean }).previewDrafts;
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/brand/icon-180.png" />
+    {/* the site's lock is a cookie, and browsers leave cookies off a manifest request unless told otherwise */}
+    <link rel="manifest" href="/site.webmanifest" crossorigin="use-credentials" />
+    <meta name="apple-mobile-web-app-title" content="Fine Print" />
     <link rel="alternate" type="application/rss+xml" title={SITE.name} href="/rss.xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta name="theme-color" content="#1A1612" />

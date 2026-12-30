@@ -133,7 +133,7 @@ def card(F, E, head, deck):
             f'<div class="key">{dash(l)}{dash(r)}</div>'
             f'<table><colgroup><col style="width:152px">{"<col>" * 4}</colgroup><tr class="tm"><td>{"Full game" if final else "So far"}</td><td colspan="2">All situations</td><td colspan="2" class="sp">5v5</td></tr>'
             f'<tr><th></th>{heads("")}{heads("sp")}</tr>{rows}</table>')
-    eyebrow = "Final" if final else {1: "After one", 2: "After two"}.get(per, "Live") if over else "Live"
+    eyebrow = "Final" if final else {1: "After one", 2: "After two", 3: "After three"}.get(per, "Live") if over else "Live"
     return shell("hockey", body, eyebrow=eyebrow, source="Data: NHL. Fine Print model.", size=SIZE, css=CSS), N
 
 

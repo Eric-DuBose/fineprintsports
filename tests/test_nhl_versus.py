@@ -59,3 +59,12 @@ def test_every_matchup_gets_two_lines_from_the_teams_own_logos():
         x, y = v.line_colors(a, b)
         assert not v.TC.clash(x, y), (a, b)
         if {a, b} != {"TBL", "TOR"}: assert x.upper() in own(a) and y.upper() in own(b), (a, b)      # both logos are only navy and white
+
+
+def test_a_missing_shift_report_does_not_break_the_5v5_rate():
+    F, E = game()
+    E["events"] = [event(300, "CAR", "hit"), event(420, "CAR", "hit", "1451"), event(600, None, "stoppage")]
+    assert v.five_time(F, E["events"]) == 500      # the shift report's own number, when there is one
+    F["teams"]["PIT"]["toi5"] = 0
+    assert v.five_time(F, E["events"]) == 480
+    assert v.numbers(F, E, 600)["5v5"]["PIT"]["sog60"] == pytest.approx(7.5)

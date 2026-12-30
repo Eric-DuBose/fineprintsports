@@ -56,10 +56,10 @@ def why(gid, pbp, js, m):
     ev = pd.DataFrame(list(fetch_pbp.rows(gid, xg.season_of(gid), pbp)), columns=fetch_pbp.COLS)
     for c in ("x", "y", "team_id", "p1", "p2", "goalie_id", "situation"): ev[c] = pd.to_numeric(ev[c], errors="coerce")
     q = xg.features(ev); q["xg"] = xg.predict(m, q); page_ = {i: (x, f) for i, x, f in js["inputs"]}; out = []
-    for r in q.itertuples():
+    for _, r in q.iterrows():
         x, f = page_.pop(r.idx, (None, {}))
         if x is None or abs(x - r.xg) > 1e-6:
-            off = {k: (f.get(k), float(getattr(r, k))) for k in xg.FEATS if x is not None and abs((f.get(k) if f.get(k) is not None else 1e9) - float(getattr(r, k))) > 0}
+            off = {k: (f.get(k), float(r[k])) for k in xg.FEATS if x is not None and abs((f.get(k) if f.get(k) is not None else 1e9) - float(r[k])) > 0}
             e = pbp["plays"][r.idx]; out.append(f"shot {r.idx} (P{r.period} {r.sec}s) page {x}, recap {r.xg}; inputs that differ: {off or 'none'}; at {r.x},{r.y}, side {e.get('homeTeamDefendingSide')}, {r.shot_type}, distance {r.dist!r}, angle {r.angle!r}, speed {r.speed!r}")
     return out + [f"shot {i} is only on the page" for i in page_]
 

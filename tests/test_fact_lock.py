@@ -120,3 +120,25 @@ def test_every_recap_posted_is_covered_and_only_the_scorecard_is_not():
     out = [n for n in names if not fact_lock.covers(("nhl" if n.startswith("nhl") else n[:3]) + "-recap", n)]
     assert len(names) > 300 and out and all(n.endswith("_scorecard") for n in out)
     assert not fact_lock.covers("nfl-preview", "nfl-2026_16_NYG_DET_preview")
+
+
+def test_nobody_is_at_100_or_0_before_the_end():
+    """Tampa Bay at "100%" with 6 seconds left, then lost (Dec 29 2026). Refused in every sport, even when the saved numbers say so."""
+    for sport, words in (("nhl", "win chance hit"), ("nba", "win chance hit"), ("nfl", "win chance fell to")):
+        key = next(k for k in GAMES if k.startswith(sport)); text, _, tr, f = GAMES[key]; g = C.Game(tr, f)
+        nick = F.nick(g, g.lose); f = {**f, "loser_peak_win_chance": {"pct": 100, "when": "0:06 left"}}
+        for n in (100, 0): assert "ok" not in look(key, f"{nick[4:]}' {words} {n}% with 6 seconds left.", f), (key, n)
+    src = (ROOT / "nhl/game/recap.py").read_text(); ns = {}; i = src.index("def wpct"); exec(src[i:src.index("\n\n\n", i)], ns); w = ns["wpct"]
+    assert [w(v) for v in (.9957, .9999, .004, .5, 1.0, 0.0)] == [99, 99, 1, 50, 100, 0]
+
+
+def test_a_rewrite_that_loses_a_sentence_gives_way_to_the_writers_own_words():
+    n = 0
+    for key, (text, _, tr, f) in GAMES.items():
+        if F.lock(text, tr, f)[1] or not key.startswith("nhl"): continue
+        blocks = text.split("\n\n")
+        if len(blocks) < 3: continue
+        edited = "\n\n".join([blocks[0], "Somebody still tied it with 77 saves."] + blocks[2:])
+        assert F.own_words(edited, {"text": text}, tr, f).split("\n\n")[1] == blocks[1]; n += 1
+        if n == 5: break
+    assert n == 5 and F.own_words(edited, {"text": edited}, tr, f) is None

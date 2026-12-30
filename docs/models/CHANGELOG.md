@@ -23,7 +23,7 @@ Format:
 - Why: Eric (Dec 29): "How about we ... do it now, rather than hold it for a january review." On late third downs in field goal range with a team up 1 to 5, the chance before the snap was about 2 points too high, so a failed play cost too much (Giants at Lions, a sack printed as 95% to 84%).
 - Evidence: log loss in the last 10:00 on 2010-18, never used to choose the settings or the scope, test committed before its only run: v3.2 minus v3.1 -.00052 [-.00089, -.00015]. Trained only on earlier seasons (Model Reviewer): -.00042 [-.00083, +.00002], which does not rule out a small loss. Third-down fault on 2010-18: 2.4 points -> 1.1. Scripts: nfl/review/wp_step.py, nfl/review/wp_step_fresh.py. Model Reviewer: blocked twice before the 2010-18 test, then pass with conditions.
 - Known: those third downs are still about 1 point too high. On fourth down outside the 35, a team up 1 to 5 drifts up 0.5 to 0.9 points on average. The rule that keeps a stall before a kick off the swing list stays.
-- Posts affected: NFL recaps of games from Dec 29 on (swing chart, swing plays, win probability added). Rebuilt, Player of the Game would change in 8 of 236 decided 2026 games. Posted games keep their numbers. Eric OK: pending.
+- Posts affected: NFL recaps of games from Dec 29 on (swing chart, swing plays, win probability added). Rebuilt, Player of the Game would change in 8 of 236 decided 2026 games. Posted games keep their numbers. Eric OK: Dec 29, "Turn it on" (decision card).
 - Rolled back if: on games from Dec 31 on, v3.2 scores worse than v3.1 in the last 10:00 with a team in the lead, with a 95% interval that excludes zero.
 
 ## 2026-12-29 · NFL win probability (FP-WP, model 23) v3 -> v3.1 · PR 329

@@ -1,0 +1,18 @@
+{
+ "id": 8476453, "slug": "kucherov", "team": "TBL", "color": "#00205B",
+ "center": "Games through December 29, 2026",
+ "title": "Nikita Kucherov",
+ "deck": "Right wing, 33. $9.5M cap hit, free agent July 1.<br>Worth {war} wins a season over a replacement player.",
+ "tiles_title": "How he rates <span>percentile among NHL forwards, our model</span>",
+ "tiles_note": "What we expect over a full season, in goals against an average forward. Newer games count more.",
+ "tiles": [["off", "5-on-5 offense"], ["fin", "5-on-5 finishing and passing"], ["pp", "Power play"], ["def", "5-on-5 defense"], ["pen", "Penalties drawn and taken"], ["pk", "Penalty kill"]],
+ "none": "He doesn't kill penalties",
+ "now_title": "This season <span>ranks among forwards with 10 or more games</span>",
+ "stats": [["g", "Goals"], ["a", "Assists"], ["p", "Points"], ["p60", "Points per 60"], ["ixg", "Expected goals"], ["toi", "Ice time"]],
+ "trend_title": "Wins over a replacement player <span>our full-season rating going into each year, and now</span>",
+ "bottom": [
+  ["What he gives you", ["Power play: {pp_rank} among forwards who play on one, behind only Connor McDavid", "5-on-5 finishing and passing: {fin_rank} of {n}"]],
+  ["What it costs", ["5-on-5 defense: {def_rank} of {n}, about {def_goals} goals a season worse than an average forward"]],
+  ["Where he is now", ["{p} points in {gp} games, {p_rank} among forwards. Last season: {last_p}, {last_rank}", "{p10} points in his last 10 games"]]
+ ]
+}

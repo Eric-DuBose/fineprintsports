@@ -7,6 +7,7 @@ from PIL import Image
 ROOT = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT)); sys.path.insert(0, str(ROOT.parent))
 import models as M
+import play_text
 import cup
 from brand import masthead_html, team_logo_em
 from teams import ESPN_ABBR
@@ -54,7 +55,7 @@ pre_h, pre_m = PRE["p_home"], PRE["margin"]
 if not math.isfinite(pre_h):
     raise SystemExit(f"{GID}: pregame chance is not a number (ratings as of {DATE}); not rendering")
 P = M.ingame(GID, pre_m)
-P = P[P.type != "Substitution"].reset_index(drop=True)
+P = play_text.say_three(P[P.type != "Substitution"].reset_index(drop=True))
 P["mins"] = 48 - P.t / 60
 P.loc[P.period > 4, "mins"] = 48 + (P.period - 5) * 5 + 5 - P.t / 60
 wwp = P.hwp if WIN == H else 1 - P.hwp
@@ -100,7 +101,7 @@ def told(t):
         x = k[3]
         if "free throw" in x: x = f"{'technical ' if 'technical' in x else 'flagrant ' if 'flagrant' in x else ''}free throw"
         for a_, b_ in ((r"jump ?shot", "jumper"), ("pullup", "pull-up"), ("fade away", "fadeaway"), ("floating jumper", "floater"), ("tip shot", "tip-in"), ("tip in dunk", "tip dunk"),
-                       (r"three point (step back|pull-up|running|fadeaway|turnaround|hook) (?:jumper|shot)", r"\1 three"), (r"three point\w* ?\w*", "three"), ("two point shot", "two")): x = re.sub(a_, b_, x)
+                       (r"three point ((?:running )?pull-up|step back|running|fadeaway|turnaround|hook|jump bank) (?:jumper|shot)", r"\1 three"), ("jump bank", "bank"), (r"three point\w* ?\w*", "three"), ("two point shot", "two")): x = re.sub(a_, b_, x)
         return f"{k[1]} {'made' if k[2] == 'makes' else 'missed'} {an(x)}".replace("-foot", "\u2011foot")
     for end_, verb in (("rebound", "grabbed"), ("bad pass turnover", "threw"), ("turnover", "committed"), ("violation", "was called for"), ("foul", "was called for"), ("charge", "was called for")):
         k = re.match(r"((?:[^a-z\s]\S*\s+)+)([a-z].*" + end_ + r")$", t)

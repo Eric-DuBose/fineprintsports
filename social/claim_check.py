@@ -156,7 +156,7 @@ def tag(text, g):
         if ln not in pairs: pairs[ln] = f"⟨P:{on[0]}⟩" if len(on) == 1 else "⟨?⟩"
     for n in sorted(pairs, key=len, reverse=True):
         s = re.sub(rf"(?<![\w⟨:]){re.escape(n)}(?: (?:Jr|Sr)\.)?(?![\w])", pairs[n], s)
-    return s.strip()
+    return re.sub(r"\b[Tt]he (?=⟨T:)", "", s).strip()      # "outshot the Rangers 29-19" reads like "outshot New York 29-19"
 
 
 def plain_keep(s):
@@ -670,7 +670,7 @@ def faceoffs(r, m):
     v, why = either(r, k, lambda t: (mine(t), mine(g.other(t))) == (a, b) if mine(t) is not None else (fo(t), fo(g.other(t))) == (a, b)); put(r, m, v, f"faceoffs {({t: fo(t) for t in g.teams})} {why}")
 
 
-@rule(rf"⟨P:(\d+)⟩(?:'s [^.;⟨]{{0,40}}goal)?(?: then| later)? (tied it|won it|ended it|got the winner|scored the winner|scored the (?:overtime|game|OT)[- ]winner|tied the game|ties it)(?: up)?(?: (?:for|at) (?:⟨T:\w+⟩|\d+-\d+))?(?: (?:(\d+):(\d\d)|(\d+) seconds) into overtime| in overtime| (\d+) seconds later| seconds later)?", sports=("nhl",))
+@rule(rf"⟨P:(\d+)⟩(?:'s [^.;⟨]{{0,40}}goal)?(?: then| later| still)? (tied it|won it|ended it|got the winner|scored the winner|scored the (?:overtime|game|OT)[- ]winner|tied the game|ties it)(?: up)?(?: (?:for|at) (?:⟨T:\w+⟩|\d+-\d+))?(?: (?:(\d+):(\d\d)|(\d+) seconds) into overtime| in overtime| (\d+) seconds later| seconds later)?", sports=("nhl",))
 def winner(r, m):
     g = r.g; name = g.names[int(m.group(1))]; G = goals(g); tie = "tie" in m.group(2); prev = (0, 0); hit = None; w = window(r, m.start(), m.end())
     for i, p in enumerate(G):
@@ -768,7 +768,7 @@ def who_or_team(r, pos):
 
 
 NG = r"(once|twice|two|three|four|five|six|seven|eight|nine|ten|\d+)"
-@rule(rf"\b(?:scored|scoring|scores|got|had|opened with)(?: (?:only|just|the (?:game's )?(next|last|first|final)|all))? {NG}(?: (?:straight|unanswered|consecutive))?(?: (?:of (?:its|their|the)(?: ⟨T:\w+⟩)? )?(?:goals?|times?))?(?: in a row)?(?: (?:after that|for ⟨T:\w+⟩|into an empty net))*(?! (?:points?|yards|touch|field|assist|shots|power|reb|of|late|threes|minutes|seconds|turn|more|giveaway|take|different|\d)|[-.%:]\d)", sports=("nhl",))
+@rule(rf"\b(?:scored|scoring|scores|got|had|opened with)(?: (?:only|just|the (?:game's )?(next|last|first|final)|all))? {NG}(?: (?:straight|unanswered|consecutive))?(?: (?:short-?handed|power[- ]play|empty[- ]net)(?= goals?\b))?(?: (?:of (?:its|their|the)(?: ⟨T:\w+⟩)? )?(?:goals?|times?))?(?: in a row)?(?: (?:after that|for ⟨T:\w+⟩|into an empty net))*(?! (?:points?|yards|touch|field|assist|shots|power|reb|of|late|threes|minutes|seconds|turn|more|giveaway|take|different|\d)|[-.%:]\d)", sports=("nhl",))
 def nscored(r, m):
     g = r.g; txt = m.group(0).lower(); n = val(m.group(2)); which = (m.group(1) or "").lower(); k, who = who_or_team(r, m.start()); w = window(r, m.start(), m.end())
     if k is None and who is None: return False
@@ -783,6 +783,8 @@ def nscored(r, m):
             return any(x[0] == k and x[4] == n and (not after or t0 is None or x[2] >= t0 - 2) and x[3] >= lo and x[2] <= hi for x in st)
         q = tally(g, k, who, max(lo, t0 if after and t0 is not None else -1), hi)
         if "empty" in txt: q = [x for x in q if x[2].get("empty")]
+        if re.search("short-?handed", txt): q = [x for x in q if "Short" in (x[2].get("strength") or "")]
+        if re.search("power[- ]play", txt): q = [x for x in q if "Power" in (x[2].get("strength") or "")]
         if after and t0 is None: return None
         return len(q) == n
     near = re.match(r" in (?:(\d+) seconds|(\d+):(\d\d))\b", r.s[m.end():]); a = ok(k, who)
@@ -820,6 +822,10 @@ def by_name(g, k, d):
 def xgb(r, m):
     g = r.g; k, _ = r.subject(m.start()); a, b = float(m.group(1)), float(m.group(2)); f = lambda t: any(by_name(g, t, x) is not None and abs(by_name(g, t, x) - a) < .011 and abs(by_name(g, g.other(t), x) - b) < .011 for x in (g.facts.get("xg_all"), g.facts.get("xg_5v5")))
     v, why = either(r, k, f) if g.facts.get("xg_all") else (DUNNO, "no xG kept"); put(r, m, v, f"expected goals {g.facts.get('xg_all')} {why}")
+
+
+@rule(r"\b(?:had |with |got )?(\d+\.\d+) expected goals(?: \(xG\))? to (?:⟨T:\w+⟩'?s? )?(\d+\.\d+)", sports=("nhl",), first=True)
+def xgc(r, m): xgb(r, m)
 
 
 @rule(r"\b(?:had |got |created |having |with )?(?:the |more and )?(?:slightly |much |far )?better (5-on-5 )?(?:shot |scoring )?chances(?: at 5-on-5)?|\bahead on chances at 5-on-5", sports=("nhl",))

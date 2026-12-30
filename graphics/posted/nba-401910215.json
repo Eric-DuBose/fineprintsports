@@ -1,0 +1,34 @@
+{
+  "x": "https://x.com/i/status/2138116293093970225",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5uadkvwwq2h",
+  "updated_at": "2026-12-30T03:33:47.505639+00:00",
+  "copy_editor": {
+    "verdict": "PASS",
+    "problems": [
+      "Graphic, not holding the post: the swings card shows Wembanyama missing flagrant free throw 1 of 2 at Q2 8:28 while the Spurs' win chance rises from 81% to 86%. The facts give the same numbers, but a reader may think it's a mistake. Check whether the swing covers the whole flagrant sequence, and label it that way if so."
+    ],
+    "before": "Game of the Night\n\nSpurs 123, Grizzlies 104\n\nSan Antonio never trailed by more than 1 point. Victor Wembanyama scored 25 and Stephon Castle had 8 assists.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #PorVida #GrindCity",
+    "after": "Game of the Night\n\nSpurs 123, Grizzlies 104\n\nSan Antonio never trailed by more than 1 point. Victor Wembanyama scored 25 and Stephon Castle had 8 assists.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #PorVida #GrindCity",
+    "model": "claude-sonnet-5-6"
+  },
+  "signoff": {
+    "editor_in_chief": "signed",
+    "at": "2026-12-30T03:33:37+00:00",
+    "reviews": {
+      "league check": {
+        "verdict": "pass",
+        "note": "nba-recap against ESPN's feed"
+      },
+      "copy editor": {
+        "verdict": "pass"
+      },
+      "copy check": {
+        "verdict": "pass"
+      },
+      "claim check": {
+        "verdict": "pass",
+        "note": "{\"game record\": \"ESPN\", \"cut\": [], \"cards left off\": [], \"why\": []}"
+      }
+    }
+  }
+}

@@ -639,12 +639,12 @@ def flags_for(gm, rec):
         best = max(gm["swing"].items(), key=lambda kv: abs(kv[1]["playoffs"][0] - kv[1]["playoffs"][1]))
         w, l = best[1]["playoffs"]
         if abs(w - l) >= .15:
-            out.append((2, f"{NICK[best[0]]} playoff odds: {SIM_NOW[best[0]]['playoffs'] * 100:.0f}% now, {w * 100:.0f}% with a win, {l * 100:.0f}% with a loss"))
+            out.append((2, f"{NICK[best[0]]} playoff odds: {pc(SIM_NOW[best[0]]['playoffs'])} now, {pc(w)} with a win, {pc(l)} with a loss"))
         else:
             bd = max(gm["swing"].items(), key=lambda kv: abs(kv[1]["division"][0] - kv[1]["division"][1]))
             w, l = bd[1]["division"]
             if abs(w - l) >= .15:
-                out.append((3, f"{NICK[bd[0]]} division odds: {SIM_NOW[bd[0]]['division'] * 100:.0f}% now, {w * 100:.0f}% with a win, {l * 100:.0f}% with a loss"))
+                out.append((3, f"{NICK[bd[0]]} division odds: {pc(SIM_NOW[bd[0]]['division'])} now, {pc(w)} with a win, {pc(l)} with a loss"))
     out.sort()
     return out[0][1] if out else ""
 

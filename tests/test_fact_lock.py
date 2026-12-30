@@ -142,3 +142,9 @@ def test_a_rewrite_that_loses_a_sentence_gives_way_to_the_writers_own_words():
         assert F.own_words(edited, {"text": text}, tr, f).split("\n\n")[1] == blocks[1]; n += 1
         if n == 5: break
     assert n == 5 and F.own_words(edited, {"text": edited}, tr, f) is None
+
+
+def test_every_printer_stops_at_99_and_1():
+    for f in ("nfl/recap.py", "visual/phone/nfl_recap_cards.py"):
+        src = (ROOT / f).read_text(); ns = {}; i = src.index("def wpc"); exec(src[i:src.index("\n\n", i)], ns)
+        assert [ns["wpc"](v) for v in (.9999, .001, .5, 1.0, 0.0)] == [99, 1, 50, 100, 0], f

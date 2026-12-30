@@ -339,7 +339,8 @@ def fromto(r, m):
     def at(w):
         c = re.search(r"Q(\d)", w); z = re.search(r"(\d*):(\d\d)", w); left = int(z[1] or 0) * 60 + int(z[2]) if z else 0
         return (g.span(int(c[1]))[1] if c else g.n * g.L + g.otl) - left
-    ok = {t: [at(w) for w, _, v, d in q if abs((100 * v if t == g.win else 100 - 100 * v) - x) <= .61 and abs((100 * (v + d) if t == g.win else 100 - 100 * (v + d)) - y) <= .61] for t in g.teams}
+    p = lambda v, t: min(99, max(1, 100 * v if t == g.win else 100 - 100 * v))      # printed as 1% to 99% (Eric, Dec 29 2026)
+    ok = {t: [at(w) for w, _, v, d in q if abs(p(v, t) - x) <= .61 and abs(p(v + d, t) - y) <= .61] for t in g.teams}
     ts = {t for _, t in r.when}; fit = [t for t in ok[k] if not ts or any(abs(t - z) <= 9 for z in ts)]; pron = not t2
     put(r, m, OK if fit else DUNNO if pron or ok[k] else NO, f"model number: {k} {x}% to {y}%; swings {[(w, round(100 * v), round(100 * (v + d))) for w, _, v, d in q]} for {g.win}")
     if fit and not ts: r.when.append((m.start(), fit[0]))

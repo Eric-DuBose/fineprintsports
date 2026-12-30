@@ -36,3 +36,11 @@ def test_a_flaw_on_the_full_page_alone_does_not_hold_the_cards():
     names = re.search(r"^PAGE_LAYOUT = \((.+?)\)", LIVE, re.M)[1]
     for n in re.findall(r'"([^"]+)"', names): assert f'"{n}":' in LIVE      # still checked, and reported
     assert "for k in PAGE_LAYOUT if cards else ():" in LIVE                  # no cards: it still holds
+
+
+def test_power_play_share_uses_the_count_printed_beside_it():
+    """Flyers at Kraken, Dec 29 2026: "2 for 4" sat beside 33% of 3 goals, because the share left out a power-play goal into an empty net."""
+    src = re.search(r'            got, of = .*\n', RECAP)[0].strip()
+    env = dict(k="ppg", t=55, F={"ppg": {55: 2, 4: 0}, "goals": [{"team": 55}, {"team": 55}, {"team": 4}, {"team": 55}]}, v=None)
+    exec(src, env)
+    assert (env["got"], env["of"]) == (2, 3)

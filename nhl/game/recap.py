@@ -311,8 +311,9 @@ def chances():
         if h == "Percentile":
             q = PCT.loc[(GAME_ID, t), k]; return tint(c, .07 + .85 * q ** 2.2, ordinal(int(q * 100)))
         if h == "Share":   # how much of the team's own goals (or xG) came this way
-            of = sum(g["team"] == t for g in F["goals"]) if k == "ppg" else v[t].xg
-            return tint(c, .07 + .85 * min(v[t][k] / of, 1), f"{v[t][k] / of * 100:.0f}%") if of else tint(c, .07, "\u2013")
+            # power-play goals: the league's count, the same one printed beside it (it counts a power-play goal into an empty net)
+            got, of = (F["ppg"][t], sum(g["team"] == t for g in F["goals"])) if k == "ppg" else (v[t][k], v[t].xg)
+            return tint(c, .07 + .85 * min(got / of, 1), f"{got / of * 100:.0f}%") if of else tint(c, .07, "\u2013")
         if h == "vs. avg":
             d = v[t][k] - AVG[k]; z = max(-1, min(1, d / T[k].std() / 2)); dp = 2 if k in ("ppxg", "foxg") else 0
             if dp == 0: d = v[t][k] - round(AVG[k])   # counts compare whole to whole: 7 against a typical 5 is +2

@@ -3118,7 +3118,7 @@
   "sport": "NHL",
   "state": "on call",
   "owner": "NHL Desk Editor",
-  "what": "A live NHL game so far against that team's last game: chances for, chances against, and a short table. For any in-progress ask that compares with the prior game",
+  "what": "A live NHL game so far against that team's last game, or the average of its last 5: chances for, chances against, and a short table. For any in-progress ask that compares with the prior game",
   "script": "nhl/lookin/story.py"
  },
  {

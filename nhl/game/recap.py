@@ -453,12 +453,12 @@ def rink4(w=700, k=3.5, fs=15, slot=True):   # fs: team labels; slot: name the d
         o += f'<text x="{gl + 10*k if t == A else w - gl - 10*k:.1f}" y="{slot_y(t):.1f}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1A1612" paint-order="stroke" stroke="#FBF8F2" stroke-width="3.5">Inner slot</text>'
     o += f'<rect x="2" y="2" width="{w-4}" height="{hh-4}" rx="{26*k}" fill="none" stroke="#1A1612" stroke-width="3"/>'
     room_ = blue - 12 - 26*k + math.sqrt(max((26*k) ** 2 - (26*k - 14) ** 2, 0)) - 4   # blue line to the rounded corner
-    fs = min(fs, room_ / (.53 * (len(max(AN, HN, key=len)) + 6)))   # a long name (Golden Knights) is drawn smaller, both teams alike, never cut off
+    shots_ = " shots" if .53 * fs * (len(max(AN, HN, key=len)) + 6) <= room_ else ""   # a long name (Golden Knights) stands alone, both teams alike, never cut off
     for t, nm_, c, x, an in ((A, AN, AC, blue - 12, "end"), (H, HN, HC, w - blue + 12, "start")):
-        wd = 8.6 * fs / 15 * len(nm_ + " shots"); mid = x - wd / 2 if an == "end" else x + wd / 2
+        wd = 8.6 * fs / 15 * len(nm_ + shots_); mid = x - wd / 2 if an == "end" else x + wd / 2
         clear = lambda y_: min([math.hypot(max(abs(q_[5] - mid) - wd / 2, 0), q_[6] - y_) for q_ in pk] or [999])   # keep the label off every puck
         low = clear(hh - 19) < 22 and clear(19) > clear(hh - 19)
-        o += f'<text x="{x}" y="{24 if low else hh-14}" text-anchor="{an}" font-size="{fs:.1f}" font-weight="800" fill="{c}" paint-order="stroke" stroke="#FBF8F2" stroke-width="4">{nm_} shots</text>'
+        o += f'<text x="{x}" y="{24 if low else hh-14}" text-anchor="{an}" font-size="{fs}" font-weight="800" fill="{c}" paint-order="stroke" stroke="#FBF8F2" stroke-width="4">{nm_}{shots_}</text>'
     return f'<svg width="{w}" height="{hh:.0f}" viewBox="0 0 {w} {hh:.0f}">{o}</svg>'
 
 

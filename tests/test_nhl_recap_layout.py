@@ -6,24 +6,26 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 RECAP, LIVE = (ROOT / "nhl/game/recap.py").read_text(), (ROOT / "nhl/game/live.py").read_text()
 
 
-def label_size(k, fs, away, home):
-    """The two lines in rink4() that size the team labels, run as written."""
+def label(k, fs, away, home):
+    """What follows each team's name on the rink, from the two lines in rink4() run as written, and the room there is."""
     assert "blue = 75 * k" in RECAP
-    src = re.search(r"^    room_ = .*\n    fs = .*$", RECAP, re.M)[0]
+    src = re.search(r"^    room_ = .*\n    shots_ = .*$", RECAP, re.M)[0]
     env = dict(math=math, blue=75 * k, k=k, fs=fs, AN=away, HN=home)
     exec(re.sub(r"^    ", "", src, flags=re.M), env)
-    return env["fs"], env["room_"]
+    return env["shots_"], env["room_"]
 
 
-def test_long_team_names_fit_the_rink_card():
-    for away, home in (("Golden Knights", "Blackhawks"), ("Kings", "Golden Knights"), ("Maple Leafs", "Blue Jackets")):
-        fs, room = label_size(2.44, 17, away, home)
-        assert 11 <= fs <= 17 and .53 * fs * (len(max(away, home, key=len)) + 6) <= room + .1
+def test_team_names_fit_the_rink_card():
+    names = ["Golden Knights", "Blue Jackets", "Maple Leafs", "Hurricanes", "Blackhawks", "Red Wings", "Kings", "Wild"]
+    for away in names:
+        for home in names:
+            word, room = label(2.44, 17, away, home)
+            assert .53 * 17 * len(max(away, home, key=len) + word) <= room
 
 
-def test_short_names_and_the_full_page_keep_their_size():
-    assert label_size(2.44, 17, "Kings", "Wild")[0] == 17
-    assert label_size(3.5, 15, "Golden Knights", "Blackhawks")[0] == 15
+def test_short_names_and_the_full_page_keep_the_word():
+    assert label(2.44, 17, "Kings", "Wild")[0] == " shots"
+    assert label(3.5, 15, "Golden Knights", "Blackhawks")[0] == " shots"
 
 
 def test_goals_table_shrinks_to_its_panel():

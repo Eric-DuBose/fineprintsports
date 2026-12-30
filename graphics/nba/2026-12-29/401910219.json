@@ -1,0 +1,121 @@
+{
+ "text": "Lakers 131, Rockets 113\n\nThe Lakers led for 45 of 48 minutes. Luka Doncic had 40 points and 10 assists. Houston's Alperen Sengun had 30 points.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #LakeShow #AllFire",
+ "alt": "The Fine Print NBA recap: Lakers 131, Rockets 113. Win-chance chart with the biggest swings, a court map of where the points came from, and how often each team wins with average shooting. Los Angeles led for 45 of 48 minutes and beat Houston 131-113.",
+ "gotn": false,
+ "facts": {
+  "claim_fails": [],
+  "game": "401910219",
+  "date": "2026-12-29",
+  "score": {
+   "LAL": 131,
+   "HOU": 113
+  },
+  "pregame_home": 0.43,
+  "pregame_margin_home": -2,
+  "pregame_injuries": {
+   "LAL": [
+    [
+     "Luka Doncic",
+     "day-to-day",
+     4
+    ]
+   ],
+   "HOU": []
+  },
+  "low": [
+   0.3459926097325765,
+   "Q1 11:14",
+   -3
+  ],
+  "four_factors": {
+   "efg": 13.70164464941809,
+   "tovr": 2.920340779775868,
+   "orbr": 2.642262061080631,
+   "ftr": -0.9735305533757699
+  },
+  "fine_print_margin": {
+   "team": "LAL",
+   "points": 5.1
+  },
+  "luck3": {
+   "LAL": 8.331195931566292,
+   "HOU": 7.664796440120508
+  },
+  "luckft": {
+   "LAL": 0.5087801183797325,
+   "HOU": 1.660204169101096
+  },
+  "win": "LAL",
+  "lose": "HOU",
+  "how_rare": {
+   "p_low": "Lakers down 3 with 11:14 left in the first, their biggest deficit.",
+   "p_late": "Lakers up 16 with 5:00 left. Rockets never cut into it.",
+   "p_big": "Luka Doncic's 27‑foot step back three with 0:29 left in the second. Lakers: 47% to 53%.",
+   "p_swing": "3 lead changes and 5 ties. Lakers led for 45 of 48 minutes."
+  },
+  "nick": {
+   "LAL": "Lakers",
+   "HOU": "Rockets"
+  },
+  "gotn": false,
+  "records": {
+   "LAL": "25-8",
+   "HOU": "22-10"
+  },
+  "line_scores": {
+   "LAL": "36|24|34|37",
+   "HOU": "27|32|24|30"
+  },
+  "biggest_runs": [
+   "13-0 LAL Q3 11:44 to Q3 8:58",
+   "12-0 HOU Q1 0:01 to Q2 10:35",
+   "10-0 LAL Q1 2:59 to Q1 1:22"
+  ],
+  "cold_spells": {
+   "LAL": [
+    7,
+    "Q2 6:35",
+    "Q2 2:36"
+   ],
+   "HOU": [
+    4,
+    "Q2 0:05",
+    "Q3 9:38"
+   ]
+  },
+  "expected_points": {
+   "LAL": 111.2,
+   "HOU": 106.1
+  },
+  "rarity_top_pct": {
+   "p_low": 51.2,
+   "p_late": 75.1,
+   "p_big": 69.9,
+   "p_swing": 49.0
+  },
+  "deck": "Los Angeles led for 45 of 48 minutes and beat Houston 131-113.",
+  "kicker": "Doncic's 40 points and a 13-0 third-quarter run"
+ },
+ "headline": "Lakers 131, Rockets 113",
+ "png": "NBA Recap HOU at LAL.png",
+ "built_at": "2026-12-30T06:13:57.906026+00:00",
+ "status": "auto",
+ "cards": [
+  {
+   "png": "cards/401910219_1.png",
+   "alt": "Lakers 131, Rockets 113. Los Angeles led for 45 of 48 minutes and beat Houston 131-113. Win chance by minute, Lakers low 35%. Deserved to win: 65% Lakers, if both teams shot at average rates. Expected: Lakers by 5. Final: Lakers by 18. Best games: Luka Doncic 40 pts, 3 reb, 10 ast; Alperen Sengun 30 pts, 8 reb, 6 ast; Reed Sheppard 23 pts, 1 reb, 1 ast."
+  },
+  {
+   "png": "cards/401910219_2.png",
+   "alt": "Lakers 131, Rockets 113. Court map of where the points came from. Lakers: at the rim 38, other twos 22, corner threes 3, other threes 48, free throws 20. Rockets: at the rim 32, other twos 14, corner threes 21, other threes 24, free throws 22."
+  },
+  {
+   "png": "cards/401910219_3.png",
+   "alt": "Lakers 131, Rockets 113. The four biggest swings, with the Lakers win chance before and after: Q2 2:46, Jabari Smith Jr. makes a 23-foot three pointer, 50% to 44%; Q2 2:19, Jake LaRavia makes a two point shot, 44% to 50%; Q2 0:29, Luka Doncic makes a 27-foot three step back jumpshot, 47% to 53%; Q3 10:36, Jake LaRavia makes a 25-foot three, 64% to 70%."
+  },
+  {
+   "png": "cards/401910219_4.png",
+   "alt": "Lakers 131, Rockets 113. Deserved to win: 65% Lakers, if both teams shot at average rates. Expected: Lakers by 5. Final: Lakers by 18. Expected points: Lakers 111, Rockets 106. 13-point shooting swing to the Lakers, bigger than in 68% of games."
+  }
+ ]
+}

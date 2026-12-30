@@ -33,22 +33,22 @@
    -2
   ],
   "four_factors": {
-   "efg": 20.140772477494373,
-   "tovr": -2.5861415585380723,
-   "orbr": -0.823890319450606,
-   "ftr": 0.7984273636199173
+   "efg": 20.141897265527472,
+   "tovr": -2.5864317015581344,
+   "orbr": -0.8238553436848073,
+   "ftr": 0.7985550296075904
   },
   "fine_print_margin": {
    "team": "POR",
    "points": 7.3
   },
   "luck3": {
-   "POR": 0.1902511812981853,
-   "BKN": 22.257149962695852
+   "POR": 0.1999999999999993,
+   "BKN": 22.266666666666666
   },
   "luckft": {
-   "POR": 1.7940581035268277,
-   "BKN": -1.344439706181138
+   "POR": 1.7941713916488773,
+   "BKN": -1.3442991494110927
   },
   "win": "POR",
   "lose": "BKN",
@@ -95,14 +95,14 @@
   "rarity_top_pct": {
    "p_low": 79.3,
    "p_late": 28.8,
-   "p_big": 33.0,
-   "p_swing": 44.6
+   "p_big": 32.9,
+   "p_swing": 44.5
   },
   "deck": "Deni Avdija scored 34 and Donovan Clingan had 16 rebounds, while Julius Randle led Brooklyn with 26."
  },
  "headline": "Trail Blazers 132, Nets 118",
  "png": "NBA Recap BKN at POR.png",
- "built_at": "2026-12-30T05:27:09.823076+00:00",
+ "built_at": "2026-12-30T05:31:54.934667+00:00",
  "status": "auto",
  "cards": [
   {
@@ -119,7 +119,7 @@
   },
   {
    "png": "cards/401910217_4.png",
-   "alt": "Trail Blazers 132, Nets 118. Deserved to win: 70% Trail Blazers, if both teams shot at average rates. Expected: Trail Blazers by 7. Final: Trail Blazers by 14. Expected points: Trail Blazers 118, Nets 111. 7-point shooting swing to the Trail Blazers, smaller than in 63% of games."
+   "alt": "Trail Blazers 132, Nets 118. Deserved to win: 70% Trail Blazers, if both teams shot at average rates. Expected: Trail Blazers by 7. Final: Trail Blazers by 14. Expected points: Trail Blazers 118, Nets 111. 7-point shooting swing to the Trail Blazers, smaller than in 64% of games."
   }
  ]
 }

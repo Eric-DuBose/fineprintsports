@@ -1,0 +1,18 @@
+{
+ "kicker": "76ers led for 46 of 48 minutes, won by 43",
+ "deck": "The 76ers were up 48 with 5:00 left in the fourth. Sacramento fell to 4-27.",
+ "post": "The 76ers were up 48 with 5:00 left. Philadelphia is 22-11.",
+ "written_by": "claude-haiku-5-5",
+ "fact_lock": [
+  [
+   "post",
+   "Sacramento never got closer than 41 after that.",
+   "unread: 1, 4, after, never"
+  ],
+  [
+   "deck",
+   "Philadelphia went on a 16-0 run in the first quarter and a 13-0 run to start the second.",
+   "13-0 run ; runs [('PHI', 16, 260, 463), ('PHI', 9, 613, 690), ('PHI', 13, 1435, 1658), ('PHI', 7, 2336, 2429), ('SAC', 9, 2688, 2771)]; time words; also unread: second"
+  ]
+ ]
+}

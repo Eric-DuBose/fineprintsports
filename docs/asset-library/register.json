@@ -3144,6 +3144,16 @@
   "script": "nba/trades/card.py"
  },
  {
+  "no": "G-112",
+  "id": "nhl-hot-player-story-card",
+  "name": "NHL hot player story card",
+  "type": "G",
+  "sport": "NHL",
+  "state": "live",
+  "owner": "NHL Desk Editor",
+  "script": "graphics/scheduled/nhl-mercuri-2026-12-29.png"
+ },
+ {
   "no": "W-017",
   "id": "nhl-live-game-page",
   "name": "NHL Live Game Page",

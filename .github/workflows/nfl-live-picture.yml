@@ -65,4 +65,8 @@ jobs:
           PY
       - name: The picture if every score holds
         if: inputs.facts == ''
-        run: python nfl/live_picture.py --json ${WINDOW:+--window "$WINDOW"}
+        run: |
+          set -o pipefail
+          python nfl/live_picture.py --json ${WINDOW:+--window "$WINDOW"} 2>&1 | tee /tmp/picture.txt && exit 0
+          # a PR check between Tuesday and Thursday's kickoff has no game to read; every other failure stays red, and so does a run someone asked for
+          [ "${{ github.event_name }}" = pull_request ] && [ "$(cat /tmp/picture.txt)" = "no game of this week has started" ]

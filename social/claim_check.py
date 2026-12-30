@@ -128,7 +128,8 @@ def model_numbers(g):
         if f.get("DW") is not None: out.append((g.win, 100 * f["DW"], "deserve", None, None))
         for w, _, after, d in f.get("turning") or []:
             q = when(w); out += [(g.win, 100 * after, "x", *q), (g.win, 100 * (after - d), "x", *q), (g.win, 100 * (after + d), "x", *q)]
-    return [o for o in out if o[0] and o[1] is not None]
+    # printed as 1% to 99% until the game is over (Eric, Dec 29 2026), so 99.7 is said as 99
+    return [(k, min(99, max(1, x)) if 0 < x < 100 and what != "deserve" else x, what, *z) for k, x, what, *z in out if k and x is not None]
 
 
 # ---------- reading the words ----------

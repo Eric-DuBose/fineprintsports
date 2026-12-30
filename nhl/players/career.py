@@ -43,7 +43,7 @@ def trophy(which, cx, base, h=43):
     return f'<image href="data:image/png;base64,{base64.b64encode(f.read_bytes()).decode()}" x="{cx - 36}" y="{base - h}" width="72" height="{h}" preserveAspectRatio="xMidYMax meet"/>'
 
 
-def chart(S, col, W=1112, H=408, L=152):
+def chart(S, col, W=1112, H=426, L=152):
     cw = (W - L) / len(S); x = lambda i: L + cw * (i + .5); top, bot = 112, H - 8; y = lambda v: bot - (bot - top) * v / 150
     s = f'<svg width="{W}" height="{H}" style="display:block">'
     for v in (0, 50, 100): s += f'<line x1="{L}" x2="{W}" y1="{y(v)}" y2="{y(v)}" stroke="{INK}" stroke-opacity="{.5 if v == 0 else .15}"/><text x="{L - 12}" y="{y(v) + 6 - 6 * (v == 0)}" text-anchor="end" font-size="17" font-weight="600" fill="{MUTE}">{v}</text>'
@@ -75,7 +75,7 @@ CSS = f"""*{{box-sizing:border-box;margin:0;padding:0}}body{{width:1200px;height
 svg text{{font-family:Inter}}svg{{flex-shrink:0}}.top{{display:flex;align-items:center;gap:24px;margin:4px 0 14px}}h1{{font:800 66px/1 Inter;letter-spacing:-.04em}}.deck{{font:500 23px/1.34 Inter;margin-top:9px}}
 .big{{display:grid;border-top:4px solid {INK};padding:14px 0 16px}}.big div{{font:600 18px/1.25 Inter;color:{MUTE}}}.big b{{display:block;font:800 62px/1 Inter;letter-spacing:-.04em;margin-bottom:5px}}
 .ct{{border-top:4px solid {INK};padding:11px 0 14px;font:800 23px/1.2 Inter}}.ct span{{font-weight:500;color:{MUTE}}}
-table{{width:100%;border-collapse:collapse;table-layout:fixed}}td{{border-top:1.5px solid #1A161230;text-align:center;font:500 17px/1 Inter;padding:7px 0}}td:first-child{{text-align:left;width:152px;font-size:18px;font-weight:600}}tr.y td{{font-weight:800;border-top:2.5px solid {INK}}}tr.gap td{{border:0;padding:0;height:13px}}
+table{{width:100%;border-collapse:collapse;table-layout:fixed}}td{{border-top:1.5px solid #1A161230;text-align:center;font:500 17px/1 Inter;padding:7px 0}}td:first-child{{text-align:left;width:152px;font-size:18px;font-weight:600}}tr.y td{{font-weight:800;border-top:2.5px solid {INK}}}tr.gap td{{border:0;padding:0;height:3px;background:{INK}}}tr.gap+tr td{{border-top:0}}
 .st{{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 34px;border-top:4px solid {INK};margin-top:16px;padding-top:15px;flex:1;align-content:space-between}}.st div{{font:500 21px/1.34 Inter}}.st b{{display:block;font:800 27px/1.2 Inter;letter-spacing:-.02em;margin-bottom:3px}}
 .st ul{{list-style:none}}.st li{{padding-left:19px;text-indent:-19px}}.st li:before{{content:"\\2022";display:inline-block;width:19px;text-indent:0;font-weight:800}}"""
 JS = """const{chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1200,height:1500},deviceScaleFactor:2});await p.goto('file://'+process.argv[2]);await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(250);

@@ -3152,5 +3152,16 @@
   "state": "live",
   "owner": "NHL Desk Editor",
   "script": "graphics/scheduled/nhl-mercuri-2026-12-29.png"
+ },
+ {
+  "no": "W-017",
+  "id": "nhl-live-game-page",
+  "name": "NHL Live Game Page",
+  "type": "W",
+  "sport": "NHL",
+  "state": "in development",
+  "owner": "Webmaster",
+  "what": "The game page while a game is on: our xG for both teams against their last game or last five, every shot, skaters and lines, refreshed every 30 seconds. Private.",
+  "script": "site/public/app/nhl-live.js"
  }
 ]

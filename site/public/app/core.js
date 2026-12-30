@@ -66,12 +66,13 @@ export function el(tag, attrs, parent) {
   return e;
 }
 export function txt(parent, x, y, s, a = {}) { const e = el("text", { x, y, "font-size": 12, fill: MUT, ...a }, parent); e.textContent = s; return e; }
-const observers = [];
-/** Draw now and again whenever the box changes width. */
+/** Draw now and again whenever the box changes width. Calling it again on the same box replaces the drawing (set box._w = 0 first to force one). */
 export function responsive(box, draw) {
   if (!box) return;
-  const run = () => { const w = box.clientWidth; if (w > 60 && w !== box._w) { box._w = w; draw(w); } };
-  const ro = new ResizeObserver(run); ro.observe(box); observers.push(ro); run();
+  box._draw = draw;
+  const run = () => { const w = box.clientWidth; if (w > 60 && w !== box._w) { box._w = w; box._draw(w); } };
+  if (!box._ro) { box._ro = new ResizeObserver(run); box._ro.observe(box); }
+  run();
 }
 export function svgIn(box, w, h, label) {
   box.innerHTML = "";
@@ -134,15 +135,16 @@ export const loading = (msg = "Loading the numbers…") => `<p class="load">${es
 export function empty(msg) { return `<p class="empty">${msg}</p>`; }
 
 /** Sortable table. cols: [{k, label, fmt(row), sort(row) -> number|string, cls, title}] */
-export function table(box, cols, rows, { sort = null, desc = true, caption = "", rowAttr = null, sticky = true, limit = null } = {}) {
-  let st = { k: sort, d: desc }, all = !limit || rows.length <= limit;
+export function table(box, cols, rows, { sort = null, desc = true, caption = "", rowAttr = null, sticky = true, limit = null, state = null } = {}) {
+  // state: an object the caller keeps, so a table drawn again with new numbers stays sorted the way the reader left it
+  let st = state && state.st ? state.st : { k: sort, d: desc }, all = !limit || rows.length <= limit;
   const draw = () => {
     const c = cols.find((x) => x.k === st.k);
     const r0 = c ? [...rows].sort((a, b) => { const x = c.sort ? c.sort(a) : a[c.k], y = c.sort ? c.sort(b) : b[c.k]; if (x == null) return 1; if (y == null) return -1; return (x < y ? -1 : x > y ? 1 : 0) * (st.d ? -1 : 1); }) : rows;
     const r = all ? r0 : r0.slice(0, limit);
     box.innerHTML = `<div class="scroll"><table>${caption ? `<caption class="sr-only">${esc(caption)}</caption>` : ""}<thead><tr>${cols.map((x) => `<th class="${x.cls || ""}" ${x.k === st.k ? `aria-sort="${st.d ? "descending" : "ascending"}"` : ""} ${x.title ? `title="${esc(x.title)}"` : ""}>${x.nosort ? esc(x.label) : `<button type="button" data-k="${esc(x.k)}">${esc(x.label)}</button>`}</th>`).join("")}</tr></thead><tbody>${r.map((row) => `<tr ${rowAttr ? rowAttr(row) : ""}>${cols.map((x, i) => `<td class="${x.cls || ""}${i === 0 && sticky ? " tm" : ""}">${x.fmt ? x.fmt(row) : esc(row[x.k])}</td>`).join("")}</tr>`).join("")}</tbody></table></div>${all ? "" : `<p><button type="button" class="showall">Show all ${rows.length}</button></p>`}`;
     const mb = $("button.showall", box); if (mb) mb.addEventListener("click", () => { all = true; draw(); });
-    $$("th button", box).forEach((b) => b.addEventListener("click", () => { const k = b.dataset.k; st = { k, d: st.k === k ? !st.d : true }; draw(); }));
+    $$("th button", box).forEach((b) => b.addEventListener("click", () => { const k = b.dataset.k; st = { k, d: st.k === k ? !st.d : true }; if (state) state.st = st; draw(); }));
   };
   draw();
 }

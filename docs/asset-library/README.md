@@ -220,6 +220,7 @@ written from it by `python scripts/assets.py readme`, so don't edit the tables b
 | W-014 | The Fine Print iPhone and Android app | All | in development | Webmaster | `app/` |  |
 | W-015 | App icon and splash screen | All | in development | App Designer | `app/assets/` |  |
 | W-016 | Phone sign-in for X | All | live | Data Engineer | `site/functions/signin/x/` |  |
+| W-017 | NHL Live Game Page | NHL | in development | Webmaster | `site/public/app/nhl-live.js` |  |
 
 ## Brand and merch
 

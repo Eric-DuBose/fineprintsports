@@ -24,3 +24,14 @@ def test_the_posting_job_redraws_before_the_cards_and_never_blocks_on_it():
     y = (ROOT / ".github/workflows/post.yml").read_text()
     i, j, k = y.index("scripts/rebuild_tonight.py ${{"), y.index("python -m visual.phone.live"), y.index("python social/post.py")
     assert i < j < k and "continue-on-error: true" in y[y.rindex("- name:", 0, i):i]
+
+
+def test_post_record_keeps_the_redraws_news_file_and_cannot_be_blocked_by_it():
+    # Dec 30: the redraw rewrote nhl/game/data/news/news_D.json, the record step left it unstaged,
+    # every `git pull --rebase` refused, and the posted marker never reached main (a second post was one run away)
+    y = (ROOT / ".github/workflows/post.yml").read_text()
+    rec = y[y.index("- name: Record what went out"):]
+    rec = rec[:rec.index("\n      - name:", 1)]
+    assert "nhl/game/data/news" in rec
+    assert "git pull --rebase --autostash origin main" in rec
+    assert "git pull --rebase origin main" not in rec

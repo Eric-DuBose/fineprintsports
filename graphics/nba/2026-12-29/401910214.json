@@ -1,0 +1,126 @@
+{
+ "text": "Mavericks 115, Heat 99\n\nCooper Flagg had 39 points, 11 rebounds and 10 assists.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #MFFL #HeatNation",
+ "alt": "The Fine Print NBA recap: Mavericks 115, Heat 99. Win-chance chart with the biggest swings, a court map of where the points came from, and how often each team wins with average shooting. Dallas led for 46 of 48 minutes in a 115-99 win over Miami. Cooper Flagg had 39 points, 11 rebounds and 10 assists, and Giannis Antetokounmpo had 5 turnovers for the Heat.",
+ "gotn": false,
+ "facts": {
+  "claim_fails": [],
+  "game": "401910214",
+  "date": "2026-12-29",
+  "score": {
+   "DAL": 115,
+   "MIA": 99
+  },
+  "pregame_home": 0.63,
+  "pregame_margin_home": 4,
+  "pregame_injuries": {
+   "DAL": [
+    [
+     "Kyrie Irving",
+     "out",
+     2
+    ],
+    [
+     "P.J. Washington",
+     "out",
+     1
+    ]
+   ],
+   "MIA": []
+  },
+  "low": [
+   0.6130160087114213,
+   "Q1 9:57",
+   0
+  ],
+  "four_factors": {
+   "efg": 0.8452285224992866,
+   "tovr": 5.284271179675679,
+   "orbr": 3.8026135533318834,
+   "ftr": 1.760832033921881
+  },
+  "fine_print_margin": {
+   "team": "DAL",
+   "points": 6.9
+  },
+  "luck3": {
+   "DAL": 15.988831448870705,
+   "MIA": 11.519558786940536
+  },
+  "luckft": {
+   "DAL": 0.15069448679943775,
+   "MIA": -1.3597603309139465
+  },
+  "win": "DAL",
+  "lose": "MIA",
+  "how_rare": {
+   "p_low": "Mavericks never trailed and led by as many as 28.",
+   "p_late": "Mavericks up 5 with 5:00 left. Heat never cut into it.",
+   "p_big": "Myron Gardner's 27‑foot three with 5:49 left in the fourth. Mavericks: 83% to 75%.",
+   "p_swing": "No lead changes and 2 ties. Mavericks led for 46 of 48 minutes."
+  },
+  "nick": {
+   "DAL": "Mavericks",
+   "MIA": "Heat"
+  },
+  "gotn": false,
+  "records": {
+   "DAL": "20-11",
+   "MIA": "20-13"
+  },
+  "line_scores": {
+   "DAL": "41|28|23|23",
+   "MIA": "17|26|34|22"
+  },
+  "biggest_runs": [
+   "19-0 DAL Q1 5:34 to Q1 1:47",
+   "12-0 DAL Q4 5:29 to Q4 2:53",
+   "10-0 DAL Q2 6:12 to Q2 3:33"
+  ],
+  "cold_spells": {
+   "DAL": [
+    4,
+    "Q3 0:33",
+    "Q3 0:00"
+   ],
+   "MIA": [
+    5,
+    "Q3 2:10",
+    "Q3 0:42"
+   ]
+  },
+  "expected_points": {
+   "DAL": 101.9,
+   "MIA": 94.9
+  },
+  "rarity_top_pct": {
+   "p_low": 85.9,
+   "p_late": 47.7,
+   "p_big": 51.0,
+   "p_swing": 83.0
+  },
+  "deck": "Dallas led for 46 of 48 minutes in a 115-99 win over Miami. Cooper Flagg had 39 points, 11 rebounds and 10 assists, and Giannis Antetokounmpo had 5 turnovers for the Heat.",
+  "kicker": "Dallas never trailed and led by as many as 28"
+ },
+ "headline": "Mavericks 115, Heat 99",
+ "png": "NBA Recap MIA at DAL.png",
+ "built_at": "2026-12-30T03:49:43.582791+00:00",
+ "status": "auto",
+ "cards": [
+  {
+   "png": "cards/401910214_1.png",
+   "alt": "Mavericks 115, Heat 99. Dallas led for 46 of 48 minutes in a 115-99 win over Miami. Cooper Flagg had 39 points, 11 rebounds and 10 assists, and Giannis Antetokounmpo had 5 turnovers for the Heat. Win chance by minute, Mavericks low 61%. Deserved to win: 70% Mavericks, if both teams shot at average rates. Expected: Mavericks by 7. Final: Mavericks by 16. Best games: Cooper Flagg 39 pts, 11 reb, 10 ast; Santi Aldama 24 pts, 5 reb, 2 ast."
+  },
+  {
+   "png": "cards/401910214_2.png",
+   "alt": "Mavericks 115, Heat 99. Court map of where the points came from. Mavericks: at the rim 22, other twos 24, corner threes 15, other threes 33, free throws 21. Heat: at the rim 14, other twos 20, corner threes 15, other threes 36, free throws 14."
+  },
+  {
+   "png": "cards/401910214_3.png",
+   "alt": "Mavericks 115, Heat 99. The four biggest swings, with the Mavericks win chance before and after: Q4 5:49, Myron Gardner makes a 27-foot three, 83% to 75%; Q4 4:53, Giannis Antetokounmpo misses free throw 2 of 2, 79% to 86%; Q4 4:30, Santi Aldama makes a 25-foot three pointer, 86% to 93%; Q4 4:29, Santi Aldama misses free throw flagrant 1 of 2, 89% to 97%."
+  },
+  {
+   "png": "cards/401910214_4.png",
+   "alt": "Mavericks 115, Heat 99. Deserved to win: 70% Mavericks, if both teams shot at average rates. Expected: Mavericks by 7. Final: Mavericks by 16. Expected points: Mavericks 102, Heat 95. 9-point shooting swing to the Mavericks, smaller than in 52% of games."
+  }
+ ]
+}

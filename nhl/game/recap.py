@@ -445,11 +445,13 @@ def rink4(w=700, k=3.5, fs=15, slot=True):   # fs: team labels; slot: name the d
     for t in (A, H) if slot else ():
         o += f'<text x="{gl + 10*k if t == A else w - gl - 10*k:.1f}" y="{slot_y(t):.1f}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1A1612" paint-order="stroke" stroke="#FBF8F2" stroke-width="3.5">Inner slot</text>'
     o += f'<rect x="2" y="2" width="{w-4}" height="{hh-4}" rx="{26*k}" fill="none" stroke="#1A1612" stroke-width="3"/>'
+    room_ = blue - 12 - 26*k + math.sqrt(max((26*k) ** 2 - (26*k - 14) ** 2, 0)) - 4   # blue line to the rounded corner
+    fs = min(fs, room_ / (.53 * (len(max(AN, HN, key=len)) + 6)))   # a long name (Golden Knights) is drawn smaller, both teams alike, never cut off
     for t, nm_, c, x, an in ((A, AN, AC, blue - 12, "end"), (H, HN, HC, w - blue + 12, "start")):
         wd = 8.6 * fs / 15 * len(nm_ + " shots"); mid = x - wd / 2 if an == "end" else x + wd / 2
         clear = lambda y_: min([math.hypot(max(abs(q_[5] - mid) - wd / 2, 0), q_[6] - y_) for q_ in pk] or [999])   # keep the label off every puck
         low = clear(hh - 19) < 22 and clear(19) > clear(hh - 19)
-        o += f'<text x="{x}" y="{24 if low else hh-14}" text-anchor="{an}" font-size="{fs}" font-weight="800" fill="{c}" paint-order="stroke" stroke="#FBF8F2" stroke-width="4">{nm_} shots</text>'
+        o += f'<text x="{x}" y="{24 if low else hh-14}" text-anchor="{an}" font-size="{fs:.1f}" font-weight="800" fill="{c}" paint-order="stroke" stroke="#FBF8F2" stroke-width="4">{nm_} shots</text>'
     return f'<svg width="{w}" height="{hh:.0f}" viewBox="0 0 {w} {hh:.0f}">{o}</svg>'
 
 
@@ -568,6 +570,7 @@ sup{font-size:.68em;font-weight:700;line-height:0;margin:0 1px}.sum{display:flex
   <div class="row"><div class="panel" style="flex:1"><div class="ph"><h2>Every shot, in order</h2><em><b>G</b> goal · <svg width="11" height="10"><polygon points="5.5,0.5 0.5,9.5 10.5,9.5" fill="#1A1612"/></svg> high-quality chance · dot = any other try · shaded = power play · right: xG</em></div>{seq_svg()}</div></div>
   <div class="row"><div class="panel" style="flex:1"><div class="ph"><h2>Three stars</h2><em>By Game Score</em></div>{stars}</div>
    <div class="panel" style="flex:0 0 {620 if NCOL > 3 else 560}px"><div class="ph"><h2>Goaltenders</h2><em>Season rank: {NGOAL} goalies, 10+ starts</em></div>{G4}</div></div>
+  <script>{{const t=document.querySelector(".sw4"),p=t.parentElement;p.style.minWidth=0;let s=14.5;while(t.offsetWidth>p.clientWidth&&s>11){{t.style.fontSize=(s-=.25)+"px";t.querySelectorAll("th").forEach(h=>h.style.fontSize=Math.min(13,s)+"px")}}}}</script>
   <footer><div><b>xG</b>: the goals an average team scores on those shots, empty net left out. <b>Deserve to win</b>: every shot replayed at its xG; ties go to overtime. <b>Inner slot</b>: the dashed box, 20 feet out from the net.<br><sup>1</sup>No empty net. <sup>2</sup>15%+ to score. <sup>3</sup>Shots within {gamedata.FO_DIRECT} seconds by the team that won the draw. Win impact is their effect on Deserve to win. <sup>4</sup>Goals saved above expected. Data: NHL play-by-play.</div></footer>
 </div></body></html>"""
 

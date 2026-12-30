@@ -1,31 +1,31 @@
 {
  "at": "2026-12-30T20:35:00-05:00",
  "png": "nhl-kucherov-trade-2026-12-30.png",
- "text": "Nikita Kucherov is suspended, and the Lightning will trade him. These are the 10 teams he'd help most, by our model, and what it would take to fit him under the cap on January 15. It isn't his trade list.\n\nFrom your team, what would be a good deal for him?\n\n#NHL #GoBolts",
+ "text": "Nikita Kucherov is suspended, and the Lightning will trade him. Carolina is our model's Cup favorite, so we ranked the 10 teams he'd bring closest. It isn't his trade list.\n\nFrom your team, what would be a good deal for him?\n\n#NHL #GoBolts #CarolinaCulture",
  "copy_approved": "Eric, Dec 30 2026: approved the question and the use of the model in the thread. This version goes out only on his go, when PR 382 is merged",
  "league_tags": [
   "NHL",
   "GoBolts",
   "CarolinaCulture",
-  "TusksUp",
-  "GoSensGo",
-  "MNWild",
-  "TexasHockey",
-  "GoAvsGo",
   "NJDevils",
+  "GoAvsGo",
+  "MNWild",
   "VegasBorn",
+  "TusksUp",
+  "TexasHockey",
+  "ALLCAPS",
+  "GoSensGo",
   "TimeToHunt",
-  "ALLCAPS"
+  "GoKingsGo"
  ],
- "headline": "The 10 teams Nikita Kucherov would help most",
- "alt": "The Fine Print: Kucherov on the market. By our model, the 10 teams he would help the most in the race for the Cup. This is not his 10-team trade list, which isn't public. If he's traded January 15, $4.2M of his $9.5M cap hit and $1.8M of his $4M salary are left; half of each if Tampa Bay keeps 50%. Estimated cap to clear, the same if Tampa Bay keeps half, whether the team has its 2027 first-round pick, and prospect pool rank. Carolina: fits either way, has its 2027 first, prospects 23rd. Utah: $1.5M, fits at half, yes, 8th. Ottawa: $4M, fits at half, yes, 22nd. Minnesota: $6.5M, $1.5M, yes, 28th. Dallas: $6.5M, $2M, yes, 32nd. Colorado: $7M, $2.5M, no, 27th. New Jersey: $7.5M, $3M, yes plus Vegas's, 25th. Vegas: $9M, $4M, no, 24th. Florida: $9.5M, $4.5M, no, 29th. Washington: $11M, $6.5M, yes, 14th. The table also has goals, goals allowed and power play with league ranks.",
+ "headline": "The 10 teams Nikita Kucherov would bring closest to Carolina",
+ "alt": "The Fine Print: Kucherov on the market. Carolina is our Cup favorite; these are the 10 teams he would bring closest, by our model. This is not his 10-team trade list, which isn't public. On January 15, $4.2M of his $9.5M cap hit would be left. Estimated full-season cap to clear, the same if Tampa Bay keeps half, own 2027 first-round pick, prospect pool rank. Carolina: fits both ways, yes, 23rd. 1 New Jersey: $7.5M, $3M, yes plus Vegas's, 25th. 2 Colorado: $7M, $2.5M, no, 27th. 3 Minnesota: $6.5M, $1.5M, yes, 28th. 4 Vegas: $9M, $4M, no, 24th. 5 Utah: $1.5M, fits, yes, 8th. 6 Dallas: $6.5M, $2M, yes, 32nd. 7 Washington: $11M, $6.5M, yes, 14th. 8 Ottawa: $4M, fits, yes, 22nd. 9 Florida: $9.5M, $4.5M, no, 29th. 10 Los Angeles: $8.5M, $3.5M, yes, 26th. Also goals, goals allowed and power play with ranks.",
  "facts": {
   "suspension": "Dec 30 2026: the Lightning suspended Kucherov without pay until he is traded (NHL.com, AP, ESPN).",
   "list": "His contract has a 10-team trade list; the teams aren't public.",
   "cap": "Estimates from Inside the Rink cap pages, Dec 27 to 30 2026, prorated to January 15 (86 of 194 days left). Rounded to the nearest $0.5M.",
   "contract": "$9.5M average on 8 years, ends this season. $15M offer: Pierre LeBrun. $20M ask: Chris Johnston.",
-  "picked": "Our season simulation picked the 10 by Cup odds gained; no odds are printed.",
-  "cash": "$4M salary this season, $3M signing bonus already paid (David Pagnotta, Dec 30 2026; AP breakdown, 2018).",
+  "picked": "Our season simulation, 45,000 seasons per team: ranked by each team's Cup chance with him as a share of Carolina's in the same seasons. No odds are printed.",
   "firsts": "Pro Sports Transactions (Dec 24 2026), Inside the Rink (Nov 27) and Wikipedia agree. COL's went to Toronto and VGK's to New Jersey (both top-10 protected), FLA's to Chicago.",
   "prospects": "Elite Prospects, 2026-27 organization ranking, out by Nov 12 2026",
   "power_play": "League feed as published by Squawka through Dec 28 2026, plus the league's box scores for the 11 games of Dec 29"
@@ -41,7 +41,8 @@
    "DAL": "22-13-3",
    "WSH": "21-15-0",
    "OTT": "24-11-5",
-   "FLA": "23-11-5"
+   "FLA": "23-11-5",
+   "LAK": "17-17-3"
   },
   "sport": "nhl"
  }

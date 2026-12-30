@@ -5,7 +5,7 @@
  "standings": "2026-12-29",
  "center": "December 30, 2026",
  "title": "Kucherov on the market",
- "deck": "By our model, the 10 teams he would help the most in the race for the Cup.<br><b>This is not his 10-team trade list. That list isn't public.</b>",
+ "deck": "Carolina is our Cup favorite. These are the 10 teams he would bring closest.<br><b>This is not his 10-team trade list. That list isn't public.</b>",
  "value_title": "What is he worth? <span>per season, at 33, free agent July 1</span>",
  "value": [
   [
@@ -21,12 +21,6 @@
    0
   ],
   [
-   "$16.4M",
-   "Our next-deal model",
-   "6 years, given he turned down $15M",
-   1
-  ],
-  [
    "$20M",
    "His reported ask",
    "6 years, per Chris Johnston",
@@ -39,20 +33,21 @@
    1
   ]
  ],
- "fit_title": "Who can make it work? <span>closest to fitting him under the cap first</span>",
+ "fit_title": "Who could catch Carolina? <span>ranked by how close he'd bring them, by our model</span>",
  "bottom": [
   [
-   "How we picked the 10",
+   "How we ranked them",
    [
-    "Our season model put him on all 31 other teams and kept the 10 whose Cup chances rose most",
+    "Our season model put him on every contender, then compared its Cup chances with Carolina's",
     "It leaves out what they'd give up"
    ]
   ],
   [
    "What they can offer",
    [
-    "New Jersey also has Vegas's 2027 first if it falls outside the top 10",
-    "Prospect ranks: Elite Prospects"
+    "New Jersey also has Vegas's 2027 first unless it's a top-10 pick",
+    "Prospect ranks: Elite Prospects",
+    "Washington is projected over the cap"
    ]
   ],
   [
@@ -63,18 +58,18 @@
   ]
  ],
  "ten": [
-  "CAR",
-  "MIN",
   "COL",
   "NJD",
-  "UTA",
+  "MIN",
   "VGK",
+  "UTA",
   "DAL",
-  "OTT",
   "WSH",
-  "FLA"
+  "OTT",
+  "FLA",
+  "LAK"
  ],
- "fit_note": "Cap to clear: full-season cap hits a team would have to send out that day. Our estimates.",
+ "fit_note": "On January 15, ${cap}M of his $9.5M cap hit would be left. Cap to clear is in full-season cap hits: what a team would have to send out that day to fit him. Our estimates, with no other moves or injury returns.",
  "cap": {
   "hit": 9.5,
   "trade_day": "2027-01-15",
@@ -97,35 +92,11 @@
    "DAL": 3.0,
    "NJD": 1.78,
    "VGK": 0.742,
-   "FLA": 0.034
+   "FLA": 0.034,
+   "LAK": 0.489
   },
-  "source": "Inside the Rink team cap pages, Dec 27 (CAR, FLA) and Dec 30 2026: projected season room, or room with LTIR relief for LTIR teams. Assumes no roster moves or activations before the trade day. Season: 194 days, Sep 29 to Apr 10.",
-  "salary": 4.0,
-  "salary_source": "David Pagnotta, Dec 30 2026: $4M base salary this season, $3M bonus already paid; Pro Hockey Rumors (July 2018, AP breakdown) has the same $4M and $3M"
+  "source": "Inside the Rink team cap pages, Dec 27 (CAR, FLA) and Dec 30 2026: projected season room, or room with LTIR relief for LTIR teams. Assumes no roster moves or activations before the trade day. Season: 194 days, Sep 29 to Apr 10."
  },
- "cash_title": "If he's traded January 15 <span>what the new team takes on for the rest of the season</span>",
- "cash": [
-  [
-   "${cap}M",
-   "Cap hit left",
-   "of $9.5M, charged by the day"
-  ],
-  [
-   "${cash}M",
-   "Cash left to pay",
-   "of $4M. His $3M bonus is paid"
-  ],
-  [
-   "${hcap}M",
-   "Cap hit at half",
-   "if Tampa Bay keeps 50%"
-  ],
-  [
-   "${hcash}M",
-   "Cash at half",
-   "if Tampa Bay keeps 50%"
-  ]
- ],
  "firsts": {
   "CAR": "Yes",
   "UTA": "Yes",
@@ -136,7 +107,8 @@
   "NJD": "Yes, plus 1",
   "COL": "No",
   "VGK": "No",
-  "FLA": "No"
+  "FLA": "No",
+  "LAK": "Yes"
  },
  "firsts_source": "Pro Sports Transactions (Dec 24 2026), Inside the Rink (Nov 27) and Wikipedia agree. COL's went to Toronto and VGK's to New Jersey (both top-10 protected), FLA's to Chicago.",
  "prospects": {
@@ -149,7 +121,8 @@
   "NJD": 25,
   "COL": 27,
   "VGK": 24,
-  "FLA": 29
+  "FLA": 29,
+  "LAK": 26
  },
  "prospects_source": "Elite Prospects, 2026-27 organization ranking, out by Nov 12 2026",
  "power_play": {
@@ -284,5 +257,6 @@
     135
    ]
   }
- }
+ },
+ "top": "CAR"
 }

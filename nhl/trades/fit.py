@@ -17,11 +17,11 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT / "nhl/game"), str(ROOT / "nhl/worth")]
 import season_sim as S, pregame_v3 as V, worth as W   # noqa: E402
 
-ap = argparse.ArgumentParser(); ap.add_argument("who"); ap.add_argument("--asof", required=True); ap.add_argument("--n", type=int, default=10000); ap.add_argument("--out", required=True)
+ap = argparse.ArgumentParser(); ap.add_argument("who"); ap.add_argument("--asof", required=True); ap.add_argument("--n", type=int, default=10000); ap.add_argument("--out", required=True); ap.add_argument("--teams", help="only these teams, comma separated"); ap.add_argument("--seed", type=int, default=S.SEED)
 A = ap.parse_args()
 P, M = W.tables(); pid = W.find(A.who); p = P.loc[pid]; group = "D" if p.G == "D" else "F"; spot = 12 if group == "F" else 6
 P["pg"] = P.war / P.games.clip(lower=1); P["ab"] = P.team.map(S.ABBR); old = P.ab[pid]
-B = V.build(); I = S.inputs(B, A.asof); rest = I["rest"]; R = S.draws(len(rest), A.n, S.SEED)
+B = V.build(); I = S.inputs(B, A.asof); rest = I["rest"]; R = S.draws(len(rest), A.n, A.seed)
 
 
 def spare(t, k):
@@ -36,12 +36,14 @@ def run(shift):
 
 
 loss = -4 * (P.pg[pid]) + 4 * spare(old, 12 if group == "F" else 6)[0]
-gone = {old: loss}; new = [t for t in S.TEAMS if t != old]; gain = {t: 4 * (P.pg[pid] - spare(t, spot)[0]) for t in new}; out = {}
+gone = {old: loss}; new = [t for t in S.TEAMS if t != old and (not A.teams or t in A.teams.split(","))]; gain = {t: 4 * (P.pg[pid] - spare(t, spot)[0]) for t in new}; out = {}
 with mp.get_context("fork").Pool(max(1, min(4, os.cpu_count() - 1))) as pool: asis, base, *each = pool.map(run, [{}, gone] + [{**gone, t: gain[t]} for t in new], chunksize=1)
+top = max(base, key=lambda t: base[t]["cup"]); st = I["strength"]   # the team to beat: the Cup favorite once he is gone from his old team
 for t, r in zip(new, each):
     g, w = gain[t], r[t]
-    out[t] = dict(before=base[t], after=w, gain=round(g, 4), replaces=P.loc[spare(t, spot)[1], "name"], cup_gain=w["cup"] - base[t]["cup"], po_gain=w["playoffs"] - base[t]["playoffs"])
-res = dict(player=p["name"], asof=A.asof, n=A.n, per_game=float(P.pg[pid]), games_left=int(len(rest)), old=dict(team=old, with_him=asis[old], without=base[old], loss=round(loss, 4)), teams=out, worth_through=M["through"])
+    out[t] = dict(before=base[t], after=w, gain=round(g, 4), replaces=P.loc[spare(t, spot)[1], "name"], cup_gain=w["cup"] - base[t]["cup"], po_gain=w["playoffs"] - base[t]["playoffs"],
+                  top_cup=r[top]["cup"], behind=round(float(st[S.TI[top]] - st[S.TI[t]]), 4))   # the favorite's Cup chance with him on this team, and how far behind it the team is now (log odds)
+res = dict(top=top, player=p["name"], asof=A.asof, n=A.n, per_game=float(P.pg[pid]), games_left=int(len(rest)), old=dict(team=old, with_him=asis[old], without=base[old], loss=round(loss, 4)), teams=out, worth_through=M["through"])
 pathlib.Path(A.out).parent.mkdir(parents=True, exist_ok=True); pathlib.Path(A.out).write_text(json.dumps(res, indent=1))
 print(res["old"], res["per_game"])
 for t, d in sorted(out.items(), key=lambda kv: -kv[1]["cup_gain"]):

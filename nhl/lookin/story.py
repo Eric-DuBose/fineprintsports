@@ -6,9 +6,10 @@
 Add --last 5 to compare with the average of the last 5 games at the same point (Eric, Dec 29 2026) instead of the last game.
 The last game is found in our own play-by-play and scored by the same xG model. Works at any point of any game. Posts nothing.
 
-Eric's layout, Dec 28 2026: score line, one-line headline and deck, xGF and xGA charts, a four-row table. Tonight is solid team color, the
+Eric's layout, Dec 28 2026: score line, one-line headline and deck, xGF and xGA charts, a table (goals, shots,
+shots per 60, blocks and xG, for and against, since Dec 29). Tonight is solid team color, the
 last game is dotted black, lines only (no shot or goal markers), both axes labeled, no "expected" line or column, and each
-game's opponent named. Empty-net shots are left out of xG and shots, as on the recaps.
+game's opponent named. Empty-net shots are left out of xG only.
 """
 import argparse, datetime as dt, json, pathlib, sys
 ROOT = pathlib.Path(__file__).resolve().parents[2]
@@ -25,6 +26,12 @@ PLACE = {"ANA": "Anaheim", "BOS": "Boston", "BUF": "Buffalo", "CGY": "Calgary", 
          "STL": "St. Louis", "TBL": "Tampa Bay", "TOR": "Toronto", "UTA": "Utah", "VAN": "Vancouver", "VGK": "Vegas", "WSH": "Washington", "WPG": "Winnipeg"}
 ORD = {1: "1st", 2: "2nd", 3: "3rd"}
 at = lambda s: (s["period"] - 1) * 1200 + s["sec"]      # seconds since puck drop
+
+
+def blocks(rows, away, home):
+    """Shots each team blocked. The NHL lists a blocked shot under the shooter's team, and one that hit a teammate isn't a block."""
+    return [dict(period=int(e["period"]), sec=int(e["sec"]), team=home if e["team"] == away else away) for e in rows
+            if e["type"] == "blocked-shot" and e["reason"] != "teammate-blocked"]
 
 
 def last_game(team, game_id, n=1):
@@ -46,49 +53,58 @@ def last_game(team, game_id, n=1):
         sh = xg.features(ev); sh["xg"] = xg.predict(lookin.model(), sh)
         shots = [dict(period=int(r.period), sec=int(r.sec), team=team if ab(r.team_id) == team else "OPP", type=r.type, xg=float(r.xg), goal=int(r.goal),
                       empty_net=bool(r.empty_net), game=int(r.game_id)) for r in sh.itertuples()]
-        return dict(n=n, opp="OPP", today=day, shots=shots, games=[dict(id=int(r.game_id), date=str(r.date), home=r.home == team, opp=r.away if r.home == team else r.home,
+        bl = [b for g_, e in ev[ev.period_type != "SO"].groupby("game_id") for b in
+              blocks([dict(period=r.period, sec=r.sec, type=r.type, reason=r.reason, team=team if ab(r.team_id) == team else "OPP") for r in e[e.type == "blocked-shot"].itertuples()], "OPP", team)]
+        return dict(n=n, opp="OPP", today=day, shots=shots, blocks=bl, games=[dict(id=int(r.game_id), date=str(r.date), home=r.home == team, opp=r.away if r.home == team else r.home,
                     gf=int(r.home_score if r.home == team else r.away_score), ga=int(r.away_score if r.home == team else r.home_score), end=r.last_period) for r in prev.itertuples()])
     prev = prev.iloc[-1]
     ev = xg.load([str(int(prev.season))]); ev = ev[ev.game_id == prev.game_id]
     if ev.empty: raise SystemExit(f"no play-by-play for {team}'s last game {prev.game_id}: refresh the data first")
     sh = xg.features(ev); sh["xg"] = xg.predict(lookin.model(), sh)
-    shots = [dict(period=int(r.period), sec=int(r.sec), team=ab(r.team_id), type=r.type, xg=float(r.xg), empty_net=bool(r.empty_net)) for r in sh.itertuples()]
-    return dict(opp=prev.away if prev.home == team else prev.home, home=prev.home == team, date=str(prev.date), today=day, shots=shots)
+    shots = [dict(period=int(r.period), sec=int(r.sec), team=ab(r.team_id), type=r.type, xg=float(r.xg), goal=int(r.goal), empty_net=bool(r.empty_net)) for r in sh.itertuples()]
+    opp = prev.away if prev.home == team else prev.home
+    bl = blocks([dict(period=r.period, sec=r.sec, type=r.type, reason=r.reason, team=ab(r.team_id)) for r in ev[(ev.type == "blocked-shot") & (ev.period_type != "SO")].itertuples()], opp, team)
+    return dict(blocks=bl, opp=prev.away if prev.home == team else prev.home, home=prev.home == team, date=str(prev.date), today=day, shots=shots)
 
 
 CSS = """.sb{display:flex;align-items:center;justify-content:space-between;margin-top:8px}.sb span{display:flex;align-items:center;gap:10px}.sb b{font:800 32px Inter}.sb .cl{font:700 18px Inter}
 h1{font-size:29px;margin:6px 0 4px}.deck{font-size:19px;line-height:1.25;margin-bottom:8px}svg{display:block;flex:none}svg text{font-family:Inter}
 .two{display:flex;justify-content:space-between}.lab{font:800 18px Inter;margin:0 0 2px;white-space:nowrap}.yl{font:500 16px Inter;color:#4A4239;margin-bottom:3px}
 .key{display:flex;justify-content:center;gap:22px;font:600 16px Inter;margin:3px 0 4px}.key span{display:flex;align-items:center;gap:7px}
-table{width:100%;border-collapse:collapse;table-layout:fixed}th{font:700 17px/1.15 Inter;text-align:center;padding:3px 0 5px;border-bottom:2px solid #1A1612;white-space:nowrap}
-th:first-child,td:first-child{text-align:left;width:200px}td{text-align:center;font:600 21px Inter;padding:2px 0}td.g{color:#6B6256}.n{background:#E6E0D3}
-tr.r td:first-child{font-size:19px}tr.r td.n{font-weight:800;font-size:26px}tr.sec td{font:800 19px Inter;padding:3px 0 0;border-top:1px solid #C9C0AF}tr.first td{border-top:0}"""
+table{width:100%;border-collapse:collapse;table-layout:fixed;margin-top:4px}th{font:700 16px/1.15 Inter;text-align:center;padding:2px 0 4px;border-bottom:2px solid #1A1612;white-space:nowrap}
+td{text-align:center;font:600 20px Inter;padding:3px 0;white-space:nowrap}td:first-child,th:first-child{text-align:left;width:152px}td.g{color:#6B6256}.n{background:#E6E0D3}
+tr.r td:first-child{font-size:18px}tr.r td.n{font-weight:800;font-size:23px}tr.tm td{font:800 18px Inter;padding:2px 0}tr.tm td:first-child{font:600 16px Inter;color:#4A4239}"""
 DOT = ' stroke-dasharray="0.1 7" stroke-linecap="round"'
 
 
-def card(F, shots, me, last, head, deck):
+def card(F, shots, events, me, last, head, deck):
     opp = F["home"] if F["away"] == me else F["away"]
     home = F["home"] == me
     cm, co = logo_ink.inks("nhl", me, opp)
     per, over = F["period"], F["through"].startswith(("End", "Final"))
     now = per * 1200 if over and per <= 3 else (per - 1) * 1200 + F["sec"]
     span = min(per, 3) * 1200 if per <= 3 else 3900
-    S = [s for s in shots if not s["empty_net"] and at(s) <= now]
-    L = [s for s in last["shots"] if not s["empty_net"] and at(s) <= now]
     n = last.get("n", 1)      # more than one game: every number and line is the total divided by the number of games
-    if n > 1: L = [dict(s, xg=s["xg"] / n) for s in L if at(s) <= 3600]      # regulation only: not every game had overtime
-    tot = lambda q, t, k=1: dict(sog=sum(s["type"] != "missed-shot" for s in q if s["team"] == t) / k, xg=sum(s["xg"] for s in q if s["team"] == t))
-    a, b, la, lb = tot(S, me), tot(S, opp), tot(L, me, n), tot(L, last["opp"], n)
+    upto = now if n == 1 else min(now, 3600)      # an average covers regulation only: not every game had overtime
+    allS, allL = [s for s in shots if at(s) <= now], [dict(s, xg=s["xg"] / n) for s in last["shots"] if at(s) <= upto]
+    S, L = ([s for s in q if not s["empty_net"]] for q in (allS, allL))      # xG leaves out empty-net shots; goals and shots match the scoreboard
+    bS, bL = [e for e in blocks(events, F["away"], F["home"]) if at(e) <= now], [e for e in last["blocks"] if at(e) <= upto]
+
+    def tot(q, bl, t, secs, k=1):
+        mine = [s for s in q if s["team"] == t]; sog = sum(s["type"] != "missed-shot" for s in mine) / k
+        return dict(goals=sum(s["goal"] for s in mine) / k, sog=sog, sog60=sog / max(secs, 1) * 3600, blocks=sum(e["team"] == t for e in bl) / k,
+                    xg=sum(s["xg"] for s in mine if not s["empty_net"]))
+    a, b, la, lb = tot(allS, bS, me, now), tot(allS, bS, opp, now), tot(allL, bL, me, upto, n), tot(allL, bL, last["opp"], upto, n)
     day = f"Last {n}"
     if n == 1:
         d0, d1 = dt.date.fromisoformat(last["date"]), dt.date.fromisoformat(last["today"])
         day = d0.strftime("%A") if (d1 - d0).days <= 6 else f"{d0:%b}. {d0.day}"
     where = lambda h, t: f"{'vs.' if h else 'at'} {PLACE[t]}"
-    ref, ref_opp = (f"{day} {where(last['home'], last['opp'])}", PLACE[last["opp"]]) if n == 1 else (f"Last {n} games, average", "Opponents")
+    ref = f"{day} {where(last['home'], last['opp'])}" if n == 1 else f"Last {n} games, average"
     left = 1200 - F["sec"]
     clock = F["through"].split(":")[0] if over else f"{left // 60}:{left % 60:02d} left in the {ORD[per]}" if per <= 3 else "Overtime"
-    h_last, h_now = ((f"{day}’s 1st", "Tonight’s 1st") if over and per == 1 else (f"{day} by now", "Tonight") if not over else (f"{day}, same time" if per < 3 else day, "Tonight"))
-    if n > 1: h_last = f"Last {n} by now" if now < 3600 else f"Last {n} average"
+    h_last, h_now, vs = day, "Tonight", "Opponents" if n > 1 else "Against them"
+    h_at = "In regulation" if n > 1 and now > 3600 else "Full game" if F["through"].startswith("Final") else {1200: "After one", 2400: "After two", 3600: "After three"}.get(now, "By this point")
 
     PW, PH, PL = 238, 176, 32
     top = max(a["xg"], b["xg"], la["xg"], lb["xg"], 0.5) * 1.06
@@ -111,8 +127,10 @@ def card(F, shots, me, last, head, deck):
 
     dash = lambda col, w, extra="": f'<svg width="30" height="8"><line x1="2" x2="29" y1="4" y2="4" stroke="{col}" stroke-width="{w}"{extra}/></svg>'
     nm = F["teams"][me]["name"]
-    rows = lambda p, q, c: "".join(f'<tr class="r"><td>{lab}</td><td class="g">{(fmt if fmt else ("{:.1f}" if n > 1 else "{:.0f}").format)(p[k])}</td><td class="n" style="color:{c}">{(fmt or "{:.0f}".format)(q[k])}</td></tr>'
-                                   for k, lab, fmt in (("sog", "Shots on goal", None), ("xg", "Expected goals", "{:.2f}".format)))
+    past, whole = ("{:.1f}" if n > 1 else "{:.0f}").format, "{:.0f}".format
+    rows = "".join(f'<tr class="r"><td>{lab}</td><td class="g">{fp(la[k])}</td><td class="n" style="color:{cm}">{fq(a[k])}</td><td class="g">{fp(lb[k])}</td><td class="n" style="color:{co}">{fq(b[k])}</td></tr>'
+                   for k, lab, fp, fq in (("goals", "Goals", past, whole), ("sog", "Shots on goal", past, whole), ("sog60", "Shots per 60", whole, whole),
+                                          ("blocks", "Blocks", past, whole), ("xg", "Expected goals", "{:.2f}".format, "{:.2f}".format)))
     side = lambda t, c, flip: (f'<span>{team_logo("nhl", t, 34, tight=True)}<b style="color:{c}">{F["teams"][t]["score"]}</b></span>' if not flip else
                                f'<span><b style="color:{c}">{F["teams"][t]["score"]}</b>{team_logo("nhl", t, 34, tight=True)}</span>')
     yl = '<div class="yl">xG added up, shot by shot</div>'
@@ -120,9 +138,8 @@ def card(F, shots, me, last, head, deck):
             f'<div class="two"><div><div class="lab" style="color:{cm}">{nm} chances (xGF)</div>{yl}{chart(me, me, cm)}</div>'
             f'<div><div class="lab" style="color:{co}">Chances against (xGA)</div>{yl}{chart(opp, last["opp"], co)}</div></div>'
             f'<div class="key"><span>{dash(cm, 5)}{dash(co, 5)}Tonight {where(home, opp)}</span><span>{dash(INK, 4, DOT)}{ref}</span></div>'
-            f'<table><tr><th></th><th>{h_last}</th><th class="n">{h_now}</th></tr>'
-            f'<tr class="sec first"><td style="color:{cm}">{nm}</td><td></td><td class="n"></td></tr>{rows(la, a, cm)}'
-            f'<tr class="sec"><td>Against them</td><td class="g">{ref_opp}</td><td class="n" style="color:{co}">{PLACE[opp]}</td></tr>{rows(lb, b, co)}</table>')
+            f'<table><tr class="tm"><td>{h_at}</td><td colspan="2" style="color:{cm}">{nm}</td><td colspan="2" style="color:{co}">{vs}</td></tr>'
+            f'<tr><th></th><th>{h_last}</th><th class="n">{h_now}</th><th>{h_last}</th><th class="n">{h_now}</th></tr>{rows}</table>')
     eyebrow = "Live" if not over else "Final" if F["through"].startswith("Final") else {1: "After one", 2: "After two"}.get(per, "Live")
     return shell("hockey", body, eyebrow=eyebrow, source="Data: NHL. Fine Print model.", size=SIZE, css=CSS), dict(last=la, tonight=a, last_against=lb, tonight_against=b)
 
@@ -133,10 +150,10 @@ def main():
     ap.add_argument("--last", type=int, default=1, help="compare with the average of this many past games")
     ap.add_argument("--out", type=pathlib.Path, default=ROOT / "out/lookin")
     a = ap.parse_args(); me = a.team.upper()
-    F = json.loads((a.dir / "facts.json").read_text()); shots = json.loads((a.dir / "events.json").read_text())["shots"]
+    F = json.loads((a.dir / "facts.json").read_text()); E = json.loads((a.dir / "events.json").read_text())
     if me not in (F["home"], F["away"]): sys.exit(f"{me} isn't in this game ({F['away']} at {F['home']})")
     last = last_game(me, F["game_id"], a.last)
-    page, nums = card(F, shots, me, last, a.head, a.deck)
+    page, nums = card(F, E["shots"], E["events"], me, last, a.head, a.deck)
     if a.last > 1: print(F["through"], "| average of:", *(f"{g['date']} {'vs' if g['home'] else 'at'} {g['opp']} {g['gf']}-{g['ga']} {g['end']};" for g in last["games"]))
     else: print(F["through"], "| last game:", last["date"], "vs" if last["home"] else "at", last["opp"])
     print(json.dumps(nums))

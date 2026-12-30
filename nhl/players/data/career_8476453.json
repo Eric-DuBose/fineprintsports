@@ -6,21 +6,21 @@
  "color": "#00205B",
  "center": "Career through December 29, 2026",
  "deck": "Career in review: 14 seasons, all with Tampa Bay, 58th pick in 2011.<br>The Lightning suspended him without pay on December 30th and will trade him.",
- "big_cols": "180px 180px 220px 165px 195px 1fr",
+ "big_cols": "180px 180px 215px 175px 200px 1fr",
  "big_notes": [
-  "2nd in team history",
-  "1st in team history",
-  "1st in team history",
-  "regular season"
+  "TBL rank: 2nd",
+  "TBL rank: 1st",
+  "TBL rank: 1st",
+  "TBL rank: 5th"
  ],
  "big_extra": [
   [
    "1.28",
-   "points per game<br>career"
+   "points per game<br>TBL rank: 1st"
   ],
   [
    "177",
-   "playoff points<br>1st in team history"
+   "playoff points<br>TBL rank: 1st"
   ]
  ],
  "chart_title": "Points by season <span>with his awards and trips to the Stanley Cup Final</span>",

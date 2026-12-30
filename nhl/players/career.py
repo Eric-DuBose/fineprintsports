@@ -36,14 +36,14 @@ def facts(f):
     return D, S, T, PO, xg, gne
 
 
-def trophy(which, cx, base, h=86):
+def trophy(which, cx, base, h=43):
     """The photo of a trophy (background already cut out) standing on y = base; nothing when the photo isn't there. The photos aren't ours, so they stay out of this public repo: copy them from the project files, brand/trophies. Eric, Dec 30 2026: real photos, never a drawing."""
     f = ROOT / f"nhl/players/data/trophies/{which}.png"
     if not f.exists(): print("no photo for", which); return ""
     return f'<image href="data:image/png;base64,{base64.b64encode(f.read_bytes()).decode()}" x="{cx - 36}" y="{base - h}" width="72" height="{h}" preserveAspectRatio="xMidYMax meet"/>'
 
 
-def chart(S, col, W=1112, H=446, L=104):
+def chart(S, col, W=1112, H=408, L=152):
     cw = (W - L) / len(S); x = lambda i: L + cw * (i + .5); top, bot = 112, H - 8; y = lambda v: bot - (bot - top) * v / 150
     s = f'<svg width="{W}" height="{H}" style="display:block">'
     for v in (0, 50, 100): s += f'<line x1="{L}" x2="{W}" y1="{y(v)}" y2="{y(v)}" stroke="{INK}" stroke-opacity="{.5 if v == 0 else .15}"/><text x="{L - 12}" y="{y(v) + 6 - 6 * (v == 0)}" text-anchor="end" font-size="17" font-weight="600" fill="{MUTE}">{v}</text>'
@@ -64,10 +64,10 @@ def chart(S, col, W=1112, H=446, L=104):
             s += f'<circle cx="{x(i)}" cy="{y(p)}" r="8" fill="{"#F4EFE6" if now else col}" stroke="{col}" stroke-width="4"/><text x="{x(i) + dx}" y="{y(p) + (38 if up and fall else -18)}" text-anchor="middle" font-size="26" font-weight="800" fill="{col}">{p}</text>'
             if now: s += f'<text x="{x(i)}" y="{y(p) + 32}" text-anchor="middle" font-size="16" font-weight="600" fill="{MUTE}">so far</text>'
         if q.get("final"):
-            ph = trophy("stanley-cup" if q["final"] == "won" else "prince-of-wales", x(i), bot - 3); up = 114 if ph else 26   # the trophy for a trip to the Final stands on the season it belongs to
-            s += ph + "".join(f'<text x="{x(i) + (8 if i and (q["g"] + q["a"]) - (S[i - 1]["g"] + S[i - 1]["a"]) > 40 and S[i - 1]["gp"] else 0)}" y="{bot - up + 18 * j}" text-anchor="middle" font-size="15.5" font-weight="700" fill="{INK}">{t}</text>' for j, t in enumerate(("Won", "Cup") if q["final"] == "won" else ("Lost", "Final")))
+            ph = trophy("stanley-cup" if q["final"] == "won" else "prince-of-wales", x(i), bot - 3); up = 70 if ph else 26   # the trophy for a trip to the Final stands on the season it belongs to
+            s += ph + "".join(f'<text x="{x(i)}" y="{bot - up + 18 * j}" text-anchor="middle" font-size="15.5" font-weight="700" fill="{INK}">{t}</text>' for j, t in enumerate(("Won", "Cup") if q["final"] == "won" else ("Lost", "Final")))
         for j, t in enumerate(q.get("won", [])):
-            s += f'<text x="{x(i)}" y="{18 + 21 * j}" text-anchor="middle" font-size="15.5" font-weight="800" fill="{RED}">{t}</text>'
+            s += f'<text x="{x(i)}" y="{18 + 21 * j}" text-anchor="middle" font-size="14" font-weight="800" fill="{RED}">{t}</text>'
     return s + "</svg>"
 
 
@@ -75,7 +75,7 @@ CSS = f"""*{{box-sizing:border-box;margin:0;padding:0}}body{{width:1200px;height
 svg text{{font-family:Inter}}svg{{flex-shrink:0}}.top{{display:flex;align-items:center;gap:24px;margin:4px 0 14px}}h1{{font:800 66px/1 Inter;letter-spacing:-.04em}}.deck{{font:500 23px/1.34 Inter;margin-top:9px}}
 .big{{display:grid;border-top:4px solid {INK};padding:14px 0 16px}}.big div{{font:600 18px/1.25 Inter;color:{MUTE}}}.big b{{display:block;font:800 62px/1 Inter;letter-spacing:-.04em;margin-bottom:5px}}
 .ct{{border-top:4px solid {INK};padding:11px 0 14px;font:800 23px/1.2 Inter}}.ct span{{font-weight:500;color:{MUTE}}}
-table{{width:100%;border-collapse:collapse;table-layout:fixed}}td{{border-top:1.5px solid #1A161230;text-align:center;font:600 20px/1 Inter;padding:8.5px 0}}td:first-child{{text-align:left;width:104px;font-size:17px;line-height:1.05}}tr.y td{{font-weight:700;font-size:18px;border-top:2.5px solid {INK}}}
+table{{width:100%;border-collapse:collapse;table-layout:fixed}}td{{border-top:1.5px solid #1A161230;text-align:center;font:500 17px/1 Inter;padding:7px 0}}td:first-child{{text-align:left;width:152px;font-size:18px;font-weight:600}}tr.y td{{font-weight:800;border-top:2.5px solid {INK}}}tr.gap td{{border:0;padding:0;height:13px}}
 .st{{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 34px;border-top:4px solid {INK};margin-top:16px;padding-top:15px;flex:1;align-content:space-between}}.st div{{font:500 21px/1.34 Inter}}.st b{{display:block;font:800 27px/1.2 Inter;letter-spacing:-.02em;margin-bottom:3px}}
 .st ul{{list-style:none}}.st li{{padding-left:19px;text-indent:-19px}}.st li:before{{content:"\\2022";display:inline-block;width:19px;text-indent:0;font-weight:800}}"""
 JS = """const{chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1200,height:1500},deviceScaleFactor:2});await p.goto('file://'+process.argv[2]);await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(250);
@@ -105,8 +105,11 @@ if __name__ == "__main__":
     born = next(date.fromisoformat(r["birth_date"]) for r in csv.DictReader(open(ROOT / "nhl/players/data/bios.csv")) if r["player_id"] == str(D["id"]))
     run = 0
     for s in S: run += s["g"] + s["a"]; s["run"], s["age"] = run, int(s["season"][:4]) - born.year + ((born.month, born.day) <= (1, 31))   # age on January 31 of the season, the usual hockey convention
-    tab = ('<table><tr class="y"><td>Season</td>' + "".join(f"<td>{s['season'][2:]}</td>" for s in S) + "</tr>" + row("Age", lambda s: s["age"]) + row("Games", g("gp")) + row("Goals", g("g")) + row("Assists", g("a"))
-           + row("Playoff<br>points", lambda s: s["po"][1] + s["po"][2] if s.get("po") else "–") + row("Career<br>points", lambda s: f"{s['run']:,}") + "</table>")
+    gap = f'<tr class="gap"><td colspan="{len(S) + 1}"></td></tr>'
+    tab = ('<table><tr class="y"><td>Season</td>' + "".join(f"<td>{s['season'][2:]}</td>" for s in S) + "</tr>" + row("Age", lambda s: s["age"]) + gap
+           + row("Games", g("gp")) + row("Goals", g("g")) + row("Assists", g("a")) + row("Points", lambda s: s["g"] + s["a"] if s["gp"] else "–")
+           + row("Points per game", lambda s: f"{(s['g'] + s['a']) / s['gp']:.2f}" if s["gp"] else "–") + gap
+           + row("Playoff points", lambda s: s["po"][1] + s["po"][2] if s.get("po") else "–") + row("Career points", lambda s: f"{s['run']:,}") + "</table>")
     st = "".join(talk(h, t, **fill) for h, t in D["standouts"])
     html = f"""<!doctype html><meta charset=utf-8><style>{CSS}.big{{grid-template-columns:{D["big_cols"]}}}</style><body>{masthead_html("hockey", center=D["center"])}
 <div class="top">{team_logo("nhl", D["team"], 124, tight=True)}<div><h1 style="color:{col}">{D["name"]}</h1><div class="deck">{D["deck"]}</div></div></div>

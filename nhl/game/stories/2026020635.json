@@ -1,0 +1,53 @@
+{
+ "fine_print": "Philipp Grubauer stopped 24 of 25 shots.",
+ "post": "The Kraken never trailed. Philipp Grubauer stopped 24 of 25 shots for the Kraken.",
+ "alt": "Graphic for Flyers 1, Kraken 3. Seattle win chance after each goal: 67%, 87%, 91%, 99%. Deserve to Win: Philadelphia 53.3%, Seattle 46.7%, with a grid of simulated scores. Rink map of goals and chances, a table of team chances, and every shot in order. Three stars: Dan Vladar, Philipp Grubauer, Jared McCann. Goaltenders: Grubauer 24 of 25, Vladar 32 of 34.",
+ "written_by": "claude-haiku-5-5",
+ "fact_lock": [
+  [
+   "post",
+   "On the numbers, Philadelphia had the better chances overall.",
+   "no xG kept"
+  ],
+  [
+   "post",
+   "Seattle's Philipp Grubauer stopped 24 of 25 shots, 1.6 goals better than expected.",
+   "no goals for Philipp Grubauer; unread: 1, better"
+  ],
+  [
+   "fine_print",
+   "Philadelphia had more expected goals (xG) overall, 2.56 to 2.35, but Seattle had more at 5-on-5, 1.74 to 1.52.",
+   "unread: 1, 2, 3, 4, 5, 6, 7, goals, more"
+  ],
+  [
+   "vt",
+   "Replaying every shot at league-average goaltending, Philadelphia wins 53.3% of the time.",
+   "zone time ; also unread: every, shot, wins"
+  ],
+  [
+   "vt",
+   "Grubauer's 1.6 goals saved above expected carried Seattle.",
+   "no goals for Philipp Grubauer; unread: 1, saved"
+  ],
+  [
+   "calls",
+   "1.6 Goals saved above expected for Philipp Grubauer, 24 of 25",
+   "not confirmed"
+  ],
+  [
+   "calls",
+   "1.74 Seattle's expected goals at 5-on-5, to Philadelphia's 1.52",
+   "not confirmed"
+  ],
+  [
+   "calls",
+   "53.3% Philadelphia's Deserve to Win, to Seattle's 46.7%",
+   "not confirmed"
+  ],
+  [
+   "calls",
+   "35-25 Shots on goal, Seattle 35 to Philadelphia 25",
+   "not confirmed"
+  ]
+ ]
+}

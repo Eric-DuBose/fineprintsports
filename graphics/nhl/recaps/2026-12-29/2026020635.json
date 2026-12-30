@@ -1,0 +1,162 @@
+{
+ "text": "Kraken 3, Flyers 1\n\nThe Kraken never trailed. Philipp Grubauer stopped 24 of 25 shots for the Kraken.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #LetsGoFlyers #SeaKraken",
+ "text_bsky": "Kraken 3, Flyers 1\n\nThe Kraken never trailed. Philipp Grubauer stopped 24 of 25 shots for the Kraken.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #LetsGoFlyers #SeaKraken",
+ "alt": "Graphic for Flyers 1, Kraken 3. Seattle win chance after each goal: 67%, 87%, 91%, 99%. Deserve to Win: Philadelphia 53.3%, Seattle 46.7%, with a grid of simulated scores. Rink map of goals and chances, a table of team chances, and every shot in order. Three stars: Dan Vladar, Philipp Grubauer, Jared McCann. Goaltenders: Grubauer 24 of 25, Vladar 32 of 34.",
+ "game_id": "2026020635",
+ "png": "2026020635.png",
+ "built_at": "2026-12-30T05:23:12.535236+00:00",
+ "facts": {
+  "game_id": 2026020635,
+  "final": "Flyers 1, Kraken 3",
+  "winner": "Seattle",
+  "loser": "Philadelphia",
+  "home": "Seattle",
+  "away": "Philadelphia",
+  "game_of_the_night": false,
+  "records_after": {
+   "Philadelphia": "15-19-7, 37 pts",
+   "Seattle": "16-14-7, 39 pts"
+  },
+  "goals": [
+   {
+    "time": "2nd 10:28",
+    "team": "SEA",
+    "scorer": "Jordan Eberle",
+    "tag": ""
+   },
+   {
+    "time": "2nd 17:32",
+    "team": "SEA",
+    "scorer": "Jared McCann",
+    "tag": "(PP)"
+   },
+   {
+    "time": "3rd 16:52",
+    "team": "PHI",
+    "scorer": "Christian Dvorak",
+    "tag": ""
+   },
+   {
+    "time": "3rd 19:12",
+    "team": "SEA",
+    "scorer": "Kaapo Kakko",
+    "tag": "(EN)"
+   }
+  ],
+  "shots_on_goal": {
+   "Philadelphia": 25,
+   "Seattle": 35
+  },
+  "unblocked_shots": {
+   "Philadelphia": 45,
+   "Seattle": 44
+  },
+  "xg_no_empty_net": {
+   "Philadelphia": 2.56,
+   "Seattle": 2.35
+  },
+  "empty_net_goals": {
+   "Philadelphia": 0,
+   "Seattle": 1
+  },
+  "story_on_graphic": {
+   "headline": "The Kraken never trailed and led for 30 minutes",
+   "sentence": "The chances were nearly even, 2.56 xG to 2.35, and Philipp Grubauer stopped 24 of 25 shots."
+  },
+  "xg_5v5": {
+   "Philadelphia": 1.52,
+   "Seattle": 1.74
+  },
+  "deserve_to_win_pct": {
+   "Philadelphia": 53.3,
+   "Seattle": 46.7
+  },
+  "pregame_win_chance_pct": {
+   "Philadelphia": 56,
+   "Seattle": 44
+  },
+  "loser_never_topped_its_pregame_win_chance_pct": 56,
+  "win_chance_after_each_goal_home_pct": [
+   67,
+   87,
+   91,
+   99
+  ],
+  "offensive_zone_time_pct": {
+   "Philadelphia": 55,
+   "Seattle": 45
+  },
+  "faceoffs_won": {
+   "Philadelphia": 25,
+   "Seattle": 24
+  },
+  "faceoff_impact_win_chance_points_to_away": 4.1,
+  "power_plays_goals": {
+   "Philadelphia": "3 (0)",
+   "Seattle": "4 (2)"
+  },
+  "goalies": {
+   "SEA": [
+    {
+     "name": "P. Grubauer",
+     "saves": 24,
+     "shots": 25,
+     "gsax": 1.56,
+     "pctile_vs_nhl_starts": 85
+    }
+   ],
+   "PHI": [
+    {
+     "name": "D. Vladar",
+     "saves": 32,
+     "shots": 34,
+     "gsax": 0.35,
+     "pctile_vs_nhl_starts": 56
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Dan Vladar",
+    "team": "PHI",
+    "game_score": 1.7,
+    "line": "32 saves on 34 shots, +0.4 goals saved above expected"
+   },
+   {
+    "name": "Philipp Grubauer",
+    "team": "SEA",
+    "game_score": 1.65,
+    "line": "24 saves on 25 shots, +1.6 goals saved above expected"
+   },
+   {
+    "name": "Jared McCann",
+    "team": "SEA",
+    "game_score": 1.18,
+    "line": "1 goal, 0.16 individual xG, 4 shots"
+   }
+  ]
+ },
+ "headline": "Kraken 3, Flyers 1",
+ "pregame_source": "card",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude",
+ "cards": [
+  {
+   "png": "cards/2026020635_1.png",
+   "alt": "Kraken 3, Flyers 1. Deserve to win: Flyers, 53%, with every shot replayed at its chance of going in. Grid of how often each score came up."
+  },
+  {
+   "png": "cards/2026020635_2.png",
+   "alt": "Kraken 3, Flyers 1. Rink map of every goal and big chance. Goals: Eberle (Kraken), 2nd 10:28, 35 feet, 2% chance; McCann (PP) (Kraken), 2nd 17:32, 40 feet, 8% chance; Dvorak (Flyers), 3rd 16:52, 10 feet, 8% chance; Kakko (EN) (Kraken), 3rd 19:12, 75 feet, 61% chance."
+  },
+  {
+   "png": "cards/2026020635_3.png",
+   "alt": "Kraken 3, Flyers 1. The chances, Flyers then Kraken: xG (5-on-5) 1.52 to 1.74; xG (all) 2.56 to 2.35; Offensive zone 55.2% to 44.8%; Time in the lead 0:00 to 29:32; Best chances 1 to 4; Inner-slot shots 10 to 5; Power-play goals 0 for 3 to 2 for 4; Power-play xG 0.54 to 0.44; xG off faceoffs 0.24 to 0.02; Faceoffs won 25 (51%) to 24 (49%); Faceoff impact +4.1% to −4.1%."
+  },
+  {
+   "png": "cards/2026020635_4.png",
+   "alt": "Kraken 3, Flyers 1. Every unblocked shot in order by period: Flyers 45, Kraken 44, with goals, best chances and power plays marked, and the score and win chance after each goal."
+  }
+ ]
+}

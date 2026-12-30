@@ -1,0 +1,142 @@
+{
+ "text": "Golden Knights 5, Blackhawks 2\n\nOur model gave Chicago a 68% win chance with 8:36 left in the second. Chicago had 30 shots to Vegas's 20. The graphic shows every shot in order.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #VegasBorn #Blackhawks",
+ "text_bsky": "Golden Knights 5, Blackhawks 2\n\nOur model gave Chicago a 68% win chance with 8:36 left in the second. Chicago had 30 shots to Vegas's 20. The graphic shows every shot in order.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #VegasBorn #Blackhawks",
+ "alt": "Final score Golden Knights 5, Blackhawks 2. Win chance after each goal, peaking at 68% for Chicago with 8:36 left in the second. Deserve to Win grid of simulated scores: Chicago 65%, Vegas 35%. Rink map of goals and chances, team chances table (Chicago 2.66 xG, Vegas 1.88), every shot in order. Three stars: Rondbjerg, Donato, Karlsson. Goalies: S. Knight 15 of 19, A. Hill 28 of 30.",
+ "game_id": "2026020631",
+ "png": "2026020631.png",
+ "built_at": "2026-12-30T03:38:17.147136+00:00",
+ "facts": {
+  "game_id": 2026020631,
+  "final": "Golden Knights 5, Blackhawks 2",
+  "winner": "Vegas",
+  "loser": "Chicago",
+  "home": "Chicago",
+  "away": "Vegas",
+  "game_of_the_night": false,
+  "records_after": {
+   "Vegas": "21-9-11, 53 pts",
+   "Chicago": "14-22-2, 30 pts"
+  },
+  "shots_on_goal": {
+   "Vegas": 20,
+   "Chicago": 30
+  },
+  "unblocked_shots": {
+   "Vegas": 35,
+   "Chicago": 48
+  },
+  "xg_no_empty_net": {
+   "Vegas": 1.88,
+   "Chicago": 2.66
+  },
+  "empty_net_goals": {
+   "Vegas": 1,
+   "Chicago": 0
+  },
+  "story_on_graphic": {
+   "headline": "The Golden Knights trailed for 22 minutes and came back to win",
+   "sentence": "The Blackhawks had the better chances, 2.66 xG to 1.88, but the Golden Knights scored five times on just 20 shots."
+  },
+  "xg_5v5": {
+   "Vegas": 1.15,
+   "Chicago": 1.96
+  },
+  "deserve_to_win_pct": {
+   "Vegas": 35.0,
+   "Chicago": 65.0
+  },
+  "pregame_win_chance_pct": {
+   "Vegas": 57,
+   "Chicago": 43
+  },
+  "loser_peak_win_chance": {
+   "pct": 68,
+   "when": "8:36 left in the second"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   61,
+   46,
+   23,
+   46,
+   13,
+   1,
+   0
+  ],
+  "offensive_zone_time_pct": {
+   "Vegas": 38,
+   "Chicago": 62
+  },
+  "faceoffs_won": {
+   "Vegas": 22,
+   "Chicago": 24
+  },
+  "faceoff_impact_win_chance_points_to_away": 4.3,
+  "power_plays_goals": {
+   "Vegas": "2 (0)",
+   "Chicago": "2 (0)"
+  },
+  "goalies": {
+   "CHI": [
+    {
+     "name": "S. Knight",
+     "saves": 15,
+     "shots": 19,
+     "gsax": -2.12,
+     "pctile_vs_nhl_starts": 8
+    }
+   ],
+   "VGK": [
+    {
+     "name": "A. Hill",
+     "saves": 28,
+     "shots": 30,
+     "gsax": 0.66,
+     "pctile_vs_nhl_starts": 65
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Jonas Rondbjerg",
+    "team": "VGK",
+    "game_score": 1.95,
+    "line": "2 goals, 1.02 individual xG, 2 shots"
+   },
+   {
+    "name": "Ryan Donato",
+    "team": "CHI",
+    "game_score": 1.63,
+    "line": "1 goal, 1 assist, 0.48 individual xG, 4 shots"
+   },
+   {
+    "name": "William Karlsson",
+    "team": "VGK",
+    "game_score": 1.53,
+    "line": "1 goal, 0.33 individual xG, 3 shots"
+   }
+  ]
+ },
+ "headline": "Golden Knights 5, Blackhawks 2",
+ "pregame_source": "card",
+ "gotn": false,
+ "status": "held: nothing past the side margins",
+ "copy": "claude",
+ "cards": [
+  {
+   "png": "cards/2026020631_1.png",
+   "alt": "Golden Knights 5, Blackhawks 2. Deserve to win: Blackhawks, 65%, with every shot replayed at its chance of going in. Grid of how often each score came up."
+  },
+  {
+   "png": "cards/2026020631_2.png",
+   "alt": "Golden Knights 5, Blackhawks 2. Rink map of every goal and big chance. Goals: Donato (Blackhawks), 1st 12:42, 21 feet, 12% chance; Karlsson (Golden Knights), 2nd 14:12, 25 feet, 11% chance; McNabb (Golden Knights), 2nd 18:36, 40 feet, 5% chance; Nazar (Blackhawks), 3rd 3:17, 53 feet, 2% chance; Stone (SH) (Golden Knights), 3rd 14:59, 5 feet, 35% chance; Rondbjerg (SH) (Golden Knights), 3rd 15:53, 22 feet, 8% chance; Rondbjerg (EN) (Golden Knights), 3rd 17:11, 7 feet, 93% chance."
+  },
+  {
+   "png": "cards/2026020631_3.png",
+   "alt": "Golden Knights 5, Blackhawks 2. The chances, Golden Knights then Blackhawks: xG (5-on-5) 1.15 to 1.96; xG (all) 1.88 to 2.66; Offensive zone 37.8% to 62.2%; Time in the lead 9:42 to 21:30; Best chances 3 to 2; Inner-slot shots 8 to 6; Power-play goals 0 for 2 to 0 for 2; Power-play xG 0.30 to 0.53; xG off faceoffs 0.26 to 0.04; Faceoffs won 22 (48%) to 24 (52%); Faceoff impact +4.3% to −4.3%."
+  },
+  {
+   "png": "cards/2026020631_4.png",
+   "alt": "Golden Knights 5, Blackhawks 2. Every unblocked shot in order by period: Golden Knights 35, Blackhawks 48, with goals, best chances and power plays marked, and the score and win chance after each goal."
+  }
+ ]
+}

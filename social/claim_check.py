@@ -472,6 +472,7 @@ def chance(r, m):
     if re.search(r"\b(?:shot|shooting|from (?:the field|three|deep)|field goal)", near) and g.sport == "nba" and not re.search("chance|replay|average", near):
         f = lambda t: abs(float(g.tstat(t, "fieldGoalPct") or -9) - x) < 1.01 or abs(float(g.tstat(t, "threePointFieldGoalPct") or -9) - x) < 1.01
         o = re.search(rf"to ⟨T:(\w+)⟩'?s? $", bef); v, why = either(r, o.group(1) if o else k, f); put(r, m, v, f"shooting percent {why}"); return
+    if x in (0, 100): put(r, m, NO, "no win chance is 0% or 100% before the game is over"); return
     if not re.search(r"chance|favorite|pick|odds|to win|underdog|win|was at|peak|low|model|from|to", near): put(r, m, DUNNO, "percent of what"); return
     t2 = re.search(rf"(?:gave|had|have|gives|put) (?:the )?⟨T:(\w+)⟩(?:'s)?[^.;⟨]{{0,40}}$", r.s[:a]) or re.search(rf"⟨T:(\w+)⟩, (?:who|which) [^.;⟨]{{0,40}}$", r.s[:a]) or re.search(rf"⟨T:(\w+)⟩'s? [^.;⟨]{{0,60}}$", r.s[:a]); k = t2.group(1) if t2 else k
     aft1 = re.split(r"\d+%|[.;]", aft)[0]; bef1 = re.split(r"\d+%", bef)[-1]

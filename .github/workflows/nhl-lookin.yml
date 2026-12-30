@@ -61,7 +61,7 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           git switch --orphan lookin-output
           git rm -rfq --cached . 2>/dev/null || true
-          git clean -fdxq
+          git clean -fdxq -e nhl/game/data/xg_model.pkl   # keep the fitted model, or the once-a-day cache saves nothing and every run refits
           cp -r /tmp/lookin lookin
           date -u +%FT%TZ > lookin/UPDATED
           git add lookin

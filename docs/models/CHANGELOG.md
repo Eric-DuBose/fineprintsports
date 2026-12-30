@@ -18,6 +18,14 @@ Format:
 
 ---
 
+## 2026-12-29 · NHL last 5 adjusted for tonight's opponent (M-036), new, in test
+- Change: new, on call only. The in-progress card can restate a team's last 5 games for tonight's opponent and rink (`story.py --last 5 --adjust`). Each past game's xG and shots are multiplied by one factor from season attack and defense ratings plus home ice. Goals, blocks, turnovers and high-quality % stay as they happened.
+- Why: Eric, Dec 29. The last 5 opponents can be much stronger or weaker than tonight's.
+- Evidence: walk-forward from Nov 10, 680 team-games, squared error against the plain last-5 average, full regulation: xG against 7.8% lower [2.5, 13.2], shots against 6.6% [1.7, 11.3], shots for 5.3% [1.5, 9.3], xG for 4.3% [-0.2, 9.1], which could still be noise. A factor for each period did no better on any of the four and worse on xG against in the 1st, so there is one per game. Points percentage added nothing. Script: nhl/review/last5_opponent.py.
+- Known: the league average still predicts the next game a little better than any last-5 version, so the card describes recent games and is never captioned as what to expect.
+- Posts affected: none. Eric OK: to build and test, Dec 29; he hasn't chosen it over the plain average.
+- Rolled back if: the same script, rerun at the monthly refinement, shows no gain on shots or xG against.
+
 ## 2026-12-29 · NFL win probability (FP-WP, model 23) v3 -> v3.1 · PR 329
 - Change: the chance before a field goal try is now the make chance times the value after a make, plus the miss chance times the value after a miss, both from the same model. Kicks of 60 yards or more use a make chance that keeps falling. No model was refit.
 - Why: Giants at Lions (Dec 28). The recap printed the Lions' own made field goal as 92% to 85%. The snap before the kick was rated too high, in v3 and in v2.3 before it.

@@ -249,6 +249,7 @@ def main(args):
     for gid in ids:
         pbp = fetch_pbp.get(f"{fetch_pbp.API}/gamecenter/{gid}/play-by-play")
         if not pbp or not pbp.get("plays"): print(gid, "no play-by-play yet"); continue
+        if not any(p.get("typeDescKey") in ("shot-on-goal", "missed-shot", "goal") for p in pbp["plays"]): print(gid, "no shots yet"); continue      # one game just under way must not stop the rest
         facts = build(gid, pbp, toi_report(gid, "H"), toi_report(gid, "V"), m)
         d = OUT / str(gid); d.mkdir(parents=True, exist_ok=True)
         ev = {k: facts.pop(k) for k in ("shots", "events")}

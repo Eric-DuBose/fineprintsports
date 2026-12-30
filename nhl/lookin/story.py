@@ -141,7 +141,7 @@ def card(F, shots, events, me, last, head, deck):
 
     dash = lambda col, w, extra="": f'<svg width="30" height="8"><line x1="2" x2="29" y1="4" y2="4" stroke="{col}" stroke-width="{w}"{extra}/></svg>'
     nm = F["teams"][me]["name"]
-    past, whole, pct = ("{:.1f}" if n > 1 else "{:.0f}").format, "{:.0f}".format, "{:.0f}%".format
+    past, whole, pct = ("{:.1f}" if n > 1 else "{:.0f}").format, lambda v: str(int(v + 0.5)), lambda v: f"{int(v + 0.5)}%"      # halves round up
 
     def trio(p, q, k, fp, fq, c, cls):
         x, y = fp(p[k]), fq(q[k]); d = round(float(y.rstrip("%")) - float(x.rstrip("%")), 2)      # from the printed numbers, so the row adds up

@@ -131,6 +131,7 @@ written from it by `python scripts/assets.py readme`, so don't edit the tables b
 | G-111 | NBA trade card | NBA | live | NBA Desk Editor | `nba/trades/card.py` |  |
 | G-112 | NHL hot player story card | NHL | live | NHL Desk Editor | `graphics/scheduled/nhl-mercuri-2026-12-29.png` |  |
 | G-113 | NHL Head to Head | NHL | on call | NHL Desk Editor | `nhl/versus/versus.py` |  |
+| G-114 | 57 years underwater: the Bills' road back to .500 | NFL | live | NFL Desk Editor | `graphics/promo/bills-500-2026-12-30.png` |  |
 
 ## Videos
 

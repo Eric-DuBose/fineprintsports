@@ -3185,5 +3185,16 @@
   "owner": "NHL Desk Editor",
   "what": "Any NHL game, live or finished, one team against the other: all-situations xG beside 5v5 xG, the counts split the same way, home team on the right",
   "script": "nhl/versus/versus.py"
+ },
+ {
+  "no": "G-114",
+  "id": "57-years-underwater-the-bills-road-back-to-500",
+  "name": "57 years underwater: the Bills' road back to .500",
+  "type": "G",
+  "sport": "NFL",
+  "state": "live",
+  "owner": "NFL Desk Editor",
+  "what": "Every Bills regular season game since 1960 as an ocean floor, with .500 as the water line",
+  "script": "graphics/promo/bills-500-2026-12-30.png"
  }
 ]

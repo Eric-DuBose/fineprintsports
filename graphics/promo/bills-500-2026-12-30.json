@@ -1,0 +1,46 @@
+{
+ "date": "2026-12-30",
+ "png": "bills-500-2026-12-30.png",
+ "text": "The last time the Bills were .500 all time, it was October 1969. They have spent the 899 games since then underwater, as deep as 69 games under in 1987.\n\nA win Sunday in Miami gets them back to even at 512-512-8.\n\n#BillsMafia #NFL",
+ "alt": "57 years underwater. A line chart of every Buffalo Bills regular season game since 1960, drawn as an ocean floor with .500 as the water line. They peak at 20 games over on Sept. 10, 1967, are last at .500 on Oct. 19, 1969, and hit bottom at 69 games under on Oct. 11, 1987. Four straight Super Bowl seasons lift them to 9 under by Nov. 19, 2000. They sink to 63 under by Dec. 23, 2018, then climb to 1 under now, at 511-512-8. A win Sunday in Miami makes it 512-512-8. Our model gives Buffalo an 88.8% chance.",
+ "headline": "57 years underwater: the Bills are one win from .500 all time",
+ "facts": {
+  "ask": "Eric, Dec 30 2026: post at 7:30 PM ET with #BillsMafia #NFL. Use only those two hashtags.",
+  "scope": "Regular season only, 1960 through Dec 25 2026. Games under = losses minus wins. 1,031 games.",
+  "all_time": "511-512-8, one game under .500. A win makes it 512-512-8, exactly .500",
+  "last_at_500": "Oct 19 1969, at 63-63-6 after a 50-21 loss at Oakland; below .500 after every one of the 899 games since",
+  "peak": "20 games over, Sept 10 1967",
+  "low": "69 games under, Oct 11 1987",
+  "peak_after": "9 under, Nov 19 2000",
+  "low_2018": "63 under, Dec 23 2018",
+  "chapters": {
+   "1960 to Sept 10 1967": "57-37-5 (.601), AFL champions 1964 and 1965",
+   "to Oct 11 1987": "101-190-3 (.349), 1-13 in 1971, 2-14 in 1984 and 1985",
+   "to Nov 19 2000": "137-77 (.640), Super Bowls after the 1990, 1991, 1992 and 1993 seasons",
+   "to Dec 23 2018": "119-173 (.408), no playoffs in the 2000 to 2016 seasons",
+   "since": "97-35 (.735)"
+  },
+  "allen": "101-41 as the official starter (Pro Football Reference)",
+  "since_2019": "96 regular season wins, most in the NFL (Chiefs next with 94)",
+  "season_2026": "13-2, both losses to New England; win No. 500 was Sept 17 vs Detroit, the first regular season game at new Highmark Stadium",
+  "next": "Buffalo at Miami, Sunday Jan 3 2027, 1:00 PM ET",
+  "model": "The Fine Print NFL model, Dec 30: Buffalo 88.8% to win",
+  "sources": "nflverse and FiveThirtyEight game scores; all 67 season records match Wikipedia and Pro Football Reference"
+ },
+ "league": {
+  "sport": "nfl",
+  "rows": {
+   "BUF": "13-2",
+   "MIA": "1-14"
+  },
+  "slate": [
+   [
+    "BUF",
+    "MIA",
+    "2027-01-03",
+    "1:00 PM"
+   ]
+  ]
+ },
+ "at": "2026-12-30T19:30:00-05:00"
+}

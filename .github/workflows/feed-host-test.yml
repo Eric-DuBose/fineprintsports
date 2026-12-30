@@ -1,0 +1,36 @@
+# One-off, never merged: a throwaway Cloudflare project checks whether the league feeds answer from there, then is deleted.
+# Shows status, timing and size only, behind a random key. Does not touch the private site.
+name: Feed host test
+on:
+  push:
+    branches: ["claude/feed-host-test"]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Deploy the throwaway project and poll
+        working-directory: site/feedtest
+        run: |
+          P=feedtest-$(openssl rand -hex 5); K=$(openssl rand -hex 16); echo "::add-mask::$K"; echo "P=$P" >> "$GITHUB_ENV"
+          sed -i "s/__KEY__/$K/" functions/check.js
+          npx --yes wrangler@4 pages project create "$P" --production-branch main
+          npx --yes wrangler@4 pages deploy dist --project-name "$P" --branch main --commit-dirty=true
+          sleep 45
+          D=$(TZ=America/New_York date +%F)
+          for i in $(seq 1 14); do
+            date -u +%T; curl -s -m 60 -H "x-key: $K" "https://$P.pages.dev/check?d=$D" | head -c 3000; echo
+            echo -n "from GitHub: "; curl -s "https://api-web.nhle.com/v1/score/$D" | jq -c '[.games[]|select(.gameState=="LIVE" or .gameState=="CRIT")|[.id,.period,.clock.timeRemaining]]'
+            sleep 30
+          done
+      - name: Delete the throwaway project
+        if: always() && env.P != ''
+        run: npx --yes wrangler@4 pages project delete "$P" --yes && npx --yes wrangler@4 pages project list

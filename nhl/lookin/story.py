@@ -7,7 +7,8 @@ Add --last 5 to compare with the average of the last 5 games at the same point (
 The last game is found in our own play-by-play and scored by the same xG model. Works at any point of any game. Posts nothing.
 
 Eric's layout, Dec 28 2026: score line, one-line headline and deck, xGF and xGA charts, a table (goals, shots,
-shots per 60, blocks, turnovers and xG, for and against, with the difference, since Dec 29). Turnovers = giveaways + the other team's takeaways. Tonight is solid team color, the
+shots per 60, blocks, turnovers and xG, for and against, with the difference and the xG gap, since Dec 29). High-quality % = share of
+unblocked shots with 15% or better odds of scoring; the average pools every shot from the past games. Turnovers = giveaways + the other team's takeaways. Tonight is solid team color, the
 last game is dotted black, lines only (no shot or goal markers), both axes labeled, no "expected" line or column, and each
 game's opponent named. Empty-net shots are left out of xG only.
 """
@@ -26,6 +27,9 @@ PLACE = {"ANA": "Anaheim", "BOS": "Boston", "BUF": "Buffalo", "CGY": "Calgary", 
          "STL": "St. Louis", "TBL": "Tampa Bay", "TOR": "Toronto", "UTA": "Utah", "VAN": "Vancouver", "VGK": "Vegas", "WSH": "Washington", "WPG": "Winnipeg"}
 ORD = {1: "1st", 2: "2nd", 3: "3rd"}
 at = lambda s: (s["period"] - 1) * 1200 + s["sec"]      # seconds since puck drop
+
+
+HQ = 0.15      # a high-quality chance, as on the recaps: 15% or better to score
 
 
 def blocks(rows, away, home):
@@ -101,7 +105,8 @@ def card(F, shots, events, me, last, head, deck):
 
     def tot(q, bl, tl, t, secs, k=1):
         mine = [s for s in q if s["team"] == t]; sog = sum(s["type"] != "missed-shot" for s in mine) / k
-        return dict(goals=sum(s["goal"] for s in mine) / k, sog=sog, sog60=sog / max(secs, 1) * 3600, blocks=sum(e["team"] == t for e in bl) / k, turnovers=sum(e["team"] == t for e in tl) / k,
+        tries = [s for s in mine if not s["empty_net"]]; hq = sum(round(s["xg"] * k, 6) >= HQ for s in tries) / max(len(tries), 1) * 100
+        return dict(hq=hq, goals=sum(s["goal"] for s in mine) / k, sog=sog, sog60=sog / max(secs, 1) * 3600, blocks=sum(e["team"] == t for e in bl) / k, turnovers=sum(e["team"] == t for e in tl) / k,
                     xg=sum(s["xg"] for s in mine if not s["empty_net"]))
     a, b, la, lb = tot(allS, bS, tS, me, now), tot(allS, bS, tS, opp, now), tot(allL, bL, tL, me, upto, n), tot(allL, bL, tL, last["opp"], upto, n)
     day = f"Last {n}"
@@ -115,7 +120,7 @@ def card(F, shots, events, me, last, head, deck):
     h_last, h_now, vs = day, "Tonight", "Opponents" if n > 1 else "Against them"
     h_at = "In regulation" if n > 1 and now > 3600 else "Full game" if F["through"].startswith("Final") else {1200: "After one", 2400: "After two", 3600: "After three"}.get(now, "By this point")
 
-    PW, PH, PL = 238, 166, 32
+    PW, PH, PL = 238, 142, 32
     top = max(a["xg"], b["xg"], la["xg"], lb["xg"], 0.5) * 1.06
     x = lambda s: PL + s / span * (PW - PL - 10); y = lambda v: PH - 42 - v / top * (PH - 50)
 
@@ -136,14 +141,14 @@ def card(F, shots, events, me, last, head, deck):
 
     dash = lambda col, w, extra="": f'<svg width="30" height="8"><line x1="2" x2="29" y1="4" y2="4" stroke="{col}" stroke-width="{w}"{extra}/></svg>'
     nm = F["teams"][me]["name"]
-    past, whole = ("{:.1f}" if n > 1 else "{:.0f}").format, "{:.0f}".format
+    past, whole, pct = ("{:.1f}" if n > 1 else "{:.0f}").format, "{:.0f}".format, "{:.0f}%".format
 
     def trio(p, q, k, fp, fq, c, cls):
-        x, y = fp(p[k]), fq(q[k]); d = round(float(y) - float(x), 2)      # from the printed numbers, so the row adds up
+        x, y = fp(p[k]), fq(q[k]); d = round(float(y.rstrip("%")) - float(x.rstrip("%")), 2)      # from the printed numbers, so the row adds up
         dec = 2 if k == "xg" else 1 if fp is past and n > 1 else 0
         return f'<td class="g{cls}">{x}</td><td class="n" style="color:{c}">{y}</td><td class="d">{"even" if d == 0 else f"{d:+.{dec}f}".replace("-", chr(8722))}</td>'
     rows = "".join(f'<tr class="r"><td>{lab}</td>{trio(la, a, k, fp, fq, cm, "")}{trio(lb, b, k, fp, fq, co, " sp")}</tr>'
-                   for k, lab, fp, fq in (("goals", "Goals", past, whole), ("sog", "Shots on goal", past, whole), ("sog60", "Shots per 60", whole, whole),
+                   for k, lab, fp, fq in (("goals", "Goals", past, whole), ("sog", "Shots on goal", past, whole), ("hq", "High-quality %", pct, pct), ("sog60", "Shots per 60", whole, whole),
                                           ("blocks", "Blocks", past, whole), ("turnovers", "Turnovers", past, whole), ("xg", "Expected goals", "{:.2f}".format, "{:.2f}".format)))
     # xG gap: for minus against, from the printed numbers. Red when the team is behind, team color when ahead (Eric, Dec 29 2026).
     gl, gn = (round(round(p["xg"], 2) - round(q["xg"], 2), 2) for p, q in ((la, lb), (a, b)))

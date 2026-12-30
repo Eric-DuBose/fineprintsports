@@ -1,0 +1,142 @@
+{
+ "text": "Mammoth 5, Devils 2\n\nNew Jersey had a 79% win chance with 11:54 left. Utah scored four times in the third period. The graphic shows every swing.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #NJDevils #TusksUp",
+ "text_bsky": "Mammoth 5, Devils 2\n\nNew Jersey had a 79% win chance with 11:54 left. Utah scored four times in the third period. The graphic shows every swing.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #NJDevils #TusksUp",
+ "alt": "Final score: Utah 5, New Jersey 2. The win chance line tracks every goal, peaking at 79% for New Jersey. Deserve to Win gives Utah 80% with a grid of simulated scores. Utah had 34 shots on goal to 17 and 3.81 expected goals to 1.94. Also shown: a rink map of goals and chances, a table of team chances, every shot in order, and three stars with both goaltenders.",
+ "game_id": "2026020634",
+ "png": "2026020634.png",
+ "built_at": "2026-12-30T04:50:48.706877+00:00",
+ "facts": {
+  "game_id": 2026020634,
+  "final": "Devils 2, Mammoth 5",
+  "winner": "Utah",
+  "loser": "New Jersey",
+  "home": "Utah",
+  "away": "New Jersey",
+  "game_of_the_night": false,
+  "records_after": {
+   "New Jersey": "27-14-0, 54 pts",
+   "Utah": "21-15-5, 47 pts"
+  },
+  "shots_on_goal": {
+   "New Jersey": 17,
+   "Utah": 34
+  },
+  "unblocked_shots": {
+   "New Jersey": 25,
+   "Utah": 48
+  },
+  "xg_no_empty_net": {
+   "New Jersey": 1.94,
+   "Utah": 3.81
+  },
+  "empty_net_goals": {
+   "New Jersey": 0,
+   "Utah": 0
+  },
+  "story_on_graphic": {
+   "headline": "The Mammoth trailed for 30 minutes and came back to win",
+   "sentence": "The Mammoth had the better chances, 3.81 xG to 1.94, and Vincent Trocheck had three assists."
+  },
+  "xg_5v5": {
+   "New Jersey": 1.67,
+   "Utah": 2.89
+  },
+  "deserve_to_win_pct": {
+   "New Jersey": 20.0,
+   "Utah": 80.0
+  },
+  "pregame_win_chance_pct": {
+   "New Jersey": 50,
+   "Utah": 50
+  },
+  "loser_peak_win_chance": {
+   "pct": 79,
+   "when": "11:54 left"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   33,
+   49,
+   31,
+   51,
+   82,
+   97,
+   99
+  ],
+  "offensive_zone_time_pct": {
+   "New Jersey": 32,
+   "Utah": 68
+  },
+  "faceoffs_won": {
+   "New Jersey": 31,
+   "Utah": 26
+  },
+  "faceoff_impact_win_chance_points_to_away": -4.7,
+  "power_plays_goals": {
+   "New Jersey": "2 (0)",
+   "Utah": "4 (0)"
+  },
+  "goalies": {
+   "UTA": [
+    {
+     "name": "K. Vejmelka",
+     "saves": 15,
+     "shots": 17,
+     "gsax": -0.06,
+     "pctile_vs_nhl_starts": 46
+    }
+   ],
+   "NJD": [
+    {
+     "name": "C. Hellebuyck",
+     "saves": 29,
+     "shots": 34,
+     "gsax": -1.19,
+     "pctile_vs_nhl_starts": 20
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Vincent Trocheck",
+    "team": "UTA",
+    "game_score": 2.33,
+    "line": "3 assists, 0.07 individual xG, 1 shot"
+   },
+   {
+    "name": "Anders Lee",
+    "team": "UTA",
+    "game_score": 2.01,
+    "line": "1 goal, 1 assist, 0.25 individual xG, 3 shots"
+   },
+   {
+    "name": "Logan Cooley",
+    "team": "UTA",
+    "game_score": 1.91,
+    "line": "1 goal, 1 assist, 0.52 individual xG, 3 shots"
+   }
+  ]
+ },
+ "headline": "Mammoth 5, Devils 2",
+ "pregame_source": "card",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude",
+ "cards": [
+  {
+   "png": "cards/2026020634_1.png",
+   "alt": "Mammoth 5, Devils 2. Deserve to win: Mammoth, 80%, with every shot replayed at its chance of going in. Grid of how often each score came up."
+  },
+  {
+   "png": "cards/2026020634_2.png",
+   "alt": "Mammoth 5, Devils 2. Rink map of every goal and big chance. Goals: Hischier (Devils), 1st 11:37, 25 feet, 15% chance; Cooley (SH) (Mammoth), 1st 18:22, 11 feet, 17% chance; Evangelista (Devils), 2nd 4:39, 6 feet, 24% chance; Schmaltz (Mammoth), 3rd 8:07, 50 feet, 1% chance; Borikov (Mammoth), 3rd 10:21, 7 feet, 39% chance; Lee (Mammoth), 3rd 12:58, 35 feet, 16% chance; Guenther (Mammoth), 3rd 16:49, 22 feet, 5% chance."
+  },
+  {
+   "png": "cards/2026020634_3.png",
+   "alt": "Mammoth 5, Devils 2. The chances, Devils then Mammoth: xG (5-on-5) 1.67 to 2.89; xG (all) 1.94 to 3.81; Offensive zone 31.5% to 68.5%; Time in the lead 30:13 to 9:39; Best chances 4 to 9; Inner-slot shots 10 to 18; Power-play goals 0 for 2 to 0 for 4; Power-play xG 0.27 to 0.64; xG off faceoffs 0.02 to 0.43; Faceoffs won 31 (54%) to 26 (46%); Faceoff impact −4.7% to +4.7%."
+  },
+  {
+   "png": "cards/2026020634_4.png",
+   "alt": "Mammoth 5, Devils 2. Every unblocked shot in order by period: Devils 25, Mammoth 48, with goals, best chances and power plays marked, and the score and win chance after each goal."
+  }
+ ]
+}

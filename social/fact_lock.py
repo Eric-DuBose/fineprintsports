@@ -176,6 +176,12 @@ def main(sport, gid, day=None, home=None):
 LIVE = ("nba-recap", "nhl-recap", "nfl-recap")
 
 
+def covers(kind, label):
+    """A recap of one game. The NFL Scorecard also posts as "nfl-recap" but is about the season: there is no box score to hold it to (it crashed
+    here on Dec 29 2026 and posted late), so it keeps the league check, the Copy Editor and the copy check. Any other label must pass here."""
+    return kind in LIVE and not label.endswith("_scorecard")
+
+
 def game_of(kind, label, day):
     sport = kind.split("-")[0]; gid = label.replace("nhl-game-", "").replace("nba-", "").replace("nfl-", ""); return truth(sport, gid, day, home_of(sport, gid))
 
@@ -186,7 +192,7 @@ def wrong_figures(alt, t, facts):
 
 def wrong_cards(kind, label, day, cap, cards):
     """What disagrees with the box score on the cards about to go out. Free, and before the paid look, so the recap can be drawn again first."""
-    if kind not in LIVE: return []
+    if not covers(kind, label): return []
     t = game_of(kind, label, day); return [f"{pathlib.Path(png).name}: {w}" for png, alt in cards for w in wrong_figures(alt, t, (cap or {}).get("facts") or {})]
 
 
@@ -194,7 +200,7 @@ def last_look(kind, label, day, cap, texts, cards):
     """What goes out. texts: [caption, Bluesky's own or None]; cards: [(png, alt)] in posting order.
     Returns (texts, cards, note). A caption sentence the game doesn't confirm is cut. A card with a wrong figure has been drawn again
     by now (post.py, held.ask_redraw); one that is still wrong is left off, and the post watch says so. If none would be left, the post is held."""
-    if kind not in LIVE: return texts, cards, None
+    if not covers(kind, label): return texts, cards, None
     facts = (cap or {}).get("facts") or {}; t = game_of(kind, label, day)
     out, cut = [], []
     for x in texts:
@@ -206,7 +212,7 @@ def last_look(kind, label, day, cap, texts, cards):
         (bad if wrong else good).append((png, alt, wrong))
     for c in cut: print(f"::warning title=Sentence cut {label}::{c[0]} | {str(c[1])[:200]}")
     for png, _, w in bad: print(f"::warning title=Card left off {label}::{pathlib.Path(png).name}: {'; '.join(w)[:300]}")
-    return out, [(p, a) for p, a, _ in good], {"game record": "ESPN" if t else "not readable: score line only", "cut": [c[0] for c in cut], "cards left off": [pathlib.Path(p).name for p, _, _ in bad], "why": [w for _, _, x in bad for w in x][:6]}
+    return out, [(p, a) for p, a, _ in good], {"game record": "ESPN" if t else "not readable: score line only", "cut": [c[0] for c in cut], "cards left off": [pathlib.Path(p).name for p, _, _ in bad], "why": [w for _, _, x in bad for w in x][:6]} | ({"went out as": out[0]} if cut else {})
 
 
 def replay(day):

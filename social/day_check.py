@@ -124,6 +124,10 @@ def _(d, m, s):
 def _(d, m, s):
     r = d.result(m[1]); return bool(r) and (r[0] > r[1]) == (m[2].lower() == "won") and (not m[3] or {int(m[3]), int(m[4])} == set(r[:2])) and dec_ok(d, m[5], r[3])
 
+@rule(rf"{T} (won|lost)(?: (\d+)-(\d+))? in (OT|overtime|a shootout|the shootout)(?! (?:in|at|to|over|against)\b)")
+def _(d, m, s):
+    r = d.result(m[1]); return bool(r) and (r[0] > r[1]) == (m[2].lower() == "won") and (not m[3] or {int(m[3]), int(m[4])} == set(r[:2])) and dec_ok(d, m[5], r[3])
+
 def streak(d, t, k, n): r = d.run.get(t); return None if not r else r[0] == k and r[1] == n
 OTS = r"(?: (?:straight|in a row|consecutive)(?: games)?)"
 
@@ -222,7 +226,7 @@ def _(d, m, s):
 
 def flips(d): return {k for k, r in d.row.items() if r["in_321"] and not r["in_off"]}, {k for k, r in d.row.items() if r["in_off"] and not r["in_321"]}
 
-@rule(rf"{TS} (?:would (?:be|hold|have|get)|gets?) (?:back )?{PLAYOFF}(?: for now)?(?:,? instead of {TS}(?: if the season ended today)?|(?:,| and) (?:and )?{TS} (?:would be )?(?:out|drops? out)| if the season ended today)?")
+@rule(rf"{TS} (?:would (?:be|hold|have|get)|gets?) (?:back )?{PLAYOFF}(?: for now)?(?:,? (?:instead of|in place of|over) {TS}(?: if the season ended today)?|(?:,| and) (?:and )?{TS} (?:would be )?(?:out|drops? out)| if the season ended today)?")
 def _(d, m, s):
     if d.sport != "nhl" or not re.search(W321, s, re.I): return None
     a, b = set(ids(m[1])), set(ids(m[2] or m[3] or "")); i, o = flips(d)
@@ -294,7 +298,7 @@ def fresh(): CTX[0] = None; SEEN.clear()
 def who(d, s, pos):
     """The team the words at pos are about: the last one named before them that is not somebody's opponent, else the last sentence's."""
     s = re.sub(r"\bthe (?=⟨)", "", s[:pos])
-    m = [x[1] for x in re.finditer(T, s) if not re.search(r"\b(?:beat|topped|edged|defeated|downed|in|at|against|over|visits?|hosts?|passed|behind|ahead of|with|than|instead of|to|plays) $", s[:x.start()])]
+    m = [x[1] for x in re.finditer(T, s) if not re.search(r"\b(?:beat|topped|edged|defeated|downed|in|at|against|over|visits?|hosts?|passed|behind|ahead of|with|than|instead of|in place of|to|plays) $", s[:x.start()])]
     return m[-1] if m else CTX[0]
 
 
@@ -337,9 +341,12 @@ def head_ok(d, ln):
     m = re.search(r"\b(\d+) games?\b", ln); return not m or not d.slate or int(m[1]) == len(d.slate)
 
 
+foot = lambda b: b.startswith("#") or "Fine Print ⬇" in b
+
+
 def lock(text, d, plain=None):
     """d: a Day, or None when the tables can't be read (headline and tags only)."""
-    cut, blocks = [], text.split("\n\n"); foot = lambda b: b.startswith("#") or "Fine Print ⬇" in b; out = []
+    cut, blocks = [], text.split("\n\n"); out = []
     if d and not head_ok(d, blocks[0]): raise Unreadable(f"the headline does not match the day's tables: {blocks[0]}")
     out = [sentences(b.replace("\n", " ")) for b in blocks[1:] if not foot(b)]
     while True:      # a cut can leave "they" pointing at nobody, so what is left is read again
@@ -372,10 +379,14 @@ def last_look(kind, day, cap, texts):
     out, cuts = [], []
     for x in texts:
         if x:
-            x, c = lock(x, d, (cap or {}).get("plain")); cuts += [q for q in c if q not in cuts]
+            y, c = lock(x, d, (cap or {}).get("plain")); cuts += [q for q in c if q not in cuts]
+            if c and d and (cap or {}).get("text"):      # the writer's own words before the edit, when more of them can be confirmed
+                old, oc = lock(cap["text"], d); body = lambda t: sum(len(b) for b in t.split("\n\n")[1:] if not foot(b))
+                if not oc and body(old) > body(y): y = old
+            x = y
         out.append(x)
     for s, st, why in cuts: print(f"::warning title=Sentence cut {kind} {day}::{s} | {why[:200]}")
-    return out, {"tables": "read" if d else "not readable: headline only", "cut": [c[0] for c in cuts]}
+    return out, {"tables": "read" if d else "not readable: headline only", "cut": [c[0] for c in cuts]} | ({"went out as": out[0]} if cuts else {})
 
 
 if __name__ == "__main__":

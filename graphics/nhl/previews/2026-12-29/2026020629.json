@@ -1,0 +1,71 @@
+{
+ "game_id": 2026020629,
+ "date": "2026-12-29",
+ "game": "DET@NYR",
+ "platforms": [
+  "bluesky"
+ ],
+ "start_utc": "2026-12-30 00:00:00+00:00",
+ "gotn": false,
+ "posts": [
+  {
+   "png": "out/preview/2026-12-29_DET_at_NYR/cards/pick_1.png",
+   "alt": "Detroit 15-19-5 at NY Rangers 20-16-3. Modeled winner: NY Rangers, 65.0%. Most likely finals: NY Rangers 3-2 (6.7%), NY Rangers 5-2 (6.1%), NY Rangers 4-1 (6.0%). Grid of every final score per 100 simulated games.",
+   "text": "Red Wings at Rangers, 7:00 PM ET at Madison Square Garden. New York is 16-1-1 when it scores first and 4-15-2 when it doesn't. A win and a Tampa Bay regulation loss would give the Rangers a wild-card spot for now.\n#LGRW #NYR #NHL",
+   "text_bsky": "Red Wings at Rangers, 7:00 PM ET at Madison Square Garden. New York is 16-1-1 when it scores first and 4-15-2 when it doesn't. A win and a Tampa Bay regulation loss would give the Rangers a wild-card spot for now.\n#LGRW #NYR #NHL",
+   "more": [
+    [
+     "out/preview/2026-12-29_DET_at_NYR/cards/little_1.png",
+     "This season, Detroit then NY Rangers, with league rank. Record scoring first: 8-8-1 (28th), 16-1-1 (1st); Record allowing first: 7-11-3 (17th), 4-15-2 (31st); Losses after leading: 12 (27th), 4 (1st); Record leading after 2: 10-2-0 (27th), 15-0-1 (5th); Record in one-goal games: 3-7-4 (32nd), 7-2-3 (11th); Wins after trailing: 8 (15th), 5 (28th); Time spent leading: 28% (25th), 37% (8th); 3rd-period goal margin: +7 (11th), -7 (22nd)."
+    ],
+    [
+     "out/preview/2026-12-29_DET_at_NYR/cards/ladder_1.png",
+     "League rank of 32, Detroit then NY Rangers. Shots: 52.2% (8th), 47.5% (25th); Chances: 49.1% (19th), 49.8% (18th); Best chances: 45.5% (29th), 54.4% (7th); Goals: 46.4% (23rd), 45.6% (25th); Power play: 22.1% (18th), 23.6% (15th); Penalty kill: 75.5% (23rd), 83.6% (3rd); Goals saved: +3.7 (13th), +6.2 (12th)."
+    ],
+    [
+     "out/preview/2026-12-29_DET_at_NYR/cards/goalies_1.png",
+     "The goalies. Garand confirmed, Tarasov expected. Daniil Tarasov, Detroit: save percentage 0.894, +3.0 goals saved vs. expected (22nd of 65), -3.0 over the last 10 games. Dylan Garand, NY Rangers: save percentage 0.899, +4.9 goals saved vs. expected (19th of 65), +2.6 over the last 10 games."
+    ]
+   ]
+  }
+ ],
+ "built_utc": "2026-12-29T22:10:42.125983+00:00",
+ "status": "auto",
+ "needs_review": [],
+ "facts": {
+  "pick": "NYR 65%",
+  "finals": [
+   "3-2 6.7%",
+   "5-2 6.1%",
+   "4-1 6.0%"
+  ],
+  "model": "v3.2"
+ },
+ "copy": {
+  "day": "Tue Dec 29",
+  "when": "Tonight · 7:00 PM ET · NY Rangers · ESPN+",
+  "headline_card": "The Rangers are 16-1-1 when they score first",
+  "v2_pick_line": "When the other team scores first, they're 4-15-2. New York has won two straight and sits 8 points ahead of Detroit.",
+  "little_keys": [
+   "win_scoring_first",
+   "win_allowing_first",
+   "blown_leads",
+   "led_after_2",
+   "one_goal",
+   "comeback_wins",
+   "lead_pct",
+   "p3_diff"
+  ],
+  "v2_little_title": "Detroit has blown 12 leads. New York has 4.",
+  "v2_little_line": "The Red Wings are 3-7-4 in one-goal games, last in the league. The Rangers are 7-2-3.",
+  "v2_ladder_title": "Detroit gets shots. New York gets good looks",
+  "v2_ladder_line": "At 5-on-5, Detroit is 8th in share of shots and 29th in best chances. New York is 25th and 7th, and its penalty kill ranks 3rd.",
+  "v2_goalies_title": "Garand has been better than Tarasov lately",
+  "post": {
+   "text": "Red Wings at Rangers, 7:00 PM ET at Madison Square Garden. New York is 16-1-1 when it scores first and 4-15-2 when it doesn't. A win and a Tampa Bay regulation loss would give the Rangers a wild-card spot for now.",
+   "text_bsky": "Red Wings at Rangers, 7:00 PM ET at Madison Square Garden. New York is 16-1-1 when it scores first and 4-15-2 when it doesn't. A win and a Tampa Bay regulation loss would give the Rangers a wild-card spot for now."
+  },
+  "hashtags": "#LGRW #NYR",
+  "written_by": "claude-sonnet-5-6"
+ }
+}

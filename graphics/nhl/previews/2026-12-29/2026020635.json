@@ -1,0 +1,71 @@
+{
+ "game_id": 2026020635,
+ "date": "2026-12-29",
+ "game": "PHI@SEA",
+ "platforms": [
+  "bluesky"
+ ],
+ "start_utc": "2026-12-30 02:40:00+00:00",
+ "gotn": false,
+ "posts": [
+  {
+   "png": "out/preview/2026-12-29_PHI_at_SEA/cards/pick_1.png",
+   "alt": "Philadelphia 15-18-7 at Seattle 15-14-7. Modeled winner: Philadelphia, 56.4%. Most likely finals: Philadelphia 3-2 (6.3%), Seattle 3-2 (6.0%), Philadelphia 4-1 (5.5%). Grid of every final score per 100 simulated games.",
+   "text": "Flyers at Kraken, 9:40 PM ET in Seattle. Both have 37 points. The Kraken have scored 39 goals in their last 10 games and won only twice. They've allowed 45 in that span and are winless in 4.\n#LetsGoFlyers #SeaKraken #NHL",
+   "text_bsky": "Flyers at Kraken, 9:40 PM ET in Seattle. Both have 37 points. The Kraken have scored 39 goals in their last 10 games and won only twice. They've allowed 45 in that span and are winless in 4.\n#LetsGoFlyers #SeaKraken #NHL",
+   "more": [
+    [
+     "out/preview/2026-12-29_PHI_at_SEA/cards/little_1.png",
+     "This season, Philadelphia then Seattle, with league rank. Margin, first 5 minutes: -5 (28th), +2 (11th); Games scoring first: 17 of 40 (26th), 19 of 36 (13th); Record scoring first: 9-4-4 (21st), 12-3-4 (13th); 1st-period goal margin: -2 (23rd), +1 (15th); 3rd-period goal margin: -12 (26th), -5 (20th); Record leading after 2: 11-1-4 (29th), 12-0-3 (18th); Record after a loss: 8-12-5 (29th), 11-6-3 (9th); Net power plays drawn: +12 (6th), +1 (15th)."
+    ],
+    [
+     "out/preview/2026-12-29_PHI_at_SEA/cards/ladder_1.png",
+     "League rank of 32, Philadelphia then Seattle. Shots: 46.1% (29th), 43.0% (32nd); Chances: 47.0% (27th), 44.2% (30th); Best chances: 46.3% (25th), 45.8% (27th); Goals: 45.9% (24th), 51.7% (15th); Power play: 19.3% (26th), 20.6% (21st); Penalty kill: 77.1% (18th), 68.0% (31st); Goals saved: -2.8 (21st), -9.7 (27th)."
+    ],
+    [
+     "out/preview/2026-12-29_PHI_at_SEA/cards/goalies_1.png",
+     "The goalies. Vladar confirmed, Grubauer expected. Dan Vladar, Philadelphia: save percentage 0.878, -3.6 goals saved vs. expected (49th of 65), -3.6 over the last 10 games. Philipp Grubauer, Seattle: save percentage 0.891, -1.7 goals saved vs. expected (39th of 65), -1.6 over the last 10 games."
+    ]
+   ]
+  }
+ ],
+ "built_utc": "2026-12-29T23:52:30.953001+00:00",
+ "status": "auto",
+ "needs_review": [],
+ "facts": {
+  "pick": "PHI 56%",
+  "finals": [
+   "2-3 6.3%",
+   "3-2 6.0%",
+   "1-4 5.5%"
+  ],
+  "model": "v3.2"
+ },
+ "copy": {
+  "day": "Tue Dec 29",
+  "when": "Tonight · 9:40 PM ET · Seattle · ESPN+",
+  "headline_card": "Seattle has 39 goals in 10 games and 2 wins",
+  "v2_pick_line": "It gave up 45 in that stretch and has no win in its last 4. Both teams have 37 points, and Seattle has played 4 fewer games.",
+  "little_keys": [
+   "first5_diff",
+   "first_goal_pct",
+   "win_scoring_first",
+   "p1_diff",
+   "p3_diff",
+   "led_after_2",
+   "after_loss",
+   "pen_diff"
+  ],
+  "v2_little_title": "Philadelphia has been outscored early",
+  "v2_little_line": "The Flyers are 5 goals behind in the first 5 minutes of games, 28th in the league. Seattle is 2 goals ahead, 11th.",
+  "v2_ladder_title": "Seattle ranks 32nd in shots, 15th in goals",
+  "v2_ladder_line": "Those are 5-on-5 ranks, and Seattle is 30th in chances. Its penalty kill is 31st, facing a Flyers power play that ranks 26th.",
+  "v2_goalies_title": "Grubauer's save rate is .891, Vladar's .878",
+  "post": {
+   "text": "Flyers at Kraken, 9:40 PM ET in Seattle. Both have 37 points. The Kraken have scored 39 goals in their last 10 games and won only twice. They've allowed 45 in that span and are winless in 4.",
+   "text_bsky": "Flyers at Kraken, 9:40 PM ET in Seattle. Both have 37 points. The Kraken have scored 39 goals in their last 10 games and won only twice. They've allowed 45 in that span and are winless in 4."
+  },
+  "hashtags": "#LetsGoFlyers #SeaKraken",
+  "written_by": "claude-sonnet-5-6"
+ }
+}

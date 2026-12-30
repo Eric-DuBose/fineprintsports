@@ -22,3 +22,9 @@ def test_record_counts_game():
 
 def test_fumbles():
     assert C.fumbles([("NO", "TB")]) and not C.fumbles([("TB", "TB"), ("TB", float("nan"))])
+
+
+def test_a_record_one_game_short_is_replaced_by_our_own_count():
+    assert C.fuller_record("16-14", "17-14") == "17-14"   # ORL 401910199, as ESPN had it minutes after the final
+    assert C.fuller_record("17-14", "17-13") == "17-14"   # a game missing from our own table: ESPN's stands
+    assert C.fuller_record("17-14", "17-14") == "17-14" and C.fuller_record("", "1-0") == "1-0"

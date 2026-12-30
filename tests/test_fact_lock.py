@@ -1,5 +1,5 @@
 """No written sentence goes out unless the game itself confirms it (Eric, Dec 29 2026: "This stops today"). Free: no network, no paid call."""
-import json, pathlib, sys
+import json, pathlib, re, sys
 
 import pytest
 
@@ -101,3 +101,22 @@ def test_nhl_power_plays_are_the_leagues():
     sys.path.insert(0, str(ROOT / "nhl/game")); import gamedata as G
     assert G.official_power_plays({"teamGameStats": [{"category": "sog", "awayValue": 30, "homeValue": 20}, {"category": "powerPlay", "awayValue": "1/4", "homeValue": "0/3"}]}, 1, 2) == ({1: 3, 2: 4}, {1: 0, 2: 1})
     assert G.official_power_plays(None, 1, 2) is None and G.official_power_plays({"teamGameStats": [{"category": "powerPlay", "awayValue": "", "homeValue": None}]}, 1, 2) is None
+
+
+def test_the_scorecard_is_not_a_game_and_still_posts_signed(tmp_path, monkeypatch):
+    """Dec 29 2026: the real week 16 Scorecard, sent through post_one with only the senders and the paid edit replaced. It crashed in home_of."""
+    import post, signoff
+    d = ROOT / "graphics/nfl/2026-12-29"; cap = json.loads((d / "2026_16_scorecard.json").read_text()); sent = []; mark = tmp_path / "nfl-2026_16_scorecard.json"
+    monkeypatch.setattr(post, "ROOT", tmp_path)
+    monkeypatch.setattr(post, "copy_edit", lambda text, label, *k, **kw: signoff.review(label, "copy check", "pass") or (text, None, {"verdict": "PASS"}))
+    for n in ("x_post", "bsky_post"): monkeypatch.setattr(post, n, lambda png, text, *k, **kw: sent.append(text) or "https://x")
+    assert post.post_one(d / cap["png"], cap["text"], cap["alt"], mark, True, cap=cap, kind="nfl-recap") == []
+    assert len(sent) == 2 and json.loads(mark.read_text())["signoff"]["editor_in_chief"] == "signed"
+
+
+def test_every_recap_posted_is_covered_and_only_the_scorecard_is_not():
+    import fact_lock
+    names = [f.stem for f in (ROOT / "graphics/posted").glob("*.json") if re.match(r"(nba-\d|nhl-game-|nfl-\d)", f.stem) and not f.stem.endswith("_preview")]
+    out = [n for n in names if not fact_lock.covers(("nhl" if n.startswith("nhl") else n[:3]) + "-recap", n)]
+    assert len(names) > 300 and out and all(n.endswith("_scorecard") for n in out)
+    assert not fact_lock.covers("nfl-preview", "nfl-2026_16_NYG_DET_preview")

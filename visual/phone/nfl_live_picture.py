@@ -79,12 +79,18 @@ def slot(r):
     return f"{'1' if h < 15 else '4' if h < 19 else '8'} PM"
 
 
+def finals(r):
+    """'1 PM finals', '8 PM final' or 'Monday final'."""
+    k = dt.datetime.fromisoformat(str(r["games"][0]["kick"]))
+    return (f"{k:%A}" if k.weekday() != 6 else slot(r)) + (" final" if len(r["games"]) == 1 else " finals")
+
+
 def title(r):
     """'NFL Week 16: If 1 PM games hold' (Eric, Dec 27 2026)."""
     if len(r["games"]) == 1: what = "this score holds"
     else: what = f"{slot(r)} games hold"
     if all_day(r): return f"NFL Week {r['week']}: After {dt.datetime.fromisoformat(str(r['games'][0]['kick'])):%A}" + ("" if final(r) else " so far")
-    if final(r): return f"NFL Week {r['week']}: {slot(r)} finals are in"
+    if final(r): return f"NFL Week {r['week']}: {finals(r)} {'is' if len(r['games']) == 1 else 'are'} in"
     return f"NFL Week {r['week']}: If {what}"
 
 
@@ -105,10 +111,11 @@ def card(r, when):
     fl = [x for x in map(flip_line, sorted(r["next"] if done else r["flips"], key=big)) if x][:2]
     if done and len(fl) == 1 and len({frozenset((f['winner'], f['loser'])) for f in r['next']}) > 1: fl.append("No other game left this week moves a seed by itself.")
     body = (f'<h1 class="t">{title(r)}</h1><div class="dk">{story(T)}</div><div class="sc6">{scores}</div><div class="cf">{conf}</div>'
-            + (f'<div class="h"><span>How our odds changed</span><span>Kickoff</span><span>{"Now" if done else "If it holds"}</span><span></span></div>{mv}' if mv else "")
-            + f'<div class="fh">{ahead if done else "What a comeback would change"}</div>' + ("".join(f'<div class="fl">{x}</div>' for x in fl) or '<div class="fl">No single result changes a seed.</div>'))
+            + (f'<div class="h"><span>How our odds changed</span><span>Kickoff</span><span>{"Now" if done else "If it holds"}</span><span></span></div>{mv}' if mv else '<div class="fh">How our odds changed</div><div class="fl">No team\'s playoff or division odds moved 2 points.</div>' if done else "")
+            + ("" if done and not r.get("next") else f'<div class="fh">{ahead if done else "What a comeback would change"}</div>' + ("".join(f'<div class="fl">{x}</div>' for x in fl) or '<div class="fl">No single result changes a seed.</div>')))
+    if done: when = dt.datetime.fromisoformat(str(r["games"][0]["kick"]))   # finals carry the day they were played, even when drawn later
     return shell("football", body, eyebrow=f"{when:%a}, {when:%b} {when.day}", css=CARD_CSS, size=CARD_TALL,
-                 source=(f"{dt.datetime.fromisoformat(str(r['games'][0]['kick'])):%A} finals." if all_day(r) else f"{slot(r)} finals only.") + " Shaded: first out" if done else f"Scores at {when:%-I:%M %p} ET. Shaded: first out")
+                 source=(f"{dt.datetime.fromisoformat(str(r['games'][0]['kick'])):%A} finals." if all_day(r) else f"{finals(r)} only.") + " Shaded: first out" if done else f"Scores at {when:%-I:%M %p} ET. Shaded: first out")
 
 
 if __name__ == "__main__":

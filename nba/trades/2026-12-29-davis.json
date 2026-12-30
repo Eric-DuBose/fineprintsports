@@ -1,0 +1,58 @@
+{
+ "asof": "2026-12-29",
+ "standings": "2026-12-28",
+ "team": "GSW",
+ "moves": {
+  "6583": "GS",
+  "6589": "WSH",
+  "4432171": "WSH",
+  "3102531": "WSH"
+ },
+ "checks": {
+  "green_defense_plus3": {
+   "value": {
+    "6589": 7.75
+   }
+  },
+  "davis_misses_40pct": {
+   "miss": {
+    "6583": 0.4
+   }
+  },
+  "both": {
+   "value": {
+    "6589": 7.75
+   },
+   "miss": {
+    "6583": 0.4
+   }
+  }
+ },
+ "color": "#1D428A",
+ "headline": "Why Davis moves the Warriors up to {rank} in the West",
+ "deck": "They were {was}. He takes Draymond Green’s minutes.",
+ "source": "Through Dec. 28, without Jimmy Butler",
+ "new": "6583",
+ "old": "6589",
+ "names": [
+  [
+   "Anthony Davis",
+   "GSW"
+  ],
+  [
+   "Draymond Green",
+   "WAS"
+  ]
+ ],
+ "why": [
+  [
+   "+{gap}",
+   "points better than Green per 48 minutes"
+  ],
+  [
+   "+{wins}",
+   "projected wins, from {before} to {after}"
+  ]
+ ],
+ "note": "It misses much of Green’s defense. Moody and Porziņģis, also dealt per ESPN, haven’t played this season."
+}

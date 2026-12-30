@@ -184,6 +184,7 @@ def ordn(n): return f"{n}{'th' if 10 <= n % 100 <= 20 else {1: 'st', 2: 'nd', 3:
 
 sys.path.insert(0, str(ROOT))
 import sim as SIM  # noqa: E402
+import league_block as LB  # noqa: E402
 
 
 def team_stats(stats_csv, games):
@@ -539,7 +540,7 @@ def standings(games_csv, date, out):
            f"for each conference from {N_SIM:,} simulations. Top Super Bowl odds: "
            + ", ".join(f"{NICK[t]} {v['sb'] * 100:.0f} percent" for t, v in top) + "." + eq_alt)
     return {"text": text, "alt": alt[:1000], "facts": facts, "headline": headline, "plain": plain, "model": model_note(R_),
-            "league": {"rows": {R["team"]: wl(R) for R in allr}},   # for social/league_check.py
+            "league": LB.block(g, seeds=True, streaks=True),   # every record, seed and streak on the page, for social/league_check.py
             "league_tags": ["NFL", *dict.fromkeys(TAG[t] for t in named + [t for t, _ in top])],
             "title_odds": {k: round(v["sb"] * 100, 2) for k, v in TM.items()}}   # Thursday's Super Bowl card prints these (nfl/playoff_post.py)
 
@@ -833,7 +834,7 @@ def schedule(games_csv, date, out):
            "league_tags": ["NFL", *dict.fromkeys(TAG[x[s]] for x in top3 for s in ("away", "home"))],
            "model": model_note(R_), "posted_picks": posted, "score_picks": SP, "expected_totals": XT,
            "cards": NW.data(card_games, SIM_NOW, rec, STATS, best_id, lev)}
-    res["league"] = {"slate": [[x["away"], x["home"]] for x in SG.values()], "rows": {R["team"]: wl(R) for R in rec.values()}}   # for social/league_check.py
+    res["league"] = LB.block(g, seeds=True, games=g[g.game_id.isin(SG)])   # teams, date and kickoff of every game listed, records and seeds
     if R_.get("shadow") is not None:   # availability model in shadow: its lines for the same games, never printed
         res["shadow"] = R_["shadow"]
     if parts[1]:
@@ -1005,7 +1006,7 @@ if __name__ == "__main__":
     ap.add_argument("--date", required=True, help="publish date, ET (YYYY-MM-DD)")
     ap.add_argument("--games", default=str(ROOT / "raw/games.csv"))
     ap.add_argument("--out")
-    ap.add_argument("--sims", type=int, default=10000)
+    ap.add_argument("--sims", type=int, default=100000)   # 10,000 moved a printed number by a point against the same day's other posts
     a = ap.parse_args()
     N_SIM = a.sims
     out = pathlib.Path(a.out or REPO / f"graphics/nfl/weekly/nfl_{a.kind}_{a.date}.png").resolve()

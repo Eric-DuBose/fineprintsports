@@ -1,0 +1,28 @@
+{
+  "x": "https://x.com/i/status/2137921763942060302",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5sv5f2ntn2l",
+  "updated_at": "2026-12-29T14:40:48.885925+00:00",
+  "copy_editor": {
+    "verdict": "PASS",
+    "problems": [],
+    "before": "Eleven teams are playing for the last seven playoff spots. One more win puts the Chiefs, Bengals, Vikings or Seahawks in. For the Giants and Commanders, it's win the NFC East or miss out.\n\n#NFL",
+    "after": "Eleven teams are playing for the last seven playoff spots. One more win puts the Chiefs, Bengals, Vikings or Seahawks in. For the Giants and Commanders, it's win the NFC East or miss out.\n\n#NFL",
+    "model": "claude-sonnet-5-6"
+  },
+  "signoff": {
+    "editor_in_chief": "signed",
+    "at": "2026-12-29T14:40:37+00:00",
+    "reviews": {
+      "league check": {
+        "verdict": "pass",
+        "note": "promo against ESPN's feed"
+      },
+      "copy editor": {
+        "verdict": "pass"
+      },
+      "copy check": {
+        "verdict": "pass"
+      }
+    }
+  }
+}

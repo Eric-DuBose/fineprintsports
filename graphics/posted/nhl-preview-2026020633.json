@@ -1,0 +1,50 @@
+{
+  "x": [
+    "https://x.com/i/status/2138050578164945043"
+  ],
+  "x_done": true,
+  "bluesky": [
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5trqmeu3k2l"
+  ],
+  "bsky_refs": [
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n5trqmeu3k2l",
+      "cid": "bafyreig735j3xou2i53stjj4yabxac6x4ypfbpisgjbxqvgtlyureohccu"
+    }
+  ],
+  "bluesky_done": true,
+  "updated_at": "2026-12-29T23:12:38.911442+00:00",
+  "copy_editor": [
+    {
+      "verdict": "PASS",
+      "problems": [],
+      "before": "Blues at Avalanche, 9 PM ET at Ball Arena. St. Louis has won 4 of its last 5 and holds the last wild card for now. Colorado has been outscored at 5-on-5 over its last 10 games.\n#STLBlues #GoAvsGo #NHL",
+      "after": "Blues at Avalanche, 9 PM ET at Ball Arena. St. Louis has won 4 of its last 5 and holds the last wild card for now. Colorado has been outscored at 5-on-5 over its last 10 games.\n#STLBlues #GoAvsGo #NHL",
+      "model": "claude-sonnet-5-6"
+    }
+  ],
+  "signoff": {
+    "editor_in_chief": "signed",
+    "at": "2026-12-29T23:12:30+00:00",
+    "reviews": {
+      "graphic check": {
+        "verdict": "pass",
+        "note": "goalie card and words name the goalies the win chance assumes"
+      },
+      "league check": {
+        "verdict": "pass",
+        "note": "nhl-preview against ESPN's feed"
+      },
+      "copy editor": {
+        "verdict": "pass"
+      },
+      "copy check": {
+        "verdict": "pass"
+      }
+    }
+  },
+  "starters": {
+    "STL": "Joel Hofer",
+    "COL": "Scott Wedgewood"
+  }
+}

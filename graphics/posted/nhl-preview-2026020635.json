@@ -1,0 +1,46 @@
+{
+  "bluesky": [
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5ttzx4ep62q"
+  ],
+  "bsky_refs": [
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n5ttzx4ep62q",
+      "cid": "bafyreicjstkqpaxrbkmpcrsdsncdxlcos2ofsdxne6y35fb2az4p7jhhqy"
+    }
+  ],
+  "bluesky_done": true,
+  "updated_at": "2026-12-29T23:53:39.609561+00:00",
+  "copy_editor": [
+    {
+      "verdict": "PASS",
+      "problems": [],
+      "before": "Flyers at Kraken, 9:40 PM ET in Seattle. Both have 37 points. The Kraken have scored 39 goals in their last 10 games and won only twice. They've allowed 45 in that span and are winless in 4.\n#LetsGoFlyers #SeaKraken #NHL",
+      "after": "Flyers at Kraken, 9:40 PM ET in Seattle. Both have 37 points. The Kraken have scored 39 goals in their last 10 games and won only twice. They've allowed 45 in that span and are winless in 4.\n#LetsGoFlyers #SeaKraken #NHL",
+      "model": "claude-sonnet-5-6"
+    }
+  ],
+  "signoff": {
+    "editor_in_chief": "signed",
+    "at": "2026-12-29T23:53:36+00:00",
+    "reviews": {
+      "graphic check": {
+        "verdict": "pass",
+        "note": "goalie card and words name the goalies the win chance assumes"
+      },
+      "league check": {
+        "verdict": "pass",
+        "note": "nhl-preview against ESPN's feed"
+      },
+      "copy editor": {
+        "verdict": "pass"
+      },
+      "copy check": {
+        "verdict": "pass"
+      }
+    }
+  },
+  "starters": {
+    "PHI": "Dan Vladar",
+    "SEA": "Philipp Grubauer"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "x": "https://x.com/i/status/2138026477543199203",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5tmfdgmyz2h",
+  "updated_at": "2026-12-29T21:36:51.597373+00:00",
+  "copy_editor": {
+    "verdict": "PASS",
+    "problems": [],
+    "before": "NHL tonight: 11 games, Tuesday Dec 29\n\nGame of the Night: Dallas at Ottawa, 7:00 ET. San Jose has won 7 straight and plays at Calgary.\n\nTonight's Fine Print ⬇️\n#FinePrintSports #NHL #TexasHockey #GoSensGo #TheFutureIsTeal #Flames",
+    "after": "NHL tonight: 11 games, Tuesday Dec 29\n\nGame of the Night: Dallas at Ottawa, 7:00 ET. San Jose has won 7 straight and plays at Calgary.\n\nTonight's Fine Print ⬇️\n#FinePrintSports #NHL #TexasHockey #GoSensGo #TheFutureIsTeal #Flames",
+    "model": "claude-sonnet-5-6"
+  },
+  "signoff": {
+    "editor_in_chief": "signed",
+    "at": "2026-12-29T21:36:46+00:00",
+    "reviews": {
+      "league check": {
+        "verdict": "pass",
+        "note": "tonight against ESPN's feed"
+      },
+      "copy editor": {
+        "verdict": "pass"
+      },
+      "copy check": {
+        "verdict": "pass"
+      },
+      "claim check": {
+        "verdict": "pass",
+        "note": "{\"tables\": \"read\", \"cut\": []}"
+      }
+    }
+  }
+}

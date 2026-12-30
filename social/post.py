@@ -819,13 +819,10 @@ def post_nhl_preview(a, live):
     where = th.get("platforms") or ["x", "bluesky"]
     if all(done.get(f"{n}_done") for n in where):
         log(f"already posted on {' and '.join(where)}: {mark.relative_to(ROOT)}"); return
+    q = ""
     if th.get("gotn") and gotn_thread.is_thread_day("nhl", a.date):   # Game of the Night thread test: the approved question, if any
-        q = gotn_thread.question("nhl", a.date, ROOT, bad=PICK_TALK)
-        p0 = th["posts"][0]; tx0, tb0 = gotn_thread.with_question(p0["text"], q), gotn_thread.with_question(p0["text_bsky"], q)
-        if q and (len(tx0) + tx0.count("⬇") > 280 or len(tb0) > 300):   # a question must never cost the preview its post
-            q, tx0, tb0 = "", p0["text"], p0["text_bsky"]; log("[thread] question would not fit; posting the preview without it")
-        th = {**th, "posts": [{**p0, "text": tx0, "text_bsky": tb0}] + th["posts"][1:]}
-        log(f"[thread] Game of the Night thread day; question: {q or 'none approved, posting without one'}")
+        q = gotn_thread.question("nhl", a.date, ROOT, bad=PICK_TALK, game=th["game"])
+        log(f"[thread] Game of the Night thread day; question: {q or 'none approved for this game, posting without one'}")
     import signoff
     signoff.start(f"nhl-preview-{a.game}")
     facts = preview_facts(hits[0].parent, th)
@@ -866,6 +863,12 @@ def post_nhl_preview(a, live):
                 sys.exit(f"{th['game']} post {i}: caption names a pick or the model. Nothing posted.")
         if len(tx) + tx.count("⬇") > 280:
             sys.exit(f"post {i} is {len(tx)} characters; X allows 280. Nothing posted.")
+        if q and i == 1:   # added after the Copy Editor, so Eric's approved words are never rewritten
+            tb = tb or tx
+            if gotn_thread.room(tx, q) and len(gotn_thread.with_question(tb, q)) <= 300:
+                tx, tb = gotn_thread.with_question(tx, q), gotn_thread.with_question(tb, q)
+            else:   # a question must never cost the preview its post
+                log("::warning title=Game of the Night question left off::it would not fit under the caption")
         extra = []
         if p.get("png2"):   # second card of the pair, its own image so a tap opens it full size
             if not (ROOT / p["png2"]).exists():

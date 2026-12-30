@@ -20,7 +20,9 @@ The top score is the default Game of the Night. Weights live in one line (`W = .
 2. Set `GOTN` in tonight.py to the top game.
 3. **Overrides are allowed**: if the top two are within 3 points, or something the formula can't see matters
    (a rematch, a milestone night, a trade return), pick by judgment and say why in the daily log.
-4. The daily log records the top 3 scores and their breakdowns, so we can look back and tune.
+4. **Thread days** (docs/process/GOTN-THREAD-TEST.md): if `graphics/gotn/<date>.json` names a game, that game is `GOTN` in
+   tonight.py. Eric approved the question for that game; on any other pick the preview goes out without it.
+5. The daily log records the top 3 scores and their breakdowns, so we can look back and tune.
 
 ## Backtest (v2)
 | Date | v2 pick | Next | v1 pick | What we ran |

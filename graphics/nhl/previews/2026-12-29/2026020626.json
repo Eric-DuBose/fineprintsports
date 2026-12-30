@@ -1,0 +1,71 @@
+{
+ "game_id": 2026020626,
+ "date": "2026-12-29",
+ "game": "CBJ@MTL",
+ "platforms": [
+  "bluesky"
+ ],
+ "start_utc": "2026-12-30 00:00:00+00:00",
+ "gotn": false,
+ "posts": [
+  {
+   "png": "out/preview/2026-12-29_CBJ_at_MTL/cards/pick_1.png",
+   "alt": "Columbus 18-18-2 at Montreal 20-12-8. Modeled winner: Montreal, 55.6%. Most likely finals: Montreal 3-2 (6.4%), Columbus 3-2 (5.7%), Montreal 4-1 (5.2%). Grid of every final score per 100 simulated games.",
+   "text": "Blue Jackets at Canadiens, 7:00 PM ET in Montreal. The Canadiens' last 5 games all went to overtime, including a 4-3 loss to Columbus on Dec. 22. Montreal has won 2 straight since.\n#CBJ #GoHabsGo #NHL",
+   "text_bsky": "Blue Jackets at Canadiens, 7:00 PM ET in Montreal. The Canadiens' last 5 games all went to overtime, including a 4-3 loss to Columbus on Dec. 22. Montreal has won 2 straight since.\n#CBJ #GoHabsGo #NHL",
+   "more": [
+    [
+     "out/preview/2026-12-29_CBJ_at_MTL/cards/little_1.png",
+     "This season, Columbus then Montreal, with league rank. Time spent trailing: 45% (30th), 23% (3rd); Time spent leading: 22% (31st), 35% (13th); 3rd-period goal margin: -5 (20th), -17 (31st); 1st-period goal margin: +0 (17th), +12 (4th); Record leading after 2: 9-0-0 (1st), 14-1-4 (26th); Losses after leading: 6 (7th), 11 (26th); Record in OT and shootouts: 10-0-2 (3rd), 7-0-8 (17th); Record allowing first: 9-13-2 (14th), 10-8-4 (4th)."
+    ],
+    [
+     "out/preview/2026-12-29_CBJ_at_MTL/cards/ladder_1.png",
+     "League rank of 32, Columbus then Montreal. Shots: 48.3% (22nd), 52.1% (9th); Chances: 47.6% (22nd), 50.8% (11th); Best chances: 45.6% (28th), 49.1% (20th); Goals: 45.3% (26th), 53.7% (7th); Power play: 18.6% (27th), 15.8% (30th); Penalty kill: 74.2% (27th), 77.5% (15th); Goals saved: -0.6 (18th), +9.0 (7th)."
+    ],
+    [
+     "out/preview/2026-12-29_CBJ_at_MTL/cards/goalies_1.png",
+     "The goalies. Confirmed starters. Jet Greaves, Columbus: save percentage 0.884, -3.3 goals saved vs. expected (47th of 65), -3.1 over the last 10 games. Jakub Dobes, Montreal: save percentage 0.877, -1.8 goals saved vs. expected (40th of 65), +4.8 over the last 10 games."
+    ]
+   ]
+  }
+ ],
+ "built_utc": "2026-12-29T21:52:17.758019+00:00",
+ "status": "auto",
+ "needs_review": [],
+ "facts": {
+  "pick": "MTL 56%",
+  "finals": [
+   "3-2 6.4%",
+   "2-3 5.7%",
+   "4-1 5.2%"
+  ],
+  "model": "v3.2"
+ },
+ "copy": {
+  "day": "Tue Dec 29",
+  "when": "Tonight · 7:00 PM ET · Montreal · ESPN+",
+  "headline_card": "Montreal's last 5 games all went to overtime",
+  "v2_pick_line": "Montreal won the last two 3-2 and sits 10 points ahead. Columbus beat the Canadiens 4-3 in overtime on Dec. 22.",
+  "little_keys": [
+   "trail_pct",
+   "lead_pct",
+   "p3_diff",
+   "p1_diff",
+   "led_after_2",
+   "blown_leads",
+   "past_reg",
+   "win_allowing_first"
+  ],
+  "v2_little_title": "Columbus has spent 45% of its time behind",
+  "v2_little_line": "Montreal is at 23%. The Canadiens' trouble is the third period, where they've been outscored by 17, 31st in the league.",
+  "v2_ladder_title": "Montreal outscores teams at 5-on-5",
+  "v2_ladder_line": "The Canadiens have 53.7% of the 5-on-5 goals in their games, 7th. Columbus has 45.3%, 26th, and its penalty kill ranks 27th.",
+  "v2_goalies_title": "Dobes has been better than Greaves lately",
+  "post": {
+   "text": "Blue Jackets at Canadiens, 7:00 PM ET in Montreal. The Canadiens' last 5 games all went to overtime, including a 4-3 loss to Columbus on Dec. 22. Montreal has won 2 straight since.",
+   "text_bsky": "Blue Jackets at Canadiens, 7:00 PM ET in Montreal. The Canadiens' last 5 games all went to overtime, including a 4-3 loss to Columbus on Dec. 22. Montreal has won 2 straight since."
+  },
+  "hashtags": "#CBJ #GoHabsGo",
+  "written_by": "claude-sonnet-5-6"
+ }
+}

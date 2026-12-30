@@ -1,0 +1,50 @@
+{
+  "x": [
+    "https://x.com/i/status/2138023235014803782"
+  ],
+  "x_done": true,
+  "bluesky": [
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5tloczls42j"
+  ],
+  "bsky_refs": [
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n5tloczls42j",
+      "cid": "bafyreigcpb7qk5saalinx3lc2nwwbqzxlwwh7tgk53gvyzsp7u3pjkhxla"
+    }
+  ],
+  "bluesky_done": true,
+  "updated_at": "2026-12-29T21:23:59.470657+00:00",
+  "copy_editor": [
+    {
+      "verdict": "PASS",
+      "problems": [],
+      "before": "Predators at Lightning, 7:00 PM ET in Tampa. The Lightning are winless in 4 and have scored 5 goals in that stretch. Nashville is 4 points ahead of them and has the NHL's best penalty kill.\n#Smashville #GoBolts #NHL",
+      "after": "Predators at Lightning, 7:00 PM ET in Tampa. The Lightning are winless in 4 and have scored 5 goals in that stretch. Nashville is 4 points ahead of them and has the NHL's best penalty kill.\n#Smashville #GoBolts #NHL",
+      "model": "claude-sonnet-5-6"
+    }
+  ],
+  "signoff": {
+    "editor_in_chief": "signed",
+    "at": "2026-12-29T21:23:51+00:00",
+    "reviews": {
+      "graphic check": {
+        "verdict": "pass",
+        "note": "goalie card and words name the goalies the win chance assumes"
+      },
+      "league check": {
+        "verdict": "pass",
+        "note": "nhl-preview against ESPN's feed"
+      },
+      "copy editor": {
+        "verdict": "pass"
+      },
+      "copy check": {
+        "verdict": "pass"
+      }
+    }
+  },
+  "starters": {
+    "NSH": "Juuse Saros",
+    "TBL": "Dennis Hildeby"
+  }
+}

@@ -1,0 +1,72 @@
+{
+ "game_id": 2026020630,
+ "date": "2026-12-29",
+ "game": "CAR@PIT",
+ "platforms": [
+  "x",
+  "bluesky"
+ ],
+ "start_utc": "2026-12-30 00:00:00+00:00",
+ "gotn": false,
+ "posts": [
+  {
+   "png": "out/preview/2026-12-29_CAR_at_PIT/cards/pick_1.png",
+   "alt": "Carolina 29-6-3 at Pittsburgh 15-20-3. Modeled winner: Carolina, 66.8%. Most likely finals: Carolina 5-2 (5.9%), Carolina 4-1 (5.8%), Carolina 3-2 (5.6%). Grid of every final score per 100 simulated games.",
+   "text": "Hurricanes at Penguins, 7:00 PM ET in Pittsburgh. Carolina won 8-2 when they met Saturday. The Penguins have scored first as often as the Hurricanes, but they've lost 15 games they led.\n#CarolinaCulture #LetsGoPens #NHL",
+   "text_bsky": "Hurricanes at Penguins, 7:00 PM ET in Pittsburgh. Carolina won 8-2 when they met Saturday. The Penguins have scored first as often as the Hurricanes, but they've lost 15 games they led.\n#CarolinaCulture #LetsGoPens #NHL",
+   "more": [
+    [
+     "out/preview/2026-12-29_CAR_at_PIT/cards/little_1.png",
+     "This season, Carolina then Pittsburgh, with league rank. Losses after leading: 4 (1st), 15 (32nd); Record scoring first: 21-2-1 (2nd), 11-12-1 (31st); Games scoring first: 24 of 38 (3rd), 24 of 38 (3rd); Time spent leading: 47% (1st), 28% (26th); 3rd-period goal margin: +29 (1st), -17 (31st); Margin, first 5 minutes: +10 (1st), -2 (23rd); Home record: 15-2-2 (1st), 9-9-2 (25th); Road record: 14-4-1 (2nd), 6-11-1 (30th)."
+    ],
+    [
+     "out/preview/2026-12-29_CAR_at_PIT/cards/ladder_1.png",
+     "League rank of 32, Carolina then Pittsburgh. Shots: 60.8% (1st), 51.2% (13th); Chances: 60.1% (1st), 50.8% (12th); Best chances: 57.9% (2nd), 48.8% (21st); Goals: 67.5% (1st), 44.8% (28th); Power play: 26.2% (5th), 17.6% (28th); Penalty kill: 82.9% (5th), 77.2% (17th); Goals saved: +16.5 (2nd), -11.2 (29th)."
+    ],
+    [
+     "out/preview/2026-12-29_CAR_at_PIT/cards/goalies_1.png",
+     "The goalies. Murashov confirmed, Bussi expected. Brandon Bussi, Carolina: save percentage 0.907, +5.6 goals saved vs. expected (17th of 65), +7.8 over the last 10 games. Sergei Murashov, Pittsburgh: save percentage 0.893, -2.4 goals saved vs. expected (43rd of 65), -0.7 over the last 10 games."
+    ]
+   ]
+  }
+ ],
+ "built_utc": "2026-12-29T21:38:48.426969+00:00",
+ "status": "auto",
+ "needs_review": [],
+ "facts": {
+  "pick": "CAR 67%",
+  "finals": [
+   "2-5 5.9%",
+   "1-4 5.8%",
+   "2-3 5.6%"
+  ],
+  "model": "v3.2"
+ },
+ "copy": {
+  "day": "Tue Dec 29",
+  "when": "Tonight · 7:00 PM ET · Pittsburgh · ESPN+",
+  "headline_card": "Carolina has scored 14 goals in two games",
+  "v2_pick_line": "It beat Pittsburgh 8-2 on Saturday and Tampa Bay 6-2 last night. The Hurricanes are 28 points ahead of the Penguins.",
+  "little_keys": [
+   "blown_leads",
+   "win_scoring_first",
+   "first_goal_pct",
+   "lead_pct",
+   "p3_diff",
+   "first5_diff",
+   "home",
+   "road"
+  ],
+  "v2_little_title": "Pittsburgh has lost 15 games it led",
+  "v2_little_line": "Carolina has lost 4. Both have scored first 24 times. The Hurricanes are 21-2-1 then, the Penguins 11-12-1.",
+  "v2_ladder_title": "Carolina is 1st in 5-on-5 chances and goals",
+  "v2_ladder_line": "Pittsburgh is 12th in share of chances there and 28th in share of goals. Its goalies have allowed 11 more than average ones would.",
+  "v2_goalies_title": "Bussi is saving .907, Murashov .893",
+  "post": {
+   "text": "Hurricanes at Penguins, 7:00 PM ET in Pittsburgh. Carolina won 8-2 when they met Saturday. The Penguins have scored first as often as the Hurricanes, but they've lost 15 games they led.",
+   "text_bsky": "Hurricanes at Penguins, 7:00 PM ET in Pittsburgh. Carolina won 8-2 when they met Saturday. The Penguins have scored first as often as the Hurricanes, but they've lost 15 games they led."
+  },
+  "hashtags": "#CarolinaCulture #LetsGoPens",
+  "written_by": "claude-sonnet-5-6"
+ }
+}

@@ -1,0 +1,46 @@
+{
+  "bluesky": [
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5tndgu5472t"
+  ],
+  "bsky_refs": [
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n5tndgu5472t",
+      "cid": "bafyreih6razjmtegg5dcoxjdi7fzfvk5haom3shvr4hajdqwfdx5le6iky"
+    }
+  ],
+  "bluesky_done": true,
+  "updated_at": "2026-12-29T21:53:41.885401+00:00",
+  "copy_editor": [
+    {
+      "verdict": "PASS",
+      "problems": [],
+      "before": "Blue Jackets at Canadiens, 7:00 PM ET in Montreal. The Canadiens' last 5 games all went to overtime, including a 4-3 loss to Columbus on Dec. 22. Montreal has won 2 straight since.\n#CBJ #GoHabsGo #NHL",
+      "after": "Blue Jackets at Canadiens, 7:00 PM ET in Montreal. The Canadiens' last 5 games all went to overtime, including a 4-3 loss to Columbus on Dec. 22. Montreal has won 2 straight since.\n#CBJ #GoHabsGo #NHL",
+      "model": "claude-sonnet-5-6"
+    }
+  ],
+  "signoff": {
+    "editor_in_chief": "signed",
+    "at": "2026-12-29T21:53:38+00:00",
+    "reviews": {
+      "graphic check": {
+        "verdict": "pass",
+        "note": "goalie card and words name the goalies the win chance assumes"
+      },
+      "league check": {
+        "verdict": "pass",
+        "note": "nhl-preview against ESPN's feed"
+      },
+      "copy editor": {
+        "verdict": "pass"
+      },
+      "copy check": {
+        "verdict": "pass"
+      }
+    }
+  },
+  "starters": {
+    "CBJ": "Jet Greaves",
+    "MTL": "Jakub Dobes"
+  }
+}

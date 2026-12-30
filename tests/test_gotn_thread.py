@@ -102,3 +102,29 @@ def test_failed_reply_falls_back_to_a_standalone_recap(tmp_path, monkeypatch):
         return "https://x/1"
     monkeypatch.setattr(P, "x_post", x); monkeypatch.setattr(P, "bsky_post", lambda *a, **k: "https://b/1")
     assert recap(tmp_path, {"x": "111"}) == [] and calls == ["111", None]
+
+
+def test_question_only_goes_with_the_game_eric_approved_it_for(tmp_path):
+    put(tmp_path, "graphics/gotn/2026-12-30.json", {"game": "EDM@BOS", "question": "Who wins?", "approved": "Eric, 2026-12-29"})
+    assert G.question("nhl", "2026-12-30", tmp_path, game="EDM@BOS") == "Who wins?"
+    assert G.question("nhl", "2026-12-30", tmp_path, game="BUF@FLA") == ""
+    put(tmp_path, "graphics/gotn/2027-01-01.json", {"question": "Who wins?", "approved": "Eric"})   # no game named
+    assert G.question("nhl", "2027-01-01", tmp_path, game="EDM@BOS") == ""
+
+
+def test_room_counts_the_question_and_hashtags():
+    assert G.room("x" * 200 + "\n#A #B #NHL", "q" * 60 + "?")
+    assert not G.room("x" * 235 + "\n#LetsGoOilers #NHLBruins #NHL", "Who wins?" * 3)
+
+
+def test_writer_leaves_room_only_when_a_question_waits(tmp_path, monkeypatch):
+    sys.path.insert(0, str(ROOT / "nhl" / "game"))
+    import write_thread as W
+    monkeypatch.setattr(W, "ROOT", tmp_path)
+    monkeypatch.setattr(W, "tags", lambda F: "#LetsGoOilers #NHLBruins")
+    F = {"date": "2026-12-30", "away": "EDM", "home": "BOS"}
+    assert W.question_room(F) == []
+    put(tmp_path, "graphics/gotn/2026-12-30.json", {"game": "EDM@BOS", "question": "q" * 44 + "?", "approved": "Eric"})
+    limits = dict(W.question_room(F))
+    assert limits == {"text": 204, "text_bsky": 224}
+    assert W.room_problems({"post": {"text": "x" * 205, "text_bsky": "x" * 10}}, F) == ["post text is 205 characters; limit 204"]

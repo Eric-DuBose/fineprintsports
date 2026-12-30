@@ -5,7 +5,7 @@
  "team": "TBL",
  "color": "#00205B",
  "center": "Career through December 29, 2026",
- "deck": "Career in review: 14 seasons, all with Tampa Bay, 58th pick in 2011.<br>The Lightning suspended him Dec. 30 and are looking for a trade.",
+ "deck": "Career in review: 14 seasons, all with Tampa Bay, 58th pick in 2011.<br>The Lightning suspended him without pay on December 30th and will trade him.",
  "big_cols": "180px 180px 220px 165px 195px 1fr",
  "big_notes": [
   "2nd in team history",
@@ -23,7 +23,7 @@
    "playoff points<br>1st in team history"
   ]
  ],
- "chart_title": "Points by season <span>and what he won</span>",
+ "chart_title": "Points by season <span>with his awards and trips to the Stanley Cup Final</span>",
  "seasons": [
   {
    "season": "2013-14",
@@ -45,7 +45,8 @@
     26,
     10,
     12
-   ]
+   ],
+   "final": "lost"
   },
   {
    "season": "2015-16",
@@ -101,10 +102,7 @@
     7,
     27
    ],
-   "won": [
-    "Stanley",
-    "Cup"
-   ]
+   "final": "won"
   },
   {
    "season": "2020-21",
@@ -116,11 +114,8 @@
     8,
     24
    ],
-   "won": [
-    "Stanley",
-    "Cup"
-   ],
-   "note": "Out all|season,|hip surgery"
+   "note": "Missed|regular|season,|hip|surgery",
+   "final": "won"
   },
   {
    "season": "2021-22",
@@ -131,7 +126,8 @@
     23,
     8,
     19
-   ]
+   ],
+   "final": "lost"
   },
   {
    "season": "2022-23",
@@ -209,28 +205,47 @@
  "standouts": [
   [
    "2 Stanley Cups",
-   "2020 and 2021. He led the whole league in playoff scoring both years, with 34 and 32 points."
+   [
+    "Won in 2020 and 2021",
+    "Led playoff scoring both years:<br>34 points, then 32"
+   ]
   ],
   [
    "2 Harts, 3 scoring titles",
-   "League MVP in 2019 and 2026. Art Ross in 2019, 2024 and 2025. Ted Lindsay Award in 2019 and 2025."
+   [
+    "Hart (MVP): 2019, 2026",
+    "Art Ross: 2019, 2024, 2025",
+    "Lindsay: 2019, 2025"
+   ]
   ],
   [
    "100 assists in 2023-24",
-   "Only the fifth player ever to get there, and the first winger."
+   [
+    "Fifth player ever to do it",
+    "First winger"
+   ]
   ],
   [
    "144 points in 2023-24",
-   "The most in a season by a Russian-born player."
+   [
+    "Most in a season by a<br>Russian-born player",
+    "His career high"
+   ]
   ],
   [
-   "{above} on expected goals",
-   "{gne} goals on shots worth {xg} since 2021-22, empty nets aside."
+   "{above} vs. expected goals",
+   [
+    "{gne} goals on {xg} expected",
+    "Our model, since 2021-22",
+    "{en} empty-net goals left out"
+   ]
   ],
   [
    "42 points this season",
-   "In 33 games, 22nd in the league. He has 10 in his last 10."
+   [
+    "33 games, tied for 22nd in NHL",
+    "10 points in his last 10 games"
+   ]
   ]
- ],
- "foot": "Expected goals are our model, which starts in 2021-22. Data: NHL. Awards: NHL, Hockey-Reference."
+ ]
 }

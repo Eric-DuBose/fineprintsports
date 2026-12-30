@@ -1,11 +1,79 @@
-{"slug":"kucherov","team":"TBL","color":"#00205B","standings":"2026-12-29","center":"December 30, 2026",
-"title":"Kucherov on the market",
-"deck":"A what-if from our model: we put him on all 31 other teams.<br>These 10 gain the most Stanley Cup odds.",
-"value_title":"What is he worth? <span>a season, 33 years old, free agent July 1</span>",
-"value":[["$9.5M","Paid now","8-year deal, ends this season",0],["$15M","Tampa Bay's offer","6 years, reported by Pierre LeBrun",0],["$16.4M","Our next-deal model","6 years, starting next season",1],["$20M","His reported ask","6 years, per Chris Johnston",0],["$20.8M","Our value of his play","this season, the most a deal can pay",1]],
-"fit_title":"Who gains the most <span>chance to win the Stanley Cup, our model</span>",
-"notes":{"CAR":"League's best record. CBS Sports named it as a fit","MIN":"Two ex-teammates, Coleman and Bogosian. CBS Sports named it as a fit","COL":"2nd in the Central","NJD":"2nd in the Metropolitan","UTA":"Close friend Sergachev. LeBrun reported in November Utah would jump in","VGK":"ESPN named it as a fit. Barbashev has the same agent","DAL":"ESPN, CBS Sports and The Hockey News all named it as a fit","OTT":"Division rival, first in the Atlantic","WSH":"Ovechkin's team","FLA":"Division rival. Two ex-teammates, Verhaeghe and Gudas"},
-"bottom":[["He gets a say","His contract has a 10-team trade list. Which teams are on it isn't public. He can talk to clubs now."],
-["What it could cost","Dallas got Mikko Rantanen in March 2025 for Logan Stankoven, two first-round picks and two thirds."],
-["Also in the talk","Friedman reported he'd consider Montreal ({MTL_b} to {MTL_a} Cup odds) and Toronto ({TOR_pa} to make the playoffs with him)."]],
-"foot":"Cup odds: 20,000 simulated seasons, not counting cap room or what goes back to Tampa Bay. Our model isn't tested past 25%.<br>Data: NHL, through Dec. 29. Contract figures: news reports. Friend, agent and fit notes: The Athletic, ESPN, CBS Sports, The Hockey News."}
+{
+ "slug": "kucherov",
+ "team": "TBL",
+ "color": "#00205B",
+ "standings": "2026-12-29",
+ "center": "December 30, 2026",
+ "title": "Kucherov on the market",
+ "deck": "By our model, the 10 teams he would improve the most in the race for the Cup.<br><b>This is not his 10-team trade list. That list isn't public.</b>",
+ "value_title": "What is he worth? <span>per season, at 33, free agent July 1</span>",
+ "value": [
+  [
+   "$9.5M",
+   "Current deal",
+   "average of 8 years, ends this season",
+   0
+  ],
+  [
+   "$15M",
+   "Tampa Bay's offer",
+   "6 years, reported by Pierre LeBrun",
+   0
+  ],
+  [
+   "$16.4M",
+   "Our next-deal model",
+   "6 years, given he turned down $15M",
+   1
+  ],
+  [
+   "$20M",
+   "His reported ask",
+   "6 years, per Chris Johnston",
+   0
+  ],
+  [
+   "$20.8M",
+   "Value of his play",
+   "our estimate, capped at the most a deal can pay",
+   1
+  ]
+ ],
+ "fit_title": "Chance to win the Stanley Cup <span>with and without him, our model, 20,000 simulated seasons</span>",
+ "bottom": [
+  [
+   "This isn't his trade list",
+   [
+    "His contract has a 10-team list, and it isn't public",
+    "Elliotte Friedman reported he'd consider Montreal and Toronto. Neither makes our 10"
+   ]
+  ],
+  [
+   "How we picked the 10",
+   [
+    "Put him on all 31 other teams",
+    "Cap room and trade cost not counted",
+    "Carolina gains the most. We don't print odds above 25%, as high as our model is tested",
+    "Just missed: Los Angeles, {LAK_b} to {LAK_a}"
+   ]
+  ],
+  [
+   "What it could cost",
+   [
+    "A recent star winger trade: Dallas got Mikko Rantanen in March 2025 for Logan Stankoven, two firsts and two thirds"
+   ]
+  ]
+ ],
+ "ten": [
+  "CAR",
+  "MIN",
+  "COL",
+  "NJD",
+  "UTA",
+  "VGK",
+  "DAL",
+  "OTT",
+  "WSH",
+  "FLA"
+ ]
+}

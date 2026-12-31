@@ -1,0 +1,71 @@
+{
+ "game_id": 2026020645,
+ "date": "2026-12-31",
+ "game": "WSH@CBJ",
+ "platforms": [
+  "bluesky"
+ ],
+ "start_utc": "2026-12-31 19:00:00+00:00",
+ "gotn": false,
+ "posts": [
+  {
+   "png": "out/preview/2026-12-31_WSH_at_CBJ/cards/pick_1.png",
+   "alt": "Washington 22-15-0 at Columbus 19-18-2. Modeled winner: Washington, 53.6%. Most likely finals: Washington 3-2 (5.8%), Columbus 3-2 (5.5%), Washington 4-3 (5.0%). Grid of every final score per 100 simulated games.",
+   "text": "Capitals at Blue Jackets, 2:00 PM ET in Columbus. Washington has won 4 straight, and Columbus has given up 42 goals in 10 games. A win would put the Capitals in a playoff spot for now.\n#ALLCAPS #CBJ #NHL",
+   "text_bsky": "Capitals at Blue Jackets, 2:00 PM ET in Columbus. Washington has won 4 straight, and Columbus has given up 42 goals in 10 games. A win would put the Capitals in a playoff spot for now.\n#ALLCAPS #CBJ #NHL",
+   "more": [
+    [
+     "out/preview/2026-12-31_WSH_at_CBJ/cards/little_1.png",
+     "This season, Washington then Columbus, with league rank. Time spent trailing: 30% (10th), 44% (29th); Time spent leading: 35% (12th), 24% (30th); Record in OT and shootouts: 2-0-0 (1st), 10-0-2 (3rd); Record in one-goal games: 5-2-0 (9th), 14-5-2 (9th); Wins after trailing: 13 (1st), 10 (8th); Record leading after 2: 18-0-0 (1st), 10-0-0 (1st); 1st-period goal margin: -5 (25th), +2 (11th); Empty-net goals allowed: 13 (31st), 7 (16th)."
+    ],
+    [
+     "out/preview/2026-12-31_WSH_at_CBJ/cards/ladder_1.png",
+     "League rank of 32, Washington then Columbus. Shots: 54.0% (2nd), 48.2% (22nd); Chances: 56.0% (2nd), 47.7% (24th); Best chances: 57.6% (2nd), 46.0% (26th); Goals: 54.1% (6th), 46.1% (24th); Power play: 26.3% (4th), 18.2% (27th); Penalty kill: 78.3% (14th), 73.4% (29th); Goals saved: -3.0 (22nd), +0.3 (16th)."
+    ],
+    [
+     "out/preview/2026-12-31_WSH_at_CBJ/cards/goalies_1.png",
+     "The goalies. Confirmed starters. Charlie Lindgren, Washington: save percentage 0.849, -5.4 goals saved vs. expected (53rd of 65), -5.4 over the last 10 games. Cam Talbot, Columbus: save percentage 0.893, +2.7 goals saved vs. expected (25th of 65), -2.4 over the last 10 games."
+    ]
+   ]
+  }
+ ],
+ "built_utc": "2026-12-31T16:50:46.041104+00:00",
+ "status": "auto",
+ "needs_review": [],
+ "facts": {
+  "pick": "WSH 54%",
+  "finals": [
+   "2-3 5.8%",
+   "3-2 5.5%",
+   "3-4 5.0%"
+  ],
+  "model": "v3.2"
+ },
+ "copy": {
+  "day": "Thu Dec 31",
+  "when": "Today · 2:00 PM ET · Columbus · ESPN+",
+  "headline_card": "Columbus has given up 42 goals in 10 games",
+  "v2_pick_line": "Washington scored 6 of them on Dec 26. The Capitals have won 4 straight and are 4 points ahead of the Blue Jackets.",
+  "little_keys": [
+   "trail_pct",
+   "lead_pct",
+   "past_reg",
+   "one_goal",
+   "comeback_wins",
+   "led_after_2",
+   "p1_diff",
+   "en_against"
+  ],
+  "v2_little_title": "Columbus spends 44% of its game time behind",
+  "v2_little_line": "Washington is at 30%. The Blue Jackets are 10-0-2 in overtime and shootouts and 14-5-2 in one-goal games.",
+  "v2_ladder_title": "Washington's power play gets the 29th kill",
+  "v2_ladder_line": "The Capitals score on 26.3% of power plays, 4th in the league. At 5-on-5 they are 2nd in share of chances, and Columbus is 24th.",
+  "v2_goalies_title": "Talbot has a .893 save rate, Lindgren .849",
+  "post": {
+   "text": "Capitals at Blue Jackets, 2:00 PM ET in Columbus. Washington has won 4 straight, and Columbus has given up 42 goals in 10 games. A win would put the Capitals in a playoff spot for now.",
+   "text_bsky": "Capitals at Blue Jackets, 2:00 PM ET in Columbus. Washington has won 4 straight, and Columbus has given up 42 goals in 10 games. A win would put the Capitals in a playoff spot for now."
+  },
+  "hashtags": "#ALLCAPS #CBJ",
+  "written_by": "claude-sonnet-5-6"
+ }
+}

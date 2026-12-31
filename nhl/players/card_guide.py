@@ -40,18 +40,18 @@ UNIT = {"Shooting": "per 60 minutes", "Setting up teammates": "per 60 minutes", 
 TOP = [[("The colored box", "His percentile. 93 means he beats 93% of the {n} {group} with 200 or more minutes at 5-on-5. Darker is better. Outlined is neither."),
         ("Per 60 minutes", "What he does in 60 minutes of his own ice time, so players with different ice time compare fairly. He plays {toi} a game, so his per-game number is about {share}% of it.")],
        [("How he rates", "Goals he adds over a full season against an average player, one box for each part. Several seasons count, recent games most."),
-        ("Overall", "All of those parts added up, then ranked by wins."),
+        ("Overall", "Ranked by wins: the parts added up, plus credit for the ice time he takes from a spare player."),
         ("Expected goals", "Every shot gets odds of going in from its spot, its type and the play before it. Add the odds and you get expected goals.")],
        [("Offense and defense", "Chances his team creates and gives up with him out there, given who else is on the ice."),
-        ("Passing and finishing", "Goals beyond those chances: the ones that come with his assists, and the ones he scores himself."),
-        ("Transition", "Chances for and against within 15 seconds of the puck being in the neutral zone or the attacking team's own end. The NHL doesn't publish zone entries, so this is our closest measure."),
+        ("Passing and finishing", "Goals beyond those chances. Passing comes from how often he gets assists, finishing from how often he beats the odds on his own shots, over several seasons and all situations. Passes that create better chances count in Offense."),
+        ("Transition", "Shots for and against that come 15 seconds or less after the puck was last recorded outside the attacking end. It leans on his box score and is our roughest number, so it shows a third of the league, not a rank."),
         ("Special teams and penalties", "What he adds on the power play and penalty kill, and penalties drawn minus taken.")]]
 GOALIE_TOP = [[("The colored box", "His percentile. 93 means he beats 93% of the {n} goalies with 10 or more games. Darker is better. Outlined is neither.")],
               [("Where he stops them", "Save percentage from each spot. Rebounds and Everything but top chances are goals saved per 100 shots."), ("Goal support", "Goals his team scores in his games, on average.")],
               [("Expected goals", "Every shot gets odds of going in from its spot, its type and the play before it. Goals saved compares him with those odds.")]]
 END = [("Wins above replacement", "Wins he adds in a season over a spare player any team could call up."),
        ("Offense vs defense", "His 5-on-5 percentile on each side of the puck after each season, transition left out."),
-       ("Worth vs actual pay", "Worth is what teams pay for that many wins, never more than 20% of the cap. Both are a share of the cap. The bold number is worth minus pay in dollars.")]
+       ("Worth vs actual pay", "Worth is what he would earn if cap money followed wins, never more than 20% of the cap. Both are a share of the cap. The bold number is worth minus pay in dollars.")]
 SAVED = ("Goals saved above expected", "Goals he stopped each season beyond what an average goalie would on the same shots.")
 
 

@@ -73,3 +73,11 @@ def test_setups_include_games_added_since_the_last_full_pull():
 def test_ice_time_rounds_to_the_nearest_second():
     toi = card.STAT["toi"][2]
     assert toi(12 + 21 / 60) == "12:21" and toi(19 + 59.8 / 60) == "20:00"
+
+
+def test_condensed_cards_best_and_lowest_skills():
+    """No playing time, no skill twice under two names, nothing in both lists."""
+    import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "nhl/worth")); import rating_card as RC
+    p = dict(a160=97, a5=94, lift60=99, linexg60=98, pptoi=99, mine5=1, ogive60=2, dgive60=5, fhit60=9, qual=20, shot=96); blocks = [("x", [(k, k) for k in p])]
+    best, low = RC.extremes(blocks, {k: (0, v, None, None) for k, v in p.items()}, {"mine5"})
+    assert [v for _, v in best] == [99, 97, 96] and [v for _, v in low] == [2, 5, 9]

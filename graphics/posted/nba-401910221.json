@@ -1,0 +1,34 @@
+{
+  "x": "https://x.com/i/status/2138473868083777820",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5wpqbcjjm2z",
+  "updated_at": "2026-12-31T03:14:39.065485+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "The story only gave Barrett's point total, which the card already shows. Added that Scottie Barnes and Kawhi Leonard were out (from the pregame injury list) to give the post a clearer hook."
+    ],
+    "before": "Raptors 113, Wizards 100\n\nRJ Barrett finished with 35 points.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #WeTheNorth #ForTheDistrict",
+    "after": "Raptors 113, Wizards 100\n\nRJ Barrett scored 35 points with Scottie Barnes and Kawhi Leonard out.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #WeTheNorth #ForTheDistrict",
+    "model": "claude-sonnet-5-6"
+  },
+  "signoff": {
+    "editor_in_chief": "signed",
+    "at": "2026-12-31T03:14:31+00:00",
+    "reviews": {
+      "league check": {
+        "verdict": "pass",
+        "note": "nba-recap against ESPN's feed"
+      },
+      "copy editor": {
+        "verdict": "fix"
+      },
+      "copy check": {
+        "verdict": "pass"
+      },
+      "claim check": {
+        "verdict": "pass",
+        "note": "{\"game record\": \"ESPN\", \"cut\": [], \"cards left off\": [], \"why\": []}"
+      }
+    }
+  }
+}

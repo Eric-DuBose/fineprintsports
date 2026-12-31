@@ -73,10 +73,15 @@ def shade(p):
     return "background:rgb(%d,%d,%d);color:%s" % (*m, "#fff" if a > .52 else INK)
 
 
+def season(x, HT, k):
+    """A season under a chart: dark, tight letters so six of them don't run together, with a tick up to the axis."""
+    return f'<line x1="{x:.1f}" x2="{x:.1f}" y1="{HT - 34}" y2="{HT - 27}" stroke="{INK}" stroke-width="2"/><text x="{x:.1f}" y="{HT - 8}" text-anchor="middle" font-size="16.5" font-weight="700" letter-spacing="-.9" fill="{INK}">{k}</text>'
+
+
 def trend(lines, top, f="{:.0f}", grid=(), over=None, W=350, HT=222, lo=0):
     """lines: [(color, [(season, value)])] from lo (zero or below) to top, value beside each point; with "over" (text), the text above and the value below; the last point, the season being played, is open."""
-    L, R, T, Bt = 27, 30, 34, 34; n = len(lines[0][1]); x = lambda i: L + (W - L - R) * i / (n - 1); y = lambda v: T + (HT - T - Bt) * (top - v) / (top - lo)
-    s = f'<svg width="{W}" height="{HT}" style="display:block"><line x1="0" x2="{W}" y1="{y(0)}" y2="{y(0)}" stroke="{INK}" stroke-opacity=".45"/>' + "".join(f'<line x1="0" x2="{W}" y1="{y(v)}" y2="{y(v)}" stroke="{INK}" stroke-opacity=".15"/>' for v in grid)
+    L, R, T, Bt = 21, 24, 34, 34; n = len(lines[0][1]); x = lambda i: L + (W - L - R) * i / (n - 1); y = lambda v: T + (HT - T - Bt) * (top - v) / (top - lo)
+    s = f'<svg width="{W}" height="{HT}" style="display:block;overflow:visible"><line x1="0" x2="{W}" y1="{y(0)}" y2="{y(0)}" stroke="{INK}" stroke-opacity=".45"/>' + "".join(f'<line x1="0" x2="{W}" y1="{y(v)}" y2="{y(v)}" stroke="{INK}" stroke-opacity=".15"/>' for v in grid)
     for c, pts in lines:
         V = [v for _, v in pts]; s += f'<polyline points="{" ".join(f"{x(i):.1f},{y(v):.1f}" for i, v in enumerate(V))}" fill="none" stroke="{c}" stroke-width="4" stroke-linejoin="round"/>'
         for i, v in enumerate(V): s += f'<circle cx="{x(i):.1f}" cy="{y(v):.1f}" r="5.5" fill="{"#fff" if i == n - 1 else c}" stroke="{c}" stroke-width="3"/>'
@@ -84,7 +89,18 @@ def trend(lines, top, f="{:.0f}", grid=(), over=None, W=350, HT=222, lo=0):
             dip = 0 < i < n - 1 and min(y(v) - y(V[i - 1]), y(v) - y(V[i + 1])) > 14; under = dip or any(o[i][1] > v and y(v) - y(o[i][1]) < 60 for _, o in lines)   # a label sits under its point at the bottom of a dip, or when the other line is just above
             word = lambda dy, t, size, col: f'<text x="{x(i):.1f}" y="{y(v) + dy:.1f}" text-anchor="middle" font-size="{size}" font-weight="800" fill="{col}" stroke="#FBF9F5" stroke-width="5" paint-order="stroke" stroke-linejoin="round">{t}</text>'; t = f.format(v + 0.).replace("-", chr(8722)); t = t.replace(chr(8722), "") if not t.strip(chr(8722) + "0.%") else t; small = 14 if over and any(len(k) > 6 or k[0] != "$" for k in over) and min(V) < 0 else 15.5
             s += (word(42 if dip else 28, t, small + .5, c) + word(24 if dip else -13, over[i], small, INK) if over else word(26 if under else -13, t, 18, c))
-    return s + "".join(f'<text x="{x(i):.1f}" y="{HT - 8}" text-anchor="middle" font-size="16" font-weight="600" fill="{MUTE}">{k}</text>' for i, (k, _) in enumerate(lines[0][1])) + "</svg>"
+    return s + "".join(season(x(i), HT, k) for i, (k, _) in enumerate(lines[0][1])) + "</svg>"
+
+
+def value(rows, W=350, HT=222):
+    """Worth and actual pay, each as a share of that season's cap, with the surplus in dollars across the top. rows: [(season, worth %, paid %, surplus text)]."""
+    L, R, T, Bt = 21, 24, 62, 58; n = len(rows); top = 20 if max(max(r[1:3]) for r in rows) > 10 else 10; x = lambda i: L + (W - L - R) * i / (n - 1); y = lambda v: T + (HT - T - Bt) * (top - v) / top
+    s = f'<svg width="{W}" height="{HT}" style="display:block;overflow:visible"><line x1="0" x2="{W}" y1="{HT - 34}" y2="{HT - 34}" stroke="{INK}" stroke-opacity=".45"/>'; word = lambda i, h, t, c: f'<text x="{x(i):.1f}" y="{h:.1f}" text-anchor="middle" font-size="16" font-weight="800" fill="{c}" stroke="#FBF9F5" stroke-width="5" paint-order="stroke" stroke-linejoin="round">{t}</text>'
+    for c, j in ((INK, 2), (BLUE, 1)):
+        s += f'<polyline points="{" ".join(f"{x(i):.1f},{y(r[j]):.1f}" for i, r in enumerate(rows))}" fill="none" stroke="{c}" stroke-width="4" stroke-linejoin="round"/>' + "".join(f'<circle cx="{x(i):.1f}" cy="{y(r[j]):.1f}" r="5.5" fill="{"#fff" if i == n - 1 else c}" stroke="{c}" stroke-width="3"/>' for i, r in enumerate(rows))
+    for i, (k, w, p, t) in enumerate(rows):   # the higher of the two is labeled above its point, the lower one below
+        s += word(i, y(w) + (-13 if w >= p else 25), f"{w + 1e-9:.1f}%", BLUE) + word(i, y(p) + (25 if w >= p else -13), f"{p + 1e-9:.1f}%", INK) + f'<text x="{x(i):.1f}" y="18" text-anchor="middle" font-size="15.5" font-weight="800" letter-spacing="-.7" fill="{MUTE}">{t}</text>' + season(x(i), HT, k)
+    return s + "</svg>"
 
 
 if __name__ == "__main__":
@@ -100,7 +116,7 @@ if __name__ == "__main__":
     tile = lambda k, n: f'<div style="{shade(R[k][3])}"><u>{n}</u><b>{R[k][3]}</b>{signed(R[k][0])} goals, {nth(R[k][1])}</div>' if R.get(k) else f'<div class="na"><u>{n}</u><b>n/a</b>{NONE}</div>'
     line = "".join(f'<div><u>{n}</u><b>{val(k)}</b>{nth(K[k][2])}</div>' for k, n in (GS.LINE if G else STATS))
     grid = "".join(f"<div><h3>{h}</h3><table>" + "".join(f'<tr><td>{n}</td><td>{val(k)}</td><td>{box(k)}</td></tr>' for k, n in rows) + "</table></div>" for h, rows in blocks)
-    gap = [(n, 100 * (w - p) / RS.ceiling(2000 + int(n[:2]), RS.PAST | RS.NOW)) for n, w, p in X["cost"]]; print("surplus, % of cap", gap); worst, best = min(v for _, v in gap), max(v for _, v in gap); peak = 14 if best > 7 else 7 if best > 3 else 3 if best > 0 else .5; money_ = lambda v: ("\u2212" if v <= -.05 else "") + f"${abs(v):.1f}M"
+    cap = lambda n: RS.ceiling(2000 + int(n[:2]), RS.PAST | RS.NOW); money_ = lambda v: ("\u2212" if v <= -.05 else "") + f"${abs(v):.1f}M"
     if G:
         tiles = "".join(f'<div style="{shade(K[k][1])}"><u>{n}</u><b>{K[k][1]}</b>{val(k)}, {nth(K[k][2])}</div>' for k, n in GS.TILES); HT = 365
         mid = f"<h2>Goals saved above expected</h2><p>each season, 26-27 so far</p>" + trend([(BLUE, X["saved"])], 30, "{:+.1f}", (30,), lo=-20, HT=HT)
@@ -108,7 +124,7 @@ if __name__ == "__main__":
         tiles = "".join(tile(k, n) for k, n in TILES); HT = 222; hist = lambda k: [(s, p[k]) for s, p in X["percentiles"]]
         mid = f'<h2 style="color:{BLUE}">Offense <em style="color:{INK};font-style:normal;font-weight:500">vs</em> <em style="color:{RED};font-style:normal">defense</em></h2><p>5-on-5 percentile after each season</p>' + trend([(BLUE, hist("off")), (RED, hist("def"))], 100, grid=(50, 100), HT=HT)
     add = "" if G else f'<em>{signed(X["total"])} goals, all six parts</em>'; tall = max(v for _, v in X["wins"]) > 3; group = "goalies" if G else {"F": "forwards", "D": "defensemen"}[X["table"].G[pid]]
-    pic = D.get("photo"); art = f'<img class="ph" src="{pathlib.Path(pic).resolve().as_uri()}">' if pic else team_logo("nhl", D["team"], 138, tight=True); print("surplus by season", [round(w - p, 1) for _, w, p in X["cost"]])
+    pic = D.get("photo"); art = f'<img class="ph" src="{pathlib.Path(pic).resolve().as_uri()}">' if pic else team_logo("nhl", D["team"], 138, tight=True); deal = [(n, 100 * w / cap(n), 100 * p / cap(n), money_(w - p)) for n, w, p in X["cost"]]; print("worth and pay, % of cap, and surplus", deal, "cap", [cap(d[0]) for d in deal])
     html = f"""<!doctype html><meta charset=utf-8><style>{CSS}body{{background:#FBF9F5}}
 {GOALIE if G else ""}.hero{{flex:none;display:flex;height:204px;margin:14px 0 18px;border-radius:10px;overflow:hidden;background:{col};color:#fff}}.art{{width:260px;background:#fff;border:2px solid {col};border-radius:10px 0 0 10px;display:flex;align-items:center;justify-content:center;flex:none}}.ph{{width:100%;height:100%;object-fit:cover;object-position:top}}
 .who{{flex:1;padding:22px 0 0 32px}}.who h1{{font-size:62px;line-height:.98;white-space:pre-line}}.who p{{font:600 20px/1.3 Inter;margin-top:11px;opacity:.9}}.all{{width:236px;text-align:center;font:600 18px/1.3 Inter;border-left:1px solid #ffffff40;margin:18px 0}}.all b{{display:block;font:800 {108 if G else 96}px/1 Inter;letter-spacing:-.05em}}.all em{{display:block;font-style:normal;opacity:.85}}.all u{{text-decoration:none;font-weight:700;font-size:20px}}
@@ -122,5 +138,5 @@ h2{{font:800 23px/1.2 Inter;letter-spacing:-.015em;margin-bottom:9px}}h2 span{{f
 <h2>This season <span>with rank</span></h2><div class="line">{line}</div>
 <h2>{TITLES[bool(G)][1]}</h2><div class="grid">{grid}</div>
 <div class="three"><div><h2>Wins above replacement</h2><p>our rating after each season, 26-27 so far</p>{trend([(INK, X["wins"])], 6 if tall else 3, "{:.1f}", (3, 6) if tall else (3,), HT=HT)}</div><div>{mid}</div>
-<div><h2>Contract surplus</h2><p>worth minus pay, and <b>share of the cap</b></p>{trend([(BLUE, gap)], peak, "{:.1f}%", over=[money_(w - p) for _, w, p in X["cost"]], HT=HT, lo=min(0, worst - .4 * (peak - worst)) if worst < .2 * peak else 0)}</div></div></body>"""
+<div><h2><em style="color:{BLUE};font-style:normal">Worth</em> <em style="font-style:normal;font-weight:500">vs</em> actual pay</h2><p>share of the cap, <b style="color:{MUTE}">surplus in $</b> on top</p>{value(deal, HT=HT)}</div></div></body>"""
     shoot(html, f"{A.out}/{D['slug']}-rating-card.png")

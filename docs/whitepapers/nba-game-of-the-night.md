@@ -23,7 +23,7 @@ The order and size of games on the tonight card (the pick is shown first and in 
 Standings and win streaks from finals before the date, the tonight card's prediction (model 14) for the projected margin,
 each team's net-rating rank from `predict.profile`, and an exhaustive enumeration of tonight's results for the seeding
 terms. The review rebuilds all of these as they were known each morning; injuries are left out of the projection, which
-matches what was published (findings 3).
+matches what was published.
 
 ## The model
 With $n$ teams, $r_A$ and $r_H$ the two teams' net-rating ranks counted from 0, $\hat m$ the projected margin, and

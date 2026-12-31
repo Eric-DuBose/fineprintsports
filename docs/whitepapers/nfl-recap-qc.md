@@ -10,12 +10,13 @@ Every NFL recap runs eight groups of checks before it can post; a failure holds 
 the season sweep on all 192 decided 2026 games with the current models, without touching tracked files, and got the
 published result: 190 pass, 2 held (Jayden Daniels in Week 9 and Caleb Williams in Week 12, both on the house EPA
 vs nflverse EPA check), 9 games with warnings. The 98% gate passes (99.0%). The review then measured how close every
-game came to each numeric threshold. Two findings matter. The "chart ends at the result" check cannot fail, because
-`recap.py` writes the final result into the series it checks; a truncated feed would pass it. And the EPA comparison
+game came to each numeric threshold. The "chart ends at the result" check could not fail before December 9, because
+`recap.py` writes the final result into the series it checks; the gate now also holds a recap whose last modeled snap
+comes with more than two minutes left in regulation. The EPA comparison
 binds through its relative clause: 12 player lines differ from nflverse by more than 6 points, 2 of them fail. The
 two holds are real model problems (EP spikes, see the EP paper), so on this season the gate did its job. The weekly
-`validate.py` run rewrites a tracked file (`nfl/data/game_table.pkl`) through `refresh.py`, and its two model gates
-read saved JSON instead of recomputing.
+`validate.py` run also grades the saved win probability model on this season's games; past seasons and Deserve to Win
+are read from saved results.
 
 Update, December 9: after the regularized EP model shipped and FP-WP was refit on it (EP and FP-WP papers),
 `python nfl/validate.py --retrain` passed every gate and the sweep went to 191 of 192. Daniels clears; Williams is
@@ -130,8 +131,8 @@ expected points even when the yards add up. These are warnings by design.
 | 3a largest gaps that pass | | four passer lines with gaps of 8.0 to 8.5 points pass because each total is large (+17.7 vs +9.2, −23.3 vs −15.0, +28.3 vs +20.3, −25.0 vs −17.1) |
 | 4 team EPA | ±60 | largest 37.5 |
 | 5 WP points | at least 60 | fewest 133 |
-| 5 ends at the result | exact | cannot fail (see Q1) |
-| 5 last model state | not checked | every regulation game's last model state is within 47 seconds of the end; 12 overtime games |
+| 5 ends at the result | exact | always equal, since `recap.py` writes the result in |
+| 5 last model state | two minutes left in regulation (since December 9) | every regulation game's last model state is within 47 seconds of the end; 12 overtime games |
 | 8 winner DTW | warning under 0.05 | 2 games; 32 winners under 0.5 |
 
 House minus nflverse EPA per passer line has mean +0.06 and standard deviation 2.5 points: no overall bias, and the

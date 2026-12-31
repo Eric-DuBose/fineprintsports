@@ -137,7 +137,7 @@ of the six.
 | 10,000 simulated replays vs exact (2026-27) | SD 0.378, largest 1.33; 19.6% of games off by 0.5 or more | 8 of 495 games |
 | Same simulation, 20 different seeds (60 games) | SD 0.40 per game | |
 | xG model random seed 1 instead of 7 | mean absolute 1.34, largest 5.58 | 45 of 495 games |
-| Production's all-seasons xG instead of the documented model | mean absolute 2.55, largest 13.48 | 88 of 495 games |
+| The all-seasons xG used before December 9 | mean absolute 2.55, largest 13.48 | 88 of 495 games |
 | Rebound-aware replay (a rebound cannot happen after a goal) | mean +0.05, mean absolute 0.45, largest 3.73 | not computed |
 
 The simulation error has a mean of -0.106 points across games, larger than chance would give for independent errors

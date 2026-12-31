@@ -73,11 +73,6 @@ defensive zones 56, neutral 115). The window change alone moves the review's xG 
 below; the retrained xG with the corrected rush flag (FP-xG paper) moves it the rest of the way to 66, because the old
 flag marked a team's shots right after it lost a draw in its own offensive zone as rushes.
 
-After the fix (`python nhl/game/validate.py`, December 9, 495 games, 28,302 draws): 66 wins per goal (offensive and
-defensive zones 56, neutral 115). The window code alone moves the review's xG from 75 to 69, exactly as in the table
-below; the retrained xG with the corrected rush flag (FP-xG paper) moves it the rest of the way to 66, because the old
-flag marked shots right after a lost offensive-zone draw as rushes.
-
 Window and boundary, 2026-27:
 
 | Window | Wins per goal, counting shots in the draw's own second | Not counting them |

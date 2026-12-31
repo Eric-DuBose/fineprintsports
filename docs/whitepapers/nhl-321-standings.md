@@ -8,7 +8,8 @@ three points into the standings and a regulation game puts in two. The 3-2-1 tab
 three points: three for a regulation win, two for an overtime or shootout win, one for an overtime or shootout loss.
 It is arithmetic, with no fitted parameters, so the review checks the inputs, the identities and the ordering rules.
 Every check against official data passed except one: when two teams are level on points, games played and regulation
-wins, `build.py` does not apply the NHL's next tiebreaker (regulation plus overtime wins, ROW). In the season replay
+wins, `build.py` did not apply the NHL's next tiebreaker (regulation plus overtime wins, ROW) until December 9, 2026; it now
+does, and total wins after it. In the season replay
 that left the lower-ROW team ahead on 4 division-days in October, all before the daily graphic started.
 
 ## What it feeds
@@ -35,8 +36,9 @@ regulation wins are also level under 3-2-1.
 
 Ordering within a division (`build.py:90-91`):
 
-- official: points, then fewer games played, then more regulation wins;
-- 3-2-1: $P^{321}$, then fewer games played, then more regulation wins, then official points.
+- official: points, then fewer games played, then more regulation wins, then more ROW, then more total wins;
+- 3-2-1: $P^{321}$, then fewer games played, then more regulation wins, then official points, then more
+  ROW, then more total wins.
 
 Playoff positions (`seed_playoffs`, `build.py:106-116`): the top three in each division, then the two best of the
 remaining teams in each conference by the same key. A team whose in-or-out status differs between the two tables gets
@@ -48,7 +50,7 @@ has the higher points percentage), and regulation wins is the NHL's first tiebre
 
 ## Assumptions
 - Shootout and overtime results are separated correctly in the source (`ot_w`, `so_w`, `ot_l`, `so_l`).
-- Ties beyond regulation wins are rare enough to ignore. This review shows they are rare but not ignorable (below).
+- Ties beyond total wins are rare enough to ignore: head-to-head points and goal differential are not applied (below).
 
 ## Validation
 All counts below come from `python nhl/review/standings_review.py` (output in `/tmp/nhl-review/standings.md`).

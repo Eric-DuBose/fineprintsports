@@ -212,7 +212,7 @@ on Dec 9 without posting, the card shows those numbers, the injury notes and the
 - Opening night KeyError and NaN pace, cache order, unused `win_probs`. Fixed Dec 9 (version 1.1).
 
 ## Limitations
-Version 3 (detail in the review's response section): the production-like test rests on a report simulated from two
+Version 3: the production-like test rests on a report simulated from two
 days of real reports (a forward test logs both versions from Dec 13); 2024-25 is worse because the full-strength
 correction credits teams for players they sit on purpose; calibration fails that rule as first written in three test seasons
 (one with a noise-aware intercept test), as version 2 does; each input's swing exceeds 10 points (the market moves with

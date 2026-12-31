@@ -11,8 +11,8 @@ expected points of the snap and the closing point spread. It draws the swing cha
 win probability added (WPA), which picks the swing plays and half of the Player of the Game score. Refit without each
 test season, it beats nflverse's model without the market and a score-and-clock model by a wide margin (Brier 0.1579
 vs 0.1713 and 0.1729 on 2026). It loses narrowly to nflverse's market-informed `vegas_wp` in every season tested,
-by 0.002 to 0.003 in Brier. The review found one silent fallback that can move a published chance by up to 40 points:
-a game with no spread in the data is treated as a pick'em without any warning. WPA adds up to the result exactly.
+by 0.002 to 0.003 in Brier. Until December 9, 2026 a game with no spread in the data was treated as a pick'em, which could
+move its chances by up to 40 points; now that game's recap is held. WPA adds up to the result exactly.
 On December 9 the house EP model was retrained (EP paper, candidate B) and FP-WP was refit on it; on seasons neither
 model saw, the refit scores the same as before within 0.0002 Brier.
 
@@ -254,7 +254,7 @@ from `vegas_wp` by 2.6 to 3.0 points on average in each season.
 * Range: every 2026 value is between 0.00002 and 0.99999.
 * The two teams' chances add to 1 by construction (the home chance is defined from the offense's).
 * Missing spread: setting the spread to missing on 2026 moves the opening chance by 16.8 points on average and up to
-  39.9, and every state by 8.7 points on average (error W1).
+  39.9, and every state by 8.7 points on average.
 
 ## Errors found in this review
 

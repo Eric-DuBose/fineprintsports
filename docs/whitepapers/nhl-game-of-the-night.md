@@ -42,7 +42,7 @@ scenario engine (model 10), so "can change" means "changes in at least one combi
 ## Assumptions
 - `data/history/games.csv` is current (it is rebuilt by `history.py` earlier in the same morning run).
 - The scenario file covers the same slate (checked: `gotn.py` exits if a game is missing).
-- The pregame win chance is calibrated. It is not; see below.
+- The pregame win chance is close to calibrated. The pregame win chance paper reports how close, season by season.
 
 ## Validation
 There is no ground truth for "the most interesting game", so validation here means reproducibility and behavior
@@ -60,10 +60,11 @@ games:
 
 | Pregame model | Mean closeness points | SD | Games with 8 or more of 10 |
 |---|---|---|---|
-| Shipped (over-shrunk, see the pregame paper) | 8.38 | 1.33 | 66% |
+| In use before December 9, 2026 (squeezed toward 50%) | 8.38 | 1.33 | 66% |
 | Calibrated alternative ("multi" in the pregame paper) | 5.69 | 2.96 | 28% |
 
-With the shipped model the part adds 8 or 9 points to almost every game and so barely separates them.
+With the model in use before December 9, 2026 the part added 8 or 9 points to almost every game and so barely separated
+them.
 
 ## Errors found in this review
 

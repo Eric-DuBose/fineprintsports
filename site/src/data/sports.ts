@@ -34,7 +34,7 @@ export const SPORTS: Sport[] = [
       { kind: "standings", label: "Morning standings" },
       { kind: "tonight", label: "Tonight preview" },
     ],
-    app: { today: "Today", deep: ["players", "playoffs", "metrics", "cap"] },
+    app: { today: "Today", deep: ["players", "playoffs", "metrics"] },   // "cap" is off: sample contracts only, until contract data is licensed (docs/data/SOURCES.md)
   },
   {
     slug: "nfl",

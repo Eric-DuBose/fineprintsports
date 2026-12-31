@@ -62,7 +62,9 @@ function card(g) {
 /* Live scores: the NHL's score feed, through our own relay (site/lib/live.js), which answers only signed-in visitors.
    LIVE_ON is the one switch for live numbers on the NHL pages. When a read fails, the page keeps the last scores it had, or
    those from the morning build, and says when that was. */
-const LIVE_ON = true;
+/* Live numbers show only at the private address (pages.dev, behind the site's lock) and on a developer's machine. The public address
+   leaves them out until the NHL allows it or we license a feed; the relay refuses unsigned visitors there as well (site/lib/live.js). */
+const LIVE_ON = /(^|\.)fineprintsports\.pages\.dev$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
 let LIVE = null, liveAt = null, liveMiss = false;
 const liveOf = (g) => (LIVE && !g.final ? LIVE.get(String(g.id)) : null);
 const started = (L) => L && L.st.state !== "pre";

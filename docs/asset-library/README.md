@@ -134,7 +134,8 @@ written from it by `python scripts/assets.py readme`, so don't edit the tables b
 | G-114 | NHL Career in review | NHL | on call | NHL Desk Editor | `nhl/players/career.py` |  |
 | G-115 | NHL trade market card | NHL | on call | NHL Desk Editor | `nhl/trades/card.py` |  |
 | G-116 | NHL player rating card | NHL | on call | NHL Desk Editor | `nhl/players/rating_card.py` |  |
-| G-117 | 57 years underwater: the Bills' road back to .500 | NFL | live | NFL Desk Editor | `graphics/promo/bills-500-2026-12-30.png` |  |
+| G-117 | NBA Team Breakdown | NBA | draft | NBA Desk Editor | project files: nba-content/magic-breakdown-2026-12-29/ |  |
+| G-118 | 57 years underwater: the Bills' road back to .500 | NFL | live | NFL Desk Editor | `graphics/promo/bills-500-2026-12-30.png` |  |
 
 ## Videos
 

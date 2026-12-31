@@ -3221,13 +3221,24 @@
  },
  {
   "no": "G-117",
+  "id": "nba-team-breakdown",
+  "name": "NBA Team Breakdown",
+  "type": "G",
+  "sport": "NBA",
+  "state": "draft",
+  "owner": "NBA Desk Editor",
+  "what": "Three cards on one team: what works and what doesn't, why two matchups went opposite ways, the gap to the top three. Idea 25; beta only, not released",
+  "script": "project files: nba-content/magic-breakdown-2026-12-29/"
+ },
+ {
+  "no": "G-118",
   "id": "57-years-underwater-the-bills-road-back-to-500",
   "name": "57 years underwater: the Bills' road back to .500",
   "type": "G",
   "sport": "NFL",
   "state": "live",
   "owner": "NFL Desk Editor",
-  "what": "Every Bills regular season game since 1960 as an ocean floor, with .500 as the water line",
+  "what": "Every Bills regular season game since 1960 as an ocean floor, with .500 as the water line; tall phone layout",
   "script": "graphics/promo/bills-500-2026-12-30.png"
  }
 ]

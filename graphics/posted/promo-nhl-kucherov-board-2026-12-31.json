@@ -1,3 +1,28 @@
 {
-  "x": "by hand (Eric)"
+  "x": "by hand (Eric)",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5y5wwjjr323",
+  "updated_at": "2026-12-31T17:01:34.648642+00:00",
+  "copy_editor": {
+    "verdict": "APPROVED",
+    "problems": [],
+    "before": "ESPN: Nikita Kucherov wants to go as a rental. We ONLY added him to each roster. No trade yet, so no return is counted.\n\nMontreal, you asked. What would you give up for one playoff run?\n\nYesterday's list is here.\n\n#GoBolts #GoHabsGo #Smashville #GoSensGo",
+    "after": "ESPN: Nikita Kucherov wants to go as a rental. We ONLY added him to each roster. No trade yet, so no return is counted.\n\nMontreal, you asked. What would you give up for one playoff run?\n\nYesterday's list is here.\n\n#GoBolts #GoHabsGo #Smashville #GoSensGo",
+    "model": null
+  },
+  "signoff": {
+    "editor_in_chief": "signed",
+    "at": "2026-12-31T17:01:33+00:00",
+    "reviews": {
+      "league check": {
+        "verdict": "pass",
+        "note": "promo against ESPN's feed"
+      },
+      "copy editor": {
+        "verdict": "words approved by Eric, Dec 31 2026: posted these words on X by hand and asked for the same on Bluesky; the lead-in to the link is a full sentence here"
+      },
+      "copy check": {
+        "verdict": "pass"
+      }
+    }
+  }
 }

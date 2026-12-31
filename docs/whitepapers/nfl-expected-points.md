@@ -121,7 +121,7 @@ negative number is a gain; the 95% intervals come from 2,000 bootstrap draws tha
 | Pooled | 275,777 | | | −0.0046 (−0.0058 to −0.0035) | | | −0.019 (−0.028 to −0.009) |
 
 The new setting has the lower log loss in every season and the pooled interval excludes a loss, which was the
-condition for shipping it. Eric approved the change on December 9.
+condition for shipping it. In use since December 9.
 
 ### Walk-forward refits against nflverse (shipped setting, `ep_review.py`)
 

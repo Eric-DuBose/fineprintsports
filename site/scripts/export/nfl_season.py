@@ -216,6 +216,11 @@ snaps = pd.read_csv(NFL / "raw/avail/snap_counts_2026.csv", low_memory=False) if
 eric = pd.read_csv(NFL / "data/eric_picks_2026.csv") if (NFL / "data/eric_picks_2026.csv").exists() else None
 
 
+def has_report(teams, week):
+    """Has either team given a game status yet? The page says so instead of "No one listed" when the final report isn't out."""
+    return inj is not None and bool(((inj.week == week) & inj.team.isin(teams) & inj.report_status.notna()).any())
+
+
 def injuries(t, week):
     if inj is None: return []
     x = inj[(inj.team == t) & (inj.week == week) & inj.report_status.isin(["Out", "Doubtful", "Questionable"])]
@@ -275,7 +280,7 @@ for gm in week_games:
               network=row.get("network") if row is not None and "network" in row else None, weather=weather,
               got_here={t: logs[t] for t in (a, h)}, radar=radar, gaps=gaps[:3],
               scatter=[dict(team=t, pf=r(T.at[t, "pf"], 1), pa=r(T.at[t, "pa"], 1), conf=W.CONF_OF[t], lead=bool(DIV_LEAD.get(t))) for t in TEAMS],
-              sim=grid, hot={t: unit[t] for t in (a, h)}, swing=gm.get("swing"), injuries={t: injuries(t, NEXT) for t in (a, h)},
+              sim=grid, hot={t: unit[t] for t in (a, h)}, swing=gm.get("swing"), injuries={t: injuries(t, NEXT) for t in (a, h)}, injury_report=has_report((a, h), NEXT),
               metrics={t: metrics[t] for t in (a, h)}, h2h=[dict(season=int(x.season), week=int(x.week), away=x.away_team, home=x.home_team,
                                                                 as_=int(x.away_score), hs=int(x.home_score))
                                                            for x in G[G.home_score.notna() & (((G.home_team == a) & (G.away_team == h)) | ((G.home_team == h) & (G.away_team == a)))].tail(6).itertuples()])

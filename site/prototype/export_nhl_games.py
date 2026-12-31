@@ -47,6 +47,11 @@ for name in ("games", "walk_forward"):
 r = lambda v, n=3: None if v is None else round(float(v), n)
 ZONES = None
 
+def live_wp(p, over=False):
+    """A win chance while the game is on: never 0 or 1 (Eric, Dec 29 2026), so the page reads >99% or <1%."""
+    return round(p, 3) if over else min(.999, max(.001, round(p, 3)))
+
+
 def match_posted(rec, pf, place):
     """Where we posted this game, show the numbers the graphic printed (graphics/nhl/recaps/<date>/<id>.json "facts"), so
     the page and the post never disagree. Each key falls back to the page's own number when it is missing, since compact()
@@ -60,7 +65,7 @@ def match_posted(rec, pf, place):
     except Exception: pass
     wp = pf.get("win_chance_after_each_goal_home_pct")
     if isinstance(wp, list) and len(wp) == len(rec["goals"]):
-        for g, v in zip(rec["goals"], wp): g["wp"] = round(v / 100, 3)
+        for g, v in zip(rec["goals"], wp): g["wp"] = live_wp(v / 100, g["m"] >= rec["end_m"] - .03)
     xg = pf.get("xg_no_empty_net")
     if isinstance(xg, dict) and all(k in place for k in xg): rec["xg_posted"] = {place[k]: v for k, v in xg.items()}
     gl = pf.get("goalies")
@@ -110,11 +115,11 @@ for gm in G.itertuples():
         score={h: F["H"]["score"], a: F["A"]["score"]}, sog={h: F["H"]["sog"], a: F["A"]["sog"]}, outcome=F["outcome"], end_m=r(F["end_m"], 2),
         pre_home=r(F["pre_home"]), dtw_home=r(F["dtw_home"]), dtw_home_nofo=r(F["dtw_home_nofo"]), fo_impact_home=r(F["fo_impact_home"]),
         shots={h: shots(F["SH"]), a: shots(F["SA"])},
-        wp=[[r(m / 4, 2), r(F["wp_at"](m / 4))] for m in range(0, int(F["end_m"] * 4) + 1)] + [[r(F["end_m"], 2), 1.0 if F["H"]["score"] > F["A"]["score"] else 0.0]],
+        wp=[[r(m / 4, 2), live_wp(F["wp_at"](m / 4))] for m in range(0, int(F["end_m"] * 4) + 1)] + [[r(F["end_m"], 2), 1.0 if F["H"]["score"] > F["A"]["score"] else 0.0]],
         goals=[dict(m=r(g["m"], 2), team=ab[g["team"]], scorer=name(g["scorer"]), a1=name(g["a1"]), a2=name(g["a2"]), tag=g["tag"].strip(" ()"),
-                    hs=g["hs"], as_=g["as_"], shot=g["shot"], wp=r(F["wp_at"](g["m"] + .02))) for g in F["goals"]],
+                    hs=g["hs"], as_=g["as_"], shot=g["shot"], wp=live_wp(F["wp_at"](g["m"] + .02), g["m"] >= F["end_m"] - .03)) for g in F["goals"]],
         pens=[dict(m=r(p["m"], 2), team=ab[p["team"]], who=name(p["who"]), drawn=name(p["drawn"]), desc=p["desc"], dur=p["dur"]) for p in F["pens"]],
-        big=[dict(m=r(m_, 2), helped=ab[t_], text=txt, before=r(F["wp_at"](m_ - .01)), after=r(F["wp_at"](m_ + .02))) for m_, t_, txt in F["big"]],
+        big=[dict(m=r(m_, 2), helped=ab[t_], text=txt, before=live_wp(F["wp_at"](m_ - .01)), after=live_wp(F["wp_at"](m_ + .02), m_ >= F["end_m"] - .03)) for m_, t_, txt in F["big"]],
         pps=[[r(s, 2), ab[t], r(e, 2)] for s, t, e in F["pps"]], stars=stars,
         goalies={ab[t]: [{k: (r(v) if isinstance(v, float) else v) for k, v in g.items() if k not in ("mine",)} | {"mine": [r(v, 2) for v in g["mine"]]}
                          for g in gl] for t, gl in F["goalies"].items()},

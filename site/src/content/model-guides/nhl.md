@@ -60,7 +60,7 @@ $$
 Both are lower for better forecasts. A coin flip scores 0.6931 in log loss and 0.2500 in Brier. To compare a new
 version $B$ with the version $A$ it would replace, we take the paired difference per game,
 $\Delta_g = \ell_g(B) - \ell_g(A)$, and resample games with replacement 2,000 times for a 95% interval on
-$\bar\Delta$. The rule (Eric, December 9): a change ships only when $\bar\Delta < 0$ and the whole interval is below
+$\bar\Delta$. The rule since December 9: a change ships only when $\bar\Delta < 0$ and the whole interval is below
 zero. **Calibration** is checked by fitting $\text{logit}(y) = a + b\,\text{logit}(\hat p)$; a calibrated model has
 $b \approx 1$. For shot models we also report **AUC**, the chance a random goal got a higher $\hat p$ than a random
 non-goal.
@@ -72,7 +72,7 @@ Each number below comes from the model's paper, where the script that produced i
 | Model | Test | Result | Baseline |
 |---|---|---|---|
 | FP-xG | 2026-27 shots it never saw | log loss 0.2247, AUC 0.788; 3,146 xG against 3,118 goals | distance and angle only: 0.2537, AUC 0.688 |
-| Pregame win chance v3 | walk-forward, 2026-27 | log loss 0.6513 | v2: 0.6574 |
+| Pregame win chance v3 | walk-forward, 2026-27 | log loss 0.6513 | v2: 0.6574. Over 2025-26 and 2026-27 together the two are about even |
 | Pregame win chance v2 | walk-forward, 5,615 games | log loss 0.6646, 59.3% picked right | points-percentage gap: 0.6732 |
 | Live win probability v2 | leave one season out, 412,998 game states | log loss 0.4824, calibration slope 1.007 | v1: 0.4937 (paired $-0.0113$, interval $-0.0143$ to $-0.0080$) |
 | Deserve to Win | 7,055 games | standardized SD of the real goal difference 1.009; 79.1% inside the central 80% | a calibrated spread would give 1.000 and 80% |

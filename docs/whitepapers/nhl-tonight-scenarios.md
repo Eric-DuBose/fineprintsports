@@ -26,8 +26,10 @@ results to the starting table ($+2$ and $+3$ or $+2$ points to the winner, $+1$ 
 regulation wins), ranks both tables with the same keys as `build.py`, and records for each team $t$ and each outcome
 $o$ of $t$'s own game:
 
-$$R_t(o) = \{\text{division rank of } t \text{ under } \omega : \omega \text{ contains } o\},\qquad
-S_t(o) = \{\text{playoff status of } t \text{ under } \omega : \omega \text{ contains } o\}.$$
+$$
+R_t(o) = \{\text{division rank of } t \text{ under } \omega : \omega \text{ contains } o\},\qquad
+S_t(o) = \{\text{playoff status of } t \text{ under } \omega : \omega \text{ contains } o\}.
+$$
 
 A one-element set is a guarantee. It also stores the flip share, the fraction of combinations in which $t$'s playoff
 status differs between the official and 3-2-1 tables, and the list of other games whose result changes $R_t$ or

@@ -65,8 +65,10 @@ starters of each period inferred from who appears without subbing in) gives a ro
 for the five away players and 1 for home court, response the stretch's margin per 48 minutes, weight minutes / 48. The
 estimate solves
 
-$$\big(X^\top W X + \Lambda\big)\beta = X^\top W y + \Lambda \mu, \qquad \Lambda_{ii} = 50 + 50\,\mathbb 1[\text{has last season}],\quad
-\mu_i = \frac{50\,b_i + 50\,\beta_i^{\text{last}}}{\Lambda_{ii}},$$
+$$
+\big(X^\top W X + \Lambda\big)\beta = X^\top W y + \Lambda \mu, \qquad \Lambda_{ii} = 50 + 50\,\mathbb 1[\text{has last season}],\quad
+\mu_i = \frac{50\,b_i + 50\,\beta_i^{\text{last}}}{\Lambda_{ii}},
+$$
 
 where $b_i$ is a box-score prior (a per-36 regression on points, shots, threes, assists, turnovers, rebounds, steals,
 blocks, fouls and minutes, fitted on development-season lineup stretches, each player's rates shrunk with 250 minutes of

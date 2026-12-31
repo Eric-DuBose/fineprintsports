@@ -1,0 +1,13 @@
+{
+ "kicker": "Raptors led for 44 of 48 minutes",
+ "deck": "Toronto's win chance bottomed at 65% when it trailed by 2 with 4:50 left in the first quarter. RJ Barrett scored 35 and Jamal Shead had 10 assists, and Toronto beat Washington 113-100.",
+ "post": "RJ Barrett finished with 35 points.",
+ "written_by": "claude-haiku-5-5",
+ "fact_lock": [
+  [
+   "post",
+   "The Raptors' win chance fell to 65% in the first quarter, down 2 with 4:50 left.",
+   "down by 2 ; time words"
+  ]
+ ]
+}

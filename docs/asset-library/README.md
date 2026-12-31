@@ -137,6 +137,7 @@ written from it by `python scripts/assets.py readme`, so don't edit the tables b
 | G-117 | NBA Team Breakdown | NBA | draft | NBA Desk Editor | project files: nba-content/magic-breakdown-2026-12-29/ |  |
 | G-118 | NHL player rating card, condensed for phones | NHL | on call | NHL Desk Editor | `nhl/players/rating_card.py` |  |
 | G-119 | NHL career milestone page | NHL | on call | NHL Desk Editor | `nhl/players/milestone.py` |  |
+| G-120 | NHL trade board, day two | NHL | on call | NHL Desk Editor | `nhl/trades/board.py` |  |
 
 ## Videos
 

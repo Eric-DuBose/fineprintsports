@@ -1,0 +1,71 @@
+{
+ "game_id": 2026020642,
+ "date": "2026-12-31",
+ "game": "PIT@OTT",
+ "platforms": [
+  "bluesky"
+ ],
+ "start_utc": "2026-12-31 19:00:00+00:00",
+ "gotn": false,
+ "posts": [
+  {
+   "png": "out/preview/2026-12-31_PIT_at_OTT/cards/pick_1.png",
+   "alt": "Pittsburgh 15-21-3 at Ottawa 24-11-5. Modeled winner: Ottawa, 62.8%. Most likely finals: Ottawa 3-2 (7.0%), Ottawa 4-1 (6.0%), Ottawa 5-2 (5.4%). Grid of every final score per 100 simulated games.",
+   "text": "Penguins at Senators, 2:00 PM ET in Ottawa. The Senators are 1st in the Atlantic, and a regulation loss would give Florida that spot. Pittsburgh has lost 3 straight and gave up 8 and 7 goals in the last two.\n#LetsGoPens #GoSensGo #NHL",
+   "text_bsky": "Penguins at Senators, 2:00 PM ET in Ottawa. The Senators are 1st in the Atlantic, and a regulation loss would give Florida that spot. Pittsburgh has lost 3 straight and gave up 8 and 7 goals in the last two.\n#LetsGoPens #GoSensGo #NHL",
+   "more": [
+    [
+     "out/preview/2026-12-31_PIT_at_OTT/cards/little_1.png",
+     "This season, Pittsburgh then Ottawa, with league rank. Losses after leading: 16 (32nd), 10 (22nd); 3rd-period goal margin: -20 (32nd), +10 (7th); Record scoring first: 11-13-1 (32nd), 15-5-3 (15th); Games scoring first: 25 of 39 (2nd), 23 of 40 (10th); Time spent leading: 27% (27th), 37% (7th); Record allowing first: 4-8-2 (22nd), 9-6-2 (3rd); Record after a loss: 9-13-1 (28th), 13-1-2 (2nd); Record in one-goal games: 9-7-3 (26th), 10-2-5 (6th)."
+    ],
+    [
+     "out/preview/2026-12-31_PIT_at_OTT/cards/ladder_1.png",
+     "League rank of 32, Pittsburgh then Ottawa. Shots: 50.8% (13th), 50.1% (15th); Chances: 50.5% (13th), 53.9% (7th); Best chances: 50.7% (14th), 57.5% (3rd); Goals: 44.8% (28th), 59.2% (2nd); Power play: 17.3% (28th), 12.4% (32nd); Penalty kill: 77.4% (16th), 81.3% (8th); Goals saved: -14.2 (29th), +9.2 (7th)."
+    ],
+    [
+     "out/preview/2026-12-31_PIT_at_OTT/cards/goalies_1.png",
+     "The goalies. Expected starters, not confirmed. Arturs Silovs, Pittsburgh: save percentage 0.873, -9.1 goals saved vs. expected (58th of 65), -7.1 over the last 10 games. Linus Ullmark, Ottawa: save percentage 0.928, +16.1 goals saved vs. expected (2nd of 65), +5.1 over the last 10 games."
+    ]
+   ]
+  }
+ ],
+ "built_utc": "2026-12-31T16:38:06.160408+00:00",
+ "status": "auto",
+ "needs_review": [],
+ "facts": {
+  "pick": "OTT 63%",
+  "finals": [
+   "3-2 7.0%",
+   "4-1 6.0%",
+   "5-2 5.4%"
+  ],
+  "model": "v3.2"
+ },
+ "copy": {
+  "day": "Thu Dec 31",
+  "when": "Today · 2:00 PM ET · Ottawa · ESPN+",
+  "headline_card": "Pittsburgh has lost 16 games it led",
+  "v2_pick_line": "No team has more losses after leading. Ottawa won 4-1 in Pittsburgh earlier this season and is 20 points ahead in the standings.",
+  "little_keys": [
+   "blown_leads",
+   "p3_diff",
+   "win_scoring_first",
+   "first_goal_pct",
+   "lead_pct",
+   "win_allowing_first",
+   "after_loss",
+   "one_goal"
+  ],
+  "v2_little_title": "Pittsburgh is minus-20 in third periods",
+  "v2_little_line": "That's last in the league, while Ottawa is plus-10. The Penguins are also last when they score first, at 11-13-1.",
+  "v2_ladder_title": "Ottawa is 2nd at 5-on-5, last on power plays",
+  "v2_ladder_line": "The Senators have 59% of the 5-on-5 goals in their games, and Pittsburgh has 45%. Ottawa scores on only 12.4% of its power plays.",
+  "v2_goalies_title": "Ullmark is 2nd of 65 goalies, Silovs 58th",
+  "post": {
+   "text": "Penguins at Senators, 2:00 PM ET in Ottawa. The Senators are 1st in the Atlantic, and a regulation loss would give Florida that spot. Pittsburgh has lost 3 straight and gave up 8 and 7 goals in the last two.",
+   "text_bsky": "Penguins at Senators, 2:00 PM ET in Ottawa. The Senators are 1st in the Atlantic, and a regulation loss would give Florida that spot. Pittsburgh has lost 3 straight and gave up 8 and 7 goals in the last two."
+  },
+  "hashtags": "#LetsGoPens #GoSensGo",
+  "written_by": "claude-sonnet-5-6"
+ }
+}

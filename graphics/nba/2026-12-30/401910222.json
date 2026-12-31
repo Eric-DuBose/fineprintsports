@@ -1,0 +1,153 @@
+{
+ "text": "Celtics 115, Bulls 100\n\nBoston's lowest win chance in our model was 64%. That came with the Bulls up 2 late in the third.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #DifferentHere #SeeRed",
+ "alt": "The Fine Print NBA recap: Celtics 115, Bulls 100. Win-chance chart with the biggest swings, a court map of where the points came from, and how often each team wins with average shooting. Boston led for 41 of 48 minutes. Tatum had 24 points and 10 assists, and Paul George scored 25.",
+ "gotn": false,
+ "facts": {
+  "claim_fails": [],
+  "game": "401910222",
+  "date": "2026-12-30",
+  "score": {
+   "CHI": 100,
+   "BOS": 115
+  },
+  "pregame_home": 0.19,
+  "pregame_margin_home": -10,
+  "pregame_injuries": {
+   "CHI": [
+    [
+     "Jalen Smith",
+     "out",
+     1
+    ],
+    [
+     "Nic Claxton",
+     "day-to-day",
+     1
+    ]
+   ],
+   "BOS": []
+  },
+  "low": [
+   0.6402178539193232,
+   "Q3 5:04",
+   2
+  ],
+  "swings": [
+   [
+    "Q3 7:24",
+    "Matas Buzelis makes 25-foot three point jumper (Josh Giddey assists)",
+    0.061
+   ],
+   [
+    "Q3 6:32",
+    "Norman Powell makes 25-foot three point running jump shot",
+    0.062
+   ],
+   [
+    "Q3 5:59",
+    "Matas Buzelis makes 24-foot three point jumper (Tre Jones assists)",
+    0.064
+   ],
+   [
+    "Q3 5:20",
+    "Matas Buzelis makes 25-foot three pointer",
+    0.069
+   ],
+   [
+    "Q3 2:51",
+    "Luka Garza misses free throw flagrant 1 of 2",
+    -0.063
+   ]
+  ],
+  "four_factors": {
+   "efg": 16.052090941181415,
+   "tovr": -0.19430854719127755,
+   "orbr": 0.3166255498726311,
+   "ftr": -1.405179913407744
+  },
+  "fine_print_margin": {
+   "team": "BOS",
+   "points": 4.2
+  },
+  "luck3": {
+   "CHI": -10.31804745762712,
+   "BOS": 1.6819525423728798
+  },
+  "luckft": {
+   "CHI": 2.6471053691958346,
+   "BOS": 0.2216617281331814
+  },
+  "win": "BOS",
+  "lose": "CHI",
+  "how_rare": {
+   "p_low": "Celtics down 2 with 5:04 left in the third. Biggest deficit: 4, in the first.",
+   "p_late": "Celtics up 13 with 5:00 left. Bulls never cut into it.",
+   "p_big": "Matas Buzelis's 25‑foot three with 5:20 left in the third. Celtics: 71% to 64%.",
+   "p_swing": "12 lead changes and 6 ties. Celtics led for 41 of 48 minutes."
+  },
+  "nick": {
+   "CHI": "Bulls",
+   "BOS": "Celtics"
+  },
+  "gotn": false,
+  "records": {
+   "CHI": "13-20",
+   "BOS": "25-8"
+  },
+  "line_scores": {
+   "CHI": "26|25|32|17",
+   "BOS": "28|29|38|20"
+  },
+  "biggest_runs": [
+   "13-0 CHI Q2 4:09 to Q2 1:45",
+   "11-0 BOS Q4 7:49 to Q4 5:45",
+   "9-0 BOS Q2 7:48 to Q2 5:56"
+  ],
+  "cold_spells": {
+   "CHI": [
+    7,
+    "Q4 2:02",
+    "Q4 0:14"
+   ],
+   "BOS": [
+    6,
+    "Q1 2:41",
+    "Q1 0:02"
+   ]
+  },
+  "expected_points": {
+   "CHI": 109.3,
+   "BOS": 113.5
+  },
+  "rarity_top_pct": {
+   "p_low": 88.0,
+   "p_late": 72.7,
+   "p_big": 64.4,
+   "p_swing": 67.8
+  },
+  "deck": "Boston led for 41 of 48 minutes. Tatum had 24 points and 10 assists, and Paul George scored 25.",
+  "kicker": "Celtics' 11-0 fourth-quarter run settled it"
+ },
+ "headline": "Celtics 115, Bulls 100",
+ "png": "NBA Recap BOS at CHI.png",
+ "built_at": "2026-12-31T03:27:09.605168+00:00",
+ "status": "auto",
+ "cards": [
+  {
+   "png": "cards/401910222_1.png",
+   "alt": "Celtics 115, Bulls 100. Boston led for 41 of 48 minutes. Tatum had 24 points and 10 assists, and Paul George scored 25. Win chance by minute, Celtics low 64%. Deserved to win: 60% Celtics, if both teams shot at average rates. Expected: Celtics by 4. Final: Celtics by 15. Best games: Payton Pritchard 27 pts, 5 reb, 3 ast; Jayson Tatum 24 pts, 6 reb, 10 ast; Paul George 25 pts, 5 reb, 3 ast."
+  },
+  {
+   "png": "cards/401910222_2.png",
+   "alt": "Celtics 115, Bulls 100. Court map of where the points came from. Celtics: at the rim 26, other twos 16, corner threes 21, other threes 33, free throws 19. Bulls: at the rim 24, other twos 10, corner threes 12, other threes 30, free throws 24."
+  },
+  {
+   "png": "cards/401910222_3.png",
+   "alt": "Celtics 115, Bulls 100. The four biggest swings, with the Celtics win chance before and after: Q3 6:32, Norman Powell makes a 25-foot three running jumper, 75% to 69%; Q3 5:59, Matas Buzelis makes a 24-foot three, 75% to 68%; Q3 5:20, Matas Buzelis makes a 25-foot three pointer, 71% to 64%; Q3 2:51, Luka Garza misses free throw flagrant 1 of 2, 77% to 83%."
+  },
+  {
+   "png": "cards/401910222_4.png",
+   "alt": "Celtics 115, Bulls 100. Deserved to win: 60% Celtics, if both teams shot at average rates. Expected: Celtics by 4. Final: Celtics by 15. Expected points: Celtics 114, Bulls 109. 11-point shooting swing to the Celtics, bigger than in 56% of games."
+  }
+ ]
+}

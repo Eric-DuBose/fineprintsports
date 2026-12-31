@@ -1,3 +1,28 @@
 {
-  "x": "https://x.com/i/status/2138434462556053720"
+  "x": "https://x.com/i/status/2138434462556053720",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5whlz3ale2z",
+  "updated_at": "2026-12-31T00:49:06.175924+00:00",
+  "copy_editor": {
+    "verdict": "PASS",
+    "problems": [],
+    "before": "The 12-3 Lions and Bears play Sunday for the NFC North, and the loser opens the playoffs on the road. My 16 picks include a team that just lost 34-0.\n\n#OnePride #DaBears",
+    "after": "The 12-3 Lions and Bears play Sunday for the NFC North, and the loser opens the playoffs on the road. My 16 picks include a team that just lost 34-0.\n\n#OnePride #DaBears",
+    "model": "claude-sonnet-5-6"
+  },
+  "signoff": {
+    "editor_in_chief": "signed",
+    "at": "2026-12-31T00:49:04+00:00",
+    "reviews": {
+      "league check": {
+        "verdict": "pass",
+        "note": "promo against ESPN's feed"
+      },
+      "copy editor": {
+        "verdict": "pass"
+      },
+      "copy check": {
+        "verdict": "pass"
+      }
+    }
+  }
 }

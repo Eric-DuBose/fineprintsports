@@ -1,0 +1,55 @@
+# Opens a finished site build the way a visitor on a phone would (site/scripts/visit.cjs) and lists anything broken in the log.
+#   gh api -X POST repos/Eric-DuBose/fineprintsports/actions/workflows/site-visit.yml/dispatches -f ref=main -f 'inputs[run]=<Site daily build run id>'
+# Deploys and posts nothing. With `cert` (a base64 public certificate), screenshots and page text go to the branch site-visit-output,
+# locked so that only the holder of its private key can read them: the site can be private while this repo is public.
+name: Site visitor check
+
+on:
+  workflow_dispatch:
+    inputs:
+      run:
+        description: Run id of the daily site build to open
+        required: true
+      cert:
+        description: Base64 public certificate that locks the screenshots (empty = keep none)
+        default: ""
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: site-visit
+
+jobs:
+  visit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/download-artifact@v4
+        with:
+          name: site-dist
+          path: dist
+          run-id: ${{ inputs.run }}
+          github-token: ${{ github.token }}
+      - name: Browser
+        run: |
+          npm install -g playwright@1.49.1 >/dev/null
+          npx -y playwright@1.49.1 install --with-deps chromium >/dev/null
+      - name: Open the pages
+        run: NODE_PATH="$(npm root -g)" node site/scripts/visit.cjs dist "$RUNNER_TEMP/seen"
+      - name: Locked screenshots to site-visit-output
+        if: always() && inputs.cert != ''
+        env:
+          CERT: ${{ inputs.cert }}
+        run: |
+          printf %s "$CERT" | base64 -d > "$RUNNER_TEMP/cert.pem"
+          tar -C "$RUNNER_TEMP" -czf "$RUNNER_TEMP/seen.tgz" seen
+          openssl cms -encrypt -binary -aes256 -outform DER -in "$RUNNER_TEMP/seen.tgz" -out "$RUNNER_TEMP/seen.cms" "$RUNNER_TEMP/cert.pem"
+          git switch --orphan site-visit-output
+          split -b 45M "$RUNNER_TEMP/seen.cms" seen.cms.
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add seen.cms.* && git commit -qm "Visitor check, locked [skip ci]" && git push -f origin HEAD:site-visit-output

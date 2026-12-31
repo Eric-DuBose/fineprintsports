@@ -1,0 +1,5378 @@
+{
+ "CAR": {
+  "F": [
+   {
+    "players": [
+     "W. Carrier",
+     "S. Aho",
+     "A. Svechnikov"
+    ],
+    "toi": 188.7,
+    "xgf60": 3.64,
+    "xga60": 2.04,
+    "xgf": 11.43,
+    "xga": 6.41
+   },
+   {
+    "players": [
+     "T. Hall",
+     "L. Stankoven",
+     "J. Blake"
+    ],
+    "toi": 110.9,
+    "xgf60": 3.6,
+    "xga60": 2.42,
+    "xgf": 6.66,
+    "xga": 4.47
+   },
+   {
+    "players": [
+     "M. Jankowski",
+     "E. Robinson",
+     "J. Kotkaniemi"
+    ],
+    "toi": 48.4,
+    "xgf60": 4.19,
+    "xga60": 1.64,
+    "xgf": 3.38,
+    "xga": 1.32
+   },
+   {
+    "players": [
+     "J. Staal",
+     "J. Martinook",
+     "N. Ehlers"
+    ],
+    "toi": 44.3,
+    "xgf60": 1.36,
+    "xga60": 1.61,
+    "xgf": 1.01,
+    "xga": 1.19
+   }
+  ],
+  "games": 21,
+  "D": [
+   {
+    "players": [
+     "S. Walker",
+     "K. Miller"
+    ],
+    "toi": 325.2,
+    "xgf60": 3.03,
+    "xga60": 2.14,
+    "xgf": 16.42,
+    "xga": 11.59
+   },
+   {
+    "players": [
+     "J. Slavin",
+     "J. Chatfield"
+    ],
+    "toi": 317.5,
+    "xgf60": 3.62,
+    "xga60": 2.35,
+    "xgf": 19.18,
+    "xga": 12.46
+   },
+   {
+    "players": [
+     "M. Reilly",
+     "S. Gostisbehere"
+    ],
+    "toi": 83.5,
+    "xgf60": 3.75,
+    "xga60": 1.79,
+    "xgf": 5.22,
+    "xga": 2.49
+   }
+  ],
+  "matrix": [
+   [
+    {
+     "toi": 78.2,
+     "net60": 1.71,
+     "xgf": 4.86,
+     "xga": 2.64
+    },
+    {
+     "toi": 72.4,
+     "net60": 1.0,
+     "xgf": 4.05,
+     "xga": 2.85
+    },
+    {
+     "toi": 14.6,
+     "net60": 2.7,
+     "xgf": 0.95,
+     "xga": 0.29
+    }
+   ],
+   [
+    {
+     "toi": 37.8,
+     "net60": 0.37,
+     "xgf": 1.51,
+     "xga": 1.28
+    },
+    {
+     "toi": 29.6,
+     "net60": 3.52,
+     "xgf": 2.71,
+     "xga": 0.97
+    },
+    {
+     "toi": 12.8,
+     "net60": 1.34,
+     "xgf": 0.91,
+     "xga": 0.63
+    }
+   ],
+   [
+    {
+     "toi": 5.2,
+     "net60": 2.55,
+     "xgf": 0.23,
+     "xga": 0.01
+    },
+    {
+     "toi": 15.2,
+     "net60": 2.76,
+     "xgf": 1.1,
+     "xga": 0.4
+    },
+    {
+     "toi": 16.1,
+     "net60": 4.32,
+     "xgf": 1.5,
+     "xga": 0.34
+    }
+   ],
+   [
+    {
+     "toi": 14.3,
+     "net60": 0.07,
+     "xgf": 0.43,
+     "xga": 0.41
+    },
+    {
+     "toi": 20.2,
+     "net60": -0.27,
+     "xgf": 0.51,
+     "xga": 0.6
+    },
+    {
+     "toi": 5.8,
+     "net60": 0.67,
+     "xgf": 0.06,
+     "xga": 0.0
+    }
+   ]
+  ]
+ },
+ "FLA": {
+  "F": [
+   {
+    "players": [
+     "S. Bennett",
+     "M. Tkachuk",
+     "B. Tkachuk"
+    ],
+    "toi": 108.9,
+    "xgf60": 3.3,
+    "xga60": 2.39,
+    "xgf": 5.98,
+    "xga": 4.33
+   },
+   {
+    "players": [
+     "E. Luostarinen",
+     "A. Lundell",
+     "S. Vilmanis"
+    ],
+    "toi": 88.7,
+    "xgf60": 2.59,
+    "xga60": 1.38,
+    "xgf": 3.83,
+    "xga": 2.04
+   },
+   {
+    "players": [
+     "L. Eller",
+     "C. Verhaeghe",
+     "S. Reinhart"
+    ],
+    "toi": 70.4,
+    "xgf60": 2.56,
+    "xga60": 2.94,
+    "xgf": 3.0,
+    "xga": 3.45
+   },
+   {
+    "players": [
+     "G. Hathaway",
+     "B. Imama",
+     "C. Schwindt"
+    ],
+    "toi": 41.9,
+    "xgf60": 1.95,
+    "xga60": 1.83,
+    "xgf": 1.36,
+    "xga": 1.28
+   }
+  ],
+  "games": 20,
+  "D": [
+   {
+    "players": [
+     "S. Jones",
+     "N. Mikkola"
+    ],
+    "toi": 274.6,
+    "xgf60": 2.47,
+    "xga60": 2.38,
+    "xgf": 11.28,
+    "xga": 10.9
+   },
+   {
+    "players": [
+     "A. Ekblad",
+     "G. Forsling"
+    ],
+    "toi": 242.4,
+    "xgf60": 3.0,
+    "xga60": 2.02,
+    "xgf": 12.14,
+    "xga": 8.16
+   },
+   {
+    "players": [
+     "D. Kulikov",
+     "R. Gudas"
+    ],
+    "toi": 101.3,
+    "xgf60": 2.04,
+    "xga60": 2.61,
+    "xgf": 3.45,
+    "xga": 4.41
+   }
+  ],
+  "matrix": [
+   [
+    {
+     "toi": 39.1,
+     "net60": 0.48,
+     "xgf": 1.66,
+     "xga": 1.35
+    },
+    {
+     "toi": 32.4,
+     "net60": 2.58,
+     "xgf": 2.81,
+     "xga": 1.41
+    },
+    {
+     "toi": 13.8,
+     "net60": 1.93,
+     "xgf": 0.79,
+     "xga": 0.35
+    }
+   ],
+   [
+    {
+     "toi": 24.9,
+     "net60": 2.2,
+     "xgf": 1.29,
+     "xga": 0.37
+    },
+    {
+     "toi": 31.7,
+     "net60": -0.45,
+     "xgf": 0.62,
+     "xga": 0.86
+    },
+    {
+     "toi": 5.5,
+     "net60": -0.11,
+     "xgf": 0.16,
+     "xga": 0.17
+    }
+   ],
+   [
+    {
+     "toi": 24.3,
+     "net60": -0.79,
+     "xgf": 0.98,
+     "xga": 1.3
+    },
+    {
+     "toi": 24.0,
+     "net60": 1.15,
+     "xgf": 1.2,
+     "xga": 0.74
+    },
+    {
+     "toi": 7.5,
+     "net60": 0.2,
+     "xgf": 0.33,
+     "xga": 0.31
+    }
+   ],
+   [
+    {
+     "toi": 7.5,
+     "net60": 0.6,
+     "xgf": 0.16,
+     "xga": 0.09
+    },
+    {
+     "toi": 7.7,
+     "net60": -0.11,
+     "xgf": 0.26,
+     "xga": 0.28
+    },
+    {
+     "toi": 14.6,
+     "net60": 0.46,
+     "xgf": 0.62,
+     "xga": 0.51
+    }
+   ]
+  ]
+ },
+ "MTL": {
+  "F": [
+   {
+    "players": [
+     "N. Suzuki",
+     "C. Caufield",
+     "J. Slafkovsk\u00fd"
+    ],
+    "toi": 148.1,
+    "xgf60": 3.71,
+    "xga60": 2.06,
+    "xgf": 9.15,
+    "xga": 5.09
+   },
+   {
+    "players": [
+     "P. Danault",
+     "A. Texier",
+     "Z. Bolduc"
+    ],
+    "toi": 140.8,
+    "xgf60": 2.78,
+    "xga60": 2.35,
+    "xgf": 6.53,
+    "xga": 5.51
+   },
+   {
+    "players": [
+     "C. Kreider",
+     "J. Anderson",
+     "A. Newhook"
+    ],
+    "toi": 54.7,
+    "xgf60": 2.77,
+    "xga60": 2.94,
+    "xgf": 2.52,
+    "xga": 2.68
+   },
+   {
+    "players": [
+     "O. Kapanen",
+     "O. Beck",
+     "F. Xhekaj"
+    ],
+    "toi": 21.4,
+    "xgf60": 6.47,
+    "xga60": 3.36,
+    "xgf": 2.31,
+    "xga": 1.2
+   }
+  ],
+  "games": 19,
+  "D": [
+   {
+    "players": [
+     "N. Dobson",
+     "L. Hutson"
+    ],
+    "toi": 205.6,
+    "xgf60": 3.18,
+    "xga60": 2.71,
+    "xgf": 10.91,
+    "xga": 9.3
+   },
+   {
+    "players": [
+     "A. Carrier",
+     "K. Guhle"
+    ],
+    "toi": 157.4,
+    "xgf60": 2.78,
+    "xga60": 2.88,
+    "xgf": 7.3,
+    "xga": 7.56
+   },
+   {
+    "players": [
+     "A. Xhekaj",
+     "A. Engstrom"
+    ],
+    "toi": 105.0,
+    "xgf60": 3.87,
+    "xga60": 2.81,
+    "xgf": 6.76,
+    "xga": 4.92
+   }
+  ],
+  "matrix": [
+   [
+    {
+     "toi": 50.6,
+     "net60": 2.65,
+     "xgf": 4.61,
+     "xga": 2.38
+    },
+    {
+     "toi": 33.6,
+     "net60": -0.33,
+     "xgf": 1.18,
+     "xga": 1.36
+    },
+    {
+     "toi": 5.9,
+     "net60": 3.73,
+     "xgf": 0.71,
+     "xga": 0.35
+    }
+   ],
+   [
+    {
+     "toi": 41.4,
+     "net60": -0.49,
+     "xgf": 1.37,
+     "xga": 1.7
+    },
+    {
+     "toi": 29.0,
+     "net60": 0.53,
+     "xgf": 1.87,
+     "xga": 1.61
+    },
+    {
+     "toi": 26.7,
+     "net60": 1.61,
+     "xgf": 1.86,
+     "xga": 1.14
+    }
+   ],
+   [
+    {
+     "toi": 18.3,
+     "net60": 0.21,
+     "xgf": 1.08,
+     "xga": 1.02
+    },
+    {
+     "toi": 10.3,
+     "net60": 0.9,
+     "xgf": 0.47,
+     "xga": 0.32
+    },
+    {
+     "toi": 5.9,
+     "net60": -2.89,
+     "xgf": 0.07,
+     "xga": 0.36
+    }
+   ],
+   [
+    {
+     "toi": 3.1,
+     "net60": -7.11,
+     "xgf": 0.06,
+     "xga": 0.42
+    },
+    {
+     "toi": 1.4,
+     "net60": 3.02,
+     "xgf": 0.09,
+     "xga": 0.02
+    },
+    {
+     "toi": 11.3,
+     "net60": 4.85,
+     "xgf": 1.64,
+     "xga": 0.72
+    }
+   ]
+  ]
+ },
+ "TOR": {
+  "F": [
+   {
+    "players": [
+     "J. Roslovic",
+     "A. Matthews",
+     "E. Cowan"
+    ],
+    "toi": 91.4,
+    "xgf60": 2.77,
+    "xga60": 3.02,
+    "xgf": 4.22,
+    "xga": 4.6
+   },
+   {
+    "players": [
+     "T. Blueger",
+     "B. Duhaime",
+     "Z. MacEwen"
+    ],
+    "toi": 67.3,
+    "xgf60": 1.94,
+    "xga60": 2.33,
+    "xgf": 2.18,
+    "xga": 2.62
+   },
+   {
+    "players": [
+     "J. Tavares",
+     "W. Nylander",
+     "G. McKenna"
+    ],
+    "toi": 40.6,
+    "xgf60": 2.02,
+    "xga60": 4.99,
+    "xgf": 1.37,
+    "xga": 3.38
+   },
+   {
+    "players": [
+     "N. Paul",
+     "D. Joshua",
+     "V. Lettieri"
+    ],
+    "toi": 5.5,
+    "xgf60": 1.6,
+    "xga60": 1.82,
+    "xgf": 0.15,
+    "xga": 0.17
+   }
+  ],
+  "games": 21,
+  "D": [
+   {
+    "players": [
+     "J. McCabe",
+     "D. Raddysh"
+    ],
+    "toi": 224.9,
+    "xgf60": 2.35,
+    "xga60": 2.13,
+    "xgf": 8.81,
+    "xga": 8.0
+   },
+   {
+    "players": [
+     "O. Ekman-Larsson",
+     "T. Stecher"
+    ],
+    "toi": 129.9,
+    "xgf60": 2.99,
+    "xga60": 2.21,
+    "xgf": 6.48,
+    "xga": 4.79
+   },
+   {
+    "players": [
+     "C. Tanev",
+     "M. Rielly"
+    ],
+    "toi": 45.6,
+    "xgf60": 1.56,
+    "xga60": 4.2,
+    "xgf": 1.18,
+    "xga": 3.19
+   }
+  ],
+  "matrix": [
+   [
+    {
+     "toi": 42.8,
+     "net60": -1.3,
+     "xgf": 1.62,
+     "xga": 2.55
+    },
+    {
+     "toi": 7.4,
+     "net60": -3.3,
+     "xgf": 0.23,
+     "xga": 0.64
+    },
+    {
+     "toi": 4.5,
+     "net60": 1.42,
+     "xgf": 0.18,
+     "xga": 0.08
+    }
+   ],
+   [
+    {
+     "toi": 17.9,
+     "net60": -0.44,
+     "xgf": 0.51,
+     "xga": 0.64
+    },
+    {
+     "toi": 6.6,
+     "net60": 0.35,
+     "xgf": 0.2,
+     "xga": 0.16
+    },
+    {
+     "toi": 5.2,
+     "net60": -4.35,
+     "xgf": 0.12,
+     "xga": 0.5
+    }
+   ],
+   [
+    {
+     "toi": 4.3,
+     "net60": -0.86,
+     "xgf": 0.14,
+     "xga": 0.2
+    },
+    {
+     "toi": 9.3,
+     "net60": -2.55,
+     "xgf": 0.28,
+     "xga": 0.68
+    },
+    {
+     "toi": 0.8,
+     "net60": null,
+     "xgf": 0.0,
+     "xga": 0.0
+    }
+   ],
+   [
+    {
+     "toi": 1.7,
+     "net60": -2.05,
+     "xgf": 0.0,
+     "xga": 0.06
+    },
+    {
+     "toi": 0.7,
+     "net60": null,
+     "xgf": 0.15,
+     "xga": 0.0
+    },
+    {
+     "toi": 0.0,
+     "net60": null,
+     "xgf": 0.0,
+     "xga": 0.0
+    }
+   ]
+  ]
+ },
+ "BOS": {
+  "F": [
+   {
+    "players": [
+     "E. Lindholm",
+     "C. Mittelstadt",
+     "J. Hagens"
+    ],
+    "toi": 91.9,
+    "xgf60": 2.31,
+    "xga60": 2.53,
+    "xgf": 3.54,
+    "xga": 3.88
+   },
+   {
+    "players": [
+     "S. Kuraly",
+     "T. Jeannot",
+     "M. Kastelic"
+    ],
+    "toi": 69.5,
+    "xgf60": 2.65,
+    "xga60": 2.04,
+    "xgf": 3.08,
+    "xga": 2.36
+   },
+   {
+    "players": [
+     "D. Pastrnak",
+     "P. Zacha",
+     "J. Peterka"
+    ],
+    "toi": 67.4,
+    "xgf60": 2.75,
+    "xga60": 2.68,
+    "xgf": 3.08,
+    "xga": 3.01
+   },
+   {
+    "players": [
+     "M. Geekie",
+     "M. Khusnutdinov",
+     "F. Minten"
+    ],
+    "toi": 40.4,
+    "xgf60": 3.06,
+    "xga60": 2.43,
+    "xgf": 2.06,
+    "xga": 1.64
+   }
+  ],
+  "games": 19,
+  "D": [
+   {
+    "players": [
+     "H. Lindholm",
+     "C. McAvoy"
+    ],
+    "toi": 149.6,
+    "xgf60": 3.16,
+    "xga60": 2.23,
+    "xgf": 7.87,
+    "xga": 5.57
+   },
+   {
+    "players": [
+     "N. Zadorov",
+     "W. Borgen"
+    ],
+    "toi": 121.1,
+    "xgf60": 2.42,
+    "xga60": 3.43,
+    "xgf": 4.89,
+    "xga": 6.92
+   },
+   {
+    "players": [
+     "M. Lohrei",
+     "F. Brunet"
+    ],
+    "toi": 106.9,
+    "xgf60": 3.67,
+    "xga60": 3.1,
+    "xgf": 6.53,
+    "xga": 5.53
+   }
+  ],
+  "matrix": [
+   [
+    {
+     "toi": 22.9,
+     "net60": 0.79,
+     "xgf": 0.82,
+     "xga": 0.52
+    },
+    {
+     "toi": 27.2,
+     "net60": -2.06,
+     "xgf": 0.72,
+     "xga": 1.65
+    },
+    {
+     "toi": 10.9,
+     "net60": 1.25,
+     "xgf": 0.49,
+     "xga": 0.26
+    }
+   ],
+   [
+    {
+     "toi": 9.7,
+     "net60": 2.33,
+     "xgf": 0.6,
+     "xga": 0.23
+    },
+    {
+     "toi": 6.8,
+     "net60": 0.07,
+     "xgf": 0.29,
+     "xga": 0.28
+    },
+    {
+     "toi": 5.6,
+     "net60": 8.54,
+     "xgf": 1.0,
+     "xga": 0.19
+    }
+   ],
+   [
+    {
+     "toi": 30.3,
+     "net60": -0.26,
+     "xgf": 1.13,
+     "xga": 1.26
+    },
+    {
+     "toi": 11.8,
+     "net60": 0.56,
+     "xgf": 0.88,
+     "xga": 0.77
+    },
+    {
+     "toi": 4.8,
+     "net60": -3.17,
+     "xgf": 0.28,
+     "xga": 0.54
+    }
+   ],
+   [
+    {
+     "toi": 8.1,
+     "net60": 4.32,
+     "xgf": 0.6,
+     "xga": 0.01
+    },
+    {
+     "toi": 10.6,
+     "net60": 0.0,
+     "xgf": 0.47,
+     "xga": 0.47
+    },
+    {
+     "toi": 6.5,
+     "net60": 2.82,
+     "xgf": 0.53,
+     "xga": 0.22
+    }
+   ]
+  ]
+ },
+ "NYR": {
+  "F": [
+   {
+    "players": [
+     "M. Zibanejad",
+     "A. Lafreni\u00e8re",
+     "G. Perreault"
+    ],
+    "toi": 141.3,
+    "xgf60": 3.27,
+    "xga60": 2.3,
+    "xgf": 7.7,
+    "xga": 5.41
+   },
+   {
+    "players": [
+     "E. Tolvanen",
+     "W. Cuylle",
+     "N. Laba"
+    ],
+    "toi": 100.8,
+    "xgf60": 3.21,
+    "xga60": 2.88,
+    "xgf": 5.4,
+    "xga": 4.84
+   },
+   {
+    "players": [
+     "J. Miller",
+     "P. Dorofeyev",
+     "T. Kartye"
+    ],
+    "toi": 84.2,
+    "xgf60": 2.9,
+    "xga60": 2.14,
+    "xgf": 4.07,
+    "xga": 3.0
+   },
+   {
+    "players": [
+     "R. McLeod",
+     "J. Chmelar",
+     "M. Sasson"
+    ],
+    "toi": 36.2,
+    "xgf60": 2.92,
+    "xga60": 2.09,
+    "xgf": 1.76,
+    "xga": 1.26
+   }
+  ],
+  "games": 22,
+  "D": [
+   {
+    "players": [
+     "V. Gavrikov",
+     "A. Fox"
+    ],
+    "toi": 302.4,
+    "xgf60": 2.83,
+    "xga60": 2.22,
+    "xgf": 14.26,
+    "xga": 11.17
+   },
+   {
+    "players": [
+     "M. Pettersson",
+     "S. Durzi"
+    ],
+    "toi": 226.1,
+    "xgf60": 2.44,
+    "xga60": 2.67,
+    "xgf": 9.18,
+    "xga": 10.07
+   },
+   {
+    "players": [
+     "B. Schneider",
+     "A. Smits"
+    ],
+    "toi": 121.4,
+    "xgf60": 2.59,
+    "xga60": 2.92,
+    "xgf": 5.23,
+    "xga": 5.91
+   }
+  ],
+  "matrix": [
+   [
+    {
+     "toi": 51.3,
+     "net60": 2.53,
+     "xgf": 3.64,
+     "xga": 1.48
+    },
+    {
+     "toi": 28.6,
+     "net60": -0.78,
+     "xgf": 1.12,
+     "xga": 1.49
+    },
+    {
+     "toi": 18.4,
+     "net60": 0.43,
+     "xgf": 0.86,
+     "xga": 0.73
+    }
+   ],
+   [
+    {
+     "toi": 20.4,
+     "net60": 2.28,
+     "xgf": 1.52,
+     "xga": 0.74
+    },
+    {
+     "toi": 28.8,
+     "net60": -0.26,
+     "xgf": 1.68,
+     "xga": 1.81
+    },
+    {
+     "toi": 32.1,
+     "net60": 1.21,
+     "xgf": 1.89,
+     "xga": 1.25
+    }
+   ],
+   [
+    {
+     "toi": 26.7,
+     "net60": 0.21,
+     "xgf": 1.33,
+     "xga": 1.24
+    },
+    {
+     "toi": 16.8,
+     "net60": 1.06,
+     "xgf": 0.69,
+     "xga": 0.39
+    },
+    {
+     "toi": 12.1,
+     "net60": 3.44,
+     "xgf": 0.83,
+     "xga": 0.14
+    }
+   ],
+   [
+    {
+     "toi": 3.5,
+     "net60": 7.08,
+     "xgf": 0.42,
+     "xga": 0.0
+    },
+    {
+     "toi": 13.7,
+     "net60": -0.36,
+     "xgf": 0.5,
+     "xga": 0.58
+    },
+    {
+     "toi": 0.0,
+     "net60": null,
+     "xgf": 0.0,
+     "xga": 0.0
+    }
+   ]
+  ]
+ },
+ "EDM": {
+  "F": [
+   {
+    "players": [
+     "L. Draisaitl",
+     "C. McDavid",
+     "V. Podkolzin"
+    ],
+    "toi": 227.7,
+    "xgf60": 2.89,
+    "xga60": 2.2,
+    "xgf": 10.95,
+    "xga": 8.37
+   },
+   {
+    "players": [
+     "M. Joseph",
+     "A. Formenton",
+     "O. Michaels"
+    ],
+    "toi": 83.5,
+    "xgf60": 1.57,
+    "xga60": 2.59,
+    "xgf": 2.18,
+    "xga": 3.61
+   },
+   {
+    "players": [
+     "R. Nugent-Hopkins",
+     "K. Kapanen",
+     "C. Dach"
+    ],
+    "toi": 54.9,
+    "xgf60": 3.11,
+    "xga60": 2.51,
+    "xgf": 2.85,
+    "xga": 2.29
+   },
+   {
+    "players": [
+     "T. Frederic",
+     "I. Howard",
+     "J. Samanski"
+    ],
+    "toi": 21.6,
+    "xgf60": 1.59,
+    "xga60": 3.05,
+    "xgf": 0.57,
+    "xga": 1.1
+   }
+  ],
+  "games": 20,
+  "D": [
+   {
+    "players": [
+     "M. Ekholm",
+     "E. Bouchard"
+    ],
+    "toi": 295.3,
+    "xgf60": 2.37,
+    "xga60": 2.23,
+    "xgf": 11.64,
+    "xga": 10.97
+   },
+   {
+    "players": [
+     "C. Murphy",
+     "R. Shea"
+    ],
+    "toi": 266.3,
+    "xgf60": 2.26,
+    "xga60": 2.5,
+    "xgf": 10.03,
+    "xga": 11.11
+   },
+   {
+    "players": [
+     "T. Emberson",
+     "S. Mukhamadullin"
+    ],
+    "toi": 111.6,
+    "xgf60": 1.76,
+    "xga60": 2.48,
+    "xgf": 3.28,
+    "xga": 4.61
+   }
+  ],
+  "matrix": [
+   [
+    {
+     "toi": 177.3,
+     "net60": 0.36,
+     "xgf": 7.94,
+     "xga": 6.88
+    },
+    {
+     "toi": 12.8,
+     "net60": 0.35,
+     "xgf": 0.55,
+     "xga": 0.48
+    },
+    {
+     "toi": 4.6,
+     "net60": 1.41,
+     "xgf": 0.24,
+     "xga": 0.14
+    }
+   ],
+   [
+    {
+     "toi": 5.5,
+     "net60": 4.75,
+     "xgf": 0.53,
+     "xga": 0.09
+    },
+    {
+     "toi": 45.4,
+     "net60": -1.54,
+     "xgf": 0.68,
+     "xga": 1.84
+    },
+    {
+     "toi": 11.4,
+     "net60": -3.27,
+     "xgf": 0.24,
+     "xga": 0.86
+    }
+   ],
+   [
+    {
+     "toi": 8.6,
+     "net60": 1.65,
+     "xgf": 0.4,
+     "xga": 0.16
+    },
+    {
+     "toi": 28.8,
+     "net60": 1.09,
+     "xgf": 1.82,
+     "xga": 1.3
+    },
+    {
+     "toi": 9.1,
+     "net60": -2.17,
+     "xgf": 0.31,
+     "xga": 0.64
+    }
+   ],
+   [
+    {
+     "toi": 2.1,
+     "net60": 0.63,
+     "xgf": 0.03,
+     "xga": 0.01
+    },
+    {
+     "toi": 5.3,
+     "net60": 0.02,
+     "xgf": 0.24,
+     "xga": 0.23
+    },
+    {
+     "toi": 4.9,
+     "net60": -1.39,
+     "xgf": 0.09,
+     "xga": 0.2
+    }
+   ]
+  ]
+ },
+ "VAN": {
+  "F": [
+   {
+    "players": [
+     "J. DeBrusk",
+     "E. Pettersson",
+     "J. Lekkerim\u00e4ki"
+    ],
+    "toi": 74.0,
+    "xgf60": 2.17,
+    "xga60": 3.3,
+    "xgf": 2.67,
+    "xga": 4.07
+   },
+   {
+    "players": [
+     "L. Karlsson",
+     "D. O'Connor",
+     "T. Mueller"
+    ],
+    "toi": 47.5,
+    "xgf60": 2.02,
+    "xga60": 2.4,
+    "xgf": 1.6,
+    "xga": 1.9
+   },
+   {
+    "players": [
+     "B. Gallagher",
+     "A. Bains",
+     "M. Sasson"
+    ],
+    "toi": 32.8,
+    "xgf60": 2.68,
+    "xga60": 3.27,
+    "xgf": 1.46,
+    "xga": 1.79
+   },
+   {
+    "players": [
+     "B. Boeser",
+     "P. Cotter",
+     "M. Rossi"
+    ],
+    "toi": 32.2,
+    "xgf60": 2.29,
+    "xga60": 2.2,
+    "xgf": 1.23,
+    "xga": 1.18
+   }
+  ],
+  "games": 22,
+  "D": [
+   {
+    "players": [
+     "F. Hronek",
+     "E. Pettersson"
+    ],
+    "toi": 178.1,
+    "xgf60": 2.27,
+    "xga60": 3.08,
+    "xgf": 6.74,
+    "xga": 9.14
+   },
+   {
+    "players": [
+     "J. Oleksiak",
+     "T. Willander"
+    ],
+    "toi": 174.1,
+    "xgf60": 2.34,
+    "xga60": 2.54,
+    "xgf": 6.78,
+    "xga": 7.37
+   },
+   {
+    "players": [
+     "L. Schenn",
+     "Z. Buium"
+    ],
+    "toi": 52.7,
+    "xgf60": 3.13,
+    "xga60": 3.43,
+    "xgf": 2.75,
+    "xga": 3.01
+   }
+  ],
+  "matrix": [
+   [
+    {
+     "toi": 10.3,
+     "net60": -1.22,
+     "xgf": 0.59,
+     "xga": 0.8
+    },
+    {
+     "toi": 23.7,
+     "net60": -0.76,
+     "xgf": 1.15,
+     "xga": 1.45
+    },
+    {
+     "toi": 2.1,
+     "net60": 5.58,
+     "xgf": 0.2,
+     "xga": 0.0
+    }
+   ],
+   [
+    {
+     "toi": 12.2,
+     "net60": -0.79,
+     "xgf": 0.71,
+     "xga": 0.88
+    },
+    {
+     "toi": 6.6,
+     "net60": -0.02,
+     "xgf": 0.06,
+     "xga": 0.06
+    },
+    {
+     "toi": 1.3,
+     "net60": 1.15,
+     "xgf": 0.03,
+     "xga": 0.0
+    }
+   ],
+   [
+    {
+     "toi": 5.0,
+     "net60": -2.3,
+     "xgf": 0.24,
+     "xga": 0.43
+    },
+    {
+     "toi": 5.0,
+     "net60": 2.5,
+     "xgf": 0.31,
+     "xga": 0.1
+    },
+    {
+     "toi": 5.0,
+     "net60": -1.79,
+     "xgf": 0.3,
+     "xga": 0.46
+    }
+   ],
+   [
+    {
+     "toi": 5.0,
+     "net60": -3.84,
+     "xgf": 0.0,
+     "xga": 0.32
+    },
+    {
+     "toi": 3.1,
+     "net60": 8.19,
+     "xgf": 0.51,
+     "xga": 0.08
+    },
+    {
+     "toi": 0.2,
+     "net60": null,
+     "xgf": 0.03,
+     "xga": 0.0
+    }
+   ]
+  ]
+ },
+ "CHI": {
+  "F": [
+   {
+    "players": [
+     "J. Greenway",
+     "C. Smith",
+     "R. Greene"
+    ],
+    "toi": 84.0,
+    "xgf60": 2.77,
+    "xga60": 2.31,
+    "xgf": 3.88,
+    "xga": 3.23
+   },
+   {
+    "players": [
+     "T. Teravainen",
+     "T. Bertuzzi",
+     "A. Frondell"
+    ],
+    "toi": 52.2,
+    "xgf60": 2.09,
+    "xga60": 3.16,
+    "xgf": 1.82,
+    "xga": 2.75
+   },
+   {
+    "players": [
+     "R. Donato",
+     "F. Nazar",
+     "O. Moore"
+    ],
+    "toi": 50.1,
+    "xgf60": 3.51,
+    "xga60": 2.39,
+    "xgf": 2.93,
+    "xga": 1.99
+   },
+   {
+    "players": [
+     "P. Kane",
+     "C. Bedard",
+     "R. Kantserov"
+    ],
+    "toi": 39.1,
+    "xgf60": 2.27,
+    "xga60": 3.19,
+    "xgf": 1.48,
+    "xga": 2.08
+   }
+  ],
+  "games": 17,
+  "D": [
+   {
+    "players": [
+     "I. Cole",
+     "A. Vlasic"
+    ],
+    "toi": 140.8,
+    "xgf60": 1.94,
+    "xga60": 2.74,
+    "xgf": 4.55,
+    "xga": 6.43
+   },
+   {
+    "players": [
+     "W. Kaiser",
+     "A. Levshunov"
+    ],
+    "toi": 122.1,
+    "xgf60": 1.67,
+    "xga60": 3.06,
+    "xgf": 3.4,
+    "xga": 6.23
+   },
+   {
+    "players": [
+     "E. Del Mastro",
+     "S. Rinzel"
+    ],
+    "toi": 43.8,
+    "xgf60": 3.61,
+    "xga60": 1.66,
+    "xgf": 2.63,
+    "xga": 1.21
+   }
+  ],
+  "matrix": [
+   [
+    {
+     "toi": 24.1,
+     "net60": 0.2,
+     "xgf": 0.87,
+     "xga": 0.79
+    },
+    {
+     "toi": 14.3,
+     "net60": 0.37,
+     "xgf": 0.85,
+     "xga": 0.76
+    },
+    {
+     "toi": 3.5,
+     "net60": 14.87,
+     "xgf": 1.19,
+     "xga": 0.32
+    }
+   ],
+   [
+    {
+     "toi": 19.9,
+     "net60": 0.13,
+     "xgf": 1.46,
+     "xga": 1.41
+    },
+    {
+     "toi": 7.2,
+     "net60": -0.71,
+     "xgf": 0.06,
+     "xga": 0.15
+    },
+    {
+     "toi": 4.0,
+     "net60": 0.42,
+     "xgf": 0.03,
+     "xga": 0.0
+    }
+   ],
+   [
+    {
+     "toi": 8.5,
+     "net60": 1.61,
+     "xgf": 0.46,
+     "xga": 0.24
+    },
+    {
+     "toi": 8.8,
+     "net60": 2.82,
+     "xgf": 0.49,
+     "xga": 0.08
+    },
+    {
+     "toi": 6.0,
+     "net60": 2.53,
+     "xgf": 0.3,
+     "xga": 0.04
+    }
+   ],
+   [
+    {
+     "toi": 2.7,
+     "net60": -1.63,
+     "xgf": 0.0,
+     "xga": 0.07
+    },
+    {
+     "toi": 10.3,
+     "net60": -2.39,
+     "xgf": 0.2,
+     "xga": 0.61
+    },
+    {
+     "toi": 1.2,
+     "net60": 14.03,
+     "xgf": 0.28,
+     "xga": 0.0
+    }
+   ]
+  ]
+ },
+ "VGK": {
+  "F": [
+   {
+    "players": [
+     "M. Stone",
+     "I. Barbashev",
+     "J. Eichel"
+    ],
+    "toi": 154.9,
+    "xgf60": 2.18,
+    "xga60": 2.27,
+    "xgf": 5.63,
+    "xga": 5.86
+   },
+   {
+    "players": [
+     "W. Karlsson",
+     "M. Marner",
+     "B. Howden"
+    ],
+    "toi": 144.9,
+    "xgf60": 2.64,
+    "xga60": 2.68,
+    "xgf": 6.37,
+    "xga": 6.48
+   },
+   {
+    "players": [
+     "N. Dowd",
+     "M. Gatcomb",
+     "B. Bowman"
+    ],
+    "toi": 114.8,
+    "xgf60": 2.48,
+    "xga60": 3.22,
+    "xgf": 4.74,
+    "xga": 6.17
+   },
+   {
+    "players": [
+     "T. Hertl",
+     "R. Lavoie",
+     "T. Connelly"
+    ],
+    "toi": 59.3,
+    "xgf60": 2.02,
+    "xga60": 2.24,
+    "xgf": 2.0,
+    "xga": 2.22
+   }
+  ],
+  "games": 20,
+  "D": [
+   {
+    "players": [
+     "B. McNabb",
+     "S. Theodore"
+    ],
+    "toi": 301.4,
+    "xgf60": 2.9,
+    "xga60": 2.1,
+    "xgf": 14.57,
+    "xga": 10.57
+   },
+   {
+    "players": [
+     "R. Andersson",
+     "J. Lauzon"
+    ],
+    "toi": 145.8,
+    "xgf60": 1.76,
+    "xga60": 2.91,
+    "xgf": 4.29,
+    "xga": 7.06
+   },
+   {
+    "players": [
+     "N. Hanifin",
+     "D. Coghlan"
+    ],
+    "toi": 104.6,
+    "xgf60": 2.56,
+    "xga60": 3.07,
+    "xgf": 4.47,
+    "xga": 5.35
+   }
+  ],
+  "matrix": [
+   [
+    {
+     "toi": 76.0,
+     "net60": -0.51,
+     "xgf": 2.28,
+     "xga": 2.92
+    },
+    {
+     "toi": 13.7,
+     "net60": -1.56,
+     "xgf": 0.0,
+     "xga": 0.35
+    },
+    {
+     "toi": 9.4,
+     "net60": 2.28,
+     "xgf": 0.85,
+     "xga": 0.49
+    }
+   ],
+   [
+    {
+     "toi": 41.7,
+     "net60": 1.26,
+     "xgf": 2.18,
+     "xga": 1.3
+    },
+    {
+     "toi": 26.4,
+     "net60": -2.37,
+     "xgf": 0.76,
+     "xga": 1.8
+    },
+    {
+     "toi": 13.6,
+     "net60": 1.35,
+     "xgf": 1.0,
+     "xga": 0.7
+    }
+   ],
+   [
+    {
+     "toi": 34.9,
+     "net60": -0.66,
+     "xgf": 1.8,
+     "xga": 2.19
+    },
+    {
+     "toi": 16.8,
+     "net60": -0.12,
+     "xgf": 0.45,
+     "xga": 0.49
+    },
+    {
+     "toi": 12.1,
+     "net60": 0.98,
+     "xgf": 0.72,
+     "xga": 0.52
+    }
+   ],
+   [
+    {
+     "toi": 13.2,
+     "net60": 1.83,
+     "xgf": 0.59,
+     "xga": 0.19
+    },
+    {
+     "toi": 10.2,
+     "net60": -4.4,
+     "xgf": 0.37,
+     "xga": 1.11
+    },
+    {
+     "toi": 14.8,
+     "net60": -0.72,
+     "xgf": 0.33,
+     "xga": 0.5
+    }
+   ]
+  ]
+ },
+ "PHI": {
+  "F": [
+   {
+    "players": [
+     "N. Cates",
+     "M. Michkov",
+     "P. Martone"
+    ],
+    "toi": 82.5,
+    "xgf60": 2.1,
+    "xga60": 1.47,
+    "xgf": 2.89,
+    "xga": 2.02
+   },
+   {
+    "players": [
+     "C. Dvorak",
+     "O. Tippett",
+     "T. Zegras"
+    ],
+    "toi": 41.5,
+    "xgf60": 3.81,
+    "xga60": 2.61,
+    "xgf": 2.63,
+    "xga": 1.8
+   },
+   {
+    "players": [
+     "S. Couturier",
+     "N. Acciari",
+     "D. Barkey"
+    ],
+    "toi": 31.4,
+    "xgf60": 2.79,
+    "xga60": 2.94,
+    "xgf": 1.46,
+    "xga": 1.54
+   }
+  ],
+  "games": 22,
+  "D": [
+   {
+    "players": [
+     "T. Sanheim",
+     "J. Drysdale"
+    ],
+    "toi": 144.1,
+    "xgf60": 2.51,
+    "xga60": 2.49,
+    "xgf": 6.02,
+    "xga": 5.98
+   },
+   {
+    "players": [
+     "C. York",
+     "O. Bonk"
+    ],
+    "toi": 87.7,
+    "xgf60": 1.97,
+    "xga60": 2.62,
+    "xgf": 2.88,
+    "xga": 3.83
+   },
+   {
+    "players": [
+     "N. Seeler",
+     "S. Benoit"
+    ],
+    "toi": 81.8,
+    "xgf60": 2.16,
+    "xga60": 2.85,
+    "xgf": 2.94,
+    "xga": 3.88
+   }
+  ],
+  "matrix": [
+   [
+    {
+     "toi": 7.1,
+     "net60": -1.74,
+     "xgf": 0.2,
+     "xga": 0.41
+    },
+    {
+     "toi": 13.4,
+     "net60": -0.15,
+     "xgf": 0.29,
+     "xga": 0.32
+    },
+    {
+     "toi": 9.9,
+     "net60": -0.53,
+     "xgf": 0.17,
+     "xga": 0.26
+    }
+   ],
+   [
+    {
+     "toi": 3.0,
+     "net60": -2.35,
+     "xgf": 0.01,
+     "xga": 0.13
+    },
+    {
+     "toi": 2.9,
+     "net60": -5.78,
+     "xgf": 0.01,
+     "xga": 0.28
+    },
+    {
+     "toi": 1.8,
+     "net60": 1.0,
+     "xgf": 0.03,
+     "xga": 0.0
+    }
+   ],
+   [
+    {
+     "toi": 11.2,
+     "net60": 1.68,
+     "xgf": 0.63,
+     "xga": 0.31
+    },
+    {
+     "toi": 7.0,
+     "net60": -3.0,
+     "xgf": 0.12,
+     "xga": 0.47
+    },
+    {
+     "toi": 5.3,
+     "net60": -1.6,
+     "xgf": 0.08,
+     "xga": 0.22
+    }
+   ]
+  ]
+ },
+ "PIT": {
+  "F": [
+   {
+    "players": [
+     "C. Dewar",
+     "B. Lizotte",
+     "N. Robertson"
+    ],
+    "toi": 106.5,
+    "xgf60": 3.29,
+    "xga60": 2.39,
+    "xgf": 5.85,
+    "xga": 4.24
+   },
+   {
+    "players": [
+     "S. Crosby",
+     "B. Rust",
+     "R. Rakell"
+    ],
+    "toi": 80.8,
+    "xgf60": 2.57,
+    "xga60": 3.66,
+    "xgf": 3.47,
+    "xga": 4.93
+   },
+   {
+    "players": [
+     "E. Malkin",
+     "T. Novak",
+     "E. Chinakhov"
+    ],
+    "toi": 68.0,
+    "xgf60": 3.42,
+    "xga60": 3.2,
+    "xgf": 3.87,
+    "xga": 3.62
+   },
+   {
+    "players": [
+     "H. Lapierre",
+     "V. Koivunen",
+     "R. McGroarty"
+    ],
+    "toi": 34.6,
+    "xgf60": 1.8,
+    "xga60": 2.63,
+    "xgf": 1.04,
+    "xga": 1.52
+   }
+  ],
+  "games": 21,
+  "D": [
+   {
+    "players": [
+     "S. Girard",
+     "K. Korczak"
+    ],
+    "toi": 207.8,
+    "xgf60": 2.79,
+    "xga60": 2.93,
+    "xgf": 9.68,
+    "xga": 10.13
+   },
+   {
+    "players": [
+     "E. Karlsson",
+     "S. Stastney"
+    ],
+    "toi": 120.4,
+    "xgf60": 3.12,
+    "xga60": 2.61,
+    "xgf": 6.27,
+    "xga": 5.25
+   },
+   {
+    "players": [
+     "K. Letang",
+     "D. Carlile"
+    ],
+    "toi": 120.3,
+    "xgf60": 3.37,
+    "xga60": 2.46,
+    "xgf": 6.75,
+    "xga": 4.93
+   }
+  ],
+  "matrix": [
+   [
+    {
+     "toi": 25.0,
+     "net60": -2.32,
+     "xgf": 0.53,
+     "xga": 1.49
+    },
+    {
+     "toi": 13.7,
+     "net60": 3.24,
+     "xgf": 1.1,
+     "xga": 0.37
+    },
+    {
+     "toi": 17.7,
+     "net60": -0.74,
+     "xgf": 1.05,
+     "xga": 1.27
+    }
+   ],
+   [
+    {
+     "toi": 20.9,
+     "net60": 1.88,
+     "xgf": 1.41,
+     "xga": 0.75
+    },
+    {
+     "toi": 8.4,
+     "net60": 0.09,
+     "xgf": 0.48,
+     "xga": 0.47
+    },
+    {
+     "toi": 5.5,
+     "net60": -0.87,
+     "xgf": 0.07,
+     "xga": 0.15
+    }
+   ],
+   [
+    {
+     "toi": 23.9,
+     "net60": 0.09,
+     "xgf": 1.79,
+     "xga": 1.75
+    },
+    {
+     "toi": 0.0,
+     "net60": null,
+     "xgf": 0.0,
+     "xga": 0.0
+    },
+    {
+     "toi": 1.5,
+     "net60": 3.29,
+     "xgf": 0.09,
+     "xga": 0.01
+    }
+   ],
+   [
+    {
+     "toi": 7.5,
+     "net60": -2.93,
+     "xgf": 0.2,
+     "xga": 0.56
+    },
+    {
+     "toi": 3.7,
+     "net60": 1.39,
+     "xgf": 0.09,
+     "xga": 0.0
+    },
+    {
+     "toi": 7.0,
+     "net60": 0.82,
+     "xgf": 0.28,
+     "xga": 0.18
+    }
+   ]
+  ]
+ },
+ "COL": {
+  "F": [
+   {
+    "players": [
+     "A. Lehkonen",
+     "N. MacKinnon",
+     "M. Necas"
+    ],
+    "toi": 143.6,
+    "xgf60": 3.18,
+    "xga60": 3.35,
+    "xgf": 7.61,
+    "xga": 8.03
+   },
+   {
+    "players": [
+     "N. Kadri",
+     "B. Nelson",
+     "G. Landeskog"
+    ],
+    "toi": 62.9,
+    "xgf60": 3.37,
+    "xga60": 2.64,
+    "xgf": 3.53,
+    "xga": 2.77
+   },
+   {
+    "players": [
+     "J. Schwartz",
+     "F. Svechkov",
+     "T. Hughes"
+    ],
+    "toi": 60.3,
+    "xgf60": 2.23,
+    "xga60": 2.12,
+    "xgf": 2.24,
+    "xga": 2.13
+   },
+   {
+    "players": [
+     "N. Roy",
+     "P. Kelly",
+     "Z. L'Heureux"
+    ],
+    "toi": 20.3,
+    "xgf60": 4.86,
+    "xga60": 2.64,
+    "xgf": 1.65,
+    "xga": 0.9
+   }
+  ],
+  "games": 19,
+  "D": [
+   {
+    "players": [
+     "D. Toews",
+     "C. Makar"
+    ],
+    "toi": 167.2,
+    "xgf60": 3.63,
+    "xga60": 2.44,
+    "xgf": 10.12,
+    "xga": 6.81
+   },
+   {
+    "players": [
+     "B. Kulak",
+     "S. Malinski"
+    ],
+    "toi": 99.3,
+    "xgf60": 2.89,
+    "xga60": 2.11,
+    "xgf": 4.78,
+    "xga": 3.49
+   },
+   {
+    "players": [
+     "B. Burns",
+     "J. Manson"
+    ],
+    "toi": 94.9,
+    "xgf60": 2.86,
+    "xga60": 2.73,
+    "xgf": 4.53,
+    "xga": 4.32
+   }
+  ],
+  "matrix": [
+   [
+    {
+     "toi": 61.0,
+     "net60": 1.1,
+     "xgf": 4.04,
+     "xga": 2.92
+    },
+    {
+     "toi": 10.5,
+     "net60": -2.68,
+     "xgf": 0.77,
+     "xga": 1.24
+    },
+    {
+     "toi": 5.5,
+     "net60": -1.76,
+     "xgf": 0.38,
+     "xga": 0.54
+    }
+   ],
+   [
+    {
+     "toi": 5.3,
+     "net60": 0.81,
+     "xgf": 0.15,
+     "xga": 0.08
+    },
+    {
+     "toi": 16.3,
+     "net60": 1.44,
+     "xgf": 0.89,
+     "xga": 0.5
+    },
+    {
+     "toi": 12.1,
+     "net60": -1.25,
+     "xgf": 0.88,
+     "xga": 1.13
+    }
+   ],
+   [
+    {
+     "toi": 7.5,
+     "net60": 1.72,
+     "xgf": 0.33,
+     "xga": 0.11
+    },
+    {
+     "toi": 7.3,
+     "net60": 1.18,
+     "xgf": 0.19,
+     "xga": 0.04
+    },
+    {
+     "toi": 15.0,
+     "net60": 1.26,
+     "xgf": 0.64,
+     "xga": 0.32
+    }
+   ],
+   [
+    {
+     "toi": 1.8,
+     "net60": 5.32,
+     "xgf": 0.16,
+     "xga": 0.0
+    },
+    {
+     "toi": 5.1,
+     "net60": 4.06,
+     "xgf": 0.62,
+     "xga": 0.28
+    },
+    {
+     "toi": 6.9,
+     "net60": 0.32,
+     "xgf": 0.22,
+     "xga": 0.18
+    }
+   ]
+  ]
+ },
+ "LAK": {
+  "F": [
+   {
+    "players": [
+     "A. Kempe",
+     "A. Panarin",
+     "A. Laferriere"
+    ],
+    "toi": 111.3,
+    "xgf60": 3.37,
+    "xga60": 2.69,
+    "xgf": 6.26,
+    "xga": 5.0
+   },
+   {
+    "players": [
+     "C. Perry",
+     "T. Moore",
+     "Q. Byfield"
+    ],
+    "toi": 47.5,
+    "xgf60": 3.41,
+    "xga60": 2.33,
+    "xgf": 2.7,
+    "xga": 1.85
+   },
+   {
+    "players": [
+     "E. Haula",
+     "J. Armia",
+     "K. Connors"
+    ],
+    "toi": 24.6,
+    "xgf60": 1.03,
+    "xga60": 2.36,
+    "xgf": 0.42,
+    "xga": 0.96
+   },
+   {
+    "players": [
+     "M. Zuccarello",
+     "S. Laughton",
+     "K. Fiala"
+    ],
+    "toi": 13.7,
+    "xgf60": 2.49,
+    "xga60": 2.54,
+    "xgf": 0.57,
+    "xga": 0.58
+   }
+  ],
+  "games": 17,
+  "D": [
+   {
+    "players": [
+     "E. Gustafsson",
+     "B. Clarke"
+    ],
+    "toi": 136.4,
+    "xgf60": 3.27,
+    "xga60": 2.29,
+    "xgf": 7.44,
+    "xga": 5.21
+   },
+   {
+    "players": [
+     "D. Doughty",
+     "J. Edmundson"
+    ],
+    "toi": 105.7,
+    "xgf60": 2.46,
+    "xga60": 2.23,
+    "xgf": 4.34,
+    "xga": 3.92
+   },
+   {
+    "players": [
+     "B. Dumoulin",
+     "M. Anderson"
+    ],
+    "toi": 88.2,
+    "xgf60": 1.83,
+    "xga60": 2.36,
+    "xgf": 2.7,
+    "xga": 3.47
+   }
+  ],
+  "matrix": [
+   [
+    {
+     "toi": 25.1,
+     "net60": 1.71,
+     "xgf": 1.45,
+     "xga": 0.73
+    },
+    {
+     "toi": 13.9,
+     "net60": 3.63,
+     "xgf": 1.26,
+     "xga": 0.41
+    },
+    {
+     "toi": 12.2,
+     "net60": -2.08,
+     "xgf": 0.66,
+     "xga": 1.08
+    }
+   ],
+   [
+    {
+     "toi": 7.6,
+     "net60": 3.09,
+     "xgf": 0.61,
+     "xga": 0.22
+    },
+    {
+     "toi": 17.9,
+     "net60": 1.39,
+     "xgf": 0.91,
+     "xga": 0.49
+    },
+    {
+     "toi": 8.5,
+     "net60": 0.46,
+     "xgf": 0.26,
+     "xga": 0.19
+    }
+   ],
+   [
+    {
+     "toi": 3.2,
+     "net60": -3.17,
+     "xgf": 0.21,
+     "xga": 0.38
+    },
+    {
+     "toi": 7.6,
+     "net60": 0.18,
+     "xgf": 0.11,
+     "xga": 0.08
+    },
+    {
+     "toi": 6.2,
+     "net60": 0.72,
+     "xgf": 0.07,
+     "xga": 0.0
+    }
+   ],
+   [
+    {
+     "toi": 0.5,
+     "net60": null,
+     "xgf": 0.0,
+     "xga": 0.0
+    },
+    {
+     "toi": 0.0,
+     "net60": null,
+     "xgf": 0.0,
+     "xga": 0.0
+    },
+    {
+     "toi": 0.0,
+     "net60": null,
+     "xgf": 0.0,
+     "xga": 0.0
+    }
+   ]
+  ]
+ },
+ "NYI": {
+  "F": [
+   {
+    "players": [
+     "B. Schenn",
+     "E. Heineman",
+     "V. Eklund"
+    ],
+    "toi": 87.7,
+    "xgf60": 3.3,
+    "xga60": 3.09,
+    "xgf": 4.82,
+    "xga": 4.52
+   },
+   {
+    "players": [
+     "K. Palmieri",
+     "B. Horvat",
+     "S. Holmstrom"
+    ],
+    "toi": 86.0,
+    "xgf60": 5.23,
+    "xga60": 2.37,
+    "xgf": 7.5,
+    "xga": 3.4
+   },
+   {
+    "players": [
+     "O. Palat",
+     "J. Pageau",
+     "A. Duclair"
+    ],
+    "toi": 74.9,
+    "xgf60": 2.51,
+    "xga60": 2.63,
+    "xgf": 3.13,
+    "xga": 3.29
+   },
+   {
+    "players": [
+     "C. Cizikas",
+     "K. MacLean",
+     "M. Chaffee"
+    ],
+    "toi": 40.8,
+    "xgf60": 3.12,
+    "xga60": 2.14,
+    "xgf": 2.12,
+    "xga": 1.45
+   }
+  ],
+  "games": 19,
+  "D": [
+   {
+    "players": [
+     "L. Stanley",
+     "M. Schaefer"
+    ],
+    "toi": 210.8,
+    "xgf60": 2.95,
+    "xga60": 2.65,
+    "xgf": 10.37,
+    "xga": 9.3
+   },
+   {
+    "players": [
+     "A. Pelech",
+     "T. DeAngelo"
+    ],
+    "toi": 80.7,
+    "xgf60": 2.35,
+    "xga60": 3.35,
+    "xgf": 3.16,
+    "xga": 4.51
+   },
+   {
+    "players": [
+     "B. Hutton",
+     "M. Kessel"
+    ],
+    "toi": 48.5,
+    "xgf60": 2.59,
+    "xga60": 1.78,
+    "xgf": 2.09,
+    "xga": 1.44
+   }
+  ],
+  "matrix": [
+   [
+    {
+     "toi": 19.7,
+     "net60": 0.21,
+     "xgf": 1.22,
+     "xga": 1.15
+    },
+    {
+     "toi": 11.5,
+     "net60": -1.73,
+     "xgf": 0.6,
+     "xga": 0.93
+    },
+    {
+     "toi": 8.1,
+     "net60": 1.0,
+     "xgf": 0.41,
+     "xga": 0.27
+    }
+   ],
+   [
+    {
+     "toi": 22.5,
+     "net60": 4.11,
+     "xgf": 2.67,
+     "xga": 1.13
+    },
+    {
+     "toi": 7.8,
+     "net60": -1.39,
+     "xgf": 0.31,
+     "xga": 0.5
+    },
+    {
+     "toi": 4.8,
+     "net60": 4.24,
+     "xgf": 0.39,
+     "xga": 0.05
+    }
+   ],
+   [
+    {
+     "toi": 18.8,
+     "net60": -1.7,
+     "xgf": 0.87,
+     "xga": 1.4
+    },
+    {
+     "toi": 6.2,
+     "net60": -0.44,
+     "xgf": 0.13,
+     "xga": 0.18
+    },
+    {
+     "toi": 0.9,
+     "net60": null,
+     "xgf": 0.0,
+     "xga": 0.0
+    }
+   ],
+   [
+    {
+     "toi": 6.0,
+     "net60": 5.79,
+     "xgf": 0.59,
+     "xga": 0.01
+    },
+    {
+     "toi": 5.2,
+     "net60": -1.36,
+     "xgf": 0.17,
+     "xga": 0.29
+    },
+    {
+     "toi": 5.6,
+     "net60": 0.48,
+     "xgf": 0.4,
+     "xga": 0.35
+    }
+   ]
+  ]
+ },
+ "NJD": {
+  "F": [
+   {
+    "players": [
+     "T. Meier",
+     "N. Hischier",
+     "L. Evangelista"
+    ],
+    "toi": 129.2,
+    "xgf60": 2.96,
+    "xga60": 1.97,
+    "xgf": 6.38,
+    "xga": 4.23
+   },
+   {
+    "players": [
+     "J. Bratt",
+     "J. Hughes",
+     "A. Gritsyuk"
+    ],
+    "toi": 127.2,
+    "xgf60": 4.41,
+    "xga60": 2.56,
+    "xgf": 9.34,
+    "xga": 5.43
+   },
+   {
+    "players": [
+     "C. Glass",
+     "J. Boqvist",
+     "A. Lombardi"
+    ],
+    "toi": 55.4,
+    "xgf60": 3.68,
+    "xga60": 1.86,
+    "xgf": 3.4,
+    "xga": 1.72
+   },
+   {
+    "players": [
+     "S. Noesen",
+     "A. Mantha",
+     "E. Rodrigues"
+    ],
+    "toi": 25.2,
+    "xgf60": 3.77,
+    "xga60": 1.38,
+    "xgf": 1.58,
+    "xga": 0.58
+   }
+  ],
+  "games": 19,
+  "D": [
+   {
+    "players": [
+     "B. Pesce",
+     "L. Hughes"
+    ],
+    "toi": 273.5,
+    "xgf60": 2.71,
+    "xga60": 2.05,
+    "xgf": 12.36,
+    "xga": 9.33
+   },
+   {
+    "players": [
+     "D. Hamilton",
+     "J. Siegenthaler"
+    ],
+    "toi": 239.4,
+    "xgf60": 3.83,
+    "xga60": 2.23,
+    "xgf": 15.27,
+    "xga": 8.91
+   },
+   {
+    "players": [
+     "B. Dillon",
+     "D. Chisholm"
+    ],
+    "toi": 110.8,
+    "xgf60": 2.35,
+    "xga60": 2.1,
+    "xgf": 4.33,
+    "xga": 3.88
+   }
+  ],
+  "matrix": [
+   [
+    {
+     "toi": 51.7,
+     "net60": -0.2,
+     "xgf": 1.86,
+     "xga": 2.03
+    },
+    {
+     "toi": 44.0,
+     "net60": 0.76,
+     "xgf": 2.27,
+     "xga": 1.72
+    },
+    {
+     "toi": 11.5,
+     "net60": -0.46,
+     "xgf": 0.28,
+     "xga": 0.36
+    }
+   ],
+   [
+    {
+     "toi": 35.7,
+     "net60": 1.65,
+     "xgf": 1.91,
+     "xga": 0.93
+    },
+    {
+     "toi": 42.9,
+     "net60": 3.94,
+     "xgf": 5.11,
+     "xga": 2.29
+    },
+    {
+     "toi": 8.0,
+     "net60": 0.84,
+     "xgf": 0.3,
+     "xga": 0.19
+    }
+   ],
+   [
+    {
+     "toi": 16.9,
+     "net60": 2.88,
+     "xgf": 1.23,
+     "xga": 0.42
+    },
+    {
+     "toi": 11.3,
+     "net60": 0.85,
+     "xgf": 0.51,
+     "xga": 0.35
+    },
+    {
+     "toi": 8.9,
+     "net60": -0.18,
+     "xgf": 0.49,
+     "xga": 0.51
+    }
+   ],
+   [
+    {
+     "toi": 6.9,
+     "net60": 0.65,
+     "xgf": 0.17,
+     "xga": 0.1
+    },
+    {
+     "toi": 4.8,
+     "net60": 7.4,
+     "xgf": 0.6,
+     "xga": 0.02
+    },
+    {
+     "toi": 0.0,
+     "net60": null,
+     "xgf": 0.0,
+     "xga": 0.0
+    }
+   ]
+  ]
+ },
+ "TBL": {
+  "F": [
+   {
+    "players": [
+     "Z. Girgensons",
+     "P. Holmberg",
+     "I. Mikheyev"
+    ],
+    "toi": 119.2,
+    "xgf60": 2.61,
+    "xga60": 2.16,
+    "xgf": 5.18,
+    "xga": 4.29
+   },
+   {
+    "players": [
+     "N. Kucherov",
+     "J. Guentzel",
+     "B. Point"
+    ],
+    "toi": 86.7,
+    "xgf60": 3.31,
+    "xga60": 1.85,
+    "xgf": 4.78,
+    "xga": 2.68
+   },
+   {
+    "players": [
+     "A. Cirelli",
+     "B. Hagel",
+     "G. Goncalves"
+    ],
+    "toi": 23.6,
+    "xgf60": 3.05,
+    "xga60": 2.04,
+    "xgf": 1.2,
+    "xga": 0.8
+   },
+   {
+    "players": [
+     "S. Sabourin",
+     "J. Viel",
+     "C. Geekie"
+    ],
+    "toi": 18.5,
+    "xgf60": 3.22,
+    "xga60": 2.58,
+    "xgf": 0.99,
+    "xga": 0.79
+   }
+  ],
+  "games": 20,
+  "D": [
+   {
+    "players": [
+     "R. McDonagh",
+     "E. Cernak"
+    ],
+    "toi": 171.1,
+    "xgf60": 2.66,
+    "xga60": 2.1,
+    "xgf": 7.57,
+    "xga": 6.0
+   },
+   {
+    "players": [
+     "J. Carlson",
+     "C. D'Astous"
+    ],
+    "toi": 131.2,
+    "xgf60": 3.16,
+    "xga60": 2.97,
+    "xgf": 6.92,
+    "xga": 6.5
+   },
+   {
+    "players": [
+     "V. Hedman",
+     "M. Crozier"
+    ],
+    "toi": 56.2,
+    "xgf60": 2.45,
+    "xga60": 4.18,
+    "xgf": 2.29,
+    "xga": 3.92
+   }
+  ],
+  "matrix": [
+   [
+    {
+     "toi": 71.0,
+     "net60": 0.51,
+     "xgf": 3.11,
+     "xga": 2.5
+    },
+    {
+     "toi": 1.2,
+     "net60": -0.05,
+     "xgf": 0.05,
+     "xga": 0.05
+    },
+    {
+     "toi": 2.8,
+     "net60": -3.63,
+     "xgf": 0.11,
+     "xga": 0.27
+    }
+   ],
+   [
+    {
+     "toi": 3.1,
+     "net60": 4.74,
+     "xgf": 0.3,
+     "xga": 0.05
+    },
+    {
+     "toi": 43.9,
+     "net60": 1.77,
+     "xgf": 2.91,
+     "xga": 1.62
+    },
+    {
+     "toi": 4.3,
+     "net60": 0.46,
+     "xgf": 0.08,
+     "xga": 0.05
+    }
+   ],
+   [
+    {
+     "toi": 2.9,
+     "net60": -2.28,
+     "xgf": 0.0,
+     "xga": 0.11
+    },
+    {
+     "toi": 2.7,
+     "net60": -0.47,
+     "xgf": 0.11,
+     "xga": 0.13
+    },
+    {
+     "toi": 8.8,
+     "net60": 1.02,
+     "xgf": 0.5,
+     "xga": 0.35
+    }
+   ],
+   [
+    {
+     "toi": 1.1,
+     "net60": 0.0,
+     "xgf": 0.0,
+     "xga": 0.0
+    },
+    {
+     "toi": 4.7,
+     "net60": -2.74,
+     "xgf": 0.17,
+     "xga": 0.38
+    },
+    {
+     "toi": 2.5,
+     "net60": -3.56,
+     "xgf": 0.02,
+     "xga": 0.17
+    }
+   ]
+  ]
+ },
+ "BUF": {
+  "F": [
+   {
+    "players": [
+     "J. Quinn",
+     "N. Ostlund",
+     "Z. Benson"
+    ],
+    "toi": 114.9,
+    "xgf60": 3.65,
+    "xga60": 2.5,
+    "xgf": 6.99,
+    "xga": 4.78
+   },
+   {
+    "players": [
+     "S. Carrick",
+     "B. Malenstyn",
+     "T. Kozak"
+    ],
+    "toi": 66.3,
+    "xgf60": 0.96,
+    "xga60": 1.75,
+    "xgf": 1.07,
+    "xga": 1.93
+   },
+   {
+    "players": [
+     "T. Thompson",
+     "P. Krebs",
+     "J. Doan"
+    ],
+    "toi": 43.3,
+    "xgf60": 2.29,
+    "xga60": 1.92,
+    "xgf": 1.65,
+    "xga": 1.39
+   },
+   {
+    "players": [
+     "J. Zucker",
+     "J. Norris",
+     "R. McLeod"
+    ],
+    "toi": 25.7,
+    "xgf60": 3.26,
+    "xga60": 3.09,
+    "xgf": 1.4,
+    "xga": 1.32
+   }
+  ],
+  "games": 21,
+  "D": [
+   {
+    "players": [
+     "M. Samuelsson",
+     "R. Dahlin"
+    ],
+    "toi": 181.4,
+    "xgf60": 2.66,
+    "xga60": 2.62,
+    "xgf": 8.03,
+    "xga": 7.92
+   },
+   {
+    "players": [
+     "O. Power",
+     "O. Zellweger"
+    ],
+    "toi": 119.6,
+    "xgf60": 3.01,
+    "xga60": 2.63,
+    "xgf": 6.0,
+    "xga": 5.24
+   },
+   {
+    "players": [
+     "L. Crevier",
+     "Z. Metsa"
+    ],
+    "toi": 29.3,
+    "xgf60": 3.15,
+    "xga60": 3.57,
+    "xgf": 1.54,
+    "xga": 1.74
+   }
+  ],
+  "matrix": [
+   [
+    {
+     "toi": 25.9,
+     "net60": 2.31,
+     "xgf": 1.98,
+     "xga": 0.98
+    },
+    {
+     "toi": 13.7,
+     "net60": 2.94,
+     "xgf": 0.83,
+     "xga": 0.16
+    },
+    {
+     "toi": 3.2,
+     "net60": 0.07,
+     "xgf": 0.41,
+     "xga": 0.41
+    }
+   ],
+   [
+    {
+     "toi": 11.8,
+     "net60": -2.97,
+     "xgf": 0.11,
+     "xga": 0.69
+    },
+    {
+     "toi": 11.8,
+     "net60": 0.55,
+     "xgf": 0.14,
+     "xga": 0.03
+    },
+    {
+     "toi": 0.6,
+     "net60": null,
+     "xgf": 0.0,
+     "xga": 0.0
+    }
+   ],
+   [
+    {
+     "toi": 0.8,
+     "net60": null,
+     "xgf": 0.0,
+     "xga": 0.01
+    },
+    {
+     "toi": 3.6,
+     "net60": 5.57,
+     "xgf": 0.38,
+     "xga": 0.05
+    },
+    {
+     "toi": 1.9,
+     "net60": -0.02,
+     "xgf": 0.03,
+     "xga": 0.03
+    }
+   ],
+   [
+    {
+     "toi": 5.0,
+     "net60": 5.81,
+     "xgf": 0.69,
+     "xga": 0.2
+    },
+    {
+     "toi": 6.0,
+     "net60": -0.34,
+     "xgf": 0.41,
+     "xga": 0.44
+    },
+    {
+     "toi": 0.4,
+     "net60": null,
+     "xgf": 0.0,
+     "xga": 0.06
+    }
+   ]
+  ]
+ },
+ "CBJ": {
+  "F": [
+   {
+    "players": [
+     "K. Johnson",
+     "M. Knies",
+     "A. Fantilli"
+    ],
+    "toi": 117.5,
+    "xgf60": 2.12,
+    "xga60": 1.99,
+    "xgf": 4.14,
+    "xga": 3.9
+   },
+   {
+    "players": [
+     "C. Coyle",
+     "M. Olivier",
+     "C. Sillinger"
+    ],
+    "toi": 115.0,
+    "xgf60": 3.42,
+    "xga60": 2.9,
+    "xgf": 6.55,
+    "xga": 5.56
+   },
+   {
+    "players": [
+     "S. Monahan",
+     "V. Nichushkin",
+     "C. Garland"
+    ],
+    "toi": 50.2,
+    "xgf60": 3.8,
+    "xga60": 3.52,
+    "xgf": 3.19,
+    "xga": 2.95
+   },
+   {
+    "players": [
+     "D. Heinen",
+     "R. Lomberg",
+     "L. Del Bel Belluz"
+    ],
+    "toi": 15.0,
+    "xgf60": 1.22,
+    "xga60": 3.2,
+    "xgf": 0.3,
+    "xga": 0.8
+   }
+  ],
+  "games": 19,
+  "D": [
+   {
+    "players": [
+     "D. Severson",
+     "Z. Werenski"
+    ],
+    "toi": 265.8,
+    "xgf60": 2.71,
+    "xga60": 2.97,
+    "xgf": 11.99,
+    "xga": 13.18
+   },
+   {
+    "players": [
+     "I. Provorov",
+     "D. Mateychuk"
+    ],
+    "toi": 113.5,
+    "xgf60": 2.73,
+    "xga60": 2.67,
+    "xgf": 5.16,
+    "xga": 5.06
+   },
+   {
+    "players": [
+     "E. Gudbranson",
+     "J. Christiansen"
+    ],
+    "toi": 55.4,
+    "xgf60": 1.24,
+    "xga60": 2.79,
+    "xgf": 1.14,
+    "xga": 2.57
+   }
+  ],
+  "matrix": [
+   [
+    {
+     "toi": 34.0,
+     "net60": -0.22,
+     "xgf": 1.39,
+     "xga": 1.52
+    },
+    {
+     "toi": 8.4,
+     "net60": 1.55,
+     "xgf": 0.5,
+     "xga": 0.29
+    },
+    {
+     "toi": 6.8,
+     "net60": -0.92,
+     "xgf": 0.04,
+     "xga": 0.14
+    }
+   ],
+   [
+    {
+     "toi": 48.3,
+     "net60": 1.62,
+     "xgf": 3.23,
+     "xga": 1.93
+    },
+    {
+     "toi": 8.0,
+     "net60": 1.07,
+     "xgf": 0.38,
+     "xga": 0.24
+    },
+    {
+     "toi": 1.6,
+     "net60": -7.38,
+     "xgf": 0.03,
+     "xga": 0.22
+    }
+   ],
+   [
+    {
+     "toi": 6.6,
+     "net60": -2.42,
+     "xgf": 0.57,
+     "xga": 0.83
+    },
+    {
+     "toi": 7.9,
+     "net60": -1.41,
+     "xgf": 0.31,
+     "xga": 0.49
+    },
+    {
+     "toi": 2.6,
+     "net60": 5.22,
+     "xgf": 0.25,
+     "xga": 0.02
+    }
+   ],
+   [
+    {
+     "toi": 4.0,
+     "net60": -4.42,
+     "xgf": 0.0,
+     "xga": 0.3
+    },
+    {
+     "toi": 0.7,
+     "net60": null,
+     "xgf": 0.0,
+     "xga": 0.0
+    },
+    {
+     "toi": 0.0,
+     "net60": null,
+     "xgf": 0.0,
+     "xga": 0.0
+    }
+   ]
+  ]
+ },
+ "MIN": {
+  "F": [
+   {
+    "players": [
+     "J. Eriksson Ek",
+     "K. Kaprizov",
+     "M. Boldy"
+    ],
+    "toi": 197.8,
+    "xgf60": 3.14,
+    "xga60": 2.06,
+    "xgf": 10.34,
+    "xga": 6.81
+   },
+   {
+    "players": [
+     "Y. Trenin",
+     "D. Yurov",
+     "M. Shabanov"
+    ],
+    "toi": 99.9,
+    "xgf60": 2.48,
+    "xga60": 2.47,
+    "xgf": 4.13,
+    "xga": 4.12
+   },
+   {
+    "players": [
+     "B. Coleman",
+     "M. McCarron",
+     "B. Brink"
+    ],
+    "toi": 62.3,
+    "xgf60": 2.34,
+    "xga60": 2.03,
+    "xgf": 2.43,
+    "xga": 2.11
+   },
+   {
+    "players": [
+     "T. Pitlick",
+     "R. Hartman",
+     "N. Sturm"
+    ],
+    "toi": 25.0,
+    "xgf60": 1.39,
+    "xga60": 1.6,
+    "xgf": 0.58,
+    "xga": 0.67
+   }
+  ],
+  "games": 20,
+  "D": [
+   {
+    "players": [
+     "J. Brodin",
+     "Q. Hughes"
+    ],
+    "toi": 191.2,
+    "xgf60": 3.25,
+    "xga60": 2.69,
+    "xgf": 10.37,
+    "xga": 8.58
+   },
+   {
+    "players": [
+     "Z. Bogosian",
+     "O. Maatta"
+    ],
+    "toi": 88.7,
+    "xgf60": 2.98,
+    "xga60": 3.18,
+    "xgf": 4.41,
+    "xga": 4.7
+   },
+   {
+    "players": [
+     "M. Kiersted",
+     "D. Spacek"
+    ],
+    "toi": 66.7,
+    "xgf60": 2.4,
+    "xga60": 1.24,
+    "xgf": 2.67,
+    "xga": 1.38
+   }
+  ],
+  "matrix": [
+   [
+    {
+     "toi": 88.2,
+     "net60": 1.1,
+     "xgf": 5.61,
+     "xga": 4.0
+    },
+    {
+     "toi": 10.3,
+     "net60": -0.72,
+     "xgf": 0.35,
+     "xga": 0.47
+    },
+    {
+     "toi": 3.4,
+     "net60": -1.0,
+     "xgf": 0.11,
+     "xga": 0.17
+    }
+   ],
+   [
+    {
+     "toi": 21.0,
+     "net60": -3.6,
+     "xgf": 0.19,
+     "xga": 1.45
+    },
+    {
+     "toi": 10.5,
+     "net60": -0.17,
+     "xgf": 1.02,
+     "xga": 1.05
+    },
+    {
+     "toi": 21.6,
+     "net60": 1.16,
+     "xgf": 0.61,
+     "xga": 0.19
+    }
+   ],
+   [
+    {
+     "toi": 10.6,
+     "net60": 0.22,
+     "xgf": 0.34,
+     "xga": 0.3
+    },
+    {
+     "toi": 14.2,
+     "net60": 2.62,
+     "xgf": 0.96,
+     "xga": 0.34
+    },
+    {
+     "toi": 6.7,
+     "net60": -0.36,
+     "xgf": 0.25,
+     "xga": 0.29
+    }
+   ],
+   [
+    {
+     "toi": 7.2,
+     "net60": 3.57,
+     "xgf": 0.54,
+     "xga": 0.11
+    },
+    {
+     "toi": 8.9,
+     "net60": -1.61,
+     "xgf": 0.01,
+     "xga": 0.25
+    },
+    {
+     "toi": 6.2,
+     "net60": -2.63,
+     "xgf": 0.03,
+     "xga": 0.31
+    }
+   ]
+  ]
+ },
+ "NSH": {
+  "F": [
+   {
+    "players": [
+     "R. Colton",
+     "J. Drury",
+     "A. Edstrom"
+    ],
+    "toi": 113.1,
+    "xgf60": 2.78,
+    "xga60": 2.48,
+    "xgf": 5.24,
+    "xga": 4.68
+   },
+   {
+    "players": [
+     "S. Stamkos",
+     "R. O'Reilly",
+     "M. Bourque"
+    ],
+    "toi": 103.2,
+    "xgf60": 1.71,
+    "xga60": 2.35,
+    "xgf": 2.94,
+    "xga": 4.04
+   },
+   {
+    "players": [
+     "F. Forsberg",
+     "N. Hoglander",
+     "S. Wright"
+    ],
+    "toi": 79.2,
+    "xgf60": 2.69,
+    "xga60": 2.91,
+    "xgf": 3.55,
+    "xga": 3.84
+   },
+   {
+    "players": [
+     "A. Kerfoot",
+     "R. Schaefer",
+     "V. Pinchuk"
+    ],
+    "toi": 32.4,
+    "xgf60": 1.92,
+    "xga60": 2.89,
+    "xgf": 1.04,
+    "xga": 1.56
+   }
+  ],
+  "games": 18,
+  "D": [
+   {
+    "players": [
+     "B. Skjei",
+     "N. Perbix"
+    ],
+    "toi": 226.1,
+    "xgf60": 1.88,
+    "xga60": 2.91,
+    "xgf": 7.08,
+    "xga": 10.96
+   },
+   {
+    "players": [
+     "R. Josi",
+     "A. Wilsby"
+    ],
+    "toi": 201.4,
+    "xgf60": 2.67,
+    "xga60": 2.15,
+    "xgf": 8.96,
+    "xga": 7.2
+   },
+   {
+    "players": [
+     "N. Hague",
+     "J. Struble"
+    ],
+    "toi": 82.4,
+    "xgf60": 2.0,
+    "xga60": 1.81,
+    "xgf": 2.75,
+    "xga": 2.48
+   }
+  ],
+  "matrix": [
+   [
+    {
+     "toi": 43.6,
+     "net60": -1.57,
+     "xgf": 1.69,
+     "xga": 2.84
+    },
+    {
+     "toi": 25.2,
+     "net60": 3.15,
+     "xgf": 1.66,
+     "xga": 0.33
+    },
+    {
+     "toi": 9.7,
+     "net60": 1.05,
+     "xgf": 0.3,
+     "xga": 0.13
+    }
+   ],
+   [
+    {
+     "toi": 28.6,
+     "net60": -1.12,
+     "xgf": 0.61,
+     "xga": 1.15
+    },
+    {
+     "toi": 50.4,
+     "net60": 0.52,
+     "xgf": 1.99,
+     "xga": 1.56
+    },
+    {
+     "toi": 7.6,
+     "net60": -4.12,
+     "xgf": 0.02,
+     "xga": 0.54
+    }
+   ],
+   [
+    {
+     "toi": 17.4,
+     "net60": -2.67,
+     "xgf": 0.49,
+     "xga": 1.26
+    },
+    {
+     "toi": 20.2,
+     "net60": 0.67,
+     "xgf": 0.92,
+     "xga": 0.69
+    },
+    {
+     "toi": 11.6,
+     "net60": 0.74,
+     "xgf": 0.44,
+     "xga": 0.3
+    }
+   ],
+   [
+    {
+     "toi": 10.6,
+     "net60": 0.23,
+     "xgf": 0.42,
+     "xga": 0.38
+    },
+    {
+     "toi": 6.9,
+     "net60": 1.95,
+     "xgf": 0.36,
+     "xga": 0.14
+    },
+    {
+     "toi": 0.0,
+     "net60": null,
+     "xgf": 0.0,
+     "xga": 0.0
+    }
+   ]
+  ]
+ },
+ "UTA": {
+  "F": [
+   {
+    "players": [
+     "A. Lee",
+     "K. Yamamoto",
+     "B. Hayton"
+    ],
+    "toi": 94.5,
+    "xgf60": 3.94,
+    "xga60": 1.41,
+    "xgf": 6.2,
+    "xga": 2.22
+   },
+   {
+    "players": [
+     "V. Trocheck",
+     "N. Schmaltz",
+     "C. Keller"
+    ],
+    "toi": 77.3,
+    "xgf60": 4.27,
+    "xga60": 2.37,
+    "xgf": 5.5,
+    "xga": 3.05
+   },
+   {
+    "players": [
+     "K. Stenlund",
+     "J. McBain",
+     "D. But"
+    ],
+    "toi": 54.9,
+    "xgf60": 2.91,
+    "xga60": 1.84,
+    "xgf": 2.67,
+    "xga": 1.68
+   }
+  ],
+  "games": 21,
+  "D": [
+   {
+    "players": [
+     "M. Weegar",
+     "M. Sergachev"
+    ],
+    "toi": 207.4,
+    "xgf60": 2.84,
+    "xga60": 2.02,
+    "xgf": 9.83,
+    "xga": 6.99
+   },
+   {
+    "players": [
+     "N. Schmidt",
+     "J. Marino"
+    ],
+    "toi": 162.2,
+    "xgf60": 3.17,
+    "xga60": 2.29,
+    "xgf": 8.57,
+    "xga": 6.2
+   },
+   {
+    "players": [
+     "A. Peeke",
+     "D. Simashev"
+    ],
+    "toi": 119.7,
+    "xgf60": 2.33,
+    "xga60": 2.87,
+    "xgf": 4.64,
+    "xga": 5.72
+   }
+  ],
+  "matrix": [
+   [
+    {
+     "toi": 16.5,
+     "net60": -1.23,
+     "xgf": 0.35,
+     "xga": 0.69
+    },
+    {
+     "toi": 14.3,
+     "net60": 6.12,
+     "xgf": 1.58,
+     "xga": 0.11
+    },
+    {
+     "toi": 10.3,
+     "net60": -0.79,
+     "xgf": 0.39,
+     "xga": 0.53
+    }
+   ],
+   [
+    {
+     "toi": 13.2,
+     "net60": 2.68,
+     "xgf": 1.04,
+     "xga": 0.46
+    },
+    {
+     "toi": 27.9,
+     "net60": 2.47,
+     "xgf": 2.24,
+     "xga": 1.1
+    },
+    {
+     "toi": 7.8,
+     "net60": 3.0,
+     "xgf": 0.52,
+     "xga": 0.12
+    }
+   ],
+   [
+    {
+     "toi": 10.8,
+     "net60": -0.16,
+     "xgf": 0.43,
+     "xga": 0.46
+    },
+    {
+     "toi": 8.5,
+     "net60": 8.19,
+     "xgf": 1.26,
+     "xga": 0.1
+    },
+    {
+     "toi": 8.4,
+     "net60": -0.63,
+     "xgf": 0.09,
+     "xga": 0.18
+    }
+   ]
+  ]
+ },
+ "CGY": {
+  "F": [
+   {
+    "players": [
+     "R. Strome",
+     "M. Pospisil",
+     "M. Gridin"
+    ],
+    "toi": 115.4,
+    "xgf60": 2.63,
+    "xga60": 2.42,
+    "xgf": 5.06,
+    "xga": 4.66
+   },
+   {
+    "players": [
+     "M. Backlund",
+     "J. Farabee",
+     "M. Coronato"
+    ],
+    "toi": 107.5,
+    "xgf60": 2.11,
+    "xga60": 3.66,
+    "xgf": 3.78,
+    "xga": 6.56
+   },
+   {
+    "players": [
+     "M. Frost",
+     "Y. Sharangovich",
+     "A. Suniev"
+    ],
+    "toi": 66.3,
+    "xgf60": 3.25,
+    "xga60": 3.18,
+    "xgf": 3.6,
+    "xga": 3.52
+   },
+   {
+    "players": [
+     "A. Klapka",
+     "J. Castagna",
+     "M. Tsyplakov"
+    ],
+    "toi": 34.8,
+    "xgf60": 1.93,
+    "xga60": 2.53,
+    "xgf": 1.12,
+    "xga": 1.47
+   }
+  ],
+  "games": 19,
+  "D": [
+   {
+    "players": [
+     "J. Middleton",
+     "Z. Whitecloud"
+    ],
+    "toi": 167.9,
+    "xgf60": 2.1,
+    "xga60": 3.4,
+    "xgf": 5.88,
+    "xga": 9.53
+   },
+   {
+    "players": [
+     "Y. Kuznetsov",
+     "Z. Parekh"
+    ],
+    "toi": 150.7,
+    "xgf60": 2.59,
+    "xga60": 2.73,
+    "xgf": 6.5,
+    "xga": 6.86
+   },
+   {
+    "players": [
+     "K. Bahl",
+     "S. Nemec"
+    ],
+    "toi": 134.2,
+    "xgf60": 3.08,
+    "xga60": 3.77,
+    "xgf": 6.89,
+    "xga": 8.43
+   }
+  ],
+  "matrix": [
+   [
+    {
+     "toi": 26.7,
+     "net60": -1.76,
+     "xgf": 0.96,
+     "xga": 1.74
+    },
+    {
+     "toi": 24.4,
+     "net60": -1.14,
+     "xgf": 0.73,
+     "xga": 1.19
+    },
+    {
+     "toi": 17.7,
+     "net60": 0.9,
+     "xgf": 0.96,
+     "xga": 0.7
+    }
+   ],
+   [
+    {
+     "toi": 43.2,
+     "net60": -0.42,
+     "xgf": 1.68,
+     "xga": 1.98
+    },
+    {
+     "toi": 14.2,
+     "net60": 0.44,
+     "xgf": 0.79,
+     "xga": 0.68
+    },
+    {
+     "toi": 24.0,
+     "net60": -4.78,
+     "xgf": 0.77,
+     "xga": 2.69
+    }
+   ],
+   [
+    {
+     "toi": 13.4,
+     "net60": -1.7,
+     "xgf": 0.24,
+     "xga": 0.62
+    },
+    {
+     "toi": 24.2,
+     "net60": -0.63,
+     "xgf": 1.18,
+     "xga": 1.43
+    },
+    {
+     "toi": 11.5,
+     "net60": 0.96,
+     "xgf": 0.98,
+     "xga": 0.79
+    }
+   ],
+   [
+    {
+     "toi": 3.9,
+     "net60": 1.84,
+     "xgf": 0.16,
+     "xga": 0.04
+    },
+    {
+     "toi": 3.8,
+     "net60": -3.0,
+     "xgf": 0.14,
+     "xga": 0.33
+    },
+    {
+     "toi": 6.6,
+     "net60": -4.04,
+     "xgf": 0.08,
+     "xga": 0.53
+    }
+   ]
+  ]
+ },
+ "SEA": {
+  "F": [
+   {
+    "players": [
+     "J. Eberle",
+     "C. Stephenson",
+     "B. McMann"
+    ],
+    "toi": 98.1,
+    "xgf60": 3.18,
+    "xga60": 3.54,
+    "xgf": 5.2,
+    "xga": 5.79
+   },
+   {
+    "players": [
+     "K. Kakko",
+     "S. Wright",
+     "B. Catton"
+    ],
+    "toi": 84.2,
+    "xgf60": 3.45,
+    "xga60": 2.48,
+    "xgf": 4.84,
+    "xga": 3.48
+   },
+   {
+    "players": [
+     "J. McCann",
+     "M. Beniers",
+     "M. Samoskevich"
+    ],
+    "toi": 73.8,
+    "xgf60": 2.58,
+    "xga60": 2.54,
+    "xgf": 3.17,
+    "xga": 3.12
+   },
+   {
+    "players": [
+     "F. Gaudreau",
+     "R. Winterton",
+     "B. Meyers"
+    ],
+    "toi": 70.6,
+    "xgf60": 3.17,
+    "xga60": 3.25,
+    "xgf": 3.73,
+    "xga": 3.82
+   }
+  ],
+  "games": 17,
+  "D": [
+   {
+    "players": [
+     "B. Montour",
+     "R. Evans"
+    ],
+    "toi": 231.8,
+    "xgf60": 2.94,
+    "xga60": 2.48,
+    "xgf": 11.36,
+    "xga": 9.58
+   },
+   {
+    "players": [
+     "A. Larsson",
+     "V. Dunn"
+    ],
+    "toi": 222.4,
+    "xgf60": 2.31,
+    "xga60": 3.07,
+    "xgf": 8.55,
+    "xga": 11.38
+   },
+   {
+    "players": [
+     "J. Mahura",
+     "V. Ottavainen"
+    ],
+    "toi": 72.6,
+    "xgf60": 2.5,
+    "xga60": 3.68,
+    "xgf": 3.02,
+    "xga": 4.45
+   }
+  ],
+  "matrix": [
+   [
+    {
+     "toi": 32.2,
+     "net60": 0.7,
+     "xgf": 2.23,
+     "xga": 1.86
+    },
+    {
+     "toi": 34.2,
+     "net60": 0.97,
+     "xgf": 1.97,
+     "xga": 1.42
+    },
+    {
+     "toi": 7.3,
+     "net60": -2.28,
+     "xgf": 0.4,
+     "xga": 0.68
+    }
+   ],
+   [
+    {
+     "toi": 23.4,
+     "net60": 1.53,
+     "xgf": 1.5,
+     "xga": 0.9
+    },
+    {
+     "toi": 20.7,
+     "net60": 0.57,
+     "xgf": 0.79,
+     "xga": 0.6
+    },
+    {
+     "toi": 13.2,
+     "net60": -1.66,
+     "xgf": 0.55,
+     "xga": 0.92
+    }
+   ],
+   [
+    {
+     "toi": 22.9,
+     "net60": 1.86,
+     "xgf": 1.17,
+     "xga": 0.46
+    },
+    {
+     "toi": 24.5,
+     "net60": -2.66,
+     "xgf": 0.61,
+     "xga": 1.69
+    },
+    {
+     "toi": 10.0,
+     "net60": -0.62,
+     "xgf": 0.39,
+     "xga": 0.5
+    }
+   ],
+   [
+    {
+     "toi": 15.2,
+     "net60": 1.31,
+     "xgf": 1.05,
+     "xga": 0.72
+    },
+    {
+     "toi": 21.1,
+     "net60": -2.43,
+     "xgf": 0.65,
+     "xga": 1.5
+    },
+    {
+     "toi": 13.7,
+     "net60": 0.64,
+     "xgf": 1.14,
+     "xga": 0.99
+    }
+   ]
+  ]
+ },
+ "SJS": {
+  "F": [
+   {
+    "players": [
+     "W. Smith",
+     "M. Celebrini",
+     "I. Stenberg"
+    ],
+    "toi": 67.7,
+    "xgf60": 3.55,
+    "xga60": 2.06,
+    "xgf": 4.01,
+    "xga": 2.33
+   },
+   {
+    "players": [
+     "M. Marchment",
+     "K. Sherwood",
+     "M. Misa"
+    ],
+    "toi": 50.3,
+    "xgf60": 2.54,
+    "xga60": 2.37,
+    "xgf": 2.13,
+    "xga": 1.99
+   },
+   {
+    "players": [
+     "B. Goodrow",
+     "T. Dellandrea",
+     "Z. Ostapchuk"
+    ],
+    "toi": 38.6,
+    "xgf60": 1.54,
+    "xga60": 3.43,
+    "xgf": 0.99,
+    "xga": 2.2
+   },
+   {
+    "players": [
+     "T. Toffoli",
+     "A. Wennberg",
+     "C. Graf"
+    ],
+    "toi": 19.3,
+    "xgf60": 1.41,
+    "xga60": 2.8,
+    "xgf": 0.46,
+    "xga": 0.9
+   }
+  ],
+  "games": 23,
+  "D": [
+   {
+    "players": [
+     "D. Nurse",
+     "M. Kesselring"
+    ],
+    "toi": 289.9,
+    "xgf60": 2.56,
+    "xga60": 3.0,
+    "xgf": 12.36,
+    "xga": 14.52
+   },
+   {
+    "players": [
+     "J. Trouba",
+     "S. Dickinson"
+    ],
+    "toi": 265.0,
+    "xgf60": 2.21,
+    "xga60": 3.15,
+    "xgf": 9.75,
+    "xga": 13.9
+   },
+   {
+    "players": [
+     "D. Orlov",
+     "L. Cagnoni"
+    ],
+    "toi": 128.5,
+    "xgf60": 1.74,
+    "xga60": 2.82,
+    "xgf": 3.73,
+    "xga": 6.04
+   }
+  ],
+  "matrix": [
+   [
+    {
+     "toi": 19.4,
+     "net60": 0.94,
+     "xgf": 1.05,
+     "xga": 0.75
+    },
+    {
+     "toi": 11.3,
+     "net60": -0.56,
+     "xgf": 0.32,
+     "xga": 0.43
+    },
+    {
+     "toi": 9.7,
+     "net60": 0.68,
+     "xgf": 0.6,
+     "xga": 0.49
+    }
+   ],
+   [
+    {
+     "toi": 16.4,
+     "net60": 0.25,
+     "xgf": 0.49,
+     "xga": 0.42
+    },
+    {
+     "toi": 17.5,
+     "net60": -0.24,
+     "xgf": 0.74,
+     "xga": 0.81
+    },
+    {
+     "toi": 6.1,
+     "net60": -0.47,
+     "xgf": 0.22,
+     "xga": 0.27
+    }
+   ],
+   [
+    {
+     "toi": 11.3,
+     "net60": 0.55,
+     "xgf": 0.53,
+     "xga": 0.42
+    },
+    {
+     "toi": 16.3,
+     "net60": -2.69,
+     "xgf": 0.33,
+     "xga": 1.05
+    },
+    {
+     "toi": 1.2,
+     "net60": -23.49,
+     "xgf": 0.0,
+     "xga": 0.46
+    }
+   ],
+   [
+    {
+     "toi": 5.5,
+     "net60": -0.31,
+     "xgf": 0.32,
+     "xga": 0.35
+    },
+    {
+     "toi": 4.9,
+     "net60": -1.6,
+     "xgf": 0.05,
+     "xga": 0.18
+    },
+    {
+     "toi": 4.5,
+     "net60": -1.46,
+     "xgf": 0.05,
+     "xga": 0.16
+    }
+   ]
+  ]
+ },
+ "DET": {
+  "F": [
+   {
+    "players": [
+     "A. DeBrincat",
+     "E. Finnie",
+     "M. Brandsegg-Nyg\u00e5rd"
+    ],
+    "toi": 118.0,
+    "xgf60": 2.86,
+    "xga60": 2.64,
+    "xgf": 5.63,
+    "xga": 5.19
+   },
+   {
+    "players": [
+     "D. Larkin",
+     "V. Arvidsson",
+     "L. Raymond"
+    ],
+    "toi": 70.8,
+    "xgf60": 2.97,
+    "xga60": 2.94,
+    "xgf": 3.51,
+    "xga": 3.47
+   },
+   {
+    "players": [
+     "A. Copp",
+     "K. Kolesar",
+     "M. Rasmussen"
+    ],
+    "toi": 41.6,
+    "xgf60": 2.73,
+    "xga60": 4.18,
+    "xgf": 1.89,
+    "xga": 2.9
+   },
+   {
+    "players": [
+     "C. Mazur",
+     "M. Kasper",
+     "N. Danielson"
+    ],
+    "toi": 18.1,
+    "xgf60": 4.27,
+    "xga60": 1.39,
+    "xgf": 1.29,
+    "xga": 0.42
+   }
+  ],
+  "games": 19,
+  "D": [
+   {
+    "players": [
+     "B. Chiarot",
+     "M. Seider"
+    ],
+    "toi": 172.2,
+    "xgf60": 1.92,
+    "xga60": 2.89,
+    "xgf": 5.51,
+    "xga": 8.28
+   },
+   {
+    "players": [
+     "J. Faulk",
+     "W. Wallinder"
+    ],
+    "toi": 122.4,
+    "xgf60": 1.81,
+    "xga60": 3.58,
+    "xgf": 3.7,
+    "xga": 7.31
+   },
+   {
+    "players": [
+     "A. Englund",
+     "A. Johansson"
+    ],
+    "toi": 88.3,
+    "xgf60": 2.29,
+    "xga60": 2.76,
+    "xgf": 3.36,
+    "xga": 4.07
+   }
+  ],
+  "matrix": [
+   [
+    {
+     "toi": 15.8,
+     "net60": -1.31,
+     "xgf": 0.3,
+     "xga": 0.65
+    },
+    {
+     "toi": 13.6,
+     "net60": -0.71,
+     "xgf": 0.33,
+     "xga": 0.5
+    },
+    {
+     "toi": 8.9,
+     "net60": 1.85,
+     "xgf": 0.6,
+     "xga": 0.33
+    }
+   ],
+   [
+    {
+     "toi": 22.9,
+     "net60": 0.27,
+     "xgf": 1.26,
+     "xga": 1.15
+    },
+    {
+     "toi": 6.2,
+     "net60": -0.61,
+     "xgf": 0.37,
+     "xga": 0.44
+    },
+    {
+     "toi": 2.2,
+     "net60": 4.99,
+     "xgf": 0.18,
+     "xga": 0.0
+    }
+   ],
+   [
+    {
+     "toi": 4.0,
+     "net60": -0.51,
+     "xgf": 0.13,
+     "xga": 0.16
+    },
+    {
+     "toi": 5.2,
+     "net60": -10.12,
+     "xgf": 0.2,
+     "xga": 1.07
+    },
+    {
+     "toi": 2.9,
+     "net60": 3.94,
+     "xgf": 0.35,
+     "xga": 0.16
+    }
+   ],
+   [
+    {
+     "toi": 1.1,
+     "net60": 1.75,
+     "xgf": 0.03,
+     "xga": 0.0
+    },
+    {
+     "toi": 0.9,
+     "net60": null,
+     "xgf": 0.0,
+     "xga": 0.11
+    },
+    {
+     "toi": 0.0,
+     "net60": null,
+     "xgf": 0.0,
+     "xga": 0.0
+    }
+   ]
+  ]
+ },
+ "WSH": {
+  "F": [
+   {
+    "players": [
+     "A. Tuch",
+     "D. Strome",
+     "J. Kyrou"
+    ],
+    "toi": 74.5,
+    "xgf60": 3.44,
+    "xga60": 3.43,
+    "xgf": 4.28,
+    "xga": 4.26
+   },
+   {
+    "players": [
+     "T. Wilson",
+     "P. Dubois",
+     "A. Protas"
+    ],
+    "toi": 41.0,
+    "xgf60": 2.65,
+    "xga60": 2.18,
+    "xgf": 1.81,
+    "xga": 1.49
+   },
+   {
+    "players": [
+     "B. Jenner",
+     "J. Sourdif",
+     "R. Leonard"
+    ],
+    "toi": 32.8,
+    "xgf60": 4.71,
+    "xga60": 2.37,
+    "xgf": 2.57,
+    "xga": 1.29
+   },
+   {
+    "players": [
+     "A. Ovechkin",
+     "I. Miroshnichenko",
+     "I. Protas"
+    ],
+    "toi": 23.4,
+    "xgf60": 4.38,
+    "xga60": 3.55,
+    "xgf": 1.71,
+    "xga": 1.39
+   }
+  ],
+  "games": 17,
+  "D": [
+   {
+    "players": [
+     "M. Roy",
+     "J. Chychrun"
+    ],
+    "toi": 103.3,
+    "xgf60": 3.59,
+    "xga60": 2.3,
+    "xgf": 6.19,
+    "xga": 3.96
+   },
+   {
+    "players": [
+     "V. Desharnais",
+     "M. Feh\u00e9rv\u00e1ry"
+    ],
+    "toi": 101.3,
+    "xgf60": 2.57,
+    "xga60": 2.72,
+    "xgf": 4.34,
+    "xga": 4.6
+   },
+   {
+    "players": [
+     "J. St. Ivany",
+     "C. Hutson"
+    ],
+    "toi": 58.0,
+    "xgf60": 3.4,
+    "xga60": 3.5,
+    "xgf": 3.28,
+    "xga": 3.38
+   }
+  ],
+  "matrix": [
+   [
+    {
+     "toi": 13.8,
+     "net60": 2.36,
+     "xgf": 0.98,
+     "xga": 0.44
+    },
+    {
+     "toi": 1.7,
+     "net60": -1.41,
+     "xgf": 0.0,
+     "xga": 0.04
+    },
+    {
+     "toi": 6.2,
+     "net60": 0.0,
+     "xgf": 0.46,
+     "xga": 0.46
+    }
+   ],
+   [
+    {
+     "toi": 11.6,
+     "net60": -0.81,
+     "xgf": 0.54,
+     "xga": 0.69
+    },
+    {
+     "toi": 0.2,
+     "net60": null,
+     "xgf": 0.01,
+     "xga": 0.0
+    },
+    {
+     "toi": 9.4,
+     "net60": 2.12,
+     "xgf": 0.51,
+     "xga": 0.18
+    }
+   ],
+   [
+    {
+     "toi": 3.2,
+     "net60": 1.12,
+     "xgf": 0.18,
+     "xga": 0.12
+    },
+    {
+     "toi": 3.5,
+     "net60": -9.0,
+     "xgf": 0.0,
+     "xga": 0.52
+    },
+    {
+     "toi": 1.9,
+     "net60": 5.5,
+     "xgf": 0.17,
+     "xga": 0.0
+    }
+   ],
+   [
+    {
+     "toi": 3.3,
+     "net60": 11.25,
+     "xgf": 0.79,
+     "xga": 0.17
+    },
+    {
+     "toi": 3.3,
+     "net60": 0.07,
+     "xgf": 0.03,
+     "xga": 0.03
+    },
+    {
+     "toi": 0.0,
+     "net60": null,
+     "xgf": 0.0,
+     "xga": 0.0
+    }
+   ]
+  ]
+ },
+ "WPG": {
+  "F": [
+   {
+    "players": [
+     "M. Scheifele",
+     "K. Connor",
+     "C. Perfetti"
+    ],
+    "toi": 121.2,
+    "xgf60": 2.97,
+    "xga60": 3.31,
+    "xgf": 6.0,
+    "xga": 6.69
+   },
+   {
+    "players": [
+     "A. Lowry",
+     "A. Iafallo",
+     "I. Rosen"
+    ],
+    "toi": 62.2,
+    "xgf60": 1.96,
+    "xga60": 2.9,
+    "xgf": 2.03,
+    "xga": 3.01
+   },
+   {
+    "players": [
+     "N. Niederreiter",
+     "G. Vilardi",
+     "V. Bj\u00f6rck"
+    ],
+    "toi": 32.9,
+    "xgf60": 3.01,
+    "xga60": 3.72,
+    "xgf": 1.65,
+    "xga": 2.04
+   },
+   {
+    "players": [
+     "M. Barron",
+     "C. Koepke",
+     "B. Lambert"
+    ],
+    "toi": 25.7,
+    "xgf60": 1.65,
+    "xga60": 2.54,
+    "xgf": 0.71,
+    "xga": 1.09
+   }
+  ],
+  "games": 20,
+  "D": [
+   {
+    "players": [
+     "D. Samberg",
+     "N. Pionk"
+    ],
+    "toi": 240.3,
+    "xgf60": 2.44,
+    "xga60": 2.55,
+    "xgf": 9.78,
+    "xga": 10.2
+   },
+   {
+    "players": [
+     "D. DeMelo",
+     "M. Ferraro"
+    ],
+    "toi": 117.3,
+    "xgf60": 2.54,
+    "xga60": 2.72,
+    "xgf": 4.97,
+    "xga": 5.32
+   },
+   {
+    "players": [
+     "J. Morrissey",
+     "E. Salomonsson"
+    ],
+    "toi": 44.4,
+    "xgf60": 2.38,
+    "xga60": 2.05,
+    "xgf": 1.76,
+    "xga": 1.52
+   }
+  ],
+  "matrix": [
+   [
+    {
+     "toi": 30.2,
+     "net60": 0.11,
+     "xgf": 1.07,
+     "xga": 1.01
+    },
+    {
+     "toi": 14.4,
+     "net60": -1.59,
+     "xgf": 0.61,
+     "xga": 0.99
+    },
+    {
+     "toi": 0.0,
+     "net60": null,
+     "xgf": 0.0,
+     "xga": 0.0
+    }
+   ],
+   [
+    {
+     "toi": 16.7,
+     "net60": -0.26,
+     "xgf": 0.71,
+     "xga": 0.79
+    },
+    {
+     "toi": 11.9,
+     "net60": -0.27,
+     "xgf": 0.34,
+     "xga": 0.39
+    },
+    {
+     "toi": 0.0,
+     "net60": null,
+     "xgf": 0.0,
+     "xga": 0.0
+    }
+   ],
+   [
+    {
+     "toi": 8.5,
+     "net60": 1.07,
+     "xgf": 0.36,
+     "xga": 0.2
+    },
+    {
+     "toi": 7.0,
+     "net60": 4.91,
+     "xgf": 1.01,
+     "xga": 0.44
+    },
+    {
+     "toi": 0.0,
+     "net60": null,
+     "xgf": 0.0,
+     "xga": 0.0
+    }
+   ],
+   [
+    {
+     "toi": 5.5,
+     "net60": -0.59,
+     "xgf": 0.18,
+     "xga": 0.23
+    },
+    {
+     "toi": 6.3,
+     "net60": -2.27,
+     "xgf": 0.06,
+     "xga": 0.3
+    },
+    {
+     "toi": 0.0,
+     "net60": null,
+     "xgf": 0.0,
+     "xga": 0.0
+    }
+   ]
+  ]
+ },
+ "DAL": {
+  "F": [
+   {
+    "players": [
+     "M. Rantanen",
+     "S. Steel",
+     "W. Johnston"
+    ],
+    "toi": 68.0,
+    "xgf60": 3.01,
+    "xga60": 2.05,
+    "xgf": 3.41,
+    "xga": 2.32
+   },
+   {
+    "players": [
+     "R. Hintz",
+     "J. Robertson",
+     "A. Hyry"
+    ],
+    "toi": 49.1,
+    "xgf60": 3.04,
+    "xga60": 4.44,
+    "xgf": 2.49,
+    "xga": 3.63
+   },
+   {
+    "players": [
+     "D. Perron",
+     "R. Faksa",
+     "J. Kiviranta"
+    ],
+    "toi": 17.8,
+    "xgf60": 3.71,
+    "xga60": 3.95,
+    "xgf": 1.1,
+    "xga": 1.17
+   },
+   {
+    "players": [
+     "J. Benn",
+     "T. Seguin",
+     "J. Hryckowian"
+    ],
+    "toi": 12.4,
+    "xgf60": 2.2,
+    "xga60": 2.31,
+    "xgf": 0.46,
+    "xga": 0.48
+   }
+  ],
+  "games": 17,
+  "D": [
+   {
+    "players": [
+     "N. Lundkvist",
+     "T. Harley"
+    ],
+    "toi": 173.7,
+    "xgf60": 2.21,
+    "xga60": 1.99,
+    "xgf": 6.39,
+    "xga": 5.77
+   },
+   {
+    "players": [
+     "E. Lindell",
+     "M. Heiskanen"
+    ],
+    "toi": 140.1,
+    "xgf60": 2.28,
+    "xga60": 2.12,
+    "xgf": 5.32,
+    "xga": 4.95
+   },
+   {
+    "players": [
+     "T. Myers",
+     "L. Bichsel"
+    ],
+    "toi": 119.3,
+    "xgf60": 1.86,
+    "xga60": 2.82,
+    "xgf": 3.7,
+    "xga": 5.61
+   }
+  ],
+  "matrix": [
+   [
+    {
+     "toi": 16.0,
+     "net60": 1.54,
+     "xgf": 0.74,
+     "xga": 0.33
+    },
+    {
+     "toi": 15.6,
+     "net60": 3.61,
+     "xgf": 1.4,
+     "xga": 0.47
+    },
+    {
+     "toi": 9.4,
+     "net60": 0.45,
+     "xgf": 0.3,
+     "xga": 0.23
+    }
+   ],
+   [
+    {
+     "toi": 14.2,
+     "net60": -2.74,
+     "xgf": 0.65,
+     "xga": 1.3
+    },
+    {
+     "toi": 7.8,
+     "net60": -1.08,
+     "xgf": 0.16,
+     "xga": 0.29
+    },
+    {
+     "toi": 2.1,
+     "net60": -5.26,
+     "xgf": 0.0,
+     "xga": 0.18
+    }
+   ],
+   [
+    {
+     "toi": 4.5,
+     "net60": 3.8,
+     "xgf": 0.53,
+     "xga": 0.25
+    },
+    {
+     "toi": 2.3,
+     "net60": -0.23,
+     "xgf": 0.0,
+     "xga": 0.01
+    },
+    {
+     "toi": 0.4,
+     "net60": null,
+     "xgf": 0.0,
+     "xga": 0.0
+    }
+   ],
+   [
+    {
+     "toi": 3.8,
+     "net60": 0.71,
+     "xgf": 0.09,
+     "xga": 0.05
+    },
+    {
+     "toi": 1.4,
+     "net60": 2.12,
+     "xgf": 0.14,
+     "xga": 0.1
+    },
+    {
+     "toi": 1.2,
+     "net60": -1.81,
+     "xgf": 0.03,
+     "xga": 0.07
+    }
+   ]
+  ]
+ },
+ "STL": {
+  "F": [
+   {
+    "players": [
+     "R. Thomas",
+     "D. Holloway",
+     "J. Snuggerud"
+    ],
+    "toi": 146.2,
+    "xgf60": 3.01,
+    "xga60": 2.49,
+    "xgf": 7.34,
+    "xga": 6.07
+   },
+   {
+    "players": [
+     "J. Berggren",
+     "C. McMichael",
+     "M. McTavish"
+    ],
+    "toi": 92.6,
+    "xgf60": 2.6,
+    "xga60": 2.76,
+    "xgf": 4.02,
+    "xga": 4.25
+   },
+   {
+    "players": [
+     "R. Johnston",
+     "A. Toropchenko",
+     "P. Suter"
+    ],
+    "toi": 68.3,
+    "xgf60": 2.38,
+    "xga60": 2.86,
+    "xgf": 2.71,
+    "xga": 3.26
+   },
+   {
+    "players": [
+     "P. Buchnevich",
+     "J. Neighbours",
+     "D. Dvorsky"
+    ],
+    "toi": 59.3,
+    "xgf60": 2.29,
+    "xga60": 2.67,
+    "xgf": 2.26,
+    "xga": 2.64
+   }
+  ],
+  "games": 20,
+  "D": [
+   {
+    "players": [
+     "C. Fowler",
+     "B. Carlo"
+    ],
+    "toi": 188.1,
+    "xgf60": 3.08,
+    "xga60": 2.48,
+    "xgf": 9.67,
+    "xga": 7.78
+   },
+   {
+    "players": [
+     "C. Parayko",
+     "J. Barron"
+    ],
+    "toi": 119.2,
+    "xgf60": 2.9,
+    "xga60": 2.65,
+    "xgf": 5.76,
+    "xga": 5.26
+   },
+   {
+    "players": [
+     "P. Broberg",
+     "A. Jiricek"
+    ],
+    "toi": 81.1,
+    "xgf60": 2.91,
+    "xga60": 2.77,
+    "xgf": 3.94,
+    "xga": 3.75
+   }
+  ],
+  "matrix": [
+   [
+    {
+     "toi": 31.4,
+     "net60": -1.2,
+     "xgf": 1.24,
+     "xga": 1.87
+    },
+    {
+     "toi": 16.5,
+     "net60": 4.11,
+     "xgf": 1.25,
+     "xga": 0.12
+    },
+    {
+     "toi": 21.8,
+     "net60": 1.56,
+     "xgf": 1.35,
+     "xga": 0.78
+    }
+   ],
+   [
+    {
+     "toi": 18.9,
+     "net60": 1.5,
+     "xgf": 1.37,
+     "xga": 0.9
+    },
+    {
+     "toi": 9.2,
+     "net60": -0.62,
+     "xgf": 0.08,
+     "xga": 0.18
+    },
+    {
+     "toi": 11.8,
+     "net60": 3.29,
+     "xgf": 1.07,
+     "xga": 0.43
+    }
+   ],
+   [
+    {
+     "toi": 12.8,
+     "net60": 1.98,
+     "xgf": 0.67,
+     "xga": 0.25
+    },
+    {
+     "toi": 14.3,
+     "net60": 0.21,
+     "xgf": 0.51,
+     "xga": 0.46
+    },
+    {
+     "toi": 1.8,
+     "net60": -9.11,
+     "xgf": 0.0,
+     "xga": 0.27
+    }
+   ],
+   [
+    {
+     "toi": 12.1,
+     "net60": -0.1,
+     "xgf": 0.5,
+     "xga": 0.52
+    },
+    {
+     "toi": 7.7,
+     "net60": -1.18,
+     "xgf": 0.28,
+     "xga": 0.43
+    },
+    {
+     "toi": 6.1,
+     "net60": 0.2,
+     "xgf": 0.05,
+     "xga": 0.03
+    }
+   ]
+  ]
+ },
+ "ANA": {
+  "F": [
+   {
+    "players": [
+     "M. Granlund",
+     "C. Gauthier",
+     "B. Sennecke"
+    ],
+    "toi": 63.8,
+    "xgf60": 2.64,
+    "xga60": 3.64,
+    "xgf": 2.81,
+    "xga": 3.86
+   },
+   {
+    "players": [
+     "A. Killorn",
+     "J. Caulfield",
+     "L. Carlsson"
+    ],
+    "toi": 62.0,
+    "xgf60": 3.16,
+    "xga60": 3.63,
+    "xgf": 3.26,
+    "xga": 3.75
+   },
+   {
+    "players": [
+     "N. Nesterenko",
+     "J. Malott",
+     "R. McQueen"
+    ],
+    "toi": 28.0,
+    "xgf60": 3.28,
+    "xga60": 1.28,
+    "xgf": 1.53,
+    "xga": 0.6
+   },
+   {
+    "players": [
+     "S. Colangelo",
+     "N. Myatovic",
+     "T. Washe"
+    ],
+    "toi": 13.6,
+    "xgf60": 0.06,
+    "xga60": 3.59,
+    "xgf": 0.01,
+    "xga": 0.81
+   }
+  ],
+  "games": 21,
+  "D": [
+   {
+    "players": [
+     "D. Helleson",
+     "J. LaCombe"
+    ],
+    "toi": 100.7,
+    "xgf60": 2.12,
+    "xga60": 3.33,
+    "xgf": 3.56,
+    "xga": 5.58
+   },
+   {
+    "players": [
+     "T. Luneau",
+     "P. Mintyukov"
+    ],
+    "toi": 76.3,
+    "xgf60": 3.52,
+    "xga60": 3.73,
+    "xgf": 4.48,
+    "xga": 4.74
+   },
+   {
+    "players": [
+     "T. Hinds",
+     "N. Warren"
+    ],
+    "toi": 40.4,
+    "xgf60": 1.08,
+    "xga60": 2.22,
+    "xgf": 0.73,
+    "xga": 1.49
+   }
+  ],
+  "matrix": [
+   [
+    {
+     "toi": 18.6,
+     "net60": -1.34,
+     "xgf": 0.7,
+     "xga": 1.11
+    },
+    {
+     "toi": 7.9,
+     "net60": 0.17,
+     "xgf": 0.47,
+     "xga": 0.45
+    },
+    {
+     "toi": 0.1,
+     "net60": null,
+     "xgf": 0.0,
+     "xga": 0.0
+    }
+   ],
+   [
+    {
+     "toi": 28.3,
+     "net60": -0.58,
+     "xgf": 1.1,
+     "xga": 1.38
+    },
+    {
+     "toi": 5.3,
+     "net60": -5.86,
+     "xgf": 0.08,
+     "xga": 0.6
+    },
+    {
+     "toi": 0.2,
+     "net60": null,
+     "xgf": 0.0,
+     "xga": 0.0
+    }
+   ],
+   [
+    {
+     "toi": 7.5,
+     "net60": 0.51,
+     "xgf": 0.14,
+     "xga": 0.07
+    },
+    {
+     "toi": 4.3,
+     "net60": -2.91,
+     "xgf": 0.14,
+     "xga": 0.35
+    },
+    {
+     "toi": 0.0,
+     "net60": null,
+     "xgf": 0.0,
+     "xga": 0.0
+    }
+   ],
+   [
+    {
+     "toi": 2.7,
+     "net60": -12.37,
+     "xgf": 0.0,
+     "xga": 0.55
+    },
+    {
+     "toi": 0.7,
+     "net60": null,
+     "xgf": 0.0,
+     "xga": 0.01
+    },
+    {
+     "toi": 0.0,
+     "net60": null,
+     "xgf": 0.0,
+     "xga": 0.0
+    }
+   ]
+  ]
+ },
+ "OTT": {
+  "F": [
+   {
+    "players": [
+     "C. Giroux",
+     "M. Amadio",
+     "R. Greig"
+    ],
+    "toi": 73.4,
+    "xgf60": 3.05,
+    "xga60": 1.07,
+    "xgf": 3.73,
+    "xga": 1.31
+   },
+   {
+    "players": [
+     "F. Zetterlund",
+     "D. Cozens",
+     "T. St\u00fctzle"
+    ],
+    "toi": 52.5,
+    "xgf60": 4.11,
+    "xga60": 1.84,
+    "xgf": 3.6,
+    "xga": 1.61
+   },
+   {
+    "players": [
+     "D. Batherson",
+     "P. Tomasino",
+     "S. Pinto"
+    ],
+    "toi": 41.8,
+    "xgf60": 2.31,
+    "xga60": 2.51,
+    "xgf": 1.61,
+    "xga": 1.75
+   },
+   {
+    "players": [
+     "N. Cousins",
+     "H. Hodgson",
+     "S. Halliday"
+    ],
+    "toi": 22.8,
+    "xgf60": 1.96,
+    "xga60": 1.79,
+    "xgf": 0.74,
+    "xga": 0.68
+   }
+  ],
+  "games": 20,
+  "D": [
+   {
+    "players": [
+     "T. Chabot",
+     "J. Spence"
+    ],
+    "toi": 246.2,
+    "xgf60": 3.3,
+    "xga60": 2.32,
+    "xgf": 13.52,
+    "xga": 9.52
+   },
+   {
+    "players": [
+     "J. Sanderson",
+     "A. Zub"
+    ],
+    "toi": 145.2,
+    "xgf60": 2.07,
+    "xga60": 2.02,
+    "xgf": 5.01,
+    "xga": 4.9
+   },
+   {
+    "players": [
+     "T. Kleven",
+     "N. Matinpalo"
+    ],
+    "toi": 128.2,
+    "xgf60": 3.73,
+    "xga60": 1.81,
+    "xgf": 7.97,
+    "xga": 3.86
+   }
+  ],
+  "matrix": [
+   [
+    {
+     "toi": 13.3,
+     "net60": 3.11,
+     "xgf": 0.75,
+     "xga": 0.06
+    },
+    {
+     "toi": 40.6,
+     "net60": 0.81,
+     "xgf": 1.57,
+     "xga": 1.03
+    },
+    {
+     "toi": 13.4,
+     "net60": 4.79,
+     "xgf": 1.27,
+     "xga": 0.21
+    }
+   ],
+   [
+    {
+     "toi": 18.2,
+     "net60": 2.02,
+     "xgf": 1.54,
+     "xga": 0.93
+    },
+    {
+     "toi": 15.9,
+     "net60": 0.11,
+     "xgf": 0.52,
+     "xga": 0.49
+    },
+    {
+     "toi": 13.3,
+     "net60": 4.49,
+     "xgf": 1.18,
+     "xga": 0.18
+    }
+   ],
+   [
+    {
+     "toi": 17.5,
+     "net60": 1.0,
+     "xgf": 0.88,
+     "xga": 0.59
+    },
+    {
+     "toi": 11.7,
+     "net60": -2.28,
+     "xgf": 0.33,
+     "xga": 0.78
+    },
+    {
+     "toi": 7.6,
+     "net60": 0.25,
+     "xgf": 0.28,
+     "xga": 0.25
+    }
+   ],
+   [
+    {
+     "toi": 6.5,
+     "net60": 3.43,
+     "xgf": 0.39,
+     "xga": 0.02
+    },
+    {
+     "toi": 2.5,
+     "net60": 0.84,
+     "xgf": 0.04,
+     "xga": 0.0
+    },
+    {
+     "toi": 4.6,
+     "net60": 0.94,
+     "xgf": 0.26,
+     "xga": 0.19
+    }
+   ]
+  ]
+ }
+}

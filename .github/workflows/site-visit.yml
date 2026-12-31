@@ -13,6 +13,9 @@ on:
       cert:
         description: Base64 public certificate that locks the screenshots (empty = keep none)
         default: ""
+      also:
+        description: "Extra pages to open besides the sample, space separated (/nfl/games/?id=2026_15_BAL_PIT)"
+        default: ""
 
 permissions:
   contents: write
@@ -40,6 +43,8 @@ jobs:
           npm install -g playwright@1.49.1 >/dev/null
           npx -y playwright@1.49.1 install --with-deps chromium >/dev/null
       - name: Open the pages
+        env:
+          ALSO: ${{ inputs.also }}
         run: NODE_PATH="$(npm root -g)" node site/scripts/visit.cjs dist "$RUNNER_TEMP/seen"
       - name: Locked screenshots to site-visit-output
         if: always() && inputs.cert != ''

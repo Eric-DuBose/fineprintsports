@@ -23,6 +23,7 @@ for (const s of ["nhl", "nfl", "nba"]) {
   for (const x of names(`${s}/teams`)) pages.push(`/${s}/teams/?t=${x}`);
 }
 for (const x of some(names("nhl/players"), 25)) pages.push(`/nhl/players/?id=${x}`);
+for (const u of (process.env.ALSO || "").split(/\s+/)) if (u.startsWith("/") && !pages.includes(u)) pages.push(u);      // pages the sample skips
 
 (async () => {
   await new Promise((ok) => server.listen(PORT, ok));

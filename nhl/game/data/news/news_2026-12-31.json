@@ -1,6 +1,6 @@
 {
  "date": "2026-12-31",
- "fetched_utc": "2026-12-31T16:33:28Z",
+ "fetched_utc": "2026-12-31T22:35:13Z",
  "source": "ESPN injury report; ESPN probable starters; NHL rosters",
  "injuries": [
   {
@@ -77,6 +77,12 @@
   },
   {
    "team": "CGY",
+   "name": "Devin Cooley",
+   "status": "Out",
+   "fantasy": "OUT"
+  },
+  {
+   "team": "CGY",
    "name": "Kevin Bahl",
    "status": "Injured Reserve",
    "fantasy": "IR"
@@ -119,19 +125,13 @@
   },
   {
    "team": "DAL",
-   "name": "Casey DeSmith",
+   "name": "Arttu Hyry",
    "status": "Day-To-Day",
    "fantasy": "Day-To-Day"
   },
   {
    "team": "DAL",
    "name": "Jason Robertson",
-   "status": "Injured Reserve",
-   "fantasy": "IR"
-  },
-  {
-   "team": "DAL",
-   "name": "Tyler Seguin",
    "status": "Injured Reserve",
    "fantasy": "IR"
   },
@@ -214,12 +214,6 @@
    "fantasy": "IR"
   },
   {
-   "team": "LAK",
-   "name": "Darcy Kuemper",
-   "status": "Injured Reserve",
-   "fantasy": "IR"
-  },
-  {
    "team": "MIN",
    "name": "Zach Bogosian",
    "status": "Injured Reserve",
@@ -260,12 +254,6 @@
    "name": "Ross Colton",
    "status": "Day-To-Day",
    "fantasy": "Day-To-Day"
-  },
-  {
-   "team": "NSH",
-   "name": "Mavrik Bourque",
-   "status": "Injured Reserve",
-   "fantasy": "IR"
   },
   {
    "team": "NJD",
@@ -365,12 +353,6 @@
   },
   {
    "team": "PIT",
-   "name": "Samuel Girard",
-   "status": "Injured Reserve",
-   "fantasy": "IR"
-  },
-  {
-   "team": "PIT",
    "name": "Rickard Rakell",
    "status": "Injured Reserve",
    "fantasy": "IR"
@@ -395,6 +377,12 @@
   },
   {
    "team": "SJS",
+   "name": "Yaroslav Askarov",
+   "status": "Injured Reserve",
+   "fantasy": "IR"
+  },
+  {
+   "team": "SJS",
    "name": "Michael Misa",
    "status": "Day-To-Day",
    "fantasy": "Day-To-Day"
@@ -402,12 +390,6 @@
   {
    "team": "SJS",
    "name": "Zack Ostapchuk",
-   "status": "Injured Reserve",
-   "fantasy": "IR"
-  },
-  {
-   "team": "SJS",
-   "name": "Yaroslav Askarov",
    "status": "Injured Reserve",
    "fantasy": "IR"
   },
@@ -431,21 +413,9 @@
   },
   {
    "team": "TBL",
-   "name": "Jake Guentzel",
-   "status": "Day-To-Day",
-   "fantasy": "Day-To-Day"
-  },
-  {
-   "team": "TBL",
    "name": "Brandon Hagel",
-   "status": "Day-To-Day",
-   "fantasy": "Day-To-Day"
-  },
-  {
-   "team": "TBL",
-   "name": "Charle-Edouard D'Astous",
-   "status": "Day-To-Day",
-   "fantasy": "Day-To-Day"
+   "status": "Out",
+   "fantasy": "OUT"
   },
   {
    "team": "TBL",
@@ -576,14 +546,8 @@
   {
    "team": "VGK",
    "name": "Rasmus Andersson",
-   "status": "Day-To-Day",
-   "fantasy": "Day-To-Day"
-  },
-  {
-   "team": "VGK",
-   "name": "Victor Olofsson",
-   "status": "Day-To-Day",
-   "fantasy": "Day-To-Day"
+   "status": "Out",
+   "fantasy": "OUT"
   },
   {
    "team": "VGK",
@@ -765,7 +729,8 @@
    8484234,
    8484768,
    8484860,
-   8484958
+   8484958,
+   8485012
   ],
   "CHI": [
    8474013,
@@ -954,8 +919,7 @@
    8482155,
    8482726,
    8482730,
-   8482922,
-   8484857
+   8482922
   ],
   "MIN": [
    8473422,
@@ -1301,7 +1265,6 @@
    8481592,
    8481624,
    8481719,
-   8481720,
    8482201,
    8482518,
    8482655,
@@ -1416,12 +1379,11 @@
    8479353,
    8479394,
    8479639,
-   8480007,
    8481534,
+   8482125,
    8483553,
    8483890,
-   8484803,
-   8485138
+   8484803
   ],
   "WPG": [
    8476331,
@@ -1479,27 +1441,27 @@
  "goalies": {
   "OTT": {
    "name": "Linus Ullmark",
-   "confirmed": false
+   "confirmed": true
   },
   "PIT": {
    "name": "Arturs Silovs",
-   "confirmed": false
+   "confirmed": true
   },
   "DET": {
    "name": "Michal Postava",
-   "confirmed": false
+   "confirmed": true
   },
   "CAR": {
    "name": "Pyotr Kochetkov",
-   "confirmed": false
+   "confirmed": true
   },
   "TBL": {
    "name": "Andrei Vasilevskiy",
-   "confirmed": false
+   "confirmed": true
   },
   "MTL": {
    "name": "Jacob Fowler",
-   "confirmed": false
+   "confirmed": true
   },
   "CBJ": {
    "name": "Cam Talbot",
@@ -1511,11 +1473,11 @@
   },
   "VGK": {
    "name": "Carter Hart",
-   "confirmed": false
+   "confirmed": true
   },
   "STL": {
-   "name": "Joel Hofer",
-   "confirmed": false
+   "name": "Jordan Binnington",
+   "confirmed": true
   },
   "UTA": {
    "name": "Karel Vejmelka",
@@ -1527,19 +1489,19 @@
   },
   "CGY": {
    "name": "Dustin Wolf",
-   "confirmed": false
+   "confirmed": true
   },
   "WPG": {
    "name": "Stuart Skinner",
-   "confirmed": false
+   "confirmed": true
   },
   "DAL": {
-   "name": "Jake Oettinger",
-   "confirmed": false
+   "name": "Casey DeSmith",
+   "confirmed": true
   },
   "NYR": {
    "name": "Joonas Korpisalo",
-   "confirmed": false
+   "confirmed": true
   }
  },
  "goalies_read": true,
@@ -1568,7 +1530,8 @@
   },
   "CGY": {
    "8482445": "Devin Cooley",
-   "8481692": "Dustin Wolf"
+   "8481692": "Dustin Wolf",
+   "8485012": "Kirill Zarubin"
   },
   "CHI": {
    "8482123": "Drew Commesso",
@@ -1600,7 +1563,6 @@
   },
   "LAK": {
    "8476341": "Anton Forsberg",
-   "8484857": "Carter George",
    "8475311": "Darcy Kuemper"
   },
   "MIN": {

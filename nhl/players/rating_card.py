@@ -54,12 +54,12 @@ def shade(p):
 
 
 def trend(lines, top, f="{:.0f}", grid=(), W=350, HT=222):
-    """lines: [(color, [(season, value)], labels to print below its points in black, or None for its values above them)] from zero to top; the last point, the season being played, is open."""
-    L, R, T, Bt = 26, 28, 34, 34; n = len(lines[0][1]); x = lambda i: L + (W - L - R) * i / (n - 1); y = lambda v: T + (HT - T - Bt) * (top - v) / top
+    """lines: [(color, [(season, value)])] from zero to top; the last point, the season being played, is open."""
+    L, R, T, Bt = 27, 30, 34, 34; n = len(lines[0][1]); x = lambda i: L + (W - L - R) * i / (n - 1); y = lambda v: T + (HT - T - Bt) * (top - v) / top
     s = f'<svg width="{W}" height="{HT}" style="display:block"><line x1="0" x2="{W}" y1="{y(0)}" y2="{y(0)}" stroke="{INK}" stroke-opacity=".45"/>' + "".join(f'<line x1="0" x2="{W}" y1="{y(v)}" y2="{y(v)}" stroke="{INK}" stroke-opacity=".15"/>' for v in grid)
-    for c, pts, lab in lines:
+    for c, pts in lines:
         s += f'<polyline points="{" ".join(f"{x(i):.1f},{y(v):.1f}" for i, (_, v) in enumerate(pts))}" fill="none" stroke="{c}" stroke-width="4" stroke-linejoin="round"/>'
-        for i, (_, v) in enumerate(pts): s += f'<circle cx="{x(i):.1f}" cy="{y(v):.1f}" r="5.5" fill="{"#fff" if i == n - 1 else c}" stroke="{c}" stroke-width="3"/>' + f'<text x="{x(i):.1f}" y="{y(v) + (30 if lab else -13):.1f}" text-anchor="middle" font-size="18" font-weight="800" fill="{INK if lab else c}">{lab[i] if lab else f.format(v)}</text>'
+        for i, (_, v) in enumerate(pts): s += f'<circle cx="{x(i):.1f}" cy="{y(v):.1f}" r="5.5" fill="{"#fff" if i == n - 1 else c}" stroke="{c}" stroke-width="3"/>' + f'<text x="{x(i):.1f}" y="{y(v) - 13:.1f}" text-anchor="middle" font-size="{18 if len(f.format(v)) < 5 else 15.5}" font-weight="800" fill="{c}">{f.format(v)}</text>'
     return s + "".join(f'<text x="{x(i):.1f}" y="{HT - 8}" text-anchor="middle" font-size="16" font-weight="600" fill="{MUTE}">{k}</text>' for i, (k, _) in enumerate(lines[0][1])) + "</svg>"
 
 
@@ -73,10 +73,10 @@ if __name__ == "__main__":
     tile = lambda k, n: f'<div style="{shade(R[k][3])}"><u>{n}</u><b>{R[k][3]}</b>{nth(R[k][1])}</div>' if R[k] else f'<div class="na"><u>{n}</u><b>n/a</b>{D["none"]}</div>'
     line = "".join(f'<div><u>{n}</u><b>{val(k)}</b>{nth(K[k][2])}</div>' for k, n in D["stats"])
     grid = "".join(f"<div><h3>{h}</h3><table>" + "".join(f'<tr><td>{n}</td><td>{val(k)}</td><td><i style="{shade(K[k][1])}">{K[k][1]}</i></td></tr>' for k, n in rows) + "</table></div>" for h, rows in D["skills"])
-    hist = lambda k: [(s, p[k]) for s, p in X["percentiles"]]; worth, paid = [(n, w) for n, w, _ in X["cost"]], [(n, p) for n, _, p in X["cost"]]
+    hist = lambda k: [(s, p[k]) for s, p in X["percentiles"]]; gap = [(n, w - p) for n, w, p in X["cost"]]
     pic = D.get("photo"); art = f'<img class="ph" src="{pathlib.Path(pic).resolve().as_uri()}">' if pic else team_logo("nhl", D["team"], 138, tight=True); print("surplus by season", [round(w - p, 1) for _, w, p in X["cost"]])
     html = f"""<!doctype html><meta charset=utf-8><style>{CSS}body{{background:#FBF9F5}}
-.g{{color:{BLUE}}}.b{{color:{RED}}}.hero{{flex:none;display:flex;height:204px;margin:14px 0 18px;border-radius:10px;overflow:hidden;background:{col};color:#fff}}.art{{width:260px;background:#fff;border:2px solid {col};border-radius:10px 0 0 10px;display:flex;align-items:center;justify-content:center;flex:none}}.ph{{width:100%;height:100%;object-fit:cover;object-position:top}}
+.hero{{flex:none;display:flex;height:204px;margin:14px 0 18px;border-radius:10px;overflow:hidden;background:{col};color:#fff}}.art{{width:260px;background:#fff;border:2px solid {col};border-radius:10px 0 0 10px;display:flex;align-items:center;justify-content:center;flex:none}}.ph{{width:100%;height:100%;object-fit:cover;object-position:top}}
 .who{{flex:1;padding:22px 0 0 32px}}.who h1{{font-size:62px;line-height:.98;white-space:pre-line}}.who p{{font:600 20px/1.3 Inter;margin-top:11px;opacity:.9}}.all{{width:232px;text-align:center;font:600 19px/1.3 Inter;border-left:1px solid #ffffff40;margin:18px 0}}.all b{{display:block;font:800 108px/1 Inter;letter-spacing:-.05em}}.all u{{text-decoration:none;font-weight:700;font-size:20px}}
 h2{{font:800 23px/1.2 Inter;letter-spacing:-.015em;margin-bottom:9px}}h2 span{{font:500 18px/1.2 Inter;letter-spacing:0;color:{MUTE};margin-left:6px}}u{{text-decoration:none;display:block}}
 .tiles{{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:19px}}.tiles div{{padding:10px 4px 11px;border-radius:8px;text-align:center;font:600 18px/1.2 Inter}}.tiles u{{font:700 18px/1.2 Inter;height:44px;display:flex;align-items:center;justify-content:center}}.tiles b{{display:block;font:800 60px/1.08 Inter;letter-spacing:-.04em}}.tiles .na{{background:#EFEBE3;color:{MUTE}}}
@@ -87,6 +87,6 @@ h2{{font:800 23px/1.2 Inter;letter-spacing:-.015em;margin-bottom:9px}}h2 span{{f
 <h2>{D["tiles_title"]}</h2><div class="tiles">{"".join(tile(k, n) for k, n in D["tiles"])}</div>
 <h2>{D["now_title"]}</h2><div class="line">{line}</div>
 <h2>{D["grid_title"]}</h2><div class="grid">{grid}</div>
-<div class="three"><div><h2>Wins above replacement</h2><p>{D["wins_note"]}</p>{trend([(INK, X["wins"], None)], 6, "{:.1f}", (3, 6))}</div><div><h2 style="color:{BLUE}">Offense <em style="color:{INK};font-style:normal;font-weight:500">vs</em> <em style="color:{RED};font-style:normal">defense</em></h2><p>{D["sides_note"]}</p>{trend([(BLUE, hist("off"), None), (RED, hist("def"), None)], 100, grid=(50, 100))}</div>
-<div><h2>Contract surplus, $M</h2><p>{D["cost_note"].format(paid=X["cost"][-1][2])}</p>{trend([(BLUE, worth, None), (RED, paid, [f"{w - p:+.1f}" for _, w, p in X["cost"]])], 24, "{:.1f}")}</div></div></body>"""
+<div class="three"><div><h2>Wins above replacement</h2><p>{D["wins_note"]}</p>{trend([(INK, X["wins"])], 6, "{:.1f}", (3, 6))}</div><div><h2 style="color:{BLUE}">Offense <em style="color:{INK};font-style:normal;font-weight:500">vs</em> <em style="color:{RED};font-style:normal">defense</em></h2><p>{D["sides_note"]}</p>{trend([(BLUE, hist("off")), (RED, hist("def"))], 100, grid=(50, 100))}</div>
+<div><h2>Contract surplus</h2><p>{D["cost_note"].format(worth=X["cost"][-1][1], paid=X["cost"][-1][2])}</p>{trend([(INK, gap)], 14, "${:.1f}M")}</div></div></body>"""
     shoot(html, f"{A.out}/{D['slug']}-rating-card.png")

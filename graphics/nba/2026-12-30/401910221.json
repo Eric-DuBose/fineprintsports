@@ -1,0 +1,131 @@
+{
+ "text": "Raptors 113, Wizards 100\n\nRJ Barrett finished with 35 points.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #WeTheNorth #ForTheDistrict",
+ "alt": "The Fine Print NBA recap: Raptors 113, Wizards 100. Win-chance chart with the biggest swings, a court map of where the points came from, and how often each team wins with average shooting. Toronto's win chance bottomed at 65% when it trailed by 2 with 4:50 left in the first quarter. RJ Barrett scored 35 and Jamal Shead had 10 assists, and Toronto beat Washington 113-100.",
+ "gotn": false,
+ "facts": {
+  "claim_fails": [],
+  "game": "401910221",
+  "date": "2026-12-30",
+  "score": {
+   "TOR": 113,
+   "WSH": 100
+  },
+  "pregame_home": 0.72,
+  "pregame_margin_home": 7,
+  "pregame_injuries": {
+   "TOR": [
+    [
+     "Scottie Barnes",
+     "out",
+     2
+    ],
+    [
+     "Kawhi Leonard",
+     "out",
+     2
+    ],
+    [
+     "Immanuel Quickley",
+     "day-to-day",
+     1
+    ]
+   ],
+   "WSH": []
+  },
+  "low": [
+   0.6453185383137857,
+   "Q1 4:50",
+   -2
+  ],
+  "four_factors": {
+   "efg": 3.736946716791042,
+   "tovr": 3.954676016172083,
+   "orbr": 8.525159131264932,
+   "ftr": -1.989230786323562
+  },
+  "fine_print_margin": {
+   "team": "TOR",
+   "points": 5.0
+  },
+  "luck3": {
+   "TOR": -5.895754153545447,
+   "WSH": -3.0988706699967423
+  },
+  "luckft": {
+   "TOR": 0.43327858031175737,
+   "WSH": -0.46030094151288026
+  },
+  "win": "TOR",
+  "lose": "WSH",
+  "how_rare": {
+   "p_low": "Raptors down 2 with 4:50 left in the first, their biggest deficit.",
+   "p_late": "Raptors up 13 with 5:00 left. Wizards got no closer than 11.",
+   "p_big": "AJ Dybantsa's flagrant free throw with 8:16 left in the second. Raptors: 94% to 87%.",
+   "p_swing": "2 lead changes and 4 ties. Raptors led for 44 of 48 minutes."
+  },
+  "nick": {
+   "TOR": "Raptors",
+   "WSH": "Wizards"
+  },
+  "gotn": false,
+  "records": {
+   "TOR": "14-19",
+   "WSH": "12-22"
+  },
+  "line_scores": {
+   "TOR": "36|28|24|25",
+   "WSH": "26|32|16|26"
+  },
+  "biggest_runs": [
+   "10-0 TOR Q1 4:10 to Q1 2:23",
+   "8-0 WSH Q2 3:37 to Q2 1:35",
+   "6-0 WSH Q1 6:44 to Q1 5:04"
+  ],
+  "cold_spells": {
+   "TOR": [
+    8,
+    "Q3 3:02",
+    "Q3 0:26"
+   ],
+   "WSH": [
+    7,
+    "Q1 4:28",
+    "Q1 2:06"
+   ]
+  },
+  "expected_points": {
+   "TOR": 110.9,
+   "WSH": 105.9
+  },
+  "rarity_top_pct": {
+   "p_low": 88.6,
+   "p_late": 66.2,
+   "p_big": 93.1,
+   "p_swing": 83.7
+  },
+  "deck": "Toronto's win chance bottomed at 65% when it trailed by 2 with 4:50 left in the first quarter. RJ Barrett scored 35 and Jamal Shead had 10 assists, and Toronto beat Washington 113-100.",
+  "kicker": "Raptors led for 44 of 48 minutes"
+ },
+ "headline": "Raptors 113, Wizards 100",
+ "png": "NBA Recap WSH at TOR.png",
+ "built_at": "2026-12-31T03:13:13.678088+00:00",
+ "status": "auto",
+ "cards": [
+  {
+   "png": "cards/401910221_1.png",
+   "alt": "Raptors 113, Wizards 100. Toronto's win chance bottomed at 65% when it trailed by 2 with 4:50 left in the first quarter. RJ Barrett scored 35 and Jamal Shead had 10 assists, and Toronto beat Washington 113-100. Win chance by minute, Raptors low 65%. Deserved to win: 65% Raptors, if both teams shot at average rates. Expected: Raptors by 5. Final: Raptors by 13. Best games: RJ Barrett 35 pts, 5 reb, 6 ast; Alex Sarr 24 pts, 4 reb, 1 ast."
+  },
+  {
+   "png": "cards/401910221_2.png",
+   "alt": "Raptors 113, Wizards 100. Court map of where the points came from. Raptors: at the rim 38, other twos 30, corner threes 0, other threes 24, free throws 21. Wizards: at the rim 22, other twos 24, corner threes 9, other threes 21, free throws 24."
+  },
+  {
+   "png": "cards/401910221_3.png",
+   "alt": "Raptors 113, Wizards 100. The four biggest swings, with the Raptors win chance before and after: Q1 9:53, Trae Young makes a 25-foot three, 77% to 73%; Q1 7:40, Trae Young makes a 30-foot three, 77% to 73%; Q1 3:30, Allen Graves makes a 25-foot three, 72% to 76%; Q2 8:16, AJ Dybantsa makes a free throw flagrant 1 of 3, 94% to 87%."
+  },
+  {
+   "png": "cards/401910221_4.png",
+   "alt": "Raptors 113, Wizards 100. Deserved to win: 65% Raptors, if both teams shot at average rates. Expected: Raptors by 5. Final: Raptors by 13. Expected points: Raptors 111, Wizards 106. 8-point shooting swing to the Raptors, smaller than in 58% of games."
+  }
+ ]
+}

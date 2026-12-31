@@ -1,0 +1,115 @@
+{
+ "text": "Knicks 115, Jazz 111\n\nNew York had only a 21% chance with 1:39 left in the third quarter. Keyonte George finished with 5 turnovers.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #NewYorkForever #TakeNote",
+ "alt": "The Fine Print NBA recap: Knicks 115, Jazz 111. Win-chance chart with the biggest swings, a court map of where the points came from, and how often each team wins with average shooting. New York led for 37 of 48 minutes. Utah got within 1 on Lauri Markkanen's three with 1:14 left. Keyonte George finished with 5 turnovers.",
+ "gotn": false,
+ "facts": {
+  "claim_fails": [],
+  "game": "401910224",
+  "date": "2026-12-30",
+  "score": {
+   "UTAH": 111,
+   "NY": 115
+  },
+  "pregame_home": 0.47,
+  "pregame_margin_home": -1,
+  "pregame_injuries": {
+   "UTAH": [],
+   "NY": []
+  },
+  "low": [
+   0.2124474977996884,
+   "Q3 1:39",
+   7
+  ],
+  "four_factors": {
+   "efg": 3.5606481707544675,
+   "tovr": 4.4497371516977715,
+   "orbr": -2.3589850949111932,
+   "ftr": 0.0
+  },
+  "fine_print_margin": {
+   "team": "UTAH",
+   "points": 0.1
+  },
+  "luck3": {
+   "UTAH": -1.3219663058517135,
+   "NY": -4.372833075608362
+  },
+  "luckft": {
+   "UTAH": 0.6074885841525557,
+   "NY": 1.0205481274018986
+  },
+  "win": "NY",
+  "lose": "UTAH",
+  "how_rare": {
+   "p_low": "Knicks down 7 with 1:39 left in the third, their biggest deficit.",
+   "p_late": "Knicks up 9 with 5:00 left. Jazz got no closer than 1.",
+   "p_big": "Lauri Markkanen's 24‑foot three with 1:14 left in the fourth. Knicks: 85% to 70%.",
+   "p_swing": "8 lead changes and 5 ties. Knicks led for 37 of 48 minutes."
+  },
+  "nick": {
+   "UTAH": "Jazz",
+   "NY": "Knicks"
+  },
+  "gotn": false,
+  "records": {
+   "UTAH": "9-25",
+   "NY": "17-16"
+  },
+  "line_scores": {
+   "UTAH": "29|28|32|22",
+   "NY": "44|23|17|31"
+  },
+  "biggest_runs": [
+   "13-0 NY Q4 8:48 to Q4 5:05",
+   "10-0 UTAH Q3 9:23 to Q3 8:03",
+   "9-0 NY Q1 8:38 to Q1 6:51"
+  ],
+  "cold_spells": {
+   "UTAH": [
+    7,
+    "Q3 0:32",
+    "Q4 10:08"
+   ],
+   "NY": [
+    4,
+    "Q2 10:08",
+    "Q2 7:53"
+   ]
+  },
+  "expected_points": {
+   "UTAH": 107.3,
+   "NY": 107.1
+  },
+  "rarity_top_pct": {
+   "p_low": 29.7,
+   "p_late": 19.6,
+   "p_big": 18.7,
+   "p_swing": 12.4
+  },
+  "deck": "New York led for 37 of 48 minutes. Utah got within 1 on Lauri Markkanen's three with 1:14 left. Keyonte George finished with 5 turnovers.",
+  "kicker": "Keyonte George's 5 turnovers decided it"
+ },
+ "headline": "Knicks 115, Jazz 111",
+ "png": "NBA Recap NY at UTAH.png",
+ "built_at": "2026-12-31T05:05:28.002946+00:00",
+ "status": "auto",
+ "cards": [
+  {
+   "png": "cards/401910224_1.png",
+   "alt": "Knicks 115, Jazz 111. New York led for 37 of 48 minutes. Utah got within 1 on Lauri Markkanen's three with 1:14 left. Keyonte George finished with 5 turnovers. Win chance by minute, Knicks low 21%. Deserved to win: Even A toss-up if both teams shot at average rates. Expected: even. Final: Knicks by 4. Best games: Karl-Anthony Towns 20 pts, 13 reb, 8 ast; Svi Mykhailiuk 23 pts, 6 reb, 3 ast; OG Anunoby 25 pts, 8 reb, 2 ast."
+  },
+  {
+   "png": "cards/401910224_2.png",
+   "alt": "Knicks 115, Jazz 111. Court map of where the points came from. Knicks: at the rim 16, other twos 42, corner threes 6, other threes 27, free throws 24. Jazz: at the rim 16, other twos 20, corner threes 21, other threes 30, free throws 24."
+  },
+  {
+   "png": "cards/401910224_3.png",
+   "alt": "Knicks 115, Jazz 111. The four biggest swings, with the Knicks win chance before and after: Q4 3:18, Josh Hart makes a 25-foot three, 76% to 88%; Q4 1:14, Lauri Markkanen makes a 24-foot three, 85% to 70%; Q4 0:56, Jalen Brunson makes a 16-foot pullup jumper, 70% to 82%; Q4 0:43, Keyonte George out of bounds bad pass turnover, 82% to 93%."
+  },
+  {
+   "png": "cards/401910224_4.png",
+   "alt": "Knicks 115, Jazz 111. Deserved to win: Even A toss-up if both teams shot at average rates. Expected: even. Final: Knicks by 4. Expected points: Knicks 107, Jazz 107. 4-point shooting swing to the Knicks, smaller than in 78% of games."
+  }
+ ]
+}

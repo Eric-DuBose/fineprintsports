@@ -135,6 +135,7 @@ written from it by `python scripts/assets.py readme`, so don't edit the tables b
 | G-115 | NHL trade market card | NHL | on call | NHL Desk Editor | `nhl/trades/card.py` |  |
 | G-116 | NHL player rating card | NHL | on call | NHL Desk Editor | `nhl/players/rating_card.py` |  |
 | G-117 | NBA Team Breakdown | NBA | draft | NBA Desk Editor | project files: nba-content/magic-breakdown-2026-12-29/ |  |
+| G-118 | NHL player rating card, condensed for phones | NHL | on call | NHL Desk Editor | `nhl/players/rating_card.py` |  |
 
 ## Videos
 
@@ -227,6 +228,7 @@ written from it by `python scripts/assets.py readme`, so don't edit the tables b
 | W-015 | App icon and splash screen | All | in development | App Designer | `app/assets/` |  |
 | W-016 | Phone sign-in for X | All | live | Data Engineer | `site/functions/signin/x/` |  |
 | W-017 | NHL Live Game Page | NHL | in development | Webmaster | `site/public/app/nhl-live.js` |  |
+| W-018 | Beta Section | All | in development | Webmaster | `site/src/data/beta.ts` |  |
 
 ## Brand and merch
 

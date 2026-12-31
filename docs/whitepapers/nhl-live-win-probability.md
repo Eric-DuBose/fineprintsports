@@ -70,8 +70,10 @@ the sign of $k^*$. This is v1_eff below.
 **v2 (shipped 2026-12-09).** With $p_0$ the pregame home win chance (model 2, from games before this one, clipped to
 $[0.01, 0.99]$) and $\ell = \operatorname{logit} p_0$:
 
-$$\operatorname{logit} W = \ell\, r + \gamma_1 \frac{D}{u} + \gamma_2 \frac{0.1\,k^*}{u} + \gamma_3 D + \gamma_4 (1 - r)
-+ \gamma_5 k^* + \gamma_6 E_H + \gamma_7 E_A + \gamma_8\, \ell\,(1 - r).$$
+$$
+\operatorname{logit} W = \ell\, r + \gamma_1 \frac{D}{u} + \gamma_2 \frac{0.1\,k^*}{u} + \gamma_3 D + \gamma_4 (1 - r)
++ \gamma_5 k^* + \gamma_6 E_H + \gamma_7 E_A + \gamma_8\, \ell\,(1 - r).
+$$
 
 There is no intercept, and every term but the first is 0 at puck drop (level score, even strength, both goalies in,
 $r = 1$), so $W = p_0$ exactly when the game starts. The weight on the pregame log-odds moves in a straight line from 1

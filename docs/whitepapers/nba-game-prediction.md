@@ -10,8 +10,7 @@ header; `nba/one_number.py` checks each morning that the season sim and the card
 Reviewer's Dec 12 block `inj_retest.py`, `inj_retest_report.py`, `inj_prod_check.py`, `nba/test_availability.py`.
 
 ## Summary
-**Version 3 (Dec 12, 2026, revised the same day after the Model Reviewer's block; waits for Eric's OK before it
-posts).** The team rating becomes a full-strength rating (each past game corrected for the players a team was
+**Version 3 (in use since Dec 12, 2026).** The team rating becomes a full-strength rating (each past game corrected for the players a team was
 missing), and tonight's absences are charged once, valued by each player's Game Score per 48 minutes, with the absent
 player's minutes handed down the depth chart. On 5,278 test games (2022-23 to Dec 10, 2026) it beats the version 2
 card by -0.0056 [-0.0084, -0.0029] in log loss averaged over ten simulated morning reports (each draw alone excludes a
@@ -126,7 +125,7 @@ after 5+ missed games is dated from the Dec 8 and Dec 10 reports): against the s
 +0.0001]. Brier -0.0023 [-0.0035, -0.0011]; margin RMSE 13.85 against 13.92. Baselines (all test): coin 0.6931, home team
 0.6878, plain rating 0.6165, version 2 0.6157, version 3 0.6101; ESPN's closing spread 0.5894 (2022-23 to 2025-26), so
 the model is 0.019 behind it. Calibration by season: slope 0.87, 1.07, 1.04, 1.06, 0.93; intercept +0.03, -0.15,
--0.11, -0.05, -0.22. Item 2 as Eric amended it on Dec 12 (slope interval contains 1, intercept interval contains 0,
+-0.11, -0.05, -0.22. The calibration rule (slope interval contains 1, intercept interval contains 0,
 no 100+ game bin off by more than 5 points) passes 3 of 5 seasons: 2022-23, 2025-26 and 2026-27; 2023-24 fails on the
 intercept (-0.145 [-0.275, -0.014]) and 2024-25 on a bin (-6.6 points, 118 games). Version 2 passes 1 of 5 (2026-27).
 Per draw, 2025-26 passes in 6 of 10 and 2022-23 in 7 of 10. The intercepts beyond +-0.10 (-0.15, -0.11, -0.22) come
@@ -218,7 +217,7 @@ on Dec 9 without posting, the card shows those numbers, the injury notes and the
 ## Limitations
 Version 3 (detail in the review's response section): the production-like test rests on a report simulated from two
 days of real reports (a forward test logs both versions from Dec 13); 2024-25 is worse because the full-strength
-correction credits teams for players they sit on purpose; calibration fails item 2 as written in three test seasons
+correction credits teams for players they sit on purpose; calibration fails that rule as first written in three test seasons
 (one with a noise-aware intercept test), as version 2 does; each input's swing exceeds 10 points (the market moves with
 it one for one); the morning report goes stale (an open-ended Out after 5+ missed games counts 0.86); return dates are
 read from free text, anchored to the first saved report that carries them (the ledger starts Dec 8, so older news is
@@ -267,7 +266,7 @@ python nba/review/workflow_replay.py      # nba-daily's render step, seven scena
 - 2.0 (Dec 9, 2026): the card's own rating replaced by the shared rating (model 13); injuries matched by team and name,
   suspensions out, player values as of the date; `predict.pregame` added so the recap prints the card's number. Approved
   by Eric on the condition that each change beat the old card on held-out games; both did (tables above).
-- 3.0 (Dec 12, 2026, proposed; waits for Eric): availability layer (full-strength rating, report and streak chances,
+- 3.0 (Dec 12, 2026, live): availability layer (full-strength rating, report and streak chances,
   minutes down the depth chart). First pass (plus-minus blend, K 1.3 and 0.9) blocked by the Model Reviewer; revised
   the same day: Game Score value, K_R 0.95 and K_T 0.7 fitted on simulated reports, Out 0.86 after 5+ missed games,
   roster by this season's minutes, report fetched before the season sim, whole points in the notes. The Dec 9 cost

@@ -12,7 +12,7 @@ const POSW = { QB: "quarterbacks", RB: "running backs", WR: "receivers", TE: "ti
 
 export function renderGame(N, P, X) {
   const V = N.page, h = N.home, a = N.away, win = N.win, lose = N.lose, two = [win, lose];
-  const { lg, href, scase, teamFile, led, favTxt, spTxt, atsTxt, mktTxt, weekLabel, id } = X;
+  const { lg, href, scase, teamFile, led, favTxt, weekLabel, id } = X;
   const nc = (t) => N.colors[t] || INK, nn = (t) => N.names[t] || t, opp = (t) => (t === h ? a : h);
   const tn = (t, s) => `<b class="tn" style="color:${nc(t)}">${esc(s ?? nn(t))}</b>`;
   const PL = V.plays, PY = V.players, CR = V.credit;
@@ -22,7 +22,7 @@ export function renderGame(N, P, X) {
   { let last = -1; PL.forEach((p) => { p.T = Math.max(p.t, last + 0.4); last = p.T; }); }   // plays logged at the same second still step one at a time
   const end = Math.max(3600, Math.ceil(PL[PL.length - 1].T) + 2);
   const wv = (p) => (win === h ? p : 1 - p);                                             // from the winner's side
-  const aft = (p) => Math.max(0, Math.min(1, p.wp + (p.wpa || 0)));
+  const aft = (p) => { const v = p.wp + (p.wpa || 0); return p === PL[PL.length - 1] ? Math.max(0, Math.min(1, v)) : Math.max(0.001, Math.min(0.999, v)); };   // never 0 or 100% before the end
   const qn = (p) => (p.q < 5 ? "Q" + p.q : "OT"), when = (p) => `${qn(p)} ${p.clock.replace(/^0(?=\d:)/, "")}`;
   const spot = (t, yl) => (yl == null ? "" : yl === 50 ? "midfield" : `the ${yl > 50 ? `${t} ${100 - yl}` : `${opp(t)} ${yl}`}`);
   const sit = (p) => (p.dn ? `${ord(p.dn)} and ${p.tg === p.yl && p.yl <= 10 ? "goal" : p.tg} at ${spot(p.pos, p.yl)}` : p.ty === "kickoff" ? "Kickoff" : "");
@@ -169,7 +169,7 @@ export function renderGame(N, P, X) {
       ${more("who", `All ${PY.length} players`, `<div class="ctl">${seg("wt", [["all", "Both"], [a, nn(a)], [h, nn(h)]], "all", "Team")} ${seg("wg", [["all", "All"], ...grps.map((g) => [g, g])], "all", "Position")}</div><div id="who"></div><div id="whocard" aria-live="polite"></div>${note(`Win chance here is the whole play. A pass counts for the passer and the target, a defensive stop is split among the men who made it. <a href="/nfl/models/player-credit/">How credit is split</a>.`)}`)}`)}</div>
     ${section("n-verdict", "The Verdict", poss ? "EPA per play. Season rank, arrow: last 4 games." : "Same math as Deserve to win. Points vs. an average team. Season rank, arrow: last 4 games.", `${verdictHTML}${more("units", "Every unit: this game, the season and the last four", `<div class="two"><div>${unitTab}</div><div>${units}</div></div>`)}`)}
     ${section("n-ctx", "This game in each team's season", "Offense and defense EPA per play for every game this season. The big dot is this game.", `<div class="two"><div><h3>${tn(a)}</h3><div class="svgbox" id="cx-a"></div></div><div><h3>${tn(h)}</h3><div class="svgbox" id="cx-h"></div></div></div>`)}
-    ${section("n-said", "What we said before the game", P ? `<a href="${href.preview(id)}">Open the preview</a>` : "", `${led ? `<p class="said">Our pick was <b style="color:${nc(led.pick)}">${esc(nn(led.pick))}</b>, with a Fine Print line of ${favTxt(led.pick, led.line)}${led.score_pick ? ` and a score pick of ${spTxt(led.score_pick)}${led.closing != null ? ` (closing line ${mktTxt(N, led.closing)})` : ""}` : led.market != null ? ` (market ${mktTxt(N, led.market)})` : ""}. ${led.pick === win ? "The pick landed." : `The ${esc(nn(win))} won, so the pick missed.`}${led.ats ? ` Against the spread: ${atsTxt(led.ats)}.` : ""} ${P && P.eric ? `Eric had ${esc(nn(a))} ${P.eric.away}, ${esc(nn(h))} ${P.eric.home}.` : ""}</p>` : `<p class="sub">No pick on record for this game.</p>`}
+    ${section("n-said", led && led.source === "backtest" ? "What the model had" : "What we said before the game", P ? `<a href="${href.preview(id)}">Open the preview</a>` : "", `${X.said(led, N, P, win) || `<p class="sub">No pick on record for this game.</p>`}
       ${N.posted && N.posted.text ? more("posted", "What we posted", `<div class="posted">${esc(N.posted.text)}</div>`) : ""}`)}
     ${note(`<b>EPA</b>: points added vs. an average play. Win chance and Deserve to win are our own models. <a href="/nfl/models/">NFL models</a>. Data: nflverse, FiveThirtyEight, ESPN.`)}`);
 

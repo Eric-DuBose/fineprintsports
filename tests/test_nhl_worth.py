@@ -98,3 +98,27 @@ def test_committed_tests_say_what_the_paper_says():
 
 def test_files_stay_small_and_raw_shifts_stay_out():
     d = list((ROOT / "nhl/worth/data").iterdir()); assert sum(f.stat().st_size for f in d) < 5.5e6 and not any("shifts" in f.name for f in d)
+
+
+def test_quick_shots_read_the_zone_from_the_shooters_side():
+    """parts.quick: 15 seconds or less after the puck was last recorded outside the attacking end. A block is written from the blocker's side, unless a teammate blocked it."""
+    import pandas as pd, parts
+    cases = [(("faceoff", 1, "N", ""), 10, True), (("faceoff", 1, "N", ""), 16, False), (("takeaway", 1, "D", ""), 5, True), (("takeaway", 2, "O", ""), 5, True), (("hit", 1, "O", ""), 5, False), (("giveaway", 2, "D", ""), 5, False),
+             (("blocked-shot", 1, "D", "blocked"), 5, False), (("blocked-shot", 2, "D", "blocked"), 5, True), (("blocked-shot", 1, "O", "teammate-blocked"), 5, False)]
+    ev = pd.DataFrame([r for g, ((t, team, z, why), gap, _) in enumerate(cases) for r in (dict(game_id=g, idx=1, period=1, sec=100, type=t, team_id=team, zone=z, reason=why), dict(game_id=g, idx=2, period=1, sec=100 + gap, type="shot-on-goal", team_id=1, zone="O", reason=""))])
+    assert parts.quick(ev[ev.idx == 2], ev).tolist() == [want for *_, want in cases]
+
+
+def test_the_committed_past_cannot_rate_an_earlier_day():
+    """Dec 31 2026: the rating card's past seasons had read later ones, because the stored sums run through last season."""
+    import pytest, ratings as B
+    was = B.C.base if hasattr(B.C, "base") else None, getattr(B.C, "N", None)
+    B.past.cache_clear(); B.C.N, B.C.base = {"ev": {}}, {"ev": (.5, 0, 0)}
+    try:
+        with pytest.raises(AssertionError, match="load the shifts"): B.past("ev", "2022-09-01", .5)
+    finally: B.C.base, B.C.N = was; B.past.cache_clear()
+
+
+def test_the_card_parts_add_up_to_the_total():
+    import pandas as pd, parts, ratings as B
+    B.load(); on = str((B.C.D.day.max() + pd.Timedelta(days=1)).date()); W = parts.now(on); assert len(W) > 500 and (W[parts.PARTS].sum(axis=1) - W["all"]).abs().max() < 1e-9

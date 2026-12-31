@@ -18,6 +18,14 @@ Format:
 
 ---
 
+## 2026-12-31 · NHL player worth, card parts only (no change to any total)
+- Change: the rating card cuts 5-on-5 value into offense, passing, finishing, defense and transition (nhl/worth/parts.py). Transition is the same regression run on chances 15 seconds or less after the puck was in the neutral zone or the attacking team's own end. Past seasons on the card's offense and defense chart now use only the games played by then; before, the regression behind them had also read later seasons. Hagel's 2021-22 offense printed 95: it is 52 without the later seasons, and 37 once transition is also taken out. The wins and worth charts, the trade page and every public number were not affected. ratings.past() now refuses an earlier day unless the shifts are loaded.
+- Why: Eric's list of parts, Dec 30.
+- Evidence: rated before each of the last five seasons and checked on it, the transition rating cut squared error every time, slope .71 to .97. At 8 seconds the gain was near zero. The parts add to the old total exactly.
+- Model Reviewer, Dec 31: transition passes with limits. It beats zero (88.7 [76.9, 100.8] squared error removed) and beats giving each player a flat 18.5% of his offense and defense by 15.1 [8.2, 21.8]. One player's standard error (0.64 goals a season for forwards, 1.08 widened) is as large as the spread between players (0.52), so the card prints goals and a third, no percentile or rank. Its correlation with the offense tile is .62 for forwards and -.27 for defensemen. Finishing passes for forwards, passing passes with limits. Both are blocked for defensemen (passing weight .0073, standard error about .012; out of sample -3.7 [-7.2, -0.2]), so their card has one box for the two, goals only.
+- Posts affected: none, the card is private.
+- Rolled back if: the slope falls under .5 on 2026-27.
+
 ## 2026-12-30 · Daily model watch: NBA gap flag 8 -> 15 points
 - Change: the watch flags an NBA game when our win chance is 15+ points from the no-vig market, same as the NFL. NHL stays at 8.
 - Why: at 8 the flag fired on more than a third of NBA games, often the same teams, because our team rating and the market weigh last season and roster quality differently. That difference goes to the Jan 2 refinement run.

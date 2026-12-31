@@ -12,8 +12,9 @@ interface Props {
   imageAlt?: string;
   active?: string; // sport slug or "posts" / "about"
   type?: "website" | "article";
+  noindex?: boolean; // keep the page out of search engines
 }
-const { title, description = SITE.description, image = "/og-default.png", imageAlt = SITE.name, active, type = "website" } = Astro.props;
+const { title, description = SITE.description, image = "/og-default.png", imageAlt = SITE.name, active, type = "website", noindex = false } = Astro.props;
 const fullTitle = title ? `${title} · ${SITE.name}` : `${SITE.name} · ${SITE.tagline}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(image, Astro.site);
@@ -45,7 +46,7 @@ const previewDrafts = (raw as { previewDrafts?: boolean }).previewDrafts;
     <meta property="og:image:alt" content={imageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content={SITE.x.handle} />
-    {previewDrafts && <meta name="robots" content="noindex" />}
+    {(previewDrafts || noindex) && <meta name="robots" content="noindex" />}
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -120,6 +121,7 @@ const previewDrafts = (raw as { previewDrafts?: boolean }).previewDrafts;
               <li><a href={`mailto:${SITE.email}`}><Fragment set:html={MAIL_ICON} /> {SITE.email}</a></li>
               <li><a href="/about/">About The Fine Print</a></li>
               <li><a href="/privacy/">Privacy</a></li>
+              <li id="beta-link" hidden><a href="/beta/" rel="nofollow">Beta (private)</a></li>
             </ul>
           </div>
         </div>
@@ -129,5 +131,7 @@ const previewDrafts = (raw as { previewDrafts?: boolean }).previewDrafts;
         </div>
       </div>
     </footer>
+    {/* the beta link shows only at the private address; the page itself is locked on the server (site/lib/beta.js) */}
+    <script is:inline>if (/(^|\.)fineprintsports\.pages\.dev$/.test(location.hostname)) document.getElementById("beta-link").hidden = false;</script>
   </body>
 </html>

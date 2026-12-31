@@ -31,9 +31,10 @@ concurrency:
   group: nhl-daily-data
   cancel-in-progress: false
 
-env:   # a stalled download from GitHub is dropped after 30 seconds and tried again (Dec 27 and 28 2026: two runs hung until their time limit)
+env:   # a stalled download from GitHub is dropped after 2 minutes and tried again (Dec 27 and 28 2026: two runs hung until their time limit;
+# Dec 31: 30 seconds was too short, GitHub can take longer than that to start sending this repo, and every try was cut off)
   GIT_HTTP_LOW_SPEED_LIMIT: "1000"
-  GIT_HTTP_LOW_SPEED_TIME: "30"
+  GIT_HTTP_LOW_SPEED_TIME: "120"
 
 jobs:
   pull:
@@ -59,7 +60,7 @@ jobs:
           git add nhl/game/data/games_*.csv nhl/game/data/lineups_*.csv.gz nhl/game/data/scratches_*.csv.gz nhl/game/data/edge
           for p in data/official data/games_*.csv data/standings_*.csv; do [ -e "$p" ] && git add "$p"; done   # data/official is missing when the check failed
           git commit -m "NHL daily data [skip ci]" || exit 0
-          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
           git push origin "HEAD:${GITHUB_REF_NAME}"
       - name: Stop if the standings did not check out
         if: steps.standings.outcome == 'failure'
@@ -81,5 +82,5 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           git add nhl/game/data/news/news_*.json 2>/dev/null || true
           git commit -m "NHL news [skip ci]" || exit 0
-          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
           git push origin "HEAD:${GITHUB_REF_NAME}"

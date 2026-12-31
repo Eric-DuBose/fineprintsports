@@ -131,7 +131,7 @@ async function gamePage(id) {
   const wl = G.wp, end = G.end;
   const lowW = Math.min(...wl.map((p) => (win === h ? p[1] : 1 - p[1])));
   const RL = G.rarity;
-  const rar = [["Lowest win chance for the winner", pc(lowW), RL.p_low], ["Total swing in win chance", f1(RL.swing) + " games' worth", RL.p_swing], ["Biggest late swing", pc(RL.late), RL.p_late], ["Biggest single play", pc(RL.big), RL.p_big]];
+  const rar = [["Lowest win chance for the winner", pc(lowW), RL.p_low], ["Total swing in win chance", f1(RL.swing) + " games' worth", RL.p_swing], ["Win-chance swings, last 5 minutes", f1(RL.late) + " games' worth", RL.p_late], ["Biggest single play", pc(RL.big), RL.p_big]];
   const qrow = (t) => `<tr><td class="l tm"><span class="tw">${lg(t)}${tn(t, G)}</span></td>${G.lines[t].map((v) => `<td>${v}</td>`).join("")}<td><b>${G.score[t]}</b></td><td>${f1(G.xpts[t].xpts)}</td><td>${f1(100 * G.team[t].efg)}%</td><td>${Math.round(G.team[t].poss)}</td><td>${f1(G.team[t].ortg)}</td></tr>`;
   const FF = [["efg", "Shooting (eFG%)"], ["tovr", "Turnovers"], ["orbr", "Offensive rebounds"], ["ftr", "Free throws"]];
   const ff = FF.map(([k, l]) => { const v = G.ff[win][k]; return `<tr><td class="l">${l}</td><td>${fm(k, G.team[a][k])}</td><td>${fm(k, G.team[h][k])}</td><td style="color:${v >= 0 ? G.ink[win] : G.ink[lose]}"><b>${Math.round(Math.abs(v))}</b> to the ${esc(nm(v >= 0 ? win : lose))}</td></tr>`; }).join("");
@@ -159,7 +159,8 @@ async function gamePage(id) {
   const ser = wl.map(([t, p, hs, as_]) => [t, p, hs, as_]);
   const big = G.moments.slice().sort((x, y) => Math.abs(y.d) - Math.abs(x.d)).slice(0, 5);
   const ticks = [[0, "Q1", 12], [12, "Q2", 24], [24, "Q3", 36], [36, "Q4", 48]]; for (let o = 48; o < end; o += 5) ticks.push([o, "OT", o + 5]);
-  const read = (s, t) => { $("#wpread").innerHTML = `<b>${esc(clock(Math.min(t, end - 0.001)))}</b> · ${esc(nm(a))} ${s[3]}, ${esc(nm(h))} ${s[2]}<br><span style="color:${s[1] >= 0.5 ? ch : ca}">${esc(nm(s[1] >= 0.5 ? h : a))} ${pc(Math.max(s[1], 1 - s[1]))} to win</span>`; };
+  const read = (s0, t) => { const s = [...s0]; if (t < end - 0.001) s[1] = Math.max(0.001, Math.min(0.999, s[1]));   // never 0 or 100% before the end
+    $("#wpread").innerHTML = `<b>${esc(clock(Math.min(t, end - 0.001)))}</b> · ${esc(nm(a))} ${s[3]}, ${esc(nm(h))} ${s[2]}<br><span style="color:${s[1] >= 0.5 ? ch : ca}">${esc(nm(s[1] >= 0.5 ? h : a))} ${pc(Math.max(s[1], 1 - s[1]))} to win</span>`; };
   const W = wpChart($("#wp"), { series: ser, end, ticks, home: nm(h), away: nm(a), ch, ca, marks: big.map((m, i) => ({ t: m.el, p: m.after, n: i + 1, color: G.ink[m.team], label: `<b>${esc(clock(m.el))}</b> ${esc(m.text)}` })), read });
   read(ser[ser.length - 1], end);
   $$("[data-el]").forEach((r) => { const go = () => { W.go(+r.dataset.el); $("#wp").scrollIntoView({ block: "nearest", behavior: "smooth" }); }; r.addEventListener("click", go); r.addEventListener("keydown", (e) => { if (e.key === "Enter") go(); }); });

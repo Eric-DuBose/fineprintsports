@@ -1,6 +1,25 @@
 {
-  "x": "https://x.com/i/status/2138298812468707471",
-  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5viufoid42d",
-  "updated_at": "2026-12-30T15:39:01+00:00",
-  "note": "Restored by hand from run 52781931528, whose record step could not push (unstaged changes in the runner). Blocks a second post at 4:30 PM."
+ "x": "https://x.com/i/status/2138298812468707471",
+ "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5viufoid42d",
+ "updated_at": "2026-12-30T15:39:01+00:00",
+ "note": "Restored by hand from run 52781931528, whose record step could not push (unstaged changes in the runner). Blocks a second post at 4:30 PM.",
+ "signoff": {
+  "editor_in_chief": "signed",
+  "at": "2026-12-30T15:38:56+00:00",
+  "reviews": {
+   "league check": {
+    "verdict": "pass"
+   },
+   "copy editor": {
+    "verdict": "pass"
+   },
+   "copy check": {
+    "verdict": "pass"
+   },
+   "claim check": {
+    "verdict": "pass"
+   }
+  },
+  "source": "copied from the log of run 52781931528, which signed and posted but could not push its record"
+ }
 }

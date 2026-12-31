@@ -1,0 +1,34 @@
+{
+  "x": "https://x.com/i/status/2138494861716111812",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5wufgrzn62v",
+  "updated_at": "2026-12-31T04:38:04.271083+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "\"A 26% chance\" doesn't say a chance of what, and the line leaves out that Phoenix was trailing and came back to win. The new line says both and names the shot that put the Suns ahead for good."
+    ],
+    "before": "Suns 123, 76ers 117\n\nPhoenix had a 26% chance with 58 seconds left.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #SunsUp #MadeForThis",
+    "after": "Suns 123, 76ers 117\n\nThe Suns were down two with 58 seconds left, with a 26% chance to win. Gillespie's 30-footer then put them ahead for good.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #SunsUp #MadeForThis",
+    "model": "claude-sonnet-5-6"
+  },
+  "signoff": {
+    "editor_in_chief": "signed",
+    "at": "2026-12-31T04:37:56+00:00",
+    "reviews": {
+      "league check": {
+        "verdict": "pass",
+        "note": "nba-recap against ESPN's feed"
+      },
+      "copy editor": {
+        "verdict": "fix"
+      },
+      "copy check": {
+        "verdict": "pass"
+      },
+      "claim check": {
+        "verdict": "pass",
+        "note": "{\"game record\": \"ESPN\", \"cut\": [\"Gillespie's 30-footer then put them ahead for good.\"], \"cards left off\": [], \"why\": [], \"went out as\": \"Suns 123, 76ers 117\\n\\nPhoenix had a 26% chance with 58 seconds left.\\n\\nThe Fine Print ⬇️\\n\\n#FinePrintSports #NBA #SunsUp #MadeForThis\"}"
+      }
+    }
+  }
+}

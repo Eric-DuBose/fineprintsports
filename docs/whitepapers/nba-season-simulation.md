@@ -16,14 +16,14 @@ December 8 (paired difference -0.14, 95% interval -0.22 to -0.05) and 5.01 for t
 Ratings without recency decay were tested again after the upgrade and did not clear the bar (below), so the simulation
 keeps the 40-day half-life and stays on the one shared rating.
 
-Version 3 (Dec 12, 2026, proposed; waits for Eric's OK; revised the same day after the Model Reviewer's block): the
+Version 3 (in use since Dec 12, 2026): the
 shared rating becomes a full-strength rating, so each remaining game also gets the card's availability term, with long
 absences carried and short ones fading. On the same 480 team-cuts the revised model scores 4.936 wins MAE against
 4.986 for version 2 (difference -0.049, interval -0.161 to +0.061) and game log loss -0.0013 (-0.0026 to 0.0000):
 level on wins, slightly better per game. The sim now reads the same morning report as the card: nba-daily fetches it
 before `standings.py` runs, and `nba/one_number.py` checks that the two print one number. A slate game missing from
 the schedule is a warning only; if the sim and the card still differ after one re-run of the projection, only the
-tonight card is held and the standings and the day's data commit (Model Reviewer C1, Dec 12).
+tonight card is held and the standings and the day's data commit.
 
 ## What it feeds
 The standings graphic's PROJ column (rounded mean wins and 82 minus that), the footer "the average of 10,000 simulated
@@ -45,9 +45,11 @@ with 13.5 the spread of real margins around the forecast, $n^{\mathrm{eff}}_t$ t
 and 1.5 per 100 for in-season drift. In simulation $k$ every team draws one shock $z_{tk} \sim N(0, s_t^2)$ for the whole
 season, and each remaining game's home margin is
 
-$$M_{gk} = \mu_g + (z_{hk} - z_{ak})\frac{\bar P}{100} + \varepsilon_{gk},\qquad
+$$
+M_{gk} = \mu_g + (z_{hk} - z_{ak})\frac{\bar P}{100} + \varepsilon_{gk},\qquad
 \mu_g = (r_h - r_a + \eta^*)\frac{\bar P}{100} + 2.5\,(b_a - b_h),\qquad
-\varepsilon_{gk} \sim N\!\Big(0,\ 11.5^2 - (s_h^2 + s_a^2)\big(\tfrac{\bar P}{100}\big)^2\Big),$$
+\varepsilon_{gk} \sim N\!\Big(0,\ 11.5^2 - (s_h^2 + s_a^2)\big(\tfrac{\bar P}{100}\big)^2\Big),
+$$
 
 with $b$ = 1 for a team on the second night of a back-to-back (from the schedule and the finals). The noise variance is
 floored at $6^2$, which never binds with these settings (the shock variance of a pair is at most about 50). Averaged over
@@ -193,7 +195,7 @@ python nba/review/inj_sim_check.py         # version 3 (after inj_games.py and i
 - 2.0 (Dec 9, 2026): ratings from the shared rating (model 13: real margin, back-to-back 2.5); game noise set so each
   game's chance equals the card's, Phi(margin / 11.5). Recency decay kept at 40 days after the no-decay test failed the
   acceptance bar. Approved by Eric on the condition that it beat the old simulation on held-out seasons; it did.
-- 3.0 (Dec 12, 2026, proposed; waits for Eric): availability term per remaining game (report return dates, fading
+- 3.0 (Dec 12, 2026, live): availability term per remaining game (report return dates, fading
   streaks), shipped together with models 13 and 14 version 3. Level with version 2 on held-out seasons. `validate()`
   now scores the per-game chance `run()` prints. Revised the same day after the Model Reviewer's block: the report is
   fetched before the sim runs (it used to run without it), return dates counted from the news, K_T 0.7. After the

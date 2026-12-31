@@ -21,9 +21,10 @@ permissions:
   issues: write
   pull-requests: write   # to comment on the standing "Post alerts" pull request, which wakes Claude in the project
   actions: read   # which posting workflows failed
-env:   # a stalled download from GitHub is dropped after 30 seconds and tried again (Dec 27 and 28 2026: two runs hung until their time limit)
+env:   # a stalled download from GitHub is dropped after 2 minutes and tried again (Dec 27 and 28 2026: two runs hung until their time limit;
+# Dec 31: 30 seconds was too short, GitHub can take longer than that to start sending this repo, and every try was cut off)
   GIT_HTTP_LOW_SPEED_LIMIT: "1000"
-  GIT_HTTP_LOW_SPEED_TIME: "30"
+  GIT_HTTP_LOW_SPEED_TIME: "120"
 jobs:
   watch:
     if: github.event_name != 'workflow_run' || !contains(fromJSON('["success", "skipped"]'), github.event.workflow_run.conclusion)
@@ -36,6 +37,7 @@ jobs:
       - uses: actions/checkout@v4
         with:   # the newest main: the run that failed has just saved its hold there
           ref: ${{ github.event_name == 'pull_request' && github.ref || 'main' }}
+          fetch-depth: 100   # when a promo landed (watch.promos)
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"

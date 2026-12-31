@@ -39,8 +39,10 @@ $F$ the expected points of free throws still to come in a trip (0.77 per attempt
 $\mu_0$ the pregame expected home margin the recap prints, from `predict.pregame` (model 13's shared rating with
 back-to-backs, minus model 14's injury costs when the day's report was cached). Then
 
-$$\mu = M + F + c \cdot 0.55\sqrt{\min(t/24, 1)} + \mu_0 \frac{16}{11.5} \tau, \qquad
-W = \Phi\!\left(\frac{\mu}{16\,\tau^{0.45}}\right),$$
+$$
+\mu = M + F + c \cdot 0.55\sqrt{\min(t/24, 1)} + \mu_0 \frac{16}{11.5} \tau, \qquad
+W = \Phi\!\left(\frac{\mu}{16\,\tau^{0.45}}\right),
+$$
 
 and at $t = 0$, $W$ is 1, 0 or 0.5 (tied, overtime to come). Possession is read from play types: a made field goal or a
 turnover gives the ball to the other team, a rebound to the rebounder's team, a free-throw trip to the defense after the

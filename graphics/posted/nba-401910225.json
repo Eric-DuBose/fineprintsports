@@ -1,0 +1,34 @@
+{
+  "x": "https://x.com/i/status/2138509642791829951",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5wxoiogxi2q",
+  "updated_at": "2026-12-31T05:36:50.151880+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "\"26% chance\" doesn't say a chance of what. Added \"to win\" and the 7-point deficit so it reads in one pass."
+    ],
+    "before": "Game of the Night\n\nWarriors 106, Rockets 105\n\nGolden State had a 26% chance with 2:30 left in the third.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #DubNation #AllFire",
+    "after": "Game of the Night\n\nWarriors 106, Rockets 105\n\nGolden State trailed by 7 with 2:30 left in the third and had a 26% chance to win.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #DubNation #AllFire",
+    "model": "claude-sonnet-5-6"
+  },
+  "signoff": {
+    "editor_in_chief": "signed",
+    "at": "2026-12-31T05:36:40+00:00",
+    "reviews": {
+      "league check": {
+        "verdict": "pass",
+        "note": "nba-recap against ESPN's feed"
+      },
+      "copy editor": {
+        "verdict": "fix"
+      },
+      "copy check": {
+        "verdict": "pass"
+      },
+      "claim check": {
+        "verdict": "pass",
+        "note": "{\"game record\": \"ESPN\", \"cut\": [], \"cards left off\": [], \"why\": []}"
+      }
+    }
+  }
+}

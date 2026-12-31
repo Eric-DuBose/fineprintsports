@@ -1,0 +1,35 @@
+{
+  "x": "https://x.com/i/status/2138502043455144341",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5wvyi6puk2c",
+  "updated_at": "2026-12-31T05:06:37.141313+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "\"A 21% chance\" doesn't say a chance of what. Added \"to win\" and the 7-point deficit so the comeback is clear in one read.",
+      "Said that Keyonte George plays for Utah, since a casual fan may not know which team had the turnovers."
+    ],
+    "before": "Knicks 115, Jazz 111\n\nNew York had only a 21% chance with 1:39 left in the third quarter. Keyonte George finished with 5 turnovers.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #NewYorkForever #TakeNote",
+    "after": "Knicks 115, Jazz 111\n\nNew York was down 7 late in the third quarter, with a 21% chance to win. Utah's Keyonte George finished with 5 turnovers.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #NewYorkForever #TakeNote",
+    "model": "claude-sonnet-5-6"
+  },
+  "signoff": {
+    "editor_in_chief": "signed",
+    "at": "2026-12-31T05:06:27+00:00",
+    "reviews": {
+      "league check": {
+        "verdict": "pass",
+        "note": "nba-recap against ESPN's feed"
+      },
+      "copy editor": {
+        "verdict": "fix"
+      },
+      "copy check": {
+        "verdict": "pass"
+      },
+      "claim check": {
+        "verdict": "pass",
+        "note": "{\"game record\": \"ESPN\", \"cut\": [], \"cards left off\": [], \"why\": []}"
+      }
+    }
+  }
+}

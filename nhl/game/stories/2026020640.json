@@ -1,0 +1,52 @@
+{
+ "post": "Seattle outshot Vancouver 29-21 and still lost. Leevi Meriläinen stopped 28 of 29 for Vancouver.",
+ "alt": "Kraken 1, Canucks 3. Win chance for Vancouver after each goal: 66%, 79%, 74%, then 99%. Deserve to Win: Seattle 55.9%, Vancouver 44.1%, with a grid of simulated scores. Rink map of goals and chances, team chances table, every shot in order. Three stars: L. Meriläinen, L. Ohgren, M. Wood. Goalies: Meriläinen 28 of 29 for Vancouver, J. Daccord 18 of 21 for Seattle.",
+ "written_by": "claude-haiku-5-5",
+ "fact_lock": [
+  [
+   "post",
+   "The map shows where both teams got their chances.",
+   "unread: both"
+  ],
+  [
+   "fine_print",
+   "Seattle had the better chances, 3.06 expected goals (xG) to 2.69, and 47 unblocked shot attempts to 29.",
+   "expected goals None no xG kept; no xG kept; unread: 2, 4, 7, 9, shot"
+  ],
+  [
+   "fine_print",
+   "Leevi Meriläinen stopped 28 of 29 shots, 2.1 goals more than expected.",
+   "no goals for Leevi Merilainen; unread: 2, more"
+  ],
+  [
+   "vt",
+   "Replaying every shot at league-average goaltending, Seattle wins 55.9% of the time.",
+   "unread: every, shot, wins"
+  ],
+  [
+   "vt",
+   "Seattle scored once on 29 shots on goal, and Meriläinen stopped 28 of 29, 2.1 goals above expected.",
+   "no goals for Leevi Merilainen; unread: 2, goal"
+  ],
+  [
+   "calls",
+   "55.9% Seattle's Deserve to Win, with Vancouver at 44.1%",
+   "not confirmed"
+  ],
+  [
+   "calls",
+   "3.06 Expected goals for Seattle (xG), to Vancouver's 2.69",
+   "not confirmed"
+  ],
+  [
+   "calls",
+   "+2.1 Goals saved above expected by L. Meriläinen (28 of 29)",
+   "not confirmed"
+  ],
+  [
+   "calls",
+   "99% Vancouver's win chance after Ohgren's goal, 3rd 17:02",
+   "not confirmed"
+  ]
+ ]
+}

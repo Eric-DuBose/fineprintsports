@@ -18,7 +18,7 @@ the old recap rating (paired difference -0.0038, 95% interval -0.0052 to -0.0024
 scores 0.2190 against 0.2203 and 0.2211, a sample too small to separate them (intervals include zero). The betting
 market is still well ahead (0.1942 against about 0.203 on 2025-26).
 
-Version 3 (Dec 12, 2026, proposed; waits for Eric's OK): with `models.AVAILABILITY` on, each past game's margin is first
+Version 3 (in use since Dec 12, 2026): with `models.AVAILABILITY` on, each past game's margin is first
 corrected for the players each team was missing that night, so the rating means "at full strength" and the card charges
 tonight's absences once (model 14 version 3). The rating alone is worse than version 2 (+0.0051 log loss on the test
 seasons) and the pair together is better (-0.0045 [-0.0083, -0.0008] with a simulated morning report); see
@@ -54,8 +54,10 @@ $$f = \max\!\Big(0,\ 1 - \frac{2n/30}{25}\Big), \qquad m_t = f\,\big(0.5\,\mathr
 
 and ratings $r_t$ and the fitted home edge $\eta$ solve
 
-$$\min_{r,\eta} \sum_{g:\ \text{date}_g < d} w_g\,(y_g - \eta - r_{h(g)} + r_{a(g)})^2 + \lambda \sum_t (r_t - m_t)^2 + 0.1\,\eta^2,
-\qquad w_g = 0.5^{(d - \text{date}_g)/40},\quad \lambda = 6f + 8(1-f).$$
+$$
+\min_{r,\eta} \sum_{g:\ \text{date}_g < d} w_g\,(y_g - \eta - r_{h(g)} + r_{a(g)})^2 + \lambda \sum_t (r_t - m_t)^2 + 0.1\,\eta^2,
+\qquad w_g = 0.5^{(d - \text{date}_g)/40},\quad \lambda = 6f + 8(1-f).
+$$
 
 The ratings are centered to mean zero. The home edge used is $\eta^* = \tfrac12 \hat\eta + \tfrac12 \cdot 2.5$ per 100.
 With league pace $\bar P$ (mean possessions per game before $d$; last season's 102.5 on opening night) and $b_t = 1$ for a
@@ -232,5 +234,5 @@ python nba/review/inj_eval.py           # version 3 (after inj_games.py; see rev
 - 2.0 (Dec 9, 2026): replaced by the shared rating (fading prior, real margin, home edge half fixed at 2.5 per 100,
   back-to-back 2.5, scale 11.5), now used by the recap, the card and the simulation. Approved by Eric on the condition that
   it beat the old recap and card ratings on held-out games; it did (tables above).
-- 3.0 (Dec 12, 2026, proposed; waits for Eric): availability correction of each game's margin (`models.AVAILABILITY`,
+- 3.0 (Dec 12, 2026, live): availability correction of each game's margin (`models.AVAILABILITY`,
   K_R 0.95 after the Dec 12 retest; first pass 1.3), shipped together with model 14 version 3. `False` reproduces 2.0 exactly (`common.check_against_repo`).

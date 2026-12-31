@@ -159,7 +159,7 @@ def test_a_hung_download_cannot_stop_posting():
     """Dec 28 2026: a checkout hung for 80 minutes. In a posting job it would have held the one posting lock for GitHub's limit of six hours."""
     for f in alert.WORKFLOWS:
         w = FLOWS[f]
-        assert w["env"]["GIT_HTTP_LOW_SPEED_TIME"] == "30", f
+        assert w["env"]["GIT_HTTP_LOW_SPEED_TIME"] == "120", f   # 30 cut off healthy downloads (Dec 31 2026)
         for name, j in w["jobs"].items(): assert j.get("timeout-minutes", 999) <= 100, (f, name)
         if "post" in w["jobs"]: assert w["jobs"]["post"]["timeout-minutes"] <= 30, f
 

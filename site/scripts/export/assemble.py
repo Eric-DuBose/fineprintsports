@@ -45,6 +45,7 @@ if (N / "season.json").exists():
                      xg={h: round(sum(s["xg"] for s in R["shots"][h]), 2), a: round(sum(s["xg"] for s in R["shots"][a]), 2)}, ink=R["ink"])
         if P:
             x.update(pick_home=P["sim"]["home_win"], ink=P.get("ink") or x.get("ink"))
+            if lg: x["pre_home"] = P["sim"]["home_win"]   # the pick as the preview gave it: one pregame number on every page
         if not lg and d < TODAY and not P:
             continue   # postponed or not in the data
         days.setdefault(d, []).append(x)

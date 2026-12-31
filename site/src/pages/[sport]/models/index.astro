@@ -5,7 +5,7 @@ import "katex/dist/katex.min.css";
 import Sport from "../../../layouts/Sport.astro";
 import { getEntry, render } from "astro:content";
 import { SPORTS, type Sport as S } from "../../../data/sports";
-import { MODELS, TIERS } from "../../../data/models.mjs";
+import { PUBLIC as MODELS, TIERS } from "../../../data/models.mjs";
 
 export function getStaticPaths() {
   return SPORTS.filter((s) => MODELS[s.slug]).map((s) => ({ params: { sport: s.slug }, props: { s } }));
@@ -24,7 +24,6 @@ const tiers = Object.entries(TIERS).map(([k, t]) => ({ k, ...t, items: list.filt
     <nav class="tier-toc" aria-label="On this page">
       {guide && <a href="#overview">Overview</a>}
       {tiers.map((t) => <a href={`#${t.k}`}>{t.name}</a>)}
-      <a href="/methods/changelog/">Changelog</a>
     </nav>
     {tiers.map((t) => (
       <section class="tier" id={t.k}>

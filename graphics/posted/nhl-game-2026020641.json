@@ -1,0 +1,35 @@
+{
+  "x": "https://x.com/i/status/2138512193037492539",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5wyalembs2v",
+  "updated_at": "2026-12-31T05:46:56.331669+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "The story had no hook: it only told the reader to open the graphic. It now leads with the comeback from 2-0 down, Laferriere's two goals and Armia's winner.",
+      "Not a hold: on the shot-timeline card, 'leader's win chance' seems to mean the team favored to win, not the team ahead on the scoreboard. At 1-0 Toronto it shows 53% in the Kings' color. Consider a clearer label."
+    ],
+    "before": "Kings 3, Maple Leafs 2\n\nOpen the graphic to see every shot in order.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #LeafsForever #GoKingsGo",
+    "after": "Kings 3, Maple Leafs 2\n\nAlex Laferriere scored twice as the Kings came back from 2-0 down. Joel Armia got the winner in the third.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #LeafsForever #GoKingsGo",
+    "model": "claude-sonnet-5-6"
+  },
+  "signoff": {
+    "editor_in_chief": "signed",
+    "at": "2026-12-31T05:46:48+00:00",
+    "reviews": {
+      "league check": {
+        "verdict": "pass",
+        "note": "nhl-recap against ESPN's feed"
+      },
+      "copy editor": {
+        "verdict": "fix"
+      },
+      "copy check": {
+        "verdict": "pass"
+      },
+      "claim check": {
+        "verdict": "pass",
+        "note": "{\"game record\": \"ESPN\", \"cut\": [\"Alex Laferriere scored twice as the Kings came back from 2-0 down.\"], \"cards left off\": [], \"why\": [], \"went out as\": \"Kings 3, Maple Leafs 2\\n\\nOpen the graphic to see every shot in order.\\n\\nToday's Fine Print ⬇️\\n#FinePrintSports #NHL #LeafsForever #GoKingsGo\"}"
+      }
+    }
+  }
+}

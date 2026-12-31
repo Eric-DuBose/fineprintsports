@@ -4,13 +4,14 @@
 // test, validation at a glance) and one page per model at /<sport>/models/<slug>/. A model page shows the short
 // public explanation (src/content/methods/<short>.md, when there is one) and then the full technical paper, read
 // straight from docs/whitepapers/<paper>.md at build time, so the paper in the repo stays the single source.
-// Review and validation papers (docs/whitepapers/review/) get pages in the last tier.
+// Review papers (docs/whitepapers/review/) and the changelog are working notes: they stay in the repo and get no page (PUBLIC below),
+// and remarkPapers leaves the working sections (errors found, improvements, how to reproduce, version history) out of each paper.
 //
 // Old /methods/<id>/ URLs redirect to the page that now carries them (see `redirects`).
 
 export const TIERS = {
   core: { name: "The core models", blurb: "The numbers every graphic leans on: shot or play value, win chances before and during a game, and the replay that says who deserved it." },
-  detail: { name: "Game details", blurb: "The smaller measures inside a game page: player ratings, faceoffs, zone time, the four factors, rarity and the checks a recap must pass." },
+  detail: { name: "Game details", blurb: "The smaller measures inside a game page: player ratings, player credit, how rare a game was, and the checks behind a recap." },
   season: { name: "Standings and the slate", blurb: "How the standings, projections, season odds and the Game of the Night are built." },
   review: { name: "Reviews and validation", blurb: "The full audits: every model checked line by line and tested on games it never saw, with the fixes and what is still open." },
 };
@@ -72,9 +73,12 @@ export const MODELS = {
 
 export const SPORTS_WITH_MODELS = Object.keys(MODELS);
 
+/** The models that get a page. */
+export const PUBLIC = Object.fromEntries(Object.entries(MODELS).map(([s, list]) => [s, list.filter((m) => m.tier !== "review")]));
+
 /** Where each docs/whitepapers file is published: paper path (no .md) -> site URL. */
 export const PAPER_URL = Object.fromEntries(
-  Object.entries(MODELS).flatMap(([s, list]) => list.map((m) => [m.paper, `/${s}/models/${m.slug}/`])),
+  Object.entries(PUBLIC).flatMap(([s, list]) => list.map((m) => [m.paper, `/${s}/models/${m.slug}/`])),
 );
 
 /** Old /methods/<id>/ pages -> their new home. */
@@ -96,9 +100,9 @@ export const redirects = {
   "nba-season-simulation": "/nba/models/season-simulation/",
 };
 
-const REPO = "https://github.com/eric-dubose/fineprintsports/blob/main/";
+const WORKING = /^(Errors found|Improvements|How to reproduce|Reproduce|Version history|Review$|Numbers already posted)/;
 
-/** Remark plugin for the papers: link sibling papers to their pages, other repo paths to GitHub, and keep house style (no em or en dashes in prose). */
+/** Remark plugin for the papers: leave out the working sections, link sibling papers to their pages, show other repo paths as plain text, and keep house style (no em or en dashes in prose). */
 export function remarkPapers() {
   return (tree, file) => {
     const p = String(file.path || (file.history && file.history[0]) || "");
@@ -106,6 +110,10 @@ export function remarkPapers() {
     if (!m) return;
     const here = m[1].replace(/^whitepapers\//, "");
     const dir = here.includes("/") ? here.slice(0, here.lastIndexOf("/") + 1) : "";
+    if (!/CHANGELOG/i.test(here)) {
+      let skip = false;
+      tree.children = tree.children.filter((n) => { if (n.type === "heading" && n.depth <= 2) skip = WORKING.test(n.children.map((c) => c.value || "").join("")); return !skip; });
+    }
     const walk = (n) => {
       if (n.type === "link" && n.url && !/^(https?:|mailto:|#)/.test(n.url)) {
         const [u, hash] = n.url.split("#");
@@ -113,8 +121,7 @@ export function remarkPapers() {
         while (/(^|\/)[^/]+\/\.\.\//.test(key)) key = key.replace(/(^|\/)[^/]+\/\.\.\//, "$1");
         key = key.replace(/^\.\.\//, "");
         if (PAPER_URL[key]) n.url = PAPER_URL[key] + (hash ? "#" + hash : "");
-        else if (/CHANGELOG/i.test(u)) n.url = "/methods/changelog/";
-        else n.url = REPO + (u.startsWith("../") ? "docs/" + u.replace(/^(\.\.\/)+/, "") : "docs/whitepapers/" + dir + u);
+        else { n.type = "emphasis"; delete n.url; }
       }
       if (n.type === "text" && n.value) n.value = n.value.replace(/\s*—\s*/g, ", ").replace(/(\d)–(\d)/g, "$1 to $2").replace(/\s*–\s*/g, ", ");
       if (n.children) n.children.forEach(walk);

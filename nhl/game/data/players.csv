@@ -245,7 +245,7 @@ player_id,name,team_id,pos,hand
 8475796,Mark Pysyk,7,D,R
 8475797,Jarred Tinordi,16,D,L
 8475798,Mikael Granlund,24,C,L
-8475799,Nino Niederreiter,52,R,L
+8475799,Nino Niederreiter,18,R,L
 8475809,Scott Wedgewood,21,G,L
 8475810,Bryan Rust,5,R,R
 8475820,Joonas Donskoi,55,R,R
@@ -489,9 +489,9 @@ player_id,name,team_id,pos,hand
 8477476,Artturi Lehkonen,21,L,L
 8477478,William Carrier,12,L,L
 8477479,Tyler Bertuzzi,16,L,L
-8477480,Eric Comrie,52,G,L
+8477480,Eric Comrie,28,G,L
 8477482,Zachary Sanford,16,L,L
-8477484,Spencer Martin,3,G,L
+8477484,Spencer Martin,16,G,L
 8477488,Brett Pesce,1,D,R
 8477492,Nathan MacKinnon,21,C,R
 8477493,Aleksander Barkov,13,C,L
@@ -564,7 +564,7 @@ player_id,name,team_id,pos,hand
 8477986,Brandon Montour,55,D,R
 8477987,Ryan Donato,16,C,L
 8477989,Christian Dvorak,4,C,L
-8477990,Brandon Halverson,14,G,L
+8477990,Brandon Halverson,25,G,L
 8477992,Jonas Johansson,9,G,L
 8477993,Justin Kirkland,20,C,L
 8477996,Juho Lammikko,23,L,L
@@ -804,7 +804,7 @@ player_id,name,team_id,pos,hand
 8479387,Keaton Middleton,21,D,L
 8479388,Riley Stillman,12,D,L
 8479390,Taylor Raddysh,3,R,R
-8479393,Noah Gregor,28,L,L
+8479393,Noah Gregor,52,L,L
 8479394,Carter Hart,54,G,L
 8479395,Dennis Cholowski,1,D,L
 8479398,Samuel Girard,5,D,L
@@ -860,7 +860,7 @@ player_id,name,team_id,pos,hand
 8479597,Chase Priskie,13,D,R
 8479602,Jeremy Davies,7,D,L
 8479619,Michael Carcone,68,L,L
-8479638,Justin Brazeau,5,R,R
+8479638,Justin Brazeau,22,R,R
 8479639,Dylan Coghlan,54,D,R
 8479644,Matt Luff,17,R,R
 8479661,Tanner Jeannot,6,L,L
@@ -1004,7 +1004,7 @@ player_id,name,team_id,pos,hand
 8480426,Charle-Edouard D'Astous,14,D,L
 8480434,Sean Durzi,3,D,R
 8480439,Mac Hollowell,10,D,R
-8480441,Trey Fix-Wolansky,29,R,R
+8480441,Trey Fix-Wolansky,23,R,R
 8480443,Kristian Reichel,52,C,R
 8480448,Parker Kelly,21,C,L
 8480459,Pius Suter,19,C,L
@@ -1238,7 +1238,7 @@ player_id,name,team_id,pos,hand
 8481701,Santeri Hatakka,1,D,L
 8481703,Valtteri Puustinen,5,R,R
 8481704,Juuso Parssinen,3,C,L
-8481707,Erik Portillo,26,G,L
+8481707,Erik Portillo,4,G,L
 8481708,Zac Jones,68,D,L
 8481709,Ilya Konovalov,22,G,L
 8481711,Matias Maccelli,2,L,L
@@ -1270,7 +1270,7 @@ player_id,name,team_id,pos,hand
 8482067,Connor Mackey,16,D,L
 8482070,Mitchell Chaffee,2,R,R
 8482072,Jack Ahcan,18,D,L
-8482073,Braden Schneider,3,D,R
+8482073,Braden Schneider,7,D,R
 8482074,Connor Zary,20,C,L
 8482076,Nico Daws,52,G,L
 8482077,Dylan Holloway,19,L,L
@@ -1435,7 +1435,7 @@ player_id,name,team_id,pos,hand
 8482759,Viljami Marjala,22,L,L
 8482761,Carl Lindbom,54,G,L
 8482762,Simon Edvinsson,17,D,L
-8482763,Fabian Lysell,6,R,R
+8482763,Fabian Lysell,21,R,R
 8482765,Isak Rosen,52,R,L
 8482766,William Stromgren,20,L,L
 8482768,Fedor Svechkov,21,C,L
@@ -1512,6 +1512,7 @@ player_id,name,team_id,pos,hand
 8483452,Hunter Haight,30,C,R
 8483455,Isaac Howard,22,L,L
 8483457,Lane Hutson,8,D,L
+8483459,Dylan James,17,L,L
 8483460,David Jiricek,4,D,R
 8483461,Devin Kaplan,4,R,R
 8483463,Aleksanteri Kaskimaki,19,C,L
@@ -1558,7 +1559,7 @@ player_id,name,team_id,pos,hand
 8483548,Brandon Bussi,12,G,R
 8483549,Lucas Condotta,8,L,L
 8483553,Marc Gatcomb,54,C,R
-8483565,Nick Blankenburg,10,D,R
+8483565,Nick Blankenburg,5,D,R
 8483567,Georgii Merkulov,6,C,L
 8483569,Wyatt Aamodt,21,D,L
 8483570,Ben Meyers,55,C,L
@@ -1570,7 +1571,7 @@ player_id,name,team_id,pos,hand
 8483620,Marcus Bjork,29,D,R
 8483630,Pavol Regenda,24,L,L
 8483641,Anton Levtchi,13,L,L
-8483659,Isaac Poulter,1,G,L
+8483659,Isaac Poulter,52,G,L
 8483668,Nikke Kokko,55,G,L
 8483669,Adam Sykora,3,L,L
 8483675,Kenny Connors,26,C,L
@@ -1646,7 +1647,7 @@ player_id,name,team_id,pos,hand
 8484241,Matthew Wood,55,R,R
 8484242,Brayden Yager,52,C,R
 8484254,Akito Hirose,23,D,L
-8484255,Jason Polin,21,R,R
+8484255,Jason Polin,7,R,R
 8484256,Jake Livingstone,18,D,R
 8484258,Sam Malinski,21,D,R
 8484259,Ondrej Pavel,21,C,L
@@ -1678,6 +1679,7 @@ player_id,name,team_id,pos,hand
 8484421,Eric Pohlkamp,28,D,R
 8484428,Charles Alexis Legault,12,D,R
 8484471,Emmitt Finnie,17,C,L
+8484497,Maros Jedlicka,21,C,L
 8484509,Josh Samanski,22,C,L
 8484529,Connor Clattenburg,22,C,L
 8484620,Tyler Palmer,22,G,L
@@ -1696,11 +1698,13 @@ player_id,name,team_id,pos,hand
 8484800,Berkly Catton,55,C,L
 8484801,Macklin Celebrini,28,C,L
 8484803,Trevor Connelly,54,L,L
+8484805,Ben Danford,10,D,R
 8484806,Sam Dickinson,28,D,L
 8484821,Sam Morton,20,C,L
 8484829,Justin Hryckowian,25,C,L
 8484834,Ben Steeves,1,L,L
 8484839,Harrison Brunicke,5,D,R
+8484857,Carter George,26,G,L
 8484859,Stian Solberg,24,D,L
 8484860,Matvei Gridin,20,R,L
 8484873,Cole Hutson,15,D,L
@@ -1724,6 +1728,7 @@ player_id,name,team_id,pos,hand
 8485105,Nikita Prishchepov,21,C,L
 8485142,Jackson Parsons,9,G,L
 8485251,Kai Uchacz,54,C,R
+8485351,Bill Zonnon,5,R,L
 8485366,Matthew Schaefer,2,D,L
 8485385,Braeden Cootes,23,C,R
 8485388,Victor Eklund,2,R,R
@@ -1743,6 +1748,7 @@ player_id,name,team_id,pos,hand
 8485493,David Tomasek,22,R,R
 8485511,Quinn Hutson,22,R,R
 8485512,Tim Washe,24,C,L
+8485538,Simon Zajicek,6,G,L
 8485545,Michal Postava,17,G,L
 8485554,Dillon Boucher,16,L,L
 8485594,Yegor Borikov,68,R,L
@@ -1757,17 +1763,11 @@ player_id,name,team_id,pos,hand
 8486095,Kyle Chauvette,28,G,L
 8486103,Ivar Stenberg,28,L,L
 8486130,Dylan Hryckowian,25,R,R
+8486136,Joshua Kotai,2,G,R
+8486151,Matthew DiMarsico,21,C,L
 8486161,Owen Michaels,22,R,R
 8486166,Viking Gustafsson-Nyberg,30,D,L
 8486169,Jake Livanavage,5,D,
 8486171,T.J. Hughes,21,R,R
 8486189,Vitali Pinchuk,18,C,L
 8486540,Brett Epp,22,G,L
-8484497,Maros Jedlicka,21,C,L
-8484805,Ben Danford,10,D,R
-8486151,Matthew DiMarsico,21,C,L
-8485351,Bill Zonnon,5,R,L
-8484857,Carter George,26,G,L
-8486136,Joshua Kotai,2,G,R
-8485538,Simon Zajicek,6,G,L
-8483459,Dylan James,17,L,L

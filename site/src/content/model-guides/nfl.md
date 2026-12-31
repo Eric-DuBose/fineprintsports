@@ -74,7 +74,7 @@ Each number comes from the model's paper, where the script that produced it is n
 | Expected points (v2) | 2026, never seen in the fit | next-score log loss 1.2547 | nflverse 1.2609 |
 | FP-WP | 2026, refit without it | Brier 0.1579 | nflverse without the market 0.1713; score and clock 0.1729 |
 | Game picks (ratings) | 1,547 games, 2021 to Week 13 of 2026 | Brier 0.2259, log loss 0.6429, 62.7% right | closing spread 0.2121, 0.6119, 66.8% |
-| Deserve to Win | 2,370 team-season cuts | rest-of-season margin RMSE 6.94 with the real margin | real margin alone 6.97 |
+| Deserve to Win | 2,784 team-season cuts, 2019 to 2026 | rest-of-season margin RMSE 6.565 with the real margin | real margin alone 6.581, about even |
 | Player of the Game | every decided 2026 game | rebuilt pick matched the published one in 192 of 192 | |
 | Recap QC | all 192 decided 2026 games | 191 pass after the December 9 fixes | the gate needs 98% |
 

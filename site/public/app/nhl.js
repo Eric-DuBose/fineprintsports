@@ -504,12 +504,13 @@ async function standings() {
   const SN = await get(S, "season.json");
   const st = { mode: localStorage.getItem("fp-nhl-mode") || "pts", group: "div" };
   const key = () => (st.mode === "pts" ? "pts" : "p321");
-  const sortT = (arr) => [...arr].sort((x, y) => y[key()] - x[key()] || (y[key()] / y.gp) - (x[key()] / x.gp) || y.rw - x.rw);
+  const order = (k) => (x, y) => y[k] - x[k] || y[k] / y.gp - x[k] / x.gp || y.rw - x.rw;   // the one order on this page: points, points percentage, regulation wins
+  const sortT = (arr) => [...arr].sort(order(key()));
   const playoff = (conf, k) => {
     const T = SN.table.filter((r) => r.conference === conf);
     const divs = [...new Set(T.map((r) => r.division))];
-    const top = divs.flatMap((d) => [...T.filter((r) => r.division === d)].sort((x, y) => y[k] - x[k] || y.rw - x.rw).slice(0, 3).map((r) => r.team));
-    const wc = [...T.filter((r) => !top.includes(r.team))].sort((x, y) => y[k] - x[k] || y.rw - x.rw).slice(0, 2).map((r) => r.team);
+    const top = divs.flatMap((d) => [...T.filter((r) => r.division === d)].sort(order(k)).slice(0, 3).map((r) => r.team));
+    const wc = [...T.filter((r) => !top.includes(r.team))].sort(order(k)).slice(0, 2).map((r) => r.team);
     return new Set([...top, ...wc]);
   };
   const draw = () => {
@@ -521,8 +522,8 @@ async function standings() {
       ${flips.length ? `<p class="callout">Under 3-2-1 the playoff field changes. In: ${flips.filter((r) => in3.has(r.team)).map((r) => tn(r.team)).join(", ")}. Out: ${flips.filter((r) => !in3.has(r.team)).map((r) => tn(r.team)).join(", ")}.</p>` : `<p class="callout">Under 3-2-1 the same 16 teams hold playoff spots today.</p>`}
       <div class="ctl">${seg("mode", [["pts", "Official"], ["p321", "3-2-1"]], st.mode, "Points system")} ${seg("group", [["div", "Division"], ["conf", "Conference"], ["lg", "League"]], st.group, "Group")}</div>
       ${groups.map(([name, rows]) => `<section class="blk"><div class="bh"><h2>${esc(name)}</h2></div><div class="stab" data-g="${esc(name)}"></div></section>`).join("")}
-      ${note("Shaded rows: outside a playoff spot under the points system shown. Playoff spots: top three in each division plus two wild cards per conference, ties broken by regulation wins (a simplification of the NHL's full tiebreakers). Deserved wins: the sum of deserve-to-win over every game.")}
-      ${section("s-move", "Who climbs and who slips under 3-2-1", "League rank by official points (left) and by 3-2-1 points (right). Moved teams are in color.", `<div class="two"><div><h3>Eastern</h3><div class="svgbox" id="slE"></div></div><div><h3>Western</h3><div class="svgbox" id="slW"></div></div></div>`)}
+      ${note("Shaded rows: outside a playoff spot under the points system shown. Playoff spots: top three in each division plus two wild cards per conference, ties broken by points percentage, then regulation wins (a simplification of the NHL's full tiebreakers). Deserved wins: the sum of deserve-to-win over every game.")}
+      ${section("s-move", "Who climbs and who slips under 3-2-1", "Conference rank by official points (left) and by 3-2-1 points (right). Moved teams are in color.", `<div class="two"><div><h3>Eastern</h3><div class="svgbox" id="slE"></div></div><div><h3>Western</h3><div class="svgbox" id="slW"></div></div></div>`)}
       ${section("s-luck", "Wins against the play", "Each team's wins and the wins its play deserved (sum of deserve-to-win). Above the line: winning more than the chances suggest.", `<div class="svgbox" id="luck"></div>`)}
       ${section("s-race", "The race by division", "Points after every date this season.", `<div class="two">${["Atlantic", "Metropolitan", "Central", "Pacific"].map((d) => `<div><h3>${d}</h3><div class="svgbox race" data-d="${d}"></div></div>`).join("")}</div>`)}
       ${section("s-up", "Biggest upsets this season", "Winners with the lowest pregame chance (house walk-forward model).", `<div id="ups"></div>`)}`);
@@ -543,7 +544,7 @@ async function standings() {
     });
     for (const [conf, id] of [["Eastern", "#slE"], ["Western", "#slW"]]) {
       const T = SN.table.filter((r) => r.conference === conf);
-      const rO = [...T].sort((x, y) => y.pts - x.pts || y.rw - x.rw).map((r) => r.team), r3 = [...T].sort((x, y) => y.p321 - x.p321 || y.rw - x.rw).map((r) => r.team);
+      const rO = [...T].sort(order("pts")).map((r) => r.team), r3 = [...T].sort(order("p321")).map((r) => r.team);
       slope($(id), { items: T.map((r) => ({ name: r.place, color: inkOf(r.team), a: rO.indexOf(r.team) + 1, b: r3.indexOf(r.team) + 1 })), aLab: "Official", bLab: "3-2-1", n: T.length, label: `${conf} rank, official vs 3-2-1` });
     }
     scatter($("#luck"), { pts: SN.table.map((r) => { const xw = r.xpts / 2; const d = r.w - xw; return { x: xw, y: r.w, team: r.team, color: inkOf(r.team), hl: Math.abs(d) >= 2.5, label: r.place, tip: `<b>${esc(r.place)}</b><br>${r.w} wins, ${f1(xw)} deserved (${sgn(d, 1)})` }; }), xlab: "Wins the play deserved →", ylab: "↑ Actual wins", sport: S, diag: true, label: "Actual wins against deserved wins" });

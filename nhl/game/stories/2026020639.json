@@ -1,0 +1,47 @@
+{
+ "post": "Devon Levi stopped 27 of 28 shots for Edmonton. Open the graphic to see every shot in order.",
+ "alt": "Graphic for Oilers 4, Boston 1. Shows the win chance after every goal, with Boston peaking at 51% with 11:30 left in the first. Deserve to Win gives Edmonton 49.3% and Boston 50.7%, with a grid of simulated scores. Includes a rink map of goals and chances, a table of team chances, every shot in order, three stars and both goalies. Devon Levi made 27 saves on 28 shots, 2.3 goals above expected.",
+ "written_by": "claude-haiku-5-5",
+ "fact_lock": [
+  [
+   "post",
+   "Boston generated more chances at even strength.",
+   "unread: more"
+  ],
+  [
+   "fine_print",
+   "Boston had 3.28 expected goals (xG) to Edmonton's 3.26, and Devon Levi stopped 27 of 28 shots, 2.3 goals above expected.",
+   "expected goals None no xG kept; no goals for Devon Levi; unread: 2"
+  ],
+  [
+   "vt",
+   "Replaying every shot at league-average goaltending, Edmonton wins 49.3% of the time.",
+   "zone time ; also unread: every, shot, wins"
+  ],
+  [
+   "vt",
+   "Levi's 2.3 goals saved above expected is what separated them.",
+   "no goals for Devon Levi; unread: 2, saved"
+  ],
+  [
+   "calls",
+   "28-28 Shots on goal for each team",
+   "not confirmed"
+  ],
+  [
+   "calls",
+   "2.55 Boston 5-on-5 expected goals, to Edmonton's 1.63",
+   "not confirmed"
+  ],
+  [
+   "calls",
+   "+2.3 Goals saved above expected for Devon Levi, on 27 of 28 shots",
+   "not confirmed"
+  ],
+  [
+   "calls",
+   "57% Boston's share of offensive zone time, to Edmonton's 43%",
+   "not confirmed"
+  ]
+ ]
+}

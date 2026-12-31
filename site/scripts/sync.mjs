@@ -106,7 +106,9 @@ for (const date of ls(path.join(G, "nfl")).filter((d) => /^\d{4}-\d{2}-\d{2}$/.t
 // The caption's opening sentence is written as the hook, so it leads on the site too (NFL already
 // leads with the score). `body` is the rest of the caption, so nothing repeats.
 for (const it of items) {
-  const [first, ...rest] = it.summary.split(/(?<!\b(?:St|Mt|Jr|Sr|vs|No|Dr|[A-Z])\.)(?<=[.!?])\s+(?=[A-Z0-9"“])/);
+  // "NHL standings through Dec 29" and "NHL tonight: 5 games, ..." label the graphic; they aren't part of the first sentence.
+  const said = it.sport === "nfl" ? it.summary : it.summary.replace(/^[^\n.!?]{1,70}\n\n(?=\S)/, (l) => (/^N(HL|BA) (standings|tonight|today)/.test(l) ? "" : l));
+  const [first, ...rest] = said.split(/(?<!\b(?:St|Mt|Jr|Sr|vs|No|Dr|[A-Z])\.)(?<=[.!?])\s+(?=[A-Z0-9"“])/);
   if (it.sport !== "nfl" && first && first.length <= 140) {
     it.headline = first;
     it.body = rest.join(" ").replace(/\s*\n\n\s*/g, "\n\n").trim();

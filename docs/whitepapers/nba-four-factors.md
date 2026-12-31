@@ -25,8 +25,10 @@ scores from the sportsdataverse-data GitHub releases.
 ## The model
 For each team in a game, with its opponent's numbers marked $o$:
 
-$$\mathrm{eFG} = \frac{FGM + 0.5\,3PM}{FGA},\quad \mathrm{TOV\%} = \frac{TOV}{FGA + 0.44\,FTA + TOV},\quad
-\mathrm{ORB\%} = \frac{ORB}{ORB + DRB_o},\quad \mathrm{FTR} = \frac{FTM}{FGA}.$$
+$$
+\mathrm{eFG} = \frac{FGM + 0.5\,3PM}{FGA},\quad \mathrm{TOV\%} = \frac{TOV}{FGA + 0.44\,FTA + TOV},\quad
+\mathrm{ORB\%} = \frac{ORB}{ORB + DRB_o},\quad \mathrm{FTR} = \frac{FTM}{FGA}.
+$$
 
 Possessions are the two-team average of $FGA - ORB + TOV + 0.44\,FTA$ (Kubatko, Oliver, Pelton and Rosenbaum, 2007). The
 weights $\beta$ come from an ordinary least-squares fit over the season's games of the home team's net rating on the

@@ -1,0 +1,24 @@
+---
+// Ideas that aren't released. site/functions/beta/_middleware.js keeps this page to signed-in visitors.
+import Base from "../../layouts/Base.astro";
+import { BETA } from "../../data/beta";
+---
+<Base title="Beta" noindex>
+  <article class="prose wrap">
+    <div class="kicker">Beta, not released</div>
+    <h1>Ideas in the works</h1>
+    <p class="dek">Only people signed in to the private site can open this page.</p>
+    <div class="body">
+      {BETA.map((b) => (
+        <section>
+          <h2>{b.title}</h2>
+          <p>{b.sport} · Added {b.added}</p>
+          <p>{b.what}</p>
+          <p><a href={b.work}>Open the first draft</a> (private)</p>
+          <h3>Where it could go</h3>
+          <ul>{b.next.map((n) => <li>{n}</li>)}</ul>
+        </section>
+      ))}
+    </div>
+  </article>
+</Base>

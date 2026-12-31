@@ -1,0 +1,34 @@
+{
+  "x": "https://x.com/i/status/2138477303705272425",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5wqionee22z",
+  "updated_at": "2026-12-31T03:28:18.226143+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "\"Late in the third\" is wrong: the low came with 5:04 left in the quarter, which is midway through. Before: \"late in the third\". After: \"midway through the third\"."
+    ],
+    "before": "Celtics 115, Bulls 100\n\nBoston's lowest win chance in our model was 64%. That came with the Bulls up 2 late in the third.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #DifferentHere #SeeRed",
+    "after": "Celtics 115, Bulls 100\n\nBoston's lowest win chance in our model was 64%. That came with the Bulls up 2 midway through the third.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #DifferentHere #SeeRed",
+    "model": "claude-sonnet-5-6"
+  },
+  "signoff": {
+    "editor_in_chief": "signed",
+    "at": "2026-12-31T03:28:10+00:00",
+    "reviews": {
+      "league check": {
+        "verdict": "pass",
+        "note": "nba-recap against ESPN's feed"
+      },
+      "copy editor": {
+        "verdict": "fix"
+      },
+      "copy check": {
+        "verdict": "pass"
+      },
+      "claim check": {
+        "verdict": "pass",
+        "note": "{\"game record\": \"ESPN\", \"cut\": [], \"cards left off\": [], \"why\": []}"
+      }
+    }
+  }
+}

@@ -28,5 +28,5 @@ jobs:
           git add nhl/holiday/data
           # no skip-ci note here: it would carry into a pull request's merge message and stop what the merge should start
           git commit -m "NHL season shifts" || exit 0
-          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
           git push origin "HEAD:${GITHUB_REF_NAME}"

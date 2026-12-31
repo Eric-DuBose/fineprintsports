@@ -1,0 +1,169 @@
+{
+ "text": "Canucks 3, Kraken 1\n\nSeattle outshot Vancouver 29-21 and still lost. Leevi Meriläinen stopped 28 of 29 for Vancouver.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #SeaKraken #Canucks",
+ "text_bsky": "Canucks 3, Kraken 1\n\nSeattle outshot Vancouver 29-21 and still lost. Leevi Meriläinen stopped 28 of 29 for Vancouver.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #SeaKraken #Canucks",
+ "alt": "The Fine Print NHL recap: Kraken 1, Canucks 3. Vancouver win chance after each goal: 66%, 79%, 74%, 99%. Deserve to Win: Seattle 56%, Vancouver 44%, with a grid of likely scores. A rink map of the goals and chances, team chances against the rest of the season, and every shot in order. Three stars: Leevi Meriläinen, Liam Ohgren, Matthew Wood. Goaltenders: L. Meriläinen 28 of 29, K. Lankinen 0 of 0, J. Daccord 18 of 21.",
+ "game_id": "2026020640",
+ "png": "2026020640.png",
+ "built_at": "2026-12-31T05:10:00.055913+00:00",
+ "facts": {
+  "game_id": 2026020640,
+  "final": "Kraken 1, Canucks 3",
+  "winner": "Vancouver",
+  "loser": "Seattle",
+  "home": "Vancouver",
+  "away": "Seattle",
+  "game_of_the_night": false,
+  "records_after": {
+   "Seattle": "16-15-7, 39 pts",
+   "Vancouver": "9-31-2, 20 pts"
+  },
+  "goals": [
+   {
+    "time": "1st 0:08",
+    "team": "VAN",
+    "scorer": "Drew O'Connor",
+    "tag": ""
+   },
+   {
+    "time": "1st 6:17",
+    "team": "VAN",
+    "scorer": "Brendan Gallagher",
+    "tag": ""
+   },
+   {
+    "time": "2nd 15:47",
+    "team": "SEA",
+    "scorer": "Matthew Wood",
+    "tag": ""
+   },
+   {
+    "time": "3rd 17:02",
+    "team": "VAN",
+    "scorer": "Liam Ohgren",
+    "tag": ""
+   }
+  ],
+  "shots_on_goal": {
+   "Seattle": 29,
+   "Vancouver": 21
+  },
+  "unblocked_shots": {
+   "Seattle": 47,
+   "Vancouver": 29
+  },
+  "xg_no_empty_net": {
+   "Seattle": 3.06,
+   "Vancouver": 2.69
+  },
+  "empty_net_goals": {
+   "Seattle": 0,
+   "Vancouver": 0
+  },
+  "story_on_graphic": {
+   "headline": "The Canucks never trailed and led for 60 minutes",
+   "sentence": "The Kraken had the better chances, 3.06 xG to 2.69, but Leevi Meriläinen stopped 28 of 29 shots."
+  },
+  "xg_5v5": {
+   "Seattle": 2.39,
+   "Vancouver": 2.66
+  },
+  "deserve_to_win_pct": {
+   "Seattle": 55.9,
+   "Vancouver": 44.1
+  },
+  "pregame_win_chance_pct": {
+   "Seattle": 49,
+   "Vancouver": 51
+  },
+  "loser_never_topped_its_pregame_win_chance_pct": 49,
+  "win_chance_after_each_goal_home_pct": [
+   66,
+   79,
+   74,
+   99
+  ],
+  "offensive_zone_time_pct": {
+   "Seattle": 56,
+   "Vancouver": 44
+  },
+  "faceoffs_won": {
+   "Seattle": 23,
+   "Vancouver": 28
+  },
+  "faceoff_impact_win_chance_points_to_away": -0.6,
+  "power_plays_goals": {
+   "Seattle": "3 (0)",
+   "Vancouver": "2 (0)"
+  },
+  "goalies": {
+   "VAN": [
+    {
+     "name": "L. Meriläinen",
+     "saves": 28,
+     "shots": 29,
+     "gsax": 2.06,
+     "pctile_vs_nhl_starts": 92
+    },
+    {
+     "name": "K. Lankinen",
+     "saves": 0,
+     "shots": 0,
+     "gsax": 0.0,
+     "pctile_vs_nhl_starts": null
+    }
+   ],
+   "SEA": [
+    {
+     "name": "J. Daccord",
+     "saves": 18,
+     "shots": 21,
+     "gsax": -0.31,
+     "pctile_vs_nhl_starts": 37
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Leevi Meriläinen",
+    "team": "VAN",
+    "game_score": 2.05,
+    "line": "28 saves on 29 shots, +2.1 goals saved above expected"
+   },
+   {
+    "name": "Liam Ohgren",
+    "team": "VAN",
+    "game_score": 1.34,
+    "line": "1 goal, 1.10 individual xG, 4 shots"
+   },
+   {
+    "name": "Matthew Wood",
+    "team": "SEA",
+    "game_score": 1.08,
+    "line": "1 goal, 0.46 individual xG, 3 shots"
+   }
+  ]
+ },
+ "headline": "Canucks 3, Kraken 1",
+ "pregame_source": "card",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude",
+ "cards": [
+  {
+   "png": "cards/2026020640_1.png",
+   "alt": "Canucks 3, Kraken 1. Deserve to win: Kraken, 56%, with every shot replayed at its chance of going in. Grid of how often each score came up."
+  },
+  {
+   "png": "cards/2026020640_2.png",
+   "alt": "Canucks 3, Kraken 1. Rink map of every goal and big chance. Goals: O'Connor (Canucks), 1st 0:08, 34 feet, 4% chance; Gallagher (Canucks), 1st 6:17, 3 feet, 85% chance; Wood (Kraken), 2nd 15:47, 13 feet, 25% chance; Ohgren (Canucks), 3rd 17:02, 13 feet, 23% chance."
+  },
+  {
+   "png": "cards/2026020640_3.png",
+   "alt": "Canucks 3, Kraken 1. The chances, Kraken then Canucks: xG (5-on-5) 2.39 to 2.66; xG (all) 3.06 to 2.69; Offensive zone 55.6% to 44.4%; Time in the lead 0:00 to 59:52; Best chances 3 to 4; Inner-slot shots 12 to 7; Power-play goals 0 for 3 to 0 for 2; Power-play xG 0.55 to 0.04; xG off faceoffs 0.06 to 0.09; Faceoffs won 23 (45%) to 28 (55%); Faceoff impact −0.6% to +0.6%."
+  },
+  {
+   "png": "cards/2026020640_4.png",
+   "alt": "Canucks 3, Kraken 1. Every unblocked shot in order by period: Kraken 47, Canucks 29, with goals, best chances and power plays marked, and the score and win chance after each goal."
+  }
+ ]
+}

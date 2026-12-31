@@ -1,0 +1,52 @@
+{
+ "post": "Open the graphic to see every shot in order.",
+ "alt": "Final score Los Angeles 3, Toronto 2. Win chance after each goal for Los Angeles: 53%, 33%, 42%, 64%, 92%. Deserve to Win grid: Toronto 63.3%, Los Angeles 36.7%. Also a rink map of goals and chances, a team chances table, every shot in order, three stars and both goalies: Forsberg 29 saves on 31 shots, Bobrovsky 19 on 22.",
+ "written_by": "claude-haiku-5-5",
+ "fact_lock": [
+  [
+   "post",
+   "Alex Laferriere scored twice on three shots, and Toronto outshot Los Angeles 31-22.",
+   "unread: shots, three"
+  ],
+  [
+   "fine_print",
+   "Toronto had the better chances: 3.05 expected goals (xG) to 2.27.",
+   "expected goals None no xG kept; no xG kept"
+  ],
+  [
+   "fine_print",
+   "Alex Laferriere scored twice on three shots for Los Angeles, and that was enough.",
+   "unread: shots, three"
+  ],
+  [
+   "vt",
+   "Replaying every shot at league-average goaltending, Toronto wins 63.3% of the time.",
+   "zone time ; also unread: every, shot, wins"
+  ],
+  [
+   "vt",
+   "Los Angeles scored 3 goals on 2.27 expected, while Toronto scored 2 on 3.05.",
+   "unread: 0, 2, 3, 5, 7"
+  ],
+  [
+   "calls",
+   "79% Toronto's peak win chance, with 5:12 left in the second",
+   "not confirmed"
+  ],
+  [
+   "calls",
+   "31-22 Shots on goal, Toronto over Los Angeles",
+   "not confirmed"
+  ],
+  [
+   "calls",
+   "0.57 Laferriere's expected goals on his 3 shots, for 2 goals",
+   "not confirmed"
+  ],
+  [
+   "calls",
+   "-0.73 Bobrovsky: 19 saves on 22 shots, 0.73 below expected",
+   "not confirmed"
+  ]
+ ]
+}

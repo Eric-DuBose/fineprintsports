@@ -1,0 +1,18 @@
+{
+ "kicker": "Celtics' 11-0 fourth-quarter run settled it",
+ "deck": "Boston led for 41 of 48 minutes. Tatum had 24 points and 10 assists, and Paul George scored 25.",
+ "post": "Boston's lowest win chance in our model was 64%. That came with the Bulls up 2 late in the third.",
+ "written_by": "claude-haiku-5-5",
+ "fact_lock": [
+  [
+   "post",
+   "Boston led for most of the night.",
+   "unread: led, most"
+  ],
+  [
+   "deck",
+   "Our model's lowest Celtics win chance was 64%, with 5:04 left in the third and the Bulls up 2.",
+   "unread: lowest"
+  ]
+ ]
+}

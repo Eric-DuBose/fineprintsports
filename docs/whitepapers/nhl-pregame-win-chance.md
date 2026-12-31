@@ -8,7 +8,7 @@ chance and the live win probability prior (`nhl/game/gamedata.py`). Review: Dece
 2026 (v3, [review/nhl-pregame-v3.md](review/nhl-pregame-v3.md)).
 
 ## Version 3.0 (December 11, 2026)
-Eric's rule: the win chance always accounts for goalies, injuries and scratches, rest and special teams, with xG
+The house rule: the win chance always accounts for goalies, injuries and scratches, rest and special teams, with xG
 driving it. v3 is a standardized L2 logistic regression (C = 0.01, intercept = home ice) on five home-minus-away gaps,
 refit before every game date on every finished game from earlier dates back to 2021-22, inputs computed only from
 games on earlier dates:
@@ -30,12 +30,12 @@ Walk-forward log loss, each game predicted by a model fit only on earlier dates:
 
 Pooled paired gain -0.0053 (95% interval -0.0084 to -0.0020), better in five of six seasons; 2025-26 is worse by
 +0.0041 (interval -0.0025 to +0.0106). No single input cleared the per-season gate on its own, which is why the review
-left the choice to Eric; he chose the five-input model on December 11. Calibration is within 4 points in every decile.
+left it an editorial choice; the five-input model has been in use since December 11. Calibration is within 4 points in every decile.
 Starters for a game not yet played are ESPN's published probable starters (`nhl/game/news.py`, from v3.2, Dec 29), read
 when the number is made; the desk's own `STARTERS` wins when filled. The model never projects a starter. With none
 published, no goalie is named and the input is the average rating of the goalies who started the team's earlier games
 this season, weighted by starts. Against the old projection this shows no accuracy gain (actual starters +0.23
-thousandths [-0.45, +0.90], positive is worse); it ships because the input is a published fact (Eric, Dec 28).
+thousandths [-0.45, +0.90], positive is worse); it ships because the input is a published fact.
 If last night's starter is missing from the lineups file, `slate()` refuses instead of using a stale goalie. Past games that never
 finished (postponements) are dropped before rest and back-to-backs are counted. Lineups are projected as the team's last lineup until the game is played.
 
@@ -53,7 +53,7 @@ points wide) and projected inputs add about 1.6 more, so a decimal claims precis
 ### v3 caveats (Model Reviewer, Dec 12; docs/whitepapers/review/nhl-pregame-v3-reviewer.md)
 - **Not yet better than v2 on unseen games.** Production-like, against v2: 2025-26 +2.70 thousandths [-3.97, +9.48],
   2026-27 -8.06 [-16.42, -0.16], both test seasons -0.31 [-5.94, +5.59]. The development seasons (2022-25) favor v3
-  clearly; the test seasons are a wash. It posts because Eric's rule requires goalies, lineups, rest and special teams.
+  clearly; the test seasons are a wash. It posts because the house rule requires goalies, lineups, rest and special teams.
 - **Overconfident in 2025-26.** Calibration slope 0.77 [0.50, 1.03] on the posted (projected-input) number, 0.73
   [0.48, 0.99] with confirmed inputs; 2026-27 is 1.14 [0.84, 1.52]. Reliability is checked per season, not pooled.
 - **Special teams carries the most weight of the secondary inputs**: up to 0.33-0.37 logit (about 9 points) at its
@@ -66,11 +66,13 @@ points wide) and projected inputs add about 1.6 more, so a decimal claims precis
   playing and a returning star as absent for one game. Skater value is offense only (no shift data). The injury-report
   number is computed and logged but not posted (next section).
 
-### Injuries, lineups and goalies (December 12 review; docs/whitepapers/review/nhl-injuries.md)
-Eric asked how much the model counts current injuries and each missing player. The lineup input is
+### Injuries, lineups and goalies (December 12)
+The lineup input is
 
-$$\text{lu}_t = \sum_{i \in \text{tonight}} v_i - \frac{18}{\sum_j c_j/k} \sum_{j \in \text{last } k \le 10} \frac{c_j}{k} v_j, \qquad
-\text{lu\_gap} = \text{lu}_h - \text{lu}_a,$$
+$$
+\text{lu}_t = \sum_{i \in \text{tonight}} v_i - \frac{18}{\sum_j c_j/k} \sum_{j \in \text{last } k \le 10} \frac{c_j}{k} v_j, \qquad
+\text{lu\_gap} = \text{lu}_h - \text{lu}_a,
+$$
 
 where $c_j$ counts skater $j$'s games in the team's last $k$ lineups and $v$ is the skater's shrunk offense per game
 (individual xG plus half the assists). Its weight is 0.315 logit per unit: about 2.3 points for a one-SD gap, 5.5 to 5.7
@@ -83,7 +85,7 @@ seasons choosing (`nhl/review/injuries_review.py`):
   not projected. On a simulated midday report it cuts lineup misses from 1.03 to 0.90 per team-game and lifts the
   goalie projection from 63-66% to 64-67% right. Log loss: -0.14 [-0.69, +0.44] thousandths on 2022-25, +0.47 [-0.49,
   +1.49] on 2025-27. Computed by `slate()` and logged to `data/models/nhl_pregame_news_shadow.csv`; not posted
-  (`pregame_v3.USE_NEWS = False`) until Eric decides.
+  (`pregame_v3.USE_NEWS = False`).
 - **Skater value from ice time** ($v_i = \beta_{pos}\,\text{TOI}_i$ per game, $\beta$ from the within-team-season
   regression of 5v5 xG differential on the dressed skaters' ice time, earlier seasons only; 2026-27: 0.0079 forwards,
   0.0056 defensemen per minute). Predicts the xG differential change from a lineup change better than offense (+1.74

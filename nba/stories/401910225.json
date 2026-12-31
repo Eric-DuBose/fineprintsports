@@ -1,0 +1,22 @@
+{
+ "deck": "Warriors trailed by 7 with 2:30 left in the third, when their chance was 26%.",
+ "post": "Golden State had a 26% chance with 2:30 left in the third.",
+ "written_by": "claude-haiku-5-5",
+ "fact_lock": [
+  [
+   "post",
+   "Alperen Sengun's last-second layup missed, and the Warriors won by one.",
+   "unread: last, layup, missed, second"
+  ],
+  [
+   "deck",
+   "Alperen Sengun's driving layup missed at 0:04, and the Warriors' chance went from 69% to 89%.",
+   "unread: 0, 4, chance, layup, missed"
+  ],
+  [
+   "kicker",
+   "Sengun missed a layup with 4 seconds left",
+   "unread: 4, layup, missed, seconds; a player with nothing confirmed"
+  ]
+ ]
+}

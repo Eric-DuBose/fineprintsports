@@ -2,7 +2,7 @@
 // The model library across sports. Organized by sport first; each sport's page goes deeper (/<sport>/models/).
 import Base from "../../layouts/Base.astro";
 import { SPORTS } from "../../data/sports";
-import { MODELS, TIERS } from "../../data/models.mjs";
+import { PUBLIC as MODELS, TIERS } from "../../data/models.mjs";
 const sports = SPORTS.filter((s) => MODELS[s.slug]);
 ---
 <Base title="Models" description="How every Fine Print model works, organized by sport: the math, the data, and how well it holds up." active="methods">
@@ -11,7 +11,7 @@ const sports = SPORTS.filter((s) => MODELS[s.slug]);
       <div><div class="kicker">Show your work</div><h1>Models</h1>
       <p>Every number on The Fine Print that does not come straight from a box score comes from a model we can explain.
       Pick a sport. Each one opens with how its numbers fit together, the notation and how we test, then every model
-      from the core ones down to the full audits.</p></div>
+      from the core ones down to the season odds.</p></div>
     </header>
     {sports.map((s) => (
       <section class="sport-models" style={`--accent:${s.accent}`}>
@@ -22,9 +22,7 @@ const sports = SPORTS.filter((s) => MODELS[s.slug]);
             <p class="tier-line"><b>{t.name}:</b> {items.map((m, i) => <>{i > 0 && " · "}<a href={`/${s.slug}/models/${m.slug}/`}>{m.title}</a></>)}</p>
           );
         })}
-        <p class="tier-line"><a href={`/${s.slug}/models/#review`}>Reviews and validation</a></p>
       </section>
     ))}
-    <p class="tier-line" style="margin-top:28px"><a href="/methods/changelog/">The model changelog</a>: every change to a published model, with the test that justified it.</p>
   </div>
 </Base>

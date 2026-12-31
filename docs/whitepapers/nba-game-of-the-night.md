@@ -31,8 +31,10 @@ $\mathcal{S}^{\pm}_t$ the set of seeds team $t$ can hold after a win or a loss t
 
 $$Q = 40\left(1 - \frac{r_A + r_H}{2(n-1)}\right), \qquad C = 30\max\left(0, 1 - \frac{|\hat m|}{10}\right),$$
 
-$$\text{swing} = \sum_{t \in \{A,H\}} \left(\max \mathcal{S}^-_t - \min \mathcal{S}^+_t\right), \qquad
-\text{lines} = \#\{(t, \ell) : \ell \in \{1, 6, 10\},\ \min \mathcal{S}^+_t \le \ell < \max \mathcal{S}^-_t\},$$
+$$
+\text{swing} = \sum_{t \in \{A,H\}} \left(\max \mathcal{S}^-_t - \min \mathcal{S}^+_t\right), \qquad
+\text{lines} = \#\{(t, \ell) : \ell \in \{1, 6, 10\},\ \min \mathcal{S}^+_t \le \ell < \max \mathcal{S}^-_t\},
+$$
 
 $$S = \min(20,\ 1.5\min(\text{swing}, 6) + 4\,\text{lines}), \qquad F = \min(10,\ 5\cdot\#\{\text{teams on a win streak of 4+}\}),$$
 

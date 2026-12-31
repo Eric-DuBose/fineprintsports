@@ -1,0 +1,18 @@
+{
+ "kicker": "Three 9-0 Detroit runs decided it",
+ "deck": "Detroit led for 39 of 48 minutes and beat New Orleans 115-97 without Cade Cunningham. Daniss Jenkins's 25-foot three with 10:59 left in the third moved the Pistons' win chance from 61% to 67%.",
+ "post": "The Pistons led for 39 of 48 minutes. The Pistons led by as many as 23.",
+ "written_by": "claude-haiku-5-5",
+ "fact_lock": [
+  [
+   "post",
+   "Detroit led by 20 with 5:00 left, and New Orleans never got closer than 18.",
+   "unread: 1, 8, never"
+  ],
+  [
+   "post",
+   "Daniss Jenkins hit the three that started it.",
+   "unread: three; a player with nothing confirmed"
+  ]
+ ]
+}

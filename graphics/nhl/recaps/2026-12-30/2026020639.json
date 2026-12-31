@@ -1,0 +1,172 @@
+{
+ "text": "Game of the Night: Oilers 4, Bruins 1\n\nDevon Levi stopped 27 of 28 shots for Edmonton. Open the graphic to see every shot in order.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #LetsGoOilers #NHLBruins",
+ "text_bsky": "Game of the Night: Oilers 4, Bruins 1\n\nDevon Levi stopped 27 of 28 shots for Edmonton. Open the graphic to see every shot in order.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #LetsGoOilers #NHLBruins",
+ "alt": "The Fine Print NHL recap: Oilers 4, Bruins 1. Boston win chance after each goal: 36%, 51%, 35%, 6%, 1%. Deserve to Win: Edmonton 49%, Boston 51%, with a grid of likely scores. A rink map of the goals and chances, team chances against the rest of the season, and every shot in order. Three stars: Evan Bouchard, Devon Levi, Connor McDavid. Goaltenders: M. DiPietro 24 of 27, D. Levi 27 of 28.",
+ "game_id": "2026020639",
+ "png": "2026020639.png",
+ "built_at": "2026-12-31T03:33:10.193290+00:00",
+ "facts": {
+  "game_id": 2026020639,
+  "final": "Oilers 4, Bruins 1",
+  "winner": "Edmonton",
+  "loser": "Boston",
+  "home": "Boston",
+  "away": "Edmonton",
+  "game_of_the_night": true,
+  "records_after": {
+   "Edmonton": "29-9-4, 62 pts",
+   "Boston": "21-18-1, 43 pts"
+  },
+  "goals": [
+   {
+    "time": "1st 3:24",
+    "team": "EDM",
+    "scorer": "Evan Bouchard",
+    "tag": "(PP)"
+   },
+   {
+    "time": "1st 8:05",
+    "team": "BOS",
+    "scorer": "Tanner Jeannot",
+    "tag": ""
+   },
+   {
+    "time": "1st 8:59",
+    "team": "EDM",
+    "scorer": "Justin Brazeau",
+    "tag": "(PP)"
+   },
+   {
+    "time": "3rd 8:29",
+    "team": "EDM",
+    "scorer": "Colton Dach",
+    "tag": ""
+   },
+   {
+    "time": "3rd 17:23",
+    "team": "EDM",
+    "scorer": "Vasily Podkolzin",
+    "tag": "(EN)"
+   }
+  ],
+  "shots_on_goal": {
+   "Edmonton": 28,
+   "Boston": 28
+  },
+  "unblocked_shots": {
+   "Edmonton": 41,
+   "Boston": 46
+  },
+  "xg_no_empty_net": {
+   "Edmonton": 3.26,
+   "Boston": 3.28
+  },
+  "empty_net_goals": {
+   "Edmonton": 1,
+   "Boston": 0
+  },
+  "story_on_graphic": {
+   "headline": "The Oilers never trailed and led for 56 minutes",
+   "sentence": "The chances were nearly even, 3.28 xG to 3.26, and Devon Levi stopped 27 of 28 shots."
+  },
+  "xg_5v5": {
+   "Edmonton": 1.63,
+   "Boston": 2.55
+  },
+  "deserve_to_win_pct": {
+   "Edmonton": 49.3,
+   "Boston": 50.7
+  },
+  "pregame_win_chance_pct": {
+   "Edmonton": 49,
+   "Boston": 51
+  },
+  "loser_peak_win_chance": {
+   "pct": 51,
+   "when": "11:30 left in the first"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   36,
+   51,
+   35,
+   6,
+   1
+  ],
+  "offensive_zone_time_pct": {
+   "Edmonton": 43,
+   "Boston": 57
+  },
+  "faceoffs_won": {
+   "Edmonton": 31,
+   "Boston": 28
+  },
+  "faceoff_impact_win_chance_points_to_away": -4.5,
+  "power_plays_goals": {
+   "Edmonton": "4 (2)",
+   "Boston": "3 (0)"
+  },
+  "goalies": {
+   "BOS": [
+    {
+     "name": "M. DiPietro",
+     "saves": 24,
+     "shots": 27,
+     "gsax": 0.26,
+     "pctile_vs_nhl_starts": 53
+    }
+   ],
+   "EDM": [
+    {
+     "name": "D. Levi",
+     "saves": 27,
+     "shots": 28,
+     "gsax": 2.28,
+     "pctile_vs_nhl_starts": 95
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Evan Bouchard",
+    "team": "EDM",
+    "game_score": 2.08,
+    "line": "1 goal, 1 assist, 0.18 individual xG, 5 shots"
+   },
+   {
+    "name": "Devon Levi",
+    "team": "EDM",
+    "game_score": 1.95,
+    "line": "27 saves on 28 shots, +2.3 goals saved above expected"
+   },
+   {
+    "name": "Connor McDavid",
+    "team": "EDM",
+    "game_score": 1.63,
+    "line": "2 assists, 0.74 individual xG, 4 shots"
+   }
+  ]
+ },
+ "headline": "Game of the Night: Oilers 4, Bruins 1",
+ "pregame_source": "card",
+ "gotn": true,
+ "status": "auto",
+ "copy": "claude",
+ "cards": [
+  {
+   "png": "cards/2026020639_1.png",
+   "alt": "Oilers 4, Bruins 1. Deserve to win: Bruins, 51%, with every shot replayed at its chance of going in. Grid of how often each score came up."
+  },
+  {
+   "png": "cards/2026020639_2.png",
+   "alt": "Oilers 4, Bruins 1. Rink map of every goal and big chance. Goals: Bouchard (PP) (Oilers), 1st 3:24, 58 feet, 3% chance; Jeannot (Bruins), 1st 8:05, 16 feet, 7% chance; Brazeau (PP) (Oilers), 1st 8:59, 10 feet, 10% chance; Dach (Oilers), 3rd 8:29, 26 feet, 12% chance; Podkolzin (EN) (Oilers), 3rd 17:23, 187 feet, 41% chance."
+  },
+  {
+   "png": "cards/2026020639_3.png",
+   "alt": "Oilers 4, Bruins 1. The chances, Oilers then Bruins: xG (5-on-5) 1.63 to 2.55; xG (all) 3.26 to 3.28; Offensive zone 42.6% to 57.4%; Time in the lead 55:42 to 0:00; Best chances 5 to 5; Inner-slot shots 15 to 12; Power-play goals 2 for 4 to 0 for 3; Power-play xG 0.96 to 0.55; xG off faceoffs 0.21 to 0.47; Faceoffs won 31 (53%) to 28 (47%); Faceoff impact −4.5% to +4.5%."
+  },
+  {
+   "png": "cards/2026020639_4.png",
+   "alt": "Oilers 4, Bruins 1. Every unblocked shot in order by period: Oilers 41, Bruins 46, with goals, best chances and power plays marked, and the score and win chance after each goal."
+  }
+ ]
+}

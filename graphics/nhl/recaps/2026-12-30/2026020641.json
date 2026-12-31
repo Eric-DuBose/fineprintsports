@@ -1,0 +1,172 @@
+{
+ "text": "Kings 3, Maple Leafs 2\n\nOpen the graphic to see every shot in order.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #LeafsForever #GoKingsGo",
+ "text_bsky": "Kings 3, Maple Leafs 2\n\nOpen the graphic to see every shot in order.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #LeafsForever #GoKingsGo",
+ "alt": "The Fine Print NHL recap: Maple Leafs 2, Kings 3. Los Angeles win chance after each goal: 53%, 33%, 42%, 64%, 92%. Deserve to Win: Toronto 63%, Los Angeles 37%, with a grid of likely scores. A rink map of the goals and chances, team chances against the rest of the season, and every shot in order. Three stars: Alex Laferriere, Anton Forsberg, Artemi Panarin. Goaltenders: A. Forsberg 29 of 31, S. Bobrovsky 19 of 22.",
+ "game_id": "2026020641",
+ "png": "2026020641.png",
+ "built_at": "2026-12-31T05:45:34.410927+00:00",
+ "facts": {
+  "game_id": 2026020641,
+  "final": "Maple Leafs 2, Kings 3",
+  "winner": "Los Angeles",
+  "loser": "Toronto",
+  "home": "Los Angeles",
+  "away": "Toronto",
+  "game_of_the_night": false,
+  "records_after": {
+   "Toronto": "13-22-7, 33 pts",
+   "Los Angeles": "18-17-3, 39 pts"
+  },
+  "goals": [
+   {
+    "time": "1st 12:20",
+    "team": "TOR",
+    "scorer": "Jack Roslovic",
+    "tag": ""
+   },
+   {
+    "time": "1st 18:30",
+    "team": "TOR",
+    "scorer": "John Tavares",
+    "tag": ""
+   },
+   {
+    "time": "2nd 14:50",
+    "team": "LAK",
+    "scorer": "Alex Laferriere",
+    "tag": ""
+   },
+   {
+    "time": "3rd 4:23",
+    "team": "LAK",
+    "scorer": "Alex Laferriere",
+    "tag": ""
+   },
+   {
+    "time": "3rd 14:11",
+    "team": "LAK",
+    "scorer": "Joel Armia",
+    "tag": ""
+   }
+  ],
+  "shots_on_goal": {
+   "Toronto": 31,
+   "Los Angeles": 22
+  },
+  "unblocked_shots": {
+   "Toronto": 47,
+   "Los Angeles": 38
+  },
+  "xg_no_empty_net": {
+   "Toronto": 3.05,
+   "Los Angeles": 2.27
+  },
+  "empty_net_goals": {
+   "Toronto": 0,
+   "Los Angeles": 0
+  },
+  "story_on_graphic": {
+   "headline": "The Kings trailed for 32 minutes and came back to win",
+   "sentence": "The Maple Leafs had the better chances, 3.05 xG to 2.27, but Alex Laferriere scored twice."
+  },
+  "xg_5v5": {
+   "Toronto": 1.77,
+   "Los Angeles": 2.0
+  },
+  "deserve_to_win_pct": {
+   "Toronto": 63.3,
+   "Los Angeles": 36.7
+  },
+  "pregame_win_chance_pct": {
+   "Toronto": 29,
+   "Los Angeles": 71
+  },
+  "loser_peak_win_chance": {
+   "pct": 79,
+   "when": "5:12 left in the second"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   53,
+   33,
+   42,
+   64,
+   92
+  ],
+  "offensive_zone_time_pct": {
+   "Toronto": 49,
+   "Los Angeles": 51
+  },
+  "faceoffs_won": {
+   "Toronto": 27,
+   "Los Angeles": 27
+  },
+  "faceoff_impact_win_chance_points_to_away": 2.9,
+  "power_plays_goals": {
+   "Toronto": "2 (0)",
+   "Los Angeles": "4 (0)"
+  },
+  "goalies": {
+   "LAK": [
+    {
+     "name": "A. Forsberg",
+     "saves": 29,
+     "shots": 31,
+     "gsax": 1.05,
+     "pctile_vs_nhl_starts": 75
+    }
+   ],
+   "TOR": [
+    {
+     "name": "S. Bobrovsky",
+     "saves": 19,
+     "shots": 22,
+     "gsax": -0.73,
+     "pctile_vs_nhl_starts": 28
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Alex Laferriere",
+    "team": "LAK",
+    "game_score": 2.0,
+    "line": "2 goals, 0.57 individual xG, 3 shots"
+   },
+   {
+    "name": "Anton Forsberg",
+    "team": "LAK",
+    "game_score": 1.4,
+    "line": "29 saves on 31 shots, +1.1 goals saved above expected"
+   },
+   {
+    "name": "Artemi Panarin",
+    "team": "LAK",
+    "game_score": 1.22,
+    "line": "1 assist, 0.80 individual xG, 3 shots"
+   }
+  ]
+ },
+ "headline": "Kings 3, Maple Leafs 2",
+ "pregame_source": "card",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude",
+ "cards": [
+  {
+   "png": "cards/2026020641_1.png",
+   "alt": "Kings 3, Maple Leafs 2. Deserve to win: Maple Leafs, 63%, with every shot replayed at its chance of going in. Grid of how often each score came up."
+  },
+  {
+   "png": "cards/2026020641_2.png",
+   "alt": "Kings 3, Maple Leafs 2. Rink map of every goal and big chance. Goals: Roslovic (Maple Leafs), 1st 12:20, 9 feet, 5% chance; Tavares (Maple Leafs), 1st 18:30, 9 feet, 20% chance; Laferriere (Kings), 2nd 14:50, 28 feet, 15% chance; Laferriere (Kings), 3rd 4:23, 7 feet, 10% chance; Armia (Kings), 3rd 14:11, 44 feet, 4% chance."
+  },
+  {
+   "png": "cards/2026020641_3.png",
+   "alt": "Kings 3, Maple Leafs 2. The chances, Maple Leafs then Kings: xG (5-on-5) 1.77 to 2.00; xG (all) 3.05 to 2.27; Offensive zone 49.0% to 51.0%; Time in the lead 32:03 to 5:49; Best chances 6 to 3; Inner-slot shots 16 to 7; Power-play goals 0 for 2 to 0 for 4; Power-play xG 0.54 to 0.27; xG off faceoffs 0.39 to 0.19; Faceoffs won 27 (50%) to 27 (50%); Faceoff impact +2.9% to −2.9%."
+  },
+  {
+   "png": "cards/2026020641_4.png",
+   "alt": "Kings 3, Maple Leafs 2. Every unblocked shot in order by period: Maple Leafs 47, Kings 38, with goals, best chances and power plays marked, and the score and win chance after each goal."
+  }
+ ]
+}

@@ -51,6 +51,10 @@ for f in sorted(glob.glob("graphics/posted/*.json")):
         vals = raw if isinstance(raw, list) else [raw]  # multi-post records store a list of links
         if plat == "x" and d.get("x_skipped"): continue   # left off X on purpose
         if str(raw).startswith("by hand"): continue        # Eric posts this one himself (the Bluesky-only promo cards)
+        other = re.fullmatch(r"posted on its own, with a shorter caption: ([\w-]+)", str(raw))
+        if other:   # the link is in that record (a promo whose Bluesky caption had to be shorter); it still has to be there
+            try: vals = [json.load(open(f"graphics/posted/{other[1]}.json")).get(plat, "")]
+            except (OSError, ValueError): pass
         if not vals or not all(str(v).startswith("http") for v in vals):
             problems.append(f"{desk} {n}: {plat} {'missing' if not raw else str(raw)[:60]}")
     if d.get("x_broken") or d.get("bluesky_broken"):

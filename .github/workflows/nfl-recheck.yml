@@ -18,7 +18,7 @@ concurrency:
 
 env:   # a stalled download from GitHub is dropped after 30 seconds and tried again
   GIT_HTTP_LOW_SPEED_LIMIT: "1000"
-  GIT_HTTP_LOW_SPEED_TIME: "30"
+  GIT_HTTP_LOW_SPEED_TIME: "120"
 
 jobs:
   recheck:
@@ -62,5 +62,5 @@ jobs:
           git add graphics/nfl
           git diff --cached --quiet && exit 0
           git commit -m "NFL recap recheck $(TZ=America/New_York date +%F) [skip ci]"
-          for n in 1 2 3 4 5 6; do git pull --rebase origin main && git push origin HEAD:main && exit 0; sleep $((n * 4)); done
+          for n in 1 2 3 4 5 6; do git pull --rebase --autostash origin main && git push origin HEAD:main && exit 0; sleep $((n * 4)); done
           exit 1

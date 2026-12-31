@@ -76,13 +76,15 @@ for w in fi["weeks"]:
         rows.append(x)
 for d in bi["days"]:
     for g in bi["games"][d]:
-        x = dict(s="nba", id=str(g["id"]), d=d, t=g.get("start"), h=g["home"], a=g["away"], hs=g.get("hs"), as_=g.get("as_"), x="OT" if g.get("ot") else "", pre=g.get("pre_home"), ink=g.get("ink"), page=str(g["id"]) in G["nba"], pv=False)
+        x = dict(s="nba", id=str(g["id"]), d=d, t=g.get("start"), h=g["home"], a=g["away"], hs=g.get("hs"), as_=g.get("as_"), x="OT" if g.get("ot") else "", pre=g.get("pre_home", g.get("p_home")), ink=g.get("ink"), page=str(g["id"]) in G["nba"], pv=False)
         if x["page"]: x["wp"] = [rd(q[1], 3) for q in thin(G["nba"][x["id"]]["wp"], 60)]
         rows.append(x)
 up = {}
 for t, T in TM["nba"].items():
     for g in T["schedule"]:
         up[g["gid"]] = dict(s="nba", id=str(g["gid"]), d=g["date"], t=g.get("start"), h=t if g["home"] else g["opp"], a=g["opp"] if g["home"] else t, hs=None, as_=None, x="", pre=None, page=False, pv=False)
+for x in rows:   # tonight's games are in the index with no start time of their own; the team schedules have it
+    if x["s"] == "nba" and not x["t"]: x["t"] = next((v["t"] for k, v in up.items() if str(k) == x["id"]), None)
 rows += [v for k, v in up.items() if str(k) not in {r["id"] for r in rows if r["s"] == "nba"}]
 rows.sort(key=lambda r: (r["d"], r["s"], r.get("t") or r.get("et") or "", r["id"]))
 for r in rows:

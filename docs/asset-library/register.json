@@ -3251,5 +3251,16 @@
   "owner": "NHL Desk Editor",
   "what": "One phone screen: overall, rating boxes, season line, worth minus pay (--phone)",
   "script": "nhl/players/rating_card.py"
+ },
+ {
+  "no": "G-119",
+  "id": "nhl-career-milestone",
+  "name": "NHL career milestone page",
+  "type": "G",
+  "sport": "NHL",
+  "state": "on call",
+  "owner": "NHL Desk Editor",
+  "what": "One player's climb to a round career number, colored by team, season by season",
+  "script": "nhl/players/milestone.py"
  }
 ]

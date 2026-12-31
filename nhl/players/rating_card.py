@@ -90,18 +90,40 @@ def trend(lines, top, f="{:.0f}", grid=(), over=None, W=350, HT=222, lo=0):
 
 
 def value(rows, W=350, HT=222):
-    """Worth and actual pay, each as a share of that season's cap, with the surplus in dollars across the top. rows: [(season, worth %, paid %, surplus text)]."""
-    L, R, T, Bt = 21, 24, 62, 58; n = len(rows); small = 14 if any(ord(r[3][0]) == 8722 for r in rows) else 16; top = 20 if max(max(r[1:3]) for r in rows) > 10 else 10; x = lambda i: L + (W - L - R) * i / (n - 1); y = lambda v: T + (HT - T - Bt) * (top - v) / top
-    s = f'<svg width="{W}" height="{HT}" style="display:block;overflow:visible"><line x1="0" x2="{W}" y1="{HT - 34}" y2="{HT - 34}" stroke="{INK}" stroke-opacity=".45"/>'; word = lambda i, h, t, c: f'<text x="{x(i):.1f}" y="{h:.1f}" text-anchor="middle" font-size="16" font-weight="800" fill="{c}" stroke="#FBF9F5" stroke-width="5" paint-order="stroke" stroke-linejoin="round">{t}</text>'
-    for c, j in ((INK, 2), (BLUE, 1)):
-        s += f'<polyline points="{" ".join(f"{x(i):.1f},{y(r[j]):.1f}" for i, r in enumerate(rows))}" fill="none" stroke="{c}" stroke-width="4" stroke-linejoin="round"/>' + "".join(f'<circle cx="{x(i):.1f}" cy="{y(r[j]):.1f}" r="5.5" fill="{"#fff" if i == n - 1 else c}" stroke="{c}" stroke-width="3"/>' for i, r in enumerate(rows))
-    for i, (k, w, p, t) in enumerate(rows):   # the higher of the two is labeled above its point, the lower one below
-        s += word(i, y(w) + (-13 if w >= p else 25), f"{w + 1e-9:.1f}%", BLUE) + word(i, y(p) + (25 if w >= p else -13), f"{p + 1e-9:.1f}%", INK) + f'<text x="{x(i):.1f}" y="18" text-anchor="middle" font-size="{small}" font-weight="900" letter-spacing="-.8" fill="{INK}">{t}</text>' + season(x(i), HT, k)
+    """Worth minus pay, written as the subtraction it is. rows: [(season, worth %, paid %, surplus text)], percents of that season's cap.
+    The gap between the two lines is shaded, and the figures under it line up with the seasons: worth, paid, what is left, and the same gap in dollars."""
+    n = len(rows); L = 66; col = (W - L) / n; x = lambda i: L + col * (i + .5); step = 23; low = HT - 4 * step - 8; T, B = 4, low - 23; top = max(max(r[1:3]) for r in rows) * 1.04; y = lambda v: T + (B - T) * (top - v) / top; DOWN = RED
+    P = lambda j: [(x(i), y(r[j])) for i, r in enumerate(rows)]; pts = lambda q: " ".join(f"{a:.1f},{b:.1f}" for a, b in q)
+    s = f'<svg width="{W}" height="{HT}" style="display:block;overflow:visible"><line x1="{L}" x2="{W}" y1="{B}" y2="{B}" stroke="{INK}" stroke-opacity=".45"/>'
+    for (a, b), (r, q) in zip(zip(rows, rows[1:]), zip(zip(P(1), P(1)[1:]), zip(P(2), P(2)[1:]))):   # the gap, blue where he is worth more than he is paid and red where he is not, cut where the lines cross
+        d, e = a[1] - a[2], b[1] - b[2]; cut = [0, 1] if d * e >= 0 else [0, d / (d - e), 1]; at = lambda seg, t: (seg[0][0] + t * (seg[1][0] - seg[0][0]), seg[0][1] + t * (seg[1][1] - seg[0][1]))
+        for u, v in zip(cut, cut[1:]): s += f'<polygon points="{pts([at(r, u), at(r, v), at(q, v), at(q, u)])}" fill="{BLUE if d + (e - d) * (u + v) / 2 >= 0 else DOWN}" fill-opacity=".2"/>'
+    for c, j in ((INK, 2), (BLUE, 1)): s += f'<polyline points="{pts(P(j))}" fill="none" stroke="{c}" stroke-width="3.5" stroke-linejoin="round"/>' + "".join(f'<circle cx="{a:.1f}" cy="{b:.1f}" r="4.5" fill="{"#fff" if i == n - 1 else c}" stroke="{c}" stroke-width="2.5"/>' for i, (a, b) in enumerate(P(j)))
+    pc = lambda v: f"{abs(v) + 1e-9:.1f}"; sg = lambda v: "\u2212" if v <= -.05 else ""; word = lambda a, h, t, c, k=800, an="middle", z=15.5: f'<text x="{a:.1f}" y="{h:.1f}" text-anchor="{an}" font-size="{z}" font-weight="{k}" fill="{c}" letter-spacing="-.4">{t}</text>'
+    row = lambda k: low + step * (k + 1) - 4; s += word(0, row(0), "Worth %", BLUE, an="start") + word(0, row(1), "\u2212 Paid %", INK, an="start") + f'<line x1="0" x2="{W}" y1="{row(1) + 6}" y2="{row(1) + 6}" stroke="{INK}" stroke-width="1.5"/>' + word(0, row(2), "= Free %", INK, 900, "start") + word(0, row(3), "or in $M", INK, 900, "start")
+    for i, (k, w, p, t) in enumerate(rows):
+        g = round(w + 1e-9, 1) - round(p + 1e-9, 1); c = DOWN if t[0] == "\u2212" else INK; s += f'<text x="{x(i):.1f}" y="{B + 17}" text-anchor="middle" font-size="15" font-weight="700" letter-spacing="-1.15" fill="{INK}">{k}</text>' + word(x(i), row(0), pc(w), BLUE) + word(x(i), row(1), pc(p), INK) + word(x(i), row(2), sg(g) + pc(g), c, 900) + word(x(i), row(3), t.replace("$", "").replace("M", ""), c, 900)
     return s + "</svg>"
 
 
+PHONE = f""".hero{{display:flex;align-items:center;margin:12px 0 11px;border-radius:9px;overflow:hidden;color:#fff;height:122px;flex:none}}.art{{width:118px;height:100%;background:#fff;display:flex;align-items:center;justify-content:center;flex:none}}
+.who{{flex:1;padding-left:16px}}.who b{{display:block;font:800 31px/1.02 Inter;letter-spacing:-.03em;white-space:pre-line}}.who span{{font:600 16px/1.2 Inter;display:block;margin-top:6px}}.all{{width:122px;text-align:center;font:600 16px/1.15 Inter}}.all b{{display:block;font:800 60px/1 Inter;letter-spacing:-.05em}}
+.ts{{display:flex;flex-direction:column;gap:7px;margin-bottom:11px}}.ts section{{display:flex;gap:7px}}.ts section div{{flex:1 1 0;min-width:0}}.ts div{{border-radius:7px;text-align:center;padding:7px 0 8px;font:600 16px/1.15 Inter}}.ts u{{text-decoration:none;display:block;font-weight:700}}.ts b{{display:block;font:800 41px/1.06 Inter;letter-spacing:-.04em}}.ts .na{{background:#EFEBE3;color:{MUTE}}}
+.ln{{display:flex;text-align:center;font:600 16px/1.15 Inter;color:{MUTE};background:#fff;border:1.5px solid {INK}26;border-radius:7px;padding:8px 0;margin-bottom:12px}}.ln div{{flex:1}}.ln b{{display:block;font:800 28px/1.1 Inter;letter-spacing:-.03em;color:{INK}}}.say{{font:800 21px/1.2 Inter;letter-spacing:-.015em;margin-bottom:9px}}.sub{{display:flex;align-items:center;justify-content:space-between;text-align:center;font:600 16px/1.2 Inter}}.sub b{{display:block;font:800 42px/1.08 Inter;letter-spacing:-.04em}}.sub>i{{font:700 32px/1 Inter;font-style:normal}}"""
+
+
+def phone(D, rows, line, note, war, n, group, deal, worth, paid, art, out):
+    """The short version: overall, the same boxes as the full card, his season, and this season's worth minus pay. visual.cards fails it if any text is under 16 px, which is about 11 points on a phone."""
+    from visual.cards import render, shell
+    k, w, p, t = deal; w, p = round(w + 1e-9, 1), round(p + 1e-9, 1); up = w >= p; m = lambda v: f"${v:.1f}M"; g = ("" if up else chr(8722)) + f"{abs(w - p):.1f}%"; box = lambda h, v, d, c: f'<div style="color:{c}">{h}<b>{v}</b>{d}</div>'
+    body = f"""<div class="hero" style="background:{D["color"]};border:2px solid {D["color"]}"><div class="art">{art}</div><div class="who"><b>{D["title"]}</b><span>{nth(war[1])} of {n} {group}</span></div><div class="all">Overall<b>{war[3]}</b></div></div>
+<div class="ts">{"".join(f"<section>{r}</section>" for r in rows)}</div><div class="ln">{line}</div><div class="say">He gives {m(worth)} of play for {m(paid)}</div>
+<div class="sub">{box("Worth", f"{w:.1f}%", m(worth), BLUE)}<i>\u2212</i>{box("Paid", f"{p:.1f}%", m(paid), INK)}<i>=</i>{box("Free cap" if up else "Overpaid", g, t, INK if up else RED)}</div>"""
+    render([shell("hockey", body, eyebrow=D["center"].replace("Games through ", "").replace("December", "Dec"), source=note, css=PHONE)], out)
+
+
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("facts"); ap.add_argument("--out", default="out"); ap.add_argument("--guide", action="store_true", help="also draw the page that explains every line"); A = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument("facts"); ap.add_argument("--out", default="out"); ap.add_argument("--phone", action="store_true", help="also draw the condensed version for a phone"); ap.add_argument("--guide", action="store_true", help="also draw the page that explains every line"); A = ap.parse_args()
     D = json.loads(pathlib.Path(A.facts).read_text()); pid, col = D["id"], D["color"]; shade = ramp(col); G = D.get("goalie"); X, K = goalie(pid) if G else (ratings(pid), None); R, pool = X["parts"], X["pool"]
     if G: job, blocks = "goalie", GS.BLOCKS
     else:
@@ -139,8 +161,14 @@ h2{{font:800 23px/1.2 Inter;letter-spacing:-.015em;margin-bottom:9px}}h2 span{{f
 <h2>This season <span>with rank</span></h2><div class="line">{line}</div>
 <h2>{TITLES[bool(G)][1]}</h2><div class="grid">{grid}</div>
 <div class="three"><div><h2>Wins above replacement</h2><p>our rating after each season, 26-27 so far</p>{trend([(INK, X["wins"])], 6 if tall else 3, "{:.1f}", (3, 6) if tall else (3,), HT=HT)}</div><div>{mid}</div>
-<div><h2><em style="color:{BLUE};font-style:normal">Worth</em> <em style="font-style:normal;font-weight:500">vs</em> actual pay</h2><p>share of the cap, <b style="color:{INK}">surplus</b> on top</p>{value(deal, HT=HT)}</div></div></body>"""
+<div><h2><em style="color:{BLUE};font-style:normal">Worth</em> <em style="font-style:normal;font-weight:500">vs</em> actual pay</h2><p>% of the cap. The gap is free space.</p>{value(deal, HT=HT)}</div></div></body>"""
     shoot(html, f"{A.out}/{D['slug']}-rating-card.png")
+    if A.phone:
+        cell = lambda n, b, d, look: f'<div style="{look}"><u>{n}</u><b>{b}</b>{d}</div>'; first = lambda k: rough[k][1] if k == "transition" else "goals"
+        short = (lambda k, n: cell(n, K[k][1], nth(K[k][2]), shade(K[k][1]))) if G else (lambda k, n: cell(n, signed(rough[k][0]), first(k), rough[k][2]) if k in rough else cell(n, R[k][3], nth(R[k][1]), shade(R[k][3])) if R.get(k) else f'<div class="na"><u>{n}</u><b>n/a</b>&nbsp;</div>')
+        brief = {"mid": "High slot", "easy": "Other shots", "gsae": "Goals saved"}; every = [(k, brief.get(k, n)) for k, n in GS.TILES] if G else (FOUR if dman else FIVE) + REST; cut = 3 if G else 4; note = "Boxes are percentiles." if G else f"First {'four' if dman else 'five'} boxes: at 5-on-5"
+        rows = ["".join(short(k, n) for k, n in part) for part in (every[:cut], every[cut:])]; few = [(k, brief.get(k, n)) for k, n in GS.LINE[:4]] if G else [(k, n) for k, n in STATS if k in ("g", "a", "p", "toi")]
+        phone(D, rows, "".join(f"<div>{n}<b>{val(k)}</b></div>" for k, n in few), note, R["war"], len(pool), group, deal[-1], X["cost"][-1][1], X["cost"][-1][2], team_logo("nhl", D["team"], 88, tight=True), f"{A.out}/{D['slug']}-phone")
     if A.guide:
         if G: facts = dict(n=len(pool))
         else:

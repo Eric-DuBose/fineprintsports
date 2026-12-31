@@ -1,0 +1,28 @@
+{
+  "x": "https://x.com/i/status/2138674771793416340",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5y4dqepcm2h",
+  "updated_at": "2026-12-31T16:32:56.834905+00:00",
+  "copy_editor": {
+    "verdict": "APPROVED",
+    "problems": [],
+    "before": "Artemi Panarin reached 1,000 NHL points on Dec. 30, with an assist on Alex Laferriere's goal against Toronto. It took him 864 games: 345 goals and 655 assists.\n\n#NHL #GoKingsGo #NYR #CBJ #Blackhawks",
+    "after": "Artemi Panarin reached 1,000 NHL points on Dec. 30, with an assist on Alex Laferriere's goal against Toronto. It took him 864 games: 345 goals and 655 assists.\n\n#NHL #GoKingsGo #NYR #CBJ #Blackhawks",
+    "model": null
+  },
+  "signoff": {
+    "editor_in_chief": "signed",
+    "at": "2026-12-31T16:32:52+00:00",
+    "reviews": {
+      "league check": {
+        "verdict": "pass",
+        "note": "promo against ESPN's feed"
+      },
+      "copy editor": {
+        "verdict": "words approved by Eric, Dec 31 2026, 11:22 AM ET: post it, with all four of his teams tagged"
+      },
+      "copy check": {
+        "verdict": "pass"
+      }
+    }
+  }
+}

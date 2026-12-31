@@ -1,0 +1,46 @@
+{
+  "bluesky": [
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5y4pluqng2j"
+  ],
+  "bsky_refs": [
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n5y4pluqng2j",
+      "cid": "bafyreigxpcyjspts3kz7f2oqlqagiqofiaz6tbaht6ygcc42im4c5y425i"
+    }
+  ],
+  "bluesky_done": true,
+  "updated_at": "2026-12-31T16:39:34.921144+00:00",
+  "copy_editor": [
+    {
+      "verdict": "PASS",
+      "problems": [],
+      "before": "Penguins at Senators, 2:00 PM ET in Ottawa. The Senators are 1st in the Atlantic, and a regulation loss would give Florida that spot. Pittsburgh has lost 3 straight and gave up 8 and 7 goals in the last two.\n#LetsGoPens #GoSensGo #NHL",
+      "after": "Penguins at Senators, 2:00 PM ET in Ottawa. The Senators are 1st in the Atlantic, and a regulation loss would give Florida that spot. Pittsburgh has lost 3 straight and gave up 8 and 7 goals in the last two.\n#LetsGoPens #GoSensGo #NHL",
+      "model": "claude-sonnet-5-6"
+    }
+  ],
+  "signoff": {
+    "editor_in_chief": "signed",
+    "at": "2026-12-31T16:39:31+00:00",
+    "reviews": {
+      "graphic check": {
+        "verdict": "pass",
+        "note": "goalie card and words name the goalies the win chance assumes"
+      },
+      "league check": {
+        "verdict": "pass",
+        "note": "nhl-preview against ESPN's feed"
+      },
+      "copy editor": {
+        "verdict": "pass"
+      },
+      "copy check": {
+        "verdict": "pass"
+      }
+    }
+  },
+  "starters": {
+    "PIT": "Arturs Silovs",
+    "OTT": "Linus Ullmark"
+  }
+}

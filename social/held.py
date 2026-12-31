@@ -93,7 +93,7 @@ def hold(label, png, problems, again=None):
     now = dt.datetime.now(dt.timezone.utc)
     DIR.mkdir(parents=True, exist_ok=True)
     first = png[0] if isinstance(png, (list, tuple)) else png
-    path(label).write_text(json.dumps({"label": label, "png": pathlib.Path(first).name, "sha": _digest(png), "problems": problems,
+    path(label).write_text(json.dumps({"label": label, "png": pathlib.Path(first).name if first else None, "sha": _digest(png), "problems": problems,
                                        "held_at": now.isoformat(),
                                        **({"again_after": (now + dt.timedelta(minutes=again)).isoformat()} if again else {})}, indent=2) + "\n")
     print(f"::error title=Held for the graphic::{label}: {'; '.join(problems)}", flush=True)

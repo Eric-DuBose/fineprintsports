@@ -251,7 +251,7 @@ def x_upload(h, png):
 def x_post(png, text, alt, live, extra=None, reply_to=None):
     import signoff; signoff.require(live)
     if not live:   # a dry run never touches the sign-in
-        log(f"[X] DRY RUN, would post {png.name} with:\n{text}\n[alt] {alt[:200]}...")
+        log(f"[X] DRY RUN, would post {png.name if png else 'words only'} with:\n{text}\n[alt] {alt[:200]}...")
         return None
     at, err = x_token()
     if err:
@@ -260,14 +260,14 @@ def x_post(png, text, alt, live, extra=None, reply_to=None):
     h = {"Authorization": f"Bearer {at}"}
     log("[X] signed in (token refreshed)")  # no users/me lookup: X bills it per call
     mids = []
-    for im, al in [(png, alt)] + list(extra or []):   # every image must upload before anything is posted
+    for im, al in ([(png, alt)] if png else []) + list(extra or []):   # every image must upload before anything is posted
         mid = x_upload(h, im)
         meta = requests.post(f"{X_API}/media/metadata", headers=h, timeout=30,
                              json={"id": mid, "metadata": {"alt_text": {"text": al[:1000]}}})
         if not meta.ok:  # alt text is nice to have; never block the post on it
             log(f"[X] alt text not set ({meta.status_code}): {meta.text[:200]}")
         mids.append(mid)
-    body = {"text": text, "media": {"media_ids": mids}}
+    body = {"text": text, **({"media": {"media_ids": mids}} if mids else {})}
     if reply_to:   # thread: each post replies to the one before it
         body["reply"] = {"in_reply_to_tweet_id": str(reply_to)}
     tw = requests.post(f"{X_API}/tweets", headers=h, timeout=30, json=body)
@@ -371,13 +371,13 @@ def bsky_post(png, text, alt, live, extra=None, reply=None):
         raise RuntimeError(f"Bluesky sign-in failed {s.status_code}: {s.text[:300]}. Check BSKY_HANDLE / BSKY_APP_PASSWORD")
     s = s.json()
     h = {"Authorization": f"Bearer {s['accessJwt']}"}
-    data, w, hgt = bsky_image(png)
-    log(f"[Bluesky] signed in as @{s['handle']}; image {len(data)//1024} KB, {w}x{hgt}")
+    data, w, hgt = bsky_image(png) if png else (b"", 0, 0)
+    log(f"[Bluesky] signed in as @{s['handle']}; " + (f"image {len(data)//1024} KB, {w}x{hgt}" if png else "words only"))
     if not live:
         log(f"[Bluesky] DRY RUN, would post with:\n{text}")
         return None
     images = []
-    for im, al in [(png, alt)] + list(extra or []):
+    for im, al in ([(png, alt)] if png else []) + list(extra or []):
         d_, w_, h_ = (data, w, hgt) if im == png else bsky_image(im)
         blob = bsky_send(lambda: requests.post(f"{BSKY}/com.atproto.repo.uploadBlob", data=d_, timeout=60,
                                                headers={**h, "Content-Type": "image/jpeg"}))
@@ -385,7 +385,7 @@ def bsky_post(png, text, alt, live, extra=None, reply=None):
         images.append({"alt": al, "image": blob.json()["blob"], "aspectRatio": {"width": w_, "height": h_}})
     rec = {"$type": "app.bsky.feed.post", "text": text, "facets": bsky_facets(text, links),
            "createdAt": dt.datetime.now(dt.timezone.utc).isoformat().replace("+00:00", "Z"),
-           "embed": {"$type": "app.bsky.embed.images", "images": images}}
+           **({"embed": {"$type": "app.bsky.embed.images", "images": images}} if images else {})}
     if reply:   # {"root": {"uri", "cid"}, "parent": {"uri", "cid"}}
         rec["reply"] = reply
     r = requests.post(f"{BSKY}/com.atproto.repo.createRecord", headers=h, timeout=30,
@@ -620,6 +620,13 @@ def post_now(name, now=None):
     return (now or dt.datetime.now(dt.timezone.utc)) <= at + SCHEDULED_FOR and not (done.get("x") and done.get("bluesky"))
 
 
+def words_only(cap):
+    """A queued post Eric asked for with no image: "words_only": "Eric, <date>...". Never a fallback for an image that is missing or won't upload."""
+    ok = str(cap.get("words_only") or "").startswith("Eric, ")
+    if ok and (cap.get("png") or cap.get("more")): sys.exit("a words-only post names an image: nothing posted")
+    return ok
+
+
 def post_scheduled(a, live):
     """Timed one-off posts Eric asked for: the ones due now, or --game NAME to preview one early in dry mode
     (or, in a run started by hand, to send that one now). "cta" (say, "Link in bio.") goes in
@@ -627,10 +634,11 @@ def post_scheduled(a, live):
     ready = due(); names = [a.game] if a.game and (not live or a.game in ready or post_now(a.game)) else [] if a.game else ready; failed = []
     log(f"== scheduled mode={a.mode}: {', '.join(names) or 'nothing due'}")
     for n in names:
-        f = ROOT / f"graphics/scheduled/{n}.json"; cap = json.loads(f.read_text()); png = f.parent / cap["png"]
-        for p in [png] + [f.parent / m for m, _ in cap.get("more", [])]:
+        f = ROOT / f"graphics/scheduled/{n}.json"; cap = json.loads(f.read_text())
+        png = None if words_only(cap) else f.parent / cap["png"]
+        for p in ([png] if png else []) + [f.parent / m for m, _ in cap.get("more", [])]:
             if not p.exists(): sys.exit(f"image missing: {p.relative_to(ROOT)}")
-        failed += [f"{n}:{p}" for p in post_one(png, cap["text"], cap["alt"], ROOT / f"graphics/posted/scheduled-{n}.json", live, cap=cap, kind="promo",
+        failed += [f"{n}:{p}" for p in post_one(png, cap["text"], cap.get("alt", ""), ROOT / f"graphics/posted/scheduled-{n}.json", live, cap=cap, kind="promo",
                                                extra=[(f.parent / m, al) for m, al in cap.get("more", [])] or None)]   # up to 4 images in one post
     if failed:
         sys.exit(f"failed: {', '.join(failed)}")
@@ -661,7 +669,8 @@ def post_one(png, text, alt, mark, live, text_bsky=None, extra=None, cap=None, k
     import held, league_check   # the league check is free, and before the paid look: teams, home and away, time, records and scores against the league's own feed
     out = [png] + [p for p, _ in extra or []] + [p for p, _ in reply or []]   # every image that goes out
     seen = (out if len(out) > 1 else png) if held.CARDS else full   # what is checked, and what a hold is tied to: the same for every reviewer and for held.shown
-    day = date or (full.parent.name if re.fullmatch(r"\d{4}-\d\d-\d\d", full.parent.name) else None)
+    folder = full.parent.name if full else ""   # no image: a words-only post (words_only)
+    day = date or (folder if re.fullmatch(r"\d{4}-\d\d-\d\d", folder) else None)
     league_check.gate(kind, day, mark.stem, seen, cap, [text, text_bsky, alt, (cap or {}).get("headline")])
     if live and not done:   # a card that disagrees with the box score: draw the recap again from fresh data before anything goes out (Eric, Dec 29 2026: nothing comes off the cards)
         import fact_lock
@@ -706,7 +715,7 @@ def post_one(png, text, alt, mark, live, text_bsky=None, extra=None, cap=None, k
         if done.get(name):
             log(f"[{name}] already posted: {done[name]}")
             continue
-        day = re.fullmatch(r"\d{4}-\d\d-\d\d", full.parent.name)   # recaps live in graphics/<sport>/.../<game date>/
+        day = re.fullmatch(r"\d{4}-\d\d-\d\d", folder)   # recaps live in graphics/<sport>/.../<game date>/
         if name == "x" and kind.endswith("-recap") and day and x_too_old(day[0]):
             log("[x] this recap is too old for X now; Bluesky only")
             done["x_skipped"] = "too old for X"; continue   # on purpose, so the post watch doesn't read it as an X outage

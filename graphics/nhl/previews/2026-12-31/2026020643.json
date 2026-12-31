@@ -1,0 +1,72 @@
+{
+ "game_id": 2026020643,
+ "date": "2026-12-31",
+ "game": "CAR@DET",
+ "platforms": [
+  "x",
+  "bluesky"
+ ],
+ "start_utc": "2026-12-31 19:00:00+00:00",
+ "gotn": false,
+ "posts": [
+  {
+   "png": "out/preview/2026-12-31_CAR_at_DET/cards/pick_1.png",
+   "alt": "Carolina 30-6-3 at Detroit 15-20-5. Modeled winner: Carolina, 70.9%. Most likely finals: Carolina 5-2 (6.4%), Carolina 4-1 (6.2%), Carolina 3-2 (5.6%). Grid of every final score per 100 simulated games.",
+   "text": "Hurricanes at Red Wings, 2 PM ET in Detroit. Carolina has won 3 straight and scored 21 goals in them. Detroit is 28 points behind and has gone 5-3-2 in its last 10.\n#CarolinaCulture #LGRW #NHL",
+   "text_bsky": "Hurricanes at Red Wings, 2 PM ET in Detroit. Carolina has won 3 straight and scored 21 goals in them. Detroit is 28 points behind and has gone 5-3-2 in its last 10.\n#CarolinaCulture #LGRW #NHL",
+   "more": [
+    [
+     "out/preview/2026-12-31_CAR_at_DET/cards/little_1.png",
+     "This season, Carolina then Detroit, with league rank. Record scoring first: 21-2-1 (3rd), 8-8-1 (28th); Losses after leading: 4 (1st), 12 (27th); Time spent trailing: 16% (1st), 42% (28th); 1st-period goal margin: +17 (2nd), -9 (27th); Record trailing after 2: 4-4-0 (1st), 1-15-4 (22nd); Record in one-goal games: 8-3-3 (17th), 3-8-4 (32nd); 3rd-period goal margin: +32 (1st), +8 (9th); Goals with goalie pulled: 1 (28th), 7 (4th)."
+    ],
+    [
+     "out/preview/2026-12-31_CAR_at_DET/cards/ladder_1.png",
+     "League rank of 32, Carolina then Detroit. Shots: 60.8% (1st), 52.1% (9th); Chances: 59.9% (1st), 49.0% (19th); Best chances: 57.7% (1st), 47.7% (24th); Goals: 66.9% (1st), 46.5% (23rd); Power play: 26.0% (6th), 21.6% (18th); Penalty kill: 83.2% (5th), 74.5% (27th); Goals saved: +14.9 (3rd), +1.5 (15th)."
+    ],
+    [
+     "out/preview/2026-12-31_CAR_at_DET/cards/goalies_1.png",
+     "The goalies. Expected starters, not confirmed. Pyotr Kochetkov, Carolina: save percentage 0.911, +11.1 goals saved vs. expected (6th of 65), +3.0 over the last 10 games. Michal Postava, Detroit: save percentage 0.937, +9.9 goals saved vs. expected (8th of 65), +9.9 over the last 10 games."
+    ]
+   ]
+  }
+ ],
+ "built_utc": "2026-12-31T16:11:54.644365+00:00",
+ "status": "auto",
+ "needs_review": [],
+ "facts": {
+  "pick": "CAR 71%",
+  "finals": [
+   "2-5 6.4%",
+   "1-4 6.2%",
+   "2-3 5.6%"
+  ],
+  "model": "v3.2"
+ },
+ "copy": {
+  "day": "Thu Dec 31",
+  "when": "Today · 2:00 PM ET · Detroit · ESPN+",
+  "headline_card": "Carolina scored 21 goals in its last 3 games",
+  "v2_pick_line": "The Hurricanes won all 3, two of them against Pittsburgh. They are 28 points ahead of Detroit and have played one game fewer.",
+  "little_keys": [
+   "win_scoring_first",
+   "blown_leads",
+   "trail_pct",
+   "p1_diff",
+   "trailed_after_2",
+   "one_goal",
+   "p3_diff",
+   "extra_attacker_for"
+  ],
+  "v2_little_title": "Detroit is 8-8-1 when it scores first",
+  "v2_little_line": "Carolina is 21-2-1. The Red Wings have lost 12 games after leading, and the Hurricanes have lost 4.",
+  "v2_ladder_title": "Carolina leads the league at 5-on-5",
+  "v2_ladder_line": "The Hurricanes get 60% of the chances at 5-on-5 and 67% of the goals, both 1st. Detroit is 19th in chances and 27th on the penalty kill.",
+  "v2_goalies_title": "Postava is stopping .937, Kochetkov .911",
+  "post": {
+   "text": "Hurricanes at Red Wings, 2 PM ET in Detroit. Carolina has won 3 straight and scored 21 goals in them. Detroit is 28 points behind and has gone 5-3-2 in its last 10.",
+   "text_bsky": "Hurricanes at Red Wings, 2 PM ET in Detroit. Carolina has won 3 straight and scored 21 goals in them. Detroit is 28 points behind and has gone 5-3-2 in its last 10."
+  },
+  "hashtags": "#CarolinaCulture #LGRW",
+  "written_by": "claude-sonnet-5-6"
+ }
+}

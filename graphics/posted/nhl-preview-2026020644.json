@@ -1,0 +1,52 @@
+{
+  "x": [
+    "https://x.com/i/status/2138706649946718465"
+  ],
+  "x_done": true,
+  "bluesky": [
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5ydgcpiqu23"
+  ],
+  "bsky_refs": [
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n5ydgcpiqu23",
+      "cid": "bafyreih4yxzveqbckzxdjxzhjmyotryil2vo2vp7zgkskmfowh6cel76ey"
+    }
+  ],
+  "bluesky_done": true,
+  "updated_at": "2026-12-31T18:39:39.745388+00:00",
+  "copy_editor": [
+    {
+      "verdict": "PASS",
+      "problems": [
+        "Graphic note, not a hold, for the writer to check: Montreal's header record is 20-13-8 (41 games), but its first-goal records on the second card (9-4-4 and 10-9-4) add to 19-13-8 (40 games). The facts' home and road splits also add to 19-13-8, so one Montreal win may be missing from the split tables. The caption story does not use these numbers."
+      ],
+      "before": "Canadiens at Lightning, 2 PM ET in Tampa. The Lightning haven't won in 5 games and sit 2 points behind Montreal. A regulation win would move them past the Canadiens into 3rd in the Atlantic.\n#GoHabsGo #GoBolts #NHL",
+      "after": "Canadiens at Lightning, 2 PM ET in Tampa. The Lightning haven't won in 5 games and sit 2 points behind Montreal. A regulation win would move them past the Canadiens into 3rd in the Atlantic.\n#GoHabsGo #GoBolts #NHL",
+      "model": "claude-sonnet-5-6"
+    }
+  ],
+  "signoff": {
+    "editor_in_chief": "signed",
+    "at": "2026-12-31T18:39:29+00:00",
+    "reviews": {
+      "graphic check": {
+        "verdict": "pass",
+        "note": "goalie card and words name the goalies the win chance assumes"
+      },
+      "league check": {
+        "verdict": "pass",
+        "note": "nhl-preview against ESPN's feed"
+      },
+      "copy editor": {
+        "verdict": "pass"
+      },
+      "copy check": {
+        "verdict": "pass"
+      }
+    }
+  },
+  "starters": {
+    "MTL": "Jacob Fowler",
+    "TBL": "Andrei Vasilevskiy"
+  }
+}

@@ -15,7 +15,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]; sys.path[:0] = [str(ROOT), s
 import pandas as pd   # noqa: E402
 from brand import masthead_html, team_logo   # noqa: E402
 from career import CSS, INK, MUTE, shoot   # noqa: E402
-import card_facts as CF, goalie_skills as GS, ratings as B, resign as RS, skills as SK   # noqa: E402
+import card_facts as CF, card_guide as CG, goalie_skills as GS, ratings as B, resign as RS, skills as SK   # noqa: E402
 
 MIN_EV = 200
 full = lambda s: f"{s // 10000 % 100}-{s % 100:02d}"
@@ -25,7 +25,7 @@ BLUE, MID, RED = "#0B4EA2", "#E9E3D8", "#C0311E"
 TILES = [("off", "5-on-5<br>offense"), ("fin", "5-on-5 finishing<br>and passing"), ("pp", "Power play"), ("def", "5-on-5<br>defense"), ("pen", "Penalties drawn<br>and taken"), ("pk", "Penalty kill")]
 STATS = [("g", "Goals"), ("a", "Assists"), ("p", "Points"), ("p60", "Points per 60"), ("ixg", "Expected goals"), ("toi", "Ice time")]
 NONE = "Doesn't play it"; PLAIN = "background:#EFEBE3"
-TITLES = {False: ("How he rates <span>percentile, goals added a season against an average player, and rank</span>", "Skill by skill <span>this season only, per 60 minutes, with percentile. 99 is best, gray is neither good nor bad.</span>"),
+TITLES = {False: ("How he rates <span>percentile, goals added a season against an average player, and rank</span>", "Skill by skill <span>this season only, with percentile. 99 is best, gray is neither good nor bad.</span>"),
           True: ("Where he stops them <span>percentile, save percentage or goals saved per 100 shots, and rank</span>", "Skill by skill <span>this season only, with percentile. 99 is best, or the most for the gray ones.</span>")}
 GOALIE = ".tiles{grid-template-columns:repeat(5,1fr)!important}.grid i{line-height:46px!important}"
 
@@ -104,18 +104,18 @@ def value(rows, W=350, HT=222):
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("facts"); ap.add_argument("--out", default="out"); A = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument("facts"); ap.add_argument("--out", default="out"); ap.add_argument("--guide", action="store_true", help="also draw the page that explains every line"); A = ap.parse_args()
     D = json.loads(pathlib.Path(A.facts).read_text()); pid, col = D["id"], D["color"]; G = D.get("goalie"); X, K = goalie(pid) if G else (ratings(pid), None); R, pool = X["parts"], X["pool"]
     if G: job, blocks = "goalie", GS.BLOCKS
     else:
         K, T = SK.skills(X["games"], pool, pid); job, blocks = SK.role(T, X["table"], pid); E = D["edge"]; K |= {k: (v, int(p * 100), None, None) for k, (v, p) in E["stats"].items()}; assert E["games"] == len(X["games"].query("player_id == @pid")), "the NHL tracking numbers are from a different day: copy them again"
     print(X["through"], job, len(pool), {k: v for k, v in X.items() if k not in ("games", "table", "pool")}, K, sep="\n"); assert all(v[2] == len(pool) for v in R.values() if v), "ranked in different groups"
-    clock = lambda v: "%d:%02d" % divmod(round(v * 60), 60); fmt = {"toi": clock, "pptoi": clock, "g": "{:.0f}".format, "a": "{:.0f}".format, "p": "{:.0f}".format, "ixg": "{:.1f}".format, "xgs": "{:.0f}%".format, "oz": "{:.0f}%".format, "qual": "{:.1f}%".format, "rel": lambda v: (f"{v:+.0f}" if abs(v) >= .5 else "0").replace("-", "\u2212"), "lift60": lambda v: (f"{v:+.2f}" if abs(v) >= .005 else "0.00").replace("-", "\u2212"), **{k: "{:.0f}%".format for k in ("ptshare", "mine5", "ppshare", "pkshare")}, "pktoi": clock, "speed": "{:.1f}".format, "shot": "{:.1f}".format, "bursts": "{:.0f}".format, "miles60": "{:.1f}".format, "fin": (sign := lambda v: (f"{v:+.2f}" if abs(v) >= .005 else "0.00").replace("-", "\u2212"))}
+    clock = lambda v: "%d:%02d" % divmod(round(v * 60), 60); fmt = {"toi": clock, "pptoi": clock, "g": "{:.0f}".format, "a": "{:.0f}".format, "p": "{:.0f}".format, "ixg": "{:.1f}".format, "xgs": "{:.0f}%".format, "oz": "{:.0f}%".format, "qual": "{:.1f}%".format, "rel": lambda v: (f"{v:+.0f}" if abs(v) >= .5 else "0").replace("-", "\u2212"), "lift60": lambda v: (f"{v:+.2f}" if abs(v) >= .005 else "0.00").replace("-", "\u2212"), **{k: "{:.0f}%".format for k in ("ptshare", "mine5", "ppshare", "pkshare")}, "pktoi": clock, "speed": "{:.1f}".format, "att60": "{:.1f}".format, "sa60": "{:.1f}".format, "shot": "{:.1f}".format, "bursts": "{:.0f}".format, "miles60": "{:.1f}".format, "fin": (sign := lambda v: (f"{v:+.2f}" if abs(v) >= .005 else "0.00").replace("-", "\u2212"))}
     if G: fmt = {k: (lambda v: f"{v:.3f}".lstrip("0")) for k in ("hqsv", "svp", "pksv", "mid", "inner", "long")} | {k: "{:.0f}%".format for k in ("good", "bad", "steal")} | {k: "{:,.0f}".format for k in ("starts", "gp", "w", "so", "sv", "min")} | dict(xgps="{:.1f}%".format, gsae60=sign, ev=sign, rebgsa=sign, easy=sign, sa60="{:.1f}".format, gsae=lambda v: f"{v:+.1f}".replace("-", "\u2212"), sup="{:.1f}".format)
     val = lambda k: fmt.get(k, "{:.2f}".format)(K[k][0]) if K[k] else "n/a"; gray = GS.BUSY if G else SK.PLAIN; box = lambda k: f'<i style="{PLAIN if k in gray else shade(K[k][1])}">{K[k][1]}</i>' if K[k] else ""
     tile = lambda k, n: f'<div style="{shade(R[k][3])}"><u>{n}</u><b>{R[k][3]}</b>{signed(R[k][0])} goals, {nth(R[k][1])}</div>' if R.get(k) else f'<div class="na"><u>{n}</u><b>n/a</b>{NONE}</div>'
     line = "".join(f'<div><u>{n}</u><b>{val(k)}</b>{nth(K[k][2])}</div>' for k, n in (GS.LINE if G else STATS))
-    grid = "".join(f"<div><h3>{h}</h3><table>" + "".join(f'<tr><td>{n}</td><td>{val(k)}</td><td>{box(k)}</td></tr>' for k, n in rows) + "</table></div>" for h, rows in blocks)
+    grid = "".join(f"<div><h3>{h}<span>{"" if G else CG.UNIT.get(h, "")}</span></h3><table>" + "".join(f'<tr><td>{n}</td><td>{val(k)}</td><td>{box(k)}</td></tr>' for k, n in rows) + "</table></div>" for h, rows in blocks)
     cap = lambda n: RS.ceiling(2000 + int(n[:2]), RS.PAST | RS.NOW); money_ = lambda v: ("\u2212" if v <= -.05 else "") + f"${abs(v):.1f}M"
     if G:
         tiles = "".join(f'<div style="{shade(K[k][1])}"><u>{n}</u><b>{K[k][1]}</b>{val(k)}, {nth(K[k][2])}</div>' for k, n in GS.TILES); HT = 365
@@ -131,7 +131,7 @@ if __name__ == "__main__":
 h2{{font:800 23px/1.2 Inter;letter-spacing:-.015em;margin-bottom:9px}}h2 span{{font:500 18px/1.2 Inter;letter-spacing:0;color:{MUTE};margin-left:6px}}u{{text-decoration:none;display:block}}
 .tiles{{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:19px}}.tiles div{{padding:10px 4px 11px;border-radius:8px;text-align:center;font:600 18px/1.2 Inter}}.tiles u{{font:700 18px/1.2 Inter;height:44px;display:flex;align-items:center;justify-content:center}}.tiles b{{display:block;font:800 60px/1.08 Inter;letter-spacing:-.04em}}.tiles .na{{background:#EFEBE3;color:{MUTE}}}
 .line{{display:grid;grid-template-columns:repeat(6,1fr);margin-bottom:19px;background:#fff;border:1.5px solid {INK}26;border-radius:8px;padding:10px 0}}.line div{{text-align:center;font:600 18px/1.25 Inter;color:{MUTE};border-left:1.5px solid {INK}1c}}.line div:first-child{{border:0}}.line u{{font:700 18px/1.2 Inter;color:{INK}}}.line b{{display:block;font:800 42px/1.12 Inter;letter-spacing:-.035em;color:{INK}}}
-.grid{{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 30px;margin-bottom:20px}}h3{{font:800 19px/1 Inter;padding-bottom:7px;border-bottom:3px solid {INK}}}.grid td{{font:600 19px/1 Inter;padding:2.5px 0;border-top:1px solid {INK}20;text-align:right;white-space:nowrap}}.grid tr:first-child td{{border-top:0}}.grid td:first-child{{text-align:left;width:auto;font-size:18px;font-weight:500}}.grid td:nth-child(2){{width:62px;padding-right:9px}}.grid td:nth-child(3){{width:54px}}.grid i{{display:block;font:800 19px/31px Inter;text-align:center;border-radius:5px}}
+.grid{{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 30px;margin-bottom:20px}}h3{{font:800 19px/1 Inter;padding-bottom:7px;border-bottom:3px solid {INK}}}h3 span{{font:500 15px/1 Inter;color:{MUTE};margin-left:8px}}.grid td{{font:600 19px/1 Inter;padding:2.5px 0;border-top:1px solid {INK}20;text-align:right;white-space:nowrap}}.grid tr:first-child td{{border-top:0}}.grid td:first-child{{text-align:left;width:auto;font-size:18px;font-weight:500}}.grid td:nth-child(2){{width:62px;padding-right:9px}}.grid td:nth-child(3){{width:54px}}.grid i{{display:block;font:800 19px/31px Inter;text-align:center;border-radius:5px}}
 .three{{display:grid;grid-template-columns:repeat(3,350px);justify-content:space-between}}.three h2{{font-size:21px;margin-bottom:2px}}.three p b{{color:{BLUE}}}.three p{{font:500 17px/1.25 Inter;color:{MUTE}}}</style><body>{masthead_html("hockey", center=D["center"])}
 <div class="hero"><div class="art">{art}</div><div class="who"><h1>{D["title"]}</h1><p>{D["deck"]}</p></div><div class="all"><u>Overall</u><b>{R["war"][3]}</b>{nth(R["war"][1])} of {len(pool)} {group}{add}</div></div>
 <h2>{TITLES[bool(G)][0]}</h2><div class="tiles">{tiles}</div>
@@ -140,3 +140,10 @@ h2{{font:800 23px/1.2 Inter;letter-spacing:-.015em;margin-bottom:9px}}h2 span{{f
 <div class="three"><div><h2>Wins above replacement</h2><p>our rating after each season, 26-27 so far</p>{trend([(INK, X["wins"])], 6 if tall else 3, "{:.1f}", (3, 6) if tall else (3,), HT=HT)}</div><div>{mid}</div>
 <div><h2><em style="color:{BLUE};font-style:normal">Worth</em> <em style="font-style:normal;font-weight:500">vs</em> actual pay</h2><p>share of the cap, <b style="color:{MUTE}">surplus in $</b> on top</p>{value(deal, HT=HT)}</div></div></body>"""
     shoot(html, f"{A.out}/{D['slug']}-rating-card.png")
+    if A.guide:
+        if G: facts = dict(n=len(pool))
+        else:
+            r = X["games"].query("player_id == @pid"); s = r[["goals", "assists", "sog", "ixg", "gne"]].sum(); h = r.toi_sec.sum() / 3600; shots, a1, e = round(K["att60"][0] * h), round(K["a160"][0] * h), int(s.goals - s.gne)
+            facts = dict(n=len(pool), group=group, toi=clock(K["toi"][0]), share=round(100 * K["toi"][0] / 60), shots=shots, shots_gp=shots / len(r), g=int(s.goals), sog=int(s.sog), shpct=100 * s.goals / max(s.sog, 1), ixg=s.ixg, gne=int(s.gne), a1=a1, a2=int(s.assists) - a1,
+                         empty="Empty-netters are left out, and he has " + ("none." if not e else f"{e}."))
+        shoot(CG.page(masthead_html("hockey", center=D["center"]), D["title"].split("\n")[-1], blocks, val, facts, G, CSS, INK, MUTE, BLUE), f"{A.out}/{D['slug']}-card-guide.png")

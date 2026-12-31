@@ -1,0 +1,72 @@
+{
+ "game_id": 2026020638,
+ "date": "2026-12-30",
+ "game": "BUF@FLA",
+ "platforms": [
+  "x",
+  "bluesky"
+ ],
+ "start_utc": "2026-12-31 00:00:00+00:00",
+ "gotn": false,
+ "posts": [
+  {
+   "png": "out/preview/2026-12-30_BUF_at_FLA/cards/pick_1.png",
+   "alt": "Buffalo 20-14-5 at Florida 23-11-5. Modeled winner: Florida, 61.0%. Most likely finals: Florida 3-2 (5.8%), Florida 5-2 (5.6%), Florida 4-3 (5.4%). Grid of every final score per 100 simulated games.",
+   "text": "Sabres at Panthers, 7 PM ET at Amerant Bank Arena. Buffalo is 7-3 in its last 10 with a 3% power play. A regulation win would move the Sabres past Tampa Bay into 4th in the Atlantic.\n#Sabrehood #TimeToHunt #NHL",
+   "text_bsky": "Sabres at Panthers, 7 PM ET at Amerant Bank Arena. Buffalo is 7-3 in its last 10 with a 3% power play. A regulation win would move the Sabres past Tampa Bay into 4th in the Atlantic.\n#Sabrehood #TimeToHunt #NHL",
+   "more": [
+    [
+     "out/preview/2026-12-30_BUF_at_FLA/cards/little_1.png",
+     "This season, Buffalo then Florida, with league rank. Losses after leading: 12 (27th), 6 (6th); Record scoring first: 13-6-5 (24th), 16-2-2 (8th); Games scoring first: 24 of 39 (4th), 20 of 39 (16th); Wins after trailing: 9 (12th), 12 (2nd); Record in one-goal games: 10-3-5 (15th), 11-2-4 (5th); 3rd-period goal margin: +5 (12th), +9 (8th); Goals with goalie pulled: 0 (31st), 5 (8th); Record after a loss: 9-6-3 (12th), 10-4-1 (6th)."
+    ],
+    [
+     "out/preview/2026-12-30_BUF_at_FLA/cards/ladder_1.png",
+     "League rank of 32, Buffalo then Florida. Shots: 49.6% (17th), 51.8% (11th); Chances: 50.0% (16th), 50.5% (13th); Best chances: 49.5% (18th), 47.6% (23rd); Goals: 53.5% (7th), 52.8% (11th); Power play: 13.4% (31st), 25.6% (7th); Penalty kill: 76.3% (19th), 81.8% (7th); Goals saved: +2.4 (14th), +10.8 (4th)."
+    ],
+    [
+     "out/preview/2026-12-30_BUF_at_FLA/cards/goalies_1.png",
+     "The goalies. Confirmed starters. Ukko-Pekka Luukkonen, Buffalo: save percentage 0.888, +2.7 goals saved vs. expected (24th of 65), +3.2 over the last 10 games. Jacob Markstrom, Florida: save percentage 0.901, +7.1 goals saved vs. expected (12th of 65), +5.5 over the last 10 games."
+    ]
+   ]
+  }
+ ],
+ "built_utc": "2026-12-30T21:52:29.155572+00:00",
+ "status": "auto",
+ "needs_review": [],
+ "facts": {
+  "pick": "FLA 61%",
+  "finals": [
+   "3-2 5.8%",
+   "5-2 5.6%",
+   "4-3 5.4%"
+  ],
+  "model": "v3.2"
+ },
+ "copy": {
+  "day": "Wed Dec 30",
+  "when": "Tonight · 7:00 PM ET · Florida · ESPN+",
+  "headline_card": "The Sabres won 7 of 10 with a 3% power play",
+  "v2_pick_line": "Their power play ranks 31st this season. Florida has won 2 straight and sits 6 points ahead of Buffalo in the Atlantic.",
+  "little_keys": [
+   "blown_leads",
+   "win_scoring_first",
+   "first_goal_pct",
+   "comeback_wins",
+   "one_goal",
+   "p3_diff",
+   "extra_attacker_for",
+   "after_loss"
+  ],
+  "v2_little_title": "Buffalo has blown 12 leads, Florida 6",
+  "v2_little_line": "The Sabres have scored first 24 times and gone 13-6-5 in those games. Florida is 16-2-2 when it scores first.",
+  "v2_ladder_title": "Florida's hot power play meets an 88% kill",
+  "v2_ladder_line": "The Panthers' power play ranks 7th and is at 31% over the last 10 games. Buffalo's penalty kill ranks 19th but is at 88% in its last 10.",
+  "v2_goalies_title": "Markstrom tops Luukkonen, .901 to .888",
+  "post": {
+   "text": "Sabres at Panthers, 7 PM ET at Amerant Bank Arena. Buffalo is 7-3 in its last 10 with a 3% power play. A regulation win would move the Sabres past Tampa Bay into 4th in the Atlantic.",
+   "text_bsky": "Sabres at Panthers, 7 PM ET at Amerant Bank Arena. Buffalo is 7-3 in its last 10 with a 3% power play. A regulation win would move the Sabres past Tampa Bay into 4th in the Atlantic."
+  },
+  "hashtags": "#Sabrehood #TimeToHunt",
+  "written_by": "claude-sonnet-5-6"
+ }
+}

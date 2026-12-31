@@ -1,0 +1,157 @@
+{
+ "text": "Thunder 116, Bucks 104\n\nThe Thunder led for 43 of 48 minutes. The Thunder led by as many as 24.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #ThunderUp #FearTheDeer",
+ "alt": "The Fine Print NBA recap: Thunder 116, Bucks 104. Win-chance chart with the biggest swings, a court map of where the points came from, and how often each team wins with average shooting. Oklahoma City was down 4 with 9:43 left in the first, when its chance was 73%. Shai Gilgeous-Alexander scored 40 with 9 assists, and Milwaukee never got within 8 in the final five minutes.",
+ "gotn": false,
+ "facts": {
+  "claim_fails": [],
+  "game": "401910216",
+  "date": "2026-12-29",
+  "score": {
+   "OKC": 116,
+   "MIL": 104
+  },
+  "pregame_home": 0.81,
+  "pregame_margin_home": 10,
+  "pregame_injuries": {
+   "OKC": [
+    [
+     "Shai Gilgeous-Alexander",
+     "missed last 1",
+     2
+    ],
+    [
+     "Chet Holmgren",
+     "out",
+     1
+    ],
+    [
+     "Jalen Williams",
+     "out",
+     1
+    ],
+    [
+     "Ajay Mitchell",
+     "out",
+     1
+    ]
+   ],
+   "MIL": [
+    [
+     "Jaime Jaquez Jr.",
+     "out",
+     1
+    ],
+    [
+     "Ryan Rollins",
+     "out",
+     1
+    ],
+    [
+     "Myles Turner",
+     "out",
+     1
+    ],
+    [
+     "Kyle Kuzma",
+     "out",
+     1
+    ]
+   ]
+  },
+  "low": [
+   0.7340815910187846,
+   "Q1 9:43",
+   -4
+  ],
+  "four_factors": {
+   "efg": 4.595724238961881,
+   "tovr": 6.654081462601017,
+   "orbr": -1.8057123306823661,
+   "ftr": 0.36549532431518095
+  },
+  "fine_print_margin": {
+   "team": "OKC",
+   "points": 3.9
+  },
+  "luck3": {
+   "OKC": 5.934075957764387,
+   "MIL": 7.267648847365802
+  },
+  "luckft": {
+   "OKC": 0.6557221166159977,
+   "MIL": 0.18661668595814973
+  },
+  "win": "OKC",
+  "lose": "MIL",
+  "how_rare": {
+   "p_low": "Thunder down 4 with 9:43 left in the first, their biggest deficit.",
+   "p_late": "Thunder up 8 with 5:00 left. Bucks never cut into it.",
+   "p_big": "Bennett Stirtz's 25‑foot three with 10:04 left in the fourth. Thunder: 88% to 92%.",
+   "p_swing": "1 lead change and 2 ties. Thunder led for 43 of 48 minutes."
+  },
+  "nick": {
+   "OKC": "Thunder",
+   "MIL": "Bucks"
+  },
+  "gotn": false,
+  "records": {
+   "OKC": "19-14",
+   "MIL": "5-29"
+  },
+  "line_scores": {
+   "OKC": "30|32|26|28",
+   "MIL": "25|22|30|27"
+  },
+  "biggest_runs": [
+   "13-0 MIL Q3 7:46 to Q3 4:49",
+   "11-0 OKC Q2 0:43 to Q3 9:52",
+   "8-0 OKC Q1 9:27 to Q1 6:33"
+  ],
+  "cold_spells": {
+   "OKC": [
+    6,
+    "Q3 8:09",
+    "Q3 4:32"
+   ],
+   "MIL": [
+    7,
+    "Q2 0:27",
+    "Q3 9:32"
+   ]
+  },
+  "expected_points": {
+   "OKC": 104.1,
+   "MIL": 100.2
+  },
+  "rarity_top_pct": {
+   "p_low": 93.6,
+   "p_late": 55.0,
+   "p_big": 93.6,
+   "p_swing": 85.7
+  },
+  "deck": "Oklahoma City was down 4 with 9:43 left in the first, when its chance was 73%. Shai Gilgeous-Alexander scored 40 with 9 assists, and Milwaukee never got within 8 in the final five minutes.",
+  "kicker": "Thunder led for 43 of 48 minutes"
+ },
+ "headline": "Thunder 116, Bucks 104",
+ "png": "NBA Recap MIL at OKC.png",
+ "built_at": "2026-12-30T03:27:12.934300+00:00",
+ "status": "auto",
+ "cards": [
+  {
+   "png": "cards/401910216_1.png",
+   "alt": "Thunder 116, Bucks 104. Oklahoma City was down 4 with 9:43 left in the first, when its chance was 73%. Shai Gilgeous-Alexander scored 40 with 9 assists, and Milwaukee never got within 8 in the final five minutes. Win chance by minute, Thunder low 73%. Deserved to win: 60% Thunder, if both teams shot at average rates. Expected: Thunder by 4. Final: Thunder by 12. Best games: Shai Gilgeous-Alexander 40 pts, 2 reb, 9 ast; Brayden Burries 24 pts, 5 reb, 4 ast."
+  },
+  {
+   "png": "cards/401910216_2.png",
+   "alt": "Thunder 116, Bucks 104. Court map of where the points came from. Thunder: at the rim 28, other twos 32, corner threes 18, other threes 21, free throws 17. Bucks: at the rim 22, other twos 16, corner threes 24, other threes 27, free throws 15."
+  },
+  {
+   "png": "cards/401910216_3.png",
+   "alt": "Thunder 116, Bucks 104. The four biggest swings, with the Thunder win chance before and after: Q1 10:11, Brayden Burries makes a 23-foot three, 77% to 74%; Q1 9:43, Tyler Herro makes a 25-foot three pointer, 77% to 73%; Q4 10:04, Bennett Stirtz makes a 25-foot three, 88% to 92%; Q4 9:15, Ousmane Dieng makes a 25-foot three pointer, 93% to 89%."
+  },
+  {
+   "png": "cards/401910216_4.png",
+   "alt": "Thunder 116, Bucks 104. Deserved to win: 60% Thunder, if both teams shot at average rates. Expected: Thunder by 4. Final: Thunder by 12. Expected points: Thunder 104, Bucks 100. 8-point shooting swing to the Thunder, smaller than in 57% of games."
+  }
+ ]
+}

@@ -1,0 +1,52 @@
+{
+ "post": "Tampa Bay's win chance hit 100% with 6 seconds left. Nashville tied it in the third, then won the shootout.",
+ "alt": "Graphic for Predators 5, Lightning 4 (SO), Nashville at Tampa Bay. Shows Tampa Bay's win chance after each goal, peaking at 100% with 0:06 left. Deserve to Win gives Nashville 70.7% and Tampa Bay 29.3%, from a grid of simulated scores. Also includes a rink map of goals and chances, a team chances table, every shot in order, three stars and both goalies.",
+ "written_by": "claude-haiku-5-5",
+ "fact_lock": [
+  [
+   "post",
+   "See the win chance after each goal.",
+   "unread: after, chance, goal, win"
+  ],
+  [
+   "fine_print",
+   "Nashville had 3.57 expected goals (a shot-quality total) to Tampa Bay's 2.29, and Tampa Bay led 4-1 at 6:15 of the second.",
+   "led 4-1 ; time words; also unread: 2, 3, 5, 7, 9, goals, shot"
+  ],
+  [
+   "fine_print",
+   "Nashville tied it at 4-4 by 19:58 of the third, then won the shootout.",
+   "unread: 1, 5, 8, 9"
+  ],
+  [
+   "vt",
+   "Replaying every shot at league-average goaltending, Nashville wins 70.7% of the time.",
+   "zone time ; also unread: every, shot, wins"
+  ],
+  [
+   "vt",
+   "Tampa Bay scored four on 2.29 expected, and Saros let in 1.71 more goals than expected.",
+   "unread: 1, 2, 7, 9, goals, more"
+  ],
+  [
+   "calls",
+   "100% Tampa Bay's best win chance, with 0:06 left",
+   "not confirmed"
+  ],
+  [
+   "calls",
+   "52-39 Unblocked shot attempts for Nashville, to 39 for Tampa Bay",
+   "not confirmed"
+  ],
+  [
+   "calls",
+   "3.57 Expected goals for Nashville, to 2.29 for Tampa Bay",
+   "not confirmed"
+  ],
+  [
+   "calls",
+   "-1.71 Goals saved above expected by J. Saros (25 of 29)",
+   "not confirmed"
+  ]
+ ]
+}

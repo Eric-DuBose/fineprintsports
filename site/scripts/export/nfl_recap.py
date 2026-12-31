@@ -438,7 +438,7 @@ def turning(M, pf, plays, ix, resort):
         after = min(max(w + wa, 0), 1)
         txt = strip(re.search(r'<span class="kq">.*?</span>(.*?)</span><span class="kc">', M["rows_"][n]).group(1))
         txt = fumbler(x, txt)
-        rows.append(dict(i=ix.get(int(x.play_id)), q=M["qlab"](x), text=txt, a=f"{w * 100:.0f}%", b=f"{after * 100:.0f}%", team=WIN if wa >= 0 else M["LOSE"]))
+        rows.append(dict(i=ix.get(int(x.play_id)), q=M["qlab"](x), text=txt, a=f"{M['wpc'](w)}%", b=f"{M['wpc'](after)}%", team=WIN if wa >= 0 else M["LOSE"]))
     if resort: rows.sort(key=lambda z: z["i"] if z["i"] is not None else 0)
     return dict(title=pf.get("tp_title") or M["tp_title"], rows=rows, cap=fixcap(M, strip(pf.get("tp_cap") or M["tp_cap"])))
 
@@ -468,7 +468,7 @@ def extras(M, lk, pf, fix_name=lambda n, t: n, posted=False):
                callouts=callouts(M, pf, lk, D["win"]), plays=plays, scores=scoring(M, plays), turning=T, dtw=D, drives=dr, rare=rarity(M), n_gt=len(M["GT"]),
                match=matchups(M, era, fix_name, order, warn), who=who(M, pf, era, order, posted), verdict=verdict(M, pf, era),
                players=players(M, pids), credit=credit_rows(M, ix, order),
-               pre=f"{float(pf.get('pre_w', M['pre_w'])) * 100:.0f}%", low=f"{float(pf.get('min_w', M['min_w'])) * 100:.0f}%", start=r(M["START"], 4))
+               pre=f"{float(pf.get('pre_w', M['pre_w'])) * 100:.0f}%", low=f"{M['wpc'](float(pf.get('min_w', M['min_w'])))}%", start=r(M["START"], 4))
     if old: out["old"] = dict(team=old["dw"][0], pct=f'{old["dw"][1]}%')   # posted on earlier models: the page says so
     if warn: print(M["GID"], "page notes:", *warn, sep="\n  ")
     out["notes"] = warn

@@ -1,0 +1,139 @@
+{
+ "text": "Maple Leafs 5, Ducks 2\n\nThe Maple Leafs never trailed. Easton Cowan scored twice for the Maple Leafs.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #LeafsForever #FlyTogether",
+ "text_bsky": "Maple Leafs 5, Ducks 2\n\nThe Maple Leafs never trailed. Easton Cowan scored twice for the Maple Leafs.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #LeafsForever #FlyTogether",
+ "alt": "Graphic for Toronto 5, Anaheim 2. Win chance after each goal for Anaheim, peaking at 55% and ending at 1%. Deserve to Win gives Toronto 71.2% and Anaheim 28.8%, with a grid of simulated scores. Rink map of goals and chances, a team chance table, and every shot in order. Three stars: Easton Cowan, William Nylander, Gavin McKenna. Goalies: A. Stolarz, 30 saves on 32 shots; L. Dostal, 24 on 28.",
+ "game_id": "2026020636",
+ "png": "2026020636.png",
+ "built_at": "2026-12-30T05:46:08.795798+00:00",
+ "facts": {
+  "game_id": 2026020636,
+  "final": "Maple Leafs 5, Ducks 2",
+  "winner": "Toronto",
+  "loser": "Anaheim",
+  "home": "Anaheim",
+  "away": "Toronto",
+  "game_of_the_night": false,
+  "records_after": {
+   "Toronto": "13-21-7, 33 pts",
+   "Anaheim": "19-19-3, 41 pts"
+  },
+  "shots_on_goal": {
+   "Toronto": 29,
+   "Anaheim": 32
+  },
+  "unblocked_shots": {
+   "Toronto": 44,
+   "Anaheim": 44
+  },
+  "xg_no_empty_net": {
+   "Toronto": 4.17,
+   "Anaheim": 2.77
+  },
+  "empty_net_goals": {
+   "Toronto": 1,
+   "Anaheim": 0
+  },
+  "story_on_graphic": {
+   "headline": "The Maple Leafs never trailed and led for 55 minutes",
+   "sentence": "The Maple Leafs had the better chances, 4.17 xG to 2.77, and Easton Cowan scored twice."
+  },
+  "xg_5v5": {
+   "Toronto": 3.29,
+   "Anaheim": 2.18
+  },
+  "deserve_to_win_pct": {
+   "Toronto": 71.2,
+   "Anaheim": 28.8
+  },
+  "pregame_win_chance_pct": {
+   "Toronto": 44,
+   "Anaheim": 56
+  },
+  "loser_never_topped_its_pregame_win_chance_pct": 56,
+  "win_chance_after_each_goal_home_pct": [
+   39,
+   55,
+   38,
+   18,
+   30,
+   14,
+   1
+  ],
+  "offensive_zone_time_pct": {
+   "Toronto": 49,
+   "Anaheim": 51
+  },
+  "faceoffs_won": {
+   "Toronto": 32,
+   "Anaheim": 26
+  },
+  "faceoff_impact_win_chance_points_to_away": -2.5,
+  "power_plays_goals": {
+   "Toronto": "2 (1)",
+   "Anaheim": "1 (0)"
+  },
+  "goalies": {
+   "ANA": [
+    {
+     "name": "L. Dostal",
+     "saves": 24,
+     "shots": 28,
+     "gsax": 0.17,
+     "pctile_vs_nhl_starts": 52
+    }
+   ],
+   "TOR": [
+    {
+     "name": "A. Stolarz",
+     "saves": 30,
+     "shots": 32,
+     "gsax": 0.77,
+     "pctile_vs_nhl_starts": 68
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Easton Cowan",
+    "team": "TOR",
+    "game_score": 2.23,
+    "line": "2 goals, 0.82 individual xG, 3 shots"
+   },
+   {
+    "name": "William Nylander",
+    "team": "TOR",
+    "game_score": 2.22,
+    "line": "3 assists, 0.26 individual xG, 1 shot"
+   },
+   {
+    "name": "Gavin McKenna",
+    "team": "TOR",
+    "game_score": 1.52,
+    "line": "1 goal, 1 assist, 0.34 individual xG, 1 shot"
+   }
+  ]
+ },
+ "headline": "Maple Leafs 5, Ducks 2",
+ "pregame_source": "card",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude",
+ "cards": [
+  {
+   "png": "cards/2026020636_1.png",
+   "alt": "Maple Leafs 5, Ducks 2. Deserve to win: Maple Leafs, 71%, with every shot replayed at its chance of going in. Grid of how often each score came up."
+  },
+  {
+   "png": "cards/2026020636_2.png",
+   "alt": "Maple Leafs 5, Ducks 2. Rink map of every goal and big chance. Goals: Cowan (Maple Leafs), 1st 3:59, 18 feet, 21% chance; LaCombe (Ducks), 1st 9:23, 22 feet, 5% chance; Cowan (Maple Leafs), 1st 10:38, 6 feet, 19% chance; Duhaime (Maple Leafs), 2nd 9:01, 4 feet, 24% chance; Caulfield (SH) (Ducks), 2nd 15:12, 15 feet, 20% chance; McKenna (PP) (Maple Leafs), 2nd 16:11, 3 feet, 34% chance; Paul (EN) (Maple Leafs), 3rd 16:47, 85 feet, 43% chance."
+  },
+  {
+   "png": "cards/2026020636_3.png",
+   "alt": "Maple Leafs 5, Ducks 2. The chances, Maple Leafs then Ducks: xG (5-on-5) 3.29 to 2.18; xG (all) 4.17 to 2.77; Offensive zone 48.5% to 51.5%; Time in the lead 54:46 to 0:00; Best chances 11 to 4; Inner-slot shots 15 to 8; Power-play goals 1 for 2 to 0 for 1; Power-play xG 0.87 to 0.13; xG off faceoffs 0.18 to 0.31; Faceoffs won 32 (55%) to 26 (45%); Faceoff impact −2.5% to +2.5%."
+  },
+  {
+   "png": "cards/2026020636_4.png",
+   "alt": "Maple Leafs 5, Ducks 2. Every unblocked shot in order by period: Maple Leafs 44, Ducks 44, with goals, best chances and power plays marked, and the score and win chance after each goal."
+  }
+ ]
+}

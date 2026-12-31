@@ -1,0 +1,53 @@
+{
+  "x": [
+    "https://x.com/i/status/2138419779677442385"
+  ],
+  "x_done": true,
+  "bluesky": [
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5wdpxcoev2c"
+  ],
+  "bsky_refs": [
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n5wdpxcoev2c",
+      "cid": "bafyreicg2ckd2rfivx6jj65dwia2fwcpacs7k7co6qjnksdlmfkvzuqzvu"
+    }
+  ],
+  "bluesky_done": true,
+  "updated_at": "2026-12-30T23:39:43.542427+00:00",
+  "copy_editor": [
+    {
+      "verdict": "FIX",
+      "problems": [
+        "\"These are also the league's two worst penalty kills\" follows a sentence about the Canucks only, so \"These\" doesn't clearly mean both teams. The story is also tightened to two sentences.",
+        "Not blocking, for the writer to check: the first card has 8-31-2 Vancouver as the modeled winner at 51.4% over 16-14-7 Seattle. The grid agrees with that number, but the team stats make it look odd, so check that the model's teams aren't swapped."
+      ],
+      "before": "Kraken at Canucks, 9:30 PM ET in Vancouver. The Canucks have won 3 of 19 at home. These are also the league's two worst penalty kills. With a win, Seattle passes Anaheim for 4th in the Pacific.\n#SeaKraken #Canucks #NHL",
+      "after": "Kraken at Canucks, 9:30 PM ET, is a meeting of the league's two worst penalty kills. Vancouver has won 3 of 19 at home, and a win would move Seattle past Anaheim for 4th in the Pacific.\n\n#SeaKraken #Canucks #NHL",
+      "model": "claude-sonnet-5-6"
+    }
+  ],
+  "signoff": {
+    "editor_in_chief": "signed",
+    "at": "2026-12-30T23:39:33+00:00",
+    "reviews": {
+      "graphic check": {
+        "verdict": "pass",
+        "note": "goalie card and words name the goalies the win chance assumes"
+      },
+      "league check": {
+        "verdict": "pass",
+        "note": "nhl-preview against ESPN's feed"
+      },
+      "copy editor": {
+        "verdict": "fix"
+      },
+      "copy check": {
+        "verdict": "pass"
+      }
+    }
+  },
+  "starters": {
+    "SEA": "Joey Daccord",
+    "VAN": "Leevi Meriläinen"
+  }
+}

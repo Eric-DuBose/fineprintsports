@@ -34,6 +34,11 @@ events.json from the lookin-output branch, then `python3 nhl/lookin/story.py <th
 It finds the last game itself. Pull again at the end of the period: the NHL removes and changes shots during play. Check the score and
 the last game's result somewhere else, then send Eric the card and a caption on what is and isn't working, for and against. Never posted by us
 unless he says so. Layout is locked: lines only, tonight in team color, last game dotted black, no expected line.
+Against more than one game (Eric, Dec 29 2026): add `--last 5` for the average of the last 5 at the same point of the game. The average and tonight's
+numbers both stop at the end of regulation. Table rows are his: goals, shots, high-quality % (15% or better to score), shots per 60, blocks,
+turnovers (own giveaways plus the other team's takeaways), expected goals, then the xG gap. For a live run, refresh about every 5 minutes of game
+clock and at each period's end, and check score, shots, blocks and turnovers against api-web.nhle.com/v1/gamecenter/<id>/right-rail before sending.
+`--adjust` restates the past xG and shots for tonight's opponent (M-036, in test): only when Eric asks for it.
 
 Head-to-head card (G-113; Eric, Dec 29 2026: "I love it"), any NHL game, live or finished, one team against the other: on call, whenever he names a
 game or asks for "all games". Run the "NHL head-to-head cards" Action with games="all", "live", teams ("CAR TBL") or game ids, plus a date for a past day

@@ -1,0 +1,141 @@
+{
+ "text": "Rangers 5, Red Wings 4\n\nOpen it to see where each one came from.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #LGRW #NYR",
+ "text_bsky": "Rangers 5, Red Wings 4\n\nOpen it to see where each one came from.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #LGRW #NYR",
+ "alt": "Final score Red Wings 4, Rangers 5. Win chance after every goal, with New York at 65% before puck drop. Deserve to Win grid of possible scores: New York 71.4%, Detroit 28.6%. Rink map of goals and chances, table of team chances (New York 3.00 expected goals, Detroit 1.91), every shot in order, three stars and goaltenders: Garand 22 of 26, Tarasov 21 of 26.",
+ "game_id": "2026020629",
+ "png": "2026020629.png",
+ "built_at": "2026-12-30T02:58:51.627956+00:00",
+ "facts": {
+  "game_id": 2026020629,
+  "final": "Red Wings 4, Rangers 5",
+  "winner": "New York",
+  "loser": "Detroit",
+  "home": "New York",
+  "away": "Detroit",
+  "game_of_the_night": false,
+  "records_after": {
+   "Detroit": "15-20-5, 35 pts",
+   "New York": "21-16-3, 45 pts"
+  },
+  "shots_on_goal": {
+   "Detroit": 26,
+   "New York": 26
+  },
+  "unblocked_shots": {
+   "Detroit": 37,
+   "New York": 42
+  },
+  "xg_no_empty_net": {
+   "Detroit": 1.91,
+   "New York": 3.0
+  },
+  "empty_net_goals": {
+   "Detroit": 0,
+   "New York": 0
+  },
+  "story_on_graphic": {
+   "headline": "The Rangers never trailed and led for 59 minutes",
+   "sentence": "The Rangers had the better chances, 3.00 xG to 1.91, and Vladimir Tarasenko scored twice."
+  },
+  "xg_5v5": {
+   "Detroit": 1.16,
+   "New York": 1.32
+  },
+  "deserve_to_win_pct": {
+   "Detroit": 28.6,
+   "New York": 71.4
+  },
+  "pregame_win_chance_pct": {
+   "Detroit": 35,
+   "New York": 65
+  },
+  "loser_never_topped_its_pregame_win_chance_pct": 35,
+  "win_chance_after_each_goal_home_pct": [
+   78,
+   87,
+   78,
+   88,
+   95,
+   90,
+   95,
+   90,
+   96
+  ],
+  "offensive_zone_time_pct": {
+   "Detroit": 54,
+   "New York": 46
+  },
+  "faceoffs_won": {
+   "Detroit": 36,
+   "New York": 36
+  },
+  "faceoff_impact_win_chance_points_to_away": -7.5,
+  "power_plays_goals": {
+   "Detroit": "2 (0)",
+   "New York": "4 (2)"
+  },
+  "goalies": {
+   "NYR": [
+    {
+     "name": "D. Garand",
+     "saves": 22,
+     "shots": 26,
+     "gsax": -2.09,
+     "pctile_vs_nhl_starts": 8
+    }
+   ],
+   "DET": [
+    {
+     "name": "D. Tarasov",
+     "saves": 21,
+     "shots": 26,
+     "gsax": -2.0,
+     "pctile_vs_nhl_starts": 9
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Vladimir Tarasenko",
+    "team": "NYR",
+    "game_score": 2.95,
+    "line": "2 goals, 1 assist, 0.27 individual xG, 4 shots"
+   },
+   {
+    "name": "Ryan McLeod",
+    "team": "NYR",
+    "game_score": 2.41,
+    "line": "3 assists, 0.17 individual xG, 2 shots"
+   },
+   {
+    "name": "Will Cuylle",
+    "team": "NYR",
+    "game_score": 2.1,
+    "line": "3 assists, 0.03 individual xG, 2 shots"
+   }
+  ]
+ },
+ "headline": "Rangers 5, Red Wings 4",
+ "pregame_source": "card",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude",
+ "cards": [
+  {
+   "png": "cards/2026020629_1.png",
+   "alt": "Rangers 5, Red Wings 4. Deserve to win: Rangers, 71%, with every shot replayed at its chance of going in. Grid of how often each score came up."
+  },
+  {
+   "png": "cards/2026020629_2.png",
+   "alt": "Rangers 5, Red Wings 4. Rink map of every goal and big chance. Goals: Tarasenko (Rangers), 1st 1:27, 39 feet, 4% chance; Gavrikov (Rangers), 1st 4:39, 36 feet, 9% chance; Chiarot (Red Wings), 1st 9:37, 71 feet, 0% chance; Dorofeyev (PP) (Rangers), 1st 16:03, 38 feet, 7% chance; Lafrenière (PP) (Rangers), 2nd 6:13, 4 feet, 76% chance; Danielson (Red Wings), 2nd 6:32, 10 feet, 15% chance; Tarasenko (Rangers), 2nd 7:21, 28 feet, 20% chance; DeBrincat (Red Wings), 2nd 8:07, 40 feet, 1% chance; Faulk (Red Wings), 3rd 17:46, 46 feet, 5% chance."
+  },
+  {
+   "png": "cards/2026020629_3.png",
+   "alt": "Rangers 5, Red Wings 4. The chances, Red Wings then Rangers: xG (5-on-5) 1.16 to 1.32; xG (all) 1.91 to 3.00; Offensive zone 54.3% to 45.7%; Time in the lead 0:00 to 58:33; Best chances 2 to 6; Inner-slot shots 5 to 7; Power-play goals 0 for 2 to 2 for 4; Power-play xG 0.23 to 1.68; xG off faceoffs 0.10 to 0.58; Faceoffs won 36 (50%) to 36 (50%); Faceoff impact −7.5% to +7.5%."
+  },
+  {
+   "png": "cards/2026020629_4.png",
+   "alt": "Rangers 5, Red Wings 4. Every unblocked shot in order by period: Red Wings 37, Rangers 42, with goals, best chances and power plays marked, and the score and win chance after each goal."
+  }
+ ]
+}

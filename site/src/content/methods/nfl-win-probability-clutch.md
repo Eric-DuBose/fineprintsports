@@ -2,7 +2,7 @@
 title: "NFL win probability, swing plays and player credit"
 dek: "Our own win-probability model, how we pick a game's biggest swings, and how each play's value is split among players."
 sport: nfl
-version: "3.1"
+version: "3.2"
 updated: 2026-12-29
 order: 31
 ---
@@ -54,6 +54,11 @@ nflverse model scores 0.430.
 ### Field goal tries
 Before a field goal try, the win chance weighs what a make and a miss would leave by how often kicks from that distance go in.
 Earlier versions rated many of those snaps too high, so a team's own made field goal could lower its chance.
+
+### Late third downs for a team in the lead
+A win chance that is right does not move on average over all third downs. Ours fell about 2 points on late ones in field goal range
+for a team up 1 to 5, so it was too high before the snap. The late model now gets a second fit for the team in the lead, trained on
+how each game's chances moved as well as on who won. That cuts the fault by about half.
 
 ### Validation (out of sample)
 | Test season | Trained on | Snaps | Brier (FP-WP) | Brier (nflverse Vegas WP) | Log loss (FP-WP / nflverse) | AUC (FP-WP / nflverse) |
@@ -138,6 +143,7 @@ game was decided.
 `nfl/credit.py` (player and special-teams credit, impact, Player of the Game), `nfl/recap.py` (swing plays).
 
 ## Changelog
+- **3.2 (Dec 29, 2026):** a second late fit for a team in the lead. Recaps already posted keep their numbers.
 - **3.1 (Dec 29, 2026):** field goal tries are priced from a make and a miss. Recaps already posted keep their numbers.
 - **3.0 (Dec 27, 2026):** a separate model for the last 10 minutes and a kneel-out rule. Recaps posted before December 28 keep
   their numbers.

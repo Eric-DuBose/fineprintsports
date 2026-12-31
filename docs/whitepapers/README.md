@@ -14,7 +14,7 @@ improvement list for each sport are in `review/nhl-findings.md`, `review/nba-fin
 | 1 | FP-xG, expected goals per unblocked shot | `nhl/game/xg.py` | recap xG (all, 5v5), shot map, tonight xG share, pregame odds | [nhl-expected-goals.md](nhl-expected-goals.md) |
 | 2 | Pregame win chance v3 (5v5 xG share, starting goalie GSAx, special teams, lineup vs usual, back-to-back, home ice; date-ordered, fit on all earlier games; v2 as fallback; injury-news number logged in shadow, Dec 12) | `nhl/game/pregame_v3.py`, `tonight.py`, `nhl/game/preview.py` | tonight card "win chance", Game of the Night closeness, preview score sim | [nhl-pregame-win-chance.md](nhl-pregame-win-chance.md) |
 | 2b | Pregame win chance v2 (5v5 xG share only), fallback and recap prior | `nhl/game/pregame.py` | v3 fallback, recap puck-drop chance, live WP prior | [nhl-pregame-win-chance.md](nhl-pregame-win-chance.md), v3 review [review/nhl-pregame-v3.md](review/nhl-pregame-v3.md) |
-| 3 | Live win probability v2 (score, time, effective skater edge, pregame prior) | `nhl/game/gamedata.py` (`fit_wp`) | recap "How it swung" | [nhl-live-win-probability.md](nhl-live-win-probability.md) |
+| 3 | Live win probability v2.1 (score, time, effective skater edge, pregame prior; late one-goal leads, Dec 30) | `nhl/game/gamedata.py` (`fit_wp`) | recap "How it swung" | [nhl-live-win-probability.md](nhl-live-win-probability.md) |
 | 4 | Deserve to Win, shot replay | `nhl/game/gamedata.py` (`replay`) | recap Deserve to Win meter and verdict | [nhl-deserve-to-win.md](nhl-deserve-to-win.md) |
 | 5 | Goalie goals saved above expected (GSAx) and percentiles | `nhl/game/gamedata.py` (`goalie_line`) | recap goalie ridgelines | [nhl-goalie-gsax.md](nhl-goalie-gsax.md) |
 | 6 | Game Score and the three stars | `nhl/game/gamedata.py`, `nhl/game/recap.py` | recap stars | [nhl-game-score.md](nhl-game-score.md) |
@@ -47,7 +47,7 @@ improvement list for each sport are in `review/nhl-findings.md`, `review/nba-fin
 | # | Model | Code | Feeds | Whitepaper |
 |---|---|---|---|---|
 | 22 | Expected points (EP/EPA, regularized v2), field goal make model | `nfl/models.py` | recap EPA, player lines, kicks | [nfl-expected-points.md](nfl-expected-points.md) |
-| 23 | FP-WP v3.1, house win probability (separate model for the last 10:00 and a kneel-out rule, Dec 27; field goal tries priced from make and miss, Dec 29) | `nfl/wp_model.py` | recap swing chart, WPA | [nfl-win-probability.md](nfl-win-probability.md) |
+| 23 | FP-WP v3.2, house win probability (separate model for the last 10:00 and a kneel-out rule, Dec 27; field goal tries priced from make and miss, and a second late fit for a team in the lead, Dec 29) | `nfl/wp_model.py` | recap swing chart, WPA | [nfl-win-probability.md](nfl-win-probability.md) |
 | 24 | Deserve to Win, play replay (v3) | `nfl/play_replay.py` | recap Deserve to Win, modeled final, The Verdict | [nfl-deserve-to-win.md](nfl-deserve-to-win.md) |
 | 25 | Player credit and Player of the Game | `nfl/credit.py` | recap Player of the Game, player EPA and WPA | [nfl-player-credit.md](nfl-player-credit.md) |
 | 26 | Recap QC gate | `nfl/qc.py`, `nfl/validate.py` | holds a recap that fails | [nfl-recap-qc.md](nfl-recap-qc.md) |

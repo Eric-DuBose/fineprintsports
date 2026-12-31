@@ -31,14 +31,14 @@ def test_games_after_the_slate_do_not_count():
 
 
 def test_gap_flag_shows_points_never_the_market_number():
-    D = slate(1, .70, 1); M = pd.DataFrame({"date": ["2026-12-20"], "game": ["A0@B0"], "p_mkt": [.5737]})
+    D = slate(1, .70, 1); M = pd.DataFrame({"date": ["2026-12-20"], "game": ["A0@B0"], "p_mkt": [.5237]})
     lines, flags = MW.grade("nba", D, M, "2026-12-20")
     text = "\n".join(lines + flags)
-    assert flags[0].startswith("GAP 2026-12-20 NBA A0@B0") and "12.6 points above" in flags[0]
-    assert "57.4" not in text and "57.3" not in text
+    assert flags[0].startswith("GAP 2026-12-20 NBA A0@B0") and "17.6 points above" in flags[0]
+    assert "52.4" not in text and "52.3" not in text
 
 
-@pytest.mark.parametrize("sport,gap,flagged", [("nfl", .14, False), ("nfl", .16, True), ("nba", .09, True), ("nhl", .09, True), ("nhl", .07, False)])
+@pytest.mark.parametrize("sport,gap,flagged", [("nfl", .14, False), ("nfl", .16, True), ("nba", .14, False), ("nba", .16, True), ("nhl", .09, True), ("nhl", .07, False)])
 def test_gap_threshold_by_sport(sport, gap, flagged):
     M = pd.DataFrame({"date": ["2026-12-20"], "game": ["A0@B0"], "p_mkt": [.70 - gap]})
     _, flags = MW.grade(sport, slate(1, .70, 1), M, "2026-12-20")

@@ -1,0 +1,18 @@
+{
+ "kicker": "Oubre's 23-footer with 7 seconds left decided it",
+ "deck": "Indiana trailed by 15 with 5:17 left in the fourth, when our model gave the Pacers a 1% chance.",
+ "post": "Indiana had a 1% chance with 5:17 left in the fourth.",
+ "written_by": "claude-haiku-5-5",
+ "fact_lock": [
+  [
+   "post",
+   "Kelly Oubre Jr. hit the go-ahead three with 7 seconds left.",
+   "unread: 7, ahead, seconds, three; a player with nothing confirmed"
+  ],
+  [
+   "deck",
+   "Aaron Nesmith's 26-footer and Kelly Oubre Jr.'s 23-footer with 7 seconds left won it, 120-118.",
+   "Aaron Nesmith's baskets [(307, 6, 2), (1015, 24, 3), (2656, 14, 2), (2685, None, 2), (2787, None, 2), (2834, 26, 3)]; time words; also unread: 0, 1, 2, 8"
+  ]
+ ]
+}

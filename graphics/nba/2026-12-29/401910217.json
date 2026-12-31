@@ -1,0 +1,125 @@
+{
+ "text": "Trail Blazers 132, Nets 118\n\nFor the game, the Trail Blazers led for 45 of 48 minutes.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #RipCity #NetsWorld",
+ "alt": "The Fine Print NBA recap: Trail Blazers 132, Nets 118. Win-chance chart with the biggest swings, a court map of where the points came from, and how often each team wins with average shooting. Deni Avdija scored 34 and Donovan Clingan had 16 rebounds, while Julius Randle led Brooklyn with 26.",
+ "gotn": false,
+ "facts": {
+  "claim_fails": [],
+  "game": "401910217",
+  "date": "2026-12-29",
+  "score": {
+   "POR": 132,
+   "BKN": 118
+  },
+  "pregame_home": 0.6,
+  "pregame_margin_home": 3,
+  "pregame_injuries": {
+   "POR": [
+    [
+     "Damian Lillard",
+     "missed last 14",
+     1
+    ],
+    [
+     "Donovan Clingan",
+     "day-to-day",
+     1
+    ]
+   ],
+   "BKN": []
+  },
+  "low": [
+   0.543397311118256,
+   "Q2 11:02",
+   -2
+  ],
+  "four_factors": {
+   "efg": 20.141897265527472,
+   "tovr": -2.5864317015581344,
+   "orbr": -0.8238553436848073,
+   "ftr": 0.7985550296075904
+  },
+  "fine_print_margin": {
+   "team": "POR",
+   "points": 7.3
+  },
+  "luck3": {
+   "POR": 0.1999999999999993,
+   "BKN": 22.266666666666666
+  },
+  "luckft": {
+   "POR": 1.7941713916488773,
+   "BKN": -1.3442991494110927
+  },
+  "win": "POR",
+  "lose": "BKN",
+  "how_rare": {
+   "p_low": "Trail Blazers down 2 with 11:02 left in the second, their biggest deficit.",
+   "p_late": "Trail Blazers up 5 with 5:00 left. Nets got no closer than 2.",
+   "p_big": "Jrue Holiday's 26‑foot three with 4:13 left in the fourth. Trail Blazers: 70% to 82%.",
+   "p_swing": "8 lead changes and 3 ties. Trail Blazers led for 45 of 48 minutes."
+  },
+  "nick": {
+   "POR": "Trail Blazers",
+   "BKN": "Nets"
+  },
+  "gotn": false,
+  "records": {
+   "POR": "18-15",
+   "BKN": "12-21"
+  },
+  "line_scores": {
+   "POR": "29|42|29|32",
+   "BKN": "28|30|34|26"
+  },
+  "biggest_runs": [
+   "10-0 POR Q2 8:19 to Q2 6:48",
+   "9-0 POR Q2 10:44 to Q2 8:57",
+   "9-0 POR Q4 1:38 to Q4 0:13"
+  ],
+  "cold_spells": {
+   "POR": [
+    4,
+    "Q1 9:17",
+    "Q1 8:22"
+   ],
+   "BKN": [
+    6,
+    "Q4 3:02",
+    "Q4 0:35"
+   ]
+  },
+  "expected_points": {
+   "POR": 118.0,
+   "BKN": 110.7
+  },
+  "rarity_top_pct": {
+   "p_low": 79.3,
+   "p_late": 28.8,
+   "p_big": 32.9,
+   "p_swing": 44.5
+  },
+  "deck": "Deni Avdija scored 34 and Donovan Clingan had 16 rebounds, while Julius Randle led Brooklyn with 26."
+ },
+ "headline": "Trail Blazers 132, Nets 118",
+ "png": "NBA Recap BKN at POR.png",
+ "built_at": "2026-12-30T05:31:54.934667+00:00",
+ "status": "auto",
+ "cards": [
+  {
+   "png": "cards/401910217_1.png",
+   "alt": "Trail Blazers 132, Nets 118. Deni Avdija scored 34 and Donovan Clingan had 16 rebounds, while Julius Randle led Brooklyn with 26. Win chance by minute, Trail Blazers low 54%. Deserved to win: 70% Trail Blazers, if both teams shot at average rates. Expected: Trail Blazers by 7. Final: Trail Blazers by 14. Best games: Deni Avdija 34 pts, 9 reb, 7 ast; Damian Lillard 24 pts, 2 reb, 3 ast; Jrue Holiday 23 pts, 4 reb, 3 ast."
+  },
+  {
+   "png": "cards/401910217_2.png",
+   "alt": "Trail Blazers 132, Nets 118. Court map of where the points came from. Trail Blazers: at the rim 56, other twos 14, corner threes 15, other threes 30, free throws 17. Nets: at the rim 20, other twos 16, corner threes 21, other threes 45, free throws 16."
+  },
+  {
+   "png": "cards/401910217_3.png",
+   "alt": "Trail Blazers 132, Nets 118. The four biggest swings, with the Trail Blazers win chance before and after: Q4 7:22, Danny Wolf makes a 22-foot running jumper, 93% to 85%; Q4 4:27, Trey Murphy III makes a 22-foot three, 81% to 70%; Q4 4:13, Jrue Holiday makes a 26-foot three pointer, 70% to 82%; Q4 3:28, Mikel Brown Jr. lost ball turnover (Gary Trent Jr. steals), 71% to 78%."
+  },
+  {
+   "png": "cards/401910217_4.png",
+   "alt": "Trail Blazers 132, Nets 118. Deserved to win: 70% Trail Blazers, if both teams shot at average rates. Expected: Trail Blazers by 7. Final: Trail Blazers by 14. Expected points: Trail Blazers 118, Nets 111. 7-point shooting swing to the Trail Blazers, smaller than in 64% of games."
+  }
+ ]
+}

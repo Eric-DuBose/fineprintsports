@@ -32,6 +32,7 @@ HANDLES = {"ANA": "@AnaheimDucks", "BOS": "@NHLBruins", "BUF": "@BuffaloSabres",
            "NYR": "@NYRangers", "OTT": "@Senators", "PHI": "@NHLFlyers", "PIT": "@penguins", "SJS": "@SanJoseSharks",
            "SEA": "@SeattleKraken", "STL": "@StLouisBlues", "TBL": "@TBLightning", "TOR": "@MapleLeafs",
            "UTA": "@UtahMammoth", "VAN": "@Canucks", "VGK": "@GoldenKnights", "WSH": "@Capitals", "WPG": "@NHLJets"}
+PAGE_LAYOUT = ("fits the 8.5 x 11 page", "nothing past the side margins")   # checks on the full page, which only the website shows
 TAG_KEY = {"NYR": "Rangers", "NYI": "Islanders"}   # captions.TEAM_TAGS is keyed by place name except New York
 
 
@@ -136,6 +137,20 @@ def claim_fails(pbp, facts, story, x_text, date):
     return out
 
 
+def page_alt(f):
+    """The full page's description, from this draw's own numbers. The writer's version kept old ones when a recap was redrawn (Dec 29 2026)."""
+    h = f["home"]
+    out = [f"The Fine Print NHL recap: {f['final']}."]
+    w = f.get("win_chance_after_each_goal_home_pct")
+    if w: out.append(f"{h} win chance after each goal: {', '.join(f'{min(99, max(1, x))}%' for x in w)}.")
+    out.append("Deserve to Win: " + ", ".join(f"{k} {v:.0f}%" for k, v in f["deserve_to_win_pct"].items()) + ", with a grid of likely scores.")
+    out.append("A rink map of the goals and chances, team chances against the rest of the season, and every shot in order.")
+    if f.get("three_stars_by_game_score"): out.append("Three stars: " + ", ".join(x["name"] for x in f["three_stars_by_game_score"]) + ".")
+    g = [f"{x['name']} {x['saves']} of {x['shots']}" for t in f.get("goalies", {}) for x in f["goalies"][t]]
+    if g: out.append("Goaltenders: " + ", ".join(g) + ".")
+    return " ".join(out)
+
+
 def publish(ids):
     style = os.environ.get("NHL_TAG_STYLE", "hashtags")
     # one xG model for the whole run, fit on the documented window (three completed seasons plus this season to date)
@@ -170,10 +185,7 @@ def publish(ids):
         sf = HERE / "stories" / f"{gid}.json"
         story = json.loads(sf.read_text()) if sf.exists() else {}
         x_text, bsky_text = caption(facts, story, pbp, gotn, style)
-        alt = story.get("alt") or (f"The Fine Print NHL recap: {facts['final']}. Win-chance swings, Deserve to Win "
-                                   f"({', '.join(f'{k} {v}%' for k, v in facts['deserve_to_win_pct'].items())}) with a grid of likely scores, "
-                                   f"a rink map of the goals and chances, team chances against the rest of the season, every shot in order, "
-                                   f"three stars and goaltenders.")
+        alt = page_alt(facts)
         out = GFX / date
         out.mkdir(parents=True, exist_ok=True)
         shutil.copy(png, out / f"{gid}.png")
@@ -193,6 +205,13 @@ def publish(ids):
         fails = claim_fails(pbp, facts, story, x_text, date)
         for f_ in fails:
             checks[f_] = False
+        from visual.phone import recap_cards
+        cards = recap_cards.publish(HERE / "drafts" / f"recap_{gid}_cards.json", out, gid)   # these post; the full page is still saved
+        (out / f"{gid}.flaw").unlink(missing_ok=True)
+        for k in PAGE_LAYOUT if cards else ():   # a layout flaw on the page alone doesn't hold the cards (Eric, Dec 28 2026); the post watch reports it
+            if not checks[k]:
+                from visual.fit import flaw
+                flaw(out / f"{gid}.png", f"NHL recap {gid}: failed \"{k}\""); checks.pop(k)
         bad = [k for k, ok in checks.items() if not ok]
         sys.path[:0] = [str(HERE.parent.parent / "social"), str(HERE.parent.parent)]
         from copyedit import compact
@@ -202,8 +221,7 @@ def publish(ids):
                "pregame_source": pre_src,
                "gotn": gotn, "status": ("held: " + ", ".join(bad)) if bad else "auto",
                "copy": "claude" if story.get("written_by", "").startswith("claude") else "automatic"}
-        from visual.phone import recap_cards
-        cap["cards"] = recap_cards.publish(HERE / "drafts" / f"recap_{gid}_cards.json", out, gid)   # these post; the full page is still saved
+        cap["cards"] = cards
         (out / f"{gid}.json").write_text(json.dumps(cap, indent=1, ensure_ascii=False) + "\n")
         if bad:
             print(f"{gid}: HELD, failed checks: {', '.join(bad)}"); continue
@@ -226,7 +244,7 @@ def next_post():
         if dt.date.fromisoformat(c.parent.name) < dt.datetime.now(ET).date() - dt.timedelta(days=2):
             continue
         if held.redraw_pending(f"nhl-game-{c.stem}", cap): continue   # being drawn again
-        if held.blocked(f"nhl-game-{c.stem}", c.parent / str(cap.get("png"))):   # held for its graphic: let the next game go
+        if held.blocked(f"nhl-game-{c.stem}", held.shown(cap, c.parent)):   # held for its graphic: let the next game go
             continue
         due.append((bool(done), c.parent.name, not cap.get("gotn"), c.stem))  # never-posted first
     if due:

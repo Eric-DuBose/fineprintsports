@@ -68,6 +68,11 @@ def chart(d, w=488, h=270):
     return f'<svg width="{w}" height="{h}" viewBox="0 0 {w} {h}" style="display:block">{o}</svg>'
 
 
+def wpc(v):
+    """A win chance in whole percent. Nobody is at 100 or 0 until the game is over (Eric, Dec 29 2026)."""
+    return min(99, max(1, round(v * 100))) if 0 < v < 1 else round(v * 100)
+
+
 def cards(d):
     """[(key, page, alt)] in posting order, from plain numbers (see from_recap for the names)."""
     W, L, nick, col, sc = d["win"], d["lose"], d["nick"], d["col"], d["sc"]
@@ -75,7 +80,7 @@ def cards(d):
     final = f"{nick[W]} {sc[W]}, {nick[L]} {sc[L]}" + (". It finished tied" if d.get("tie") else "")
     out = []
 
-    big = d["big"]; bt = W; before, after = round(big["before"] * 100), round(big["after"] * 100)
+    big = d["big"]; bt = W; before, after = wpc(big["before"]), wpc(big["after"])
     if d.get("tie") and after < before: bt, before, after = L, 100 - before, 100 - after   # no winner to follow: show the team the play helped
     note = f'<div class="cap" style="font-size:22px;margin-top:12px">{esc(d["tie"])}</div>' if d.get("tie") else ""
     rows = "".join(f'<div class="sc1" style="color:{col[t]}">{logo("nfl", t, 72, 60)}<span class="n" style="white-space:nowrap;font-size:{46 if len(nick[t]) < 9 else 36}px">{esc(nick[t])}<span class="rc"> {d["rec"][t]}</span></span><b>{sc[t]}</b></div>' for t in (W, L))
@@ -88,11 +93,11 @@ def cards(d):
 
     if d.get("series"):
         lst = "".join(f'<div class="kp"><span class="num">{i}</span><span>{esc(k["short"])}<small>{k["when"]}</small></span>'
-                      f'<em style="color:{col[W] if k["after"] >= k["before"] else col[L]}">{round(k["before"] * 100)}% → {round(k["after"] * 100)}%</em></div>'
+                      f'<em style="color:{col[W] if k["after"] >= k["before"] else col[L]}">{wpc(k["before"])}% → {wpc(k["after"])}%</em></div>'
                       for i, k in enumerate(d["plays"], 1))
         out.append(("swing", mk(f'<h1 class="t">How it swung</h1>{chart(d)}<div style="display:flex;flex-direction:column;flex:1;margin-top:6px">{lst}</div>',
                                 "Ties left out · Data: nflverse" if d.get("tie") else f"{nick[W]}’ chance · Data: nflverse"),
-                    f"{final}. {nick[W]} win chance over the game{', ties left out' if d.get('tie') else ''}. " + " ".join(f"{k['short']}, {k['when']}: {round(k['before'] * 100)}% to {round(k['after'] * 100)}%." for k in d["plays"])))
+                    f"{final}. {nick[W]} win chance over the game{', ties left out' if d.get('tie') else ''}. " + " ".join(f"{k['short']}, {k['when']}: {wpc(k['before'])}% to {wpc(k['after'])}%." for k in d["plays"])))
 
     if d.get("players"):
         p = d["potg"]

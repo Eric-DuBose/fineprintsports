@@ -68,8 +68,9 @@ def nbaswing(g, m):
     if t is None: return say(None, m[0], "overtime")
     hit = [p for p in near if any(C.plain(n) in w for n in p["who"][:1])]
     if not hit: return say(False if near else None, m[0], [p["who"][:1] for p in near][:4])
-    foot = re.search(r"(\d+)-foot", w); three = "three" in w or (foot and int(foot[1]) >= 24); mk = " makes " in w; ft = "free throw" in w
-    ok = any((not mk or p["pts"] == (1 if ft else 3 if three else 2)) for p in hit); return say(ok, m[0], [(p["who"][:1], p["pts"]) for p in hit][:3])
+    foot = re.search(r"(\d+)-foot", w); three = "three" in w; mk = " makes " in w; ft = "free throw" in w
+    want = (1,) if ft else (3,) if three else (2, 3) if foot and int(foot[1]) >= 24 else (2,)      # a long shot not called a three could be either
+    ok = any((not mk or p["pts"] in want) for p in hit); return say(ok, m[0], [(p["who"][:1], p["pts"]) for p in hit][:3])
 
 
 @card(r"([A-Z][^();,:]*?) (?:\((?:PP|EN|SH|PS)[^)]*\) )?\(([^)]+)\), (1st|2nd|3rd|OT|SO) (\d+:\d\d), (\d+) feet", "nhl")

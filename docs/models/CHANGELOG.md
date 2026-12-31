@@ -18,6 +18,43 @@ Format:
 
 ---
 
+## 2026-12-30 · Daily model watch: NBA gap flag 8 -> 15 points
+- Change: the watch flags an NBA game when our win chance is 15+ points from the no-vig market, same as the NFL. NHL stays at 8.
+- Why: at 8 the flag fired on more than a third of NBA games, often the same teams, because our team rating and the market weigh last season and roster quality differently. That difference goes to the Jan 2 refinement run.
+- Evidence: 150 games, Dec 8 to 29, against the morning spread: 37% are 8+ points apart, 9% are 15+, and the 90th percentile is 14.5. No model changed.
+- Posts affected: none. Eric OK: Dec 30 card, "Raise it to 15".
+
+## 2026-12-29 · NFL win probability (FP-WP, model 23) v3.1 -> v3.2 · PR 347
+- Change: when the offense leads in the last 12:00, the late model is a second fit, trained on how the game's win chances moved after each snap as well as on who won. Tied and trailing teams, overtime and the full-game model are unchanged.
+- Why: Eric (Dec 29): "How about we ... do it now, rather than hold it for a january review." On late third downs in field goal range with a team up 1 to 5, the chance before the snap was about 2 points too high, so a failed play cost too much (Giants at Lions, a sack printed as 95% to 84%).
+- Evidence: log loss in the last 10:00 on 2010-18, never used to choose the settings or the scope, test committed before its only run: v3.2 minus v3.1 -.00052 [-.00089, -.00015]. Trained only on earlier seasons (Model Reviewer): -.00042 [-.00083, +.00002], which does not rule out a small loss. Third-down fault on 2010-18: 2.4 points -> 1.1. Scripts: nfl/review/wp_step.py, nfl/review/wp_step_fresh.py. Model Reviewer: blocked twice before the 2010-18 test, then pass with conditions.
+- Known: those third downs are still about 1 point too high. On fourth down outside the 35, a team up 1 to 5 drifts up 0.5 to 0.9 points on average. The rule that keeps a stall before a kick off the swing list stays.
+- Posts affected: NFL recaps of games from Dec 29 on (swing chart, swing plays, win probability added). Rebuilt, Player of the Game would change in 8 of 236 decided 2026 games. Posted games keep their numbers. Eric OK: Dec 29, "Turn it on" (decision card).
+- Rolled back if: on games from Dec 31 on, v3.2 scores worse than v3.1 in the last 10:00 with a team in the lead, with a 95% interval that excludes zero.
+
+## 2026-12-30 · NHL live win probability (model 3) v2 -> v2.1 · PR 371
+- Change: one more term. When a team leads by exactly one, the model now weighs how far into the last five minutes of regulation the game is. Nothing else changes, and it's refit the same way.
+- Why: Eric, Dec 29. The Predators at Lightning recap put Tampa Bay at 99.6% with 6 seconds left, printed as 100%, and Nashville tied it. One-goal leads held less often than v2 said in the last two minutes.
+- Evidence: each season scored by a fit on the seasons before it, 5,879 games, 2021-22 to Dec 28. Log loss, one-goal leads in the last 5:00 .2946 -> .2890, gain .0056 [.0022, .0093]; last 1:00 .1859 -> .1732, gain .0127 [.0069, .0191]; every state .4973 -> .4972, gain .0001 [.0000, .0002]. Up one with 1:00 left: 97.2% -> 95.2%, really held 93.8%. The five-minute window was picked on the first four test seasons out of 2 to 20 minutes and pairs of windows. Script: nhl/review/late_lead_check.py.
+- Known: it still reads high, by 1.4 points at 1:00 and 1.8 at 0:30. At 5:00 left it's 0.9 points further off than v2 (89.4% against 87.0% held). On 2026-27 alone the late gain is .0095 [-.0011, .0213], and all states together show none (-.0001 [-.0005, .0003]), so this season can't confirm it yet.
+- Posts affected: NHL recaps of games from Dec 30 on (win-chance chart, swings, the loser's peak). Finished games keep their numbers (`gamedata.LATE_FROM`). The site's team metrics stay on v2. Eric OK: Dec 29, "Yes, correct it" (decision card).
+- Rolled back if: at the monthly refinement, v2.1 scores worse than v2 on one-goal leads in the last 5:00 of games from Dec 30 on, with a 95% interval that excludes zero.
+## 2026-12-29 · NBA pregame rosters: traded players join their new team when ESPN lists them there · PR 375
+- Change: a player with no box score yet for his new team is put on it once ESPN's team rosters or injury report show him there (nba/rosters.py, read about 6:30 AM ET and again before the 5 PM page). His missed-game streak follows him from team to team. No model was refit.
+- Why: Anthony Davis and Draymond Green (Dec 29). The model kept each on his old team until he played for the new one, while the same day's injury report already listed them on the new one.
+- Evidence: replayed on this season's 141 games from Dec 8 to 28. Saved injury reports alone: 6 games changed teams' rosters, log loss .5398 -> .5281, gain .0116 [-.0099, .0332]; adding a roster list on each player's debut morning: 9 games, .5631 -> .5576, gain .0055 [-.0099, .0209]. Too few games to show an accuracy gain, so this is a fact correction and does not meet the Dec 9 acceptance rule. Every move matched the team the player next played for (21 of 21 player-days). Other games move by 0.16 points of win chance at most. Script: nba/review/traded_players_check.py. The Model Reviewer has not reviewed it.
+- Known: ESPN's rosters were not saved before Dec 30, so how early they show a trade is untested. A trade ESPN lists and then drops goes back on the next read.
+- Posts affected: NBA Tonight win chances and score picks, projected records on the standings, and recaps' pregame chance, from games on Dec 30. With the Dec 29 injury report, Houston at Golden State goes from 36% to 41% for Golden State, and Washington at Toronto from 61% to 70% for Toronto. Games through Dec 29 keep their numbers. Eric OK: Dec 29, "Yes, use their new teams" (decision card).
+- Rolled back if: a player is put on a team he does not join and ESPN's next read does not put him back.
+
+## 2026-12-29 · NHL last 5 adjusted for tonight's opponent (M-036), new, in test
+- Change: new, on call only. The in-progress card can restate a team's last 5 games for tonight's opponent and rink (`story.py --last 5 --adjust`). Each past game's xG and shots are multiplied by one factor from season attack and defense ratings plus home ice. Goals, blocks, turnovers and high-quality % stay as they happened.
+- Why: Eric, Dec 29. The last 5 opponents can be much stronger or weaker than tonight's.
+- Evidence: walk-forward from Nov 10, 680 team-games, squared error against the plain last-5 average, full regulation: xG against 7.8% lower [2.5, 13.2], shots against 6.6% [1.7, 11.3], shots for 5.3% [1.5, 9.3], xG for 4.3% [-0.2, 9.1], which could still be noise. A factor for each period did no better on any of the four and worse on xG against in the 1st, so there is one per game. Points percentage added nothing. Script: nhl/review/last5_opponent.py.
+- Known: the league average still predicts the next game a little better than any last-5 version, so the card describes recent games and is never captioned as what to expect.
+- Posts affected: none. Eric OK: to build and test, Dec 29; he hasn't chosen it over the plain average.
+- Rolled back if: the same script, rerun at the monthly refinement, shows no gain on shots or xG against.
+
 ## 2026-12-29 · NFL win probability (FP-WP, model 23) v3 -> v3.1 · PR 329
 - Change: the chance before a field goal try is now the make chance times the value after a make, plus the miss chance times the value after a miss, both from the same model. Kicks of 60 yards or more use a make chance that keeps falling. No model was refit.
 - Why: Giants at Lions (Dec 28). The recap printed the Lions' own made field goal as 92% to 85%. The snap before the kick was rated too high, in v3 and in v2.3 before it.
@@ -294,7 +331,7 @@ Format:
   Season sim level with the old one. Workflow replayed verbatim: ESPN up, down and late, a schedule gap, a held card
   and a crashed check all end as designed.
   Review: docs/whitepapers/review/nba-injuries.md (first pass BLOCK; re-review PASS WITH CONDITIONS, all four met).
-- Posts affected: tonight card win chances and projected scores, standings PROJ records, recap pregame chance. Eric OK: pending.
+- Posts affected: tonight card win chances and projected scores, standings PROJ records, recap pregame chance. Eric OK: Dec 29, "Yes, use their new teams" (decision card).
 - Rolled back if: the forward test (availability_shadow.csv) shows v3 worse than the Dec 9 path with an interval excluding zero, or one_number.py holds the card two days running.
 
 ## 2026-12-12 · NFL season simulation v1.4 -> v1.5 (whole percents; frozen, write-once pick record; download checks; QB value in shadow) · PR 126

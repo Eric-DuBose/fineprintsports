@@ -1,0 +1,131 @@
+{
+ "text": "76ers 128, Kings 85\n\nThe 76ers were up 48 with 5:00 left. Philadelphia is 22-11.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #MadeForThis #LightTheBeam",
+ "alt": "The Fine Print NBA recap: 76ers 128, Kings 85. Win-chance chart with the biggest swings, a court map of where the points came from, and how often each team wins with average shooting. The 76ers were up 48 with 5:00 left in the fourth. Sacramento fell to 4-27.",
+ "gotn": false,
+ "facts": {
+  "claim_fails": [],
+  "game": "401910218",
+  "date": "2026-12-29",
+  "score": {
+   "SAC": 85,
+   "PHI": 128
+  },
+  "pregame_home": 0.46,
+  "pregame_margin_home": -1,
+  "pregame_injuries": {
+   "SAC": [],
+   "PHI": [
+    [
+     "Jaylen Brown",
+     "out",
+     2
+    ],
+    [
+     "LeBron James",
+     "day-to-day",
+     1
+    ],
+    [
+     "Joel Embiid",
+     "day-to-day",
+     1
+    ]
+   ]
+  },
+  "low": [
+   0.4940334642345482,
+   "Q1 8:05",
+   1
+  ],
+  "four_factors": {
+   "efg": 31.785619925584225,
+   "tovr": 13.461331884086619,
+   "orbr": -5.9789953209547715,
+   "ftr": 3.5620416386698928
+  },
+  "fine_print_margin": {
+   "team": "PHI",
+   "points": 16.6
+  },
+  "luck3": {
+   "SAC": -11.400000000000002,
+   "PHI": 3.0
+  },
+  "luckft": {
+   "SAC": -1.8646265604839218,
+   "PHI": 0.5538850521641123
+  },
+  "win": "PHI",
+  "lose": "SAC",
+  "how_rare": {
+   "p_low": "76ers down 1 with 8:05 left in the first, their biggest deficit.",
+   "p_late": "76ers up 48 with 5:00 left. Kings got no closer than 41.",
+   "p_big": "VJ Edgecombe's 25‑foot three with 7:40 left in the first. 76ers: 52% to 57%.",
+   "p_swing": "2 lead changes and 1 tie. 76ers led for 46 of 48 minutes."
+  },
+  "nick": {
+   "SAC": "Kings",
+   "PHI": "76ers"
+  },
+  "gotn": false,
+  "records": {
+   "SAC": "4-27",
+   "PHI": "22-11"
+  },
+  "line_scores": {
+   "SAC": "11|21|25|28",
+   "PHI": "33|29|38|28"
+  },
+  "biggest_runs": [
+   "16-0 PHI Q1 7:40 to Q1 4:17",
+   "13-0 PHI Q2 0:04 to Q3 8:22",
+   "9-0 PHI Q1 1:47 to Q1 0:29"
+  ],
+  "cold_spells": {
+   "SAC": [
+    8,
+    "Q1 8:01",
+    "Q1 3:20"
+   ],
+   "PHI": [
+    7,
+    "Q2 5:13",
+    "Q2 3:42"
+   ]
+  },
+  "expected_points": {
+   "SAC": 112.5,
+   "PHI": 129.1
+  },
+  "rarity_top_pct": {
+   "p_low": 73.7,
+   "p_late": 100.0,
+   "p_big": 87.2,
+   "p_swing": 94.2
+  },
+  "deck": "The 76ers were up 48 with 5:00 left in the fourth. Sacramento fell to 4-27.",
+  "kicker": "76ers led for 46 of 48 minutes, won by 43"
+ },
+ "headline": "76ers 128, Kings 85",
+ "png": "NBA Recap PHI at SAC.png",
+ "built_at": "2026-12-30T05:32:26.198343+00:00",
+ "status": "auto",
+ "cards": [
+  {
+   "png": "cards/401910218_1.png",
+   "alt": "76ers 128, Kings 85. The 76ers were up 48 with 5:00 left in the fourth. Sacramento fell to 4-27. Win chance by minute, 76ers low 49%. Deserved to win: 85% 76ers, if both teams shot at average rates. Expected: 76ers by 17. Final: 76ers by 43. Best games: LeBron James 16 pts, 10 reb, 11 ast; Dominick Barlow 22 pts, 3 reb, 2 ast; Tyrese Maxey 18 pts, 2 reb, 9 ast."
+  },
+  {
+   "png": "cards/401910218_2.png",
+   "alt": "76ers 128, Kings 85. Court map of where the points came from. 76ers: at the rim 42, other twos 12, corner threes 15, other threes 36, free throws 23. Kings: at the rim 32, other twos 14, corner threes 0, other threes 27, free throws 12."
+  },
+  {
+   "png": "cards/401910218_3.png",
+   "alt": "76ers 128, Kings 85. The four biggest swings, with the 76ers win chance before and after: Q1 9:11, Zach LaVine makes a 25-foot three, 62% to 57%; Q1 7:40, VJ Edgecombe makes a 25-foot three pointer, 52% to 57%; Q1 6:56, Tyrese Maxey makes a technical free throw, 65% to 69%; Q1 6:31, LeBron James makes a 25-foot three, 72% to 76%."
+  },
+  {
+   "png": "cards/401910218_4.png",
+   "alt": "76ers 128, Kings 85. Deserved to win: 85% 76ers, if both teams shot at average rates. Expected: 76ers by 17. Final: 76ers by 43. Expected points: 76ers 129, Kings 113. 26-point shooting swing to the 76ers, bigger than in 93% of games."
+  }
+ ]
+}

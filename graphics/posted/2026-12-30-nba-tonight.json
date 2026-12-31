@@ -1,0 +1,36 @@
+{
+  "x": "https://x.com/i/status/2138395383919223002",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5w6cldc4s2v",
+  "updated_at": "2026-12-30T22:02:45.997113+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "The story repeats the game count from the head and has no hook. The graphic's surprise is that the model favors the 16-17 Warriors over the 22-10 Rockets, who also played last night.",
+      "For the writer: the card says the Rockets score \"117.6 points a game\", but the table lists 117.6 as \"Points per 100\" and the footer says \"Per game\". Check which basis is right.",
+      "For the writer: the alt text mentions seeds, records for the games and a projected score, which the graphic doesn't show."
+    ],
+    "before": "NBA tonight: 6 games, Wednesday Dec 30\n\nSix games are on tonight's slate. The one to watch is the Rockets (22-10) visiting the Warriors (16-17) at 10:00 ET.\n\n#FinePrintSports #NBA #AllFire #DubNation",
+    "after": "NBA tonight: 6 games, Wednesday Dec 30\n\nOur model slightly favors the 16-17 Warriors over the 22-10 Rockets at 10:00 ET. Houston also played last night and lost to the Lakers.\n\n#FinePrintSports #NBA #AllFire #DubNation",
+    "model": "claude-sonnet-5-6"
+  },
+  "signoff": {
+    "editor_in_chief": "signed",
+    "at": "2026-12-30T22:02:40+00:00",
+    "reviews": {
+      "league check": {
+        "verdict": "pass",
+        "note": "nba-tonight against ESPN's feed"
+      },
+      "copy editor": {
+        "verdict": "fix"
+      },
+      "copy check": {
+        "verdict": "pass"
+      },
+      "claim check": {
+        "verdict": "pass",
+        "note": "{\"tables\": \"read\", \"cut\": [\"Our model slightly favors the 16-17 Warriors over the 22-10 Rockets at 10:00 ET.\", \"Houston also played last night and lost to the Lakers.\"], \"went out as\": \"NBA tonight: 6 games, Wednesday Dec 30\\n\\nGame of the Night: the Rockets (22-10) at the Warriors (16-17), 10:00 ET"
+      }
+    }
+  }
+}

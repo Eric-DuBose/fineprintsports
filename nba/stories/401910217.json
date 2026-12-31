@@ -1,0 +1,22 @@
+{
+ "deck": "Deni Avdija scored 34 and Donovan Clingan had 16 rebounds, while Julius Randle led Brooklyn with 26.",
+ "post": "For the game, the Trail Blazers led for 45 of 48 minutes.",
+ "written_by": "claude-haiku-5-5",
+ "fact_lock": [
+  [
+   "post",
+   "Portland trailed by 2 with 11:02 left in the second quarter, its biggest deficit of the night.",
+   "unread: biggest"
+  ],
+  [
+   "deck",
+   "Portland trailed by 2 with 11:02 left in the second, its biggest deficit, and led for 45 of 48 minutes.",
+   "unread: biggest"
+  ],
+  [
+   "kicker",
+   "Portland's 9-0 closing run settled it",
+   "unread: 0, 9, run"
+  ]
+ ]
+}

@@ -52,7 +52,7 @@ date from earlier games only). The first pass blended this half and half with a 
 on production-like inputs the blend and Game Score alone tie on unseen games (+0.0001 [-0.0006, +0.0009]), so the
 simpler value ships (`availability.W_RAPM = 0`).
 
-Roster: every player with minutes this season, on the team of his latest box-score row. Typical minutes: an
+Roster: every player with minutes this season, on the team of his latest box-score row, or on his new team as soon as ESPN's rosters or injury report list him there (nba/rosters.py, from Dec 30 2026). Typical minutes: an
 exponentially weighted average of his rows (half-life 10, a DNP counts 0). Strength with availability $a$:
 $S(a) = \sum_i m_i(a)\,v_i/48$, where the missing minutes go down the depth chart (42 at most each, the rest to a bench
 value). Gap $D = S(a) - S(\mathbf 1)$.

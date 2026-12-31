@@ -107,6 +107,7 @@ def test_the_scorecard_is_not_a_game_and_still_posts_signed(tmp_path, monkeypatc
     """Dec 29 2026: the real week 16 Scorecard, sent through post_one with only the senders and the paid edit replaced. It crashed in home_of."""
     import post, signoff
     d = ROOT / "graphics/nfl/2026-12-29"; cap = json.loads((d / "2026_16_scorecard.json").read_text()); sent = []; mark = tmp_path / "nfl-2026_16_scorecard.json"
+    monkeypatch.setattr(post, "x_too_old", lambda day: False)   # as on the day it posted; X takes a recap until noon the next day
     monkeypatch.setattr(post, "ROOT", tmp_path)
     monkeypatch.setattr(post, "copy_edit", lambda text, label, *k, **kw: signoff.review(label, "copy check", "pass") or (text, None, {"verdict": "PASS"}))
     for n in ("x_post", "bsky_post"): monkeypatch.setattr(post, n, lambda png, text, *k, **kw: sent.append(text) or "https://x")
@@ -120,3 +121,42 @@ def test_every_recap_posted_is_covered_and_only_the_scorecard_is_not():
     out = [n for n in names if not fact_lock.covers(("nhl" if n.startswith("nhl") else n[:3]) + "-recap", n)]
     assert len(names) > 300 and out and all(n.endswith("_scorecard") for n in out)
     assert not fact_lock.covers("nfl-preview", "nfl-2026_16_NYG_DET_preview")
+
+
+def test_nobody_is_at_100_or_0_before_the_end():
+    """Tampa Bay at "100%" with 6 seconds left, then lost (Dec 29 2026). Refused in every sport, even when the saved numbers say so."""
+    for sport, words in (("nhl", "win chance hit"), ("nba", "win chance hit"), ("nfl", "win chance fell to")):
+        key = next(k for k in GAMES if k.startswith(sport)); text, _, tr, f = GAMES[key]; g = C.Game(tr, f)
+        nick = F.nick(g, g.lose); f = {**f, "loser_peak_win_chance": {"pct": 100, "when": "0:06 left"}}
+        for n in (100, 0): assert "ok" not in look(key, f"{nick[4:]}' {words} {n}% with 6 seconds left.", f), (key, n)
+    src = (ROOT / "nhl/game/recap.py").read_text(); ns = {}; i = src.index("def wpct"); exec(src[i:src.index("\n\n\n", i)], ns); w = ns["wpct"]
+    assert [w(v) for v in (.9957, .9999, .004, .5, 1.0, 0.0)] == [99, 99, 1, 50, 100, 0]
+
+
+def test_a_rewrite_that_loses_a_sentence_gives_way_to_the_writers_own_words():
+    n = 0
+    for key, (text, _, tr, f) in GAMES.items():
+        if F.lock(text, tr, f)[1] or not key.startswith("nhl"): continue
+        blocks = text.split("\n\n")
+        if len(blocks) < 3: continue
+        edited = "\n\n".join([blocks[0], "Somebody still tied it with 77 saves."] + blocks[2:])
+        assert F.own_words(edited, {"text": text}, tr, f).split("\n\n")[1] == blocks[1]; n += 1
+        if n == 5: break
+    assert n == 5 and F.own_words(edited, {"text": edited}, tr, f) is None
+
+
+def test_every_printer_stops_at_99_and_1():
+    for f in ("nfl/recap.py", "visual/phone/nfl_recap_cards.py"):
+        src = (ROOT / f).read_text(); ns = {}; i = src.index("def wpc"); exec(src[i:src.index("\n\n", i)], ns)
+        assert [ns["wpc"](v) for v in (.9999, .001, .5, 1.0, 0.0)] == [99, 1, 50, 100, 0], f
+
+
+def test_true_sentences_it_used_to_cut():
+    """Dec 29 2026: true lines were cut from the Nashville and Vegas recaps because of how they were worded. Each has a false twin that still fails."""
+    for key, true, false in (
+            ("nhl-2026020528", "New York outshot the Blue Jackets 32-22.", "The Blue Jackets outshot New York 32-22."),
+            ("nhl-2026020500", "Cutter Gauthier still tied it in the third.", "Beckett Sennecke still tied it in the third."),
+            ("nhl-2026020522", "Utah scored two shorthanded goals in the second.", "Utah scored three shorthanded goals in the second."),
+            ("nhl-2026020486", "Vegas had 4.11 expected goals (xG) to 5.45.", "Vegas had 4.41 expected goals (xG) to 5.45.")):
+        assert look(key, true) == ["ok"], true
+        assert "ok" not in look(key, false), false

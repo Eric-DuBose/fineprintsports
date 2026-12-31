@@ -4,6 +4,7 @@ import { Gesture, GestureDetector } from "react-native-gesture-handler";
 import Svg, { Circle, Defs, Ellipse, G, Line, Path, RadialGradient, Rect, Stop, Text as STxt } from "react-native-svg";
 import { C, F, mix } from "../theme";
 import { tick } from "../lib/haptics";
+import { pc } from "../lib/fmt";
 
 const P = (pts: number[][]) => "M" + pts.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join("L");
 
@@ -45,7 +46,7 @@ const WinShape = React.memo(function WinShape({ pts, w, h, end, breaks, ch, ca, 
 export function WinChart({ w, h = 170, t, p, onSeek, ...s }: { w: number; h?: number; t: number; p: number; onSeek: (t: number) => void; pts: number[][]; end: number; breaks: number[]; ch: string; ca: string; marks: { x: number; p: number; color: string; n?: number }[] }) {
   const x = (t / s.end) * w, y = 6 + (h - 12) * (1 - p);
   return (
-    <Scrub w={w} h={h} at={t / s.end} onAt={(f) => onSeek(f * s.end)} label="Win chance through the game" value={`${Math.round(p * 100)} percent for the home team`}>
+    <Scrub w={w} h={h} at={t / s.end} onAt={(f) => onSeek(f * s.end)} label="Win chance through the game" value={`${pc(p)} for the home team`}>
       <Svg width={w} height={h}>
         <WinShape w={w} h={h} {...s} />
         <Rect x={x} y={0} width={Math.max(0, w - x)} height={h} fill={C.paper} fillOpacity={0.62} />

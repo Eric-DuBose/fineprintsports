@@ -1,0 +1,146 @@
+{
+ "text": "Hurricanes 7, Penguins 4\n\nPittsburgh held a 51% win chance in the first. Carolina scored three times in the third. The graphic tracks every swing.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #CarolinaCulture #LetsGoPens",
+ "text_bsky": "Hurricanes 7, Penguins 4\n\nPittsburgh held a 51% win chance in the first. Carolina scored three times in the third. The graphic tracks every swing.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #CarolinaCulture #LetsGoPens",
+ "alt": "Graphic for Hurricanes 7, Penguins 4 at Pittsburgh. It shows win chance after each goal, a Deserve to Win grid of simulated scores (Carolina 64.8%, Pittsburgh 35.2%), a rink map of goals and chances, a table of team chances, every shot in order, three stars and both goaltenders. Stars: Seth Jarvis, Andrei Svechnikov, Nikolaj Ehlers. Murashov saved 24 of 30 for Pittsburgh. Bussi saved 17 of 21 for Carolina.",
+ "game_id": "2026020630",
+ "png": "2026020630.png",
+ "built_at": "2026-12-30T02:49:19.444285+00:00",
+ "facts": {
+  "game_id": 2026020630,
+  "final": "Hurricanes 7, Penguins 4",
+  "winner": "Carolina",
+  "loser": "Pittsburgh",
+  "home": "Pittsburgh",
+  "away": "Carolina",
+  "game_of_the_night": false,
+  "records_after": {
+   "Carolina": "30-6-3, 63 pts",
+   "Pittsburgh": "15-21-3, 33 pts"
+  },
+  "shots_on_goal": {
+   "Carolina": 31,
+   "Pittsburgh": 21
+  },
+  "unblocked_shots": {
+   "Carolina": 53,
+   "Pittsburgh": 35
+  },
+  "xg_no_empty_net": {
+   "Carolina": 3.21,
+   "Pittsburgh": 2.32
+  },
+  "empty_net_goals": {
+   "Carolina": 1,
+   "Pittsburgh": 0
+  },
+  "story_on_graphic": {
+   "headline": "The Hurricanes won it late",
+   "sentence": "The Hurricanes had the better chances, 3.21 xG to 2.32, and Seth Jarvis scored twice."
+  },
+  "xg_5v5": {
+   "Carolina": 3.05,
+   "Pittsburgh": 2.19
+  },
+  "deserve_to_win_pct": {
+   "Carolina": 64.8,
+   "Pittsburgh": 35.2
+  },
+  "pregame_win_chance_pct": {
+   "Carolina": 67,
+   "Pittsburgh": 33
+  },
+  "loser_peak_win_chance": {
+   "pct": 51,
+   "when": "12:00 left in the first"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   50,
+   34,
+   21,
+   12,
+   21,
+   12,
+   21,
+   38,
+   16,
+   1,
+   0
+  ],
+  "offensive_zone_time_pct": {
+   "Carolina": 51,
+   "Pittsburgh": 49
+  },
+  "faceoffs_won": {
+   "Carolina": 23,
+   "Pittsburgh": 31
+  },
+  "faceoff_impact_win_chance_points_to_away": 0.2,
+  "power_plays_goals": {
+   "Carolina": "1 (0)",
+   "Pittsburgh": "2 (0)"
+  },
+  "goalies": {
+   "PIT": [
+    {
+     "name": "S. Murashov",
+     "saves": 24,
+     "shots": 30,
+     "gsax": -2.79,
+     "pctile_vs_nhl_starts": 3
+    }
+   ],
+   "CAR": [
+    {
+     "name": "B. Bussi",
+     "saves": 17,
+     "shots": 21,
+     "gsax": -1.68,
+     "pctile_vs_nhl_starts": 13
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Seth Jarvis",
+    "team": "CAR",
+    "game_score": 2.02,
+    "line": "2 goals, 1.34 individual xG, 3 shots"
+   },
+   {
+    "name": "Andrei Svechnikov",
+    "team": "CAR",
+    "game_score": 1.97,
+    "line": "1 goal, 1 assist, 0.48 individual xG, 5 shots"
+   },
+   {
+    "name": "Nikolaj Ehlers",
+    "team": "CAR",
+    "game_score": 1.81,
+    "line": "2 assists, 0.05 individual xG, 1 shot"
+   }
+  ]
+ },
+ "headline": "Hurricanes 7, Penguins 4",
+ "pregame_source": "card",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude",
+ "cards": [
+  {
+   "png": "cards/2026020630_1.png",
+   "alt": "Hurricanes 7, Penguins 4. Deserve to win: Hurricanes, 65%, with every shot replayed at its chance of going in. Grid of how often each score came up."
+  },
+  {
+   "png": "cards/2026020630_2.png",
+   "alt": "Hurricanes 7, Penguins 4. Rink map of every goal and big chance. Goals: Koivunen (Penguins), 1st 4:55, 22 feet, 14% chance; Nikishin (Hurricanes), 1st 8:02, 43 feet, 5% chance; Carrier (Hurricanes), 1st 12:47, 5 feet, 14% chance; Jarvis (Hurricanes), 1st 13:58, 19 feet, 20% chance; Crosby (Penguins), 1st 15:11, 34 feet, 10% chance; Miller (SH) (Hurricanes), 1st 19:34, 7 feet, 16% chance; Novak (Penguins), 2nd 1:23, 15 feet, 23% chance; Crosby (Penguins), 2nd 10:04, 29 feet, 6% chance; Hall (Hurricanes), 3rd 7:35, 24 feet, 8% chance; Svechnikov (Hurricanes), 3rd 14:47, 27 feet, 21% chance; Jarvis (EN) (Hurricanes), 3rd 16:28, 15 feet, 95% chance."
+  },
+  {
+   "png": "cards/2026020630_3.png",
+   "alt": "Hurricanes 7, Penguins 4. The chances, Hurricanes then Penguins: xG (5-on-5) 3.05 to 2.19; xG (all) 3.21 to 2.32; Offensive zone 50.5% to 49.5%; Time in the lead 29:42 to 3:07; Best chances 7 to 4; Inner-slot shots 12 to 5; Power-play goals 0 for 1 to 0 for 2; Power-play xG 0.00 to 0.06; xG off faceoffs 0.03 to 0.01; Faceoffs won 23 (43%) to 31 (57%); Faceoff impact +0.2% to −0.2%."
+  },
+  {
+   "png": "cards/2026020630_4.png",
+   "alt": "Hurricanes 7, Penguins 4. Every unblocked shot in order by period: Hurricanes 53, Penguins 35, with goals, best chances and power plays marked, and the score and win chance after each goal."
+  }
+ ]
+}

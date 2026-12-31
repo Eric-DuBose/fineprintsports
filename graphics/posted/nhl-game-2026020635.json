@@ -1,0 +1,34 @@
+{
+  "x": "https://x.com/i/status/2138151399515128239",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5ui523ois2z",
+  "updated_at": "2026-12-30T05:53:18.225724+00:00",
+  "copy_editor": {
+    "verdict": "PASS",
+    "problems": [
+      "Alt text only, caption unchanged: it says Deserve to Win is Philadelphia 53.3%, Seattle 46.7%, but the graphic shows 52% and the facts give 52.1% and 47.9%. The alt text should be corrected."
+    ],
+    "before": "Kraken 3, Flyers 1\n\nThe Kraken never trailed. Philipp Grubauer stopped 24 of 25 shots for the Kraken.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #LetsGoFlyers #SeaKraken",
+    "after": "Kraken 3, Flyers 1\n\nThe Kraken never trailed. Philipp Grubauer stopped 24 of 25 shots for the Kraken.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #LetsGoFlyers #SeaKraken",
+    "model": "claude-sonnet-5-6"
+  },
+  "signoff": {
+    "editor_in_chief": "signed",
+    "at": "2026-12-30T05:53:09+00:00",
+    "reviews": {
+      "league check": {
+        "verdict": "pass",
+        "note": "nhl-recap against ESPN's feed"
+      },
+      "copy editor": {
+        "verdict": "pass"
+      },
+      "copy check": {
+        "verdict": "pass"
+      },
+      "claim check": {
+        "verdict": "pass",
+        "note": "{\"game record\": \"ESPN\", \"cut\": [], \"cards left off\": [], \"why\": []}"
+      }
+    }
+  }
+}

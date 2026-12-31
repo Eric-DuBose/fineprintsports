@@ -196,6 +196,17 @@ def wrong_cards(kind, label, day, cap, cards):
     t = game_of(kind, label, day); return [f"{pathlib.Path(png).name}: {w}" for png, alt in cards for w in wrong_figures(alt, t, (cap or {}).get("facts") or {})]
 
 
+def own_words(text, cap, truth, facts):
+    """The writer's own story line under the edited caption's header and tags, when every sentence of it is confirmed, else None. Used when the
+    Copy Editor's rewrite loses a sentence: on Dec 29 2026 a cut took out how Nashville tied it and left only Tampa Bay's lead."""
+    story_ = lambda t: [b for b in t.split("\n\n") if not FOOT.match(b) and not HEAD.fullmatch(b)]
+    mine = story_(cap.get("text") or ""); blocks = text.split("\n\n")
+    if truth is None or not mine: return None
+    rest = [b for b in blocks if b not in story_(text)]; at = next((i for i, b in enumerate(rest) if FOOT.match(b)), len(rest))
+    out = "\n\n".join(rest[:at] + mine + rest[at:])
+    return out if len(out) + out.count("⬇") <= 280 and not lock(out, truth, facts)[1] else None
+
+
 def last_look(kind, label, day, cap, texts, cards):
     """What goes out. texts: [caption, Bluesky's own or None]; cards: [(png, alt)] in posting order.
     Returns (texts, cards, note). A caption sentence the game doesn't confirm is cut. A card with a wrong figure has been drawn again
@@ -204,7 +215,9 @@ def last_look(kind, label, day, cap, texts, cards):
     facts = (cap or {}).get("facts") or {}; t = game_of(kind, label, day)
     out, cut = [], []
     for x in texts:
-        if x: x, c = caption(x, t, facts); cut += [q for q in c if q not in cut]
+        if x:
+            was = x; x, c = caption(was, t, facts); cut += [q for q in c if q not in cut]
+            if c: x = own_words(was, cap or {}, t, facts) or x
         out.append(x)
     good, bad = [], []
     for png, alt in cards:

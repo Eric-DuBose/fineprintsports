@@ -131,6 +131,9 @@ written from it by `python scripts/assets.py readme`, so don't edit the tables b
 | G-111 | NBA trade card | NBA | live | NBA Desk Editor | `nba/trades/card.py` |  |
 | G-112 | NHL hot player story card | NHL | live | NHL Desk Editor | `graphics/scheduled/nhl-mercuri-2026-12-29.png` |  |
 | G-113 | NHL Head to Head | NHL | on call | NHL Desk Editor | `nhl/versus/versus.py` |  |
+| G-114 | NHL Career in review | NHL | on call | NHL Desk Editor | `nhl/players/career.py` |  |
+| G-115 | NHL trade market card | NHL | on call | NHL Desk Editor | `nhl/trades/card.py` |  |
+| G-116 | NHL player rating card | NHL | on call | NHL Desk Editor | `nhl/players/rating_card.py` |  |
 
 ## Videos
 
@@ -200,6 +203,7 @@ written from it by `python scripts/assets.py readme`, so don't edit the tables b
 | M-033 | NHL Offensive-zone time estimate | NHL | in use | Statistician | `docs/whitepapers/nhl-zone-time.md` |  |
 | M-034 | NHL goalie skill | NHL | in use | Statistician | `docs/whitepapers/nhl-goalie-skill.md` |  |
 | M-035 | App Play tab games | Multi | in test | Statistician | `docs/whitepapers/app-play-games.md` |  |
+| M-036 | Last 5 adjusted for tonight's opponent | NHL | in test | Statistician | `nhl/lookin/opponent.py` |  |
 
 ## Website and app
 

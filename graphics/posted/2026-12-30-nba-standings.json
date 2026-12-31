@@ -1,0 +1,35 @@
+{
+  "x": "https://x.com/i/status/2138306287125639503",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5vkjjf3nw2v",
+  "updated_at": "2026-12-30T16:08:44.076381+00:00",
+  "copy_editor": {
+    "verdict": "PASS",
+    "problems": [
+      "Alt text (not the story) doesn't match the graphic. It lists win percentage, games back, points for and against, differential and wins vs. margin, none of which are shown. It also says play-in seeds are shaded gold, but the graphic only shades teams 11 to 15. Fix the alt text if it can be edited before posting.",
+      "The graphic footnote 'top 6 are in' and 'Shaded: out' reads as settled for December. Consider positioning wording such as 'would be in if the season ended today'."
+    ],
+    "before": "NBA standings through Dec 29\n\nBoston has won 12 straight, the hottest run in the league right now. San Antonio leads the West, and Boston leads the East.\n\n#FinePrintSports #NBA #DifferentHere #PorVida",
+    "after": "NBA standings through Dec 29\n\nBoston has won 12 straight, the hottest run in the league right now. San Antonio leads the West, and Boston leads the East.\n\n#FinePrintSports #NBA #DifferentHere #PorVida",
+    "model": "claude-sonnet-5-6"
+  },
+  "signoff": {
+    "editor_in_chief": "signed",
+    "at": "2026-12-30T16:08:38+00:00",
+    "reviews": {
+      "league check": {
+        "verdict": "pass",
+        "note": "nba-standings against ESPN's feed"
+      },
+      "copy editor": {
+        "verdict": "pass"
+      },
+      "copy check": {
+        "verdict": "pass"
+      },
+      "claim check": {
+        "verdict": "pass",
+        "note": "{\"tables\": \"read\", \"cut\": []}"
+      }
+    }
+  }
+}

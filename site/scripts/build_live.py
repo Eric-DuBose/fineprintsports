@@ -70,7 +70,10 @@ def nhl():
     if missing:  # the live recap job normally saved these; fetch the rest from the NHL feed
         run("-c", f"import sys; sys.path.insert(0, 'nhl/game'); import live; live.fetch({[int(i) for i in missing]})")
     shutil.rmtree(OUT / "nhl", ignore_errors=True)
-    run(PROTO / "export_nhl_games.py", start, end, OUT / "nhl")          # also leaves the pre-window FP-xG fit
+    try:
+        run(PROTO / "export_nhl_games.py", start, end, OUT / "nhl")      # also leaves the pre-window FP-xG fit
+    except subprocess.CalledProcessError:                                # stop here: yesterday's site stays up, recaps included (Dec 30 2026)
+        sys.exit("::error::NHL recap pages did not build, so nothing was published")
     run(EXP / "nhl_season.py", OUT / "nhl", end)
     run(PROTO / "export_nhl_previews.py", pstart, tonight if not A.no_today else end, OUT / "nhl")
     paint_nhl_inks()

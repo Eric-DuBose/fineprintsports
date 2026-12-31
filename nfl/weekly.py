@@ -639,12 +639,12 @@ def flags_for(gm, rec):
         best = max(gm["swing"].items(), key=lambda kv: abs(kv[1]["playoffs"][0] - kv[1]["playoffs"][1]))
         w, l = best[1]["playoffs"]
         if abs(w - l) >= .15:
-            out.append((2, f"{NICK[best[0]]} playoff odds: {SIM_NOW[best[0]]['playoffs'] * 100:.0f}% now, {w * 100:.0f}% with a win, {l * 100:.0f}% with a loss"))
+            out.append((2, f"{NICK[best[0]]} playoff odds: {pc(SIM_NOW[best[0]]['playoffs'])} now, {pc(w)} with a win, {pc(l)} with a loss"))
         else:
             bd = max(gm["swing"].items(), key=lambda kv: abs(kv[1]["division"][0] - kv[1]["division"][1]))
             w, l = bd[1]["division"]
             if abs(w - l) >= .15:
-                out.append((3, f"{NICK[bd[0]]} division odds: {SIM_NOW[bd[0]]['division'] * 100:.0f}% now, {w * 100:.0f}% with a win, {l * 100:.0f}% with a loss"))
+                out.append((3, f"{NICK[bd[0]]} division odds: {pc(SIM_NOW[bd[0]]['division'])} now, {pc(w)} with a win, {pc(l)} with a loss"))
     out.sort()
     return out[0][1] if out else ""
 
@@ -817,6 +817,8 @@ def schedule(games_csv, date, out):
     if REC:
         facts["our_record"] = {"through_week": REC["through"], "straight_up": REC["all"]["su"], "vs_spread_w_l_push": REC["all"]["ats"],
                                f"week_{REC['through']}_straight_up": REC["last"]["su"], f"week_{REC['through']}_vs_spread": REC["last"]["ats"]}
+        facts["our_record"]["spread_rule"] = ("From Week 15, a score pick exactly equal to the closing line takes no side and isn't counted, so a "
+                                              "week's spread record can add up to fewer than its games. A third number is games that landed on the line.")   # the Copy Editor held the Week 16 Scorecard over this
         if REC.get("backtest_weeks"):   # weeks before launch are a replay of the launch model, not posted picks
             facts["our_record"]["weeks_replayed_before_launch"] = "{}-{}".format(*REC["backtest_weeks"])
     tags = f"#FinePrintSports #NFL #{TAG.get(A, NICK[A])} #{TAG.get(H, NICK[H])}"

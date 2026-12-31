@@ -3118,7 +3118,7 @@
   "sport": "NHL",
   "state": "on call",
   "owner": "NHL Desk Editor",
-  "what": "A live NHL game so far against that team's last game: chances for, chances against, and a short table. For any in-progress ask that compares with the prior game",
+  "what": "A live NHL game so far against that team's last game, or the average of its last 5: chances for, chances against, and a short table. For any in-progress ask that compares with the prior game",
   "script": "nhl/lookin/story.py"
  },
  {
@@ -3142,6 +3142,17 @@
   "owner": "NBA Desk Editor",
   "what": "One phone card for a trade: the new player beside the one he replaces, and why the model moved the team",
   "script": "nba/trades/card.py"
+ },
+ {
+  "no": "M-036",
+  "id": "nhl-last5-opponent",
+  "name": "Last 5 adjusted for tonight's opponent",
+  "type": "M",
+  "sport": "NHL",
+  "state": "in test",
+  "owner": "Statistician",
+  "what": "Restates a team's last games for tonight's opponent and rink on the in-progress card (story.py --last 5 --adjust): xG and shots only",
+  "script": "nhl/lookin/opponent.py"
  },
  {
   "no": "G-112",
@@ -3174,5 +3185,38 @@
   "owner": "NHL Desk Editor",
   "what": "Any NHL game, live or finished, one team against the other: all-situations xG beside 5v5 xG, the counts split the same way, home team on the right",
   "script": "nhl/versus/versus.py"
+ },
+ {
+  "no": "G-114",
+  "id": "nhl-career-in-review",
+  "name": "NHL Career in review",
+  "type": "G",
+  "sport": "NHL",
+  "state": "on call",
+  "owner": "NHL Desk Editor",
+  "what": "One page on a player's whole career, season by season",
+  "script": "nhl/players/career.py"
+ },
+ {
+  "no": "G-115",
+  "id": "nhl-trade-market-card",
+  "name": "NHL trade market card",
+  "type": "G",
+  "sport": "NHL",
+  "state": "on call",
+  "owner": "NHL Desk Editor",
+  "what": "Where a player on the trade market fits: ten teams that can make the cap work, ranked by Cup chances with him",
+  "script": "nhl/trades/card.py"
+ },
+ {
+  "no": "G-116",
+  "id": "nhl-player-rating-card",
+  "name": "NHL player rating card",
+  "type": "G",
+  "sport": "NHL",
+  "state": "on call",
+  "owner": "NHL Desk Editor",
+  "what": "One player's percentile ranks by part of the game, season line and rating by year, from our model",
+  "script": "nhl/players/rating_card.py"
  }
 ]

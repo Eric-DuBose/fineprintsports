@@ -1,0 +1,289 @@
+{
+ "id": 8475167,
+ "name": "Victor Hedman",
+ "slug": "hedman",
+ "team": "TBL",
+ "color": "#00205B",
+ "stat": "gp",
+ "goal": 1200,
+ "center": "1,200th game December 31, scoring through December 30",
+ "today": {
+  "gp": 1,
+  "g": 0,
+  "a": 0
+ },
+ "ranks": [],
+ "deck": "Congratulations to our captain! 1,200 NHL games, every one of them with<br>Tampa Bay, and the first Lightning player ever to get there.",
+ "chart_title": "The climb to 1,200 <span>career games at the end of each season</span>",
+ "teams": {
+  "TBL": {
+   "color": "#00205B",
+   "at": [
+    3.2,
+    95
+   ],
+   "logo": 120,
+   "label": [
+    "18 seasons",
+    "one team"
+   ]
+  }
+ },
+ "seasons": [
+  {
+   "season": "2009-10",
+   "parts": [
+    {
+     "team": "TBL",
+     "gp": 74,
+     "g": 4,
+     "a": 16
+    }
+   ]
+  },
+  {
+   "season": "2010-11",
+   "parts": [
+    {
+     "team": "TBL",
+     "gp": 79,
+     "g": 3,
+     "a": 23
+    }
+   ]
+  },
+  {
+   "season": "2011-12",
+   "parts": [
+    {
+     "team": "TBL",
+     "gp": 61,
+     "g": 5,
+     "a": 18
+    }
+   ]
+  },
+  {
+   "season": "2012-13",
+   "parts": [
+    {
+     "team": "TBL",
+     "gp": 44,
+     "g": 4,
+     "a": 16
+    }
+   ]
+  },
+  {
+   "season": "2013-14",
+   "parts": [
+    {
+     "team": "TBL",
+     "gp": 75,
+     "g": 13,
+     "a": 42
+    }
+   ]
+  },
+  {
+   "season": "2014-15",
+   "parts": [
+    {
+     "team": "TBL",
+     "gp": 59,
+     "g": 10,
+     "a": 28
+    }
+   ]
+  },
+  {
+   "season": "2015-16",
+   "parts": [
+    {
+     "team": "TBL",
+     "gp": 78,
+     "g": 10,
+     "a": 37
+    }
+   ]
+  },
+  {
+   "season": "2016-17",
+   "parts": [
+    {
+     "team": "TBL",
+     "gp": 79,
+     "g": 16,
+     "a": 56
+    }
+   ]
+  },
+  {
+   "season": "2017-18",
+   "parts": [
+    {
+     "team": "TBL",
+     "gp": 77,
+     "g": 17,
+     "a": 46
+    }
+   ],
+   "won": [
+    "Won",
+    "Norris"
+   ]
+  },
+  {
+   "season": "2018-19",
+   "parts": [
+    {
+     "team": "TBL",
+     "gp": 70,
+     "g": 12,
+     "a": 42
+    }
+   ]
+  },
+  {
+   "season": "2019-20",
+   "parts": [
+    {
+     "team": "TBL",
+     "gp": 66,
+     "g": 11,
+     "a": 44
+    }
+   ],
+   "final": "won"
+  },
+  {
+   "season": "2020-21",
+   "parts": [
+    {
+     "team": "TBL",
+     "gp": 54,
+     "g": 9,
+     "a": 36
+    }
+   ],
+   "final": "won"
+  },
+  {
+   "season": "2021-22",
+   "parts": [
+    {
+     "team": "TBL",
+     "gp": 82,
+     "g": 20,
+     "a": 65
+    }
+   ]
+  },
+  {
+   "season": "2022-23",
+   "parts": [
+    {
+     "team": "TBL",
+     "gp": 76,
+     "g": 9,
+     "a": 40
+    }
+   ]
+  },
+  {
+   "season": "2023-24",
+   "parts": [
+    {
+     "team": "TBL",
+     "gp": 78,
+     "g": 13,
+     "a": 63
+    }
+   ]
+  },
+  {
+   "season": "2024-25",
+   "parts": [
+    {
+     "team": "TBL",
+     "gp": 79,
+     "g": 15,
+     "a": 51
+    }
+   ]
+  },
+  {
+   "season": "2025-26",
+   "parts": [
+    {
+     "team": "TBL",
+     "gp": 33,
+     "g": 1,
+     "a": 16
+    }
+   ]
+  },
+  {
+   "season": "2026-27",
+   "parts": [
+    {
+     "team": "TBL",
+     "gp": 36,
+     "g": 6,
+     "a": 4
+    }
+   ]
+  }
+ ],
+ "check_total": {
+  "gp": 1200,
+  "g": 178,
+  "a": 643,
+  "p": 821
+ },
+ "standouts": [
+  [
+   "Captain since 2024",
+   [
+    "11th in Lightning history",
+    "2nd pick in the 2009 draft"
+   ]
+  ],
+  [
+   "2 Stanley Cups",
+   [
+    "Won in 2020 and 2021",
+    "Playoff MVP in 2020",
+    "170 playoff games, team record"
+   ]
+  ],
+  [
+   "Norris Trophy in 2018",
+   [
+    "NHL’s best defenseman",
+    "Finalist six years in a row,<br>2017 to 2022"
+   ]
+  ],
+  [
+   "85 points in 2021-22",
+   [
+    "His career high",
+    "Most ever by a Lightning<br>defenseman"
+   ]
+  ],
+  [
+   "821 points",
+   [
+    "4th among active defensemen",
+    "5th in Lightning history"
+   ]
+  ],
+  [
+   "1,200 with one team",
+   [
+    "30th player in NHL history",
+    "8th defenseman"
+   ]
+  ]
+ ]
+}

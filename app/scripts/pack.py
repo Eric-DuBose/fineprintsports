@@ -178,11 +178,14 @@ if po: po["history"] = [dict(asof=h["asof"], odds=h["odds"]) for h in po["histor
 dump("season", po)
 pl = J("nhl/players.json") or {}
 SK, GK = ("gid", "date", "opp", "home", "toi", "g", "a1", "a2", "sog", "ixg", "gs"), ("gid", "date", "opp", "home", "toi", "sa", "sv", "ga", "gsax", "dec", "gs")
+app = lambda k: {"gsae": "gsax"}.get(k, k)          # the site's name for goals saved above expected, and the app's
 logs = {}
 for r in R.values():
     for p in r["players"]:
         src, keep = (r["gk_cols"], GK) if p["goalie"] else (r["sk_cols"], SK)
-        ix = [src.index(c) for c in keep]
-        logs[str(p["id"])] = dict(n=p["name"], pos=p["pos"], t=r["team"], s=p["s"], log=[[q[i] for i in ix] for q in p["log"]])
-dump("players", dict(pick(pl, ("asof", "sk_cols", "gk_cols", "labels", "sk_min", "gk_min", "skaters", "goalies")), logs=logs, sk_log=SK, gk_log=GK))
+        ix = [[app(k) for k in src].index(c) for c in keep]
+        logs[str(p["id"])] = dict(n=p["name"], pos=p["pos"], t=r["team"], s={app(k): v for k, v in p["s"].items()}, log=[[q[i] for i in ix] for q in p["log"]])
+flat = lambda cols, rows: ([app(c) for c in cols if not c.startswith("rk_")], [q[:sum(not c.startswith("rk_") for c in cols)] for q in rows])     # the ranks sit at the end of each row
+skc, skr = flat(pl.get("sk_cols", []), pl.get("skaters", [])); gkc, gkr = flat(pl.get("gk_cols", []), pl.get("goalies", []))
+dump("players", dict(asof=pl.get("asof"), min=pl.get("min", 10), sk_cols=skc, gk_cols=gkc, skaters=skr, goalies=gkr, logs=logs, sk_log=SK, gk_log=GK))
 print("packed", len(rows), "games;", {s: len(x) for s, x in G.items()}, "game pages")

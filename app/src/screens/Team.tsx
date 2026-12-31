@@ -69,7 +69,7 @@ function Roster({ t, ink }: { t: string; ink: string }) {
   return (
     <Section title="The players" term="gs">
       {(all ? rows : rows.slice(0, 8)).map((r) => <Tap key={r[0]} label={r[1]} onPress={() => nav.navigate("Player", { id: String(r[0]) })}><Row style={{ minHeight: 46, borderBottomWidth: 1, borderBottomColor: C.hair }}><T w="b" size={16} c={ink} style={{ flex: 1 }}>{r[1]}</T><T size={14} c={C.mut}>{r[3]}</T><T size={15} right style={{ width: 104 }}>{plural(r[5], "goal")}</T><T w="b" size={16} right style={{ width: 66 }}>{r[7]} pts</T></Row></Tap>)}
-      {g.map((r) => <Tap key={r[0]} label={r[1]} onPress={() => nav.navigate("Player", { id: String(r[0]) })}><Row style={{ minHeight: 46, borderBottomWidth: 1, borderBottomColor: C.hair }}><T w="b" size={16} c={ink} style={{ flex: 1 }}>{r[1]}</T><T size={14} c={C.mut}>G</T><T size={15}>{sg(r[6])} goals saved</T></Row></Tap>)}
+      {g.map((r) => <Tap key={r[0]} label={r[1]} onPress={() => nav.navigate("Player", { id: String(r[0]) })}><Row style={{ minHeight: 46, borderBottomWidth: 1, borderBottomColor: C.hair }}><T w="b" size={16} c={ink} style={{ flex: 1 }}>{r[1]}</T><T size={14} c={C.mut}>G</T><T size={15}>{sg(r[(P.gk_cols as string[]).indexOf("gsax")])} goals saved</T></Row></Tap>)}
       <Tap label="Show all players" onPress={() => setAll(!all)} style={{ minHeight: 48, justifyContent: "center" }}><T w="b" c={C.red}>{all ? "Show fewer" : `All ${rows.length} skaters`}</T></Tap>
     </Section>
   );

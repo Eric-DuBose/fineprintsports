@@ -5,11 +5,10 @@ import { C, PAD } from "../theme";
 import { Arrow, Btn, Fit, Logo, Row, Section, Seg, T, Tap } from "../ui/base";
 import { Page } from "../ui/page";
 import { Lines } from "../ui/charts";
-import { gameById, playersFile, team } from "../lib/data";
+import { fmtPlayer as f, gameById, playerStat, playersFile, team } from "../lib/data";
 import { fmtDay, ord, plural, sg } from "../lib/fmt";
 import type { SP } from "../nav";
 
-const f = (k: string, v: number) => (k === "svp" ? v.toFixed(3).replace(/^0/, "") : ["gp", "g", "a", "p", "sog", "pm", "blk", "hits", "pim", "sa"].includes(k) ? v.toFixed(0) : k === "gs" || k === "gaa" || k === "pts60" ? v.toFixed(2) : v.toFixed(1)).replace("-", "\u2212");
 export function PlayerScreen({ route }: SP<"Player">) {
   const P = playersFile(), p = P.logs[route.params.id], nav = useNavigation();
   if (!p) return <Page title="Player"><T style={{ padding: PAD }}>No games on file for this player.</T></Page>;
@@ -19,7 +18,7 @@ export function PlayerScreen({ route }: SP<"Player">) {
       <Season key={route.params.id} p={p} cols={cols} goalie={goalie} ink={ink} />
       <Btn style={{ marginHorizontal: PAD, marginTop: 24 }} fill={ink} onPress={() => nav.navigate("Card", { id: route.params.id })}>Open his rating card</Btn>
       <Section title="By the numbers" term="rank" sub="Season, rank in the league, last 10 games.">
-        {Object.keys(p.s).map((k) => { const x = p.s[k]; return x?.v == null ? null : <Row key={k} style={{ minHeight: 52, borderBottomWidth: 1, borderBottomColor: C.hair }}><T size={15} style={{ flex: 1 }}>{P.labels[k] ?? k}</T><View style={{ alignItems: "flex-end" }}><Row gap={8}><T w="b" size={18}>{f(k, x.v)}</T><T w="b" c={ink} right style={{ width: 52 }}>{x.rank ? ord(x.rank) : ""}</T></Row>{x.l10 != null && k !== "gp" && <Row gap={5}><T size={13} c={C.mut}>last 10 {f(k, x.l10)}</T><Arrow t={x.trend} /></Row>}</View></Row>; })}
+        {Object.keys(p.s).map((k) => { const x = p.s[k]; return x?.v == null ? null : <Row key={k} style={{ minHeight: 52, borderBottomWidth: 1, borderBottomColor: C.hair }}><T size={15} style={{ flex: 1 }}>{playerStat(k)}</T><View style={{ alignItems: "flex-end" }}><Row gap={8}><T w="b" size={18}>{f(k, x.v)}</T><T w="b" c={ink} right style={{ width: 52 }}>{x.rank ? ord(x.rank) : ""}</T></Row>{x.l10 != null && k !== "gp" && <Row gap={5}><T size={13} c={C.mut}>last 10 {f(k, x.l10)}</T><Arrow t={x.trend} /></Row>}</View></Row>; })}
       </Section>
     </Page>
   );

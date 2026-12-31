@@ -6,7 +6,7 @@ import { Arrow, Btn, Fit, Logo, Row, Section, Seg, T, Tap, Term } from "../ui/ba
 import { Page } from "../ui/page";
 import { Lines } from "../ui/charts";
 import { TeamStrip } from "../ui/bits";
-import { core, fmtMetric, playersFile, recent, seasonFile, team } from "../lib/data";
+import { core, fmtMetric, fmtPlayer, playerStat, playersFile, recent, seasonFile, team } from "../lib/data";
 import { fmtDay, ord, pc, pc1 } from "../lib/fmt";
 import { cheer, thud } from "../lib/haptics";
 import { useStore } from "../lib/store";
@@ -90,14 +90,14 @@ export function Duel({ route }: SP<"Duel">) {
 
 export function Leaders() {
   const nav = useNavigation(), P = playersFile(), [who, setWho] = useState<"skaters" | "goalies">("skaters"), cols: string[] = who === "skaters" ? P.sk_cols : P.gk_cols, ks = cols.slice(4).filter((k) => k !== "gp"), [k, setK] = useState("p"), [n, setN] = useState(25), [pos, setPos] = useState("all"), [tm, setTm] = useState<string | undefined>();
-  const i = cols.indexOf(k), low = k === "gaa", min = who === "skaters" ? P.sk_min : P.gk_min;
-  const rows = useMemo(() => (P[who] as any[][]).filter((r) => r[4] >= min && (!tm || r[2] === tm) && (pos === "all" || who === "goalies" || (pos === "D") === (r[3] === "D"))).sort((a, b) => (low ? a[i] - b[i] : b[i] - a[i]) || a[4] - b[4]), [who, k, pos, tm]);
-  const f = (v: number) => (k === "svp" ? v.toFixed(3).replace(/^0/, "") : ["ixg", "gsax", "toi"].includes(k) ? v.toFixed(1) : ["gs", "gaa"].includes(k) ? v.toFixed(2) : String(v)).replace("-", "\u2212");
+  const i = cols.indexOf(k), low = k === "gaa" || k === "xga60", min = P.min;
+  const rows = useMemo(() => (P[who] as any[][]).filter((r) => r[4] >= min && r[i] != null && (!tm || r[2] === tm) && (pos === "all" || who === "goalies" || (pos === "D") === (r[3] === "D"))).sort((a, b) => (low ? a[i] - b[i] : b[i] - a[i]) || a[4] - b[4]), [who, k, pos, tm]);
+  const f = (v: number) => fmtPlayer(k, v);
   return (
     <Page title="Leaders" right={<Term k={k === "gsax" ? "gsax" : k === "gs" ? "gs" : "xg"} />}>
       <View style={{ paddingHorizontal: PAD }}>
         <Seg opts={[["skaters", "Skaters"], ["goalies", "Goalies"]]} value={who} onChange={(v) => { setWho(v); setK(v === "skaters" ? "p" : "gsax"); setN(25); }} />
-        <Seg opts={ks.map((x) => [x, P.labels[x]?.replace(/ \(min\)/, "") ?? x])} value={k} onChange={(v) => { setK(v); setN(25); }} />
+        <Seg opts={ks.map((x) => [x, playerStat(x)])} value={k} onChange={(v) => { setK(v); setN(25); }} />
         {who === "skaters" && <Seg opts={[["all", "Everyone"], ["F", "Forwards"], ["D", "Defense"]]} value={pos} onChange={setPos} />}
         <TeamStrip sport="nhl" value={tm} onPick={(t) => setTm(t === tm ? undefined : t)} />
         {rows.slice(0, n).map((r, j) => <Tap key={r[0]} label={`${j + 1}, ${r[1]}, ${f(r[i])}`} onPress={() => nav.navigate("Player", { id: String(r[0]) })}><Row style={{ minHeight: 52, borderBottomWidth: 1, borderBottomColor: C.hair }}><T right size={15} style={{ width: 28 }}>{j + 1}</T><Logo sport="nhl" team={r[2]} size={28} /><View style={{ flex: 1 }}><T w="b" size={17} c={team("nhl", r[2]).ink}>{r[1]}</T><T size={13} c={C.mut}>{r[3]}, {r[4]} games</T></View><T w="b" size={22}>{f(r[i])}</T></Row></Tap>)}

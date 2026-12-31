@@ -3264,6 +3264,17 @@
   "script": "nhl/players/milestone.py"
  },
  {
+  "no": "G-120",
+  "id": "nhl-trade-board",
+  "name": "NHL trade board, day two",
+  "type": "G",
+  "sport": "NHL",
+  "state": "on call",
+  "owner": "NHL Desk Editor",
+  "what": "What a team loses without a player, and how much each possible new team's playoff chances move with him",
+  "script": "nhl/trades/board.py"
+ },
+ {
   "no": "W-019",
   "id": "nhl-player-cards",
   "name": "NHL Player Cards",
@@ -3275,7 +3286,7 @@
   "script": "nhl/players/cards.py"
  },
  {
-  "no": "G-120",
+  "no": "G-121",
   "id": "nhl-two-team-comparison-slide",
   "name": "NHL two-team comparison slide",
   "type": "G",

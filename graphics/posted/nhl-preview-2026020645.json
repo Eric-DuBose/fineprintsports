@@ -1,0 +1,46 @@
+{
+  "bluesky": [
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5y5ghqcjg2h"
+  ],
+  "bsky_refs": [
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n5y5ghqcjg2h",
+      "cid": "bafyreiawz5c6sgz5z6menlwise2xcdbznznk5dfo4vfgybp3lco6ex4fqm"
+    }
+  ],
+  "bluesky_done": true,
+  "updated_at": "2026-12-31T16:52:22.394822+00:00",
+  "copy_editor": [
+    {
+      "verdict": "PASS",
+      "problems": [],
+      "before": "Capitals at Blue Jackets, 2:00 PM ET in Columbus. Washington has won 4 straight, and Columbus has given up 42 goals in 10 games. A win would put the Capitals in a playoff spot for now.\n#ALLCAPS #CBJ #NHL",
+      "after": "Capitals at Blue Jackets, 2:00 PM ET in Columbus. Washington has won 4 straight, and Columbus has given up 42 goals in 10 games. A win would put the Capitals in a playoff spot for now.\n#ALLCAPS #CBJ #NHL",
+      "model": "claude-sonnet-5-6"
+    }
+  ],
+  "signoff": {
+    "editor_in_chief": "signed",
+    "at": "2026-12-31T16:52:19+00:00",
+    "reviews": {
+      "graphic check": {
+        "verdict": "pass",
+        "note": "goalie card and words name the goalies the win chance assumes"
+      },
+      "league check": {
+        "verdict": "pass",
+        "note": "nhl-preview against ESPN's feed"
+      },
+      "copy editor": {
+        "verdict": "pass"
+      },
+      "copy check": {
+        "verdict": "pass"
+      }
+    }
+  },
+  "starters": {
+    "WSH": "Charlie Lindgren",
+    "CBJ": "Cam Talbot"
+  }
+}

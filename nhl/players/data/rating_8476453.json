@@ -1,0 +1,18 @@
+{
+ "id": 8476453, "slug": "kucherov", "team": "TBL", "color": "#00205B",
+ "center": "Games through December 29, 2026",
+ "title": "Nikita\nKucherov",
+ "deck": "Right wing, 33. $9.5M cap hit, free agent July 1",
+ "tiles_title": "How he rates <span>percentile among NHL forwards. Offense and defense are adjusted for linemates.</span>",
+ "tiles": [["off", "5-on-5<br>offense"], ["fin", "5-on-5 finishing<br>and passing"], ["pp", "Power play"], ["def", "5-on-5<br>defense"], ["pen", "Penalties drawn<br>and taken"], ["pk", "Penalty kill"]],
+ "none": "Doesn't play it",
+ "now_title": "This season <span>rank among the {pool} forwards with 10 or more games</span>",
+ "stats": [["g", "Goals"], ["a", "Assists"], ["p", "Points"], ["p60", "Points per 60"], ["ixg", "Expected goals"], ["toi", "Ice time"]],
+ "grid_title": "Skill by skill <span>per 60 minutes this season, not adjusted, with percentile. 99 is best.</span>",
+ "skills": [
+  ["Shooting", [["g60", "Goals"], ["ixg60", "Expected goals"], ["sog60", "Shots on goal"], ["hq60", "High-quality chances"], ["fin", "Goals above expected"]]],
+  ["Passing and 5-on-5 results", [["a160", "First assists"], ["a260", "Second assists"], ["xgf60", "Expected goals for"], ["xga60", "Expected goals against"], ["xgs", "Share of expected goals"]]],
+  ["Puck and body", [["tk60", "Takeaways"], ["blk60", "Blocked shots"], ["hit60", "Hits"], ["pd60", "Penalties drawn"], ["pt60", "Penalties taken"]]]
+ ],
+ "trend_title": "Wins above replacement <span>going into each season</span>"
+}

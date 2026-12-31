@@ -3187,6 +3187,39 @@
   "script": "nhl/versus/versus.py"
  },
  {
+  "no": "G-114",
+  "id": "nhl-career-in-review",
+  "name": "NHL Career in review",
+  "type": "G",
+  "sport": "NHL",
+  "state": "on call",
+  "owner": "NHL Desk Editor",
+  "what": "One page on a player's whole career, season by season",
+  "script": "nhl/players/career.py"
+ },
+ {
+  "no": "G-115",
+  "id": "nhl-trade-market-card",
+  "name": "NHL trade market card",
+  "type": "G",
+  "sport": "NHL",
+  "state": "on call",
+  "owner": "NHL Desk Editor",
+  "what": "Where a player on the trade market fits: ten teams that can make the cap work, ranked by Cup chances with him",
+  "script": "nhl/trades/card.py"
+ },
+ {
+  "no": "G-116",
+  "id": "nhl-player-rating-card",
+  "name": "NHL player rating card",
+  "type": "G",
+  "sport": "NHL",
+  "state": "on call",
+  "owner": "NHL Desk Editor",
+  "what": "One player's percentile ranks by part of the game, season line and rating by year, from our model",
+  "script": "nhl/players/rating_card.py"
+ },
+ {
   "no": "W-018",
   "id": "beta-section",
   "name": "Beta Section",

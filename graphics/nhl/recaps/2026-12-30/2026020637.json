@@ -1,0 +1,141 @@
+{
+ "text": "Capitals 4, Islanders 2\n\nThe Islanders had an 83% win chance with 4:12 left in the second. Open the graphic for every shot and the win chance after each goal.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #ALLCAPS #Isles",
+ "text_bsky": "Capitals 4, Islanders 2\n\nThe Islanders had an 83% win chance with 4:12 left in the second. Open the graphic for every shot and the win chance after each goal.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #ALLCAPS #Isles",
+ "alt": "The Fine Print NHL recap: Capitals 4, Islanders 2. New York win chance after each goal: 59%, 82%, 65%, 44%, 12%, 1%. Deserve to Win: Washington 70%, New York 30%, with a grid of likely scores. A rink map of the goals and chances, team chances against the rest of the season, and every shot in order. Three stars: Pierre-Luc Dubois, Aliaksei Protas, Ilya Protas. Goaltenders: I. Sorokin 35 of 38, L. Thompson 18 of 20.",
+ "game_id": "2026020637",
+ "png": "2026020637.png",
+ "built_at": "2026-12-30T23:42:22.289382+00:00",
+ "facts": {
+  "game_id": 2026020637,
+  "final": "Capitals 4, Islanders 2",
+  "winner": "Washington",
+  "loser": "New York",
+  "home": "New York",
+  "away": "Washington",
+  "game_of_the_night": false,
+  "records_after": {
+   "Washington": "22-15-0, 44 pts",
+   "New York": "19-14-7, 45 pts"
+  },
+  "shots_on_goal": {
+   "Washington": 39,
+   "New York": 20
+  },
+  "unblocked_shots": {
+   "Washington": 51,
+   "New York": 36
+  },
+  "xg_no_empty_net": {
+   "Washington": 4.28,
+   "New York": 2.93
+  },
+  "empty_net_goals": {
+   "Washington": 1,
+   "New York": 0
+  },
+  "story_on_graphic": {
+   "headline": "The Capitals trailed for 26 minutes and came back to win",
+   "sentence": "The Capitals had the better chances, 4.28 xG to 2.93, and Pierre-Luc Dubois scored twice."
+  },
+  "xg_5v5": {
+   "Washington": 3.1,
+   "New York": 2.77
+  },
+  "deserve_to_win_pct": {
+   "Washington": 70.2,
+   "New York": 29.8
+  },
+  "pregame_win_chance_pct": {
+   "Washington": 64,
+   "New York": 36
+  },
+  "loser_peak_win_chance": {
+   "pct": 83,
+   "when": "4:12 left in the second"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   59,
+   82,
+   65,
+   44,
+   12,
+   1
+  ],
+  "offensive_zone_time_pct": {
+   "Washington": 54,
+   "New York": 46
+  },
+  "faceoffs_won": {
+   "Washington": 21,
+   "New York": 31
+  },
+  "faceoff_impact_win_chance_points_to_away": -0.6,
+  "power_plays_goals": {
+   "Washington": "3 (1)",
+   "New York": "1 (0)"
+  },
+  "goalies": {
+   "NYI": [
+    {
+     "name": "I. Sorokin",
+     "saves": 35,
+     "shots": 38,
+     "gsax": 1.28,
+     "pctile_vs_nhl_starts": 80
+    }
+   ],
+   "WSH": [
+    {
+     "name": "L. Thompson",
+     "saves": 18,
+     "shots": 20,
+     "gsax": 0.93,
+     "pctile_vs_nhl_starts": 72
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Pierre-Luc Dubois",
+    "team": "WSH",
+    "game_score": 2.54,
+    "line": "2 goals, 1 assist, 0.43 individual xG, 3 shots"
+   },
+   {
+    "name": "Aliaksei Protas",
+    "team": "WSH",
+    "game_score": 1.88,
+    "line": "1 goal, 1 assist, 1.27 individual xG, 3 shots"
+   },
+   {
+    "name": "Ilya Protas",
+    "team": "WSH",
+    "game_score": 1.72,
+    "line": "2 assists, 0.13 individual xG, 2 shots"
+   }
+  ]
+ },
+ "headline": "Capitals 4, Islanders 2",
+ "pregame_source": "card",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude",
+ "cards": [
+  {
+   "png": "cards/2026020637_1.png",
+   "alt": "Capitals 4, Islanders 2. Deserve to win: Capitals, 70%, with every shot replayed at its chance of going in. Grid of how often each score came up."
+  },
+  {
+   "png": "cards/2026020637_2.png",
+   "alt": "Capitals 4, Islanders 2. Rink map of every goal and big chance. Goals: Heineman (Islanders), 2nd 4:03, 6 feet, 41% chance; Pageau (Islanders), 2nd 13:13, 7 feet, 41% chance; Dubois (Capitals), 2nd 15:49, 11 feet, 6% chance; Tuch (Capitals), 3rd 9:45, 8 feet, 14% chance; Dubois (PP) (Capitals), 3rd 12:18, 15 feet, 17% chance; Protas (EN) (Capitals), 3rd 18:19, 26 feet, 92% chance."
+  },
+  {
+   "png": "cards/2026020637_3.png",
+   "alt": "Capitals 4, Islanders 2. The chances, Capitals then Islanders: xG (5-on-5) 3.10 to 2.77; xG (all) 4.28 to 2.93; Offensive zone 53.9% to 46.1%; Time in the lead 7:42 to 25:42; Best chances 9 to 6; Inner-slot shots 16 to 9; Power-play goals 1 for 3 to 0 for 1; Power-play xG 0.75 to 0.16; xG off faceoffs 0.08 to 0.11; Faceoffs won 21 (40%) to 31 (60%); Faceoff impact −0.6% to +0.6%."
+  },
+  {
+   "png": "cards/2026020637_4.png",
+   "alt": "Capitals 4, Islanders 2. Every unblocked shot in order by period: Capitals 51, Islanders 36, with goals, best chances and power plays marked, and the score and win chance after each goal."
+  }
+ ]
+}

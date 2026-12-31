@@ -1,0 +1,43 @@
+{
+ "fine_print": "The Islanders' win chance peaked at 83% with 4:12 left in the second.",
+ "post": "The Islanders had an 83% win chance with 4:12 left in the second. Open the graphic for every shot and the win chance after each goal.",
+ "alt": "Final score Capitals 4, Islanders 2, with win chance after each goal, Deserve to Win (Washington 70.2%), a grid of simulated scores, a rink map of goals and chances, a table of team chances, every shot in order, three stars and goaltenders. Washington had 39 shots on goal to 20 and 4.28 expected goals to 2.93. New York peaked at an 83% win chance with 4:12 left in the second.",
+ "written_by": "claude-haiku-5-5",
+ "fact_lock": [
+  [
+   "fine_print",
+   "Washington won the expected-goals (xG) battle 4.28 to 2.93.",
+   "unread: 2, 3, 4, 8, 9, goals, won"
+  ],
+  [
+   "vt",
+   "Replaying every shot at league-average goaltending, Washington wins 70.2% of the time.",
+   "zone time ; also unread: every, shot, wins"
+  ],
+  [
+   "vt",
+   "Its finishing ran below expectation: three goals on 4.28 expected, with Sorokin stopping 35 of 38 shots.",
+   "3 goals: whose?; unread: 2, 4, 8, ran"
+  ],
+  [
+   "calls",
+   "83% New York's best win chance, with 4:12 left in the second",
+   "not confirmed"
+  ],
+  [
+   "calls",
+   "39-20 Shots on goal, Washington to New York",
+   "not confirmed"
+  ],
+  [
+   "calls",
+   "51-36 Unblocked shot attempts, Washington to New York",
+   "not confirmed"
+  ],
+  [
+   "calls",
+   "1.28 Goals saved above expected for Sorokin, on 35 of 38 shots",
+   "not confirmed"
+  ]
+ ]
+}
